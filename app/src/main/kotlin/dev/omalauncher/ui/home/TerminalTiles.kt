@@ -57,6 +57,7 @@ import dev.omalauncher.ui.Mono
 import dev.omalauncher.ui.Palette
 import dev.omalauncher.ui.TextSize
 import dev.omalauncher.ui.keyActivated
+import dev.omalauncher.ui.terminalScrollInput
 import dev.omalauncher.ui.linuxWindowInput
 
 /**
@@ -370,7 +371,8 @@ fun TerminalView(
         back.requestFocus()
     }
     DisposableEffect(term) { onDispose { if (tiles.active === term) tiles.deactivate() } }
-    Box(modifier.onGloballyPositioned { term.bounds = it.boundsInWindow().translate(0f, tiles.lift) }) {
+    val scroll = if (interactive && !active && window != null) Modifier.terminalScrollInput(tiles.windowManager, window) else Modifier
+    Box(modifier.onGloballyPositioned { term.bounds = it.boundsInWindow().translate(0f, tiles.lift) }.then(scroll)) {
         AndroidView(
             factory = { EmbeddedWindowView(it, tiles) },
             update = { it.window = window },
