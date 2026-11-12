@@ -167,4 +167,23 @@
     <string name="agents_still_running">%1$s hâlâ çalışıyor: kapat, sonra tekrar kaldır</string>
     <string name="agents_install">yükle</string>
     <string name="style_parallax">duvar kağıdı paralaksı</string>
+
+    <string name="style_wallpaper_motion">duvar kâğıdı hareketi</string>
+    <string name="style_wallpaper_scroll">kaydır</string>
+    <string name="style_wallpaper_fixed">sabit</string>
+    <string name="style_wallpaper_x">yatay konum</string>
+    <string name="style_wallpaper_y">dikey konum</string>
+    <string name="style_wallpaper_zoom">yakınlaştırma</string>
+    <string name="style_wallpaper_position_hint" formatted="false">%0 = sol / üst · %100 = sağ / alt</string>
+    <string name="style_wallpaper_scroll_hint">Görüntünün sayfalarla birlikte kayacak bölümünü seç.</string>
+    <string name="style_wallpaper_start">başlangıç</string>
+    <string name="style_wallpaper_middle">orta</string>
+    <string name="style_wallpaper_end">son</string>
+    <string name="style_wallpaper_sizing">görüntü boyutlandırma</string>
+    <string name="style_wallpaper_whole">tüm görüntü</string>
+    <string name="style_wallpaper_fill">ekranı doldur</string>
+    <string name="style_wallpaper_disabled_hint">Soluk konumları ayarlamak için yakınlaştır. Kayıtlı değerleri yine de sıfırlayabilirsin.</string>
+    <string name="style_wallpaper_loading">Görüntü yükleniyor…</string>
+    <string name="style_wallpaper_choose">Kadrajını ayarlamak için bir görüntü seç.</string>
+    <string name="style_wallpaper_unreadable">Bu görüntü açılamadı. Başka bir görüntü seç.</string>
 </resources>

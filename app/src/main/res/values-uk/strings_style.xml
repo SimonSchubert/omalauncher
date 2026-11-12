@@ -171,4 +171,23 @@
     <string name="agents_still_running">%1$s ще працює: закрийте його і спробуйте видалити знову</string>
     <string name="agents_install">встановити</string>
     <string name="style_parallax">паралакс шпалер</string>
+
+    <string name="style_wallpaper_motion">рух шпалер</string>
+    <string name="style_wallpaper_scroll">прокручувати</string>
+    <string name="style_wallpaper_fixed">нерухомо</string>
+    <string name="style_wallpaper_x">положення по горизонталі</string>
+    <string name="style_wallpaper_y">положення по вертикалі</string>
+    <string name="style_wallpaper_zoom">масштаб</string>
+    <string name="style_wallpaper_position_hint" formatted="false">0% = ліворуч / угорі · 100% = праворуч / унизу</string>
+    <string name="style_wallpaper_scroll_hint">Виберіть частину зображення, яка рухатиметься разом зі сторінками.</string>
+    <string name="style_wallpaper_start">початок</string>
+    <string name="style_wallpaper_middle">середина</string>
+    <string name="style_wallpaper_end">кінець</string>
+    <string name="style_wallpaper_sizing">розмір зображення</string>
+    <string name="style_wallpaper_whole">ціле зображення</string>
+    <string name="style_wallpaper_fill">заповнити</string>
+    <string name="style_wallpaper_disabled_hint">Збільште зображення, щоб змінити неактивні положення. Збережені значення можна скинути.</string>
+    <string name="style_wallpaper_loading">Завантаження зображення…</string>
+    <string name="style_wallpaper_choose">Виберіть зображення, щоб налаштувати його кадрування.</string>
+    <string name="style_wallpaper_unreadable">Не вдалося відкрити це зображення. Виберіть інше.</string>
 </resources>

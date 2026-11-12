@@ -212,4 +212,23 @@
     <string name="agents_still_running">ما زال ⁨%1$s⁩ يعمل: أغلقه ثم أعد الحذف</string>
     <string name="agents_install">تثبيت</string>
     <string name="style_parallax">تأثير اختلاف المنظر للخلفية</string>
+
+    <string name="style_wallpaper_motion">حركة الخلفية</string>
+    <string name="style_wallpaper_scroll">تمرير</string>
+    <string name="style_wallpaper_fixed">ثابتة</string>
+    <string name="style_wallpaper_x">الموضع الأفقي</string>
+    <string name="style_wallpaper_y">الموضع الرأسي</string>
+    <string name="style_wallpaper_zoom">التكبير</string>
+    <string name="style_wallpaper_position_hint" formatted="false">0% = اليسار / الأعلى · 100% = اليمين / الأسفل</string>
+    <string name="style_wallpaper_scroll_hint">اختر الجزء من الصورة الذي يتحرك مع الصفحات.</string>
+    <string name="style_wallpaper_start">البداية</string>
+    <string name="style_wallpaper_middle">الوسط</string>
+    <string name="style_wallpaper_end">النهاية</string>
+    <string name="style_wallpaper_sizing">ملاءمة الصورة</string>
+    <string name="style_wallpaper_whole">الصورة كاملة</string>
+    <string name="style_wallpaper_fill">ملء الشاشة</string>
+    <string name="style_wallpaper_disabled_hint">كبّر الصورة لضبط المواضع المعطّلة. يمكنك أيضًا إعادة تعيين قيمها المحفوظة.</string>
+    <string name="style_wallpaper_loading">جارٍ تحميل الصورة…</string>
+    <string name="style_wallpaper_choose">اختر صورة لضبط تأطيرها.</string>
+    <string name="style_wallpaper_unreadable">تعذّر فتح هذه الصورة. اختر صورة أخرى.</string>
 </resources>

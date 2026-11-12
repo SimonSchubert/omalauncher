@@ -166,7 +166,7 @@
 4 app/src/main/kotlin/dev/omalauncher/widgets/WidgetPrompts.kt
 25 app/src/main/kotlin/dev/omalauncher/widgets/WidgetServices.kt
 11 app/src/main/kotlin/dev/omalauncher/widgets/render/Canvas.kt
-2 app/src/main/kotlin/dev/omalauncher/widgets/render/Frost.kt
+1 app/src/main/kotlin/dev/omalauncher/widgets/render/Frost.kt
 1 app/src/main/kotlin/dev/omalauncher/widgets/render/Inputs.kt
 1 app/src/main/kotlin/dev/omalauncher/widgets/render/Pull.kt
 9 app/src/main/kotlin/dev/omalauncher/widgets/render/Render.kt

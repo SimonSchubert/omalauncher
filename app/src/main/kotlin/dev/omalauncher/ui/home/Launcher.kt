@@ -127,12 +127,16 @@ private fun DesktopScreen(
     if (!runtime.themes.liveWallpaperActive) {
         runtime.themes.wallpaper?.let { bmp ->
             Canvas(Modifier.fillMaxSize().graphicsLayer()) {
-                val src = runtime.style.style.wallpaperFraming.crop(bmp.width, bmp.height, size.width.toInt(), size.height.toInt(), state.wallpaperOffset)
+                val placement = runtime.style.style.wallpaperFraming.placement(bmp.width.toFloat(), bmp.height.toFloat(), size.width, size.height, state.wallpaperOffset)
+                val src = placement.sourcePixels(bmp.width, bmp.height)
+                val dst = placement.destinationPixels(size.width.toInt(), size.height.toInt())
+                drawRect(Palette.background)
                 drawImage(
                     bmp,
                     srcOffset = IntOffset(src.left, src.top),
                     srcSize = IntSize(src.width, src.height),
-                    dstSize = IntSize(size.width.toInt(), size.height.toInt()),
+                    dstOffset = IntOffset(dst.left, dst.top),
+                    dstSize = IntSize(dst.width, dst.height),
                     filterQuality = FilterQuality.Medium,
                 )
             }
@@ -140,8 +144,7 @@ private fun DesktopScreen(
     }
     if (!state.faceShowing) SystemBarFrames()
     val covered = remember(state) { { state.homeCovered || runtime.widgets.openScreen != null } }
-    // What frosted nodes blur: the background drawn above, or by our live wallpaper, slid as far as the pages.
-    val backdrop = remember(runtime, state) { Backdrop({ runtime.themes.background }, { state.wallpaperOffset }, { runtime.style.style.wallpaperFraming }) }
+    val backdrop = remember(runtime, state) { Backdrop({ runtime.themes.background }, { state.wallpaperOffset }, { runtime.style.style.wallpaperFraming }, { Palette.background }) }
     CompositionLocalProvider(LocalHomeCovered provides covered, LocalBackdrop provides backdrop) {
         HomeScreen(runtime, state, Modifier.fillMaxSize())
     }

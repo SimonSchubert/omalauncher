@@ -169,4 +169,23 @@
     <string name="agents_still_running">%1$s è ancora in esecuzione: chiudilo e poi riprova a rimuoverlo</string>
     <string name="agents_install">installa</string>
     <string name="style_parallax">parallasse sfondo</string>
+
+    <string name="style_wallpaper_motion">movimento dello sfondo</string>
+    <string name="style_wallpaper_scroll">scorri</string>
+    <string name="style_wallpaper_fixed">fisso</string>
+    <string name="style_wallpaper_x">posizione orizzontale</string>
+    <string name="style_wallpaper_y">posizione verticale</string>
+    <string name="style_wallpaper_zoom">zoom</string>
+    <string name="style_wallpaper_position_hint" formatted="false">0% = sinistra / alto · 100% = destra / basso</string>
+    <string name="style_wallpaper_scroll_hint">Scegli la parte dell’immagine che scorre con le pagine.</string>
+    <string name="style_wallpaper_start">inizio</string>
+    <string name="style_wallpaper_middle">centro</string>
+    <string name="style_wallpaper_end">fine</string>
+    <string name="style_wallpaper_sizing">adattamento dell’immagine</string>
+    <string name="style_wallpaper_whole">immagine intera</string>
+    <string name="style_wallpaper_fill">riempi</string>
+    <string name="style_wallpaper_disabled_hint">Ingrandisci per regolare le posizioni disattivate. Puoi comunque ripristinare i valori salvati.</string>
+    <string name="style_wallpaper_loading">Caricamento dell’immagine…</string>
+    <string name="style_wallpaper_choose">Scegli un’immagine per regolarne l’inquadratura.</string>
+    <string name="style_wallpaper_unreadable">Impossibile aprire questa immagine. Scegline un’altra.</string>
 </resources>

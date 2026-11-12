@@ -165,4 +165,23 @@
     <string name="agents_still_running">%1$s はまだ実行中です。閉じてから、もう一度削除してください</string>
     <string name="agents_install">インストール</string>
     <string name="style_parallax">壁紙の視差効果</string>
+
+    <string name="style_wallpaper_motion">壁紙の動き</string>
+    <string name="style_wallpaper_scroll">スクロール</string>
+    <string name="style_wallpaper_fixed">固定</string>
+    <string name="style_wallpaper_x">水平方向の位置</string>
+    <string name="style_wallpaper_y">垂直方向の位置</string>
+    <string name="style_wallpaper_zoom">拡大率</string>
+    <string name="style_wallpaper_position_hint" formatted="false">0% = 左 / 上 · 100% = 右 / 下</string>
+    <string name="style_wallpaper_scroll_hint">ページに合わせて動かす範囲を選んでください。</string>
+    <string name="style_wallpaper_start">開始</string>
+    <string name="style_wallpaper_middle">中央</string>
+    <string name="style_wallpaper_end">終了</string>
+    <string name="style_wallpaper_sizing">画像の表示方法</string>
+    <string name="style_wallpaper_whole">画像全体</string>
+    <string name="style_wallpaper_fill">画面いっぱい</string>
+    <string name="style_wallpaper_disabled_hint">拡大すると、無効になっている位置を調整できます。保存した値はいつでもリセットできます。</string>
+    <string name="style_wallpaper_loading">画像を読み込んでいます…</string>
+    <string name="style_wallpaper_choose">表示位置を調整する画像を選んでください。</string>
+    <string name="style_wallpaper_unreadable">この画像を開けませんでした。別の画像を選んでください。</string>
 </resources>

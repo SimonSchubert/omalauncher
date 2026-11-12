@@ -202,4 +202,23 @@
     <string name="agents_still_running">%1$s vẫn đang chạy: đóng nó rồi gỡ lại</string>
     <string name="agents_install">cài đặt</string>
     <string name="style_parallax">hiệu ứng thị sai hình nền</string>
+
+    <string name="style_wallpaper_motion">chuyển động hình nền</string>
+    <string name="style_wallpaper_scroll">cuộn</string>
+    <string name="style_wallpaper_fixed">cố định</string>
+    <string name="style_wallpaper_x">vị trí ngang</string>
+    <string name="style_wallpaper_y">vị trí dọc</string>
+    <string name="style_wallpaper_zoom">thu phóng</string>
+    <string name="style_wallpaper_position_hint" formatted="false">0% = trái / trên · 100% = phải / dưới</string>
+    <string name="style_wallpaper_scroll_hint">Chọn phần ảnh sẽ di chuyển theo các trang.</string>
+    <string name="style_wallpaper_start">bắt đầu</string>
+    <string name="style_wallpaper_middle">giữa</string>
+    <string name="style_wallpaper_end">kết thúc</string>
+    <string name="style_wallpaper_sizing">căn kích thước ảnh</string>
+    <string name="style_wallpaper_whole">toàn bộ ảnh</string>
+    <string name="style_wallpaper_fill">lấp đầy</string>
+    <string name="style_wallpaper_disabled_hint">Phóng to để chỉnh các vị trí đang bị vô hiệu hóa. Bạn vẫn có thể đặt lại các giá trị đã lưu.</string>
+    <string name="style_wallpaper_loading">Đang tải ảnh…</string>
+    <string name="style_wallpaper_choose">Chọn ảnh để điều chỉnh khung hình.</string>
+    <string name="style_wallpaper_unreadable">Không thể mở ảnh này. Hãy chọn ảnh khác.</string>
 </resources>
