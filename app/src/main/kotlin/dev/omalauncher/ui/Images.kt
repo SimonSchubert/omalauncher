@@ -110,19 +110,3 @@ fun decodeForScreen(
         }
     }.getOrNull()
 }
-
-fun wallpaperCrop(
-    bmpW: Int,
-    bmpH: Int,
-    w: Int,
-    h: Int,
-    offset: Float,
-): Rect {
-    val scale = maxOf(w.toFloat() / bmpW, h.toFloat() / bmpH)
-    val srcW = (w / scale).toInt()
-    val srcH = (h / scale).toInt()
-    val travel = minOf(bmpW - srcW, srcW / 2)
-    val left = (bmpW - srcW - travel) / 2 + (travel * offset.coerceIn(0f, 1f)).roundToInt()
-    val top = (bmpH - srcH) / 2
-    return Rect(left, top, left + srcW, top + srcH)
-}
