@@ -12,7 +12,6 @@ import kotlin.math.abs
 
 internal enum class TerminalDrag { Waiting, Scroll, PassThrough }
 
-/** Decide once, after slop, without stealing a sideways swipe or an arrangement long press. */
 internal fun terminalDrag(
     dx: Float,
     dy: Float,
@@ -26,10 +25,6 @@ internal fun terminalDrag(
     else -> TerminalDrag.PassThrough
 }
 
-/**
- * On the terminal's container, not its overlay: the initial pass also sees presses over the
- * Android TextureView. Only an unfocused terminal uses this. Its keyboard focus never changes.
- */
 internal fun Modifier.terminalScrollInput(
     wm: WindowManager,
     window: XdgToplevel,
@@ -70,7 +65,6 @@ internal fun Modifier.terminalScrollInput(
                         }
                     }
                 }
-                // Before the pager/drawer see a move, cancel their drag and the overlay's tap.
                 change.consume()
                 if (touch) {
                     val logical = delta / hit.scale
@@ -81,7 +75,6 @@ internal fun Modifier.terminalScrollInput(
                 last = change.position
             }
         } finally {
-            // Also runs when the page, window or modifier disappears during the gesture.
             if (scrolling) {
                 if (touch) wm.touchUp(id) else wm.scrollStop()
             }

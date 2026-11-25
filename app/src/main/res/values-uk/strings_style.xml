@@ -106,6 +106,8 @@
     <string name="style_terminal_hint">для терміналів, відкритих відтепер · інші шрифти через pacman, як-от ttf-cascadia-code</string>
     <string name="style_keyboard_suggestions">підказки клавіатури</string>
     <string name="style_keyboard_suggestions_hint">підказки, безперервне введення і диктування; текст потрапляє в термінал по одному слову · з наступного відкриття клавіатури</string>
+    <string name="style_terminal_scroll">прокручування без клавіатури</string>
+    <string name="style_terminal_scroll_hint">вертикальне перетягування прокручує неактивний термінал, не відкриваючи клавіатуру; бокові свайпи, як і раніше, гортають сторінки</string>
     <string name="style_keyboard_button">кнопка клавіатури</string>
     <string name="style_keyboard_button_hint">⌨ у кутку терміналів і застосунків Linux · без неї клавіатуру відкриває дотик до рядка з курсором</string>
     <string name="style_terminal_opens_in">відкривати в</string>

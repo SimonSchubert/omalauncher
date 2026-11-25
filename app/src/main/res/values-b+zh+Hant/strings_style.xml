@@ -106,6 +106,8 @@
     <string name="style_terminal_hint">對之後開啟的終端機生效 · 用 pacman 安裝更多字型，比如 ttf-cascadia-code</string>
     <string name="style_keyboard_suggestions">鍵盤建議</string>
     <string name="style_keyboard_suggestions_hint">支援建議、滑動輸入和語音輸入；文字按詞送到終端機 · 下次開啟鍵盤時生效</string>
+    <string name="style_terminal_scroll">不開啟鍵盤即可捲動</string>
+    <string name="style_terminal_scroll_hint">在未取得焦點的終端機上垂直拖曳即可捲動，不會開啟鍵盤；左右滑動仍可翻頁</string>
     <string name="style_keyboard_button">鍵盤按鈕</string>
     <string name="style_keyboard_button_hint">終端機和 Linux 應用程式角落的 ⌨ · 隱藏後，輕觸游標所在的行即可開啟鍵盤</string>
     <string name="style_terminal_opens_in">開啟方式</string>

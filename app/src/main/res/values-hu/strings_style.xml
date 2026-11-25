@@ -100,6 +100,8 @@
     <string name="style_terminal_hint">a mostantól megnyitott terminálokban · továbbiak a pacmannel, például ttf-cascadia-code</string>
     <string name="style_keyboard_suggestions">javaslatok gépeléskor</string>
     <string name="style_keyboard_suggestions_hint">javaslatok, csúsztatásos bevitel és diktálás; a szöveg szavanként jut el a terminálba · a billentyűzet következő megnyitásától</string>
+    <string name="style_terminal_scroll">görgetés billentyűzet nélkül</string>
+    <string name="style_terminal_scroll_hint">függőleges húzással a billentyűzet megnyitása nélkül görgetheted az inaktív terminált, vízszintes húzással továbbra is lapozhatsz</string>
     <string name="style_keyboard_button">billentyűzet gombja</string>
     <string name="style_keyboard_button_hint">a ⌨ a terminálok és a linuxos alkalmazások sarkában · nélküle a kurzor sorára koppintva nyílik meg a billentyűzet</string>
     <string name="style_terminal_opens_in">megnyitás ebben</string>

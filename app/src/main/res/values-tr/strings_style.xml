@@ -106,6 +106,8 @@
     <string name="style_terminal_hint">bundan sonra açılan terminaller · pacman ile daha fazlası, örneğin ttf-cascadia-code</string>
     <string name="style_keyboard_suggestions">klavye önerileri</string>
     <string name="style_keyboard_suggestions_hint">öneriler, kaydırarak yazma ve dikte; metin terminale kelime kelime ulaşır · klavyenin bir sonraki açılışından itibaren</string>
+    <string name="style_terminal_scroll">klavyesiz kaydırma</string>
+    <string name="style_terminal_scroll_hint">dikey sürükleme, etkin olmayan terminali klavyeyi açmadan kaydırır; yana kaydırma yine sayfaları çevirir</string>
     <string name="style_keyboard_button">klavye düğmesi</string>
     <string name="style_keyboard_button_hint">terminallerin ve Linux uygulamalarının köşesindeki ⌨ · o olmadan, klavyeyi açmak için imlecin satırına dokun</string>
     <string name="style_terminal_opens_in">açıldığı yer</string>

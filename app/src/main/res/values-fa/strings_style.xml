@@ -127,6 +127,8 @@
     <string name="style_terminal_hint">برای ترمینال‌هایی که از این پس باز می‌شوند · فونت‌های بیشتر با pacman، مثل ttf-cascadia-code</string>
     <string name="style_keyboard_suggestions">پیشنهادهای صفحه‌کلید</string>
     <string name="style_keyboard_suggestions_hint">پیشنهادها، تایپ لغزشی و تایپ صوتی؛ متن واژه‌به‌واژه به ترمینال می‌رسد · از دفعه بعد که صفحه‌کلید باز شود</string>
+    <string name="style_terminal_scroll">پیمایش بدون صفحه‌کلید</string>
+    <string name="style_terminal_scroll_hint">با کشیدن عمودی در پایانهٔ غیرفعال بدون باز شدن صفحه‌کلید پیمایش کنید؛ با کشیدن افقی همچنان بین صفحه‌ها جابه‌جا شوید</string>
     <string name="style_keyboard_button">دکمه صفحه‌کلید</string>
     <string name="style_keyboard_button_hint">دکمه ⌨ در گوشه ترمینال‌ها و برنامه‌های Linux · بدون آن، برای باز کردن صفحه‌کلید روی سطر مکان‌نما بزن</string>
     <string name="style_terminal_opens_in">باز شدن در</string>

@@ -106,6 +106,8 @@
     <string name="style_terminal_hint">terminais abertos a partir de agora · mais com o pacman, como ttf-cascadia-code</string>
     <string name="style_keyboard_suggestions">sugestões do teclado</string>
     <string name="style_keyboard_suggestions_hint">sugestões, digitação por deslizar e ditado; o texto chega ao terminal palavra por palavra · a partir da próxima vez que o teclado abrir</string>
+    <string name="style_terminal_scroll">rolar sem teclado</string>
+    <string name="style_terminal_scroll_hint">arrastar na vertical rola um terminal sem foco sem abrir o teclado; deslizar para o lado continua a mudar de página</string>
     <string name="style_keyboard_button">botão do teclado</string>
     <string name="style_keyboard_button_hint">o ⌨ no canto dos terminais e apps Linux · sem ele, toque na linha do cursor para abrir o teclado</string>
     <string name="style_terminal_opens_in">abre no</string>

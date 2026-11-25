@@ -127,6 +127,8 @@
     <string name="style_terminal_hint">terminale otwierane od teraz · więcej przez pacman, np. ttf-cascadia-code</string>
     <string name="style_keyboard_suggestions">podpowiedzi klawiatury</string>
     <string name="style_keyboard_suggestions_hint">podpowiedzi, pisanie gestami i dyktowanie; tekst trafia do terminala po jednym słowie · od następnego otwarcia klawiatury</string>
+    <string name="style_terminal_scroll">przewijanie bez klawiatury</string>
+    <string name="style_terminal_scroll_hint">przesuń palcem w pionie, by przewinąć nieaktywny terminal bez otwierania klawiatury; ruch w poziomie nadal zmienia stronę</string>
     <string name="style_keyboard_button">przycisk klawiatury</string>
     <string name="style_keyboard_button_hint">⌨ w rogu terminali i aplikacji Linux · bez niego dotknij wiersza z kursorem, aby otworzyć klawiaturę</string>
     <string name="style_terminal_opens_in">otwieraj w</string>

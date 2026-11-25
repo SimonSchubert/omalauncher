@@ -45,6 +45,7 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.findViewTreeLifecycleOwner
 import dev.omalauncher.Runtime
 import dev.omalauncher.linux.TerminalFont
+import dev.omalauncher.theme.Style
 import dev.omalauncher.linux.shellQuote
 import dev.omalauncher.wayland.WindowRenderer
 import dev.omalauncher.wayland.XdgToplevel
@@ -53,6 +54,7 @@ import java.util.Collections
 import java.util.WeakHashMap
 import dev.omalauncher.ui.EmbeddedBrowser
 import dev.omalauncher.ui.KeyboardSink
+import dev.omalauncher.ui.LauncherStyle
 import dev.omalauncher.ui.Mono
 import dev.omalauncher.ui.Palette
 import dev.omalauncher.ui.TextSize
@@ -371,7 +373,7 @@ fun TerminalView(
         back.requestFocus()
     }
     DisposableEffect(term) { onDispose { if (tiles.active === term) tiles.deactivate() } }
-    val scroll = if (interactive && !active && window != null) Modifier.terminalScrollInput(tiles.windowManager, window) else Modifier
+    val scroll = if (interactive && !active && window != null && LauncherStyle.style[Style.TERMINAL_SCROLL_UNFOCUSED]) Modifier.terminalScrollInput(tiles.windowManager, window) else Modifier
     Box(modifier.onGloballyPositioned { term.bounds = it.boundsInWindow().translate(0f, tiles.lift) }.then(scroll)) {
         AndroidView(
             factory = { EmbeddedWindowView(it, tiles) },

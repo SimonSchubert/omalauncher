@@ -100,6 +100,8 @@
     <string name="style_terminal_hint">มีผลกับเทอร์มินัลที่เปิดตั้งแต่นี้ไป · ติดตั้งเพิ่มได้ด้วย pacman เช่น ttf-cascadia-code</string>
     <string name="style_keyboard_suggestions">คำแนะนำของแป้นพิมพ์</string>
     <string name="style_keyboard_suggestions_hint">คำแนะนำ การพิมพ์ด้วยการลากนิ้ว และการป้อนตามคำบอก ข้อความจะส่งถึงเทอร์มินัลทีละคำ · มีผลเมื่อเปิดแป้นพิมพ์ครั้งถัดไป</string>
+    <string name="style_terminal_scroll">เลื่อนโดยไม่เปิดแป้นพิมพ์</string>
+    <string name="style_terminal_scroll_hint">ลากขึ้นลงเพื่อเลื่อนเทอร์มินัลที่ไม่ได้โฟกัสโดยไม่เปิดแป้นพิมพ์ ปัดซ้ายขวาเพื่อเปลี่ยนหน้าได้ตามเดิม</string>
     <string name="style_keyboard_button">ปุ่มแป้นพิมพ์</string>
     <string name="style_keyboard_button_hint">ปุ่ม ⌨ ที่มุมของเทอร์มินัลและแอป Linux · หากไม่มี ให้แตะบรรทัดของเคอร์เซอร์เพื่อเปิดแป้นพิมพ์</string>
     <string name="style_terminal_opens_in">เปิดใน</string>
