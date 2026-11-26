@@ -137,7 +137,8 @@ internal val SINCE =
         mapOf("volume(\"request\")" to 25) +
         mapOf("appAction(\"voice\")" to 26) +
         mapOf("Input.font" to 29) +
-        listOf("android.calls", "calls").associateWith { 29 }
+        listOf("android.calls", "calls").associateWith { 29 } +
+        mapOf("paste" to 29)
 
 internal const val RTL_LEVEL = 27
 
@@ -262,6 +263,8 @@ internal class Words(
     val numbers: Boolean = false,
     val forms: Map<String, Pair<IntRange, String>> = emptyMap(),
 )
+
+internal val PASTE_HANDLERS = setOf("onTap", "onLongPress")
 
 internal val CALL_HANDLERS = setOf("onTap", "onLongPress")
 

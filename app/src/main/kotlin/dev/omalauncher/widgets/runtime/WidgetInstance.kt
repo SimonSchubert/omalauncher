@@ -160,6 +160,8 @@ interface Services {
         done: (Value) -> Unit,
     ) = done(Lst(emptyList()))
 
+    fun clipboardText(): String = ""
+
     fun act(
         name: String,
         args: List<Value>,
@@ -471,6 +473,11 @@ class WidgetInstance(
         key: String,
         slot: Int,
     ) = services.shortcuts(key) { list -> write(slot, list) }
+
+    override fun pasteInto(slot: Int) {
+        if (inTrigger) return report("paste() works in a handler of a touch like onTap, not in a trigger")
+        write(slot, Str(services.clipboardText()))
+    }
 
     private val posts = java.util.concurrent.ConcurrentHashMap<Int, Int>()
 
