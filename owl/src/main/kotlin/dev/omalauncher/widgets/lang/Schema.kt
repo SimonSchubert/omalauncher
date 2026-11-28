@@ -136,7 +136,8 @@ internal val SINCE =
         listOf(STRIP_FILE, "android.strip", "Row.scroll").associateWith { 24 } +
         mapOf("volume(\"request\")" to 25) +
         mapOf("appAction(\"voice\")" to 26) +
-        mapOf("Input.font" to 29)
+        mapOf("Input.font" to 29) +
+        listOf("android.calls", "calls").associateWith { 29 }
 
 internal const val RTL_LEVEL = 27
 
@@ -251,9 +252,9 @@ internal val TRIGGER_PARAMS = mapOf("on" to listOf("value", "old"))
 val SPEECH_ANYWHERE = setOf("stop", "cancel")
 
 /** Asked for only from a tap, never a press or a trigger: the compiler and WidgetInstance both check. */
-val ASKS = setOf("location", "calendar", "airpods", "volume")
+val ASKS = setOf("location", "calendar", "airpods", "volume", "calls")
 
-internal val ANDROID = setOf("battery", "device", "media", "notifications", "volume", "system", "network", "power", "sim", "alarm", "modes", "apps", "agents", "recent", "drawer", "modifiers", "speech", "location", "airpods", "calendar", "motion", "strip")
+internal val ANDROID = setOf("battery", "device", "media", "notifications", "volume", "system", "network", "power", "sim", "alarm", "modes", "apps", "agents", "recent", "drawer", "modifiers", "speech", "location", "airpods", "calendar", "motion", "strip", "calls")
 
 internal class Words(
     val words: Set<String>,
@@ -261,6 +262,12 @@ internal class Words(
     val numbers: Boolean = false,
     val forms: Map<String, Pair<IntRange, String>> = emptyMap(),
 )
+
+internal val CALL_HANDLERS = setOf("onTap", "onLongPress")
+
+internal val DELETE_HANDLERS = setOf("onTap", "onLongPress", "onDragEnd")
+
+internal const val CALLS_COMMAND = "read the phone's calls and contacts, once you allow it"
 
 internal const val AIRPODS_COMMAND = "read and change the AirPods connected to the phone over Bluetooth, once you allow it"
 
@@ -319,6 +326,20 @@ internal val ACTION_WORDS =
                 setOf("request", "open"),
                 "calendar takes request or open; the events are in source x = android.calendar",
                 forms = mapOf("request" to (1..1 to "calendar(\"request\")"), "open" to (1..2 to "calendar(\"open\"), or calendar(\"open\", event)")),
+            ),
+        "calls" to
+            Words(
+                setOf("request", "call", "open", "contact", "delete", "undo"),
+                "calls takes request, call, open, contact, delete or undo; the calls and contacts are in source x = android.calls",
+                forms =
+                    mapOf(
+                        "request" to (1..1 to "calls(\"request\")"),
+                        "call" to (2..2 to "calls(\"call\", number), or calls(\"call\", entry)"),
+                        "open" to (2..2 to "calls(\"open\", entry)"),
+                        "contact" to (2..2 to "calls(\"contact\", entry), or calls(\"contact\", number)"),
+                        "delete" to (2..2 to "calls(\"delete\", entry)"),
+                        "undo" to (1..1 to "calls(\"undo\")"),
+                    ),
             ),
         "web" to setOf("back", "forward", "reload", "stop").let { Words(it, "web takes ${it.joinToString()}") },
         "airpods" to

@@ -47,4 +47,4 @@ higher than the file needs only shuts out older launchers: a store widget at the
 - **26**: `appAction("voice", key)`, an owl app changed by talking to the agent in Voice
 - **27**: a file whose `strings` has a set for a right-to-left language (`ar`, `fa`, `he`, `ur` and the others docs/declarations.md lists) is laid out right to left on a phone in that language; see Right to left in docs/declarations.md
 - **28**: 4000 drawing calls per frame and 64 images on show at once, where launchers before it stop at 2000 and 32 (see Limits in README.md); no new names
-- **29**: Input's `font`
+- **29**: Input's `font`, `android.calls` and `calls`

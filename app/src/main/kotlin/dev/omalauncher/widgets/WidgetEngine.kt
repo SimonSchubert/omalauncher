@@ -123,6 +123,8 @@ class WidgetEngine(
 
     val volume get() = services.volume
 
+    val calls get() = services.calls
+
     /** android.media and android.modes' Do Not Disturb switch need notification access. */
     val media get() = services.media
 

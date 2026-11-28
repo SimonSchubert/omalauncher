@@ -106,6 +106,14 @@ class WidgetAsks(
     private val place = AskPermission(activity, Manifest.permission.ACCESS_COARSE_LOCATION, orSettings = true)
     private val calendar = AskPermission(activity, Manifest.permission.READ_CALENDAR, orSettings = true)
 
+    // calls("request") asks for the three one after another; the two the app's lists need open settings once Android won't ask.
+    private val callLog = AskPermission(activity, Manifest.permission.READ_CALL_LOG, orSettings = true)
+    private val contacts = AskPermission(activity, Manifest.permission.READ_CONTACTS, orSettings = true)
+    private val calling = AskPermission(activity, Manifest.permission.CALL_PHONE)
+
+    // calls("delete") on one of the phone's own calls asks for this the first time (Android mostly allows it with reading).
+    private val callLogWrite = AskPermission(activity, Manifest.permission.WRITE_CALL_LOG, orSettings = true)
+
     // Asked for only from Android 12 on: before it, an install-time permission covers AirPods, which then never ask.
     @SuppressLint("InlinedApi")
     private val bluetooth = AskPermission(activity, Manifest.permission.BLUETOOTH_CONNECT, orSettings = true)
@@ -120,6 +128,19 @@ class WidgetAsks(
         runtime.widgets.airpods.recheck()
         runtime.widgets.volume.ask = bluetooth::ask
         runtime.widgets.volume.recheck()
+        runtime.widgets.calls.ask = ::askCalls
+        runtime.widgets.calls.recheck()
+    }
+
+    private fun askCalls(
+        permission: String,
+        then: (Boolean) -> Unit,
+    ) = when (permission) {
+        Manifest.permission.READ_CALL_LOG -> callLog.ask(then)
+        Manifest.permission.READ_CONTACTS -> contacts.ask(then)
+        Manifest.permission.CALL_PHONE -> calling.ask(then)
+        Manifest.permission.WRITE_CALL_LOG -> callLogWrite.ask(then)
+        else -> then(false)
     }
 
     fun paused(runtime: Runtime) {
@@ -128,5 +149,6 @@ class WidgetAsks(
         runtime.calendar.ask = null
         runtime.widgets.airpods.ask = null
         runtime.widgets.volume.ask = null
+        runtime.widgets.calls.ask = null
     }
 }

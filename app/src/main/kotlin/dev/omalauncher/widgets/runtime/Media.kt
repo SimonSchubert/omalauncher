@@ -51,6 +51,7 @@ class MediaListener : NotificationListenerService() {
     override fun onListenerConnected() {
         connected = this
         NotificationDots.connected(this)
+        VoipCalls.connected(this)
         changes.update { it + 1 }
     }
 
@@ -64,6 +65,7 @@ class MediaListener : NotificationListenerService() {
         rankingMap: RankingMap?,
     ) {
         if (sbn != null && rankingMap != null) NotificationDots.posted(this, sbn, rankingMap)
+        if (sbn != null) VoipCalls.posted(this, sbn)
         changes.update { it + 1 }
     }
 
@@ -72,6 +74,7 @@ class MediaListener : NotificationListenerService() {
         rankingMap: RankingMap?,
     ) {
         if (sbn != null) NotificationDots.removed(sbn.key)
+        if (sbn != null) VoipCalls.removed(this, sbn)
         changes.update { it + 1 }
     }
 
