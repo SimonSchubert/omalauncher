@@ -34,6 +34,7 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.node.ModifierNodeElement
 import androidx.compose.ui.viewinterop.AndroidView
 import dev.omalauncher.BuildConfig
 import dev.omalauncher.system.openUrl
@@ -201,6 +202,26 @@ class EmbeddedBrowser internal constructor(
         v.clearFocus()
         // A page's own field would otherwise leave the keyboard up over a tile that isn't typing any more.
         v.context.getSystemService(InputMethodManager::class.java).hideSoftInputFromWindow(v.windowToken, 0)
+    }
+
+    /**
+     * The tile is leaving the window: a page with the focus lets go of it now, and Android doesn't look for another.
+     * Left to the holder's removal, Android looks from the middle of Compose taking the tile apart, and Compose's
+     * search for it can lay out the home pages again with nodes in them already detached, which throws ("LayoutNode
+     * should be attached to an owner"). The root holds its views' focus back while the page lets go, in touch mode
+     * or not.
+     */
+    internal fun leaving() {
+        val v = view ?: return
+        if (!v.hasFocus()) return
+        val root = v.rootView as? ViewGroup
+        val was = root?.descendantFocusability
+        root?.descendantFocusability = ViewGroup.FOCUS_BLOCK_DESCENDANTS
+        try {
+            v.clearFocus()
+        } finally {
+            if (root != null && was != null) root.descendantFocusability = was
+        }
     }
 
     /** Loads [link], or the node's own url with none; what [attach] does the first time. */
@@ -417,6 +438,32 @@ internal class TileWebView(
     override fun dispatchTouchEvent(event: MotionEvent): Boolean = !inert && super.dispatchTouchEvent(event)
 }
 
+/**
+ * Tells [browser] its tile is [EmbeddedBrowser.leaving]. A node's modifiers are detached before its children, so this
+ * runs before the holder below is taken out of the window; a DisposableEffect or the AndroidView's onRelease runs after.
+ */
+private class LeavingElement(
+    private val browser: EmbeddedBrowser,
+) : ModifierNodeElement<LeavingNode>() {
+    override fun create() = LeavingNode(browser)
+
+    override fun update(node: LeavingNode) {
+        node.browser = browser
+    }
+
+    override fun equals(other: Any?) = other is LeavingElement && other.browser === browser
+
+    override fun hashCode() = System.identityHashCode(browser)
+}
+
+private class LeavingNode(
+    var browser: EmbeddedBrowser,
+) : Modifier.Node() {
+    override fun onDetach() {
+        browser.leaving()
+    }
+}
+
 /** The tile's content: the page, filling the tile. Its handlers are the node's, run as the page changes. */
 @Composable
 fun BrowserView(
@@ -444,7 +491,11 @@ fun BrowserView(
     // keep them, or leave the home screen lifted for a tile that no longer shows.
     DisposableEffect(tiles, browser) { onDispose { if (tiles != null && tiles.browser === browser) tiles.deactivate() } }
     val background = Palette.background
-    Box(modifier.onGloballyPositioned { browser.bounds = it.boundsInWindow().translate(0f, tiles?.lift ?: 0f) }) {
+    Box(
+        modifier
+            .onGloballyPositioned { browser.bounds = it.boundsInWindow().translate(0f, tiles?.lift ?: 0f) }
+            .then(LeavingElement(browser)),
+    ) {
         // Keyed on the page itself: a tile rebuilt for a new url is a holder of its own, and the same page keeps
         // the view it already has (and the scroll and history in it) instead of a holder swapping views under it.
         key(browser) {
