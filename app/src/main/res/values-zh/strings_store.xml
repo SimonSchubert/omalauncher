@@ -58,6 +58,10 @@
     <string name="store_badge_new">新</string>
 
     <string name="store_needs_newer_detail">需要新版启动器（owl %1$d）；更新启动器后即可安装</string>
+    <string name="store_ai_rating">AI 评分</string>
+    <string name="store_ai_rating_how">这不是用户评价。Claude 多次将它与商店中的其他项并排比较,每次选出哪个看起来更精致、你更愿意继续使用哪个。这些选择给整个商店排序:最好的得 5.0 星,最后的得 3.8 星。</string>
+    <string name="store_ai_rating_close">关闭</string>
+    <string name="store_ai_stars">AI 评分:5 星中的 %1$s 星</string>
     <string name="store_may_have_changes">它可能包含你的修改，更新会覆盖这些修改</string>
     <string name="store_you_changed">你修改过它，更新会覆盖你的修改</string>
     <string name="store_update_anyway">仍然更新 %1$s → %2$s</string>

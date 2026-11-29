@@ -54,6 +54,10 @@ data class CatalogEntry(
      * [requires], [commands] and [owl] cover them too. Launchers from before pages install only [path].
      */
     val pages: List<FacePage> = emptyList(),
+    /** Its rating on the Elo scale (1500 is average) from the store repo's AI ranking (rank.txt, rank-apps.txt); null when unrated. */
+    val elo: Int? = null,
+    /** [elo] as the store shows it, 3.8 to 5 in tenths by where it places in its catalog ([Catalog.stars]); null when unrated. */
+    val stars: Double? = null,
 ) {
     /** The preview drawn in [theme], or the default one. */
     fun previewFor(theme: String?) = themePreviews[theme] ?: preview
@@ -158,6 +162,8 @@ object Catalog {
                 (f["screens"] as? Obj)?.fields.orEmpty().mapValues { (_, v) -> (v as? Lst)?.items.orEmpty().mapNotNull { (it as? Str)?.v } }
                     .filterValues { it.isNotEmpty() },
             pages = pages,
+            elo = f["elo"]?.num()?.toInt(),
+            stars = f["stars"]?.num()?.takeIf { it in 0.0..5.0 },
         )
     }
 
@@ -182,6 +188,27 @@ object Catalog {
             }
         }
         return entries.sortedWith(compareBy(rank, { it.name }))
+    }
+
+    /**
+     * The ratings in a rank file (rank.txt, rank-apps.txt): one id per line, best first, with its Elo as a
+     * comment, `author/name  # 2204`. Lines without one are left out.
+     */
+    fun elos(rank: String): Map<String, Int> =
+        rank.lines().mapNotNull { line ->
+            val id = line.substringBefore('#').trim().takeIf { it.isNotEmpty() && '#' in line } ?: return@mapNotNull null
+            line.substringAfter('#').trim().toIntOrNull()?.let { id to it }
+        }.toMap()
+
+    /**
+     * Stars for [elos] by place, best first: the best gets 5.0, the last 3.8, and those between are spread evenly
+     * over that, in tenths. Elo only means something next to the others, and its spread grows with every vote, so
+     * the stars go by place, not by points. Everything in the store passed review, so none gets fewer than 3.8.
+     */
+    fun stars(elos: Map<String, Int>): Map<String, Double> {
+        val best = elos.entries.sortedByDescending { it.value }
+        val last = (best.size - 1).coerceAtLeast(1)
+        return best.withIndex().associate { (i, e) -> e.key to Math.round((5.0 - 1.2 * i / last) * 10) / 10.0 }
     }
 
     /** A catalog of [entries]: index.json lists widgets under `widgets`, apps.json apps under `apps`. */
@@ -218,6 +245,8 @@ object Catalog {
                 sb.append(e.screens.entries.joinToString(",") { (t, l) -> "\n        ${q(t)}: [${l.joinToString(", ") { q(it) }}]" })
                 sb.append("\n      }")
             }
+            e.elo?.let { sb.append(",\n      \"elo\": $it") }
+            e.stars?.let { sb.append(",\n      \"stars\": $it") }
             if (e.pages.isNotEmpty()) {
                 sb.append(",\n      \"pages\": [")
                 sb.append(e.pages.joinToString(",") { "\n        {\"path\": ${q(it.path)}, \"sha256\": ${q(it.sha256)}}" })

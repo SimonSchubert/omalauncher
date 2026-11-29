@@ -80,6 +80,10 @@
 
     <!-- An entry's page. %1$d is the version of the widget language it needs. -->
     <string name="store_needs_newer_detail">cần launcher mới hơn (owl %1$d); cập nhật launcher để cài đặt</string>
+    <string name="store_ai_rating">điểm AI</string>
+    <string name="store_ai_rating_how">Đây không phải đánh giá của người dùng. Claude đã nhiều lần xem mục này cạnh các mục khác trong cửa hàng và mỗi lần chọn cái nào trông chỉn chu hơn và cái nào bạn muốn tiếp tục dùng hơn. Những lựa chọn đó xếp hạng toàn bộ cửa hàng: tốt nhất được 5,0 sao và cuối cùng được 3,8.</string>
+    <string name="store_ai_rating_close">đóng</string>
+    <string name="store_ai_stars">điểm AI: %1$s trên 5 sao</string>
     <string name="store_may_have_changes">có thể có thay đổi của bạn, và cập nhật sẽ thay thế chúng</string>
     <string name="store_you_changed">bạn đã chỉnh sửa nó, và cập nhật sẽ thay thế thay đổi của bạn</string>
     <!-- %1$s is the installed version, %2$s the new one. -->

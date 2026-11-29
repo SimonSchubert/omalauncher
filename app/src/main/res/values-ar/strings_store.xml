@@ -83,6 +83,10 @@
 
     <!-- An entry's page. %1$d is the version of the widget language it needs. -->
     <string name="store_needs_newer_detail">بحاجة إلى مشغّل أحدث (⁨owl %1$d⁩)؛ حدّث المشغّل للتثبيت</string>
+    <string name="store_ai_rating">تقييم الذكاء الاصطناعي</string>
+    <string name="store_ai_rating_how">ليست مراجعات من أشخاص. عُرض هذا على Claude بجانب عناصر أخرى من المتجر مرات عديدة، وفي كل مرة اختار أيها يبدو أكثر إتقانًا وأيها تفضّل الاستمرار في استخدامه. هذه الاختيارات ترتّب المتجر كله: الأفضل يحصل على 5.0 نجوم والأخير على 3.8.</string>
+    <string name="store_ai_rating_close">إغلاق</string>
+    <string name="store_ai_stars">تقييم الذكاء الاصطناعي: %1$s من 5 نجوم</string>
     <string name="store_may_have_changes">ربما أجريت تعديلات هنا، والتحديث يستبدلها</string>
     <string name="store_you_changed">أجريت تعديلات هنا، والتحديث يستبدلها</string>
     <!-- %1$s is the installed version, %2$s the new one. -->

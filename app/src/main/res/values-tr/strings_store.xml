@@ -58,6 +58,10 @@
     <string name="store_badge_new">yeni</string>
 
     <string name="store_needs_newer_detail">daha yeni bir başlatıcı gerekiyor (owl %1$d); yüklemek için başlatıcıyı güncelle</string>
+    <string name="store_ai_rating">yapay zekâ puanı</string>
+    <string name="store_ai_rating_how">Bunlar kişilerin yorumları değil. Claude bunu mağazadaki diğerlerinin yanında defalarca gördü ve her seferinde hangisinin daha özenli göründüğünü ve hangisini kullanmaya devam etmeyi tercih edeceğini seçti. Bu seçimler tüm mağazayı sıralar: en iyisi 5,0 yıldız, sonuncusu 3,8 alır.</string>
+    <string name="store_ai_rating_close">kapat</string>
+    <string name="store_ai_stars">yapay zekâ puanı: 5 üzerinden %1$s yıldız</string>
     <string name="store_may_have_changes">senin değişikliklerini içeriyor olabilir; güncellersen bunların üzerine yazılır</string>
     <string name="store_you_changed">bunu değiştirdin; güncellersen değişikliklerinin üzerine yazılır</string>
     <string name="store_update_anyway">yine de güncelle %1$s → %2$s</string>

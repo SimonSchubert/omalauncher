@@ -79,6 +79,10 @@
 
     <!-- An entry's page. %1$d is the version of the widget language it needs. -->
     <string name="store_needs_newer_detail">لانچر جدیدتری می‌خواهد (⁨owl %1$d⁩)؛ برای نصبش لانچر را به‌روز کنید</string>
+    <string name="store_ai_rating">امتیاز هوش مصنوعی</string>
+    <string name="store_ai_rating_how">این نظر کاربران نیست. Claude این مورد را بارها کنار موارد دیگر فروشگاه دید و هر بار انتخاب کرد کدام آراسته‌تر به نظر می‌رسد و کدام را ترجیح می‌دهید به استفاده از آن ادامه دهید. این انتخاب‌ها کل فروشگاه را رتبه‌بندی می‌کنند: بهترین ۵٫۰ ستاره و آخرین ۳٫۸ می‌گیرد.</string>
+    <string name="store_ai_rating_close">بستن</string>
+    <string name="store_ai_stars">امتیاز هوش مصنوعی: %1$s از ۵ ستاره</string>
     <string name="store_may_have_changes">شاید تغییرهای شما را داشته باشد و به‌روزرسانی آن‌ها را از بین می‌برد</string>
     <string name="store_you_changed">آن را تغییر داده‌اید و به‌روزرسانی تغییرهایتان را از بین می‌برد</string>
     <!-- %1$s is the installed version, %2$s the new one. -->

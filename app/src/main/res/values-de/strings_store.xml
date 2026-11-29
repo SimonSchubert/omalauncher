@@ -78,6 +78,10 @@
 
     <!-- An entry's page. %1$d is the version of the widget language it needs. -->
     <string name="store_needs_newer_detail">braucht einen neueren launcher (owl %1$d); aktualisier den launcher, dann klappt\'s</string>
+    <string name="store_ai_rating">KI-wertung</string>
+    <string name="store_ai_rating_how">Keine bewertungen von menschen. Claude hat das hier viele male neben anderen aus dem store gesehen und jedes mal gesagt, was polierter aussieht und was du eher behalten würdest. Daraus entsteht eine rangliste über den ganzen store: der beste bekommt 5,0 sterne, der letzte 3,8.</string>
+    <string name="store_ai_rating_close">schließen</string>
+    <string name="store_ai_stars">KI-wertung: %1$s von 5 sternen</string>
     <string name="store_may_have_changes">hat vielleicht deine änderungen drin; aktualisieren ersetzt sie</string>
     <string name="store_you_changed">von dir geändert; aktualisieren ersetzt deine änderungen</string>
     <!-- %1$s is the installed version, %2$s the new one. -->

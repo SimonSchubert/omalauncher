@@ -59,6 +59,10 @@
     <string name="store_badge_new">nouveau</string>
 
     <string name="store_needs_newer_detail">nécessite un launcher plus récent (owl %1$d) ; mets à jour le launcher pour l’installer</string>
+    <string name="store_ai_rating">note IA</string>
+    <string name="store_ai_rating_how">Ce ne sont pas des avis de personnes. Claude l\'a vu à côté d\'autres éléments du store de nombreuses fois et a choisi à chaque fois lequel semble le plus soigné et lequel tu préférerais continuer à utiliser. Ces choix classent tout le store : le meilleur obtient 5,0 étoiles et le dernier 3,8.</string>
+    <string name="store_ai_rating_close">fermer</string>
+    <string name="store_ai_stars">note IA : %1$s étoiles sur 5</string>
     <string name="store_may_have_changes">peut contenir tes modifications ; la mise à jour les remplace</string>
     <string name="store_you_changed">tu as fait des modifications ; la mise à jour les remplace</string>
     <string name="store_update_anyway">mettre à jour quand même %1$s → %2$s</string>

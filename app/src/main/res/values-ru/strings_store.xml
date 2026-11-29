@@ -60,6 +60,10 @@
     <string name="store_badge_new">новинка</string>
 
     <string name="store_needs_newer_detail">нужна более новая версия лаунчера (owl %1$d); обновите лаунчер, чтобы установить</string>
+    <string name="store_ai_rating">оценка ИИ</string>
+    <string name="store_ai_rating_how">Это не отзывы людей. Claude много раз видел это рядом с другими из магазина и каждый раз выбирал, что выглядит аккуратнее и чем вы скорее продолжите пользоваться. Эти выборы ранжируют весь магазин: лучшему достаётся 5,0 звезды, последнему 3,8.</string>
+    <string name="store_ai_rating_close">закрыть</string>
+    <string name="store_ai_stars">оценка ИИ: %1$s из 5 звёзд</string>
     <string name="store_may_have_changes">возможно, здесь есть ваши правки, и обновление их заменит</string>
     <string name="store_you_changed">здесь есть ваши правки, и обновление их заменит</string>
     <string name="store_update_anyway">всё равно обновить %1$s → %2$s</string>

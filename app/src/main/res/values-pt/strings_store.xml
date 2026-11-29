@@ -60,6 +60,10 @@
     <string name="store_badge_new">novo</string>
 
     <string name="store_needs_newer_detail">requer um launcher mais novo (owl %1$d); atualize o launcher para instalar</string>
+    <string name="store_ai_rating">avaliação IA</string>
+    <string name="store_ai_rating_how">Não são avaliações de pessoas. O Claude viu isto lado a lado com outros da loja muitas vezes e, em cada uma, escolheu qual parece mais caprichado e qual você preferiria continuar usando. Essas escolhas ordenam a loja inteira: o melhor recebe 5,0 estrelas e o último 3,8.</string>
+    <string name="store_ai_rating_close">fechar</string>
+    <string name="store_ai_stars">avaliação IA: %1$s de 5 estrelas</string>
     <string name="store_may_have_changes">pode ter alterações suas, e atualizar as substitui</string>
     <string name="store_you_changed">você fez alterações, e atualizar as substitui</string>
     <string name="store_update_anyway">atualizar mesmo assim %1$s → %2$s</string>

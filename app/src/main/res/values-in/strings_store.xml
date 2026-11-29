@@ -58,6 +58,10 @@
     <string name="store_badge_new">baru</string>
 
     <string name="store_needs_newer_detail">perlu launcher yang lebih baru (owl %1$d); perbarui launcher untuk menginstalnya</string>
+    <string name="store_ai_rating">rating AI</string>
+    <string name="store_ai_rating_how">Bukan ulasan dari orang. Claude ditunjukkan ini berdampingan dengan yang lain dari toko berkali-kali, dan setiap kali memilih mana yang tampak lebih rapi dan mana yang lebih ingin kamu pakai terus. Pilihan itu mengurutkan seluruh toko: yang terbaik mendapat 5,0 bintang dan yang terakhir 3,8.</string>
+    <string name="store_ai_rating_close">tutup</string>
+    <string name="store_ai_stars">rating AI: %1$s dari 5 bintang</string>
     <string name="store_may_have_changes">mungkin berisi perubahanmu, dan memperbarui akan menimpanya</string>
     <string name="store_you_changed">kamu sudah mengubahnya, dan memperbarui akan menimpa perubahanmu</string>
     <string name="store_update_anyway">tetap perbarui %1$s → %2$s</string>

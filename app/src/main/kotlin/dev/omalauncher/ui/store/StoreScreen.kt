@@ -52,6 +52,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.semantics.contentDescription
+import dev.omalauncher.ui.DialogFrame
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
@@ -78,6 +86,7 @@ import dev.omalauncher.widgets.lang.OwlKind
 import dev.omalauncher.widgets.market.Catalog
 import dev.omalauncher.widgets.market.CatalogEntry
 import kotlinx.coroutines.launch
+import java.util.Locale
 import dev.omalauncher.ui.BracketAction
 import dev.omalauncher.ui.CodeBlock
 import dev.omalauncher.ui.ConfirmDialog
@@ -750,9 +759,24 @@ private fun CardLabel(
             if (e.new) NewBadge()
         }
         description?.let { BasicText(it, style = Mono.copy(color = Palette.foreground, fontSize = TextSize.Small), maxLines = 2, overflow = TextOverflow.Ellipsis) }
-        BasicText(status, style = Mono.copy(color = color, fontSize = TextSize.Small), maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            BasicText(status, Modifier.weight(1f, fill = false), style = Mono.copy(color = color, fontSize = TextSize.Small), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            // As the Play Store lists them: the number, then a star; the page says what rated it.
+            e.stars?.let { stars ->
+                val label = stringResource(R.string.store_ai_stars, starsText(stars))
+                BasicText(
+                    "${starsText(stars)} ★",
+                    Modifier.clearAndSetSemantics { contentDescription = label },
+                    style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small),
+                    maxLines = 1,
+                )
+            }
+        }
     }
 }
+
+/** A rating as the user's locale writes one decimal: 4.5, or 4,5 in German. */
+private fun starsText(stars: Double) = String.format(Locale.getDefault(), "%.1f", stars)
 
 /** A card's status line and its color: what's happening to [e], whether it's installed, or what it is. */
 @Composable
@@ -864,6 +888,53 @@ private fun NewBadge() =
         style = Mono.copy(color = Palette.accent, fontSize = TextSize.Small),
     )
 
+/**
+ * [stars] out of 5, the last one filled as far as its tenths go, and its number. A tap explains where they come from:
+ * an AI's comparison, not people's reviews.
+ */
+@Composable
+private fun AiRating(stars: Double) {
+    var explaining by remember { mutableStateOf(false) }
+    val label = stringResource(R.string.store_ai_stars, starsText(stars))
+    Row(
+        Modifier
+            .clickable(onClickLabel = stringResource(R.string.store_ai_rating)) { explaining = true }
+            .clearAndSetSemantics {
+                contentDescription = label
+                role = Role.Button
+                onClick { explaining = true; true }
+            },
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Row {
+            for (i in 1..5) {
+                val fill = (stars - (i - 1)).coerceIn(0.0, 1.0).toFloat()
+                Box {
+                    BasicText("★", style = Mono.copy(color = Palette.muted.copy(alpha = 0.4f), fontSize = TextSize.Body))
+                    if (fill > 0f) {
+                        BasicText(
+                            "★",
+                            Modifier.drawWithContent { clipRect(right = size.width * fill) { this@drawWithContent.drawContent() } },
+                            style = Mono.copy(color = Palette.accent, fontSize = TextSize.Body),
+                        )
+                    }
+                }
+            }
+        }
+        BasicText(starsText(stars), style = Mono.copy(color = Palette.foreground, fontSize = TextSize.Small))
+    }
+    if (explaining) {
+        DialogFrame({ explaining = false }) {
+            BasicText(stringResource(R.string.store_ai_rating), style = Mono.copy(fontSize = TextSize.Title))
+            BasicText(stringResource(R.string.store_ai_rating_how), style = Mono.copy(color = Palette.muted))
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                BracketAction(stringResource(R.string.store_ai_rating_close), Palette.accent) { explaining = false }
+            }
+        }
+    }
+}
+
 /** An app's or face's [preview] and its other [screens] side by side, swiped through; each one loads as it scrolls into view, and a tap on one shows it full screen. */
 @Composable
 private fun Screens(
@@ -947,6 +1018,8 @@ private fun Detail(
                     if (e.new) NewBadge()
                 }
                 BasicText("${category(e)} · ${e.author} · v${e.version} · ${e.license}${shapeText(market, e)}", style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small))
+                // The store repo's AI ranking (tools/rank.py), not people's votes, and the line says so.
+                e.stars?.let { AiRating(it) }
             }
         }
         if (!appPage) {

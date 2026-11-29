@@ -81,6 +81,10 @@
 
     <!-- An entry's page. %1$d is the version of the widget language it needs. -->
     <string name="store_needs_newer_detail">needs a newer launcher (owl %1$d); update the launcher to install it</string>
+    <string name="store_ai_rating">AI rating</string>
+    <string name="store_ai_rating_how">Not reviews from people. Claude was shown this one side by side with others from the store, many times over, and asked each time which looks more polished and which one you\'d rather keep using. Those picks rank the whole store: the best gets 5.0 stars and the last 3.8.</string>
+    <string name="store_ai_rating_close">close</string>
+    <string name="store_ai_stars">AI rating: %1$s of 5 stars</string>
     <string name="store_may_have_changes">it may have your changes, and updating replaces them</string>
     <string name="store_you_changed">you changed it, and updating replaces your changes</string>
     <!-- %1$s is the installed version, %2$s the new one. -->

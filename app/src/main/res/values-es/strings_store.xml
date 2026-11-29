@@ -60,6 +60,10 @@
     <string name="store_badge_new">nuevo</string>
 
     <string name="store_needs_newer_detail">requiere un launcher más nuevo (owl %1$d); actualiza el launcher para instalarlo</string>
+    <string name="store_ai_rating">valoración IA</string>
+    <string name="store_ai_rating_how">No son reseñas de personas. A Claude se le mostró esto junto a otros de la tienda muchas veces, y en cada una eligió cuál se ve más pulido y cuál preferirías seguir usando. Esas elecciones ordenan toda la tienda: el mejor recibe 5,0 estrellas y el último 3,8.</string>
+    <string name="store_ai_rating_close">cerrar</string>
+    <string name="store_ai_stars">valoración IA: %1$s de 5 estrellas</string>
     <string name="store_may_have_changes">puede tener tus cambios, y actualizar los reemplaza</string>
     <string name="store_you_changed">lo modificaste, y actualizar reemplaza tus cambios</string>
     <string name="store_update_anyway">actualizar de todos modos %1$s → %2$s</string>

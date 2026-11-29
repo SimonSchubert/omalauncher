@@ -57,6 +57,10 @@
     <string name="store_badge_new">新着</string>
 
     <string name="store_needs_newer_detail">新しいバージョンのランチャーが必要です（owl %1$d）。インストールするには、ランチャーを更新してください</string>
+    <string name="store_ai_rating">AI評価</string>
+    <string name="store_ai_rating_how">人によるレビューではありません。Claudeがストアの他の項目と並べて何度も比較し、そのたびにどちらが洗練されて見えるか、どちらを使い続けたいかを選びました。その結果でストア全体を順位付けし、最上位が5.0、最下位が3.8になります。</string>
+    <string name="store_ai_rating_close">閉じる</string>
+    <string name="store_ai_stars">AI評価: 5つ星中%1$s</string>
     <string name="store_may_have_changes">変更を加えている可能性があり、更新すると上書きされます</string>
     <string name="store_you_changed">変更を加えているため、更新すると上書きされます</string>
     <string name="store_update_anyway">それでも更新 %1$s → %2$s</string>

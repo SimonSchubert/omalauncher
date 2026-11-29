@@ -141,6 +141,8 @@ private fun index(args: List<String>): Int {
     // Both install as market-<author>-<name>.owl, so an app can't take a widget's id: widgets were there first.
     val widgetIds =
         if (kind == OwlKind.App) File(repo, "widgets").listFiles().orEmpty().flatMap { a -> a.listFiles().orEmpty().map { "${a.name}/${it.name}" } }.toSet() else emptySet()
+    // tools/rank.py's ratings, shown on the store's pages; faces are listed with the widgets, unrated.
+    val elos = Catalog.elos(File(repo, if (kind == OwlKind.App) "rank-apps.txt" else "rank.txt").takeIf { it.exists() }?.readText().orEmpty())
     val entries =
         File(repo, "${kind.word}s").walkTopDown().filter { it.name == "${kind.word}.owl" }.sortedBy { it.path }.mapNotNull { f ->
             val path = f.relativeTo(repo).invariantSeparatorsPath
@@ -183,7 +185,11 @@ private fun index(args: List<String>): Int {
             }
             val added = firstCommit(repo, path)
             r.entry(preview, themes, iconFile, pages).copy(screens = screens).copy(added = added, new = Catalog.isNew(added, today))
-        }.toList()
+        }.toList().let { all ->
+            // Placed among what's in this catalog, not what the rank file still lists.
+            val stars = Catalog.stars(all.mapNotNull { e -> elos[e.id]?.let { e.id to it } }.toMap())
+            all.map { it.copy(elo = elos[it.id], stars = stars[it.id]) }
+        }
     val order = File(repo, "order.txt").takeIf { it.exists() }?.readText().orEmpty()
     val out = if (kind == OwlKind.Widget) "index.json" else "${kind.word}s.json"
     File(repo, out).writeText(Catalog.write(Catalog.ordered(entries, order), Instant.now().toString(), "${kind.word}s"))
