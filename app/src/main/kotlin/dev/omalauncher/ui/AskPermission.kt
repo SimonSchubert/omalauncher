@@ -16,6 +16,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.core.content.edit
+import androidx.health.connect.client.PermissionController
 import dev.omalauncher.Runtime
 
 /**
@@ -125,6 +126,15 @@ class WidgetAsks(
     private val place = AskPermission(activity, Manifest.permission.ACCESS_COARSE_LOCATION, orSettings = true)
     private val calendar = AskPermission(activity, Manifest.permission.READ_CALENDAR, orSettings = true)
 
+    // Health Connect's permissions aren't Android's runtime ones: its own screen asks, through its contract.
+    private var healthThen: ((Set<String>) -> Unit)? = null
+    private val health =
+        activity.registerForActivityResult(PermissionController.createRequestPermissionResultContract()) { granted ->
+            val then = healthThen
+            healthThen = null
+            then?.invoke(granted)
+        }
+
     // Asked for only from Android 12 on: before it, an install-time permission covers AirPods, which then never ask.
     @SuppressLint("InlinedApi")
     private val bluetooth = AskPermission(activity, Manifest.permission.BLUETOOTH_CONNECT, orSettings = true)
@@ -135,6 +145,11 @@ class WidgetAsks(
         runtime.location.recheck()
         runtime.calendar.ask = calendar::ask
         runtime.calendar.recheck()
+        runtime.health.ask = { permissions, then ->
+            healthThen = then
+            runCatching { health.launch(permissions) }.onFailure { healthThen = null }
+        }
+        runtime.health.recheck()
         runtime.widgets.airpods.ask = bluetooth::ask
         runtime.widgets.airpods.recheck()
         runtime.widgets.volume.ask = bluetooth::ask
@@ -145,6 +160,7 @@ class WidgetAsks(
         runtime.dictation.askMic = null
         runtime.location.ask = null
         runtime.calendar.ask = null
+        runtime.health.ask = null
         runtime.widgets.airpods.ask = null
         runtime.widgets.volume.ask = null
     }

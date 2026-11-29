@@ -50,6 +50,10 @@
     <string name="permissions_location_uses">大致位置 · 天气等小组件，仅在显示时 · 智能体用 omalauncher location</string>
     <string name="permissions_calendar">日历</string>
     <string name="permissions_calendar_uses">你的日程，只读 · 日历小组件 · 智能体用 omalauncher calendar</string>
+    <string name="permissions_health">健康数据共享</string>
+    <string name="permissions_health_uses">今天的睡眠、步数、卡路里、蛋白质和饮水，只读 · 健康小组件</string>
+    <string name="health_privacy_title">Omalauncher 中的健康数据共享</string>
+    <string name="health_privacy_body">只有在你点按请求它的小组件之后，Omalauncher 才会读取健康数据共享（Health Connect），并且只用于在这部手机的小组件中显示：昨晚的睡眠，以及今天的步数、摄入和消耗的卡路里、蛋白质和饮水。它只读不写，启动器不会把任何数据发送到别处。你添加的小组件可能会把它显示的内容发送到网站；小组件商店会提示读取健康数据的小组件。你可以随时在健康数据共享中关闭访问权限。</string>
     <string name="permissions_bluetooth">蓝牙</string>
     <string name="permissions_bluetooth_uses">AirPods 的电量和设置 · AirPods 小组件 · 智能体用 omalauncher airpods</string>
     <string name="permissions_notifications">通知</string>

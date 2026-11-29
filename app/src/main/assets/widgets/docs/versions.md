@@ -47,3 +47,4 @@ file only this phone runs, `owl: 12` is fine; for the store, a lower level reach
 - **26**: `appAction("voice", key)`, an owl app changed by talking to the agent in Voice
 - **27**: a file whose `strings` has a set for a right-to-left language (`ar`, `fa`, `he`, `ur`) is laid out right to left on a phone in that language; see Right to left in docs/declarations.md
 - **28**: 4000 drawing calls per frame and 64 images on show at once, where launchers before it stop at 2000 and 32 (see Limits in README.md); no new names
+- **29**: `android.health` and `health("request")` and `health("open")`: today's totals from Health Connect (this fork of the launcher)

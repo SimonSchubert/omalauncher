@@ -53,6 +53,10 @@
     <string name="permissions_location_uses">приблизне · віджети на кшталт погоди, поки вони на екрані · агенти через omalauncher location</string>
     <string name="permissions_calendar">календар</string>
     <string name="permissions_calendar_uses">ваші події, лише читання · віджети календаря · агенти через omalauncher calendar</string>
+    <string name="permissions_health">health connect</string>
+    <string name="permissions_health_uses">сон, кроки, калорії, білок і вода за сьогодні, лише читання · віджети здоров’я</string>
+    <string name="health_privacy_title">Health Connect в Omalauncher</string>
+    <string name="health_privacy_body">Omalauncher читає Health Connect лише після натискання на віджет, який про це просить, і лише щоб показати у віджетах на цьому телефоні: сон минулої ночі та кроки, з’їдені й спалені калорії, білок і воду за сьогодні. Він лише читає, ніколи не записує, і лаунчер нікуди нічого не надсилає. Доданий віджет може надіслати те, що показує, на сайт; магазин віджетів попереджає про віджети, що читають дані про здоров’я. Доступ можна вимкнути в Health Connect будь-коли.</string>
     <string name="permissions_bluetooth">bluetooth</string>
     <string name="permissions_bluetooth_uses">заряд і налаштування ваших AirPods · віджети AirPods · агенти через omalauncher airpods</string>
     <string name="permissions_notifications">сповіщення</string>

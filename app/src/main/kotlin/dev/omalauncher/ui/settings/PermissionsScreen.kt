@@ -6,6 +6,7 @@ import android.app.NotificationManager
 import android.content.Intent
 import android.os.Build
 import android.provider.Settings
+import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -21,6 +22,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.health.connect.client.HealthConnectClient
+import androidx.health.connect.client.PermissionController
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import dev.omalauncher.net.LocalNetwork
 import dev.omalauncher.R
@@ -36,6 +39,7 @@ import dev.omalauncher.ui.TextSize
 import dev.omalauncher.ui.appDetails
 import dev.omalauncher.ui.card
 import dev.omalauncher.ui.rememberAskPermission
+import dev.omalauncher.widgets.runtime.PhoneHealth
 
 /** One thing Android lets the launcher do, as a row: whether it may, and the way to switch it. */
 private class Permission(
@@ -64,6 +68,7 @@ fun PermissionsScreen(
         tick++
         runtime.location.recheck()
         runtime.calendar.recheck()
+        runtime.health.recheck()
         runtime.widgets.airpods.recheck()
         runtime.widgets.volume.recheck()
     }
@@ -81,6 +86,7 @@ fun PermissionsScreen(
     val askMic = rememberAskPermission(Manifest.permission.RECORD_AUDIO, then = answered)
     val askLocation = rememberAskPermission(Manifest.permission.ACCESS_COARSE_LOCATION, then = answered)
     val askCalendar = rememberAskPermission(Manifest.permission.READ_CALENDAR, then = answered)
+    val healthScreen = rememberLauncherForActivityResult(PermissionController.createRequestPermissionResultContract()) { changed() }
 
     @SuppressLint("InlinedApi")
     val askBluetooth = rememberAskPermission(Manifest.permission.BLUETOOTH_CONNECT, then = answered)
@@ -116,6 +122,24 @@ fun PermissionsScreen(
                     askCalendar,
                     appDetails,
                 ),
+                // Health Connect's own switches; listed wherever it is or could be installed.
+                if (runtime.health.status() != HealthConnectClient.SDK_UNAVAILABLE) {
+                    Permission(
+                        R.string.permissions_health,
+                        stringResource(R.string.permissions_health_uses),
+                        runtime.health.allGranted,
+                        turnOn = {
+                            if (runtime.health.status() == HealthConnectClient.SDK_AVAILABLE) {
+                                runCatching { healthScreen.launch(PhoneHealth.PERMISSIONS) }.onFailure { runtime.health.open() }
+                            } else {
+                                runtime.health.request()
+                            }
+                        },
+                        turnOff = runtime.health::open,
+                    )
+                } else {
+                    null
+                },
                 // Before Android 12, Bluetooth is an install-time permission without a switch.
                 if (sdk >= Build.VERSION_CODES.S) {
                     Permission(

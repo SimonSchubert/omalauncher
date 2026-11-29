@@ -1471,6 +1471,23 @@ class LangTest {
         assertTrue(compileError(src.replace("owl: 21", "owl: 20")).contains("every frame needs owl 21"))
     }
 
+    @Test fun androidHealthAskedForOnATap() {
+        val src = "widget {\n meta { owl: 29 }\n source h = android.health\n Text { text: h.granted ? \"\${h.steps} steps\" : \"allow\"; onTap: health(\"request\") } }"
+        val p = Compiler.compile(src)
+        assertEquals("android.health", (p.globals.single() as Global.Source).kind)
+        assertEquals(listOf("read today's sleep, steps, calories, protein and water from Health Connect, once you allow it"), p.commands)
+        val host = TestHost(p)
+        (p.root.single() as WNode.Element).handlers["onTap"]!!.run(Env.root(host), listOf(Num(0.0), Num(0.0)))
+        assertEquals(listOf("health request"), host.actions)
+        assertTrue(compileError(src.replace("owl: 29", "owl: 28")).contains("needs owl 29"))
+        assertTrue(compileError(src.replace("\"request\"", "\"close\"")).contains("health takes request or open"))
+        Compiler.compile(src.replace("health(\"request\")", "health(\"open\")"))
+        for (h in listOf("onPress", "onRelease")) assertTrue(compileError(src.replace("onTap", h)).contains("put it in onTap"))
+        assertTrue(compileError(src.replace(" Text {", " every 1m { health(\"request\") }\n Text {")).contains("not in a trigger"))
+        assertTrue(compileError(src.replace(" source h = android.health\n", "").replace("h.granted ? \"\${h.steps} steps\" : ", "")).contains("declare it"))
+        assertEquals(listOf("sees health data (sleep, steps, food, water); check nothing sends it elsewhere"), Review.risks(p.commands).map { it.removePrefix("command ").substringBefore(": ") })
+    }
+
     @Test fun androidCalendarAskedForOnATap() {
         val src = "widget {\n meta { owl: 18 }\n source agenda = android.calendar\n Text { text: agenda.granted ? \"events\" : \"allow\"; onTap: calendar(\"request\") } }"
         val p = Compiler.compile(src)

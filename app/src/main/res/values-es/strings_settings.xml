@@ -52,6 +52,10 @@
     <string name="permissions_location_uses">aproximada · widgets como el clima, mientras están en pantalla · agentes con omalauncher location</string>
     <string name="permissions_calendar">calendario</string>
     <string name="permissions_calendar_uses">tus eventos, solo lectura · widgets de calendario · agentes con omalauncher calendar</string>
+    <string name="permissions_health">health connect</string>
+    <string name="permissions_health_uses">sueño, pasos, calorías, proteína y agua de hoy, solo lectura · widgets de salud</string>
+    <string name="health_privacy_title">Health Connect en Omalauncher</string>
+    <string name="health_privacy_body">Omalauncher lee Health Connect solo después de que toques un widget que lo pida, y solo para mostrarlo en tus widgets de este teléfono: el sueño de anoche y los pasos, calorías consumidas y quemadas, proteína y agua de hoy. Solo lee, nunca escribe, y el launcher no envía nada a ningún sitio. Un widget que añadas podría enviar lo que muestra a una web; la tienda de widgets avisa de los que leen datos de salud. Puedes quitar el acceso cuando quieras en Health Connect.</string>
     <string name="permissions_bluetooth">bluetooth</string>
     <string name="permissions_bluetooth_uses">las baterías y la configuración de tus AirPods · widgets de AirPods · agentes con omalauncher airpods</string>
     <string name="permissions_notifications">notificaciones</string>
