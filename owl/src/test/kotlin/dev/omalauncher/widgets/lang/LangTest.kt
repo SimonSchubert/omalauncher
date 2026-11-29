@@ -1484,7 +1484,7 @@ class LangTest {
         Compiler.compile(src.replace("health(\"request\")", "health(\"open\")"))
         for (h in listOf("onPress", "onRelease")) assertTrue(compileError(src.replace("onTap", h)).contains("put it in onTap"))
         assertTrue(compileError(src.replace(" Text {", " every 1m { health(\"request\") }\n Text {")).contains("not in a trigger"))
-        assertTrue(compileError(src.replace(" source h = android.health\n", "").replace("h.granted", "true")).contains("declare it"))
+        assertTrue(compileError(src.replace(" source h = android.health\n", "").replace("h.granted ? \"\${h.steps} steps\" : ", "")).contains("declare it"))
         assertEquals(listOf("sees health data (sleep, steps, food, water); check nothing sends it elsewhere"), Review.risks(p.commands).map { it.removePrefix("command ").substringBefore(": ") })
     }
 
