@@ -854,7 +854,6 @@ class Scene3d(
     val triangles get() = n
 
     private val rot = FloatArray(9)
-    private val tmp = FloatArray(3)
 
     /** The turn [rot] is of, as float bits (none yet: no turn never reaches it); models turned alike, one after the other, skip the sines and cosines. */
     private var rotX = 0

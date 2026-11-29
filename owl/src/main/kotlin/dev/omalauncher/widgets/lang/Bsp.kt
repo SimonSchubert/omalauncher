@@ -342,7 +342,5 @@ class Bsp private constructor(
         }
 
         operator fun get(i: Int) = a[i]
-
-        fun toArray() = a.copyOf(size)
     }
 }

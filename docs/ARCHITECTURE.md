@@ -11,7 +11,7 @@ Linux is optional. Without it the launcher still has Omarchy's themes and
 wallpapers, Android apps from the bar and the widgets that don't run commands.
 Everything else is offered as an install from settings › linux and wherever
 it appears: Linux apps, terminal widgets, coding agents, pacman and Files.
-Widgets that need Linux (`Program.needsLinux`: cmd/stream sources, `Terminal`,
+Widgets that need Linux (`Program.needsLinux`: cmd, stream and file sources that aren't `optional`, `Terminal`,
 run/terminal/app actions, `requires`) show as placeholders in their cells until
 it's installed. Removing Linux deletes `files/arch` only.
 
@@ -27,8 +27,9 @@ a module folder; the OWL language is under
 `owl/src/main/kotlin/dev/omalauncher/widgets/`.
 
 - the package root: the `Application`, `Runtime` (the one object that holds
-  the launcher's services and wires them together), and every activity and
-  service the manifest names. Their class names are public (the home-screen
+  the launcher's services and wires them together), and the activities and
+  services the manifest names (but `theme/OmarchyWallpaperService` and
+  `widgets/runtime/MediaListener`). Their class names are public (the home-screen
   choice, pinned shortcuts, `am start`), so they stay where they are
 - `app/src/main/cpp/wlbridge.c`: JNI for unix sockets with fd passing, shm
   mapping, per-surface pixel stores, and compositing them into a window's
@@ -45,8 +46,15 @@ a module folder; the OWL language is under
   kept as the fallback (`PixelsNativeTest`)
 - `app/src/main/cpp/procstat.c`: `ProcShim`'s count of CPU time, with the
   Kotlin kept as the fallback (`ProcStatNativeTest`)
+- `app/src/main/cpp/pty.c` and `vt.c`: the built-in terminal's pseudo-terminal and its screen,
+  libghostty-vt (`scripts/fetch-ghostty-vt.sh`); without that library `noterminal.c` stands in and
+  there is no built-in terminal
+- `app/src/main/cpp/aap.c`: the classic L2CAP socket `android.airpods` talks AAP on
+- `terminal/`: the built-in terminal's session, pty and screen (`TerminalSession`, `PtyNative`,
+  `Vt`) and its keys; `ui/terminal/` draws it (`NativeTerminalView`, the glyph atlas, box drawing)
 - `wayland/`: the Wayland server in Kotlin (wl_compositor, wl_shm,
-  wl_subcompositor, wl_seat, wl_output, xdg_wm_base, xdg-decoration, and
+  wl_subcompositor, wl_seat, wl_output, wl_data_device_manager, xdg_wm_base, xdg-decoration,
+  KDE server decoration, and
   text-input-v3 for where a client's text cursor is) and
   `WindowRenderer`, which draws one window into its activity's SurfaceView
   (or, for a widget's `Terminal`, into a TextureView in the tile)
@@ -120,8 +128,9 @@ be read, is not offered. Arch's own Mesa talks to DRM, so it would not see
 under `/usr/local`, and both ICD manifests live under
 `/usr/local/share/vulkan/icd.d`, which pacman does not own. A download that
 fails deletes its temp files on the way out. Turning one on also installs
-Mesa and the Vulkan loader with pacman. OpenGL is zink. On Adreno the guest
-uses a patched Mesa 26.2.4 libEGL (`scripts/mesa/0001-egl-wayland-keep-zink-on-shm.patch`):
+Mesa and the Vulkan loader with pacman. OpenGL is zink. On both Adreno and Mali the guest
+uses a patched Mesa 26.2.4 (`scripts/mesa/0001-egl-wayland-keep-zink-on-shm.patch`, and
+`0002-zink-acquire-swapchain-resolve-before-use.patch` for zink acquiring a swapchain image it hasn't):
 the compositor only offers `wl_shm`, stock Mesa clears zink after the Wayland
 DRM path fails, and the shm buffer stays black while frames still count.
 `MESA_LOADER_DRIVER_OVERRIDE=zink` keeps zink set so kopper presents through
@@ -132,9 +141,9 @@ off the default linker path. Frames still arrive as wl_shm buffers
 `linux/Gpu.kt` only switches guest apps to the GPU (`Proot.graphicsEnv`)
 after a check passes (vulkaninfo finds PanVK or Turnip, eglinfo gets zink),
 and checks again after every system update; if that fails, the ICD manifest
-is removed and apps render in software (llvmpipe). Software mode sets `VK_ICD_FILENAMES` and `VK_DRIVER_FILES` to a manifest
-that is never created, so the loader does not scan the default ICD
-directories. The loader prefers `VK_DRIVER_FILES`, so turning the GPU on
+is removed and apps render in software (llvmpipe). Software mode sets `LIBGL_ALWAYS_SOFTWARE=1`, and `VK_ICD_FILENAMES` and `VK_DRIVER_FILES` to
+lavapipe's manifest alone (`LAVAPIPE_ICD`), so the loader does not scan the default ICD
+directories and a GPU driver left behind can't be picked, while Vulkan apps still run on the CPU. The loader prefers `VK_DRIVER_FILES`, so turning the GPU on
 sets both names to the real manifest. The check unsets the software values
 before it exports those. Settings offers a
 retry. One app can opt out with `GALLIUM_DRIVER=llvmpipe app`. Terminal apps
@@ -152,11 +161,11 @@ reach existing installs without breaking them. There are four mechanisms:
   change what a step does on existing installs, give it a new id, for example
   `packages-1` → `packages-2` after changing the package list. A fresh install
   runs every step in the background, with progress in settings › linux and
-  the notification. After an update, new offline steps run before Linux
+  the notification. After an update, new offline steps before the first pending network step run before Linux
   starts, and steps that need the network run in the background. Their progress and failures show in settings, and they retry on
   the next start.
 - **Launcher-provided files** (`upgrade/ManagedFiles.kt`): shims, desktop
-  entries, default configs, default widgets. Every file written is recorded
+  entries, default configs, default widgets, the style defaults and the widget docs. Every file written is recorded
   with its hash: the launcher's own (default widgets) in
   `files/launcher-managed.json`, the guest's in `files/managed.json`, which
   only syncs while Linux is installed and is forgotten with it.
