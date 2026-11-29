@@ -1350,8 +1350,8 @@ class WidgetEngine(
             was ignored and why.
 
             Where everything on home is (pages in order, faces, widgets, pinned apps and folders, each tile's cell) is
-            ~/${HomeStore.GUEST_DIR}/${HomeStore.FILE}; edit it to move, resize or pin things or reorder pages.
-            docs/home.md in the widgets folder explains it.
+            ~/${HomeStore.GUEST_DIR}/${HomeStore.FILE}; edit it to move, resize or pin things or reorder pages;
+            ${HomeStore.ERRORS} next to it says what was left out and why. docs/home.md in the widgets folder explains it.
 
             ## The phone
 
