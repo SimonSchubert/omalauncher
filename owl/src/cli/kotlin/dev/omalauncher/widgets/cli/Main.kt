@@ -141,8 +141,9 @@ private fun index(args: List<String>): Int {
     // Both install as market-<author>-<name>.owl, so an app can't take a widget's id: widgets were there first.
     val widgetIds =
         if (kind == OwlKind.App) File(repo, "widgets").listFiles().orEmpty().flatMap { a -> a.listFiles().orEmpty().map { "${a.name}/${it.name}" } }.toSet() else emptySet()
-    // tools/rank.py's ratings, shown on the store's pages; faces are listed with the widgets, unrated.
-    val elos = Catalog.elos(File(repo, if (kind == OwlKind.App) "rank-apps.txt" else "rank.txt").takeIf { it.exists() }?.readText().orEmpty())
+    // tools/rank.py's ratings, shown on the store's pages, each kind ranked among its own.
+    val rankFile = when (kind) { OwlKind.App -> "rank-apps.txt"; OwlKind.Face -> "rank-faces.txt"; else -> "rank.txt" }
+    val elos = Catalog.elos(File(repo, rankFile).takeIf { it.exists() }?.readText().orEmpty())
     val entries =
         File(repo, "${kind.word}s").walkTopDown().filter { it.name == "${kind.word}.owl" }.sortedBy { it.path }.mapNotNull { f ->
             val path = f.relativeTo(repo).invariantSeparatorsPath
