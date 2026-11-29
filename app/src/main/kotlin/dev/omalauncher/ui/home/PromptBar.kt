@@ -265,7 +265,9 @@ internal fun PromptBar(
             .fillMaxWidth()
             // Up from the bar goes to the recent apps, or with none to home's tiles: Compose's own search passes over those,
             // as the pages span the whole screen, under the bar too, so they aren't above it. In the drawer, to its apps.
-            .focusProperties { if (!panelShown && !(LauncherStyle.recentApps && recentApps(runtime, 1).isNotEmpty())) up = state.homeEntry }
+            .focusProperties {
+                if (!panelShown && !(LauncherStyle.shelfShown && (LauncherStyle.shelfMode == "dock" || recentApps(runtime, 1).isNotEmpty()))) up = state.homeEntry
+            }
             .pointerInput(Unit) {
                 detectTapGestures {
                     focus.requestFocus()

@@ -524,7 +524,7 @@ fun HomeScreen(
             render = { item, placed, selected -> HomeTile(item, placed, selected, runtime, state, arrange, turned, linuxState) },
             // The recent apps strip's room: kept while it's empty, so tiles don't reflow when it fills, and still
             // home's to swipe and long-press there until it does.
-            room = if (LauncherStyle.recentApps && side == null) stripRoom(runtime, vertical = false) else 0.dp,
+            room = if (LauncherStyle.shelfShown && side == null) stripRoom(runtime, vertical = false) else 0.dp,
             turned = turned,
             side = side,
             per = per,

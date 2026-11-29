@@ -27,6 +27,7 @@
     <string name="style_recent_apps">ứng dụng gần đây</string>
     <string name="style_shown">hiện</string>
     <string name="style_hidden">ẩn</string>
+    <string name="style_dock">dock</string>
     <string name="style_empty_page_left">trang trống bên trái</string>
     <string name="style_empty_page_right">trang trống bên phải</string>
     <string name="style_columns">cột</string>

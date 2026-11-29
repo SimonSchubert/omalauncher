@@ -245,7 +245,7 @@ internal fun sideWidth(runtime: Runtime): Dp {
     val strip = stripRoom(runtime, vertical = true)
     return with(LocalDensity.current) {
         val gap = HomeGap.roundToPx()
-        ((if (LauncherStyle.recentApps) strip.roundToPx() + gap else 0) + PromptBarHeight.roundToPx() + EdgeGap.roundToPx()).toDp()
+        ((if (LauncherStyle.shelfShown) strip.roundToPx() + gap else 0) + PromptBarHeight.roundToPx() + EdgeGap.roundToPx()).toDp()
     }
 }
 
@@ -268,9 +268,9 @@ internal fun SideRail(
     ) {
         // Outward from the grid, like portrait from the grid down: the strip, then the bar. Keys come out of the grid
         // to the first of them there is.
-        val alone = !(LauncherStyle.recentApps && recentApps(runtime, 1).isNotEmpty())
+        val alone = !(LauncherStyle.shelfShown && (LauncherStyle.shelfMode == "dock" || recentApps(runtime, 1).isNotEmpty()))
         val strip = @Composable {
-            if (LauncherStyle.recentApps) {
+            if (LauncherStyle.shelfShown) {
                 RecentStrip(
                     runtime,
                     if (alone) Modifier else Modifier.focusRequester(state.stripEntry).focusGroup(),

@@ -302,7 +302,7 @@ private fun DesktopScreen(
                         // Keys go between it and home's tiles both ways, which Compose's search doesn't find (see PromptBar).
                         // As the drawer opens it slides down behind the bar and fades, as the panel comes up; it stays
                         // until the drawer is all the way open, so a swipe that started on it goes on opening the drawer.
-                        if (LauncherStyle.recentApps && !drawerOpen) {
+                        if (LauncherStyle.shelfShown && !drawerOpen) {
                             RecentStrip(
                                 runtime,
                                 Modifier

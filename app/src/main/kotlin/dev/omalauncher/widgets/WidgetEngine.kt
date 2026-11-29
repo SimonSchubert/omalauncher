@@ -1032,7 +1032,7 @@ class WidgetEngine(
         if (spec.kind == OwlKind.Keybar) return keybarShown > 0
         if (!visible) return false
         // The strip shows with home, the one of strip.owl and the stock strip that home shows.
-        if (spec.kind == OwlKind.Strip) return LauncherStyle.recentApps && stripSpec()?.file?.name == spec.file.name
+        if (spec.kind == OwlKind.Strip) return LauncherStyle.shelfShown && stripSpec()?.file?.name == spec.file.name
         // Its screen is open: it's on screen wherever the pages are.
         if (spec.file.name == openScreen) return true
         if (spec.kind == OwlKind.Panel) return spec.file.name in shownPanels || spec.file.name in gesturePanels()

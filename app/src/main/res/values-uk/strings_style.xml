@@ -23,6 +23,7 @@
     <string name="style_recent_apps">нещодавні додатки</string>
     <string name="style_shown">показувати</string>
     <string name="style_hidden">не показувати</string>
+    <string name="style_dock">док</string>
     <string name="style_empty_page_left">порожня сторінка зліва</string>
     <string name="style_empty_page_right">порожня сторінка справа</string>
     <string name="style_columns">стовпці</string>

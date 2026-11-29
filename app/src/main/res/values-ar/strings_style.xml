@@ -27,6 +27,7 @@
     <string name="style_recent_apps">شريط التطبيقات</string>
     <string name="style_shown">إظهار</string>
     <string name="style_hidden">إخفاء</string>
+    <string name="style_dock">الرسو</string>
     <string name="style_empty_page_left">صفحة فارغة يسارا</string>
     <string name="style_empty_page_right">صفحة فارغة يمينا</string>
     <string name="style_columns">الأعمدة</string>

@@ -27,6 +27,7 @@
     <string name="style_recent_apps">recent apps</string>
     <string name="style_shown">shown</string>
     <string name="style_hidden">hidden</string>
+    <string name="style_dock">dock</string>
     <string name="style_empty_page_left">empty page left</string>
     <string name="style_empty_page_right">empty page right</string>
     <string name="style_columns">columns</string>

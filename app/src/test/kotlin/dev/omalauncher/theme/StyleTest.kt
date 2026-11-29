@@ -201,4 +201,19 @@ class StyleTest {
     @Test fun aMigrationPerVersion() {
         assertEquals(StyleFile.VERSION - 1, StyleFile.MIGRATIONS.size)
     }
+
+    @Test fun recentAppsBecameAThreeWayShelfChoice() {
+        assertEquals("shown", Style()[Style.RECENT_APPS])
+        val old = linkedMapOf<String, Any>("version" to 1.0, "home.recent-apps" to false)
+        StyleFile.migrate(old)
+        assertEquals(2.0, old["version"] as Double, 0.0)
+        assertEquals("hidden", old["home.recent-apps"])
+        val shown = linkedMapOf<String, Any>("version" to 1.0, "home.recent-apps" to true)
+        StyleFile.migrate(shown)
+        assertEquals("shown", shown["home.recent-apps"])
+        // A hand-written file with no version was written against the old defaults, so it still reads.
+        assertEquals("hidden", StyleFile.decode(mapOf("home.recent-apps" to false)).style[Style.RECENT_APPS])
+        assertEquals("dock", StyleFile.decode(mapOf("home.recent-apps" to "dock")).style[Style.RECENT_APPS])
+        assertEquals(1, StyleFile.decode(mapOf("home.recent-apps" to "other")).problems.size)
+    }
 }

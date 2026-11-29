@@ -23,6 +23,7 @@
     <string name="style_recent_apps">aplikasi yang baru dibuka</string>
     <string name="style_shown">tampil</string>
     <string name="style_hidden">tersembunyi</string>
+    <string name="style_dock">dock</string>
     <string name="style_empty_page_left">halaman kosong kiri</string>
     <string name="style_empty_page_right">halaman kosong kanan</string>
     <string name="style_columns">kolom</string>

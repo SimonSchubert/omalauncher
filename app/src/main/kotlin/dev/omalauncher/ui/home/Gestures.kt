@@ -114,7 +114,7 @@ internal fun Runtime.gestureProblems(): List<Pair<String, List<String>>> {
     val keys = widgets.specs.firstOrNull { it.file.name == WidgetEngine.KEYBAR && it.error != null }?.let { it.file.name to listOf(context.getString(R.string.gestures_keybar_until_fixed, it.error!!.lineSequence().first())) }
     // strip.owl as well, while home shows a strip: the stock one stands in.
     val strip =
-        widgets.specs.firstOrNull { it.file.name == WidgetEngine.STRIP && it.error != null && LauncherStyle.recentApps }
+        widgets.specs.firstOrNull { it.file.name == WidgetEngine.STRIP && it.error != null && LauncherStyle.shelfShown }
             ?.let { it.file.name to listOf(context.getString(R.string.gestures_strip_until_fixed, it.error!!.lineSequence().first())) }
     return panels + listOfNotNull(keys, strip)
 }

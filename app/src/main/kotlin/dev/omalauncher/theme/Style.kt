@@ -25,6 +25,25 @@ sealed class Setting<T>(
         override fun decode(value: Any) = value as? Boolean ?: throw IllegalArgumentException("takes true or false")
     }
 
+    /** One of [values], written in quotes. Booleans from before the key became a choice still read. */
+    class Choice(
+        key: String,
+        default: String,
+        val values: List<String>,
+        doc: String,
+    ) : Setting<String>(key, default, doc) {
+        override fun decode(value: Any): String {
+            val legacy = when (value) {
+                true -> "shown"
+                false -> "hidden"
+                else -> null
+            }
+            val v = (value as? String)?.trim() ?: legacy
+            require(v != null && v in values) { "takes ${values.joinToString(" or ") { "\"$it\"" }}" }
+            return v
+        }
+    }
+
     class Number(
         key: String,
         default: Double,
@@ -152,7 +171,13 @@ class Style(
         val BACKGROUND = Setting.Name("background", "A file name from the theme's backgrounds/ or ~/.config/omarchy/backgrounds/<theme>/. Unset: the theme's first.")
 
         val APP_TILES = Setting.Flag("home.app-tiles", true, "Apps on home in a tile like a widget; false draws bare icons on the wallpaper.")
-        val RECENT_APPS = Setting.Flag("home.recent-apps", true, "The strip of recently used apps above the prompt bar; what it shows is strip.owl in the widgets folder.")
+        val RECENT_APPS =
+            Setting.Choice(
+                "home.recent-apps",
+                "shown",
+                listOf("shown", "hidden", "dock"),
+                "The strip above the prompt bar: \"shown\" for recent apps, \"hidden\", or \"dock\" for the apps a widget shares in ~/.cache/dock-slots.json; what draws it is strip.owl in the widgets folder.",
+            )
         val EMPTY_PAGE_LEFT = Setting.Flag("home.empty-page-left", true, "The empty page left of home's leftmost, inviting a new face; false ends home at its own first page.")
         val EMPTY_PAGE_RIGHT =
             Setting.Flag(
@@ -273,7 +298,7 @@ class Style(
  */
 object StyleFile {
     /** The file's format. Bump it with a step in [MIGRATIONS] when a key is renamed or a value's meaning changes. */
-    const val VERSION = 1
+    const val VERSION = 2
     const val VERSION_KEY = "version"
 
     /**
@@ -281,7 +306,12 @@ object StyleFile {
      * Adding a setting doesn't need one; renaming or reshaping one does, for
      * example `{ t -> t.remove("icons")?.let { t["icons.monochrome"] = it == "monochrome" } }`.
      */
-    val MIGRATIONS: List<(MutableMap<String, Any>) -> Unit> = emptyList()
+    val MIGRATIONS: List<(MutableMap<String, Any>) -> Unit> =
+        listOf { table ->
+            // home.recent-apps was a flag: shown/hidden, with dock added as a third choice.
+            val old = table.remove("home.recent-apps")
+            if (old is Boolean) table["home.recent-apps"] = if (old) "shown" else "hidden"
+        }
 
     val ALL: List<Setting<*>> =
         with(Style) {

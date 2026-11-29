@@ -23,6 +23,7 @@
     <string name="style_recent_apps">son uygulamalar</string>
     <string name="style_shown">görünür</string>
     <string name="style_hidden">gizli</string>
+    <string name="style_dock">dock</string>
     <string name="style_empty_page_left">solda boş sayfa</string>
     <string name="style_empty_page_right">sağda boş sayfa</string>
     <string name="style_columns">sütunlar</string>

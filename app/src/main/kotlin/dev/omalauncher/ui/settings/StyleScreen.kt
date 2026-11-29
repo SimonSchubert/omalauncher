@@ -174,8 +174,12 @@ fun StyleScreen(
             Flag(R.string.style_icons, R.string.style_monochrome, R.string.style_colored, style, Style.MONOCHROME_ICONS)
             IconPackOption(style)
             Flag(R.string.style_home_apps, R.string.style_boxed, R.string.style_icon_only, style, Style.APP_TILES)
-            Flag(R.string.style_recent_apps, R.string.style_shown, R.string.style_hidden, style, Style.RECENT_APPS)
-            if (style.style[Style.RECENT_APPS]) BarFileOption(runtime, onAgent, STRIP_TEXTS)
+            StyleOption(
+                R.string.style_recent_apps,
+                listOf(stringResource(R.string.style_shown), stringResource(R.string.style_hidden), stringResource(R.string.style_dock)),
+                SHELF_MODES.indexOf(style.style[Style.RECENT_APPS]),
+            ) { i -> style.update { it.with(Style.RECENT_APPS, SHELF_MODES[i]) } }
+            if (style.style[Style.RECENT_APPS] == "shown") BarFileOption(runtime, onAgent, STRIP_TEXTS)
             Flag(R.string.style_empty_page_left, R.string.style_shown, R.string.style_hidden, style, Style.EMPTY_PAGE_LEFT)
             Flag(R.string.style_empty_page_right, R.string.style_shown, R.string.style_hidden, style, Style.EMPTY_PAGE_RIGHT)
             CountOption(R.string.style_columns, Style.COLUMNS, style)
@@ -276,6 +280,9 @@ private val KEYBAR_TEXTS =
         R.string.style_keybar_restore_title,
         R.string.style_keybar_restore_message,
     )
+
+/** Style's three shelf modes, in the order the Style menu offers them. */
+private val SHELF_MODES = listOf("shown", "hidden", "dock")
 
 private val STRIP_TEXTS =
     BarTexts(
@@ -577,7 +584,7 @@ private fun HomePreview(runtime: Runtime) {
                 PreviewApp(app?.label ?: stringResource(R.string.style_preview_app), app?.icons(runtime)?.let { if (mono) it.second else it.first }, Modifier.weight(1f).aspectRatio(1f))
             }
         }
-        if (LauncherStyle.recentApps) {
+        if (LauncherStyle.shelfShown) {
             Row(
                 Modifier
                     .fillMaxWidth()

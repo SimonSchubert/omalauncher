@@ -23,6 +23,7 @@
     <string name="style_recent_apps">letzte apps</string>
     <string name="style_shown">sichtbar</string>
     <string name="style_hidden">ausgeblendet</string>
+    <string name="style_dock">dock</string>
     <string name="style_empty_page_left">leere seite links</string>
     <string name="style_empty_page_right">leere seite rechts</string>
     <string name="style_columns">spalten</string>

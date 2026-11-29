@@ -23,6 +23,7 @@
     <string name="style_recent_apps">недавние приложения</string>
     <string name="style_shown">показывать</string>
     <string name="style_hidden">не показывать</string>
+    <string name="style_dock">док</string>
     <string name="style_empty_page_left">пустая страница слева</string>
     <string name="style_empty_page_right">пустая страница справа</string>
     <string name="style_columns">столбцы</string>

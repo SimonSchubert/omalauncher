@@ -133,8 +133,11 @@ object LauncherStyle {
     /** Home screen apps as bare icons on the wallpaper instead of framed tiles. */
     val bareAppIcons get() = !style[Style.APP_TILES]
 
-    /** The strip of recently used apps above the bar on home. */
-    val recentApps get() = style[Style.RECENT_APPS]
+    /** What the strip above the bar holds: recent apps, the dock's apps, or nothing. */
+    val shelfMode get() = style[Style.RECENT_APPS]
+
+    /** Whether home shows a strip at all; in dock mode strip.owl draws the shared dock apps. */
+    val shelfShown get() = shelfMode != "hidden"
 
     /** The empty page left of home's leftmost, for a new face. */
     val emptyPageLeft get() = style[Style.EMPTY_PAGE_LEFT]

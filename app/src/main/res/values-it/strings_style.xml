@@ -23,6 +23,7 @@
     <string name="style_recent_apps">app recenti</string>
     <string name="style_shown">mostra</string>
     <string name="style_hidden">nascondi</string>
+    <string name="style_dock">dock</string>
     <string name="style_empty_page_left">pag. vuota a sinistra</string>
     <string name="style_empty_page_right">pag. vuota a destra</string>
     <string name="style_columns">colonne</string>

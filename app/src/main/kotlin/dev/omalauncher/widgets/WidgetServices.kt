@@ -575,10 +575,12 @@ class WidgetServices(
 
     /**
      * The strip above home's prompt bar for `source s = android.strip` (owl 24): `{apps, vertical, monochrome, bare,
-     * border}`. `apps` are the recent apps, last opened first, each as `android.drawer` lists its apps; like
+     * border, mode}`. `apps` are the recent apps, last opened first, each as `android.drawer` lists its apps; like
      * `android.recent` they reorder only once home is out of sight. `vertical` while the strip stands beside the grid in
      * landscape; `monochrome` while icons are silhouettes; `bare` while home's apps show as icons only, without a tile
-     * (settings › style › home apps); `border` the color of the tiles' outline.
+     * (settings › style › home apps); `border` the color of the tiles' outline. `mode` (owl 29) is settings › style ›
+     * recent apps: "shown", "hidden" (no strip is drawn) or "dock", where strip.owl draws the apps a widget shares in
+     * ~/.cache/dock-slots.json.
      */
     private fun strip(): Value {
         // Not before every kind of app is listed: the ones missing would push in as their kind arrived.
@@ -591,6 +593,7 @@ class WidgetServices(
                 "monochrome" to bool(LauncherStyle.monochromeIcons),
                 "bare" to bool(LauncherStyle.bareAppIcons),
                 "border" to Col(null, LauncherStyle.tileBorder.toArgb()),
+                "mode" to Str(LauncherStyle.shelfMode),
             ),
         )
     }

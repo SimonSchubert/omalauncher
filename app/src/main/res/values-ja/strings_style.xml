@@ -23,6 +23,7 @@
     <string name="style_recent_apps">最近のアプリ</string>
     <string name="style_shown">表示</string>
     <string name="style_hidden">非表示</string>
+    <string name="style_dock">ドック</string>
     <string name="style_empty_page_left">左の空ページ</string>
     <string name="style_empty_page_right">右の空ページ</string>
     <string name="style_columns">列数</string>

@@ -23,6 +23,7 @@
     <string name="style_recent_apps">最近应用</string>
     <string name="style_shown">显示</string>
     <string name="style_hidden">隐藏</string>
+    <string name="style_dock">停靠栏</string>
     <string name="style_empty_page_left">左侧空白页</string>
     <string name="style_empty_page_right">右侧空白页</string>
     <string name="style_columns">列数</string>

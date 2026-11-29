@@ -3,7 +3,7 @@ strip "recent apps" {
   // to change: ask your agent to edit it, to pin apps, make the icons bigger or leave some apps out. .stock-strip.owl next
   // to it is this file as the launcher ships it, kept up to date: compare the two to see what changed in a newer
   // launcher. If this file is gone or doesn't compile, the stock strip shows instead.
-  meta { description: "The strip of recent apps above the prompt bar on home, with each app's long-press menu"; version: "1.0"; license: "MIT"; category: "system"; owl: 27 }
+  meta { description: "The strip of recent apps or the shared dock above the prompt bar on home, with each app's long-press menu"; version: "1.1"; license: "MIT"; category: "system"; owl: 27 }
   // The long-press menu's entries, by appAction's words, in the phone's language where it has a set.
   strings {
     en { pin: "add to home"; info: "app info"; uninstall: "uninstall"; remove: "remove"; edit: "edit"; voice: "edit by voice"; share: "share" }
@@ -25,6 +25,14 @@ strip "recent apps" {
   // The recent apps, last opened first, and how home draws its apps: vertical beside the grid in landscape, monochrome
   // silhouettes, bare icons without a tile, and the tiles' outline color.
   source s = android.strip
+  source d = android.drawer
+  // The dock shares its slots and its shelf choice in these files. A launcher that knows about the
+  // "dock" shelf mode says so through android.strip.mode, which wins over the file from the widget.
+  source dockSlots = file("~/.cache/dock-slots.json")
+  source dockMode = file("~/.cache/dock-shelf-mode")
+  let shelfMode = get(s, "mode", null) ?? (trim(dockMode) == "dock" || trim(dockMode) == "hidden" ? trim(dockMode) : "recent")
+  let slotKeys = parseJson(dockSlots) ?? []
+  let dockApps = slotKeys.map(k => find(d.apps, a => a.key == k)).filter(a => a != null)
   // The app whose long-press menu is open, by key, and the shortcuts it offers: null while they load.
   state menu = ""
   state menuShortcuts = null
@@ -96,46 +104,58 @@ strip "recent apps" {
     }
   }
 
-  // Nothing opened yet: no strip, but its room stays, so home doesn't shift when the first app shows up.
-  if len(s.apps) == 0 {
-    Spacer { size: 56 }
-  } else {
-    if s.vertical {
-      // Beside the grid in landscape, scrolling down.
-      Column {
-        width: 56
-        fill: height
-        scroll: true
-        gap: 0
-        align: center
-        padding: [0, 4]
-        // Home's tile glass and outline, unless home's apps are bare icons.
-        background: s.bare ? transparent : alpha(background, tileOpacity)
-        frost: s.bare ? 0 : tileFrost
-        border: s.bare ? 0 : borderWidth
-        borderColor: s.border
-        radius: 16 * corners
-        for a in s.apps key a.key {
-          Cell { a: a }
-        }
-      }
+  component Shelf(apps, emptySize) {
+    // Nothing to show yet: keep the strip's room so home doesn't shift when the first app arrives,
+    // except for the dock, which asks for no room while it is empty.
+    if len(apps) == 0 {
+      Spacer { size: emptySize }
     } else {
-      // Above the bar, scrolling sideways.
-      Row {
-        fill: width
-        height: 56
-        scroll: true
-        gap: 0
-        padding: [4, 0]
-        background: s.bare ? transparent : alpha(background, tileOpacity)
-        frost: s.bare ? 0 : tileFrost
-        border: s.bare ? 0 : borderWidth
-        borderColor: s.border
-        radius: 16 * corners
-        for a in s.apps key a.key {
-          Cell { a: a }
+      if s.vertical {
+        // Beside the grid in landscape, scrolling down.
+        Column {
+          width: 56
+          fill: height
+          scroll: true
+          gap: 0
+          align: center
+          padding: [0, 4]
+          // Home's tile glass and outline, unless home's apps are bare icons.
+          background: s.bare ? transparent : alpha(background, tileOpacity)
+          frost: s.bare ? 0 : tileFrost
+          border: s.bare ? 0 : borderWidth
+          borderColor: s.border
+          radius: 16 * corners
+          for a in apps key a.key {
+            Cell { a: a }
+          }
+        }
+      } else {
+        // Above the bar, scrolling sideways.
+        Row {
+          fill: width
+          height: 56
+          scroll: true
+          gap: 0
+          padding: [4, 0]
+          background: s.bare ? transparent : alpha(background, tileOpacity)
+          frost: s.bare ? 0 : tileFrost
+          border: s.bare ? 0 : borderWidth
+          borderColor: s.border
+          radius: 16 * corners
+          for a in apps key a.key {
+            Cell { a: a }
+          }
         }
       }
     }
+  }
+
+  // The launcher's mode wins; the dock's own choice is the fallback until the launcher knows "dock".
+  if shelfMode == "hidden" {
+    Spacer { height: 0 }
+  } else if shelfMode == "dock" {
+    Shelf { apps: dockApps; emptySize: 0 }
+  } else {
+    Shelf { apps: s.apps; emptySize: 56 }
   }
 }

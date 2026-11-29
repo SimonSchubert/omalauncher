@@ -6,7 +6,9 @@ Above the prompt bar on home sits a strip of the apps opened lately; in landscap
 file `strip.owl`, a `strip "…" { }` file (owl 24), and it's yours to change: apps kept in place like a dock, bigger
 icons, a second row, some apps left out, no frame. `.stock-strip.owl` is the strip as this launcher ships it, which it
 keeps that way; it shows while `strip.owl` is gone or doesn't compile (home's banner says so), and comparing the two
-shows what changed in a newer launcher. Settings › style › recent apps hides the strip altogether.
+shows what changed in a newer launcher. Settings › style › recent apps offers shown, hidden, and dock: hidden draws no
+strip; dock draws the apps a widget shares in `~/.cache/dock-slots.json` instead of the recent ones (owl 29). Home
+makes room for the strip in both shown and dock mode.
 
 ```owl
 strip "big icons" {
@@ -54,12 +56,18 @@ again at its beginning.
 `source s = android.strip` is what to show (see docs/android.md): `s.apps`, the recent apps, last opened first, each
 like an app of `android.drawer`, with its icon, initials, whether it's paused, and the words of its long-press menu;
 `s.vertical` while it stands beside the grid, so one file can lay itself out both ways; `s.monochrome`, `s.bare` (home's
-apps drawn as icons only, without a tile) and `s.border` (the tiles' outline color), to look like home. `a.mask` is an
+apps drawn as icons only, without a tile), `s.border` (the tiles' outline color) and `s.mode` (the shelf choice:
+"shown", "hidden" or "dock", owl 29), to look like home. `a.mask` is an
 app's silhouette whatever the icon style, for a strip of its own look: `Image { src: a.mask; tint: accent }`. Tinting
 `a.icon` instead colors the whole picture, a solid shape, unless the icons are monochrome already. The glass of
 home's tiles is `background: alpha(background, tileOpacity); frost: tileFrost; border: borderWidth; borderColor: s.border`.
 Anything else a file can read works too: `android.drawer` for every app, to keep some in place, or `state … persist`
 for which ones.
+
+For the dock shelf, a widget keeps its chosen app keys in `~/.cache/dock-slots.json` as a JSON list, written whenever
+they change, e.g. `on slots first { run("printf '%s' ${sh(toJson(slots))} > ~/.cache/dock-slots.json") }`. The strip
+reads that with `file(...)` and looks each key up in `android.drawer`. A file on an older launcher that has no `s.mode`
+can read a mode the widget wrote to `~/.cache/dock-shelf-mode` instead: `get(s, "mode", null)` is null there.
 
 `open(a.key)` opens an app as a tap in the drawer does, `onLongPress` with a `Popup` makes a menu, and
 `appAction(word, a.key)` runs one of `a.actions`, as the stock strip and the drawer do; `shortcuts(a.key)` gives an
