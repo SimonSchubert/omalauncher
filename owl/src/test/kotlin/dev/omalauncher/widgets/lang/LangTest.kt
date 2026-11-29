@@ -1472,7 +1472,7 @@ class LangTest {
     }
 
     @Test fun androidHealthAskedForOnATap() {
-        val src = "widget {\n meta { owl: 29 }\n source h = android.health\n Text { text: h.granted ? \"${h.steps} steps\" : \"allow\"; onTap: health(\"request\") } }"
+        val src = "widget {\n meta { owl: 29 }\n source h = android.health\n Text { text: h.granted ? \"\${h.steps} steps\" : \"allow\"; onTap: health(\"request\") } }"
         val p = Compiler.compile(src)
         assertEquals("android.health", (p.globals.single() as Global.Source).kind)
         assertEquals(listOf("read today's sleep, steps, calories, protein and water from Health Connect, once you allow it"), p.commands)
