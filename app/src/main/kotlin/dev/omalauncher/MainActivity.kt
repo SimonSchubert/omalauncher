@@ -43,6 +43,7 @@ import dev.omalauncher.ui.home.PromptRequest
 import dev.omalauncher.widgets.market.Share
 import dev.omalauncher.storage.LauncherData
 import dev.omalauncher.system.AppLanguage
+import dev.omalauncher.system.MetaKeys
 
 /** The home screen: widgets, pinned apps and the drawer; Linux windows open as their own tasks. */
 class MainActivity : ComponentActivity() {
@@ -205,6 +206,7 @@ class MainActivity : ComponentActivity() {
     /** Widgets only refresh while the home screen is visible. */
     override fun onStart() {
         super.onStart()
+        MetaKeys.acquire(componentName)
         runtime.widgets.homeStarted()
         runtime.screenStarted()
         BrowserPages.started(true)
@@ -220,6 +222,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onStop() {
         super.onStop()
+        MetaKeys.release(componentName)
         away = true
         state.closeNow()
         // An app was just opened from home: it moves to the front of the strip now, out of sight.
