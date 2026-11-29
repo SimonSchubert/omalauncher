@@ -54,10 +54,15 @@ data class CatalogEntry(
      * [requires], [commands] and [owl] cover them too. Launchers from before pages install only [path].
      */
     val pages: List<FacePage> = emptyList(),
-    /** Its rating on the Elo scale (1500 is average) from the store repo's AI ranking (rank.txt, rank-apps.txt); null when unrated. */
+    /** Its rating on the Elo scale (1500 is average) from the store's default ranking, Claude's; null when unrated. */
     val elo: Int? = null,
     /** [elo] as the store shows it, 3.8 to 5 in tenths by where it places in its catalog ([Catalog.stars]); null when unrated. */
     val stars: Double? = null,
+    /**
+     * Elo from each model's own ranking (rank.txt for [Catalog.DEFAULT_RANKING], rankings/<model>/ beside it).
+     * [elo] and [stars] stay Claude's, which is what launchers from before this field show.
+     */
+    val ratings: Map<String, Int> = emptyMap(),
 ) {
     /** The preview drawn in [theme], or the default one. */
     fun previewFor(theme: String?) = themePreviews[theme] ?: preview
@@ -93,6 +98,15 @@ object Catalog {
 
     /** The Omarchy theme a widget's preview.png is drawn in, and its screens are shown in for themes the store has none in. */
     const val DEFAULT_THEME = "tokyo-night"
+
+    /**
+     * The ranking whose Elo is [CatalogEntry.elo] and whose order CI publishes. Its votes and rank files are the
+     * unsuffixed ones (rank.txt, tools/rank-votes.jsonl). Every other model has its own set under rankings/<id>/.
+     */
+    const val DEFAULT_RANKING = "claude-sonnet"
+
+    /** A ranking directory name: claude-sonnet, grok-4.7. */
+    val RANKING_ID = Regex("""[a-z0-9][a-z0-9.-]{0,40}""")
 
     /** What `meta { category: ... }` may say, in the order the store shows them. */
     val CATEGORIES = listOf("news", "dev", "productivity", "time", "world", "sport", "finance", "media", "games", "pets", "fun", "home", "system")
@@ -164,6 +178,10 @@ object Catalog {
             pages = pages,
             elo = f["elo"]?.num()?.toInt(),
             stars = f["stars"]?.num()?.takeIf { it in 0.0..5.0 },
+            ratings =
+                (f["ratings"] as? Obj)?.fields.orEmpty().mapNotNull { (k, v) ->
+                    v.num()?.toInt()?.takeIf { k.matches(RANKING_ID) }?.let { k to it }
+                }.toMap(),
         )
     }
 
@@ -211,6 +229,12 @@ object Catalog {
         return best.withIndex().associate { (i, e) -> e.key to Math.round((5.0 - 1.2 * i / last) * 10) / 10.0 }
     }
 
+    /** [id]'s Elo in each ranking set that scored it. [models] maps a model id to the Elos in its rank file. */
+    fun ratingsFor(
+        id: String,
+        models: Map<String, Map<String, Int>>,
+    ): Map<String, Int> = models.mapNotNull { (model, elos) -> elos[id]?.let { model to it } }.toMap()
+
     /** A catalog of [entries]: index.json lists widgets under `widgets`, apps.json apps under `apps`. */
     fun write(
         entries: List<CatalogEntry>,
@@ -247,6 +271,11 @@ object Catalog {
             }
             e.elo?.let { sb.append(",\n      \"elo\": $it") }
             e.stars?.let { sb.append(",\n      \"stars\": $it") }
+            if (e.ratings.isNotEmpty()) {
+                // Claude first, then the rest by name, so a republish doesn't shuffle the line.
+                val keys = e.ratings.keys.sortedWith(compareBy({ it != DEFAULT_RANKING }, { it }))
+                sb.append(",\n      \"ratings\": {${keys.joinToString(", ") { "${q(it)}: ${e.ratings[it]}" }}}")
+            }
             if (e.pages.isNotEmpty()) {
                 sb.append(",\n      \"pages\": [")
                 sb.append(e.pages.joinToString(",") { "\n        {\"path\": ${q(it.path)}, \"sha256\": ${q(it.sha256)}}" })

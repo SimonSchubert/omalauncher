@@ -141,9 +141,11 @@ private fun index(args: List<String>): Int {
     // Both install as market-<author>-<name>.owl, so an app can't take a widget's id: widgets were there first.
     val widgetIds =
         if (kind == OwlKind.App) File(repo, "widgets").listFiles().orEmpty().flatMap { a -> a.listFiles().orEmpty().map { "${a.name}/${it.name}" } }.toSet() else emptySet()
-    // tools/rank.py's ratings, shown on the store's pages, each kind ranked among its own.
+    // tools/rank.py's ratings, each kind among its own. Claude's file is the published order and the
+    // elo/stars fields; every other model's set is rankings/<model>/ with the same file name.
     val rankFile = when (kind) { OwlKind.App -> "rank-apps.txt"; OwlKind.Face -> "rank-faces.txt"; else -> "rank.txt" }
-    val elos = Catalog.elos(File(repo, rankFile).takeIf { it.exists() }?.readText().orEmpty())
+    val models = rankings(repo, rankFile)
+    val elos = models[Catalog.DEFAULT_RANKING].orEmpty()
     val entries =
         File(repo, "${kind.word}s").walkTopDown().filter { it.name == "${kind.word}.owl" }.sortedBy { it.path }.mapNotNull { f ->
             val path = f.relativeTo(repo).invariantSeparatorsPath
@@ -189,7 +191,7 @@ private fun index(args: List<String>): Int {
         }.toList().let { all ->
             // Placed among what's in this catalog, not what the rank file still lists.
             val stars = Catalog.stars(all.mapNotNull { e -> elos[e.id]?.let { e.id to it } }.toMap())
-            all.map { it.copy(elo = elos[it.id], stars = stars[it.id]) }
+            all.map { it.copy(elo = elos[it.id], stars = stars[it.id], ratings = Catalog.ratingsFor(it.id, models)) }
         }
     val order = File(repo, "order.txt").takeIf { it.exists() }?.readText().orEmpty()
     val out = if (kind == OwlKind.Widget) "index.json" else "${kind.word}s.json"
@@ -199,6 +201,20 @@ private fun index(args: List<String>): Int {
 }
 
 private val PAGE_FILE = Regex("""page-(\d{1,3})\.owl""")
+
+/** Claude's rank file at the repo root, then each rankings/<model>/<rank file> beside it. */
+private fun rankings(
+    repo: File,
+    rankFile: String,
+): Map<String, Map<String, Int>> {
+    val out = linkedMapOf<String, Map<String, Int>>()
+    File(repo, rankFile).takeIf { it.exists() }?.let { out[Catalog.DEFAULT_RANKING] = Catalog.elos(it.readText()) }
+    File(repo, "rankings").listFiles()?.sortedBy { it.name }?.forEach { dir ->
+        if (!dir.isDirectory || dir.name == Catalog.DEFAULT_RANKING || !Catalog.RANKING_ID.matches(dir.name)) return@forEach
+        File(dir, rankFile).takeIf { it.exists() }?.let { out[dir.name] = Catalog.elos(it.readText()) }
+    }
+    return out
+}
 
 /** The file extension for an image asset's bytes, by their signature; null for anything a store icon can't be. */
 private fun imageExtension(bytes: ByteArray): String? {

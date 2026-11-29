@@ -134,6 +134,10 @@ fun StoreScreen(
     // Faces are full-screen widgets: they show among the widgets, from their own catalog.
     val faces = engine.faceMarket.takeIf { kind == OwlKind.Widget }
     val shelves = listOfNotNull(market, faces)
+    // Each entry's stars from every model that rated it, each catalog placed among its own; the store shows their average.
+    val marketRatings = remember(market.entries) { StoreRating.byEntry(market.entries) }
+    val faceRatings = remember(faces?.entries) { faces?.let { StoreRating.byEntry(it.entries) }.orEmpty() }
+    val ratingsOf = { l: Listed -> (if (l.market === faces) faceRatings else marketRatings)[l.e.id].orEmpty() }
     val scope = rememberCoroutineScope()
     // The kind and id of the entry whose page shows.
     var open by remember { mutableStateOf<Pair<OwlKind, String>?>(null) }
@@ -190,6 +194,7 @@ fun StoreScreen(
                         linux = engine.linux,
                         page = page,
                         message = message,
+                        ratings = ratingsOf(l),
                         modifier = modifier,
                         onView = { viewing = it },
                         onOpen = { market.installedVersion(e)?.let { onOpenApp(it.file) } },
@@ -213,7 +218,7 @@ fun StoreScreen(
                     )
                 }
                 val list = @Composable { modifier: Modifier ->
-                    StoreList(engine, market, faces, agents, page, theme, filter, if (wide) picked?.key else null, modifier, select, onDismiss, onOpenApp)
+                    StoreList(engine, market, faces, agents, page, theme, filter, ratingsOf, if (wide) picked?.key else null, modifier, select, onDismiss, onOpenApp)
                 }
                 when {
                     // Side by side: the grid, and the picked widget's page beside it.
@@ -285,6 +290,8 @@ private fun StoreList(
     page: Int,
     theme: String?,
     filter: StoreFilter,
+    /** An entry's stars from each model that rated it. */
+    ratingsOf: (Listed) -> Map<String, Double>,
     selected: String?,
     modifier: Modifier,
     onOpen: (Listed) -> Unit,
@@ -295,6 +302,7 @@ private fun StoreList(
     val apps = market.kind == OwlKind.App
     // Faces get a "new" tab like widgets; apps have never had one.
     val noun = stringResource(kindPlural(market.kind))
+    val starsOf = { l: Listed -> StoreRating.average(ratingsOf(l).values) }
     val scope = rememberCoroutineScope()
     val keyboard = LocalSoftwareKeyboardController.current
     Column(modifier) {
@@ -391,7 +399,7 @@ private fun StoreList(
                     if (featured.isNotEmpty()) Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Caption(stringResource(R.string.store_featured))
                         LazyRow(Modifier.bleed(PanelPadding), contentPadding = PaddingValues(horizontal = PanelPadding), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                            items(featured, key = { it.key }) { l -> FeaturedCard(l.market, l.e, theme, engine.linux, selected = l.key == selected) { onOpen(l) } }
+                            items(featured, key = { it.key }) { l -> FeaturedCard(l.market, l.e, theme, engine.linux, starsOf(l), selected = l.key == selected) { onOpen(l) } }
                         }
                         Spacer(Modifier.height(4.dp))
                     }
@@ -416,11 +424,11 @@ private fun StoreList(
             }
             items(shown, key = { it.key }) { l ->
                 if (apps) {
-                    AppRow(l.market, l.e, engine.linux, selected = l.key == selected, onOpen = { onOpen(l) }, onOpenApp = onOpenApp)
+                    AppRow(l.market, l.e, engine.linux, starsOf(l), selected = l.key == selected, onOpen = { onOpen(l) }, onOpenApp = onOpenApp)
                 } else if (filter.tab == FULL_SCREEN) {
-                    FullScreenCard(l.market, l.e, theme, engine.linux, selected = l.key == selected) { onOpen(l) }
+                    FullScreenCard(l.market, l.e, theme, engine.linux, starsOf(l), selected = l.key == selected) { onOpen(l) }
                 } else {
-                    Card(l.market, l.e, theme, engine.linux, selected = l.key == selected) { onOpen(l) }
+                    Card(l.market, l.e, theme, engine.linux, starsOf(l), selected = l.key == selected) { onOpen(l) }
                 }
             }
         }
@@ -677,6 +685,7 @@ private fun Card(
     e: CatalogEntry,
     theme: String?,
     linux: Boolean,
+    stars: Double?,
     selected: Boolean,
     onOpen: () -> Unit,
 ) {
@@ -697,7 +706,7 @@ private fun Card(
         // An app's icon goes before its name and status, as in the drawer; widgets have none.
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             EntryIcon(market, e, CardIconSize)
-            CardLabel(market, e, linux, Modifier.weight(1f))
+            CardLabel(market, e, linux, stars, Modifier.weight(1f))
         }
     }
 }
@@ -748,6 +757,7 @@ private fun CardLabel(
     market: Market,
     e: CatalogEntry,
     linux: Boolean,
+    stars: Double?,
     modifier: Modifier = Modifier,
     shape: Boolean = true,
     description: String? = null,
@@ -762,7 +772,7 @@ private fun CardLabel(
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             BasicText(status, Modifier.weight(1f, fill = false), style = Mono.copy(color = color, fontSize = TextSize.Small), maxLines = 1, overflow = TextOverflow.Ellipsis)
             // As the Play Store lists them: the number, then a star; the page says what rated it.
-            e.stars?.let { stars ->
+            stars?.let { stars ->
                 val label = stringResource(R.string.store_ai_stars, starsText(stars))
                 BasicText(
                     "${starsText(stars)} ★",
@@ -808,6 +818,7 @@ private fun FullScreenCard(
     e: CatalogEntry,
     theme: String?,
     linux: Boolean,
+    stars: Double?,
     selected: Boolean,
     onOpen: () -> Unit,
 ) {
@@ -815,7 +826,7 @@ private fun FullScreenCard(
     CardFrame(selected, onOpen) {
         ScreenTop(preview, e.name, FullScreenPreviewTop)
         // The tab says they're full screen, so their status leaves it out.
-        CardLabel(market, e, linux, shape = false)
+        CardLabel(market, e, linux, stars, shape = false)
     }
 }
 
@@ -840,6 +851,7 @@ private fun FeaturedCard(
     e: CatalogEntry,
     theme: String?,
     linux: Boolean,
+    stars: Double?,
     selected: Boolean,
     onOpen: () -> Unit,
 ) {
@@ -848,7 +860,7 @@ private fun FeaturedCard(
         ScreenTop(preview, e.name, FeaturedTop)
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             EntryIcon(market, e, CardIconSize)
-            CardLabel(market, e, linux, Modifier.weight(1f), shape = false)
+            CardLabel(market, e, linux, stars, Modifier.weight(1f), shape = false)
         }
     }
 }
@@ -862,6 +874,7 @@ private fun AppRow(
     market: Market,
     e: CatalogEntry,
     linux: Boolean,
+    stars: Double?,
     selected: Boolean,
     onOpen: () -> Unit,
     onOpenApp: (String) -> Unit,
@@ -871,7 +884,7 @@ private fun AppRow(
     horizontalArrangement = Arrangement.spacedBy(12.dp),
 ) {
     EntryIcon(market, e, AppRowIconSize)
-    CardLabel(market, e, linux, Modifier.weight(1f), shape = false, description = e.description)
+    CardLabel(market, e, linux, stars, Modifier.weight(1f), shape = false, description = e.description)
     // Opens as the drawer does, unless it waits for Linux or an update; the page says why.
     val installed = market.installedVersion(e)
     if (installed != null && market.busy[e.id] == null && !market.hasUpdate(e) && (linux || !e.needsLinux)) {
@@ -888,15 +901,24 @@ private fun NewBadge() =
         style = Mono.copy(color = Palette.accent, fontSize = TextSize.Small),
     )
 
+/** The name the AI rating dialog shows for ranking [id], by its family: grok-4.7 and grok-5 are both Grok. Anything else shows as itself. */
+@Composable
+private fun rankingName(id: String) = when (StoreRating.family(id)) {
+    StoreRating.CLAUDE -> stringResource(R.string.store_rating_claude)
+    StoreRating.GROK -> stringResource(R.string.store_rating_grok)
+    else -> id
+}
+
 /**
- * [stars] out of 5, the last one filled as far as its tenths go, and its number. A tap explains where they come from:
- * an AI's comparison, not people's reviews.
+ * The average of [ratings]' stars, model to stars, out of 5. A tap explains where they come from, an AI's comparison
+ * and not people's reviews, and lists each model's own stars.
  */
 @Composable
-private fun AiRating(stars: Double) {
+private fun AiRating(ratings: Map<String, Double>) {
+    val stars = StoreRating.average(ratings.values) ?: return
     var explaining by remember { mutableStateOf(false) }
     val label = stringResource(R.string.store_ai_stars, starsText(stars))
-    Row(
+    Box(
         Modifier
             .clickable(onClickLabel = stringResource(R.string.store_ai_rating)) { explaining = true }
             .clearAndSetSemantics {
@@ -904,9 +926,29 @@ private fun AiRating(stars: Double) {
                 role = Role.Button
                 onClick { explaining = true; true }
             },
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
+    ) { Stars(stars) }
+    if (explaining) {
+        DialogFrame({ explaining = false }) {
+            BasicText(stringResource(R.string.store_ai_rating), style = Mono.copy(fontSize = TextSize.Title))
+            BasicText(stringResource(R.string.store_ai_rating_how), style = Mono.copy(color = Palette.muted))
+            BasicText(stringResource(R.string.store_ai_rating_by), style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small))
+            for ((model, s) in ratings) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    BasicText(rankingName(model), Modifier.weight(1f), style = Mono.copy(fontSize = TextSize.Body))
+                    Stars(s)
+                }
+            }
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                BracketAction(stringResource(R.string.store_ai_rating_close), Palette.accent) { explaining = false }
+            }
+        }
+    }
+}
+
+/** [stars] out of 5, the last one filled as far as its tenths go, and its number. */
+@Composable
+private fun Stars(stars: Double) =
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         Row {
             for (i in 1..5) {
                 val fill = (stars - (i - 1)).coerceIn(0.0, 1.0).toFloat()
@@ -924,16 +966,6 @@ private fun AiRating(stars: Double) {
         }
         BasicText(starsText(stars), style = Mono.copy(color = Palette.foreground, fontSize = TextSize.Small))
     }
-    if (explaining) {
-        DialogFrame({ explaining = false }) {
-            BasicText(stringResource(R.string.store_ai_rating), style = Mono.copy(fontSize = TextSize.Title))
-            BasicText(stringResource(R.string.store_ai_rating_how), style = Mono.copy(color = Palette.muted))
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                BracketAction(stringResource(R.string.store_ai_rating_close), Palette.accent) { explaining = false }
-            }
-        }
-    }
-}
 
 /** An app's or face's [preview] and its other [screens] side by side, swiped through; each one loads as it scrolls into view, and a tap on one shows it full screen. */
 @Composable
@@ -974,6 +1006,8 @@ private fun Detail(
     linux: Boolean,
     page: Int,
     message: StoreMessage?,
+    /** Its stars from each model that rated it. */
+    ratings: Map<String, Double>,
     modifier: Modifier,
     onView: (ImageBitmap) -> Unit,
     onOpen: () -> Unit,
@@ -1018,8 +1052,8 @@ private fun Detail(
                     if (e.new) NewBadge()
                 }
                 BasicText("${category(e)} · ${e.author} · v${e.version} · ${e.license}${shapeText(market, e)}", style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small))
-                // The store repo's AI ranking (tools/rank.py), not people's votes, and the line says so.
-                e.stars?.let { AiRating(it) }
+                // The models' rankings (tools/rank.py), not people's votes, and the line says so.
+                AiRating(ratings)
             }
         }
         if (!appPage) {

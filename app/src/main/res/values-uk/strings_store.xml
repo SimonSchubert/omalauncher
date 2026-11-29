@@ -61,8 +61,11 @@
 
     <string name="store_needs_newer_detail">потрібен новіший лаунчер (owl %1$d); оновіть лаунчер, щоб встановити</string>
     <string name="store_ai_rating">оцінка ШІ</string>
-    <string name="store_ai_rating_how">Це не відгуки людей. Claude багато разів бачив це поруч з іншими з магазину і щоразу обирав, що виглядає охайніше і чим ви радше користуватиметеся далі. Ці вибори ранжують увесь магазин.</string>
+    <string name="store_ai_rating_how">Це не відгуки людей. Кожна модель ШІ нижче багато разів бачила це поруч з іншими з магазину і щоразу обирала, що виглядає охайніше і чим ви радше користуватиметеся далі. Ці вибори ранжують увесь магазин, а зірки — середнє їхніх оцінок.</string>
     <string name="store_ai_rating_close">закрити</string>
+    <string name="store_ai_rating_by">рейтинг від</string>
+    <string name="store_rating_claude">Claude</string>
+    <string name="store_rating_grok">Grok</string>
     <string name="store_ai_stars">оцінка ШІ: %1$s з 5 зірок</string>
     <string name="store_may_have_changes">можливо, тут є ваші зміни, і оновлення їх замінить</string>
     <string name="store_you_changed">ви це змінили, і оновлення замінить ваші зміни</string>
