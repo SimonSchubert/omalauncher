@@ -6,6 +6,18 @@ Dates are when the build was uploaded to Play.
 
 ## Unreleased
 
+## 1.14.0 (versionCode 50) – 2026-11-29
+
+- The today widget can take its weather from Open-Meteo instead of wttr.in, for when wttr is down or
+  off for a place: a source row on its screen picks one (SimonSchubert/omarchy-widgets#620).
+- The store shows each widget's and app's AI rating as stars, the average of every model that ranked
+  it (Claude's and Grok's); tapping them shows each model's own.
+- Agents in Linux get the launcher's guide from ~/.config/omalauncher/AGENTS.md, which stays up to
+  date even after ~/AGENTS.md is edited, and Codex, OpenCode and Qwen Code find it from any project.
+  The widget docs on the phone match the launcher again.
+- Fix: the launcher crashed with "LayoutNode should be attached to an owner" when a face took away a
+  Browser tile that was tapped.
+
 ## 1.13.0 (versionCode 49) – 2026-11-28
 
 - Chromium and VS Code open from their icons in Linux, and an app whose command only starts it and
