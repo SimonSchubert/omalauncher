@@ -2,9 +2,9 @@
 
 Part of the widget docs: README.md, one folder up, comes first, and paths here are from the widgets folder.
 
-`Name { prop: value; ...children }`. Structure: `if cond { } else { }`,
+`Name { prop: value; ...children }`. Structure: `if cond { } else if other { } else { }`,
 `for x in list { }`, `for x, i in list key x.id { }` (a key keeps rows stable
-when lists reorder), and `let x = ...` inside any node.
+when lists reorder; over a map, `x` is each `{key, value}`), and `let x = ...` inside any node.
 
 | node | properties |
 |---|---|
@@ -52,10 +52,10 @@ Every node also takes:
   fingers down as `{id, x, y, startX, startY}` (where each went down), and `[]` once the last one lifts. Keep it in a state,
   `onTouch: fingers = touches`, and read it in `every frame`: a joystick is where a finger went down and how far it's
   moved from there, `first(fingers)`, and a second finger can be on a button at the same time (see `examples/sunset-heist`).
-  A node with `onTouch` keeps the moves, so nothing around it scrolls with them. In pages, apps, panels, key bars, the strip and a widget's `screen { }`,
+  A node with `onTouch` keeps the moves, so nothing around it scrolls with them. In faces, apps, panels, key bars, the strip and a widget's `screen { }`,
   `onLongPress` (with `x`, `y`, owl 10); on a tile, long-press belongs to the home screen, which uses it
   to move and resize tiles. A node with `onTap` or `onLongPress` ripples from where it's pressed, within its `radius`, in apps, panels, faces and screens; on a widget's tile and in a key bar it stays still.
-  `ripple: false` (owl 14) leaves one still anywhere, for a node that shows its press itself, as with `onPress`.
+  `ripple: false` (owl 14) leaves one still anywhere, for a node that shows its press itself; it needs `onTap` or `onLongPress`, so a node with only `onPress` takes no `ripple`.
   With a keyboard or a gamepad, Tab and the arrows (the D-pad) move between the nodes that
   have `onTap` or `onLongPress`, ringed in `accent`; Enter, Space or A taps one at its middle, and holding it, or Menu
   (a gamepad's Select), long-presses it. What takes taps inside one that does, like a `[+]` in a tappable row or a

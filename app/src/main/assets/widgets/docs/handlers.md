@@ -5,7 +5,8 @@ Part of the widget docs: README.md, one folder up, comes first, and paths here a
 Handlers assign state and run actions, separated by `;` or newlines. An action whose first
 value hasn't loaded yet (`…`) does nothing. After an action,
 the widget that ran it refreshes its sources (not after `pressKey`, `typeText`, `latch`, `pickImages`,
-`location` or `calendar`, and after `post` only when it got a 2xx answer); other widgets keep their own intervals:
+`location`, `calendar`, `speech`, `sound`, `web`, `screen` or `close`; after `run` when the command ends, and after `post`
+only when it got a 2xx answer); other widgets keep their own intervals:
 `onTap: { count = count + 1; run("notify-send hi") }`
 
 Since owl 9 a handler can also choose with `if`, and name a value with `let` for the statements after it:
@@ -50,6 +51,7 @@ after it in its block (and blocks inside them), and needs a name not used for a 
 | `notify("title", "text")` | posts an Android notification (if the launcher may post them) |
 | `post("https://...", body, headers)` | sends an HTTP POST from Android: a map or list `body` goes as JSON, text as it is; `headers` is a map like `http(...)`'s. `x = post(...)` puts the answer into the state `x` when it arrives (of two sent into the same state, the last one's, even if the first answers later): `{code, ok, out, err}`, with `out` parsed when it's JSON and `err` why it failed (code -1 when no answer came: offline, a timeout, a redirect it didn't follow). `method: "PUT"`, `"PATCH"` or `"DELETE"` sends that instead (owl 12), and `pin:` trusts one certificate of a server of your own (owl 17). Never retried; a null URL sends nothing. When it succeeds, the widget's sources run again. See Sending (owl 8) |
 | `send(x, message)` | sends a message on the `ws(...)` source `x`'s connection: a map or list as JSON, anything else as its text. Dropped, with an error, while it isn't connected. See WebSockets (owl 17) |
+| `web("back")` | steers the file's `Browser`: `back`, `forward`, `reload` or `stop`. A file without a Browser doesn't compile with it. See docs/browser.md (owl 18) |
 | `url("https://...")` | opens in the Android browser. Other links open in the app that takes them: `tel:` the dialer, `geo:` maps, `mailto:` email |
 | `share(text)` | opens Android's share sheet with the text (owl 7) |
 | `haptic()` | a short tap of haptic feedback, if the user has touch feedback on (owl 7). `haptic("light")`, `haptic("medium")` (the same as `haptic()`) or `haptic("strong")` picks how strong, from Android's own touch feedback effects, so the phone's settings still decide whether it buzzes; a phone that can't vary it gives what it has. A light tick suits stepping through a list, like letters on a scroll rail. A state works too, for a setting the user picks: `haptic(feel)` (owl 23) |

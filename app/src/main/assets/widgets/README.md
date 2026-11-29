@@ -94,11 +94,13 @@ A file holds declarations, then the nodes it shows:
 
 The rest is in `docs/`. Read the ones for what you're making before you write: a widget usually needs
 declarations.md, nodes.md, expressions.md and handlers.md; a face, an app, a panel, a key bar or the strip their own file too.
+A snippet there that doesn't start with `widget "…" {` is a part of one: it goes inside a file's braces, with the
+sources and states it reads (`load`, `cpu`) declared there.
 
 | read | for |
 |---|---|
 | docs/declarations.md | sources (`cmd`, `http`, `ws`, `stream`, `file`, `clock`), state, lets, triggers (`every`, `every frame`, `at`, `when`, `on`, `on … each`), putting values into commands and URLs, `requires` and working without Linux |
-| docs/android.md | the phone's data: battery, media, notifications, volume, the next alarm, modes, apps, the drawer, agents, AirPods |
+| docs/android.md | the phone's data: battery, power, the device and system, network, SIM, media, notifications, volume, the next alarm, modes, apps, recent apps, the drawer, the strip, agents, key bar modifiers, speech, location, calendar, motion, AirPods |
 | docs/expressions.md | operators and every function, dates and times, numbers, changing lists and maps, chance |
 | docs/nodes.md | every node and its properties, the tile's size, text in pieces, fonts, gradients, frosted glass, images from the web, components, Terminal, Browser |
 | docs/handlers.md | handlers, every action, sending to web APIs with `post`, tokens and passwords, sounds |
@@ -159,7 +161,7 @@ docs say what's current.
 
 ## Limits
 
-A widget has at most 500 nodes (a page 1000), 4000 drawing calls per frame, lists of 1000
+A widget's tile has at most 500 nodes (a face, an app, a panel, a key bar, the strip or a widget's `screen { }` 1000), 4000 drawing calls per frame, lists of 1000
 items, 64 images and 128 SVGs on show at once (a view with more draws only those, and says so
 in `.errors/`), and a step budget per update. Launchers before owl 28 stop at 2000 drawing calls
 and 32 images: a file that needs more declares `owl: 28`. A widget that draws slowly animates at
