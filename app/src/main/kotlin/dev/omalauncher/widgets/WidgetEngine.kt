@@ -986,11 +986,18 @@ class WidgetEngine(
             val loaded = loadedOf(inst)
             withTimeoutOrNull(30_000) { loaded() }
             val dm = context.resources.displayMetrics
+            // A widget's screen { } instead of its tile, from a `screen = true` line on, until `screen = false`.
+            var full = false
             for ((n, screen) in screens.ifEmpty { listOf("") }.withIndex()) {
                 for ((state, value) in assignments(screen)) {
                     // wait = <seconds> pauses first, for an API that limits calls a minute.
                     if (state == "wait") {
                         delay((value.toDoubleOrNull() ?: 0.0).coerceIn(0.0, 300.0).times(1000).toLong())
+                        continue
+                    }
+                    if (state == "screen" && spec.kind == OwlKind.Widget) {
+                        full = value == "true" && inst.program.screen != null
+                        if (value == "true" && !full) Log.w("widgets", "preview screen ${n + 1} of $name: it has no screen { }; drawing the tile")
                         continue
                     }
                     inst.setState(state, Json.parseOrText(value))?.let { Log.w("widgets", "preview screen ${n + 1} of $name: $it") }
@@ -1005,7 +1012,7 @@ class WidgetEngine(
                 for (theme in themes) {
                     Palette.apply(theme.colors)
                     val out = File(dir, "${theme.name}/$name${if (n > 0) ".${n + 1}" else ""}.png")
-                    if (!onHome(spec)) {
+                    if (!onHome(spec) || full) {
                         previews.renderScreen(spec, inst, dm.widthPixels, dm.heightPixels, out, ready)
                     } else {
                         previews.render(spec, inst, shownCells(cells), w, h, out, ready)

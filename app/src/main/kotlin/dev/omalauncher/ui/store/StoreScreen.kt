@@ -967,34 +967,43 @@ private fun Stars(stars: Double) =
         BasicText(starsText(stars), style = Mono.copy(color = Palette.foreground, fontSize = TextSize.Small))
     }
 
-/** An app's or face's [preview] and its other [screens] side by side, swiped through; each one loads as it scrolls into view, and a tap on one shows it full screen. */
+/**
+ * An app's, face's or widget's [preview] and its other [screens] side by side, swiped through; each one loads as it scrolls into
+ * view, and a tap on one shows it full screen. Each keeps its own shape: a widget's tile beside its screens at the phone's size.
+ */
 @Composable
 private fun Screens(
     market: Market,
     preview: ImageBitmap?,
     screens: List<String>,
     onView: (ImageBitmap) -> Unit,
-) {
-    // Until one has loaded, a slot is phone-shaped.
-    val ratio = preview?.let { it.width.toFloat() / it.height } ?: PHONE_RATIO
-    val shot = Modifier.height(ScreenHeight).aspectRatio(ratio).frame(1.dp, Palette.border, radius = 8.dp).clip(RoundedCornerShape(8.dp))
+) = BoxWithConstraints(Modifier.fillMaxWidth()) {
+    // A wide tile no wider than the panel: lower instead.
+    val most = maxWidth
     LazyRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        item(key = "preview") { Shot(preview, shot, onView) }
+        item(key = "preview") { Shot(preview, most, onView) }
         items(screens, key = { it }) { path ->
             val img by produceState<ImageBitmap?>(null, path) { value = market.image(path) }
-            Shot(img, shot, onView)
+            Shot(img, most, onView)
         }
     }
 }
 
-/** One of [Screens]. Keys stop at it, so the arrows go through them, the row scrolling to follow, and Enter opens it as a tap does. */
+/** One of [Screens], [ScreenHeight] high, or lower to stay within [most]; phone-shaped until it loads. Keys stop at it, so the arrows go through them, the row scrolling to follow, and Enter opens it as a tap does. */
 @Composable
 private fun Shot(
     image: ImageBitmap?,
-    modifier: Modifier,
+    most: Dp,
     onView: (ImageBitmap) -> Unit,
-) = Box(modifier.background(Palette.surface).clickable(enabled = image != null) { image?.let(onView) }) {
-    image?.let { Image(it, null, Modifier.fillMaxSize(), contentScale = ContentScale.Fit) }
+) {
+    val ratio = image?.let { it.width.toFloat() / it.height } ?: PHONE_RATIO
+    val height = minOf(ScreenHeight, most / ratio)
+    Box(
+        Modifier.height(height).aspectRatio(ratio).frame(1.dp, Palette.border, radius = 8.dp).clip(RoundedCornerShape(8.dp))
+            .background(Palette.surface).clickable(enabled = image != null) { image?.let(onView) },
+    ) {
+        image?.let { Image(it, null, Modifier.fillMaxSize(), contentScale = ContentScale.Fit) }
+    }
 }
 
 /** A widget's or app's page: a large preview, what it is, what it installs and runs, and the button that adds it. */

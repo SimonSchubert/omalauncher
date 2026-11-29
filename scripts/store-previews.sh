@@ -8,6 +8,9 @@
 # states to set first (`view = "watch"; openId = ""`), each starting from the screen before;
 # `wait = 60` there pauses first, for an API that allows only so many calls a minute.
 # The first is its preview as above; the rest go to apps/<author>/<name>/screens/<n>/<theme>.webp.
+# A widget can have one too: its first line is the tile, and from a line with `screen = true` on
+# (until `screen = false`) it draws the widget's screen { } at the phone's size instead, a settings
+# view or a forecast, into widgets/<author>/<name>/screens/<n>/<theme>.webp.
 # A face's other pages (page-2.owl, ...) go the same way, to faces/<author>/<name>/screens/<n>/<theme>.webp.
 #
 # Needs a debug build on an emulator (adb root) with Linux installed, so widgets
@@ -73,6 +76,11 @@ while True:
         break
     scale *= 0.85
 PY
+}
+
+# A PNG's width and height.
+png_size() {
+  python3 -c 'import struct, sys; print(*struct.unpack(">II", open(sys.argv[1], "rb").read(24)[16:24]))' "$1"
 }
 
 # A WebP at quality 80, or lower until it's within the store's 100 KB: busy pictures (halftones, photos) don't fit at 80.
@@ -289,7 +297,10 @@ for dir in "${dirs[@]}"; do
     for ((n = 2; n <= screens; n++)); do
       mkdir -p "$dir/screens/$n"
       adb exec-out cat "$APP/.preview/themes/$theme/$name.$n.png" > "$WORK/png/$theme.$n.png"
-      webp "$WORK/png/$theme.$n.png" "$dir/screens/$n/$theme.webp" ${resize[@]+"${resize[@]}"}
+      # A widget's screen is the phone's size, not the tile's: at half size, as an app's view is.
+      shot=(${resize[@]+"${resize[@]}"})
+      [ ${#shot[@]} -eq 0 ] && [ "$(png_size "$WORK/png/$theme.$n.png")" != "$(png_size "$WORK/png/$theme.png")" ] && shot=(-resize 540 0)
+      webp "$WORK/png/$theme.$n.png" "$dir/screens/$n/$theme.webp" ${shot[@]+"${shot[@]}"}
     done
   done
   small_png "$WORK/png/$DEFAULT_THEME.png" "$dir/preview.png"
