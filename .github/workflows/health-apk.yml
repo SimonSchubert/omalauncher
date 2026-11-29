@@ -1,0 +1,85 @@
+name: health-apk
+
+# The Health Connect fork's APK (dev.omalauncher.health): tests, a release build with proot, signed with the fork's own
+# key (secrets FORK_KEYSTORE_*), published as the rolling pre-release "health-latest". A pre-release, so the launcher's
+# own update check (LauncherUpdates, which skips them) never offers it.
+on:
+  push:
+    branches: [health-connect]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: health-apk
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 25
+
+      - uses: gradle/actions/setup-gradle@v6
+
+      - name: Fetch proot
+        run: |
+          sudo apt-get update -q && sudo apt-get install -yq libarchive-tools
+          ndk=$(sed -n 's/^NDK_VERSION=//p' scripts/fetch-proot.sh)
+          [ -d "$ANDROID_HOME/ndk/$ndk" ] || yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;$ndk" >/dev/null
+          scripts/fetch-proot.sh
+
+      - uses: actions/cache@v6
+        with:
+          path: |
+            build/zig
+            ~/.cache/zig
+          key: ghostty-vt-${{ runner.os }}-${{ hashFiles('scripts/fetch-ghostty-vt.sh') }}
+
+      - name: Build libghostty-vt
+        run: scripts/fetch-ghostty-vt.sh
+
+      - name: Write the signing key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.FORK_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.FORK_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "FORK_KEYSTORE_BASE64 isn't set; each build would have another key and not update the last" >&2
+            exit 1
+          fi
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/fork.p12"
+          cat > keystore.properties <<PROPS
+          storeFile=$RUNNER_TEMP/fork.p12
+          storePassword=$KEYSTORE_PASSWORD
+          keyAlias=omalauncher-health
+          keyPassword=$KEYSTORE_PASSWORD
+          PROPS
+
+      - name: Test and build
+        run: ./gradlew :owl:test :app:testFossDebugUnitTest :app:assembleFossRelease
+
+      - name: Upload test reports
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-reports
+          path: '*/build/reports/tests/'
+          if-no-files-found: ignore
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          apk=omalauncher-health.apk
+          cp app/build/outputs/apk/foss/release/app-foss-release.apk "$apk"
+          sha256sum "$apk" > SHA256SUMS
+          notes="Built from ${GITHUB_SHA::7} on $(date -u +%F' '%H:%M) UTC. Installs beside the Play launcher as dev.omalauncher.health."
+          gh release delete health-latest --yes --cleanup-tag 2>/dev/null || true
+          gh release create health-latest "$apk" SHA256SUMS --prerelease --title "Health Connect build" --notes "$notes" --target "$GITHUB_SHA"

@@ -6,6 +6,9 @@ Dates are when the build was uploaded to Play.
 
 ## Unreleased
 
+- Widgets read today's sleep, steps, calories, protein and water from Health Connect, once a tap allows it:
+  `android.health` and `health("request")` (owl 29). This fork installs as `dev.omalauncher.health`.
+
 ## 1.13.0 (versionCode 49) – 2026-11-28
 
 - Chromium and VS Code open from their icons in Linux, and an app whose command only starts it and

@@ -208,7 +208,9 @@ internal val SINCE =
         // owl 25: the battery of the Bluetooth device media plays on, once a tap has allowed Bluetooth.
         mapOf("volume(\"request\")" to 25) +
         // owl 26: talking to the agent in Voice about an owl app, to change it.
-        mapOf("appAction(\"voice\")" to 26)
+        mapOf("appAction(\"voice\")" to 26) +
+        // owl 29: today's totals from Health Connect, only after a tap asks for read access.
+        listOf("android.health", "health").associateWith { 29 }
 
 /** The level from which a file that shows a right-to-left language's `strings` set is laid out right to left; see [Program.rtl]. */
 internal const val RTL_LEVEL = 27
@@ -366,10 +368,10 @@ val SPEECH_ANYWHERE = setOf("stop", "cancel")
  * The android sources a widget asks Android's permission for, each with x("request") from a tap: never a press, before
  * the finger lifts, or a trigger, so a widget can't ask on its own. The compiler and WidgetInstance both check.
  */
-val ASKS = setOf("location", "calendar", "airpods", "volume")
+val ASKS = setOf("location", "calendar", "airpods", "volume", "health")
 
 /** Data from the phone and the launcher; device is fixed, system, network and power are polled, the rest update as they change. */
-internal val ANDROID = setOf("battery", "device", "media", "notifications", "volume", "system", "network", "power", "sim", "alarm", "modes", "apps", "agents", "recent", "drawer", "modifiers", "speech", "location", "airpods", "calendar", "motion", "strip")
+internal val ANDROID = setOf("battery", "device", "media", "notifications", "volume", "system", "network", "power", "sim", "alarm", "modes", "apps", "agents", "recent", "drawer", "modifiers", "speech", "location", "airpods", "calendar", "motion", "strip", "health")
 
 /**
  * The words an action's first value may be, when it's written out; [numbers] also allows a number. [forms] are the
@@ -384,6 +386,9 @@ internal class Words(
 
 /** What the store's review lists for a widget that reads or changes AirPods, from the source or airpods(...). */
 internal const val AIRPODS_COMMAND = "read and change the AirPods connected to the phone over Bluetooth, once you allow it"
+
+/** What the store's review lists for a widget that reads Health Connect. */
+internal const val HEALTH_COMMAND = "read today's sleep, steps, calories, protein and water from Health Connect, once you allow it"
 
 /** AirPods' listening modes, as android.airpods' `mode` and `modes` name them. */
 internal val AIRPODS_MODES = setOf("off", "anc", "transparency", "adaptive")
@@ -447,6 +452,12 @@ internal val ACTION_WORDS =
                 setOf("request", "open"),
                 "calendar takes request or open; the events are in source x = android.calendar",
                 forms = mapOf("request" to (1..1 to "calendar(\"request\")"), "open" to (1..2 to "calendar(\"open\"), or calendar(\"open\", event)")),
+            ),
+        "health" to
+            Words(
+                setOf("request", "open"),
+                "health takes request or open; today's totals are in source x = android.health",
+                forms = mapOf("request" to (1..1 to "health(\"request\")"), "open" to (1..1 to "health(\"open\")")),
             ),
         // owl 18: where a Browser goes, or how it loads where it is.
         "web" to setOf("back", "forward", "reload", "stop").let { Words(it, "web takes ${it.joinToString()}") },

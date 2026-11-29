@@ -60,6 +60,10 @@
     <string name="permissions_location_uses">approximate · widgets like the weather, while on screen · agents with omalauncher location</string>
     <string name="permissions_calendar">calendar</string>
     <string name="permissions_calendar_uses">your events, read only · calendar widgets · agents with omalauncher calendar</string>
+    <string name="permissions_health">health connect</string>
+    <string name="permissions_health_uses">today\'s sleep, steps, calories, protein and water, read only · health widgets</string>
+    <string name="health_privacy_title">Health Connect in Omalauncher</string>
+    <string name="health_privacy_body">Omalauncher reads Health Connect only after you tap a widget that asks for it, and only to show it in your home-screen widgets on this phone: last night\'s sleep and today\'s steps, calories eaten and burned, protein and water. It reads, never writes, and the launcher sends none of it anywhere. A widget you add could send what it shows to a website; the widget store warns about widgets that read health data. Turn access off any time in Health Connect.</string>
     <string name="permissions_bluetooth">bluetooth</string>
     <string name="permissions_bluetooth_uses">your AirPods\' batteries and settings · AirPods widgets · agents with omalauncher airpods</string>
     <string name="permissions_notifications">notifications</string>

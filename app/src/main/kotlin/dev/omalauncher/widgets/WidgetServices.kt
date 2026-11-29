@@ -262,6 +262,7 @@ class WidgetServices(
             "motion" -> motion.updates()
             "location" -> runtime.location.updates()
             "calendar" -> runtime.calendar.updates()
+            "health" -> runtime.health.updates()
             "airpods" -> airpods.updates()
             // Both read Compose state: the app list and its usage, the installed agents and the one picked.
             // The apps are up to a thousand values made on each change, as the drawer's are: not on the main thread.
@@ -685,6 +686,7 @@ class WidgetServices(
                     args.getOrNull(1) == Null -> Unit
                     else -> runtime.calendar.open(args.getOrNull(1))
                 }
+            "health" -> return if (arg == "request") runtime.health.request() else runtime.health.open()
         }
         when (name) {
             // Named after the command (btop, dua, ...) unless the widget passes a name.

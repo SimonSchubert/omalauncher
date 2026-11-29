@@ -50,6 +50,10 @@
     <string name="permissions_location_uses">おおよその位置情報 · 天気などのウィジェット（表示中のみ） · omalauncher location を使うエージェント</string>
     <string name="permissions_calendar">カレンダー</string>
     <string name="permissions_calendar_uses">予定（読み取りのみ） · カレンダーウィジェット · omalauncher calendar を使うエージェント</string>
+    <string name="permissions_health">ヘルスコネクト</string>
+    <string name="permissions_health_uses">今日の睡眠・歩数・カロリー・タンパク質・水分（読み取りのみ） · ヘルスウィジェット</string>
+    <string name="health_privacy_title">Omalauncher とヘルスコネクト</string>
+    <string name="health_privacy_body">Omalauncher がヘルスコネクトを読むのは、それを求めるウィジェットをタップした後だけで、このスマホのウィジェットに表示するためだけです：昨夜の睡眠と、今日の歩数、摂取・消費カロリー、タンパク質、水分。読み取りのみで書き込みはせず、ランチャーはどこにも送信しません。追加したウィジェットが表示内容をウェブサイトに送る可能性はあり、ウィジェットストアは健康データを読むウィジェットに警告を表示します。アクセスはいつでもヘルスコネクトでオフにできます。</string>
     <string name="permissions_bluetooth">bluetooth</string>
     <string name="permissions_bluetooth_uses">AirPods のバッテリー残量と設定 · AirPods ウィジェット · omalauncher airpods を使うエージェント</string>
     <string name="permissions_notifications">通知</string>
