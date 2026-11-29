@@ -10,7 +10,7 @@ file only this phone runs, `owl: 12` is fine; for the store, a lower level reach
 - **2**: `Terminal`
 - **3**: `sprite`
 - **4**: triggers, `file`, `Slider`, `Input`, `android.notifications`, `android.volume`, `volume` and `notification`
-- **5**: `screen { }`, `screen()`, `close()`, `screenWidth` and `screenHeight`
+- **5**: `screen { }`, `screen()`, `close()`, `screenWidth` and `screenHeight`; `optional` sources, `linux` and `android.system`
 - **6**: Input's `focus`, `sh()` and `corners`
 - **7**: `android.alarm`, `android.modes`, `torch`, `share` and `haptic`
 - **8**: `app "…" { }` files, `android.apps`, `enc`, `post`, images from the web, `sound` and `screenInset`

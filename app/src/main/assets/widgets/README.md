@@ -19,12 +19,14 @@ A widget with a `screen { }` (docs/screens.md) gets a second picture, of the scr
 app has no tile: its picture is the `screen:` line, of the whole view at the phone's size.
 
 It waits until the launcher has loaded the file as saved, prints compile errors
-and problems found while running, and exits 1 if there are any. The preview is
+and problems found while running, and exits 1 if there are any (`runtime: warning:` lines don't count).
+It takes only `*.owl` files directly in this folder, not dot-files like `.stock-drawer.owl`. The preview is
 the tile as it looks on the home screen, at its size there, after its sources
 have loaded: open it to see whether text fits and the layout works, since you
 can't see the phone. It's the running tile, so to see another state, set it and check again:
 `owl-send <file> set <state> <value>` (docs/home.md), then `owl-check <file>`; set it back when
-you're done, since that's the tile on the user's home. Terminal and Browser tiles aren't previewed. Errors also
+you're done, since that's the tile on the user's home. Terminal and Browser tiles aren't previewed, and neither is a widget that needs Linux, or packages, that
+aren't installed: owl-check says why. Errors also
 go to `.errors/<file>.txt`, and the tile shows them.
 
 Widgets sit on a grid of roughly square cells, 6 columns by default (a phone
@@ -132,7 +134,8 @@ OWL looks like QML and JavaScript but isn't either; these are what code written 
 ## Examples
 
 Read the one closest to what you're making before you start. Files at the top of this folder are in use
-already (on home, or as the drawer, the terminal key bar and the strip); the rest are in `examples/`, off home until you move one up into this folder. Examples without `meta { owl: … }` are written for owl 1,
+already (on home, or as the drawer, the terminal key bar and the strip), except `controls.owl`, a panel for
+swiping down that's off until picked (docs/panels.md); the rest are in `examples/`, off home until you move one up into this folder. Examples without `meta { owl: … }` are written for owl 1,
 so they don't use what came later, like `if` in handlers or a Row's Texts as wide as their text; the
 docs say what's current.
 
@@ -140,14 +143,14 @@ docs say what's current.
 |---|---|
 | a shell command shown as text | `examples/10-clock` (clock, theme name), `examples/30-disk` (df, a bar) |
 | a number over time | `examples/20-system` (history, Sparkline, requires), `examples/93-latency` (stream: one long-running command) |
-| JSON and lists from commands | `examples/80-system-info` (json), `examples/70-processes` (lines into maps, a bar per row), `examples/94-scripts`, `examples/96-ai-usage` (jq in a `"""` command) |
+| JSON and lists from commands | `examples/80-system-info` (json), `examples/70-processes` (lines into maps, a bar per row), `examples/94-scripts`, `examples/95-updates` (pending pacman updates), `examples/96-ai-usage` (jq in a `"""` command) |
 | the web, no Linux needed | `examples/50-weather` (http), `examples/86-whats-new` (a screen behind the tile), `10-today` (weather, Input for a city, persist), `examples/75-live-price` (ws: a WebSocket, greeting each connection, every message) |
 | the phone's own data | `examples/40-battery` (Ring), `examples/60-agents` (the coding agents installed, for, if, Button), `examples/85-quick` (alarm, modes, torch), `examples/97-now-playing` (media, album art), `examples/98-notifications`, `examples/99-volume` (Slider), `examples/airpods` (AirPods' batteries and settings, a screen), `examples/calendar` (the phone's calendars, asked for on a tap), `20-fetch` (with or without Linux) |
-| state, buttons and timers | `examples/91-focus` (persist, `at`, notify), `examples/87-breathe` (a session paced by the clock), `examples/88-notes` (Input, a saved list) |
+| state, buttons and timers | `examples/91-focus` (persist, `at`, notify), `examples/87-breathe` (a session paced by the clock), `examples/88-notes` (Input, a saved list), `examples/47-lock` (a drawing pad that holds home still with `lock:`) |
 | drawing | `examples/90-analog-clock` (Canvas), `50-koi` (pixel art, taps), `60-owl` (sprites, a pet that keeps its state), `examples/92-aurora` and `examples/89-lava` (Shader) |
 | a game | `examples/space-bounce` (an app: `every frame` moving things by their speed, steering by tilting with `android.motion`, aiming with a finger, a Shader grid behind a Canvas), `examples/sky-raid` (a pixel-art scrolling shooter: sprites in one palette, a pixel font drawn with `sprite`, scrolling ground from a Shader, stages and a boss, keeping under 2000 drawing calls, the limit before owl 28), `examples/sunset-heist` (a 3D city seen from above, made from a seed: two scenes on one camera, the ground first; traffic on a road grid, police that chase, getting in and out of seven kinds of vehicle, each a convex body made with `mesh` so it never sorts wrong, jobs, guns with auto-aim and a held fire button, health and armor, pickups placed from the seed that come back after a while, police that follow the road grid and get out to chase on foot, a minimap; a joystick wherever the thumb goes down, from `onTouch`), `examples/canyon-run` (3D: a Canvas `scene` of terrain tiles laid end to end, models spawned ahead and dropped behind, hits as distances, a camera following the ship, `project` for a sun behind the scene) |
 | faces, a whole page | `examples/00-start` (frost, Grid, spans), `examples/01-minimal`, `examples/02-pixel`, `examples/03-matrix` |
-| panels and the prompt bar | `drawer.owl` (lazy lists, search with rank, Popup), `examples/65-ai-bar` (android.agents, ask, open) |
+| panels and the prompt bar | `drawer.owl` (lazy lists, search with rank, Popup), `controls.owl` (the phone's switches, volume, media and notifications), `examples/65-ai-bar` (android.agents, ask, open) |
 | the strip above the prompt bar | `strip.owl` (android.strip, a Row that scrolls, a long-press menu), `examples/strip-pinned` (apps kept in place, sized to fit) |
 | the terminal key bar | `keybar.owl`, `examples/keybar-layers` (latch, layers), `examples/keybar-vim`, `examples/keybar-gamepad`, `examples/keybar-commands` (typeText) |
 | a live terminal | `45-terminal` |

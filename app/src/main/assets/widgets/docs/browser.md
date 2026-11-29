@@ -41,7 +41,7 @@ widget "lobsters" {
 - `web("back")` steers it, and so do `"forward"`, `"reload"` and `"stop"`. A handler names no node, so
   `web(...)` steers every Browser in the file.
 - Two Browsers at most in a file: each is a web view of its own, and a tile has room for two. A Browser
-  goes on a widget's tile or a face, not in a `screen { }`, an app, a panel or the key bar, and not inside
+  goes on a widget's tile or a face, not in a `screen { }`, an app, a panel, the key bar or the strip, and not inside
   a `for` or a component: its page belongs to the node, so copies would close each other's. To show one of
   several pages, let a state choose the url: `url: tab == "news" ? "https://lobste.rs/" : "https://example.com/"`.
 - `web(...)` in a file without a Browser doesn't compile.

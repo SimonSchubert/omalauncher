@@ -5,8 +5,10 @@ Part of the widget docs: README.md, one folder up, comes first, and paths here a
 - Numbers `12`, `0.5`, `3x2`; durations `500ms`, `2s`, `5m`, `1h` (in seconds). Strings are
   `"hi ${name}"` (interpolated) or `'raw $text'` (handy for shell commands).
   Also `"""multi-line"""`, `true`/`false`/`null`, lists `[1, 2]` and maps `{a: 1}`.
-- Operators: `+ - * / %`, `== != < <= > >=`, `&& || !`, `a ?? b` (b if a is null), `c ? a : b`.
-- Paths: `info.list[0].name` or `info.list.0.name`. Anything missing is `null`, never an error.
+- Operators: `+ - * / %`, `== != < <= > >=`, `&& || !`, `a ?? b` (b if a is null), `c ? a : b`. Dividing by
+  zero gives 0, not an error, and `%` is never negative for a positive divisor: `-1 % 5` is 4.
+- Paths: `info.list[0].name` or `info.list.0.name`; a negative index counts from the end, `xs[-1]` is the last.
+  Anything missing is `null`, never an error.
 - Command output is text, but numeric text acts like a number: `used > 80` works on `"81"`.
 - `null` shows as `…` in text, meaning the value hasn't loaded yet. Math and formatting
   functions pass `null` through.
@@ -16,12 +18,12 @@ Part of the widget docs: README.md, one folder up, comes first, and paths here a
 | functions | |
 |---|---|
 | numbers | `min max clamp(x, lo, hi) lerp(a, b, t) round(x, digits) floor ceil abs sqrt pow sin cos tan asin acos atan2 rad deg sign num(x, default) int` |
-| text | `sh(x)` (one shell word, see Values in commands in docs/declarations.md), `enc(x)` (one URL component, see Values in URLs in docs/declarations.md) `str len trim upper lower capitalize lines words split(s, sep) join(list, sep) replace(s, a, b) contains startsWith endsWith sub(s, from, to) pad(x, width, char) fixed(x, digits)` |
+| text | `sh(x)` (one shell word, see Values in commands in docs/declarations.md), `enc(x)` (one URL component, see Values in URLs in docs/declarations.md) `str len trim upper lower capitalize lines` (blank lines left out) `words split(s, sep) join(list, sep) replace(s, a, b) contains startsWith endsWith sub(s, from, to) pad(x, width, char)` (on the left; a negative width pads on the right) `fixed(x, digits)` |
 | format | `fmtBytes(n)` → `1.5G`, `fmtDuration(seconds)` → `2h 5m`, `fmtTime(seconds, "EEE HH:mm")`, `fmtAgo(t, now)` → `5m`, `fmtNum(n)` → `12,345`; see Dates and numbers |
 | weather | `weatherIcon(code, night)`: omarchy's weather glyph for a wttr.in `weatherCode` (show it with `font: icon`) |
 | parsing | `match(s, regex)` (groups of the first match), `matchAll(s, regex)`, `parseJson(s)`, `toJson(x)` (JSON text), `parseTime(s)` (a date in text as Unix seconds), `toBase64(s)` and `fromBase64(s)` (owl 12, see Sending in docs/handlers.md) |
 | chance | `random()`, `random(n)`, `random(a, b)`, `shuffle(list)`, only in handlers and a state's first value; `hash(...)` and `shuffle(list, seed)` anywhere. See Chance |
-| lists | `range(n)` or `range(a, b, step)`, `map filter find any all count sum avg sort sortBy reverse take drop first last indexOf unique`, `chunk(list, n)` (the list in lists of `n`, the last one shorter: rows for a grid with full-width headings, owl 11), `flatten(list, depth)` (depth 1 unless given), `keys values entries get(obj, key, default)`; see Changing lists and maps |
+| lists | `range(n)` or `range(a, b, step)`, `map filter find any all count sum avg sort sortBy reverse take drop first last indexOf unique` (`take` and `drop` work on text too), `chunk(list, n)` (the list in lists of `n`, the last one shorter: rows for a grid with full-width headings, owl 11), `flatten(list, depth)` (depth 1 unless given), `keys values entries get(obj, key, default)`; see Changing lists and maps |
 | search | `rank(list, query)`: what matches `query`, best first, as the prompt bar ranks apps: a whole name, then its start, the starts of its words, its initials, a part of it, and its letters in order, ignoring case and accents. A map matches by its `name` and `alias` and ranks higher with its `score`, so `rank(d.apps, q)` over `android.drawer` finds what the bar finds; a text matches as it is. `strongMatch(a, query)` is true when the bar would open `a` on Enter rather than ask the agent: what's typed names it well (its initials or better, by name or alias) and is one line of two words at most. It follows the bar as the launcher changes, so a drawer of your own keeps opening what the bar opens (owl 11) |
 | colors | theme names `accent foreground background muted surface border red green yellow blue magenta cyan orange` plus `bright_*`, `color0`…`color15`; `#7aa2f7`; `rgb(r, g, b, a)`, `hsl(h, s, l, a)`, `alpha(c, 0.5)`, `mix(a, b, t)` |
 | gradients | `linear(x0, y0, x1, y1, [colors])`, `radial(cx, cy, r, [colors])`: fills in Canvas, and backgrounds (owl 10, see docs/nodes.md) |
