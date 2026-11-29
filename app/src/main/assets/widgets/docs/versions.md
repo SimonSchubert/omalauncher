@@ -48,3 +48,4 @@ file only this phone runs, `owl: 12` is fine; for the store, a lower level reach
 - **27**: a file whose `strings` has a set for a right-to-left language (`ar`, `fa`, `he`, `ur`) is laid out right to left on a phone in that language; see Right to left in docs/declarations.md
 - **28**: 4000 drawing calls per frame and 64 images on show at once, where launchers before it stop at 2000 and 32 (see Limits in README.md); no new names
 - **29**: `android.health` and `health("request")` and `health("open")`: today's totals from Health Connect (this fork of the launcher)
+- **30**: `android.shizuku`, `shizuku("request")` / `shizuku("open")`, `intent({...})`, and `list = activities(pkg)`: Shizuku permission, arbitrary Android intent launches, and package activity class discovery (this fork of the launcher)

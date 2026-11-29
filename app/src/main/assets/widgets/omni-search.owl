@@ -1,0 +1,929 @@
+panel "omni search" {
+  // Minimal Nibl-style custom search, shortcut manager, Android intent builder (with Shizuku), and Linux terminal launcher.
+  // Reads & saves shortcuts in ~/.config/omalauncher/omni.json (auto-reloads on edit).
+  meta {
+    description: "Minimal omni search with custom shortcut manager, Android intent builder, Shizuku support, and Linux terminal launcher"
+    version: "3.0"
+    license: "MIT"
+    category: "system"
+    owl: 30
+  }
+
+  source d = android.drawer
+  source allAndroidApps = android.apps
+  source r = android.recent
+  source ag = android.agents
+  source shiz = android.shizuku
+  source cfg = file("~/.config/omalauncher/omni.json") json optional
+
+  // Navigation: "search" | "all" | "manage" | "edit" | "pickApp"
+  state view = "search"
+  state pick = null
+  state menu = ""
+  state menuShortcuts = null
+  state appFilter = ""
+  state statusMsg = ""
+  state pkgClasses = []
+
+  // Shortcut builder form state
+  state fId = ""
+  state fType = "intent"
+  state fName = ""
+  state fAlias = ""
+  state fPrefix = ""
+  state fPlaceholder = ""
+  state fBadge = ""
+  state fPinned = true
+  state fUrl = ""
+  state fAction = "android.intent.action.VIEW"
+  state fPkg = ""
+  state fCls = ""
+  state fData = ""
+  state fMime = ""
+  state fShizuku = false
+  state fCmd = ""
+
+  let apps = d.apps ?? []
+  let androidApps = allAndroidApps ?? []
+  let recentApps = take(r ?? [], 5)
+  let rawCommands = cfg.commands ?? []
+  let commands = rawCommands.map(c => merge(c, {
+    kind: "cmd",
+    key: "cmd:" + (c.id ?? c.name),
+    type: c.type ?? (c.cmd != null && c.cmd != "" ? "terminal" : (c.action != null || c.pkg != null || c.cls != null || c.mime != null ? "intent" : "uri")),
+    hasArgSlot: contains(c.url ?? "", "{q}") || contains(c.data ?? "", "{q}") || contains(c.cmd ?? "", "{q}"),
+    score: 120
+  }))
+  let pinnedCommands = commands.filter(c => c.pinned == true)
+  let quickCommands = len(pinnedCommands) > 0 ? take(pinnedCommands, 6) : take(commands, 6)
+
+  // Filtered apps for the Intent App Selector
+  let filteredAndroidApps = trim(appFilter) == ""
+    ? androidApps
+    : androidApps.filter(a => contains(lower(a.name ?? ""), lower(trim(appFilter))) || contains(lower(a.package ?? ""), lower(trim(appFilter))))
+
+  let typed = trim(query)
+  let searching = typed != ""
+  let parts = searching ? split(typed, " ") : []
+  let firstWord = len(parts) > 0 ? lower(parts[0]) : ""
+  let hasArg = len(parts) > 1
+  let arg = hasArg ? trim(join(drop(parts, 1), " ")) : ""
+
+  // Prefix command match (e.g. "! btop", "m coffee", "g weather", "t buy milk").
+  let exactPrefix = searching ? find(commands, c => c.prefix != null && c.prefix != "" && lower(c.prefix) == firstWord) : null
+  let activePrefix = exactPrefix != null && ((hasArg && arg != "") || !exactPrefix.hasArgSlot)
+
+  // Fuzzy search across custom commands and all installed apps/shortcuts.
+  let cmdHits = searching ? rank(commands, typed) : []
+  let appHits = searching ? rank(apps, typed) : []
+  let results = !searching ? [] : (
+    activePrefix
+      ? [merge(exactPrefix, {arg: arg, activePrefix: true})]
+      : take(flatten([
+          exactPrefix != null ? [exactPrefix] : [],
+          cmdHits.filter(c => exactPrefix == null || c.key != exactPrefix.key),
+          appHits
+        ]), 24)
+  )
+
+  let top = len(results) > 0 ? results[0] : null
+  let autoRun = top != null && (
+    activePrefix
+    || (top.kind == "cmd" && !top.hasArgSlot && strongMatch(top, typed))
+    || (top.kind != "cmd" && strongMatch(top, typed))
+  )
+  let chosen = pick ?? (autoRun ? 0 : -1)
+  let agent = ag.default
+
+  onKey: {
+    if searching && view == "search" {
+      pick = clamp(chosen + (value == "up" || value == "tab" ? 1 : -1), -1, len(results) - 1)
+    }
+  }
+
+  on typed {
+    pick = null
+    if typed != "" && view != "search" { view = "search" }
+  }
+
+  opacity: 0.96
+  enter: searching && view == "search"
+    ? (chosen >= 0
+        ? (results[chosen].kind == "cmd" ? (results[chosen].type == "terminal" ? "▸ term" : "▸ run") : "▸ open")
+        : "⏎ ask")
+    : ""
+
+  onSubmit: {
+    if searching && view == "search" {
+      if chosen >= 0 && chosen < len(results) {
+        let item = results[chosen]
+        if item.kind == "cmd" {
+          let liveArg = item.arg ?? arg
+          if item.type == "terminal" {
+            let fullCmd = contains(item.cmd ?? "", "{q}") ? replace(item.cmd, "{q}", liveArg) : (liveArg != "" ? "${item.cmd} ${liveArg}" : (item.cmd ?? ""))
+            if trim(fullCmd) != "" {
+              terminal("bash -lc ${sh(fullCmd)}", item.name)
+              close()
+            }
+          } else if item.type == "intent" {
+            let dataUri = replace(item.data ?? "", "{q}", enc(liveArg))
+            intent({
+              action: item.action != null && item.action != "" ? item.action : "android.intent.action.VIEW",
+              package: item.pkg ?? "",
+              class: item.cls ?? "",
+              data: dataUri,
+              mime: item.mime ?? "",
+              shizuku: item.shizuku == true
+            })
+            close()
+          } else if item.url != null && item.url != "" {
+            url(replace(item.url, "{q}", enc(liveArg)))
+            close()
+          } else if item.app != null && item.app != "" {
+            androidApp(item.app)
+          } else if item.launcher != null && item.launcher != "" {
+            launcher(item.launcher)
+          }
+        } else {
+          open(item.key)
+        }
+      } else if !linux {
+        launcher("linux")
+      } else {
+        ask(value)
+      }
+    }
+  }
+
+  component AppBadge(a, sz = 36) {
+    let showIcon = a.hasIcon ?? (a.icon != null)
+    Box {
+      size: sz
+      align: center
+      radius: (sz / 2) * corners
+      background: showIcon && !d.monochrome ? transparent : surface
+      if showIcon {
+        Image { src: a.icon; size: d.monochrome ? (sz * 0.7) : sz; tint: d.monochrome ? accent : null; label: a.label ?? a.name }
+      } else {
+        Text { text: a.initials ?? upper(sub(a.name ?? "?", 0, 1)); fontSize: 13; color: accent; bold: true; align: center }
+      }
+    }
+  }
+
+  component CmdRow(c, picked, liveArg) {
+    Row {
+      fill: width
+      align: center
+      gap: 10
+      padding: [12, 10]
+      radius: 14 * corners
+      background: picked ? surface : transparent
+      border: picked ? 2 : 0
+      borderColor: accent
+      onTap: {
+        if c.type == "terminal" {
+          let fullCmd = contains(c.cmd ?? "", "{q}") ? replace(c.cmd, "{q}", liveArg) : (liveArg != "" ? "${c.cmd} ${liveArg}" : (c.cmd ?? ""))
+          if trim(fullCmd) != "" {
+            terminal("bash -lc ${sh(fullCmd)}", c.name)
+            close()
+          }
+        } else if c.type == "intent" {
+          let dataUri = replace(c.data ?? "", "{q}", enc(liveArg))
+          intent({
+            action: c.action != null && c.action != "" ? c.action : "android.intent.action.VIEW",
+            package: c.pkg ?? "",
+            class: c.cls ?? "",
+            data: dataUri,
+            mime: c.mime ?? "",
+            shizuku: c.shizuku == true
+          })
+          close()
+        } else if c.url != null && c.url != "" {
+          url(replace(c.url, "{q}", enc(liveArg)))
+          close()
+        } else if c.app != null && c.app != "" {
+          androidApp(c.app)
+        } else if c.launcher != null && c.launcher != "" {
+          launcher(c.launcher)
+        }
+      }
+      Box {
+        width: 48
+        height: 26
+        align: center
+        radius: 8 * corners
+        background: surface
+        border: 1
+        borderColor: picked ? accent : border
+        Text {
+          text: c.badge != null && c.badge != "" ? c.badge : (c.type == "terminal" ? "SH" : c.type == "intent" ? "INT" : "URI")
+          fontSize: 10
+          bold: true
+          color: c.type == "terminal" ? green : accent
+          align: center
+          maxLines: 1
+        }
+      }
+      Column {
+        weight: 1
+        gap: 2
+        Text {
+          text: liveArg != "" ? "${c.name}: ${liveArg}" : c.name
+          color: foreground
+          bold: picked
+          maxLines: 1
+        }
+        Text {
+          text: c.prefix != null && c.prefix != ""
+            ? (c.hasArgSlot ? "${c.prefix} <${c.placeholder != null && c.placeholder != "" ? c.placeholder : "query"}>" : "${c.prefix}")
+            : (c.type == "terminal" ? (c.cmd ?? "terminal") : c.type == "intent" ? (c.data != null && c.data != "" ? c.data : (c.pkg ?? "intent")) : (c.url ?? "action"))
+          style: small
+          color: muted
+          maxLines: 1
+        }
+      }
+      Text { text: "▸"; color: picked ? accent : muted }
+    }
+  }
+
+  component AppRow(a, picked) {
+    Row {
+      fill: width
+      align: center
+      gap: 10
+      padding: [12, 8]
+      radius: 14 * corners
+      background: picked ? surface : transparent
+      border: picked ? 2 : 0
+      borderColor: accent
+      onTap: open(a.key)
+      onLongPress: {
+        haptic()
+        menuShortcuts = null
+        menu = a.key
+        menuShortcuts = shortcuts(a.key)
+      }
+      AppBadge { a: a; sz: 34 }
+      Column {
+        weight: 1
+        gap: 1
+        Text { text: a.name; color: foreground; bold: picked; maxLines: 1 }
+        Text { text: a.kind; style: small; color: muted; maxLines: 1 }
+      }
+      Popup {
+        visible: menu == a.key && menuShortcuts != null
+        position: above
+        onDismiss: menu = ""
+        width: 220
+        gap: 0
+        for s in menuShortcuts key s.key {
+          Row {
+            fill: width
+            align: center
+            gap: 10
+            padding: [12, 8]
+            onTap: { menu = ""; open(s.key) }
+            Image { src: s.icon; size: 22; tint: d.monochrome ? accent : null; label: s.name }
+            Text { text: s.name; weight: 1; maxLines: 1 }
+            Text { text: "[+]"; color: accent; onTap: { menu = ""; appAction("pin", s.key) } }
+          }
+        }
+        Spacer { visible: len(menuShortcuts) > 0; height: 1; fill: width; background: border }
+        for w in a.actions ?? [] {
+          Text { text: w; fontSize: 14; fill: width; padding: [12, 10]; onTap: { menu = ""; appAction(w, a.key) } }
+        }
+      }
+    }
+  }
+
+  Column {
+    fill: true
+    gap: 0
+    padding: [14, 0]
+
+    // Header
+    Row {
+      fill: width
+      align: center
+      padding: [4, 14, 4, 8]
+      gap: 6
+      Text { text: "omni"; color: accent; bold: true; onTap: view = "search" }
+      if view == "search" {
+        Text { text: "${len(commands)}"; style: small; color: muted }
+      } else if view == "manage" {
+        Text { text: "/ shortcuts"; style: small; color: muted }
+      } else if view == "edit" {
+        Text { text: fId == "" ? "/ new" : "/ edit"; style: small; color: muted }
+      } else if view == "pickApp" {
+        Text { text: "/ pick app"; style: small; color: muted }
+      } else if view == "all" {
+        Text { text: "/ apps"; style: small; color: muted }
+      }
+      Spacer { weight: 1 }
+
+      if view == "search" && !searching {
+        Text {
+          text: "[shortcuts]"
+          style: small
+          color: accent
+          padding: [6, 6]
+          onTap: { statusMsg = ""; view = "manage" }
+        }
+        Text {
+          text: "[apps]"
+          style: small
+          color: muted
+          padding: [6, 6]
+          onTap: view = "all"
+        }
+        Text {
+          text: "[⚙]"
+          style: small
+          color: muted
+          padding: [6, 6]
+          onTap: launcher("settings")
+        }
+      } else if view == "manage" {
+        Text {
+          text: shiz.granted ? "[shizuku ✓]" : "[shizuku]"
+          style: small
+          color: shiz.granted ? green : yellow
+          padding: [6, 6]
+          onTap: {
+            if shiz.granted {
+              shizuku("open")
+            } else {
+              shizuku("request")
+            }
+          }
+        }
+        Text {
+          text: "[+ new]"
+          style: small
+          color: accent
+          padding: [6, 6]
+          onTap: {
+            fId = ""; fType = "intent"; fName = ""; fAlias = ""; fPrefix = ""; fPlaceholder = ""; fBadge = ""
+            fPinned = true; fUrl = ""; fAction = "android.intent.action.VIEW"; fPkg = ""; fCls = ""; fData = ""; fMime = ""; fShizuku = false; fCmd = ""
+            pkgClasses = []
+            statusMsg = ""
+            view = "edit"
+          }
+        }
+        Text { text: "[done]"; style: small; color: muted; padding: [6, 6]; onTap: view = "search" }
+      } else if view == "edit" {
+        Text { text: "[back]"; style: small; color: muted; padding: [6, 6]; onTap: view = "manage" }
+      } else if view == "pickApp" {
+        Text { text: "[back]"; style: small; color: muted; padding: [6, 6]; onTap: view = "edit" }
+      } else if view == "all" {
+        Text { text: "[minimal]"; style: small; color: accent; padding: [6, 6]; onTap: view = "search" }
+      }
+    }
+
+    // 1. SEARCH VIEW: minimal empty state (anchored toward bottom)
+    if view == "search" && !searching {
+      Column {
+        weight: 1
+        fill: width
+        gap: 12
+        padding: [0, 8]
+
+        Spacer { weight: 1 }
+
+        if len(quickCommands) > 0 {
+          Column {
+            fill: width
+            gap: 4
+            Row {
+              fill: width
+              align: center
+              padding: [12, 0, 12, 2]
+              Text { text: "shortcuts"; style: small; color: muted; weight: 1 }
+              Text { text: "+ add"; style: small; color: accent; onTap: {
+                fId = ""; fType = "intent"; fName = ""; fAlias = ""; fPrefix = ""; fPlaceholder = ""; fBadge = ""
+                fPinned = true; fUrl = ""; fAction = "android.intent.action.VIEW"; fPkg = ""; fCls = ""; fData = ""; fMime = ""; fShizuku = false; fCmd = ""
+                pkgClasses = []
+                statusMsg = ""
+                view = "edit"
+              } }
+            }
+            for c in quickCommands key c.key {
+              CmdRow { c: c; picked: false; liveArg: "" }
+            }
+          }
+        }
+
+        if len(recentApps) > 0 {
+          Column {
+            fill: width
+            gap: 6
+            padding: [0, 4, 0, 8]
+            Text { text: "recent"; style: small; color: muted; padding: [12, 0, 0, 2] }
+            Row {
+              fill: width
+              gap: 6
+              for a in recentApps key a.key {
+                Column {
+                  weight: 1
+                  align: center
+                  gap: 4
+                  padding: [4, 6]
+                  radius: 12 * corners
+                  onTap: open(a.key)
+                  onLongPress: {
+                    haptic()
+                    menuShortcuts = null
+                    menu = a.key
+                    menuShortcuts = shortcuts(a.key)
+                  }
+                  AppBadge { a: a; sz: 42 }
+                  Text { text: a.name; fontSize: 11; align: center; maxLines: 1; color: muted; fill: width }
+                  Popup {
+                    visible: menu == a.key && menuShortcuts != null
+                    position: above
+                    onDismiss: menu = ""
+                    width: 220
+                    gap: 0
+                    for s in menuShortcuts key s.key {
+                      Row {
+                        fill: width
+                        align: center
+                        gap: 10
+                        padding: [12, 8]
+                        onTap: { menu = ""; open(s.key) }
+                        Image { src: s.icon; size: 22; tint: d.monochrome ? accent : null; label: s.name }
+                        Text { text: s.name; weight: 1; maxLines: 1 }
+                        Text { text: "[+]"; color: accent; onTap: { menu = ""; appAction("pin", s.key) } }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+
+    // 2. SEARCH VIEW: active search results
+    if view == "search" && searching {
+      Column {
+        lazy: true
+        reverse: true
+        weight: 1
+        fill: width
+        gap: 2
+        for item, i in results key item.key {
+          if item.kind == "cmd" {
+            CmdRow { c: item; picked: i == chosen; liveArg: item.arg ?? "" }
+          } else {
+            AppRow { a: item; picked: i == chosen }
+          }
+        }
+      }
+
+      Row {
+        fill: width
+        align: center
+        gap: 6
+        padding: [12, 10]
+        border: chosen == -1 ? 2 : 0
+        borderColor: accent
+        radius: 14 * corners
+        onTap: {
+          if !linux {
+            launcher("linux")
+          } else if agent == null {
+            launcher("agents")
+          } else {
+            ask(typed)
+          }
+        }
+        Text { text: "⏎"; color: chosen == -1 ? accent : muted }
+        Text {
+          text: !linux
+            ? "ask agent · install linux"
+            : agent == null
+              ? "ask agent · install one"
+              : "ask ${agent.bin}: ${typed}"
+          color: chosen == -1 ? foreground : muted
+          maxLines: 1
+          weight: 1
+        }
+      }
+    }
+
+    // 3. ALL APPS VIEW
+    if view == "all" {
+      Column {
+        lazy: true
+        weight: 1
+        fill: width
+        gap: 2
+        for a in apps key a.key {
+          AppRow { a: a; picked: false }
+        }
+      }
+    }
+
+    // 4. SHORTCUT MANAGER VIEW
+    if view == "manage" {
+      Column {
+        lazy: true
+        weight: 1
+        fill: width
+        gap: 6
+        padding: [0, 6]
+        if len(commands) == 0 {
+          Text { text: "No shortcuts configured yet. Tap [+ new] to add one."; color: muted; padding: [12, 20] }
+        }
+        for c in commands key c.key {
+          Row {
+            fill: width
+            align: center
+            gap: 8
+            padding: [10, 10]
+            radius: 12 * corners
+            background: surface
+            border: 1
+            borderColor: border
+            onTap: {
+              fId = c.id ?? ""
+              fType = c.type ?? "uri"
+              fName = c.name ?? ""
+              fAlias = c.alias ?? ""
+              fPrefix = c.prefix ?? ""
+              fPlaceholder = c.placeholder ?? ""
+              fBadge = c.badge ?? ""
+              fPinned = c.pinned == true
+              fUrl = c.url ?? ""
+              fAction = c.action != null && c.action != "" ? c.action : "android.intent.action.VIEW"
+              fPkg = c.pkg ?? ""
+              fCls = c.cls ?? ""
+              fData = c.data ?? ""
+              fMime = c.mime ?? ""
+              fShizuku = c.shizuku == true
+              fCmd = c.cmd ?? ""
+              pkgClasses = []
+              if fPkg != "" { pkgClasses = activities(fPkg) }
+              statusMsg = ""
+              view = "edit"
+            }
+            Box {
+              width: 44
+              height: 24
+              align: center
+              radius: 6 * corners
+              background: background
+              Text {
+                text: c.badge != null && c.badge != "" ? c.badge : upper(sub(c.type ?? "cmd", 0, 3))
+                fontSize: 10
+                bold: true
+                color: c.type == "terminal" ? green : accent
+                align: center
+              }
+            }
+            Column {
+              weight: 1
+              gap: 2
+              Row {
+                gap: 6
+                align: center
+                Text { text: c.name; color: foreground; bold: true; maxLines: 1 }
+                if c.prefix != null && c.prefix != "" {
+                  Text { text: "[${c.prefix}]"; style: small; color: accent }
+                }
+              }
+              Text {
+                text: c.type == "terminal"
+                  ? "sh: ${c.cmd ?? ""}"
+                  : c.type == "intent"
+                    ? "${c.pkg != null && c.pkg != "" ? c.pkg : (c.action ?? "VIEW")}${c.cls != null && c.cls != "" ? "/" + c.cls : ""}${c.data != null && c.data != "" ? " · " + c.data : ""}${c.mime != null && c.mime != "" ? " (" + c.mime + ")" : ""}"
+                    : (c.url ?? "")
+                style: small
+                color: muted
+                maxLines: 1
+              }
+            }
+            Text {
+              text: c.pinned == true ? "★" : "☆"
+              color: c.pinned == true ? yellow : muted
+              padding: [6, 6]
+              onTap: {
+                let nextList = rawCommands.map(x => (x.id ?? x.name) == (c.id ?? c.name) ? merge(x, {pinned: !(x.pinned == true)}) : x)
+                run("printf '%s\n' ${sh(toJson({commands: nextList}))} > ~/.config/omalauncher/omni.json")
+              }
+            }
+            Text {
+              text: "✕"
+              color: red
+              padding: [6, 6]
+              onTap: {
+                let nextList = rawCommands.filter(x => (x.id ?? x.name) != (c.id ?? c.name))
+                run("printf '%s\n' ${sh(toJson({commands: nextList}))} > ~/.config/omalauncher/omni.json")
+              }
+            }
+          }
+        }
+      }
+    }
+
+    // 5. SHORTCUT BUILDER / EDITOR VIEW
+    if view == "edit" {
+      Column {
+        weight: 1
+        fill: width
+        scroll: true
+        gap: 10
+        padding: [4, 6, 4, 16]
+
+        // Type selector
+        Row {
+          fill: width
+          gap: 6
+          for t in [{id: "intent", label: "Android Intent"}, {id: "uri", label: "URI / Link"}, {id: "terminal", label: "Linux Term"}] {
+            Box {
+              weight: 1
+              padding: [8, 8]
+              align: center
+              radius: 10 * corners
+              background: fType == t.id ? surface : transparent
+              border: 1
+              borderColor: fType == t.id ? accent : border
+              onTap: fType = t.id
+              Text { text: t.label; fontSize: 12; bold: fType == t.id; color: fType == t.id ? accent : muted; align: center }
+            }
+          }
+        }
+
+        // Common metadata
+        Column {
+          fill: width
+          gap: 6
+          padding: [10, 10]
+          radius: 12 * corners
+          background: surface
+          Text { text: "general"; style: small; color: muted }
+          Input { text: fName; placeholder: "Name (e.g. Maps Location, htop)"; onChange: fName = value }
+          Row {
+            fill: width
+            gap: 8
+            Input { weight: 1; text: fPrefix; placeholder: "Prefix (e.g. m, !)"; onChange: fPrefix = value }
+            Input { weight: 1; text: fBadge; placeholder: "Badge (e.g. MAP)"; onChange: fBadge = value }
+          }
+          Row {
+            fill: width
+            gap: 8
+            Input { weight: 1; text: fPlaceholder; placeholder: "Arg hint (for {q})"; onChange: fPlaceholder = value }
+            Input { weight: 1; text: fAlias; placeholder: "Search aliases"; onChange: fAlias = value }
+          }
+          Row {
+            fill: width
+            align: center
+            padding: [0, 4, 0, 0]
+            Text { text: "Show on empty omni screen"; style: small; color: foreground; weight: 1 }
+            Text {
+              text: fPinned ? "[pinned ★]" : "[unpinned ☆]"
+              style: small
+              color: fPinned ? yellow : muted
+              padding: [6, 4]
+              onTap: fPinned = !fPinned
+            }
+          }
+        }
+
+        // ANDROID INTENT SECTION
+        if fType == "intent" {
+          Column {
+            fill: width
+            gap: 8
+            padding: [10, 10]
+            radius: 12 * corners
+            background: surface
+
+            Row {
+              fill: width
+              align: center
+              Text { text: "android intent"; style: small; color: accent; weight: 1 }
+              Text {
+                text: "[pick app]"
+                style: small
+                color: green
+                padding: [6, 4]
+                onTap: { appFilter = ""; view = "pickApp" }
+              }
+            }
+
+            Input { text: fPkg; placeholder: "Package name (optional, e.g. com.example.app)"; onChange: fPkg = value }
+            Input { text: fCls; placeholder: "Activity class (optional, e.g. .MainActivity)"; onChange: fCls = value }
+
+            if len(pkgClasses) > 0 {
+              Column {
+                fill: width
+                gap: 4
+                Text { text: "available classes (${len(pkgClasses)}) · [S] = needs Shizuku"; style: small; color: muted }
+                Flow {
+                  fill: width
+                  gap: 6
+                  for cls in take(pkgClasses, 18) {
+                    Text {
+                      text: (last(split(cls.name, ".")) ?? cls.name) + (cls.exported ? "" : " [S]")
+                      fontSize: 11
+                      color: fCls == cls.name ? accent : (cls.exported ? foreground : muted)
+                      background: background
+                      border: 1
+                      borderColor: fCls == cls.name ? accent : border
+                      radius: 8 * corners
+                      padding: [8, 4]
+                      onTap: {
+                        fCls = cls.name
+                        if !cls.exported { fShizuku = true }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+
+            Input { text: fAction; placeholder: "Action (e.g. android.intent.action.VIEW)"; onChange: fAction = value }
+            Flow {
+              fill: width
+              gap: 6
+              for act in [
+                {label: "VIEW", val: "android.intent.action.VIEW"},
+                {label: "SEND", val: "android.intent.action.SEND"},
+                {label: "MAIN", val: "android.intent.action.MAIN"},
+                {label: "EDIT", val: "android.intent.action.EDIT"}
+              ] {
+                Text {
+                  text: act.label
+                  fontSize: 11
+                  color: fAction == act.val ? accent : muted
+                  background: background
+                  border: 1
+                  borderColor: fAction == act.val ? accent : border
+                  radius: 8 * corners
+                  padding: [8, 4]
+                  onTap: fAction = act.val
+                }
+              }
+            }
+
+            Input { text: fData; placeholder: "Data URI (use {q} for arg, e.g. geo:0,0?q={q})"; onChange: fData = value }
+            Input { text: fMime; placeholder: "MIME type (optional, e.g. text/plain, image/*)"; onChange: fMime = value }
+            Flow {
+              fill: width
+              gap: 6
+              for mt in ["text/plain", "image/*", "application/pdf", "*/*"] {
+                Text {
+                  text: mt
+                  fontSize: 11
+                  color: fMime == mt ? accent : muted
+                  background: background
+                  border: 1
+                  borderColor: fMime == mt ? accent : border
+                  radius: 8 * corners
+                  padding: [8, 4]
+                  onTap: fMime = fMime == mt ? "" : mt
+                }
+              }
+            }
+
+            Row {
+              fill: width
+              align: center
+              padding: [0, 4, 0, 0]
+              Text { text: "Force Shizuku (am start)"; style: small; color: muted; weight: 1 }
+              Text {
+                text: fShizuku ? "[on]" : "[auto]"
+                style: small
+                color: fShizuku ? green : muted
+                padding: [6, 4]
+                onTap: fShizuku = !fShizuku
+              }
+            }
+          }
+        }
+
+        // URI / DEEP LINK SECTION
+        if fType == "uri" {
+          Column {
+            fill: width
+            gap: 8
+            padding: [10, 10]
+            radius: 12 * corners
+            background: surface
+            Text { text: "uri / deep link"; style: small; color: accent }
+            Input { text: fUrl; placeholder: "URI (e.g. myapp://add?q={q} or https://...)"; onChange: fUrl = value }
+          }
+        }
+
+        // LINUX TERMINAL SECTION
+        if fType == "terminal" {
+          Column {
+            fill: width
+            gap: 8
+            padding: [10, 10]
+            radius: 12 * corners
+            background: surface
+            Text { text: "linux terminal command"; style: small; color: green }
+            Input { text: fCmd; placeholder: "Command (e.g. btop, or ping -c 4 {q})"; onChange: fCmd = value }
+          }
+        }
+
+        if statusMsg != "" {
+          Text { text: statusMsg; style: small; color: red; padding: [4, 2] }
+        }
+
+        // Action buttons
+        Row {
+          fill: width
+          gap: 8
+          Button {
+            weight: 1
+            text: "Cancel"
+            color: muted
+            onTap: view = "manage"
+          }
+          Button {
+            weight: 1
+            text: "Save"
+            color: accent
+            onTap: {
+              if trim(fName) == "" {
+                statusMsg = "Enter a shortcut name"
+              } else {
+                let idVal = fId != "" ? fId : lower(replace(trim(fName), " ", "-"))
+                let entry = {
+                  id: idVal,
+                  type: fType,
+                  name: trim(fName),
+                  alias: trim(fAlias),
+                  prefix: trim(fPrefix),
+                  placeholder: trim(fPlaceholder),
+                  badge: upper(trim(fBadge)),
+                  pinned: fPinned,
+                  url: fType == "uri" ? trim(fUrl) : "",
+                  action: fType == "intent" ? trim(fAction) : "",
+                  pkg: fType == "intent" ? trim(fPkg) : "",
+                  cls: fType == "intent" ? trim(fCls) : "",
+                  data: fType == "intent" ? trim(fData) : "",
+                  mime: fType == "intent" ? trim(fMime) : "",
+                  shizuku: fType == "intent" ? fShizuku : false,
+                  cmd: fType == "terminal" ? trim(fCmd) : ""
+                }
+                let exists = any(rawCommands, x => (x.id ?? x.name) == idVal)
+                let nextList = exists
+                  ? rawCommands.map(x => (x.id ?? x.name) == idVal ? entry : x)
+                  : flatten([rawCommands, [entry]])
+                run("printf '%s\n' ${sh(toJson({commands: nextList}))} > ~/.config/omalauncher/omni.json")
+                statusMsg = ""
+                view = "manage"
+              }
+            }
+          }
+        }
+      }
+    }
+
+    // 6. APP SELECTOR FOR INTENT BUILDER
+    if view == "pickApp" {
+      Column {
+        weight: 1
+        fill: width
+        gap: 8
+        Input { text: appFilter; placeholder: "Filter apps by name or package…"; onChange: appFilter = value }
+        Column {
+          lazy: true
+          weight: 1
+          fill: width
+          gap: 2
+          for a in filteredAndroidApps key a.key {
+            Row {
+              fill: width
+              align: center
+              gap: 10
+              padding: [10, 8]
+              radius: 12 * corners
+              onTap: {
+                fPkg = a.package ?? ""
+                fCls = a.component != null ? (split(a.component, "/")[1] ?? "") : ""
+                if trim(fName) == "" { fName = a.name ?? "" }
+                pkgClasses = []
+                if fPkg != "" { pkgClasses = activities(fPkg) }
+                view = "edit"
+              }
+              AppBadge { a: a; sz: 34 }
+              Column {
+                weight: 1
+                gap: 1
+                Text { text: a.name; color: foreground; maxLines: 1 }
+                Text { text: a.component ?? a.package ?? ""; style: small; color: muted; maxLines: 1 }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

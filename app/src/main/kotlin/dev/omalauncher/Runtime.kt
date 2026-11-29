@@ -76,6 +76,7 @@ import dev.omalauncher.widgets.runtime.Dictation
 import dev.omalauncher.widgets.runtime.PhoneLocation
 import dev.omalauncher.widgets.runtime.PhoneCalendar
 import dev.omalauncher.widgets.runtime.PhoneHealth
+import dev.omalauncher.widgets.runtime.PhoneShizuku
 import dev.omalauncher.widgets.runtime.NotificationDots
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
@@ -137,6 +138,9 @@ class Runtime(
 
     /** Widgets' android.health, health("request") and health("open"): today's totals from Health Connect. */
     val health = PhoneHealth(context)
+
+    /** Widgets' android.shizuku, shizuku("request"), intent(...) and activities(pkg). */
+    val shizuku = PhoneShizuku(context)
 
     /** The phone's folders the user let Linux reach: in Files, and through `omalauncher`. */
     val phoneFolders = PhoneFolders(context)

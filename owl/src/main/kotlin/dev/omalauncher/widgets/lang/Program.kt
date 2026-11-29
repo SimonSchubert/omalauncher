@@ -47,6 +47,12 @@ interface Host {
         slot: Int,
     ) {}
 
+    /** `a = activities(pkg)` in a handler: the package's declared activities go into [slot] when they've loaded (owl 30). */
+    fun activitiesInto(
+        pkg: String,
+        slot: Int,
+    ) {}
+
     /**
      * `post(url, body, headers)` in a handler: an HTTP POST, with a map or list [body] sent as JSON. With a
      * [slot] (`x = post(...)`), the answer goes there as `{code, ok, out}` when it arrives. [method] is

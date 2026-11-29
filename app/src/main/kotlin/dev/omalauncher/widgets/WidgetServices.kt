@@ -263,6 +263,7 @@ class WidgetServices(
             "location" -> runtime.location.updates()
             "calendar" -> runtime.calendar.updates()
             "health" -> runtime.health.updates()
+            "shizuku" -> runtime.shizuku.updates()
             "airpods" -> airpods.updates()
             // Both read Compose state: the app list and its usage, the installed agents and the one picked.
             // The apps are up to a thousand values made on each change, as the drawer's are: not on the main thread.
@@ -340,6 +341,16 @@ class WidgetServices(
      */
     private val offered = ConcurrentHashMap<String, Pair<ShortcutMenu, OfferedShortcut>>()
     private var offeredCount = 0
+
+    override fun activities(
+        pkg: String,
+        done: (Value) -> Unit,
+    ) {
+        scope.launch {
+            val list = withContext(Dispatchers.IO) { runCatching { runtime.shizuku.activities(pkg) }.getOrDefault(Lst(emptyList())) }
+            done(list)
+        }
+    }
 
     override fun shortcuts(
         key: String,
@@ -687,6 +698,8 @@ class WidgetServices(
                     else -> runtime.calendar.open(args.getOrNull(1))
                 }
             "health" -> return if (arg == "request") runtime.health.request() else runtime.health.open()
+            "shizuku" -> return if (arg == "request") runtime.shizuku.request() else runtime.shizuku.open()
+            "intent" -> return (args.firstOrNull() as? Obj)?.let { runtime.shizuku.launchIntent(it) } ?: Unit
         }
         when (name) {
             // Named after the command (btop, dua, ...) unless the widget passes a name.

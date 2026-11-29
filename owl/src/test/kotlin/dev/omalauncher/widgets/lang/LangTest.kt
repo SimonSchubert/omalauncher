@@ -1488,6 +1488,17 @@ class LangTest {
         assertEquals(listOf("sees health data (sleep, steps, food, water); check nothing sends it elsewhere"), Review.risks(p.commands).map { it.removePrefix("command ").substringBefore(": ") })
     }
 
+    @Test fun androidShizukuIntentsAndActivities() {
+        val src = "widget {\n meta { owl: 30 }\n source s = android.shizuku\n state cls = []\n Text { text: s.granted ? \"ok\" : \"ask\"; onTap: { shizuku(\"request\"); cls = activities(\"com.example\"); intent({action: \"android.intent.action.VIEW\", data: \"geo:0,0\"}) } } }"
+        val p = Compiler.compile(src)
+        assertEquals("android.shizuku", p.globals.filterIsInstance<Global.Source>().single().kind)
+        assertTrue(compileError(src.replace("owl: 30", "owl: 29")).contains("needs owl 30"))
+        assertTrue(compileError(src.replace("\"request\"", "\"close\"")).contains("shizuku takes request or open"))
+        Compiler.compile(src.replace("shizuku(\"request\")", "shizuku(\"open\")"))
+        assertTrue(compileError("widget {\n meta { owl: 30 }\n Text { text: \"a\"; onTap: activities(\"com.example\") } }").contains("into a state"))
+        assertTrue(compileError(src.replace(" source s = android.shizuku\n", "").replace("s.granted ? \"ok\" : ", "")).contains("declare it"))
+    }
+
     @Test fun androidCalendarAskedForOnATap() {
         val src = "widget {\n meta { owl: 18 }\n source agenda = android.calendar\n Text { text: agenda.granted ? \"events\" : \"allow\"; onTap: calendar(\"request\") } }"
         val p = Compiler.compile(src)

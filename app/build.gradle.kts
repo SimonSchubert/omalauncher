@@ -44,7 +44,10 @@ android {
         ndk { abiFilters += "arm64-v8a" }
     }
 
-    buildFeatures { buildConfig = true }
+    buildFeatures {
+        buildConfig = true
+        aidl = true
+    }
 
     // play: the AAB for Google Play, with Play's in-app updates, whose library is closed source. foss: the APK on
     // GitHub releases, which F-Droid builds too, without it; its LauncherUpdates asks GitHub releases instead.
@@ -166,6 +169,9 @@ dependencies {
     implementation(libs.zxing.core)
     // Health Connect, for widgets' android.health.
     implementation(libs.health.connect)
+    // Shizuku, for widgets' android.shizuku and privileged intent(...) launches.
+    implementation(libs.shizuku.api)
+    implementation(libs.shizuku.provider)
     implementation(project(":owl"))
     implementation(files(sherpaAar))
     "playImplementation"(libs.play.app.update)

@@ -27,7 +27,7 @@ class Compiler private constructor(
          * instead of failing on what they don't know. Bump it with every
          * addition a widget could depend on: nodes, properties, builtins.
          */
-        const val LEVEL = 29
+        const val LEVEL = 30
         private const val MAX_ASSET_BYTES = 2 shl 20
 
         /** Pages as far out as a file can ask for; past Int's range, the pages either side of them would wrap. */
@@ -976,6 +976,7 @@ class Compiler private constructor(
                 if (e.name == "location") commands += "read the phone's approximate location, once you allow it"
                 if (e.name == "calendar") commands += "read events in the phone's calendars, once you allow it"
                 if (e.name == "health") commands += HEALTH_COMMAND
+                if (e.name == "shizuku") commands += SHIZUKU_COMMAND
                 if (e.name == "airpods") commands += AIRPODS_COMMAND
                 if (e.name == "motion") commands += "read how the phone is tilted while it shows"
                 Global.Source(d.name, "android.${e.name}", null, (every ?: 60.0).coerceAtLeast(1.0), false, 0)
@@ -1500,6 +1501,14 @@ class Compiler private constructor(
                     commands += "read an app's shortcuts (the actions its long-press menu offers)"
                     val run: (Env) -> Unit = { env -> env.host.shortcutsInto(key(env).toString(), slot) }
                     run
+                } else if (call?.name == "activities") {
+                    // a = activities(pkg): the package's declared activities load off the main thread, and arrive in the state.
+                    if (call.args.size != 1 || call.named.isNotEmpty()) fail("activities takes an Android package name", call.pos)
+                    since("activities", call.pos)
+                    val pkg = ex(call.args[0], scope)
+                    commands += "read an app's declared Android activities"
+                    val run: (Env) -> Unit = { env -> env.host.activitiesInto(pkg(env).toString(), slot) }
+                    run
                 } else {
                     val v = ex(s.value, scope)
                     val run: (Env) -> Unit = { env -> env.host.write(slot, v(env)) }
@@ -1511,6 +1520,7 @@ class Compiler private constructor(
                 if (call.name == "post") return post(call, scope, null)
                 if (call.name == "send") return send(call, scope)
                 if (call.name == "shortcuts") fail("shortcuts(...) puts an app's shortcuts into a state, when they've loaded: menuShortcuts = shortcuts(a.key)", call.pos)
+                if (call.name == "activities") fail("activities(...) puts a package's activities into a state, when they've loaded: appClasses = activities(a.package)", call.pos)
                 val arity = Builtins.actions[call.name] ?: fail("'${call.name}' isn't an action (${Builtins.actions.keys.joinToString()})", call.pos)
                 if (call.args.size !in arity) fail("${call.name} takes ${arity.first}-${arity.last} values", call.pos)
                 val args = call.args.map { ex(it, scope) }
@@ -1566,6 +1576,7 @@ class Compiler private constructor(
                     if (TriggerKind.entries.any { it.word == handlerName } && word != null && word !in SPEECH_ANYWHERE) fail("speech(\"$word\") works in onTap, not in a trigger; stop and cancel work anywhere", call.pos)
                 }
                 if (call.name == "airpods") commands += AIRPODS_COMMAND
+                if (call.name == "intent") commands += SHIZUKU_COMMAND
                 if (call.name in ASKS && (args.getOrNull(0)?.const as? Str)?.v == "request") {
                     val ask = "${call.name}(\"request\")"
                     // Asking for what nothing reads: what it allows is only in the source.

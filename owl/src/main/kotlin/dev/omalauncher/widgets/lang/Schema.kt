@@ -210,7 +210,9 @@ internal val SINCE =
         // owl 26: talking to the agent in Voice about an owl app, to change it.
         mapOf("appAction(\"voice\")" to 26) +
         // owl 29: today's totals from Health Connect, only after a tap asks for read access.
-        listOf("android.health", "health").associateWith { 29 }
+        listOf("android.health", "health").associateWith { 29 } +
+        // owl 30: Shizuku status/permission, arbitrary Android intent(...) launches, and package activities(pkg) discovery.
+        listOf("android.shizuku", "shizuku", "intent", "activities").associateWith { 30 }
 
 /** The level from which a file that shows a right-to-left language's `strings` set is laid out right to left; see [Program.rtl]. */
 internal const val RTL_LEVEL = 27
@@ -368,10 +370,10 @@ val SPEECH_ANYWHERE = setOf("stop", "cancel")
  * The android sources a widget asks Android's permission for, each with x("request") from a tap: never a press, before
  * the finger lifts, or a trigger, so a widget can't ask on its own. The compiler and WidgetInstance both check.
  */
-val ASKS = setOf("location", "calendar", "airpods", "volume", "health")
+val ASKS = setOf("location", "calendar", "airpods", "volume", "health", "shizuku")
 
 /** Data from the phone and the launcher; device is fixed, system, network and power are polled, the rest update as they change. */
-internal val ANDROID = setOf("battery", "device", "media", "notifications", "volume", "system", "network", "power", "sim", "alarm", "modes", "apps", "agents", "recent", "drawer", "modifiers", "speech", "location", "airpods", "calendar", "motion", "strip", "health")
+internal val ANDROID = setOf("battery", "device", "media", "notifications", "volume", "system", "network", "power", "sim", "alarm", "modes", "apps", "agents", "recent", "drawer", "modifiers", "speech", "location", "airpods", "calendar", "motion", "strip", "health", "shizuku")
 
 /**
  * The words an action's first value may be, when it's written out; [numbers] also allows a number. [forms] are the
@@ -389,6 +391,9 @@ internal const val AIRPODS_COMMAND = "read and change the AirPods connected to t
 
 /** What the store's review lists for a widget that reads Health Connect. */
 internal const val HEALTH_COMMAND = "read today's sleep, steps, calories, protein and water from Health Connect, once you allow it"
+
+/** What the store's review lists for a widget that uses Shizuku or arbitrary Android intents. */
+internal const val SHIZUKU_COMMAND = "launch Android intents and privileged activities through Shizuku, once you allow it"
 
 /** AirPods' listening modes, as android.airpods' `mode` and `modes` name them. */
 internal val AIRPODS_MODES = setOf("off", "anc", "transparency", "adaptive")
@@ -458,6 +463,12 @@ internal val ACTION_WORDS =
                 setOf("request", "open"),
                 "health takes request or open; today's totals are in source x = android.health",
                 forms = mapOf("request" to (1..1 to "health(\"request\")"), "open" to (1..1 to "health(\"open\")")),
+            ),
+        "shizuku" to
+            Words(
+                setOf("request", "open"),
+                "shizuku takes request or open; its status is in source x = android.shizuku",
+                forms = mapOf("request" to (1..1 to "shizuku(\"request\")"), "open" to (1..1 to "shizuku(\"open\")")),
             ),
         // owl 18: where a Browser goes, or how it loads where it is.
         "web" to setOf("back", "forward", "reload", "stop").let { Words(it, "web takes ${it.joinToString()}") },

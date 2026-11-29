@@ -1,0 +1,77 @@
+panel "omniprompt" {
+  // Launches OmniPrompt whenever this panel opens (e.g. via gestures.swipe-up in style.toml).
+  meta { description: "Swipe panel that immediately launches OmniPrompt"; version: "1.0"; license: "MIT"; owl: 21 }
+
+  source d = android.drawer
+
+  opacity: 0
+  keyboard: false
+  fps: 30
+
+  state lastFrame = -1
+  state arm = 0
+
+  let apps = d.apps ?? []
+  let target = find(apps, a => replace(lower(trim(a.name)), " ", "") == "omniprompt") ?? find(apps, a => contains(replace(lower(a.name), " ", ""), "omniprompt"))
+
+  // A panel's frame clock pauses while closed and resumes when swiped open.
+  // Detect each fresh opening (a gap > 0.25s or a clock reset) and launch 2 frames later so shownPanels is active.
+  every frame {
+    let gap = time - lastFrame
+    lastFrame = time
+    if arm > 0 {
+      arm = arm - 1
+      if arm == 0 && target != null {
+        open(target.key)
+      }
+    } else if gap > 0.25 || gap < 0 {
+      arm = 2
+    }
+  }
+
+  Box {
+    fill: true
+    align: center
+    padding: 24
+    onTap: close()
+
+    Column {
+      width: 240
+      align: center
+      gap: 10
+      padding: [20, 18]
+      background: surface
+      border: borderWidth
+      borderColor: border
+      radius: 16 * corners
+      onTap: {
+        if target != null {
+          open(target.key)
+        } else {
+          close()
+        }
+      }
+
+      if d == null {
+        Text { text: "Opening OmniPrompt…"; color: muted; align: center }
+      } else if target != null {
+        if target.hasIcon {
+          Image { src: target.icon; size: 52; tint: d.monochrome ? accent : null; label: target.label }
+        } else {
+          Text { text: target.initials; fontSize: 20; color: accent }
+        }
+        Text { text: "Opening ${target.name}…"; color: foreground; align: center }
+        Text { text: "tap to launch"; style: small; color: muted; align: center }
+      } else {
+        Text { text: "OmniPrompt not found"; color: red; bold: true; align: center }
+        Text { text: "Make sure OmniPrompt is installed"; style: small; color: muted; align: center }
+        Row {
+          gap: 12
+          padding: [0, 4, 0, 0]
+          Text { text: "[ settings ]"; color: accent; onTap: launcher("settings") }
+          Text { text: "[ close ]"; color: muted; onTap: close() }
+        }
+      }
+    }
+  }
+}

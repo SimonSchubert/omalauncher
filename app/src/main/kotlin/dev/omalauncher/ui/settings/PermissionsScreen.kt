@@ -69,6 +69,7 @@ fun PermissionsScreen(
         runtime.location.recheck()
         runtime.calendar.recheck()
         runtime.health.recheck()
+        runtime.shizuku.recheck()
         runtime.widgets.airpods.recheck()
         runtime.widgets.volume.recheck()
     }
@@ -175,6 +176,13 @@ fun PermissionsScreen(
                 } else {
                     null
                 },
+                Permission(
+                    R.string.permissions_shizuku,
+                    stringResource(R.string.permissions_shizuku_uses),
+                    runtime.shizuku.granted,
+                    turnOn = runtime.shizuku::request,
+                    turnOff = runtime.shizuku::open,
+                ),
                 Permission(
                     R.string.permissions_notification_access,
                     stringResource(R.string.permissions_notification_access_uses),
