@@ -978,9 +978,9 @@ private fun Screens(
     screens: List<String>,
     onView: (ImageBitmap) -> Unit,
 ) = BoxWithConstraints(Modifier.fillMaxWidth()) {
-    // A wide tile no wider than the panel: lower instead.
-    val most = maxWidth
-    LazyRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    // A wide tile no wider than most of the panel, lower instead, so the screen after it shows at the edge.
+    val most = maxWidth * 0.8f
+    LazyRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
         item(key = "preview") { Shot(preview, most, onView) }
         items(screens, key = { it }) { path ->
             val img by produceState<ImageBitmap?>(null, path) { value = market.image(path) }
