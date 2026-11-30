@@ -110,12 +110,11 @@
 10 app/src/main/kotlin/dev/omalauncher/ui/WindowInput.kt
 30 app/src/main/kotlin/dev/omalauncher/ui/WindowManager.kt
 11 app/src/main/kotlin/dev/omalauncher/ui/ZoomableImage.kt
-34 app/src/main/kotlin/dev/omalauncher/ui/files/EditorScreen.kt
-12 app/src/main/kotlin/dev/omalauncher/ui/files/EditorText.kt
-3 app/src/main/kotlin/dev/omalauncher/ui/files/FileTypes.kt
-14 app/src/main/kotlin/dev/omalauncher/ui/files/FilesChrome.kt
-21 app/src/main/kotlin/dev/omalauncher/ui/files/FilesFs.kt
-19 app/src/main/kotlin/dev/omalauncher/ui/files/FilesScreen.kt
+4 app/src/main/kotlin/dev/omalauncher/ui/files/EditorScreen.kt
+1 app/src/main/kotlin/dev/omalauncher/ui/files/EditorText.kt
+1 app/src/main/kotlin/dev/omalauncher/ui/files/FileTypes.kt
+4 app/src/main/kotlin/dev/omalauncher/ui/files/FilesFs.kt
+3 app/src/main/kotlin/dev/omalauncher/ui/files/FilesScreen.kt
 2 app/src/main/kotlin/dev/omalauncher/ui/home/AppDrawer.kt
 3 app/src/main/kotlin/dev/omalauncher/ui/home/Gestures.kt
 6 app/src/main/kotlin/dev/omalauncher/ui/home/Home.kt
@@ -242,7 +241,6 @@
 6 app/src/test/kotlin/dev/omalauncher/ui/HardcodedTextTest.kt
 4 app/src/test/kotlin/dev/omalauncher/ui/ImageZoomTest.kt
 3 app/src/test/kotlin/dev/omalauncher/ui/PixelsNativeTest.kt
-1 app/src/test/kotlin/dev/omalauncher/ui/files/EditorTextTest.kt
 5 app/src/test/kotlin/dev/omalauncher/ui/home/CoverScreenTest.kt
 1 app/src/test/kotlin/dev/omalauncher/ui/home/SlotsTest.kt
 3 app/src/test/kotlin/dev/omalauncher/ui/home/UnfoldedShapeTest.kt

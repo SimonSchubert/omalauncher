@@ -66,7 +66,6 @@ import dev.omalauncher.ui.passesKeys
 import dev.omalauncher.ui.settings.rememberAddPhoneFolder
 import dev.omalauncher.ui.takesPassedKeys
 
-/** A touch-first file manager for the guest filesystem, in the Omarchy theme. */
 @Composable
 fun FilesScreen(
     runtime: Runtime,
@@ -83,7 +82,7 @@ fun FilesScreen(
         value = withContext(Dispatchers.IO) { runCatching { runtime.phoneFolders.folders() }.getOrDefault(emptyList()) }
     }
     var asked by remember(startPath) { mutableStateOf(fs.normalize(startPath)) }
-    // A granted folder's real contents rather than /sdcard's view of it, which has only what Linux saved there.
+    // /sdcard's view of a granted folder has only what Linux saved there.
     val path = FilesFs.viaGrant(asked, phoneFolders.mapNotNull { f -> f.storagePath?.let { it to f.name } }) ?: asked
     val history = remember(startPath) { mutableStateListOf<String>() }
     var showHidden by remember { mutableStateOf(true) }
@@ -101,11 +100,9 @@ fun FilesScreen(
     val shown = entries?.filter { e -> query.isNullOrBlank() || query!!.lowercase() in e.name.lowercase() }
     val listState = rememberLazyListState()
     LaunchedEffect(path) { listState.scrollToItem(0) }
-    // Keys in a folder that's gone land on the row of the one they came out of, going up, else on the first row.
     var landing by remember { mutableStateOf<String?>(null) }
     var scrollTo by remember { mutableStateOf<String?>(null) }
     val land = remember { FocusRequester() }
-    // Else, as with that row scrolled away, on a row that shows.
     val rows = remember { FocusRequester() }
     LaunchedEffect(shown) {
         val i = shown?.indexOfFirst { it.path == scrollTo } ?: -1
@@ -116,7 +113,6 @@ fun FilesScreen(
 
     fun toast(msg: String) = Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
 
-    /** Where keys land in [to], coming from [from]: the row on the way back down to it. */
     fun landIn(
         to: String,
         from: String,
@@ -134,7 +130,6 @@ fun FilesScreen(
         selected.clear()
     }
 
-    /** Runs a file operation off the main thread, then reloads the listing. */
     fun operate(block: () -> Unit) {
         scope.launch {
             val error = withContext(Dispatchers.IO) { runCatching(block).exceptionOrNull() }
@@ -172,10 +167,7 @@ fun FilesScreen(
 
     fun edit(entry: GuestEntry) = runtime.edit(entry.path)
 
-    /**
-     * The Android file for [entry]; null, with a toast, for a link that leads out of Linux, round in a loop or to
-     * nothing, like one into /proc, which Linux sees and Files doesn't.
-     */
+    /** Null for a link out of Linux, like one into /proc, which Linux sees and Files doesn't. */
     fun hostFile(entry: GuestEntry): File? =
         try {
             fs.host(entry.path).also { if (!it.exists()) throw IOException(resources.getString(R.string.files_leads_to_nothing)) }
@@ -184,7 +176,6 @@ fun FilesScreen(
             null
         }
 
-    /** A file to Android's apps: one of the phone folders' as it is, a Linux one through the launcher's FileProvider. */
     fun handOver(entry: GuestEntry, share: Boolean) {
         if (!fs.isPhone(entry.path)) return hostFile(entry)?.let { openWithAndroid(it, share) } ?: Unit
         scope.launch {
@@ -195,7 +186,6 @@ fun FilesScreen(
 
     fun open(entry: GuestEntry) {
         if (entry.isDir) return navigate(fs.resolve(entry.path))
-        // The phone folders' files go to Android's apps, which open them where they are.
         if (fs.isPhone(entry.path)) return handOver(entry, share = false)
         val file = hostFile(entry) ?: return
         when {
@@ -221,12 +211,10 @@ fun FilesScreen(
 
     Box(Modifier.fillMaxSize().background(Palette.background).safeDrawingPadding().padding(PanelGap)) {
         val q = query
-        // Keys start on the close mark, as in the launcher's panels.
         val close = remember { FocusRequester() }
         PanelFrame(
             modifier = Modifier.holdsKeys(start = close),
             closeFocus = close,
-            // Like back, the close mark leaves the selection or the search first.
             onClose = {
                 when {
                     selected.isNotEmpty() -> selected.clear()
@@ -257,7 +245,6 @@ fun FilesScreen(
                         if (menuOpen) {
                             MenuPopup(
                                 listOfNotNull(
-                                    // The list of phone folders holds only them: they're added, not made.
                                     (stringResource(R.string.files_new_file) to { dialog = FileDialog.NewFile }).takeIf { !atPhoneFolders },
                                     (stringResource(R.string.files_new_folder) to { dialog = FileDialog.NewFolder }).takeIf { !atPhoneFolders },
                                     (stringResource(R.string.files_add_phone_folder) to addFolder).takeIf { fs.isPhone(path) },
@@ -306,7 +293,6 @@ fun FilesScreen(
                                             selected += entry.path
                                         }
                                     },
-                                    // The phone folders themselves are added and removed in settings, not here.
                                     onLongClick = { if (entry.path !in selected && !atPhoneFolders) selected += entry.path },
                                 )
                             }
@@ -316,11 +302,9 @@ fun FilesScreen(
             }
 
             val clip = FileClipboard.paths
-            // Keys on a bar as it goes, after copy or cut, go to paste here, and after that to the list.
             val paste = remember { FocusRequester() }
             if (selected.isNotEmpty()) {
                 val single = entries?.firstOrNull { it.path == selected.singleOrNull() }
-                // Sniffing a file for text reads it: off the main thread, once per selection.
                 val singleIsText by produceState(false, single?.path) {
                     value = single?.takeIf { !it.isDir && !fs.isPhone(it.path) }?.let { s -> withContext(Dispatchers.IO) { runCatching { isText(s.name, fs.host(s.path)) }.getOrDefault(false) } } == true
                 }
