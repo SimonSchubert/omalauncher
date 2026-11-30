@@ -300,7 +300,6 @@ private fun StoreList(
     onOpenApp: (String) -> Unit,
 ) {
     val apps = market.kind == OwlKind.App
-    // Faces get a "new" tab like widgets; apps have never had one.
     val noun = stringResource(kindPlural(market.kind))
     val starsOf = { l: Listed -> StoreRating.average(ratingsOf(l).values) }
     val scope = rememberCoroutineScope()
@@ -314,7 +313,7 @@ private fun StoreList(
                 // An app store's all leaves out the apps already installed, which the installed tab lists.
                 add(ALL to if (apps) market.entries.size - installed.size else market.entries.size)
                 // There even when nothing is new.
-                if (!apps) add(NEW to all.count { it.e.new })
+                add(NEW to all.count { it.e.new })
                 // Faces have a tab of their own rather than their categories, which are the widgets'.
                 if (faces != null) add(FULL_SCREEN to faces.entries.size)
                 // The biggest categories first, ties in the catalog's order. Ones the store added after this launcher was built
