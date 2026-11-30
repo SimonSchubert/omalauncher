@@ -3,7 +3,7 @@
 4 app/src/main/assets/aur/install.sh
 2 app/src/main/assets/bwrap-shim.sh
 8 app/src/main/assets/omalauncher-link.sh
-112 app/src/main/assets/omalauncher-sync.sh
+111 app/src/main/assets/omalauncher-sync.sh
 14 app/src/main/assets/omalauncher.sh
 5 app/src/main/assets/owl-check.sh
 3 app/src/main/assets/owl-send.sh
@@ -12,7 +12,7 @@
 6 app/src/main/cpp/pixels.c
 4 app/src/main/cpp/procstat.c
 18 app/src/main/cpp/pty.c
-16 app/src/main/cpp/scene3d.c
+15 app/src/main/cpp/scene3d.c
 48 app/src/main/cpp/vt.c
 21 app/src/main/cpp/wlbridge.c
 3 app/src/main/kotlin/dev/omalauncher/EditorActivity.kt
@@ -30,8 +30,8 @@
 80 app/src/main/kotlin/dev/omalauncher/linux/Agents.kt
 8 app/src/main/kotlin/dev/omalauncher/linux/AudioBridge.kt
 2 app/src/main/kotlin/dev/omalauncher/linux/Aur.kt
-27 app/src/main/kotlin/dev/omalauncher/linux/Bootstrap.kt
-33 app/src/main/kotlin/dev/omalauncher/linux/ComputerLink.kt
+26 app/src/main/kotlin/dev/omalauncher/linux/Bootstrap.kt
+30 app/src/main/kotlin/dev/omalauncher/linux/ComputerLink.kt
 1 app/src/main/kotlin/dev/omalauncher/linux/DefaultApps.kt
 10 app/src/main/kotlin/dev/omalauncher/linux/DeviceSync.kt
 6 app/src/main/kotlin/dev/omalauncher/linux/Gpu.kt
@@ -64,7 +64,7 @@
 8 app/src/main/kotlin/dev/omalauncher/terminal/PtyNative.kt
 8 app/src/main/kotlin/dev/omalauncher/terminal/TerminalKeyboard.kt
 10 app/src/main/kotlin/dev/omalauncher/terminal/TerminalSession.kt
-11 app/src/main/kotlin/dev/omalauncher/terminal/Vt.kt
+10 app/src/main/kotlin/dev/omalauncher/terminal/Vt.kt
 35 app/src/main/kotlin/dev/omalauncher/theme/GuestThemeConfig.kt
 8 app/src/main/kotlin/dev/omalauncher/theme/OmarchyRelease.kt
 24 app/src/main/kotlin/dev/omalauncher/theme/OmarchyTheme.kt
@@ -184,14 +184,13 @@
 1 app/src/main/kotlin/dev/omalauncher/widgets/runtime/SecretBox.kt
 2 app/src/main/kotlin/dev/omalauncher/widgets/runtime/Sim.kt
 2 app/src/main/kotlin/dev/omalauncher/widgets/runtime/SystemPanels.kt
-15 app/src/main/kotlin/dev/omalauncher/widgets/runtime/Volume.kt
+14 app/src/main/kotlin/dev/omalauncher/widgets/runtime/Volume.kt
 4 app/src/main/kotlin/dev/omalauncher/widgets/runtime/WidgetFonts.kt
 1 app/src/main/kotlin/dev/omalauncher/widgets/runtime/WidgetImage.kt
 8 app/src/main/kotlin/dev/omalauncher/widgets/runtime/WidgetImages.kt
 36 app/src/main/kotlin/dev/omalauncher/widgets/runtime/WidgetInstance.kt
 1 app/src/main/kotlin/dev/omalauncher/widgets/runtime/WsInbox.kt
 1 app/src/play/kotlin/dev/omalauncher/LauncherUpdates.kt
-1 app/src/test/kotlin/dev/omalauncher/HostNative.kt
 2 app/src/test/kotlin/dev/omalauncher/apps/IconPackTest.kt
 4 app/src/test/kotlin/dev/omalauncher/linux/AgentsTest.kt
 8 app/src/test/kotlin/dev/omalauncher/linux/ComputerLinkTest.kt

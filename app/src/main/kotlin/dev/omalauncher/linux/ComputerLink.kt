@@ -831,7 +831,6 @@ class ComputerLink(
         private const val MAX_NAME = 60
         private const val MIN_SECRET = 16
 
-        /** As omalauncher-sync's INVITE_SECONDS: how long a code's secret is good for. */
         const val INVITE_SECONDS = 120
 
         fun inviteOpen(
@@ -839,7 +838,6 @@ class ComputerLink(
             now: Long,
         ) = now - added in 0..INVITE_SECONDS * 1000L
 
-        /** As omalauncher-link.sh's max. */
         const val MAX_BYTES = 1_048_576L
 
         /** Only ed25519 keys: all the plugin makes. */
@@ -871,7 +869,6 @@ class ComputerLink(
 
         fun validImage(name: String) = name.length <= 120 && IMAGE.matches(name)
 
-        /** As omalauncher-link.sh's bgmax. */
         const val MAX_IMAGE_BYTES = 33_554_432L
         private val NAME = Regex("^[A-Za-z0-9][A-Za-z0-9._-]*\\.owl$")
 

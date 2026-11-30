@@ -287,7 +287,7 @@ JNIEXPORT jint JNICALL FN(state)(JNIEnv *env, jclass cls, jlong h) {
     return s;
 }
 
-// What cells() writes into its info array (Vt.kt has the same), and INFO_RESULT's values.
+// What cells() writes into its info array, and INFO_RESULT's values.
 enum {
     INFO_RESULT,
     INFO_COLS,

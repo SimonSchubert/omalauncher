@@ -1,5 +1,5 @@
-// A port of owl's Space3d.kt, which stays the reference and is what runs off the phone; the two give the same numbers
-// (the build turns fused multiply-adds off for that), which SceneNativeTest holds them to.
+// A port of owl's Space3d.kt, which stays the reference and is what runs off the phone; the two give the same numbers,
+// which SceneNativeTest holds them to.
 #include <jni.h>
 #include <stdint.h>
 #include <stdlib.h>
@@ -8,7 +8,6 @@
 
 #define FN(name) Java_dev_omalauncher_widgets_render_SceneNative_##name
 
-// Scene3d's MAX_SCENE_TRIANGLES.
 #define MAX_TRIANGLES 60000
 
 // The floats add() takes, as Scene3d.add (owl's Space3d.kt) fills them.

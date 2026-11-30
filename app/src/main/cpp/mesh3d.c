@@ -1,5 +1,5 @@
 // A port of owl's Space3d.kt and Bsp.kt, which stay the reference and are what runs off the phone; the two give the
-// same numbers (no fused multiply-adds, see CMakeLists.txt), which MeshNativeTest holds them to. Each answers null or
+// same numbers, which MeshNativeTest holds them to. Each answers null or
 // false to leave the work to the Kotlin.
 #include <jni.h>
 #include <stdint.h>

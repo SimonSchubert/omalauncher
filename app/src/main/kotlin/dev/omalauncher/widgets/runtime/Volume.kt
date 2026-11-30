@@ -242,7 +242,6 @@ class Volume(
         /** The order Android routes media in when several are plugged in. */
         val ORDER = listOf("bluetooth", "wired", "usb", "hdmi", "dock")
 
-        /** By the words in owl's VOLUME_STREAMS. */
         val STREAMS =
             mapOf(
                 "media" to AudioManager.STREAM_MUSIC,

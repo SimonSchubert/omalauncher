@@ -72,7 +72,6 @@ PHONES=$PHONE/phones
 PHONE_PENDING=$PHONE/pending
 # How long a code can be scanned and confirmed, from when it was made: its secret
 # is deleted then, so a picture of the code or its link is worth nothing later.
-# ComputerLink.INVITE_SECONDS on the device that scans it.
 INVITE_SECONDS=120
 BG_LINK=$HOME/.local/state/omarchy/current/background
 THEME_NAME_FILE=$HOME/.local/state/omarchy/current/theme.name

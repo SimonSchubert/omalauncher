@@ -110,7 +110,6 @@ private val COMPONENTS =
             "Copyright (c) David Heinemeier Hansson",
             "https://github.com/omacom/omarchy",
         ),
-        // libghostty-vt (scripts/fetch-ghostty-vt.sh pins the release) and what its Zig build compiles into it.
         Component(
             "libghostty-vt",
             R.string.licenses_use_ghostty,

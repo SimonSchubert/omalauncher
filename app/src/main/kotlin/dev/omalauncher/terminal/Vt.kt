@@ -198,7 +198,6 @@ class Vt(
         const val REPLIES = 1
         const val EVENTS = 2
 
-        /** What vt.c's cells() reports, as it numbers them. */
         internal const val INFO_RESULT = 0
         internal const val INFO_COLS = 1
         internal const val INFO_ROWS = 2
