@@ -62,6 +62,8 @@
     <string name="permissions_calendar_uses">your events, read only · calendar widgets · agents with omalauncher calendar</string>
     <string name="permissions_call_log">call history</string>
     <string name="permissions_call_log_uses">your calls, and deleting ones you swipe away · phone apps</string>
+    <string name="permissions_sms">text messages</string>
+    <string name="permissions_sms_uses">your texts, and sending the ones you write · messaging apps and widgets</string>
     <string name="permissions_contacts">contacts</string>
     <string name="permissions_contacts_uses">names and numbers, read only · phone apps</string>
     <string name="permissions_phone">phone calls</string>

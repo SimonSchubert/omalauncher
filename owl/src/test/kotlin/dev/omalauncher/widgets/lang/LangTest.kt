@@ -1453,6 +1453,29 @@ class LangTest {
         assertEquals(listOf("sees calendar event titles, times and locations; check nothing sends them elsewhere"), Review.risks(p.commands).map { it.removePrefix("command ").substringBefore(": ") })
     }
 
+    @Test fun androidSmsAskedForOnATapAndSentOnlyByTheUser() {
+        val src = "widget {\n meta { owl: 29 }\n source m = android.sms\n state to = \"\"\n Column { if !m.granted { Text { text: \"allow\"; onTap: sms(\"request\") } }\n Input { placeholder: \"text\"; onSubmit: sms(\"send\", to, value) }\n for t in m.threads key t.id { Text { text: t.name; onTap: to = t.address } } } }"
+        val p = Compiler.compile(src)
+        assertEquals("android.sms", (p.globals.single { it is Global.Source } as Global.Source).kind)
+        assertEquals(listOf("read your text messages, once you allow it", "send text messages when you tap"), p.commands)
+        assertEquals(
+            listOf("sees your text messages, login codes too; check nothing sends them elsewhere", "sends text messages as you, which can cost money; check which numbers it texts and what it says"),
+            Review.risks(p.commands).map { it.removePrefix("command ").substringBefore(": ") },
+        )
+        assertTrue(compileError(src.replace("owl: 29", "owl: 28")).contains("needs owl 29"))
+        assertTrue(compileError(src.replace("\"request\"", "\"read\"")).contains("sms takes request, send or open"))
+        assertTrue(compileError(src.replace("sms(\"send\", to, value)", "sms(\"send\", to)")).contains("sms(\"send\", number, text)"))
+        Compiler.compile(src.replace("onTap: to = t.address", "onTap: sms(\"send\", t, \"on my way\")"))
+        assertTrue(compileError(src.replace("onTap: to = t.address", "onPress: sms(\"send\", t, \"hi\")")).contains("put it in onTap"))
+        assertTrue(compileError(src.replace(" Column {", " every 1m { sms(\"send\", \"123\", \"hi\") }\n Column {")).contains("not in a trigger"))
+        assertTrue(compileError(src.replace(" Column {", " every 1m { sms(\"request\") }\n Column {")).contains("not in a trigger"))
+        assertTrue(compileError(src.replace(" Column {", " Browser { url: \"https://x.test\"; onTitle: sms(\"send\", \"123\", value) }\n Column {")).contains("works only in onTap, onLongPress or an Input's onSubmit"))
+        val open = Compiler.compile(src.replace("sms(\"send\", to, value)", "sms(\"open\", to)"))
+        assertEquals(listOf("read your text messages, once you allow it"), open.commands)
+        val computed = Compiler.compile(src.replace(" state to = \"\"\n", " state to = \"\"\n state w = \"open\"\n").replace("sms(\"send\", to, value)", "sms(w, to, value)"))
+        assertTrue(computed.commands.contains("send text messages when you tap"))
+    }
+
     @Test fun androidCallsAskedForOnATapAndCalledOnlyFromOne() {
         val src = "app \"phone\" {\n meta { owl: 29 }\n source c = android.calls\n Column { if !c.granted { Text { text: \"allow\"; onTap: calls(\"request\") } }\n for e in c.calls key e.id { Text { text: e.name; onTap: calls(\"call\", e) } } } }"
         val p = Compiler.compile(src)

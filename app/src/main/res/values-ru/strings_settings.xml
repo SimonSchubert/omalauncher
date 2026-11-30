@@ -55,6 +55,8 @@
     <string name="permissions_calendar_uses">ваши события, только чтение · виджеты календаря · агенты через omalauncher calendar</string>
     <string name="permissions_call_log">журнал звонков</string>
     <string name="permissions_call_log_uses">ваши звонки и удаление смахнутых · приложения-телефоны</string>
+    <string name="permissions_sms">SMS</string>
+    <string name="permissions_sms_uses">ваши SMS и отправка написанных · приложения и виджеты сообщений</string>
     <string name="permissions_contacts">контакты</string>
     <string name="permissions_contacts_uses">имена и номера, только чтение · приложения-телефоны</string>
     <string name="permissions_phone">звонки</string>
