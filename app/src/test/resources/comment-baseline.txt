@@ -142,11 +142,11 @@
 8 app/src/main/kotlin/dev/omalauncher/ui/store/SharedWidgetScreen.kt
 13 app/src/main/kotlin/dev/omalauncher/ui/store/StoreRating.kt
 142 app/src/main/kotlin/dev/omalauncher/ui/store/StoreScreen.kt
-26 app/src/main/kotlin/dev/omalauncher/ui/terminal/BoxDrawing.kt
-37 app/src/main/kotlin/dev/omalauncher/ui/terminal/GlyphAtlas.kt
-84 app/src/main/kotlin/dev/omalauncher/ui/terminal/NativeTerminalView.kt
-17 app/src/main/kotlin/dev/omalauncher/ui/terminal/TerminalLook.kt
-25 app/src/main/kotlin/dev/omalauncher/ui/terminal/TerminalWindows.kt
+14 app/src/main/kotlin/dev/omalauncher/ui/terminal/BoxDrawing.kt
+3 app/src/main/kotlin/dev/omalauncher/ui/terminal/GlyphAtlas.kt
+9 app/src/main/kotlin/dev/omalauncher/ui/terminal/NativeTerminalView.kt
+3 app/src/main/kotlin/dev/omalauncher/ui/terminal/TerminalLook.kt
+3 app/src/main/kotlin/dev/omalauncher/ui/terminal/TerminalWindows.kt
 140 app/src/main/kotlin/dev/omalauncher/ui/voice/VoiceScreen.kt
 4 app/src/main/kotlin/dev/omalauncher/upgrade/AppVersion.kt
 26 app/src/main/kotlin/dev/omalauncher/upgrade/ManagedFiles.kt
