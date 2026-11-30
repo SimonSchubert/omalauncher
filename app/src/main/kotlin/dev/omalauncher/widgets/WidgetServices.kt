@@ -174,7 +174,6 @@ class WidgetServices(
     private val sim = Sim(context)
     private val motion = Motion(context)
     val airpods = AirPods(context, scope)
-    /** android.calls and calls(...); each activity that shows widgets lets it ask for the call log, contacts and calling. */
     val calls = PhoneCalls(context, media)
     private val panels = SystemPanels(context)
 
@@ -591,7 +590,6 @@ class WidgetServices(
                     else -> runtime.calendar.open(args.getOrNull(1))
                 }
             "calls" -> {
-                // An entry still loading (…) would call or open nothing useful.
                 if (args.getOrNull(1) == Null) return
                 return when (arg) {
                     "request" -> calls.request()

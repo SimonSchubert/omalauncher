@@ -25,6 +25,7 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import dev.omalauncher.net.LocalNetwork
 import dev.omalauncher.R
 import dev.omalauncher.Runtime
+import dev.omalauncher.system.declares
 import dev.omalauncher.system.hasPermission
 import dev.omalauncher.ui.ActionsRow
 import dev.omalauncher.ui.BracketAction
@@ -115,8 +116,7 @@ fun PermissionsScreen(
                     askCalendar,
                     appDetails,
                 ),
-                // The Play build has no call log: it keeps the phone's calls from their notifications instead.
-                if (PhoneCalls.callLogDeclared(context)) {
+                if (context.declares(Manifest.permission.READ_CALL_LOG)) {
                     Permission(
                         R.string.permissions_call_log,
                         stringResource(R.string.permissions_call_log_uses),
@@ -141,8 +141,6 @@ fun PermissionsScreen(
                     askCalling,
                     appDetails,
                 ),
-                // Calls kept from notifications for phone apps: listed once a phone app's tap first turned it on. Off stops
-                // it and forgets them; on keeps calls again from then.
                 if (VoipCalls.asked(context)) {
                     Permission(
                         R.string.permissions_kept_calls,

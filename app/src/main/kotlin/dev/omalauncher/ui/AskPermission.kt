@@ -106,12 +106,10 @@ class WidgetAsks(
     private val place = AskPermission(activity, Manifest.permission.ACCESS_COARSE_LOCATION, orSettings = true)
     private val calendar = AskPermission(activity, Manifest.permission.READ_CALENDAR, orSettings = true)
 
-    // calls("request") asks for the three one after another; the two the app's lists need open settings once Android won't ask.
     private val callLog = AskPermission(activity, Manifest.permission.READ_CALL_LOG, orSettings = true)
     private val contacts = AskPermission(activity, Manifest.permission.READ_CONTACTS, orSettings = true)
     private val calling = AskPermission(activity, Manifest.permission.CALL_PHONE)
 
-    // calls("delete") on one of the phone's own calls asks for this the first time (Android mostly allows it with reading).
     private val callLogWrite = AskPermission(activity, Manifest.permission.WRITE_CALL_LOG, orSettings = true)
 
     // Asked for only from Android 12 on: before it, an install-time permission covers AirPods, which then never ask.

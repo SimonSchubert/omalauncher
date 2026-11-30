@@ -1,5 +1,5 @@
 app "phone" {
-  meta { owl: 28; description: "Your calls in one list, the phone's and WhatsApp's or Messenger's alike, grouped by day; your contacts, searched by name or number; and a keypad, where holding the number pastes one copied. A tap on the handset calls back, and a call swiped away is deleted. Nothing is read until you tap allow"; version: "1.0"; license: "MIT"; category: "productivity" }
+  meta { owl: 29; description: "Your calls in one list, the phone's and WhatsApp's or Messenger's alike, grouped by day; your contacts, searched by name or number; and a keypad, where holding the number pastes one copied. A tap on the handset calls back, and a call swiped away is deleted. Nothing is read until you tap allow"; version: "1.0"; license: "MIT"; category: "productivity" }
   title: "phone"
   // The tab bar runs along the bottom, above the navigation bar.
   edge: true
