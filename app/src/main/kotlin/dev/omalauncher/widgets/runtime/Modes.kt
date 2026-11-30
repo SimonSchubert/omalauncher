@@ -27,11 +27,13 @@ import dev.omalauncher.widgets.lang.Str
 import dev.omalauncher.widgets.lang.Value
 import dev.omalauncher.widgets.lang.bool
 import dev.omalauncher.widgets.lang.num
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlin.math.ceil
 import kotlin.math.roundToInt
@@ -109,7 +111,8 @@ class Modes(
 
     private val main = Handler(Looper.getMainLooper())
 
-    private fun watchTorch() {
+    /** From torch(...) on the main thread and from [updates] on IO. */
+    @Synchronized private fun watchTorch() {
         if (torchWatched || flash == null) return
         torchWatched = true
         // Kept for the process: unregistering would lose what the torch is doing, and a callback costs nothing.
@@ -204,7 +207,12 @@ class Modes(
                 resolver.unregisterContentObserver(observer)
                 synchronized(torchListeners) { torchListeners -= onTorch }
             }
-        }.conflate().map { value() }.distinctUntilChanged()
+        }.conflate()
+            .map { value() }
+            // Finding the flash, registering and unregistering, and every read in value() go through the system, which can
+            // take seconds on a busy phone: not on the main thread, where they made the launcher stop responding.
+            .flowOn(Dispatchers.IO)
+            .distinctUntilChanged()
 
     /**
      * dnd(true), dnd(false), or dnd("on"), "off", "toggle": Do Not Disturb as the quick settings tile switches it, letting

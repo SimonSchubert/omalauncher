@@ -20,6 +20,7 @@ import dev.omalauncher.widgets.lang.Num
 import dev.omalauncher.widgets.lang.Obj
 import dev.omalauncher.widgets.lang.Value
 import dev.omalauncher.widgets.lang.bool
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
@@ -27,13 +28,15 @@ import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.flowOn
 import dev.omalauncher.system.hasPermission
 
 /**
  * Where the phone roughly is, for widgets: `source here = android.location` and `location("request")`. Approximate
  * only (ACCESS_COARSE_LOCATION, a kilometre or two), which is what weather, the nearest station or prayer times need.
  * Nothing is asked for until a widget's tap asks, and nothing is read until it's granted. Updates flow only while a
- * widget showing them is on screen, like every android source: no background location. Main thread only.
+ * widget showing them is on screen, like every android source: no background location. Main thread only, but for the
+ * fixes' own setup, which runs on IO.
  */
 class PhoneLocation(
     private val context: Context,
@@ -71,10 +74,13 @@ class PhoneLocation(
         callbackFlow {
             var last: Location? = null
 
+            // The first from IO, the rest from the main looper's callbacks.
             fun send(fix: Location?) {
-                // A provider's cached fix can be older than one already sent.
-                if (fix != null && (last == null || fix.time >= last!!.time)) last = fix
-                trySend(value(true, last?.takeIf { manager.isLocationEnabled }))
+                synchronized(this) {
+                    // A provider's cached fix can be older than one already sent.
+                    if (fix != null && (last == null || fix.time >= last!!.time)) last = fix
+                    trySend(value(true, last?.takeIf { manager.isLocationEnabled }))
+                }
             }
 
             // An object, not a lambda: before Android 11 the other three methods have no default, and a call to one of
@@ -107,6 +113,9 @@ class PhoneLocation(
                 context.unregisterReceiver(receiver)
             }
         }
+            // Listing the providers, their cached fixes and registering go through the system, which can take seconds on a
+            // busy phone: not on the main thread, where they made the launcher stop responding.
+            .flowOn(Dispatchers.IO)
 
     /** Android's fused provider where it has one (Wi-Fi, cells and GPS together, coarsened for us), else the network's. */
     private fun provider(): String? {
