@@ -18,7 +18,6 @@ exec gcc -g -fno-omit-frame-pointer -fsanitize=address,undefined,float-cast-over
 EOF
 chmod +x "$bin/cc"
 
-# Every test class that loads C through HostNative.
 tests=$(grep -rl 'HostNative\.load' app/src/test --include='*.kt' | sed 's|.*/kotlin/||; s|\.kt$||; s|/|.|g' | sed 's/^/--tests /')
 
 # The JVM loads the library, so the sanitizer's runtime goes in first. The JVM's own signals and memory aren't the C's:

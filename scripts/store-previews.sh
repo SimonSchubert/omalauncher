@@ -42,7 +42,6 @@ put() {
   adb shell "cp /data/local/tmp/store-preview.owl $APP/.$2 && chown $owner $APP/.$2 && chmod 600 $APP/.$2 && chcon $label $APP/.$2 && mv $APP/.$2 $APP/$2"
 }
 
-# Polls a condition on the device for up to $1 seconds.
 wait_for() {
   local secs=$1
   shift
@@ -78,7 +77,6 @@ while True:
 PY
 }
 
-# A PNG's width and height.
 png_size() {
   python3 -c 'import struct, sys; print(*struct.unpack(">II", open(sys.argv[1], "rb").read(24)[16:24]))' "$1"
 }
@@ -94,7 +92,6 @@ webp() {
   echo "  $(basename "$out") is over 100 KB even at quality 40" >&2
 }
 
-# Runs store-previews-demo.sh in the guest (through the debug build's exec intent) and waits for it.
 demo() {
   printf 'bash ~/.config/omalauncher/widgets/.demo.sh %s; touch ~/.config/omalauncher/widgets/.demo.done\n' "$1" > "$WORK/run.sh"
   put "$HERE/store-previews-demo.sh" .demo.sh
@@ -113,7 +110,6 @@ seed() {
     google-calendar) json='{"cals":[{"name":"Personal","url":"https://calendar.google.com/calendar/ical/demo-personal/basic.ics","color":0,"on":true},{"name":"Work","url":"https://calendar.google.com/calendar/ical/demo-work/basic.ics","color":2,"on":true}],"days":14}' ;;
     gestures) json='{"apps":["com.android.chrome","com.google.android.youtube","com.google.android.apps.maps","com.android.camera2","com.google.android.apps.messaging","com.google.android.dialer","com.google.android.apps.photos","com.google.android.calendar"],"labels":["Chrome","YouTube","Maps","Camera","Messages","Phone","Photos","Calendar"],"migrated":true}' ;;
     bookmarks) json='{"nextId":4,"links":[{"id":"b3","title":"Omarchy","url":"https://omarchy.org","tag":"linux","auto":true,"desc":"Beautiful, modern and opinionated Linux.","img":""},{"id":"b2","title":"Hacker News","url":"https://news.ycombinator.com","tag":"news","auto":true,"desc":"","img":""},{"id":"b1","title":"Arch Wiki","url":"https://wiki.archlinux.org","tag":"linux","auto":true,"desc":"","img":""},{"id":"b0","title":"Sourdough recipe","url":"https://www.theperfectloaf.com","tag":"cooking","auto":false,"desc":"","img":""}]}' ;;
-    # Due in a few minutes and later today, and one already done.
     reminders)
       local now; now=$(date +%s)
       json=$(printf '{"nextId":5,"delay":1800,"items":[{"id":4,"t":"Take the laundry out","at":%s,"fired":false},{"id":3,"t":"Call the dentist","at":%s,"fired":false},{"id":2,"t":"Water the plants","at":%s,"fired":false},{"id":1,"t":"Pay rent","at":%s,"fired":true}]}' $((now + 1500)) $((now + 7800)) $((now + 30600)) $((now - 3600))) ;;
@@ -131,9 +127,7 @@ seed() {
     lastfm) json='{"username":"demo","apiKey":"demo"}' ;;
     # A public landmark's postcode (the Empire State Building), so the passes show.
     iss) json='{"country":"US","zip":"10118"}' ;;
-    # A few days into practice: a streak, a level and two sessions done.
     yoga) json=$(printf '{"done":[1,3],"streak":4,"lastDay":"%s","xp":250,"pace":1,"voice":true}' "$(date +%F)") ;;
-    # Mail kept from earlier notifications, the newest a few minutes old, one with an attachment.
     outlook)
       local now; now=$(date +%s)
       json=$(printf '{"kept":[{"key":"demo-6","sender":"Jonas Weber","subject":"Re: Q4 planning deck","body":"Looks good to me. I left two comments on the budget slide, can we go over them tomorrow morning?","time":%s,"clip":false},{"key":"demo-5","sender":"Lena Fischer","subject":"Flat viewing on Saturday","body":"The landlord confirmed 11:00. I will bring the documents, see you at the door.","time":%s,"clip":false},{"key":"demo-4","sender":"Marco Rossi","subject":"Invoice October","body":"Hi, please find the invoice for October attached. Payment terms as usual.","time":%s,"clip":true},{"key":"demo-3","sender":"IT Service Desk","subject":"Your password expires in 5 days","body":"Change it any time from the self-service portal to keep access to your mailbox.","time":%s,"clip":false},{"key":"demo-2","sender":"Sarah Klein","subject":"Lunch on Friday?","body":"There is a new ramen place near the office, want to try it?","time":%s,"clip":false},{"key":"demo-1","sender":"Berlin Tech Meetup","subject":"November meetup: talks and pizza","body":"Three short talks on Rust, home automation and open data. Doors open at 18:30.","time":%s,"clip":false}]}' $((now - 240)) $((now - 1620)) $((now - 6300)) $((now - 11000)) $((now - 19800)) $((now - 93600))) ;;
@@ -147,7 +141,6 @@ seed() {
     radio) json='{"cc":"DE","ccName":"Germany","station":{"id":"9f899cb2-8dd7-11e8-aa66-52543be04c81","name":"Radioeins","url":"http://d131.rndfnk.com/ard/rbb/radioeins/live/mp3/128/stream.mp3","tags":"","kbps":128,"cc":"DE"}}' ;;
     # A photo already set; the demo script downloads it.
     photo) json='{"activePhoto":"~/.cache/omalauncher-photos/downloads/photo_demo.jpg"}' ;;
-    # A week in, with daily goals: today part way to all three, with its taps there to undo.
     vice-tracker)
       json=$(python3 -c '
 import datetime, json, sys
@@ -170,21 +163,16 @@ print(json.dumps({"days": days, "entries": [{"date": today.isoformat(), "v": v, 
     nostr-inbox)
       local now; now=$(date +%s)
       json=$(printf '{"who":"009ce97e22b376c406740f9b842f780ca2e92c2093a5f11d12f43f6150d8e6a1","seen":%s,"alerts":true,"notifiedAt":%s}' $((now - 86400)) "$now") ;;
-    # A stop in Berlin's Mitte with trams and buses every few minutes, any line, four minutes away.
     next-bus) json='{"stopId":"de-VBB_de:11000:900100503::2","stopName":"Berlin, Invalidenpark","route":"","dir":"","walk":4}' ;;
-    # A game under way: three spades, two hearts and a diamond up, runs on most columns.
     solitaire) json='{"stock":[7,4,51,23,11,49,34],"waste":[32,22,8,31],"found":[3,2,1,0],"tab":[[25,50,36,9],[45,46],[18,33,37,10],[21,48,12,19,5],[16,39,3,27,35],[17,28,40,41,38,47,20,6],[24,42,44,15,29,43,30]],"down":[0,1,2,3,4,5,6],"hist":[],"moves":23,"wins":2,"counted":false,"draw3":false}' ;;
-    # Three space agencies' public accounts; the posts are live from FxTwitter.
     xfeed) json='{"users":["NASA","esa","Space_Station"]}' ;;
     # A city under the NWS's radars: the emulator's own location is outside them.
     nws-radar) json='{"city":"Oklahoma City"}' ;;
     # A preset city: its default ("auto") would show the host's own location from its IP.
     islamic) json='{"city":"Makkah","method":"4"}' ;;
-    # Most of a day measured, with a few lost pings, so the day's figures show.
     network) json=$(printf '{"todayKey":"%s","todaySamples":5140,"todayFails":6,"todaySum":107800}' "$(adb shell date +%F | tr -d '\r')") ;;
     # A public profile with a long streak, so Duo shows a streak instead of asking for a username.
     duolingo) json='{"user":"luis"}' ;;
-    # Three weeks logged, the last two confirmed and a bit over the average, and 3 of 25 holidays taken, so the track and the graph show.
     timesheet) json=$(python3 - <<'PY'
 import json, time, datetime as dt
 today = dt.date.today()
@@ -218,7 +206,6 @@ PY
   adb shell "cp /data/local/tmp/store-preview-state.json $STATE/$2.json && chown $owner $STATE/$2.json && chmod 600 $STATE/$2.json && chcon $(adb shell ls -Zd $STATE | cut -d' ' -f1) $STATE/$2.json"
 }
 
-# Draws a face's page [n] from $1 into $2/screens/<n>/<theme>.webp, as its own face under the name $3.
 draw_page() {
   local page=$1 dir=$2 pname=$3 n hash
   n=$(basename "$page" .owl)
@@ -251,7 +238,6 @@ trap 'demo off; rm -rf "$WORK"' EXIT
 
 dirs=()
 if [ $# -gt 0 ]; then
-  # A name, or author/name when two authors share it.
   for n in "$@"; do
     case $n in
       */*) dirs+=("$(dirname "$(ls "$STORE"/widgets/"$n"/widget.owl "$STORE"/faces/"$n"/face.owl "$STORE"/apps/"$n"/app.owl 2>/dev/null | head -1)")") ;;
@@ -277,7 +263,6 @@ for dir in "${dirs[@]}"; do
     echo "  didn't compile in time; skipped" >&2
     continue
   fi
-  # The screens to draw, if any; each takes a few seconds per theme.
   if [ -f "$dir/screens.txt" ]; then cp "$dir/screens.txt" "$WORK/screens.txt"; else : > "$WORK/screens.txt"; fi
   screens=$(awk '{ sub(/#.*/, "") } /[^[:space:]]/ { n++ } END { print n + 0 }' "$WORK/screens.txt")
   adb push "$WORK/screens.txt" /data/local/tmp/store-preview-screens.txt >/dev/null
@@ -304,7 +289,6 @@ for dir in "${dirs[@]}"; do
     done
   done
   small_png "$WORK/png/$DEFAULT_THEME.png" "$dir/preview.png"
-  # A face's other pages, one at a time: all in this run, since it cleared screens/ above.
   adb shell "rm -f $APP/$name"
   : > "$WORK/empty.txt"
   pages=1

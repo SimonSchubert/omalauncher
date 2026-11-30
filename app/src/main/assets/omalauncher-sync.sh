@@ -49,7 +49,6 @@ SHARE_LINK=https://simonschubert.github.io/omarchy-widgets/w#
 PHONE_SERVICE=_omalauncher._tcp
 PHONE_USER=omalink
 
-# What this device is: an Omarchy computer, or a phone's Linux under Omalauncher.
 if [[ -n ${OMALAUNCHER_SYNC_HOST-} ]]; then
   KIND=$OMALAUNCHER_SYNC_HOST
 elif command -v omalauncher >/dev/null 2>&1 && ! command -v omarchy-theme-set >/dev/null 2>&1; then
@@ -87,7 +86,6 @@ die() { echo "$me: $*" >&2; exit 1; }
 need() { command -v "$1" >/dev/null 2>&1 || die "$1 is not installed${2:+ ($2)}"; }
 tilde() { [[ $1 == "$HOME"* ]] && echo "~${1#"$HOME"}" || echo "$1"; }
 slug() { tr 'A-Z' 'a-z' | sed 's/[^a-z0-9]\{1,\}/-/g; s/^-//; s/-$//'; }
-# slug of $1 into $REPLY, in bash alone: local_watch asks every few seconds.
 slug_of() {
   local s=${1,,}
   s=${s//[^a-z0-9]/-}
@@ -106,7 +104,6 @@ confirm() {
   [[ $answer == [yY]* ]]
 }
 
-# ---- this device --------------------------------------------------------------
 # What the engine asks of the device it runs on. On a phone, what changes the
 # launcher's own state goes through it (`omalauncher link <verb> self`), as a
 # connected device's requests do; files Linux sees are read directly. A change
@@ -167,8 +164,6 @@ local_theme_source() {
   [[ $url =~ ^https://github\.com/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+/?$ ]] && echo "$url" || true
 }
 
-# Whether the GitHub repo $1 is one of the themes on omarchy.org (its page,
-# looked at once a day).
 in_theme_catalog() {
   local page=$PHONE/theme-catalog.html repo
   if [[ ! -s $page ]] || (($(date +%s) - $(file_mtime "$page") > 86400)); then
@@ -196,7 +191,6 @@ local_theme_offer() {
       choice=install
     else
       command -v notify-send >/dev/null 2>&1 || exit 0
-      # Waits for the click in the background, so the device is followed meanwhile.
       choice=$(notify-send -a Omalauncher -A install=Install -A no="Not now" \
         "$(phone_info name) switched to $t" "This device doesn't have it, and it isn't on omarchy.org's list of themes. Install it from ${src#https://}?" 2>/dev/null) || exit 0
     fi
@@ -211,7 +205,6 @@ local_theme_offer() {
   ) </dev/null >/dev/null 2>&1 9>&- &
 }
 
-# Where the backgrounds of theme $1 are, the user's added ones first; and where one sent here goes.
 local_bg_dirs() {
   local t=$1
   printf '%s\n' "${XDG_CONFIG_HOME:-$HOME/.config}/omarchy/backgrounds/$t" \
@@ -222,7 +215,6 @@ local_bg_dirs() {
 }
 local_bg_store() { echo "${XDG_CONFIG_HOME:-$HOME/.config}/omarchy/backgrounds/$1"; }
 
-# Shows background file $2 of theme $1.
 local_bg_set() {
   if [[ $KIND == omalauncher ]]; then
     omalauncher link background "self${PH:+:$PH}" "$1" "$(basename -- "$2")" >/dev/null 2>&1 || true
@@ -246,7 +238,6 @@ local_state_saved() {
     file_mtime "$STATE/$1.json"
   fi
 }
-# Writes values $2 (JSON), saved at $3, for widget $1; a running widget takes them in.
 local_state_set() {
   local tmp
   if [[ $KIND == omalauncher ]]; then
@@ -257,7 +248,6 @@ local_state_set() {
   else
     mkdir -p "$STATE"
     printf '%s\n' "$2" >"$STATE/$1.json.tmp" && mv "$STATE/$1.json.tmp" "$STATE/$1.json"
-    # Saved when it was there, so the next sync sees both the same and doesn't ask for them again.
     touch -m -d "@$3" "$STATE/$1.json" 2>/dev/null || true
   fi
 }
@@ -296,7 +286,6 @@ local_can_discover() {
     die "avahi-browse is not installed (avahi), so devices can't be found; or set OMALAUNCHER_PHONE=<address>:8122"
 }
 
-# ---- connected devices ------------------------------------------------------------
 # Each is $PHONES/<id>.json; one key and one known_hosts (by alias
 # omalauncher-<id>) serve them all.
 PH=
@@ -320,7 +309,6 @@ phone_count() { phone_ids | wc -l; }
 phone_use() { PH=$1; }
 phone_info() { [[ -n $PH && -s $PHONES/$PH.json ]] && jq -r ".$1 // empty" "$PHONES/$PH.json"; }
 
-# The device --device=<name or id> names, or the only one; asks which when there are several.
 phone_pick() {
   local id want=${device_arg-} names=
   [[ -n $(phone_ids) ]] || die "no device connected; connect one with: $me connect"
@@ -338,7 +326,6 @@ phone_pick() {
   die "no connected device called $want"
 }
 
-# The devices a command for all of them goes to: the one --device names (picked already), or each.
 phone_targets() { if [[ -n ${device_arg-} ]]; then echo "$PH"; else phone_ids; fi; }
 
 # The six digits a device shows beside "only connect it if … shows this code".
@@ -384,7 +371,6 @@ phone_ssh() {
     -- "$host" "$@"
 }
 
-# The device PH, wherever it is now: sets phone_host and phone_port.
 phone_find() {
   [[ -n $(phone_info id) ]] || die "no device connected; connect one with: $me connect"
   local_can_discover
@@ -421,8 +407,6 @@ phone_run() {
   ((code != 255)) || die "can't reach $(phone_info name) at $phone_host:$phone_port, or it no longer lets this one in (disconnected there? $me connect)"
   return $code
 }
-
-# ---- connecting --------------------------------------------------------------------
 
 # A new invite: this device's key (made the first time) and a fresh secret, kept
 # in $PHONE/pending until a device proves it has it. Sets invite_link and
@@ -488,7 +472,6 @@ phone_wait() {
       id=$(jq -r .id <<<"$reply")
       pname=$(jq -r .phone <<<"$reply")
       [[ $id =~ ^[0-9a-f]+$ ]] || { rm -f "$tmp"; die "the device sent no id"; }
-      # Beside the devices connected before; the same one connected again replaces its line.
       { grep -v "^omalauncher-$id " "$PHONE_HOSTS" 2>/dev/null || true; echo "omalauncher-$id $scanned"; } >"$PHONE_HOSTS.tmp" && mv "$PHONE_HOSTS.tmp" "$PHONE_HOSTS"
       mkdir -p "$PHONES"
       jq -n --arg id "$id" --arg name "$pname" --arg host "$host" --argjson port "$port" '{id: $id, name: $name, host: $host, port: $port}' >"$PHONES/$id.json"
@@ -517,7 +500,6 @@ cmd_connect() {
   echo "Its widgets, theme and background sync from now on; $me lists the connected ones."
 }
 
-# ---- following -----------------------------------------------------------------
 # Each device is watched (`watch` there waits for its theme, background or synced
 # widgets to change); this device is looked at every few seconds. A change from
 # one device is applied here and passed on to the others; neither side applies
@@ -525,7 +507,6 @@ cmd_connect() {
 
 from_phone_bg() { local f; f=$(readlink -f "$BG_LINK" 2>/dev/null) && printf '%s %s\n' "$f" "$PH" >"$FROM_PHONE_BG" || true; }
 
-# The device PH switched to theme $1 (from repo $2, for one someone made).
 follow_apply() {
   local t=$1 src=${2-} cur
   cur=$(local_theme 2>/dev/null) || cur=
@@ -533,7 +514,6 @@ follow_apply() {
   if local_theme_has "$t"; then
     printf '%s %s\n' "$t" "$PH" >"$FROM_PHONE_THEME"
     local_theme_set "$t"
-    # The theme's first background came with it: not a change made here either.
     from_phone_bg
   elif [[ $src =~ ^https://github\.com/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+/?$ ]]; then
     local_theme_offer "$t" "$src"
@@ -544,7 +524,6 @@ follow_apply() {
 
 bg_image() { [[ $1 =~ ^[A-Za-z0-9_][A-Za-z0-9._+-]*\.(jpg|jpeg|png|webp|JPG|JPEG|PNG|WEBP)$ ]]; }
 
-# The device PH shows background $2 of theme $1: here too, fetched if need be.
 follow_bg() {
   local t=$1 bg=$2 file= dir
   bg_image "$bg" || return 0
@@ -568,7 +547,6 @@ follow_bg() {
   from_phone_bg
 }
 
-# Background file $2 of theme $1 to the device PH, the image too if it hasn't got it.
 bg_send() {
   local code=0
   (phone_run background "$1" "$(basename -- "$2")" </dev/null >/dev/null 2>&1) || code=$?
@@ -606,7 +584,6 @@ phone_widget_sync() {
       phone_run put "$n" <"$f" >/dev/null
     fi
     lsaved=$(local_state_saved "$n")
-    # Saved at the same time on both: the same save, taken one way or the other before.
     ((psaved == lsaved)) && continue
     pv=$(phone_run state get "$n" </dev/null | jq -cS '.values // {}') || continue
     lv=$(local_state_get "$n")
@@ -619,8 +596,6 @@ phone_widget_sync() {
   done < <(jq -r '.[] | [.name, .sha256, (.modified | floor), (.savedAt | floor)] | @tsv' <<<"$list")
 }
 
-# Looks at this device every few seconds and sends what changed to every device
-# but the one it came from; ends with the follower ($1, its pid).
 local_watch() {
   local main=$1 tprev tcur bprev bcur wprev wcur from id t src every=3
   [[ $KIND == omalauncher ]] && every=5
@@ -629,7 +604,6 @@ local_watch() {
   wprev=$(local_widgets_digest)
   while kill -0 "$main" 2>/dev/null; do
     sleep $every
-    # A synced widget changed here (its file or its values): to each device, the newest winning.
     wcur=$(local_widgets_digest)
     if [[ $wcur != "$wprev" ]]; then
       for id in $(phone_ids); do (phone_use "$id"; phone_widget_sync 2>/dev/null) || true; done
@@ -668,12 +642,9 @@ local_watch() {
   done
 }
 
-# Runs until killed. One watch per device, started as devices are connected;
-# each ends with its device or with this.
 cmd_follow() {
   local id main=$$
   declare -A loops=()
-  # One per user: a second (a shell restarted while the old one lingers) leaves.
   mkdir -p "$PHONE"
   exec 9>"$PHONE/follow.lock"
   flock -n 9 || exit 0
@@ -689,11 +660,9 @@ cmd_follow() {
   done
 }
 
-# Follows the device $1 while it's connected and the follower ($2) runs.
 follow_one() {
   local seen= out code t src bg synctheme key wait=30
   phone_use "$1"
-  # What changed while apart: the newest wins.
   (phone_widget_sync) || true
   while [[ -s $PHONES/$PH.json ]] && kill -0 "$2" 2>/dev/null; do
     code=0
@@ -705,19 +674,16 @@ follow_one() {
       bg=$(jq -r '.background // empty' <<<"$out" 2>/dev/null) || bg=
       synctheme=$(jq -r '.syncTheme' <<<"$out" 2>/dev/null) || synctheme=false
       key=$(jq -r '.key // empty' <<<"$out" 2>/dev/null) || key=
-      # The first answer is where the device is now: taken as seen, not applied.
       if [[ -n $t && -n $seen && $key != "$seen" ]]; then
         [[ $synctheme != true || $t == "${seen%%/*}" ]] || follow_apply "$t" "$src"
         [[ -z $bg ]] || follow_bg "$t" "$bg"
-        # A synced widget changed there.
         [[ ${key##*/} == "${seen##*/}" ]] || (phone_widget_sync) || true
       fi
       [[ -z $key ]] || seen=$key
       wait=30
       continue
     fi
-    # 3: sync turned off there, or disconnected; else not reachable, asked again
-    # less and less often (up to every 5 minutes): it may be away for the day.
+    # 3: sync turned off there, or disconnected.
     if ((code == 3)); then
       sleep 300
     else
@@ -726,8 +692,6 @@ follow_one() {
     fi
   done
 }
-
-# ---- commands --------------------------------------------------------------------
 
 yes=0
 png=
@@ -759,7 +723,6 @@ case $sub in
     for id in $(phone_ids); do cat "$PHONES/$id.json"; done | jq -cs .
     ;;
   sync)
-    # A device keeps them (its settings, connected devices): this reads or sets them there.
     case $# in
       0) phone_pick; phone_run sync </dev/null ;;
       2) [[ $1 == theme || $1 == background ]] && [[ $2 == on || $2 == off ]] || usage
@@ -768,12 +731,10 @@ case $sub in
       3) [[ $1 == widget ]] && [[ $3 == on || $3 == off ]] || usage
          n=${2##*/}
          [[ $n == *.owl ]] || n=$n.owl
-         # With every device unless --device says one; each prints what it syncs now.
          for id in $(phone_targets); do
            (
              phone_use "$id"
              phone_run sync widget "$n" "$3" </dev/null | jq -c --arg id "$id" '. + {phone: $id}'
-             # Marked: the two sides are made the same now, the newest winning.
              [[ $3 == off ]] || phone_widget_sync "$n" >/dev/null 2>&1 || true
            ) || true
          done
