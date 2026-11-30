@@ -29,26 +29,16 @@ import kotlin.concurrent.thread
 private const val TAG = "devicesync"
 
 /**
- * This phone following other devices, as an Omarchy computer's plugin does: the other half of [ComputerLink], which
- * lets devices follow this one. The work is omalauncher-sync (assets/omalauncher-sync.sh, the plugin's script, the
- * same file), run in the guest: connecting (a QR code another device scans), watching each connected device, and
- * keeping widgets, their values, the theme and the background the same, the newest winning. What it changes on this
- * phone goes through the launcher (`omalauncher link <verb> self`, see [ComputerLink.handle]).
- *
- * The launcher runs its follower while Linux is up and a device is connected, and finds devices on the network for it
- * (Android's NSD; the guest can't run avahi), in /run/user/0/omalauncher-devices.
+ * omalauncher-sync (assets/omalauncher-sync.sh) is the same file as the Omarchy plugin's script. Android's NSD finds
+ * devices on the network for it (the guest can't run avahi), in /run/user/0/omalauncher-devices.
  */
 class DeviceSync(
     private val context: Context,
     private val proot: Proot,
-    /** This phone's own id, which discovery leaves out. */
     private val ownId: () -> String,
-    /** Connected devices are paused (ComputerLink.paused): nothing is followed or asked. */
     private val paused: () -> Boolean,
-    /** Main. */
     private val scope: CoroutineScope,
 ) {
-    /** A device this phone follows, as omalauncher-sync keeps it ([sync]: its settings there, null until asked). */
     data class Device(
         val id: String,
         val name: String,
@@ -58,7 +48,6 @@ class DeviceSync(
     var devices by mutableStateOf<List<Device>>(emptyList())
         private set
 
-    /** `omalauncher devices connect` asked for a code on screen: the connected devices page shows one when it opens. */
     var showCode by mutableStateOf(false)
 
     private val stateDir get() = File(proot.rootfs, "root/.local/state/omalauncher/sync")
@@ -75,7 +64,6 @@ class DeviceSync(
         reload()
     }
 
-    /** The connected devices, from omalauncher-sync's files, and then each one's settings there. */
     @MainThread
     fun reload() {
         val list =
@@ -87,11 +75,9 @@ class DeviceSync(
         if (linux && !paused()) for (d in list) scope.launch { loadSync(d.id) }
     }
 
-    /** Paused or resumed: the follower stops or starts. */
     @MainThread
     fun pauseChanged() = reload()
 
-    /** What syncs with device [id], as its settings say. */
     suspend fun loadSync(
         id: String,
         vararg change: String,
@@ -124,15 +110,11 @@ class DeviceSync(
         }
     }
 
-    // ---- connecting -------------------------------------------------------------------------------------------------
-
-    /** A code for another device to scan: its link (drawn as a QR code by the launcher), and the digits it shows. */
     data class Invite(
         val link: String,
         val code: String,
     )
 
-    /** Makes a code; null if it couldn't (no Linux). */
     suspend fun invite(): Invite? {
         // The launcher draws the code: Linux may not have qrencode.
         val out = command("invite") ?: return null
@@ -142,7 +124,6 @@ class DeviceSync(
 
     private var waiting: Process? = null
 
-    /** Waits up to two minutes (omalauncher-sync's INVITE_SECONDS) for the device that scanned the code: its name once connected, null if none did. */
     suspend fun await(): String? {
         discovering("wait", true)
         try {
@@ -163,12 +144,9 @@ class DeviceSync(
         }
     }
 
-    /** Stops waiting: the code was closed. */
     fun cancel() {
         waiting?.let { p -> thread(isDaemon = true) { killTree(p) } }
     }
-
-    // ---- the follower --------------------------------------------------------------------------------------------------
 
     private var follower: Process? = null
     private var supervisor: Thread? = null
@@ -237,13 +215,10 @@ class DeviceSync(
         }
     }
 
-    // ---- discovery -------------------------------------------------------------------------------------------------------
-
     private val found = LinkedHashMap<String, String>()
     private var discovery: NsdManager.DiscoveryListener? = null
     private val discoveryUsers = HashSet<String>()
 
-    /** Android's NSD, for the guest: `host port id` of each device found, in the runtime dir, while [who] needs it. */
     private fun discovering(
         who: String,
         on: Boolean,
@@ -322,12 +297,9 @@ class DeviceSync(
         runCatching { writeAtomically(File(proot.runtimeDir, "omalauncher-devices"), text.toByteArray()) }
     }
 
-    // ---- guest commands ---------------------------------------------------------------------------------------------
-
     private fun env(args: String) =
         "OMALAUNCHER_SYNC_HOST=omalauncher OMALAUNCHER_SYNC_NAME=${shellQuote(phoneName())} exec $COMMAND $args"
 
-    /** omalauncher-sync [args] in the guest: what it printed, or null if it failed or Linux isn't up. */
     private suspend fun command(args: String): String? =
         withContext(Dispatchers.IO) {
             if (!linux || paused()) return@withContext null
@@ -342,14 +314,12 @@ class DeviceSync(
         const val COMMAND = "omalauncher-sync"
         private const val SCRIPT = "$COMMAND.sh"
 
-        /** The last JSON object [out] printed, on one line or several. */
         fun lastObject(out: String): JSONObject? =
             out.lineSequence().mapNotNull { runCatching { JSONObject(it) }.getOrNull() }.lastOrNull()
                 ?: runCatching { JSONObject(out.substring(out.indexOf('{'), out.lastIndexOf('}') + 1)) }.getOrNull()
 
         fun phoneName() = Build.MODEL.orEmpty().ifEmpty { "device" }
 
-        /** The widgets synced with a device, as it said last ([JSONObject] from `sync`). */
         fun widgetsOf(sync: JSONObject?): List<String> = sync?.optJSONArray("widgets")?.let { a -> (0 until a.length()).map(a::getString) }.orEmpty()
     }
 }

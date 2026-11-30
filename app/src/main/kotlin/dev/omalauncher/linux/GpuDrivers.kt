@@ -6,9 +6,6 @@ import java.nio.file.Files
 import java.nio.file.LinkOption
 
 /**
- * The pinned Vulkan drivers [Gpu] can install. Detection and the guest
- * scripts live here, with no Android types, so they can be tested on the JVM.
- *
  * Mali keeps the PanVK-kbase blob. Adreno 6xx and newer get Turnip built for
  * KGSL, which is what Android exposes at /dev/kgsl-3d0; Arch's own Mesa talks
  * to DRM and would not see that node. Older Adreno GPUs are not offered:
@@ -16,12 +13,9 @@ import java.nio.file.LinkOption
  */
 internal enum class GpuKind { MALI, TURNIP }
 
-/** Where the .so comes from. The two shapes do not share a download path. */
 internal sealed interface DriverPayload {
-    /** The URL is the library itself. */
     data class RawLibrary(val sha256: String) : DriverPayload
 
-    /** The URL is an Arch package; [member] is the library inside it. */
     data class ArchPackage(
         val packageSha256: String,
         val member: String,
@@ -31,9 +25,7 @@ internal sealed interface DriverPayload {
 
 internal data class GpuDriver(
     val kind: GpuKind,
-    /** What vulkaninfo must print before the driver is trusted. */
     val probeId: String,
-    /** Short name for the settings row and the probe's failure line. Vendor names, so the row matches the README. */
     val label: String,
     val packages: List<String>,
     val url: String,
@@ -56,10 +48,6 @@ internal data class GpuDriver(
         "__EGL_VENDOR_LIBRARY_FILENAMES=/usr/local/share/glvnd/egl_vendor.d/50_mesa.json",
     ),
 ) {
-    /**
-     * Vulkan through this ICD, presented as wl_shm; OpenGL is zink on top of it.
-     * One app can still opt out with `GALLIUM_DRIVER=llvmpipe app`.
-     */
     val env: List<String> =
         listOf(
             "VK_ICD_FILENAMES=$icdPath",
@@ -89,12 +77,6 @@ internal val SOFTWARE_ENV = listOf(
     "VK_DRIVER_FILES=$LAVAPIPE_ICD",
 )
 
-/**
- * Mali when /dev/mali0 exists, else Turnip when /dev/kgsl-3d0 exists and
- * [kgslModel] is an Adreno 6xx or newer. A phone has one of these. Mali wins
- * if a build exposes both, so a Mali phone keeps the driver it has always had.
- * An unreadable Adreno model is not offered.
- */
 internal fun gpuKind(
     hasMali: Boolean,
     hasKgsl: Boolean,
@@ -105,7 +87,6 @@ internal fun gpuKind(
     else -> null
 }
 
-/** The three-digit Adreno model in a kgsl `gpu_model` string, or null when it is not there. */
 internal fun adrenoModelNumber(model: String?): Int? {
     if (model.isNullOrBlank()) return null
     val named = Regex("(?i)adreno\\D*(\\d{3})").find(model)
@@ -150,7 +131,6 @@ internal object GpuDrivers {
     const val MESA_ZINK_BUNDLE = "/usr/local/share/omalauncher/mesa-zink.tar.xz"
     const val MESA_ZINK_LIB = "/usr/local/omalauncher-mesa/lib/libEGL_mesa.so"
     const val MESA_EGL_JSON = "/usr/local/share/glvnd/egl_vendor.d/50_mesa.json"
-    /** Whole archive, checked before any extract. */
     const val MESA_ZINK_TAR_SHA256 = "2f9a58343997e972bd2c82bb78c6a30fbbda342ac3e0df4ad148732ced541f93"
     /** libEGL_mesa.so after extract. sha256sum follows the symlink. */
     const val MESA_ZINK_LIB_SHA256 = "bf9ea007f4babd55c86cfe87e8fd7b0cfa47e78fc34aa89b72fa60c7b84837e9"
@@ -198,15 +178,10 @@ internal object GpuDrivers {
         GpuKind.TURNIP -> turnip
     }
 
-    /** Pacman for Mesa and the loader, then the pinned blob unless that exact file is already there. */
     fun installScript(driver: GpuDriver): String {
         return pacmanInstall(driver.packages) + " && " + fetch(driver) + " && " + mesaZinkScript()
     }
 
-    /**
-     * Unpacks the patched libEGL and zink next to each other. The stamp names
-     * the archive it came from, so a later APK that carries a new build replaces it.
-     */
     fun mesaZinkScript(): String {
         val json = """{"file_format_version":"1.0.0","ICD":{"library_path":"$MESA_ZINK_LIB"}}"""
         val bundle = shellQuote(MESA_ZINK_BUNDLE)
@@ -231,11 +206,6 @@ internal object GpuDrivers {
             "printf '%s\\n' ${shellQuote(json)} > ${shellQuote(MESA_EGL_JSON)}"
     }
 
-    /**
-     * Vulkan finds the GPU through the driver, and OpenGL runs on it through zink.
-     * Offscreen, so no window is needed. The software-rendering variable is unset
-     * because checks run while apps still render on the CPU, and that setting would win.
-     */
     fun probeScript(driver: GpuDriver): String {
         // The guest still has SOFTWARE_ENV here. The loader prefers VK_DRIVER_FILES
         // over VK_ICD_FILENAMES, so both have to name this ICD or the check sees no driver.
@@ -251,7 +221,6 @@ internal object GpuDrivers {
             " { timeout 60 eglinfo -B -p surfaceless 2>/dev/null | grep 'renderer: zink' || { echo 'OpenGL: zink did not start on the GPU'; false; }; }; }"
     }
 
-    /** Rewrites the ICD manifest for a library that is already installed. No download, no pacman. */
     fun manifestScript(driver: GpuDriver): String =
         "{ echo '${driver.librarySha256}  ${driver.driverPath}' | sha256sum -c - && " + writeManifest(driver) + "; }"
 
@@ -272,11 +241,6 @@ internal object GpuDrivers {
         return "mkdir -p ${shellQuote(icdDir)} && printf '%s\\n' ${shellQuote(icd)} > ${shellQuote(driver.icdPath)}"
     }
 
-    /**
-     * The trap runs on any exit, including a hash or tar failure. Cleanup used
-     * to sit at the end of the && chain, so a failed download left the archive
-     * in the guest.
-     */
     private fun rawDownload(driver: GpuDriver, payload: DriverPayload.RawLibrary): String {
         val tmp = "/tmp/omalauncher-gpu.so"
         val body = """
@@ -305,7 +269,6 @@ internal object GpuDrivers {
     private fun guarded(body: String): String =
         "{ trap 'rm -rf /tmp/omalauncher-gpu.so /tmp/omalauncher-gpu.pkg.tar.xz /tmp/omalauncher-gpu-extract' EXIT; $body; }"
 
-    /** A package member is a relative path. It is a constant today; this refuses a later edit that is not. */
     private fun requireSafeMember(member: String) {
         val parts = member.split('/')
         require(
