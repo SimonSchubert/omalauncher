@@ -48,11 +48,9 @@ class StyleTest {
         val text = Toml.write(t)
         assertEquals(t, Toml.parse(text))
         assertTrue(text, "gaps-in = 6\n" in text)
-        // A section's keys stay together, though they weren't in the map.
         assertEquals(1, Regex("\\[home]").findAll(text).count())
     }
 
-    /** What the launcher writes, it must read back: anything else would lose the whole file. */
     @Test fun writesControlCharactersReadably() {
         val t = linkedMapOf<String, Any>("terminal.font" to "a\rb\u0001c\td\ne\\f\u007f")
         assertEquals(t, Toml.parse(Toml.write(t)))
@@ -92,7 +90,6 @@ class StyleTest {
         assertEquals(ColorSpec.NONE, decoded.style[Style.NAVIGATION_BAR.border])
     }
 
-    /** foot stays the terminal until someone picks the built-in one, in the Style menu or the file. */
     @Test fun terminalIsFootUnlessPicked() {
         assertFalse(Style()[Style.TERMINAL_BUILT_IN])
         val decoded = StyleFile.decode(mapOf("terminal.built-in" to true))
@@ -101,7 +98,6 @@ class StyleTest {
         assertEquals(1, StyleFile.decode(mapOf("terminal.built-in" to "yes")).problems.size)
     }
 
-    /** The ⌨ button over Linux windows shows until someone hides it. */
     @Test fun keyboardButtonShowsUnlessHidden() {
         assertTrue(Style()[Style.KEYBOARD_BUTTON])
         val decoded = StyleFile.decode(mapOf("window.keyboard-button" to false))
@@ -124,7 +120,6 @@ class StyleTest {
         assertEquals("#ff0000", decoded.style[Style.TILE_BORDER_FOCUSED])
         assertEquals(0.0, decoded.style[Style.TILE_BORDER_WIDTH], 0.0)
         assertEquals(emptyList<String>(), decoded.problems)
-        // No borders is a width of 0, not a color.
         assertEquals(2, StyleFile.decode(mapOf("widgets.border" to "none", "widgets.border-focused" to "none")).problems.size)
     }
 
@@ -149,10 +144,8 @@ class StyleTest {
         assertEquals(0.6, decoded.style[Style.TILE_OPACITY], 0.0)
         assertEquals(true, decoded.style[Style.TILE_FROST])
         assertEquals(emptyList<String>(), decoded.problems)
-        // A whole number is a number too: solid.
         assertEquals(1.0, StyleFile.decode(Toml.parse("[widgets]\nopacity = 1\n")).style[Style.TILE_OPACITY], 0.0)
         assertEquals("version = 1\n\n[widgets]\nopacity = 0.6\nfrost = true\n", Toml.write(StyleFile.encode(t, decoded.style), ""))
-        // Bad values keep the previous ones; the bars' bands keep their own opacity.
         val previous = Style().with(Style.TILE_OPACITY, 0.7)
         val bad = StyleFile.decode(mapOf("widgets.opacity" to 1.5, "widgets.frost" to "yes"), previous)
         assertEquals(0.7, bad.style[Style.TILE_OPACITY], 0.0)
@@ -197,7 +190,6 @@ class StyleTest {
         }
     }
 
-    /** Every version but the current one needs a step to the next. */
     @Test fun aMigrationPerVersion() {
         assertEquals(StyleFile.VERSION - 1, StyleFile.MIGRATIONS.size)
     }

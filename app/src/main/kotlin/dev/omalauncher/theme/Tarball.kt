@@ -8,12 +8,7 @@ import java.io.IOException
 import java.io.InputStream
 import java.util.zip.GZIPInputStream
 
-/**
- * Unpacks a GitHub tarball at [url] into [into], without the top directory
- * GitHub wraps it in. Takes regular files whose path [keep] accepts, and
- * none that would land outside [into]. [onProgress] gets the megabytes read
- * so far; past [maxMegabytes] it gives up. Blocking.
- */
+/** GitHub wraps a tarball's files in a top directory. */
 internal fun unpackTarball(
     url: String,
     into: File,

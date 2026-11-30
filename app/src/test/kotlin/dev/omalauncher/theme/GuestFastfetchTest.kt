@@ -98,7 +98,6 @@ class GuestFastfetchTest {
         assertFalse(out, "omarchy-" in out)
         assertTrue(out, "{\n      \"type\": \"os\",\n      \"key\": \"\\ue900 OS\",\n      \"keyColor\": \"blue\"\n    },\n    {\n      \"type\": \"kernel\"," in out)
         assertTrue(out, "theme=$(cat ~/.local/state/omarchy/current/theme.name); echo -e" in out)
-        // The last of Omarchy's lines goes without leaving a gap or a comma behind.
         assertTrue(out, "${'$'}days days\\\"\"\n    },\n    {\n      \"type\": \"custom\"," in out)
         org.json.JSONObject(out)
     }

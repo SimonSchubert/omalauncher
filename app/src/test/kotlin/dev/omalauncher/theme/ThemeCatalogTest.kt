@@ -33,11 +33,9 @@ class ThemeCatalogTest {
         assertEquals(listOf("backgrounds/1-ash.png", "backgrounds/2-dusk.JPG"), batman.wallpapers)
         assertEquals(3000000L, batman.bytes)
         assertEquals("colors.toml", batman.colorsFile)
-        // Read, without a colors file.
         assertEquals(null, bauhaus.created)
         assertEquals(emptyList<String>(), bauhaus.wallpapers)
         assertEquals(null, bauhaus.colorsFile)
-        // Its files weren't read: unknown, and colors.toml is the likely one.
         assertEquals(null, unread.stars)
         assertEquals(null, unread.wallpapers)
         assertEquals(null, unread.bytes)
@@ -48,7 +46,6 @@ class ThemeCatalogTest {
         val themes = ThemeCatalog.parse(json)
         fun titles(sort: ThemeSort) = sortThemes(themes, sort).map { it.title }
         assertEquals(listOf("Batman", "Rock & Roll", "Unread"), titles(ThemeSort.LISTED))
-        // Themes GitHub didn't answer about go last, even when the others' numbers are low.
         assertEquals(listOf("Batman", "Rock & Roll", "Unread"), titles(ThemeSort.NEWEST))
         assertEquals(listOf("Batman", "Rock & Roll", "Unread"), titles(ThemeSort.RATING))
         val newer = ThemeCatalog.parse(json.replace("\"created\":\"nope\"", "\"created\":\"2026-02-01T00:00:00Z\""))
