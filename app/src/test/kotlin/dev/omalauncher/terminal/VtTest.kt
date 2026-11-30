@@ -10,10 +10,6 @@ import org.junit.Assert.assertTrue
 import org.junit.BeforeClass
 import org.junit.Test
 
-/**
- * cpp/vt.c over libghostty-vt's host build: what the screen holds after escape sequences, and the bytes keys send.
- * Skipped without a C compiler or scripts/fetch-ghostty-vt.sh's library.
- */
 class VtTest {
     private val vt = Vt(20, 6)
     private val cells = Cells()
@@ -57,7 +53,6 @@ class VtTest {
         assertEquals(0xffff8000.toInt(), s.fg[0])
         assertEquals(0xffff0000.toInt(), s.bg[1])
         assertTrue(s.flags[1] and Cells.HAS_BG != 0)
-        // C is back to the defaults: the screen's own colours, no background of its own.
         assertEquals(s.fg[5], s.fg[2])
         assertEquals(s.bg[5], s.bg[2])
         assertFalse(s.flags[2] and Cells.HAS_BG != 0)
@@ -74,7 +69,6 @@ class VtTest {
         assertEquals('x'.code, s.codepoints[2])
         assertEquals(0x1f642, s.codepoints[3])
         assertTrue(s.flags[4] and Cells.SPACER != 0)
-        // A combining accent joins the e before it: one cell.
         assertEquals('e'.code, s.codepoints[5])
         assertEquals('|'.code, s.codepoints[6])
         assertEquals(7, s.cursorX)
@@ -90,7 +84,6 @@ class VtTest {
 
     @Test fun scrollRegion() {
         write("1\r\n2\r\n3\r\n4\r\n5\r\n6")
-        // Rows 2 to 4 scroll; a line feed at its bottom moves only them.
         write("\u001b[2;4r\u001b[4;1H\n")
         val s = screen()
         assertEquals(listOf("1", "3", "4", "", "5", "6"), (0 until 6).map(s::row))
@@ -134,7 +127,6 @@ class VtTest {
     @Test fun legacyKeys() {
         assertEquals("\r", key(VtKey.ENTER))
         assertEquals("a", key(VtKey.A, text = "a", unshifted = 'a'.code))
-        // Shift that went into the text: sent as the text.
         assertEquals("A", key(VtKey.A, Vt.SHIFT, "A", 'a'.code, consumed = Vt.SHIFT))
         assertEquals(":", key(VtKey.SEMICOLON, Vt.SHIFT, ":", ';'.code, consumed = Vt.SHIFT))
         assertEquals("A", key(VtKey.A, Vt.SHIFT, text = "A", unshifted = 'a'.code))
@@ -161,10 +153,8 @@ class VtTest {
         assertEquals("\u001b[27u", key(VtKey.ESCAPE))
         assertEquals("\u001b[99;5u", key(VtKey.C, Vt.CTRL, unshifted = 'c'.code))
         assertEquals("a", key(VtKey.A, text = "a", unshifted = 'a'.code))
-        // Shift that went into the text: sent as the text.
         assertEquals("A", key(VtKey.A, Vt.SHIFT, "A", 'a'.code, consumed = Vt.SHIFT))
         assertEquals(":", key(VtKey.SEMICOLON, Vt.SHIFT, ":", ';'.code, consumed = Vt.SHIFT))
-        // Popping the flags goes back to the legacy encoding.
         write("\u001b[<u")
         assertEquals("\u001b", key(VtKey.ESCAPE))
     }
@@ -254,7 +244,6 @@ class VtTest {
         assertEquals("two three\nfour", vt.selectedText())
         assertTrue(vt.moveSelection(start = true, col = 0, row = 0))
         assertEquals("one two three\nfour", vt.selectedText())
-        // Dragged before its start, the end becomes the start.
         assertTrue(vt.select(2, 1, 8, 0))
         assertEquals("three\nfou", vt.selectedText())
         vt.clearSelection()
@@ -272,7 +261,6 @@ class VtTest {
         write("\u001b[?2004h")
         assertTrue(vt.state and Vt.BRACKETED_PASTE != 0)
         assertEquals("\u001b[200~ls\nrm\u001b[201~", vt.paste("ls\nrm")?.decodeToString())
-        // A paste can't end itself early.
         assertFalse(vt.paste("x\u001b[201~y")!!.decodeToString().contains("x\u001b[201~y"))
     }
 
@@ -325,7 +313,6 @@ class VtTest {
 
     @Test fun onlyChangedRowsCountAsChanged() {
         write("one\r\ntwo\r\nthree")
-        // A first read is of everything.
         assertEquals((0 until 6).toList(), changedRows(screen()))
         assertEquals(emptyList<Int>(), changedRows(screen()))
         write("\u001b[2;1Htoo")
@@ -334,12 +321,10 @@ class VtTest {
         assertEquals("one", s.row(0))
         assertEquals("too", s.row(1))
         assertEquals("three", s.row(2))
-        // The same text written again changes nothing; moving the cursor neither.
         write("\u001b[2;1Htoo\u001b[3;2H")
         assertEquals(emptyList<Int>(), changedRows(screen()))
         assertEquals(1, s.cursorX)
         assertEquals(2, s.cursorY)
-        // Other cells than the last read's get the whole screen.
         val other = Cells()
         assertTrue(vt.cells(other))
         assertEquals((0 until 6).toList(), changedRows(other))
@@ -350,7 +335,6 @@ class VtTest {
     @Test fun whatChangesTheScreenBesidesOutputIsReadToo() {
         write("one two\r\nthree\r\n" + (1..10).joinToString("\r\n") { "line $it" })
         screen()
-        // A selection, and taking it away.
         assertTrue(vt.select(0, 1, 2, 2))
         var s = screen()
         assertEquals(listOf(1, 2), changedRows(s))
@@ -361,21 +345,18 @@ class VtTest {
         s = screen()
         assertEquals(listOf(1, 2), changedRows(s))
         assertFalse(s.flags[s.index(0, 1)] and Cells.SELECTED != 0)
-        // The scrollback.
         vt.scroll(-2)
         s = screen()
         assertEquals("line 3", s.row(0))
         assertEquals(listOf(0, 1), changedRows(s))
         vt.scrollToBottom()
         assertEquals("line 5", screen().row(0))
-        // The theme's colours.
         val before = s.fg[0]
         vt.colors(before xor 0x00ffffff, 0xff111111.toInt(), 0, IntArray(16) { 0xff000000.toInt() or (it * 0x101010) })
         s = screen()
         assertEquals(before xor 0x00ffffff, s.fg[0])
         assertEquals(0xff111111.toInt(), s.bg[0])
         assertEquals((0 until 6).toList(), changedRows(s))
-        // Another size.
         vt.resize(10, 4)
         s = screen()
         assertEquals((0 until 4).toList(), changedRows(s))
@@ -385,20 +366,17 @@ class VtTest {
     @Test fun aScreenThatScrollsMovesItsRows() {
         write((1..6).joinToString("\r\n") { "line $it" })
         assertEquals(0, screen().scrolled)
-        // Output at the bottom: every row moves up one, and only the new one has changed.
         write("\r\nline 7")
         var s = screen()
         assertEquals(1, s.scrolled)
         assertEquals(listOf(5), changedRows(s))
         assertEquals((2..7).map { "line $it" }, (0 until 6).map(s::row))
         assertEquals(0, screen().scrolled)
-        // Three more lines, one of them like the row it lands on: it still counts.
         write("\r\nline 8\r\nline 9\r\nline 7")
         s = screen()
         assertEquals(3, s.scrolled)
         assertEquals(listOf(3, 4, 5), changedRows(s))
         assertEquals(listOf("line 5", "line 6", "line 7", "line 8", "line 9", "line 7"), (0 until 6).map(s::row))
-        // Back through the scrollback, and to the bottom again.
         vt.scroll(-2)
         s = screen()
         assertEquals(-2, s.scrolled)
@@ -409,7 +387,6 @@ class VtTest {
         assertEquals(2, s.scrolled)
         assertEquals(listOf(4, 5), changedRows(s))
         assertEquals("line 7", s.row(5))
-        // A row that changes while it moves, and long characters that move with theirs.
         write("\u001b[3;1He\u0301")
         screen()
         write("\u001b[1;1HLINE\u001b[6;1H\r\nlast")
@@ -417,7 +394,6 @@ class VtTest {
         assertEquals(1, s.scrolled)
         assertEquals(listOf(5), changedRows(s))
         assertEquals("e\u0301ine 7", s.row(1))
-        // Further than the screen is high, nothing is where it was.
         write("\r\n".repeat(7) + "far")
         s = screen()
         assertEquals(0, s.scrolled)
@@ -446,7 +422,6 @@ class VtTest {
         assertTrue(cells.state and Vt.HELD != 0)
         assertEquals("before", cells.row(0))
         assertEquals(emptyList<Int>(), changedRows(cells))
-        // Asked to, or once the program lets go, what it wrote meanwhile is there.
         assertTrue(vt.cells(cells, whileHeld = true))
         assertEquals("after!", cells.row(0))
         assertEquals(listOf(0), changedRows(cells))

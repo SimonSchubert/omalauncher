@@ -2,10 +2,7 @@ package dev.omalauncher.terminal
 
 import android.util.Log
 
-/**
- * The built-in terminal's native library, libterminal (cpp/pty.c, cpp/vt.c with libghostty-vt). Built only where
- * scripts/fetch-ghostty-vt.sh has run; without it there is no built-in terminal, and nothing offers one.
- */
+/** cpp/pty.c, cpp/vt.c with libghostty-vt; built only where scripts/fetch-ghostty-vt.sh has run. */
 object TerminalLibrary {
     val available by lazy {
         try {
@@ -18,7 +15,7 @@ object TerminalLibrary {
     }
 }
 
-/** JNI bindings, see cpp/pty.c: a pseudo-terminal and the program on its other end. */
+/** cpp/pty.c. */
 object PtyNative {
     /** {master fd, pid} of [argv] started on a new terminal, or null; see pty.c for [leader]. */
     @JvmStatic external fun start(
@@ -65,7 +62,7 @@ object PtyNative {
     @JvmStatic external fun waitFor(pid: Int): Int
 }
 
-/** JNI bindings, see cpp/vt.c: libghostty-vt's terminal state. [Vt] is the Kotlin side. */
+/** cpp/vt.c: libghostty-vt's terminal state. */
 object VtNative {
     @JvmStatic external fun create(
         cols: Int,

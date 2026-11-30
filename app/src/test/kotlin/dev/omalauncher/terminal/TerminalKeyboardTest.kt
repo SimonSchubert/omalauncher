@@ -8,14 +8,12 @@ import org.junit.Assert.assertEquals
 import org.junit.BeforeClass
 import org.junit.Test
 
-/** Evdev presses and releases, as the key bar and the keyboard send them, into the bytes a built-in terminal sends. */
 class TerminalKeyboardTest {
     private val vt = Vt(20, 4)
     private val keys = TerminalKeyboard()
 
     @After fun close() = vt.close()
 
-    /** Presses and releases each of [codes] in turn, holding the ones before; what the last press sent. */
     private fun chord(vararg codes: Int): Any? {
         var last: TerminalKeyboard.Action? = null
         for (c in codes) last = keys.key(vt, c, true)
@@ -84,7 +82,6 @@ class TerminalKeyboardTest {
         keys.key(vt, Keys.KEY_LEFTSHIFT, false)
         assertEquals(0, keys.mods)
         assertEquals("a", chord(30))
-        // Left and right are separate keys.
         keys.key(vt, Keys.KEY_LEFTSHIFT, true)
         keys.key(vt, Keys.KEY_RIGHTSHIFT, true)
         keys.key(vt, Keys.KEY_LEFTSHIFT, false)

@@ -10,11 +10,6 @@ import org.junit.Test
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 
-/**
- * cpp/pty.c and TerminalSession with real programs on a pseudo-terminal of the machine the tests run on: what
- * reaches the screen, keys, resizing and hanging up. Skipped without a C compiler or scripts/fetch-ghostty-vt.sh's
- * library.
- */
 class TerminalSessionTest {
     private val sessions = mutableListOf<TerminalSession>()
     private val ended = HashMap<TerminalSession, CountDownLatch>()
@@ -64,7 +59,6 @@ class TerminalSessionTest {
     }
 
     @Test fun repliesReachTheProgram() {
-        // The program asks where the cursor is; the terminal's answer comes back as input.
         val s = sh("stty raw -echo; printf '\\033[5;7H\\033[6n'; r=$(dd bs=1 count=6 2>/dev/null | tr -d '\\033'); printf '\\033[HGOT %s' \"\$r\"")
         s.awaitExit()
         assertTrue(s.vt.text(), s.vt.text().startsWith("GOT [5;7R"))
@@ -102,14 +96,12 @@ class TerminalSessionTest {
         // SIGHUP, as when foot's window closes.
         assertEquals(128 + 1, s.awaitExit())
         assertFalse(s.type("too late"))
-        // The screen stays readable until the session is closed.
         assertEquals("ready", s.vt.text())
     }
 
     @Test fun aProgramThatDoesNotReadHoldsNobodyUp() {
         val s = sh("stty raw -echo; echo ready; sleep 30")
         s.awaitText("ready")
-        // Far more than a terminal buffers: taken at once, and hanging up still ends the shell.
         val started = System.nanoTime()
         assertTrue(s.send(ByteArray(1 shl 20) { 'x'.code.toByte() }))
         assertTrue(s.type("more"))
@@ -124,7 +116,6 @@ class TerminalSessionTest {
         val block = ByteArray(100_000) { ('a' + it % 26).code.toByte() }
         repeat(3) { assertTrue(s.send(block)) }
         s.type("end")
-        // cksum of that input, as `cksum` prints it for the same bytes from a file.
         val all = block + block + block + "end".encodeToByteArray()
         val file = java.io.File.createTempFile("input", ".bin").apply { deleteOnExit() }
         file.writeBytes(all)

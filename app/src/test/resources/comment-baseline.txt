@@ -75,10 +75,10 @@
 1 app/src/main/kotlin/dev/omalauncher/system/Permissions.kt
 2 app/src/main/kotlin/dev/omalauncher/system/Streams.kt
 2 app/src/main/kotlin/dev/omalauncher/system/Urls.kt
-9 app/src/main/kotlin/dev/omalauncher/terminal/PtyNative.kt
-18 app/src/main/kotlin/dev/omalauncher/terminal/TerminalKeyboard.kt
-36 app/src/main/kotlin/dev/omalauncher/terminal/TerminalSession.kt
-96 app/src/main/kotlin/dev/omalauncher/terminal/Vt.kt
+8 app/src/main/kotlin/dev/omalauncher/terminal/PtyNative.kt
+8 app/src/main/kotlin/dev/omalauncher/terminal/TerminalKeyboard.kt
+10 app/src/main/kotlin/dev/omalauncher/terminal/TerminalSession.kt
+11 app/src/main/kotlin/dev/omalauncher/terminal/Vt.kt
 35 app/src/main/kotlin/dev/omalauncher/theme/GuestThemeConfig.kt
 8 app/src/main/kotlin/dev/omalauncher/theme/OmarchyRelease.kt
 24 app/src/main/kotlin/dev/omalauncher/theme/OmarchyTheme.kt
@@ -221,9 +221,9 @@
 7 app/src/test/kotlin/dev/omalauncher/net/WebSocketAutobahnTest.kt
 7 app/src/test/kotlin/dev/omalauncher/net/WebSocketConnectTest.kt
 1 app/src/test/kotlin/dev/omalauncher/system/AppLanguageTest.kt
-6 app/src/test/kotlin/dev/omalauncher/terminal/TerminalKeyboardTest.kt
-12 app/src/test/kotlin/dev/omalauncher/terminal/TerminalSessionTest.kt
-31 app/src/test/kotlin/dev/omalauncher/terminal/VtTest.kt
+3 app/src/test/kotlin/dev/omalauncher/terminal/TerminalKeyboardTest.kt
+3 app/src/test/kotlin/dev/omalauncher/terminal/TerminalSessionTest.kt
+6 app/src/test/kotlin/dev/omalauncher/terminal/VtTest.kt
 2 app/src/test/kotlin/dev/omalauncher/theme/GuestFastfetchTest.kt
 1 app/src/test/kotlin/dev/omalauncher/theme/StyleTest.kt
 2 app/src/test/kotlin/dev/omalauncher/theme/ThemeCatalogTest.kt
