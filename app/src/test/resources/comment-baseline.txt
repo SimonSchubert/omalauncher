@@ -144,11 +144,11 @@
 3 app/src/main/kotlin/dev/omalauncher/ui/terminal/TerminalWindows.kt
 14 app/src/main/kotlin/dev/omalauncher/ui/voice/VoiceScreen.kt
 4 app/src/main/kotlin/dev/omalauncher/upgrade/AppVersion.kt
-26 app/src/main/kotlin/dev/omalauncher/upgrade/ManagedFiles.kt
-9 app/src/main/kotlin/dev/omalauncher/upgrade/Provisioner.kt
-6 app/src/main/kotlin/dev/omalauncher/upgrade/StepJournal.kt
-37 app/src/main/kotlin/dev/omalauncher/upgrade/SyncedFile.kt
-14 app/src/main/kotlin/dev/omalauncher/upgrade/Versioned.kt
+22 app/src/main/kotlin/dev/omalauncher/upgrade/ManagedFiles.kt
+3 app/src/main/kotlin/dev/omalauncher/upgrade/Provisioner.kt
+5 app/src/main/kotlin/dev/omalauncher/upgrade/StepJournal.kt
+10 app/src/main/kotlin/dev/omalauncher/upgrade/SyncedFile.kt
+12 app/src/main/kotlin/dev/omalauncher/upgrade/Versioned.kt
 48 app/src/main/kotlin/dev/omalauncher/voice/AgentLink.kt
 13 app/src/main/kotlin/dev/omalauncher/voice/Parakeet.kt
 1 app/src/main/kotlin/dev/omalauncher/voice/ParakeetModel.kt
@@ -229,7 +229,6 @@
 1 app/src/test/kotlin/dev/omalauncher/ui/home/SlotsTest.kt
 3 app/src/test/kotlin/dev/omalauncher/ui/home/UnfoldedShapeTest.kt
 1 app/src/test/kotlin/dev/omalauncher/ui/store/ShareQrTest.kt
-2 app/src/test/kotlin/dev/omalauncher/upgrade/ManagedFilesTest.kt
 4 app/src/test/kotlin/dev/omalauncher/voice/AgentLinkTest.kt
 1 app/src/test/kotlin/dev/omalauncher/voice/ParakeetModelTest.kt
 1 app/src/test/kotlin/dev/omalauncher/voice/SupertonicModelTest.kt
