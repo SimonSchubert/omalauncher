@@ -98,6 +98,11 @@
     <string name="voice_parakeet_space">málo místa: je potřeba ještě %1$s</string>
     <string name="voice_parakeet_damaged">stažený soubor byl poškozený; zkuste to znovu</string>
     <string name="voice_parakeet_language">Parakeet tento jazyk nezná (%1$s): místo něj poslouchá rozpoznávání řeči telefonu.</string>
+    <string name="voice_recognition_russian">rozpoznávání ruské řeči</string>
+    <string name="voice_recognition_as_above">jako výše</string>
+    <string name="voice_recognition_gigaam">GigaAM, v tomto telefonu</string>
+    <string name="voice_gigaam_about">GigaAM od Sberu rozpoznává ruštinu přímo v tomto telefonu: offline, bez pípání, třetinové velikosti oproti Parakeetu. Ke stažení: %1$s.</string>
+    <string name="voice_gigaam_delete">smazat GigaAM · %1$s</string>
     <string name="voice_reading">čtení nahlas</string>
     <string name="voice_reading_phone">převod textu na řeč z telefonu</string>
     <string name="voice_reading_supertonic">Supertonic, v tomto telefonu</string>

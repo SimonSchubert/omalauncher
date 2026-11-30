@@ -96,6 +96,11 @@
     <string name="voice_parakeet_space">nincs elég hely: még %1$s szükséges</string>
     <string name="voice_parakeet_damaged">a letöltött fájl megsérült; próbálja újra</string>
     <string name="voice_parakeet_language">A Parakeet nem ismeri ezt a nyelvet: %1$s. Helyette a telefon beszédfelismerője figyel.</string>
+    <string name="voice_recognition_russian">orosz beszédfelismerés</string>
+    <string name="voice_recognition_as_above">mint fent</string>
+    <string name="voice_recognition_gigaam">GigaAM, ezen a telefonon</string>
+    <string name="voice_gigaam_about">A Sber GigaAM-je magán a telefonon ismeri fel az orosz beszédet: offline, sípolás nélkül, harmadakkora, mint a Parakeet. A letöltés mérete %1$s.</string>
+    <string name="voice_gigaam_delete">a GigaAM törlése · %1$s</string>
     <string name="voice_reading">felolvasás</string>
     <string name="voice_reading_phone">a telefon szövegfelolvasója</string>
     <string name="voice_reading_supertonic">Supertonic, ezen a telefonon</string>
