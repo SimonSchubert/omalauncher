@@ -55,6 +55,10 @@
     <string name="permissions_calendar_uses">ваши события, только чтение · виджеты календаря · агенты через omalauncher calendar</string>
     <string name="permissions_health">health connect</string>
     <string name="permissions_health_uses">сон, шаги, калории, белок и вода за сегодня, только чтение · виджеты здоровья</string>
+    <string name="permissions_shizuku">shizuku</string>
+    <string name="permissions_shizuku_uses">привилегированные интенты android и запуск активностей · omni и свои виджеты</string>
+    <string name="shizuku_permission_needed">Для интента нужно разрешение Shizuku</string>
+    <string name="shizuku_intent_failed">Shizuku не смог запустить интент</string>
     <string name="health_privacy_title">Health Connect в Omalauncher</string>
     <string name="health_privacy_body">Omalauncher читает Health Connect только после нажатия на виджет, который об этом просит, и только чтобы показать в виджетах на этом телефоне: сон прошлой ночи и шаги, съеденные и сожжённые калории, белок и воду за сегодня. Он только читает, никогда не записывает, и лаунчер никуда ничего не отправляет. Добавленный виджет может отправить то, что показывает, на сайт; магазин виджетов предупреждает о виджетах, читающих данные о здоровье. Доступ можно отключить в Health Connect в любой момент.</string>
     <string name="permissions_bluetooth">bluetooth</string>

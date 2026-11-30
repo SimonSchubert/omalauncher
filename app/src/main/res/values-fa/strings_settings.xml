@@ -62,6 +62,10 @@
     <string name="permissions_calendar_uses">رویدادهای شما، فقط خواندن · ابزارک‌های تقویم · عامل‌ها با ⁨omalauncher calendar⁩</string>
     <string name="permissions_health">Health Connect</string>
     <string name="permissions_health_uses">خواب، قدم‌ها، کالری، پروتئین و آب امروز، فقط خواندن · ابزارک‌های سلامت</string>
+    <string name="permissions_shizuku">Shizuku</string>
+    <string name="permissions_shizuku_uses">اینتنت‌های ممتاز اندروید و اجرای اکتیویتی‌ها · ابزارک‌های omni و سفارشی</string>
+    <string name="shizuku_permission_needed">این اینتنت به مجوز Shizuku نیاز دارد</string>
+    <string name="shizuku_intent_failed">Shizuku نتوانست اینتنت را اجرا کند</string>
     <string name="health_privacy_title">Health Connect در Omalauncher</string>
     <string name="health_privacy_body">Omalauncher فقط پس از اینکه روی ابزارکی که آن را می‌خواهد بزنید Health Connect را می‌خواند، و فقط برای نمایش در ابزارک‌های همین گوشی: خواب دیشب و قدم‌ها، کالری خورده و سوزانده، پروتئین و آب امروز. فقط می‌خواند، هرگز نمی‌نویسد، و لانچر هیچ‌کدام را به جایی نمی‌فرستد. ابزارکی که اضافه می‌کنید ممکن است آنچه نشان می‌دهد را به وب‌سایتی بفرستد؛ فروشگاه ابزارک درباره ابزارک‌هایی که داده سلامت می‌خوانند هشدار می‌دهد. هر وقت خواستید دسترسی را در Health Connect خاموش کنید.</string>
     <string name="permissions_bluetooth">بلوتوث</string>

@@ -54,6 +54,10 @@
     <string name="permissions_calendar_uses">seus eventos, só leitura · widgets de agenda · agentes com omalauncher calendar</string>
     <string name="permissions_health">health connect</string>
     <string name="permissions_health_uses">sono, passos, calorias, proteína e água de hoje, só leitura · widgets de saúde</string>
+    <string name="permissions_shizuku">shizuku</string>
+    <string name="permissions_shizuku_uses">intents do android com privilégios e abertura de activities · widgets omni e personalizados</string>
+    <string name="shizuku_permission_needed">O intent precisa da permissão do Shizuku</string>
+    <string name="shizuku_intent_failed">O Shizuku não conseguiu iniciar o intent</string>
     <string name="health_privacy_title">Health Connect no Omalauncher</string>
     <string name="health_privacy_body">O Omalauncher só lê o Health Connect depois que você toca num widget que pede isso, e só para mostrar nos seus widgets neste celular: o sono da última noite e os passos, calorias consumidas e gastas, proteína e água de hoje. Ele só lê, nunca grava, e o launcher não envia nada a lugar nenhum. Um widget que você adicionar pode enviar o que mostra a um site; a loja de widgets avisa sobre os que leem dados de saúde. Desligue o acesso quando quiser no Health Connect.</string>
     <string name="permissions_bluetooth">bluetooth</string>
