@@ -148,6 +148,7 @@ import dev.omalauncher.R
 import dev.omalauncher.linux.LinuxState
 import dev.omalauncher.linux.JobState
 import dev.omalauncher.Runtime
+import dev.omalauncher.voice.GigaAmModel
 import dev.omalauncher.voice.Parakeet
 import dev.omalauncher.voice.ModelFiles
 import dev.omalauncher.voice.ParakeetModel
@@ -695,6 +696,7 @@ private fun VoiceSettings(
         }
 
         Recognition(speaker.locale)
+        if (GigaAmModel.speaks(speaker.locale)) RussianRecognition()
 
         Setting(stringResource(R.string.voice_send_after)) {
             Row {
@@ -782,6 +784,22 @@ private fun Recognition(locale: Locale) {
         about = stringResource(R.string.voice_parakeet_about, size),
         delete = stringResource(R.string.voice_parakeet_delete, size),
         unknown = if (!model.speaks(locale)) stringResource(R.string.voice_parakeet_language, AppLanguage.name(locale.language)) else null,
+    )
+}
+
+@Composable
+private fun RussianRecognition() {
+    val context = LocalContext.current
+    val model = GigaAmModel
+    val size = model.files.size(context, model.files.size)
+    OnDevice(
+        name = stringResource(R.string.voice_recognition_russian),
+        files = model.files,
+        phone = stringResource(R.string.voice_recognition_as_above),
+        own = stringResource(R.string.voice_recognition_gigaam),
+        about = stringResource(R.string.voice_gigaam_about, size),
+        delete = stringResource(R.string.voice_gigaam_delete, size),
+        unknown = null,
     )
 }
 

@@ -112,18 +112,20 @@ class Speech(
         listening = true
         retried = false
         heard()
+        val model = SpeechModel.listening(context, wanted())
         when {
-            ParakeetModel.used(context, wanted()) -> listenWithParakeet()
+            model != null -> listenWithParakeet(model)
             !onDeviceAvailable && regularService(context) == null -> speakNow()
             else -> listen()
         }
     }
 
-    private fun listenWithParakeet() {
+    private fun listenWithParakeet(model: SpeechModel) {
         lateinit var p: Parakeet
         p =
             Parakeet(
                 context,
+                model,
                 held,
                 object : Parakeet.Events {
                     private val current get() = p === parakeet
@@ -516,7 +518,7 @@ class Speech(
     companion object {
         private const val TAG = "speech"
 
-        fun available(context: Context) = ParakeetModel.used(context, Locale.getDefault()) || onDeviceAvailable(context) || regularService(context) != null || canSpeakNow(context)
+        fun available(context: Context) = SpeechModel.listening(context, Locale.getDefault()) != null || onDeviceAvailable(context) || regularService(context) != null || canSpeakNow(context)
 
         /**
          * Real recognizers say so with their android.speech meta-data; FUTO Voice Input has a stand-in without, that

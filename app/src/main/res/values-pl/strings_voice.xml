@@ -127,6 +127,11 @@
     <string name="voice_parakeet_damaged">pobrany plik jest uszkodzony; spróbuj ponownie</string>
     <!-- %1$s is a language name, like Japanese. -->
     <string name="voice_parakeet_language">Parakeet nie zna tego języka (%1$s): zamiast niego słucha rozpoznawanie mowy telefonu.</string>
+    <string name="voice_recognition_russian">rozpoznawanie mowy po rosyjsku</string>
+    <string name="voice_recognition_as_above">jak wyżej</string>
+    <string name="voice_recognition_gigaam">GigaAM, na tym telefonie</string>
+    <string name="voice_gigaam_about">GigaAM od Sbera rozpoznaje mowę rosyjską na samym telefonie: offline, bez sygnałów dźwiękowych, trzy razy mniejszy niż Parakeet. Tekst jest bez wielkich liter i znaków interpunkcyjnych. Do pobrania: %1$s.</string>
+    <string name="voice_gigaam_delete">usuń GigaAM · %1$s</string>
     <!-- Reading aloud in the voice settings: the phone's text-to-speech, or Supertonic, downloaded on request. -->
     <string name="voice_reading">czytanie na głos</string>
     <string name="voice_reading_phone">zamiana tekstu na mowę z telefonu</string>

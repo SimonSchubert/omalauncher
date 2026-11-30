@@ -97,6 +97,11 @@
     <string name="voice_parakeet_space">pas assez de place : il manque %1$s</string>
     <string name="voice_parakeet_damaged">le téléchargement est endommagé ; réessaie</string>
     <string name="voice_parakeet_language">Parakeet ne connaît pas cette langue (%1$s) : la reconnaissance du téléphone écoute à la place.</string>
+    <string name="voice_recognition_russian">reconnaissance vocale en russe</string>
+    <string name="voice_recognition_as_above">comme ci-dessus</string>
+    <string name="voice_recognition_gigaam">GigaAM, sur ce téléphone</string>
+    <string name="voice_gigaam_about">GigaAM, de Sber, reconnaît le russe directement sur ce téléphone : hors ligne, sans bips, trois fois plus léger que Parakeet. Le texte arrive sans majuscules ni ponctuation. Un téléchargement de %1$s.</string>
+    <string name="voice_gigaam_delete">supprimer GigaAM · %1$s</string>
     <string name="voice_reading">lecture à voix haute</string>
     <string name="voice_reading_phone">la synthèse vocale du téléphone</string>
     <string name="voice_reading_supertonic">Supertonic, sur ce téléphone</string>

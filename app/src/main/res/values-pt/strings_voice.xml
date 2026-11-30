@@ -97,6 +97,11 @@
     <string name="voice_parakeet_space">espaço insuficiente: faltam %1$s</string>
     <string name="voice_parakeet_damaged">o download veio corrompido; tente de novo</string>
     <string name="voice_parakeet_language">O Parakeet não conhece %1$s: o reconhecimento de voz do telefone escuta no lugar dele.</string>
+    <string name="voice_recognition_russian">reconhecimento de voz em russo</string>
+    <string name="voice_recognition_as_above">como acima</string>
+    <string name="voice_recognition_gigaam">GigaAM, neste telefone</string>
+    <string name="voice_gigaam_about">O GigaAM, da Sber, reconhece o russo no próprio telefone: offline, sem bipes, com um terço do tamanho do Parakeet. O texto sai sem maiúsculas nem pontuação. Um download de %1$s.</string>
+    <string name="voice_gigaam_delete">excluir GigaAM · %1$s</string>
     <string name="voice_reading">leitura em voz alta</string>
     <string name="voice_reading_phone">o texto para fala do telefone</string>
     <string name="voice_reading_supertonic">Supertonic, neste telefone</string>
