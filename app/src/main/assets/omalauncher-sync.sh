@@ -4,7 +4,7 @@
 # `persist` values), the theme and the background, both ways.
 #
 # Every device with Omalauncher answers requests over SSH: an Android phone runs
-# sshd in its Linux (ComputerLink.kt in omarchy-proot) and lets a connected
+# sshd in its Linux (ComputerLink.kt in omalauncher) and lets a connected
 # device's key in only for omalauncher-link, which hands each request to the
 # launcher. This script is the other half: it connects to such devices and
 # follows them. It runs on an Omarchy computer (the Omalauncher plugin, as
@@ -13,7 +13,7 @@
 # in the adapter below.
 #
 # Two copies, kept the same: bin/omalauncher-sync in omalauncher-omarchy-plugin
-# and app/src/main/assets/omalauncher-sync.sh in omarchy-proot.
+# and app/src/main/assets/omalauncher-sync.sh in omalauncher.
 #
 #   omalauncher-sync connect            a QR code for a device to scan, then wait for it
 #   omalauncher-sync                    the connected devices, if they answer

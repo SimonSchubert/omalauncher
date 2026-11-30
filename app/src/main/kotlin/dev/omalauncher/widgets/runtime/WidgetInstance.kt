@@ -880,6 +880,8 @@ class WidgetInstance(
                         val pushed =
                             when {
                                 g.kind == "android.speech" -> services.speechUpdates(this@WidgetInstance)
+                                // android.app("…"): one flow per app, so the app it reads is part of the name.
+                                g.kind == "android.app" -> services.androidUpdates("app:${g.arg!!.const}")
                                 g.kind.startsWith("android.") -> services.androidUpdates(g.kind.removePrefix("android."))
                                 else -> null
                             }

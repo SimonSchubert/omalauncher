@@ -30,7 +30,7 @@ private fun OwlKind.what() =
         OwlKind.Panel ->
             "a panel (panel \"name\" { }: swiping up on my home screen opens it as my app drawer, or swiping down opens it from the top, " +
                 "as docs/panels.md says). Ask me which swipe it's for, and once it works, pick it for that swipe by setting " +
-                "gestures.swipe-up or gestures.swipe-down to its file name in ~/${StyleStore.GUEST_DIR}/style.toml"
+                "gestures.swipe-up or gestures.swipe-down to its file name in ~/${StyleStore.GUEST_DIR}/${StyleStore.FILE}"
         OwlKind.Keybar ->
             "a terminal key bar (keybar \"name\" { }: the bar over the soft keyboard while I type in a terminal, as docs/keybar.md " +
                 "says). The launcher shows ${WidgetEngine.KEYBAR}, so change that file rather than making a new one"
@@ -134,7 +134,7 @@ fun checkSecretsCommand(
 ): String {
     val file = spec.file.name
     val prompt =
-        "I'm about to share my home-screen widget \"${spec.name}\" in $file: as a link or QR code that holds the whole file " +
+        "I'm about to share my ${spec.kind.noun()} \"${spec.name}\" in $file: as a link or QR code that holds the whole file " +
             "without its comments, or in the widget store with its comments. Read $file, comments included, and list everything " +
             "in it I might not want others to have: API keys, tokens, passwords, auth headers, keys or IDs in URLs, account or device " +
             "IDs, email addresses, phone numbers, coordinates or a home location, private hostnames and IP addresses, paths with my " +

@@ -44,9 +44,9 @@ retraces Play crashes (the workflow builds the play AAB for it; the same commit
 gives the same mapping as the one fastlane uploaded). A trace's `r8-map-id`
 matches the `# pg_map_id` at the top of the right one.
 
-Bump `versionCode` for every upload and add its changelog. Add the release's
-most important changes to `CHANGELOG.md` as they land under "Unreleased", and
-retitle that section with the version when releasing.
+Bump `versionCode` for every upload and add its changelog. When releasing, add the
+release's most important changes, from the commits since the last one, to
+`CHANGELOG.md` under "Unreleased", and retitle that section with the version.
 
 ## Store assets
 

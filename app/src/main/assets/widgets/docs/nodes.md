@@ -2,9 +2,9 @@
 
 Part of the widget docs: README.md, one folder up, comes first, and paths here are from the widgets folder.
 
-`Name { prop: value; ...children }`. Structure: `if cond { } else { }`,
+`Name { prop: value; ...children }`. Structure: `if cond { } else if other { } else { }`,
 `for x in list { }`, `for x, i in list key x.id { }` (a key keeps rows stable
-when lists reorder), and `let x = ...` inside any node.
+when lists reorder; over a map, `x` is each `{key, value}`), and `let x = ...` inside any node.
 
 | node | properties |
 |---|---|
@@ -12,18 +12,18 @@ when lists reorder), and `let x = ...` inside any node.
 | `Row` | `gap` (8), `align: top/center/bottom`, `justify`, `wrap: true`, `scroll: true` (as wide as its nodes, scrolling sideways when that's wider than its room, like the strip's apps; not with `wrap`, owl 24) |
 | `Flow` | a Row that wraps to new lines |
 | `Box` | stacks children on top of each other; `align: center/top/bottom/start/end/topStart/topEnd/bottomStart/bottomEnd` |
-| `Grid` | `columns` (2), `gap`, `lazy: true` (as Column's: scrolls, and builds the cells of a `for` right inside as they come into view, owl 11), `reverse` as Column's; children fill cells left to right |
-| `Text` | `text`, `style: huge/title/body/small/muted/label`, `color`, `fontSize`, `bold`, `italic`, `font: mono/sans/serif/icon` (`icon` draws the Nerd Font weather glyphs U+E300–E3E3, plus 󰄬 U+F012C and 󰅖 U+F0156) or since owl 10 a font of the widget's own (see Fonts), `align: start/center/end`, `maxLines`, `minLines` (at least that many lines tall at any font size, so a row of labels keeps one height; a `height` in dp cuts text off when the phone's text is larger, owl 11); since owl 10 `fontWeight` (100 thin to 900 black; the font shows the nearest weight it has), `letterSpacing` (sp, negative to tighten) and `spans` (see Text in pieces) |
+| `Grid` | `columns` (2, from 1 to 12), `gap` (6), `lazy: true` (as Column's: scrolls, and builds the cells of a `for` right inside as they come into view, owl 11), `reverse` as Column's; children fill cells left to right |
+| `Text` | `text`, `style: huge/title/body/small/muted/label`, `color`, `fontSize`, `bold`, `italic`, `font: mono/sans/serif/icon` (`icon` draws the Nerd Font weather glyphs U+E300–E3E3, plus 󰄬 U+F012C and 󰅖 U+F0156) or since owl 10 a font of the widget's own (see Fonts), `align: start/center/end`, `maxLines` (`huge` and `title` are one line unless it says more), `minLines` (at least that many lines tall at any font size, so a row of labels keeps one height; a `height` in dp cuts text off when the phone's text is larger, owl 11); since owl 10 `fontWeight` (100 thin to 900 black; the font shows the nearest weight it has), `letterSpacing` (sp, negative to tighten) and `spans` (see Text in pieces) |
 | `Button` | `text`, `color`, `onTap` |
-| `Progress` | `value`, `max` (100), `color`, `track` |
-| `Ring` | circular progress: `value`, `max` (1), `color`, `track`, `thickness` (6), `start`/`sweep` (degrees; `start: 225; sweep: 270` makes a gauge). 64 dp unless sized |
-| `Sparkline` | `values` (a list, usually a `history`), `min` (0), `max`, `color`, `area: true` or a color, `thickness` |
+| `Progress` | `value`, `max` (100), `color`, `track`. Full width and 8 dp high unless sized |
+| `Ring` | circular progress: `value`, `max` (1), `color`, `track`, `thickness` (6), `start`/`sweep` (degrees, 0 and 360; `start: 225; sweep: 270` makes a gauge). 64 dp unless sized |
+| `Sparkline` | `values` (a list, usually a `history`), `min` (0), `max`, `color`, `area: true` or a color, `thickness` (2). Full width and 48 dp high unless sized |
 | `Image` | `src`: an `asset`, a path in this system (`"~/pics/a.png"`), an `https://` URL (owl 8, see Images from the web) or an Android app's icon (`"app:org.pkg"`, as the drawer shows it, badge included; a silhouette in the foreground color with monochrome icons; `"app:org.pkg@work"` and `"@clone"` ask for the copy in a work profile or the clone, owl 7), or any app's icon by its `android.recent` key (`"icon:l:foot"`, Linux and owl apps and shortcuts too; `android.recent` and `android.agents` give it as `icon`), or its silhouette whatever the icon style (`"mask:l:foot"`, to `tint` any color; `android.drawer` and `android.strip` give it as `mask`, owl 24), `fit: contain/cover/fill`, `tint`, `label` (what screen readers say for it, owl 11) |
 | `Canvas` | free drawing, see docs/drawing.md. Fills the space unless sized |
 | `Shader` | an AGSL shader, see docs/drawing.md. Fills the space unless sized |
 | `Spacer` | empty space: `size`, `width`, `height` or `weight` |
 | `Slider` | a horizontal slider: `value`, `min` (0), `max` (100), `step`, `color`, `track`, `live`. `onChange` gets the chosen `value` when the finger lifts, or at every step while dragging with `live: true`. With keys, Left and Right step it by `step`, else a twentieth of the range (a hundredth with Shift), each step sent to `onChange`. Full width and 28 dp tall unless sized (owl 4) |
-| `Input` | a text field, one line unless `lines` says more: `text` (what it shows; replaces what's typed when it changes), `placeholder`, `color`, `fontSize`, `clear: true` (empty it after submitting), `underline: false` (no line under it, for a field inside a frame of its own, owl 10), `password: true` (dots for what's typed, and a keyboard that neither suggests nor learns it, owl 12), `focus: true` (focus it and raise the keyboard when the screen opens, or when `focus` turns true; only in a `screen { }`, owl 6), `lines: 6` (wraps what's typed and grows with it up to 6 lines, then scrolls inside, as a chat's message box; `value` carries the `\n`s. Without `onSubmit`, Enter starts a new line; with it, Enter and the keyboard's send key submit and Shift+Enter starts a new line, so for newlines typed on the soft keyboard too, leave `onSubmit` out and send from a `Button`; a `password` stays one line; owl 18). `onChange` gets the text as `value` as it's typed, `onSubmit` when the keyboard's send key is pressed (owl 4) |
+| `Input` | a text field, one line unless `lines` says more: `text` (what it shows; replaces what's typed when it changes), `placeholder`, `color`, `fontSize`, `clear: true` (empty it after submitting), `underline: false` (no line under it, for a field inside a frame of its own, owl 10), `password: true` (dots for what's typed, and a keyboard that neither suggests nor learns it, owl 12), `focus: true` (focus it and raise the keyboard when the screen opens, or when `focus` turns true; in a `screen { }`, an app or a panel, not on a tile, owl 6), `lines: 6` (wraps what's typed and grows with it up to 6 lines, then scrolls inside, as a chat's message box; `value` carries the `\n`s. Without `onSubmit`, Enter starts a new line; with it, Enter and the keyboard's send key submit and Shift+Enter starts a new line, so for newlines typed on the soft keyboard too, leave `onSubmit` out and send from a `Button`; a `password` stays one line; owl 18). `onChange` gets the text as `value` as it's typed, `onSubmit` when the keyboard's send key is pressed (owl 4) |
 | `Popup` | a menu over everything, the tile, the bar and other tiles, at the start of the node that holds it: `position: below` (the default) or `above`, kept on screen and on the other side when there's no room, `gap`, `align`. Show it with `visible`; a tap outside it or Back runs `onDismiss`, which it must have, so it can close: `Box { Text { text: "menu"; onTap: open = true }  Popup { visible: open; onDismiss: open = false; … } }`. Framed like the launcher's menus unless it has a `background` or `border`. It takes no room where it's written (owl 10) |
 | `Terminal` | a live terminal (foot) in the tile: `command` (default: the login shell), `fontSize` (points; foot.ini has 8). Fills the space unless sized. See below |
 | `Browser` | a web page in the tile, drawn by Android's WebView: `url` (https, at a host written in the file), `js: true` (script on), `zoom` (text size, 1 by default). `onNavigate`, `onTitle` and `onProgress` follow the page, and `web("back")` steers it. Two at most, on a widget's tile or a face, never in a `for` or a component. Fills the space unless sized. See docs/browser.md (owl 18) |
@@ -52,10 +52,10 @@ Every node also takes:
   fingers down as `{id, x, y, startX, startY}` (where each went down), and `[]` once the last one lifts. Keep it in a state,
   `onTouch: fingers = touches`, and read it in `every frame`: a joystick is where a finger went down and how far it's
   moved from there, `first(fingers)`, and a second finger can be on a button at the same time (see `examples/sunset-heist`).
-  A node with `onTouch` keeps the moves, so nothing around it scrolls with them. In pages, apps and a widget's `screen { }`,
+  A node with `onTouch` keeps the moves, so nothing around it scrolls with them. In faces, apps, panels, key bars, the strip and a widget's `screen { }`,
   `onLongPress` (with `x`, `y`, owl 10); on a tile, long-press belongs to the home screen, which uses it
   to move and resize tiles. A node with `onTap` or `onLongPress` ripples from where it's pressed, within its `radius`, in apps, panels, faces and screens; on a widget's tile and in a key bar it stays still.
-  `ripple: false` (owl 14) leaves one still anywhere, for a node that shows its press itself, as with `onPress`.
+  `ripple: false` (owl 14) leaves one still anywhere, for a node that shows its press itself; it needs `onTap` or `onLongPress`, so a node with only `onPress` takes no `ripple`.
   With a keyboard or a gamepad, Tab and the arrows (the D-pad) move between the nodes that
   have `onTap` or `onLongPress`, ringed in `accent`; Enter, Space or A taps one at its middle, and holding it, or Menu
   (a gamepad's Select), long-presses it. What takes taps inside one that does, like a `[+]` in a tappable row or a
@@ -64,7 +64,7 @@ Every node also takes:
   it's open and gives them back to the node a key opened it from as it closes
 - `animate prop: spring()` or `tween(300ms, "linear"/"in"/"out"/"ease")`, for `value`,
   `opacity`, `rotation`, `scale`, `color` or `background`, and `offset` (owl 13). For springs:
-  `spring(damping, stiffness)`. While a node's own `onDrag` has the finger, its animated `offset` follows the finger
+  `spring(damping, stiffness)`, 0.6 and 300 unless given (a lower damping bounces more). While a node's own `onDrag` has the finger, its animated `offset` follows the finger
   as it is; let go, it eases to where `onDragEnd` puts it, so a row swiped too little springs back. Only its own: an `onDrag` on a
   parent or a child doesn't count, and the offset trails the finger on its spring
 

@@ -31,8 +31,8 @@ file.
 ./scripts/sanitize-c.sh       # the C's tests again with ASan and UBSan; needs gcc
 ```
 
-These are what CI runs (`.github/workflows/ci.yml`). Run them before you call a
-change done.
+These are what CI runs (`.github/workflows/ci.yml`), apart from the two fetch
+scripts: CI builds without proot. Run them before you call a change done.
 
 - `app/src/main/jniLibs/` (proot) and `local.properties` are gitignored. A new
   `git worktree` has neither: its APK installs, but every Linux command exits
@@ -53,8 +53,8 @@ change done.
 - **Existing installs must keep working.** The app is on Play with real users.
   A change to saved data, the rootfs setup or files the launcher writes goes
   through one of the four update mechanisms in ARCHITECTURE.md "Updates": a new
-  rootfs step id, a `Versioned` migration, or a `ManagedFiles` policy. Never
-  delete an old reader.
+  rootfs step id, a `Versioned` migration, a `ManagedFiles` policy, or a new
+  `Compiler.LEVEL` (below). Never delete an old reader.
 - **OWL language level.** `Compiler.LEVEL` (owl module) is the language
   version. Anything a widget could depend on goes into the next unreleased
   level: if the current level has already shipped in a release (see
@@ -68,7 +68,7 @@ change done.
   the app for JVM 11, so an inline owl function fails the app build
   (`INLINE_FROM_HIGHER_PLATFORM`). Write a plain method instead.
 - **UI text goes in `res/values/strings_<area>.xml`**, with a translation in
-  every `values-*` folder (de, es, in, ja, pt, ru, zh). `HardcodedTextTest` fails on
+  every `values-*` folder (ar, de, es, fa, fr, in, it, ja, pt, ru, tr, uk, vi, zh). `HardcodedTextTest` fails on
   literal text in UI calls. German is lower case wherever the English is, and
   casual (du). Agent prompts, owl errors, logs and the stock `.owl` files stay
   English.

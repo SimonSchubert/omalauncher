@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Captures the Play listing's screens (store/screenshots/raw/<language>/, framed by store/screenshots/frame.html and
 # scripts/render-screenshots.sh): home screens and a face in several themes with widgets from the widget store,
-# and a few screens beyond home, in each of the launcher's languages (LANGS, default all but French, which has no
-# conversation or notification here yet; the launcher's own language pick is set for the run).
+# and a few screens beyond home, in each of the launcher's languages (LANGS, default those with a conversation and a
+# notification in store/screenshots/l10n, so not French, Arabic, Persian or Vietnamese yet; the launcher's own language pick is set for the run).
 #
 # The display is set to 1080x2400 for the run, a usual 20:9 phone screen, which frame.html shows scaled down
 # under its caption. System UI demo mode keeps the clock and icons tidy.
