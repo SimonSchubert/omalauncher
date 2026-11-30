@@ -32,9 +32,8 @@
 23 app/src/main/kotlin/dev/omalauncher/ShareInActivity.kt
 5 app/src/main/kotlin/dev/omalauncher/SpeakNowActivity.kt
 11 app/src/main/kotlin/dev/omalauncher/VoiceActivity.kt
-148 app/src/main/kotlin/dev/omalauncher/apps/AndroidApps.kt
-12 app/src/main/kotlin/dev/omalauncher/apps/AppUsage.kt
-13 app/src/main/kotlin/dev/omalauncher/apps/IconPack.kt
+33 app/src/main/kotlin/dev/omalauncher/apps/AndroidApps.kt
+9 app/src/main/kotlin/dev/omalauncher/apps/IconPack.kt
 80 app/src/main/kotlin/dev/omalauncher/linux/Agents.kt
 8 app/src/main/kotlin/dev/omalauncher/linux/AudioBridge.kt
 2 app/src/main/kotlin/dev/omalauncher/linux/Aur.kt
@@ -208,8 +207,6 @@
 11 app/src/play/kotlin/dev/omalauncher/LauncherUpdates.kt
 5 app/src/test/kotlin/dev/omalauncher/HostNative.kt
 2 app/src/test/kotlin/dev/omalauncher/apps/IconPackTest.kt
-1 app/src/test/kotlin/dev/omalauncher/apps/OfferedShortcutsTest.kt
-2 app/src/test/kotlin/dev/omalauncher/apps/ShortcutKeyTest.kt
 10 app/src/test/kotlin/dev/omalauncher/linux/AgentsTest.kt
 15 app/src/test/kotlin/dev/omalauncher/linux/ComputerLinkTest.kt
 6 app/src/test/kotlin/dev/omalauncher/linux/GpuTest.kt
