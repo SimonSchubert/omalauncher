@@ -129,6 +129,11 @@
     <string name="voice_parakeet_damaged">تلف التنزيل؛ أعد المحاولة</string>
     <!-- %1$s is a language name, like Japanese. -->
     <string name="voice_parakeet_language">لا يعرف Parakeet اللغة ⁨%1$s⁩: تستمع خدمة الهاتف بدلا منه.</string>
+    <string name="voice_recognition_russian">التعرف على الكلام الروسي</string>
+    <string name="voice_recognition_as_above">كما في الأعلى</string>
+    <string name="voice_recognition_gigaam">⁨GigaAM⁩، على هذا الهاتف</string>
+    <string name="voice_gigaam_about">يتعرف GigaAM من Sber على الروسية على هذا الهاتف نفسه: بلا إنترنت، وبلا صفير، وبثلث حجم Parakeet. يأتي النص بلا أحرف كبيرة ولا علامات ترقيم. حجم التنزيل ⁨%1$s⁩.</string>
+    <string name="voice_gigaam_delete">حذف GigaAM · ⁨%1$s⁩</string>
     <!-- Reading aloud in the voice settings: the phone's text-to-speech, or Supertonic, downloaded on request. -->
     <string name="voice_reading">القراءة الصوتية</string>
     <string name="voice_reading_phone">تحويل النص إلى كلام في الهاتف</string>

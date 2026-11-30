@@ -95,6 +95,11 @@
     <string name="voice_parakeet_space">ruang tidak cukup: perlu %1$s lagi</string>
     <string name="voice_parakeet_damaged">unduhan rusak; coba lagi</string>
     <string name="voice_parakeet_language">Parakeet tidak mengenal bahasa %1$s: pengenalan ucapan ponsel yang mendengarkan.</string>
+    <string name="voice_recognition_russian">pengenalan ucapan bahasa Rusia</string>
+    <string name="voice_recognition_as_above">seperti di atas</string>
+    <string name="voice_recognition_gigaam">GigaAM, di ponsel ini</string>
+    <string name="voice_gigaam_about">GigaAM dari Sber mengenali bahasa Rusia langsung di ponsel ini: offline, tanpa bunyi bip, sepertiga ukuran Parakeet. Teksnya tanpa huruf kapital dan tanda baca. Unduhan %1$s.</string>
+    <string name="voice_gigaam_delete">hapus GigaAM · %1$s</string>
     <string name="voice_reading">membaca dengan suara</string>
     <string name="voice_reading_phone">teks ke ucapan bawaan ponsel</string>
     <string name="voice_reading_supertonic">Supertonic, di ponsel ini</string>

@@ -96,6 +96,11 @@
     <string name="voice_parakeet_space">nicht genug speicher: es fehlen %1$s</string>
     <string name="voice_parakeet_damaged">der download war beschädigt; versuch es noch mal</string>
     <string name="voice_parakeet_language">Parakeet kann kein %1$s: stattdessen hört die Spracherkennung des Smartphones zu.</string>
+    <string name="voice_recognition_russian">spracherkennung für russisch</string>
+    <string name="voice_recognition_as_above">wie oben</string>
+    <string name="voice_recognition_gigaam">GigaAM, auf diesem smartphone</string>
+    <string name="voice_gigaam_about">GigaAM von Sber erkennt Russisch direkt auf diesem Smartphone: offline, ohne Pieptöne, ein Drittel so groß wie Parakeet. Der Text kommt ohne Großbuchstaben und Satzzeichen. Ein Download von %1$s.</string>
+    <string name="voice_gigaam_delete">GigaAM löschen · %1$s</string>
     <string name="voice_reading">vorlesen</string>
     <string name="voice_reading_phone">sprachausgabe des smartphones</string>
     <string name="voice_reading_supertonic">Supertonic, auf diesem smartphone</string>

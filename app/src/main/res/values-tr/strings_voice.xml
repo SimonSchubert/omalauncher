@@ -96,6 +96,11 @@
     <string name="voice_parakeet_space">yeterli alan yok: %1$s daha gerekiyor</string>
     <string name="voice_parakeet_damaged">indirilen dosya bozuk; tekrar dene</string>
     <string name="voice_parakeet_language">Parakeet %1$s bilmiyor: onun yerine telefonun tanıyıcısı dinler.</string>
+    <string name="voice_recognition_russian">Rusça konuşma tanıma</string>
+    <string name="voice_recognition_as_above">yukarıdaki gibi</string>
+    <string name="voice_recognition_gigaam">GigaAM, bu telefonda</string>
+    <string name="voice_gigaam_about">Sber’in GigaAM’i Rusçayı doğrudan bu telefonda tanır: çevrimdışı, bip sesi olmadan, Parakeet’in üçte biri boyutunda. Metin büyük harf ve noktalama olmadan gelir. İndirme boyutu: %1$s.</string>
+    <string name="voice_gigaam_delete">GigaAM’i sil · %1$s</string>
     <string name="voice_reading">sesli okuma</string>
     <string name="voice_reading_phone">telefonun metin okuması</string>
     <string name="voice_reading_supertonic">Supertonic, bu telefonda</string>

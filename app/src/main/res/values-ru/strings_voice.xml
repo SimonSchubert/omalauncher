@@ -98,6 +98,11 @@
     <string name="voice_parakeet_space">недостаточно места: нужно ещё %1$s</string>
     <string name="voice_parakeet_damaged">загруженные файлы повреждены; попробуйте ещё раз</string>
     <string name="voice_parakeet_language">Parakeet не знает язык «%1$s»: вместо него слушает распознавание речи телефона.</string>
+    <string name="voice_recognition_russian">распознавание русской речи</string>
+    <string name="voice_recognition_as_above">как выше</string>
+    <string name="voice_recognition_gigaam">GigaAM, на этом телефоне</string>
+    <string name="voice_gigaam_about">GigaAM от Сбера распознаёт русскую речь прямо на телефоне: без интернета, без звуковых сигналов, втрое меньше Parakeet. Текст получается без заглавных букв и знаков препинания. Загрузка — %1$s.</string>
+    <string name="voice_gigaam_delete">удалить GigaAM · %1$s</string>
     <string name="voice_reading">чтение вслух</string>
     <string name="voice_reading_phone">встроенный синтез речи</string>
     <string name="voice_reading_supertonic">Supertonic, на этом телефоне</string>
