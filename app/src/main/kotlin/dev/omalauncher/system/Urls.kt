@@ -20,6 +20,9 @@ fun Context.copyText(
     text: String,
 ) = getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText(label, text))
 
+fun Context.clipboardText(max: Int): String =
+    getSystemService(ClipboardManager::class.java).primaryClip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.text?.toString().orEmpty().take(max)
+
 fun Context.shareText(
     text: String,
     subject: String? = null,

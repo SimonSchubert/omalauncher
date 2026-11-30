@@ -1,3 +1,4 @@
+import com.android.build.api.artifact.SingleArtifact
 import java.security.MessageDigest
 import java.util.Properties
 
@@ -139,6 +140,49 @@ tasks.matching { it.name.matches(Regex("pre\\w*(Debug|Release)Build")) }.configu
         val built = File(vt, ".source").takeIf { it.isFile }?.readText()?.trim() ?: return@doFirst
         val now = MessageDigest.getInstance("SHA-256").digest(script.readBytes()).joinToString("") { "%02x".format(it) }
         check(built == now) { "$vt was built by an older scripts/fetch-ghostty-vt.sh; run it again" }
+    }
+}
+
+abstract class CheckPlayPermissions : DefaultTask() {
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.NONE)
+    abstract val manifest: RegularFileProperty
+
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.NONE)
+    abstract val allowed: RegularFileProperty
+
+    @get:OutputFile
+    abstract val checked: RegularFileProperty
+
+    @TaskAction
+    fun check() {
+        val declared =
+            Regex("""<uses-permission(?:-sdk-23)?\s[^>]*?android:name="([^"]+)"""")
+                .findAll(manifest.get().asFile.readText()).map { it.groupValues[1] }.toSortedSet()
+        val listed = allowed.get().asFile.readLines().map { it.trim() }.filter { it.isNotEmpty() && !it.startsWith("#") }.toSortedSet()
+        val added = declared - listed
+        val gone = listed - declared
+        check(added.isEmpty()) {
+            "The play build asks for ${added.joinToString()}, which app/play-permissions.txt doesn't list. A permission Play " +
+                "restricts goes in app/src/foss/AndroidManifest.xml, and the code checks context.declares(...) before using it. " +
+                "Add it to play-permissions.txt only when Play allows it for this app."
+        }
+        check(gone.isEmpty()) { "The play build no longer asks for ${gone.joinToString()}: remove it from app/play-permissions.txt" }
+        checked.get().asFile.writeText(declared.joinToString("\n", postfix = "\n"))
+    }
+}
+
+androidComponents {
+    onVariants(selector().withFlavor("store" to "play")) { variant ->
+        val name = variant.name.replaceFirstChar(Char::uppercase)
+        val checkPermissions =
+            tasks.register<CheckPlayPermissions>("check${name}Permissions") {
+                manifest.set(variant.artifacts.get(SingleArtifact.MERGED_MANIFEST))
+                allowed.set(layout.projectDirectory.file("play-permissions.txt"))
+                checked.set(layout.buildDirectory.file("intermediates/play-permissions/${variant.name}.txt"))
+            }
+        tasks.matching { it.name in setOf("assemble$name", "bundle$name", "lint$name") }.configureEach { dependsOn(checkPermissions) }
     }
 }
 

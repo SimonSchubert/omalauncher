@@ -814,6 +814,7 @@ class Compiler private constructor(
                 if (e.name == "speech") commands += "listen through the microphone after a tap, and read what you say"
                 if (e.name == "location") commands += "read the phone's approximate location, once you allow it"
                 if (e.name == "calendar") commands += "read events in the phone's calendars, once you allow it"
+                if (e.name == "calls") commands += CALLS_COMMAND
                 if (e.name == "airpods") commands += AIRPODS_COMMAND
                 if (e.name == "motion") commands += "read how the phone is tilted while it shows"
                 Global.Source(d.name, "android.${e.name}", null, (every ?: 60.0).coerceAtLeast(1.0), false, 0)
@@ -1307,6 +1308,13 @@ class Compiler private constructor(
                     commands += "read an app's shortcuts (the actions its long-press menu offers)"
                     val run: (Env) -> Unit = { env -> env.host.shortcutsInto(key(env).toString(), slot) }
                     run
+                } else if (call?.name == "paste") {
+                    if (call.args.isNotEmpty() || call.named.isNotEmpty()) fail("paste takes no values: x = paste()", call.pos)
+                    since("paste", call.pos)
+                    if (handlerName !in PASTE_HANDLERS) fail("paste() reads the clipboard, so it works only in onTap or onLongPress, where you ask for it", call.pos)
+                    commands += "read the clipboard when you tap or long-press"
+                    val run: (Env) -> Unit = { env -> env.host.pasteInto(slot) }
+                    run
                 } else {
                     val v = ex(s.value, scope)
                     val run: (Env) -> Unit = { env -> env.host.write(slot, v(env)) }
@@ -1317,6 +1325,7 @@ class Compiler private constructor(
                 val call = s.call as Expr.Call
                 if (call.name == "post") return post(call, scope, null)
                 if (call.name == "send") return send(call, scope)
+                if (call.name == "paste") fail("paste() puts the clipboard's text into a state: pasted = paste()", call.pos)
                 if (call.name == "shortcuts") fail("shortcuts(...) puts an app's shortcuts into a state, when they've loaded: menuShortcuts = shortcuts(a.key)", call.pos)
                 val arity = Builtins.actions[call.name] ?: fail("'${call.name}' isn't an action (${Builtins.actions.keys.joinToString()})", call.pos)
                 if (call.args.size !in arity) fail("${call.name} takes ${arity.first}-${arity.last} values", call.pos)
@@ -1364,12 +1373,28 @@ class Compiler private constructor(
                     if (TriggerKind.entries.any { it.word == handlerName } && word != null && word !in SPEECH_ANYWHERE) fail("speech(\"$word\") works in onTap, not in a trigger; stop and cancel work anywhere", call.pos)
                 }
                 if (call.name == "airpods") commands += AIRPODS_COMMAND
+                if (call.name == "calls" && (args[0].const as? Str)?.v.let { it == "call" || it == null }) {
+                    if (handlerName == "onPress" || handlerName == "onRelease") fail("calls(\"call\", …) places a phone call over the widget before the finger lifts: put it in onTap", call.pos)
+                    if (TriggerKind.entries.any { it.word == handlerName }) fail("calls(\"call\", …) places a phone call, so it works in onTap, not in a trigger", call.pos)
+                    if (handlerName !in CALL_HANDLERS) fail("calls(\"call\", …) places a phone call, so it works only in onTap or onLongPress", call.pos)
+                    commands += "place phone calls when you tap"
+                }
+                val callsWord = if (call.name == "calls") (args.getOrNull(0)?.const as? Str)?.v else null
+                if (call.name == "calls" && (callsWord == "delete" || callsWord == "undo")) {
+                    if (TriggerKind.entries.any { it.word == handlerName }) fail("calls(\"$callsWord\") deletes calls, so it works in a handler of a touch like onTap or onDragEnd, not in a trigger", call.pos)
+                    if (callsWord == "delete" && (handlerName == "onPress" || handlerName == "onRelease")) fail("calls(\"delete\", …) may ask to change the call log before the finger lifts: put it in onTap or onDragEnd", call.pos)
+                    if (handlerName !in DELETE_HANDLERS && !(callsWord == "undo" && (handlerName == "onPress" || handlerName == "onRelease"))) {
+                        fail("calls(\"$callsWord\") ${if (callsWord == "delete") "deletes calls" else "brings deleted calls back"}, so it works only in a handler of a touch: onTap, onLongPress or onDragEnd", call.pos)
+                    }
+                }
+                if (call.name == "calls" && (callsWord == "delete" || callsWord == null)) commands += "delete calls from the call log when you swipe or tap"
                 if (call.name in ASKS && (args.getOrNull(0)?.const as? Str)?.v == "request") {
                     val ask = "${call.name}(\"request\")"
                     val granted = if (call.name == "volume") "x.output.granted" else "x.granted"
                     if (androidSources(call.name).isEmpty()) fail("$ask asks for what source x = android.${call.name} reads: declare it, then $granted says whether it's allowed", call.pos)
                     if (handlerName == "onPress" || handlerName == "onRelease") fail("$ask opens Android's permission dialog over the widget before the finger lifts: put it in onTap", call.pos)
                     if (TriggerKind.entries.any { it.word == handlerName }) fail("$ask works in onTap, not in a trigger: Android asks only when you tap", call.pos)
+                    if (call.name == "calls" && handlerName !in CALL_HANDLERS) fail("$ask starts keeping your calls, so it works only in onTap or onLongPress", call.pos)
                 }
                 if (call.name == "latch") (args.getOrNull(1)?.const as? Str)?.v?.let { if (it !in KeyNames.hows) fail("latch's second value is ${KeyNames.hows.joinToString()}", call.args[1].pos) }
                 if (call.name == "screen" || call.name == "close") screenAction = screenAction ?: call.pos
@@ -1792,6 +1817,7 @@ class Compiler private constructor(
         s: Scope,
     ): Ev {
         if (e.args.isNotEmpty() && isTexts(e.args[0], s) && (e.name in texts!! || e.name !in Builtins.all)) return textCall(e, s)
+        if (e.name == "paste") fail("paste() puts the clipboard's text into a state, in onTap or onLongPress: pasted = paste()", e.pos)
         if (e.name == "speech") fail("speech(...) is an action and gives nothing back: tap with onTap: speech(\"toggle\"), and read what's heard from source said = android.speech", e.pos)
         if (e.name in Builtins.actions) fail("${e.name}(...) is an action; use it in a handler like onTap", e.pos)
         if (e.name in setOf("history", "prev")) fail("${e.name}(...) keeps samples over time, so it only works as: let x = ${e.name}(...)", e.pos)

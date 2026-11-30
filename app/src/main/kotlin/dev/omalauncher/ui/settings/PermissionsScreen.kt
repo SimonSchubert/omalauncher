@@ -25,6 +25,7 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import dev.omalauncher.net.LocalNetwork
 import dev.omalauncher.R
 import dev.omalauncher.Runtime
+import dev.omalauncher.system.declares
 import dev.omalauncher.system.hasPermission
 import dev.omalauncher.ui.ActionsRow
 import dev.omalauncher.ui.BracketAction
@@ -36,6 +37,8 @@ import dev.omalauncher.ui.TextSize
 import dev.omalauncher.ui.appDetails
 import dev.omalauncher.ui.card
 import dev.omalauncher.ui.rememberAskPermission
+import dev.omalauncher.widgets.runtime.PhoneCalls
+import dev.omalauncher.widgets.runtime.VoipCalls
 
 private class Permission(
     @StringRes val title: Int,
@@ -57,6 +60,7 @@ fun PermissionsScreen(
         tick++
         runtime.location.recheck()
         runtime.calendar.recheck()
+        runtime.widgets.calls.recheck()
         runtime.widgets.airpods.recheck()
         runtime.widgets.volume.recheck()
     }
@@ -74,6 +78,9 @@ fun PermissionsScreen(
     val askMic = rememberAskPermission(Manifest.permission.RECORD_AUDIO, then = answered)
     val askLocation = rememberAskPermission(Manifest.permission.ACCESS_COARSE_LOCATION, then = answered)
     val askCalendar = rememberAskPermission(Manifest.permission.READ_CALENDAR, then = answered)
+    val askCallLog = rememberAskPermission(Manifest.permission.READ_CALL_LOG, then = answered)
+    val askContacts = rememberAskPermission(Manifest.permission.READ_CONTACTS, then = answered)
+    val askCalling = rememberAskPermission(Manifest.permission.CALL_PHONE, then = answered)
 
     @SuppressLint("InlinedApi")
     val askBluetooth = rememberAskPermission(Manifest.permission.BLUETOOTH_CONNECT, then = answered)
@@ -109,6 +116,48 @@ fun PermissionsScreen(
                     askCalendar,
                     appDetails,
                 ),
+                if (context.declares(Manifest.permission.READ_CALL_LOG)) {
+                    Permission(
+                        R.string.permissions_call_log,
+                        stringResource(R.string.permissions_call_log_uses),
+                        context.hasPermission(Manifest.permission.READ_CALL_LOG),
+                        askCallLog,
+                        appDetails,
+                    )
+                } else {
+                    null
+                },
+                Permission(
+                    R.string.permissions_contacts,
+                    stringResource(R.string.permissions_contacts_uses),
+                    context.hasPermission(Manifest.permission.READ_CONTACTS),
+                    askContacts,
+                    appDetails,
+                ),
+                Permission(
+                    R.string.permissions_phone,
+                    stringResource(R.string.permissions_phone_uses),
+                    context.hasPermission(Manifest.permission.CALL_PHONE),
+                    askCalling,
+                    appDetails,
+                ),
+                if (VoipCalls.asked(context)) {
+                    Permission(
+                        R.string.permissions_kept_calls,
+                        stringResource(R.string.permissions_kept_calls_uses),
+                        VoipCalls.recording(context),
+                        turnOn = {
+                            VoipCalls.record(context)
+                            changed()
+                        },
+                        turnOff = {
+                            VoipCalls.stop(context)
+                            changed()
+                        },
+                    )
+                } else {
+                    null
+                },
                 // Before Android 12, Bluetooth is an install-time permission without a switch.
                 if (sdk >= Build.VERSION_CODES.S) {
                     Permission(

@@ -30,6 +30,8 @@ interface Host {
         slot: Int,
     ) {}
 
+    fun pasteInto(slot: Int) {}
+
     fun post(
         url: String,
         body: Value,
