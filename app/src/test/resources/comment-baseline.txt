@@ -63,9 +63,9 @@
 8 app/src/main/kotlin/dev/omalauncher/net/Announcements.kt
 7 app/src/main/kotlin/dev/omalauncher/net/Http.kt
 8 app/src/main/kotlin/dev/omalauncher/net/WebSocket.kt
-20 app/src/main/kotlin/dev/omalauncher/storage/LauncherData.kt
-51 app/src/main/kotlin/dev/omalauncher/storage/PhoneFolders.kt
-8 app/src/main/kotlin/dev/omalauncher/storage/PhoneStorage.kt
+8 app/src/main/kotlin/dev/omalauncher/storage/LauncherData.kt
+16 app/src/main/kotlin/dev/omalauncher/storage/PhoneFolders.kt
+2 app/src/main/kotlin/dev/omalauncher/storage/PhoneStorage.kt
 38 app/src/main/kotlin/dev/omalauncher/system/AppLanguage.kt
 1 app/src/main/kotlin/dev/omalauncher/system/Assets.kt
 2 app/src/main/kotlin/dev/omalauncher/system/Broadcasts.kt
