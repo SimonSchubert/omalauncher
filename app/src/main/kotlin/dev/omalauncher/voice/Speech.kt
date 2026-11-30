@@ -133,18 +133,20 @@ class Speech(
         listening = true
         retried = false
         heard()
+        val model = SpeechModel.listening(context, wanted())
         when {
-            ParakeetModel.used(context, wanted()) -> listenWithParakeet()
+            model != null -> listenWithParakeet(model)
             !onDeviceAvailable && regularService(context) == null -> speakNow()
             else -> listen()
         }
     }
 
-    private fun listenWithParakeet() {
+    private fun listenWithParakeet(model: SpeechModel) {
         lateinit var p: Parakeet
         p =
             Parakeet(
                 context,
+                model,
                 held,
                 object : Parakeet.Events {
                     private val current get() = p === parakeet
@@ -564,7 +566,7 @@ class Speech(
         private const val TAG = "speech"
 
         /** Whether the phone has a speech recognizer at all: on-device, or the default one. */
-        fun available(context: Context) = ParakeetModel.used(context, Locale.getDefault()) || onDeviceAvailable(context) || regularService(context) != null || canSpeakNow(context)
+        fun available(context: Context) = SpeechModel.listening(context, Locale.getDefault()) != null || onDeviceAvailable(context) || regularService(context) != null || canSpeakNow(context)
 
         /**
          * The recognizer to listen with, other than Google's on-device one: the phone's pick, else any real one. Real

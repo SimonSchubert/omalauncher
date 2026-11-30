@@ -233,6 +233,9 @@ Parakeet TDT 0.6B v3 run by sherpa-onnx on the CPU: the launcher records the
 microphone itself, Silero VAD splits phrases and each is decoded whole, with
 the unfinished phrase decoded again for the live text. `ParakeetModel.kt`
 downloads its 670 MB (resumable, SHA-256 checked) into `noBackupFilesDir`.
+For Russian, Sber's GigaAM v2 (`GigaAmModel.kt`, 242 MB, its own folder) can be
+downloaded too and then listens instead, through the same `Parakeet.kt`: both
+are NeMo transducers (`SpeechModel.kt`), and `SpeechModel.listening` picks one.
 sherpa-onnx isn't on Maven: `app/build.gradle.kts` fetches its release AAR
 into the gitignored `app/libs`. The model loads on a tap with the microphone
 already open, and stays loaded while Voice is in sight.

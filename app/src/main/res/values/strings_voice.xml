@@ -125,6 +125,11 @@
     <string name="voice_parakeet_damaged">the download was damaged; try again</string>
     <!-- %1$s is a language name, like Japanese. -->
     <string name="voice_parakeet_language">Parakeet doesn\'t know %1$s: the phone\'s recognizer listens instead.</string>
+    <string name="voice_recognition_russian">speech recognition in Russian</string>
+    <string name="voice_recognition_as_above">as above</string>
+    <string name="voice_recognition_gigaam">GigaAM, on this phone</string>
+    <string name="voice_gigaam_about">GigaAM, by Sber, recognizes Russian on this phone itself: offline, without beeps, at a third of Parakeet\'s size. Its text comes without capitals or punctuation. A %1$s download.</string>
+    <string name="voice_gigaam_delete">delete GigaAM · %1$s</string>
     <!-- Reading aloud in the voice settings: the phone's text-to-speech, or Supertonic, downloaded on request. -->
     <string name="voice_reading">reading aloud</string>
     <string name="voice_reading_phone">the phone\'s text-to-speech</string>

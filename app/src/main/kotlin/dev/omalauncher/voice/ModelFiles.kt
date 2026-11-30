@@ -20,8 +20,8 @@ import java.io.IOException
 import java.security.MessageDigest
 
 /**
- * A speech model's files on the phone ([ParakeetModel], [SupertonicModel]): downloaded when asked for in the voice
- * settings, each checked against its SHA-256. A download that stops picks up where it was. In noBackupFilesDir/[folder]:
+ * A speech model's files on the phone ([ParakeetModel], [GigaAmModel], [SupertonicModel]): downloaded when asked for
+ * in the voice settings, each checked against its SHA-256. A download that stops picks up where it was. In noBackupFilesDir/[folder]:
  * hundreds of MB have no place in a backup. Whether the model is used is a setting of its own ([on], saved as [pref]),
  * so the phone's own service can be picked again without downloading it again; a finished download turns it on.
  */
