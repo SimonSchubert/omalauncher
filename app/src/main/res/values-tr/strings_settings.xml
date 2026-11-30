@@ -53,6 +53,10 @@
     <string name="permissions_calendar_uses">etkinliklerin, salt okunur · takvim widget’ları · omalauncher calendar ile ajanlar</string>
     <string name="permissions_health">health connect</string>
     <string name="permissions_health_uses">bugünkü uyku, adım, kalori, protein ve su, salt okunur · sağlık widget’ları</string>
+    <string name="permissions_shizuku">shizuku</string>
+    <string name="permissions_shizuku_uses">ayrıcalıklı android intent’leri ve activity başlatma · omni ve özel widget’lar</string>
+    <string name="shizuku_permission_needed">Intent için Shizuku izni gerekiyor</string>
+    <string name="shizuku_intent_failed">Shizuku intent’i başlatamadı</string>
     <string name="health_privacy_title">Omalauncher’da Health Connect</string>
     <string name="health_privacy_body">Omalauncher, Health Connect’i yalnızca bunu isteyen bir widget’a dokunduktan sonra ve yalnızca bu telefondaki widget’larında göstermek için okur: dün geceki uyku ve bugünkü adımlar, alınan ve yakılan kaloriler, protein ve su. Yalnızca okur, asla yazmaz ve launcher hiçbirini hiçbir yere göndermez. Eklediğin bir widget gösterdiğini bir siteye gönderebilir; widget mağazası sağlık verisi okuyan widget’lar için uyarır. Erişimi istediğin zaman Health Connect’ten kapatabilirsin.</string>
     <string name="permissions_bluetooth">bluetooth</string>

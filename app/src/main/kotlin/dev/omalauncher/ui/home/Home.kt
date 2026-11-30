@@ -174,7 +174,6 @@ fun HomeScreen(
             if (showPage == page) showPage = null
         }
     }
-    var menuFor by remember { mutableStateOf<HomeItem?>(null) }
 
     val terminals = runtime.terminals
     // A page that has the tile holds the screen still, so its drags stay its own; editing lets go so a page can be moved.
@@ -317,11 +316,6 @@ fun HomeScreen(
     LaunchedEffect(state.requestedPage) {
         state.requestedPage?.let { slotOf(it).takeIf { i -> i >= 0 }?.let { i -> pager.animateScrollToPage(i) } }
         state.requestedPage = null
-    }
-
-    fun openMenu(item: HomeItem?) {
-        menuFor = item
-        state.homeMenuOpen = true
     }
 
     fun remove(item: HomeItem) {
@@ -528,7 +522,7 @@ fun HomeScreen(
             turned = turned,
             side = side,
             per = per,
-            onLongPressEmpty = { openMenu(null) },
+            onLongPressEmpty = { state.homeMenuOpen = true },
             feed = { page ->
                 val agent = runtime.agents.default?.name
                 LauncherDirection {

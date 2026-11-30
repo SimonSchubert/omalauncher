@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Runs the WebSocket client (app/src/main/kotlin/dev/omalauncher/WebSocket.kt) through the Autobahn
+# Runs the WebSocket client (app/src/main/kotlin/dev/omalauncher/net/WebSocket.kt) through the Autobahn
 # TestSuite's fuzzing server in Docker and lists the cases it didn't pass. The permessage-deflate cases
 # (12.*, 13.*) are left out: the client doesn't offer compression. The full report ends up in
 # build/autobahn/clients/index.html.

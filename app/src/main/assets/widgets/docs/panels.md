@@ -4,14 +4,14 @@ Part of the widget docs: README.md, one folder up, comes first, and paths here a
 
 A panel is a file of its own that a swipe on home opens: swiping up opens the app drawer, above the prompt bar;
 swiping down brings one from the top. The app drawer is a panel too, `drawer.owl`: edit it to change the drawer, or
-read it to see how a whole drawer is put together. The launcher ships one more, `controls.owl`, for swiping down: the
+read it to see how a whole drawer is put together. The launcher ships one more, `controls.owl`, for swiping down (off until it's picked): the
 phone's switches, the volume, what's playing, the next alarm and the notifications. Which panel each swipe opens
 is picked in settings › gestures, or in style.toml as the panel's file name (see `defaults.toml`):
 
 ```toml
 [gestures]
 swipe-up = "my-drawer.owl"     # drawer.owl by default; "none" leaves the swipe to tapping the bar
-swipe-down = "controls.owl"    # "none" nothing
+swipe-down = "controls.owl"    # "none" by default: nothing until one is picked
 ```
 
 The drawer is the panel picked for swiping up, else `drawer.owl`, else `.stock-drawer.owl`: the drawer as this
@@ -65,5 +65,5 @@ panel opened by swiping up has the bar: in one from the top, `query` stays "" an
 Shift+Tab go to `onKey` with `value` set to `up`, `down`, `tab` or `shift-tab`, so a panel can move its own
 highlight (drawer.owl keeps a `pick`). Up and Down come only while what's typed is one line; in more, they move
 between its lines. Without `onKey`, the keys stay with the bar and do what they do in any text field. `open(...)` and `appAction(...)` leave the
-panel as opening an app from the drawer does, and `close()` slides it away. Besides `enter` and
-`opacity`, a panel has no properties, title or icon; like an app's, its nodes are the screen's. Give a long list `lazy: true`.
+panel as opening an app from the drawer does, and `close()` slides it away. Besides `enter`, `opacity`, `keyboard` and
+`fps`, a panel has no properties, title or icon; like an app's, its nodes are the screen's. Give a long list `lazy: true`.

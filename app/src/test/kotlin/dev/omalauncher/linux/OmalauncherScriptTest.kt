@@ -209,6 +209,15 @@ class OmalauncherScriptTest {
         assertEquals("in the usage", listed, usage)
     }
 
+    /** The guide agents in Linux read (WidgetEngine's AGENT_GUIDE) names every command, or agents won't use it. */
+    @Test fun guideNamesEveryCommand() {
+        val bridge = File("src/main/kotlin/dev/omalauncher/linux/PhoneBridge.kt").readText()
+        val listed = Regex("""val COMMANDS = listOf\((.*?)\)""").find(bridge)!!.groupValues[1].let { l -> Regex("\"(\\w+)\"").findAll(l).map { it.groupValues[1] }.toList() }
+        val guide = File("src/main/kotlin/dev/omalauncher/widgets/WidgetEngine.kt").readText().substringAfter("val AGENT_GUIDE =").substringBefore("\"\"\".trimIndent()")
+        val missing = listed.filter { cmd -> !Regex("""(omalauncher |`)$cmd\b""").containsMatchIn(guide) }
+        assertTrue("not in the guide: $missing", missing.isEmpty())
+    }
+
     private companion object {
         val BASH =
             listOf("bash", "/opt/local/bin/bash", "/opt/homebrew/bin/bash", "/usr/local/bin/bash", "/usr/bin/bash", "/bin/bash").firstOrNull { bash ->

@@ -186,6 +186,10 @@ class MarketTest {
         val unrated = Catalog.parse(Catalog.write(listOf(e.copy(elo = null, stars = null)), "2026-09-30T00:00:00Z")).single()
         assertEquals(null, unrated.elo)
         assertEquals(null, unrated.stars)
+        val both = e.copy(ratings = mapOf(Catalog.DEFAULT_RANKING to 2204, "grok-4.7" to 1700))
+        val read = Catalog.parse(Catalog.write(listOf(both), "2026-09-30T00:00:00Z")).single()
+        assertEquals(both.ratings, read.ratings)
+        assertEquals(mapOf("grok-4.7" to 1700), Catalog.ratingsFor("simon/disk", mapOf("grok-4.7" to mapOf("simon/disk" to 1700, "simon/other" to 1))))
     }
 
     @Test fun starsGoByPlaceNotPoints() {

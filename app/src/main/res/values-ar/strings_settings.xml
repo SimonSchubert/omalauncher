@@ -66,6 +66,10 @@
     <string name="permissions_calendar_uses">أحداثك، للقراءة فقط · أدوات التقويم · الوكلاء عبر omalauncher calendar</string>
     <string name="permissions_health">Health Connect</string>
     <string name="permissions_health_uses">نوم اليوم وخطواته وسعراته والبروتين والماء، للقراءة فقط · أدوات الصحة</string>
+    <string name="permissions_shizuku">Shizuku</string>
+    <string name="permissions_shizuku_uses">نوايا أندرويد ذات الامتيازات وتشغيل الأنشطة · أدوات omni والأدوات المخصصة</string>
+    <string name="shizuku_permission_needed">تحتاج النية إلى إذن Shizuku</string>
+    <string name="shizuku_intent_failed">تعذّر على Shizuku تشغيل النية</string>
     <string name="health_privacy_title">Health Connect في Omalauncher</string>
     <string name="health_privacy_body">لا يقرأ Omalauncher بيانات Health Connect إلا بعد أن تنقر على أداة تطلبها، وفقط لعرضها في أدواتك على هذا الهاتف: نوم الليلة الماضية وخطوات اليوم والسعرات المتناولة والمحروقة والبروتين والماء. يقرأ فقط ولا يكتب أبدًا، ولا يرسل المشغّل شيئًا منها إلى أي مكان. قد ترسل أداة تضيفها ما تعرضه إلى موقع ويب؛ ويحذّر متجر الأدوات من الأدوات التي تقرأ البيانات الصحية. أوقف الوصول متى شئت من Health Connect.</string>
     <string name="permissions_bluetooth">بلوتوث</string>

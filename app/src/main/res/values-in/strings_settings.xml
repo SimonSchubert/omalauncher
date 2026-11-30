@@ -52,6 +52,10 @@
     <string name="permissions_calendar_uses">acaramu, hanya dibaca · widget kalender · agen dengan omalauncher calendar</string>
     <string name="permissions_health">health connect</string>
     <string name="permissions_health_uses">tidur, langkah, kalori, protein, dan air hari ini, hanya dibaca · widget kesehatan</string>
+    <string name="permissions_shizuku">shizuku</string>
+    <string name="permissions_shizuku_uses">intent android istimewa dan peluncuran activity · widget omni dan kustom</string>
+    <string name="shizuku_permission_needed">Intent memerlukan izin Shizuku</string>
+    <string name="shizuku_intent_failed">Shizuku tidak dapat memulai intent</string>
     <string name="health_privacy_title">Health Connect di Omalauncher</string>
     <string name="health_privacy_body">Omalauncher hanya membaca Health Connect setelah kamu mengetuk widget yang memintanya, dan hanya untuk ditampilkan di widget pada ponsel ini: tidur semalam serta langkah, kalori yang dimakan dan dibakar, protein, dan air hari ini. Ia hanya membaca, tidak pernah menulis, dan launcher tidak mengirimnya ke mana pun. Widget yang kamu tambahkan bisa mengirim apa yang ditampilkannya ke situs web; toko widget memberi peringatan untuk widget yang membaca data kesehatan. Matikan akses kapan saja di Health Connect.</string>
     <string name="permissions_bluetooth">bluetooth</string>

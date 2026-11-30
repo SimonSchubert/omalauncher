@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Renders store/screenshots/frame.html (captions + raw/<language>/ captures) into the Play listing's phone
-# screenshots, 1080x1920 each, for every listing language (or the Play locales given).
+# screenshots, 1080x1920 each, for every listing language with captures (not fr-FR, ar, fa or vi yet), or the Play locales given.
 #
 #   scripts/render-screenshots.sh [play locale...]
 set -euo pipefail
