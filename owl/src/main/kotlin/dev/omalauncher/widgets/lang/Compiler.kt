@@ -27,7 +27,7 @@ class Compiler private constructor(
          * instead of failing on what they don't know. Bump it with every
          * addition a widget could depend on: nodes, properties, builtins.
          */
-        const val LEVEL = 28
+        const val LEVEL = 29
         private const val MAX_ASSET_BYTES = 2 shl 20
 
         /** Pages as far out as a file can ask for; past Int's range, the pages either side of them would wrap. */
@@ -964,6 +964,16 @@ class Compiler private constructor(
                 Global.Source(d.name, "file", path, 0.0, d.json, 0, optional = d.optional)
             }
             e is Expr.Name && e.name == "clock" -> Global.Source(d.name, "clock", null, (every ?: 1.0).coerceAtLeast(0.1), false, 0)
+            e is Expr.Call && e.name == "app" && (e.args.firstOrNull() as? Expr.Name)?.name == "android" -> {
+                if (e.args.size != 2 || e.named.isNotEmpty()) fail("android.app(\"com.example.app\") takes one app's package", e.pos)
+                if (d.every != null || d.timeout != null) fail("android.app(...) updates when the app says its data changed; it takes no every or timeout", d.pos)
+                // Written out, so the store's review names the app whose data the widget reads.
+                val pkg = (ex(e.args[1], root).const as? Str)?.v ?: fail("android.app takes a package written out, like \"com.example.app\"", e.args[1].pos)
+                if (!PACKAGE.matches(pkg)) fail("'$pkg' isn't an Android package name, like \"com.example.app\"", e.args[1].pos)
+                since("android.app", e.pos)
+                commands += "read what $pkg shares with launchers, once you allow it there"
+                Global.Source(d.name, "android.app", Ev.of(Str(pkg)), 0.0, false, 0)
+            }
             e is Expr.Member && (e.e as? Expr.Name)?.name == "android" -> {
                 if (e.name !in ANDROID) fail("unknown android source '${e.name}' (${ANDROID.joinToString()})", e.pos)
                 since("android.${e.name}", e.pos)
@@ -979,7 +989,7 @@ class Compiler private constructor(
                 if (e.name == "motion") commands += "read how the phone is tilted while it shows"
                 Global.Source(d.name, "android.${e.name}", null, (every ?: 60.0).coerceAtLeast(1.0), false, 0)
             }
-            else -> fail("a source is cmd(\"...\"), stream(\"...\"), http(\"...\"), file(\"...\"), clock, or android.${ANDROID.joinToString("/")}", e.pos)
+            else -> fail("a source is cmd(\"...\"), stream(\"...\"), http(\"...\"), file(\"...\"), clock, android.${ANDROID.joinToString("/")}, or android.app(\"com.example.app\")", e.pos)
         }
     }
 

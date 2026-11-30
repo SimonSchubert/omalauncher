@@ -252,6 +252,13 @@ class WidgetServices(
         shared.getOrPut(name) { updatesOf(name)?.shareIn(scope, SharingStarted.WhileSubscribed(0, 0), replay = 1) }
 
     private fun updatesOf(name: String): Flow<Value>? =
+        when {
+            // android.app("…"), which WidgetInstance names app:<package>.
+            name.startsWith("app:") -> runtime.appData.updates(name.removePrefix("app:"))
+            else -> builtinUpdates(name)
+        }
+
+    private fun builtinUpdates(name: String): Flow<Value>? =
         when (name) {
             "media" -> media.updates()
             "notifications" -> notifications.updates()

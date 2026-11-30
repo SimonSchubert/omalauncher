@@ -261,6 +261,10 @@ they cover, in `owl/src/test` or `app/src/test`.
   update the privacy policy (`store/omalauncher.txt`). A new Android
   permission is asked through `ui/AskPermission.kt` and listed on the
   permissions screen (`ui/settings/PermissionsScreen.kt`).
+- **Another app's data for widgets**: `android.app("…")` reads any app that
+  offers the provider in [APP_DATA.md](APP_DATA.md), in
+  `widgets/runtime/AppData.kt`. A new app needs no change here: it implements
+  that contract on its side.
 - **A stock widget** (`assets/widgets/*.owl`): these are `Seeded` files, so
   an edit reaches every install that hasn't changed its copy. Raise the
   `version` in its `meta { }` and keep its `strings { }` sets in every app language.
