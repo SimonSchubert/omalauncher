@@ -4,7 +4,7 @@ import java.io.ByteArrayOutputStream
 import java.io.FilterInputStream
 import java.io.InputStream
 
-/** Reads to the end, or [limit] bytes. Not readNBytes: that's API 33, and before it the call throws. */
+/** InputStream.readNBytes is API 33: before it the call throws. */
 fun InputStream.readUpTo(limit: Int): ByteArray {
     val out = ByteArrayOutputStream()
     val chunk = ByteArray(8192)
@@ -16,7 +16,6 @@ fun InputStream.readUpTo(limit: Int): ByteArray {
     return out.toByteArray()
 }
 
-/** Counts the bytes read through it; [onRead] gets the running total after each read. */
 class CountingInputStream(
     input: InputStream,
     private val onRead: (Long) -> Unit = {},

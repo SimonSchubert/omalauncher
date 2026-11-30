@@ -66,14 +66,8 @@
 8 app/src/main/kotlin/dev/omalauncher/storage/LauncherData.kt
 16 app/src/main/kotlin/dev/omalauncher/storage/PhoneFolders.kt
 2 app/src/main/kotlin/dev/omalauncher/storage/PhoneStorage.kt
-38 app/src/main/kotlin/dev/omalauncher/system/AppLanguage.kt
-1 app/src/main/kotlin/dev/omalauncher/system/Assets.kt
-2 app/src/main/kotlin/dev/omalauncher/system/Broadcasts.kt
-1 app/src/main/kotlin/dev/omalauncher/system/Installer.kt
-10 app/src/main/kotlin/dev/omalauncher/system/Notify.kt
-1 app/src/main/kotlin/dev/omalauncher/system/Permissions.kt
-2 app/src/main/kotlin/dev/omalauncher/system/Streams.kt
-2 app/src/main/kotlin/dev/omalauncher/system/Urls.kt
+8 app/src/main/kotlin/dev/omalauncher/system/AppLanguage.kt
+1 app/src/main/kotlin/dev/omalauncher/system/Streams.kt
 8 app/src/main/kotlin/dev/omalauncher/terminal/PtyNative.kt
 8 app/src/main/kotlin/dev/omalauncher/terminal/TerminalKeyboard.kt
 10 app/src/main/kotlin/dev/omalauncher/terminal/TerminalSession.kt
@@ -218,7 +212,6 @@
 5 app/src/test/kotlin/dev/omalauncher/linux/TerminalFontTest.kt
 3 app/src/test/kotlin/dev/omalauncher/net/WebSocketAutobahnTest.kt
 2 app/src/test/kotlin/dev/omalauncher/net/WebSocketConnectTest.kt
-1 app/src/test/kotlin/dev/omalauncher/system/AppLanguageTest.kt
 3 app/src/test/kotlin/dev/omalauncher/terminal/TerminalKeyboardTest.kt
 3 app/src/test/kotlin/dev/omalauncher/terminal/TerminalSessionTest.kt
 6 app/src/test/kotlin/dev/omalauncher/terminal/VtTest.kt

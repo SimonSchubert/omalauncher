@@ -9,7 +9,6 @@ class AppLanguageTest {
     @Test fun arabicAndPersianKeepLatinDigits() {
         assertEquals("fa-IR-u-nu-latn", AppLanguage.latinDigits(Locale.forLanguageTag("fa-IR")).toLanguageTag())
         assertEquals("ar-u-nu-latn", AppLanguage.latinDigits(Locale.forLanguageTag("ar")).toLanguageTag())
-        // The numbers the launcher writes into versions, sizes and file names.
         assertEquals("1.5 GB 07", String.format(AppLanguage.latinDigits(Locale.forLanguageTag("fa-IR")), "%.1f GB %02d", 1.5, 7))
         assertEquals("12", String.format(AppLanguage.latinDigits(Locale.forLanguageTag("ar-EG")), "%d", 12))
     }
