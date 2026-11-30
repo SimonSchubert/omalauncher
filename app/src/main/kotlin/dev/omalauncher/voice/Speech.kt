@@ -28,20 +28,12 @@ import dev.omalauncher.SpeakNowActivity
 import java.util.Locale
 
 /**
- * Android speech recognition for the prompt bar and widgets' dictation (see
- * [dev.omalauncher.widgets.runtime.Dictation]). The guest has no microphone,
- * so speech becomes text here and only text reaches Linux. Prefers the
- * on-device recognizer (offline, fast, silent) and falls back to the regular
- * one when there's none or it has no model for the language. Not the regular
- * one first: Google's Speech Services beeps, and pauses what's playing, each
- * time it starts and each time it stops hearing nothing, every few seconds
- * while held.
- * The prompt bar and widgets each have one; one starting cancels the other's.
+ * The guest has no microphone, so speech becomes text here. Google's Speech Services beeps, and pauses what's playing,
+ * each time it starts and each time it stops hearing nothing, every few seconds while held.
  */
 @MainThread
 class Speech(
     private val context: Context,
-    /** The language to listen in: the launcher's, or the voice screen's pick. */
     private val wanted: () -> Locale = { Locale.getDefault() },
 ) {
     var listening by mutableStateOf(false)
@@ -49,7 +41,6 @@ class Speech(
 
     private val textState = mutableStateOf("")
 
-    /** What's been recognized so far: finished segments plus the current partial result. */
     var text: String
         get() = textState.value
         private set(value) {
@@ -58,47 +49,37 @@ class Speech(
             if (changed) heard()
         }
 
-    /** Listening, but the recognizer is still loading: what's said is kept, and turns into text once it's loaded. */
     var preparing by mutableStateOf(false)
         private set
 
-    /** Input loudness, 0..1. */
     var level by mutableFloatStateOf(0f)
         private set
 
-    /** Why recognition failed; the UI clears it once shown. */
     var error by mutableStateOf<String?>(null)
 
     private var recognizer: SpeechRecognizer? = null
 
-    /** Listening with Parakeet instead of Android's recognizers, when its models are on the phone. */
     private var parakeet: Parakeet? = null
     private var onDevice = onDeviceAvailable(context) && !pickedOther(context)
     private var finished = ""
 
-    /** The current segment's latest partial result, kept should the segment end without a final one. */
     private var partial = ""
     private var onDone: ((String) -> Unit)? = null
 
-    /** While held, pauses don't end recognition: a new segment starts until [stop]. */
     private var held = false
 
-    /** How long it listens with nothing new heard, once something was, before it stops by itself; null for until [stop]. */
     private var quietStop: Long? = null
 
-    /** The same before anything is heard. */
     private var waitStop: Long? = null
 
     private val quiet = Runnable { if (listening) stop() }
 
-    /** Something new was heard: [quietStop] (or [waitStop]) counts again from now. */
     private fun heard() {
         main.removeCallbacks(quiet)
         val after = if (text.isBlank()) waitStop else quietStop
         after?.let { if (listening) main.postDelayed(quiet, it) }
     }
 
-    /** Whether this recognition has started over once already, after losing the recognizer; see [Listener.onError]. */
     private var retried = false
 
     private val main = Handler(Looper.getMainLooper())
@@ -107,10 +88,6 @@ class Speech(
 
     val available get() = available(context)
 
-    /**
-     * Starts listening; [onDone] gets the full text (maybe empty) once recognition ends.
-     * With [hold], it keeps listening across pauses until [stop].
-     */
     fun start(
         hold: Boolean,
         quietStop: Long? = null,
@@ -184,10 +161,7 @@ class Speech(
         p.start()
     }
 
-    /**
-     * The phone's speech app has no recognizer for other apps, only its own "speak now" screen (FUTO Voice Input):
-     * that, once, for what's said. Its screen has its own stop.
-     */
+    /** Some phones' speech app has no recognizer for other apps, only its own "speak now" screen (FUTO Voice Input). */
     private fun speakNow() {
         Log.i(TAG, "no recognizer service, opening the speak-now screen")
         val me = this
@@ -208,21 +182,15 @@ class Speech(
         }
     }
 
-    /** Ends recognition now; the text so far goes to onDone. */
     fun stop() {
         held = false
         parakeet?.let { return it.stop() }
-        // The speak-now screen is in front, with its own stop.
         if (listening && recognizer == null && pending == null && speakingNow != null) return
-        // Not listening yet, still asking for the languages: there's nothing to wait for.
         val r = recognizer?.takeIf { pending == null } ?: return finish()
         r.stopListening()
     }
 
-    /**
-     * Forgets what's been heard and goes on listening, for a fresh start after a mistake. Android's recognizers start
-     * a new session: the one going on would bring the words back with its next partial result.
-     */
+    /** Android's recognizers: the session going on would bring the words back with its next partial result. */
     fun erase() {
         if (!listening) return
         finished = ""
@@ -236,7 +204,6 @@ class Speech(
         }
     }
 
-    /** Ends recognition without calling onDone, and forgets what it heard. */
     fun cancel() {
         held = false
         onDone = null
@@ -254,12 +221,7 @@ class Speech(
         level = 0f
     }
 
-    /**
-     * The language to recognize: the [wanted] one, or the closest one the recognizer
-     * has a model for. Recognizers only know common language-region pairs, so a
-     * phone set to English (Germany) needs en-US or en-GB instead. Null for the
-     * recognizer's default; asked once for each kind of recognizer and language, see [languages].
-     */
+    /** Recognizers only know common language-region pairs, so a phone set to English (Germany) needs en-US or en-GB. */
     private var language: String?
         get() = languages[key]
         set(value) {
@@ -268,7 +230,6 @@ class Speech(
 
     private val key get() = onDevice to wanted().toLanguageTag()
 
-    /** The recognizer that's being asked for its languages before it listens. */
     private var pending: SpeechRecognizer? = null
 
     private fun listen() {
@@ -330,16 +291,16 @@ class Speech(
     }
 
     /**
-     * The next segment while held, on the same recognizer: destroying it takes the connection to the service down,
-     * and a new one made right after loses it too (ERROR_SERVER_DISCONNECTED), on a Pixel at every pause.
+     * Destroying a recognizer takes the connection to the service down, and a new one made right after loses it too
+     * (ERROR_SERVER_DISCONNECTED), on a Pixel at every pause.
      */
     private fun next() = recognizer?.let(::begin) ?: listen()
 
     private fun begin(r: SpeechRecognizer) = guarded { r.startListening(intent()) }
 
     /**
-     * Runs [call] on the recognizer. The phone's default one can be another app's that won't let
-     * others bind to it (ChatGPT's voice assistant): that throws instead of reporting an error.
+     * The phone's default recognizer can be another app's that won't let others bind to it (ChatGPT's voice
+     * assistant): that throws instead of reporting an error.
      */
     private fun guarded(call: () -> Unit) {
         try {
@@ -380,11 +341,6 @@ class Speech(
                 }
             }
 
-    /**
-     * The phone's language-region if supported, else the same language in another
-     * region: installed models first, then the language's home region (de-DE),
-     * then en-US style defaults, then any.
-     */
     @androidx.annotation.RequiresApi(33)
     private fun knowsAny(support: RecognitionSupport) =
         listOf(support.installedOnDeviceLanguages, support.supportedOnDeviceLanguages, support.onlineLanguages).any { it.isNotEmpty() }
@@ -415,7 +371,6 @@ class Speech(
         return null
     }
 
-    /** The [wanted] language in its main region: en-US, de-DE, fr-FR. */
     private fun mainRegion(): String {
         val l = wanted().language
         return if (l == "en") "en-US" else "$l-${l.uppercase(Locale.ROOT)}"
@@ -443,7 +398,6 @@ class Speech(
 
     private fun Bundle.best() = getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull().orEmpty()
 
-    /** Listens to one recognizer; callbacks from one that's been replaced are ignored. */
     private inner class Listener(
         private val r: SpeechRecognizer,
     ) : RecognitionListener {
@@ -476,7 +430,6 @@ class Speech(
                     } else {
                         fail(code, R.string.prompt_speech_failed)
                     }
-                // Silence or nothing understood: fine while the button is held.
                 // A segment can end so after partial results, the Pixel's recognizer for one: those words stay.
                 SpeechRecognizer.ERROR_NO_MATCH, SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> {
                     finished = join(finished, partial)
@@ -517,13 +470,11 @@ class Speech(
             }
         }
 
-        /** [message] may show the recognizer's error [code]. */
         private fun fail(
             code: Int,
             @StringRes message: Int,
         ) {
             Log.w(TAG, "speech recognition failed ($code)")
-            // Keep what was already recognized; the error is only worth showing when there's nothing.
             if (text.isBlank()) error = context.getString(message, code)
             finish()
         }
@@ -565,13 +516,11 @@ class Speech(
     companion object {
         private const val TAG = "speech"
 
-        /** Whether the phone has a speech recognizer at all: on-device, or the default one. */
         fun available(context: Context) = ParakeetModel.used(context, Locale.getDefault()) || onDeviceAvailable(context) || regularService(context) != null || canSpeakNow(context)
 
         /**
-         * The recognizer to listen with, other than Google's on-device one: the phone's pick, else any real one. Real
-         * ones say so with their android.speech meta-data; FUTO Voice Input has a stand-in without, that answers
-         * nothing, and Android makes it the phone's pick when it's the only one. Null for none.
+         * Real recognizers say so with their android.speech meta-data; FUTO Voice Input has a stand-in without, that
+         * answers nothing, and Android makes it the phone's pick when it's the only one.
          */
         private fun regularService(context: Context): ComponentName? {
             val real =
@@ -583,17 +532,14 @@ class Speech(
             return picked(context)?.takeIf { it in real } ?: real.firstOrNull()
         }
 
-        /** The recognizer picked in the phone's settings, if it can be read. */
         private fun picked(context: Context) =
             runCatching { Settings.Secure.getString(context.contentResolver, "voice_recognition_service") }
                 .getOrNull()
                 ?.let(ComponentName::unflattenFromString)
 
-        /** Whether a speech app has a "speak now" screen, for [speakNow]. */
         private fun canSpeakNow(context: Context) =
             Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).resolveActivity(context.packageManager) != null
 
-        /** Hands what the speak-now screen heard, null for nothing, to the Speech that opened it. */
         fun spoken(heard: String?) {
             val deliver = speakingNow ?: return
             speakingNow = null
@@ -616,10 +562,6 @@ class Speech(
             return runCatching { context.packageManager.getServiceInfo(component, 0).isEnabled && context.packageManager.getApplicationInfo(component.packageName, 0).enabled }.getOrDefault(false)
         }
 
-        /**
-         * Whether the phone's recognizer is one picked over Google's (Transcribro, Kõnele): that's used then, not Google's
-         * on-device one. Google's on-device one is only preferred to its own Speech Services, for the beeps.
-         */
         private fun pickedOther(context: Context): Boolean {
             val app = regularService(context)?.packageName ?: return false
             return !app.startsWith("com.google.")
@@ -630,28 +572,21 @@ class Speech(
 
         private const val RETRY_MS = 300L
 
-        /**
-         * How long one held session asks to last; [stop] ends it sooner, and [next] starts another after. Google's
-         * recognizers take at most 5 minutes, and ignore more, segments and all.
-         */
+        /** Google's recognizers take at most 5 minutes, and ignore more, segments and all. */
         private const val SESSION_MS = 5 * 60 * 1000
 
-        /** The launcher's own names, said to agents: see [RecognizerIntent.EXTRA_BIASING_STRINGS]. */
         private val BIASING = arrayListOf("omalauncher", "Omarchy", "owl")
 
         /** Google's own extra, in both its recognizers, for no start and end beeps. */
         private const val MUTE_BEEPS = "com.google.recognition.extra.MUTE_AUDIO_BEEPS"
 
-        /** How long a recognizer gets to say which languages it knows before it listens for the default one. */
         private const val SUPPORT_WAIT_MS = 2000L
 
-        /** [language] for each kind of recognizer, on-device or not, and wanted language, once asked: the same for every Speech. */
         private val languages = HashMap<Pair<Boolean, String>, String?>()
 
-        /** Languages, for each kind of recognizer, that Speech Services has no offline model for: recognized online. */
         private val online = HashSet<Pair<Boolean, String>>()
 
-        /** The one started last: the phone has one microphone, and a second recognizer would get nothing. */
+        /** The phone has one microphone, and a second recognizer would get nothing. */
         private var active: Speech? = null
     }
 }
