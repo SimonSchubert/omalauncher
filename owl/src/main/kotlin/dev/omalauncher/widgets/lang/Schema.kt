@@ -41,7 +41,7 @@ internal val KINDS: Map<String, Kind> =
         "Browser" to Kind(setOf("url", "js", "zoom"), Children.NONE),
         // owl 4: input.
         "Slider" to Kind(setOf("value", "min", "max", "step", "color", "track", "live"), Children.NONE),
-        "Input" to Kind(setOf("text", "placeholder", "color", "fontSize", "clear", "focus", "underline", "password", "lines"), Children.NONE),
+        "Input" to Kind(setOf("text", "placeholder", "color", "fontSize", "font", "clear", "focus", "underline", "password", "lines"), Children.NONE),
         // owl 10: a menu over everything else, next to the node that holds it.
         "Popup" to Kind(setOf("position", "gap", "align"), Children.UI),
     )
@@ -208,7 +208,9 @@ internal val SINCE =
         // owl 25: the battery of the Bluetooth device media plays on, once a tap has allowed Bluetooth.
         mapOf("volume(\"request\")" to 25) +
         // owl 26: talking to the agent in Voice about an owl app, to change it.
-        mapOf("appAction(\"voice\")" to 26)
+        mapOf("appAction(\"voice\")" to 26) +
+        // owl 29: a field in a font other than the launcher's, as a Text's, so what's typed looks as it does once shown.
+        mapOf("Input.font" to 29)
 
 /** The level from which a file that shows a right-to-left language's `strings` set is laid out right to left; see [Program.rtl]. */
 internal const val RTL_LEVEL = 27

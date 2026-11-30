@@ -1196,6 +1196,18 @@ class LangTest {
         assertTrue(compileError("widget {\n meta { owl: 9 }\n Input { underline: false } }").contains("Input.underline needs owl 10"))
     }
 
+    @Test fun inputsTakeAFontFromOwl29() {
+        val p =
+            Compiler.compile(
+                "widget {\n meta { owl: 29 }\n asset mono = base64\"AAEAAA==\"\n Input { font: mono; lines: 12 }\n" +
+                    " Input { font: serif }\n Input { font: \"https://x.test/JetBrainsMono.ttf\" } }",
+            )
+        // A font from the web is listed as a Text's is.
+        assertEquals(listOf("font GET https://x.test/JetBrainsMono.ttf"), p.commands)
+        assertTrue(compileError("widget {\n meta { owl: 28 }\n Input { font: serif } }").contains("Input.font needs owl 29"))
+        assertTrue(compileError("widget {\n meta { owl: 29 }\n Input { font: \"http://x.test/a.ttf\" } }").contains("https only"))
+    }
+
     @Test fun popupsNeedOnDismissAndOwl10() {
         val ok = "widget {\n meta { owl: 10 }\n state open = false\n Box { Text { text: \"x\"; onTap: open = true }\n Popup { visible: open; position: above; onDismiss: open = false\n Text { text: \"y\" } } } }"
         Compiler.compile(ok)
