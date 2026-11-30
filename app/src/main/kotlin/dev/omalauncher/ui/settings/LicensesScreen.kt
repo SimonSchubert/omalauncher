@@ -41,9 +41,8 @@ import dev.omalauncher.ui.card
 import dev.omalauncher.ui.keyScrolled
 
 /**
- * What the app ships that others wrote. [license] names a text in assets/licenses; [notice] is
- * the component's copyright line, which MIT and BSD need next to the text. [source] is where the
- * code is: for proot and talloc that's the offer of source their licenses ask for.
+ * MIT and BSD need the copyright line, [notice], next to the text. For proot and talloc, [source] is the offer of
+ * source their licenses ask for.
  */
 private class Component(
     val name: String,
@@ -111,8 +110,7 @@ private val COMPONENTS =
             "Copyright (c) David Heinemeier Hansson",
             "https://github.com/omacom/omarchy",
         ),
-        // libghostty-vt, omaterminal's engine (scripts/fetch-ghostty-vt.sh pins the release), and what its Zig build
-        // compiles into it. Builds without it don't have these, but list them anyway: one list for every build.
+        // libghostty-vt (scripts/fetch-ghostty-vt.sh pins the release) and what its Zig build compiles into it.
         Component(
             "libghostty-vt",
             R.string.licenses_use_ghostty,
@@ -181,7 +179,6 @@ private val COMPONENTS =
         Component("JSON-java", R.string.licenses_use_json, "public-domain", "Public Domain.", "https://github.com/stleary/JSON-java"),
     )
 
-/** Third-party notices, opened from settings. Tapping an entry shows its full license text. */
 @Composable
 fun LicensesScreen(onDismiss: () -> Unit) {
     var open by rememberSaveable { mutableStateOf<String?>(null) }
@@ -196,8 +193,6 @@ fun LicensesScreen(onDismiss: () -> Unit) {
             }
             items(COMPONENTS, key = { it.name }) { c ->
                 val expanded = open == c.name
-                // Only its header opens and closes it: keys go from there into what it shows, which a tap target around
-                // it all would keep them out of.
                 Column(Modifier.card()) {
                     Row(Modifier.clickable { open = if (expanded) null else c.name }, verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {

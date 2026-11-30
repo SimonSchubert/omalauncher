@@ -29,7 +29,6 @@ import dev.omalauncher.ui.card
 import dev.omalauncher.ui.passesKeys
 import dev.omalauncher.ui.takesPassedKeys
 
-/** Install and launch coding agents (Claude Code, OpenCode, Codex, Grok, ...). */
 @Composable
 fun AgentsScreen(
     runtime: Runtime,
@@ -73,7 +72,6 @@ private fun AgentRow(
     ) {
         ActionsRow(
             actions = {
-                // Keys on install or remove wait out the job, for what it ends with.
                 when {
                     state is JobState.Working -> BasicText("${stringResource(state.action)}…", style = Mono.copy(color = Palette.accent))
                     installed -> {
