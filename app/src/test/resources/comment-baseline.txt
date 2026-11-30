@@ -147,7 +147,7 @@
 9 app/src/main/kotlin/dev/omalauncher/ui/terminal/NativeTerminalView.kt
 3 app/src/main/kotlin/dev/omalauncher/ui/terminal/TerminalLook.kt
 3 app/src/main/kotlin/dev/omalauncher/ui/terminal/TerminalWindows.kt
-140 app/src/main/kotlin/dev/omalauncher/ui/voice/VoiceScreen.kt
+14 app/src/main/kotlin/dev/omalauncher/ui/voice/VoiceScreen.kt
 4 app/src/main/kotlin/dev/omalauncher/upgrade/AppVersion.kt
 26 app/src/main/kotlin/dev/omalauncher/upgrade/ManagedFiles.kt
 9 app/src/main/kotlin/dev/omalauncher/upgrade/Provisioner.kt
