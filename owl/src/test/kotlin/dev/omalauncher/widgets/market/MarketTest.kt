@@ -291,6 +291,16 @@ class MarketTest {
         assertTrue(Review("widgets/simon/disk/widget.owl", good).entry(null).screensFor("nord").isEmpty())
     }
 
+    @Test fun aWidgetsScreensHideFromLaunchersThatWouldSqueezeThem() {
+        val screens = mapOf(Catalog.DEFAULT_THEME to listOf("widgets/simon/disk/screens/2/${Catalog.DEFAULT_THEME}.webp"))
+        val e = Review("widgets/simon/disk/widget.owl", good).entry(null).copy(screens = screens)
+        val widgets = Catalog.write(listOf(e), "now")
+        assertTrue("\"${Catalog.WIDGET_SCREENS}\"" in widgets && "\"screens\"" !in widgets)
+        assertEquals(screens, Catalog.parse(widgets).single().screens)
+        val apps = Catalog.write(listOf(e), "now", "apps")
+        assertTrue("\"screens\"" in apps && "\"${Catalog.WIDGET_SCREENS}\"" !in apps)
+    }
+
     private val face =
         """
         face "manga" {

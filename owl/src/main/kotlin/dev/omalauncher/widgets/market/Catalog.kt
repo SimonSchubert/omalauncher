@@ -47,7 +47,7 @@ data class CatalogEntry(
     val icon: String? = null,
     /** Path of an app's image icon (its `icon:` asset) relative to the catalog, written out by the store's CI. */
     val iconFile: String? = null,
-    /** An app's other screens after its preview, drawn in each Omarchy theme, by theme name (paths relative to the catalog). */
+    /** An app's other screens after its preview, or a widget's screen { }, drawn in each Omarchy theme, by theme name (paths relative to the catalog). */
     val screens: Map<String, List<String>> = emptyMap(),
     /**
      * A face's other pages, from page 2 on, installed beside [path] to its right; their pictures are its [screens].
@@ -173,7 +173,7 @@ object Catalog {
             icon = s("icon"),
             iconFile = s("iconFile"),
             screens =
-                (f["screens"] as? Obj)?.fields.orEmpty().mapValues { (_, v) -> (v as? Lst)?.items.orEmpty().mapNotNull { (it as? Str)?.v } }
+                ((f[WIDGET_SCREENS] ?: f["screens"]) as? Obj)?.fields.orEmpty().mapValues { (_, v) -> (v as? Lst)?.items.orEmpty().mapNotNull { (it as? Str)?.v } }
                     .filterValues { it.isNotEmpty() },
             pages = pages,
             elo = f["elo"]?.num()?.toInt(),
@@ -235,6 +235,12 @@ object Catalog {
         models: Map<String, Map<String, Int>>,
     ): Map<String, Int> = models.mapNotNull { (model, elos) -> elos[id]?.let { model to it } }.toMap()
 
+    /**
+     * A widget's screens, under their own key: launchers up to 1.14.0 read `screens` for widgets too and squeeze
+     * each picture into the tile's shape, so they mustn't see them. Apps and faces keep `screens`.
+     */
+    const val WIDGET_SCREENS = "widgetScreens"
+
     /** A catalog of [entries]: index.json lists widgets under `widgets`, apps.json apps under `apps`. */
     fun write(
         entries: List<CatalogEntry>,
@@ -265,7 +271,7 @@ object Catalog {
             e.icon?.let { sb.append(",\n      \"icon\": ${q(it)}") }
             e.iconFile?.let { sb.append(",\n      \"iconFile\": ${q(it)}") }
             if (e.screens.isNotEmpty()) {
-                sb.append(",\n      \"screens\": {")
+                sb.append(",\n      ${q(if (list == "widgets") WIDGET_SCREENS else "screens")}: {")
                 sb.append(e.screens.entries.joinToString(",") { (t, l) -> "\n        ${q(t)}: [${l.joinToString(", ") { q(it) }}]" })
                 sb.append("\n      }")
             }
