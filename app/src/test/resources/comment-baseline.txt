@@ -60,10 +60,9 @@
 11 app/src/main/kotlin/dev/omalauncher/linux/Shell.kt
 9 app/src/main/kotlin/dev/omalauncher/linux/SystemUpdates.kt
 16 app/src/main/kotlin/dev/omalauncher/linux/TerminalFont.kt
-24 app/src/main/kotlin/dev/omalauncher/net/Announcements.kt
-11 app/src/main/kotlin/dev/omalauncher/net/Http.kt
-6 app/src/main/kotlin/dev/omalauncher/net/LocalNetwork.kt
-67 app/src/main/kotlin/dev/omalauncher/net/WebSocket.kt
+8 app/src/main/kotlin/dev/omalauncher/net/Announcements.kt
+7 app/src/main/kotlin/dev/omalauncher/net/Http.kt
+8 app/src/main/kotlin/dev/omalauncher/net/WebSocket.kt
 20 app/src/main/kotlin/dev/omalauncher/storage/LauncherData.kt
 51 app/src/main/kotlin/dev/omalauncher/storage/PhoneFolders.kt
 8 app/src/main/kotlin/dev/omalauncher/storage/PhoneStorage.kt
@@ -217,9 +216,8 @@
 3 app/src/test/kotlin/dev/omalauncher/linux/ProcStatNativeTest.kt
 1 app/src/test/kotlin/dev/omalauncher/linux/SystemUpdatesTest.kt
 5 app/src/test/kotlin/dev/omalauncher/linux/TerminalFontTest.kt
-5 app/src/test/kotlin/dev/omalauncher/net/AnnouncementsTest.kt
-7 app/src/test/kotlin/dev/omalauncher/net/WebSocketAutobahnTest.kt
-7 app/src/test/kotlin/dev/omalauncher/net/WebSocketConnectTest.kt
+3 app/src/test/kotlin/dev/omalauncher/net/WebSocketAutobahnTest.kt
+2 app/src/test/kotlin/dev/omalauncher/net/WebSocketConnectTest.kt
 1 app/src/test/kotlin/dev/omalauncher/system/AppLanguageTest.kt
 3 app/src/test/kotlin/dev/omalauncher/terminal/TerminalKeyboardTest.kt
 3 app/src/test/kotlin/dev/omalauncher/terminal/TerminalSessionTest.kt
