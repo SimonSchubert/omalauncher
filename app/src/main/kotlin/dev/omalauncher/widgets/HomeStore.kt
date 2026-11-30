@@ -9,12 +9,7 @@ import dev.omalauncher.theme.Toml
 import dev.omalauncher.upgrade.SyncedFile
 import java.io.File
 
-/**
- * Home's layout as layout.toml ([HomeFile]), which Linux sees as ~/.config/omalauncher/home/layout.toml: every
- * change on the phone writes it, and an agent or the user editing it moves home. [WidgetLayout] and [Shortcuts] stay
- * what home draws from, and keep their own saved copies for a launcher before this file; the file wins when they
- * differ. Nothing is written or read before the widgets first load, as until then widget pages aren't known.
- */
+/** [WidgetLayout] and [Shortcuts] keep their own saved copies for a launcher before layout.toml; the file wins when they differ. */
 @MainThread
 class HomeStore(
     context: Context,
@@ -25,7 +20,7 @@ class HomeStore(
     private val layout get() = engine.layout
     private val shortcuts get() = engine.shortcuts
 
-    /** The file's keys; the ones this launcher doesn't know are written back as they were. */
+    /** Keys this launcher doesn't know are written back as they were. */
     private var table: Map<String, Any> = emptyMap()
 
     private val synced =
@@ -34,10 +29,8 @@ class HomeStore(
             Toml.write(table, HomeFile.HEADER)
         }
 
-    /** What errors.txt says, for home to show. */
     val errors get() = synced.errors
 
-    /** Holds the hash of the text last written, to tell at the start whether anyone edited the file since; see [loaded]. */
     private val prefs = LauncherData.prefs(context)
 
     init {
@@ -46,24 +39,19 @@ class HomeStore(
 
     private var ready = false
 
-    /** Taking in the file: the moves it makes are the file's, not changes to write back. */
     private var applying = false
 
-    /** Home changed on the phone; the file follows a moment later. */
     fun changed() {
         if (ready && !applying) synced.save()
     }
 
-    /** Called once the widgets have loaded: takes in the file, or writes it from what the launcher had saved before it. */
     fun loaded() {
         if (ready) return
         val text = synced.open()
         ready = true
         when {
             text == null -> synced.create()
-            // Just as the launcher last wrote it: no one edited it, so it says nothing the saved layout doesn't, which
-            // may be newer (the app stopped before a save went out, or a launcher before this file ran in between).
-            // The saved layout stays, and the file follows it.
+            // Unedited since the launcher wrote it: the saved layout may be newer (a launcher before this file ran in between).
             hash(text) == prefs.getString(WRITTEN, null) -> {
                 table = runCatching { Toml.parse(text) }.getOrDefault(emptyMap())
                 synced.setProblems(emptyList())
@@ -74,12 +62,10 @@ class HomeStore(
         synced.start { read(it, atStart = false) }
     }
 
-    /** Takes in the file's [text]; a file that doesn't parse moves nothing and isn't saved over. */
     private fun read(
         text: String,
         atStart: Boolean,
     ) {
-        // Deleted, or emptied: written again from home as it is.
         if (text.isBlank()) {
             synced.readable = true
             synced.setProblems(emptyList())
@@ -105,27 +91,21 @@ class HomeStore(
         val decoded = HomeFile.decode(parsed, layout.columnsOf(Screen.MAIN), layout::columnsOf)
         val problems = ArrayList(decoded.problems)
         val gone = apply(decoded.layout, problems)
-        // A screen's own section places its tiles there; which apps are on home is the main pages' say. A section taken
-        // out of the file forgets that screen's layout, so it starts from the main pages again.
         for (screen in Screen.entries) {
             if (screen == Screen.MAIN) continue
             val section = decoded.screens[screen]
             if (section != null) applyOn(screen, section, problems) else if (layout.has(screen)) layout.reset(screen)
         }
-        // At the start, a widget deleted while the launcher was off isn't a mistake in the file: it's left out, quietly.
         if (atStart && gone) problems.removeAll { it.endsWith(MISSING) }
         synced.setProblems(problems)
-        // Cells on another grid than home's were moved onto it: the file says so, rather than which grid it was.
         if ((atStart && gone) || decoded.screens.any { (screen, l) -> l.columns != layout.columnsOf(screen) }) synced.save()
     }
 
-    /** Home on [screen] as the file has it now, from what home draws there. */
     private fun snapshot(screen: Screen): HomeLayout {
         val pages = ArrayList<PageEntry>()
         val byPage = engine.itemsByPageOn(screen)
         for (page in byPage.keys.sorted()) {
             val items = byPage.getValue(page)
-            // A face sharing its page with tiles is on its way to a page of its own; it goes before them.
             for (item in items) if (item is WidgetItem && item.isFace) pages += FacePage(item.key)
             val tiles =
                 items
@@ -144,11 +124,6 @@ class HomeStore(
         return HomeLayout(layout.columnsOf(screen), pages)
     }
 
-    /**
-     * Puts home on [screen], another than the main one, as its [section] says: each tile the main pages pinned on the page
-     * and in the cell the section gives it there. A tile the section leaves out keeps its place there; one it names that
-     * isn't on home at all is noted in [problems], not pinned (the main pages decide what's on home).
-     */
     private fun applyOn(
         screen: Screen,
         section: HomeLayout,
@@ -163,7 +138,6 @@ class HomeStore(
         val cells = HashMap<String, Cell?>()
         val prefix = "${screen.key}."
 
-        /** The item the file's [tile] names, on home already; null, noted, when it isn't. */
         fun item(
             tile: Tile,
             where: String,
@@ -216,10 +190,6 @@ class HomeStore(
         }
     }
 
-    /**
-     * Puts home as [file] says, noting what it couldn't in [problems]. Widgets the file leaves out stay where they are;
-     * apps it leaves out come off home. Returns whether it named widgets that aren't there.
-     */
     private fun apply(
         file: HomeLayout,
         problems: MutableList<String>,
@@ -235,7 +205,6 @@ class HomeStore(
         val cells = HashMap<String, Cell?>()
         val known = shortcuts.items.associateBy { it.key }
 
-        /** Whether [name] goes on [page]. */
         fun widget(
             name: String,
             page: Int,
@@ -295,7 +264,6 @@ class HomeStore(
                                 size = 1 to 1
                             }
                             is FolderTile -> {
-                                // Same folder as before when it holds the same first app, so it keeps its key.
                                 val first = tile.apps.firstNotNullOfOrNull(::shortcutKey)
                                 val folder = first?.let { known[it] }?.folder ?: ("folder:" + System.currentTimeMillis().toString(36) + "-$i-$j")
                                 val members = tile.apps.mapNotNull { app(it, page, folder, at) }
@@ -314,7 +282,6 @@ class HomeStore(
 
         applying = true
         try {
-            // The main screen's, said so: the file may come in while home is on the cover screen.
             for ((spec, page) in widgets) if (layout.page(spec.file.name, Screen.MAIN) != page) engine.moveToPage(WidgetItem(spec), page, Screen.MAIN)
             shortcuts.replace(apps, folders)
             for ((key, cell) in cells) if (cell == null) layout.clearCell(key, Screen.MAIN) else layout.set(key, cell, Screen.MAIN)
@@ -325,8 +292,6 @@ class HomeStore(
         return gone
     }
 
-    /** [c] from the file's grid of [from] columns on this one's [to]; a tile without a size in the file keeps [size]. */
-    /** A widget's size on [screen]: its cell's there, else the size it asks for, else half the [cols] by 3. */
     private fun sizeOf(
         key: String,
         screen: Screen,
@@ -334,10 +299,6 @@ class HomeStore(
         cols: Int,
     ): Pair<Int, Int> = layout.cell(key, screen)?.let { it.w to it.h } ?: specs[key]?.size ?: (cols / 2 to 3)
 
-    /**
-     * The cell the file gives a tile of [size] ([cell], written for [from] columns) on the [to]-column grid, added to
-     * [taken]; null, for the first free spot, when it gives none or it doesn't fit, which is noted in [problems] at [at].
-     */
     private fun cell(
         cell: Cell?,
         size: Pair<Int, Int>,
@@ -368,10 +329,6 @@ class HomeStore(
         return sized.rescaled(from, to)
     }
 
-    /**
-     * A shortcut's key as the file writes it: an Android app in the launcher's own profile by its package alone when
-     * that's its only one in the drawer, otherwise by its activity (and `@profile`); the others with their prefix.
-     */
     private fun fileKey(key: String): String {
         if (!key.startsWith(APP)) return key
         val app = key.removePrefix(APP)
@@ -381,7 +338,6 @@ class HomeStore(
         return if (drawer.size == 1 && drawer[0].key == app) pkg else app
     }
 
-    /** The shortcut key the file's [name] stands for, or null when there's no such app. */
     private fun shortcutKey(name: String): String? {
         val n = name.trim()
         if (PREFIXES.any { n.startsWith(it) }) return n
@@ -390,7 +346,6 @@ class HomeStore(
         return shortcuts.items.firstOrNull { it.key.startsWith(APP) && it.profile == null && it.component?.packageName == n }?.key
     }
 
-    /** A shortcut for an app the file pins that home didn't have yet; null when it isn't on the phone. */
     private fun newShortcut(key: String): Shortcut? =
         when {
             key.startsWith(APP) -> runtime.androidApps.apps.firstOrNull { APP + it.key == key }?.let { Shortcut(key, 1, it.label, component = it.component, profile = it.profile) }
@@ -407,7 +362,6 @@ class HomeStore(
         const val FILE = "layout.toml"
         const val ERRORS = "errors.txt"
 
-        /** Where Linux sees [FILE], relative to the guest home. */
         const val GUEST_DIR = ".config/omalauncher/home"
 
         private const val WRITTEN = "home_layout_written"
