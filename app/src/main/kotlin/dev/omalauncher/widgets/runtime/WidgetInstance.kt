@@ -528,15 +528,11 @@ class WidgetInstance(
         // sound(...), a trigger does it only while the app or screen is open.
         val key = args.firstOrNull().textOrNull()
         if ((name == "ask" || name == "open" || (name == "calendar" && key == "open")) && inTrigger && !foreground()) return report("$name(...) in a trigger works only while the app or screen is open")
-        // Keys go to whatever window has the keyboard: only from a touch, never on a timer or a fetched value. Or from
-        // what the user just said, to this widget's dictation a tap started: on said.final { typeText(value) }.
         if ((name == "pressKey" || name == "typeText" || name == "latch") && inTrigger && !byDictation) {
             return report("$name(...) works in handlers like onPress, or in on said.final for what android.speech heard, not in another trigger")
         }
         if (name == "pickImages" && inTrigger) return report("pickImages() works in onTap, not in a trigger")
-        // A permission dialog, like the microphone's, only for a touch.
         if (name in ASKS && key == "request" && inTrigger) return report("$name(\"request\") works in onTap, not in a trigger")
-        // The microphone, like the keys, only from a touch; stopping it from anywhere.
         if (name == "speech" && inTrigger && key !in SPEECH_ANYWHERE) return report("speech(\"$key\") works in onTap, not in a trigger")
         if (name == "speech") return key?.let { services.speech(this, it) } ?: Unit
         if (name == "pressKey" && key != null && KeyNames.combo(key) == null) return report("pressKey(\"$key\") names no key; ${KeyNames.help}")
@@ -641,7 +637,6 @@ class WidgetInstance(
         }
     }
 
-    /** An error about a request could quote a secret, as it is or as enc(...) put it in the URL; this goes to logcat and to Linux. */
     private fun withoutSecrets(message: String) =
         secrets.fold(message) { m, i ->
             val v = read(i).textOrNull().orEmpty()
@@ -666,8 +661,6 @@ class WidgetInstance(
         program.globals.forEachIndexed { i, g ->
             if (g is Global.Source || g is Global.State || g is Global.Sampled) {
                 val j = old.program.globals.indexOfFirst { it.name == g.name && it::class == g::class }
-                // A secret only stays a secret, sent to the same servers; otherwise an edit could show it, or
-                // a plain state set by owl-send could become one.
                 val wasSecret = (old.program.globals.getOrNull(j) as? Global.State)?.secret == true
                 val isSecret = (g as? Global.State)?.secret == true
                 if ((wasSecret || isSecret) && (wasSecret != isSecret || old.program.secretHosts[g.name] != program.secretHosts[g.name])) return@forEachIndexed
@@ -1074,7 +1067,6 @@ class WidgetInstance(
             val states = program.globals.filterIsInstance<Global.State>().joinToString { it.name }
             return if (i < 0) "no state '$name' (states: ${states.ifEmpty { "none" }})" else "'$name' isn't a state, so it can't be set (states: ${states.ifEmpty { "none" }})"
         }
-        // Only typed in on the phone, so a script can't swap in a token of its own.
         if ((program.globals[i] as Global.State).secret) return "'$name' is a secret, so it can't be set from outside"
         write(i, value)
         refresh()
