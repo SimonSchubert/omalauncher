@@ -1495,6 +1495,25 @@ class LangTest {
         assertEquals(listOf("sees calendar event titles, times and locations; check nothing sends them elsewhere"), Review.risks(p.commands).map { it.removePrefix("command ").substringBefore(": ") })
     }
 
+    @Test fun androidAppReadsWhatAnAppShares() {
+        val src = "widget {\n meta { owl: 29 }\n source fin = android.app(\"app.centsible.budget\")\n Text { text: fin.status == \"ok\" ? fin.data.spent : \"allow\"; onTap: url(fin.allow) } }"
+        val p = Compiler.compile(src)
+        val s = p.globals.single() as Global.Source
+        assertEquals("android.app", s.kind)
+        assertEquals(Str("app.centsible.budget"), s.arg!!.const)
+        assertEquals(listOf("read what app.centsible.budget shares with launchers, once you allow it there"), p.commands)
+        assertEquals(
+            listOf("reads what another app on the phone shares with launchers (its own data, like balances or scores); check nothing sends it elsewhere"),
+            Review.risks(p.commands).map { it.removePrefix("command ").substringBefore(": ") },
+        )
+        assertTrue(compileError(src.replace("owl: 29", "owl: 28")).contains("android.app needs owl 29"))
+        // The package is written out, so the store can name the app, and looks like one.
+        assertTrue(compileError(src.replace(" Text {", " state p = \"a.b\"\n Text {").replace("(\"app.centsible.budget\")", "(p)")).contains("written out"))
+        assertTrue(compileError(src.replace("app.centsible.budget", "centsible")).contains("isn't an Android package name"))
+        assertTrue(compileError(src.replace("(\"app.centsible.budget\")", "()")).contains("takes one app's package"))
+        assertTrue(compileError(src.replace("budget\")", "budget\") every 5m")).contains("takes no every"))
+    }
+
     @Test fun bluetoothBatteryAskedForOnATap() {
         val src = "widget {\n meta { owl: 25 }\n source v = android.volume\n Text { text: v.output.battery != null ? \"${'$'}{v.output.name} · ${'$'}{v.output.battery}%\" : v.output.name; onTap: volume(\"request\") } }"
         val p = Compiler.compile(src)

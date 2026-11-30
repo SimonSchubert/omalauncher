@@ -208,7 +208,9 @@ internal val SINCE =
         // owl 25: the battery of the Bluetooth device media plays on, once a tap has allowed Bluetooth.
         mapOf("volume(\"request\")" to 25) +
         // owl 26: talking to the agent in Voice about an owl app, to change it.
-        mapOf("appAction(\"voice\")" to 26)
+        mapOf("appAction(\"voice\")" to 26) +
+        // owl 29: what an Android app shares with launchers, through its own provider (docs/APP_DATA.md).
+        mapOf("android.app" to 29)
 
 /** The level from which a file that shows a right-to-left language's `strings` set is laid out right to left; see [Program.rtl]. */
 internal const val RTL_LEVEL = 27
@@ -367,6 +369,9 @@ val SPEECH_ANYWHERE = setOf("stop", "cancel")
  * the finger lifts, or a trigger, so a widget can't ask on its own. The compiler and WidgetInstance both check.
  */
 val ASKS = setOf("location", "calendar", "airpods", "volume")
+
+/** An Android package name, as android.app("…") takes it: two or more parts, each starting with a letter. */
+internal val PACKAGE = Regex("""[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z][A-Za-z0-9_]*)+""")
 
 /** Data from the phone and the launcher; device is fixed, system, network and power are polled, the rest update as they change. */
 internal val ANDROID = setOf("battery", "device", "media", "notifications", "volume", "system", "network", "power", "sim", "alarm", "modes", "apps", "agents", "recent", "drawer", "modifiers", "speech", "location", "airpods", "calendar", "motion", "strip")
