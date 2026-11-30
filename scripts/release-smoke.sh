@@ -2,13 +2,10 @@
 # Installs a release APK over the launcher on a phone (data kept) and cold-starts it many times,
 # in several languages, failing on any crash, ANR or start that leaves no process.
 #
-# For before an upload to Play. 1.9.0 and 1.9.1 crashed at each start, and the test before their
-# release missed it: it ran a debug build, in a language Parakeet doesn't know, with the Voice
-# settings at their defaults. This script fails on 1.9.0 on an emulator as on a phone, but only
-# with a release build on an install that has Linux and a coding agent Voice can talk to. So run
-# it on a lived-in install: Linux, an agent, and settings that aren't the defaults (a Voice
-# speed, a picked theme, widgets). The APK must be signed with the key of the build that's
-# there; nothing is uninstalled.
+# For before an upload to Play. Run it on a lived-in install: Linux, a coding agent Voice can
+# talk to, and settings that aren't the defaults (a Voice speed, a picked theme, widgets); a
+# crash at start may show only with a release build there (1.9.0 and 1.9.1). The APK must be
+# signed with the key of the build that's there; nothing is uninstalled.
 #
 #   scripts/release-smoke.sh <adb serial> [apk, default the foss release build] [starts per language, default 10]
 set -euo pipefail

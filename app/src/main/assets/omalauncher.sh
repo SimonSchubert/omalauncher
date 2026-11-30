@@ -5,10 +5,8 @@
 # asks. Drops a request into the launcher's inbox and waits.
 # /usr/local/bin/phone, its name until 0.20, runs this too.
 set -u
-# Elsewhere only for OmalauncherScriptTest.
 inbox=${OMALAUNCHER_INBOX:-/run/user/0/phone}
 
-# Asked for, it goes to stdout and exits 0; for wrong arguments, to stderr and exits 2.
 usage() {
   local out=2 code=2
   [ "${1-}" = help ] && out=1 code=0
@@ -174,8 +172,7 @@ id="${EPOCHREALTIME/./}-$$"
 printf '%s\0' "$@" >"$inbox/$id.req"
 
 # The launcher says it has the request (.ack) at once; then it is only slow (AirPods
-# can take a while to link up), and waited for longer. Most answers come within
-# milliseconds: looked for every 10 ms for the first half second, then every 100.
+# can take a while to link up).
 acked=
 ms=0
 while :; do

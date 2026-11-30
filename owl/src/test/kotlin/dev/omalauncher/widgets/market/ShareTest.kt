@@ -77,7 +77,6 @@ class ShareTest {
     }
 
     @Test fun commandsPutTogetherWhileRunningAreRisky() {
-        // A download run as a command: nothing in the file says what it runs.
         val s =
             Shared(
                 """
@@ -97,7 +96,6 @@ class ShareTest {
         assertTrue(s.risks.any { it.contains("can't be shown here: run(…)") })
         assertTrue(s.risks.any { it.contains("fetches a URL") })
         assertTrue(s.risks.any { it.contains("reads a file whose path") })
-        // Fixed text isn't.
         assertTrue(Shared(widget).risks.isEmpty())
         assertTrue(Shared("widget \"x\" { meta { owl: ${Compiler.LEVEL} }\n source k = file(\"~/.ssh/id_ed25519\") optional\n Text { text: k ?? \"\" } }").risks.single().contains("private file"))
     }
@@ -117,7 +115,6 @@ class ShareTest {
     }
 
     @Test fun mostStoreWidgetsFitOneCode() {
-        // A widget the size of the store's median, 1.8 KB, leaves plenty of room.
         assertTrue(Share.fits(Share.link(widget.repeat(4))))
     }
 
@@ -194,7 +191,6 @@ class ShareTest {
             """.trimIndent(),
             Share.format(small),
         )
-        // Scanned, it arrives laid out; a link with the comments arrives as written.
         assertEquals(Share.format(small), Share.decode(Share.encode(small)))
         assertEquals(text, Share.decode(Share.encode(text)))
     }
@@ -207,7 +203,6 @@ class ShareTest {
             val text = Share.prepare(f.readText())
             val small = Share.minify(text)
             val back = Share.format(small)
-            // The same tokens, broken over the same lines: the same program.
             assertEquals(f.name, tokens(text), tokens(small))
             assertEquals(f.name, tokens(text), tokens(back))
             val p = Compiler.compile(back)

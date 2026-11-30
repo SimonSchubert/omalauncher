@@ -16,32 +16,23 @@ import java.io.File
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 
-/**
- * A widget's own fonts by src (owl 10): a TTF or OTF from an asset, a file in this system or the web,
- * loaded off the main thread. A variable font with a weight axis gets a face at each hundred from 100
- * to 900, so `fontWeight` picks a real weight instead of a smeared bold.
- */
 internal class WidgetFonts(
     private val program: Program,
     private val services: Services,
     private val report: (String) -> Unit,
 ) {
-    /** Where loads run; set when the widget starts. */
     var scope: CoroutineScope? = null
 
-    /** Loaded fonts by src, null while loading or when it failed; see [font]. */
     private val fonts = mutableStateMapOf<String, FontFamily?>()
 
-    /** Srcs asked for so far; main thread only. */
+    /** Main thread only. */
     private val requests = HashSet<String>()
 
-    /** The font for [src], or null until it's loaded. Safe to call while drawing: it only reads state. */
     fun font(src: String): FontFamily? {
         if (src !in requests) {
             // Not from inside a draw: that would write state while drawing.
             scope?.launch {
                 if (src in requests) return@launch
-                // A src that changes with data mustn't keep every font it ever named.
                 if (requests.size >= MAX_FONTS) {
                     requests.clear()
                     fonts.clear()
@@ -70,15 +61,14 @@ internal class WidgetFonts(
             "wOFF", "wOF2" -> throw IllegalStateException("is a WOFF web font, which Android can't read; use the TTF or OTF")
             else -> throw IllegalStateException("isn't a TTF or OTF font")
         }
-        // Parsed here, off the main thread, so a damaged file is reported rather than met while text is laid out.
         android.graphics.fonts.Font.Builder(file).build()
-        // A face per weight that Compose picks from by fontWeight; one face alone it makes bold and italic itself.
+        // Compose picks a face per weight by fontWeight; one face alone it makes bold and italic itself.
         val axis = weightAxis(bytes) ?: return FontFamily(Font(file))
         val weights = (100..900 step 100).map { it.coerceIn(axis.first, axis.last) }.distinct()
         return FontFamily(weights.map { w -> Font(file, FontWeight(w), variationSettings = FontVariation.Settings(FontVariation.weight(w))) })
     }
 
-    /** An asset's font as a file, which Android loads fonts from: in the cache, by its content, so each is written once. */
+    /** Android loads fonts from files. */
     private fun kept(bytes: ByteArray): File {
         val file = File(File(System.getProperty("java.io.tmpdir"), "owl-fonts").apply { mkdirs() }, sha256Hex(bytes))
         if (file.length() != bytes.size.toLong()) writeAtomically(file, bytes)
@@ -86,18 +76,13 @@ internal class WidgetFonts(
     }
 
     private companion object {
-        /** Distinct fonts kept per widget. */
         private const val MAX_FONTS = 8
 
-        /** Font files larger than this aren't read. */
         private const val MAX_FILE_BYTES = 8 shl 20
     }
 }
 
-/**
- * The range of a variable font's weight axis, from its fvar table; null for a font without one. In a
- * collection (ttcf) only plain fonts are looked at, so it reads as without.
- */
+/** From the font's fvar table. In a collection (ttcf) only plain fonts are looked at. */
 internal fun weightAxis(bytes: ByteArray): IntRange? {
     val b = ByteBuffer.wrap(bytes).order(ByteOrder.BIG_ENDIAN)
     if (b.getInt(0) == 0x74746366) return null

@@ -49,8 +49,6 @@ class LinuxDns(
         if (!managed(current)) return
         val text = resolvConf(servers, domains)
         if (text == current) return
-        // Written beside and renamed over, so a lookup in Linux never finds the file missing or half
-        // written; the rename also replaces a symlink rather than writing through it.
         runCatching { writeAtomically(file, text.toByteArray()) }
             .onFailure { Log.w(TAG, "can't write ${file.path}", it) }
     }
@@ -61,7 +59,6 @@ class LinuxDns(
         private const val OLD_DEFAULT = "nameserver 8.8.8.8\nnameserver 1.1.1.1\n"
         private val FALLBACK = listOf("8.8.8.8", "1.1.1.1")
 
-        /** Whether the launcher may rewrite a resolv.conf with this content (null: there is none). */
         internal fun managed(current: String?): Boolean = current == null || current == OLD_DEFAULT || current.lines().firstOrNull() == MARKER
 
         /** glibc reads at most three nameservers. Link-local IPv6 needs an interface the guest can't name, so it's left out. */

@@ -1,14 +1,8 @@
 package dev.omalauncher.theme
 
 /**
- * The part of TOML the launcher's files need: `[section]` headers, dotted
- * bare keys, string, number and boolean values, arrays (over several lines if
- * need be), one-line inline tables and `[[name]]` arrays of tables, at the top
- * or one level down in a section (`[[cover.page]]`), with comments. Keys come
- * out flattened ("widgets.gaps-in", "cover.page"), in file order. Quoted keys,
- * multi-line strings, dates and deeper `[[a.b.c]]` aren't anything these files
- * hold, so they're errors; that way whatever [parse] reads, [write] writes
- * back readably.
+ * Quoted keys, multi-line strings, dates and deeper `[[a.b.c]]` are errors, so
+ * whatever [parse] reads, [write] writes back readably.
  */
 object Toml {
     class Error(
@@ -17,11 +11,9 @@ object Toml {
     ) : Exception("line $line: $message")
 
     private val BARE_KEY = Regex("[A-Za-z0-9_-]+")
-    /** Control characters without a short escape; [format] writes them as \uXXXX. */
     private val CONTROL = Regex("[\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f\\u007f]")
     private val NUMBER = Regex("[+-]?(\\d[\\d_]*)(\\.\\d[\\d_]*)?([eE][+-]?\\d+)?")
 
-    /** An array written on one line up to this long; longer, or holding tables, it takes a line per value. */
     private const val LINE = 80
 
     /**
@@ -43,7 +35,6 @@ object Toml {
 
         private fun next(): Char = text[i++].also { if (it == '\n') line++ }
 
-        /** Spaces and tabs. */
         private fun blanks() {
             while (peek() == ' ' || peek() == '\t') i++
         }
@@ -52,7 +43,6 @@ object Toml {
             if (peek() == '#') while (peek() != null && peek() != '\n') i++
         }
 
-        /** Blanks, comments and line ends: what may come between lines, or between an array's values. */
         private fun gaps() {
             while (true) {
                 blanks()
@@ -61,7 +51,6 @@ object Toml {
             }
         }
 
-        /** What may follow a header or a value on its line: blanks and a comment. */
         private fun endOfLine(after: String) {
             blanks()
             skipComment()
@@ -72,7 +61,6 @@ object Toml {
             }
         }
 
-        /** A bare key up to [end], dotted parts joined with dots; [end] is read too. */
         private fun key(
             end: String,
             missing: String,
@@ -96,7 +84,6 @@ object Toml {
 
         fun document(): LinkedHashMap<String, Any> {
             val out = LinkedHashMap<String, Any>()
-            /** Names of the `[[name]]` arrays, flattened: nothing else may go under them. */
             val arrays = HashSet<String>()
             var table: MutableMap<String, Any> = out
             var section = ""
@@ -108,7 +95,6 @@ object Toml {
                     i += 2
                     val name = key("]]", "missing ]]")
                     if (name.count { it == '.' } > 1) fail("[[$name]]: an array of tables goes at the top or one section down")
-                    // Under a section, the tables' keys stay plain, so a [cover] page reads like a top-level one.
                     if ('.' in name && underArray(name.substringBefore('.'))) fail("[[$name]]: ${name.substringBefore('.')} is an array of tables")
                     val list =
                         if (name in arrays) {
@@ -255,13 +241,6 @@ object Toml {
         }
     }
 
-    /**
-     * [values] as TOML: top-level keys first, then a `[[name]]` per table of a
-     * top-level list of tables, then a section per first key part, in the order
-     * given: its keys under `[section]`, then its own lists of tables ("cover.page")
-     * as `[[cover.page]]`, so a section with pages reads as one piece after home's
-     * own. Whole numbers are written without a fraction.
-     */
     fun write(
         values: Map<String, Any>,
         header: String = "",
@@ -297,7 +276,6 @@ object Toml {
             }
         }
 
-    /** [v] as a TOML value; a [block] value, one on a line of its own, may spread an array over several lines. */
     fun format(
         v: Any,
         block: Boolean = false,

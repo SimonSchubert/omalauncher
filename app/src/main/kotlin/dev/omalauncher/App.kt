@@ -13,7 +13,6 @@ class App : Application() {
 
     override fun onCreate() {
         super.onCreate()
-        // Widgets' meshes are built in C; its library loads when the first one is.
         MeshKernels.kernel = NativeMeshKernel
     }
 
@@ -22,11 +21,10 @@ class App : Application() {
         AppLanguage.load(this, base)
     }
 
-    /** In the language picked in settings, if one is: what the app's context reads its text from. */
     override fun getResources(): Resources = AppLanguage.resources(baseContext, super.getResources())
 
     override fun onConfigurationChanged(newConfig: Configuration) {
-        // Android has set the default Locale back to the phone's; the widgets' callbacks below read it.
+        // Android has set the default Locale back to the phone's.
         AppLanguage.applyDefault()
         super.onConfigurationChanged(newConfig)
     }

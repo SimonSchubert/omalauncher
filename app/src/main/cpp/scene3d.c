@@ -1,7 +1,5 @@
-// The per-triangle work of a 3D scene (owl's Scene3d): a model's points into camera coordinates, its faces culled,
-// lit, fogged, cut at the near plane and projected, and the frame's triangles sorted far to near. A port of the
-// Kotlin in owl/.../widgets/lang/Space3d.kt, which stays the reference and is what runs off the phone; the two give
-// the same numbers (the build turns fused multiply-adds off for that), which SceneNativeTest holds them to.
+// A port of owl's Space3d.kt, which stays the reference and is what runs off the phone; the two give the same numbers,
+// which SceneNativeTest holds them to.
 #include <jni.h>
 #include <stdint.h>
 #include <stdlib.h>
@@ -10,7 +8,6 @@
 
 #define FN(name) Java_dev_omalauncher_widgets_render_SceneNative_##name
 
-// Scene3d's MAX_SCENE_TRIANGLES.
 #define MAX_TRIANGLES 60000
 
 // The floats add() takes, as Scene3d.add (owl's Space3d.kt) fills them.
@@ -41,24 +38,19 @@ enum {
 enum { TWO_SIDED = 1, FOG = 2, OWN_ORDER = 4 };
 
 typedef struct {
-    // Staged triangles: screen x, y of each corner, their colors and uvs, depth and texture.
     int n, cap;
     float *sxy;
     int32_t *cols;
     float *uv;
     float *depth;
     int32_t *tex;
-    // A model's points in camera coordinates.
     int pcap;
     float *px, *py, *pz;
-    // The sort's keys and order, and their other halves.
     int scap;
     uint32_t *key[2];
     int32_t *idx[2];
-    // Runs of triangles with one texture, three ints each: first, count, texture.
     int batches, bcap;
     int32_t *batch;
-    // A model's faces in its tree's order, and the walk's stack.
     int ocap, stcap;
     int32_t *order, *stack;
 } Scene;
@@ -91,7 +83,6 @@ static inline int32_t channel(float v) {
 // Kotlin's maxOf(0f, x), which keeps not-a-number.
 static inline float max0(float x) { return x > 0.0f ? x : (x != x ? x : 0.0f); }
 
-// Projects the corner at src (x, y, d, r, g, b, a, u, v) as corner k of the triangle being staged.
 static inline void project(Scene *s, const float *v, const float *src, int k) {
     int n = s->n;
     float f = v[V_FOCAL] / src[2];
@@ -102,7 +93,6 @@ static inline void project(Scene *s, const float *v, const float *src, int k) {
     s->uv[6 * n + 2 * k + 1] = src[8] * v[V_TEX_H];
 }
 
-// 1 staged, 0 when the scene is full or memory ran out.
 static inline int stage(Scene *s, const float *v, const float *a, const float *b, const float *c, int32_t texIndex) {
     if (s->n >= MAX_TRIANGLES) return 0;
     if (s->n == s->cap && !grow(s)) return 0;
@@ -127,7 +117,6 @@ static int farFirst(const void *pa, const void *pb) {
     return x > y ? -1 : x < y;
 }
 
-// Room in the sort's keys and order for every staged triangle. 0 out of memory.
 static int sortRoom(Scene *s) {
     if (s->n <= s->scap) return 1;
     for (int i = 0; i < 2; i++) {
@@ -140,9 +129,7 @@ static int sortRoom(Scene *s) {
     return s->scap != 0;
 }
 
-// The staged depths from first on far to near, as farFirst orders them: a radix sort of their bits, turned so that
-// they sort as the numbers do, negative ones too. A NaN among them, which Java puts above every number whatever its
-// sign, leaves it to qsort. 0 out of memory.
+// A NaN, which Java's Float.compare puts above every number whatever its sign, leaves the sort to qsort.
 static int sortDepths(Scene *s, int first) {
     int n = s->n - first;
     float *depth = s->depth + first;
@@ -155,7 +142,6 @@ static int sortDepths(Scene *s, int first) {
         }
         uint32_t bits;
         memcpy(&bits, &depth[i], 4);
-        // Far first is the keys from high to low: sorted from low to high here on their complement.
         key[i] = ~(bits ^ (bits >> 31 ? 0xffffffffu : 0x80000000u));
     }
     if (n < 48) {
@@ -194,8 +180,6 @@ static int sortDepths(Scene *s, int first) {
     return 1;
 }
 
-// Bsp.order: the faces of a tree's mesh far to near from eye ex, ey, ez into s->order. 1, 0 out of memory, -1 for a
-// tree that doesn't fit its mesh.
 static int walk(Scene *s, const float *planes, const int32_t *nodes, int count, int triangles, float ex, float ey, float ez) {
     if (count < 1) return -1;
     if (triangles > s->ocap) {
@@ -230,7 +214,6 @@ static int walk(Scene *s, const float *planes, const int32_t *nodes, int count, 
         stack[top++] = -1 - node;
         if (far >= 0) stack[top++] = far;
     }
-    // Every face staged is one of the mesh's; add() reads the first triangles of them.
     return k == triangles ? 1 : -1;
 }
 
@@ -269,7 +252,6 @@ static int add(Scene *s, const float *v, int32_t color, int flags, int32_t texIn
         float da = pz[ia], db = pz[ib], dc = pz[ic];
         if (da < near && db < near && dc < near) continue;
         if (da > far && db > far && dc > far) continue;
-        // All on the outside of one side of the view.
         if (px[ia] > tx * da && px[ib] > tx * db && px[ic] > tx * dc) continue;
         if (-px[ia] > tx * da && -px[ib] > tx * db && -px[ic] > tx * dc) continue;
         if (py[ia] > ty * da && py[ib] > ty * db && py[ic] > ty * dc) continue;
@@ -278,7 +260,6 @@ static int add(Scene *s, const float *v, int32_t color, int flags, int32_t texIn
         float fx = nm[0] * f[0] + nm[1] * f[1] + nm[2] * f[2];
         float fy = nm[3] * f[0] + nm[4] * f[1] + nm[5] * f[2];
         float fz = nm[6] * f[0] + nm[7] * f[1] + nm[8] * f[2];
-        // Turned away from the eye, which is at the camera's origin: its back shows, or nothing.
         int back = fx * px[ia] + fy * py[ia] + fz * pz[ia] >= 0.0f;
         if (back && !twoSided) continue;
         float flip = back ? -1.0f : 1.0f;
@@ -333,7 +314,6 @@ static int add(Scene *s, const float *v, int32_t color, int flags, int32_t texIn
         if (da >= near && db >= near && dc >= near) {
             if (!stage(s, v, corner, corner + 9, corner + 18, texIndex)) return 0;
         } else {
-            // Cut at the near plane: what's left is a triangle or a quad.
             int m = 0;
             for (int k = 0; k < 3; k++) {
                 const float *i = corner + 9 * k, *j = corner + 9 * ((k + 1) % 3);
@@ -352,21 +332,17 @@ static int add(Scene *s, const float *v, int32_t color, int flags, int32_t texIn
             if (m == 4 && !stage(s, v, poly, poly + 18, poly + 27, texIndex)) return 0;
         }
     }
-    // The tree's order stands within the model: its faces take the depths they would have had, nearest last, so
-    // across models the scene still sorts by depth.
     if ((flags & OWN_ORDER) && s->n - first > 1) return sortDepths(s, first);
     return 1;
 }
 
-// The staged triangles far to near into idx[0], ties in the order they came in: a radix sort of the depths' bits,
-// which for the positive numbers depths are sort as the numbers do (and as Kotlin's sort of them as longs does).
+// Ties in the order they came in: the depths are positive, so a radix sort of their bits sorts them as the numbers
+// do, and as Kotlin's sort of them as longs does.
 static int sort(Scene *s) {
     int n = s->n;
     if (!sortRoom(s)) return 0;
     uint32_t *key = s->key[0], *key2 = s->key[1];
     int32_t *idx = s->idx[0], *idx2 = s->idx[1];
-    // Far first is the keys from high to low: sorted from low to high here on their complement, which a stable
-    // sort leaves in coming-in order where depths are the same.
     for (int i = 0; i < n; i++) {
         uint32_t bits;
         memcpy(&bits, &s->depth[i], 4);
@@ -413,7 +389,6 @@ static int sort(Scene *s) {
         idx = idx2;
         idx2 = x;
     }
-    // Three passes: the sorted halves are the other ones now.
     s->key[0] = key;
     s->key[1] = key2;
     s->idx[0] = idx;
@@ -450,7 +425,7 @@ JNIEXPORT void JNICALL FN(reset)(JNIEnv *env, jclass cls, jlong ptr) {
     s->batches = 0;
 }
 
-// Adds a model's triangles; the staged count so far, -1 when the scene is full, -2 for arrays that don't fit the mesh.
+// The staged count so far, -1 when the scene is full, -2 for arrays that don't fit the mesh.
 JNIEXPORT jint JNICALL FN(add)(JNIEnv *env, jclass cls, jlong ptr, jfloatArray jv, jint color, jint flags, jint texIndex, jint triangles,
                                jfloatArray jpoints, jintArray jtris, jfloatArray jfn, jfloatArray jcn, jfloatArray juvs, jintArray jci,
                                jintArray jpalette, jfloatArray jplanes, jintArray jnodes, jfloat ex, jfloat ey, jfloat ez) {
@@ -491,9 +466,9 @@ JNIEXPORT jint JNICALL FN(add)(JNIEnv *env, jclass cls, jlong ptr, jfloatArray j
     return walked < 0 ? -2 : ok ? s->n : -1;
 }
 
-// Sorts the staged triangles far to near into verts, texs and colors, which have room for them (six floats and three
-// colors each), and their runs by texture into batches, three ints each: first, count, texture. The number of runs:
-// when batches is too short for them it's left alone, to be asked for again with a longer one. -1 out of memory.
+// Into verts, texs and colors, which have room for them (six floats and three colors each), and their runs by texture
+// into batches, three ints each: first, count, texture. The number of runs: when batches is too short for them it's
+// left alone, to be asked for again with a longer one. -1 out of memory.
 JNIEXPORT jint JNICALL FN(finish)(JNIEnv *env, jclass cls, jlong ptr, jfloatArray jverts, jfloatArray jtexs, jintArray jcolors,
                                   jintArray jbatches) {
     Scene *s = (Scene *)(intptr_t)ptr;

@@ -14,26 +14,19 @@ import androidx.compose.ui.graphics.painter.Painter
 import com.caverock.androidsvg.SVG
 import kotlin.math.ceil
 
-/** What an `Image` src or `image(...)` decodes to. */
 sealed interface WidgetImage {
-    /** Pixels: a PNG, JPEG or WebP, an app icon or album art. */
     data class Raster(val bitmap: ImageBitmap) : WidgetImage
 
-    /** An SVG, kept as drawing commands: sharp at any size, and a few KB however large it's drawn. */
     class Vector(val picture: Picture) : WidgetImage
 }
 
-/** Whether [bytes] are an SVG: XML starts with '<' (after a BOM or blank space), which no PNG, JPEG or WebP does. */
+/** XML starts with '<' (after a BOM or blank space), which no PNG, JPEG or WebP does. */
 fun isSvg(bytes: ByteArray): Boolean {
     var i = if (bytes.size >= 3 && bytes[0] == 0xEF.toByte() && bytes[1] == 0xBB.toByte() && bytes[2] == 0xBF.toByte()) 3 else 0
     while (i < bytes.size && bytes[i].toInt().toChar().isWhitespace()) i++
     return i < bytes.size && bytes[i] == '<'.code.toByte()
 }
 
-/**
- * An SVG as a [Picture] with the viewBox's proportions, scaled so its longer side is [SVG_SIDE]; it's drawn
- * scaled to wherever it goes. A viewBox comes from width/height when the file has none; with neither, null.
- */
 fun decodeSvg(bytes: ByteArray): Picture? =
     runCatching {
         val svg = SVG.getFromInputStream(bytes.inputStream())
@@ -47,7 +40,6 @@ fun decodeSvg(bytes: ByteArray): Picture? =
         svg.renderToPicture(ceil(box.width() * scale).toInt(), ceil(box.height() * scale).toInt())
     }.getOrNull()
 
-/** Draws [picture] stretched into the rectangle at [x], [y], [w] by [h], colored through [filter] if there is one. */
 fun drawPicture(
     canvas: Canvas,
     picture: Picture,
@@ -71,7 +63,6 @@ fun drawPicture(
     canvas.restoreToCount(save)
 }
 
-/** A [WidgetImage.Vector] for Compose's Image, which scales it by `contentScale` like a bitmap. */
 class PicturePainter(private val picture: Picture) : Painter() {
     private var filter: ColorFilter? = null
     private var alpha = 1f
@@ -93,5 +84,4 @@ class PicturePainter(private val picture: Picture) : Painter() {
     }
 }
 
-/** The longer side of an SVG's [Picture]; only proportions matter, as it's drawn scaled. */
 private const val SVG_SIDE = 1000f

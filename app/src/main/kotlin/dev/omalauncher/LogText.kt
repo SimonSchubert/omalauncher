@@ -7,13 +7,11 @@ package dev.omalauncher
 object LogText {
     private val SCHEME = Regex("^[A-Za-z][A-Za-z0-9+.-]*:")
 
-    /** A guest command: its first word, without the arguments. */
     fun command(
         command: String,
         full: Boolean = BuildConfig.DEBUG,
     ): String = if (full) command else command.trim().substringBefore(' ').substringBefore('\n').substringAfterLast('/')
 
-    /** A URL: its scheme and host, without the user, path, query and fragment. Other text: its scheme, or its length. */
     fun url(
         url: String,
         full: Boolean = BuildConfig.DEBUG,

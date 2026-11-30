@@ -29,12 +29,10 @@ class ExamplesTest {
         for (f in examples) compile(f.name, f.readText())
     }
 
-    /** A warning in a widget the launcher ships is in its .errors file on every phone, where agents read it as something to fix. */
     @Test fun stockWidgetsCompileWithoutWarnings() {
         for (f in examples) assertEquals(f.name, emptyList<String>(), compile(f.name, f.readText()).warnings)
     }
 
-    /** The store's built-in agent tiles. */
     @Test fun agentWidgetsCompile() {
         for (agent in dev.omalauncher.linux.AGENTS) {
             val p = compile(agent.bin, agentWidget(agent))
@@ -42,16 +40,13 @@ class ExamplesTest {
         }
     }
 
-    /** What agents learn the language from: the README and the docs it points to. */
     private val readme = File("src/main/assets/widgets/README.md")
     private val docs = File("src/main/assets/widgets/docs").listFiles { f -> f.extension == "md" }.orEmpty().sortedBy { it.name }
 
-    /** The level the README tells agents this launcher has is the compiler's; it said 23 at level 27. */
     @Test fun readmeNamesTheCurrentLevel() {
         assertTrue(readme.readText().contains("This launcher has ${dev.omalauncher.widgets.lang.Compiler.LEVEL}."))
     }
 
-    /** The docs' samples must compile. */
     @Test fun readmeSamplesCompile() {
         var count = 0
         for (f in listOf(readme) + docs) {
@@ -65,7 +60,6 @@ class ExamplesTest {
         assertTrue(count >= 20)
     }
 
-    /** Agents only use what the docs name: every built-in and handler action is in one of their code spans. */
     @Test fun readmeNamesEveryBuiltinAndAction() {
         val prose = (listOf(readme) + docs).joinToString("\n") { it.readText() }.replace(Regex("```.*?```", RegexOption.DOT_MATCHES_ALL), "")
         val spans = Regex("`([^`]+)`").findAll(prose).map { it.groupValues[1] }.toList()
@@ -74,7 +68,6 @@ class ExamplesTest {
         assertTrue("not in the docs: $missing", missing.isEmpty())
     }
 
-    /** The README's index lists every docs file, and every docs/x.md named anywhere is one. */
     @Test fun docsAreIndexed() {
         assertTrue(docs.size >= 10)
         val index = readme.readText().substringAfter("## The docs\n").substringBefore("\n## ")
@@ -85,7 +78,6 @@ class ExamplesTest {
         assertTrue("named but not there: $missing", missing.isEmpty())
     }
 
-    /** The README's Examples table points agents at files; each must be one this app ships. */
     @Test fun readmeExamplesExist() {
         val section = readme.readText().substringAfter("## Examples\n").substringBefore("\n## ")
         val named = Regex("`((?:examples/)?[\\w-]+?)(?:\\.owl)?`").findAll(section).map { it.groupValues[1] }.filter { it.first().isDigit() || "/" in it || it.startsWith("drawer") || it.startsWith("keybar") }.toList()
@@ -99,7 +91,6 @@ class ExamplesTest {
         assertEquals(listOf("free -b | awk '/Mem:/ {print \$2, \$3}'", "btop"), p.commands)
     }
 
-    /** The fetch tile shows the phone without Linux; its Arch lines wait for it. */
     @Test fun fetchWorksWithoutLinux() {
         val p = Compiler.compile(examples.first { it.name == "20-fetch.owl" }.readText())
         assertTrue(!p.needsLinux)

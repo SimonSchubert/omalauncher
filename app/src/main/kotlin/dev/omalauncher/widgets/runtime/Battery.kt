@@ -12,10 +12,7 @@ import dev.omalauncher.widgets.lang.Str
 import dev.omalauncher.widgets.lang.Value
 import dev.omalauncher.widgets.lang.bool
 
-/**
- * android.battery, and `omalauncher battery`: Android hides the battery from the guest (/sys/class/power_supply), so
- * it's exposed here.
- */
+/** Android hides the battery from the guest (/sys/class/power_supply). */
 fun battery(context: Context): Value {
     val intent = context.registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
     val level = intent?.getIntExtra(BatteryManager.EXTRA_LEVEL, -1) ?: -1

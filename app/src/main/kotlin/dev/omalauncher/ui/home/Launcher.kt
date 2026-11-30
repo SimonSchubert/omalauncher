@@ -97,8 +97,7 @@ fun LauncherRoot(
 ) {
     state.bindScope()
     val ready = runtime.launcherReady
-    // With our live wallpaper active the window is transparent and Android draws the wallpaper behind it. Home draws its
-    // own over the whole window, so the color under it would only be drawn over.
+    // With our live wallpaper active the window is transparent and Android draws the wallpaper behind it.
     val showOwnBackground = !ready || !runtime.themes.liveWallpaperActive && runtime.themes.wallpaper == null
     Box(
         Modifier
@@ -128,7 +127,6 @@ private fun DesktopScreen(
 
     if (!runtime.themes.liveWallpaperActive) {
         runtime.themes.wallpaper?.let { bmp ->
-            // Read while drawing, and in its own layer, so swiping pages only redraws this.
             Canvas(Modifier.fillMaxSize().graphicsLayer()) {
                 val src = wallpaperCrop(bmp.width, bmp.height, size.width.toInt(), size.height.toInt(), state.wallpaperOffset)
                 drawImage(
@@ -141,21 +139,15 @@ private fun DesktopScreen(
             }
         }
     }
-    // A face runs under them, so their bands make way for it.
     if (!state.faceShowing) SystemBarFrames()
     val covered = remember(state) { { state.homeCovered || runtime.widgets.openScreen != null } }
-    // What frosted nodes blur: the background drawn above, or by our live wallpaper, slid as far as the pages.
     val backdrop = remember(runtime, state) { Backdrop({ runtime.themes.background }, { state.wallpaperOffset }) }
     CompositionLocalProvider(LocalHomeCovered provides covered, LocalBackdrop provides backdrop) {
-        // The whole window: a face fills it, and tiles keep clear of the system bars and the bar themselves.
         HomeScreen(runtime, state, Modifier.fillMaxSize())
     }
 
-    // Only whether it shows is read here; the animation itself runs in the layer, without recomposing.
     val panelShown by remember(state) { derivedStateOf { state.drawer.value > 0.01f } }
-    // All the way open: the strip has slid away by then.
     val drawerOpen by remember(state) { derivedStateOf { state.drawer.value >= 1f } }
-    // Closing it forgets the search, like stock drawers: the next swipe up shows every app, not the old results.
     LaunchedEffect(panelShown) { if (!panelShown) state.query = "" }
 
     fun launch(hit: AppHit) {
@@ -168,7 +160,6 @@ private fun DesktopScreen(
         remember(runtime, state, context) {
             AppHandlers(
                 launch = ::launch,
-                // Pins to the page that's showing; the panel closes so the new tile is visible.
                 pin = { hit ->
                     when (hit) {
                         is AppHit.Linux -> runtime.widgets.shortcuts.addLinux(hit.app, state.currentPage)
@@ -183,12 +174,10 @@ private fun DesktopScreen(
                     runtime.androidApps.openInfo(app)
                 },
                 uninstall = { app -> runtime.androidApps.uninstall(app) },
-                // Off home too: its tile would only be a name that opens nothing.
                 remove = { shortcut ->
                     runtime.androidApps.remove(shortcut)
                     runtime.widgets.shortcuts.removeAndroidShortcut(shortcut)
                 },
-                // Opening one leaves the drawer at once, as opening an app does; pinning one closes it to show the new tile, as pin does.
                 shortcuts = { app -> shortcutMenu(runtime, app, page = { state.currentPage }, onOpen = state::closeNow, onPinned = state::close) },
                 edit = { spec ->
                     state.closeNow()
@@ -198,21 +187,17 @@ private fun DesktopScreen(
                     state.closeNow()
                     runtime.editByVoice(spec)
                 },
-                // The same screen a widget is shared from: a link or QR code, or the store.
                 share = { spec ->
                     state.closeNow()
                     state.sharing = spec
                 },
-                // Its file goes to .removed/, as a removed widget's does.
                 removeOwl = { spec -> runtime.widgets.removeWidget(spec) },
             )
         }
 
     LaunchedEffect(handlers) { runtime.widgets.appHandlers = handlers }
 
-    // The drawer is a panel: the one picked for swiping up, drawer.owl, or the stock one, whichever runs first.
     val drawer = runtime.widgets.drawerPanel()
-    // Panels live while they show, so their sources keep up; a panel's close() slides it away.
     val shownPanels by remember(state, drawer) {
         derivedStateOf { setOfNotNull(drawer?.takeIf { state.drawer.value > 0f }, state.pulled?.takeIf { state.pull.value > 0f }) }
     }
@@ -224,33 +209,26 @@ private fun DesktopScreen(
     }
 
     if (panelShown) {
-        // As much as the drawer's own opacity says.
         val opacity = drawer?.let { runtime.widgets.panelInstance(it)?.second?.panelOpacity() } ?: 0.97f
         Box(
             Modifier
                 .fillMaxSize()
                 .graphicsLayer {
                     alpha = state.drawer.value.coerceAtMost(1f)
-                    // Faded as it draws rather than drawn into a buffer of its own first: one color either way, and a
-                    // full-screen buffer each frame of the slide was most of a slow tablet's GPU time.
+                    // A full-screen offscreen buffer each frame of the slide was most of a slow tablet's GPU time.
                     compositingStrategy = CompositingStrategy.ModulateAlpha
                 }
                 .background(Palette.background.copy(alpha = opacity))
-                // A tap on it closes the drawer; keys move between the drawer's apps, not to it.
                 .focusProperties { canFocus = false }
                 .clickable { state.close() }
                 .drawerSwipe(state),
         )
     }
-    // The bar and the panel above it; the keyboard lifts both. Nothing here takes touches while the panel is closed,
-    // except the bar. A phone's landscape folds them into a rail beside the grid, and unfolds them over it, centered.
-    // A widget holding the screen still leaves the bar and the strip drawn and unopenable: they aren't the surface in use.
     val locked = runtime.terminals.locked
     val side = homeSide()
     if (side != null && !panelShown) {
         if (!runtime.terminals.typing) {
             CompositionLocalProvider(LocalBackdrop provides backdrop) {
-                // On the side the phone was turned to, in every language.
                 LeftToRight {
                     SideRail(runtime, state, handlers, side, Modifier.fillMaxSize().graphicsLayer { translationX = state.barShift() * size.width }.safePadding().lockedTaps(locked))
                 }
@@ -269,39 +247,26 @@ private fun DesktopScreen(
                     Modifier.graphicsLayer {
                         val progress = state.drawer.value
                         alpha = progress.coerceAtMost(1f)
-                        // As the backdrop: what overlaps in the panel shows through itself for the moment it fades,
-                        // instead of a full-screen buffer each frame (a Galaxy Tab A8's slide went from 40 ms a frame to 21).
+                        // ModulateAlpha took a Galaxy Tab A8's slide from 40 ms a frame to 21.
                         compositingStrategy = CompositingStrategy.ModulateAlpha
                         translationY = (1f - progress) * size.height * 0.6f
                     }
-                // Long-pressing an app opens its menu: the keyboard goes then, once, and stays down.
                 val release = remember(state) { { state.promptRequest = PromptRequest.Release } }
-                // Composed from its first opening on and kept while closed, measured but not placed: it neither draws nor
-                // takes touches then, and opening it again only places and draws it. Composing and measuring its list on
-                // each opening held a Galaxy Tab A8's first frame for 120-220 ms.
+                // Composing and measuring the drawer's list on each opening held a Galaxy Tab A8's first frame for 120-220 ms.
                 var drawerKept by remember(drawer) { mutableStateOf(false) }
                 LaunchedEffect(drawer, panelShown) { if (panelShown) drawerKept = true }
                 if ((panelShown || drawerKept) && drawer != null) {
-                    // It holds keys only while it shows, as when closing it disposed of it.
                     val keys = if (panelShown) Modifier.holdsKeys(enters = false, traps = false) else Modifier
                     val hidden = remember(state) { { state.drawer.value <= 0.01f } }
-                    // An arrow with nothing focused, as after a tap in it, starts in the drawer.
                     CompositionLocalProvider(LocalMenuOpened provides release) {
                         UpPanel(runtime, state, drawer, hidden, Modifier.placedWhile { panelShown }.then(slide).then(keys))
                     }
                 }
             }
-            // Hidden while a tile types: it would sit on the keyboard, over the tile. They slide with the tile pages,
-            // out past a face; swiping up there opens the drawer, which brings them back.
             if (!runtime.terminals.typing || runtime.terminals.keyboardLeaving) {
                 Column(Modifier.graphicsLayer { if (!panelShown) translationX = state.barShift() * size.width }) {
-                    // They frost over the wallpaper as home's tiles do, over the open drawer too.
                     CompositionLocalProvider(LocalBackdrop provides backdrop) {
-                        // Home only: the open app list has everything.
-                        // Swiping up from either does what it does on home, as from the dock on stock launchers.
-                        // Keys go between it and home's tiles both ways, which Compose's search doesn't find (see PromptBar).
-                        // As the drawer opens it slides down behind the bar and fades, as the panel comes up; it stays
-                        // until the drawer is all the way open, so a swipe that started on it goes on opening the drawer.
+                        // Compose's focus search doesn't go between the strip and home's tiles.
                         if (LauncherStyle.recentApps && !drawerOpen) {
                             RecentStrip(
                                 runtime,
@@ -314,7 +279,6 @@ private fun DesktopScreen(
                                 home = state.homeEntry,
                             )
                         }
-                        // Insets itself by the grid gap, so it lines up with the tiles and the gap still takes taps.
                         PromptBar(runtime, state, modifier = Modifier.homeSwipe(runtime, state, enabled = !locked).lockedTaps(locked))
                     }
                 }
@@ -322,19 +286,12 @@ private fun DesktopScreen(
         }
     }
 
-    // Over home, the strip and the bar, so its scrim dims them all and they take no taps while it's open.
     HomeMenu(runtime, state)
-    // Over home and the bar, as it comes down from the top.
     PulledPanel(runtime, state)
-    // Full-screen panels draw over the bar.
     ThemesOverlay(runtime, state)
     FileErrors(listOf(StyleStore.FILE to runtime.style.errors, HomeStore.FILE to runtime.widgets.home.errors) + runtime.gestureProblems())
 }
 
-/**
- * What style.toml or layout.toml got wrong, at the top over everything, like Hyprland's bar for config errors:
- * errors.txt is out of sight without a terminal. A tap hides the problems shown; new ones show again.
- */
 @Composable
 private fun FileErrors(files: List<Pair<String, List<String>>>) {
     var hidden by remember { mutableStateOf(emptySet<String>()) }
@@ -370,14 +327,12 @@ private fun ThemesOverlay(
     runtime: Runtime,
     state: LauncherState,
 ) {
-    // A widget's screen first: what it opens (themes, agents) draws on top of it.
     runtime.widgets.screenInstance()?.let { (spec, inst) ->
         CompositionLocalProvider(LocalInputFocus provides true) {
             WidgetScreenPanel(spec, inst, onDismiss = { runtime.widgets.openScreen = null })
         }
     }
     state.shared?.let { link ->
-        // A computer's link code comes the same way as a widget link.
         if (ComputerLink.Invite.isInvite(link)) {
             LinkComputerScreen(runtime, link, onDismiss = { state.shared = null })
             return@let
@@ -386,7 +341,6 @@ private fun ThemesOverlay(
             runtime.widgets,
             link,
             state.currentPage,
-            // Stays open underneath, to add it once the agent has had its say.
             onReview = { path -> state.withAgent(runtime, "Review widget") { reviewSharedWidgetCommand(it, path) } },
             onDismiss = { state.shared = null },
         )
@@ -401,11 +355,9 @@ private fun ThemesOverlay(
                 } else {
                     {
                         state.sharing = null
-                        // The default agent opens a pull request (or an issue) on the store repo.
                         state.withAgent(runtime, "Publish ${spec.name}") { publishWidgetCommand(it, spec) }
                     }
                 },
-            // Closes the screen: what the agent changes would be shared from a fresh one.
             onCheck = {
                 state.sharing = null
                 state.withAgent(runtime, "Check ${spec.name}") { checkSecretsCommand(it, spec) }
@@ -415,16 +367,9 @@ private fun ThemesOverlay(
     }
 }
 
-/** Clear of the system bars and of the camera cutout, which landscape puts at a side. */
 @Composable
 private fun Modifier.safePadding() = windowInsetsPadding(WindowInsets.systemBars.union(WindowInsets.displayCutout))
 
-/**
- * Bands behind Android's status bar and navigation bar, so its clock, notification icons and gesture handle sit on
- * the same glass as home's tiles rather than on the wallpaper. Each fills its bar out to the screen's edges, with the
- * tiles' border only along the side facing them, a gap away. Under the drawer and full-screen panels, which cover the
- * bars themselves.
- */
 @Composable
 private fun SystemBarFrames() {
     val density = LocalDensity.current
@@ -440,12 +385,10 @@ private fun SystemBarFrames() {
         val status = Style.STATUS_BAR
         val navigation = Style.NAVIGATION_BAR
         Box(Modifier.fillMaxSize()) {
-            // Thinner than that leaves no room for a band: a gesture bar hidden in the system's settings, say.
             fun Dp.band() = takeIf { it >= 8.dp }
             val across = Modifier.fillMaxWidth()
             top.band()?.let { Band(across.align(Alignment.TopCenter).height(it), status) { w -> Rect(0f, size.height - w, size.width, size.height) } }
             bottom.band()?.let { Band(across.align(Alignment.BottomCenter).height(it), navigation) { w -> Rect(0f, 0f, size.width, w) } }
-            // Between the top and bottom ones, a gap from each. Left and right of the screen, whichever way text runs.
             val between = Modifier.fillMaxSize().padding(top = top + EdgeGap, bottom = bottom + EdgeGap)
             left.band()?.let { Band(between.wrapContentWidth(AbsoluteAlignment.Left).width(it), navigation) { w -> Rect(size.width - w, 0f, size.width, size.height) } }
             right.band()?.let { Band(between.wrapContentWidth(AbsoluteAlignment.Right).width(it), navigation) { w -> Rect(0f, 0f, w, size.height) } }
@@ -453,10 +396,6 @@ private fun SystemBarFrames() {
     }
 }
 
-/**
- * [bar]'s band, the tiles' glass unless style.toml says otherwise, and its border only where [line]
- * says: the side facing the tiles. Nothing when the bar isn't framed.
- */
 @Composable
 private fun Band(
     modifier: Modifier,
@@ -475,10 +414,6 @@ private fun Band(
     )
 }
 
-/**
- * Placed only while [shown]; measured all the same, so it's ready to show. Hidden, it keeps the size it last had showing:
- * the keyboard coming up for a tile doesn't measure it again every frame.
- */
 @Composable
 private fun Modifier.placedWhile(shown: () -> Boolean): Modifier {
     val kept = remember { arrayOfNulls<Constraints>(1) }
@@ -492,19 +427,12 @@ private fun Modifier.placedWhile(shown: () -> Boolean): Modifier {
     }
 }
 
-/**
- * The strip's way out as the drawer opens, the panel's way in turned around: it slides down behind the bar and fades
- * with the drawer's first half, in the layer, so a drag doesn't recompose it. From the moment the drawer shows it takes
- * no room, as when it left then, so the panel above gets the strip's height at once, while the strip still draws there.
- */
 private fun Modifier.leavesWith(state: LauncherState): Modifier =
     layout { measurable, constraints ->
         val placeable = measurable.measure(constraints)
         val height = if (state.drawer.value > 0.01f) 0 else placeable.height
-        // Bottom-aligned where it took room: with none, it reaches up over the panel's bottom edge.
         layout(placeable.width, height) { placeable.place(0, height - placeable.height) }
     }.graphicsLayer {
-        // Gone by the time the drawer is half open, so it doesn't sit over the drawer's first row for long.
         val out = (state.drawer.value * 2f).coerceIn(0f, 1f)
         alpha = 1f - out
         translationY = out * size.height

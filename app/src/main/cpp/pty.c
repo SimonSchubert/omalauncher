@@ -1,6 +1,4 @@
-// The built-in terminal's pseudo-terminal (terminal/PtyNative.kt): opens one, starts a program on its other end,
-// reads and writes it, resizes it, and waits for the program to end. Builds for the host too, for the JVM tests
-// (HostNative), so nothing here is Android-only.
+// Builds for the host too, for the JVM tests (HostNative): nothing here may be Android-only.
 // glibc declares posix_openpt and ptsname_r only with this.
 #define _GNU_SOURCE
 #include <jni.h>
@@ -57,10 +55,8 @@ static void release(char **list) {
     free(list);
 }
 
-// Starts argv[0] (a path) with env, in cwd, on a new pseudo-terminal of rows x cols. With leader, the program leads
-// the terminal's session and has it as its controlling terminal; without, it starts in a process group of its own
-// and is expected to do that itself (the guest's `setsid -c`: proot, which runs it, ignores the hangup). Returns
-// {fd of the terminal's master side, pid}, or null with nothing left open.
+// {master fd, pid}, or null with nothing left open. Without leader, the program starts in a process group of its own
+// and is expected to lead its session itself (the guest's `setsid -c`: proot, which runs it, ignores the hangup).
 JNIEXPORT jintArray JNICALL FN(start)(JNIEnv *env, jclass cls, jobjectArray jargv, jobjectArray jenv, jstring jcwd, jint rows,
                                       jint cols, jboolean leader) {
     (void)cls;
@@ -73,8 +69,6 @@ JNIEXPORT jintArray JNICALL FN(start)(JNIEnv *env, jclass cls, jobjectArray jarg
 
     char name[128];
     int fd = posix_openpt(O_RDWR | O_NOCTTY);
-    // Not blocking: write() waits for room together with its wake (below), so a program that doesn't read holds
-    // nobody up for good.
     if (fd >= 0 && (fcntl(fd, F_SETFD, FD_CLOEXEC) || fcntl(fd, F_SETFL, fcntl(fd, F_GETFL) | O_NONBLOCK) || grantpt(fd) ||
                     unlockpt(fd) || ptsname_r(fd, name, sizeof name))) {
         close(fd);
@@ -143,7 +137,6 @@ JNIEXPORT jintArray JNICALL FN(start)(JNIEnv *env, jclass cls, jobjectArray jarg
     return arr;
 }
 
-// The terminal's size in cells and pixels; the program gets SIGWINCH.
 JNIEXPORT void JNICALL FN(resize)(JNIEnv *env, jclass cls, jint fd, jint rows, jint cols, jint width, jint height) {
     (void)env;
     (void)cls;
@@ -152,9 +145,9 @@ JNIEXPORT void JNICALL FN(resize)(JNIEnv *env, jclass cls, jint fd, jint rows, j
     ioctl(fd, TIOCSWINSZ, &ws);
 }
 
-// Waits for output: the byte count read into buf, 0 when wake became readable (see wakePipe), or -1 once the
-// program's side is closed. A read() blocked in another thread keeps the master open, so hanging up goes through
-// wake and the reading thread closes the master itself.
+// The byte count read into buf, 0 when wake became readable (see wakePipe), or -1 once the program's side is closed.
+// A read() blocked in another thread keeps the master open, so hanging up goes through wake and the reading thread
+// closes the master itself.
 JNIEXPORT jint JNICALL FN(read)(JNIEnv *env, jclass cls, jint fd, jint wake, jbyteArray jbuf) {
     (void)cls;
     struct pollfd p[2] = {{.fd = fd, .events = POLLIN}, {.fd = wake, .events = POLLIN}};
@@ -178,8 +171,8 @@ JNIEXPORT jint JNICALL FN(read)(JNIEnv *env, jclass cls, jint fd, jint wake, jby
     }
 }
 
-// Writes len bytes of buf from off, waiting while the program doesn't take them. False once the terminal is gone,
-// or when wake became readable while it waited (see wakePipe): what was left is dropped.
+// False once the terminal is gone, or when wake became readable while it waited (see wakePipe): what was left is
+// dropped.
 JNIEXPORT jboolean JNICALL FN(write)(JNIEnv *env, jclass cls, jint fd, jint wake, jbyteArray jbuf, jint off, jint len) {
     (void)cls;
     jbyte *buf = (*env)->GetByteArrayElements(env, jbuf, NULL);
@@ -209,8 +202,7 @@ JNIEXPORT jboolean JNICALL FN(write)(JNIEnv *env, jclass cls, jint fd, jint wake
     return ok;
 }
 
-// A pipe {read end, write end} whose read end read() and write() also wait on: a byte written to it wakes both, and
-// stays there, so neither waits again.
+// {read end, write end}: a byte written to it wakes read() and write(), and stays there, so neither waits again.
 JNIEXPORT jintArray JNICALL FN(wakePipe)(JNIEnv *env, jclass cls) {
     (void)cls;
     int p[2];
@@ -236,7 +228,7 @@ JNIEXPORT void JNICALL FN(close)(JNIEnv *env, jclass cls, jint fd) {
     close(fd);
 }
 
-// Waits for pid to end: its exit code, or 128 + the signal that killed it, as a shell reports it; -1 if it isn't ours.
+// The exit code, or 128 + the signal that killed it, as a shell reports it; -1 if it isn't ours.
 JNIEXPORT jint JNICALL FN(waitFor)(JNIEnv *env, jclass cls, jint pid) {
     (void)env;
     (void)cls;

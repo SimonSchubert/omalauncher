@@ -32,11 +32,9 @@ class StoreRatingTest {
         )
         assertEquals(listOf(claude, grok), StoreRating.models(entries))
         val byEntry = StoreRating.byEntry(entries)
-        // Grok places its own two: best 5.0, last 3.8. Claude's stay the baked ones.
         assertEquals(mapOf(claude to 4.4, grok to 5.0), byEntry["simon/high"])
         assertEquals(4.7, StoreRating.average(byEntry.getValue("simon/high").values))
         assertEquals(3.8, StoreRating.average(byEntry.getValue("simon/low").values))
-        // Grok hasn't rated it, so it's Claude's alone.
         assertEquals(mapOf(claude to 5.0), byEntry["simon/pinned"])
         assertEquals(5.0, StoreRating.average(byEntry.getValue("simon/pinned").values))
     }

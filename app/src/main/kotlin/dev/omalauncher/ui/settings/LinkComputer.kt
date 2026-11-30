@@ -51,10 +51,7 @@ import dev.omalauncher.ui.home.LinuxPhase
 import dev.omalauncher.ui.home.linuxPhase
 import dev.omalauncher.ui.rememberAskPermission
 
-/**
- * A computer's link code, scanned (see [ComputerLink]): who asks, what it may do once linked, and the code its screen
- * shows, to compare, since a link sent by someone else looks the same. Linked only on the user's tap.
- */
+/** The code the computer's screen shows, to compare, since a link sent by someone else looks the same. Linked only on the user's tap. */
 @Composable
 fun LinkComputerScreen(
     runtime: Runtime,
@@ -68,9 +65,8 @@ fun LinkComputerScreen(
         invite?.let(runtime.computerLink::link)
         done = true
     }
-    // Android 17 keeps incoming connections from the local network out without it; linked either way, it can be allowed later.
+    // Android 17 keeps incoming connections from the local network out without it.
     val askLocalNetwork = rememberAskPermission(LocalNetwork.PERMISSION) { linkIt() }
-    // Only an absent Linux stops it: one still starting, or stopped, runs sshd once it's up.
     val noLinux = linuxPhase(runtime) == LinuxPhase.Absent
     OverlayPanel(stringResource(R.string.link_title), onDismiss, contentWidth = ReadingWidth) {
         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -98,10 +94,6 @@ fun LinkComputerScreen(
     }
 }
 
-/**
- * Settings › linked computers: whether the phone can be reached, how to link a computer (it starts there, with a QR code
- * this phone scans), and the linked ones, each with a way to unlink it.
- */
 @Composable
 fun LinkedComputersScreen(
     runtime: Runtime,
@@ -112,7 +104,6 @@ fun LinkedComputersScreen(
     val computers = link.computers
     val phase = linuxPhase(runtime)
     OverlayPanel(stringResource(R.string.link_computers_title), onDismiss, contentWidth = ReadingWidth) {
-        // Scrolls: a computer's widget list can be long.
         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             BasicText(stringResource(R.string.link_computers_about), style = Mono.copy(color = Palette.muted, fontSize = TextSize.Body))
             if (phase == LinuxPhase.Absent) {
@@ -128,7 +119,6 @@ fun LinkedComputersScreen(
             } else {
                 Column(Modifier.card(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     BasicText(stringResource(R.string.link_computers_how), style = Mono.copy(fontSize = TextSize.Item))
-                    // Where the plugin shows its code; the command is for the plugin's README, not this screen.
                     BasicText(stringResource(R.string.link_computers_how_body), style = Mono.copy(color = Palette.muted, fontSize = TextSize.Body))
                     ShowCode(runtime)
                 }
@@ -136,8 +126,6 @@ fun LinkedComputersScreen(
             val following = runtime.deviceSync.devices
             if (computers.isNotEmpty() || following.isNotEmpty()) {
                 Column(Modifier.card(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    // Whether devices can reach this one: only says something while some may (it follows the others itself).
-                    // Beside it, the pause for all of them at once: they stay connected, and nothing reaches or leaves this device.
                     if (!link.paused) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             BasicText(
@@ -154,14 +142,11 @@ fun LinkedComputersScreen(
                                 BasicText(c.name, Modifier.weight(1f), style = Mono.copy(fontSize = TextSize.Item))
                                 BracketAction(stringResource(R.string.link_unlink), Palette.red) { link.unlink(c.id) }
                             }
-                            // Both ways: it may switch the phone's theme (and background), and it follows the phone's.
                             SyncRow(R.string.link_sync_theme, c.syncTheme) { link.setSyncTheme(c.id, it) }
                             SyncRow(R.string.link_sync_background, c.syncBackground) { link.setSyncBackground(c.id, it) }
-                            // Widgets kept the same on both, files and values: ticked here or in the computer's panel.
                             WidgetPicker(runtime, c.id, c.widgets) { file, on -> link.setSyncWidget(c.id, file, on) }
                         }
                     }
-                    // Devices this phone follows (it showed the code): their settings are kept there, and asked for.
                     for (d in following) {
                         val sync = runtime.deviceSync
                         Column {
@@ -171,7 +156,6 @@ fun LinkedComputersScreen(
                             }
                             val s = d.sync
                             if (s == null) {
-                                // Paused, it isn't asked.
                                 if (!link.paused) BasicText(stringResource(R.string.link_device_asking), style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small))
                             } else {
                                 SyncRow(R.string.link_sync_theme, s.optBoolean("theme")) { sync.setSync(d.id, "theme", it) }
@@ -187,7 +171,6 @@ fun LinkedComputersScreen(
     }
 }
 
-/** What connected devices did here lately, newest first (ComputerLink.activity), folded away until asked for. */
 @Composable
 private fun ActivityList(activity: List<ComputerLink.Activity>) {
     var open by remember { mutableStateOf(false) }
@@ -209,10 +192,6 @@ private fun ActivityList(activity: List<ComputerLink.Activity>) {
     }
 }
 
-/**
- * Which widgets sync with [computer]: this phone's, plus any synced from the computer that the phone hasn't got yet,
- * each ticked or not. Folded away behind how many are synced, since a phone may have dozens.
- */
 @Composable
 private fun WidgetPicker(
     runtime: Runtime,
@@ -223,7 +202,6 @@ private fun WidgetPicker(
     var open by remember(key) { mutableStateOf(false) }
     val specs = runtime.widgets.specs.filter { ComputerLink.validName(it.file.name) }.associateBy { it.file.name }
     fun title(file: String) = specs[file]?.name?.ifEmpty { null } ?: file.removeSuffix(".owl")
-    // By the name shown, whatever its case; apps and faces say what they are.
     val names = (specs.keys + synced).distinct().sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { title(it) })
     Row(Modifier.fillMaxWidth().padding(top = 6.dp).clickable { open = !open }, verticalAlignment = Alignment.CenterVertically) {
         BasicText(stringResource(R.string.link_sync_widgets), Modifier.weight(1f), style = Mono.copy(color = Palette.muted, fontSize = TextSize.Body))
@@ -241,7 +219,6 @@ private fun WidgetPicker(
         ) {
             BasicText(if (on) "[x] " else "[ ] ", style = Mono.copy(color = if (on) Palette.accent else Palette.muted, fontSize = TextSize.Body))
             BasicText(title(file), Modifier.weight(1f, fill = false), style = Mono.copy(fontSize = TextSize.Body), maxLines = 1)
-            // The store's names for them: an app, a full-screen widget.
             val kind =
                 when (specs[file]?.kind) {
                     OwlKind.App -> stringResource(R.string.store_kind_app)
@@ -253,10 +230,6 @@ private fun WidgetPicker(
     }
 }
 
-/**
- * This phone's code, for another device to scan (DeviceSync): made in Linux, shown with the digits the other device
- * shows to compare, while it waits for that device; this phone then follows it.
- */
 @Composable
 private fun ShowCode(runtime: Runtime) {
     val sync = runtime.deviceSync
@@ -281,9 +254,8 @@ private fun ShowCode(runtime: Runtime) {
         }
         Unit
     }
-    // This phone connects out to the other one, which Android 17 keeps off the local network without it; tried either way.
+    // Android 17 keeps connecting out to the local network off without it.
     val askLocalNetwork = rememberAskPermission(LocalNetwork.PERMISSION) { start() }
-    // An agent asked for it (`omalauncher devices connect`): as if the user had tapped show a code.
     LaunchedEffect(sync.showCode) {
         if (sync.showCode && step == "") {
             sync.showCode = false
@@ -299,8 +271,7 @@ private fun ShowCode(runtime: Runtime) {
         "waiting" -> {
             val code = invite ?: return
             val matrix = remember(code) { qrCode(code.link) }
-            // The code holds the secret that proves this phone to the device that scans it: kept out of screenshots,
-            // recordings and the recents picture while it shows.
+            // The code holds the secret that proves this phone: kept out of screenshots, recordings and the recents picture.
             val window = LocalActivity.current?.window
             DisposableEffect(window) {
                 window?.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
@@ -329,7 +300,6 @@ private fun ShowCode(runtime: Runtime) {
     }
 }
 
-/** One of a linked computer's switches, as the style screen's: [label], then sync or off, the one in effect filled in. */
 @Composable
 private fun SyncRow(
     label: Int,
@@ -355,7 +325,6 @@ private fun SyncRow(
     }
 }
 
-/** What the settings row says: how many are linked, or that none is. */
 @Composable
 fun linkedComputersStatus(runtime: Runtime): String {
     val n = runtime.computerLink.computers.size

@@ -2,10 +2,7 @@ package dev.omalauncher.widgets.lang
 
 import java.math.BigDecimal
 
-/**
- * Runtime values of the widget language. Plain data with structural equality,
- * so a command that prints the same output twice invalidates nothing.
- */
+/** Plain data with structural equality, so a command that prints the same output twice invalidates nothing. */
 sealed interface Value {
     val truthy: Boolean get() = true
 }
@@ -56,7 +53,6 @@ value class Bool(
     override fun toString() = v.toString()
 }
 
-/** A color: either a theme name (resolved when drawn, so it follows theme changes) or a fixed ARGB. */
 data class Col(
     val theme: String?,
     val argb: Int,
@@ -81,18 +77,13 @@ data class Obj(
     override fun toString() = StringBuilder().also { appendText(this, it) }.toString()
 }
 
-/**
- * The most text one value may hold, in characters. Doubling a text or a list of lists in a reduce takes a few
- * steps of the budget and gigabytes of memory: a widget's value mustn't take the launcher down with an OutOfMemoryError.
- */
+/** Doubling a text or a list of lists in a reduce takes a few steps of the budget and gigabytes of memory: an OutOfMemoryError would take the launcher down. */
 const val MAX_TEXT = 4 shl 20
 
-/** Throws when text of [length] characters would be over [MAX_TEXT]. */
 fun checkText(length: Int) {
     if (length > MAX_TEXT) throw WidgetError("text over ${MAX_TEXT shr 20}M characters")
 }
 
-/** A list's or map's text, "[1, 2]" and "{a: 1}", stopping at [MAX_TEXT]: a list of itself repeated is small but its text isn't. */
 private fun appendText(
     v: Value,
     out: StringBuilder,
@@ -122,14 +113,12 @@ private fun appendText(
     checkText(out.length)
 }
 
-/** A gradient for fills: linear from (x0,y0) to (x1,y1), or radial around (x0,y0) with radius x1. */
 data class Gradient(
     val radial: Boolean,
     val coords: List<Float>,
     val colors: List<Col>,
 ) : Value
 
-/** An arrow function, only ever passed to built-ins like map and filter. */
 class Fn(
     val call: (List<Value>) -> Value,
 ) : Value {
@@ -141,7 +130,6 @@ val FALSE = Bool(false)
 
 fun bool(b: Boolean) = if (b) TRUE else FALSE
 
-/** Numbers from numbers, numeric strings ("42%" too) and booleans; anything else is null. */
 fun Value.num(): Double? =
     when (this) {
         is Num -> v
@@ -150,11 +138,6 @@ fun Value.num(): Double? =
         else -> null
     }
 
-/**
- * Text for display. Null shows as "…": a source that hasn't produced anything yet.
- * Trailing whitespace and surrounding blank lines go (command output ends in a
- * newline); leading spaces stay, so aligned output like tables and figlet keeps its shape.
- */
 fun Value.text(): String =
     when (this) {
         Null -> "…"
@@ -162,17 +145,15 @@ fun Value.text(): String =
         else -> toString()
     }
 
-/** The value as text, or null for no value or [Null]. */
 fun Value?.textOrNull(): String? = this?.takeIf { it != Null }?.toString()
 
-/** An object's fields as text, like a request's headers; empty for anything else. */
 fun Value?.textFields(): Map<String, String> = (this as? Obj)?.fields.orEmpty().mapValues { it.value.toString() }
 
 class WidgetError(
     message: String,
 ) : RuntimeException(message)
 
-/** Parses #rgb, #rrggbb and #rrggbbaa (CSS order) into ARGB. */
+/** #rrggbbaa is CSS order. */
 fun parseHex(hex: String): Int? {
     val h = hex.removePrefix("#")
     val full =

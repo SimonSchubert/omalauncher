@@ -27,52 +27,38 @@ import dev.omalauncher.wayland.Keys
 import dev.omalauncher.widgets.lang.KeyNames
 import kotlin.concurrent.thread
 
-/** How a modifier on the extra-keys row is held: for the next key only, or until tapped again. */
 enum class Latch { Off, Once, Locked }
 
-/** A modifier the extra-keys row latches, since the soft keyboard has none of its own. */
 class StickyModifier(
     val code: Int,
 ) {
     var latch by mutableStateOf(Latch.Off)
 }
 
-/**
- * Where keys go instead of the focused Linux window: a built-in terminal that has the keyboard. It gets the same evdev
- * codes, presses and releases a window would, latched and implied modifiers included.
- */
 interface KeyTarget {
     fun key(
         code: Int,
         pressed: Boolean,
     )
 
-    /** A character no US key types, like æ, 你 or an emoji. */
     fun typeCodePoint(cp: Int)
 
-    /** Text pasted whole, like an image's path. */
     fun paste(text: String)
 
-    /** What the soft keyboard is still composing, empty once it's done; shown where the text will go. */
     fun composing(text: CharSequence) = Unit
 }
 
-/** Translates Android key events and IME text into Wayland keyboard input for the focused window, or for [target]. */
 class KeyboardBridge(
     private val wm: WindowManager,
     private val images: GuestImages,
 ) {
-    /** Launcher shortcuts triggered with Meta (Super), like Omarchy's Super bindings. */
     var onShortcut: (Int) -> Boolean = { false }
 
-    /** Types what the active soft keyboard is still composing; keys sent from a widget call it first so they don't overtake it. */
     var flush: () -> Unit = {}
 
-    /** A built-in terminal with the keyboard, which takes the keys instead of the focused window; main thread. */
     var target: KeyTarget? = null
         set(value) {
             if (value === field) return
-            // Lifts what the old one was told is down, so no key stays held for it.
             releaseHeld()
             field = value
         }
@@ -82,10 +68,9 @@ class KeyboardBridge(
     val shift = StickyModifier(Keys.KEY_LEFTSHIFT)
     private val sticky = listOf(ctrl, alt, shift)
 
-    /** The modifiers the extra keys latch, by the names `latch(...)` and `android.modifiers` use. */
+    /** Named as `latch(...)` and `android.modifiers` name them. */
     val latches = mapOf("ctrl" to ctrl, "alt" to alt, "shift" to shift)
 
-    /** A key sent whole on its press because modifiers were latched; its release is already sent. */
     private var swallowUp: Int? = null
 
     fun handle(event: KeyEvent): Boolean {
@@ -98,7 +83,6 @@ class KeyboardBridge(
         if (!Keys.isModifier(code)) {
             holdImplied(event.metaState)
         } else if (event.action == KeyEvent.ACTION_DOWN) {
-            // Its own press came after all, later than the key it modifies: from here on it's lifted by its release.
             implied -= code
         }
         forward(event, code)
@@ -114,7 +98,6 @@ class KeyboardBridge(
             swallowUp = null
             return
         }
-        // One pressed before the window had the keys, like the Esc of Super+Esc in the window left: its lift is no key.
         if (event.action == KeyEvent.ACTION_UP && code !in down) return
         if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0 && latched() && !Keys.isModifier(code)) {
             tap(code)
@@ -140,7 +123,6 @@ class KeyboardBridge(
         for (cp in text.codePoints().toArray()) {
             val mapped = if (cp <= 0xffff) KeyNames.forChar(cp.toChar()) else null
             if (mapped == null) {
-                // Not on a US key, like æ, 你 or an emoji: the keymap grows a key for it.
                 if (!Character.isISOControl(cp)) target?.typeCodePoint(cp) ?: wm.server.postInput { typeCodePoint(cp) }
                 continue
             }
@@ -154,18 +136,13 @@ class KeyboardBridge(
         }
     }
 
-    /**
-     * An image the keyboard inserts, like a screenshot from Gboard's clipboard: saved into Linux
-     * and pasted as its path, which agents attach. A paste rather than typing, since they only
-     * take a path that comes as one. [done] runs once it's read.
-     */
+    /** Agents attach an image's path only when it comes as a paste. */
     fun insertImage(
         uri: Uri,
         mime: String,
         done: () -> Unit,
     ) = insertImages(listOf(uri), mime, done)
 
-    /** Images picked with [pickImages], pasted as [insertImage] does, their paths apart by spaces. */
     fun insertImages(
         uris: List<Uri>,
         mime: String? = null,
@@ -185,17 +162,14 @@ class KeyboardBridge(
         }
     }
 
-    /** Android's photo picker for the activity in front, home's or a Linux window's; set as it resumes. */
     var imagePicker: ImagePicker? = null
 
-    /** pickImages(): Android's photo picker, whose picks go into the window that has the keyboard, see [ImagePicker]. */
     fun pickImages() {
         imagePicker?.launch()
     }
 
     private val main = Handler(Looper.getMainLooper())
 
-    /** Presses and releases [code], with [held] and any latched modifiers held around it. */
     fun tap(
         code: Int,
         held: Int? = null,
@@ -206,9 +180,7 @@ class KeyboardBridge(
         held?.let { key(it, false) }
     }
 
-    /** `pressKey("ctrl+c")`: the key [combo] names, with its modifiers and any latched ones held around it. */
     fun press(combo: KeyNames.Combo) {
-        // A latched one is held already.
         val held = combo.held.filter { code -> sticky.none { it.code == code && it.latch != Latch.Off } }
         withLatched {
             held.forEach { key(it, true) }
@@ -218,7 +190,6 @@ class KeyboardBridge(
         }
     }
 
-    /** `latch("ctrl", how)`: on for the next key ("once"), until set off ("locked"), or "off"; null toggles once and off. */
     fun latch(
         name: String,
         how: String?,
@@ -233,7 +204,6 @@ class KeyboardBridge(
             }
     }
 
-    /** Drops every latch, so a modifier left on doesn't surprise the next keystroke. */
     fun clearLatches() = sticky.forEach { it.latch = Latch.Off }
 
     private fun latched() = sticky.any { it.latch != Latch.Off }
@@ -246,14 +216,12 @@ class KeyboardBridge(
         held.filter { it.latch == Latch.Once }.forEach { it.latch = Latch.Off }
     }
 
-    /** Modifiers held for a key's meta state alone, their own press never seen. */
     private val implied = mutableSetOf<Int>()
 
     /**
-     * Holds the Shift, Ctrl and Alt that [metaState] says are down but whose press never came, until the key they
-     * modify is released. Some keyboard apps keep a hardware Shift for themselves, like FlorisBoard, which uses it for
-     * its own shift key: only the shifted letter comes through, and without this Shift+X typed x (#160). Others send
-     * a Ctrl+C as one key with Ctrl in its meta state.
+     * Some keyboard apps keep a hardware Shift for themselves, like FlorisBoard, which uses it for its own shift key:
+     * only the shifted letter comes through, and without this Shift+X typed x (#160). Others send a Ctrl+C as one key
+     * with Ctrl in its meta state.
      */
     private fun holdImplied(metaState: Int) {
         for ((mask, left, right) in impliedModifiers) {
@@ -264,13 +232,10 @@ class KeyboardBridge(
         }
     }
 
-    /** Lifts the modifiers [holdImplied] pressed, so none stays held for the next key or the soft keyboard's text. */
     private fun liftImplied() = implied.toList().forEach { key(it, false) }
 
-    /** Lifts every key the window was told is down, as it loses the keys with some still held. */
     fun releaseHeld() = down.toList().forEach { key(it, false) }
 
-    /** The keys pressed and not released yet, as the window was told. */
     private val down = mutableSetOf<Int>()
 
     private fun key(
@@ -286,28 +251,24 @@ class KeyboardBridge(
         target?.key(code, pressed) ?: wm.server.postInput { key(code, pressed) }
     }
 
-    /** The soft keyboard's composing text changed: see [KeyTarget.composing]. */
     fun composing(text: CharSequence) {
         target?.composing(text)
     }
 }
 
-/** An invisible view that owns the soft keyboard and feeds it into [KeyboardBridge]. */
 class KeyboardSink(
     context: Context,
     private val bridge: KeyboardBridge,
 ) : View(context) {
     /**
-     * Only claim to be a text editor while the soft keyboard is wanted. A focused
-     * editor makes Android route hardware keys through the keyboard app first,
-     * which hands some back asynchronously and reorders or doubles keystrokes.
+     * A focused editor makes Android route hardware keys through the keyboard app first, which hands some back
+     * asynchronously and reorders or doubles keystrokes.
      */
     private var softKeyboard = false
 
-    /** Whether the soft keyboard is wanted: shown by us and not hidden by us since. */
     val wanted get() = softKeyboard
 
-    /** Whether a soft keyboard is on screen now; Back closes it without [hide], so [wanted] can say otherwise. */
+    /** Back closes the soft keyboard without [hide]. */
     val showing get() = ViewCompat.getRootWindowInsets(this)?.isVisible(WindowInsetsCompat.Type.ime()) == true
 
     // Focusable only while it has the keyboard: one that always is takes the window's focus on its own, and the keys'
@@ -316,10 +277,8 @@ class KeyboardSink(
         isFocusable = false
     }
 
-    /** Whether the field was last offered as plain text, for a Chinese, Japanese or Korean keyboard. */
     private var cjk = false
 
-    /** Restarts the field when the keyboard switches between a CJK language and another one. */
     private val subtypeObserver =
         object : ContentObserver(Handler(Looper.getMainLooper())) {
             override fun onChange(selfChange: Boolean) {
@@ -327,17 +286,13 @@ class KeyboardSink(
             }
         }
 
-    /**
-     * Text the IME is still composing, like pinyin before a candidate is picked. A window
-     * can't show it, and the IME's candidate bar does, so it's only typed once finished.
-     */
+    /** A window can't show what the IME is still composing (pinyin before a candidate is picked); the IME's candidate bar does. */
     private var composing: CharSequence = ""
         set(value) {
             field = value
             bridge.composing(value)
         }
 
-    /** Types the pending composing text ahead of a key sent from elsewhere, and restarts the IME so it drops its copy. */
     private val flushComposing: () -> Unit = {
         val text = composing
         if (text.isNotEmpty()) {
@@ -450,7 +405,6 @@ class KeyboardSink(
 
     private fun imm() = context.getSystemService(InputMethodManager::class.java)
 
-    /** Whether the keyboard is set to Chinese, Japanese or Korean. */
     private fun cjkKeyboard(): Boolean {
         val subtype = imm().currentInputMethodSubtype ?: return false
         @Suppress("DEPRECATION")
@@ -492,7 +446,6 @@ internal fun terminalInputType(plain: Boolean) =
 
 private val cjkLanguages = setOf("zh", "ja", "ko")
 
-/** Each modifier's meta state bit with its left and right evdev codes. */
 private val impliedModifiers =
     listOf(
         Triple(KeyEvent.META_SHIFT_ON, Keys.KEY_LEFTSHIFT, Keys.KEY_RIGHTSHIFT),

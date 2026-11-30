@@ -2,7 +2,6 @@ package dev.omalauncher.ui
 
 import android.util.Log
 
-/** JNI bindings, see cpp/pixels.c: work over a picture's pixels, each answering that it couldn't where the library isn't there. */
 object PixelsNative {
     private val loaded by lazy {
         try {
@@ -14,7 +13,6 @@ object PixelsNative {
         }
     }
 
-    /** FrostCache's blur of [px], in place; false when it couldn't. */
     fun frostBlur(
         px: IntArray,
         w: Int,

@@ -37,7 +37,6 @@ import dev.omalauncher.ui.appDetails
 import dev.omalauncher.ui.card
 import dev.omalauncher.ui.rememberAskPermission
 
-/** One thing Android lets the launcher do, as a row: whether it may, and the way to switch it. */
 private class Permission(
     @StringRes val title: Int,
     val uses: String,
@@ -46,19 +45,13 @@ private class Permission(
     val turnOff: () -> Unit,
 )
 
-/**
- * Every permission the launcher has, on or off, from settings. Android keeps the switches: turning one on asks with
- * its dialog or opens its page, and turning one off always opens its page, as an app can't give one back itself.
- * Only what this Android version has is listed. Each is read again as the screen comes back, since that's where
- * they change.
- */
+/** Android keeps the switches: an app can't give a permission back itself, so turning one off opens its page. */
 @Composable
 fun PermissionsScreen(
     runtime: Runtime,
     onDismiss: () -> Unit,
 ) {
     val context = LocalContext.current
-    // Bumped to read every grant again: back from Android's settings, or a dialog answered.
     var tick by remember { mutableIntStateOf(0) }
     val changed = {
         tick++
@@ -160,7 +153,6 @@ fun PermissionsScreen(
                 ),
             )
         Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            // For Files and Linux, so only with Linux there.
             if (runtime.bootstrap.wanted) PhoneFoldersRow(runtime.phoneFolders)
             BasicText(stringResource(R.string.permissions_note), style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small))
             for (row in rows) PermissionRow(row)
@@ -173,7 +165,6 @@ private fun PermissionRow(row: Permission) {
     SwitchRow(stringResource(row.title), stringResource(if (row.granted) R.string.permissions_on else R.string.permissions_off, row.uses), row.granted, row.turnOn, row.turnOff)
 }
 
-/** Something to turn on or off, as a card: [title], [status] in green while [on], and the button for the other way. */
 @Composable
 internal fun SwitchRow(
     title: String,

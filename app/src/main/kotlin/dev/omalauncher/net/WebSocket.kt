@@ -27,26 +27,18 @@ import javax.net.ssl.SSLSocket
 import javax.net.ssl.SSLSocketFactory
 import kotlin.concurrent.thread
 
-/**
- * A WebSocket client (RFC 6455): text and binary messages, without extensions, proxies or redirects, and
- * with a subprotocol only when a Sec-WebSocket-Protocol header offers one. [connect] does the handshake;
- * [listen] then reads on the caller's thread until the connection ends, while [send], [close] and [cancel]
- * may be called from any thread, Android's main thread too: they return at once and leave the network to
- * threads of their own. scripts/autobahn.sh runs it through the Autobahn TestSuite.
- */
+/** RFC 6455, without extensions, proxies or redirects. scripts/autobahn.sh runs it through the Autobahn TestSuite. */
 class WebSocket private constructor(
     private val socket: Socket,
     private val input: InputStream,
     private val output: OutputStream,
     private val maxMessage: Int,
 ) {
-    /** How a connection ended with a close handshake: the server's code and reason. */
     data class Closed(
         val code: Int,
         val reason: String,
     )
 
-    /** The server broke the protocol, and the connection was closed with [code]. */
     class ProtocolException(
         val code: Int,
         message: String,
@@ -54,24 +46,16 @@ class WebSocket private constructor(
 
     private val random = SecureRandom()
 
-    /** Guards writes and [closeSent]: a frame goes out whole, and nothing follows a close frame. */
     private val lock = Any()
 
     @Volatile private var closeSent = false
 
-    /** A ping is out and nothing has arrived since. */
     private var pingSent = false
 
-    /** Writes [send]'s messages and the close frames, in order, on a thread that goes when it's idle. */
     private val writer =
         ThreadPoolExecutor(1, 1, 10, TimeUnit.SECONDS, LinkedBlockingQueue()) { r -> Thread(r, "websocket-send").apply { isDaemon = true } }
             .apply { allowCoreThreadTimeOut(true) }
 
-    /**
-     * Reads messages until the connection ends, handing each to [onText] or [onBinary] on this thread, and
-     * answers pings. Returns how the server closed it; throws an [IOException] when the connection broke
-     * (a [ProtocolException] when the server broke the protocol), or went quiet and didn't answer a ping.
-     */
     fun listen(
         onText: (String) -> Unit,
         onBinary: (ByteArray) -> Unit = {},
@@ -119,7 +103,6 @@ class WebSocket private constructor(
                             utf8.reset()
                         }
                         if (message.size() + length > maxMessage) fail(1009, "a message over $maxMessage bytes")
-                        // In chunks as they arrive, so text that isn't UTF-8 fails before the rest of it comes.
                         var left = length.toInt()
                         while (left > 0) {
                             val n = read(chunk, minOf(left, chunk.size))
@@ -131,7 +114,6 @@ class WebSocket private constructor(
                             if (text && !utf8.complete) fail(1007, "text that isn't UTF-8")
                             val bytes = message.toByteArray()
                             message = null
-                            // After our close frame, the server's last messages are dropped.
                             if (!closeSent) if (text) onText(String(bytes, Charsets.UTF_8)) else onBinary(bytes)
                         }
                     }
@@ -144,20 +126,12 @@ class WebSocket private constructor(
         }
     }
 
-    /** No close frame went out yet and the connection isn't broken. */
     val isOpen get() = !closeSent && !socket.isClosed
 
-    /** Queues a text message; false once the connection is closing or broken. */
     fun send(text: String) = queue(TEXT, text.toByteArray(Charsets.UTF_8))
 
-    /** Queues a binary message; false once the connection is closing or broken. */
     fun send(bytes: ByteArray) = queue(BINARY, bytes)
 
-    /**
-     * Starts the close handshake with [code] and [reason] (at most 123 bytes of it); [listen] returns when
-     * the server answers. A server that doesn't, or a write stuck on a dead connection, is cut off after
-     * [CLOSE_WAIT_MS]. The frame follows the messages queued before it.
-     */
     fun close(
         code: Int = 1000,
         reason: String = "",
@@ -166,12 +140,10 @@ class WebSocket private constructor(
         queue(CLOSE, closePayload(code, reason))
     }
 
-    /** Drops the connection without a close handshake; [listen] throws. */
     fun cancel() {
         thread(name = "websocket-close", isDaemon = true) { socket.close() }
     }
 
-    /** Answers the server's close frame, waits for it to end the connection, and says how it closed. */
     private fun closed(payload: ByteArray): Closed {
         val code =
             when (payload.size) {
@@ -183,9 +155,8 @@ class WebSocket private constructor(
         val reason = payload.copyOfRange(minOf(2, payload.size), payload.size)
         val utf8 = Utf8()
         if (!utf8.feed(reason, reason.size) || !utf8.complete) fail(1007, "a close reason that isn't UTF-8")
-        // Queued, so it follows what we're still sending, like echoes of the server's last messages.
         queue(CLOSE, if (code == 1005) ByteArray(0) else payload.copyOf(2))
-        // The server ends the TCP connection (RFC 6455 7.1.1); give it a moment, then end it ourselves.
+        // RFC 6455 7.1.1: the server ends the TCP connection.
         try {
             socket.soTimeout = CLOSE_WAIT_MS.toInt()
             val skip = ByteArray(1024)
@@ -196,7 +167,6 @@ class WebSocket private constructor(
         return Closed(code, String(reason, Charsets.UTF_8))
     }
 
-    /** Closes the connection with [code], saying why, and throws a [ProtocolException]. */
     private fun fail(
         code: Int,
         why: String,
@@ -206,7 +176,6 @@ class WebSocket private constructor(
         throw ProtocolException(code, "the server sent $why")
     }
 
-    /** Hands a frame to [writer]; false if the connection is closing or broken. */
     private fun queue(
         opcode: Int,
         payload: ByteArray,
@@ -216,7 +185,6 @@ class WebSocket private constructor(
         return true
     }
 
-    /** Sends one masked frame; false if a close frame went out before it or the connection broke. */
     private fun write(
         opcode: Int,
         payload: ByteArray,
@@ -245,10 +213,6 @@ class WebSocket private constructor(
         }
     }
 
-    /**
-     * Reads up to [max] bytes into [buf]. A quiet [PING_EVERY_MS] sends a ping; another one with nothing
-     * from the server, not even a pong, means the connection is dead.
-     */
     private fun read(
         buf: ByteArray,
         max: Int,
@@ -284,34 +248,23 @@ class WebSocket private constructor(
         private const val PING = 0x9
         private const val PONG = 0xa
 
-        /** How long a close handshake may take before the connection is cut. */
         private const val CLOSE_WAIT_MS = 5_000L
 
-        /** How long a connection may stay quiet before we ping, and then before it counts as dead. */
         const val PING_EVERY_MS = 30_000
 
-        /** Like http(...)'s answers, a message is capped so a runaway server can't fill memory. */
         const val MAX_MESSAGE = 1 shl 20
 
-        /** How long one address gets before the next one is tried alongside it (RFC 8305 suggests 250 ms). */
+        /** RFC 8305 suggests 250 ms. */
         private const val STAGGER_MS = 250L
 
-        /** Addresses of a host tried at most. */
         private const val MAX_ADDRESSES = 6
 
         private const val ACCEPT_GUID = "258EAFA5-E914-47DA-95CA-C5AB0DC85B11"
 
-        /** Cuts connections whose close handshake takes too long; one daemon thread for all of them. */
         private val scheduler by lazy {
             Executors.newSingleThreadScheduledExecutor { r -> Thread(r, "websocket-close").apply { isDaemon = true } }
         }
 
-        /**
-         * Connects to a ws:// or wss:// [url] and does the handshake, sending [headers] with it. With [pin],
-         * wss trusts only the certificate with that SHA-256 (normalized, see [pinnedSocketFactory]), whatever
-         * host it names; without it the system's CAs and [hostnameVerifier] decide. Anything but a 101 that
-         * accepts our key is an [IOException], so redirects aren't followed. Blocking.
-         */
         fun connect(
             url: String,
             headers: Map<String, String> = emptyMap(),
@@ -381,7 +334,7 @@ class WebSocket private constructor(
                 output.write(request.toByteArray(Charsets.UTF_8))
                 output.flush()
 
-                // The whole answer, not each read: a server dripping it a byte at a time would keep soTimeout from firing.
+                // A server dripping the answer a byte at a time would keep soTimeout from firing.
                 val deadline = System.nanoTime() + connectTimeout * 1_000_000L
                 val status = readLine(input, deadline)
                 val code = status.split(' ').getOrNull(1)?.toIntOrNull()
@@ -401,7 +354,6 @@ class WebSocket private constructor(
                 if (code != 101) throw IOException("HTTP $code for $url: ${status.substringAfter(" $code").trim()}")
                 val expected =
                     Base64.getEncoder().encodeToString(MessageDigest.getInstance("SHA-1").digest((key + ACCEPT_GUID).toByteArray(Charsets.US_ASCII)))
-                // Subprotocols offered in [headers], like graphql-ws's; the server may pick one of them.
                 val offered =
                     headers.filterKeys { it.equals("Sec-WebSocket-Protocol", ignoreCase = true) }.values
                         .flatMap { it.split(',') }.map { it.trim() }
@@ -422,12 +374,7 @@ class WebSocket private constructor(
             }
         }
 
-        /**
-         * Connects to whichever of a host's [addresses] answers first (RFC 8305's Happy Eyeballs, simply): they
-         * take turns between IPv6 and IPv4, and each next one starts [STAGGER_MS] after the one before, so a
-         * network with broken IPv6 falls back to IPv4 at once instead of waiting out [timeout]. The others are
-         * closed. Fails with the first address's error when none connects.
-         */
+        /** RFC 8305's Happy Eyeballs, simply: a network with broken IPv6 falls back to IPv4 at once. */
         internal fun connectTcp(
             addresses: List<InetAddress>,
             port: Int,
@@ -436,7 +383,6 @@ class WebSocket private constructor(
             val (first, other) = addresses.partition { it.javaClass == addresses[0].javaClass }
             val order = (0 until maxOf(first.size, other.size)).flatMap { listOfNotNull(first.getOrNull(it), other.getOrNull(it)) }.take(MAX_ADDRESSES)
             val sockets = order.map { Socket() }
-            // Each attempt's socket, or its IOException, by index.
             val results = LinkedBlockingQueue<Pair<Int, Any>>()
             val done = AtomicBoolean()
             order.forEachIndexed { i, address ->
@@ -476,7 +422,6 @@ class WebSocket private constructor(
             }
         }
 
-        /** An HTTP header line without its CRLF; the handshake times out at [deadline] ([System.nanoTime]). */
         private fun readLine(
             input: InputStream,
             deadline: Long,
@@ -495,7 +440,6 @@ class WebSocket private constructor(
 
         private fun String.isIpLiteral() = ':' in this || all { it.isDigit() || it == '.' }
 
-        /** A big-endian number from the first [n] bytes. */
         private fun number(
             b: ByteArray,
             n: Int,
@@ -514,7 +458,6 @@ class WebSocket private constructor(
         ): ByteArray {
             var r = reason.toByteArray(Charsets.UTF_8)
             if (r.size > 123) {
-                // Cut at a character boundary, not inside one.
                 var end = 123
                 while (end > 0 && (r[end].toInt() and 0xc0) == 0x80) end--
                 r = r.copyOf(end)
@@ -523,9 +466,7 @@ class WebSocket private constructor(
         }
     }
 
-    /** Checks UTF-8 as it streams in, so a message split anywhere, even inside a character, is checked whole. */
     private class Utf8 {
-        /** Continuation bytes still to come, and the range the next one must be in. */
         private var need = 0
         private var lo = 0x80
         private var hi = 0xbf

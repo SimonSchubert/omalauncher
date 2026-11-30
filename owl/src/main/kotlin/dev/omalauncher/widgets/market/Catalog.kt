@@ -12,81 +12,50 @@ import dev.omalauncher.widgets.lang.WidgetError
 import dev.omalauncher.widgets.lang.num
 import java.time.LocalDate
 
-/**
- * One widget in the marketplace catalog (index.json). Built by CI from the
- * reviewed files; the app checks [sha256] before installing and asks again
- * when an update changes [commands] or [requires].
- */
+/** One widget in the store's index.json, built by the store repo's CI. */
 data class CatalogEntry(
-    /** `author/name`, from the widget's folder in the marketplace repo. */
     val id: String,
     val name: String,
     val author: String,
     val version: String,
     val description: String,
     val license: String,
-    /** Path of widget.owl relative to the catalog. */
     val path: String,
     val sha256: String,
     val size: Pair<Int, Int>?,
     val requires: Map<String, List<String>>,
     val commands: List<String>,
-    /** Path of preview.png relative to the catalog, if the author added one. */
     val preview: String?,
-    /** The owl language version it needs; launchers below it show it as needing an update. */
     val owl: Int = 1,
-    /** One of [Catalog.CATEGORIES], or null: the store lists it under "other". */
     val category: String? = null,
-    /** Previews drawn in each Omarchy theme, by theme name (paths relative to the catalog); [preview] is the fallback. */
     val themePreviews: Map<String, String> = emptyMap(),
-    /** The UTC day of the commit that added it to the store repo, as `YYYY-MM-DD`; null when git couldn't tell. */
+    /** The UTC day git says it was added to the store repo, as `YYYY-MM-DD`; null when git couldn't tell. */
     val added: String? = null,
-    /** Added in the last [Catalog.NEW_DAYS] days, as of the catalog's [Catalog.write]; the store publishes often enough to keep it current. */
     val new: Boolean = false,
-    /** An app's `icon:` SVG, shown beside its name in the store; null for widgets and apps without one, or with an image icon. */
     val icon: String? = null,
-    /** Path of an app's image icon (its `icon:` asset) relative to the catalog, written out by the store's CI. */
     val iconFile: String? = null,
-    /** An app's other screens after its preview, or a widget's screen { }, drawn in each Omarchy theme, by theme name (paths relative to the catalog). */
     val screens: Map<String, List<String>> = emptyMap(),
-    /**
-     * A face's other pages, from page 2 on, installed beside [path] to its right; their pictures are its [screens].
-     * [requires], [commands] and [owl] cover them too. Launchers from before pages install only [path].
-     */
+    /** Launchers from before pages install only [path]. */
     val pages: List<FacePage> = emptyList(),
-    /** Its rating on the Elo scale (1500 is average) from the store's default ranking, Claude's; null when unrated. */
     val elo: Int? = null,
-    /** [elo] as the store shows it, 3.8 to 5 in tenths by where it places in its catalog ([Catalog.stars]); null when unrated. */
     val stars: Double? = null,
-    /**
-     * Elo from each model's own ranking (rank.txt for [Catalog.DEFAULT_RANKING], rankings/<model>/ beside it).
-     * [elo] and [stars] stay Claude's, which is what launchers from before this field show.
-     */
+    /** Launchers from before this field show [elo] and [stars], which stay Claude's. */
     val ratings: Map<String, Int> = emptyMap(),
 ) {
-    /** The preview drawn in [theme], or the default one. */
     fun previewFor(theme: String?) = themePreviews[theme] ?: preview
 
-    /** The other screens drawn in [theme], or in the default theme, like [preview], for a theme the store has none in. */
     fun screensFor(theme: String?) = screens[theme] ?: screens[Catalog.DEFAULT_THEME].orEmpty()
 
     val supported get() = owl <= Compiler.LEVEL
 
-    /**
-     * Runs commands in the guest or installs packages, like [dev.omalauncher.widgets.lang.Program.needsLinux]; http
-     * requests, web pages, web images, sounds, fonts and what Android tells it (notifications, apps, recent apps) don't
-     * count.
-     */
     val needsLinux get() = requires.isNotEmpty() || commands.any { c -> NO_LINUX.none { c.startsWith(it) } && !c.startsWith(Compiler.IF_LINUX) }
 }
 
-/** One of a face's other pages: its file relative to the catalog, and the file's SHA-256 the launcher checks. */
 data class FacePage(
     val path: String,
     val sha256: String,
 )
 
-/** What a store item's listed commands start with when they don't run in Linux; see [CatalogEntry.needsLinux]. */
 private val NO_LINUX = listOf("http GET ", "http POST ", "browser GET ", "image GET ", "sound GET ", "font GET ", "read Android ", "read installed Android apps", "read the recently opened apps")
 
 object Catalog {
@@ -96,25 +65,18 @@ object Catalog {
      */
     const val FORMAT = 1
 
-    /** The Omarchy theme a widget's preview.png is drawn in, and its screens are shown in for themes the store has none in. */
+    /** The Omarchy theme the store draws a widget's preview.png in. */
     const val DEFAULT_THEME = "tokyo-night"
 
-    /**
-     * The ranking whose Elo is [CatalogEntry.elo] and whose order CI publishes. Its votes and rank files are the
-     * unsuffixed ones (rank.txt, tools/rank-votes.jsonl). Every other model has its own set under rankings/<id>/.
-     */
+    /** In the store repo its votes and rank files are the unsuffixed ones (rank.txt, tools/rank-votes.jsonl); every other model has its own under rankings/<id>/. */
     const val DEFAULT_RANKING = "claude-sonnet"
 
-    /** A ranking directory name: claude-sonnet, grok-4.7. */
     val RANKING_ID = Regex("""[a-z0-9][a-z0-9.-]{0,40}""")
 
-    /** What `meta { category: ... }` may say, in the order the store shows them. */
     val CATEGORIES = listOf("news", "dev", "productivity", "time", "world", "sport", "finance", "media", "games", "pets", "fun", "home", "system")
 
-    /** A widget is new on the day it was added and the [NEW_DAYS] - 1 days after, in UTC. */
     const val NEW_DAYS = 3L
 
-    /** Whether a widget [added] on that day is new on [today]; a missing, malformed or future date never is. */
     fun isNew(
         added: String?,
         today: LocalDate,
@@ -125,7 +87,6 @@ object Catalog {
 
     private val ID = Regex("""[a-z0-9][a-z0-9-]{0,38}/[a-z0-9][a-z0-9-]{0,38}""")
 
-    /** Reads a catalog: index.json lists its entries under `widgets`, apps.json under `apps`. */
     fun parse(
         text: String,
         list: String = "widgets",
@@ -146,7 +107,6 @@ object Catalog {
         // Both name the installed file (Market.fileFor), so only what Review lets into the store.
         val id = s("id")?.takeIf { it.matches(ID) } ?: return null
         val author = s("author")?.takeIf { it == id.substringBefore('/') } ?: return null
-        // Half a face is no face: one with a page that can't be read is left out.
         val pages =
             (f["pages"] as? Lst)?.items.orEmpty().map { v ->
                 val p = (v as? Obj)?.fields ?: return null
@@ -186,9 +146,8 @@ object Catalog {
     }
 
     /**
-     * Sorts [entries] the way the store lists them, by the repo's order.txt: one widget id per
-     * line, shown first in that order; the rest follow by name. Ids after a `...` line go last
-     * instead, in their order. Blank lines and `#` comments are ignored, and so are unknown ids.
+     * The store repo's order.txt: one widget id per line, shown first in that order; the rest follow by name.
+     * Ids after a `...` line go last instead, in their order. Blank lines and `#` comments are ignored, and so are unknown ids.
      */
     fun ordered(
         entries: List<CatalogEntry>,
@@ -208,28 +167,19 @@ object Catalog {
         return entries.sortedWith(compareBy(rank, { it.name }))
     }
 
-    /**
-     * The ratings in a rank file (rank.txt, rank-apps.txt): one id per line, best first, with its Elo as a
-     * comment, `author/name  # 2204`. Lines without one are left out.
-     */
+    /** A rank file (rank.txt, rank-apps.txt) has one id per line, best first, with its Elo as a comment: `author/name  # 2204`. */
     fun elos(rank: String): Map<String, Int> =
         rank.lines().mapNotNull { line ->
             val id = line.substringBefore('#').trim().takeIf { it.isNotEmpty() && '#' in line } ?: return@mapNotNull null
             line.substringAfter('#').trim().toIntOrNull()?.let { id to it }
         }.toMap()
 
-    /**
-     * Stars for [elos] by place, best first: the best gets 5.0, the last 3.8, and those between are spread evenly
-     * over that, in tenths. Elo only means something next to the others, and its spread grows with every vote, so
-     * the stars go by place, not by points. Everything in the store passed review, so none gets fewer than 3.8.
-     */
     fun stars(elos: Map<String, Int>): Map<String, Double> {
         val best = elos.entries.sortedByDescending { it.value }
         val last = (best.size - 1).coerceAtLeast(1)
         return best.withIndex().associate { (i, e) -> e.key to Math.round((5.0 - 1.2 * i / last) * 10) / 10.0 }
     }
 
-    /** [id]'s Elo in each ranking set that scored it. [models] maps a model id to the Elos in its rank file. */
     fun ratingsFor(
         id: String,
         models: Map<String, Map<String, Int>>,
@@ -241,7 +191,6 @@ object Catalog {
      */
     const val WIDGET_SCREENS = "widgetScreens"
 
-    /** A catalog of [entries]: index.json lists widgets under `widgets`, apps.json apps under `apps`. */
     fun write(
         entries: List<CatalogEntry>,
         generated: String,
@@ -278,7 +227,6 @@ object Catalog {
             e.elo?.let { sb.append(",\n      \"elo\": $it") }
             e.stars?.let { sb.append(",\n      \"stars\": $it") }
             if (e.ratings.isNotEmpty()) {
-                // Claude first, then the rest by name, so a republish doesn't shuffle the line.
                 val keys = e.ratings.keys.sortedWith(compareBy({ it != DEFAULT_RANKING }, { it }))
                 sb.append(",\n      \"ratings\": {${keys.joinToString(", ") { "${q(it)}: ${e.ratings[it]}" }}}")
             }
@@ -293,10 +241,8 @@ object Catalog {
         return sb.toString()
     }
 
-    /** A JSON string literal. */
     fun q(s: String): String = Json.write(Str(s))!!
 
-    /** Dotted versions compare numerically: 1.10 > 1.9. */
     fun compareVersions(
         a: String,
         b: String,
@@ -310,7 +256,6 @@ object Catalog {
         return 0
     }
 
-    /** A meta value as text: `version: 2` and `version: "2.1"` both work. */
     fun metaText(v: Value?): String? =
         when (v) {
             is Str -> v.v.trim()

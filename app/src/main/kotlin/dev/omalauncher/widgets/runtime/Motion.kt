@@ -10,6 +10,7 @@ import android.os.Handler
 import android.os.Looper
 import android.view.Display
 import android.view.Surface
+import androidx.annotation.MainThread
 import dev.omalauncher.widgets.lang.Num
 import dev.omalauncher.widgets.lang.Obj
 import dev.omalauncher.widgets.lang.Value
@@ -25,11 +26,10 @@ import kotlin.math.roundToLong
 import kotlin.math.sqrt
 
 /**
- * How the phone is tilted, for `source m = android.motion`, as a tilt game or a spirit level needs it: the game rotation
- * vector (gyroscope and accelerometer together, smooth and without the compass), else gravity, else the bare
- * accelerometer. Every phone has one of them. Read only while a widget showing it is on screen, like every android
- * source, at the rate Android gives games; that rate needs no permission. Main thread only.
+ * Android's game rotation vector is the gyroscope and accelerometer together, smooth and without the compass. Every
+ * phone has it, gravity or the bare accelerometer. SENSOR_DELAY_GAME needs no permission.
  */
+@MainThread
 class Motion(
     context: Context,
 ) {
@@ -41,7 +41,6 @@ class Motion(
             listOf(Sensor.TYPE_GAME_ROTATION_VECTOR, Sensor.TYPE_GRAVITY, Sensor.TYPE_ACCELEROMETER).firstNotNullOfOrNull { m.getDefaultSensor(it) }
         }
 
-    /** android.motion: {available, x, y, z, pitch, roll}. */
     fun updates(): Flow<Value> {
         val manager = manager
         val sensor = sensor
@@ -74,12 +73,7 @@ class Motion(
     }
 
     companion object {
-        /**
-         * "Up" in the phone's axes (x to its right edge, y to its top, z out of the screen, as Android's sensors give
-         * it, any length) turned into the screen as it's shown, which [rotation] says: x is how far down the right
-         * edge leans, y the bottom edge, both from -1 to 1 of gravity, so a ball on the screen rolls by them; z is 1
-         * face up and -1 face down. pitch and roll are the same tilts in degrees.
-         */
+        /** Android's sensors give x to the phone's right edge, y to its top, z out of the screen. */
         fun tilt(
             upX: Double,
             upY: Double,
@@ -90,7 +84,6 @@ class Motion(
             if (length < 1e-6) return value(true, 0.0, 0.0, 0.0)
             val ux = upX / length
             val uy = upY / length
-            // The screen's own right and top, in the phone's axes, as the display is turned.
             val (sx, sy) =
                 when (rotation) {
                     Surface.ROTATION_90 -> -uy to ux
@@ -115,14 +108,12 @@ class Motion(
                     "x" to Num(round(cx, 1000.0)),
                     "y" to Num(round(cy, 1000.0)),
                     "z" to Num(round(z.coerceIn(-1.0, 1.0), 1000.0)),
-                    // Degrees: how far the right edge leans down, and the bottom edge.
                     "roll" to Num(round(Math.toDegrees(asin(cx)), 10.0)),
                     "pitch" to Num(round(Math.toDegrees(asin(cy)), 10.0)),
                 ),
             )
         }
 
-        /** Rounded, so a phone lying still doesn't redraw the widget on each tremble of the sensor. */
         private fun round(
             v: Double,
             steps: Double,

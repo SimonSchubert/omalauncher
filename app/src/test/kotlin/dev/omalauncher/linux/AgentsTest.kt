@@ -7,7 +7,6 @@ import java.io.File
 import kotlin.io.path.createTempDirectory
 
 class AgentsTest {
-    /** A missing alias would make opening that agent's window throw. */
     @Test fun everyAgentHasAWindowAlias() {
         val manifest = File("src/main/AndroidManifest.xml").readText()
         val aliases = Regex("""<activity-alias(.*?)/>""", RegexOption.DOT_MATCHES_ALL).findAll(manifest).map { it.groupValues[1] }.toList()
@@ -36,7 +35,7 @@ class AgentsTest {
         assertEquals(output, 0, process.waitFor())
     }
 
-    /** A prompt from a widget can't pass the agent an option: claude --settings=... would run its hooks. */
+    /** claude --settings=... would run its hooks. */
     @Test fun aPromptStartingWithADashIsNoOption() {
         val script = """
             set -- ${agentInvocation("claude", "--settings={}")}
@@ -48,7 +47,6 @@ class AgentsTest {
         assertEquals(output, 0, process.waitFor())
     }
 
-    /** Prune deletes what `mise ls --prunable` lists, only under mise's installs, then lets mise tidy up. */
     @Test fun pruneDeletesPrunableVersionsItself() {
         val dir = createTempDirectory("prune").toFile()
         val old = File(dir, "mise/installs/opencode/2.1.0").apply { mkdirs() }
@@ -89,7 +87,6 @@ class AgentsTest {
         )
     }
 
-    /** A system update updates Hermes with its own updater, and only where its install finished. */
     @Test fun updatesRunHermesOnlyWhereItIsInstalled() {
         val home = createTempDirectory("own").toFile()
         val stub = File(home, "bin/hermes").apply { parentFile.mkdirs() }
@@ -111,7 +108,6 @@ class AgentsTest {
         assertEquals("update --yes\n", File(home, "ran").readText())
         assertTrue("the updater's downloads stay", downloads.none { it.parentFile.exists() })
         assertTrue("another cache went too", kept.exists())
-        // A failed update still fails the system update, and its downloads go all the same.
         stub.writeText("#!/bin/sh\nexit 3\n")
         downloads.forEach { it.parentFile.mkdirs() }
         assertTrue("a failed update passed", update() != 0)
@@ -119,7 +115,6 @@ class AgentsTest {
         home.deleteRecursively()
     }
 
-    /** Omarchy 4.5's agents get the prompt whole, however it's quoted, in the form each one takes. */
     @Test fun newAgentsReceiveThePromptLiterally() {
         val prompt = "Explain \"it's quoted\"; \$(exit 17)\nand keep \$HOME literal."
         val expected =
@@ -148,7 +143,6 @@ class AgentsTest {
             return p.inputStream.bufferedReader().use { it.readText() }.also { assertEquals(command, 0, p.waitFor()) }
         }
         for ((bin, args) in expected) {
-            // Each agent prints its name and arguments, one per NUL-terminated field.
             stub(bin, "printf '%s\\0' \"${'$'}(basename \"${'$'}0\")\" \"${'$'}@\"")
             assertEquals(bin, args, run(agentInvocation(bin, prompt)).split('\u0000').dropLast(1))
         }

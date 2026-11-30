@@ -1,6 +1,5 @@
-// Work over a picture's pixels, as Kotlin's IntArrays of ARGB: the blur behind frosted widgets (FrostCache in
-// widgets/render/Frost.kt) and an icon's brightness as its mask (ui/IconMask.kt). Ports of that Kotlin, which stays
-// for where the library isn't there; the two give the same pixels, which PixelsNativeTest holds them to.
+// Ports of FrostCache (widgets/render/Frost.kt) and ui/IconMask.kt, which stay for where the library isn't there; the
+// two give the same pixels, which PixelsNativeTest holds them to.
 #include <jni.h>
 #include <stdint.h>
 #include <stdlib.h>
@@ -9,8 +8,6 @@
 
 static int clamp(int i, int len) { return i < 0 ? 0 : i >= len ? len - 1 : i; }
 
-// FrostCache.box: one pass of a box blur along lines of len pixels, step apart within a line and stride between lines.
-// div[x] is x / (2 * r + 1): a division per channel and pixel was most of the time.
 static void box(const uint32_t *src, uint32_t *dst, int len, int lines, int r, int step, int stride, const uint8_t *div) {
     for (int line = 0; line < lines; line++) {
         const uint32_t *s = src + (size_t)line * stride;
@@ -34,14 +31,12 @@ static void box(const uint32_t *src, uint32_t *dst, int len, int lines, int r, i
     }
 }
 
-// FrostCache.blur: three box blurs each way, in place. False when it couldn't.
+// FrostCache.blur, in place. False when it couldn't.
 JNIEXPORT jboolean JNICALL FN(blur)(JNIEnv *env, jclass cls, jintArray jpx, jint w, jint h, jint radius) {
-    // Frost's radius is 1 to 24.
     if (w <= 0 || h <= 0 || radius < 0 || radius > 1000 || (int64_t)w * h > (*env)->GetArrayLength(env, jpx)) return JNI_FALSE;
     size_t size = (size_t)w * h;
     int n = 2 * radius + 1;
     uint32_t *px = malloc(sizeof(uint32_t) * size), *tmp = malloc(sizeof(uint32_t) * size);
-    // A sum is at most n times 255.
     uint8_t *div = malloc((size_t)255 * n + 1);
     if (!px || !tmp || !div) {
         free(px);
@@ -69,8 +64,7 @@ JNIEXPORT jint JNICALL FN(brightnessToAlpha)(JNIEnv *env, jclass cls, jintArray 
     uint32_t *px = malloc(sizeof(uint32_t) * (n ? n : 1));
     if (!px) return -1;
     (*env)->GetIntArrayRegion(env, jpx, 0, n, (jint *)px);
-    // Each channel's share of the brightness, the same doubles as 0.3 * r and so on: added in the Kotlin's order, they
-    // give its sums.
+    // The same doubles as the Kotlin's 0.3 * r and so on: added in its order, they give its sums.
     double rs[256], gs[256], bs[256];
     for (int c = 0; c < 256; c++) {
         rs[c] = 0.3 * c;
@@ -78,7 +72,6 @@ JNIEXPORT jint JNICALL FN(brightnessToAlpha)(JNIEnv *env, jclass cls, jintArray 
         bs[c] = 0.11 * c;
     }
     int max = 1;
-    // Each pixel's value in place, at most 255: no second array.
     for (jsize i = 0; i < n; i++) {
         uint32_t p = px[i];
         int lum = (int)(rs[(p >> 16) & 0xff] + gs[(p >> 8) & 0xff] + bs[p & 0xff]);

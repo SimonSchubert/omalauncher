@@ -9,11 +9,9 @@ import org.junit.BeforeClass
 import org.junit.Test
 import java.util.Random
 
-/** cpp/pixels.c against the Kotlin it's a port of: the same pixels. Skipped where there's no C compiler. */
 class PixelsNativeTest {
     private val rnd = Random(4)
 
-    /** A picture with smooth parts and noise, alpha included. */
     private fun picture(
         w: Int,
         h: Int,
@@ -38,7 +36,6 @@ class PixelsNativeTest {
             val size = 1 + rnd.nextInt(200)
             val kotlin =
                 when (round % 5) {
-                    // A black logo on nothing: left as it is.
                     0 -> IntArray(size * size) { if (rnd.nextBoolean()) 0xff000000.toInt() or rnd.nextInt(8) else 0 }
                     1 -> IntArray(size * size)
                     else -> picture(size, size)

@@ -27,7 +27,6 @@ class WidgetInstanceHttpTest {
     private val base =
         Proxy.newProxyInstance(Services::class.java.classLoader, arrayOf(Services::class.java)) { _, _, _ -> null } as Services
 
-    /** Answers with what it was asked; a URL or an Authorization header with "slow" in it takes 600 ms. */
     private val services =
         object : Services by base {
             override suspend fun http(
@@ -45,7 +44,6 @@ class WidgetInstanceHttpTest {
             }
         }
 
-    /** Starts [src], whose value under watch is `s`, and gives [body] the widget, its slots by name and every value `s` had. */
     private fun run(
         src: String,
         body: suspend (WidgetInstance, (String) -> Int, List<Value>) -> Unit,
@@ -104,7 +102,6 @@ class WidgetInstanceHttpTest {
             assertEquals(listOf(Null, Str("https://x.test/items [b]")), seen.toList())
         }
 
-    /** A URL the compiler folds to null pauses the source as one from state does: it fetched the URL "null". */
     @Test fun aConstantNullUrlPausesTheSource() =
         run(" let off = false\n source s = http(off ? \"https://x.test/a\" : null) every 30m") { w, _, seen ->
             delay(500)
