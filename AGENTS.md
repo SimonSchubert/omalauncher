@@ -55,6 +55,12 @@ scripts: CI builds without proot. Run them before you call a change done.
   through one of the four update mechanisms in ARCHITECTURE.md "Updates": a new
   rootfs step id, a `Versioned` migration, a `ManagedFiles` policy, or a new
   `Compiler.LEVEL` (below). Never delete an old reader.
+- **Two builds, one language.** The `foss` build may ask for permissions
+  Google Play restricts; `play` may not. Such a permission goes in
+  `app/src/foss/AndroidManifest.xml`, and the code checks
+  `context.declares(...)`, never the flavor. The play build's permissions are
+  listed in `app/play-permissions.txt`, which its build checks. Widgets and
+  OWL are the same in both builds. See ARCHITECTURE.md "Two builds".
 - **OWL language level.** `Compiler.LEVEL` (owl module) is the language
   version. Anything a widget could depend on goes into the next unreleased
   level: if the current level has already shipped in a release (see

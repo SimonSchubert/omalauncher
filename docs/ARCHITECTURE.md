@@ -237,6 +237,35 @@ sherpa-onnx isn't on Maven: `app/build.gradle.kts` fetches its release AAR
 into the gitignored `app/libs`. The model loads on a tap with the microphone
 already open, and stays loaded while Voice is in sight.
 
+## Two builds
+
+The app has two build flavors. `foss` (GitHub releases, F-Droid, the default)
+may do what Google Play doesn't allow: it asks for permissions Play restricts,
+like the call log. `play` is what goes on the Play Store. Apart from the
+updater (see Updates), both builds run the same code:
+
+- **The manifest decides.** A permission only the foss build has goes in
+  `app/src/foss/AndroidManifest.xml`, which Gradle merges over the main one.
+  Code checks `context.declares(permission)` (`system/Permissions.kt`) and does
+  without it when it isn't declared. Code never checks the flavor
+  (`BuildConfig.FLAVOR` is only for announcements aimed at one build).
+- **Play's permissions are listed.** `app/play-permissions.txt` lists every
+  permission the play build asks for, libraries' included.
+  `checkPlay<Variant>Permissions` compares it with the merged manifest and fails
+  `assemble`, `bundle` and `lint` of a play variant when they differ, so a
+  restricted permission can't reach Play by mistake. A change to that file is a
+  change to the Play listing's permissions.
+- **Widgets are the same in both.** Widgets move between the builds through the
+  store, so OWL and its level don't change between them. What the play build
+  can't do shows up as data that isn't there (`android.calls`' `log` is
+  false), the way a permission the user refused does. The widget docs say
+  which fields only the foss build fills.
+- **Settings follow the manifest.** The permissions screen shows a row only for
+  a permission the build declares.
+
+A flavor-specific class (`app/src/foss` and `app/src/play`) is only for code
+the other build can't ship, like Play's closed-source update library.
+
 ## Where to change what
 
 Each recipe lists what a complete change touches. Tests go next to the code
@@ -260,7 +289,9 @@ they cover, in `owl/src/test` or `app/src/test`.
   a warning to `market/Review.kt` so store reviewers check the widget, and
   update the privacy policy (`store/omalauncher.txt`). A new Android
   permission is asked through `ui/AskPermission.kt` and listed on the
-  permissions screen (`ui/settings/PermissionsScreen.kt`).
+  permissions screen (`ui/settings/PermissionsScreen.kt`). It goes in
+  `app/play-permissions.txt` too, or, if Play restricts it, in
+  `app/src/foss/AndroidManifest.xml` only (see Two builds).
 - **A stock widget** (`assets/widgets/*.owl`): these are `Seeded` files, so
   an edit reaches every install that hasn't changed its copy. Raise the
   `version` in its `meta { }` and keep its `strings { }` sets in every app language.
