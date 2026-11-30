@@ -19,10 +19,6 @@ import org.junit.BeforeClass
 import org.junit.Test
 import java.util.Random
 
-/**
- * cpp/scene3d.c against the Kotlin it's a port of: built here for the machine the test runs on, both are given the
- * same scenes and must stage the same triangles, to the bit. Skipped where there's no C compiler.
- */
 class SceneNativeTest {
     private fun kernel() = NativeKernel(SceneNative.create())
 
@@ -41,7 +37,6 @@ class SceneNativeTest {
 
     private fun v(vararg d: Double) = Lst(d.map(::Num))
 
-    /** Two boxes through each other: not convex, so the scene orders its faces with a tree. */
     private fun cross(): Mesh {
         val obj = StringBuilder()
         for (b in 0..1) {
@@ -90,7 +85,6 @@ class SceneNativeTest {
         }
         for (i in 0 until 6 * a.triangles) {
             if (a.verts[i].toRawBits() != b.verts[i].toRawBits()) fail("$name: vertex ${i / 2} is ${a.verts[i]} in Kotlin, ${b.verts[i]} in C")
-            // An untextured face's are a leftover times zero in Kotlin, which can be -0.
             if (a.texs[i] != b.texs[i]) fail("$name: texture place ${i / 2} is ${a.texs[i]} in Kotlin, ${b.texs[i]} in C")
         }
         for (i in 0 until 3 * a.triangles) if (a.colors[i] != b.colors[i]) fail("$name: color $i is ${a.colors[i].toUInt().toString(16)} in Kotlin, ${b.colors[i].toUInt().toString(16)} in C")
@@ -105,7 +99,6 @@ class SceneNativeTest {
         var cut = false
         for (round in 0 until 300) {
             fun spread(by: Float) = (rnd.nextFloat() - 0.5f) * by
-            // Every few rounds from in among the models, where faces cross the near plane.
             val eye = if (round % 4 == 0) v(spread(6f).toDouble(), 1.0, -20.0 + spread(6f)) else v(spread(10f).toDouble(), 2.0 + rnd.nextFloat() * 6, 10.0)
             val cam = Camera.of(Obj(mapOf("eye" to eye, "look" to v(spread(8f).toDouble(), 0.0, -22.0), "fov" to Num(40.0 + rnd.nextInt(50)), "far" to Num(if (round % 3 == 0) 60.0 else 400.0))))
             val models =
@@ -136,12 +129,10 @@ class SceneNativeTest {
             drawn += kotlin.triangles
             cut = cut || round % 4 == 0 && kotlin.triangles > 0
         }
-        // The scenes showed something, so the comparison meant something.
         assertTrue("only $drawn triangles drawn", drawn > 100_000)
         assertTrue(cut)
     }
 
-    /** Depths that are the same keep the order their models came in, however many there are (the sort changes at a size). */
     @Test fun sameOrderForEqualDepths() {
         val cam = Camera.of(Obj(mapOf("eye" to v(0.0, 0.0, 5.0), "look" to v(0.0, 0.0, 0.0))))
         val plane = Meshes.plane(1)
@@ -156,9 +147,7 @@ class SceneNativeTest {
         }
     }
 
-    /** A tree's faces take their depths far to near, however many there are (that sort changes at a size too). */
     @Test fun sameDepthsForATreeOfManyFaces() {
-        // A grid of slabs through each other, which the tree cuts into many more faces.
         val obj = StringBuilder()
         val slabs = 6
         for (b in 0 until slabs) {
@@ -181,7 +170,6 @@ class SceneNativeTest {
         val kotlin = Scene3d()
         val c = Scene3d(kernel())
         for (round in 0 until 40) {
-            // From all round, and now and then from inside, where the near plane cuts faces.
             val far = if (round % 5 == 0) 0.4 else 6.0
             val eye = v((rnd.nextDouble() - 0.5) * far, (rnd.nextDouble() - 0.5) * far, (rnd.nextDouble() - 0.5) * far)
             val cam = Camera.of(Obj(mapOf("eye" to eye, "look" to v(0.0, 0.0, 0.0))))
@@ -204,7 +192,6 @@ class SceneNativeTest {
             } catch (e: WidgetError) {
                 assertTrue(e.message!!.contains("$MAX_SCENE_TRIANGLES"))
             }
-            // And the next frame is drawn again.
             draw(scene, cam, null, listOf(one))
             assertEquals(plane.triangles, scene.triangles)
         }
