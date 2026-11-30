@@ -243,14 +243,14 @@ class EmbeddedBrowser internal constructor(
             request: WebResourceRequest,
         ): Boolean {
             val link = request.url
-            val scheme = link.scheme.orEmpty().lowercase()
-            if (scheme == "https") return false
-            if (scheme in BLOCKED) return true
-            // A link another app owns (mailto:, tel:, market:) goes there, as the url(...) action does, but only when
-            // the finger is what asked: a redirect or a meta refresh to tel: would open the dialer by itself, on load
-            // and again at every start, with no tap anywhere.
-            if (request.hasGesture() && request.isForMainFrame) view.context.openUrl(link.toString())
-            return true
+            return when (linkGoes(link.scheme, request.hasGesture(), request.isForMainFrame)) {
+                LinkGoes.PAGE -> false
+                LinkGoes.NOWHERE -> true
+                LinkGoes.OTHER_APP -> {
+                    view.context.openUrl(link.toString())
+                    true
+                }
+            }
         }
 
         /** The app allows cleartext for its own sake, and a form posted to an http page never reaches [shouldOverrideUrlLoading]. */
@@ -325,15 +325,28 @@ class EmbeddedBrowser internal constructor(
         onNavigate?.invoke(url)
     }
 
-    private companion object {
-        var debuggingSet = false
+    enum class LinkGoes { PAGE, NOWHERE, OTHER_APP }
 
-        val BLOCKED = setOf("http", "file", "content", "javascript", "data")
+    companion object {
+        private var debuggingSet = false
 
-        const val MIN_ZOOM_PERCENT = 50
-        const val MAX_ZOOM_PERCENT = 300
+        private val BLOCKED = setOf("http", "file", "content", "javascript", "data")
 
-        const val TAG = "browser"
+        fun linkGoes(
+            scheme: String?,
+            tapped: Boolean,
+            mainFrame: Boolean,
+        ): LinkGoes =
+            when (scheme.orEmpty().lowercase()) {
+                "https" -> LinkGoes.PAGE
+                in BLOCKED -> LinkGoes.NOWHERE
+                else -> if (tapped && mainFrame) LinkGoes.OTHER_APP else LinkGoes.NOWHERE
+            }
+
+        private const val MIN_ZOOM_PERCENT = 50
+        private const val MAX_ZOOM_PERCENT = 300
+
+        private const val TAG = "browser"
     }
 }
 

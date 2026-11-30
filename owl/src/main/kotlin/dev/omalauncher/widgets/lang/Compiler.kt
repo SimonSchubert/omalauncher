@@ -50,10 +50,6 @@ class Compiler private constructor(
 
         fun shaderImages(code: String): Set<String> = SHADER_IMAGE_RE.findAll(code).map { it.groupValues[1] }.toSet()
 
-        /**
-         * A URL's scheme, host and port, written out so no value can send it elsewhere: what a secret is bound to. No
-         * `user@` before the host to hide where it goes, and the host ends where the text does or at a `/`, `?` or `#`.
-         */
         private val FIXED_HOST = Regex("""^(https?|wss?)://[A-Za-z0-9.-]+(:[0-9]+)?(?=[/?#]|$)""")
     }
 
@@ -118,10 +114,6 @@ class Compiler private constructor(
         }
     }
 
-    /**
-     * Compiles a request's URL, headers and body in [f], and binds the secrets they send to the servers written out at
-     * the start of its [url], so an edit that sends a secret elsewhere loses it (see [Program.secretHosts]).
-     */
     private fun <T> request(
         url: Expr,
         scope: Scope,
@@ -161,11 +153,9 @@ class Compiler private constructor(
     ): String? {
         val whole = constText(e, s)
         val start = whole ?: constantStart(e, s)
-        // Where the text gives way to a value, the host has to have ended first: "https://api.x${v}" could go anywhere.
         return FIXED_HOST.find(start)?.takeIf { whole != null || it.range.last + 1 < start.length }?.value?.lowercase()
     }
 
-    /** A secret may go into it only as `enc(token)`, for an API that takes its key in the query. */
     private fun requestUrl(
         what: String,
         name: String,
@@ -1428,7 +1418,6 @@ class Compiler private constructor(
         }
     }
 
-    /** A secret may go into the message, as into a request's body, bound to the servers the source connects to. */
     private fun send(
         call: Expr.Call,
         scope: Scope,

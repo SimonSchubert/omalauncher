@@ -123,10 +123,8 @@ class ShareInActivity : ComponentActivity() {
             )
         }
 
-        /**
-         * Only `content:` ones: Android stopped apps sharing `file:` paths long ago, and one sent here on purpose would
-         * be read with the launcher's own access, its private files too.
-         */
+        fun readableShare(scheme: String?) = scheme == "content"
+
         fun sharedUris(intent: Intent): List<Uri> {
             val uris = ArrayList<Uri>()
             intent.clipData?.let { clip -> for (i in 0 until clip.itemCount) clip.getItemAt(i)?.uri?.let(uris::add) }
@@ -139,7 +137,7 @@ class ShareInActivity : ComponentActivity() {
                     }
                 streams?.let { uris += it }
             }
-            return uris.filter { it.scheme == "content" }
+            return uris.filter { readableShare(it.scheme) }
         }
     }
 }

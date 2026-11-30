@@ -23,7 +23,7 @@
 4 app/src/main/kotlin/dev/omalauncher/MainActivity.kt
 1 app/src/main/kotlin/dev/omalauncher/PinShortcutActivity.kt
 9 app/src/main/kotlin/dev/omalauncher/Runtime.kt
-7 app/src/main/kotlin/dev/omalauncher/ShareInActivity.kt
+3 app/src/main/kotlin/dev/omalauncher/ShareInActivity.kt
 1 app/src/main/kotlin/dev/omalauncher/SpeakNowActivity.kt
 33 app/src/main/kotlin/dev/omalauncher/apps/AndroidApps.kt
 9 app/src/main/kotlin/dev/omalauncher/apps/IconPack.kt
@@ -79,7 +79,7 @@
 25 app/src/main/kotlin/dev/omalauncher/theme/ThemeStore.kt
 9 app/src/main/kotlin/dev/omalauncher/theme/Toml.kt
 10 app/src/main/kotlin/dev/omalauncher/ui/AskPermission.kt
-29 app/src/main/kotlin/dev/omalauncher/ui/BrowserView.kt
+26 app/src/main/kotlin/dev/omalauncher/ui/BrowserView.kt
 2 app/src/main/kotlin/dev/omalauncher/ui/Components.kt
 3 app/src/main/kotlin/dev/omalauncher/ui/ExtraKeys.kt
 2 app/src/main/kotlin/dev/omalauncher/ui/FileDialogs.kt
@@ -188,7 +188,7 @@
 4 app/src/main/kotlin/dev/omalauncher/widgets/runtime/WidgetFonts.kt
 1 app/src/main/kotlin/dev/omalauncher/widgets/runtime/WidgetImage.kt
 8 app/src/main/kotlin/dev/omalauncher/widgets/runtime/WidgetImages.kt
-36 app/src/main/kotlin/dev/omalauncher/widgets/runtime/WidgetInstance.kt
+28 app/src/main/kotlin/dev/omalauncher/widgets/runtime/WidgetInstance.kt
 1 app/src/main/kotlin/dev/omalauncher/widgets/runtime/WsInbox.kt
 1 app/src/play/kotlin/dev/omalauncher/LauncherUpdates.kt
 2 app/src/test/kotlin/dev/omalauncher/apps/IconPackTest.kt
@@ -225,7 +225,7 @@
 3 owl/src/main/kotlin/dev/omalauncher/widgets/lang/AppSearch.kt
 8 owl/src/main/kotlin/dev/omalauncher/widgets/lang/Bsp.kt
 15 owl/src/main/kotlin/dev/omalauncher/widgets/lang/Builtins.kt
-23 owl/src/main/kotlin/dev/omalauncher/widgets/lang/Compiler.kt
+13 owl/src/main/kotlin/dev/omalauncher/widgets/lang/Compiler.kt
 1 owl/src/main/kotlin/dev/omalauncher/widgets/lang/FastPath.kt
 1 owl/src/main/kotlin/dev/omalauncher/widgets/lang/Json.kt
 16 owl/src/main/kotlin/dev/omalauncher/widgets/lang/MeshKernel.kt
@@ -244,7 +244,7 @@
 3 owl/src/main/kotlin/dev/omalauncher/widgets/market/Share.kt
 1 owl/src/main/kotlin/dev/omalauncher/widgets/market/Submit.kt
 1 owl/src/test/kotlin/dev/omalauncher/widgets/lang/AppSearchTest.kt
-11 owl/src/test/kotlin/dev/omalauncher/widgets/lang/LangTest.kt
+10 owl/src/test/kotlin/dev/omalauncher/widgets/lang/LangTest.kt
 1 owl/src/test/kotlin/dev/omalauncher/widgets/lang/ShaderCostTest.kt
 1 owl/src/test/kotlin/dev/omalauncher/widgets/lang/Space3dTest.kt
 1 owl/src/test/kotlin/dev/omalauncher/widgets/market/ShareTest.kt
