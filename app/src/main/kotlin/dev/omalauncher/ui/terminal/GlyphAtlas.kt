@@ -6,6 +6,7 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Shader
+import androidx.annotation.MainThread
 import androidx.core.graphics.createBitmap
 import androidx.core.graphics.withClip
 
@@ -15,8 +16,9 @@ import androidx.core.graphics.withClip
  * test). Slots are a cell wide or two (wide characters) and a cell tall, a pixel apart. A white block at the top
  * left textures backgrounds and lines. Colour emoji keep their own colours: [COLORED] marks them, to be tinted white.
  * Starts small and doubles when full, up to [MAX]; past that it starts over. Terminals with the same font and size
- * share one ([join]). Main thread.
+ * share one ([join]).
  */
+@MainThread
 internal class GlyphAtlas private constructor(
     private val key: Any,
     private val cellW: Int,

@@ -23,6 +23,7 @@ import android.os.Process
 import android.os.UserHandle
 import android.os.UserManager
 import android.util.Log
+import androidx.annotation.WorkerThread
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
@@ -410,8 +411,9 @@ class AndroidAppCatalog(
 
     /**
      * The shortcuts [app] offers in its long-press menu, with their icons; none while this isn't the default home app,
-     * or [app]'s profile is paused or locked. Blocks: call off the main thread.
+     * or [app]'s profile is paused or locked.
      */
+    @WorkerThread
     fun offered(app: AndroidApp): List<OfferedShortcut> {
         if (!listsShortcuts || paused(app.profile)) return emptyList()
         val query =
@@ -478,7 +480,8 @@ class AndroidAppCatalog(
         }
     }
 
-    /** The icon of a shortcut an app asks to pin, as the drawer will show it; it isn't listed before it's pinned. Blocks: call off the main thread. */
+    /** The icon of a shortcut an app asks to pin, as the drawer will show it; it isn't listed before it's pinned. */
+    @WorkerThread
     fun iconOf(info: ShortcutInfo): ImageBitmap? =
         runCatching {
             val profile = serialOf(info.userHandle)

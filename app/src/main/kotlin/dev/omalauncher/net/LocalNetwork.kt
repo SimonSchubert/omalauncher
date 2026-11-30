@@ -3,6 +3,7 @@ package dev.omalauncher.net
 import android.Manifest
 import android.content.Context
 import android.os.Build
+import androidx.annotation.WorkerThread
 import java.net.Inet6Address
 import java.net.InetAddress
 import java.net.URI
@@ -24,8 +25,9 @@ object LocalNetwork {
 
     /**
      * Why a widget's request to [url] may have failed, when it's on the local network and Android keeps us
-     * off it: a timeout alone doesn't say. Null otherwise. Looks the host up, so not on the main thread.
+     * off it: a timeout alone doesn't say. Null otherwise. Looks the host up.
      */
+    @WorkerThread
     fun hint(
         context: Context,
         url: String,

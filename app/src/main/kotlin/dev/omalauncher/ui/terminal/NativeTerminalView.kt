@@ -21,6 +21,7 @@ import android.view.MotionEvent
 import android.view.ScaleGestureDetector
 import android.view.View
 import android.widget.OverScroller
+import androidx.annotation.MainThread
 import androidx.core.graphics.withScale
 import androidx.core.graphics.withTranslation
 import androidx.core.net.toUri
@@ -45,8 +46,8 @@ import kotlin.math.roundToInt
  * [emPx] pixels to the em, as foot sizes it (TerminalFont), so a terminal gets as many columns as foot would; colours
  * are [colors]. Keys come from the launcher's keyboard bridge as a [KeyTarget], set by whoever gives this view the
  * keyboard.
- * Main thread.
  */
+@MainThread
 class NativeTerminalView(
     context: Context,
 ) : View(context),

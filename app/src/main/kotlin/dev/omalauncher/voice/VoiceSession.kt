@@ -7,6 +7,7 @@ import android.net.NetworkCapabilities
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
+import androidx.annotation.MainThread
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
@@ -39,8 +40,9 @@ import java.util.concurrent.Executors
  * said sentence by sentence by [Speaker] as it streams in, its tool calls shown as steps, its questions as
  * approvals, the conversation kept per agent and continued when it's opened again. It belongs to the launcher, not
  * to a screen: leaving the voice screen doesn't stop a task. The agent is stopped when the screen has been closed
- * and nothing's happening for [IDLE_STOP_MS]. Main thread.
+ * and nothing's happening for [IDLE_STOP_MS].
  */
+@MainThread
 class VoiceSession(
     private val context: Context,
     private val proot: Proot,

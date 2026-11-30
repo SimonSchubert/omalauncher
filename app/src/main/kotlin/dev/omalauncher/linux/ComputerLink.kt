@@ -5,6 +5,8 @@ import android.net.nsd.NsdManager
 import android.net.nsd.NsdServiceInfo
 import android.os.Build
 import android.util.Log
+import androidx.annotation.AnyThread
+import androidx.annotation.MainThread
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -124,7 +126,7 @@ class ComputerLink(
     /** Told when [paused] changed: DeviceSync stops or starts following. */
     var onPauseChanged: () -> Unit = {}
 
-    /** Main thread. */
+    @MainThread
     fun pause(on: Boolean) {
         if (paused == on) return
         paused = on
@@ -134,7 +136,8 @@ class ComputerLink(
         onPauseChanged()
     }
 
-    /** Any thread. [what] is English, as a log's lines are. */
+    /** [what] is English, as a log's lines are. */
+    @AnyThread
     private fun note(
         device: String,
         what: String,
@@ -169,7 +172,7 @@ class ComputerLink(
 
     fun managed(): List<Managed> = listOf(Managed.asset(context, SCRIPT, File(proot.rootfs, "usr/local/bin/$COMMAND"), Policy.Owned, executable = true))
 
-    /** Main thread. */
+    @MainThread
     fun link(invite: Invite) {
         val computer = Computer(invite.id, invite.name, invite.key, System.currentTimeMillis(), invite.secret)
         save(computers.filter { it.id != computer.id } + computer)
@@ -179,26 +182,27 @@ class ComputerLink(
         pause(false)
     }
 
-    /** Main thread. */
+    @MainThread
     fun setSyncTheme(
         id: String,
         on: Boolean,
     ) = save(computers.map { if (it.id == id) it.copy(syncTheme = on) else it })
 
-    /** Main thread. */
+    @MainThread
     fun setSyncBackground(
         id: String,
         on: Boolean,
     ) = save(computers.map { if (it.id == id) it.copy(syncBackground = on) else it })
 
-    /** Main thread. */
+    @MainThread
     fun setSyncWidget(
         id: String,
         name: String,
         on: Boolean,
     ) = save(computers.map { c -> if (c.id != id) c else c.copy(widgets = if (on) (c.widgets - name) + name else c.widgets - name) })
 
-    /** Main thread. Its key stops working at once; a session already open ends with its next request. */
+    /** Its key stops working at once; a session already open ends with its next request. */
+    @MainThread
     fun unlink(id: String) {
         computers.firstOrNull { it.id == id }?.let { note(it.name, "disconnected here") }
         save(computers.filter { it.id != id })
@@ -362,7 +366,8 @@ class ComputerLink(
 
     // ---- requests -------------------------------------------------------------------------------------------------
 
-    /** `omalauncher link <verb> <computer id> [args]`, from omalauncher-link; on the main thread. */
+    /** `omalauncher link <verb> <computer id> [args]`, from omalauncher-link. */
+    @MainThread
     internal suspend fun handle(
         args: List<String>,
         following: DeviceSync,
@@ -709,7 +714,7 @@ class ComputerLink(
     @Volatile
     private var wanted = false
 
-    /** Main thread. */
+    @MainThread
     private fun update() {
         wanted = linux && !paused && computers.isNotEmpty()
         // Paused, no key is let in either, whatever still runs.

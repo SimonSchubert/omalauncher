@@ -105,6 +105,12 @@ tasks.withType<Test>().configureEach {
     inputs.dir("src/main/assets/widgets")
     // The native tests build these for the machine they run on (HostNative).
     inputs.dir("src/main/cpp")
+    inputs.dir("src/main/assets")
+    inputs.dir(rootProject.file("owl/src"))
+    inputs.dir(rootProject.file("scripts"))
+    inputs.dir(rootProject.file("patches"))
+    inputs.files(rootProject.file("build.gradle.kts"), rootProject.file("settings.gradle.kts"), rootProject.file("owl/build.gradle.kts"))
+    inputs.files(rootProject.fileTree("store") { include("**/*.py") })
 }
 
 // Gitignored, built by scripts/fetch-proot.sh. Without it a release still builds, but every Linux command fails.

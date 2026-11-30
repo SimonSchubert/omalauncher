@@ -77,6 +77,28 @@ scripts: CI builds without proot. Run them before you call a change done.
 - **Fix what's asked.** Don't change behavior or add mechanisms beyond the
   task. Mention anything else you notice instead of changing it.
 
+## Comments
+
+Don't write comments that explain code, and never one that argues why a
+workaround or shortcut is fine: the next agent copies the pattern along with
+its excuse. Fix the cause instead: a clearer name, a type that rules out the
+wrong state, `@MainThread`/`@WorkerThread`, a test, or a check whose failure
+message says what to do (like `HardcodedTextTest`).
+
+A comment stays only for:
+
+- a fact about something outside this code: Android, a device, proot, Linux, a
+  library. Start it with what it's about ("Android 12+ refuses...");
+- an issue or PR link (`#123`, a URL);
+- a license header or a tool directive (`shellcheck disable=...`).
+
+`CommentPolicyTest` holds every source file (Kotlin, C, shell, Python) to its
+count in `app/src/test/resources/comment-baseline.txt`, so comments can only go
+away. When you remove some, lower the baseline:
+`UPDATE_COMMENT_BASELINE=1 ./gradlew :app:testFossDebugUnitTest --tests '*CommentPolicyTest*' --rerun`.
+Never raise it to make room for a new comment. The `.owl` widget docs and
+examples aren't code comments and aren't covered.
+
 ## Commits
 
 Look at `git log` and match it: one subject line, written as a sentence or

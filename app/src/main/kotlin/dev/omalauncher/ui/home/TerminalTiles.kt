@@ -6,6 +6,7 @@ import android.os.Handler
 import android.os.Looper
 import android.view.Surface
 import android.view.TextureView
+import androidx.annotation.MainThread
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -72,8 +73,9 @@ import dev.omalauncher.ui.linuxWindowInput
  * a WebView would take every touch meant for the page swipe or a long press, so its tile is
  * inert until tapped and, once tapped, the page is the one lifted and the one that lets go. The
  * lock lives here too, beside focus and the lift: a widget showing whose `lock:` holds keeps the
- * whole home screen still (see [holdWidgets]). Main thread only.
+ * whole home screen still (see [holdWidgets]).
  */
+@MainThread
 class TerminalTiles(
     private val runtime: Runtime,
 ) {
@@ -328,8 +330,9 @@ class TerminalTiles(
 
 /**
  * The widgets holding the home screen still, from their `lock:`. A set, since two can hold it at once and one letting go
- * must not free the screen the other holds. Never saved, so a restart comes up unlocked. Main thread only.
+ * must not free the screen the other holds. Never saved, so a restart comes up unlocked.
  */
+@MainThread
 internal class HomeLock {
     // mutableStateSetOf doesn't exist; a map with unit values is the same thing, and recomposes what reads it.
     private val widgets = mutableStateMapOf<Any, Unit>()

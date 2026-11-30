@@ -1,5 +1,6 @@
 package dev.omalauncher.widgets
 
+import androidx.annotation.MainThread
 import dev.omalauncher.widgets.lang.sha256Hex
 import android.content.ComponentCallbacks
 import android.content.Context
@@ -255,7 +256,8 @@ class WidgetEngine(
     /** Where [name]'s `persist` values are kept: `{"v":1,"savedAt":…,"values":{…}}` (PersistedValues). */
     fun persistedFile(name: String) = File(stateDir, "$name.json")
 
-    /** [name]'s running instance takes in its persisted values again, written by a linked computer. Main thread. */
+    /** [name]'s running instance takes in its persisted values again, written by a linked computer. */
+    @MainThread
     fun reloadPersisted(name: String) {
         instances[name]?.reloadPersisted()
     }
@@ -865,7 +867,7 @@ class WidgetEngine(
     /** Widgets being previewed; their sources run while the home screen is hidden. */
     private val previewing = mutableStateListOf<String>()
 
-    /** Main thread. */
+    @MainThread
     private fun requestPreview(name: String) {
         if (queued.add(name)) previewQueue.trySend(name)
     }

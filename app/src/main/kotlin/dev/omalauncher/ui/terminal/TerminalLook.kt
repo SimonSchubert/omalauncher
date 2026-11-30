@@ -5,6 +5,7 @@ import android.graphics.fonts.Font
 import android.graphics.fonts.FontFamily
 import android.graphics.fonts.FontStyle
 import android.util.Log
+import androidx.annotation.WorkerThread
 import dev.omalauncher.linux.Proot
 import dev.omalauncher.linux.run
 import dev.omalauncher.linux.shellQuote
@@ -53,7 +54,8 @@ class TerminalFaces(
                 "fc-match -s -f '%{file}\\n' $f"
         }
 
-        /** [family]'s faces from the guest; blocks on proot, so not on the main thread. [Fallback] if it fails. */
+        /** [family]'s faces from the guest; blocks on proot. [Fallback] if it fails. */
+        @WorkerThread
         fun load(
             proot: Proot,
             family: String,

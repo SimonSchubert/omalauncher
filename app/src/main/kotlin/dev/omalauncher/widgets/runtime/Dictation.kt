@@ -2,6 +2,7 @@ package dev.omalauncher.widgets.runtime
 
 import android.Manifest
 import android.content.Context
+import androidx.annotation.MainThread
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -21,8 +22,9 @@ import dev.omalauncher.system.hasPermission
  * Dictation for widgets: `source said = android.speech` and `speech("start")`. One widget listens at a time, the one
  * that started last, and each sees only its own: the others read it as not listening, with nothing heard. It listens
  * across pauses until stopped, and stops as its widget stops reading the source: its screen closed, home went away.
- * The prompt bar has a [Speech] of its own; one starting cancels the other. Main thread only.
+ * The prompt bar has a [Speech] of its own; one starting cancels the other.
  */
+@MainThread
 class Dictation(
     private val context: Context,
 ) {

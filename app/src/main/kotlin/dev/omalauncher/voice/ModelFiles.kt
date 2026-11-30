@@ -5,6 +5,7 @@ import android.os.Handler
 import android.os.Looper
 import android.text.format.Formatter
 import android.util.Log
+import androidx.annotation.MainThread
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -105,7 +106,8 @@ internal class ModelFiles(
         bytes: Long,
     ): String = Formatter.formatShortFileSize(context, bytes)
 
-    /** Downloads what's missing, then turns the model [on]. Main thread. */
+    /** Downloads what's missing, then turns the model [on]. */
+    @MainThread
     fun download(context: Context) {
         if (downloading) return
         val app = context.applicationContext
@@ -135,7 +137,8 @@ internal class ModelFiles(
         cancelled = true
     }
 
-    /** Deletes the files, and stops a download. Main thread. */
+    /** Deletes the files, and stops a download. */
+    @MainThread
     fun delete(context: Context) {
         cancel()
         error = null

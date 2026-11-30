@@ -2,6 +2,7 @@ package dev.omalauncher.widgets.runtime
 
 import android.graphics.Bitmap
 import android.util.Log
+import androidx.annotation.MainThread
 import dev.omalauncher.upgrade.writeAtomically
 import dev.omalauncher.widgets.lang.MAX_FPS
 import dev.omalauncher.widgets.lang.PersistedValues
@@ -257,7 +258,8 @@ class WidgetInstance(
     /** Parsed `sprite` art by its rows value; a let or a literal keeps the same value from frame to frame. */
     private val sprites = java.util.IdentityHashMap<Value, Sprite>()
 
-    /** The runs of [rows], parsed once; called while drawing, on the main thread. */
+    /** The runs of [rows], parsed once; called while drawing. */
+    @MainThread
     fun sprite(rows: Value): Sprite {
         sprites[rows]?.let { return it }
         // Art built anew each frame would otherwise pile up.
@@ -344,8 +346,9 @@ class WidgetInstance(
 
     /**
      * Takes in persisted values written to its file from elsewhere (a linked computer's, see ComputerLink) while it
-     * runs: as at start, and not written back. Main thread.
+     * runs: as at start, and not written back.
      */
+    @MainThread
     fun reloadPersisted() = restore()
 
     private fun restore() {

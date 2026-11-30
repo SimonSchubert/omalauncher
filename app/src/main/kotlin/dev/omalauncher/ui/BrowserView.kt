@@ -15,6 +15,8 @@ import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.FrameLayout
+import androidx.annotation.MainThread
+import androidx.annotation.WorkerThread
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -55,8 +57,9 @@ import dev.omalauncher.ui.home.TerminalTiles
  * storage only with `js: true`, no file or content access, no geolocation, no
  * popups, no media that plays on its own, and nothing but https in the page
  * itself. Its tile is inert until tapped, as a terminal's is: the tap, a tap
- * outside and Back are [TerminalTiles]'. Main thread only.
+ * outside and Back are [TerminalTiles]'.
  */
+@MainThread
 class EmbeddedBrowser internal constructor(
     /** The home screen's input owner, which owns the tile's taps; null for a page no home tile draws, as a test's. */
     internal val tiles: TerminalTiles?,
@@ -314,8 +317,9 @@ class EmbeddedBrowser internal constructor(
 
         /**
          * Nothing goes out over http, whatever asks: the app allows cleartext for its own sake, and a form posted to an
-         * http page never reaches [shouldOverrideUrlLoading]. Called off the main thread; it reads only the request.
+         * http page never reaches [shouldOverrideUrlLoading]. It reads only the request.
          */
+        @WorkerThread
         override fun shouldInterceptRequest(
             view: WebView,
             request: WebResourceRequest,
@@ -407,8 +411,9 @@ class EmbeddedBrowser internal constructor(
 /**
  * Every Browser page that has a view, for what WebView keeps for the whole process: its timers, which run only while the
  * launcher is started. Told by the launcher's own start and stop, not by a tile, so a page kept alive on a home page
- * that isn't composed waits too. Main thread only.
+ * that isn't composed waits too.
  */
+@MainThread
 internal object BrowserPages {
     val live = HashSet<EmbeddedBrowser>()
 

@@ -1,6 +1,7 @@
 package dev.omalauncher.upgrade
 
 import android.util.Log
+import androidx.annotation.MainThread
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -22,8 +23,9 @@ import java.io.File
  * the user edits too: style.toml, layout.toml. It tells the launcher's own
  * writes from theirs, never writes over an edit it hasn't read, or over a file
  * that didn't parse, and keeps errors.txt next to it saying what was ignored.
- * [render] gives the file's text when a save goes out. Main thread.
+ * [render] gives the file's text when a save goes out.
  */
+@MainThread
 class SyncedFile(
     val file: File,
     private val errorsFile: File,

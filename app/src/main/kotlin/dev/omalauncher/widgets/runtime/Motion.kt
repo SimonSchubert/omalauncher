@@ -10,6 +10,7 @@ import android.os.Handler
 import android.os.Looper
 import android.view.Display
 import android.view.Surface
+import androidx.annotation.MainThread
 import dev.omalauncher.widgets.lang.Num
 import dev.omalauncher.widgets.lang.Obj
 import dev.omalauncher.widgets.lang.Value
@@ -28,8 +29,9 @@ import kotlin.math.sqrt
  * How the phone is tilted, for `source m = android.motion`, as a tilt game or a spirit level needs it: the game rotation
  * vector (gyroscope and accelerometer together, smooth and without the compass), else gravity, else the bare
  * accelerometer. Every phone has one of them. Read only while a widget showing it is on screen, like every android
- * source, at the rate Android gives games; that rate needs no permission. Main thread only.
+ * source, at the rate Android gives games; that rate needs no permission.
  */
+@MainThread
 class Motion(
     context: Context,
 ) {

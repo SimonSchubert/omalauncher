@@ -3,6 +3,7 @@ package dev.omalauncher.wayland
 import android.os.Handler
 import android.os.HandlerThread
 import android.view.Choreographer
+import androidx.annotation.AnyThread
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.locks.ReentrantLock
 import kotlin.concurrent.withLock
@@ -128,7 +129,8 @@ class WindowRenderer(
         thread.quitSafely()
     }
 
-    /** Draws a frame at the next vsync; cheap to call from any thread, as often as needed. */
+    /** Draws a frame at the next vsync; cheap to call as often as needed. */
+    @AnyThread
     fun requestFrame() {
         if (!frameRequested.compareAndSet(false, true)) return
         handler.post {

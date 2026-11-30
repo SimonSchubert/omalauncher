@@ -9,6 +9,7 @@ import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import android.speech.tts.Voice
 import android.util.Log
+import androidx.annotation.MainThread
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -21,8 +22,9 @@ import java.util.Locale
  * default the launcher's language. Not the engine's own default, which follows the phone's: with the launcher in German
  * on an English phone, the user talks German, the agent answers in German, and an English voice would read it.
  * Sentences queue up and play one after another; [stop] stops what's playing and drops the rest. Started
- * on first use. Main thread.
+ * on first use.
  */
+@MainThread
 class Speaker(
     private val context: Context,
 ) {

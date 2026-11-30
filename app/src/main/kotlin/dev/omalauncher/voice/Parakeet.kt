@@ -10,6 +10,7 @@ import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
 import android.util.Log
+import androidx.annotation.MainThread
 import com.k2fsa.sherpa.onnx.OfflineModelConfig
 import dev.omalauncher.BuildConfig
 import com.k2fsa.sherpa.onnx.OfflineRecognizer
@@ -40,7 +41,8 @@ internal class Parakeet(
     private val hold: Boolean,
     private val events: Events,
 ) {
-    /** What it hears, on the main thread. */
+    /** What it hears. */
+    @MainThread
     interface Events {
         /** The model is loaded: what's heard turns into text from now on, what was heard before too. */
         fun ready()

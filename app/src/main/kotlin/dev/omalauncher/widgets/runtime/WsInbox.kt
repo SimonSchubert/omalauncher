@@ -1,5 +1,6 @@
 package dev.omalauncher.widgets.runtime
 
+import androidx.annotation.AnyThread
 import kotlinx.coroutines.channels.Channel
 
 /**
@@ -21,7 +22,8 @@ internal class WsInbox<T>(
     /** Wakes the reader of [take]; closed with [close]. */
     private val wake = Channel<Unit>(Channel.CONFLATED)
 
-    /** Adds [item]; the newest one is always kept, even alone over [maxSize]. Any thread. */
+    /** Adds [item]; the newest one is always kept, even alone over [maxSize]. */
+    @AnyThread
     fun put(
         item: T,
         itemSize: Int,

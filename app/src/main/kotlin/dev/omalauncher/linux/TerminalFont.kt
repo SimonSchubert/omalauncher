@@ -1,6 +1,7 @@
 package dev.omalauncher.linux
 
 import android.util.Log
+import androidx.annotation.MainThread
 import androidx.annotation.StringRes
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableDoubleStateOf
@@ -25,8 +26,9 @@ import kotlin.math.roundToInt
  * font size, as the launcher's own text does, in the user's [text] size: more
  * columns or bigger letters. foot reads it as it starts; one already open
  * catches up on the size when it's shown again, with its own zoom keys
- * ([catchUp]), but keeps its family. Main thread.
+ * ([catchUp]), but keeps its family.
  */
+@MainThread
 class TerminalFont(
     private val proot: Proot,
     /** Where [family] and [em] are saved; Runtime calls [write] when they change. */

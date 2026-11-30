@@ -1,6 +1,7 @@
 package dev.omalauncher.theme
 
 import android.content.Context
+import androidx.annotation.MainThread
 import dev.omalauncher.linux.TerminalText
 import dev.omalauncher.storage.LauncherData
 import dev.omalauncher.ui.Corners
@@ -15,8 +16,9 @@ import java.io.File
  * Linux sees as ~/.config/omalauncher/style/style.toml. The Style menu changes
  * it through [update]; an agent or the user editing the file changes it too,
  * and [onExternalChange] hears about that. What couldn't be read goes into
- * errors.txt next to it. Main thread.
+ * errors.txt next to it.
  */
+@MainThread
 class StyleStore(
     private val context: Context,
 ) {

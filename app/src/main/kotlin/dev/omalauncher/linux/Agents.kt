@@ -2,6 +2,7 @@ package dev.omalauncher.linux
 
 import android.util.Log
 import androidx.annotation.StringRes
+import androidx.annotation.WorkerThread
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
@@ -239,7 +240,8 @@ class AgentStore(
     private val preferredFile get() = File(proot.launcherConfig, "agent")
     private var preferred by mutableStateOf<String?>(null)
 
-    /** Reads what's on disk; call off the main thread before the UI needs [default]. */
+    /** Reads what's on disk, before the UI needs [default]. */
+    @WorkerThread
     fun load() {
         preferred = runCatching { preferredFile.readText().trim() }.getOrNull()
         refresh()

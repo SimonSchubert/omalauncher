@@ -17,6 +17,7 @@ import android.speech.RecognitionSupportCallback
 import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
 import android.util.Log
+import androidx.annotation.MainThread
 import androidx.annotation.StringRes
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -34,9 +35,10 @@ import java.util.Locale
  * one when there's none or it has no model for the language. Not the regular
  * one first: Google's Speech Services beeps, and pauses what's playing, each
  * time it starts and each time it stops hearing nothing, every few seconds
- * while held. Main thread only, like SpeechRecognizer.
+ * while held.
  * The prompt bar and widgets each have one; one starting cancels the other's.
  */
+@MainThread
 class Speech(
     private val context: Context,
     /** The language to listen in: the launcher's, or the voice screen's pick. */

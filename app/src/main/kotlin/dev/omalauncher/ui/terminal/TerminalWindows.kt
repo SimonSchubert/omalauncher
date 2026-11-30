@@ -2,6 +2,7 @@ package dev.omalauncher.ui.terminal
 
 import android.os.Handler
 import android.os.Looper
+import androidx.annotation.MainThread
 import dev.omalauncher.linux.Agent
 import dev.omalauncher.linux.Proot
 import dev.omalauncher.terminal.TerminalSession
@@ -13,8 +14,9 @@ import kotlinx.coroutines.async
 /**
  * The built-in terminal windows that are open, each shown by a LinuxWindowActivity task of its own
  * (`omarchy://terminal/<id>`), as a foot window is by its handle. A window outlives its activity being made again
- * (Android may do that while it's in Recents) and ends with its program or when its task is closed. Main thread.
+ * (Android may do that while it's in Recents) and ends with its program or when its task is closed.
  */
+@MainThread
 class TerminalWindows(
     private val proot: Proot,
     private val scope: CoroutineScope,

@@ -14,6 +14,7 @@ import android.os.Handler
 import android.os.Looper
 import android.util.Log
 import android.view.ViewGroup
+import androidx.annotation.MainThread
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ComposeView
@@ -55,8 +56,9 @@ internal class Previews(
 ) {
     /**
      * Draws [spec] at [cells] ([widthPx] x [heightPx]) once [ready] returns
-     * (or after a while if it doesn't) and writes the PNG to [out]. Main thread.
+     * (or after a while if it doesn't) and writes the PNG to [out].
      */
+    @MainThread
     suspend fun render(
         spec: WidgetSpec,
         instance: dev.omalauncher.widgets.runtime.WidgetInstance,

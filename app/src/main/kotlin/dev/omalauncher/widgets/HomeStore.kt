@@ -1,6 +1,7 @@
 package dev.omalauncher.widgets
 
 import android.content.Context
+import androidx.annotation.MainThread
 import dev.omalauncher.storage.LauncherData
 import dev.omalauncher.Runtime
 import dev.omalauncher.widgets.lang.sha256Hex
@@ -12,8 +13,9 @@ import java.io.File
  * Home's layout as layout.toml ([HomeFile]), which Linux sees as ~/.config/omalauncher/home/layout.toml: every
  * change on the phone writes it, and an agent or the user editing it moves home. [WidgetLayout] and [Shortcuts] stay
  * what home draws from, and keep their own saved copies for a launcher before this file; the file wins when they
- * differ. Nothing is written or read before the widgets first load, as until then widget pages aren't known. Main thread.
+ * differ. Nothing is written or read before the widgets first load, as until then widget pages aren't known.
  */
+@MainThread
 class HomeStore(
     context: Context,
     private val engine: WidgetEngine,

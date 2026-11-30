@@ -3,6 +3,7 @@ package dev.omalauncher.linux
 import android.content.Context
 import android.os.FileObserver
 import android.util.Log
+import androidx.annotation.AnyThread
 import dev.omalauncher.BuildConfig
 import dev.omalauncher.storage.PhoneFolders
 import dev.omalauncher.PickActivity
@@ -82,7 +83,7 @@ class PhoneBridge(
         )
     }
 
-    /** Any thread. */
+    @AnyThread
     fun start() {
         if (observer != null) return
         inbox.mkdirs()

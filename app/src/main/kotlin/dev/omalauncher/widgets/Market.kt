@@ -1,5 +1,6 @@
 package dev.omalauncher.widgets
 
+import androidx.annotation.WorkerThread
 import dev.omalauncher.widgets.lang.sha256Hex
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -355,9 +356,10 @@ class Market(
     private var loaded = false
 
     /**
-     * Reads the install records once; call off the main thread before the store opens. Settings
+     * Reads the install records once, before the store opens. Settings
      * calls it too: opened on its own, after the process died, the engine hasn't started.
      */
+    @WorkerThread
     @Synchronized
     fun load() {
         if (loaded) return

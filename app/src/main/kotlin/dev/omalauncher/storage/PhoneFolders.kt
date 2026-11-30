@@ -6,6 +6,7 @@ import android.database.Cursor
 import android.net.Uri
 import android.provider.DocumentsContract
 import android.provider.DocumentsContract.Document
+import androidx.annotation.WorkerThread
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.setValue
@@ -122,7 +123,8 @@ class PhoneFolders(
     var changes by mutableIntStateOf(0)
         private set
 
-    /** The folders granted, oldest first. Asks the providers for their names: off the main thread. */
+    /** The folders granted, oldest first. Asks the providers for their names. */
+    @WorkerThread
     fun folders(): List<Folder> {
         val seen = HashMap<String, Int>()
         return resolver.persistedUriPermissions

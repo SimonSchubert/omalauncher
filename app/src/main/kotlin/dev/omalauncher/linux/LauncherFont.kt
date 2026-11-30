@@ -5,6 +5,7 @@ import android.graphics.Typeface
 import android.graphics.fonts.Font
 import android.graphics.fonts.FontStyle
 import android.util.Log
+import androidx.annotation.MainThread
 import androidx.compose.ui.text.font.FontFamily
 import dev.omalauncher.R
 import dev.omalauncher.theme.Style
@@ -23,8 +24,9 @@ import kotlin.math.abs
  * fontconfig again. A family Linux doesn't have (or no Linux) falls back to
  * Android's. Either way, symbols the font lacks come from noto_symbols.ttf
  * and nerd_symbols.ttf before Android's own fallback, so an agent's ⏵⏵ or ⏺
- * isn't a box. Main thread.
+ * isn't a box.
  */
+@MainThread
 class LauncherFont(
     private val proot: Proot,
     private val style: StyleStore,

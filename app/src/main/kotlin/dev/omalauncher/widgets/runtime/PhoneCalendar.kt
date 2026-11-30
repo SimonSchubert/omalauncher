@@ -8,6 +8,7 @@ import android.content.IntentFilter
 import android.os.Handler
 import android.os.Looper
 import android.provider.CalendarContract
+import androidx.annotation.MainThread
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -102,8 +103,9 @@ class PhoneCalendar(
 
     /**
      * `omalauncher calendar` in the guest: the events of the next [days] days as android.calendar has them, at most [max]; null
-     * without the permission, which only a widget's tap asks for. Main thread.
+     * without the permission, which only a widget's tap asks for.
      */
+    @MainThread
     suspend fun read(
         days: Int,
         max: Int,

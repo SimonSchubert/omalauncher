@@ -8,6 +8,7 @@ import android.content.res.Resources
 import android.content.res.XmlResourceParser
 import android.graphics.drawable.Drawable
 import android.util.Log
+import androidx.annotation.WorkerThread
 import org.xmlpull.v1.XmlPullParser
 import org.xmlpull.v1.XmlPullParserFactory
 
@@ -49,7 +50,8 @@ class IconPack private constructor(
                 .sortedBy { it.second.lowercase() }
         }
 
-        /** [packageName]'s pack, with its appfilter.xml read; null when it isn't installed or has none. Slow: call it off the main thread. */
+        /** [packageName]'s pack, with its appfilter.xml read; null when it isn't installed or has none. */
+        @WorkerThread
         fun load(
             context: Context,
             packageName: String,
