@@ -37,10 +37,6 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
-/**
- * The volume, for `source v = android.volume`: the media stream's at the top, the others under their names, and where
- * the sound goes, with a Bluetooth device's battery once the launcher may use Bluetooth; and `volume(...)` to change one.
- */
 class Volume(
     private val context: Context,
 ) {
@@ -48,20 +44,14 @@ class Volume(
     private val router = context.getSystemService(MediaRouter::class.java)
     private val adapter: BluetoothAdapter? = context.getSystemService(BluetoothManager::class.java)?.adapter
 
-    /** Bluetooth connect, a runtime permission since Android 12, which the battery needs; before it, an install-time one. */
+    /** Bluetooth connect, which the battery needs, is a runtime permission since Android 12; before it, an install-time one. */
     private val granted: Boolean
         get() = Build.VERSION.SDK_INT < 31 || context.hasPermission(Manifest.permission.BLUETOOTH_CONNECT)
 
-    /** The grant as last read, so a change in Android's settings or a dialog reads the value again. */
     private val allowed = MutableStateFlow(granted)
 
-    /**
-     * Asks the activity in front for Bluetooth, then says whether it was granted; set as it resumes, like AirPods'.
-     * Null behind another app, so nothing asks over it.
-     */
     var ask: ((granted: (Boolean) -> Unit) -> Unit)? = null
 
-    /** Granted or taken back in Android's settings while away: each activity that shows widgets checks as it resumes. */
     fun recheck() {
         allowed.value = granted
     }
@@ -72,7 +62,6 @@ class Volume(
         return mapOf(
             "level" to Num((now * 100.0 / max).roundToInt().toDouble()),
             "muted" to bool(audio.isStreamMute(stream)),
-            // The phone's own steps: a slider with step: 100 / steps lands on each.
             "steps" to Num(max.toDouble()),
         )
     }
@@ -81,11 +70,8 @@ class Volume(
         Obj(level(AudioManager.STREAM_MUSIC) + STREAMS.filterKeys { it != "media" }.mapValues { (_, s) -> Obj(level(s)) } + ("output" to output()))
 
     /**
-     * Where media plays: `{type, name, battery, granted}`. Android has no public way to ask which output a stream uses,
-     * so it's what's plugged in, in the order Android routes media to them, else the speaker. A Bluetooth device's name
-     * comes from the media router's selected route when that is Bluetooth, as Android shows it. [name] is null where
-     * there's none, and the battery wherever the device doesn't report one, as Android's Bluetooth settings then show
-     * none either.
+     * Android has no public way to ask which output a stream uses: what's plugged in, in the order Android routes media
+     * to them, stands in for it. Android shows a Bluetooth device's name as the media router's selected route has it.
      */
     private fun output(): Value {
         val plugged = audio.getDevices(AudioManager.GET_DEVICES_OUTPUTS).mapNotNull { d -> OUTPUTS[d.type]?.let { it to d } }
@@ -113,10 +99,8 @@ class Volume(
     )
 
     /**
-     * The battery a Bluetooth output last reported, in percent, as Android's Bluetooth settings show it: from the
-     * hands-free link's battery reports or the LE battery service. BluetoothDevice.getBatteryLevel is a system API,
-     * open to apps' reflection, that only needs Bluetooth connect. Null without it, for a device that doesn't say, and
-     * where the output's address isn't a Bluetooth one.
+     * As Android's Bluetooth settings show it: from the hands-free link's battery reports or the LE battery service.
+     * BluetoothDevice.getBatteryLevel is a system API, open to apps' reflection, that only needs Bluetooth connect.
      */
     private fun battery(device: AudioDeviceInfo): Int? {
         if (!granted) return null
@@ -131,7 +115,6 @@ class Volume(
     // A wired headset's product name is the phone's own model on most phones, which says nothing.
     private fun name(d: AudioDeviceInfo) = d.productName?.toString()?.takeUnless { it == Build.MODEL }
 
-    /** Emits whenever the volume or mute changes, from any app or the hardware buttons. */
     fun updates(): Flow<Value> =
         callbackFlow {
             val main = Handler(Looper.getMainLooper())
@@ -155,7 +138,6 @@ class Volume(
                 }
             val batteryFilter = IntentFilter(ACTION_BATTERY_LEVEL_CHANGED)
             if (Build.VERSION.SDK_INT >= 33) context.registerReceiver(batteries, batteryFilter, Context.RECEIVER_EXPORTED) else context.registerReceiver(batteries, batteryFilter)
-            // Bluetooth allowed or taken back: the battery comes or goes.
             val grants = launch { allowed.collect { trySend(Unit) } }
             val observer = changeObserver(main) { trySend(Unit) }
             context.contentResolver.registerContentObserver(Settings.System.CONTENT_URI, true, observer)
@@ -201,10 +183,6 @@ class Volume(
             }
         }.conflate().map { value() }.distinctUntilChanged()
 
-    /**
-     * volume(50) sets the level in percent; "up", "down", "mute", "unmute" and "toggle" step or mute it. [name] picks
-     * the stream, media when it's null. volume("request") from a tap asks for Bluetooth, for the output's battery.
-     */
     fun control(
         arg: Value,
         name: String? = null,
@@ -214,7 +192,7 @@ class Volume(
             return
         }
         val stream = STREAMS[name ?: "media"] ?: return
-        // Do Not Disturb refuses changes to the ringer while it's on; a widget tap mustn't crash the launcher over it.
+        // Do Not Disturb refuses changes to the ringer while it's on.
         runCatching {
             val level = arg.num()
             if (level != null) {
@@ -247,7 +225,6 @@ class Volume(
                 .getOrNull()
         }
 
-        /** The outputs `output.type` names, by Android's device types; earpieces and the like aren't for media. */
         val OUTPUTS =
             mapOf(
                 AudioDeviceInfo.TYPE_BLUETOOTH_A2DP to "bluetooth",
@@ -262,7 +239,7 @@ class Volume(
                 AudioDeviceInfo.TYPE_DOCK to "dock",
             )
 
-        /** Which wins when several are plugged in, as Android routes media. */
+        /** The order Android routes media in when several are plugged in. */
         val ORDER = listOf("bluetooth", "wired", "usb", "hdmi", "dock")
 
         /** By the words in owl's VOLUME_STREAMS. */
