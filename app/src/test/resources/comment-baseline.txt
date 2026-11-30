@@ -138,10 +138,10 @@
 3 app/src/main/kotlin/dev/omalauncher/ui/settings/Setup.kt
 5 app/src/main/kotlin/dev/omalauncher/ui/settings/StyleScreen.kt
 2 app/src/main/kotlin/dev/omalauncher/ui/settings/ThemeCatalogScreen.kt
-40 app/src/main/kotlin/dev/omalauncher/ui/store/ShareWidgetScreen.kt
-8 app/src/main/kotlin/dev/omalauncher/ui/store/SharedWidgetScreen.kt
-13 app/src/main/kotlin/dev/omalauncher/ui/store/StoreRating.kt
-142 app/src/main/kotlin/dev/omalauncher/ui/store/StoreScreen.kt
+13 app/src/main/kotlin/dev/omalauncher/ui/store/ShareWidgetScreen.kt
+1 app/src/main/kotlin/dev/omalauncher/ui/store/SharedWidgetScreen.kt
+3 app/src/main/kotlin/dev/omalauncher/ui/store/StoreRating.kt
+4 app/src/main/kotlin/dev/omalauncher/ui/store/StoreScreen.kt
 14 app/src/main/kotlin/dev/omalauncher/ui/terminal/BoxDrawing.kt
 3 app/src/main/kotlin/dev/omalauncher/ui/terminal/GlyphAtlas.kt
 9 app/src/main/kotlin/dev/omalauncher/ui/terminal/NativeTerminalView.kt
@@ -246,8 +246,7 @@
 5 app/src/test/kotlin/dev/omalauncher/ui/home/CoverScreenTest.kt
 1 app/src/test/kotlin/dev/omalauncher/ui/home/SlotsTest.kt
 3 app/src/test/kotlin/dev/omalauncher/ui/home/UnfoldedShapeTest.kt
-2 app/src/test/kotlin/dev/omalauncher/ui/store/ShareQrTest.kt
-2 app/src/test/kotlin/dev/omalauncher/ui/store/StoreRatingTest.kt
+1 app/src/test/kotlin/dev/omalauncher/ui/store/ShareQrTest.kt
 2 app/src/test/kotlin/dev/omalauncher/upgrade/ManagedFilesTest.kt
 18 app/src/test/kotlin/dev/omalauncher/voice/AgentLinkTest.kt
 3 app/src/test/kotlin/dev/omalauncher/voice/ParakeetModelTest.kt
