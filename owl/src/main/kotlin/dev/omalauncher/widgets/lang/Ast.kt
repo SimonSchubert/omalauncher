@@ -13,7 +13,6 @@ sealed interface Expr {
         override val pos: Int,
     ) : Expr
 
-    /** "a ${b} c": literal pieces are [Lit]s. */
     data class Interp(
         val parts: List<Expr>,
         override val pos: Int,
@@ -61,7 +60,6 @@ sealed interface Expr {
         override val pos: Int,
     ) : Expr
 
-    /** `f(a, b, k: v)`; `x.f(a)` is sugar for `f(x, a)`. */
     data class Call(
         val name: String,
         val args: List<Expr>,
@@ -90,7 +88,6 @@ sealed interface Stmt {
         override val pos: Int,
     ) : Stmt
 
-    /** `if cond { ... } else { ... }` in a handler (owl 9); `else if` is an If alone in [orElse]. */
     data class If(
         val cond: Expr,
         val then: List<Stmt>,
@@ -98,7 +95,6 @@ sealed interface Stmt {
         override val pos: Int,
     ) : Stmt
 
-    /** `let x = ...` in a handler (owl 9): a name for the statements after it, in its block. */
     data class Let(
         val name: String,
         val value: Expr,
@@ -106,7 +102,6 @@ sealed interface Stmt {
     ) : Stmt
 }
 
-/** Everything between a node's braces. */
 class Body(
     val props: List<Prop>,
     val handlers: List<Handler>,
@@ -152,7 +147,6 @@ sealed interface Item {
         override val pos: Int,
     ) : Item
 
-    /** A drawing call inside a Canvas: `circle(...)`, or `rotate(...) { ... }` with a body. */
     class Call(
         val call: Expr.Call,
         val body: Body?,
@@ -166,7 +160,6 @@ sealed interface Item {
     ) : Item
 }
 
-/** Declarations only allowed at the top of a widget. */
 sealed interface Decl {
     val name: String
     val pos: Int
@@ -178,9 +171,7 @@ sealed interface Decl {
         val json: Boolean,
         val timeout: Expr?,
         override val pos: Int,
-        /** `status`: the value is {out, err, code, ok} instead of just the output. */
         val status: Boolean = false,
-        /** `optional`: a guest source that waits for Linux instead of making the widget need it. */
         val optional: Boolean = false,
     ) : Decl
 
@@ -188,9 +179,7 @@ sealed interface Decl {
         override val name: String,
         val init: Expr,
         override val pos: Int,
-        /** `persist`: the value survives restarts. */
         val persist: Boolean = false,
-        /** `secret`: survives restarts encrypted, and only goes into requests. */
         val secret: Boolean = false,
     ) : Decl
 
@@ -198,7 +187,6 @@ sealed interface Decl {
         override val name: String,
         val value: Expr,
         override val pos: Int,
-        /** `persist`, for history(...): the samples survive restarts. */
         val persist: Boolean = false,
     ) : Decl
 
@@ -222,27 +210,17 @@ sealed interface Decl {
         override val name get() = "meta"
     }
 
-    /**
-     * Statements that run on their own instead of on a touch (owl 4):
-     * `every 10s { }`, `at endsAt { }`, `when cond { }`, `on value { }`, and `on value first { }`
-     * to run for its first value too (owl 9).
-     */
     class Trigger(
         val kind: String,
         val expr: Expr,
         val stmts: List<Stmt>,
         override val pos: Int,
         val first: Boolean = false,
-        /** `on feed each { }`: for every message of a ws(...) source. */
         val each: Boolean = false,
     ) : Decl {
         override val name get() = kind
     }
 
-    /**
-     * `strings { en { feels: "feels" } id { feels: "terasa" } }` (owl 16): the texts a person reads, per language,
-     * read as `str.feels`; the phone's language picks the set, and en fills in what it lacks.
-     */
     class Strings(
         val sets: List<Pair<String, List<Prop>>>,
         override val pos: Int,
@@ -250,7 +228,6 @@ sealed interface Decl {
         override val name get() = STRINGS
     }
 
-    /** `requires { pacman: ["jq"] }`: packages per package manager. */
     class Requires(
         val fields: List<Prop>,
         override val pos: Int,
@@ -259,20 +236,14 @@ sealed interface Decl {
     }
 }
 
-/** The name a widget reads its [Decl.Strings] by: `str.feels`. */
 const val STRINGS = "str"
 
 class WidgetAst(
     val name: String?,
     val body: Body,
-    /** What the file is, from its first word: widget, face, app, panel or keys; see [OwlKind]. */
     val kind: OwlKind = OwlKind.Widget,
 )
 
-/**
- * What an owl file is: a home-screen tile, a face (a whole home page), an app in the drawer, a panel a swipe on home
- * opens, the extra keys over the soft keyboard while typing in a terminal, or the strip of apps above home's prompt bar.
- */
 enum class OwlKind(
     val word: String,
 ) {
@@ -287,7 +258,6 @@ enum class OwlKind(
     companion object {
         private val FIRST_WORD = Regex("""^(?:\s+|//[^\n]*|/\*[\s\S]*?\*/)*([A-Za-z_]\w*)""")
 
-        /** What [src] says it is by its first word, without compiling it: a file with errors still shows up where it belongs. */
         fun of(src: String): OwlKind = FIRST_WORD.find(src)?.groupValues?.get(1)?.let { w -> entries.firstOrNull { it.word == w } } ?: Widget
     }
 }

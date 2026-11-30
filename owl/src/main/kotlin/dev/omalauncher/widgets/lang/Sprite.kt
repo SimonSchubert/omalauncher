@@ -1,20 +1,12 @@
 package dev.omalauncher.widgets.lang
 
-/**
- * Pixel art for `sprite(rows, x, y, pixel)`: rows of letters, one art pixel
- * each, where `.` and spaces are empty. Kept as runs of the same letter along
- * a row, so a row costs a few rectangles rather than one per pixel.
- */
 class Sprite private constructor(
-    /** Per run: column, row and length, flattened. */
     val runs: IntArray,
-    /** Per run: its letter. */
     val letters: CharArray,
 ) {
     val size get() = letters.size
 
     companion object {
-        /** [rows] is a list of strings, or one string of lines (leading and trailing spaces on each line are ignored). */
         fun parse(rows: Value): Sprite {
             val lines =
                 when (rows) {
