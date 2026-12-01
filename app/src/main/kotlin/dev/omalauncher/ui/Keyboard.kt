@@ -350,6 +350,11 @@ class KeyboardSink(
                 return true
             }
 
+            override fun getTextBeforeCursor(
+                length: Int,
+                flags: Int,
+            ): CharSequence? = null
+
             override fun deleteSurroundingText(
                 beforeLength: Int,
                 afterLength: Int,
