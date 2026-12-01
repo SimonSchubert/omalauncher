@@ -78,6 +78,13 @@
 
     <!-- An entry's page. %1$d is the version of the widget language it needs. -->
     <string name="store_needs_newer_detail">braucht einen neueren launcher (owl %1$d); aktualisier den launcher, dann klappt\'s</string>
+    <string name="store_ai_rating">KI-wertung</string>
+    <string name="store_ai_rating_how">Keine bewertungen von menschen. Jedes KI-modell unten hat das hier viele male neben anderen aus dem store gesehen und jedes mal gesagt, was polierter aussieht und was du eher behalten würdest. Daraus entsteht eine rangliste über den ganzen store, und die sterne sind der durchschnitt ihrer bewertungen.</string>
+    <string name="store_ai_rating_close">schließen</string>
+    <string name="store_ai_rating_by">bewertet von</string>
+    <string name="store_rating_claude">Claude</string>
+    <string name="store_rating_grok">Grok</string>
+    <string name="store_ai_stars">KI-wertung: %1$s von 5 sternen</string>
     <string name="store_may_have_changes">hat vielleicht deine änderungen drin; aktualisieren ersetzt sie</string>
     <string name="store_you_changed">von dir geändert; aktualisieren ersetzt deine änderungen</string>
     <!-- %1$s is the installed version, %2$s the new one. -->
@@ -202,6 +209,10 @@
     <string name="store_theme_title">community-themes</string>
     <string name="store_theme_search">%1$d themes durchsuchen</string>
     <string name="store_theme_header">von der community, gelistet auf omarchy.org/themes · installiert von GitHub</string>
+    <string name="store_theme_sort">sortieren</string>
+    <string name="store_theme_sort_listed">wie gelistet</string>
+    <string name="store_theme_sort_newest">neueste</string>
+    <string name="store_theme_sort_rating">bewertung</string>
     <string name="store_theme_in_use">✓ aktiv</string>
     <string name="store_theme_light">hell</string>
     <string name="store_theme_dark">dunkel</string>

@@ -17,7 +17,7 @@ import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 
-/** The next alarm the user set in any clock app, for `source a = android.alarm`. Needs no permission. */
+/** Android needs no permission for the next alarm. */
 class Alarm(
     private val context: Context,
 ) {
@@ -28,15 +28,12 @@ class Alarm(
         return Obj(
             mapOf(
                 "set" to bool(next != null),
-                // Unix seconds, like clock, so fmtTime and `at` take it as is.
                 "time" to (next?.let { Num(Math.floor(it.triggerTime / 1000.0)) } ?: Null),
-                // The clock app that set it, when it says; androidApp(a.app) opens it.
                 "app" to (next?.showIntent?.creatorPackage?.let(::Str) ?: Null),
             ),
         )
     }
 
-    /** Emits whenever an alarm is set, changed, dismissed or goes off. */
     fun updates(): Flow<Value> =
         callbackFlow {
             val filter = IntentFilter(AlarmManager.ACTION_NEXT_ALARM_CLOCK_CHANGED)

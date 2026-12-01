@@ -60,6 +60,13 @@
     <string name="store_badge_new">новинка</string>
 
     <string name="store_needs_newer_detail">нужна более новая версия лаунчера (owl %1$d); обновите лаунчер, чтобы установить</string>
+    <string name="store_ai_rating">оценка ИИ</string>
+    <string name="store_ai_rating_how">Это не отзывы людей. Каждая модель ИИ ниже много раз видела это рядом с другими из магазина и каждый раз выбирала, что выглядит аккуратнее и чем вы скорее продолжите пользоваться. Эти выборы ранжируют весь магазин, а звёзды — среднее их оценок.</string>
+    <string name="store_ai_rating_close">закрыть</string>
+    <string name="store_ai_rating_by">рейтинг от</string>
+    <string name="store_rating_claude">Claude</string>
+    <string name="store_rating_grok">Grok</string>
+    <string name="store_ai_stars">оценка ИИ: %1$s из 5 звёзд</string>
     <string name="store_may_have_changes">возможно, здесь есть ваши правки, и обновление их заменит</string>
     <string name="store_you_changed">здесь есть ваши правки, и обновление их заменит</string>
     <string name="store_update_anyway">всё равно обновить %1$s → %2$s</string>
@@ -157,6 +164,10 @@
     <string name="store_theme_title">темы сообщества</string>
     <string name="store_theme_search">поиск: темы (%1$d)</string>
     <string name="store_theme_header">созданы сообществом, список на omarchy.org/themes · устанавливаются с GitHub</string>
+    <string name="store_theme_sort">сортировка</string>
+    <string name="store_theme_sort_listed">как в списке</string>
+    <string name="store_theme_sort_newest">новые</string>
+    <string name="store_theme_sort_rating">рейтинг</string>
     <string name="store_theme_in_use">✓ используется</string>
     <string name="store_theme_light">светлая</string>
     <string name="store_theme_dark">тёмная</string>

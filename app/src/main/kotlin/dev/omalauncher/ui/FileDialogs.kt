@@ -58,22 +58,24 @@ import java.io.File
 @Composable
 internal fun DialogFrame(
     onDismiss: () -> Unit,
-    /** Where keys start, rather than on the first thing in it. */
     start: FocusRequester? = null,
     content: @Composable () -> Unit,
 ) {
     Dialog(onDismissRequest = onDismiss) {
-        Column(
-            Modifier
-                .fillMaxWidth()
-                .frame(2.dp, Palette.accent, Palette.surface, radius = 24.dp)
-                // Keys start in it, and Esc dismisses it as Back does: its own window doesn't pass Esc to the activity's.
-                .onKeyEvent { e ->
-                    (e.key == Key.Escape).also { if (it && e.type == KeyEventType.KeyUp) onDismiss() }
-                }.holdsKeys(start)
-                .padding(20.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) { content() }
+        // A dialog is a window of its own, and without supportsRtl Android lays every window out left to right.
+        LauncherDirection {
+            Column(
+                Modifier
+                    .fillMaxWidth()
+                    .frame(2.dp, Palette.accent, Palette.surface, radius = 24.dp)
+                    // A dialog's own window doesn't pass Esc to the activity's.
+                    .onKeyEvent { e ->
+                        (e.key == Key.Escape).also { if (it && e.type == KeyEventType.KeyUp) onDismiss() }
+                    }.holdsKeys(start)
+                    .padding(20.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) { content() }
+        }
     }
 }
 
@@ -86,7 +88,6 @@ internal fun TextDialog(
     onDismiss: () -> Unit,
     onConfirm: (String) -> Unit,
 ) {
-    // The cursor at the end, to type on after the folder given.
     var field by remember { mutableStateOf(TextFieldValue(initial, TextRange(initial.length))) }
     val text = field.text
     val focus = remember { FocusRequester() }
@@ -123,7 +124,6 @@ internal fun ConfirmDialog(
     message: String,
     confirm: String,
     onDismiss: () -> Unit,
-    /** Red by default: most confirmations are for something that can't be undone. */
     confirmColor: Color = Palette.red,
     onConfirm: () -> Unit,
 ) {
@@ -174,7 +174,6 @@ internal fun ImageViewer(
     ImageViewer(bitmap, file.name, onClose)
 }
 
-/** [bitmap] on the whole screen, with [title] in its corner if it has one; a tap closes it. */
 @Composable
 internal fun ImageViewer(
     bitmap: ImageBitmap?,
@@ -182,7 +181,6 @@ internal fun ImageViewer(
     onClose: () -> Unit,
 ) {
     HideStatusBar()
-    // Keys close it as a tap does: Enter, or Back.
     Box(
         Modifier
             .fillMaxSize()
@@ -203,7 +201,6 @@ internal fun ImageViewer(
     }
 }
 
-/** No status bar while this is on screen. Leaving, it comes back only if it was showing: a face can keep it away. */
 @Composable
 private fun HideStatusBar() {
     val activity = LocalActivity.current ?: return

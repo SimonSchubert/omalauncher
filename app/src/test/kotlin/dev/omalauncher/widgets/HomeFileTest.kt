@@ -30,7 +30,6 @@ class HomeFileTest {
         assertEquals(layout.copy(pages = layout.pages.map { p -> if (p is TilePage) TilePage(p.tiles.map(::unsized)) else p }), decoded.layout)
     }
 
-    /** Apps and folders are one cell, so the file doesn't say their size. */
     private fun unsized(t: Tile) =
         when (t) {
             is WidgetTile -> t
@@ -43,11 +42,9 @@ class HomeFileTest {
         assertEquals("x", HomeFile.encode(table, layout)["future"])
     }
 
-    /** The cover screen's pages are a `[cover]` section after the main pages, and read back as that screen's layout. */
     @Test fun writesAndReadsACoverSection() {
         val cover = HomeLayout(4, listOf(TilePage(listOf(WidgetTile("50-memory.owl", Cell(0, 0, 4, 3)), AppTile("org.mozilla.firefox", Cell(0, 3, 1, 1)))), TilePage(listOf(WidgetTile("60-owl.owl", null)))))
         val text = Toml.write(HomeFile.encode(emptyMap(), layout, mapOf(Screen.COVER to cover)), HomeFile.HEADER)
-        // The section comes after every main page, as one piece: its columns, then its pages. (The header names `[[cover.page]]` too.)
         val mainPages = text.lastIndexOf("[[page]]")
         val section = text.indexOf("[cover]\ncolumns = 4\n")
         assertTrue(text, section > mainPages && text.indexOf("[[cover.page]]", section) > section)
@@ -58,7 +55,6 @@ class HomeFileTest {
         assertEquals(cover.copy(pages = cover.pages.map { p -> if (p is TilePage) TilePage(p.tiles.map(::unsized)) else p }), decoded.screens[Screen.COVER])
     }
 
-    /** The unfolded screen's pages are an `[unfolded]` section beside the cover's, each on its own grid; a section without `columns` is on that screen's. */
     @Test fun writesAndReadsAnUnfoldedSectionOnItsOwnGrid() {
         val unfolded = HomeLayout(12, listOf(TilePage(listOf(WidgetTile("50-memory.owl", Cell(0, 0, 6, 4)), WidgetTile("60-owl.owl", Cell(6, 0, 6, 3))))))
         val cover = HomeLayout(6, listOf(TilePage(listOf(WidgetTile("60-owl.owl", Cell(0, 0, 6, 3))))))
@@ -73,7 +69,6 @@ class HomeFileTest {
         assertEquals(6, bare.layout.columns)
     }
 
-    /** Without the section the cover screen has no layout in the file; a bad one is a problem named after its section. */
     @Test fun aFileWithoutACoverSectionHasNoCoverLayout() {
         val decoded = HomeFile.decode(Toml.parse("[[page]]\nface = \"a.owl\"\n"), 6)
         assertEquals(setOf(Screen.MAIN), decoded.screens.keys)
@@ -107,7 +102,6 @@ class HomeFileTest {
             """.trimIndent()
         val decoded = HomeFile.decode(Toml.parse(text), 6)
         assertEquals(6, decoded.layout.columns)
-        // The face, then its tiles on a page of their own; a bad size keeps the tile where it says, at its own.
         assertEquals(listOf(FacePage("a.owl"), TilePage(listOf(WidgetTile("b.owl", null), WidgetTile("e.owl", Cell(0, 0, 0, 0))))), decoded.layout.pages)
         val problems = decoded.problems.joinToString("\n")
         for (part in listOf("columns:", "other isn't a page's", "its tiles went on the next", "tile 1: x and y", "tile 2: a tile is one of", "tile 3: app takes", "tile 4: w takes", "tile 5: write a tile")) {

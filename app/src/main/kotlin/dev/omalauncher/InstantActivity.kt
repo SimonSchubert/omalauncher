@@ -19,6 +19,7 @@ import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.Box
 import androidx.compose.ui.Modifier
 import dev.omalauncher.ui.KeyIndicated
+import dev.omalauncher.ui.LauncherDirection
 import dev.omalauncher.ui.keyPressed
 import dev.omalauncher.ui.keysRoot
 import dev.omalauncher.ui.keysFocused
@@ -36,29 +37,19 @@ import java.util.Collections
 import java.util.WeakHashMap
 import dev.omalauncher.system.AppLanguage
 
-/**
- * The launcher's own screens with their own task (settings, Files, the editor, Linux
- * windows) come and go at once, as part of the launcher rather than another app.
- * Opening is [startInstantly]; leaving is [closeInstantly] or [backInstantly].
- */
 abstract class InstantActivity : ComponentActivity() {
-    /** True while the window is see-through and empty, on its way out. */
     private var hidden by mutableStateOf(false)
     private var leaving = false
     private var background: Drawable? = null
 
     protected val runtime get() = (application as App).runtime
 
-    /** In the language picked in settings. */
     override fun attachBaseContext(newBase: Context) {
         super.attachBaseContext(newBase)
         AppLanguage.applyTo(this)
     }
 
-    /**
-     * While a backup or device transfer runs, the process has a plain Application and no runtime, and a Recents card
-     * can still start the screen in it: it closes, as Home does, rather than [create] reading [runtime].
-     */
+    /** While a backup or device transfer runs, Android gives the process a plain Application, and a Recents card can still start the screen in it. */
     final override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         if (application !is App) {
@@ -68,23 +59,17 @@ abstract class InstantActivity : ComponentActivity() {
         create(savedInstanceState)
     }
 
-    /** onCreate, once there's a [runtime]. */
     protected abstract fun create(savedInstanceState: Bundle?)
 
-    /** Like setContent, with the system bars in the theme's colors, but drawing nothing while the window leaves. */
     protected fun setInstantContent(content: @Composable () -> Unit) {
         applySystemBars(this, Palette.isLight)
         setContent {
             SystemBarsEffect(this)
-            if (!hidden) KeyIndicated { Box(Modifier.keysRoot()) { content() } }
+            if (!hidden) KeyIndicated { LauncherDirection { Box(Modifier.keysRoot()) { content() } } }
         }
     }
 
     // Lint flags super.dispatchKeyEvent: ComponentActivity marks its override @RestrictTo, but Activity's is public API.
-    /**
-     * An arrow with nothing focused (as after a tap) starts in the screen's panel again, and so does typing, which then
-     * goes on to where it started, like the editor's text; Esc that nothing took is Back.
-     */
     @SuppressLint("RestrictedApi")
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
         val down = event.action == KeyEvent.ACTION_DOWN
@@ -94,16 +79,11 @@ abstract class InstantActivity : ComponentActivity() {
         return super.dispatchKeyEvent(event) || escapeAsBack(event)
     }
 
-    /** Closes the task, without the slide Android gives a closing task. */
     fun closeInstantly() = leave { finishAndRemoveTask() }
 
-    /** Back to whatever was before, the task kept for Recents, without the slide either. */
     fun backInstantly() = leave { moveTaskToBack(true) }
 
-    /**
-     * Android animates a task closing or going to the back whatever the app asks,
-     * so the window turns see-through and empty first: what slides is invisible.
-     */
+    /** Android animates a task closing or going to the back whatever the app asks. */
     private fun leave(then: () -> Unit) {
         if (leaving) return
         leaving = true
@@ -118,7 +98,6 @@ abstract class InstantActivity : ComponentActivity() {
         }, SEE_THROUGH_MS)
     }
 
-    /** Names the Recents card [label], with [appIcon], else its initials in the theme colors. */
     protected fun describeTask(
         label: String,
         appIcon: Bitmap?,
@@ -140,7 +119,6 @@ abstract class InstantActivity : ComponentActivity() {
         setTaskDescription(description)
     }
 
-    /** Back from Recents after [backInstantly]: solid again, so what's behind it can stop drawing. */
     override fun onRestart() {
         super.onRestart()
         if (!leaving || isFinishing) return
@@ -153,7 +131,6 @@ abstract class InstantActivity : ComponentActivity() {
     companion object {
         private const val SEE_THROUGH_MS = 80L
 
-        /** Starts one of the launcher's own screens in its own task: no open-an-app animation, and no splash with the launcher's icon. */
         fun startInstantly(
             context: Context,
             intent: Intent,
@@ -164,10 +141,7 @@ abstract class InstantActivity : ComponentActivity() {
     }
 }
 
-/**
- * Esc that nothing else took is Back, as on a desktop: it closes what's open. Android leaves it unhandled. Shift doesn't
- * matter (the emulator's keyboard can report it held); Ctrl, Alt or Super make it another shortcut.
- */
+/** Android leaves Esc unhandled. The emulator's keyboard can report Shift held. */
 internal fun ComponentActivity.escapeAsBack(event: KeyEvent): Boolean {
     if (event.keyCode != KeyEvent.KEYCODE_ESCAPE) return false
     // Only a press seen here: the Esc of Super+Esc, which left another window, lifts in this one.
@@ -181,5 +155,4 @@ internal fun ComponentActivity.escapeAsBack(event: KeyEvent): Boolean {
     return true
 }
 
-/** The activities an Esc went down in that hasn't lifted yet. */
 private val escapesDown = Collections.newSetFromMap(WeakHashMap<ComponentActivity, Boolean>())

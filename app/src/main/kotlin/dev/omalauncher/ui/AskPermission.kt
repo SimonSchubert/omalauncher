@@ -18,15 +18,7 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.core.content.edit
 import dev.omalauncher.Runtime
 
-/**
- * Asks for one runtime permission for a widget: the microphone for speech("start") (see
- * [dev.omalauncher.widgets.runtime.Dictation]), the location for location("request") (see
- * [dev.omalauncher.widgets.runtime.PhoneLocation]), calendar for calendar("request") (see
- * [dev.omalauncher.widgets.runtime.PhoneCalendar]), Bluetooth for airpods(...) and volume("request") (see
- * [dev.omalauncher.widgets.runtime.AirPods] and [dev.omalauncher.widgets.runtime.Volume]). Each activity that shows widgets has one of each, in its [WidgetAsks], made
- * with it, as a launcher must be registered before the activity starts. With [orSettings], a tap once Android won't show its dialog
- * any more opens the app's own settings, where the switch then is, so the tap still does something.
- */
+/** Made with its activity: Android needs a launcher registered before the activity starts. */
 class AskPermission(
     activity: ComponentActivity,
     private val permission: String,
@@ -50,10 +42,6 @@ class AskPermission(
     }
 }
 
-/**
- * [AskPermission] for a screen in compose: asks for [permission], then calls [then]. Once Android won't show its dialog
- * any more, a tap opens [settings] (the app's own page if null), where the switch then is.
- */
 @Composable
 fun rememberAskPermission(
     permission: String,
@@ -74,15 +62,13 @@ fun rememberAskPermission(
     }
 }
 
-/** The launcher's own page in Android's settings, App info, where each runtime permission has its switch. */
 fun appDetails(context: Context): Intent =
     Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", context.packageName, null)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
 
-/** Tells a refusal from a dialog Android no longer shows, and opens [settings] (if any) for the latter, where the switch is. */
 private class Refusals(
     private val activity: Activity,
     private val permission: String,
-    /** Made only when needed: an [AskPermission] is made with its activity, before it has a package name. */
+    /** Made only when needed: the activity has no package name yet when this is made. */
     private val settings: () -> Intent?,
 ) {
     /** Whether Android would explain itself as it asked: true after one refusal, false again after the second. */
@@ -113,17 +99,18 @@ private class Refusals(
     }
 }
 
-/**
- * The permissions a widget's tap can ask for, one [AskPermission] each, for an activity that shows widgets: made with
- * it, handed to the runtime as it resumes and taken back as it pauses, so a dialog only opens over the activity in
- * front. Each grant is checked again as it resumes, as one may have been given or taken back in Android's settings.
- */
 class WidgetAsks(
     activity: ComponentActivity,
 ) {
     private val mic = AskPermission(activity, Manifest.permission.RECORD_AUDIO)
     private val place = AskPermission(activity, Manifest.permission.ACCESS_COARSE_LOCATION, orSettings = true)
     private val calendar = AskPermission(activity, Manifest.permission.READ_CALENDAR, orSettings = true)
+
+    private val callLog = AskPermission(activity, Manifest.permission.READ_CALL_LOG, orSettings = true)
+    private val contacts = AskPermission(activity, Manifest.permission.READ_CONTACTS, orSettings = true)
+    private val calling = AskPermission(activity, Manifest.permission.CALL_PHONE)
+
+    private val callLogWrite = AskPermission(activity, Manifest.permission.WRITE_CALL_LOG, orSettings = true)
 
     // Asked for only from Android 12 on: before it, an install-time permission covers AirPods, which then never ask.
     @SuppressLint("InlinedApi")
@@ -139,6 +126,19 @@ class WidgetAsks(
         runtime.widgets.airpods.recheck()
         runtime.widgets.volume.ask = bluetooth::ask
         runtime.widgets.volume.recheck()
+        runtime.widgets.calls.ask = ::askCalls
+        runtime.widgets.calls.recheck()
+    }
+
+    private fun askCalls(
+        permission: String,
+        then: (Boolean) -> Unit,
+    ) = when (permission) {
+        Manifest.permission.READ_CALL_LOG -> callLog.ask(then)
+        Manifest.permission.READ_CONTACTS -> contacts.ask(then)
+        Manifest.permission.CALL_PHONE -> calling.ask(then)
+        Manifest.permission.WRITE_CALL_LOG -> callLogWrite.ask(then)
+        else -> then(false)
     }
 
     fun paused(runtime: Runtime) {
@@ -147,5 +147,6 @@ class WidgetAsks(
         runtime.calendar.ask = null
         runtime.widgets.airpods.ask = null
         runtime.widgets.volume.ask = null
+        runtime.widgets.calls.ask = null
     }
 }

@@ -3,6 +3,7 @@ package dev.omalauncher.linux
 import android.content.Context
 import android.system.Os
 import android.util.Log
+import dev.omalauncher.LogText
 import dev.omalauncher.system.openUrl
 import dev.omalauncher.upgrade.Managed
 import dev.omalauncher.upgrade.Policy
@@ -24,7 +25,6 @@ class OpenBridge(
     /** A guest path to open, and its Android file, handed over by a Linux app's xdg-open. */
     private val onOpenFile: (String, File) -> Unit,
     private val onOpenVoice: () -> Unit,
-    /** A guest path to edit, and the host path of the FIFO that gets the reply once it's closed. */
     private val onEdit: (String, String) -> Unit,
 ) {
     private val fifo = File(proot.runtimeDir, "open.fifo")
@@ -40,10 +40,9 @@ class OpenBridge(
             while (true) {
                 // Each writer closes the FIFO after one URL; reopen for the next.
                 try {
-                    if (!fifo.exists()) Os.mkfifo(fifo.path, 0x180) // 0600
+                    if (!fifo.exists()) Os.mkfifo(fifo.path, "600".toInt(8))
                     fifo.bufferedReader().useLines { lines -> lines.forEach(::open) }
                 } catch (e: Exception) {
-                    // One bad request or a removed FIFO mustn't stop xdg-open until the next app start.
                     Log.w(TAG, "bridge failed; retrying", e)
                     Thread.sleep(1000)
                 }
@@ -53,9 +52,7 @@ class OpenBridge(
 
     private fun open(target: String) {
         val url = target.trim()
-        // Written by the omarchy-files shim: open the Files app at a guest path.
         if (url.startsWith(FILES_PREFIX)) return onOpenFiles(url.removePrefix(FILES_PREFIX))
-        // Written by the omarchy-voice shim: open the voice screen.
         if (url == VOICE_PREFIX) return onOpenVoice()
         // Written by the omarchy-edit shim: its reply FIFO (no spaces, made by mktemp) and the file.
         if (url.startsWith(EDIT_PREFIX)) {
@@ -65,12 +62,12 @@ class OpenBridge(
         if (!url.startsWith("http://") && !url.startsWith("https://")) {
             // A file a Linux app asked to open (a path, or a file:// URI): the launcher's Files or
             // Android's apps, whichever the user picks. A folder, or what's gone, stays ignored.
-            val path = xdgOpenPath(url) ?: run { Log.i(TAG, "ignoring non-URL $url"); return }
+            val path = xdgOpenPath(url) ?: run { Log.i(TAG, "ignoring non-URL ${LogText.url(url)}"); return }
             val file = proot.guestFile(path)
-            if (file?.isFile != true) { Log.i(TAG, "ignoring non-URL $url"); return }
+            if (file?.isFile != true) { Log.i(TAG, "ignoring non-URL ${LogText.url(url)}"); return }
             return onOpenFile(path, file)
         }
-        if (!context.openUrl(url)) Log.w(TAG, "no browser for $url")
+        if (!context.openUrl(url)) Log.w(TAG, "no browser for ${LogText.url(url)}")
     }
 
     /** The shims; /usr/local/bin precedes /usr/bin, so xdg-open wins over xdg-utils if that's installed. */

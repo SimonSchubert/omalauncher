@@ -60,6 +60,13 @@
     <string name="store_badge_new">nuevo</string>
 
     <string name="store_needs_newer_detail">requiere un launcher más nuevo (owl %1$d); actualiza el launcher para instalarlo</string>
+    <string name="store_ai_rating">valoración IA</string>
+    <string name="store_ai_rating_how">No son reseñas de personas. A cada modelo de IA de abajo se le mostró esto junto a otros de la tienda muchas veces, y en cada una eligió cuál se ve más pulido y cuál preferirías seguir usando. Esas elecciones ordenan toda la tienda, y las estrellas son el promedio de sus valoraciones.</string>
+    <string name="store_ai_rating_close">cerrar</string>
+    <string name="store_ai_rating_by">ordenado por</string>
+    <string name="store_rating_claude">Claude</string>
+    <string name="store_rating_grok">Grok</string>
+    <string name="store_ai_stars">valoración IA: %1$s de 5 estrellas</string>
     <string name="store_may_have_changes">puede tener tus cambios, y actualizar los reemplaza</string>
     <string name="store_you_changed">lo modificaste, y actualizar reemplaza tus cambios</string>
     <string name="store_update_anyway">actualizar de todos modos %1$s → %2$s</string>
@@ -156,6 +163,10 @@
     <string name="store_theme_title">temas de la comunidad</string>
     <string name="store_theme_search">buscar en %1$d temas</string>
     <string name="store_theme_header">hechos por la comunidad, listados en omarchy.org/themes · instalados desde GitHub</string>
+    <string name="store_theme_sort">ordenar</string>
+    <string name="store_theme_sort_listed">como aparecen</string>
+    <string name="store_theme_sort_newest">más recientes</string>
+    <string name="store_theme_sort_rating">valoración</string>
     <string name="store_theme_in_use">✓ en uso</string>
     <string name="store_theme_light">claro</string>
     <string name="store_theme_dark">oscuro</string>

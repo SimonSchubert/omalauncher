@@ -5,6 +5,8 @@ import android.net.nsd.NsdManager
 import android.net.nsd.NsdServiceInfo
 import android.os.Build
 import android.util.Log
+import androidx.annotation.AnyThread
+import androidx.annotation.MainThread
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -53,10 +55,7 @@ import kotlin.concurrent.thread
 private const val TAG = "link"
 
 /**
- * Computers linked to this phone: the Omalauncher plugin on an Omarchy desktop (`omarchy-widgets phone ...`) lists,
- * reads, adds and removes the phone's widgets and switches its theme. Only with Linux: sshd runs in the guest, as the
- * omalink user (as the fake root its privilege separation crashes proot), while at least one computer is linked, and
- * the phone is announced on the local network as `_omalauncher._tcp`.
+ * sshd runs in the guest as the omalink user: as the fake root, its privilege separation crashes proot.
  *
  * Linking: the computer shows a QR code, an [Invite] (its ssh key, its name and a secret). Scanned, the launcher asks
  * the user, then lets that key in, but only for omalauncher-link (assets/omalauncher-link.sh), which hands each
@@ -69,15 +68,9 @@ class ComputerLink(
     private val proot: Proot,
     private val engine: WidgetEngine,
     private val themes: ThemeStore,
-    /** Main. */
     private val scope: CoroutineScope,
-    /** Whether this phone follows another device (DeviceSync), whose widgets' changes this also looks for. */
     private val following: () -> Boolean = { false },
 ) {
-    /**
-     * A linked computer. [secret] is its invite's, until it said hello. With [syncTheme], it may switch the phone's theme
-     * and follows the phone's (see `watch`).
-     */
     data class Computer(
         val id: String,
         val name: String,
@@ -85,9 +78,7 @@ class ComputerLink(
         val added: Long,
         val secret: String?,
         val syncTheme: Boolean = true,
-        /** Off until ticked: the background, within the same theme, both ways; images the other side lacks are sent. */
         val syncBackground: Boolean = false,
-        /** The widgets kept the same on both: their files and `persist` values, the newest save winning. */
         val widgets: List<String> = emptyList(),
     )
 
@@ -101,7 +92,6 @@ class ComputerLink(
     var computers by mutableStateOf(load())
         private set
 
-    /** Something a connected device did here (or was refused), for the settings' activity list. */
     data class Activity(
         val at: Long,
         val device: String,
@@ -110,21 +100,16 @@ class ComputerLink(
 
     private val activityFile = File(dir, "activity.json")
 
-    /** The latest [MAX_ACTIVITY], newest first; kept across restarts. */
     var activity by mutableStateOf(loadActivity())
         private set
 
-    /**
-     * Paused by the user: sshd is down and no key is let in, nothing is followed and every request is refused, until
-     * they resume. Kept across restarts. Only settings change it: nothing in Linux does.
-     */
+    /** Only settings change it: nothing in Linux does. */
     var paused by mutableStateOf(prefs.getBoolean(PAUSED, false))
         private set
 
-    /** Told when [paused] changed: DeviceSync stops or starts following. */
     var onPauseChanged: () -> Unit = {}
 
-    /** Main thread. */
+    @MainThread
     fun pause(on: Boolean) {
         if (paused == on) return
         paused = on
@@ -134,7 +119,7 @@ class ComputerLink(
         onPauseChanged()
     }
 
-    /** Any thread. [what] is English, as a log's lines are. */
+    @AnyThread
     private fun note(
         device: String,
         what: String,
@@ -158,47 +143,44 @@ class ComputerLink(
             Versioned.readFile(activityFile, VERSION)?.optJSONArray("activity")?.mapObjects { Activity(it.getLong("at"), it.getString("device"), it.getString("what")) }
         }.getOrNull().orEmpty().take(MAX_ACTIVITY)
 
-    /** Whether sshd is running, and so whether the phone can be reached. */
     var listening by mutableStateOf(false)
         private set
 
-    /** This phone, to the computers that look for it: stays the same as long as the launcher's data does. */
     val phoneId: String by lazy {
         prefs.getString(PHONE_ID, null) ?: randomHex(8).also { prefs.edit().putString(PHONE_ID, it).apply() }
     }
 
     fun managed(): List<Managed> = listOf(Managed.asset(context, SCRIPT, File(proot.rootfs, "usr/local/bin/$COMMAND"), Policy.Owned, executable = true))
 
-    /** Main thread. */
+    @MainThread
     fun link(invite: Invite) {
         val computer = Computer(invite.id, invite.name, invite.key, System.currentTimeMillis(), invite.secret)
         save(computers.filter { it.id != computer.id } + computer)
         note(computer.name, "accepted here")
         update()
-        // Connecting one is the user wanting them on again.
         pause(false)
     }
 
-    /** Main thread. */
+    @MainThread
     fun setSyncTheme(
         id: String,
         on: Boolean,
     ) = save(computers.map { if (it.id == id) it.copy(syncTheme = on) else it })
 
-    /** Main thread. */
+    @MainThread
     fun setSyncBackground(
         id: String,
         on: Boolean,
     ) = save(computers.map { if (it.id == id) it.copy(syncBackground = on) else it })
 
-    /** Main thread. */
+    @MainThread
     fun setSyncWidget(
         id: String,
         name: String,
         on: Boolean,
     ) = save(computers.map { c -> if (c.id != id) c else c.copy(widgets = if (on) (c.widgets - name) + name else c.widgets - name) })
 
-    /** Main thread. Its key stops working at once; a session already open ends with its next request. */
+    @MainThread
     fun unlink(id: String) {
         computers.firstOrNull { it.id == id }?.let { note(it.name, "disconnected here") }
         save(computers.filter { it.id != id })
@@ -210,12 +192,9 @@ class ComputerLink(
 
     private var themeWriter: kotlinx.coroutines.Job? = null
 
-    /** Linux came up or went: sshd runs only while it's up. */
     fun linuxChanged(up: Boolean) {
         linux = up
         update()
-        // The picked theme, for omalauncher-link's watch, which reads it every few seconds without asking the launcher;
-        // and, for one from someone's repo, where it came from, so a computer without it can offer to install it.
         if (up && themeWriter == null) {
             themeWriter =
                 scope.launch {
@@ -237,11 +216,6 @@ class ComputerLink(
         }
     }
 
-    /**
-     * A short digest of the synced widgets' files and persisted values (of every linked computer's), looked at every
-     * 2 s while any are synced: watch passes it on, so a computer hears that one changed and asks which. With no device
-     * connected either way, nothing is looked at until one is.
-     */
     private fun widgetChanges(): Flow<String> =
         flow {
             while (true) {
@@ -249,7 +223,6 @@ class ComputerLink(
                     emit("")
                     snapshotFlow { computers.isNotEmpty() || following() }.first { it }
                 }
-                // And the widgets synced with the devices this phone follows (DeviceSync), whose engine reads this too.
                 val followed = withContext(Dispatchers.IO) { File(proot.rootfs, "root/.local/state/omalauncher/sync").listFiles { f -> f.name.startsWith("synced-") }.orEmpty().flatMap { runCatching { it.readLines() }.getOrDefault(emptyList()) } }
                 val names = (computers.flatMap { it.widgets } + followed.filter(::validName)).toSortedSet()
                 val digest =
@@ -271,14 +244,7 @@ class ComputerLink(
             }
         }.distinctUntilChanged()
 
-    // ---- omalauncher devices: the same, for agents and scripts in Linux ------------------------------------------
-
-    /**
-     * `omalauncher devices …`: every connected device, both ways (those that follow this phone, kept here, and those it
-     * follows, [following]), what syncs with each, changing that, disconnecting, and opening a code on screen for the
-     * user. Accepting a device stays a tap on the device that scans the code: no command here lets a key in. (That
-     * keeps an agent from doing it by accident, no more: sshd's files are in Linux, where its root can write them.)
-     */
+    /** No command here lets a key in: accepting a device stays a tap on the device that scans the code. */
     internal suspend fun devices(
         args: List<String>,
         following: DeviceSync,
@@ -347,7 +313,6 @@ class ComputerLink(
             }
             "connect" -> {
                 if (paused) return pausedAnswer()
-                // The code is for the user to scan with the other device, which asks them; this only puts it on screen.
                 following.showCode = true
                 context.startActivity(
                     android.content.Intent(context, dev.omalauncher.SettingsActivity::class.java)
@@ -360,16 +325,13 @@ class ComputerLink(
         }
     }
 
-    // ---- requests -------------------------------------------------------------------------------------------------
-
-    /** `omalauncher link <verb> <computer id> [args]`, from omalauncher-link; on the main thread. */
+    @MainThread
     internal suspend fun handle(
         args: List<String>,
         following: DeviceSync,
     ): PhoneBridge.Answer {
         if (paused) return pausedAnswer()
         val answer = request(args, following)
-        // watch asks again every few minutes while sync is off: not worth a line each time.
         if (answer is PhoneBridge.Answer.Denied && args.getOrNull(0) != "watch") {
             computers.firstOrNull { it.id == args.getOrNull(1) }?.let { note(it.name, "refused: ${args.getOrNull(0).orEmpty()}") }
         }
@@ -384,8 +346,6 @@ class ComputerLink(
     ): PhoneBridge.Answer {
         val verb = args.getOrNull(0).orEmpty()
         val id = args.getOrNull(1)
-        // This phone's own omalauncher-sync (DeviceSync), following another device: it changes what it took from there,
-        // and says from which (self:<id>), for the activity list.
         val from = followedId(id)
         if (from != null && verb !in SELF_VERBS) return PhoneBridge.Answer.Usage("link: '$verb' isn't for self")
         val computer =
@@ -404,14 +364,12 @@ class ComputerLink(
             "remove" -> withContext(Dispatchers.IO) { remove(computer.name, rest.getOrNull(0).orEmpty()) }
             "themes" -> PhoneBridge.Answer.Ok(Lst(themes.choices.map { Obj(mapOf("name" to Str(it.name), "current" to bool(it.name == themes.picked))) }))
             "theme" -> if (!computer.syncTheme) themeSyncOff() else theme(computer.name, rest.getOrNull(0).orEmpty(), rest.getOrNull(1))
-            // omalauncher-link asks before it watches: what this computer may follow.
             "watch" ->
                 if (!computer.syncTheme && !computer.syncBackground) {
                     themeSyncOff()
                 } else {
                     PhoneBridge.Answer.Ok(Obj(mapOf("theme" to bool(computer.syncTheme), "background" to bool(computer.syncBackground))))
                 }
-            // The computer's own sync settings, shown in its plugin as on the phone: read, or one set.
             "sync" -> sync(computer, rest)
             "synced" -> withContext(Dispatchers.IO) { synced(computer) }
             "state" ->
@@ -475,7 +433,6 @@ class ComputerLink(
         return PhoneBridge.Answer.Ok(Obj(mapOf("name" to Str(name), "text" to Str(f.readText()))))
     }
 
-    /** [path]: the guest file omalauncher-link wrote stdin to; read and deleted here. */
     private fun put(
         who: String,
         name: String,
@@ -490,7 +447,6 @@ class ComputerLink(
             val target = File(widgetsDir, name)
             val created = !target.exists()
             widgetsDir.mkdirs()
-            // Whole, so the widget engine never compiles half a file.
             writeAtomically(target, bytes)
             note(who, (if (created) "added " else "changed ") + name)
             return PhoneBridge.Answer.Ok(Obj(mapOf("name" to Str(name), "sha256" to Str(sha256Hex(bytes)), "created" to bool(created))))
@@ -511,18 +467,11 @@ class ComputerLink(
         return PhoneBridge.Answer.Ok(null)
     }
 
-    /** As picking it from home's menu does: recolored at once, its full version applied once it's on the phone. */
-    /**
-     * Switches to theme [name]. One the phone hasn't got, from the GitHub repo [source] (a theme someone made, which
-     * the device that sends it has), is installed first: the launcher's install keeps a theme's files to what's safe
-     * (see ThemeDirs.isFromRepo), so it asks nobody.
-     */
     private suspend fun theme(
         who: String,
         name: String,
         source: String?,
     ): PhoneBridge.Answer {
-        // Already it: the computer that follows the phone sends back what it just took from it.
         if (name == themes.picked) return PhoneBridge.Answer.Ok(null)
         val repo = source?.trim()?.takeIf { SOURCE.matches(it) }?.let(ThemeRepo::parse)?.takeIf { it.themeName == name }
         if (themes.choices.none { it.name == name } && repo != null) {
@@ -537,10 +486,6 @@ class ComputerLink(
         return PhoneBridge.Answer.Ok(null)
     }
 
-    /**
-     * The computer's background [name] for [theme], when the phone is on that theme: the theme's own or the user's
-     * extra by that name. Missing, the answer says so (exit 1), and the computer sends it with bgput.
-     */
     private suspend fun background(
         who: String,
         theme: String,
@@ -548,7 +493,6 @@ class ComputerLink(
     ): PhoneBridge.Answer {
         if (!validImage(name)) return PhoneBridge.Answer.Usage("background: '$name' isn't an image's file name")
         val current = themes.current
-        // Picked on the other side for another theme, or this one is still switching: not ours to show.
         if (current == null || current.name != theme || themes.picked != theme) return PhoneBridge.Answer.Ok(null)
         if (themes.background?.name == name) return PhoneBridge.Answer.Ok(null)
         val file = withContext(Dispatchers.IO) { current.backgroundNamed(name) } ?: return PhoneBridge.Answer.Error("missing: no background $name for $theme")
@@ -557,7 +501,6 @@ class ComputerLink(
         return PhoneBridge.Answer.Ok(null)
     }
 
-    /** An image sent for [theme]'s backgrounds: into the user's ~/.config/omarchy/backgrounds/<theme>, then shown. [path] as put's. */
     private suspend fun bgput(
         computer: Computer,
         theme: String,
@@ -570,7 +513,6 @@ class ComputerLink(
             if (!validImage(name)) return PhoneBridge.Answer.Usage("bgput: '$name' isn't an image's file name")
             if (!THEME_NAME.matches(theme)) return PhoneBridge.Answer.Usage("bgput: '$theme' isn't a theme's name")
             if (sent.length() > MAX_IMAGE_BYTES) return PhoneBridge.Answer.Usage("bgput: an image is at most ${MAX_IMAGE_BYTES shr 20} MB")
-            // Only what Android can show: the bytes, not the name, say what it is.
             val opts = android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds = true }
             android.graphics.BitmapFactory.decodeFile(sent.path, opts)
             if (opts.outWidth <= 0 || opts.outHeight <= 0) return PhoneBridge.Answer.Usage("bgput: $name isn't an image it can show")
@@ -584,7 +526,6 @@ class ComputerLink(
         return withContext(Dispatchers.Main) { background(computer.name, theme, name) }
     }
 
-    /** One of the current theme's backgrounds, copied to /tmp for omalauncher-link to send and delete: {path}. */
     private fun bgget(
         who: String,
         name: String,
@@ -656,10 +597,6 @@ class ComputerLink(
         return PhoneBridge.Answer.Ok(Obj(mapOf("savedAt" to (saved?.fields?.get("savedAt") ?: Num(0.0)), "values" to (saved?.fields?.get("values") ?: Obj(emptyMap())))))
     }
 
-    /**
-     * A synced widget's persisted values from the computer ({savedAt, values}, sent on stdin as put's file is): kept if
-     * newer than the phone's and not the same, and taken in by the running widget at once.
-     */
     private suspend fun statePut(
         computer: Computer,
         name: String,
@@ -701,18 +638,15 @@ class ComputerLink(
 
     private fun badName(name: String) = PhoneBridge.Answer.Usage("'$name' isn't a widget's file name (name.owl: letters, digits, . _ -)")
 
-    // ---- sshd -----------------------------------------------------------------------------------------------------
-
     private var process: Process? = null
     private var supervisor: Thread? = null
 
     @Volatile
     private var wanted = false
 
-    /** Main thread. */
+    @MainThread
     private fun update() {
         wanted = linux && !paused && computers.isNotEmpty()
-        // Paused, no key is let in either, whatever still runs.
         val keys = authorizedKeys(if (paused) emptyList() else computers)
         if (linux) {
             // Read on every login, so a link or unlink counts at once, with no restart.
@@ -729,7 +663,6 @@ class ComputerLink(
         }
     }
 
-    /** Keeps sshd running while [wanted], as AudioBridge does PulseAudio. */
     private fun supervise() {
         var backoff = 1000L
         while (true) {
@@ -744,14 +677,12 @@ class ComputerLink(
                     writeAtomically(File(guestDir, "sshd_config"), SSHD_CONFIG.toByteArray())
                     val p = proot.process(START).start()
                     process = p
-                    // Only once it says it listens: a setup that failed (no sshd) announces nothing.
                     p.inputStream.bufferedReader().forEachLine { line ->
                         Log.i(TAG, "[sshd] $line")
                         if (line.startsWith("Server listening") && !listening) announce(true)
                     }
                     p.waitFor()
                 }.getOrElse {
-                    // Stopped on purpose, its output closes under the read.
                     if (wanted) Log.w(TAG, "sshd failed", it)
                     -1
                 }
@@ -767,7 +698,6 @@ class ComputerLink(
 
     private var registration: NsdManager.RegistrationListener? = null
 
-    /** On the local network as `_omalauncher._tcp`, with the phone's id, so a linked computer finds it on any address. */
     private fun announce(on: Boolean) {
         scope.launch {
             listening = on
@@ -808,11 +738,8 @@ class ComputerLink(
         }
     }
 
-    /** sshd's public host key, as `type base64`: what the computer's ssh sees and the proof covers. */
     private fun hostKey(): String? =
         File(guestDir, "host_key.pub").takeIf { it.isFile }?.readText()?.trim()?.split(' ')?.take(2)?.joinToString(" ")
-
-    // ---- saved ----------------------------------------------------------------------------------------------------
 
     private fun load(): List<Computer> {
         val data = runCatching { Versioned.readFile(file, VERSION) }.getOrNull() ?: return emptyList()
@@ -850,13 +777,11 @@ class ComputerLink(
     ) {
         val id get() = keyId(key)
 
-        /** What the computer shows beside its QR code, for the user to compare. */
         val code get() = code(key)
 
         companion object {
             const val PREFIX = "link1."
 
-            /** The invite in [link] (the whole URL, or what follows its #), or null if it's none or can't be read. */
             fun parse(link: String): Invite? {
                 val data = link.substringAfter('#').takeIf { it.startsWith(PREFIX) }?.removePrefix(PREFIX) ?: return null
                 return runCatching {
@@ -868,7 +793,6 @@ class ComputerLink(
                 }.getOrNull()
             }
 
-            /** Whether [link] is one, readable or not: it isn't a widget either way. */
             fun isInvite(link: String) = link.substringAfter('#').startsWith(PREFIX)
         }
     }
@@ -876,7 +800,6 @@ class ComputerLink(
     companion object {
         const val PORT = 8122
 
-        /** The id this phone's own omalauncher-sync uses, and what it may ask: see [handle]. */
         const val SELF = "self"
         private val SELF_VERBS = setOf("themes", "theme", "background", "state")
         const val SERVICE_TYPE = "_omalauncher._tcp"
@@ -889,10 +812,6 @@ class ComputerLink(
         private const val PAUSED = "paused"
         const val MAX_ACTIVITY = 50
 
-        /**
-         * [list] with [entry] on top. The same thing from the same device again takes the place of the last time: a
-         * game that saves every few seconds would otherwise fill the list with one line.
-         */
         fun noted(
             list: List<Activity>,
             entry: Activity,
@@ -902,7 +821,6 @@ class ComputerLink(
             return (listOf(entry) + rest).take(MAX_ACTIVITY)
         }
 
-        /** The followed device a `self` or `self:<id>` request is for ("" when it doesn't say); null for a connected device's id. */
         fun followedId(id: String?): String? =
             when {
                 id == SELF -> ""
@@ -913,16 +831,13 @@ class ComputerLink(
         private const val MAX_NAME = 60
         private const val MIN_SECRET = 16
 
-        /** As omalauncher-sync's INVITE_SECONDS: how long a code's secret is good for. */
         const val INVITE_SECONDS = 120
 
-        /** Whether a code accepted at [added] still gets its proof at [now] (both ms): it was made before it was accepted. */
         fun inviteOpen(
             added: Long,
             now: Long,
         ) = now - added in 0..INVITE_SECONDS * 1000L
 
-        /** As omalauncher-link.sh's max. */
         const val MAX_BYTES = 1_048_576L
 
         /** Only ed25519 keys: all the plugin makes. */
@@ -946,24 +861,19 @@ class ComputerLink(
         ) = name.filter { THEME_CHAR.matches(it.toString()) } + "\n" + source.takeIf { SOURCE.matches(it) }.orEmpty() + "\n" +
             background.takeIf(::validImage).orEmpty() + "\n" + widgets.filter { it.isLetterOrDigit() } + "\n" + links.filter { it.isLetterOrDigit() } + "\n"
 
-        /** What the linked computers may follow, short: changes when one is linked, unlinked or its theme or background sync is switched. */
         fun links(computers: List<Computer>): String =
             sha256Hex(computers.sortedBy { it.id }.joinToString("\n") { "${it.id} ${it.syncTheme} ${it.syncBackground}" }.toByteArray()).take(12)
 
         private val THEME_NAME = Regex("^[a-z0-9_][a-z0-9._+-]*$")
         private val IMAGE = Regex("^[A-Za-z0-9_][A-Za-z0-9._+-]*\\.(jpg|jpeg|png|webp)$", RegexOption.IGNORE_CASE)
 
-        /** A background's file name, plain enough for a path and for JSON: a still image Android shows. */
         fun validImage(name: String) = name.length <= 120 && IMAGE.matches(name)
 
-        /** As omalauncher-link.sh's bgmax. */
         const val MAX_IMAGE_BYTES = 33_554_432L
         private val NAME = Regex("^[A-Za-z0-9][A-Za-z0-9._-]*\\.owl$")
 
-        /** A widget's file name: no path, no dot file (the stock drawer's), nothing but a .owl. */
         fun validName(name: String) = name.length <= 120 && NAME.matches(name)
 
-        /** A computer's id: its key's, so linking the same computer again replaces it. */
         fun keyId(key: String) = sha256Hex(key.toByteArray()).take(12)
 
         /** Six digits from the key, as the plugin shows them: `printf %s "$key" | sha256sum`, its first 8 hex digits mod 10⁶. */
@@ -978,7 +888,6 @@ class ComputerLink(
             hostKey: String,
         ): String = Mac.getInstance("HmacSHA256").apply { init(SecretKeySpec(secret.toByteArray(), "HmacSHA256")) }.doFinal(hostKey.toByteArray()).hex()
 
-        /** Each computer's key, let in only for omalauncher-link with its id. Keys were checked when linked; checked again here. */
         fun authorizedKeys(computers: List<Computer>): String =
             computers.filter { KEY.matches(it.key) && it.id.all { c -> c.isLetterOrDigit() } }.joinToString("") {
                 "restrict,command=\"/usr/local/bin/$COMMAND ${it.id}\" ${it.key}\n"
@@ -1000,11 +909,7 @@ class ComputerLink(
         val LOCAL_SOURCES =
             listOf("10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "100.64.0.0/10", "169.254.0.0/16", "127.0.0.0/8", "fc00::/7", "fe80::/10", "::1/128")
 
-        /**
-         * sshd for the link: as omalink, on [PORT], keys only and only those in authorized_keys, no terminal, no
-         * forwarding. The checks of file owners (StrictModes) are off: a user other than root sees every file as its own
-         * under proot, so they'd say nothing.
-         */
+        /** StrictModes is off: under proot a user other than root sees every file as its own, so its checks say nothing. */
         val SSHD_CONFIG =
             """
             # Written by Omalauncher for linked computers (ComputerLink.kt); rewritten each time it starts.
@@ -1046,7 +951,6 @@ class ComputerLink(
             ClientAliveInterval 120
             """.trimIndent() + "\n"
 
-        /** Makes the user and the host key the first time, then runs sshd as that user, in the foreground. */
         val START =
             """
             set -e

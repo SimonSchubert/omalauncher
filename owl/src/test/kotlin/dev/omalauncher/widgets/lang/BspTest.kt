@@ -12,7 +12,6 @@ import kotlin.math.sin
 class BspTest {
     private fun v(vararg xs: Double) = Lst(xs.map(::Num))
 
-    /** Boxes, each [x, y, z, w, h, d] standing on y, as one mesh of closed boxes, faces counterclockwise from outside. */
     private fun boxes(vararg bs: DoubleArray): Mesh {
         val corners = listOf(listOf(-1, 0, -1), listOf(1, 0, -1), listOf(1, 0, 1), listOf(-1, 0, 1), listOf(-1, 1, -1), listOf(1, 1, -1), listOf(1, 1, 1), listOf(-1, 1, 1))
         val sides = listOf(listOf(4, 7, 6, 5), listOf(3, 2, 6, 7), listOf(1, 0, 4, 5), listOf(2, 1, 5, 6), listOf(0, 3, 7, 4), listOf(0, 1, 2, 3))
@@ -25,7 +24,6 @@ class BspTest {
         return Meshes.mesh(Lst(points), Lst(faces), Null)
     }
 
-    /** voxel rally 1.0's first car: a body with the wheels poking into it, whose wheels popped in and out as it turned. */
     private val car =
         boxes(
             doubleArrayOf(0.0, 0.3, 0.0, 2.0, 0.6, 4.0),
@@ -40,7 +38,6 @@ class BspTest {
 
     private fun camera(eye: FloatArray) = Camera.of(Obj(mapOf("eye" to v(eye[0].toDouble(), eye[1].toDouble(), eye[2].toDouble()), "look" to v(0.0, 0.4, 0.0), "fov" to Num(60.0))))
 
-    /** Where the ray from [o] along [d] meets triangle [t] (9 floats), or null. */
     private fun hit(
         o: FloatArray,
         d: FloatArray,
@@ -61,10 +58,6 @@ class BspTest {
         return if (dist > 0f) dist else null
     }
 
-    /**
-     * Rays through a grid over the view: how many show a different face, painted in [order], than a depth buffer
-     * would (the nearest face the ray meets), by more than a hair.
-     */
     private fun wrongPixels(
         cam: Camera,
         order: List<FloatArray>,
@@ -89,7 +82,6 @@ class BspTest {
         return wrong
     }
 
-    /** [mesh]'s faces in the world at [at], turned by [turn] and stretched by [scale]. */
     private fun world(
         mesh: Mesh,
         at: FloatArray,
@@ -124,8 +116,6 @@ class BspTest {
         assertNotNull(car.bsp)
     }
 
-    /** Sorting faces by the depth of their middles, as scenes did, paints the car wrong from some sides. */
-    /** A sliver whose far corners rounding puts off its own plane: the tree kept cutting by it until memory ran out. */
     @Test(timeout = 10_000)
     fun aSliverDoesNotCutForever() {
         val sliver = listOf(7.3087816, 1.0047317, 4.100808, -52.52781, -93.93712, -30.145348, -52.527798, -93.93714, -30.145365)
@@ -150,7 +140,6 @@ class BspTest {
         assertTrue("the old sort should show wrong faces somewhere, got $bad", bad > 0)
     }
 
-    /** The tree's order paints what a depth buffer would, from every side. */
     @Test fun treeOrderPaintsOverlappingBoxesRight() {
         val bsp = car.bsp!!
         val faces = world(bsp.mesh, floatArrayOf(0f, 0f, 0f), floatArrayOf(0f, 0f, 0f), floatArrayOf(1f, 1f, 1f))
@@ -163,7 +152,6 @@ class BspTest {
         }
     }
 
-    /** End to end: a scene draws a moved, turned and stretched car in an order a depth buffer agrees with. */
     @Test fun sceneDrawsTheTreeOrderOfAMovedModel() {
         val at = floatArrayOf(1f, 0.2f, -0.5f)
         val turn = floatArrayOf(0f, 37f, 0f)
@@ -177,7 +165,6 @@ class BspTest {
                     add(car, at, turn, scale, 0xffffffff.toInt(), null, Float.NaN, false, false, null, 0f, 0f)
                     finish()
                 }
-            // Each drawn triangle, matched to the world face that projects onto it.
             val screen =
                 faces.map { t ->
                     (0..2).map { k -> cam.project(t[3 * k], t[3 * k + 1], t[3 * k + 2], 400f, 400f)!! }

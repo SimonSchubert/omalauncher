@@ -6,7 +6,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.unit.dp
 
-/** A 24dp Material glyph (Apache 2.0), filled white so it can be tinted where it's drawn. */
+/** Material glyphs, Apache 2.0. */
 private fun icon(
     name: String,
     path: String,
@@ -16,7 +16,6 @@ private fun icon(
         .addPath(PathParser().parsePathString(path).toNodes(), fill = SolidColor(Color.White))
         .build()
 
-/** The glyphs the launcher and Files use; tint with ColorFilter.tint. */
 object Icons {
     val Gear by lazy {
         icon(
@@ -97,6 +96,5 @@ object Icons {
         )
     }
 
-    /** Points up; rotate it for the other arrow keys. */
     val Chevron by lazy { icon("chevron", "M7.41,15.41L12,10.83l4.59,4.58L18,14l-6,-6 -6,6z") }
 }

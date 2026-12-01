@@ -16,12 +16,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
 
-/**
- * A newer launcher on GitHub releases, for settings' updates box: the GitHub and F-Droid build's twin of the play
- * build's LauncherUpdates. GitHub is asked when settings opens (at most hourly) and on its "check", never in the
- * background; "update" opens the release's page, with its APK. An install an F-Droid client made never asks:
- * F-Droid ships each release some days later and updates it itself.
- */
+/** An install an F-Droid client made never asks GitHub: F-Droid ships each release some days later and updates it itself. */
 class LauncherUpdates(
     private val context: Context,
 ) {
@@ -29,24 +24,19 @@ class LauncherUpdates(
     private val scope = MainScope()
     private var checkedAt = 0L
 
-    /** The newer release's page. */
     private var page: String? = null
 
-    /** GitHub has a newer release. */
     var available by mutableStateOf(false)
         private set
 
     var checking by mutableStateOf(false)
         private set
 
-    /** Never: the update happens outside the launcher. */
     val failed = false
 
-    /** The newer release's version, like "1.5.0". */
     var version by mutableStateOf<String?>(null)
         private set
 
-    /** Asks GitHub unless it was asked within the hour; [force] asks anyway. */
     fun check(force: Boolean = false) {
         if (fromFdroid || checking) return
         if (!force && System.currentTimeMillis() - checkedAt < CHECK_EVERY) return
@@ -60,7 +50,6 @@ class LauncherUpdates(
                 available = newer != null
                 checkedAt = System.currentTimeMillis()
             } catch (e: Exception) {
-                // Offline or rate-limited: nothing to show, as without an update; the next settings visit asks again.
                 Log.w(TAG, "checking GitHub for a release failed", e)
             } finally {
                 checking = false
@@ -68,11 +57,9 @@ class LauncherUpdates(
         }
     }
 
-    /** Opens the newer release's page in the browser. */
     @Suppress("UNUSED_PARAMETER")
     fun start(launcher: ActivityResultLauncher<IntentSenderRequest>) {
         val page = page ?: return
-        // Without a browser there's nothing to open it in; mustn't crash the launcher.
         if (!context.openUrl(page)) Log.w(TAG, "no app opens $page")
     }
 
@@ -84,15 +71,11 @@ class LauncherUpdates(
         const val RELEASES = "https://api.github.com/repos/SimonSchubert/omalauncher/releases?per_page=20"
         const val CHECK_EVERY = 60 * 60_000L
 
-        /** F-Droid and the clients of its repositories. */
         val FDROID_CLIENTS = setOf("org.fdroid.fdroid", "org.fdroid.basic", "com.looker.droidify", "com.machiav3lli.fdroid")
 
         private val TAG_VERSION = Regex("""v(\d+(?:\.\d+)*)""")
 
-        /**
-         * The newest release in GitHub's releases [json] that's newer than [current], as its version and page; only
-         * the app's own releases count (tags like v1.5.0, not drafts or pre-releases, nor others like mesa-zink-…).
-         */
+        /** GitHub releases also hold drafts, pre-releases and tags that aren't the app's, like mesa-zink-…; the app's are like v1.5.0. */
         fun newerRelease(
             json: String,
             current: String,
@@ -108,7 +91,6 @@ class LauncherUpdates(
             return versions.filter { compareVersions(it.first, current) > 0 }.maxWithOrNull { a, b -> compareVersions(a.first, b.first) }
         }
 
-        /** Compares dotted versions part by part as numbers: 1.10.0 is after 1.9.2; a missing part is 0. */
         fun compareVersions(
             a: String,
             b: String,

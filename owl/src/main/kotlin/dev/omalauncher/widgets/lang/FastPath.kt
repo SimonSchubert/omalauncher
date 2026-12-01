@@ -1,21 +1,13 @@
 package dev.omalauncher.widgets.lang
 
-/*
- * The compiler's numeric fast path; see Ev.fast. A node that has it evaluates as a
- * boundary: its children run on doubles, and the result is boxed once.
- */
-
-/** Could be a number: not a constant of another kind, which would always leave the fast path. */
 internal fun numberish(ev: Ev) = ev.const == null || ev.const is Num
 
-/** [ev]'s fast form, or reading it the general way: a number, or NaN for anything else. */
 internal fun fastOf(ev: Ev): Fast =
     ev.fast ?: Fast { env ->
         val v = ev(env)
         if (v is Num) v.v else Double.NaN
     }
 
-/** [slow] evaluated through [fast], falling back to [slow] when an input isn't a number. */
 internal fun numeric(
     slow: Ev,
     fast: Fast,
@@ -46,7 +38,6 @@ internal fun arithmetic(
         "+" -> return numeric(slow) { env -> x.of(env) + y.of(env) }
         "-" -> return numeric(slow) { env -> x.of(env) - y.of(env) }
         "*" -> return numeric(slow) { env -> x.of(env) * y.of(env) }
-        // Dividing by zero gives 0, but not for a NaN: that may be a null.
         "/" -> return numeric(slow) { env ->
             val p = x.of(env)
             val q = y.of(env)
@@ -58,7 +49,6 @@ internal fun arithmetic(
             if (q == 0.0 && !p.isNaN()) 0.0 else ((p % q) + q) % q
         }
     }
-    // A comparison of two plain values gains nothing: Builtins.operator compares numbers unboxed already.
     if (a.fast == null && b.fast == null) return slow
     val test: ((Int) -> Boolean)? =
         when (op) {

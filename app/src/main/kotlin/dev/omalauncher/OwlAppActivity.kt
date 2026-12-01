@@ -17,18 +17,12 @@ import dev.omalauncher.ui.holdsKeys
 import dev.omalauncher.ui.showStatusBar
 import dev.omalauncher.widgets.render.LocalInputFocus
 
-/**
- * An owl app (`app "name" { }`) as its own task and Recents card, named after it and with its icon,
- * opened from the drawer or a home icon. It stays live while it shows, home or not; its close(),
- * or the app going away (removed, or no longer compiling), closes the task.
- */
 class OwlAppActivity : InstantActivity() {
     private var name: String? = null
     private val asks = WidgetAsks(this)
 
     override fun create(savedInstanceState: Bundle?) {
         val name = intent.data?.schemeSpecificPart
-        // Gone since Recents was built, or the process restarted before the files loaded.
         if (name == null || runtime.widgets.appInstance(name) == null) {
             finishAndRemoveTask()
             return
@@ -43,12 +37,9 @@ class OwlAppActivity : InstantActivity() {
                 }
             val icon = runtime.owlIcon(spec, mono = false)
             LaunchedEffect(spec.name, icon, Palette.accent) { describeTask(spec.name, icon?.asAndroidBitmap()) }
-            // `statusBar: false` hides the status bar while the app shows, as on a face; a swipe down brings it back for a moment.
             val statusBar = inst.showsStatusBar()
             LaunchedEffect(statusBar) { showStatusBar(this@OwlAppActivity, statusBar) }
-            // While the app's `back` holds, Back goes up a level inside it; otherwise Back leaves it.
             BackHandler { if (!inst.goUp()) backInstantly() }
-            // Keys start in it, and an arrow after a tap starts there again.
             CompositionLocalProvider(LocalInputFocus provides true) { Box(Modifier.holdsKeys()) { OwlAppWindow(spec, inst) } }
         }
     }
@@ -76,7 +67,6 @@ class OwlAppActivity : InstantActivity() {
     }
 
     companion object {
-        /** The app in file [name]; the data names the document, so each app gets one task. */
         fun intent(
             context: Context,
             name: String,

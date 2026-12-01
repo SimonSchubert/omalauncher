@@ -2,11 +2,6 @@ package dev.omalauncher.widgets
 
 import dev.omalauncher.linux.shellQuote
 
-/**
- * Which declared pacman packages are missing, and which programs widgets run
- * that aren't installed, from one guest shell call: [script] prints a
- * `pkg <name>` or `bin <name>` line for each, and [parse] reads them back.
- */
 internal object DependencyCheck {
     class Missing(
         val packages: Set<String>,

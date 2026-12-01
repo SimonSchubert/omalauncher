@@ -59,6 +59,13 @@
     <string name="store_badge_new">nouveau</string>
 
     <string name="store_needs_newer_detail">nécessite un launcher plus récent (owl %1$d) ; mets à jour le launcher pour l’installer</string>
+    <string name="store_ai_rating">note IA</string>
+    <string name="store_ai_rating_how">Ce ne sont pas des avis de personnes. Chaque modèle d\'IA ci-dessous l\'a vu à côté d\'autres éléments du store de nombreuses fois et a choisi à chaque fois lequel semble le plus soigné et lequel tu préférerais continuer à utiliser. Ces choix classent tout le store, et les étoiles sont la moyenne de leurs notes.</string>
+    <string name="store_ai_rating_close">fermer</string>
+    <string name="store_ai_rating_by">classé par</string>
+    <string name="store_rating_claude">Claude</string>
+    <string name="store_rating_grok">Grok</string>
+    <string name="store_ai_stars">note IA : %1$s étoiles sur 5</string>
     <string name="store_may_have_changes">peut contenir tes modifications ; la mise à jour les remplace</string>
     <string name="store_you_changed">tu as fait des modifications ; la mise à jour les remplace</string>
     <string name="store_update_anyway">mettre à jour quand même %1$s → %2$s</string>
@@ -155,6 +162,10 @@
     <string name="store_theme_title">thèmes de la communauté</string>
     <string name="store_theme_search">rechercher parmi %1$d thèmes</string>
     <string name="store_theme_header">faits par la communauté, listés sur omarchy.org/themes · installés depuis GitHub</string>
+    <string name="store_theme_sort">trier</string>
+    <string name="store_theme_sort_listed">comme listés</string>
+    <string name="store_theme_sort_newest">plus récents</string>
+    <string name="store_theme_sort_rating">note</string>
     <string name="store_theme_in_use">✓ utilisé</string>
     <string name="store_theme_use">utiliser</string>
     <string name="store_theme_github">GitHub</string>

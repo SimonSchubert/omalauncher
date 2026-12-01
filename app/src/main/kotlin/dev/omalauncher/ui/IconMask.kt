@@ -6,11 +6,6 @@ import android.graphics.drawable.AdaptiveIconDrawable
 import android.graphics.drawable.Drawable
 import android.os.Build
 
-/**
- * An app icon as an alpha-only silhouette, for tinting in one color (monochrome icons).
- * Prefers the adaptive icon's monochrome layer (Android's themed icons), then its
- * foreground layer (the logo without its backdrop), then the whole icon.
- */
 fun iconMask(
     drawable: Drawable,
     size: Int,
@@ -29,29 +24,33 @@ fun iconMask(
         drawable.setBounds(0, 0, size, size)
         drawable.draw(canvas)
     }
-    // The monochrome layer is already a mask; anything else keeps its detail as brightness.
     if (mono == null) brightnessToAlpha(bmp)
     return bmp.extractAlpha().also { bmp.recycle() }
 }
 
-/** Silhouette of a plain bitmap (Linux icons). */
 fun bitmapMask(source: Bitmap): Bitmap {
     val bmp = source.copy(Bitmap.Config.ARGB_8888, true)
     brightnessToAlpha(bmp)
     return bmp.extractAlpha().also { bmp.recycle() }
 }
 
-/**
- * Bright pixels become opaque, dark ones transparent, scaled so the brightest part
- * is fully opaque: dark logos stay visible, and details survive as shades. A black
- * logo has no brightness to scale (Revolut's shortcuts: a black arrow on a white
- * backdrop), so it keeps its own shape instead.
- */
+/** A black logo has no brightness to scale (Revolut's shortcuts: a black arrow on a white backdrop). */
 private fun brightnessToAlpha(bmp: Bitmap) {
     val w = bmp.width
     val h = bmp.height
     val pixels = IntArray(w * h)
     bmp.getPixels(pixels, 0, w, 0, 0, w, h)
+    val changed =
+        when (PixelsNative.iconMask(pixels, BLACK_LOGO)) {
+            1 -> true
+            0 -> false
+            else -> brightnessToAlpha(pixels)
+        }
+    if (changed) bmp.setPixels(pixels, 0, w, 0, 0, w, h)
+}
+
+/** cpp/pixels.c does the same. */
+internal fun brightnessToAlpha(pixels: IntArray): Boolean {
     val values = IntArray(pixels.size)
     var max = 1
     for (i in pixels.indices) {
@@ -61,10 +60,9 @@ private fun brightnessToAlpha(bmp: Bitmap) {
         values[i] = v
         if (v > max) max = v
     }
-    if (max < BLACK_LOGO) return
+    if (max < BLACK_LOGO) return false
     for (i in pixels.indices) pixels[i] = ((values[i] * 255 / max) shl 24) or 0xffffff
-    bmp.setPixels(pixels, 0, w, 0, 0, w, h)
+    return true
 }
 
-/** Below this brightness at its brightest (of 255), a logo counts as black and keeps its shape. */
-private const val BLACK_LOGO = 16
+internal const val BLACK_LOGO = 16
