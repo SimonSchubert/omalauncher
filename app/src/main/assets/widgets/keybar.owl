@@ -3,14 +3,13 @@ keybar "terminal key bar" {
   // yours to change: ask your agent to edit them. .stock-keybar.owl next to it is this file as the launcher ships it, kept
   // up to date: compare the two to see what changed in a newer launcher. If this file is gone or doesn't compile, the
   // stock keys show instead.
-  meta { description: "The key bar over the keyboard while typing in a terminal: esc, tab, ctrl, alt, the arrows, copy, paste and photos"; version: "1.4"; license: "MIT"; category: "system"; owl: 23 }
+  meta { description: "The key bar over the keyboard while typing in a terminal: Commands, F-Keys, Symbols, copy, paste and photos"; version: "1.5"; license: "MIT"; category: "system"; owl: 23 }
   // The launcher's chevron; currentColor takes the tint.
   asset chevron = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNNy40MSwxNS40MUwxMiwxMC44M2w0LjU5LDQuNThMMTgsMTRsLTYsLTYgLTYsNnoiLz48L3N2Zz4="
   // Material Design Icons' copy, paste and image, for the clipboard keys and the one that pastes photos.
   asset copyIcon = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNMTksMjFIOFY3SDE5TTE5LDVIOEEyLDIgMCAwLDAgNiw3VjIxQTIsMiAwIDAsMCA4LDIzSDE5QTIsMiAwIDAsMCAyMSwyMVY3QTIsMiAwIDAsMCAxOSw1TTE2LDFINEEyLDIgMCAwLDAgMiwzVjE3SDRWM0gxNlYxWiIvPjwvc3ZnPg=="
   asset pasteIcon = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNMTksMjBINVY0SDdWN0gxN1Y0SDE5TTEyLDJBMSwxIDAgMCwxIDEzLDNBMSwxIDAgMCwxIDEyLDRBMSwxIDAgMCwxIDExLDNBMSwxIDAgMCwxIDEyLDJNMTksMkgxNC44MkMxNC40LDAuODQgMTMuMywwIDEyLDBDMTAuNywwIDkuNiwwLjg0IDkuMTgsMkg1QTIsMiAwIDAsMCAzLDRWMjBBMiwyIDAgMCwwIDUsMjJIMTlBMiwyIDAgMCwwIDIxLDIwVjRBMiwyIDAgMCwwIDE5LDJaIi8+PC9zdmc+"
   asset photo = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNMTksMTlINVY1SDE5TTE5LDNINUEyLDIgMCAwLDAgMyw1VjE5QTIsMiAwIDAsMCA1LDIxSDE5QTIsMiAwIDAsMCAyMSwxOVY1QTIsMiAwIDAsMCAxOSwzTTEzLjk2LDEyLjI5TDExLjIxLDE1LjgzTDkuMjUsMTMuNDdMNi41LDE3SDE3LjVMMTMuOTYsMTIuMjlaIi8+PC9zdmc+"
-  // Whether ctrl, alt and shift are latched: "off", "once" (for the next key) or "locked".
   // The names TalkBack reads for the icon keys, in the phone's language where it has a set.
   strings {
     en { copy: "copy"; paste: "paste"; photos: "photos" }
@@ -29,7 +28,10 @@ keybar "terminal key bar" {
     ar { copy: "نسخ"; paste: "لصق"; photos: "الصور" }
     fa { copy: "کپی"; paste: "جای‌گذاری"; photos: "عکس‌ها" }
   }
+  // Whether ctrl, alt and shift are latched: "off", "once" (for the next key) or "locked".
   source kb = android.modifiers
+  // Active tab: "commands", "fkeys" or "symbols".
+  state layer = "commands" persist
   // The key under the finger, drawn pressed.
   state down = ""
 
@@ -37,30 +39,71 @@ keybar "terminal key bar" {
   // sends again and again, like a keyboard's arrows; arrow: a chevron turned that many degrees instead of the label;
   // icon: an asset shown instead of the label. Ctrl+Insert and Shift+Insert are the clipboard keys foot, GTK and Qt all
   // know. images: Android's photo picker, whose picks paste as their paths in Linux, which opencode and Claude Code attach.
-  let rows = [
-    [
-      {label: "esc", key: "esc"},
-      {label: "/", key: "/"},
-      {label: "-", key: "-"},
-      {label: "home", key: "home"},
-      {label: "up", key: "up", repeats: true, arrow: 0},
-      {label: "end", key: "end"},
-      {label: "pgup", key: "pgup", repeats: true},
-      {label: str.copy, key: "ctrl+insert", icon: copyIcon},
-      {label: "|", key: "|"}
+  // Tab layers: Commands, F-Keys, and Symbols.
+  let layers = {
+    // Tab 1: Commands
+    commands: [
+      [
+        {label: "esc", key: "esc"},
+        {label: "ins", key: "insert"},
+        {label: "del", key: "delete", repeats: true},
+        {label: "/", key: "/"},
+        {label: "home", key: "home"},
+        {label: "up", key: "up", repeats: true, arrow: 0},
+        {label: "end", key: "end"},
+        {label: "pgup", key: "pgup", repeats: true},
+        {label: str.copy, key: "ctrl+insert", icon: copyIcon}
+      ],
+      [
+        {label: "tab", key: "tab"},
+        {label: "ctrl", latch: "ctrl"},
+        {label: "alt", latch: "alt"},
+        {label: "shft", latch: "shift"},
+        {label: "left", key: "left", repeats: true, arrow: -90},
+        {label: "down", key: "down", repeats: true, arrow: 180},
+        {label: "right", key: "right", repeats: true, arrow: 90},
+        {label: "pgdn", key: "pgdn", repeats: true},
+        {label: str.paste, key: "shift+insert", icon: pasteIcon}
+      ]
     ],
-    [
-      {label: "tab", key: "tab"},
-      {label: "ctrl", latch: "ctrl"},
-      {label: "alt", latch: "alt"},
-      {label: "left", key: "left", repeats: true, arrow: -90},
-      {label: "down", key: "down", repeats: true, arrow: 180},
-      {label: "right", key: "right", repeats: true, arrow: 90},
-      {label: "pgdn", key: "pgdn", repeats: true},
-      {label: str.paste, key: "shift+insert", icon: pasteIcon},
-      {label: str.photos, images: true, icon: photo}
+    // Tab 2: F-Keys
+    fkeys: [
+      range(1, 7).map(n => {label: "F${n}", key: "f${n}"}),
+      range(7, 13).map(n => {label: "F${n}", key: "f${n}"})
+    ],
+    // Tab 3: Symbols
+    symbols: [
+      ["`", "~", "|", "\\", "{", "}", "[", "]", "-"].map(c => {label: c, key: c}),
+      ["<", ">", "(", ")", "&", "*", "$", "^", "_"].map(c => {label: c, key: c})
     ]
-  ]
+  }
+
+  let active = get(layers, layer, null) != null ? layer : "commands"
+
+  // Tab button in the top bar.
+  component Tab(id, title, w) {
+    Box {
+      weight: w
+      fill: height
+      padding: 3
+      onPress: {
+        if active != id {
+          latch("ctrl", "off")
+          latch("alt", "off")
+          latch("shift", "off")
+        }
+        layer = id
+        haptic("light")
+      }
+      Box {
+        fill: true
+        align: center
+        radius: 8 * corners
+        background: active == id ? surface : transparent
+        Text { text: title; font: mono; fontSize: 13; maxLines: 1; align: center; color: active == id ? foreground : muted; bold: active == id }
+      }
+    }
+  }
 
   // A key that sends as the finger goes down; held with repeats, again every 50 ms after 400 ms.
   component Plain(k) {
@@ -83,7 +126,7 @@ keybar "terminal key bar" {
       } else if k.icon != null {
         Image { src: k.icon; size: 20; tint: down == k.label ? background : foreground; label: k.label }
       } else {
-        Text { text: k.label; font: mono; fontSize: 14; maxLines: 1; align: center; color: down == k.label ? background : foreground }
+        Text { text: k.label; font: mono; fontSize: 13; maxLines: 1; align: center; color: down == k.label ? background : foreground }
       }
     }
   }
@@ -105,20 +148,23 @@ keybar "terminal key bar" {
     }
   }
 
-  // ctrl and alt: a tap holds them for the next key, outlined, and a long press until tapped again, filled.
+  // ctrl, alt and shift: a tap holds them until tapped again or switching tabs, filled.
   component Latched(k) {
     let held = get(kb ?? {}, k.latch, "off")
     Box {
       fill: true
       align: center
       radius: 8 * corners
-      background: held == "locked" ? accent : surface
-      border: held == "once" ? 2 : 0
-      borderColor: accent
-      onPress: haptic("light")
-      onTap: latch(k.latch)
-      onLongPress: latch(k.latch, "locked")
-      Text { text: k.label; font: mono; fontSize: 14; align: center; color: held == "locked" ? background : held == "once" ? accent : foreground }
+      background: held != "off" ? accent : surface
+      onPress: {
+        haptic("light")
+        if held == "off" {
+          latch(k.latch, "locked")
+        } else {
+          latch(k.latch, "off")
+        }
+      }
+      Text { text: k.label; font: mono; fontSize: 13; maxLines: 1; align: center; color: held != "off" ? background : foreground }
     }
   }
 
@@ -134,7 +180,21 @@ keybar "terminal key bar" {
       border: borderWidth
       borderColor: border
       radius: 12 * corners
-      for row in rows {
+      // Tab bar: Commands, F-Keys, Symbols, and photos.
+      Row {
+        height: 40
+        gap: 0
+        Tab { id: "commands"; title: "Commands"; w: 3 }
+        Tab { id: "fkeys"; title: "F-Keys"; w: 2 }
+        Tab { id: "symbols"; title: "Symbols"; w: 3 }
+        Box {
+          weight: 1
+          fill: height
+          padding: 3
+          Images { k: {label: str.photos, icon: photo} }
+        }
+      }
+      for row in get(layers, active, layers.commands) {
         Row {
           height: 40
           gap: 0
@@ -145,8 +205,6 @@ keybar "terminal key bar" {
               padding: 3
               if k.latch != null {
                 Latched { k: k }
-              } else if k.images ?? false {
-                Images { k: k }
               } else {
                 Plain { k: k }
               }
