@@ -392,6 +392,15 @@ class LangTest {
         assertTrue(compileError("widget {\n meta { owl: 28 }\n state clip = \"\"\n onTap: clip = paste()\n Text { text: clip } }").contains("needs owl 29"))
     }
 
+    @Test fun webSearchAction() {
+        val p = Compiler.compile("widget {\n meta { owl: 30 }\n onTap: { webSearch(\"weather\"); webSearch(\"cats\", \"com.google.android.googlequicksearchbox\") }\n Text { text: 1 }\n}")
+        val host = TestHost(p)
+        p.onTap!!.run(Env.root(host), emptyList())
+        assertEquals(listOf("webSearch weather", "webSearch cats, com.google.android.googlequicksearchbox"), host.actions)
+        assertTrue(compileError("widget {\n meta { owl: 29 }\n onTap: webSearch(\"weather\")\n Text { text: 1 } }").contains("needs owl 30"))
+        assertTrue(compileError("widget {\n meta { owl: 30 }\n onTap: webSearch()\n Text { text: 1 } }").contains("takes 1-2 values"))
+    }
+
     @Test fun httpSources() {
         val p = Compiler.compile("widget {\nsource w = http(\"https://x.test/a\", {Accept: \"application/json\"}) every 1s json status\nText { text: w.code }\n}")
         val s = p.globals[0] as Global.Source
