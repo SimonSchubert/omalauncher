@@ -56,7 +56,7 @@ private class Component(
 private const val APACHE = "apache-2.0"
 
 // proot is built from Termux's source with our patches (patches/proot), talloc and libandroid-shmem
-// are Termux's builds (scripts/fetch-proot.sh); libproot.so and libtalloc.so are patched to need
+// from their release sources (scripts/fetch-proot.sh); libproot.so and libtalloc.so are patched to need
 // libtalloc.so instead of libtalloc.so.2, so the notice says so. The source links name the versions
 // that script pins; change them together.
 private val COMPONENTS =
@@ -73,7 +73,7 @@ private val COMPONENTS =
             "talloc",
             R.string.licenses_use_talloc,
             "lgpl-3.0",
-            "Copyright (C) Andrew Tridgell 2004, Stefan Metzmacher 2006. Termux build of 2.5.0, renamed to libtalloc.so. The LGPL adds to the GPL 3.0 below it.",
+            "Copyright (C) Andrew Tridgell 2004, Stefan Metzmacher 2006. Built from 2.5.0, renamed to libtalloc.so. The LGPL adds to the GPL 3.0 below it.",
             "https://talloc.samba.org",
             source = "https://www.samba.org/ftp/talloc/talloc-2.5.0.tar.gz",
         ),

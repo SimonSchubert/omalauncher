@@ -52,6 +52,9 @@ jobs:
       - name: Build libghostty-vt
         run: scripts/fetch-ghostty-vt.sh
 
+      - name: Build sherpa-onnx
+        run: JAVA_HOME=$JAVA_HOME_17_X64 scripts/fetch-sherpa.sh
+
       # The upload key, so the APK has the fingerprint assetlinks.json already lists.
       - name: Write the signing key
         env:
