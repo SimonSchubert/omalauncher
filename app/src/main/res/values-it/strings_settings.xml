@@ -56,6 +56,7 @@
     <string name="permissions_call_log_uses">le tue chiamate, ed eliminare quelle che scorri via · app telefono</string>
     <string name="permissions_sms">SMS</string>
     <string name="permissions_sms_uses">i tuoi SMS, e inviare quelli che scrivi · app e widget di messaggi</string>
+    <string name="permissions_restricted_settings">tocca ⋮ › consenti impostazioni con limitazioni, poi riprova</string>
     <string name="permissions_contacts">contatti</string>
     <string name="permissions_contacts_uses">nomi e numeri, in sola lettura · app telefono</string>
     <string name="permissions_phone">chiamate</string>

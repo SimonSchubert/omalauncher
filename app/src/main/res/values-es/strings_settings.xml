@@ -56,6 +56,7 @@
     <string name="permissions_call_log_uses">tus llamadas, y borrar las que deslizas · apps de teléfono</string>
     <string name="permissions_sms">mensajes de texto</string>
     <string name="permissions_sms_uses">tus SMS, y enviar los que escribes · apps y widgets de mensajes</string>
+    <string name="permissions_restricted_settings">toca ⋮ › permitir ajustes restringidos y vuelve a intentarlo</string>
     <string name="permissions_contacts">contactos</string>
     <string name="permissions_contacts_uses">nombres y números, solo lectura · apps de teléfono</string>
     <string name="permissions_phone">llamadas</string>
