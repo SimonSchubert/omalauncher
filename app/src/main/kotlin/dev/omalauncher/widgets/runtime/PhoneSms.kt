@@ -14,7 +14,9 @@ import android.os.Looper
 import android.provider.ContactsContract
 import android.provider.Telephony
 import android.telephony.SmsManager
+import android.util.Log
 import androidx.annotation.MainThread
+import androidx.annotation.WorkerThread
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -37,6 +39,7 @@ import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.mapLatest
@@ -162,8 +165,8 @@ class PhoneSms(
                 flowOf(value(g, emptyList()))
             } else {
                 changes().mapLatest {
-                    withContext(Dispatchers.IO) { value(g, messages(contacts)) }
-                }.catch { if (it is SecurityException) emit(value(Grants(false, sending, contacts), emptyList())) else throw it }
+                    withContext(Dispatchers.IO) { read(g, contacts) }
+                }.filterNotNull().catch { if (it is SecurityException) emit(value(Grants(false, sending, contacts), emptyList())) else throw it }
             }
         }.distinctUntilChanged()
 
@@ -182,6 +185,20 @@ class PhoneSms(
             trySend(Unit)
             awaitClose { resolver.unregisterContentObserver(observer) }
         }.conflate()
+
+    @WorkerThread
+    private fun read(
+        g: Grants,
+        withNames: Boolean,
+    ): Value? =
+        try {
+            value(g, messages(withNames))
+        } catch (e: SecurityException) {
+            throw e
+        } catch (e: RuntimeException) {
+            Log.w("widgets", "sms: ${e.message}")
+            null
+        }
 
     private fun value(
         g: Grants,
@@ -223,17 +240,25 @@ class PhoneSms(
             }
         }
         if (!withNames) return out
-        val names = HashMap<String, String>()
-        return out.map { m -> m.copy(name = names.getOrPut(m.address) { nameOf(m.address) }) }
+        return SmsNames.named(out, runCatching { namesByNumber() }.getOrDefault(emptyMap()))
     }
 
-    private fun nameOf(address: String): String {
-        if (address.isBlank()) return ""
-        val uri = Uri.withAppendedPath(ContactsContract.PhoneLookup.CONTENT_FILTER_URI, Uri.encode(address))
-        return runCatching {
-            context.contentResolver.query(uri, arrayOf(ContactsContract.PhoneLookup.DISPLAY_NAME), null, null, null)
-                ?.use { if (it.moveToFirst()) it.getString(0) else null }
-        }.getOrNull().orEmpty()
+    private fun namesByNumber(): Map<String, String> {
+        val names = HashMap<String, String>()
+        context.contentResolver.query(
+            ContactsContract.CommonDataKinds.Phone.CONTENT_URI,
+            arrayOf(ContactsContract.CommonDataKinds.Phone.NUMBER, ContactsContract.CommonDataKinds.Phone.DISPLAY_NAME_PRIMARY),
+            null,
+            null,
+            null,
+        )?.use { c ->
+            while (c.moveToNext()) {
+                val key = PhoneCalls.numberKey(c.getString(0).orEmpty())
+                val name = c.getString(1).orEmpty()
+                if (key.isNotEmpty() && name.isNotBlank()) names.putIfAbsent(key, name)
+            }
+        }
+        return names
     }
 
     private fun addressOf(target: Value?): String? {
@@ -293,6 +318,17 @@ internal data class SmsThread(
                 "count" to Num(count.toDouble()),
             ),
         )
+}
+
+internal object SmsNames {
+    fun named(
+        messages: List<SmsMessage>,
+        byNumber: Map<String, String>,
+    ): List<SmsMessage> =
+        messages.map { m ->
+            val key = PhoneCalls.numberKey(m.address)
+            if (key.isEmpty()) m else m.copy(name = byNumber[key].orEmpty())
+        }
 }
 
 internal object SmsThreads {
