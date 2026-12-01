@@ -1,5 +1,6 @@
 cmake_minimum_required(VERSION 3.22)
 project(wlbridge C)
+add_link_options($<$<NOT:$<CONFIG:Debug>>:-Wl,--strip-debug>)
 add_library(wlbridge SHARED wlbridge.c)
 # Pixel copies and compositing run per frame; debug builds would otherwise use -O0.
 target_compile_options(wlbridge PRIVATE -O3 -Wall)
