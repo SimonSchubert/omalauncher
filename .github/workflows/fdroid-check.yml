@@ -43,3 +43,11 @@ jobs:
         with:
           name: apk
           path: app/build/outputs/apk/foss/release/*.apk
+
+      - name: Collect R8's inputs and mapping
+        run: tar czf r8-inputs.tgz app/build/outputs/mapping app/build/intermediates/built_in_kotlinc app/build/intermediates/javac app/build/intermediates/compile_and_runtime_not_namespaced_r_class_jar owl/build/libs 2>&1 || true
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: r8-inputs
+          path: r8-inputs.tgz
