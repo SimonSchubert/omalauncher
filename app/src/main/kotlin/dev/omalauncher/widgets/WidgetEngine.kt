@@ -84,6 +84,8 @@ class WidgetEngine(
     val dir = LauncherData.widgetsDir(context)
     private val errorDir get() = File(dir, ".errors")
 
+    private val limits by lazy { BuildLimits.of(context) }
+
     /** What `owl-check` reads: per file, the SHA-256 the launcher last compiled, the result and the preview. */
     private val checkDir get() = File(dir, ".check")
 
@@ -882,7 +884,7 @@ class WidgetEngine(
             val p = Compiler.compile(text)
             writeError(file, null)
             // Advice, after the clear and before the check result, so owl-check prints it with the rest.
-            for (w in p.warnings) writeError(file, "warning: $w", append = true)
+            for (w in p.warnings + limits.warnings(p)) writeError(file, "warning: $w", append = true)
             writeCheck(file, hash, "ok")
             WidgetSpec(file, p.name, layout.pageOn(file.name, p.page), p.order, p, null, p.size, p.minSize, stamp, p.kind)
         } catch (e: CompileError) {
@@ -1032,8 +1034,8 @@ class WidgetEngine(
 
     /** Agents run in a project of their own read only their own global file, which points at the guide. */
     fun guestManaged(): List<Managed> =
-        listOf(Managed.text(File(proot.home, GUEST_GUIDE), Policy.Owned) { AGENT_GUIDE }) +
-            listOf("AGENTS.md", "CLAUDE.md").map { Managed.text(File(proot.home, it), Policy.Seeded) { AGENT_GUIDE_COPY } } +
+        listOf(Managed.text(File(proot.home, GUEST_GUIDE), Policy.Owned) { agentGuide(limits) }) +
+            listOf("AGENTS.md", "CLAUDE.md").map { Managed.text(File(proot.home, it), Policy.Seeded) { agentGuideCopy(limits) } } +
             AGENT_GLOBAL_FILES.map { Managed.text(File(proot.home, it), Policy.Seeded) { AGENT_GLOBAL_POINTER } } +
             listOf("owl-check", "owl-send").map { bin ->
                 Managed.asset(context, "$bin.sh", File(proot.rootfs, "usr/local/bin/$bin"), Policy.Owned, executable = true)
@@ -1161,8 +1163,10 @@ class WidgetEngine(
             theme…); `--device=<name>` picks one when there are several.
             """.trimIndent() + "\n"
 
-        private val AGENT_GUIDE_COPY =
-            AGENT_GUIDE.replaceFirst(
+        internal fun agentGuide(limits: BuildLimits) = AGENT_GUIDE + limits.guide
+
+        private fun agentGuideCopy(limits: BuildLimits) =
+            agentGuide(limits).replaceFirst(
                 "\n\n## This Linux",
                 "\n\nThe launcher keeps this file up to date until it's edited; ~/$GUEST_GUIDE always matches the installed " +
                     "launcher, so where the two differ, that one is right.\n\n## This Linux",
