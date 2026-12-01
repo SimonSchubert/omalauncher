@@ -53,7 +53,10 @@ jobs:
 
       - name: Build sherpa-onnx
         if: steps.sherpa.outputs.cache-hit != 'true'
-        run: JAVA_HOME=$JAVA_HOME_17_X64 scripts/fetch-sherpa.sh
+        run: |
+          cmake=$(sed -n 's/^CMAKE_VERSION=//p' scripts/fetch-sherpa.sh)
+          [ -d "$ANDROID_HOME/cmake/$cmake" ] || yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "cmake;$cmake" >/dev/null
+          JAVA_HOME=$JAVA_HOME_17_X64 scripts/fetch-sherpa.sh
 
       - name: Test
         run: ./gradlew :owl:test :app:testFossDebugUnitTest :owl:owlJar
