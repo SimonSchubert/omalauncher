@@ -138,7 +138,8 @@ internal val SINCE =
         mapOf("appAction(\"voice\")" to 26) +
         mapOf("Input.font" to 29) +
         listOf("android.calls", "calls").associateWith { 29 } +
-        mapOf("paste" to 29)
+        mapOf("paste" to 29) +
+        listOf("android.sms", "sms").associateWith { 29 }
 
 internal const val RTL_LEVEL = 27
 
@@ -253,9 +254,9 @@ internal val TRIGGER_PARAMS = mapOf("on" to listOf("value", "old"))
 val SPEECH_ANYWHERE = setOf("stop", "cancel")
 
 /** Asked for only from a tap, never a press or a trigger: the compiler and WidgetInstance both check. */
-val ASKS = setOf("location", "calendar", "airpods", "volume", "calls")
+val ASKS = setOf("location", "calendar", "airpods", "volume", "calls", "sms")
 
-internal val ANDROID = setOf("battery", "device", "media", "notifications", "volume", "system", "network", "power", "sim", "alarm", "modes", "apps", "agents", "recent", "drawer", "modifiers", "speech", "location", "airpods", "calendar", "motion", "strip", "calls")
+internal val ANDROID = setOf("battery", "device", "media", "notifications", "volume", "system", "network", "power", "sim", "alarm", "modes", "apps", "agents", "recent", "drawer", "modifiers", "speech", "location", "airpods", "calendar", "motion", "strip", "calls", "sms")
 
 internal class Words(
     val words: Set<String>,
@@ -268,9 +269,15 @@ internal val PASTE_HANDLERS = setOf("onTap", "onLongPress")
 
 internal val CALL_HANDLERS = setOf("onTap", "onLongPress")
 
+internal val SMS_HANDLERS = setOf("onTap", "onLongPress", "onSubmit")
+
 internal val DELETE_HANDLERS = setOf("onTap", "onLongPress", "onDragEnd")
 
 internal const val CALLS_COMMAND = "read the phone's calls and contacts, once you allow it"
+
+internal const val SMS_COMMAND = "read your text messages, once you allow it"
+
+internal const val SMS_SEND_COMMAND = "send text messages when you tap"
 
 internal const val AIRPODS_COMMAND = "read and change the AirPods connected to the phone over Bluetooth, once you allow it"
 
@@ -329,6 +336,17 @@ internal val ACTION_WORDS =
                 setOf("request", "open"),
                 "calendar takes request or open; the events are in source x = android.calendar",
                 forms = mapOf("request" to (1..1 to "calendar(\"request\")"), "open" to (1..2 to "calendar(\"open\"), or calendar(\"open\", event)")),
+            ),
+        "sms" to
+            Words(
+                setOf("request", "send", "open"),
+                "sms takes request, send or open; the texts are in source x = android.sms",
+                forms =
+                    mapOf(
+                        "request" to (1..1 to "sms(\"request\")"),
+                        "send" to (3..3 to "sms(\"send\", number, text), or sms(\"send\", thread, text)"),
+                        "open" to (2..2 to "sms(\"open\", number), or sms(\"open\", thread)"),
+                    ),
             ),
         "calls" to
             Words(

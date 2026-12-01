@@ -7,4 +7,11 @@
     <uses-permission android:name="android.permission.READ_CALL_LOG" />
     <!-- calls("delete"): a call swiped out of a phone app's list leaves the call log; asked for at the first one. -->
     <uses-permission android:name="android.permission.WRITE_CALL_LOG" />
+    <!-- Widgets' android.sms reads texts, and sms("send", ...) sends one, only after a tap on sms("request"). Play
+         allows SMS only to the default messaging app; the Play build's sms("send", ...) opens the messaging app instead. -->
+    <uses-permission android:name="android.permission.READ_SMS" />
+    <uses-permission android:name="android.permission.SEND_SMS" />
+    <uses-feature
+        android:name="android.hardware.telephony"
+        android:required="false" />
 </manifest>

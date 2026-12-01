@@ -52,6 +52,9 @@
     <string name="permissions_calendar_uses">予定（読み取りのみ） · カレンダーウィジェット · omalauncher calendar を使うエージェント</string>
     <string name="permissions_call_log">通話履歴</string>
     <string name="permissions_call_log_uses">通話（スワイプで削除も） · 電話アプリ</string>
+    <string name="permissions_sms">SMS</string>
+    <string name="permissions_sms_uses">SMS（書いたものの送信も） · メッセージアプリとウィジェット</string>
+    <string name="permissions_restricted_settings">⋮ › 制限付き設定を許可 をタップして、もう一度お試しください</string>
     <string name="permissions_contacts">連絡先</string>
     <string name="permissions_contacts_uses">名前と番号（読み取りのみ） · 電話アプリ</string>
     <string name="permissions_phone">電話の発信</string>

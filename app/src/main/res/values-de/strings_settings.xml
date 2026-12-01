@@ -57,6 +57,9 @@
     <string name="permissions_calendar_uses">deine termine, nur lesen · kalender-widgets · agenten mit omalauncher calendar</string>
     <string name="permissions_call_log">anrufliste</string>
     <string name="permissions_call_log_uses">deine anrufe, und löschen, was du wegwischst · telefon-apps</string>
+    <string name="permissions_sms">sms</string>
+    <string name="permissions_sms_uses">deine sms, und senden, was du schreibst · nachrichten-apps und -widgets</string>
+    <string name="permissions_restricted_settings">tippe auf ⋮ › eingeschränkte einstellungen zulassen, dann nochmal</string>
     <string name="permissions_contacts">kontakte</string>
     <string name="permissions_contacts_uses">namen und nummern, nur lesen · telefon-apps</string>
     <string name="permissions_phone">anrufen</string>

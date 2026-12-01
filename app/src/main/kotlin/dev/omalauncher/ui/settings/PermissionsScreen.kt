@@ -61,6 +61,7 @@ fun PermissionsScreen(
         runtime.location.recheck()
         runtime.calendar.recheck()
         runtime.widgets.calls.recheck()
+        runtime.widgets.sms.recheck()
         runtime.widgets.airpods.recheck()
         runtime.widgets.volume.recheck()
     }
@@ -81,6 +82,7 @@ fun PermissionsScreen(
     val askCallLog = rememberAskPermission(Manifest.permission.READ_CALL_LOG, then = answered)
     val askContacts = rememberAskPermission(Manifest.permission.READ_CONTACTS, then = answered)
     val askCalling = rememberAskPermission(Manifest.permission.CALL_PHONE, then = answered)
+    val askSms = rememberAskPermission(Manifest.permission.READ_SMS, then = answered)
 
     @SuppressLint("InlinedApi")
     val askBluetooth = rememberAskPermission(Manifest.permission.BLUETOOTH_CONNECT, then = answered)
@@ -122,6 +124,17 @@ fun PermissionsScreen(
                         stringResource(R.string.permissions_call_log_uses),
                         context.hasPermission(Manifest.permission.READ_CALL_LOG),
                         askCallLog,
+                        appDetails,
+                    )
+                } else {
+                    null
+                },
+                if (context.declares(Manifest.permission.READ_SMS)) {
+                    Permission(
+                        R.string.permissions_sms,
+                        stringResource(R.string.permissions_sms_uses),
+                        context.hasPermission(Manifest.permission.READ_SMS),
+                        askSms,
                         appDetails,
                     )
                 } else {

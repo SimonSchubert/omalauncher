@@ -815,6 +815,7 @@ class Compiler private constructor(
                 if (e.name == "location") commands += "read the phone's approximate location, once you allow it"
                 if (e.name == "calendar") commands += "read events in the phone's calendars, once you allow it"
                 if (e.name == "calls") commands += CALLS_COMMAND
+                if (e.name == "sms") commands += SMS_COMMAND
                 if (e.name == "airpods") commands += AIRPODS_COMMAND
                 if (e.name == "motion") commands += "read how the phone is tilted while it shows"
                 Global.Source(d.name, "android.${e.name}", null, (every ?: 60.0).coerceAtLeast(1.0), false, 0)
@@ -1378,6 +1379,12 @@ class Compiler private constructor(
                     if (TriggerKind.entries.any { it.word == handlerName }) fail("calls(\"call\", …) places a phone call, so it works in onTap, not in a trigger", call.pos)
                     if (handlerName !in CALL_HANDLERS) fail("calls(\"call\", …) places a phone call, so it works only in onTap or onLongPress", call.pos)
                     commands += "place phone calls when you tap"
+                }
+                if (call.name == "sms" && (args[0].const as? Str)?.v.let { it == "send" || it == null }) {
+                    if (handlerName == "onPress" || handlerName == "onRelease") fail("sms(\"send\", …) sends a text over the widget before the finger lifts: put it in onTap", call.pos)
+                    if (TriggerKind.entries.any { it.word == handlerName }) fail("sms(\"send\", …) sends a text as you, so it works in onTap or an Input's onSubmit, not in a trigger", call.pos)
+                    if (handlerName !in SMS_HANDLERS) fail("sms(\"send\", …) sends a text as you, so it works only in onTap, onLongPress or an Input's onSubmit", call.pos)
+                    commands += SMS_SEND_COMMAND
                 }
                 val callsWord = if (call.name == "calls") (args.getOrNull(0)?.const as? Str)?.v else null
                 if (call.name == "calls" && (callsWord == "delete" || callsWord == "undo")) {

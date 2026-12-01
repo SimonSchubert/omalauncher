@@ -5,8 +5,11 @@ import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageInstaller
 import android.net.Uri
+import android.os.Build
 import android.provider.Settings
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -16,6 +19,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.core.content.edit
+import dev.omalauncher.R
 import dev.omalauncher.Runtime
 
 /** Made with its activity: Android needs a launcher registered before the activity starts. */
@@ -86,6 +90,12 @@ private class Refusals(
 
     fun answered(granted: Boolean) {
         val explain = activity.shouldShowRequestPermissionRationale(permission)
+        val noDialog = !granted && !refusedOnce && !explain && !refused.getBoolean(permission, false)
+        if (noDialog && RestrictedSettings.blocks(permission, Build.VERSION.SDK_INT, RestrictedSettings.source(activity))) {
+            runCatching { activity.startActivity(appDetails(activity)) }
+            Toast.makeText(activity, activity.getString(R.string.permissions_restricted_settings), Toast.LENGTH_LONG).show()
+            return
+        }
         if (!granted && explain) refused.edit { putBoolean(permission, true) }
         // After two refusals Android stops showing the dialog and answers no at once. False before and after, once
         // refused: no dialog came, whereas a second refusal just now was true before, and the user has said no.
@@ -97,6 +107,26 @@ private class Refusals(
     private companion object {
         const val PREFS = "permissions_refused"
     }
+}
+
+internal object RestrictedSettings {
+    private val CONFIRMED = setOf(Manifest.permission.READ_SMS, Manifest.permission.SEND_SMS, Manifest.permission.RECEIVE_SMS)
+
+    @SuppressLint("InlinedApi")
+    private val SIDELOADED = setOf(PackageInstaller.PACKAGE_SOURCE_LOCAL_FILE, PackageInstaller.PACKAGE_SOURCE_DOWNLOADED_FILE)
+
+    fun blocks(
+        permission: String,
+        sdk: Int,
+        source: Int?,
+    ): Boolean = permission in CONFIRMED && sdk >= Build.VERSION_CODES.VANILLA_ICE_CREAM && source in SIDELOADED
+
+    fun source(context: Context): Int? =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            runCatching { context.packageManager.getInstallSourceInfo(context.packageName).packageSource }.getOrNull()
+        } else {
+            null
+        }
 }
 
 class WidgetAsks(
@@ -111,6 +141,9 @@ class WidgetAsks(
     private val calling = AskPermission(activity, Manifest.permission.CALL_PHONE)
 
     private val callLogWrite = AskPermission(activity, Manifest.permission.WRITE_CALL_LOG, orSettings = true)
+
+    private val readSms = AskPermission(activity, Manifest.permission.READ_SMS, orSettings = true)
+    private val sendSms = AskPermission(activity, Manifest.permission.SEND_SMS)
 
     // Asked for only from Android 12 on: before it, an install-time permission covers AirPods, which then never ask.
     @SuppressLint("InlinedApi")
@@ -128,6 +161,18 @@ class WidgetAsks(
         runtime.widgets.volume.recheck()
         runtime.widgets.calls.ask = ::askCalls
         runtime.widgets.calls.recheck()
+        runtime.widgets.sms.ask = ::askSms
+        runtime.widgets.sms.recheck()
+    }
+
+    private fun askSms(
+        permission: String,
+        then: (Boolean) -> Unit,
+    ) = when (permission) {
+        Manifest.permission.READ_SMS -> readSms.ask(then)
+        Manifest.permission.SEND_SMS -> sendSms.ask(then)
+        Manifest.permission.READ_CONTACTS -> contacts.ask(then)
+        else -> then(false)
     }
 
     private fun askCalls(
@@ -148,5 +193,6 @@ class WidgetAsks(
         runtime.widgets.airpods.ask = null
         runtime.widgets.volume.ask = null
         runtime.widgets.calls.ask = null
+        runtime.widgets.sms.ask = null
     }
 }
