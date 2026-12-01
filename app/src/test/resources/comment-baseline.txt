@@ -252,7 +252,7 @@
 6 scripts/autobahn.sh
 12 scripts/collage-captures.sh
 10 scripts/fetch-ghostty-vt.sh
-26 scripts/fetch-proot.sh
+25 scripts/fetch-proot.sh
 9 scripts/fetch-theme-colors.sh
 4 scripts/make-icons.sh
 13 scripts/mesa/build-aarch64.sh

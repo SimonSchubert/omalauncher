@@ -120,7 +120,8 @@ itself, so Omarchy's Super+Space and Super+Enter can't be used.
 ## Building
 
 ```sh
-./scripts/fetch-proot.sh          # Termux's proot, built with patches/proot -> app/src/main/jniLibs (needs bsdtar)
+./scripts/fetch-proot.sh          # Termux's proot, built with patches/proot -> app/src/main/jniLibs (needs bsdtar, python3)
+JAVA_HOME=<JDK 17> ./scripts/fetch-sherpa.sh  # sherpa-onnx, voice's speech recognition -> app/libs (needs unzip)
 ./gradlew :app:installFossDebug
 # optional: skip the 830 MB download on the device
 adb push ArchLinuxARM-aarch64-latest.tar.gz /sdcard/Android/data/dev.omalauncher/files/
@@ -156,7 +157,7 @@ coding agents' logos, the symbol font and Omarchy's theme colors are not
 covered; [THIRD_PARTY.md](THIRD_PARTY.md) lists them with their sources and
 licenses. The app also ships proot (GPL-2.0, built from Termux's source with
 `patches/proot`), talloc and libandroid-shmem (LGPL-3.0 and BSD-3-Clause,
-prebuilt by Termux) and libghostty-vt (MIT) with what it builds in, listed in
+built from source the way Termux builds them) and libghostty-vt (MIT) with what it builds in, listed in
 the app under settings › licenses.
 
 Omalauncher is an independent project and is not affiliated with or endorsed

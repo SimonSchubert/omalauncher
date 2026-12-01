@@ -13,20 +13,7 @@ val uploadKey = rootProject.file("keystore.properties").takeIf { it.exists() }
 // The NDK proot is built with (scripts/fetch-proot.sh); wlbridge uses the same one.
 val prootNdk = rootProject.file("scripts/fetch-proot.sh").readLines().first { it.startsWith("NDK_VERSION=") }.substringAfter('=')
 
-// sherpa-onnx isn't on Maven: its release AAR, fetched into the gitignored app/libs. abiFilters drops its other ABIs.
-val sherpaVersion = "2.0.3"
-val sherpaSha256 = "4c766e2e74c9d33d595338c21fe3b305c73ba45d47e96a235675c33142a2ec50"
-val sherpaAar = file("libs/sherpa-onnx-$sherpaVersion.aar").also { aar ->
-    if (aar.isFile) return@also
-    val url = "https://github.com/k2-fsa/sherpa-onnx/releases/download/v$sherpaVersion/sherpa-onnx-$sherpaVersion.aar"
-    logger.lifecycle("Fetching $url")
-    val part = File(aar.path + ".part")
-    aar.parentFile.mkdirs()
-    uri(url).toURL().openStream().use { input -> part.outputStream().use { input.copyTo(it) } }
-    val sha = MessageDigest.getInstance("SHA-256").digest(part.readBytes()).joinToString("") { "%02x".format(it) }
-    check(sha == sherpaSha256) { "$url has SHA-256 $sha, not $sherpaSha256" }
-    part.renameTo(aar)
-}
+val sherpaAar = file("libs/sherpa-onnx.aar")
 
 android {
     namespace = "dev.omalauncher"
@@ -43,6 +30,11 @@ android {
     }
 
     buildFeatures { buildConfig = true }
+
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
+    }
 
     // Play's in-app updates library is closed source; F-Droid builds the foss flavor, without it.
     flavorDimensions += "store"
@@ -63,8 +55,6 @@ android {
             // Extract .so files to nativeLibraryDir: proot is exec'd from there.
             useLegacyPackaging = true
             keepDebugSymbols += listOf("**/libproot.so", "**/libproot-loader.so")
-            // sherpa-onnx's C and C++ APIs: the app only uses its JNI library.
-            excludes += listOf("**/libsherpa-onnx-c-api.so", "**/libsherpa-onnx-cxx-api.so")
         }
     }
 
@@ -90,7 +80,7 @@ android {
         debug { isPseudoLocalesEnabled = true }
         release {
             isMinifyEnabled = true
-            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-sherpa.pro")
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-sherpa.pro", "proguard-reproducible.pro")
             signingConfig = signingConfigs.getByName(if (uploadKey != null) "release" else "debug")
         }
     }
@@ -140,6 +130,18 @@ tasks.matching { it.name.matches(Regex("pre\\w*(Debug|Release)Build")) }.configu
         val built = File(vt, ".source").takeIf { it.isFile }?.readText()?.trim() ?: return@doFirst
         val now = MessageDigest.getInstance("SHA-256").digest(script.readBytes()).joinToString("") { "%02x".format(it) }
         check(built == now) { "$vt was built by an older scripts/fetch-ghostty-vt.sh; run it again" }
+    }
+}
+
+tasks.matching { it.name.matches(Regex("pre\\w*(Debug|Release)Build")) }.configureEach {
+    val script = rootProject.file("scripts/fetch-sherpa.sh")
+    val aar = sherpaAar
+    val source = File(aar.path + ".source")
+    inputs.file(script)
+    doFirst {
+        check(aar.isFile) { "$aar is missing; run scripts/fetch-sherpa.sh" }
+        val now = MessageDigest.getInstance("SHA-256").digest(script.readBytes()).joinToString("") { "%02x".format(it) }
+        check(source.takeIf { it.isFile }?.readText()?.trim() == now) { "$aar was built by an older scripts/fetch-sherpa.sh; run it again" }
     }
 }
 

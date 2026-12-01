@@ -233,8 +233,9 @@ Parakeet TDT 0.6B v3 run by sherpa-onnx on the CPU: the launcher records the
 microphone itself, Silero VAD splits phrases and each is decoded whole, with
 the unfinished phrase decoded again for the live text. `ParakeetModel.kt`
 downloads its 670 MB (resumable, SHA-256 checked) into `noBackupFilesDir`.
-sherpa-onnx isn't on Maven: `app/build.gradle.kts` fetches its release AAR
-into the gitignored `app/libs`. The model loads on a tap with the microphone
+sherpa-onnx isn't on Maven: `scripts/fetch-sherpa.sh` builds its AAR from
+source into the gitignored `app/libs`, linked against onnxruntime's Android
+release. The model loads on a tap with the microphone
 already open, and stays loaded while Voice is in sight.
 
 ## Two builds
