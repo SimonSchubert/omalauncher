@@ -1,33 +1,55 @@
-strip "recent apps" {
-  // The apps you opened lately, above the prompt bar on home: tap one to open it, long-press it for its menu. It's yours
-  // to change: ask your agent to edit it, to pin apps, make the icons bigger or leave some apps out. .stock-strip.owl next
-  // to it is this file as the launcher ships it, kept up to date: compare the two to see what changed in a newer
-  // launcher. If this file is gone or doesn't compile, the stock strip shows instead.
-  meta { description: "The strip of recent apps above the prompt bar on home, with each app's long-press menu"; version: "1.0"; license: "MIT"; category: "system"; owl: 27 }
-  // The long-press menu's entries, by appAction's words, in the phone's language where it has a set.
+strip "app strip" {
+  // The strip above the prompt bar in two modes: the recent apps, as shipped, or a pinned dock — long-press the strip's
+  // background (or the "panel settings" item of any app's menu) to switch, and the choice is kept across restarts. The
+  // dock holds at most seven apps, which fit without scrolling: pin an app from its long-press menu in the drawer, unpin
+  // it from this strip's own menu, where "<" and ">" move it a place left or right. The pinned keys live in
+  // ../pinned-apps.json, which the drawer writes too, so both stay in step. .stock-strip.owl next to it is the strip as
+  // the launcher ships it, kept up to date: compare the two to see what changed in a newer launcher.
+  meta { description: "The strip above the prompt bar: recent apps or a pinned dock, switched by long-pressing the strip"; version: "1.4"; license: "MIT"; category: "system"; owl: 27 }
+  // The long-press menus' entries, by appAction's words, in the phone's language where it has a set.
   strings {
-    en { pin: "add to home"; info: "app info"; uninstall: "uninstall"; remove: "remove"; edit: "edit"; voice: "edit by voice"; share: "share" }
-    id { pin: "tambah ke layar utama"; info: "info aplikasi"; uninstall: "uninstal"; remove: "hapus"; edit: "edit"; voice: "edit dengan suara"; share: "bagikan" }
-    es { pin: "agregar a inicio"; info: "info de la app"; uninstall: "desinstalar"; remove: "quitar"; edit: "editar"; voice: "editar por voz"; share: "compartir" }
-    pt { pin: "adicionar à tela inicial"; info: "informações do app"; uninstall: "desinstalar"; remove: "remover"; edit: "editar"; voice: "editar por voz"; share: "compartilhar" }
-    de { pin: "zum startbildschirm hinzufügen"; info: "app-info"; uninstall: "deinstallieren"; remove: "entfernen"; edit: "bearbeiten"; voice: "per sprache bearbeiten"; share: "teilen" }
-    zh { pin: "添加到主屏幕"; info: "应用信息"; uninstall: "卸载"; remove: "移除"; edit: "编辑"; voice: "语音编辑"; share: "分享" }
-    ru { pin: "добавить на главный экран"; info: "о приложении"; uninstall: "удалить"; remove: "убрать"; edit: "изменить"; voice: "изменить голосом"; share: "поделиться" }
-    ja { pin: "ホームに追加"; info: "アプリ情報"; uninstall: "アンインストール"; remove: "削除"; edit: "編集"; voice: "音声で編集"; share: "共有" }
-    uk { pin: "додати на головний екран"; info: "про додаток"; uninstall: "видалити"; remove: "прибрати"; edit: "змінити"; voice: "змінити голосом"; share: "поділитися" }
-    fr { pin: "ajouter à l’accueil"; info: "infos sur l’appli"; uninstall: "désinstaller"; remove: "retirer"; edit: "modifier"; voice: "modifier à la voix"; share: "partager" }
-    tr { pin: "ana ekrana ekle"; info: "uygulama bilgileri"; uninstall: "yüklemeyi kaldır"; remove: "kaldır"; edit: "düzenle"; voice: "sesle düzenle"; share: "paylaş" }
-    it { pin: "aggiungi alla schermata home"; info: "informazioni app"; uninstall: "disinstalla"; remove: "rimuovi"; edit: "modifica"; voice: "modifica con la voce"; share: "condividi" }
-    vi { pin: "thêm vào màn hình chính"; info: "thông tin ứng dụng"; uninstall: "gỡ cài đặt"; remove: "gỡ"; edit: "chỉnh sửa"; voice: "chỉnh sửa bằng giọng nói"; share: "chia sẻ" }
-    ar { pin: "إضافة إلى الشاشة الرئيسية"; info: "معلومات التطبيق"; uninstall: "إلغاء التثبيت"; remove: "إزالة"; edit: "تعديل"; voice: "تعديل بالصوت"; share: "مشاركة" }
-    fa { pin: "افزودن به صفحه اصلی"; info: "اطلاعات برنامه"; uninstall: "حذف نصب"; remove: "برداشتن"; edit: "ویرایش"; voice: "ویرایش با صدا"; share: "هم‌رسانی" }
+    en { settings: "panel settings"; history: "recent apps"; dock: "pinned dock"; unpin: "unpin"; pin: "add to home"; info: "app info"; uninstall: "uninstall"; remove: "remove"; edit: "edit"; voice: "edit by voice"; share: "share" }
+    id { settings: "pengaturan panel"; history: "terbaru"; dock: "dok tersemat"; unpin: "lepas"; pin: "tambah ke layar utama"; info: "info aplikasi"; uninstall: "uninstal"; remove: "hapus"; edit: "edit"; voice: "edit dengan suara"; share: "bagikan" }
+    es { settings: "ajustes del panel"; history: "recientes"; dock: "dock fijo"; unpin: "quitar"; pin: "agregar a inicio"; info: "info de la app"; uninstall: "desinstalar"; remove: "quitar"; edit: "editar"; voice: "editar por voz"; share: "compartir" }
+    pt { settings: "ajustes do painel"; history: "recentes"; dock: "dock fixo"; unpin: "remover"; pin: "adicionar à tela inicial"; info: "informações do app"; uninstall: "desinstalar"; remove: "remover"; edit: "editar"; voice: "editar por voz"; share: "compartilhar" }
+    de { settings: "panel-einstellungen"; history: "zuletzt benutzt"; dock: "fester dock"; unpin: "lösen"; pin: "zum startbildschirm hinzufügen"; info: "app-info"; uninstall: "deinstallieren"; remove: "entfernen"; edit: "bearbeiten"; voice: "per sprache bearbeiten"; share: "teilen" }
+    zh { settings: "面板设置"; history: "最近应用"; dock: "固定栏"; unpin: "移除"; pin: "添加到主屏幕"; info: "应用信息"; uninstall: "卸载"; remove: "移除"; edit: "编辑"; voice: "语音编辑"; share: "分享" }
+    ru { settings: "настройки панели"; history: "история"; dock: "закреплённые"; unpin: "открепить"; pin: "добавить на главный экран"; info: "о приложении"; uninstall: "удалить"; remove: "убрать"; edit: "изменить"; voice: "изменить голосом"; share: "поделиться" }
+    ja { settings: "パネルの設定"; history: "最近のアプリ"; dock: "固定ドック"; unpin: "外す"; pin: "ホームに追加"; info: "アプリ情報"; uninstall: "アンインストール"; remove: "削除"; edit: "編集"; voice: "音声で編集"; share: "共有" }
+    uk { settings: "налаштування панелі"; history: "недавні"; dock: "закріплені"; unpin: "відкріпити"; pin: "додати на головний екран"; info: "про додаток"; uninstall: "видалити"; remove: "прибрати"; edit: "змінити"; voice: "змінити голосом"; share: "поділитися" }
+    fr { settings: "réglages du panneau"; history: "récentes"; dock: "dock fixe"; unpin: "détacher"; pin: "ajouter à l’accueil"; info: "infos sur l’appli"; uninstall: "désinstaller"; remove: "retirer"; edit: "modifier"; voice: "modifier à la voix"; share: "partager" }
+    tr { settings: "panel ayarları"; history: "son uygulamalar"; dock: "sabit dock"; unpin: "ayır"; pin: "ana ekrana ekle"; info: "uygulama bilgileri"; uninstall: "yüklemeyi kaldır"; remove: "kaldır"; edit: "düzenle"; voice: "sesle düzenle"; share: "paylaş" }
+    it { settings: "impostazioni pannello"; history: "recenti"; dock: "dock fisso"; unpin: "rimuovi"; pin: "aggiungi alla schermata home"; info: "informazioni app"; uninstall: "disinstalla"; remove: "rimuovi"; edit: "modifica"; voice: "modifica con la voce"; share: "condividi" }
+    vi { settings: "cài đặt thanh"; history: "ứng dụng gần đây"; dock: "thanh ghim"; unpin: "bỏ ghim"; pin: "thêm vào màn hình chính"; info: "thông tin ứng dụng"; uninstall: "gỡ cài đặt"; remove: "gỡ"; edit: "chỉnh sửa"; voice: "chỉnh sửa bằng giọng nói"; share: "chia sẻ" }
+    ar { settings: "إعدادات اللوحة"; history: "التطبيقات الأخيرة"; dock: "الشريط المثبت"; unpin: "إزالة"; pin: "إضافة إلى الشاشة الرئيسية"; info: "معلومات التطبيق"; uninstall: "إلغاء التثبيت"; remove: "إزالة"; edit: "تعديل"; voice: "تعديل بالصوت"; share: "مشاركة" }
+    fa { settings: "تنظیمات پنل"; history: "برنامه‌های اخیر"; dock: "داک ثابت"; unpin: "برداشتن"; pin: "افزودن به صفحه اصلی"; info: "اطلاعات برنامه"; uninstall: "حذف نصب"; remove: "برداشتن"; edit: "ویرایش"; voice: "ویرایش با صدا"; share: "هم‌رسانی" }
   }
-  // The recent apps, last opened first, and how home draws its apps: vertical beside the grid in landscape, monochrome
-  // silhouettes, bare icons without a tile, and the tiles' outline color.
+  // How home draws its apps (vertical beside the grid in landscape, monochrome silhouettes, bare icons, tile outline),
+  // every app in the drawer to look the pinned keys up, and the pinned keys themselves, in the order they were pinned.
   source s = android.strip
-  // The app whose long-press menu is open, by key, and the shortcuts it offers: null while they load.
+  source d = android.drawer
+  source p = file("~/.config/omalauncher/pinned-apps.json") json
+  // The app whose long-press menu is open, by key ("!panel" for the panel's own menu), and the shortcuts it offers: null
+  // while they load.
   state menu = ""
   state menuShortcuts = null
+  // The strip's mode, kept across restarts: "history" shows the recent apps, "dock" the pinned ones.
+  state mode = "history" persist
+  // The pinned keys as this strip's own menus just set them, shown at once: the write to the file runs in the
+  // background, and `on p` hands control back to the file when it's read again, so pins made in the drawer show too.
+  // The file itself drives the dock once it's read; the cache, kept across restarts, only stands in for it while it
+  // hasn't read yet — so the dock is whole at once when home comes back, not filling up late.
+  state pinsOverride = null
+  state pinsCache = null persist
+
+  on p first { pinsCache = value }
+  on p { pinsCache = value; pinsOverride = null }
+
+  let pins = pinsOverride ?? (p ?? (pinsCache ?? []))
+  // In dock mode: only keys the drawer still knows, in pin order, at most the seven that fit without scrolling.
+  let dockApps = take(filter(map(pins, k => find(d.apps ?? [], a => a.key == k)), a => a != null), 7)
+  let apps = mode == "dock" ? dockApps : s.apps
+  let keys = map(dockApps, a => a.key)
 
   // An app's icon as home draws it: its silhouette or its initials on a badge when home's apps are bare, so they read on
   // any wallpaper.
@@ -92,22 +114,117 @@ strip "recent apps" {
         for w in a.actions {
           Text { text: get(str, w, w); fontSize: 15; fill: width; padding: [12, 12]; onTap: { menu = ""; appAction(w, a.key) } }
         }
+        Spacer { visible: len(menuShortcuts) > 0 || len(a.actions) > 0; height: 1; fill: width; background: border }
+        // The panel's own settings, reachable from any app's menu too.
+        Text {
+          text: str.settings
+          fontSize: 15
+          fill: width
+          align: center
+          padding: [8, 12]
+          color: accent
+          onTap: { haptic("light"); menu = "!panel" }
+        }
+        // In dock mode only, the menu's bottom items: where it sits among the dock's apps. < and > swap it with the one
+        // before or after, without closing the menu, so it can be nudged again. Taking it out only changes the dock.
+        if mode == "dock" {
+          Spacer { height: 1; fill: width; background: border }
+          Row {
+            fill: width
+            align: center
+            justify: center
+            gap: 0
+            let i = indexOf(keys, a.key)
+            Text {
+              text: "<"
+              fontSize: 18
+              padding: [12, 10]
+              color: i > 0 ? accent : muted
+              onTap: {
+                if i > 0 {
+                  haptic("light")
+                  let moved = set(set(pins, indexOf(pins, keys[i - 1]), a.key), indexOf(pins, a.key), keys[i - 1])
+                  pinsOverride = moved
+                  run("printf '%s' ${sh(toJson(moved))} > ~/.config/omalauncher/pinned-apps.json && owl-send drawer.owl set pinsOverride ${sh(toJson(moved))} && owl-send drawer.owl refresh")
+                }
+              }
+            }
+            Text {
+              text: str.unpin
+              fontSize: 15
+              weight: 1
+              align: center
+              padding: [8, 12]
+              color: accent
+              onTap: {
+                menu = ""
+                let rest = filter(pins, k => k != a.key)
+                pinsOverride = rest
+                run("printf '%s' ${sh(toJson(rest))} > ~/.config/omalauncher/pinned-apps.json && owl-send drawer.owl set pinsOverride ${sh(toJson(rest))} && owl-send drawer.owl refresh")
+              }
+            }
+            Text {
+              text: ">"
+              fontSize: 18
+              padding: [12, 10]
+              color: i >= 0 && i < len(keys) - 1 ? accent : muted
+              onTap: {
+                if i >= 0 && i < len(keys) - 1 {
+                  haptic("light")
+                  let moved = set(set(pins, indexOf(pins, keys[i + 1]), a.key), indexOf(pins, a.key), keys[i + 1])
+                  pinsOverride = moved
+                  run("printf '%s' ${sh(toJson(moved))} > ~/.config/omalauncher/pinned-apps.json && owl-send drawer.owl set pinsOverride ${sh(toJson(moved))} && owl-send drawer.owl refresh")
+                }
+              }
+            }
+          }
+        }
       }
     }
   }
 
-  // Nothing opened yet: no strip, but its room stays, so home doesn't shift when the first app shows up.
-  if len(s.apps) == 0 {
-    Spacer { size: 56 }
+  // The panel's own menu: which mode it shows, the current one in the accent color.
+  component PanelMenu() {
+    Popup {
+      visible: menu == "!panel"
+      position: above
+      onDismiss: menu = ""
+      width: 220
+      gap: 0
+      Text {
+        text: str.history
+        fontSize: 15
+        fill: width
+        align: center
+        padding: [12, 12]
+        color: mode == "history" ? accent : null
+        onTap: { haptic("light"); mode = "history"; menu = "" }
+      }
+      Text {
+        text: str.dock
+        fontSize: 15
+        fill: width
+        align: center
+        padding: [12, 12]
+        color: mode == "dock" ? accent : null
+        onTap: { haptic("light"); mode = "dock"; menu = "" }
+      }
+    }
+  }
+
+  // Nothing to show: history keeps its room so home doesn't shift when the first app turns up, the dock takes none.
+  if len(apps) == 0 {
+    Spacer { size: mode == "dock" ? 0 : 56 }
   } else {
     if s.vertical {
-      // Beside the grid in landscape, scrolling down.
+      // Beside the grid in landscape: one column, centered while it fits.
       Column {
         width: 56
         fill: height
-        scroll: true
+        scroll: mode == "history"
         gap: 0
         align: center
+        justify: mode == "dock" ? "center" : null
         padding: [0, 4]
         // Home's tile glass and outline, unless home's apps are bare icons.
         background: s.bare ? transparent : alpha(background, tileOpacity)
@@ -115,26 +232,33 @@ strip "recent apps" {
         border: s.bare ? 0 : borderWidth
         borderColor: s.border
         radius: 16 * corners
-        for a in s.apps key a.key {
+        // Long-press the strip's background for its settings.
+        onLongPress: { haptic(); menu = "!panel" }
+        for a in apps key a.key {
           Cell { a: a }
         }
+        PanelMenu { }
       }
     } else {
-      // Above the bar, scrolling sideways.
+      // Above the bar, centered while it fits.
       Row {
         fill: width
         height: 56
-        scroll: true
+        scroll: mode == "history"
         gap: 0
+        justify: mode == "dock" ? "center" : null
         padding: [4, 0]
         background: s.bare ? transparent : alpha(background, tileOpacity)
         frost: s.bare ? 0 : tileFrost
         border: s.bare ? 0 : borderWidth
         borderColor: s.border
         radius: 16 * corners
-        for a in s.apps key a.key {
+        // Long-press the strip's background for its settings.
+        onLongPress: { haptic(); menu = "!panel" }
+        for a in apps key a.key {
           Cell { a: a }
         }
+        PanelMenu { }
       }
     }
   }
