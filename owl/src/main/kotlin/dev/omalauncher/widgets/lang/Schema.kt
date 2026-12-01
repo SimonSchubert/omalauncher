@@ -138,7 +138,8 @@ internal val SINCE =
         mapOf("appAction(\"voice\")" to 26) +
         mapOf("Input.font" to 29) +
         listOf("android.calls", "calls").associateWith { 29 } +
-        mapOf("paste" to 29)
+        mapOf("paste" to 29) +
+        mapOf("webSearch" to 30)
 
 internal const val RTL_LEVEL = 27
 
