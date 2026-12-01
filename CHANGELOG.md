@@ -6,6 +6,23 @@ Dates are when the build was uploaded to Play.
 
 ## Unreleased
 
+## 1.15.0 (versionCode 51) – 2026-12-01
+
+- Widgets can read the phone's text messages by conversation and send a text on a tap (android.sms,
+  sms(...), owl 29, examples/messages.owl), in the launcher from GitHub and F-Droid. The launcher from
+  Google Play, which Play doesn't let read texts, opens the messaging app with the text filled in, and
+  agents there are told so before they build a messages app or a call history.
+- A phone app (examples/phone.owl) lists calls by day, the phone's own with WhatsApp's and
+  Messenger's, searches contacts and has a keypad; a long press on its number pastes a copied one
+  (android.calls, calls(...), paste(), owl 29). The Play build keeps the phone's calls from its call
+  notifications, since Play allows the call log only to the phone app (#321, #366).
+- The launcher can be built by F-Droid: talloc, libandroid-shmem and sherpa-onnx are built from
+  source, and a release builds to the same bytes on any machine.
+- The app store has a "new" tab, a widget's store page shows its screen beside its tile, and an
+  Input takes a font like a Text (owl 29, #367).
+- Fix: a widget showing the phone's modes or location could make the launcher stop responding on a
+  busy phone.
+
 ## 1.14.0 (versionCode 50) – 2026-11-29
 
 - The today widget can take its weather from Open-Meteo instead of wttr.in, for when wttr is down or
