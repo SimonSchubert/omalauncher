@@ -48,6 +48,11 @@ echo "$ORT_SHA  $WORK/onnxruntime.zip" | shasum -a 256 -c --status || { echo "on
 unzip -q "$WORK/onnxruntime.zip" -d "$WORK/onnxruntime"
 
 echo "building sherpa-onnx"
+BUILD_SCRIPT="$SRC/build-android-arm64-v8a.sh"
+MAP="-ffile-prefix-map=$WORK=/build"
+grep -q '^cmake -DCMAKE_TOOLCHAIN_FILE=' "$BUILD_SCRIPT" ||
+  { echo "$BUILD_SCRIPT no longer starts its cmake line with -DCMAKE_TOOLCHAIN_FILE; pass $MAP to it another way" >&2; exit 1; }
+sed -i "s|^cmake -DCMAKE_TOOLCHAIN_FILE=|cmake -DCMAKE_C_FLAGS=\"$MAP\" -DCMAKE_CXX_FLAGS=\"$MAP\" -DCMAKE_TOOLCHAIN_FILE=|" "$BUILD_SCRIPT"
 (cd "$SRC" &&
   ANDROID_NDK="$NDK" SHERPA_ONNX_ONNXRUNTIME_ROOT="$WORK/onnxruntime" \
     SHERPA_ONNX_ENABLE_JNI=ON SHERPA_ONNX_ENABLE_C_API=OFF ./build-android-arm64-v8a.sh) >"$WORK/build.log" 2>&1 ||
