@@ -362,7 +362,7 @@ internal fun HomeGrid(
         Box(
             Modifier
                 .fillMaxSize()
-                .pointerInput(Unit) {
+                .pointerInput(pager) {
                     suspend fun AwaitPointerEventScope.moveDrag(
                         downId: PointerId,
                         start: Offset,
