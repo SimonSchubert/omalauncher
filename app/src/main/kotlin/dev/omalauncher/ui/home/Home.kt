@@ -315,7 +315,7 @@ fun HomeScreen(
     val focusManager = LocalFocusManager.current
     val turned = homeTurned()
     val sideRoom = sideWidth(runtime)
-    val barRoom = with(density) { state.barHeight.takeIf { it > 0 }?.toDp() ?: (PromptBarHeight + HomeGap + EdgeGap) }
+    val barRoom = if (!LauncherStyle.promptBar) EdgeGap else with(density) { state.barHeight.takeIf { it > 0 }?.toDp() ?: (PromptBarHeight + HomeGap + EdgeGap) }
     LaunchedEffect(extraKeys) { if (!extraKeys) terminals.extraKeys = null }
     Box(
         modifier

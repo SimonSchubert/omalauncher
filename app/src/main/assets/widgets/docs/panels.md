@@ -20,6 +20,9 @@ their apps (a panel picked for swiping down that's broken opens nothing). Home's
 with "(has errors)". Compare `drawer.owl` with `.stock-drawer.owl` to see what changed in the stock drawer since. With
 nothing on swipe up, tapping the bar still opens the drawer.
 
+`home.prompt-bar = false` in style.toml (style › prompt bar) takes the bar off home, and the pages get its room. It then
+shows only with the drawer, as its search: swiping up brings both, and with nothing on swipe up nothing opens the drawer.
+
 Behind a panel the launcher draws the theme's background, as opaque as the panel's `opacity` says: from 0, home shows
 through, to 1, solid; without one 0.97, so home barely shows (owl 13). `drawer.owl` and `controls.owl` both have 0.97. Leave
 a panel's outer node without a `background` of its own, or it covers home whatever `opacity` is; a background on the

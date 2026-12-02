@@ -25,6 +25,7 @@
     <string name="style_boxed">بإطار</string>
     <string name="style_icon_only">أيقونة فقط</string>
     <string name="style_recent_apps">شريط التطبيقات</string>
+    <string name="style_prompt_bar">شريط الإدخال</string>
     <string name="style_shown">إظهار</string>
     <string name="style_hidden">إخفاء</string>
     <string name="style_empty_page_left">صفحة فارغة يسارا</string>

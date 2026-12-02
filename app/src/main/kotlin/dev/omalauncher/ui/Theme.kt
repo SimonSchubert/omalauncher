@@ -119,6 +119,8 @@ object LauncherStyle {
 
     val recentApps get() = style[Style.RECENT_APPS]
 
+    val promptBar get() = style[Style.PROMPT_BAR]
+
     val emptyPageLeft get() = style[Style.EMPTY_PAGE_LEFT]
 
     val emptyPageRight get() = style[Style.EMPTY_PAGE_RIGHT]

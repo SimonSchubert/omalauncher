@@ -207,7 +207,9 @@ internal fun sideWidth(runtime: Runtime): Dp {
     val strip = stripRoom(runtime, vertical = true)
     return with(LocalDensity.current) {
         val gap = HomeGap.roundToPx()
-        ((if (LauncherStyle.recentApps) strip.roundToPx() + gap else 0) + PromptBarHeight.roundToPx() + EdgeGap.roundToPx()).toDp()
+        val bar = if (LauncherStyle.promptBar) PromptBarHeight.roundToPx() else 0
+        val stripGap = if (LauncherStyle.promptBar) gap else 0
+        ((if (LauncherStyle.recentApps) strip.roundToPx() + stripGap else 0) + bar + EdgeGap.roundToPx()).toDp()
     }
 }
 
@@ -235,15 +237,20 @@ internal fun SideRail(
                 )
             }
         }
+        val rail = LauncherStyle.promptBar
         if (side == HomeSide.Left) {
             Spacer(Modifier.width(EdgeGap))
-            PromptRail(runtime, state, side, alone)
-            Spacer(Modifier.width(HomeGap))
+            if (rail) {
+                PromptRail(runtime, state, side, alone)
+                Spacer(Modifier.width(HomeGap))
+            }
             strip()
         } else {
             strip()
-            Spacer(Modifier.width(HomeGap))
-            PromptRail(runtime, state, side, alone)
+            if (rail) {
+                Spacer(Modifier.width(HomeGap))
+                PromptRail(runtime, state, side, alone)
+            }
             Spacer(Modifier.width(EdgeGap))
         }
     }

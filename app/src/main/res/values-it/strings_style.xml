@@ -21,6 +21,7 @@
     <string name="style_boxed">riquadrate</string>
     <string name="style_icon_only">solo icona</string>
     <string name="style_recent_apps">app recenti</string>
+    <string name="style_prompt_bar">barra di input</string>
     <string name="style_shown">mostra</string>
     <string name="style_hidden">nascondi</string>
     <string name="style_empty_page_left">pag. vuota a sinistra</string>

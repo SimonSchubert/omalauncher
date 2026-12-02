@@ -25,6 +25,7 @@
     <string name="style_boxed">có khung</string>
     <string name="style_icon_only">chỉ biểu tượng</string>
     <string name="style_recent_apps">ứng dụng gần đây</string>
+    <string name="style_prompt_bar">thanh nhập</string>
     <string name="style_shown">hiện</string>
     <string name="style_hidden">ẩn</string>
     <string name="style_empty_page_left">trang trống bên trái</string>

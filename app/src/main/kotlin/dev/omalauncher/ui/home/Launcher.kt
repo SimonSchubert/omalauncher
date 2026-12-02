@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
@@ -148,6 +149,7 @@ private fun DesktopScreen(
 
     val panelShown by remember(state) { derivedStateOf { state.drawer.value > 0.01f } }
     val drawerOpen by remember(state) { derivedStateOf { state.drawer.value >= 1f } }
+    val drawerMoving by remember(state) { derivedStateOf { state.drawer.value > 0f || state.drawer.targetValue > 0f } }
     LaunchedEffect(panelShown) { if (!panelShown) state.query = "" }
 
     fun launch(hit: AppHit) {
@@ -279,7 +281,19 @@ private fun DesktopScreen(
                                 home = state.homeEntry,
                             )
                         }
-                        PromptBar(runtime, state, modifier = Modifier.homeSwipe(runtime, state, enabled = !locked).lockedTaps(locked))
+                        if (LauncherStyle.promptBar || drawerMoving || state.promptRequest != null) {
+                            PromptBar(
+                                runtime,
+                                state,
+                                modifier =
+                                    Modifier
+                                        .then(if (LauncherStyle.promptBar) Modifier else Modifier.graphicsLayer { alpha = state.drawer.value.coerceIn(0f, 1f) })
+                                        .homeSwipe(runtime, state, enabled = !locked)
+                                        .lockedTaps(locked),
+                            )
+                        } else {
+                            Spacer(Modifier.height(EdgeGap))
+                        }
                     }
                 }
             }
