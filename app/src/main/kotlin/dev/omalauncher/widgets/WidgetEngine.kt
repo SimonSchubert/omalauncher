@@ -1,6 +1,7 @@
 package dev.omalauncher.widgets
 
 import androidx.annotation.MainThread
+import androidx.annotation.WorkerThread
 import dev.omalauncher.widgets.lang.sha256Hex
 import android.content.ComponentCallbacks
 import android.content.Context
@@ -593,16 +594,24 @@ class WidgetEngine(
                 // Editors write in several steps (truncate, write, rename); let them finish.
                 if (written) delay(200)
                 changes.tryReceive()
-                reload(withContext(Dispatchers.IO) { widgetFiles() })
+                val files = withContext(Dispatchers.IO) { widgetFiles() }
+                if (!loaded) reload(withContext(Dispatchers.IO) { files.filter { !isApp(it) } }, complete = false)
+                reload(files)
             }
         }
     }
 
     private fun widgetFiles() = dir.listFiles { f -> (!f.name.startsWith(".") || f.name == STOCK_DRAWER || f.name == STOCK_KEYBAR || f.name == STOCK_STRIP) && f.extension == "owl" }.orEmpty().sortedBy { it.name }
 
+    @WorkerThread
+    private fun isApp(file: File) = runCatching { OwlKind.of(file.readText()) == OwlKind.App }.getOrDefault(false)
+
     private val unsized = HashSet<String>()
 
-    private suspend fun reload(files: List<File>) {
+    private suspend fun reload(
+        files: List<File>,
+        complete: Boolean = true,
+    ) {
         val relanguaged = phoneLanguage() != language
         language = phoneLanguage()
         val old = specs.associateBy { it.file.name }
@@ -665,12 +674,16 @@ class WidgetEngine(
         if (old.isNotEmpty() && files.isNotEmpty()) {
             for (name in old.keys - parsed.map { it.file.name }.toSet()) forget(name)
         }
-        if (loaded) changed.forEach(::requestPreview)
+        if (allLoaded) changed.forEach(::requestPreview)
         if (!loaded) {
-            runtime.drawOwlIcons(parsed.filter { it.kind == OwlKind.App })
             loaded = true
             val first = pages.firstOrNull { p -> itemsOn(p).any { !it.isFace } }
             if (first != null && first != 1) arrangePages(pages)
+        }
+        if (!complete) return
+        if (!allLoaded) {
+            runtime.drawOwlIcons(parsed.filter { it.kind == OwlKind.App })
+            allLoaded = true
             home.loaded()
         }
         checkDependencies(parsed)
@@ -705,6 +718,9 @@ class WidgetEngine(
     }
 
     var loaded by mutableStateOf(false)
+        private set
+
+    var allLoaded by mutableStateOf(false)
         private set
 
     private val previews = Previews(context)

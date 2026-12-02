@@ -510,7 +510,7 @@ class Runtime(
         if (screens == 0) proot.procShim.setActive(false)
     }
 
-    val appsListed get() = androidApps.listed && linuxApps.listed && widgets.loaded
+    val appsListed get() = androidApps.listed && linuxApps.listed && widgets.allLoaded
 
     suspend fun refreshApps() {
         if (linux) linuxApps.refresh()
