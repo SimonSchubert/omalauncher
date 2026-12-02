@@ -4,6 +4,7 @@
     <string name="home_edit_by_voice">змінити голосом</string>
     <string name="home_share">поділитися</string>
     <string name="home_remove">прибрати</string>
+    <string name="home_rename">перейменувати</string>
 
     <string name="home_create_with">створити з %1$s</string>
     <string name="home_create_with_an_agent">створити з агентом</string>

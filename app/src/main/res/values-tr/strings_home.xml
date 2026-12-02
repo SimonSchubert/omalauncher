@@ -4,6 +4,7 @@
     <string name="home_edit_by_voice">sesle düzenle</string>
     <string name="home_share">paylaş</string>
     <string name="home_remove">kaldır</string>
+    <string name="home_rename">yeniden adlandır</string>
 
     <string name="home_create_with">%1$s ile oluştur</string>
     <string name="home_create_with_an_agent">bir ajanla oluştur</string>

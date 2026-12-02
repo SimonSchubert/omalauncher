@@ -2,6 +2,7 @@ package dev.omalauncher.widgets
 
 import dev.omalauncher.theme.Toml
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -36,6 +37,24 @@ class HomeFileTest {
             is AppTile -> t.copy(cell = t.cell?.copy(w = 0, h = 0))
             is FolderTile -> t.copy(cell = t.cell?.copy(w = 0, h = 0))
         }
+
+    @Test fun spacesNameAFolderWithoutAName() {
+        assertNull(HomeFile.folderName(""))
+        assertEquals(" ", HomeFile.folderName("   "))
+        assertEquals("Work", HomeFile.folderName("  Work "))
+        for (blank in listOf(" ", "\u00A0", "\u200B", "\u3164", " \u2800 ")) assertNull(blank, HomeFile.shownName(HomeFile.folderName(blank)))
+        assertEquals("Work", HomeFile.shownName("Work"))
+        assertNull(HomeFile.shownName(null))
+    }
+
+    @Test fun aFolderNamedWithASpaceStaysUntitled() {
+        val untitled = HomeLayout(6, listOf(TilePage(listOf(FolderTile(" ", listOf("a", "b"), Cell(0, 0, 1, 1))))))
+        val text = Toml.write(HomeFile.encode(emptyMap(), untitled), HomeFile.HEADER)
+        assertTrue(text, "folder = \" \"" in text)
+        val decoded = HomeFile.decode(Toml.parse(text), 6)
+        assertEquals(emptyList<String>(), decoded.problems)
+        assertEquals(" ", ((decoded.layout.pages.single() as TilePage).tiles.single() as FolderTile).name)
+    }
 
     @Test fun keepsKeysItDoesntKnow() {
         val table = Toml.parse("version = 1\nfuture = \"x\"\n[[page]]\nface = \"a.owl\"\n")

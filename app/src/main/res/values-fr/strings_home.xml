@@ -4,6 +4,7 @@
     <string name="home_edit_by_voice">modifier à la voix</string>
     <string name="home_share">partager</string>
     <string name="home_remove">retirer</string>
+    <string name="home_rename">renommer</string>
 
     <string name="home_create_with">créer avec %1$s</string>
     <string name="home_create_with_an_agent">créer avec un agent</string>

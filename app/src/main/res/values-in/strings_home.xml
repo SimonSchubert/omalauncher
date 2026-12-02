@@ -4,6 +4,7 @@
     <string name="home_edit_by_voice">edit dengan suara</string>
     <string name="home_share">bagikan</string>
     <string name="home_remove">hapus</string>
+    <string name="home_rename">ganti nama</string>
 
     <string name="home_create_with">buat dengan %1$s</string>
     <string name="home_create_with_an_agent">buat dengan agen</string>
