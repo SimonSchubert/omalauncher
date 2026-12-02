@@ -317,6 +317,7 @@ class Program(
     val back: Ev? = null,
     val onBack: Action? = null,
     val edge: Boolean = false,
+    val tile: Boolean = true,
     val onSubmit: Action? = null,
     val onKey: Action? = null,
     val enter: Ev? = null,

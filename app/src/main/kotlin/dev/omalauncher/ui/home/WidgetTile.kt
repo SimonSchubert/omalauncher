@@ -67,12 +67,14 @@ internal fun WidgetTile(
     onInstallLinux: () -> Unit = {},
     keyboard: Float = 0f,
 ) {
-    val bare = spec.isFace && waitsForLinux == null && instance != null && needs.isEmpty()
+    val ready = waitsForLinux == null && instance != null && needs.isEmpty()
+    val bare = spec.isFace && ready
+    val framed = !bare && !(ready && instance?.program?.tile == false)
     Box(
         modifier
             .then(
                 when {
-                    !bare -> Modifier.tile(focused)
+                    framed -> Modifier.tile(focused)
                     focused -> Modifier.frame(LauncherStyle.focusWidth, LauncherStyle.focusBorder)
                     else -> Modifier
                 },
