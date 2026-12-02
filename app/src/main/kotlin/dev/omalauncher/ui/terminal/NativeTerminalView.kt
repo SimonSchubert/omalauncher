@@ -178,6 +178,12 @@ class NativeTerminalView(
         invalidateRows()
     }
 
+        /** Android may drop a row's display list while the window is in the background: draw every row again on return. */
+    override fun onWindowVisibilityChanged(visibility: Int) {
+        super.onWindowVisibilityChanged(visibility)
+        if (visibility == View.VISIBLE) invalidateRows()
+    }
+    
     private fun fitGrid() {
         if (width == 0 || height == 0) return
         val cols = ((width - 2 * padPx) / cellWidth).coerceAtLeast(1)
@@ -218,7 +224,7 @@ class NativeTerminalView(
                 continue
             }
             var node = rowNodes[row]
-            if (node == null || allDirty || read && cells.changed(row)) {
+            if (node == null || allDirty || !node.hasDisplayList() || read && cells.changed(row)) {
                 if (node == null) node = RenderNode("terminal-row").also { rowNodes[row] = it }
                 node.setPosition(padPx, top, padPx + rowWidth, top + cellHeight)
                 val c = node.beginRecording(rowWidth, cellHeight)
