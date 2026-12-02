@@ -587,7 +587,7 @@ private class Painter(
                     is WidgetImage.Vector ->
                         drawIntoCanvas {
                             val tint = color?.let { c -> android.graphics.PorterDuffColorFilter(c, android.graphics.PorterDuff.Mode.SRC_IN) }
-                            drawPicture(it.nativeCanvas, image.picture, v[1].toFloat(), v[2].toFloat(), v[3].toFloat(), v[4].toFloat(), tint)
+                            drawPicture(it.nativeCanvas, image, v[1].toFloat(), v[2].toFloat(), v[3].toFloat(), v[4].toFloat(), tint)
                         }
                 }
                 return
@@ -823,7 +823,7 @@ private class Textures(
     fun bitmap(image: WidgetImage): android.graphics.Bitmap? =
         when (image) {
             is WidgetImage.Raster -> image.bitmap.asAndroidBitmap()
-            is WidgetImage.Vector -> svgBitmap(image.picture)
+            is WidgetImage.Vector -> svgBitmap(image)
         }
 
     fun shader(bitmap: android.graphics.Bitmap): android.graphics.BitmapShader {
@@ -835,12 +835,13 @@ private class Textures(
         }
     }
 
-    private fun svgBitmap(picture: android.graphics.Picture): android.graphics.Bitmap? {
+    private fun svgBitmap(image: WidgetImage.Vector): android.graphics.Bitmap? {
+        val picture = image.picture
         svgs[picture]?.let { return it }
         if (picture.width <= 0 || picture.height <= 0) return null
         val scale = SVG_TEXTURE_SIDE.toFloat() / maxOf(picture.width, picture.height)
         val bitmap = android.graphics.Bitmap.createBitmap(maxOf(1, (picture.width * scale).toInt()), maxOf(1, (picture.height * scale).toInt()), android.graphics.Bitmap.Config.ARGB_8888)
-        drawPicture(android.graphics.Canvas(bitmap), picture, 0f, 0f, bitmap.width.toFloat(), bitmap.height.toFloat())
+        drawPicture(android.graphics.Canvas(bitmap), image, 0f, 0f, bitmap.width.toFloat(), bitmap.height.toFloat())
         if (svgs.size >= MAX_KEPT) svgs.clear()
         svgs[picture] = bitmap
         return bitmap
