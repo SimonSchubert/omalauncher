@@ -1,5 +1,6 @@
 package dev.omalauncher.theme
 
+import androidx.annotation.WorkerThread
 import dev.omalauncher.net.httpGet
 import dev.omalauncher.storage.LauncherData
 import dev.omalauncher.upgrade.writeAtomically
@@ -42,6 +43,7 @@ class OmarchyRelease(
 
     fun isCurrent() = runCatching { marker.readText().trim() }.getOrNull() == ThemeStore.OMARCHY_REF
 
+    @WorkerThread
     fun downloadTheme(
         name: String,
         background: String?,
@@ -52,6 +54,7 @@ class OmarchyRelease(
         writeAtomically(File(theme, "colors.toml"), fetch("themes/$name/colors.toml"))
     }
 
+    @WorkerThread
     fun download(
         release: ReleaseFiles,
         picked: String,

@@ -2,6 +2,7 @@ package dev.omalauncher.ui
 
 import android.os.Handler
 import android.os.Looper
+import androidx.annotation.MainThread
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
@@ -46,8 +47,10 @@ class WindowManager : WindowManagerHooks {
     private val session = System.currentTimeMillis().toString(36)
     private var nextHandle = 1
 
+    @MainThread
     fun windowByHandle(handle: String?) = handle?.let(handles::get)
 
+    @MainThread
     fun handleOf(window: XdgToplevel) = handles.entries.firstOrNull { it.value === window }?.key
 
     val scale get() = server.output.scale
@@ -76,6 +79,7 @@ class WindowManager : WindowManagerHooks {
         }
     }
 
+    @MainThread
     fun applyAppLayout(
         window: XdgToplevel,
         width: Int,
@@ -87,6 +91,7 @@ class WindowManager : WindowManagerHooks {
 
     fun close(window: XdgToplevel) = synchronized(server) { window.close() }
 
+    @MainThread
     fun focus(toplevel: XdgToplevel?) {
         val previous = focused
         focused = toplevel
@@ -98,6 +103,7 @@ class WindowManager : WindowManagerHooks {
     }
 
     /** Ctrl+= and Ctrl+- are foot's font-increase and font-decrease. */
+    @MainThread
     fun zoom(
         window: XdgToplevel,
         steps: Int,
@@ -170,6 +176,7 @@ class WindowManager : WindowManagerHooks {
             server.popups.filter { server.toplevelOf(it.surface) === window }.asReversed().forEach { it.dismiss() }
         }
 
+    @MainThread
     fun onPress(
         window: XdgToplevel,
         hit: SurfaceHit?,

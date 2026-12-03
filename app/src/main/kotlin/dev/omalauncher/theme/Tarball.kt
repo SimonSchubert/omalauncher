@@ -1,5 +1,6 @@
 package dev.omalauncher.theme
 
+import androidx.annotation.WorkerThread
 import dev.omalauncher.system.CountingInputStream
 import dev.omalauncher.net.openHttp
 import org.apache.commons.compress.archivers.tar.TarArchiveInputStream
@@ -9,6 +10,7 @@ import java.io.InputStream
 import java.util.zip.GZIPInputStream
 
 /** GitHub wraps a tarball's files in a top directory. */
+@WorkerThread
 internal fun unpackTarball(
     url: String,
     into: File,
