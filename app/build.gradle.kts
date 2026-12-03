@@ -17,7 +17,9 @@ val sherpaAar = file("libs/sherpa-onnx.aar")
 
 android {
     namespace = "dev.omalauncher"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) { minorApiLevel = 1 }
+    }
     ndkVersion = prootNdk
 
     defaultConfig {
