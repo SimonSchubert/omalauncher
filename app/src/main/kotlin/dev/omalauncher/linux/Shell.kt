@@ -166,7 +166,7 @@ suspend fun Proot.trackedJob(
             publish(JobState.Working(action, emptyList()))
             val first = runJob(script) { publish(JobState.Working(action, it)) }
             val result =
-                if (!first.first && Mirrors.downloadFailed(first.second.toList()) && Mirrors.rankInto(rootfs)) {
+                if (!first.first && Mirrors.downloadFailed(first.second.toList()) && Mirrors.rotate(rootfs, first.second.toList())) {
                     runJob(script, first.second) { publish(JobState.Working(action, it)) }
                 } else {
                     first

@@ -167,8 +167,12 @@ class Bootstrap(
                 guest("pacman -Rdd --noconfirm linux-aarch64 \$(pacman -Qq | grep ^linux-firmware); true")
             },
             Step("packages-2", Stage.Packages, R.string.linux_step_packages, network = true) {
-                Mirrors.rankInto(proot.rootfs)
-                guest(pacmanInstall(PACKAGES, refresh = true))
+                try {
+                    guest(pacmanInstall(PACKAGES, refresh = true))
+                } catch (e: IllegalStateException) {
+                    if (Mirrors.downloadFailed(log.toList())) Mirrors.rotate(proot.rootfs, log.toList())
+                    throw e
+                }
             },
             Step("keymap-1", Stage.Packages, R.string.linux_step_keymap, network = false, isDone = { proot.keymap.exists() }) { compileKeymap() },
             Step("cliamp-$CLIAMP_VERSION", Stage.Packages, R.string.linux_step_cliamp, network = true) { installCliamp() },
@@ -509,7 +513,7 @@ class Bootstrap(
         }
         File(root, "etc/hosts").writeText("127.0.0.1 localhost\n::1 localhost\n")
         File(root, "etc/locale.conf").writeText("LANG=C.UTF-8\n")
-        File(root, Mirrors.PATH).writeText(Mirrors.mirrorlist(Mirrors.UNRANKED))
+        File(root, Mirrors.PATH).writeText(Mirrors.mirrorlist(Mirrors.ordered(Mirrors.country(context))))
         // pacman drops privileges and uses Landlock for downloads; neither works under proot.
         // Its low-speed timeout aborts big packages on slow phone connections, every retry.
         val conf = File(root, "etc/pacman.conf")

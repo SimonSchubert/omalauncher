@@ -1,14 +1,10 @@
 package dev.omalauncher.linux
 
-import android.util.Log
-import androidx.annotation.WorkerThread
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.async
-import kotlinx.coroutines.awaitAll
-import kotlinx.coroutines.coroutineScope
+import android.content.Context
+import android.content.pm.PackageManager
+import android.telephony.TelephonyManager
 import java.io.File
-import java.net.HttpURLConnection
-import java.net.URL
+import java.util.Locale
 
 /** Arch Linux ARM's pacman-mirrorlist package lists these hosts. eu.mirror.archlinuxarm.org no longer resolves (#400). */
 internal object Mirrors {
@@ -31,86 +27,92 @@ internal object Mirrors {
             "va.us.mirror.archlinuxarm.org",
         )
 
-    /** Arch Linux ARM's own mirrorlist starts with GEO, a geo-IP redirector. */
-    val UNRANKED = listOf(GEO) + HOSTS
-
     private val RETIRED = setOf("eu.mirror.archlinuxarm.org")
 
     const val PATH = "etc/pacman.d/mirrorlist"
 
-    private const val TAG = "mirrors"
-    private const val PROBE_MS = 4_000
+    private enum class Region { Europe, Americas, AsiaPacific }
 
-    data class Probe(
-        val host: String,
-        val millis: Long?,
-        val lastModified: Long?,
-    )
+    private val AMERICAS =
+        (
+            "us ca mx gt bz sv hn ni cr pa cu do ht jm pr tt bs bb br ar cl co pe ve ec bo py uy gy sr " +
+                "gl ag dm gd kn lc vc aw cw sx bq"
+        ).split(" ").toSet()
 
-    fun rank(probes: List<Probe>): List<String> {
-        val reachable = probes.filter { it.millis != null }.sortedBy { it.millis }
-        val newest = reachable.mapNotNull { it.lastModified }.maxOrNull()
-        val (fresh, stale) = reachable.partition { newest == null || it.lastModified == newest }
-        val ranked = (fresh + stale).map { it.host }
-        return ranked + (HOSTS - ranked.toSet()) + GEO
+    private val ASIA_PACIFIC =
+        (
+            "cn tw hk mo jp kr kp mn vn th la kh mm my sg id ph bn tl in pk bd lk np bt mv af " +
+                "au nz pg fj sb vu nc pf ws to ki fm mh pw nr tv"
+        ).split(" ").toSet()
+
+    private fun region(country: String) =
+        when (country) {
+            in AMERICAS -> Region.Americas
+            in ASIA_PACIFIC -> Region.AsiaPacific
+            else -> Region.Europe
+        }
+
+    private fun countryOf(host: String): String {
+        val labels = host.split(".")
+        return if (labels.getOrNull(1) == "us") "us" else labels.first().trimEnd { it.isDigit() }
+    }
+
+    fun ordered(country: String): List<String> {
+        val home = country.lowercase(Locale.ROOT)
+        if (home.length != 2) return HOSTS + GEO
+        return HOSTS.sortedBy { host ->
+            val c = countryOf(host)
+            when {
+                c == home -> 0
+                region(c) == region(home) -> 1
+                else -> 2
+            }
+        } + GEO
+    }
+
+    fun country(context: Context): String {
+        val telephony =
+            context
+                .takeIf { it.packageManager.hasSystemFeature(PackageManager.FEATURE_TELEPHONY) }
+                ?.getSystemService(TelephonyManager::class.java)
+        return listOfNotNull(telephony?.networkCountryIso, telephony?.simCountryIso, Locale.getDefault().country)
+            .firstOrNull { it.length == 2 }
+            .orEmpty()
     }
 
     fun mirrorlist(hosts: List<String>) = hosts.joinToString("") { "Server = http://$it/\$arch/\$repo\n" }
 
+    private fun hostOf(line: String) = line.removePrefix("Server = http://").substringBefore("/\$arch/\$repo", "")
+
     fun isOurs(text: String): Boolean {
-        val known = UNRANKED.toSet() + RETIRED
+        val known = HOSTS.toSet() + GEO + RETIRED
         val lines = text.lines().map { it.trim() }.filter { it.isNotEmpty() }
         return lines.isNotEmpty() &&
             lines.all { line ->
-                val host = line.removePrefix("Server = http://").substringBefore("/\$arch/\$repo", "")
+                val host = hostOf(line)
                 line == "Server = http://$host/\$arch/\$repo" && host in known
             }
     }
 
-    suspend fun probeAll(): List<Probe> =
-        coroutineScope {
-            HOSTS.map { host -> async(Dispatchers.IO) { probe(host) } }.awaitAll()
-        }
-
-    suspend fun rankInto(rootfs: File): Boolean {
-        val file = File(rootfs, PATH)
-        val current = runCatching { file.readText() }.getOrNull()
-        if (current != null && !isOurs(current)) return false
-        val probes = probeAll()
-        Log.i(TAG, probes.joinToString { "${it.host.substringBefore(".mirror")} ${it.millis ?: "-"}ms ${it.lastModified ?: "-"}" })
-        if (probes.all { it.millis == null }) return false
-        file.parentFile?.mkdirs()
-        file.writeText(mirrorlist(rank(probes)))
-        return true
+    fun rotated(
+        current: List<String>,
+        output: List<String>,
+    ): List<String> {
+        val hosts = (current - RETIRED).distinct().let { it + (HOSTS - it.toSet()) }.let { if (GEO in it) it else it + GEO }
+        val failed = hosts.filter { host -> output.any { "from $host" in it } }.ifEmpty { listOfNotNull(hosts.firstOrNull()) }
+        return (hosts - failed.toSet()) + failed
     }
 
-    @WorkerThread
-    private fun probe(host: String): Probe {
-        val start = System.nanoTime()
-        var url = URL("http://$host/aarch64/core/core.db")
-        repeat(3) {
-            val conn = url.openConnection() as HttpURLConnection
-            try {
-                conn.requestMethod = "HEAD"
-                conn.instanceFollowRedirects = false
-                conn.connectTimeout = PROBE_MS
-                conn.readTimeout = PROBE_MS
-                conn.useCaches = false
-                val code = conn.responseCode
-                if (code in 300..399) {
-                    url = URL(url, conn.getHeaderField("Location") ?: return Probe(host, null, null))
-                    return@repeat
-                }
-                if (code != 200) return Probe(host, null, null)
-                val millis = (System.nanoTime() - start) / 1_000_000
-                return Probe(host, millis, conn.lastModified.takeIf { it > 0 })
-            } catch (e: Exception) {
-                return Probe(host, null, null)
-            } finally {
-                conn.disconnect()
-            }
-        }
-        return Probe(host, null, null)
+    fun rotate(
+        rootfs: File,
+        output: List<String>,
+    ): Boolean {
+        val file = File(rootfs, PATH)
+        val text = runCatching { file.readText() }.getOrNull() ?: return false
+        if (!isOurs(text)) return false
+        val current = text.lines().map { it.trim() }.filter { it.isNotEmpty() }.map(::hostOf)
+        file.writeText(mirrorlist(rotated(current, output)))
+        return true
     }
 
     /** pacman prints these when it gives up downloading, before it changes anything. */
