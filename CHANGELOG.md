@@ -6,6 +6,9 @@ Dates are when the build was uploaded to Play.
 
 ## Unreleased
 
+- App search ignores what separates words in a name: "clink" finds and opens C-Link, "steamlink"
+  Steam Link.
+
 ## 1.17.0 (versionCode 53) – 2026-12-05
 
 - A double tap on home can lock the screen or open a panel, set in settings › gestures, and widgets can lock

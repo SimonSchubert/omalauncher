@@ -69,7 +69,11 @@ private fun score(
     if (n.startsWith(q)) return PREFIX
     val queryWords = query.words
     val nameWords = split(n)
+    val joinedName = nameWords.joinToString("")
+    val joinedQuery = queryWords.joinToString("")
     return when {
+        joinedQuery.isNotEmpty() && joinedName == joinedQuery -> EXACT
+        joinedQuery.isNotEmpty() && joinedName.startsWith(joinedQuery) -> PREFIX
         queryWords.isNotEmpty() && queryWords.all { w -> nameWords.any { it.startsWith(w) } } -> WORD_PREFIX
         queryWords.size == 1 && q.length >= 2 && nameWords.size > 1 && initialsStart(nameWords, q) -> INITIALS
         q in n -> SUBSTRING
