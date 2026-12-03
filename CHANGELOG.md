@@ -6,6 +6,21 @@ Dates are when the build was uploaded to Play.
 
 ## Unreleased
 
+## 1.16.0 (versionCode 52) – 2026-12-03
+
+- Settings end with chips for @simonschubert on X, the GitHub repo with its star count, and a hall of
+  fame of community home screens and setups as X posts. Its list comes from GitHub, so new posts show
+  up without an app update.
+- GPU acceleration works again on Mali GPUs like the Mali-G57: PanVK moves to Mesa 26.3.1 (#404).
+- Linux setup orders Arch Linux ARM's mirrors by the phone's country and region, and a failed pacman
+  download retries on another mirror (#400, #374, #382).
+- Turning on text messages also allows sending them (#383), and on Android 15+ every install that
+  didn't come from a store gets the hint to allow restricted settings (#377).
+- The home screen shows its widgets sooner after the launcher restarts.
+- Fix: the built-in terminal and SVG icons could come back blank from Recents (#403, #412).
+- Fix: a widget with a complex SVG could make the launcher stop responding, and a long press on a
+  widget right after a restart opened the home menu instead of selecting it.
+
 ## 1.15.0 (versionCode 51) – 2026-12-01
 
 - Widgets can read the phone's text messages by conversation and send a text on a tap (android.sms,
