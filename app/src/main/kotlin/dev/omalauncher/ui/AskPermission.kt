@@ -120,13 +120,11 @@ internal object RestrictedSettings {
     private val CONFIRMED = setOf(Manifest.permission.READ_SMS, Manifest.permission.SEND_SMS, Manifest.permission.RECEIVE_SMS)
 
     @SuppressLint("InlinedApi")
-    private val SIDELOADED = setOf(PackageInstaller.PACKAGE_SOURCE_LOCAL_FILE, PackageInstaller.PACKAGE_SOURCE_DOWNLOADED_FILE)
-
     fun blocks(
         permission: String,
         sdk: Int,
         source: Int?,
-    ): Boolean = permission in CONFIRMED && sdk >= Build.VERSION_CODES.VANILLA_ICE_CREAM && source in SIDELOADED
+    ): Boolean = permission in CONFIRMED && sdk >= Build.VERSION_CODES.VANILLA_ICE_CREAM && source != PackageInstaller.PACKAGE_SOURCE_STORE
 
     fun source(context: Context): Int? =
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
