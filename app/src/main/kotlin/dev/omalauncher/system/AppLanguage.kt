@@ -45,8 +45,16 @@ object AppLanguage {
     private const val KEY = "language"
 
     fun forAgents(): String? {
-        val code = Locale.getDefault().language.let { if (it == "in") "id" else it }
-        if (code == "en" || code !in supported) return null
+        val phone = LocaleList.getDefault()
+        return forAgents(picked.value, (0 until phone.size()).map { phone[it].language })
+    }
+
+    internal fun forAgents(
+        picked: String?,
+        phone: List<String>,
+    ): String? {
+        val code = picked ?: phone.map { if (it == "in") "id" else it }.firstOrNull { it in supported }
+        if (code == null || code == "en") return null
         return Locale.forLanguageTag(code).getDisplayLanguage(Locale.ENGLISH)
     }
 

@@ -1,33 +1,27 @@
 package dev.omalauncher.widgets
 
 import dev.omalauncher.system.AppLanguage
-import dev.omalauncher.widgets.lang.OwlKind
-import org.junit.After
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
-import org.junit.Assert.assertTrue
 import org.junit.Test
-import java.util.Locale
 
 class AgentLanguageTest {
-    private val before = Locale.getDefault()
-
-    @After fun restore() = Locale.setDefault(before)
-
-    @Test fun agentsAnswerInTheLaunchersLanguage() {
-        Locale.setDefault(Locale.forLanguageTag("ru"))
-        assertEquals("Russian", AppLanguage.forAgents())
-        assertTrue(newOwlCommand("claude", OwlKind.Widget).contains("Talk with me in Russian."))
-        Locale.setDefault(Locale.forLanguageTag("id"))
-        assertEquals("Indonesian", AppLanguage.forAgents())
+    @Test fun agentsAnswerInTheLanguageTheLauncherShows() {
+        assertEquals("Russian", AppLanguage.forAgents(null, listOf("ru")))
+        assertEquals("Indonesian", AppLanguage.forAgents(null, listOf("in")))
+        assertEquals("Russian", AppLanguage.forAgents(null, listOf("he", "ru", "de")))
+        assertEquals("German", AppLanguage.forAgents("de", listOf("ru")))
     }
 
     @Test fun englishAndLanguagesTheLauncherDoesntShowAddNothing() {
-        Locale.setDefault(Locale.ENGLISH)
-        assertNull(AppLanguage.forAgents())
-        assertFalse(newOwlCommand("claude", OwlKind.Widget).contains("Talk with me"))
-        Locale.setDefault(Locale.forLanguageTag("he"))
-        assertNull(AppLanguage.forAgents())
+        assertNull(AppLanguage.forAgents(null, listOf("en", "ru")))
+        assertNull(AppLanguage.forAgents("en", listOf("ru")))
+        assertNull(AppLanguage.forAgents(null, listOf("he")))
+        assertNull(AppLanguage.forAgents(null, emptyList()))
+    }
+
+    @Test fun promptsAddTheLanguage() {
+        assertEquals("Do it. Talk with me in Russian.", inLanguage("Do it.", "Russian"))
+        assertEquals("Do it.", inLanguage("Do it.", null))
     }
 }

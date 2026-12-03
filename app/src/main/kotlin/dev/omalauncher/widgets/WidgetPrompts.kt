@@ -19,7 +19,12 @@ private fun agentCommand(
     readOnly: Boolean = false,
 ) = "cd ~/${WidgetEngine.GUEST_DIR} && ${agentInvocation(agentBin, inLanguage(prompt), readOnly)}; exec bash"
 
-private fun inLanguage(prompt: String) = AppLanguage.forAgents()?.let { "$prompt Talk with me in $it." } ?: prompt
+private fun inLanguage(prompt: String) = inLanguage(prompt, AppLanguage.forAgents())
+
+internal fun inLanguage(
+    prompt: String,
+    language: String?,
+) = language?.let { "$prompt Talk with me in $it." } ?: prompt
 
 private fun OwlKind.what() =
     when (this) {
