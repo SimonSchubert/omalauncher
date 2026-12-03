@@ -294,7 +294,9 @@ private class Painter(
 
     private var alpha = 1f
 
-    private val numbers = FloatArray(MAX_ARGS)
+    private val numbersByDepth = ArrayList<FloatArray>()
+
+    private var depth = 0
 
     fun eval(
         ev: dev.omalauncher.widgets.lang.Ev,
@@ -523,9 +525,22 @@ private class Painter(
         env: Env,
     ) {
         if (++ops > MAX_OPS) throw WidgetError("more than $MAX_OPS drawing calls in one frame")
+        if (depth == numbersByDepth.size) numbersByDepth += FloatArray(MAX_ARGS)
+        val v = numbersByDepth[depth++]
+        try {
+            drawOp(n, env, v)
+        } finally {
+            depth--
+        }
+    }
+
+    private fun DrawScope.drawOp(
+        n: WNode.Draw,
+        env: Env,
+        v: FloatArray,
+    ) {
         val values = if (n.op == "path" || n.op == "text" || n.op == "image" || n.op == "sprite" || n.op == "scene" || n.op == "model") 1 else 0
         val first = if (values > 0) eval(n.args[0], env) else Null
-        val v = numbers
         for (i in values until n.args.size) v[i] = n.args[i].num(env, 0.0).toFloat()
         if (n.op == "model") return model(n, env, first)
         val named = NamedArgs(n.named, env)
