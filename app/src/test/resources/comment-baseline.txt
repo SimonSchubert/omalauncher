@@ -30,7 +30,7 @@
 80 app/src/main/kotlin/dev/omalauncher/linux/Agents.kt
 8 app/src/main/kotlin/dev/omalauncher/linux/AudioBridge.kt
 2 app/src/main/kotlin/dev/omalauncher/linux/Aur.kt
-26 app/src/main/kotlin/dev/omalauncher/linux/Bootstrap.kt
+25 app/src/main/kotlin/dev/omalauncher/linux/Bootstrap.kt
 30 app/src/main/kotlin/dev/omalauncher/linux/ComputerLink.kt
 1 app/src/main/kotlin/dev/omalauncher/linux/DefaultApps.kt
 10 app/src/main/kotlin/dev/omalauncher/linux/DeviceSync.kt
