@@ -218,7 +218,7 @@ class NativeTerminalView(
                 continue
             }
             var node = rowNodes[row]
-            if (node == null || allDirty || read && cells.changed(row)) {
+            if (node == null || !node.hasDisplayList() || allDirty || read && cells.changed(row)) {
                 if (node == null) node = RenderNode("terminal-row").also { rowNodes[row] = it }
                 node.setPosition(padPx, top, padPx + rowWidth, top + cellHeight)
                 val c = node.beginRecording(rowWidth, cellHeight)
