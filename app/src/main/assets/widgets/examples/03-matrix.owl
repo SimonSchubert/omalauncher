@@ -1,7 +1,7 @@
 face "matrix" {
   // Digital rain in two depths, with the time carved out of it, transmissions, your programs and the two pills.
 
-  meta { owl: 19; description: "Digital rain in two depths with the time carved out of it, notifications as incoming transmissions, your apps as programs, and a red pill and a blue pill"; version: "2.2"; license: "MIT"; category: "fun" }
+  meta { owl: 19; description: "Digital rain in two depths with the time carved out of it, notifications as incoming transmissions, your apps as programs, and a blue pill"; version: "2.3"; license: "MIT"; category: "fun" }
   // The rain falls at most 16 rows a second, so 20 frames show every step.
   fps: modes.saver ? 10 : 20
   source modes = android.modes
@@ -12,7 +12,6 @@ face "matrix" {
   source bat = android.battery
   source n = android.notifications
   source apps = android.apps
-  source ag = android.agents
   source wx = http("https://wttr.in/?format=j1") every 30m timeout 10s json
 
   let mono = "https://raw.githubusercontent.com/google/fonts/main/ofl/jetbrainsmono/JetBrainsMono%5Bwght%5D.ttf"
@@ -259,7 +258,7 @@ face "matrix" {
           }
         }
         if needle != "" && len(found) == 0 {
-          Text { text: "> not in the matrix. enter asks the oracle"; font: mono; fontSize: 12; color: alpha(ink, 0.55); maxLines: 1 }
+          Text { text: "> not in the matrix"; font: mono; fontSize: 12; color: alpha(ink, 0.55); maxLines: 1 }
         }
         Row {
           gap: 6
@@ -269,7 +268,7 @@ face "matrix" {
           Input {
             weight: 1
             text: q
-            placeholder: "trace a program or ask the oracle"
+            placeholder: "trace a program"
             color: foreground
             fontSize: 13
             underline: false
@@ -278,8 +277,6 @@ face "matrix" {
             onSubmit: {
               if len(found) > 0 && needle != "" {
                 androidApp(found[0].key)
-              } else if trim(value) != "" {
-                ask(value)
               }
               q = ""
             }
@@ -303,7 +300,6 @@ face "matrix" {
           }
         }
 
-        // The choice: the blue pill goes back to the drawer, the red one asks the agent what's typed, or wakes it.
         Row {
           fill: width
           gap: 0
@@ -326,31 +322,6 @@ face "matrix" {
               Text { text: "BLUE PILL"; font: mono; fontSize: 8; letterSpacing: 2; color: alpha(blue, 0.6) }
               Text { text: "search"; font: mono; fontSize: 13; fontWeight: 700; color: mix(blue, foreground, 0.25) }
             }
-          }
-          Canvas { width: 1; height: 36; rect(0, 0, 1, 36, fill: alpha(green, 0.25)) }
-          Row {
-            weight: 1
-            gap: 10
-            align: center
-            justify: center
-            onTap: {
-              if trim(q) != "" {
-                ask(q)
-              } else if ag.default != null {
-                open(ag.default.key)
-              } else {
-                launcher("agents")
-              }
-              q = ""
-            }
-            Column {
-              width: 92
-              gap: 1
-              align: end
-              Text { text: "RED PILL"; font: mono; fontSize: 8; letterSpacing: 2; color: alpha(red, 0.6); align: end }
-              Text { text: trim(q) != "" ? "ask" : "wake up"; font: mono; fontSize: 13; fontWeight: 700; color: mix(red, foreground, 0.25); align: end }
-            }
-            Pill { tint: red; tilt: 35; beat: 3.14 }
           }
         }
       }

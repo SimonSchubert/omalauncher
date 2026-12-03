@@ -89,9 +89,6 @@ import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.offset
 import dev.omalauncher.widgets.render.LocalHomeTiles
-import dev.omalauncher.widgets.editWidgetCommand
-import dev.omalauncher.widgets.fixDependenciesCommand
-import dev.omalauncher.widgets.newOwlCommand
 import dev.omalauncher.ui.LauncherDirection
 import dev.omalauncher.ui.LeftToRight
 import dev.omalauncher.ui.BracketAction
@@ -173,7 +170,6 @@ fun HomeScreen(
             when (action) {
                 // "themes" from before the screen was style; widgets still send it.
                 "style", "themes" -> state.show(SettingsPage.Style)
-                "agents" -> state.show(SettingsPage.Agents)
                 "store" -> state.show(SettingsPage.Store)
                 "store:apps" -> state.show(SettingsPage.AppStore)
                 "linux" -> state.show(SettingsPage.Linux)
@@ -285,12 +281,7 @@ fun HomeScreen(
 
     fun edit(spec: WidgetSpec) {
         state.editing = null
-        state.withAgent(runtime, "Edit ${spec.name}") { editWidgetCommand(it, spec) }
-    }
-
-    fun editByVoice(spec: WidgetSpec) {
-        state.editing = null
-        runtime.editByVoice(spec)
+        runtime.editWidget(spec)
     }
 
     val density = LocalDensity.current
@@ -425,7 +416,6 @@ fun HomeScreen(
                     EditBar {
                         val spec = if (item is WidgetItem) item.spec else (item as? Shortcut)?.owl?.let(engine.specs::app)
                         if (spec != null) EditAction(stringResource(R.string.home_edit)) { edit(spec) }
-                        if (spec != null && runtime.voice.canTalk) VoiceEditAction { editByVoice(spec) }
                         if (spec != null && !engine.isAgentWidget(spec)) {
                             EditAction(stringResource(R.string.home_share)) {
                                 state.editing = null
@@ -444,36 +434,22 @@ fun HomeScreen(
             per = per,
             onLongPressEmpty = { state.homeMenuOpen = true },
             feed = { page ->
-                val agent = runtime.agents.default?.name
                 LauncherDirection {
                 PageInvite(
                     stringResource(R.string.home_face_invite_title),
-                    agent?.let { stringResource(R.string.home_face_invite_text, it) } ?: stringResource(R.string.home_face_invite_text_no_agent),
-                    agent,
                     onBrowse = { state.show(SettingsPage.FaceStore) },
                 ) {
-                    if (linuxState == LinuxPhase.Installed) {
-                        state.withAgent(runtime, "New face") { newOwlCommand(it, OwlKind.Face, page) }
-                    } else {
-                        state.show(SettingsPage.Linux)
-                    }
+                    runtime.createWidget(OwlKind.Face, page)
                 }
                 }
             },
             invite = {
-                val agent = runtime.agents.default?.name
                 LauncherDirection {
                 PageInvite(
                     stringResource(R.string.home_widget_invite_title),
-                    agent?.let { stringResource(R.string.home_widget_invite_text, it) } ?: stringResource(R.string.home_widget_invite_text_no_agent),
-                    agent,
                     onBrowse = { state.show(SettingsPage.Store) },
                 ) {
-                    if (linuxState == LinuxPhase.Installed) {
-                        state.withAgent(runtime, "New widget") { newOwlCommand(it, OwlKind.Widget) }
-                    } else {
-                        state.show(SettingsPage.Linux)
-                    }
+                    runtime.createWidget(OwlKind.Widget)
                 }
                 }
             },
@@ -522,8 +498,6 @@ fun HomeScreen(
 @Composable
 private fun PageInvite(
     title: String,
-    text: String,
-    agent: String?,
     onBrowse: () -> Unit,
     onCreate: () -> Unit,
 ) {
@@ -536,18 +510,13 @@ private fun PageInvite(
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             BasicText(title, style = Mono.copy(color = Palette.accent))
-            BasicText(text, style = Mono)
             Column(Modifier.offset(x = (-8).dp)) {
-                BracketAction(createWithLabel(agent), Palette.accent, onClick = onCreate)
+                BracketAction(stringResource(R.string.home_create_widget), Palette.accent, onClick = onCreate)
                 BracketAction(stringResource(R.string.home_browse_store), Palette.accent, onClick = onBrowse)
             }
         }
     }
 }
-
-@Composable
-internal fun createWithLabel(agent: String?): String =
-    agent?.let { stringResource(R.string.home_create_with, it.lowercase()) } ?: stringResource(R.string.home_create_with_an_agent)
 
 internal fun pagerPages(
     pages: List<Int>,
@@ -657,7 +626,6 @@ private fun HomeTile(
                 onInstall = { engine.installDependencies(item.spec) },
                 waitsForLinux = if (engine.waitsForLinux(item.spec)) linuxState else null,
                 onInstallLinux = { state.show(SettingsPage.Linux) },
-                onFix = { log -> state.withAgent(runtime, "Fix ${item.spec.name}") { fixDependenciesCommand(it, item.spec, log) } },
             )
         }
         is Shortcut ->

@@ -3,7 +3,6 @@ package dev.omalauncher.ui.terminal
 import android.os.Handler
 import android.os.Looper
 import androidx.annotation.MainThread
-import dev.omalauncher.linux.Agent
 import dev.omalauncher.linux.Proot
 import dev.omalauncher.terminal.TerminalSession
 import kotlinx.coroutines.CoroutineScope
@@ -21,7 +20,6 @@ class TerminalWindows(
         val id: String,
         val command: String?,
         val name: String,
-        val agent: Agent?,
         val ownSize: Double?,
     ) {
         var session: TerminalSession? = null
@@ -42,9 +40,8 @@ class TerminalWindows(
     fun add(
         command: String?,
         name: String,
-        agent: Agent?,
         ownSize: Double?,
-    ): Window = Window("$process-${next++}", command, name, agent, ownSize).also { open[it.id] = it }
+    ): Window = Window("$process-${next++}", command, name, ownSize).also { open[it.id] = it }
 
     operator fun get(id: String?): Window? = open[id]
 

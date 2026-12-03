@@ -68,7 +68,6 @@ internal class Previews(
                 needs = emptyList(),
                 install = null,
                 onInstall = {},
-                onFix = {},
             )
         }
 

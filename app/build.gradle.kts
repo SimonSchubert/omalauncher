@@ -13,8 +13,6 @@ val uploadKey = rootProject.file("keystore.properties").takeIf { it.exists() }
 // The NDK proot is built with (scripts/fetch-proot.sh); wlbridge uses the same one.
 val prootNdk = rootProject.file("scripts/fetch-proot.sh").readLines().first { it.startsWith("NDK_VERSION=") }.substringAfter('=')
 
-val sherpaAar = file("libs/sherpa-onnx.aar")
-
 android {
     namespace = "dev.omalauncher"
     compileSdk = 37
@@ -26,7 +24,7 @@ android {
         targetSdk = 37
         versionCode = 51
         versionName = "1.15.0"
-        ndk { abiFilters += "arm64-v8a" }
+        ndk { abiFilters += listOf("armeabi-v7a", "arm64-v8a") }
     }
 
     buildFeatures { buildConfig = true }
@@ -80,7 +78,7 @@ android {
         debug { isPseudoLocalesEnabled = true }
         release {
             isMinifyEnabled = true
-            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-sherpa.pro", "proguard-reproducible.pro")
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-reproducible.pro")
             signingConfig = signingConfigs.getByName(if (uploadKey != null) "release" else "debug")
         }
     }
@@ -130,18 +128,6 @@ tasks.matching { it.name.matches(Regex("pre\\w*(Debug|Release)Build")) }.configu
         val built = File(vt, ".source").takeIf { it.isFile }?.readText()?.trim() ?: return@doFirst
         val now = MessageDigest.getInstance("SHA-256").digest(script.readBytes()).joinToString("") { "%02x".format(it) }
         check(built == now) { "$vt was built by an older scripts/fetch-ghostty-vt.sh; run it again" }
-    }
-}
-
-tasks.matching { it.name.matches(Regex("pre\\w*(Debug|Release)Build")) }.configureEach {
-    val script = rootProject.file("scripts/fetch-sherpa.sh")
-    val aar = sherpaAar
-    val source = File(aar.path + ".source")
-    inputs.file(script)
-    doFirst {
-        check(aar.isFile) { "$aar is missing; run scripts/fetch-sherpa.sh" }
-        val now = MessageDigest.getInstance("SHA-256").digest(script.readBytes()).joinToString("") { "%02x".format(it) }
-        check(source.takeIf { it.isFile }?.readText()?.trim() == now) { "$aar was built by an older scripts/fetch-sherpa.sh; run it again" }
     }
 }
 
@@ -201,7 +187,6 @@ dependencies {
     implementation(libs.androidsvg)
     implementation(libs.zxing.core)
     implementation(project(":owl"))
-    implementation(files(sherpaAar))
     "playImplementation"(libs.play.app.update)
     // Play's library brings fragment 1.0.0, too old for registerForActivityResult.
     "playImplementation"(libs.androidx.fragment)

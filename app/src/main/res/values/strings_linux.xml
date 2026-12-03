@@ -288,4 +288,9 @@
     <string name="link_paused">paused. no device reaches this one and it follows none until you resume.</string>
     <string name="link_activity">activity</string>
     <string name="link_activity_none">nothing yet</string>
+    <string name="linux_arm64_required">Linux requires a 64-bit ARM version of Android.</string>
+    <string name="linux_alpine">Alpine Linux</string>
+    <string name="linux_alpine_download">Downloading Alpine Linux</string>
+    <string name="linux_alpine_offer">Alpine Linux adds a terminal and packages via apk. The base download is about 3 MB. Allow 300 MB for installation.</string>
+    <string name="linux_alpine_unavailable">This build is missing the ARMv7 Linux runtime.</string>
 </resources>

@@ -25,6 +25,7 @@ import androidx.compose.ui.unit.dp
 import dev.omalauncher.Runtime
 import dev.omalauncher.R
 import dev.omalauncher.linux.JobState
+import dev.omalauncher.linux.LinuxDistro
 import dev.omalauncher.linux.Package
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -62,11 +63,13 @@ fun PackagesScreen(
 
     OverlayPanel(stringResource(R.string.packages_title), onDismiss, contentWidth = ReadingWidth) {
         SearchField(query, onChange = { query = it }, onGo = {}, placeholder = stringResource(R.string.packages_search))
-        BasicText(
-            stringResource(R.string.packages_intro),
-            Modifier.padding(vertical = 8.dp),
-            style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small),
-        )
+        if (runtime.proot.distro != LinuxDistro.Alpine) {
+            BasicText(
+                stringResource(R.string.packages_intro),
+                Modifier.padding(vertical = 8.dp),
+                style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small),
+            )
+        }
         val list = loaded?.second.orEmpty()
         val status =
             when {

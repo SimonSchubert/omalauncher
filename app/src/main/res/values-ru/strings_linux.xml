@@ -244,4 +244,9 @@
     <string name="link_paused">на паузе. ни одно устройство не достанет до этого, и оно ни за кем не следует, пока не возобновишь.</string>
     <string name="link_activity">активность</string>
     <string name="link_activity_none">пока ничего</string>
+    <string name="linux_arm64_required">Для Linux требуется версия Android для 64-разрядной архитектуры ARM.</string>
+    <string name="linux_alpine">Alpine Linux</string>
+    <string name="linux_alpine_download">Загрузка Alpine Linux</string>
+    <string name="linux_alpine_offer">Alpine Linux добавляет терминал и пакеты через apk. Размер базовой загрузки — около 3 МБ. Для установки выделите 300 МБ.</string>
+    <string name="linux_alpine_unavailable">В этой сборке отсутствует среда Linux для ARMv7.</string>
 </resources>

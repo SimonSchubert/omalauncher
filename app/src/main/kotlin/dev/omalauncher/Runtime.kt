@@ -16,15 +16,11 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.toArgb
-import dev.omalauncher.linux.AGENTS
-import dev.omalauncher.linux.Agent
-import dev.omalauncher.linux.AgentStore
 import dev.omalauncher.linux.AudioBridge
 import dev.omalauncher.linux.Bootstrap
 import dev.omalauncher.linux.EDIT_COMMAND
 import dev.omalauncher.linux.FILES_COMMAND
 import dev.omalauncher.linux.TERMINAL_COMMAND
-import dev.omalauncher.linux.VOICE_COMMAND
 import dev.omalauncher.linux.Gpu
 import dev.omalauncher.linux.LinuxApp
 import dev.omalauncher.linux.LinuxDns
@@ -51,8 +47,6 @@ import dev.omalauncher.theme.ThemeStore
 import dev.omalauncher.ui.home.Gestures
 import dev.omalauncher.ui.KeyboardBridge
 import dev.omalauncher.ui.settings.SettingsPage
-import dev.omalauncher.voice.Speaker
-import dev.omalauncher.voice.VoiceSession
 import dev.omalauncher.ui.home.TerminalTiles
 import dev.omalauncher.ui.terminal.TerminalWindows
 import dev.omalauncher.terminal.TerminalLibrary
@@ -70,9 +64,9 @@ import dev.omalauncher.wayland.XdgToplevel
 import dev.omalauncher.widgets.Shortcut
 import dev.omalauncher.widgets.WidgetEngine
 import dev.omalauncher.widgets.WidgetSpec
+import dev.omalauncher.widgets.lang.OwlKind
 import dev.omalauncher.widgets.app
 import dev.omalauncher.widgets.lang.Program
-import dev.omalauncher.widgets.runtime.Dictation
 import dev.omalauncher.widgets.runtime.PhoneLocation
 import dev.omalauncher.widgets.runtime.PhoneCalendar
 import dev.omalauncher.widgets.runtime.NotificationDots
@@ -116,12 +110,10 @@ class Runtime(
     val themes = ThemeStore(context, proot, style, isLinux = { linux }, onConfigChanged = ::syncGuest)
     private val audio = AudioBridge(proot)
     private val sessionBus = SessionBus(proot)
-    private val openBridge = OpenBridge(context, proot, onOpenFiles = ::openFiles, onOpenVoice = ::openVoice, onEdit = ::edit)
-    val agents = AgentStore(proot, text = { id, arg -> context.getString(id, arg) }, onChanged = ::syncGuest)
+    private val openBridge = OpenBridge(context, proot, onOpenFiles = ::openFiles, onEdit = ::edit)
     val pacman = Pacman(context, proot)
     val widgets = WidgetEngine(context, proot, this)
 
-    val dictation = Dictation(context)
 
     val location = PhoneLocation(context)
 
@@ -137,15 +129,11 @@ class Runtime(
 
     val deviceSync: DeviceSync by lazy { DeviceSync(context, proot, { computerLink.phoneId }, { computerLink.paused }, scope) }
 
-    val speaker = Speaker(context)
 
-    private val voiceSession = lazy { VoiceSession(context, proot, agents, speaker) }
-    val voice by voiceSession
 
     init {
-        agents.release = { agent -> voiceSession.isInitialized() && voice.release(agent.bin) }
     }
-    val updates = SystemUpdates(proot, pacman, agents)
+    val updates = SystemUpdates(proot, pacman)
 
     val launcherUpdates = LauncherUpdates(context)
 
@@ -170,12 +158,11 @@ class Runtime(
                 { deviceSync.managed() },
                 proot::managed,
                 pacman::managed,
-                agents::managed,
                 themes::managed,
                 widgets::guestManaged,
             ),
         )
-    val bootstrap = Bootstrap(context, proot, agents, pacman, provisioner)
+    val bootstrap = Bootstrap(context, proot, pacman, provisioner)
 
     private val scope =
         CoroutineScope(SupervisorJob() + Dispatchers.Main + CoroutineExceptionHandler { _, e -> Log.e(TAG, "background job failed", e) })
@@ -250,20 +237,19 @@ class Runtime(
             // Recents shows the activity's manifest label, not the task description's: hence the aliases in the manifest.
             val window = wm.windowByHandle(handle)
             val name = window?.let { displayName(it.appId, it.title) }
-            openWindowTask(name, agentOf(window?.appId.orEmpty(), name), "omarchy://window/$handle")
+            openWindowTask(name, "omarchy://window/$handle")
         }
     }
 
     private fun openWindowTask(
         name: String?,
-        agent: Agent?,
         uri: String,
     ) {
         val activity =
             when (name) {
                 "Terminal" -> "TerminalWindow"
                 "btop" -> "BtopWindow"
-                else -> agent?.windowAlias ?: "LinuxWindowActivity"
+                else -> "LinuxWindowActivity"
             }
         InstantActivity.startInstantly(
             context,
@@ -280,7 +266,6 @@ class Runtime(
         scope.launch {
             withContext(Dispatchers.IO) {
                 launcherFiles.sync()
-                agents.load()
             }
             if (bootstrap.wanted) scope.launch { linuxApps.refresh() } else linuxApps.listed = true
             widgets.start()
@@ -307,7 +292,11 @@ class Runtime(
         scope.launch { themes.ensureRelease() }
     }
 
-    fun installLinux(agents: List<Agent>) = runLinux { bootstrap.install(agents) }
+    val supportsLinux get() = proot.supportsLinux
+
+    fun installLinux() {
+        if (supportsLinux) runLinux { bootstrap.install() }
+    }
 
     fun retryLinux() = if (linuxStopped) startLinux() else runLinux { bootstrap.run() }
 
@@ -386,7 +375,6 @@ class Runtime(
                 bootstrap.remove()
                 withContext(Dispatchers.IO) {
                     updates.forget()
-                    agents.load()
                 }
                 gpu.turnOff()
                 linuxApps.clear()
@@ -441,7 +429,6 @@ class Runtime(
             audio.start()
             sessionBus.start()
             synchronized(server) { server.input.setKeymap(proot.keymap.path) }
-            agents.load()
         }
         widgets.linuxChanged(true)
         computerLink.linuxChanged(true)
@@ -585,7 +572,6 @@ class Runtime(
 
     private val launchedNames = ConcurrentHashMap<String, String>()
 
-    private val launchedAgents = ConcurrentHashMap<String, Agent>()
 
     private fun followsTerminalFont(appId: String) =
         when {
@@ -598,22 +584,18 @@ class Runtime(
     fun terminal(
         command: String?,
         name: String,
-        agent: Agent? = null,
     ) {
         if (!linux) {
             openSettings(SettingsPage.Linux)
             return
         }
         if (builtInTerminal) {
-            val runs = agent ?: AGENTS.firstOrNull { it.name == name }
-            val window = terminalWindows.add(command, name, runs, terminalFont.sizeOf(command))
-            openWindowTask(name, runs, "omarchy://${TerminalWindows.HOST}/${window.id}")
+            val window = terminalWindows.add(command, name, terminalFont.sizeOf(command))
+            openWindowTask(name, "omarchy://${TerminalWindows.HOST}/${window.id}")
             return
         }
-        val slug = if (agent == null || agent.name == name) name else "${agent.bin} $name"
-        val appId = "omarchy." + slug.lowercase().replace(Regex("[^a-z0-9]+"), "-").trim('-')
+        val appId = "omarchy." + name.lowercase().replace(Regex("[^a-z0-9]+"), "-").trim('-')
         launchedNames[appId] = name
-        if (agent != null) launchedAgents[appId] = agent
         val args = command?.let { " -e bash -c " + shellQuote(it) }.orEmpty()
         launch("foot --app-id=$appId${terminalFont.optionFor(appId, command)}$args")
     }
@@ -630,7 +612,6 @@ class Runtime(
     fun launch(app: LinuxApp) {
         if (app.exec == FILES_COMMAND) return openFiles()
         if (app.exec == EDIT_COMMAND) return edit()
-        if (app.exec == VOICE_COMMAND) return openVoice()
         if (app.terminal) return terminal(app.exec, app.name)
         if (app.exec == TERMINAL_COMMAND && builtInTerminal) return terminal(null, app.name)
         // Single-instance apps exit on a second launch, showing nothing. Quickshell apps (App Finder) all share the
@@ -659,11 +640,6 @@ class Runtime(
         return title.ifEmpty { appId.ifEmpty { context.getString(R.string.home_linux_window) } }
     }
 
-    fun agentOf(
-        appId: String,
-        name: String?,
-    ): Agent? = launchedAgents[appId] ?: AGENTS.firstOrNull { it.name == name }
-
     fun iconNamed(name: String): ImageBitmap? = linuxApps.apps.firstOrNull { it.name == name }?.let { linuxApps.icons[it.id] }
 
     fun openSettings(
@@ -677,16 +653,21 @@ class Runtime(
         if (widgets.isApp(name)) InstantActivity.startInstantly(context, OwlAppActivity.intent(context, name))
     }
 
-    fun openVoice() {
-        InstantActivity.startInstantly(context, Intent(context, VoiceActivity::class.java))
-    }
-
-    fun editByVoice(spec: WidgetSpec) {
-        InstantActivity.startInstantly(context, VoiceActivity.edit(context, spec.file.name))
-    }
-
     fun openFiles(path: String? = null) {
         InstantActivity.startInstantly(context, Intent(context, FilesActivity::class.java).putExtra(FilesActivity.EXTRA_PATH, path))
+    }
+
+    fun createWidget(kind: OwlKind, page: Int? = null) {
+        scope.launch {
+            val file = widgets.createWidget(kind, page)
+            editWidgetFile(file.name)
+        }
+    }
+
+    fun editWidget(spec: WidgetSpec) = editWidgetFile(spec.file.name)
+
+    private fun editWidgetFile(name: String) {
+        InstantActivity.startInstantly(context, EditorActivity.widgetIntent(context, name))
     }
 
     fun edit(

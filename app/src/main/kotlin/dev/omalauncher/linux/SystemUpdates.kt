@@ -10,7 +10,6 @@ import dev.omalauncher.upgrade.Versioned
 import dev.omalauncher.upgrade.mapObjects
 import dev.omalauncher.upgrade.strings
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
@@ -42,7 +41,6 @@ data class PendingUpdates(
 class SystemUpdates(
     private val proot: Proot,
     private val pacman: Pacman,
-    private val agents: AgentStore,
 ) {
     private val file = File(proot.filesDir, "updates.json")
 
@@ -92,12 +90,18 @@ class SystemUpdates(
 
     private fun runCheck(): PendingUpdates {
         val out = StringBuilder()
-        val code = runCatching { proot.run(CHECK_SCRIPT) { out.appendLine(it) } }.getOrElse { -1 }
+        val alpine = proot.distro == LinuxDistro.Alpine
+        val script = if (alpine) "apk --no-cache version -l '<'" else CHECK_SCRIPT
+        val code = runCatching { proot.run(script) { out.appendLine(it) } }.getOrElse { -1 }
         val text = out.toString()
         val now = System.currentTimeMillis()
         if (code != 0 || "#pacman-error" in text) {
             Log.w(TAG, "check failed ($code): ${text.takeLast(300)}")
             return PendingUpdates(pending?.packages.orEmpty(), pending?.tools.orEmpty(), pending?.checkedAt ?: 0L, error = R.string.linux_updates_unreachable)
+        }
+        if (alpine) {
+            val packages = text.lineSequence().filter { it.contains(" < ") }.map { it.trim().replace(Regex("\\s+<\\s+"), " → ") }.toList()
+            return PendingUpdates(packages, emptyList(), now)
         }
         val packages =
             text
@@ -116,7 +120,7 @@ class SystemUpdates(
         return root.keys().asSequence().mapNotNull { key ->
             val o = root.optJSONObject(key) ?: return@mapNotNull null
             val latest = o.optString("latest").ifEmpty { return@mapNotNull null }
-            val name = AGENTS.firstOrNull { it.pkg == key || it.pkg == o.optString("name") }?.name ?: key
+            val name = key
             ToolUpdate(name, o.optString("current").ifEmpty { "?" }, latest)
         }.toList()
     }
@@ -132,10 +136,9 @@ class SystemUpdates(
 
     suspend fun updateAll(): Boolean {
         if (job is JobState.Working) return false
-        // mise's too, as agents install and remove with it: mise's first, as agent jobs never take pacman's.
         job = JobState.Working(R.string.linux_job_waiting, emptyList())
-        val (ok, _) = agents.lock.withLock { proot.trackedJob(R.string.linux_job_updating, UPDATE_SCRIPT, pacman.lock) { job = it } }
-        withContext(Dispatchers.IO) { agents.load() }
+        val script = if (proot.distro == LinuxDistro.Alpine) "apk upgrade --update-cache" else UPDATE_SCRIPT
+        val (ok, _) = proot.trackedJob(R.string.linux_job_updating, script, pacman.lock) { job = it }
         check(force = true)
         return ok
     }
@@ -174,7 +177,7 @@ class SystemUpdates(
          */
         val UPDATE_SCRIPT =
             "pacman -Syyu --noconfirm && $CLEAN_PACMAN_CACHE && " +
-                "if command -v mise >/dev/null; then $MISE_SELF_UPDATE && $MISE_NODE_FOR_AGENTS && mise upgrade; " +
-                "ok=\$?; $MISE_PRUNE; $MISE_CLEANUP; [ \$ok -eq 0 ]; fi && $OWN_UPDATES"
+                "if command -v mise >/dev/null; then { mise self-update -y || true; } && mise upgrade; " +
+                "ok=\$?; mise cache clear; rm -rf ~/.local/share/mise/downloads ~/.npm/_cacache; [ \$ok -eq 0 ]; fi"
     }
 }

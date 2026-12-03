@@ -1,7 +1,6 @@
 package dev.omalauncher.ui.home
 
 import dev.omalauncher.widgets.WidgetSpec
-import dev.omalauncher.widgets.editByVoicePrompt
 import dev.omalauncher.widgets.lang.OwlKind
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -14,7 +13,6 @@ class AppActionsTest {
 
     private fun handlers(
         edited: MutableList<String>,
-        voiced: MutableList<String>,
     ) = AppHandlers(
         launch = {},
         pin = {},
@@ -23,29 +21,14 @@ class AppActionsTest {
         remove = {},
         shortcuts = { error("no shortcuts") },
         edit = { edited += it.name },
-        voice = { voiced += it.name },
         share = {},
         removeOwl = {},
     )
 
-    @Test fun voiceBesideEditOnlyWhenVoiceCanTalk() {
-        assertEquals(listOf("pin", "edit", "voice", "share", "remove"), hit.actionWords(voice = true))
-        assertEquals(listOf("pin", "edit", "share", "remove"), hit.actionWords(voice = false))
-    }
-
-    @Test fun voiceOpensVoiceOnTheFile() {
+    @Test fun widgetEditRemainsAvailable() {
         val edited = mutableListOf<String>()
-        val voiced = mutableListOf<String>()
-        hit.act("voice", handlers(edited, voiced))
-        hit.act("edit", handlers(edited, voiced))
-        assertEquals(listOf("notes"), voiced)
+        assertEquals(listOf("pin", "edit", "share", "remove"), hit.actionWords())
+        hit.act("edit", handlers(edited))
         assertEquals(listOf("notes"), edited)
-    }
-
-    @Test fun voicePromptNamesTheWholePath() {
-        val prompt = editByVoicePrompt(spec)
-        assertTrue(prompt, prompt.contains("app \"notes\" in /root/.config/omalauncher/widgets/notes.owl"))
-        assertTrue(prompt, prompt.contains("owl-check /root/.config/omalauncher/widgets/notes.owl"))
-        assertTrue(prompt, prompt.endsWith("What I want changed:"))
     }
 }

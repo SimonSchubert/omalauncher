@@ -36,9 +36,7 @@ import android.widget.Toast
 import dev.omalauncher.R
 import dev.omalauncher.system.postNotification
 import dev.omalauncher.Runtime
-import dev.omalauncher.linux.Agent
 import dev.omalauncher.linux.LinuxState
-import dev.omalauncher.linux.agentInvocation
 import dev.omalauncher.linux.GuestShell
 import dev.omalauncher.linux.Proot
 import dev.omalauncher.linux.ShellPool
@@ -272,14 +270,6 @@ class WidgetServices(
 
     override fun androidImage(src: String) = media.art(src)
 
-    override fun speechUpdates(owner: Any) = runtime.dictation.updates(owner)
-
-    override fun speech(
-        owner: Any,
-        word: String,
-    ) = runtime.dictation.act(owner, word)
-
-    override fun heard(owner: Any) = runtime.dictation.heard(owner)
 
     private fun profileKind(user: UserHandle): String? =
         if (user == Process.myUserHandle()) null else profileKind(context.getSystemService(UserManager::class.java).getSerialNumberForUser(user))
@@ -448,24 +438,7 @@ class WidgetServices(
             },
         )
 
-    private fun agents(): Value {
-        fun agent(a: Agent): Value {
-            // The drawer entry AgentStore.managed() writes for it.
-            val key = "l:agent-${a.bin}"
-            return Obj(
-                mapOf(
-                    "bin" to Str(a.bin),
-                    "name" to Str(a.name),
-                    "description" to Str(context.getString(a.description)),
-                    "command" to Str(a.command),
-                    "key" to Str(key),
-                    "icon" to Str("icon:$key"),
-                ),
-            )
-        }
-        val store = runtime.agents
-        return Obj(mapOf("default" to (store.default?.let(::agent) ?: Null), "installed" to Lst(store.installed.map(::agent))))
-    }
+    private fun agents(): Value = Obj(mapOf("default" to Null, "installed" to Lst(emptyList())))
 
     private fun recent(): Value =
         Lst(
@@ -483,10 +456,9 @@ class WidgetServices(
             },
         )
 
-    /** The package manager took long enough per app for [voice] to freeze home: it's asked once for the whole list. */
+    /** The package manager took long enough per app to freeze home: it's asked once for the whole list. */
     private fun appValue(
         hit: AppHit,
-        voice: Boolean,
     ): Value {
         val dot = hit.hasDot
         return Obj(
@@ -503,7 +475,7 @@ class WidgetServices(
                 "paused" to bool(hit.paused(runtime)),
                 "hasIcon" to bool(appIconOf(runtime, hit.key, LauncherStyle.monochromeIcons) != null),
                 "initials" to Str(initials(hit.label)),
-                "actions" to Lst(hit.actionWords(voice = voice).map(::Str)),
+                "actions" to Lst(hit.actionWords().map(::Str)),
                 "score" to Num(Math.round(runtime.usage.score(hit.key) * 10.0) / 10.0),
                 "last" to (runtime.usage.last(hit.key)?.let { Num((it / 1000).toDouble()) } ?: Null),
             ),
@@ -512,10 +484,9 @@ class WidgetServices(
 
     private fun strip(): Value {
         val apps = if (runtime.appsListed) recentApps(runtime, STRIP_APPS) else emptyList()
-        val voice = runtime.voice.canTalk
         return Obj(
             mapOf(
-                "apps" to Lst(apps.map { appValue(it, voice) }),
+                "apps" to Lst(apps.map { appValue(it) }),
                 "vertical" to bool(runtime.widgets.stripVertical),
                 "monochrome" to bool(LauncherStyle.monochromeIcons),
                 "bare" to bool(LauncherStyle.bareAppIcons),
@@ -530,8 +501,7 @@ class WidgetServices(
             runtime.widgets.apps().sortedBy { it.name.lowercase() }.map { AppHit.Owl(it) } + runtime.linuxApps.apps.map { AppHit.Linux(it) } +
                 apps.shortcuts.filter { !it.work }.map { AppHit.Shortcut(it) } + apps.apps.filter { !it.work }.map { AppHit.Android(it) } +
                 apps.shortcuts.filter { it.work }.map { AppHit.Shortcut(it) } + apps.apps.filter { it.work }.map { AppHit.Android(it) }
-        val voice = runtime.voice.canTalk
-        val list = hits.take(Builtins.MAX_LIST).map { appValue(it, voice) }
+        val list = hits.take(Builtins.MAX_LIST).map { appValue(it) }
         val work = if (apps.workProfiles.isEmpty()) Null else Obj(mapOf("paused" to bool(apps.workProfiles.any { apps.paused(it) })))
         return Obj(mapOf("apps" to Lst(list), "linux" to Str(linuxWord(runtime.bootstrap.state.value)), "monochrome" to bool(LauncherStyle.monochromeIcons), "work" to work, "updates" to Num((runtime.updates.pending?.count ?: 0).toDouble())))
     }
@@ -649,7 +619,6 @@ class WidgetServices(
                     },
                 )
             "open" -> openApp(arg)
-            "ask" -> ask(arg, args.getOrNull(1).textOrNull())
             "appAction" -> args.getOrNull(1).textOrNull()?.let { appAction(arg, it) }
             "workApps" -> workApps(arg)
         }
@@ -946,18 +915,6 @@ class WidgetServices(
                 else -> apps.workProfiles.none { apps.paused(it) }
             },
         )
-    }
-
-    private fun ask(
-        prompt: String,
-        bin: String?,
-    ) {
-        val p = prompt.trim()
-        if (p.isEmpty()) return
-        val agents = runtime.agents
-        val agent = bin?.let { b -> agents.installed.firstOrNull { it.bin == b } } ?: agents.default
-        if (agent == null) return launcherAction?.invoke("agents") ?: runtime.openSettings(SettingsPage.Agents)
-        runtime.terminal("${agentInvocation(agent.bin, p)}; exec bash", agent.name, agent)
     }
 
     override fun clipboardText(): String = context.clipboardText(MAX_TEXT)

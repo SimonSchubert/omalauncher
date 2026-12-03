@@ -90,13 +90,6 @@ class ExamplesTest {
         }
     }
 
-    @Test fun agentWidgetsCompile() {
-        for (agent in dev.omalauncher.linux.AGENTS) {
-            val p = compile(agent.bin, agentWidget(agent))
-            assertEquals(listOf("cd ~ && ${agent.command}; exec bash"), p.commands)
-        }
-    }
-
     private val readme = File("src/main/assets/widgets/README.md")
     private val docs = File("src/main/assets/widgets/docs").listFiles { f -> f.extension == "md" }.orEmpty().sortedBy { it.name }
 

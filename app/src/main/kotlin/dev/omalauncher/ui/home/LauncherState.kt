@@ -163,12 +163,3 @@ class LauncherState {
         }
     }
 }
-
-fun LauncherState.withAgent(
-    runtime: Runtime,
-    title: String,
-    command: (bin: String) -> String,
-) {
-    val agent = runtime.agents.default ?: return show(SettingsPage.Agents)
-    runtime.terminal(command(agent.bin), title, agent)
-}

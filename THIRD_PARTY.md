@@ -58,6 +58,11 @@ talloc (LGPL-3.0) and libandroid-shmem (BSD-3-Clause) from source; they are not 
 repository. The app lists every component it ships, with its license, under
 settings › licenses (`ui/settings/LicensesScreen.kt`, texts in `app/src/main/assets/licenses/`).
 
+On ARMv7, `scripts/fetch-proot-armv7.py` packages Termux's pinned ARM binaries.
+Their sources are [PRoot 5.1.107.104](https://github.com/termux/proot/tree/v5.1.107.104),
+[talloc 2.5.0](https://www.samba.org/ftp/talloc/talloc-2.5.0.tar.gz) and
+[libandroid-shmem 0.7](https://github.com/termux/libandroid-shmem/tree/v0.7).
+
 ## Google Play In-App Updates
 
 The `play` build, the one on Google Play, includes Google's

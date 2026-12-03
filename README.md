@@ -1,7 +1,7 @@
 # Omalauncher
 
 An Android home screen with the look of [Omarchy](https://omarchy.org), and an
-optional Arch Linux ARM system next to your phone apps. Omalauncher runs the
+optional Linux system next to your phone apps. Omalauncher runs the
 system under proot, without root, and is its Wayland compositor: every Linux
 window opens as its own Android task, with its own card in Recents.
 
@@ -24,28 +24,15 @@ window opens as its own Android task, with its own card in Recents.
   phone, plus a [widget store](https://github.com/SimonSchubert/omarchy-widgets)
 - **Linux, optional**: pacman and the AUR, Linux apps in their own windows,
   terminal widgets, a file manager, and opt-in GPU acceleration on Mali and Adreno 6xx+ GPUs
-- **Coding agents**: the bar at the bottom sends a prompt to Claude Code, Codex,
-  Copilot, opencode and others, which open in a terminal
 - No account, no ads, no tracking
 
-Needs an arm64 phone with Android 10 or newer. Without Linux, the launcher still
-has the themes, wallpapers, Android apps and the widgets that don't run commands.
+The launcher supports Android 10 or newer on 32-bit and 64-bit ARM. The optional Linux environment uses Arch Linux ARM on 64-bit Android and Alpine Linux on ARMv7 Android.
 
 ## Using it
 
-The bar: the one input at the bottom of the home screen opens apps and asks
-coding agents. Focusing it opens the list of Linux and Android apps; typing
-narrows the list, and Enter opens the highlighted app or sends the text to the
-agent. Short queries that name an app open it, sentences go to the agent; Tab
-and the arrow keys move the highlight. Tap the agent's name to pick another
-installed one; the choice is saved in `~/.config/omalauncher/agent`. Hold the mic to talk and release to send, or tap it to dictate
-into the field. Speech is recognized by Android (on the device when the phone
-supports it), so only text reaches Linux.
+The search bar opens the apps list as you type. Use Tab or the arrow keys to move the selection and Enter to open the selected app.
 
-The app drawer is a widget too, `drawer.owl` in the widgets folder, so an
-agent can rewrite it. Here Grok sorts it into folders:
-
-<img src="art/drawer-folders.webp" width="360" alt="Grok rewrites drawer.owl, and the app drawer opens sorted into folders">
+The app drawer is an OWL widget. You can customize it by editing its `drawer.owl` file or selecting another panel in Settings.
 
 ### The `omalauncher` command
 
@@ -119,9 +106,11 @@ itself, so Omarchy's Super+Space and Super+Enter can't be used.
 
 ## Building
 
+On Windows, run `python scripts/fetch-proot-armv7.py` to package the ARMv7 Linux runtime, then `.\gradlew.bat :app:assembleFossDebug` from PowerShell with JDK 17 or newer and the Android SDK installed.
+
 ```sh
 ./scripts/fetch-proot.sh          # Termux's proot, built with patches/proot -> app/src/main/jniLibs (needs bsdtar, python3)
-JAVA_HOME=<JDK 17> ./scripts/fetch-sherpa.sh  # sherpa-onnx, voice's speech recognition -> app/libs (needs unzip)
+python3 scripts/fetch-proot-armv7.py
 ./gradlew :app:installFossDebug
 # optional: skip the 830 MB download on the device
 adb push ArchLinuxARM-aarch64-latest.tar.gz /sdcard/Android/data/dev.omalauncher/files/

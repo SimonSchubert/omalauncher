@@ -33,8 +33,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import dev.omalauncher.Runtime
 import dev.omalauncher.R
-import dev.omalauncher.linux.AGENTS
 import dev.omalauncher.linux.JobState
+import dev.omalauncher.linux.LinuxDistro
 import dev.omalauncher.linux.LinuxState
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -67,8 +67,11 @@ fun LinuxScreen(
         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 4.dp)) {
             when (val s = state) {
                 LinuxState.Checking -> BasicText(stringResource(R.string.settings_checking), style = Mono.copy(color = Palette.muted))
-                LinuxState.NotInstalled -> InstallOffer(runtime)
-                is LinuxState.Installing, is LinuxState.Failed -> LinuxProgress(s, runtime.bootstrap.chosenAgents, runtime::retryLinux, runtime::cancelLinux.takeIf { runtime.bootstrap.cancellable })
+                LinuxState.NotInstalled -> if (runtime.supportsLinux) InstallOffer(runtime) else BasicText(
+                    stringResource(if (runtime.proot.distro == LinuxDistro.Alpine) R.string.linux_alpine_unavailable else R.string.linux_arm64_required),
+                    style = Mono.copy(color = Palette.muted),
+                )
+                is LinuxState.Installing, is LinuxState.Failed -> LinuxProgress(s, runtime::retryLinux, runtime::cancelLinux.takeIf { runtime.bootstrap.cancellable })
                 LinuxState.Installed -> Installed(runtime)
                 LinuxState.Removing -> BasicText(stringResource(R.string.linux_removing), style = Mono.copy(color = Palette.accent))
             }
@@ -81,11 +84,11 @@ fun LinuxScreen(
  * moves home to a new task, away from the dialog.
  */
 @Composable
-fun rememberLinuxInstall(runtime: Runtime): (List<String>) -> Unit {
+fun rememberLinuxInstall(runtime: Runtime): () -> Unit {
     val context = LocalContext.current
     val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
-    return { bins ->
-        runtime.installLinux(AGENTS.filter { it.bin in bins })
+    return {
+        runtime.installLinux()
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
             !context.hasPermission(Manifest.permission.POST_NOTIFICATIONS)
         ) {
@@ -96,20 +99,19 @@ fun rememberLinuxInstall(runtime: Runtime): (List<String>) -> Unit {
 
 @Composable
 private fun InstallOffer(runtime: Runtime) {
-    var picked by rememberSaveable { mutableStateOf(listOf(AGENTS.first().bin)) }
     val install = rememberLinuxInstall(runtime)
-    BasicText(stringResource(R.string.linux_offer_title), style = Mono.copy(fontSize = TextSize.Large))
+    val alpine = runtime.proot.distro == LinuxDistro.Alpine
+    BasicText(stringResource(if (alpine) R.string.linux_alpine else R.string.linux_offer_title), style = Mono.copy(fontSize = TextSize.Large))
     Spacer(Modifier.height(8.dp))
     BasicText(
-        stringResource(R.string.linux_offer_body),
+        stringResource(if (alpine) R.string.linux_alpine_offer else R.string.linux_offer_body),
         style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small),
     )
     Spacer(Modifier.height(16.dp))
-    PrimaryButton(if (picked.isEmpty()) stringResource(R.string.linux_install) else pluralStringResource(R.plurals.linux_install_with_agents, picked.size, picked.size), Modifier.takesPassedKeys().passesKeys()) {
-        install(picked)
+    PrimaryButton(stringResource(R.string.linux_install), Modifier.takesPassedKeys().passesKeys()) {
+        install()
     }
     Spacer(Modifier.height(24.dp))
-    AgentPicker(picked) { bin -> picked = if (bin in picked) picked - bin else picked + bin }
 }
 
 @Composable
@@ -122,7 +124,7 @@ private fun Installed(runtime: Runtime) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {
-            BasicText(stringResource(R.string.linux_arch), style = Mono.copy(fontSize = TextSize.Item))
+            BasicText(stringResource(if (runtime.proot.distro == LinuxDistro.Alpine) R.string.linux_alpine else R.string.linux_arch), style = Mono.copy(fontSize = TextSize.Item))
             BasicText(
                 stringResource(R.string.linux_installed_size, size?.let(::formatSize) ?: stringResource(R.string.linux_measuring)),
                 style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small),

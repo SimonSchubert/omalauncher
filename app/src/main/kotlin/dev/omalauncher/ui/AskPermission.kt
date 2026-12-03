@@ -132,7 +132,6 @@ internal object RestrictedSettings {
 class WidgetAsks(
     activity: ComponentActivity,
 ) {
-    private val mic = AskPermission(activity, Manifest.permission.RECORD_AUDIO)
     private val place = AskPermission(activity, Manifest.permission.ACCESS_COARSE_LOCATION, orSettings = true)
     private val calendar = AskPermission(activity, Manifest.permission.READ_CALENDAR, orSettings = true)
 
@@ -150,7 +149,6 @@ class WidgetAsks(
     private val bluetooth = AskPermission(activity, Manifest.permission.BLUETOOTH_CONNECT, orSettings = true)
 
     fun resumed(runtime: Runtime) {
-        runtime.dictation.askMic = mic::ask
         runtime.location.ask = place::ask
         runtime.location.recheck()
         runtime.calendar.ask = calendar::ask
@@ -187,7 +185,6 @@ class WidgetAsks(
     }
 
     fun paused(runtime: Runtime) {
-        runtime.dictation.askMic = null
         runtime.location.ask = null
         runtime.calendar.ask = null
         runtime.widgets.airpods.ask = null

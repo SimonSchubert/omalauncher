@@ -24,7 +24,7 @@ class Gpu(
 ) {
     private val prefs = LauncherData.prefs(context)
 
-    private val spec: GpuDriver? = gpuKind(
+    private val spec: GpuDriver? = if (proot.distro == LinuxDistro.Alpine) null else gpuKind(
         File("/dev/mali0").exists(),
         File("/dev/kgsl-3d0").exists(),
         runCatching { File("/sys/class/kgsl/kgsl-3d0/gpu_model").readText() }.getOrNull(),

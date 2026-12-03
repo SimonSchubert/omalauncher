@@ -47,16 +47,12 @@ jobs:
           ndk=$(sed -n 's/^NDK_VERSION=//p' scripts/fetch-proot.sh)
           [ -d "$ANDROID_HOME/ndk/$ndk" ] || yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;$ndk" >/dev/null
           scripts/fetch-proot.sh
+          python3 scripts/fetch-proot-armv7.py
 
       # libghostty-vt, omaterminal's engine: in the APK and in the tests, as in CI. Built fresh, without CI's cache.
       - name: Build libghostty-vt
         run: scripts/fetch-ghostty-vt.sh
 
-      - name: Build sherpa-onnx
-        run: |
-          cmake=$(sed -n 's/^CMAKE_VERSION=//p' scripts/fetch-sherpa.sh)
-          [ -d "$ANDROID_HOME/cmake/$cmake" ] || yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "cmake;$cmake" >/dev/null
-          JAVA_HOME=$JAVA_HOME_17_X64 scripts/fetch-sherpa.sh
 
       # The upload key, so the APK has the fingerprint assetlinks.json already lists.
       - name: Write the signing key

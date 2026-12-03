@@ -38,6 +38,7 @@ import dev.omalauncher.BuildConfig
 import dev.omalauncher.net.LocalNetwork
 import dev.omalauncher.R
 import dev.omalauncher.Runtime
+import dev.omalauncher.linux.LinuxDistro
 import dev.omalauncher.linux.JobState
 import dev.omalauncher.linux.LinuxState
 import dev.omalauncher.widgets.Market
@@ -68,7 +69,6 @@ fun SettingsScreen(
     onDismiss: () -> Unit,
     onStyle: () -> Unit,
     onPages: () -> Unit,
-    onAgents: () -> Unit,
     onPackages: () -> Unit,
     onLinux: () -> Unit,
     onLicenses: () -> Unit,
@@ -122,16 +122,15 @@ fun SettingsScreen(
                 ),
                 languageRow(),
                 SettingsRow(R.string.settings_linux, linuxStatus, onLinux),
-                if (installed) {
-                    SettingsRow(
-                        R.string.settings_agents,
-                        runtime.agents.default?.let { stringResource(R.string.settings_agents_default, it.name) } ?: stringResource(R.string.settings_agents_install),
-                        onAgents,
-                    )
-                } else {
-                    SettingsRow(R.string.settings_agents, needsLinux, onLinux)
-                },
-                SettingsRow(R.string.settings_packages, if (installed) stringResource(R.string.settings_packages_subtitle) else needsLinux, if (installed) onPackages else onLinux),
+                SettingsRow(
+                    R.string.settings_packages,
+                    when {
+                        !installed -> needsLinux
+                        runtime.proot.distro == LinuxDistro.Alpine -> stringResource(R.string.linux_alpine)
+                        else -> stringResource(R.string.settings_packages_subtitle)
+                    },
+                    if (installed) onPackages else onLinux,
+                ),
                 SettingsRow(R.string.link_computers_title, linkedComputersStatus(runtime), onComputers),
                 if (notHome) {
                     SettingsRow(R.string.settings_home_app, stringResource(R.string.settings_home_app_subtitle)) {

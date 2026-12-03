@@ -17,7 +17,10 @@ class Proot(
 ) {
     private val nativeDir = File(context.applicationInfo.nativeLibraryDir)
     val filesDir: File = context.filesDir
-    val rootfs = File(filesDir, "arch")
+    val distro = LinuxDistro.select(android.os.Process.is64Bit(), android.os.Build.SUPPORTED_ABIS)
+    val supportsLinux get() = distro == LinuxDistro.Arch || distro == LinuxDistro.Alpine &&
+        listOf("libproot.so", "libproot-loader.so", "libtalloc.so", "libandroid-shmem.so").all { File(nativeDir, it).isFile }
+    val rootfs = File(filesDir, (distro ?: LinuxDistro.Arch).directory)
     val tmpDir = File(filesDir, "tmp")
 
     val runtimeDir = File(filesDir, "xdg")
@@ -148,6 +151,7 @@ class Proot(
     }
 
     private fun releasePacman() {
+        if (distro == LinuxDistro.Alpine) return
         File(rootfs, "var/lib/pacman/db.lck").delete()
         Pacman.dropUnfinished(File(rootfs, "var/lib/pacman/local")).takeIf { it.isNotEmpty() }?.let { Log.w("proot", "unfinished pacman entries dropped: $it") }
     }
@@ -200,7 +204,8 @@ class Proot(
                 "LANG=C.UTF-8",
                 "TZ=${java.util.TimeZone.getDefault().id}",
                 "TERM=xterm-256color",
-                "PATH=/usr/local/sbin:/usr/local/bin:/usr/bin:/usr/sbin:/root/.local/bin:/root/.local/share/mise/shims",
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/bin:/usr/sbin:/root/.local/bin:/root/.local/share/mise/shims" +
+                    if (distro == LinuxDistro.Alpine) ":/bin:/sbin" else "",
                 // mise's default npm installer hardlinks packages out of its store in ~/.cache/mise; under proot
                 // (--link2symlink) those become symlinks into the store, and `mise cache clear` after installs and
                 // updates then breaks them (Grok: "no platform binary installed"). npm copies the files.

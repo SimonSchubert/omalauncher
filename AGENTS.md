@@ -26,7 +26,6 @@ file.
 ```sh
 ./scripts/fetch-proot.sh      # once per checkout, and again when the build asks; needs bsdtar and python3
 ./scripts/fetch-ghostty-vt.sh # the built-in terminal's engine, the same way; without it its tests skip
-./scripts/fetch-sherpa.sh     # voice's sherpa-onnx; the app doesn't compile without it. JAVA_HOME at JDK 17
 ./gradlew :owl:test :app:testFossDebugUnitTest :owl:owlJar
 ./gradlew :app:assembleFossDebug :app:lintFossDebug :app:lintPlayDebug
 ./scripts/sanitize-c.sh       # the C's tests again with ASan and UBSan; needs gcc

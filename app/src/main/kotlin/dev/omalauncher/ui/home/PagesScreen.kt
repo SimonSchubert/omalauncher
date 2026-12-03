@@ -55,7 +55,6 @@ import dev.omalauncher.Runtime
 import dev.omalauncher.widgets.HomeItem
 import dev.omalauncher.widgets.WidgetItem
 import dev.omalauncher.widgets.WidgetSpec
-import dev.omalauncher.widgets.editWidgetCommand
 import dev.omalauncher.ui.BracketAction
 import dev.omalauncher.ui.ConfirmDialog
 import dev.omalauncher.ui.Mono
@@ -71,7 +70,7 @@ import dev.omalauncher.ui.keyStepped
 internal fun PagesScreen(
     runtime: Runtime,
     onDismiss: () -> Unit,
-    onAgent: (title: String, command: (bin: String) -> String) -> Unit,
+    onEdit: (dev.omalauncher.widgets.WidgetSpec) -> Unit,
     onShare: (WidgetSpec) -> Unit,
 ) {
     val engine = runtime.widgets
@@ -119,7 +118,7 @@ internal fun PagesScreen(
                         items = engine.itemsOn(page),
                         owner = engine.layout.owner(engine.itemsOn(page)) as? WidgetItem,
                         lifted = lifted,
-                        onAgent = onAgent,
+                        onEdit = onEdit,
                         onShare = onShare,
                         onRemove = { removing = page },
                         modifier =
@@ -230,7 +229,7 @@ private fun PageRow(
     items: List<HomeItem>,
     owner: WidgetItem?,
     lifted: Boolean,
-    onAgent: (title: String, command: (bin: String) -> String) -> Unit,
+    onEdit: (dev.omalauncher.widgets.WidgetSpec) -> Unit,
     onShare: (WidgetSpec) -> Unit,
     onRemove: () -> Unit,
     modifier: Modifier,
@@ -263,7 +262,7 @@ private fun PageRow(
             }
             FlowRow(Modifier.offset(x = (-8).dp)) {
                 if (spec != null) {
-                    BracketAction(stringResource(R.string.pages_edit), Palette.accent) { onAgent("Edit ${spec.name}") { editWidgetCommand(it, spec) } }
+                    BracketAction(stringResource(R.string.pages_edit), Palette.accent) { onEdit(spec) }
                     BracketAction(stringResource(R.string.pages_share), Palette.accent) { onShare(spec) }
                 }
                 BracketAction(stringResource(R.string.pages_remove), Palette.red, onClick = onRemove)

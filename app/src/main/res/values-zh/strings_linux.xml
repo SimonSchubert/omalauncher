@@ -229,4 +229,9 @@
     <string name="link_paused">已暂停。恢复之前，任何设备都无法访问此设备，它也不跟随任何设备。</string>
     <string name="link_activity">活动</string>
     <string name="link_activity_none">暂无</string>
+    <string name="linux_arm64_required">Linux 需要 64 位 ARM 版 Android。</string>
+    <string name="linux_alpine">Alpine Linux</string>
+    <string name="linux_alpine_download">正在下载 Alpine Linux</string>
+    <string name="linux_alpine_offer">Alpine Linux 提供终端和 apk 软件包。基础下载约 3 MB，请为安装预留 300 MB 空间。</string>
+    <string name="linux_alpine_unavailable">此构建缺少适用于 ARMv7 的 Linux 运行环境。</string>
 </resources>

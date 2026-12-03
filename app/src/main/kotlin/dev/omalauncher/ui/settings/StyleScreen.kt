@@ -94,7 +94,6 @@ import dev.omalauncher.theme.ThemeDownload
 import dev.omalauncher.theme.ThemeStore
 import dev.omalauncher.theme.Toml
 import dev.omalauncher.widgets.WidgetEngine
-import dev.omalauncher.widgets.editWidgetCommand
 import java.io.File
 import kotlin.math.ceil
 import kotlin.math.floor
@@ -142,7 +141,7 @@ fun StyleScreen(
     runtime: Runtime,
     onDismiss: () -> Unit,
     onBrowse: () -> Unit,
-    onAgent: (title: String, command: (bin: String) -> String) -> Unit,
+    onEdit: (dev.omalauncher.widgets.WidgetSpec) -> Unit,
 ) {
     val store = runtime.themes
     val scope = rememberCoroutineScope()
@@ -168,7 +167,7 @@ fun StyleScreen(
             IconPackOption(style)
             Flag(R.string.style_home_apps, R.string.style_boxed, R.string.style_icon_only, style, Style.APP_TILES)
             Flag(R.string.style_recent_apps, R.string.style_shown, R.string.style_hidden, style, Style.RECENT_APPS)
-            if (style.style[Style.RECENT_APPS]) BarFileOption(runtime, onAgent, STRIP_TEXTS)
+            if (style.style[Style.RECENT_APPS]) BarFileOption(runtime, onEdit, STRIP_TEXTS)
             Flag(R.string.style_empty_page_left, R.string.style_shown, R.string.style_hidden, style, Style.EMPTY_PAGE_LEFT)
             Flag(R.string.style_empty_page_right, R.string.style_shown, R.string.style_hidden, style, Style.EMPTY_PAGE_RIGHT)
             CountOption(R.string.style_columns, Style.COLUMNS, style)
@@ -191,7 +190,7 @@ fun StyleScreen(
             Stepper(R.string.style_border_width, style, Style.SCREEN_BORDER_WIDTH)
             // keybar.owl reads these as gapsOut and borderWidth.
             Heading(R.string.style_keybar)
-            BarFileOption(runtime, onAgent, KEYBAR_TEXTS)
+            BarFileOption(runtime, onEdit, KEYBAR_TEXTS)
             Stepper(R.string.style_gaps_out, style, Style.KEYBAR_GAPS_OUT)
             Stepper(R.string.style_border_width, style, Style.KEYBAR_BORDER_WIDTH)
             Heading(R.string.style_system_bars)
@@ -284,7 +283,7 @@ private val STRIP_TEXTS =
 @Composable
 private fun BarFileOption(
     runtime: Runtime,
-    onAgent: (title: String, command: (bin: String) -> String) -> Unit,
+    onEdit: (dev.omalauncher.widgets.WidgetSpec) -> Unit,
     texts: BarTexts,
 ) {
     val spec = runtime.widgets.specs.firstOrNull { it.file.name == texts.file }
@@ -317,7 +316,7 @@ private fun BarFileOption(
         val labels = mapOf(BarAction.Edit to stringResource(R.string.style_keybar_edit), BarAction.Stock to stringResource(texts.backToStock))
         ChoicePopup(actions, null, BelowAnchorStart, onDismiss = close, onPick = { action ->
             when (action) {
-                BarAction.Edit -> spec?.let { onAgent("Edit ${it.name}") { bin -> editWidgetCommand(bin, it) } }
+                BarAction.Edit -> spec?.let { onEdit(it) }
                 BarAction.Stock -> if (spec == null) restore() else restoring = true
             }
         }, label = { labels.getValue(it) })

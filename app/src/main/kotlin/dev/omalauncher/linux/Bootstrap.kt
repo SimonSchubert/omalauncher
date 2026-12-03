@@ -1,6 +1,7 @@
 package dev.omalauncher.linux
 
 import android.content.Context
+import android.net.ConnectivityManager
 import android.system.ErrnoException
 import android.system.Os
 import android.system.OsConstants
@@ -34,6 +35,13 @@ import kotlin.concurrent.thread
 private const val TAG = "bootstrap"
 private const val ROOTFS_URL = "http://os.archlinuxarm.org/os/ArchLinuxARM-aarch64-latest.tar.gz"
 private const val TARBALL = "ArchLinuxARM-aarch64-latest.tar.gz"
+private const val ALPINE_TARBALL = "alpine-minirootfs-3.24.4-armv7.tar.gz"
+private const val ALPINE_REPO = "https://dl-cdn.alpinelinux.org/alpine/v3.24"
+private const val ALPINE_SHA256 = "2054061dafea7fe4cd38015701ee77119e780dd0382d0c32fad56986fe31b699"
+internal val ALPINE_PACKAGES = listOf(
+    "bash", "foot", "font-dejavu", "fontconfig", "xkbcli",
+    "dbus", "pulseaudio", "util-linux",
+)
 
 private const val NETWORK_TRIES = 3
 
@@ -89,9 +97,8 @@ enum class Stage(
 ) {
     Download(R.string.linux_stage_download),
     Extract(R.string.linux_stage_extract),
-    Configure(R.string.linux_stage_configure),
+    Configure(R.string.linux_step_configure),
     Packages(R.string.linux_stage_packages),
-    Agents(R.string.linux_stage_agents),
 }
 
 sealed interface LinuxState {
@@ -130,7 +137,6 @@ private class Step(
 class Bootstrap(
     private val context: Context,
     private val proot: Proot,
-    private val agents: AgentStore,
     private val pacman: Pacman,
     private val provisioner: Provisioner,
 ) {
@@ -145,22 +151,31 @@ class Bootstrap(
     val updates = _updates.asStateFlow()
 
     private val log = OutputTail(200)
-    private val journal = StepJournal(File(proot.filesDir, "rootfs-steps.json"))
+    private val alpine = proot.distro == LinuxDistro.Alpine
+    private val tarballName = if (alpine) ALPINE_TARBALL else TARBALL
+    private val tarballSpace = if (alpine) 4_000_000L else TARBALL_SPACE
+    private val systemSpace = if (alpine) 300_000_000L else SYSTEM_SPACE
+    private val downloadLabel = if (alpine) R.string.linux_alpine_download else R.string.linux_step_download
+    private val journal = StepJournal(File(proot.filesDir, if (alpine) "alpine-steps.json" else "rootfs-steps.json"))
 
-    private val choiceFile get() = File(proot.filesDir, "setup-agents")
-
-    val chosenAgents: List<Agent>
-        get() = runCatching { choiceFile.readLines() }.getOrDefault(emptyList()).mapNotNull { bin -> AGENTS.find { it.bin == bin } }
-
-    fun choose(picked: List<Agent>) {
-        proot.filesDir.mkdirs()
-        choiceFile.writeText(picked.joinToString("") { it.bin + "\n" })
-    }
+    private val choiceFile get() = File(proot.filesDir, if (alpine) "setup-alpine" else "setup-agents")
 
     private var stage = Stage.Download
     private var step = ""
 
-    private val steps =
+    private val steps = if (alpine) {
+        listOf(
+            Step("rootfs", Stage.Download, downloadLabel, network = true) { installRootfs() },
+            Step("alpine-etc-1", Stage.Configure, R.string.linux_step_configure, network = false) { configure() },
+            Step("forks-1", Stage.Configure, R.string.linux_step_forks, network = false, isDone = { journal.setupComplete }) { checkForks() },
+            Step("machine-id-1", Stage.Configure, R.string.linux_step_configure, network = false) { writeMachineId() },
+            Step("alpine-packages-1", Stage.Packages, R.string.linux_step_packages, network = true) {
+                writeResolvConf()
+                guest("apk update && apk add " + ALPINE_PACKAGES.joinToString(" "))
+            },
+            Step("keymap-1", Stage.Packages, R.string.linux_step_keymap, network = false, isDone = { proot.keymap.exists() }) { compileKeymap() },
+        )
+    } else {
         listOf(
             Step("rootfs", Stage.Download, R.string.linux_step_download, network = true) { installRootfs() },
             Step("etc-2", Stage.Configure, R.string.linux_step_configure, network = false) { configure() },
@@ -179,6 +194,7 @@ class Bootstrap(
             Step("keymap-1", Stage.Packages, R.string.linux_step_keymap, network = false, isDone = { proot.keymap.exists() }) { compileKeymap() },
             Step("cliamp-$CLIAMP_VERSION", Stage.Packages, R.string.linux_step_cliamp, network = true) { installCliamp() },
         )
+    }
 
     private fun Step.done() = isDone?.invoke() ?: (id in journal)
 
@@ -213,7 +229,7 @@ class Bootstrap(
                     Log.i(TAG, "setup cancelled")
                     return@withContext
                 }
-                Log.e(TAG, "setup failed", e)
+                Log.e(TAG, "setup failed: $e", e)
                 _state.value = LinuxState.Failed(stage, e.message ?: e.toString(), log.toList())
             }
         }
@@ -245,8 +261,9 @@ class Bootstrap(
         if (cancelled) throw CancellationException("cancelled")
     }
 
-    suspend fun install(picked: List<Agent>) {
-        choose(picked)
+    suspend fun install() {
+        proot.filesDir.mkdirs()
+        choiceFile.createNewFile()
         run()
     }
 
@@ -268,7 +285,7 @@ class Bootstrap(
                 provisioner.forgetAll()
                 choiceFile.delete()
                 proot.keymap.delete()
-                context.cacheDir.listFiles { f -> f.name.startsWith(TARBALL) }?.forEach { it.delete() }
+                context.cacheDir.listFiles { f -> f.name.startsWith(tarballName) }?.forEach { it.delete() }
                 log.clear()
                 cancelled = false
             }
@@ -288,7 +305,6 @@ class Bootstrap(
                 log.add(text(R.string.linux_log_step_failed, text(step.label), "${e.message}"))
             }
         }
-        installAgents()
         checkCancelled()
         journal.completeSetup()
     }
@@ -335,22 +351,6 @@ class Bootstrap(
             _updates.value = JobState.Idle
         }
 
-    private suspend fun installAgents() {
-        val chosen = chosenAgents
-        for (agent in chosen) {
-            if (agents.isInstalled(agent)) continue
-            checkCancelled()
-            try {
-                report(Stage.Agents, text(R.string.linux_step_agent, agent.name))
-                guest(agents.installScript(agent))
-                agents.onInstalled(agent)
-            } catch (e: IllegalStateException) {
-                log.add(text(R.string.linux_log_agent_failed, agent.name))
-            }
-        }
-        chosen.firstOrNull { agents.isInstalled(it) }?.let(agents::choose)
-    }
-
     private fun report(
         stage: Stage,
         step: String,
@@ -372,6 +372,14 @@ class Bootstrap(
                 throw if (e.outOfSpace()) outOfSpace(e) else e
             }
         try {
+            if (alpine) {
+                val digest = MessageDigest.getInstance("SHA-256")
+                DigestInputStream(tarball.inputStream(), digest).use { input ->
+                    val buffer = ByteArray(64 * 1024)
+                    while (input.read(buffer) != -1) checkCancelled()
+                }
+                check(digest.digest().hex() == ALPINE_SHA256) { "Alpine root filesystem SHA-256 mismatch" }
+            }
             extract(tarball)
         } catch (e: Exception) {
             if (e is NoRetry || e is CancellationException || e.outOfSpace()) {
@@ -392,19 +400,19 @@ class Bootstrap(
     }
 
     private fun outOfSpace(e: Exception) =
-        NoRetry(text(R.string.linux_error_out_of_space, gigabytes(TARBALL_SPACE + SYSTEM_SPACE)), e)
+        NoRetry(text(R.string.linux_error_out_of_space, gigabytes(tarballSpace + systemSpace)), e)
 
     /** The server's "latest" moves: a download resumes only while If-Range says it's still the same file. */
     private fun obtainTarball(): File {
-        val external = context.getExternalFilesDir(null)?.let { File(it, TARBALL) }
+        val external = context.getExternalFilesDir(null)?.let { File(it, tarballName) }
         if (external != null && external.exists()) return external
-        val target = File(context.cacheDir, TARBALL)
+        val target = File(context.cacheDir, tarballName)
         if (target.exists()) return target
-        val partial = File(context.cacheDir, "$TARBALL.part")
-        val validator = File(context.cacheDir, "$TARBALL.version")
-        requireSpace(TARBALL_SPACE - (if (partial.exists()) partial.length() else 0L) + SYSTEM_SPACE)
-        report(Stage.Download, text(R.string.linux_step_download), 0f)
-        val conn = openHttp(ROOTFS_URL)
+        val partial = File(context.cacheDir, "$tarballName.part")
+        val validator = File(context.cacheDir, "$tarballName.version")
+        requireSpace(tarballSpace - (if (partial.exists()) partial.length() else 0L) + systemSpace)
+        report(Stage.Download, text(downloadLabel), 0f)
+        val conn = openHttp(if (alpine) "$ALPINE_REPO/releases/armv7/$tarballName" else ROOTFS_URL)
         connection = conn
         try {
             checkCancelled()
@@ -463,7 +471,7 @@ class Bootstrap(
         report(Stage.Extract, text(R.string.linux_step_extract_start), 0f)
         val root = proot.rootfs
         LauncherData.deleteTree(root)
-        requireSpace(SYSTEM_SPACE)
+        requireSpace(systemSpace)
         root.mkdirs()
         journal.reset()
         provisioner.forgetAll()
@@ -507,14 +515,24 @@ class Bootstrap(
             name.startsWith("usr/lib/modules/") ||
             name.startsWith("dev/")
 
+    private fun writeResolvConf() {
+        val connectivity = context.getSystemService(ConnectivityManager::class.java)
+        val properties = if (alpine) connectivity.getLinkProperties(connectivity.activeNetwork) else null
+        File(proot.rootfs, "etc/resolv.conf").apply {
+            delete()
+            writeText(LinuxDns.resolvConf(properties?.dnsServers.orEmpty(), properties?.domains))
+        }
+    }
+
     private fun configure() {
         val root = proot.rootfs
-        File(root, "etc/resolv.conf").apply {
-            delete()
-            writeText(LinuxDns.resolvConf(emptyList(), null))
-        }
+        writeResolvConf()
         File(root, "etc/hosts").writeText("127.0.0.1 localhost\n::1 localhost\n")
         File(root, "etc/locale.conf").writeText("LANG=C.UTF-8\n")
+        if (alpine) {
+            File(root, "etc/apk/repositories").writeText("$ALPINE_REPO/main\n$ALPINE_REPO/community\n")
+            return
+        }
         // The geo-balanced default mirror often lags behind; pacman falls through this list on 404s.
         File(root, "etc/pacman.d/mirrorlist").writeText(MIRRORS.joinToString("") { "Server = http://$it/\$arch/\$repo\n" })
         // pacman drops privileges and uses Landlock for downloads; neither works under proot.

@@ -35,13 +35,23 @@ class Pacman(
     val revision = mutableIntStateOf(0)
 
     /** `-Rns base` would take pacman and bash with it; pacman refuses to remove what something else requires. */
-    val core = CORE_PACKAGES + setOf("base", "archlinuxarm-keyring")
+    private val alpine = proot.distro == LinuxDistro.Alpine
+    val core = if (alpine) {
+        ALPINE_PACKAGES.toSet() + setOf("alpine-base", "alpine-baselayout", "alpine-keys", "alpine-release", "apk-tools", "busybox", "musl-utils")
+    } else {
+        CORE_PACKAGES + setOf("base", "archlinuxarm-keyring")
+    }
 
     private val localDb = File(proot.rootfs, "var/lib/pacman/local")
 
     suspend fun search(query: String): List<Package> =
         coroutineScope {
             val q = query.trim()
+            if (alpine) {
+                if (q.isEmpty()) return@coroutineScope emptyList()
+                val installed = alpinePackages("apk info -v").mapTo(HashSet()) { it.name }
+                return@coroutineScope alpinePackages("apk search --description -- ${shellQuote(q)}", installed).take(MAX_RESULTS)
+            }
             val aur = async { Aur.search(q) }
             val repos = searchRepos(q)
             val names = repos.mapTo(HashSet()) { it.name }
@@ -98,7 +108,12 @@ class Pacman(
         }
 
     suspend fun installed(): List<Package> =
-        withContext(Dispatchers.IO) {
+        if (alpine) {
+            val world = withContext(Dispatchers.IO) {
+                File(proot.rootfs, "etc/apk/world").readLines().map { it.takeWhile { ch -> ch !in "@<>=~" } }.toSet()
+            }
+            alpinePackages("apk info -v").filter { it.name in world }.map { it.copy(installed = true) }
+        } else withContext(Dispatchers.IO) {
             localDb
                 .listFiles()
                 .orEmpty()
@@ -122,13 +137,16 @@ class Pacman(
     }
 
     suspend fun install(pkg: Package) =
-        if (pkg.repo == AUR) {
+        if (alpine) {
+            run(pkg.name, R.string.linux_job_installing, installCommand(listOf(pkg.name)))
+        } else if (pkg.repo == AUR) {
             run(pkg.name, R.string.linux_job_building, "/usr/local/lib/aur/install.sh ${shellQuote(pkg.name)}")
         } else {
             run(pkg.name, R.string.linux_job_installing, pacmanInstall(listOf(pkg.name)))
         }
 
     fun managed(): List<Managed> {
+        if (alpine) return emptyList()
         val dir = File(proot.rootfs, "usr/local/lib/aur")
         return listOf(
             "install.sh" to File(dir, "install.sh"),
@@ -139,13 +157,26 @@ class Pacman(
         }
     }
 
-    suspend fun remove(name: String) = run(name, R.string.linux_job_removing, "pacman -Rns --noconfirm ${shellQuote(name)}")
+    suspend fun remove(name: String) = run(
+        name,
+        R.string.linux_job_removing,
+        if (alpine) "apk del -- ${shellQuote(name)}" else "pacman -Rns --noconfirm ${shellQuote(name)}",
+    )
+
+    fun installCommand(packages: List<String>) =
+        if (alpine) "apk add -- " + packages.joinToString(" ", transform = ::shellQuote) else pacmanInstall(packages)
+
+    private suspend fun alpinePackages(script: String, installed: Set<String> = emptySet()): List<Package> =
+        output(script).lineSequence().mapNotNull { line ->
+            val fields = ALPINE_PACKAGE.matchEntire(line)?.groupValues ?: return@mapNotNull null
+            Package(fields[1], fields[2], fields[3], null, fields[1] in installed)
+        }.toList()
 
     private val shell = GuestShell(proot)
 
     private suspend fun output(script: String): String =
         runCatching { shell.run(script, timeoutSeconds = 30).out }.getOrElse {
-            Log.w(TAG, "pacman query failed", it)
+            Log.w(TAG, "package query failed", it)
             ""
         }
 
@@ -164,6 +195,7 @@ class Pacman(
         private const val TAG = "pacman"
 
         private const val MAX_RESULTS = 100
+        private val ALPINE_PACKAGE = Regex("(.+)-([0-9][\\w.+~]*-r\\d+)(?: - (.*))?")
 
         /**
          * Deletes the local database entries a killed pacman left without a `desc` (#273), and returns their names.

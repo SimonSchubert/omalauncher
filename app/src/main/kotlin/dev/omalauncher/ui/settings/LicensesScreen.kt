@@ -44,7 +44,7 @@ import dev.omalauncher.ui.keyScrolled
  * MIT and BSD need the copyright line, [notice], next to the text. For proot and talloc, [source] is the offer of
  * source their licenses ask for.
  */
-private class Component(
+private data class Component(
     val name: String,
     @StringRes val use: Int,
     val license: String,
@@ -54,6 +54,8 @@ private class Component(
 )
 
 private const val APACHE = "apache-2.0"
+private const val ARMV7_PROOT_NOTICE =
+    "Copyright (C) 2015 STMicroelectronics. Termux PRoot 5.1.107.104 for ARM with its libtalloc.so.2 dependency renamed to libtalloc.so."
 
 // proot is built from Termux's source with our patches (patches/proot), talloc and libandroid-shmem
 // from their release sources (scripts/fetch-proot.sh); libproot.so and libtalloc.so are patched to need
@@ -68,7 +70,12 @@ private val COMPONENTS =
             "Copyright (C) 2015 STMicroelectronics. Built from Termux's 5.1.107.102 with omalauncher's patches; the binary's libtalloc.so.2 dependency is renamed to libtalloc.so.",
             "https://proot-me.github.io",
             source = "https://github.com/SimonSchubert/omalauncher/tree/main/patches/proot",
-        ),
+        ).let { proot ->
+            if (android.os.Process.is64Bit()) proot else proot.copy(
+                notice = ARMV7_PROOT_NOTICE,
+                source = "https://github.com/termux/proot/tree/v5.1.107.104",
+            )
+        },
         Component(
             "talloc",
             R.string.licenses_use_talloc,

@@ -222,22 +222,6 @@ refuses to start another until it's started again. The `linux_stopped`
 preference keeps it stopped across restarts; meanwhile the Wayland server and
 the bridges stay up, and whatever needs Linux opens its settings.
 
-## Speech
-
-`voice/Speech.kt` turns speech into text for Voice, the prompt bar and
-widgets' dictation. It listens with Parakeet (`Parakeet.kt`) when the user has
-downloaded it in the voice settings and the language is one of its 25;
-otherwise with the phone's recognizer: Google's on-device one first, then the
-default `RecognitionService`, then a "speak now" screen. Parakeet is NVIDIA's
-Parakeet TDT 0.6B v3 run by sherpa-onnx on the CPU: the launcher records the
-microphone itself, Silero VAD splits phrases and each is decoded whole, with
-the unfinished phrase decoded again for the live text. `ParakeetModel.kt`
-downloads its 670 MB (resumable, SHA-256 checked) into `noBackupFilesDir`.
-sherpa-onnx isn't on Maven: `scripts/fetch-sherpa.sh` builds its AAR from
-source into the gitignored `app/libs`, linked against onnxruntime's Android
-release. The model loads on a tap with the microphone
-already open, and stays loaded while Voice is in sight.
-
 ## Two builds
 
 The app has two build flavors. `foss` (GitHub releases, F-Droid, the default)
@@ -272,12 +256,6 @@ the other build can't ship, like Play's closed-source update library.
 Each recipe lists what a complete change touches. Tests go next to the code
 they cover, in `owl/src/test` or `app/src/test`.
 
-- **A coding agent**: an `Agent` entry in `linux/Agents.kt` (with an
-  `OwnInstaller` when mise has no package for it, like Hermes); its description
-  as `linux_agent_<id>` in every `strings_linux.xml`; an SVG in `art/icons/`,
-  turned into PNGs by `scripts/make-icons.sh`; an `activity-alias` in
-  `AndroidManifest.xml` so its window gets its own icon and label; a case in
-  `AgentsTest`. Voice talks to it only with an entry in `voice/AgentLink.kt`.
 - **OWL syntax, a node or a builtin**: the compiler in `lang/` (`Schema.kt`
   for what's allowed where, plus `SINCE` with the level, `Compiler.kt`,
   `Builtins.kt`); drawing in `widgets/render/`; state in

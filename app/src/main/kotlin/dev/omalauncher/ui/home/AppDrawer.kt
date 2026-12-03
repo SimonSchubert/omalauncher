@@ -136,7 +136,6 @@ internal class AppHandlers(
     val remove: (AndroidShortcut) -> Unit,
     val shortcuts: (AndroidApp) -> ShortcutMenu,
     val edit: (WidgetSpec) -> Unit,
-    val voice: (WidgetSpec) -> Unit,
     val share: (WidgetSpec) -> Unit,
     val removeOwl: (WidgetSpec) -> Unit,
 )
@@ -159,10 +158,10 @@ internal val AppHit.profileKind: String?
             else -> null
         }
 
-internal fun AppHit.actionWords(voice: Boolean = true): List<String> =
+internal fun AppHit.actionWords(): List<String> =
     when (this) {
         is AppHit.Linux -> listOf("pin")
-        is AppHit.Owl -> listOfNotNull("pin", "edit", if (voice) "voice" else null, "share", "remove")
+        is AppHit.Owl -> listOf("pin", "edit", "share", "remove")
         is AppHit.Android -> listOfNotNull("pin", "info", if (app.system) null else "uninstall")
         is AppHit.Shortcut -> listOf("pin", "remove")
     }
@@ -184,7 +183,6 @@ internal fun AppHit.act(
                 else -> {}
             }
         "edit" -> (this as? AppHit.Owl)?.let { handlers.edit(it.spec) }
-        "voice" -> (this as? AppHit.Owl)?.let { handlers.voice(it.spec) }
         "share" -> (this as? AppHit.Owl)?.let { handlers.share(it.spec) }
     }
 }

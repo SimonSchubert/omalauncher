@@ -81,8 +81,7 @@ import dev.omalauncher.ui.passesKeys
 @Composable
 fun ShareWidgetScreen(
     spec: WidgetSpec,
-    onPublish: (() -> Unit)?,
-    onCheck: () -> Unit,
+    canSubmitToStore: Boolean,
     onDismiss: () -> Unit,
 ) {
     val context = LocalContext.current
@@ -107,7 +106,6 @@ fun ShareWidgetScreen(
             if (text != null) {
                 FlowRow {
                     BracketAction(stringResource(if (showSource) R.string.store_hide_file else R.string.store_show_file), Palette.accent) { showSource = !showSource }
-                    if (showSource) BracketAction(stringResource(R.string.store_check_secrets), Palette.accent, onClick = onCheck)
                 }
                 if (showSource) {
                     CodeBlock(text)
@@ -196,7 +194,7 @@ fun ShareWidgetScreen(
                 }
             }
 
-            if (onPublish != null) {
+            if (canSubmitToStore) {
                 Spacer(Modifier.height(16.dp))
                 BasicText(stringResource(R.string.store_in_store), style = Mono.copy(color = Palette.accent, fontSize = TextSize.Title))
                 BasicText(
@@ -204,8 +202,6 @@ fun ShareWidgetScreen(
                     style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small),
                 )
                 if (text != null) StoreIssue(spec, text)
-                BasicText(stringResource(R.string.store_pr_info), style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small))
-                BracketAction(stringResource(R.string.store_create_pr), Palette.accent, onClick = onPublish)
             }
         }
     }

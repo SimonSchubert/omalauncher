@@ -49,10 +49,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.res.stringResource
 import dev.omalauncher.R
-import dev.omalauncher.linux.AGENTS
-import dev.omalauncher.linux.Agent
 import androidx.compose.runtime.rememberCoroutineScope
 import dev.omalauncher.Runtime
+import dev.omalauncher.linux.LinuxDistro
 import dev.omalauncher.linux.LinuxState
 import dev.omalauncher.linux.Stage
 import dev.omalauncher.theme.BundledTheme
@@ -77,8 +76,6 @@ import dev.omalauncher.ui.takesPassedKeys
 internal fun SetupScreen(runtime: Runtime) {
     val themes = runtime.themes
     var linux by rememberSaveable { mutableStateOf(false) }
-    // Claude Code first, like Omarchy's default agent.
-    var picked by rememberSaveable { mutableStateOf(listOf(AGENTS.first().bin)) }
     var started by remember { mutableStateOf(false) }
     val install = rememberLinuxInstall(runtime)
     var error by remember { mutableStateOf<String?>(null) }
@@ -104,7 +101,7 @@ internal fun SetupScreen(runtime: Runtime) {
                 if (started) {
                     ThemeDownloadProgress(themes.choices.firstOrNull { it.name == themes.picked }?.title?.lowercase() ?: themes.picked, error, onRetry = ::fetchTheme, onSkip = runtime::finishWelcome)
                 } else {
-                    Welcome(themes, pickedFocus, linux, { linux = !linux }, picked) { bin -> picked = if (bin in picked) picked - bin else picked + bin }
+                    Welcome(themes, pickedFocus, linux, runtime.supportsLinux, runtime.proot.distro == LinuxDistro.Alpine) { linux = !linux }
                 }
             }
         }
@@ -113,7 +110,7 @@ internal fun SetupScreen(runtime: Runtime) {
                 Appear(3) {
                     StartButton(linux) {
                         started = true
-                        if (linux) install(picked)
+                        if (linux && runtime.supportsLinux) install()
                         fetchTheme()
                     }
                 }
@@ -138,9 +135,9 @@ private fun Welcome(
     themes: ThemeStore,
     pickedFocus: FocusRequester,
     linux: Boolean,
+    supportsLinux: Boolean,
+    alpine: Boolean,
     onToggleLinux: () -> Unit,
-    picked: List<String>,
-    onToggle: (String) -> Unit,
 ) {
     Appear(0) {
         Column {
@@ -148,7 +145,7 @@ private fun Welcome(
             BasicText(stringResource(R.string.linux_welcome_title), style = Mono.copy(fontSize = TextSize.Large))
             Spacer(Modifier.height(10.dp))
             BasicText(
-                stringResource(R.string.linux_welcome_body),
+                stringResource(if (alpine) R.string.linux_alpine_offer else R.string.linux_welcome_body),
                 style = Mono.copy(color = Subtle, lineHeight = 20.sp),
             )
         }
@@ -164,33 +161,16 @@ private fun Welcome(
         ThemeStrip(themes, pickOnFocus = true, pickedFocus = pickedFocus)
     }
     Spacer(Modifier.height(32.dp))
-    Appear(2) {
+    if (supportsLinux) Appear(2) {
         Column {
             Label(stringResource(R.string.linux_welcome_linux))
             Spacer(Modifier.height(12.dp))
-            Choice(stringResource(R.string.linux_welcome_choice), stringResource(R.string.linux_welcome_choice_detail), linux, onToggleLinux)
-            if (linux) {
-                Spacer(Modifier.height(24.dp))
-                AgentPicker(picked, onToggle)
-            }
-        }
-    }
-}
-
-@Composable
-internal fun AgentPicker(
-    picked: List<String>,
-    onToggle: (String) -> Unit,
-) {
-    Column {
-        Label(stringResource(R.string.linux_agents_label))
-        BasicText(
-            stringResource(R.string.linux_agents_hint),
-            Modifier.padding(top = 4.dp, bottom = 14.dp),
-            style = Mono.copy(color = Subtle, fontSize = TextSize.Small),
-        )
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            for (agent in AGENTS) Choice(agent.name, stringResource(agent.description), agent.bin in picked) { onToggle(agent.bin) }
+            Choice(
+                stringResource(if (alpine) R.string.linux_alpine else R.string.linux_welcome_choice),
+                if (alpine) stringResource(R.string.linux_alpine_offer) else stringResource(R.string.linux_welcome_choice_detail),
+                linux,
+                onToggleLinux,
+            )
         }
     }
 }
@@ -302,7 +282,6 @@ internal fun PrimaryButton(
 @Composable
 internal fun LinuxProgress(
     state: LinuxState,
-    agents: List<Agent>,
     onRetry: () -> Unit,
     onCancel: (() -> Unit)?,
 ) {
@@ -315,7 +294,7 @@ internal fun LinuxProgress(
         style = Mono.copy(fontSize = TextSize.Large, color = if (failed != null) Palette.red else Palette.foreground),
     )
     Spacer(Modifier.height(24.dp))
-    val stages = Stage.entries.filter { it != Stage.Agents || agents.isNotEmpty() }
+    val stages = Stage.entries
     Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
         for (stage in stages) {
             val status =
@@ -326,7 +305,7 @@ internal fun LinuxProgress(
                     else -> StageStatus.Running
                 }
             StageRow(
-                label = if (stage == Stage.Agents) stringResource(R.string.linux_stage_agents_named, agents.joinToString { it.name }) else stringResource(stage.label),
+                label = stringResource(stage.label),
                 status = status,
                 detail = working?.takeIf { stage == current }?.step ?: failed?.takeIf { stage == current }?.message,
                 progress = working?.takeIf { stage == current }?.progress,

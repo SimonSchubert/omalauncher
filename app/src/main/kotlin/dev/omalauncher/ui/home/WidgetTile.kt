@@ -62,7 +62,6 @@ internal fun WidgetTile(
     needs: List<String>,
     install: WidgetEngine.Install?,
     onInstall: () -> Unit,
-    onFix: (String) -> Unit,
     waitsForLinux: LinuxPhase? = null,
     onInstallLinux: () -> Unit = {},
     keyboard: Float = 0f,
@@ -91,10 +90,7 @@ internal fun WidgetTile(
                     WidgetEngine.Install.Running -> BasicText(stringResource(R.string.home_installing), style = Mono.copy(color = Palette.accent))
                     is WidgetEngine.Install.Failed -> {
                         BasicText(install.log.lines().lastOrNull { it.isNotBlank() }.orEmpty(), style = Mono.copy(color = Palette.red, fontSize = TextSize.Small), maxLines = 2)
-                        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                            TileButton(stringResource(R.string.home_retry), Palette.accent, onInstall)
-                            TileButton(stringResource(R.string.home_fix_with_agent), Palette.muted) { onFix(install.log) }
-                        }
+                        TileButton(stringResource(R.string.home_retry), Palette.accent, onInstall)
                     }
                     null -> TileButton(stringResource(R.string.home_install), Palette.accent, onInstall)
                 }

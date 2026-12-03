@@ -13,6 +13,7 @@ import dev.omalauncher.linux.shellQuote
 import dev.omalauncher.ui.Palette
 import dev.omalauncher.ui.files.EditorHome
 import dev.omalauncher.ui.files.EditorScreen
+import java.io.File
 
 /** `omarchy-edit` waits on its reply FIFO until the file closes, which is what makes `git commit` wait for the message. */
 class EditorActivity : InstantActivity() {
@@ -21,14 +22,20 @@ class EditorActivity : InstantActivity() {
     override fun create(savedInstanceState: Bundle?) {
         val path = intent.data?.path?.takeIf { it.startsWith('/') }
         intent.getStringExtra(EXTRA_DONE)?.let(waiting::add)
-        if (!runtime.bootstrap.wanted) return close()
+        val widgetFile = if (intent.data?.scheme == "widget") {
+            val file = path?.removePrefix("/") ?: return close()
+            if (file.contains('/') || !file.endsWith(".owl")) return close()
+            File(runtime.widgets.dir, file).takeIf { it.isFile && it.canonicalFile.parentFile == runtime.widgets.dir.canonicalFile }
+                ?: return close()
+        } else null
+        if (widgetFile == null && !runtime.bootstrap.wanted) return close()
         val name = path?.substringAfterLast('/') ?: getString(R.string.editor_title)
         setTaskDescription(ActivityManager.TaskDescription(name, null, Palette.background.toArgb()))
         setInstantContent {
             if (path == null) {
                 EditorHome(runtime, onExit = ::close)
             } else {
-                EditorScreen(runtime, path, onFallback = { fallBack(path) }, onExit = ::close)
+                EditorScreen(runtime, path, onFallback = { if (widgetFile == null) fallBack(path) else close() }, onExit = ::close, widgetFile = widgetFile)
             }
         }
     }
@@ -75,6 +82,10 @@ class EditorActivity : InstantActivity() {
 
     companion object {
         private const val EXTRA_DONE = "done"
+
+        fun widgetIntent(context: Context, name: String): Intent =
+            Intent(context, EditorActivity::class.java)
+                .setData(Uri.Builder().scheme("widget").appendPath(name).build())
 
         fun intent(
             context: Context,

@@ -288,4 +288,9 @@
     <string name="link_paused">مکث شده. تا ادامه ندهید، هیچ دستگاهی به این دستگاه نمی‌رسد و این دستگاه هم از هیچ‌کدام پیروی نمی‌کند.</string>
     <string name="link_activity">فعالیت</string>
     <string name="link_activity_none">هنوز چیزی نیست</string>
+    <string name="linux_arm64_required">لینوکس به نسخهٔ ۶۴ بیتی ARM اندروید نیاز دارد.</string>
+    <string name="linux_alpine">Alpine Linux</string>
+    <string name="linux_alpine_download">در حال بارگیری Alpine Linux</string>
+    <string name="linux_alpine_offer">Alpine Linux پایانه و بسته‌ها را از طریق apk فراهم می‌کند. بارگیری پایه حدود ۳ مگابایت است. برای نصب ۳۰۰ مگابایت فضای آزاد در نظر بگیرید.</string>
+    <string name="linux_alpine_unavailable">این نسخه محیط اجرای Linux برای ARMv7 را ندارد.</string>
 </resources>

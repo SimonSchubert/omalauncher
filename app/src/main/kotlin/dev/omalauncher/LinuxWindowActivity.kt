@@ -88,7 +88,7 @@ class LinuxWindowActivity : InstantActivity() {
                 closeInstantly()
             }
             val label = runtime.displayName(window.appId, window.title)
-            val appIcon = runtime.iconNamed(runtime.agentOf(window.appId, label)?.name ?: label)
+            val appIcon = runtime.iconNamed(label)
             LaunchedEffect(label, appIcon, Palette.accent) { describeTask(label, appIcon?.asAndroidBitmap()) }
         }
     }
@@ -121,7 +121,7 @@ class LinuxWindowActivity : InstantActivity() {
                     startTerminal(it)
                 }
             }
-            val appIcon = runtime.iconNamed(terminal.agent?.name ?: terminal.name)
+            val appIcon = runtime.iconNamed(terminal.name)
             LaunchedEffect(appIcon, Palette.accent) { describeTask(terminal.name, appIcon?.asAndroidBitmap()) }
         }
     }
