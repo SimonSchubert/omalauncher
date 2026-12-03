@@ -101,7 +101,13 @@ tasks.withType<Test>().configureEach {
 
 tasks.matching { it.name.matches(Regex("pre\\w*ReleaseBuild")) }.configureEach {
     val proot = file("src/main/jniLibs/arm64-v8a/libproot.so")
-    doFirst { check(proot.exists()) { "$proot is missing; run scripts/fetch-proot.sh" } }
+    val armv7 = listOf("libproot.so", "libproot-loader.so", "libtalloc.so", "libandroid-shmem.so")
+        .map { file("src/main/jniLibs/armeabi-v7a/$it") }
+    doFirst {
+        check(proot.isFile) { "$proot is missing; run scripts/fetch-proot.sh" }
+        val missing = armv7.filterNot { it.isFile }
+        check(missing.isEmpty()) { "$missing are missing; run python3 scripts/fetch-proot-armv7.py" }
+    }
 }
 
 // Gitignored libraries don't follow a pull. CI lints a debug build without any.
