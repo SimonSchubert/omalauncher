@@ -21,6 +21,7 @@ import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.Modifier
@@ -71,7 +72,10 @@ object HallOfFame {
 }
 
 @Composable
-fun HallOfFameScreen(onDismiss: () -> Unit) {
+fun HallOfFameScreen(
+    posts: HallOfFamePosts,
+    onDismiss: () -> Unit,
+) {
     val context = LocalContext.current
     val empty = stringResource(R.string.hall_of_fame_empty)
     val offline = stringResource(R.string.hall_of_fame_offline)
@@ -91,11 +95,13 @@ fun HallOfFameScreen(onDismiss: () -> Unit) {
             .put("handle", HallOfFame.AUTHOR_HANDLE)
             .put("handleUrl", HallOfFame.AUTHOR_URL)
     var failed by remember { mutableStateOf(false) }
-    val page by produceState<String?>(null, config.toString()) {
+    LaunchedEffect(posts) { posts.refresh() }
+    val ids = remember(posts.ids == null) { posts.ids }
+    val page by produceState<String?>(null, config.toString(), ids) {
+        if (ids == null) return@produceState
         value =
             withContext(Dispatchers.IO) {
                 runCatching {
-                    val ids = HallOfFame.postIds(context.assetText(HallOfFame.LIST_ASSET))
                     context.assetText(HallOfFame.PAGE_ASSET).replaceFirst("{}</script>", config.put("ids", JSONArray(ids)).toString() + "</script>")
                 }.onFailure { Log.w(TAG, "no hall of fame page", it) }.getOrNull()
             }

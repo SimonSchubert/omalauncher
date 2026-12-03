@@ -392,7 +392,10 @@ private fun CommunityChips(
 ) {
     val context = LocalContext.current
     val stars = runtime.gitHubStars
-    LaunchedEffect(Unit) { stars.check() }
+    LaunchedEffect(Unit) {
+        stars.check()
+        runtime.hallOfFame.refresh()
+    }
     FlowRow(
         Modifier.fillMaxWidth().padding(top = 16.dp, bottom = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
