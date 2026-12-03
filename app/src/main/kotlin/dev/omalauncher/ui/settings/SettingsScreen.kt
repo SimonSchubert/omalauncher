@@ -10,6 +10,20 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import dev.omalauncher.net.GitHubStars
+import dev.omalauncher.system.openUrl
+import dev.omalauncher.ui.frame
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.ui.graphics.ColorFilter
+import dev.omalauncher.ui.Icons
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
@@ -75,6 +89,7 @@ fun SettingsScreen(
     onGestures: () -> Unit,
     onPermissions: () -> Unit,
     onComputers: () -> Unit,
+    onHallOfFame: () -> Unit,
 ) {
     val context = LocalContext.current
     val linux by runtime.bootstrap.state.collectAsState()
@@ -157,6 +172,7 @@ fun SettingsScreen(
             UpdatesBox(runtime, installed)
             if (installed) SetupUpdates(runtime)
             SettingsRows(rows)
+            CommunityChips(runtime, onHallOfFame)
         }
     }
 }
@@ -366,5 +382,43 @@ private fun ago(millis: Long): String {
         minutes < 60 -> stringResource(R.string.settings_minutes_ago, minutes)
         minutes < 48 * 60 -> stringResource(R.string.settings_hours_ago, minutes / 60)
         else -> stringResource(R.string.settings_days_ago, minutes / (24 * 60))
+    }
+}
+
+@Composable
+private fun CommunityChips(
+    runtime: Runtime,
+    onHallOfFame: () -> Unit,
+) {
+    val context = LocalContext.current
+    val stars = runtime.gitHubStars
+    LaunchedEffect(Unit) { stars.check() }
+    FlowRow(
+        Modifier.fillMaxWidth().padding(top = 16.dp, bottom = 8.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        CommunityChip(Icons.X, HallOfFame.AUTHOR_HANDLE) { context.openUrl(HallOfFame.AUTHOR_URL) }
+        CommunityChip(Icons.GitHub, "★ " + (stars.count?.let(GitHubStars::label) ?: "")) { context.openUrl(GitHubStars.REPO_URL) }
+        CommunityChip(Icons.X, stringResource(R.string.settings_hall_of_fame), onHallOfFame)
+    }
+}
+
+@Composable
+private fun CommunityChip(
+    icon: ImageVector,
+    label: String,
+    onClick: () -> Unit,
+) {
+    Row(
+        Modifier
+            .frame(1.dp, Palette.border, Color.Transparent, radius = 14.dp)
+            .clickable(onClick = onClick)
+            .padding(horizontal = 12.dp, vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Image(icon, null, Modifier.size(14.dp), colorFilter = ColorFilter.tint(Palette.foreground))
+        Spacer(Modifier.width(8.dp))
+        BasicText(label.trim(), style = Mono.copy(color = Palette.foreground, fontSize = TextSize.Small))
     }
 }

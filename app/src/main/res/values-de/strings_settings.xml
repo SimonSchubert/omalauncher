@@ -77,6 +77,10 @@
     <string name="settings_android_subtitle">die systemeinstellungen des smartphones</string>
     <string name="settings_licenses">lizenzen</string>
     <string name="settings_licenses_subtitle">open-source-software in Omalauncher</string>
+    <string name="settings_hall_of_fame">ruhmeshalle</string>
+    <string name="hall_of_fame_empty">noch keine posts</string>
+    <string name="hall_of_fame_offline">die posts von X konnten nicht geladen werden</string>
+    <string name="hall_of_fame_intro">eine handverlesene liste von home screens und coolen setups aus der community. willst du deins hier sehen? tagge %1$s auf X.</string>
 
     <!-- %1$s is what the running update does, like "upgrading packages". -->
     <string name="settings_system_updating">systemupdate: %1$s…</string>

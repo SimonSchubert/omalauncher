@@ -72,6 +72,10 @@
     <string name="settings_android_subtitle">スマートフォンのシステム設定</string>
     <string name="settings_licenses">ライセンス</string>
     <string name="settings_licenses_subtitle">Omalauncher に含まれるオープンソースソフトウェア</string>
+    <string name="settings_hall_of_fame">殿堂</string>
+    <string name="hall_of_fame_empty">まだ投稿はありません</string>
+    <string name="hall_of_fame_offline">X から投稿を読み込めませんでした</string>
+    <string name="hall_of_fame_intro">コミュニティのホーム画面やクールなセットアップを厳選したリストです。ここに載せたい方は X で %1$s をタグ付けしてください。</string>
 
     <string name="settings_system_updating">システムを更新中：%1$s…</string>
     <string name="settings_system_update_failed">システムアップデートが完了しませんでした</string>

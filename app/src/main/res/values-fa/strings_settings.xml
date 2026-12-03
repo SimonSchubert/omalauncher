@@ -82,6 +82,10 @@
     <string name="settings_android_subtitle">تنظیمات سیستم تلفن</string>
     <string name="settings_licenses">پروانه‌ها</string>
     <string name="settings_licenses_subtitle">نرم‌افزارهای متن‌باز در Omalauncher</string>
+    <string name="settings_hall_of_fame">تالار مشاهیر</string>
+    <string name="hall_of_fame_empty">هنوز پستی نیست</string>
+    <string name="hall_of_fame_offline">بارگیری پست‌ها از X ممکن نشد</string>
+    <string name="hall_of_fame_intro">فهرستی گزیده از صفحه‌های خانه و چیدمان‌های جالب جامعه. می‌خواهی مال تو هم اینجا باشد؟ %1$s را در X تگ کن.</string>
 
     <!-- %1$s is what the running update does, like "upgrading packages". -->
     <string name="settings_system_updating">به‌روزرسانی سیستم: ⁨%1$s⁩…</string>

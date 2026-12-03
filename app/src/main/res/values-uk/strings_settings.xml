@@ -75,6 +75,10 @@
     <string name="settings_android_subtitle">системні налаштування телефона</string>
     <string name="settings_licenses">ліцензії</string>
     <string name="settings_licenses_subtitle">програми з відкритим кодом в Omalauncher</string>
+    <string name="settings_hall_of_fame">зала слави</string>
+    <string name="hall_of_fame_empty">поки немає дописів</string>
+    <string name="hall_of_fame_offline">не вдалося завантажити дописи з X</string>
+    <string name="hall_of_fame_intro">добірка домашніх екранів і крутих сетапів від спільноти. хочеш потрапити сюди? познач %1$s у X.</string>
 
     <string name="settings_system_updating">оновлення системи: %1$s…</string>
     <string name="settings_system_update_failed">оновлення системи не завершилося</string>

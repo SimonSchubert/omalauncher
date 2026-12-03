@@ -74,6 +74,10 @@
     <string name="settings_android_subtitle">le impostazioni di sistema del telefono</string>
     <string name="settings_licenses">licenze</string>
     <string name="settings_licenses_subtitle">software open source in Omalauncher</string>
+    <string name="settings_hall_of_fame">hall of fame</string>
+    <string name="hall_of_fame_empty">ancora nessun post</string>
+    <string name="hall_of_fame_offline">impossibile caricare i post da X</string>
+    <string name="hall_of_fame_intro">una selezione di schermate home e setup fighi della community. vuoi il tuo qui? tagga %1$s su X.</string>
 
     <string name="settings_system_updating">aggiornamento del sistema: %1$s…</string>
     <string name="settings_system_update_failed">un aggiornamento del sistema non è stato completato</string>

@@ -74,6 +74,10 @@
     <string name="settings_android_subtitle">la configuración del sistema del teléfono</string>
     <string name="settings_licenses">licencias</string>
     <string name="settings_licenses_subtitle">software de código abierto en Omalauncher</string>
+    <string name="settings_hall_of_fame">salón de la fama</string>
+    <string name="hall_of_fame_empty">todavía no hay publicaciones</string>
+    <string name="hall_of_fame_offline">no se pudieron cargar las publicaciones de X</string>
+    <string name="hall_of_fame_intro">una lista seleccionada de pantallas de inicio y setups geniales de la comunidad. ¿quieres que salga el tuyo? etiqueta a %1$s en X.</string>
 
     <string name="settings_system_updating">actualizando el sistema: %1$s…</string>
     <string name="settings_system_update_failed">una actualización del sistema no terminó</string>

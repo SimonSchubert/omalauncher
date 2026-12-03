@@ -81,6 +81,10 @@
     <string name="settings_android_subtitle">cài đặt hệ thống của điện thoại</string>
     <string name="settings_licenses">giấy phép</string>
     <string name="settings_licenses_subtitle">phần mềm nguồn mở trong Omalauncher</string>
+    <string name="settings_hall_of_fame">đại sảnh danh vọng</string>
+    <string name="hall_of_fame_empty">chưa có bài đăng nào</string>
+    <string name="hall_of_fame_offline">không tải được bài đăng từ X</string>
+    <string name="hall_of_fame_intro">danh sách chọn lọc các màn hình chính và thiết lập thú vị từ cộng đồng. muốn của bạn có ở đây? hãy gắn thẻ %1$s trên X.</string>
 
     <!-- %1$s is what the running update does, like "upgrading packages". -->
     <string name="settings_system_updating">đang cập nhật hệ thống: %1$s…</string>

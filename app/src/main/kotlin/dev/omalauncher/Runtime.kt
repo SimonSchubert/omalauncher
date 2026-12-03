@@ -150,6 +150,7 @@ class Runtime(
     val launcherUpdates = LauncherUpdates(context)
 
     val announcements = dev.omalauncher.net.Announcements(context)
+    val gitHubStars = dev.omalauncher.net.GitHubStars(context)
     val gpu = Gpu(context, proot, pacman)
 
     private val dns = LinuxDns(context, proot.rootfs)

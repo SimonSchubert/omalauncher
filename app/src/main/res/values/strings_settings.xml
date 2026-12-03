@@ -83,6 +83,10 @@
     <string name="settings_android_subtitle">the phone\'s system settings</string>
     <string name="settings_licenses">licenses</string>
     <string name="settings_licenses_subtitle">open source software in Omalauncher</string>
+    <string name="settings_hall_of_fame">hall of fame</string>
+    <string name="hall_of_fame_empty">no posts yet</string>
+    <string name="hall_of_fame_offline">couldn\'t load the posts from X</string>
+    <string name="hall_of_fame_intro">a curated list of community home screens and cool setups. want yours here? tag %1$s on X.</string>
 
     <!-- %1$s is what the running update does, like "upgrading packages". -->
     <string name="settings_system_updating">updating the system: %1$s…</string>

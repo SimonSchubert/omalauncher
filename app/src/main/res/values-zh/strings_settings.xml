@@ -72,6 +72,10 @@
     <string name="settings_android_subtitle">手机的系统设置</string>
     <string name="settings_licenses">开源许可</string>
     <string name="settings_licenses_subtitle">Omalauncher 中的开源软件</string>
+    <string name="settings_hall_of_fame">名人堂</string>
+    <string name="hall_of_fame_empty">还没有帖子</string>
+    <string name="hall_of_fame_offline">无法从 X 加载帖子</string>
+    <string name="hall_of_fame_intro">精选的社区主屏幕和酷炫配置。想让你的也出现在这里？在 X 上标记 %1$s。</string>
 
     <string name="settings_system_updating">正在更新系统：%1$s…</string>
     <string name="settings_system_update_failed">系统更新没有完成</string>
