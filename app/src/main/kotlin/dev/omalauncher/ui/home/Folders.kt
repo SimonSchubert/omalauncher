@@ -204,7 +204,7 @@ internal fun FolderPanel(
             ) {
                 val style = Mono.copy(color = Palette.foreground, fontSize = TextSize.Item, textAlign = TextAlign.Center)
                 if (naming) {
-                    var text by remember(folder.key) { mutableStateOf(folder.name.orEmpty().let { TextFieldValue(it, TextRange(it.length)) }) }
+                    var text by remember(folder.key) { mutableStateOf(HomeFile.shownName(folder.name).orEmpty().let { TextFieldValue(it, TextRange(it.length)) }) }
                     val focus = remember { FocusRequester() }
                     var focused by remember { mutableStateOf(false) }
                     val focusManager = LocalFocusManager.current
