@@ -45,8 +45,9 @@ object AppLanguage {
     private const val KEY = "language"
 
     fun forAgents(): String? {
-        val phone = LocaleList.getDefault()
-        return forAgents(picked.value, (0 until phone.size()).map { phone[it].language })
+        val phone: LocaleList? = LocaleList.getDefault()
+        val languages = phone?.let { list -> (0 until list.size()).map { list[it].language } } ?: listOf(Locale.getDefault().language)
+        return forAgents(picked.value, languages)
     }
 
     internal fun forAgents(
