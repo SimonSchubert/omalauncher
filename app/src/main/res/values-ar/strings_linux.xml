@@ -308,7 +308,6 @@
     <string name="link_paused">متوقف مؤقتا. لا يصل أي جهاز إلى هذا الجهاز ولا يتبع هو أي جهاز حتى تستأنف.</string>
     <string name="link_activity">النشاط</string>
     <string name="link_activity_none">لا شيء بعد</string>
-    <string name="linux_arm64_required">يتطلب Linux إصدار Android بمعمارية ARM ‏64 بت.</string>
     <string name="linux_alpine">Alpine Linux</string>
     <string name="linux_alpine_download">جارٍ تنزيل Alpine Linux</string>
     <string name="linux_alpine_offer">يضيف Alpine Linux طرفية وحزمًا عبر apk. حجم التنزيل الأساسي نحو 3 ميغابايت. خصص 300 ميغابايت للتثبيت.</string>

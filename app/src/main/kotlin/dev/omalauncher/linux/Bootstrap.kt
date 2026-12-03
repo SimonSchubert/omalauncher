@@ -78,15 +78,6 @@ private const val CLIAMP_VERSION = "v2.3.0"
 private const val CLIAMP_URL = "https://github.com/bjarneo/cliamp/releases/download/$CLIAMP_VERSION/cliamp-linux-arm64"
 private const val CLIAMP_SHA256 = "827b4aa879feecab33ea621dc1460c60ffa765c210b5046d679ce5a4073d2b32"
 
-private val MIRRORS =
-    listOf(
-        "de.mirror.archlinuxarm.org",
-        "fl.us.mirror.archlinuxarm.org",
-        "eu.mirror.archlinuxarm.org",
-        "dk.mirror.archlinuxarm.org",
-        "mirror.archlinuxarm.org",
-    )
-
 /** Firmware and kernel modules are useless under proot; pacman never unpacks them. */
 private const val NO_EXTRACT = "NoExtract = usr/lib/firmware/* usr/lib/modules/*"
 
@@ -99,6 +90,7 @@ enum class Stage(
     Extract(R.string.linux_stage_extract),
     Configure(R.string.linux_step_configure),
     Packages(R.string.linux_stage_packages),
+    Agents(R.string.linux_stage_agents),
 }
 
 sealed interface LinuxState {
@@ -137,6 +129,7 @@ private class Step(
 class Bootstrap(
     private val context: Context,
     private val proot: Proot,
+    private val agents: AgentStore,
     private val pacman: Pacman,
     private val provisioner: Provisioner,
 ) {
@@ -159,6 +152,14 @@ class Bootstrap(
     private val journal = StepJournal(File(proot.filesDir, if (alpine) "alpine-steps.json" else "rootfs-steps.json"))
 
     private val choiceFile get() = File(proot.filesDir, if (alpine) "setup-alpine" else "setup-agents")
+
+    val chosenAgents: List<Agent>
+        get() = runCatching { choiceFile.readLines() }.getOrDefault(emptyList()).mapNotNull { bin -> AGENTS.find { it.bin == bin } }
+
+    fun choose(picked: List<Agent>) {
+        proot.filesDir.mkdirs()
+        choiceFile.writeText(picked.joinToString("") { it.bin + "\n" })
+    }
 
     private var stage = Stage.Download
     private var step = ""
@@ -190,7 +191,14 @@ class Bootstrap(
             Step("no-kernel-1", Stage.Configure, R.string.linux_step_no_kernel, network = false) {
                 guest("pacman -Rdd --noconfirm linux-aarch64 \$(pacman -Qq | grep ^linux-firmware); true")
             },
-            Step("packages-2", Stage.Packages, R.string.linux_step_packages, network = true) { guest(pacmanInstall(PACKAGES, refresh = true)) },
+            Step("packages-2", Stage.Packages, R.string.linux_step_packages, network = true) {
+                try {
+                    guest(pacmanInstall(PACKAGES, refresh = true))
+                } catch (e: IllegalStateException) {
+                    if (Mirrors.downloadFailed(log.toList())) Mirrors.rotate(proot.rootfs, log.toList())
+                    throw e
+                }
+            },
             Step("keymap-1", Stage.Packages, R.string.linux_step_keymap, network = false, isDone = { proot.keymap.exists() }) { compileKeymap() },
             Step("cliamp-$CLIAMP_VERSION", Stage.Packages, R.string.linux_step_cliamp, network = true) { installCliamp() },
         )
@@ -229,7 +237,7 @@ class Bootstrap(
                     Log.i(TAG, "setup cancelled")
                     return@withContext
                 }
-                Log.e(TAG, "setup failed: $e", e)
+                Log.e(TAG, "setup failed", e)
                 _state.value = LinuxState.Failed(stage, e.message ?: e.toString(), log.toList())
             }
         }
@@ -261,9 +269,13 @@ class Bootstrap(
         if (cancelled) throw CancellationException("cancelled")
     }
 
-    suspend fun install() {
-        proot.filesDir.mkdirs()
-        choiceFile.createNewFile()
+    suspend fun install(picked: List<Agent>) {
+        if (alpine) {
+            proot.filesDir.mkdirs()
+            choiceFile.createNewFile()
+        } else {
+            choose(picked)
+        }
         run()
     }
 
@@ -306,6 +318,7 @@ class Bootstrap(
             }
         }
         checkCancelled()
+        if (!alpine) installAgents()
         journal.completeSetup()
     }
 
@@ -350,6 +363,22 @@ class Bootstrap(
             }
             _updates.value = JobState.Idle
         }
+
+    private suspend fun installAgents() {
+        val chosen = chosenAgents
+        for (agent in chosen) {
+            if (agents.isInstalled(agent)) continue
+            checkCancelled()
+            try {
+                report(Stage.Agents, text(R.string.linux_step_agent, agent.name))
+                guest(agents.installScript(agent))
+                agents.onInstalled(agent)
+            } catch (e: IllegalStateException) {
+                log.add(text(R.string.linux_log_agent_failed, agent.name))
+            }
+        }
+        chosen.firstOrNull { agents.isInstalled(it) }?.let(agents::choose)
+    }
 
     private fun report(
         stage: Stage,
@@ -533,8 +562,7 @@ class Bootstrap(
             File(root, "etc/apk/repositories").writeText("$ALPINE_REPO/main\n$ALPINE_REPO/community\n")
             return
         }
-        // The geo-balanced default mirror often lags behind; pacman falls through this list on 404s.
-        File(root, "etc/pacman.d/mirrorlist").writeText(MIRRORS.joinToString("") { "Server = http://$it/\$arch/\$repo\n" })
+        File(root, Mirrors.PATH).writeText(Mirrors.mirrorlist(Mirrors.ordered(Mirrors.country(context))))
         // pacman drops privileges and uses Landlock for downloads; neither works under proot.
         // Its low-speed timeout aborts big packages on slow phone connections, every retry.
         val conf = File(root, "etc/pacman.conf")

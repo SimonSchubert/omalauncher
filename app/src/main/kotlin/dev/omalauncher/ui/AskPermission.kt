@@ -51,18 +51,25 @@ fun rememberAskPermission(
     permission: String,
     settings: Intent? = null,
     then: (Boolean) -> Unit = {},
+): () -> Unit = rememberAskPermissions(listOf(permission), settings, then)
+
+@Composable
+fun rememberAskPermissions(
+    permissions: List<String>,
+    settings: Intent? = null,
+    then: (Boolean) -> Unit = {},
 ): () -> Unit {
     val activity = LocalActivity.current ?: return {}
-    val refusals = remember(permission) { Refusals(activity, permission) { settings ?: appDetails(activity) } }
+    val refusals = remember(permissions) { permissions.map { Refusals(activity, it) { settings ?: appDetails(activity) } } }
     val answered by rememberUpdatedState(then)
     val launcher =
-        rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-            answered(granted)
-            refusals.answered(granted)
+        rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { results ->
+            answered(permissions.all { results[it] == true })
+            refusals.firstOrNull { results[it.permission] != true }?.answered(false)
         }
     return {
-        refusals.asking()
-        launcher.launch(permission)
+        refusals.forEach { it.asking() }
+        launcher.launch(permissions.toTypedArray())
     }
 }
 
@@ -71,7 +78,7 @@ fun appDetails(context: Context): Intent =
 
 private class Refusals(
     private val activity: Activity,
-    private val permission: String,
+    val permission: String,
     /** Made only when needed: the activity has no package name yet when this is made. */
     private val settings: () -> Intent?,
 ) {
@@ -113,13 +120,11 @@ internal object RestrictedSettings {
     private val CONFIRMED = setOf(Manifest.permission.READ_SMS, Manifest.permission.SEND_SMS, Manifest.permission.RECEIVE_SMS)
 
     @SuppressLint("InlinedApi")
-    private val SIDELOADED = setOf(PackageInstaller.PACKAGE_SOURCE_LOCAL_FILE, PackageInstaller.PACKAGE_SOURCE_DOWNLOADED_FILE)
-
     fun blocks(
         permission: String,
         sdk: Int,
         source: Int?,
-    ): Boolean = permission in CONFIRMED && sdk >= Build.VERSION_CODES.VANILLA_ICE_CREAM && source in SIDELOADED
+    ): Boolean = permission in CONFIRMED && sdk >= Build.VERSION_CODES.VANILLA_ICE_CREAM && source != PackageInstaller.PACKAGE_SOURCE_STORE
 
     fun source(context: Context): Int? =
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
@@ -132,6 +137,7 @@ internal object RestrictedSettings {
 class WidgetAsks(
     activity: ComponentActivity,
 ) {
+    private val mic = AskPermission(activity, Manifest.permission.RECORD_AUDIO)
     private val place = AskPermission(activity, Manifest.permission.ACCESS_COARSE_LOCATION, orSettings = true)
     private val calendar = AskPermission(activity, Manifest.permission.READ_CALENDAR, orSettings = true)
 
@@ -149,6 +155,7 @@ class WidgetAsks(
     private val bluetooth = AskPermission(activity, Manifest.permission.BLUETOOTH_CONNECT, orSettings = true)
 
     fun resumed(runtime: Runtime) {
+        runtime.dictation.askMic = mic::ask
         runtime.location.ask = place::ask
         runtime.location.recheck()
         runtime.calendar.ask = calendar::ask
@@ -185,6 +192,7 @@ class WidgetAsks(
     }
 
     fun paused(runtime: Runtime) {
+        runtime.dictation.askMic = null
         runtime.location.ask = null
         runtime.calendar.ask = null
         runtime.widgets.airpods.ask = null

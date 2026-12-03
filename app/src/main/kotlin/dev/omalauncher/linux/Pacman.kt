@@ -138,7 +138,7 @@ class Pacman(
 
     suspend fun install(pkg: Package) =
         if (alpine) {
-            run(pkg.name, R.string.linux_job_installing, installCommand(listOf(pkg.name)))
+            run(pkg.name, R.string.linux_job_installing, "apk add -- ${shellQuote(pkg.name)}")
         } else if (pkg.repo == AUR) {
             run(pkg.name, R.string.linux_job_building, "/usr/local/lib/aur/install.sh ${shellQuote(pkg.name)}")
         } else {
@@ -162,9 +162,6 @@ class Pacman(
         R.string.linux_job_removing,
         if (alpine) "apk del -- ${shellQuote(name)}" else "pacman -Rns --noconfirm ${shellQuote(name)}",
     )
-
-    fun installCommand(packages: List<String>) =
-        if (alpine) "apk add -- " + packages.joinToString(" ", transform = ::shellQuote) else pacmanInstall(packages)
 
     private suspend fun alpinePackages(script: String, installed: Set<String> = emptySet()): List<Package> =
         output(script).lineSequence().mapNotNull { line ->

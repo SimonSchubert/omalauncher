@@ -47,6 +47,7 @@ fun SharedWidgetScreen(
     engine: WidgetEngine,
     link: String,
     page: Int,
+    onReview: (path: String) -> Unit,
     onDismiss: () -> Unit,
 ) {
     val scope = rememberCoroutineScope()
@@ -138,6 +139,11 @@ fun SharedWidgetScreen(
             if (showSource) {
                 CodeBlock(shared.text)
             }
+            BasicText(
+                stringResource(R.string.store_review_with_agent),
+                Modifier.clickable { scope.launch { onReview(engine.saveForReview(shared)) } }.padding(vertical = 6.dp),
+                style = Mono.copy(color = Palette.accent, fontSize = TextSize.Small),
+            )
         }
     }
 }

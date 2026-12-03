@@ -238,7 +238,6 @@
     <string name="link_paused">in pausa. nessun dispositivo raggiunge questo e questo non ne segue nessuno finché non riprendi.</string>
     <string name="link_activity">attività</string>
     <string name="link_activity_none">ancora niente</string>
-    <string name="linux_arm64_required">Linux richiede una versione di Android per ARM a 64 bit.</string>
     <string name="linux_alpine">Alpine Linux</string>
     <string name="linux_alpine_download">Download di Alpine Linux</string>
     <string name="linux_alpine_offer">Alpine Linux offre un terminale e pacchetti tramite apk. Il download di base è di circa 3 MB. Riserva 300 MB per l’installazione.</string>

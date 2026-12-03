@@ -237,13 +237,13 @@ internal fun SideRail(
         }
         if (side == HomeSide.Left) {
             Spacer(Modifier.width(EdgeGap))
-            PromptRail(state, side, alone)
+            PromptRail(runtime, state, side, alone)
             Spacer(Modifier.width(HomeGap))
             strip()
         } else {
             strip()
             Spacer(Modifier.width(HomeGap))
-            PromptRail(state, side, alone)
+            PromptRail(runtime, state, side, alone)
             Spacer(Modifier.width(EdgeGap))
         }
     }
@@ -251,12 +251,17 @@ internal fun SideRail(
 
 @Composable
 private fun PromptRail(
+    runtime: Runtime,
     state: LauncherState,
     side: HomeSide,
     alone: Boolean,
 ) {
+    val linux = linuxPhase(runtime) == LinuxPhase.Installed
+    val agent = runtime.agents.default
+    val opensVoice = rememberOpensVoice(runtime, agent, linux)
     val hints =
-        listOf(
+        listOfNotNull(
+            agent?.takeIf { linux }?.let { stringResource(R.string.home_prompt_hint_agent, it.bin) },
             stringResource(R.string.home_prompt_hint),
             stringResource(R.string.home_prompt_hint_short),
         )
@@ -288,5 +293,14 @@ private fun PromptRail(
                 Box(Modifier.padding(top = 2.dp).size(10.dp, line * 0.8f).background(Palette.accent))
             }
         }
+        Box(
+            Modifier
+                .size(PromptBarHeight)
+                .clickable {
+                    state.promptRequest = PromptRequest.Listen
+                    state.open()
+                },
+            contentAlignment = Alignment.Center,
+        ) { if (opensVoice) VoiceIcon(Palette.foreground) else MicIcon(Palette.foreground) }
     }
 }

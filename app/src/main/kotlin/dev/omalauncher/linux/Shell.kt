@@ -164,7 +164,14 @@ suspend fun Proot.trackedJob(
     val job: suspend () -> Pair<Boolean, OutputTail> = {
         withContext(Dispatchers.IO) {
             publish(JobState.Working(action, emptyList()))
-            runJob(script) { publish(JobState.Working(action, it)) }.also { (ok, tail) ->
+            val first = runJob(script) { publish(JobState.Working(action, it)) }
+            val result =
+                if (!first.first && Mirrors.downloadFailed(first.second.toList()) && Mirrors.rotate(rootfs, first.second.toList())) {
+                    runJob(script, first.second) { publish(JobState.Working(action, it)) }
+                } else {
+                    first
+                }
+            result.also { (ok, tail) ->
                 publish(if (ok) JobState.Idle else JobState.Failed(tail.toList()))
             }
         }

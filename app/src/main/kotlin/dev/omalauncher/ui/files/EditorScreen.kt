@@ -70,7 +70,6 @@ import androidx.compose.ui.unit.dp
 import dev.omalauncher.R
 import dev.omalauncher.Runtime
 import dev.omalauncher.linux.GuestFs
-import java.io.File
 import dev.omalauncher.linux.shellQuote
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -127,15 +126,14 @@ fun EditorScreen(
     path: String,
     onFallback: () -> Unit,
     onExit: () -> Unit,
-    widgetFile: File? = null,
 ) {
     val context = LocalContext.current
     val resources = LocalResources.current
     val fs = runtime.proot.guestFs
     val loaded by produceState<Result<EditorFile>?>(null, path) {
-        value = withContext(Dispatchers.IO) { runCatching { readEditorFile(widgetFile ?: fs.host(path)) } }
+        value = withContext(Dispatchers.IO) { runCatching { readEditorFile(fs.host(path)) } }
     }
-    if (widgetFile == null) LaunchedEffect(path) { EditorPrefs(context).opened(path) }
+    LaunchedEffect(path) { EditorPrefs(context).opened(path) }
     when (val file = loaded?.getOrNull()) {
         null ->
             loaded?.exceptionOrNull()?.let { error ->
@@ -144,7 +142,7 @@ fun EditorScreen(
                     onExit()
                 }
             }
-        is EditorFile.Text -> EditorBody(runtime, fs.takeIf { widgetFile == null }, path, widgetFile, file, onExit)
+        is EditorFile.Text -> EditorBody(runtime, fs, path, file, onExit)
         EditorFile.TooBig, EditorFile.Binary -> LaunchedEffect(file) { onFallback() }
     }
 }
@@ -153,9 +151,8 @@ fun EditorScreen(
 @Composable
 private fun EditorBody(
     runtime: Runtime,
-    fs: GuestFs?,
+    fs: GuestFs,
     path: String,
-    widgetFile: File?,
     file: EditorFile.Text,
     onExit: () -> Unit,
 ) {
@@ -187,7 +184,7 @@ private fun EditorBody(
             withContext(Dispatchers.IO) {
                 runCatching {
                     // Written in place, so links, permissions and hard links stay as they were.
-                    val host = widgetFile ?: requireNotNull(fs).host(path)
+                    val host = fs.host(path)
                     host.parentFile?.mkdirs()
                     host.writeBytes(encodeEditorText(text, file.crlf))
                 }.exceptionOrNull()
@@ -268,16 +265,16 @@ private fun EditorBody(
                         PanelIcon(Icons.More, stringResource(R.string.files_more)) { menuOpen = true }
                         if (menuOpen) {
                             MenuPopup(
-                                listOfNotNull(
+                                listOf(
                                     stringResource(if (wrap) R.string.editor_no_wrap else R.string.editor_wrap) to {
                                         wrap = !wrap
                                         prefs.wrap = wrap
                                     },
-                                    fs?.let { guest -> stringResource(R.string.editor_show_in_files) to { runtime.openFiles(guest.parent(path)) } },
-                                    if (fs == null) null else stringResource(R.string.editor_open_in_micro) to {
+                                    stringResource(R.string.editor_show_in_files) to { runtime.openFiles(fs.parent(path)) },
+                                    stringResource(R.string.editor_open_in_micro) to {
                                         scope.launch {
                                             if (!dirty || save()) {
-                                                runtime.terminal("micro " + shellQuote(path), name)
+                                                runtime.terminal("micro ${shellQuote(path)}", name)
                                                 onExit()
                                             }
                                         }

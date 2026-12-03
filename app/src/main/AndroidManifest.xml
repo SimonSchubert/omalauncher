@@ -10,6 +10,8 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Speech input for the agent prompt bar; only recognized text reaches Linux. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <!-- Widgets' android.location, after a tap on location("request"): approximate only, and only while on screen. -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <!-- Widgets' android.calendar, only after a tap on calendar("request"). -->
@@ -56,6 +58,19 @@
         <intent>
             <action android:name="com.android.systemui.action.LAUNCH_SYSTEM_MEDIA_OUTPUT_DIALOG" />
         </intent>
+        <!-- Lets SpeechRecognizer find the phone's recognition service. -->
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
+        <!-- A speech app's own "speak now" screen, for one without a recognition service (FUTO Voice Input). -->
+        <intent>
+            <action android:name="android.speech.action.RECOGNIZE_SPEECH" />
+        </intent>
+        <!-- Lets TextToSpeech bind the phone's engine (the voice screen's replies). Google's was only visible as a
+             recognizer above; another default engine (Samsung's, eSpeak) wasn't, and Android fell back or said nothing. -->
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
     </queries>
 
     <application
@@ -93,6 +108,14 @@
             </intent-filter>
         </activity>
 
+        <!-- Opens a speech app's "speak now" screen for Speech and hands the words back; shows nothing itself. -->
+        <activity
+            android:name=".SpeakNowActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|density|uiMode"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity=""
+            android:theme="@style/Theme.Omalauncher.Dialog" />
         <!-- Android's file picker for `omalauncher pick` (PhoneBridge); shows nothing itself. -->
         <activity
             android:name=".PickActivity"
@@ -163,6 +186,154 @@
             android:label="btop"
             android:targetActivity=".LinuxWindowActivity" />
 
+        <!-- And each coding agent (Agent.windowAlias), with its logo: Recents shows the activity's icon too. -->
+        <activity-alias
+            android:name=".ClaudeWindow"
+            android:exported="false"
+            android:icon="@drawable/agent_claude"
+            android:label="Claude Code"
+            android:targetActivity=".LinuxWindowActivity" />
+
+        <activity-alias
+            android:name=".OpencodeWindow"
+            android:exported="false"
+            android:icon="@drawable/agent_opencode"
+            android:label="OpenCode"
+            android:targetActivity=".LinuxWindowActivity" />
+
+        <activity-alias
+            android:name=".CodexWindow"
+            android:exported="false"
+            android:icon="@drawable/agent_codex"
+            android:label="Codex"
+            android:targetActivity=".LinuxWindowActivity" />
+
+        <activity-alias
+            android:name=".GrokWindow"
+            android:exported="false"
+            android:icon="@drawable/agent_grok"
+            android:label="Grok"
+            android:targetActivity=".LinuxWindowActivity" />
+
+        <activity-alias
+            android:name=".CopilotWindow"
+            android:exported="false"
+            android:icon="@drawable/agent_copilot"
+            android:label="GitHub Copilot"
+            android:targetActivity=".LinuxWindowActivity" />
+
+        <activity-alias
+            android:name=".CrushWindow"
+            android:exported="false"
+            android:icon="@drawable/agent_crush"
+            android:label="Crush"
+            android:targetActivity=".LinuxWindowActivity" />
+
+        <activity-alias
+            android:name=".CursorAgentWindow"
+            android:exported="false"
+            android:icon="@drawable/agent_cursor_agent"
+            android:label="Cursor CLI"
+            android:targetActivity=".LinuxWindowActivity" />
+
+        <activity-alias
+            android:name=".AgyWindow"
+            android:exported="false"
+            android:icon="@drawable/agent_agy"
+            android:label="Antigravity"
+            android:targetActivity=".LinuxWindowActivity" />
+
+        <activity-alias
+            android:name=".PiWindow"
+            android:exported="false"
+            android:icon="@drawable/agent_pi"
+            android:label="Pi"
+            android:targetActivity=".LinuxWindowActivity" />
+
+        <activity-alias
+            android:name=".HermesWindow"
+            android:exported="false"
+            android:icon="@drawable/agent_hermes"
+            android:label="Hermes"
+            android:targetActivity=".LinuxWindowActivity" />
+
+        <activity-alias
+            android:name=".OmpWindow"
+            android:exported="false"
+            android:icon="@drawable/agent_omp"
+            android:label="Oh My Pi"
+            android:targetActivity=".LinuxWindowActivity" />
+
+        <activity-alias
+            android:name=".OriWindow"
+            android:exported="false"
+            android:icon="@drawable/agent_ori"
+            android:label="Ori"
+            android:targetActivity=".LinuxWindowActivity" />
+
+        <activity-alias
+            android:name=".MuseWindow"
+            android:exported="false"
+            android:icon="@drawable/agent_muse"
+            android:label="Muse Code"
+            android:targetActivity=".LinuxWindowActivity" />
+
+        <activity-alias
+            android:name=".KimiWindow"
+            android:exported="false"
+            android:icon="@drawable/agent_kimi"
+            android:label="Kimi"
+            android:targetActivity=".LinuxWindowActivity" />
+
+        <activity-alias
+            android:name=".QwenWindow"
+            android:exported="false"
+            android:icon="@drawable/agent_qwen"
+            android:label="Qwen Code"
+            android:targetActivity=".LinuxWindowActivity" />
+
+        <activity-alias
+            android:name=".McodeWindow"
+            android:exported="false"
+            android:icon="@drawable/agent_mcode"
+            android:label="MiniMax Code"
+            android:targetActivity=".LinuxWindowActivity" />
+
+        <activity-alias
+            android:name=".KiroCliWindow"
+            android:exported="false"
+            android:icon="@drawable/agent_kiro_cli"
+            android:label="Kiro CLI"
+            android:targetActivity=".LinuxWindowActivity" />
+
+        <activity-alias
+            android:name=".KiloWindow"
+            android:exported="false"
+            android:icon="@drawable/agent_kilo"
+            android:label="Kilo"
+            android:targetActivity=".LinuxWindowActivity" />
+
+        <activity-alias
+            android:name=".DevinWindow"
+            android:exported="false"
+            android:icon="@drawable/agent_devin"
+            android:label="Devin CLI"
+            android:targetActivity=".LinuxWindowActivity" />
+
+        <activity-alias
+            android:name=".AmpWindow"
+            android:exported="false"
+            android:icon="@drawable/agent_amp"
+            android:label="Amp"
+            android:targetActivity=".LinuxWindowActivity" />
+
+        <activity-alias
+            android:name=".CommandcodeWindow"
+            android:exported="false"
+            android:icon="@drawable/agent_commandcode"
+            android:label="Command Code"
+            android:targetActivity=".LinuxWindowActivity" />
+
         <!-- One task per owl app, named after it; launched with its file name in the intent's data. -->
         <activity
             android:name=".OwlAppActivity"
@@ -186,6 +357,16 @@
             android:theme="@style/Theme.Omalauncher.Window"
             android:windowSoftInputMode="adjustResize" />
 
+        <activity
+            android:name=".VoiceActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|density|uiMode"
+            android:exported="false"
+            android:icon="@drawable/voice"
+            android:label="@string/activity_voice"
+            android:launchMode="singleTask"
+            android:resizeableActivity="true"
+            android:taskAffinity="${applicationId}.voice"
+            android:theme="@style/Theme.Omalauncher.Window" />
 
         <activity
             android:name=".SettingsActivity"

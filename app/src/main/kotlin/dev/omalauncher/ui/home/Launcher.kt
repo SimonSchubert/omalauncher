@@ -62,6 +62,10 @@ import dev.omalauncher.Runtime
 import dev.omalauncher.theme.Style
 import dev.omalauncher.theme.StyleStore
 import dev.omalauncher.widgets.HomeStore
+import dev.omalauncher.widgets.checkSecretsCommand
+import dev.omalauncher.widgets.editWidgetCommand
+import dev.omalauncher.widgets.publishWidgetCommand
+import dev.omalauncher.widgets.reviewSharedWidgetCommand
 import dev.omalauncher.widgets.render.Backdrop
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -177,7 +181,11 @@ private fun DesktopScreen(
                 shortcuts = { app -> shortcutMenu(runtime, app, page = { state.currentPage }, onOpen = state::closeNow, onPinned = state::close) },
                 edit = { spec ->
                     state.closeNow()
-                    runtime.editWidget(spec)
+                    state.withAgent(runtime, "Edit ${spec.name}") { editWidgetCommand(it, spec) }
+                },
+                voice = { spec ->
+                    state.closeNow()
+                    runtime.editByVoice(spec)
                 },
                 share = { spec ->
                     state.closeNow()
@@ -333,13 +341,27 @@ private fun ThemesOverlay(
             runtime.widgets,
             link,
             state.currentPage,
+            onReview = { path -> state.withAgent(runtime, "Review widget") { reviewSharedWidgetCommand(it, path) } },
             onDismiss = { state.shared = null },
         )
     }
     state.sharing?.let { spec ->
         ShareWidgetScreen(
             spec,
-            canSubmitToStore = runtime.widgets.isOwnWidget(spec),
+            // Only your own: a widget from the store or from someone else isn't yours to submit.
+            onPublish =
+                if (!runtime.widgets.isOwnWidget(spec)) {
+                    null
+                } else {
+                    {
+                        state.sharing = null
+                        state.withAgent(runtime, "Publish ${spec.name}") { publishWidgetCommand(it, spec) }
+                    }
+                },
+            onCheck = {
+                state.sharing = null
+                state.withAgent(runtime, "Check ${spec.name}") { checkSecretsCommand(it, spec) }
+            },
             onDismiss = { state.sharing = null },
         )
     }

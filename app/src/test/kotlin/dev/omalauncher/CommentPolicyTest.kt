@@ -80,7 +80,7 @@ object SourceComments {
     private val external =
         Regex(
             """^(Android|AOSP|Compose|Kotlin|JVM|JNI|Gradle|AGP|R8|Linux|proot|Wayland|Mesa|Vulkan|OpenGL|EGL|WebView|""" +
-                """Chromium|ICU|glibc|musl|bionic|Arch|pacman|ghostty|libghostty|Play|Samsung|Pixel|OEM)\b""",
+                """Chromium|ICU|glibc|musl|bionic|Arch|pacman|ghostty|libghostty|sherpa|Play|Samsung|Pixel|OEM)\b""",
         )
     private val directive = Regex("""^(SPDX-License-Identifier|Copyright|shellcheck |language=|noinspection|NOLINT|@formatter|-\*-)""")
     private val extensions = mapOf("kt" to Syntax.C, "kts" to Syntax.C, "c" to Syntax.C, "h" to Syntax.C, "sh" to Syntax.SHELL, "py" to Syntax.PYTHON)

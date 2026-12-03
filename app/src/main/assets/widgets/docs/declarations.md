@@ -140,6 +140,7 @@ widget "grok" {
   set up. If it fails, the tile offers **fix with agent**.
 - Names are package names, not program names (`dig` comes from `bind`). Find the owner of a
   program with `pacman -F dig` or `pacman -Qo $(command -v dig)`.
+  These package names apply to Arch Linux. On Alpine Linux, use apk in Terminal to install the programs a widget needs.
 - Base tools (coreutils, grep, sed, bash) are always there; declaring them is optional.
 - The launcher also reads the programs your fixed commands run. If one isn't installed and
   isn't covered by `requires`, `.errors/<file>.txt` gets a warning.

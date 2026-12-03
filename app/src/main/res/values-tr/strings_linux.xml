@@ -233,7 +233,6 @@
     <string name="link_paused">duraklatıldı. sen sürdürene kadar hiçbir cihaz buna ulaşamaz ve bu cihaz hiçbirini izlemez.</string>
     <string name="link_activity">etkinlik</string>
     <string name="link_activity_none">henüz yok</string>
-    <string name="linux_arm64_required">Linux, Android’in 64 bit ARM sürümünü gerektirir.</string>
     <string name="linux_alpine">Alpine Linux</string>
     <string name="linux_alpine_download">Alpine Linux indiriliyor</string>
     <string name="linux_alpine_offer">Alpine Linux, terminal ve apk ile paket yönetimi sunar. Temel indirme yaklaşık 3 MB boyutundadır. Kurulum için 300 MB ayırın.</string>

@@ -1,5 +1,6 @@
 package dev.omalauncher.theme
 
+import androidx.annotation.WorkerThread
 import dev.omalauncher.storage.LauncherData
 import android.system.Os
 import dev.omalauncher.linux.Proot
@@ -111,6 +112,7 @@ class GuestThemeConfig(
     }
 
     /** Live-recolors running foot terminals with OSC sequences, like omarchy-theme-set-foot. */
+    @WorkerThread
     fun recolorTerminals(theme: OmarchyTheme) {
         val c = footColors(theme.colors)
         val osc =

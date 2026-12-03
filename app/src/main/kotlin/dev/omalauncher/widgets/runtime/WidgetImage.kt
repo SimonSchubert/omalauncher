@@ -19,16 +19,19 @@ sealed interface WidgetImage {
     data class Raster(val bitmap: ImageBitmap) : WidgetImage
 
     class Vector(val picture: Picture) : WidgetImage {
-        val node: RenderNode by lazy {
-            RenderNode("svg").apply {
-                setPosition(0, 0, picture.width, picture.height)
-                try {
-                    beginRecording(picture.width, picture.height).drawPicture(picture)
-                } finally {
-                    endRecording()
+        private val recorded by lazy { RenderNode("svg").apply { setPosition(0, 0, picture.width, picture.height) } }
+
+        val node: RenderNode
+            get() =
+                recorded.apply {
+                    if (!hasDisplayList()) {
+                        try {
+                            beginRecording(picture.width, picture.height).drawPicture(picture)
+                        } finally {
+                            endRecording()
+                        }
+                    }
                 }
-            }
-        }
     }
 }
 

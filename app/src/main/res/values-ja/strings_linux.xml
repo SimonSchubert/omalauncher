@@ -228,7 +228,6 @@
     <string name="link_paused">一時停止中。再開するまで、どのデバイスもこのデバイスに接続できず、このデバイスも他のデバイスに従いません。</string>
     <string name="link_activity">アクティビティ</string>
     <string name="link_activity_none">まだありません</string>
-    <string name="linux_arm64_required">Linux には 64 ビット ARM 版の Android が必要です。</string>
     <string name="linux_alpine">Alpine Linux</string>
     <string name="linux_alpine_download">Alpine Linux をダウンロード中</string>
     <string name="linux_alpine_offer">Alpine Linux ではターミナルと apk パッケージが使えます。基本ダウンロードは約 3 MB です。インストールには 300 MB の空き容量を確保してください。</string>

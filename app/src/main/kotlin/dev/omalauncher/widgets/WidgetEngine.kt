@@ -20,7 +20,10 @@ import dev.omalauncher.system.AppLanguage
 import dev.omalauncher.BuildConfig
 import dev.omalauncher.storage.LauncherData
 import dev.omalauncher.Runtime
+import dev.omalauncher.linux.Agent
 import dev.omalauncher.linux.Proot
+import dev.omalauncher.linux.LinuxDistro
+import dev.omalauncher.linux.pacmanInstall
 import dev.omalauncher.linux.runJob
 import dev.omalauncher.ui.Palette
 import dev.omalauncher.theme.Style
@@ -387,6 +390,8 @@ class WidgetEngine(
         if (i >= 0) specs[i] = specs[i].onPage(page)
     }
 
+    private fun agentWidgetFile(agent: Agent) = "$AGENT_PREFIX${agent.bin}.owl"
+
     fun isAgentWidget(spec: WidgetSpec) = spec.file.name.startsWith(AGENT_PREFIX)
 
     private val bundledFiles by lazy {
@@ -399,17 +404,15 @@ class WidgetEngine(
             markets.none { m -> m.installed.values.any { i -> i.files.any { it.file == name } } }
     }
 
-    suspend fun createWidget(kind: OwlKind, page: Int?): File = withContext(Dispatchers.IO) {
-        val name = kind.name.lowercase()
-        dir.mkdirs()
-        val file = File.createTempFile("$name-", ".owl", dir)
-        page?.let { setPage(file.name, it) }
-        file.writeText("""
-            $name "New $name" {
-              Column { Text { text: "New $name" } }
-            }
-        """.trimIndent() + "\n")
-        file
+    fun hasAgentWidget(agent: Agent) = specs.any { it.file.name == agentWidgetFile(agent) }
+
+    suspend fun addAgentWidget(
+        agent: Agent,
+        page: Int,
+    ) = withContext(Dispatchers.IO) {
+        val name = agentWidgetFile(agent)
+        setPage(name, page)
+        File(dir, name).writeText(agentWidget(agent))
     }
 
     suspend fun addTerminalWidget(page: Int) =
@@ -430,6 +433,12 @@ class WidgetEngine(
         installDependenciesWhenLoaded(name)
         File(dir, name).writeText(shared.text)
     }
+
+    suspend fun saveForReview(shared: Shared): String =
+        withContext(Dispatchers.IO) {
+            File(dir, ".review").apply { mkdirs() }.resolve(shared.fileName).writeText(shared.forReview)
+            ".review/${shared.fileName}"
+        }
 
     fun installDependenciesWhenLoaded(fileName: String) {
         autoInstall += fileName
@@ -980,7 +989,7 @@ class WidgetEngine(
     }
 
     private suspend fun checkDependencies(specs: List<WidgetSpec>) {
-        if (!linux) return
+        if (!linux || proot.distro == LinuxDistro.Alpine) return
         val programs = specs.mapNotNull { it.program }
         val packages = programs.flatMap { it.requires["pacman"].orEmpty() }.distinct()
         val bins = programs.flatMap { it.programs }.distinct()
@@ -988,7 +997,7 @@ class WidgetEngine(
             missing.clear()
             return
         }
-        val out = runCatching { services.shells.run(DependencyCheck.script(packages, bins, proot.distro), 20).out }.getOrElse { return }
+        val out = runCatching { services.shells.run(DependencyCheck.script(packages, bins), 20).out }.getOrElse { return }
         val found = DependencyCheck.parse(out)
         val missingPkgs = found.packages
         val missingBins = found.programs
@@ -1015,7 +1024,7 @@ class WidgetEngine(
         if (packages.isEmpty() || installs[name] == Install.Running) return
         installs[name] = Install.Running
         scope.launch {
-            val (ok, tail) = runtime.pacman.lock.withLock { withContext(Dispatchers.IO) { proot.runJob(runtime.pacman.installCommand(packages)) } }
+            val (ok, tail) = runtime.pacman.lock.withLock { withContext(Dispatchers.IO) { proot.runJob(pacmanInstall(packages)) } }
             if (ok) installs.remove(name) else installs[name] = Install.Failed(tail.toString())
             checkDependencies(specs.toList())
         }
@@ -1040,8 +1049,11 @@ class WidgetEngine(
         }
     }
 
+    /** Agents run in a project of their own read only their own global file, which points at the guide. */
     fun guestManaged(): List<Managed> =
         listOf(Managed.text(File(proot.home, GUEST_GUIDE), Policy.Owned) { agentGuide(limits) }) +
+            listOf("AGENTS.md", "CLAUDE.md").map { Managed.text(File(proot.home, it), Policy.Seeded) { agentGuideCopy(limits) } } +
+            AGENT_GLOBAL_FILES.map { Managed.text(File(proot.home, it), Policy.Seeded) { AGENT_GLOBAL_POINTER } } +
             listOf("owl-check", "owl-send").map { bin ->
                 Managed.asset(context, "$bin.sh", File(proot.rootfs, "usr/local/bin/$bin"), Policy.Owned, executable = true)
             }
@@ -1072,6 +1084,18 @@ class WidgetEngine(
         const val GUEST_DIR = ".config/omalauncher/widgets"
 
         const val GUEST_GUIDE = ".config/omalauncher/AGENTS.md"
+
+        /** Global instructions of agents that don't read ~/AGENTS.md from a project of their own: Codex, OpenCode, Qwen Code. */
+        private val AGENT_GLOBAL_FILES = listOf(".codex/AGENTS.md", ".config/opencode/AGENTS.md", ".qwen/QWEN.md")
+
+        private val AGENT_GLOBAL_POINTER =
+            """
+            # omalauncher
+
+            This Linux runs inside an Android launcher, omalauncher, as Arch Linux ARM under proot. Before working on
+            the phone, its home screen, widgets or apps (`.owl` files), or on why something doesn't work in this Linux
+            (there is no systemd), read ~/$GUEST_GUIDE: the launcher keeps it up to date.
+            """.trimIndent() + "\n"
 
         private val AGENT_GUIDE =
             """
@@ -1157,5 +1181,12 @@ class WidgetEngine(
             """.trimIndent() + "\n"
 
         internal fun agentGuide(limits: BuildLimits) = AGENT_GUIDE + limits.guide
+
+        private fun agentGuideCopy(limits: BuildLimits) =
+            agentGuide(limits).replaceFirst(
+                "\n\n## This Linux",
+                "\n\nThe launcher keeps this file up to date until it's edited; ~/$GUEST_GUIDE always matches the installed " +
+                    "launcher, so where the two differ, that one is right.\n\n## This Linux",
+            )
     }
 }

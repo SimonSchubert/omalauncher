@@ -32,9 +32,10 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import dev.omalauncher.Runtime
-import dev.omalauncher.R
-import dev.omalauncher.linux.JobState
 import dev.omalauncher.linux.LinuxDistro
+import dev.omalauncher.R
+import dev.omalauncher.linux.AGENTS
+import dev.omalauncher.linux.JobState
 import dev.omalauncher.linux.LinuxState
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -68,10 +69,10 @@ fun LinuxScreen(
             when (val s = state) {
                 LinuxState.Checking -> BasicText(stringResource(R.string.settings_checking), style = Mono.copy(color = Palette.muted))
                 LinuxState.NotInstalled -> if (runtime.supportsLinux) InstallOffer(runtime) else BasicText(
-                    stringResource(if (runtime.proot.distro == LinuxDistro.Alpine) R.string.linux_alpine_unavailable else R.string.linux_arm64_required),
+                    stringResource(R.string.linux_alpine_unavailable),
                     style = Mono.copy(color = Palette.muted),
                 )
-                is LinuxState.Installing, is LinuxState.Failed -> LinuxProgress(s, runtime::retryLinux, runtime::cancelLinux.takeIf { runtime.bootstrap.cancellable })
+                is LinuxState.Installing, is LinuxState.Failed -> LinuxProgress(s, runtime.bootstrap.chosenAgents, runtime::retryLinux, runtime::cancelLinux.takeIf { runtime.bootstrap.cancellable })
                 LinuxState.Installed -> Installed(runtime)
                 LinuxState.Removing -> BasicText(stringResource(R.string.linux_removing), style = Mono.copy(color = Palette.accent))
             }
@@ -84,11 +85,11 @@ fun LinuxScreen(
  * moves home to a new task, away from the dialog.
  */
 @Composable
-fun rememberLinuxInstall(runtime: Runtime): () -> Unit {
+fun rememberLinuxInstall(runtime: Runtime): (List<String>) -> Unit {
     val context = LocalContext.current
     val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
-    return {
-        runtime.installLinux()
+    return { bins ->
+        runtime.installLinux(AGENTS.filter { it.bin in bins })
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
             !context.hasPermission(Manifest.permission.POST_NOTIFICATIONS)
         ) {
@@ -99,8 +100,9 @@ fun rememberLinuxInstall(runtime: Runtime): () -> Unit {
 
 @Composable
 private fun InstallOffer(runtime: Runtime) {
-    val install = rememberLinuxInstall(runtime)
+    var picked by rememberSaveable { mutableStateOf(listOf(AGENTS.first().bin)) }
     val alpine = runtime.proot.distro == LinuxDistro.Alpine
+    val install = rememberLinuxInstall(runtime)
     BasicText(stringResource(if (alpine) R.string.linux_alpine else R.string.linux_offer_title), style = Mono.copy(fontSize = TextSize.Large))
     Spacer(Modifier.height(8.dp))
     BasicText(
@@ -108,10 +110,11 @@ private fun InstallOffer(runtime: Runtime) {
         style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small),
     )
     Spacer(Modifier.height(16.dp))
-    PrimaryButton(stringResource(R.string.linux_install), Modifier.takesPassedKeys().passesKeys()) {
-        install()
+    PrimaryButton(if (alpine || picked.isEmpty()) stringResource(R.string.linux_install) else pluralStringResource(R.plurals.linux_install_with_agents, picked.size, picked.size), Modifier.takesPassedKeys().passesKeys()) {
+        install(if (alpine) emptyList() else picked)
     }
     Spacer(Modifier.height(24.dp))
+    if (!alpine) AgentPicker(picked) { bin -> picked = if (bin in picked) picked - bin else picked + bin }
 }
 
 @Composable

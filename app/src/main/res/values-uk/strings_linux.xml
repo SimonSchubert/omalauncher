@@ -243,7 +243,6 @@
     <string name="link_paused">на паузі. жоден пристрій не дістанеться до цього, і він ні за ким не стежить, доки не відновиш.</string>
     <string name="link_activity">активність</string>
     <string name="link_activity_none">поки нічого</string>
-    <string name="linux_arm64_required">Для Linux потрібна версія Android для 64-бітної архітектури ARM.</string>
     <string name="linux_alpine">Alpine Linux</string>
     <string name="linux_alpine_download">Завантаження Alpine Linux</string>
     <string name="linux_alpine_offer">Alpine Linux додає термінал і пакети через apk. Розмір базового завантаження — близько 3 МБ. Для встановлення виділіть 300 МБ.</string>

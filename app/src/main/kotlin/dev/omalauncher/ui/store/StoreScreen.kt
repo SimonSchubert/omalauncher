@@ -78,6 +78,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import dev.omalauncher.R
+import dev.omalauncher.linux.Agent
 import dev.omalauncher.widgets.Market
 import dev.omalauncher.widgets.StoreMessage
 import dev.omalauncher.widgets.WidgetEngine
@@ -110,6 +111,7 @@ import dev.omalauncher.ui.takesPassedKeys
 @Composable
 fun StoreScreen(
     engine: WidgetEngine,
+    agents: List<Agent>,
     page: Int,
     theme: String?,
     onDismiss: () -> Unit,
@@ -196,7 +198,7 @@ fun StoreScreen(
                     )
                 }
                 val list = @Composable { modifier: Modifier ->
-                    StoreList(engine, market, faces, page, theme, filter, ratingsOf, if (wide) picked?.key else null, modifier, select, onDismiss, onOpenApp)
+                    StoreList(engine, market, faces, agents, page, theme, filter, ratingsOf, if (wide) picked?.key else null, modifier, select, onDismiss, onOpenApp)
                 }
                 when {
                     wide ->
@@ -254,6 +256,7 @@ private fun StoreList(
     engine: WidgetEngine,
     market: Market,
     faces: Market?,
+    agents: List<Agent>,
     page: Int,
     theme: String?,
     filter: StoreFilter,
@@ -322,6 +325,21 @@ private fun StoreList(
                                 scope.launch {
                                     engine.addTerminalWidget(page)
                                     onDismiss()
+                                }
+                            }
+                            for (agent in agents) {
+                                key(agent.bin) {
+                                    BuiltInEntry(
+                                        agent.name,
+                                        stringResource(R.string.store_agent_details, agent.command),
+                                        added = engine.hasAgentWidget(agent),
+                                        page = page,
+                                    ) {
+                                        scope.launch {
+                                            engine.addAgentWidget(agent, page)
+                                            onDismiss()
+                                        }
+                                    }
                                 }
                             }
                         }

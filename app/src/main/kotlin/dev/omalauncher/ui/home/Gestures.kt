@@ -32,6 +32,7 @@ import dev.omalauncher.theme.Style
 import dev.omalauncher.theme.StyleStore
 import dev.omalauncher.widgets.WidgetEngine
 import dev.omalauncher.widgets.WidgetSpec
+import dev.omalauncher.widgets.editWidgetCommand
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
@@ -217,17 +218,17 @@ internal fun Modifier.pullSwipe(state: LauncherState): Modifier {
 fun GesturesScreen(
     runtime: Runtime,
     onDismiss: () -> Unit,
-    onEdit: (dev.omalauncher.widgets.WidgetSpec) -> Unit,
+    onAgent: (title: String, command: (bin: String) -> String) -> Unit,
 ) {
     val gestures = runtime.gestures
     val panels = runtime.widgets.panels().map { it.file.name to if (it.program == null) stringResource(R.string.gestures_has_errors, it.name) else it.name }
     val nothing = Gestures.NONE to stringResource(R.string.gestures_nothing)
     OverlayPanel(stringResource(R.string.gestures_title), onDismiss, contentWidth = ReadingWidth) {
         GestureRow(stringResource(R.string.gestures_swipe_up), panels + listOf(nothing), gestures.swipeUp) { gestures.swipeUp = it }
-        EditPanel(runtime, gestures.swipeUp, onEdit)
+        EditPanel(runtime, gestures.swipeUp, onAgent)
         Spacer(Modifier.height(8.dp))
         GestureRow(stringResource(R.string.gestures_swipe_down), listOf(nothing) + panels, gestures.swipeDown) { gestures.swipeDown = it }
-        EditPanel(runtime, gestures.swipeDown, onEdit)
+        EditPanel(runtime, gestures.swipeDown, onAgent)
         BasicText(
             stringResource(R.string.gestures_hint),
             Modifier.padding(top = 12.dp, start = 14.dp, end = 14.dp),
@@ -240,21 +241,21 @@ fun GesturesScreen(
 private fun EditPanel(
     runtime: Runtime,
     choice: String,
-    onEdit: (dev.omalauncher.widgets.WidgetSpec) -> Unit,
+    onAgent: (title: String, command: (bin: String) -> String) -> Unit,
 ) {
-    EditFile(runtime.widgets.panels().firstOrNull { it.file.name == choice } ?: return, onEdit)
+    EditFile(runtime.widgets.panels().firstOrNull { it.file.name == choice } ?: return, onAgent)
 }
 
 @Composable
 private fun EditFile(
     spec: WidgetSpec,
-    onEdit: (dev.omalauncher.widgets.WidgetSpec) -> Unit,
+    onAgent: (title: String, command: (bin: String) -> String) -> Unit,
 ) {
     Row(
         Modifier
             .padding(start = 6.dp, top = 2.dp)
             .fillMaxWidth()
-            .clickable { onEdit(spec) }
+            .clickable { onAgent("Edit ${spec.name}") { editWidgetCommand(it, spec) } }
             .padding(horizontal = 8.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {

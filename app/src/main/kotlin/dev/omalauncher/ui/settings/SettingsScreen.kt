@@ -69,6 +69,7 @@ fun SettingsScreen(
     onDismiss: () -> Unit,
     onStyle: () -> Unit,
     onPages: () -> Unit,
+    onAgents: () -> Unit,
     onPackages: () -> Unit,
     onLinux: () -> Unit,
     onLicenses: () -> Unit,
@@ -122,6 +123,15 @@ fun SettingsScreen(
                 ),
                 languageRow(),
                 SettingsRow(R.string.settings_linux, linuxStatus, onLinux),
+                if (runtime.proot.distro == LinuxDistro.Alpine) null else if (installed) {
+                    SettingsRow(
+                        R.string.settings_agents,
+                        runtime.agents.default?.let { stringResource(R.string.settings_agents_default, it.name) } ?: stringResource(R.string.settings_agents_install),
+                        onAgents,
+                    )
+                } else {
+                    SettingsRow(R.string.settings_agents, needsLinux, onLinux)
+                },
                 SettingsRow(
                     R.string.settings_packages,
                     when {

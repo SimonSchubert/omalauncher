@@ -26,6 +26,7 @@ import androidx.compose.ui.res.stringResource
 import dev.omalauncher.R
 import dev.omalauncher.Runtime
 import dev.omalauncher.widgets.lang.OwlKind
+import dev.omalauncher.widgets.newOwlCommand
 import kotlinx.coroutines.launch
 import dev.omalauncher.ui.BracketAction
 import dev.omalauncher.ui.Mono
@@ -57,6 +58,17 @@ internal fun EditAction(
     }
 }
 
+@Composable
+internal fun VoiceEditAction(onClick: () -> Unit) {
+    val label = stringResource(R.string.home_edit_by_voice)
+    Box(
+        Modifier
+            .clickable(onClickLabel = label, onClick = onClick)
+            .semantics { contentDescription = label }
+            .padding(horizontal = 8.dp, vertical = 8.dp),
+    ) { VoiceIcon(Palette.foreground) }
+}
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun HomeMenu(
@@ -65,6 +77,8 @@ fun HomeMenu(
 ) {
     if (!state.homeMenuOpen) return
     val engine = runtime.widgets
+    val agent = runtime.agents.default
+    val linux = linuxPhase(runtime) == LinuxPhase.Installed
     val scope = rememberCoroutineScope()
 
     fun pickTheme(theme: dev.omalauncher.theme.BundledTheme) {
@@ -74,16 +88,18 @@ fun HomeMenu(
     Menu(onDismiss = { state.homeMenuOpen = false }) {
         Row(Modifier.fillMaxWidth()) {
             Column(Modifier.weight(1f).padding(start = 12.dp, end = 4.dp, top = 10.dp)) {
+                BasicText(createWithLabel(agent?.name), style = Mono.copy(fontSize = TextSize.Item))
                 FlowRow(Modifier.offset(x = (-8).dp)) {
-                    val kinds = listOf(
-                        R.string.home_create_widget to OwlKind.Widget,
-                        R.string.home_create_app to OwlKind.App,
-                        R.string.home_create_panel to OwlKind.Panel,
-                    )
-                    for ((title, kind) in kinds) {
+                    val kinds: List<Triple<Int, String, (String) -> String>> =
+                        listOf(
+                            Triple(R.string.home_create_widget, "widget") { newOwlCommand(it, OwlKind.Widget) },
+                            Triple(R.string.home_create_app, "app") { newOwlCommand(it, OwlKind.App) },
+                            Triple(R.string.home_create_panel, "panel") { newOwlCommand(it, OwlKind.Panel) },
+                        )
+                    for ((title, label, command) in kinds) {
                         BracketAction(stringResource(title), Palette.accent) {
                             state.homeMenuOpen = false
-                            runtime.createWidget(kind)
+                            if (linux) state.withAgent(runtime, "New $label", command) else state.show(SettingsPage.Linux)
                         }
                     }
                 }

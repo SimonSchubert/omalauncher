@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="voice_listening">listening · tap to send</string>
+    <string name="voice_listening_working">listening · still working</string>
+    <!-- Under the orb right after a tap, while on-device speech recognition loads: what's said is kept. -->
+    <string name="voice_listening_preparing">getting ready · you can already talk</string>
+    <string name="voice_starting">starting</string>
+    <!-- Under the orb while an agent waits for an OK; %1$s is the time it has been working, like 0:12. -->
+    <string name="voice_needs_ok">needs your OK · %1$s</string>
+    <string name="voice_working">working · %1$s</string>
+    <!-- Under the orb while a reply is read aloud: a tap talks over it. -->
+    <string name="voice_tap_over">tap to talk over it</string>
+    <string name="voice_tap">tap to talk</string>
+    <!-- A toggle: every question the agent asks is answered yes. -->
+    <string name="voice_allow_all">allow all</string>
+    <!-- Starts a new conversation; the last one can be resumed. -->
+    <string name="voice_new">new</string>
+    <!-- Brings back the last conversation. -->
+    <string name="voice_resume">resume</string>
+    <string name="voice_no_speech">Voice needs speech recognition, and this phone has none. Install one, like Google\'s Speech Recognition &amp; Synthesis, and pick it in Android\'s voice input settings. Or type instead.</string>
+    <string name="voice_input_settings">voice input</string>
+    <!-- Switches from talking to typing. -->
+    <string name="voice_type">type</string>
+    <string name="voice_no_agent">Voice talks with a coding agent in Linux. Install one to talk.</string>
+    <string name="voice_agents">agents</string>
+    <string name="voice_log_in">log in</string>
+    <string name="voice_thinking">thinking</string>
+    <plurals name="voice_steps">
+        <item quantity="one">%1$d step</item>
+        <item quantity="other">%1$d steps</item>
+    </plurals>
+    <!-- The text field's hint; %1$s is the agent, like Claude Code. -->
+    <string name="voice_message">message %1$s</string>
+    <string name="voice_answer_hint">yes, no, or what to do instead</string>
+    <string name="voice_send">send</string>
+    <string name="voice_erase">erase what you said</string>
+    <string name="voice_stop">stop</string>
+    <!-- The approval card; %1$s is the agent, %2$s what it wants to do (a voice_do_ phrase, like "run a command"). -->
+    <string name="voice_wants">%1$s wants to %2$s</string>
+    <string name="voice_allow">allow</string>
+    <string name="voice_always">always</string>
+    <string name="voice_deny">deny</string>
+    <string name="voice_or_type">or type yes, no, or what to do instead</string>
+    <string name="voice_or_say">or tap the orb and say yes, no, or what to do instead</string>
+    <!-- Under a picture shown whole. -->
+    <string name="voice_tap_close">tap to close</string>
+    <!-- Steps of a task, shown as they happen. %1$s is a command's description or the command. -->
+    <string name="voice_step_run">running: %1$s</string>
+    <!-- %1$s is a file name or a web site. -->
+    <string name="voice_step_read">reading %1$s</string>
+    <string name="voice_step_write">writing %1$s</string>
+    <string name="voice_step_edit">editing %1$s</string>
+    <string name="voice_step_delete">deleting %1$s</string>
+    <string name="voice_step_search">searching %1$s</string>
+    <string name="voice_step_web">searching the web: %1$s</string>
+    <string name="voice_step_subtask">subtask: %1$s</string>
+    <string name="voice_step_plan">planning</string>
+    <!-- A step whose tool has no name. -->
+    <string name="voice_step_tool">a tool</string>
+    <!-- What the agent wants to do, in "%1$s wants to %2$s" (voice_wants, voice_say_wants): an infinitive phrase. -->
+    <string name="voice_do_run">run a command: %1$s</string>
+    <!-- Like voice_do_run when the command itself is shown below. -->
+    <string name="voice_do_command">run a command</string>
+    <string name="voice_do_read">read %1$s</string>
+    <string name="voice_do_write">write %1$s</string>
+    <string name="voice_do_edit">edit %1$s</string>
+    <string name="voice_do_delete">delete %1$s</string>
+    <string name="voice_do_search">search for %1$s</string>
+    <string name="voice_do_web">search the web for %1$s</string>
+    <string name="voice_do_subtask">start a subtask: %1$s</string>
+    <string name="voice_do_plan">make a plan</string>
+    <string name="voice_do_tool">use %1$s</string>
+    <string name="voice_do_tool_unknown">use a tool</string>
+    <!-- Said aloud when the agent asks to do something; %2$s is one of the voice_do_ phrases. -->
+    <string name="voice_say_wants">%1$s wants to %2$s. Allow it?</string>
+    <!-- Said aloud while the agent works quietly. -->
+    <string name="voice_say_failed">Sorry, that didn\'t work.</string>
+    <!-- In place of the agent's name when there is none. -->
+    <string name="voice_the_agent">the agent</string>
+    <!-- Notes in the conversation, lower case. -->
+    <string name="voice_note_allow_all">allowing everything %1$s asks for</string>
+    <string name="voice_note_ask_again">asking before each action again</string>
+    <string name="voice_note_task_stopped">the last task was stopped; say continue to pick it up</string>
+    <string name="voice_note_cant_continue">couldn\'t continue the last conversation; this is a new one</string>
+    <string name="voice_cant_start">couldn\'t start %1$s: %2$s</string>
+    <string name="voice_restarted">%1$s stopped and was restarted; ask again</string>
+    <!-- %2$s is what the agent printed last, in its own words. -->
+    <string name="voice_stopped">%1$s stopped: %2$s</string>
+    <string name="voice_nothing_to_say">%1$s answered with nothing to say</string>
+    <string name="voice_no_answer">no answer from %1$s yet; it may be out of quota or not signed in</string>
+    <string name="voice_quiet">%1$s has been quiet for two minutes; stop it if it\'s stuck</string>
+    <string name="voice_offline">no internet: %1$s can\'t answer until the phone is online</string>
+    <!-- When the agent gave no reason for a failure. -->
+    <string name="voice_failed">failed</string>
+    <!-- %1$s is the agent's error, like a network error. -->
+    <string name="voice_retrying">retrying: %1$s</string>
+    <!-- The voice settings: the chip in the top row and the dialog it opens. -->
+    <string name="voice_voice">voice</string>
+    <string name="voice_language">language</string>
+    <!-- The language picked in the launcher, which Voice uses unless another is picked; %1$s is its name. -->
+    <string name="voice_language_launcher">default (%1$s)</string>
+    <string name="voice_default">default</string>
+    <string name="voice_default_named">default (%1$s)</string>
+    <!-- After a voice that needs the internet. -->
+    <string name="voice_online">online</string>
+    <string name="voice_speed">speed</string>
+    <string name="voice_tts_settings">text-to-speech settings</string>
+    <string name="voice_no_voice">No voice for %1$s on this phone yet: get one in the text-to-speech settings.</string>
+    <string name="voice_sample">This is how replies will sound.</string>
+    <!-- Speech recognition in the voice settings: the phone's recognizer, or Parakeet, downloaded on request. -->
+    <string name="voice_recognition">speech recognition</string>
+    <!-- Which recognizer listens: the phone's own (usually Google's), as opposed to Parakeet. -->
+    <string name="voice_recognition_phone">the phone\'s</string>
+    <string name="voice_recognition_parakeet">Parakeet, on this phone</string>
+    <string name="voice_parakeet_about">Parakeet recognizes speech on this phone itself: offline, without beeps, in 25 European languages. A %1$s download.</string>
+    <string name="voice_parakeet_download">download</string>
+    <string name="voice_parakeet_mobile_data">you\'re on mobile data</string>
+    <!-- Download progress: %1$s and %2$s are sizes, like 312 MB of 670 MB. -->
+    <string name="voice_parakeet_progress">%1$s of %2$s</string>
+    <string name="voice_parakeet_checking">checking the download…</string>
+    <string name="voice_parakeet_cancel">cancel</string>
+    <string name="voice_parakeet_delete">delete Parakeet · %1$s</string>
+    <string name="voice_parakeet_failed">the download stopped: %1$s</string>
+    <string name="voice_parakeet_space">not enough space: %1$s more is needed</string>
+    <string name="voice_parakeet_damaged">the download was damaged; try again</string>
+    <!-- %1$s is a language name, like Japanese. -->
+    <string name="voice_parakeet_language">Parakeet doesn\'t know %1$s: the phone\'s recognizer listens instead.</string>
+    <!-- Reading aloud in the voice settings: the phone's text-to-speech, or Supertonic, downloaded on request. -->
+    <string name="voice_reading">reading aloud</string>
+    <string name="voice_reading_phone">the phone\'s text-to-speech</string>
+    <string name="voice_reading_supertonic">Supertonic, on this phone</string>
+    <string name="voice_supertonic_about">Supertonic reads replies aloud on this phone itself: offline, with natural voices, in 31 languages. A %1$s download.</string>
+    <string name="voice_supertonic_delete">delete Supertonic · %1$s</string>
+    <!-- %1$s is a language name, like Chinese. -->
+    <string name="voice_supertonic_language">Supertonic doesn\'t know %1$s: the phone\'s text-to-speech reads instead.</string>
+    <!-- Supertonic's voices, numbered: female 1 to 5, male 1 to 5. -->
+    <string name="voice_female">female %1$d</string>
+    <string name="voice_male">male %1$d</string>
+    <!-- In the voice settings: how long a pause in speech sends it to the agent; off means only a tap on the orb does. -->
+    <string name="voice_send_after">send after a pause</string>
+    <string name="voice_send_after_off">off</string>
+    <!-- A number of seconds, short: 2 s. -->
+    <string name="voice_seconds">%1$d s</string>
+    <!-- Under the orb while the agent waits for the answer to a question it asked; %1$s is the time it has been working. -->
+    <string name="voice_needs_answer">needs your answer · %1$s</string>
+    <string name="voice_your_answer">your answer</string>
+    <!-- Above a question the agent asks the user; %1$s is the agent, like Hermes. -->
+    <string name="voice_asks">%1$s asks</string>
+    <!-- Answers the agent's question with nothing. -->
+    <string name="voice_skip">skip</string>
+    <string name="voice_skipped">skipped the question</string>
+    <string name="voice_or_type_answer">or type your own answer</string>
+    <string name="voice_or_say_answer">or tap the orb and say your answer</string>
+    <!-- Said aloud after a question the agent asks; %1$s is its choices, separated by commas. -->
+    <string name="voice_say_choices">Choices: %1$s.</string>
+    <!-- In the conversation when Voice was opened to change a widget or app; %1$s is its name. -->
+    <string name="voice_note_edit">editing %1$s · say what to change</string>
+    <!-- The button by the controls that adds a picture or what's copied to the next message, said or typed. -->
+    <string name="voice_attach">attach a picture or the clipboard</string>
+    <!-- Its two choices: one from the phone's photos, or what's on the clipboard. -->
+    <string name="voice_attach_picture">a picture</string>
+    <string name="voice_attach_paste">paste</string>
+    <string name="voice_attach_failed">couldn\'t attach that picture</string>
+    <!-- Takes a picture or pasted text off the message before it's sent. -->
+    <string name="voice_detach">remove</string>
+</resources>
