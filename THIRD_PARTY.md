@@ -62,6 +62,8 @@ On ARMv7, `scripts/fetch-proot-armv7.py` packages Termux's pinned ARM binaries.
 Their sources are [PRoot 5.1.107.104](https://github.com/termux/proot/tree/v5.1.107.104),
 [talloc 2.5.0](https://www.samba.org/ftp/talloc/talloc-2.5.0.tar.gz) and
 [libandroid-shmem 0.7](https://github.com/termux/libandroid-shmem/tree/v0.7).
+The [Termux package recipes](https://github.com/termux/termux-packages/tree/db2fe1d0b7ab2678496502de144a9bed7c628f5c/packages)
+provide the build scripts and patches. The app's packaging script changes the talloc library name in the ELF metadata for Android's native library extraction.
 
 ## Google Play In-App Updates
 

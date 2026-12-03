@@ -22,13 +22,13 @@ window opens as its own Android task, with its own card in Recents.
   `~/.config/omarchy/themes`
 - **Widgets** written in OWL, a small declarative language you can edit on the
   phone, plus a [widget store](https://github.com/SimonSchubert/omarchy-widgets)
-- **Linux, optional**: pacman and the AUR, Linux apps in their own windows,
+- **Linux, optional**: Arch Linux ARM with pacman and the AUR on ARM64, or Alpine Linux with apk on ARMv7. Linux apps run in their own windows,
   terminal widgets, a file manager, and opt-in GPU acceleration on Mali and Adreno 6xx+ GPUs
 - **Coding agents**: the bar at the bottom sends a prompt to Claude Code, Codex,
   Copilot, opencode and others, which open in a terminal
 - No account, no ads, no tracking
 
-Needs an arm64 phone with Android 10 or newer. Without Linux, the launcher still
+Needs an ARM64 or ARMv7 phone with Android 10 or newer. Without Linux, the launcher still
 has the themes, wallpapers, Android apps and the widgets that don't run commands.
 
 ## Using it
@@ -117,8 +117,6 @@ click, drag scrolls; apps with touch support (foot, GTK) get real touch.
 Android keeps Super on its own, Super+Space, Super+A and Super+Enter for
 itself, so Omarchy's Super+Space and Super+Enter can't be used.
 
-On ARMv7 Android, the optional Linux environment uses Alpine Linux and apk. ARM64 uses Arch Linux ARM and pacman.
-
 ## Building
 
 ```sh
@@ -126,7 +124,7 @@ python3 scripts/fetch-proot-armv7.py  # ARMv7 runtime, also runs on Windows
 ./scripts/fetch-proot.sh          # Termux's proot, built with patches/proot -> app/src/main/jniLibs (needs bsdtar, python3)
 JAVA_HOME=<JDK 17> ./scripts/fetch-sherpa.sh  # sherpa-onnx, voice's speech recognition -> app/libs (needs unzip)
 ./gradlew :app:installFossDebug
-# optional: skip the 830 MB download on the device
+# optional: skip the Arch Linux ARM download on an ARM64 device
 adb push ArchLinuxARM-aarch64-latest.tar.gz /sdcard/Android/data/dev.omalauncher/files/
 ```
 
