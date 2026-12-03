@@ -35,7 +35,7 @@
 1 app/src/main/kotlin/dev/omalauncher/linux/DefaultApps.kt
 10 app/src/main/kotlin/dev/omalauncher/linux/DeviceSync.kt
 6 app/src/main/kotlin/dev/omalauncher/linux/Gpu.kt
-46 app/src/main/kotlin/dev/omalauncher/linux/GpuDrivers.kt
+45 app/src/main/kotlin/dev/omalauncher/linux/GpuDrivers.kt
 10 app/src/main/kotlin/dev/omalauncher/linux/GuestFs.kt
 9 app/src/main/kotlin/dev/omalauncher/linux/GuestShell.kt
 1 app/src/main/kotlin/dev/omalauncher/linux/Icons.kt
