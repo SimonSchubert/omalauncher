@@ -50,7 +50,10 @@ class Pacman(
             if (alpine) {
                 if (q.isEmpty()) return@coroutineScope emptyList()
                 val installed = alpinePackages("apk info -v").mapTo(HashSet()) { it.name }
-                return@coroutineScope alpinePackages("apk search --description -- ${shellQuote(q)}", installed).take(MAX_RESULTS)
+                val lower = q.lowercase()
+                return@coroutineScope alpinePackages("apk search --description -- ${shellQuote(q)}", installed)
+                    .sortedWith(compareBy({ it.name != lower }, { !it.name.startsWith(lower) }, { it.name }))
+                    .take(MAX_RESULTS)
             }
             val aur = async { Aur.search(q) }
             val repos = searchRepos(q)
