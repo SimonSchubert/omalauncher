@@ -2,7 +2,6 @@
 <resources>
     <string name="linux_stage_download">arch linux’u indir</string>
     <string name="linux_stage_extract">sistemi ayıkla</string>
-    <string name="linux_stage_configure">pacman’i yapılandır</string>
     <string name="linux_stage_packages">omarchy uygulamalarını yükle</string>
     <string name="linux_stage_agents">kodlama ajanlarını yükle</string>
     <string name="linux_stage_agents_named">yükle: %1$s</string>

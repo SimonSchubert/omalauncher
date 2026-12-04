@@ -2,7 +2,6 @@
 <resources>
     <string name="linux_stage_download">завантаження arch linux</string>
     <string name="linux_stage_extract">розпакування системи</string>
-    <string name="linux_stage_configure">налаштування pacman</string>
     <string name="linux_stage_packages">встановлення додатків omarchy</string>
     <string name="linux_stage_agents">встановлення ШІ-агентів</string>
     <string name="linux_stage_agents_named">встановлення: %1$s</string>

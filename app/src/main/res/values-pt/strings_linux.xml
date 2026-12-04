@@ -2,7 +2,6 @@
 <resources>
     <string name="linux_stage_download">baixar o arch linux</string>
     <string name="linux_stage_extract">descompactar o sistema</string>
-    <string name="linux_stage_configure">configurar o pacman</string>
     <string name="linux_stage_packages">instalar os apps do omarchy</string>
     <string name="linux_stage_agents">instalar agentes de programação</string>
     <string name="linux_stage_agents_named">instalar %1$s</string>

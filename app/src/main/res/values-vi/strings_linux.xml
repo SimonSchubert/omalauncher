@@ -5,7 +5,6 @@
     <!-- The phases of a fresh install, as the setup screen lists them. -->
     <string name="linux_stage_download">tải xuống arch linux</string>
     <string name="linux_stage_extract">giải nén hệ thống</string>
-    <string name="linux_stage_configure">cấu hình pacman</string>
     <string name="linux_stage_packages">cài ứng dụng của omarchy</string>
     <string name="linux_stage_agents">cài tác nhân lập trình</string>
     <string name="linux_stage_agents_named">cài %1$s</string>

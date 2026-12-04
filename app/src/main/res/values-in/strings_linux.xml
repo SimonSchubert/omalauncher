@@ -2,7 +2,6 @@
 <resources>
     <string name="linux_stage_download">unduh arch linux</string>
     <string name="linux_stage_extract">ekstrak sistem</string>
-    <string name="linux_stage_configure">konfigurasi pacman</string>
     <string name="linux_stage_packages">instal aplikasi omarchy</string>
     <string name="linux_stage_agents">instal agen coding</string>
     <string name="linux_stage_agents_named">instal %1$s</string>

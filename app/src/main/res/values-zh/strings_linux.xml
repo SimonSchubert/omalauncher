@@ -2,7 +2,6 @@
 <resources>
     <string name="linux_stage_download">下载 arch linux</string>
     <string name="linux_stage_extract">解压系统</string>
-    <string name="linux_stage_configure">配置 pacman</string>
     <string name="linux_stage_packages">安装 omarchy 的应用</string>
     <string name="linux_stage_agents">安装编程智能体</string>
     <string name="linux_stage_agents_named">安装 %1$s</string>
