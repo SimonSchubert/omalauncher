@@ -36,13 +36,14 @@ On ARM64, it retains the upstream Arch Linux ARM backend.
 
 ### Screenshots on Android 10
 
-Captured on the Infinix X680D running 32-bit Android 10. The terminal shows
-Alpine Linux 3.24.4 and the ARMv7 build of apk. The Packages screen shows
-a search for the Alpine package tree.
+Captured on the Infinix X680D running 32-bit Android 10. From left to right,
+the launcher home screen with its Alpine terminal widget, the full terminal,
+and the Packages screen searching for tree.
 
 <p>
-  <a href="art/android10/android10-alpine-terminal.png"><img src="art/android10/android10-alpine-terminal.png" width="36%" alt="Omalauncher terminal showing Alpine Linux 3.24.4, armv7l, and apk on Android 10"></a>
-  <a href="art/android10/android10-alpine-packages.png"><img src="art/android10/android10-alpine-packages.png" width="36%" alt="Omalauncher Packages screen showing Alpine search results for tree on Android 10"></a>
+  <a href="art/android10/android10-home.png"><img src="art/android10/android10-home.png" width="31%" alt="Omalauncher home screen with an Alpine terminal widget on the Android 10 Infinix X680D"></a>
+  <a href="art/android10/android10-alpine-terminal.png"><img src="art/android10/android10-alpine-terminal.png" width="31%" alt="Omalauncher terminal showing Alpine Linux 3.24.4, armv7l, and apk on Android 10"></a>
+  <a href="art/android10/android10-alpine-packages.png"><img src="art/android10/android10-alpine-packages.png" width="31%" alt="Omalauncher Packages screen showing Alpine search results for tree on Android 10"></a>
 </p>
 
 ### Known limitations
