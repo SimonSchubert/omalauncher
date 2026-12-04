@@ -11,7 +11,7 @@ window opens as its own Android task, with its own card in Recents.
 
 ## Experimental Android 10 release
 
-[Download the FOSS APK for v0.1.0-legacy](https://github.com/AmanVerma0047/omalauncher/releases/download/v0.1.0-legacy/app-foss-debug-merged-audit.apk)
+[Download the FOSS APK for v0.1.0-legacy](https://github.com/AmanVerma0047/omalauncher-legacy/releases/download/v0.1.0-legacy/app-foss-debug-merged-audit.apk)
 
 This fork adds an ARMv7 PRoot runtime for 32-bit ARM Android. On those devices,
 the launcher sets up Alpine Linux 3.24 with apk and opens a Foot terminal.
