@@ -36,9 +36,11 @@ has the themes, wallpapers, Android apps and the widgets that don't run commands
 The bar: the one input at the bottom of the home screen opens apps and asks
 coding agents. Focusing it opens the list of Linux and Android apps; typing
 narrows the list, and Enter opens the highlighted app or sends the text to the
-agent. Short queries that name an app open it, sentences go to the agent; Tab
-and the arrow keys move the highlight. Tap the agent's name to pick another
-installed one; the choice is saved in `~/.config/omalauncher/agent`. Hold the mic to talk and release to send, or tap it to dictate
+agent. Short queries that name an app open it, a site's address opens it, and
+sentences go to the agent; Tab and the arrow keys move the highlight. What
+names no app can also be searched on the web from the drawer. Tap the agent's
+name to pick another installed one; the choice is saved in
+`~/.config/omalauncher/agent`. Hold the mic to talk and release to send, or tap it to dictate
 into the field. Speech is recognized by Android (on the device when the phone
 supports it), so only text reaches Linux.
 

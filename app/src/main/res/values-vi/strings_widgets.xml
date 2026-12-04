@@ -5,4 +5,5 @@
     <!-- Toast after a widget copies text, before Android 13. -->
     <string name="widgets_copied">đã sao chép</string>
     <string name="widgets_notify_channel">Tiện ích</string>
+    <string name="widgets_no_search">không có ứng dụng nào tìm trên web</string>
 </resources>

@@ -1,5 +1,6 @@
 package dev.omalauncher.system
 
+import android.app.SearchManager
 import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -14,6 +15,22 @@ fun Context.openUrl(url: String): Boolean =
     } catch (e: ActivityNotFoundException) {
         false
     }
+
+/** Android's own web search: the phone's search app or browser, with the engine it's set up with. */
+fun Context.webSearch(query: String): Boolean {
+    val q = query.trim()
+    if (q.isEmpty()) return true
+    return try {
+        startActivity(
+            Intent(Intent.ACTION_WEB_SEARCH)
+                .putExtra(SearchManager.QUERY, q)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+        )
+        true
+    } catch (e: ActivityNotFoundException) {
+        false
+    }
+}
 
 fun Context.copyText(
     label: String,
