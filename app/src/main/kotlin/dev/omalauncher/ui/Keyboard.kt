@@ -127,11 +127,9 @@ class KeyboardBridge(
                 continue
             }
             val (code, shift) = mapped
+            val heldShifts = down.filter { it == Keys.KEY_LEFTSHIFT || it == Keys.KEY_RIGHTSHIFT }
             withLatched {
-                if (shift) key(Keys.KEY_LEFTSHIFT, true)
-                key(code, true)
-                key(code, false)
-                if (shift) key(Keys.KEY_LEFTSHIFT, false)
+                for ((k, pressed) in typingKeys(code, shift, heldShifts)) key(k, pressed)
             }
         }
     }
@@ -442,6 +440,26 @@ internal fun terminalInputType(plain: Boolean) =
         InputType.TYPE_CLASS_TEXT
     } else {
         InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
+    }
+
+/**
+ * The key presses that type the US key [code], shifted or not, while the keyboard's own Shift keys [heldShifts] are
+ * down: a Russian layout types "," with Shift held, which the US comma key gives only without it (#418).
+ */
+internal fun typingKeys(
+    code: Int,
+    shift: Boolean,
+    heldShifts: List<Int>,
+): List<Pair<Int, Boolean>> =
+    buildList {
+        val lifted = if (shift) emptyList() else heldShifts
+        val added = shift && heldShifts.isEmpty()
+        lifted.forEach { add(it to false) }
+        if (added) add(Keys.KEY_LEFTSHIFT to true)
+        add(code to true)
+        add(code to false)
+        if (added) add(Keys.KEY_LEFTSHIFT to false)
+        lifted.forEach { add(it to true) }
     }
 
 private val cjkLanguages = setOf("zh", "ja", "ko")

@@ -1,6 +1,7 @@
 package dev.omalauncher.terminal
 
 import dev.omalauncher.HostNative
+import dev.omalauncher.ui.typingKeys
 import dev.omalauncher.wayland.Keys
 import dev.omalauncher.widgets.lang.KeyNames
 import org.junit.After
@@ -88,6 +89,37 @@ class TerminalKeyboardTest {
         assertEquals(Vt.SHIFT, keys.mods)
         keys.key(vt, Keys.KEY_RIGHTSHIFT, false)
         assertEquals(0, keys.mods)
+    }
+
+    private fun typed(
+        c: Char,
+        vararg held: Int,
+    ): String {
+        held.forEach { keys.key(vt, it, true) }
+        val (code, shift) = KeyNames.forChar(c)!!
+        val sent =
+            typingKeys(code, shift, held.toList()).mapNotNull { (k, pressed) ->
+                (keys.key(vt, k, pressed) as? TerminalKeyboard.Action.Send)?.bytes?.decodeToString()
+            }
+        held.forEach { keys.key(vt, it, false) }
+        return sent.joinToString("")
+    }
+
+    @Test fun textTypedWhileShiftIsHeld() {
+        assertEquals(",", typed(',', Keys.KEY_LEFTSHIFT))
+        assertEquals("/", typed('/', Keys.KEY_RIGHTSHIFT))
+        assertEquals("a", typed('a', Keys.KEY_LEFTSHIFT, Keys.KEY_RIGHTSHIFT))
+        assertEquals("\"", typed('"', Keys.KEY_LEFTSHIFT))
+        assertEquals("A", typed('A'))
+        assertEquals(",", typed(','))
+        assertEquals(0, keys.mods)
+    }
+
+    @Test fun shiftStaysHeldAfterTypedText() {
+        keys.key(vt, Keys.KEY_LEFTSHIFT, true)
+        for ((k, pressed) in typingKeys(51, false, listOf(Keys.KEY_LEFTSHIFT))) keys.key(vt, k, pressed)
+        for ((k, pressed) in typingKeys(40, true, listOf(Keys.KEY_LEFTSHIFT))) keys.key(vt, k, pressed)
+        assertEquals("A", chord(30))
     }
 
     @Test fun copyAndPaste() {
