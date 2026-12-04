@@ -58,6 +58,7 @@ import dev.omalauncher.R
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import dev.omalauncher.widgets.Folder
+import dev.omalauncher.widgets.HomeFile
 import dev.omalauncher.widgets.HomeItem
 import kotlin.math.ceil
 import kotlin.math.roundToInt
@@ -79,7 +80,7 @@ fun FolderTile(
     onTap: () -> Unit,
     dot: Boolean = false,
 ) {
-    val spoken = folder.name?.let { stringResource(R.string.home_folder_named, it) } ?: stringResource(R.string.home_folder)
+    val spoken = HomeFile.shownName(folder.name)?.let { stringResource(R.string.home_folder_named, it) } ?: stringResource(R.string.home_folder)
     BoxWithConstraints(
         modifier
             .tileFrame(focused)
@@ -107,7 +108,7 @@ fun FolderTile(
                     }
                 }
             }
-            if (showLabel) TileLabel(folder.name.orEmpty())
+            if (showLabel) TileLabel(HomeFile.shownName(folder.name).orEmpty())
         }
     }
 }
@@ -125,6 +126,8 @@ private fun AppGlyph(
     }
 }
 
+internal fun Folder.titled(naming: Boolean) = naming || name == null || HomeFile.shownName(name) != null
+
 internal class FolderGeometry(
     width: Int,
     height: Int,
@@ -133,12 +136,13 @@ internal class FolderGeometry(
     gap: Int,
     count: Int,
     density: Density,
+    val titled: Boolean,
 ) {
     val cols = ceil(sqrt(count.toFloat())).toInt().coerceIn(2, 4)
     private val rows = ((count + cols - 1) / cols).coerceAtLeast(1)
     private val pad = with(density) { 16.dp.roundToPx() }
     private val margin = with(density) { 16.dp.roundToPx() }
-    private val head = with(density) { 40.dp.roundToPx() }
+    private val head = if (titled) with(density) { 40.dp.roundToPx() } else 0
     private val scale =
         minOf(
             1f,
@@ -190,48 +194,50 @@ internal fun FolderPanel(
                 .frame(2.dp, Palette.accent, Palette.background, radius = 20.dp),
         )
         val hd = geometry.header
-        Box(
-            Modifier
-                .offset { IntOffset(hd.left, hd.top) }
-                .size(with(density) { hd.width.toDp() }, with(density) { hd.height.toDp() })
-                .padding(start = 16.dp, end = 16.dp, top = 12.dp),
-            contentAlignment = Alignment.Center,
-        ) {
-            val style = Mono.copy(color = Palette.foreground, fontSize = TextSize.Item, textAlign = TextAlign.Center)
-            if (naming) {
-                var text by remember(folder.key) { mutableStateOf(folder.name.orEmpty().let { TextFieldValue(it, TextRange(it.length)) }) }
-                val focus = remember { FocusRequester() }
-                var focused by remember { mutableStateOf(false) }
-                val focusManager = LocalFocusManager.current
-                LaunchedEffect(Unit) { focus.requestFocus() }
-                DisposableEffect(Unit) { onDispose(onNamed) }
-                BasicTextField(
-                    value = text,
-                    onValueChange = {
-                        if (it.text != text.text) onName(it.text)
-                        text = it
-                    },
-                    singleLine = true,
-                    textStyle = style,
-                    cursorBrush = SolidColor(Palette.accent),
-                    keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words, imeAction = ImeAction.Done),
-                    keyboardActions = KeyboardActions(onDone = { focusManager.clearFocus() }),
-                    modifier =
-                        Modifier
-                            .fillMaxWidth()
-                            .focusRequester(focus)
-                            .onFocusChanged {
-                                if (focused && !it.isFocused) onNamed()
-                                focused = it.isFocused
-                            },
-                )
-            } else {
-                BasicText(
-                    folder.name ?: stringResource(R.string.home_folder_tap_to_name),
-                    style = if (folder.name == null) style.copy(color = Palette.muted) else style,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
+        if (geometry.titled) {
+            Box(
+                Modifier
+                    .offset { IntOffset(hd.left, hd.top) }
+                    .size(with(density) { hd.width.toDp() }, with(density) { hd.height.toDp() })
+                    .padding(start = 16.dp, end = 16.dp, top = 12.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                val style = Mono.copy(color = Palette.foreground, fontSize = TextSize.Item, textAlign = TextAlign.Center)
+                if (naming) {
+                    var text by remember(folder.key) { mutableStateOf(HomeFile.shownName(folder.name).orEmpty().let { TextFieldValue(it, TextRange(it.length)) }) }
+                    val focus = remember { FocusRequester() }
+                    var focused by remember { mutableStateOf(false) }
+                    val focusManager = LocalFocusManager.current
+                    LaunchedEffect(Unit) { focus.requestFocus() }
+                    DisposableEffect(Unit) { onDispose(onNamed) }
+                    BasicTextField(
+                        value = text,
+                        onValueChange = {
+                            if (it.text != text.text) onName(it.text)
+                            text = it
+                        },
+                        singleLine = true,
+                        textStyle = style,
+                        cursorBrush = SolidColor(Palette.accent),
+                        keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words, imeAction = ImeAction.Done),
+                        keyboardActions = KeyboardActions(onDone = { focusManager.clearFocus() }),
+                        modifier =
+                            Modifier
+                                .fillMaxWidth()
+                                .focusRequester(focus)
+                                .onFocusChanged {
+                                    if (focused && !it.isFocused) onNamed()
+                                    focused = it.isFocused
+                                },
+                    )
+                } else {
+                    BasicText(
+                        folder.name ?: stringResource(R.string.home_folder_tap_to_name),
+                        style = if (folder.name == null) style.copy(color = Palette.muted) else style,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
             }
         }
         folder.apps.forEachIndexed { i, app ->

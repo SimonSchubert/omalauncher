@@ -38,6 +38,13 @@ data class HomeLayout(
 
 /** Agents and the user edit layout.toml too: keys it doesn't know at the top are kept, as in style.toml. */
 object HomeFile {
+    fun folderName(typed: String): String? = if (typed.isEmpty()) null else typed.trim().ifEmpty { " " }
+
+    fun shownName(name: String?): String? = name?.takeUnless { it.all(::invisible) }
+
+    private fun invisible(c: Char) =
+        c.isWhitespace() || c.isISOControl() || Character.getType(c) == Character.FORMAT.toInt() || c in "\u00A0\u115F\u1160\u2800\u3164\uFFA0"
+
     const val VERSION = 1
     private const val VERSION_KEY = "version"
     private const val COLUMNS = "columns"
@@ -216,7 +223,7 @@ object HomeFile {
             else -> {
                 val apps = (t["apps"] as? List<*>)?.filterIsInstance<String>()?.filter { it.isNotBlank() }.orEmpty()
                 if (t["apps"] !is List<*> || apps.size != (t["apps"] as List<*>).size) problems += "$where: apps takes a list of apps in quotes"
-                FolderTile(name.trim().ifEmpty { null }, apps, cell)
+                FolderTile(folderName(name), apps, cell)
             }
         }
     }

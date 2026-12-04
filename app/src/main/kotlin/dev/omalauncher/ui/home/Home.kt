@@ -432,6 +432,13 @@ fun HomeScreen(
                                 state.sharing = spec
                             }
                         }
+                        if (item is Folder) {
+                            EditAction(stringResource(R.string.home_rename)) {
+                                state.editing = null
+                                arrange.folder = item.key
+                                arrange.naming = true
+                            }
+                        }
                         EditAction(stringResource(R.string.home_remove), Palette.red) { remove(item) }
                     }
                 } }

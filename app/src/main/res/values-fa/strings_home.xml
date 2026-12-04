@@ -7,6 +7,7 @@
     <string name="home_edit_by_voice">ویرایش با صدا</string>
     <string name="home_share">هم‌رسانی</string>
     <string name="home_remove">برداشتن</string>
+    <string name="home_rename">تغییر نام</string>
 
     <!-- %1$s is a coding agent's name in lower case, like "claude code". -->
     <string name="home_create_with">ساخت با ⁨%1$s⁩</string>
