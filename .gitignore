@@ -21,3 +21,7 @@ fastlane/README.md
 keystore.properties
 # captured by scripts/collage-captures.sh
 store/collage/raw/
+# Claude Code: eval cases, eval results and worktrees stay local
+.claude/skills/*/evals/
+.claude/skills/*-workspace/
+.claude/worktrees/
