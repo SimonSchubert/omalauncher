@@ -16,7 +16,8 @@
     <string name="style_terminal">ترمینال</string>
 
     <!-- Option names and their choices, in a narrow column beside the choices. -->
-    <string name="style_icons">نمادها</string>
+    <string name="style_home_icons">نمادهای خانه</string>
+    <string name="style_drawer_icons">نمادهای کشو</string>
     <string name="style_monochrome">تک‌رنگ</string>
     <string name="style_colored">رنگی</string>
     <string name="style_icon_pack">بسته نماد</string>

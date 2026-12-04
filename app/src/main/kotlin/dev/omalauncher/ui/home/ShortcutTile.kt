@@ -54,7 +54,7 @@ fun ShortcutTile(
     clone: Boolean = false,
     dot: Boolean = false,
 ) {
-    val mono = LauncherStyle.monochromeIcons
+    val mono = LauncherStyle.monochromeHomeIcons
     val bare = LauncherStyle.bareAppIcons
     val name = spokenLabel(label, shortcut.profile, clone)
     val spoken = if (dot) stringResource(R.string.home_app_has_notifications, name) else name

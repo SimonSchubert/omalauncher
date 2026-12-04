@@ -192,8 +192,9 @@ class Style(
         val KEYBAR_GAPS_OUT = Setting.Number("keybar.gaps-out", 6.0, 0.0..48.0, "Space in dp from the terminal key bar's frame to the screen's sides and the keyboard.")
         val KEYBAR_BORDER_WIDTH = Setting.Number("keybar.border-width", 2.0, 0.0..8.0, "How thick the terminal key bar's frame is, in dp. 0 draws none.")
 
-        val MONOCHROME_ICONS = Setting.Flag("icons.monochrome", false, "App icons as silhouettes in the accent color, as on Omarchy, rather than in their own colors.")
-        val ICON_PACK = Setting.Name("icons.pack", "An installed icon pack's package name (Arcticons: \"com.donnnno.arcticons\") whose icons Android apps take; apps it doesn't cover keep their own. Unset: apps' own icons. Works with icons.monochrome.")
+        val MONOCHROME_HOME_ICONS = Setting.Flag("icons.monochrome-home", false, "Home screen and recent strip app icons as silhouettes in the accent color, as on Omarchy, rather than in their own colors.")
+        val MONOCHROME_DRAWER_ICONS = Setting.Flag("icons.monochrome-drawer", false, "App drawer icons as silhouettes in the accent color, as on Omarchy, rather than in their own colors.")
+        val ICON_PACK = Setting.Name("icons.pack", "An installed icon pack's package name (Arcticons: \"com.donnnno.arcticons\") whose icons Android apps take; apps it doesn't cover keep their own. Unset: apps' own icons. Works with icons.monochrome-home and icons.monochrome-drawer.")
 
         val CORNER_SCALE = Setting.Number("corners.scale", 0.0, 0.0..2.0, "Multiplies every frame's corner radius: 0 square (Omarchy), 0.5 soft, 1 round like stock Android.")
 
@@ -255,7 +256,7 @@ class Style(
  */
 object StyleFile {
     /** The file's format. Bump it with a step in [MIGRATIONS] when a key is renamed or a value's meaning changes. */
-    const val VERSION = 1
+    const val VERSION = 2
     const val VERSION_KEY = "version"
 
     /**
@@ -263,19 +264,25 @@ object StyleFile {
      * Adding a setting doesn't need one; renaming or reshaping one does, for
      * example `{ t -> t.remove("icons")?.let { t["icons.monochrome"] = it == "monochrome" } }`.
      */
-    val MIGRATIONS: List<(MutableMap<String, Any>) -> Unit> = emptyList()
+    val MIGRATIONS: List<(MutableMap<String, Any>) -> Unit> =
+        listOf { t ->
+            (t.remove("icons.monochrome") as? Boolean)?.let { mono ->
+                t.putIfAbsent("icons.monochrome-home", mono)
+                t.putIfAbsent("icons.monochrome-drawer", mono)
+            }
+        }
 
     val ALL: List<Setting<*>> =
         with(Style) {
             listOf(THEME, BACKGROUND, FONT, APP_TILES, RECENT_APPS, EMPTY_PAGE_LEFT, EMPTY_PAGE_RIGHT, HOME_PAGE, COLUMNS, FORCE_SINGLE_PAGE, COVER_SCREEN, UNFOLDED_LAYOUT, UNFOLDED_COLUMNS, GAPS_IN, GAPS_OUT, TILE_OPACITY, TILE_FROST, TILE_BORDER_WIDTH, TILE_BORDER, TILE_BORDER_FOCUSED) +
-                listOf(SCREEN_GAPS_OUT, SCREEN_BORDER_WIDTH, KEYBAR_GAPS_OUT, KEYBAR_BORDER_WIDTH, MONOCHROME_ICONS, ICON_PACK, CORNER_SCALE) +
+                listOf(SCREEN_GAPS_OUT, SCREEN_BORDER_WIDTH, KEYBAR_GAPS_OUT, KEYBAR_BORDER_WIDTH, MONOCHROME_HOME_ICONS, MONOCHROME_DRAWER_ICONS, ICON_PACK, CORNER_SCALE) +
                 listOf(STATUS_BAR_SHOWN) + STATUS_BAR.all + NAVIGATION_BAR.all + listOf(TERMINAL_BUILT_IN, TERMINAL_FONT, TERMINAL_TEXT, TERMINAL_SUGGESTIONS, KEYBOARD_BUTTON, SWIPE_UP, SWIPE_DOWN)
         }
 
     private val byKey = ALL.associateBy { it.key }
 
     /** A file without a version was written by hand against the current defaults.toml; one below 1 reads as the first. */
-    fun versionOf(table: Map<String, Any>) = ((table[VERSION_KEY] as? Double)?.toInt() ?: VERSION).coerceAtLeast(1)
+    fun versionOf(table: Map<String, Any>) = ((table[VERSION_KEY] as? Double)?.toInt() ?: if ("icons.monochrome" in table) 1 else VERSION).coerceAtLeast(1)
 
     /** A newer one (after a downgrade) is left as it is. */
     fun migrate(table: MutableMap<String, Any>) {

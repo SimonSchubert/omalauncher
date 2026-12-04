@@ -119,7 +119,7 @@ private fun AppGlyph(
     size: Dp,
 ) {
     if (icon != null) {
-        Image(icon, label, Modifier.size(size), colorFilter = if (LauncherStyle.monochromeIcons) ColorFilter.tint(Palette.accent) else null)
+        Image(icon, label, Modifier.size(size), colorFilter = if (LauncherStyle.monochromeHomeIcons) ColorFilter.tint(Palette.accent) else null)
     } else {
         BasicText(initials(label), style = Mono.copy(color = Palette.accent, fontSize = (size.value * 0.45f).sp))
     }

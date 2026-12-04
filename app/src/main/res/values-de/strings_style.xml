@@ -12,7 +12,8 @@
     <string name="style_background">hintergrund</string>
     <string name="style_terminal">terminal</string>
 
-    <string name="style_icons">symbole</string>
+    <string name="style_home_icons">start-symbole</string>
+    <string name="style_drawer_icons">app-liste-symbole</string>
     <string name="style_monochrome">monochrom</string>
     <string name="style_colored">farbig</string>
     <string name="style_icon_pack">symbolpaket</string>

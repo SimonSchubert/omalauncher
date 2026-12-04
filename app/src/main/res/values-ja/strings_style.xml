@@ -12,7 +12,8 @@
     <string name="style_background">背景</string>
     <string name="style_terminal">ターミナル</string>
 
-    <string name="style_icons">アイコン</string>
+    <string name="style_home_icons">ホームアイコン</string>
+    <string name="style_drawer_icons">ドロワーアイコン</string>
     <string name="style_monochrome">モノクロ</string>
     <string name="style_colored">カラー</string>
     <string name="style_icon_pack">アイコンパック</string>

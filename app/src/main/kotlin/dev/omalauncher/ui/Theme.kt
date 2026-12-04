@@ -113,7 +113,9 @@ object LauncherStyle {
 
     var font by mutableStateOf<FontFamily>(FontFamily.Monospace)
 
-    val monochromeIcons get() = style[Style.MONOCHROME_ICONS]
+    val monochromeHomeIcons get() = style[Style.MONOCHROME_HOME_ICONS]
+
+    val monochromeDrawerIcons get() = style[Style.MONOCHROME_DRAWER_ICONS]
 
     val bareAppIcons get() = !style[Style.APP_TILES]
 

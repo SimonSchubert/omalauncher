@@ -12,7 +12,8 @@
     <string name="style_background">latar belakang</string>
     <string name="style_terminal">terminal</string>
 
-    <string name="style_icons">ikon</string>
+    <string name="style_home_icons">ikon beranda</string>
+    <string name="style_drawer_icons">ikon laci</string>
     <string name="style_monochrome">monokrom</string>
     <string name="style_colored">berwarna</string>
     <string name="style_icon_pack">paket ikon</string>
