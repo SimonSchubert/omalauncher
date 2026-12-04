@@ -1602,6 +1602,15 @@ class LangTest {
         assertTrue(compileError("widget {\n meta { owl: 12 }\n Text { text: 1 }\n screen { Text { text: screenTop } } }").contains("screenTop is for apps"))
     }
 
+    @Test fun aWidgetCanDoWithoutItsTile() {
+        assertFalse(Compiler.compile("widget {\n meta { owl: 30 }\n tile: false\n padding: 0\n Box { radius: 16; background: accent\n Text { text: 1 } } }").tile)
+        assertTrue(Compiler.compile("widget {\n meta { owl: 30 }\n tile: true\n Text { text: 1 } }").tile)
+        assertTrue(Compiler.compile("widget {\n Text { text: 1 } }").tile)
+        assertTrue(compileError("widget {\n meta { owl: 29 }\n tile: false\n Text { text: 1 } }").contains("needs owl 30"))
+        assertTrue(compileError("widget {\n meta { owl: 30 }\n state t = false\n tile: t\n Text { text: 1 } }").contains("tile is true or false"))
+        assertTrue(compileError("face {\n meta { owl: 30 }\n tile: false\n Text { text: 1 } }").contains("unknown face property 'tile'"))
+    }
+
     @Test fun edgeFacesDrawUnderTheStatusBar() {
         val face = Compiler.compile("face {\n meta { owl: 14 }\n edge: true\n Column { padding: [12, screenTop, 12, 0]\n Text { text: 1 } } }")
         assertTrue(face.edge)

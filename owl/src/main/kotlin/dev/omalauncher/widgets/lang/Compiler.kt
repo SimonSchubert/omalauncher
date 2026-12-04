@@ -13,7 +13,7 @@ class Compiler private constructor(
 
         const val MAX_SCREEN_NODES = 1000
 
-        const val LEVEL = 29
+        const val LEVEL = 30
         private const val MAX_ASSET_BYTES = 2 shl 20
 
         private const val MAX_PAGE = 1000
@@ -314,6 +314,11 @@ class Compiler private constructor(
                 since(FACE_EDGE, p.pos)
                 ((p.value as? Expr.Lit)?.value as? Bool)?.v ?: fail("edge is true or false, not an expression", p.pos)
             } ?: false
+        val tile =
+            props["tile"]?.let { p ->
+                since(WIDGET_TILE, p.pos)
+                ((p.value as? Expr.Lit)?.value as? Bool)?.v ?: fail("tile is true or false, not an expression", p.pos)
+            } ?: true
         finish(level)
 
         return Program(
@@ -326,6 +331,7 @@ class Compiler private constructor(
             lock = lock,
             fps = fps,
             edge = edge,
+            tile = tile,
             kind = ast.kind,
             minSize = props["minSize"]?.let { cells(it) } ?: (1 to 1),
             page = props["page"]?.let { constInt(it) }?.let { if (isFace) it.coerceIn(-MAX_PAGE, MAX_PAGE) else it.coerceIn(1, MAX_PAGE) } ?: if (isFace) 0 else 1,

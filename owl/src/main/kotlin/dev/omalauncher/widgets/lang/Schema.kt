@@ -139,7 +139,8 @@ internal val SINCE =
         mapOf("Input.font" to 29) +
         listOf("android.calls", "calls").associateWith { 29 } +
         mapOf("paste" to 29) +
-        listOf("android.sms", "sms").associateWith { 29 }
+        listOf("android.sms", "sms").associateWith { 29 } +
+        mapOf(WIDGET_TILE to 30)
 
 internal const val RTL_LEVEL = 27
 
@@ -196,6 +197,8 @@ const val MAX_FPS = 60
 internal const val HOME_LOCK = "lock"
 
 internal const val FACE_EDGE = "a face's edge"
+
+internal const val WIDGET_TILE = "a widget's tile"
 
 internal const val FONT_FILE = "a font of its own"
 
@@ -378,7 +381,7 @@ internal val TILE = setOf("cols", "rows", "tileWidth", "tileHeight", "screenWidt
 
 internal val NUMBERS = setOf("int", "round", "floor", "ceil", "abs", "fixed", "len", "count", "sum", "min", "max", "clamp")
 
-internal val WIDGET_PROPS = setOf("size", "minSize", "page", "order", "padding", "background", "lock", "fps")
+internal val WIDGET_PROPS = setOf("size", "minSize", "page", "order", "padding", "background", "lock", "fps", "tile")
 
 internal val FACE_PROPS = setOf("page", "order", "padding", "background", "statusBar", "edge", "lock", "fps")
 
