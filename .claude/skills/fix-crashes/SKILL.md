@@ -1,13 +1,13 @@
 ---
 name: fix-crashes
-description: Check the Play build's crashes and ANRs in Android vitals, pick the most important one that isn't fixed yet, reproduce it, fix it with a test, and commit the fix on a branch. Use when asked to check crashes, Play vitals, Play Console or Crashlytics (the app has no Crashlytics: vitals is where its crashes are), or to fix a crash users hit.
+description: Check the Play build's crashes and ANRs in Android vitals, pick the most important one that isn't fixed yet, reproduce it, fix it with a test, verify it, and push the fix as a pull request. Use when asked to check crashes, Play vitals, Play Console or Crashlytics (the app has no Crashlytics: vitals is where its crashes are), or to fix a crash users hit.
 argument-hint: "[issue id or Play Console crash URL, default: the top open one]"
 ---
 
 # Fix a crash from Play vitals
 
-One run fixes one crash cluster ("issue"), ends with a commit on a branch, and
-stops before pushing. Read AGENTS.md first: its rules apply to the fix.
+One run fixes one crash cluster ("issue") and ends with a pull request for the
+fix, once it is verified. Read AGENTS.md first: its rules apply to the fix.
 
 ## 1. Fetch
 
@@ -32,7 +32,10 @@ The newest release is the top `Release` commit.
 
 Skip an issue when:
 
-- a branch for it exists: `git branch -a --list '*crash/<first 8 of id>*'`;
+- a branch or pull request for it exists, open or closed (a closed one was
+  turned down: report it, don't redo it). Run `git fetch origin` first, then
+  `git branch -a --list '*crash/<first 8 of id>*'` and
+  `gh pr list --state all --search 'head:crash/<first 8 of id>'`;
 - its `lastVersionCode` is older than the newest release with reports, and the
   code in its trace is gone or already guarded at `HEAD` (check, don't assume);
 - the trace has no frame from `dev.omalauncher` or from code the app calls
@@ -68,8 +71,9 @@ the conditions it needs (one vendor, one API level, a locale, a first start).
 ## 4. Reproduce
 
 Work in a worktree on a new branch `crash/<first 8 of id>-<short-slug>`, from
-`main`. A new worktree needs `fetch-proot.sh` or the main checkout's
-`app/src/main/jniLibs/` and `local.properties` (AGENTS.md).
+`origin/main`. A new worktree needs the fetched files the build reads: run the
+`fetch-*.sh` scripts, or copy the main checkout's `app/src/main/jniLibs/`,
+`app/libs/`, `app/src/main/cpp/ghostty-vt/` and `local.properties` (AGENTS.md).
 
 Reproduce it in this order, and stop at the first that works:
 
@@ -79,7 +83,8 @@ Reproduce it in this order, and stop at the first that works:
 2. **On Cuttlefish**, for lifecycle, Compose, services, permissions, or
    anything else that needs Android. See the global instructions for booting it.
    Don't touch the `review` and `crash` groups. If you boot or start an instance, stop it at the end.
-   Use `ANDROID_SERIAL=192.168.112.2:6520`. Drive it with `adb shell am`,
+   Set `ANDROID_SERIAL` to the `adb_serial` that `podcvd fleet` shows for your
+   instance (usually `192.168.112.2:6520`, not always). Drive it with `adb shell am`,
    `input`, `cmd`, the debug `--es exec '<cmd>'` intent, locale and
    configuration changes, `am kill` and process death. Then match
    `adb logcat -b crash` against the trace. A crash that shows only in
@@ -103,7 +108,7 @@ notice in the report.
 Check that the reproduction now passes. On Cuttlefish, repeat what crashed
 it, more than once.
 
-## 6. Verify and commit
+## 6. Verify, commit and open a pull request
 
 Run the checks from AGENTS.md "Build and test". All of them must pass:
 
@@ -115,8 +120,36 @@ Run the checks from AGENTS.md "Build and test". All of them must pass:
 Add `./scripts/sanitize-c.sh` if you changed C.
 
 Commit on the branch with one subject line, written like `git log`: what
-users no longer hit, and why. Stage files by name. Don't push and don't open a
-PR. Remove the worktree only if the user asks; the branch stays.
+users no longer hit, and why. Stage files by name.
+
+Push and open the pull request when every check passed. If a check fails and
+you can't fix it, stop with the commit and tell the user why.
+
+```sh
+git push -u origin crash/<first 8 of id>-<short-slug>
+gh pr create --base main --title "<the commit subject>" --body-file <file>
+```
+
+Open it ready for review, never as a draft, even when the crash wasn't
+reproduced.
+
+Write the body for a person skimming it, in short plain sentences, following
+`.github/pull_request_template.md`:
+
+- what users no longer hit, and why, in a sentence or two;
+- the Play issue: its id, reports, users and versions (not the Play Console
+  URL: the repository is public and the link is the maintainer's console);
+- the cause, with `file:line`;
+- how it was verified: the test that failed before and passes now, or the
+  Cuttlefish steps. When it wasn't reproduced, say so in its own line near the
+  top ("Not reproduced: ..."), with what was tried and what the fix rests on,
+  and say whether there is a regression test;
+- the template's checklist, with only the true boxes ticked; the device box
+  names the Cuttlefish image or says it wasn't tried on one.
+
+No Claude attribution (global instructions).
+
+Don't merge it. Remove the worktree only if the user asks; the branch stays.
 
 ## 7. Report
 
@@ -125,6 +158,7 @@ Tell the user:
 - the issue: its id, Play Console URL, reports and users, and the versions it appears in;
 - the cause, in a sentence or two, with `file:line`;
 - how you reproduced it (test, Cuttlefish steps, or not reproduced);
-- the fix, the branch, and the test;
+- the fix, the test, and the pull request's URL (or, if it wasn't opened, the
+  branch and why);
 - the issues you skipped as not fixable in the app;
 - the next issue in line.
