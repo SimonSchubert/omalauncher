@@ -12,7 +12,8 @@
     <string name="style_background">тло</string>
     <string name="style_terminal">термінал</string>
 
-    <string name="style_icons">значки</string>
+    <string name="style_home_icons">значки столу</string>
+    <string name="style_drawer_icons">значки меню</string>
     <string name="style_monochrome">монохромні</string>
     <string name="style_colored">кольорові</string>
     <string name="style_icon_pack">набір значків</string>

@@ -107,7 +107,8 @@ class StyleStore(
             var s = Style()
             themes.getString("theme", null)?.let { s = s.with(Style.THEME, it) }
             themes.getString("background", null)?.let { s = s.with(Style.BACKGROUND, it) }
-            s = s.with(Style.MONOCHROME_ICONS, themes.getBoolean("mono_icons", false))
+            val mono = themes.getBoolean("mono_icons", false)
+            s = s.with(Style.MONOCHROME_HOME_ICONS, mono).with(Style.MONOCHROME_DRAWER_ICONS, mono)
             s = s.with(Style.APP_TILES, !themes.getBoolean("bare_app_icons", false))
             s = s.with(Style.RECENT_APPS, themes.getBoolean("recent_apps", true))
             // Framed was the default then; it's written out, as it no longer is.

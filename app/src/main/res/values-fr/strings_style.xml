@@ -12,7 +12,8 @@
     <string name="style_background">fond d’écran</string>
     <string name="style_terminal">terminal</string>
 
-    <string name="style_icons">icônes</string>
+    <string name="style_home_icons">icônes d\'accueil</string>
+    <string name="style_drawer_icons">icônes du tiroir</string>
     <string name="style_monochrome">monochrome</string>
     <string name="style_colored">en couleur</string>
     <string name="style_icon_pack">pack d’icônes</string>

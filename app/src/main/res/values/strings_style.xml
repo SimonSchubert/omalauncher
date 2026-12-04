@@ -16,7 +16,8 @@
     <string name="style_terminal">terminal</string>
 
     <!-- Option names and their choices, in a narrow column beside the choices. -->
-    <string name="style_icons">icons</string>
+    <string name="style_home_icons">home icons</string>
+    <string name="style_drawer_icons">drawer icons</string>
     <string name="style_monochrome">monochrome</string>
     <string name="style_colored">colored</string>
     <string name="style_icon_pack">icon pack</string>

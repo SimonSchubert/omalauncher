@@ -12,7 +12,8 @@
     <string name="style_background">фон</string>
     <string name="style_terminal">терминал</string>
 
-    <string name="style_icons">значки</string>
+    <string name="style_home_icons">значки стола</string>
+    <string name="style_drawer_icons">значки меню</string>
     <string name="style_monochrome">монохромные</string>
     <string name="style_colored">цветные</string>
     <string name="style_icon_pack">набор значков</string>

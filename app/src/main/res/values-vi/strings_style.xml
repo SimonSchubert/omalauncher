@@ -16,7 +16,8 @@
     <string name="style_terminal">terminal</string>
 
     <!-- Option names and their choices, in a narrow column beside the choices. -->
-    <string name="style_icons">biểu tượng</string>
+    <string name="style_home_icons">biểu tượng màn hình chính</string>
+    <string name="style_drawer_icons">biểu tượng ngăn ứng dụng</string>
     <string name="style_monochrome">đơn sắc</string>
     <string name="style_colored">có màu</string>
     <string name="style_icon_pack">gói biểu tượng</string>

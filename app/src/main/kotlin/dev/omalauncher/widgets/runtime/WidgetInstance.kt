@@ -153,6 +153,8 @@ interface Services {
 
     fun launcherIcon(key: String): ImageBitmap? = null
 
+    fun launcherColor(key: String): ImageBitmap? = null
+
     fun launcherMask(key: String): ImageBitmap? = null
 
     fun shortcuts(

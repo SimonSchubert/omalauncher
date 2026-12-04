@@ -16,7 +16,8 @@
     <string name="style_terminal">الطرفية</string>
 
     <!-- Option names and their choices, in a narrow column beside the choices. -->
-    <string name="style_icons">الأيقونات</string>
+    <string name="style_home_icons">أيقونات الرئيسية</string>
+    <string name="style_drawer_icons">أيقونات الدرج</string>
     <string name="style_monochrome">أحادية اللون</string>
     <string name="style_colored">ملونة</string>
     <string name="style_icon_pack">حزمة أيقونات</string>

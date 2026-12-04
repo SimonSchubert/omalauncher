@@ -164,7 +164,8 @@ fun StyleScreen(
             store.current?.let { BackgroundSection(store, it) }
             Heading(R.string.style_home_screen)
             val style = runtime.style
-            Flag(R.string.style_icons, R.string.style_monochrome, R.string.style_colored, style, Style.MONOCHROME_ICONS)
+            Flag(R.string.style_home_icons, R.string.style_monochrome, R.string.style_colored, style, Style.MONOCHROME_HOME_ICONS)
+            Flag(R.string.style_drawer_icons, R.string.style_monochrome, R.string.style_colored, style, Style.MONOCHROME_DRAWER_ICONS)
             IconPackOption(style)
             Flag(R.string.style_home_apps, R.string.style_boxed, R.string.style_icon_only, style, Style.APP_TILES)
             Flag(R.string.style_recent_apps, R.string.style_shown, R.string.style_hidden, style, Style.RECENT_APPS)
@@ -528,7 +529,7 @@ private fun TerminalPreview(
 private fun HomePreview(runtime: Runtime) {
     val columns = runtime.style.style[Style.COLUMNS]
     val apps = familiarApps(runtime, columns + 4)
-    val mono = LauncherStyle.monochromeIcons
+    val mono = LauncherStyle.monochromeHomeIcons
     val bare = LauncherStyle.bareAppIcons
     PreviewScreen {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(HomeGap)) {
@@ -584,7 +585,7 @@ private fun PreviewIcon(
     size: Dp,
     strip: Boolean = false,
 ) {
-    val mono = LauncherStyle.monochromeIcons
+    val mono = LauncherStyle.monochromeHomeIcons
     when {
         LauncherStyle.bareAppIcons && (mono || icon == null) ->
             IconBadge(size) {

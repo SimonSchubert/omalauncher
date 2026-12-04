@@ -12,7 +12,8 @@
     <string name="style_background">sfondo</string>
     <string name="style_terminal">terminale</string>
 
-    <string name="style_icons">icone</string>
+    <string name="style_home_icons">icone home</string>
+    <string name="style_drawer_icons">icone cassetto</string>
     <string name="style_monochrome">monocromatiche</string>
     <string name="style_colored">a colori</string>
     <string name="style_icon_pack">pack icone</string>

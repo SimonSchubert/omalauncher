@@ -12,7 +12,8 @@
     <string name="style_background">背景</string>
     <string name="style_terminal">终端</string>
 
-    <string name="style_icons">图标</string>
+    <string name="style_home_icons">主屏图标</string>
+    <string name="style_drawer_icons">抽屉图标</string>
     <string name="style_monochrome">单色</string>
     <string name="style_colored">彩色</string>
     <string name="style_icon_pack">图标包</string>

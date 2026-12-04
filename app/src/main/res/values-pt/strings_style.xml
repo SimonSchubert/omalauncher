@@ -12,7 +12,8 @@
     <string name="style_background">fundo</string>
     <string name="style_terminal">terminal</string>
 
-    <string name="style_icons">ícones</string>
+    <string name="style_home_icons">ícones da tela</string>
+    <string name="style_drawer_icons">ícones da gaveta</string>
     <string name="style_monochrome">monocromáticos</string>
     <string name="style_colored">coloridos</string>
     <string name="style_icon_pack">pacote de ícones</string>
