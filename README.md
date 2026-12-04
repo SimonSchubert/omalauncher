@@ -1,11 +1,52 @@
-# Omalauncher
+# Omalauncher Legacy
+
+An experimental fork of [SimonSchubert/omalauncher](https://github.com/SimonSchubert/omalauncher).
+Omalauncher was created by Simon Schubert and upstream contributors. The ARMv7
+Alpine port was developed by AmanVerma0047 with assistance from Codex.
 
 An Android home screen with the look of [Omarchy](https://omarchy.org), and an
 optional Linux system next to your phone apps. Omalauncher runs the
 system under proot, without root, and is its Wayland compositor: every Linux
 window opens as its own Android task, with its own card in Recents.
 
-<a href="https://play.google.com/store/apps/details?id=dev.omalauncher"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" height="80"></a>
+## Experimental Android 10 release
+
+[Download the FOSS APK for v0.1.0-legacy](https://github.com/AmanVerma0047/omalauncher/releases/download/v0.1.0-legacy/app-foss-debug-merged-audit.apk)
+
+This fork adds an ARMv7 PRoot runtime for 32-bit ARM Android. On those devices,
+the launcher sets up Alpine Linux 3.24 with apk and opens a Foot terminal.
+On ARM64, it retains the upstream Arch Linux ARM backend.
+
+### Supported devices and installation
+
+- **Tested** on a physical Infinix X680D running Android 10 (API 29) with
+  the **armeabi-v7a** Android ABI. Other ARMv7 devices running Android 10 or newer
+  may work. The APK also includes the ARM64 runtime. ARM64 Arch boot and
+  upgrades have not been regression-tested on hardware.
+- Download and open the APK on your phone. Allow installation from the app
+  that opened it if Android prompts you. With USB debugging and ADB, you can
+  install or update it with `adb install -r app-foss-debug-merged-audit.apk`.
+- The APK is a FOSS **debug build** tested from commit `3cec0368`.
+  Android requires a matching signing certificate for an in-place update.
+  Back up important data before replacing an installation signed with a
+  different key. Uninstalling removes the app's private data, including Linux.
+- Open Omalauncher, go to **Settings ? Linux**, and install Alpine. Once setup
+  finishes, open **Terminal** from the launcher. Use `apk` or **Settings ?
+  Packages** to manage Alpine packages.
+
+### Known limitations
+
+- Linux CI, sanitizer checks, and ARM64 Arch regression testing have not been
+  fully verified. FOSS and Play lint passed locally. The full Windows unit
+  suite had failures also seen on upstream, plus timing-sensitive failures
+  that passed on focused reruns.
+- Alpine uses Foot for terminal access. The Arch-specific AUR, guided agent
+  installation, and GPU acceleration are unavailable on Alpine. Some widgets
+  assume Arch package names or use pacman directly.
+- The published APK used the checksum-verified official Sherpa ONNX 2.0.3
+  AAR for the Windows audit build. The repository's source-build checks still
+  apply to regular builds. The experimental tag identifies this distribution.
+  The APK retains upstream's Android package ID and version metadata.
 
 ![The home screen in twelve Omarchy themes, each with different widgets](art/collage.png)
 
@@ -119,14 +160,26 @@ itself, so Omarchy's Super+Space and Super+Enter can't be used.
 
 ## Building
 
+Use a Linux host for the complete native build. Install the Android SDK
+Platform 37.1 and the NDK pinned in `scripts/fetch-proot.sh`. Set up the SDK
+via `ANDROID_HOME` or a local, ignored `local.properties` file. Use JDK 25
+for the launcher build as in upstream CI and JDK 17 for the pinned Sherpa
+build. The native scripts also need Git, Python 3, bsdtar and unzip.
+
 ```sh
 python3 scripts/fetch-proot-armv7.py  # ARMv7 runtime, also runs on Windows
 ./scripts/fetch-proot.sh          # Termux's proot, built with patches/proot -> app/src/main/jniLibs (needs bsdtar, python3)
+./scripts/fetch-ghostty-vt.sh     # optional built-in terminal on ARM64
 JAVA_HOME=<JDK 17> ./scripts/fetch-sherpa.sh  # sherpa-onnx, voice's speech recognition -> app/libs (needs unzip)
-./gradlew :app:installFossDebug
+./gradlew :app:assembleFossDebug
+# With a device connected and a compatible signing key:
+adb install -r app/build/outputs/apk/foss/debug/app-foss-debug.apk
 # optional: skip the Arch Linux ARM download on an ARM64 device
 adb push ArchLinuxARM-aarch64-latest.tar.gz /sdcard/Android/data/dev.omalauncher/files/
 ```
+
+The ARMv7 PRoot fetch script also runs on Windows with Python. Use the
+published APK if you only want to try the fork.
 
 Tests: `./gradlew :owl:test :app:testFossDebugUnitTest`. `./gradlew :owl:owlJar`
 builds `owl/build/cli/owl.jar`, the checker the widget store's CI runs.

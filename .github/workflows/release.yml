@@ -4,7 +4,7 @@ name: release
 # The Play Store AAB is still built and uploaded locally with fastlane.
 on:
   push:
-    tags: ['v*']
+    tags: ['v*', '!v*-legacy']
 
 permissions:
   contents: write
