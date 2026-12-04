@@ -32,6 +32,10 @@
     <string name="store_tab">%1$s %2$d</string>
     <string name="store_tab_updates">%1$s %2$d · %3$d↑</string>
 
+    <string name="store_sort_listed">за списком</string>
+    <string name="store_sort_newest">найновіші</string>
+    <string name="store_sort_rating">рейтинг</string>
+    <string name="store_filter_no_linux">без Linux</string>
     <string name="store_builtin">вбудовані</string>
     <string name="store_terminal">термінал</string>
     <string name="store_terminal_details">6x4 · оболонка</string>
@@ -43,6 +47,7 @@
     <string name="store_loading">завантаження…</string>
     <string name="store_empty">%1$s поки немає</string>
     <string name="store_no_new">нових немає: %1$s</string>
+    <string name="store_no_linux_matches">тут немає віджетів, що працюють без Linux</string>
     <string name="store_none_installed">з магазину не встановлено: %1$s</string>
     <string name="store_no_match">нічого не знайдено за «%1$s»</string>
 

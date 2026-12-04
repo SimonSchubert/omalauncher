@@ -32,6 +32,10 @@
     <string name="store_tab">%1$s %2$d</string>
     <string name="store_tab_updates">%1$s %2$d · %3$d↑</string>
 
+    <string name="store_sort_listed">按列表</string>
+    <string name="store_sort_newest">最新</string>
+    <string name="store_sort_rating">评分</string>
+    <string name="store_filter_no_linux">无需 Linux</string>
     <string name="store_builtin">内置</string>
 
     <string name="store_terminal">终端</string>
@@ -44,6 +48,7 @@
     <string name="store_loading">正在加载…</string>
     <string name="store_empty">还没有%1$s</string>
     <string name="store_no_new">没有新的%1$s</string>
+    <string name="store_no_linux_matches">这里没有无需 Linux 即可运行的小组件</string>
     <string name="store_none_installed">还没有从商店安装的%1$s</string>
     <string name="store_no_match">没有与“%1$s”匹配的内容</string>
 

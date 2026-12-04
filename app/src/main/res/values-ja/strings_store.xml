@@ -32,6 +32,10 @@
     <string name="store_tab">%1$s %2$d</string>
     <string name="store_tab_updates">%1$s %2$d · %3$d↑</string>
 
+    <string name="store_sort_listed">掲載順</string>
+    <string name="store_sort_newest">新着順</string>
+    <string name="store_sort_rating">評価</string>
+    <string name="store_filter_no_linux">Linux不要</string>
     <string name="store_builtin">組み込み</string>
     <string name="store_terminal">ターミナル</string>
     <string name="store_terminal_details">6x4 · シェル</string>
@@ -43,6 +47,7 @@
     <string name="store_loading">読み込み中…</string>
     <string name="store_empty">%1$sはまだありません</string>
     <string name="store_no_new">新しい%1$sはありません</string>
+    <string name="store_no_linux_matches">Linuxなしで動くものはありません</string>
     <string name="store_none_installed">ストアからインストールした%1$sはありません</string>
     <string name="store_no_match">「%1$s」に一致するものはありません</string>
 

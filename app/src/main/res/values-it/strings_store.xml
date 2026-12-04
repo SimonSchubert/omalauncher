@@ -32,6 +32,10 @@
     <string name="store_tab">%1$s %2$d</string>
     <string name="store_tab_updates">%1$s %2$d · %3$d↑</string>
 
+    <string name="store_sort_listed">elencati</string>
+    <string name="store_sort_newest">più recenti</string>
+    <string name="store_sort_rating">valutazione</string>
+    <string name="store_filter_no_linux">non serve Linux</string>
     <string name="store_builtin">integrati</string>
     <string name="store_terminal">terminale</string>
     <string name="store_terminal_details">6x4 · una shell</string>
@@ -43,6 +47,7 @@
     <string name="store_loading">caricamento…</string>
     <string name="store_empty">%1$s: ancora niente</string>
     <string name="store_no_new">%1$s: niente di nuovo</string>
+    <string name="store_no_linux_matches">nessun widget qui funziona senza Linux</string>
     <string name="store_none_installed">%1$s: niente installato dallo store</string>
     <string name="store_no_match">nessun risultato per \"%1$s\"</string>
 

@@ -32,6 +32,10 @@
     <string name="store_tab">%1$s %2$d</string>
     <string name="store_tab_updates">%1$s %2$d · %3$d↑</string>
 
+    <string name="store_sort_listed">listelenen</string>
+    <string name="store_sort_newest">en yeni</string>
+    <string name="store_sort_rating">puan</string>
+    <string name="store_filter_no_linux">Linux gerekmez</string>
     <string name="store_builtin">yerleşik</string>
     <string name="store_terminal">terminal</string>
     <string name="store_terminal_details">6x4 · bir kabuk</string>
@@ -43,6 +47,7 @@
     <string name="store_loading">yükleniyor…</string>
     <string name="store_empty">%1$s: henüz yok</string>
     <string name="store_no_new">%1$s: yeni bir şey yok</string>
+    <string name="store_no_linux_matches">burada Linux olmadan çalışan öğe yok</string>
     <string name="store_none_installed">%1$s: mağazadan yüklenen yok</string>
     <string name="store_no_match">“%1$s” ile eşleşen bir şey yok</string>
 

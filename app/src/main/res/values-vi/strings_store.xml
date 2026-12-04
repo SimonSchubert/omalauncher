@@ -45,6 +45,10 @@
     <!-- The installed tab with updates: its name, how many are installed, how many have an update. -->
     <string name="store_tab_updates">%1$s %2$d · %3$d↑</string>
 
+    <string name="store_sort_listed">theo danh sách</string>
+    <string name="store_sort_newest">mới nhất</string>
+    <string name="store_sort_rating">đánh giá</string>
+    <string name="store_filter_no_linux">không cần Linux</string>
     <!-- The terminal tiles the launcher has itself, above the store's. -->
     <string name="store_builtin">có sẵn</string>
     <string name="store_terminal">terminal</string>
@@ -60,6 +64,7 @@
     <!-- %1$s is what they are, like "widgets". -->
     <string name="store_empty">chưa có %1$s nào</string>
     <string name="store_no_new">không có %1$s mới</string>
+    <string name="store_no_linux_matches">không có tiện ích nào ở đây chạy được khi thiếu Linux</string>
     <string name="store_none_installed">chưa cài %1$s nào từ cửa hàng</string>
     <!-- %1$s is what was searched for. -->
     <string name="store_no_match">không có kết quả cho \"%1$s\"</string>
