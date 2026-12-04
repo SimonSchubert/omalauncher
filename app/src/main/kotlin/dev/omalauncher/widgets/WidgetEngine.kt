@@ -1124,8 +1124,9 @@ class WidgetEngine(
             any file on the phone. What the user shares to Linux from another app's share sheet is saved in ~/Downloads,
             text and links as a shared-<date>-<time>.txt file.
 
-            xdg-open opens http(s) links in Android's browser; `omarchy-edit <file>` opens a file in the launcher's
-            editor and `omarchy-files [folder]` its file manager; GUI apps (Wayland) open as windows on the launcher.
+            xdg-open opens http(s) links in Android's browser, and asks whether a file should open in Files or an
+            Android app; `omarchy-edit <file>` opens a file in the launcher's editor and `omarchy-files [folder]` its
+            file manager; GUI apps (Wayland) open as windows on the launcher.
 
             ## Widgets, apps and panels
 

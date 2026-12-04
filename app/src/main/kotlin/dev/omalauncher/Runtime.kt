@@ -116,7 +116,14 @@ class Runtime(
     val themes = ThemeStore(context, proot, style, isLinux = { linux }, onConfigChanged = ::syncGuest)
     private val audio = AudioBridge(proot)
     private val sessionBus = SessionBus(proot)
-    private val openBridge = OpenBridge(context, proot, onOpenFiles = ::openFiles, onOpenVoice = ::openVoice, onEdit = ::edit)
+    private val openBridge = OpenBridge(
+        context,
+        proot,
+        onOpenFiles = ::openFiles,
+        onOpenFile = ::openFile,
+        onOpenVoice = ::openVoice,
+        onEdit = ::edit,
+    )
     val agents = AgentStore(proot, text = { id, arg -> context.getString(id, arg) }, onChanged = ::syncGuest)
     val pacman = Pacman(context, proot)
     val widgets = WidgetEngine(context, proot, this)
@@ -691,6 +698,18 @@ class Runtime(
         InstantActivity.startInstantly(context, Intent(context, FilesActivity::class.java).putExtra(FilesActivity.EXTRA_PATH, path))
     }
 
+    /** Asks how [path] (a guest path), a file a Linux app gave to xdg-open, opens: in Files or on Android. */
+    fun openFile(
+        path: String,
+        file: File,
+    ) {
+        InstantActivity.startInstantly(context, OpenFileActivity.intent(context, path, file))
+    }
+
+    /**
+     * Opens [path] (a guest path) in the editor, or its start page without one.
+     * [done] is the host path of a FIFO that gets a reply once the file is closed (see OpenBridge's shim).
+     */
     fun edit(
         path: String? = null,
         done: String? = null,
