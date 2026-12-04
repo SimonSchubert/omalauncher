@@ -11,6 +11,7 @@ import android.view.ContextThemeWrapper
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.core.content.edit
 import dev.omalauncher.R
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -99,7 +100,7 @@ object AppLanguage {
         language: String?,
     ) {
         if (language == picked.value) return
-        LauncherData.prefs(context).edit().putString(KEY, language).apply()
+        LauncherData.prefs(context).edit { putString(KEY, language) }
         picked.value = language
         if (language == null) phoneDefault()
         applyDefault()

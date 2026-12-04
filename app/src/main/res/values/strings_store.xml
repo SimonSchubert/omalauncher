@@ -171,12 +171,21 @@
     <string name="store_share_get_code">get QR code</string>
     <string name="store_something_wrong">something went wrong</string>
     <!-- %1$s is the site, like "dpaste.com"; %2$d how many days it keeps it. -->
-    <string name="store_share_uploads">uploads it, public, to %1$s for %2$d days</string>
+    <plurals name="store_share_uploads">
+        <item quantity="one">uploads it, public, to %1$s for %2$d day</item>
+        <item quantity="other">uploads it, public, to %1$s for %2$d days</item>
+    </plurals>
     <string name="store_share_send_link">Or send the link: permanent, the whole widget is in it.</string>
     <string name="store_share_too_big_link">Too big to send as a link: the QR code is the way to share it.</string>
     <!-- %1$s is the site, like "dpaste.com"; %2$d how many days it keeps it. -->
-    <string name="store_share_pasted_permanent">Links to %1$s, gone in %2$d days. The link below is permanent.</string>
-    <string name="store_share_pasted">Links to %1$s, gone in %2$d days.</string>
+    <plurals name="store_share_pasted_permanent">
+        <item quantity="one">Links to %1$s, gone in %2$d day. The link below is permanent.</item>
+        <item quantity="other">Links to %1$s, gone in %2$d days. The link below is permanent.</item>
+    </plurals>
+    <plurals name="store_share_pasted">
+        <item quantity="one">Links to %1$s, gone in %2$d day.</item>
+        <item quantity="other">Links to %1$s, gone in %2$d days.</item>
+    </plurals>
     <string name="store_share_permanent">Permanent: the whole widget is in the image.</string>
     <string name="store_share_code">share QR code</string>
     <string name="store_share_link">share link</string>
@@ -210,7 +219,10 @@
 
     <!-- The community themes listed on omarchy.org/themes. -->
     <string name="store_theme_title">community themes</string>
-    <string name="store_theme_search">search %1$d themes</string>
+    <plurals name="store_theme_search">
+        <item quantity="one">search %1$d theme</item>
+        <item quantity="other">search %1$d themes</item>
+    </plurals>
     <string name="store_theme_header">made by the community, listed on omarchy.org/themes · installed from GitHub</string>
     <!-- The sort chips; dates and stars come from GitHub. -->
     <string name="store_theme_sort">sort</string>

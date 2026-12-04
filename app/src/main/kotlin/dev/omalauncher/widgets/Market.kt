@@ -1,6 +1,7 @@
 package dev.omalauncher.widgets
 
 import androidx.annotation.WorkerThread
+import androidx.core.graphics.scale
 import dev.omalauncher.widgets.lang.sha256Hex
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -354,7 +355,7 @@ private fun decodeThumbnail(
         val tw = (w * scale).toInt().coerceAtLeast(1)
         val th = (h * scale).toInt().coerceAtLeast(1)
         if (region.width == tw && region.height == th) return region
-        return Bitmap.createScaledBitmap(region, tw, th, true).also { if (it !== region) region.recycle() }
+        return region.scale(tw, th).also { if (it !== region) region.recycle() }
     } finally {
         decoder.recycle()
     }

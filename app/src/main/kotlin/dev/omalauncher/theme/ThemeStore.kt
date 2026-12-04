@@ -15,6 +15,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.core.content.edit
 import dev.omalauncher.storage.LauncherData
 import dev.omalauncher.R
 import dev.omalauncher.linux.Proot
@@ -185,7 +186,7 @@ class ThemeStore(
         Palette.apply(theme.colors)
         if (isLinux() && prefs.getString(RENDERED_BY, null) != appStamp(context)) {
             withContext(Dispatchers.IO) { guest.render(theme) }
-            prefs.edit().putString(RENDERED_BY, appStamp(context)).apply()
+            prefs.edit { putString(RENDERED_BY, appStamp(context)) }
         }
         val bg = style.style[Style.BACKGROUND]?.let(theme::backgroundNamed) ?: theme.backgrounds().firstOrNull()
         val stale = wallpaper != null && bg != background
@@ -196,7 +197,7 @@ class ThemeStore(
     }
 
     suspend fun reload() {
-        prefs.edit().remove(RENDERED_BY).apply()
+        prefs.edit { remove(RENDERED_BY) }
         load()
         onConfigChanged()
     }
@@ -369,7 +370,7 @@ class ThemeStore(
         withContext(Dispatchers.IO) {
             runCatching {
                 guest.render(theme)
-                prefs.edit().putString(RENDERED_BY, appStamp(context)).apply()
+                prefs.edit { putString(RENDERED_BY, appStamp(context)) }
                 onConfigChanged()
                 guest.recolorTerminals(theme)
             }.onFailure { Log.e(TAG, "theme ${theme.name} not written to the guest", it) }
@@ -383,7 +384,7 @@ class ThemeStore(
             guest.render(theme)
             background?.let(guest::linkBackground)
         }
-        prefs.edit().putString(RENDERED_BY, appStamp(context)).apply()
+        prefs.edit { putString(RENDERED_BY, appStamp(context)) }
     }
 
     suspend fun setBackground(file: File?) {

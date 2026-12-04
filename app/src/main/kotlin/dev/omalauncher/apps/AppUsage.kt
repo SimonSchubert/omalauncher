@@ -6,6 +6,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.core.content.edit
 import kotlin.math.pow
 
 class AppUsage(
@@ -39,7 +40,7 @@ class AppUsage(
         val now = System.currentTimeMillis()
         val score = score(key, now) + 1
         scores[key] = score to now
-        prefs.edit().putString(key, "$score,$now").apply()
+        prefs.edit { putString(key, "$score,$now") }
     }
 
     fun score(

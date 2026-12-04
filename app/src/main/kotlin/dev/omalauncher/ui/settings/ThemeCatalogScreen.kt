@@ -127,7 +127,7 @@ fun ThemeCatalogScreen(
         val q = query.trim().lowercase()
         val matched = catalog.entries.filter { q.isEmpty() || q in it.title.lowercase() || q in it.repo.label.lowercase() }
         val shown = sortThemes(matched, sort)
-        SearchField(query, { query = it }, onGo = { keyboard?.hide() }, placeholder = stringResource(R.string.store_theme_search, catalog.entries.size))
+        SearchField(query, { query = it }, onGo = { keyboard?.hide() }, placeholder = pluralStringResource(R.plurals.store_theme_search, catalog.entries.size, catalog.entries.size))
         Spacer(Modifier.height(8.dp))
         LazyVerticalGrid(
             columns = GridCells.Adaptive(150.dp),

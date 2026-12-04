@@ -133,11 +133,23 @@
     <string name="store_uploading">enviando…</string>
     <string name="store_share_get_code">gerar QR code</string>
     <string name="store_something_wrong">algo deu errado</string>
-    <string name="store_share_uploads">envia, público, para %1$s por %2$d dias</string>
+    <plurals name="store_share_uploads">
+        <item quantity="one">envia, público, para %1$s por %2$d dia</item>
+        <item quantity="many">envia, público, para %1$s por %2$d dias</item>
+        <item quantity="other">envia, público, para %1$s por %2$d dias</item>
+    </plurals>
     <string name="store_share_send_link">Ou envie o link: permanente, o widget inteiro está nele.</string>
     <string name="store_share_too_big_link">Grande demais para enviar como link: o QR code é o jeito de compartilhar.</string>
-    <string name="store_share_pasted_permanent">Aponta para %1$s, some em %2$d dias. O link abaixo é permanente.</string>
-    <string name="store_share_pasted">Aponta para %1$s, some em %2$d dias.</string>
+    <plurals name="store_share_pasted_permanent">
+        <item quantity="one">Aponta para %1$s, some em %2$d dia. O link abaixo é permanente.</item>
+        <item quantity="many">Aponta para %1$s, some em %2$d dias. O link abaixo é permanente.</item>
+        <item quantity="other">Aponta para %1$s, some em %2$d dias. O link abaixo é permanente.</item>
+    </plurals>
+    <plurals name="store_share_pasted">
+        <item quantity="one">Aponta para %1$s, some em %2$d dia.</item>
+        <item quantity="many">Aponta para %1$s, some em %2$d dias.</item>
+        <item quantity="other">Aponta para %1$s, some em %2$d dias.</item>
+    </plurals>
     <string name="store_share_permanent">Permanente: o widget inteiro está na imagem.</string>
     <string name="store_share_code">compartilhar QR code</string>
     <string name="store_share_link">compartilhar link</string>
@@ -161,7 +173,11 @@
     <string name="store_add">adicionar</string>
 
     <string name="store_theme_title">temas da comunidade</string>
-    <string name="store_theme_search">pesquisar %1$d temas</string>
+    <plurals name="store_theme_search">
+        <item quantity="one">pesquisar %1$d tema</item>
+        <item quantity="many">pesquisar %1$d temas</item>
+        <item quantity="other">pesquisar %1$d temas</item>
+    </plurals>
     <string name="store_theme_header">feitos pela comunidade, listados em omarchy.org/themes · instalados do GitHub</string>
     <string name="store_theme_sort">ordenar</string>
     <string name="store_theme_sort_listed">como listados</string>

@@ -12,6 +12,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.core.content.edit
 import dev.omalauncher.R
 import dev.omalauncher.net.openHttp
 import dev.omalauncher.widgets.lang.hex
@@ -59,7 +60,7 @@ internal class ModelFiles(
         on: Boolean,
     ) {
         onState { on }.value = on
-        prefs(context).edit().putBoolean(pref, on).apply()
+        prefs(context).edit { putBoolean(pref, on) }
     }
 
     fun used(context: Context) = on(context) && downloaded(context)

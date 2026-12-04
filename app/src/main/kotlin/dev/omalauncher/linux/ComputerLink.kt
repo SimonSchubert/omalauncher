@@ -11,6 +11,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
+import androidx.core.content.edit
 import dev.omalauncher.BuildConfig
 import dev.omalauncher.theme.ThemeDirs
 import dev.omalauncher.theme.ThemeRepo
@@ -113,7 +114,7 @@ class ComputerLink(
     fun pause(on: Boolean) {
         if (paused == on) return
         paused = on
-        prefs.edit().putBoolean(PAUSED, on).apply()
+        prefs.edit { putBoolean(PAUSED, on) }
         Log.i(TAG, if (on) "paused" else "resumed")
         update()
         onPauseChanged()
@@ -147,7 +148,7 @@ class ComputerLink(
         private set
 
     val phoneId: String by lazy {
-        prefs.getString(PHONE_ID, null) ?: randomHex(8).also { prefs.edit().putString(PHONE_ID, it).apply() }
+        prefs.getString(PHONE_ID, null) ?: randomHex(8).also { prefs.edit { putString(PHONE_ID, it) } }
     }
 
     fun managed(): List<Managed> = listOf(Managed.asset(context, SCRIPT, File(proot.rootfs, "usr/local/bin/$COMMAND"), Policy.Owned, executable = true))

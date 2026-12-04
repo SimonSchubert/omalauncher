@@ -4,7 +4,6 @@ import android.app.Presentation
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.PixelFormat
-import android.graphics.drawable.ColorDrawable
 import android.graphics.Point
 import android.hardware.display.DisplayManager
 import android.hardware.display.VirtualDisplay
@@ -18,6 +17,8 @@ import androidx.annotation.MainThread
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ComposeView
+import androidx.core.graphics.createBitmap
+import androidx.core.graphics.drawable.toDrawable
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.LifecycleRegistry
@@ -129,7 +130,7 @@ internal class Previews(
             display = displayOf(widthPx, heightPx, reader)
             presentation =
                 Presentation(context, display.display).apply {
-                    window?.setBackgroundDrawable(ColorDrawable(android.graphics.Color.TRANSPARENT))
+                    window?.setBackgroundDrawable(android.graphics.Color.TRANSPARENT.toDrawable())
                     val view =
                         ComposeView(this.context).apply {
                             setContent { CompositionLocalProvider(LocalOffscreen provides true) { LauncherDirection { content() } } }
@@ -203,7 +204,7 @@ internal class Previews(
     ): Bitmap {
         val plane = planes[0]
         // Rows may be padded beyond the width: copy at the padded width, then crop.
-        val full = Bitmap.createBitmap(plane.rowStride / plane.pixelStride, h, Bitmap.Config.ARGB_8888)
+        val full = createBitmap(plane.rowStride / plane.pixelStride, h)
         full.copyPixelsFromBuffer(plane.buffer)
         if (full.width == w) return full
         return Bitmap.createBitmap(full, 0, 0, w, h).also { full.recycle() }

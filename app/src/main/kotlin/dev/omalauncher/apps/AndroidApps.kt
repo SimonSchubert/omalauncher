@@ -8,7 +8,6 @@ import android.content.pm.ApplicationInfo
 import android.content.pm.LauncherApps
 import android.content.pm.LauncherApps.ShortcutQuery
 import android.content.pm.ShortcutInfo
-import android.net.Uri
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
@@ -34,6 +33,8 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asAndroidPath
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.vector.PathParser
+import androidx.core.graphics.createBitmap
+import androidx.core.net.toUri
 import dev.omalauncher.ui.iconMask
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -441,7 +442,7 @@ class AndroidAppCatalog(
     fun uninstall(app: AndroidApp) {
         runCatching {
             context.startActivity(
-                Intent(Intent.ACTION_DELETE, Uri.parse("package:" + app.component.packageName))
+                Intent(Intent.ACTION_DELETE, ("package:" + app.component.packageName).toUri())
                     .putExtra(Intent.EXTRA_USER, app.user)
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
             )
@@ -593,7 +594,7 @@ class AndroidAppCatalog(
         profile: Long?,
         clone: Boolean,
     ): Pair<ImageBitmap, ImageBitmap> {
-        val bmp = Bitmap.createBitmap(iconPx, iconPx, Bitmap.Config.ARGB_8888)
+        val bmp = createBitmap(iconPx, iconPx)
         d.setBounds(0, 0, iconPx, iconPx)
         d.draw(Canvas(bmp))
         var mask = iconMask(d, iconPx)

@@ -7,6 +7,7 @@ import androidx.annotation.StringRes
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.core.content.edit
 import dev.omalauncher.storage.LauncherData
 import dev.omalauncher.R
 import kotlinx.coroutines.sync.Mutex
@@ -85,7 +86,7 @@ class Gpu(
     suspend fun turnOn() {
         val driver = spec ?: return
         if (state is JobState.Working) return
-        prefs.edit().putBoolean(WANTED, true).apply()
+        prefs.edit { putBoolean(WANTED, true) }
         wanted = true
         stageMesaBundle()
         retireLegacyManifest(driver)
@@ -93,7 +94,7 @@ class Gpu(
         if (run(R.string.linux_job_installing, script, pacman.lock)) {
             activate(driver)
         } else {
-            prefs.edit().putBoolean(WANTED, false).apply()
+            prefs.edit { putBoolean(WANTED, false) }
             wanted = false
             active = false
             proot.graphicsEnv = SOFTWARE_ENV
@@ -103,7 +104,7 @@ class Gpu(
 
     /** The ICD manifest goes: while it exists the Vulkan loader finds it with no env var set. */
     fun turnOff() {
-        prefs.edit().putBoolean(WANTED, false).remove(CHECKED_BUILD).apply()
+        prefs.edit { putBoolean(WANTED, false).remove(CHECKED_BUILD) }
         wanted = false
         active = false
         state = JobState.Idle
@@ -144,7 +145,7 @@ class Gpu(
         Log.i(TAG, "${context.getString(action)}: ${if (ok) "ok, $name" else "failed"}")
         if (ok) {
             device = name
-            prefs.edit().putString(CHECKED_BUILD, build).putString(DEVICE, name).apply()
+            prefs.edit { putString(CHECKED_BUILD, build).putString(DEVICE, name) }
         }
         return ok
     }

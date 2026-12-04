@@ -6,6 +6,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.setValue
+import androidx.core.content.edit
 import dev.omalauncher.upgrade.Versioned
 import dev.omalauncher.upgrade.mapEntries
 import org.json.JSONObject
@@ -225,7 +226,7 @@ class WidgetLayout(
         size: String,
         rows: Int,
     ) {
-        if (portraitRows(size) != rows) prefs.edit().putInt(PORTRAIT_ROWS + size, rows).apply()
+        if (portraitRows(size) != rows) prefs.edit { putInt(PORTRAIT_ROWS + size, rows) }
     }
 
     var grid: Pair<Int, Int>? = null
@@ -342,7 +343,7 @@ class WidgetLayout(
             for ((name, c) in cellsOf.getValue(screen)) json.put(name, JSONObject().put("x", c.x).put("y", c.y).put("w", c.w).put("h", c.h))
             data.put("cells$suffix", json).put("pages$suffix", JSONObject(pagesOf.getValue(screen) as Map<*, *>))
         }
-        prefs.edit().putString(LAYOUT, Versioned.write(VERSION, data)).apply()
+        prefs.edit { putString(LAYOUT, Versioned.write(VERSION, data)) }
         onSave()
     }
 

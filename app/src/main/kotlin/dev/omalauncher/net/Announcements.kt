@@ -5,6 +5,7 @@ import android.util.Log
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.core.content.edit
 import dev.omalauncher.BuildConfig
 import dev.omalauncher.widgets.Market
 import kotlinx.coroutines.Dispatchers
@@ -75,12 +76,12 @@ class Announcements(
     }
 
     fun dismiss(message: Message) {
-        prefs.edit().putStringSet(DISMISSED, dismissed() + message.id).apply()
+        prefs.edit { putStringSet(DISMISSED, dismissed() + message.id) }
         pick()
     }
 
     fun turnOff() {
-        prefs.edit().putBoolean(OFF, true).apply()
+        prefs.edit { putBoolean(OFF, true) }
         current = null
     }
 

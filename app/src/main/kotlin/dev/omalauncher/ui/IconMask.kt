@@ -5,12 +5,13 @@ import android.graphics.Canvas
 import android.graphics.drawable.AdaptiveIconDrawable
 import android.graphics.drawable.Drawable
 import android.os.Build
+import androidx.core.graphics.createBitmap
 
 fun iconMask(
     drawable: Drawable,
     size: Int,
 ): Bitmap {
-    val bmp = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
+    val bmp = createBitmap(size, size)
     val canvas = Canvas(bmp)
     val adaptive = drawable as? AdaptiveIconDrawable
     val mono = if (Build.VERSION.SDK_INT >= 33) adaptive?.monochrome else null

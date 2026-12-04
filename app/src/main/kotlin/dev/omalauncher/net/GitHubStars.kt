@@ -6,6 +6,7 @@ import androidx.annotation.MainThread
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.core.content.edit
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.launch
@@ -31,7 +32,7 @@ class GitHubStars(
                 val stars = withContext(Dispatchers.IO) { parse(String(httpGet(API_URL), Charsets.UTF_8)) }
                 if (stars != null) {
                     count = stars
-                    prefs.edit().putInt(STARS, stars).putLong(CHECKED_AT, System.currentTimeMillis()).apply()
+                    prefs.edit { putInt(STARS, stars).putLong(CHECKED_AT, System.currentTimeMillis()) }
                 }
             } catch (e: Exception) {
                 Log.w(TAG, "loading GitHub stars failed", e)

@@ -2,6 +2,7 @@ package dev.omalauncher.widgets
 
 import androidx.annotation.MainThread
 import androidx.annotation.WorkerThread
+import androidx.core.content.edit
 import dev.omalauncher.widgets.lang.sha256Hex
 import android.content.ComponentCallbacks
 import android.content.Context
@@ -286,7 +287,7 @@ class WidgetEngine(
     ) {
         if (px == if (vertical) stripWidthPx else stripHeightPx) return
         if (vertical) stripWidthPx = px else stripHeightPx = px
-        stripPrefs.edit().putInt(if (vertical) STRIP_WIDTH else STRIP_HEIGHT, px).apply()
+        stripPrefs.edit { putInt(if (vertical) STRIP_WIDTH else STRIP_HEIGHT, px) }
     }
 
     fun onHome(spec: WidgetSpec) = spec.kind == OwlKind.Widget || spec.kind == OwlKind.Face

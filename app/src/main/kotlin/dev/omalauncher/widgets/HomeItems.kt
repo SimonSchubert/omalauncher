@@ -2,6 +2,7 @@ package dev.omalauncher.widgets
 
 import android.content.ComponentName
 import android.content.Context
+import androidx.core.content.edit
 import dev.omalauncher.apps.AndroidApp
 import dev.omalauncher.apps.AndroidShortcut
 import dev.omalauncher.apps.ShortcutRef
@@ -334,11 +335,10 @@ class Shortcuts(
         }
         val folders = JSONArray()
         for (f in folderEntries) folders.put(JSONObject().put("key", f.key).put("page", f.page).putOpt("name", f.name))
-        prefs
-            .edit()
-            .putString(ITEMS, Versioned.write(VERSION, array))
-            .putString(FOLDERS, Versioned.write(VERSION, folders))
-            .apply()
+        prefs.edit {
+            putString(ITEMS, Versioned.write(VERSION, array))
+            putString(FOLDERS, Versioned.write(VERSION, folders))
+        }
         onSave()
     }
 

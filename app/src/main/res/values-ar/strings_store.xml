@@ -177,12 +177,33 @@
     <string name="store_share_get_code">إنشاء رمز QR</string>
     <string name="store_something_wrong">حدث خطأ ما</string>
     <!-- %1$s is the site, like "dpaste.com"; %2$d how many days it keeps it. -->
-    <string name="store_share_uploads">يُرفع علنا إلى ⁨%1$s⁩ لمدة %2$d يوما</string>
+    <plurals name="store_share_uploads">
+        <item quantity="zero">يُرفع علنا إلى ⁨%1$s⁩ لمدة %2$d يوم</item>
+        <item quantity="one">يُرفع علنا إلى ⁨%1$s⁩ لمدة يوم واحد</item>
+        <item quantity="two">يُرفع علنا إلى ⁨%1$s⁩ لمدة يومين</item>
+        <item quantity="few">يُرفع علنا إلى ⁨%1$s⁩ لمدة %2$d أيام</item>
+        <item quantity="many">يُرفع علنا إلى ⁨%1$s⁩ لمدة %2$d يوما</item>
+        <item quantity="other">يُرفع علنا إلى ⁨%1$s⁩ لمدة %2$d يوم</item>
+    </plurals>
     <string name="store_share_send_link">أو أرسل الرابط: دائم، والأداة كلها بداخله.</string>
     <string name="store_share_too_big_link">الحجم أكبر من أن يُرسل كرابط: شارك عبر رمز QR.</string>
     <!-- %1$s is the site, like "dpaste.com"; %2$d how many days it keeps it. -->
-    <string name="store_share_pasted_permanent">رابط إلى ⁨%1$s⁩، يزول بعد %2$d يوما. الرابط أدناه دائم.</string>
-    <string name="store_share_pasted">رابط إلى ⁨%1$s⁩، يزول بعد %2$d يوما.</string>
+    <plurals name="store_share_pasted_permanent">
+        <item quantity="zero">رابط إلى ⁨%1$s⁩، يزول بعد %2$d يوم. الرابط أدناه دائم.</item>
+        <item quantity="one">رابط إلى ⁨%1$s⁩، يزول بعد يوم واحد. الرابط أدناه دائم.</item>
+        <item quantity="two">رابط إلى ⁨%1$s⁩، يزول بعد يومين. الرابط أدناه دائم.</item>
+        <item quantity="few">رابط إلى ⁨%1$s⁩، يزول بعد %2$d أيام. الرابط أدناه دائم.</item>
+        <item quantity="many">رابط إلى ⁨%1$s⁩، يزول بعد %2$d يوما. الرابط أدناه دائم.</item>
+        <item quantity="other">رابط إلى ⁨%1$s⁩، يزول بعد %2$d يوم. الرابط أدناه دائم.</item>
+    </plurals>
+    <plurals name="store_share_pasted">
+        <item quantity="zero">رابط إلى ⁨%1$s⁩، يزول بعد %2$d يوم.</item>
+        <item quantity="one">رابط إلى ⁨%1$s⁩، يزول بعد يوم واحد.</item>
+        <item quantity="two">رابط إلى ⁨%1$s⁩، يزول بعد يومين.</item>
+        <item quantity="few">رابط إلى ⁨%1$s⁩، يزول بعد %2$d أيام.</item>
+        <item quantity="many">رابط إلى ⁨%1$s⁩، يزول بعد %2$d يوما.</item>
+        <item quantity="other">رابط إلى ⁨%1$s⁩، يزول بعد %2$d يوم.</item>
+    </plurals>
     <string name="store_share_permanent">دائم: الأداة كلها داخل الصورة.</string>
     <string name="store_share_code">مشاركة رمز QR</string>
     <string name="store_share_link">مشاركة الرابط</string>
@@ -216,7 +237,14 @@
 
     <!-- The community themes listed on omarchy.org/themes. -->
     <string name="store_theme_title">سمات المجتمع</string>
-    <string name="store_theme_search">بحث: السمات (%1$d)</string>
+    <plurals name="store_theme_search">
+        <item quantity="zero">بحث: السمات (%1$d)</item>
+        <item quantity="one">بحث: السمات (%1$d)</item>
+        <item quantity="two">بحث: السمات (%1$d)</item>
+        <item quantity="few">بحث: السمات (%1$d)</item>
+        <item quantity="many">بحث: السمات (%1$d)</item>
+        <item quantity="other">بحث: السمات (%1$d)</item>
+    </plurals>
     <string name="store_theme_header">من صنع المجتمع، مدرجة على omarchy.org/themes · التثبيت من GitHub</string>
     <string name="store_theme_sort">ترتيب</string>
     <string name="store_theme_sort_listed">كما في القائمة</string>

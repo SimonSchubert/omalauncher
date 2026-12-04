@@ -27,6 +27,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.stringResource
+import androidx.core.content.edit
 import dev.omalauncher.storage.LauncherData
 import dev.omalauncher.system.ScreenLock
 import dev.omalauncher.ui.RestrictedSettings
@@ -78,7 +79,7 @@ class Gestures(
         val prefs = LauncherData.prefs(context)
         if (!prefs.getBoolean(MOVED, false)) {
             if (prefs.getString(OLD_SWIPE_UP, null) == NONE) swipeUp = NONE
-            prefs.edit().putBoolean(MOVED, true).apply()
+            prefs.edit { putBoolean(MOVED, true) }
         }
     }
 

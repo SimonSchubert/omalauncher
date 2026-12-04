@@ -132,11 +132,23 @@
     <string name="store_uploading">envoi…</string>
     <string name="store_share_get_code">créer un QR code</string>
     <string name="store_something_wrong">quelque chose n’a pas marché</string>
-    <string name="store_share_uploads">l’envoie, en public, sur %1$s pour %2$d jours</string>
+    <plurals name="store_share_uploads">
+        <item quantity="one">l’envoie, en public, sur %1$s pour %2$d jour</item>
+        <item quantity="many">l’envoie, en public, sur %1$s pour %2$d jours</item>
+        <item quantity="other">l’envoie, en public, sur %1$s pour %2$d jours</item>
+    </plurals>
     <string name="store_share_send_link">Ou envoie le lien : permanent, tout le widget est dedans.</string>
     <string name="store_share_too_big_link">Trop gros pour un lien : partage-le par QR code.</string>
-    <string name="store_share_pasted_permanent">Renvoie vers %1$s, supprimé dans %2$d jours. Le lien ci-dessous est permanent.</string>
-    <string name="store_share_pasted">Renvoie vers %1$s, supprimé dans %2$d jours.</string>
+    <plurals name="store_share_pasted_permanent">
+        <item quantity="one">Renvoie vers %1$s, supprimé dans %2$d jour. Le lien ci-dessous est permanent.</item>
+        <item quantity="many">Renvoie vers %1$s, supprimé dans %2$d jours. Le lien ci-dessous est permanent.</item>
+        <item quantity="other">Renvoie vers %1$s, supprimé dans %2$d jours. Le lien ci-dessous est permanent.</item>
+    </plurals>
+    <plurals name="store_share_pasted">
+        <item quantity="one">Renvoie vers %1$s, supprimé dans %2$d jour.</item>
+        <item quantity="many">Renvoie vers %1$s, supprimé dans %2$d jours.</item>
+        <item quantity="other">Renvoie vers %1$s, supprimé dans %2$d jours.</item>
+    </plurals>
     <string name="store_share_permanent">Permanent : tout le widget est dans l’image.</string>
     <string name="store_share_code">partager le QR code</string>
     <string name="store_share_link">partager le lien</string>
@@ -160,7 +172,11 @@
     <string name="store_add">ajouter</string>
 
     <string name="store_theme_title">thèmes de la communauté</string>
-    <string name="store_theme_search">rechercher parmi %1$d thèmes</string>
+    <plurals name="store_theme_search">
+        <item quantity="one">rechercher dans %1$d thème</item>
+        <item quantity="many">rechercher parmi %1$d thèmes</item>
+        <item quantity="other">rechercher parmi %1$d thèmes</item>
+    </plurals>
     <string name="store_theme_header">faits par la communauté, listés sur omarchy.org/themes · installés depuis GitHub</string>
     <string name="store_theme_sort">trier</string>
     <string name="store_theme_sort_listed">comme listés</string>

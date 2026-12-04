@@ -134,11 +134,26 @@
     <string name="store_uploading">вивантаження…</string>
     <string name="store_share_get_code">отримати QR-код</string>
     <string name="store_something_wrong">щось пішло не так</string>
-    <string name="store_share_uploads">публічно вивантажує його на %1$s на %2$d дн.</string>
+    <plurals name="store_share_uploads">
+        <item quantity="one">публічно вивантажує його на %1$s на %2$d день</item>
+        <item quantity="few">публічно вивантажує його на %1$s на %2$d дні</item>
+        <item quantity="many">публічно вивантажує його на %1$s на %2$d днів</item>
+        <item quantity="other">публічно вивантажує його на %1$s на %2$d дні</item>
+    </plurals>
     <string name="store_share_send_link">Або надішліть посилання: воно постійне, у ньому весь віджет.</string>
     <string name="store_share_too_big_link">Завеликий для посилання: поділитися ним можна QR-кодом.</string>
-    <string name="store_share_pasted_permanent">Веде на %1$s, зникне через %2$d дн. Посилання нижче постійне.</string>
-    <string name="store_share_pasted">Веде на %1$s, зникне через %2$d дн.</string>
+    <plurals name="store_share_pasted_permanent">
+        <item quantity="one">Веде на %1$s, зникне через %2$d день. Посилання нижче постійне.</item>
+        <item quantity="few">Веде на %1$s, зникне через %2$d дні. Посилання нижче постійне.</item>
+        <item quantity="many">Веде на %1$s, зникне через %2$d днів. Посилання нижче постійне.</item>
+        <item quantity="other">Веде на %1$s, зникне через %2$d дні. Посилання нижче постійне.</item>
+    </plurals>
+    <plurals name="store_share_pasted">
+        <item quantity="one">Веде на %1$s, зникне через %2$d день.</item>
+        <item quantity="few">Веде на %1$s, зникне через %2$d дні.</item>
+        <item quantity="many">Веде на %1$s, зникне через %2$d днів.</item>
+        <item quantity="other">Веде на %1$s, зникне через %2$d дні.</item>
+    </plurals>
     <string name="store_share_permanent">Постійний: увесь віджет у зображенні.</string>
     <string name="store_share_code">поділитися QR-кодом</string>
     <string name="store_share_link">поділитися посиланням</string>
@@ -162,7 +177,12 @@
     <string name="store_add">додати</string>
 
     <string name="store_theme_title">теми спільноти</string>
-    <string name="store_theme_search">пошук серед %1$d тем</string>
+    <plurals name="store_theme_search">
+        <item quantity="one">пошук серед %1$d теми</item>
+        <item quantity="few">пошук серед %1$d тем</item>
+        <item quantity="many">пошук серед %1$d тем</item>
+        <item quantity="other">пошук серед %1$d тем</item>
+    </plurals>
     <string name="store_theme_header">створені спільнотою, перелічені на omarchy.org/themes · встановлюються з GitHub</string>
     <string name="store_theme_sort">сортування</string>
     <string name="store_theme_sort_listed">як у списку</string>

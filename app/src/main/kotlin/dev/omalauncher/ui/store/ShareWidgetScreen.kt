@@ -39,9 +39,11 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
+import androidx.core.graphics.createBitmap
 import com.google.zxing.BarcodeFormat
 import com.google.zxing.EncodeHintType
 import com.google.zxing.common.BitMatrix
@@ -146,7 +148,7 @@ fun ShareWidgetScreen(
                                             uploading = false
                                         }
                                     }
-                                    BasicText(stringResource(R.string.store_share_uploads, Paste.HOST, Paste.DAYS), style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small))
+                                    BasicText(pluralStringResource(R.plurals.store_share_uploads, Paste.DAYS, Paste.HOST, Paste.DAYS), style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small))
                                     uploadError?.let { BasicText("✗ $it", style = Mono.copy(color = Palette.red, fontSize = TextSize.Small)) }
                                 }
                             }
@@ -157,8 +159,8 @@ fun ShareWidgetScreen(
                         when {
                             code == null && sendable -> stringResource(R.string.store_share_send_link)
                             code == null -> stringResource(R.string.store_share_too_big_link)
-                            pasted != null && sendable -> stringResource(R.string.store_share_pasted_permanent, Paste.HOST, Paste.DAYS)
-                            pasted != null -> stringResource(R.string.store_share_pasted, Paste.HOST, Paste.DAYS)
+                            pasted != null && sendable -> pluralStringResource(R.plurals.store_share_pasted_permanent, Paste.DAYS, Paste.HOST, Paste.DAYS)
+                            pasted != null -> pluralStringResource(R.plurals.store_share_pasted, Paste.DAYS, Paste.HOST, Paste.DAYS)
                             else -> stringResource(R.string.store_share_permanent)
                         },
                         style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small),
@@ -275,7 +277,7 @@ private fun qrImage(
     slug: String,
 ): Uri {
     val scale = 8
-    val bitmap = Bitmap.createBitmap(code.width * scale, code.height * scale, Bitmap.Config.ARGB_8888)
+    val bitmap = createBitmap(code.width * scale, code.height * scale)
     val pixels = IntArray(bitmap.width * bitmap.height)
     for (y in 0 until bitmap.height) {
         for (x in 0 until bitmap.width) {

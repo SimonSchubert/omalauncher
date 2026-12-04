@@ -10,6 +10,7 @@ import android.os.Handler
 import android.os.Looper
 import android.service.wallpaper.WallpaperService
 import android.view.SurfaceHolder
+import androidx.core.graphics.toColorInt
 import dev.omalauncher.ui.decodeForScreen
 import dev.omalauncher.ui.wallpaperCrop
 import java.util.concurrent.Executors
@@ -110,7 +111,7 @@ class OmarchyWallpaperService : WallpaperService() {
         private fun color(
             key: String,
             fallback: Int,
-        ): Int = colors[key]?.let { runCatching { Color.parseColor(it) }.getOrNull() } ?: fallback
+        ): Int = colors[key]?.let { runCatching { it.toColorInt() }.getOrNull() } ?: fallback
 
         /** The theme palette, accent first: Android seeds its system colors from the most prominent one. */
         override fun onComputeColors(): WallpaperColors? {

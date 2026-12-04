@@ -7,7 +7,6 @@ import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Color
-import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.Drawable
 import android.graphics.drawable.Icon
 import android.os.Build
@@ -18,6 +17,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.Box
 import androidx.compose.ui.Modifier
+import androidx.core.graphics.drawable.toDrawable
 import dev.omalauncher.ui.KeyIndicated
 import dev.omalauncher.ui.LauncherDirection
 import dev.omalauncher.ui.keyPressed
@@ -93,7 +93,7 @@ abstract class InstantActivity : ComponentActivity() {
         window.decorView.postDelayed({
             hidden = true
             background = window.decorView.background
-            window.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+            window.setBackgroundDrawable(Color.TRANSPARENT.toDrawable())
             window.decorView.postOnAnimation(then)
         }, SEE_THROUGH_MS)
     }

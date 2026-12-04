@@ -1,5 +1,6 @@
 package dev.omalauncher.widgets.runtime
 
+import androidx.core.content.edit
 import dev.omalauncher.system.changeObserver
 import dev.omalauncher.system.registerNotExported
 import android.app.NotificationManager
@@ -210,7 +211,7 @@ class Modes(
         val listener = MediaListener.connected ?: return false
         val word = arg.toString()
         val level = arg !is Bool && (word == "priority" || word == "alarms" || word == "none")
-        if (level && word != "none") prefs.edit().putString("dnd", word).apply()
+        if (level && word != "none") prefs.edit { putString("dnd", word) }
         val on =
             when {
                 arg is Bool -> arg.v
@@ -244,7 +245,7 @@ class Modes(
         main.post {
             val percent = if (arg is Bool) null else arg.num()
             if (percent != null && percent > 0 && dimmable) {
-                prefs.edit().putInt("torch", ceil(percent.coerceAtMost(100.0) / 100 * torchSteps).toInt().coerceIn(1, torchSteps)).apply()
+                prefs.edit { putInt("torch", ceil(percent.coerceAtMost(100.0) / 100 * torchSteps).toInt().coerceIn(1, torchSteps)) }
             }
             val on =
                 when {

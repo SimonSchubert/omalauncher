@@ -7,6 +7,7 @@ import android.graphics.Canvas
 import android.graphics.ImageDecoder
 import android.graphics.Paint
 import android.graphics.Rect
+import androidx.core.graphics.createBitmap
 import com.caverock.androidsvg.RenderOptions
 import com.caverock.androidsvg.SVG
 import java.io.File
@@ -75,7 +76,7 @@ fun decodeImageIcon(
     val scale = size.toFloat() / maxOf(src.width, src.height)
     val w = (src.width * scale).roundToInt().coerceAtLeast(1)
     val h = (src.height * scale).roundToInt().coerceAtLeast(1)
-    return Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888).also { out ->
+    return createBitmap(size, size).also { out ->
         Canvas(out).drawBitmap(src, null, Rect((size - w) / 2, (size - h) / 2, (size + w) / 2, (size + h) / 2), Paint(Paint.FILTER_BITMAP_FLAG))
     }
 }
@@ -90,7 +91,7 @@ private fun renderSvg(
     }
     svg.setDocumentWidth("100%")
     svg.setDocumentHeight("100%")
-    return Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888).also { svg.renderToCanvas(Canvas(it), options) }
+    return createBitmap(size, size).also { svg.renderToCanvas(Canvas(it), options) }
 }
 
 /** A hardware bitmap needs no upload on the first frame. */

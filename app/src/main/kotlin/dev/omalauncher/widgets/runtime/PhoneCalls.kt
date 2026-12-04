@@ -15,6 +15,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
+import androidx.core.net.toUri
 import dev.omalauncher.apps.AppLabels
 import dev.omalauncher.system.changeObserver
 import dev.omalauncher.system.declares
@@ -152,7 +153,7 @@ class PhoneCalls(
         val pkg = entry?.fields?.get("package").textOrNull()
         if (entry?.fields?.get("voip") == bool(true) && pkg != null) {
             val digits = entry.fields["number"].textOrNull()?.filter(Char::isDigit).orEmpty()
-            if (pkg == WHATSAPP && digits.length >= 7 && start(Intent(Intent.ACTION_VIEW, Uri.parse("https://wa.me/$digits")).setPackage(pkg))) return
+            if (pkg == WHATSAPP && digits.length >= 7 && start(Intent(Intent.ACTION_VIEW, "https://wa.me/$digits".toUri()).setPackage(pkg))) return
             context.packageManager.getLaunchIntentForPackage(pkg)?.let { start(it) }
             return
         }

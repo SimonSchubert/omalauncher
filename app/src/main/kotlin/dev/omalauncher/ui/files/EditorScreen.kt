@@ -67,6 +67,7 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.core.content.edit
 import dev.omalauncher.R
 import dev.omalauncher.Runtime
 import dev.omalauncher.linux.GuestFs
@@ -104,7 +105,7 @@ internal class EditorPrefs(
 
     var wrap: Boolean
         get() = prefs.getBoolean("wrap", true)
-        set(value) = prefs.edit().putBoolean("wrap", value).apply()
+        set(value) = prefs.edit { putBoolean("wrap", value) }
 
     val recent: List<String>
         get() = prefs.getString("recent", "").orEmpty().split('\n').filter { it.isNotEmpty() }
@@ -112,7 +113,7 @@ internal class EditorPrefs(
     fun opened(path: String) {
         if (path.startsWith("/tmp/") || path.substringAfterLast('/') in GIT_MESSAGES) return
         val list = (listOf(path) + recent.filter { it != path }).take(MAX_RECENT)
-        prefs.edit().putString("recent", list.joinToString("\n")).apply()
+        prefs.edit { putString("recent", list.joinToString("\n")) }
     }
 
     private companion object {
