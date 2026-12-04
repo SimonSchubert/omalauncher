@@ -6,4 +6,5 @@
     <string name="widgets_copied">کپی شد</string>
     <!-- Name of the notification channel for notifications widgets post, shown in Android's notification settings. -->
     <string name="widgets_notify_channel">ابزارک‌ها</string>
+    <string name="widgets_no_search">هیچ برنامه‌ای در وب جستجو نمی‌کند</string>
 </resources>

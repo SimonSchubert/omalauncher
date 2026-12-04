@@ -6,6 +6,9 @@ Dates are when the build was uploaded to Play.
 
 ## Unreleased
 
+- The app drawer searches the web when what's typed names no app, and opens the site when it names
+  one; widgets get `webSearch("…")` for Android's own search (owl 30).
+
 ## 1.16.0 (versionCode 52) – 2026-12-03
 
 - Settings end with chips for @simonschubert on X, the GitHub repo with its star count, and a hall of

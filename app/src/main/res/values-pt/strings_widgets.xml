@@ -3,4 +3,5 @@
     <string name="widgets_no_app_opens">nenhum app abre %1$s</string>
     <string name="widgets_copied">copiado</string>
     <string name="widgets_notify_channel">Widgets</string>
+    <string name="widgets_no_search">nenhum app pesquisa na web</string>
 </resources>
