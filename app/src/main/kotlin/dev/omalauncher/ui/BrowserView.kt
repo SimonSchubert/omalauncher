@@ -28,6 +28,7 @@ import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -60,7 +61,7 @@ class EmbeddedBrowser internal constructor(
     var title by mutableStateOf<String?>(null)
         private set
 
-    var progress by mutableStateOf(0f)
+    var progress by mutableFloatStateOf(0f)
         private set
 
     var currentUrl by mutableStateOf(url.orEmpty())

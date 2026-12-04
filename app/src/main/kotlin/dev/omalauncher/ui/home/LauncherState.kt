@@ -62,7 +62,7 @@ class LauncherState {
     val fullScreen: Boolean
         get() = statusBarAway && drawer.value < 0.01f && !homeMenuOpen && shared == null && sharing == null
 
-    var currentPage by mutableStateOf(1)
+    var currentPage by mutableIntStateOf(1)
 
     var query by mutableStateOf("")
 
