@@ -273,7 +273,7 @@ private fun PromptRail(
             .fillMaxHeight()
             .tile()
             .focusProperties { if (alone) toHome(side, state.homeEntry) }
-            .clickable { state.open() },
+            .clickable { state.open(keyboard = true) },
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         BoxWithConstraints(Modifier.weight(1f).fillMaxWidth().padding(top = 10.dp), contentAlignment = Alignment.TopCenter) {

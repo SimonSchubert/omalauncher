@@ -194,6 +194,7 @@ internal fun PromptBar(
     LaunchedEffect(state.promptRequest) {
         when (state.promptRequest) {
             PromptRequest.Type -> {
+                state.drawerKeyboard = true
                 focus.requestFocus()
                 keyboard?.show()
             }
@@ -210,11 +211,21 @@ internal fun PromptBar(
     LaunchedEffect(panelShown) {
         // Focusing the field can raise the soft keyboard.
         if (panelShown && !speech.listening) {
-            focus.requestFocus()
-            if (runtime.widgets.drawerPanel()?.let { runtime.widgets.panelInstance(it) }?.second?.program?.keyboard != false) keyboard?.show() else keyboard?.hide()
-        } else if (!panelShown && focused) {
-            focusManager.clearFocus()
-            keyboard?.hide()
+            val wantsKeyboard =
+                state.drawerKeyboard &&
+                    runtime.widgets.drawerPanel()?.let { runtime.widgets.panelInstance(it) }?.second?.program?.keyboard != false
+            if (wantsKeyboard) {
+                focus.requestFocus()
+                keyboard?.show()
+            } else {
+                keyboard?.hide()
+            }
+        } else if (!panelShown) {
+            state.drawerKeyboard = false
+            if (focused) {
+                focusManager.clearFocus()
+                keyboard?.hide()
+            }
         }
     }
     BackHandler(enabled = speech.listening) { speech.cancel() }
@@ -235,6 +246,7 @@ internal fun PromptBar(
             .focusProperties { if (!panelShown && !(LauncherStyle.recentApps && recentApps(runtime, 1).isNotEmpty())) up = state.homeEntry }
             .pointerInput(Unit) {
                 detectTapGestures {
+                    state.drawerKeyboard = true
                     focus.requestFocus()
                     keyboard?.show()
                 }
@@ -282,7 +294,7 @@ internal fun PromptBar(
                             .focusRequester(focus)
                             .onFocusChanged {
                                 focused = it.isFocused
-                                if (it.isFocused && !panelShown) state.open()
+                                if (it.isFocused && !panelShown) state.open(keyboard = true)
                             }
                             // The soft keyboard would otherwise keep Esc to itself.
                             .onInterceptKeyBeforeSoftKeyboard { e ->

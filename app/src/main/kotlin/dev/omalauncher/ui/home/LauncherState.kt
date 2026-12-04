@@ -68,6 +68,8 @@ class LauncherState {
 
     var promptRequest by mutableStateOf<PromptRequest?>(null)
 
+    var drawerKeyboard by mutableStateOf(false)
+
     var requestedPage by mutableStateOf<Int?>(null)
 
     var onHomeAgain: () -> Unit = {}
@@ -88,13 +90,20 @@ class LauncherState {
     ) = composeScope?.launch { drawer.animateTo(target, spring(stiffness = stiffness)) }
         ?: scope.launch { drawer.snapTo(target) }
 
-    fun open() = animate(1f, Spring.StiffnessMediumLow)
+    fun open(keyboard: Boolean = false) {
+        drawerKeyboard = keyboard
+        animate(1f, Spring.StiffnessMediumLow)
+    }
 
-    fun close() = animate(0f, Spring.StiffnessMedium)
+    fun close() {
+        drawerKeyboard = false
+        animate(0f, Spring.StiffnessMedium)
+    }
 
     /** Compose animations pause while the launcher is in the background, and could leave an invisible drawer catching touches. */
     fun closeNow() =
         scope.launch {
+            drawerKeyboard = false
             drawer.snapTo(0f)
             if (pulled != null && pull.targetValue > 0.5f) {
                 pull.snapTo(1f)
