@@ -20,6 +20,7 @@ import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
 import android.util.Log
+import androidx.annotation.MainThread
 import dev.omalauncher.widgets.lang.Num
 import dev.omalauncher.widgets.lang.Null
 import dev.omalauncher.widgets.lang.Obj
@@ -27,12 +28,14 @@ import dev.omalauncher.widgets.lang.Str
 import dev.omalauncher.widgets.lang.Value
 import dev.omalauncher.widgets.lang.bool
 import dev.omalauncher.widgets.lang.num
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
@@ -51,6 +54,14 @@ class Volume(
     private val allowed = MutableStateFlow(granted)
 
     var ask: ((granted: (Boolean) -> Unit) -> Unit)? = null
+
+    @Volatile private var bluetoothRoute: String? = null
+
+    @MainThread
+    private fun readRoute() {
+        val route = runCatching { router.getSelectedRoute(MediaRouter.ROUTE_TYPE_LIVE_AUDIO) }.getOrNull()
+        bluetoothRoute = route?.takeIf { it.deviceType == MediaRouter.RouteInfo.DEVICE_TYPE_BLUETOOTH }?.name?.toString()
+    }
 
     fun recheck() {
         allowed.value = granted
@@ -77,10 +88,7 @@ class Volume(
         val plugged = audio.getDevices(AudioManager.GET_DEVICES_OUTPUTS).mapNotNull { d -> OUTPUTS[d.type]?.let { it to d } }
         val (type, device) = plugged.minByOrNull { (type, _) -> ORDER.indexOf(type) } ?: return output("speaker", null)
         if (type == "bluetooth") {
-            val battery = battery(device)
-            val route = runCatching { router.getSelectedRoute(MediaRouter.ROUTE_TYPE_LIVE_AUDIO) }.getOrNull()
-            if (route?.deviceType == MediaRouter.RouteInfo.DEVICE_TYPE_BLUETOOTH) return output(type, route.name?.toString() ?: name(device), battery)
-            return output(type, name(device), battery)
+            return output(type, bluetoothRoute ?: name(device), battery(device))
         }
         return output(type, name(device))
     }
@@ -160,6 +168,7 @@ class Volume(
                         type: Int,
                         info: MediaRouter.RouteInfo,
                     ) {
+                        readRoute()
                         trySend(Unit)
                     }
 
@@ -167,11 +176,16 @@ class Volume(
                         router: MediaRouter,
                         info: MediaRouter.RouteInfo,
                     ) {
+                        readRoute()
                         trySend(Unit)
                     }
                 }
-            // The router calls back on the thread that added the callback's looper: the main one.
-            main.post { router.addCallback(MediaRouter.ROUTE_TYPE_LIVE_AUDIO, routes) }
+            // Android's MediaRouter is only used from the main thread, and calls back on it.
+            main.post {
+                router.addCallback(MediaRouter.ROUTE_TYPE_LIVE_AUDIO, routes)
+                readRoute()
+                trySend(Unit)
+            }
             trySend(Unit)
             awaitClose {
                 context.unregisterReceiver(receiver)
@@ -181,7 +195,10 @@ class Volume(
                 audio.unregisterAudioDeviceCallback(devices)
                 main.post { router.removeCallback(routes) }
             }
-        }.conflate().map { value() }.distinctUntilChanged()
+        }.conflate()
+            .map { value() }
+            .flowOn(Dispatchers.IO)
+            .distinctUntilChanged()
 
     fun control(
         arg: Value,
