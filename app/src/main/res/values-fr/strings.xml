@@ -10,4 +10,5 @@
     <string name="activity_voice">Voix</string>
     <string name="activity_settings">Paramètres</string>
     <string name="notification_listener">Widgets Omalauncher</string>
+    <string name="accessibility_service_description">Permet à Omalauncher de verrouiller l\'écran lors d\'un double appui sur un espace vide de l\'écran d\'accueil. Aucun contenu d\'écran ni aucune saisie n\'est lu ou collecté.</string>
 </resources>

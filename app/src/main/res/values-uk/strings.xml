@@ -10,4 +10,5 @@
     <string name="activity_voice">Голос</string>
     <string name="activity_settings">Налаштування</string>
     <string name="notification_listener">Віджети Omalauncher</string>
+    <string name="accessibility_service_description">Дозволяє Omalauncher блокувати екран під час подвійного натискання на порожнє місце головного екрана. Вміст екрана та введення не зчитуються і не збираються.</string>
 </resources>

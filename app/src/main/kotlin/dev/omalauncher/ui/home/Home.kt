@@ -443,6 +443,7 @@ fun HomeScreen(
             side = side,
             per = per,
             onLongPressEmpty = { state.homeMenuOpen = true },
+            onDoubleTapEmpty = if (runtime.gestures.doubleTap == Gestures.LOCK) ({ runtime.lockScreen() }) else null,
             feed = { page ->
                 val agent = runtime.agents.default?.name
                 LauncherDirection {

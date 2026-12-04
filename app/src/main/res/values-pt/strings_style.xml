@@ -142,6 +142,13 @@
     <string name="gestures_swipe_up">deslizar para cima</string>
     <string name="gestures_swipe_down">deslizar para baixo</string>
     <string name="gestures_nothing">nada</string>
+    <string name="gestures_double_tap">toque duplo na tela inicial</string>
+    <string name="gestures_lock">bloquear tela</string>
+    <string name="gestures_lock_on">serviço de acessibilidade: ativado</string>
+    <string name="gestures_lock_off">serviço de acessibilidade: desativado — o android precisa de permissão para bloquear a tela</string>
+    <string name="gestures_lock_enable">ativar acessibilidade</string>
+    <string name="gestures_lock_settings">configurações de acessibilidade</string>
+    <string name="gestures_lock_toast">Ative o Omalauncher nas configurações de Acessibilidade para bloquear a tela com toque duplo</string>
     <string name="gestures_has_errors">%1$s (tem erros)</string>
     <string name="gestures_missing">%1$s (ausente)</string>
     <string name="gestures_edit">editar</string>

@@ -138,6 +138,13 @@
     <string name="gestures_swipe_up">geser ke atas</string>
     <string name="gestures_swipe_down">geser ke bawah</string>
     <string name="gestures_nothing">tidak ada</string>
+    <string name="gestures_double_tap">ketuk dua kali beranda</string>
+    <string name="gestures_lock">kunci layar</string>
+    <string name="gestures_lock_on">layanan aksesibilitas: aktif</string>
+    <string name="gestures_lock_off">layanan aksesibilitas: mati — android perlu izin untuk mengunci layar</string>
+    <string name="gestures_lock_enable">aktifkan aksesibilitas</string>
+    <string name="gestures_lock_settings">setelan aksesibilitas</string>
+    <string name="gestures_lock_toast">Aktifkan Omalauncher di Setelan aksesibilitas untuk mengunci layar dengan ketuk dua kali</string>
     <string name="gestures_has_errors">%1$s (ada error)</string>
     <string name="gestures_missing">%1$s (hilang)</string>
     <string name="gestures_edit">edit</string>

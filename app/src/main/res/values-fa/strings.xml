@@ -12,4 +12,5 @@
     <string name="activity_settings">تنظیمات</string>
     <!-- In Android's notification access settings. -->
     <string name="notification_listener">ابزارک‌های Omalauncher</string>
+    <string name="accessibility_service_description">به Omalauncher اجازه می‌دهد هنگام دو بار ضربه زدن روی فضای خالی صفحه اصلی، صفحه را قفل کند. هیچ محتوایی از صفحه یا ورودی‌ها خوانده و جمع‌آوری نمی‌شود.</string>
 </resources>

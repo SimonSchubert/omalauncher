@@ -8,6 +8,7 @@ import android.content.Intent
 import android.net.Uri
 import android.util.Log
 import android.view.KeyEvent
+import android.widget.Toast
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
@@ -696,6 +697,13 @@ class Runtime(
         done: String? = null,
     ) {
         InstantActivity.startInstantly(context, EditorActivity.intent(context, path, done))
+    }
+
+    fun lockScreen(): Boolean {
+        if (LauncherAccessibilityService.lockScreen()) return true
+        Toast.makeText(context, context.getString(R.string.gestures_lock_toast), Toast.LENGTH_LONG).show()
+        LauncherAccessibilityService.openSettings(context)
+        return false
     }
 
     fun launch(

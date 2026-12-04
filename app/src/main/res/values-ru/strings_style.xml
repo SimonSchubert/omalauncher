@@ -144,6 +144,13 @@
     <string name="gestures_swipe_up">свайп вверх</string>
     <string name="gestures_swipe_down">свайп вниз</string>
     <string name="gestures_nothing">ничего</string>
+    <string name="gestures_double_tap">двойное нажатие на главный экран</string>
+    <string name="gestures_lock">заблокировать экран</string>
+    <string name="gestures_lock_on">специальные возможности: вкл</string>
+    <string name="gestures_lock_off">специальные возможности: выкл — android требуется разрешение для блокировки экрана</string>
+    <string name="gestures_lock_enable">включить специальные возможности</string>
+    <string name="gestures_lock_settings">настройки специальных возможностей</string>
+    <string name="gestures_lock_toast">Включите Omalauncher в настройках специальных возможностей, чтобы блокировать экран двойным нажатием</string>
     <string name="gestures_has_errors">%1$s (с ошибками)</string>
     <string name="gestures_missing">%1$s (нет файла)</string>
     <string name="gestures_edit">изменить</string>

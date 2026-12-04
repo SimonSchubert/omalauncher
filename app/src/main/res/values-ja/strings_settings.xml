@@ -67,6 +67,8 @@
     <string name="permissions_notifications_uses">実行中の linux、通知を送るウィジェット</string>
     <string name="permissions_notification_access">通知へのアクセス</string>
     <string name="permissions_notification_access_uses">ウィジェット用の通知ドット、再生中の曲、サイレントモード</string>
+    <string name="permissions_accessibility">ユーザー補助サービス</string>
+    <string name="permissions_accessibility_uses">ホームの空きスペースをダブルタップして画面をロック</string>
 
     <string name="settings_android">android の設定</string>
     <string name="settings_android_subtitle">スマートフォンのシステム設定</string>

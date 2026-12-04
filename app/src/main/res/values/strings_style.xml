@@ -173,6 +173,13 @@
     <string name="gestures_swipe_down">swipe down</string>
     <!-- What a swipe opens when it opens no panel. -->
     <string name="gestures_nothing">nothing</string>
+    <string name="gestures_double_tap">double-tap home</string>
+    <string name="gestures_lock">lock screen</string>
+    <string name="gestures_lock_on">accessibility service: on</string>
+    <string name="gestures_lock_off">accessibility service: off — android needs permission to lock the screen</string>
+    <string name="gestures_lock_enable">enable accessibility</string>
+    <string name="gestures_lock_settings">accessibility settings</string>
+    <string name="gestures_lock_toast">Enable Omalauncher in Accessibility settings to lock the screen on double tap</string>
     <!-- %1$s is a panel's name. -->
     <string name="gestures_has_errors">%1$s (has errors)</string>
     <!-- %1$s is the file name of a panel that is gone. -->

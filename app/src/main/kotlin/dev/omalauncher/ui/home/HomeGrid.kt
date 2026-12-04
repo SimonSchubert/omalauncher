@@ -264,6 +264,7 @@ internal fun HomeGrid(
     render: @Composable (HomeItem, Modifier, Boolean) -> Unit,
     actions: @Composable (HomeItem) -> Unit,
     onLongPressEmpty: () -> Unit,
+    onDoubleTapEmpty: (() -> Unit)? = null,
     feed: @Composable (Int) -> Unit,
     invite: @Composable () -> Unit,
     onNoRoom: (HomeItem) -> Unit,
@@ -335,9 +336,11 @@ internal fun HomeGrid(
         val grab = with(density) { 20.dp.roundToPx() }
         val sideGrab = with(density) { 36.dp.roundToPx() }
         val edge = with(density) { 28.dp.roundToPx() }
+        val doubleTapSlop = with(density) { 48.dp.toPx() }
         val current by rememberUpdatedState(Triple(slots, grid to wide, selected))
         // The gesture below outlives recomposition.
         val lockedNow by rememberUpdatedState(locked)
+        val doubleTapLock by rememberUpdatedState(onDoubleTapEmpty)
 
         fun placedOn(
             page: Int,
@@ -501,6 +504,25 @@ internal fun HomeGrid(
                         }
                     } == null
 
+                    suspend fun AwaitPointerEventScope.awaitEmptyTapOrLongPress(
+                        downId: PointerId,
+                        start: Offset,
+                    ): Pair<Boolean, Offset?> {
+                        var upPos: Offset? = null
+                        val longPressed =
+                            withTimeoutOrNull(viewConfiguration.longPressTimeoutMillis) {
+                                while (true) {
+                                    val c = awaitPointerEvent(PointerEventPass.Final).changes.firstOrNull { it.id == downId } ?: return@withTimeoutOrNull
+                                    if ((c.position - start).getDistance() > viewConfiguration.touchSlop) return@withTimeoutOrNull
+                                    if (!c.pressed) {
+                                        if (!c.isConsumed) upPos = c.position
+                                        return@withTimeoutOrNull
+                                    }
+                                }
+                            } == null
+                        return longPressed to upPos
+                    }
+
                     suspend fun AwaitPointerEventScope.trackUntilUp(
                         downId: PointerId,
                         onMove: (Offset) -> Unit = {},
@@ -513,10 +535,16 @@ internal fun HomeGrid(
                         }
                     }
 
+                    var lastEmptyTapAt = 0L
+                    var lastEmptyTapPos = Offset.Zero
+
                     awaitEachGesture {
                         val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
                         val start = down.position
-                        if (lockedNow) return@awaitEachGesture
+                        if (lockedNow) {
+                            lastEmptyTapAt = 0L
+                            return@awaitEachGesture
+                        }
                         val (slots, grids, sel) = current
                         val shown = pagesAt(pager.currentPage, slots)
                         val g = gridFor(shown, grids)
@@ -608,7 +636,32 @@ internal fun HomeGrid(
                         }
 
                         val hit = placed.lastOrNull { (i, c) -> g.rect(i, c).has(at) }
-                        if (hit?.first?.isFace == true) {
+                        if (hit == null) {
+                            val (longPressed, upPos) = awaitEmptyTapOrLongPress(down.id, start)
+                            if (longPressed) {
+                                lastEmptyTapAt = 0L
+                                haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                                onLongPressEmpty()
+                            } else if (upPos != null && doubleTapLock != null) {
+                                val now = SystemClock.uptimeMillis()
+                                val isDouble =
+                                    lastEmptyTapAt > 0L &&
+                                        now - lastEmptyTapAt <= viewConfiguration.doubleTapTimeoutMillis &&
+                                        (upPos - lastEmptyTapPos).getDistance() <= doubleTapSlop
+                                if (isDouble) {
+                                    lastEmptyTapAt = 0L
+                                    doubleTapLock?.invoke()
+                                } else {
+                                    lastEmptyTapAt = now
+                                    lastEmptyTapPos = upPos
+                                }
+                            } else {
+                                lastEmptyTapAt = 0L
+                            }
+                            return@awaitEachGesture
+                        }
+                        lastEmptyTapAt = 0L
+                        if (hit.first.isFace) {
                             if (!awaitLongPress(down.id, start)) return@awaitEachGesture
                             val held = SystemClock.uptimeMillis()
                             withTimeoutOrNull(CLAIM_MS) { while (true) awaitPointerEvent(PointerEventPass.Initial) }
@@ -620,10 +673,6 @@ internal fun HomeGrid(
                         }
                         if (!awaitLongPress(down.id, start)) return@awaitEachGesture
                         haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-                        if (hit == null) {
-                            onLongPressEmpty()
-                            return@awaitEachGesture
-                        }
                         onSelect(hit.first.key)
                         arrange.holding = true
                         val moved =

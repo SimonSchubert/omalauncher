@@ -10,4 +10,5 @@
     <string name="activity_voice">Ses</string>
     <string name="activity_settings">Ayarlar</string>
     <string name="notification_listener">Omalauncher widget’ları</string>
+    <string name="accessibility_service_description">Ana ekrandaki boş bir alana çift dokunduğunuzda Omalauncher\'ın ekranı kilitlemesini sağlar. Hiçbir ekran içeriği veya giriş okunmaz ya da toplanmaz.</string>
 </resources>

@@ -138,6 +138,13 @@
     <string name="gestures_swipe_up">上滑</string>
     <string name="gestures_swipe_down">下滑</string>
     <string name="gestures_nothing">无</string>
+    <string name="gestures_double_tap">双击主屏幕</string>
+    <string name="gestures_lock">锁定屏幕</string>
+    <string name="gestures_lock_on">无障碍服务：已开启</string>
+    <string name="gestures_lock_off">无障碍服务：未开启 — android 需要权限才能锁屏</string>
+    <string name="gestures_lock_enable">开启无障碍服务</string>
+    <string name="gestures_lock_settings">无障碍设置</string>
+    <string name="gestures_lock_toast">请在无障碍设置中启用 Omalauncher，以在双击时锁屏</string>
     <string name="gestures_has_errors">%1$s（有错误）</string>
     <string name="gestures_missing">%1$s（缺失）</string>
     <string name="gestures_edit">编辑</string>

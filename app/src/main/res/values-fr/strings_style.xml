@@ -142,6 +142,13 @@
     <string name="gestures_swipe_up">balayer vers le haut</string>
     <string name="gestures_swipe_down">balayer vers le bas</string>
     <string name="gestures_nothing">rien</string>
+    <string name="gestures_double_tap">double appui sur l\'accueil</string>
+    <string name="gestures_lock">verrouiller l\'écran</string>
+    <string name="gestures_lock_on">service d\'accessibilité : activé</string>
+    <string name="gestures_lock_off">service d\'accessibilité : désactivé — android a besoin d\'une autorisation pour verrouiller l\'écran</string>
+    <string name="gestures_lock_enable">activer l\'accessibilité</string>
+    <string name="gestures_lock_settings">paramètres d\'accessibilité</string>
+    <string name="gestures_lock_toast">Activez Omalauncher dans les paramètres d\'accessibilité pour verrouiller l\'écran par double appui</string>
     <string name="gestures_has_errors">%1$s (a des erreurs)</string>
     <string name="gestures_missing">%1$s (manquant)</string>
     <string name="gestures_edit">modifier</string>

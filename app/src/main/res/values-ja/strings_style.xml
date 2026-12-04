@@ -138,6 +138,13 @@
     <string name="gestures_swipe_up">上にスワイプ</string>
     <string name="gestures_swipe_down">下にスワイプ</string>
     <string name="gestures_nothing">なし</string>
+    <string name="gestures_double_tap">ホームをダブルタップ</string>
+    <string name="gestures_lock">画面をロック</string>
+    <string name="gestures_lock_on">ユーザー補助サービス: オン</string>
+    <string name="gestures_lock_off">ユーザー補助サービス: オフ — 画面をロックするには Android の権限が必要です</string>
+    <string name="gestures_lock_enable">ユーザー補助を有効にする</string>
+    <string name="gestures_lock_settings">ユーザー補助の設定</string>
+    <string name="gestures_lock_toast">ダブルタップで画面をロックするには、ユーザー補助の設定で Omalauncher を有効にしてください</string>
     <string name="gestures_has_errors">%1$s（エラーあり）</string>
     <string name="gestures_missing">%1$s（ファイルなし）</string>
     <string name="gestures_edit">編集</string>

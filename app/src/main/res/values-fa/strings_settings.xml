@@ -77,6 +77,8 @@
     <string name="permissions_notifications_uses">هنگام اجرای linux، و ابزارک‌هایی که به شما اعلان می‌دهند</string>
     <string name="permissions_notification_access">دسترسی به اعلان‌ها</string>
     <string name="permissions_notification_access_uses">نقطه‌های اعلان، آنچه پخش می‌شود و «مزاحم نشوید» برای ابزارک‌ها</string>
+    <string name="permissions_accessibility">سرویس دسترس‌پذیری</string>
+    <string name="permissions_accessibility_uses">قفل کردن صفحه هنگام دو بار ضربه زدن روی فضای خالی صفحه اصلی</string>
 
     <string name="settings_android">تنظیمات android</string>
     <string name="settings_android_subtitle">تنظیمات سیستم تلفن</string>

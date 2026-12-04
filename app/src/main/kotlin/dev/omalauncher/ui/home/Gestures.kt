@@ -38,11 +38,21 @@ import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.unit.Velocity
+import androidx.lifecycle.compose.LifecycleResumeEffect
+import dev.omalauncher.LauncherAccessibilityService
+import dev.omalauncher.ui.ActionsRow
 import dev.omalauncher.ui.BelowAnchorEnd
+import dev.omalauncher.ui.BracketAction
 import dev.omalauncher.ui.ChoicePopup
 import dev.omalauncher.ui.Glyph
 import dev.omalauncher.ui.LauncherStyle
 import dev.omalauncher.ui.Mono
+import dev.omalauncher.ui.OverlayPanel
+import dev.omalauncher.ui.Palette
+import dev.omalauncher.ui.ReadingWidth
+import dev.omalauncher.ui.Symbol
+import dev.omalauncher.ui.TextSize
+import dev.omalauncher.ui.card
 import dev.omalauncher.ui.OverlayPanel
 import dev.omalauncher.ui.Palette
 import dev.omalauncher.ui.ReadingWidth
@@ -63,6 +73,10 @@ class Gestures(
         get() = LauncherStyle.style[Style.SWIPE_DOWN]
         set(choice) = style.update { it.with(Style.SWIPE_DOWN, choice) }
 
+    var doubleTap: String
+        get() = LauncherStyle.style[Style.DOUBLE_TAP]
+        set(choice) = style.update { it.with(Style.DOUBLE_TAP, choice) }
+
     init {
         // Launchers before style.toml kept swipe up in preferences; moved over once, and left there for a downgrade.
         val prefs = LauncherData.prefs(context)
@@ -74,6 +88,7 @@ class Gestures(
 
     companion object {
         const val NONE = "none"
+        const val LOCK = "lock"
         private const val OLD_SWIPE_UP = "gesture_swipe_up"
         private const val MOVED = "gestures_in_style"
     }
@@ -82,7 +97,11 @@ class Gestures(
 internal fun Runtime.panelOf(choice: String) = choice.takeIf { it != Gestures.NONE }?.takeIf { widgets.panelInstance(it) != null }
 
 internal fun Runtime.gestureLabel(choice: String) =
-    if (choice == Gestures.NONE) gestures.context.getString(R.string.gestures_nothing) else widgets.panels().firstOrNull { it.file.name == choice }?.name ?: choice.removeSuffix(".owl")
+    when (choice) {
+        Gestures.NONE -> gestures.context.getString(R.string.gestures_nothing)
+        Gestures.LOCK -> gestures.context.getString(R.string.gestures_lock)
+        else -> widgets.panels().firstOrNull { it.file.name == choice }?.name ?: choice.removeSuffix(".owl")
+    }
 
 internal fun Runtime.gestureProblems(): List<Pair<String, List<String>>> {
     val context = gestures.context
@@ -223,16 +242,49 @@ fun GesturesScreen(
     val gestures = runtime.gestures
     val panels = runtime.widgets.panels().map { it.file.name to if (it.program == null) stringResource(R.string.gestures_has_errors, it.name) else it.name }
     val nothing = Gestures.NONE to stringResource(R.string.gestures_nothing)
+    val lock = Gestures.LOCK to stringResource(R.string.gestures_lock)
+    var accessibilityOn by remember { mutableStateOf(LauncherAccessibilityService.isEnabled(gestures.context)) }
+    LifecycleResumeEffect(Unit) {
+        accessibilityOn = LauncherAccessibilityService.isEnabled(gestures.context)
+        onPauseOrDispose {}
+    }
     OverlayPanel(stringResource(R.string.gestures_title), onDismiss, contentWidth = ReadingWidth) {
         GestureRow(stringResource(R.string.gestures_swipe_up), panels + listOf(nothing), gestures.swipeUp) { gestures.swipeUp = it }
         EditPanel(runtime, gestures.swipeUp, onAgent)
         Spacer(Modifier.height(8.dp))
         GestureRow(stringResource(R.string.gestures_swipe_down), listOf(nothing) + panels, gestures.swipeDown) { gestures.swipeDown = it }
         EditPanel(runtime, gestures.swipeDown, onAgent)
+        Spacer(Modifier.height(8.dp))
+        GestureRow(stringResource(R.string.gestures_double_tap), listOf(nothing, lock), gestures.doubleTap) { gestures.doubleTap = it }
+        if (gestures.doubleTap == Gestures.LOCK) {
+            AccessibilityRow(accessibilityOn) { LauncherAccessibilityService.openSettings(gestures.context) }
+        }
         BasicText(
             stringResource(R.string.gestures_hint),
             Modifier.padding(top = 12.dp, start = 14.dp, end = 14.dp),
             style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small),
+        )
+    }
+}
+
+@Composable
+private fun AccessibilityRow(
+    enabled: Boolean,
+    onOpenSettings: () -> Unit,
+) {
+    ActionsRow(
+        Modifier.padding(top = 6.dp).card(),
+        actions = {
+            BracketAction(
+                stringResource(if (enabled) R.string.gestures_lock_settings else R.string.gestures_lock_enable),
+                if (enabled) Palette.muted else Palette.accent,
+                onClick = onOpenSettings,
+            )
+        },
+    ) {
+        BasicText(
+            stringResource(if (enabled) R.string.gestures_lock_on else R.string.gestures_lock_off),
+            style = Mono.copy(color = if (enabled) Palette.green else Palette.muted, fontSize = TextSize.Small),
         )
     }
 }

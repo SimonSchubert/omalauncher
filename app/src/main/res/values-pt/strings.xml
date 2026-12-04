@@ -10,4 +10,5 @@
     <string name="activity_voice">Voz</string>
     <string name="activity_settings">Configurações</string>
     <string name="notification_listener">Widgets do Omalauncher</string>
+    <string name="accessibility_service_description">Permite que o Omalauncher bloqueie a tela ao tocar duas vezes em um espaço vazio na tela inicial. Nenhum conteúdo da tela ou entrada é lido ou coletado.</string>
 </resources>

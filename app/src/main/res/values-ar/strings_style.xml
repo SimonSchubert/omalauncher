@@ -178,6 +178,13 @@
     <string name="gestures_swipe_down">السحب للأسفل</string>
     <!-- What a swipe opens when it opens no panel. -->
     <string name="gestures_nothing">لا شيء</string>
+    <string name="gestures_double_tap">النقر المزدوج على الرئيسية</string>
+    <string name="gestures_lock">قفل الشاشة</string>
+    <string name="gestures_lock_on">خدمة إمكانية الوصول: مفعّلة</string>
+    <string name="gestures_lock_off">خدمة إمكانية الوصول: معطّلة — يحتاج أندرويد إلى الإذن لقفل الشاشة</string>
+    <string name="gestures_lock_enable">تفعيل إمكانية الوصول</string>
+    <string name="gestures_lock_settings">إعدادات إمكانية الوصول</string>
+    <string name="gestures_lock_toast">فعّل Omalauncher في إعدادات إمكانية الوصول لقفل الشاشة بالنقر المزدوج</string>
     <!-- %1$s is a panel's name. -->
     <string name="gestures_has_errors">⁨%1$s⁩ (توجد أخطاء)</string>
     <!-- %1$s is the file name of a panel that is gone. -->

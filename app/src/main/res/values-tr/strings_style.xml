@@ -140,6 +140,13 @@
     <string name="gestures_swipe_up">yukarı kaydır</string>
     <string name="gestures_swipe_down">aşağı kaydır</string>
     <string name="gestures_nothing">hiçbiri</string>
+    <string name="gestures_double_tap">ana ekrana çift dokun</string>
+    <string name="gestures_lock">ekranı kilitle</string>
+    <string name="gestures_lock_on">erişilebilirlik hizmeti: açık</string>
+    <string name="gestures_lock_off">erişilebilirlik hizmeti: kapalı — android ekranı kilitlemek için izin gerektiriyor</string>
+    <string name="gestures_lock_enable">erişilebilirliği etkinleştir</string>
+    <string name="gestures_lock_settings">erişilebilirlik ayarları</string>
+    <string name="gestures_lock_toast">Çift dokunarak ekranı kilitlemek için Erişilebilirlik ayarlarından Omalauncher\'ı etkinleştirin</string>
     <string name="gestures_has_errors">%1$s (hatalı)</string>
     <string name="gestures_missing">%1$s (eksik)</string>
     <string name="gestures_edit">düzenle</string>

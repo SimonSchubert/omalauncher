@@ -81,6 +81,8 @@
     <string name="permissions_notifications_uses">نظام linux أثناء عمله، والأدوات التي ترسل إليك إشعارات</string>
     <string name="permissions_notification_access">الوصول إلى الإشعارات</string>
     <string name="permissions_notification_access_uses">نقاط الإشعارات، ما يتم تشغيله الآن، ووضع عدم الإزعاج للأدوات</string>
+    <string name="permissions_accessibility">خدمة إمكانية الوصول</string>
+    <string name="permissions_accessibility_uses">قفل الشاشة عند النقر المزدوج على مساحة فارغة في الشاشة الرئيسية</string>
 
     <string name="settings_android">إعدادات android</string>
     <string name="settings_android_subtitle">إعدادات نظام الهاتف</string>

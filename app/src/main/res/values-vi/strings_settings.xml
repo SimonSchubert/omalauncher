@@ -76,6 +76,8 @@
     <string name="permissions_notifications_uses">linux khi đang chạy, tiện ích gửi thông báo cho bạn</string>
     <string name="permissions_notification_access">quyền truy cập thông báo</string>
     <string name="permissions_notification_access_uses">dấu chấm thông báo, nội dung đang phát và không làm phiền cho tiện ích</string>
+    <string name="permissions_accessibility">dịch vụ hỗ trợ tiếp cận</string>
+    <string name="permissions_accessibility_uses">khóa màn hình khi chạm hai lần vào khoảng trống ở màn hình chính</string>
 
     <string name="settings_android">cài đặt android</string>
     <string name="settings_android_subtitle">cài đặt hệ thống của điện thoại</string>

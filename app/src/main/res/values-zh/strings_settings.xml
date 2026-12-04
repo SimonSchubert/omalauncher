@@ -67,6 +67,8 @@
     <string name="permissions_notifications_uses">linux 运行时的状态、发送通知的小组件</string>
     <string name="permissions_notification_access">通知使用权</string>
     <string name="permissions_notification_access_uses">通知圆点，以及小组件用的正在播放内容和勿扰模式</string>
+    <string name="permissions_accessibility">无障碍服务</string>
+    <string name="permissions_accessibility_uses">在主屏幕空白处双击锁屏</string>
 
     <string name="settings_android">android 设置</string>
     <string name="settings_android_subtitle">手机的系统设置</string>

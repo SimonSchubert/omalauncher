@@ -140,6 +140,13 @@
     <string name="gestures_swipe_up">nach oben wischen</string>
     <string name="gestures_swipe_down">nach unten wischen</string>
     <string name="gestures_nothing">nichts</string>
+    <string name="gestures_double_tap">doppeltipp auf startbildschirm</string>
+    <string name="gestures_lock">bildschirm sperren</string>
+    <string name="gestures_lock_on">bedienungshilfe: an</string>
+    <string name="gestures_lock_off">bedienungshilfe: aus — android braucht die berechtigung zum sperren des bildschirms</string>
+    <string name="gestures_lock_enable">bedienungshilfe aktivieren</string>
+    <string name="gestures_lock_settings">bedienungshilfe-einstellungen</string>
+    <string name="gestures_lock_toast">Aktiviere Omalauncher in den Bedienungshilfen, um den Bildschirm per Doppeltipp zu sperren</string>
     <string name="gestures_has_errors">%1$s (hat fehler)</string>
     <string name="gestures_missing">%1$s (fehlt)</string>
     <string name="gestures_edit">bearbeiten</string>

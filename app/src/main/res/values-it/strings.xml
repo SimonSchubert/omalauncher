@@ -10,4 +10,5 @@
     <string name="activity_voice">Voce</string>
     <string name="activity_settings">Impostazioni</string>
     <string name="notification_listener">Widget di Omalauncher</string>
+    <string name="accessibility_service_description">Consente a Omalauncher di bloccare lo schermo con un doppio tocco su uno spazio vuoto della schermata home. Nessun contenuto dello schermo o input viene letto o raccolto.</string>
 </resources>

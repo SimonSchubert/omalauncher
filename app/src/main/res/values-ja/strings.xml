@@ -10,4 +10,5 @@
     <string name="activity_voice">Voice</string>
     <string name="activity_settings">設定</string>
     <string name="notification_listener">Omalauncher ウィジェット</string>
+    <string name="accessibility_service_description">ホーム画面の空きスペースをダブルタップしたときに Omalauncher が画面をロックできるようにします。画面の内容や入力が読み取られたり収集されたりすることはありません。</string>
 </resources>
