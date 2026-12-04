@@ -54,6 +54,9 @@
     <string name="permissions_call_log_uses">你的通话，以及删除你滑走的通话 · 电话应用</string>
     <string name="permissions_sms">短信</string>
     <string name="permissions_sms_uses">你的短信，以及发送你写的短信 · 短信应用和小组件</string>
+    <string name="permissions_screen_lock">锁屏</string>
+    <string name="permissions_screen_lock_uses">只用于锁定屏幕的无障碍服务 · 主屏幕双击和小组件</string>
+    <string name="screen_lock_description">让 Omalauncher 在你双击主屏幕或小组件请求时锁定屏幕。它不接收任何事件，也不读取屏幕内容。</string>
     <string name="permissions_restricted_settings">点按 ⋮ › 允许受限制的设置，然后重试</string>
     <string name="permissions_contacts">联系人</string>
     <string name="permissions_contacts_uses">姓名和号码，只读 · 电话应用</string>

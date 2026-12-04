@@ -13,7 +13,7 @@ class Compiler private constructor(
 
         const val MAX_SCREEN_NODES = 1000
 
-        const val LEVEL = 29
+        const val LEVEL = 30
         private const val MAX_ASSET_BYTES = 2 shl 20
 
         private const val MAX_PAGE = 1000
@@ -1331,12 +1331,12 @@ class Compiler private constructor(
                 val arity = Builtins.actions[call.name] ?: fail("'${call.name}' isn't an action (${Builtins.actions.keys.joinToString()})", call.pos)
                 if (call.args.size !in arity) fail("${call.name} takes ${arity.first}-${arity.last} values", call.pos)
                 val args = call.args.map { ex(it, scope) }
+                val c = (args.firstOrNull()?.const as? Str)?.v
                 ACTION_WORDS[call.name]?.let { w ->
-                    val c = (args.firstOrNull()?.const as? Str)?.v
                     if (c != null && c !in w.words && !(w.numbers && c.toDoubleOrNull() != null)) fail(w.message, call.pos)
                     w.forms[c]?.let { (arity, usage) -> if (call.args.size !in arity) fail("it's $usage", call.pos) }
-                    if ("${call.name}(\"$c\")" in SINCE) since("${call.name}(\"$c\")", call.pos)
                 }
+                if (c != null && "${call.name}(\"$c\")" in SINCE) since("${call.name}(\"$c\")", call.pos)
                 since(call.name, call.pos)
                 if (call.name == "web" && webAt == null) webAt = call.pos
                 if (call.name == "notification" && call.args.size != 2) since("notification(\"action\")", call.pos)

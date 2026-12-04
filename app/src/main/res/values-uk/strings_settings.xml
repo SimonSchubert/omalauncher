@@ -57,6 +57,9 @@
     <string name="permissions_call_log_uses">ваші дзвінки та видалення змахнутих · застосунки-телефони</string>
     <string name="permissions_sms">SMS</string>
     <string name="permissions_sms_uses">ваші SMS та надсилання написаних · застосунки й віджети повідомлень</string>
+    <string name="permissions_screen_lock">блокування екрана</string>
+    <string name="permissions_screen_lock_uses">служба спеціальних можливостей, яка лише блокує екран · подвійний дотик на головному екрані й віджети</string>
+    <string name="screen_lock_description">Дозволяє Omalauncher блокувати екран, коли ви двічі торкаєтеся головного екрана або про це просить віджет. Не отримує подій і нічого не читає з екрана.</string>
     <string name="permissions_restricted_settings">торкніться ⋮ › дозволити обмежені налаштування й спробуйте ще раз</string>
     <string name="permissions_contacts">контакти</string>
     <string name="permissions_contacts_uses">імена й номери, лише читання · застосунки-телефони</string>

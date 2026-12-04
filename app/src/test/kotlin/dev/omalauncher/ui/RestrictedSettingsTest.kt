@@ -26,4 +26,12 @@ class RestrictedSettingsTest {
         assertFalse(RestrictedSettings.blocks(Manifest.permission.READ_SMS, v - 1, PackageInstaller.PACKAGE_SOURCE_LOCAL_FILE))
         assertFalse(RestrictedSettings.blocks(Manifest.permission.READ_CALL_LOG, v, PackageInstaller.PACKAGE_SOURCE_LOCAL_FILE))
     }
+
+    @Test fun accessibilityFromAFileIsBlockedFromAndroid13() {
+        val t = Build.VERSION_CODES.TIRAMISU
+        assertTrue(RestrictedSettings.blocksAccessibility(t, PackageInstaller.PACKAGE_SOURCE_LOCAL_FILE))
+        assertTrue(RestrictedSettings.blocksAccessibility(t, PackageInstaller.PACKAGE_SOURCE_DOWNLOADED_FILE))
+        assertFalse(RestrictedSettings.blocksAccessibility(t, PackageInstaller.PACKAGE_SOURCE_STORE))
+        assertFalse(RestrictedSettings.blocksAccessibility(t - 1, PackageInstaller.PACKAGE_SOURCE_LOCAL_FILE))
+    }
 }

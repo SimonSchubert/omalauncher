@@ -1213,6 +1213,13 @@ class LangTest {
         assertTrue(compileError(voice.replace("owl: 26", "owl: 25")).contains("owl 26"))
     }
 
+    @Test fun lockingTheScreenNeedsOwl30() {
+        val lock = "widget {\n meta { owl: 30 }\n Text { text: 1; onTap: launcher(\"lock\") } }"
+        Compiler.compile(lock)
+        assertTrue(compileError(lock.replace("owl: 30", "owl: 29")).contains("owl 30"))
+        Compiler.compile("widget {\n meta { owl: 15 }\n Text { text: 1; onTap: launcher(\"page:2\") } }")
+    }
+
     @Test fun chunkMakesRows() {
         val owl = "meta { owl: 11 }"
         assertEquals("[[1, 2], [3, 4], [5]]", text("chunk([1, 2, 3, 4, 5], 2)", owl))

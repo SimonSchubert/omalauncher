@@ -126,6 +126,12 @@ internal object RestrictedSettings {
         source: Int?,
     ): Boolean = permission in CONFIRMED && sdk >= Build.VERSION_CODES.VANILLA_ICE_CREAM && source != PackageInstaller.PACKAGE_SOURCE_STORE
 
+    @SuppressLint("InlinedApi")
+    fun blocksAccessibility(
+        sdk: Int,
+        source: Int?,
+    ): Boolean = sdk >= Build.VERSION_CODES.TIRAMISU && source != PackageInstaller.PACKAGE_SOURCE_STORE
+
     fun source(context: Context): Int? =
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             runCatching { context.packageManager.getInstallSourceInfo(context.packageName).packageSource }.getOrNull()

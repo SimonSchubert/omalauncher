@@ -139,7 +139,8 @@ internal val SINCE =
         mapOf("Input.font" to 29) +
         listOf("android.calls", "calls").associateWith { 29 } +
         mapOf("paste" to 29) +
-        listOf("android.sms", "sms").associateWith { 29 }
+        listOf("android.sms", "sms").associateWith { 29 } +
+        mapOf("launcher(\"lock\")" to 30)
 
 internal const val RTL_LEVEL = 27
 

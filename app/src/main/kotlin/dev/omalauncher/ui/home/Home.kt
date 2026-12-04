@@ -82,6 +82,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.res.stringResource
 import dev.omalauncher.R
+import dev.omalauncher.system.ScreenLock
 import dev.omalauncher.Runtime
 import dev.omalauncher.linux.LinuxState
 import androidx.compose.foundation.layout.Arrangement
@@ -179,6 +180,7 @@ fun HomeScreen(
                 "linux" -> state.show(SettingsPage.Linux)
                 "drawer" -> state.open()
                 "settings" -> state.show()
+                "lock" -> if (runtime.gestures.canLock && !ScreenLock.lock()) state.show(SettingsPage.Permissions)
                 else ->
                     action.removePrefix("page:").takeIf { it != action }?.toIntOrNull()?.let {
                         state.close()
@@ -443,6 +445,7 @@ fun HomeScreen(
             side = side,
             per = per,
             onLongPressEmpty = { state.homeMenuOpen = true },
+            onDoubleTap = runtime.doubleTapAction(state) { state.show(SettingsPage.Gestures) },
             feed = { page ->
                 val agent = runtime.agents.default?.name
                 LauncherDirection {

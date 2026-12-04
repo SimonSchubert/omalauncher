@@ -63,6 +63,9 @@
     <string name="permissions_call_log_uses">cuộc gọi của bạn, và xóa cuộc gọi bạn vuốt đi · ứng dụng điện thoại</string>
     <string name="permissions_sms">tin nhắn SMS</string>
     <string name="permissions_sms_uses">tin nhắn SMS của bạn, và gửi tin bạn viết · ứng dụng và widget tin nhắn</string>
+    <string name="permissions_screen_lock">khóa màn hình</string>
+    <string name="permissions_screen_lock_uses">dịch vụ hỗ trợ tiếp cận chỉ để khóa màn hình · chạm hai lần trên màn hình chính và widget</string>
+    <string name="screen_lock_description">Cho phép Omalauncher khóa màn hình khi bạn chạm hai lần vào màn hình chính hoặc một widget yêu cầu. Không nhận sự kiện và không đọc gì trên màn hình.</string>
     <string name="permissions_restricted_settings">nhấn ⋮ › cho phép chế độ cài đặt bị hạn chế, rồi thử lại</string>
     <string name="permissions_contacts">danh bạ</string>
     <string name="permissions_contacts_uses">tên và số, chỉ đọc · ứng dụng điện thoại</string>

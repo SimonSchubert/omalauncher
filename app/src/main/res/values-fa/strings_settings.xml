@@ -64,6 +64,9 @@
     <string name="permissions_call_log_uses">تماس‌های شما، و حذف آن‌هایی که کنار می‌زنید · برنامه‌های تلفن</string>
     <string name="permissions_sms">پیامک‌ها</string>
     <string name="permissions_sms_uses">پیامک‌های شما، و ارسال آن‌هایی که می‌نویسید · برنامه‌ها و ویجت‌های پیام</string>
+    <string name="permissions_screen_lock">قفل صفحه</string>
+    <string name="permissions_screen_lock_uses">سرویس دسترس‌پذیری که فقط صفحه را قفل می‌کند · دو ضربه روی صفحه اصلی و ابزارک‌ها</string>
+    <string name="screen_lock_description">به Omalauncher اجازه می‌دهد وقتی روی صفحه اصلی دو ضربه می‌زنید یا ابزارکی درخواست می‌کند، صفحه را قفل کند. هیچ رویدادی دریافت نمی‌کند و چیزی از صفحه نمی‌خواند.</string>
     <string name="permissions_restricted_settings">روی ⋮ › اجازه دادن به تنظیمات محدودشده بزن و دوباره امتحان کن</string>
     <string name="permissions_contacts">مخاطبین</string>
     <string name="permissions_contacts_uses">نام‌ها و شماره‌ها، فقط خواندن · برنامه‌های تلفن</string>

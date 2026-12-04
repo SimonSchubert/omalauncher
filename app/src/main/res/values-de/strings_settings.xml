@@ -59,6 +59,9 @@
     <string name="permissions_call_log_uses">deine anrufe, und löschen, was du wegwischst · telefon-apps</string>
     <string name="permissions_sms">sms</string>
     <string name="permissions_sms_uses">deine sms, und senden, was du schreibst · nachrichten-apps und -widgets</string>
+    <string name="permissions_screen_lock">bildschirmsperre</string>
+    <string name="permissions_screen_lock_uses">eine bedienungshilfe, die nur den bildschirm sperrt · doppeltippen auf home und widgets</string>
+    <string name="screen_lock_description">Lässt Omalauncher den Bildschirm sperren, wenn du doppelt auf Home tippst oder ein Widget darum bittet. Sie bekommt keine Ereignisse und liest nichts auf dem Bildschirm.</string>
     <string name="permissions_restricted_settings">tippe auf ⋮ › eingeschränkte einstellungen zulassen, dann nochmal</string>
     <string name="permissions_contacts">kontakte</string>
     <string name="permissions_contacts_uses">namen und nummern, nur lesen · telefon-apps</string>

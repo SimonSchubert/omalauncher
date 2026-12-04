@@ -171,6 +171,8 @@
     <string name="gestures_title">gestures</string>
     <string name="gestures_swipe_up">swipe up</string>
     <string name="gestures_swipe_down">swipe down</string>
+    <string name="gestures_double_tap">double tap</string>
+    <string name="gestures_lock">lock screen</string>
     <!-- What a swipe opens when it opens no panel. -->
     <string name="gestures_nothing">nothing</string>
     <!-- %1$s is a panel's name. -->
@@ -178,12 +180,19 @@
     <!-- %1$s is the file name of a panel that is gone. -->
     <string name="gestures_missing">%1$s (missing)</string>
     <string name="gestures_edit">edit</string>
+    <string name="gestures_lock_allow">turn on</string>
+    <string name="gestures_lock_settings">settings</string>
+    <string name="gestures_lock_on">the screen lock is on</string>
+    <string name="gestures_lock_off">the screen lock is off</string>
+    <string name="gestures_lock_why">android lets a launcher lock the screen only through an accessibility service. omalauncher\'s sees no events and reads nothing on screen: it only locks. turn it on in the list that opens</string>
+    <string name="gestures_lock_restricted">if android says it\'s a restricted setting: app info › ⋮ › allow restricted settings, then turn it on</string>
     <string name="gestures_hint">panels are owl files, the drawer among them: edit them like widgets, or create one with your agent from home\'s menu. with nothing on swipe up, tapping the bar still opens the drawer</string>
     <!-- Home's error banner, for a panel that doesn't compile. -->
     <string name="gestures_stock_drawer">the stock drawer</string>
     <!-- %1$s is a panel's name, "the stock drawer" or "nothing". -->
     <string name="gestures_drawer_shows">the drawer shows %1$s</string>
     <string name="gestures_swipe_down_nothing">swiping down opens nothing</string>
+    <string name="gestures_double_tap_nothing">double tap does nothing</string>
     <!-- %1$s is what happens meanwhile, like "the drawer shows the stock drawer"; %2$s the widget language's error, in English. -->
     <string name="gestures_until_fixed">%1$s until it\'s fixed: %2$s</string>
     <!-- %1$s is the widget language's error, in English. -->

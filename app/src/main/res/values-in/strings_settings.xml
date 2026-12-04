@@ -54,6 +54,9 @@
     <string name="permissions_call_log_uses">panggilanmu, dan menghapus yang kamu geser · aplikasi telepon</string>
     <string name="permissions_sms">SMS</string>
     <string name="permissions_sms_uses">SMS-mu, dan mengirim yang kamu tulis · aplikasi dan widget pesan</string>
+    <string name="permissions_screen_lock">kunci layar</string>
+    <string name="permissions_screen_lock_uses">layanan aksesibilitas yang hanya mengunci layar · ketuk dua kali di beranda dan widget</string>
+    <string name="screen_lock_description">Membuat Omalauncher mengunci layar saat kamu mengetuk beranda dua kali atau widget memintanya. Tidak menerima peristiwa dan tidak membaca apa pun di layar.</string>
     <string name="permissions_restricted_settings">ketuk ⋮ › izinkan setelan terbatas, lalu coba lagi</string>
     <string name="permissions_contacts">kontak</string>
     <string name="permissions_contacts_uses">nama dan nomor, hanya dibaca · aplikasi telepon</string>

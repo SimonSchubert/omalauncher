@@ -56,6 +56,9 @@
     <string name="permissions_call_log_uses">suas chamadas, e apagar as que você desliza · apps de telefone</string>
     <string name="permissions_sms">mensagens de texto</string>
     <string name="permissions_sms_uses">seus SMS, e enviar os que você escreve · apps e widgets de mensagens</string>
+    <string name="permissions_screen_lock">bloqueio de tela</string>
+    <string name="permissions_screen_lock_uses">um serviço de acessibilidade que só bloqueia a tela · toque duplo na tela inicial e widgets</string>
+    <string name="screen_lock_description">Permite que o Omalauncher bloqueie a tela quando você toca duas vezes na tela inicial ou um widget pede. Não recebe eventos nem lê nada da tela.</string>
     <string name="permissions_restricted_settings">toque em ⋮ › permitir configurações restritas e tente de novo</string>
     <string name="permissions_contacts">contatos</string>
     <string name="permissions_contacts_uses">nomes e números, só leitura · apps de telefone</string>

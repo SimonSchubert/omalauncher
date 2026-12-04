@@ -56,6 +56,9 @@
     <string name="permissions_call_log_uses">tes appels, et supprimer ceux que tu balaies · apps téléphone</string>
     <string name="permissions_sms">SMS</string>
     <string name="permissions_sms_uses">tes SMS, et envoyer ceux que tu écris · apps et widgets de messages</string>
+    <string name="permissions_screen_lock">verrouillage de l\'écran</string>
+    <string name="permissions_screen_lock_uses">un service d\'accessibilité qui ne fait que verrouiller l\'écran · double appui sur l\'accueil et widgets</string>
+    <string name="screen_lock_description">Permet à Omalauncher de verrouiller l\'écran quand tu appuies deux fois sur l\'accueil ou qu\'un widget le demande. Il ne reçoit aucun événement et ne lit rien à l\'écran.</string>
     <string name="permissions_restricted_settings">touche ⋮ › autoriser les paramètres restreints, puis réessaie</string>
     <string name="permissions_contacts">contacts</string>
     <string name="permissions_contacts_uses">noms et numéros, en lecture seule · apps téléphone</string>

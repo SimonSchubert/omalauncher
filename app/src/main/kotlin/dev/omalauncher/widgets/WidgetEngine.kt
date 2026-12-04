@@ -1131,7 +1131,7 @@ class WidgetEngine(
 
             Home-screen widgets are `.owl` files in ~/$GUEST_DIR, written in a small declarative language documented in
             README.md there (and docs/ next to it); so are apps for the app drawer (`app "name" { }`) and panels that
-            swiping up or down on home opens (`panel "name" { }`, picked with gestures.swipe-up and gestures.swipe-down in
+            swiping up or down or a double tap on home opens (`panel "name" { }`, picked with gestures.swipe-up, gestures.swipe-down and gestures.double-tap in
             ~/${StyleStore.GUEST_DIR}/${StyleStore.FILE}). When the user asks for an app, a game or a tool for the phone,
             write it as an owl app unless they ask for something else, such as a web page or a Linux program; README.md
             lists games and other examples to start from.

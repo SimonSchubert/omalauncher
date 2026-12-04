@@ -68,6 +68,9 @@
     <string name="permissions_call_log_uses">مكالماتك، وحذف ما تسحبه جانبا · تطبيقات الهاتف</string>
     <string name="permissions_sms">الرسائل النصية</string>
     <string name="permissions_sms_uses">رسائلك النصية، وإرسال ما تكتبه · تطبيقات وأدوات الرسائل</string>
+    <string name="permissions_screen_lock">قفل الشاشة</string>
+    <string name="permissions_screen_lock_uses">خدمة إمكانية وصول تقفل الشاشة فقط · النقر المزدوج على الشاشة الرئيسية والأدوات</string>
+    <string name="screen_lock_description">تتيح لـ Omalauncher قفل الشاشة عند النقر المزدوج على الشاشة الرئيسية أو عندما تطلب أداة ذلك. لا تتلقى أي أحداث ولا تقرأ شيئًا من الشاشة.</string>
     <string name="permissions_restricted_settings">اضغط ⋮ › السماح بالإعدادات المقيّدة، ثم حاول مجددًا</string>
     <string name="permissions_contacts">جهات الاتصال</string>
     <string name="permissions_contacts_uses">الأسماء والأرقام، للقراءة فقط · تطبيقات الهاتف</string>

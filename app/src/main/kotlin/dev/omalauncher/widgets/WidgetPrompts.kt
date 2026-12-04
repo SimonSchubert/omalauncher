@@ -24,9 +24,9 @@ private fun OwlKind.what() =
         OwlKind.Face -> "a face (face \"name\" { }: a whole page of my home screen, the whole screen, as docs/faces.md says)"
         OwlKind.App -> "an app (app \"name\" { }: it shows up in my app drawer and opens full screen; give it an icon: as docs/apps.md says)"
         OwlKind.Panel ->
-            "a panel (panel \"name\" { }: swiping up on my home screen opens it as my app drawer, or swiping down opens it from the top, " +
-                "as docs/panels.md says). Ask me which swipe it's for, and once it works, pick it for that swipe by setting " +
-                "gestures.swipe-up or gestures.swipe-down to its file name in ~/${StyleStore.GUEST_DIR}/${StyleStore.FILE}"
+            "a panel (panel \"name\" { }: swiping up on my home screen opens it as my app drawer, or swiping down or a double tap opens it from the top, " +
+                "as docs/panels.md says). Ask me which gesture it's for, and once it works, pick it for that gesture by setting " +
+                "gestures.swipe-up, gestures.swipe-down or gestures.double-tap to its file name in ~/${StyleStore.GUEST_DIR}/${StyleStore.FILE}"
         OwlKind.Keybar ->
             "a terminal key bar (keybar \"name\" { }: the bar over the soft keyboard while I type in a terminal, as docs/keybar.md " +
                 "says). The launcher shows ${WidgetEngine.KEYBAR}, so change that file rather than making a new one"
