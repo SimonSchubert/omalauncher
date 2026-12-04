@@ -184,7 +184,7 @@
 1 app/src/main/kotlin/dev/omalauncher/widgets/runtime/SecretBox.kt
 2 app/src/main/kotlin/dev/omalauncher/widgets/runtime/Sim.kt
 2 app/src/main/kotlin/dev/omalauncher/widgets/runtime/SystemPanels.kt
-14 app/src/main/kotlin/dev/omalauncher/widgets/runtime/Volume.kt
+13 app/src/main/kotlin/dev/omalauncher/widgets/runtime/Volume.kt
 4 app/src/main/kotlin/dev/omalauncher/widgets/runtime/WidgetFonts.kt
 1 app/src/main/kotlin/dev/omalauncher/widgets/runtime/WidgetImage.kt
 8 app/src/main/kotlin/dev/omalauncher/widgets/runtime/WidgetImages.kt
