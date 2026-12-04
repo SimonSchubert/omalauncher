@@ -10,4 +10,5 @@
     <string name="activity_voice">Voz</string>
     <string name="activity_settings">Configuración</string>
     <string name="notification_listener">Widgets de Omalauncher</string>
+    <string name="accessibility_service_description">Permite a Omalauncher abrir el panel de notificaciones al deslizar hacia abajo en la pantalla de inicio. No se lee ni recopila contenido de la pantalla ni entradas.</string>
 </resources>

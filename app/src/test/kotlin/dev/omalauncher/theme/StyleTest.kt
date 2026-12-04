@@ -193,4 +193,11 @@ class StyleTest {
     @Test fun aMigrationPerVersion() {
         assertEquals(StyleFile.VERSION - 1, StyleFile.MIGRATIONS.size)
     }
+
+    @Test fun swipeDownAcceptsNotifications() {
+        val t = Toml.parse("[gestures]\nswipe-down = \"notifications\"\n")
+        val decoded = StyleFile.decode(t)
+        assertEquals(emptyList<String>(), decoded.problems)
+        assertEquals("notifications", decoded.style[Style.SWIPE_DOWN])
+    }
 }

@@ -168,6 +168,12 @@
     <string name="gestures_swipe_down">vuốt xuống</string>
     <!-- What a swipe opens when it opens no panel. -->
     <string name="gestures_nothing">không có gì</string>
+    <string name="gestures_notifications">bảng thông báo</string>
+    <string name="gestures_notifications_on">dịch vụ hỗ trợ tiếp cận: bật</string>
+    <string name="gestures_notifications_off">dịch vụ hỗ trợ tiếp cận: tắt — android cần quyền để kéo bảng thông báo xuống</string>
+    <string name="gestures_notifications_enable">bật hỗ trợ tiếp cận</string>
+    <string name="gestures_notifications_settings">cài đặt hỗ trợ tiếp cận</string>
+    <string name="gestures_notifications_toast">Bật Omalauncher trong cài đặt Hỗ trợ tiếp cận để mở thông báo khi vuốt</string>
     <!-- %1$s is a panel's name. -->
     <string name="gestures_has_errors">%1$s (có lỗi)</string>
     <!-- %1$s is the file name of a panel that is gone. -->

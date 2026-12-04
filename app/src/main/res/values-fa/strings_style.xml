@@ -170,6 +170,12 @@
     <string name="gestures_swipe_down">تند کشیدن به پایین</string>
     <!-- What a swipe opens when it opens no panel. -->
     <string name="gestures_nothing">هیچ‌چیز</string>
+    <string name="gestures_notifications">پنل اعلان‌ها</string>
+    <string name="gestures_notifications_on">سرویس دسترس‌پذیری: روشن</string>
+    <string name="gestures_notifications_off">سرویس دسترس‌پذیری: خاموش — اندروید برای باز کردن اعلان‌ها به اجازه نیاز دارد</string>
+    <string name="gestures_notifications_enable">فعال‌سازی دسترس‌پذیری</string>
+    <string name="gestures_notifications_settings">تنظیمات دسترس‌پذیری</string>
+    <string name="gestures_notifications_toast">برای باز کردن اعلان‌ها با کشیدن، Omalauncher را در تنظیمات دسترس‌پذیری فعال کنید</string>
     <!-- %1$s is a panel's name. -->
     <string name="gestures_has_errors">⁨%1$s⁩ (خطا دارد)</string>
     <!-- %1$s is the file name of a panel that is gone. -->

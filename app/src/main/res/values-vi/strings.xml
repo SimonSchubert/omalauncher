@@ -12,4 +12,5 @@
     <string name="activity_settings">Cài đặt</string>
     <!-- In Android's notification access settings. -->
     <string name="notification_listener">Tiện ích Omalauncher</string>
+    <string name="accessibility_service_description">Cho phép Omalauncher mở bảng thông báo khi bạn vuốt xuống trên màn hình chính. Không có nội dung màn hình hay dữ liệu nhập nào bị đọc hoặc thu thập.</string>
 </resources>

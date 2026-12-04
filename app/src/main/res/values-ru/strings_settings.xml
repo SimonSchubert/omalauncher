@@ -70,6 +70,8 @@
     <string name="permissions_notifications_uses">linux, пока он работает, и виджеты, которые присылают уведомления</string>
     <string name="permissions_notification_access">доступ к уведомлениям</string>
     <string name="permissions_notification_access_uses">значки уведомлений, что сейчас играет и режим «не беспокоить» для виджетов</string>
+    <string name="permissions_accessibility">специальные возможности</string>
+    <string name="permissions_accessibility_uses">шторка уведомлений при свайпе вниз на главном экране</string>
 
     <string name="settings_android">настройки android</string>
     <string name="settings_android_subtitle">системные настройки телефона</string>

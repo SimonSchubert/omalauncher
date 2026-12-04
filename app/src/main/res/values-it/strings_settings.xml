@@ -69,6 +69,8 @@
     <string name="permissions_notifications_uses">linux mentre è in esecuzione, i widget che ti inviano notifiche</string>
     <string name="permissions_notification_access">accesso alle notifiche</string>
     <string name="permissions_notification_access_uses">pallini di notifica, brano in riproduzione e non disturbare per i widget</string>
+    <string name="permissions_accessibility">servizio di accessibilità</string>
+    <string name="permissions_accessibility_uses">tendina delle notifiche scorrendo verso il basso nella home</string>
 
     <string name="settings_android">impostazioni android</string>
     <string name="settings_android_subtitle">le impostazioni di sistema del telefono</string>

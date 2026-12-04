@@ -144,6 +144,12 @@
     <string name="gestures_swipe_up">свайп вверх</string>
     <string name="gestures_swipe_down">свайп вниз</string>
     <string name="gestures_nothing">ничего</string>
+    <string name="gestures_notifications">шторка уведомлений</string>
+    <string name="gestures_notifications_on">специальные возможности: вкл</string>
+    <string name="gestures_notifications_off">специальные возможности: выкл — android требуется разрешение для открытия уведомлений</string>
+    <string name="gestures_notifications_enable">включить специальные возможности</string>
+    <string name="gestures_notifications_settings">настройки специальных возможностей</string>
+    <string name="gestures_notifications_toast">Включите Omalauncher в настройках специальных возможностей, чтобы открывать уведомления свайпом</string>
     <string name="gestures_has_errors">%1$s (с ошибками)</string>
     <string name="gestures_missing">%1$s (нет файла)</string>
     <string name="gestures_edit">изменить</string>

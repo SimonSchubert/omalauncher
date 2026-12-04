@@ -69,6 +69,8 @@
     <string name="permissions_notifications_uses">linux quand il tourne, les widgets qui t’envoient des notifications</string>
     <string name="permissions_notification_access">accès aux notifications</string>
     <string name="permissions_notification_access_uses">pastilles de notification, lecture en cours et ne pas déranger pour les widgets</string>
+    <string name="permissions_accessibility">service d\'accessibilité</string>
+    <string name="permissions_accessibility_uses">panneau de notifications au balayage vers le bas sur l\'accueil</string>
 
     <string name="settings_android">paramètres android</string>
     <string name="settings_android_subtitle">les paramètres système du téléphone</string>

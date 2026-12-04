@@ -10,4 +10,5 @@
     <string name="activity_voice">Voz</string>
     <string name="activity_settings">Configurações</string>
     <string name="notification_listener">Widgets do Omalauncher</string>
+    <string name="accessibility_service_description">Permite que o Omalauncher abra a barra de notificações ao deslizar para baixo na tela inicial. Nenhum conteúdo da tela ou entrada é lido ou coletado.</string>
 </resources>

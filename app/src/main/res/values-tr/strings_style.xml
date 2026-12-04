@@ -140,6 +140,12 @@
     <string name="gestures_swipe_up">yukarı kaydır</string>
     <string name="gestures_swipe_down">aşağı kaydır</string>
     <string name="gestures_nothing">hiçbiri</string>
+    <string name="gestures_notifications">bildirim paneli</string>
+    <string name="gestures_notifications_on">erişilebilirlik hizmeti: açık</string>
+    <string name="gestures_notifications_off">erişilebilirlik hizmeti: kapalı — android bildirimleri açmak için izin gerektiriyor</string>
+    <string name="gestures_notifications_enable">erişilebilirliği etkinleştir</string>
+    <string name="gestures_notifications_settings">erişilebilirlik ayarları</string>
+    <string name="gestures_notifications_toast">Kaydırarak bildirimleri açmak için Erişilebilirlik ayarlarından Omalauncher\'ı etkinleştirin</string>
     <string name="gestures_has_errors">%1$s (hatalı)</string>
     <string name="gestures_missing">%1$s (eksik)</string>
     <string name="gestures_edit">düzenle</string>

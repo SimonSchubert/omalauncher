@@ -205,6 +205,8 @@ class MainActivity : ComponentActivity() {
             KeyEvent.KEYCODE_DPAD_DOWN ->
                 if (state.pulled != null) {
                     state.closePull()
+                } else if (runtime.gestures.swipeDown == dev.omalauncher.ui.home.Gestures.NOTIFICATIONS) {
+                    runtime.expandNotifications()
                 } else {
                     state.openPull(runtime.panelOf(runtime.gestures.swipeDown) ?: return false)
                 }
