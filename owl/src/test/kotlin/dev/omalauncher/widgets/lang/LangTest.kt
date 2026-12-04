@@ -1936,6 +1936,9 @@ class LangTest {
         assertEquals(listOf("sed -i ${Compiler.NUMBER}d ~/todo.md"), commands("onTap: run(\"sed -i ${'$'}{int(n)}d ~/todo.md\")"))
         assertEquals(listOf("true", "curl -d ${Compiler.VALUE} https://ha.local"), commands("onTap: run(n > 1 ? \"true\" : \"curl -d ${'$'}{sh(v)} https://ha.local\")"))
         assertEquals(listOf("echo ${Compiler.VALUE}x"), commands("source o = cmd(\"echo \" + sh(v) + \"x\") every 1m"))
+        assertEquals(listOf("uptime"), commands("let script = \"uptime\"\n source o = cmd(n > 1 ? script : null) every 1m"))
+        assertEquals(listOf("date", "echo ${Compiler.VALUE}"), commands("source o = cmd(n > 1 ? null : n > 0 ? \"date\" : \"echo ${'$'}{sh(v)}\") every 1m"))
+        assertEquals(listOf("run(…) built from widget values"), commands("onTap: run(n > 1 ? null : \"echo ${'$'}{v}\")"))
         assertEquals(
             listOf("bash -c ${Compiler.VALUE} x ${Compiler.VALUE}"),
             commands("let script = \"echo 'hi' # a comment\"\n onTap: run(\"bash -c ${'$'}{sh(script)} x ${'$'}{sh(v)}\")"),

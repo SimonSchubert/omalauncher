@@ -595,7 +595,11 @@ class Compiler private constructor(
             commands += prefix + it
             return
         }
-        val shapes = shapes(e, s)?.takeIf { it.all(ShellWords::quotable) }
+        val shapes =
+            runningBranches(e, s)
+                .flatMap { shapes(it, s) ?: return built(prefix, what) }
+                .distinct()
+                .takeIf { it.size <= MAX_SHAPES && it.all(ShellWords::quotable) }
         if (shapes == null) {
             commands += "$prefix$what built from widget values"
             return
@@ -605,6 +609,24 @@ class Compiler private constructor(
             commands += prefix + shape
         }
     }
+
+    private fun built(
+        prefix: String,
+        what: String,
+    ) {
+        commands += "$prefix$what built from widget values"
+    }
+
+    /** A command whose choice is null runs nothing then (the source pauses), so only the other choices are listed. */
+    private fun runningBranches(
+        e: Expr,
+        s: Scope,
+    ): List<Expr> =
+        when {
+            e is Expr.Cond -> runningBranches(e.a, s) + runningBranches(e.b, s)
+            reviewed(e, s) == Null -> emptyList()
+            else -> listOf(e)
+        }
 
     private fun shapes(
         e: Expr,
