@@ -173,6 +173,12 @@
     <string name="gestures_swipe_down">swipe down</string>
     <!-- What a swipe opens when it opens no panel. -->
     <string name="gestures_nothing">nothing</string>
+    <string name="gestures_notifications">notification shade</string>
+    <string name="gestures_notifications_on">accessibility service: on</string>
+    <string name="gestures_notifications_off">accessibility service: off — android needs permission to pull down notifications</string>
+    <string name="gestures_notifications_enable">enable accessibility</string>
+    <string name="gestures_notifications_settings">accessibility settings</string>
+    <string name="gestures_notifications_toast">Enable Omalauncher in Accessibility settings to open notifications on swipe</string>
     <!-- %1$s is a panel's name. -->
     <string name="gestures_has_errors">%1$s (has errors)</string>
     <!-- %1$s is the file name of a panel that is gone. -->

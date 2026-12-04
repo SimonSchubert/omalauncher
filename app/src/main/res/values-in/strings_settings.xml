@@ -67,6 +67,8 @@
     <string name="permissions_notifications_uses">linux selama berjalan, widget yang memberi notifikasi</string>
     <string name="permissions_notification_access">akses notifikasi</string>
     <string name="permissions_notification_access_uses">titik notifikasi, yang sedang diputar dan jangan ganggu untuk widget</string>
+    <string name="permissions_accessibility">layanan aksesibilitas</string>
+    <string name="permissions_accessibility_uses">panel notifikasi saat mengusap ke bawah di beranda</string>
 
     <string name="settings_android">setelan android</string>
     <string name="settings_android_subtitle">setelan sistem ponsel</string>

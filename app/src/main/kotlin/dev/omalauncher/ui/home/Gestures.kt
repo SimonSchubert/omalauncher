@@ -38,7 +38,11 @@ import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.unit.Velocity
+import androidx.lifecycle.compose.LifecycleResumeEffect
+import dev.omalauncher.LauncherAccessibilityService
+import dev.omalauncher.ui.ActionsRow
 import dev.omalauncher.ui.BelowAnchorEnd
+import dev.omalauncher.ui.BracketAction
 import dev.omalauncher.ui.ChoicePopup
 import dev.omalauncher.ui.Glyph
 import dev.omalauncher.ui.LauncherStyle
@@ -74,15 +78,20 @@ class Gestures(
 
     companion object {
         const val NONE = "none"
+        const val NOTIFICATIONS = "notifications"
         private const val OLD_SWIPE_UP = "gesture_swipe_up"
         private const val MOVED = "gestures_in_style"
     }
 }
 
-internal fun Runtime.panelOf(choice: String) = choice.takeIf { it != Gestures.NONE }?.takeIf { widgets.panelInstance(it) != null }
+internal fun Runtime.panelOf(choice: String) = choice.takeIf { it != Gestures.NONE && it != Gestures.NOTIFICATIONS }?.takeIf { widgets.panelInstance(it) != null }
 
 internal fun Runtime.gestureLabel(choice: String) =
-    if (choice == Gestures.NONE) gestures.context.getString(R.string.gestures_nothing) else widgets.panels().firstOrNull { it.file.name == choice }?.name ?: choice.removeSuffix(".owl")
+    when (choice) {
+        Gestures.NONE -> gestures.context.getString(R.string.gestures_nothing)
+        Gestures.NOTIFICATIONS -> gestures.context.getString(R.string.gestures_notifications)
+        else -> widgets.panels().firstOrNull { it.file.name == choice }?.name ?: choice.removeSuffix(".owl")
+    }
 
 internal fun Runtime.gestureProblems(): List<Pair<String, List<String>>> {
     val context = gestures.context
@@ -119,10 +128,12 @@ internal fun Modifier.drawerSwipe(
     )
 }
 
-private enum class HomeDrag { Undecided, Drawer, Pull, Ignored }
+private enum class HomeDrag { Undecided, Drawer, Pull, Notifications, Ignored }
 
 private class DragTrack {
     var kind = HomeDrag.Undecided
+    var distance = 0f
+    var triggered = false
 }
 
 @Composable
@@ -136,6 +147,7 @@ internal fun Modifier.homeSwipe(
     // Box is inline in Compose: reading whether the drawer shows here would recompose all of home each time it opens or closes.
     val drags = gestures.swipeUp != Gestures.NONE || gestures.swipeDown != Gestures.NONE || drawerShown
     val screenHeight = with(LocalDensity.current) { LocalConfiguration.current.screenHeightDp.dp.toPx() }
+    val notificationThreshold = with(LocalDensity.current) { 24.dp.toPx() }
     val drag = remember { DragTrack() }
     // Compose drops a drag under way when its handler is replaced.
     return draggable(
@@ -148,6 +160,7 @@ internal fun Modifier.homeSwipe(
                         when {
                             state.drawer.value > 0f -> HomeDrag.Drawer
                             dy < 0f && gestures.swipeUp != Gestures.NONE -> HomeDrag.Drawer
+                            dy > 0f && gestures.swipeDown == Gestures.NOTIFICATIONS -> HomeDrag.Notifications
                             dy > 0f -> runtime.panelOf(gestures.swipeDown)?.let { name -> state.pulled = name; HomeDrag.Pull } ?: HomeDrag.Ignored
                             else -> HomeDrag.Ignored
                         }
@@ -155,17 +168,27 @@ internal fun Modifier.homeSwipe(
                 when (drag.kind) {
                     HomeDrag.Drawer -> state.dragBy(-dy / screenHeight)
                     HomeDrag.Pull -> state.pullBy(dy / screenHeight)
+                    HomeDrag.Notifications -> {
+                        drag.distance += dy
+                        if (!drag.triggered && drag.distance > notificationThreshold) {
+                            drag.triggered = true
+                            runtime.expandNotifications()
+                        }
+                    }
                     else -> {}
                 }
             },
         onDragStarted = {
             drag.kind = HomeDrag.Undecided
+            drag.distance = 0f
+            drag.triggered = false
             state.startPull()
         },
         onDragStopped = { velocity ->
             when (drag.kind) {
                 HomeDrag.Drawer -> state.settle(velocity)
                 HomeDrag.Pull -> state.settlePull(velocity)
+                HomeDrag.Notifications -> if (!drag.triggered && velocity > 800f) runtime.expandNotifications()
                 else -> {}
             }
             drag.kind = HomeDrag.Undecided
@@ -223,16 +246,48 @@ fun GesturesScreen(
     val gestures = runtime.gestures
     val panels = runtime.widgets.panels().map { it.file.name to if (it.program == null) stringResource(R.string.gestures_has_errors, it.name) else it.name }
     val nothing = Gestures.NONE to stringResource(R.string.gestures_nothing)
+    val notifications = Gestures.NOTIFICATIONS to stringResource(R.string.gestures_notifications)
+    var accessibilityOn by remember { mutableStateOf(LauncherAccessibilityService.isEnabled(gestures.context)) }
+    LifecycleResumeEffect(Unit) {
+        accessibilityOn = LauncherAccessibilityService.isEnabled(gestures.context)
+        onPauseOrDispose {}
+    }
     OverlayPanel(stringResource(R.string.gestures_title), onDismiss, contentWidth = ReadingWidth) {
         GestureRow(stringResource(R.string.gestures_swipe_up), panels + listOf(nothing), gestures.swipeUp) { gestures.swipeUp = it }
         EditPanel(runtime, gestures.swipeUp, onAgent)
         Spacer(Modifier.height(8.dp))
-        GestureRow(stringResource(R.string.gestures_swipe_down), listOf(nothing) + panels, gestures.swipeDown) { gestures.swipeDown = it }
-        EditPanel(runtime, gestures.swipeDown, onAgent)
+        GestureRow(stringResource(R.string.gestures_swipe_down), listOf(nothing, notifications) + panels, gestures.swipeDown) { gestures.swipeDown = it }
+        if (gestures.swipeDown == Gestures.NOTIFICATIONS) {
+            NotificationShadeRow(accessibilityOn) { LauncherAccessibilityService.openSettings(gestures.context) }
+        } else {
+            EditPanel(runtime, gestures.swipeDown, onAgent)
+        }
         BasicText(
             stringResource(R.string.gestures_hint),
             Modifier.padding(top = 12.dp, start = 14.dp, end = 14.dp),
             style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small),
+        )
+    }
+}
+
+@Composable
+private fun NotificationShadeRow(
+    enabled: Boolean,
+    onOpenSettings: () -> Unit,
+) {
+    ActionsRow(
+        Modifier.padding(top = 6.dp).card(),
+        actions = {
+            BracketAction(
+                stringResource(if (enabled) R.string.gestures_notifications_settings else R.string.gestures_notifications_enable),
+                if (enabled) Palette.muted else Palette.accent,
+                onClick = onOpenSettings,
+            )
+        },
+    ) {
+        BasicText(
+            stringResource(if (enabled) R.string.gestures_notifications_on else R.string.gestures_notifications_off),
+            style = Mono.copy(color = if (enabled) Palette.green else Palette.muted, fontSize = TextSize.Small),
         )
     }
 }

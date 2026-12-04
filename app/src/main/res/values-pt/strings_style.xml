@@ -142,6 +142,12 @@
     <string name="gestures_swipe_up">deslizar para cima</string>
     <string name="gestures_swipe_down">deslizar para baixo</string>
     <string name="gestures_nothing">nada</string>
+    <string name="gestures_notifications">barra de notificações</string>
+    <string name="gestures_notifications_on">serviço de acessibilidade: ativado</string>
+    <string name="gestures_notifications_off">serviço de acessibilidade: desativado — o android precisa de permissão para puxar as notificações</string>
+    <string name="gestures_notifications_enable">ativar acessibilidade</string>
+    <string name="gestures_notifications_settings">configurações de acessibilidade</string>
+    <string name="gestures_notifications_toast">Ative o Omalauncher nas configurações de Acessibilidade para abrir as notificações ao deslizar</string>
     <string name="gestures_has_errors">%1$s (tem erros)</string>
     <string name="gestures_missing">%1$s (ausente)</string>
     <string name="gestures_edit">editar</string>

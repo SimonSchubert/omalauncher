@@ -10,4 +10,5 @@
     <string name="activity_voice">Suara</string>
     <string name="activity_settings">Setelan</string>
     <string name="notification_listener">Widget Omalauncher</string>
+    <string name="accessibility_service_description">Memungkinkan Omalauncher membuka panel notifikasi saat Anda mengusap ke bawah di layar utama. Tidak ada konten layar atau input yang dibaca atau dikumpulkan.</string>
 </resources>

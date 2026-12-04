@@ -68,6 +68,8 @@
     <string name="permissions_notifications_uses">çalışırken linux, sana bildirim gönderen widget’lar</string>
     <string name="permissions_notification_access">bildirim erişimi</string>
     <string name="permissions_notification_access_uses">widget’lar için bildirim noktaları, çalan içerik ve rahatsız etmeyin</string>
+    <string name="permissions_accessibility">erişilebilirlik hizmeti</string>
+    <string name="permissions_accessibility_uses">ana ekranda aşağı kaydırınca bildirim paneli</string>
 
     <string name="settings_android">android ayarları</string>
     <string name="settings_android_subtitle">telefonun sistem ayarları</string>

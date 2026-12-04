@@ -10,4 +10,5 @@
     <string name="activity_voice">语音</string>
     <string name="activity_settings">设置</string>
     <string name="notification_listener">Omalauncher 小组件</string>
+    <string name="accessibility_service_description">允许 Omalauncher 在主屏幕向下滑动时打开通知栏。不会读取或收集任何屏幕内容或输入。</string>
 </resources>

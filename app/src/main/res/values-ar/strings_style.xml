@@ -178,6 +178,12 @@
     <string name="gestures_swipe_down">السحب للأسفل</string>
     <!-- What a swipe opens when it opens no panel. -->
     <string name="gestures_nothing">لا شيء</string>
+    <string name="gestures_notifications">لوحة الإشعارات</string>
+    <string name="gestures_notifications_on">خدمة إمكانية الوصول: مفعّلة</string>
+    <string name="gestures_notifications_off">خدمة إمكانية الوصول: معطّلة — يحتاج أندرويد إلى الإذن لسحب الإشعارات</string>
+    <string name="gestures_notifications_enable">تفعيل إمكانية الوصول</string>
+    <string name="gestures_notifications_settings">إعدادات إمكانية الوصول</string>
+    <string name="gestures_notifications_toast">فعّل Omalauncher في إعدادات إمكانية الوصول لفتح الإشعارات عند التمرير</string>
     <!-- %1$s is a panel's name. -->
     <string name="gestures_has_errors">⁨%1$s⁩ (توجد أخطاء)</string>
     <!-- %1$s is the file name of a panel that is gone. -->

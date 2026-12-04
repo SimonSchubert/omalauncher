@@ -140,6 +140,12 @@
     <string name="gestures_swipe_up">nach oben wischen</string>
     <string name="gestures_swipe_down">nach unten wischen</string>
     <string name="gestures_nothing">nichts</string>
+    <string name="gestures_notifications">benachrichtigungsleiste</string>
+    <string name="gestures_notifications_on">bedienungshilfe: an</string>
+    <string name="gestures_notifications_off">bedienungshilfe: aus — android braucht die berechtigung zum herunterziehen der benachrichtigungen</string>
+    <string name="gestures_notifications_enable">bedienungshilfe aktivieren</string>
+    <string name="gestures_notifications_settings">bedienungshilfe-einstellungen</string>
+    <string name="gestures_notifications_toast">Aktiviere Omalauncher in den Bedienungshilfen, um Benachrichtigungen per Wischen zu öffnen</string>
     <string name="gestures_has_errors">%1$s (hat fehler)</string>
     <string name="gestures_missing">%1$s (fehlt)</string>
     <string name="gestures_edit">bearbeiten</string>
