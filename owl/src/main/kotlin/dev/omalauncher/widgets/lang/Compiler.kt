@@ -617,7 +617,6 @@ class Compiler private constructor(
         commands += "$prefix$what built from widget values"
     }
 
-    /** A command whose choice is null runs nothing then (the source pauses), so only the other choices are listed. */
     private fun runningBranches(
         e: Expr,
         s: Scope,
