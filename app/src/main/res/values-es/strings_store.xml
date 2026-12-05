@@ -32,6 +32,10 @@
     <string name="store_tab">%1$s %2$d</string>
     <string name="store_tab_updates">%1$s %2$d · %3$d↑</string>
 
+    <string name="store_sort_listed">en lista</string>
+    <string name="store_sort_newest">más recientes</string>
+    <string name="store_sort_rating">valoración</string>
+    <string name="store_filter_no_linux">no necesita Linux</string>
     <string name="store_builtin">incluidos</string>
 
     <string name="store_terminal">terminal</string>
@@ -44,6 +48,7 @@
     <string name="store_loading">cargando…</string>
     <string name="store_empty">aún no hay %1$s</string>
     <string name="store_no_new">sin novedades en %1$s</string>
+    <string name="store_no_linux_matches">nada de aquí funciona sin Linux</string>
     <string name="store_none_installed">aún no instalaste %1$s desde la tienda</string>
     <string name="store_no_match">nada coincide con \"%1$s\"</string>
 

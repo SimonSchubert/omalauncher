@@ -32,6 +32,10 @@
     <string name="store_tab">%1$s %2$d</string>
     <string name="store_tab_updates">%1$s %2$d · %3$d↑</string>
 
+    <string name="store_sort_listed">по списку</string>
+    <string name="store_sort_newest">новые</string>
+    <string name="store_sort_rating">рейтинг</string>
+    <string name="store_filter_no_linux">без Linux</string>
     <string name="store_builtin">встроенные</string>
     <string name="store_terminal">терминал</string>
     <string name="store_terminal_details">6x4 · оболочка</string>
@@ -43,6 +47,7 @@
     <string name="store_loading">загрузка…</string>
     <string name="store_empty">%1$s: пока ничего нет</string>
     <string name="store_no_new">%1$s: новых нет</string>
+    <string name="store_no_linux_matches">здесь нет виджетов, работающих без Linux</string>
     <string name="store_none_installed">%1$s: из магазина ничего не установлено</string>
     <string name="store_no_match">по запросу «%1$s» ничего не найдено</string>
 
