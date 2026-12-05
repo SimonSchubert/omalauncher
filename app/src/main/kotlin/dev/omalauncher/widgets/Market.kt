@@ -59,6 +59,22 @@ class Market(
             file: String,
             locale: Locale,
         ): String = locale.toLanguageTag().substringBefore('-').let { if (it in STORE_LANGUAGES_TXT) "$it/$file" else file }
+
+        fun fetchCatalog(
+            file: String,
+            locale: Locale,
+            get: (String) -> ByteArray,
+        ): ByteArray {
+            val path = catalogPath(file, locale)
+            return try {
+                get(path)
+            } catch (e: Exception) {
+                if (path == file || !isNotFound(e)) throw e
+                get(file)
+            }
+        }
+
+        private fun isNotFound(e: Exception) = e.message?.startsWith("HTTP 404") == true
     }
 
     data class Installed(
@@ -103,11 +119,11 @@ class Market(
         loading = true
         error = null
         try {
-            entries = withContext(Dispatchers.IO) { Catalog.parse(String(httpGet(BASE + catalogPath(catalog, Locale.getDefault()))), "${kind.word}s") }
+            entries = withContext(Dispatchers.IO) { Catalog.parse(String(fetchCatalog(catalog, Locale.getDefault()) { httpGet(BASE + it) }), "${kind.word}s") }
             refreshedAt = System.currentTimeMillis()
         } catch (e: Exception) {
             // A catalog the store doesn't publish yet (faces.json, before the first face) is an empty one.
-            if (e.message?.startsWith("HTTP 404") == true) {
+            if (isNotFound(e)) {
                 entries = emptyList()
                 refreshedAt = System.currentTimeMillis()
                 return
