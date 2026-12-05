@@ -169,12 +169,18 @@
     <string name="store_share_get_code">lấy mã QR</string>
     <string name="store_something_wrong">đã xảy ra lỗi</string>
     <!-- %1$s is the site, like "dpaste.com"; %2$d how many days it keeps it. -->
-    <string name="store_share_uploads">tải lên công khai tới %1$s trong %2$d ngày</string>
+    <plurals name="store_share_uploads">
+        <item quantity="other">tải lên công khai tới %1$s trong %2$d ngày</item>
+    </plurals>
     <string name="store_share_send_link">Hoặc gửi liên kết: vĩnh viễn, toàn bộ tiện ích nằm trong đó.</string>
     <string name="store_share_too_big_link">Quá lớn để gửi dạng liên kết: chỉ chia sẻ được bằng mã QR.</string>
     <!-- %1$s is the site, like "dpaste.com"; %2$d how many days it keeps it. -->
-    <string name="store_share_pasted_permanent">Liên kết tới %1$s, hết hạn sau %2$d ngày. Liên kết bên dưới là vĩnh viễn.</string>
-    <string name="store_share_pasted">Liên kết tới %1$s, hết hạn sau %2$d ngày.</string>
+    <plurals name="store_share_pasted_permanent">
+        <item quantity="other">Liên kết tới %1$s, hết hạn sau %2$d ngày. Liên kết bên dưới là vĩnh viễn.</item>
+    </plurals>
+    <plurals name="store_share_pasted">
+        <item quantity="other">Liên kết tới %1$s, hết hạn sau %2$d ngày.</item>
+    </plurals>
     <string name="store_share_permanent">Vĩnh viễn: toàn bộ tiện ích nằm trong hình ảnh.</string>
     <string name="store_share_code">chia sẻ mã QR</string>
     <string name="store_share_link">chia sẻ liên kết</string>
@@ -208,7 +214,9 @@
 
     <!-- The community themes listed on omarchy.org/themes. -->
     <string name="store_theme_title">chủ đề cộng đồng</string>
-    <string name="store_theme_search">tìm trong %1$d chủ đề</string>
+    <plurals name="store_theme_search">
+        <item quantity="other">tìm trong %1$d chủ đề</item>
+    </plurals>
     <string name="store_theme_header">do cộng đồng tạo, có trên omarchy.org/themes · cài đặt từ GitHub</string>
     <string name="store_theme_sort">sắp xếp</string>
     <string name="store_theme_sort_listed">theo danh sách</string>

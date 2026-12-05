@@ -2,7 +2,6 @@ package dev.omalauncher.linux
 
 import android.util.Log
 
-/** JNI bindings, see cpp/procstat.c: the CPU time of the processes the app can see. */
 object ProcStatNative {
     private val loaded by lazy {
         try {
@@ -14,7 +13,6 @@ object ProcStatNative {
         }
     }
 
-    /** User and system ticks summed over the processes in [proc] (/proc), or null to count them in Kotlin. */
     fun cpuTicks(proc: String): LongArray? = if (loaded) ticks(proc) else null
 
     @JvmStatic external fun ticks(proc: String): LongArray?

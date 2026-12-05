@@ -67,12 +67,6 @@ import dev.omalauncher.ui.activateKeys
 import dev.omalauncher.ui.frame
 import dev.omalauncher.ui.keyStepped
 
-/**
- * Home's pages, left to right: the pages of tiles and the faces (`face "…" { }`), whose long presses are
- * their own, so they're arranged here. Drag a row by its handle to move the page; letting go numbers home's pages again
- * ([dev.omalauncher.widgets.WidgetEngine.arrangePages]). A face can be edited with the agent ([onAgent]) or
- * shared ([onShare]); any page can be removed, after asking.
- */
 @Composable
 internal fun PagesScreen(
     runtime: Runtime,
@@ -82,8 +76,7 @@ internal fun PagesScreen(
 ) {
     val engine = runtime.widgets
     val pages = engine.pages
-    // While a row is dragged, the order it's shown in; otherwise home's own. One state for good: the handles' gestures
-    // outlive compositions, and one keyed by the page list left them moving rows in a list no longer shown.
+    // One state for good: the handles' gestures outlive compositions.
     var order by remember { mutableStateOf(pages) }
     var dragged by remember { mutableStateOf<Int?>(null) }
     var offset by remember { mutableFloatStateOf(0f) }
@@ -91,10 +84,6 @@ internal fun PagesScreen(
     var removing by remember { mutableStateOf<Int?>(null) }
     val haptics = LocalHapticFeedback.current
     val gap = with(LocalDensity.current) { RowGap.roundToPx() }
-    // Keys move a page by its handle once Enter picks it up, until Enter or Esc puts it down or keys leave it; till
-    // then the arrows go between rows. [grabbed] is where it is now. Moving renumbers the pages, and rows are keyed by
-    // number: the handle at the page's new place takes focus once the rows show the new order, so a held key keeps
-    // moving the same page.
     val handles = remember { mutableStateMapOf<Int, FocusRequester>() }
     var grabbed by remember { mutableStateOf<Int?>(null) }
     var follow by remember { mutableStateOf<Int?>(null) }
@@ -110,10 +99,8 @@ internal fun PagesScreen(
             style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small),
         )
         Spacer(Modifier.height(12.dp))
-        // Opened on its own after the process died, settings comes before the engine has read the widgets: the pages
-        // it would show are only those of the pinned apps, and rows would move under the finger as the rest arrive.
+    // Android can reopen settings on its own after the process died, without home, which starts the engine.
         if (!engine.loaded) {
-            // Home starts the engine; settings opened without it (after the process died) has to, or this would wait forever.
             LaunchedEffect(Unit) { runtime.start() }
             BasicText(stringResource(R.string.pages_loading), style = Mono.copy(color = Palette.muted))
             return@OverlayPanel
@@ -140,11 +127,9 @@ internal fun PagesScreen(
                                     .zIndex(if (lifted) 1f else 0f)
                                     .graphicsLayer { translationY = if (lifted) offset else 0f }
                                     .onSizeChanged { heights[page] = it.height },
-                        // The handle drags at once, without waiting for a long press; the rest of the row scrolls the list.
                         handle =
                             Modifier
                                 .focusRequester(handleFocus)
-                                // Keys going elsewhere put it down; not focus following it to its new place.
                                 .onFocusChanged { if (!it.isFocused && follow == null && grabbed == engine.pages.indexOf(page)) grabbed = null }
                                 .onKeyEvent { e ->
                                     val pick = e.key in activateKeys
@@ -159,7 +144,6 @@ internal fun PagesScreen(
                                     val now = engine.pages
                                     val i = now.indexOf(page)
                                     if (grabbed != i) return@keyStepped false
-                                    // One move a frame, as the last one's focus follows; past either end, the arrow moves focus.
                                     if (follow != null) return@keyStepped true
                                     val to = i + by
                                     if (i < 0 || to !in now.indices) return@keyStepped false
@@ -179,8 +163,6 @@ internal fun PagesScreen(
                                         onVerticalDrag = { change, dy ->
                                             change.consume()
                                             offset += dy
-                                            // Past the middle of the row beside it, the two trade places. A row whose page
-                                            // went or was renumbered since it was composed isn't in the list to move.
                                             val i = order.indexOf(page)
                                             if (i < 0) return@detectVerticalDragGestures
                                             val next = order.getOrNull(i + 1)
@@ -233,7 +215,6 @@ internal fun PagesScreen(
 
 private val RowGap = 8.dp
 
-/** What's on a page of tiles: its widgets by name, then how many apps. */
 @Composable
 private fun pageContents(items: List<HomeItem>): String {
     val widgets = items.filterIsInstance<WidgetItem>().map { it.spec.name }
@@ -242,7 +223,6 @@ private fun pageContents(items: List<HomeItem>): String {
     return (widgets + listOfNotNull(appCount)).joinToString(", ").ifEmpty { stringResource(R.string.pages_empty) }
 }
 
-/** One page: a face by its name, a page of tiles by what's on it. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun PageRow(
@@ -254,7 +234,6 @@ private fun PageRow(
     onShare: (WidgetSpec) -> Unit,
     onRemove: () -> Unit,
     modifier: Modifier,
-    /** The handle's drag. */
     handle: Modifier,
 ) {
     Row(
@@ -264,14 +243,12 @@ private fun PageRow(
             .padding(end = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        // The row's whole height is the handle's to grab, wide enough for a thumb.
         Box(handle.width(56.dp).fillMaxHeight(), contentAlignment = Alignment.Center) {
             BasicText("≡", style = Mono.copy(color = if (lifted) Palette.accent else Palette.muted, fontSize = 34.sp))
         }
         Spacer(Modifier.width(4.dp))
         Column(Modifier.weight(1f).padding(vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             val spec = owner?.spec
-            // By what's on it, not its number, which changes as pages move.
             Row(verticalAlignment = Alignment.Top) {
                 BasicText(spec?.name ?: pageContents(items), Modifier.weight(1f), style = Mono.copy(fontSize = TextSize.Item), maxLines = 2, overflow = TextOverflow.Ellipsis)
                 BasicText(
@@ -284,7 +261,6 @@ private fun PageRow(
                     style = Mono.copy(color = if (spec?.error != null) Palette.red else Palette.muted, fontSize = TextSize.Small),
                 )
             }
-            // Pulled left by the buttons' own padding, so the first bracket lines up with the name.
             FlowRow(Modifier.offset(x = (-8).dp)) {
                 if (spec != null) {
                     BracketAction(stringResource(R.string.pages_edit), Palette.accent) { onAgent("Edit ${spec.name}") { editWidgetCommand(it, spec) } }

@@ -17,11 +17,6 @@ data class ShellResult(
     val timedOut get() = code == 124
 }
 
-/**
- * One long-lived bash inside the guest for running many short commands
- * (widget data). Starting proot per command costs far more than the command.
- * Commands run one at a time, each under `timeout`.
- */
 class GuestShell(
     private val proot: Proot,
 ) {
@@ -108,13 +103,8 @@ class GuestShell(
     }
 }
 
-/** Above any search the launcher runs itself (`pacman -Ss` matching every package is about 2 MB). */
 private const val MAX_OUT = 4 shl 20
 
-/**
- * A few [GuestShell]s, so one slow command (a curl timing out) doesn't hold
- * up every other widget. Shells start on first use.
- */
 class ShellPool(
     proot: Proot,
     size: Int,

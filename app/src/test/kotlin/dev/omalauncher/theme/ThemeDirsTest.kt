@@ -139,7 +139,6 @@ class ThemeDirsTest {
         keepDroppedTheme(old, new, dirs.user, "nord")
         keepDroppedTheme(old, new, dirs.user, "../old/nord")
         assertEquals("city", File(tmp.root, "user/osaka-jade/backgrounds/1-glowing-city.webp").readText())
-        // The user's own files win.
         assertEquals(colors("#000000"), File(tmp.root, "user/osaka-jade/colors.toml").readText())
         assertFalse(File(tmp.root, "user/nord").exists())
     }

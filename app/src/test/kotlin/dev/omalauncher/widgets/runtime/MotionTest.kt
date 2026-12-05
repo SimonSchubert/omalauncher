@@ -22,7 +22,6 @@ class MotionTest {
     }
 
     @Test fun uprightLeansTheBottomEdgeDown() {
-        // Held up in portrait: "up" is the phone's top.
         val m = tilt(0.0, 9.81, 0.0)
         assertEquals(1.0, m["y"])
         assertEquals(90.0, m["pitch"])
@@ -30,7 +29,6 @@ class MotionTest {
     }
 
     @Test fun rightEdgeDownRollsRight() {
-        // Flat, then the right edge lowered by 30°: "up" leans toward the left edge.
         val m = tilt(-Math.sin(Math.toRadians(30.0)), 0.0, Math.cos(Math.toRadians(30.0)))
         assertEquals(0.5, m["x"])
         assertEquals(30.0, m["roll"])
@@ -38,10 +36,8 @@ class MotionTest {
     }
 
     @Test fun followsTheScreenAsItTurns() {
-        // The phone's left edge down, shown in landscape with its top to the left (rotation 90): the screen's bottom.
         assertEquals(1.0, tilt(1.0, 0.0, 0.0, Surface.ROTATION_90)["y"])
         assertEquals(1.0, tilt(-1.0, 0.0, 0.0, Surface.ROTATION_270)["y"])
-        // Upside down, the phone's top is the screen's bottom edge, now up: y is -1.
         assertEquals(-1.0, tilt(0.0, 1.0, 0.0, Surface.ROTATION_180)["y"])
     }
 }

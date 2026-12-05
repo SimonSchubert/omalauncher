@@ -41,12 +41,7 @@ import dev.omalauncher.ui.Palette
 import dev.omalauncher.ui.ReadingWidth
 import dev.omalauncher.ui.TextSize
 
-/**
- * A widget someone shared as a link or QR code (widgets/market/Share.kt). Nobody reviewed it, so this is
- * the store's widget page with that said first: what it is, what it installs, every command it runs and
- * what in them looks risky, the whole file a tap away, and an agent to read it for you. Only "add to page" puts it on the home screen
- * (for an app, "add to app drawer" puts it in the drawer).
- */
+/** Nobody reviewed a shared widget: only "add to page" (for an app, "add to app drawer") installs it. */
 @Composable
 fun SharedWidgetScreen(
     engine: WidgetEngine,
@@ -56,7 +51,6 @@ fun SharedWidgetScreen(
     onDismiss: () -> Unit,
 ) {
     val scope = rememberCoroutineScope()
-    // A short link's widget is on the paste site; any other link holds it.
     val result by produceState<Result<Shared>?>(null, link) {
         value =
             withContext(Dispatchers.IO) {
@@ -64,7 +58,6 @@ fun SharedWidgetScreen(
             }
     }
     var showSource by remember(link) { mutableStateOf(false) }
-    // An app goes in the drawer rather than on a page, and a face left of page 1; known from its first word, even before it compiles.
     val kind = result?.getOrNull()?.let { OwlKind.of(it.text) } ?: OwlKind.Widget
     val app = kind == OwlKind.App
     OverlayPanel(stringResource(R.string.store_shared_title, stringResource(kindName(kind))), onDismiss, contentWidth = ReadingWidth) {

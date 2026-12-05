@@ -129,11 +129,17 @@
     <string name="store_uploading">mengunggah…</string>
     <string name="store_share_get_code">buat kode QR</string>
     <string name="store_something_wrong">terjadi kesalahan</string>
-    <string name="store_share_uploads">mengunggahnya secara publik ke %1$s selama %2$d hari</string>
+    <plurals name="store_share_uploads">
+        <item quantity="other">mengunggahnya secara publik ke %1$s selama %2$d hari</item>
+    </plurals>
     <string name="store_share_send_link">Atau kirim tautannya: permanen, seluruh widget ada di dalamnya.</string>
     <string name="store_share_too_big_link">Terlalu besar untuk dikirim sebagai tautan: bagikan lewat kode QR.</string>
-    <string name="store_share_pasted_permanent">Tautan ke %1$s, kedaluwarsa dalam %2$d hari. Tautan di bawah permanen.</string>
-    <string name="store_share_pasted">Tautan ke %1$s, kedaluwarsa dalam %2$d hari.</string>
+    <plurals name="store_share_pasted_permanent">
+        <item quantity="other">Tautan ke %1$s, kedaluwarsa dalam %2$d hari. Tautan di bawah permanen.</item>
+    </plurals>
+    <plurals name="store_share_pasted">
+        <item quantity="other">Tautan ke %1$s, kedaluwarsa dalam %2$d hari.</item>
+    </plurals>
     <string name="store_share_permanent">Permanen: seluruh widget ada di dalam gambar.</string>
     <string name="store_share_code">bagikan kode QR</string>
     <string name="store_share_link">bagikan tautan</string>
@@ -157,7 +163,9 @@
     <string name="store_add">tambah</string>
 
     <string name="store_theme_title">tema komunitas</string>
-    <string name="store_theme_search">cari %1$d tema</string>
+    <plurals name="store_theme_search">
+        <item quantity="other">cari %1$d tema</item>
+    </plurals>
     <string name="store_theme_header">dibuat oleh komunitas, terdaftar di omarchy.org/themes · diinstal dari GitHub</string>
     <string name="store_theme_sort">urutkan</string>
     <string name="store_theme_sort_listed">sesuai daftar</string>

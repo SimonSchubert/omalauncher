@@ -37,12 +37,10 @@ class ThemeColorsTest {
         assertEquals("#1a1b26", c["background"])
         assertEquals("#c0caf5", c["foreground"])
         assertEquals("#1a1b26", c["color0"])
-        // The section form wins over a dotted key under [colors].
         assertEquals("#f7768e", c["color1"])
         assertEquals("#c0caf5", c["color7"])
         assertEquals("#414868", c["color8"])
         assertEquals("#ff0000", c["color9"])
-        // A missing bright color falls back to the normal one.
         assertEquals("#9ece6a", c["color10"])
         assertEquals("#7aa2f7", c["accent"])
         assertEquals("#c0caf5", c["selection"])
@@ -52,7 +50,6 @@ class ThemeColorsTest {
     @Test fun themeTypeFollowsMode() {
         assertEquals("dark", ThemeColors.resolve(mapOf("background" to "#1a1b26"))["theme_type"])
         assertEquals("light", ThemeColors.resolve(mapOf("background" to "#1a1b26", "mode" to "light"))["theme_type"])
-        // The older key alone still sets the mode.
         assertEquals("light", ThemeColors.resolve(mapOf("background" to "#1a1b26", "theme_type" to "light"))["mode"])
     }
 

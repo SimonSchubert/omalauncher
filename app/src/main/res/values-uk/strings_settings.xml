@@ -61,6 +61,20 @@
     <string name="shizuku_intent_failed">Shizuku не вдалося запустити інтент</string>
     <string name="health_privacy_title">Health Connect в Omalauncher</string>
     <string name="health_privacy_body">Omalauncher читає Health Connect лише після натискання на віджет, який про це просить, і лише щоб показати у віджетах на цьому телефоні: сон минулої ночі та кроки, з’їдені й спалені калорії, білок і воду за сьогодні. Він лише читає, ніколи не записує, і лаунчер нікуди нічого не надсилає. Доданий віджет може надіслати те, що показує, на сайт; магазин віджетів попереджає про віджети, що читають дані про здоров’я. Доступ можна вимкнути в Health Connect будь-коли.</string>
+    <string name="permissions_call_log">журнал дзвінків</string>
+    <string name="permissions_call_log_uses">ваші дзвінки та видалення змахнутих · застосунки-телефони</string>
+    <string name="permissions_sms">SMS</string>
+    <string name="permissions_sms_uses">ваші SMS та надсилання написаних · застосунки й віджети повідомлень</string>
+    <string name="permissions_screen_lock">блокування екрана</string>
+    <string name="permissions_screen_lock_uses">служба спеціальних можливостей, яка лише блокує екран · подвійний дотик на головному екрані й віджети</string>
+    <string name="screen_lock_description">Дозволяє Omalauncher блокувати екран, коли ви двічі торкаєтеся головного екрана або про це просить віджет. Не отримує подій і нічого не читає з екрана.</string>
+    <string name="permissions_restricted_settings">торкніться ⋮ › дозволити обмежені налаштування й спробуйте ще раз</string>
+    <string name="permissions_contacts">контакти</string>
+    <string name="permissions_contacts_uses">імена й номери, лише читання · застосунки-телефони</string>
+    <string name="permissions_phone">дзвінки</string>
+    <string name="permissions_phone_uses">дзвінки, які ви починаєте із застосунку-телефона</string>
+    <string name="permissions_kept_calls">збережені дзвінки</string>
+    <string name="permissions_kept_calls_uses">whatsapp, messenger і без журналу дзвінків дзвінки телефона, з їхніх сповіщень · лише на телефоні · вимкнення їх видаляє</string>
     <string name="permissions_bluetooth">bluetooth</string>
     <string name="permissions_bluetooth_uses">заряд і налаштування ваших AirPods · віджети AirPods · агенти через omalauncher airpods</string>
     <string name="permissions_notifications">сповіщення</string>
@@ -72,6 +86,10 @@
     <string name="settings_android_subtitle">системні налаштування телефона</string>
     <string name="settings_licenses">ліцензії</string>
     <string name="settings_licenses_subtitle">програми з відкритим кодом в Omalauncher</string>
+    <string name="settings_hall_of_fame">зала слави</string>
+    <string name="hall_of_fame_empty">поки немає дописів</string>
+    <string name="hall_of_fame_offline">не вдалося завантажити дописи з X</string>
+    <string name="hall_of_fame_intro">добірка домашніх екранів і крутих сетапів від спільноти. хочеш потрапити сюди? познач %1$s у X.</string>
 
     <string name="settings_system_updating">оновлення системи: %1$s…</string>
     <string name="settings_system_update_failed">оновлення системи не завершилося</string>

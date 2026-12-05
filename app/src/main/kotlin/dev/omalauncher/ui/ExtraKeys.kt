@@ -46,46 +46,32 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-/** One row's height, keycap and the gap around it; the stock extra keys are two rows, like Termux's default. */
 internal val KeyRowHeight = 40.dp
 internal val KeyGap = 3.dp
 internal val FrameWidth = 2.dp
 
-/**
- * The stock key bar's full height at the user's keybar.gaps-out and keybar.border-width, its gap to the keyboard
- * included: what home lifts a typing tile by until it has measured the bar.
- */
 val ExtraKeysHeight: Dp
     get() =
         KeyRowHeight * 2 + (LauncherStyle.style[Style.KEYBAR_BORDER_WIDTH].toFloat().dp + KeyGap) * 2 +
             LauncherStyle.style[Style.KEYBAR_GAPS_OUT].toFloat().dp
 
-/**
- * Whether the extra-keys row belongs on screen: only over a docked soft
- * keyboard. With a hardware keyboard, Gboard shows just a floating toolbar
- * that counts as visible but takes no height, and the hardware keyboard has
- * these keys already.
- */
+/** With a hardware keyboard, Gboard shows just a floating toolbar that counts as visible but takes no height. */
 @Composable
 fun extraKeysWanted(): Boolean {
     val ime = WindowInsets.ime
     val density = LocalDensity.current
-    // Derived, so the keyboard's slide-in animation doesn't recompose every frame.
+    // The keyboard's slide-in animation changes the insets every frame.
     val docked by remember(ime, density) { derivedStateOf { ime.getBottom(density) > 0 } }
     return docked
 }
 
-/**
- * The keys a phone keyboard lacks, docked above it for terminals: keybar.owl (`keybar "…" { }`), else the stock ones.
- * Their nodes never take focus, so the soft keyboard stays up; `pressKey(...)` and `latch(...)` reach [Runtime.keyboard].
- */
+/** Their nodes never take focus, so the soft keyboard stays up. */
 @Composable
 fun ExtraKeys(
     runtime: Runtime,
     modifier: Modifier = Modifier,
 ) {
     val widgets = runtime.widgets
-    // Before the file runs too, so it's live as soon as it does.
     DisposableEffect(widgets) {
         widgets.keybarShown(true)
         onDispose { widgets.keybarShown(false) }
@@ -94,7 +80,6 @@ fun ExtraKeys(
     WidgetKeybar(inst, modifier.fillMaxWidth())
 }
 
-/** The extra keys at the bottom of a screen, where the keyboard would push them up, for owl-check's picture of them. */
 @Composable
 internal fun KeybarPreview(inst: WidgetInstance) {
     Box(Modifier.fillMaxSize().background(Palette.background).safeDrawingPadding(), contentAlignment = Alignment.BottomCenter) {
@@ -102,10 +87,6 @@ internal fun KeybarPreview(inst: WidgetInstance) {
     }
 }
 
-/**
- * A keycap that acts on touch down, and keeps acting while held when it [repeats]:
- * the editor's extra keys. Shows [icon] turned by [rotation], else [label].
- */
 @Composable
 internal fun RepeatingKeyCap(
     label: String,
@@ -166,7 +147,6 @@ internal fun KeyCap(
     ) { content() }
 }
 
-/** Runs [press] for each touch on the key, with a scope to start key repeat or long-press timers in. */
 internal suspend fun PointerInputScope.presses(press: suspend AwaitPointerEventScope.(CoroutineScope) -> Unit) =
     coroutineScope {
         val scope = this
@@ -176,6 +156,5 @@ internal suspend fun PointerInputScope.presses(press: suspend AwaitPointerEventS
         }
     }
 
-/** How long a key is held before it repeats, and how often it repeats then: the editor's keys and owl's `repeats`. */
 internal const val RepeatDelay = 400L
 internal const val RepeatInterval = 50L

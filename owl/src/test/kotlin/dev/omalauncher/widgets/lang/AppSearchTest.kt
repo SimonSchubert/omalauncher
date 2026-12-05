@@ -33,7 +33,6 @@ class AppSearchTest {
     }
 
     @Test fun weakMatchesShowButDontOpen() {
-        // A subsequence still lists Firefox, but Enter asks the agent.
         assertEquals("Firefox", top("ffx")?.first)
         assertFalse(opensApp("ffx"))
     }
@@ -50,17 +49,14 @@ class AppSearchTest {
     }
 
     @Test fun boostNeverCrossesTiers() {
-        // "co" starts a word of both Code apps but is only a subsequence of Calculator.
         val ranked = rankMatches(apps, "co", { it }, boost = { if (it == "Calculator") 99 else 0 })
         assertEquals("Calculator", ranked.last().first)
     }
 
     @Test fun aliasFindsWorkCopy() {
-        // The same app in the personal and the work profile; only the work one has the alias.
         val copies = listOf("WhatsApp" to null, "WhatsApp" to "WhatsApp work")
         val ranked = { q: String, boost: (Pair<String, String?>) -> Int -> rankMatches(copies, q, { it.first }, boost, alias = { it.second }) }
         assertEquals(2, ranked("whatsapp") { 0 }.size)
-        // Both match the plain name equally, so recent use decides which Enter opens.
         assertEquals("WhatsApp work", ranked("whatsapp") { if (it.second != null) 50 else 0 }.first().first.second)
         assertEquals(listOf("WhatsApp work"), ranked("work") { 0 }.map { it.first.second })
         assertEquals(listOf("WhatsApp work"), ranked("whatsapp work") { 0 }.map { it.first.second })
@@ -77,19 +73,17 @@ class AppSearchTest {
         assertEquals("Café", rankMatches(named, "cafe", { it }).first().first)
         assertEquals("Café", rankMatches(named, "Café", { it }).first().first)
         assertEquals("Café Deluxe", rankMatches(listOf("Café Deluxe"), "cafe", { it }).first().first)
-        // "cal" is still Calendar: folding does not invent letters.
         assertEquals("Calendar", rankMatches(named, "cal", { it }).first().first)
     }
 
     @Test fun foldingTwiceChangesNothing() {
-        // Lowercasing İ adds a dot above, which folding strips too.
+        // Unicode: lowercasing İ adds a dot above.
         assertEquals("istanbul", foldAccents("İstanbul"))
         assertEquals(foldAccents("Café Deluxe"), foldAccents(foldAccents("Café Deluxe")))
         assertEquals("İstanbul", rankMatches(listOf("Istria", "İstanbul"), "istanbul", { it }).first().first)
     }
 
     @Test fun wordsBreakAtAnythingButLettersAndNumbers() {
-        // Punctuation, spaces and symbols between words, however many; numbers and other scripts are words too.
         val named = listOf("pocket-blocks 2", "Mail (Work)", "東京 地図", "Ⅻ Clock", "Notes²")
         assertEquals("pocket-blocks 2", rankMatches(named, "blocks 2", { it }).first().first)
         assertEquals("Mail (Work)", rankMatches(named, "work", { it }).first().first)
@@ -97,7 +91,6 @@ class AppSearchTest {
         assertEquals("Ⅻ Clock", rankMatches(named, "clock", { it }).first().first)
         assertEquals(400, matchScore("Mail (Work)", "work"))
         assertEquals(400, matchScore("Notes² beta", "beta"))
-        // A letter outside the BMP is a letter, not a break.
         assertEquals(400, matchScore("𝒜pp Store", "store"))
     }
 }

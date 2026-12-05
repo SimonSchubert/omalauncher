@@ -10,9 +10,8 @@ import kotlin.concurrent.thread
 
 private const val TAG = "audio"
 private const val RATE = 48000
-private const val FRAME_BYTES = 4 // s16le stereo
+private const val FRAME_BYTES = 4
 
-/** Restarts of a crashing PulseAudio back off up to this. */
 private const val MAX_BACKOFF_MS = 60_000L
 
 /**
@@ -26,7 +25,6 @@ class AudioBridge(
     private val fifo = File(proot.runtimeDir, "audio.fifo")
     private val runtimeDir = Proot.GUEST_RUNTIME_DIR
 
-    /** PulseAudio config: only the socket clients use and the pipe sink we read. */
     private val config =
         """
         load-module module-native-protocol-unix auth-anonymous=1 socket=$runtimeDir/pulse/native
@@ -63,12 +61,10 @@ class AudioBridge(
             .build()
     }
 
-    /** Whether PulseAudio should run; off while Linux is being removed. Guarded by [runLock]. */
     private var running = false
     private val runLock = Object()
     private var started = false
 
-    /** Starts the bridge, or resumes it after [stop]. */
     fun start() {
         synchronized(runLock) {
             running = true
@@ -83,7 +79,6 @@ class AudioBridge(
         thread(name = "audio-idle", isDaemon = true) { pauseWhenIdle() }
     }
 
-    /** Stops restarting PulseAudio; the caller ends the running one along with the other guest processes. */
     fun stop() = synchronized(runLock) { running = false }
 
     /** Keeps PulseAudio running; it runs as the (fake) root under proot, which it warns about harmlessly. */
@@ -107,7 +102,7 @@ class AudioBridge(
 
     /** Copies the sink's FIFO into the track; PulseAudio (re)creates the FIFO when it loads the sink. */
     private fun pump() {
-        val buf = ByteArray(RATE * FRAME_BYTES / 50) // 20 ms
+        val buf = ByteArray(RATE * FRAME_BYTES / 50)
         while (true) {
             if (!fifo.exists()) {
                 Thread.sleep(500)
@@ -138,7 +133,6 @@ class AudioBridge(
         }
     }
 
-    /** Releases the audio output when the guest goes quiet (the sink suspends and stops writing); sleeps while paused. */
     private fun pauseWhenIdle() {
         while (true) {
             synchronized(lock) { while (!playing) lock.wait() }

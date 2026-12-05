@@ -63,6 +63,20 @@
     <string name="shizuku_intent_failed">Shizuku konnte den Intent nicht starten</string>
     <string name="health_privacy_title">Health Connect in Omalauncher</string>
     <string name="health_privacy_body">Omalauncher liest Health Connect erst, wenn du auf ein Widget tippst, das danach fragt, und nur, um es in deinen Widgets auf diesem Handy zu zeigen: den Schlaf der letzten Nacht und die heutigen Schritte, gegessenen und verbrannten Kalorien, Protein und Wasser. Es liest nur, schreibt nie, und der Launcher schickt nichts davon irgendwohin. Ein Widget, das du hinzufügst, könnte zeigen, was es liest, an eine Website schicken; der Widget-Store warnt vor Widgets, die Gesundheitsdaten lesen. In Health Connect kannst du den Zugriff jederzeit abschalten.</string>
+    <string name="permissions_call_log">anrufliste</string>
+    <string name="permissions_call_log_uses">deine anrufe, und löschen, was du wegwischst · telefon-apps</string>
+    <string name="permissions_sms">sms</string>
+    <string name="permissions_sms_uses">deine sms, und senden, was du schreibst · nachrichten-apps und -widgets</string>
+    <string name="permissions_screen_lock">bildschirmsperre</string>
+    <string name="permissions_screen_lock_uses">eine bedienungshilfe, die nur den bildschirm sperrt · doppeltippen auf home und widgets</string>
+    <string name="screen_lock_description">Lässt Omalauncher den Bildschirm sperren, wenn du doppelt auf Home tippst oder ein Widget darum bittet. Sie bekommt keine Ereignisse und liest nichts auf dem Bildschirm.</string>
+    <string name="permissions_restricted_settings">tippe auf ⋮ › eingeschränkte einstellungen zulassen, dann nochmal</string>
+    <string name="permissions_contacts">kontakte</string>
+    <string name="permissions_contacts_uses">namen und nummern, nur lesen · telefon-apps</string>
+    <string name="permissions_phone">anrufen</string>
+    <string name="permissions_phone_uses">anrufe, die du in einer telefon-app startest</string>
+    <string name="permissions_kept_calls">gemerkte anrufe</string>
+    <string name="permissions_kept_calls_uses">whatsapp, messenger und ohne anrufliste die anrufe des telefons, aus ihren benachrichtigungen · nur auf dem telefon · aus vergisst sie</string>
     <string name="permissions_bluetooth">bluetooth</string>
     <string name="permissions_bluetooth_uses">akkus und einstellungen deiner AirPods · AirPods-widgets · agenten mit omalauncher airpods</string>
     <string name="permissions_notifications">benachrichtigungen</string>
@@ -74,6 +88,10 @@
     <string name="settings_android_subtitle">die systemeinstellungen des smartphones</string>
     <string name="settings_licenses">lizenzen</string>
     <string name="settings_licenses_subtitle">open-source-software in Omalauncher</string>
+    <string name="settings_hall_of_fame">ruhmeshalle</string>
+    <string name="hall_of_fame_empty">noch keine posts</string>
+    <string name="hall_of_fame_offline">die posts von X konnten nicht geladen werden</string>
+    <string name="hall_of_fame_intro">eine handverlesene liste von home screens und coolen setups aus der community. willst du deins hier sehen? tagge %1$s auf X.</string>
 
     <!-- %1$s is what the running update does, like "upgrading packages". -->
     <string name="settings_system_updating">systemupdate: %1$s…</string>

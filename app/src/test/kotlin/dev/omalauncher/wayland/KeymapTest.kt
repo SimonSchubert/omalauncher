@@ -70,7 +70,7 @@ class KeymapTest {
     @Test fun evictsTheLeastRecentlyUsedSlot() {
         val keymap = Keymap(base, dir)
         for (i in 0 until 32) keymap.slotFor(0x4E00 + i)
-        keymap.slotFor(0x4E00) // used again, so 0x4E01 is now the oldest
+        keymap.slotFor(0x4E00)
         assertEquals(0x301 to true, keymap.slotFor(0x5000))
         val text = keymap.text()
         assertTrue(text.contains("key <OW1> { [ U5000 ] };"))

@@ -9,34 +9,25 @@ import dev.omalauncher.linux.copyName
 import java.io.File
 import java.io.IOException
 
-/**
- * What Files shows: the Linux file system, and under [PHONE] the phone folders the user granted ([PhoneFolders]),
- * which Linux has no path to. A path there is [PHONE] and then the folder's name and on: "phone:/Camera/2026". Copies
- * and moves go between the two either way.
- */
+/** The phone folders the user granted have no Linux path: "phone:/Camera/2026". */
 internal class FilesFs(
     private val guest: GuestFs,
     private val phone: PhoneFolders,
 ) {
     fun isPhone(path: String) = path.startsWith(PHONE)
 
-    /** The path within the phone folders, "Camera/2026"; empty for [PHONE] itself. */
     private fun inPhone(path: String) = guest.normalize(path.removePrefix(PHONE)).removePrefix("/")
 
     fun normalize(path: String) = if (isPhone(path)) PHONE + "/" + inPhone(path) else guest.normalize(path)
 
-    /** Where a folder's row leads: through links, for Linux. */
     fun resolve(path: String) = if (isPhone(path)) normalize(path) else guest.resolve(path)
 
     fun isDir(path: String) = if (isPhone(path)) inPhone(path).isEmpty() || doc(path).isDir else guest.isDir(path)
 
-    /** A phone file's content uri, for Android's apps; null for a Linux one. */
     fun uri(path: String): Uri? = if (isPhone(path) && inPhone(path).isNotEmpty()) doc(path).uri else null
 
-    /** Whether [path] is one of the phone folders themselves, which Files lists but doesn't delete, rename or move. */
     fun isPhoneFolder(path: String) = isPhone(path) && inPhone(path).let { it.isNotEmpty() && '/' !in it }
 
-    /** The Android file of a Linux path; see [GuestFs.host]. */
     fun host(path: String): File = guest.host(path)
 
     fun list(
@@ -78,7 +69,6 @@ internal class FilesFs(
         phone.delete(doc(path))
     }
 
-    /** Copies or moves [paths] into [dir], from and to Linux or the phone folders; "name (copy)" on clashes. */
     fun paste(
         paths: List<String>,
         dir: String,
@@ -90,7 +80,7 @@ internal class FilesFs(
             val from = normalize(resolve(path))
             val to = normalize(resolve(dir))
             if (to == from || to.startsWith("$from/")) throw IOException("can't put a folder inside itself")
-            if (move && to == normalize(parentOf(from))) continue // already here
+            if (move && to == normalize(parentOf(from))) continue
             when {
                 isPhone(path) && isPhone(dir) -> {
                     val target = writable(dir)
@@ -101,7 +91,7 @@ internal class FilesFs(
                     phone.copyIn(src, File(guest.host(dir), guest.freeName(guest.resolve(dir), src.name)))
                 }
                 else -> {
-                    // Through a link, in Linux: a phone folder can't hold one. Under its own name, not its target's.
+                    // A phone folder can't hold a link.
                     val target = writable(dir)
                     phone.copyOut(guest.host(path), target, freeName(phone.list(target).map { it.name }, path.substringAfterLast('/')))
                 }
@@ -110,7 +100,6 @@ internal class FilesFs(
         }
     }
 
-    /** One phone file or folder into another phone folder, each file by way of a temporary copy of the launcher's. */
     private fun copyWithin(
         src: PhoneFolders.Doc,
         dir: PhoneFolders.Doc,
@@ -134,7 +123,6 @@ internal class FilesFs(
 
     private fun doc(path: String): PhoneFolders.Doc = phone.find(inPhone(path)) ?: throw IOException("no ${inPhone(path)}")
 
-    /** A phone folder to make things in: not the list of folders itself. */
     private fun writable(dir: String): PhoneFolders.Doc {
         if (inPhone(dir).isEmpty()) throw IOException(NOT_HERE)
         return doc(dir).also { if (!it.isDir) throw IOException("${it.name} isn't a folder") }
@@ -147,11 +135,7 @@ internal class FilesFs(
         private const val NOT_THE_FOLDER = "a phone folder itself is added and removed in settings (permissions)"
         private const val NOT_HERE = "add phone folders in settings (permissions); files go in them"
 
-        /**
-         * Where Files shows [path] if it's in the phone's storage at /sdcard, inside a folder the user granted: under
-         * [PHONE], with everyone's files, as /sdcard has only Linux's own. The innermost of [grants], which are
-         * (where it is in the storage, the folder's name). Null when it's not in one.
-         */
+        /** /sdcard has only Linux's own files; a folder the user granted has everyone's. */
         fun viaGrant(
             path: String,
             grants: List<Pair<String, String>>,
@@ -164,7 +148,7 @@ internal class FilesFs(
             return ("$PHONE/$name/" + inStorage.removePrefix(at).trim('/')).trimEnd('/')
         }
 
-        /** [name], or "name (copy)" and on when [taken] has it, as [GuestFs.paste] names them. */
+        /** Names as [GuestFs.paste] does. */
         fun freeName(
             taken: Collection<String>,
             name: String,

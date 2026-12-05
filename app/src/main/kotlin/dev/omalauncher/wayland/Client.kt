@@ -9,10 +9,9 @@ import kotlin.concurrent.thread
 
 private const val TAG = "wl.client"
 
-/** libwayland's limit for one message; also our buffer sizes' unit. */
+/** libwayland's limit for one message. */
 private const val MAX_MESSAGE = 4096
 
-/** A protocol object owned by a client. */
 abstract class Resource(
     val client: Client,
     val id: Int,
@@ -25,14 +24,12 @@ abstract class Resource(
         args: Args,
     )
 
-    /** Called once when the object goes away, either by request or client disconnect. */
     open fun onDestroy() {}
 
     fun event(opcode: Int) = Event(id, opcode)
 
     fun send(event: Event) = client.send(event)
 
-    /** Destroys the object in response to a client destructor request. */
     fun destroy() {
         if (client.unregister(id) != null) {
             client.zombie(this)
@@ -43,20 +40,14 @@ abstract class Resource(
     }
 }
 
-/** Ids from here up are allocated by the server, for objects it creates (data offers). */
 private const val SERVER_ID_START = 0xff000000.toInt()
 
 fun isServerId(id: Int) = Integer.compareUnsigned(id, SERVER_ID_START) >= 0
 
-/**
- * Pixel work a request asked for, run after the server lock is released so
- * a large copy never stalls other clients, input or the UI.
- */
 fun interface Deferred {
     fun run()
 }
 
-/** A connected Wayland client; reads and dispatches requests on its own thread. */
 class Client(
     val server: WaylandServer,
     private val fd: Int,
@@ -75,7 +66,6 @@ class Client(
         if (resource.iface in FD_REQUESTS) zombies[resource.id] = resource.iface
     }
 
-    /** Set by a request handler that has pixel work to do outside the lock; see [Deferred]. */
     private var deferred: Deferred? = null
 
     fun defer(work: Deferred) {
@@ -83,10 +73,7 @@ class Client(
         deferred = work
     }
 
-    /**
-     * Events are queued and written by a dedicated thread: a client that stalls
-     * (common under proot) must never block whoever holds the server lock.
-     */
+    /** Clients stall often under proot. */
     private val outbox = LinkedBlockingQueue<Event>()
 
     private val open = AtomicBoolean(true)
@@ -111,7 +98,6 @@ class Client(
 
     fun unregister(id: Int): Resource? = objects.remove(id)?.also { typed[it.javaClass]?.remove(it) }
 
-    /** Objects by class, so input and output events don't scan every object the client has. */
     private val typed = HashMap<Class<*>, ArrayList<Resource>>()
 
     @Suppress("UNCHECKED_CAST")
@@ -131,13 +117,11 @@ class Client(
         disconnect()
     }
 
-    /** Stops reading and writing; the writer sends what's queued (an error message, say) first. */
     fun disconnect() {
         if (!open.compareAndSet(true, false)) return
         outbox.put(CLOSE)
     }
 
-    /** Writes queued events in batches: one sendmsg for everything queued, fds included. */
     private fun writeLoop() {
         val buf = ByteBuffer.allocateDirect(MAX_MESSAGE * 8).order(ByteOrder.LITTLE_ENDIAN)
         val sendFds = IntArray(MAX_FDS)
@@ -165,16 +149,13 @@ class Client(
             }
         } catch (_: InterruptedException) {
         } finally {
-            // Wakes the reader, if it's still waiting on the socket.
             open.set(false)
             Native.shutdown(fd)
-            // Events never sent: their fds are still ours.
             outbox.drainTo(batch)
             (sent + batch).forEach(Event::releaseFd)
         }
     }
 
-    /** Events in the buffer whose fds are closed once it's sent: the client has its own copy then. */
     private val sent = ArrayList<Event>()
 
     // Declared after every field writeLoop uses: those declared below it would still be null when it starts.
@@ -228,11 +209,9 @@ class Client(
                             if (work != null) break
                         }
                     }
-                    // Nothing after this request is handled before its pixels are in: ordering is as sent.
                     work?.run() ?: break
                 }
                 if (len - pos > 0) {
-                    // Reads use absolute offsets, so only the bytes' place matters, not position or limit.
                     buf.limit(len).position(pos)
                     buf.compact()
                     buf.clear()
@@ -242,7 +221,6 @@ class Client(
         } finally {
             disconnect()
             writer.join(1000)
-            // A writer still blocked on a client that stopped reading gets woken this way.
             Native.shutdown(fd)
             synchronized(server) {
                 objects.values.toList().forEach {
@@ -265,7 +243,6 @@ class Client(
     ) {
         val obj = objects[objectId]
         if (obj == null) {
-            // Requests on objects destroyed in flight are expected: drop them, but not their fds.
             val iface = zombies[objectId]
             if (iface != null && FD_REQUESTS[iface]?.contains(opcode) == true) args.fd().takeIf { it >= 0 }?.let(Native::close)
             return
@@ -280,7 +257,6 @@ class Client(
     private companion object {
         const val MAX_FDS = 28
 
-        /** Requests that carry an fd, by interface: the ones we implement. */
         val FD_REQUESTS = mapOf("wl_shm" to setOf(0), "wl_data_offer" to setOf(1))
     }
 }

@@ -14,15 +14,8 @@ import dev.omalauncher.ui.Palette
 import dev.omalauncher.ui.files.EditorHome
 import dev.omalauncher.ui.files.EditorScreen
 
-/**
- * The text editor: one Recents card per file (documentLaunchMode), opened from
- * Files, the drawer, or `$EDITOR` in Linux. Opened by `omarchy-edit`, it holds
- * the shim's reply FIFOs and answers once it closes, which is what makes
- * `git commit` wait for the message, as with a terminal editor.
- */
+/** `omarchy-edit` waits on its reply FIFO until the file closes, which is what makes `git commit` wait for the message. */
 class EditorActivity : InstantActivity() {
-
-    /** Host paths of the `omarchy-edit` FIFOs waiting for this file to close. */
     private val waiting = mutableListOf<String>()
 
     override fun create(savedInstanceState: Bundle?) {
@@ -40,14 +33,12 @@ class EditorActivity : InstantActivity() {
         }
     }
 
-    /** The same file again, from another `omarchy-edit`: it waits for this one to close too. */
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         intent.getStringExtra(EXTRA_DONE)?.let(waiting::add)
     }
 
     override fun onDestroy() {
-        // Swiped away from Recents: whoever waits gets the file as it is.
         if (isFinishing) answer("ok")
         super.onDestroy()
     }
@@ -57,7 +48,6 @@ class EditorActivity : InstantActivity() {
         closeInstantly()
     }
 
-    /** A file the editor can't take: micro gets it, in the terminal that asked or a new one. */
     private fun fallBack(path: String) {
         if (waiting.isNotEmpty()) {
             answer("micro")
@@ -67,10 +57,7 @@ class EditorActivity : InstantActivity() {
         closeInstantly()
     }
 
-    /**
-     * Tells each waiting shim [reply]. Non-blocking: a shim that was
-     * interrupted (Ctrl+C) left no reader, and the open just fails.
-     */
+    /** An `omarchy-edit` interrupted with Ctrl+C left no reader: a non-blocking open of its FIFO fails. */
     private fun answer(reply: String) {
         for (fifo in waiting) {
             try {
@@ -81,7 +68,6 @@ class EditorActivity : InstantActivity() {
                     Os.close(fd)
                 }
             } catch (e: ErrnoException) {
-                // Nobody's waiting any more.
             }
         }
         waiting.clear()
@@ -90,14 +76,13 @@ class EditorActivity : InstantActivity() {
     companion object {
         private const val EXTRA_DONE = "done"
 
-        /** Editing [path] (a guest path), or the editor's start page without one; [done] is a reply FIFO on the host. */
         fun intent(
             context: Context,
             path: String?,
             done: String? = null,
         ): Intent =
             Intent(context, EditorActivity::class.java)
-                // The data names the document: one task per file.
+                // With documentLaunchMode, the data names the document: one task per file.
                 .setData(Uri.Builder().scheme("guest").path(path.orEmpty()).build())
                 .putExtra(EXTRA_DONE, done)
     }

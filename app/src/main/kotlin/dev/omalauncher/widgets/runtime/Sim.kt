@@ -25,11 +25,7 @@ import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 
-/**
- * The SIM and the mobile network, for `source s = android.sim`: whether there's a SIM, the network's name, the signal
- * and whether mobile data is on. All of it is what Android gives any app; which network type (LTE, 5G) and which SIM
- * takes calls would need the phone permission, so they're left out.
- */
+/** Android needs the phone permission for the network type (LTE, 5G) and which SIM takes calls. */
 class Sim(
     private val context: Context,
 ) {
@@ -37,14 +33,11 @@ class Sim(
         context.takeIf { it.packageManager.hasSystemFeature(PackageManager.FEATURE_TELEPHONY) }?.getSystemService(TelephonyManager::class.java)
     private val main = Handler(Looper.getMainLooper())
 
-    /** The last signal Android reported, 0 to 4; read directly until a callback says. */
     @Volatile private var signal: Int? = null
 
     fun value(): Value {
         val t = telephony
-        // Every field on every phone, null where there's nothing to say, so a widget reads one shape.
         val present = t != null && t.simState == TelephonyManager.SIM_STATE_READY
-        // Without a SIM there's no network of its own, signal or data to speak of.
         val carrier = if (t != null && present) t.networkOperatorName.ifBlank { t.simOperatorName }.takeIf { it.isNotBlank() } else null
         val level = if (t != null && present) signal ?: runCatching { t.signalStrength?.level }.getOrNull() else null
         val data = if (present) mobileData() else null
@@ -52,7 +45,7 @@ class Sim(
             mapOf(
                 "available" to bool(t != null),
                 "present" to bool(present),
-                // The network it's on (another's name while roaming), else the SIM's own.
+                // Another network's name while roaming.
                 "carrier" to (carrier?.let(::Str) ?: Null),
                 "signal" to (level?.let { Num(it.toDouble()) } ?: Null),
                 "data" to (data?.let(::bool) ?: Null),
@@ -61,10 +54,9 @@ class Sim(
         )
     }
 
-    /** Android's own setting, which its mobile data switch writes; null where an app may not read it. */
+    /** Android's mobile data switch writes it; some phones don't let an app read it. */
     private fun mobileData(): Boolean? = runCatching { Settings.Global.getInt(context.contentResolver, MOBILE_DATA) == 1 }.getOrNull()
 
-    /** Emits as the signal, the network or the SIM change, or mobile data is switched. */
     fun updates(): Flow<Value> {
         val t = telephony ?: return callbackFlow<Unit> { trySend(Unit); awaitClose() }.map { value() }
         return callbackFlow {

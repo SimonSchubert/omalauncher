@@ -98,8 +98,42 @@ class GuestFastfetchTest {
         assertFalse(out, "omarchy-" in out)
         assertTrue(out, "{\n      \"type\": \"os\",\n      \"key\": \"\\ue900 OS\",\n      \"keyColor\": \"blue\"\n    },\n    {\n      \"type\": \"kernel\"," in out)
         assertTrue(out, "theme=$(cat ~/.local/state/omarchy/current/theme.name); echo -e" in out)
-        // The last of Omarchy's lines goes without leaving a gap or a comma behind.
         assertTrue(out, "${'$'}days days\\\"\"\n    },\n    {\n      \"type\": \"custom\"," in out)
+        org.json.JSONObject(out)
+    }
+
+    private val omarchy46Cpu =
+        """
+        {
+          "modules": [
+            {
+              "type": "host",
+              "key": "│ ├󰌢"
+            },
+            {
+              "type": "command",
+              "key": "│ ├",
+              "keyColor": "green",
+              "text": "omarchy-branding-about-cpu name"
+            },
+            {
+              "type": "command",
+              "key": " ",
+              "format": "{#1;32}│ │   {#}{result}",
+              "text": "omarchy-branding-about-cpu details"
+            },
+            {
+              "type": "gpu",
+              "key": "│ ├󰢮"
+            }
+          ]
+        }
+        """.trimIndent()
+
+    @Test fun showsTheCpuWithFastfetchsOwnModule() {
+        val out = guestFastfetch(omarchy46Cpu)
+        assertFalse(out, "omarchy-" in out)
+        assertTrue(out, "{\n      \"type\": \"cpu\",\n      \"key\": \"│ ├\",\n      \"keyColor\": \"green\"\n    },\n    {\n      \"type\": \"gpu\"," in out)
         org.json.JSONObject(out)
     }
 

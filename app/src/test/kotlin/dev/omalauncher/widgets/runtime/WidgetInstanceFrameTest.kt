@@ -13,7 +13,6 @@ import org.junit.Test
 import java.io.File
 
 class WidgetInstanceFrameTest {
-    /** A widget's services; a widget with no sources never asks for them. */
     private class Nothing : Services {
         override fun browser(
             url: String?,
@@ -74,7 +73,6 @@ class WidgetInstanceFrameTest {
         assertTrue(w.runsEachFrame)
         repeat(60) { w.frame(1.0 / 60) }
         assertEquals(100.0, (w.read(0) as Num).v, 1e-9)
-        // Back after a minute away: one step of at most 0.1 s, not the whole minute.
         w.frame(60.0)
         assertEquals(110.0, (w.read(0) as Num).v, 1e-9)
         assertTrue(errors.isEmpty())

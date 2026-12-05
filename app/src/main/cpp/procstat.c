@@ -1,6 +1,4 @@
-// The CPU time of every process the app can see, for ProcShim's /proc/stat (linux/ProcShim.kt): a port of its
-// ownCpuTicks, which stays for where the library isn't there. Once a second while btop runs, so without a Java
-// object per process and file.
+// A port of ProcShim's ownCpuTicks (linux/ProcShim.kt), which stays for where the library isn't there.
 #include <jni.h>
 #include <dirent.h>
 #include <fcntl.h>

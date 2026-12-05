@@ -27,17 +27,15 @@ interface MeshKernel {
         limit: Int,
     ): BspParts?
 
-    /** An OBJ file's lines read as [Meshes.parseObj] reads them, or null to leave it to the Kotlin. */
     fun scanObj(text: String): ObjParts?
 }
 
-/** The [MeshKernel] meshes are built with, if any: the app sets one. */
 object MeshKernels {
     @Volatile
     var kernel: MeshKernel? = null
 }
 
-/** A [Bsp] as built: see its fields. The cut mesh's faces are one per [src], three points and six uvs each. */
+/** The cut mesh's faces are one per [src], three points and six uvs each. */
 class BspParts(
     val planes: FloatArray,
     val nodes: IntArray,
@@ -46,7 +44,6 @@ class BspParts(
     val src: IntArray,
 ) {
     companion object {
-        /** No tree. */
         val NONE = BspParts(FloatArray(0), IntArray(0), FloatArray(0), null, IntArray(0))
     }
 }

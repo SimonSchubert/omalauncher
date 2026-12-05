@@ -42,7 +42,6 @@ object Versioned {
         }
     }
 
-    /** [file]'s document, an object, as [read] gives it: null while there's no file. */
     fun readFile(
         file: File,
         current: Int,
@@ -61,6 +60,5 @@ fun <T : Any> JSONArray.mapObjects(parse: (JSONObject) -> T?): List<T> =
 
 fun JSONArray.strings(): List<String> = (0 until length()).map { getString(it) }
 
-/** Each entry of [obj] by key, skipping entries that don't parse. */
 fun <T : Any> JSONObject.mapEntries(parse: (String, JSONObject) -> T?): Map<String, T> =
     keys().asSequence().mapNotNull { k -> runCatching { optJSONObject(k)?.let { parse(k, it) } }.getOrNull()?.let { k to it } }.toMap()

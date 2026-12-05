@@ -22,7 +22,6 @@ class Space3dTest {
         far: Double = 1000.0,
     ) = Camera.of(Obj(mapOf("eye" to eye, "look" to look, "fov" to Num(60.0), "far" to Num(far))))
 
-    /** A scene on a 400 x 400 canvas, lit from the camera's side, with [models] added in order. */
     private fun scene(
         cam: Camera = camera(),
         ambient: Float = 0f,
@@ -44,7 +43,6 @@ class Space3dTest {
         smooth: Boolean = mesh.smooth,
     ) = add(mesh, at, turn, floatArrayOf(scale, scale, scale), color, null, Float.NaN, smooth, twoSided, null, 0f, 0f)
 
-    /** Each closed shape's faces point out of it: its normals lead away from the middle. */
     @Test fun primitivesFaceOutward() {
         for ((name, m) in listOf("cube" to Meshes.cube(), "sphere" to Meshes.sphere(16), "cylinder" to Meshes.cylinder(12, false), "cone" to Meshes.cylinder(12, true))) {
             assertTrue(name, m.triangles > 0)
@@ -63,7 +61,6 @@ class Space3dTest {
             }
         }
         assertEquals(12, Meshes.cube().triangles)
-        // Its smallest box holds it: one unit across.
         assertEquals(sqrt(0.75f), Meshes.cube().radius, 1e-5f)
         assertEquals(0.5f, Meshes.sphere(24).radius, 1e-5f)
     }
@@ -116,9 +113,8 @@ class Space3dTest {
         assertEquals(3, m.triangles)
         assertEquals(listOf(0, 1, 2, 0, 2, 3, 0, 1, 2), m.tris.toList())
         assertTrue(m.smooth)
-        // v flipped: OBJ's 0 is the image's bottom.
+        // OBJ's v 0 is the image's bottom.
         assertEquals(listOf(0f, 1f, 1f, 1f, 1f, 0f), m.uvs!!.copyOfRange(0, 6).toList())
-        // glass has no color given: the model's.
         assertEquals(listOf(0, 0, -1), m.colorIndex!!.toList())
         assertEquals(0, Meshes.parseObj("v 0 0 0\nv 1 0 0\nv 0 1 0\nf 1 2 3", Null).uvs?.size ?: 0)
     }
@@ -132,29 +128,23 @@ class Space3dTest {
         }
     }
 
-    /** A cube in front of the camera: its three near faces are culled away to one, centered on the canvas. */
     @Test fun sceneDrawsTheFacesThatShow() {
         val s = scene { model(Meshes.cube()) }
-        // Straight on, only the front face shows: two triangles.
         assertEquals(2, s.triangles)
         for (i in 0 until 6 step 2) {
             assertTrue(abs(s.verts[i] - 200f) < 40f)
             assertTrue(abs(s.verts[i + 1] - 200f) < 40f)
         }
-        // Lit straight on, at full strength.
         assertEquals(0xffffffff.toInt(), s.colors[0])
-        // Turned, three faces show; two-sided, all six.
         assertEquals(6, scene { model(Meshes.cube(), turn = floatArrayOf(30f, 40f, 0f)) }.triangles)
         assertEquals(12, scene { model(Meshes.cube(), twoSided = true) }.triangles)
     }
 
-    /** A model's turn is worked out once and kept for the next: the model after it is turned its own way all the same. */
     @Test fun eachModelHasItsOwnTurn() {
         val turns = listOf(floatArrayOf(0f, 0f, 0f), floatArrayOf(30f, 40f, 0f), floatArrayOf(-0f, 0f, 0f), floatArrayOf(10f, 0f, 75f))
         for (before in turns) {
             for (turn in turns) {
                 val alone = scene { model(Meshes.cube(), turn = turn) }
-                // The one before is behind the camera: it draws nothing, but its turn is worked out.
                 val after =
                     scene {
                         model(Meshes.cube(), at = floatArrayOf(0f, 0f, 10f), turn = before)
@@ -180,24 +170,20 @@ class Space3dTest {
                 model(Meshes.cube(), at = floatArrayOf(0f, 0f, -5f), color = 0xff00ff00.toInt())
             }
         assertEquals(4, s.triangles)
-        // The far green cube first, the near red one over it.
         assertEquals(0xff00ff00.toInt(), s.colors[0])
         assertEquals(0xffff0000.toInt(), s.colors[3 * 3])
         assertEquals(1, s.batches)
     }
 
-    /** A floor running under the camera is cut at the near plane, not projected through it. */
     @Test fun sceneCutsAtTheNearPlane() {
         val cam = camera(eye = v(0.0, 1.0, 0.0), look = v(0.0, 1.0, -1.0))
         val s = scene(cam) { model(Meshes.plane(1), scale = 20f) }
         assertTrue(s.triangles >= 2)
         for (i in 0 until s.triangles * 6) assertTrue("vertex $i at ${s.verts[i]}", s.verts[i].isFinite() && abs(s.verts[i]) < 1e5f)
-        // The floor is below the eye: everything drawn is in the lower half.
         for (i in 0 until s.triangles * 3) assertTrue(s.verts[2 * i + 1] >= 199.9f)
     }
 
     @Test fun lightAndFogShadeFaces() {
-        // Lit from the side: the front face gets only the ambient.
         val side =
             Scene3d().apply {
                 begin(camera(), 400f, 400f, floatArrayOf(1f, 0f, 0f), 0.25f, null)
@@ -205,7 +191,6 @@ class Space3dTest {
                 finish()
             }
         assertEquals(0xff404040.toInt(), side.colors[0])
-        // Fogged toward black from halfway to far: a face at 5 of 8 is a quarter of the way in.
         val fogged = scene(camera(far = 8.0), fog = 0xff000000.toInt()) { model(Meshes.cube(), at = floatArrayOf(0f, 0f, -0.5f)) }
         val c = fogged.colors[0] and 0xff
         assertTrue("$c", c in 180..200)
@@ -239,7 +224,6 @@ class Space3dTest {
 
     @Test fun vectorMath() {
         fun nums(x: Value) = (x as Lst).items.map { Math.round(it.num()!! * 1000) / 1000.0 }
-        // A quarter turn around y takes +z to +x, as model's turn does.
         assertEquals(listOf(1.0, 0.0, 0.0), nums(call("turn", v(0.0, 0.0, 1.0), v(0.0, 90.0, 0.0))))
         assertEquals(listOf(0.0, 0.0, 1.0), nums(call("cross", v(1.0, 0.0, 0.0), v(0.0, 1.0, 0.0))))
         assertEquals(32.0, call("dot", v(1.0, 2.0, 3.0), v(4.0, 5.0, 6.0)).num()!!, 0.0)
@@ -287,7 +271,6 @@ class Space3dTest {
         assertTrue(compileError(game.replace("text(\"hi\", 10, 10)", "text(\"hi\", 10, 10, turn: 4)")).contains("an option of scene"))
     }
 
-    /** onTouch hands over every finger down, for a game's two thumbs (owl 22). */
     @Test fun onTouchGivesTheFingers() {
         val src = "app \"t\" {\n meta { owl: 22 }\n state fingers = []\n Canvas { fill: true; onTouch: fingers = touches }\n Text { text: len(fingers) } }"
         Compiler.compile(src)

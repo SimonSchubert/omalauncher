@@ -24,12 +24,7 @@ import org.junit.BeforeClass
 import org.junit.Test
 import java.util.Random
 
-/**
- * cpp/mesh3d.c against the Kotlin it's a port of: built here for the machine the test runs on, both build the same
- * meshes, and must give the same corner normals, trees and OBJ meshes, to the bit. Skipped where there's no C compiler.
- */
 class MeshNativeTest {
-    /** The C, counting what it did rather than left to the Kotlin. */
     private class Kernel : MeshKernel {
         var normals = 0
         var trees = 0
@@ -62,7 +57,6 @@ class MeshNativeTest {
         MeshKernels.kernel = null
     }
 
-    /** [make]'s result built by the Kotlin, then by the C. */
     private fun <T> both(make: () -> T): Pair<T, T> {
         MeshKernels.kernel = null
         val kotlin = make()
@@ -102,7 +96,6 @@ class MeshNativeTest {
 
     private fun obj(text: String) = Meshes.parseObj(text, Null)
 
-    /** Boxes turned every way through each other, with texture places and colors: a mesh that needs a tree, and cuts. */
     private fun boxes(
         rnd: Random,
         count: Int,
@@ -146,14 +139,11 @@ class MeshNativeTest {
                 { Meshes.cube() },
                 { Meshes.terrain(heights, Null) },
                 { Meshes.parseObj(boxes(Random(3), 40, true), materials) },
-                // Points at 0 and -0 are apart, as Kotlin's Position compares them; and a face with no area.
                 { obj("v 0 0 0\nv -0 0 0\nv 1 0 0\nv 0 1 0\nv 0 0 1\nv 1 1 0\nf 1 3 4\nf 2 4 5\nf 1 5 3\nf 2 3 6\nf 1 1 3\nf 3 4 6\n") },
-                // Welded points shared by many faces at random.
                 { obj(welded.toString()) },
             )
         for ((i, make) in makes.withIndex()) {
             val before = kernel.normals
-            // Read where they're made: they're worked out on first use.
             val (a, b) = both { make().cornerNormals }
             assertBits("mesh $i", a, b)
             assertEquals("mesh $i by C", before + 1, kernel.normals)
@@ -163,7 +153,6 @@ class MeshNativeTest {
     @Test fun sameTrees() {
         val rnd = Random(11)
         var trees = 0
-        // A few boxes, so most heaps cut into few enough faces for a tree; the many others cut into too many.
         val texts = List(40) { boxes(rnd, if (it % 4 == 0) 10 + rnd.nextInt(20) else 2 + rnd.nextInt(6), rnd.nextBoolean()) }
         for ((i, text) in texts.withIndex()) {
             val (ma, mb) = both { Meshes.parseObj(text, materials) }
@@ -179,11 +168,9 @@ class MeshNativeTest {
             assertBits("mesh $i cut normals", a.mesh.faceNormals, b.mesh.faceNormals)
         }
         assertTrue("only $trees trees", trees > 20)
-        // Convex: no tree from either.
         val (sa, sb) = both { Bsp.build(Meshes.sphere(16)) }
         assertNull(sa)
         assertNull(sb)
-        // A heap of triangles that cuts into more faces than are allowed: no tree from either.
         val soup = StringBuilder()
         repeat(9000) { soup.append("v ${rnd.nextFloat() * 10} ${rnd.nextFloat() * 10} ${rnd.nextFloat() * 10}\n") }
         repeat(3000) { soup.append("f ${3 * it + 1} ${3 * it + 2} ${3 * it + 3}\n") }
@@ -192,7 +179,6 @@ class MeshNativeTest {
         assertNull(tb)
     }
 
-    /** Numbers written the ways OBJ files write them. */
     private fun number(rnd: Random): String {
         val x = (rnd.nextDouble() - 0.5) * Math.pow(10.0, rnd.nextInt(7) - 3.0)
         return when (rnd.nextInt(8)) {
@@ -249,7 +235,6 @@ class MeshNativeTest {
         return o.toString()
     }
 
-    /** The mesh or the error each gives. */
     private fun parse(text: String): Any =
         try {
             Meshes.parseObj(text, materials)
@@ -279,7 +264,6 @@ class MeshNativeTest {
         assertTrue("only $meshes meshes", meshes > 300)
     }
 
-    /** What the C leaves to the Kotlin comes out the same, error or not. */
     @Test fun objsLeftToKotlin() {
         val left =
             listOf(
@@ -298,7 +282,6 @@ class MeshNativeTest {
             assertSameParse("left $i", a, b)
             assertEquals("left $i to Kotlin", before + 1, kernel.objsLeft)
         }
-        // And what it reads, errors from the mesh's own checks included.
         val read =
             listOf(
                 "v 1e999 0 0\nv 0 1 0\nv 0 0 1\nf 1 2 3\n",

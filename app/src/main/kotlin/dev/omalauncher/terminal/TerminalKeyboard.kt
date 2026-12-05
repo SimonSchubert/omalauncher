@@ -10,14 +10,8 @@ import dev.omalauncher.wayland.Keys.KEY_RIGHTCTRL
 import dev.omalauncher.wayland.Keys.KEY_RIGHTMETA
 import dev.omalauncher.wayland.Keys.KEY_RIGHTSHIFT
 
-/**
- * Keys pressed and released as evdev codes on a US layout, as the launcher sends them to a Linux window, turned into
- * what a built-in terminal sends its program. Keeps which modifiers are held and Caps Lock. One thread.
- */
 class TerminalKeyboard {
-    /** What a key press does in the terminal. */
     sealed interface Action {
-        /** Bytes for the program, encoded as it asked: see [Vt.key]. */
         data class Send(
             val bytes: ByteArray,
         ) : Action
@@ -36,14 +30,12 @@ class TerminalKeyboard {
     private val held = mutableSetOf<Int>()
     private var capsLock = false
 
-    /** [Vt.SHIFT] and the others, held now. */
     val mods get() =
         (if (KEY_LEFTSHIFT in held || KEY_RIGHTSHIFT in held) Vt.SHIFT else 0) or
             (if (KEY_LEFTCTRL in held || KEY_RIGHTCTRL in held) Vt.CTRL else 0) or
             (if (KEY_LEFTALT in held || KEY_RIGHTALT in held) Vt.ALT else 0) or
             (if (KEY_LEFTMETA in held || KEY_RIGHTMETA in held) Vt.SUPER else 0)
 
-    /** Evdev [code] went down or up; what it does, if anything. Releases do nothing: no program asks for them yet. */
     fun key(
         vt: Vt,
         code: Int,
@@ -58,7 +50,6 @@ class TerminalKeyboard {
         return null
     }
 
-    /** Forgets held modifiers, as the terminal loses the keyboard. */
     fun reset() {
         held.clear()
     }
@@ -76,9 +67,9 @@ class TerminalKeyboard {
         val letter = k.plain?.isLetter() == true
         val shifted = (mods and Vt.SHIFT != 0) xor (letter && capsLock)
         val char = if (shifted) k.shifted ?: k.plain else k.plain
-        // Text only where the key types it: Ctrl makes a control character, which the encoder works out itself.
+        // libghostty-vt's encoder works out the control character Ctrl makes itself.
         val text = char?.takeIf { mods and (Vt.CTRL or Vt.SUPER) == 0 }?.toString()
-        // Shift that picked the character is part of it: the kitty protocol sends Shift+; as ":", not as Shift+;.
+        // The kitty protocol sends Shift+; as ":", not as Shift+;.
         val consumed = if (text != null && mods and Vt.SHIFT != 0 && k.shifted != null) Vt.SHIFT else 0
         return vt.key(k.key, mods, text, k.plain?.code ?: 0, consumed)?.let { Action.Send(it) }
     }

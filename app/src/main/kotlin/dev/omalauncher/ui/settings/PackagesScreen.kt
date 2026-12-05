@@ -40,7 +40,6 @@ import dev.omalauncher.ui.home.SearchField
 import dev.omalauncher.ui.passesKeys
 import dev.omalauncher.ui.takesPassedKeys
 
-/** Search Arch Linux ARM's repos and the AUR, install or remove packages; empty search lists what's installed. */
 @Composable
 fun PackagesScreen(
     runtime: Runtime,
@@ -50,16 +49,14 @@ fun PackagesScreen(
     val scope = rememberCoroutineScope()
     var query by remember { mutableStateOf("") }
     val revision = pacman.revision.intValue
-    // (query, results): a result for an older query means a search is still running.
     val loaded by produceState<Pair<String, List<Package>>?>(null, query, revision) {
         val q = query.trim()
-        if (q.isNotEmpty()) delay(350) // debounce typing
+        if (q.isNotEmpty()) delay(350)
         value = q to (if (q.isEmpty()) pacman.installed() else pacman.search(q))
     }
     val searching = loaded?.first != query.trim()
 
     fun act(block: suspend () -> Boolean) {
-        // New or removed .desktop files should show up in the drawer right away.
         scope.launch { if (block()) runtime.refreshApps() }
     }
 
@@ -80,7 +77,7 @@ fun PackagesScreen(
             }
         BasicText(status, Modifier.padding(bottom = 6.dp), style = Mono.copy(color = Palette.muted))
         LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            // By repo too: a package in two repos (one the user added) is listed by pacman twice.
+            // pacman lists a package in two repos (one the user added) twice.
             items(list, key = { "${it.repo}/${it.name}" }) { pkg ->
                 PackageRow(
                     pkg = pkg,
@@ -102,7 +99,6 @@ private fun PackageRow(
     onInstall: () -> Unit,
     onRemove: () -> Unit,
 ) {
-    // Removal takes a second tap: it also removes dependencies nothing else uses.
     var confirming by remember(pkg.name, pkg.installed) { mutableStateOf(false) }
     Column(
         Modifier.card(10.dp),
@@ -122,7 +118,6 @@ private fun PackageRow(
                     BasicText(pkg.description, style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small), maxLines = 2)
                 }
             }
-            // Keys stay on the row's button as it changes: remove to confirm, and through the job to what it ends with.
             val confirm = remember { FocusRequester() }
             when {
                 state is JobState.Working -> BasicText(stringResource(R.string.linux_job_working, stringResource(state.action)), style = Mono.copy(color = Palette.accent))

@@ -5,17 +5,13 @@ import android.graphics.fonts.Font
 import android.graphics.fonts.FontFamily
 import android.graphics.fonts.FontStyle
 import android.util.Log
+import androidx.annotation.WorkerThread
 import dev.omalauncher.linux.Proot
 import dev.omalauncher.linux.run
 import dev.omalauncher.linux.shellQuote
 import java.io.File
 
-/**
- * The faces a built-in terminal draws text in: the guest's font family as foot finds it with fontconfig, its bold
- * and italic files where it has them, then the first fonts of fontconfig's fallback list for it (where foot finds
- * Claude Code's ⏵ and Nerd Font icons), then Android's own (emoji, scripts the guest lacks). [Fallback] where Linux
- * has no fonts.
- */
+/** foot finds Claude Code's ⏵ and Nerd Font icons in fontconfig's fallback list for the family. */
 class TerminalFaces(
     val regular: Typeface,
     val bold: Typeface,
@@ -43,17 +39,15 @@ class TerminalFaces(
                 Typeface.create(Typeface.MONOSPACE, Typeface.BOLD_ITALIC),
             )
 
-        /** Fonts after the family's own that a glyph is looked for in, before Android's. */
         private const val FALLBACKS = 12
 
-        /** What fontconfig picks for each style of the family, then its fallback list, one file per line. */
         private fun script(family: String): String {
             val f = shellQuote(family)
             return "for s in '' ':bold' ':italic' ':bold:italic'; do fc-match -f '%{file}\\n' $f\"\$s\"; done; " +
                 "fc-match -s -f '%{file}\\n' $f"
         }
 
-        /** [family]'s faces from the guest; blocks on proot, so not on the main thread. [Fallback] if it fails. */
+        @WorkerThread
         fun load(
             proot: Proot,
             family: String,
@@ -81,7 +75,7 @@ class TerminalFaces(
                 slant: Int,
             ): Typeface {
                 val style = FontStyle(weight, slant)
-                // A style the family has no file for: the regular one, which Android then makes bold or slanted itself.
+                // Android makes the regular one bold or slanted itself.
                 val own = file?.takeIf { it != regular }?.let { font(it, weight, slant) }
                 val fonts = FontFamily.Builder(base)
                 if (own != null) runCatching { fonts.addFont(own) }
@@ -116,11 +110,7 @@ class TerminalFaces(
     }
 }
 
-/**
- * A terminal's colours, as foot.ini gets them from the Omarchy theme: text and background, the cursor (and the text
- * under it), the 16 ANSI colours, and the selection, in the accent as foot's (GuestThemeConfig's footColors).
- * All ARGB.
- */
+/** As foot.ini gets them from the Omarchy theme (GuestThemeConfig's footColors). All ARGB. */
 class TerminalColors(
     val foreground: Int,
     val background: Int,
@@ -138,14 +128,13 @@ class TerminalColors(
     override fun hashCode() = palette.contentHashCode() * 31 + foreground * 7 + background
 
     companion object {
-        /** xterm's 16, where a theme leaves one out. */
         private val XTERM =
             intArrayOf(
                 0x000000, 0xcd0000, 0x00cd00, 0xcdcd00, 0x0000ee, 0xcd00cd, 0x00cdcd, 0xe5e5e5,
                 0x7f7f7f, 0xff0000, 0x00ff00, 0xffff00, 0x5c5cff, 0xff00ff, 0x00ffff, 0xffffff,
             )
 
-        /** From an Omarchy theme's resolved colours ([dev.omalauncher.theme.ThemeColors]): "#rrggbb" by name. */
+        /** An Omarchy theme's resolved colours: "#rrggbb" by name. */
         fun from(theme: Map<String, String>): TerminalColors {
             fun color(name: String) = theme[name]?.let(::parse)
             val palette = IntArray(16) { color("color$it") ?: (0xff000000.toInt() or XTERM[it]) }

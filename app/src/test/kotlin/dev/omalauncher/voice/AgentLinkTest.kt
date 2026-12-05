@@ -69,7 +69,6 @@ class AgentLinkTest {
         val link = AcpLink(write, "grok agent stdio")
         link.open(null)
         assertEquals("initialize", written.last().getString("method"))
-        // A prompt before it's ready waits.
         link.prompt("build it")
         assertEquals(1, written.size)
         assertTrue(link.read("""{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":1}}""").isEmpty())
@@ -79,7 +78,6 @@ class AgentLinkTest {
         assertEquals("session/prompt", prompt.getString("method"))
         val text = prompt.getJSONObject("params").getJSONArray("prompt").getJSONObject(0).getString("text")
         assertTrue("the first prompt says how to talk", text.startsWith("(You are talking") && text.endsWith("build it"))
-        // A second prompt waits for the first.
         link.prompt("and again")
         assertEquals(prompt.toString(), written.last().toString())
 
@@ -100,12 +98,10 @@ class AgentLinkTest {
         assertEquals(7, written.last().getInt("id"))
         assertEquals("a2", written.last().getJSONObject("result").getJSONObject("outcome").getString("optionId"))
 
-        // Fs requests are refused.
         link.read("""{"jsonrpc":"2.0","id":8,"method":"fs/read_text_file","params":{}}""")
         assertEquals(-32601, written.last().getJSONObject("error").getInt("code"))
 
         assertEquals(listOf(LinkEvent.Done()), link.read("""{"jsonrpc":"2.0","id":3,"result":{"stopReason":"end_turn"}}"""))
-        // The waiting prompt goes now, without the voice instructions again.
         assertEquals("and again", written.last().getJSONObject("params").getJSONArray("prompt").getJSONObject(0).getString("text"))
     }
 
@@ -145,14 +141,12 @@ class AgentLinkTest {
                 """{"jsonrpc":"2.0","id":4,"method":"elicitation/create","params":{"sessionId":"h1","mode":"form","message":"Which theme?","requestedSchema":{"type":"object","properties":{"answer":{"type":"string","enum":["Nord (Recommended)","Gruvbox"]}},"required":["answer"]}}}""",
             )
         assertEquals(listOf(LinkEvent.Question("q4", "Which theme?", listOf("Nord (Recommended)", "Gruvbox"))), question)
-        // Any words go back, not just a choice.
         link.answerQuestion("q4", "the dark one")
         assertEquals(4, written.last().getInt("id"))
         val result = written.last().getJSONObject("result")
         assertEquals("accept", result.getString("action"))
         assertEquals("the dark one", result.getJSONObject("content").getString("answer"))
 
-        // Several to pick: a list; skipped: declined.
         link.read(
             """{"jsonrpc":"2.0","id":5,"method":"elicitation/create","params":{"sessionId":"h1","mode":"form","message":"Which?","requestedSchema":{"type":"object","properties":{"answer":{"type":"array","items":{"type":"string","enum":["a","b"]}}}}}}""",
         )
@@ -162,7 +156,6 @@ class AgentLinkTest {
         link.answerQuestion("q6", null)
         assertEquals("decline", written.last().getJSONObject("result").getString("action"))
 
-        // A form of several fields isn't something to say: declined, nothing asked.
         assertTrue(
             link.read("""{"jsonrpc":"2.0","id":7,"method":"elicitation/create","params":{"message":"Sign up","requestedSchema":{"properties":{"a":{"type":"string"},"b":{"type":"string"}}}}}""").isEmpty(),
         )
@@ -183,7 +176,6 @@ class AgentLinkTest {
         link.open("old")
         link.read("""{"jsonrpc":"2.0","id":1,"result":{}}""")
         assertEquals("session/load", written.last().getString("method"))
-        // The replay of the old conversation isn't shown.
         assertTrue(
             link.read("""{"jsonrpc":"2.0","method":"session/update","params":{"update":{"sessionUpdate":"agent_message_chunk","content":{"type":"text","text":"old"}}}}""").isEmpty(),
         )
@@ -202,7 +194,6 @@ class AgentLinkTest {
         assertEquals("thread/start", start.getString("method"))
         assertEquals("untrusted", start.getJSONObject("params").getString("approvalPolicy"))
         assertEquals(VOICE_PROMPT, start.getJSONObject("params").getString("developerInstructions"))
-        // A prompt before the thread is there waits for it.
         link.prompt("hi")
         assertEquals("thread/start", written.last().getString("method"))
         assertEquals(listOf(LinkEvent.Session("t1"), LinkEvent.Ready), link.read("""{"id":2,"result":{"thread":{"id":"t1"}}}"""))
@@ -235,11 +226,9 @@ class AgentLinkTest {
         assertFalse(link.answer("c0", allow = true, always = true, instead = null))
         assertEquals(0, written.last().getInt("id"))
         assertEquals("acceptForSession", written.last().getJSONObject("result").getString("decision"))
-        // Questions it can't take by voice are refused.
         link.read("""{"id":1,"method":"item/tool/requestUserInput","params":{}}""")
         assertEquals(-32601, written.last().getJSONObject("error").getInt("code"))
 
-        // A second prompt waits for the turn, which is then stopped.
         link.prompt("again")
         assertEquals("item/tool/requestUserInput isn't supported", written.last().getJSONObject("error").getString("message"))
         link.cancel()
@@ -249,7 +238,6 @@ class AgentLinkTest {
             listOf(LinkEvent.Done(cancelled = true)),
             link.read("""{"method":"turn/completed","params":{"threadId":"t1","turn":{"id":"u1","status":"interrupted","error":null}}}"""),
         )
-        // The stop dropped the waiting prompt.
         assertEquals("turn/interrupt", written.last().getString("method"))
     }
 
@@ -326,7 +314,6 @@ class AgentLinkTest {
             ),
             events,
         )
-        // Where the session is kept, then the waiting prompt.
         assertEquals(listOf("get_state", "prompt"), written.drop(1).map { it.getString("type") })
         assertEquals("and then?", written.last().getString("message"))
         assertEquals(
@@ -360,7 +347,6 @@ class AgentLinkTest {
         assertTrue(resumed.open("/s/old.jsonl").isEmpty())
         assertEquals("/s/old.jsonl", written.single().getString("sessionPath"))
         assertTrue(resumed.read("""{"id":"v1","type":"response","command":"switch_session","success":true,"data":{"cancelled":false}}""").isEmpty())
-        // The file was gone: a new session under its name.
         assertEquals(
             listOf(LinkEvent.ResumeFailed, LinkEvent.Ready),
             resumed.read("""{"id":"v2","type":"response","command":"get_state","success":true,"data":{"messageCount":0}}"""),

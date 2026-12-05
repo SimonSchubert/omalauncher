@@ -1,5 +1,6 @@
 package dev.omalauncher.theme
 
+import androidx.annotation.WorkerThread
 import dev.omalauncher.system.CountingInputStream
 import dev.omalauncher.net.openHttp
 import org.apache.commons.compress.archivers.tar.TarArchiveInputStream
@@ -8,12 +9,8 @@ import java.io.IOException
 import java.io.InputStream
 import java.util.zip.GZIPInputStream
 
-/**
- * Unpacks a GitHub tarball at [url] into [into], without the top directory
- * GitHub wraps it in. Takes regular files whose path [keep] accepts, and
- * none that would land outside [into]. [onProgress] gets the megabytes read
- * so far; past [maxMegabytes] it gives up. Blocking.
- */
+/** GitHub wraps a tarball's files in a top directory. */
+@WorkerThread
 internal fun unpackTarball(
     url: String,
     into: File,

@@ -1,22 +1,6 @@
 #!/usr/bin/env bash
 # Runs in the guest, for scripts/store-previews.sh: demo data for the store widgets that
-# otherwise only say how to set them up. `gh` answers like a signed-in account, Home
-# Assistant's states are files that curl reads, `curl` answers Cursor's dashboard (cursor-plan, grok-bot) and xai's Grok account, and
-# the Tesla tile reads its own fixture, go-limit reads an OpenCode database, `python3` answers
-# google-calendar's feed script and lastfm's helper, and two sleeping `claude` processes stand in for claude-top's
-# and alorse/claude's Claude Code instances. `python` answers
-# codex-quota's and photoprism-random's scripts, widget-maker finds its script set up and a
-# draft waiting, and `ssh` streams a Flipper menu to flipper-zero. `agy` answers agy-limits, agenda
-# reads two calendars from local .ics files, 9g420's codex-quota reads a Codex session, and the
-# voice widgets find themselves set up with a reply read and a sentence dictated. `python3` also
-# answers simkl's helper, `ip` and `getent` put tailscale on a tailnet, ppt-maker, DEV LOGS,
-# flashcards, script-launcher, layout-saver, radio, photo, gb-widget and neon-ytdlp find saved
-# files, `fastfetch` greets terminal-profiles, cleaner finds caches worth clearing, `adb` answers
-# private-space like a phone with its Private Space open, `perl` answers wifi-radar's scan with a
-# made-up home network, `ssh` answers server-pulse's collector, speedtest finds a finished run,
-# share-bridge a link that's up, libre-summary three quits the Libre app saved, and `websocat` answers nostr-inbox's relays. `ping` answers network
-# with real-looking round trips (the emulator's own replies all say 0 ms), and `python3` answers vacuum's
-# status like a robot on its dock. With "off", puts everything back.
+# otherwise only say how to set them up. With "off", puts everything back.
 set -u
 demo=/tmp/store-previews-demo
 ha=~/.config/omarchy-proot/home-assistant
@@ -63,7 +47,6 @@ omagit=~/projects/weather-cli
 solaredge=~/.config/omarchy-solaredge/data.json
 solaredgeauth=~/.config/omarchy-solaredge/auth.json
 
-# Moves a real file aside before the demo writes its own; "off" puts it back.
 aside() { [ -f "$1" ] && [ ! -f "$1.before-demo" ] && mv "$1" "$1.before-demo"; mkdir -p "${1%/*}"; }
 
 if [ "${1:-}" = off ]; then
@@ -230,8 +213,6 @@ tracks = [{"artist": a, "title": t, "url": "https://www.last.fm/music/" + a.repl
 print(json.dumps({"tracks": tracks, "stats": {"scrobbles": 48213, "artists": 2147, "albums": 4380, "tracks": 11952,
                   "url": "https://www.last.fm/user/demo"}}, ensure_ascii=False))
 PY
-# simkl: signed in, with a made-up week of TV, anime and a film from `python3`, each with a
-# plain gradient poster.
 aside "$simkl"
 echo demo > "$simkl"
 cat > "$demo/simkl.py" <<'PY'
@@ -263,7 +244,6 @@ items = [{"t": t, "kind": k, "title": title, "sub": sub, "url": "https://simkl.c
           "poster": poster("%d" % i, top, bottom)} for i, (title, k, sub, t, fin, top, bottom) in enumerate(shows)]
 print(json.dumps({"user": "Sam", "items": items}, ensure_ascii=False))
 PY
-# vacuum: a robot charged on its dock after a sweep and mop of the flat.
 printf '%s\n' '{"ok":true,"ip":"192.168.1.40","did":"123456789","status":4,"status_text":"Charging","busy":false,"fault":2103,"fault_warn":false,"fault_text":"docked","battery":87,"mode":1,"mode_text":"Sweep + mop","sweep_type":0,"sweep_text":"Global","suction":2,"suction_text":"Medium","water":1,"water_text":"Mid","mop_route":1,"mop_text":"Y","minutes":42,"area":58,"map_url":"","consumables":{"side_brush":71,"main_brush":84,"filter":63,"mop":38}}' > "$demo/vacuum.json"
 cat > /usr/local/bin/python3 <<'EOF'
 #!/bin/sh
@@ -384,7 +364,6 @@ exec /usr/bin/python "$@"
 EOF
 chmod +x /usr/local/bin/python
 
-# widget-maker: its script set up, Claude Code on the PATH, and a finished draft waiting.
 aside "$owlmaker"
 echo 7 > "$owlmaker"
 printf '#!/bin/sh\nexit 0\n' > /usr/local/bin/claude
@@ -399,7 +378,6 @@ EOF
 aside "$owlstatus"
 printf '{"state":"done","req":"moon phase as a big emoji with its name below","file":"made-demo-moon.owl","summary":"","error":"","agent":"claude","edit":"","t":%s}\n' "$(date +%s)" > "$owlstatus"
 
-# flipper-zero: `ssh` answers the bridge's stream with one frame of the main menu.
 aside "$flipper"
 echo flipper@desktop > "$flipper"
 /usr/bin/python3 - > "$demo/flipper.json" <<'PY'
@@ -419,7 +397,6 @@ esac
 EOF
 chmod +x /usr/local/bin/ssh
 
-# agy-limits: `agy` answers /usage like a signed-in account part way through its limits.
 aside "$agy"
 echo demo > "$agy"
 cat > /usr/local/bin/agy <<'EOF'
@@ -598,7 +575,6 @@ cat > "$flashcards" <<'JSON'
  {"id":23,"front":"el billete","back":"the ticket","bias":"normal"},{"id":24,"front":"sin embargo","back":"however","bias":"more"}]}
 JSON
 
-# mr-ples's script-launcher: a few everyday scripts in its folder, edited over the last weeks.
 for s in backup-dotfiles clean-downloads pull-repos serve-here update-system; do aside "$scripts/$s.sh"; done
 script() { printf '#!/bin/sh\n# %s\n%s\n' "$2" "$3" > "$scripts/$1.sh"; chmod +x "$scripts/$1.sh"; touch -d "$4 days ago" "$scripts/$1.sh"; }
 script backup-dotfiles "copy ~/.config to the backup folder" 'rsync -a --delete ~/.config/ ~/backup/config/' 2

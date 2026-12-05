@@ -2,7 +2,6 @@ package dev.omalauncher.wayland
 
 import android.view.KeyEvent
 
-/** Maps Android key codes and characters to Linux evdev codes (US layout). */
 object Keys {
     const val KEY_LEFTSHIFT = 42
     const val KEY_BACKSPACE = 14
@@ -71,10 +70,8 @@ object Keys {
 
     fun evdev(event: KeyEvent): Int? = byKeyCode[event.keyCode]
 
-    /** Shift, Ctrl, Alt, Super and Caps Lock, which a latched modifier shouldn't fold into. */
     fun isModifier(code: Int) = modifierBit(code) != 0
 
-    /** The wl_keyboard modifier bit evdev [code] sets, 0 for a key that isn't a modifier. */
     fun modifierBit(code: Int) =
         when (code) {
             42, 54 -> MOD_SHIFT

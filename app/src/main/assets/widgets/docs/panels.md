@@ -12,7 +12,10 @@ is picked in settings › gestures, or in style.toml as the panel's file name (s
 [gestures]
 swipe-up = "my-drawer.owl"     # drawer.owl by default; "none" leaves the swipe to tapping the bar
 swipe-down = "controls.owl"    # "none" by default: nothing until one is picked
+double-tap = "voice.owl"       # "none" by default; "lock" locks the screen (GitHub and F-Droid builds)
 ```
+
+A double tap counts where no tile takes the taps: empty space, or a face whose touch handlers don't take them.
 
 The drawer is the panel picked for swiping up, else `drawer.owl`, else `.stock-drawer.owl`: the drawer as this
 launcher ships it, which it keeps that way. So a drawer that's removed or stops compiling never locks anyone out of

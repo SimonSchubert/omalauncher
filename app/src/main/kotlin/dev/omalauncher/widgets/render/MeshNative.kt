@@ -4,7 +4,6 @@ import dev.omalauncher.widgets.lang.BspParts
 import dev.omalauncher.widgets.lang.MeshKernel
 import dev.omalauncher.widgets.lang.ObjParts
 
-/** JNI bindings, see cpp/mesh3d.c: building a mesh, in the scene3d library. */
 object MeshNative {
     @JvmStatic external fun cornerNormals(
         points: FloatArray,
@@ -26,7 +25,6 @@ object MeshNative {
     @JvmStatic external fun scanObj(text: String): Array<Any?>?
 }
 
-/** owl's mesh building in C, which gives the same numbers: a big model's first frame comes without the wait. */
 object NativeMeshKernel : MeshKernel {
     override fun cornerNormals(
         points: FloatArray,
@@ -47,7 +45,6 @@ object NativeMeshKernel : MeshKernel {
 
     override fun scanObj(text: String): ObjParts? = if (scene3dLoaded) objParts(MeshNative.scanObj(text)) else null
 
-    /** What cpp/mesh3d.c's bsp() answers, as owl takes it. */
     fun bspParts(a: Array<Any?>?): BspParts? =
         when {
             a == null -> null
@@ -55,7 +52,6 @@ object NativeMeshKernel : MeshKernel {
             else -> BspParts(a[0] as FloatArray, a[1] as IntArray, a[2] as FloatArray, a[3] as FloatArray?, a[4] as IntArray)
         }
 
-    /** What cpp/mesh3d.c's scanObj() answers, as owl takes it. */
     @Suppress("UNCHECKED_CAST")
     fun objParts(a: Array<Any?>?): ObjParts? =
         a?.let {

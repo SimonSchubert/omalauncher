@@ -63,13 +63,10 @@ internal fun WidgetTile(
     install: WidgetEngine.Install?,
     onInstall: () -> Unit,
     onFix: (String) -> Unit,
-    /** Where Linux stands, if the widget needs it and it isn't running: a placeholder keeps its cells. */
     waitsForLinux: LinuxPhase? = null,
     onInstallLinux: () -> Unit = {},
-    /** How much of a face the soft keyboard covers while one of its fields has it, in pixels: its `screenInset` then. */
     keyboard: Float = 0f,
 ) {
-    // A face draws straight on the wallpaper, without a tile's frame; selected, it still shows the focus border.
     val bare = spec.isFace && waitsForLinux == null && instance != null && needs.isEmpty()
     Box(
         modifier
@@ -82,12 +79,10 @@ internal fun WidgetTile(
             ).pointerInput(spec) { detectTapGestures(onTap = { onTap() }) },
     ) {
         if (waitsForLinux != null) {
-            // While an installed Linux starts up the tile stays empty; it only offers an install when there's none.
             if (waitsForLinux != LinuxPhase.Checking && waitsForLinux != LinuxPhase.Installed) {
                 LinuxPlaceholder(spec.name, waitsForLinux, onInstallLinux)
             }
         } else if (instance != null && needs.isNotEmpty()) {
-            // What the launcher says on a tile is in its own direction; the widget's nodes below are in theirs.
             LauncherDirection {
             Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 BasicText(spec.name, style = Mono.copy(color = Palette.muted))
@@ -111,11 +106,6 @@ internal fun WidgetTile(
                 BasicText(spec.error.orEmpty(), style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small))
             }
         } else if (bare) {
-            // The whole screen: under the status bar and the navigation bar. The nodes keep clear of the camera cutout, of
-            // the status bar while it stays (statusBar true) and of a navigation bar at the side, in landscape; the one along
-            // the bottom is the face's to mind, through screenInset, as an edge app's is, and so is the keyboard while one of
-            // its fields has it. With `edge` the top and the sides are the face's to mind too, through screenTop, screenLeft
-            // and screenRight.
             val top = if (instance.showsStatusBar()) WindowInsets.statusBars.union(WindowInsets.displayCutout) else WindowInsets.displayCutout
             val covered = top.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal).union(WindowInsets.navigationBars.only(WindowInsetsSides.Horizontal))
             WidgetContent(instance, Modifier.fillMaxSize(), cells, if (instance.program.edge) WindowInsets(0, 0, 0, 0) else covered)
@@ -127,10 +117,6 @@ internal fun WidgetTile(
     }
 }
 
-/**
- * A widget that runs Linux commands, before Linux is installed: its name and an offer to install. While Linux is
- * stopped, an offer to start it; both buttons open Linux's settings.
- */
 @Composable
 private fun LinuxPlaceholder(
     name: String,
@@ -176,10 +162,6 @@ private fun TileButton(
     )
 }
 
-/**
- * An owl app's window: its title, with a back chevron while its `back` holds, over its view. `title: ""` leaves the
- * title row out, for an app that draws its own; Back still goes up a level while `back` holds.
- */
 @Composable
 internal fun OwlAppWindow(
     spec: WidgetSpec,
@@ -187,10 +169,6 @@ internal fun OwlAppWindow(
 ) {
     val title = instance.program.screenTitle?.let { instance.eval(it, instance.root, "title").text() } ?: spec.name
     val up: (() -> Unit)? = if (instance.canGoUp()) { { instance.goUp() } } else null
-    // Full screen like any Android app: no window border or side gap, and no ✕ (Back leaves the app and
-    // Recents closes it; close() still does). The view runs to the screen's edges.
-    // With `edge` it runs on under the navigation bar too: only the keyboard pushes its bottom up.
-    // With `statusBar: false` it runs up to the top edge, around a camera cutout, which `screenTop` measures.
     val statusBar = instance.showsStatusBar()
     var sides = WindowInsetsSides.Horizontal
     if (!instance.program.edge) sides += WindowInsetsSides.Bottom
@@ -204,16 +182,8 @@ internal fun OwlAppWindow(
     ScreenTop(instance, statusBar)
 }
 
-/**
- * True while a widget is drawn off screen for its preview picture. That drawing shares the live instance, and has no
- * status or navigation bar, so it leaves the insets the home screen measured alone.
- */
 internal val LocalOffscreen = staticCompositionLocalOf { false }
 
-/**
- * Tells an edge face what [covered] takes of the screen, the status bar, a camera cutout and a navigation bar at the side:
- * its top as `screenTop`, and its sides, in landscape, as `screenLeft` and `screenRight`.
- */
 @Composable
 private fun EdgeFaceInsets(
     instance: WidgetInstance,
@@ -231,7 +201,6 @@ private fun EdgeFaceInsets(
     }
 }
 
-/** Tells an app's `screenTop` how much of its top a camera cutout covers: none while the status bar shows, which the view starts below. */
 @Composable
 private fun ScreenTop(
     instance: WidgetInstance,
@@ -244,11 +213,6 @@ private fun ScreenTop(
     SideEffect { instance.setScreenTop(dp) }
 }
 
-/**
- * Tells an `edge` app's or a [face]'s `screenInset` how much of its bottom the navigation bar covers; for an app none while
- * the keyboard is up, and for a face the [keyboard] (in pixels) while one of its fields has it. A face goes straight back
- * to the navigation bar as the keyboard starts closing, rather than to none until it has.
- */
 @Composable
 private fun ScreenInset(
     instance: WidgetInstance,
@@ -267,7 +231,6 @@ private fun ScreenInset(
     SideEffect { instance.setScreenInset(dp) }
 }
 
-/** A widget's screen { }, full screen over home in an Omarchy window titled by its `title` or the widget's name. */
 @Composable
 internal fun WidgetScreenPanel(
     spec: WidgetSpec,

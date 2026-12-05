@@ -1,20 +1,13 @@
 package dev.omalauncher.widgets.lang
 
 /**
- * How much work a Shader's AGSL does for each pixel: a frame waits for every pixel, and nothing stops a heavy one,
- * whose frame hangs the GPU and takes the launcher down (or the phone's graphics) every time its page shows. AGSL
- * only bounds each loop on its own (under 100,000 turns), so three loops inside each other pass it. The launcher
- * draws only code within [MAX_TURNS], and the store's review checks the code it can see before anyone installs it.
- *
- * The count is the turns of every loop, those inside another multiplied by the outer one's, and a call to the
- * shader's own function counts that function's work. AGSL loops count with constant bounds (`for (int i = 0; i < 8;
- * i++)`, a `const` in place of a number), so their turns can be worked out; `break` is ignored, the count is the most.
+ * A heavy AGSL shader hangs the GPU and takes the launcher (or the phone's graphics) down every time its page shows.
+ * AGSL bounds each loop only on its own (under 100,000 turns), so three loops inside each other pass it. AGSL loops
+ * have constant bounds, so their turns can be worked out.
  */
 object ShaderCost {
-    /** Loop turns a pixel may take: far above the store's shaders (the heaviest, jinja, does 205), far below a hang. */
     const val MAX_TURNS = 1000L
 
-    /** Why [code] isn't drawn, or null when its work is within [MAX_TURNS]. */
     fun problem(code: String): String? {
         val turns =
             try {
@@ -22,7 +15,6 @@ object ShaderCost {
             } catch (e: Unclear) {
                 return "its loops can't be counted (${e.message}): count with fixed numbers, for (int i = 0; i < 8; i++), or a const"
             } catch (e: StackOverflowError) {
-                // Brackets nested thousands deep: it runs while the screen is built, where an Error would end the launcher.
                 return "its loops can't be counted (brackets nested too deep): count with fixed numbers, for (int i = 0; i < 8; i++), or a const"
             }
         if (turns <= MAX_TURNS) return null
@@ -31,12 +23,10 @@ object ShaderCost {
             "use fewer loops inside loops, or fewer turns"
     }
 
-    /** Loop turns per pixel of [code]'s main(), at most [LIMIT]. */
     fun turns(code: String): Long {
         val t = tokens(code)
         val consts = HashMap<String, Double>()
         val functions = HashMap<String, IntRange>()
-        // `const int N = 8;`, at the top or in a function: a name it may count to.
         for (k in t.indices) {
             if (t[k] != "const" || t.getOrNull(k + 3) != "=") continue
             val end = t.subList(k, t.size).indexOf(";")
@@ -48,7 +38,6 @@ object ShaderCost {
             when {
                 t[i] == "{" -> depth++
                 t[i] == "}" -> depth--
-                // `float wave(float2 p) {` at the top: one of the shader's own functions.
                 depth == 0 && isName(t[i]) && i + 2 < t.size && isName(t.getOrNull(i + 1)) && t[i + 2] == "(" -> {
                     val close = match(t, i + 2)
                     if (t.getOrNull(close + 1) == "{") {
@@ -70,7 +59,6 @@ object ShaderCost {
         return cost("main", emptySet())
     }
 
-    /** Counts are kept at most this, so many loops inside each other don't overflow. */
     const val LIMIT = 1_000_000_000_000L
 
     private class Count(
@@ -79,7 +67,6 @@ object ShaderCost {
         val functions: Map<String, IntRange>,
         val call: (String) -> Long,
     ) {
-        /** Turns of the tokens from [from] up to (not including) [to]. */
         fun block(
             from: Int,
             to: Int,
@@ -104,7 +91,6 @@ object ShaderCost {
             return sum
         }
 
-        /** The last token of the statement starting at [from], its `;` (or the `}` of a block). */
         fun statementEnd(from: Int): Int {
             var i = from
             while (i < t.size) {
@@ -124,7 +110,6 @@ object ShaderCost {
             return t.size - 1
         }
 
-        /** Turns of a loop from its header's tokens, `int i = 0; i < 8; i++`. */
         fun trips(header: List<String>): Long {
             val parts = split(header)
             if (parts.size != 3) throw Unclear("a loop without three parts")
@@ -159,7 +144,6 @@ object ShaderCost {
             return n.coerceIn(0.0, LIMIT.toDouble()).toLong()
         }
 
-        /** [header] cut at its top-level `;`s. */
         fun split(header: List<String>): List<List<String>> {
             val out = ArrayList<List<String>>()
             var at = 0
@@ -177,7 +161,6 @@ object ShaderCost {
         }
     }
 
-    /** A loop bound: numbers, consts, + - * /, brackets and casts like float(8). */
     private class Expr(
         val t: List<String>,
         val consts: Map<String, Double>,
@@ -229,12 +212,10 @@ object ShaderCost {
 
     private fun isName(s: String?) = s != null && (s[0].isLetter() || s[0] == '_')
 
-    /** The index of the bracket that closes the one at [open]. */
     private fun match(
         t: List<String>,
         open: Int,
     ): Int {
-        // A `for` at the end of the code, or one without its brackets, has none to match.
         val o = t.getOrNull(open)?.takeIf { it == "(" || it == "{" } ?: throw Unclear("a bracket missing")
         val c = if (o == "(") ")" else "}"
         var depth = 0
@@ -257,7 +238,6 @@ object ShaderCost {
 
     private val TOKEN = Regex("""[A-Za-z_][A-Za-z0-9_]*|\d+\.?\d*(?:[eE][-+]?\d+)?[fF]?|\.\d+(?:[eE][-+]?\d+)?[fF]?|\+\+|--|[-+*/<>=!]=|&&|\|\||\S""")
 
-    /** [code] as tokens, without comments. */
     private fun tokens(code: String): List<String> {
         val bare = code.replace(Regex("""//[^\n]*|/\*[\s\S]*?\*/"""), " ")
         return TOKEN.findAll(bare).map { it.value }.toList()

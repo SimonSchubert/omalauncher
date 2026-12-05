@@ -24,15 +24,16 @@ file.
 ## Build and test
 
 ```sh
-./scripts/fetch-proot.sh      # once per checkout, and again when the build asks; needs bsdtar
+./scripts/fetch-proot.sh      # once per checkout, and again when the build asks; needs bsdtar and python3
 ./scripts/fetch-ghostty-vt.sh # the built-in terminal's engine, the same way; without it its tests skip
+./scripts/fetch-sherpa.sh     # voice's sherpa-onnx; the app doesn't compile without it. JAVA_HOME at JDK 17
 ./gradlew :owl:test :app:testFossDebugUnitTest :owl:owlJar
 ./gradlew :app:assembleFossDebug :app:lintFossDebug :app:lintPlayDebug
 ./scripts/sanitize-c.sh       # the C's tests again with ASan and UBSan; needs gcc
 ```
 
-These are what CI runs (`.github/workflows/ci.yml`), apart from the two fetch
-scripts: CI builds without proot. Run them before you call a change done.
+These are what CI runs (`.github/workflows/ci.yml`), apart from
+`fetch-proot.sh`: CI builds without proot. Run them before you call a change done.
 
 - `app/src/main/jniLibs/` (proot) and `local.properties` are gitignored. A new
   `git worktree` has neither: its APK installs, but every Linux command exits
@@ -55,6 +56,12 @@ scripts: CI builds without proot. Run them before you call a change done.
   through one of the four update mechanisms in ARCHITECTURE.md "Updates": a new
   rootfs step id, a `Versioned` migration, a `ManagedFiles` policy, or a new
   `Compiler.LEVEL` (below). Never delete an old reader.
+- **Two builds, one language.** The `foss` build may ask for permissions
+  Google Play restricts; `play` may not. Such a permission goes in
+  `app/src/foss/AndroidManifest.xml`, and the code checks
+  `context.declares(...)`, never the flavor. The play build's permissions are
+  listed in `app/play-permissions.txt`, which its build checks. Widgets and
+  OWL are the same in both builds. See ARCHITECTURE.md "Two builds".
 - **OWL language level.** `Compiler.LEVEL` (owl module) is the language
   version. Anything a widget could depend on goes into the next unreleased
   level: if the current level has already shipped in a release (see
@@ -76,6 +83,28 @@ scripts: CI builds without proot. Run them before you call a change done.
   app language in Android Settings crashes Settings for a launcher.
 - **Fix what's asked.** Don't change behavior or add mechanisms beyond the
   task. Mention anything else you notice instead of changing it.
+
+## Comments
+
+Don't write comments that explain code, and never one that argues why a
+workaround or shortcut is fine: the next agent copies the pattern along with
+its excuse. Fix the cause instead: a clearer name, a type that rules out the
+wrong state, `@MainThread`/`@WorkerThread`, a test, or a check whose failure
+message says what to do (like `HardcodedTextTest`).
+
+A comment stays only for:
+
+- a fact about something outside this code: Android, a device, proot, Linux, a
+  library. Start it with what it's about ("Android 12+ refuses...");
+- an issue or PR link (`#123`, a URL);
+- a license header or a tool directive (`shellcheck disable=...`).
+
+`CommentPolicyTest` holds every source file (Kotlin, C, shell, Python) to its
+count in `app/src/test/resources/comment-baseline.txt`, so comments can only go
+away. When you remove some, lower the baseline:
+`UPDATE_COMMENT_BASELINE=1 ./gradlew :app:testFossDebugUnitTest --tests '*CommentPolicyTest*' --rerun`.
+Never raise it to make room for a new comment. The `.owl` widget docs and
+examples aren't code comments and aren't covered.
 
 ## Commits
 

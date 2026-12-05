@@ -18,10 +18,8 @@ import java.time.Instant
 
 private const val TAG = "theme-catalog"
 
-/** The orders offered above the catalog grid. */
 internal enum class ThemeSort { LISTED, NEWEST, RATING }
 
-/** [themes] in [sort], with themes GitHub didn't answer about last. */
 internal fun sortThemes(
     themes: List<CatalogTheme>,
     sort: ThemeSort,
@@ -36,40 +34,29 @@ internal fun sortThemes(
     return themes.sortedWith(compareBy<CatalogTheme> { value(it) == null }.thenByDescending { value(it) ?: 0 })
 }
 
-/** A theme on omarchy.org/themes, with what GitHub said about its repo; null where it didn't. */
 class CatalogTheme(
     val title: String,
     val repo: ThemeRepo,
-    /** Its screenshot on omarchy.org, 1200x675. */
+    /** omarchy.org's screenshots are 1200x675. */
     val image: String,
-    /** When its GitHub repo was created, as the theme's upload date. */
     val created: Long? = null,
-    /** GitHub stars, as the community's rating. */
     val stars: Long? = null,
-    /** Its wallpapers' paths in the repo, in the order a theme shows them. */
     val wallpapers: List<String>? = null,
-    /** About what installing it downloads: the size of its files. */
     val bytes: Long? = null,
-    /** The file its colors come from, colors.toml or alacritty.toml; a guess of colors.toml when its files weren't read. */
     val colorsFile: String? = "colors.toml",
 )
 
-/** What a catalog theme's repo holds, for its preview page; null where GitHub didn't say. */
 class CatalogDetails(
-    /** Its palette, resolved like an installed theme's. */
     val colors: Map<String, String>?,
-    /** Its wallpapers' paths in the repo, in the order a theme shows them. */
     val wallpapers: List<String>?,
-    /** About what installing it downloads: the size of its files. */
     val bytes: Long?,
 ) {
     val isLight get() = colors?.get("mode") == "light"
 }
 
 /**
- * The community themes omarchy.org/themes lists, from the widget store's themes.json: its CI reads the page and asks
- * GitHub for each repo's stars, creation date and files every few hours, so one download has all of it. The last
- * copy that parsed is kept in [cacheDir] for offline use, with the screenshots.
+ * omarchy.org/themes, from the widget store's themes.json: its CI reads the page and asks GitHub for each repo's
+ * stars, creation date and files every few hours.
  */
 class ThemeCatalog(
     private val cacheDir: File,
@@ -84,7 +71,6 @@ class ThemeCatalog(
     private val cached get() = File(cacheDir, "theme-catalog.json")
     private val images get() = File(cacheDir, "theme-catalog")
 
-    /** Shows the cached list right away, then the current one. */
     suspend fun refresh() {
         if (loading) return
         loading = true
@@ -110,7 +96,6 @@ class ThemeCatalog(
 
     private fun readCached() = runCatching { parse(cached.readText()) }.getOrDefault(emptyList())
 
-    /** The entry for [repo], from the cached catalog when it wasn't opened since the launcher started. */
     fun entryFor(repo: ThemeRepo): CatalogTheme? =
         entries
             .ifEmpty { readCached() }
@@ -118,7 +103,6 @@ class ThemeCatalog(
 
     private val wallpapers get() = File(cacheDir, "theme-wallpapers")
 
-    /** One of [theme]'s wallpapers, by its [path] in the repo, downloaded once; the cache is Android's to clear. */
     suspend fun wallpaper(
         theme: CatalogTheme,
         path: String,
@@ -137,7 +121,6 @@ class ThemeCatalog(
             }.onFailure { Log.w(TAG, "no wallpaper $path for ${theme.title}", it) }.getOrNull()
         }
 
-    /** [theme]'s screenshot, downloaded once. */
     suspend fun image(theme: CatalogTheme): File? =
         withContext(Dispatchers.IO) {
             runCatching {
@@ -151,7 +134,6 @@ class ThemeCatalog(
 
     private val details = HashMap<String, CatalogDetails>()
 
-    /** [theme]'s palette, from its colors file on GitHub, with its wallpapers and size from the catalog. Kept until the launcher restarts. */
     suspend fun details(theme: CatalogTheme): CatalogDetails =
         withContext(Dispatchers.IO) {
             val key = theme.repo.label.lowercase()
@@ -165,7 +147,6 @@ class ThemeCatalog(
                     }.onFailure { Log.w(TAG, "no colors for ${theme.title}", it) }.getOrNull()
                 }
             val out = CatalogDetails(colors, theme.wallpapers, theme.bytes)
-            // Only a full answer is kept, so a failed call is tried again next time.
             if (colors != null || theme.colorsFile == null) synchronized(details) { details[key] = out }
             out
         }
@@ -177,7 +158,7 @@ class ThemeCatalog(
         private val SAFE_FILE = Regex("^[A-Za-z0-9_-][A-Za-z0-9._-]*$")
         private val COLORS_FILES = setOf("colors.toml", "alacritty.toml")
 
-        /** themes.json (the widget store's tools/themes.py); an entry it can't read is left out, not the rest. */
+        /** themes.json, written by the widget store's tools/themes.py. */
         fun parse(json: String): List<CatalogTheme> {
             val themes = JSONObject(json).getJSONArray("themes")
             return (0 until themes.length())

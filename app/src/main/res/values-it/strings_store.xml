@@ -132,11 +132,23 @@
     <string name="store_uploading">caricamento…</string>
     <string name="store_share_get_code">crea codice QR</string>
     <string name="store_something_wrong">qualcosa è andato storto</string>
-    <string name="store_share_uploads">caricamento pubblico su %1$s per %2$d giorni</string>
+    <plurals name="store_share_uploads">
+        <item quantity="one">caricamento pubblico su %1$s per %2$d giorno</item>
+        <item quantity="many">caricamento pubblico su %1$s per %2$d giorni</item>
+        <item quantity="other">caricamento pubblico su %1$s per %2$d giorni</item>
+    </plurals>
     <string name="store_share_send_link">Oppure manda il link: è permanente, contiene tutto il widget.</string>
     <string name="store_share_too_big_link">Troppo grande per un link: condividilo con il codice QR.</string>
-    <string name="store_share_pasted_permanent">Rimanda a %1$s, sparisce tra %2$d giorni. Il link qui sotto è permanente.</string>
-    <string name="store_share_pasted">Rimanda a %1$s, sparisce tra %2$d giorni.</string>
+    <plurals name="store_share_pasted_permanent">
+        <item quantity="one">Rimanda a %1$s, sparisce tra %2$d giorno. Il link qui sotto è permanente.</item>
+        <item quantity="many">Rimanda a %1$s, sparisce tra %2$d giorni. Il link qui sotto è permanente.</item>
+        <item quantity="other">Rimanda a %1$s, sparisce tra %2$d giorni. Il link qui sotto è permanente.</item>
+    </plurals>
+    <plurals name="store_share_pasted">
+        <item quantity="one">Rimanda a %1$s, sparisce tra %2$d giorno.</item>
+        <item quantity="many">Rimanda a %1$s, sparisce tra %2$d giorni.</item>
+        <item quantity="other">Rimanda a %1$s, sparisce tra %2$d giorni.</item>
+    </plurals>
     <string name="store_share_permanent">Permanente: tutto il widget è nell’immagine.</string>
     <string name="store_share_code">condividi codice QR</string>
     <string name="store_share_link">condividi link</string>
@@ -160,7 +172,11 @@
     <string name="store_add">aggiungi</string>
 
     <string name="store_theme_title">temi della community</string>
-    <string name="store_theme_search">cerca tra %1$d temi</string>
+    <plurals name="store_theme_search">
+        <item quantity="one">cerca in %1$d tema</item>
+        <item quantity="many">cerca tra %1$d temi</item>
+        <item quantity="other">cerca tra %1$d temi</item>
+    </plurals>
     <string name="store_theme_header">creati dalla community, elencati su omarchy.org/themes · installati da GitHub</string>
     <string name="store_theme_sort">ordina</string>
     <string name="store_theme_sort_listed">come elencati</string>

@@ -4,10 +4,6 @@ import android.content.Context
 import dev.omalauncher.voice.ModelFiles.Part
 import java.io.File
 
-/**
- * Supertonic 3's files on the phone ([ModelFiles]), for [SherpaVoice] to read replies aloud with: downloaded when
- * asked for in the voice settings, from Hugging Face.
- */
 internal object SupertonicModel {
     private const val HF = "https://huggingface.co/csukuangfj2/sherpa-onnx-supertonic-3-tts-int8-2026-05-11/resolve/main"
     const val MODEL = "supertonic-3-tts-int8"
@@ -25,7 +21,6 @@ internal object SupertonicModel {
 
     val files = ModelFiles("supertonic", "tts", PARTS, pref = "supertonic")
 
-    /** Supertonic 3's languages. */
     val LANGUAGES = setOf("en", "ko", "ja", "ar", "bg", "cs", "da", "de", "el", "es", "et", "fi", "fr", "hi", "hr", "hu", "id", "it", "lt", "lv", "nl", "pl", "pt", "ro", "ru", "sk", "sl", "sv", "tr", "uk", "vi")
 
     /** Its voices: female 1-5, then male 1-5 (sherpa-onnx merges F1..F5, M1..M5 in name order). */
@@ -37,7 +32,6 @@ internal object SupertonicModel {
 
     fun voiceName(sid: Int) = "$PREFIX$sid"
 
-    /** The voice a saved name stands for; null for none of Supertonic's. */
     fun sid(name: String?): Int? = name?.removePrefix(PREFIX)?.takeIf { name.startsWith(PREFIX) }?.toIntOrNull()?.takeIf { it in 0 until VOICES }
 
     fun dir(context: Context) = File(files.dir(context), MODEL)
@@ -47,7 +41,6 @@ internal object SupertonicModel {
 
     fun speaks(language: String) = code(language) in LANGUAGES
 
-    /** Whether replies in [language] ("de") are read by Supertonic: downloaded, picked, and a language it knows. */
     fun used(
         context: Context,
         language: String,

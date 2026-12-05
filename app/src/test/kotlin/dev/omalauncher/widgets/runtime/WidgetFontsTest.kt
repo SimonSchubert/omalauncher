@@ -6,7 +6,6 @@ import org.junit.Test
 import java.nio.ByteBuffer
 
 class WidgetFontsTest {
-    /** A font's table directory with only an fvar table, holding [axes] as (tag, min, max). */
     private fun font(vararg axes: Triple<String, Int, Int>): ByteArray {
         val fvar = 12 + 16
         val b = ByteBuffer.allocate(fvar + 16 + 20 * axes.size)
@@ -26,7 +25,6 @@ class WidgetFontsTest {
     @Test fun aFontWithoutOneHasNone() {
         assertNull(weightAxis(font(Triple("wdth", 75, 100))))
         assertNull(weightAxis(font()))
-        // No tables at all, and one cut short.
         assertNull(weightAxis(ByteBuffer.allocate(12).putInt(0x00010000).array()))
         assertNull(weightAxis(font(Triple("wght", 100, 900)).copyOf(40)))
     }

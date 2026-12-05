@@ -10,8 +10,6 @@ esac
 # A full sync first, like repo installs: never a partial upgrade.
 pacman -Syu --noconfirm --needed base-devel git
 
-# yay is our wrapper (assets/aur/yay): it builds as the unprivileged builder,
-# getting yay itself first if needed.
 # aur/ keeps yay from picking a repo package that provides the same name.
 yay -S --noconfirm --needed --answerdiff None --answerclean None --answeredit None --removemake --cleanafter "aur/$pkg"
 

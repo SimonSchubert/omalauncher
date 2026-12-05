@@ -23,10 +23,6 @@ import kotlinx.coroutines.launch
 import kotlin.math.hypot
 import kotlin.math.max
 
-/**
- * A ripple from where a node that takes taps is pressed, in the foreground color, kept inside the node's
- * rounded corners. Only the ripple is clipped to them, not what the node holds. [radius] is in dp.
- */
 internal fun Modifier.ripple(
     source: InteractionSource,
     radius: () -> Float,
@@ -42,7 +38,6 @@ private class RippleElement(
         node.radius = radius
     }
 
-    // The source is remembered with the node, so it decides whether the node is still the same.
     override fun equals(other: Any?) = other is RippleElement && other.source === source
 
     override fun hashCode() = System.identityHashCode(source)
@@ -74,7 +69,6 @@ private class RippleNode(
                         waves += w
                         pressed[i] = w
                         w.growing = coroutineScope.launch { w.spread.animateTo(1f, tween(GROW_MS, easing = FastOutSlowInEasing)) }
-                        // The waves aren't state: drawing only follows the ones it has already read.
                         invalidateDraw()
                     }
                     is PressInteraction.Release -> pressed.remove(i.press)?.let(::fade)
@@ -89,7 +83,6 @@ private class RippleNode(
         pressed.clear()
     }
 
-    /** A quick tap still shows the whole ripple: it finishes spreading as it fades. */
     private fun fade(w: Wave) {
         coroutineScope.launch {
             w.growing?.cancel()
@@ -109,7 +102,6 @@ private class RippleNode(
         val color = Palette.foreground
         clipPath(path) {
             for (w in waves) {
-                // Far enough to reach the corner furthest from the finger.
                 val reach = hypot(max(w.at.x, size.width - w.at.x), max(w.at.y, size.height - w.at.y))
                 drawCircle(color.copy(alpha = ALPHA * w.alpha.value), reach * (START + (1 - START) * w.spread.value), w.at)
             }
@@ -121,7 +113,6 @@ private class RippleNode(
         const val FADE_MS = 250
         const val ALPHA = 0.16f
 
-        /** How big it starts, a part of how far it spreads. */
         const val START = 0.2f
     }
 }

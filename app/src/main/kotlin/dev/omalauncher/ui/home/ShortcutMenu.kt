@@ -36,7 +36,6 @@ import dev.omalauncher.ui.Mono
 import dev.omalauncher.ui.Palette
 import dev.omalauncher.ui.TextSize
 
-/** What an Android app's long-press menu does with the shortcuts it offers: lists them, opens one, pins one to home. */
 internal class ShortcutMenu(
     /** Blocks; called off the main thread. */
     val load: () -> List<OfferedShortcut>,
@@ -44,10 +43,6 @@ internal class ShortcutMenu(
     val pin: (OfferedShortcut) -> Unit,
 )
 
-/**
- * [app]'s shortcuts: opening one runs [onOpen] first, pinning one puts it on home [page] (and in the drawer), then
- * runs [onPinned].
- */
 internal fun shortcutMenu(
     runtime: Runtime,
     app: AndroidApp,
@@ -68,17 +63,12 @@ internal fun shortcutMenu(
     },
 )
 
-/**
- * The shortcuts [menu] offers: null while they load (a few milliseconds), empty when [menu] is null. The menu waits
- * for them rather than showing without them, so it opens once, whole, rather than growing as they arrive.
- * Made once per menu shown, or per [key].
- */
 @Composable
 internal fun offeredShortcuts(
     key: Any?,
     menu: () -> ShortcutMenu?,
 ): Pair<ShortcutMenu?, List<OfferedShortcut>?> =
-    // Keyed as a whole: produceState would otherwise keep the last tile's shortcuts until the next one's load.
+    // produceState keeps its last value until the new key's load is done.
     key(key) {
         val made = remember { menu() }
         val offered by produceState<List<OfferedShortcut>?>(if (made == null) emptyList() else null, made) {
@@ -87,10 +77,6 @@ internal fun offeredShortcuts(
         made to offered
     }
 
-/**
- * An app's shortcuts at the top of its long-press menu, as on stock launchers: tapping one opens it, its [+] pins it
- * to home. A [rule] below parts them from the app's own actions.
- */
 @Composable
 internal fun ShortcutRows(
     offered: List<OfferedShortcut>,
@@ -102,7 +88,6 @@ internal fun ShortcutRows(
     if (offered.isEmpty()) return
     Column {
         for (s in offered) {
-            // The + beside the row rather than in it, so keys reach both: Right goes from one to the other.
             Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min).padding(end = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                 Row(
                     Modifier
@@ -128,7 +113,6 @@ internal fun ShortcutRows(
     }
 }
 
-/** A shortcut's icon at menu size: its silhouette with monochrome icons, its initials without an icon. */
 @Composable
 private fun ShortcutIcon(s: OfferedShortcut) {
     val size = 24.dp

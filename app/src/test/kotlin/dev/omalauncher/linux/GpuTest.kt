@@ -32,7 +32,6 @@ class GpuTest {
         assertEquals(642, adrenoModelNumber("Adreno (TM) 642L"))
     }
 
-    /** A phone has one GPU. If both nodes exist, keep the Mali driver this phone already used. */
     @Test fun bothNodesStayOnMali() {
         assertEquals(GpuKind.MALI, gpuKind(hasMali = true, hasKgsl = true, kgslModel = "Adreno 740"))
     }
@@ -59,12 +58,10 @@ class GpuTest {
         GpuDrivers.retireLegacyManifest(mali, mesas)
         assertFalse(ours.exists())
         assertTrue(mesas.exists())
-        // A link is left alone: its target isn't ours to delete.
         val link = File(dir, "link.json").toPath()
         Files.createSymbolicLink(link, File(dir, "target.json").apply { writeText(mali.driverPath) }.toPath())
         GpuDrivers.retireLegacyManifest(mali, link.toFile())
         assertTrue(Files.isSymbolicLink(link))
-        // Turnip never wrote one there.
         GpuDrivers.retireLegacyManifest(GpuDrivers.of(GpuKind.TURNIP), mesas.apply { writeText(mali.driverPath) })
         assertTrue(mesas.exists())
         dir.deleteRecursively()
@@ -74,8 +71,8 @@ class GpuTest {
         val driver = GpuDrivers.of(GpuKind.MALI)
         val script = GpuDrivers.installScript(driver)
         assertTrue(script.contains("libvulkan_panfrost-glibc-aarch64.so"))
-        assertTrue(script.contains("0b8eaf709cd3559acec72b6fcf3acc24bcdb016bdc998adfedca6ff8eb60c820  /usr/local/lib64/libvulkan_panfrost.so"))
-        assertTrue(script.contains("0b8eaf709cd3559acec72b6fcf3acc24bcdb016bdc998adfedca6ff8eb60c820  /tmp/omalauncher-gpu.so"))
+        assertTrue(script.contains("063bcf0cacd6605458f01530e7fc4f4de43cda7d7a995d9518e1a6e38f5d0db6  /usr/local/lib64/libvulkan_panfrost.so"))
+        assertTrue(script.contains("063bcf0cacd6605458f01530e7fc4f4de43cda7d7a995d9518e1a6e38f5d0db6  /tmp/omalauncher-gpu.so"))
         assertTrue(script.contains("\"api_version\":\"1.4.363\""))
         assertTrue(script.contains("> '/usr/local/share/vulkan/icd.d/panfrost_icd.aarch64.json'"))
         assertTrue(trapCoversCurl(script))
@@ -92,7 +89,7 @@ class GpuTest {
         assertTrue(probe.contains("export MESA_VK_WSI_DEBUG='sw';"))
         assertTrue(probe.contains("export GALLIUM_DRIVER='zink';"))
         assertTrue(driver.env.any { it == "GALLIUM_DRIVER=zink" })
-        // Stock Mesa drops zink on the shm path and shows black windows; Mali uses the patched bundle too.
+        // Stock Mesa drops zink on the shm path and shows black windows.
         assertTrue(probe.contains("export MESA_LOADER_DRIVER_OVERRIDE='zink';"))
         assertTrue(probe.contains("export __EGL_VENDOR_LIBRARY_FILENAMES='/usr/local/share/glvnd/egl_vendor.d/50_mesa.json';"))
         assertTrue(script.contains("tar -xJf '/usr/local/share/omalauncher/mesa-zink.tar.xz' -C / &&"))
@@ -130,13 +127,11 @@ class GpuTest {
         assertTrue(script.contains("! grep -Ev '^usr/local/omalauncher-mesa/'"))
         assertTrue(script.contains("/usr/local/omalauncher-mesa/lib/libEGL_mesa.so"))
         assertTrue(script.contains("bf9ea007f4babd55c86cfe87e8fd7b0cfa47e78fc34aa89b72fa60c7b84837e9"))
-        // A rebuilt bundle can keep libEGL, so the skip is on the archive's stamp, written after the extract.
         assertTrue(script.contains("{ grep -qx '2f9a58343997e972bd2c82bb78c6a30fbbda342ac3e0df4ad148732ced541f93' '/usr/local/omalauncher-mesa/bundle.sha256'"))
         assertTrue(script.indexOf("> '/usr/local/omalauncher-mesa/bundle.sha256'") > extractAt)
         assertEquals("Adreno", driver.label)
     }
 
-    /** The trap is registered before curl, so a failed hash still deletes the temp files. */
     private fun trapCoversCurl(script: String): Boolean {
         val trap = script.indexOf("trap 'rm -rf /tmp/omalauncher-gpu.so /tmp/omalauncher-gpu.pkg.tar.xz /tmp/omalauncher-gpu-extract' EXIT")
         val curl = script.indexOf("curl -fL")

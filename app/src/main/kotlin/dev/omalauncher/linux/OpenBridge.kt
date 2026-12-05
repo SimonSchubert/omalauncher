@@ -23,7 +23,6 @@ class OpenBridge(
     private val proot: Proot,
     private val onOpenFiles: (String) -> Unit,
     private val onOpenVoice: () -> Unit,
-    /** A guest path to edit, and the host path of the FIFO that gets the reply once it's closed. */
     private val onEdit: (String, String) -> Unit,
 ) {
     private val fifo = File(proot.runtimeDir, "open.fifo")
@@ -39,10 +38,9 @@ class OpenBridge(
             while (true) {
                 // Each writer closes the FIFO after one URL; reopen for the next.
                 try {
-                    if (!fifo.exists()) Os.mkfifo(fifo.path, 0x180) // 0600
+                    if (!fifo.exists()) Os.mkfifo(fifo.path, "600".toInt(8))
                     fifo.bufferedReader().useLines { lines -> lines.forEach(::open) }
                 } catch (e: Exception) {
-                    // One bad request or a removed FIFO mustn't stop xdg-open until the next app start.
                     Log.w(TAG, "bridge failed; retrying", e)
                     Thread.sleep(1000)
                 }
@@ -52,9 +50,7 @@ class OpenBridge(
 
     private fun open(target: String) {
         val url = target.trim()
-        // Written by the omarchy-files shim: open the Files app at a guest path.
         if (url.startsWith(FILES_PREFIX)) return onOpenFiles(url.removePrefix(FILES_PREFIX))
-        // Written by the omarchy-voice shim: open the voice screen.
         if (url == VOICE_PREFIX) return onOpenVoice()
         // Written by the omarchy-edit shim: its reply FIFO (no spaces, made by mktemp) and the file.
         if (url.startsWith(EDIT_PREFIX)) {

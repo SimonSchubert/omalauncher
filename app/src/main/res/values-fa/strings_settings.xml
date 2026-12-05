@@ -68,6 +68,20 @@
     <string name="shizuku_intent_failed">Shizuku نتوانست اینتنت را اجرا کند</string>
     <string name="health_privacy_title">Health Connect در Omalauncher</string>
     <string name="health_privacy_body">Omalauncher فقط پس از اینکه روی ابزارکی که آن را می‌خواهد بزنید Health Connect را می‌خواند، و فقط برای نمایش در ابزارک‌های همین گوشی: خواب دیشب و قدم‌ها، کالری خورده و سوزانده، پروتئین و آب امروز. فقط می‌خواند، هرگز نمی‌نویسد، و لانچر هیچ‌کدام را به جایی نمی‌فرستد. ابزارکی که اضافه می‌کنید ممکن است آنچه نشان می‌دهد را به وب‌سایتی بفرستد؛ فروشگاه ابزارک درباره ابزارک‌هایی که داده سلامت می‌خوانند هشدار می‌دهد. هر وقت خواستید دسترسی را در Health Connect خاموش کنید.</string>
+    <string name="permissions_call_log">سابقهٔ تماس‌ها</string>
+    <string name="permissions_call_log_uses">تماس‌های شما، و حذف آن‌هایی که کنار می‌زنید · برنامه‌های تلفن</string>
+    <string name="permissions_sms">پیامک‌ها</string>
+    <string name="permissions_sms_uses">پیامک‌های شما، و ارسال آن‌هایی که می‌نویسید · برنامه‌ها و ویجت‌های پیام</string>
+    <string name="permissions_screen_lock">قفل صفحه</string>
+    <string name="permissions_screen_lock_uses">سرویس دسترس‌پذیری که فقط صفحه را قفل می‌کند · دو ضربه روی صفحه اصلی و ابزارک‌ها</string>
+    <string name="screen_lock_description">به Omalauncher اجازه می‌دهد وقتی روی صفحه اصلی دو ضربه می‌زنید یا ابزارکی درخواست می‌کند، صفحه را قفل کند. هیچ رویدادی دریافت نمی‌کند و چیزی از صفحه نمی‌خواند.</string>
+    <string name="permissions_restricted_settings">روی ⋮ › اجازه دادن به تنظیمات محدودشده بزن و دوباره امتحان کن</string>
+    <string name="permissions_contacts">مخاطبین</string>
+    <string name="permissions_contacts_uses">نام‌ها و شماره‌ها، فقط خواندن · برنامه‌های تلفن</string>
+    <string name="permissions_phone">تماس‌های تلفنی</string>
+    <string name="permissions_phone_uses">تماس‌هایی که از یک برنامهٔ تلفن شروع می‌کنید</string>
+    <string name="permissions_kept_calls">تماس‌های نگه‌داشته</string>
+    <string name="permissions_kept_calls_uses">واتس‌اپ، مسنجر و بدون سابقهٔ تماس، تماس‌های خود تلفن، از اعلان‌هایشان · فقط روی تلفن · خاموش کردن آن‌ها را پاک می‌کند</string>
     <string name="permissions_bluetooth">بلوتوث</string>
     <string name="permissions_bluetooth_uses">باتری و تنظیمات AirPods شما · ابزارک‌های AirPods · عامل‌ها با ⁨omalauncher airpods⁩</string>
     <string name="permissions_notifications">اعلان‌ها</string>
@@ -79,6 +93,10 @@
     <string name="settings_android_subtitle">تنظیمات سیستم تلفن</string>
     <string name="settings_licenses">پروانه‌ها</string>
     <string name="settings_licenses_subtitle">نرم‌افزارهای متن‌باز در Omalauncher</string>
+    <string name="settings_hall_of_fame">تالار مشاهیر</string>
+    <string name="hall_of_fame_empty">هنوز پستی نیست</string>
+    <string name="hall_of_fame_offline">بارگیری پست‌ها از X ممکن نشد</string>
+    <string name="hall_of_fame_intro">فهرستی گزیده از صفحه‌های خانه و چیدمان‌های جالب جامعه. می‌خواهی مال تو هم اینجا باشد؟ %1$s را در X تگ کن.</string>
 
     <!-- %1$s is what the running update does, like "upgrading packages". -->
     <string name="settings_system_updating">به‌روزرسانی سیستم: ⁨%1$s⁩…</string>

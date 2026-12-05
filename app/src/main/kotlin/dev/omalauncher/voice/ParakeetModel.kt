@@ -4,10 +4,6 @@ import android.content.Context
 import dev.omalauncher.voice.ModelFiles.Part
 import java.util.Locale
 
-/**
- * [Parakeet]'s files on the phone ([ModelFiles]): downloaded when asked for in the voice settings, from Hugging Face
- * (the model) and sherpa-onnx's releases (the VAD).
- */
 internal object ParakeetModel {
     private const val HF = "https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/resolve/main"
     const val MODEL = "parakeet-tdt-0.6b-v3-int8"
@@ -24,14 +20,13 @@ internal object ParakeetModel {
 
     val files = ModelFiles("parakeet", "speech", PARTS, pref = "parakeet")
 
-    /** The languages Parakeet TDT 0.6B v3 knows; it tells them apart itself. */
+    /** Parakeet TDT 0.6B v3's languages; it tells them apart itself. */
     private val LANGUAGES = setOf("bg", "hr", "cs", "da", "nl", "en", "et", "fi", "fr", "de", "el", "hu", "it", "lv", "lt", "mt", "pl", "pt", "ro", "sk", "sl", "es", "sv", "ru", "uk")
 
     fun speaks(locale: Locale) = locale.language in LANGUAGES
 
     fun dir(context: Context) = files.dir(context)
 
-    /** Whether speech is recognized with Parakeet, for [locale]: downloaded, picked, and a language it knows. */
     fun used(
         context: Context,
         locale: Locale,

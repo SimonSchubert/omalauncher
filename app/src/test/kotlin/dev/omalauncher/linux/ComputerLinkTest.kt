@@ -32,12 +32,10 @@ class ComputerLinkTest {
         assertTrue(ComputerLink.Invite.isInvite("#link1.!!!"))
         assertFalse(ComputerLink.Invite.isInvite("https://simonschubert.github.io/omarchy-widgets/w#owl1.abc"))
         fun invite(json: String) = ComputerLink.Invite.parse("#link1." + java.util.Base64.getUrlEncoder().withoutPadding().encodeToString(json.toByteArray()))
-        // Another kind of key, options smuggled into authorized_keys, or a short secret.
         assertNull(invite("""{"n":"x","k":"ssh-rsa AAAA","s":"0123456789abcdef"}"""))
         assertNull(invite("""{"n":"x","k":"command=\"sh\" $key","s":"0123456789abcdef"}"""))
         assertNull(invite("""{"n":"x","k":"$key\nssh-ed25519 AAAA","s":"0123456789abcdef"}"""))
         assertNull(invite("""{"n":"x","k":"$key","s":"short"}"""))
-        // A name is shown, never run: control characters go, and a missing one has a stand-in.
         assertEquals("ab", invite("""{"n":"a\u001b\nb","k":"$key","s":"0123456789abcdef"}""")!!.name)
         assertEquals("device", invite("""{"k":"$key","s":"0123456789abcdef"}""")!!.name)
     }
@@ -52,14 +50,12 @@ class ComputerLinkTest {
         assertTrue(ComputerLink.inviteOpen(1_000_000, 1_000_000))
         assertTrue(ComputerLink.inviteOpen(1_000_000, 1_120_000))
         assertFalse(ComputerLink.inviteOpen(1_000_000, 1_120_001))
-        // A clock set back since: not open for longer than the two minutes.
         assertFalse(ComputerLink.inviteOpen(1_000_000, 999_999))
     }
 
     @Test fun tellsThisPhonesOwnSyncFromAConnectedDevice() {
         assertEquals("", ComputerLink.followedId("self"))
         assertEquals("9f3c21aa07b4", ComputerLink.followedId("self:9f3c21aa07b4"))
-        // A connected device's id, a key's hash, is never taken for it.
         assertNull(ComputerLink.followedId("2bfb5db2e1d6"))
         assertNull(ComputerLink.followedId("selfish"))
         assertNull(ComputerLink.followedId(null))
@@ -80,7 +76,6 @@ class ComputerLinkTest {
     @Test fun letsKeysInOnlyForTheLinkCommand() {
         val c = ComputerLink.Computer("2bfb5db2e1d6", "framework", key, 0, null)
         assertEquals("restrict,command=\"/usr/local/bin/omalauncher-link 2bfb5db2e1d6\" $key\n", ComputerLink.authorizedKeys(listOf(c)))
-        // A saved file edited by hand doesn't get a line it shouldn't.
         assertEquals("", ComputerLink.authorizedKeys(listOf(c.copy(key = "$key\nssh-ed25519 BBBB"), c.copy(id = "x\" y"))))
     }
 
@@ -99,7 +94,6 @@ class ComputerLinkTest {
         assertTrue(ComputerLink.links(listOf(a, b)) != ComputerLink.links(listOf(a)))
         assertTrue(ComputerLink.links(listOf(a)) != ComputerLink.links(listOf(a.copy(syncTheme = false))))
         assertTrue(ComputerLink.links(listOf(a)) != ComputerLink.links(listOf(a.copy(syncBackground = true))))
-        // A widget switched on or off is no reason to ask again: watch's key has the widgets.
         assertEquals(ComputerLink.links(listOf(a)), ComputerLink.links(listOf(a.copy(widgets = listOf("notes.owl")))))
         assertEquals("x\n\n\n\nabc\n", ComputerLink.themeFile("x", "", "", "", "abc"))
     }
@@ -113,7 +107,6 @@ class ComputerLinkTest {
         assertEquals("x\n\n\n\n\n", ComputerLink.themeFile("x", "https://github.com/a/b\"; rm -rf ~"))
         assertEquals("x\n\n\n\n\n", ComputerLink.themeFile("x", "http://github.com/a/b"))
         assertEquals("ab\n\n\n\n\n", ComputerLink.themeFile("a\"b", ""))
-        // A video, a path or a name JSON would read differently isn't passed on.
         for (bad in listOf("intro.mp4", "../x.jpg", "a\"b.jpg", "a b.jpg")) assertEquals(bad, "x\n\n\n\n\n", ComputerLink.themeFile("x", "", bad))
         assertTrue(ComputerLink.validImage("image-1795363479032.webp"))
     }

@@ -24,11 +24,6 @@ import org.json.JSONObject
 import kotlin.math.ceil
 import kotlin.math.max
 
-/**
- * Custom [AppWidgetHostView] for home tiles: while [editing] is true (tile selected in edit mode),
- * intercepts touches so [dev.omalauncher.ui.home.HomeGrid] handles drags and resizes without
- * triggering the widget's own click targets.
- */
 class TileAppWidgetHostView(
     context: Context,
 ) : AppWidgetHostView(context) {
@@ -38,7 +33,6 @@ class TileAppWidgetHostView(
 
     override fun onTouchEvent(event: MotionEvent): Boolean = if (editing) false else super.onTouchEvent(event)
 
-    /** Notifies the widget provider of its current tile size in dp so responsive widgets adapt. */
     fun updateSizeDp(
         widthDp: Int,
         heightDp: Int,
@@ -68,7 +62,6 @@ private class TileAppWidgetHost(
     ): AppWidgetHostView = TileAppWidgetHostView(context)
 }
 
-/** One available native Android widget shown in the picker, grouped under its owning app. */
 data class AndroidWidgetOption(
     val info: AppWidgetProviderInfo,
     val label: String,
@@ -77,13 +70,6 @@ data class AndroidWidgetOption(
     val cells: Pair<Int, Int>,
 )
 
-/**
- * Hosts and persists native Android AppWidgets on the home grid.
- *
- * Uses [AppWidgetHost] to allocate/bind/configure widget IDs and caches [TileAppWidgetHostView]
- * instances so swiping between home pages reattaches existing views instead of recreating them.
- * Persisted in SharedPreferences via [Versioned], mirroring [Shortcuts]. Main thread.
- */
 class AndroidWidgets(
     private val context: Context,
     private val layout: WidgetLayout,
@@ -97,7 +83,6 @@ class AndroidWidgets(
     private val views = HashMap<Int, TileAppWidgetHostView>()
     private var listening = false
 
-    /** Pending widget placement waiting on system bind or configuration activity result. */
     private data class Pending(
         val appWidgetId: Int,
         val info: AppWidgetProviderInfo,
@@ -106,13 +91,10 @@ class AndroidWidgets(
 
     private var pending: Pending? = null
 
-    /** Launches [AppWidgetManager.ACTION_APPWIDGET_BIND] from the foreground home activity. */
     var launchBind: ((Intent) -> Unit)? = null
 
-    /** Launches a widget's configuration activity from the foreground home activity. */
     var launchConfigure: ((AppWidgetHost, Int) -> Unit)? = null
 
-    /** Called after every save; [HomeStore] writes layout.toml then. */
     var onSave: () -> Unit = {}
 
     init {
@@ -133,7 +115,6 @@ class AndroidWidgets(
         runCatching { host?.stopListening() }.onFailure { Log.w(TAG, "stopListening failed", it) }
     }
 
-    /** Native widgets on the grid of [screen], with screen-specific page overrides when not [Screen.MAIN]. */
     fun onGrid(screen: Screen = layout.screen): List<HomeItem> {
         if (screen == Screen.MAIN) return items.toList()
         layout.pageStamp
@@ -142,20 +123,16 @@ class AndroidWidgets(
         }
     }
 
-    /** Provider info for a placed widget, or null if its app was uninstalled or ID is invalid. */
     fun infoOf(appWidgetId: Int): AppWidgetProviderInfo? = runCatching { manager?.getAppWidgetInfo(appWidgetId) }.getOrNull()
 
-    /** Whether [item]'s provider declares a configuration activity (so the edit bar offers "configure"). */
     fun isConfigurable(item: AndroidWidgetItem): Boolean = infoOf(item.appWidgetId)?.configure != null
 
-    /** Opens the configuration activity for an already-placed widget. */
     fun reconfigure(item: AndroidWidgetItem) {
         val h = host ?: return
         if (infoOf(item.appWidgetId)?.configure == null) return
         launchConfigure?.invoke(h, item.appWidgetId)
     }
 
-    /** Returns the cached [TileAppWidgetHostView] for [appWidgetId], creating it if its provider exists. */
     fun viewFor(appWidgetId: Int): TileAppWidgetHostView? {
         views[appWidgetId]?.let { return it }
         val h = host ?: return null
@@ -169,10 +146,6 @@ class AndroidWidgets(
         return created
     }
 
-    /**
-     * Begins placing [info] on [page]: allocates a widget ID, binds it (asking Android for permission
-     * if not already allowed), runs its configuration activity if required, and then adds it to home.
-     */
     fun addWidget(
         info: AppWidgetProviderInfo,
         page: Int,
@@ -201,7 +174,6 @@ class AndroidWidgets(
         }
     }
 
-    /** Result callback from [MainActivity] after [AppWidgetManager.ACTION_APPWIDGET_BIND]. */
     fun onBindResult(ok: Boolean) {
         val p = pending ?: return
         pending = null
@@ -212,7 +184,6 @@ class AndroidWidgets(
         }
     }
 
-    /** Result callback from [MainActivity] after a widget's configuration activity finishes. */
     fun onConfigureResult(ok: Boolean) {
         val p = pending ?: return
         pending = null
@@ -273,7 +244,6 @@ class AndroidWidgets(
         runCatching { host?.deleteAppWidgetId(p.appWidgetId) }
     }
 
-    /** Moves an Android widget to [page] on [screen]. */
     fun move(
         key: String,
         page: Int,
@@ -290,7 +260,6 @@ class AndroidWidgets(
         save()
     }
 
-    /** Removes an Android widget from home and releases its system AppWidget ID. */
     fun remove(key: String) {
         val i = items.indexOfFirst { it.key == key }
         if (i < 0) return
@@ -301,7 +270,6 @@ class AndroidWidgets(
         save()
     }
 
-    /** Lists all installed Android AppWidget providers grouped by app name, sorted alphabetically. */
     fun availableWidgets(columns: Int = layout.columns): List<Pair<String, List<AndroidWidgetOption>>> {
         val pm = appContext.packageManager
         val providers = runCatching { manager?.installedProviders.orEmpty() }.getOrDefault(emptyList())
@@ -329,7 +297,6 @@ class AndroidWidgets(
             .map { it.key to it.value }
     }
 
-    /** Loads a preview bitmap (or icon fallback) for a picker option; call off the main thread. */
     fun loadPreview(info: AppWidgetProviderInfo): Bitmap? {
         val density = appContext.resources.displayMetrics.densityDpi
         val drawable =
@@ -339,7 +306,6 @@ class AndroidWidgets(
         return drawableToBitmap(drawable, maxPx = 360)
     }
 
-    /** Loads the owning app's icon for a picker group header; call off the main thread. */
     fun loadAppIcon(packageName: String): Bitmap? {
         val drawable = runCatching { appContext.packageManager.getApplicationIcon(packageName) }.getOrNull() ?: return null
         return drawableToBitmap(drawable, maxPx = 96)
@@ -389,7 +355,7 @@ class AndroidWidgets(
 
     private fun dpToCells(dp: Int): Int {
         if (dp <= 0) return 1
-        // Standard Android formula: cells = ceil((dp + 30) / 70), clamped to at least 1.
+        // Android widget grid sizing: cells = ceil((dp + 30) / 70).
         return ceil((dp + 30.0) / 70.0).toInt().coerceAtLeast(1)
     }
 
@@ -428,7 +394,7 @@ class AndroidWidgets(
 
     companion object {
         private const val TAG = "AndroidWidgets"
-        private const val HOST_ID = 0x4F4D4157 // "OMAW"
+        private const val HOST_ID = 0x4F4D4157
         private const val PREFS = "android_widgets"
         private const val ITEMS = "items"
         private const val VERSION = 1

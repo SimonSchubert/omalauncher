@@ -176,6 +176,8 @@
     <string name="gestures_title">الإيماءات</string>
     <string name="gestures_swipe_up">السحب للأعلى</string>
     <string name="gestures_swipe_down">السحب للأسفل</string>
+    <string name="gestures_double_tap">نقر مزدوج</string>
+    <string name="gestures_lock">قفل الشاشة</string>
     <!-- What a swipe opens when it opens no panel. -->
     <string name="gestures_nothing">لا شيء</string>
     <!-- %1$s is a panel's name. -->
@@ -183,12 +185,19 @@
     <!-- %1$s is the file name of a panel that is gone. -->
     <string name="gestures_missing">⁨%1$s⁩ (غير موجود)</string>
     <string name="gestures_edit">تعديل</string>
+    <string name="gestures_lock_allow">تشغيل</string>
+    <string name="gestures_lock_settings">الإعدادات</string>
+    <string name="gestures_lock_on">قفل الشاشة مفعّل</string>
+    <string name="gestures_lock_off">قفل الشاشة متوقف</string>
+    <string name="gestures_lock_why">لا يسمح android للمشغّل بقفل الشاشة إلا عبر خدمة إمكانية الوصول. خدمة omalauncher لا تتلقى أي أحداث ولا تقرأ شيئًا من الشاشة: إنها تقفل فقط. فعّلها في القائمة التي تُفتح</string>
+    <string name="gestures_lock_restricted">إذا قال android إنه إعداد مقيّد: معلومات التطبيق › ⋮ › السماح بالإعدادات المقيّدة، ثم فعّلها</string>
     <string name="gestures_hint">اللوحات ملفات owl، ومنها الدرج: عدّلها كما تعدّل الأدوات، أو أنشئ لوحة عبر وكيلك من قائمة الشاشة الرئيسية. إذا لم يُعيَّن شيء للسحب للأعلى، يبقى النقر على شريط الإدخال يفتح الدرج</string>
     <!-- Home's error banner, for a panel that doesn't compile. -->
     <string name="gestures_stock_drawer">الدرج الأصلي</string>
     <!-- %1$s is a panel's name, "the stock drawer" or "nothing". -->
     <string name="gestures_drawer_shows">الدرج يعرض: ⁨%1$s⁩</string>
     <string name="gestures_swipe_down_nothing">السحب للأسفل لا يفتح شيئا</string>
+    <string name="gestures_double_tap_nothing">النقر المزدوج لا يفعل شيئًا</string>
     <!-- %1$s is what happens meanwhile, like "the drawer shows the stock drawer"; %2$s the widget language's error, in English. -->
     <string name="gestures_until_fixed">\u200f%1$s، إلى أن يُصلح الخطأ: ⁨%2$s⁩</string>
     <!-- %1$s is the widget language's error, in English. -->

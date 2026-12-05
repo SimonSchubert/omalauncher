@@ -8,11 +8,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import dev.omalauncher.storage.showingStorage
 import kotlinx.coroutines.CompletableDeferred
 
-/**
- * Android's file picker for `omalauncher pick`: any file on the phone, Download's included, which no folder grant
- * reaches. Its own task, out of Recents; shows nothing itself, and hands what was picked (nothing, if backed out of)
- * to [picked].
- */
+/** Android's file picker reaches any file, Download's included, which no folder grant does. */
 class PickActivity : ComponentActivity() {
     private val pick =
         registerForActivityResult(
@@ -29,7 +25,6 @@ class PickActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        // Brought back after the process was gone: nothing's waiting for the files.
         if (savedInstanceState != null && waiting == null) return finish()
         if (savedInstanceState == null) {
             runCatching { pick.launch(arrayOf("*/*")) }.onFailure {
@@ -47,7 +42,6 @@ class PickActivity : ComponentActivity() {
     companion object {
         @Volatile private var waiting: CompletableDeferred<List<Uri>>? = null
 
-        /** What the picker gives the request that opened it; a later one takes its place, the earlier gets nothing. */
         fun picked(): CompletableDeferred<List<Uri>> = CompletableDeferred<List<Uri>>().also { waiting?.complete(emptyList()); waiting = it }
 
         private fun answer(uris: List<Uri>) {

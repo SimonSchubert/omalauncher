@@ -11,7 +11,6 @@ class ColumnHugsTest {
     }
 
     @Test fun aSizedColumnFillsWhatItWasGiven() {
-        // The drawer's cells have weight: 1, and keep their even share of the row.
         assertFalse(columnHugs(11, sized = true, inRow = true, inHuggingColumn = false))
         assertFalse(columnHugs(11, sized = true, inRow = false, inHuggingColumn = true))
     }

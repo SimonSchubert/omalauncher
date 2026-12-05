@@ -73,23 +73,17 @@ import dev.omalauncher.ui.holdsKeys
 import dev.omalauncher.ui.passesKeys
 import dev.omalauncher.ui.takesPassedKeys
 
-/**
- * The first-run screen: pick a theme and, optionally, set up Linux. Start
- * fetches Omarchy's themes, then the home screen opens; a Linux install
- * carries on in the background.
- */
 @Composable
 internal fun SetupScreen(runtime: Runtime) {
     val themes = runtime.themes
     var linux by rememberSaveable { mutableStateOf(false) }
-    // Claude Code first, like Omarchy's default agent; the first picked becomes the launcher's default.
+    // Claude Code first, like Omarchy's default agent.
     var picked by rememberSaveable { mutableStateOf(listOf(AGENTS.first().bin)) }
     var started by remember { mutableStateOf(false) }
     val install = rememberLinuxInstall(runtime)
     var error by remember { mutableStateOf<String?>(null) }
     val scope = rememberCoroutineScope()
 
-    // Only the picked theme now; the rest download in the background once home is up.
     fun fetchTheme() {
         error = null
         scope.launch {
@@ -97,7 +91,6 @@ internal fun SetupScreen(runtime: Runtime) {
             if (error == null) runtime.finishWelcome()
         }
     }
-    // Keys start on the picked theme: on the first, the strip would pick that one as focus lands on it.
     val pickedFocus = remember { FocusRequester() }
     Column(Modifier.fillMaxSize().safeDrawingPadding().holdsKeys(start = pickedFocus), horizontalAlignment = Alignment.CenterHorizontally) {
         Box(
@@ -115,7 +108,6 @@ internal fun SetupScreen(runtime: Runtime) {
                 }
             }
         }
-        // The start button stays in reach while the agent list scrolls.
         if (!started) {
             Column(Modifier.widthIn(max = 560.dp).fillMaxWidth().padding(start = Gutter, end = Gutter, top = 12.dp, bottom = 16.dp)) {
                 Appear(3) {
@@ -130,7 +122,6 @@ internal fun SetupScreen(runtime: Runtime) {
     }
 }
 
-/** The theme's colors as a strip of blocks, like fastfetch's palette, over the name. */
 @Composable
 private fun Wordmark() {
     Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -163,8 +154,6 @@ private fun Welcome(
         }
     }
     Spacer(Modifier.height(32.dp))
-    // The theme picked starts downloading, the default one right away; another once it stays picked a moment, so
-    // arrowing along the strip doesn't start one for each theme passed (start fetches the picked one anyway).
     var first by remember { mutableStateOf(true) }
     LaunchedEffect(themes.picked) {
         if (!first) delay(PrefetchSettle)
@@ -172,7 +161,6 @@ private fun Welcome(
         themes.prefetch(themes.picked)
     }
     Appear(1) {
-        // A key moving along the strip picks as it goes, as a tap does.
         ThemeStrip(themes, pickOnFocus = true, pickedFocus = pickedFocus)
     }
     Spacer(Modifier.height(32.dp))
@@ -189,7 +177,6 @@ private fun Welcome(
     }
 }
 
-/** The coding agents to install with Linux; the first picked becomes the default. */
 @Composable
 internal fun AgentPicker(
     picked: List<String>,
@@ -214,7 +201,6 @@ private fun StartButton(
     onStart: () -> Unit,
 ) {
     Column {
-        // Keys on it wait out the theme's download, for try again should it fail.
         PrimaryButton(stringResource(if (linux) R.string.linux_welcome_start_linux else R.string.linux_welcome_start), Modifier.passesKeys(), onStart)
         BasicText(
             stringResource(if (linux) R.string.linux_welcome_start_linux_hint else R.string.linux_welcome_start_hint),
@@ -224,7 +210,6 @@ private fun StartButton(
     }
 }
 
-/** After start: the picked theme's wallpaper downloading, or what to do when it failed. */
 @Composable
 private fun ThemeDownloadProgress(
     theme: String,
@@ -260,7 +245,6 @@ private fun ThemeDownloadProgress(
     }
 }
 
-/** A toggle as a bordered row: [title], a one-line [description], and a check box. */
 @Composable
 private fun Choice(
     title: String,
@@ -315,13 +299,11 @@ internal fun PrimaryButton(
     }
 }
 
-/** Linux setup's stages as a checklist: done, running (with its step and progress), failed or still to come. */
 @Composable
 internal fun LinuxProgress(
     state: LinuxState,
     agents: List<Agent>,
     onRetry: () -> Unit,
-    /** Stops the install and deletes what it put on disk; null once it can't be (an update of an installed system). */
     onCancel: (() -> Unit)?,
 ) {
     val failed = state as? LinuxState.Failed
@@ -421,7 +403,6 @@ private fun StageRow(
     }
 }
 
-/** A braille spinner, as terminal apps draw them. */
 @Composable
 private fun Spinner() {
     val frames = "⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏"
@@ -435,7 +416,6 @@ private fun Spinner() {
     BasicText(frames[i].toString(), style = Mono.copy(color = Palette.accent, fontWeight = FontWeight.Bold))
 }
 
-/** The last lines of setup's output; tap for more. */
 @Composable
 private fun LogTail(
     log: List<String>,
@@ -462,12 +442,6 @@ private fun LogTail(
     }
 }
 
-/**
- * Omarchy's themes as swatches in a horizontal row; tapping one recolors everything right away.
- * [gutter] is the parent's side padding, which the row scrolls under. By default a pick only
- * recolors, for setup where the full themes aren't downloaded yet. With [onBrowse], the row
- * ends in a tile that opens the community themes.
- */
 @Composable
 internal fun ThemeStrip(
     themes: ThemeStore,
@@ -475,7 +449,6 @@ internal fun ThemeStrip(
     onPick: (BundledTheme) -> Unit = themes::pick,
     onBrowse: (() -> Unit)? = null,
     pickOnFocus: Boolean = false,
-    /** Gives keys the picked theme's swatch. */
     pickedFocus: FocusRequester? = null,
 ) {
     RescanThemes(themes)
@@ -493,7 +466,6 @@ internal fun ThemeStrip(
         Spacer(Modifier.height(12.dp))
         val start = list.indexOfFirst { it.name == themes.picked }.coerceAtLeast(0)
         LazyRow(
-            // Scrolls under the gutters to the screen edges, starting aligned with the text above.
             Modifier.bleed(gutter),
             state = rememberLazyListState(initialFirstVisibleItemIndex = start),
             contentPadding = PaddingValues(horizontal = gutter),
@@ -508,13 +480,11 @@ internal fun ThemeStrip(
     }
 }
 
-/** A theme drawn in its own colors: its background, name and a row of its accents. */
 @Composable
 private fun ThemeSwatch(
     theme: BundledTheme,
     selected: Boolean,
     pickOnFocus: Boolean,
-    /** The picked theme's swatch, which keys start on. */
     picked: FocusRequester?,
     onClick: () -> Unit,
 ) {
@@ -528,8 +498,7 @@ private fun ThemeSwatch(
             .then(if (selected && picked != null) Modifier.focusRequester(picked) else Modifier)
             .onFocusChanged {
                 if (!pickOnFocus || !it.isFocused || selected) return@onFocusChanged
-                // Only as keys move it: as setup first shows, Android gives the strip's first swatch focus by itself,
-                // which goes on to the picked one for keys to start on.
+                // As setup first shows, Android gives the strip's first swatch focus by itself.
                 if (focusFromKey()) onClick() else view.post { picked?.requestFocus() }
             }
             .clickable(onClick = onClick)
@@ -545,7 +514,6 @@ private fun ThemeSwatch(
     }
 }
 
-/** The strip's last tile, shaped like a [ThemeSwatch]: opens the community themes. */
 @Composable
 private fun BrowseSwatch(onClick: () -> Unit) {
     Column(
@@ -568,7 +536,6 @@ internal fun Label(text: String) {
     BasicText(text.uppercase(), style = Mono.copy(color = Palette.accent, fontSize = TextSize.Small, letterSpacing = 1.5.sp))
 }
 
-/** Fades and slides content in, [index] steps after the screen appears; its space is kept from the start. */
 @Composable
 private fun Appear(
     index: Int,
@@ -587,15 +554,10 @@ private fun Appear(
     ) { content() }
 }
 
-/**
- * Secondary text on these screens. Some themes' dim colors match their surfaces
- * (white's dark_foreground is its lighter_background), so fade the foreground instead.
- */
+/** Some Omarchy themes' dim colors match their surfaces: white's dark_foreground is its lighter_background. */
 private val Subtle get() = Palette.foreground.copy(alpha = 0.6f)
 
-/** Side padding of the setup screens. */
 private val Gutter = 24.dp
 
-/** How long a theme stays picked in setup before its download starts. */
 private const val PrefetchSettle = 700L
 

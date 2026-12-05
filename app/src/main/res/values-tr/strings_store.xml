@@ -130,11 +130,20 @@
     <string name="store_uploading">gönderiliyor…</string>
     <string name="store_share_get_code">QR kodu al</string>
     <string name="store_something_wrong">bir sorun oluştu</string>
-    <string name="store_share_uploads">herkese açık olarak %2$d günlüğüne %1$s sitesine gönderir</string>
+    <plurals name="store_share_uploads">
+        <item quantity="one">herkese açık olarak %2$d günlüğüne %1$s sitesine gönderir</item>
+        <item quantity="other">herkese açık olarak %2$d günlüğüne %1$s sitesine gönderir</item>
+    </plurals>
     <string name="store_share_send_link">Ya da bağlantıyı gönder: kalıcıdır, widget’ın tamamı içindedir.</string>
     <string name="store_share_too_big_link">Bağlantı olarak göndermek için çok büyük: paylaşmanın yolu QR kodu.</string>
-    <string name="store_share_pasted_permanent">Bağlantı %1$s sitesine gider, %2$d gün sonra silinir. Aşağıdaki bağlantı kalıcıdır.</string>
-    <string name="store_share_pasted">Bağlantı %1$s sitesine gider, %2$d gün sonra silinir.</string>
+    <plurals name="store_share_pasted_permanent">
+        <item quantity="one">Bağlantı %1$s sitesine gider, %2$d gün sonra silinir. Aşağıdaki bağlantı kalıcıdır.</item>
+        <item quantity="other">Bağlantı %1$s sitesine gider, %2$d gün sonra silinir. Aşağıdaki bağlantı kalıcıdır.</item>
+    </plurals>
+    <plurals name="store_share_pasted">
+        <item quantity="one">Bağlantı %1$s sitesine gider, %2$d gün sonra silinir.</item>
+        <item quantity="other">Bağlantı %1$s sitesine gider, %2$d gün sonra silinir.</item>
+    </plurals>
     <string name="store_share_permanent">Kalıcı: widget’ın tamamı görüntünün içinde.</string>
     <string name="store_share_code">QR kodunu paylaş</string>
     <string name="store_share_link">bağlantıyı paylaş</string>
@@ -158,7 +167,10 @@
     <string name="store_add">ekle</string>
 
     <string name="store_theme_title">topluluk temaları</string>
-    <string name="store_theme_search">%1$d tema içinde ara</string>
+    <plurals name="store_theme_search">
+        <item quantity="one">%1$d tema içinde ara</item>
+        <item quantity="other">%1$d tema içinde ara</item>
+    </plurals>
     <string name="store_theme_header">topluluk yapımı, omarchy.org/themes üzerinde listeli · GitHub’dan yüklenir</string>
     <string name="store_theme_sort">sırala</string>
     <string name="store_theme_sort_listed">liste sırası</string>

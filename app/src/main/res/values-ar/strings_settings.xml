@@ -72,6 +72,20 @@
     <string name="shizuku_intent_failed">تعذّر على Shizuku تشغيل النية</string>
     <string name="health_privacy_title">Health Connect في Omalauncher</string>
     <string name="health_privacy_body">لا يقرأ Omalauncher بيانات Health Connect إلا بعد أن تنقر على أداة تطلبها، وفقط لعرضها في أدواتك على هذا الهاتف: نوم الليلة الماضية وخطوات اليوم والسعرات المتناولة والمحروقة والبروتين والماء. يقرأ فقط ولا يكتب أبدًا، ولا يرسل المشغّل شيئًا منها إلى أي مكان. قد ترسل أداة تضيفها ما تعرضه إلى موقع ويب؛ ويحذّر متجر الأدوات من الأدوات التي تقرأ البيانات الصحية. أوقف الوصول متى شئت من Health Connect.</string>
+    <string name="permissions_call_log">سجل المكالمات</string>
+    <string name="permissions_call_log_uses">مكالماتك، وحذف ما تسحبه جانبا · تطبيقات الهاتف</string>
+    <string name="permissions_sms">الرسائل النصية</string>
+    <string name="permissions_sms_uses">رسائلك النصية، وإرسال ما تكتبه · تطبيقات وأدوات الرسائل</string>
+    <string name="permissions_screen_lock">قفل الشاشة</string>
+    <string name="permissions_screen_lock_uses">خدمة إمكانية وصول تقفل الشاشة فقط · النقر المزدوج على الشاشة الرئيسية والأدوات</string>
+    <string name="screen_lock_description">تتيح لـ Omalauncher قفل الشاشة عند النقر المزدوج على الشاشة الرئيسية أو عندما تطلب أداة ذلك. لا تتلقى أي أحداث ولا تقرأ شيئًا من الشاشة.</string>
+    <string name="permissions_restricted_settings">اضغط ⋮ › السماح بالإعدادات المقيّدة، ثم حاول مجددًا</string>
+    <string name="permissions_contacts">جهات الاتصال</string>
+    <string name="permissions_contacts_uses">الأسماء والأرقام، للقراءة فقط · تطبيقات الهاتف</string>
+    <string name="permissions_phone">المكالمات الهاتفية</string>
+    <string name="permissions_phone_uses">المكالمات التي تبدؤها من تطبيق هاتف</string>
+    <string name="permissions_kept_calls">المكالمات المحفوظة</string>
+    <string name="permissions_kept_calls_uses">واتساب وماسنجر، ومكالمات الهاتف عند غياب سجل المكالمات، من إشعاراتها · على الهاتف فقط · إيقافها يحذفها</string>
     <string name="permissions_bluetooth">بلوتوث</string>
     <string name="permissions_bluetooth_uses">بطاريات AirPods وإعداداتها · أدوات AirPods · الوكلاء عبر omalauncher airpods</string>
     <string name="permissions_notifications">الإشعارات</string>
@@ -83,6 +97,10 @@
     <string name="settings_android_subtitle">إعدادات نظام الهاتف</string>
     <string name="settings_licenses">التراخيص</string>
     <string name="settings_licenses_subtitle">البرامج مفتوحة المصدر في Omalauncher</string>
+    <string name="settings_hall_of_fame">قاعة المشاهير</string>
+    <string name="hall_of_fame_empty">لا توجد منشورات بعد</string>
+    <string name="hall_of_fame_offline">تعذّر تحميل المنشورات من X</string>
+    <string name="hall_of_fame_intro">قائمة مختارة من الشاشات الرئيسية والإعدادات الرائعة من المجتمع. تريد أن تظهر شاشتك هنا؟ أشر إلى %1$s على X.</string>
 
     <!-- %1$s is what the running update does, like "upgrading packages". -->
     <string name="settings_system_updating">جارٍ تحديث النظام: ⁨%1$s⁩…</string>

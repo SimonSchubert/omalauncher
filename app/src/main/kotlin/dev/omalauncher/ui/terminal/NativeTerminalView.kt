@@ -21,6 +21,7 @@ import android.view.MotionEvent
 import android.view.ScaleGestureDetector
 import android.view.View
 import android.widget.OverScroller
+import androidx.annotation.MainThread
 import androidx.core.graphics.withScale
 import androidx.core.graphics.withTranslation
 import androidx.core.net.toUri
@@ -40,18 +41,12 @@ import kotlin.math.hypot
 import kotlin.math.max
 import kotlin.math.roundToInt
 
-/**
- * A built-in terminal: draws [session]'s screen and sends it keys, touches and pastes. Text is drawn in [faces] at
- * [emPx] pixels to the em, as foot sizes it (TerminalFont), so a terminal gets as many columns as foot would; colours
- * are [colors]. Keys come from the launcher's keyboard bridge as a [KeyTarget], set by whoever gives this view the
- * keyboard.
- * Main thread.
- */
+/** Text is sized as foot sizes it (TerminalFont), so a terminal gets as many columns as foot would. */
+@MainThread
 class NativeTerminalView(
     context: Context,
 ) : View(context),
     KeyTarget {
-    /** The program shown; the view resizes it to fit. Setting another doesn't end the old one. */
     var session: TerminalSession? = null
         set(value) {
             if (value === field) return
@@ -78,7 +73,6 @@ class NativeTerminalView(
             measureCells()
         }
 
-    /** The font size in pixels to the em, before pinch zoom: TerminalFont.emPx. */
     var emPx = 24f
         set(value) {
             if (value == field) return
@@ -86,7 +80,7 @@ class NativeTerminalView(
             measureCells()
         }
 
-    /** Space around the cells on each side, as foot.ini's pad. */
+    /** As foot.ini's pad. */
     var padPx = 16
         set(value) {
             if (value == field) return
@@ -103,7 +97,6 @@ class NativeTerminalView(
             invalidateRows()
         }
 
-    /** Whether this terminal has the keyboard: its cursor is solid, and a program that asked hears of focus changes. */
     var keyboardFocus = false
         set(value) {
             if (value == field) return
@@ -116,39 +109,31 @@ class NativeTerminalView(
             invalidate()
         }
 
-    /** The grid changed: columns, rows and the cell's pixels; a host starts its session at the first one. */
     var onGrid: (cols: Int, rows: Int, cellWidth: Int, cellHeight: Int) -> Unit = { _, _, _, _ -> }
 
-    /** A tap that wasn't a link, a mouse click for the program or the end of a selection: the keyboard, say. */
     var onTap: () -> Unit = {}
 
-    /** Cell size in pixels, from [faces] and [emPx]. */
     var cellWidth = 1
         private set
     var cellHeight = 1
         private set
     private var baseline = 0f
 
-    /** Pinch zoom over [emPx]. */
     private var zoom = 1f
 
     private val keys = TerminalKeyboard()
 
-    /** The screen as last read from the session; the terminal says which rows it changed since ([Cells.changed]). */
     private val cells = Cells()
 
-    /** A node per row, recorded again only when the row changed, or all of them when [allDirty]. */
     private var rowNodes = arrayOfNulls<RenderNode>(0)
     private var allDirty = true
     private var lastGrid: IntArray? = null
 
-    /** The columns and rows that fit, as [onGrid] last had them; 0 before the first layout. */
     val columns get() = lastGrid?.get(0) ?: 0
     val rows get() = lastGrid?.get(1) ?: 0
 
     private val framePending = AtomicBoolean(false)
 
-    /** When the program started holding its screen (synchronized output), to give up waiting after a while. */
     private var heldSince = 0L
 
     private var composingText = ""
@@ -156,8 +141,6 @@ class NativeTerminalView(
     private val paints = Array(4) { Paint(Paint.ANTI_ALIAS_FLAG or Paint.SUBPIXEL_TEXT_FLAG) }
     private val fill = Paint()
     private val handlePaint = Paint(Paint.ANTI_ALIAS_FLAG)
-
-    // --- Layout ---
 
     private fun measureCells() {
         val size = (emPx * zoom).coerceIn(MIN_EM_PX, MAX_EM_PX)
@@ -172,7 +155,6 @@ class NativeTerminalView(
         val fm = p.fontMetrics
         cellHeight = ceil(fm.descent - fm.ascent).toInt().coerceAtLeast(1)
         baseline = (-fm.ascent).roundToInt().toFloat()
-        // Every glyph exactly a cell wide, so a run of them drawn at once stays on the grid.
         val scaleX = cellWidth / advance
         for (q in paints) q.textScaleX = scaleX
         for ((i, q) in whites.withIndex()) {
@@ -196,7 +178,11 @@ class NativeTerminalView(
         invalidateRows()
     }
 
-    /** The columns and rows that fit, to the session and [onGrid] when they change. */
+    override fun onWindowVisibilityChanged(visibility: Int) {
+        super.onWindowVisibilityChanged(visibility)
+        if (visibility == View.VISIBLE) invalidateRows()
+    }
+
     private fun fitGrid() {
         if (width == 0 || height == 0) return
         val cols = ((width - 2 * padPx) / cellWidth).coerceAtLeast(1)
@@ -208,9 +194,6 @@ class NativeTerminalView(
         onGrid(cols, rows, cellWidth, cellHeight)
     }
 
-    // --- Drawing ---
-
-    /** From the session's reading thread: one frame for however many reads come before it. */
     private fun requestFrame() {
         if (framePending.compareAndSet(false, true)) postInvalidateOnAnimation()
     }
@@ -230,7 +213,6 @@ class NativeTerminalView(
         val hardware = canvas.isHardwareAccelerated
         if (rowNodes.size != cells.rows) newGrid()
         if (read && hardware && cells.scrolled != 0) scrollNodes(cells.scrolled)
-        // Glyphs moved in the atlas (or it was replaced): rows drawn from the old one are drawn again.
         if (atlas.generation != atlasGeneration) allDirty = true
         val generation = atlas.generation
         val rowWidth = cells.cols * cellWidth
@@ -241,7 +223,7 @@ class NativeTerminalView(
                 continue
             }
             var node = rowNodes[row]
-            if (node == null || allDirty || read && cells.changed(row)) {
+            if (node == null || !node.hasDisplayList() || allDirty || read && cells.changed(row)) {
                 if (node == null) node = RenderNode("terminal-row").also { rowNodes[row] = it }
                 node.setPosition(padPx, top, padPx + rowWidth, top + cellHeight)
                 val c = node.beginRecording(rowWidth, cellHeight)
@@ -255,7 +237,6 @@ class NativeTerminalView(
         }
         // Drawn without nodes, a later frame with them starts from nothing.
         allDirty = !hardware
-        // If the atlas grew or started over while rows were drawn, the next frame draws them all again ([atlasMoved]).
         atlasGeneration = generation
         drawCursor(canvas)
         drawComposing(canvas)
@@ -263,17 +244,12 @@ class NativeTerminalView(
         drawScrollbar(canvas)
     }
 
-    /** The screen has another number of rows: every row is drawn again into a node of its own. */
     private fun newGrid() {
         rowNodes.forEach { it?.discardDisplayList() }
         rowNodes = arrayOfNulls(cells.rows)
         allDirty = true
     }
 
-    /**
-     * The screen moved [by] rows up (down when negative): the rows' nodes move with it instead of being recorded
-     * again. The ones that left the screen go to the rows that came into view, which are recorded anew.
-     */
     private fun scrollNodes(by: Int) {
         val rows = rowNodes.size
         val moved = arrayOfNulls<RenderNode>(rows)
@@ -287,14 +263,10 @@ class NativeTerminalView(
         rowNodes = moved
     }
 
-    /**
-     * Reads [vt]'s screen into [cells], unless the program holds it (synchronized output): then the last frame stays,
-     * for a second at most, as Ghostty waits. False when nothing was read.
-     */
+    /** While the program holds its screen (synchronized output), the last frame stays for a second at most, as Ghostty waits. */
     private fun read(vt: Vt): Boolean {
         val now = SystemClock.uptimeMillis()
         val waited = heldSince != 0L && now - heldSince >= HOLD_MAX_MS
-        // A first frame is read even while held: there is no last one to show.
         val whileHeld = waited || cells.cols == 0
         if (!vt.cells(cells, whileHeld)) return false
         if (cells.state and Vt.HELD == 0) {
@@ -308,7 +280,6 @@ class NativeTerminalView(
 
     private fun Int.has(flag: Int) = this and flag != 0
 
-    /** Cell [i]'s background as drawn. */
     private fun backgroundOf(i: Int): Int {
         val f = cells.flags[i]
         return when {
@@ -329,10 +300,6 @@ class NativeTerminalView(
         return if (f.has(Cells.FAINT)) (c and 0x00ffffff) or 0x80000000.toInt() else c
     }
 
-    /**
-     * The glyphs of [faces] at [textPx], shared with every terminal that draws the same; only while the view is in
-     * a window, so one that's dropped without ever leaving holds on to none.
-     */
     private var atlas: GlyphAtlas? = null
     private var atlasGeneration = -1
     private var textPx = 0f
@@ -355,10 +322,8 @@ class NativeTerminalView(
         invalidateRows()
     }
 
-    /** A white paint per face, for glyphs drawn into [atlas]. */
     private val whites = Array(4) { Paint(Paint.ANTI_ALIAS_FLAG or Paint.SUBPIXEL_TEXT_FLAG).apply { color = Color.WHITE } }
 
-    /** The row being built: two triangles per quad, their atlas coordinates and colours. */
     private var verts = FloatArray(0)
     private var texs = FloatArray(0)
     private var vertColors = IntArray(0)
@@ -377,7 +342,6 @@ class NativeTerminalView(
     ) {
         val v = quads * 12
         val k = quads * 6
-        // l,t  r,t  l,b  |  r,t  r,b  l,b
         verts[v] = l; verts[v + 1] = t; verts[v + 2] = r; verts[v + 3] = t; verts[v + 4] = l; verts[v + 5] = b
         verts[v + 6] = r; verts[v + 7] = t; verts[v + 8] = r; verts[v + 9] = b; verts[v + 10] = l; verts[v + 11] = b
         texs[v] = tl; texs[v + 1] = tt; texs[v + 2] = tr; texs[v + 3] = tt; texs[v + 4] = tl; texs[v + 5] = tb
@@ -386,7 +350,6 @@ class NativeTerminalView(
         quads++
     }
 
-    /** A plain rectangle, textured from the atlas's white block. */
     private fun rect(
         l: Float,
         t: Float,
@@ -398,10 +361,6 @@ class NativeTerminalView(
         quad(l, t, r, b, w, w, w, w, color)
     }
 
-    /**
-     * Draws a glyph the atlas doesn't have yet into it: code point [cp], or [text] for a cell of several. Its slot,
-     * or -1 if it can't have one.
-     */
     private fun newGlyph(
         atlas: GlyphAtlas,
         cp: Int,
@@ -419,10 +378,6 @@ class NativeTerminalView(
             }
         }
 
-    /**
-     * Row [row] at 0, 0 as one drawVertices call: a quad per run of background, per glyph (from [atlas], tinted
-     * its colour) and per underline or strike-through. One draw however many colours the row has.
-     */
     private fun drawRow(
         c: Canvas,
         row: Int,
@@ -439,17 +394,14 @@ class NativeTerminalView(
             vertColors = IntArray(most * 6)
         }
         quads = 0
-        // Backgrounds, a quad per run of one colour.
         var x = 0
         while (x < cols) {
             val color = backgroundOf(from + x)
             var end = x + 1
             while (end < cols && backgroundOf(from + end) == color) end++
-            // The default background is the view's own, drawn once already.
             if (color != cells.defaultBg) rect(x * cw, 0f, end * cw, ch, color)
             x = end
         }
-        // Glyphs and their lines.
         val line = max(1f, ch / 16f)
         x = 0
         while (x < cols) {
@@ -470,7 +422,6 @@ class NativeTerminalView(
                 if (slot != -1) {
                     val sx = GlyphAtlas.slotX(slot).toFloat()
                     val sy = GlyphAtlas.slotY(slot).toFloat()
-                    // A colour emoji keeps its colours; only fading applies to it.
                     val tint = if (slot and GlyphAtlas.COLORED != 0) fg or 0x00ffffff else fg
                     quad(x * cw, 0f, (x + span) * cw, ch, sx, sy, sx + span * cw, sy + ch, tint)
                 }
@@ -483,7 +434,6 @@ class NativeTerminalView(
         c.drawVertices(Canvas.VertexMode.TRIANGLES, quads * 12, verts, 0, texs, 0, vertColors, 0, null, 0, 0, atlas.paint)
     }
 
-    /** One character of its own (CJK, emoji, a symbol from a fallback font), squeezed into its cells if it's wider. */
     private fun drawGlyph(
         c: Canvas,
         text: String,
@@ -493,7 +443,7 @@ class NativeTerminalView(
     ) {
         val w = paint.measureText(text)
         if (w <= span * 1.05f) {
-            // Narrower: centred in its cells, as foot centres a wide character.
+            // Narrower: centred, as foot centres a wide character.
             c.drawText(text, left + (span - w).coerceAtLeast(0f) / 2, baseline, paint)
             return
         }
@@ -546,7 +496,6 @@ class NativeTerminalView(
         }
     }
 
-    /** The soft keyboard's word in progress, at the cursor, underlined: where it'll be typed. */
     private fun drawComposing(canvas: Canvas) {
         if (composingText.isEmpty() || cells.cursorX < 0 || cells.cursorY < 0) return
         val paint = paints[0]
@@ -561,7 +510,6 @@ class NativeTerminalView(
         canvas.drawRect(l, t + cellHeight - max(2f, cellHeight / 12f), l + w, t + cellHeight, fill)
     }
 
-    /** A thin bar at the right while the view is back in the scrollback, where it is. */
     private fun drawScrollbar(canvas: Canvas) {
         if (cells.state.has(Vt.AT_BOTTOM)) return
         val (total, offset, len) = session?.vt?.scrollbar() ?: return
@@ -574,14 +522,11 @@ class NativeTerminalView(
         canvas.drawRect(width - w, top, width.toFloat(), max(bottom, top + w * 4), fill)
     }
 
-    // --- Selection ---
-
     private var selection: IntArray? = null
     private var actionMode: ActionMode? = null
 
     private val handleRadius get() = resources.displayMetrics.density * 11
 
-    /** The handle at each end, centre x and y in the view: start's below its cell's left, end's below its right. */
     private fun handlePoints(): FloatArray? {
         val s = selection ?: return null
         return floatArrayOf(
@@ -702,8 +647,6 @@ class NativeTerminalView(
         if (text.isNotEmpty()) paste(text)
     }
 
-    // --- Keys ---
-
     override fun key(
         code: Int,
         pressed: Boolean,
@@ -740,7 +683,6 @@ class NativeTerminalView(
         invalidate()
     }
 
-    /** Back to where the program writes, as a key typed in the scrollback does. */
     private fun toBottom() {
         val vt = session?.vt ?: return
         if (!vt.state.has(Vt.AT_BOTTOM)) {
@@ -748,8 +690,6 @@ class NativeTerminalView(
             invalidate()
         }
     }
-
-    // --- What the program does besides drawing ---
 
     private fun event(e: VtEvent) {
         when (e) {
@@ -759,8 +699,6 @@ class NativeTerminalView(
             is VtEvent.Notify -> if (!hasWindowFocus() && e.title.isNotBlank()) context.postLinuxNotification(e.title, e.body.takeIf { it.isNotBlank() })
         }
     }
-
-    // --- Touch ---
 
     private fun colAt(x: Float) = ((x - padPx) / cellWidth).toInt().coerceIn(0, (cells.cols - 1).coerceAtLeast(0))
 
@@ -780,12 +718,10 @@ class NativeTerminalView(
             ?.let(s::send)
     }
 
-    /** Scrolled rows not yet sent, as a fraction of a row. */
     private var scrollRest = 0f
     private val scroller = OverScroller(context)
     private var flingY = 0
 
-    /** Which handle a finger drags: 0 none, 1 the start, 2 the end; 3 a long press still extending its selection. */
     private var dragging = 0
     private var anchor: IntArray? = null
     private var scaling = false
@@ -810,8 +746,7 @@ class NativeTerminalView(
                     if (mouseReports) {
                         mouse(Vt.PRESS, Vt.LEFT, e.x, e.y)
                         mouse(Vt.RELEASE, Vt.LEFT, e.x, e.y)
-                        // On the cursor's row (Claude Code's prompt, which takes the mouse too) it also brings up the
-                        // keyboard, after the program has the click: as a tap on a foot window's prompt does.
+                        // Claude Code's prompt takes the mouse too; a tap on a foot window's prompt also brings up the keyboard.
                         if (row == cells.cursorY) performClick()
                         return true
                     }
@@ -873,7 +808,6 @@ class NativeTerminalView(
 
                 override fun onScale(detector: ScaleGestureDetector): Boolean {
                     val z = (zoom * detector.scaleFactor).coerceIn(MIN_EM_PX / emPx, MAX_EM_PX / emPx)
-                    // In whole pixels of the em, so a pinch doesn't re-lay the grid for every small move.
                     if (((emPx * z).roundToInt()) == (emPx * zoom).roundToInt()) return false
                     zoom = (emPx * z).roundToInt() / emPx
                     measureCells()
@@ -892,10 +826,7 @@ class NativeTerminalView(
         postInvalidateOnAnimation()
     }
 
-    /**
-     * A finger moved [dy] pixels up: the scrollback moves with it, or a program that takes the mouse gets the wheel,
-     * or one on the alternate screen (less, man) gets arrow keys, as Termux does.
-     */
+    /** A program on the alternate screen (less, man) gets arrow keys, as Termux does. */
     private fun scrollBy(
         dy: Float,
         x: Float,
@@ -918,14 +849,12 @@ class NativeTerminalView(
         }
     }
 
-    /** A tap on the terminal that nothing in it took: [onTap], which brings up the keyboard. */
     override fun performClick(): Boolean {
         super.performClick()
         onTap()
         return true
     }
 
-    // The gesture detector tells a tap from the rest and calls performClick for it.
     @SuppressLint("ClickableViewAccessibility")
     override fun onTouchEvent(event: MotionEvent): Boolean {
         val action = event.actionMasked
@@ -937,7 +866,6 @@ class NativeTerminalView(
         val ends = action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL
         if (dragging != 0) {
             if (action == MotionEvent.ACTION_MOVE && !scaling) dragSelection(event.x, event.y)
-            // A long press that started the selection keeps its gesture, so the detector sees it end.
             if (dragging == 3) gestures.onTouchEvent(event)
             if (ends) {
                 dragging = 0
@@ -971,13 +899,11 @@ class NativeTerminalView(
         y: Float,
     ) {
         val vt = session?.vt ?: return
-        // A handle hangs below its end, to the outside: the finger on it points at the cell it holds.
         val row = rowAt(if (dragging == 3) y else y - handleRadius - cellHeight / 2f)
         when (dragging) {
             1 -> vt.moveSelection(start = true, col = colAt(x + handleRadius), row = row)
             2 -> vt.moveSelection(start = false, col = colAt(x - handleRadius), row = row)
             3 -> {
-                // From the long-pressed word, forwards or backwards.
                 val a = anchor ?: return
                 val col = colAt(x)
                 val before = row < a[1] || row == a[1] && col < a[0]
@@ -987,7 +913,6 @@ class NativeTerminalView(
         refreshSelection()
     }
 
-    /** A web address written out in row [row] around column [col], not marked as a link. */
     private fun urlAt(
         col: Int,
         row: Int,

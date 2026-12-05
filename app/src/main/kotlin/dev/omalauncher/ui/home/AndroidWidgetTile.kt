@@ -27,13 +27,6 @@ import dev.omalauncher.ui.tile
 import dev.omalauncher.widgets.AndroidWidgetItem
 import dev.omalauncher.widgets.AndroidWidgets
 
-/**
- * Renders a native Android AppWidget inside a home grid tile.
- *
- * Reuses the cached [dev.omalauncher.widgets.TileAppWidgetHostView] from [androidWidgets] across page swipes,
- * forwards tile dimensions so responsive widgets adapt on resize, and blocks widget touch handling while
- * [selected] (edit mode) is active so drag and resize handles work cleanly.
- */
 @Composable
 internal fun AndroidWidgetTile(
     item: AndroidWidgetItem,

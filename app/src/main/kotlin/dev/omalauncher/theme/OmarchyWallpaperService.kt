@@ -10,16 +10,14 @@ import android.os.Handler
 import android.os.Looper
 import android.service.wallpaper.WallpaperService
 import android.view.SurfaceHolder
+import androidx.core.graphics.toColorInt
 import dev.omalauncher.ui.decodeForScreen
 import dev.omalauncher.ui.wallpaperCrop
 import java.util.concurrent.Executors
 
 /**
- * Android live wallpaper showing the current Omarchy background. Its main
- * purpose is [Engine.onComputeColors]: Android 12+ derives the system color
- * scheme (quick settings, notifications, Settings, keyboard, dynamic-color
- * apps) from the colors the wallpaper reports, so we report the theme's
- * palette instead of colors sampled from the image.
+ * Android 12+ derives the system color scheme (quick settings, notifications,
+ * Settings, keyboard, dynamic-color apps) from the colors the wallpaper reports.
  */
 class OmarchyWallpaperService : WallpaperService() {
     override fun onCreateEngine(): Engine = OmarchyEngine()
@@ -33,7 +31,6 @@ class OmarchyWallpaperService : WallpaperService() {
         private var bitmap: Bitmap? = null
         private var loadedPath: String? = null
 
-        /** Where the launcher's pages are scrolled, 0 to 1: the background slides along. */
         private var xOffset = 0.5f
 
         private val onThemeChanged: () -> Unit = { main.post { reload() } }
@@ -78,9 +75,7 @@ class OmarchyWallpaperService : WallpaperService() {
             if (visible) draw()
         }
 
-        /** Reads the saved theme off the main thread, then redraws with it. */
         private fun reload() {
-            // A change posted just before the engine was destroyed.
             if (decoder.isShutdown) return
             decoder.execute {
                 val (themeColors, file) = ThemeStore.savedSelection(this@OmarchyWallpaperService) ?: (emptyMap<String, String>() to null)
@@ -116,7 +111,7 @@ class OmarchyWallpaperService : WallpaperService() {
         private fun color(
             key: String,
             fallback: Int,
-        ): Int = colors[key]?.let { runCatching { Color.parseColor(it) }.getOrNull() } ?: fallback
+        ): Int = colors[key]?.let { runCatching { it.toColorInt() }.getOrNull() } ?: fallback
 
         /** The theme palette, accent first: Android seeds its system colors from the most prominent one. */
         override fun onComputeColors(): WallpaperColors? {

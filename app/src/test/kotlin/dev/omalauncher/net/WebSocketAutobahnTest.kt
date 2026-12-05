@@ -4,11 +4,7 @@ import org.junit.Assume.assumeTrue
 import org.junit.Test
 import java.io.IOException
 
-/**
- * Runs [WebSocket] through the Autobahn TestSuite's client cases: it echoes every message back, and
- * the fuzzing server judges how it handled each case. Only with scripts/autobahn.sh, which starts the
- * server and sets AUTOBAHN to its address, then reads the report.
- */
+/** Only with scripts/autobahn.sh, which starts the Autobahn TestSuite's fuzzing server and sets AUTOBAHN to its address. */
 class WebSocketAutobahnTest {
     @Test fun autobahn() {
         val server = System.getenv("AUTOBAHN")

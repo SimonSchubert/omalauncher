@@ -6,7 +6,6 @@ import kotlin.concurrent.thread
 
 private const val TAG = "session-bus"
 
-/** Restarts of a crashing dbus-daemon back off up to this. */
 private const val MAX_BACKOFF_MS = 60_000L
 
 /**
@@ -20,12 +19,10 @@ private const val MAX_BACKOFF_MS = 60_000L
 class SessionBus(
     private val proot: Proot,
 ) {
-    /** Whether the bus should run; off while Linux is stopped or being removed. Guarded by [runLock]. */
     private var running = false
     private val runLock = Object()
     private var started = false
 
-    /** Starts the bus, or resumes it after [stop]. */
     fun start() {
         synchronized(runLock) {
             running = true
@@ -36,7 +33,6 @@ class SessionBus(
         thread(name = "session-bus", isDaemon = true) { supervise() }
     }
 
-    /** Stops restarting the bus; the caller ends the running one along with the other guest processes. */
     fun stop() = synchronized(runLock) { running = false }
 
     /** Keeps dbus-daemon running. It replaces a socket file an earlier one left behind. */

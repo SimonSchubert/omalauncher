@@ -41,9 +41,8 @@ import dev.omalauncher.ui.card
 import dev.omalauncher.ui.keyScrolled
 
 /**
- * What the app ships that others wrote. [license] names a text in assets/licenses; [notice] is
- * the component's copyright line, which MIT and BSD need next to the text. [source] is where the
- * code is: for proot and talloc that's the offer of source their licenses ask for.
+ * MIT and BSD need the copyright line, [notice], next to the text. For proot and talloc, [source] is the offer of
+ * source their licenses ask for.
  */
 private class Component(
     val name: String,
@@ -57,7 +56,7 @@ private class Component(
 private const val APACHE = "apache-2.0"
 
 // proot is built from Termux's source with our patches (patches/proot), talloc and libandroid-shmem
-// are Termux's builds (scripts/fetch-proot.sh); libproot.so and libtalloc.so are patched to need
+// from their release sources (scripts/fetch-proot.sh); libproot.so and libtalloc.so are patched to need
 // libtalloc.so instead of libtalloc.so.2, so the notice says so. The source links name the versions
 // that script pins; change them together.
 private val COMPONENTS =
@@ -74,7 +73,7 @@ private val COMPONENTS =
             "talloc",
             R.string.licenses_use_talloc,
             "lgpl-3.0",
-            "Copyright (C) Andrew Tridgell 2004, Stefan Metzmacher 2006. Termux build of 2.5.0, renamed to libtalloc.so. The LGPL adds to the GPL 3.0 below it.",
+            "Copyright (C) Andrew Tridgell 2004, Stefan Metzmacher 2006. Built from 2.5.0, renamed to libtalloc.so. The LGPL adds to the GPL 3.0 below it.",
             "https://talloc.samba.org",
             source = "https://www.samba.org/ftp/talloc/talloc-2.5.0.tar.gz",
         ),
@@ -111,8 +110,6 @@ private val COMPONENTS =
             "Copyright (c) David Heinemeier Hansson",
             "https://github.com/omacom/omarchy",
         ),
-        // libghostty-vt, omaterminal's engine (scripts/fetch-ghostty-vt.sh pins the release), and what its Zig build
-        // compiles into it. Builds without it don't have these, but list them anyway: one list for every build.
         Component(
             "libghostty-vt",
             R.string.licenses_use_ghostty,
@@ -181,7 +178,6 @@ private val COMPONENTS =
         Component("JSON-java", R.string.licenses_use_json, "public-domain", "Public Domain.", "https://github.com/stleary/JSON-java"),
     )
 
-/** Third-party notices, opened from settings. Tapping an entry shows its full license text. */
 @Composable
 fun LicensesScreen(onDismiss: () -> Unit) {
     var open by rememberSaveable { mutableStateOf<String?>(null) }
@@ -196,8 +192,6 @@ fun LicensesScreen(onDismiss: () -> Unit) {
             }
             items(COMPONENTS, key = { it.name }) { c ->
                 val expanded = open == c.name
-                // Only its header opens and closes it: keys go from there into what it shows, which a tap target around
-                // it all would keep them out of.
                 Column(Modifier.card()) {
                     Row(Modifier.clickable { open = if (expanded) null else c.name }, verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {

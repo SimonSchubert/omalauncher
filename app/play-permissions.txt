@@ -1,0 +1,17 @@
+# Every permission the play build asks for (its merged manifest, libraries included). checkPlay*Permissions fails
+# when they differ. A permission Play restricts (the call log, SMS, all files, ...) goes in app/src/foss/AndroidManifest.xml.
+android.permission.ACCESS_COARSE_LOCATION
+android.permission.ACCESS_LOCAL_NETWORK
+android.permission.ACCESS_NETWORK_STATE
+android.permission.BLUETOOTH
+android.permission.BLUETOOTH_CONNECT
+android.permission.CALL_PHONE
+android.permission.FOREGROUND_SERVICE
+android.permission.FOREGROUND_SERVICE_SPECIAL_USE
+android.permission.INTERNET
+android.permission.POST_NOTIFICATIONS
+android.permission.READ_CALENDAR
+android.permission.READ_CONTACTS
+android.permission.RECORD_AUDIO
+android.permission.REQUEST_DELETE_PACKAGES
+dev.omalauncher.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION

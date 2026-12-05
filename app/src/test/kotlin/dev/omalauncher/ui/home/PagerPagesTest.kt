@@ -21,7 +21,6 @@ class PagerPagesTest {
         assertEquals(listOf(0, 1), pagerPages(listOf(0, 1), lastEmpty = false, emptyPageLeft = false, emptyPageRight = false))
     }
 
-    // Carrying a tile with home.empty-page-right off: a page to drop it on after the last, and nothing added before page 1.
     @Test fun carryingAddsOnlyThePageAfterTheLast() {
         assertEquals(listOf(1, 2, 3), pagerPages(listOf(1, 2), lastEmpty = false, emptyPageLeft = false, emptyPageRight = true))
     }

@@ -134,11 +134,26 @@
     <string name="store_uploading">отправка…</string>
     <string name="store_share_get_code">получить QR-код</string>
     <string name="store_something_wrong">что-то пошло не так</string>
-    <string name="store_share_uploads">публикует его в открытом доступе на %1$s (хранится %2$d дн.)</string>
+    <plurals name="store_share_uploads">
+        <item quantity="one">публикует его в открытом доступе на %1$s (хранится %2$d день)</item>
+        <item quantity="few">публикует его в открытом доступе на %1$s (хранится %2$d дня)</item>
+        <item quantity="many">публикует его в открытом доступе на %1$s (хранится %2$d дней)</item>
+        <item quantity="other">публикует его в открытом доступе на %1$s (хранится %2$d дня)</item>
+    </plurals>
     <string name="store_share_send_link">Или отправьте ссылку: она постоянная, весь виджет в ней.</string>
     <string name="store_share_too_big_link">Слишком большой для ссылки: поделиться можно через QR-код.</string>
-    <string name="store_share_pasted_permanent">Ссылка на %1$s, перестанет работать через %2$d дн. Ссылка ниже — постоянная.</string>
-    <string name="store_share_pasted">Ссылка на %1$s, перестанет работать через %2$d дн.</string>
+    <plurals name="store_share_pasted_permanent">
+        <item quantity="one">Ссылка на %1$s, перестанет работать через %2$d день. Ссылка ниже — постоянная.</item>
+        <item quantity="few">Ссылка на %1$s, перестанет работать через %2$d дня. Ссылка ниже — постоянная.</item>
+        <item quantity="many">Ссылка на %1$s, перестанет работать через %2$d дней. Ссылка ниже — постоянная.</item>
+        <item quantity="other">Ссылка на %1$s, перестанет работать через %2$d дня. Ссылка ниже — постоянная.</item>
+    </plurals>
+    <plurals name="store_share_pasted">
+        <item quantity="one">Ссылка на %1$s, перестанет работать через %2$d день.</item>
+        <item quantity="few">Ссылка на %1$s, перестанет работать через %2$d дня.</item>
+        <item quantity="many">Ссылка на %1$s, перестанет работать через %2$d дней.</item>
+        <item quantity="other">Ссылка на %1$s, перестанет работать через %2$d дня.</item>
+    </plurals>
     <string name="store_share_permanent">Бессрочно: весь виджет закодирован в изображении.</string>
     <string name="store_share_code">поделиться QR-кодом</string>
     <string name="store_share_link">поделиться ссылкой</string>
@@ -162,7 +177,12 @@
     <string name="store_add">добавить</string>
 
     <string name="store_theme_title">темы сообщества</string>
-    <string name="store_theme_search">поиск: темы (%1$d)</string>
+    <plurals name="store_theme_search">
+        <item quantity="one">поиск среди %1$d темы</item>
+        <item quantity="few">поиск среди %1$d тем</item>
+        <item quantity="many">поиск среди %1$d тем</item>
+        <item quantity="other">поиск среди %1$d тем</item>
+    </plurals>
     <string name="store_theme_header">созданы сообществом, список на omarchy.org/themes · устанавливаются с GitHub</string>
     <string name="store_theme_sort">сортировка</string>
     <string name="store_theme_sort_listed">как в списке</string>

@@ -15,19 +15,11 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import java.io.File
 
-/** A watched file is read up to this much; widgets show a few values, not whole logs. */
 private const val MAX_FILE_BYTES = 1 shl 20
 
-/**
- * [file]'s text now and after every change, for `source x = file(...)`.
- * Changes arrive through inotify on its folder, so a file replaced by a rename
- * (how editors and `jq ... > tmp && mv` save) is seen too. A stat every few
- * seconds covers a folder that doesn't exist yet or was replaced. A missing
- * file reads as "".
- */
+/** Editors and `jq ... > tmp && mv` save by a rename, which inotify sees only on the folder. */
 fun watchFile(file: File): Flow<String> = watchFile { file }
 
-/** Like watchFile(File), finding the file again before every read with [locate]; null reads as "". */
 fun watchFile(locate: () -> File?): Flow<String> =
     callbackFlow {
         val changed = Channel<Unit>(Channel.CONFLATED)
@@ -68,7 +60,6 @@ fun watchFile(locate: () -> File?): Flow<String> =
                         send(file?.let(::read).orEmpty())
                     }
                     force = withTimeoutOrNull(if (observer != null) 30_000L else 5_000L) { changed.receive() } != null
-                    // A writer may still be at it; read once it's done.
                     if (force) delay(100)
                 }
             }

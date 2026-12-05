@@ -6,25 +6,17 @@ import android.graphics.RectF
 import kotlin.math.max
 import kotlin.math.roundToInt
 
-/**
- * Box-drawing lines (U+2500–257F) and block elements (U+2580–259F) drawn as shapes filling their cell, as foot and
- * Ghostty draw them: a font's glyphs stop short of a cell taller than the font, and borders (Claude Code's boxes,
- * btop's panels) show gaps between rows.
- */
+/** As foot and Ghostty draw them: a font's glyphs stop short of a cell taller than the font, so borders show gaps between rows. */
 internal object BoxDrawing {
     fun handles(cp: Int) = cp in 0x256d..0x2570 || cp in 0x2580..0x259f || cp in 0x2500..0x257f && ARMS[cp - 0x2500] != null
 
-    /**
-     * Up, right, down and left arm of a line character: 0 none, 1 light, 2 heavy, 3 double; null for one drawn
-     * otherwise (arcs, diagonals) or a block element.
-     */
     private fun arms(cp: Int): IntArray? {
         val i = cp - 0x2500
         if (i in ARMS.indices) return ARMS[i]?.let { s -> IntArray(4) { s[it] - '0' } }
         return null
     }
 
-    // 2500-257F; null where the character is not a plain line (arcs, diagonals). Up, right, down, left.
+    // 2500-257F: up, right, down and left arm, 0 none, 1 light, 2 heavy, 3 double; null for arcs and diagonals.
     private val ARMS: Array<String?> =
         arrayOf(
             // 2500
@@ -53,7 +45,6 @@ internal object BoxDrawing {
             "0201", "1020", "0102", "2010",
         )
 
-    /** Draws [cp], one that [handles] takes, in the cell at [x], [y] of [w] x [h] with [paint]'s colour. */
     fun draw(
         canvas: Canvas,
         cp: Int,
@@ -96,7 +87,6 @@ internal object BoxDrawing {
         val cy = y + (h / 2).roundToInt()
         val (up, right, down, left) = arms
         fun thick(kind: Int) = if (kind == 2) heavy else light
-        // How far an arm reaches past the centre, so lines of different weights meet without notches.
         val reachX = maxOf(thick(up), thick(down)) / 2 * (if (up != 0 || down != 0) 1 else 0)
         val reachY = maxOf(thick(left), thick(right)) / 2 * (if (left != 0 || right != 0) 1 else 0)
         val gap = light
@@ -137,7 +127,6 @@ internal object BoxDrawing {
 
     private val oval = RectF()
 
-    /** ╭ ╮ ╯ ╰: a quarter circle joining the two arms, as Claude Code's boxes have. */
     private fun arc(
         c: Canvas,
         cp: Int,
@@ -219,7 +208,6 @@ internal object BoxDrawing {
             0x2594 -> rect(0f, 0f, 1f, 1 / 8f)
             0x2595 -> rect(7 / 8f, 0f, 1f, 1f)
             else -> {
-                // Quadrants: upper left, upper right, lower left, lower right.
                 val q =
                     when (cp) {
                         0x2596 -> 0b0010

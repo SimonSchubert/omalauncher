@@ -33,7 +33,6 @@ import dev.omalauncher.R
 import dev.omalauncher.theme.ColorSpec
 import dev.omalauncher.theme.Style
 
-/** `#rrggbb` or `#aarrggbb` as a color; null if it isn't one. */
 fun hexColor(hex: String?): Color? {
     val h = hex?.trim()?.removePrefix("#") ?: return null
     val v = h.toLongOrNull(16) ?: return null
@@ -44,7 +43,6 @@ fun hexColor(hex: String?): Color? {
     }
 }
 
-/** WCAG's contrast ratio of two colors, from 1 (the same) to 21 (black on white). */
 private fun contrast(
     a: Color,
     b: Color,
@@ -53,12 +51,10 @@ private fun contrast(
     return (light + 0.05f) / (dark + 0.05f)
 }
 
-/** A theme's colors, parsed once when it's applied rather than on every read. */
 @Immutable
 class ThemePalette(
     colors: Map<String, String>,
 ) {
-    /** Every color from the theme's colors.toml by name (accent, red, yellow, ...). */
     val named: Map<String, Color> = colors.mapNotNull { (k, v) -> hexColor(v)?.let { k to it } }.toMap()
 
     private fun color(
@@ -73,7 +69,7 @@ class ThemePalette(
     val foreground = color("foreground", 0xFFC0CAF5)
     val muted =
         color("dark_foreground", 0xFF565F89).let { m ->
-            // Subtitles sit on the surface: White's dark_foreground is its lighter_background too, which hid them.
+            // Omarchy's White theme: its dark_foreground is its lighter_background too.
             if (contrast(m, surface) < 1.2f) lerp(foreground, background, 0.5f) else m
         }
     val accent = color("accent", 0xFF7AA2F7)
@@ -83,10 +79,7 @@ class ThemePalette(
     val mono = TextStyle(fontFamily = FontFamily.Monospace, fontSize = TextSize.Body, color = foreground)
 }
 
-/**
- * Launcher colors, driven by the active Omarchy theme. Until one is applied
- * they're the defaults above, which match Tokyo Night.
- */
+/** The defaults above match Tokyo Night. */
 object Palette {
     var current by mutableStateOf(ThemePalette(emptyMap()))
         private set
@@ -95,7 +88,6 @@ object Palette {
         current = ThemePalette(theme)
     }
 
-    /** Puts back a palette taken from [current], after drawing in other colors for a while. */
     fun restore(palette: ThemePalette) {
         current = palette
     }
@@ -113,78 +105,54 @@ object Palette {
     val red get() = current.red
     val green get() = current.green
 
-    /** The translucent fill of tiles, bars and rails over the wallpaper. */
     val glass get() = background.copy(alpha = LauncherStyle.style[Style.TILE_OPACITY].toFloat())
 }
 
-/**
- * How the launcher draws itself, independent of the theme's colors: the
- * current [Style], which StyleStore sets, read where it's drawn.
- */
 object LauncherStyle {
     var style by mutableStateOf(Style())
 
-    /** What [Mono] draws in: Android's monospace, or a Linux font LauncherFont loaded for [Style.FONT]. */
     var font by mutableStateOf<FontFamily>(FontFamily.Monospace)
 
-    /** App icons as silhouettes in the accent color (Omarchy) rather than their own colors. */
     val monochromeIcons get() = style[Style.MONOCHROME_ICONS]
 
-    /** Home screen apps as bare icons on the wallpaper instead of framed tiles. */
     val bareAppIcons get() = !style[Style.APP_TILES]
 
-    /** The strip of recently used apps above the bar on home. */
     val recentApps get() = style[Style.RECENT_APPS]
 
-    /** The empty page left of home's leftmost, for a new face. */
     val emptyPageLeft get() = style[Style.EMPTY_PAGE_LEFT]
 
-    /** The empty page after home's last, always (true) or only while a tile is carried (false). */
     val emptyPageRight get() = style[Style.EMPTY_PAGE_RIGHT]
 
-    /** The page home opens on and returns to when Home is pressed; see [homePageIn]. */
     val homePage get() = style[Style.HOME_PAGE]
 
-    /** Forces one home page even on a screen [SideRail]'s auto-detect would otherwise split in two. */
     val forceSinglePage get() = style[Style.FORCE_SINGLE_PAGE]
 
-    /** Keeps home upright on a foldable's cover screen, whose window is wider than tall while the phone stands upright. */
+    /** A foldable's cover screen's window is wider than tall while the phone stands upright. */
     val coverScreen get() = style[Style.COVER_SCREEN]
 
-    /** A home of its own on a foldable's unfolded inner screen, rather than the phone's pages side by side. */
     val unfoldedLayout get() = style[Style.UNFOLDED_LAYOUT]
 
-    /** The outline of tiles, the prompt bar and the rails. */
     val tileBorder: Color get() = color(style[Style.TILE_BORDER], Palette.border)
 
-    /** The outline of the tile in use or being arranged. */
     val focusBorder: Color get() = color(style[Style.TILE_BORDER_FOCUSED], Palette.accent)
 
-    /** How thick tiles' outlines are; 0 for none. */
     val borderWidth: Dp get() = style[Style.TILE_BORDER_WIDTH].toFloat().dp
 
-    /** How thick full-screen panels' outlines are; 0 for none. */
     val panelBorderWidth: Dp get() = style[Style.SCREEN_BORDER_WIDTH].toFloat().dp
 
-    /** How thick the focused tile's outline is: never so thin it can't be told apart. */
     val focusWidth: Dp get() = maxOf(borderWidth, 2.dp)
 
-    /** What frames multiply their corner radius by; 0 is square. */
     val cornerScale get() = style[Style.CORNER_SCALE].toFloat()
 
-    /** The shape frames use: square, or [radius] scaled by the corner style. */
     fun shape(radius: Dp = 16.dp): Shape = cornerScale.let { if (it == 0f) RectangleShape else RoundedCornerShape(radius * it) }
 
-    /** [bar]'s band on home, or null without one. */
     fun barFill(bar: Style.Bar): Color? {
         if (!style[bar.framed]) return null
         return color(style[bar.background], Palette.background).copy(alpha = style[bar.opacity].toFloat())
     }
 
-    /** How thick the line along [bar]'s band is; 0 for none. */
     fun barLineWidth(bar: Style.Bar): Dp = style[bar.borderWidth].toFloat().dp
 
-    /** The line along [bar]'s band facing the tiles, or null for none. */
     fun barLine(bar: Style.Bar): Color? =
         when (val spec = style[bar.border]) {
             ColorSpec.NONE -> null
@@ -192,7 +160,6 @@ object LauncherStyle {
             else -> color(spec, Palette.border)
         }
 
-    /** A color setting's value: [theme] for "theme" or a color this theme lacks. */
     private fun color(
         spec: String,
         theme: Color,
@@ -204,7 +171,6 @@ object LauncherStyle {
         }
 }
 
-/** The Style menu's corner presets, from Omarchy's sharp edges to stock Android's round shapes; [scale] multiplies each frame's radius. */
 enum class Corners(
     /** What launchers before style.toml saved. */
     val id: String,
@@ -222,7 +188,6 @@ enum class Corners(
     }
 }
 
-/** A framed surface in the user's corner style: clipped, filled, then outlined with one shape. */
 fun Modifier.frame(
     width: Dp,
     color: Color,
@@ -234,26 +199,15 @@ fun Modifier.frame(
     return clip(shape).background(fill, shape).then(if (width > 0.dp) Modifier.border(width, color, shape) else Modifier)
 }
 
-/**
- * Omarchy's gaps between framed surfaces, like Hyprland's gaps_in and gaps_out. [HomeGap] is between two of
- * home's tiles (the grid, the strip and the bar); [EdgeGap] is from them to the screen's safe edges; [PanelGap]
- * is from full-screen panels to those edges. The user's, from style.toml.
- */
+/** Omarchy's gaps, like Hyprland's gaps_in and gaps_out, from style.toml. */
 val HomeGap: Dp get() = LauncherStyle.style[Style.GAPS_IN].toFloat().dp
 
-/** See [HomeGap]. */
 val EdgeGap: Dp get() = LauncherStyle.style[Style.GAPS_OUT].toFloat().dp
 
-/** See [HomeGap]. */
 val PanelGap: Dp get() = LauncherStyle.style[Style.SCREEN_GAPS_OUT].toFloat().dp
 
-/** The widest a column of text and rows gets on a big screen: the bar beside landscape home, text-heavy panels. */
 val ReadingWidth = 640.dp
 
-/**
- * A home-screen surface over the wallpaper: tiles, the prompt bar, the rails; outlined as focused while [focused].
- * With widgets.frost, the wallpaper under its glass is blurred (only on home, which has a wallpaper behind).
- */
 @Composable
 fun Modifier.tile(focused: Boolean = false): Modifier =
     frost(if (LauncherStyle.style[Style.TILE_FROST]) Style.TILE_FROST_DP else 0.0) { 16f * LauncherStyle.cornerScale }.frame(
@@ -263,10 +217,8 @@ fun Modifier.tile(focused: Boolean = false): Modifier =
     )
 
 /**
- * The launcher's text style in the theme's foreground color and the user's font. Where the launcher runs right to
- * left, each text is written in its own direction (by its first letter): Compose would write all of it right to left
- * there, and a file called .config would show as "config.". It still starts at the right, a Latin name in a list
- * too, as Android's own text does; what's left to right whatever the language says so itself ([MonoLtr]).
+ * Where the launcher runs right to left, Compose would write all text right to left, and a file called .config would
+ * show as "config.".
  */
 val Mono: TextStyle
     get() {
@@ -278,13 +230,10 @@ val Mono: TextStyle
         return style.also { monoCache = MonoCache(palette, font, rtl, it) }
     }
 
-/** [Mono] for text that starts at the left in every language: code, commands, a terminal's lines. */
 val MonoLtr: TextStyle get() = if (AppLanguage.rightToLeft) Mono.copy(textDirection = TextDirection.Ltr, textAlign = TextAlign.Left) else Mono
 
-/** Where text that ends a row lines up, like a number in its column: the far side from where the launcher's text starts. */
 val TextAlignEnd: TextAlign get() = if (AppLanguage.rightToLeft) TextAlign.Left else TextAlign.End
 
-/** [Mono] for the last palette and font, as it's read for every piece of text. */
 private var monoCache: MonoCache? = null
 
 private class MonoCache(
@@ -294,24 +243,15 @@ private class MonoCache(
     val style: TextStyle,
 )
 
-/**
- * The launcher's text sizes. Nothing is smaller than [Small], which is still
- * readable on a phone at arm's length; Android's font size scales them all.
- */
 object TextSize {
-    /** Second lines, statuses, hints and labels under icons. */
     val Small = 12.sp
 
-    /** Everything else; [Mono]'s size. */
     val Body = 14.sp
 
-    /** List items and menu entries. */
     val Item = 15.sp
 
-    /** Fields and dialog text. */
     val Large = 16.sp
 
-    /** Screen and dialog titles. */
     val Title = 18.sp
 }
 
@@ -322,7 +262,6 @@ object TextSize {
  */
 val NerdSymbols = FontFamily(Font(R.font.nerd_symbols))
 
-/** The Material Design Icons in [NerdSymbols] the launcher draws with [Symbol]. */
 object Glyph {
     /** nf-md-check 󰄬 */
     const val Check = "\uDB80\uDD2C"
@@ -340,7 +279,6 @@ object Glyph {
     const val ChevronUp = "\uDB80\uDD43"
 }
 
-/** Status/navigation bar icons follow the theme's light or dark mode. */
 fun applySystemBars(
     activity: androidx.activity.ComponentActivity,
     light: Boolean,
@@ -355,17 +293,14 @@ fun applySystemBars(
     activity.enableEdgeToEdge(style, style)
 }
 
-/**
- * [applySystemBars] whenever the theme turns light or dark, and after every configuration change: a fold put the bars
- * back as the window had them at the start, white icons on a theme that had turned light since.
- */
+/** A fold puts the bars back as the window had them at the start: white icons on a theme that had turned light since. */
 @Composable
 fun SystemBarsEffect(activity: androidx.activity.ComponentActivity) {
     val configuration = LocalConfiguration.current
     LaunchedEffect(Palette.isLight, configuration) { applySystemBars(activity, Palette.isLight) }
 }
 
-/** Home's or an app's status bar, or none: a swipe down from the top edge still brings it back for a moment, and the shade. */
+/** A swipe down from the top edge still brings a hidden status bar back for a moment, and the shade. */
 fun showStatusBar(
     activity: android.app.Activity,
     shown: Boolean,

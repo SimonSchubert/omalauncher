@@ -168,6 +168,8 @@
     <string name="gestures_title">اشاره‌ها</string>
     <string name="gestures_swipe_up">تند کشیدن به بالا</string>
     <string name="gestures_swipe_down">تند کشیدن به پایین</string>
+    <string name="gestures_double_tap">دو ضربه</string>
+    <string name="gestures_lock">قفل صفحه</string>
     <!-- What a swipe opens when it opens no panel. -->
     <string name="gestures_nothing">هیچ‌چیز</string>
     <!-- %1$s is a panel's name. -->
@@ -175,12 +177,19 @@
     <!-- %1$s is the file name of a panel that is gone. -->
     <string name="gestures_missing">⁨%1$s⁩ (نیست)</string>
     <string name="gestures_edit">ویرایش</string>
+    <string name="gestures_lock_allow">روشن کردن</string>
+    <string name="gestures_lock_settings">تنظیمات</string>
+    <string name="gestures_lock_on">قفل صفحه روشن است</string>
+    <string name="gestures_lock_off">قفل صفحه خاموش است</string>
+    <string name="gestures_lock_why">android فقط از طریق سرویس دسترس‌پذیری به لانچر اجازه قفل صفحه می‌دهد. سرویس omalauncher هیچ رویدادی دریافت نمی‌کند و چیزی از صفحه نمی‌خواند: فقط قفل می‌کند. آن را در فهرستی که باز می‌شود روشن کنید</string>
+    <string name="gestures_lock_restricted">اگر android گفت تنظیم محدودشده است: اطلاعات برنامه › ⋮ › اجازه دادن به تنظیمات محدودشده، سپس روشنش کنید</string>
     <string name="gestures_hint">پنل‌ها فایل owl هستند و کشو هم یکی از آن‌هاست: مثل ابزارک ویرایششان کنید، یا از منوی صفحه اصلی با عاملتان یکی بسازید. اگر برای تند کشیدن به بالا «هیچ‌چیز» انتخاب شود، ضربه زدن روی نوار همچنان کشو را باز می‌کند</string>
     <!-- Home's error banner, for a panel that doesn't compile. -->
     <string name="gestures_stock_drawer">کشوی پیش‌فرض</string>
     <!-- %1$s is a panel's name, "the stock drawer" or "nothing". -->
     <string name="gestures_drawer_shows">کشو این را نشان می‌دهد: ⁨%1$s⁩</string>
     <string name="gestures_swipe_down_nothing">تند کشیدن به پایین چیزی باز نمی‌کند</string>
+    <string name="gestures_double_tap_nothing">دو ضربه کاری نمی‌کند</string>
     <!-- %1$s is what happens meanwhile, like "the drawer shows the stock drawer"; %2$s the widget language's error, in English. -->
     <string name="gestures_until_fixed">تا وقتی درست شود، %1$s. خطا: ⁨%2$s⁩</string>
     <!-- %1$s is the widget language's error, in English. -->

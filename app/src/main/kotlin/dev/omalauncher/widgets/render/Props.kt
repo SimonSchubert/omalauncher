@@ -29,7 +29,6 @@ import dev.omalauncher.widgets.lang.num
 import dev.omalauncher.widgets.runtime.WidgetInstance
 import kotlinx.coroutines.flow.collectLatest
 
-/** A node's properties bound to its environment, read in whichever phase needs them. */
 internal class Props(
     val el: WNode.Element,
     val env: Env,
@@ -37,27 +36,16 @@ internal class Props(
 ) {
     fun has(name: String) = name in el.props
 
-    /** "Text.color" for error reports, built once per property rather than on every evaluation. */
     private val wheres = HashMap<String, String>()
 
     private fun where(name: String) = wheres.getOrPut(name) { "${el.kind}.$name" }
 
-    /**
-     * Readers of constant and missing floats by name and value, kept so the
-     * modifiers that capture them stay equal across recompositions. By value
-     * too: callers can give the same property different defaults.
-     */
     private val constants = HashMap<Pair<String, Float>, () -> Float>()
 
-    /** Reads now, from the caller's phase (composition, layout or draw). */
     fun now(name: String): Value? = el.props[name]?.let { inst.eval(it, env, where(name)) }
 
     fun color(v: Value?): Color? = v?.let { Builtins.argb(it, inst) }?.let(::Color)
 
-    /**
-     * Reads in composition, through a derived state: the node recomposes only
-     * when the result changes, not whenever an input does.
-     */
     @Composable
     fun observe(name: String): Value? {
         val ev = el.props[name] ?: return null
@@ -68,7 +56,6 @@ internal class Props(
         }.value
     }
 
-    /** A float for the draw or layout phase; animated when the node says `animate name: ...`. */
     @Composable
     fun float(
         name: String,
@@ -82,7 +69,7 @@ internal class Props(
         val read =
             remember(ev, env) {
                 val where = where(name)
-                // Not NaN or infinite: an animation towards one throws.
+                // Compose's animation towards NaN or infinity throws.
                 val read: () -> Float = { inst.eval(ev, env, where).num()?.toFloat()?.takeIf { it.isFinite() } ?: default }
                 read
             }
@@ -90,14 +77,9 @@ internal class Props(
         val anim = remember(ev, env) { androidx.compose.animation.core.Animatable(Snapshot.withoutReadObservation { read() }) }
         val animSpec = remember(spec) { floatSpec(inst.eval(spec, env, "animate $name")) }
         LaunchedEffect(anim) { snapshotFlow(read).collectLatest { anim.animateTo(it, animSpec) } }
-        // The same reader each time, so the modifiers that capture it stay equal.
         return remember(anim) { { anim.value } }
     }
 
-    /**
-     * The node's `offset` in dp, for placement. Animated when it says `animate offset: ...`, except while [held], its own
-     * drag: then it follows the finger, and only going back (or on) once let go animates.
-     */
     @Composable
     fun offset(held: State<Boolean>): () -> Offset {
         val ev = el.props["offset"] ?: return { Offset.Zero }

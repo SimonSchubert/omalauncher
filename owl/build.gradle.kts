@@ -3,10 +3,8 @@ plugins {
     application
 }
 
-// The widget language: plain Kotlin, shared by the app and the `owl` checker that marketplace CI runs.
 kotlin { jvmToolchain(17) }
 
-/** The `owl` command line (check, review, index): its own source set, so the app's copy of the library doesn't carry it. */
 val cli: SourceSet by sourceSets.creating {
     compileClasspath += sourceSets.main.get().output
     runtimeClasspath += sourceSets.main.get().output
@@ -24,7 +22,6 @@ dependencies {
     testImplementation(libs.junit)
 }
 
-/** A single runnable jar (`java -jar owl.jar check ...`) for CI. */
 tasks.register<Jar>("owlJar") {
     archiveFileName = "owl.jar"
     destinationDirectory = layout.buildDirectory.dir("cli")

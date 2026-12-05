@@ -43,10 +43,6 @@ import dev.omalauncher.widgets.AndroidWidgets
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-/**
- * Full-screen overlay listing all installed native Android AppWidgets, grouped by app and filterable by name.
- * Picking a widget closes the panel and starts the system bind/configure flow for [onPick].
- */
 @Composable
 internal fun AndroidWidgetPicker(
     androidWidgets: AndroidWidgets,

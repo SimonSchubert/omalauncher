@@ -1,6 +1,5 @@
 package dev.omalauncher.wayland
 
-/** zwp_text_input_manager_v3: hands out text inputs, through which clients say where their text cursor is. */
 class TextInputManager(
     client: Client,
     id: Int,
@@ -19,10 +18,7 @@ class TextInputManager(
     }
 }
 
-/**
- * One client's zwp_text_input_v3. Only its cursor rectangle is used, in surface-local logical pixels: foot reports the
- * terminal's cursor cell there. No text is ever sent back; keys still reach the client through wl_keyboard.
- */
+/** foot reports the terminal's cursor cell as its text input's cursor rectangle. */
 class TextInput(
     client: Client,
     id: Int,
@@ -33,10 +29,8 @@ class TextInput(
     private var pendingEnabled: Boolean? = null
     private var pendingCursor: IntArray? = null
 
-    /** Whether the client has text input on, as of its last commit. */
     private var enabled = false
 
-    /** x, y, width, height of the text cursor, as of the last commit while enabled; null when unknown. */
     var cursor: IntArray? = null
         private set
 
@@ -54,7 +48,7 @@ class TextInput(
             6 -> pendingCursor = intArrayOf(args.int(), args.int(), args.int(), args.int())
             7 -> {
                 pendingEnabled?.let { enabled = it }
-                // Enabling resets the state, the cursor rectangle with it; otherwise one not set again stays.
+                // text-input-v3: enabling resets the state, the cursor rectangle with it.
                 cursor =
                     when {
                         !enabled -> null
@@ -64,7 +58,6 @@ class TextInput(
                 pendingEnabled = null
                 pendingCursor = null
             }
-            // set_surrounding_text, set_text_change_cause, set_content_type: nothing to do with them.
         }
     }
 

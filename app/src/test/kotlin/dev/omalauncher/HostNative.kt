@@ -5,10 +5,6 @@ import org.junit.Assume.assumeTrue
 import java.io.File
 import java.io.IOException
 
-/**
- * The app's C (src/main/cpp) built for the machine a test runs on and loaded, so a test can hold it to the Kotlin it
- * stands in for. Skips the test where there's no C compiler or JDK headers.
- */
 object HostNative {
     private val loaded = HashSet<String>()
 
@@ -26,7 +22,6 @@ object HostNative {
         assumeTrue("no JDK headers in $include", File(include, "jni.h").isFile && platform != null)
         val suffix = if (System.getProperty("os.name").startsWith("Mac")) ".dylib" else ".so"
         val out = File.createTempFile("host-" + sources[0].substringBefore('.'), suffix).apply { deleteOnExit() }
-        // As in CMakeLists.txt, no fused multiply-adds, so the numbers are the Kotlin's.
         val command = listOf("cc", "-O2", "-Wall", "-ffp-contract=off", "-shared", "-fPIC", "-I$include", "-I$platform", "-o", out.path) + files.map { it.path } + extra + "-lm"
         val built =
             try {
@@ -42,7 +37,6 @@ object HostNative {
         loaded += key
     }
 
-    /** libghostty-vt's host build (scripts/fetch-ghostty-vt.sh), for cpp/vt.c; skips the test without it. */
     fun ghosttyVt(): List<String> {
         val vt = File("src/main/cpp/ghostty-vt")
         val lib = File(vt, "host/libghostty-vt.a")

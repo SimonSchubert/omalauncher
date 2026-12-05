@@ -40,10 +40,6 @@ import dev.omalauncher.ui.Mono
 import dev.omalauncher.ui.Palette
 import dev.omalauncher.ui.TextSize
 
-/**
- * A message from the developer (see [dev.omalauncher.net.Announcements]), shown once over settings: its title, text and
- * buttons, a "don't show news again" box and close. However it's closed, it doesn't come back.
- */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun AnnouncementDialog(runtime: Runtime) {
@@ -51,10 +47,8 @@ fun AnnouncementDialog(runtime: Runtime) {
     val message = news.current ?: return
     val context = LocalContext.current
     var off by remember(message.id) { mutableStateOf(false) }
-    // However it's closed: with the box ticked, no message shows again; otherwise just this one doesn't.
     fun close() = if (off) news.turnOff() else news.dismiss(message)
     DialogFrame(::close) {
-        // The message scrolls, the box and close stay: a long text, a large font or landscape can't push them off screen.
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 BasicText(message.title, style = Mono.copy(color = Palette.accent, fontSize = TextSize.Title))
@@ -87,7 +81,6 @@ fun AnnouncementDialog(runtime: Runtime) {
     }
 }
 
-/** The time left until [countdown], ticking each second: big numbers in accent with their units under them. */
 @Composable
 private fun CountdownBlock(countdown: Announcements.Countdown) {
     val left by produceState(Duration.between(Instant.now(), countdown.to), countdown) {
@@ -97,7 +90,6 @@ private fun CountdownBlock(countdown: Announcements.Countdown) {
         }
     }
     val s = left.seconds.coerceAtLeast(0)
-    // Grows with the phone's font size up to 1.3 times: four of them side by side must still fit a narrow phone.
     val fontScale = LocalDensity.current.fontScale
     val digits = 32.sp * (minOf(fontScale, 1.3f) / fontScale)
     Column(

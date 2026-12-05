@@ -58,6 +58,20 @@
     <string name="shizuku_intent_failed">Shizuku tidak dapat memulai intent</string>
     <string name="health_privacy_title">Health Connect di Omalauncher</string>
     <string name="health_privacy_body">Omalauncher hanya membaca Health Connect setelah kamu mengetuk widget yang memintanya, dan hanya untuk ditampilkan di widget pada ponsel ini: tidur semalam serta langkah, kalori yang dimakan dan dibakar, protein, dan air hari ini. Ia hanya membaca, tidak pernah menulis, dan launcher tidak mengirimnya ke mana pun. Widget yang kamu tambahkan bisa mengirim apa yang ditampilkannya ke situs web; toko widget memberi peringatan untuk widget yang membaca data kesehatan. Matikan akses kapan saja di Health Connect.</string>
+    <string name="permissions_call_log">riwayat panggilan</string>
+    <string name="permissions_call_log_uses">panggilanmu, dan menghapus yang kamu geser · aplikasi telepon</string>
+    <string name="permissions_sms">SMS</string>
+    <string name="permissions_sms_uses">SMS-mu, dan mengirim yang kamu tulis · aplikasi dan widget pesan</string>
+    <string name="permissions_screen_lock">kunci layar</string>
+    <string name="permissions_screen_lock_uses">layanan aksesibilitas yang hanya mengunci layar · ketuk dua kali di beranda dan widget</string>
+    <string name="screen_lock_description">Membuat Omalauncher mengunci layar saat kamu mengetuk beranda dua kali atau widget memintanya. Tidak menerima peristiwa dan tidak membaca apa pun di layar.</string>
+    <string name="permissions_restricted_settings">ketuk ⋮ › izinkan setelan terbatas, lalu coba lagi</string>
+    <string name="permissions_contacts">kontak</string>
+    <string name="permissions_contacts_uses">nama dan nomor, hanya dibaca · aplikasi telepon</string>
+    <string name="permissions_phone">panggilan telepon</string>
+    <string name="permissions_phone_uses">panggilan yang kamu mulai dari aplikasi telepon</string>
+    <string name="permissions_kept_calls">panggilan tersimpan</string>
+    <string name="permissions_kept_calls_uses">whatsapp, messenger dan, tanpa log panggilan, panggilan telepon, dari notifikasinya · hanya di ponsel · mematikannya menghapusnya</string>
     <string name="permissions_bluetooth">bluetooth</string>
     <string name="permissions_bluetooth_uses">baterai dan setelan AirPods-mu · widget AirPods · agen dengan omalauncher airpods</string>
     <string name="permissions_notifications">notifikasi</string>
@@ -69,6 +83,10 @@
     <string name="settings_android_subtitle">setelan sistem ponsel</string>
     <string name="settings_licenses">lisensi</string>
     <string name="settings_licenses_subtitle">perangkat lunak open source di Omalauncher</string>
+    <string name="settings_hall_of_fame">hall of fame</string>
+    <string name="hall_of_fame_empty">belum ada postingan</string>
+    <string name="hall_of_fame_offline">tidak dapat memuat postingan dari X</string>
+    <string name="hall_of_fame_intro">daftar pilihan layar beranda dan setup keren dari komunitas. mau punyamu ada di sini? tag %1$s di X.</string>
 
     <string name="settings_system_updating">memperbarui sistem: %1$s…</string>
     <string name="settings_system_update_failed">pembaruan sistem tidak selesai</string>

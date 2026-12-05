@@ -6,7 +6,6 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class SeedUnfoldedTest {
-    /** A tile on main page [page] at [cell], at least [minWidth] wide. */
     private data class Placed(
         val key: String,
         val page: Int,
@@ -62,12 +61,10 @@ class SeedUnfoldedTest {
             listOf(
                 Placed("a", 1, Cell(0, 0, 9, 2)),
                 Placed("b", 1, Cell(0, 2, 4, 2), minWidth = 3),
-                // Side by side on the main pages, they land on the same unfolded column.
                 Placed("c", 2, Cell(0, 0, 1, 1)),
                 Placed("d", 2, Cell(1, 0, 1, 1)),
             )
         val seeded = seed(main, mainColumns = 9)
-        // Eighteen columns onto twelve: two thirds.
         assertEquals(1 to Cell(0, 0, 6, 2), seeded["a"])
         assertEquals(1 to Cell(0, 2, 3, 2), seeded["b"])
         assertEquals(1 to Cell(6, 0, 1, 1), seeded["c"])
@@ -83,7 +80,6 @@ class SeedUnfoldedTest {
         }
         assertEquals(1 to Cell(6, 1, 6, 3), seeded["wide"])
         assertEquals(2 to Cell(10, 0, 1, 1), seeded["p4-3"])
-        // No two cells on one unfolded page overlap.
         for (page in 1..2) {
             val cells = seeded.values.filter { it.first == page }.mapNotNull { it.second }
             for (i in cells.indices) for (j in i + 1 until cells.size) assertTrue("${cells[i]} ${cells[j]}", !cells[i].overlaps(cells[j]))

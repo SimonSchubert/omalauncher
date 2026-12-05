@@ -14,11 +14,6 @@ import kotlin.concurrent.thread
  * reports the CPU time of our own process tree (launcher + everything in the
  * guest), the only CPU usage an app is allowed to see.
  *
- * Scanning every process for /proc/stat costs a little each time, so it is
- * kept current every second only while the guest reads it (btop, top, fetch);
- * nobody reading, it is refreshed once a minute. /proc/uptime costs nothing to
- * write and is kept current every second, so a one-off read is right too.
- *
  * The stand-ins are rewritten in place, as /proc's own files change under a
  * reader: top keeps /proc/stat open and reads it again from the start each time,
  * and a file replaced by a new one would show it the first numbers forever.
@@ -30,15 +25,12 @@ class ProcShim(
     private val startMs = SystemClock.elapsedRealtime()
     private val kernel = System.getProperty("os.version") ?: "unknown"
 
-    /** Names of the /proc files we can't read directly. */
     private val hidden: Set<String> by lazy {
         listOf("stat", "uptime", "loadavg", "version", "vmstat").filterNot { readable("/proc/$it") }.toSet()
     }
 
-    /** Guest path -> host stand-in, only for files we can't read directly. */
     val binds: Map<String, File> by lazy {
         dir.mkdirs()
-        // These never change; update() keeps only stat and uptime current.
         write("loadavg") { "0.00 0.00 0.00 1/1 1\n" }
         write("version") { "Linux version $kernel (android) #1 SMP PREEMPT\n" }
         write("vmstat") { "pgpgin 0\npgpgout 0\npswpin 0\npswpout 0\n" }
@@ -49,14 +41,11 @@ class ProcShim(
     private var started = false
     private val lock = Object()
 
-    /** Only kept current while something can show it: a Linux window or the home screen's widgets. */
     private var active = true
 
-    /** When the guest last opened or read stat, in [SystemClock.uptimeMillis]. */
     @Volatile
     private var lastRead = 0L
 
-    /** When /proc/stat was last scanned for, in [SystemClock.uptimeMillis]. */
     private var lastScan = 0L
 
     /**
@@ -82,7 +71,6 @@ class ProcShim(
                     val now = SystemClock.uptimeMillis()
                     val idle = !reading(now, lastRead)
                     lastRead = now
-                    // This read got the last minute's numbers; the next one gets current ones.
                     if (idle) synchronized(lock) { lock.notify() }
                 }
             }.apply { startWatching() }
@@ -105,10 +93,8 @@ class ProcShim(
         /** How long after a read the guest counts as still reading: btop and top read every 1 to 3 s. */
         const val READING_MS = 10_000L
 
-        /** How often uptime is written, and stat while the guest reads it. */
         const val UPDATE_MS = 1_000L
 
-        /** How often stat is scanned for while nobody reads it. */
         const val IDLE_SCAN_MS = 60_000L
 
         fun reading(
@@ -184,7 +170,6 @@ class ProcShim(
     ) {
         if (name !in hidden) return
         val file = files.getOrPut(name) { RandomAccessFile(File(dir, name), "rw") }
-        // One write from the start, never shorter than before, so a reader sees no gap or end of the old numbers.
         val bytes = padded(content(), file.length().toInt()).toByteArray()
         file.seek(0)
         file.write(bytes)

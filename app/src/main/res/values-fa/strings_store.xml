@@ -169,12 +169,21 @@
     <string name="store_share_get_code">دریافت کد QR</string>
     <string name="store_something_wrong">مشکلی پیش آمد</string>
     <!-- %1$s is the site, like "dpaste.com"; %2$d how many days it keeps it. -->
-    <string name="store_share_uploads">آن را به‌طور عمومی و برای %2$d روز در ⁨%1$s⁩ بارگذاری می‌کند</string>
+    <plurals name="store_share_uploads">
+        <item quantity="one">آن را به‌طور عمومی و برای %2$d روز در ⁨%1$s⁩ بارگذاری می‌کند</item>
+        <item quantity="other">آن را به‌طور عمومی و برای %2$d روز در ⁨%1$s⁩ بارگذاری می‌کند</item>
+    </plurals>
     <string name="store_share_send_link">یا پیوند را بفرستید: دائمی است و کل ابزارک در خودش است.</string>
     <string name="store_share_too_big_link">برای فرستادن با پیوند زیادی بزرگ است: راه هم‌رسانی‌اش کد QR است.</string>
     <!-- %1$s is the site, like "dpaste.com"; %2$d how many days it keeps it. -->
-    <string name="store_share_pasted_permanent">به ⁨%1$s⁩ پیوند دارد و %2$d روز دیگر پاک می‌شود. پیوند زیر دائمی است.</string>
-    <string name="store_share_pasted">به ⁨%1$s⁩ پیوند دارد و %2$d روز دیگر پاک می‌شود.</string>
+    <plurals name="store_share_pasted_permanent">
+        <item quantity="one">به ⁨%1$s⁩ پیوند دارد و %2$d روز دیگر پاک می‌شود. پیوند زیر دائمی است.</item>
+        <item quantity="other">به ⁨%1$s⁩ پیوند دارد و %2$d روز دیگر پاک می‌شود. پیوند زیر دائمی است.</item>
+    </plurals>
+    <plurals name="store_share_pasted">
+        <item quantity="one">به ⁨%1$s⁩ پیوند دارد و %2$d روز دیگر پاک می‌شود.</item>
+        <item quantity="other">به ⁨%1$s⁩ پیوند دارد و %2$d روز دیگر پاک می‌شود.</item>
+    </plurals>
     <string name="store_share_permanent">دائمی: کل ابزارک در خود تصویر است.</string>
     <string name="store_share_code">هم‌رسانی کد QR</string>
     <string name="store_share_link">هم‌رسانی پیوند</string>
@@ -208,7 +217,10 @@
 
     <!-- The community themes listed on omarchy.org/themes. -->
     <string name="store_theme_title">پوسته‌های کاربران</string>
-    <string name="store_theme_search">جستجو در %1$d پوسته</string>
+    <plurals name="store_theme_search">
+        <item quantity="one">جستجو در %1$d پوسته</item>
+        <item quantity="other">جستجو در %1$d پوسته</item>
+    </plurals>
     <string name="store_theme_header">ساخته کاربران، فهرست‌شده در ⁨omarchy.org/themes⁩ · نصب از GitHub</string>
     <string name="store_theme_sort">مرتب‌سازی</string>
     <string name="store_theme_sort_listed">ترتیب فهرست</string>

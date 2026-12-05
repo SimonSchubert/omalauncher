@@ -10,7 +10,6 @@ import androidx.compose.runtime.setValue
 import java.io.File
 import java.util.Locale
 
-/** Copied or cut items waiting to be pasted; process-wide so it survives leaving Files. */
 internal object FileClipboard {
     var paths by mutableStateOf<List<String>>(emptyList())
     var cut by mutableStateOf(false)
@@ -29,7 +28,6 @@ internal fun mimeOf(name: String) = MimeTypeMap.getSingleton().getMimeTypeFromEx
 
 internal fun isImage(name: String) = mimeOf(name)?.startsWith("image/") == true
 
-/** Text by extension, or small extension-less files without NUL bytes (configs, scripts, dotfiles). */
 internal fun isText(
     name: String,
     file: File,

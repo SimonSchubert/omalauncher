@@ -13,42 +13,30 @@ import java.nio.file.Path
 import java.nio.file.SimpleFileVisitor
 import java.nio.file.attribute.BasicFileAttributes
 
-/**
- * The launcher's own data that Linux also sees. It lives outside the rootfs,
- * so it exists without Linux and survives installing or removing it; proot
- * binds it to the paths Omarchy and agents expect (see [dev.omalauncher.linux.Proot]).
- */
+/** Outside the rootfs, so it survives installing or removing Linux; proot binds it to the paths Omarchy and agents expect. */
 object LauncherData {
-    /** Omarchy's release: themes, wallpapers, templates. The guest sees ~/.local/share/omarchy. */
     fun omarchyDir(context: Context) = File(context.filesDir, "omarchy")
 
-    /** The user's own Omarchy themes. The guest sees ~/.config/omarchy/themes, where omarchy-theme-install puts them. */
+    /** omarchy-theme-install puts themes in ~/.config/omarchy/themes. */
     fun userThemesDir(context: Context) = File(context.filesDir, "themes")
 
-    /** The user's extra backgrounds, per theme. The guest sees ~/.config/omarchy/backgrounds. */
     fun userBackgroundsDir(context: Context) = File(context.filesDir, "backgrounds")
 
-    /** Widget files. The guest sees ~/.config/omalauncher/widgets. */
     fun widgetsDir(context: Context) = File(context.filesDir, "widgets")
 
-    /** style.toml and its defaults; see [dev.omalauncher.theme.StyleStore]. The guest sees ~/.config/omalauncher/style. */
     fun styleDir(context: Context) = File(context.filesDir, "style")
 
-    /** layout.toml, where home's tiles and pages are; see [dev.omalauncher.widgets.HomeStore]. The guest sees ~/.config/omalauncher/home. */
     fun homeDir(context: Context) = File(context.filesDir, "home")
 
-    /** Settings that belong to no one store: setup, gestures, the GPU, the home role. Keys carry their owner's prefix. */
+    /** Keys carry their owner's prefix. */
     fun prefs(context: Context): SharedPreferences = context.getSharedPreferences("launcher", Context.MODE_PRIVATE)
 
-    /** Manifest of the launcher-side [dev.omalauncher.upgrade.Provisioner]; the guest's is managed.json. */
     const val LAUNCHER_MANIFEST = "launcher-managed.json"
     const val GUEST_MANIFEST = "managed.json"
 
     /**
-     * Deletes [dir] and everything in it without following symlinks: the
-     * rootfs holds absolute guest links that resolve elsewhere on the host.
-     * Directories get write permission first, since the rootfs has read-only
-     * ones (the tarball's modes). Throws if anything is left.
+     * The rootfs holds absolute guest links that resolve elsewhere on the host, and read-only directories (the
+     * tarball's modes).
      */
     fun deleteTree(dir: File) {
         val root = dir.toPath()

@@ -43,7 +43,6 @@ class AppActionsTest {
     }
 
     @Test fun voicePromptNamesTheWholePath() {
-        // A Voice agent may run in home rather than the widgets folder.
         val prompt = editByVoicePrompt(spec)
         assertTrue(prompt, prompt.contains("app \"notes\" in /root/.config/omalauncher/widgets/notes.owl"))
         assertTrue(prompt, prompt.contains("owl-check /root/.config/omalauncher/widgets/notes.owl"))

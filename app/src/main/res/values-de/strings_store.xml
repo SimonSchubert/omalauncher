@@ -168,12 +168,21 @@
     <string name="store_share_get_code">QR-code erstellen</string>
     <string name="store_something_wrong">da ist was schiefgegangen</string>
     <!-- %1$s is the site, like "dpaste.com"; %2$d how many days it keeps it. -->
-    <string name="store_share_uploads">lädt es öffentlich für %2$d tage auf %1$s hoch</string>
+    <plurals name="store_share_uploads">
+        <item quantity="one">lädt es öffentlich für %2$d tag auf %1$s hoch</item>
+        <item quantity="other">lädt es öffentlich für %2$d tage auf %1$s hoch</item>
+    </plurals>
     <string name="store_share_send_link">Oder sende den Link: dauerhaft, das ganze Widget steckt darin.</string>
     <string name="store_share_too_big_link">Zu groß für einen Link: Teile es über den QR-Code.</string>
     <!-- %1$s is the site, like "dpaste.com"; %2$d how many days it keeps it. -->
-    <string name="store_share_pasted_permanent">Verweist auf %1$s, dort in %2$d Tagen gelöscht. Der Link unten ist dauerhaft.</string>
-    <string name="store_share_pasted">Verweist auf %1$s, dort in %2$d Tagen gelöscht.</string>
+    <plurals name="store_share_pasted_permanent">
+        <item quantity="one">Verweist auf %1$s, dort in %2$d Tag gelöscht. Der Link unten ist dauerhaft.</item>
+        <item quantity="other">Verweist auf %1$s, dort in %2$d Tagen gelöscht. Der Link unten ist dauerhaft.</item>
+    </plurals>
+    <plurals name="store_share_pasted">
+        <item quantity="one">Verweist auf %1$s, dort in %2$d Tag gelöscht.</item>
+        <item quantity="other">Verweist auf %1$s, dort in %2$d Tagen gelöscht.</item>
+    </plurals>
     <string name="store_share_permanent">Dauerhaft: Das ganze Widget steckt im Bild.</string>
     <string name="store_share_code">QR-code teilen</string>
     <string name="store_share_link">link teilen</string>
@@ -207,7 +216,10 @@
 
     <!-- The community themes listed on omarchy.org/themes. -->
     <string name="store_theme_title">community-themes</string>
-    <string name="store_theme_search">%1$d themes durchsuchen</string>
+    <plurals name="store_theme_search">
+        <item quantity="one">%1$d theme durchsuchen</item>
+        <item quantity="other">%1$d themes durchsuchen</item>
+    </plurals>
     <string name="store_theme_header">von der community, gelistet auf omarchy.org/themes · installiert von GitHub</string>
     <string name="store_theme_sort">sortieren</string>
     <string name="store_theme_sort_listed">wie gelistet</string>
