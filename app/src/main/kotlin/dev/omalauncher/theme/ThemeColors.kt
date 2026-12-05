@@ -2,10 +2,7 @@ package dev.omalauncher.theme
 
 import java.io.File
 
-/**
- * Parses an Omarchy `colors.toml` and resolves the derived names that
- * templates use, mirroring the cascade in omarchy-theme-color.
- */
+/** Omarchy's colors.toml, mirroring the cascade in omarchy-theme-color. */
 object ThemeColors {
     private val LINE = Regex("""^\s*([A-Za-z0-9_]+)\s*=\s*"([^"]*)"""")
 
@@ -72,11 +69,7 @@ object ThemeColors {
     private val SECTION = Regex("""^\s*\[([^\]]*)]\s*$""")
     private val HEX_VALUE = Regex("""^(?:["'](?:0[xX]|#)?([0-9a-fA-F]{6})["'](?:\s*#.*)?|(?:0[xX])?([0-9a-fA-F]{6})(?:\s*#.*)?)$""")
 
-    /**
-     * The palette of a theme older than colors.toml, from its alacritty.toml,
-     * as omarchy-theme-colors-from-alacritty reads it. Null without all eight
-     * normal colors.
-     */
+    /** A theme older than colors.toml, as omarchy-theme-colors-from-alacritty reads it. */
     fun fromAlacritty(text: String): Map<String, String>? {
         val direct = HashMap<String, String>()
         val dotted = HashMap<String, String>()

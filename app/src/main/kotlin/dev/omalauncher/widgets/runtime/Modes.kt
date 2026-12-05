@@ -1,5 +1,6 @@
 package dev.omalauncher.widgets.runtime
 
+import androidx.core.content.edit
 import dev.omalauncher.system.changeObserver
 import dev.omalauncher.system.registerNotExported
 import android.app.NotificationManager
@@ -27,21 +28,20 @@ import dev.omalauncher.widgets.lang.Str
 import dev.omalauncher.widgets.lang.Value
 import dev.omalauncher.widgets.lang.bool
 import dev.omalauncher.widgets.lang.num
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlin.math.ceil
 import kotlin.math.roundToInt
 
 /**
- * The phone's modes, for `source m = android.modes`: Do Not Disturb, battery saver, the ringer, the torch and how bright
- * it shines, the radios, location, rotation, dark theme and brightness; `torch(...)` to switch or dim the torch, and
- * `dnd(...)` Do Not Disturb, which notification access lets the launcher switch as well as read. None of the rest needs
- * a permission:
- * the radios, rotation and brightness are read from Android's settings, which any app may read, not from their managers.
+ * Android lets a notification listener switch Do Not Disturb. The radios, rotation and brightness are read from
+ * Android's settings, which any app may read, not from their managers.
  */
 class Modes(
     private val context: Context,
@@ -53,7 +53,6 @@ class Modes(
     private val location = context.getSystemService(LocationManager::class.java)
     private val resolver = context.contentResolver
 
-    /** The camera with a flash, the back one if there are several; null on phones without one. */
     private val flash: String? by lazy {
         runCatching {
             val ids = cameras.cameraIdList.filter { cameras.getCameraCharacteristics(it).get(CameraCharacteristics.FLASH_INFO_AVAILABLE) == true }
@@ -61,28 +60,24 @@ class Modes(
         }.getOrNull()
     }
 
-    /** The flash's characteristics, read once: they don't change. */
     private val flashInfo by lazy { flash?.let { runCatching { cameras.getCameraCharacteristics(it) }.getOrNull() } }
 
-    /** How many brightness levels the torch has: 1 where it can't be dimmed, as before Android 13. */
+    /** 1 where the torch can't be dimmed, as before Android 13. */
     private val torchSteps: Int by lazy {
         (if (Build.VERSION.SDK_INT >= 33) runCatching { flashInfo?.get(CameraCharacteristics.FLASH_INFO_STRENGTH_MAXIMUM_LEVEL) }.getOrNull() else null) ?: 1
     }
 
-    /** The level it shines at unless told otherwise. */
     private val torchDefault: Int by lazy {
         (if (Build.VERSION.SDK_INT >= 33) runCatching { flashInfo?.get(CameraCharacteristics.FLASH_INFO_STRENGTH_DEFAULT_LEVEL) }.getOrNull() else null)?.takeIf { it in 1..torchSteps } ?: torchSteps
     }
 
     private val dimmable get() = Build.VERSION.SDK_INT >= 33 && torchSteps > 1
 
-    /** Whether the torch is on, as Android last said; it says so as soon as a callback is registered. */
+    /** Android reports the torch's state as soon as a callback is registered. */
     @Volatile private var torchOn = false
 
-    /** The level it shines at while on, which another app may have picked; 0 until it was on. */
     @Volatile private var torchStrength = 0
 
-    /** Listeners waiting for torch changes; the torch callback is registered while there are any, or once torch(...) ran. */
     private val torchListeners = mutableSetOf<() -> Unit>()
     private var torchWatched = false
     private val torchCallback =
@@ -109,17 +104,14 @@ class Modes(
 
     private val main = Handler(Looper.getMainLooper())
 
-    private fun watchTorch() {
+    @Synchronized private fun watchTorch() {
         if (torchWatched || flash == null) return
         torchWatched = true
-        // Kept for the process: unregistering would lose what the torch is doing, and a callback costs nothing.
         cameras.registerTorchCallback(torchCallback, main)
     }
 
-    /** Off means every notification gets through; anything else is Do Not Disturb in some form. */
     private fun dndOn() = dndAllows() != "all"
 
-    /** What gets through Do Not Disturb: "all" (it's off), "priority" (the user's exceptions), "alarms" or "none". */
     private fun dndAllows() =
         when (notifications.currentInterruptionFilter) {
             NotificationManager.INTERRUPTION_FILTER_PRIORITY -> "priority"
@@ -128,7 +120,6 @@ class Modes(
             else -> "all"
         }
 
-    /** The levels dnd(...) and torch(...) picked last, which turning them on uses again. */
     private val prefs = context.getSharedPreferences("modes", Context.MODE_PRIVATE)
 
     fun value(): Value =
@@ -146,7 +137,6 @@ class Modes(
                         },
                     ),
                 "torch" to if (flash == null) Null else bool(torchOn),
-                // In percent: what it shines at while on, what torch(...) turns it on at while off; null if it can't be dimmed.
                 "torchLevel" to if (dimmable) Num(((if (torchOn && torchStrength > 0) torchStrength else torchPicked()) * 100.0 / torchSteps).roundToInt().toDouble()) else Null,
                 "airplane" to bool(global(Settings.Global.AIRPLANE_MODE_ON) == 1),
                 // 2 is Wi-Fi left on in airplane mode.
@@ -174,7 +164,6 @@ class Modes(
 
     private fun system(name: String) = runCatching { Settings.System.getInt(resolver, name) }.getOrNull()
 
-    /** Emits whenever one of the modes changes, from anywhere: quick settings, a schedule, another app. */
     fun updates(): Flow<Value> =
         callbackFlow {
             val filter =
@@ -204,16 +193,16 @@ class Modes(
                 resolver.unregisterContentObserver(observer)
                 synchronized(torchListeners) { torchListeners -= onTorch }
             }
-        }.conflate().map { value() }.distinctUntilChanged()
+        }.conflate()
+            .map { value() }
+            // Android's camera and settings calls can take seconds on a busy phone.
+            .flowOn(Dispatchers.IO)
+            .distinctUntilChanged()
 
     /**
-     * dnd(true), dnd(false), or dnd("on"), "off", "toggle": Do Not Disturb as the quick settings tile switches it, letting
-     * through what the user's settings let through, or what dnd(...) picked last; dnd("priority"), "alarms" and "none"
-     * pick what gets through and turn it on, and "all" turns it off, the words dndAllows reads. "none" isn't kept for
-     * next time: a plain tap turning on total silence again, alarms too, could cost someone their alarm. A notification
-     * listener may; false without notification access.
-     * Since Android 15 an app's switch is a mode of its own, which ends only its own Do Not Disturb: one the user turned
-     * on stays, and [stays] runs, for Android's own settings.
+     * "none" isn't kept for next time: a plain tap turning on total silence again, alarms too, could cost someone their
+     * alarm. Since Android 15 an app's switch is a mode of its own, which ends only its own Do Not Disturb: one the user
+     * turned on stays.
      */
     fun dnd(
         arg: Value,
@@ -222,7 +211,7 @@ class Modes(
         val listener = MediaListener.connected ?: return false
         val word = arg.toString()
         val level = arg !is Bool && (word == "priority" || word == "alarms" || word == "none")
-        if (level && word != "none") prefs.edit().putString("dnd", word).apply()
+        if (level && word != "none") prefs.edit { putString("dnd", word) }
         val on =
             when {
                 arg is Bool -> arg.v
@@ -247,22 +236,16 @@ class Modes(
         return true
     }
 
-    /** The level torch(percent) picked last, which turning it on uses again; the phone's own default before that. */
     private fun torchPicked(): Int = prefs.getInt("torch", 0).takeIf { it in 1..torchSteps } ?: torchDefault
 
-    /**
-     * torch(true), torch(false), or torch("on"), "off", "toggle"; torch(40) turns it on at 40% of its brightness, and on
-     * and toggle use that level from then on. Phones before Android 13, and some after, have one level: any number but 0
-     * is just on. Does nothing on a phone without a flash.
-     */
     fun torch(arg: Value) {
         val id = flash ?: return
         watchTorch()
-        // After the callback's first call, which registering it queued on the same looper: toggle needs to know the state.
+        // Registering the torch callback queued its first call on this looper.
         main.post {
             val percent = if (arg is Bool) null else arg.num()
             if (percent != null && percent > 0 && dimmable) {
-                prefs.edit().putInt("torch", ceil(percent.coerceAtMost(100.0) / 100 * torchSteps).toInt().coerceIn(1, torchSteps)).apply()
+                prefs.edit { putInt("torch", ceil(percent.coerceAtMost(100.0) / 100 * torchSteps).toInt().coerceIn(1, torchSteps)) }
             }
             val on =
                 when {
@@ -273,7 +256,7 @@ class Modes(
                     arg.toString() == "toggle" -> !torchOn
                     else -> return@post
                 }
-            // The camera app holding the camera refuses the torch; a widget tap mustn't crash the launcher over it.
+            // The camera app holding the camera refuses the torch.
             runCatching {
                 if (on && dimmable) cameras.turnOnTorchWithStrengthLevel(id, torchPicked()) else cameras.setTorchMode(id, on)
             }.onFailure { Log.w("widgets", "torch: ${it.message}") }

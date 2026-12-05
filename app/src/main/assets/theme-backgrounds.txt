@@ -1,5 +1,5 @@
-catppuccin-latte 1-color-fade.webp
 catppuccin 1-totoro.webp
+catppuccin-latte 1-color-fade.webp
 ethereal 1-cosmic.webp
 everforest 1-tree-tops.webp
 flexoki-light 1-orb.webp
@@ -12,7 +12,7 @@ lumon 01-united-in-severance.webp
 lupine 01-cherry-blossom-bokeh.webp
 matte-black 0-ship-at-sea.jpg
 miasma 01-nature-of-fear.webp
-nord 0-black-moon.jpg
+nord 0-city-view.webp
 retro-82 1-in-the-groove.webp
 ristretto 0-launch.webp
 rose-pine 1-funky-shapes.webp

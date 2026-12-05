@@ -9,7 +9,6 @@ class ShaderCostTest {
     @Test fun loopsInsideLoopsMultiply() {
         assertEquals(0L, ShaderCost.turns("half4 main(float2 p) { return half4(1.0); }"))
         assertEquals(6L, ShaderCost.turns("half4 main(float2 p) { float a = 0.0; for (int i = 0; i < 6; i++) { a += 1.0; } return half4(a); }"))
-        // 8 x 16, then 4 more beside them.
         val nested =
             """
             half4 main(float2 p) {
@@ -40,13 +39,12 @@ class ShaderCostTest {
               return half4(a);
             }
             """.trimIndent()
-        // wave takes 5 turns; main's loop takes 5, each calling it.
         assertEquals(25L, ShaderCost.turns(code))
         assertNull(ShaderCost.problem(code))
     }
 
     @Test fun aHangingShaderIsRefused() {
-        // What froze the emulator: every loop is under AGSL's own bound, together it's 7e14 turns a pixel.
+        // Every loop is under AGSL's own bound; together it's 7e14 turns a pixel.
         val code =
             """
             half4 main(float2 p) {
@@ -65,12 +63,10 @@ class ShaderCostTest {
     @Test fun loopsItCantCountAreRefused() {
         val code = "uniform float n; half4 main(float2 p) { for (int i = 0; i < int(n); i++) {} return half4(1.0); }"
         assertTrue(ShaderCost.problem(code)!!.contains("can't be counted"))
-        // Nothing to count when there's no main().
         assertEquals(0L, ShaderCost.turns("float f() { return 1.0; }"))
     }
 
     @Test fun brokenCodeIsRefusedWithoutThrowing() {
-        // Checked while the screen is built: a throw there took the launcher down.
         val unbraced = "half4 main(float2 p) { for (int i = 0; i < 2; i++) } for"
         assertTrue(ShaderCost.problem(unbraced)!!.contains("can't be counted"))
         val deep = "half4 main(float2 p) { for (int i = 0; i < ${"(".repeat(100_000)}1${")".repeat(100_000)}; i++) {} return half4(1.0); }"

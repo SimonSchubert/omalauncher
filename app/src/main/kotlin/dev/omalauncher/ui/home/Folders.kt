@@ -69,18 +69,14 @@ import dev.omalauncher.ui.TextSize
 import dev.omalauncher.ui.frame
 import dev.omalauncher.ui.holdsKeys
 
-/** A folder on the home grid: its first four apps in a 2x2 grid the size of an app's icon, and its name under it like an app's. */
 @Composable
 fun FolderTile(
     folder: Folder,
-    /** The first four apps' icons, as [ShortcutTile] gets them. */
     icons: List<ImageBitmap?>,
-    /** Their names, as [ShortcutTile] gets them. */
     labels: List<String>,
     focused: Boolean,
     modifier: Modifier,
     onTap: () -> Unit,
-    /** Any app inside has a notification dot, also one past the four shown. */
     dot: Boolean = false,
 ) {
     val spoken = folder.name?.let { stringResource(R.string.home_folder_named, it) } ?: stringResource(R.string.home_folder)
@@ -98,7 +94,6 @@ fun FolderTile(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
         ) {
-            // Straight on the tile, filling an app icon's room.
             val mini = badge * 0.47f
             Column(Modifier.notificationDot(dot), verticalArrangement = Arrangement.spacedBy(badge * 0.06f)) {
                 for (row in 0 until 2) {
@@ -117,7 +112,6 @@ fun FolderTile(
     }
 }
 
-/** A small app icon: its picture (a silhouette in monochrome mode) or its initials. */
 @Composable
 private fun AppGlyph(
     label: String,
@@ -131,11 +125,6 @@ private fun AppGlyph(
     }
 }
 
-/**
- * Where an open folder draws, in the home grid's pixels: a panel in the middle of the
- * grid with its name on top and the apps at home's cell size, smaller only
- * when that doesn't fit. The grid's gestures and the panel's drawing share it.
- */
 internal class FolderGeometry(
     width: Int,
     height: Int,
@@ -169,10 +158,8 @@ internal class FolderGeometry(
             IntRect(left, top, left + pw, top + ph)
         }
 
-    /** The folder's name, across the panel's top; a tap there renames it. */
     val header: IntRect get() = IntRect(panel.left, panel.top, panel.right, panel.top + pad + head)
 
-    /** The [i]th app's tile, gapped like home's. */
     fun app(i: Int): IntRect {
         val left = panel.left + pad + (i % cols) * w
         val top = panel.top + pad + head + (i / cols) * h
@@ -180,29 +167,20 @@ internal class FolderGeometry(
     }
 }
 
-/**
- * An open folder over the home grid: a scrim, the panel with the folder's name and its apps drawn by [render].
- * Taps, long-presses and drags are [HomeGrid]'s, like every touch on home. While [naming], the name is a text
- * field in the same place, saved through [onName] as it's typed. A [selected] app has home's [actions] bar beside it.
- */
 @Composable
 internal fun FolderPanel(
     folder: Folder,
     geometry: FolderGeometry,
     render: @Composable (HomeItem, Modifier, Boolean) -> Unit,
-    /** The app a finger is dragging, if it's one of these: its place stays empty while the others sort around it. */
     carried: String? = null,
     selected: String? = null,
     actions: @Composable (HomeItem) -> Unit = {},
-    /** Where the bar is, so its taps reach its buttons; null once it's gone. */
     onBar: (IntRect?) -> Unit = {},
     naming: Boolean = false,
     onName: (String) -> Unit = {},
-    /** Typing the name is over: Done, or the field went away. */
     onNamed: () -> Unit = {},
 ) {
     val density = LocalDensity.current
-    // Keys go between its apps while it's open, not to the tiles behind it.
     Box(Modifier.fillMaxSize().zIndex(4f).background(Palette.overlay.copy(alpha = 0.6f)).holdsKeys()) {
         val p = geometry.panel
         Box(
@@ -221,7 +199,6 @@ internal fun FolderPanel(
         ) {
             val style = Mono.copy(color = Palette.foreground, fontSize = TextSize.Item, textAlign = TextAlign.Center)
             if (naming) {
-                // Same box, style and centre as the label it replaces, so nothing moves.
                 var text by remember(folder.key) { mutableStateOf(folder.name.orEmpty().let { TextFieldValue(it, TextRange(it.length)) }) }
                 val focus = remember { FocusRequester() }
                 var focused by remember { mutableStateOf(false) }
@@ -261,7 +238,6 @@ internal fun FolderPanel(
             if (app.key == carried) return@forEachIndexed
             val r = geometry.app(i)
             key(app.key) {
-                // Apps making way for a dragged one slide to their new places.
                 val at = animateIntOffsetAsState(IntOffset(r.left, r.top))
                 render(
                     app,
@@ -274,7 +250,6 @@ internal fun FolderPanel(
         }
         val sel = folder.apps.indexOfFirst { it.key == selected }
         if (sel >= 0) {
-            // Above the panel, so it covers neither the name nor the other apps, or below it with no room there; lined up with the app.
             val r = geometry.app(sel)
             val barGap = with(density) { 8.dp.roundToPx() }
             fun at(size: IntSize) =

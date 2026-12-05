@@ -2,6 +2,7 @@ package dev.omalauncher.linux
 
 import android.util.Log
 import androidx.annotation.StringRes
+import androidx.annotation.WorkerThread
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
@@ -27,20 +28,15 @@ data class Agent(
     val bin: String,
     val name: String,
     @StringRes val description: Int,
-    /** mise package spec; empty with its [own] installer. */
     val pkg: String,
-    /** What starts it without a prompt, when that's more than [bin]. */
     val command: String = bin,
     /** Whether mise needs node to install it: npm packages run their postinstall scripts with it. */
     val node: Boolean = pkg.startsWith("npm:"),
-    /** Set for an agent that installs itself instead of through mise. */
     val own: OwnInstaller? = null,
 ) {
-    /** Its activity alias in the manifest (cursor-agent -> CursorAgentWindow), so Recents names its window after it. */
     val windowAlias get() = bin.split('-').joinToString("") { it.replaceFirstChar(Char::uppercase) } + "Window"
 }
 
-/** How an agent that mise has no package for installs, updates and removes itself; all run in the guest. */
 data class OwnInstaller(
     val install: String,
     val update: String,
@@ -165,11 +161,9 @@ const val MISE_PRUNE =
  */
 const val MISE_CLEANUP = "mise cache clear && rm -rf ~/.local/share/mise/downloads ~/.npm/_cacache"
 
-/** Updates the agents that installed themselves, each only if it's there. */
 val OWN_UPDATES =
     AGENTS.mapNotNull { it.own }.joinToString(" && ") { "if [ -e ~/${it.done} ]; then ${it.update}; fi" }
 
-/** Adds node to the global config when an installed agent needs it but was installed before it did (OpenCode 1). */
 val MISE_NODE_FOR_AGENTS =
     AGENTS.filter { it.node }.joinToString(" ", prefix = "if [ -z \"\$(mise ls -g node)\" ] && [ -n \"\$(mise ls -g ", postfix = ")\" ]; then mise use -g node@lts; fi") {
         shellQuote(it.pkg)
@@ -218,9 +212,7 @@ fun agentInvocation(
 
 class AgentStore(
     private val proot: Proot,
-    /** A string resource with one argument, in the app's language. */
     private val text: (Int, String) -> String,
-    /** Called when the set of installed agents changed, so their desktop entries follow. */
     private val onChanged: () -> Unit,
 ) {
     private val mise get() = File(proot.home, ".local/bin/mise")
@@ -235,17 +227,15 @@ class AgentStore(
     fun isInstalled(agent: Agent) =
         if (agent.own != null) File(proot.home, agent.own.done).exists() else Files.exists(File(shims, agent.bin).toPath(), LinkOption.NOFOLLOW_LINKS)
 
-    /** The agent picked in the prompt bar, kept in the guest home where scripts can read it too. */
     private val preferredFile get() = File(proot.launcherConfig, "agent")
     private var preferred by mutableStateOf<String?>(null)
 
-    /** Reads what's on disk; call off the main thread before the UI needs [default]. */
+    @WorkerThread
     fun load() {
         preferred = runCatching { preferredFile.readText().trim() }.getOrNull()
         refresh()
     }
 
-    /** Installed agents in Omarchy's order; re-read from disk after installs and removals. */
     var installed by mutableStateOf<List<Agent>>(emptyList())
         private set
 
@@ -253,7 +243,6 @@ class AgentStore(
         installed = AGENTS.filter { isInstalled(it) }
     }
 
-    /** The agent the launcher opens for prompts and widget work: the picked one, else the first installed in Omarchy's order. */
     val default: Agent? get() = installed.firstOrNull { it.bin == preferred } ?: installed.firstOrNull()
 
     fun choose(agent: Agent) {
@@ -264,10 +253,6 @@ class AgentStore(
         }.onFailure { Log.w("agents", "cannot save the default agent", it) }
     }
 
-    /**
-     * The install runs on after its screen closes, which cancels this (the blocking job ignores that), so what
-     * mise left is read in finally: a finished install shows up without a restart.
-     */
     suspend fun install(agent: Agent): Boolean =
         try {
             run(agent, R.string.linux_job_installing) { installScript(agent) }
@@ -275,7 +260,6 @@ class AgentStore(
             if (isInstalled(agent)) onInstalled(agent)
         }
 
-    /** Installs [agent] with its own installer, or with mise, bootstrapping mise itself if needed. */
     fun installScript(agent: Agent) =
         agent.own?.install
             ?: buildString {
@@ -296,7 +280,6 @@ class AgentStore(
      */
     val lock = Mutex()
 
-    /** Stops what the launcher itself keeps running of an agent, such as Voice's; whether something was stopped. */
     var release: (Agent) -> Boolean = { false }
 
     /**
@@ -305,13 +288,11 @@ class AgentStore(
      * the launcher runs itself (Voice) is stopped first.
      */
     suspend fun remove(agent: Agent): Boolean {
-        // Its process ends on another thread: a moment, so mise doesn't find it still running.
         if (release(agent)) delay(1500)
         val ok =
             try {
                 run(agent, R.string.linux_job_removing) { agent.own?.remove ?: "mise unuse -g ${shellQuote(agent.pkg)} && $MISE_PRUNE" }
             } finally {
-                // Also when its screen closed while mise worked, as with install.
                 refresh()
                 onChanged()
             }
@@ -319,7 +300,6 @@ class AgentStore(
         return ok && !isInstalled(agent)
     }
 
-    /** Drawer entries for the installed agents, with their logos (see [bundledIcons]); each opens in a terminal in the home directory. */
     fun managed(): List<Managed> =
         installed.map { agent ->
             Managed.text(File(proot.applications, "agent-${agent.bin}.desktop"), Policy.Owned) {
@@ -355,12 +335,10 @@ class AgentStore(
         val publish: (JobState) -> Unit = { states[agent.bin] = it }
         val waiting = JobState.Working(R.string.linux_job_waiting, emptyList())
         publish(waiting)
-        // The script is made once it's this job's turn: the one before may have installed mise.
         val (ok, _) =
             try {
                 lock.withLock { proot.trackedJob(action, withContext(Dispatchers.IO) { script() }, publish = publish) }
             } catch (e: CancellationException) {
-                // Its screen closed before its turn: the row isn't left "waiting…", which also blocks installing it again.
                 if (states[agent.bin] === waiting) states.remove(agent.bin)
                 throw e
             }

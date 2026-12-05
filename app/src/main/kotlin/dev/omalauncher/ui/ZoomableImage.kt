@@ -21,14 +21,9 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.unit.toSize
 
-/** How far a pinch zooms in a [ZoomableImage], and a double tap. */
 private const val MAX_ZOOM = 6f
 private const val DOUBLE_TAP_ZOOM = 2.5f
 
-/**
- * [bitmap] fitted into its bounds and kept inside them: a pinch or a double tap zooms in where the fingers are, a drag
- * looks around once zoomed, and a double tap on a zoomed one shows it whole again.
- */
 @Composable
 fun ZoomableImage(
     bitmap: ImageBitmap,
@@ -71,10 +66,6 @@ fun ZoomableImage(
     )
 }
 
-/**
- * Where a [picture] fitted into [box] and zoomed [scale] times can be slid, from the center, to [pan]: no further than
- * keeps its edges at the box's, and not at all along a side it doesn't fill.
- */
 internal fun keepInView(
     pan: Offset,
     scale: Float,
@@ -88,7 +79,6 @@ internal fun keepInView(
     return Offset(pan.x.coerceIn(-x, x), pan.y.coerceIn(-y, y))
 }
 
-/** [pan] after zooming [from] to [to] times around [at] (from the center), so what's under the fingers stays there. */
 internal fun zoomAround(
     pan: Offset,
     at: Offset,

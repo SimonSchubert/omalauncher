@@ -1,0 +1,90 @@
+widget "messages" {
+  size: 6x4
+  minSize: 4x3
+
+  meta { owl: 29; description: "Your text messages by conversation, with a reply sent from the tile. Nothing is read until you tap to allow it."; version: "1.0"; license: "MIT"; category: "productivity" }
+
+  // The phone's texts, read on the phone while the tile shows. The launcher from Google Play can't read them.
+  source m = android.sms
+
+  state thread = ""   // the conversation open, by id; "" lists them all
+  state to = ""       // its number, for the reply
+
+  if !m.available {
+    Column {
+      justify: center
+      fill: true
+      Text { text: "messages"; style: muted }
+      Text { text: "this launcher can't read texts: the one from GitHub or F-Droid can"; style: small }
+    }
+  } else if !m.granted {
+    Column {
+      justify: center
+      fill: true
+      Text { text: "messages"; style: muted }
+      Text { text: "your texts, by conversation"; style: small }
+      // Only a tap asks: reading and sending texts, and the contacts for names.
+      Button { text: "allow"; onTap: sms("request") }
+    }
+  } else if thread == "" {
+    Column {
+      gap: 6
+      fill: true
+      Text { text: "messages"; style: muted }
+      if len(m.threads) == 0 {
+        Text { text: "no texts yet"; style: small }
+      }
+      Column {
+        gap: 8
+        weight: 1
+        scroll: true
+        for t in m.threads key t.id {
+          Row {
+            gap: 8
+            onTap: { thread = t.id; to = t.address }
+            Column {
+              gap: 0
+              weight: 1
+              Text { text: t.name != "" ? t.name : t.address; bold: t.unread > 0; maxLines: 1 }
+              Text { text: (t.outgoing ? "you: " : "") + t.text; style: small; maxLines: 1 }
+            }
+            Column {
+              gap: 0
+              Text { text: fmtTime(t.time, "d MMM"); style: label }
+              if t.unread > 0 {
+                Text { text: "${t.unread} new"; style: label; color: accent }
+              }
+            }
+          }
+        }
+      }
+    }
+  } else {
+    let shown = m.messages.filter(x => x.thread == thread)
+    Column {
+      gap: 6
+      fill: true
+      Row {
+        gap: 8
+        Text { text: "‹"; onTap: thread = "" }
+        Text { text: len(shown) > 0 && shown[0].name != "" ? shown[0].name : to; bold: true; maxLines: 1; weight: 1 }
+        // The whole conversation in the messaging app.
+        Text { text: "open"; style: label; onTap: sms("open", to) }
+      }
+      // Sent straight away where sending is allowed, else in the messaging app with the text filled in.
+      Input { placeholder: m.canSend ? "text" : "text, sent from the messaging app"; clear: true; onSubmit: sms("send", to, value) }
+      Column {
+        gap: 6
+        weight: 1
+        scroll: true
+        for x in shown key x.id {
+          Column {
+            gap: 0
+            Text { text: x.text; style: x.outgoing ? "small" : "body" }
+            Text { text: (x.outgoing ? "you · " : "") + fmtTime(x.time, "d MMM HH:mm") + (x.failed ? " · not sent" : ""); style: label }
+          }
+        }
+      }
+    }
+  }
+}
