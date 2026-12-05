@@ -201,4 +201,5 @@
     <string name="agents_remove">gỡ</string>
     <string name="agents_still_running">%1$s vẫn đang chạy: đóng nó rồi gỡ lại</string>
     <string name="agents_install">cài đặt</string>
+    <string name="style_parallax">hiệu ứng thị sai hình nền</string>
 </resources>

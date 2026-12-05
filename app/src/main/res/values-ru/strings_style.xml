@@ -170,4 +170,5 @@
     <string name="agents_remove">удалить</string>
     <string name="agents_still_running">%1$s ещё работает: закройте его и попробуйте удалить снова</string>
     <string name="agents_install">установить</string>
+    <string name="style_parallax">параллакс обоев</string>
 </resources>

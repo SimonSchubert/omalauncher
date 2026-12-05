@@ -166,4 +166,5 @@
     <string name="agents_remove">deinstallieren</string>
     <string name="agents_still_running">%1$s läuft noch: schließ es und deinstalliere es dann noch mal</string>
     <string name="agents_install">installieren</string>
+    <string name="style_parallax">hintergrund-parallaxe</string>
 </resources>

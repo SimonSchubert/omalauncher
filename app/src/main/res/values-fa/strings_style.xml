@@ -203,4 +203,5 @@
     <string name="agents_remove">حذف</string>
     <string name="agents_still_running">⁨%1$s⁩ هنوز در حال اجراست: آن را ببندید و دوباره حذفش کنید</string>
     <string name="agents_install">نصب</string>
+    <string name="style_parallax">پارالاکس پس‌زمینه</string>
 </resources>

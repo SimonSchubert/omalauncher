@@ -123,6 +123,8 @@ object LauncherStyle {
 
     val emptyPageRight get() = style[Style.EMPTY_PAGE_RIGHT]
 
+    val parallax get() = style[Style.PARALLAX]
+
     val homePage get() = style[Style.HOME_PAGE]
 
     val forceSinglePage get() = style[Style.FORCE_SINGLE_PAGE]
