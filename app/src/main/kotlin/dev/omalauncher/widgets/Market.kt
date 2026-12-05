@@ -53,7 +53,7 @@ class Market(
 
         private const val STALE_MS = 60 * 60 * 1000L
 
-        val STORE_LANGUAGES_TXT = setOf("de", "es", "id", "pt", "ru", "tr")
+        val STORE_LANGUAGES_TXT = setOf("de", "es", "id", "pt", "ru", "tr", "zh")
 
         fun catalogPath(
             file: String,
