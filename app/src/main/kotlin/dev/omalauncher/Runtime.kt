@@ -39,6 +39,7 @@ import dev.omalauncher.linux.Proot
 import dev.omalauncher.linux.SessionBus
 import dev.omalauncher.linux.SystemUpdates
 import dev.omalauncher.linux.LauncherFont
+import dev.omalauncher.linux.guestSymbolFont
 import dev.omalauncher.linux.TerminalFont
 import dev.omalauncher.linux.bundledIcons
 import dev.omalauncher.linux.defaultApps
@@ -167,6 +168,7 @@ class Runtime(
                 { defaultApps(proot.applications) },
                 { rootFlags(proot.home) },
                 { bundledIcons(context, proot.home) },
+                { guestSymbolFont(context, proot.rootfs) },
                 openBridge::managed,
                 { phoneBridge.managed() },
                 { computerLink.managed() },
