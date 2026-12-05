@@ -39,7 +39,7 @@ object LocalNetwork {
         runCatching { URL(url).host }.getOrNull()?.removeSurrounding("[", "]")?.takeIf { it.isNotEmpty() }
 
     /** [host]'s addresses, resolved; empty if it doesn't resolve. */
-    private fun addressesOf(host: String): List<InetAddress> = runCatching { InetAddress.getAllByName(host) }.getOrNull().orEmpty()
+    private fun addressesOf(host: String): List<InetAddress> = runCatching { InetAddress.getAllByName(host).asList() }.getOrNull().orEmpty()
 
     /** A private, link-local or unique local address: on the local network, not the open internet. */
     private val InetAddress.isLocalAddress: Boolean
