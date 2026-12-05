@@ -1,6 +1,7 @@
 package dev.omalauncher.ui.home
 
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.activity.compose.BackHandler
@@ -148,6 +149,8 @@ private fun DesktopScreen(
 
     val panelShown by remember(state) { derivedStateOf { state.drawer.value > 0.01f } }
     val drawerOpen by remember(state) { derivedStateOf { state.drawer.value >= 1f } }
+    val drawerMoving by remember(state) { derivedStateOf { state.drawer.value > 0f || state.drawer.targetValue > 0f } }
+    var hiddenBar by remember { mutableIntStateOf(0) }
     LaunchedEffect(panelShown) { if (!panelShown) state.query = "" }
 
     fun launch(hit: AppHit) {
@@ -259,7 +262,8 @@ private fun DesktopScreen(
                     val keys = if (panelShown) Modifier.holdsKeys(enters = false, traps = false) else Modifier
                     val hidden = remember(state) { { state.drawer.value <= 0.01f } }
                     CompositionLocalProvider(LocalMenuOpened provides release) {
-                        UpPanel(runtime, state, drawer, hidden, Modifier.placedWhile { panelShown }.then(slide).then(keys))
+                        val clear = if (LauncherStyle.promptBar) Modifier else Modifier.padding(bottom = with(LocalDensity.current) { hiddenBar.coerceAtLeast(0).toDp() })
+                        UpPanel(runtime, state, drawer, hidden, Modifier.placedWhile { panelShown }.then(clear).then(slide).then(keys))
                     }
                 }
             }
@@ -279,7 +283,21 @@ private fun DesktopScreen(
                                 home = state.homeEntry,
                             )
                         }
-                        PromptBar(runtime, state, modifier = Modifier.homeSwipe(runtime, state, enabled = !locked).lockedTaps(locked))
+                        val bar = Modifier.homeSwipe(runtime, state, enabled = !locked).lockedTaps(locked)
+                        if (LauncherStyle.promptBar) {
+                            PromptBar(runtime, state, modifier = bar)
+                        } else {
+                            val reserved = with(LocalDensity.current) { EdgeGap.roundToPx() }
+                            PromptBar(
+                                runtime,
+                                state,
+                                modifier =
+                                    Modifier
+                                        .overBar(reserved, { hiddenBar = it - reserved }) { drawerMoving || state.promptRequest != null }
+                                        .graphicsLayer { alpha = state.drawer.value.coerceIn(0f, 1f) }
+                                        .then(bar),
+                            )
+                        }
                     }
                 }
             }
@@ -413,6 +431,19 @@ private fun Band(
         },
     )
 }
+
+private fun Modifier.overBar(
+    reserved: Int,
+    measured: (Int) -> Unit,
+    shown: () -> Boolean,
+): Modifier =
+    layout { measurable, constraints ->
+        val placeable = measurable.measure(constraints.copy(minHeight = 0, maxHeight = Constraints.Infinity))
+        measured(placeable.height)
+        layout(constraints.constrainWidth(placeable.width), constraints.constrainHeight(reserved)) {
+            if (shown()) placeable.place(0, reserved - placeable.height)
+        }
+    }
 
 @Composable
 private fun Modifier.placedWhile(shown: () -> Boolean): Modifier {

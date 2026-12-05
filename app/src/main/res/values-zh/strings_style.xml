@@ -21,6 +21,7 @@
     <string name="style_boxed">带框</string>
     <string name="style_icon_only">仅图标</string>
     <string name="style_recent_apps">最近应用</string>
+    <string name="style_prompt_bar">输入栏</string>
     <string name="style_shown">显示</string>
     <string name="style_hidden">隐藏</string>
     <string name="style_empty_page_left">左侧空白页</string>

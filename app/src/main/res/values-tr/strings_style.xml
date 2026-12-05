@@ -21,6 +21,7 @@
     <string name="style_boxed">kutulu</string>
     <string name="style_icon_only">yalnızca simge</string>
     <string name="style_recent_apps">son uygulamalar</string>
+    <string name="style_prompt_bar">giriş çubuğu</string>
     <string name="style_shown">görünür</string>
     <string name="style_hidden">gizli</string>
     <string name="style_empty_page_left">solda boş sayfa</string>

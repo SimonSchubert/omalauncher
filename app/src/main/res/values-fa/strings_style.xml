@@ -25,6 +25,7 @@
     <string name="style_boxed">قاب‌دار</string>
     <string name="style_icon_only">فقط نماد</string>
     <string name="style_recent_apps">برنامه‌های اخیر</string>
+    <string name="style_prompt_bar">نوار ورودی</string>
     <string name="style_shown">نمایان</string>
     <string name="style_hidden">پنهان</string>
     <string name="style_empty_page_left">صفحه خالی چپ</string>
