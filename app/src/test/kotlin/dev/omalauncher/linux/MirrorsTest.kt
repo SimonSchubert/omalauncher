@@ -105,4 +105,15 @@ class MirrorsTest {
         assertTrue(Mirrors.downloadFailed(listOf("error: failed to retrieve some files")))
         assertFalse(Mirrors.downloadFailed(listOf("error: target not found: nope")))
     }
+
+    @Test fun clearsSyncDatabasesButKeepsTheFolder() {
+        val sync = File(tmp.root, Mirrors.SYNC).apply { mkdirs() }
+        File(sync, "extra.db").writeText("db")
+        File(sync, "extra.db.sig").writeText("")
+        Mirrors.clearSyncDatabases(tmp.root)
+        assertTrue(sync.isDirectory)
+        assertEquals(emptyList<String>(), sync.list()!!.toList())
+
+        Mirrors.clearSyncDatabases(File(tmp.root, "missing"))
+    }
 }

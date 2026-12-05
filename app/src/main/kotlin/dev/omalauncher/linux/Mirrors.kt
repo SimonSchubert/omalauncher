@@ -31,6 +31,8 @@ internal object Mirrors {
 
     const val PATH = "etc/pacman.d/mirrorlist"
 
+    const val SYNC = "var/lib/pacman/sync"
+
     private enum class Region { Europe, Americas, AsiaPacific }
 
     private val AMERICAS =
@@ -113,6 +115,10 @@ internal object Mirrors {
         val current = text.lines().map { it.trim() }.filter { it.isNotEmpty() }.map(::hostOf)
         file.writeText(mirrorlist(rotated(current, output)))
         return true
+    }
+
+    fun clearSyncDatabases(rootfs: File) {
+        File(rootfs, SYNC).listFiles()?.filter { it.isFile }?.forEach { it.delete() }
     }
 
     /** pacman prints these when it gives up downloading, before it changes anything. */
