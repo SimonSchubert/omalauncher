@@ -71,7 +71,6 @@ class XdgPositioner(
         }
     }
 
-    /** Popup position relative to the parent's window geometry, ignoring constraints. */
     fun position(): Geometry {
         val r = anchorRect
         val ax =
@@ -114,7 +113,6 @@ class XdgSurface(
     var toplevel: XdgToplevel? = null
     var popup: XdgPopup? = null
 
-    /** Window geometry in surface coordinates; defaults to the whole surface. */
     var geometry: Geometry? = null
         private set
     private var pendingGeometry: Geometry? = null
@@ -162,10 +160,9 @@ class XdgSurface(
             mapped = true
             popup?.let { client.server.popups += it }
         } else if (!hasContent && mapped) {
-            // Unmapped by attaching a null buffer; the client must start over.
             mapped = false
             initialCommitDone = false
-            // It waits for a configure before mapping again, even one with the same size.
+            // xdg-shell: a client unmapped by a null buffer waits for a configure before mapping again.
             toplevel?.forgetConfigure()
             toplevel?.let { client.server.windowManager.toplevelDestroyed(it) }
             popup?.let { client.server.popups -= it }
@@ -194,7 +191,6 @@ class XdgToplevel(
     private var configuredHeight = -1
     private var configuredActive = false
 
-    /** Draws this window and its popups while it's on screen; set by its activity. */
     @Volatile
     var renderer: WindowRenderer? = null
 
@@ -212,7 +208,6 @@ class XdgToplevel(
         }
     }
 
-    /** Sends a configure if anything changed; sizes are in logical pixels. */
     fun configure(
         width: Int,
         height: Int,
@@ -255,7 +250,6 @@ class XdgPopup(
 ) : Resource(client, id, version) {
     override val iface = "xdg_popup"
 
-    /** Position relative to the parent's window geometry. */
     var position = initial
         private set
 
@@ -267,7 +261,7 @@ class XdgPopup(
     ) {
         when (opcode) {
             0 -> destroy()
-            1 -> Unit // grab: we dismiss popups on outside taps anyway
+            1 -> Unit // grab
             2 -> {
                 val positioner = client.get<XdgPositioner>(args.obj()) ?: return
                 val token = args.uint()
@@ -287,7 +281,6 @@ class XdgPopup(
     fun dismiss() = send(event(1))
 
     override fun onDestroy() {
-        // Found through the parent: once this is gone, the surface no longer leads to its window.
         val window = parent?.let { client.server.toplevelOf(it.surface) }
         client.server.popups -= this
         if (xdg.popup === this) xdg.popup = null
@@ -316,7 +309,6 @@ class DecorationManager(
     }
 }
 
-/** Always server-side: windows fill their task, so clients draw no decorations. */
 class ToplevelDecoration(
     client: Client,
     id: Int,
@@ -336,12 +328,7 @@ class ToplevelDecoration(
     }
 }
 
-/**
- * KDE's older decoration protocol, the only one GTK3 asks (so wxWidgets apps
- * too): told the server decorates, it leaves out its own title bar and
- * window buttons, which on a phone only take space. Always server-side, as
- * with [DecorationManager]; the server draws none.
- */
+/** KDE's server decoration protocol, the only one GTK3 (so wxWidgets too) asks for. */
 class ServerDecorationManager(
     client: Client,
     id: Int,
@@ -380,7 +367,7 @@ class ServerDecoration(
         when (opcode) {
             0 -> destroy() // release
             // request_mode: granted, as wlroots does. A header-bar window asks for client-side and, answered
-            // server-side, asks again at once, forever; the default already keeps plain windows server-side.
+            // server-side, asks again at once, forever.
             1 -> sendMode(args.uint())
         }
     }

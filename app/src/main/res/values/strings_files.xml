@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Files (ui/FilesScreen.kt, FilesChrome.kt, FileDialogs.kt), the editor (ui/EditorScreen.kt) and the prompt bar
      with its speech input (ui/PromptBar.kt, ui/Speech.kt). -->
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <!-- A file operation failed without saying why. -->
     <string name="files_failed">failed</string>
     <!-- %1$s is a file name. -->
@@ -13,7 +13,7 @@
     <!-- %1$s is a file name, %2$s why it can't be opened. -->
     <string name="files_cant_open">can\'t open %1$s: %2$s</string>
     <!-- The title while files are selected. -->
-    <string name="files_selected">%1$d selected</string>
+    <string name="files_selected" tools:ignore="PluralsCandidate">%1$d selected</string>
     <string name="files_filter_hint">filter this folder</string>
     <!-- The home folder, /root: the title there and a quick jump. -->
     <string name="files_home">home</string>

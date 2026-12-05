@@ -38,6 +38,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupProperties
+import dev.omalauncher.ui.LauncherDirection
 import dev.omalauncher.storage.PhoneStorage
 import dev.omalauncher.R
 import dev.omalauncher.linux.GuestEntry
@@ -46,6 +47,7 @@ import dev.omalauncher.ui.Glyph
 import dev.omalauncher.ui.Icons
 import dev.omalauncher.ui.LauncherStyle
 import dev.omalauncher.ui.MenuItems
+import dev.omalauncher.ui.LeftToRight
 import dev.omalauncher.ui.Mono
 import dev.omalauncher.ui.Palette
 import dev.omalauncher.ui.PanelPadding
@@ -57,7 +59,6 @@ import dev.omalauncher.ui.frame
 import dev.omalauncher.ui.holdsKeys
 import dev.omalauncher.ui.menuLongPresses
 
-/** The path as tappable segments: / › root › .config, or phone folders › Camera › 2026. */
 @Composable
 internal fun Breadcrumbs(
     path: String,
@@ -69,6 +70,7 @@ internal fun Breadcrumbs(
     val crumbs = listOf((if (phone) stringResource(R.string.files_place_phone_folders) else "/") to root) + parts.indices.map { i -> parts[i] to root + parts.take(i + 1).joinToString("/") }
     val state = rememberLazyListState()
     LaunchedEffect(path) { state.scrollToItem(crumbs.lastIndex) }
+    LeftToRight {
     LazyRow(
         Modifier.bleed(PanelPadding),
         state = state,
@@ -78,7 +80,6 @@ internal fun Breadcrumbs(
         items(crumbs.size) { i ->
             val (label, target) = crumbs[i]
             val last = i == crumbs.lastIndex
-            // / reads as the start of the path after it; phone folders, a name, doesn't.
             if (i > 1 || (phone && i == 1)) Symbol(Glyph.ChevronRight, Palette.muted, Modifier.padding(horizontal = 2.dp))
             BasicText(
                 label,
@@ -87,12 +88,9 @@ internal fun Breadcrumbs(
             )
         }
     }
+    }
 }
 
-/**
- * Quick jumps, like stock Files' drawer: home, config, the phone's storage, the whole system, then the phone folders
- * and each of [phoneFolders]; the one you're in is in the accent color.
- */
 @Composable
 internal fun Places(
     path: String,
@@ -122,7 +120,6 @@ internal fun Places(
     }
 }
 
-/** An entry as a settings-style row: folders end in a chevron, selected rows are framed in the accent color. */
 @Composable
 internal fun FileRow(
     entry: GuestEntry,
@@ -175,10 +172,8 @@ internal fun FileRow(
     }
 }
 
-/** What to do with the selection, under the list; the count is the panel's title. */
 @Composable
 internal fun SelectionBar(
-    /** Its buttons all at once, as they go. */
     modifier: Modifier,
     onSelectAll: () -> Unit,
     onCopy: () -> Unit,
@@ -217,7 +212,6 @@ internal fun SelectionBar(
 @Composable
 internal fun PasteBar(
     modifier: Modifier,
-    /** Gives keys paste here. */
     paste: FocusRequester,
     count: Int,
     cut: Boolean,
@@ -226,7 +220,6 @@ internal fun PasteBar(
 ) {
     BottomBar(modifier) {
         BasicText(
-            // The button says whether they're copied or moved.
             pluralStringResource(R.plurals.files_items, count, count),
             Modifier.weight(1f).padding(start = 6.dp),
             style = Mono.copy(color = Palette.muted),
@@ -238,7 +231,6 @@ internal fun PasteBar(
     }
 }
 
-/** A surface row of [BracketAction]s under the list; ones that don't fit go under it whole, not a letter a line. */
 @Composable
 private fun BottomBar(
     modifier: Modifier,
@@ -255,10 +247,9 @@ private fun BottomBar(
 internal fun MenuPopup(
     items: List<Pair<String, () -> Unit>>,
     onDismiss: () -> Unit,
-    /** TopEnd drops down from a header; BottomEnd grows up from a bar at the bottom. */
     alignment: Alignment = Alignment.TopEnd,
 ) {
     Popup(alignment = alignment, onDismissRequest = onDismiss, properties = PopupProperties(focusable = true)) {
-        Box(Modifier.holdsKeys()) { MenuItems(items, onDismiss, minWidth = 200.dp, itemPadding = 13.dp) }
+        LauncherDirection { Box(Modifier.holdsKeys()) { MenuItems(items, onDismiss, minWidth = 200.dp, itemPadding = 13.dp) } }
     }
 }

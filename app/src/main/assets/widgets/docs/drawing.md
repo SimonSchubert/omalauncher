@@ -25,15 +25,15 @@ Canvas {
 | `circle(cx, cy, r)` | |
 | `arc(cx, cy, r, start, sweep)` | filled arcs are pie slices |
 | `line(x1, y1, x2, y2)` | |
-| `path(points)` | points are `[x, y]` or `{x, y}`; `closed: true` |
+| `path(points)` | points are `[x, y]` or `{x, y}`; `closed: true`. Drawn only with `fill:` or `stroke:`: `color:` alone draws nothing |
 | `text(s, x, y)` | `size:`, `color:`, `align: start/center/end`, `bold:`; y is the text's middle. Since owl 10 also `font:`, `fontWeight:`, `italic:` and `letterSpacing:` as on a Text, and `s` can be a list of spans |
-| `image(src, x, y, w, h)` | `src` as for `Image`; `color:` paints an SVG in one color |
+| `image(src, x, y, w, h)` | `src` as for `Image`; `color:` paints an SVG, or an app's silhouette (`mask:` or a monochrome icon), in one color |
 | `sprite(rows, x, y, pixel)` | pixel art (owl 3): `rows` is a list of strings, or one `"""` string of lines, with one letter per art pixel and `.` for empty. `palette: {b: accent, e: background}` colors each letter; letters it doesn't name aren't drawn, so one art can be drawn in parts that move separately. Without a palette every letter takes `fill`/`color`. `pixel` is the size of an art pixel in dp; edges land on whole screen pixels, so no seams show |
 | `translate(x, y) { }`, `rotate(deg, cx, cy) { }`, `scale(sx, sy, cx, cy) { }`, `clip(x, y, w, h) { }`, `layer(alpha) { }` | apply to the calls inside |
 
-Styles: `fill:` (a color or gradient), `stroke:`, `width:` (stroke width),
-`cap: round/butt/square`. Without either, a shape is filled with `color:` or
-the foreground. A widget that reads `time` animates while it's on screen, up to
+Styles: `fill:` (a color or gradient, its points in the canvas's dp, not fractions as in a background), `stroke:`, `width:` (stroke width),
+`cap: round/butt/square`. A stroke is 1 wide and a `text` 13 high unless given. Without either, a `rect`,
+`circle` or `arc` is filled with `color:` or the foreground, a `line` drawn in it, and a `path` not at all. A widget that reads `time` animates while it's on screen, up to
 60 frames a second on any screen, and only while it reads it: a `time` under an `if` that's false, like a
 backdrop drawn only while music plays, costs nothing (older launchers
 animate whenever `time` appears at all). Each frame costs battery for as long as the page shows, so say how many
@@ -119,7 +119,7 @@ camera: then nothing on the ground is ever sorted under it, however big its tria
 
 What it can't do: there's no depth buffer. Within one model the order is right from any side, even where its
 parts overlap (a wheel poking into a car's body): the launcher cuts the mesh along its own faces once and draws
-them far to near from where the camera is (launchers before 1.5 sorted them by depth alone, and overlapping parts
+them far to near from where the camera is (older launchers sorted them by depth alone, and overlapping parts
 could flicker as the view turned). Between models, triangles are still sorted by their distance from the camera,
 so two models that cut through each other, or a long one lying over a short one, can show in the wrong order;
 keep models apart, build a thing that's one piece as one mesh, and split long thin ground into cells. Edges aren't smoothed. One scene draws at most

@@ -10,8 +10,8 @@ import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
 
 /**
- * Encrypts widgets' `secret` states with an AES key in Android's keystore, which never leaves it:
- * the files are useless to Linux, a backup, or another install. AES-GCM, the 12-byte IV first.
+ * Android's keystore never lets the key out, so the files are useless to Linux, a backup, or another install.
+ * AES-GCM, the 12-byte IV first.
  */
 object SecretBox {
     private const val ALIAS = "owl-secrets"
@@ -30,7 +30,7 @@ object SecretBox {
             cipher.doFinal(sealed, IV, sealed.size - IV)
         }.onFailure { Log.w(TAG, "can't decrypt", it) }.getOrNull()
 
-    /** Loaded once: each keystore load is a call into another process. */
+    /** Each keystore load is a call into another process. */
     private var cached: SecretKey? = null
 
     @Synchronized

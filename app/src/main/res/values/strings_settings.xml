@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- The settings hub (ui/SettingsScreen.kt). -->
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="settings_title">settings</string>
 
     <string name="settings_style">style</string>
@@ -60,6 +60,21 @@
     <string name="permissions_location_uses">approximate · widgets like the weather, while on screen · agents with omalauncher location</string>
     <string name="permissions_calendar">calendar</string>
     <string name="permissions_calendar_uses">your events, read only · calendar widgets · agents with omalauncher calendar</string>
+    <string name="permissions_call_log">call history</string>
+    <string name="permissions_call_log_uses">your calls, and deleting ones you swipe away · phone apps</string>
+    <string name="permissions_sms">text messages</string>
+    <string name="permissions_sms_uses">your texts, and sending the ones you write · messaging apps and widgets</string>
+    <string name="permissions_screen_lock">screen lock</string>
+    <string name="permissions_screen_lock_uses">an accessibility service that only locks the screen · double tap on home and widgets</string>
+    <string name="screen_lock_description">Lets Omalauncher lock the screen when you double tap home or a widget asks. It sees no events and reads nothing on the screen.</string>
+    <string name="permissions_restricted_settings">tap ⋮ › allow restricted settings, then try again</string>
+    <string name="permissions_contacts">contacts</string>
+    <string name="permissions_contacts_uses">names and numbers, read only · phone apps</string>
+    <string name="permissions_phone">phone calls</string>
+    <string name="permissions_phone_uses">calls you start from a phone app</string>
+    <!-- Calls kept from notifications for android.calls (VoipCalls), listed while that's on; turning it off stops it and forgets them. -->
+    <string name="permissions_kept_calls">kept calls</string>
+    <string name="permissions_kept_calls_uses">whatsapp, messenger and, without the call log, the phone\'s calls, from their notifications · on the phone only · off forgets them</string>
     <string name="permissions_bluetooth">bluetooth</string>
     <string name="permissions_bluetooth_uses">your AirPods\' batteries and settings · AirPods widgets · agents with omalauncher airpods</string>
     <string name="permissions_notifications">notifications</string>
@@ -71,6 +86,10 @@
     <string name="settings_android_subtitle">the phone\'s system settings</string>
     <string name="settings_licenses">licenses</string>
     <string name="settings_licenses_subtitle">open source software in Omalauncher</string>
+    <string name="settings_hall_of_fame">hall of fame</string>
+    <string name="hall_of_fame_empty">no posts yet</string>
+    <string name="hall_of_fame_offline">couldn\'t load the posts from X</string>
+    <string name="hall_of_fame_intro">a curated list of community home screens and cool setups. want yours here? tag %1$s on X.</string>
 
     <!-- %1$s is what the running update does, like "upgrading packages". -->
     <string name="settings_system_updating">updating the system: %1$s…</string>
@@ -96,7 +115,7 @@
     <!-- %1$s lists the edited widgets with their versions. -->
     <string name="settings_updates_held">edited, so not updated here: %1$s · updating one in the store replaces your changes</string>
     <!-- Below a list cut short: how many lines are left out. -->
-    <string name="settings_more_lines">+%1$d more</string>
+    <string name="settings_more_lines" tools:ignore="PluralsCandidate">+%1$d more</string>
     <string name="settings_just_now">just now</string>
     <string name="settings_minutes_ago">%1$dm ago</string>
     <string name="settings_hours_ago">%1$dh ago</string>

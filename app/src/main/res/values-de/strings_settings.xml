@@ -55,6 +55,20 @@
     <string name="permissions_location_uses">ungefähr · widgets wie das wetter, solange sie zu sehen sind · agenten mit omalauncher location</string>
     <string name="permissions_calendar">kalender</string>
     <string name="permissions_calendar_uses">deine termine, nur lesen · kalender-widgets · agenten mit omalauncher calendar</string>
+    <string name="permissions_call_log">anrufliste</string>
+    <string name="permissions_call_log_uses">deine anrufe, und löschen, was du wegwischst · telefon-apps</string>
+    <string name="permissions_sms">sms</string>
+    <string name="permissions_sms_uses">deine sms, und senden, was du schreibst · nachrichten-apps und -widgets</string>
+    <string name="permissions_screen_lock">bildschirmsperre</string>
+    <string name="permissions_screen_lock_uses">eine bedienungshilfe, die nur den bildschirm sperrt · doppeltippen auf home und widgets</string>
+    <string name="screen_lock_description">Lässt Omalauncher den Bildschirm sperren, wenn du doppelt auf Home tippst oder ein Widget darum bittet. Sie bekommt keine Ereignisse und liest nichts auf dem Bildschirm.</string>
+    <string name="permissions_restricted_settings">tippe auf ⋮ › eingeschränkte einstellungen zulassen, dann nochmal</string>
+    <string name="permissions_contacts">kontakte</string>
+    <string name="permissions_contacts_uses">namen und nummern, nur lesen · telefon-apps</string>
+    <string name="permissions_phone">anrufen</string>
+    <string name="permissions_phone_uses">anrufe, die du in einer telefon-app startest</string>
+    <string name="permissions_kept_calls">gemerkte anrufe</string>
+    <string name="permissions_kept_calls_uses">whatsapp, messenger und ohne anrufliste die anrufe des telefons, aus ihren benachrichtigungen · nur auf dem telefon · aus vergisst sie</string>
     <string name="permissions_bluetooth">bluetooth</string>
     <string name="permissions_bluetooth_uses">akkus und einstellungen deiner AirPods · AirPods-widgets · agenten mit omalauncher airpods</string>
     <string name="permissions_notifications">benachrichtigungen</string>
@@ -66,6 +80,10 @@
     <string name="settings_android_subtitle">die systemeinstellungen des smartphones</string>
     <string name="settings_licenses">lizenzen</string>
     <string name="settings_licenses_subtitle">open-source-software in Omalauncher</string>
+    <string name="settings_hall_of_fame">ruhmeshalle</string>
+    <string name="hall_of_fame_empty">noch keine posts</string>
+    <string name="hall_of_fame_offline">die posts von X konnten nicht geladen werden</string>
+    <string name="hall_of_fame_intro">eine handverlesene liste von home screens und coolen setups aus der community. willst du deins hier sehen? tagge %1$s auf X.</string>
 
     <!-- %1$s is what the running update does, like "upgrading packages". -->
     <string name="settings_system_updating">systemupdate: %1$s…</string>

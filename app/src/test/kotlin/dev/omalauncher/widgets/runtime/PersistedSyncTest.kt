@@ -11,11 +11,7 @@ import org.junit.rules.TemporaryFolder
 import java.io.File
 import java.lang.reflect.Proxy
 
-/**
- * Persisted values as a linked computer syncs them (ComputerLink): the newest save wins, so a widget mustn't save
- * values nobody changed (its starting ones, with the time of its first run), and a running one takes in values written
- * to its file from elsewhere.
- */
+/** ComputerLink syncs persisted values by the newest save winning. */
 class PersistedSyncTest {
     @get:Rule val dir = TemporaryFolder()
 
@@ -30,7 +26,6 @@ class PersistedSyncTest {
 
     private fun WidgetInstance.note() = read(program.globals.indexOfFirst { it.name == "note" })
 
-    /** A widget that just arrived writes nothing until its values change: a computer's values for it then still win. */
     @Test fun startingValuesArentSaved() {
         instance().stop()
         assertFalse(saved.exists())
@@ -43,7 +38,6 @@ class PersistedSyncTest {
         assertTrue(saved.readText().contains("milk"))
     }
 
-    /** Values written to its file from elsewhere reach a running widget, and aren't written back as its own save. */
     @Test fun aRunningWidgetTakesInValuesWrittenElsewhere() {
         val a = instance()
         a.setState("note", Str("milk"))

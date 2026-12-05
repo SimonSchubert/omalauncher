@@ -10,16 +10,11 @@ import java.io.File
 import java.util.concurrent.TimeUnit
 import kotlin.io.path.createTempDirectory
 
-/**
- * omalauncher.sh against a stand-in for PhoneBridge: its arguments, the request it writes, and how it turns answers
- * (and none) into output and exit codes. The bridge's side of the inbox is PhoneBridge's; this only fakes it.
- */
 class OmalauncherScriptTest {
     private val script = File("src/main/assets/omalauncher.sh")
     private lateinit var dir: File
     private lateinit var inbox: File
 
-    /** What the stand-in answers; null: it takes no request, as a launcher not listening. */
     @Volatile private var answer: ((List<String>) -> String)? = { "ok" }
 
     @Volatile private var answerAfterMs = 0L
@@ -134,7 +129,6 @@ class OmalauncherScriptTest {
         assertEquals(listOf("share", File(dir, "a.txt").path, File(dir, "-b.txt").path, "/etc/hosts"), received)
     }
 
-    /** Linux paths go absolute, phone folder paths as given. */
     @Test fun folderCopiesSendLinuxPathsAbsolute() {
         File(dir, "a.txt").writeText("a")
         File(dir, "sub").mkdir()
@@ -184,7 +178,6 @@ class OmalauncherScriptTest {
         assertEquals("the request is taken back", 0, inbox.listFiles().orEmpty().size)
     }
 
-    /** Past the 5 s a request has to be taken in: once acked, a slow answer is still waited for. */
     @Test fun anAckedRequestIsWaitedForLonger() {
         answerAfterMs = 7_000
         answer = { "ok\n{\"level\":50}" }
@@ -193,20 +186,25 @@ class OmalauncherScriptTest {
         assertEquals(0, inbox.listFiles().orEmpty().size)
     }
 
-    /** `omalauncher version` lists what the launcher answers: the script, its usage and the launcher agree on it. */
     @Test fun commandsAgree() {
         val bridge = File("src/main/kotlin/dev/omalauncher/linux/PhoneBridge.kt").readText()
         val listed = Regex("""val COMMANDS = listOf\((.*?)\)""").find(bridge)!!.groupValues[1].let { l -> Regex("\"(\\w+)\"").findAll(l).map { it.groupValues[1] }.toSet() }
         val answered = Regex("""^\s+"(\w+)" -> """, RegexOption.MULTILINE).findAll(bridge.substringAfter("when (args[0])").substringBefore("else ->")).map { it.groupValues[1] }.toSet()
         val text = script.readText()
-        // The command's case: the last at the top level, ended by the first esac there.
         val cases = text.substring(text.lastIndexOf("\ncase \$1 in\n")).substringBefore("\nesac")
         val cased = Regex("""^  ([\w |]+)\)""", RegexOption.MULTILINE).findAll(cases).flatMap { it.groupValues[1].split('|').map(String::trim) }.toSet()
         val usage = Regex("""omalauncher (\w+)""").findAll(text.substringAfter("<<USAGE").substringBefore("\nUSAGE")).map { it.groupValues[1] }.toSet()
-        // link is for omalauncher-link (ComputerLink), not agents: neither listed nor in the usage.
         assertEquals("answered by PhoneBridge", listed, answered - "link")
         assertEquals("taken by the script", listed, cased - "*" - "link")
         assertEquals("in the usage", listed, usage)
+    }
+
+    @Test fun guideNamesEveryCommand() {
+        val bridge = File("src/main/kotlin/dev/omalauncher/linux/PhoneBridge.kt").readText()
+        val listed = Regex("""val COMMANDS = listOf\((.*?)\)""").find(bridge)!!.groupValues[1].let { l -> Regex("\"(\\w+)\"").findAll(l).map { it.groupValues[1] }.toList() }
+        val guide = File("src/main/kotlin/dev/omalauncher/widgets/WidgetEngine.kt").readText().substringAfter("val AGENT_GUIDE =").substringBefore("\"\"\".trimIndent()")
+        val missing = listed.filter { cmd -> !Regex("""(omalauncher |`)$cmd\b""").containsMatchIn(guide) }
+        assertTrue("not in the guide: $missing", missing.isEmpty())
     }
 
     private companion object {

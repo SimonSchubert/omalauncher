@@ -3,18 +3,15 @@ package dev.omalauncher.theme
 import androidx.compose.runtime.Immutable
 
 /**
- * One setting in style.toml. [key] is its place in the file ("widgets.gaps-in");
- * it's what agents and users write, so renaming one takes a migration (see
- * [StyleFile.MIGRATIONS]). Adding one takes nothing: a file without it gets [default].
+ * [key] is what agents and users write in style.toml, so renaming one takes a
+ * migration (see [StyleFile.MIGRATIONS]).
  */
 @Immutable
 sealed class Setting<T>(
     val key: String,
     val default: T,
-    /** What defaults.toml says about it. */
     val doc: String,
 ) {
-    /** The file's value as this setting's, or [IllegalArgumentException] saying what it takes. */
     abstract fun decode(value: Any): T
 
     class Flag(
@@ -38,7 +35,6 @@ sealed class Setting<T>(
         }
     }
 
-    /** Free text, unset by default: which theme, which background. */
     class Name(
         key: String,
         doc: String,
@@ -72,7 +68,6 @@ sealed class Setting<T>(
         takes: String,
     ): String = (value as? String)?.trim()?.takeIf { it.isNotEmpty() } ?: throw IllegalArgumentException(takes)
 
-    /** A color: [ColorSpec.THEME], a theme color's name or #rrggbb, and with [noneAllowed] [ColorSpec.NONE]. */
     class Color(
         key: String,
         doc: String,
@@ -88,15 +83,12 @@ sealed class Setting<T>(
     }
 }
 
-/** How a color setting's value reads; resolved against the theme when drawing. */
 object ColorSpec {
-    /** What the launcher draws without the setting. */
     const val THEME = "theme"
     const val NONE = "none"
 
     private val HEX = Regex("#[0-9a-f]{6}")
 
-    /** The names every theme has once [ThemeColors.resolve] ran, plus the optional ones Omarchy's themes use. */
     val NAMES: Set<String> =
         buildSet {
             addAll(listOf("background", "foreground", "accent", "cursor", "muted", "selection", "selection_background", "selection_foreground"))
@@ -115,7 +107,6 @@ object ColorSpec {
     ) = v == THEME || (noneAllowed && v == NONE) || v in NAMES || HEX.matches(v)
 }
 
-/** The launcher's style: every [Setting]'s value, read from style.toml. [with] copies, so nothing changes one once made. */
 @Immutable
 class Style(
     private val values: Map<String, Any?> = emptyMap(),
@@ -128,24 +119,20 @@ class Style(
         value: T,
     ) = Style(values + (setting.key to value))
 
-    /** Each of [settings] set to its [value]: settings the Style menu changes together, like both bars'. */
     fun <T, S : Setting<T>> with(
         settings: List<S>,
         value: (S) -> T,
     ) = settings.fold(this) { acc, s -> acc.with(s, value(s)) }
 
-    /** The value [settings] share, or null where style.toml sets them apart. */
     fun <T : Any> common(settings: List<Setting<T>>): T? = settings.map { this[it] }.distinct().singleOrNull()
 
     override fun equals(other: Any?) = other is Style && StyleFile.ALL.all { this[it] == other[it] }
 
     override fun hashCode() = StyleFile.ALL.map { this[it] }.hashCode()
 
-    /** The settings that differ between this and [other]. */
     fun changed(other: Style) = StyleFile.ALL.filter { this[it] != other[it] }.map { it.key }.toSet()
 
     companion object {
-        /** How much tiles and the system bars' bands cover the wallpaper, by default. */
         const val GLASS = 0.88
 
         val THEME = Setting.Name("theme", "The Omarchy theme, by its directory name in ~/.local/share/omarchy/themes or ~/.config/omarchy/themes (yours win).")
@@ -193,7 +180,7 @@ class Style(
             )
         val TILE_FROST = Setting.Flag("widgets.frost", false, "The wallpaper behind widgets, the prompt bar and the rails blurred, like frosted glass, under widgets.opacity's tint.")
 
-        /** How much widgets.frost blurs, in dp: owl's frost: 24, as its examples use. */
+        /** owl's frost: 24, as its examples use. */
         const val TILE_FROST_DP = 24.0
         val TILE_BORDER_WIDTH = Setting.Number("widgets.border-width", 2.0, 0.0..8.0, "How thick widgets' outlines are, in dp. 0 draws none, but the focused one's.")
         val TILE_BORDER = Setting.Color("widgets.border", "The outline of widgets, the prompt bar and the rails: \"theme\" is the theme's border color.")
@@ -214,13 +201,25 @@ class Style(
         val STATUS_BAR_SHOWN = Setting.Flag("status-bar.shown", true, "Android's status bar on home; false hides it until a swipe down from the top edge.")
         val NAVIGATION_BAR = Bar("navigation-bar", "Android's gesture or button bar on home")
 
-        /** [FONT]'s value for Android's own monospace font. */
         const val SYSTEM_FONT = "system"
 
         val FONT = Setting.Text("font", SYSTEM_FONT, "The font family of the launcher's text and widgets: \"system\" is Android's monospace; fc-list :spacing=100 lists those Linux has.")
         val TERMINAL_FONT = Setting.Text("terminal.font", "JetBrains Mono", "The terminals' font family; fc-list :spacing=100 lists those installed.")
         val TERMINAL_TEXT = Setting.Number("terminal.text", 12.0, 6.0..32.0, "The terminals' em size in dp, before Android's font size: 10 smaller, 12 default, 14 larger.")
+        val TERMINAL_BUILT_IN =
+            Setting.Flag(
+                "terminal.built-in",
+                false,
+                "New terminal windows in the launcher's own terminal rather than foot: the phone's keyboard as in any app, the theme and font set directly. foot stays installed, and terminals already open stay as they are.",
+            )
         val TERMINAL_SUGGESTIONS = Setting.Flag("terminal.keyboard-suggestions", true,"The terminals' input as a normal text field, so the keyboard can suggest words and clipboard items, glide-type and dictate; false hides these but passes raw keys. Text reaches the terminal a word at a time. Takes effect when the keyboard next opens.")
+
+        val KEYBOARD_BUTTON =
+            Setting.Flag(
+                "window.keyboard-button",
+                true,
+                "The ⌨ button in the corner of terminals and Linux apps, which shows or hides the phone's keyboard. Without it, a tap on the line with the cursor opens the keyboard (anywhere in the launcher's own terminal) and Android's back closes it.",
+            )
 
         val SWIPE_UP =
             Setting.Text(
@@ -234,9 +233,14 @@ class Style(
                 "none",
                 "What swiping down on home opens: \"none\" nothing, or a panel's file name in ~/.config/omalauncher/widgets (\"my-panel.owl\"); one that's gone or doesn't compile opens nothing.",
             )
+        val DOUBLE_TAP =
+            Setting.Text(
+                "gestures.double-tap",
+                "none",
+                "What a double tap on home does where no tile or face takes the taps: \"none\" nothing, \"lock\" locks the screen (the launcher from GitHub and F-Droid, once its accessibility service is on in settings › gestures), or a panel's file name in ~/.config/omalauncher/widgets (\"my-panel.owl\") opens it; one that's gone or doesn't compile does nothing.",
+            )
     }
 
-    /** A system bar's band on home; [name] is its section in the file. */
     @Immutable
     class Bar(
         name: String,
@@ -252,11 +256,8 @@ class Style(
 }
 
 /**
- * style.toml: the launcher's [Style] as a file, which the Style menu, agents
- * and the user all edit. It holds only what differs from the defaults, so a
- * new setting needs no change to anyone's file; defaults.toml lists them all.
- * Keys it doesn't know are kept, for a newer launcher (after a downgrade) or
- * a typo the user can still see and fix.
+ * Holds only what differs from the defaults. Keys it doesn't know are kept,
+ * for a newer launcher (after a downgrade) or a typo the user can still see and fix.
  */
 object StyleFile {
     /** The file's format. Bump it with a step in [MIGRATIONS] when a key is renamed or a value's meaning changes. */
@@ -274,7 +275,7 @@ object StyleFile {
         with(Style) {
             listOf(THEME, BACKGROUND, FONT, APP_TILES, RECENT_APPS, EMPTY_PAGE_LEFT, EMPTY_PAGE_RIGHT, HOME_PAGE, COLUMNS, FORCE_SINGLE_PAGE, COVER_SCREEN, UNFOLDED_LAYOUT, UNFOLDED_COLUMNS, GAPS_IN, GAPS_OUT, TILE_OPACITY, TILE_FROST, TILE_BORDER_WIDTH, TILE_BORDER, TILE_BORDER_FOCUSED) +
                 listOf(SCREEN_GAPS_OUT, SCREEN_BORDER_WIDTH, KEYBAR_GAPS_OUT, KEYBAR_BORDER_WIDTH, MONOCHROME_ICONS, ICON_PACK, CORNER_SCALE) +
-                listOf(STATUS_BAR_SHOWN) + STATUS_BAR.all + NAVIGATION_BAR.all + listOf(TERMINAL_FONT, TERMINAL_TEXT, TERMINAL_SUGGESTIONS, SWIPE_UP, SWIPE_DOWN)
+                listOf(STATUS_BAR_SHOWN) + STATUS_BAR.all + NAVIGATION_BAR.all + listOf(TERMINAL_BUILT_IN, TERMINAL_FONT, TERMINAL_TEXT, TERMINAL_SUGGESTIONS, KEYBOARD_BUTTON, SWIPE_UP, SWIPE_DOWN, DOUBLE_TAP)
         }
 
     private val byKey = ALL.associateBy { it.key }
@@ -282,7 +283,7 @@ object StyleFile {
     /** A file without a version was written by hand against the current defaults.toml; one below 1 reads as the first. */
     fun versionOf(table: Map<String, Any>) = ((table[VERSION_KEY] as? Double)?.toInt() ?: VERSION).coerceAtLeast(1)
 
-    /** Brings [table] up to [VERSION]. A newer one (after a downgrade) is left as it is. */
+    /** A newer one (after a downgrade) is left as it is. */
     fun migrate(table: MutableMap<String, Any>) {
         var v = versionOf(table)
         while (v < VERSION) {
@@ -294,11 +295,9 @@ object StyleFile {
 
     class Decoded(
         val style: Style,
-        /** One line per key that was ignored, saying why. */
         val problems: List<String>,
     )
 
-    /** [table]'s style; a key that's unknown or has a bad value is reported, and keeps its value from [previous]. */
     fun decode(
         table: Map<String, Any>,
         previous: Style = Style(),
@@ -322,10 +321,6 @@ object StyleFile {
         return Decoded(Style(values), problems)
     }
 
-    /**
-     * [table] with [style]'s values: a setting at its default is taken out,
-     * so the file keeps saying only what was changed. Unknown keys stay.
-     */
     fun encode(
         table: Map<String, Any>,
         style: Style,
@@ -333,7 +328,6 @@ object StyleFile {
         val out = LinkedHashMap<String, Any>()
         out[VERSION_KEY] = (table[VERSION_KEY] as? Double) ?: VERSION.toDouble()
         for ((k, v) in table) if (k != VERSION_KEY && k !in byKey) out[k] = v
-        // Known keys in the schema's order, so the sections come out the same way every time.
         for (setting in ALL) style[setting]?.takeIf { it != setting.default }?.let { out[setting.key] = it }
         return out
     }
@@ -343,7 +337,6 @@ object StyleFile {
             "# their default, and defaults.toml next to this file lists them all.\n" +
             "# Changes show on the phone within a second; errors.txt says what was ignored.\n\n"
 
-    /** defaults.toml: every setting with its default and what it does, for agents and users to look up. */
     fun defaultsText(): String =
         buildString {
             append("# Every setting style.toml takes, at its default. Copy what you want to change into\n")
