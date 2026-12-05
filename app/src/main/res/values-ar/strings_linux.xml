@@ -308,4 +308,8 @@
     <string name="link_paused">متوقف مؤقتا. لا يصل أي جهاز إلى هذا الجهاز ولا يتبع هو أي جهاز حتى تستأنف.</string>
     <string name="link_activity">النشاط</string>
     <string name="link_activity_none">لا شيء بعد</string>
+    <string name="link_confirm_channel">الأجهزة المتصلة</string>
+    <string name="link_confirm_text">يريد ⁨%1$s⁩</string>
+    <string name="link_confirm_approve">السماح</string>
+    <string name="link_confirm_deny">الرفض</string>
 </resources>

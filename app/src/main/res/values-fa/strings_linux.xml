@@ -288,4 +288,8 @@
     <string name="link_paused">مکث شده. تا ادامه ندهید، هیچ دستگاهی به این دستگاه نمی‌رسد و این دستگاه هم از هیچ‌کدام پیروی نمی‌کند.</string>
     <string name="link_activity">فعالیت</string>
     <string name="link_activity_none">هنوز چیزی نیست</string>
+    <string name="link_confirm_channel">دستگاه‌های متصل</string>
+    <string name="link_confirm_text">می‌خواهد ⁨%1$s⁩</string>
+    <string name="link_confirm_approve">اجازه دادن</string>
+    <string name="link_confirm_deny">رد کردن</string>
 </resources>
