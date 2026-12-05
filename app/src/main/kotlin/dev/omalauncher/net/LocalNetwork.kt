@@ -29,8 +29,10 @@ object LocalNetwork {
         return if (isLocal(url)) "Android keeps the launcher off the local network until it's allowed: settings, local network" else null
     }
 
+    private val webSocketScheme = Regex("^ws(s?)://", RegexOption.IGNORE_CASE)
+
     private fun hostOf(url: String): String? =
-        runCatching { URL(url).host }.getOrNull()?.removeSurrounding("[", "]")?.takeIf { it.isNotEmpty() }
+        runCatching { URL(url.replaceFirst(webSocketScheme, "http$1://")).host }.getOrNull()?.removeSurrounding("[", "]")?.takeIf { it.isNotEmpty() }
 
     private fun addressesOf(host: String): List<InetAddress> = runCatching { InetAddress.getAllByName(host).asList() }.getOrNull().orEmpty()
 
