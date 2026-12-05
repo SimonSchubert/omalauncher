@@ -66,6 +66,9 @@ for which ones.
 app's shortcuts for its menu. With a keyboard, the arrows move between the strip's apps, and on toward home's tiles from
 its edge.
 
-`strip.owl` is the stock strip: the recent apps, the long-press menu with shortcuts, and both directions.
+`strip.owl` is the stock strip, in two modes it switches between by long-pressing its background — or any app menu's
+"panel settings" item, kept across restarts: the recent apps, with the long-press menu with shortcuts, and a pinned
+dock of at most seven apps, pinned from the drawer's "pin to dock", where "<" and ">" move them a place. The pinned
+keys live in ~/.config/omalauncher/pinned-apps.json, which the drawer writes too, so both stay in step.
 `examples/strip-pinned` keeps apps in place first, sized to share the strip, with the recent ones after them; move it
 up into this folder as `strip.owl` to use it. `owl-check strip.owl` draws the strip above where the bar would be.
