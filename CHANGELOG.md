@@ -6,6 +6,20 @@ Dates are when the build was uploaded to Play.
 
 ## Unreleased
 
+## 1.17.0 (versionCode 53) – 2026-12-05
+
+- A double tap on home can lock the screen or open a panel, set in settings › gestures, and widgets can lock
+  it with launcher("lock") (owl 30). Locking uses an accessibility service that sees no events and reads
+  nothing, in the launcher from GitHub and F-Droid only (#247, #419).
+- The store shows widgets', apps' and faces' names and descriptions in the launcher's language where the
+  store translates them (Chinese, German, Indonesian, Portuguese, Russian, Spanish and Turkish), and its
+  English catalog otherwise.
+- Omarchy 4.6: themes and configs come from v4.6.0, with the themes' new wallpapers.
+- Linux setup recovers when pacman's database sync fails on a broken signature file (GPGME error: No data).
+- Fix: punctuation typed from a physical keyboard with a non-US layout came out wrong in the terminal (#418).
+- Fix: a widget's text field could crash the launcher when its lines changed while out of view (#437), and a
+  widget showing the volume could make the launcher stop responding on a busy phone (#428).
+
 ## 1.16.0 (versionCode 52) – 2026-12-03
 
 - Settings end with chips for @simonschubert on X, the GitHub repo with its star count, and a hall of
