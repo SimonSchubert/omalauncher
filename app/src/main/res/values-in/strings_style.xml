@@ -108,6 +108,10 @@
     <string name="style_terminal_hint">untuk terminal yang dibuka mulai sekarang · lebih banyak lewat pacman, misalnya ttf-cascadia-code</string>
     <string name="style_keyboard_suggestions">saran keyboard</string>
     <string name="style_keyboard_suggestions_hint">saran, ketik geser, dan dikte; teks masuk ke terminal per kata · mulai saat keyboard dibuka berikutnya</string>
+    <string name="style_keyboard_button">tombol keyboard</string>
+    <string name="style_keyboard_button_hint">⌨ di sudut terminal dan aplikasi Linux · tanpanya, ketuk baris kursor untuk membuka keyboard</string>
+    <string name="style_terminal_opens_in">dibuka di</string>
+    <string name="style_terminal_built_in_hint">omaterminal: terminal milik Omalauncher, dengan keyboard ponsel seperti di aplikasi lain · untuk terminal yang dibuka mulai sekarang</string>
     <plurals name="style_terminal_size">
         <item quantity="other">%1$s pt · %2$d kolom saat potret</item>
     </plurals>
@@ -133,14 +137,23 @@
     <string name="gestures_title">gestur</string>
     <string name="gestures_swipe_up">geser ke atas</string>
     <string name="gestures_swipe_down">geser ke bawah</string>
+    <string name="gestures_double_tap">ketuk dua kali</string>
+    <string name="gestures_lock">kunci layar</string>
     <string name="gestures_nothing">tidak ada</string>
     <string name="gestures_has_errors">%1$s (ada error)</string>
     <string name="gestures_missing">%1$s (hilang)</string>
     <string name="gestures_edit">edit</string>
+    <string name="gestures_lock_allow">aktifkan</string>
+    <string name="gestures_lock_settings">setelan</string>
+    <string name="gestures_lock_on">kunci layar aktif</string>
+    <string name="gestures_lock_off">kunci layar nonaktif</string>
+    <string name="gestures_lock_why">android hanya mengizinkan launcher mengunci layar lewat layanan aksesibilitas. milik omalauncher tidak menerima peristiwa dan tidak membaca apa pun di layar: hanya mengunci. aktifkan di daftar yang terbuka</string>
+    <string name="gestures_lock_restricted">jika android bilang ini setelan terbatas: info aplikasi › ⋮ › izinkan setelan terbatas, lalu aktifkan</string>
     <string name="gestures_hint">panel adalah file owl, termasuk laci aplikasi: edit seperti widget, atau buat baru dengan agenmu dari menu layar utama. jika geser ke atas diatur ke tidak ada, mengetuk bilah tetap membuka laci aplikasi</string>
     <string name="gestures_stock_drawer">laci aplikasi bawaan</string>
     <string name="gestures_drawer_shows">laci aplikasi: %1$s</string>
     <string name="gestures_swipe_down_nothing">geser ke bawah tidak membuka apa pun</string>
+    <string name="gestures_double_tap_nothing">ketuk dua kali tidak melakukan apa-apa</string>
     <string name="gestures_until_fixed">%1$s sampai diperbaiki: %2$s</string>
     <string name="gestures_keybar_until_fixed">bilah tombol terminal memakai bawaan sampai diperbaiki: %1$s</string>
     <string name="gestures_strip_until_fixed">bilah aplikasi memakai bawaan sampai diperbaiki: %1$s</string>

@@ -44,22 +44,13 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 
-/** How far, in dp, a list is pulled down past its top before letting go runs onPull. */
 private const val PULL_DP = 72f
 
-/** The fetches onPull set off show as started within this long, in ms, or there were none. */
 private const val START_MS = 400L
 
-/** The spinner turns at least this long, in ms, so a quick refresh still shows it happened, and at most [MAX_MS]. */
 private const val MIN_MS = 600L
 private const val MAX_MS = 30_000L
 
-/**
- * onPull on a Column or Grid that scrolls (owl 17): pulled down past its top, the list's overscroll draws the launcher's
- * refresh icon down under the finger, and let go far enough it runs [action] and spins, at rest a little below the top,
- * while the sources it set off fetch. Goes before the node's scrolling in its modifiers, so it gets what the list
- * can't take; inner first, so a panel's own pull past the top never sees it.
- */
 @Composable
 internal fun pullToRefresh(
     action: Action,
@@ -79,7 +70,6 @@ internal fun pullToRefresh(
                     available: Offset,
                     source: NestedScrollSource,
                 ): Offset {
-                    // Pulled down and pushed back up: the spinner goes back before the list scrolls.
                     if (source != NestedScrollSource.UserInput || available.y >= 0f || state.distance <= 0f || state.refreshing) return Offset.Zero
                     state.settling?.cancel()
                     val before = state.distance
@@ -92,10 +82,8 @@ internal fun pullToRefresh(
                     available: Offset,
                     source: NestedScrollSource,
                 ): Offset {
-                    // What the list couldn't scroll down at its top: the pull, at half the finger's speed, as Android's.
-                    // Only with a finger down: a mouse wheel is user input too, but no fling follows it to let go.
+                    // Android reports a mouse wheel as user input too, but no fling follows it to let go.
                     if (source != NestedScrollSource.UserInput || available.y <= 0f || state.refreshing || !state.pressed) return Offset.Zero
-                    // Caught again while it eased back up.
                     state.settling?.cancel()
                     state.distance = (state.distance + available.y / 2).coerceAtMost(threshold * 1.5f)
                     return Offset(0f, available.y)
@@ -118,14 +106,13 @@ internal fun pullToRefresh(
                             }
                         try {
                             state.settle(threshold * 0.75f)
-                            // Sources refresh() woke, or a URL the action changed; none at all, it only spins briefly.
                             if (withTimeoutOrNull(START_MS) { snapshotFlow { inst.fetching() }.first { it } } != null) {
                                 withTimeoutOrNull(MAX_MS) { snapshotFlow { inst.fetching() }.first { !it } }
                             }
                             delay(MIN_MS - (SystemClock.uptimeMillis() - started))
                             state.settle(0f)
                         } finally {
-                            // Nothing that suspends: this also runs when the node goes, cancelled.
+                            // Runs cancelled too, when the node goes: nothing here may suspend.
                             state.refreshing = false
                             spinning.cancel()
                         }
@@ -134,15 +121,12 @@ internal fun pullToRefresh(
                 }
             }
         }
-    // Whether a finger is down on the list, seen before the list itself sees it, consuming nothing.
     val touches =
         Modifier.pointerInput(state) {
             awaitPointerEventScope {
                 while (true) state.pressed = awaitPointerEvent(PointerEventPass.Initial).changes.any { it.pressed }
             }
         }
-    // A layer each side of the spinner: drawing it again each frame of a pull or a spin re-records only it, not the list
-    // under it or the screen around it.
     return touches.nestedScroll(connection).graphicsLayer().drawWithContent {
         drawContent()
         val d = state.distance
@@ -150,7 +134,6 @@ internal fun pullToRefresh(
         val disc = 36.dp.toPx()
         val icon = 20.dp.toPx()
         val progress = (d / threshold).coerceAtMost(1f)
-        // Spinning once let go; before, it turns with the pull, three quarters of a turn by the point where it'll run.
         val angle = if (state.refreshing) state.spin.value else progress * 270f
         val ready = state.refreshing || d >= threshold
         clipRect {
@@ -167,17 +150,13 @@ internal fun pullToRefresh(
 }
 
 private class PullState {
-    /** How far down the spinner is, in px: the pull while the finger's down, then where it eases to. */
     var distance by mutableFloatStateOf(0f)
     var refreshing by mutableStateOf(false)
 
-    /** The spinner's turn while refreshing, in degrees; read while drawing, so it only redraws. */
     val spin = Animatable(0f)
 
-    /** Easing back up after a pull too short to run; a new pull stops it, so the two don't fight. */
     var settling: Job? = null
 
-    /** A finger (or a pressed button) is down on the list; a pull only follows one. Not state: nothing draws from it. */
     var pressed = false
 
     suspend fun settle(to: Float) = animate(distance, to) { v, _ -> distance = v }

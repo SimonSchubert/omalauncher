@@ -35,7 +35,6 @@ class StepJournal(
         save()
     }
 
-    /** A fresh rootfs: nothing has run on it. */
     fun reset() {
         done.clear()
         setupComplete = false

@@ -18,7 +18,6 @@ class SupertonicModelTest {
     @Test
     fun aVoiceIsSavedBesideTheEnginesVoiceNames() {
         for (sid in 0 until SupertonicModel.VOICES) assertEquals(sid, SupertonicModel.sid(SupertonicModel.voiceName(sid)))
-        // The phone engine's voices, none, and ones Supertonic doesn't have: its default voice reads.
         assertNull(SupertonicModel.sid("de-de-x-deb-local"))
         assertNull(SupertonicModel.sid(null))
         assertNull(SupertonicModel.sid("supertonic:10"))

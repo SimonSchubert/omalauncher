@@ -8,20 +8,19 @@ import android.content.res.Resources
 import android.content.res.XmlResourceParser
 import android.graphics.drawable.Drawable
 import android.util.Log
+import androidx.annotation.WorkerThread
 import org.xmlpull.v1.XmlPullParser
 import org.xmlpull.v1.XmlPullParserFactory
 
 /**
- * An installed icon pack (Arcticons, Lawnicons and the like) in the ADW/Nova format most packs use: its appfilter.xml maps
- * an app's launcher activity to one of the pack's drawables. Apps the pack doesn't cover keep their own icon.
+ * Most icon packs (Arcticons, Lawnicons) use the ADW/Nova format: appfilter.xml maps an app's launcher activity to one
+ * of the pack's drawables.
  */
 class IconPack private constructor(
     val packageName: String,
     private val res: Resources,
-    /** Drawable names by "package/class" (unabbreviated), and by package alone for the first entry of each. */
     private val names: Map<String, String>,
 ) {
-    /** [component]'s icon from the pack: for that activity, else for its app (an app that switched to another activity alias). */
     fun drawable(
         component: ComponentName,
         densityDpi: Int,
@@ -35,10 +34,9 @@ class IconPack private constructor(
     companion object {
         private const val TAG = "iconpack"
 
-        /** What packs declare so launchers find them; ADW's is the one nearly all have. */
+        /** ADW's is the one nearly all packs declare. */
         private val ACTIONS = listOf("org.adw.launcher.THEMES", "com.novalauncher.THEME")
 
-        /** The installed icon packs as package name to label, by label. */
         fun installed(context: Context): List<Pair<String, String>> {
             val pm = context.packageManager
             return ACTIONS
@@ -49,7 +47,7 @@ class IconPack private constructor(
                 .sortedBy { it.second.lowercase() }
         }
 
-        /** [packageName]'s pack, with its appfilter.xml read; null when it isn't installed or has none. Slow: call it off the main thread. */
+        @WorkerThread
         fun load(
             context: Context,
             packageName: String,
@@ -101,7 +99,7 @@ class IconPack private constructor(
             }
         }
 
-        /** An appfilter.xml `component`, `ComponentInfo{pkg/cls}` (the class may start with a dot), as package and full class name; null when it isn't one. */
+        /** appfilter.xml writes a component as `ComponentInfo{pkg/cls}`; the class may start with a dot. */
         fun appfilterComponent(value: String): Pair<String, String>? {
             val inner = value.trim().removePrefix("ComponentInfo{").removeSuffix("}")
             val pkg = inner.substringBefore('/', "").trim()

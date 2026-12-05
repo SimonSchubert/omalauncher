@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Captures the Play listing's screens (store/screenshots/raw/<language>/, framed by store/screenshots/frame.html and
 # scripts/render-screenshots.sh): home screens and a face in several themes with widgets from the widget store,
-# and a few screens beyond home, in each of the launcher's languages (LANGS, default all but French, which has no
-# conversation or notification here yet; the launcher's own language pick is set for the run).
+# and a few screens beyond home, in each of the launcher's languages (LANGS, default those with a conversation and a
+# notification in store/screenshots/l10n, so not French, Arabic, Persian or Vietnamese yet; the launcher's own language pick is set for the run).
 #
 # The display is set to 1080x2400 for the run, a usual 20:9 phone screen, which frame.html shows scaled down
 # under its caption. System UI demo mode keeps the clock and icons tidy.
@@ -53,14 +53,13 @@ SCENES=(
 REPO_THEMES=(cbarland/omarchy-to-beyond-theme)
 WTTR_PORT=8787
 
-# The recent apps strip, first to last.
 RECENT=(
   l:agent-claude l:foot l:agent-grok a:com.android.vending/.AssetBrowserActivity l:agent-codex l:agent-opencode
   l:agent-muse l:agent-kimi l:agent-omp
 )
 adb wait-for-device
 
-# Runs a shell command as the launcher, in its data dir. Files from the Mac come in through /data/local/tmp.
+# Files from the Mac come in through /data/local/tmp.
 app() { adb shell "run-as $PKG sh -c 'cd $DATA && $*'"; }
 
 adb shell am force-stop $PKG
@@ -99,10 +98,8 @@ status_bar() {
 status_bar
 # The manga face reads the newest notification.
 adb shell cmd notification allow_listener $PKG/$PKG.widgets.runtime.MediaListener
-# Voice listens without asking first.
 adb shell pm grant $PKG android.permission.RECORD_AUDIO
 
-# Polls a condition on the device for up to $1 seconds.
 wait_for() {
   local secs=$1
   shift
@@ -113,7 +110,6 @@ wait_for() {
   return 1
 }
 
-# Puts store file $1 (relative to the store repo) into the widgets dir as $2, its weather from the mock.
 install() {
   local f
   f=$(mktemp)
@@ -123,20 +119,17 @@ install() {
   app "cp /data/local/tmp/store.owl files/widgets/.$2 && mv files/widgets/.$2 files/widgets/$2"
 }
 
-# Puts file $1 from the Mac at $2 in the launcher's data dir.
 put() {
   adb push "$1" /data/local/tmp/store-put >/dev/null 2>&1
   app "cp /data/local/tmp/store-put $2"
 }
 
-# String $1 of the app in the language being captured, as the screen shows it.
 str() {
   local dir=values
   case $L in en) ;; id) dir=values-in ;; *) dir=values-$L ;; esac
   grep -h "name=\"$1\"" "$RES/$dir"/strings_*.xml | head -1 | sed -E 's/.*">(.*)<\/string>.*/\1/; s/\\(.)/\1/g'
 }
 
-# The launcher's language pick: $1.
 language() {
   local f
   f=$(mktemp)
@@ -166,7 +159,6 @@ repo_theme() {
   adb shell rm -rf /data/local/tmp/store-theme
 }
 
-# App use as the keys given: each a second apart, the first the latest.
 usage() {
   local xml now i keys=("$@")
   xml=$(mktemp)
@@ -182,7 +174,6 @@ usage() {
   app "cp /data/local/tmp/store-usage.xml shared_prefs/app_usage.xml"
 }
 
-# Taps the centre of the first node whose text or description is $1, from a uiautomator dump.
 tap_text() {
   local xml bounds
   xml=$(adb exec-out uiautomator dump /dev/tty 2>/dev/null)
@@ -198,7 +189,6 @@ swipe_right() { adb shell input swipe $((w / 5)) $((h / 2)) $((w * 4 / 5)) $((h 
 
 long_press_home() { adb shell input swipe $((w * 3 / 4)) $((h / 2)) $((w * 3 / 4)) $((h / 2)) 900; sleep 2; }
 
-# The manga face, left of home, with a notification in its caption.
 shot_manga() {
   local note
   note=$(cat "$L10N/notification-$L.txt")
@@ -206,7 +196,6 @@ shot_manga() {
   swipe_right
   sleep 6
 }
-# Voice: a conversation from earlier, resumed, the orb listening for the next thing to say.
 shot_voice() {
   local f
   app "[ -e $SHIMS/.claude-store ] || mv $SHIMS/claude $SHIMS/.claude-store"
@@ -278,8 +267,7 @@ for scene in "${SCENES[@]}"; do
   read -r shot theme widgets <<<"$scene"
   if [ $# -gt 0 ] && [[ " $* " != *" $shot "* ]]; then continue; fi
   adb shell am force-stop $PKG
-  # A bare home: no widgets, no layout, no pinned apps, and RECENT for recent apps. The stock panels stay, or the
-  # style screen says the recent apps strip was removed.
+  # The stock panels stay, or the style screen says the recent apps strip was removed.
   app "for f in files/widgets/*.owl; do case \${f##*/} in drawer.owl|keybar.owl|strip.owl|controls.owl) ;; *) rm -f \$f ;; esac; done; rm -f shared_prefs/widget_grid.xml shared_prefs/shortcuts.xml"
   usage "${RECENT[@]}"
   adb shell am start -n $PKG/.MainActivity --es theme "$theme" >/dev/null
@@ -302,7 +290,6 @@ for scene in "${SCENES[@]}"; do
     fi
     wait_for 20 "run-as $PKG grep -q ${item#*/}.owl $DATA/shared_prefs/widget_grid.xml" || echo "$shot: $item got no spot" >&2
   done
-  # Theme, wallpaper and the widgets' first data.
   sleep "${WAIT:-12}"
   # Away from home and back, so the recent apps strip starts at its first app: it keeps the first icon it showed
   # in view while the rest load in, and Android's apps load before Linux's.

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Renders store/screenshots/frame.html (captions + raw/<language>/ captures) into the Play listing's phone
-# screenshots, 1080x1920 each, for every listing language (or the Play locales given).
+# screenshots, 1080x1920 each, for every listing language with captures (not fr-FR, ar, fa or vi yet), or the Play locales given.
 #
 #   scripts/render-screenshots.sh [play locale...]
 set -euo pipefail
@@ -8,7 +8,6 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 CHROME="${CHROME:-/Applications/Google Chrome.app/Contents/MacOS/Google Chrome}"
 COUNT=8
-# Play listing locale → the language its captures and captions are in.
 declare -A LANG_OF=([en-US]=en [id]=id [es-419]=es [es-ES]=es [pt-BR]=pt [de-DE]=de [zh-CN]=zh [ru-RU]=ru [ja-JP]=ja [uk]=uk [tr-TR]=tr [it-IT]=it)
 LOCALES=("$@")
 [ ${#LOCALES[@]} -gt 0 ] || LOCALES=(en-US id es-419 es-ES pt-BR de-DE zh-CN ru-RU ja-JP uk tr-TR it-IT)

@@ -8,6 +8,7 @@ import android.content.IntentFilter
 import android.os.Handler
 import android.os.Looper
 import android.provider.CalendarContract
+import androidx.annotation.MainThread
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -38,39 +39,26 @@ import java.util.Calendar
 import java.util.TimeZone
 import dev.omalauncher.system.hasPermission
 
-/**
- * The events in the phone's calendars, local and synced, for widgets: `source c = android.calendar`, and
- * `calendar("request")` and `calendar("open")`. Read only (READ_CALENDAR), and nothing is asked for until a widget's tap
- * asks, or read until it's granted. Read while a widget showing them is on screen, like every android source.
- */
 class PhoneCalendar(
     private val context: Context,
 ) {
-    /** Asks the activity in front for the calendar, then says whether it was granted; set as it resumes, like Dictation's. */
     var ask: ((granted: (Boolean) -> Unit) -> Unit)? = null
 
-    /** State, so a source that read it ungranted starts reading the moment it's granted. */
     private var granted by mutableStateOf(check())
 
     private fun check() = context.hasPermission(Manifest.permission.READ_CALENDAR)
 
-    /** Granted or taken back in Android's settings while away: each activity that shows widgets checks as it resumes. */
     fun recheck() {
         granted = check()
     }
 
-    /** calendar("request") from a tap: the permission dialog, or the app's settings once Android won't show it again. */
     fun request() {
         recheck()
         if (granted) return
-        // A preview or a widget behind another app has no activity to ask from.
         ask?.invoke { recheck() }
     }
 
-    /**
-     * calendar("open", e): the phone's calendar app on the event (an event from the source, or its id), at that
-     * occurrence of a repeating one; calendar("open"): on today. Needs no permission: the calendar app shows it.
-     */
+    /** Opening an event needs no permission: the calendar app shows it. */
     fun open(event: Value?) {
         val id = ((event as? Obj)?.fields?.get("id") ?: event)?.takeIf { it is Str }?.toString()
         val eventId = id?.substringBefore('-')?.toLongOrNull()
@@ -82,16 +70,14 @@ class PhoneCalendar(
             } else {
                 Intent(Intent.ACTION_VIEW, CalendarContract.CONTENT_URI.buildUpon().appendPath("time").also { ContentUris.appendId(it, System.currentTimeMillis()) }.build())
             }
-        // A phone without a calendar app mustn't crash the launcher.
         runCatching { context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
     }
 
-    /** android.calendar: {granted, events}, the events as [events] reads them, none until it's granted. */
     @OptIn(ExperimentalCoroutinesApi::class)
     fun updates(): Flow<Value> =
         snapshotFlow { granted }.flatMapLatest { allowed ->
             if (!allowed) flowOf(value(false)) else changes().mapLatest {
-                // A provider query can block; never run it on the UI thread. The grant can be taken back at any time.
+                // A provider query can block, and the grant can be taken back at any time.
                 try {
                     withContext(Dispatchers.IO) { value(true, events()) }
                 } catch (_: SecurityException) {
@@ -100,10 +86,7 @@ class PhoneCalendar(
             }.catch { if (it is SecurityException) emit(value(false)) else throw it }
         }.distinctUntilChanged()
 
-    /**
-     * `omalauncher calendar` in the guest: the events of the next [days] days as android.calendar has them, at most [max]; null
-     * without the permission, which only a widget's tap asks for. Main thread.
-     */
+    @MainThread
     suspend fun read(
         days: Int,
         max: Int,
@@ -153,11 +136,6 @@ class PhoneCalendar(
             }
         }.conflate()
 
-    /**
-     * Each occurrence from the start of today for [days] days, a repeating event's each on its own, that hasn't ended:
-     * {id, eventId, title, start, end, allDay, calendar, color, location}, by start, at most [max]. Times are Unix
-     * seconds, an all-day event's from midnight to midnight here, so fmtTime shows its day in any time zone.
-     */
     private fun events(
         days: Int = DAYS,
         max: Int = MAX,
@@ -170,7 +148,7 @@ class PhoneCalendar(
             set(Calendar.MILLISECOND, 0)
         }
         val from = day.timeInMillis
-        day.add(Calendar.DAY_OF_YEAR, days) // Local calendar days, including daylight-saving changes.
+        day.add(Calendar.DAY_OF_YEAR, days)
         val uri = CalendarContract.Instances.CONTENT_URI.buildUpon().also {
             ContentUris.appendId(it, from)
             ContentUris.appendId(it, day.timeInMillis)
@@ -208,7 +186,6 @@ class PhoneCalendar(
                 if (end <= now) continue
                 rows += Triple(start, end, Obj(
                     mapOf(
-                        // The occurrence: what calendar("open", e) opens, and a for's key.
                         "id" to Str("$eventId-$begin"),
                         "eventId" to Num(eventId.toDouble()),
                         "title" to Str(cursor.getString(3) ?: ""),
@@ -226,7 +203,6 @@ class PhoneCalendar(
         return rows.sortedWith(compareBy({ it.first }, { it.second })).take(max).map { it.third }
     }
 
-    /** UTC midnight [utc] as the same date's midnight on the phone. */
     private fun here(utc: Long): Long {
         val d = Calendar.getInstance(TimeZone.getTimeZone("UTC")).apply { timeInMillis = utc }
         return Calendar.getInstance().apply {

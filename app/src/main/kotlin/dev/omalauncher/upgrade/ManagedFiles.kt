@@ -6,7 +6,6 @@ import dev.omalauncher.widgets.lang.sha256Hex
 import org.json.JSONObject
 import java.io.File
 
-/** How a launcher-written file treats the copy on disk. */
 enum class Policy {
     /** Launcher plumbing (shims, scripts): always rewritten to the current version. */
     Owned,
@@ -19,7 +18,6 @@ enum class Policy {
     Seeded,
 }
 
-/** One file the launcher provides. */
 class Managed(
     val file: File,
     val policy: Policy,
@@ -34,7 +32,6 @@ class Managed(
             content: () -> String,
         ) = Managed(file, policy, executable) { content().toByteArray() }
 
-        /** [path] in the APK's assets, read when it's written. */
         fun asset(
             context: Context,
             path: String,
@@ -93,7 +90,6 @@ class ManagedFiles(
             val file = File(base, key)
             if (hash(file) == sha) file.delete()
         }
-        // Most syncs change nothing; skip the fsync then.
         if (next != recorded) save(next)
     }
 

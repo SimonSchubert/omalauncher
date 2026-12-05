@@ -5,7 +5,6 @@
 # answers in JSON; a widget sent with put comes on stdin.
 set -u
 id=${1-}
-# Elsewhere only for the tests.
 omalauncher=${OMALAUNCHER_COMMAND:-omalauncher}
 tmpdir=${OMALAUNCHER_LINK_TMP:-/tmp}
 # The picked theme's name, which the launcher keeps up to date (ComputerLink.linuxChanged).
@@ -103,10 +102,7 @@ case $verb in
     exit $code
     ;;
   watch)
-    # A computer that follows the phone's theme keeps asking this. Allowed once,
-    # it reads the file every 2 s rather than asking the launcher, and answers
-    # within five minutes, or as soon as what devices may follow changed (the
-    # file's fifth line), so it's asked again then: each request wakes the phone.
+    # Each request wakes the phone. The file's fifth line is what devices may follow.
     [ ${#words[@]} -le 2 ] || usage
     seen=${words[1]-}
     allowed=$("$omalauncher" link watch "$id") || exit $?
@@ -142,7 +138,6 @@ case $verb in
       echo "omalauncher-link: a widget is at most $((max / 1024)) KB" >&2
       exit 2
     fi
-    # The launcher reads it and deletes it.
     "$omalauncher" link put "$id" "${words[1]}" "$tmp"
     code=$?
     rm -f "$tmp"

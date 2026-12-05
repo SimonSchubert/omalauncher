@@ -15,6 +15,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -61,13 +62,6 @@ import kotlinx.coroutines.delay
 import kotlin.math.roundToLong
 import dev.omalauncher.widgets.lang.textOrNull
 
-/**
- * A horizontal slider. It shows `value` until a finger is on it, then the
- * finger's position; `onChange` gets the new value when the finger lifts (or,
- * with `live: true`, at every step while dragging). After letting go it holds
- * the chosen value for a moment, so a source that catches up later (the
- * phone's volume) doesn't make the thumb jump back first.
- */
 @Composable
 internal fun SliderNode(
     p: Props,
@@ -112,11 +106,8 @@ internal fun SliderNode(
 
     Spacer(
         mod
-            // A weight or width only sizes it across; it keeps its height unless given one.
             .then(if (sized) Modifier else Modifier.fillMaxWidth())
             .then(if (p.has("height") || p.has("size") || p.has("fill")) Modifier else Modifier.height(28.dp))
-            // Keys step it by its step, else a twentieth of its range or with Shift a hundredth, sending each one: a
-            // key has no lift to wait for. At either end the arrow moves on.
             .then(
                 if (onChange == null) {
                     Modifier
@@ -136,7 +127,6 @@ internal fun SliderNode(
                     held = at(o.x, size.width).also(::send)
                 }
             }.pointerInput(p.el, p.env, min, max, step, live) {
-                // Consumed, so dragging the thumb doesn't also turn the home screen's page.
                 detectHorizontalDragGestures(
                     onDragStart = { o ->
                         touching = true
@@ -167,10 +157,6 @@ internal fun SliderNode(
     )
 }
 
-/**
- * Up and Down leave a field of more lines only from its first or last line, so in between they move through the text.
- * [state] is the field's laid-out text and selection, read as a key comes.
- */
 @Composable
 private fun Modifier.leavesFromEdgeLines(state: () -> Pair<TextLayoutResult?, TextRange>): Modifier {
     val focusManager = LocalFocusManager.current
@@ -186,15 +172,6 @@ private fun Modifier.leavesFromEdgeLines(state: () -> Pair<TextLayoutResult?, Te
     }
 }
 
-/**
- * A text field, one line unless `lines` says more (it wraps and grows to that many, then scrolls). `text` sets what it shows, and replaces what's
- * typed whenever it changes; `onChange` gets the text as it's typed and
- * `onSubmit` when the keyboard's done key is pressed, both as `value`.
- * `clear: true` empties it after a submit. `underline: false` leaves out its line, for a field framed by what's around it. `password: true` shows dots
- * and asks the keyboard for a password, which it neither suggests nor learns. `focus: true` focuses it, raising
- * the keyboard, when the screen opens or when `focus` turns true; only on a
- * screen, see [LocalInputFocus].
- */
 @Composable
 internal fun InputNode(
     p: Props,
@@ -206,11 +183,13 @@ internal fun InputNode(
     val clear = p.observe("clear")?.truthy == true
     val underline = p.observe("underline")?.truthy != false
     val password = p.observe("password")?.truthy == true
-    // Lines it grows to as what's typed wraps, then scrolls inside (owl 18); a password stays on one.
     val lines = if (password) 1 else p.observe("lines")?.num()?.toInt()?.coerceIn(1, 100) ?: 1
     val multiLine = lines > 1
     val color = p.color("color") { Palette.foreground }
-    val style = WidgetMono.copy(fontSize = p.observe("fontSize")?.num()?.sp ?: WidgetMono.fontSize)
+    val style =
+        WidgetMono.copy(fontFamily = fontFamily(p.observe("font"), p.inst)).let { mono ->
+            p.observe("fontSize")?.num()?.let { mono.copy(fontSize = it.sp) } ?: mono
+        }
     val onChange = p.el.handlers["onChange"]
     val onSubmit = p.el.handlers["onSubmit"]
     val focus = LocalFocusManager.current
@@ -222,7 +201,6 @@ internal fun InputNode(
     var field by remember(p.el, p.env) { mutableStateOf(TextFieldValue(given.orEmpty())) }
     var focused by remember { mutableStateOf(false) }
     var layout by remember { mutableStateOf<TextLayoutResult?>(null) }
-    // On a home tile: home lifts the tile above the keyboard while this has it, and takes the focus back on a tap outside.
     val tiles = LocalHomeTiles.current
     val tile = remember(tiles, p.inst) { tiles?.let { TileField(p.inst) { focus.clearFocus() } } }
     DisposableEffect(tile) { onDispose { tile?.let { tiles?.unfocused(it) } } }
@@ -237,59 +215,58 @@ internal fun InputNode(
     fun submit() {
         onSubmit?.run(p.env, listOf(Str(field.text)))
         if (clear) edit(TextFieldValue(""))
-        // Typed on a keyboard, the keys stay here, as on a soft keyboard Done puts it away.
         if (inputMode.inputMode != InputMode.Keyboard) focus.clearFocus()
     }
 
-    BasicTextField(
-        value = field,
-        onValueChange = ::edit,
-        modifier =
-            (if (sized) mod else mod.fillMaxWidth())
-                .then(if (multiLine) Modifier.leavesFromEdgeLines { layout to field.selection } else Modifier.leavesUpDown())
-                // Enter sends where there's onSubmit, so Shift+Enter is the new line, as in chat apps. A keyboard's Enter has
-                // to be caught here: a field of more lines takes it as a new line and never as the keyboard's action.
-                .onPreviewKeyEvent { e ->
-                    val enter = multiLine && onSubmit != null && (e.key == Key.Enter || e.key == Key.NumPadEnter)
-                    if (enter && e.type == KeyEventType.KeyDown) {
-                        if (e.isShiftPressed) {
-                            val sel = field.selection
-                            edit(TextFieldValue(field.text.replaceRange(sel.min, sel.max, "\n"), TextRange(sel.min + 1)))
-                        } else {
-                            submit()
+    key(multiLine) {
+        BasicTextField(
+            value = field,
+            onValueChange = ::edit,
+            modifier =
+                (if (sized) mod else mod.fillMaxWidth())
+                    .then(if (multiLine) Modifier.leavesFromEdgeLines { layout to field.selection } else Modifier.leavesUpDown())
+                    // Compose's field of more lines takes a keyboard's Enter as a new line, never as the keyboard's action.
+                    .onPreviewKeyEvent { e ->
+                        val enter = multiLine && onSubmit != null && (e.key == Key.Enter || e.key == Key.NumPadEnter)
+                        if (enter && e.type == KeyEventType.KeyDown) {
+                            if (e.isShiftPressed) {
+                                val sel = field.selection
+                                edit(TextFieldValue(field.text.replaceRange(sel.min, sel.max, "\n"), TextRange(sel.min + 1)))
+                            } else {
+                                submit()
+                            }
                         }
+                        enter
                     }
-                    enter
+                    .focusRequester(requester)
+                    .onFocusChanged {
+                        focused = it.isFocused
+                        tile?.let { t -> if (focused) tiles?.focused(t) else tiles?.unfocused(t) }
+                    }
+                    .drawBehind {
+                        if (!underline) return@drawBehind
+                        val w = 1.dp.toPx()
+                        drawRect(if (focused) Palette.accent else Palette.border, Offset(0f, size.height - w), Size(size.width, w))
+                    },
+            singleLine = !multiLine,
+            maxLines = lines,
+            onTextLayout = { layout = it },
+            textStyle = style.copy(color = color()),
+            cursorBrush = SolidColor(Palette.accent),
+            keyboardOptions =
+                KeyboardOptions(
+                    keyboardType = if (password) KeyboardType.Password else KeyboardType.Unspecified,
+                    imeAction = if (onSubmit != null) ImeAction.Send else if (multiLine) ImeAction.Default else ImeAction.Done,
+                ),
+            visualTransformation = if (password) PasswordVisualTransformation() else VisualTransformation.None,
+            keyboardActions =
+                KeyboardActions(onAny = { submit() }),
+            decorationBox = { inner ->
+                Box(Modifier.padding(vertical = 6.dp)) {
+                    if (field.text.isEmpty()) BasicText(placeholder, style = style, maxLines = lines, color = ColorProducer { Palette.muted })
+                    inner()
                 }
-                .focusRequester(requester)
-                .onFocusChanged {
-                    focused = it.isFocused
-                    tile?.let { t -> if (focused) tiles?.focused(t) else tiles?.unfocused(t) }
-                }
-                .drawBehind {
-                    if (!underline) return@drawBehind
-                    val w = 1.dp.toPx()
-                    drawRect(if (focused) Palette.accent else Palette.border, Offset(0f, size.height - w), Size(size.width, w))
-                },
-        singleLine = !multiLine,
-        maxLines = lines,
-        onTextLayout = { layout = it },
-        textStyle = style.copy(color = color()),
-        cursorBrush = SolidColor(Palette.accent),
-        keyboardOptions =
-            KeyboardOptions(
-                keyboardType = if (password) KeyboardType.Password else KeyboardType.Unspecified,
-                // Without onSubmit, a field of more lines keeps the keyboard's Enter, for new lines.
-                imeAction = if (onSubmit != null) ImeAction.Send else if (multiLine) ImeAction.Default else ImeAction.Done,
-            ),
-        visualTransformation = if (password) PasswordVisualTransformation() else VisualTransformation.None,
-        keyboardActions =
-            KeyboardActions(onAny = { submit() }),
-        decorationBox = { inner ->
-            Box(Modifier.padding(vertical = 6.dp)) {
-                if (field.text.isEmpty()) BasicText(placeholder, style = style, maxLines = lines, color = ColorProducer { Palette.muted })
-                inner()
-            }
-        },
-    )
+            },
+        )
+    }
 }
