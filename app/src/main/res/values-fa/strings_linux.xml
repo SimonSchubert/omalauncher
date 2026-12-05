@@ -54,6 +54,7 @@
     <!-- %1$d: the exit code. -->
     <string name="linux_error_cant_run">\u200fLinux اینجا نمی‌تواند فرمان اجرا کند (کد خروج %1$d)</string>
     <string name="linux_error_kernel">هسته این تلفن نمی‌گذارد برنامه‌های Linux برنامه‌های دیگر را اجرا کنند، برای همین راه‌اندازی ادامه پیدا نمی‌کند. رام‌های سفارشی با هسته 4.14 به commit شماره 05b289263772 هسته نیاز دارند که نگه‌دارنده رام باید اضافه کند؛ issue شماره 105 را در github ببینید</string>
+    <string name="linux_error_ptrace">این گوشی اجازه نمی‌دهد لانچر برنامه‌های خودش را ردیابی کند (ptrace) و Linux بدون آن اجرا نمی‌شود. در GrapheneOS از تنظیمات گوشی › برنامه‌ها › Omalauncher › محافظت در برابر سوءاستفاده، اشکال‌زدایی کد بومی را برای لانچر مجاز کنید و دوباره امتحان کنید</string>
     <!-- %1$s: the start of a shell command, %2$d: its exit code. -->
     <string name="linux_error_command">⁨`%1$s`⁩ ناموفق بود (کد خروج %2$d)</string>
     <!-- %1$s: the version expected, like v2.3.0. -->

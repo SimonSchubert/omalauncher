@@ -58,6 +58,7 @@
     <!-- %1$d: the exit code. -->
     <string name="linux_error_cant_run">لا يستطيع Linux تشغيل الأوامر هنا (رمز الخروج %1$d)</string>
     <string name="linux_error_kernel">نواة هذا الهاتف تمنع برامج Linux من تشغيل برامج أخرى، فلا يمكن متابعة الإعداد. الرومات المعدلة ذات النواة 4.14 تحتاج إلى إيداع النواة (commit) 05b289263772 من القائمين عليها؛ راجع المسألة ⁨#105⁩ على github</string>
+    <string name="linux_error_ptrace">هذا الهاتف لا يسمح للمشغّل بتتبّع برامجه (ptrace)، ولا يعمل Linux من دونه. على GrapheneOS اسمح للمشغّل بتصحيح أخطاء التعليمات البرمجية الأصلية من إعدادات الهاتف › التطبيقات › Omalauncher › الحماية من الاستغلال، ثم أعد المحاولة</string>
     <!-- %1$s: the start of a shell command, %2$d: its exit code. -->
     <string name="linux_error_command">فشل الأمر ⁨`%1$s`⁩ (رمز الخروج %2$d)</string>
     <!-- %1$s: the version expected, like v2.3.0. -->

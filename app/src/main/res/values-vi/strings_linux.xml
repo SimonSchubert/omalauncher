@@ -40,6 +40,7 @@
     <string name="linux_error_move_download">không chuyển được tệp đã tải xuống vào đúng chỗ</string>
     <string name="linux_error_cant_run">Linux không chạy được lệnh ở đây (mã thoát %1$d)</string>
     <string name="linux_error_kernel">kernel của điện thoại này không cho chương trình Linux khởi chạy chương trình khác, nên không thể tiếp tục cài đặt. ROM tùy chỉnh dùng kernel 4.14 cần commit kernel 05b289263772 từ người bảo trì ROM; xem github issue #105</string>
+    <string name="linux_error_ptrace">điện thoại này không cho launcher theo dõi chương trình của chính nó (ptrace), và Linux không chạy được nếu thiếu điều đó. trên GrapheneOS, hãy cho phép gỡ lỗi mã gốc cho launcher trong cài đặt của điện thoại › ứng dụng › Omalauncher › bảo vệ khai thác, rồi thử lại</string>
     <string name="linux_error_command">`%1$s` bị lỗi (mã thoát %2$d)</string>
     <string name="linux_error_cliamp_mismatch">bản tải xuống cliamp không khớp với %1$s</string>
     <string name="linux_error_cant_replace">không thay thế được %1$s</string>
