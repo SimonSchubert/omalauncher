@@ -2,15 +2,15 @@
 
 Part of the widget docs: README.md, one folder up, comes first, and paths here are from the widgets folder.
 
-`meta { owl: N }` is the language version a file needs; this launcher has 25, and without `meta` it's 1. Declare
+`meta { owl: N }` is the language version a file needs; this launcher has 30, and without `meta` it's 1. Declare
 the highest level of what the file uses: using something from a later level than the file declares is an error,
-and a launcher older than the level says "update the launcher" instead of failing on what it doesn't know. For a
-file only this phone runs, `owl: 12` is fine; for the store, a lower level reaches older launchers too.
+and a launcher older than the level says "update the launcher" instead of failing on what it doesn't know. Declaring
+higher than the file needs only shuts out older launchers: a store widget at the lowest level that works reaches the most phones.
 
 - **2**: `Terminal`
 - **3**: `sprite`
 - **4**: triggers, `file`, `Slider`, `Input`, `android.notifications`, `android.volume`, `volume` and `notification`
-- **5**: `screen { }`, `screen()`, `close()`, `screenWidth` and `screenHeight`
+- **5**: `screen { }`, `screen()`, `close()`, `screenWidth` and `screenHeight`; `optional` sources, `linux` and `android.system`
 - **6**: Input's `focus`, `sh()` and `corners`
 - **7**: `android.alarm`, `android.modes`, `torch`, `share` and `haptic`
 - **8**: `app "…" { }` files, `android.apps`, `enc`, `post`, images from the web, `sound` and `screenInset`
@@ -44,3 +44,8 @@ file only this phone runs, `owl: 12` is fine; for the store, a lower level reach
 - **23**: `media("seek", seconds)`, `media("speed", ...)` and `media("action", id)`; `android.media`'s `canSeek`, `speed` and `actions`; `haptic("light")`, `"medium"` and `"strong"`
 - **24**: `strip "…" { }` files and `android.strip`, Row's `scroll`, and `mask` on the apps of `android.drawer` and `android.strip` (`Image { src: "mask:…" }`, an app's silhouette)
 - **25**: `launcher("store:apps")`, the store on its apps alone, which older launchers ignore; `volume("request")` and `android.volume`'s `output.battery` and `output.granted`
+- **26**: `appAction("voice", key)`, an owl app changed by talking to the agent in Voice
+- **27**: a file whose `strings` has a set for a right-to-left language (`ar`, `fa`, `he`, `ur` and the others docs/declarations.md lists) is laid out right to left on a phone in that language; see Right to left in docs/declarations.md
+- **28**: 4000 drawing calls per frame and 64 images on show at once, where launchers before it stop at 2000 and 32 (see Limits in README.md); no new names
+- **29**: Input's `font`, `android.calls` and `calls`; `x = paste()`, the clipboard's text; `android.sms` and `sms`
+- **30**: `launcher("lock")`, which locks the screen (the launcher from GitHub and F-Droid) and older launchers ignore

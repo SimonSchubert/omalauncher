@@ -1,6 +1,6 @@
 Privacy Policy
 
-Effective Date: 19.11.2026
+Effective Date: 25.11.2026
 
 Omalauncher ("the App") is an Android home screen launcher developed by Simon Schubert ("we," "us," or "our"). This Privacy Policy explains how the App handles information.
 
@@ -27,8 +27,12 @@ Your home screen layout, widgets, theme settings and, if you install it, the Lin
 - Uninstalling apps: used only when you choose to uninstall an app from the app drawer. Android asks you to confirm every uninstall.
 - Internet: used to download the content listed in section 4.
 - Nearby devices / Bluetooth (optional): lets widgets you add show your AirPods' battery levels, listening mode and settings, and change them, and show the battery level of the Bluetooth headphones or speaker sound plays on, as Android reports it. The App asks for it only when you tap a widget's button that asks for it, and then talks only to AirPods connected to your phone, over Bluetooth. Nothing it reads leaves your device or is stored. A widget you add could send what it shows to a service it contacts; each widget's page in the widget store shows what it runs and which addresses it contacts.
-- Local network (optional, Android 17 and newer): lets widgets you add and the Linux environment reach devices on your own network, such as a printer, a home server or Home Assistant. The App asks for it only when you turn it on in its settings. The App itself does not scan your network or contact devices on it.
+- Local network (optional, Android 17 and newer): lets widgets you add and the Linux environment reach devices on your own network, such as a printer, a home server or Home Assistant. The App asks for it only when you turn it on in its settings. The App itself does not scan your network or contact devices on it, except for the devices you connect (next point).
+- Connected devices (optional): if you install Linux, you can connect your other devices with Omalauncher, another phone or an Omarchy computer with the Omalauncher plugin, by scanning a code one of them shows and confirming it on the other. Connected devices keep your widgets, the values widgets save, your theme and your background the same. To do that, a connected device can list, read, add, change and remove this device's widgets and their saved values and change its theme and background, and nothing else. This goes directly between your devices over your own network, encrypted (SSH); none of it passes through or is sent to us or anyone else. While a device is connected and Linux runs, the App announces itself on your local network with your phone's model name and an id made for this purpose, looks for your connected devices there, and accepts connections only from them and only from addresses on a local network. The App keeps a list of what connected devices last did, on your device only. You can pause all of it or disconnect a device at any time in the App's settings, under connected devices; with no device connected, the App announces nothing and accepts no connections.
 - Programs in the Linux environment (optional): if you install Linux, a program you run there, such as a coding agent, can ask the App for your approximate location, your calendar events for the coming days, your AirPods' state and your battery's state, with the `omalauncher` command (formerly `phone`), and only for what you have already allowed above; it never asks for a permission itself. The App reads it on your device only when such a program asks, and does not store it or send it to us. Such a program can also post a notification, and open Android's share sheet for files of its own, where you pick the app they go to, if any. A coding agent may send what it reads to its provider (section 4), as it does with your prompts.
+- Calls and contacts (optional): lets a phone app or widget you add list your calls (who, when, how long, in or out or missed) and your contacts' names and numbers, and place a call when you tap one. The App asks for each only when you tap a button that asks for it. From then on, with notification access, it keeps a list of the calls you make and get in calling apps such as WhatsApp or Messenger, and also of the calls on your phone itself unless the App may read your call log (the app, the name or number shown, the time and length), from their call notifications, on your device only and not in backups, at most the latest 1000; a call you swipe away is deleted from it, and turning off kept calls in the App's settings, under permissions, stops it and deletes the list. The version on GitHub, not the one from Google Play, can instead read your phone's call log, if you allow it, which also has the calls from before, and deletes a call from the call log when you swipe it away. None of it is sent to us. A widget you add could send what it shows to a service it contacts; each widget's page in the widget store says if it reads your calls.
+- Text messages (only the version on GitHub, not the one from Google Play; optional): lets a widget you add list your text messages (who, when and what they say) and send a text you write when you tap send, with your contacts' names. The App asks for it only when you tap a widget's button that asks for it, reads only, never changes or deletes a message, and keeps no copy of them. A text the App sends is a normal text from your phone, which your carrier may charge for. The version from Google Play can't read texts: there a widget's send opens your messaging app with the text filled in. None of it is sent to us. A widget you add could send what it shows to a service it contacts; each widget's page in the widget store says if it reads or sends your texts.
+- Clipboard: a widget you add can read the text you copied, only when you tap or long-press it, for example to paste a number into a phone app's keypad. It is read on your device only, and is not stored or sent to us; each widget's page in the widget store says if it reads it.
 
 4. Third-Party Services
 
@@ -42,8 +46,10 @@ dpaste.com (sharing widgets)
 - Only when you choose to share a widget that is too big for one QR code, or to submit your own widget to the widget store, the widget's text is uploaded to dpaste.com as a public paste that anyone with the link can read. It is deleted after 7 days, or after one year for a store submission. Opening a shared link that points to dpaste.com downloads the widget from there.
 - Widgets shared as a QR code or link without dpaste.com carry the whole widget in the link itself and are not uploaded anywhere.
 
-wttr.in (weather widget)
+wttr.in and Open-Meteo (weather widget)
 - The weather widget requests the current weather for a city you type, or, if you allowed approximate location, for your approximate coordinates rounded to about a kilometre. Otherwise wttr.in estimates your approximate location from your IP address.
+- It asks wttr.in unless you pick Open-Meteo (open-meteo.com) as the source on the widget's screen. Then the city you type or your approximate coordinates go to Open-Meteo instead of wttr.in. Only with neither does it still ask wttr.in where your IP address is, and send the coordinates wttr.in answers to Open-Meteo.
+- Open-Meteo's terms and privacy: https://open-meteo.com/en/terms
 
 Widgets
 - Widgets you add from the widget store may contact other services to show their content (for example prices, news feeds or radio streams). Each widget's page in the store shows what it runs and which addresses it contacts.
@@ -53,10 +59,11 @@ Optional Linux environment
 - Only if you choose to install Linux, the App downloads Arch Linux ARM from archlinuxarm.org and its mirrors. Packages you install come from Arch Linux ARM mirrors and, if you choose, the Arch User Repository (aur.archlinux.org).
 
 Optional coding agents
-- Only if you choose to install a coding agent (for example Claude Code, Codex or OpenCode), it is downloaded from its vendor. The prompts you send to an agent, and the files it works with, are sent to that agent's provider under the provider's own terms and privacy policy. You sign in to each agent with your own account.
+- Only if you choose to install a coding agent (for example Claude Code, Codex or OpenCode), it is downloaded from its vendor. The prompts you send to an agent, the pictures you add to them in Voice, and the files it works with, are sent to that agent's provider under the provider's own terms and privacy policy. You sign in to each agent with your own account.
 
-Hugging Face (huggingface.co) and GitHub (optional speech recognition)
+Hugging Face (huggingface.co) and GitHub (optional speech recognition and reading aloud)
 - Only if you choose to download Parakeet speech recognition in the voice settings, the App downloads its model from huggingface.co and github.com, once. Speech is then recognized on your device and never sent to them.
+- Only if you choose to download Supertonic for reading aloud in the voice settings, the App downloads its voices from huggingface.co, once. Replies are then read aloud on your device and never sent to them.
 - Privacy Policy: https://huggingface.co/privacy
 
 We do not share any data with third parties ourselves.
@@ -77,6 +84,7 @@ As the developer is based in Berlin, Germany, we comply with the General Data Pr
 You can:
 - Revoke microphone, notification, location, calendar, Bluetooth and local network access at any time in your device settings, and remove phone folders in the App's permissions settings.
 - Remove Linux and its files in the App's settings.
+- Pause or disconnect connected devices in the App's settings.
 - Remove widgets from your home screen.
 - Choose not to share widgets through dpaste.com; pastes expire on their own after 7 days or one year.
 - Delete all App data by uninstalling the App.

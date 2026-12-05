@@ -11,7 +11,7 @@ Linux is optional. Without it the launcher still has Omarchy's themes and
 wallpapers, Android apps from the bar and the widgets that don't run commands.
 Everything else is offered as an install from settings › linux and wherever
 it appears: Linux apps, terminal widgets, coding agents, pacman and Files.
-Widgets that need Linux (`Program.needsLinux`: cmd/stream sources, `Terminal`,
+Widgets that need Linux (`Program.needsLinux`: cmd, stream and file sources that aren't `optional`, `Terminal`,
 run/terminal/app actions, `requires`) show as placeholders in their cells until
 it's installed. Removing Linux deletes `files/arch` only.
 
@@ -27,14 +27,34 @@ a module folder; the OWL language is under
 `owl/src/main/kotlin/dev/omalauncher/widgets/`.
 
 - the package root: the `Application`, `Runtime` (the one object that holds
-  the launcher's services and wires them together), and every activity and
-  service the manifest names. Their class names are public (the home-screen
+  the launcher's services and wires them together), and the activities and
+  services the manifest names (but `theme/OmarchyWallpaperService` and
+  `widgets/runtime/MediaListener`). Their class names are public (the home-screen
   choice, pinned shortcuts, `am start`), so they stay where they are
 - `app/src/main/cpp/wlbridge.c`: JNI for unix sockets with fd passing, shm
   mapping, per-surface pixel stores, and compositing them into a window's
   `ANativeWindow`
+- `app/src/main/cpp/scene3d.c`: a 3D scene's work per triangle, a port of the
+  Kotlin in owl's `Space3d.kt` that gives the same numbers (`SceneNativeTest`);
+  `Scene3d` takes it as its `SceneKernel` and works without one
+- `app/src/main/cpp/mesh3d.c`: building a mesh (smooth corner normals, the
+  `Bsp` tree, reading OBJ files), in the same library; owl's `MeshKernels`
+  holds it, set in `App`, and the Kotlin it ports runs where it isn't set
+  (`MeshNativeTest`). The native tests build the C for the machine they run
+  on (`HostNative`) and are skipped without a compiler
+- `app/src/main/cpp/pixels.c`: frost's blur and icon masks, with the Kotlin
+  kept as the fallback (`PixelsNativeTest`)
+- `app/src/main/cpp/procstat.c`: `ProcShim`'s count of CPU time, with the
+  Kotlin kept as the fallback (`ProcStatNativeTest`)
+- `app/src/main/cpp/pty.c` and `vt.c`: the built-in terminal's pseudo-terminal and its screen,
+  libghostty-vt (`scripts/fetch-ghostty-vt.sh`); without that library `noterminal.c` stands in and
+  there is no built-in terminal
+- `app/src/main/cpp/aap.c`: the classic L2CAP socket `android.airpods` talks AAP on
+- `terminal/`: the built-in terminal's session, pty and screen (`TerminalSession`, `PtyNative`,
+  `Vt`) and its keys; `ui/terminal/` draws it (`NativeTerminalView`, the glyph atlas, box drawing)
 - `wayland/`: the Wayland server in Kotlin (wl_compositor, wl_shm,
-  wl_subcompositor, wl_seat, wl_output, xdg_wm_base, xdg-decoration, and
+  wl_subcompositor, wl_seat, wl_output, wl_data_device_manager, xdg_wm_base, xdg-decoration,
+  KDE server decoration, and
   text-input-v3 for where a client's text cursor is) and
   `WindowRenderer`, which draws one window into its activity's SurfaceView
   (or, for a widget's `Terminal`, into a TextureView in the tile)
@@ -44,7 +64,9 @@ a module folder; the OWL language is under
   palette, panels and dialogs, icons, key focus, the keyboard); `home/` is the
   home screen, the bar and its app list, folders and tiles; `settings/` the
   settings pages and first-run setup; `files/` Files and the editor;
-  `store/` the widget store and sharing; `voice/` the Voice screen and speech
+  `store/` the widget store and sharing; `voice/` the Voice screen
+- `voice/`: what Voice runs on: its session with an agent, the agents' links,
+  speech to text (the phone's recognizer or Parakeet) and text to speech
 - `apps/`: the phone's Android apps, their shortcuts, usage and icon packs
 - `net/`: HTTPS with pinning, WebSocket, the local network
 - `storage/`: the launcher's own data directories (`LauncherData`) and the
@@ -68,7 +90,11 @@ the surface's pixel store, outside the server lock, and hands the buffer back
 right away. Each window's `WindowRenderer` runs on its own thread: at vsync it
 snapshots the surface tree, redraws only the dirty region of the SurfaceView
 (everything, if a surface moved or appeared), posts, and then sends the frame
-callbacks. Hidden windows get no frame callbacks, so their clients stop
+callbacks. The SurfaceView has a few buffers that take turns, and the whole
+window is locked each time: locking only the dirty region makes Android copy
+the rest of the frame from the buffer on screen, which cost more than the
+drawing. `BufferDamage` keeps what each buffer missed while the others were
+drawn, and that is what gets repainted. Hidden windows get no frame callbacks, so their clients stop
 drawing.
 
 ## Browser tiles
@@ -102,8 +128,9 @@ be read, is not offered. Arch's own Mesa talks to DRM, so it would not see
 under `/usr/local`, and both ICD manifests live under
 `/usr/local/share/vulkan/icd.d`, which pacman does not own. A download that
 fails deletes its temp files on the way out. Turning one on also installs
-Mesa and the Vulkan loader with pacman. OpenGL is zink. On Adreno the guest
-uses a patched Mesa 26.2.4 libEGL (`scripts/mesa/0001-egl-wayland-keep-zink-on-shm.patch`):
+Mesa and the Vulkan loader with pacman. OpenGL is zink. On both Adreno and Mali the guest
+uses a patched Mesa 26.2.4 (`scripts/mesa/0001-egl-wayland-keep-zink-on-shm.patch`, and
+`0002-zink-acquire-swapchain-resolve-before-use.patch` for zink acquiring a swapchain image it hasn't):
 the compositor only offers `wl_shm`, stock Mesa clears zink after the Wayland
 DRM path fails, and the shm buffer stays black while frames still count.
 `MESA_LOADER_DRIVER_OVERRIDE=zink` keeps zink set so kopper presents through
@@ -114,9 +141,9 @@ off the default linker path. Frames still arrive as wl_shm buffers
 `linux/Gpu.kt` only switches guest apps to the GPU (`Proot.graphicsEnv`)
 after a check passes (vulkaninfo finds PanVK or Turnip, eglinfo gets zink),
 and checks again after every system update; if that fails, the ICD manifest
-is removed and apps render in software (llvmpipe). Software mode sets `VK_ICD_FILENAMES` and `VK_DRIVER_FILES` to a manifest
-that is never created, so the loader does not scan the default ICD
-directories. The loader prefers `VK_DRIVER_FILES`, so turning the GPU on
+is removed and apps render in software (llvmpipe). Software mode sets `LIBGL_ALWAYS_SOFTWARE=1`, and `VK_ICD_FILENAMES` and `VK_DRIVER_FILES` to
+lavapipe's manifest alone (`LAVAPIPE_ICD`), so the loader does not scan the default ICD
+directories and a GPU driver left behind can't be picked, while Vulkan apps still run on the CPU. The loader prefers `VK_DRIVER_FILES`, so turning the GPU on
 sets both names to the real manifest. The check unsets the software values
 before it exports those. Settings offers a
 retry. One app can opt out with `GALLIUM_DRIVER=llvmpipe app`. Terminal apps
@@ -134,11 +161,11 @@ reach existing installs without breaking them. There are four mechanisms:
   change what a step does on existing installs, give it a new id, for example
   `packages-1` → `packages-2` after changing the package list. A fresh install
   runs every step in the background, with progress in settings › linux and
-  the notification. After an update, new offline steps run before Linux
+  the notification. After an update, new offline steps before the first pending network step run before Linux
   starts, and steps that need the network run in the background. Their progress and failures show in settings, and they retry on
   the next start.
 - **Launcher-provided files** (`upgrade/ManagedFiles.kt`): shims, desktop
-  entries, default configs, default widgets. Every file written is recorded
+  entries, default configs, default widgets, the style defaults and the widget docs. Every file written is recorded
   with its hash: the launcher's own (default widgets) in
   `files/launcher-managed.json`, the guest's in `files/managed.json`, which
   only syncs while Linux is installed and is forgotten with it.
@@ -174,18 +201,22 @@ asks GitHub's releases API instead (at most hourly) and "update" opens the
 release page. Installs made by an F-Droid client never ask; F-Droid updates
 them.
 
-Pinned versions: `ThemeStore.OMARCHY_REF` (the Omarchy commit) and
-`CLIAMP_VERSION` in `Bootstrap.kt`. Changing the first makes every install
+Pinned versions: `ThemeStore.OMARCHY_REF` (the Omarchy commit) with
+`ThemeStore.BACKGROUNDS_REF` (the omarchy-themes-backgrounds commit, where the
+themes' backgrounds live since Omarchy 4.6), and `CLIAMP_VERSION` in
+`Bootstrap.kt`. Changing either of the first two makes every install
 download the new themes on its next start (`ThemeStore.ensureRelease`, with or
 without Linux); rerun `scripts/fetch-theme-colors.sh` with it, since first run
 fetches only the picked theme's colors and first background by the names that
 script bundles, and the download fetches the files it lists in
 `assets/omarchy-files.txt` one by one (about 80 MB, where the repo's tarball
-is 180), keeping what arrived across interrupted attempts. Changing the second updates Linux installs through the steps
+is 180), keeping what arrived across interrupted attempts. Changing `CLIAMP_VERSION` updates Linux installs through the steps
 above.
 
-Guest processes die with the app (`--kill-on-exit`), so the Wayland protocol,
-the socket and the guest environment carry no state across an update.
+Guest processes die with the app, so the Wayland protocol, the socket and the
+guest environment carry no state across an update. A guest command's leftover
+children die when it exits (`--kill-on-exit`), except an app's, whose command
+may only start it (`Proot.process`, `Runtime.launchApp`).
 
 Settings › Linux can stop an installed Linux (`Runtime.stopLinux`): every
 guest process is killed, the foreground service goes, and `Proot.process`
@@ -195,7 +226,7 @@ the bridges stay up, and whatever needs Linux opens its settings.
 
 ## Speech
 
-`ui/voice/Speech.kt` turns speech into text for Voice, the prompt bar and
+`voice/Speech.kt` turns speech into text for Voice, the prompt bar and
 widgets' dictation. It listens with Parakeet (`Parakeet.kt`) when the user has
 downloaded it in the voice settings and the language is one of its 25;
 otherwise with the phone's recognizer: Google's on-device one first, then the
@@ -204,9 +235,39 @@ Parakeet TDT 0.6B v3 run by sherpa-onnx on the CPU: the launcher records the
 microphone itself, Silero VAD splits phrases and each is decoded whole, with
 the unfinished phrase decoded again for the live text. `ParakeetModel.kt`
 downloads its 670 MB (resumable, SHA-256 checked) into `noBackupFilesDir`.
-sherpa-onnx isn't on Maven: `app/build.gradle.kts` fetches its release AAR
-into the gitignored `app/libs`. The model loads on a tap with the microphone
+sherpa-onnx isn't on Maven: `scripts/fetch-sherpa.sh` builds its AAR from
+source into the gitignored `app/libs`, linked against onnxruntime's Android
+release. The model loads on a tap with the microphone
 already open, and stays loaded while Voice is in sight.
+
+## Two builds
+
+The app has two build flavors. `foss` (GitHub releases, F-Droid, the default)
+may do what Google Play doesn't allow: it asks for permissions Play restricts,
+like the call log. `play` is what goes on the Play Store. Apart from the
+updater (see Updates), both builds run the same code:
+
+- **The manifest decides.** A permission only the foss build has goes in
+  `app/src/foss/AndroidManifest.xml`, which Gradle merges over the main one.
+  Code checks `context.declares(permission)` (`system/Permissions.kt`) and does
+  without it when it isn't declared. Code never checks the flavor
+  (`BuildConfig.FLAVOR` is only for announcements aimed at one build).
+- **Play's permissions are listed.** `app/play-permissions.txt` lists every
+  permission the play build asks for, libraries' included.
+  `checkPlay<Variant>Permissions` compares it with the merged manifest and fails
+  `assemble`, `bundle` and `lint` of a play variant when they differ, so a
+  restricted permission can't reach Play by mistake. A change to that file is a
+  change to the Play listing's permissions.
+- **Widgets are the same in both.** Widgets move between the builds through the
+  store, so OWL and its level don't change between them. What the play build
+  can't do shows up as data that isn't there (`android.calls`' `log` is
+  false), the way a permission the user refused does. The widget docs say
+  which fields only the foss build fills.
+- **Settings follow the manifest.** The permissions screen shows a row only for
+  a permission the build declares.
+
+A flavor-specific class (`app/src/foss` and `app/src/play`) is only for code
+the other build can't ship, like Play's closed-source update library.
 
 ## Where to change what
 
@@ -231,7 +292,9 @@ they cover, in `owl/src/test` or `app/src/test`.
   a warning to `market/Review.kt` so store reviewers check the widget, and
   update the privacy policy (`store/omalauncher.txt`). A new Android
   permission is asked through `ui/AskPermission.kt` and listed on the
-  permissions screen (`ui/settings/PermissionsScreen.kt`).
+  permissions screen (`ui/settings/PermissionsScreen.kt`). It goes in
+  `app/play-permissions.txt` too, or, if Play restricts it, in
+  `app/src/foss/AndroidManifest.xml` only (see Two builds).
 - **A stock widget** (`assets/widgets/*.owl`): these are `Seeded` files, so
   an edit reaches every install that hasn't changed its copy. Raise the
   `version` in its `meta { }` and keep its `strings { }` sets in every app language.

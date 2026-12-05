@@ -39,5 +39,4 @@ widget "weather" {
   within it, use a state and `if`: `state tab = "hours"`, buttons that set it, and
   `if tab == "hours" { ... } else { ... }`.
 
-Screens are for showing more, not for building apps: there's no navigation between screens, no
-lists that load as they scroll, and only the nodes above (no maps, web pages or video).
+Screens are for showing more, not for building apps: there's no navigation between screens, and only the nodes above (no maps, web pages or video).

@@ -19,12 +19,20 @@ fastlane needs the Play service-account key at `fastlane/play-store-key.json`
 
 ```sh
 ./scripts/fetch-proot.sh                  # jniLibs aren't in git; a release build fails without them
+./scripts/fetch-ghostty-vt.sh             # omaterminal's engine; without it the build has foot only
+JAVA_HOME=<JDK 17> ./scripts/fetch-sherpa.sh  # voice's sherpa-onnx; the app doesn't build without it
 bundle exec fastlane android metadata     # listing text and images only
 bundle exec fastlane android internal     # build + upload to internal testing
 bundle exec fastlane android promote      # internal -> production
 bundle exec fastlane android deploy       # build + upload straight to production
 git tag v<versionName> && git push origin v<versionName>
 ```
+
+Before `deploy` or `promote`, run `scripts/release-smoke.sh <adb serial>` with the release APK
+(`./gradlew :app:assembleFossRelease`) on a phone or emulator whose install has Linux, a coding
+agent and settings changed from their defaults. It cold-starts the build many times in several
+languages and fails on a crash. A debug build is not enough: 1.9.0's startup crash only showed
+in a release build with Linux and an agent, in a language Parakeet knows.
 
 The tag starts `.github/workflows/release.yml`: it runs the tests, builds the
 signed APK and attaches it to a GitHub release with `SHA256SUMS` and the R8
@@ -37,9 +45,9 @@ retraces Play crashes (the workflow builds the play AAB for it; the same commit
 gives the same mapping as the one fastlane uploaded). A trace's `r8-map-id`
 matches the `# pg_map_id` at the top of the right one.
 
-Bump `versionCode` for every upload and add its changelog. Add the release's
-most important changes to `CHANGELOG.md` as they land under "Unreleased", and
-retitle that section with the version when releasing.
+Bump `versionCode` for every upload and add its changelog. When releasing, add the
+release's most important changes, from the commits since the last one, to
+`CHANGELOG.md` under "Unreleased", and retitle that section with the version.
 
 ## Store assets
 

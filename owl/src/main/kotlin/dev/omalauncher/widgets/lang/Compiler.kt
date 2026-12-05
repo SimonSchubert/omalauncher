@@ -3,37 +3,21 @@ package dev.omalauncher.widgets.lang
 import java.util.Base64
 import kotlin.reflect.KMutableProperty0
 
-/**
- * Checks a parsed widget and compiles it: names resolve to slots, expressions
- * become closures with constants folded, and every node and property is
- * validated here so the renderer never sees a malformed tree.
- */
 class Compiler private constructor(
     private val ast: WidgetAst,
-    /** The file, to quote a value in a warning. */
     private val src: String,
-    /** The language `strings` and `lang()` give, like en or id: the phone's, unless a check asks for another. */
     private val language: String,
 ) {
     companion object {
         const val MAX_NODES = 500
 
-        /** A screen has more room than a tile, so it gets its own, larger limit. */
         const val MAX_SCREEN_NODES = 1000
 
-        /**
-         * The language version this compiler implements. Widgets that need a
-         * newer one declare it, `meta { owl: 2 }`, and older launchers say so
-         * instead of failing on what they don't know. Bump it with every
-         * addition a widget could depend on: nodes, properties, builtins.
-         */
-        const val LEVEL = 25
+        const val LEVEL = 30
         private const val MAX_ASSET_BYTES = 2 shl 20
 
-        /** Pages as far out as a file can ask for; past Int's range, the pages either side of them would wrap. */
         private const val MAX_PAGE = 1000
 
-        /** An app icon is a shape or two drawn in SVG, not a picture. */
         private const val MAX_ICON_CHARS = 16 * 1024
 
         fun compile(
@@ -43,46 +27,32 @@ class Compiler private constructor(
             try {
                 Compiler(Parser.parse(src), src, language).program()
             } catch (e: StackOverflowError) {
-                // `((((...` or `1+1+1+...` thousands deep: parsing and compiling recurse per level.
                 throw CompileError("too deeply nested", 0)
             }
 
-        /** Whether Linux is installed and running, for widgets with `optional` sources. Shadowable like [TILE]. */
         const val LINUX = "linux"
 
-        /** Prefixes an `optional` source's command in [Program.commands], so a reviewer (and the store) can tell. */
         const val IF_LINUX = "if Linux is installed: "
 
-        /** Where a command has an sh(...) value, as [Program.commands] lists it. */
         const val VALUE = "‹value›"
 
-        /** Where a command has a number, which can't be anything but digits, a dot and a sign. */
         const val NUMBER = "‹number›"
 
         private const val MAX_SHAPES = 8
 
-        /** Each Browser is a web view of its own: a tile has room for two. */
         private const val MAX_BROWSERS = 2
 
-        /** Texts [shaderTexts] gives at most for one Shader: a few picked between, not every combination of many. */
         private const val MAX_SHADER_TEXTS = 64
 
         private val TIME_WORD = Regex("""\btime\b""")
 
-        /** Whether a Shader's code reads its `time` uniform: only then does it need a frame clock. */
         fun shaderReadsTime(code: String) = TIME_WORD.containsMatchIn(code)
 
-        /** The names of a Shader's `uniform shader name;` lines, the images it samples (owl 22). */
         fun shaderImages(code: String): Set<String> = SHADER_IMAGE_RE.findAll(code).map { it.groupValues[1] }.toSet()
 
-        /**
-         * A URL's scheme, host and port, written out so no value can send it elsewhere: what a secret is bound to. No
-         * `user@` before the host to hide where it goes, and the host ends where the text does or at a `/`, `?` or `#`.
-         */
         private val FIXED_HOST = Regex("""^(https?|wss?)://[A-Za-z0-9.-]+(:[0-9]+)?(?=[/?#]|$)""")
     }
 
-    /** Compile-time mirror of an [Env] frame. Only the first [visible] names resolve (lets see earlier lets only). */
     private class Scope(
         val parent: Scope?,
         val names: List<String>,
@@ -103,22 +73,16 @@ class Compiler private constructor(
     private val slots = HashMap<String, Int>()
     private val states = HashSet<String>()
 
-    /** States declared `secret`: read only where [secretOk] says. */
     private val secrets = HashSet<String>()
 
-    /** True while compiling what a secret may go into: a request's headers and body, or a check that it's set. */
     private var secretOk = false
 
-    /** While compiling a request's URL, where a secret goes only as `enc(token)`. */
     private var inUrl = false
 
-    /** The secrets a request being compiled sends, see [request]. */
     private var sent: HashSet<String>? = null
 
-    /** Each secret's servers, as `https://host:port`: it's kept only while the file sends it to these. */
     private val secretHosts = HashMap<String, MutableSet<String>>()
 
-    /** Compiles [f] with [flag] set, as it was again after. */
     private inline fun <T> setting(
         flag: KMutableProperty0<Boolean>,
         f: () -> T,
@@ -134,19 +98,12 @@ class Compiler private constructor(
 
     private fun <T> withSecrets(f: () -> T): T = setting(::secretOk, f)
 
-    /** Compiles [f], part of a request's URL, where a secret may go as `enc(token)`. */
     private fun <T> inRequestUrl(f: () -> T): T = setting(::inUrl, f)
 
-    /**
-     * Whether text put together now waits for each value in it: a URL, a command or an image's src with a value still
-     * loading is null, and waits, rather than asked for with "…" in it (`?days=${int(days)}` sent `days=…`).
-     */
     private var wholeOnly = false
 
-    /** Compiles [f], what a request asks for, with [wholeOnly] set. */
     private fun <T> whole(f: () -> T): T = setting(::wholeOnly, f)
 
-    /** Compiles [f] with secrets readable, but not sent: `token == null` only says whether it's set. */
     private fun <T> checking(f: () -> T): T {
         val was = sent
         sent = null
@@ -157,10 +114,6 @@ class Compiler private constructor(
         }
     }
 
-    /**
-     * Compiles a request's URL, headers and body in [f], and binds the secrets they send to the servers written out at
-     * the start of its [url], so an edit that sends a secret elsewhere loses it (see [Program.secretHosts]).
-     */
     private fun <T> request(
         url: Expr,
         scope: Scope,
@@ -181,14 +134,12 @@ class Compiler private constructor(
         }
     }
 
-    /** The servers a request to [e] goes to, each written out at the start of a way it can turn out, for the secret [name]. */
     private fun servers(
         e: Expr,
         s: Scope,
         name: String,
     ): List<String> {
         if (e is Expr.Cond) return servers(e.a, s, name) + servers(e.b, s, name)
-        // A URL that's null pauses its source: it goes nowhere.
         if (reviewed(e, s) == Null) return emptyList()
         val host = server(e, s) ?: fail("$name is a secret, so the server it goes to is written out: \"https://api.example.com/…\", not a value", e.pos)
         if (host.startsWith("http://")) fail("$name is a secret, so it goes only to an https:// server, where nothing on the way can read it", e.pos)
@@ -196,21 +147,15 @@ class Compiler private constructor(
         return listOf(host)
     }
 
-    /** The scheme, host and port [e] starts with as fixed text ([FIXED_HOST]); null when a value can change them. */
     private fun server(
         e: Expr,
         s: Scope,
     ): String? {
         val whole = constText(e, s)
         val start = whole ?: constantStart(e, s)
-        // Where the text gives way to a value, the host has to have ended first: "https://api.x${v}" could go anywhere.
         return FIXED_HOST.find(start)?.takeIf { whole != null || it.range.last + 1 < start.length }?.value?.lowercase()
     }
 
-    /**
-     * A request's URL, checked and listed for review as "[what] <url>". A secret may go into it only as `enc(token)`,
-     * for an API that takes its key in the query.
-     */
     private fun requestUrl(
         what: String,
         name: String,
@@ -221,7 +166,6 @@ class Compiler private constructor(
             val url = whole { ex(e, scope) }
             val schemes = if (name == "ws") listOf("ws://", "wss://") else listOf("http://", "https://")
             (url.const as? Str)?.v?.let { v -> if (schemes.none { v.startsWith(it) }) fail("$name takes a ${schemes.joinToString(" or ")} URL", e.pos) }
-            // Like a command's sh(...) values: listed by shape when the host is fixed and each value is enc(...) or a number.
             listUrl(what, e, url, scope)
             url
         }
@@ -231,63 +175,42 @@ class Compiler private constructor(
     private val commands = LinkedHashSet<String>()
     private val warnings = LinkedHashSet<String>()
 
-    /** What `str.x` names, from [Decl.Strings]: the phone's language's, or en's where it has none; null without strings. */
     private var texts: Map<String, Expr>? = null
 
-    /** The commands that are fixed text, so their programs can be read off them. */
+    private var textsRtl = false
+
     private val scripts = LinkedHashSet<String>()
 
-    /** Runs anything in the guest: a cmd or stream source, a Terminal, or a run, terminal or app action. */
     private var guest = false
     private var animated = false
     private var terminal = false
     private var browser = false
-    /** Each text a Shader's code can be, null for one worked out while the widget runs. */
     private val shaders = ArrayList<String?>()
 
-    /** Browsers so far, against [MAX_BROWSERS]. */
     private var browsers = 0
 
-    /** Where the first web(...) is, checked against [browser] once every node is compiled. */
     private var webAt: Int? = null
 
-    /**
-     * Inside a `for` or a component's body: what's written there once is drawn as many times as it's used, every copy
-     * the same node. A Browser can't go there: its page belongs to the node, so the copies would close each other's.
-     */
     private var repeated = 0
     private var nodes = 0
     private var maxNodes = MAX_NODES
 
-    /** Whether nodes being compiled are the screen's (true) or the tile's (false); null in components, which can go in either. */
     private var inScreen: Boolean? = null
 
-    /** A face: it runs under the navigation bar, so its nodes may read `screenInset`. Known from the file's first word, so its lets and components see it too. */
     private val isFace = ast.kind == OwlKind.Face
 
-    /** A face with `edge: true`, which runs under the status bar and a cutout and may read how much they cover. Known up front, like [isFace]. */
     private val edgeFace = isFace && ast.body.props.any { p -> p.name == "edge" && ((p.value as? Expr.Lit)?.value as? Bool)?.v == true }
 
-    /** Where a handler calls screen() or close(), which need a screen { } block. */
     private var screenAction: Int? = null
 
-    /**
-     * Compiling a handler or a state's first value, which run once when they run: the only places a
-     * value may come out different each time, as random() does. A let or a property re-reads its
-     * value whenever what it reads changes, and would jump.
-     */
     private var chance = false
 
-    /** Where a handler calls screen(), which an app has no use for. */
     private var openScreen: Int? = null
 
-    /** While a scene's body is compiled: it holds model(...) calls, and only it does. */
     private var inScene = false
 
-    /** While [reviewed] works out a command or URL: lets read as values again, not as what they folded to. */
     private var reviewing = false
 
-    /** The newest feature used, from [SINCE], and where: the widget must declare at least its version. */
     private var needs: Triple<Int, String, Int>? = null
 
     private fun since(
@@ -307,17 +230,14 @@ class Compiler private constructor(
 
     private fun program(): Program {
         val body = ast.body
-        // Checked first: a newer widget likely uses nodes this launcher doesn't know, and would fail confusingly below.
         val levelField = body.decls.filterIsInstance<Decl.Meta>().flatMap { it.fields }.firstOrNull { it.name == "owl" }
         val level = levelField?.let { constant(it.value, "meta values").num()?.toInt() ?: fail("owl: takes a number, like owl: 1", it.pos) } ?: 1
         if (level > LEVEL) fail("this widget needs owl $level; the launcher supports up to $LEVEL, so update the launcher", levelField!!.pos)
         if (body.animations.isNotEmpty()) fail("animate belongs inside a node", body.animations[0].pos)
-        // An app, a panel, keys and the strip check their own (onBack, onSubmit).
         if (ast.kind == OwlKind.Widget || isFace) {
             for (h in body.handlers) if (h.name != "onTap") fail("a ${ast.kind.word} only takes onTap at the top level", h.pos)
         }
 
-        // Sources, state and assets first: lets and components may use any of them.
         for (d in body.decls) {
             if (d !is Decl.Meta && d !is Decl.Trigger && d.name in slots) fail("'${d.name}' is already declared", d.pos)
             when (d) {
@@ -356,7 +276,6 @@ class Compiler private constructor(
                 is Decl.Meta, is Decl.Requires, is Decl.Trigger -> {}
             }
         }
-        // After every declaration, so a trigger can read lets declared below it.
         val triggers = body.decls.filterIsInstance<Decl.Trigger>().map(::trigger)
 
         val props = body.props.associateBy { it.name }
@@ -365,8 +284,6 @@ class Compiler private constructor(
         if (ast.kind == OwlKind.App) return app(body, meta, level, requires, globals.map { it!! }, triggers)
         if (ast.kind == OwlKind.Panel) return panel(body, meta, level, requires, globals.map { it!! }, triggers)
         if (ast.kind == OwlKind.Keybar || ast.kind == OwlKind.Strip) return bar(body, meta, level, requires, globals.map { it!! }, triggers)
-        // A face is a widget that fills a home page of its own, the whole screen: it gets a screen's room, and
-        // has no tile's size.
         val allowed = if (isFace) FACE_PROPS else WIDGET_PROPS
         for (p in body.props) {
             if (p.name !in allowed) fail("unknown ${ast.kind.word} property '${p.name}' (${allowed.joinToString()})", p.pos)
@@ -385,17 +302,13 @@ class Compiler private constructor(
         val onTap = body.handlers.firstOrNull()?.let { handler(it, root) }
         if (screen == null) screenAction?.let { fail("screen() and close() need a screen { } block in the widget", it) }
         val background = props["background"]?.let { if (gradient(it.value)) since(GRADIENT_BACKGROUND, it.pos); ex(it.value, root) }
-        // Whether the status bar stays over a face, read as it changes: a face can hide it for a game and bring it back.
         val statusBar = props["statusBar"]?.let { ex(it.value, root) }
-        // Whether the home screen holds still around the tile, read as it changes: a game holds it while it's played. A
-        // constant would hold it whenever the page shows, so it has to be something that changes, like a state.
         val lock =
             props["lock"]?.let { p ->
                 since(HOME_LOCK, p.pos)
                 ex(p.value, root).also { if (it.const != null) fail("lock holds the home screen still while what it says is true, so it's something that changes, like lock: playing, not a fixed value", p.pos) }
             }
         val fps = props["fps"]?.let(::frameRate)
-        // Drawn under the status bar and a camera cutout: fixed in the file, since the whole face moves when it changes.
         val edge =
             props["edge"]?.let { p ->
                 since(FACE_EDGE, p.pos)
@@ -407,6 +320,7 @@ class Compiler private constructor(
             name = ast.name ?: "widget",
             meta = meta,
             level = level,
+            rtl = level >= RTL_LEVEL && textsRtl,
             size = props["size"]?.let { cells(it) },
             statusBar = statusBar,
             lock = lock,
@@ -414,7 +328,6 @@ class Compiler private constructor(
             edge = edge,
             kind = ast.kind,
             minSize = props["minSize"]?.let { cells(it) } ?: (1 to 1),
-            // A face goes left of page 1 by default: 0, and -1, -2, ... further left. A tile never does.
             page = props["page"]?.let { constInt(it) }?.let { if (isFace) it.coerceIn(-MAX_PAGE, MAX_PAGE) else it.coerceIn(1, MAX_PAGE) } ?: if (isFace) 0 else 1,
             order = props["order"]?.let { constInt(it) } ?: 0,
             padding = props["padding"]?.let { constant(it.value, "padding").num() } ?: 12.0,
@@ -439,18 +352,11 @@ class Compiler private constructor(
         )
     }
 
-    /** Declared, so a launcher too old for a feature says "update the launcher" instead of failing on an unknown name. */
-    /** Checks what can only be told once the whole file is compiled: the level it declares, and a web(...) with no page to steer. */
     private fun finish(level: Int) {
         needs?.let { (v, feature, pos) -> if (level < v) fail("$feature needs owl $v: add meta { owl: $v }", pos) }
         webAt?.let { if (!browser) fail("web(...) steers this file's Browser, and it has none: add Browser { url: \"https://host/page\" }", it) }
     }
 
-    /**
-     * `fps:`, how many frames a second the file's `time` animation needs, read as it changes: a pet that only
-     * blinks and breathes needs a few, and its hop after a tap more. A fixed number is checked here; one worked out
-     * as it runs is kept from 1 to [MAX_FPS] (see Program.fps).
-     */
     private fun frameRate(p: Prop): Ev {
         since(FRAME_RATE, p.pos)
         val e = ex(p.value, root)
@@ -459,10 +365,6 @@ class Compiler private constructor(
         return e
     }
 
-    /**
-     * An app: the file is a screen of its own, opened from the app drawer, so its nodes are the screen's and
-     * there's no tile, no place on a page, and no screen { } inside it.
-     */
     private fun app(
         body: Body,
         meta: Map<String, Value>,
@@ -473,14 +375,11 @@ class Compiler private constructor(
     ): Program {
         since("app \"…\" { }", 0)
         for (p in body.props) if (p.name !in setOf("title", "icon", "back", "edge", "statusBar", "fps")) fail("an app only takes title, icon, back, edge, statusBar and fps (no size or page: it isn't a tile)", p.pos)
-        // Whether the status bar stays over the app, read as it changes, as on a face.
         val statusBar = body.props.firstOrNull { it.name == "statusBar" }?.let { since(APP_STATUS_BAR, it.pos); ex(it.value, root) }
-        // Drawn under the navigation bar: fixed in the file, since the whole view moves when it changes.
         val edge =
             body.props.firstOrNull { it.name == "edge" }?.let { p ->
                 ((p.value as? Expr.Lit)?.value as? Bool)?.v ?: fail("edge is true or false, not an expression", p.pos)
             } ?: false
-        // The drawer draws it before the app runs, so it's fixed in the file, not an expression: an SVG, or an asset's image.
         val iconProp = body.props.firstOrNull { it.name == "icon" }
         val iconImage =
             (iconProp?.value as? Expr.Name)?.let { n ->
@@ -496,7 +395,6 @@ class Compiler private constructor(
                 svg
             }
         body.handlers.firstOrNull { it.name != "onBack" }?.let { fail("handlers go on the nodes inside an app; only onBack goes at its top", it.pos) }
-        // Back goes up a level inside the app while `back` is true, and closes it otherwise.
         val backProp = body.props.firstOrNull { it.name == "back" }
         val onBackHandler = body.handlers.firstOrNull { it.name == "onBack" }
         if ((backProp == null) != (onBackHandler == null)) {
@@ -509,7 +407,6 @@ class Compiler private constructor(
         val tree = items(body.items, root, Children.UI)
         if (tree.isEmpty()) fail("an app needs at least one node, like Text { text: \"hi\" }", 0)
         openScreen?.let { fail("screen() opens a widget's screen { }; an app is open already, and close() closes it", it) }
-        // Before the level check, which counts what they use.
         val title = body.props.firstOrNull { it.name == "title" }?.let { ex(it.value, root) }
         val back = backProp?.let { ex(it.value, root) }
         val onBack = onBackHandler?.let { handler(it, root) }
@@ -519,6 +416,7 @@ class Compiler private constructor(
             name = ast.name ?: "app",
             meta = meta,
             level = level,
+            rtl = level >= RTL_LEVEL && textsRtl,
             globals = globals,
             screen = tree,
             screenTitle = title,
@@ -545,11 +443,6 @@ class Compiler private constructor(
         )
     }
 
-    /**
-     * A panel: the file is a view of its own, which a swipe up (the app drawer) or down on home opens, picked in
-     * gesture settings. The launcher draws the backdrop and moves it with the finger; the prompt bar stays under a
-     * panel opened by swiping up, and `query` is its text. No title, icon or frame: its nodes are the whole of it.
-     */
     private fun panel(
         body: Body,
         meta: Map<String, Value>,
@@ -574,7 +467,6 @@ class Compiler private constructor(
         openScreen?.let { fail("screen() opens a widget's screen { }; a panel is open already, and close() closes it", it) }
         val onSubmit = body.handlers.firstOrNull { it.name == "onSubmit" }?.let { handler(it, root) }
         val onKey = body.handlers.firstOrNull { it.name == "onKey" }?.let { since("onKey", it.pos); handler(it, root) }
-        // Before the level check, which counts what it uses.
         val enter = body.props.firstOrNull { it.name == "enter" }?.let { ex(it.value, root) }
         val opacity =
             body.props.firstOrNull { it.name == "opacity" }?.let {
@@ -584,7 +476,6 @@ class Compiler private constructor(
                 if (n != null && n !in 0.0..1.0) fail("a panel's opacity is from 0 (home shows through) to 1 (solid)", it.pos)
                 e
             }
-        // Whether opening the drawer raises the keyboard, so search is ready; fixed in the file, like a face's edge.
         val keyboard =
             body.props.firstOrNull { it.name == "keyboard" }?.let {
                 since(PANEL_KEYBOARD, it.pos)
@@ -596,6 +487,7 @@ class Compiler private constructor(
             name = ast.name ?: "panel",
             meta = meta,
             level = level,
+            rtl = level >= RTL_LEVEL && textsRtl,
             globals = globals,
             screen = tree,
             onSubmit = onSubmit,
@@ -613,17 +505,12 @@ class Compiler private constructor(
             programs = scripts.flatMap(ShellWords::programs).toSortedSet(),
             animated = animated,
             terminal = terminal,
+            shaders = shaders,
             nodeCount = nodes,
             kind = ast.kind,
         )
     }
 
-    /**
-     * A bar the launcher puts in a place of its own, as tall as its nodes: the extra keys over the soft keyboard while
-     * typing in a terminal (`keybar`), or the strip of apps above home's prompt bar (`strip`, owl 24). Its nodes are the
-     * whole file. The launcher keeps the key bar from taking focus, so the keyboard stays up; `pressKey(...)` and
-     * `latch(...)` reach the terminal.
-     */
     private fun bar(
         body: Body,
         meta: Map<String, Value>,
@@ -654,6 +541,7 @@ class Compiler private constructor(
             name = ast.name ?: ast.kind.word,
             meta = meta,
             level = level,
+            rtl = level >= RTL_LEVEL && textsRtl,
             globals = globals,
             screen = tree,
             triggers = triggers,
@@ -665,12 +553,12 @@ class Compiler private constructor(
             programs = scripts.flatMap(ShellWords::programs).toSortedSet(),
             animated = animated,
             terminal = terminal,
+            shaders = shaders,
             nodeCount = nodes,
             kind = ast.kind,
         )
     }
 
-    /** The screen { } block: its nodes, and its title if it sets one. */
     private fun screen(n: Item.Node): Pair<List<WNode>, Ev?> {
         since("screen", n.pos)
         val body = n.body
@@ -695,11 +583,6 @@ class Compiler private constructor(
         return globals.size - 1
     }
 
-    /**
-     * Lists a command for the reviewer, and its text for [scripts]. Fixed text as it is; put together while
-     * the widget runs, its [shapes] when every value goes in through sh(...) where quoting holds, and
-     * "[what] built from widget values" when one doesn't: then it could run anything.
-     */
     private fun listCommand(
         e: Expr,
         ev: Ev,
@@ -712,32 +595,46 @@ class Compiler private constructor(
             commands += prefix + it
             return
         }
-        val shapes = shapes(e, s)?.takeIf { it.all(ShellWords::quotable) }
+        val shapes =
+            runningBranches(e, s)
+                .flatMap { shapes(it, s) ?: return built(prefix, what) }
+                .distinct()
+                .takeIf { it.size <= MAX_SHAPES && it.all(ShellWords::quotable) }
         if (shapes == null) {
             commands += "$prefix$what built from widget values"
             return
         }
         for (shape in shapes) {
-            // For ShellWords, a value is a word it skips, like a variable.
             scripts += shape.replace(VALUE, "\"\$v\"").replace(NUMBER, "0")
             commands += prefix + shape
         }
     }
 
-    /**
-     * What [e] can turn out as, one string per way, with each sh(...) as [VALUE] and each number as
-     * [NUMBER]. Null when a value goes in any other way, or there are more than [MAX_SHAPES].
-     */
+    private fun built(
+        prefix: String,
+        what: String,
+    ) {
+        commands += "$prefix$what built from widget values"
+    }
+
+    private fun runningBranches(
+        e: Expr,
+        s: Scope,
+    ): List<Expr> =
+        when {
+            e is Expr.Cond -> runningBranches(e.a, s) + runningBranches(e.b, s)
+            reviewed(e, s) == Null -> emptyList()
+            else -> listOf(e)
+        }
+
     private fun shapes(
         e: Expr,
         s: Scope,
         value: String = "sh",
     ): List<String>? {
         reviewed(e, s)?.let { c ->
-            // A URL that's null pauses its source: no shape.
             return if (c is Str || c is Num) listOf(c.toString()) else if (c == Null && value == "enc") emptyList() else null
         }
-        // Capped at each step: "${a ? "x" : "y"}" twenty times over would otherwise be millions of strings.
         fun capped(l: List<String>) = l.distinct().takeIf { it.size <= MAX_SHAPES }
 
         fun join(
@@ -750,25 +647,18 @@ class Compiler private constructor(
                 is Expr.Binary -> if (e.op == "+") join(shapes(e.a, s, value) ?: return null, shapes(e.b, s, value) ?: return null) else null
                 is Expr.Cond -> capped((shapes(e.a, s, value) ?: return null) + (shapes(e.b, s, value) ?: return null))
                 is Expr.Call -> if (e.name == value) listOf(VALUE) else if (e.name in NUMBERS) listOf(NUMBER) else null
-                // A top-level let that is fixed text: `let api = "https://..."` and then "${api}/x".
                 is Expr.Name -> constText(e, s)?.let { listOf(it) }
                 else -> null
             }
         return out?.let(::capped)
     }
 
-    /**
-     * A Browser's url: a page from the web, at a host written out in the file, so the review can list it as
-     * "browser GET <url>" the way it lists http(...). https only: file:, content:, javascript: and data: say
-     * where a file is or run code, and http sends the page in the clear. Its values follow the same rule as a
-     * URL's anywhere: enc() around each, and none of them the host.
-     */
+    /** https only: file:, content:, javascript: and data: say where a file is or run code, and http sends the page in the clear. */
     private fun browserUrl(
         e: Expr,
         ev: Ev,
         s: Scope,
     ) {
-        // Each way it can turn out: url: ready ? "https://a.test/" : "https://a.test/start".
         if (e is Expr.Cond) return listOf(e.a, e.b).forEach { browserUrl(it, ex(it, s), s) }
         val whole = constText(e, s)
         val start = whole ?: constantStart(e, s)
@@ -776,7 +666,6 @@ class Compiler private constructor(
         if (start.isNotEmpty() && !start.startsWith("https://")) {
             fail("a Browser loads pages from the web, so https:// only: not file:, content:, javascript: or data:", e.pos)
         }
-        // A page that's null loads nothing: nothing to check, and nothing to list.
         if (ev.const == Null) return
         val listed =
             whole?.let { listOf(it) }
@@ -788,17 +677,11 @@ class Compiler private constructor(
         listed.forEach { commands += "browser GET $it" }
     }
 
-    /**
-     * An image src or a sound that is, or starts as, an https URL: it needs owl 8, and it's listed like
-     * http(...), as "[what] GET <url>", or the fixed start of it and "…" when the rest comes from widget
-     * values. A URL that is all a value (one from a source's JSON) can't be known here.
-     */
     private fun webFile(
         e: Expr,
         s: Scope,
         what: String,
     ) {
-        // Each way it can turn out: sound(voice ? "https://..." : null) plays that URL.
         if (e is Expr.Cond) return listOf(e.a, e.b).forEach { webFile(it, s, what) }
         val whole = constText(e, s)
         val start = whole ?: constantStart(e, s)
@@ -809,9 +692,8 @@ class Compiler private constructor(
     }
 
     /**
-     * A `font` that isn't one of the words names a font file: an asset, a file in this system or a URL (owl 10).
-     * One only known at run time, a state's or a source's, needs no level: widgets from before owl 10 pick a
-     * word that way, and below 10 one that turns out to be a file draws in the launcher's font.
+     * A font only known at run time needs no level: widgets from before owl 10 pick a word that way, and below 10 one
+     * that turns out to be a file draws in the launcher's font.
      */
     private fun font(
         e: Expr,
@@ -827,10 +709,6 @@ class Compiler private constructor(
         webFile(e, s, "font")
     }
 
-    /**
-     * The fonts named in a Text's or a Canvas text's spans, `[{text: "a", font: "https://…"}]`: listed and level-checked
-     * like a `font:`. They loaded without either, so a font from any server went unseen in the review.
-     */
     private fun spanFonts(
         e: Expr,
         s: Scope,
@@ -843,7 +721,6 @@ class Compiler private constructor(
         }
     }
 
-    /** The text [e] starts with whatever its values turn out to be: "https://x.test/" for "https://x.test/${id}.svg". */
     private fun constantStart(
         e: Expr,
         s: Scope,
@@ -861,7 +738,6 @@ class Compiler private constructor(
             else -> constText(e, s).orEmpty()
         }
 
-    /** [e]'s text if it's fixed: a literal, a name for a top-level let that is one (`let base = "https://..."`), or "${base}a.svg". */
     private fun constText(
         e: Expr,
         s: Scope,
@@ -871,10 +747,6 @@ class Compiler private constructor(
         return if (c is Str || c is Num) c.toString() else null
     }
 
-    /**
-     * Every text a Shader's code can be, when each is fixed: a literal or a top-level let (`code: print`), joined
-     * (`lib + city`) or picked (`night ? dark : day`); null when any is worked out while the widget runs.
-     */
     private fun shaderTexts(
         e: Expr,
         s: Scope,
@@ -911,9 +783,7 @@ class Compiler private constructor(
             if (!(e is Expr.Call && e.name in setOf("cmd", "stream", "file"))) fail("optional only works on cmd(...), stream(...) and file(...), which need Linux", d.pos)
             since("optional", d.pos)
         }
-        // An optional source's command is listed as one, and doesn't make the widget need Linux.
         val listed = if (d.optional) IF_LINUX else ""
-        // NaN would poll without pause (and a clock would divide by its zero interval).
         val every = d.every?.let { constant(it, "every").num() }?.takeIf { !it.isNaN() }
         val timeout = d.timeout?.let { constant(it, "timeout").num()?.toInt() } ?: 10
         return when {
@@ -958,7 +828,6 @@ class Compiler private constructor(
             e is Expr.Member && (e.e as? Expr.Name)?.name == "android" -> {
                 if (e.name !in ANDROID) fail("unknown android source '${e.name}' (${ANDROID.joinToString()})", e.pos)
                 since("android.${e.name}", e.pos)
-                // Listed with the commands, so the store shows it before anyone installs the widget.
                 if (e.name == "notifications") commands += "read Android notifications (apps, titles and text)"
                 if (e.name == "apps") commands += "read installed Android apps (names, packages and icons)"
                 if (e.name == "recent" || e.name == "strip") commands += "read the recently opened apps"
@@ -966,6 +835,8 @@ class Compiler private constructor(
                 if (e.name == "speech") commands += "listen through the microphone after a tap, and read what you say"
                 if (e.name == "location") commands += "read the phone's approximate location, once you allow it"
                 if (e.name == "calendar") commands += "read events in the phone's calendars, once you allow it"
+                if (e.name == "calls") commands += CALLS_COMMAND
+                if (e.name == "sms") commands += SMS_COMMAND
                 if (e.name == "airpods") commands += AIRPODS_COMMAND
                 if (e.name == "motion") commands += "read how the phone is tilted while it shows"
                 Global.Source(d.name, "android.${e.name}", null, (every ?: 60.0).coerceAtLeast(1.0), false, 0)
@@ -987,7 +858,6 @@ class Compiler private constructor(
             for (n in names) if (!valid.matches(n)) fail("'$n' isn't a valid ${f.name} package name", f.value.pos)
             out.getOrPut(f.name) { mutableListOf() }.addAll(names.filter { it !in out[f.name].orEmpty() })
         }
-        // `pacman: []` asks for nothing, so it mustn't make the widget need Linux.
         return out.filterValues { it.isNotEmpty() }
     }
 
@@ -997,10 +867,6 @@ class Compiler private constructor(
         return Global.Asset(d.name, bytes)
     }
 
-    /**
-     * `strings { en { ... } id { ... } }` as `str`: the set for the phone's language, with en's for any it lacks. A text
-     * that takes values, `items: n => "${n} items"`, isn't in the map: `str.items(count)` applies it where it's called.
-     */
     private fun strings(d: Decl.Strings): Global {
         since(STRINGS_DECL, d.pos)
         val en = d.sets.firstOrNull { it.first == "en" }?.second ?: fail("strings needs en { }: every text in English, which shows where another language has none", d.pos)
@@ -1021,10 +887,10 @@ class Compiler private constructor(
         val mine = d.sets.firstOrNull { it.first == language }?.second.orEmpty().associateBy { it.name }
         val chosen = en.associate { it.name to (mine[it.name] ?: it).value }
         texts = chosen
+        textsRtl = language in RTL_LANGUAGES && d.sets.any { it.first == language }
         return Global.Let(d.name, ex(Expr.MapLit(chosen.filterValues { it !is Expr.Lambda }.toList(), d.pos), root))
     }
 
-    /** Whether [e] is `str`, the file's [Decl.Strings], and not a local of that name. */
     private fun isTexts(
         e: Expr,
         s: Scope,
@@ -1035,7 +901,6 @@ class Compiler private constructor(
         pos: Int,
     ): Expr = texts!![name] ?: fail("strings has no $name; add it to en { }", pos)
 
-    /** `str.items(count)`: the text that takes values, applied to them. */
     private fun textCall(
         e: Expr.Call,
         s: Scope,
@@ -1068,7 +933,6 @@ class Compiler private constructor(
         since(d.kind, d.pos)
         if (d.kind == "every" && (d.expr as? Expr.Name)?.name == "frame") {
             since(EVERY_FRAME, d.pos)
-            // Run by the frame clock, which only runs for an animated widget.
             animated = true
             return Trigger(TriggerKind.FRAME, Ev.of(Null), handler(Handler(d.kind, d.stmts, d.pos), root, listOf("dt")), d.pos)
         }
@@ -1093,10 +957,8 @@ class Compiler private constructor(
         return Trigger(TriggerKind.of(d.kind), expr, handler(Handler(d.kind, d.stmts, d.pos), root, TRIGGER_PARAMS[d.kind].orEmpty()), d.pos, d.first, dictation, each)
     }
 
-    /** The names of the sources that read android.speech: speech(...) needs one, and `on said.final` may type. */
     private val speechSources by lazy { androidSources("speech") }
 
-    /** The names of the sources that read android.[name]. */
     private fun androidSources(name: String) =
         ast.body.decls
             .filterIsInstance<Decl.Source>()
@@ -1117,8 +979,6 @@ class Compiler private constructor(
         }
     }
 
-    // Items
-
     private fun items(
         list: List<Item>,
         scope: Scope,
@@ -1126,7 +986,6 @@ class Compiler private constructor(
     ): List<WNode> {
         val lets = list.filterIsInstance<Item.Let>()
         if (lets.isEmpty()) return list.map { item(it, scope, mode) }
-        // Local lets share one frame; each sees only the ones before it.
         val frame = Scope(scope, lets.map { it.name }, visible = 0)
         val values =
             lets.map { l ->
@@ -1191,7 +1050,6 @@ class Compiler private constructor(
         if (op.group && it.body == null) fail("${c.name}(...) wraps drawing calls: ${c.name}(...) { ... }", c.pos)
         if (!op.group && it.body != null) fail("${c.name}(...) takes no { } body", c.pos)
         for ((k, v) in c.named) if (k !in DRAW_NAMED) fail("unknown option '$k' (${DRAW_NAMED.joinToString()})", v.pos)
-        // A scene's and a model's options are theirs alone, and theirs are only those.
         val own = if (c.name == "scene") SCENE_NAMED else if (c.name == "model") MODEL_NAMED else null
         for ((k, v) in c.named) {
             if (own != null && k !in own) fail("${c.name} takes ${own.joinToString()}, not '$k'", v.pos)
@@ -1241,7 +1099,6 @@ class Compiler private constructor(
         for (p in body.props) {
             if (p.name !in kind.props && p.name !in COMMON) fail("${n.type} has no property '${p.name}' (${(kind.props + COMMON).joinToString()})", p.pos)
             if (p.name in props) fail("'${p.name}' is set twice", p.pos)
-            // On a tile it would raise the keyboard whenever its page shows; in a component the launcher ignores it there.
             if (p.name == "focus" && inScreen == false) fail("focus only works in a screen { }", p.pos)
             since("${n.type}.${p.name}", p.pos)
             if (p.name == "reverse" && body.props.none { it.name == "lazy" }) fail("reverse lists a lazy ${n.type} from its end: add lazy: true", p.pos)
@@ -1288,7 +1145,6 @@ class Compiler private constructor(
                 a.name to ex(a.value, scope)
             }
         since(n.type, n.pos)
-        // A tap outside or Back asks it to close; without a handler for that, nothing could.
         if (n.type == "Popup" && "onDismiss" !in handlers) fail("a Popup needs onDismiss, run when a tap outside it or Back closes it: onDismiss: open = false", n.pos)
         if (n.type == "Terminal") {
             terminal = true
@@ -1303,7 +1159,6 @@ class Compiler private constructor(
         if (n.type == "Browser") {
             browser = true
             if (repeated > 0) fail("a Browser can't go inside a for or a component: its page is the node's, so each copy would close the others'; write it out, two at most", n.pos)
-            // A home tile's or a face's only: elsewhere nothing gives its touches back to home or lets Back reach its history.
             if (inScreen != false || (ast.kind != OwlKind.Widget && ast.kind != OwlKind.Face)) {
                 fail("a Browser goes on a widget's tile or a face, not in a screen { }, an app, a panel, the key bar or the strip", n.pos)
             }
@@ -1314,13 +1169,11 @@ class Compiler private constructor(
             browserUrl(url.value, props.getValue("url"), scope)
         }
         if (n.type == "Image") body.props.firstOrNull { it.name == "src" }?.let { webFile(it.value, scope, "image") }
-        // A shader animates only if its code reads `time`; code that's worked out at run time might.
         if (n.type == "Shader") {
             val code = props["code"]?.const
             body.props.firstOrNull { it.name == "code" }?.let { p ->
                 val texts = shaderTexts(p.value, scope)
                 shaders += texts ?: listOf(null)
-                // An image to sample, or an array uniform: older launchers pass neither.
                 for (t in texts.orEmpty()) {
                     if (SHADER_IMAGE_RE.containsMatchIn(t)) since(SHADER_IMAGE, p.pos)
                     if (SHADER_ARRAY_RE.containsMatchIn(t)) since(SHADER_ARRAY, p.pos)
@@ -1359,7 +1212,6 @@ class Compiler private constructor(
         return WNode.Use(n.type, args, wrapper, c.body, n.pos)
     }
 
-    /** Whether a background is written as a gradient, `linear(...)` or `radial(...)`, or chooses one: they need owl 10 there. */
     private fun gradient(e: Expr): Boolean =
         when (e) {
             is Expr.Call -> e.name == "linear" || e.name == "radial"
@@ -1373,8 +1225,6 @@ class Compiler private constructor(
         e: Expr,
     ): Ev? {
         val options = ENUMS[name] ?: return null
-        // The word, even when a let, state, source or parameter has its name: `align: top` beside
-        // `source top` aligns rows instead of reading (and stringifying) the source in every one.
         if (e is Expr.Name && e.name in options) return Ev.of(Str(e.name))
         return null
     }
@@ -1384,7 +1234,6 @@ class Compiler private constructor(
         scope: Scope,
     ): Ev = enumOrNull(p.name, p.value) ?: ex(p.value, scope)
 
-    /** The handler whose statements are compiling, like onTap; null outside one, as in a trigger. */
     private var handlerName: String? = null
 
     private fun handler(
@@ -1403,16 +1252,18 @@ class Compiler private constructor(
             }
         return Action(params) { env, values ->
             val e = if (params.isEmpty()) env else env.child(*Array(params.size) { values.getOrElse(it) { Null } })
-            // Handlers run from touch events: a failure is reported, never thrown into the UI.
             try {
                 env.host.budget.run { run(e) }
             } catch (x: RuntimeException) {
                 env.host.report("${h.name}: ${x.message ?: x}")
+            } catch (x: StackOverflowError) {
+                env.host.report("${h.name}: too deeply nested")
+            } catch (x: OutOfMemoryError) {
+                env.host.report("${h.name}: out of memory")
             }
         }
     }
 
-    /** Handler statements, in order. A `let` opens a frame that the statements after it in its block see. */
     private fun block(
         stmts: List<Stmt>,
         scope: Scope,
@@ -1423,7 +1274,6 @@ class Compiler private constructor(
             when (st) {
                 is Stmt.Let -> {
                     since(HANDLER_LET, st.pos)
-                    // One name, one meaning: a let named like a state would read as the let but assign the state.
                     if (st.name in slots || lookup(st.name, s) != null) fail("'${st.name}' is already a name here; give the let a name of its own", st.pos)
                     val v = ex(st.value, s)
                     s = Scope(s, listOf(st.name))
@@ -1451,7 +1301,6 @@ class Compiler private constructor(
         return { env -> steps.fold(env) { e, step -> step(e) } }
     }
 
-    /** An assignment or an action. */
     private fun statement(
         s: Stmt,
         scope: Scope,
@@ -1466,7 +1315,6 @@ class Compiler private constructor(
                 }
                 val call = s.value as? Expr.Call
                 if (call?.name == "run") {
-                    // result = run("..."): the output arrives later, when the command finishes.
                     if (call.args.size != 1 || call.named.isNotEmpty()) fail("run takes one command", call.pos)
                     val command = ex(call.args[0], scope)
                     listCommand(call.args[0], command, scope, "run(…)")
@@ -1476,12 +1324,18 @@ class Compiler private constructor(
                 } else if (call?.name == "post") {
                     post(call, scope, slot)
                 } else if (call?.name == "shortcuts") {
-                    // s = shortcuts(key): they load off the main thread, and arrive in the state.
                     if (call.args.size != 1 || call.named.isNotEmpty()) fail("shortcuts takes an app's key", call.pos)
                     since("shortcuts", call.pos)
                     val key = ex(call.args[0], scope)
                     commands += "read an app's shortcuts (the actions its long-press menu offers)"
                     val run: (Env) -> Unit = { env -> env.host.shortcutsInto(key(env).toString(), slot) }
+                    run
+                } else if (call?.name == "paste") {
+                    if (call.args.isNotEmpty() || call.named.isNotEmpty()) fail("paste takes no values: x = paste()", call.pos)
+                    since("paste", call.pos)
+                    if (handlerName !in PASTE_HANDLERS) fail("paste() reads the clipboard, so it works only in onTap or onLongPress, where you ask for it", call.pos)
+                    commands += "read the clipboard when you tap or long-press"
+                    val run: (Env) -> Unit = { env -> env.host.pasteInto(slot) }
                     run
                 } else {
                     val v = ex(s.value, scope)
@@ -1493,30 +1347,26 @@ class Compiler private constructor(
                 val call = s.call as Expr.Call
                 if (call.name == "post") return post(call, scope, null)
                 if (call.name == "send") return send(call, scope)
+                if (call.name == "paste") fail("paste() puts the clipboard's text into a state: pasted = paste()", call.pos)
                 if (call.name == "shortcuts") fail("shortcuts(...) puts an app's shortcuts into a state, when they've loaded: menuShortcuts = shortcuts(a.key)", call.pos)
                 val arity = Builtins.actions[call.name] ?: fail("'${call.name}' isn't an action (${Builtins.actions.keys.joinToString()})", call.pos)
                 if (call.args.size !in arity) fail("${call.name} takes ${arity.first}-${arity.last} values", call.pos)
                 val args = call.args.map { ex(it, scope) }
+                val c = (args.firstOrNull()?.const as? Str)?.v
                 ACTION_WORDS[call.name]?.let { w ->
-                    val c = (args.firstOrNull()?.const as? Str)?.v
                     if (c != null && c !in w.words && !(w.numbers && c.toDoubleOrNull() != null)) fail(w.message, call.pos)
                     w.forms[c]?.let { (arity, usage) -> if (call.args.size !in arity) fail("it's $usage", call.pos) }
-                    // A word newer than its action, like notification("reply"), needs the level it came with.
-                    if ("${call.name}(\"$c\")" in SINCE) since("${call.name}(\"$c\")", call.pos)
                 }
+                if (c != null && "${call.name}(\"$c\")" in SINCE) since("${call.name}(\"$c\")", call.pos)
                 since(call.name, call.pos)
                 if (call.name == "web" && webAt == null) webAt = call.pos
-                // notification(...) with one value or three is a word from owl 13, even when the word isn't written out.
                 if (call.name == "notification" && call.args.size != 2) since("notification(\"action\")", call.pos)
-                // A written-out brightness; one from a value, like a Slider's, can't be told from on and off here.
                 if (call.name == "torch" && (args[0].const is Num || (args[0].const as? Str)?.v?.toDoubleOrNull() != null)) since(TORCH_LEVEL, call.pos)
-                // One from a value counts too: it couldn't run on an older launcher.
                 if (call.name == "haptic" && call.args.isNotEmpty()) since(HAPTIC_STRENGTH, call.pos)
                 if (call.name == "volume" && call.args.size == 2) {
                     (args[1].const as? Str)?.v?.let { if (it !in VOLUME_STREAMS) fail("volume's stream is ${VOLUME_STREAMS.joinToString()}", call.args[1].pos) }
                     since(VOLUME_STREAM, call.pos)
                 }
-                // Both act as the user in other apps: the reviewer sees which a widget does, and with what text.
                 if (call.name == "notification") {
                     when ((args[0].const as? Str)?.v) {
                         "reply" -> commands += "reply to notifications as you: " + ((args[2].const as? Str)?.v ?: "text built from widget values")
@@ -1531,57 +1381,65 @@ class Compiler private constructor(
                 }
                 if (call.name == "typeText") commands += "type into the Linux window you're typing in: " + ((args[0].const as? Str)?.v ?: "text built from widget values")
                 if (call.name == "pickImages") {
-                    // The picker would cover the node before the finger lifts: home then sees a long press under it.
                     if (handlerName == "onPress" || handlerName == "onRelease") fail("pickImages() opens Android's photo picker over the widget, before the finger lifts: put it in onTap", call.pos)
                     commands += "paste images you pick on Android into the Linux window you're typing in"
                 }
                 if (call.name == "speech") {
-                    // It hands what's heard to the source, not back to the handler.
                     if (speechSources.isEmpty()) {
                         fail("speech(...) needs a source to hear with: source said = android.speech, then said.text, or on said.final { ... }", call.pos)
                     }
-                    // Starting may ask for the microphone, over the widget before the finger lifts: home then sees a long press.
                     val word = (args[0].const as? Str)?.v
                     if ((handlerName == "onPress" || handlerName == "onRelease") && word !in SPEECH_ANYWHERE) {
                         fail("speech(\"${word ?: "…"}\") may ask for the microphone over the widget before the finger lifts: start it in onTap", call.pos)
                     }
-                    // The microphone opens only for a touch, never on a timer or a fetched value.
                     if (TriggerKind.entries.any { it.word == handlerName } && word != null && word !in SPEECH_ANYWHERE) fail("speech(\"$word\") works in onTap, not in a trigger; stop and cancel work anywhere", call.pos)
                 }
                 if (call.name == "airpods") commands += AIRPODS_COMMAND
+                if (call.name == "calls" && (args[0].const as? Str)?.v.let { it == "call" || it == null }) {
+                    if (handlerName == "onPress" || handlerName == "onRelease") fail("calls(\"call\", …) places a phone call over the widget before the finger lifts: put it in onTap", call.pos)
+                    if (TriggerKind.entries.any { it.word == handlerName }) fail("calls(\"call\", …) places a phone call, so it works in onTap, not in a trigger", call.pos)
+                    if (handlerName !in CALL_HANDLERS) fail("calls(\"call\", …) places a phone call, so it works only in onTap or onLongPress", call.pos)
+                    commands += "place phone calls when you tap"
+                }
+                if (call.name == "sms" && (args[0].const as? Str)?.v.let { it == "send" || it == null }) {
+                    if (handlerName == "onPress" || handlerName == "onRelease") fail("sms(\"send\", …) sends a text over the widget before the finger lifts: put it in onTap", call.pos)
+                    if (TriggerKind.entries.any { it.word == handlerName }) fail("sms(\"send\", …) sends a text as you, so it works in onTap or an Input's onSubmit, not in a trigger", call.pos)
+                    if (handlerName !in SMS_HANDLERS) fail("sms(\"send\", …) sends a text as you, so it works only in onTap, onLongPress or an Input's onSubmit", call.pos)
+                    commands += SMS_SEND_COMMAND
+                }
+                val callsWord = if (call.name == "calls") (args.getOrNull(0)?.const as? Str)?.v else null
+                if (call.name == "calls" && (callsWord == "delete" || callsWord == "undo")) {
+                    if (TriggerKind.entries.any { it.word == handlerName }) fail("calls(\"$callsWord\") deletes calls, so it works in a handler of a touch like onTap or onDragEnd, not in a trigger", call.pos)
+                    if (callsWord == "delete" && (handlerName == "onPress" || handlerName == "onRelease")) fail("calls(\"delete\", …) may ask to change the call log before the finger lifts: put it in onTap or onDragEnd", call.pos)
+                    if (handlerName !in DELETE_HANDLERS && !(callsWord == "undo" && (handlerName == "onPress" || handlerName == "onRelease"))) {
+                        fail("calls(\"$callsWord\") ${if (callsWord == "delete") "deletes calls" else "brings deleted calls back"}, so it works only in a handler of a touch: onTap, onLongPress or onDragEnd", call.pos)
+                    }
+                }
+                if (call.name == "calls" && (callsWord == "delete" || callsWord == null)) commands += "delete calls from the call log when you swipe or tap"
                 if (call.name in ASKS && (args.getOrNull(0)?.const as? Str)?.v == "request") {
                     val ask = "${call.name}(\"request\")"
-                    // Asking for what nothing reads: what it allows is only in the source.
                     val granted = if (call.name == "volume") "x.output.granted" else "x.granted"
                     if (androidSources(call.name).isEmpty()) fail("$ask asks for what source x = android.${call.name} reads: declare it, then $granted says whether it's allowed", call.pos)
-                    // The permission dialog covers the widget before the finger lifts, and comes only for a touch.
                     if (handlerName == "onPress" || handlerName == "onRelease") fail("$ask opens Android's permission dialog over the widget before the finger lifts: put it in onTap", call.pos)
                     if (TriggerKind.entries.any { it.word == handlerName }) fail("$ask works in onTap, not in a trigger: Android asks only when you tap", call.pos)
+                    if (call.name == "calls" && handlerName !in CALL_HANDLERS) fail("$ask starts keeping your calls, so it works only in onTap or onLongPress", call.pos)
                 }
                 if (call.name == "latch") (args.getOrNull(1)?.const as? Str)?.v?.let { if (it !in KeyNames.hows) fail("latch's second value is ${KeyNames.hows.joinToString()}", call.args[1].pos) }
                 if (call.name == "screen" || call.name == "close") screenAction = screenAction ?: call.pos
                 if (call.name == "screen") openScreen = openScreen ?: call.pos
-                // The reviewer sees what a widget would ask, as it sees a command.
-                // Uninstalling and removing take apps away: the reviewer sees which entries a widget uses.
                 if (call.name == "appAction") commands += "act on an app from the drawer's menu: " + ((args[0].const as? Str)?.v ?: "any of its entries")
                 if (call.name == "ask") commands += (args[0].const as? Str)?.v?.let { "ask the agent: $it" } ?: "ask the agent something built from widget values"
                 if (call.name in setOf("run", "terminal", "app")) {
                     listCommand(call.args[0], args[0], scope, "${call.name}(…)")
-                    // A tap on terminal(...) or app(...) without Linux offers to install it; run(...) would fail unseen.
                     if (call.name == "run") guest = true
                 }
                 val run: (Env) -> Unit = { env -> env.host.act(call.name, args.map { it(env) }) }
                 run
             }
-            // block() takes the others.
             is Stmt.If, is Stmt.Let -> throw IllegalStateException("not a single statement")
         }
     }
 
-    /**
-     * `post(url, body, headers)`, or `x = post(...)` to get the answer into the state [slot]: an HTTP POST
-     * (or `method:`'s PUT, PATCH or DELETE) from Android. Its URLs are listed like http(...)'s, as "http POST <url>".
-     */
     private fun post(
         call: Expr.Call,
         scope: Scope,
@@ -1590,7 +1448,6 @@ class Compiler private constructor(
         if (call.args.size !in 1..3) fail("post(\"https://...\", body, headers) takes a URL, optionally a body and a map of headers", call.pos)
         onlyNamed(call, "pin", "method")
         since("post", call.pos)
-        // A constant, so the reviewer reads what it does: "http DELETE https://…".
         val method =
             call.named.firstOrNull { it.first == "method" }?.second?.let { m ->
                 since(POST_METHOD, m.pos)
@@ -1608,17 +1465,12 @@ class Compiler private constructor(
         val pin = pin(call, url, scope)
         return { env ->
             val target = url(env)
-            // Like any action whose value hasn't loaded: a null URL sends nothing.
             if (target != Null) {
                 env.host.post(target.toString(), body?.invoke(env) ?: Null, headers?.invoke(env).textFields(), slot, method, pin?.invoke(env).textOrNull())
             }
         }
     }
 
-    /**
-     * `send(source, message)`: a message on a ws(...) source's connection, a map or list as JSON. A secret may go
-     * into it, as into a request's body, bound to the servers the source connects to.
-     */
     private fun send(
         call: Expr.Call,
         scope: Scope,
@@ -1631,7 +1483,6 @@ class Compiler private constructor(
         return { env -> env.host.send(slot, message(env)) }
     }
 
-    /** The slot of the ws(...) source [e] names, or null when it isn't one. */
     private fun wsSlot(
         e: Expr,
         scope: Scope,
@@ -1641,13 +1492,11 @@ class Compiler private constructor(
         return ref.index.takeIf { (globals[it] as? Global.Source)?.kind == "ws" }
     }
 
-    /** The URL the ws(...) source in [slot] is declared with, which a secret sent on it is bound to. */
     private fun wsUrl(slot: Int): Expr {
         val name = globals[slot]!!.name
         return (ast.body.decls.first { it is Decl.Source && it.name == name } as Decl.Source).expr.let { (it as Expr.Call).args[0] }
     }
 
-    /** Fails on a named argument of [call] other than [allowed]. */
     private fun onlyNamed(
         call: Expr.Call,
         vararg allowed: String,
@@ -1655,10 +1504,7 @@ class Compiler private constructor(
         for ((k, v) in call.named) if (k !in allowed) fail("${call.name} takes ${allowed.joinToString(" and ") { "$it:" }}, and no other named arguments", v.pos)
     }
 
-    /**
-     * `pin: "…"` on [call], http(...), post(...) or ws(...): the SHA-256 of the one certificate its server
-     * may show, as hex (colons allowed, as openssl prints it), checked here when it's a constant.
-     */
+    /** `pin:` is the certificate's SHA-256 as hex, colons allowed, as openssl prints it. */
     private fun pin(
         call: Expr.Call,
         url: Ev,
@@ -1672,7 +1518,6 @@ class Compiler private constructor(
         return pin
     }
 
-    /** Lists an http URL for the reviewer, by shape when the host is fixed and each value in it is enc(...) or a number. */
     private fun listUrl(
         what: String,
         e: Expr,
@@ -1688,16 +1533,10 @@ class Compiler private constructor(
         }
     }
 
-    /**
-     * Why [e], an http URL, can't be listed for review, and where: the first value that isn't put
-     * through enc() or a number, with the fix, or a server that comes from a value. Agents read it
-     * from owl-check, so it names the change to make.
-     */
     private fun urlWarning(
         e: Expr,
         s: Scope,
     ): Pair<String, Int>? {
-        // A value is the whole URL when it's reached through ternaries alone, not inside the text of one.
         var whole = false
         fun bad(
             p: Expr,
@@ -1723,14 +1562,12 @@ class Compiler private constructor(
             val fix =
                 when {
                     value is Expr.Call && value.name == "sh" -> "enc(...) instead of sh(...): sh() is for commands"
-                    // Escaped by hand: enc() would escape the % again.
                     value is Expr.Call && value.name == "replace" && code.contains("%") -> "enc(...) around the value itself and drop the replace(...): enc() does the escaping"
                     inText -> "\${enc($code)}"
                     else -> "enc($code)"
                 }
             return "a value in this URL isn't put through enc(), so the store's review can't show where it goes: write $fix (a number can go through int(n) or fixed(n, 4) instead; a path with / in it can't, so write its fixed parts out and enc() only the values between them)" to value.pos
         }
-        // Every value is encoded: so either the server comes from one, or the URL has too many ways to turn out to list.
         fun fixed(p: Expr): Boolean = if (p is Expr.Cond) fixed(p.a) && fixed(p.b) else reviewed(p, s) == Null || server(p, s) != null
         if (fixed(e)) {
             return "this URL can turn out more than $MAX_SHAPES ways, more than the store's review lists: write fewer ternaries into it, " +
@@ -1739,7 +1576,6 @@ class Compiler private constructor(
         return "the server in this URL comes from a value: keep \"https://host/\" fixed text and put values after it" to e.pos
     }
 
-    /** The code of the expression at [pos], as written: up to where it ends at its own depth. */
     private fun snippet(pos: Int): String {
         var depth = 0
         var i = pos
@@ -1755,8 +1591,6 @@ class Compiler private constructor(
         }
         return src.substring(pos, i).ifEmpty { "value" }.take(60)
     }
-
-    // Expressions
 
     private sealed interface Ref {
         class Local(
@@ -1791,10 +1625,6 @@ class Compiler private constructor(
 
     private fun isUnset(e: Expr) = e is Expr.Lit && (e.value == Null || e.value == Str(""))
 
-    /**
-     * [e]'s constant as the store's review sees it: a let stays a value, as it did before lets folded, so
-     * `sh(script)` is one value in a command and not the script's whole text, which would no longer be listable.
-     */
     private fun reviewed(
         e: Expr,
         s: Scope,
@@ -1817,7 +1647,7 @@ class Compiler private constructor(
             is Expr.Name -> name(e, s)
             is Expr.Interp -> {
                 val parts = e.parts.map { ex(it, s) }
-                // Values are trimmed (command output ends in newlines); the literal text around them isn't.
+                // Command output ends in newlines: values are trimmed, the literal text around them isn't.
                 val literal = BooleanArray(e.parts.size) { e.parts[it].let { p -> p is Expr.Lit && p.value is Str } }
                 val whole = wholeOnly
                 fold(parts) { env ->
@@ -1833,7 +1663,7 @@ class Compiler private constructor(
             }
             is Expr.ListLit -> {
                 val items = e.items.map { ex(it, s) }
-                fold(items) { env -> Lst(items.map { it(env) }) }
+                fold(items) { env -> Lst(items.map { it(env) }) }.also { if (it.const == null) it.items = items }
             }
             is Expr.MapLit -> {
                 val keys = e.entries.map { it.first }
@@ -1850,11 +1680,9 @@ class Compiler private constructor(
                 }
             }
             is Expr.Binary -> {
-                // `token == null` says whether it's set, which a widget shows (sign in, or the data).
                 val check = (e.op == "==" || e.op == "!=") && (isSecret(e.a, s) && isUnset(e.b) || isSecret(e.b, s) && isUnset(e.a))
                 val (a, b) = if (check) checking { ex(e.a, s) to ex(e.b, s) } else ex(e.a, s) to ex(e.b, s)
                 when (e.op) {
-                    // Like JS: `x || "none"` gives x when it's set.
                     "&&" -> fold(listOf(a, b)) { env -> a(env).let { if (!it.truthy) it else b(env) } }
                     "||" -> fold(listOf(a, b)) { env -> a(env).let { if (it.truthy) it else b(env) } }
                     "??" -> fold(listOf(a, b)) { env -> a(env).let { if (it != Null) it else b(env) } }
@@ -1870,7 +1698,6 @@ class Compiler private constructor(
                 val b = ex(e.b, s)
                 when {
                     c.const != null -> if (c.const.truthy) a else b
-                    // `(j < 3 ? 2 : 1) * p` stays on the fast path: each branch is already a boundary of its own.
                     numberish(a) && numberish(b) -> {
                         val x = fastOf(a)
                         val y = fastOf(b)
@@ -1898,7 +1725,7 @@ class Compiler private constructor(
                 val body = ex(e.body, inner)
                 val n = e.params.size
                 Ev(null) { env ->
-                    Fn(n) { args ->
+                    Fn { args ->
                         env.host.budget.tick()
                         // Not env.child(*...): spreading would copy the array.
                         body(Env(env.host, env, Array<Value>(n) { args.getOrElse(it) { Null } }))
@@ -1923,9 +1750,7 @@ class Compiler private constructor(
                         e.pos,
                     )
                 }
-                // A let folded to a constant (`let C = 32`, `let BOX = cube()`) and an asset (a fixed name) read as their
-                // value: no read through the host, which in the app goes through Compose's state on every use, and what
-                // uses them folds too.
+                // In the app, a read through the host goes through Compose's state on every use.
                 if (!reviewing) {
                     when (val g = globals.getOrNull(ref.index)) {
                         is Global.Let -> g.value.const?.let { return Ev.of(it) }
@@ -1943,15 +1768,12 @@ class Compiler private constructor(
             animated = true
             return Ev(null, { env -> Num(env.host.time()) }, Fast { env -> env.host.time() })
         }
-        // A widget's screen always ends above the navigation bar; only an app with `edge` runs under it.
         if (e.name == "screenInset" && ast.kind != OwlKind.App && !(isFace && inScreen != true)) {
             fail("screenInset is for apps with edge: true and faces; a widget's screen ends above the navigation bar", e.pos)
         }
-        // Only an app with statusBar: false and a face with edge: true run up to the top edge; a widget's screen stays clear of it.
         if (e.name == "screenTop" && ast.kind != OwlKind.App && !(edgeFace && inScreen != true)) {
             fail("screenTop is for apps with statusBar: false and faces with edge: true; anything else starts below the status bar", e.pos)
         }
-        // Only a face with edge: true runs under a cutout or navigation bar at the side.
         if ((e.name == "screenLeft" || e.name == "screenRight") && !(edgeFace && inScreen != true)) {
             fail("${e.name} is for faces with edge: true, which run under a camera cutout or navigation bar at the side", e.pos)
         }
@@ -1971,7 +1793,6 @@ class Compiler private constructor(
         fail("unknown name '${e.name}'" + (letHint(e.name, s)?.let { ": $it" } ?: ""), e.pos)
     }
 
-    /** Why a let by this name can't be read from here, when there is one. */
     private fun letHint(
         name: String,
         scope: Scope,
@@ -1989,7 +1810,6 @@ class Compiler private constructor(
         return null
     }
 
-    /** Every let written inside a node, anywhere in the file, for [letHint]. */
     private val nodeLets: Set<String> by lazy {
         val names = HashSet<String>()
 
@@ -2010,7 +1830,6 @@ class Compiler private constructor(
         names
     }
 
-    /** Evaluates at compile time when every input is constant. */
     private fun fold(
         inputs: List<Ev>,
         f: (Env) -> Value,
@@ -2025,8 +1844,8 @@ class Compiler private constructor(
         e: Expr.Call,
         s: Scope,
     ): Ev {
-        // str.count(n) is a text that takes values; get(str, key) and the like are the built-ins they are.
         if (e.args.isNotEmpty() && isTexts(e.args[0], s) && (e.name in texts!! || e.name !in Builtins.all)) return textCall(e, s)
+        if (e.name == "paste") fail("paste() puts the clipboard's text into a state, in onTap or onLongPress: pasted = paste()", e.pos)
         if (e.name == "speech") fail("speech(...) is an action and gives nothing back: tap with onTap: speech(\"toggle\"), and read what's heard from source said = android.speech", e.pos)
         if (e.name in Builtins.actions) fail("${e.name}(...) is an action; use it in a handler like onTap", e.pos)
         if (e.name in setOf("history", "prev")) fail("${e.name}(...) keeps samples over time, so it only works as: let x = ${e.name}(...)", e.pos)
@@ -2054,9 +1873,7 @@ class Compiler private constructor(
         if (e.args.size < b.min || e.args.size > b.max) {
             fail("${e.name} takes ${if (b.min == b.max) "${b.min}" else "${b.min}-${b.max}"} arguments, not ${e.args.size}", e.pos)
         }
-        // The language the file is compiled for, the one strings picks: a launcher recompiles when the phone's changes.
         if (e.name == "lang") return Ev.of(Str(language))
-        // A secret in a request's URL, as enc(token): see [requestUrl].
         val urlSecret = (e.args.singleOrNull() as? Expr.Name)?.takeIf { e.name == "enc" && inUrl && isSecret(it, s) }
         val args = if (urlSecret != null) listOf(withSecrets { ex(urlSecret, s) }) else e.args.map { ex(it, s) }
         val impl = b.impl
@@ -2076,7 +1893,6 @@ class Compiler private constructor(
         return numericCall(e.name, args, Ev(null, run))
     }
 
-    /** Host for folding constants: no slots, no theme, no clock. */
     private class ConstHost : Host {
         override fun read(slot: Int) = throw IllegalStateException()
 

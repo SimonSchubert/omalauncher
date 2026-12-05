@@ -58,6 +58,13 @@
     <string name="store_badge_new">baru</string>
 
     <string name="store_needs_newer_detail">perlu launcher yang lebih baru (owl %1$d); perbarui launcher untuk menginstalnya</string>
+    <string name="store_ai_rating">rating AI</string>
+    <string name="store_ai_rating_how">Bukan ulasan dari orang. Setiap model AI di bawah ditunjukkan ini berdampingan dengan yang lain dari toko berkali-kali, dan setiap kali memilih mana yang tampak lebih rapi dan mana yang lebih ingin kamu pakai terus. Pilihan itu mengurutkan seluruh toko, dan bintangnya adalah rata-rata nilai mereka.</string>
+    <string name="store_ai_rating_close">tutup</string>
+    <string name="store_ai_rating_by">diurutkan oleh</string>
+    <string name="store_rating_claude">Claude</string>
+    <string name="store_rating_grok">Grok</string>
+    <string name="store_ai_stars">rating AI: %1$s dari 5 bintang</string>
     <string name="store_may_have_changes">mungkin berisi perubahanmu, dan memperbarui akan menimpanya</string>
     <string name="store_you_changed">kamu sudah mengubahnya, dan memperbarui akan menimpa perubahanmu</string>
     <string name="store_update_anyway">tetap perbarui %1$s → %2$s</string>
@@ -122,11 +129,17 @@
     <string name="store_uploading">mengunggah…</string>
     <string name="store_share_get_code">buat kode QR</string>
     <string name="store_something_wrong">terjadi kesalahan</string>
-    <string name="store_share_uploads">mengunggahnya secara publik ke %1$s selama %2$d hari</string>
+    <plurals name="store_share_uploads">
+        <item quantity="other">mengunggahnya secara publik ke %1$s selama %2$d hari</item>
+    </plurals>
     <string name="store_share_send_link">Atau kirim tautannya: permanen, seluruh widget ada di dalamnya.</string>
     <string name="store_share_too_big_link">Terlalu besar untuk dikirim sebagai tautan: bagikan lewat kode QR.</string>
-    <string name="store_share_pasted_permanent">Tautan ke %1$s, kedaluwarsa dalam %2$d hari. Tautan di bawah permanen.</string>
-    <string name="store_share_pasted">Tautan ke %1$s, kedaluwarsa dalam %2$d hari.</string>
+    <plurals name="store_share_pasted_permanent">
+        <item quantity="other">Tautan ke %1$s, kedaluwarsa dalam %2$d hari. Tautan di bawah permanen.</item>
+    </plurals>
+    <plurals name="store_share_pasted">
+        <item quantity="other">Tautan ke %1$s, kedaluwarsa dalam %2$d hari.</item>
+    </plurals>
     <string name="store_share_permanent">Permanen: seluruh widget ada di dalam gambar.</string>
     <string name="store_share_code">bagikan kode QR</string>
     <string name="store_share_link">bagikan tautan</string>
@@ -150,8 +163,14 @@
     <string name="store_add">tambah</string>
 
     <string name="store_theme_title">tema komunitas</string>
-    <string name="store_theme_search">cari %1$d tema</string>
+    <plurals name="store_theme_search">
+        <item quantity="other">cari %1$d tema</item>
+    </plurals>
     <string name="store_theme_header">dibuat oleh komunitas, terdaftar di omarchy.org/themes · diinstal dari GitHub</string>
+    <string name="store_theme_sort">urutkan</string>
+    <string name="store_theme_sort_listed">sesuai daftar</string>
+    <string name="store_theme_sort_newest">terbaru</string>
+    <string name="store_theme_sort_rating">rating</string>
     <string name="store_theme_in_use">✓ dipakai</string>
     <string name="store_theme_light">terang</string>
     <string name="store_theme_dark">gelap</string>

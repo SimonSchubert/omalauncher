@@ -10,6 +10,20 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import dev.omalauncher.net.GitHubStars
+import dev.omalauncher.system.openUrl
+import dev.omalauncher.ui.frame
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.ui.graphics.ColorFilter
+import dev.omalauncher.ui.Icons
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
@@ -62,7 +76,6 @@ import dev.omalauncher.ui.home.gestureLabel
 import dev.omalauncher.ui.passesKeys
 import dev.omalauncher.ui.rememberAskPermission
 
-/** The launcher's settings hub, opened from the gear next to the drawer's search. */
 @Composable
 fun SettingsScreen(
     runtime: Runtime,
@@ -75,18 +88,18 @@ fun SettingsScreen(
     onLicenses: () -> Unit,
     onGestures: () -> Unit,
     onPermissions: () -> Unit,
+    onComputers: () -> Unit,
+    onHallOfFame: () -> Unit,
 ) {
     val context = LocalContext.current
     val linux by runtime.bootstrap.state.collectAsState()
-    // Stopped, Linux's rows send the user to start it, as they offer an install without it.
     val installed = linux == LinuxState.Installed && !runtime.linuxStopped
     var localNetworkMissing by remember { mutableStateOf(LocalNetwork.missing(context)) }
-    // Once Android won't show its dialog any more, a tap opens the app's own settings, where the switch then is.
+    // Once Android won't show its dialog any more, the switch is in the app's own settings.
     val askLocalNetwork = rememberAskPermission(LocalNetwork.PERMISSION) { localNetworkMissing = !it }
     val roles = remember { context.getSystemService(RoleManager::class.java) }
     val homeRoleMissing = { roles.isRoleAvailable(RoleManager.ROLE_HOME) && !roles.isRoleHeld(RoleManager.ROLE_HOME) }
     var notHome by remember { mutableStateOf(homeRoleMissing()) }
-    // Made the default (or not), or the local network allowed, in Android's settings or the permissions screen while away.
     LifecycleResumeEffect(Unit) {
         notHome = homeRoleMissing()
         localNetworkMissing = LocalNetwork.missing(context)
@@ -95,10 +108,9 @@ fun SettingsScreen(
     val askHome =
         rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) {
             notHome = homeRoleMissing()
-            // Refused, or Android didn't ask at all after earlier refusals: the choice is then in its home app settings.
+            // Android stops asking after earlier refusals: the choice is then in its home app settings.
             if (notHome) context.startActivity(Intent(Settings.ACTION_HOME_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         }
-    // A message from the developer, asked for each time settings opens (at most every few hours) and shown once over it.
     LaunchedEffect(Unit) { runtime.announcements.check() }
     AnnouncementDialog(runtime)
     OverlayPanel(stringResource(R.string.settings_title), onDismiss, contentWidth = ReadingWidth) {
@@ -110,7 +122,6 @@ fun SettingsScreen(
                         ?: stringResource(R.string.settings_linux_installing, stringResource(l.stage.label))
                 is LinuxState.Failed -> stringResource(R.string.settings_linux_failed)
                 LinuxState.Removing -> stringResource(R.string.settings_linux_removing)
-                // Linux starting up: saying "not installed" here made users think it was gone.
                 LinuxState.Checking -> stringResource(R.string.settings_checking)
                 LinuxState.NotInstalled -> stringResource(R.string.settings_linux_not_installed)
             }
@@ -136,6 +147,7 @@ fun SettingsScreen(
                     SettingsRow(R.string.settings_agents, needsLinux, onLinux)
                 },
                 SettingsRow(R.string.settings_packages, if (installed) stringResource(R.string.settings_packages_subtitle) else needsLinux, if (installed) onPackages else onLinux),
+                SettingsRow(R.string.link_computers_title, linkedComputersStatus(runtime), onComputers),
                 if (notHome) {
                     SettingsRow(R.string.settings_home_app, stringResource(R.string.settings_home_app_subtitle)) {
                         askHome.launch(roles.createRequestRoleIntent(RoleManager.ROLE_HOME))
@@ -156,20 +168,15 @@ fun SettingsScreen(
                 },
                 SettingsRow(R.string.settings_licenses, stringResource(R.string.settings_licenses_subtitle), onLicenses),
             )
-        // The updates scroll with the rows: at a large Android font size a long list of them would leave the rows a strip.
-        // Not lazy: scrolled out and back, the updates would check again.
         Column(Modifier.verticalScroll(rememberScrollState())) {
             UpdatesBox(runtime, installed)
             if (installed) SetupUpdates(runtime)
             SettingsRows(rows)
+            CommunityChips(runtime, onHallOfFame)
         }
     }
 }
 
-/**
- * A row of the settings hub: [title] is its string, which also keys it. With [menu], a tap opens that under the row's
- * end instead of calling [onClick]; it's given what closes it.
- */
 private class SettingsRow(
     @StringRes val title: Int,
     val subtitle: String,
@@ -178,7 +185,6 @@ private class SettingsRow(
     var menu: (@Composable (close: () -> Unit) -> Unit)? = null
 }
 
-/** The language the launcher is in: the phone's, or one it has its text in; a pick brings the open screens back in it. */
 @Composable
 private fun languageRow(): SettingsRow {
     val context = LocalContext.current
@@ -192,7 +198,6 @@ private fun languageRow(): SettingsRow {
 
 @Composable
 private fun SettingsRows(rows: List<SettingsRow>) {
-    // The home app and local network rows go once granted: keys on them go on to the next.
     val next = remember { FocusRequester() }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         for (row in rows) {
@@ -220,7 +225,6 @@ private fun SettingsRows(rows: List<SettingsRow>) {
     }
 }
 
-/** Rootfs updates from a new app version that need the network; they run in the background and show here. */
 @Composable
 private fun SetupUpdates(runtime: Runtime) {
     val state by runtime.bootstrap.updates.collectAsState()
@@ -242,12 +246,6 @@ private fun SetupUpdates(runtime: Runtime) {
     }
 }
 
-/**
- * "system updates" while Linux is installed, then "widgets": the store's widgets and apps, shown only while they
- * have updates, then "launcher": a newer launcher on Google Play or GitHub, shown only while there is one. Each has its own
- * "update"; the top's "update all" shows when Linux and widgets both do, and "check" checks all while nothing is
- * pending. Without Linux, the box is only there while widgets or the launcher have updates.
- */
 @Composable
 private fun UpdatesBox(
     runtime: Runtime,
@@ -262,13 +260,11 @@ private fun UpdatesBox(
     if (linux) LaunchedEffect(Unit) { updates.check() }
     LaunchedEffect(Unit) { launcher.check() }
     LaunchedEffect(Unit) {
-        // Opened on its own after the process died, settings comes before the engine has read these.
         withContext(Dispatchers.IO) { markets.forEach { it.load() } }
         markets.forEach { it.refreshIfStale() }
     }
     val linuxPending = linux && (updates.pending?.count ?: 0) > 0
     val pending = markets.flatMap { m -> m.updates.map { m to it } }
-    // Edited ones are left to the store, which says their changes would go.
     val (held, ready) = pending.partition { (m, e) -> m.edited(e) }
     val busy = updates.job is JobState.Working || updates.checking || engine.updating || markets.any { it.loading } || launcher.checking
     val widgets = pending.isNotEmpty() || engine.updating || engine.updateError != null
@@ -287,14 +283,13 @@ private fun UpdatesBox(
             BasicText(stringResource(title), Modifier.weight(1f), style = Mono.copy(fontSize = TextSize.Item))
             when {
                 busy -> {}
-                // With one section pending, its own "update" is the same thing.
                 linuxPending && ready.isNotEmpty() ->
                     BracketAction(stringResource(R.string.settings_update_all), Palette.accent) {
                         runtime.updateSystem()
                         engine.updateAll()
                     }
                 linuxPending || ready.isNotEmpty() || launcher.available -> {}
-                // Not a composition scope: this branch leaves composition as soon as checking starts, which would cancel the check.
+                // A composition scope would cancel the check: this branch leaves composition as soon as checking starts.
                 else ->
                     BracketAction(stringResource(R.string.settings_check), Palette.muted) {
                         runtime.checkUpdates()
@@ -309,7 +304,6 @@ private fun UpdatesBox(
         if (launcherShown) {
             // Play restarts the launcher, which would cut a running system or widget update off halfway.
             val launcherReady = launcher.available && !busy
-            // GitHub's has a version; Play's doesn't.
             val line = launcher.version?.let { stringResource(R.string.settings_launcher_update_github, BuildConfig.VERSION_NAME, it) } ?: stringResource(R.string.settings_launcher_update_available)
             if (launcher.available) UpdateLines(listOf(line), launcherReady) { launcher.start(playScreen) }
             if (launcher.failed) BasicText(stringResource(R.string.settings_launcher_update_failed), style = Mono.copy(color = Palette.red, fontSize = TextSize.Small))
@@ -317,7 +311,6 @@ private fun UpdatesBox(
     }
 }
 
-/** Pending pacman and agent updates, from the last check; "update" runs them as one job. */
 @Composable
 private fun LinuxUpdatesRows(runtime: Runtime) {
     val updates = runtime.updates
@@ -331,7 +324,6 @@ private fun LinuxUpdatesRows(runtime: Runtime) {
             pending == null -> listOf(stringResource(R.string.settings_not_checked))
             pending.error != null -> listOf(stringResource(pending.error))
             pending.count == 0 -> listOf(stringResource(R.string.settings_up_to_date, ago(pending.checkedAt)))
-            // The agents first: they're what most people are waiting for.
             else -> pending.tools.map { "${it.name} ${it.current} → ${it.latest}" } + pending.packages
         }
     val ready = (pending?.count ?: 0) > 0 && !working && !updates.checking
@@ -339,10 +331,6 @@ private fun LinuxUpdatesRows(runtime: Runtime) {
     JobLog(job)
 }
 
-/**
- * Store updates for installed widgets and apps, from the catalogs (reloaded when an hour old); "update" installs the
- * [ready] ones. [held] ones were edited, so they're only listed.
- */
 @Composable
 private fun WidgetUpdatesRows(
     engine: WidgetEngine,
@@ -368,10 +356,6 @@ private fun WidgetUpdatesRows(
     engine.updateError?.let { BasicText(it, style = Mono.copy(color = Palette.red, fontSize = TextSize.Small), maxLines = 3) }
 }
 
-/**
- * A section of the updates box: what's pending, one per line (accent while [ready]; past [MAX_LINES], how many
- * more), and "update" beside the first line then.
- */
 @Composable
 private fun UpdateLines(
     lines: List<String>,
@@ -388,7 +372,6 @@ private fun UpdateLines(
     }
 }
 
-/** Lines a section of the updates box lists before it says how many more there are. */
 private const val MAX_LINES = 10
 
 @Composable
@@ -399,5 +382,46 @@ private fun ago(millis: Long): String {
         minutes < 60 -> stringResource(R.string.settings_minutes_ago, minutes)
         minutes < 48 * 60 -> stringResource(R.string.settings_hours_ago, minutes / 60)
         else -> stringResource(R.string.settings_days_ago, minutes / (24 * 60))
+    }
+}
+
+@Composable
+private fun CommunityChips(
+    runtime: Runtime,
+    onHallOfFame: () -> Unit,
+) {
+    val context = LocalContext.current
+    val stars = runtime.gitHubStars
+    LaunchedEffect(Unit) {
+        stars.check()
+        runtime.hallOfFame.refresh()
+    }
+    FlowRow(
+        Modifier.fillMaxWidth().padding(top = 16.dp, bottom = 8.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        CommunityChip(Icons.X, HallOfFame.AUTHOR_HANDLE) { context.openUrl(HallOfFame.AUTHOR_URL) }
+        CommunityChip(Icons.GitHub, "★ " + (stars.count?.let(GitHubStars::label) ?: "")) { context.openUrl(GitHubStars.REPO_URL) }
+        CommunityChip(Icons.X, stringResource(R.string.settings_hall_of_fame), onHallOfFame)
+    }
+}
+
+@Composable
+private fun CommunityChip(
+    icon: ImageVector,
+    label: String,
+    onClick: () -> Unit,
+) {
+    Row(
+        Modifier
+            .frame(1.dp, Palette.border, Color.Transparent, radius = 14.dp)
+            .clickable(onClick = onClick)
+            .padding(horizontal = 12.dp, vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Image(icon, null, Modifier.size(14.dp), colorFilter = ColorFilter.tint(Palette.foreground))
+        Spacer(Modifier.width(8.dp))
+        BasicText(label.trim(), style = Mono.copy(color = Palette.foreground, fontSize = TextSize.Small))
     }
 }

@@ -108,6 +108,10 @@
     <string name="style_terminal_hint">これから開くターミナルに適用 · フォントは pacman で追加できます（例：ttf-cascadia-code）</string>
     <string name="style_keyboard_suggestions">入力候補</string>
     <string name="style_keyboard_suggestions_hint">入力候補、グライド入力、音声入力が使えます。テキストは単語ごとにターミナルへ送られます · 次にキーボードを開いたときから適用</string>
+    <string name="style_keyboard_button">キーボードボタン</string>
+    <string name="style_keyboard_button_hint">ターミナルや Linux アプリの隅にある ⌨ · 非表示のときは、カーソルのある行をタップするとキーボードが開きます</string>
+    <string name="style_terminal_opens_in">開くターミナル</string>
+    <string name="style_terminal_built_in_hint">omaterminal：Omalauncher 自身のターミナル。ほかのアプリと同じくスマホのキーボードで入力できます · これから開くターミナルに適用</string>
     <plurals name="style_terminal_size">
         <item quantity="other">%1$s pt · 縦向きで %2$d 桁</item>
     </plurals>
@@ -133,14 +137,23 @@
     <string name="gestures_title">ジェスチャー</string>
     <string name="gestures_swipe_up">上にスワイプ</string>
     <string name="gestures_swipe_down">下にスワイプ</string>
+    <string name="gestures_double_tap">ダブルタップ</string>
+    <string name="gestures_lock">画面をロック</string>
     <string name="gestures_nothing">なし</string>
     <string name="gestures_has_errors">%1$s（エラーあり）</string>
     <string name="gestures_missing">%1$s（ファイルなし）</string>
     <string name="gestures_edit">編集</string>
+    <string name="gestures_lock_allow">オンにする</string>
+    <string name="gestures_lock_settings">設定</string>
+    <string name="gestures_lock_on">画面ロックはオンです</string>
+    <string name="gestures_lock_off">画面ロックはオフです</string>
+    <string name="gestures_lock_why">android ではランチャーが画面をロックするにはユーザー補助サービスが必要です。omalauncher のサービスはイベントを受け取らず、画面の内容も読みません。ロックするだけです。開いた一覧でオンにしてください</string>
+    <string name="gestures_lock_restricted">android が制限付き設定と表示した場合：アプリ情報 › ⋮ › 制限付き設定を許可、その後オンにしてください</string>
     <string name="gestures_hint">パネルは owl ファイルで、ドロワーもそのひとつです。ウィジェットと同じように編集でき、ホームのメニューからエージェントで新しく作ることもできます。上スワイプが「なし」でも、バーをタップすればドロワーが開きます</string>
     <string name="gestures_stock_drawer">標準のドロワー</string>
     <string name="gestures_drawer_shows">ドロワーは「%1$s」になります</string>
     <string name="gestures_swipe_down_nothing">下スワイプでは何も開きません</string>
+    <string name="gestures_double_tap_nothing">ダブルタップは何もしません</string>
     <string name="gestures_until_fixed">修正されるまで、%1$s：%2$s</string>
     <string name="gestures_keybar_until_fixed">修正されるまで、ターミナルのキーバーは標準のものになります：%1$s</string>
     <string name="gestures_strip_until_fixed">修正されるまで、アプリのバーは標準のものになります：%1$s</string>

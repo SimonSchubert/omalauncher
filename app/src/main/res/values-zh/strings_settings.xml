@@ -50,6 +50,20 @@
     <string name="permissions_location_uses">大致位置 · 天气等小组件，仅在显示时 · 智能体用 omalauncher location</string>
     <string name="permissions_calendar">日历</string>
     <string name="permissions_calendar_uses">你的日程，只读 · 日历小组件 · 智能体用 omalauncher calendar</string>
+    <string name="permissions_call_log">通话记录</string>
+    <string name="permissions_call_log_uses">你的通话，以及删除你滑走的通话 · 电话应用</string>
+    <string name="permissions_sms">短信</string>
+    <string name="permissions_sms_uses">你的短信，以及发送你写的短信 · 短信应用和小组件</string>
+    <string name="permissions_screen_lock">锁屏</string>
+    <string name="permissions_screen_lock_uses">只用于锁定屏幕的无障碍服务 · 主屏幕双击和小组件</string>
+    <string name="screen_lock_description">让 Omalauncher 在你双击主屏幕或小组件请求时锁定屏幕。它不接收任何事件，也不读取屏幕内容。</string>
+    <string name="permissions_restricted_settings">点按 ⋮ › 允许受限制的设置，然后重试</string>
+    <string name="permissions_contacts">联系人</string>
+    <string name="permissions_contacts_uses">姓名和号码，只读 · 电话应用</string>
+    <string name="permissions_phone">拨打电话</string>
+    <string name="permissions_phone_uses">从电话应用发起的通话</string>
+    <string name="permissions_kept_calls">保存的通话</string>
+    <string name="permissions_kept_calls_uses">WhatsApp、Messenger，以及没有通话记录时手机本身的通话，来自其通知 · 仅在手机上 · 关闭即删除</string>
     <string name="permissions_bluetooth">蓝牙</string>
     <string name="permissions_bluetooth_uses">AirPods 的电量和设置 · AirPods 小组件 · 智能体用 omalauncher airpods</string>
     <string name="permissions_notifications">通知</string>
@@ -61,6 +75,10 @@
     <string name="settings_android_subtitle">手机的系统设置</string>
     <string name="settings_licenses">开源许可</string>
     <string name="settings_licenses_subtitle">Omalauncher 中的开源软件</string>
+    <string name="settings_hall_of_fame">名人堂</string>
+    <string name="hall_of_fame_empty">还没有帖子</string>
+    <string name="hall_of_fame_offline">无法从 X 加载帖子</string>
+    <string name="hall_of_fame_intro">精选的社区主屏幕和酷炫配置。想让你的也出现在这里？在 X 上标记 %1$s。</string>
 
     <string name="settings_system_updating">正在更新系统：%1$s…</string>
     <string name="settings_system_update_failed">系统更新没有完成</string>

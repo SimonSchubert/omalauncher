@@ -51,6 +51,20 @@
     <string name="permissions_location_uses">yaklaşık · hava durumu gibi widget’lar, ekrandayken · omalauncher location ile ajanlar</string>
     <string name="permissions_calendar">takvim</string>
     <string name="permissions_calendar_uses">etkinliklerin, salt okunur · takvim widget’ları · omalauncher calendar ile ajanlar</string>
+    <string name="permissions_call_log">arama geçmişi</string>
+    <string name="permissions_call_log_uses">aramaların ve kaydırıp sildiklerin · telefon uygulamaları</string>
+    <string name="permissions_sms">SMS</string>
+    <string name="permissions_sms_uses">SMS\'lerin ve yazdıklarını göndermek · mesaj uygulamaları ve widget\'ları</string>
+    <string name="permissions_screen_lock">ekran kilidi</string>
+    <string name="permissions_screen_lock_uses">yalnızca ekranı kilitleyen bir erişilebilirlik hizmeti · ana ekranda çift dokunma ve widget\'lar</string>
+    <string name="screen_lock_description">Ana ekrana çift dokunduğunda veya bir widget istediğinde Omalauncher\'ın ekranı kilitlemesini sağlar. Hiçbir olay almaz ve ekranda hiçbir şey okumaz.</string>
+    <string name="permissions_restricted_settings">⋮ › kısıtlanmış ayarlara izin ver\'e dokunup tekrar deneyin</string>
+    <string name="permissions_contacts">kişiler</string>
+    <string name="permissions_contacts_uses">adlar ve numaralar, salt okunur · telefon uygulamaları</string>
+    <string name="permissions_phone">telefon aramaları</string>
+    <string name="permissions_phone_uses">bir telefon uygulamasından başlattığın aramalar</string>
+    <string name="permissions_kept_calls">saklanan aramalar</string>
+    <string name="permissions_kept_calls_uses">whatsapp, messenger ve arama kaydı yoksa telefonun aramaları, bildirimlerinden · yalnızca telefonda · kapatmak onları siler</string>
     <string name="permissions_bluetooth">bluetooth</string>
     <string name="permissions_bluetooth_uses">AirPods pil durumu ve ayarları · AirPods widget’ları · omalauncher airpods ile ajanlar</string>
     <string name="permissions_notifications">bildirimler</string>
@@ -62,6 +76,10 @@
     <string name="settings_android_subtitle">telefonun sistem ayarları</string>
     <string name="settings_licenses">lisanslar</string>
     <string name="settings_licenses_subtitle">Omalauncher’daki açık kaynak yazılımlar</string>
+    <string name="settings_hall_of_fame">şöhretler salonu</string>
+    <string name="hall_of_fame_empty">henüz gönderi yok</string>
+    <string name="hall_of_fame_offline">gönderiler X\'ten yüklenemedi</string>
+    <string name="hall_of_fame_intro">topluluğun ana ekranlarından ve havalı kurulumlarından seçilmiş bir liste. seninki de burada olsun mu? X\'te %1$s etiketle.</string>
 
     <string name="settings_system_updating">sistem güncelleniyor: %1$s…</string>
     <string name="settings_system_update_failed">bir sistem güncellemesi tamamlanmadı</string>

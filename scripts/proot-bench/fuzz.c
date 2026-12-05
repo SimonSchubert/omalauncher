@@ -96,7 +96,6 @@ static void ask(int lib, int kind, int dirfd, const char *path, int flags, long 
     case OPEN: {
         int fd = a->rc = lib ? LIBC(openat(dirfd, path, flags)) : raw(SYS_openat, dirfd, (long)path, flags, 0, 0);
         if (fd < 0) break;
-        // The same file, opened the same way? And closed for good?
         a->rc = 0;
         // The library's fstat is not one proot sees: permissions proot forced for the open must be
         // back by now.
@@ -188,7 +187,6 @@ static void question(int kind, int dirfd, const char *dirname, const char *path,
     fflush(stdout);
 }
 
-// A question of a random kind about a path. `stat_flags` are the AT_ flags a stat would get.
 static void question_about(int dirfd, const char *dirname, const char *path, int stat_flags) {
     static const int sizes[] = {0, 1, 2, 7, 16, 64, 300, 639, -1};
     static const unsigned masks[] = {0x7ff, 0xfff, 0, 0x8, 0x10, 0x18, 0x4, 0x800007ff, 0x3fff};
@@ -231,11 +229,9 @@ static void question_about(int dirfd, const char *dirname, const char *path, int
     }
 }
 
-// ---- The tree ------------------------------------------------------------------------------
-
 #define MAXN 600
-static char *all[MAXN];  // guest paths ever made; they may be gone or something else by now
-static char kind[MAXN];  // d f s
+static char *all[MAXN];
+static char kind[MAXN];
 static int count;
 static const char *hostroot;
 static const char *outside[] = {"/usr/lib", "/usr/lib/libc.so.6", "/bin", "/bin/sh", "/etc/passwd", "/proc",
@@ -278,7 +274,6 @@ static void name_into(char *out, const char *stem, int i) {
     default: sprintf(out, "%s%d", stem, i);
     }
 }
-// What a symlink may point to.
 static void target_into(char *out, const char *dir) {
     const char *p = any();
     switch (rnd(16)) {
@@ -366,7 +361,6 @@ static int real_dir(const char *path) {
     return inside(path) && !lstat(path, &st) && S_ISDIR(st.st_mode);
 }
 
-// One change to the tree, such as could leave the library with a wrong idea of a directory.
 static void change(void) {
     static int serial;
     char a[MAXP], b[MAXP], target[MAXP];
@@ -460,8 +454,6 @@ static void change(void) {
     }
 }
 
-// ---- The questions -------------------------------------------------------------------------
-
 #define FDS 8
 static int fds[FDS];
 static char fdpath[FDS][MAXP];
@@ -473,7 +465,7 @@ static void make_path(char *out) {
         strcpy(out, special[rnd(sizeof special / sizeof *special)]);
         return;
     }
-    if (!rnd(400)) {  // too long for anybody
+    if (!rnd(400)) {
         for (int i = 0; i < 2100; i++) memcpy(out + 2 * i, "/a", 3);
         return;
     }
@@ -492,7 +484,7 @@ static void make_path(char *out) {
         }
         case 3: snprintf(tmp, sizeof tmp, "%s/%s", any_of('s'), base_of(out)), strcpy(out, tmp); break;
         case 4:
-        case 5: {  // something in the middle
+        case 5: {
             static const char *middles[] = {"/./", "//", "/../", "/missing/../", "///.//"};
             char *slash = out + rnd(n);
             while (*slash && *slash != '/') slash++;
@@ -512,7 +504,6 @@ static void make_path(char *out) {
     }
 }
 
-// The same path seen from a directory: as text only, which is all a question needs.
 static void relative_to(char *out, const char *path, const char *dir) {
     size_t n = strlen(dir);
     out[0] = 0;
@@ -531,7 +522,7 @@ static void questions_and_changes(long n, int changes) {
     for (long i = 0; i < n; i++) {
         if (changes && !rnd(400)) {
             if (rnd(2)) change();
-            else {  // by another process
+            else {
                 fflush(stdout);
                 pid_t pid = fork();
                 if (!pid) change(), _exit(0);

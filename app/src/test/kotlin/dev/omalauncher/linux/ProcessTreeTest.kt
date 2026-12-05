@@ -21,7 +21,6 @@ class ProcessTreeTest {
 
     @Test
     fun processesOutsideTheGuestAreKept() {
-        // proot itself, and the launcher, are never traced
         assertFalse(untracedGuest("/data/app/~~x==/dev.omalauncher-y==/lib/arm64/libproot.so", status(0)))
         assertFalse(untracedGuest("/system/bin/app_process64", status(0)))
     }

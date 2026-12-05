@@ -16,29 +16,22 @@ import kotlin.concurrent.thread
 
 private const val TAG = "wl.clipboard"
 
-/** Text mime types, most preferred first: what we ask a source for, and offer Android's clipboard as. */
 private val TEXT_MIMES = listOf("text/plain;charset=utf-8", "UTF8_STRING", "text/plain", "TEXT", "STRING")
 
-/** Android's clipboard limit is a binder transaction; larger copies stay inside Linux. */
-private const val MAX_MIRROR_BYTES = 512 * 1024
+/**
+ * Android's clipboard limit is a binder transaction (1 MB, shared with the process's other calls); larger copies stay
+ * inside Linux. The text travels as UTF-16, two bytes for each byte of ASCII read here, so this is a quarter of it.
+ */
+private const val MAX_MIRROR_BYTES = 256 * 1024
 
-/** The system clipboard the Wayland selection is mirrored to. */
 interface SystemClipboard {
     fun text(): String?
 
     fun setText(text: String)
 
-    /** Changes whenever the clip does, whoever set it. */
     fun stamp(): Long
 }
 
-/**
- * The clipboard selection, shared by all clients and mirrored both ways with
- * Android's. A copy in Linux keeps its [DataSource] as the selection, so pastes
- * within Linux get every type it offers, and its text goes to Android. A copy
- * in Android replaces it, offered as text: an image's text is the path it was
- * saved to in Linux, see [AndroidClipboard]. All methods run with the server locked.
- */
 class Selection(
     private val server: WaylandServer,
 ) {
@@ -46,10 +39,8 @@ class Selection(
 
     private var source: DataSource? = null
 
-    /** Text offered ahead of the clipboard for one paste, see [insert]. */
     private var once: String? = null
 
-    /** The system clip's [SystemClipboard.stamp] while [source] was current: a different one means Android copied since. */
     private var stamp = 0L
 
     fun set(source: DataSource?) {
@@ -68,19 +59,16 @@ class Selection(
         offerToFocus()
     }
 
-    /** Android's clipboard may have changed: it wins over a Linux selection older than it. */
     fun systemChanged() {
         if (!refresh()) offerToFocus()
     }
 
-    /** Sends the selection to [client], which is about to get keyboard focus. */
     fun focusChanged(client: Client) {
         once = null
         refresh()
         offer(client)
     }
 
-    /** Drops [source] if Android's clipboard changed since; returns whether the selection is unchanged. */
     private fun refresh(): Boolean {
         val src = source ?: return false
         if (system?.stamp() == stamp) return true
@@ -89,16 +77,11 @@ class Selection(
         return false
     }
 
-    /**
-     * Offers [text] to the focused window for its next paste, leaving the clipboard as it is:
-     * a paste key right after pastes it, then the clipboard is offered again.
-     */
     fun insert(text: String) {
         once = text
         offerToFocus()
     }
 
-    /** The paste [insert] was for has asked for its text. */
     fun inserted() {
         once = null
         offerToFocus()
@@ -113,8 +96,7 @@ class Selection(
         if (devices.isEmpty()) return
         val once = once
         val src = source.takeIf { once == null }
-        // Android's clipboard is always offered: whether it has text can't be told reliably
-        // here (Android hides it from a window that's just getting focus), so a paste finds out.
+        // Android hides whether its clipboard has text from a window that's just getting focus.
         val mimes =
             when {
                 once != null -> TEXT_MIMES
@@ -134,7 +116,6 @@ class Selection(
         }
     }
 
-    /** Reads [source]'s text and puts it on Android's clipboard. */
     private fun mirror(source: DataSource) {
         val system = system ?: return
         val mime = TEXT_MIMES.firstOrNull { it in source.mimes } ?: return
@@ -151,13 +132,18 @@ class Selection(
             if (bytes.isEmpty() || bytes.size > MAX_MIRROR_BYTES) return@thread
             synchronized(server) {
                 if (this.source !== source) return@thread
-                system.setText(String(bytes, Charsets.UTF_8))
+                // A transaction too large for a busy binder buffer throws here.
+                try {
+                    system.setText(String(bytes, Charsets.UTF_8))
+                } catch (e: RuntimeException) {
+                    Log.w(TAG, "the selection didn't fit Android's clipboard", e)
+                    return@thread
+                }
                 stamp = system.stamp()
             }
         }
     }
 
-    /** Writes [text], or else Android's clipboard text, to [fd] for a paste, then closes it. */
     fun paste(
         fd: Int,
         text: String? = null,
@@ -166,7 +152,7 @@ class Selection(
         thread(name = "wl-clip-write", isDaemon = true) {
             ParcelFileDescriptor.AutoCloseOutputStream(ParcelFileDescriptor.adoptFd(fd)).use { out ->
                 val text = text ?: runCatching { system?.text() }.getOrNull() ?: return@thread
-                // The client may stop reading early (EPIPE): nothing to do about it.
+                // The client may stop reading early (EPIPE).
                 runCatching { out.write(text.toByteArray()) }
             }
         }
@@ -188,7 +174,6 @@ class DataDeviceManager(
             0 -> client.register(DataSource(client, args.newId(), version))
             1 -> {
                 client.register(DataDevice(client, args.newId(), version))
-                // A device made while its client has focus gets the selection right away.
                 val selection = client.server.selection
                 if (client.server.input.keyboardFocus?.client === client) selection.offer(client)
             }
@@ -205,7 +190,6 @@ class DataSource(
 
     val mimes = LinkedHashSet<String>()
 
-    /** No longer the selection, or gone: offers made from it serve nothing. */
     var cancelled = false
         private set
 
@@ -243,7 +227,6 @@ class DataDevice(
         args: Args,
     ) {
         when (opcode) {
-            // Drag and drop isn't supported: end the drag before it starts.
             0 -> client.get<DataSource>(args.obj())?.cancel()
             1 -> {
                 val source = args.obj().takeIf { it != 0 }?.let { client.get<DataSource>(it) ?: return }
@@ -254,7 +237,6 @@ class DataDevice(
     }
 }
 
-/** The selection as offered to one client: [text] from [Selection.insert], else [source]'s data, or Android's clipboard text when it's null. */
 class DataOffer(
     client: Client,
     id: Int,
@@ -289,25 +271,20 @@ class DataOffer(
     }
 }
 
-/**
- * Images from Android saved where Linux can read them, in the guest's /tmp, which starts
- * empty with each run. They're pasted as their guest path, which agents like opencode and
- * Claude Code attach as an image.
- */
+/** opencode and Claude Code attach a pasted image path as an image. */
 class GuestImages(
     private val context: Context,
-    private val dir: File,
+    val dir: File,
     private val guestPath: (File) -> String?,
+    private val prefix: String = "clipboard",
 ) {
-    /** Copies the image at [uri] into Linux, of type [mime] or else the one its app says; null if it can't be read. */
     fun save(
         uri: Uri,
         mime: String? = null,
     ): File? {
         val type = mime ?: runCatching { context.contentResolver.getType(uri) }.getOrNull()
         val ext = type?.let(MimeTypeMap.getSingleton()::getExtensionFromMimeType) ?: "img"
-        // Several picked at once share a second: numbered after the first.
-        val name = "clipboard-${LocalDateTime.now().format(NAME_TIME)}"
+        val name = "$prefix-${LocalDateTime.now().format(NAME_TIME)}"
         val file = generateSequence(1) { it + 1 }.map { File(dir, if (it == 1) "$name.$ext" else "$name-$it.$ext") }.first { !it.exists() }
         try {
             dir.mkdirs()
@@ -327,10 +304,6 @@ class GuestImages(
     }
 }
 
-/**
- * Android's clipboard; [onChange] runs on the main thread when another app (or we) copy.
- * A copied image (Chrome's Copy image) pastes as the guest path [images] saves it to.
- */
 class AndroidClipboard(
     private val context: Context,
     private val images: GuestImages,
@@ -338,7 +311,6 @@ class AndroidClipboard(
 ) : SystemClipboard {
     private val manager = context.getSystemService(ClipboardManager::class.java)
 
-    /** The clip [saved] was saved from, by [stamp]: pasting it again reuses the file. */
     private var savedStamp = 0L
     private var saved: File? = null
 
@@ -351,7 +323,6 @@ class AndroidClipboard(
         return imagePath(item) ?: item.coerceToText(context)?.toString()
     }
 
-    /** Saves [item]'s image for Linux and returns its guest path; null if it's no image or can't be read. */
     @Synchronized
     private fun imagePath(item: ClipData.Item): String? {
         val uri = item.uri ?: return null

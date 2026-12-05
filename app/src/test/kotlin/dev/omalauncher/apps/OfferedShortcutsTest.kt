@@ -13,7 +13,6 @@ class OfferedShortcutsTest {
     private fun order(vararg s: S) = offeredOrder(s.toList(), { it.dynamic }, { it.rank }).map { it.id }
 
     @Test fun manifestOnesComeFirst() {
-        // A chat app's recent chats rank 0 too, but its own "New message" stays on top.
         assertEquals(listOf("compose", "search", "alice", "bob"), order(S("alice", true, 0), S("search", false, 1), S("bob", true, 1), S("compose", false, 0)))
     }
 

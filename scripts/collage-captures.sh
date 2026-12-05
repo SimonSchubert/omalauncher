@@ -50,7 +50,6 @@ restore() {
 }
 trap restore EXIT
 
-# Polls a condition on the device for up to $1 seconds.
 wait_for() {
   local secs=$1
   shift
@@ -61,7 +60,6 @@ wait_for() {
   return 1
 }
 
-# Whether the launcher is the activity in front.
 front() {
   adb shell dumpsys activity activities | grep -q "topResumedActivity=.* $PKG/"
 }
@@ -71,7 +69,6 @@ for scene in "${SCENES[@]}"; do
   read -r theme widgets <<<"$scene"
   if [ $# -gt 0 ] && [[ " $* " != *" $theme "* ]]; then continue; fi
   adb shell am force-stop $PKG
-  # A bare home: no widgets, no layout, no pinned apps.
   adb shell "rm -f $DATA/files/widgets/*.owl $DATA/shared_prefs/widget_grid.xml $DATA/shared_prefs/shortcuts.xml"
   adb shell am start -n $PKG/.MainActivity --es theme "$theme" >/dev/null
   sleep 3
@@ -82,9 +79,7 @@ for scene in "${SCENES[@]}"; do
     adb shell "cp /data/local/tmp/collage.owl $DATA/files/widgets/.$w.owl && chown $owner $DATA/files/widgets/.$w.owl && chmod 600 $DATA/files/widgets/.$w.owl && chcon $label $DATA/files/widgets/.$w.owl && mv $DATA/files/widgets/.$w.owl $DATA/files/widgets/$w.owl"
     wait_for 20 "grep -q '$w.owl' $DATA/shared_prefs/widget_grid.xml" || echo "$theme: $w got no spot" >&2
   done
-  # Theme, wallpaper and the widgets' first data.
   sleep "${WAIT:-12}"
-  # Home again in case another app came up meanwhile, and only keep a shot with the launcher in front throughout.
   for try in $(seq 5); do
     adb shell input keyevent KEYCODE_HOME
     sleep 2
