@@ -200,9 +200,7 @@ private fun rankings(
     rankFile: String,
 ): Map<String, Map<String, Int>> {
     val out = linkedMapOf<String, Map<String, Int>>()
-    // Claude's set first, from rankings/claude-sonnet/, or from the repo's root, where it was before.
-    (File(repo, "rankings/${Catalog.DEFAULT_RANKING}/$rankFile").takeIf { it.exists() } ?: File(repo, rankFile).takeIf { it.exists() })
-        ?.let { out[Catalog.DEFAULT_RANKING] = Catalog.elos(it.readText()) }
+    File(repo, "rankings/${Catalog.DEFAULT_RANKING}/$rankFile").takeIf { it.exists() }?.let { out[Catalog.DEFAULT_RANKING] = Catalog.elos(it.readText()) }
     File(repo, "rankings").listFiles()?.sortedBy { it.name }?.forEach { dir ->
         if (!dir.isDirectory || dir.name == Catalog.DEFAULT_RANKING || !Catalog.RANKING_ID.matches(dir.name)) return@forEach
         File(dir, rankFile).takeIf { it.exists() }?.let { out[dir.name] = Catalog.elos(it.readText()) }
