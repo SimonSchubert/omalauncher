@@ -25,8 +25,6 @@ class LocalNetworkTest {
                 "ws://[::]/",
                 "http://192.168.1.20/",
                 "wss://[fd12::1]:9443/",
-                // A path character java.net.URI rejects but java.net.URL (what the real connection parses with)
-                // tolerates: the host check must still catch this, not silently let it through unchecked.
                 "http://127.0.0.1/not a path",
             )
         ) {

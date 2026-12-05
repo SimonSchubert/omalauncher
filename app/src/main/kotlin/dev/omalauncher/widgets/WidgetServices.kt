@@ -689,8 +689,6 @@ class WidgetServices(
                 // Followed here rather than by HttpURLConnection, which would take the widget's headers (an API key, a
                 // secret) along to whatever server a redirect names: they go only to the server the widget wrote out.
                 repeat(MAX_REDIRECTS + 1) {
-                    // Checked again on every hop: a redirect could point an otherwise ordinary URL at the
-                    // phone's loopback interface or the LAN behind it.
                     LocalNetwork.refuse(target.toString())?.let { return@withContext ShellResult("", it, -1) }
                     val connection = openHttp(target.toString(), timeoutSeconds * 1000, timeoutSeconds * 1000)
                     try {
