@@ -352,16 +352,6 @@ class ComputerLink(
 
     private fun pausedAnswer() = PhoneBridge.Answer.Denied("connected devices are paused on this device; its user resumes them in the settings, connected devices")
 
-    /**
-     * Asks before [what] (plain English: "add the widget \"x.owl\"") happens to [computer]: a notification naming it,
-     * which the user taps to allow or deny. Unanswered within the two minutes omalauncher-link itself waits, or
-     * notifications off here, this denies it (a stale notification is then also taken down). Not skipped for [SELF]:
-     * "self" (or "self:&lt;id&gt;") is itself just a string any guest process can type on the same unauthenticated
-     * command line as a real id, so exempting it would hand back everything this function is for, for free.
-     *
-     * This is what [request]'s comment points to: a mutating verb still needs a tap here, on this device, whatever
-     * guessed or copied the id that named it.
-     */
     private suspend fun confirm(
         computer: Computer,
         what: String,
@@ -394,7 +384,6 @@ class ComputerLink(
                     .setStyle(Notification.BigTextStyle().bigText(context.getString(R.string.link_confirm_text, what)))
                     .addAction(Notification.Action.Builder(icon, context.getString(R.string.link_confirm_approve), pending(ACTION_APPROVE)).build())
                     .addAction(Notification.Action.Builder(icon, context.getString(R.string.link_confirm_deny), pending(ACTION_DENY)).build())
-                    // Swiped away, as not tapped: denied, same as the two minutes running out.
                     .setDeleteIntent(pending(ACTION_DENY))
                     .setAutoCancel(true)
                     .build()
@@ -408,16 +397,6 @@ class ComputerLink(
 
     private fun notConfirmed() = PhoneBridge.Answer.Denied("needs approving on this device first; a notification asks, open for two minutes")
 
-    // request() can't tell omalauncher-link's own ssh session from a bare `omalauncher link ...` run by any other
-    // guest process: both land in the same inbox (PhoneBridge.receive), and the id argument is only what devices()
-    // already hands out in plain text to anyone, with no secret of its own (hello's proof is checked once, right
-    // after linking, and never again); "self" (what this phone's own omalauncher-sync, following another device,
-    // passes as the id below) is just as reachable, with no id to even guess first. So a guest process that only
-    // read an id this way, or typed "self" outright, can act here as if it were that computer. confirm(), above, is
-    // the mitigation this file has for it: a mutating verb still stops short of doing anything until the user taps a
-    // notification, so the worst any of this buys without that tap is reading what's already synced. Giving the ssh
-    // path its own channel - a socket or fd tied to that one session, instead of this shared file inbox any guest
-    // process can write - would close it properly; that's not done here.
     private suspend fun request(
         args: List<String>,
         following: DeviceSync,
@@ -906,13 +885,11 @@ class ComputerLink(
         private const val PAUSED = "paused"
         const val MAX_ACTIVITY = 50
 
-        /** confirm()'s notification channel and its two actions, this app's own and not exported (see registerNotExported). */
         private const val CONFIRM_CHANNEL = "link-confirm"
         private const val ACTION_APPROVE = "dev.omalauncher.linux.link.APPROVE"
         private const val ACTION_DENY = "dev.omalauncher.linux.link.DENY"
         private const val EXTRA_REQUEST = "request"
 
-        /** Under omalauncher-link.sh's own two minutes, so a tap still reaches it before that gives up. */
         private const val CONFIRM_MS = 110_000L
 
         fun noted(
