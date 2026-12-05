@@ -58,6 +58,13 @@
     <string name="store_badge_new">新</string>
 
     <string name="store_needs_newer_detail">需要新版启动器（owl %1$d）；更新启动器后即可安装</string>
+    <string name="store_ai_rating">AI 评分</string>
+    <string name="store_ai_rating_how">这不是用户评价。下面每个 AI 模型都多次将它与商店中的其他项并排比较,每次选出哪个看起来更精致、你更愿意继续使用哪个。这些选择给整个商店排序,星级是它们评分的平均值。</string>
+    <string name="store_ai_rating_close">关闭</string>
+    <string name="store_ai_rating_by">排序模型</string>
+    <string name="store_rating_claude">Claude</string>
+    <string name="store_rating_grok">Grok</string>
+    <string name="store_ai_stars">AI 评分:5 星中的 %1$s 星</string>
     <string name="store_may_have_changes">它可能包含你的修改，更新会覆盖这些修改</string>
     <string name="store_you_changed">你修改过它，更新会覆盖你的修改</string>
     <string name="store_update_anyway">仍然更新 %1$s → %2$s</string>
@@ -122,11 +129,17 @@
     <string name="store_uploading">正在上传…</string>
     <string name="store_share_get_code">获取二维码</string>
     <string name="store_something_wrong">出了点问题</string>
-    <string name="store_share_uploads">把它公开上传到 %1$s，保留 %2$d 天</string>
+    <plurals name="store_share_uploads">
+        <item quantity="other">把它公开上传到 %1$s，保留 %2$d 天</item>
+    </plurals>
     <string name="store_share_send_link">也可以发送链接：永久有效，整个小组件都在链接里。</string>
     <string name="store_share_too_big_link">太大了，无法作为链接发送：请用二维码分享。</string>
-    <string name="store_share_pasted_permanent">链接指向 %1$s，%2$d 天后失效。下面的链接永久有效。</string>
-    <string name="store_share_pasted">链接指向 %1$s，%2$d 天后失效。</string>
+    <plurals name="store_share_pasted_permanent">
+        <item quantity="other">链接指向 %1$s，%2$d 天后失效。下面的链接永久有效。</item>
+    </plurals>
+    <plurals name="store_share_pasted">
+        <item quantity="other">链接指向 %1$s，%2$d 天后失效。</item>
+    </plurals>
     <string name="store_share_permanent">永久有效：整个小组件都在图片里。</string>
     <string name="store_share_code">分享二维码</string>
     <string name="store_share_link">分享链接</string>
@@ -150,8 +163,14 @@
     <string name="store_add">添加</string>
 
     <string name="store_theme_title">社区主题</string>
-    <string name="store_theme_search">搜索 %1$d 个主题</string>
+    <plurals name="store_theme_search">
+        <item quantity="other">搜索 %1$d 个主题</item>
+    </plurals>
     <string name="store_theme_header">由社区制作，列于 omarchy.org/themes · 从 GitHub 安装</string>
+    <string name="store_theme_sort">排序</string>
+    <string name="store_theme_sort_listed">默认顺序</string>
+    <string name="store_theme_sort_newest">最新</string>
+    <string name="store_theme_sort_rating">评分</string>
     <string name="store_theme_in_use">✓ 使用中</string>
     <string name="store_theme_light">浅色</string>
     <string name="store_theme_dark">深色</string>

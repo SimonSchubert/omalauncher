@@ -59,6 +59,13 @@
     <string name="store_badge_new">nuovo</string>
 
     <string name="store_needs_newer_detail">richiede un launcher più recente (owl %1$d); aggiorna il launcher per l’installazione</string>
+    <string name="store_ai_rating">valutazione IA</string>
+    <string name="store_ai_rating_how">Non sono recensioni di persone. Ogni modello di IA qui sotto lo ha visto accanto ad altri dello store molte volte e ogni volta ha scelto quale sembra più curato e quale preferiresti continuare a usare. Queste scelte ordinano tutto lo store, e le stelle sono la media dei loro voti.</string>
+    <string name="store_ai_rating_close">chiudi</string>
+    <string name="store_ai_rating_by">ordinato da</string>
+    <string name="store_rating_claude">Claude</string>
+    <string name="store_rating_grok">Grok</string>
+    <string name="store_ai_stars">valutazione IA: %1$s stelle su 5</string>
     <string name="store_may_have_changes">potrebbe contenere le tue modifiche, e l’aggiornamento le sostituisce</string>
     <string name="store_you_changed">hai fatto delle modifiche, e l’aggiornamento le sostituisce</string>
     <string name="store_update_anyway">aggiorna comunque %1$s → %2$s</string>
@@ -125,11 +132,23 @@
     <string name="store_uploading">caricamento…</string>
     <string name="store_share_get_code">crea codice QR</string>
     <string name="store_something_wrong">qualcosa è andato storto</string>
-    <string name="store_share_uploads">caricamento pubblico su %1$s per %2$d giorni</string>
+    <plurals name="store_share_uploads">
+        <item quantity="one">caricamento pubblico su %1$s per %2$d giorno</item>
+        <item quantity="many">caricamento pubblico su %1$s per %2$d giorni</item>
+        <item quantity="other">caricamento pubblico su %1$s per %2$d giorni</item>
+    </plurals>
     <string name="store_share_send_link">Oppure manda il link: è permanente, contiene tutto il widget.</string>
     <string name="store_share_too_big_link">Troppo grande per un link: condividilo con il codice QR.</string>
-    <string name="store_share_pasted_permanent">Rimanda a %1$s, sparisce tra %2$d giorni. Il link qui sotto è permanente.</string>
-    <string name="store_share_pasted">Rimanda a %1$s, sparisce tra %2$d giorni.</string>
+    <plurals name="store_share_pasted_permanent">
+        <item quantity="one">Rimanda a %1$s, sparisce tra %2$d giorno. Il link qui sotto è permanente.</item>
+        <item quantity="many">Rimanda a %1$s, sparisce tra %2$d giorni. Il link qui sotto è permanente.</item>
+        <item quantity="other">Rimanda a %1$s, sparisce tra %2$d giorni. Il link qui sotto è permanente.</item>
+    </plurals>
+    <plurals name="store_share_pasted">
+        <item quantity="one">Rimanda a %1$s, sparisce tra %2$d giorno.</item>
+        <item quantity="many">Rimanda a %1$s, sparisce tra %2$d giorni.</item>
+        <item quantity="other">Rimanda a %1$s, sparisce tra %2$d giorni.</item>
+    </plurals>
     <string name="store_share_permanent">Permanente: tutto il widget è nell’immagine.</string>
     <string name="store_share_code">condividi codice QR</string>
     <string name="store_share_link">condividi link</string>
@@ -153,8 +172,16 @@
     <string name="store_add">aggiungi</string>
 
     <string name="store_theme_title">temi della community</string>
-    <string name="store_theme_search">cerca tra %1$d temi</string>
+    <plurals name="store_theme_search">
+        <item quantity="one">cerca in %1$d tema</item>
+        <item quantity="many">cerca tra %1$d temi</item>
+        <item quantity="other">cerca tra %1$d temi</item>
+    </plurals>
     <string name="store_theme_header">creati dalla community, elencati su omarchy.org/themes · installati da GitHub</string>
+    <string name="store_theme_sort">ordina</string>
+    <string name="store_theme_sort_listed">come elencati</string>
+    <string name="store_theme_sort_newest">più recenti</string>
+    <string name="store_theme_sort_rating">valutazione</string>
     <string name="store_theme_in_use">✓ in uso</string>
     <string name="store_theme_light">chiaro</string>
     <string name="store_theme_dark">scuro</string>

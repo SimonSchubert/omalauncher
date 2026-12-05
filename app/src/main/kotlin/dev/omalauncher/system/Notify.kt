@@ -9,10 +9,6 @@ import android.content.Context
 import android.content.Intent
 import dev.omalauncher.MainActivity
 
-/**
- * A notification that opens the home screen, on [channel] (named [channelName] in Android's settings). False when it
- * can't be posted: notifications off for the launcher, or the channel. Needs the notification permission.
- */
 fun Context.postNotification(
     channel: String,
     channelName: String,
@@ -30,7 +26,6 @@ fun Context.postNotification(
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(title)
             .setContentText(text)
-            // All of a longer text as it's pulled open, not its first line.
             .setStyle(text?.let { Notification.BigTextStyle().bigText(it) })
             .setContentIntent(open)
             .setAutoCancel(true)
@@ -39,7 +34,6 @@ fun Context.postNotification(
     return true
 }
 
-/** Its own id for each notification, so none replaces one still showing, from before a restart either. */
 private object NotificationIds {
     private var last = 0
 
@@ -50,10 +44,6 @@ private object NotificationIds {
     }
 }
 
-/**
- * A notification about Linux, all on one channel: what `omalauncher notify` posts, and that what another app shared
- * was saved. False as [postNotification]'s.
- */
 fun Context.postLinuxNotification(
     title: String,
     text: String?,

@@ -1,31 +1,26 @@
 package dev.omalauncher.widgets
 
 
-/** One tile in layout.toml, at [cell] or, without one, in the first free spot. */
 sealed interface Tile {
     val cell: Cell?
 }
 
-/** A widget, by its file name in widgets/. */
 data class WidgetTile(
     val file: String,
     override val cell: Cell? = null,
 ) : Tile
 
-/** A pinned app, by its key in the file; see [HomeStore]. */
 data class AppTile(
     val app: String,
     override val cell: Cell? = null,
 ) : Tile
 
-/** A folder of apps, in order; a null [name] is an unnamed one, written "". */
 data class FolderTile(
     val name: String?,
     val apps: List<String>,
     override val cell: Cell? = null,
 ) : Tile
 
-/** A home page in layout.toml: a face, filling it, or tiles. */
 sealed interface PageEntry
 
 data class FacePage(
@@ -36,34 +31,25 @@ data class TilePage(
     val tiles: List<Tile>,
 ) : PageEntry
 
-/** Home as layout.toml says: its pages left to right, and the columns their cells are on. */
 data class HomeLayout(
     val columns: Int,
     val pages: List<PageEntry>,
 )
 
-/**
- * layout.toml: where home's tiles are and its pages' order, as a file the launcher writes as you rearrange home,
- * and agents and the user edit. Pages are `[[page]]` tables in order; see [numbers] for the page numbers they get.
- * A foldable's cover screen has its own under `[cover]`: `columns` and `[[cover.page]]` tables, the same shape; without
- * the section, home on the cover screen starts from the main pages (see [WidgetLayout.show]). Keys it doesn't know at
- * the top are kept, as in style.toml.
- */
+/** Agents and the user edit layout.toml too: keys it doesn't know at the top are kept, as in style.toml. */
 object HomeFile {
     const val VERSION = 1
     private const val VERSION_KEY = "version"
     private const val COLUMNS = "columns"
     private const val PAGE = "page"
 
-    /** The file's keys for [screen]'s columns and pages: at the top for the main screen, in its section for another. */
     private fun columnsKey(screen: Screen) = if (screen == Screen.MAIN) COLUMNS else "${screen.key}.$COLUMNS"
 
     private fun pageKey(screen: Screen) = if (screen == Screen.MAIN) PAGE else "${screen.key}.$PAGE"
 
-    /** The keys the file's own: version, and each screen's columns and pages. */
     private val OWN = listOf(VERSION_KEY) + Screen.entries.flatMap { listOf(columnsKey(it), pageKey(it)) }
 
-    /** Columns a file may say its cells are on: more than [dev.omalauncher.theme.Style.COLUMNS] takes, for a newer launcher's. */
+    /** Wider than [dev.omalauncher.theme.Style.COLUMNS] takes: a newer launcher's file may say more. */
     private val COLUMN_RANGE = 1..20
 
     val HEADER =
@@ -83,9 +69,7 @@ object HomeFile {
         """.trimMargin()
 
     data class Decoded(
-        /** The main screen's layout. */
         val layout: HomeLayout,
-        /** Each screen's layout the file has; the main one always, the others when their section is there. */
         val screens: Map<Screen, HomeLayout>,
         val problems: List<String>,
     )
@@ -109,7 +93,6 @@ object HomeFile {
         out[COLUMNS] = layout.columns.toDouble()
         for ((k, v) in table) if (k !in OWN) out[k] = v
         out[PAGE] = encodePages(layout)
-        // A screen's section after the main pages, columns first; one the launcher doesn't write isn't in the file.
         for ((screen, l) in screens) {
             if (screen == Screen.MAIN) continue
             out[columnsKey(screen)] = l.columns.toDouble()
@@ -136,7 +119,6 @@ object HomeFile {
         tile.cell?.let { c ->
             out["x"] = c.x.toDouble()
             out["y"] = c.y.toDouble()
-            // Apps and folders are always one cell.
             if (tile is WidgetTile) {
                 out["w"] = c.w.toDouble()
                 out["h"] = c.h.toDouble()
@@ -146,7 +128,6 @@ object HomeFile {
         return out
     }
 
-    /** The file's [table] as layouts, the main screen's and each other screen's with a section; [columns] is the grid's when the file doesn't say. */
     fun decode(
         table: Map<String, Any>,
         columns: Int,
@@ -194,7 +175,6 @@ object HomeFile {
             }
             val tiles = p["tiles"]
             if (tiles != null) {
-                // A face fills its page: tiles written with it go on a page of their own, right after.
                 if (face != null) problems += "$where: a face fills its page; its tiles went on the next"
                 if (tiles !is List<*>) {
                     problems += "$where: tiles takes a list, [ { widget = \"…\" }, … ]"
@@ -263,7 +243,6 @@ object HomeFile {
             return null
         }
         if ((w == null) != (h == null)) problems += "$where: w and h size it, both or neither"
-        // Without a size, it keeps its own; see HomeStore.
         return Cell(x, y, if (w != null && h != null) w else 0, if (w != null && h != null) h else 0)
     }
 

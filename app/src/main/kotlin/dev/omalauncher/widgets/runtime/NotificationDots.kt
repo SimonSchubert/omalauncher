@@ -20,14 +20,13 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 
-/** What a dot goes on: an app in a profile (as in [dev.omalauncher.apps.AndroidApp.profile]), or with [shortcut], that one of its shortcuts. */
 data class DotKey(
     val packageName: String,
     val profile: Long?,
     val shortcut: String? = null,
 )
 
-/** Whether a notification can put a dot on its app, by Launcher3's rules. Android's own dot settings are [Ranking.canShowBadge]'s. */
+/** Launcher3's rules. Android's own dot settings are [Ranking.canShowBadge]'s. */
 internal fun countsForDot(
     flags: Int,
     channel: String?,
@@ -40,7 +39,6 @@ internal fun countsForDot(
     return !title.isNullOrEmpty() || !text.isNullOrEmpty()
 }
 
-/** The notifications that can put a dot on an app, by their keys. Not thread-safe. */
 internal class DotTable {
     private class Entry(
         val owner: DotKey,
@@ -63,12 +61,10 @@ internal class DotTable {
 
     fun clear() = entries.clear()
 
-    /** Android changed what may show a dot: a channel's setting, the phone's, or Do Not Disturb. */
     fun rank(shows: (String) -> Boolean) {
         for ((key, entry) in entries) entry.shows = shows(key)
     }
 
-    /** Every app with a dot, and every shortcut: a notification from a conversation dots that chat's shortcut, not the app's other ones. */
     fun dots(): Set<DotKey> =
         buildSet {
             for (entry in entries.values) {
@@ -79,18 +75,11 @@ internal class DotTable {
         }
 }
 
-/**
- * Which apps have a notification dot, for their icons on home, in folders and in the drawer. Follows [MediaListener]
- * one notification at a time, from what Android hands it, so it never asks Android for the shade after the first
- * read. Without notification access the listener never binds, nothing runs here and every icon reads an empty set.
- */
 object NotificationDots {
-    /** One at a time and in order, so a notification that comes during the first read is applied after it. */
     private val worker = CoroutineScope(SupervisorJob() + Dispatchers.Default.limitedParallelism(1) + CoroutineExceptionHandler { _, e -> Log.w("widgets", "notification dots", e) })
 
     private val table = DotTable()
 
-    /** Only changes when a dot comes or goes, so a second message from an app redraws nothing. */
     private var current by mutableStateOf(emptySet<DotKey>())
 
     fun has(

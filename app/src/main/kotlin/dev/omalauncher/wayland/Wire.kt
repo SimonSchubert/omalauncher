@@ -2,14 +2,8 @@ package dev.omalauncher.wayland
 
 import java.nio.ByteBuffer
 
-/** Wayland fixed-point 24.8 conversion. */
 fun Float.toFixed(): Int = (this * 256f).toInt()
 
-/**
- * Reads the arguments of one request from the connection's receive buffer.
- * One instance per connection, pointed at each message in turn. Fds are
- * taken from the connection's queue in order.
- */
 class Args(
     private val buf: ByteBuffer,
     private val fds: ArrayDeque<Int>,
@@ -51,7 +45,6 @@ class Args(
 
 private fun pad(n: Int) = (n + 3) and 3.inv()
 
-/** Builds one event message in a buffer sized to it. */
 class Event(
     objectId: Int,
     private val opcode: Int,
@@ -63,7 +56,6 @@ class Event(
     var fd = -1
         private set
 
-    /** Whether [fd] is ours to close once sent (or dropped), rather than kept for reuse like a keymap. */
     var closeFd = false
         private set
 
@@ -107,14 +99,13 @@ class Event(
         closeFd = close
     }
 
-    fun string(s: String?) =
+    fun string(s: String?): Event =
         apply {
             if (s == null) return int(0)
             val encoded = s.toByteArray()
             bytes(encoded, encoded.size + 1)
         }
 
-    /** Closes [fd] if it's ours to close; once only, so a sent and a dropped event can't close it twice. */
     @Synchronized
     fun releaseFd() {
         if (!closeFd) return
@@ -128,7 +119,7 @@ class Event(
             for (v in values) int(v)
         }
 
-    /** A length-prefixed blob of [len] bytes: [data], then zeros (a string's NUL), padded to 4. */
+    /** Wayland's wire format: a length-prefixed blob, a string's NUL included, padded to 4. */
     private fun bytes(
         data: ByteArray,
         len: Int,

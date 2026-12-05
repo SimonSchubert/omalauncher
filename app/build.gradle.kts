@@ -1,3 +1,4 @@
+import com.android.build.api.artifact.SingleArtifact
 import java.security.MessageDigest
 import java.util.Properties
 
@@ -6,47 +7,38 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
-// The Play upload key, from the gitignored keystore.properties at the repo root.
 val uploadKey = rootProject.file("keystore.properties").takeIf { it.exists() }
     ?.let { f -> Properties().apply { f.inputStream().use(::load) } }
 
 // The NDK proot is built with (scripts/fetch-proot.sh); wlbridge uses the same one.
 val prootNdk = rootProject.file("scripts/fetch-proot.sh").readLines().first { it.startsWith("NDK_VERSION=") }.substringAfter('=')
 
-// sherpa-onnx, for on-device speech (Parakeet), isn't on Maven: its release AAR, fetched once into the gitignored
-// app/libs and checked against its SHA-256. Its other ABIs drop out with abiFilters.
-val sherpaVersion = "2.0.1"
-val sherpaSha256 = "a8d09d1d32f3eb8520482c6d3d43fae674681c5b050385967c70a3c2c9bf0ee7"
-val sherpaAar = file("libs/sherpa-onnx-$sherpaVersion.aar").also { aar ->
-    if (aar.isFile) return@also
-    val url = "https://github.com/k2-fsa/sherpa-onnx/releases/download/v$sherpaVersion/sherpa-onnx-$sherpaVersion.aar"
-    logger.lifecycle("Fetching $url")
-    val part = File(aar.path + ".part")
-    aar.parentFile.mkdirs()
-    uri(url).toURL().openStream().use { input -> part.outputStream().use { input.copyTo(it) } }
-    val sha = MessageDigest.getInstance("SHA-256").digest(part.readBytes()).joinToString("") { "%02x".format(it) }
-    check(sha == sherpaSha256) { "$url has SHA-256 $sha, not $sherpaSha256" }
-    part.renameTo(aar)
-}
+val sherpaAar = file("libs/sherpa-onnx.aar")
 
 android {
     namespace = "dev.omalauncher"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) { minorApiLevel = 1 }
+    }
     ndkVersion = prootNdk
 
     defaultConfig {
         applicationId = "dev.omalauncher"
         minSdk = 29
         targetSdk = 37
-        versionCode = 47
-        versionName = "1.11.0"
+        versionCode = 52
+        versionName = "1.16.0"
         ndk { abiFilters += "arm64-v8a" }
     }
 
     buildFeatures { buildConfig = true }
 
-    // play: the AAB for Google Play, with Play's in-app updates, whose library is closed source. foss: the APK on
-    // GitHub releases, which F-Droid builds too, without it; its LauncherUpdates asks GitHub releases instead.
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
+    }
+
+    // Play's in-app updates library is closed source; F-Droid builds the foss flavor, without it.
     flavorDimensions += "store"
     productFlavors {
         create("foss") {
@@ -65,13 +57,10 @@ android {
             // Extract .so files to nativeLibraryDir: proot is exec'd from there.
             useLegacyPackaging = true
             keepDebugSymbols += listOf("**/libproot.so", "**/libproot-loader.so")
-            // sherpa-onnx's C and C++ APIs: the app only uses its JNI library.
-            excludes += listOf("**/libsherpa-onnx-c-api.so", "**/libsherpa-onnx-cxx-api.so")
         }
     }
 
-    // Every language's text in every install: settings can pick a language the phone isn't set to (AppLanguage), and
-    // Play's language splits would only carry the phone's.
+    // Play's language splits would carry only the phone's language; settings can pick another (AppLanguage).
     bundle { language { enableSplit = false } }
 
     // android.util.Log and friends are no-ops in JVM tests instead of throwing.
@@ -92,26 +81,30 @@ android {
         // en-XA and ar-XB: text that stays plain English or left-to-right there isn't in res/ yet.
         debug { isPseudoLocalesEnabled = true }
         release {
-            // Shrinks the APK and drops what the app doesn't use, like the owl module's unused parts.
             isMinifyEnabled = true
-            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-sherpa.pro")
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-sherpa.pro", "proguard-reproducible.pro")
             signingConfig = signingConfigs.getByName(if (uploadKey != null) "release" else "debug")
         }
     }
 }
 
-// ExamplesTest reads the widget examples and the README from here, so editing them reruns it.
-tasks.withType<Test>().configureEach { inputs.dir("src/main/assets/widgets") }
+tasks.withType<Test>().configureEach {
+    inputs.dir("src/main/assets/widgets")
+    inputs.dir("src/main/cpp")
+    inputs.dir("src/main/assets")
+    inputs.dir(rootProject.file("owl/src"))
+    inputs.dir(rootProject.file("scripts"))
+    inputs.dir(rootProject.file("patches"))
+    inputs.files(rootProject.file("build.gradle.kts"), rootProject.file("settings.gradle.kts"), rootProject.file("owl/build.gradle.kts"))
+    inputs.files(rootProject.fileTree("store") { include("**/*.py") })
+}
 
-// Gitignored, built by scripts/fetch-proot.sh. Without it a release still builds, but every Linux command fails.
 tasks.matching { it.name.matches(Regex("pre\\w*ReleaseBuild")) }.configureEach {
     val proot = file("src/main/jniLibs/arm64-v8a/libproot.so")
     doFirst { check(proot.exists()) { "$proot is missing; run scripts/fetch-proot.sh" } }
 }
 
-// The libraries don't follow a pull: built before patches/proot or the script changed, they make an app with
-// an old proot (and no fast lane library) that builds and installs like any other. The script leaves a hash
-// of what it built from in .source; a debug build without any libraries stays possible (CI lints that way).
+// Gitignored libraries don't follow a pull. CI lints a debug build without any.
 tasks.matching { it.name.matches(Regex("pre\\w*(Debug|Release)Build")) }.configureEach {
     val libs = file("src/main/jniLibs/arm64-v8a")
     val root = rootProject.projectDir
@@ -125,6 +118,75 @@ tasks.matching { it.name.matches(Regex("pre\\w*(Debug|Release)Build")) }.configu
         val now = digest.digest().joinToString("") { "%02x".format(it) }
         val built = File(libs, ".source").takeIf { it.isFile }?.readText()?.trim()
         check(built == now) { "$libs was built from an older patches/proot or scripts/fetch-proot.sh; run scripts/fetch-proot.sh" }
+        val pinned = sources.first().readLines().first { it.startsWith("PROOT=") }.substringAfter('=')
+        val binary = File(libs, "libproot.so").readBytes().toString(Charsets.ISO_8859_1)
+        check("\u0000$pinned\u0000" in binary) { "$libs/libproot.so is not proot $pinned; run scripts/fetch-proot.sh" }
+    }
+}
+
+tasks.matching { it.name.matches(Regex("pre\\w*(Debug|Release)Build")) }.configureEach {
+    val vt = file("src/main/cpp/ghostty-vt")
+    val script = rootProject.file("scripts/fetch-ghostty-vt.sh")
+    inputs.file(script)
+    doFirst {
+        val built = File(vt, ".source").takeIf { it.isFile }?.readText()?.trim() ?: return@doFirst
+        val now = MessageDigest.getInstance("SHA-256").digest(script.readBytes()).joinToString("") { "%02x".format(it) }
+        check(built == now) { "$vt was built by an older scripts/fetch-ghostty-vt.sh; run it again" }
+    }
+}
+
+tasks.matching { it.name.matches(Regex("pre\\w*(Debug|Release)Build")) }.configureEach {
+    val script = rootProject.file("scripts/fetch-sherpa.sh")
+    val aar = sherpaAar
+    val source = File(aar.path + ".source")
+    inputs.file(script)
+    doFirst {
+        check(aar.isFile) { "$aar is missing; run scripts/fetch-sherpa.sh" }
+        val now = MessageDigest.getInstance("SHA-256").digest(script.readBytes()).joinToString("") { "%02x".format(it) }
+        check(source.takeIf { it.isFile }?.readText()?.trim() == now) { "$aar was built by an older scripts/fetch-sherpa.sh; run it again" }
+    }
+}
+
+abstract class CheckPlayPermissions : DefaultTask() {
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.NONE)
+    abstract val manifest: RegularFileProperty
+
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.NONE)
+    abstract val allowed: RegularFileProperty
+
+    @get:OutputFile
+    abstract val checked: RegularFileProperty
+
+    @TaskAction
+    fun check() {
+        val declared =
+            Regex("""<uses-permission(?:-sdk-23)?\s[^>]*?android:name="([^"]+)"""")
+                .findAll(manifest.get().asFile.readText()).map { it.groupValues[1] }.toSortedSet()
+        val listed = allowed.get().asFile.readLines().map { it.trim() }.filter { it.isNotEmpty() && !it.startsWith("#") }.toSortedSet()
+        val added = declared - listed
+        val gone = listed - declared
+        check(added.isEmpty()) {
+            "The play build asks for ${added.joinToString()}, which app/play-permissions.txt doesn't list. A permission Play " +
+                "restricts goes in app/src/foss/AndroidManifest.xml, and the code checks context.declares(...) before using it. " +
+                "Add it to play-permissions.txt only when Play allows it for this app."
+        }
+        check(gone.isEmpty()) { "The play build no longer asks for ${gone.joinToString()}: remove it from app/play-permissions.txt" }
+        checked.get().asFile.writeText(declared.joinToString("\n", postfix = "\n"))
+    }
+}
+
+androidComponents {
+    onVariants(selector().withFlavor("store" to "play")) { variant ->
+        val name = variant.name.replaceFirstChar(Char::uppercase)
+        val checkPermissions =
+            tasks.register<CheckPlayPermissions>("check${name}Permissions") {
+                manifest.set(variant.artifacts.get(SingleArtifact.MERGED_MANIFEST))
+                allowed.set(layout.projectDirectory.file("play-permissions.txt"))
+                checked.set(layout.buildDirectory.file("intermediates/play-permissions/${variant.name}.txt"))
+            }
+        tasks.matching { it.name in setOf("assemble$name", "bundle$name", "lint$name") }.configureEach { dependsOn(checkPermissions) }
     }
 }
 

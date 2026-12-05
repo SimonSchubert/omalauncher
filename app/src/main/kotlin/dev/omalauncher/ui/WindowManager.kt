@@ -2,6 +2,7 @@ package dev.omalauncher.ui
 
 import android.os.Handler
 import android.os.Looper
+import androidx.annotation.MainThread
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
@@ -14,13 +15,6 @@ import dev.omalauncher.wayland.WindowManagerHooks
 import dev.omalauncher.wayland.XdgToplevel
 import kotlin.math.abs
 
-/**
- * Window state for Linux toplevels. Every toplevel is shown as its own Android
- * task (LinuxWindowActivity), which draws it with a [dev.omalauncher.wayland.WindowRenderer];
- * the home screen holds widgets, not windows, except the terminals widgets
- * embed, which [claim] takes instead (see [TerminalTiles]). Lives on the main thread;
- * protocol callbacks are posted over.
- */
 class WindowManager : WindowManagerHooks {
     lateinit var server: WaylandServer
     private val main = Handler(Looper.getMainLooper())
@@ -28,28 +22,20 @@ class WindowManager : WindowManagerHooks {
     var focused by mutableStateOf<XdgToplevel?>(null)
         private set
 
-    /** Toplevels that have (or are getting) their own Android task. */
     val appWindows = mutableStateListOf<XdgToplevel>()
 
-    /** Each window's size in pixels, as its activity lays it out. */
     private val sizes = HashMap<XdgToplevel, Pair<Int, Int>>()
 
-    /** Starts the activity for an app window; set by the runtime. */
     var openAppWindow: (handle: String) -> Unit = {}
 
-    /** Takes a new toplevel for a home-screen tile instead of its own task; see [TerminalTiles]. */
     var claim: (XdgToplevel) -> Boolean = { false }
 
-    /** A claimed toplevel went away. */
     var release: (XdgToplevel) -> Unit = {}
 
-    /** A toplevel showed up, before it's claimed or opened. */
     var created: (XdgToplevel) -> Unit = {}
 
-    /** A window got the keyboard (again); set by the runtime, which catches terminals up on the text size. */
     var focusGained: (XdgToplevel) -> Unit = {}
 
-    /** Toplevels shown inside tiles. */
     private val embedded = HashSet<XdgToplevel>()
 
     /**
@@ -61,11 +47,12 @@ class WindowManager : WindowManagerHooks {
     private val session = System.currentTimeMillis().toString(36)
     private var nextHandle = 1
 
+    @MainThread
     fun windowByHandle(handle: String?) = handle?.let(handles::get)
 
+    @MainThread
     fun handleOf(window: XdgToplevel) = handles.entries.firstOrNull { it.value === window }?.key
 
-    /** Pixels per logical pixel (the wl_output scale). */
     val scale get() = server.output.scale
 
     override fun toplevelCreated(toplevel: XdgToplevel) {
@@ -92,7 +79,7 @@ class WindowManager : WindowManagerHooks {
         }
     }
 
-    /** Sizes an app window to its activity; called when that activity's view gets its size. */
+    @MainThread
     fun applyAppLayout(
         window: XdgToplevel,
         width: Int,
@@ -104,21 +91,19 @@ class WindowManager : WindowManagerHooks {
 
     fun close(window: XdgToplevel) = synchronized(server) { window.close() }
 
+    @MainThread
     fun focus(toplevel: XdgToplevel?) {
         val previous = focused
         focused = toplevel
         synchronized(server) {
             server.input.setKeyboardFocus(toplevel?.surface)
-            // Refresh the "activated" state on both windows.
             listOfNotNull(previous, toplevel).distinct().forEach { configure(it) }
         }
         toplevel?.let(focusGained)
     }
 
-    /**
-     * Zooms the focused [window]'s text [steps] times with Ctrl+= or Ctrl+-,
-     * foot's font-increase and font-decrease. Only the focused window gets keys.
-     */
+    /** Ctrl+= and Ctrl+- are foot's font-increase and font-decrease. */
+    @MainThread
     fun zoom(
         window: XdgToplevel,
         steps: Int,
@@ -178,7 +163,6 @@ class WindowManager : WindowManagerHooks {
 
     fun touchUp(id: Int) = server.postInput { touchUp(id) }
 
-    /** Whether [hit] is on the row where its client last said its text cursor is: a terminal's prompt line. */
     fun onTextCursorRow(hit: SurfaceHit) =
         synchronized(server) {
             val (_, y, _, height) = server.input.textCursor(hit.surface) ?: return@synchronized false
@@ -187,13 +171,12 @@ class WindowManager : WindowManagerHooks {
 
     fun scrollStop() = server.postInput { pointerAxisStop() }
 
-    /** Closes [window]'s popups, newest first. */
     private fun dismissPopups(window: XdgToplevel) =
         synchronized(server) {
             server.popups.filter { server.toplevelOf(it.surface) === window }.asReversed().forEach { it.dismiss() }
         }
 
-    /** Focus handling for a press at [hit] in [window]; returns false if the press only dismissed popups. */
+    @MainThread
     fun onPress(
         window: XdgToplevel,
         hit: SurfaceHit?,

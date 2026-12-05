@@ -11,7 +11,6 @@ class WebSocketConnectTest {
     /** 192.0.2.x (TEST-NET) never answers, like a network whose IPv6 is broken. */
     private fun dead(n: Int) = InetAddress.getByName("192.0.2.$n")
 
-    /** A dead first address doesn't hold up the next one, and IPv6 takes its turn second. */
     @Test fun fallsBackQuickly() {
         ServerSocket(0).use { server ->
             val began = System.currentTimeMillis()
@@ -23,7 +22,6 @@ class WebSocketConnectTest {
         }
     }
 
-    /** When nothing answers, the first address's error says why. */
     @Test fun failsWithTheFirstError() {
         val port = ServerSocket(0).use { it.localPort }
         val e =
@@ -32,10 +30,7 @@ class WebSocketConnectTest {
         assertTrue("$e", e is IOException && e.suppressed.size == 1)
     }
 
-    /**
-     * Nothing at all within the time given is a timeout. Not on 443: a VPN's web filter (NordVPN's) answers there for
-     * any address, TEST-NET too.
-     */
+    /** Not on 443: a VPN's web filter (NordVPN's) answers there for any address, TEST-NET too. */
     @Test fun timesOut() {
         val began = System.currentTimeMillis()
         val e = runCatching { WebSocket.connectTcp(listOf(dead(1)), 9, 500) }.exceptionOrNull()

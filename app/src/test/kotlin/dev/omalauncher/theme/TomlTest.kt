@@ -96,7 +96,6 @@ class TomlTest {
         assertEquals(2, pages.size)
         assertEquals(listOf(mapOf("widget" to "b.owl", "x" to 0.0, "y" to 0.0, "w" to 2.0, "h" to 2.0)), (pages[0] as Map<*, *>)["tiles"])
         assertEquals(mapOf("face" to "c.owl"), pages[1])
-        // The section's keys may come after its tables too, and don't fall into the last table.
         val after = Toml.parse("[[cover.page]]\nface = \"c.owl\"\n[cover]\ncolumns = 4\n")
         assertEquals(mapOf("cover.page" to listOf(mapOf("face" to "c.owl")), "cover.columns" to 4.0), after)
     }
@@ -113,7 +112,6 @@ class TomlTest {
         val text = Toml.write(t)
         assertEquals(t, Toml.parse(text))
         assertEquals("version = 1\ncolumns = 6\n\n[[page]]\nface = \"a.owl\"\n\n[cover]\ncolumns = 4\n\n[[cover.page]]\ntiles = [\n  { widget = \"b.owl\", x = 0, y = 0, w = 2, h = 2 },\n]\n", text)
-        // Without keys of its own, the section is only its tables.
         assertEquals("[[cover.page]]\nface = \"c.owl\"\n", Toml.write(mapOf("cover.page" to listOf(mapOf("face" to "c.owl")))))
     }
 

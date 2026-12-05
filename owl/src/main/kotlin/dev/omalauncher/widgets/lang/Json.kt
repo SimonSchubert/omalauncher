@@ -1,13 +1,10 @@
 package dev.omalauncher.widgets.lang
 
-/** Minimal JSON reader straight into [Value]s; commands that print JSON are parsed once, here. */
 object Json {
     fun parse(text: String): Value = Reader(text).run { value().also { skip(); if (i < s.length) fail("trailing text") } }
 
-    /** JSON if it parses, otherwise the text itself. */
     fun parseOrText(text: String): Value = runCatching { parse(text.trim()) }.getOrElse { Str(text) }
 
-    /** [v] as JSON, or null for what JSON can't hold (colors, functions); past [limit] characters it throws. */
     fun write(
         v: Value,
         limit: Int = Int.MAX_VALUE,
@@ -153,7 +150,7 @@ object Json {
         }
 
         fun string(): String {
-            i++ // opening quote
+            i++
             val out = StringBuilder()
             while (true) {
                 if (i >= s.length) fail("unterminated string")
