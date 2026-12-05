@@ -71,4 +71,10 @@
     <string name="home_news_hours">saat</string>
     <string name="home_news_minutes">dk</string>
     <string name="home_news_seconds">sn</string>
+    <string name="home_android_widgets">android widget\'ları</string>
+    <string name="home_android_widgets_search">widget ara…</string>
+    <string name="home_android_widgets_loading">widget\'lar yükleniyor…</string>
+    <string name="home_android_widgets_empty">widget bulunamadı</string>
+    <string name="home_android_widget_configure">yapılandır</string>
+    <string name="home_android_widget_unavailable">widget kullanılamıyor</string>
 </resources>

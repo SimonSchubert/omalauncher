@@ -99,4 +99,11 @@
     <string name="home_news_hours">hours</string>
     <string name="home_news_minutes">min</string>
     <string name="home_news_seconds">sec</string>
+    <!-- Native Android AppWidgets picker and tile controls. -->
+    <string name="home_android_widgets">android widgets</string>
+    <string name="home_android_widgets_search">search widgets…</string>
+    <string name="home_android_widgets_loading">loading widgets…</string>
+    <string name="home_android_widgets_empty">no widgets found</string>
+    <string name="home_android_widget_configure">configure</string>
+    <string name="home_android_widget_unavailable">widget unavailable</string>
 </resources>

@@ -69,4 +69,10 @@
     <string name="home_news_hours">時間</string>
     <string name="home_news_minutes">分</string>
     <string name="home_news_seconds">秒</string>
+    <string name="home_android_widgets">Androidウィジェット</string>
+    <string name="home_android_widgets_search">ウィジェットを検索…</string>
+    <string name="home_android_widgets_loading">ウィジェットを読み込み中…</string>
+    <string name="home_android_widgets_empty">ウィジェットが見つかりません</string>
+    <string name="home_android_widget_configure">設定</string>
+    <string name="home_android_widget_unavailable">ウィジェットを利用できません</string>
 </resources>

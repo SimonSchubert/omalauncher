@@ -41,6 +41,10 @@ tiles = [
 - A widget file left out of the file stays where it is, and a new file goes by
   its `page:`, `order:` and `size:`. To take a widget off home, move its file to
   `.removed/`.
+- Native Android widgets placed from home's long-press menu appear as
+  `{ android_widget = <id>, provider = "pkg/cls", x = …, y = …, w = …, h = … }`
+  and can be moved or resized here; like `.owl` widgets, leaving one out keeps it
+  where it is, and removing it on the phone unbinds its system widget ID.
 - What couldn't be read is in `errors.txt` next to it, and on the phone's home.
   A file that doesn't parse changes nothing, and isn't saved over until it's fixed.
 

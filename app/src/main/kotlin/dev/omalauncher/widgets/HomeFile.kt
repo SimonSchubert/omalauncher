@@ -25,6 +25,13 @@ data class FolderTile(
     override val cell: Cell? = null,
 ) : Tile
 
+/** A native Android AppWidget, by its system AppWidget ID and optional provider component name. */
+data class AndroidWidgetTile(
+    val id: Int,
+    val provider: String? = null,
+    override val cell: Cell? = null,
+) : Tile
+
 /** A home page in layout.toml: a face, filling it, or tiles. */
 sealed interface PageEntry
 
@@ -132,12 +139,16 @@ object HomeFile {
             is WidgetTile -> out["widget"] = tile.file
             is AppTile -> out["app"] = tile.app
             is FolderTile -> out["folder"] = tile.name.orEmpty()
+            is AndroidWidgetTile -> {
+                out["android_widget"] = tile.id.toDouble()
+                tile.provider?.takeIf { it.isNotBlank() }?.let { out["provider"] = it }
+            }
         }
         tile.cell?.let { c ->
             out["x"] = c.x.toDouble()
             out["y"] = c.y.toDouble()
             // Apps and folders are always one cell.
-            if (tile is WidgetTile) {
+            if (tile is WidgetTile || tile is AndroidWidgetTile) {
                 out["w"] = c.w.toDouble()
                 out["h"] = c.h.toDouble()
             }
@@ -216,14 +227,30 @@ object HomeFile {
             problems += "$where: write a tile as { widget = \"…\" }, { app = \"…\" } or { folder = \"…\", apps = [...] }"
             return null
         }
-        val kinds = listOf("widget", "app", "folder").filter { it in t }
+        val kinds = listOf("widget", "app", "folder", "android_widget").filter { it in t }
         if (kinds.size != 1) {
-            problems += "$where: a tile is one of widget, app or folder"
+            problems += "$where: a tile is one of widget, app, folder or android_widget"
             return null
         }
         val kind = kinds[0]
-        val known = setOf(kind, "x", "y", "w", "h") + if (kind == "folder") setOf("apps") else emptySet()
+        val extra =
+            when (kind) {
+                "folder" -> setOf("apps")
+                "android_widget" -> setOf("provider")
+                else -> emptySet()
+            }
+        val known = setOf(kind, "x", "y", "w", "h") + extra
         for (k in t.keys) if (k !in known) problems += "$where: $k isn't a $kind tile's"
+        if (kind == "android_widget") {
+            val id = t[kind]?.let(::whole)?.takeIf { it >= 0 }
+            if (id == null) {
+                problems += "$where: android_widget takes a whole number id"
+                return null
+            }
+            val provider = (t["provider"] as? String)?.trim()?.ifEmpty { null }
+            val cell = cell(t, sized = true, where, problems)
+            return AndroidWidgetTile(id, provider, cell)
+        }
         val name = t[kind] as? String
         if (name == null || (kind != "folder" && name.isBlank())) {
             problems += "$where: $kind takes a name in quotes"

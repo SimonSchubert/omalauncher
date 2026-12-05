@@ -97,4 +97,10 @@
     <string name="home_news_hours">giờ</string>
     <string name="home_news_minutes">phút</string>
     <string name="home_news_seconds">giây</string>
+    <string name="home_android_widgets">tiện ích android</string>
+    <string name="home_android_widgets_search">tìm tiện ích…</string>
+    <string name="home_android_widgets_loading">đang tải tiện ích…</string>
+    <string name="home_android_widgets_empty">không tìm thấy tiện ích</string>
+    <string name="home_android_widget_configure">cấu hình</string>
+    <string name="home_android_widget_unavailable">tiện ích không khả dụng</string>
 </resources>

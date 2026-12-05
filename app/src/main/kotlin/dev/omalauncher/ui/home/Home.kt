@@ -14,6 +14,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withTimeoutOrNull
+import dev.omalauncher.widgets.AndroidWidgetItem
 import dev.omalauncher.widgets.FACE_PAGE
 import dev.omalauncher.widgets.isFacePage
 import dev.omalauncher.widgets.lang.OwlKind
@@ -323,6 +324,7 @@ fun HomeScreen(
         when (item) {
             is WidgetItem -> engine.removeWidget(item.spec)
             is Shortcut, is Folder -> engine.shortcuts.remove(item.key)
+            is AndroidWidgetItem -> engine.androidWidgets.remove(item.key)
         }
         engine.layout.remove(item.key)
     }
@@ -507,6 +509,12 @@ fun HomeScreen(
                             EditAction(stringResource(R.string.home_share)) {
                                 state.editing = null
                                 state.sharing = spec
+                            }
+                        }
+                        if (item is AndroidWidgetItem && engine.androidWidgets.isConfigurable(item)) {
+                            EditAction(stringResource(R.string.home_android_widget_configure)) {
+                                state.editing = null
+                                engine.androidWidgets.reconfigure(item)
                             }
                         }
                         EditAction(stringResource(R.string.home_remove), Palette.red) { remove(item) }
@@ -738,6 +746,7 @@ private fun HomeTile(
                 runtime.open(item)
             }
             is Folder -> { -> arrange.folder = item.key }
+            is AndroidWidgetItem -> { -> }
         }
     // Keys reach a tile as a finger does: Enter opens it, and Menu or holding Enter selects it, as a long press.
     // What takes taps in a widget is inside it, Right away; Enter goes there too on one with no tap of its own.
@@ -802,6 +811,14 @@ private fun HomeTile(
                 modifier = tile,
                 onTap = open,
                 dot = item.apps.any(runtime::hasDot),
+            )
+        is AndroidWidgetItem ->
+            AndroidWidgetTile(
+                item = item,
+                androidWidgets = engine.androidWidgets,
+                focused = highlighted,
+                selected = selected,
+                modifier = tile,
             )
     }
 }

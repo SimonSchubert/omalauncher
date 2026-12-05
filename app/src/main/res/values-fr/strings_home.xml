@@ -73,4 +73,10 @@
     <string name="home_news_hours">heures</string>
     <string name="home_news_minutes">min</string>
     <string name="home_news_seconds">sec</string>
+    <string name="home_android_widgets">widgets android</string>
+    <string name="home_android_widgets_search">rechercher des widgets…</string>
+    <string name="home_android_widgets_loading">chargement des widgets…</string>
+    <string name="home_android_widgets_empty">aucun widget trouvé</string>
+    <string name="home_android_widget_configure">configurer</string>
+    <string name="home_android_widget_unavailable">widget indisponible</string>
 </resources>

@@ -70,4 +70,10 @@
     <string name="home_news_hours">时</string>
     <string name="home_news_minutes">分</string>
     <string name="home_news_seconds">秒</string>
+    <string name="home_android_widgets">Android 微件</string>
+    <string name="home_android_widgets_search">搜索微件…</string>
+    <string name="home_android_widgets_loading">正在加载微件…</string>
+    <string name="home_android_widgets_empty">未找到微件</string>
+    <string name="home_android_widget_configure">配置</string>
+    <string name="home_android_widget_unavailable">微件不可用</string>
 </resources>

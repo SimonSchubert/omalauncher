@@ -38,13 +38,17 @@ class LauncherState {
     /** The menu from long-pressing empty home space. */
     var homeMenuOpen by mutableStateOf(false)
 
+    /** The native Android widget picker panel. */
+    var androidWidgetPickerOpen by mutableStateOf(false)
+
     /** The open drawer or a full-screen panel hides the home screen; animated widgets stop ticking under it. */
     val homeCovered: Boolean
-        get() = drawer.value > 0.99f || shared != null || sharing != null
+        get() = drawer.value > 0.99f || shared != null || sharing != null || androidWidgetPickerOpen
 
-    /** Closes every overlay screen (the home menu, widget sharing). */
+    /** Closes every overlay screen (the home menu, widget sharing, Android widget picker). */
     fun closeScreens() {
         homeMenuOpen = false
+        androidWidgetPickerOpen = false
         shared = null
         sharing = null
     }
@@ -59,7 +63,7 @@ class LauncherState {
     val stripEntry = FocusRequester()
 
     /** Gives home's first tile the keys' focus while home shows, for an arrow with nothing focused to start from. Whether one took it. */
-    fun focusHome() = drawer.value == 0f && pulled == null && !homeMenuOpen && homeEntry.requestFocus()
+    fun focusHome() = drawer.value == 0f && pulled == null && !homeMenuOpen && !androidWidgetPickerOpen && homeEntry.requestFocus()
 
     /** How far the home pages are scrolled, 0 (first) to 1 (last); the background slides along. */
     var wallpaperOffset by mutableFloatStateOf(0.5f)
@@ -87,7 +91,7 @@ class LauncherState {
 
     /** [statusBarAway], and nothing over it: no drawer, menu or panel. Then the status bar hides. */
     val fullScreen: Boolean
-        get() = statusBarAway && drawer.value < 0.01f && !homeMenuOpen && shared == null && sharing == null
+        get() = statusBarAway && drawer.value < 0.01f && !homeMenuOpen && !androidWidgetPickerOpen && shared == null && sharing == null
 
     /** Home page currently showing (1-based); the drawer pins apps there. */
     var currentPage by mutableStateOf(1)
