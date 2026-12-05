@@ -136,8 +136,8 @@ private fun index(args: List<String>): Int {
     // Both install as market-<author>-<name>.owl, so an app can't take a widget's id: widgets were there first.
     val widgetIds =
         if (kind == OwlKind.App) File(repo, "widgets").listFiles().orEmpty().flatMap { a -> a.listFiles().orEmpty().map { "${a.name}/${it.name}" } }.toSet() else emptySet()
-    // tools/rank.py's ratings, each kind among its own. Claude's file is the published order and the
-    // elo/stars fields; every other model's set is rankings/<model>/ with the same file name.
+    // tools/rank.py's ratings, each kind among its own, one set per model in rankings/<model>/.
+    // Claude's file is the published order and the elo/stars fields.
     val rankFile = when (kind) { OwlKind.App -> "rank-apps.txt"; OwlKind.Face -> "rank-faces.txt"; else -> "rank.txt" }
     val models = rankings(repo, rankFile)
     val elos = models[Catalog.DEFAULT_RANKING].orEmpty()
@@ -200,7 +200,9 @@ private fun rankings(
     rankFile: String,
 ): Map<String, Map<String, Int>> {
     val out = linkedMapOf<String, Map<String, Int>>()
-    File(repo, rankFile).takeIf { it.exists() }?.let { out[Catalog.DEFAULT_RANKING] = Catalog.elos(it.readText()) }
+    // Claude's set first, from rankings/claude-sonnet/, or from the repo's root, where it was before.
+    (File(repo, "rankings/${Catalog.DEFAULT_RANKING}/$rankFile").takeIf { it.exists() } ?: File(repo, rankFile).takeIf { it.exists() })
+        ?.let { out[Catalog.DEFAULT_RANKING] = Catalog.elos(it.readText()) }
     File(repo, "rankings").listFiles()?.sortedBy { it.name }?.forEach { dir ->
         if (!dir.isDirectory || dir.name == Catalog.DEFAULT_RANKING || !Catalog.RANKING_ID.matches(dir.name)) return@forEach
         File(dir, rankFile).takeIf { it.exists() }?.let { out[dir.name] = Catalog.elos(it.readText()) }

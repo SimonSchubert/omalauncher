@@ -68,7 +68,7 @@ object Catalog {
     /** The Omarchy theme the store draws a widget's preview.png in. */
     const val DEFAULT_THEME = "tokyo-night"
 
-    /** In the store repo its votes and rank files are the unsuffixed ones (rank.txt, tools/rank-votes.jsonl); every other model has its own under rankings/<id>/. */
+    /** The model whose rank file gives the store's order and elo/stars. In the store repo each model's votes and rank files are under rankings/<id>/ (rank.txt, rank-votes.jsonl). */
     const val DEFAULT_RANKING = "claude-sonnet"
 
     val RANKING_ID = Regex("""[a-z0-9][a-z0-9.-]{0,40}""")
