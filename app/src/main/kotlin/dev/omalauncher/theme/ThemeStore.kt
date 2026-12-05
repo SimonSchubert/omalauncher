@@ -264,7 +264,7 @@ class ThemeStore(
             download = ThemeDownload.Running(0)
             try {
                 val files = ReleaseFiles.parse(context.assetText(RELEASE_FILES))
-                check(files.ref == OMARCHY_REF) { "$RELEASE_FILES is for ${files.ref}, rerun scripts/fetch-theme-colors.sh" }
+                check(files.ref == RELEASE) { "$RELEASE_FILES is for ${files.ref}, rerun scripts/fetch-theme-colors.sh" }
                 release.download(files, picked, dirs.user) { download = ThemeDownload.Running(it) }
                 themes = scan()
                 complete = true
@@ -465,10 +465,12 @@ class ThemeStore(
         const val RELEASE_FILES = "omarchy-files.txt"
 
         /**
-         * The Omarchy commit themes and configs come from. Changing it updates them on every install;
-         * rerun scripts/fetch-theme-colors.sh after, for [RELEASE_FILES] and the bundled colors.
+         * The Omarchy commits themes and configs come from (backgrounds: omarchy-themes-backgrounds, 4.6+). Changing
+         * either updates them on every install; rerun scripts/fetch-theme-colors.sh after, for [RELEASE_FILES] and the bundled colors.
          */
-        const val OMARCHY_REF = "ac2690cd7be4f47e4a255f5e2e78d904d436b068"
+        const val OMARCHY_REF = "1b37ae97a9c2f52ed8ad156182f6b6505175d10e"
+        const val BACKGROUNDS_REF = "9296ce85bd77913e15ec20176d72e6d57d698295"
+        const val RELEASE = "$OMARCHY_REF $BACKGROUNDS_REF"
 
         private const val RENDERED_BY = "rendered_by"
         private const val DEFAULT_THEME = "tokyo-night"

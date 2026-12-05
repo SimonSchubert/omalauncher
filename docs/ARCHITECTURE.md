@@ -201,14 +201,16 @@ asks GitHub's releases API instead (at most hourly) and "update" opens the
 release page. Installs made by an F-Droid client never ask; F-Droid updates
 them.
 
-Pinned versions: `ThemeStore.OMARCHY_REF` (the Omarchy commit) and
-`CLIAMP_VERSION` in `Bootstrap.kt`. Changing the first makes every install
+Pinned versions: `ThemeStore.OMARCHY_REF` (the Omarchy commit) with
+`ThemeStore.BACKGROUNDS_REF` (the omarchy-themes-backgrounds commit, where the
+themes' backgrounds live since Omarchy 4.6), and `CLIAMP_VERSION` in
+`Bootstrap.kt`. Changing either of the first two makes every install
 download the new themes on its next start (`ThemeStore.ensureRelease`, with or
 without Linux); rerun `scripts/fetch-theme-colors.sh` with it, since first run
 fetches only the picked theme's colors and first background by the names that
 script bundles, and the download fetches the files it lists in
 `assets/omarchy-files.txt` one by one (about 80 MB, where the repo's tarball
-is 180), keeping what arrived across interrupted attempts. Changing the second updates Linux installs through the steps
+is 180), keeping what arrived across interrupted attempts. Changing `CLIAMP_VERSION` updates Linux installs through the steps
 above.
 
 Guest processes die with the app, so the Wayland protocol, the socket and the
