@@ -8,7 +8,6 @@ const val BTN_LEFT = 0x110
 const val BTN_RIGHT = 0x111
 const val BTN_MIDDLE = 0x112
 
-/** wl_pointer.axis_source values. */
 const val AXIS_SOURCE_WHEEL = 0
 const val AXIS_SOURCE_FINGER = 1
 
@@ -18,7 +17,6 @@ internal const val MOD_CTRL = 4
 internal const val MOD_ALT = 8
 internal const val MOD_SUPER = 64
 
-/** Seat state: pointer and keyboard focus. All methods must be called with the server locked. */
 class Input(
     private val server: WaylandServer,
 ) {
@@ -36,7 +34,6 @@ class Input(
 
     private fun now() = SystemClock.uptimeMillis().toInt()
 
-    /** Uses a NUL-terminated XKB keymap file, extended with slots for other characters; see [Keymap]. */
     fun setKeymap(path: String) {
         val file = File(path)
         keymap =
@@ -49,7 +46,6 @@ class Input(
         keyboards.forEach(::sendKeymap)
     }
 
-    /** Sends a fresh fd each time, so a keymap that changes doesn't close one a queued event holds. */
     private fun sendKeymap(k: KeyboardResource) {
         val file = keymap?.file ?: return
         val fd = Native.openReadOnly(file.path)
@@ -60,7 +56,6 @@ class Input(
         k.send(k.event(0).uint(1).fd(fd, close = true).uint(file.length().toInt()))
     }
 
-    /** Types a character no US key has, by binding it to a spare key first. */
     fun typeCodePoint(codePoint: Int) {
         val map = keymap ?: return
         val (code, changed) = map.slotFor(codePoint)
@@ -72,9 +67,8 @@ class Input(
     fun addKeyboard(k: KeyboardResource) {
         keyboards += k
         sendKeymap(k)
-        // Rate 0 disables client-side repeat. Under proot a client can stall long enough for
-        // its repeat timer to fire many times before it sees the release; Android's own
-        // repeat events are forwarded instead (see KeyboardBridge).
+        // wl_keyboard: rate 0 disables client-side repeat. Under proot a client can stall long enough for
+        // its repeat timer to fire many times before it sees the release.
         if (k.version >= 4) k.send(k.event(5).int(0).int(0))
         val focus = keyboardFocus
         if (focus != null && focus.client === k.client) {
@@ -91,13 +85,11 @@ class Input(
 
     private fun textInputsOf(client: Client) = client.all(TextInput::class.java)
 
-    /** A text input made while its client has keyboard focus enters that surface right away, as a keyboard does. */
     fun addTextInput(t: TextInput) {
         val focus = keyboardFocus
         if (focus != null && focus.client === t.client) t.enter(focus)
     }
 
-    /** Where [surface]'s client last said its text cursor is, while [surface] has the keyboard: x, y, width, height. */
     fun textCursor(surface: Surface): IntArray? {
         if (keyboardFocus !== surface) return null
         return textInputsOf(surface.client).firstNotNullOfOrNull { it.cursor }
@@ -107,8 +99,7 @@ class Input(
 
     fun setKeyboardFocus(surface: Surface?) {
         if (surface === keyboardFocus || surface?.destroyed == true) return
-        // Android doesn't tell a window about keys released after it lost focus; start clean
-        // so a key held across the switch isn't swallowed as "already down" next time.
+        // Android doesn't tell a window about keys released after it lost focus.
         pressedKeys.clear()
         depressedMods = 0
         keyboardFocus?.let { old ->
@@ -118,13 +109,12 @@ class Input(
         val previous = keyboardFocus
         keyboardFocus = surface
         surface?.let { s ->
-            // The selection goes to a client before its keyboard focus, so a paste right away works.
             if (s.client !== previous?.client) server.selection.focusChanged(s.client)
             keyboardsOf(s.client).forEach {
                 it.send(it.event(1).uint(server.nextSerial()).obj(s.id).ints(IntArray(0)))
                 sendModifiers(it)
             }
-            // After the keyboard's enter: foot expects it first.
+            // foot expects the keyboard's enter first.
             textInputsOf(s.client).forEach { it.enter(s) }
         }
     }
@@ -157,13 +147,11 @@ class Input(
     }
 
 
-    /** Moves the pointer to surface-local ([x], [y]) on [surface], or off all surfaces. */
     fun pointerMotion(
         surface: Surface?,
         x: Float,
         y: Float,
     ) {
-        // Hit testing ran on the UI thread; the surface may have gone since.
         if (surface?.destroyed == true) return pointerMotion(null, 0f, 0f)
         if (surface !== pointerFocus) {
             pointerFocus?.let { old ->
@@ -202,7 +190,6 @@ class Input(
         }
     }
 
-    /** Scroll by logical pixels; positive is down/right. [steps] is the wheel click count, if any. */
     fun pointerAxis(
         dx: Float,
         dy: Float,
@@ -231,12 +218,10 @@ class Input(
         }
     }
 
-    /** Surfaces that received each active touch point's down event; later events go there. */
     private val touchFocus = HashMap<Int, Surface>()
 
     private fun touchesOf(client: Client) = client.all(TouchResource::class.java)
 
-    /** Whether the surface's client listens for touch; otherwise touch is emulated with the pointer. */
     fun wantsTouch(surface: Surface) = touchesOf(surface.client).isNotEmpty()
 
     fun touchDown(

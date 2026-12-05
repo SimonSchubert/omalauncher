@@ -7,7 +7,6 @@ import java.nio.file.Files
 import java.nio.file.LinkOption
 import java.nio.file.StandardCopyOption
 
-/** One row in a folder listing. [path] is the guest path of the entry itself (links not followed). */
 data class GuestEntry(
     val name: String,
     val path: String,
@@ -15,23 +14,18 @@ data class GuestEntry(
     val isLink: Boolean,
     val size: Long,
     val modified: Long,
-    /** Entries in the folder; null for files and unreadable folders. */
     val children: Int?,
 )
 
 /**
- * The guest filesystem seen from Android. Guest symlinks are absolute guest paths
- * (/bin -> usr/bin, /etc/localtime -> /usr/share/zoneinfo/...), so they're resolved
- * here against the rootfs rather than by the host, which would escape it. Changes
- * never follow links: deleting a link removes the link, not what it points to.
+ * Guest symlinks are absolute guest paths (/bin -> usr/bin, /etc/localtime -> /usr/share/zoneinfo/...), so they're
+ * resolved here against the rootfs rather than by the host, which would escape it. Changes never follow links:
+ * deleting a link removes the link, not what it points to.
  */
 class GuestFs(
-    /** The Android file for an absolute guest path, following proot's binds (see [Proot.hostFile]). */
     private val hostOf: (String) -> File,
-    /** Whether a resolved file, links followed by Android, is still one the guest can see (see [Proot.guestVisible]). */
     private val inside: (File) -> Boolean = { true },
 ) {
-    /** Collapses ".", ".." and duplicate slashes; always absolute. */
     fun normalize(path: String): String {
         val out = ArrayDeque<String>()
         for (part in path.split('/')) {
@@ -51,10 +45,6 @@ class GuestFs(
         name: String,
     ) = normalize("$dir/$name")
 
-    /**
-     * The guest path with every symlink resolved inside the guest. With
-     * [followLast] false the final component is left as is (to act on a link itself).
-     */
     fun resolve(
         path: String,
         followLast: Boolean = true,
@@ -93,7 +83,6 @@ class GuestFs(
         followLast: Boolean = true,
     ): File {
         val file = hostOf(resolve(path, followLast))
-        // Acting on a link itself, only where it is has to be inside.
         val real = (if (followLast) file else file.parentFile)?.canonicalFile
         if (real != null && !inside(real)) throw IOException("outside Linux: $path")
         return file
@@ -113,7 +102,6 @@ class GuestFs(
                 val path = child(base, name)
                 val self = hostOf(path)
                 val isLink = Files.isSymbolicLink(self.toPath())
-                // A link in a loop or out of Linux shows as broken.
                 val target = if (isLink) runCatching { host(path) }.getOrNull() else self
                 val isDir = target?.isDirectory == true
                 GuestEntry(
@@ -172,7 +160,6 @@ class GuestFs(
         Files.deleteIfExists(p)
     }
 
-    /** Copies or moves [paths] into [dir], renaming to "name (copy)" on clashes. */
     fun paste(
         paths: List<String>,
         dir: String,
@@ -186,7 +173,7 @@ class GuestFs(
             val name = freeName(destDir, src.name)
             val dest = host(child(destDir, name), followLast = false)
             if (move) {
-                if (parent(srcResolved) == destDir) continue // already here
+                if (parent(srcResolved) == destDir) continue
                 runCatching { Files.move(src.toPath(), dest.toPath()) }.getOrElse {
                     copyHost(src, dest)
                     deleteHost(src)
@@ -197,7 +184,6 @@ class GuestFs(
         }
     }
 
-    /** [name] in [dir], a resolved guest folder, or "name (copy)" and on beside one already there. */
     fun freeName(
         dir: String,
         name: String,
@@ -223,7 +209,6 @@ class GuestFs(
     }
 }
 
-/** [name], or "name (copy)", "name (copy 2)" and on, the first that isn't [taken]; an extension stays last. */
 fun copyName(
     name: String,
     taken: (String) -> Boolean,

@@ -6,6 +6,7 @@ import android.database.Cursor
 import android.net.Uri
 import android.provider.DocumentsContract
 import android.provider.DocumentsContract.Document
+import androidx.annotation.WorkerThread
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.setValue
@@ -25,23 +26,18 @@ import java.util.concurrent.CancellationException
  */
 internal fun Intent.showingStorage(): Intent = putExtra("android.provider.extra.SHOW_ADVANCED", true).putExtra("android.content.extra.SHOW_ADVANCED", true)
 
-/**
- * Where the document [id] of Android's own storage provider is in the phone's shared storage: "primary:Pictures/Trips"
- * is "Pictures/Trips". Null for another provider's, or on a memory card, which Linux has no path to.
- */
+/** Android's storage provider names a document "primary:Pictures/Trips". Linux has no path to a memory card. */
 internal fun storagePathOf(
     authority: String?,
     id: String,
 ): String? = id.takeIf { authority == "com.android.externalstorage.documents" && it.startsWith("primary:") }?.removePrefix("primary:")?.trim('/')
 
 /**
- * Whether a file inside a Linux folder being copied to the phone goes along. Not links, which a phone folder can't
- * hold and Android would follow on its own paths rather than Linux's (out of Linux, or in a loop); nor pipes and the
- * like, which would never finish reading.
+ * Not links, which a phone folder can't hold and Android would follow on its own paths rather than Linux's; nor
+ * pipes and the like, which would never finish reading.
  */
 internal fun copiesOut(file: File) = !Files.isSymbolicLink(file.toPath()) && (file.isDirectory || file.isFile)
 
-/** [name] in [dir] if nothing has it, else "name (2)", "name (3)" and so on, the number before the extension. */
 internal fun freeFile(
     dir: File,
     name: String,
@@ -52,10 +48,6 @@ internal fun freeFile(
     return generateSequence(2) { it + 1 }.map { File(dir, "$stem ($it)$ext") }.first { !it.exists() }
 }
 
-/**
- * [write]'s file under [name] in [dir], or "name (2)" beside one already there. It's written under a hidden name and
- * moved onto its own at the end, so a copy cut short leaves no half file.
- */
 internal fun saveWhole(
     dir: File,
     name: String,
@@ -82,14 +74,10 @@ internal fun clearForCopy(dest: File) {
 }
 
 /**
- * Folders of the phone's own (anyone's photos, downloads, documents) that the user picked in Android's folder picker
- * and so let the launcher read and change, for good: Android keeps the grant across restarts and updates until it's
- * taken back here, or the app is uninstalled. Linux can't mount them (proot can't mount a content uri), so it reaches
- * them through `omalauncher` (folders, ls, get, put) and the user through Files; see [PhoneStorage] for the path
- * Linux does have, with the launcher's own files only.
+ * Android keeps a folder picker's grant across restarts and updates until it's taken back here, or the app is
+ * uninstalled. proot can't mount a content uri, so Linux reaches them through `omalauncher`.
  *
- * A folder is named by its own name ("Camera"), a second one of the same name by "Camera 2"; a path in one is that
- * name, then the names down to the file: "Camera/2026/a.jpg". The grants themselves are the list: nothing is saved.
+ * The grants themselves are the list: nothing is saved.
  */
 class PhoneFolders(
     private val context: Context,
@@ -97,13 +85,10 @@ class PhoneFolders(
     class Folder(
         val name: String,
         val tree: Uri,
-        /** The folder itself. */
         val root: Doc,
-        /** Where it is in the phone's shared storage ("Pictures/Trips"); null for one elsewhere, like a cloud drive's. */
         val storagePath: String?,
     )
 
-    /** A file or folder in a [Folder]; [path] as Linux names it, from the folder's name on. */
     class Doc(
         val tree: Uri,
         val id: String,
@@ -118,11 +103,10 @@ class PhoneFolders(
 
     private val resolver get() = context.contentResolver
 
-    /** Goes up with each folder added or taken out, for screens that show them. */
     var changes by mutableIntStateOf(0)
         private set
 
-    /** The folders granted, oldest first. Asks the providers for their names: off the main thread. */
+    @WorkerThread
     fun folders(): List<Folder> {
         val seen = HashMap<String, Int>()
         return resolver.persistedUriPermissions
@@ -131,7 +115,6 @@ class PhoneFolders(
             .mapNotNull { grant ->
                 val tree = grant.uri
                 val id = DocumentsContract.getTreeDocumentId(tree)
-                // A folder deleted since, or on a card taken out: there's nothing to show of it until it's back.
                 val root = runCatching { doc(tree, id, "") }.getOrNull() ?: return@mapNotNull null
                 val n = (seen[root.name] ?: 0) + 1
                 seen[root.name] = n
@@ -140,19 +123,16 @@ class PhoneFolders(
             }
     }
 
-    /** Keeps the folder [tree] picked in Android's folder picker (ACTION_OPEN_DOCUMENT_TREE). */
     fun add(tree: Uri) {
         resolver.takePersistableUriPermission(tree, Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
         changes++
     }
 
-    /** Gives the folder back: the launcher, and so Linux, can't reach it any more. Its files stay. */
     fun remove(folder: Folder) {
         runCatching { resolver.releasePersistableUriPermission(folder.tree, Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION) }
         changes++
     }
 
-    /** What [path] names ("Camera/2026/a.jpg"), or null when there's no such folder or file. */
     fun find(
         path: String,
         folders: List<Folder> = folders(),
@@ -164,7 +144,6 @@ class PhoneFolders(
         return doc
     }
 
-    /** The files and folders in [dir], folders first, by name. */
     fun list(dir: Doc): List<Doc> {
         val uri = DocumentsContract.buildChildDocumentsUriUsingTree(dir.tree, dir.id)
         val docs = ArrayList<Doc>()
@@ -187,7 +166,7 @@ class PhoneFolders(
         name: String,
     ): Doc = create(dir, name, mimeOf(name) ?: "application/octet-stream")
 
-    /** A new file or folder; one by that name already there is an error, not renamed as providers would. */
+    /** Providers rename a new file whose name is taken. */
     private fun create(
         dir: Doc,
         name: String,
@@ -216,7 +195,6 @@ class PhoneFolders(
         if (!DocumentsContract.deleteDocument(resolver, doc.uri)) throw IOException("cannot delete ${doc.name}")
     }
 
-    /** [doc] into the Linux file or folder [dest], all of a folder; an existing file there is overwritten, as cp does. */
     fun copyIn(
         doc: Doc,
         dest: File,
@@ -234,7 +212,6 @@ class PhoneFolders(
         }
     }
 
-    /** The Linux file or folder [src] into [dir] as [name], all of a folder; an existing file there is overwritten. */
     fun copyOut(
         src: File,
         dir: Doc,
@@ -257,7 +234,6 @@ class PhoneFolders(
         return doc
     }
 
-    /** Another app's doc into [dir] (a file the user picked), under its own name, or "name (2)" beside one already there. */
     fun copyIn(
         uri: Uri,
         dir: File,
@@ -279,7 +255,6 @@ class PhoneFolders(
         }
     }
 
-    /** Text another app shared, into [dir] as a .txt file named after the moment. */
     fun writeShared(
         text: CharSequence,
         dir: File,
@@ -288,7 +263,6 @@ class PhoneFolders(
         return saveWhole(dir, "shared-$moment.txt") { it.writeText(text.toString()) }
     }
 
-    /** The name [uri]'s provider gives it, and one a file may have. */
     private fun nameOf(uri: Uri): String =
         query(uri, arrayOf(Document.COLUMN_DISPLAY_NAME))?.use { c -> if (c.moveToFirst()) c.getString(0) else null }
             ?.substringAfterLast('/')?.takeIf { it.isNotBlank() && it != "." && it != ".." } ?: "file"

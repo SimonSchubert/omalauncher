@@ -18,33 +18,22 @@ import java.util.concurrent.TimeUnit
 import kotlin.math.abs
 
 /**
- * On-device text-to-speech with Supertonic 3 through sherpa-onnx ([SupertonicModel]), for [Speaker] to read replies
- * with instead of the phone's engine. Supertonic reads plain text itself; sherpa-onnx 2 dropped eSpeak, which Piper and
- * Kokoro voices need to read anything but the words in their lexicons.
- *
- * One thread generates and a second plays, so the next part is generated while one plays; [stop] drops what's queued
- * and cuts what's playing. Supertonic makes a text whole before any of it can play (about a third of its length on a
- * Pixel 9a), so a text is read in [parts]: a short first one when a reply starts, so it's heard soon. The model (about
- * 150 MB in memory) is loaded on first use and let go after [IDLE_MIN] minutes without a text, or once it's deleted.
- * Callbacks come on those threads.
+ * Supertonic reads plain text itself; sherpa-onnx 2 dropped eSpeak, which Piper and Kokoro voices need to read anything
+ * but the words in their lexicons. Supertonic makes a text whole before any of it can play (about a third of its length
+ * on a Pixel 9a). The model takes about 150 MB in memory.
  */
 internal class SherpaVoice(
     private val context: Context,
-    /** A bit of audio went out: for the orb's beat. */
     private val chunk: () -> Unit,
-    /** A text is finished; not for those [stop] dropped. */
     private val done: () -> Unit,
-    /** A text couldn't be read: the model failed to load, generate or play. */
     private val failed: () -> Unit,
 ) {
     private class Job(
-        /** Empty: only load the model. */
         val text: String,
         val language: String,
         val rate: Float,
         val voice: Int,
         val generation: Int,
-        /** The last part of a text: its end is marked once it's played. */
         val last: Boolean,
     )
 
@@ -54,15 +43,12 @@ internal class SherpaVoice(
 
     private var thread: Thread? = null
 
-    /** The loaded model; generating thread only. */
     private var loaded: OfflineTts? = null
 
     @Volatile private var track: AudioTrack? = null
 
-    /** The [generation] whose audio [track] is playing, -1 with no stream open. */
     @Volatile private var playing = -1
 
-    /** Loads the model ahead of the first text. */
     fun warmUp() {
         queue += Job("", "", 1f, 0, generation, last = false)
         ensure()
@@ -74,8 +60,6 @@ internal class SherpaVoice(
         rate: Float,
         voice: Int,
     ) {
-        // A reply starts: nothing's queued or playing. What [stop] cut off doesn't count: its stream stays open, paused,
-        // until the next reply plays on it.
         val now = generation
         val starts = queue.none { it.text.isNotEmpty() } && pieces.none { it.generation == now } && playing != now
         val parts = parts(text, starts)
@@ -106,7 +90,6 @@ internal class SherpaVoice(
     private fun run() {
         while (true) {
             val job = queue.poll(IDLE_MIN, TimeUnit.MINUTES)
-            // Not used for a while, or deleted in the settings: the memory goes back.
             if (job == null || !SupertonicModel.files.downloaded(context)) letGo()
             if (job == null) continue
             var rate = 0
@@ -154,7 +137,6 @@ internal class SherpaVoice(
         return tts
     }
 
-    /** Generates [job]'s audio and hands it to [play]; its sample rate. */
     private fun read(job: Job): Int {
         val tts = load()
         val rate = tts.sampleRate()
@@ -193,24 +175,20 @@ internal class SherpaVoice(
             .also { track = it }
     }
 
-    /** What's generated, for [play]: audio, or the end of a text (null). */
     private class Piece(
         val samples: FloatArray?,
         val rate: Int,
         val generation: Int,
-        /** How fast it's played, 1 normal. */
         val speed: Float = 1f,
     )
 
     private val pieces = LinkedBlockingQueue<Piece>()
 
-    /** Frames written to [track] since it last started; play thread only. */
     private var written = 0L
 
     /**
-     * Plays [pieces] as they come. A reply gets a stream of its own, opened at its first part and closed once the last
-     * has played out, the way Android's engine does it, and starts with a little silence while the speaker wakes. A
-     * stream that fails is dropped, and the text counts as done, so Voice doesn't wait for it forever.
+     * A reply gets a stream of its own, the way Android's engine does it, and starts with a little silence while the
+     * speaker wakes.
      */
     private fun play() {
         while (true) {
@@ -220,9 +198,7 @@ internal class SherpaVoice(
                 try {
                     val out = track
                     if (out != null && piece.generation == generation) {
-                        // Done when it's been heard, not when it's been handed over.
                         drain(out, piece)
-                        // The last of the reply: the stream closes, and the next reply opens a new one.
                         if (pieces.isEmpty() && queue.none { it.text.isNotEmpty() }) close()
                     }
                 } catch (e: Exception) {
@@ -253,7 +229,6 @@ internal class SherpaVoice(
         if (out.playState != AudioTrack.PLAYSTATE_PLAYING) {
             out.play()
             written = 0
-            // Sped up by Android, the pitch kept.
             runCatching { out.playbackParams = PlaybackParams().setSpeed(piece.speed).setPitch(1f) }.onFailure { Log.w(TAG, "can't play at ${piece.speed}x", it) }
             val lead = FloatArray(piece.rate * LEAD_MS / 1000)
             out.write(lead, 0, lead.size, AudioTrack.WRITE_BLOCKING)
@@ -271,7 +246,6 @@ internal class SherpaVoice(
         }
     }
 
-    /** Waits for what's been written to [out] to play, up to a second and a half; not once stopped. */
     private fun drain(
         out: AudioTrack,
         piece: Piece,
@@ -298,25 +272,17 @@ internal class SherpaVoice(
         /** Silence ahead of a reply, while the speaker wakes up. */
         private const val LEAD_MS = 300
 
-        /** Minutes without a text before the model is let go. */
         private const val IDLE_MIN = 5L
 
-        /** The longest part read at once: a run-on text (code, a list without full stops) waits no longer than this. */
         const val MOST = 200
 
-        /** A reply's first part, cut at its first pause after [FIRST_MIN] characters when it's longer than [FIRST]. */
         const val FIRST = 80
         const val FIRST_MIN = 20
 
         private val SENTENCE_END = setOf('.', '!', '?', '…', '。', '！', '？')
         private val PAUSES = setOf(',', ';', ':', '–', '—', '，', '；', '：', '、')
 
-        /**
-         * [text] in the parts it's read in, each made whole before it plays: a reply's first ([first]) cut short at its
-         * first pause (a comma, a colon) so it's heard soon, and none longer than [MOST], cut at a pause or else a
-         * space. Nothing when there's nothing to say: a text without letters or digits ("...", emoji) comes out as
-         * babble or silence.
-         */
+        /** Supertonic reads a text without letters or digits ("...", emoji) as babble or silence. */
         fun parts(
             text: String,
             first: Boolean,
@@ -344,17 +310,11 @@ internal class SherpaVoice(
             return parts.filter { it.any(Char::isLetterOrDigit) }
         }
 
-        /** Whether [text] ends a sentence, so a full pause follows it, not a comma's. */
         fun ends(text: String) = text.trimEnd().lastOrNull()?.let { it in SENTENCE_END } ?: false
 
-        /** Quieter than this counts as silence. */
         private const val QUIET = 0.01f
 
-        /**
-         * [samples] without most of the silence Supertonic puts around a text (about 0.35 s before, 0.5 s after): the
-         * first word comes sooner, and the pause between parts is a pause, not a second of nothing. A little is kept
-         * before, and after, a comma's or a full stop's worth ([sentence]). Silence throughout: nothing.
-         */
+        /** Supertonic puts silence around a text: about 0.35 s before, 0.5 s after. */
         fun trim(
             samples: FloatArray,
             rate: Int,

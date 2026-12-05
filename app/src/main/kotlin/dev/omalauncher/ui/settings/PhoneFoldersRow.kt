@@ -32,7 +32,6 @@ import dev.omalauncher.ui.Palette
 import dev.omalauncher.ui.TextSize
 import dev.omalauncher.ui.card
 
-/** Android's folder picker; the folder picked is kept as one of the [PhoneFolders]. */
 @Composable
 internal fun rememberAddPhoneFolder(folders: PhoneFolders): () -> Unit {
     val context = LocalContext.current
@@ -61,7 +60,6 @@ internal fun rememberAddPhoneFolder(folders: PhoneFolders): () -> Unit {
     }
 }
 
-/** The phone folders Linux reaches, on top of the permissions screen: each to remove, and one to add. */
 @Composable
 internal fun PhoneFoldersRow(folders: PhoneFolders) {
     val add = rememberAddPhoneFolder(folders)

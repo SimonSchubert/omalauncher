@@ -33,7 +33,6 @@ class EditorTextTest {
         assertEquals("\t", indentUnit("a {\n\tb\n}"))
         assertEquals("    ", indentUnit("a:\n    b:\n        c"))
         assertEquals("  ", indentUnit("no indent here"))
-        // A blank line of spaces says nothing about the indent.
         assertEquals("    ", indentUnit("a\n  \n    b"))
     }
 

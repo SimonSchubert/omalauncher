@@ -20,7 +20,6 @@ class KeyActionsTest {
 
     private val inst = WidgetInstance(Compiler.compile("keybar \"k\" {\n meta { owl: 12 }\n Text { text: \"k\" } }"), services, { errors += it })
 
-    /** A key name built from values, which the compiler can't check, says what's wrong rather than pressing nothing. */
     @Test fun badNamesFromValuesAreReported() {
         inst.act("pressKey", listOf(Str("escape")))
         inst.act("latch", listOf(Str("super")))

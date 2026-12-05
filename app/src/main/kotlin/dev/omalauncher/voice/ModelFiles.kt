@@ -5,12 +5,14 @@ import android.os.Handler
 import android.os.Looper
 import android.text.format.Formatter
 import android.util.Log
+import androidx.annotation.MainThread
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.core.content.edit
 import dev.omalauncher.R
 import dev.omalauncher.net.openHttp
 import dev.omalauncher.widgets.lang.hex
@@ -19,12 +21,6 @@ import java.io.FileOutputStream
 import java.io.IOException
 import java.security.MessageDigest
 
-/**
- * A speech model's files on the phone ([ParakeetModel], [SupertonicModel]): downloaded when asked for in the voice
- * settings, each checked against its SHA-256. A download that stops picks up where it was. In noBackupFilesDir/[folder]:
- * hundreds of MB have no place in a backup. Whether the model is used is a setting of its own ([on], saved as [pref]),
- * so the phone's own service can be picked again without downloading it again; a finished download turns it on.
- */
 internal class ModelFiles(
     private val tag: String,
     private val folder: String,
@@ -32,14 +28,12 @@ internal class ModelFiles(
     private val pref: String,
 ) {
     class Part(
-        /** Where it goes, in [dir]. */
         val name: String,
         val url: String,
         val size: Long,
         val sha256: String,
     )
 
-    /** All of it, in bytes. */
     val size = parts.sumOf { it.size }
 
     fun dir(context: Context) = File(context.noBackupFilesDir, folder)
@@ -49,7 +43,6 @@ internal class ModelFiles(
         part: Part,
     ) = File(dir(context), part.name)
 
-    /** Whether every file is there; each was checked as it arrived. */
     fun downloaded(context: Context) = parts.all { file(context, it).length() == it.size }
 
     private fun prefs(context: Context) = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -57,13 +50,9 @@ internal class ModelFiles(
     @Volatile
     private var onState: MutableState<Boolean>? = null
 
-    /**
-     * The pick as Compose state, made from [saved] by its first reader. Made, not written: the first reader can be the
-     * drawer's snapshotFlow, whose snapshot is read-only, and a write there throws.
-     */
+    /** Compose: a write in snapshotFlow's read-only snapshot throws, and the first reader can be the drawer's. */
     internal fun onState(saved: () -> Boolean): MutableState<Boolean> = onState ?: synchronized(this) { onState ?: mutableStateOf(saved()).also { onState = it } }
 
-    /** Whether the model is picked over the phone's own service, once it's downloaded. */
     fun on(context: Context): Boolean = onState { prefs(context).getBoolean(pref, true) }.value
 
     fun setOn(
@@ -71,28 +60,23 @@ internal class ModelFiles(
         on: Boolean,
     ) {
         onState { on }.value = on
-        prefs(context).edit().putBoolean(pref, on).apply()
+        prefs(context).edit { putBoolean(pref, on) }
     }
 
-    /** Whether the model is the one used: picked ([on]) and downloaded. */
     fun used(context: Context) = on(context) && downloaded(context)
 
-    /** Bytes there so far, while [downloading]. */
     var done by mutableLongStateOf(0L)
         private set
 
     var downloading by mutableStateOf(false)
         private set
 
-    /** While [downloading]: a file is in, and being checked against its SHA-256 (seconds, for a big one). */
     var checking by mutableStateOf(false)
         private set
 
-    /** Why the last download stopped; cleared by the next. */
     var error by mutableStateOf<String?>(null)
         private set
 
-    /** Changes when files arrive or go, for the settings to read [downloaded] again. */
     var changes by mutableIntStateOf(0)
         private set
 
@@ -105,7 +89,7 @@ internal class ModelFiles(
         bytes: Long,
     ): String = Formatter.formatShortFileSize(context, bytes)
 
-    /** Downloads what's missing, then turns the model [on]. Main thread. */
+    @MainThread
     fun download(context: Context) {
         if (downloading) return
         val app = context.applicationContext
@@ -130,12 +114,11 @@ internal class ModelFiles(
         }, "$tag-download").start()
     }
 
-    /** Stops the download; what's there stays for the next one. */
     fun cancel() {
         cancelled = true
     }
 
-    /** Deletes the files, and stops a download. Main thread. */
+    @MainThread
     fun delete(context: Context) {
         cancel()
         error = null
@@ -146,7 +129,6 @@ internal class ModelFiles(
         }, "$tag-delete").start()
     }
 
-    /** Bytes of [part] there: done, or so far. */
     private fun have(
         context: Context,
         part: Part,
@@ -157,7 +139,6 @@ internal class ModelFiles(
 
     private fun fetchAll(context: Context) {
         val missing = size - parts.sumOf { have(context, it) }
-        // Room for the rest, and some left over for the phone.
         val free = dir(context).apply { mkdirs() }.usableSpace
         if (free < missing + SPARE) throw IOException(context.getString(R.string.voice_parakeet_space, size(context, missing)))
         var before = 0L

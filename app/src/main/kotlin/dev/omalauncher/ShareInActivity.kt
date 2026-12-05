@@ -36,13 +36,7 @@ import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.IOException
 
-/**
- * The Linux destination in Android's share sheet: another app's files, or the text it shared, are copied into the
- * guest's ~/Downloads (the same folder `omalauncher pick` uses too). A small card shows while they're copied; Back stops
- * the copy and leaves nothing behind.
- */
 class ShareInActivity : ComponentActivity() {
-    /** In the language picked in settings. */
     override fun attachBaseContext(newBase: Context) {
         super.attachBaseContext(newBase)
         AppLanguage.applyTo(this)
@@ -50,15 +44,13 @@ class ShareInActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        // Brought back after the process was gone: what was shared went with it.
         if (savedInstanceState != null) return finish()
         val runtime = (application as? App)?.runtime ?: return finish()
         if (!runtime.bootstrap.wanted) {
             Toast.makeText(this, R.string.share_in_no_linux, Toast.LENGTH_LONG).show()
             return finish()
         }
-        // Another app's extras, which fail to read when it put a class of its own in them: nothing was shared then,
-        // rather than the launcher going down with it.
+        // Another app's extras fail to read when it put a class of its own in them.
         val uris = runCatching { sharedUris(intent) }.getOrDefault(emptyList())
         val text = runCatching { intent.getCharSequenceExtra(Intent.EXTRA_TEXT) }.getOrNull()?.takeIf { uris.isEmpty() && it.isNotBlank() }
         if (uris.isEmpty() && text == null) {
@@ -88,8 +80,6 @@ class ShareInActivity : ComponentActivity() {
                         if (text != null) {
                             listOf(runtime.phoneFolders.writeShared(text, dir))
                         } else {
-                            // All of them or none: Back, the launcher closing or a file that can't be read stops
-                            // the copy, and the half file and the ones saved before it go with it.
                             val copied = ArrayList<File>()
                             try {
                                 for (uri in uris) copied += runtime.phoneFolders.copyIn(uri, dir) { !isActive }
@@ -118,14 +108,10 @@ class ShareInActivity : ComponentActivity() {
     internal companion object {
         const val TAG = "share"
 
-        /** The alias the manifest exports to the share sheet; this activity itself isn't exported. */
+        /** The manifest exports this alias to the share sheet, not the activity itself. */
         private val SHARE_SHEET = ComponentName(BuildConfig.APPLICATION_ID, "dev.omalauncher.ShareToLinux")
 
-        /**
-         * Lists Linux in Android's share sheet, or takes it out: Linux is installed and removed while the launcher
-         * runs, and a destination with no guest to save into mustn't be offered. The manifest's alias starts off;
-         * Runtime follows the install state.
-         */
+        /** The manifest's alias starts off. */
         fun listedInShareSheet(
             context: Context,
             listed: Boolean,
@@ -133,16 +119,12 @@ class ShareInActivity : ComponentActivity() {
             context.packageManager.setComponentEnabledSetting(
                 SHARE_SHEET,
                 if (listed) PackageManager.COMPONENT_ENABLED_STATE_ENABLED else PackageManager.COMPONENT_ENABLED_STATE_DISABLED,
-                // The launcher is this process, and a toggle mustn't end it.
                 PackageManager.DONT_KILL_APP,
             )
         }
 
-        /**
-         * The files [intent] shared: its clip data, which most senders set, else EXTRA_STREAM. Only `content:` ones:
-         * Android stopped apps sharing `file:` paths long ago, and one sent here on purpose would be read with the
-         * launcher's own access, its private files too.
-         */
+        fun readableShare(scheme: String?) = scheme == "content"
+
         fun sharedUris(intent: Intent): List<Uri> {
             val uris = ArrayList<Uri>()
             intent.clipData?.let { clip -> for (i in 0 until clip.itemCount) clip.getItemAt(i)?.uri?.let(uris::add) }
@@ -155,7 +137,7 @@ class ShareInActivity : ComponentActivity() {
                     }
                 streams?.let { uris += it }
             }
-            return uris.filter { it.scheme == "content" }
+            return uris.filter { readableShare(it.scheme) }
         }
     }
 }

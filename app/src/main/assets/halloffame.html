@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://platform.twitter.com">
+<link rel="preconnect" href="https://cdn.syndication.twimg.com">
+<link rel="preconnect" href="https://pbs.twimg.com">
+<link rel="preconnect" href="https://abs.twimg.com">
+<style>
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); }
+  body { padding: 4px 0 32px; font: 14px monospace; }
+  .post { min-height: 320px; max-width: 550px; margin: 0 auto 14px; border-radius: 12px; position: relative; }
+  .post:not([data-state=shown]) { background: var(--surface); animation: pulse 1.4s ease-in-out infinite; }
+  .post iframe { display: block; width: 100%; height: 320px; border: 0; overflow: hidden; color-scheme: normal; }
+  @keyframes pulse { 50% { opacity: 0.5; } }
+  .note { text-align: center; color: var(--muted); padding: 32px 16px; }
+  .intro { color: var(--muted); padding: 4px 8px 16px; line-height: 1.5; max-width: 550px; margin: 0 auto; }
+  .intro a { color: var(--fg); text-decoration: none; }
+</style>
+</head>
+<body>
+<div id="intro" class="intro"></div>
+<div id="posts"></div>
+<script id="config" type="application/json">{}</script>
+<script>
+const config = JSON.parse(document.getElementById("config").textContent);
+const root = document.documentElement.style;
+root.setProperty("--bg", config.background);
+root.setProperty("--fg", config.foreground);
+root.setProperty("--muted", config.muted);
+root.setProperty("--surface", config.surface);
+
+const intro = document.getElementById("intro");
+config.intro.split(config.handle).forEach((part, i) => {
+  if (i > 0) {
+    const link = document.createElement("a");
+    link.href = config.handleUrl;
+    link.textContent = config.handle;
+    intro.appendChild(link);
+  }
+  intro.appendChild(document.createTextNode(part));
+});
+
+const list = document.getElementById("posts");
+const slots = config.ids.map(id => {
+  const slot = document.createElement("div");
+  slot.className = "post";
+  slot.dataset.id = id;
+  list.appendChild(slot);
+  return slot;
+});
+
+const MAX_LOADING = 3;
+const LOAD_TIMEOUT_MS = 15000;
+const waiting = new Set();
+const bySource = new Map();
+let loading = 0;
+let rendered = 0;
+let heardAny = false;
+
+function showNote(text) {
+  const note = document.createElement("div");
+  note.className = "note";
+  note.textContent = text;
+  document.body.replaceChildren(note);
+}
+
+function priority(slot) {
+  const r = slot.getBoundingClientRect();
+  if (r.bottom > 0 && r.top < innerHeight) return r.top;
+  return innerHeight + Math.min(Math.abs(r.top - innerHeight), Math.abs(r.bottom));
+}
+
+function pump() {
+  while (loading < MAX_LOADING && waiting.size > 0) {
+    let next = null;
+    for (const slot of waiting) if (!next || priority(slot) < priority(next)) next = slot;
+    waiting.delete(next);
+    load(next);
+  }
+}
+
+function embedUrl(id) {
+  const q = new URLSearchParams({ id, theme: config.theme, lang: config.lang, dnt: "true", hideThread: "true", frame: "false" });
+  return "https://platform.twitter.com/embed/Tweet.html?" + q;
+}
+
+function finish(slot) {
+  if (!slot.pending) return;
+  slot.pending = false;
+  clearTimeout(slot.timer);
+  loading--;
+  pump();
+}
+
+function drop(slot) {
+  finish(slot);
+  if (slot.frame) bySource.delete(slot.frame.contentWindow);
+  slot.remove();
+  if (rendered === 0 && !document.querySelector(".post")) showNote(config.offline);
+}
+
+function load(slot) {
+  if (slot.dataset.state) return;
+  slot.dataset.state = "loading";
+  slot.pending = true;
+  loading++;
+  const frame = document.createElement("iframe");
+  frame.title = "X post";
+  frame.allowFullscreen = true;
+  frame.setAttribute("scrolling", "no");
+  frame.src = embedUrl(slot.dataset.id);
+  slot.frame = frame;
+  slot.heard = false;
+  slot.appendChild(frame);
+  bySource.set(frame.contentWindow, slot);
+  slot.timer = setTimeout(() => {
+    if (slot.heard) finish(slot);
+    else if (!heardAny) showNote(config.offline);
+    else drop(slot);
+  }, LOAD_TIMEOUT_MS);
+}
+
+function cancel(slot) {
+  if (slot.dataset.state !== "loading") return;
+  finish(slot);
+  bySource.delete(slot.frame.contentWindow);
+  slot.replaceChildren();
+  slot.frame = null;
+  delete slot.dataset.state;
+}
+
+function unload(slot) {
+  if (slot.dataset.state !== "shown") return;
+  slot.style.minHeight = slot.offsetHeight + "px";
+  bySource.delete(slot.frame.contentWindow);
+  slot.replaceChildren();
+  slot.frame = null;
+  delete slot.dataset.state;
+}
+
+addEventListener("message", event => {
+  const slot = bySource.get(event.source);
+  if (!slot) return;
+  let data = event.data;
+  if (typeof data === "string") {
+    try { data = JSON.parse(data); } catch (e) { return; }
+  }
+  const call = data && data["twttr.embed"];
+  if (!call) return;
+  slot.heard = true;
+  heardAny = true;
+  const params = (call.params && call.params[0]) || {};
+  switch (call.method) {
+    case "twttr.private.resize":
+      if (params.height > 0) slot.frame.style.height = Math.ceil(params.height) + "px";
+      break;
+    case "twttr.private.rendered":
+      rendered++;
+      slot.dataset.state = "shown";
+      slot.style.minHeight = "";
+      finish(slot);
+      if (!slot.near) unload(slot);
+      break;
+    case "twttr.private.no_results":
+      drop(slot);
+      break;
+  }
+});
+
+if (slots.length === 0) {
+  showNote(config.empty);
+} else if (!navigator.onLine) {
+  showNote(config.offline);
+} else {
+  const near = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      e.target.near = e.isIntersecting;
+      if (e.isIntersecting && !e.target.dataset.state) waiting.add(e.target);
+      else waiting.delete(e.target);
+      if (!e.isIntersecting) cancel(e.target);
+    });
+    pump();
+  }, { rootMargin: "1500px 0px" });
+  const far = new IntersectionObserver(entries => entries.forEach(e => !e.isIntersecting && unload(e.target)), { rootMargin: "6000px 0px" });
+  slots.forEach(slot => { near.observe(slot); far.observe(slot); });
+}
+</script>
+</body>
+</html>

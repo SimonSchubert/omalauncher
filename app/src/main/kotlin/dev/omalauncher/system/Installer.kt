@@ -3,7 +3,6 @@ package dev.omalauncher.system
 import android.content.Context
 import android.os.Build
 
-/** The package of the app that installed the launcher (Play, an F-Droid client), or null for adb and the like. */
 fun installerOf(context: Context): String? =
     runCatching {
         val pm = context.packageManager

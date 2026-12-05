@@ -5,12 +5,10 @@ import java.nio.ByteBuffer
 import java.nio.charset.CharacterCodingException
 import java.nio.charset.CodingErrorAction
 
-/** Files past this go to micro: a text field lays out all of its text, and that gets slow. */
+/** A text field lays out all of its text, and that gets slow: files past this go to micro. */
 internal const val EDITOR_MAX_BYTES = 1L shl 20
 
-/** A file as the editor reads it. */
 internal sealed interface EditorFile {
-    /** [text] has LF line endings; [crlf] says whether to write CRLF back. A missing file is empty text. */
     data class Text(
         val text: String,
         val crlf: Boolean,
@@ -18,7 +16,6 @@ internal sealed interface EditorFile {
 
     data object TooBig : EditorFile
 
-    /** Not UTF-8, or has NUL bytes: saving it as text would change it. */
     data object Binary : EditorFile
 }
 
@@ -47,10 +44,6 @@ internal fun encodeEditorText(
     crlf: Boolean,
 ): ByteArray = (if (crlf) text.replace("\n", "\r\n") else text).toByteArray()
 
-/**
- * What the tab key inserts: the file's own indent (a tab, or the narrowest run
- * of spaces that starts a line), two spaces if nothing is indented yet.
- */
 internal fun indentUnit(text: String): String {
     var narrowest = Int.MAX_VALUE
     for (line in text.lineSequence()) {
@@ -61,13 +54,10 @@ internal fun indentUnit(text: String): String {
     return " ".repeat(if (narrowest in 2..8) narrowest else 2)
 }
 
-/** The files git has you write a message in. */
 internal val GIT_MESSAGES = setOf("COMMIT_EDITMSG", "TAG_EDITMSG", "MERGE_MSG", "SQUASH_MSG", "EDIT_DESCRIPTION")
 
-/** Commit messages and notes: the keyboard may capitalize and autocorrect them, unlike code and configs. */
 internal fun isProse(name: String) = name in GIT_MESSAGES || extension(name) in setOf("md", "txt")
 
-/** Offsets where each line starts; the first is 0. */
 internal fun lineStarts(text: CharSequence): IntArray {
     var count = 1
     for (c in text) if (c == '\n') count++
@@ -77,7 +67,6 @@ internal fun lineStarts(text: CharSequence): IntArray {
     return starts
 }
 
-/** The next match of [query] at or after [from] (case-insensitive), wrapping around; [backward] looks before [from] instead. */
 internal fun findMatch(
     text: CharSequence,
     query: String,

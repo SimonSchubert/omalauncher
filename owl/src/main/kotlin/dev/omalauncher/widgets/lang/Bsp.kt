@@ -4,56 +4,40 @@ import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.sqrt
 
-/** The most triangles a mesh may have for a [Bsp]; past it the scene sorts it by depth alone, as it does every mesh across models. */
 const val MAX_BSP_TRIANGLES = 8192
 
-/**
- * A mesh cut into a binary space partition, so a scene can draw its faces in the right order from any side, with no
- * depth buffer: each node is the plane of one of its faces, holding the faces in that plane, with what lies in front
- * of the plane on one side and what lies behind on the other. Seen from the eye, the side away from it is drawn
- * first, then the plane's faces, then the side toward it. Faces a plane passes through are cut in two.
- *
- * Without it, the scene sorts faces by the depth of their middles, and two boxes that overlap (a wheel poking into a
- * car's body) or a big face beside small ones swap places as the view turns. Built once per mesh, which never
- * changes, and only for one that can hide part of itself: a convex mesh (a cube, a sphere, a flat plane) shows its
- * front faces in any order. [mesh] is the cut mesh, three points per face, that the scene draws instead.
- */
 class Bsp private constructor(
     val mesh: Mesh,
-    /** Each node's plane: normal x, y, z and its distance from the origin along it. */
-    private val planes: FloatArray,
-    private val front: IntArray,
-    private val back: IntArray,
-    /** Each node's faces: from [first], [count] of them in [faces]. */
-    private val first: IntArray,
-    private val count: IntArray,
-    private val faces: IntArray,
+    /** Each node's normal x, y, z and distance from the origin. Read by a [SceneKernel]. */
+    val planes: FloatArray,
+    /**
+     * Each node's front and back child (-1 for none), and its faces: the first of [mesh]'s and how many, four ints
+     * per node, the root first. Read by a [SceneKernel].
+     */
+    val nodes: IntArray,
 ) {
-    /** The faces of [mesh] drawn far to near from eye [ex], [ey], [ez] (in the mesh's own space) into [out]. */
     fun order(
         ex: Float,
         ey: Float,
         ez: Float,
         out: IntArray,
     ) {
-        // Without recursion: a tree of a mesh with tens of thousands of faces can be as deep, too deep for the stack.
-        // Each entry is a node to visit, or (as -1 - node) one whose faces come next; a node is pushed at most twice.
-        val stack = IntArray(2 * count.size)
+        // A tree of a mesh with tens of thousands of faces can be as deep: too deep for the stack.
+        val stack = IntArray(nodes.size / 2)
         var top = 0
         var k = 0
         stack[top++] = 0
         while (top > 0) {
             val node = stack[--top]
             if (node < 0) {
-                val m = -1 - node
-                for (i in first[m] until first[m] + count[m]) out[k++] = faces[i]
+                val m = 4 * (-1 - node)
+                for (i in nodes[m + 2] until nodes[m + 2] + nodes[m + 3]) out[k++] = i
                 continue
             }
             val o = 4 * node
             val inFront = planes[o] * ex + planes[o + 1] * ey + planes[o + 2] * ez - planes[o + 3] > 0f
-            // Popped last to first: the far side, the node's faces, the near side.
-            val near = if (inFront) front[node] else back[node]
-            val far = if (inFront) back[node] else front[node]
+            val near = if (inFront) nodes[o] else nodes[o + 1]
+            val far = if (inFront) nodes[o + 1] else nodes[o]
             if (near >= 0) stack[top++] = near
             stack[top++] = -1 - node
             if (far >= 0) stack[top++] = far
@@ -61,7 +45,6 @@ class Bsp private constructor(
     }
 
     companion object {
-        /** A face while the tree is built: its corners' x, y, z and u, v, and the mesh face it came from. */
         private class Face(
             val p: FloatArray,
             val uv: FloatArray?,
@@ -70,10 +53,20 @@ class Bsp private constructor(
 
         private class TooBig : RuntimeException(null, null, false, false)
 
-        /** The tree for [mesh], or null when it needs none (convex, or one face) or would cut into too many faces. */
         fun build(mesh: Mesh): Bsp? {
             val n = mesh.triangles
-            if (n < 2 || n > MAX_BSP_TRIANGLES || isConvex(mesh)) return null
+            if (n < 2 || n > MAX_BSP_TRIANGLES) return null
+            val parts = MeshKernels.kernel?.bsp(mesh.points, mesh.tris, mesh.uvs, mesh.faceNormals, mesh.radius, MAX_MESH_TRIANGLES) ?: parts(mesh)
+            if (parts === BspParts.NONE) return null
+            val faces = parts.src.size
+            val ci = mesh.colorIndex?.let { c -> IntArray(faces) { c[parts.src[it]] } }
+            val cut = Mesh(parts.points, IntArray(3 * faces) { it }, parts.uvs, ci, mesh.palette, mesh.smooth)
+            return Bsp(cut, parts.planes, parts.nodes)
+        }
+
+        private fun parts(mesh: Mesh): BspParts {
+            val n = mesh.triangles
+            if (isConvex(mesh)) return BspParts.NONE
             val eps = 1e-4f * max(1f, mesh.radius)
             val faces = ArrayList<Face>(n)
             val pts = mesh.points
@@ -85,8 +78,7 @@ class Bsp private constructor(
                 for (k in 0..2) System.arraycopy(pts, 3 * tris[3 * t + k], p, 3 * k, 3)
                 faces += Face(p, uvs?.copyOfRange(6 * t, 6 * t + 6), t)
             }
-            if (faces.size < 2) return null
-            // Cutting can multiply the faces; past this the mesh is drawn as it was.
+            if (faces.size < 2) return BspParts.NONE
             val limit = minOf(MAX_MESH_TRIANGLES, max(4 * faces.size, faces.size + 2000))
             val out = ArrayList<Face>(faces.size * 2)
             val planes = FloatArrayList()
@@ -94,8 +86,6 @@ class Bsp private constructor(
             val back = IntArrayList()
             val first = IntArrayList()
             val count = IntArrayList()
-            // Nodes are built from a stack of (node, its faces, which child of which parent), so a deep tree can't
-            // overflow the stack while it's built.
             val work = ArrayDeque<Triple<List<Face>, Int, Boolean>>()
             work.addLast(Triple(faces, -1, false))
             var total = faces.size
@@ -141,22 +131,24 @@ class Bsp private constructor(
                     if (fs.isNotEmpty()) work.addLast(Triple(fs, node, true))
                 }
             } catch (_: TooBig) {
-                return null
+                return BspParts.NONE
             }
-            // The cut mesh: three points of its own per face, so each face keeps its corners after a cut.
             val points = FloatArray(9 * out.size)
-            val ftris = IntArray(3 * out.size) { it }
             val fuv = if (uvs != null) FloatArray(6 * out.size) else null
-            val ci = mesh.colorIndex?.let { c -> IntArray(out.size) { c[out[it].src] } }
             out.forEachIndexed { i, f ->
                 System.arraycopy(f.p, 0, points, 9 * i, 9)
                 if (fuv != null && f.uv != null) System.arraycopy(f.uv, 0, fuv, 6 * i, 6)
             }
-            val cut = Mesh(points, ftris, fuv, ci, mesh.palette, mesh.smooth)
-            return Bsp(cut, planes.toArray(), front.toArray(), back.toArray(), first.toArray(), count.toArray(), IntArray(out.size) { it })
+            val nodes = IntArray(4 * count.size)
+            for (i in 0 until count.size) {
+                nodes[4 * i] = front[i]
+                nodes[4 * i + 1] = back[i]
+                nodes[4 * i + 2] = first[i]
+                nodes[4 * i + 3] = count[i]
+            }
+            return BspParts(planes.toArray(), nodes, points, fuv, IntArray(out.size) { out[it].src })
         }
 
-        /** Whether every face has all of the mesh's points on or behind its plane: then no face can hide another that faces the eye. */
         private fun isConvex(mesh: Mesh): Boolean {
             val pts = mesh.points
             val eps = 1e-4f * max(1f, mesh.radius)
@@ -174,10 +166,6 @@ class Bsp private constructor(
             return true
         }
 
-        /**
-         * The face of [list] whose plane to cut by: of a few spread through the list, the one that cuts the fewest of a
-         * sample of the faces, and splits the rest most evenly.
-         */
         private fun pickSplitter(
             list: List<Face>,
             eps: Float,
@@ -232,7 +220,6 @@ class Bsp private constructor(
             return floatArrayOf(nx, ny, nz, nx * p[0] + ny * p[1] + nz * p[2])
         }
 
-        /** Cuts [f], whose corners are [dist] from the plane, into the part in front (to [fs]) and behind (to [bs]). */
         private fun split(
             f: Face,
             dist: FloatArray,
@@ -240,7 +227,6 @@ class Bsp private constructor(
             fs: MutableList<Face>,
             bs: MutableList<Face>,
         ) {
-            // Corners as x, y, z, u, v; each side's polygon has at most four.
             val fp = ArrayList<FloatArray>(4)
             val bp = ArrayList<FloatArray>(4)
             fun corner(k: Int) = floatArrayOf(f.p[3 * k], f.p[3 * k + 1], f.p[3 * k + 2], f.uv?.get(2 * k) ?: 0f, f.uv?.get(2 * k + 1) ?: 0f)
@@ -281,7 +267,6 @@ class Bsp private constructor(
                         uv[2 * q + 1] = c[q][4]
                     }
                 }
-                // A sliver with no area left after the cut isn't worth a face.
                 val ux = p[3] - p[0]
                 val uy = p[4] - p[1]
                 val uz = p[5] - p[2]
@@ -326,6 +311,6 @@ class Bsp private constructor(
             a[i] = x
         }
 
-        fun toArray() = a.copyOf(size)
+        operator fun get(i: Int) = a[i]
     }
 }

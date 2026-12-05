@@ -53,6 +53,20 @@
     <string name="permissions_location_uses">приблизительное · виджеты вроде погоды, пока они на экране · агенты через omalauncher location</string>
     <string name="permissions_calendar">календарь</string>
     <string name="permissions_calendar_uses">ваши события, только чтение · виджеты календаря · агенты через omalauncher calendar</string>
+    <string name="permissions_call_log">журнал звонков</string>
+    <string name="permissions_call_log_uses">ваши звонки и удаление смахнутых · приложения-телефоны</string>
+    <string name="permissions_sms">SMS</string>
+    <string name="permissions_sms_uses">ваши SMS и отправка написанных · приложения и виджеты сообщений</string>
+    <string name="permissions_screen_lock">блокировка экрана</string>
+    <string name="permissions_screen_lock_uses">служба специальных возможностей, которая только блокирует экран · двойное касание на главном экране и виджеты</string>
+    <string name="screen_lock_description">Позволяет Omalauncher блокировать экран при двойном касании главного экрана или по запросу виджета. Не получает событий и ничего не читает с экрана.</string>
+    <string name="permissions_restricted_settings">нажмите ⋮ › разрешить настройки с ограниченным доступом и повторите</string>
+    <string name="permissions_contacts">контакты</string>
+    <string name="permissions_contacts_uses">имена и номера, только чтение · приложения-телефоны</string>
+    <string name="permissions_phone">звонки</string>
+    <string name="permissions_phone_uses">звонки, которые вы начинаете из приложения-телефона</string>
+    <string name="permissions_kept_calls">сохранённые звонки</string>
+    <string name="permissions_kept_calls_uses">whatsapp, messenger и без журнала звонков звонки телефона, из их уведомлений · только на телефоне · выключение их удаляет</string>
     <string name="permissions_bluetooth">bluetooth</string>
     <string name="permissions_bluetooth_uses">заряд и настройки ваших AirPods · виджеты AirPods · агенты через omalauncher airpods</string>
     <string name="permissions_notifications">уведомления</string>
@@ -64,6 +78,10 @@
     <string name="settings_android_subtitle">системные настройки телефона</string>
     <string name="settings_licenses">лицензии</string>
     <string name="settings_licenses_subtitle">открытое ПО в Omalauncher</string>
+    <string name="settings_hall_of_fame">зал славы</string>
+    <string name="hall_of_fame_empty">пока нет постов</string>
+    <string name="hall_of_fame_offline">не удалось загрузить посты из X</string>
+    <string name="hall_of_fame_intro">подборка домашних экранов и крутых сетапов от сообщества. хочешь попасть сюда? отметь %1$s в X.</string>
 
     <string name="settings_system_updating">обновление системы: %1$s…</string>
     <string name="settings_system_update_failed">обновление системы не завершилось</string>

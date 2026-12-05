@@ -58,6 +58,13 @@
     <string name="store_badge_new">yeni</string>
 
     <string name="store_needs_newer_detail">daha yeni bir başlatıcı gerekiyor (owl %1$d); yüklemek için başlatıcıyı güncelle</string>
+    <string name="store_ai_rating">yapay zekâ puanı</string>
+    <string name="store_ai_rating_how">Bunlar kişilerin yorumları değil. Aşağıdaki her yapay zekâ modeli bunu mağazadaki diğerlerinin yanında defalarca gördü ve her seferinde hangisinin daha özenli göründüğünü ve hangisini kullanmaya devam etmeyi tercih edeceğini seçti. Bu seçimler tüm mağazayı sıralar, yıldızlar da puanlarının ortalamasıdır.</string>
+    <string name="store_ai_rating_close">kapat</string>
+    <string name="store_ai_rating_by">sıralayan</string>
+    <string name="store_rating_claude">Claude</string>
+    <string name="store_rating_grok">Grok</string>
+    <string name="store_ai_stars">yapay zekâ puanı: 5 üzerinden %1$s yıldız</string>
     <string name="store_may_have_changes">senin değişikliklerini içeriyor olabilir; güncellersen bunların üzerine yazılır</string>
     <string name="store_you_changed">bunu değiştirdin; güncellersen değişikliklerinin üzerine yazılır</string>
     <string name="store_update_anyway">yine de güncelle %1$s → %2$s</string>
@@ -123,11 +130,20 @@
     <string name="store_uploading">gönderiliyor…</string>
     <string name="store_share_get_code">QR kodu al</string>
     <string name="store_something_wrong">bir sorun oluştu</string>
-    <string name="store_share_uploads">herkese açık olarak %2$d günlüğüne %1$s sitesine gönderir</string>
+    <plurals name="store_share_uploads">
+        <item quantity="one">herkese açık olarak %2$d günlüğüne %1$s sitesine gönderir</item>
+        <item quantity="other">herkese açık olarak %2$d günlüğüne %1$s sitesine gönderir</item>
+    </plurals>
     <string name="store_share_send_link">Ya da bağlantıyı gönder: kalıcıdır, widget’ın tamamı içindedir.</string>
     <string name="store_share_too_big_link">Bağlantı olarak göndermek için çok büyük: paylaşmanın yolu QR kodu.</string>
-    <string name="store_share_pasted_permanent">Bağlantı %1$s sitesine gider, %2$d gün sonra silinir. Aşağıdaki bağlantı kalıcıdır.</string>
-    <string name="store_share_pasted">Bağlantı %1$s sitesine gider, %2$d gün sonra silinir.</string>
+    <plurals name="store_share_pasted_permanent">
+        <item quantity="one">Bağlantı %1$s sitesine gider, %2$d gün sonra silinir. Aşağıdaki bağlantı kalıcıdır.</item>
+        <item quantity="other">Bağlantı %1$s sitesine gider, %2$d gün sonra silinir. Aşağıdaki bağlantı kalıcıdır.</item>
+    </plurals>
+    <plurals name="store_share_pasted">
+        <item quantity="one">Bağlantı %1$s sitesine gider, %2$d gün sonra silinir.</item>
+        <item quantity="other">Bağlantı %1$s sitesine gider, %2$d gün sonra silinir.</item>
+    </plurals>
     <string name="store_share_permanent">Kalıcı: widget’ın tamamı görüntünün içinde.</string>
     <string name="store_share_code">QR kodunu paylaş</string>
     <string name="store_share_link">bağlantıyı paylaş</string>
@@ -151,8 +167,15 @@
     <string name="store_add">ekle</string>
 
     <string name="store_theme_title">topluluk temaları</string>
-    <string name="store_theme_search">%1$d tema içinde ara</string>
+    <plurals name="store_theme_search">
+        <item quantity="one">%1$d tema içinde ara</item>
+        <item quantity="other">%1$d tema içinde ara</item>
+    </plurals>
     <string name="store_theme_header">topluluk yapımı, omarchy.org/themes üzerinde listeli · GitHub’dan yüklenir</string>
+    <string name="store_theme_sort">sırala</string>
+    <string name="store_theme_sort_listed">liste sırası</string>
+    <string name="store_theme_sort_newest">en yeni</string>
+    <string name="store_theme_sort_rating">puan</string>
     <string name="store_theme_in_use">✓ kullanımda</string>
     <string name="store_theme_light">açık</string>
     <string name="store_theme_dark">koyu</string>

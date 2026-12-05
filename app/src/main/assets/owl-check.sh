@@ -17,10 +17,8 @@ EOF
   exit 2
 fi
 
-# The rest of the first "<key> ..." line of check file $1.
 field() { sed -n "s/^$2 //p" "$1" 2>/dev/null | head -1; }
 
-# Runs $1 every tenth of a second until it succeeds, at most $2 times.
 wait_for() {
   local i
   for ((i = 0; i < $2; i++)); do
@@ -71,12 +69,10 @@ for arg in "$@"; do
     else
       echo "  no preview: $(grep -E "^preview-skipped $hash " "$check" | cut -d' ' -f3-)"
     fi
-    # A tile's cell on home, which may not be the file's size:.
     if line=$(grep -E "^home $hash " "$check"); then
       read -r _ _ x y w h <<<"$line"
       echo "  on home: ${w}x$h cells at x=$x y=$y, as ~/.config/omalauncher/home/layout.toml has it; change it there, not with size:"
     fi
-    # A widget's screen { }, or an app's whole view.
     if line=$(grep -E "^screen $hash " "$check"); then
       read -r _ _ px <<<"$line"
       echo "  screen: $dir/.preview/$name.screen.png ($px px, opened full screen, with live data); look at it to check the layout"
@@ -85,7 +81,6 @@ for arg in "$@"; do
     echo "  no preview yet (the launcher may be busy); run owl-check again for it"
   fi
 
-  # Problems while running: values that failed to evaluate, commands that failed.
   if [ -s "$dir/.errors/$name.txt" ]; then
     sed 's/^/  /' "$dir/.errors/$name.txt"
     grep -qv '^runtime: warning:' "$dir/.errors/$name.txt" && status=1
