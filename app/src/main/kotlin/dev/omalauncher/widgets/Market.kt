@@ -28,6 +28,7 @@ import dev.omalauncher.widgets.market.CatalogEntry
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
+import java.util.Locale
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -51,6 +52,13 @@ class Market(
         private const val PREVIEW_BYTES = 32L shl 20
 
         private const val STALE_MS = 60 * 60 * 1000L
+
+        val STORE_LANGUAGES_TXT = setOf("de", "es", "id", "pt", "ru", "tr")
+
+        fun catalogPath(
+            file: String,
+            locale: Locale,
+        ): String = locale.toLanguageTag().substringBefore('-').let { if (it in STORE_LANGUAGES_TXT) "$it/$file" else file }
     }
 
     data class Installed(
@@ -95,7 +103,7 @@ class Market(
         loading = true
         error = null
         try {
-            entries = withContext(Dispatchers.IO) { Catalog.parse(String(httpGet(BASE + catalog)), "${kind.word}s") }
+            entries = withContext(Dispatchers.IO) { Catalog.parse(String(httpGet(BASE + catalogPath(catalog, Locale.getDefault()))), "${kind.word}s") }
             refreshedAt = System.currentTimeMillis()
         } catch (e: Exception) {
             // A catalog the store doesn't publish yet (faces.json, before the first face) is an empty one.
