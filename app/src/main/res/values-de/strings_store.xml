@@ -251,4 +251,10 @@
     <string name="store_theme_not_on_github">%1$s ist nicht auf GitHub</string>
     <string name="store_theme_no_colors">hat keine colors.toml oder alacritty.toml</string>
     <string name="store_theme_cant_move">kann das theme nicht an seinen platz schieben</string>
+    <string name="store_panels_title">panel-store</string>
+    <string name="store_panel_gesture_title">%1$s öffnen mit</string>
+    <string name="store_panel_instead">statt %1$s</string>
+    <string name="store_panel_not_now">später</string>
+    <string name="store_panel_on">✓ öffnet mit: %1$s</string>
+    <string name="store_panel_pick">geste wählen</string>
 </resources>

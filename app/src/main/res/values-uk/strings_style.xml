@@ -171,4 +171,5 @@
     <string name="agents_still_running">%1$s ще працює: закрийте його і спробуйте видалити знову</string>
     <string name="agents_install">встановити</string>
     <string name="style_parallax">паралакс шпалер</string>
+    <string name="gestures_store">більше панелей у магазині</string>
 </resources>

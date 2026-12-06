@@ -169,4 +169,5 @@
     <string name="agents_still_running">%1$s tourne encore : ferme-le, puis désinstalle-le à nouveau</string>
     <string name="agents_install">installer</string>
     <string name="style_parallax">parallaxe du fond</string>
+    <string name="gestures_store">plus de panneaux dans la boutique</string>
 </resources>

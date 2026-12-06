@@ -189,4 +189,10 @@
     <string name="store_theme_not_on_github">%1$s tidak ada di GitHub</string>
     <string name="store_theme_no_colors">tidak ada colors.toml atau alacritty.toml</string>
     <string name="store_theme_cant_move">tidak dapat memindahkan tema ke tempatnya</string>
+    <string name="store_panels_title">toko panel</string>
+    <string name="store_panel_gesture_title">buka %1$s dengan</string>
+    <string name="store_panel_instead">menggantikan %1$s</string>
+    <string name="store_panel_not_now">nanti saja</string>
+    <string name="store_panel_on">✓ terbuka dengan: %1$s</string>
+    <string name="store_panel_pick">pilih gestur</string>
 </resources>

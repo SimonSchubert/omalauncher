@@ -195,4 +195,10 @@
     <string name="store_theme_not_on_github">GitHub’da değil: %1$s</string>
     <string name="store_theme_no_colors">colors.toml ya da alacritty.toml dosyası yok</string>
     <string name="store_theme_cant_move">tema yerine taşınamıyor</string>
+    <string name="store_panels_title">panel mağazası</string>
+    <string name="store_panel_gesture_title">%1$s şununla açılsın</string>
+    <string name="store_panel_instead">%1$s yerine</string>
+    <string name="store_panel_not_now">şimdi değil</string>
+    <string name="store_panel_on">✓ açılış: %1$s</string>
+    <string name="store_panel_pick">hareket seç</string>
 </resources>

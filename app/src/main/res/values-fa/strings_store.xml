@@ -254,4 +254,10 @@
     <string name="store_theme_not_on_github">⁨%1$s⁩ در GitHub نیست</string>
     <string name="store_theme_no_colors">نه colors.toml دارد نه alacritty.toml</string>
     <string name="store_theme_cant_move">پوسته را نمی‌توان سر جایش گذاشت</string>
+    <string name="store_panels_title">فروشگاه پنل</string>
+    <string name="store_panel_gesture_title">باز کردن %1$s با</string>
+    <string name="store_panel_instead">به جای %1$s</string>
+    <string name="store_panel_not_now">فعلاً نه</string>
+    <string name="store_panel_on">✓ باز می‌شود با: %1$s</string>
+    <string name="store_panel_pick">انتخاب اشاره</string>
 </resources>

@@ -169,4 +169,5 @@
     <string name="agents_still_running">%1$s sigue abierto: ciérralo y vuelve a desinstalarlo</string>
     <string name="agents_install">instalar</string>
     <string name="style_parallax">paralaje del fondo</string>
+    <string name="gestures_store">más paneles en la tienda</string>
 </resources>

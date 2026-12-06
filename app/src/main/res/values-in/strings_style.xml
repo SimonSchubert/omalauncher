@@ -165,4 +165,5 @@
     <string name="agents_still_running">%1$s masih berjalan: tutup dulu, lalu hapus lagi</string>
     <string name="agents_install">instal</string>
     <string name="style_parallax">paralaks wallpaper</string>
+    <string name="gestures_store">panel lain di toko</string>
 </resources>

@@ -207,4 +207,5 @@
     <string name="agents_still_running">%1$s is still running: close it, then remove it again</string>
     <string name="agents_install">install</string>
     <string name="style_parallax">wallpaper parallax</string>
+    <string name="gestures_store">more panels in the store</string>
 </resources>

@@ -209,4 +209,10 @@
     <string name="store_theme_not_on_github">%1$s нет на GitHub</string>
     <string name="store_theme_no_colors">в ней нет colors.toml или alacritty.toml</string>
     <string name="store_theme_cant_move">не удаётся переместить тему на место</string>
+    <string name="store_panels_title">магазин панелей</string>
+    <string name="store_panel_gesture_title">открывать %1$s жестом</string>
+    <string name="store_panel_instead">вместо: %1$s</string>
+    <string name="store_panel_not_now">не сейчас</string>
+    <string name="store_panel_on">✓ открывается: %1$s</string>
+    <string name="store_panel_pick">выбрать жест</string>
 </resources>

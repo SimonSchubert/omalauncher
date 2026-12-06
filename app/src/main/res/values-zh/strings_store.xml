@@ -189,4 +189,10 @@
     <string name="store_theme_not_on_github">%1$s 不在 GitHub 上</string>
     <string name="store_theme_no_colors">它没有 colors.toml 或 alacritty.toml</string>
     <string name="store_theme_cant_move">无法把主题移到目标位置</string>
+    <string name="store_panels_title">面板商店</string>
+    <string name="store_panel_gesture_title">用什么手势打开 %1$s</string>
+    <string name="store_panel_instead">替换 %1$s</string>
+    <string name="store_panel_not_now">以后再说</string>
+    <string name="store_panel_on">✓ 通过%1$s打开</string>
+    <string name="store_panel_pick">选择手势</string>
 </resources>

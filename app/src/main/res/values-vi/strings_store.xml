@@ -249,4 +249,10 @@
     <string name="store_theme_not_on_github">%1$s không có trên GitHub</string>
     <string name="store_theme_no_colors">không có colors.toml hay alacritty.toml</string>
     <string name="store_theme_cant_move">không chuyển được chủ đề vào đúng chỗ</string>
+    <string name="store_panels_title">cửa hàng bảng</string>
+    <string name="store_panel_gesture_title">mở %1$s bằng</string>
+    <string name="store_panel_instead">thay cho %1$s</string>
+    <string name="store_panel_not_now">để sau</string>
+    <string name="store_panel_on">✓ mở bằng: %1$s</string>
+    <string name="store_panel_pick">chọn cử chỉ</string>
 </resources>

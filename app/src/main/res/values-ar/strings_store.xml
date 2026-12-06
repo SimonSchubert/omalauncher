@@ -282,4 +282,10 @@
     <string name="store_theme_not_on_github">غير موجود على GitHub: ⁨%1$s⁩</string>
     <string name="store_theme_no_colors">ليس فيها colors.toml ولا alacritty.toml</string>
     <string name="store_theme_cant_move">تعذر نقل السمة إلى مكانها</string>
+    <string name="store_panels_title">متجر اللوحات</string>
+    <string name="store_panel_gesture_title">افتح %1$s بـ</string>
+    <string name="store_panel_instead">بدلًا من %1$s</string>
+    <string name="store_panel_not_now">ليس الآن</string>
+    <string name="store_panel_on">✓ يُفتح بـ: %1$s</string>
+    <string name="store_panel_pick">اختر إيماءة</string>
 </resources>

@@ -188,4 +188,10 @@
     <string name="store_theme_not_on_github">%1$s は GitHub にありません</string>
     <string name="store_theme_no_colors">colors.toml も alacritty.toml もありません</string>
     <string name="store_theme_cant_move">テーマを所定の場所に移動できません</string>
+    <string name="store_panels_title">パネルストア</string>
+    <string name="store_panel_gesture_title">%1$s を開くジェスチャー</string>
+    <string name="store_panel_instead">%1$s の代わりに</string>
+    <string name="store_panel_not_now">あとで</string>
+    <string name="store_panel_on">✓ %1$s で開きます</string>
+    <string name="store_panel_pick">ジェスチャーを選ぶ</string>
 </resources>
