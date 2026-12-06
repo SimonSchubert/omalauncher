@@ -42,21 +42,21 @@ put() {
   adb shell "cp /data/local/tmp/store-preview.owl $APP/.$2 && chown $owner $APP/.$2 && chmod 600 $APP/.$2 && chcon $label $APP/.$2 && mv $APP/.$2 $APP/$2"
 }
 
-# Waits for .preview/themes/<file>.done, but gives up at once when the launcher has said it won't draw it: no Linux
-# for an entry that runs commands, or no instance. Prints the launcher's reason then.
-wait_themes() {
+TIMED_OUT=1
+LAUNCHER_SKIPPED=2
+
+wait_themes_or_skip() {
   local secs=$1 file=$2 hash=$3 why
-  # 1: timed out, 2: the launcher said why it won't draw it (printed here)
   for _ in $(seq "$secs"); do
     adb shell "test -f $APP/.preview/themes/$file.done" >/dev/null 2>&1 && return 0
     why=$(adb shell "grep -oE 'preview-skipped $hash (it needs Linux.*|it isn.t running)' $APP/.check/$file.txt" 2>/dev/null | head -1 | cut -d' ' -f3-)
     if [ -n "$why" ]; then
       echo "  skipped: $why" >&2
-      return 2
+      return $LAUNCHER_SKIPPED
     fi
     sleep 1
   done
-  return 1
+  return $TIMED_OUT
 }
 
 wait_for() {
@@ -109,7 +109,6 @@ webp() {
   echo "  $(basename "$out") is over 100 KB even at quality 40" >&2
 }
 
-# Linux installed in the launcher? Without it the demo can't run, and entries that run commands aren't drawn.
 LINUX=0
 adb shell "test -d /data/data/dev.omalauncher/files/arch/usr/bin" && LINUX=1
 [ "$LINUX" = 1 ] || echo "no Linux on this device: entries that run commands are skipped (draw a demo copy of them)" >&2
@@ -243,9 +242,9 @@ draw_page() {
   fi
   adb push "$WORK/empty.txt" /data/local/tmp/store-preview-screens.txt >/dev/null
   adb shell "cp /data/local/tmp/store-preview-screens.txt $APP/.check/$pname.themes"
-  rc=0; wait_themes 120 "$pname" "$hash" || rc=$?
+  rc=0; wait_themes_or_skip 120 "$pname" "$hash" || rc=$?
   if [ "$rc" != 0 ]; then
-    [ "$rc" = 2 ] || echo "  page $n: no previews in time; skipped" >&2
+    [ "$rc" = "$LAUNCHER_SKIPPED" ] || echo "  page $n: no previews in time; skipped" >&2
     adb shell "rm -f $APP/$pname"
     return 1
   fi
@@ -293,9 +292,9 @@ for dir in "${dirs[@]}"; do
   # The launcher reads it once it's written and closed, then deletes it.
   adb shell "cp /data/local/tmp/store-preview-screens.txt $APP/.check/$name.themes"
   waits=$(awk '{ sub(/#.*/, "") } match($0, /wait *= *[0-9]+/) { w = substr($0, RSTART, RLENGTH); sub(/[^0-9]+/, "", w); s += w } END { print s + 0 }' "$WORK/screens.txt")
-  rc=0; wait_themes $((120 + 60 * screens + waits)) "$name" "$hash" || rc=$?
+  rc=0; wait_themes_or_skip $((120 + 60 * screens + waits)) "$name" "$hash" || rc=$?
   if [ "$rc" != 0 ]; then
-    [ "$rc" = 2 ] || echo "  no previews in time; skipped" >&2
+    [ "$rc" = "$LAUNCHER_SKIPPED" ] || echo "  no previews in time; skipped" >&2
     adb shell "rm -f $APP/$name"
     continue
   fi
