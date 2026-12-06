@@ -97,4 +97,5 @@
     <string name="home_news_hours">giờ</string>
     <string name="home_news_minutes">phút</string>
     <string name="home_news_seconds">giây</string>
+    <string name="home_clear_text">xóa</string>
 </resources>

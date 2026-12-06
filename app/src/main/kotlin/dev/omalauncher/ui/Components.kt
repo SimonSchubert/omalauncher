@@ -211,6 +211,21 @@ fun PanelIcon(
 }
 
 @Composable
+fun ClearTextButton(onClear: () -> Unit) {
+    Box(
+        Modifier
+            .layout { measurable, constraints ->
+                val p = measurable.measure(constraints.copy(minHeight = 0))
+                layout(p.width, 0) { p.placeRelative(0, -p.height / 2) }
+            }.clip(CircleShape)
+            .clickable(onClick = onClear)
+            .padding(6.dp),
+    ) {
+        Image(Icons.Close, stringResource(R.string.home_clear_text), Modifier.size(20.dp), colorFilter = ColorFilter.tint(Palette.muted))
+    }
+}
+
+@Composable
 fun RefreshButton(
     loading: Boolean,
     onRefresh: () -> Unit,

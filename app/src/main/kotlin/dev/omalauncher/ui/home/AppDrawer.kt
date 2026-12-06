@@ -25,6 +25,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -62,6 +63,7 @@ import dev.omalauncher.Runtime
 import dev.omalauncher.linux.LinuxApp
 import dev.omalauncher.widgets.WidgetSpec
 import dev.omalauncher.widgets.runtime.NotificationDots
+import dev.omalauncher.ui.ClearTextButton
 import dev.omalauncher.ui.EdgeGap
 import dev.omalauncher.ui.HomeGap
 import dev.omalauncher.ui.Icons
@@ -379,11 +381,14 @@ internal fun SearchField(
                 .fillMaxWidth()
                 .clip(LauncherStyle.shape(24.dp))
                 .background(Palette.surface)
-                .padding(horizontal = 18.dp, vertical = 12.dp),
+                .padding(start = 18.dp, end = 8.dp, top = 12.dp, bottom = 12.dp),
         decorationBox = { inner ->
-            Box {
-                if (query.isEmpty()) BasicText(placeholder, style = style.copy(color = Palette.muted))
-                inner()
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.weight(1f).padding(end = 10.dp)) {
+                    if (query.isEmpty()) BasicText(placeholder, style = style.copy(color = Palette.muted))
+                    inner()
+                }
+                if (query.isNotEmpty()) ClearTextButton { onChange("") }
             }
         },
     )

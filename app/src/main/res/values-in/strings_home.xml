@@ -70,4 +70,5 @@
     <string name="home_news_hours">jam</string>
     <string name="home_news_minutes">mnt</string>
     <string name="home_news_seconds">dtk</string>
+    <string name="home_clear_text">hapus</string>
 </resources>

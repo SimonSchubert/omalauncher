@@ -99,4 +99,5 @@
     <string name="home_news_hours">ساعت</string>
     <string name="home_news_minutes">دقیقه</string>
     <string name="home_news_seconds">ثانیه</string>
+    <string name="home_clear_text">پاک کردن</string>
 </resources>
