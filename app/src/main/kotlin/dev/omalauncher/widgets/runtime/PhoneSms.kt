@@ -151,6 +151,27 @@ class PhoneSms(
         }.isSuccess
     }
 
+    @WorkerThread
+    fun texts(
+        limit: Int,
+    ): List<Value>? {
+        recheck()
+        if (!reading) return null
+        return runCatching { messages(contacts).take(limit).map { it.value() } }.getOrNull()
+    }
+
+    @WorkerThread
+    fun deliver(
+        to: String,
+        body: String,
+    ): String {
+        recheck()
+        return if (sending && sendNow(to, body)) "sent" else {
+            compose(to, body)
+            "opened"
+        }
+    }
+
     private class Grants(
         val reading: Boolean,
         val sending: Boolean,
