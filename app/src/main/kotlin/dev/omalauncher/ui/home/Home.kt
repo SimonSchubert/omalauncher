@@ -251,7 +251,11 @@ fun HomeScreen(
         val wallpapers = WallpaperManager.getInstance(view.context)
         snapshotFlow {
             val last = pager.pageCount - 1
-            val offset = if (last <= 0 || !LauncherStyle.parallax) 0.5f else ((pager.currentPage + pager.currentPageOffsetFraction) / last).coerceIn(0f, 1f)
+            val offset = when {
+                !LauncherStyle.parallax -> null
+                last <= 0 -> 0.5f
+                else -> ((pager.currentPage + pager.currentPageOffsetFraction) / last).coerceIn(0f, 1f)
+            }
             // A live wallpaper just picked starts out centered.
             offset to runtime.themes.liveWallpaperActive
         }.collect { (offset, live) ->
@@ -259,7 +263,7 @@ fun HomeScreen(
             if (live) {
                 view.windowToken?.let {
                     wallpapers.setWallpaperOffsetSteps(if (pager.pageCount > 1) 1f / (pager.pageCount - 1) else 1f, 1f)
-                    wallpapers.setWallpaperOffsets(it, offset, 0.5f)
+                    wallpapers.setWallpaperOffsets(it, offset ?: 0.5f, 0.5f)
                 }
             }
         }

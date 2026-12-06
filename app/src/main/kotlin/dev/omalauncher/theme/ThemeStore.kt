@@ -191,6 +191,7 @@ class ThemeStore(
         val bg = style.style[Style.BACKGROUND]?.let(theme::backgroundNamed) ?: theme.backgrounds().firstOrNull()
         val stale = wallpaper != null && bg != background
         background = bg
+        style.bindWallpaper(bg)
         if (bg != null && isLinux()) withContext(Dispatchers.IO) { runCatching { guest.linkBackground(bg) } }
         refreshLiveWallpaper()
         if (stale && !liveWallpaperActive) wallpaper = decodeWallpaper(bg)
@@ -394,6 +395,7 @@ class ThemeStore(
 
     private suspend fun showBackground(file: File?) {
         background = file
+        style.bindWallpaper(file)
         wallpaper = if (liveWallpaperActive) null else decodeWallpaper(file)
         if (file != null && isLinux()) withContext(Dispatchers.IO) { guest.linkBackground(file) }
         changeListeners.forEach { it() }
@@ -485,6 +487,15 @@ class ThemeStore(
                 LauncherData.userThemesDir(context),
                 LauncherData.userBackgroundsDir(context),
             )
+
+        internal fun wallpaperKey(context: Context, file: File) = file.relativeTo(context.filesDir).invariantSeparatorsPath
+
+        internal fun wallpaperKey(context: Context, saved: Style): String {
+            val name = saved[Style.THEME] ?: DEFAULT_THEME
+            val theme = runCatching { themeDirs(context).load(name) }.getOrNull()
+            val bg = saved[Style.BACKGROUND]?.let { theme?.backgroundNamed(it) } ?: theme?.backgrounds()?.firstOrNull()
+            return bg?.let { wallpaperKey(context, it) } ?: "unresolved:$name/${saved[Style.BACKGROUND].orEmpty()}"
+        }
 
         /** Android can run the wallpaper service without the launcher (e.g. after a reboot). */
         fun savedSelection(context: Context): Pair<Map<String, String>, File?>? {

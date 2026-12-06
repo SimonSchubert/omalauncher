@@ -169,4 +169,20 @@
     <string name="agents_still_running">%1$s tourne encore : ferme-le, puis désinstalle-le à nouveau</string>
     <string name="agents_install">installer</string>
     <string name="style_parallax">parallaxe du fond</string>
+
+    <string name="style_wallpaper_x">position horizontale</string>
+    <string name="style_wallpaper_y">position verticale</string>
+    <string name="style_wallpaper_zoom">zoom</string>
+    <string name="style_wallpaper_position_hint" formatted="false">0 % = gauche / haut · 100 % = droite / bas</string>
+    <string name="style_wallpaper_scroll_hint">Choisissez la partie de l’image qui défile avec les pages.</string>
+    <string name="style_wallpaper_start">début</string>
+    <string name="style_wallpaper_middle">milieu</string>
+    <string name="style_wallpaper_end">fin</string>
+    <string name="style_wallpaper_sizing">ajustement de l’image</string>
+    <string name="style_wallpaper_whole">image entière</string>
+    <string name="style_wallpaper_fill">remplir</string>
+    <string name="style_wallpaper_disabled_hint">Zoomez pour régler les positions grisées. Vous pouvez toujours réinitialiser leurs valeurs enregistrées.</string>
+    <string name="style_wallpaper_loading">Chargement de l’image…</string>
+    <string name="style_wallpaper_choose">Choisissez une image pour ajuster son cadrage.</string>
+    <string name="style_wallpaper_unreadable">Impossible d’ouvrir cette image. Choisissez-en une autre.</string>
 </resources>

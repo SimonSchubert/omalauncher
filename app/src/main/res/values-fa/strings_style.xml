@@ -204,4 +204,20 @@
     <string name="agents_still_running">⁨%1$s⁩ هنوز در حال اجراست: آن را ببندید و دوباره حذفش کنید</string>
     <string name="agents_install">نصب</string>
     <string name="style_parallax">پارالاکس پس‌زمینه</string>
+
+    <string name="style_wallpaper_x">موقعیت افقی</string>
+    <string name="style_wallpaper_y">موقعیت عمودی</string>
+    <string name="style_wallpaper_zoom">بزرگ‌نمایی</string>
+    <string name="style_wallpaper_position_hint" formatted="false">۰٪ = چپ / بالا · ۱۰۰٪ = راست / پایین</string>
+    <string name="style_wallpaper_scroll_hint">بخشی از تصویر را انتخاب کنید که با صفحه‌ها حرکت کند.</string>
+    <string name="style_wallpaper_start">آغاز</string>
+    <string name="style_wallpaper_middle">میانه</string>
+    <string name="style_wallpaper_end">پایان</string>
+    <string name="style_wallpaper_sizing">اندازهٔ تصویر</string>
+    <string name="style_wallpaper_whole">تمام تصویر</string>
+    <string name="style_wallpaper_fill">پر کردن صفحه</string>
+    <string name="style_wallpaper_disabled_hint">برای تنظیم موقعیت‌های غیرفعال تصویر را بزرگ کنید. همچنان می‌توانید مقادیر ذخیره‌شده را بازنشانی کنید.</string>
+    <string name="style_wallpaper_loading">در حال بارگیری تصویر…</string>
+    <string name="style_wallpaper_choose">تصویری را برای تنظیم قاب‌بندی انتخاب کنید.</string>
+    <string name="style_wallpaper_unreadable">این تصویر باز نشد. تصویر دیگری انتخاب کنید.</string>
 </resources>

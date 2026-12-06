@@ -12,7 +12,6 @@ import androidx.compose.foundation.background
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import kotlinx.coroutines.Dispatchers
@@ -49,7 +48,7 @@ class LauncherState {
 
     fun focusHome() = drawer.value == 0f && pulled == null && !homeMenuOpen && homeEntry.requestFocus()
 
-    var wallpaperOffset by mutableFloatStateOf(0.5f)
+    var wallpaperOffset by mutableStateOf<Float?>(0.5f)
 
     var barHeight by mutableIntStateOf(0)
 

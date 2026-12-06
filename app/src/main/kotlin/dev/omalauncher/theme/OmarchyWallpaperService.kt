@@ -12,7 +12,6 @@ import android.service.wallpaper.WallpaperService
 import android.view.SurfaceHolder
 import androidx.core.graphics.toColorInt
 import dev.omalauncher.ui.decodeForScreen
-import dev.omalauncher.ui.wallpaperCrop
 import java.util.concurrent.Executors
 
 /**
@@ -30,6 +29,8 @@ class OmarchyWallpaperService : WallpaperService() {
         private var colors: Map<String, String> = emptyMap()
         private var bitmap: Bitmap? = null
         private var loadedPath: String? = null
+        private var framing = WallpaperFraming()
+        private var parallax = Style.PARALLAX.default
 
         private var xOffset = 0.5f
 
@@ -68,7 +69,7 @@ class OmarchyWallpaperService : WallpaperService() {
         ) {
             if (xOffset == this.xOffset) return
             this.xOffset = xOffset
-            if (isVisible) draw()
+            if (isVisible && parallax) draw()
         }
 
         override fun onVisibilityChanged(visible: Boolean) {
@@ -79,10 +80,13 @@ class OmarchyWallpaperService : WallpaperService() {
             if (decoder.isShutdown) return
             decoder.execute {
                 val (themeColors, file) = ThemeStore.savedSelection(this@OmarchyWallpaperService) ?: (emptyMap<String, String>() to null)
+                val savedStyle = StyleStore.read(this@OmarchyWallpaperService)
                 val decoded = if (file?.path != loadedPath) file?.let { decodeForScreen(it, this@OmarchyWallpaperService) } else null
                 main.post {
                     val colorsChanged = themeColors != colors
                     colors = themeColors
+                    framing = savedStyle.wallpaperFraming
+                    parallax = savedStyle[Style.PARALLAX]
                     if (file?.path != loadedPath) {
                         loadedPath = file?.path
                         bitmap?.recycle()
@@ -100,8 +104,10 @@ class OmarchyWallpaperService : WallpaperService() {
             try {
                 canvas.drawColor(color("background", Color.BLACK))
                 bitmap?.let { bmp ->
-                    val src = wallpaperCrop(bmp.width, bmp.height, canvas.width, canvas.height, xOffset)
-                    canvas.drawBitmap(bmp, src, Rect(0, 0, canvas.width, canvas.height), paint)
+                    val placement = framing.placement(bmp.width.toFloat(), bmp.height.toFloat(), canvas.width.toFloat(), canvas.height.toFloat(), xOffset.takeIf { parallax })
+                    val src = placement.sourcePixels(bmp.width, bmp.height)
+                    val dst = placement.destinationPixels(canvas.width, canvas.height)
+                    canvas.drawBitmap(bmp, Rect(src.left, src.top, src.right, src.bottom), Rect(dst.left, dst.top, dst.right, dst.bottom), paint)
                 }
             } finally {
                 holder.unlockCanvasAndPost(canvas)
