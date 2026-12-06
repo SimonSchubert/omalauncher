@@ -136,7 +136,7 @@ class StyleTest {
         assertEquals(6, Style()[Style.COLUMNS])
         val five = Toml.parse("[home]\ncolumns = 5\n")
         assertEquals(5, StyleFile.decode(five).style[Style.COLUMNS])
-        assertEquals("version = 1\n\n[home]\ncolumns = 5\n", Toml.write(StyleFile.encode(five, Style().with(Style.COLUMNS, 5)), ""))
+        assertEquals("version = ${StyleFile.VERSION}\n\n[home]\ncolumns = 5\n", Toml.write(StyleFile.encode(five, Style().with(Style.COLUMNS, 5)), ""))
         for (bad in listOf(5.5, 3.0, 10.0)) {
             val decoded = StyleFile.decode(mapOf("home.columns" to bad), Style().with(Style.COLUMNS, 5))
             assertEquals(5, decoded.style[Style.COLUMNS])
@@ -154,7 +154,7 @@ class StyleTest {
         assertEquals(true, decoded.style[Style.TILE_FROST])
         assertEquals(emptyList<String>(), decoded.problems)
         assertEquals(1.0, StyleFile.decode(Toml.parse("[widgets]\nopacity = 1\n")).style[Style.TILE_OPACITY], 0.0)
-        assertEquals("version = 1\n\n[widgets]\nopacity = 0.6\nfrost = true\n", Toml.write(StyleFile.encode(t, decoded.style), ""))
+        assertEquals("version = ${StyleFile.VERSION}\n\n[widgets]\nopacity = 0.6\nfrost = true\n", Toml.write(StyleFile.encode(t, decoded.style), ""))
         val previous = Style().with(Style.TILE_OPACITY, 0.7)
         val bad = StyleFile.decode(mapOf("widgets.opacity" to 1.5, "widgets.frost" to "yes"), previous)
         assertEquals(0.7, bad.style[Style.TILE_OPACITY], 0.0)
@@ -172,26 +172,49 @@ class StyleTest {
         val old = StyleFile.decode(Toml.parse("version = 1\nbackground = \"photo.jpg\"\n")).style
         assertEquals(WallpaperFraming(), old.wallpaperFraming)
         val text = """
-            version = 1
+            version = ${StyleFile.VERSION}
             background = "photo.jpg"
             [wallpaper]
-            scroll = false
             x = 0.2
             y = 0.8
             zoom = 1.7
             fit = true
+            [home]
+            parallax = false
         """.trimIndent()
         val table = Toml.parse(text)
         val decoded = StyleFile.decode(table)
         assertEquals(emptyList<String>(), decoded.problems)
-        assertEquals(WallpaperFraming(false, 0.2f, 0.8f, 1.7f, true), decoded.style.wallpaperFraming)
+        assertEquals(WallpaperFraming(0.2f, 0.8f, 1.7f, true), decoded.style.wallpaperFraming)
+        assertFalse(decoded.style[Style.PARALLAX])
         assertEquals("photo.jpg", decoded.style[Style.BACKGROUND])
         assertEquals(decoded.style, StyleFile.decode(Toml.parse(Toml.write(StyleFile.encode(table, decoded.style)))).style)
     }
 
+    @Test fun legacyWallpaperScrollMigratesToParallax() {
+        val table = Toml.parse("version = 1\nwallpaper.scroll = false\nwallpaper.x = 0.2\n")
+        StyleFile.migrate(table)
+        val decoded = StyleFile.decode(table)
+        assertEquals(emptyList<String>(), decoded.problems)
+        assertFalse(decoded.style[Style.PARALLAX])
+        assertEquals(0.2, decoded.style[Style.BACKGROUND_X], 0.0)
+        val saved = StyleFile.encode(table, decoded.style)
+        assertEquals(false, saved["home.parallax"])
+        assertFalse(saved.containsKey("wallpaper.scroll"))
+    }
+
+    @Test fun explicitParallaxTakesPrecedenceOverLegacyWallpaperScroll() {
+        val table = Toml.parse("version = 1\nwallpaper.scroll = false\nhome.parallax = true\n")
+        StyleFile.migrate(table)
+        val decoded = StyleFile.decode(table)
+        assertEquals(emptyList<String>(), decoded.problems)
+        assertEquals(true, decoded.style[Style.PARALLAX])
+        assertFalse(table.containsKey("wallpaper.scroll"))
+    }
+
     @Test fun invalidWallpaperSettingsKeepThePreviousValues() {
-        val previous = Style().with(Style.BACKGROUND_X, 0.3).with(Style.BACKGROUND_Y, 0.7).with(Style.BACKGROUND_ZOOM, 2.0).with(Style.BACKGROUND_SCROLL, false)
-        val decoded = StyleFile.decode(Toml.parse("wallpaper.x = -0.1\nwallpaper.y = 1.1\nwallpaper.zoom = 0.5\nwallpaper.scroll = \"no\"\n"), previous)
+        val previous = Style().with(Style.BACKGROUND_X, 0.3).with(Style.BACKGROUND_Y, 0.7).with(Style.BACKGROUND_ZOOM, 2.0).with(Style.PARALLAX, false)
+        val decoded = StyleFile.decode(Toml.parse("wallpaper.x = -0.1\nwallpaper.y = 1.1\nwallpaper.zoom = 0.5\nhome.parallax = \"no\"\n"), previous)
         assertEquals(4, decoded.problems.size)
         assertEquals(previous, decoded.style)
         assertEquals(Style(), StyleFile.decode(emptyMap(), previous).style)

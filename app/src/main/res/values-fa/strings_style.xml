@@ -205,9 +205,6 @@
     <string name="agents_install">نصب</string>
     <string name="style_parallax">پارالاکس پس‌زمینه</string>
 
-    <string name="style_wallpaper_motion">حرکت کاغذدیواری</string>
-    <string name="style_wallpaper_scroll">پیمایش</string>
-    <string name="style_wallpaper_fixed">ثابت</string>
     <string name="style_wallpaper_x">موقعیت افقی</string>
     <string name="style_wallpaper_y">موقعیت عمودی</string>
     <string name="style_wallpaper_zoom">بزرگ‌نمایی</string>

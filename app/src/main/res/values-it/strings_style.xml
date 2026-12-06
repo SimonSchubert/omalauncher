@@ -170,9 +170,6 @@
     <string name="agents_install">installa</string>
     <string name="style_parallax">parallasse sfondo</string>
 
-    <string name="style_wallpaper_motion">movimento dello sfondo</string>
-    <string name="style_wallpaper_scroll">scorri</string>
-    <string name="style_wallpaper_fixed">fisso</string>
     <string name="style_wallpaper_x">posizione orizzontale</string>
     <string name="style_wallpaper_y">posizione verticale</string>
     <string name="style_wallpaper_zoom">zoom</string>

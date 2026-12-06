@@ -43,7 +43,7 @@ import kotlin.math.roundToInt
 
 class Backdrop(
     val file: () -> File?,
-    val offset: () -> Float,
+    val offset: () -> Float?,
     val framing: () -> WallpaperFraming,
     val color: () -> Color,
 )

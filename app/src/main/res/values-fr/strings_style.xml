@@ -170,9 +170,6 @@
     <string name="agents_install">installer</string>
     <string name="style_parallax">parallaxe du fond</string>
 
-    <string name="style_wallpaper_motion">défilement du fond d’écran</string>
-    <string name="style_wallpaper_scroll">défilant</string>
-    <string name="style_wallpaper_fixed">fixe</string>
     <string name="style_wallpaper_x">position horizontale</string>
     <string name="style_wallpaper_y">position verticale</string>
     <string name="style_wallpaper_zoom">zoom</string>

@@ -7,22 +7,22 @@ import kotlin.math.roundToInt
 
 @Immutable
 data class WallpaperFraming(
-    val scroll: Boolean = true,
     val x: Float = 0.5f,
     val y: Float = 0.5f,
     val zoom: Float = 1f,
     val fit: Boolean = false,
 ) {
-    fun adjustments(bmpW: Int, bmpH: Int, w: Int, h: Int): Adjustments {
-        fun pixels(framing: WallpaperFraming, offset: Float): Pair<IntRect, IntRect> {
-            val p = framing.placement(bmpW.toFloat(), bmpH.toFloat(), w.toFloat(), h.toFloat(), offset)
+    fun adjustments(bmpW: Int, bmpH: Int, w: Int, h: Int, parallax: Boolean): Adjustments {
+        fun pixels(framing: WallpaperFraming, pageOffset: Float?): Pair<IntRect, IntRect> {
+            val p = framing.placement(bmpW.toFloat(), bmpH.toFloat(), w.toFloat(), h.toFloat(), pageOffset)
             return p.sourcePixels(bmpW, bmpH) to p.destinationPixels(w, h)
         }
-        val origin = pixels(copy(x = 0f, y = 0f), 0.5f)
+        val middle = 0.5f.takeIf { parallax }
+        val origin = pixels(copy(x = 0f, y = 0f), middle)
         return Adjustments(
-            horizontal = origin != pixels(copy(x = 1f, y = 0f), 0.5f),
-            vertical = origin != pixels(copy(x = 0f, y = 1f), 0.5f),
-            scrolling = pixels(this, 0f) != pixels(this, 1f),
+            horizontal = origin != pixels(copy(x = 1f, y = 0f), middle),
+            vertical = origin != pixels(copy(x = 0f, y = 1f), middle),
+            scrolling = parallax && pixels(this, 0f) != pixels(this, 1f),
         )
     }
 
@@ -42,15 +42,15 @@ data class WallpaperFraming(
         }
     }
 
-    fun placement(bmpW: Float, bmpH: Float, w: Float, h: Float, offset: Float): Placement {
+    fun placement(bmpW: Float, bmpH: Float, w: Float, h: Float, pageOffset: Float?): Placement {
         if (bmpW <= 0 || bmpH <= 0 || w <= 0 || h <= 0) return Placement(Rect.Zero, Rect.Zero)
         val base = if (fit) minOf(w / bmpW, h / bmpH) else maxOf(w / bmpW, h / bmpH)
         val scale = base * zoom.coerceAtLeast(1f)
         val width = bmpW * scale
         val height = bmpH * scale
         val overflow = (width - w).coerceAtLeast(0f)
-        val travel = if (scroll) minOf(overflow, w / 2) else 0f
-        val left = if (width > w) -((overflow - travel) * x.coerceIn(0f, 1f) + travel * offset.coerceIn(0f, 1f)) else (w - width) * x.coerceIn(0f, 1f)
+        val travel = if (pageOffset != null) minOf(overflow, w / 2) else 0f
+        val left = if (width > w) -((overflow - travel) * x.coerceIn(0f, 1f) + travel * (pageOffset?.coerceIn(0f, 1f) ?: 0f)) else (w - width) * x.coerceIn(0f, 1f)
         val top = (h - height) * y.coerceIn(0f, 1f)
         val dst = Rect(maxOf(0f, left), maxOf(0f, top), minOf(w, left + width), minOf(h, top + height))
         val src = Rect(
@@ -62,8 +62,8 @@ data class WallpaperFraming(
         return Placement(src, dst)
     }
 
-    fun crop(bmpW: Float, bmpH: Float, w: Float, h: Float, offset: Float): Rect = placement(bmpW, bmpH, w, h, offset).source
+    fun crop(bmpW: Float, bmpH: Float, w: Float, h: Float, pageOffset: Float?): Rect = placement(bmpW, bmpH, w, h, pageOffset).source
 
-    fun crop(bmpW: Int, bmpH: Int, w: Int, h: Int, offset: Float): IntRect =
-        placement(bmpW.toFloat(), bmpH.toFloat(), w.toFloat(), h.toFloat(), offset).sourcePixels(bmpW, bmpH)
+    fun crop(bmpW: Int, bmpH: Int, w: Int, h: Int, pageOffset: Float?): IntRect =
+        placement(bmpW.toFloat(), bmpH.toFloat(), w.toFloat(), h.toFloat(), pageOffset).sourcePixels(bmpW, bmpH)
 }

@@ -166,9 +166,6 @@
     <string name="agents_install">インストール</string>
     <string name="style_parallax">壁紙の視差効果</string>
 
-    <string name="style_wallpaper_motion">壁紙の動き</string>
-    <string name="style_wallpaper_scroll">スクロール</string>
-    <string name="style_wallpaper_fixed">固定</string>
     <string name="style_wallpaper_x">水平方向の位置</string>
     <string name="style_wallpaper_y">垂直方向の位置</string>
     <string name="style_wallpaper_zoom">拡大率</string>

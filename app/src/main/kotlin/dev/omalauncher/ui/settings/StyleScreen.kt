@@ -444,7 +444,6 @@ private fun BackgroundSection(
         if (style.style[Style.BACKGROUND_FIT]) 0 else 1) { choice ->
         style.update { it.with(Style.BACKGROUND_FIT, choice == 0).with(Style.BACKGROUND_ZOOM, 1.0) }
     }
-    Flag(R.string.style_wallpaper_motion, R.string.style_wallpaper_scroll, R.string.style_wallpaper_fixed, style, Style.BACKGROUND_SCROLL)
     WallpaperOptions(store.background, style)
     Row(
         Modifier
@@ -492,9 +491,9 @@ private fun WallpaperOptions(file: File?, style: StyleStore) {
     val window = windowSize()
     val framing = style.style.wallpaperFraming
     val parallax = style.style[Style.PARALLAX]
-    val available = image?.let { framing.adjustments(it.width, it.height, window.width, window.height) } ?: WallpaperFraming.Adjustments()
+    val available = image?.let { framing.adjustments(it.width, it.height, window.width, window.height, parallax) } ?: WallpaperFraming.Adjustments()
     var previewPage by remember(file) { mutableIntStateOf(1) }
-    val previewMoves = parallax && available.scrolling
+    val previewMoves = available.scrolling
     val previewOffset by animateFloatAsState(if (previewMoves) previewPage / 2f else 0.5f, label = "wallpaper preview")
 
     @Composable fun Controls() {
@@ -503,11 +502,11 @@ private fun WallpaperOptions(file: File?, style: StyleStore) {
         NumberSlider(R.string.style_wallpaper_zoom, style, Style.BACKGROUND_ZOOM, image != null) { "${Toml.format(it)}×" }
         OptionHint(stringResource(R.string.style_wallpaper_position_hint))
         if (image != null && (!available.horizontal || !available.vertical)) OptionHint(stringResource(R.string.style_wallpaper_disabled_hint))
-        if (framing.scroll && parallax) OptionHint(stringResource(R.string.style_wallpaper_scroll_hint))
+        if (parallax) OptionHint(stringResource(R.string.style_wallpaper_scroll_hint))
     }
 
     @Composable fun Preview() {
-        if (framing.scroll) {
+        if (parallax) {
             StyleOption(R.string.style_preview,
                 listOf(stringResource(R.string.style_wallpaper_start), stringResource(R.string.style_wallpaper_middle), stringResource(R.string.style_wallpaper_end)),
                 if (previewMoves) previewPage else 1, enabled = previewMoves) { previewPage = it }
@@ -521,7 +520,7 @@ private fun WallpaperOptions(file: File?, style: StyleStore) {
             BoxWithConstraints(Modifier.fillMaxWidth().height(previewHeight).padding(vertical = 8.dp), contentAlignment = Alignment.Center) {
                 val width = minOf(maxWidth, maxHeight * ratio)
                 Canvas(Modifier.width(width).aspectRatio(ratio).frame(1.dp, Palette.border, Palette.background)) {
-                    val placement = style.style.wallpaperFraming.placement(bmp.width.toFloat(), bmp.height.toFloat(), size.width, size.height, previewOffset)
+                    val placement = framing.placement(bmp.width.toFloat(), bmp.height.toFloat(), size.width, size.height, previewOffset.takeIf { parallax })
                     val src = placement.sourcePixels(bmp.width, bmp.height)
                     val dst = placement.destinationPixels(size.width.toInt(), size.height.toInt())
                     drawImage(bmp, srcOffset = IntOffset(src.left, src.top), srcSize = IntSize(src.width, src.height), dstOffset = IntOffset(dst.left, dst.top), dstSize = IntSize(dst.width, dst.height), filterQuality = FilterQuality.Medium)

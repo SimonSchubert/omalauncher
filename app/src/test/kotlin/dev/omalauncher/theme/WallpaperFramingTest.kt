@@ -12,7 +12,7 @@ class WallpaperFramingTest {
         val p = f.placement(4000f, 2000f, 1000f, 2000f, 0.5f)
         assertEquals(Rect(0f, 0f, 4000f, 2000f), p.source)
         assertEquals(Rect(0f, 750f, 1000f, 1250f), p.destination)
-        assertEquals(WallpaperFraming.Adjustments(vertical = true), f.adjustments(4000, 2000, 1000, 2000))
+        assertEquals(WallpaperFraming.Adjustments(vertical = true), f.adjustments(4000, 2000, 1000, 2000, parallax = true))
     }
 
     @Test fun fitCanAlignAnEntireTallImageWithinSideBorders() {
@@ -20,11 +20,11 @@ class WallpaperFramingTest {
         val p = f.placement(1000f, 4000f, 2000f, 1000f, 0f)
         assertEquals(Rect(0f, 0f, 1000f, 4000f), p.source)
         assertEquals(Rect(0f, 0f, 250f, 1000f), p.destination)
-        assertEquals(WallpaperFraming.Adjustments(horizontal = true), f.adjustments(1000, 4000, 2000, 1000))
+        assertEquals(WallpaperFraming.Adjustments(horizontal = true), f.adjustments(1000, 4000, 2000, 1000, parallax = true))
     }
 
     @Test fun fitZoomClipsOnlyTheOverflowAndKeepsItsProportions() {
-        val p = WallpaperFraming(scroll = false, fit = true, zoom = 2f).placement(4000f, 2000f, 1000f, 2000f, 0f)
+        val p = WallpaperFraming(fit = true, zoom = 2f).placement(4000f, 2000f, 1000f, 2000f, null)
         assertEquals(Rect(1000f, 0f, 3000f, 2000f), p.source)
         assertEquals(Rect(0f, 500f, 1000f, 1500f), p.destination)
     }
@@ -45,12 +45,11 @@ class WallpaperFramingTest {
         assertEquals(IntRect(1250, 0, 2250, 2000), framing.crop(3000, 2000, 1000, 2000, 1f))
     }
 
-    @Test fun fixedWallpaperKeepsItsChosenPositionOnEveryPage() {
+    @Test fun fixedWallpaperUsesTheFullRangeOfHorizontalPositions() {
         for (x in listOf(0f, 0.3f, 1f)) {
-            val framing = WallpaperFraming(scroll = false, x = x)
-            val crop = framing.crop(3000, 2000, 1000, 2000, 0f)
+            val framing = WallpaperFraming(x = x)
+            val crop = framing.crop(3000, 2000, 1000, 2000, null)
             assertEquals((2000 * x).toInt(), crop.left)
-            for (page in listOf(-1f, 0.5f, 1f, 2f)) assertEquals(crop, framing.crop(3000, 2000, 1000, 2000, page))
         }
     }
 
@@ -60,7 +59,7 @@ class WallpaperFramingTest {
     }
 
     @Test fun zoomMagnifiesWithoutStretching() {
-        val crop = WallpaperFraming(scroll = false, zoom = 2f).crop(3000, 2000, 1000, 2000, 0.5f)
+        val crop = WallpaperFraming(zoom = 2f).crop(3000, 2000, 1000, 2000, null)
         assertEquals(IntRect(1250, 500, 1750, 1500), crop)
         assertEquals(0.5f, crop.width.toFloat() / crop.height, 0f)
     }
@@ -69,8 +68,8 @@ class WallpaperFramingTest {
         for ((bw, bh) in listOf(4000 to 1000, 1000 to 4000, 1920 to 1080, 1 to 1)) {
             for ((w, h) in listOf(1080 to 2400, 2400 to 1080, 1800 to 1800)) {
                 for (zoom in listOf(1f, 1.6f, 3f)) for (x in listOf(0f, 0.5f, 1f)) for (y in listOf(0f, 1f)) {
-                    for (scroll in listOf(false, true)) for (offset in listOf(-1f, 0f, 1f, 2f)) {
-                        val crop = WallpaperFraming(scroll, x, y, zoom).crop(bw, bh, w, h, offset)
+                    for (offset in listOf(null, -1f, 0f, 1f, 2f)) {
+                        val crop = WallpaperFraming(x, y, zoom).crop(bw, bh, w, h, offset)
                         assertTrue("$bw x $bh: $crop", crop.left >= 0 && crop.top >= 0 && crop.right <= bw && crop.bottom <= bh && crop.width > 0 && crop.height > 0)
                     }
                 }
@@ -79,7 +78,7 @@ class WallpaperFramingTest {
     }
 
     @Test fun glassUsesTheSameCropAtItsSmallerResolution() {
-        val framing = WallpaperFraming(scroll = true, x = 0.2f, y = 0.8f, zoom = 1.7f)
+        val framing = WallpaperFraming(x = 0.2f, y = 0.8f, zoom = 1.7f)
         val home = framing.crop(3000f, 2000f, 1080f, 2400f, 0.7f)
         val glass = framing.crop(3000f / 8, 2000f / 8, 1080f, 2400f, 0.7f)
         assertEquals(home.left, glass.left * 8, 0.001f)
@@ -94,25 +93,25 @@ class WallpaperFramingTest {
     }
 
     @Test fun matchingShapeHasNoPositionOrScrollToAdjust() {
-        assertEquals(WallpaperFraming.Adjustments(), WallpaperFraming().adjustments(1000, 2000, 1000, 2000))
-        assertEquals(WallpaperFraming.Adjustments(), WallpaperFraming().adjustments(1000, 2000, 0, 0))
+        assertEquals(WallpaperFraming.Adjustments(), WallpaperFraming().adjustments(1000, 2000, 1000, 2000, parallax = true))
+        assertEquals(WallpaperFraming.Adjustments(), WallpaperFraming().adjustments(1000, 2000, 0, 0, parallax = true))
     }
 
     @Test fun scrollingCanUseAllSpareWidthLeavingNoHorizontalAdjustment() {
-        assertEquals(WallpaperFraming.Adjustments(scrolling = true), WallpaperFraming().adjustments(1250, 2000, 1000, 2000))
-        assertEquals(WallpaperFraming.Adjustments(horizontal = true), WallpaperFraming(scroll = false).adjustments(1250, 2000, 1000, 2000))
+        assertEquals(WallpaperFraming.Adjustments(scrolling = true), WallpaperFraming().adjustments(1250, 2000, 1000, 2000, parallax = true))
+        assertEquals(WallpaperFraming.Adjustments(horizontal = true), WallpaperFraming().adjustments(1250, 2000, 1000, 2000, parallax = false))
     }
 
     @Test fun widePicturesCanPositionTheirScrollRangeAndTallPicturesCanMoveVertically() {
-        assertEquals(WallpaperFraming.Adjustments(horizontal = true, scrolling = true), WallpaperFraming().adjustments(3000, 2000, 1000, 2000))
-        assertEquals(WallpaperFraming.Adjustments(vertical = true), WallpaperFraming().adjustments(1000, 4000, 1000, 2000))
+        assertEquals(WallpaperFraming.Adjustments(horizontal = true, scrolling = true), WallpaperFraming().adjustments(3000, 2000, 1000, 2000, parallax = true))
+        assertEquals(WallpaperFraming.Adjustments(vertical = true), WallpaperFraming().adjustments(1000, 4000, 1000, 2000, parallax = true))
     }
 
     @Test fun zoomMakesPositionControlsAvailableAgainWithoutLosingTheirValues() {
         val framing = WallpaperFraming(x = 0.2f, y = 0.8f)
-        assertEquals(WallpaperFraming.Adjustments(), framing.adjustments(1000, 2000, 1000, 2000))
+        assertEquals(WallpaperFraming.Adjustments(), framing.adjustments(1000, 2000, 1000, 2000, parallax = true))
         val zoomed = framing.copy(zoom = 2f)
-        assertEquals(WallpaperFraming.Adjustments(horizontal = true, vertical = true, scrolling = true), zoomed.adjustments(1000, 2000, 1000, 2000))
+        assertEquals(WallpaperFraming.Adjustments(horizontal = true, vertical = true, scrolling = true), zoomed.adjustments(1000, 2000, 1000, 2000, parallax = true))
         assertEquals(0.2f, zoomed.x, 0f)
         assertEquals(0.8f, zoomed.y, 0f)
     }

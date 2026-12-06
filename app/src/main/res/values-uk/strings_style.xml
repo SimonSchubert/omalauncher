@@ -172,9 +172,6 @@
     <string name="agents_install">встановити</string>
     <string name="style_parallax">паралакс шпалер</string>
 
-    <string name="style_wallpaper_motion">рух шпалер</string>
-    <string name="style_wallpaper_scroll">прокручувати</string>
-    <string name="style_wallpaper_fixed">нерухомо</string>
     <string name="style_wallpaper_x">положення по горизонталі</string>
     <string name="style_wallpaper_y">положення по вертикалі</string>
     <string name="style_wallpaper_zoom">масштаб</string>

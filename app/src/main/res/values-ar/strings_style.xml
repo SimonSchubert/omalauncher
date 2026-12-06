@@ -213,9 +213,6 @@
     <string name="agents_install">تثبيت</string>
     <string name="style_parallax">تأثير اختلاف المنظر للخلفية</string>
 
-    <string name="style_wallpaper_motion">حركة الخلفية</string>
-    <string name="style_wallpaper_scroll">تمرير</string>
-    <string name="style_wallpaper_fixed">ثابتة</string>
     <string name="style_wallpaper_x">الموضع الأفقي</string>
     <string name="style_wallpaper_y">الموضع الرأسي</string>
     <string name="style_wallpaper_zoom">التكبير</string>

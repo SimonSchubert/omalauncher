@@ -119,10 +119,10 @@ class Style(
         value: T,
     ) = Style(values + (setting.key to value))
 
-    val wallpaperFraming get() = WallpaperFraming(this[BACKGROUND_SCROLL], this[BACKGROUND_X].toFloat(), this[BACKGROUND_Y].toFloat(), this[BACKGROUND_ZOOM].toFloat(), this[BACKGROUND_FIT])
+    val wallpaperFraming get() = WallpaperFraming(this[BACKGROUND_X].toFloat(), this[BACKGROUND_Y].toFloat(), this[BACKGROUND_ZOOM].toFloat(), this[BACKGROUND_FIT])
 
     fun withWallpaperFraming(framing: WallpaperFraming) =
-        with(BACKGROUND_SCROLL, framing.scroll).with(BACKGROUND_X, framing.x.toString().toDouble()).with(BACKGROUND_Y, framing.y.toString().toDouble())
+        with(BACKGROUND_X, framing.x.toString().toDouble()).with(BACKGROUND_Y, framing.y.toString().toDouble())
             .with(BACKGROUND_ZOOM, framing.zoom.toString().toDouble()).with(BACKGROUND_FIT, framing.fit)
 
     fun <T, S : Setting<T>> with(
@@ -143,7 +143,6 @@ class Style(
 
         val THEME = Setting.Name("theme", "The Omarchy theme, by its directory name in ~/.local/share/omarchy/themes or ~/.config/omarchy/themes (yours win).")
         val BACKGROUND = Setting.Name("background", "A file name from the theme's backgrounds/ or ~/.config/omarchy/backgrounds/<theme>/. Unset: the theme's first.")
-        val BACKGROUND_SCROLL = Setting.Flag("wallpaper.scroll", true, "Slide the wallpaper with home's pages; false keeps the chosen crop fixed.")
         val BACKGROUND_FIT = Setting.Flag("wallpaper.fit", false, "Show the whole image with the theme's background in the borders; false fills the window by cropping. Zoom is relative to the chosen mode.")
         val BACKGROUND_X = Setting.Number("wallpaper.x", 0.5, 0.0..1.0, "Horizontal position in the crop or within the borders: 0 is left, 0.5 center, 1 right. With scrolling, positions the range the wallpaper travels through.")
         val BACKGROUND_Y = Setting.Number("wallpaper.y", 0.5, 0.0..1.0, "Vertical position in the crop or within the borders: 0 is top, 0.5 center, 1 bottom.")
@@ -158,7 +157,7 @@ class Style(
                 true,
                 "The empty page after home's last, for new tiles; false shows it only while a tile is carried, to drop it on.",
             )
-        val PARALLAX = Setting.Flag("home.parallax", true, "The wallpaper slides a little as home's pages are swiped, the Android wallpaper too; false holds it still, centered.")
+        val PARALLAX = Setting.Flag("home.parallax", true, "The wallpaper slides a little as home's pages are swiped, the Android wallpaper too; false keeps the chosen framing fixed.")
         val HOME_PAGE = Setting.Count("home.home-page", 1, -99..99, "The page home opens on and Home returns to: 1 is the first page of tiles, 0 the face left of it, -1 the one left of that. A number with no page of its own takes the first page after it, or the last page when it is past them all.")
         val COLUMNS = Setting.Count("home.columns", 6, 4..9, "Columns of home's grid. Fewer make bigger cells, and apps show their names under their icons once a cell is tall enough.")
         val FORCE_SINGLE_PAGE =
@@ -273,7 +272,7 @@ class Style(
  */
 object StyleFile {
     /** The file's format. Bump it with a step in [MIGRATIONS] when a key is renamed or a value's meaning changes. */
-    const val VERSION = 1
+    const val VERSION = 2
     const val VERSION_KEY = "version"
 
     /**
@@ -281,11 +280,13 @@ object StyleFile {
      * Adding a setting doesn't need one; renaming or reshaping one does, for
      * example `{ t -> t.remove("icons")?.let { t["icons.monochrome"] = it == "monochrome" } }`.
      */
-    val MIGRATIONS: List<(MutableMap<String, Any>) -> Unit> = emptyList()
+    val MIGRATIONS: List<(MutableMap<String, Any>) -> Unit> = listOf({ table ->
+        table.remove("wallpaper.scroll")?.let { table.putIfAbsent(Style.PARALLAX.key, it) }
+    })
 
     val ALL: List<Setting<*>> =
         with(Style) {
-            listOf(THEME, BACKGROUND, FONT, BACKGROUND_SCROLL, BACKGROUND_FIT, BACKGROUND_X, BACKGROUND_Y, BACKGROUND_ZOOM, APP_TILES, RECENT_APPS, EMPTY_PAGE_LEFT, EMPTY_PAGE_RIGHT, PARALLAX, HOME_PAGE, COLUMNS, FORCE_SINGLE_PAGE, COVER_SCREEN, UNFOLDED_LAYOUT, UNFOLDED_COLUMNS, GAPS_IN, GAPS_OUT, TILE_OPACITY, TILE_FROST, TILE_BORDER_WIDTH, TILE_BORDER, TILE_BORDER_FOCUSED) +
+            listOf(THEME, BACKGROUND, FONT, BACKGROUND_FIT, BACKGROUND_X, BACKGROUND_Y, BACKGROUND_ZOOM, APP_TILES, RECENT_APPS, EMPTY_PAGE_LEFT, EMPTY_PAGE_RIGHT, PARALLAX, HOME_PAGE, COLUMNS, FORCE_SINGLE_PAGE, COVER_SCREEN, UNFOLDED_LAYOUT, UNFOLDED_COLUMNS, GAPS_IN, GAPS_OUT, TILE_OPACITY, TILE_FROST, TILE_BORDER_WIDTH, TILE_BORDER, TILE_BORDER_FOCUSED) +
                 listOf(SCREEN_GAPS_OUT, SCREEN_BORDER_WIDTH, KEYBAR_GAPS_OUT, KEYBAR_BORDER_WIDTH, MONOCHROME_ICONS, ICON_PACK, CORNER_SCALE) +
                 listOf(STATUS_BAR_SHOWN) + STATUS_BAR.all + NAVIGATION_BAR.all + listOf(TERMINAL_BUILT_IN, TERMINAL_FONT, TERMINAL_TEXT, TERMINAL_SUGGESTIONS, KEYBOARD_BUTTON, SWIPE_UP, SWIPE_DOWN, DOUBLE_TAP)
         }

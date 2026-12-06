@@ -168,9 +168,6 @@
     <string name="agents_install">yükle</string>
     <string name="style_parallax">duvar kağıdı paralaksı</string>
 
-    <string name="style_wallpaper_motion">duvar kâğıdı hareketi</string>
-    <string name="style_wallpaper_scroll">kaydır</string>
-    <string name="style_wallpaper_fixed">sabit</string>
     <string name="style_wallpaper_x">yatay konum</string>
     <string name="style_wallpaper_y">dikey konum</string>
     <string name="style_wallpaper_zoom">yakınlaştırma</string>
