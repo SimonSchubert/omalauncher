@@ -45,6 +45,10 @@
     <!-- The installed tab with updates: its name, how many are installed, how many have an update. -->
     <string name="store_tab_updates">%1$s %2$d · %3$d↑</string>
 
+    <string name="store_sort_listed">listed</string>
+    <string name="store_sort_newest">newest</string>
+    <string name="store_sort_rating">rating</string>
+    <string name="store_filter_no_linux">no Linux needed</string>
     <!-- The terminal tiles the launcher has itself, above the store's. -->
     <string name="store_builtin">built in</string>
     <string name="store_terminal">terminal</string>
@@ -60,6 +64,7 @@
     <!-- %1$s is what they are, like "widgets". -->
     <string name="store_empty">no %1$s yet</string>
     <string name="store_no_new">no new %1$s</string>
+    <string name="store_no_linux_matches">nothing here works without Linux</string>
     <string name="store_none_installed">no %1$s installed from the store</string>
     <!-- %1$s is what was searched for. -->
     <string name="store_no_match">nothing matches \"%1$s\"</string>
