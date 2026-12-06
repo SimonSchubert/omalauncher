@@ -50,7 +50,9 @@ BUILD_SCRIPT="$SRC/build-android-arm64-v8a.sh"
 MAP="-ffile-prefix-map=$WORK=/build -ffile-prefix-map=$NDK=/ndk"
 grep -q '^cmake -DCMAKE_TOOLCHAIN_FILE=' "$BUILD_SCRIPT" ||
   { echo "$BUILD_SCRIPT no longer starts its cmake line with -DCMAKE_TOOLCHAIN_FILE; pass $MAP to it another way" >&2; exit 1; }
-sed -i "s|^cmake -DCMAKE_TOOLCHAIN_FILE=|cmake -DCMAKE_C_FLAGS=\"$MAP\" -DCMAKE_CXX_FLAGS=\"$MAP\" -DCMAKE_TOOLCHAIN_FILE=|" "$BUILD_SCRIPT"
+sed "s|^cmake -DCMAKE_TOOLCHAIN_FILE=|cmake -DCMAKE_C_FLAGS=\"$MAP\" -DCMAKE_CXX_FLAGS=\"$MAP\" -DCMAKE_TOOLCHAIN_FILE=|" "$BUILD_SCRIPT" >"$BUILD_SCRIPT.tmp"
+cat "$BUILD_SCRIPT.tmp" >"$BUILD_SCRIPT"
+rm "$BUILD_SCRIPT.tmp"
 (cd "$SRC" &&
   ANDROID_NDK="$NDK" SHERPA_ONNX_ONNXRUNTIME_ROOT="$WORK/onnxruntime" \
     SHERPA_ONNX_ENABLE_JNI=ON SHERPA_ONNX_ENABLE_C_API=OFF ./build-android-arm64-v8a.sh) >"$WORK/build.log" 2>&1 ||
