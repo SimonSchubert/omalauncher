@@ -262,6 +262,8 @@ class Market(
         theme: String?,
     ): ImageBitmap? = e.previewFor(theme)?.let { image(it) }
 
+    fun decodedImage(path: String): ImageBitmap? = previews.decoded(path)
+
     suspend fun image(path: String): ImageBitmap? {
         previews.decoded(path)?.let { return it }
         return withContext(Dispatchers.IO) {

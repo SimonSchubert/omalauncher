@@ -867,10 +867,11 @@ private fun Screens(
 ) = BoxWithConstraints(Modifier.fillMaxWidth()) {
     val most = maxWidth * 0.8f
     LazyRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-        item(key = "preview") { Shot(preview, most, onView) }
+        val placeholder = preview?.let { it.width.toFloat() / it.height } ?: PHONE_RATIO
+        item(key = "preview") { Shot(preview, most, placeholder, onView) }
         items(screens, key = { it }) { path ->
-            val img by produceState<ImageBitmap?>(null, path) { value = market.image(path) }
-            Shot(img, most, onView)
+            val img by produceState(market.decodedImage(path), path) { if (value == null) value = market.image(path) }
+            Shot(img, most, placeholder, onView)
         }
     }
 }
@@ -879,9 +880,10 @@ private fun Screens(
 private fun Shot(
     image: ImageBitmap?,
     most: Dp,
+    placeholder: Float,
     onView: (ImageBitmap) -> Unit,
 ) {
-    val ratio = image?.let { it.width.toFloat() / it.height } ?: PHONE_RATIO
+    val ratio = image?.let { it.width.toFloat() / it.height } ?: placeholder
     val height = minOf(ScreenHeight, most / ratio)
     Box(
         Modifier.height(height).aspectRatio(ratio).frame(1.dp, Palette.border, radius = 8.dp).clip(RoundedCornerShape(8.dp))
