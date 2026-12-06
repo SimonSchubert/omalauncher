@@ -3,6 +3,7 @@ agp = "9.5.3"
 kotlin = "2.5.0"
 compose-multiplatform = "1.13.0"
 androidx-activity = "1.13.0"
+androidx-navigationevent = "1.2.0"
 androidsvg = "1.4"
 commons-compress = "1.28.0"
 zxing = "3.5.4"
@@ -13,6 +14,7 @@ org-json = "20260814"
 
 [libraries]
 androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "androidx-activity" }
+androidx-navigationevent = { module = "androidx.navigationevent:navigationevent", version.ref = "androidx-navigationevent" }
 compose-runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "compose-multiplatform" }
 compose-foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "compose-multiplatform" }
 compose-ui = { module = "org.jetbrains.compose.ui:ui", version.ref = "compose-multiplatform" }
