@@ -1,6 +1,7 @@
 package dev.omalauncher.widgets.market
 
 import dev.omalauncher.widgets.lang.Compiler
+import dev.omalauncher.widgets.lang.OwlKind
 import dev.omalauncher.widgets.lang.WidgetError
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -115,6 +116,18 @@ class MarketTest {
         val json = Catalog.write(listOf(r.entry(null)), "now", "apps")
         assertEquals("simon/notes", Catalog.parse(json, "apps").single().id)
         assertTrue(Catalog.parse(json).isEmpty())
+    }
+
+    @Test fun panelsGoUnderPanels() {
+        val panel = "panel \"dock\" {\n  meta { owl: 11; description: \"apps by category\"; version: \"1.0\"; license: \"MIT\"; category: \"productivity\" }\n  Text { text: query }\n}"
+        val r = Review("panels/simon/dock/panel.owl", panel)
+        assertEquals(emptyList<String>(), r.errors + r.warnings)
+        assertEquals(OwlKind.Panel, r.kind)
+        assertTrue(Review("widgets/simon/dock/widget.owl", panel).errors.single().contains("it goes at panels/<author>/<name>/panel.owl"))
+        assertTrue(Review("panels/simon/disk/panel.owl", good).errors.single().contains("it goes at widgets/"))
+        val json = Catalog.write(listOf(r.entry(null)), "now", "panels")
+        assertEquals("simon/dock", Catalog.parse(json, "panels").single().id)
+        assertTrue(Catalog.parse(json, "apps").isEmpty())
     }
 
     @Test fun webFilesFromAnyServerAreFlagged() {
