@@ -131,6 +131,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -208,8 +209,14 @@ fun VoiceScreen(
     val field = remember { FocusRequester() }
     val focus = LocalFocusManager.current
     val typing = session.typing
+    val view = LocalView.current
+    val active by remember { derivedStateOf { speech.listening || speaker.speaking || session.busy || session.approvals.isNotEmpty() } }
 
     DisposableEffect(Unit) { onDispose { speech.cancel() } }
+    DisposableEffect(view, active) {
+        view.keepScreenOn = active
+        onDispose { view.keepScreenOn = false }
+    }
     // The phone's text-to-speech engine may have been changed meanwhile.
     LifecycleResumeEffect(Unit) {
         speaker.warmUp()
