@@ -35,6 +35,7 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.vector.PathParser
 import androidx.core.graphics.createBitmap
 import androidx.core.net.toUri
+import dev.omalauncher.ui.LauncherStyle
 import dev.omalauncher.ui.iconMask
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -297,7 +298,7 @@ class AndroidAppCatalog(
                     Intent(Intent.ACTION_MAIN)
                         .addCategory(Intent.CATEGORY_LAUNCHER)
                         .setComponent(component)
-                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED or Intent.FLAG_ACTIVITY_NO_ANIMATION),
+                        .addFlags(launchFlags(LauncherStyle.appAnimation, Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED)),
                 )
             } else {
                 launcherApps.startMainActivity(component, user, null, null)
@@ -670,3 +671,8 @@ class AndroidAppCatalog(
         private const val BADGE_BACKGROUND = 0xFF3C4043.toInt()
     }
 }
+
+internal fun launchFlags(
+    animated: Boolean,
+    extra: Int = 0,
+) = Intent.FLAG_ACTIVITY_NEW_TASK or extra or (if (animated) 0 else Intent.FLAG_ACTIVITY_NO_ANIMATION)

@@ -74,6 +74,7 @@ import dev.omalauncher.widgets.lang.Value
 import dev.omalauncher.widgets.lang.WidgetError
 import dev.omalauncher.widgets.lang.bool
 import dev.omalauncher.apps.androidAppKey
+import dev.omalauncher.apps.launchFlags
 import dev.omalauncher.apps.OfferedShortcut
 import dev.omalauncher.ui.home.AppHandlers
 import dev.omalauncher.ui.home.ShortcutMenu
@@ -903,7 +904,7 @@ class WidgetServices(
             apps.open(app)
             return
         }
-        context.packageManager.getLaunchIntentForPackage(arg)?.let { context.startActivity(it.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION)) }
+        context.packageManager.getLaunchIntentForPackage(arg)?.let { context.startActivity(it.addFlags(launchFlags(LauncherStyle.appAnimation))) }
     }
 
     private fun openApp(key: String) {
