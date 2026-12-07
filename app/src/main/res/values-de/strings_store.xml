@@ -172,7 +172,7 @@
         <item quantity="one">lädt es öffentlich für %2$d tag auf %1$s hoch</item>
         <item quantity="other">lädt es öffentlich für %2$d tage auf %1$s hoch</item>
     </plurals>
-    <string name="store_share_send_link">Oder sende den Link: dauerhaft, das ganze Widget steckt darin.</string>
+    <string name="store_share_send_link">Oder sende den Link: dauerhaft, die ganze Datei steckt darin.</string>
     <string name="store_share_too_big_link">Zu groß für einen Link: Teile es über den QR-Code.</string>
     <!-- %1$s is the site, like "dpaste.com"; %2$d how many days it keeps it. -->
     <plurals name="store_share_pasted_permanent">
@@ -183,7 +183,7 @@
         <item quantity="one">Verweist auf %1$s, dort in %2$d Tag gelöscht.</item>
         <item quantity="other">Verweist auf %1$s, dort in %2$d Tagen gelöscht.</item>
     </plurals>
-    <string name="store_share_permanent">Dauerhaft: Das ganze Widget steckt im Bild.</string>
+    <string name="store_share_permanent">Dauerhaft: Die ganze Datei steckt im Bild.</string>
     <string name="store_share_code">QR-code teilen</string>
     <string name="store_share_link">link teilen</string>
     <string name="store_copied">kopiert</string>

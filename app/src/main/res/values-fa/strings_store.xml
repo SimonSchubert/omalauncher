@@ -173,7 +173,7 @@
         <item quantity="one">آن را به‌طور عمومی و برای %2$d روز در ⁨%1$s⁩ بارگذاری می‌کند</item>
         <item quantity="other">آن را به‌طور عمومی و برای %2$d روز در ⁨%1$s⁩ بارگذاری می‌کند</item>
     </plurals>
-    <string name="store_share_send_link">یا پیوند را بفرستید: دائمی است و کل ابزارک در خودش است.</string>
+    <string name="store_share_send_link">یا پیوند را بفرستید: دائمی است و کل فایل در خودش است.</string>
     <string name="store_share_too_big_link">برای فرستادن با پیوند زیادی بزرگ است: راه هم‌رسانی‌اش کد QR است.</string>
     <!-- %1$s is the site, like "dpaste.com"; %2$d how many days it keeps it. -->
     <plurals name="store_share_pasted_permanent">
@@ -184,7 +184,7 @@
         <item quantity="one">به ⁨%1$s⁩ پیوند دارد و %2$d روز دیگر پاک می‌شود.</item>
         <item quantity="other">به ⁨%1$s⁩ پیوند دارد و %2$d روز دیگر پاک می‌شود.</item>
     </plurals>
-    <string name="store_share_permanent">دائمی: کل ابزارک در خود تصویر است.</string>
+    <string name="store_share_permanent">دائمی: کل فایل در خود تصویر است.</string>
     <string name="store_share_code">هم‌رسانی کد QR</string>
     <string name="store_share_link">هم‌رسانی پیوند</string>
     <string name="store_copied">کپی شد</string>

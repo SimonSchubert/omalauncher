@@ -132,7 +132,7 @@
     <plurals name="store_share_uploads">
         <item quantity="other">mengunggahnya secara publik ke %1$s selama %2$d hari</item>
     </plurals>
-    <string name="store_share_send_link">Atau kirim tautannya: permanen, seluruh widget ada di dalamnya.</string>
+    <string name="store_share_send_link">Atau kirim tautannya: permanen, seluruh file ada di dalamnya.</string>
     <string name="store_share_too_big_link">Terlalu besar untuk dikirim sebagai tautan: bagikan lewat kode QR.</string>
     <plurals name="store_share_pasted_permanent">
         <item quantity="other">Tautan ke %1$s, kedaluwarsa dalam %2$d hari. Tautan di bawah permanen.</item>
@@ -140,7 +140,7 @@
     <plurals name="store_share_pasted">
         <item quantity="other">Tautan ke %1$s, kedaluwarsa dalam %2$d hari.</item>
     </plurals>
-    <string name="store_share_permanent">Permanen: seluruh widget ada di dalam gambar.</string>
+    <string name="store_share_permanent">Permanen: seluruh file ada di dalam gambar.</string>
     <string name="store_share_code">bagikan kode QR</string>
     <string name="store_share_link">bagikan tautan</string>
     <string name="store_copied">disalin</string>

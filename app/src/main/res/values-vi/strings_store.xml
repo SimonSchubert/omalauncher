@@ -172,7 +172,7 @@
     <plurals name="store_share_uploads">
         <item quantity="other">tải lên công khai tới %1$s trong %2$d ngày</item>
     </plurals>
-    <string name="store_share_send_link">Hoặc gửi liên kết: vĩnh viễn, toàn bộ tiện ích nằm trong đó.</string>
+    <string name="store_share_send_link">Hoặc gửi liên kết: vĩnh viễn, toàn bộ tệp nằm trong đó.</string>
     <string name="store_share_too_big_link">Quá lớn để gửi dạng liên kết: chỉ chia sẻ được bằng mã QR.</string>
     <!-- %1$s is the site, like "dpaste.com"; %2$d how many days it keeps it. -->
     <plurals name="store_share_pasted_permanent">
@@ -181,7 +181,7 @@
     <plurals name="store_share_pasted">
         <item quantity="other">Liên kết tới %1$s, hết hạn sau %2$d ngày.</item>
     </plurals>
-    <string name="store_share_permanent">Vĩnh viễn: toàn bộ tiện ích nằm trong hình ảnh.</string>
+    <string name="store_share_permanent">Vĩnh viễn: toàn bộ tệp nằm trong hình ảnh.</string>
     <string name="store_share_code">chia sẻ mã QR</string>
     <string name="store_share_link">chia sẻ liên kết</string>
     <string name="store_copied">đã sao chép</string>

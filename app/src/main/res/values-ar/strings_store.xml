@@ -185,7 +185,7 @@
         <item quantity="many">يُرفع علنا إلى ⁨%1$s⁩ لمدة %2$d يوما</item>
         <item quantity="other">يُرفع علنا إلى ⁨%1$s⁩ لمدة %2$d يوم</item>
     </plurals>
-    <string name="store_share_send_link">أو أرسل الرابط: دائم، والأداة كلها بداخله.</string>
+    <string name="store_share_send_link">أو أرسل الرابط: دائم، والملف كله بداخله.</string>
     <string name="store_share_too_big_link">الحجم أكبر من أن يُرسل كرابط: شارك عبر رمز QR.</string>
     <!-- %1$s is the site, like "dpaste.com"; %2$d how many days it keeps it. -->
     <plurals name="store_share_pasted_permanent">
@@ -204,7 +204,7 @@
         <item quantity="many">رابط إلى ⁨%1$s⁩، يزول بعد %2$d يوما.</item>
         <item quantity="other">رابط إلى ⁨%1$s⁩، يزول بعد %2$d يوم.</item>
     </plurals>
-    <string name="store_share_permanent">دائم: الأداة كلها داخل الصورة.</string>
+    <string name="store_share_permanent">دائم: الملف كله داخل الصورة.</string>
     <string name="store_share_code">مشاركة رمز QR</string>
     <string name="store_share_link">مشاركة الرابط</string>
     <string name="store_copied">تم النسخ</string>

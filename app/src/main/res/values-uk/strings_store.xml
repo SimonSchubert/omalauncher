@@ -140,7 +140,7 @@
         <item quantity="many">публічно вивантажує його на %1$s на %2$d днів</item>
         <item quantity="other">публічно вивантажує його на %1$s на %2$d дні</item>
     </plurals>
-    <string name="store_share_send_link">Або надішліть посилання: воно постійне, у ньому весь віджет.</string>
+    <string name="store_share_send_link">Або надішліть посилання: воно постійне, у ньому весь файл.</string>
     <string name="store_share_too_big_link">Завеликий для посилання: поділитися ним можна QR-кодом.</string>
     <plurals name="store_share_pasted_permanent">
         <item quantity="one">Веде на %1$s, зникне через %2$d день. Посилання нижче постійне.</item>
@@ -154,7 +154,7 @@
         <item quantity="many">Веде на %1$s, зникне через %2$d днів.</item>
         <item quantity="other">Веде на %1$s, зникне через %2$d дні.</item>
     </plurals>
-    <string name="store_share_permanent">Постійний: увесь віджет у зображенні.</string>
+    <string name="store_share_permanent">Постійний: увесь файл у зображенні.</string>
     <string name="store_share_code">поділитися QR-кодом</string>
     <string name="store_share_link">поділитися посиланням</string>
     <string name="store_copied">скопійовано</string>

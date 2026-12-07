@@ -138,7 +138,7 @@
         <item quantity="many">envia, público, para %1$s por %2$d dias</item>
         <item quantity="other">envia, público, para %1$s por %2$d dias</item>
     </plurals>
-    <string name="store_share_send_link">Ou envie o link: permanente, o widget inteiro está nele.</string>
+    <string name="store_share_send_link">Ou envie o link: permanente, o arquivo inteiro está nele.</string>
     <string name="store_share_too_big_link">Grande demais para enviar como link: o QR code é o jeito de compartilhar.</string>
     <plurals name="store_share_pasted_permanent">
         <item quantity="one">Aponta para %1$s, some em %2$d dia. O link abaixo é permanente.</item>
@@ -150,7 +150,7 @@
         <item quantity="many">Aponta para %1$s, some em %2$d dias.</item>
         <item quantity="other">Aponta para %1$s, some em %2$d dias.</item>
     </plurals>
-    <string name="store_share_permanent">Permanente: o widget inteiro está na imagem.</string>
+    <string name="store_share_permanent">Permanente: o arquivo inteiro está na imagem.</string>
     <string name="store_share_code">compartilhar QR code</string>
     <string name="store_share_link">compartilhar link</string>
     <string name="store_copied">copiado</string>

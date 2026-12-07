@@ -131,7 +131,7 @@
     <plurals name="store_share_uploads">
         <item quantity="other">%1$s に誰でも見られる状態でアップロードされ、%2$d 日間保存されます</item>
     </plurals>
-    <string name="store_share_send_link">リンクで送ることもできます。期限はなく、ウィジェット全体がリンクに含まれます。</string>
+    <string name="store_share_send_link">リンクで送ることもできます。期限はなく、ファイル全体がリンクに含まれます。</string>
     <string name="store_share_too_big_link">リンクで送るには大きすぎます。QR コードで共有してください。</string>
     <plurals name="store_share_pasted_permanent">
         <item quantity="other">%1$s へのリンクです。%2$d 日後に消えます。下のリンクには期限がありません。</item>
@@ -139,7 +139,7 @@
     <plurals name="store_share_pasted">
         <item quantity="other">%1$s へのリンクです。%2$d 日後に消えます。</item>
     </plurals>
-    <string name="store_share_permanent">期限なし：ウィジェット全体が画像に含まれています。</string>
+    <string name="store_share_permanent">期限なし：ファイル全体が画像に含まれています。</string>
     <string name="store_share_code">QR コードを共有</string>
     <string name="store_share_link">リンクを共有</string>
     <string name="store_copied">コピーしました</string>

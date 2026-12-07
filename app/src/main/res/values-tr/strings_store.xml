@@ -134,7 +134,7 @@
         <item quantity="one">herkese açık olarak %2$d günlüğüne %1$s sitesine gönderir</item>
         <item quantity="other">herkese açık olarak %2$d günlüğüne %1$s sitesine gönderir</item>
     </plurals>
-    <string name="store_share_send_link">Ya da bağlantıyı gönder: kalıcıdır, widget’ın tamamı içindedir.</string>
+    <string name="store_share_send_link">Ya da bağlantıyı gönder: kalıcıdır, dosyanın tamamı içindedir.</string>
     <string name="store_share_too_big_link">Bağlantı olarak göndermek için çok büyük: paylaşmanın yolu QR kodu.</string>
     <plurals name="store_share_pasted_permanent">
         <item quantity="one">Bağlantı %1$s sitesine gider, %2$d gün sonra silinir. Aşağıdaki bağlantı kalıcıdır.</item>
@@ -144,7 +144,7 @@
         <item quantity="one">Bağlantı %1$s sitesine gider, %2$d gün sonra silinir.</item>
         <item quantity="other">Bağlantı %1$s sitesine gider, %2$d gün sonra silinir.</item>
     </plurals>
-    <string name="store_share_permanent">Kalıcı: widget’ın tamamı görüntünün içinde.</string>
+    <string name="store_share_permanent">Kalıcı: dosyanın tamamı görüntünün içinde.</string>
     <string name="store_share_code">QR kodunu paylaş</string>
     <string name="store_share_link">bağlantıyı paylaş</string>
     <string name="store_copied">kopyalandı</string>

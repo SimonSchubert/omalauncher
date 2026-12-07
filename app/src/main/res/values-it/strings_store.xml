@@ -137,7 +137,7 @@
         <item quantity="many">caricamento pubblico su %1$s per %2$d giorni</item>
         <item quantity="other">caricamento pubblico su %1$s per %2$d giorni</item>
     </plurals>
-    <string name="store_share_send_link">Oppure manda il link: è permanente, contiene tutto il widget.</string>
+    <string name="store_share_send_link">Oppure manda il link: è permanente, contiene tutto il file.</string>
     <string name="store_share_too_big_link">Troppo grande per un link: condividilo con il codice QR.</string>
     <plurals name="store_share_pasted_permanent">
         <item quantity="one">Rimanda a %1$s, sparisce tra %2$d giorno. Il link qui sotto è permanente.</item>
@@ -149,7 +149,7 @@
         <item quantity="many">Rimanda a %1$s, sparisce tra %2$d giorni.</item>
         <item quantity="other">Rimanda a %1$s, sparisce tra %2$d giorni.</item>
     </plurals>
-    <string name="store_share_permanent">Permanente: tutto il widget è nell’immagine.</string>
+    <string name="store_share_permanent">Permanente: tutto il file è nell’immagine.</string>
     <string name="store_share_code">condividi codice QR</string>
     <string name="store_share_link">condividi link</string>
     <string name="store_copied">copiato</string>

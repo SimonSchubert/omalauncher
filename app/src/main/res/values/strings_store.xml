@@ -175,7 +175,7 @@
         <item quantity="one">uploads it, public, to %1$s for %2$d day</item>
         <item quantity="other">uploads it, public, to %1$s for %2$d days</item>
     </plurals>
-    <string name="store_share_send_link">Or send the link: permanent, the whole widget is in it.</string>
+    <string name="store_share_send_link">Or send the link: permanent, the whole file is in it.</string>
     <string name="store_share_too_big_link">Too big to send as a link: the QR code is the way to share it.</string>
     <!-- %1$s is the site, like "dpaste.com"; %2$d how many days it keeps it. -->
     <plurals name="store_share_pasted_permanent">
@@ -186,7 +186,7 @@
         <item quantity="one">Links to %1$s, gone in %2$d day.</item>
         <item quantity="other">Links to %1$s, gone in %2$d days.</item>
     </plurals>
-    <string name="store_share_permanent">Permanent: the whole widget is in the image.</string>
+    <string name="store_share_permanent">Permanent: the whole file is in the image.</string>
     <string name="store_share_code">share QR code</string>
     <string name="store_share_link">share link</string>
     <string name="store_copied">copied</string>

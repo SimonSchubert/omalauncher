@@ -140,7 +140,7 @@
         <item quantity="many">публикует его в открытом доступе на %1$s (хранится %2$d дней)</item>
         <item quantity="other">публикует его в открытом доступе на %1$s (хранится %2$d дня)</item>
     </plurals>
-    <string name="store_share_send_link">Или отправьте ссылку: она постоянная, весь виджет в ней.</string>
+    <string name="store_share_send_link">Или отправьте ссылку: она постоянная, весь файл в ней.</string>
     <string name="store_share_too_big_link">Слишком большой для ссылки: поделиться можно через QR-код.</string>
     <plurals name="store_share_pasted_permanent">
         <item quantity="one">Ссылка на %1$s, перестанет работать через %2$d день. Ссылка ниже — постоянная.</item>
@@ -154,7 +154,7 @@
         <item quantity="many">Ссылка на %1$s, перестанет работать через %2$d дней.</item>
         <item quantity="other">Ссылка на %1$s, перестанет работать через %2$d дня.</item>
     </plurals>
-    <string name="store_share_permanent">Бессрочно: весь виджет закодирован в изображении.</string>
+    <string name="store_share_permanent">Бессрочно: весь файл закодирован в изображении.</string>
     <string name="store_share_code">поделиться QR-кодом</string>
     <string name="store_share_link">поделиться ссылкой</string>
     <string name="store_copied">скопировано</string>
