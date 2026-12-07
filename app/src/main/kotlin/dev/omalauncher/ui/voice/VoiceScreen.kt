@@ -75,6 +75,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
@@ -979,13 +980,15 @@ private fun Message(
         HEARING -> Hearing(e.text, onErase)
         "you" ->
             Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterEnd) {
-                BasicText(
-                    e.text,
-                    Modifier.widthIn(max = 300.dp).clip(LauncherStyle.shape(14.dp)).background(Palette.surface).padding(horizontal = 12.dp, vertical = 8.dp),
-                    style = Mono.copy(color = Palette.foreground),
-                )
+                SelectionContainer {
+                    BasicText(
+                        e.text,
+                        Modifier.widthIn(max = 300.dp).clip(LauncherStyle.shape(14.dp)).background(Palette.surface).padding(horizontal = 12.dp, vertical = 8.dp),
+                        style = Mono.copy(color = Palette.foreground),
+                    )
+                }
             }
-        "note" -> BasicText("· " + e.text, Modifier.fillMaxWidth(), style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small))
+        "note" -> SelectionContainer { BasicText("· " + e.text, Modifier.fillMaxWidth(), style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small)) }
         "you-image" -> {
             val file = e.text.substringBefore('|')
             val bitmap = rememberBitmap(file, 600, bitmaps)
@@ -1004,10 +1007,10 @@ private fun Message(
                     bitmap?.let { Image(it, name, Modifier.fillMaxWidth().heightIn(max = 260.dp), contentScale = ContentScale.Fit) }
                         ?: Spacer(Modifier.height(120.dp))
                 }
-                BasicText(name, style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small))
+                SelectionContainer { BasicText(name, style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small)) }
             }
         }
-        else -> BasicText(e.text.ifBlank { "…" }, Modifier.fillMaxWidth(), style = Mono.copy(color = Palette.foreground, fontSize = TextSize.Item))
+        else -> SelectionContainer { BasicText(e.text.ifBlank { "…" }, Modifier.fillMaxWidth(), style = Mono.copy(color = Palette.foreground, fontSize = TextSize.Item)) }
     }
 }
 
