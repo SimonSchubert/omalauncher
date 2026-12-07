@@ -20,19 +20,21 @@ class HallOfFamePosts(
 ) {
     private val scope = MainScope()
     private val downloaded = File(context.filesDir, HallOfFame.LIST_ASSET)
-    private var refreshing = false
 
     var ids by mutableStateOf<List<String>?>(null)
         private set
 
+    var refreshing by mutableStateOf(false)
+        private set
+
     @MainThread
-    fun refresh() {
+    fun refresh(force: Boolean = false) {
         if (refreshing) return
         refreshing = true
         scope.launch {
             try {
                 if (ids == null) ids = withContext(Dispatchers.IO) { readDownloaded() ?: readBundled() }
-                if (!isStale(downloaded.lastModified(), System.currentTimeMillis())) return@launch
+                if (!force && !isStale(downloaded.lastModified(), System.currentTimeMillis())) return@launch
                 withContext(Dispatchers.IO) { download() }?.let { ids = it }
             } catch (e: Exception) {
                 Log.w(HallOfFame.TAG, "loading the hall of fame list failed", e)
