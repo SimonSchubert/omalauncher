@@ -169,4 +169,5 @@
     <string name="style_parallax">hintergrund-parallaxe</string>
     <string name="gestures_store">mehr panels im store</string>
     <string name="style_app_animation">animation beim app-start</string>
+    <string name="gestures_share">teilen</string>
 </resources>

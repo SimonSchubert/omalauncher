@@ -169,4 +169,5 @@
     <string name="style_parallax">duvar kağıdı paralaksı</string>
     <string name="gestures_store">mağazada daha fazla panel</string>
     <string name="style_app_animation">uygulama açılış animasyonu</string>
+    <string name="gestures_share">paylaş</string>
 </resources>

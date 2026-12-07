@@ -167,4 +167,5 @@
     <string name="style_parallax">paralaks wallpaper</string>
     <string name="gestures_store">panel lain di toko</string>
     <string name="style_app_animation">animasi membuka aplikasi</string>
+    <string name="gestures_share">bagikan</string>
 </resources>

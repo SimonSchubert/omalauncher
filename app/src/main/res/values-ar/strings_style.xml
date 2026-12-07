@@ -214,4 +214,5 @@
     <string name="style_parallax">تأثير اختلاف المنظر للخلفية</string>
     <string name="gestures_store">المزيد من اللوحات في المتجر</string>
     <string name="style_app_animation">حركة فتح التطبيقات</string>
+    <string name="gestures_share">مشاركة</string>
 </resources>
