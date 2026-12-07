@@ -208,4 +208,5 @@
     <string name="agents_install">install</string>
     <string name="style_parallax">wallpaper parallax</string>
     <string name="gestures_store">more panels in the store</string>
+    <string name="style_app_animation">app opening animation</string>
 </resources>

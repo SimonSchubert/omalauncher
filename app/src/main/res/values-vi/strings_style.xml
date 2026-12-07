@@ -203,4 +203,5 @@
     <string name="agents_install">cài đặt</string>
     <string name="style_parallax">hiệu ứng thị sai hình nền</string>
     <string name="gestures_store">thêm bảng trong cửa hàng</string>
+    <string name="style_app_animation">hiệu ứng mở ứng dụng</string>
 </resources>

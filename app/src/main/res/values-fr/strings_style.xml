@@ -170,4 +170,5 @@
     <string name="agents_install">installer</string>
     <string name="style_parallax">parallaxe du fond</string>
     <string name="gestures_store">plus de panneaux dans la boutique</string>
+    <string name="style_app_animation">animation d\'ouverture des apps</string>
 </resources>

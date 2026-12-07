@@ -168,6 +168,8 @@ class AndroidAppCatalog(
 
     val masks = mutableStateMapOf<String, ImageBitmap>()
 
+    val openAnimation = AppOpenAnimation()
+
     val labels by derivedStateOf { apps.associate { it.key to it.label } + shortcuts.associate { it.key to it.label } }
 
     internal val byKey by derivedStateOf { apps.associateBy { it.key } }
@@ -291,6 +293,7 @@ class AndroidAppCatalog(
         user: UserHandle,
     ) {
         if (resume(user)) return
+        val options = openAnimation.options(LauncherStyle.appAnimation)
         runCatching {
             if (user == Process.myUserHandle()) {
                 // As Launcher3 does for its own profile; only an intent can ask for no open-an-app animation.
@@ -299,9 +302,10 @@ class AndroidAppCatalog(
                         .addCategory(Intent.CATEGORY_LAUNCHER)
                         .setComponent(component)
                         .addFlags(launchFlags(LauncherStyle.appAnimation, Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED)),
+                    options,
                 )
             } else {
-                launcherApps.startMainActivity(component, user, null, null)
+                launcherApps.startMainActivity(component, user, null, options)
             }
         }.onFailure { Log.w(TAG, "cannot open $component in $user", it) }
     }
@@ -325,7 +329,8 @@ class AndroidAppCatalog(
         user: UserHandle,
     ) {
         if (resume(user)) return
-        runCatching { launcherApps.startShortcut(ref.packageName, ref.id, null, null, user) }
+        val options = openAnimation.options(LauncherStyle.appAnimation)
+        runCatching { launcherApps.startShortcut(ref.packageName, ref.id, null, options, user) }
             .onFailure { Log.w(TAG, "cannot open shortcut $ref in $user", it) }
     }
 
@@ -671,8 +676,3 @@ class AndroidAppCatalog(
         private const val BADGE_BACKGROUND = 0xFF3C4043.toInt()
     }
 }
-
-internal fun launchFlags(
-    animated: Boolean,
-    extra: Int = 0,
-) = Intent.FLAG_ACTIVITY_NEW_TASK or extra or (if (animated) 0 else Intent.FLAG_ACTIVITY_NO_ANIMATION)
