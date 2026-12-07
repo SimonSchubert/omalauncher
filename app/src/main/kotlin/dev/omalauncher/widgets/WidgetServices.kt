@@ -75,6 +75,7 @@ import dev.omalauncher.widgets.lang.WidgetError
 import dev.omalauncher.widgets.lang.bool
 import dev.omalauncher.apps.androidAppKey
 import dev.omalauncher.apps.OfferedShortcut
+import dev.omalauncher.apps.toneOfIconAt32px
 import dev.omalauncher.ui.home.AppHandlers
 import dev.omalauncher.ui.home.ShortcutMenu
 import dev.omalauncher.ui.home.initials
@@ -489,6 +490,7 @@ class WidgetServices(
         voice: Boolean,
     ): Value {
         val dot = hit.hasDot
+        val tone = appIconOf(runtime, hit.key, false)?.let(::toneOfIconAt32px)
         return Obj(
             mapOf(
                 "key" to Str(hit.key),
@@ -506,6 +508,9 @@ class WidgetServices(
                 "actions" to Lst(hit.actionWords(voice = voice).map(::Str)),
                 "score" to Num(Math.round(runtime.usage.score(hit.key) * 10.0) / 10.0),
                 "last" to (runtime.usage.last(hit.key)?.let { Num((it / 1000).toDouble()) } ?: Null),
+                "color" to (tone?.let { Col(null, it.argb) } ?: Null),
+                "hue" to (tone?.hue?.let(::Num) ?: Null),
+                "light" to (tone?.let { Num(Math.round(it.light * 100) / 100.0) } ?: Null),
             ),
         )
     }
