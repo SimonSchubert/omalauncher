@@ -67,7 +67,8 @@ cmd_open() {
 
 cmd_exec() {
   [ $# -ge 1 ] || usage
-  local command="$1" wait="${2:-60}" serial since
+  local command wait="${2:-60}" serial since
+  command="sh -c $(remote_quote "$1")"
   serial="$(pick_serial)"
   if ! adb -s "$serial" shell run-as $PKG test -d files/arch/usr 2>/dev/null; then
     echo "Linux isn't installed on $serial (or this isn't a debug build): nothing started" >&2
@@ -75,22 +76,29 @@ cmd_exec() {
   fi
   since="$(adb -s "$serial" shell "date '+%m-%d %H:%M:%S.000'")"
   adb -s "$serial" shell am start -n $PKG/.MainActivity --es exec "$(remote_quote "$command")" >/dev/null
-  timeout "$wait" adb -s "$serial" logcat -v raw -T "$since" -s runtime:I |
-    COMMAND="$command" python3 -I -c '
-import os, re, sys
+  COMMAND="$command" SERIAL="$serial" SINCE="$since" WAIT="$wait" python3 -I -c '
+import os, re, subprocess, sys, threading
 command = os.environ["COMMAND"]
 prefix = "[" + command[:24] + "] "
+logcat = subprocess.Popen(["adb", "-s", os.environ["SERIAL"], "logcat", "-v", "raw", "-T", os.environ["SINCE"], "-s", "runtime:I"],
+                          stdout=subprocess.PIPE, text=True, errors="replace")
+deadline = threading.Timer(float(os.environ["WAIT"]), logcat.kill)
+deadline.daemon = True
+deadline.start()
 started = False
-for line in sys.stdin:
+code = None
+for line in logcat.stdout:
     line = line.rstrip("\n")
     if not started:
         started = line == "launch: " + command
         continue
     if line.startswith(prefix):
         print(line[len(prefix):], flush=True)
-    elif line.startswith("exited ") and line.split(": ", 1)[-1] == command:
-        sys.exit(int(re.match(r"exited (-?\d+)", line).group(1)) & 255)
-sys.exit(124 if started else 125)
+    elif line.startswith("exited ") and line.split(": ", 1)[-1].rsplit(", ", 1)[0] == command:
+        code = int(re.match(r"exited (-?\d+)", line).group(1)) & 255
+        break
+logcat.kill()
+sys.exit(code if code is not None else 124 if started else 125)
 ' || {
     code=$?
     case $code in
