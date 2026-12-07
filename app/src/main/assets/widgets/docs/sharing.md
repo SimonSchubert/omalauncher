@@ -14,7 +14,7 @@ by side: the others go beside it as `page-2.owl`, `page-3.owl`, ..., as the stor
 The store needs:
 
 - `meta` with a `description` (10-200 characters), a `version` and a `license`, and ideally a `category`:
-  `news`, `dev`, `productivity`, `time`, `world`, `sport`, `finance`, `media`, `games`, `pets`, `fun`, `home` or `system`
+  `news`, `dev`, `productivity`, `drawer`, `time`, `world`, `sport`, `finance`, `media`, `games`, `pets`, `fun`, `home` or `system`
 - every package in `requires`
 - values in commands passed through `sh()` (see Values in commands in docs/declarations.md)
 - nothing personal: no tokens, personal paths or hard-coded location

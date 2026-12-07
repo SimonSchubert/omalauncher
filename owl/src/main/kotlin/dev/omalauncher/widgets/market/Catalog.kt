@@ -73,7 +73,7 @@ object Catalog {
 
     val RANKING_ID = Regex("""[a-z0-9][a-z0-9.-]{0,40}""")
 
-    val CATEGORIES = listOf("news", "dev", "productivity", "time", "world", "sport", "finance", "media", "games", "pets", "fun", "home", "system")
+    val CATEGORIES = listOf("news", "dev", "productivity", "drawer", "time", "world", "sport", "finance", "media", "games", "pets", "fun", "home", "system")
 
     const val NEW_DAYS = 3L
 

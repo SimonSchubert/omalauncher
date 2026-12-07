@@ -119,7 +119,7 @@ class MarketTest {
     }
 
     @Test fun panelsGoUnderPanels() {
-        val panel = "panel \"dock\" {\n  meta { owl: 11; description: \"apps by category\"; version: \"1.0\"; license: \"MIT\"; category: \"productivity\" }\n  Text { text: query }\n}"
+        val panel = "panel \"dock\" {\n  meta { owl: 11; description: \"apps by category\"; version: \"1.0\"; license: \"MIT\"; category: \"drawer\" }\n  Text { text: query }\n}"
         val r = Review("panels/simon/dock/panel.owl", panel)
         assertEquals(emptyList<String>(), r.errors + r.warnings)
         assertEquals(OwlKind.Panel, r.kind)
