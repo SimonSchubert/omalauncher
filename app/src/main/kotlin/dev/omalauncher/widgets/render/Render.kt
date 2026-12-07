@@ -302,6 +302,7 @@ private fun FrameClock(
             }
             val tick = (1e9 / inst.frameRate()).toLong()
             withFrameNanos { now ->
+                if (due - now > tick) due = now
                 if (now < due - tick / 4) return@withFrameNanos
                 due = if (now - due > tick) now + tick else due + tick
                 if (inst.slow && frame++ % 2 != 0L) return@withFrameNanos
