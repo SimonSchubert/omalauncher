@@ -113,6 +113,10 @@ class NativeTerminalView(
 
     var onTap: () -> Unit = {}
 
+    var onFirstContent: (ScreenText) -> Unit = {}
+
+    private var hadContent = false
+
     var cellWidth = 1
         private set
     var cellHeight = 1
@@ -210,6 +214,10 @@ class NativeTerminalView(
         val bg = if (cells.cols > 0) cells.defaultBg else colors.background
         canvas.drawColor(bg)
         if (cells.cols == 0) return
+        if (!hadContent && read && !cells.blank) {
+            hadContent = true
+            onFirstContent(screenText())
+        }
         val hardware = canvas.isHardwareAccelerated
         if (rowNodes.size != cells.rows) newGrid()
         if (read && hardware && cells.scrolled != 0) scrollNodes(cells.scrolled)
@@ -448,6 +456,20 @@ class NativeTerminalView(
             return
         }
         c.withScale(span / w, 1f, left, baseline) { drawText(text, left, baseline, paint) }
+    }
+
+    private fun screenText(): ScreenText {
+        val text = ScreenText(paints[0].textSize, paints[0].textScaleX, paints[0].typeface, cellWidth.toFloat())
+        for (row in 0 until cells.rows) {
+            for (col in 0 until cells.cols) {
+                val i = cells.index(col, row)
+                val f = cells.flags[i]
+                val cp = cells.codepoints[i]
+                if (cp == 0 || cp == ' '.code || f.has(Cells.SPACER) || f.has(Cells.INVISIBLE)) continue
+                text.add(cellLeft(col), cellTop(row) + baseline, cells.text(i), foregroundOf(i))
+            }
+        }
+        return text
     }
 
     private fun cellLeft(col: Int) = padPx + col * cellWidth.toFloat()

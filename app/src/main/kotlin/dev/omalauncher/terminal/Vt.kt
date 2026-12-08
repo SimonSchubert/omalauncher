@@ -351,6 +351,15 @@ class Cells {
 
     fun changed(row: Int) = changes[row]
 
+    val blank: Boolean
+        get() {
+            for (i in 0 until cols * rows) {
+                val c = codepoints[i]
+                if (c != 0 && c != ' '.code || flags[i] and (HAS_BG or INVERSE) != 0) return false
+            }
+            return true
+        }
+
     fun isCluster(index: Int) = flags[index] and CLUSTER != 0
 
     fun text(index: Int): String {
