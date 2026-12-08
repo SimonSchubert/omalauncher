@@ -43,8 +43,6 @@ internal abstract class AsciiArt(
 
     protected fun dy(y: Int) = (y + 0.5f - rows / 2f) / aspect
 
-    protected val radius get() = cols / 2f
-
     class Kind(
         val make: (Int, Int, Float) -> AsciiArt,
         val fillsScreen: Boolean = false,

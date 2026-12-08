@@ -87,11 +87,14 @@ private fun Round(
             next()
         }
         if (landing != null) {
-            Canvas(Modifier.fillMaxSize()) {
-                val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                    typeface = screen.typeface
-                    textSize = screen.textSize
+            val paint =
+                remember(screen) {
+                    Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                        typeface = screen.typeface
+                        textSize = screen.textSize
+                    }
                 }
+            Canvas(Modifier.fillMaxSize()) {
                 for (i in 0 until screen.size) {
                     paint.color = screen.color[i]
                     drawContext.canvas.nativeCanvas.drawText(screen.text[i], screen.left[i], screen.baseline[i], paint)

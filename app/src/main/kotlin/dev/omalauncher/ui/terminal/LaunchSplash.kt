@@ -1,16 +1,14 @@
 package dev.omalauncher.ui.terminal
 
-import android.graphics.Canvas as NativeCanvas
 import android.graphics.Paint
 import android.graphics.Typeface
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.tween
-import androidx.compose.ui.unit.IntOffset
-import androidx.compose.foundation.layout.offset
 import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -31,17 +29,20 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.ColorUtils
 import dev.omalauncher.ui.Mono
 import dev.omalauncher.ui.Palette
+import kotlinx.coroutines.delay
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.pow
 import kotlin.math.roundToInt
 import kotlin.math.sin
+import android.graphics.Canvas as NativeCanvas
 
-class ScreenText(
+internal class ScreenText(
     val textSize: Float,
     val textScaleX: Float,
     val typeface: Typeface?,
@@ -113,15 +114,18 @@ internal fun LaunchSplash(
     val morph = remember { Animatable(0f) }
     val alpha = remember { Animatable(1f) }
     LaunchedEffect(landing) {
-        if (landing == null) return@LaunchedEffect
-        if (landing.size > 0) {
+        if (landing == null) {
+            delay(GIVE_UP_MS)
+            alpha.animateTo(0f, tween(FADE_OUT_MS))
+        } else if (landing.size > 0) {
             morph.animateTo(1f, tween(MORPH_MS, easing = LinearEasing))
             alpha.snapTo(0f)
         } else {
             alpha.animateTo(0f, tween(FADE_OUT_MS))
         }
     }
-    if (alpha.value == 0f) return
+    val gone by remember { derivedStateOf { alpha.value == 0f } }
+    if (gone) return
     SplashContent(name, landing, morph, art, modifier.graphicsLayer { this.alpha = alpha.value })
 }
 
@@ -191,13 +195,12 @@ private fun SplashContent(
                 }
             }
         }
-        val statusAlpha = 1f - (morph.value * 4f).coerceAtMost(1f)
         Status(
             name,
             time,
             Modifier
                 .offset { IntOffset(0, (boxHeight / 2 + lift).roundToInt()) }
-                .graphicsLayer { alpha = statusAlpha },
+                .graphicsLayer { alpha = 1f - (morph.value * 4f).coerceAtMost(1f) },
         )
     }
 }
@@ -300,6 +303,7 @@ private fun Status(
 }
 
 private const val FADE_OUT_MS = 160
+private const val GIVE_UP_MS = 30_000L
 private const val MORPH_MS = 900
 private const val STAGGER = 0.35f
 private const val MAX_LANDING = 4000
