@@ -62,6 +62,23 @@ data class Folder(
     override val resizable get() = false
 }
 
+data class AndroidWidget(
+    val id: Int,
+    override val page: Int,
+    val provider: ComponentName,
+    val label: String,
+    override val size: Pair<Int, Int>,
+    override val minSize: Pair<Int, Int>,
+) : HomeItem {
+    override val key get() = keyOf(id)
+
+    companion object {
+        const val PREFIX = "appwidget:"
+
+        fun keyOf(id: Int) = PREFIX + id
+    }
+}
+
 data class FolderEntry(
     val key: String,
     val page: Int,
@@ -347,6 +364,103 @@ class Shortcuts(
     private companion object {
         const val ITEMS = "items"
         const val FOLDERS = "folders"
+        const val VERSION = 1
+    }
+}
+
+class AndroidWidgets(
+    context: Context,
+    private val layout: WidgetLayout,
+) {
+    private val prefs = context.getSharedPreferences("app_widgets", Context.MODE_PRIVATE)
+    val items = mutableStateListOf<AndroidWidget>()
+
+    init {
+        (Versioned.read(prefs.getString(ITEMS, null), VERSION) as? JSONArray)?.let { array ->
+            items +=
+                array.mapObjects { o ->
+                    ComponentName.unflattenFromString(o.getString("provider"))?.let { provider ->
+                        AndroidWidget(
+                            id = o.getInt("id"),
+                            page = o.optInt("page", 1),
+                            provider = provider,
+                            label = o.optString("label").ifEmpty { provider.shortClassName.substringAfterLast('.') },
+                            size = o.optInt("w", 2) to o.optInt("h", 2),
+                            minSize = o.optInt("minW", 1) to o.optInt("minH", 1),
+                        )
+                    }
+                }
+        }
+    }
+
+    val ids get() = items.map { it.id }.toSet()
+
+    fun onGrid(screen: Screen = layout.screen): List<AndroidWidget> {
+        if (screen == Screen.MAIN) return items.toList()
+        // Compose: reading it makes a page chosen on this screen recompute home's items.
+        layout.pageStamp
+        return items.map { it.copy(page = layout.page(it.key, screen) ?: screen.fromMain(it.page)) }
+    }
+
+    fun add(widget: AndroidWidget) {
+        items.removeAll { it.id == widget.id }
+        if (layout.screen == Screen.MAIN) {
+            items += widget
+        } else {
+            items += widget.copy(page = 1)
+            layout.setPage(widget.key, widget.page)
+        }
+        save()
+    }
+
+    fun move(
+        key: String,
+        page: Int,
+        screen: Screen = layout.screen,
+    ) {
+        if (screen != Screen.MAIN) {
+            layout.setPage(key, page, screen)
+            return
+        }
+        val i = items.indexOfFirst { it.key == key }
+        if (i < 0) return
+        items[i] = items[i].copy(page = page)
+        save()
+    }
+
+    fun remove(key: String) {
+        val widget = items.firstOrNull { it.key == key } ?: return
+        items.remove(widget)
+        layout.remove(key)
+        onDelete(widget.id)
+        save()
+    }
+
+    private fun save() {
+        val array = JSONArray()
+        for (w in items) {
+            array.put(
+                JSONObject()
+                    .put("id", w.id)
+                    .put("page", w.page)
+                    .put("provider", w.provider.flattenToString())
+                    .put("label", w.label)
+                    .put("w", w.size.first)
+                    .put("h", w.size.second)
+                    .put("minW", w.minSize.first)
+                    .put("minH", w.minSize.second),
+            )
+        }
+        prefs.edit { putString(ITEMS, Versioned.write(VERSION, array)) }
+        onSave()
+    }
+
+    var onSave: () -> Unit = {}
+
+    var onDelete: (Int) -> Unit = {}
+
+    private companion object {
+        const val ITEMS = "items"
         const val VERSION = 1
     }
 }

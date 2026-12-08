@@ -140,7 +140,8 @@ internal val SINCE =
         listOf("android.calls", "calls").associateWith { 29 } +
         mapOf("paste" to 29) +
         listOf("android.sms", "sms").associateWith { 29 } +
-        mapOf("launcher(\"lock\")" to 30)
+        mapOf("launcher(\"lock\")" to 30) +
+        mapOf("appAction(\"widgets\")" to 31)
 
 internal const val RTL_LEVEL = 27
 
@@ -327,7 +328,7 @@ internal val ACTION_WORDS =
         "haptic" to setOf("light", "medium", "strong").let { Words(it, "haptic takes ${it.joinToString()}, or nothing for medium") },
         // Android's panel (a sheet over home) where it has one, else its settings screen.
         "settings" to SETTINGS_PAGES.let { Words(it, "settings takes ${it.joinToString()}") },
-        "appAction" to setOf("pin", "info", "uninstall", "remove", "edit", "voice", "share").let { Words(it, "appAction takes ${it.joinToString()} and an app's key") },
+        "appAction" to setOf("pin", "info", "uninstall", "remove", "edit", "voice", "share", "widgets").let { Words(it, "appAction takes ${it.joinToString()} and an app's key") },
         "workApps" to setOf("pause", "resume", "toggle").let { Words(it, "workApps takes ${it.joinToString()}") },
         "speech" to setOf("start", "stop", "toggle", "cancel").let { Words(it, "speech takes ${it.joinToString()}; what's heard is in source x = android.speech") },
         "latch" to KeyNames.latches.toSet().let { Words(it, "latch takes ${it.joinToString()}, and optionally once, locked or off") },

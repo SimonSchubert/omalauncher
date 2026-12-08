@@ -75,4 +75,12 @@
     <string name="home_news_minutes">min</string>
     <string name="home_news_seconds">seg</string>
     <string name="home_clear_text">limpar</string>
+    <string name="home_android_widgets">widgets do android</string>
+    <string name="home_widgets">widgets</string>
+    <string name="home_widget_settings">configurações</string>
+    <string name="home_widget_app_gone">o app não está mais aqui</string>
+    <string name="home_app_widgets_title">widgets de %1$s</string>
+    <string name="home_find_widget">procurar um widget</string>
+    <string name="home_no_app_widgets">nenhum app neste telefone oferece um widget</string>
+    <string name="home_no_widget_matches">nenhum widget corresponde</string>
 </resources>

@@ -108,4 +108,12 @@
     <string name="home_news_minutes">دقائق</string>
     <string name="home_news_seconds">ثوان</string>
     <string name="home_clear_text">مسح</string>
+    <string name="home_android_widgets">ودجات أندرويد</string>
+    <string name="home_widgets">ودجات</string>
+    <string name="home_widget_settings">الإعدادات</string>
+    <string name="home_widget_app_gone">التطبيق غير موجود</string>
+    <string name="home_app_widgets_title">ودجات %1$s</string>
+    <string name="home_find_widget">ابحث عن ودجت</string>
+    <string name="home_no_app_widgets">لا يقدم أي تطبيق على هذا الهاتف ودجت</string>
+    <string name="home_no_widget_matches">لا يوجد ودجت مطابق</string>
 </resources>
