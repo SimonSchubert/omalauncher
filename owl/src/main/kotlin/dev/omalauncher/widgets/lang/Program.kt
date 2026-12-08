@@ -13,6 +13,8 @@ interface Host {
     /** Seconds since the widget started animating; only drawing code should read this. */
     fun time(): Double
 
+    fun handle(statements: () -> Unit) = statements()
+
     fun tile(name: String): Value = Null
 
     fun act(

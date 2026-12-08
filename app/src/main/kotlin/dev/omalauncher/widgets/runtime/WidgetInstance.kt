@@ -202,8 +202,11 @@ class WidgetInstance(
     private val frameTime = mutableDoubleStateOf(0.0)
     @Volatile var timeRead = true
     private val timeWake = Channel<Unit>(Channel.CONFLATED)
-    @Volatile private var parkedStart = RUNNING
-    @Volatile private var parkedTime = 0.0
+    @Volatile private var clockStart = NOT_STARTED
+    @Volatile private var parked = false
+    @Volatile private var lentTime = 0.0
+    private var handling = 0
+    private var inFrame = false
     private val cells = arrayOfNulls<State<Value>>(program.globals.size)
     private val images = WidgetImages(program, services, ::report, ::retract)
     private val fonts = WidgetFonts(program, services, ::report)
@@ -352,21 +355,34 @@ class WidgetInstance(
             timeWake.trySend(Unit)
         }
         val t = frameTime.doubleValue
-        val start = parkedStart
-        if (start == RUNNING) return t
-        parkedTime = maxOf(parkedTime, (System.nanoTime() - start) / 1e9)
-        return maxOf(t, parkedTime)
+        val start = clockStart
+        if (start == NOT_STARTED || !(parked || (handling > 0 && !inFrame))) return t
+        lentTime = maxOf(lentTime, (System.nanoTime() - start) / 1e9)
+        return maxOf(t, lentTime)
     }
 
-    suspend fun awaitTimeRead(start: Long) {
+    override fun handle(statements: () -> Unit) {
+        handling++
+        try {
+            statements()
+        } finally {
+            handling--
+        }
+    }
+
+    fun startClock(systemNanos: Long) {
+        clockStart = systemNanos
+        lentTime = 0.0
+    }
+
+    suspend fun awaitTimeRead() {
         while (timeWake.tryReceive().isSuccess) Unit
         if (timeRead) return
-        parkedTime = 0.0
-        parkedStart = start
+        parked = true
         try {
             timeWake.receive()
         } catch (e: kotlinx.coroutines.CancellationException) {
-            parkedStart = RUNNING
+            parked = false
             throw e
         }
     }
@@ -451,8 +467,8 @@ class WidgetInstance(
     var time: Double
         get() = frameTime.doubleValue
         set(v) {
-            frameTime.doubleValue = if (parkedStart == RUNNING) v else maxOf(v, parkedTime)
-            parkedStart = RUNNING
+            frameTime.doubleValue = maxOf(v, lentTime)
+            parked = false
             ticked = true
             tickNanos = 0
         }
@@ -1031,10 +1047,12 @@ class WidgetInstance(
         if (!runsEachFrame) return
         val values = listOf(Num(dt.coerceIn(0.0, MAX_FRAME_DT)))
         inTrigger = true
+        inFrame = true
         try {
             for (t in program.triggers) if (t.kind == TriggerKind.FRAME) t.action.run(root, values)
         } finally {
             inTrigger = false
+            inFrame = false
         }
     }
 
@@ -1268,7 +1286,7 @@ class WidgetInstance(
     companion object {
         private const val SLOW_DRAW_NANOS = 4_000_000.0
 
-        private const val RUNNING = Long.MIN_VALUE
+        private const val NOT_STARTED = Long.MIN_VALUE
 
         private const val WARMUP_DRAWS = 120
 
