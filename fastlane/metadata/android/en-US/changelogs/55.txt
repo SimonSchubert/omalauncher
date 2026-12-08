@@ -1,0 +1,1 @@
+1.19.0. New terminal windows open in the launcher's own terminal, omaterminal; style › terminal goes back to foot. While an app starts in the terminal, an ASCII animation fills the screen and turns into the app's first screen. Fixes an animation started by a tap on an idle widget starting late, and a long press on a widget's text field opening the home menu.

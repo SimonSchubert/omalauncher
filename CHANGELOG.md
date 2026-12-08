@@ -6,6 +6,16 @@ Dates are when the build was uploaded to Play.
 
 ## Unreleased
 
+## 1.19.0 (versionCode 55) – 2026-12-08
+
+- New terminal windows open in omaterminal, the launcher's own terminal, on new and existing installs;
+  style › terminal (terminal.built-in = false in style.toml) goes back to foot.
+- While an app starts in the built-in terminal, a spinning ASCII torus or ripples fill the screen in the theme's
+  colours and morph into the app's first screen. Typing, or 30 seconds with nothing on screen, ends it.
+- Fix: an animation started from a tap while a widget idled at fps: 0 started up to a second late and jumped to
+  its end (#452); a long press on a widget's text field opened the home menu (#454).
+- Linux: proot's fast lane only skips tracing for its own syscalls (#349).
+
 ## 1.18.0 (versionCode 54) – 2026-12-08
 
 - The store has a panel section, with a drawer category for app drawers: installing a panel asks which gesture
