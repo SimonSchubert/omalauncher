@@ -35,78 +35,11 @@ import androidx.compose.ui.unit.dp
 import androidx.core.graphics.ColorUtils
 import dev.omalauncher.ui.Mono
 import dev.omalauncher.ui.Palette
-import kotlin.math.cos
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.pow
 import kotlin.math.roundToInt
 import kotlin.math.sin
-
-internal class AsciiTorus(
-    val cols: Int,
-    val rows: Int,
-    private val aspect: Float,
-) {
-    val chars = CharArray(cols * rows) { ' ' }
-    val light = FloatArray(cols * rows)
-    private val depth = FloatArray(cols * rows)
-
-    fun frame(
-        t: Float,
-        scale: Float = 1f,
-    ) {
-        chars.fill(' ')
-        depth.fill(0f)
-        val a = t * 1.1f
-        val b = t * 0.55f
-        val cosA = cos(a)
-        val sinA = sin(a)
-        val cosB = cos(b)
-        val sinB = sin(b)
-        val k1 = cols * K2 * 3f / (8f * (R1 + R2)) * scale
-        var theta = 0f
-        while (theta < TAU) {
-            val cosT = cos(theta)
-            val sinT = sin(theta)
-            var phi = 0f
-            while (phi < TAU) {
-                val cosP = cos(phi)
-                val sinP = sin(phi)
-                val circleX = R2 + R1 * cosT
-                val circleY = R1 * sinT
-                val x = circleX * (cosB * cosP + sinA * sinB * sinP) - circleY * cosA * sinB
-                val y = circleX * (sinB * cosP - sinA * cosB * sinP) + circleY * cosA * cosB
-                val z = K2 + cosA * circleX * sinP + circleY * sinA
-                val ooz = 1f / z
-                val xp = (cols / 2f + k1 * ooz * x).toInt()
-                val yp = (rows / 2f - k1 * ooz * y * aspect).toInt()
-                if (xp in 0 until cols && yp in 0 until rows) {
-                    val i = yp * cols + xp
-                    if (ooz > depth[i]) {
-                        depth[i] = ooz
-                        val l = cosP * cosT * sinB - cosA * cosT * sinP - sinA * sinT + cosB * (cosA * sinT - cosT * sinA * sinP)
-                        val level = ((l + SQRT2) / (2f * SQRT2)).coerceIn(0f, 1f)
-                        light[i] = level
-                        chars[i] = RAMP[(level * (RAMP.length - 1)).roundToInt()]
-                    }
-                }
-                phi += PHI_STEP
-            }
-            theta += THETA_STEP
-        }
-    }
-
-    companion object {
-        const val RAMP = ".,-~:;=!*#\$@"
-        private const val R1 = 1f
-        private const val R2 = 2f
-        private const val K2 = 5f
-        private const val TAU = 6.2831855f
-        private const val SQRT2 = 1.4142135f
-        private const val THETA_STEP = 0.07f
-        private const val PHI_STEP = 0.02f
-    }
-}
 
 class ScreenText(
     val textSize: Float,
@@ -171,10 +104,11 @@ internal class Flight(
 }
 
 @Composable
-fun LaunchSplash(
+internal fun LaunchSplash(
     name: String,
     landing: ScreenText?,
     modifier: Modifier = Modifier,
+    art: AsciiArt.Kind = remember { AsciiArt.ALL.random() },
 ) {
     val morph = remember { Animatable(0f) }
     val alpha = remember { Animatable(1f) }
@@ -188,7 +122,7 @@ fun LaunchSplash(
         }
     }
     if (alpha.value == 0f) return
-    SplashContent(name, landing, morph, modifier.graphicsLayer { this.alpha = alpha.value })
+    SplashContent(name, landing, morph, art, modifier.graphicsLayer { this.alpha = alpha.value })
 }
 
 @Composable
@@ -196,6 +130,7 @@ private fun SplashContent(
     name: String,
     landing: ScreenText?,
     morph: Animatable<Float, *>,
+    kind: AsciiArt.Kind,
     modifier: Modifier,
 ) {
     val time = clock()
@@ -210,6 +145,7 @@ private fun SplashContent(
     BoxWithConstraints(modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         val density = LocalDensity.current
         val cellWidth = with(density) { min(maxWidth.toPx() * 0.9f / COLS, maxHeight.toPx() * 0.25f / ROWS) }
+        if (cellWidth < 1f) return@BoxWithConstraints
         val paint =
             remember(cellWidth) {
                 Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -219,13 +155,16 @@ private fun SplashContent(
                 }
             }
         val cellHeight = paint.textSize * 1.2f
-        val torus = remember(cellWidth) { AsciiTorus(COLS, ROWS, cellWidth / cellHeight) }
-        val artHeight = cellHeight * ROWS
+        val cols = if (kind.fillsScreen) with(density) { (maxWidth.toPx() / cellWidth).toInt() } else COLS
+        val rows = if (kind.fillsScreen) with(density) { (maxHeight.toPx() / cellHeight).toInt() } else ROWS
+        val art = remember(kind, cellWidth, cols, rows) { kind.make(cols, rows, cellWidth / cellHeight) }
+        val boxHeight = cellHeight * ROWS
         val lift = with(density) { STATUS_ROOM.toPx() } / 2
-        val sky = remember(torus, landing) { landing?.let { Sky(torus, it) } }
+        val artLift = if (kind.fillsScreen) 0f else lift
+        val sky = remember(art, landing) { landing?.let { Sky(art, it) } }
         Canvas(Modifier.fillMaxSize()) {
-            val left = (size.width - cellWidth * COLS) / 2
-            val top = (size.height - artHeight) / 2 - lift
+            val left = (size.width - cellWidth * art.cols) / 2
+            val top = (size.height - cellHeight * art.rows) / 2 - artLift
             val canvas = drawContext.canvas.nativeCanvas
             val t = time.value
             if (sky != null) {
@@ -233,21 +172,23 @@ private fun SplashContent(
                 return@Canvas
             }
             val intro = (t / INTRO_S).coerceIn(0f, 1f)
-            torus.frame(t, 0.55f + 0.45f * (1f - (1f - intro).pow(3)))
+            art.frame(t)
             val baseline = cellHeight * 0.8f
             val tick = (t * 30).toInt()
-            for (i in torus.chars.indices) {
-                var c = torus.chars[i]
-                if (c == ' ') continue
-                val x = i % COLS
-                val y = i / COLS
+            for (i in art.chars.indices) {
+                if (art.chars[i] == ' ') continue
+                val x = i % art.cols
+                val y = i / art.cols
+                val px = left + x * cellWidth
+                val py = top + y * cellHeight + baseline
                 if (intro < 1f && noise(x, y, tick) > intro) {
-                    c = GLYPHS[(noise(y, x, tick) * GLYPHS.length).toInt()]
+                    val g = (noise(y, x, tick) * GLYPHS.length).toInt()
                     paint.color = scramble
+                    canvas.drawText(GLYPHS, g, g + 1, px, py, paint)
                 } else {
-                    paint.color = gradient(ramp, torus.light[i])
+                    paint.color = gradient(ramp, art.light[i])
+                    canvas.drawText(art.chars, i, 1, px, py, paint)
                 }
-                canvas.drawText(c.toString(), left + x * cellWidth, top + y * cellHeight + baseline, paint)
             }
         }
         val statusAlpha = 1f - (morph.value * 4f).coerceAtMost(1f)
@@ -255,19 +196,20 @@ private fun SplashContent(
             name,
             time,
             Modifier
-                .offset { IntOffset(0, (artHeight / 2 + lift).roundToInt()) }
+                .offset { IntOffset(0, (boxHeight / 2 + lift).roundToInt()) }
                 .graphicsLayer { alpha = statusAlpha },
         )
     }
 }
 
 private class Sky(
-    torus: AsciiTorus,
+    art: AsciiArt,
     private val landing: ScreenText,
 ) {
-    private val cells: IntArray = torus.chars.indices.filter { torus.chars[it] != ' ' }.toIntArray()
-    private val chars = CharArray(cells.size) { torus.chars[cells[it]] }
-    private val light = FloatArray(cells.size) { torus.light[cells[it]] }
+    private val cols = art.cols
+    private val cells: IntArray = art.chars.indices.filter { art.chars[it] != ' ' }.toIntArray()
+    private val chars = Array(cells.size) { art.chars[cells[it]].toString() }
+    private val light = FloatArray(cells.size) { art.light[cells[it]] }
     private val flight = Flight.between(cells.size, landing.size)
     private val target = Paint(Paint.ANTI_ALIAS_FLAG)
 
@@ -293,8 +235,8 @@ private class Sky(
             val seed = noise(cell, d, 0)
             val p = ((m - seed * STAGGER) / (1f - STAGGER)).coerceIn(0f, 1f)
             val e = if (p < 0.5f) 4f * p * p * p else 1f - (-2f * p + 2f).pow(3) / 2f
-            val sx = left + (cell % COLS) * cellWidth
-            val sy = top + (cell / COLS) * cellHeight + cellHeight * 0.8f
+            val sx = left + (cell % cols) * cellWidth
+            val sy = top + (cell / cols) * cellHeight + cellHeight * 0.8f
             val tx = landing.left[d]
             val ty = landing.baseline[d]
             val arc = sin(e * PI_F) * (seed - 0.5f) * cellHeight * 6f
@@ -303,8 +245,8 @@ private class Sky(
             val land = p >= 0.62f
             val text =
                 when {
-                    p < 0.3f -> chars[s].toString()
-                    !land -> GLYPHS[(noise(s, d, tick) * GLYPHS.length).toInt()].toString()
+                    p < 0.3f -> chars[s]
+                    !land -> GLYPH_TEXT[(noise(s, d, tick) * GLYPHS.length).toInt()]
                     else -> landing.text[d]
                 }
             val color = ColorUtils.blendARGB(if (p < 0.3f) gradient(ramp, light[s]) else scramble, landing.color[d], ((p - 0.3f) / 0.7f).coerceIn(0f, 1f))
@@ -326,17 +268,6 @@ private fun gradient(
     val scaled = at * (stops.size - 1)
     val i = scaled.toInt().coerceAtMost(stops.size - 2)
     return ColorUtils.blendARGB(stops[i], stops[i + 1], scaled - i)
-}
-
-private fun noise(
-    x: Int,
-    y: Int,
-    tick: Int,
-): Float {
-    var h = x * 374761393 + y * 668265263 + tick * 1442695041
-    h = (h xor (h ushr 13)) * 1274126177
-    h = h xor (h ushr 16)
-    return (h and 0xffff) / 65536f
 }
 
 @Composable
@@ -379,4 +310,5 @@ private const val TYPE_FROM_S = 0.4f
 private const val COLS = 44
 private const val ROWS = 22
 private const val GLYPHS = "01<>/\\|{}[]#%&*+=?"
+private val GLYPH_TEXT = Array(GLYPHS.length) { GLYPHS[it].toString() }
 private const val SPINNER = "⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏"
