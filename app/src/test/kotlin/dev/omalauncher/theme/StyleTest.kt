@@ -100,6 +100,16 @@ class StyleTest {
         assertTrue(kept.style[Style.APP_ANIMATION])
     }
 
+    @Test fun backgroundsSwapAtOnceUnlessAsked() {
+        assertFalse(Style()[Style.BACKGROUND_FADE])
+        val decoded = StyleFile.decode(mapOf("home.background-fade" to true))
+        assertEquals(emptyList<String>(), decoded.problems)
+        assertTrue(decoded.style[Style.BACKGROUND_FADE])
+        val kept = StyleFile.decode(mapOf("home.background-fade" to "yes"), decoded.style)
+        assertEquals(1, kept.problems.size)
+        assertTrue(kept.style[Style.BACKGROUND_FADE])
+    }
+
     @Test fun terminalIsFootUnlessPicked() {
         assertFalse(Style()[Style.TERMINAL_BUILT_IN])
         val decoded = StyleFile.decode(mapOf("terminal.built-in" to true))

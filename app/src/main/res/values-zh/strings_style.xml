@@ -168,4 +168,5 @@
     <string name="gestures_store">在商店中获取更多面板</string>
     <string name="style_app_animation">打开应用动画</string>
     <string name="gestures_share">分享</string>
+    <string name="style_background_fade">壁纸淡入淡出</string>
 </resources>

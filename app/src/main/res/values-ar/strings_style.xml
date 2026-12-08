@@ -215,4 +215,5 @@
     <string name="gestures_store">المزيد من اللوحات في المتجر</string>
     <string name="style_app_animation">حركة فتح التطبيقات</string>
     <string name="gestures_share">مشاركة</string>
+    <string name="style_background_fade">تلاشي الخلفية</string>
 </resources>

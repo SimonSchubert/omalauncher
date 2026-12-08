@@ -172,4 +172,5 @@
     <string name="gestures_store">más paneles en la tienda</string>
     <string name="style_app_animation">animación al abrir apps</string>
     <string name="gestures_share">compartir</string>
+    <string name="style_background_fade">fundido del fondo</string>
 </resources>

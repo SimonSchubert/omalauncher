@@ -126,3 +126,5 @@ fun wallpaperCrop(
     val top = (bmpH - srcH) / 2
     return Rect(left, top, left + srcW, top + srcH)
 }
+
+const val BACKGROUND_FADE_MILLIS = 800

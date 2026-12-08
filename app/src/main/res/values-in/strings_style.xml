@@ -168,4 +168,5 @@
     <string name="gestures_store">panel lain di toko</string>
     <string name="style_app_animation">animasi membuka aplikasi</string>
     <string name="gestures_share">bagikan</string>
+    <string name="style_background_fade">transisi wallpaper</string>
 </resources>
