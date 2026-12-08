@@ -89,6 +89,14 @@ import dev.omalauncher.ui.settings.SetupScreen
 import dev.omalauncher.ui.store.ShareWidgetScreen
 import dev.omalauncher.ui.store.SharedWidgetScreen
 import dev.omalauncher.ui.wallpaperCrop
+import dev.omalauncher.ui.BACKGROUND_FADE_MILLIS
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.AnimationVector1D
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.graphics.ImageBitmap
 
 @Composable
 fun LauncherRoot(
@@ -109,6 +117,54 @@ fun LauncherRoot(
     }
 }
 
+private class WallpaperLayer(
+    val bitmap: ImageBitmap,
+    val alpha: Animatable<Float, AnimationVector1D>,
+)
+
+@Composable
+private fun Wallpaper(
+    target: ImageBitmap?,
+    offset: () -> Float,
+) {
+    val layers = remember { mutableStateListOf<WallpaperLayer>().apply { target?.let { add(WallpaperLayer(it, Animatable(1f))) } } }
+    val scope = rememberCoroutineScope()
+    LaunchedEffect(target) {
+        if (target === layers.lastOrNull()?.bitmap) return@LaunchedEffect
+        if (target == null || layers.isEmpty() || !LauncherStyle.backgroundFade) {
+            layers.clear()
+            target?.let { layers += WallpaperLayer(it, Animatable(1f)) }
+            return@LaunchedEffect
+        }
+        val layer = WallpaperLayer(target, Animatable(0f))
+        layers += layer
+        scope.launch {
+            layer.alpha.animateTo(1f, tween(BACKGROUND_FADE_MILLIS, easing = FastOutSlowInEasing))
+            val covered = layers.indexOf(layer)
+            if (covered > 0) layers.removeRange(0, covered)
+        }
+    }
+    Canvas(Modifier.fillMaxSize().graphicsLayer()) {
+        layers.forEach { drawWallpaper(it.bitmap, offset(), it.alpha.value) }
+    }
+}
+
+private fun DrawScope.drawWallpaper(
+    bmp: ImageBitmap,
+    offset: Float,
+    alpha: Float,
+) {
+    val src = wallpaperCrop(bmp.width, bmp.height, size.width.toInt(), size.height.toInt(), offset)
+    drawImage(
+        bmp,
+        srcOffset = IntOffset(src.left, src.top),
+        srcSize = IntSize(src.width(), src.height()),
+        dstSize = IntSize(size.width.toInt(), size.height.toInt()),
+        alpha = alpha,
+        filterQuality = FilterQuality.Medium,
+    )
+}
+
 @Composable
 private fun DesktopScreen(
     runtime: Runtime,
@@ -125,20 +181,7 @@ private fun DesktopScreen(
         }
     }
 
-    if (!runtime.themes.liveWallpaperActive) {
-        runtime.themes.wallpaper?.let { bmp ->
-            Canvas(Modifier.fillMaxSize().graphicsLayer()) {
-                val src = wallpaperCrop(bmp.width, bmp.height, size.width.toInt(), size.height.toInt(), state.wallpaperOffset)
-                drawImage(
-                    bmp,
-                    srcOffset = IntOffset(src.left, src.top),
-                    srcSize = IntSize(src.width(), src.height()),
-                    dstSize = IntSize(size.width.toInt(), size.height.toInt()),
-                    filterQuality = FilterQuality.Medium,
-                )
-            }
-        }
-    }
+    if (!runtime.themes.liveWallpaperActive) Wallpaper(runtime.themes.wallpaper, { state.wallpaperOffset })
     if (!state.faceShowing) SystemBarFrames()
     val covered = remember(state) { { state.homeCovered || runtime.widgets.openScreen != null } }
     val backdrop = remember(runtime, state) { Backdrop({ runtime.themes.background }, { state.wallpaperOffset }) }

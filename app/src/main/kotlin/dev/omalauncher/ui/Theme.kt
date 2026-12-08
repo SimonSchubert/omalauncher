@@ -127,6 +127,8 @@ object LauncherStyle {
 
     val parallax get() = style[Style.PARALLAX]
 
+    val backgroundFade get() = style[Style.BACKGROUND_FADE]
+
     val homePage get() = style[Style.HOME_PAGE]
 
     val forceSinglePage get() = style[Style.FORCE_SINGLE_PAGE]
