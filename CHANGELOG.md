@@ -9,6 +9,21 @@ Dates are when the build was uploaded to Play.
 - App search ignores what separates words in a name: "clink" finds and opens C-Link, "steamlink"
   Steam Link.
 
+## 1.18.0 (versionCode 54) – 2026-12-08
+
+- The store has a panel section, with a drawer category for app drawers: installing a panel asks which gesture
+  opens it (swipe up, swipe down or double tap), and removing it puts that gesture back. Panels can be shared
+  from settings › gestures with the same link and QR code as widgets.
+- Android apps can open with an animation, in style › home screen (home.app-animation, off by default) (#420),
+  and the wallpaper's parallax can be turned off (home.parallax) (#433).
+- Owl widgets see each app's icon colour in android.drawer and android.strip (color, hue, light), and a lazy
+  Column scrolls to an item with scroll: n.
+- Search fields in the store, the theme catalog, Linux packages and the home bar have a clear button.
+- Voice keeps the screen on while it listens, speaks or the agent works, and its text can be selected and copied.
+- Pulling down in the hall of fame reloads it.
+- Fix: swiping back while a menu was open could crash the launcher; a widget idling at fps: 0 froze for up to a
+  second when it started moving again; the weather widget's month was in the wrong case in Russian and Ukrainian.
+
 ## 1.17.0 (versionCode 53) – 2026-12-05
 
 - A double tap on home can lock the screen or open a panel, set in settings › gestures, and widgets can lock

@@ -44,9 +44,11 @@ These are what CI runs (`.github/workflows/ci.yml`), apart from
 - With more than one device connected, set `ANDROID_SERIAL` before
   `installFossDebug`. Don't uninstall the app from a device you didn't set up: it
   holds the user's Linux install and widgets.
-- Debug builds run guest commands from adb:
-  `adb shell am start -n dev.omalauncher/.MainActivity --es exec '<cmd>'`.
-  Output goes to logcat.
+- `scripts/dev.sh` works the debug build on a device: `serial`, `install`,
+  `open`, `exec '<cmd>'` (runs a guest command, prints its output, exits with
+  its code) and `shot` (waits for the screen to settle, saves a half-size PNG;
+  `--crop`, `--out` your scratch folder). It picks the only device, or
+  `ANDROID_SERIAL`. Use it rather than raw adb and fixed sleeps.
 - On a device, `owl-check <file>` compiles a widget and renders a preview PNG.
 
 ## Rules the code doesn't show
@@ -77,7 +79,9 @@ These are what CI runs (`.github/workflows/ci.yml`), apart from
 - **UI text goes in `res/values/strings_<area>.xml`**, with a translation in
   every `values-*` folder (ar, de, es, fa, fr, in, it, ja, pt, ru, tr, uk, vi, zh). `HardcodedTextTest` fails on
   literal text in UI calls. German is lower case wherever the English is, and
-  casual (du). Agent prompts, owl errors, logs and the stock `.owl` files stay
+  casual (du). `scripts/add-string.py <area> <key> en=... de=... ...` adds
+  one string to all of them in one call and checks placeholders and German
+  case. Agent prompts, owl errors, logs and the stock `.owl` files stay
   English.
 - **Don't enable `generateLocaleConfig`.** With a locale config, changing the
   app language in Android Settings crashes Settings for a launcher.

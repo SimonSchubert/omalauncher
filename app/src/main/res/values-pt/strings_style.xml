@@ -168,4 +168,8 @@
     <string name="agents_remove">remover</string>
     <string name="agents_still_running">%1$s ainda está aberto: feche e remova de novo</string>
     <string name="agents_install">instalar</string>
+    <string name="style_parallax">paralaxe do fundo</string>
+    <string name="gestures_store">mais painéis na loja</string>
+    <string name="style_app_animation">animação ao abrir apps</string>
+    <string name="gestures_share">compartilhar</string>
 </resources>

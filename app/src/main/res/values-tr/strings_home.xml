@@ -71,4 +71,5 @@
     <string name="home_news_hours">saat</string>
     <string name="home_news_minutes">dk</string>
     <string name="home_news_seconds">sn</string>
+    <string name="home_clear_text">temizle</string>
 </resources>

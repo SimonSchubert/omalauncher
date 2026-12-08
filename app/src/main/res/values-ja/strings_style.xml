@@ -164,4 +164,8 @@
     <string name="agents_remove">削除</string>
     <string name="agents_still_running">%1$s はまだ実行中です。閉じてから、もう一度削除してください</string>
     <string name="agents_install">インストール</string>
+    <string name="style_parallax">壁紙の視差効果</string>
+    <string name="gestures_store">ストアでパネルを探す</string>
+    <string name="style_app_animation">アプリを開くときのアニメーション</string>
+    <string name="gestures_share">共有</string>
 </resources>

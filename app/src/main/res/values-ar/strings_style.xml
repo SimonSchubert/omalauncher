@@ -211,4 +211,8 @@
     <string name="agents_remove">حذف</string>
     <string name="agents_still_running">ما زال ⁨%1$s⁩ يعمل: أغلقه ثم أعد الحذف</string>
     <string name="agents_install">تثبيت</string>
+    <string name="style_parallax">تأثير اختلاف المنظر للخلفية</string>
+    <string name="gestures_store">المزيد من اللوحات في المتجر</string>
+    <string name="style_app_animation">حركة فتح التطبيقات</string>
+    <string name="gestures_share">مشاركة</string>
 </resources>

@@ -137,8 +137,9 @@ class WidgetEngine(
     val market = Market(this, OwlKind.Widget)
     val faceMarket = Market(this, OwlKind.Face)
     val appMarket = Market(this, OwlKind.App)
+    val panelMarket = Market(this, OwlKind.Panel)
 
-    val markets get() = listOf(market, faceMarket, appMarket)
+    val markets get() = listOf(market, faceMarket, appMarket, panelMarket)
 
     fun market(kind: OwlKind) = markets.firstOrNull { it.kind == kind } ?: market
 

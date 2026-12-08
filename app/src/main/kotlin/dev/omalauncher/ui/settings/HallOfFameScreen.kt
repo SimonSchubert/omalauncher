@@ -1,6 +1,34 @@
 package dev.omalauncher.ui.settings
 
 import android.annotation.SuppressLint
+import android.os.SystemClock
+import android.view.MotionEvent
+import android.view.ViewConfiguration
+import androidx.annotation.MainThread
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.animate
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.ui.platform.LocalDensity
+import dev.omalauncher.ui.Icons
+import dev.omalauncher.ui.drawPullIndicator
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
+import kotlin.math.abs
 import android.content.Context
 import android.graphics.Bitmap
 import android.os.Message
@@ -96,8 +124,9 @@ fun HallOfFameScreen(
             .put("handleUrl", HallOfFame.AUTHOR_URL)
     var failed by remember { mutableStateOf(false) }
     LaunchedEffect(posts) { posts.refresh() }
-    val ids = remember(posts.ids == null) { posts.ids }
-    val page by produceState<String?>(null, config.toString(), ids) {
+    val pull = rememberPostsPull(posts)
+    val ids = remember(posts.ids == null, pull.reloads) { posts.ids }
+    val page by produceState<String?>(null, config.toString(), ids, pull.reloads) {
         if (ids == null) return@produceState
         value =
             withContext(Dispatchers.IO) {
@@ -117,20 +146,153 @@ fun HallOfFameScreen(
         if (failed) {
             BasicText(offline, Modifier.padding(16.dp), style = Mono.copy(color = Palette.muted))
         } else if (html != null) {
-            AndroidView(
-                factory = { ctx ->
-                    postsViewOrNull(ctx, background, onGone = { failed = true })?.also {
-                        shown.view = it
-                        it.loadDataWithBaseURL(HallOfFame.APP_ASSETS_URL, html, "text/html", "utf-8", null)
-                    } ?: FrameLayout(ctx).also { it.post { failed = true } }
-                },
-                onRelease = {
-                    if (it === shown.view) shown.view = null
-                    (it as? WebView)?.destroy()
-                },
-                modifier = Modifier.weight(1f).fillMaxWidth(),
-            )
+            Box(Modifier.weight(1f).fillMaxWidth()) {
+                AndroidView(
+                    factory = { ctx ->
+                        postsViewOrNull(ctx, background, onGone = { failed = true })?.let { web ->
+                            shown.view = web
+                            PullFrame(ctx, web, pull::drag, pull::release).also { it.show(html, pull.reloads) }
+                        } ?: FrameLayout(ctx).also { it.post { failed = true } }
+                    },
+                    update = { (it as? PullFrame)?.show(html, pull.reloads) },
+                    onRelease = {
+                        val web = (it as? PullFrame)?.web ?: return@AndroidView
+                        if (web === shown.view) shown.view = null
+                        web.destroy()
+                    },
+                    modifier = Modifier.fillMaxSize(),
+                )
+                val painter = rememberVectorPainter(Icons.Refresh)
+                Spacer(
+                    Modifier.fillMaxSize().drawBehind {
+                        drawPullIndicator(painter, pull.distance, pull.threshold, pull.refreshing, pull.spin.value)
+                    },
+                )
+            }
         }
+    }
+}
+
+private const val PULL_DP = 72f
+private const val MIN_SPIN_MS = 600L
+private const val MAX_WAIT_MS = 30_000L
+
+@Composable
+private fun rememberPostsPull(posts: HallOfFamePosts): PostsPull {
+    val scope = rememberCoroutineScope()
+    val threshold = PULL_DP * LocalDensity.current.density
+    return remember(posts, threshold) { PostsPull(posts, scope, threshold) }
+}
+
+private class PostsPull(
+    private val posts: HallOfFamePosts,
+    private val scope: CoroutineScope,
+    val threshold: Float,
+) {
+    var distance by mutableFloatStateOf(0f)
+        private set
+    var refreshing by mutableStateOf(false)
+        private set
+    var reloads by mutableIntStateOf(0)
+        private set
+    val spin = Animatable(0f)
+    private var settling: Job? = null
+
+    @MainThread
+    fun drag(pulled: Float) {
+        if (refreshing) return
+        settling?.cancel()
+        distance = pulled.coerceIn(0f, threshold * 1.5f)
+    }
+
+    @MainThread
+    fun release() {
+        if (refreshing) return
+        if (distance < threshold) {
+            settling = scope.launch { settle(0f) }
+            return
+        }
+        refreshing = true
+        scope.launch {
+            val started = SystemClock.uptimeMillis()
+            val spinning =
+                launch {
+                    spin.snapTo(0f)
+                    spin.animateTo(360f, infiniteRepeatable(tween(900, easing = LinearEasing)))
+                }
+            try {
+                settle(threshold * 0.75f)
+                posts.refresh(force = true)
+                withTimeoutOrNull(MAX_WAIT_MS) { snapshotFlow { posts.refreshing }.first { !it } }
+                delay(MIN_SPIN_MS - (SystemClock.uptimeMillis() - started))
+                reloads++
+                settle(0f)
+            } finally {
+                refreshing = false
+                spinning.cancel()
+            }
+        }
+    }
+
+    private suspend fun settle(to: Float) = animate(distance, to) { v, _ -> distance = v }
+}
+
+private class PullFrame(
+    context: Context,
+    val web: WebView,
+    private val onDrag: (Float) -> Unit,
+    private val onRelease: () -> Unit,
+) : FrameLayout(context) {
+    private val slop = ViewConfiguration.get(context).scaledTouchSlop
+    private var downX = 0f
+    private var downY = 0f
+    private var pulling = false
+
+    init {
+        addView(web, LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT))
+    }
+
+    private var page: Pair<String, Int>? = null
+
+    fun show(
+        html: String,
+        reload: Int,
+    ) {
+        if (html to reload == page) return
+        page = html to reload
+        web.loadDataWithBaseURL(HallOfFame.APP_ASSETS_URL, html, "text/html", "utf-8", null)
+    }
+
+    override fun dispatchTouchEvent(event: MotionEvent): Boolean {
+        when (event.actionMasked) {
+            MotionEvent.ACTION_DOWN -> {
+                downX = event.x
+                downY = event.y
+                pulling = false
+            }
+            MotionEvent.ACTION_MOVE ->
+                if (!pulling && startsPull(event)) {
+                    pulling = true
+                    downY = event.y
+                    val cancel = MotionEvent.obtain(event).apply { action = MotionEvent.ACTION_CANCEL }
+                    super.dispatchTouchEvent(cancel)
+                    cancel.recycle()
+                }
+        }
+        if (!pulling) return super.dispatchTouchEvent(event)
+        when (event.actionMasked) {
+            MotionEvent.ACTION_MOVE -> onDrag((event.y - downY) / 2)
+            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                pulling = false
+                onRelease()
+            }
+        }
+        return true
+    }
+
+    private fun startsPull(event: MotionEvent): Boolean {
+        val down = event.y - downY
+        return down > slop && down > abs(event.x - downX) && !web.canScrollVertically(-1)
     }
 }
 

@@ -75,4 +75,5 @@
     <string name="home_news_hours">ч</string>
     <string name="home_news_minutes">мин</string>
     <string name="home_news_seconds">сек</string>
+    <string name="home_clear_text">очистить</string>
 </resources>

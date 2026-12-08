@@ -107,4 +107,5 @@
     <string name="home_news_hours">ساعات</string>
     <string name="home_news_minutes">دقائق</string>
     <string name="home_news_seconds">ثوان</string>
+    <string name="home_clear_text">مسح</string>
 </resources>

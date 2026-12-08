@@ -40,7 +40,8 @@ class Review(
         // Both name the author and the name as groups 2 and 3; a page's number is PAGE's group 4.
         val m = PATH.matchEntire(path) ?: PAGE.matchEntire(path)
         if (m == null) {
-            errors += "widgets go at widgets/<author>/<name>/widget.owl, faces at faces/<author>/<name>/face.owl and apps at apps/<author>/<name>/app.owl, " +
+            errors += "widgets go at widgets/<author>/<name>/widget.owl, faces at faces/<author>/<name>/face.owl, apps at apps/<author>/<name>/app.owl " +
+                "and panels at panels/<author>/<name>/panel.owl, " +
                 "in lowercase letters, digits and dashes (got $path); a face's other pages go beside it as page-2.owl, page-3.owl, …"
         } else {
             author = m.groupValues[2]
@@ -156,7 +157,7 @@ class Review(
 
     companion object {
         const val MAX_BYTES = 1024 * 1024
-        val PATH = Regex("""(widget|face|app)s/([a-z0-9][a-z0-9-]{0,38})/([a-z0-9][a-z0-9-]{0,38})/\1\.owl""")
+        val PATH = Regex("""(widget|face|app|panel)s/([a-z0-9][a-z0-9-]{0,38})/([a-z0-9][a-z0-9-]{0,38})/\1\.owl""")
         const val PAGES_LEVEL = 14
 
         val PAGE = Regex("""(face)s/([a-z0-9][a-z0-9-]{0,38})/([a-z0-9][a-z0-9-]{0,38})/page-([2-9]|[1-9][0-9])\.owl""")

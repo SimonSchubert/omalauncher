@@ -168,4 +168,8 @@
     <string name="agents_remove">rimuovi</string>
     <string name="agents_still_running">%1$s è ancora in esecuzione: chiudilo e poi riprova a rimuoverlo</string>
     <string name="agents_install">installa</string>
+    <string name="style_parallax">parallasse sfondo</string>
+    <string name="gestures_store">altri pannelli nello store</string>
+    <string name="style_app_animation">animazione apertura app</string>
+    <string name="gestures_share">condividi</string>
 </resources>
