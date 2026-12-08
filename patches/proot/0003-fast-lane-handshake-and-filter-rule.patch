@@ -184,27 +184,11 @@ index 97451e6..0a19cbf 100644
  #include "syscall/syscall.h"
  #include "syscall/sysnum.h"
  #include "extension/extension.h"
-@@ -89,13 +90,68 @@ static int add_statements(struct sock_fp
+@@ -89,13 +90,43 @@ static int add_statements(struct sock_fp
  	return 0;
  }
  
-+/* The syscalls the fast lane library (patches/proot/fastpath) itself
-+ * executes from its one fixed instruction, see tracee/fastpath.h:
-+ * stat/lstat/fstatat (newfstatat, PR_fstatat64), statx, access
-+ * (faccessat), readlink(at), a read-only open, fstat, close, and the
-+ * xattr and id calls it also answers itself.
-+ *
-+ * Only these syscall numbers may use the instruction-pointer bypass
-+ * below.  add_trace_syscall() is called once for every syscall in
-+ * PRoot's whole traced-syscall table, not just these few: without
-+ * this whitelist the bypass template would apply uniformly to all of
-+ * them.  The fast lane's trampoline is just "svc 0; ret" at one
-+ * fixed, non-ASLR address, with the syscall number taken from
-+ * whatever a guest put in its syscall register -- so any native code
-+ * running in the guest could jump there with an arbitrary syscall
-+ * number and have that syscall, not just these few, let through
-+ * completely untraced, bypassing PRoot's path-translation and
-+ * fake-root confinement for it.  No memory-corruption bug needed.  */
++/* The calls fastpath.c makes with fast(), from the fixed address.  */
 +static const Sysnum fastpath_syscalls[] = {
 +	PR_fstatat64,
 +	PR_statx,
@@ -225,15 +209,6 @@ index 97451e6..0a19cbf 100644
 +{
 +	size_t i;
 +
-+	/* fastpath_syscalls[] holds Sysnum values -- PRoot's abstract,
-+	 * architecture-independent syscall enum, not real syscall
-+	 * numbers -- while @syscall is already the real, per-@abi number
-+	 * detranslate_sysnum() produced for the filter.  Detranslate each
-+	 * whitelist entry the same way before comparing, or this would
-+	 * compare numbers from two unrelated spaces: PR_close's own enum
-+	 * value happens to equal arm64's real "statfs" syscall number, for
-+	 * instance, so a raw-to-enum comparison would wrongly let statfs
-+	 * through the untraced bypass below instead of close.  */
 +	for (i = 0; i < sizeof(fastpath_syscalls) / sizeof(fastpath_syscalls[0]); i++)
 +		if (syscall == detranslate_sysnum(abi, fastpath_syscalls[i]))
 +			return true;
@@ -256,7 +231,7 @@ index 97451e6..0a19cbf 100644
  	int status;
  
  	/* Sanity check.  */
-@@ -112,15 +168,62 @@ static int add_trace_syscall(struct sock
+@@ -112,15 +143,51 @@ static int add_trace_syscall(struct sock
  		BPF_STMT(BPF_RET + BPF_K, SECCOMP_RET_TRACE + flag)
  	};
  
@@ -265,13 +240,7 @@ index 97451e6..0a19cbf 100644
 +	 * library has translated its paths already (tracee/fastpath.h).
 +	 * Only syscalls PRoot traces look at the instruction pointer, so
 +	 * the kernel can still tell that all the others are always
-+	 * allowed, and skip the filter for them.
-+	 *
-+	 * This template is only ever used for a syscall in
-+	 * fastpath_syscalls[] above; is_fastpath_syscall() below picks
-+	 * between it and fastpath_traced_statements, so every other
-+	 * traced syscall keeps being traced whatever the instruction
-+	 * pointer is, even when the fast lane is on.  */
++	 * allowed, and skip the filter for them.  */
 +	#define LENGTH_FASTPATH_SYSCALL 7
 +	struct sock_filter fastpath_statements[LENGTH_FASTPATH_SYSCALL] = {
 +		BPF_JUMP(BPF_JMP + BPF_JEQ + BPF_K, syscall, 0, 6),
@@ -283,12 +252,7 @@ index 97451e6..0a19cbf 100644
 +		BPF_STMT(BPF_RET + BPF_K, SECCOMP_RET_TRACE + flag)
 +	};
 +
-+	/* Same length as fastpath_statements above (LENGTH_TRACED relies
-+	 * on every traced syscall taking the same number of statements
-+	 * when the fast lane is on), but never allows: for a syscall
-+	 * that isn't in fastpath_syscalls[], the instruction pointer is
-+	 * never looked at, so there is no fixed address to jump to from
-+	 * guest code to bypass tracing of it.  */
++	/* The same length, as LENGTH_TRACED needs, always traced.  */
 +	struct sock_filter fastpath_traced_statements[LENGTH_FASTPATH_SYSCALL] = {
 +		BPF_JUMP(BPF_JMP + BPF_JEQ + BPF_K, syscall, 0, 6),
 +		BPF_STMT(BPF_RET + BPF_K, SECCOMP_RET_TRACE + flag),
@@ -320,7 +284,7 @@ index 97451e6..0a19cbf 100644
  /**
   * Append to @program->filter the statements that allow anything (if
   * unfiltered).  Note that @nb_traced_syscalls is used to make a
-@@ -144,7 +247,7 @@ static int end_arch_section(struct sock_
+@@ -144,7 +211,7 @@ static int end_arch_section(struct sock_
  
  	/* Sanity check, see start_arch_section().  */
  	if (   talloc_array_length(program->filter) - program->len
@@ -329,7 +293,7 @@ index 97451e6..0a19cbf 100644
  		return -ERANGE;
  
  	return 0;
-@@ -161,7 +264,7 @@ static int start_arch_section(struct soc
+@@ -161,7 +228,7 @@ static int start_arch_section(struct soc
  	const size_t arch_offset    = offsetof(struct seccomp_data, arch);
  	const size_t syscall_offset = offsetof(struct seccomp_data, nr);
  	const size_t section_length = LENGTH_END_SECTION +
@@ -338,7 +302,7 @@ index 97451e6..0a19cbf 100644
  	int status;
  
  	/* Sanity checks.  */
-@@ -292,7 +395,7 @@ static int set_seccomp_filters(const Fil
+@@ -292,7 +359,7 @@ static int set_seccomp_filters(const Fil
  					continue;
  
  				/* Filter: trace if handled syscall */
