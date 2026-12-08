@@ -109,6 +109,7 @@ class WidgetEngine(
     val shortcuts = Shortcuts(context, layout)
     val androidWidgets = AndroidWidgets(context, layout).also { it.onDelete = { id -> runtime.appWidgets.delete(id) } }
     val widgetStacks = WidgetStacks(context, layout).also { it.onDelete = { id -> runtime.appWidgets.delete(id) } }
+    val shutters = Shutters(context).also { it.onDelete = { id -> runtime.appWidgets.delete(id) } }
 
     val home =
         HomeStore(context, this, runtime).also { home ->

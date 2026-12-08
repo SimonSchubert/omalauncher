@@ -117,4 +117,7 @@
     <string name="home_stack_empty">chạm để thêm tiện ích</string>
     <string name="home_widget_tap_to_bind">chạm để kết nối</string>
     <string name="home_stack_add_owl">+ tiện ích owl</string>
+    <string name="home_shutter">cửa chớp</string>
+    <string name="home_clear_shutter">gỡ cửa chớp</string>
+    <string name="home_change_widget">đổi</string>
 </resources>

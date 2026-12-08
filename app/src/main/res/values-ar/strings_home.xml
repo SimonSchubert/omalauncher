@@ -127,4 +127,7 @@
     <string name="home_stack_empty">اضغط لإضافة ودجت</string>
     <string name="home_widget_tap_to_bind">اضغط للربط</string>
     <string name="home_stack_add_owl">+ ودجت owl</string>
+    <string name="home_shutter">ستارة</string>
+    <string name="home_clear_shutter">إزالة الستارة</string>
+    <string name="home_change_widget">تغيير</string>
 </resources>

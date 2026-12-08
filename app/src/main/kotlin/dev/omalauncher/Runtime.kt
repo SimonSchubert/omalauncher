@@ -242,7 +242,7 @@ class Runtime(
         }
         androidApps.start()
         appWidgets.start()
-        appWidgets.forgetAllBut(widgets.androidWidgets.ids + widgets.widgetStacks.androidIds)
+        appWidgets.forgetAllBut(widgets.androidWidgets.ids + widgets.widgetStacks.androidIds + widgets.shutters.androidIds)
         keyboard.onShortcut = { code ->
             when (code) {
                 KeyEvent.KEYCODE_ENTER -> true.also { terminal(null, "Terminal") }

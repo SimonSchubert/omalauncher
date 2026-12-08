@@ -286,7 +286,14 @@ fun HomeScreen(
         state.editing = null
         when (item) {
             is WidgetItem -> engine.removeWidget(item.spec)
-            is Shortcut, is Folder -> engine.shortcuts.remove(item.key)
+            is Shortcut -> {
+                engine.shutters.clear(item.key)
+                engine.shortcuts.remove(item.key)
+            }
+            is Folder -> {
+                item.apps.forEach { engine.shutters.clear(it.key) }
+                engine.shortcuts.remove(item.key)
+            }
             is AndroidWidget -> engine.androidWidgets.remove(item.key)
             is WidgetStack -> engine.widgetStacks.remove(item.key)
         }
@@ -441,6 +448,21 @@ fun HomeScreen(
                             EditAction(stringResource(R.string.home_widgets)) {
                                 state.editing = null
                                 state.pickingWidget = WidgetPick(app.component.packageName)
+                            }
+                        }
+                        if (item is Shortcut) {
+                            val context = LocalContext.current
+                            val hasShutter = engine.shutters.has(item.key)
+                            if (hasShutter) {
+                                EditAction(stringResource(R.string.home_clear_shutter)) {
+                                    engine.shutters.clear(item.key)
+                                    state.editing = null
+                                }
+                            } else if (app != null && runtime.appWidgets.offers(app)) {
+                                EditAction(stringResource(R.string.home_shutter)) {
+                                    state.editing = null
+                                    triggerShutter(context, runtime, state, item, forcePick = false)
+                                }
                             }
                         }
                         if (item is AndroidWidget) {
@@ -770,7 +792,9 @@ private fun HomeTile(
                 onFix = { log -> state.withAgent(runtime, "Fix ${item.spec.name}") { fixDependenciesCommand(it, item.spec, log) } },
             )
         }
-        is Shortcut ->
+        is Shortcut -> {
+            val context = LocalContext.current
+            val hasShutter = engine.shutters.has(item.key)
             ShortcutTile(
                 shortcut = item,
                 label = runtime.shortcutLabel(item),
@@ -778,10 +802,16 @@ private fun HomeTile(
                 focused = highlighted,
                 modifier = tile,
                 onTap = open,
+                onSwipe = {
+                    arrange.folder = null
+                    triggerShutter(context, runtime, state, item)
+                },
                 paused = runtime.androidApps.paused(item.profile),
                 clone = runtime.androidApps.cloned(item.profile),
                 dot = runtime.hasDot(item),
+                shutter = hasShutter,
             )
+        }
         is AndroidWidget ->
             AppWidgetTile(
                 widget = item,

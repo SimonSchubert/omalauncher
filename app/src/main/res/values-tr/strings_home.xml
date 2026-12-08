@@ -91,4 +91,7 @@
     <string name="home_stack_empty">widget eklemek için dokun</string>
     <string name="home_widget_tap_to_bind">bağlamak için dokun</string>
     <string name="home_stack_add_owl">+ owl widget</string>
+    <string name="home_shutter">panjur</string>
+    <string name="home_clear_shutter">panjuru kaldır</string>
+    <string name="home_change_widget">değiştir</string>
 </resources>

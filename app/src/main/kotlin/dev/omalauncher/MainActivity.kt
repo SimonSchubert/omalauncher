@@ -150,7 +150,7 @@ class MainActivity : ComponentActivity() {
         super.onNewIntent(intent)
         val nothingOpen =
             state.drawer.value == 0f && state.pulled == null && !state.homeMenuOpen && state.shared == null &&
-                state.sharing == null && state.pickingWidget == null && state.managingStack == null && runtime.widgets.openScreen == null && state.editing == null
+                state.sharing == null && state.pickingWidget == null && state.managingStack == null && state.openShutter == null && runtime.widgets.openScreen == null && state.editing == null
         if (!away && nothingOpen && intent.hasCategory(Intent.CATEGORY_HOME)) state.onHomeAgain()
         state.close()
         if (!away) state.closePull()

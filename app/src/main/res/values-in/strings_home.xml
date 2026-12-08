@@ -90,4 +90,7 @@
     <string name="home_stack_empty">ketuk untuk menambah widget</string>
     <string name="home_widget_tap_to_bind">ketuk untuk menghubungkan</string>
     <string name="home_stack_add_owl">+ widget owl</string>
+    <string name="home_shutter">rana</string>
+    <string name="home_clear_shutter">hapus rana</string>
+    <string name="home_change_widget">ubah</string>
 </resources>

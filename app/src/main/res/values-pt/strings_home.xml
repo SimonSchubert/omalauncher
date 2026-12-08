@@ -94,4 +94,7 @@
     <string name="home_stack_empty">toque para adicionar um widget</string>
     <string name="home_widget_tap_to_bind">toque para conectar</string>
     <string name="home_stack_add_owl">+ widget owl</string>
+    <string name="home_shutter">cortina</string>
+    <string name="home_clear_shutter">remover cortina</string>
+    <string name="home_change_widget">trocar</string>
 </resources>

@@ -95,4 +95,7 @@
     <string name="home_stack_empty">торкніться, щоб додати віджет</string>
     <string name="home_widget_tap_to_bind">торкніться для підключення</string>
     <string name="home_stack_add_owl">+ owl віджет</string>
+    <string name="home_shutter">шторка</string>
+    <string name="home_clear_shutter">прибрати шторку</string>
+    <string name="home_change_widget">змінити</string>
 </resources>

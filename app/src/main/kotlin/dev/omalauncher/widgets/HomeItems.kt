@@ -786,3 +786,105 @@ class WidgetStacks(
         const val VERSION = 1
     }
 }
+
+data class ShutterBinding(
+    val shortcutKey: String,
+    val widgetId: Int = -1,
+    val provider: ComponentName? = null,
+    val label: String = "",
+)
+
+class Shutters(
+    context: Context,
+) {
+    private val prefs = context.getSharedPreferences("shutters", Context.MODE_PRIVATE)
+    val items = mutableStateListOf<ShutterBinding>()
+
+    init {
+        (Versioned.read(prefs.getString(ITEMS, null), VERSION) as? JSONArray)?.let { array ->
+            items +=
+                array.mapObjects { o ->
+                    ShutterBinding(
+                        shortcutKey = o.getString("key"),
+                        widgetId = o.optInt("id", -1),
+                        provider = o.optString("provider").ifEmpty { null }?.let(ComponentName::unflattenFromString),
+                        label = o.optString("label"),
+                    )
+                }
+        }
+    }
+
+    val androidIds: Set<Int>
+        get() = items.map { it.widgetId }.filter { it >= 0 }.toSet()
+
+    fun get(shortcutKey: String): ShutterBinding? = items.firstOrNull { it.shortcutKey == shortcutKey }
+
+    fun has(shortcutKey: String): Boolean = items.any { it.shortcutKey == shortcutKey }
+
+    fun enable(
+        shortcutKey: String,
+        provider: ComponentName? = null,
+        label: String = "",
+    ) {
+        val i = items.indexOfFirst { it.shortcutKey == shortcutKey }
+        if (i >= 0) {
+            if (provider != null && items[i].provider == null) {
+                items[i] = items[i].copy(provider = provider, label = label.ifEmpty { items[i].label })
+                save()
+            }
+            return
+        }
+        items += ShutterBinding(shortcutKey, -1, provider, label)
+        save()
+    }
+
+    fun bind(
+        shortcutKey: String,
+        widgetId: Int,
+        provider: ComponentName,
+        label: String,
+    ) {
+        val i = items.indexOfFirst { it.shortcutKey == shortcutKey }
+        val prev = items.getOrNull(i)?.widgetId ?: -1
+        if (prev >= 0 && prev != widgetId) onDelete(prev)
+        val next = ShutterBinding(shortcutKey, widgetId, provider, label)
+        if (i >= 0) items[i] = next else items += next
+        save()
+    }
+
+    fun clear(shortcutKey: String) {
+        val existing = items.firstOrNull { it.shortcutKey == shortcutKey } ?: return
+        items.remove(existing)
+        if (existing.widgetId >= 0) onDelete(existing.widgetId)
+        save()
+    }
+
+    fun replaceAll(bindings: List<ShutterBinding>) {
+        val keepIds = bindings.map { it.widgetId }.filter { it >= 0 }.toSet()
+        androidIds.filter { it !in keepIds }.forEach { onDelete(it) }
+        items.clear()
+        items += bindings
+        save()
+    }
+
+    private fun save() {
+        val array = JSONArray()
+        for (b in items) {
+            array.put(
+                JSONObject()
+                    .put("key", b.shortcutKey)
+                    .put("id", b.widgetId)
+                    .putOpt("provider", b.provider?.flattenToString())
+                    .put("label", b.label),
+            )
+        }
+        prefs.edit { putString(ITEMS, Versioned.write(VERSION, array)) }
+    }
+
+    var onDelete: (Int) -> Unit = {}
+
+    private companion object {
+        const val ITEMS = "items"
+        const val VERSION = 1
+    }
+}

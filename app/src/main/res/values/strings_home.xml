@@ -138,4 +138,10 @@
     <string name="home_widget_tap_to_bind">tap to connect</string>
     <!-- Inside the widget stack manager: add an OWL widget. -->
     <string name="home_stack_add_owl">+ owl widget</string>
+    <!-- A shortcut\'s edit bar: attach or open a swipe-up widget shutter on this app icon. -->
+    <string name="home_shutter">shutter</string>
+    <!-- A shutter\'s edit bar or header: remove the shutter widget from this icon. -->
+    <string name="home_clear_shutter">remove shutter</string>
+    <!-- A shutter overlay header: choose a different widget for this shutter. -->
+    <string name="home_change_widget">change</string>
 </resources>

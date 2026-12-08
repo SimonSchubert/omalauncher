@@ -119,4 +119,7 @@
     <string name="home_stack_empty">برای افزودن ویجت ضربه بزنید</string>
     <string name="home_widget_tap_to_bind">برای اتصال ضربه بزنید</string>
     <string name="home_stack_add_owl">+ ویجت owl</string>
+    <string name="home_shutter">شاتر</string>
+    <string name="home_clear_shutter">حذف شاتر</string>
+    <string name="home_change_widget">تغییر</string>
 </resources>
