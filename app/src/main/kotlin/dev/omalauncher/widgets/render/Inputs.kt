@@ -1,5 +1,7 @@
 package dev.omalauncher.widgets.render
 
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
@@ -29,6 +31,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.ColorProducer
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalInputModeManager
@@ -194,6 +197,7 @@ internal fun InputNode(
     val onSubmit = p.el.handlers["onSubmit"]
     val focus = LocalFocusManager.current
     val inputMode = LocalInputModeManager.current
+    val claim = LocalLongPressClaim.current?.takeIf { LocalLongPress.current }
     val want = LocalInputFocus.current && p.observe("focus")?.truthy == true
     val requester = remember { FocusRequester() }
     LaunchedEffect(want) { if (want) requester.requestFocus() }
@@ -224,6 +228,26 @@ internal fun InputNode(
             onValueChange = ::edit,
             modifier =
                 (if (sized) mod else mod.fillMaxWidth())
+                    // Compose's BasicTextField consumes long-presses on Main before onLongPress can claim them (#454).
+                    .then(
+                        if (claim == null) {
+                            Modifier
+                        } else {
+                            Modifier.pointerInput(claim) {
+                                awaitEachGesture {
+                                    val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+                                    val held =
+                                        withTimeoutOrNull(viewConfiguration.longPressTimeoutMillis) {
+                                            while (true) {
+                                                val c = awaitPointerEvent(PointerEventPass.Initial).changes.firstOrNull { it.id == down.id } ?: return@withTimeoutOrNull
+                                                if (!c.pressed || (c.position - down.position).getDistance() > viewConfiguration.touchSlop) return@withTimeoutOrNull
+                                            }
+                                        } == null
+                                    if (held) claim.claim()
+                                }
+                            }
+                        },
+                    )
                     .then(if (multiLine) Modifier.leavesFromEdgeLines { layout to field.selection } else Modifier.leavesUpDown())
                     // Compose's field of more lines takes a keyboard's Enter as a new line, never as the keyboard's action.
                     .onPreviewKeyEvent { e ->
