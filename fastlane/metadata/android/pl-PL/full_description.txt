@@ -1,0 +1,37 @@
+Omalauncher to ekran główny przyjazny klawiaturze, który przenosi wygląd Omarchy na Androida i potrafi uruchomić pełny system Arch Linux ARM obok aplikacji na telefonie.
+
+MOTYWY
+Wybierz jeden z 22 motywów Omarchy: Tokyo Night, Catppuccin, Gruvbox, Nord, Rose Pine, Kanagawa, Everforest i inne. Każdy motyw koloruje cały launcher i ma własne tapety, których możesz też używać jako tapety animowanej.
+
+EKRAN GŁÓWNY, WIDŻETY I EKRANY
+• Strony z widżetami i przypiętymi aplikacjami na siatce
+• Wbudowane widżety z datą, pogodą i informacjami o systemie
+• Ekrany: cała strona narysowana jako jedna całość, jak strona mangi, terminal czy plakat w stylu Bauhausu
+• Sklep z widżetami, ekranami, małymi aplikacjami i grami, napisanymi w małym otwartym języku, który możesz sam edytować
+• Szuflada aplikacji z wyszukiwarką wszystkich aplikacji na Androida
+
+ARCH LINUX (OPCJONALNIE)
+Launcher działa bez niego. Jeśli chcesz, Omalauncher pobierze Arch Linux ARM i uruchomi go przez proot, bez roota.
+• Aplikacje linuksowe otwierają się we własnych oknach, każde z własną kartą w Ostatnich
+• Omalauncher jest kompozytorem Wayland, więc działają aplikacje graficzne, takie jak foot
+• Wyszukuj i instaluj pakiety z Arch Linux ARM i AUR
+• Widżety terminala, które uruchamiają polecenia na ekranie głównym
+• Pliki, menedżer plików dla katalogu domowego Linuksa i wybranych folderów telefonu: kopiuj, przenoś, zmieniaj nazwy, usuwaj, otwieraj i udostępniaj pliki
+• Twój motyw obejmuje też aplikacje linuksowe
+
+AGENCI KODUJĄCY
+Gdy Linux jest zainstalowany, pasek poleceń na dole ekranu głównego wysyła polecenie do agenta kodującego, takiego jak Claude Code, Codex, Copilot, Grok czy opencode, który otwiera się w terminalu. Agent może też zrobić dla ciebie widżet.
+
+GŁOS
+Dotknij przycisku głosu i rozmawiaj ze swoim agentem kodującym. Odpowiada na głos, pokazuje, co robi, i pyta, zanim uruchomi polecenie lub zmieni plik. Wolisz pisać? Przełącz na pisanie i czytaj odpowiedzi. Mowę rozpoznaje Android, więc do Linuksa trafia tylko tekst.
+
+SKRÓTY KLAWISZOWE
+Z klawiaturą sprzętową: Super+T otwiera terminal, Super+D szufladę aplikacji, Super+1 do 9 przełączają strony, a Super+W zamyka okno.
+
+JĘZYKI
+English, Bahasa Indonesia, Español, Português, Deutsch, 简体中文, Русский, 日本語, Українська, Français, Türkçe, Italiano, Tiếng Việt, العربية, فارسی, 한국어 i Polski.
+
+PRYWATNOŚĆ
+Bez konta, bez reklam, bez śledzenia. Omalauncher łączy się z internetem tylko po to, by pobrać motywy, widżety, pogodę i, jeśli zechcesz, Linuksa i jego pakiety.
+
+Omalauncher to niezależny projekt, niezwiązany z Omarchy ani z Arch Linux.

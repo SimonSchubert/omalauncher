@@ -29,7 +29,7 @@ ARCH LINUX (اختیاری)
 با صفحه‌کلید فیزیکی: Super+T یک ترمینال باز می‌کند، Super+D کشوی برنامه‌ها را، Super+1 تا 9 صفحه را عوض می‌کنند و Super+W پنجره را می‌بندد.
 
 زبان‌ها
-English، Bahasa Indonesia، Español، Português، Deutsch، 简体中文، Русский، 日本語، Українська، Français، Türkçe، Italiano، Tiếng Việt، العربية، فارسی و 한국어.
+English، Bahasa Indonesia، Español، Português، Deutsch، 简体中文، Русский، 日本語، Українська، Français، Türkçe، Italiano، Tiếng Việt، العربية، فارسی، 한국어 و Polski.
 
 حریم خصوصی
 بدون حساب، بدون تبلیغ، بدون ردیابی. Omalauncher فقط برای بارگیری پوسته‌ها، ابزارک‌ها، آب‌وهوا و، اگر بخواهید، Linux و بسته‌هایش به اینترنت وصل می‌شود.

@@ -29,7 +29,7 @@ ARCH LINUX (اختياري)
 مع لوحة مفاتيح خارجية: Super+T يفتح طرفية، و Super+D يفتح درج التطبيقات، و Super+1 إلى 9 للتنقل بين الصفحات، و Super+W يغلق النافذة.
 
 اللغات
-English، Bahasa Indonesia، Español، Português، Deutsch، 简体中文، Русский، 日本語، Українська، Français، Türkçe، Italiano، Tiếng Việt والعربية والفارسية والكورية.
+English، Bahasa Indonesia، Español، Português، Deutsch، 简体中文، Русский، 日本語، Українська، Français، Türkçe، Italiano، Tiếng Việt والعربية والفارسية والكورية والبولندية.
 
 الخصوصية
 لا حساب، لا إعلانات، لا تتبع. لا يتصل Omalauncher بالإنترنت إلا لتنزيل السمات والأدوات والطقس، و Linux وحزمه إذا اخترت ذلك.

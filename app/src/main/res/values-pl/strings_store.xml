@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The store of widgets (full-screen ones too) and apps (ui/StoreScreen.kt), sharing a widget (ui/ShareWidgetScreen.kt), a widget shared
+     with you (ui/SharedWidgetScreen.kt), adding an app's shortcut (ui/PinShortcutDialog.kt) and the community themes
+     (ui/ThemeCatalogScreen.kt). -->
+<resources>
+    <!-- The store's two titles, the widgets' and the apps'; a button in the header switches between them. -->
+    <string name="store_widgets_title">sklep z widżetami</string>
+    <string name="store_apps_title">sklep z aplikacjami</string>
+    <!-- Over the apps store's row of picked apps, above the list of every app. -->
+    <string name="store_featured">polecane</string>
+
+    <!-- What the store holds, one of; the button to the other store in the header, and the %s in the store's sentences below. -->
+    <string name="store_kind_widgets">widżety</string>
+    <string name="store_kind_faces">widżety pełnoekranowe</string>
+    <string name="store_kind_apps">aplikacje</string>
+    <string name="store_kind_panels">panele</string>
+    <string name="store_kind_keybars">paski klawiszy</string>
+    <!-- One of them, in the title of a widget shared with you: "shared widget". -->
+    <string name="store_kind_widget">widżet</string>
+    <string name="store_kind_face">widżet pełnoekranowy</string>
+    <string name="store_kind_app">aplikacja</string>
+    <string name="store_kind_panel">panel</string>
+    <string name="store_kind_keybar">pasek klawiszy</string>
+
+    <!-- Beside the grid on a wide screen, before one is picked. -->
+    <string name="store_pick_widget">wybierz widżet, aby zobaczyć, co instaluje i uruchamia</string>
+    <string name="store_pick_face">wybierz widżet pełnoekranowy, aby zobaczyć, co instaluje i uruchamia</string>
+    <string name="store_pick_app">wybierz aplikację, aby zobaczyć, co instaluje i uruchamia</string>
+    <string name="store_pick_panel">wybierz panel, aby zobaczyć, co instaluje i uruchamia</string>
+    <string name="store_pick_keybar">wybierz pasek klawiszy, aby zobaczyć, co instaluje i uruchamia</string>
+    <string name="store_kind_strips">paski ostatnich aplikacji</string>
+    <string name="store_kind_strip">pasek ostatnich aplikacji</string>
+    <string name="store_pick_strip">wybierz pasek ostatnich aplikacji, aby zobaczyć, co instaluje i uruchamia</string>
+
+    <!-- %1$d is how many there are, %2$s what they are, like "widgets". -->
+    <string name="store_search">szukaj: %2$s (%1$d)</string>
+    <!-- The store's tabs; the others are categories the store names. -->
+    <string name="store_tab_all">wszystkie</string>
+    <string name="store_tab_new">nowe</string>
+    <string name="store_tab_installed">zainstalowane</string>
+    <!-- The category of one the store gives none: a tab, and on its card. -->
+    <string name="store_category_other">inne</string>
+    <!-- A tab: its name and how many are in it. -->
+    <string name="store_tab">%1$s %2$d</string>
+    <!-- The installed tab with updates: its name, how many are installed, how many have an update. -->
+    <string name="store_tab_updates">%1$s %2$d · %3$d↑</string>
+
+    <!-- The terminal tiles the launcher has itself, above the store's. -->
+    <string name="store_builtin">wbudowane</string>
+    <string name="store_terminal">terminal</string>
+    <string name="store_terminal_details">6x4 · powłoka</string>
+    <!-- %1$s is the coding agent's command, like "claude". -->
+    <string name="store_agent_details">6x6 · uruchamia %1$s</string>
+    <string name="store_on_home">✓ na ekranie głównym</string>
+    <string name="store_tap_to_add">dotknij, aby dodać na stronę %1$d</string>
+
+    <!-- %1$s is what they are, like "widgets"; %2$s the store's repo, like "SimonSchubert/omarchy-widgets". -->
+    <string name="store_reviewed">%1$s sprawdzone, z github.com/%2$s</string>
+    <string name="store_loading">wczytywanie…</string>
+    <!-- %1$s is what they are, like "widgets". -->
+    <string name="store_empty">%1$s: na razie brak</string>
+    <string name="store_no_new">nowe %1$s: brak</string>
+    <string name="store_none_installed">%1$s zainstalowane ze sklepu: brak</string>
+    <!-- %1$s is what was searched for. -->
+    <string name="store_no_match">nic nie pasuje do „%1$s”</string>
+
+    <!-- A card's status line. -->
+    <string name="store_update_available">dostępna aktualizacja</string>
+    <string name="store_installed">✓ zainstalowano</string>
+    <string name="store_needs_newer">wymaga nowszego launchera</string>
+    <string name="store_needs_linux">potrzebny linux</string>
+    <!-- Full-screen widgets (faces), a whole home page each: their tab and their shape on a card where a widget's size goes ("clock · full screen"). -->
+    <string name="store_full_screen">pełny ekran</string>
+    <!-- A face's page count, after its category: "clock · 3 pages". -->
+    <plurals name="store_pages">
+        <item quantity="one">%1$d strona</item>
+        <item quantity="few">%1$d strony</item>
+        <item quantity="many">%1$d stron</item>
+        <item quantity="other">%1$d strony</item>
+    </plurals>
+    <!-- Beside the name of one added to the store in the last few days. -->
+    <string name="store_badge_new">nowy</string>
+
+    <!-- An entry's page. %1$d is the version of the widget language it needs. -->
+    <string name="store_needs_newer_detail">wymaga nowszego launchera (owl %1$d); zaktualizuj launcher, aby to zainstalować</string>
+    <string name="store_ai_rating">ocena AI</string>
+    <string name="store_ai_rating_how">To nie recenzje ludzi. Każdy z poniższych modeli AI wiele razy oglądał ten element obok innych ze sklepu i za każdym razem wybierał, który wygląda na bardziej dopracowany i z którego wolisz dalej korzystać. Te wybory układają ranking całego sklepu, a gwiazdki to średnia ich ocen.</string>
+    <string name="store_ai_rating_close">zamknij</string>
+    <string name="store_ai_rating_by">ranking według</string>
+    <string name="store_rating_claude">Claude</string>
+    <string name="store_rating_grok">Grok</string>
+    <string name="store_ai_stars">ocena AI: %1$s z 5 gwiazdek</string>
+    <string name="store_may_have_changes">może zawierać twoje zmiany, a aktualizacja je zastąpi</string>
+    <string name="store_you_changed">wprowadzono w nim zmiany, a aktualizacja je zastąpi</string>
+    <!-- %1$s is the installed version, %2$s the new one. -->
+    <string name="store_update_anyway">zaktualizuj mimo to %1$s → %2$s</string>
+    <string name="store_update">zaktualizuj %1$s → %2$s</string>
+    <string name="store_open">otwórz</string>
+    <plurals name="store_add_missing_pages">
+        <item quantity="one">dodaj brakującą stronę</item>
+        <item quantity="few">dodaj %1$d brakujące strony</item>
+        <item quantity="many">dodaj %1$d brakujących stron</item>
+        <item quantity="other">dodaj %1$d brakującej strony</item>
+    </plurals>
+    <string name="store_add_to_page">dodaj na stronę %1$d</string>
+    <string name="store_add_as_face">dodaj jako widżet pełnoekranowy</string>
+    <string name="store_install">zainstaluj</string>
+    <string name="store_uninstall">odinstaluj</string>
+    <string name="store_remove">usuń</string>
+    <!-- %1$s is its name. -->
+    <string name="store_uninstall_confirm">odinstalować %1$s?</string>
+    <string name="store_remove_confirm">usunąć %1$s?</string>
+    <string name="store_remove_file">Plik trafi do .removed/ w folderze widżetów.</string>
+    <string name="store_remove_files">Pliki trafią do .removed/ w folderze widżetów.</string>
+    <string name="store_changed_since_approval">polecenia lub pakiety zmieniły się od zatwierdzonej przez ciebie wersji</string>
+
+    <!-- Where one added went. -->
+    <string name="store_added_widget">✓ na twoim ekranie głównym</string>
+    <string name="store_added_face">✓ na lewo od twojej pierwszej strony</string>
+    <string name="store_added_app">✓ w twojej szufladzie aplikacji</string>
+    <string name="store_added_panel">✓ w ustawieniach gestów</string>
+    <string name="store_added_keybar">✓ w twoim folderze widżetów</string>
+
+    <string name="store_needs_linux_app">potrzebny Linux: uruchamia polecenia w Arch, więc pojawi się w szufladzie aplikacji, gdy Linux zostanie zainstalowany w ustawieniach</string>
+    <string name="store_needs_linux_widget">potrzebny Linux: uruchamia polecenia w Arch, więc czeka jako symbol zastępczy, aż Linux zostanie zainstalowany w ustawieniach</string>
+
+    <!-- %1$s lists them by package manager, like "pacman: jq, curl; aur: yay". -->
+    <string name="store_installs_packages">instaluje pakiety: %1$s</string>
+    <string name="store_packages_none">brak</string>
+    <string name="store_runs_no_commands">nie uruchamia żadnych poleceń</string>
+    <string name="store_runs_commands">uruchamia w Arch te polecenia:</string>
+
+    <!-- What's happening to an entry, while it is. -->
+    <string name="store_installing">instalowanie…</string>
+    <string name="store_updating">aktualizowanie…</string>
+    <string name="store_adding_pages">dodawanie stron…</string>
+    <!-- %1$s is why, an error message from the system. -->
+    <string name="store_load_failed">nie udało się wczytać sklepu: %1$s</string>
+    <string name="store_download_mismatch">pobrany plik nie zgadza się ze sprawdzoną wersją; spróbuj ponownie później</string>
+    <!-- %1$s is why, an error message. -->
+    <string name="store_install_failed">instalacja nie powiodła się: %1$s</string>
+
+    <!-- A widget someone shared with you. %1$s is what it is, like "widget". -->
+    <string name="store_shared_title">udostępniono ci: %1$s</string>
+    <!-- %1$s is the site it's on, like "dpaste.com". -->
+    <string name="store_shared_fetching">pobieranie z %1$s…</string>
+    <string name="store_shared_unreadable">nie da się tego odczytać</string>
+    <!-- %1$s is why. -->
+    <string name="store_shared_not_widget">Ten link nie zawiera widżetu: %1$s.</string>
+    <!-- In place of the name of one shared without one. -->
+    <string name="store_shared_unnamed_app">aplikacja</string>
+    <string name="store_shared_unnamed_widget">widżet</string>
+    <!-- %1$s is its version and size when it says them, like " · v1.2 · 4x2", or nothing; %2$.1f its size in kilobytes. -->
+    <string name="store_shared_info">udostępniono ci%1$s · %2$.1f KB</string>
+    <string name="store_shared_warning">Dodawaj tylko, jeśli ufasz nadawcy. Uruchamia poniższe polecenia w Arch jako ty, z dostępem do twoich plików i sieci.</string>
+    <!-- %1$d is the version of the widget language it needs. -->
+    <string name="store_shared_needs_newer">wymaga nowszego launchera (owl %1$d); zaktualizuj launcher, aby to dodać</string>
+    <!-- %1$s is its name. -->
+    <string name="store_shared_replace">zastąp wcześniej udostępnioną wersję %1$s</string>
+    <string name="store_add_to_drawer">dodaj do szuflady aplikacji</string>
+    <string name="store_add_to_panels">dodaj do paneli gestów</string>
+    <string name="store_add_to_widgets_folder">dodaj do folderu widżetów</string>
+    <string name="store_hide_file">ukryj plik</string>
+    <string name="store_show_file">pokaż cały plik</string>
+    <string name="store_review_with_agent">sprawdź z agentem</string>
+
+    <!-- Sharing a widget. %1$s is its name. -->
+    <string name="store_share_title">udostępnij %1$s</string>
+    <string name="store_check_secrets">sprawdź z agentem, czy nie ma sekretów</string>
+    <!-- %1$s is a file name. -->
+    <string name="store_share_unreadable">nie można odczytać %1$s</string>
+    <!-- %1$s is a file name, %2$d the most a launcher takes. -->
+    <string name="store_share_too_big">%1$s ma ponad %2$d KB, więcej niż przyjmie launcher</string>
+    <string name="store_uploading">wysyłanie…</string>
+    <string name="store_share_get_code">pobierz kod QR</string>
+    <string name="store_something_wrong">coś poszło nie tak</string>
+    <!-- %1$s is the site, like "dpaste.com"; %2$d how many days it keeps it. -->
+    <plurals name="store_share_uploads">
+        <item quantity="one">wysyła plik publicznie do %1$s na %2$d dzień</item>
+        <item quantity="few">wysyła plik publicznie do %1$s na %2$d dni</item>
+        <item quantity="many">wysyła plik publicznie do %1$s na %2$d dni</item>
+        <item quantity="other">wysyła plik publicznie do %1$s na %2$d dnia</item>
+    </plurals>
+    <string name="store_share_send_link">Albo wyślij link: jest trwały, zawiera cały plik.</string>
+    <string name="store_share_too_big_link">Plik jest za duży na link: udostępnij go kodem QR.</string>
+    <!-- %1$s is the site, like "dpaste.com"; %2$d how many days it keeps it. -->
+    <plurals name="store_share_pasted_permanent">
+        <item quantity="one">Prowadzi do %1$s, wygaśnie za %2$d dzień. Link poniżej jest trwały.</item>
+        <item quantity="few">Prowadzi do %1$s, wygaśnie za %2$d dni. Link poniżej jest trwały.</item>
+        <item quantity="many">Prowadzi do %1$s, wygaśnie za %2$d dni. Link poniżej jest trwały.</item>
+        <item quantity="other">Prowadzi do %1$s, wygaśnie za %2$d dnia. Link poniżej jest trwały.</item>
+    </plurals>
+    <plurals name="store_share_pasted">
+        <item quantity="one">Prowadzi do %1$s, wygaśnie za %2$d dzień.</item>
+        <item quantity="few">Prowadzi do %1$s, wygaśnie za %2$d dni.</item>
+        <item quantity="many">Prowadzi do %1$s, wygaśnie za %2$d dni.</item>
+        <item quantity="other">Prowadzi do %1$s, wygaśnie za %2$d dnia.</item>
+    </plurals>
+    <string name="store_share_permanent">Trwały: cały plik jest w obrazku.</string>
+    <string name="store_share_code">udostępnij kod QR</string>
+    <string name="store_share_link">udostępnij link</string>
+    <string name="store_copied">skopiowano</string>
+    <string name="store_copy_link">kopiuj link</string>
+    <!-- The subject of a shared message and the clipboard's label; %1$s is the widget's name. -->
+    <string name="store_share_subject">widżet %1$s</string>
+    <!-- The clipboard's label for the code's image; %1$s is the widget's name. -->
+    <string name="store_share_code_clip">kod QR %1$s</string>
+    <!-- The title of Android's share sheet; %1$s is the widget's name. -->
+    <string name="store_share_chooser">Udostępnij %1$s</string>
+    <string name="store_in_store">w sklepie</string>
+    <!-- %1$s is the store's repo, like "SimonSchubert/omarchy-widgets". -->
+    <string name="store_issue_info">Zgłoszenie na github.com/%1$s; po sprawdzeniu każdy będzie mógł to zainstalować.</string>
+    <string name="store_pr_info">Albo pull request od twojego agenta, który może też dodać podgląd:</string>
+    <string name="store_create_pr">utwórz pull request z agentem</string>
+    <string name="store_open_issue">otwórz zgłoszenie na GitHubie</string>
+    <!-- %1$s is a web address. -->
+    <string name="store_no_browser">brak przeglądarki, by otworzyć %1$s</string>
+    <!-- %1$s is the site, like "dpaste.com". -->
+    <string name="store_issue_uploads">wysyła plik publicznie do %1$s do sprawdzenia</string>
+    <!-- %1$s is why. -->
+    <string name="store_upload_failed">✗ nie udało się wysłać: %1$s</string>
+
+    <!-- An app asks to put one of its shortcuts on the home screen. -->
+    <string name="store_pin_title">dodać do ekranu głównego?</string>
+    <!-- %1$s is the app that asks. -->
+    <string name="store_pin_from">z aplikacji %1$s</string>
+    <string name="store_cancel">anuluj</string>
+    <string name="store_add">dodaj</string>
+
+    <!-- The community themes listed on omarchy.org/themes. -->
+    <string name="store_theme_title">motywy społeczności</string>
+    <plurals name="store_theme_search">
+        <item quantity="one">przeszukaj %1$d motyw</item>
+        <item quantity="few">przeszukaj %1$d motywy</item>
+        <item quantity="many">przeszukaj %1$d motywów</item>
+        <item quantity="other">przeszukaj %1$d motywu</item>
+    </plurals>
+    <string name="store_theme_header">tworzone przez społeczność, z listy na omarchy.org/themes · instalowane z GitHuba</string>
+    <!-- The sort chips; dates and stars come from GitHub. -->
+    <string name="store_theme_sort">sortuj</string>
+    <string name="store_theme_sort_listed">kolejność listy</string>
+    <string name="store_theme_sort_newest">najnowsze</string>
+    <string name="store_theme_sort_rating">ocena</string>
+    <string name="store_theme_in_use">✓ w użyciu</string>
+    <!-- Under a theme's screenshot, with its colors: whether it is a light or a dark theme, how many wallpapers it has, and its download size. -->
+    <string name="store_theme_light">jasny</string>
+    <string name="store_theme_dark">ciemny</string>
+    <plurals name="store_theme_wallpapers">
+        <item quantity="one">%d tapeta</item>
+        <item quantity="few">%d tapety</item>
+        <item quantity="many">%d tapet</item>
+        <item quantity="other">%d tapety</item>
+    </plurals>
+    <!-- Buttons under a theme's screenshot: use the installed theme, or open its repo. -->
+    <string name="store_theme_use">użyj</string>
+    <string name="store_theme_github">GitHub</string>
+    <!-- %1$s is where it comes from, like "github.com/owner/repo". -->
+    <string name="store_theme_install_message">Z %1$s. Linux dostaje jego kolory i tapety, ale nie skrypty ani konfiguracje terminala.</string>
+    <!-- %2$s is the name of the user's own theme it replaces. -->
+    <string name="store_theme_install_message_replaces">Z %1$s. Linux dostaje jego kolory i tapety, ale nie skrypty ani konfiguracje terminala.\n\nZastępuje twój motyw %2$s.</string>
+    <!-- %2$s is the name of Omarchy's theme of the same name. -->
+    <string name="store_theme_install_message_over">Z %1$s. Linux dostaje jego kolory i tapety, ale nie skrypty ani konfiguracje terminala.\n\nZastępuje motyw %2$s z Omarchy; usunięcie go przywraca tamten.</string>
+    <!-- %1$s is the theme's name, %2$d how many megabytes have downloaded. -->
+    <string name="store_theme_installing">instalowanie %1$s… %2$d MB</string>
+    <!-- %1$s is why, an error message from the system. -->
+    <string name="store_theme_catalog_failed">nie udało się wczytać omarchy.org/themes: %1$s</string>
+    <string name="store_theme_page_changed">strona się zmieniła i nie da się jej odczytać</string>
+    <!-- %1$s is what the user gave as the theme's repo. -->
+    <string name="store_theme_not_github">to nie jest repozytorium GitHub: %1$s</string>
+    <!-- %1$s is the repo, like "github.com/owner/repo". -->
+    <string name="store_theme_not_on_github">%1$s nie istnieje na GitHubie</string>
+    <string name="store_theme_no_colors">nie ma pliku colors.toml ani alacritty.toml</string>
+    <string name="store_theme_cant_move">nie można przenieść motywu na miejsce</string>
+    <string name="store_panels_title">sklep z panelami</string>
+    <string name="store_panel_gesture_title">otwieraj %1$s gestem</string>
+    <string name="store_panel_instead">zamiast: %1$s</string>
+    <string name="store_panel_not_now">nie teraz</string>
+    <string name="store_panel_on">✓ otwiera się gestem: %1$s</string>
+    <string name="store_panel_pick">wybierz gest</string>
+</resources>

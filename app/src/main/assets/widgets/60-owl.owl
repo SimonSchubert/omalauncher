@@ -98,6 +98,11 @@ widget "owl" {
       music: "음악"; minutes: n => "${n}분"; hours: n => "${n}시간"
       day: d => "${d}일째"; tiredShort: b => "지침 · ${b}%"; tired: b => "지침 · 배터리 ${b}%"; fed: t => "${t} 전에 먹음"
     }
+    pl {
+      eggShort: "dotknij, aby wykluć"; egg: "jajo · dotknij, aby wykluć"; hungryShort: "dotknij, aby nakarmić"; hungry: "głodna · dotknij, aby nakarmić"
+      music: "muzyka"; minutes: n => "${n} min"; hours: n => "${n} godz."
+      day: d => "dzień ${d}"; tiredShort: b => "zmęczona · ${b}%"; tired: b => "zmęczona · bateria ${b}%"; fed: t => "karmiona ${t} temu"
+    }
   }
 
   source now = clock every 1s

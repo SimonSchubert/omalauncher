@@ -533,6 +533,35 @@ widget "today" {
         "Last Quarter": "하현달", "Waning Crescent": "그믐달"
       }, phase, lower(phase)) + " · 밝기 ${lit}%"
     }
+    pl {
+      title: "pogoda"; loading: "pogoda…"; offline: "pogoda offline"; city: "miasto · puste = auto"; here: "użyj mojej lokalizacji"; source: "źródło"
+      feels: "odczuwalna"; humidity: "wilgotność"; rainToday: "opady dziś"; uv: "indeks uv"; pressure: "ciśnienie"
+      visibility: "widoczność"; next24: "najbliższe 24 godziny"; now: "teraz"; days: "3 dni"; today: "dziś"
+      sunrise: "wschód słońca"; sunset: "zachód słońca"; moon: "księżyc"; kmh: "km/h"; yr: "otwórz yr.no ↗"
+      monthYear: "LLLL yyyy"
+      sky: (code, desc) => get({
+        "113": "bezchmurnie", "116": "częściowe zachmurzenie", "119": "pochmurno", "122": "całkowite zachmurzenie", "143": "zamglenie",
+        "176": "miejscami deszcz", "179": "miejscami śnieg", "182": "miejscami deszcz ze śniegiem", "185": "miejscami marznąca mżawka",
+        "200": "miejscami burze", "227": "zawieja śnieżna", "230": "zamieć śnieżna", "248": "mgła", "260": "marznąca mgła",
+        "263": "miejscami słaba mżawka", "266": "słaba mżawka", "281": "marznąca mżawka", "284": "silna marznąca mżawka",
+        "293": "miejscami słaby deszcz", "296": "słaby deszcz", "299": "okresami umiarkowany deszcz", "302": "umiarkowany deszcz",
+        "305": "okresami silny deszcz", "308": "silny deszcz", "311": "słaby marznący deszcz", "314": "silny marznący deszcz",
+        "317": "słaby deszcz ze śniegiem", "320": "silny deszcz ze śniegiem", "323": "miejscami słaby śnieg", "326": "słaby śnieg",
+        "329": "miejscami umiarkowany śnieg", "332": "umiarkowany śnieg", "335": "miejscami silny śnieg", "338": "silny śnieg",
+        "350": "krupa lodowa", "353": "słaby przelotny deszcz", "356": "silny przelotny deszcz", "359": "ulewa",
+        "362": "słaby przelotny deszcz ze śniegiem", "365": "silny przelotny deszcz ze śniegiem", "368": "słaby przelotny śnieg",
+        "371": "silny przelotny śnieg", "374": "słaba krupa lodowa", "377": "silna krupa lodowa",
+        "386": "słaby deszcz z burzą", "389": "silny deszcz z burzą", "392": "słaby śnieg z burzą",
+        "395": "silny śnieg z burzą"
+      }, code, lower(trim(desc)))
+      wind: dir => "wiatr ${dir}"
+      uvLevel: uv => uv >= 8 ? "bardzo wysoki" : uv >= 6 ? "wysoki" : uv >= 3 ? "umiarkowany" : "niski"
+      phase: (phase, lit) => get({
+        "New Moon": "nów", "Waxing Crescent": "przybywający sierp", "First Quarter": "pierwsza kwadra",
+        "Waxing Gibbous": "przybywający księżyc", "Full Moon": "pełnia", "Waning Gibbous": "ubywający księżyc",
+        "Last Quarter": "ostatnia kwadra", "Waning Crescent": "ubywający sierp"
+      }, phase, lower(phase)) + " · oświetlenie ${lit}%"
+    }
   }
 
   source now = clock every 1m

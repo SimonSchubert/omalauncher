@@ -1117,6 +1117,9 @@ class VoiceSession(
                     "진행하세요|진행해 주세요|진행해주세요|진행해 줘|진행해줘|계속하세요|계속해 주세요|계속해 줘|계속해줘|해 주세요|해주세요|해 줘|해줘|" +
                     "그렇게 해|그렇게 해 줘|그렇게 해 주세요|허용합니다|허용해 주세요|허용해주세요|허용해 줘|허용해줘|승인합니다)(?![\\p{L}\\p{N}])" +
                     "|(?:네|예|응|어|엉|웅|네 네|네네|예 예|좋아|그래|그럼|물론|허용|허용해|승인|확인|진행|계속)(?=\\p{P}|$EDGE$)" +
+                    "|(?:oczywiście|no jasne|jasne że tak|zgoda|zgadzam się|zezwalam|pozwalam|zrób to|zrób tak|rób to|wykonaj|wykonaj to|w porządku|" +
+                    "może być|spoko|okej|dawaj|śmiało|Śmiało|działaj|proszę bardzo)(?![\\p{L}\\p{N}])" +
+                    "|(?:tak|tak tak|dobrze|jasne|pewnie|zezwól|pozwól|kontynuuj|zrób|rób|dalej)(?=\\p{P}|$EDGE$)" +
                     "|是|好|可以|行|对|嗯|はい|ええ|うん|いいよ|どうぞ|お願い)",
                 RegexOption.IGNORE_CASE,
             )
@@ -1143,19 +1146,21 @@ class VoiceSession(
                     "아니|아니요|아니오|아뇨|아니야|아니에요|(?:아니|아니요|아뇨)$EDGE(?:괜찮아|괜찮아요|괜찮습니다|됐어|됐어요)|됐어|됐어요|됐습니다|싫어|싫어요|" +
                     "안 돼|안돼|안 돼요|안돼요|안 됩니다|하지 마|하지마|하지 마세요|하지 말아 줘|그만|그만해|그만해요|그만하세요|멈춰|중지|중단|" +
                     "취소|취소해|취소해 줘|취소해줘|취소해 주세요|취소할게|거부|거절|허용 안 함|허용하지 마|필요 없어|필요없어|필요 없어요|필요 없습니다|" +
+                    "nie|nie nie|nie$EDGE(?:dziękuję|dzięki)|nie trzeba|nie rób|nie rób tego|nie rób tak|nie zgadzam się|nie zezwalaj|nie pozwalaj|nie zezwalam|nie pozwalam|" +
+                    "nie chcę|nie ma mowy|w żadnym wypadku|absolutnie nie|odmawiam|odmów|anuluj|anuluj to|przestań|zatrzymaj|zatrzymaj się|zostaw|zostaw to|daj spokój|nieważne|niepotrzebne|" +
                     "不要|不用|不行|不|别|算了|いいえ|いや|だめ|ダメ|やめて|キャンセル)$EDGE$",
                 RegexOption.IGNORE_CASE,
             )
 
         internal val ALWAYS =
             Regex(
-                "^$EDGE(?:(?:yes|yeah|yep|sure|ok|okay|ja|si|sí|sì|certo|oui|sim|ya|iya|да|так|evet|tamam|có|Có|vâng|ừ|Ừ|được|Được|نعم|[أا]جل|[أاإ]يو[هةا]|موافق|تمام|طيب|[أا]وكي|بله|[آا]ره|باشه|حتم$AN|البته|او$K$Y|네|예|응|좋아|그래)$EDGE|(?:是|好|はい)$EDGE)?" +
+                "^$EDGE(?:(?:yes|yeah|yep|sure|ok|okay|ja|si|sí|sì|certo|oui|sim|ya|iya|да|так|evet|tamam|có|Có|vâng|ừ|Ừ|được|Được|نعم|[أا]جل|[أاإ]يو[هةا]|موافق|تمام|طيب|[أا]وكي|بله|[آا]ره|باشه|حتم$AN|البته|او$K$Y|네|예|응|좋아|그래|tak|dobrze|jasne)$EDGE|(?:是|好|はい)$EDGE)?" +
                     "(?:allow always|always|immer|siempre|toujours|sempre|selalu|всегда|завжди|总是|始终|一直|永远|いつも|常に|ずっと|her zaman|hep|daima|consenti sempre|luôn luôn|luôn cho phép|cho phép luôn|luôn|" +
                     // Arabic: دائما with ئ or ي, and "allow always" in the orders it is said.
                     "(?:(?:[أاإ]سمح|[أاإ]سمح به|[أاإ]سمح بذلك|السماح|سماح)$EDGE)?دا[ئي]م$AN|سماح دائم|دوم$AN|على الدوام|في كل مر[ةه]|كل مر[ةه]|" +
                     // Persian: همیشه, the card's word, and "allow always" in the orders it is said. دائما is in the Arabic.
-                    "(?:(?:اجازه بده|اجازه|مجاز)$EDGE)?(?:برا$Y )?هم${Y}شه|اجازه هم${Y}شگ$Y|هم${Y}شگ$Y|همواره|هر بار|هر دفعه|دا\\u06CCم$AN|항상|늘|언제나|매번|계속(?= 허용))" +
-                    "(?:$EDGE(?:allow it|allow|erlauben|autoriser|izin ver|consenti|autorizza|cho phép|[أاإ]سمح|[أاإ]سمح به|[أاإ]سمح بذلك|السماح|سماح|مسموح|اجازه بده|اجازه م$Y${ZW}ده?م|اجازه|مجاز|مجازه|مجاز است|مجاز باشه|مجاز باشد|허용|허용해|허용해 줘|허용해줘|허용해 주세요|허용해주세요|허용해요|허용합니다|허용할게|允许|許可))?$EDGE$",
+                    "(?:(?:اجازه بده|اجازه|مجاز)$EDGE)?(?:برا$Y )?هم${Y}شه|اجازه هم${Y}شگ$Y|هم${Y}شگ$Y|همواره|هر بار|هر دفعه|دا\\u06CCم$AN|항상|늘|언제나|매번|계속(?= 허용)|(?:(?:zezwalaj|zezwól|pozwalaj|pozwól)$EDGE)?zawsze|za każdym razem)" +
+                    "(?:$EDGE(?:allow it|allow|erlauben|autoriser|izin ver|consenti|autorizza|cho phép|[أاإ]سمح|[أاإ]سمح به|[أاإ]سمح بذلك|السماح|سماح|مسموح|اجازه بده|اجازه م$Y${ZW}ده?م|اجازه|مجاز|مجازه|مجاز است|مجاز باشه|مجاز باشد|허용|허용해|허용해 줘|허용해줘|허용해 주세요|허용해주세요|허용해요|허용합니다|허용할게|zezwalaj|zezwól|zezwalam|pozwalaj|pozwól|允许|許可))?$EDGE$",
                 RegexOption.IGNORE_CASE,
             )
 

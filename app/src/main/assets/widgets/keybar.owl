@@ -29,6 +29,7 @@ keybar "terminal key bar" {
     ar { copy: "نسخ"; paste: "لصق"; photos: "الصور" }
     fa { copy: "کپی"; paste: "جای‌گذاری"; photos: "عکس‌ها" }
     ko { copy: "복사"; paste: "붙여넣기"; photos: "사진" }
+    pl { copy: "kopiuj"; paste: "wklej"; photos: "zdjęcia" }
   }
   source kb = android.modifiers
   // The key under the finger, drawn pressed.

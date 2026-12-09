@@ -308,6 +308,25 @@ widget "fetch" {
         "failing": "이상", "wireless": "무선", "dock": "도크"
       }, w, w)
     }
+    pl {
+      uptime: "czas działania"; packages: "pakiety"; display: "ekran"; theme: "motyw"; memory: "pamięć"; disk: "dysk"
+      battery: "bateria"; apps: "aplikacje"; byDefault: "domyślny"; phone: "telefon"; device: "urządzenie"; hardware: "sprzęt"
+      network: "sieć"; launcher: "launcher"; security: "zabezpieczenia"; build: "kompilacja"; locale: "język"; cores: "rdzenie"
+      storage: "pamięć wewnętrzna"; speed: "prędkość"; received: "odebrano"; sent: "wysłano"; mobile: "dane komórkowe"
+      level: "poziom"; temperature: "temperatura"; voltage: "napięcie"; health: "stan"; cycles: "cykle ładowania"
+      technology: "technologia"; version: "wersja"; explicit: "zainstalowane ręcznie"; upgraded: "ostatnia aktualizacja"; never: "nigdy"
+      unknown: "nieznane"; installLinux: "zainstaluj linux"
+      notInstalled: "nie zainstalowano. arch linux arm dodaje do launchera terminal, agentów i pacmana."
+      upTo: ghz => " · do ${ghz} GHz"
+      androidApps: n => "${n} " + (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? "aplikacje android" : n == 1 ? "aplikacja android" : "aplikacji android")
+      appCount: n => "${n} " + (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? "aplikacje" : n == 1 ? "aplikacja" : "aplikacji")
+      // android.battery's status, health and plug.
+      word: w => get({
+        "charging": "ładowanie", "plugged in": "podłączono", "on battery": "na baterii", "good": "dobry",
+        "overheating": "przegrzanie", "dead": "zużyta", "over voltage": "przepięcie", "cold": "zimna",
+        "failing": "awaria", "wireless": "bezprzewodowo", "dock": "stacja dokująca"
+      }, w, w)
+    }
   }
 
   // The phone, from Android: works without Linux.

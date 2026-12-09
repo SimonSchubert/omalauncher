@@ -1,0 +1,301 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Linux setup, updates and the session (linux/, ui/Setup.kt, ui/LinuxScreen.kt, LinuxService.kt), the packages
+     screen (packages_), the licenses screen (licenses_), and the share activity (ShareInActivity). -->
+<resources>
+    <!-- The phases of a fresh install, as the setup screen lists them. -->
+    <string name="linux_stage_download">pobierz arch linux</string>
+    <string name="linux_stage_extract">rozpakuj system</string>
+    <string name="linux_stage_configure">skonfiguruj pacman</string>
+    <string name="linux_stage_packages">zainstaluj aplikacje omarchy</string>
+    <string name="linux_stage_agents">zainstaluj agentów kodujących</string>
+    <!-- The last phase when coding agents were picked. %1$s: their names, comma-separated (Claude Code, Codex). -->
+    <string name="linux_stage_agents_named">zainstaluj %1$s</string>
+
+    <!-- What setup is doing right now, under its phase on the setup screen. Settings shows these lowercased while an
+         update of an installed system runs them ("updating the system: installing packages…"). -->
+    <string name="linux_step_download">Pobieranie Arch Linux ARM</string>
+    <string name="linux_step_configure">Konfigurowanie systemu</string>
+    <string name="linux_step_forks">Sprawdzanie, czy programy mogą się uruchamiać</string>
+    <string name="linux_step_keyring">Inicjowanie bazy kluczy pacmana</string>
+    <string name="linux_step_no_kernel">Usuwanie pakietów jądra</string>
+    <string name="linux_step_packages">Instalowanie pakietów</string>
+    <string name="linux_step_keymap">Kompilowanie mapy klawiszy</string>
+    <!-- cliamp is a music player's name. -->
+    <string name="linux_step_cliamp">Instalowanie cliamp</string>
+    <!-- %1$s: a coding agent's name. -->
+    <string name="linux_step_agent">Instalowanie: %1$s</string>
+    <!-- Download progress in megabytes: %1$d done of %2$d. -->
+    <string name="linux_step_downloaded">%1$d z %2$d MB</string>
+    <!-- Download progress in megabytes when the total isn't known. -->
+    <string name="linux_step_downloaded_unknown">%1$d MB</string>
+    <!-- Unpacking the system has just begun. -->
+    <string name="linux_step_extract_start">Rozpoczynanie</string>
+    <!-- Unpacking progress: how many files are unpacked so far. -->
+    <plurals name="linux_step_extracted">
+        <item quantity="one">%d plik</item>
+        <item quantity="few">%d pliki</item>
+        <item quantity="many">%d plików</item>
+        <item quantity="other">%d pliku</item>
+    </plurals>
+
+    <!-- Lines setup adds to the output it shows. %1$s: the error (technical, English). %2$d of %3$d: the attempt. -->
+    <string name="linux_log_retrying">%1$s; ponowna próba (%2$d z %3$d)</string>
+    <!-- %1$s: the step (Installing cliamp), %2$s: the error (technical, English). -->
+    <string name="linux_log_step_failed">%1$s nie powiodło się: %2$s; ponów w ustawieniach</string>
+    <!-- %1$s: a coding agent's name. -->
+    <string name="linux_log_agent_failed">nie udało się zainstalować: %1$s; spróbuj ponownie w ustawieniach › agenci kodujący</string>
+
+    <!-- Why setup stopped, in red under the phase. %1$s and %2$s: sizes like "3.0 GB". -->
+    <string name="linux_error_no_space">za mało miejsca: Linux potrzebuje %1$s wolnego, a telefon ma %2$s; zwolnij trochę miejsca i spróbuj ponownie</string>
+    <!-- %1$s: a size like "3.0 GB". -->
+    <string name="linux_error_out_of_space">w telefonie skończyło się miejsce; Linux potrzebuje około %1$s wolnego; zwolnij trochę miejsca i spróbuj ponownie</string>
+    <!-- %1$d: the HTTP status code. -->
+    <string name="linux_error_http">pobieranie nie powiodło się: HTTP %1$d</string>
+    <string name="linux_error_cut_short">pobieranie zostało przerwane; ponów, aby je wznowić</string>
+    <string name="linux_error_move_download">nie można przenieść pobranego pliku na miejsce</string>
+    <!-- %1$d: the exit code. -->
+    <string name="linux_error_cant_run">Linux nie może tu uruchamiać poleceń (kod wyjścia %1$d)</string>
+    <string name="linux_error_kernel">jądro tego telefonu nie pozwala programom Linuksa uruchamiać innych programów, więc konfiguracja nie może być kontynuowana. niestandardowe ROM-y z jądrem 4.14 potrzebują od swojego opiekuna commita jądra 05b289263772; zobacz zgłoszenie #105 na githubie</string>
+    <!-- %1$s: the start of a shell command, %2$d: its exit code. -->
+    <string name="linux_error_command">`%1$s` nie powiodło się (kod wyjścia %2$d)</string>
+    <!-- %1$s: the version expected, like v2.3.0. -->
+    <string name="linux_error_cliamp_mismatch">pobrany cliamp nie zgadza się z %1$s</string>
+    <!-- %1$s: a file path. -->
+    <string name="linux_error_cant_replace">nie można zastąpić %1$s</string>
+
+    <!-- What a job in the guest is doing, shown as "installing…" on its row. -->
+    <string name="linux_job_installing">instalowanie</string>
+    <string name="linux_job_removing">usuwanie</string>
+    <!-- An AUR package is compiled on the phone. -->
+    <string name="linux_job_building">budowanie</string>
+    <string name="linux_job_updating">aktualizowanie</string>
+    <!-- Waiting for another package job to finish. -->
+    <string name="linux_job_waiting">oczekiwanie</string>
+    <!-- The GPU driver being tested. -->
+    <string name="linux_job_checking">sprawdzanie</string>
+    <!-- A running job on its row. %1$s: one of the job words above. -->
+    <string name="linux_job_working">%1$s…</string>
+
+    <!-- A system update check that failed, in settings' updates box. -->
+    <string name="linux_updates_unreachable">nie udało się połączyć z serwerami lustrzanymi</string>
+
+    <!-- One line under each coding agent's name in the agent lists. -->
+    <string name="linux_agent_claude">Agent kodujący od Anthropic</string>
+    <string name="linux_agent_opencode">Agent open source, dowolny dostawca modeli</string>
+    <string name="linux_agent_codex">Agent kodujący od OpenAI</string>
+    <string name="linux_agent_grok">Agent kodujący od xAI</string>
+    <string name="linux_agent_copilot">Agent kodujący od GitHub</string>
+    <string name="linux_agent_crush">Agent do terminala od Charm</string>
+    <string name="linux_agent_cursor">Agent do terminala od Cursor</string>
+    <string name="linux_agent_antigravity">Agent kodujący Gemini od Google</string>
+    <string name="linux_agent_pi">Minimalny, rozszerzalny agent kodujący</string>
+    <string name="linux_agent_hermes">Agent od Nous Research, około 2,5 GB</string>
+    <string name="linux_agent_omp">Pi z wbudowanymi narzędziami i wtyczkami</string>
+    <string name="linux_agent_ori">Agent kodujący od OpenRouter</string>
+    <string name="linux_agent_muse">Agent kodujący od Meta</string>
+    <string name="linux_agent_kimi">Agent kodujący od Moonshot AI</string>
+    <string name="linux_agent_qwen">Agent kodujący Qwen od Alibaba</string>
+    <string name="linux_agent_mcode">Agent kodujący od MiniMax</string>
+    <string name="linux_agent_kiro">Agent kodujący od Amazon</string>
+    <string name="linux_agent_kilo">Agent open source oparty na OpenCode</string>
+    <string name="linux_agent_devin">Agent kodujący od Cognition</string>
+    <string name="linux_agent_amp">Agent kodujący z ampcode.com</string>
+    <string name="linux_agent_commandcode">Agent kodujący z commandcode.ai</string>
+
+    <!-- The first-run screen. -->
+    <string name="linux_welcome_title">omarchy na twoim ekranie głównym</string>
+    <string name="linux_welcome_body">Motywy i tapety Omarchy, twoje aplikacje na Androida i widżety na ekranie głównym. Arch Linux dodaje aplikacje terminalowe i agentów kodujących, teraz lub później w ustawieniach.</string>
+    <!-- A section heading, shown in capitals. -->
+    <string name="linux_welcome_linux">linux</string>
+    <string name="linux_welcome_choice">skonfiguruj też Arch Linux</string>
+    <string name="linux_welcome_choice_detail">aplikacje terminalowe, agenci, pacman · ~1 GB do pobrania, 3 GB miejsca</string>
+    <string name="linux_welcome_start">start</string>
+    <string name="linux_welcome_start_linux">start i konfiguracja linuksa</string>
+    <string name="linux_welcome_start_hint">Pobiera teraz tapetę motywu, a pozostałe motywy Omarchy (około 70 MB) w tle.</string>
+    <string name="linux_welcome_start_linux_hint">Linux pobiera około 1 GB, więc najlepiej przez Wi-Fi, i zajmuje 3 GB miejsca. Instaluje się w tle w 10 do 20 minut; ekran główny jest gotowy od razu.</string>
+    <!-- %1$s: the theme's name, lowercased. -->
+    <string name="linux_welcome_getting">pobieranie: %1$s</string>
+    <string name="linux_welcome_theme_failed">nie udało się pobrać motywu</string>
+    <string name="linux_welcome_wallpaper">pobierz jego tapetę</string>
+    <string name="linux_welcome_skip">kontynuuj bez tapet</string>
+    <string name="linux_welcome_skip_hint">Kolory motywu i tak zostaną zastosowane. Launcher spróbuje ponownie później; możesz też pobrać tapety w ustawieniach › styl.</string>
+
+    <!-- A section heading, shown in capitals. -->
+    <string name="linux_agents_label">agenci kodujący</string>
+    <string name="linux_agents_hint">Wybierz dowolne, aby zainstalować je razem z Linuksem. Możesz je później dodać lub usunąć w ustawieniach.</string>
+    <!-- A section heading over the theme swatches, shown in capitals. -->
+    <string name="linux_theme_label">motyw</string>
+    <!-- The last tile of the theme swatches; opens the community themes. -->
+    <string name="linux_more_themes">więcej motywów ›</string>
+
+    <!-- The install's checklist (setup and settings › linux). -->
+    <string name="linux_progress_title">konfigurowanie linuksa</string>
+    <string name="linux_progress_stopped">konfiguracja zatrzymana</string>
+    <string name="linux_try_again">spróbuj ponownie</string>
+    <string name="linux_cancel_install">anuluj instalację</string>
+    <string name="linux_progress_background">Możesz to zamknąć i korzystać z launchera; konfiguracja trwa dalej w tle.</string>
+    <!-- A heading over setup's command output, shown in capitals. -->
+    <string name="linux_output">wyjście</string>
+    <string name="linux_output_less">mniej</string>
+    <string name="linux_output_more">więcej</string>
+
+    <!-- Settings › linux. -->
+    <string name="linux_title">linux</string>
+    <string name="linux_removing">usuwanie linuksa…</string>
+    <string name="linux_offer_title">arch linux, opcjonalnie</string>
+    <string name="linux_offer_body">Aplikacje Linuksa, widżety terminala, agenci kodujący, pacman i Pliki. Około 1 GB do pobrania i 3 GB miejsca; instaluje się w tle.</string>
+    <string name="linux_install">zainstaluj linux</string>
+    <plurals name="linux_install_with_agents">
+        <item quantity="one">zainstaluj linux i %d agenta</item>
+        <item quantity="few">zainstaluj linux i %d agentów</item>
+        <item quantity="many">zainstaluj linux i %d agentów</item>
+        <item quantity="other">zainstaluj linux i %d agenta</item>
+    </plurals>
+    <string name="linux_arch">arch linux</string>
+    <!-- %1$s: the size on disk, like 2.1 GB, or "measuring…". -->
+    <string name="linux_installed_size">zainstalowano · %1$s</string>
+    <string name="linux_measuring">mierzenie…</string>
+    <string name="linux_remove">usuń linux</string>
+    <string name="linux_remove_ask">usunąć linux?</string>
+    <string name="linux_remove_body">Usuwa aplikacje Linuksa, agentów kodujących, pakiety i wszystko w /root, np. Downloads. Motywy, tapety, widżety i twój ekran główny zostają.</string>
+    <string name="linux_remove_confirm">usuń</string>
+    <string name="linux_cancel">anuluj</string>
+    <string name="linux_gpu_title">akceleracja gpu</string>
+    <!-- %1$s: the GPU's name, like Mali-G715 MC7. -->
+    <string name="linux_gpu_on">wł. · %1$s · dla aplikacji otwieranych od teraz</string>
+    <string name="linux_gpu_off_failed">wył.: GPU nie przeszło testu po aktualizacji systemu</string>
+    <string name="linux_gpu_waiting">wł. · czeka na test</string>
+    <string name="linux_gpu_failed">GPU nie przeszło testu; aplikacje zostają przy renderowaniu programowym</string>
+    <!-- %1$s: the driver family, Mali or Adreno. -->
+    <string name="linux_gpu_offer">eksperymentalne · %1$s · szybsze aplikacje i gry OpenGL i Vulkan; aplikacje terminalowe bez zmian</string>
+    <string name="linux_retry">ponów</string>
+    <string name="linux_gpu_turn_off">wyłącz</string>
+    <string name="linux_gpu_turn_on">włącz</string>
+    <string name="linux_cpu_pinning_title">szybkie wywołania systemowe</string>
+    <string name="linux_cpu_pinning_on">wł. · trzyma Linuksa na jednym szybkim rdzeniu CPU · dla programów uruchamianych od teraz</string>
+    <string name="linux_cpu_pinning_off">wył. · dla programów uruchamianych od teraz</string>
+    <string name="linux_session_title">sesja</string>
+    <string name="linux_session_running">działa · aplikacje Linuksa, terminale i agenci działają</string>
+    <string name="linux_session_starting">uruchamianie…</string>
+    <string name="linux_session_stopped">zatrzymana · nic nie działa i nic nie zostaje usunięte · pozostaje zatrzymana po restarcie</string>
+    <string name="linux_stop">zatrzymaj</string>
+    <string name="linux_start">uruchom</string>
+    <string name="linux_stop_ask">zatrzymać linux?</string>
+    <string name="linux_stop_body">Zamyka aplikacje Linuksa, terminale i agentów kodujących oraz przerywa to, co robiły. Nic nie zostaje usunięte. Widżety i aplikacje, które potrzebują Linuksa, czekają, aż znów go tu uruchomisz.</string>
+    <string name="linux_stop_confirm">zatrzymaj</string>
+
+    <!-- The ongoing notification while Linux runs. -->
+    <string name="linux_notification_channel">Sesja Linuksa</string>
+    <!-- Name of the notification channel for what agents and scripts in Linux post with `omalauncher notify`, shown in Android's notification settings. -->
+    <string name="linux_notify_channel">Agenty i skrypty</string>
+    <!-- %1$s: the install's phase (download arch linux). -->
+    <string name="linux_notification_installing">Instalowanie Linuksa · %1$s</string>
+    <!-- %1$d: percent done, %2$s: the install's phase (download arch linux). -->
+    <string name="linux_notification_installing_percent">Instalowanie Linuksa · %1$d%% · %2$s</string>
+    <string name="linux_notification_failed">Konfiguracja Linuksa zatrzymana · otwórz ustawienia › linux, aby ponowić</string>
+    <string name="linux_notification_removing">Usuwanie Linuksa</string>
+    <string name="linux_notification_running">Sesja Linuksa działa</string>
+
+    <!-- Another Android app shares a file, or text, to Linux: the card while it's copied into ~/Downloads, and how it went. -->
+    <string name="share_in_saving">zapisywanie w linuksie…</string>
+    <string name="share_in_saved">zapisano w ~/Downloads</string>
+    <string name="share_in_failed">nie udało się zapisać w linuksie</string>
+    <string name="share_in_no_linux">linux nie jest jeszcze skonfigurowany</string>
+
+    <!-- Settings › packages. -->
+    <string name="packages_title">pakiety</string>
+    <string name="packages_search">szukaj pakietów</string>
+    <string name="packages_intro">Pakiety Arch Linux ARM przez pacman i AUR przez yay. Instalowanie aktualizuje też system, więc może chwilę potrwać. Pakiety AUR są dodawane przez użytkowników i budowane na urządzeniu: najpierw sprawdź ich PKGBUILD na aur.archlinux.org.</string>
+    <string name="packages_loading">wczytywanie…</string>
+    <string name="packages_searching">wyszukiwanie…</string>
+    <!-- %1$d: how many packages are installed. -->
+    <string name="packages_installed">zainstalowane (%1$d)</string>
+    <string name="packages_none">brak pasujących pakietów</string>
+    <!-- Search results. English keeps "1 results" as the app always showed it. -->
+    <plurals name="packages_results">
+        <item quantity="one">%d wynik</item>
+        <item quantity="few">%d wyniki</item>
+        <item quantity="many">%d wyników</item>
+        <item quantity="other">%d wyniku</item>
+    </plurals>
+    <!-- In place of remove, for packages the launcher needs. -->
+    <string name="packages_required">wymagany</string>
+    <!-- A second tap to remove a package. -->
+    <string name="packages_confirm">potwierdź</string>
+    <string name="packages_remove">usuń</string>
+    <string name="packages_install">zainstaluj</string>
+
+    <!-- Settings › licenses. -->
+    <string name="licenses_title">licencje</string>
+    <!-- %1$s: the app's version. -->
+    <string name="licenses_header">Omalauncher %1$s · © 2026 Simon Schubert\n\nZawiera poniższe oprogramowanie open source.</string>
+    <string name="licenses_website">strona internetowa</string>
+    <string name="licenses_source">kod źródłowy</string>
+    <!-- What each open source component does in the app, after its license. -->
+    <string name="licenses_use_proot">uruchamia opcjonalny system Linux</string>
+    <string name="licenses_use_talloc">alokator pamięci używany przez PRoot</string>
+    <string name="licenses_use_shmem">pamięć współdzielona dla PRoot</string>
+    <string name="licenses_use_mesa">OpenGL na GPU Adreno w opcjonalnym systemie Linux</string>
+    <string name="licenses_use_wayland">pliki protokołu dołączone do Mesa</string>
+    <string name="licenses_use_omarchy">kolory motywów dołączone na pierwsze uruchomienie</string>
+    <string name="licenses_use_nerd_fonts">czcionka symboli</string>
+    <string name="licenses_use_weather_icons">symbole pogody w czcionce symboli</string>
+    <string name="licenses_use_mdi">symbole w czcionce symboli</string>
+    <string name="licenses_use_compose">interfejs użytkownika</string>
+    <string name="licenses_use_jetpack">activity, Compose i inne biblioteki AndroidX</string>
+    <string name="licenses_use_kotlin">środowisko uruchomieniowe języka</string>
+    <string name="licenses_use_commons_compress">rozpakowuje pobrane pliki</string>
+    <string name="licenses_use_androidsvg">rysuje ikony SVG</string>
+    <string name="licenses_use_zxing">rysuje kody QR, którymi udostępnia się widżety</string>
+    <string name="licenses_use_json">odczytuje i zapisuje JSON</string>
+    <string name="licenses_use_ghostty">silnik omaterminal</string>
+    <string name="licenses_use_ghostty_part">część silnika omaterminal</string>
+
+    <!-- Linking a computer (ui/settings/LinkComputer.kt, linux/ComputerLink.kt). -->
+    <string name="link_title">połącz urządzenie</string>
+    <string name="link_ask">%1$s chce połączyć się z tym urządzeniem</string>
+    <string name="link_what">po połączeniu może wyświetlać, dodawać, zmieniać i usuwać twoje widżety oraz synchronizować je, ich wartości, motyw i tło przez sieć, gdy działa linux. nic więcej na tym urządzeniu.</string>
+    <string name="link_compare">połącz tylko wtedy, gdy %1$s pokazuje ten kod:</string>
+    <string name="link_confirm">połącz</string>
+    <string name="link_done">połączono. %1$s znajdzie to urządzenie w ciągu kilku sekund, gdy oba są w tej samej sieci.</string>
+    <string name="link_close">zamknij</string>
+    <string name="link_unreadable">nie można odczytać tego kodu. pokaż nowy: w omarchy omalauncher na pasku, urządzenia, połącz urządzenie.</string>
+    <string name="link_needs_linux">połączenie urządzenia wymaga linuksa: zainstaluj go w ustawieniach, a potem zeskanuj kod ponownie.</string>
+    <string name="link_computers_title">połączone urządzenia</string>
+    <string name="link_computers_none">brak · połącz jedno z omarchy</string>
+    <string name="link_computers_listening">dostępne w sieci · port %1$d</string>
+    <string name="link_computers_waiting">jeszcze niedostępne · uruchamia je linux</string>
+    <string name="link_unlink">rozłącz</string>
+    <string name="link_computers_about">miej te same widżety, ich wartości, motyw i tło na swoich urządzeniach. połączone urządzenie może zmieniać widżety, motyw i tło tego urządzenia, gdy działa linux. nic więcej.</string>
+    <string name="link_computers_how">połącz urządzenie</string>
+    <string name="link_computers_how_body">inny telefon: pokaż tu kod i zeskanuj go aparatem tamtego telefonu. omarchy: kliknij omalauncher na pasku, potem urządzenia, potem połącz urządzenie, i zeskanuj ten kod aparatem tego urządzenia. oba w tej samej sieci.</string>
+    <plurals name="link_computers_count">
+        <item quantity="one">połączone: %1$d</item>
+        <item quantity="few">połączone: %1$d</item>
+        <item quantity="many">połączone: %1$d</item>
+        <item quantity="other">połączone: %1$d</item>
+    </plurals>
+    <string name="link_sync_theme">motyw</string>
+    <string name="link_sync_background">tło</string>
+    <string name="link_sync_on">synchronizuj</string>
+    <string name="link_sync_off">wył.</string>
+    <string name="link_sync_widgets">widżety</string>
+    <plurals name="link_sync_widgets_count">
+        <item quantity="one">zsynchronizowane: %1$d</item>
+        <item quantity="few">zsynchronizowane: %1$d</item>
+        <item quantity="many">zsynchronizowane: %1$d</item>
+        <item quantity="other">zsynchronizowane: %1$d</item>
+    </plurals>
+    <string name="link_show_code">pokaż kod</string>
+    <string name="link_code_making">tworzenie kodu…</string>
+    <string name="link_code_scan">zeskanuj go aparatem drugiego urządzenia; tam pojawi się pytanie. połącz tylko, jeśli pokazuje:</string>
+    <string name="link_code_waiting">oczekiwanie na urządzenie…</string>
+    <string name="link_code_done">połączono: %1$s.</string>
+    <string name="link_code_failed">nie połączono żadnego urządzenia. spróbuj ponownie: oba potrzebują linuksa i tej samej sieci.</string>
+    <string name="link_device_asking">pytanie, co synchronizować…</string>
+    <string name="link_pause">wstrzymaj</string>
+    <string name="link_resume">wznów</string>
+    <string name="link_paused">wstrzymano. żadne urządzenie nie łączy się z tym, a to nie śledzi żadnego, dopóki nie wznowisz.</string>
+    <string name="link_activity">aktywność</string>
+    <string name="link_activity_none">jeszcze nic</string>
+</resources>
