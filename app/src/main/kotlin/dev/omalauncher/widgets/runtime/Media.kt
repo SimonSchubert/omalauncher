@@ -50,6 +50,7 @@ import kotlinx.coroutines.withContext
 class MediaListener : NotificationListenerService() {
     override fun onListenerConnected() {
         connected = this
+        NotificationTriage.init(applicationContext)
         NotificationDots.connected(this)
         VoipCalls.connected(this)
         changes.update { it + 1 }
@@ -65,6 +66,15 @@ class MediaListener : NotificationListenerService() {
         sbn: StatusBarNotification?,
         rankingMap: RankingMap?,
     ) {
+        if (sbn != null) {
+            NotificationTriage.init(applicationContext)
+            if (NotificationTriage.shouldAutoMute(sbn)) {
+                runCatching { cancelNotification(sbn.key) }
+                NotificationTriage.recordMuted()
+                changes.update { it + 1 }
+                return
+            }
+        }
         if (sbn != null && rankingMap != null) NotificationDots.posted(this, sbn, rankingMap)
         if (sbn != null) VoipCalls.posted(this, sbn)
         changes.update { it + 1 }
