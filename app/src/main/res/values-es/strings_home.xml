@@ -83,4 +83,8 @@
     <string name="home_find_widget">buscar un widget</string>
     <string name="home_no_app_widgets">ninguna app de este teléfono ofrece widgets</string>
     <string name="home_no_widget_matches">ningún widget coincide</string>
+    <string name="home_make_cover">cubierta</string>
+    <string name="home_make_folder">carpeta</string>
+    <string name="home_open_folder">abrir</string>
+    <string name="home_cover_named">cubierta de %1$s</string>
 </resources>

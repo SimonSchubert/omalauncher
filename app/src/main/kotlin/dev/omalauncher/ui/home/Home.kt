@@ -416,7 +416,8 @@ fun HomeScreen(
             locked = terminals.locked,
             onSelect = { state.editing = it },
             actions = { item ->
-                val app = (item as? Shortcut)?.component?.let { runtime.androidApps.pinned(it, item.profile) }
+                val primaryShortcut = (item as? Shortcut) ?: (item as? Folder)?.takeIf { it.cover }?.apps?.firstOrNull()
+                val app = primaryShortcut?.component?.let { runtime.androidApps.pinned(it, primaryShortcut.profile) }
                 val (menu, offered) =
                     offeredShortcuts(item.key) {
                         app?.let { shortcutMenu(runtime, it, page = { item.page }, onOpen = { arrange.folder = null }) }
@@ -446,6 +447,18 @@ fun HomeScreen(
                                     state.editing = null
                                     runtime.appWidgets.configure(activity, item.id, requestCode = 0)
                                 }
+                            }
+                        }
+                        if (item is Folder) {
+                            if (item.cover) {
+                                EditAction(stringResource(R.string.home_open_folder)) {
+                                    state.editing = null
+                                    arrange.folder = item.key
+                                }
+                            }
+                            EditAction(stringResource(if (item.cover) R.string.home_make_folder else R.string.home_make_cover)) {
+                                engine.shortcuts.setCover(item.key, !item.cover)
+                                state.editing = null
                             }
                         }
                         if (spec != null && !engine.isAgentWidget(spec)) {
@@ -647,7 +660,10 @@ private fun HomeTile(
                 arrange.folder = null
                 runtime.open(item)
             }
-            is Folder -> { -> arrange.folder = item.key }
+            is Folder -> { ->
+                val primary = item.apps.firstOrNull()
+                if (item.cover && primary != null) runtime.open(primary) else arrange.folder = item.key
+            }
             is AndroidWidget -> { -> }
         }
     var keyed by remember(item.key) { mutableStateOf(false) }
@@ -705,6 +721,7 @@ private fun HomeTile(
                 focused = highlighted,
                 modifier = tile,
                 onTap = open,
+                onSwipe = { arrange.folder = item.key },
                 dot = item.apps.any(runtime::hasDot),
             )
     }

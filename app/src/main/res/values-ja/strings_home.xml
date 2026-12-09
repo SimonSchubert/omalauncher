@@ -78,4 +78,8 @@
     <string name="home_find_widget">ウィジェットを探す</string>
     <string name="home_no_app_widgets">ウィジェットを提供するアプリがありません</string>
     <string name="home_no_widget_matches">一致するウィジェットがありません</string>
+    <string name="home_make_cover">カバー</string>
+    <string name="home_make_folder">フォルダ</string>
+    <string name="home_open_folder">開く</string>
+    <string name="home_cover_named">%1$s カバー</string>
 </resources>

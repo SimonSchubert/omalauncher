@@ -108,4 +108,8 @@
     <string name="home_find_widget">جستجوی ویجت</string>
     <string name="home_no_app_widgets">هیچ برنامه‌ای در این گوشی ویجت ارائه نمی‌دهد</string>
     <string name="home_no_widget_matches">ویجتی مطابقت ندارد</string>
+    <string name="home_make_cover">کاور</string>
+    <string name="home_make_folder">پوشه</string>
+    <string name="home_open_folder">باز کردن</string>
+    <string name="home_cover_named">کاور %1$s</string>
 </resources>

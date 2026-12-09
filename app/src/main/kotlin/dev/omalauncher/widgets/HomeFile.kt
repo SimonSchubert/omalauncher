@@ -19,6 +19,7 @@ data class FolderTile(
     val name: String?,
     val apps: List<String>,
     override val cell: Cell? = null,
+    val cover: Boolean = false,
 ) : Tile
 
 data class AndroidTile(
@@ -135,7 +136,10 @@ object HomeFile {
                 out["h"] = c.h.toDouble()
             }
         }
-        if (tile is FolderTile) out["apps"] = tile.apps
+        if (tile is FolderTile) {
+            if (tile.cover) out["cover"] = true
+            out["apps"] = tile.apps
+        }
         return out
     }
 
@@ -216,7 +220,7 @@ object HomeFile {
         val known =
             setOf(kind, "x", "y", "w", "h") +
                 when (kind) {
-                    "folder" -> setOf("apps")
+                    "folder" -> setOf("apps", "cover")
                     "android" -> setOf("id")
                     else -> emptySet()
                 }
@@ -237,7 +241,13 @@ object HomeFile {
             else -> {
                 val apps = (t["apps"] as? List<*>)?.filterIsInstance<String>()?.filter { it.isNotBlank() }.orEmpty()
                 if (t["apps"] !is List<*> || apps.size != (t["apps"] as List<*>).size) problems += "$where: apps takes a list of apps in quotes"
-                FolderTile(name.trim().ifEmpty { null }, apps, cell)
+                val cover =
+                    when (val c = t["cover"]) {
+                        null -> false
+                        is Boolean -> c
+                        else -> false.also { problems += "$where: cover takes true or false" }
+                    }
+                FolderTile(name.trim().ifEmpty { null }, apps, cell, cover)
             }
         }
     }

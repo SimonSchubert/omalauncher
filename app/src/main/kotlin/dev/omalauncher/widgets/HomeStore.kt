@@ -118,7 +118,7 @@ class HomeStore(
                         when (item) {
                             is WidgetItem -> WidgetTile(item.key, cell)
                             is Shortcut -> AppTile(fileKey(item.key), cell)
-                            is Folder -> FolderTile(item.name, item.apps.map { fileKey(it.key) }, cell)
+                            is Folder -> FolderTile(item.name, item.apps.map { fileKey(it.key) }, cell, item.cover)
                             is AndroidWidget -> AndroidTile(item.provider.flattenToShortString(), item.id, cell)
                         }
                     }
@@ -288,7 +288,7 @@ class HomeStore(
                                 val folder = first?.let { known[it] }?.folder ?: ("folder:" + System.currentTimeMillis().toString(36) + "-$i-$j")
                                 val members = tile.apps.mapNotNull { app(it, page, folder, at) }
                                 if (members.isEmpty()) return@forEachIndexed
-                                folders += FolderEntry(folder, page, tile.name)
+                                folders += FolderEntry(folder, page, tile.name, tile.cover)
                                 key = folder
                                 size = 1 to 1
                             }

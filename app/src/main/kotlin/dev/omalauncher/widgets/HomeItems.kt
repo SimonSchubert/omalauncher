@@ -56,6 +56,7 @@ data class Folder(
     override val page: Int,
     val apps: List<Shortcut>,
     val name: String? = null,
+    val cover: Boolean = false,
 ) : HomeItem {
     override val size get() = 1 to 1
     override val minSize get() = 1 to 1
@@ -83,6 +84,7 @@ data class FolderEntry(
     val key: String,
     val page: Int,
     val name: String? = null,
+    val cover: Boolean = false,
 )
 
 /** Folders are saved apart from the apps, so a launcher that predates them still reads its apps (each back on the grid on its own). */
@@ -99,18 +101,18 @@ class Shortcuts(
             items += array.mapObjects(::parse)
         }
         (Versioned.read(prefs.getString(FOLDERS, null), VERSION) as? JSONArray)?.let { array ->
-            folderEntries += array.mapObjects { FolderEntry(it.getString("key"), it.optInt("page", 1), it.optString("name").ifEmpty { null }) }
+            folderEntries += array.mapObjects { FolderEntry(it.getString("key"), it.optInt("page", 1), it.optString("name").ifEmpty { null }, it.optBoolean("cover", false)) }
         }
         val known = folderEntries.map { it.key }.toSet()
         for (i in items.indices) if (items[i].folder?.let { it !in known } == true) items[i] = items[i].copy(folder = null)
     }
 
     fun onGrid(screen: Screen = layout.screen): List<HomeItem> {
-        if (screen == Screen.MAIN) return items.filter { it.folder == null } + folderEntries.map { f -> Folder(f.key, f.page, items.filter { it.folder == f.key }, f.name) }
+        if (screen == Screen.MAIN) return items.filter { it.folder == null } + folderEntries.map { f -> Folder(f.key, f.page, items.filter { it.folder == f.key }, f.name, f.cover) }
         // Compose: reading it makes a page chosen on this screen recompute home's items.
         layout.pageStamp
         return items.filter { it.folder == null }.map { it.copy(page = layout.page(it.key, screen) ?: screen.fromMain(it.page)) } +
-            folderEntries.map { f -> Folder(f.key, layout.page(f.key, screen) ?: screen.fromMain(f.page), items.filter { it.folder == f.key }, f.name) }
+            folderEntries.map { f -> Folder(f.key, layout.page(f.key, screen) ?: screen.fromMain(f.page), items.filter { it.folder == f.key }, f.name, f.cover) }
     }
 
     fun group(
@@ -149,6 +151,16 @@ class Shortcuts(
         val i = folderEntries.indexOfFirst { it.key == key }
         if (i < 0) return
         folderEntries[i] = folderEntries[i].copy(name = name.trim().ifEmpty { null })
+        save()
+    }
+
+    fun setCover(
+        key: String,
+        cover: Boolean,
+    ) {
+        val i = folderEntries.indexOfFirst { it.key == key }
+        if (i < 0 || folderEntries[i].cover == cover) return
+        folderEntries[i] = folderEntries[i].copy(cover = cover)
         save()
     }
 
@@ -351,7 +363,15 @@ class Shortcuts(
             array.put(o)
         }
         val folders = JSONArray()
-        for (f in folderEntries) folders.put(JSONObject().put("key", f.key).put("page", f.page).putOpt("name", f.name))
+        for (f in folderEntries) {
+            folders.put(
+                JSONObject()
+                    .put("key", f.key)
+                    .put("page", f.page)
+                    .putOpt("name", f.name)
+                    .apply { if (f.cover) put("cover", true) },
+            )
+        }
         prefs.edit {
             putString(ITEMS, Versioned.write(VERSION, array))
             putString(FOLDERS, Versioned.write(VERSION, folders))

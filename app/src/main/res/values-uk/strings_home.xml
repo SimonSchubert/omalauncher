@@ -84,4 +84,8 @@
     <string name="home_find_widget">знайти віджет</string>
     <string name="home_no_app_widgets">жоден додаток на телефоні не пропонує віджетів</string>
     <string name="home_no_widget_matches">немає відповідних віджетів</string>
+    <string name="home_make_cover">обкладинка</string>
+    <string name="home_make_folder">тека</string>
+    <string name="home_open_folder">відкрити</string>
+    <string name="home_cover_named">обкладинка %1$s</string>
 </resources>

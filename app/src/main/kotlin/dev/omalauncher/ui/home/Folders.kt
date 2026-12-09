@@ -3,6 +3,8 @@ package dev.omalauncher.ui.home
 import androidx.compose.animation.core.animateIntOffsetAsState
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -28,13 +30,18 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.changedToUp
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.input.pointer.positionChange
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
@@ -59,6 +66,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import dev.omalauncher.widgets.Folder
 import dev.omalauncher.widgets.HomeItem
+import kotlin.math.abs
 import kotlin.math.ceil
 import kotlin.math.roundToInt
 import kotlin.math.sqrt
@@ -69,6 +77,72 @@ import dev.omalauncher.ui.TextSize
 import dev.omalauncher.ui.frame
 import dev.omalauncher.ui.holdsKeys
 
+internal fun Modifier.verticalSwipeOrTap(
+    key: Any,
+    swipeEnabled: Boolean,
+    onTap: () -> Unit,
+    onSwipe: () -> Unit,
+): Modifier =
+    if (!swipeEnabled) {
+        pointerInput(key) { detectTapGestures(onTap = { onTap() }) }
+    } else {
+        pointerInput(key) {
+            val threshold = 24.dp.toPx()
+            val slop = viewConfiguration.touchSlop
+            awaitEachGesture {
+                val down = awaitFirstDown(requireUnconsumed = false)
+                var dx = 0f
+                var dy = 0f
+                var moved = false
+                var swiped = false
+                while (true) {
+                    val event = awaitPointerEvent(PointerEventPass.Main)
+                    val change = event.changes.firstOrNull { it.id == down.id } ?: break
+                    if (change.isConsumed) break
+                    if (change.changedToUp()) {
+                        if (swiped) {
+                            change.consume()
+                        } else if (!moved) {
+                            change.consume()
+                            onTap()
+                        }
+                        break
+                    }
+                    val delta = change.positionChange()
+                    dx += delta.x
+                    dy += delta.y
+                    if (abs(dx) > slop || abs(dy) > slop) moved = true
+                    if (!swiped && abs(dy) >= threshold && abs(dy) > 0.67f * abs(dx)) {
+                        swiped = true
+                        change.consume()
+                        onSwipe()
+                    } else if (swiped) {
+                        change.consume()
+                    } else if (abs(dx) > slop && abs(dx) > abs(dy) * 1.5f) {
+                        break
+                    }
+                }
+            }
+        }
+    }
+
+@Composable
+internal fun Modifier.coverIndicator(show: Boolean): Modifier {
+    if (!show) return this
+    val fill = Palette.accent
+    val ring = Palette.background
+    return drawWithContent {
+        drawContent()
+        val r = size.width * 0.11f
+        val c1 = Offset(size.width * 0.84f, size.height * 0.84f)
+        val c2 = Offset(size.width * 0.66f, size.height * 0.88f)
+        drawCircle(ring, r * 1.35f, c2)
+        drawCircle(fill.copy(alpha = 0.7f), r * 0.85f, c2)
+        drawCircle(ring, r * 1.35f, c1)
+        drawCircle(fill, r, c1)
+    }
+}
+
 @Composable
 fun FolderTile(
     folder: Folder,
@@ -77,17 +151,56 @@ fun FolderTile(
     focused: Boolean,
     modifier: Modifier,
     onTap: () -> Unit,
+    onSwipe: () -> Unit = onTap,
     dot: Boolean = false,
 ) {
-    val spoken = folder.name?.let { stringResource(R.string.home_folder_named, it) } ?: stringResource(R.string.home_folder)
+    val primaryLabel = labels.firstOrNull().orEmpty()
+    val spoken =
+        if (folder.cover) {
+            stringResource(R.string.home_cover_named, folder.name ?: primaryLabel)
+        } else {
+            folder.name?.let { stringResource(R.string.home_folder_named, it) } ?: stringResource(R.string.home_folder)
+        }
     BoxWithConstraints(
         modifier
             .tileFrame(focused)
             .clearAndSetSemantics { contentDescription = spoken }
-            .pointerInput(folder.key) { detectTapGestures(onTap = { onTap() }) }
+            .verticalSwipeOrTap(folder.key to folder.cover, swipeEnabled = folder.cover, onTap = onTap, onSwipe = onSwipe)
             .padding(4.dp),
     ) {
         val showLabel = showsLabel()
+        if (folder.cover) {
+            val iconSize = tileIconSize(showLabel)
+            val mono = LauncherStyle.monochromeIcons
+            val bare = LauncherStyle.bareAppIcons
+            val bmp = icons.firstOrNull()
+            Column(
+                Modifier.fillMaxSize(),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
+            ) {
+                Box(Modifier.notificationDot(dot).coverIndicator(true)) {
+                    when {
+                        bare && (mono || bmp == null) ->
+                            IconBadge(iconSize) {
+                                if (bmp != null) {
+                                    Image(bmp, spoken, Modifier.size(iconSize * 0.75f), colorFilter = ColorFilter.tint(Palette.accent))
+                                } else {
+                                    BasicText(initials(primaryLabel), style = Mono.copy(color = Palette.accent, fontSize = (iconSize.value * 0.35f).sp))
+                                }
+                            }
+                        bmp != null ->
+                            Image(bmp, spoken, Modifier.size(iconSize), colorFilter = if (mono) ColorFilter.tint(Palette.accent) else null)
+                        else ->
+                            Box(Modifier.size(iconSize), contentAlignment = Alignment.Center) {
+                                BasicText(initials(primaryLabel), style = Mono.copy(color = Palette.accent, fontSize = (iconSize.value * 0.45f).sp))
+                            }
+                    }
+                }
+                if (showLabel) TileLabel(folder.name ?: primaryLabel)
+            }
+            return@BoxWithConstraints
+        }
         val badge = tileIconSize(showLabel, full = true)
         Column(
             Modifier.fillMaxSize(),

@@ -82,4 +82,8 @@
     <string name="home_find_widget">cerca un widget</string>
     <string name="home_no_app_widgets">nessuna app su questo telefono offre widget</string>
     <string name="home_no_widget_matches">nessun widget corrisponde</string>
+    <string name="home_make_cover">cover</string>
+    <string name="home_make_folder">cartella</string>
+    <string name="home_open_folder">apri</string>
+    <string name="home_cover_named">cover %1$s</string>
 </resources>

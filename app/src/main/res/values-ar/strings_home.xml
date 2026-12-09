@@ -116,4 +116,8 @@
     <string name="home_find_widget">ابحث عن ودجت</string>
     <string name="home_no_app_widgets">لا يقدم أي تطبيق على هذا الهاتف ودجت</string>
     <string name="home_no_widget_matches">لا يوجد ودجت مطابق</string>
+    <string name="home_make_cover">غلاف</string>
+    <string name="home_make_folder">مجلد</string>
+    <string name="home_open_folder">فتح</string>
+    <string name="home_cover_named">غلاف %1$s</string>
 </resources>

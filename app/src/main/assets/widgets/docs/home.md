@@ -21,6 +21,7 @@ tiles = [
   { widget = "50-memory.owl", x = 0, y = 0, w = 3, h = 4 },
   { app = "org.mozilla.firefox", x = 3, y = 0 },
   { folder = "Work", x = 4, y = 0, apps = ["com.slack", "linux:foot"] },
+  { folder = "Mail", cover = true, x = 5, y = 0, apps = ["com.google.android.gm", "com.microsoft.office.outlook"] },
   { widget = "20-fetch.owl" },   # no x and y: the first free spot, at its size:
   { android = "com.google.android.deskclock/com.android.alarmclock.DigitalAppWidgetProvider", id = 12, x = 0, y = 4, w = 4, h = 2 },
 ]

@@ -116,4 +116,12 @@
     <string name="home_no_app_widgets">no app on this phone offers a widget</string>
     <!-- No search results in the Android widget picker. -->
     <string name="home_no_widget_matches">no widget matches</string>
+    <!-- A folder\'s edit bar: turn a folder into a cover (tap launches first app, swipe opens folder). -->
+    <string name="home_make_cover">cover</string>
+    <!-- A cover\'s edit bar: turn a cover back into a normal folder. -->
+    <string name="home_make_folder">folder</string>
+    <!-- A cover\'s edit bar: open the cover\'s underlying folder. -->
+    <string name="home_open_folder">open</string>
+    <!-- Screen reader label for a cover tile. %1$s is the cover\'s primary app or folder name. -->
+    <string name="home_cover_named">%1$s cover</string>
 </resources>

@@ -79,4 +79,8 @@
     <string name="home_find_widget">cari widget</string>
     <string name="home_no_app_widgets">tidak ada aplikasi di ponsel ini yang menawarkan widget</string>
     <string name="home_no_widget_matches">tidak ada widget yang cocok</string>
+    <string name="home_make_cover">sampul</string>
+    <string name="home_make_folder">folder</string>
+    <string name="home_open_folder">buka</string>
+    <string name="home_cover_named">sampul %1$s</string>
 </resources>

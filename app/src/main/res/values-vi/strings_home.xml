@@ -106,4 +106,8 @@
     <string name="home_find_widget">tìm tiện ích</string>
     <string name="home_no_app_widgets">không có ứng dụng nào trên điện thoại này cung cấp tiện ích</string>
     <string name="home_no_widget_matches">không có tiện ích nào khớp</string>
+    <string name="home_make_cover">bìa</string>
+    <string name="home_make_folder">thư mục</string>
+    <string name="home_open_folder">mở</string>
+    <string name="home_cover_named">bìa %1$s</string>
 </resources>
