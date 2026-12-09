@@ -152,8 +152,9 @@ class MainActivity : ComponentActivity() {
         val nothingOpen =
             state.drawer.value == 0f && state.pulled == null && !state.homeMenuOpen && state.shared == null &&
                 state.sharing == null && runtime.widgets.openScreen == null && state.editing == null
-        if (!away && nothingOpen && intent.hasCategory(Intent.CATEGORY_HOME)) state.onHomeAgain()
-        if (!away && intent.hasCategory(Intent.CATEGORY_HOME)) {
+        val homePressed = !away && intent.hasCategory(Intent.CATEGORY_HOME)
+        if (homePressed && nothingOpen) state.onHomeAgain()
+        if (homePressed) {
             runtime.terminals.deactivate()
             currentFocus?.let {
                 getSystemService(InputMethodManager::class.java).hideSoftInputFromWindow(it.windowToken, 0)
