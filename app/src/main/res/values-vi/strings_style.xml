@@ -205,4 +205,5 @@
     <string name="gestures_store">thêm bảng trong cửa hàng</string>
     <string name="style_app_animation">hiệu ứng mở ứng dụng</string>
     <string name="gestures_share">chia sẻ</string>
+    <string name="gestures_app_drawer">danh sách ứng dụng</string>
 </resources>

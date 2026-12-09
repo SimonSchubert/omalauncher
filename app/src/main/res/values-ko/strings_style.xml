@@ -205,4 +205,5 @@
     <string name="gestures_store">스토어에서 패널 더 보기</string>
     <string name="style_app_animation">앱 열기 애니메이션</string>
     <string name="gestures_share">공유</string>
+    <string name="gestures_app_drawer">앱 서랍</string>
 </resources>

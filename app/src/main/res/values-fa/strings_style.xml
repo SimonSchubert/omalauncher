@@ -207,4 +207,5 @@
     <string name="gestures_store">پنل‌های بیشتر در فروشگاه</string>
     <string name="style_app_animation">انیمیشن باز شدن برنامه‌ها</string>
     <string name="gestures_share">هم‌رسانی</string>
+    <string name="gestures_app_drawer">کشوی برنامه‌ها</string>
 </resources>
