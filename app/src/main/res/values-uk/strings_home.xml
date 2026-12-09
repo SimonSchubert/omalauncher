@@ -88,4 +88,11 @@
     <string name="home_make_folder">тека</string>
     <string name="home_open_folder">відкрити</string>
     <string name="home_cover_named">обкладинка %1$s</string>
+    <string name="home_widget_stack">стопка віджетів</string>
+    <string name="home_stack_add">+ віджет</string>
+    <string name="home_stack_manage">керувати</string>
+    <string name="home_make_stack">у стопку</string>
+    <string name="home_stack_empty">торкніться, щоб додати віджет</string>
+    <string name="home_widget_tap_to_bind">торкніться для підключення</string>
+    <string name="home_stack_add_owl">+ owl віджет</string>
 </resources>

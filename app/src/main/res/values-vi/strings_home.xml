@@ -110,4 +110,11 @@
     <string name="home_make_folder">thư mục</string>
     <string name="home_open_folder">mở</string>
     <string name="home_cover_named">bìa %1$s</string>
+    <string name="home_widget_stack">ngăn xếp tiện ích</string>
+    <string name="home_stack_add">+ tiện ích</string>
+    <string name="home_stack_manage">quản lý</string>
+    <string name="home_make_stack">xếp chồng</string>
+    <string name="home_stack_empty">chạm để thêm tiện ích</string>
+    <string name="home_widget_tap_to_bind">chạm để kết nối</string>
+    <string name="home_stack_add_owl">+ tiện ích owl</string>
 </resources>

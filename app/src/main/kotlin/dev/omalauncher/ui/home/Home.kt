@@ -23,8 +23,10 @@ import dev.omalauncher.widgets.Folder
 import dev.omalauncher.widgets.HomeItem
 import dev.omalauncher.widgets.Screen
 import dev.omalauncher.widgets.Shortcut
+import dev.omalauncher.widgets.StackEntry
 import dev.omalauncher.widgets.WidgetItem
 import dev.omalauncher.widgets.WidgetSpec
+import dev.omalauncher.widgets.WidgetStack
 import dev.omalauncher.widgets.app
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -84,6 +86,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.res.stringResource
+import dev.omalauncher.AddWidgetActivity
 import dev.omalauncher.R
 import dev.omalauncher.system.ScreenLock
 import dev.omalauncher.Runtime
@@ -285,6 +288,7 @@ fun HomeScreen(
             is WidgetItem -> engine.removeWidget(item.spec)
             is Shortcut, is Folder -> engine.shortcuts.remove(item.key)
             is AndroidWidget -> engine.androidWidgets.remove(item.key)
+            is WidgetStack -> engine.widgetStacks.remove(item.key)
         }
         engine.layout.remove(item.key)
     }
@@ -441,12 +445,78 @@ fun HomeScreen(
                         }
                         if (item is AndroidWidget) {
                             val activity = LocalActivity.current
-                            val info = remember(item.id) { runtime.appWidgets.info(item.id) }
+                            val info = remember(item.id) { if (item.id >= 0) runtime.appWidgets.info(item.id) else null }
                             if (activity != null && info != null && runtime.appWidgets.reconfigurable(info)) {
                                 EditAction(stringResource(R.string.home_widget_settings)) {
                                     state.editing = null
                                     runtime.appWidgets.configure(activity, item.id, requestCode = 0)
                                 }
+                            }
+                            EditAction(stringResource(R.string.home_make_stack)) {
+                                state.editing = null
+                                val cells = Screen.entries.mapNotNull { s -> engine.layout.cell(item.key, s)?.let { s to it } }
+                                val pages = Screen.entries.filter { it != Screen.MAIN }.mapNotNull { s -> engine.layout.page(item.key, s)?.let { s to it } }
+                                val detached = engine.androidWidgets.detach(item.key) ?: return@EditAction
+                                val stack =
+                                    engine.widgetStacks.create(
+                                        page = detached.page,
+                                        entries = listOf(StackEntry.Android(detached.id, detached.provider, detached.label)),
+                                        size = detached.size.first.coerceAtLeast(2) to detached.size.second.coerceAtLeast(2),
+                                    )
+                                for ((s, c) in cells) engine.layout.set(stack.key, c, s)
+                                for ((s, p) in pages) engine.layout.setPage(stack.key, p, s)
+                                engine.layout.save()
+                            }
+                        }
+                        if (item is WidgetItem && !item.isFace) {
+                            EditAction(stringResource(R.string.home_make_stack)) {
+                                state.editing = null
+                                val cells = Screen.entries.mapNotNull { s -> engine.layout.cell(item.key, s)?.let { s to it } }
+                                val pages = Screen.entries.filter { it != Screen.MAIN }.mapNotNull { s -> engine.layout.page(item.key, s)?.let { s to it } }
+                                val size =
+                                    cells.firstOrNull { it.first == Screen.MAIN }?.second?.let { it.w to it.h }
+                                        ?: item.size
+                                        ?: (3 to 2)
+                                val stack =
+                                    engine.widgetStacks.create(
+                                        page = item.page,
+                                        entries = listOf(StackEntry.Owl(item.spec.file.name)),
+                                        size = size.first.coerceAtLeast(2) to size.second.coerceAtLeast(2),
+                                    )
+                                for ((s, c) in cells) engine.layout.set(stack.key, c, s)
+                                for ((s, p) in pages) engine.layout.setPage(stack.key, p, s)
+                                engine.layout.save()
+                                state.managingStackPickOwl = false
+                                state.managingStack = stack.key
+                            }
+                        }
+                        if (item is WidgetStack) {
+                            val context = LocalContext.current
+                            EditAction(stringResource(R.string.home_stack_add)) {
+                                state.editing = null
+                                state.pickingWidget =
+                                    WidgetPick(
+                                        onPick = { info ->
+                                            AddWidgetActivity.bind(context, info.provider) { bound ->
+                                                if (bound != null) {
+                                                    engine.widgetStacks.addEntry(
+                                                        item.key,
+                                                        StackEntry.Android(bound.first, bound.second.provider, runtime.appWidgets.label(bound.second)),
+                                                    )
+                                                }
+                                            }
+                                        },
+                                    )
+                            }
+                            EditAction(stringResource(R.string.home_stack_add_owl)) {
+                                state.editing = null
+                                state.managingStackPickOwl = true
+                                state.managingStack = item.key
+                            }
+                            EditAction(stringResource(R.string.home_stack_manage)) {
+                                state.editing = null
+                                state.managingStackPickOwl = false
+                                state.managingStack = item.key
                             }
                         }
                         if (item is Folder) {
@@ -664,7 +734,7 @@ private fun HomeTile(
                 val primary = item.apps.firstOrNull()
                 if (item.cover && primary != null) runtime.open(primary) else arrange.folder = item.key
             }
-            is AndroidWidget -> { -> }
+            is AndroidWidget, is WidgetStack -> { -> }
         }
     var keyed by remember(item.key) { mutableStateOf(false) }
     val inside = remember(item.key) { FocusRequester() }
@@ -712,7 +782,24 @@ private fun HomeTile(
                 clone = runtime.androidApps.cloned(item.profile),
                 dot = runtime.hasDot(item),
             )
-        is AndroidWidget -> AppWidgetTile(item, runtime.appWidgets, highlighted, tile)
+        is AndroidWidget ->
+            AppWidgetTile(
+                widget = item,
+                catalog = runtime.appWidgets,
+                focused = highlighted,
+                modifier = tile,
+                onBind = { newId, label -> engine.androidWidgets.rebind(item.key, newId, label) },
+            )
+        is WidgetStack ->
+            WidgetStackTile(
+                stack = item,
+                runtime = runtime,
+                state = state,
+                turned = turned,
+                linuxState = linuxState,
+                focused = highlighted,
+                modifier = tile,
+            )
         is Folder ->
             FolderTile(
                 folder = item,

@@ -21,6 +21,7 @@ class HomeStore(
     private val layout get() = engine.layout
     private val shortcuts get() = engine.shortcuts
     private val androidWidgets get() = engine.androidWidgets
+    private val widgetStacks get() = engine.widgetStacks
 
     /** Keys this launcher doesn't know are written back as they were. */
     private var table: Map<String, Any> = emptyMap()
@@ -120,6 +121,7 @@ class HomeStore(
                             is Shortcut -> AppTile(fileKey(item.key), cell)
                             is Folder -> FolderTile(item.name, item.apps.map { fileKey(it.key) }, cell, item.cover)
                             is AndroidWidget -> AndroidTile(item.provider.flattenToShortString(), item.id, cell)
+                            is WidgetStack -> StackTile(item.id, cell)
                         }
                     }
             if (tiles.isNotEmpty()) pages += TilePage(tiles)
@@ -151,10 +153,11 @@ class HomeStore(
                     is AppTile -> shortcutKey(tile.app)
                     is FolderTile -> tile.apps.firstNotNullOfOrNull(::shortcutKey)?.let { first -> shortcuts.items.firstOrNull { it.key == first }?.folder }
                     is AndroidTile -> AndroidWidget.keyOf(tile.id)
+                    is StackTile -> WidgetStack.keyOf(tile.id)
                 }
             val item = key?.let(onHome::get)
             return when {
-                item == null -> null.also { problems += "$where: ${(tile as? WidgetTile)?.file ?: (tile as? AppTile)?.app ?: (tile as? AndroidTile)?.let { "Android widget ${it.id}" } ?: "the folder"} isn't on home; the pages at the top put things on home" }
+                item == null -> null.also { problems += "$where: ${(tile as? WidgetTile)?.file ?: (tile as? AppTile)?.app ?: (tile as? AndroidTile)?.let { "Android widget ${it.id}" } ?: (tile as? StackTile)?.let { "stack ${it.id}" } ?: "the folder"} isn't on home; the pages at the top put things on home" }
                 !placed.add(item.key) -> null.also { problems += "$where: ${item.key} is on this screen already; left out here" }
                 else -> item
             }
@@ -206,6 +209,8 @@ class HomeStore(
         val widgets = ArrayList<Pair<WidgetSpec, Int>>()
         val androids = ArrayList<Pair<AndroidWidget, Int>>()
         val bound = androidWidgets.items.associateBy { it.id }
+        val stacks = ArrayList<Pair<WidgetStack, Int>>()
+        val knownStacks = widgetStacks.items.associateBy { it.id }
         val apps = ArrayList<Shortcut>()
         val folders = ArrayList<FolderEntry>()
         val cells = HashMap<String, Cell?>()
@@ -283,6 +288,20 @@ class HomeStore(
                                 key = widget.key
                                 size = layout.cell(key, Screen.MAIN)?.let { it.w to it.h } ?: widget.size
                             }
+                            is StackTile -> {
+                                val stack = knownStacks[tile.id]
+                                if (stack == null) {
+                                    problems += "$at: no widget stack ${tile.id} on home"
+                                    return@forEachIndexed
+                                }
+                                if (!placed.add(stack.key)) {
+                                    problems += "$at: widget stack ${tile.id} is on home already; left out here"
+                                    return@forEachIndexed
+                                }
+                                stacks += stack to page
+                                key = stack.key
+                                size = layout.cell(key, Screen.MAIN)?.let { it.w to it.h } ?: stack.size
+                            }
                             is FolderTile -> {
                                 val first = tile.apps.firstNotNullOfOrNull(::shortcutKey)
                                 val folder = first?.let { known[it] }?.folder ?: ("folder:" + System.currentTimeMillis().toString(36) + "-$i-$j")
@@ -294,7 +313,7 @@ class HomeStore(
                             }
                         }
                         if (key in cells) return@forEachIndexed
-                        cells[key] = cell(tile.cell, size, file.columns, cols, tile is WidgetTile || tile is AndroidTile, taken, at, problems)
+                        cells[key] = cell(tile.cell, size, file.columns, cols, tile is WidgetTile || tile is AndroidTile || tile is StackTile, taken, at, problems)
                     }
                 }
             }
@@ -304,6 +323,7 @@ class HomeStore(
         try {
             for ((spec, page) in widgets) if (layout.page(spec.file.name, Screen.MAIN) != page) engine.moveToPage(WidgetItem(spec), page, Screen.MAIN)
             for ((widget, page) in androids) if (widget.page != page) androidWidgets.move(widget.key, page, Screen.MAIN)
+            for ((stack, page) in stacks) if (stack.page != page) widgetStacks.move(stack.key, page, Screen.MAIN)
             shortcuts.replace(apps, folders)
             for ((key, cell) in cells) if (cell == null) layout.clearCell(key, Screen.MAIN) else layout.set(key, cell, Screen.MAIN)
             layout.save()
@@ -318,7 +338,12 @@ class HomeStore(
         screen: Screen,
         specs: Map<String, WidgetSpec>,
         cols: Int,
-    ): Pair<Int, Int> = layout.cell(key, screen)?.let { it.w to it.h } ?: specs[key]?.size ?: androidWidgets.items.firstOrNull { it.key == key }?.size ?: (cols / 2 to 3)
+    ): Pair<Int, Int> =
+        layout.cell(key, screen)?.let { it.w to it.h }
+            ?: specs[key]?.size
+            ?: androidWidgets.items.firstOrNull { it.key == key }?.size
+            ?: widgetStacks.items.firstOrNull { it.key == key }?.size
+            ?: (cols / 2 to 3)
 
     private fun cell(
         cell: Cell?,

@@ -28,6 +28,11 @@ data class AndroidTile(
     override val cell: Cell? = null,
 ) : Tile
 
+data class StackTile(
+    val id: String,
+    override val cell: Cell? = null,
+) : Tile
+
 sealed interface PageEntry
 
 data class FacePage(
@@ -127,11 +132,12 @@ object HomeFile {
                 out["android"] = tile.provider
                 out["id"] = tile.id.toDouble()
             }
+            is StackTile -> out["stack"] = tile.id
         }
         tile.cell?.let { c ->
             out["x"] = c.x.toDouble()
             out["y"] = c.y.toDouble()
-            if (tile is WidgetTile || tile is AndroidTile) {
+            if (tile is WidgetTile || tile is AndroidTile || tile is StackTile) {
                 out["w"] = c.w.toDouble()
                 out["h"] = c.h.toDouble()
             }
@@ -211,9 +217,9 @@ object HomeFile {
             problems += "$where: write a tile as { widget = \"…\" }, { app = \"…\" }, { folder = \"…\", apps = [...] } or { android = \"…\", id = n }"
             return null
         }
-        val kinds = listOf("widget", "app", "folder", "android").filter { it in t }
+        val kinds = listOf("widget", "app", "folder", "android", "stack").filter { it in t }
         if (kinds.size != 1) {
-            problems += "$where: a tile is one of widget, app, folder or android"
+            problems += "$where: a tile is one of widget, app, folder, android or stack"
             return null
         }
         val kind = kinds[0]
@@ -230,10 +236,11 @@ object HomeFile {
             problems += "$where: $kind takes a name in quotes"
             return null
         }
-        val cell = cell(t, kind == "widget" || kind == "android", where, problems)
+        val cell = cell(t, kind == "widget" || kind == "android" || kind == "stack", where, problems)
         return when (kind) {
             "widget" -> WidgetTile(name, cell)
             "app" -> AppTile(name, cell)
+            "stack" -> StackTile(name, cell)
             "android" -> {
                 val id = t["id"]?.let(::whole)
                 if (id == null) null.also { problems += "$where: id takes the whole number Android gave the widget" } else AndroidTile(name, id, cell)

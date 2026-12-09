@@ -18,6 +18,7 @@ class HomeFileTest {
                         FolderTile("Work", listOf("com.slack", "linux:foot"), Cell(4, 0, 1, 1)),
                         FolderTile("Mail", listOf("com.mail", "com.chat"), Cell(5, 0, 1, 1), cover = true),
                         AndroidTile("com.example/.ClockWidget", 12, Cell(0, 4, 4, 2)),
+                        StackTile("s1", Cell(0, 6, 5, 3)),
                     ),
                 ),
                 TilePage(listOf(WidgetTile("60-owl.owl", Cell(0, 0, 6, 3)))),
@@ -33,7 +34,7 @@ class HomeFileTest {
 
     private fun unsized(t: Tile) =
         when (t) {
-            is WidgetTile, is AndroidTile -> t
+            is WidgetTile, is AndroidTile, is StackTile -> t
             is AppTile -> t.copy(cell = t.cell?.copy(w = 0, h = 0))
             is FolderTile -> t.copy(cell = t.cell?.copy(w = 0, h = 0))
         }

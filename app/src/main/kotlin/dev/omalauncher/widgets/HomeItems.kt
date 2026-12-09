@@ -80,6 +80,35 @@ data class AndroidWidget(
     }
 }
 
+sealed interface StackEntry {
+    data class Android(
+        val id: Int,
+        val provider: ComponentName,
+        val label: String,
+    ) : StackEntry
+
+    data class Owl(
+        val file: String,
+    ) : StackEntry
+}
+
+data class WidgetStack(
+    val id: String,
+    override val page: Int,
+    val items: List<StackEntry>,
+    val active: Int = 0,
+    override val size: Pair<Int, Int> = 4 to 2,
+    override val minSize: Pair<Int, Int> = 2 to 2,
+) : HomeItem {
+    override val key get() = keyOf(id)
+
+    companion object {
+        const val PREFIX = "stack:"
+
+        fun keyOf(id: String) = PREFIX + id
+    }
+}
+
 data class FolderEntry(
     val key: String,
     val page: Int,
@@ -413,7 +442,7 @@ class AndroidWidgets(
         }
     }
 
-    val ids get() = items.map { it.id }.toSet()
+    val ids get() = items.map { it.id }.filter { it >= 0 }.toSet()
 
     fun onGrid(screen: Screen = layout.screen): List<AndroidWidget> {
         if (screen == Screen.MAIN) return items.toList()
@@ -452,7 +481,43 @@ class AndroidWidgets(
         val widget = items.firstOrNull { it.key == key } ?: return
         items.remove(widget)
         layout.remove(key)
-        onDelete(widget.id)
+        if (widget.id >= 0) onDelete(widget.id)
+        save()
+    }
+
+    fun rebind(
+        oldKey: String,
+        newId: Int,
+        label: String,
+    ) {
+        val i = items.indexOfFirst { it.key == oldKey }
+        if (i < 0) return
+        val old = items[i]
+        val updated = old.copy(id = newId, label = label)
+        for (screen in Screen.entries) {
+            layout.cell(oldKey, screen)?.let { layout.set(updated.key, it, screen) }
+            if (screen != Screen.MAIN) layout.page(oldKey, screen)?.let { layout.setPage(updated.key, it, screen) }
+        }
+        layout.remove(oldKey)
+        items[i] = updated
+        save()
+    }
+
+    fun detach(key: String): AndroidWidget? {
+        val widget = items.firstOrNull { it.key == key } ?: return null
+        items.remove(widget)
+        layout.remove(key)
+        save()
+        return widget
+    }
+
+    fun replaceAll(widgets: List<AndroidWidget>) {
+        val keep = widgets.mapTo(HashSet()) { it.id }
+        items.filter { it.id >= 0 && it.id !in keep }.forEach { onDelete(it.id) }
+        val keepKeys = widgets.mapTo(HashSet()) { it.key }
+        items.filter { it.key !in keepKeys }.forEach { layout.remove(it.key) }
+        items.clear()
+        items += widgets
         save()
     }
 
@@ -474,6 +539,243 @@ class AndroidWidgets(
         prefs.edit { putString(ITEMS, Versioned.write(VERSION, array)) }
         onSave()
     }
+
+    var onSave: () -> Unit = {}
+
+    var onDelete: (Int) -> Unit = {}
+
+    private companion object {
+        const val ITEMS = "items"
+        const val VERSION = 1
+    }
+}
+
+class WidgetStacks(
+    context: Context,
+    private val layout: WidgetLayout,
+) {
+    private val prefs = context.getSharedPreferences("widget_stacks", Context.MODE_PRIVATE)
+    val items = mutableStateListOf<WidgetStack>()
+
+    init {
+        (Versioned.read(prefs.getString(ITEMS, null), VERSION) as? JSONArray)?.let { array ->
+            items += array.mapObjects(::parseStack)
+        }
+    }
+
+    val androidIds: Set<Int>
+        get() = items.flatMap { it.items }.filterIsInstance<StackEntry.Android>().map { it.id }.filter { it >= 0 }.toSet()
+
+    fun containsOwl(file: String): Boolean = items.any { s -> s.items.any { it is StackEntry.Owl && it.file == file } }
+
+    fun pageOfOwl(file: String): Int? = items.firstOrNull { s -> s.items.any { it is StackEntry.Owl && it.file == file } }?.page
+
+    fun onGrid(screen: Screen = layout.screen): List<WidgetStack> {
+        if (screen == Screen.MAIN) return items.toList()
+        // Compose: reading it makes a page chosen on this screen recompute home's items.
+        layout.pageStamp
+        return items.map { it.copy(page = layout.page(it.key, screen) ?: screen.fromMain(it.page)) }
+    }
+
+    fun create(
+        page: Int,
+        entries: List<StackEntry>,
+        size: Pair<Int, Int>,
+        active: Int = 0,
+        id: String = System.currentTimeMillis().toString(36),
+    ): WidgetStack {
+        val safeActive = if (entries.isEmpty()) 0 else active.floorMod(entries.size)
+        val stack = WidgetStack(id, page, entries, safeActive, size)
+        add(stack)
+        return stack
+    }
+
+    fun add(stack: WidgetStack) {
+        items.removeAll { it.id == stack.id }
+        if (layout.screen == Screen.MAIN) {
+            items += stack
+        } else {
+            items += stack.copy(page = 1)
+            layout.setPage(stack.key, stack.page)
+        }
+        save()
+    }
+
+    fun addEntry(
+        stackKey: String,
+        entry: StackEntry,
+    ) {
+        val i = items.indexOfFirst { it.key == stackKey }
+        if (i < 0) return
+        val cur = items[i]
+        val next = cur.items + entry
+        items[i] = cur.copy(items = next, active = next.lastIndex)
+        save()
+    }
+
+    fun bindPending(
+        stackKey: String,
+        index: Int,
+        newId: Int,
+        label: String,
+    ) {
+        val i = items.indexOfFirst { it.key == stackKey }
+        if (i < 0) return
+        val cur = items[i]
+        val entry = cur.items.getOrNull(index) as? StackEntry.Android ?: return
+        val next = cur.items.toMutableList()
+        next[index] = entry.copy(id = newId, label = label)
+        items[i] = cur.copy(items = next)
+        save()
+    }
+
+    fun removeEntry(
+        stackKey: String,
+        index: Int,
+    ) {
+        val i = items.indexOfFirst { it.key == stackKey }
+        if (i < 0) return
+        val cur = items[i]
+        val entry = cur.items.getOrNull(index) ?: return
+        if (entry is StackEntry.Android && entry.id >= 0) onDelete(entry.id)
+        val next = cur.items.filterIndexed { idx, _ -> idx != index }
+        val active = if (next.isEmpty()) 0 else cur.active.coerceIn(0, next.lastIndex)
+        items[i] = cur.copy(items = next, active = active)
+        save()
+    }
+
+    fun moveEntry(
+        stackKey: String,
+        from: Int,
+        to: Int,
+    ) {
+        val i = items.indexOfFirst { it.key == stackKey }
+        if (i < 0) return
+        val cur = items[i]
+        if (from !in cur.items.indices || to !in cur.items.indices || from == to) return
+        val next = cur.items.toMutableList()
+        val moved = next.removeAt(from)
+        next.add(to, moved)
+        items[i] = cur.copy(items = next, active = to)
+        save()
+    }
+
+    fun setActive(
+        stackKey: String,
+        index: Int,
+    ) {
+        val i = items.indexOfFirst { it.key == stackKey }
+        if (i < 0) return
+        val cur = items[i]
+        if (cur.items.isEmpty()) return
+        val safe = index.floorMod(cur.items.size)
+        if (cur.active == safe) return
+        items[i] = cur.copy(active = safe)
+        save()
+    }
+
+    fun move(
+        key: String,
+        page: Int,
+        screen: Screen = layout.screen,
+    ) {
+        if (screen != Screen.MAIN) {
+            layout.setPage(key, page, screen)
+            return
+        }
+        val i = items.indexOfFirst { it.key == key }
+        if (i < 0) return
+        items[i] = items[i].copy(page = page)
+        save()
+    }
+
+    fun remove(key: String) {
+        val stack = items.firstOrNull { it.key == key } ?: return
+        items.remove(stack)
+        layout.remove(key)
+        stack.items.filterIsInstance<StackEntry.Android>().filter { it.id >= 0 }.forEach { onDelete(it.id) }
+        save()
+    }
+
+    fun replaceAll(stacks: List<WidgetStack>) {
+        val keepIds = stacks.flatMap { it.items }.filterIsInstance<StackEntry.Android>().map { it.id }.filter { it >= 0 }.toSet()
+        androidIds.filter { it !in keepIds }.forEach { onDelete(it) }
+        val keepKeys = stacks.mapTo(HashSet()) { it.key }
+        items.filter { it.key !in keepKeys }.forEach { layout.remove(it.key) }
+        items.clear()
+        items += stacks
+        save()
+    }
+
+    private fun parseStack(o: JSONObject): WidgetStack {
+        val entries = ArrayList<StackEntry>()
+        o.optJSONArray("entries")?.let { arr ->
+            for (j in 0 until arr.length()) {
+                val e = arr.optJSONObject(j) ?: continue
+                when (e.optString("kind")) {
+                    "owl" -> e.optString("file").takeIf { it.isNotEmpty() }?.let { entries += StackEntry.Owl(it) }
+                    else ->
+                        ComponentName.unflattenFromString(e.optString("provider"))?.let { provider ->
+                            entries +=
+                                StackEntry.Android(
+                                    id = e.optInt("id", -1),
+                                    provider = provider,
+                                    label = e.optString("label").ifEmpty { provider.shortClassName.substringAfterLast('.') },
+                                )
+                        }
+                }
+            }
+        }
+        val active = if (entries.isEmpty()) 0 else o.optInt("active", 0).floorMod(entries.size)
+        return WidgetStack(
+            id = o.getString("id"),
+            page = o.optInt("page", 1),
+            items = entries,
+            active = active,
+            size = o.optInt("w", 4) to o.optInt("h", 2),
+            minSize = o.optInt("minW", 2) to o.optInt("minH", 2),
+        )
+    }
+
+    private fun save() {
+        val array = JSONArray()
+        for (s in items) {
+            val entries = JSONArray()
+            for (e in s.items) {
+                when (e) {
+                    is StackEntry.Android ->
+                        entries.put(
+                            JSONObject()
+                                .put("kind", "android")
+                                .put("id", e.id)
+                                .put("provider", e.provider.flattenToString())
+                                .put("label", e.label),
+                        )
+                    is StackEntry.Owl ->
+                        entries.put(
+                            JSONObject()
+                                .put("kind", "owl")
+                                .put("file", e.file),
+                        )
+                }
+            }
+            array.put(
+                JSONObject()
+                    .put("id", s.id)
+                    .put("page", s.page)
+                    .put("active", s.active)
+                    .put("w", s.size.first)
+                    .put("h", s.size.second)
+                    .put("minW", s.minSize.first)
+                    .put("minH", s.minSize.second)
+                    .put("entries", entries),
+            )
+        }
+        prefs.edit { putString(ITEMS, Versioned.write(VERSION, array)) }
+        onSave()
+    }
+
+    private fun Int.floorMod(size: Int): Int = ((this % size) + size) % size
 
     var onSave: () -> Unit = {}
 

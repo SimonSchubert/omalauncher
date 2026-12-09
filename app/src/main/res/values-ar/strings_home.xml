@@ -120,4 +120,11 @@
     <string name="home_make_folder">مجلد</string>
     <string name="home_open_folder">فتح</string>
     <string name="home_cover_named">غلاف %1$s</string>
+    <string name="home_widget_stack">مجموعة ودجات</string>
+    <string name="home_stack_add">+ ودجت</string>
+    <string name="home_stack_manage">إدارة</string>
+    <string name="home_make_stack">تكديس</string>
+    <string name="home_stack_empty">اضغط لإضافة ودجت</string>
+    <string name="home_widget_tap_to_bind">اضغط للربط</string>
+    <string name="home_stack_add_owl">+ ودجت owl</string>
 </resources>

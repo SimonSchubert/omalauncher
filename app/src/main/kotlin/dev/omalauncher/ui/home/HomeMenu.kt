@@ -22,9 +22,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import dev.omalauncher.AddWidgetActivity
 import dev.omalauncher.R
 import dev.omalauncher.Runtime
+import dev.omalauncher.widgets.StackEntry
 import dev.omalauncher.widgets.lang.OwlKind
 import dev.omalauncher.widgets.newOwlCommand
 import kotlinx.coroutines.launch
@@ -77,6 +80,7 @@ fun HomeMenu(
 ) {
     if (!state.homeMenuOpen) return
     val engine = runtime.widgets
+    val context = LocalContext.current
     val agent = runtime.agents.default
     val linux = linuxPhase(runtime) == LinuxPhase.Installed
     val scope = rememberCoroutineScope()
@@ -116,6 +120,27 @@ fun HomeMenu(
         MenuItem(stringResource(R.string.home_android_widgets)) {
             state.homeMenuOpen = false
             state.pickingWidget = WidgetPick()
+        }
+        MenuItem(stringResource(R.string.home_widget_stack)) {
+            state.homeMenuOpen = false
+            val page = state.currentPage
+            state.pickingWidget =
+                WidgetPick(
+                    onPick = { info ->
+                        AddWidgetActivity.bind(context, info.provider) { bound ->
+                            if (bound != null) {
+                                val size = runtime.appWidgets.item(bound.first, bound.second, page, engine.layout).size
+                                val w = size.first.coerceAtLeast(2)
+                                val h = size.second.coerceAtLeast(2)
+                                engine.widgetStacks.create(
+                                    page = page,
+                                    entries = listOf(StackEntry.Android(bound.first, bound.second.provider, runtime.appWidgets.label(bound.second))),
+                                    size = w to h,
+                                )
+                            }
+                        }
+                    },
+                )
         }
         Box(Modifier.padding(horizontal = 12.dp, vertical = 10.dp)) {
             ThemeStrip(

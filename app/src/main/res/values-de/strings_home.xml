@@ -85,4 +85,11 @@
     <string name="home_make_folder">ordner</string>
     <string name="home_open_folder">öffnen</string>
     <string name="home_cover_named">%1$s-cover</string>
+    <string name="home_widget_stack">widget-stapel</string>
+    <string name="home_stack_add">+ widget</string>
+    <string name="home_stack_manage">verwalten</string>
+    <string name="home_make_stack">stapeln</string>
+    <string name="home_stack_empty">tippen für ein widget</string>
+    <string name="home_widget_tap_to_bind">zum verbinden tippen</string>
+    <string name="home_stack_add_owl">+ owl-widget</string>
 </resources>

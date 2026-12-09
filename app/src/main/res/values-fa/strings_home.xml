@@ -112,4 +112,11 @@
     <string name="home_make_folder">پوشه</string>
     <string name="home_open_folder">باز کردن</string>
     <string name="home_cover_named">کاور %1$s</string>
+    <string name="home_widget_stack">دسته ویجت</string>
+    <string name="home_stack_add">+ ویجت</string>
+    <string name="home_stack_manage">مدیریت</string>
+    <string name="home_make_stack">دسته‌بندی</string>
+    <string name="home_stack_empty">برای افزودن ویجت ضربه بزنید</string>
+    <string name="home_widget_tap_to_bind">برای اتصال ضربه بزنید</string>
+    <string name="home_stack_add_owl">+ ویجت owl</string>
 </resources>

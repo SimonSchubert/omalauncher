@@ -86,4 +86,11 @@
     <string name="home_make_folder">cartella</string>
     <string name="home_open_folder">apri</string>
     <string name="home_cover_named">cover %1$s</string>
+    <string name="home_widget_stack">pila di widget</string>
+    <string name="home_stack_add">+ widget</string>
+    <string name="home_stack_manage">gestisci</string>
+    <string name="home_make_stack">impila</string>
+    <string name="home_stack_empty">tocca per aggiungere un widget</string>
+    <string name="home_widget_tap_to_bind">tocca per collegare</string>
+    <string name="home_stack_add_owl">+ widget owl</string>
 </resources>
