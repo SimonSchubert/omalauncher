@@ -174,4 +174,5 @@
     <string name="gestures_store">больше панелей в магазине</string>
     <string name="style_app_animation">анимация открытия приложений</string>
     <string name="gestures_share">поделиться</string>
+    <string name="gestures_app_drawer">список приложений</string>
 </resources>
