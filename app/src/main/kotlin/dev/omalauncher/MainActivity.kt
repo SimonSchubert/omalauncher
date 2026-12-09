@@ -150,7 +150,7 @@ class MainActivity : ComponentActivity() {
         super.onNewIntent(intent)
         val nothingOpen =
             state.drawer.value == 0f && state.pulled == null && !state.homeMenuOpen && state.shared == null &&
-                state.sharing == null && runtime.widgets.openScreen == null && state.editing == null
+                state.sharing == null && state.pickingWidget == null && state.managingStack == null && runtime.widgets.openScreen == null && state.editing == null
         if (!away && nothingOpen && intent.hasCategory(Intent.CATEGORY_HOME)) state.onHomeAgain()
         state.close()
         if (!away) state.closePull()
@@ -181,6 +181,7 @@ class MainActivity : ComponentActivity() {
     override fun onStart() {
         super.onStart()
         runtime.widgets.homeStarted()
+        runtime.appWidgets.startListening()
         runtime.screenStarted()
         BrowserPages.started(true)
     }
@@ -199,6 +200,7 @@ class MainActivity : ComponentActivity() {
         state.closeNow()
         runtime.usage.settle()
         runtime.widgets.homeStopped()
+        runtime.appWidgets.stopListening()
         runtime.screenStopped()
         BrowserPages.started(false)
     }

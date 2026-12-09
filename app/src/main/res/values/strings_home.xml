@@ -100,4 +100,42 @@
     <string name="home_news_minutes">min</string>
     <string name="home_news_seconds">sec</string>
     <string name="home_clear_text">clear</string>
+    <!-- Home\'s long-press menu: widgets from the phone\'s own apps. -->
+    <string name="home_android_widgets">android widgets</string>
+    <!-- A pinned app\'s edit bar and drawer menu: the app\'s own Android widgets. -->
+    <string name="home_widgets">widgets</string>
+    <!-- An Android widget\'s edit bar when the widget can be reconfigured. -->
+    <string name="home_widget_settings">settings</string>
+    <!-- On an Android widget tile after its app was uninstalled. -->
+    <string name="home_widget_app_gone">its app is gone</string>
+    <!-- Widget picker title for a single app. %1$s is the app\'s name. -->
+    <string name="home_app_widgets_title">%1$s widgets</string>
+    <!-- Search box placeholder in the Android widget picker. -->
+    <string name="home_find_widget">find a widget</string>
+    <!-- Empty state in the Android widget picker. -->
+    <string name="home_no_app_widgets">no app on this phone offers a widget</string>
+    <!-- No search results in the Android widget picker. -->
+    <string name="home_no_widget_matches">no widget matches</string>
+    <!-- A folder\'s edit bar: turn a folder into a cover (tap launches first app, swipe opens folder). -->
+    <string name="home_make_cover">cover</string>
+    <!-- A cover\'s edit bar: turn a cover back into a normal folder. -->
+    <string name="home_make_folder">folder</string>
+    <!-- A cover\'s edit bar: open the cover\'s underlying folder. -->
+    <string name="home_open_folder">open</string>
+    <!-- Screen reader label for a cover tile. %1$s is the cover\'s primary app or folder name. -->
+    <string name="home_cover_named">%1$s cover</string>
+    <!-- Home\'s long-press menu: create a swipeable stack of widgets. -->
+    <string name="home_widget_stack">widget stack</string>
+    <!-- A widget stack\'s edit bar: add another widget to the stack. -->
+    <string name="home_stack_add">+ widget</string>
+    <!-- A widget stack\'s edit bar: reorder or remove widgets in the stack. -->
+    <string name="home_stack_manage">manage</string>
+    <!-- An Android widget\'s edit bar: convert it into a widget stack. -->
+    <string name="home_make_stack">stack</string>
+    <!-- Shown on an empty widget stack tile. -->
+    <string name="home_stack_empty">tap to add a widget</string>
+    <!-- Shown on an imported Android widget placeholder waiting to be bound. -->
+    <string name="home_widget_tap_to_bind">tap to connect</string>
+    <!-- Inside the widget stack manager: add an OWL widget. -->
+    <string name="home_stack_add_owl">+ owl widget</string>
 </resources>

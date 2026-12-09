@@ -119,6 +119,8 @@ private fun DesktopScreen(
         when {
             state.shared != null -> state.shared = null
             state.sharing != null -> state.sharing = null
+            state.pickingWidget != null -> state.pickingWidget = null
+            state.managingStack != null -> state.managingStack = null
             runtime.widgets.openScreen != null -> runtime.widgets.openScreen = null
             state.pulled != null -> state.closePull()
             else -> state.close()
@@ -194,6 +196,10 @@ private fun DesktopScreen(
                     state.sharing = spec
                 },
                 removeOwl = { spec -> runtime.widgets.removeWidget(spec) },
+                widgets = { app ->
+                    state.closeNow()
+                    state.pickingWidget = WidgetPick(app.component.packageName)
+                },
             )
         }
 
@@ -347,6 +353,19 @@ private fun ThemesOverlay(
             onDismiss = { state.shared = null },
         )
     }
+    state.managingStack?.let { key ->
+        WidgetStackEditor(
+            runtime,
+            state,
+            key,
+            initialPickOwl = state.managingStackPickOwl,
+            onDismiss = {
+                state.managingStack = null
+                state.managingStackPickOwl = false
+            },
+        )
+    }
+    state.pickingWidget?.let { pick -> WidgetPicker(runtime, pick, state.currentPage, onDismiss = { state.pickingWidget = null }) }
     state.sharing?.let { spec ->
         ShareWidgetScreen(
             spec,
