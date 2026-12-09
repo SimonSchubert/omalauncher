@@ -212,4 +212,5 @@
     <string name="style_app_animation">animacja otwierania aplikacji</string>
     <string name="gestures_share">udostępnij</string>
     <string name="gestures_app_drawer">szuflada aplikacji</string>
+    <string name="style_terminal_splash">animacja uruchamiania</string>
 </resources>

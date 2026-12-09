@@ -55,6 +55,7 @@ import dev.omalauncher.ui.WidgetAsks
 import dev.omalauncher.ui.Mono
 import dev.omalauncher.ui.Palette
 import dev.omalauncher.ui.linuxWindowInput
+import dev.omalauncher.ui.terminal.AsciiArt
 import dev.omalauncher.ui.terminal.LaunchSplash
 import dev.omalauncher.ui.terminal.NativeTerminalView
 import dev.omalauncher.ui.terminal.ScreenText
@@ -133,7 +134,12 @@ class LinuxWindowActivity : InstantActivity() {
     @Composable
     private fun TerminalWindow(terminal: TerminalWindows.Window) {
         var sink by remember { mutableStateOf<KeyboardSink?>(null) }
-        val splash = remember { terminal.command != null && terminal.session == null }
+        val splash =
+            remember {
+                if (terminal.command == null || terminal.session != null) return@remember null
+                val picked = LauncherStyle.style[Style.TERMINAL_SPLASH]
+                AsciiArt.ALL.filter { it.name in picked }.randomOrNull()
+            }
         var landing by remember { mutableStateOf<ScreenText?>(null) }
         val density = LocalDensity.current
         val keyboard = (WindowInsets.imeAnimationTarget.getBottom(density) - WindowInsets.navigationBars.getBottom(density)).coerceAtLeast(0)
@@ -158,7 +164,7 @@ class LinuxWindowActivity : InstantActivity() {
                         },
                         modifier = Modifier.fillMaxSize(),
                     )
-                    if (splash) LaunchSplash(terminal.name, landing, Modifier.background(Palette.background))
+                    if (splash != null) LaunchSplash(terminal.name, landing, splash, Modifier.background(Palette.background))
                     if (LauncherStyle.style[Style.KEYBOARD_BUTTON]) KeyboardButton(Modifier.align(Alignment.BottomEnd)) { sink?.toggle() }
                 }
                 if (keyboard > 0) ExtraKeys(runtime, Modifier.background(Palette.background))

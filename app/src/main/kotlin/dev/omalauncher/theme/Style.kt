@@ -63,6 +63,20 @@ sealed class Setting<T>(
         override fun decode(value: Any): String = nonBlank(value, "takes text in quotes")
     }
 
+    class Picks(
+        key: String,
+        val options: List<String>,
+        doc: String,
+    ) : Setting<List<String>>(key, options, doc) {
+        override fun decode(value: Any): List<String> {
+            val picked = (value as? List<*>)?.map { (it as? String)?.trim()?.lowercase() }
+            require(picked != null && picked.all { it in options }) {
+                "takes a list of some of ${options.joinToString(", ") { "\"$it\"" }}, or []"
+            }
+            return options.filter { it in picked }
+        }
+    }
+
     protected fun nonBlank(
         value: Any,
         takes: String,
@@ -216,6 +230,13 @@ class Style(
             )
         val TERMINAL_SUGGESTIONS = Setting.Flag("terminal.keyboard-suggestions", true,"The terminals' input as a normal text field, so the keyboard can suggest words and clipboard items, glide-type and dictate; false hides these but passes raw keys. Text reaches the terminal a word at a time. Takes effect when the keyboard next opens.")
 
+        val TERMINAL_SPLASH =
+            Setting.Picks(
+                "terminal.splash",
+                listOf("torus", "ripples"),
+                "The animations the launcher's own terminal plays while an app opens, one picked at random each time; [] plays none and leaves the screen blank until the app draws.",
+            )
+
         val KEYBOARD_BUTTON =
             Setting.Flag(
                 "window.keyboard-button",
@@ -277,7 +298,7 @@ object StyleFile {
         with(Style) {
             listOf(THEME, BACKGROUND, FONT, APP_TILES, RECENT_APPS, APP_ANIMATION, EMPTY_PAGE_LEFT, EMPTY_PAGE_RIGHT, PARALLAX, HOME_PAGE, COLUMNS, FORCE_SINGLE_PAGE, COVER_SCREEN, UNFOLDED_LAYOUT, UNFOLDED_COLUMNS, GAPS_IN, GAPS_OUT, TILE_OPACITY, TILE_FROST, TILE_BORDER_WIDTH, TILE_BORDER, TILE_BORDER_FOCUSED) +
                 listOf(SCREEN_GAPS_OUT, SCREEN_BORDER_WIDTH, KEYBAR_GAPS_OUT, KEYBAR_BORDER_WIDTH, MONOCHROME_ICONS, ICON_PACK, CORNER_SCALE) +
-                listOf(STATUS_BAR_SHOWN) + STATUS_BAR.all + NAVIGATION_BAR.all + listOf(TERMINAL_BUILT_IN, TERMINAL_FONT, TERMINAL_TEXT, TERMINAL_SUGGESTIONS, KEYBOARD_BUTTON, SWIPE_UP, SWIPE_DOWN, DOUBLE_TAP)
+                listOf(STATUS_BAR_SHOWN) + STATUS_BAR.all + NAVIGATION_BAR.all + listOf(TERMINAL_BUILT_IN, TERMINAL_FONT, TERMINAL_TEXT, TERMINAL_SUGGESTIONS, TERMINAL_SPLASH, KEYBOARD_BUTTON, SWIPE_UP, SWIPE_DOWN, DOUBLE_TAP)
         }
 
     private val byKey = ALL.associateBy { it.key }

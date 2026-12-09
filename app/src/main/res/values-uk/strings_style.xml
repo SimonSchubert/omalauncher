@@ -175,4 +175,5 @@
     <string name="style_app_animation">анімація відкриття застосунків</string>
     <string name="gestures_share">поділитися</string>
     <string name="gestures_app_drawer">список додатків</string>
+    <string name="style_terminal_splash">анімація запуску</string>
 </resources>

@@ -1,5 +1,7 @@
 package dev.omalauncher.ui.terminal
 
+import dev.omalauncher.theme.Style
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -18,6 +20,10 @@ class AsciiArtTest {
             assertTrue("${art.name()} drew $lit cells", lit > 60)
             assertTrue(art.name(), art.light.all { it in 0f..1f })
         }
+    }
+
+    @Test fun styleOffersEveryArtByItsName() {
+        assertEquals(AsciiArt.ALL.map { it.name }, Style.TERMINAL_SPLASH.options)
     }
 
     @Test fun everyArtMoves() {

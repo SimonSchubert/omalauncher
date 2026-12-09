@@ -19,6 +19,11 @@ import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -127,6 +132,9 @@ import dev.omalauncher.ui.decodeSampled
 import dev.omalauncher.ui.frame
 import dev.omalauncher.ui.hexColor
 import dev.omalauncher.ui.home.IconBadge
+import dev.omalauncher.ui.terminal.AsciiArt
+import dev.omalauncher.ui.terminal.SplashLoop
+import dev.omalauncher.ui.terminal.SplashThumbnail
 import dev.omalauncher.ui.home.TileLabel
 import dev.omalauncher.ui.home.familiarApps
 import dev.omalauncher.ui.home.icons
@@ -209,7 +217,7 @@ fun StyleScreen(
                 FontOption(fonts, style.style[Style.FONT], label = { if (it == Style.SYSTEM_FONT) systemFont else it }) { family ->
                     style.update { it.with(Style.FONT, family) }
                 }
-                TerminalSection(runtime.terminalFont, runtime.launcherFont, style)
+                TerminalSection(runtime.terminalFont, runtime.launcherFont, style, runtime.agents.default?.name)
                 BasicText(
                     stringResource(R.string.style_more_settings, "~/${StyleStore.GUEST_DIR}/defaults.toml"),
                     Modifier.padding(top = 20.dp),
@@ -468,6 +476,7 @@ private fun TerminalSection(
     font: TerminalFont,
     launcherFont: LauncherFont,
     style: StyleStore,
+    agent: String?,
 ) {
     LaunchedEffect(Unit) { font.refreshFamilies() }
     Heading(R.string.style_terminal)
@@ -484,6 +493,7 @@ private fun TerminalSection(
             }, label = { it })
         }
         OptionHint(stringResource(R.string.style_terminal_built_in_hint), Modifier.padding(bottom = 4.dp))
+        if (style.style[Style.TERMINAL_BUILT_IN]) SplashOption(style, agent ?: stringResource(R.string.prompt_agent))
     }
     FontOption(font.families, font.family) { family -> style.update { it.with(Style.TERMINAL_FONT, family) } }
     OptionHint(stringResource(R.string.style_terminal_hint), Modifier.padding(bottom = 4.dp))
@@ -496,6 +506,58 @@ private fun TerminalSection(
     Flag(R.string.style_keyboard_button, R.string.style_shown, R.string.style_hidden, style, Style.KEYBOARD_BUTTON)
     OptionHint(stringResource(R.string.style_keyboard_button_hint), Modifier.padding(bottom = 4.dp))
     LeftToRight { TerminalPreview(font, launcherFont) }
+}
+
+@Composable
+private fun SplashOption(
+    style: StyleStore,
+    agent: String,
+) {
+    val picked = style.style[Style.TERMINAL_SPLASH]
+    var previewing by remember { mutableStateOf<AsciiArt.Kind?>(null) }
+    BasicText(stringResource(R.string.style_terminal_splash), Modifier.padding(top = 8.dp, bottom = 6.dp), style = Mono.copy(color = Palette.muted))
+    LazyRow(Modifier.bleed(PanelPadding), contentPadding = PaddingValues(horizontal = PanelPadding), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        items(AsciiArt.ALL, key = { it.name }) { kind ->
+            val on = kind.name in picked
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                SplashThumbnail(
+                    kind,
+                    Modifier
+                        .width(120.dp)
+                        .aspectRatio(4f / 3f)
+                        .graphicsLayer { alpha = if (on) 1f else 0.35f }
+                        .frame(2.dp, if (on) Palette.accent else Palette.border, Palette.background, radius = 12.dp)
+                        .clickable {
+                            style.update { s ->
+                                val now = s[Style.TERMINAL_SPLASH]
+                                s.with(Style.TERMINAL_SPLASH, Style.TERMINAL_SPLASH.options.filter { (it in now) != (it == kind.name) })
+                            }
+                        },
+                )
+                BracketAction(stringResource(R.string.style_preview), Palette.accent) { previewing = kind }
+            }
+        }
+    }
+    previewing?.let { SplashFullScreen(it, agent) { previewing = null } }
+}
+
+@Composable
+private fun SplashFullScreen(
+    kind: AsciiArt.Kind,
+    agent: String,
+    close: () -> Unit,
+) {
+    Dialog(close, DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
+        Box(
+            Modifier
+                .fillMaxSize()
+                .background(Palette.background)
+                .systemBarsPadding()
+                .clickable(remember { MutableInteractionSource() }, null, onClick = close),
+        ) {
+            SplashLoop(agent, kind)
+        }
+    }
 }
 
 /** foot draws at its pixel size and pad, wraps at its columns, and has no ligatures; the built-in terminal has the same cells. */

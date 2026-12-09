@@ -109,6 +109,23 @@ class StyleTest {
         assertEquals(1, StyleFile.decode(mapOf("terminal.built-in" to "yes")).problems.size)
     }
 
+    @Test fun splashPlaysEveryAnimationUntilSomeArePicked() {
+        assertEquals(Style.TERMINAL_SPLASH.options, Style()[Style.TERMINAL_SPLASH])
+        val picked = StyleFile.decode(mapOf("terminal.splash" to listOf("ripples")))
+        assertEquals(emptyList<String>(), picked.problems)
+        assertEquals(listOf("ripples"), picked.style[Style.TERMINAL_SPLASH])
+        assertEquals(mapOf("terminal.splash" to listOf("ripples")), StyleFile.encode(emptyMap(), picked.style).filterKeys { it != "version" })
+        val none = StyleFile.decode(mapOf("terminal.splash" to emptyList<Any>()))
+        assertEquals(emptyList<String>(), none.problems)
+        assertEquals(emptyList<String>(), none.style[Style.TERMINAL_SPLASH])
+        val ordered = StyleFile.decode(mapOf("terminal.splash" to listOf("Ripples", "torus")))
+        assertEquals(Style.TERMINAL_SPLASH.options, ordered.style[Style.TERMINAL_SPLASH])
+        val unknown = StyleFile.decode(mapOf("terminal.splash" to listOf("torus", "fireworks")), picked.style)
+        assertEquals(1, unknown.problems.size)
+        assertEquals(listOf("ripples"), unknown.style[Style.TERMINAL_SPLASH])
+        assertEquals(1, StyleFile.decode(mapOf("terminal.splash" to "torus")).problems.size)
+    }
+
     @Test fun doubleTapDoesNothingUntilPicked() {
         assertEquals("none", Style()[Style.DOUBLE_TAP])
         for (choice in listOf("lock", "voice.owl")) {

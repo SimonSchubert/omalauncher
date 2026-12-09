@@ -171,4 +171,5 @@
     <string name="style_app_animation">animation beim app-start</string>
     <string name="gestures_share">teilen</string>
     <string name="gestures_app_drawer">app-übersicht</string>
+    <string name="style_terminal_splash">startanimation</string>
 </resources>

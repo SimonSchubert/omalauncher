@@ -173,4 +173,5 @@
     <string name="style_app_animation">animación al abrir apps</string>
     <string name="gestures_share">compartir</string>
     <string name="gestures_app_drawer">cajón de apps</string>
+    <string name="style_terminal_splash">animación de inicio</string>
 </resources>

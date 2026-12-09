@@ -173,4 +173,5 @@
     <string name="style_app_animation">animation d\'ouverture des apps</string>
     <string name="gestures_share">partager</string>
     <string name="gestures_app_drawer">tiroir d’applis</string>
+    <string name="style_terminal_splash">animation de démarrage</string>
 </resources>

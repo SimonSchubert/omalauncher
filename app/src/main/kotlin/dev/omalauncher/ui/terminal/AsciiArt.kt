@@ -44,6 +44,7 @@ internal abstract class AsciiArt(
     protected fun dy(y: Int) = (y + 0.5f - rows / 2f) / aspect
 
     class Kind(
+        val name: String,
         val make: (Int, Int, Float) -> AsciiArt,
         val fillsScreen: Boolean = false,
     )
@@ -52,7 +53,7 @@ internal abstract class AsciiArt(
         const val RAMP = ".,-~:;=!*#\$@"
 
         val ALL: List<Kind> =
-            listOf(Kind(::AsciiTorus), Kind(::AsciiRipples, fillsScreen = true))
+            listOf(Kind("torus", ::AsciiTorus), Kind("ripples", ::AsciiRipples, fillsScreen = true))
     }
 }
 

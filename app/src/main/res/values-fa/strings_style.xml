@@ -208,4 +208,5 @@
     <string name="style_app_animation">انیمیشن باز شدن برنامه‌ها</string>
     <string name="gestures_share">هم‌رسانی</string>
     <string name="gestures_app_drawer">کشوی برنامه‌ها</string>
+    <string name="style_terminal_splash">انیمیشن شروع</string>
 </resources>

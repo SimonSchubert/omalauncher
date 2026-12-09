@@ -216,4 +216,5 @@
     <string name="style_app_animation">حركة فتح التطبيقات</string>
     <string name="gestures_share">مشاركة</string>
     <string name="gestures_app_drawer">درج التطبيقات</string>
+    <string name="style_terminal_splash">حركة البدء</string>
 </resources>

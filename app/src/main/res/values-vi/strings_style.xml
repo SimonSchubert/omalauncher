@@ -206,4 +206,5 @@
     <string name="style_app_animation">hiệu ứng mở ứng dụng</string>
     <string name="gestures_share">chia sẻ</string>
     <string name="gestures_app_drawer">danh sách ứng dụng</string>
+    <string name="style_terminal_splash">hiệu ứng khởi động</string>
 </resources>

@@ -169,4 +169,5 @@
     <string name="style_app_animation">アプリを開くときのアニメーション</string>
     <string name="gestures_share">共有</string>
     <string name="gestures_app_drawer">アプリドロワー</string>
+    <string name="style_terminal_splash">起動アニメーション</string>
 </resources>

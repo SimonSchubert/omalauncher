@@ -15,8 +15,10 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -25,6 +27,8 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -108,8 +112,8 @@ internal class Flight(
 internal fun LaunchSplash(
     name: String,
     landing: ScreenText?,
+    art: AsciiArt.Kind,
     modifier: Modifier = Modifier,
-    art: AsciiArt.Kind = remember { AsciiArt.ALL.random() },
 ) {
     val morph = remember { Animatable(0f) }
     val alpha = remember { Animatable(1f) }
@@ -130,6 +134,16 @@ internal fun LaunchSplash(
 }
 
 @Composable
+internal fun SplashLoop(
+    name: String,
+    kind: AsciiArt.Kind,
+    modifier: Modifier = Modifier,
+) {
+    val still = remember { Animatable(0f) }
+    SplashContent(name, null, still, kind, modifier)
+}
+
+@Composable
 private fun SplashContent(
     name: String,
     landing: ScreenText?,
@@ -138,30 +152,15 @@ private fun SplashContent(
     modifier: Modifier,
 ) {
     val time = clock()
-    val ramp =
-        listOf(
-            lerp(Palette.muted, Palette.accent, 0.5f),
-            Palette.accent,
-            Palette.named("color5") ?: lerp(Palette.accent, Palette.foreground, 0.5f),
-            Palette.foreground,
-        ).map { it.toArgb() }
+    val ramp = ramp()
     val scramble = Palette.border.toArgb()
     BoxWithConstraints(modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         val density = LocalDensity.current
         val cellWidth = with(density) { min(maxWidth.toPx() * 0.9f / COLS, maxHeight.toPx() * 0.25f / ROWS) }
         if (cellWidth < 1f) return@BoxWithConstraints
-        val paint =
-            remember(cellWidth) {
-                Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                    typeface = Typeface.MONOSPACE
-                    textSize = cellWidth / 0.6f
-                    textSize *= cellWidth / measureText("M")
-                }
-            }
+        val paint = remember(cellWidth) { cellPaint(cellWidth) }
         val cellHeight = paint.textSize * 1.2f
-        val cols = if (kind.fillsScreen) with(density) { (maxWidth.toPx() / cellWidth).toInt() } else COLS
-        val rows = if (kind.fillsScreen) with(density) { (maxHeight.toPx() / cellHeight).toInt() } else ROWS
-        val art = remember(kind, cellWidth, cols, rows) { kind.make(cols, rows, cellWidth / cellHeight) }
+        val art = rememberArt(kind, cellWidth, cellHeight, with(density) { maxWidth.toPx() }, with(density) { maxHeight.toPx() })
         val boxHeight = cellHeight * ROWS
         val lift = with(density) { STATUS_ROOM.toPx() } / 2
         val artLift = if (kind.fillsScreen) 0f else lift
@@ -175,25 +174,8 @@ private fun SplashContent(
                 sky.draw(canvas, paint, morph.value, left, top, cellWidth, cellHeight, ramp, scramble)
                 return@Canvas
             }
-            val intro = (t / INTRO_S).coerceIn(0f, 1f)
             art.frame(t)
-            val baseline = cellHeight * 0.8f
-            val tick = (t * 30).toInt()
-            for (i in art.chars.indices) {
-                if (art.chars[i] == ' ') continue
-                val x = i % art.cols
-                val y = i / art.cols
-                val px = left + x * cellWidth
-                val py = top + y * cellHeight + baseline
-                if (intro < 1f && noise(x, y, tick) > intro) {
-                    val g = (noise(y, x, tick) * GLYPHS.length).toInt()
-                    paint.color = scramble
-                    canvas.drawText(GLYPHS, g, g + 1, px, py, paint)
-                } else {
-                    paint.color = gradient(ramp, art.light[i])
-                    canvas.drawText(art.chars, i, 1, px, py, paint)
-                }
-            }
+            drawArt(canvas, art, paint, left, top, cellWidth, cellHeight, ramp, scramble, intro = (t / INTRO_S).coerceIn(0f, 1f), tick = (t * 30).toInt())
         }
         Status(
             name,
@@ -204,6 +186,92 @@ private fun SplashContent(
         )
     }
 }
+
+@Composable
+internal fun SplashThumbnail(
+    kind: AsciiArt.Kind,
+    modifier: Modifier = Modifier,
+) {
+    var onScreen by remember { mutableStateOf(false) }
+    val time = clock(running = onScreen)
+    val tick by remember { derivedStateOf { (time.value * THUMB_FPS).toInt() } }
+    val ramp = ramp()
+    val scramble = Palette.border.toArgb()
+    BoxWithConstraints(modifier.onGloballyPositioned { onScreen = it.boundsInWindow().height > 0f }) {
+        val density = LocalDensity.current
+        val cellWidth = with(density) { if (kind.fillsScreen) THUMB_CELL.toPx() else min(maxWidth.toPx() / COLS, maxHeight.toPx() / (ROWS * 2f)) }
+        if (cellWidth < 1f) return@BoxWithConstraints
+        val paint = remember(cellWidth) { cellPaint(cellWidth) }
+        val cellHeight = paint.textSize * 1.2f
+        val art = rememberArt(kind, cellWidth, cellHeight, with(density) { maxWidth.toPx() }, with(density) { maxHeight.toPx() })
+        Canvas(Modifier.fillMaxSize()) {
+            art.frame(tick / THUMB_FPS % THUMB_LOOP_S)
+            val left = (size.width - cellWidth * art.cols) / 2
+            val top = (size.height - cellHeight * art.rows) / 2
+            drawArt(drawContext.canvas.nativeCanvas, art, paint, left, top, cellWidth, cellHeight, ramp, scramble, intro = 1f, tick = 0)
+        }
+    }
+}
+
+private fun drawArt(
+    canvas: NativeCanvas,
+    art: AsciiArt,
+    paint: Paint,
+    left: Float,
+    top: Float,
+    cellWidth: Float,
+    cellHeight: Float,
+    ramp: List<Int>,
+    scramble: Int,
+    intro: Float,
+    tick: Int,
+) {
+    val baseline = cellHeight * 0.8f
+    for (i in art.chars.indices) {
+        if (art.chars[i] == ' ') continue
+        val x = i % art.cols
+        val y = i / art.cols
+        val px = left + x * cellWidth
+        val py = top + y * cellHeight + baseline
+        if (intro < 1f && noise(x, y, tick) > intro) {
+            val g = (noise(y, x, tick) * GLYPHS.length).toInt()
+            paint.color = scramble
+            canvas.drawText(GLYPHS, g, g + 1, px, py, paint)
+        } else {
+            paint.color = gradient(ramp, art.light[i])
+            canvas.drawText(art.chars, i, 1, px, py, paint)
+        }
+    }
+}
+
+@Composable
+private fun rememberArt(
+    kind: AsciiArt.Kind,
+    cellWidth: Float,
+    cellHeight: Float,
+    width: Float,
+    height: Float,
+): AsciiArt {
+    val cols = if (kind.fillsScreen) (width / cellWidth).toInt() else COLS
+    val rows = if (kind.fillsScreen) (height / cellHeight).toInt() else ROWS
+    return remember(kind, cellWidth, cols, rows) { kind.make(cols, rows, cellWidth / cellHeight) }
+}
+
+private fun cellPaint(cellWidth: Float) =
+    Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        typeface = Typeface.MONOSPACE
+        textSize = cellWidth / 0.6f
+        textSize *= cellWidth / measureText("M")
+    }
+
+@Composable
+private fun ramp() =
+    listOf(
+        lerp(Palette.muted, Palette.accent, 0.5f),
+        Palette.accent,
+        Palette.named("color5") ?: lerp(Palette.accent, Palette.foreground, 0.5f),
+        Palette.foreground,
+    ).map { it.toArgb() }
 
 private class Sky(
     art: AsciiArt,
@@ -274,10 +342,12 @@ private fun gradient(
 }
 
 @Composable
-private fun clock(): State<Float> =
-    produceState(0f) {
+private fun clock(running: Boolean = true): State<Float> =
+    produceState(0f, running) {
+        if (!running) return@produceState
+        val from = value
         val start = withFrameNanos { it }
-        while (true) withFrameNanos { value = (it - start) / 1e9f }
+        while (true) withFrameNanos { value = from + (it - start) / 1e9f }
     }
 
 @Composable
@@ -311,6 +381,9 @@ private const val PI_F = 3.1415927f
 private val STATUS_ROOM = 48.dp
 private const val INTRO_S = 0.8f
 private const val TYPE_FROM_S = 0.4f
+private val THUMB_CELL = 3.dp
+private const val THUMB_LOOP_S = 8f
+private const val THUMB_FPS = 24f
 private const val COLS = 44
 private const val ROWS = 22
 private const val GLYPHS = "01<>/\\|{}[]#%&*+=?"

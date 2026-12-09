@@ -42,7 +42,7 @@ class SplashPreviewActivity : ComponentActivity() {
     }
 }
 
-private val names = AsciiArt.ALL.map { it.make(1, 1, 1f)::class.simpleName.orEmpty().removePrefix("Ascii").lowercase() }
+private val names = AsciiArt.ALL.map { it.name }
 
 @Composable
 private fun Preview(
@@ -101,7 +101,7 @@ private fun Round(
                 }
             }
         }
-        LaunchSplash("claude", landing, Modifier.background(Palette.background), art = AsciiArt.ALL[index])
+        LaunchSplash("claude", landing, AsciiArt.ALL[index], Modifier.background(Palette.background))
     }
 }
 
