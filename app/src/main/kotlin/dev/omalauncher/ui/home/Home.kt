@@ -7,6 +7,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableIntStateOf
 import android.app.WallpaperManager
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.LocalActivity
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.rememberUpdatedState
 import kotlinx.coroutines.flow.Flow
@@ -17,6 +18,7 @@ import kotlinx.coroutines.withTimeoutOrNull
 import dev.omalauncher.widgets.FACE_PAGE
 import dev.omalauncher.widgets.isFacePage
 import dev.omalauncher.widgets.lang.OwlKind
+import dev.omalauncher.widgets.AndroidWidget
 import dev.omalauncher.widgets.Folder
 import dev.omalauncher.widgets.HomeItem
 import dev.omalauncher.widgets.Screen
@@ -47,6 +49,7 @@ import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInWindow
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.foundation.layout.padding
@@ -281,6 +284,7 @@ fun HomeScreen(
         when (item) {
             is WidgetItem -> engine.removeWidget(item.spec)
             is Shortcut, is Folder -> engine.shortcuts.remove(item.key)
+            is AndroidWidget -> engine.androidWidgets.remove(item.key)
         }
         engine.layout.remove(item.key)
     }
@@ -412,7 +416,8 @@ fun HomeScreen(
             locked = terminals.locked,
             onSelect = { state.editing = it },
             actions = { item ->
-                val app = (item as? Shortcut)?.component?.let { runtime.androidApps.pinned(it, item.profile) }
+                val primaryShortcut = (item as? Shortcut) ?: (item as? Folder)?.takeIf { it.cover }?.apps?.firstOrNull()
+                val app = primaryShortcut?.component?.let { runtime.androidApps.pinned(it, primaryShortcut.profile) }
                 val (menu, offered) =
                     offeredShortcuts(item.key) {
                         app?.let { shortcutMenu(runtime, it, page = { item.page }, onOpen = { arrange.folder = null }) }
@@ -428,6 +433,34 @@ fun HomeScreen(
                         val spec = if (item is WidgetItem) item.spec else (item as? Shortcut)?.owl?.let(engine.specs::app)
                         if (spec != null) EditAction(stringResource(R.string.home_edit)) { edit(spec) }
                         if (spec != null && runtime.voice.canTalk) VoiceEditAction { editByVoice(spec) }
+                        if (app != null && runtime.appWidgets.offers(app)) {
+                            EditAction(stringResource(R.string.home_widgets)) {
+                                state.editing = null
+                                state.pickingWidget = WidgetPick(app.component.packageName)
+                            }
+                        }
+                        if (item is AndroidWidget) {
+                            val activity = LocalActivity.current
+                            val info = remember(item.id) { runtime.appWidgets.info(item.id) }
+                            if (activity != null && info != null && runtime.appWidgets.reconfigurable(info)) {
+                                EditAction(stringResource(R.string.home_widget_settings)) {
+                                    state.editing = null
+                                    runtime.appWidgets.configure(activity, item.id, requestCode = 0)
+                                }
+                            }
+                        }
+                        if (item is Folder) {
+                            if (item.cover) {
+                                EditAction(stringResource(R.string.home_open_folder)) {
+                                    state.editing = null
+                                    arrange.folder = item.key
+                                }
+                            }
+                            EditAction(stringResource(if (item.cover) R.string.home_make_folder else R.string.home_make_cover)) {
+                                engine.shortcuts.setCover(item.key, !item.cover)
+                                state.editing = null
+                            }
+                        }
                         if (spec != null && !engine.isAgentWidget(spec)) {
                             EditAction(stringResource(R.string.home_share)) {
                                 state.editing = null
@@ -627,7 +660,11 @@ private fun HomeTile(
                 arrange.folder = null
                 runtime.open(item)
             }
-            is Folder -> { -> arrange.folder = item.key }
+            is Folder -> { ->
+                val primary = item.apps.firstOrNull()
+                if (item.cover && primary != null) runtime.open(primary) else arrange.folder = item.key
+            }
+            is AndroidWidget -> { -> }
         }
     var keyed by remember(item.key) { mutableStateOf(false) }
     val inside = remember(item.key) { FocusRequester() }
@@ -675,6 +712,7 @@ private fun HomeTile(
                 clone = runtime.androidApps.cloned(item.profile),
                 dot = runtime.hasDot(item),
             )
+        is AndroidWidget -> AppWidgetTile(item, runtime.appWidgets, highlighted, tile)
         is Folder ->
             FolderTile(
                 folder = item,
@@ -683,6 +721,7 @@ private fun HomeTile(
                 focused = highlighted,
                 modifier = tile,
                 onTap = open,
+                onSwipe = { arrange.folder = item.key },
                 dot = item.apps.any(runtime::hasDot),
             )
     }

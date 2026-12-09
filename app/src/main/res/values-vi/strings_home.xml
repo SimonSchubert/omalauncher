@@ -98,4 +98,16 @@
     <string name="home_news_minutes">phút</string>
     <string name="home_news_seconds">giây</string>
     <string name="home_clear_text">xóa</string>
+    <string name="home_android_widgets">tiện ích android</string>
+    <string name="home_widgets">tiện ích</string>
+    <string name="home_widget_settings">cài đặt</string>
+    <string name="home_widget_app_gone">ứng dụng không còn</string>
+    <string name="home_app_widgets_title">tiện ích %1$s</string>
+    <string name="home_find_widget">tìm tiện ích</string>
+    <string name="home_no_app_widgets">không có ứng dụng nào trên điện thoại này cung cấp tiện ích</string>
+    <string name="home_no_widget_matches">không có tiện ích nào khớp</string>
+    <string name="home_make_cover">bìa</string>
+    <string name="home_make_folder">thư mục</string>
+    <string name="home_open_folder">mở</string>
+    <string name="home_cover_named">bìa %1$s</string>
 </resources>

@@ -72,4 +72,16 @@
     <string name="home_news_minutes">dk</string>
     <string name="home_news_seconds">sn</string>
     <string name="home_clear_text">temizle</string>
+    <string name="home_android_widgets">android widget\'ları</string>
+    <string name="home_widgets">widget\'lar</string>
+    <string name="home_widget_settings">ayarlar</string>
+    <string name="home_widget_app_gone">uygulaması yok</string>
+    <string name="home_app_widgets_title">%1$s widget\'ları</string>
+    <string name="home_find_widget">widget ara</string>
+    <string name="home_no_app_widgets">bu telefondaki hiçbir uygulama widget sunmuyor</string>
+    <string name="home_no_widget_matches">eşleşen widget yok</string>
+    <string name="home_make_cover">kapak</string>
+    <string name="home_make_folder">klasör</string>
+    <string name="home_open_folder">aç</string>
+    <string name="home_cover_named">%1$s kapağı</string>
 </resources>

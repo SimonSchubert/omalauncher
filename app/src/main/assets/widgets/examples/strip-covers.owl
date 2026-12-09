@@ -1,0 +1,419 @@
+strip "dock covers" {
+  // A pinned dock with Covers: tap launches the primary app, swipe vertically opens its folder popup.
+  // Big centered icons by default; tap [+ add] or [edit] inside any Cover to add, promote, or remove apps.
+  meta { description: "Pinned dock strip with Covers: centered full-size icons, swipe for folder popup, inline app picker and editor"; version: "1.2"; license: "MIT"; category: "system"; owl: 27 }
+  source s = android.strip
+  source d = android.drawer
+  // Each slot is {id, name, apps: ["a:...", ...]}. One app acts as a pinned icon; two or more act as a Cover.
+  state slots = [] persist
+  state showRecent = false persist
+  state openSlot = ""
+  state menuSlot = ""
+  state menuApp = ""
+  state menuShortcuts = null
+  state addToSlot = ""
+  state addQuery = ""
+  state editing = false
+  state dragY = 0
+  let labels = {pin: "add to home", widgets: "widgets", info: "app info", uninstall: "uninstall", remove: "remove", edit: "edit", voice: "edit by voice", share: "share"}
+
+  let allByKey = d.apps ?? []
+  let pinnedKeys = flatten(map(slots, sl => sl.apps ?? []))
+  let recent = filter(s.apps, a => indexOf(pinnedKeys, a.key) < 0)
+  let showRecentStrip = showRecent || len(slots) == 0
+  let room = (s.vertical ? screenHeight : screenWidth) - 16
+  let slotSize = showRecentStrip
+    ? clamp(floor(room / max(len(slots) + 2, 1)), 44, 56)
+    : clamp(floor(room / max(len(slots), 1)), 48, 62)
+
+  component SlotCell(sl, size) {
+    let members = filter(map(sl.apps ?? [], k => find(allByKey, a => a.key == k)), a => a != null)
+    let primary = get(members, 0, null)
+    let isCover = len(members) > 1
+    let hasDot = len(filter(members, a => a.dot ?? false)) > 0
+    let q = lower(trim(addQuery))
+    let addCandidates = addToSlot == sl.id
+      ? take(filter(allByKey, a => indexOf(sl.apps ?? [], a.key) < 0 && (q == "" || contains(lower(a.label), q))), 24)
+      : []
+    if primary != null {
+      Box {
+        size: size
+        align: center
+        radius: 14 * corners
+        opacity: primary.paused ? 0.4 : 1
+        drag: vertical
+        onTap: open(primary.key)
+        onDrag: dragY = dragY + dy
+        onDragEnd: {
+          if isCover && abs(dragY) >= 18 {
+            haptic("light")
+            editing = false
+            addToSlot = ""
+            addQuery = ""
+            openSlot = sl.id
+          }
+          dragY = 0
+        }
+        onLongPress: {
+          haptic()
+          menuShortcuts = null
+          menuSlot = sl.id
+          menuShortcuts = shortcuts(primary.key)
+        }
+        if primary.hasIcon {
+          Image { src: primary.icon; size: size - 8; tint: s.monochrome ? accent : null; label: primary.label }
+        } else {
+          Text { text: primary.initials; color: accent }
+        }
+        if isCover {
+          Box {
+            size: size
+            align: bottomEnd
+            padding: [0, 0, 4, 4]
+            Row {
+              gap: 2
+              align: center
+              Box { size: 7; radius: 4; background: alpha(accent, 0.75); border: 1; borderColor: background }
+              Box { size: 8; radius: 4; background: accent; border: 1; borderColor: background }
+            }
+          }
+        }
+        if hasDot {
+          Box {
+            size: size
+            align: topEnd
+            padding: [0, 4, 4, 0]
+            Box { size: 10; radius: 5; background: accent; border: 2; borderColor: background }
+          }
+        }
+        Popup {
+          visible: openSlot == sl.id
+          position: above
+          onDismiss: {
+            openSlot = ""
+            addToSlot = ""
+            addQuery = ""
+            editing = false
+          }
+          width: 288
+          padding: 12
+          gap: 10
+          Row {
+            fill: width
+            align: center
+            gap: 8
+            Text {
+              text: (sl.name ?? "") != "" ? sl.name : primary.label
+              color: accent
+              fontSize: 15
+              weight: 1
+              maxLines: 1
+            }
+            Text {
+              text: addToSlot == sl.id ? "[done]" : "[+ add]"
+              color: accent
+              fontSize: 13
+              padding: [4, 6]
+              onTap: {
+                if addToSlot == sl.id {
+                  addToSlot = ""
+                  addQuery = ""
+                } else {
+                  editing = false
+                  addQuery = ""
+                  addToSlot = sl.id
+                }
+              }
+            }
+            if addToSlot != sl.id && len(members) > 1 {
+              Text {
+                text: editing ? "[done]" : "[edit]"
+                color: editing ? accent : muted
+                fontSize: 13
+                padding: [4, 6]
+                onTap: editing = !editing
+              }
+            }
+          }
+          if addToSlot == sl.id {
+            Input {
+              text: addQuery
+              placeholder: "search apps to add…"
+              onChange: addQuery = value
+              fontSize: 14
+            }
+            Column {
+              fill: width
+              height: 220
+              scroll: true
+              gap: 4
+              for cand in addCandidates key cand.key {
+                Row {
+                  fill: width
+                  align: center
+                  gap: 10
+                  padding: [6, 8]
+                  radius: 10 * corners
+                  onTap: {
+                    slots = map(slots, x => x.id == sl.id ? {id: x.id, name: x.name, apps: flatten([x.apps ?? [], [cand.key]])} : x)
+                    addQuery = ""
+                  }
+                  if cand.hasIcon {
+                    Image { src: cand.icon; size: 28; tint: s.monochrome ? accent : null; label: cand.label }
+                  } else {
+                    Text { text: cand.initials; color: accent }
+                  }
+                  Text { text: cand.label; fontSize: 14; maxLines: 1; weight: 1 }
+                  Text { text: "+"; color: accent; fontSize: 15 }
+                }
+              }
+            }
+          } else if editing {
+            Column {
+              fill: width
+              height: 220
+              scroll: true
+              gap: 4
+              for m in members key m.key {
+                Row {
+                  fill: width
+                  align: center
+                  gap: 8
+                  padding: [6, 8]
+                  radius: 10 * corners
+                  if m.hasIcon {
+                    Image { src: m.icon; size: 28; tint: s.monochrome ? accent : null; label: m.label }
+                  } else {
+                    Text { text: m.initials; color: accent }
+                  }
+                  Text { text: m.label; fontSize: 14; maxLines: 1; weight: 1 }
+                  if m.key != primary.key {
+                    Text {
+                      text: "[★]"
+                      color: accent
+                      fontSize: 13
+                      padding: [4, 6]
+                      onTap: {
+                        let rest = filter(sl.apps ?? [], k => k != m.key)
+                        slots = map(slots, x => x.id == sl.id ? {id: x.id, name: x.name, apps: flatten([[m.key], rest])} : x)
+                      }
+                    }
+                  }
+                  Text {
+                    text: "[×]"
+                    color: red
+                    fontSize: 13
+                    padding: [4, 6]
+                    onTap: {
+                      let nextApps = filter(sl.apps ?? [], k => k != m.key)
+                      slots = len(nextApps) == 0
+                        ? filter(slots, x => x.id != sl.id)
+                        : map(slots, x => x.id == sl.id ? {id: x.id, name: x.name, apps: nextApps} : x)
+                      if len(nextApps) == 0 {
+                        openSlot = ""
+                        editing = false
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          } else {
+            Grid {
+              columns: 4
+              gap: 8
+              for m in members key m.key {
+                Column {
+                  align: center
+                  gap: 4
+                  padding: 4
+                  radius: 10 * corners
+                  onTap: {
+                    openSlot = ""
+                    open(m.key)
+                  }
+                  if m.hasIcon {
+                    Image { src: m.icon; size: 44; tint: s.monochrome ? accent : null; label: m.label }
+                  } else {
+                    Text { text: m.initials; color: accent }
+                  }
+                  Text { text: m.label; fontSize: 11; maxLines: 1; align: center }
+                }
+              }
+            }
+          }
+        }
+        Popup {
+          visible: menuSlot == sl.id && menuShortcuts != null
+          position: above
+          onDismiss: menuSlot = ""
+          width: 240
+          gap: 0
+          for sc in menuShortcuts key sc.key {
+            Row {
+              fill: width
+              align: center
+              gap: 10
+              padding: [12, 6]
+              onTap: { menuSlot = ""; open(sc.key) }
+              Image { src: sc.icon; size: 24; tint: s.monochrome ? accent : null; label: sc.name }
+              Text { text: sc.name; weight: 1; maxLines: 1 }
+              Text { text: "[+]"; color: accent; onTap: { menuSlot = ""; appAction("pin", sc.key) } }
+            }
+          }
+          Spacer { visible: len(menuShortcuts) > 0; height: 1; fill: width; background: border }
+          Text {
+            text: isCover ? "open cover" : "add apps (make cover)"
+            fontSize: 15
+            fill: width
+            padding: [12, 12]
+            onTap: {
+              menuSlot = ""
+              editing = false
+              addToSlot = isCover ? "" : sl.id
+              addQuery = ""
+              openSlot = sl.id
+            }
+          }
+          if isCover {
+            Text {
+              text: "add app to cover"
+              fontSize: 15
+              fill: width
+              padding: [12, 12]
+              onTap: {
+                menuSlot = ""
+                editing = false
+                addToSlot = sl.id
+                addQuery = ""
+                openSlot = sl.id
+              }
+            }
+          }
+          Text {
+            text: showRecent ? "hide recent apps" : "show recent apps"
+            fontSize: 15
+            fill: width
+            padding: [12, 12]
+            onTap: {
+              menuSlot = ""
+              showRecent = !showRecent
+            }
+          }
+          Text {
+            text: "remove from dock"
+            fontSize: 15
+            fill: width
+            padding: [12, 12]
+            onTap: {
+              menuSlot = ""
+              slots = filter(slots, x => x.id != sl.id)
+            }
+          }
+          for w in primary.actions {
+            Text { text: get(labels, w, w); fontSize: 15; fill: width; padding: [12, 12]; onTap: { menuSlot = ""; appAction(w, primary.key) } }
+          }
+        }
+      }
+    }
+  }
+
+  component RecentCell(a) {
+    Box {
+      size: 52
+      align: center
+      radius: 14 * corners
+      opacity: a.paused ? 0.4 : 1
+      onTap: open(a.key)
+      onLongPress: {
+        haptic()
+        menuApp = a.key
+      }
+      if a.hasIcon {
+        Image { src: a.icon; size: 44; tint: s.monochrome ? accent : null; label: a.label }
+      } else {
+        Text { text: a.initials; color: accent }
+      }
+      Popup {
+        visible: menuApp == a.key
+        position: above
+        onDismiss: menuApp = ""
+        width: 220
+        gap: 0
+        Text {
+          text: "pin to dock"
+          fontSize: 15
+          fill: width
+          padding: [12, 12]
+          onTap: {
+            menuApp = ""
+            slots = flatten([slots, [{id: a.key, name: "", apps: [a.key]}]])
+          }
+        }
+        for w in a.actions {
+          Text { text: get(labels, w, w); fontSize: 15; fill: width; padding: [12, 12]; onTap: { menuApp = ""; appAction(w, a.key) } }
+        }
+      }
+    }
+  }
+
+  if s.vertical {
+    Column {
+      width: 64
+      fill: height
+      gap: 0
+      align: center
+      justify: showRecentStrip ? "start" : "spaceEvenly"
+      padding: [0, 6]
+      background: s.bare ? transparent : alpha(background, tileOpacity)
+      frost: s.bare ? 0 : tileFrost
+      border: s.bare ? 0 : borderWidth
+      borderColor: s.border
+      radius: 18 * corners
+      for sl in slots key sl.id {
+        SlotCell { sl: sl; size: slotSize }
+      }
+      if showRecentStrip {
+        Spacer { visible: len(slots) > 0 && len(recent) > 0; width: 32; height: 1; background: border }
+        Column {
+          weight: 1
+          scroll: true
+          gap: 0
+          align: center
+          for a in recent key a.key {
+            RecentCell { a: a }
+          }
+        }
+      }
+    }
+  } else {
+    Row {
+      fill: width
+      height: 68
+      gap: 0
+      align: center
+      justify: showRecentStrip ? "start" : "spaceEvenly"
+      padding: [8, 0]
+      background: s.bare ? transparent : alpha(background, tileOpacity)
+      frost: s.bare ? 0 : tileFrost
+      border: s.bare ? 0 : borderWidth
+      borderColor: s.border
+      radius: 18 * corners
+      for sl in slots key sl.id {
+        SlotCell { sl: sl; size: slotSize }
+      }
+      if showRecentStrip {
+        Spacer { visible: len(slots) > 0 && len(recent) > 0; width: 1; height: 34; background: border }
+        Row {
+          weight: 1
+          scroll: true
+          gap: 0
+          align: center
+          for a in recent key a.key {
+            RecentCell { a: a }
+          }
+        }
+      }
+    }
+  }
+}

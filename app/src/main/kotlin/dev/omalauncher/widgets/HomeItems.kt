@@ -56,16 +56,35 @@ data class Folder(
     override val page: Int,
     val apps: List<Shortcut>,
     val name: String? = null,
+    val cover: Boolean = false,
 ) : HomeItem {
     override val size get() = 1 to 1
     override val minSize get() = 1 to 1
     override val resizable get() = false
 }
 
+data class AndroidWidget(
+    val id: Int,
+    override val page: Int,
+    val provider: ComponentName,
+    val label: String,
+    override val size: Pair<Int, Int>,
+    override val minSize: Pair<Int, Int>,
+) : HomeItem {
+    override val key get() = keyOf(id)
+
+    companion object {
+        const val PREFIX = "appwidget:"
+
+        fun keyOf(id: Int) = PREFIX + id
+    }
+}
+
 data class FolderEntry(
     val key: String,
     val page: Int,
     val name: String? = null,
+    val cover: Boolean = false,
 )
 
 /** Folders are saved apart from the apps, so a launcher that predates them still reads its apps (each back on the grid on its own). */
@@ -82,18 +101,18 @@ class Shortcuts(
             items += array.mapObjects(::parse)
         }
         (Versioned.read(prefs.getString(FOLDERS, null), VERSION) as? JSONArray)?.let { array ->
-            folderEntries += array.mapObjects { FolderEntry(it.getString("key"), it.optInt("page", 1), it.optString("name").ifEmpty { null }) }
+            folderEntries += array.mapObjects { FolderEntry(it.getString("key"), it.optInt("page", 1), it.optString("name").ifEmpty { null }, it.optBoolean("cover", false)) }
         }
         val known = folderEntries.map { it.key }.toSet()
         for (i in items.indices) if (items[i].folder?.let { it !in known } == true) items[i] = items[i].copy(folder = null)
     }
 
     fun onGrid(screen: Screen = layout.screen): List<HomeItem> {
-        if (screen == Screen.MAIN) return items.filter { it.folder == null } + folderEntries.map { f -> Folder(f.key, f.page, items.filter { it.folder == f.key }, f.name) }
+        if (screen == Screen.MAIN) return items.filter { it.folder == null } + folderEntries.map { f -> Folder(f.key, f.page, items.filter { it.folder == f.key }, f.name, f.cover) }
         // Compose: reading it makes a page chosen on this screen recompute home's items.
         layout.pageStamp
         return items.filter { it.folder == null }.map { it.copy(page = layout.page(it.key, screen) ?: screen.fromMain(it.page)) } +
-            folderEntries.map { f -> Folder(f.key, layout.page(f.key, screen) ?: screen.fromMain(f.page), items.filter { it.folder == f.key }, f.name) }
+            folderEntries.map { f -> Folder(f.key, layout.page(f.key, screen) ?: screen.fromMain(f.page), items.filter { it.folder == f.key }, f.name, f.cover) }
     }
 
     fun group(
@@ -132,6 +151,16 @@ class Shortcuts(
         val i = folderEntries.indexOfFirst { it.key == key }
         if (i < 0) return
         folderEntries[i] = folderEntries[i].copy(name = name.trim().ifEmpty { null })
+        save()
+    }
+
+    fun setCover(
+        key: String,
+        cover: Boolean,
+    ) {
+        val i = folderEntries.indexOfFirst { it.key == key }
+        if (i < 0 || folderEntries[i].cover == cover) return
+        folderEntries[i] = folderEntries[i].copy(cover = cover)
         save()
     }
 
@@ -334,7 +363,15 @@ class Shortcuts(
             array.put(o)
         }
         val folders = JSONArray()
-        for (f in folderEntries) folders.put(JSONObject().put("key", f.key).put("page", f.page).putOpt("name", f.name))
+        for (f in folderEntries) {
+            folders.put(
+                JSONObject()
+                    .put("key", f.key)
+                    .put("page", f.page)
+                    .putOpt("name", f.name)
+                    .apply { if (f.cover) put("cover", true) },
+            )
+        }
         prefs.edit {
             putString(ITEMS, Versioned.write(VERSION, array))
             putString(FOLDERS, Versioned.write(VERSION, folders))
@@ -347,6 +384,103 @@ class Shortcuts(
     private companion object {
         const val ITEMS = "items"
         const val FOLDERS = "folders"
+        const val VERSION = 1
+    }
+}
+
+class AndroidWidgets(
+    context: Context,
+    private val layout: WidgetLayout,
+) {
+    private val prefs = context.getSharedPreferences("app_widgets", Context.MODE_PRIVATE)
+    val items = mutableStateListOf<AndroidWidget>()
+
+    init {
+        (Versioned.read(prefs.getString(ITEMS, null), VERSION) as? JSONArray)?.let { array ->
+            items +=
+                array.mapObjects { o ->
+                    ComponentName.unflattenFromString(o.getString("provider"))?.let { provider ->
+                        AndroidWidget(
+                            id = o.getInt("id"),
+                            page = o.optInt("page", 1),
+                            provider = provider,
+                            label = o.optString("label").ifEmpty { provider.shortClassName.substringAfterLast('.') },
+                            size = o.optInt("w", 2) to o.optInt("h", 2),
+                            minSize = o.optInt("minW", 1) to o.optInt("minH", 1),
+                        )
+                    }
+                }
+        }
+    }
+
+    val ids get() = items.map { it.id }.toSet()
+
+    fun onGrid(screen: Screen = layout.screen): List<AndroidWidget> {
+        if (screen == Screen.MAIN) return items.toList()
+        // Compose: reading it makes a page chosen on this screen recompute home's items.
+        layout.pageStamp
+        return items.map { it.copy(page = layout.page(it.key, screen) ?: screen.fromMain(it.page)) }
+    }
+
+    fun add(widget: AndroidWidget) {
+        items.removeAll { it.id == widget.id }
+        if (layout.screen == Screen.MAIN) {
+            items += widget
+        } else {
+            items += widget.copy(page = 1)
+            layout.setPage(widget.key, widget.page)
+        }
+        save()
+    }
+
+    fun move(
+        key: String,
+        page: Int,
+        screen: Screen = layout.screen,
+    ) {
+        if (screen != Screen.MAIN) {
+            layout.setPage(key, page, screen)
+            return
+        }
+        val i = items.indexOfFirst { it.key == key }
+        if (i < 0) return
+        items[i] = items[i].copy(page = page)
+        save()
+    }
+
+    fun remove(key: String) {
+        val widget = items.firstOrNull { it.key == key } ?: return
+        items.remove(widget)
+        layout.remove(key)
+        onDelete(widget.id)
+        save()
+    }
+
+    private fun save() {
+        val array = JSONArray()
+        for (w in items) {
+            array.put(
+                JSONObject()
+                    .put("id", w.id)
+                    .put("page", w.page)
+                    .put("provider", w.provider.flattenToString())
+                    .put("label", w.label)
+                    .put("w", w.size.first)
+                    .put("h", w.size.second)
+                    .put("minW", w.minSize.first)
+                    .put("minH", w.minSize.second),
+            )
+        }
+        prefs.edit { putString(ITEMS, Versioned.write(VERSION, array)) }
+        onSave()
+    }
+
+    var onSave: () -> Unit = {}
+
+    var onDelete: (Int) -> Unit = {}
+
+    private companion object {
+        const val ITEMS = "items"
         const val VERSION = 1
     }
 }

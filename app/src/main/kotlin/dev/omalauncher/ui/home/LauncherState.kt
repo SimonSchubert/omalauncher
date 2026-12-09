@@ -32,13 +32,16 @@ class LauncherState {
 
     var homeMenuOpen by mutableStateOf(false)
 
+    var pickingWidget by mutableStateOf<WidgetPick?>(null)
+
     val homeCovered: Boolean
-        get() = drawer.value > 0.99f || shared != null || sharing != null
+        get() = drawer.value > 0.99f || shared != null || sharing != null || pickingWidget != null
 
     fun closeScreens() {
         homeMenuOpen = false
         shared = null
         sharing = null
+        pickingWidget = null
     }
 
     var editing by mutableStateOf<String?>(null)
@@ -60,7 +63,7 @@ class LauncherState {
     var statusBarAway by mutableStateOf(false)
 
     val fullScreen: Boolean
-        get() = statusBarAway && drawer.value < 0.01f && !homeMenuOpen && shared == null && sharing == null
+        get() = statusBarAway && drawer.value < 0.01f && !homeMenuOpen && shared == null && sharing == null && pickingWidget == null
 
     var currentPage by mutableIntStateOf(1)
 
