@@ -1,0 +1,37 @@
+Omalauncher는 Omarchy의 모습을 Android로 가져오는 키보드 친화적인 홈 화면이며, 휴대전화 앱 옆에서 완전한 Arch Linux ARM 시스템을 실행할 수 있습니다.
+
+테마
+Tokyo Night, Catppuccin, Gruvbox, Nord, Rose Pine, Kanagawa, Everforest 등 22가지 Omarchy 테마 중에서 고르세요. 각 테마는 런처 전체에 색을 입히고 전용 배경화면이 함께 제공되며, 라이브 배경화면으로도 사용할 수 있습니다.
+
+홈 화면, 위젯과 페이스
+• 그리드에 위젯과 고정된 앱을 배치하는 여러 페이지
+• 날짜, 날씨, 시스템 정보를 보여 주는 기본 위젯
+• 페이스: 만화 한 페이지, 터미널, 바우하우스 포스터처럼 한 장으로 그려지는 전체 페이지
+• 직접 수정할 수 있는 작은 오픈 언어로 만든 위젯, 페이스, 작은 앱과 게임이 있는 스토어
+• 모든 Android 앱을 검색할 수 있는 앱 서랍
+
+ARCH LINUX (선택 사항)
+런처는 Linux 없이도 작동합니다. 원하면 Omalauncher가 Arch Linux ARM을 다운로드하여 루팅 없이 proot로 실행합니다.
+• Linux 앱은 각자의 창으로 열리고, 최근 앱 화면에 각자의 카드가 생깁니다
+• Omalauncher가 Wayland 컴포지터이므로 foot 같은 그래픽 앱이 작동합니다
+• Arch Linux ARM과 AUR에서 패키지를 검색하고 설치할 수 있습니다
+• 홈 화면에서 명령을 실행하는 터미널 위젯
+• 파일: Linux 홈 폴더와 직접 고른 휴대전화 폴더를 다루는 파일 관리자로, 파일을 복사, 이동, 이름 변경, 삭제, 열기, 공유할 수 있습니다
+• 테마가 Linux 앱에도 적용됩니다
+
+코딩 에이전트
+Linux를 설치하면 홈 화면 하단의 프롬프트 바가 Claude Code, Codex, Copilot, Grok, opencode 같은 코딩 에이전트에 프롬프트를 보내고, 에이전트는 터미널에서 열립니다. 에이전트가 위젯을 만들어 줄 수도 있습니다.
+
+음성
+음성 버튼을 탭하고 코딩 에이전트와 대화하세요. 에이전트는 소리 내어 답하고, 무엇을 하는지 보여 주며, 명령을 실행하거나 파일을 바꾸기 전에 먼저 묻습니다. 입력하는 편이 좋다면 입력 모드로 바꿔 답변을 읽으세요. 음성은 Android가 인식하므로 텍스트만 Linux로 전달됩니다.
+
+키보드 단축키
+하드웨어 키보드에서: Super+T는 터미널을 열고, Super+D는 앱 서랍을 열고, Super+1~9는 페이지를 바꾸고, Super+W는 창을 닫습니다.
+
+언어
+English, Bahasa Indonesia, Español, Português, Deutsch, 简体中文, Русский, 日本語, Українська, Français, Türkçe, Italiano, Tiếng Việt, العربية, فارسی, 한국어.
+
+개인정보 보호
+계정, 광고, 추적이 없습니다. Omalauncher는 테마, 위젯, 날씨 그리고 원하는 경우 Linux와 그 패키지를 다운로드할 때만 인터넷에 연결합니다.
+
+Omalauncher는 독립 프로젝트이며 Omarchy 또는 Arch Linux와 관련이 없습니다.

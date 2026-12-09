@@ -131,6 +131,14 @@ panel "app drawer" {
       open: "باز کردن"; ask: "پرسیدن"; askInstallLinux: "از عامل بپرسید · نصب linux"; askInstallAgent: "از عامل بپرسید · نصب یک عامل"
       askAgent: (bin, text) => "از ${bin} بپرسید: ${text}"
     }
+    ko {
+      personal: "개인"; work: "업무"; apps: "앱"; linux: "linux"; shortcuts: "바로가기"; android: "android"
+      workApps: "업무용 앱"; workPaused: "업무용 앱 일시중지됨"; linuxApps: "linux 앱"; appStore: "앱 스토어"
+      pin: "홈 화면에 추가"; info: "앱 정보"; uninstall: "제거"; remove: "삭제"; edit: "수정"; voice: "음성으로 수정"; share: "공유"
+      settings: "설정"; turnOn: "사용"; pause: "일시중지"; installing: "설치 중…"; installLinux: "linux 설치"
+      open: "열기"; ask: "묻기"; askInstallLinux: "에이전트에게 묻기 · linux 설치"; askInstallAgent: "에이전트에게 묻기 · 에이전트 설치"
+      askAgent: (bin, text) => "${bin}에게 묻기: ${text}"
+    }
   }
   source d = android.drawer
   source ag = android.agents

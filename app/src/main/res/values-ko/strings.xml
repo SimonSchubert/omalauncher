@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Omalauncher</string>
+    <string name="wallpaper_label">Omarchy</string>
+    <string name="wallpaper_description">현재 Omarchy 테마의 배경입니다. 시스템 색상이 테마를 따릅니다.</string>
+    <!-- Names of the app's windows in Recents. -->
+    <string name="activity_linux">Linux</string>
+    <string name="activity_terminal">터미널</string>
+    <string name="activity_app">앱</string>
+    <string name="activity_files">파일</string>
+    <string name="activity_voice">음성</string>
+    <string name="activity_settings">설정</string>
+    <!-- In Android's notification access settings. -->
+    <string name="notification_listener">Omalauncher 위젯</string>
+</resources>

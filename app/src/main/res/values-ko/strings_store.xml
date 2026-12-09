@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The store of widgets (full-screen ones too) and apps (ui/StoreScreen.kt), sharing a widget (ui/ShareWidgetScreen.kt), a widget shared
+     with you (ui/SharedWidgetScreen.kt), adding an app's shortcut (ui/PinShortcutDialog.kt) and the community themes
+     (ui/ThemeCatalogScreen.kt). -->
+<resources>
+    <!-- The store's two titles, the widgets' and the apps'; a button in the header switches between them. -->
+    <string name="store_widgets_title">위젯 스토어</string>
+    <string name="store_apps_title">앱 스토어</string>
+    <!-- Over the apps store's row of picked apps, above the list of every app. -->
+    <string name="store_featured">추천</string>
+
+    <!-- What the store holds, one of; the button to the other store in the header, and the %s in the store's sentences below. -->
+    <string name="store_kind_widgets">위젯</string>
+    <string name="store_kind_faces">전체 화면 위젯</string>
+    <string name="store_kind_apps">앱</string>
+    <string name="store_kind_panels">패널</string>
+    <string name="store_kind_keybars">키 바</string>
+    <!-- One of them, in the title of a widget shared with you: "shared widget". -->
+    <string name="store_kind_widget">위젯</string>
+    <string name="store_kind_face">전체 화면 위젯</string>
+    <string name="store_kind_app">앱</string>
+    <string name="store_kind_panel">패널</string>
+    <string name="store_kind_keybar">키 바</string>
+
+    <!-- Beside the grid on a wide screen, before one is picked. -->
+    <string name="store_pick_widget">위젯을 선택하면 설치되는 항목과 실행되는 명령을 볼 수 있습니다</string>
+    <string name="store_pick_face">전체 화면 위젯을 선택하면 설치되는 항목과 실행되는 명령을 볼 수 있습니다</string>
+    <string name="store_pick_app">앱을 선택하면 설치되는 항목과 실행되는 명령을 볼 수 있습니다</string>
+    <string name="store_pick_panel">패널을 선택하면 설치되는 항목과 실행되는 명령을 볼 수 있습니다</string>
+    <string name="store_pick_keybar">키 바를 선택하면 설치되는 항목과 실행되는 명령을 볼 수 있습니다</string>
+    <string name="store_kind_strips">최근 앱 바</string>
+    <string name="store_kind_strip">최근 앱 바</string>
+    <string name="store_pick_strip">최근 앱 바를 선택하면 설치되는 항목과 실행되는 명령을 볼 수 있습니다</string>
+
+    <!-- %1$d is how many there are, %2$s what they are, like "widgets". -->
+    <string name="store_search">%2$s %1$d개 검색</string>
+    <!-- The store's tabs; the others are categories the store names. -->
+    <string name="store_tab_all">전체</string>
+    <string name="store_tab_new">신규</string>
+    <string name="store_tab_installed">설치됨</string>
+    <!-- The category of one the store gives none: a tab, and on its card. -->
+    <string name="store_category_other">기타</string>
+    <!-- A tab: its name and how many are in it. -->
+    <string name="store_tab">%1$s %2$d</string>
+    <!-- The installed tab with updates: its name, how many are installed, how many have an update. -->
+    <string name="store_tab_updates">%1$s %2$d · %3$d↑</string>
+
+    <!-- The terminal tiles the launcher has itself, above the store's. -->
+    <string name="store_builtin">기본 제공</string>
+    <string name="store_terminal">터미널</string>
+    <string name="store_terminal_details">6x4 · 셸</string>
+    <!-- %1$s is the coding agent's command, like "claude". -->
+    <string name="store_agent_details">6x6 · %1$s 실행</string>
+    <string name="store_on_home">✓ 홈 화면에 있음</string>
+    <string name="store_tap_to_add">탭하여 %1$d페이지에 추가</string>
+
+    <!-- %1$s is what they are, like "widgets"; %2$s the store's repo, like "SimonSchubert/omarchy-widgets". -->
+    <string name="store_reviewed">github.com/%2$s의 검토된 %1$s</string>
+    <string name="store_loading">로드 중…</string>
+    <!-- %1$s is what they are, like "widgets". -->
+    <string name="store_empty">아직 %1$s 없음</string>
+    <string name="store_no_new">새 %1$s 없음</string>
+    <string name="store_none_installed">스토어에서 설치한 %1$s 없음</string>
+    <!-- %1$s is what was searched for. -->
+    <string name="store_no_match">\"%1$s\"와(과) 일치하는 항목 없음</string>
+
+    <!-- A card's status line. -->
+    <string name="store_update_available">업데이트 있음</string>
+    <string name="store_installed">✓ 설치됨</string>
+    <string name="store_needs_newer">최신 런처 필요</string>
+    <string name="store_needs_linux">Linux 필요</string>
+    <!-- Full-screen widgets (faces), a whole home page each: their tab and their shape on a card where a widget's size goes ("clock · full screen"). -->
+    <string name="store_full_screen">전체 화면</string>
+    <!-- A face's page count, after its category: "clock · 3 pages". -->
+    <plurals name="store_pages">
+        <item quantity="other">%1$d페이지</item>
+    </plurals>
+    <!-- Beside the name of one added to the store in the last few days. -->
+    <string name="store_badge_new">NEW</string>
+
+    <!-- An entry's page. %1$d is the version of the widget language it needs. -->
+    <string name="store_needs_newer_detail">최신 런처가 필요합니다(owl %1$d). 설치하려면 런처를 업데이트하세요</string>
+    <string name="store_ai_rating">AI 평점</string>
+    <string name="store_ai_rating_how">사용자 리뷰가 아닙니다. 아래의 각 AI 모델에 이 항목을 스토어의 다른 항목과 나란히 여러 번 보여 주고, 매번 어느 쪽이 더 완성도 있어 보이는지, 어느 쪽을 계속 쓰고 싶은지 물었습니다. 이 선택으로 스토어 전체의 순위를 매기며, 별점은 각 모델 평점의 평균입니다.</string>
+    <string name="store_ai_rating_close">닫기</string>
+    <string name="store_ai_rating_by">순위 평가</string>
+    <string name="store_rating_claude">Claude</string>
+    <string name="store_rating_grok">Grok</string>
+    <string name="store_ai_stars">AI 평점: 별 5개 중 %1$s개</string>
+    <string name="store_may_have_changes">변경한 내용이 있을 수 있으며, 업데이트하면 덮어씁니다</string>
+    <string name="store_you_changed">변경한 내용이 있으며, 업데이트하면 덮어씁니다</string>
+    <!-- %1$s is the installed version, %2$s the new one. -->
+    <string name="store_update_anyway">그래도 업데이트 %1$s → %2$s</string>
+    <string name="store_update">업데이트 %1$s → %2$s</string>
+    <string name="store_open">열기</string>
+    <plurals name="store_add_missing_pages">
+        <item quantity="other">빠진 페이지 %1$d개 추가</item>
+    </plurals>
+    <string name="store_add_to_page">%1$d페이지에 추가</string>
+    <string name="store_add_as_face">전체 화면 위젯으로 추가</string>
+    <string name="store_install">설치</string>
+    <string name="store_uninstall">제거</string>
+    <string name="store_remove">삭제</string>
+    <!-- %1$s is its name. -->
+    <string name="store_uninstall_confirm">%1$s을(를) 제거하시겠습니까?</string>
+    <string name="store_remove_confirm">%1$s을(를) 삭제하시겠습니까?</string>
+    <string name="store_remove_file">파일은 위젯 폴더의 .removed/로 이동합니다.</string>
+    <string name="store_remove_files">파일은 위젯 폴더의 .removed/로 이동합니다.</string>
+    <string name="store_changed_since_approval">승인한 버전 이후 명령이나 패키지가 변경되었습니다</string>
+
+    <!-- Where one added went. -->
+    <string name="store_added_widget">✓ 홈 화면에 추가됨</string>
+    <string name="store_added_face">✓ 첫 페이지 왼쪽에 추가됨</string>
+    <string name="store_added_app">✓ 앱 서랍에 추가됨</string>
+    <string name="store_added_panel">✓ 동작 설정에 추가됨</string>
+    <string name="store_added_keybar">✓ 위젯 폴더에 추가됨</string>
+
+    <string name="store_needs_linux_app">Linux 필요: Arch에서 명령을 실행하므로 설정에서 Linux를 설치하면 앱 서랍에 표시됩니다</string>
+    <string name="store_needs_linux_widget">Linux 필요: Arch에서 명령을 실행하므로 설정에서 Linux를 설치할 때까지 자리표시자로 대기합니다</string>
+
+    <!-- %1$s lists them by package manager, like "pacman: jq, curl; aur: yay". -->
+    <string name="store_installs_packages">설치할 패키지: %1$s</string>
+    <string name="store_packages_none">없음</string>
+    <string name="store_runs_no_commands">실행하는 명령 없음</string>
+    <string name="store_runs_commands">Arch에서 다음 명령을 실행합니다:</string>
+
+    <!-- What's happening to an entry, while it is. -->
+    <string name="store_installing">설치 중…</string>
+    <string name="store_updating">업데이트 중…</string>
+    <string name="store_adding_pages">페이지 추가 중…</string>
+    <!-- %1$s is why, an error message from the system. -->
+    <string name="store_load_failed">스토어를 로드할 수 없음: %1$s</string>
+    <string name="store_download_mismatch">다운로드한 파일이 검토된 버전과 일치하지 않습니다. 나중에 다시 시도하세요</string>
+    <!-- %1$s is why, an error message. -->
+    <string name="store_install_failed">설치 실패: %1$s</string>
+
+    <!-- A widget someone shared with you. %1$s is what it is, like "widget". -->
+    <string name="store_shared_title">공유된 %1$s</string>
+    <!-- %1$s is the site it's on, like "dpaste.com". -->
+    <string name="store_shared_fetching">%1$s에서 가져오는 중…</string>
+    <string name="store_shared_unreadable">읽을 수 없습니다</string>
+    <!-- %1$s is why. -->
+    <string name="store_shared_not_widget">이 링크에는 위젯이 없습니다: %1$s.</string>
+    <!-- In place of the name of one shared without one. -->
+    <string name="store_shared_unnamed_app">이름 없는 앱</string>
+    <string name="store_shared_unnamed_widget">이름 없는 위젯</string>
+    <!-- %1$s is its version and size when it says them, like " · v1.2 · 4x2", or nothing; %2$.1f its size in kilobytes. -->
+    <string name="store_shared_info">공유받음%1$s · %2$.1f KB</string>
+    <string name="store_shared_warning">보낸 사람을 신뢰하는 경우에만 추가하세요. 아래 명령이 Arch에서 사용자 권한으로, 사용자의 파일과 네트워크에 접근하여 실행됩니다.</string>
+    <!-- %1$d is the version of the widget language it needs. -->
+    <string name="store_shared_needs_newer">최신 런처가 필요합니다(owl %1$d). 추가하려면 런처를 업데이트하세요</string>
+    <!-- %1$s is its name. -->
+    <string name="store_shared_replace">이전에 공유된 %1$s 대체</string>
+    <string name="store_add_to_drawer">앱 서랍에 추가</string>
+    <string name="store_add_to_panels">동작 패널에 추가</string>
+    <string name="store_add_to_widgets_folder">위젯 폴더에 추가</string>
+    <string name="store_hide_file">파일 숨기기</string>
+    <string name="store_show_file">전체 파일 보기</string>
+    <string name="store_review_with_agent">에이전트로 검토</string>
+
+    <!-- Sharing a widget. %1$s is its name. -->
+    <string name="store_share_title">%1$s 공유</string>
+    <string name="store_check_secrets">에이전트로 비밀 정보 확인</string>
+    <!-- %1$s is a file name. -->
+    <string name="store_share_unreadable">%1$s을(를) 읽을 수 없음</string>
+    <!-- %1$s is a file name, %2$d the most a launcher takes. -->
+    <string name="store_share_too_big">%1$s이(가) %2$d KB를 초과하여 런처가 받을 수 있는 크기보다 큽니다</string>
+    <string name="store_uploading">업로드 중…</string>
+    <string name="store_share_get_code">QR 코드 받기</string>
+    <string name="store_something_wrong">문제가 발생했습니다</string>
+    <!-- %1$s is the site, like "dpaste.com"; %2$d how many days it keeps it. -->
+    <plurals name="store_share_uploads">
+        <item quantity="other">%1$s에 %2$d일 동안 공개로 업로드합니다</item>
+    </plurals>
+    <string name="store_share_send_link">또는 링크를 보내세요. 링크는 영구적이며 파일 전체가 담겨 있습니다.</string>
+    <string name="store_share_too_big_link">너무 커서 링크로 보낼 수 없습니다. QR 코드로 공유하세요.</string>
+    <!-- %1$s is the site, like "dpaste.com"; %2$d how many days it keeps it. -->
+    <plurals name="store_share_pasted_permanent">
+        <item quantity="other">%1$s로 연결되며 %2$d일 후 사라집니다. 아래 링크는 영구적입니다.</item>
+    </plurals>
+    <plurals name="store_share_pasted">
+        <item quantity="other">%1$s로 연결되며 %2$d일 후 사라집니다.</item>
+    </plurals>
+    <string name="store_share_permanent">영구적: 이미지에 파일 전체가 담겨 있습니다.</string>
+    <string name="store_share_code">QR 코드 공유</string>
+    <string name="store_share_link">링크 공유</string>
+    <string name="store_copied">복사됨</string>
+    <string name="store_copy_link">링크 복사</string>
+    <!-- The subject of a shared message and the clipboard's label; %1$s is the widget's name. -->
+    <string name="store_share_subject">%1$s 위젯</string>
+    <!-- The clipboard's label for the code's image; %1$s is the widget's name. -->
+    <string name="store_share_code_clip">%1$s QR 코드</string>
+    <!-- The title of Android's share sheet; %1$s is the widget's name. -->
+    <string name="store_share_chooser">%1$s 공유</string>
+    <string name="store_in_store">스토어에 등록</string>
+    <!-- %1$s is the store's repo, like "SimonSchubert/omarchy-widgets". -->
+    <string name="store_issue_info">github.com/%1$s에 이슈로 올립니다. 검토가 끝나면 누구나 설치할 수 있습니다.</string>
+    <string name="store_pr_info">또는 에이전트로 풀 리퀘스트를 만들면 미리보기도 추가할 수 있습니다.</string>
+    <string name="store_create_pr">에이전트로 풀 리퀘스트 만들기</string>
+    <string name="store_open_issue">GitHub 이슈 열기</string>
+    <!-- %1$s is a web address. -->
+    <string name="store_no_browser">%1$s을(를) 열 브라우저가 없습니다</string>
+    <!-- %1$s is the site, like "dpaste.com". -->
+    <string name="store_issue_uploads">검토를 위해 %1$s에 공개로 업로드합니다</string>
+    <!-- %1$s is why. -->
+    <string name="store_upload_failed">✗ 업로드할 수 없음: %1$s</string>
+
+    <!-- An app asks to put one of its shortcuts on the home screen. -->
+    <string name="store_pin_title">홈 화면에 추가하시겠습니까?</string>
+    <!-- %1$s is the app that asks. -->
+    <string name="store_pin_from">%1$s 앱에서 요청</string>
+    <string name="store_cancel">취소</string>
+    <string name="store_add">추가</string>
+
+    <!-- The community themes listed on omarchy.org/themes. -->
+    <string name="store_theme_title">커뮤니티 테마</string>
+    <plurals name="store_theme_search">
+        <item quantity="other">테마 %1$d개 검색</item>
+    </plurals>
+    <string name="store_theme_header">커뮤니티에서 만들고 omarchy.org/themes에 등록된 테마 · GitHub에서 설치</string>
+    <!-- The sort chips; dates and stars come from GitHub. -->
+    <string name="store_theme_sort">정렬</string>
+    <string name="store_theme_sort_listed">등록순</string>
+    <string name="store_theme_sort_newest">최신순</string>
+    <string name="store_theme_sort_rating">평점순</string>
+    <string name="store_theme_in_use">✓ 사용 중</string>
+    <!-- Under a theme's screenshot, with its colors: whether it is a light or a dark theme, how many wallpapers it has, and its download size. -->
+    <string name="store_theme_light">밝은 테마</string>
+    <string name="store_theme_dark">어두운 테마</string>
+    <plurals name="store_theme_wallpapers">
+        <item quantity="other">배경화면 %d개</item>
+    </plurals>
+    <!-- Buttons under a theme's screenshot: use the installed theme, or open its repo. -->
+    <string name="store_theme_use">사용</string>
+    <string name="store_theme_github">GitHub</string>
+    <!-- %1$s is where it comes from, like "github.com/owner/repo". -->
+    <string name="store_theme_install_message">출처: %1$s. Linux에는 색상과 배경화면만 적용되며, 스크립트나 터미널 설정은 적용되지 않습니다.</string>
+    <!-- %2$s is the name of the user's own theme it replaces. -->
+    <string name="store_theme_install_message_replaces">출처: %1$s. Linux에는 색상과 배경화면만 적용되며, 스크립트나 터미널 설정은 적용되지 않습니다.\n\n기존의 %2$s 테마를 대체합니다.</string>
+    <!-- %2$s is the name of Omarchy's theme of the same name. -->
+    <string name="store_theme_install_message_over">출처: %1$s. Linux에는 색상과 배경화면만 적용되며, 스크립트나 터미널 설정은 적용되지 않습니다.\n\nOmarchy의 %2$s 테마 대신 사용되며, 삭제하면 원래 테마로 돌아갑니다.</string>
+    <!-- %1$s is the theme's name, %2$d how many megabytes have downloaded. -->
+    <string name="store_theme_installing">%1$s 설치 중… %2$d MB</string>
+    <!-- %1$s is why, an error message from the system. -->
+    <string name="store_theme_catalog_failed">omarchy.org/themes를 로드할 수 없음: %1$s</string>
+    <string name="store_theme_page_changed">페이지가 변경되어 읽을 수 없습니다</string>
+    <!-- %1$s is what the user gave as the theme's repo. -->
+    <string name="store_theme_not_github">GitHub 저장소가 아님: %1$s</string>
+    <!-- %1$s is the repo, like "github.com/owner/repo". -->
+    <string name="store_theme_not_on_github">%1$s은(는) GitHub에 없습니다</string>
+    <string name="store_theme_no_colors">colors.toml이나 alacritty.toml이 없습니다</string>
+    <string name="store_theme_cant_move">테마를 제자리로 옮길 수 없습니다</string>
+    <string name="store_panels_title">패널 스토어</string>
+    <string name="store_panel_gesture_title">%1$s 열기 동작</string>
+    <string name="store_panel_instead">%1$s 대신</string>
+    <string name="store_panel_not_now">나중에</string>
+    <string name="store_panel_on">✓ %1$s(으)로 열림</string>
+    <string name="store_panel_pick">동작 선택</string>
+</resources>

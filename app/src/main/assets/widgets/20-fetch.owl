@@ -289,6 +289,25 @@ widget "fetch" {
         "failing": "معیوب", "wireless": "بی‌سیم", "dock": "پایه"
       }, w, w)
     }
+    ko {
+      uptime: "가동 시간"; packages: "패키지"; display: "화면"; theme: "테마"; memory: "메모리"; disk: "디스크"
+      battery: "배터리"; apps: "앱"; byDefault: "기본"; phone: "휴대전화"; device: "기기"; hardware: "하드웨어"
+      network: "네트워크"; launcher: "런처"; security: "보안"; build: "빌드"; locale: "언어"; cores: "코어"
+      storage: "저장용량"; speed: "속도"; received: "받음"; sent: "보냄"; mobile: "모바일 데이터"
+      level: "잔량"; temperature: "온도"; voltage: "전압"; health: "상태"; cycles: "충전 횟수"
+      technology: "종류"; version: "버전"; explicit: "직접 설치"; upgraded: "마지막 업그레이드"; never: "없음"
+      unknown: "알 수 없음"; installLinux: "linux 설치"
+      notInstalled: "설치되지 않았습니다. arch linux arm을 설치하면 런처에 터미널, 에이전트, pacman이 추가됩니다."
+      upTo: ghz => " · 최대 ${ghz} GHz"
+      androidApps: n => "android 앱 ${n}개"
+      appCount: n => "앱 ${n}개"
+      // android.battery's status, health and plug.
+      word: w => get({
+        "charging": "충전 중", "plugged in": "전원 연결됨", "on battery": "배터리 사용 중", "good": "좋음",
+        "overheating": "과열", "dead": "수명 다함", "over voltage": "과전압", "cold": "저온",
+        "failing": "이상", "wireless": "무선", "dock": "도크"
+      }, w, w)
+    }
   }
 
   // The phone, from Android: works without Linux.

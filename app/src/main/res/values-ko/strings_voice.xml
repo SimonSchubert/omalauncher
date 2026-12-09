@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="voice_listening">듣는 중 · 탭하여 보내기</string>
+    <string name="voice_listening_working">듣는 중 · 아직 작업 중</string>
+    <!-- Under the orb right after a tap, while on-device speech recognition loads: what's said is kept. -->
+    <string name="voice_listening_preparing">준비 중 · 바로 말씀하셔도 됩니다</string>
+    <string name="voice_starting">시작 중</string>
+    <!-- Under the orb while an agent waits for an OK; %1$s is the time it has been working, like 0:12. -->
+    <string name="voice_needs_ok">승인 필요 · %1$s</string>
+    <string name="voice_working">작업 중 · %1$s</string>
+    <!-- Under the orb while a reply is read aloud: a tap talks over it. -->
+    <string name="voice_tap_over">탭하여 끼어들기</string>
+    <string name="voice_tap">탭하여 말하기</string>
+    <!-- A toggle: every question the agent asks is answered yes. -->
+    <string name="voice_allow_all">모두 허용</string>
+    <!-- Starts a new conversation; the last one can be resumed. -->
+    <string name="voice_new">새 대화</string>
+    <!-- Brings back the last conversation. -->
+    <string name="voice_resume">이어서 하기</string>
+    <string name="voice_no_speech">음성 기능에는 음성 인식이 필요하지만 이 휴대전화에는 없습니다. Google의 음성 인식 및 합성 같은 앱을 설치하고 Android의 음성 입력 설정에서 선택하세요. 또는 직접 입력하세요.</string>
+    <string name="voice_input_settings">음성 입력</string>
+    <!-- Switches from talking to typing. -->
+    <string name="voice_type">입력</string>
+    <string name="voice_no_agent">음성 기능은 Linux의 코딩 에이전트와 대화합니다. 대화하려면 에이전트를 설치하세요.</string>
+    <string name="voice_agents">에이전트</string>
+    <string name="voice_log_in">로그인</string>
+    <string name="voice_thinking">생각 중</string>
+    <plurals name="voice_steps">
+        <item quantity="other">%1$d단계</item>
+    </plurals>
+    <!-- The text field's hint; %1$s is the agent, like Claude Code. -->
+    <string name="voice_message">%1$s에게 메시지 보내기</string>
+    <string name="voice_answer_hint">예, 아니요 또는 대신 할 일</string>
+    <string name="voice_send">보내기</string>
+    <string name="voice_erase">말한 내용 지우기</string>
+    <string name="voice_stop">중지</string>
+    <!-- The approval card; %1$s is the agent, %2$s what it wants to do (a voice_do_ phrase, like "run a command"). -->
+    <string name="voice_wants">%1$s의 요청: %2$s</string>
+    <string name="voice_allow">허용</string>
+    <string name="voice_always">항상 허용</string>
+    <string name="voice_deny">거부</string>
+    <string name="voice_or_type">또는 예, 아니요, 대신 할 일을 입력하세요</string>
+    <string name="voice_or_say">또는 원을 탭하고 예, 아니요, 대신 할 일을 말하세요</string>
+    <!-- Under a picture shown whole. -->
+    <string name="voice_tap_close">탭하여 닫기</string>
+    <!-- Steps of a task, shown as they happen. %1$s is a command's description or the command. -->
+    <string name="voice_step_run">실행 중: %1$s</string>
+    <!-- %1$s is a file name or a web site. -->
+    <string name="voice_step_read">%1$s 읽는 중</string>
+    <string name="voice_step_write">%1$s 쓰는 중</string>
+    <string name="voice_step_edit">%1$s 수정 중</string>
+    <string name="voice_step_delete">%1$s 삭제 중</string>
+    <string name="voice_step_search">%1$s 검색 중</string>
+    <string name="voice_step_web">웹 검색 중: %1$s</string>
+    <string name="voice_step_subtask">하위 작업: %1$s</string>
+    <string name="voice_step_plan">계획 중</string>
+    <!-- A step whose tool has no name. -->
+    <string name="voice_step_tool">도구</string>
+    <!-- What the agent wants to do, in "%1$s wants to %2$s" (voice_wants, voice_say_wants): an infinitive phrase. -->
+    <string name="voice_do_run">명령 실행: %1$s</string>
+    <!-- Like voice_do_run when the command itself is shown below. -->
+    <string name="voice_do_command">명령 실행</string>
+    <string name="voice_do_read">%1$s 읽기</string>
+    <string name="voice_do_write">%1$s 쓰기</string>
+    <string name="voice_do_edit">%1$s 수정</string>
+    <string name="voice_do_delete">%1$s 삭제</string>
+    <string name="voice_do_search">%1$s 검색</string>
+    <string name="voice_do_web">웹에서 %1$s 검색</string>
+    <string name="voice_do_subtask">하위 작업 시작: %1$s</string>
+    <string name="voice_do_plan">계획 세우기</string>
+    <string name="voice_do_tool">%1$s 사용</string>
+    <string name="voice_do_tool_unknown">도구 사용</string>
+    <!-- Said aloud when the agent asks to do something; %2$s is one of the voice_do_ phrases. -->
+    <string name="voice_say_wants">%1$s이(가) 다음 작업을 하려고 합니다. %2$s. 허용하시겠습니까?</string>
+    <!-- Said aloud while the agent works quietly. -->
+    <string name="voice_say_failed">죄송합니다. 제대로 되지 않았습니다.</string>
+    <!-- In place of the agent's name when there is none. -->
+    <string name="voice_the_agent">에이전트</string>
+    <!-- Notes in the conversation, lower case. -->
+    <string name="voice_note_allow_all">%1$s의 모든 요청을 허용합니다</string>
+    <string name="voice_note_ask_again">작업할 때마다 다시 물어봅니다</string>
+    <string name="voice_note_task_stopped">마지막 작업이 중지되었습니다. 이어서 하려면 계속이라고 말하세요</string>
+    <string name="voice_note_cant_continue">마지막 대화를 이어갈 수 없어 새 대화를 시작합니다</string>
+    <string name="voice_cant_start">%1$s을(를) 시작할 수 없음: %2$s</string>
+    <string name="voice_restarted">%1$s이(가) 중지되어 다시 시작했습니다. 다시 요청하세요</string>
+    <!-- %2$s is what the agent printed last, in its own words. -->
+    <string name="voice_stopped">%1$s 중지됨: %2$s</string>
+    <string name="voice_nothing_to_say">%1$s이(가) 할 말이 없다고 답했습니다</string>
+    <string name="voice_no_answer">%1$s의 응답이 아직 없습니다. 할당량을 초과했거나 로그인하지 않았을 수 있습니다</string>
+    <string name="voice_quiet">%1$s이(가) 2분 동안 응답하지 않습니다. 멈춘 것 같으면 중지하세요</string>
+    <string name="voice_offline">인터넷 연결 없음: 휴대전화가 온라인 상태가 될 때까지 %1$s이(가) 응답할 수 없습니다</string>
+    <!-- When the agent gave no reason for a failure. -->
+    <string name="voice_failed">실패했습니다</string>
+    <!-- %1$s is the agent's error, like a network error. -->
+    <string name="voice_retrying">다시 시도 중: %1$s</string>
+    <!-- The voice settings: the chip in the top row and the dialog it opens. -->
+    <string name="voice_voice">음성</string>
+    <string name="voice_language">언어</string>
+    <!-- The language picked in the launcher, which Voice uses unless another is picked; %1$s is its name. -->
+    <string name="voice_language_launcher">기본값(%1$s)</string>
+    <string name="voice_default">기본값</string>
+    <string name="voice_default_named">기본값(%1$s)</string>
+    <!-- After a voice that needs the internet. -->
+    <string name="voice_online">온라인</string>
+    <string name="voice_speed">속도</string>
+    <string name="voice_tts_settings">텍스트 음성 변환 설정</string>
+    <string name="voice_no_voice">이 휴대전화에는 아직 %1$s 음성이 없습니다. 텍스트 음성 변환 설정에서 다운로드하세요.</string>
+    <string name="voice_sample">답변은 이렇게 들립니다.</string>
+    <!-- Speech recognition in the voice settings: the phone's recognizer, or Parakeet, downloaded on request. -->
+    <string name="voice_recognition">음성 인식</string>
+    <!-- Which recognizer listens: the phone's own (usually Google's), as opposed to Parakeet. -->
+    <string name="voice_recognition_phone">휴대전화 기본</string>
+    <string name="voice_recognition_parakeet">Parakeet, 이 휴대전화에서</string>
+    <string name="voice_parakeet_about">Parakeet은 이 휴대전화에서 직접 음성을 인식합니다. 오프라인으로, 신호음 없이, 25개 유럽 언어를 지원합니다. 다운로드 크기는 %1$s입니다.</string>
+    <string name="voice_parakeet_download">다운로드</string>
+    <string name="voice_parakeet_mobile_data">모바일 데이터를 사용 중입니다</string>
+    <!-- Download progress: %1$s and %2$s are sizes, like 312 MB of 670 MB. -->
+    <string name="voice_parakeet_progress">%1$s / %2$s</string>
+    <string name="voice_parakeet_checking">다운로드 확인 중…</string>
+    <string name="voice_parakeet_cancel">취소</string>
+    <string name="voice_parakeet_delete">Parakeet 삭제 · %1$s</string>
+    <string name="voice_parakeet_failed">다운로드 중단됨: %1$s</string>
+    <string name="voice_parakeet_space">저장공간 부족: %1$s가 더 필요합니다</string>
+    <string name="voice_parakeet_damaged">다운로드한 파일이 손상되었습니다. 다시 시도하세요</string>
+    <!-- %1$s is a language name, like Japanese. -->
+    <string name="voice_parakeet_language">Parakeet은 %1$s을(를) 지원하지 않아 휴대전화의 음성 인식기가 대신 듣습니다.</string>
+    <!-- Reading aloud in the voice settings: the phone's text-to-speech, or Supertonic, downloaded on request. -->
+    <string name="voice_reading">소리 내어 읽기</string>
+    <string name="voice_reading_phone">휴대전화의 텍스트 음성 변환</string>
+    <string name="voice_reading_supertonic">Supertonic, 이 휴대전화에서</string>
+    <string name="voice_supertonic_about">Supertonic은 이 휴대전화에서 직접 답변을 소리 내어 읽습니다. 오프라인으로, 자연스러운 음성으로, 31개 언어를 지원합니다. 다운로드 크기는 %1$s입니다.</string>
+    <string name="voice_supertonic_delete">Supertonic 삭제 · %1$s</string>
+    <!-- %1$s is a language name, like Chinese. -->
+    <string name="voice_supertonic_language">Supertonic은 %1$s을(를) 지원하지 않아 휴대전화의 텍스트 음성 변환이 대신 읽습니다.</string>
+    <!-- Supertonic's voices, numbered: female 1 to 5, male 1 to 5. -->
+    <string name="voice_female">여성 %1$d</string>
+    <string name="voice_male">남성 %1$d</string>
+    <!-- In the voice settings: how long a pause in speech sends it to the agent; off means only a tap on the orb does. -->
+    <string name="voice_send_after">말을 멈추면 보내기</string>
+    <string name="voice_send_after_off">사용 안함</string>
+    <!-- A number of seconds, short: 2 s. -->
+    <string name="voice_seconds">%1$d초</string>
+    <!-- Under the orb while the agent waits for the answer to a question it asked; %1$s is the time it has been working. -->
+    <string name="voice_needs_answer">답변 필요 · %1$s</string>
+    <string name="voice_your_answer">내 답변</string>
+    <!-- Above a question the agent asks the user; %1$s is the agent, like Hermes. -->
+    <string name="voice_asks">%1$s의 질문</string>
+    <!-- Answers the agent's question with nothing. -->
+    <string name="voice_skip">건너뛰기</string>
+    <string name="voice_skipped">질문을 건너뛰었습니다</string>
+    <string name="voice_or_type_answer">또는 직접 답변을 입력하세요</string>
+    <string name="voice_or_say_answer">또는 원을 탭하고 답변을 말하세요</string>
+    <!-- Said aloud after a question the agent asks; %1$s is its choices, separated by commas. -->
+    <string name="voice_say_choices">선택지: %1$s.</string>
+    <!-- In the conversation when Voice was opened to change a widget or app; %1$s is its name. -->
+    <string name="voice_note_edit">%1$s 수정 중 · 변경할 내용을 말하세요</string>
+    <!-- The button by the controls that adds a picture or what's copied to the next message, said or typed. -->
+    <string name="voice_attach">사진 또는 클립보드 첨부</string>
+    <!-- Its two choices: one from the phone's photos, or what's on the clipboard. -->
+    <string name="voice_attach_picture">사진</string>
+    <string name="voice_attach_paste">붙여넣기</string>
+    <string name="voice_attach_failed">사진을 첨부할 수 없습니다</string>
+    <!-- Takes a picture or pasted text off the message before it's sent. -->
+    <string name="voice_detach">삭제</string>
+</resources>

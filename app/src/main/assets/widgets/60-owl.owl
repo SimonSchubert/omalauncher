@@ -93,6 +93,11 @@ widget "owl" {
       music: "موسیقی"; minutes: n => "${n} دقیقه"; hours: n => "${n} ساعت"
       day: d => "روز ${d}"; tiredShort: b => "خسته · ${b}%"; tired: b => "خسته · باتری ${b}%"; fed: t => "غذا: ${t} پیش"
     }
+    ko {
+      eggShort: "탭해서 부화"; egg: "알 · 탭해서 부화"; hungryShort: "탭해서 먹이 주기"; hungry: "배고파요 · 탭해서 먹이 주기"
+      music: "음악"; minutes: n => "${n}분"; hours: n => "${n}시간"
+      day: d => "${d}일째"; tiredShort: b => "지침 · ${b}%"; tired: b => "지침 · 배터리 ${b}%"; fed: t => "${t} 전에 먹음"
+    }
   }
 
   source now = clock every 1s

@@ -27,7 +27,7 @@ import dev.omalauncher.storage.LauncherData
  * for a home app ("Can't change activity type once set").
  */
 object AppLanguage {
-    val supported = listOf("en", "id", "es", "pt", "de", "zh", "ru", "ja", "uk", "fr", "tr", "it", "vi", "ar", "fa")
+    val supported = listOf("en", "id", "es", "pt", "de", "zh", "ru", "ja", "uk", "fr", "tr", "it", "vi", "ar", "fa", "ko")
 
     private val ownDigits = setOf("ar", "fa")
 

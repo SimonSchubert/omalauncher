@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The style menu (ui/StyleScreen.kt), settings' pages, gestures and coding agents screens. -->
+<resources>
+    <string name="style_title">스타일</string>
+
+    <!-- Section headings. -->
+    <string name="style_home_screen">홈 화면</string>
+    <string name="style_widgets">위젯</string>
+    <string name="style_screens">화면</string>
+    <string name="style_keybar">터미널 키 바</string>
+    <string name="style_system_bars">시스템 바</string>
+    <!-- The font of the launcher and its widgets. -->
+    <string name="style_launcher_widgets">런처 및 위젯</string>
+    <string name="style_theme">테마</string>
+    <string name="style_background">배경</string>
+    <string name="style_terminal">터미널</string>
+
+    <!-- Option names and their choices, in a narrow column beside the choices. -->
+    <string name="style_icons">아이콘</string>
+    <string name="style_monochrome">단색</string>
+    <string name="style_colored">컬러</string>
+    <string name="style_icon_pack">아이콘 팩</string>
+    <string name="style_icon_pack_none">없음</string>
+    <string name="style_home_apps">홈 앱</string>
+    <string name="style_boxed">상자형</string>
+    <string name="style_icon_only">아이콘만</string>
+    <string name="style_recent_apps">최근 앱</string>
+    <string name="style_shown">표시</string>
+    <string name="style_hidden">숨김</string>
+    <string name="style_empty_page_left">왼쪽 빈 페이지</string>
+    <string name="style_empty_page_right">오른쪽 빈 페이지</string>
+    <string name="style_columns">열</string>
+    <!-- Whether home is one page, or as many as its apps take. -->
+    <string name="style_pages">페이지</string>
+    <string name="style_pages_one">하나</string>
+    <string name="style_pages_auto">자동</string>
+    <!-- A foldable's cover screen: home upright with the bar below (true), or turned on its side as in landscape. -->
+    <string name="style_cover_screen">커버 화면</string>
+    <string name="style_cover_upright">세로</string>
+    <string name="style_cover_turned">가로</string>
+    <!-- A foldable's inner screen unfolded: a home of its own there, or the pages as on the phone. -->
+    <string name="style_unfolded">펼친 화면</string>
+    <string name="style_unfolded_own">별도의 홈</string>
+    <string name="style_unfolded_pages">페이지</string>
+    <string name="style_unfolded_columns">펼친 화면 열</string>
+    <string name="style_corners">모서리</string>
+    <string name="style_corners_edge">각진</string>
+    <string name="style_corners_soft">부드러운</string>
+    <string name="style_corners_round">둥근</string>
+    <!-- Like Hyprland's gaps_in and gaps_out: space between tiles, and from them to the screen's edges. -->
+    <string name="style_gaps_in">안쪽 간격</string>
+    <string name="style_gaps_out">바깥쪽 간격</string>
+    <string name="style_border_width">테두리 두께</string>
+    <string name="style_opacity">불투명도</string>
+    <string name="style_frosted_glass">반투명 유리</string>
+    <string name="style_on">사용</string>
+    <string name="style_off">사용 안함</string>
+    <string name="style_status_bar">상태 표시줄</string>
+    <!-- The band behind the system bars' icons. -->
+    <string name="style_bars_background">배경</string>
+    <string name="style_font">글꼴</string>
+    <string name="style_system_font">시스템 기본값</string>
+    <!-- The terminal's text size. -->
+    <string name="style_text">텍스트</string>
+    <string name="style_text_smaller">작게</string>
+    <string name="style_text_default">기본</string>
+    <string name="style_text_larger">크게</string>
+    <string name="style_preview">미리보기</string>
+    <!-- Stands in for an app's name in the home screen preview. -->
+    <string name="style_preview_app">앱</string>
+    <string name="style_reset">초기화</string>
+    <!-- Under an option that sets several settings at once, which style.toml set to different values. -->
+    <string name="style_differ_step">style.toml에서 값이 서로 다릅니다. 여기서 선택하면 모두 같은 값으로 설정됩니다</string>
+    <string name="style_differ">값이 서로 다름</string>
+    <!-- %1$s is the value from style.toml, like "0.7" or "they differ". -->
+    <string name="style_custom">사용자 지정: %1$s, style.toml에서 설정</string>
+    <!-- %1$s is a file path. -->
+    <string name="style_more_settings">테두리 및 바 색상 등 추가 설정: %1$s</string>
+
+    <!-- The terminal key bar's file, keybar.owl. -->
+    <string name="style_keys">키</string>
+    <string name="style_keybar_removed">삭제됨</string>
+    <string name="style_keybar_errors">오류 있음</string>
+    <string name="style_keybar_stock">기본</string>
+    <string name="style_keybar_edited">수정됨</string>
+    <string name="style_keybar_edit">에이전트로 수정</string>
+    <string name="style_keybar_back_to_stock">기본값으로 되돌리기</string>
+    <!-- %1$s is the file name, keybar.owl. -->
+    <string name="style_keybar_gone">%1$s 파일이 없어 기본 키가 표시됩니다</string>
+    <string name="style_keybar_restore_title">기본 키로 되돌리시겠습니까?</string>
+    <string name="style_keybar_restore_message">현재 keybar.owl이 이 런처에 포함된 파일로 대체됩니다.</string>
+    <string name="style_strip">최근 앱 바</string>
+    <string name="style_strip_removed">삭제됨</string>
+    <string name="style_strip_stock">기본</string>
+    <string name="style_strip_edited">수정됨</string>
+    <string name="style_strip_back_to_stock">기본값으로 되돌리기</string>
+    <string name="style_strip_gone">%1$s 파일이 없어 기본 최근 앱 바가 표시됩니다</string>
+    <string name="style_strip_restore_title">기본 최근 앱 바로 되돌리시겠습니까?</string>
+    <string name="style_strip_restore_message">현재 strip.owl이 이 런처에 포함된 파일로 대체됩니다.</string>
+    <string name="style_replace">대체</string>
+
+    <!-- Themes. -->
+    <string name="style_browse">둘러보기</string>
+    <string name="style_install">설치</string>
+    <string name="style_install_theme">테마 설치</string>
+    <string name="style_install_hint">테마의 GitHub 저장소입니다. 같은 이름의 설치된 테마를 대체합니다.</string>
+    <!-- A theme the user installed from no known repo. -->
+    <string name="style_own_theme">내 테마</string>
+    <string name="style_update">업데이트</string>
+    <string name="style_remove">삭제</string>
+    <!-- %1$s is the theme's name. -->
+    <string name="style_remove_theme_title">%1$s 테마를 삭제하시겠습니까?</string>
+    <string name="style_remove_theme_builtin">변경한 내용은 삭제되고 Omarchy의 기본 버전은 유지됩니다.</string>
+    <string name="style_remove_deleted">휴대전화와 Linux에서 모두 삭제됩니다.</string>
+    <string name="style_themes_downloading">Omarchy의 다른 테마를 github.com/omacom/omarchy에서 다운로드하는 중입니다(약 70MB).</string>
+    <string name="style_themes_not_installed">Omarchy 테마가 아직 설치되지 않았습니다. github.com/omacom/omarchy에서 다운로드합니다(약 70MB).</string>
+    <string name="style_downloading">다운로드 중… %1$d MB</string>
+    <!-- %1$s is the error. -->
+    <string name="style_failed">실패: %1$s</string>
+    <string name="style_retry">다시 시도</string>
+    <string name="style_download_themes">테마 다운로드</string>
+
+    <!-- Backgrounds. -->
+    <string name="style_add_image">+ 이미지</string>
+    <string name="style_wallpaper_active">✓ Android 배경화면과 시스템 색상이 테마를 따릅니다(시스템 색상은 화면이 꺼진 후 업데이트됩니다)</string>
+    <string name="style_wallpaper_use">Android 배경화면 및 시스템 색상으로 사용</string>
+    <string name="style_remove_background_title">배경을 삭제하시겠습니까?</string>
+
+    <string name="style_terminal_hint">지금부터 여는 터미널에 적용 · pacman으로 글꼴 추가 가능(예: ttf-cascadia-code)</string>
+    <string name="style_keyboard_suggestions">키보드 추천 단어</string>
+    <string name="style_keyboard_suggestions_hint">추천 단어, 글라이드 입력, 음성 입력 사용 가능. 텍스트는 단어 단위로 터미널에 전달됩니다 · 다음에 키보드를 열 때부터 적용</string>
+    <string name="style_keyboard_button">키보드 버튼</string>
+    <string name="style_keyboard_button_hint">터미널과 Linux 앱 모서리의 ⌨ · 버튼이 없으면 커서가 있는 줄을 탭하여 키보드를 엽니다</string>
+    <string name="style_terminal_opens_in">열 위치</string>
+    <string name="style_terminal_built_in_hint">omaterminal: Omalauncher 자체 터미널로, 다른 앱처럼 휴대전화 키보드를 사용합니다 · 지금부터 여는 터미널에 적용</string>
+    <!-- %1$s is the terminal's font size in points, like "10.5"; %2$d how many characters fit across the phone in portrait. -->
+    <plurals name="style_terminal_size">
+        <item quantity="other">%1$s pt · 세로 모드에서 %2$d열</item>
+    </plurals>
+
+    <!-- Settings › pages (ui/PagesScreen.kt). -->
+    <string name="pages_title">페이지</string>
+    <string name="pages_intro">홈의 페이지가 왼쪽부터 순서대로 표시됩니다. ≡을 드래그하여 이동하거나, 키보드에서 Enter로 ≡을 선택한 후 화살표 키로 이동하세요. 홈은 타일이 있는 첫 페이지에서 열리며, 그 앞에 있는 전체 화면 위젯은 왼쪽에 배치됩니다.</string>
+    <string name="pages_loading">로드 중…</string>
+    <!-- %1$s is a full-screen widget's name. -->
+    <string name="pages_remove_named">%1$s을(를) 삭제하시겠습니까?</string>
+    <string name="pages_remove_page">이 페이지를 삭제하시겠습니까?</string>
+    <string name="pages_remove_face_message">파일은 위젯 폴더의 .removed/로 이동합니다.</string>
+    <!-- %1$s is what's on the page, like "Weather, Clock, 3 apps". -->
+    <string name="pages_remove_tiles_message">%1$s. 위젯은 위젯 폴더의 .removed/로 이동하고, 앱은 홈에서 삭제되지만 설치된 상태로 유지됩니다.</string>
+    <string name="pages_remove">삭제</string>
+    <!-- How many apps are on a page, after the names of its widgets. -->
+    <plurals name="pages_apps">
+        <item quantity="other">앱 %1$d개</item>
+    </plurals>
+    <!-- A page with nothing on it. -->
+    <string name="pages_empty">비어 있음</string>
+    <!-- Beside a page's name: what it is. -->
+    <string name="pages_doesnt_compile">컴파일 오류</string>
+    <string name="pages_face">전체 화면</string>
+    <string name="pages_home">홈</string>
+    <string name="pages_edit">수정</string>
+    <string name="pages_share">공유</string>
+
+    <!-- Settings › gestures (ui/Gestures.kt). -->
+    <string name="gestures_title">동작</string>
+    <string name="gestures_swipe_up">위로 스와이프</string>
+    <string name="gestures_swipe_down">아래로 스와이프</string>
+    <string name="gestures_double_tap">두 번 탭</string>
+    <string name="gestures_lock">화면 잠금</string>
+    <!-- What a swipe opens when it opens no panel. -->
+    <string name="gestures_nothing">없음</string>
+    <!-- %1$s is a panel's name. -->
+    <string name="gestures_has_errors">%1$s(오류 있음)</string>
+    <!-- %1$s is the file name of a panel that is gone. -->
+    <string name="gestures_missing">%1$s(없음)</string>
+    <string name="gestures_edit">수정</string>
+    <string name="gestures_lock_allow">사용</string>
+    <string name="gestures_lock_settings">설정</string>
+    <string name="gestures_lock_on">화면 잠금이 사용 중입니다</string>
+    <string name="gestures_lock_off">화면 잠금이 사용 중지되었습니다</string>
+    <string name="gestures_lock_why">Android에서 런처가 화면을 잠그려면 접근성 서비스가 필요합니다. Omalauncher의 서비스는 이벤트를 받지 않고 화면의 내용도 읽지 않으며, 화면을 잠그기만 합니다. 열리는 목록에서 사용 설정하세요</string>
+    <string name="gestures_lock_restricted">Android에서 제한된 설정이라고 표시되면 앱 정보 › ⋮ › 제한된 설정 허용을 선택한 후 사용 설정하세요</string>
+    <string name="gestures_hint">패널은 owl 파일이며 앱 서랍도 그중 하나입니다. 위젯처럼 수정하거나, 홈 메뉴에서 에이전트로 새로 만들 수 있습니다. 위로 스와이프가 \'없음\'이어도 바를 탭하면 앱 서랍이 열립니다</string>
+    <!-- Home's error banner, for a panel that doesn't compile. -->
+    <string name="gestures_stock_drawer">기본 앱 서랍</string>
+    <!-- %1$s is a panel's name, "the stock drawer" or "nothing". -->
+    <string name="gestures_drawer_shows">앱 서랍에 %1$s 표시</string>
+    <string name="gestures_swipe_down_nothing">아래로 스와이프해도 아무것도 열리지 않음</string>
+    <string name="gestures_double_tap_nothing">두 번 탭해도 아무 동작 없음</string>
+    <!-- %1$s is what happens meanwhile, like "the drawer shows the stock drawer"; %2$s the widget language's error, in English. -->
+    <string name="gestures_until_fixed">수정될 때까지 %1$s: %2$s</string>
+    <!-- %1$s is the widget language's error, in English. -->
+    <string name="gestures_keybar_until_fixed">수정될 때까지 기본 터미널 키 바가 사용됩니다: %1$s</string>
+    <string name="gestures_strip_until_fixed">수정될 때까지 기본 최근 앱 바가 사용됩니다: %1$s</string>
+
+    <!-- Settings › coding agents (ui/AgentsScreen.kt). -->
+    <string name="agents_title">코딩 에이전트</string>
+    <string name="agents_intro">Omarchy와 같은 방식으로 설치되며, 대부분 mise를 사용합니다. 로그인은 브라우저에서 열립니다. 키는 키보드의 클립보드로 붙여넣으세요.</string>
+    <string name="agents_open">열기</string>
+    <string name="agents_remove">제거</string>
+    <string name="agents_still_running">%1$s이(가) 아직 실행 중입니다. 종료한 후 다시 제거하세요</string>
+    <string name="agents_install">설치</string>
+    <string name="style_parallax">배경화면 시차 효과</string>
+    <string name="gestures_store">스토어에서 패널 더 보기</string>
+    <string name="style_app_animation">앱 열기 애니메이션</string>
+    <string name="gestures_share">공유</string>
+</resources>
