@@ -13,7 +13,7 @@ class Compiler private constructor(
 
         const val MAX_SCREEN_NODES = 1000
 
-        const val LEVEL = 30
+        const val LEVEL = 31
         private const val MAX_ASSET_BYTES = 2 shl 20
 
         private const val MAX_PAGE = 1000
@@ -1145,7 +1145,15 @@ class Compiler private constructor(
                 a.name to ex(a.value, scope)
             }
         since(n.type, n.pos)
-        if (n.type == "Popup" && "onDismiss" !in handlers) fail("a Popup needs onDismiss, run when a tap outside it or Back closes it: onDismiss: open = false", n.pos)
+        if (n.type == "Popup") {
+            if ("onDismiss" !in handlers) fail("a Popup needs onDismiss, run when a tap outside it or Back closes it: onDismiss: open = false", n.pos)
+            body.props.firstOrNull { it.name == "position" }?.let { posProp ->
+                val v = posProp.value
+                if ((v is Expr.Name && v.name == "center") || (v is Expr.Lit && v.value == Str("center"))) {
+                    since(POPUP_CENTER, posProp.pos)
+                }
+            }
+        }
         if (n.type == "Terminal") {
             terminal = true
             val command = props["command"]

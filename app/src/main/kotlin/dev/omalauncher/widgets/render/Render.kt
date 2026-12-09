@@ -1240,8 +1240,8 @@ private fun PopupNode(
     env: Env,
     inst: WidgetInstance,
 ) {
-    val above = p.observe("position")?.toString() == "above"
-    val position = remember(above) { NextToAnchor(above) }
+    val placement = p.observe("position")?.toString()
+    val position = remember(placement) { if (placement == "center") CenteredInWindow else NextToAnchor(placement == "above") }
     val framed = p.has("background") || p.has("border")
     val opened = LocalMenuOpened.current
     LaunchedEffect(Unit) { opened() }
@@ -1266,6 +1266,19 @@ private fun PopupNode(
             ) { Nodes(el.children, env, inst, this) }
         }
     }
+}
+
+private object CenteredInWindow : PopupPositionProvider {
+    override fun calculatePosition(
+        anchorBounds: IntRect,
+        windowSize: IntSize,
+        layoutDirection: LayoutDirection,
+        popupContentSize: IntSize,
+    ): IntOffset =
+        IntOffset(
+            ((windowSize.width - popupContentSize.width) / 2).coerceAtLeast(0),
+            ((windowSize.height - popupContentSize.height) / 2).coerceAtLeast(0),
+        )
 }
 
 private class NextToAnchor(
