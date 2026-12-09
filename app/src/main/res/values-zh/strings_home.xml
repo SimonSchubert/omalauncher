@@ -71,4 +71,12 @@
     <string name="home_news_minutes">分</string>
     <string name="home_news_seconds">秒</string>
     <string name="home_clear_text">清除</string>
+    <string name="home_android_widgets">android 小组件</string>
+    <string name="home_widgets">小组件</string>
+    <string name="home_widget_settings">设置</string>
+    <string name="home_widget_app_gone">应用已不在</string>
+    <string name="home_app_widgets_title">%1$s 小组件</string>
+    <string name="home_find_widget">查找小组件</string>
+    <string name="home_no_app_widgets">此手机上没有提供小组件的应用</string>
+    <string name="home_no_widget_matches">没有匹配的小组件</string>
 </resources>

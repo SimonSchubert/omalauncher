@@ -76,4 +76,12 @@
     <string name="home_news_minutes">хв</string>
     <string name="home_news_seconds">с</string>
     <string name="home_clear_text">очистити</string>
+    <string name="home_android_widgets">віджети android</string>
+    <string name="home_widgets">віджети</string>
+    <string name="home_widget_settings">налаштування</string>
+    <string name="home_widget_app_gone">додаток видалено</string>
+    <string name="home_app_widgets_title">віджети %1$s</string>
+    <string name="home_find_widget">знайти віджет</string>
+    <string name="home_no_app_widgets">жоден додаток на телефоні не пропонує віджетів</string>
+    <string name="home_no_widget_matches">немає відповідних віджетів</string>
 </resources>
