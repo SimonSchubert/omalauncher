@@ -94,6 +94,7 @@ internal sealed interface AppHit {
 
     data class Android(
         val app: AndroidApp,
+        val widgets: Boolean = false,
     ) : AppHit {
         override val key get() = "a:" + app.key
         override val label get() = app.label
@@ -127,7 +128,7 @@ internal sealed interface AppHit {
 }
 
 internal fun allApps(runtime: Runtime): List<AppHit> =
-    runtime.widgets.apps().map { AppHit.Owl(it) } + runtime.linuxApps.apps.map { AppHit.Linux(it) } + runtime.androidApps.apps.map { AppHit.Android(it) } +
+    runtime.widgets.apps().map { AppHit.Owl(it) } + runtime.linuxApps.apps.map { AppHit.Linux(it) } + runtime.androidApps.apps.map { AppHit.Android(it, runtime.appWidgets.offers(it)) } +
         runtime.androidApps.shortcuts.map { AppHit.Shortcut(it) }
 
 internal class AppHandlers(
@@ -141,6 +142,7 @@ internal class AppHandlers(
     val voice: (WidgetSpec) -> Unit,
     val share: (WidgetSpec) -> Unit,
     val removeOwl: (WidgetSpec) -> Unit,
+    val widgets: (AndroidApp) -> Unit,
 )
 
 /** What `android.drawer` and `android.recent` call its kind. */
@@ -165,7 +167,7 @@ internal fun AppHit.actionWords(voice: Boolean = true): List<String> =
     when (this) {
         is AppHit.Linux -> listOf("pin")
         is AppHit.Owl -> listOfNotNull("pin", "edit", if (voice) "voice" else null, "share", "remove")
-        is AppHit.Android -> listOfNotNull("pin", "info", if (app.system) null else "uninstall")
+        is AppHit.Android -> listOfNotNull("pin", if (widgets) "widgets" else null, "info", if (app.system) null else "uninstall")
         is AppHit.Shortcut -> listOf("pin", "remove")
     }
 
@@ -177,6 +179,7 @@ internal fun AppHit.act(
     if (word !in actionWords()) return
     when (word) {
         "pin" -> handlers.pin(this)
+        "widgets" -> (this as? AppHit.Android)?.let { handlers.widgets(it.app) }
         "info" -> (this as? AppHit.Android)?.let { handlers.info(it.app) }
         "uninstall" -> (this as? AppHit.Android)?.let { handlers.uninstall(it.app) }
         "remove" ->

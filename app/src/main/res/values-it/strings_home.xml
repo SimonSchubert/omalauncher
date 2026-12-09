@@ -74,4 +74,26 @@
     <string name="home_news_minutes">min</string>
     <string name="home_news_seconds">sec</string>
     <string name="home_clear_text">cancella</string>
+    <string name="home_android_widgets">widget android</string>
+    <string name="home_widgets">widget</string>
+    <string name="home_widget_settings">impostazioni</string>
+    <string name="home_widget_app_gone">l\'app non c\'è più</string>
+    <string name="home_app_widgets_title">widget di %1$s</string>
+    <string name="home_find_widget">cerca un widget</string>
+    <string name="home_no_app_widgets">nessuna app su questo telefono offre widget</string>
+    <string name="home_no_widget_matches">nessun widget corrisponde</string>
+    <string name="home_make_cover">cover</string>
+    <string name="home_make_folder">cartella</string>
+    <string name="home_open_folder">apri</string>
+    <string name="home_cover_named">cover %1$s</string>
+    <string name="home_widget_stack">pila di widget</string>
+    <string name="home_stack_add">+ widget</string>
+    <string name="home_stack_manage">gestisci</string>
+    <string name="home_make_stack">impila</string>
+    <string name="home_stack_empty">tocca per aggiungere un widget</string>
+    <string name="home_widget_tap_to_bind">tocca per collegare</string>
+    <string name="home_stack_add_owl">+ widget owl</string>
+    <string name="home_shutter">shutter</string>
+    <string name="home_clear_shutter">rimuovi shutter</string>
+    <string name="home_change_widget">cambia</string>
 </resources>

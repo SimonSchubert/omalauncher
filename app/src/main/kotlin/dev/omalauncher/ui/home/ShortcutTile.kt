@@ -19,7 +19,9 @@ import androidx.compose.foundation.background
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.Shadow
@@ -50,9 +52,11 @@ fun ShortcutTile(
     focused: Boolean,
     modifier: Modifier,
     onTap: () -> Unit,
+    onSwipe: () -> Unit = onTap,
     paused: Boolean = false,
     clone: Boolean = false,
     dot: Boolean = false,
+    shutter: Boolean = false,
 ) {
     val mono = LauncherStyle.monochromeIcons
     val bare = LauncherStyle.bareAppIcons
@@ -62,7 +66,7 @@ fun ShortcutTile(
         modifier
             .alpha(if (paused) PausedAlpha else 1f)
             .tileFrame(focused)
-            .pointerInput(shortcut.key) { detectTapGestures(onTap = { onTap() }) }
+            .verticalSwipeOrTap(shortcut.key to shutter, swipeEnabled = shutter, onTap = onTap, onSwipe = onSwipe)
             .padding(4.dp),
     ) {
         val showLabel = showsLabel()
@@ -73,7 +77,7 @@ fun ShortcutTile(
             verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
         ) {
             val bmp = icon
-            Box(Modifier.notificationDot(dot)) {
+            Box(Modifier.notificationDot(dot).shutterIndicator(shutter)) {
                 when {
                     bare && (mono || bmp == null) ->
                         IconBadge(iconSize) {
@@ -107,6 +111,23 @@ internal fun Modifier.notificationDot(show: Boolean): Modifier {
         val center = Offset(size.width * 0.85f, size.width * 0.15f)
         drawCircle(ring, radius * 1.25f, center)
         drawCircle(fill, radius, center)
+    }
+}
+
+@Composable
+internal fun Modifier.shutterIndicator(show: Boolean): Modifier {
+    if (!show) return this
+    val fill = Palette.accent
+    val ring = Palette.background
+    return drawWithContent {
+        drawContent()
+        val w = size.width * 0.34f
+        val h = size.height * 0.11f
+        val left = size.width - w - size.width * 0.06f
+        val top = size.height - h - size.height * 0.06f
+        val pad = h * 0.28f
+        drawRoundRect(ring, Offset(left - pad, top - pad), Size(w + pad * 2, h + pad * 2), CornerRadius(h, h))
+        drawRoundRect(fill, Offset(left, top), Size(w, h), CornerRadius(h / 2f, h / 2f))
     }
 }
 

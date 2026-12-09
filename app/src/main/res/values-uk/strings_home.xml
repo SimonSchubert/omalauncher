@@ -76,4 +76,26 @@
     <string name="home_news_minutes">хв</string>
     <string name="home_news_seconds">с</string>
     <string name="home_clear_text">очистити</string>
+    <string name="home_android_widgets">віджети android</string>
+    <string name="home_widgets">віджети</string>
+    <string name="home_widget_settings">налаштування</string>
+    <string name="home_widget_app_gone">додаток видалено</string>
+    <string name="home_app_widgets_title">віджети %1$s</string>
+    <string name="home_find_widget">знайти віджет</string>
+    <string name="home_no_app_widgets">жоден додаток на телефоні не пропонує віджетів</string>
+    <string name="home_no_widget_matches">немає відповідних віджетів</string>
+    <string name="home_make_cover">обкладинка</string>
+    <string name="home_make_folder">тека</string>
+    <string name="home_open_folder">відкрити</string>
+    <string name="home_cover_named">обкладинка %1$s</string>
+    <string name="home_widget_stack">стопка віджетів</string>
+    <string name="home_stack_add">+ віджет</string>
+    <string name="home_stack_manage">керувати</string>
+    <string name="home_make_stack">у стопку</string>
+    <string name="home_stack_empty">торкніться, щоб додати віджет</string>
+    <string name="home_widget_tap_to_bind">торкніться для підключення</string>
+    <string name="home_stack_add_owl">+ owl віджет</string>
+    <string name="home_shutter">шторка</string>
+    <string name="home_clear_shutter">прибрати шторку</string>
+    <string name="home_change_widget">змінити</string>
 </resources>

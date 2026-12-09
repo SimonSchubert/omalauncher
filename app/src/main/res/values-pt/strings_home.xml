@@ -75,4 +75,26 @@
     <string name="home_news_minutes">min</string>
     <string name="home_news_seconds">seg</string>
     <string name="home_clear_text">limpar</string>
+    <string name="home_android_widgets">widgets do android</string>
+    <string name="home_widgets">widgets</string>
+    <string name="home_widget_settings">configurações</string>
+    <string name="home_widget_app_gone">o app não está mais aqui</string>
+    <string name="home_app_widgets_title">widgets de %1$s</string>
+    <string name="home_find_widget">procurar um widget</string>
+    <string name="home_no_app_widgets">nenhum app neste telefone oferece um widget</string>
+    <string name="home_no_widget_matches">nenhum widget corresponde</string>
+    <string name="home_make_cover">capa</string>
+    <string name="home_make_folder">pasta</string>
+    <string name="home_open_folder">abrir</string>
+    <string name="home_cover_named">capa %1$s</string>
+    <string name="home_widget_stack">pilha de widgets</string>
+    <string name="home_stack_add">+ widget</string>
+    <string name="home_stack_manage">gerenciar</string>
+    <string name="home_make_stack">empilhar</string>
+    <string name="home_stack_empty">toque para adicionar um widget</string>
+    <string name="home_widget_tap_to_bind">toque para conectar</string>
+    <string name="home_stack_add_owl">+ widget owl</string>
+    <string name="home_shutter">cortina</string>
+    <string name="home_clear_shutter">remover cortina</string>
+    <string name="home_change_widget">trocar</string>
 </resources>

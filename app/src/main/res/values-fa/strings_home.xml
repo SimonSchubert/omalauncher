@@ -100,4 +100,26 @@
     <string name="home_news_minutes">دقیقه</string>
     <string name="home_news_seconds">ثانیه</string>
     <string name="home_clear_text">پاک کردن</string>
+    <string name="home_android_widgets">ویجت‌های اندروید</string>
+    <string name="home_widgets">ویجت‌ها</string>
+    <string name="home_widget_settings">تنظیمات</string>
+    <string name="home_widget_app_gone">برنامه‌اش حذف شده</string>
+    <string name="home_app_widgets_title">ویجت‌های %1$s</string>
+    <string name="home_find_widget">جستجوی ویجت</string>
+    <string name="home_no_app_widgets">هیچ برنامه‌ای در این گوشی ویجت ارائه نمی‌دهد</string>
+    <string name="home_no_widget_matches">ویجتی مطابقت ندارد</string>
+    <string name="home_make_cover">کاور</string>
+    <string name="home_make_folder">پوشه</string>
+    <string name="home_open_folder">باز کردن</string>
+    <string name="home_cover_named">کاور %1$s</string>
+    <string name="home_widget_stack">دسته ویجت</string>
+    <string name="home_stack_add">+ ویجت</string>
+    <string name="home_stack_manage">مدیریت</string>
+    <string name="home_make_stack">دسته‌بندی</string>
+    <string name="home_stack_empty">برای افزودن ویجت ضربه بزنید</string>
+    <string name="home_widget_tap_to_bind">برای اتصال ضربه بزنید</string>
+    <string name="home_stack_add_owl">+ ویجت owl</string>
+    <string name="home_shutter">شاتر</string>
+    <string name="home_clear_shutter">حذف شاتر</string>
+    <string name="home_change_widget">تغییر</string>
 </resources>

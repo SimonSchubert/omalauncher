@@ -107,11 +107,16 @@ class WidgetEngine(
     private val instances = mutableStateMapOf<String, WidgetInstance>()
     val layout = WidgetLayout(context)
     val shortcuts = Shortcuts(context, layout)
+    val androidWidgets = AndroidWidgets(context, layout).also { it.onDelete = { id -> runtime.appWidgets.delete(id) } }
+    val widgetStacks = WidgetStacks(context, layout).also { it.onDelete = { id -> runtime.appWidgets.delete(id) } }
+    val shutters = Shutters(context).also { it.onDelete = { id -> runtime.appWidgets.delete(id) } }
 
     val home =
         HomeStore(context, this, runtime).also { home ->
             layout.onSave = home::changed
             shortcuts.onSave = home::changed
+            androidWidgets.onSave = home::changed
+            widgetStacks.onSave = home::changed
         }
     private val scope =
         CoroutineScope(SupervisorJob() + Dispatchers.Main + CoroutineExceptionHandler { _, e -> Log.e("widgets", "a widget's job failed", e) })
@@ -293,6 +298,8 @@ class WidgetEngine(
 
     fun onHome(spec: WidgetSpec) = spec.kind == OwlKind.Widget || spec.kind == OwlKind.Face
 
+    fun onHomeGrid(spec: WidgetSpec) = onHome(spec) && !widgetStacks.containsOwl(spec.file.name)
+
     fun screenInstance(): Pair<WidgetSpec, WidgetInstance>? {
         val name = openScreen ?: return null
         val spec = specs.firstOrNull { it.file.name == name } ?: return null
@@ -365,6 +372,8 @@ class WidgetEngine(
             when (item) {
                 is WidgetItem -> removeWidget(item.spec)
                 is Shortcut, is Folder -> shortcuts.remove(item.key)
+                is AndroidWidget -> androidWidgets.remove(item.key)
+                is WidgetStack -> widgetStacks.remove(item.key)
             }
             layout.remove(item.key)
         }
@@ -379,6 +388,8 @@ class WidgetEngine(
         when (item) {
             is WidgetItem -> if (screen == layout.screen) placeOnPage(item.key, page) else layout.setPage(item.key, page, screen)
             is Shortcut, is Folder -> shortcuts.move(item.key, page, screen)
+            is AndroidWidget -> androidWidgets.move(item.key, page, screen)
+            is WidgetStack -> widgetStacks.move(item.key, page, screen)
         }
     }
 
@@ -486,16 +497,16 @@ class WidgetEngine(
 
     fun itemsByPageOn(screen: Screen): Map<Int, List<HomeItem>> {
         if (screen == layout.screen) return itemsByPage
-        val widgets = specs.filter(::onHome).map { spec -> WidgetItem(spec.onPage(layout.pageOn(spec.file.name, spec.program?.page ?: if (spec.isFace) FACE_PAGE else 1, screen))) }
-        return (widgets + shortcuts.onGrid(screen)).groupBy { it.page }
+        val widgets = specs.filter(::onHomeGrid).map { spec -> WidgetItem(spec.onPage(layout.pageOn(spec.file.name, spec.program?.page ?: if (spec.isFace) FACE_PAGE else 1, screen))) }
+        return (widgets + shortcuts.onGrid(screen) + androidWidgets.onGrid(screen) + widgetStacks.onGrid(screen)).groupBy { it.page }
     }
 
     private val itemsByPage by derivedStateOf {
-        (specs.filter(::onHome).map(::WidgetItem) + shortcuts.onGrid()).groupBy { it.page }
+        (specs.filter(::onHomeGrid).map(::WidgetItem) + shortcuts.onGrid() + androidWidgets.onGrid() + widgetStacks.onGrid()).groupBy { it.page }
     }
 
     private val pageList by derivedStateOf {
-        (specs.filter(::onHome).map { it.page } + shortcuts.onGrid().map { it.page }).distinct().sorted().ifEmpty { listOf(1) }
+        (specs.filter(::onHomeGrid).map { it.page } + shortcuts.onGrid().map { it.page } + androidWidgets.onGrid().map { it.page } + widgetStacks.onGrid().map { it.page }).distinct().sorted().ifEmpty { listOf(1) }
     }
 
     val pages: List<Int> get() = pageList
@@ -885,7 +896,7 @@ class WidgetEngine(
         if (!onHome(spec)) return false
         val pages = pages
         val here = pages.indexOf(activePage)
-        val there = pages.indexOf(spec.page)
+        val there = pages.indexOf(widgetStacks.pageOfOwl(spec.file.name) ?: spec.page)
         return here < 0 || there < 0 || kotlin.math.abs(here - there) <= 1
     }
 

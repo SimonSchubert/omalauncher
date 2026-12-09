@@ -71,4 +71,26 @@
     <string name="home_news_minutes">mnt</string>
     <string name="home_news_seconds">dtk</string>
     <string name="home_clear_text">hapus</string>
+    <string name="home_android_widgets">widget android</string>
+    <string name="home_widgets">widget</string>
+    <string name="home_widget_settings">setelan</string>
+    <string name="home_widget_app_gone">aplikasinya hilang</string>
+    <string name="home_app_widgets_title">widget %1$s</string>
+    <string name="home_find_widget">cari widget</string>
+    <string name="home_no_app_widgets">tidak ada aplikasi di ponsel ini yang menawarkan widget</string>
+    <string name="home_no_widget_matches">tidak ada widget yang cocok</string>
+    <string name="home_make_cover">sampul</string>
+    <string name="home_make_folder">folder</string>
+    <string name="home_open_folder">buka</string>
+    <string name="home_cover_named">sampul %1$s</string>
+    <string name="home_widget_stack">tumpukan widget</string>
+    <string name="home_stack_add">+ widget</string>
+    <string name="home_stack_manage">kelola</string>
+    <string name="home_make_stack">tumpuk</string>
+    <string name="home_stack_empty">ketuk untuk menambah widget</string>
+    <string name="home_widget_tap_to_bind">ketuk untuk menghubungkan</string>
+    <string name="home_stack_add_owl">+ widget owl</string>
+    <string name="home_shutter">rana</string>
+    <string name="home_clear_shutter">hapus rana</string>
+    <string name="home_change_widget">ubah</string>
 </resources>

@@ -26,6 +26,7 @@ class AppActionsTest {
         voice = { voiced += it.name },
         share = {},
         removeOwl = {},
+        widgets = {},
     )
 
     @Test fun voiceBesideEditOnlyWhenVoiceCanTalk() {
