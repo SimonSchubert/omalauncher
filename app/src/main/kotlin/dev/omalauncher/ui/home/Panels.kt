@@ -52,10 +52,7 @@ internal fun UpPanel(
     if (inst.query !== bar) inst.query = bar
     DisposableEffect(inst, bar) { onDispose { if (inst.query === bar) inst.query = { "" } } }
     val keyboard = LocalSoftwareKeyboardController.current
-    val pull = rememberDrawerPull(state) {
-        focusManager.clearFocus()
-        keyboard?.hide()
-    }
+    val pull = rememberDrawerPull(state) { keyboard?.hide() }
     CompositionLocalProvider(LocalInputFocus provides true) {
         WidgetScreen(
             inst,
