@@ -59,22 +59,24 @@ class Budget(
     private val regexNanos: Long = 1_000_000_000L,
 ) {
     private var steps = 0
-    private var depth = 0
+    private val depthOnThread = ThreadLocal.withInitial { IntArray(1) }
     private var regexLeft = 0L
 
-    private fun start() {
-        if (depth++ == 0) {
+    private fun start(): IntArray {
+        val depth = depthOnThread.get()
+        if (depth[0]++ == 0) {
             steps = 0
             regexLeft = regexNanos
         }
+        return depth
     }
 
     fun <T> run(block: () -> T): T {
-        start()
+        val depth = start()
         try {
             return block()
         } finally {
-            depth--
+            depth[0]--
         }
     }
 
@@ -82,18 +84,18 @@ class Budget(
         ev: Ev,
         env: Env,
     ): Value {
-        start()
+        val depth = start()
         try {
             return ev(env)
         } finally {
-            depth--
+            depth[0]--
         }
     }
 
-    fun regexLeft(): Long = if (depth == 0) Long.MAX_VALUE else regexLeft
+    fun regexLeft(): Long = if (depthOnThread.get()[0] == 0) Long.MAX_VALUE else regexLeft
 
     fun regexSpent(nanos: Long) {
-        if (depth > 0) regexLeft -= nanos
+        if (depthOnThread.get()[0] > 0) regexLeft -= nanos
     }
 
     fun tick(n: Int = 1) {

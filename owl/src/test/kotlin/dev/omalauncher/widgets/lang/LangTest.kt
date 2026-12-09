@@ -9,6 +9,8 @@ import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
 import org.junit.Test
 import java.util.Locale
+import java.util.concurrent.CountDownLatch
+import kotlin.concurrent.thread
 
 class LangTest {
     private class TestHost(
@@ -878,6 +880,26 @@ class LangTest {
             fail("expected the budget to stop this")
         } catch (e: WidgetError) {
             assertTrue(e.message!!.contains("too much work"))
+        }
+    }
+
+    @Test fun anUpdateOnAnotherThreadLeavesThisThreadsStepsResetting() {
+        val budget = Budget(100)
+        val inside = CountDownLatch(1)
+        val done = CountDownLatch(1)
+        val other =
+            thread {
+                budget.run {
+                    inside.countDown()
+                    done.await()
+                }
+            }
+        inside.await()
+        try {
+            repeat(10) { budget.run { budget.tick(50) } }
+        } finally {
+            done.countDown()
+            other.join()
         }
     }
 
