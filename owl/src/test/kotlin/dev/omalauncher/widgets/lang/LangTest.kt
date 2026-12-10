@@ -1618,6 +1618,15 @@ class LangTest {
         assertTrue(compileError(src.replace("owl: 33", "owl: 32")).contains("android.acceleration needs owl 33"))
     }
 
+    @Test fun androidWifi() {
+        val src = "widget {\n meta { owl: 36 }\n source w = android.wifi\n Text { text: w.connected ? \"\${w.signal} bars\" : \"off\" } }"
+        val p = Compiler.compile(src)
+        assertEquals("android.wifi", (p.globals.single() as Global.Source).kind)
+        assertTrue(!p.needsLinux)
+        assertEquals(emptyList<String>(), p.commands)
+        assertTrue(compileError(src.replace("owl: 36", "owl: 35")).contains("android.wifi needs owl 36"))
+    }
+
     @Test fun everyFrame() {
         val src = "widget {\n meta { owl: 21 }\n state x = 0\n every frame { x = x + 100 * dt }\n Text { text: x } }"
         val p = Compiler.compile(src)
