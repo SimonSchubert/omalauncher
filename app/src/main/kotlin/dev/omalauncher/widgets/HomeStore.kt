@@ -42,8 +42,15 @@ class HomeStore(
 
     private var applying = false
 
-    fun changed() {
-        if (ready && !applying) synced.save()
+    private val androidWidgetsAddedBeforeReady = linkedSetOf<Int>()
+
+    fun changed(androidWidgetId: Int) {
+        if (applying) return
+        if (ready) {
+            synced.save()
+        } else if (engine.androidWidgets.records.any { it.appWidgetId == androidWidgetId && it.onHome }) {
+            androidWidgetsAddedBeforeReady += androidWidgetId
+        }
     }
 
     fun loaded() {
@@ -59,6 +66,14 @@ class HomeStore(
                 synced.save()
             }
             else -> read(text, atStart = true)
+        }
+        if (androidWidgetsAddedBeforeReady.isNotEmpty()) {
+            for (id in androidWidgetsAddedBeforeReady) engine.androidWidgets.setOnHome(id, true)
+            val canSave =
+                text == null || text.isBlank() || hash(text) == prefs.getString(WRITTEN, null) ||
+                    runCatching { "page" in Toml.parse(text) }.getOrDefault(false)
+            androidWidgetsAddedBeforeReady.clear()
+            if (canSave) synced.save()
         }
         synced.start { read(it, atStart = false) }
     }

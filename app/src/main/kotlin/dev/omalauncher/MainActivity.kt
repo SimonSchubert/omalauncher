@@ -277,7 +277,7 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun saveAndroidWidget(id: Int) {
-        if (runtime.widgets.androidWidgets.add(id)) runtime.widgets.home.changed()
+        if (runtime.widgets.androidWidgets.add(id)) runtime.widgets.home.changed(id)
         else runtime.widgets.androidWidgets.remove(id)
     }
 
