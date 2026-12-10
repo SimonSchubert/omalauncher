@@ -18,6 +18,7 @@ import androidx.compose.ui.unit.dp
 import dev.omalauncher.theme.LauncherStyle
 import dev.omalauncher.theme.Palette
 import dev.omalauncher.ui.Mono
+import dev.omalauncher.ui.PromptBarRadius
 import dev.omalauncher.ui.TextSize
 import dev.omalauncher.ui.tile
 import dev.omalauncher.widgets.lang.Builtins
@@ -50,8 +51,8 @@ internal class PromptBarLook(
     ): TextStyle = Mono.copy(color = color, fontSize = fontSize ?: size).let { if (font == null) it else it.copy(fontFamily = font) }
 
     @Composable
-    fun frame(focused: Boolean): Modifier {
-        val f = frame ?: return Modifier.tile(focused)
+    fun frame(focused: Boolean, radius: Dp = PromptBarRadius): Modifier {
+        val f = frame ?: return Modifier.tile(focused, radius)
         val shape = f.radius?.let { RoundedCornerShape(it) } ?: LauncherStyle.shape()
         val outline = f.border?.takeIf { f.borderWidth > 0.dp }
         return Modifier
