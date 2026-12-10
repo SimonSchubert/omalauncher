@@ -274,9 +274,6 @@ class WidgetServices(
 
     override fun androidImage(src: String) = media.art(src)
 
-    override fun androidWidget(id: Int) = runtime.widgets.androidWidgets.view(id)
-
-    override fun androidWidgetSize(id: Int, widthDp: Int, heightDp: Int) = runtime.widgets.androidWidgets.updateSize(id, widthDp, heightDp)
 
     override fun speechUpdates(owner: Any) = runtime.dictation.updates(owner)
 

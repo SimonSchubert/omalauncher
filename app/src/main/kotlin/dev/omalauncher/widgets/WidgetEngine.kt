@@ -1153,14 +1153,10 @@ class WidgetEngine(
             holds more widgets to learn from or move up to use. Scripts and hooks can set a running widget's state or
             refresh it with `owl-send <file> set <state> <value>` and `owl-send <file> refresh`.
 
-            A real Android app widget can be embedded in an OWL tile with `AndroidWidget { id: … }` (OWL 31).
-            It is a native Android view, not OWL-drawn content. First ask the user to long-press empty home space,
-            choose “Add Android widget”, then pick and configure the provider. Read its numeric `androidWidget` ID
-            from ~/${HomeStore.GUEST_DIR}/${HomeStore.FILE}; never guess an ID. Add `AndroidWidget { id: ID; width: 240; height: 160 }`
-            to the OWL file, replacing ID with that number. To move it into OWL rather than show it twice, remove
-            its standalone `{ androidWidget = ID }` tile from layout.toml; this detaches it from home but keeps its
-            host binding. Do not use the home tile's Remove action, which deletes the binding. The provider controls
-            the embedded view's appearance and behavior; OWL only sizes and positions it.
+            To add a real Android app widget as its own home-screen tile, long-press empty home space,
+            choose “Add Android widget”, then select and configure the provider. The widget appears as a
+            standalone resizable tile; Android widgets cannot be embedded inside an OWL file. Remove its
+            tile through the launcher's normal home-tile removal action.
 
             ## The launcher's look and home
 

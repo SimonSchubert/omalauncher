@@ -27,7 +27,6 @@ when lists reorder; over a map, `x` is each `{key, value}`), and `let x = ...` i
 | `Popup` | a menu over everything, the tile, the bar and other tiles, at the start of the node that holds it: `position: below` (the default) or `above`, kept on screen and on the other side when there's no room, `gap`, `align`. Show it with `visible`; a tap outside it or Back runs `onDismiss`, which it must have, so it can close: `Box { Text { text: "menu"; onTap: open = true }  Popup { visible: open; onDismiss: open = false; … } }`. Framed like the launcher's menus unless it has a `background` or `border`. It takes no room where it's written (owl 10) |
 | `Terminal` | a live terminal (foot) in the tile: `command` (default: the login shell), `fontSize` (points; foot.ini has 8). Fills the space unless sized. See below |
 | `Browser` | a web page in the tile, drawn by Android's WebView: `url` (https, at a host written in the file), `js: true` (script on), `zoom` (text size, 1 by default). `onNavigate`, `onTitle` and `onProgress` follow the page, and `web("back")` steers it. Two at most, on a widget's tile or a face, never in a `for` or a component. Fills the space unless sized. See docs/browser.md (owl 18) |
-| `AndroidWidget` | embeds the existing native Android home widget with `id` set to its `appWidgetId`, visible in `~/.config/omalauncher/home/layout.toml`. Add the native widget from the home menu first; it has no children. `width` and `height` control its size. Needs owl 31. |
 
 Every node also takes:
 

@@ -58,9 +58,13 @@ class AndroidWidgets(
         host.deleteAppWidgetId(appWidgetId)
     }
 
-    fun view(appWidgetId: Int): AppWidgetHostView? {
-        if (records.none { it.appWidgetId == appWidgetId }) return null
-        val info = manager.getAppWidgetInfo(appWidgetId) ?: return null
+    fun view(appWidgetId: Int): AppWidgetHostView {
+        require(records.any { it.appWidgetId == appWidgetId }) {
+            "Unknown app widget ID: $appWidgetId"
+        }
+        val info = requireNotNull(manager.getAppWidgetInfo(appWidgetId)) {
+            "No provider metadata for app widget ID: $appWidgetId"
+        }
         return views.getOrPut(appWidgetId) { host.createView(appContext, appWidgetId, info) }
     }
 

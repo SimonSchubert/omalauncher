@@ -668,14 +668,12 @@ private fun HomeTile(
             )
         }
         is AndroidWidgetItem -> {
-            engine.androidWidgets.view(item.appWidgetId)?.let { view ->
-                AndroidView(
-                    factory = { view },
-                    modifier = tile.fillMaxSize().onSizeChanged { size ->
-                        engine.androidWidgets.updateSize(item.appWidgetId, (size.width / density.density).toInt(), (size.height / density.density).toInt())
-                    },
-                )
-            } ?: Spacer(tile.fillMaxSize())
+            AndroidView(
+                factory = { engine.androidWidgets.view(item.appWidgetId) },
+                modifier = tile.fillMaxSize().onSizeChanged { size ->
+                    engine.androidWidgets.updateSize(item.appWidgetId, (size.width / density.density).toInt(), (size.height / density.density).toInt())
+                },
+            )
         }
         is Shortcut ->
             ShortcutTile(

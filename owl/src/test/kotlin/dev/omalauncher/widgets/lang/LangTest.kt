@@ -188,14 +188,6 @@ class LangTest {
             Source(src).format(e)
         }
 
-    @Test fun androidWidgetNodeRequiresValidLeafSyntax() {
-        val p = Compiler.compile("""widget "host" { meta { owl: 31 }; AndroidWidget { id: 123; width: fill; height: fill } }""")
-        val node = p.root.single() as WNode.Element
-        assertEquals("AndroidWidget", node.type)
-        assertTrue(compileError("""widget { AndroidWidget { nope: 1 } }""").contains("AndroidWidget has no property 'nope'"))
-        assertTrue(compileError("""widget { AndroidWidget { id: 123; Text { text: "child" } } }""").contains("AndroidWidget can't hold other nodes"))
-    }
-
     @Test fun formatWindowsAHugeLine() {
         val short = compileError("widget \"x\" { size: 2x2; let a = 1 @ }")
         assertTrue(short, short.contains("let a = 1 @"))
