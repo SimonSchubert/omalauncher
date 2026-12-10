@@ -123,9 +123,12 @@ internal fun tileRow(
 ) = with(density) { (cellH - gap).toDp() } - TilePad * 2
 
 @Composable
-internal fun BoxWithConstraintsScope.showsLabel() = showsLabel(LocalTileRow.current ?: maxHeight)
+internal fun BoxWithConstraintsScope.showsLabel() = showsLabel(maxHeight, LocalTileRow.current)
 
-internal fun showsLabel(height: Dp) = height > 64.dp
+internal fun showsLabel(
+    height: Dp,
+    row: Dp?,
+) = (if (row != null && height <= row * 1.5f) row else height) > 64.dp
 
 internal fun BoxWithConstraintsScope.tileIconSize(
     label: Boolean,
