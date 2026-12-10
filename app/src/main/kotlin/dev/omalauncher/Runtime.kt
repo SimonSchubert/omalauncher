@@ -556,15 +556,17 @@ class Runtime(
             return
         }
         if (builtIn) {
+            terminalWindows.window(name)?.let { if (bringToFront(it)) return }
             val runs = agent ?: AGENTS.firstOrNull { it.name == name }
             val shown = windowTasks().mapNotNull { (uri, _) -> uri.takeIf { it.host == TerminalWindows.HOST }?.lastPathSegment }.toSet()
             val running = if (staysOpen) terminalWindows.withoutCard(command, name, shown) else null
             val window = running ?: terminalWindows.add(command, name, runs, terminalFont.sizeOf(command))
-            openWindowTask(name, runs, "omarchy://${TerminalWindows.HOST}/${window.id}")
+            openWindowTask(name, runs, terminalUri(window))
             return
         }
         val slug = if (agent == null || agent.name == name) name else "${agent.bin} $name"
         val appId = "omarchy." + slug.lowercase().replace(Regex("[^a-z0-9]+"), "-").trim('-')
+        wm.appWindows.firstOrNull { it.appId == appId }?.let { if (showAgain(it)) return }
         launchedNames[appId] = name
         if (agent != null) launchedAgents[appId] = agent
         val args = command?.let { " -e bash -c " + shellQuote(it) }.orEmpty()
@@ -616,6 +618,18 @@ class Runtime(
             wm.openAppWindow(handle)
             return true
         }
+        return runCatching { task.moveToFront() }.isSuccess
+    }
+
+    private fun bringToFront(window: TerminalWindows.Window): Boolean = moveTaskToFront { it?.toString() == terminalUri(window) }
+
+    private fun terminalUri(window: TerminalWindows.Window) = "omarchy://${TerminalWindows.HOST}/${window.id}"
+
+    private fun moveTaskToFront(matches: (Uri?) -> Boolean): Boolean {
+        val task =
+            context.getSystemService(ActivityManager::class.java).appTasks.firstOrNull {
+                runCatching { matches(it.taskInfo?.baseIntent?.data) }.getOrNull() == true
+            } ?: return false
         return runCatching { task.moveToFront() }.isSuccess
     }
 

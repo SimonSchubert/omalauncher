@@ -56,6 +56,8 @@ class TerminalWindows(
         shown: Set<String>,
     ): Window? = open.values.firstOrNull { it.command == command && it.name == name && it.session != null && it.id !in shown }
 
+    fun window(name: String): Window? = open.values.firstOrNull { it.name == name }
+
     fun start(
         window: Window,
         cols: Int,
