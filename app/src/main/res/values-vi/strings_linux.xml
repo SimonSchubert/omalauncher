@@ -270,4 +270,5 @@
     <string name="settings_hours_ago">%1$d giờ trước</string>
     <string name="settings_days_ago">%1$d ngày trước</string>
     <string name="licenses_use_speech">chạy các mô hình giọng nói</string>
+    <string name="linux_agent_vibe">Tác nhân lập trình của Mistral AI</string>
 </resources>

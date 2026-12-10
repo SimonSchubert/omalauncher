@@ -256,4 +256,5 @@
     <string name="settings_hours_ago">%1$d sa önce</string>
     <string name="settings_days_ago">%1$d gün önce</string>
     <string name="licenses_use_speech">ses modellerini çalıştırır</string>
+    <string name="linux_agent_vibe">Mistral AI’ın kodlama ajanı</string>
 </resources>

@@ -61,6 +61,7 @@
     <string name="linux_agent_devin">Codeeragent van Cognition</string>
     <string name="linux_agent_amp">Codeeragent van ampcode.com</string>
     <string name="linux_agent_commandcode">Codeeragent van commandcode.ai</string>
+    <string name="linux_agent_vibe">Codeeragent van Mistral AI</string>
     <string name="linux_welcome_title">omarchy op je startscherm</string>
     <string name="linux_welcome_body">De thema\'s en achtergronden van Omarchy, je Android-apps en widgets op je startscherm. Arch Linux voegt terminal-apps en codeeragents toe, nu of later in instellingen.</string>
     <string name="linux_welcome_linux">linux</string>

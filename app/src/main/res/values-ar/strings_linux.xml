@@ -332,4 +332,5 @@
     <string name="settings_hours_ago">منذ %1$d س</string>
     <string name="settings_days_ago">منذ %1$d ي</string>
     <string name="licenses_use_speech">يشغّل نماذج الكلام</string>
+    <string name="linux_agent_vibe">وكيل البرمجة من Mistral AI</string>
 </resources>

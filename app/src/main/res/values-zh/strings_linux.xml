@@ -252,4 +252,5 @@
     <string name="settings_hours_ago">%1$d 小时前</string>
     <string name="settings_days_ago">%1$d 天前</string>
     <string name="licenses_use_speech">运行语音模型</string>
+    <string name="linux_agent_vibe">Mistral AI 的编程智能体</string>
 </resources>

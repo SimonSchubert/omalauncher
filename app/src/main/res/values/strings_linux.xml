@@ -317,4 +317,5 @@
     <string name="settings_hours_ago">%1$dh ago</string>
     <string name="settings_days_ago">%1$dd ago</string>
     <string name="licenses_use_speech">runs the speech models</string>
+    <string name="linux_agent_vibe">Mistral AI\'s coding agent</string>
 </resources>

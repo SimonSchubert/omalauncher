@@ -262,4 +262,5 @@
     <string name="settings_hours_ago">hace %1$d h</string>
     <string name="settings_days_ago">hace %1$d d</string>
     <string name="licenses_use_speech">ejecuta los modelos de voz</string>
+    <string name="linux_agent_vibe">El agente de programación de Mistral AI</string>
 </resources>

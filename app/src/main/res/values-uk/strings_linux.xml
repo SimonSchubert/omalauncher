@@ -266,4 +266,5 @@
     <string name="settings_hours_ago">%1$d год тому</string>
     <string name="settings_days_ago">%1$d дн. тому</string>
     <string name="licenses_use_speech">запускає мовленнєві моделі</string>
+    <string name="linux_agent_vibe">Агент для програмування від Mistral AI</string>
 </resources>

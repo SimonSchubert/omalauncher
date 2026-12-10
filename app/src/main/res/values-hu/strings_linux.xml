@@ -61,6 +61,7 @@
     <string name="linux_agent_devin">A Cognition kódolóügynöke</string>
     <string name="linux_agent_amp">Kódolóügynök az ampcode.com oldalról</string>
     <string name="linux_agent_commandcode">Kódolóügynök a commandcode.ai oldalról</string>
+    <string name="linux_agent_vibe">A Mistral AI kódolóügynöke</string>
     <string name="linux_welcome_title">omarchy a kezdőképernyőn</string>
     <string name="linux_welcome_body">Az Omarchy témái és háttérképei, az androidos alkalmazásaid és widgetek a kezdőképernyőn. Az Arch Linux terminálos alkalmazásokat és kódolóügynököket ad hozzá, most vagy később a beállításokban.</string>
     <string name="linux_welcome_linux">linux</string>
