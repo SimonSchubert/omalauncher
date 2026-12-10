@@ -48,6 +48,8 @@ class TerminalWindows(
 
     operator fun get(id: String?): Window? = open[id]
 
+    fun window(name: String): Window? = open.values.firstOrNull { it.name == name }
+
     fun start(
         window: Window,
         cols: Int,
