@@ -142,6 +142,20 @@ class StyleTest {
         assertFalse(decoded.style[Style.KEYBOARD_BUTTON])
     }
 
+    @Test fun thePromptBarFollowsTheWidgetsUntilItHasItsOwn() {
+        val widgets = Style().with(Style.GAPS_OUT, 20.0).with(Style.CORNER_SCALE, 0.5)
+        assertEquals(20.0, Style.promptBarGap(widgets), 0.0)
+        assertEquals(8.0, Style.promptBarRadius(widgets), 0.0)
+        assertEquals(40.0, Style.promptBarGap(widgets.with(Style.PROMPT_BAR_GAPS_OUT, 40.0)), 0.0)
+        assertEquals(24.0, Style.promptBarRadius(widgets.with(Style.PROMPT_BAR_RADIUS, 24.0)), 0.0)
+        val decoded = StyleFile.decode(Toml.parse("[prompt-bar]\ngaps-out = 40\nradius = 24\n"))
+        assertEquals(emptyList<String>(), decoded.problems)
+        assertEquals(40.0, Style.promptBarGap(decoded.style), 0.0)
+        assertEquals(24.0, Style.promptBarRadius(decoded.style), 0.0)
+        assertEquals(mapOf("prompt-bar.gaps-out" to 40.0, "prompt-bar.radius" to 24.0), StyleFile.encode(emptyMap(), decoded.style).filterKeys { it != "version" })
+        assertEquals(listOf("prompt-bar.gaps-out", "prompt-bar.radius"), StyleFile.decode(mapOf("prompt-bar.gaps-out" to 60.0, "prompt-bar.radius" to 60.0)).problems.map { it.substringBefore(':') })
+    }
+
     @Test fun eachBarHasItsOwnBorderWidth() {
         val decoded = StyleFile.decode(mapOf("status-bar.border-width" to 0.0, "navigation-bar.border-width" to 9.0))
         assertEquals(0.0, decoded.style[Style.STATUS_BAR.borderWidth], 0.0)

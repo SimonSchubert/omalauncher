@@ -201,8 +201,9 @@ fun Modifier.frame(
     color: Color,
     fill: Color = Color.Transparent,
     radius: Dp = 16.dp,
+    scaled: Boolean = true,
 ): Modifier {
-    val shape = LauncherStyle.shape(radius)
+    val shape = if (scaled) LauncherStyle.shape(radius) else RoundedCornerShape(radius)
     // 0.dp is Compose's hairline, which border() still draws.
     return clip(shape).background(fill, shape).then(if (width > 0.dp) Modifier.border(width, color, shape) else Modifier)
 }
@@ -212,17 +213,28 @@ val HomeGap: Dp get() = LauncherStyle.style[Style.GAPS_IN].toFloat().dp
 
 val EdgeGap: Dp get() = LauncherStyle.style[Style.GAPS_OUT].toFloat().dp
 
+val PromptBarGap: Dp get() = Style.promptBarGap(LauncherStyle.style).toFloat().dp
+
+val PromptBarRadius: Dp get() = Style.promptBarRadius(LauncherStyle.style).toFloat().dp
+
 val PanelGap: Dp get() = LauncherStyle.style[Style.SCREEN_GAPS_OUT].toFloat().dp
 
 val ReadingWidth = 640.dp
 
 @Composable
-fun Modifier.tile(focused: Boolean = false): Modifier =
-    frost(if (LauncherStyle.style[Style.TILE_FROST]) Style.TILE_FROST_DP else 0.0) { 16f * LauncherStyle.cornerScale }.frame(
-        if (focused) LauncherStyle.focusWidth else LauncherStyle.borderWidth,
-        if (focused) LauncherStyle.focusBorder else LauncherStyle.tileBorder,
-        Palette.glass,
-    )
+fun Modifier.tile(
+    focused: Boolean = false,
+    radius: Dp? = null,
+): Modifier {
+    val frostDp = if (LauncherStyle.style[Style.TILE_FROST]) Style.TILE_FROST_DP else 0.0
+    val width = if (focused) LauncherStyle.focusWidth else LauncherStyle.borderWidth
+    val color = if (focused) LauncherStyle.focusBorder else LauncherStyle.tileBorder
+    return if (radius == null) {
+        frost(frostDp) { 16f * LauncherStyle.cornerScale }.frame(width, color, Palette.glass)
+    } else {
+        frost(frostDp) { radius.value }.frame(width, color, Palette.glass, radius, scaled = false)
+    }
+}
 
 /**
  * Where the launcher runs right to left, Compose would write all text right to left, and a file called .config would

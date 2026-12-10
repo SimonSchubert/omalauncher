@@ -70,6 +70,7 @@ import dev.omalauncher.ui.Icons
 import dev.omalauncher.ui.LauncherStyle
 import dev.omalauncher.ui.Mono
 import dev.omalauncher.ui.Palette
+import dev.omalauncher.ui.PromptBarGap
 import dev.omalauncher.ui.TextSize
 import dev.omalauncher.ui.leavesUpDown
 
@@ -296,7 +297,7 @@ internal fun RecentStrip(
 @Composable
 internal fun StripPreview(inst: WidgetInstance) {
     Box(
-        Modifier.fillMaxSize().background(Palette.background).safeDrawingPadding().padding(bottom = PromptBarHeight + HomeGap + EdgeGap),
+        Modifier.fillMaxSize().background(Palette.background).safeDrawingPadding().padding(bottom = PromptBarHeight + HomeGap + PromptBarGap),
         contentAlignment = Alignment.BottomCenter,
     ) {
         WidgetStrip(inst, vertical = false, Modifier.padding(horizontal = EdgeGap).fillMaxWidth())
