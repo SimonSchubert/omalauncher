@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.foundation.background
@@ -27,6 +28,7 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.min
@@ -63,7 +65,7 @@ fun ShortcutTile(
             .alpha(if (paused) PausedAlpha else 1f)
             .tileFrame(focused)
             .pointerInput(shortcut.key) { detectTapGestures(onTap = { onTap() }) }
-            .padding(4.dp),
+            .padding(TilePad),
     ) {
         val showLabel = showsLabel()
         val iconSize = tileIconSize(showLabel)
@@ -110,7 +112,20 @@ internal fun Modifier.notificationDot(show: Boolean): Modifier {
     }
 }
 
-internal fun BoxWithConstraintsScope.showsLabel() = maxHeight > 64.dp
+internal val TilePad = 4.dp
+
+internal val LocalTileRow = staticCompositionLocalOf<Dp?> { null }
+
+internal fun tileRow(
+    cellH: Float,
+    gap: Int,
+    density: Density,
+) = with(density) { (cellH - gap).toDp() } - TilePad * 2
+
+@Composable
+internal fun BoxWithConstraintsScope.showsLabel() = showsLabel(LocalTileRow.current ?: maxHeight)
+
+internal fun showsLabel(height: Dp) = height > 64.dp
 
 internal fun BoxWithConstraintsScope.tileIconSize(
     label: Boolean,
