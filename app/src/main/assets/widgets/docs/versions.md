@@ -54,3 +54,4 @@ higher than the file needs only shuts out older launchers: a store widget at the
 - **33**: `android.acceleration`, `android.environment`, `android.compass`, `android.steps` and `steps("request")`, and `spin` in `android.motion`
 - **34**: `pixelIcons`, whether the launcher draws its icons in pixels, and `Image { src: "pixel:gear" }`, its pixel icons
 - **35**: a panel's `bar`, how the prompt bar under it looks
+- **36**: `picture` and `largeIcon` on the items of `android.notifications`, the images the shade draws, for `Image { src: i.picture }`, null on a launcher before it and on a notification without one
