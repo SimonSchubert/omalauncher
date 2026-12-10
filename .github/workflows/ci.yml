@@ -69,7 +69,9 @@ jobs:
       # Builds without proot (scripts/fetch-proot.sh), which is enough to compile wlbridge and run lint.
       # The play build adds Play's in-app updates and their dependencies; linting it too catches what they break.
       - name: Build and lint
-        run: ./gradlew :app:assembleFossDebug :app:lintFossDebug :app:lintPlayDebug -PforkDebugId=true
+        run: |
+          ./gradlew :app:assembleFossDebug -PforkDebugId=true
+          ./gradlew :app:lintFossDebug :app:lintPlayDebug
 
       - name: Upload debug APK
         uses: actions/upload-artifact@v7
