@@ -98,4 +98,5 @@
     <string name="home_news_minutes">phút</string>
     <string name="home_news_seconds">giây</string>
     <string name="home_clear_text">xóa</string>
+    <string name="home_add_android_widget">Thêm tiện ích Android</string>
 </resources>

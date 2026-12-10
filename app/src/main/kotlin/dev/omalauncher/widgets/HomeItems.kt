@@ -35,6 +35,15 @@ data class WidgetItem(
     override val isFace get() = spec.isFace
 }
 
+data class AndroidWidgetItem(
+    val appWidgetId: Int,
+    override val page: Int = 1,
+) : HomeItem {
+    override val key = "android-widget:$appWidgetId"
+    override val size = 2 to 2
+    override val minSize = 1 to 1
+}
+
 data class Shortcut(
     override val key: String,
     override val page: Int,

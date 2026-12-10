@@ -22,6 +22,7 @@ import dev.omalauncher.widgets.HomeItem
 import dev.omalauncher.widgets.Screen
 import dev.omalauncher.widgets.Shortcut
 import dev.omalauncher.widgets.WidgetItem
+import dev.omalauncher.widgets.AndroidWidgetItem
 import dev.omalauncher.widgets.WidgetSpec
 import dev.omalauncher.widgets.app
 import androidx.compose.foundation.layout.Box
@@ -46,6 +47,7 @@ import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.viewinterop.AndroidView
@@ -281,6 +283,7 @@ fun HomeScreen(
         when (item) {
             is WidgetItem -> engine.removeWidget(item.spec)
             is Shortcut, is Folder -> engine.shortcuts.remove(item.key)
+            is AndroidWidgetItem -> engine.androidWidgets.remove(item.appWidgetId)
         }
         engine.layout.remove(item.key)
     }
@@ -623,6 +626,7 @@ private fun HomeTile(
     val open: () -> Unit =
         when (item) {
             is WidgetItem -> { -> engine.tap(item.spec) }
+            is AndroidWidgetItem -> { -> }
             is Shortcut -> { ->
                 arrange.folder = null
                 runtime.open(item)
@@ -662,6 +666,16 @@ private fun HomeTile(
                 onInstallLinux = { state.show(SettingsPage.Linux) },
                 onFix = { log -> state.withAgent(runtime, "Fix ${item.spec.name}") { fixDependenciesCommand(it, item.spec, log) } },
             )
+        }
+        is AndroidWidgetItem -> {
+            engine.androidWidgets.view(item.appWidgetId)?.let { view ->
+                AndroidView(
+                    factory = { view },
+                    modifier = tile.fillMaxSize().onSizeChanged { size ->
+                        engine.androidWidgets.updateSize(item.appWidgetId, (size.width / density.density).toInt(), (size.height / density.density).toInt())
+                    },
+                )
+            } ?: Spacer(tile.fillMaxSize())
         }
         is Shortcut ->
             ShortcutTile(

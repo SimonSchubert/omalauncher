@@ -71,4 +71,5 @@
     <string name="home_news_minutes">mnt</string>
     <string name="home_news_seconds">dtk</string>
     <string name="home_clear_text">hapus</string>
+    <string name="home_add_android_widget">Tambahkan widget Android</string>
 </resources>

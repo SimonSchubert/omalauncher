@@ -92,6 +92,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
@@ -585,6 +586,23 @@ private fun Element(
             }
         }
         "Text" -> TextNode(p, mod, parent is RowScope && inst.program.level >= 10 || parent is ColumnScope && LocalHug.current)
+        "AndroidWidget" -> {
+            val rawId = (p.observe("id") as? Num)?.v
+            val id = rawId?.takeIf { it >= 0 && it == it.toInt().toDouble() }?.toInt()
+            val widget = id?.let(inst::androidWidget)
+            if (id == null || widget == null) {
+                SideEffect { inst.report(if (id == null) "AndroidWidget needs a registered appWidgetId" else "AndroidWidget $id isn't registered or available") }
+                Spacer(mod)
+            } else {
+                val density = LocalDensity.current.density
+                AndroidView(
+                    factory = { widget },
+                    modifier = mod.onSizeChanged { size ->
+                        inst.androidWidgetSize(id, (size.width / density).toInt(), (size.height / density).toInt())
+                    },
+                )
+            }
+        }
         "Button" -> {
             val color = p.color("color") { Palette.accent }
             val radius = p.float("radius", 8f * LauncherStyle.cornerScale)

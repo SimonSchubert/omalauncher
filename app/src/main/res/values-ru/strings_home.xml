@@ -76,4 +76,5 @@
     <string name="home_news_minutes">мин</string>
     <string name="home_news_seconds">сек</string>
     <string name="home_clear_text">очистить</string>
+    <string name="home_add_android_widget">Добавить виджет Android</string>
 </resources>

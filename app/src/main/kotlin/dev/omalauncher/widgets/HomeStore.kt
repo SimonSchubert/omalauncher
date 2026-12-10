@@ -118,6 +118,7 @@ class HomeStore(
                             is WidgetItem -> WidgetTile(item.key, cell)
                             is Shortcut -> AppTile(fileKey(item.key), cell)
                             is Folder -> FolderTile(item.name, item.apps.map { fileKey(it.key) }, cell)
+                            is AndroidWidgetItem -> AndroidWidgetTile(item.appWidgetId, cell)
                         }
                     }
             if (tiles.isNotEmpty()) pages += TilePage(tiles)
@@ -148,10 +149,19 @@ class HomeStore(
                     is WidgetTile -> tile.file
                     is AppTile -> shortcutKey(tile.app)
                     is FolderTile -> tile.apps.firstNotNullOfOrNull(::shortcutKey)?.let { first -> shortcuts.items.firstOrNull { it.key == first }?.folder }
+                    is AndroidWidgetTile -> "android-widget:${tile.appWidgetId}"
                 }
             val item = key?.let(onHome::get)
             return when {
-                item == null -> null.also { problems += "$where: ${(tile as? WidgetTile)?.file ?: (tile as? AppTile)?.app ?: "the folder"} isn't on home; the pages at the top put things on home" }
+                item == null -> null.also {
+                    val label = when (tile) {
+                        is WidgetTile -> tile.file
+                        is AppTile -> tile.app
+                        is FolderTile -> "the folder"
+                        is AndroidWidgetTile -> "Android widget ${tile.appWidgetId}"
+                    }
+                    problems += "$where: $label isn't on home; the pages at the top put things on home"
+                }
                 !placed.add(item.key) -> null.also { problems += "$where: ${item.key} is on this screen already; left out here" }
                 else -> item
             }
@@ -201,8 +211,10 @@ class HomeStore(
         var gone = false
         val placed = HashSet<String>()
         val widgets = ArrayList<Pair<WidgetSpec, Int>>()
+        val androidWidgets = ArrayList<Pair<AndroidWidgetItem, Int>>()
         val apps = ArrayList<Shortcut>()
         val folders = ArrayList<FolderEntry>()
+        val androidWidgetIds = HashSet<Int>()
         val cells = HashMap<String, Cell?>()
         val known = shortcuts.items.associateBy { it.key }
 
@@ -273,9 +285,25 @@ class HomeStore(
                                 key = folder
                                 size = 1 to 1
                             }
+                            is AndroidWidgetTile -> {
+                                val registered = engine.androidWidgets.records.any { it.appWidgetId == tile.appWidgetId }
+                                if (!registered) {
+                                    problems += "$at: Android widget ${tile.appWidgetId} isn't available; left out here"
+                                    return@forEachIndexed
+                                }
+                                val item = AndroidWidgetItem(tile.appWidgetId, page)
+                                if (!placed.add(item.key)) {
+                                    problems += "$at: Android widget ${tile.appWidgetId} is on home already; left out here"
+                                    return@forEachIndexed
+                                }
+                                androidWidgetIds += tile.appWidgetId
+                                androidWidgets += item to page
+                                key = item.key
+                                size = item.size ?: (2 to 2)
+                            }
                         }
                         if (key in cells) return@forEachIndexed
-                        cells[key] = cell(tile.cell, size, file.columns, cols, tile is WidgetTile, taken, at, problems)
+                        cells[key] = cell(tile.cell, size, file.columns, cols, tile is WidgetTile || tile is AndroidWidgetTile, taken, at, problems)
                     }
                 }
             }
@@ -284,7 +312,16 @@ class HomeStore(
         applying = true
         try {
             for ((spec, page) in widgets) if (layout.page(spec.file.name, Screen.MAIN) != page) engine.moveToPage(WidgetItem(spec), page, Screen.MAIN)
+            for ((item, page) in androidWidgets) if (layout.page(item.key, Screen.MAIN) != page) engine.moveToPage(item, page, Screen.MAIN)
             shortcuts.replace(apps, folders)
+            val invalidAndroidWidget = problems.any { "androidWidget" in it || "Android widget" in it }
+            if (!invalidAndroidWidget) {
+                for (record in engine.androidWidgets.records.toList()) {
+                    val onHome = record.appWidgetId in androidWidgetIds
+                    engine.androidWidgets.setOnHome(record.appWidgetId, onHome)
+                    if (!onHome) layout.remove("android-widget:${record.appWidgetId}")
+                }
+            }
             for ((key, cell) in cells) if (cell == null) layout.clearCell(key, Screen.MAIN) else layout.set(key, cell, Screen.MAIN)
             layout.save()
         } finally {

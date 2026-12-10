@@ -1,5 +1,6 @@
 package dev.omalauncher.widgets.runtime
 
+import android.appwidget.AppWidgetHostView
 import android.graphics.Bitmap
 import android.util.Log
 import androidx.annotation.MainThread
@@ -148,6 +149,10 @@ interface Services {
     fun heard(owner: Any): String? = null
 
     fun androidImage(src: String): Bitmap? = null
+
+    fun androidWidget(id: Int): AppWidgetHostView? = null
+
+    fun androidWidgetSize(id: Int, widthDp: Int, heightDp: Int) {}
 
     fun appIcon(pkg: String): ImageBitmap? = null
 
@@ -396,6 +401,10 @@ class WidgetInstance(
         val old = tileSize.value
         tileSize.value = listOf(cols?.toDouble() ?: old[0], rows?.toDouble() ?: old[1], widthDp ?: old[2], heightDp ?: old[3])
     }
+
+    fun androidWidget(id: Int) = services.androidWidget(id)
+
+    fun androidWidgetSize(id: Int, widthDp: Int, heightDp: Int) = services.androidWidgetSize(id, widthDp, heightDp)
 
     private val screenSize = mutableStateOf(listOf<Double?>(null, null), structuralEqualityPolicy())
 

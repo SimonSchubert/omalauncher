@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -68,7 +69,14 @@ jobs:
       # Builds without proot (scripts/fetch-proot.sh), which is enough to compile wlbridge and run lint.
       # The play build adds Play's in-app updates and their dependencies; linting it too catches what they break.
       - name: Build and lint
-        run: ./gradlew :app:assembleFossDebug :app:lintFossDebug :app:lintPlayDebug
+        run: ./gradlew :app:assembleFossDebug :app:lintFossDebug :app:lintPlayDebug -PforkDebugId=true
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v7
+        with:
+          name: omalauncher-fork-debug
+          path: app/build/outputs/apk/foss/debug/app-foss-debug.apk
+          if-no-files-found: error
 
       # The log shows only which test failed; its report has the message and the stack trace.
       - name: Upload test reports

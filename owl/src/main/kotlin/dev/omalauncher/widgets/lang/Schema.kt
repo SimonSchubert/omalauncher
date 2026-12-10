@@ -30,6 +30,7 @@ internal val KINDS: Map<String, Kind> =
         "Spacer" to Kind(emptySet(), Children.NONE),
         "Terminal" to Kind(setOf("command", "fontSize"), Children.NONE),
         "Browser" to Kind(setOf("url", "js", "zoom"), Children.NONE),
+        "AndroidWidget" to Kind(setOf("id"), Children.NONE),
         "Slider" to Kind(setOf("value", "min", "max", "step", "color", "track", "live"), Children.NONE),
         "Input" to Kind(setOf("text", "placeholder", "color", "fontSize", "font", "clear", "focus", "underline", "password", "lines"), Children.NONE),
         "Popup" to Kind(setOf("position", "gap", "align"), Children.UI),
@@ -140,7 +141,7 @@ internal val SINCE =
         listOf("android.calls", "calls").associateWith { 29 } +
         mapOf("paste" to 29) +
         listOf("android.sms", "sms").associateWith { 29 } +
-        mapOf("launcher(\"lock\")" to 30)
+         mapOf("launcher(\"lock\")" to 30, "AndroidWidget" to 31)
 
 internal const val RTL_LEVEL = 27
 

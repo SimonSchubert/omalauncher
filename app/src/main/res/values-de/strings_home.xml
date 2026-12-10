@@ -73,4 +73,5 @@
     <string name="home_news_minutes">min</string>
     <string name="home_news_seconds">sek</string>
     <string name="home_clear_text">leeren</string>
+    <string name="home_add_android_widget">Android-Widget hinzufügen</string>
 </resources>

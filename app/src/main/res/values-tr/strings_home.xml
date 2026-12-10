@@ -72,4 +72,5 @@
     <string name="home_news_minutes">dk</string>
     <string name="home_news_seconds">sn</string>
     <string name="home_clear_text">temizle</string>
+    <string name="home_add_android_widget">Android widget’ı ekle</string>
 </resources>

@@ -113,6 +113,10 @@ fun HomeMenu(
             state.homeMenuOpen = false
             state.show(SettingsPage.Store)
         }
+        MenuItem(stringResource(R.string.home_add_android_widget)) {
+            state.homeMenuOpen = false
+            state.onAddAndroidWidget()
+        }
         Box(Modifier.padding(horizontal = 12.dp, vertical = 10.dp)) {
             ThemeStrip(
                 runtime.themes,
