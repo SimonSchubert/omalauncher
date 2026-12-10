@@ -143,7 +143,8 @@ internal val SINCE =
         listOf("android.sms", "sms").associateWith { 29 } +
         mapOf("launcher(\"lock\")" to 30) +
         listOf("screenRadius", RADIUS_SCREEN).associateWith { 31 } +
-        listOf("pickImage", PICK_INTO_STATE).associateWith { 31 }
+        listOf("pickImage", PICK_INTO_STATE).associateWith { 31 } +
+        mapOf("android.wifi" to 31)
 
 internal const val RTL_LEVEL = 27
 
@@ -262,7 +263,7 @@ val SPEECH_ANYWHERE = setOf("stop", "cancel")
 /** Asked for only from a tap, never a press or a trigger: the compiler and WidgetInstance both check. */
 val ASKS = setOf("location", "calendar", "airpods", "volume", "calls", "sms")
 
-internal val ANDROID = setOf("battery", "device", "media", "notifications", "volume", "system", "network", "power", "sim", "alarm", "modes", "apps", "agents", "recent", "drawer", "modifiers", "speech", "location", "airpods", "calendar", "motion", "strip", "calls", "sms")
+internal val ANDROID = setOf("battery", "device", "media", "notifications", "volume", "system", "network", "power", "sim", "alarm", "modes", "apps", "agents", "recent", "drawer", "modifiers", "speech", "location", "airpods", "calendar", "motion", "strip", "calls", "sms", "wifi")
 
 internal class Words(
     val words: Set<String>,
