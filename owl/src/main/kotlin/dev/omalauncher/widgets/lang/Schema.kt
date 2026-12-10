@@ -149,7 +149,8 @@ internal val SINCE =
         mapOf("pixelIcons" to 34) +
         mapOf(PANEL_BAR to 35) +
         listOf("launcher(\"notifications\")", "launcher(\"quick-settings\")").associateWith { 36 } +
-        mapOf(NUMBER_PATH to 37)
+        mapOf(NUMBER_PATH to 37) +
+        mapOf("android.wifi" to 38)
 
 const val STORE_APP = "launcher:store"
 
@@ -282,7 +283,7 @@ val SPEECH_ANYWHERE = setOf("stop", "cancel")
 /** Asked for only from a tap, never a press or a trigger: the compiler and WidgetInstance both check. */
 val ASKS = setOf("location", "calendar", "airpods", "volume", "calls", "sms", "steps")
 
-internal val ANDROID = setOf("battery", "device", "media", "notifications", "volume", "system", "network", "power", "sim", "alarm", "modes", "apps", "agents", "recent", "drawer", "modifiers", "speech", "location", "airpods", "calendar", "motion", "strip", "calls", "sms", "acceleration", "environment", "compass", "steps")
+internal val ANDROID = setOf("battery", "device", "media", "notifications", "volume", "system", "network", "power", "sim", "alarm", "modes", "apps", "agents", "recent", "drawer", "modifiers", "speech", "location", "airpods", "calendar", "motion", "strip", "calls", "sms", "acceleration", "environment", "compass", "steps", "wifi")
 
 internal class Words(
     val words: Set<String>,
