@@ -253,4 +253,5 @@
     <string name="settings_days_ago">%1$d hari lalu</string>
     <string name="licenses_use_speech">menjalankan model ucapan</string>
     <string name="linux_error_not_verified">tidak bisa memastikan unduhan berasal dari Arch Linux ARM, jadi tidak diekstrak</string>
+    <string name="linux_agent_vibe">Agen coding dari Mistral AI</string>
 </resources>

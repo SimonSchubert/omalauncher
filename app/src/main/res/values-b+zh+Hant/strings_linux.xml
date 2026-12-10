@@ -66,6 +66,7 @@
     <string name="linux_agent_devin">Cognition 的程式開發代理</string>
     <string name="linux_agent_amp">來自 ampcode.com 的程式開發代理</string>
     <string name="linux_agent_commandcode">來自 commandcode.ai 的程式開發代理</string>
+    <string name="linux_agent_vibe">Mistral AI 的程式開發代理</string>
 
     <string name="linux_welcome_title">把 omarchy 放上主畫面</string>
     <string name="linux_welcome_body">Omarchy 的主題和桌布、你的 Android 應用程式，以及主畫面小工具。Arch Linux 再帶來終端機應用程式和程式開發代理，現在安裝，或之後在設定裡安裝都可以。</string>

@@ -313,4 +313,5 @@
     <string name="settings_days_ago">%1$d روز پیش</string>
     <string name="licenses_use_speech">مدل‌های گفتار را اجرا می‌کند</string>
     <string name="linux_error_not_verified">نمی‌توان تأیید کرد که فایل بارگیری‌شده از ⁨Arch Linux ARM⁩ آمده است، برای همین استخراج نشد</string>
+    <string name="linux_agent_vibe">عامل برنامه‌نویسی Mistral AI</string>
 </resources>

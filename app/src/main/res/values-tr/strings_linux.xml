@@ -257,4 +257,5 @@
     <string name="settings_days_ago">%1$d gün önce</string>
     <string name="licenses_use_speech">konuşma modellerini çalıştırır</string>
     <string name="linux_error_not_verified">indirilen dosyanın Arch Linux ARM’dan geldiği doğrulanamıyor, bu yüzden ayıklanmadı</string>
+    <string name="linux_agent_vibe">Mistral AI’ın kodlama ajanı</string>
 </resources>
