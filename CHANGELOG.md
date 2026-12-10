@@ -6,6 +6,11 @@ Dates are when the build was uploaded to Play.
 
 ## Unreleased
 
+- Fix: a terminal in a Linux window stayed blank while a keyboard that composes words (Gboard with suggestions,
+  Samsung, Yandex) was still on the word. The composing text now reaches the window as text-input pre-edit, so
+  foot draws it at the cursor as it is typed, and text-input clients get characters the keymap can't type as text
+  instead of keymap slots (#308).
+
 ## 1.19.0 (versionCode 55) – 2026-12-08
 
 - New terminal windows open in omaterminal, the launcher's own terminal, on new and existing installs;
