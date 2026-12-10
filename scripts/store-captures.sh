@@ -38,9 +38,9 @@ SIZE=1080x2400
 # `stock:<file>` (the launcher's own) or `gap:<w>x<h>` (empty cells). A `shot_<name>` function below then opens the screen it shows. Ten rows fit above the recent apps.
 SCENES=(
   "manga       flexoki-light     face:manga"
-  "agents      tokyo-night       aikudev/dev-pet amirinanto-r37/go-limit cipriandrei10/claude-top rcrohmana/codex-quota"
   "aetheria    aetheria          stock:10-today.owl stock:20-fetch.owl stock:45-terminal.owl stock:50-koi.owl"
   "redshift    redshift          analog-clock sun-and-moon gap:6x4 launches"
+  "agents      tokyo-night       aikudev/dev-pet amirinanto-r37/go-limit cipriandrei10/claude-top rcrohmana/codex-quota"
   "vantablack  vantablack        aniksander/clock lava-lamp year-progress lev333-loh/reel-deck"
   "voice       kanagawa          today"
   "linux       matte-black       today"
