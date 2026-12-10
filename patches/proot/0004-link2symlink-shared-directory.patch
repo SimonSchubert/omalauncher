@@ -27,10 +27,10 @@ through their intermediate, and only the last 4 digits of a suffix are
 read.
 
 diff --git a/src/extension/link2symlink/link2symlink.c b/src/extension/link2symlink/link2symlink.c
-index 34dc24a..fc9a981 100644
+index 256dfee..b97c339 100644
 --- a/src/extension/link2symlink/link2symlink.c
 +++ b/src/extension/link2symlink/link2symlink.c
-@@ -787,7 +787,9 @@ static int move_and_symlink_path(Tracee *tracee, Reg sysarg, Reg link_target_sys
+@@ -1296,7 +1296,9 @@ static int move_and_symlink_path(Tracee *tracee, Reg sysarg, Reg link_target_sys
  	int status;
  	int link_count;
  	int first_link = 1;
@@ -41,13 +41,15 @@ index 34dc24a..fc9a981 100644
  
  	/* Note: this path was already canonicalized.  */
  	size = read_string(tracee, original, peek_reg(tracee, CURRENT, sysarg), PATH_MAX);
-@@ -885,17 +887,28 @@ static int move_and_symlink_path(Tracee *tracee, Reg sysarg, Reg link_target_sys
+@@ -1421,19 +1423,30 @@ static int move_and_symlink_path(Tracee *tracee, Reg sysarg, Reg link_target_sys
  		 * moved, then left without any name when the intermediate
  		 * could not be created.  The final file a broken chain left
  		 * behind is not replaced either, and nothing is moved when
 -		 * there's no free slot left.  The suffix has 4 digits, so
 -		 * up to 9999 files of the same name can be linked at once:
--		 * per directory, or in the whole l2s directory.  */
+-		 * per directory, or in the whole l2s directory.  A slot
+-		 * whose names would include the new link is skipped too, for
+-		 * the reason given above.  */
 -		for (intermediate_suffix = 1; ; intermediate_suffix++) {
 -			if (intermediate_suffix > 9999)
 -				return -EMLINK;
@@ -60,7 +62,9 @@ index 34dc24a..fc9a981 100644
 +		 * slots first.  The suffix starts at the inode number of the
 +		 * file instead, which is its own for as long as it exists
 +		 * and stays the same once moved.  It has at least 4 digits,
-+		 * like the count, c.f. get_link_count().  */
++		 * like the count, c.f. get_link_count().  A slot whose names
++		 * would include the new link is skipped too, for the reason
++		 * given above.  */
 +		if (get_l2s_directory())
 +			first_suffix = statl.st_ino;
  
@@ -76,5 +80,5 @@ index 34dc24a..fc9a981 100644
 -			sprintf(new_intermediate, "%s%04d", intermediate, intermediate_suffix);
 +			sprintf(new_intermediate, "%s%04llu", intermediate, intermediate_suffix);
  
- 			if (l2s_lstat(final, &statl) == 0)
+ 			if (is_name_of_chain(link, new_intermediate))
  				continue;

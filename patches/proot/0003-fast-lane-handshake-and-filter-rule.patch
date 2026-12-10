@@ -21,10 +21,10 @@ mode restored there.
 PROOT_FASTPATH=off turns all of it off, and so does the f2fs workaround.
 
 diff --git a/src/GNUmakefile b/src/GNUmakefile
-index 6aaef1d..73d07f9 100644
+index 751312b..68adb9b 100644
 --- a/src/GNUmakefile
 +++ b/src/GNUmakefile
-@@ -55,6 +55,7 @@ OBJECTS += \
+@@ -56,6 +56,7 @@ OBJECTS += \
  	tracee/reg.o		\
  	tracee/event.o		\
  	tracee/affinity.o	\
@@ -33,18 +33,18 @@ index 6aaef1d..73d07f9 100644
  	tracee/statx.o		\
  	ptrace/ptrace.o		\
 diff --git a/src/extension/fake_id0/fake_id0.c b/src/extension/fake_id0/fake_id0.c
-index 9402732..5ebe08e 100644
+index e138414..f8a391c 100644
 --- a/src/extension/fake_id0/fake_id0.c
 +++ b/src/extension/fake_id0/fake_id0.c
 @@ -38,6 +38,7 @@
- #include <linux/net.h>   /* SYS_SENDMSG, */
+ #include <linux/net.h>   /* SYS_SOCKET, SYS_GETSOCKOPT, */
  
  #include "extension/extension.h"
 +#include "tracee/fastpath.h"
  #include "syscall/syscall.h"
  #include "syscall/sysnum.h"
  #include "syscall/seccomp.h"
-@@ -527,6 +528,17 @@ static void override_permissions(const Tracee *tracee, const char *path, bool is
+@@ -531,6 +532,17 @@ static void override_permissions(const Tracee *tracee, const char *path,
  
  	(void) chmod(path, new_mode);
  
@@ -62,7 +62,7 @@ index 9402732..5ebe08e 100644
  	return;
  }
  
-@@ -1502,6 +1514,8 @@ int fake_id0_callback(Extension *extension, ExtensionEvent event, intptr_t data1
+@@ -1569,6 +1581,8 @@ int fake_id0_callback(Extension *extension, ExtensionEvent event, intptr_t data1
  		case PR_setresgid32:
  		case PR_chroot:
  			status = handle_sigsys(tracee, config);
@@ -72,10 +72,10 @@ index 9402732..5ebe08e 100644
  				return status;
  			break;
 diff --git a/src/path/f2fs-bug.c b/src/path/f2fs-bug.c
-index 4a5ee45..713faab 100644
+index b068759..7e566c6 100644
 --- a/src/path/f2fs-bug.c
 +++ b/src/path/f2fs-bug.c
-@@ -113,10 +113,23 @@ end:
+@@ -134,10 +134,23 @@ end:
  	return result;
  }
  
@@ -113,10 +113,10 @@ index b8eabdf..c7d523b 100644
  
  #endif /* F2FS_BUG_H */
 diff --git a/src/syscall/enter.c b/src/syscall/enter.c
-index 4d721f6..83734a1 100644
+index c46b6bc..eac80f2 100644
 --- a/src/syscall/enter.c
 +++ b/src/syscall/enter.c
-@@ -69,6 +69,7 @@
+@@ -72,6 +72,7 @@
  #include "syscall/heap.h"
  #include "extension/extension.h"
  #include "execve/execve.h"
@@ -124,7 +124,7 @@ index 4d721f6..83734a1 100644
  #include "tracee/tracee.h"
  #include "tracee/reg.h"
  #include "tracee/mem.h"
-@@ -2917,6 +2918,18 @@ int translate_syscall_enter(Tracee *tracee)
+@@ -3768,6 +3769,18 @@ int translate_syscall_enter(Tracee *tracee)
  		break;
  
  	case PR_prctl:
@@ -143,7 +143,7 @@ index 4d721f6..83734a1 100644
  		/* Prevent tracees from setting dumpable flag.
  		 * (Otherwise it could break tracee memory access)  */
  		if (peek_reg(tracee, CURRENT, SYSARG_1) == PR_SET_DUMPABLE) {
-@@ -3061,6 +3074,9 @@ int translate_syscall_enter(Tracee *tracee)
+@@ -3951,6 +3964,9 @@ int translate_syscall_enter(Tracee *tracee)
  
  
  end:
@@ -154,18 +154,18 @@ index 4d721f6..83734a1 100644
  	if (status2 < 0)
  		status = status2;
 diff --git a/src/syscall/exit.c b/src/syscall/exit.c
-index 76d96ce..2f870b7 100644
+index 4d94040..cfef313 100644
 --- a/src/syscall/exit.c
 +++ b/src/syscall/exit.c
-@@ -39,6 +39,7 @@
- #include "syscall/rlimit.h"
+@@ -42,6 +42,7 @@
+ #include "syscall/pipe_shadow.h"
  #include "execve/execve.h"
  #include "tracee/tracee.h"
 +#include "tracee/fastpath.h"
  #include "tracee/reg.h"
  #include "tracee/mem.h"
  #include "tracee/abi.h"
-@@ -848,4 +849,6 @@ end:
+@@ -980,4 +981,6 @@ end:
  	status = notify_extensions(tracee, SYSCALL_EXIT_END, 0, 0);
  	if (status < 0)
  		poke_reg(tracee, SYSARG_RESULT, (word_t) status);
@@ -173,7 +173,7 @@ index 76d96ce..2f870b7 100644
 +	fastpath_syscall(tracee, true);
  }
 diff --git a/src/syscall/seccomp.c b/src/syscall/seccomp.c
-index 97451e6..0a19cbf 100644
+index 5cb3848..8b49f43 100644
 --- a/src/syscall/seccomp.c
 +++ b/src/syscall/seccomp.c
 @@ -41,6 +41,7 @@
@@ -184,7 +184,7 @@ index 97451e6..0a19cbf 100644
  #include "syscall/syscall.h"
  #include "syscall/sysnum.h"
  #include "extension/extension.h"
-@@ -89,13 +90,43 @@ static int add_statements(struct sock_fp
+@@ -89,13 +90,43 @@ static int add_statements(struct sock_fprog *program, size_t nb_statements,
  	return 0;
  }
  
@@ -231,7 +231,7 @@ index 97451e6..0a19cbf 100644
  	int status;
  
  	/* Sanity check.  */
-@@ -112,15 +143,51 @@ static int add_trace_syscall(struct sock
+@@ -112,15 +143,51 @@ static int add_trace_syscall(struct sock_fprog *program, word_t syscall, int fla
  		BPF_STMT(BPF_RET + BPF_K, SECCOMP_RET_TRACE + flag)
  	};
  
@@ -284,7 +284,7 @@ index 97451e6..0a19cbf 100644
  /**
   * Append to @program->filter the statements that allow anything (if
   * unfiltered).  Note that @nb_traced_syscalls is used to make a
-@@ -144,7 +211,7 @@ static int end_arch_section(struct sock_
+@@ -144,7 +211,7 @@ static int end_arch_section(struct sock_fprog *program, size_t nb_traced_syscall
  
  	/* Sanity check, see start_arch_section().  */
  	if (   talloc_array_length(program->filter) - program->len
@@ -293,7 +293,7 @@ index 97451e6..0a19cbf 100644
  		return -ERANGE;
  
  	return 0;
-@@ -161,7 +228,7 @@ static int start_arch_section(struct soc
+@@ -161,7 +228,7 @@ static int start_arch_section(struct sock_fprog *program, uint32_t arch, size_t
  	const size_t arch_offset    = offsetof(struct seccomp_data, arch);
  	const size_t syscall_offset = offsetof(struct seccomp_data, nr);
  	const size_t section_length = LENGTH_END_SECTION +
@@ -302,7 +302,7 @@ index 97451e6..0a19cbf 100644
  	int status;
  
  	/* Sanity checks.  */
-@@ -292,7 +359,7 @@ static int set_seccomp_filters(const Fil
+@@ -292,7 +359,7 @@ static int set_seccomp_filters(const FilteredSysnum *sysnums)
  					continue;
  
  				/* Filter: trace if handled syscall */
@@ -698,7 +698,7 @@ index 0000000..8c21ba1
 +}
 diff --git a/src/tracee/fastpath.h b/src/tracee/fastpath.h
 new file mode 100644
-index 0000000..6698ebe
+index 0000000..5554d26
 --- /dev/null
 +++ b/src/tracee/fastpath.h
 @@ -0,0 +1,88 @@
@@ -791,7 +791,7 @@ index 0000000..6698ebe
 +
 +#endif /* TRACEE_FASTPATH_H */
 diff --git a/src/tracee/tracee.c b/src/tracee/tracee.c
-index 3590752..a3373e0 100644
+index 643ad56..4608ed9 100644
 --- a/src/tracee/tracee.c
 +++ b/src/tracee/tracee.c
 @@ -37,6 +37,7 @@
@@ -802,7 +802,7 @@ index 3590752..a3373e0 100644
  #include "tracee/reg.h"
  #include "tracee/mem.h"
  #include "path/binding.h"
-@@ -890,6 +891,10 @@ static int attach_child(Tracee *parent, word_t clone_flags, pid_t pid)
+@@ -902,6 +903,10 @@ static int attach_child(Tracee *parent, word_t clone_flags, pid_t pid)
  		child->fs = talloc_reference(child, parent->fs);
  	}
  	else {
