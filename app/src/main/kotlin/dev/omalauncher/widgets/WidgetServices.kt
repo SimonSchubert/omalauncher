@@ -116,6 +116,7 @@ import dev.omalauncher.widgets.runtime.Streams
 import dev.omalauncher.widgets.runtime.Surroundings
 import dev.omalauncher.widgets.runtime.SystemPanels
 import dev.omalauncher.widgets.runtime.Volume
+import dev.omalauncher.widgets.runtime.Wifi
 import dev.omalauncher.widgets.runtime.watchFile
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
@@ -185,6 +186,7 @@ class WidgetServices(
     private val alarm = Alarm(context)
     private val modes = Modes(context)
     private val sim = Sim(context)
+    private val wifi = Wifi(context)
     private val motion = Motion(context)
     private val acceleration = Acceleration(context)
     val surroundings = Surroundings(context)
@@ -235,6 +237,7 @@ class WidgetServices(
             "alarm" -> alarm.value()
             "modes" -> modes.value()
             "sim" -> sim.value()
+            "wifi" -> wifi.value()
             "airpods" -> airpods.value()
             "apps" -> apps()
             "agents" -> agents()
@@ -258,6 +261,7 @@ class WidgetServices(
             "alarm" -> alarm.updates()
             "modes" -> modes.updates()
             "sim" -> sim.updates()
+            "wifi" -> wifi.updates()
             "motion" -> motion.updates()
             "acceleration" -> acceleration.updates()
             "environment" -> surroundings.updates()
