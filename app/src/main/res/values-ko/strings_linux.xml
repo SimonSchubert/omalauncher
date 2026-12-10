@@ -283,4 +283,5 @@
     <string name="link_paused">일시중지됨. 재개할 때까지 어떤 기기도 이 기기에 접근하지 않으며, 이 기기도 다른 기기를 따르지 않습니다.</string>
     <string name="link_activity">활동</string>
     <string name="link_activity_none">아직 없음</string>
+    <string name="linux_agent_vibe">Mistral AI의 코딩 에이전트</string>
 </resources>

@@ -233,4 +233,5 @@
     <string name="link_paused">duraklatıldı. sen sürdürene kadar hiçbir cihaz buna ulaşamaz ve bu cihaz hiçbirini izlemez.</string>
     <string name="link_activity">etkinlik</string>
     <string name="link_activity_none">henüz yok</string>
+    <string name="linux_agent_vibe">Mistral AI’ın kodlama ajanı</string>
 </resources>

@@ -229,4 +229,5 @@
     <string name="link_paused">已暂停。恢复之前，任何设备都无法访问此设备，它也不跟随任何设备。</string>
     <string name="link_activity">活动</string>
     <string name="link_activity_none">暂无</string>
+    <string name="linux_agent_vibe">Mistral AI 的编程智能体</string>
 </resources>

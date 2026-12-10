@@ -334,6 +334,13 @@
             android:label="Command Code"
             android:targetActivity=".LinuxWindowActivity" />
 
+        <activity-alias
+            android:name=".VibeWindow"
+            android:exported="false"
+            android:icon="@drawable/agent_vibe"
+            android:label="Mistral Vibe"
+            android:targetActivity=".LinuxWindowActivity" />
+
         <!-- One task per owl app, named after it; launched with its file name in the intent's data. -->
         <activity
             android:name=".OwlAppActivity"

@@ -244,4 +244,5 @@
     <string name="link_paused">на паузе. ни одно устройство не достанет до этого, и оно ни за кем не следует, пока не возобновишь.</string>
     <string name="link_activity">активность</string>
     <string name="link_activity_none">пока ничего</string>
+    <string name="linux_agent_vibe">Агент для программирования от Mistral AI</string>
 </resources>
