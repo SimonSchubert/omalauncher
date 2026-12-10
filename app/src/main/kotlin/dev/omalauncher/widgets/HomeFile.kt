@@ -126,7 +126,7 @@ object HomeFile {
         tile.cell?.let { c ->
             out["x"] = c.x.toDouble()
             out["y"] = c.y.toDouble()
-            if (tile is WidgetTile) {
+            if (tile is WidgetTile || tile is AndroidWidgetTile) {
                 out["w"] = c.w.toDouble()
                 out["h"] = c.h.toDouble()
             }
