@@ -280,6 +280,6 @@
 2 scripts/render-collage.sh
 4 scripts/render-screenshots.sh
 7 scripts/sanitize-c.sh
-43 scripts/store-captures.sh
+42 scripts/store-captures.sh
 73 scripts/store-previews-demo.sh
 51 scripts/store-previews.sh
