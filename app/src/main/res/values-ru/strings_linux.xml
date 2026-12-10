@@ -246,4 +246,5 @@
     <string name="linux_app_uninstall_failed">не удалось удалить %1$s</string>
     <string name="licenses_use_digital_eye">анимированные обои, автор daniil43ru</string>
     <string name="licenses_use_jetbrains_mono">цифры в обоях digital eye</string>
+    <string name="linux_agent_vibe">Агент для программирования от Mistral AI</string>
 </resources>
