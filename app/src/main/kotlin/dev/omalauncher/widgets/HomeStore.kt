@@ -44,6 +44,10 @@ class HomeStore(
 
     private val androidWidgetsAddedBeforeReady = linkedSetOf<Int>()
 
+    fun changed() {
+        if (!applying && ready) synced.save()
+    }
+
     fun changed(androidWidgetId: Int) {
         if (applying) return
         if (ready) {
