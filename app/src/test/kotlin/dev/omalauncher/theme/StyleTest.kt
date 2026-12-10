@@ -119,7 +119,7 @@ class StyleTest {
         assertEquals(emptyList<String>(), none.problems)
         assertEquals(emptyList<String>(), none.style[Style.TERMINAL_SPLASH])
         val ordered = StyleFile.decode(mapOf("terminal.splash" to listOf("Ripples", "torus")))
-        assertEquals(Style.TERMINAL_SPLASH.options, ordered.style[Style.TERMINAL_SPLASH])
+        assertEquals(listOf("torus", "ripples"), ordered.style[Style.TERMINAL_SPLASH])
         val unknown = StyleFile.decode(mapOf("terminal.splash" to listOf("torus", "fireworks")), picked.style)
         assertEquals(1, unknown.problems.size)
         assertEquals(listOf("ripples"), unknown.style[Style.TERMINAL_SPLASH])

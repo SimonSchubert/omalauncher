@@ -233,7 +233,7 @@ class Style(
         val TERMINAL_SPLASH =
             Setting.Picks(
                 "terminal.splash",
-                listOf("torus", "ripples"),
+                listOf("torus", "ripples", "warp"),
                 "The animations the launcher's own terminal plays while an app opens, one picked at random each time; [] plays none and leaves the screen blank until the app draws.",
             )
 
