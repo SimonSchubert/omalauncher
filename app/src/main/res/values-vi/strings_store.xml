@@ -255,4 +255,6 @@
     <string name="store_panel_not_now">để sau</string>
     <string name="store_panel_on">✓ mở bằng: %1$s</string>
     <string name="store_panel_pick">chọn cử chỉ</string>
+    <string name="store_tab_available_updates">cập nhật</string>
+    <string name="store_no_updates">không có bản cập nhật cho %1$s</string>
 </resources>

@@ -260,4 +260,6 @@
     <string name="store_panel_not_now">فعلاً نه</string>
     <string name="store_panel_on">✓ باز می‌شود با: %1$s</string>
     <string name="store_panel_pick">انتخاب اشاره</string>
+    <string name="store_tab_available_updates">به‌روزرسانی‌ها</string>
+    <string name="store_no_updates">‏%1$s: به‌روزرسانی‌ای نیست</string>
 </resources>

@@ -256,4 +256,6 @@
     <string name="store_panel_not_now">나중에</string>
     <string name="store_panel_on">✓ %1$s(으)로 열림</string>
     <string name="store_panel_pick">동작 선택</string>
+    <string name="store_tab_available_updates">업데이트</string>
+    <string name="store_no_updates">%1$s 업데이트 없음</string>
 </resources>

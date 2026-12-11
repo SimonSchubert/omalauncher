@@ -195,4 +195,6 @@
     <string name="store_panel_not_now">以后再说</string>
     <string name="store_panel_on">✓ 通过%1$s打开</string>
     <string name="store_panel_pick">选择手势</string>
+    <string name="store_tab_available_updates">更新</string>
+    <string name="store_no_updates">%1$s 没有更新</string>
 </resources>

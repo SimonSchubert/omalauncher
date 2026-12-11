@@ -208,4 +208,6 @@
     <string name="store_panel_not_now">pas maintenant</string>
     <string name="store_panel_on">✓ s’ouvre par : %1$s</string>
     <string name="store_panel_pick">choisir un geste</string>
+    <string name="store_tab_available_updates">mises à jour</string>
+    <string name="store_no_updates">%1$s : aucune mise à jour</string>
 </resources>

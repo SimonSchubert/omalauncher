@@ -215,4 +215,6 @@
     <string name="store_panel_not_now">не зараз</string>
     <string name="store_panel_on">✓ відкривається: %1$s</string>
     <string name="store_panel_pick">вибрати жест</string>
+    <string name="store_tab_available_updates">оновлення</string>
+    <string name="store_no_updates">%1$s: оновлень немає</string>
 </resources>

@@ -201,4 +201,6 @@
     <string name="store_panel_not_now">şimdi değil</string>
     <string name="store_panel_on">✓ açılış: %1$s</string>
     <string name="store_panel_pick">hareket seç</string>
+    <string name="store_tab_available_updates">güncellemeler</string>
+    <string name="store_no_updates">%1$s: güncelleme yok</string>
 </resources>

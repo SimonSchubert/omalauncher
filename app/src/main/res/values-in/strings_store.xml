@@ -195,4 +195,6 @@
     <string name="store_panel_not_now">nanti saja</string>
     <string name="store_panel_on">✓ terbuka dengan: %1$s</string>
     <string name="store_panel_pick">pilih gestur</string>
+    <string name="store_tab_available_updates">pembaruan</string>
+    <string name="store_no_updates">tidak ada pembaruan untuk %1$s</string>
 </resources>
