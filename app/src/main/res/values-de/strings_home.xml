@@ -82,4 +82,7 @@
     <string name="art_refused_corrupt">das bild konnte nicht geöffnet werden</string>
     <string name="art_refused_too_big">das bild ist zu groß</string>
     <string name="art_refused_save_failed">das bild konnte nicht gespeichert werden</string>
+    <string name="pages_layout_grid">raster</string>
+    <string name="pages_layout_panels">panels</string>
+    <string name="home_page_layout">seitenlayout</string>
 </resources>

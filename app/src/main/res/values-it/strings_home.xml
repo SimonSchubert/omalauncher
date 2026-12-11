@@ -83,4 +83,7 @@
     <string name="art_refused_corrupt">impossibile aprire l\'immagine</string>
     <string name="art_refused_too_big">l\'immagine è troppo grande</string>
     <string name="art_refused_save_failed">impossibile salvare l\'immagine</string>
+    <string name="pages_layout_grid">griglia</string>
+    <string name="pages_layout_panels">vignette</string>
+    <string name="home_page_layout">layout pagina</string>
 </resources>

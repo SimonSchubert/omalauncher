@@ -107,4 +107,7 @@
     <string name="art_refused_corrupt">không thể mở ảnh</string>
     <string name="art_refused_too_big">ảnh quá lớn</string>
     <string name="art_refused_save_failed">không thể lưu ảnh</string>
+    <string name="pages_layout_grid">lưới</string>
+    <string name="pages_layout_panels">khung truyện</string>
+    <string name="home_page_layout">bố cục trang</string>
 </resources>

@@ -80,4 +80,7 @@
     <string name="art_refused_corrupt">无法打开该图片</string>
     <string name="art_refused_too_big">图片过大</string>
     <string name="art_refused_save_failed">无法保存该图片</string>
+    <string name="pages_layout_grid">网格</string>
+    <string name="pages_layout_panels">分格</string>
+    <string name="home_page_layout">页面布局</string>
 </resources>

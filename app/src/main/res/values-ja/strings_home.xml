@@ -79,4 +79,7 @@
     <string name="art_refused_corrupt">画像を開けませんでした</string>
     <string name="art_refused_too_big">画像が大きすぎます</string>
     <string name="art_refused_save_failed">画像を保存できませんでした</string>
+    <string name="pages_layout_grid">グリッド</string>
+    <string name="pages_layout_panels">コマ割り</string>
+    <string name="home_page_layout">ページレイアウト</string>
 </resources>

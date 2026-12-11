@@ -85,4 +85,7 @@
     <string name="art_refused_corrupt">не удалось открыть изображение</string>
     <string name="art_refused_too_big">изображение слишком большое</string>
     <string name="art_refused_save_failed">не удалось сохранить изображение</string>
+    <string name="pages_layout_grid">сетка</string>
+    <string name="pages_layout_panels">панели</string>
+    <string name="home_page_layout">макет страницы</string>
 </resources>

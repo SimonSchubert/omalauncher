@@ -107,4 +107,7 @@
     <string name="art_refused_corrupt">이미지를 열 수 없습니다</string>
     <string name="art_refused_too_big">이미지가 너무 큽니다</string>
     <string name="art_refused_save_failed">이미지를 저장할 수 없습니다</string>
+    <string name="pages_layout_grid">그리드</string>
+    <string name="pages_layout_panels">패널</string>
+    <string name="home_page_layout">페이지 레이아웃</string>
 </resources>

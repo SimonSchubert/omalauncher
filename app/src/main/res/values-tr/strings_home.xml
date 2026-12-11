@@ -81,4 +81,7 @@
     <string name="art_refused_corrupt">görsel açılamadı</string>
     <string name="art_refused_too_big">görsel çok büyük</string>
     <string name="art_refused_save_failed">görsel kaydedilemedi</string>
+    <string name="pages_layout_grid">ızgara</string>
+    <string name="pages_layout_panels">paneller</string>
+    <string name="home_page_layout">sayfa düzeni</string>
 </resources>

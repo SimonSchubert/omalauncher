@@ -28,7 +28,23 @@ class HomeFileTest {
         val text = Toml.write(HomeFile.encode(emptyMap(), layout), HomeFile.HEADER)
         val decoded = HomeFile.decode(Toml.parse(text), 6)
         assertEquals(emptyList<String>(), decoded.problems)
-        assertEquals(layout.copy(pages = layout.pages.map { p -> if (p is TilePage) TilePage(p.tiles.map(::unsized)) else p }), decoded.layout)
+        assertEquals(layout.copy(pages = layout.pages.map { p -> if (p is TilePage) TilePage(p.tiles.map(::unsized), p.panels) else p }), decoded.layout)
+    }
+
+    @Test fun writesAndReadsPerPagePanelLayouts() {
+        val withPanels =
+            HomeLayout(
+                6,
+                listOf(
+                    TilePage(listOf(ArtTile("0123456789abcdef", Cell(0, 0, 6, 4))), panels = "opening"),
+                    TilePage(emptyList(), panels = "h(48,48,L,L)"),
+                ),
+            )
+        val text = Toml.write(HomeFile.encode(emptyMap(), withPanels), HomeFile.HEADER)
+        assertTrue(text, "panels = \"opening\"" in text)
+        val decoded = HomeFile.decode(Toml.parse(text), 6)
+        assertEquals(emptyList<String>(), decoded.problems)
+        assertEquals(withPanels, decoded.layout)
     }
 
     private fun unsized(t: Tile) =

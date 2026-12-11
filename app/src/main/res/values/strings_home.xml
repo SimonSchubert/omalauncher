@@ -109,4 +109,7 @@
     <string name="art_refused_corrupt">that image couldn\'t be opened</string>
     <string name="art_refused_too_big">that image is too large</string>
     <string name="art_refused_save_failed">couldn\'t save that image</string>
+    <string name="pages_layout_grid">grid</string>
+    <string name="pages_layout_panels">panels</string>
+    <string name="home_page_layout">page layout</string>
 </resources>

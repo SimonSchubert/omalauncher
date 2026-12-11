@@ -120,6 +120,10 @@ fun HomeMenu(
             state.homeMenuOpen = false
             ArtPickActivity.open(context, state.currentPage)
         }
+        MenuItem(stringResource(R.string.home_page_layout)) {
+            state.homeMenuOpen = false
+            state.show(SettingsPage.Pages)
+        }
         Box(Modifier.padding(horizontal = 12.dp, vertical = 10.dp)) {
             ThemeStrip(
                 runtime.themes,

@@ -106,8 +106,9 @@ class HomeStore(
     private fun snapshot(screen: Screen): HomeLayout {
         val pages = ArrayList<PageEntry>()
         val byPage = engine.itemsByPageOn(screen)
-        for (page in byPage.keys.sorted()) {
-            val items = byPage.getValue(page)
+        val panelMap = layout.panelPages(screen)
+        for (page in (byPage.keys + panelMap.keys).sorted()) {
+            val items = byPage[page].orEmpty()
             for (item in items) if (item is WidgetItem && item.isFace) pages += FacePage(item.key)
             val tiles =
                 items
@@ -122,7 +123,8 @@ class HomeStore(
                             is ArtItem -> ArtTile(item.id, cell)
                         }
                     }
-            if (tiles.isNotEmpty()) pages += TilePage(tiles)
+            val panelSpec = panelMap[page]
+            if (tiles.isNotEmpty() || panelSpec != null) pages += TilePage(tiles, panelSpec)
         }
         return HomeLayout(layout.columnsOf(screen), pages)
     }
@@ -139,6 +141,7 @@ class HomeStore(
         val placed = HashSet<String>()
         val moves = ArrayList<Pair<HomeItem, Int>>()
         val cells = HashMap<String, Cell?>()
+        val panels = HashMap<Int, String>()
         val prefix = "${screen.key}."
 
         fun item(
@@ -169,6 +172,13 @@ class HomeStore(
                     if (!item.isFace) problems += "$where: ${entry.file} isn't a face; write it as a tile" else moves += item to page
                 }
                 is TilePage -> {
+                    entry.panels?.let { spec ->
+                        if (PanelLayouts.isValidSpec(spec, engine.savedPanelLayouts.items)) {
+                            panels[page] = spec
+                        } else {
+                            problems += "$where: unknown panel layout \"$spec\""
+                        }
+                    }
                     val taken = ArrayList<Cell>()
                     entry.tiles.forEachIndexed { j, tile ->
                         val at = "$where, tile ${j + 1}"
@@ -188,6 +198,7 @@ class HomeStore(
         try {
             for ((item, page) in moves) if (layout.page(item.key, screen) != page) engine.moveToPage(item, page, screen)
             for ((key, cell) in cells) if (cell == null) layout.clearCell(key, screen) else layout.set(key, cell, screen)
+            layout.replacePanels(panels, screen)
             layout.save()
         } finally {
             applying = false
@@ -208,6 +219,7 @@ class HomeStore(
         val folders = ArrayList<FolderEntry>()
         val arts = ArrayList<ArtItem>()
         val cells = HashMap<String, Cell?>()
+        val panels = HashMap<Int, String>()
         val known = shortcuts.items.associateBy { it.key }
 
         fun widget(
@@ -253,6 +265,13 @@ class HomeStore(
             when (entry) {
                 is FacePage -> widget(entry.file, page, face = true, where)
                 is TilePage -> {
+                    entry.panels?.let { spec ->
+                        if (PanelLayouts.isValidSpec(spec, engine.savedPanelLayouts.items)) {
+                            panels[page] = spec
+                        } else {
+                            problems += "$where: unknown panel layout \"$spec\""
+                        }
+                    }
                     val taken = ArrayList<Cell>()
                     entry.tiles.forEachIndexed { j, tile ->
                         val at = "$where, tile ${j + 1}"
@@ -306,6 +325,7 @@ class HomeStore(
             shortcuts.replace(apps, folders)
             artTiles.replace(arts)
             for ((key, cell) in cells) if (cell == null) layout.clearCell(key, Screen.MAIN) else layout.set(key, cell, Screen.MAIN)
+            layout.replacePanels(panels, Screen.MAIN)
             layout.save()
         } finally {
             applying = false

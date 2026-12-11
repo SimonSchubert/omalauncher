@@ -117,4 +117,7 @@
     <string name="art_refused_corrupt">تعذر فتح الصورة</string>
     <string name="art_refused_too_big">الصورة كبيرة جداً</string>
     <string name="art_refused_save_failed">تعذر حفظ الصورة</string>
+    <string name="pages_layout_grid">شبكة</string>
+    <string name="pages_layout_panels">إطارات</string>
+    <string name="home_page_layout">تخطيط الصفحة</string>
 </resources>

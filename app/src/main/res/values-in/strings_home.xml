@@ -80,4 +80,7 @@
     <string name="art_refused_corrupt">gambar tidak dapat dibuka</string>
     <string name="art_refused_too_big">gambar terlalu besar</string>
     <string name="art_refused_save_failed">gagal menyimpan gambar</string>
+    <string name="pages_layout_grid">kisi</string>
+    <string name="pages_layout_panels">panel</string>
+    <string name="home_page_layout">tata letak halaman</string>
 </resources>

@@ -109,6 +109,7 @@ class WidgetEngine(
     val shortcuts = Shortcuts(context, layout)
     val artStore = dev.omalauncher.art.ArtStore(context)
     val artTiles = ArtTiles(context, layout)
+    val savedPanelLayouts = SavedPanelLayouts(context)
 
     val home =
         HomeStore(context, this, runtime).also { home ->
@@ -357,9 +358,13 @@ class WidgetEngine(
 
     fun arrangePages(order: List<Int>) {
         if (!loaded || order.sorted() != pages) return
-        val first = order.indexOfFirst { p -> itemsOn(p).any { !it.isFace } }.let { if (it < 0) order.size else it }
+        val first = order.indexOfFirst { p -> itemsOn(p).any { !it.isFace } || layout.panels(p) != null }.let { if (it < 0) order.size else it }
         val moves = order.mapIndexed { i, p -> itemsOn(p) to i - first + 1 }
+        val nextPanels = LinkedHashMap<Int, String>()
+        order.forEachIndexed { i, oldPage -> layout.panels(oldPage)?.let { nextPanels[i - first + 1] = it } }
         for ((items, to) in moves) for (item in items) if (item.page != to) moveToPage(item, to)
+        layout.replacePanels(nextPanels)
+        layout.save()
     }
 
     fun removePage(page: Int) {
@@ -372,6 +377,7 @@ class WidgetEngine(
             }
             layout.remove(item.key)
         }
+        layout.setPanels(page, null)
         arrangePages(pages)
     }
 
@@ -520,7 +526,7 @@ class WidgetEngine(
     }
 
     private val pageList by derivedStateOf {
-        (specs.filter(::onHome).map { it.page } + shortcuts.onGrid().map { it.page } + artTiles.onGrid().map { it.page }).distinct().sorted().ifEmpty { listOf(1) }
+        (specs.filter(::onHome).map { it.page } + shortcuts.onGrid().map { it.page } + artTiles.onGrid().map { it.page } + layout.panelPages().keys).distinct().sorted().ifEmpty { listOf(1) }
     }
 
     val pages: List<Int> get() = pageList

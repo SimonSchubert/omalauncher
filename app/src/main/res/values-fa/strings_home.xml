@@ -109,4 +109,7 @@
     <string name="art_refused_corrupt">تصویر باز نشد</string>
     <string name="art_refused_too_big">تصویر بیش از حد بزرگ است</string>
     <string name="art_refused_save_failed">ذخیره تصویر ناموفق بود</string>
+    <string name="pages_layout_grid">شبکه</string>
+    <string name="pages_layout_panels">قاب‌ها</string>
+    <string name="home_page_layout">چیدمان صفحه</string>
 </resources>

@@ -27,7 +27,11 @@ import dev.omalauncher.widgets.isFacePage
 import dev.omalauncher.widgets.Folder
 import dev.omalauncher.widgets.Shortcut
 import dev.omalauncher.widgets.HomeItem
+import dev.omalauncher.widgets.PanelLayout
 import dev.omalauncher.widgets.WidgetLayout
+import dev.omalauncher.widgets.panelAim
+import dev.omalauncher.widgets.panelsOf
+import dev.omalauncher.widgets.settleIntoPanels
 import kotlin.math.roundToInt
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -102,6 +106,8 @@ private class Grid(
 
     val cellW = across / (if (turned) rows else cols).toFloat()
     val cellH = down / (if (turned) cols else rows).toFloat()
+
+    fun area() = IntRect(pad.left, pad.top, width - pad.right, height - pad.bottom)
 
     fun rect(c: Cell) =
         if (turned) {
@@ -273,6 +279,8 @@ internal fun HomeGrid(
     onGroup: (Shortcut, HomeItem) -> Unit,
     onReorder: (Shortcut, String?) -> Unit,
     onRenameFolder: (Folder, String) -> Unit,
+    savedPanelLayouts: List<PanelLayout> = emptyList(),
+    onEmptyPanelTap: (Int, Cell) -> Unit = { _, _ -> },
     modifier: Modifier = Modifier,
     room: Dp = 0.dp,
     turned: Boolean = false,
@@ -452,23 +460,34 @@ internal fun HomeGrid(
                                 continue
                             }
                             arrange.page = page
-                            val others = placedOn(page, g).filter { it.first.key != item.key }
-                            val under = others.lastOrNull { (o, r) -> g.rect(o, r).has(at) }
-                            val groups = item is Shortcut && (under?.first is Shortcut || under?.first is Folder)
-                            val target = under?.takeIf { groups || (!inFolder && !item.isFace && !it.first.isFace) }
-                            val onlyFaces = isFacePage(page) && !item.isFace
-                            arrange.grouping = groups
-                            arrange.swapWith = target?.first?.key
-                            arrange.preview =
-                                if (onlyFaces) {
-                                    null
-                                } else if (under != null) {
-                                    target?.second
-                                } else {
-                                    val x = g.colLine(at - hold).coerceIn(0, (g.cols - cell.w).coerceAtLeast(0))
-                                    val y = g.rowLine(at - hold).coerceIn(0, (g.rows - cell.h).coerceAtLeast(0))
-                                    Cell(x, y, cell.w, cell.h).takeIf { n -> others.none { it.second.overlaps(n) } }
-                                }
+                            val pagePanels = panelsOf(layout.panels(page), g.cols, g.rows, saved = savedPanelLayouts)
+                            if (pagePanels != null && !item.isFace) {
+                                val area = g.area()
+                                val fx = ((at.x - area.left) / area.width.coerceAtLeast(1)).toDouble()
+                                val fy = ((at.y - area.top) / area.height.coerceAtLeast(1)).toDouble()
+                                val aimed = panelAim(pagePanels, placedOn(page, g).map { it.first.key to it.second }, item.key, g.cols, g.rows, fx, fy, inFolder)
+                                arrange.grouping = false
+                                arrange.swapWith = aimed?.occupant
+                                arrange.preview = aimed?.cell
+                            } else {
+                                val others = placedOn(page, g).filter { it.first.key != item.key }
+                                val under = others.lastOrNull { (o, r) -> g.rect(o, r).has(at) }
+                                val groups = item is Shortcut && (under?.first is Shortcut || under?.first is Folder)
+                                val target = under?.takeIf { groups || (!inFolder && !item.isFace && !it.first.isFace) }
+                                val onlyFaces = isFacePage(page) && !item.isFace
+                                arrange.grouping = groups
+                                arrange.swapWith = target?.first?.key
+                                arrange.preview =
+                                    if (onlyFaces) {
+                                        null
+                                    } else if (under != null) {
+                                        target?.second
+                                    } else {
+                                        val x = g.colLine(at - hold).coerceIn(0, (g.cols - cell.w).coerceAtLeast(0))
+                                        val y = g.rowLine(at - hold).coerceIn(0, (g.rows - cell.h).coerceAtLeast(0))
+                                        Cell(x, y, cell.w, cell.h).takeIf { n -> others.none { it.second.overlaps(n) } }
+                                    }
+                            }
                         }
                         val page = arrange.page
                         val target = arrange.swapWith?.let { key -> itemsOn(page).firstOrNull { it.key == key } }
@@ -693,7 +712,7 @@ internal fun HomeGrid(
                         Row(Modifier.fillMaxSize().focusProperties { onEnter = { if (slot != pager.currentPage) cancelFocusChange() } }.focusGroup()) {
                             for (page in shown) {
                                 Box(Modifier.width(with(density) { g.width.toDp() }).fillMaxHeight()) {
-                                    TiledPage(page, itemsOn(page), layout, g, arrange, selected, tile, actions, onNoRoom, feed, invite)
+                                    TiledPage(page, itemsOn(page), layout, g, arrange, selected, tile, actions, onNoRoom, feed, invite, savedPanelLayouts, onEmptyPanelTap)
                                 }
                             }
                         }
@@ -786,17 +805,30 @@ private fun TiledPage(
     onNoRoom: (HomeItem) -> Unit,
     feed: @Composable (Int) -> Unit,
     invite: @Composable () -> Unit,
+    savedPanelLayouts: List<PanelLayout> = emptyList(),
+    onEmptyPanelTap: (Int, Cell) -> Unit = { _, _ -> },
 ) {
     val density = LocalDensity.current
     val carried = arrange.carry?.item?.key
+    val panelSpec = layout.panels(page)
+    val pagePanels = remember(panelSpec, grid.cols, grid.rows, savedPanelLayouts.toList()) { panelsOf(panelSpec, grid.cols, grid.rows, saved = savedPanelLayouts) }
     val unplaced = items.filter { layout.cell(it.key) == null }.map { it.key }
-    LaunchedEffect(items.map { it.key }, unplaced, grid.cols, grid.rows) {
-        layout.place(items, grid.cols, grid.rows).forEach(onNoRoom)
+    LaunchedEffect(items.map { it.key }, unplaced, grid.cols, grid.rows, pagePanels) {
+        if (pagePanels != null) {
+            val settled = settleIntoPanels(pagePanels, items.map { it.key to layout.cell(it.key) })
+            if (settled.cells.isNotEmpty()) {
+                for ((key, cell) in settled.cells) layout.set(key, cell)
+                layout.save()
+            }
+            for (key in settled.noRoom) items.firstOrNull { it.key == key }?.let(onNoRoom)
+        } else {
+            layout.place(items, grid.cols, grid.rows).forEach(onNoRoom)
+        }
     }
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val pageWidth = constraints.maxWidth
         val faceSelected = items.any { it.key == selected && it.isFace }
-        if ((selected != null && !faceSelected) || (carried != null && arrange.folder == null)) {
+        if (pagePanels == null && ((selected != null && !faceSelected) || (carried != null && arrange.folder == null))) {
             Canvas(Modifier.fillMaxSize()) {
                 for (x in 0 until grid.cols) {
                     for (y in 0 until grid.rows) {
@@ -811,41 +843,57 @@ private fun TiledPage(
                 }
             }
         }
-        if (isFacePage(page) && carried == null && items.isEmpty()) {
-            feed(page)
-        } else if (items.none { it.key != carried } && (carried != null || LauncherStyle.emptyPageRight || page == 1)) {
-            if (carried == null && !isFacePage(page)) {
-                invite()
-            } else {
-                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    BasicText(
-                        stringResource(if (isFacePage(page) && arrange.carry?.item?.isFace != true) R.string.home_drop_face_only else R.string.home_drop_here),
-                        Modifier.background(Palette.background.copy(alpha = 0.8f)).padding(horizontal = 12.dp, vertical = 6.dp),
-                        style = Mono,
-                    )
+        val placed = layout.placed(items, grid)
+        if (pagePanels != null) {
+            PanelPageView(
+                page = page,
+                items = items,
+                cellOf = { key -> layout.cell(key) },
+                panels = pagePanels,
+                area = grid.area(),
+                room = IntSize(grid.width, grid.height),
+                carried = carried,
+                aim = { if (arrange.page == page) arrange.preview else null },
+                selected = selected,
+                render = render,
+                onEmptyTap = { cell -> onEmptyPanelTap(page, cell) },
+            )
+        } else {
+            if (isFacePage(page) && carried == null && items.isEmpty()) {
+                feed(page)
+            } else if (items.none { it.key != carried } && (carried != null || LauncherStyle.emptyPageRight || page == 1)) {
+                if (carried == null && !isFacePage(page)) {
+                    invite()
+                } else {
+                    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                        BasicText(
+                            stringResource(if (isFacePage(page) && arrange.carry?.item?.isFace != true) R.string.home_drop_face_only else R.string.home_drop_here),
+                            Modifier.background(Palette.background.copy(alpha = 0.8f)).padding(horizontal = 12.dp, vertical = 6.dp),
+                            style = Mono,
+                        )
+                    }
                 }
             }
-        }
-        if (carried != null) DropPreview(page, grid, arrange)
-        val placed = layout.placed(items, grid)
-        for ((item, cell) in placed) {
-            if (item.key == carried) continue
-            val rect = grid.rect(item, cell)
-            androidx.compose.runtime.key(item.key) {
-                render(
-                    item,
-                    Modifier
-                        .offset { IntOffset(rect.left, rect.top) }
-                        .size(with(density) { rect.width.toDp() }, with(density) { rect.height.toDp() }),
-                    selected == item.key || arrange.swapWith == item.key,
-                )
+            if (carried != null) DropPreview(page, grid, arrange)
+            for ((item, cell) in placed) {
+                if (item.key == carried) continue
+                val rect = grid.rect(item, cell)
+                androidx.compose.runtime.key(item.key) {
+                    render(
+                        item,
+                        Modifier
+                            .offset { IntOffset(rect.left, rect.top) }
+                            .size(with(density) { rect.width.toDp() }, with(density) { rect.height.toDp() }),
+                        selected == item.key || arrange.swapWith == item.key,
+                    )
+                }
             }
         }
         val (sel, selCell) = placed.firstOrNull { it.first.key == selected } ?: (null to null)
         if (sel != null && selCell != null && carried == null) {
             val r = grid.rect(sel, selCell)
             val handle = with(density) { 14.dp.roundToPx() }
-            if (sel.resizable) {
+            if (sel.resizable && pagePanels == null) {
                 Canvas(Modifier.fillMaxSize().zIndex(2f)) {
                     drawRect(
                         Palette.accent,

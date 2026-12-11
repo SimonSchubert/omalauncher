@@ -14,6 +14,7 @@ import androidx.lifecycle.lifecycleScope
 import dev.omalauncher.App
 import dev.omalauncher.R
 import dev.omalauncher.system.AppLanguage
+import dev.omalauncher.widgets.Cell
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -38,6 +39,7 @@ private fun importAndPlace(
     activity: ComponentActivity,
     uri: Uri,
     page: Int?,
+    cell: Cell?,
     notifyOnSuccess: Boolean,
 ) {
     val runtime = (activity.application as? App)?.runtime
@@ -51,7 +53,7 @@ private fun importAndPlace(
         result
             .onSuccess { id ->
                 val targetPage = page ?: runtime.widgets.activePage.coerceAtLeast(1)
-                runtime.widgets.addArt(id, targetPage)
+                runtime.widgets.addArt(id, targetPage, cell)
                 if (notifyOnSuccess) Toast.makeText(app, R.string.art_added_to_home, Toast.LENGTH_SHORT).show()
             }
             .onFailure { Toast.makeText(app, refusalMessage(app, it), Toast.LENGTH_LONG).show() }
@@ -81,7 +83,7 @@ class ArtShareActivity : ComponentActivity() {
             finish()
             return
         }
-        importAndPlace(this, uri, page = null, notifyOnSuccess = true)
+        importAndPlace(this, uri, page = null, cell = null, notifyOnSuccess = true)
     }
 }
 
@@ -91,7 +93,7 @@ class ArtPickActivity : ComponentActivity() {
             if (uri == null) {
                 finish()
             } else {
-                importAndPlace(this, uri, page = requestedPage(), notifyOnSuccess = false)
+                importAndPlace(this, uri, page = requestedPage(), cell = requestedCell(), notifyOnSuccess = false)
             }
         }
 
@@ -109,21 +111,31 @@ class ArtPickActivity : ComponentActivity() {
 
     private fun requestedPage(): Int? = if (intent.hasExtra(EXTRA_PAGE)) intent.getIntExtra(EXTRA_PAGE, 1) else null
 
+    private fun requestedCell(): Cell? {
+        val raw = intent.getIntArrayExtra(EXTRA_CELL) ?: return null
+        if (raw.size != 4) return null
+        return Cell(raw[0], raw[1], raw[2], raw[3])
+    }
+
     companion object {
         const val EXTRA_PAGE = "dev.omalauncher.art.PAGE"
+        const val EXTRA_CELL = "dev.omalauncher.art.CELL"
 
         fun intent(
             context: Context,
             page: Int? = null,
+            cell: Cell? = null,
         ): Intent =
             Intent(context, ArtPickActivity::class.java).apply {
                 page?.let { putExtra(EXTRA_PAGE, it) }
+                cell?.let { putExtra(EXTRA_CELL, intArrayOf(it.x, it.y, it.w, it.h)) }
                 if (context !is Activity) addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             }
 
         fun open(
             context: Context,
             page: Int? = null,
-        ) = context.startActivity(intent(context, page))
+            cell: Cell? = null,
+        ) = context.startActivity(intent(context, page, cell))
     }
 }

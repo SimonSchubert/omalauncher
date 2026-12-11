@@ -85,4 +85,7 @@
     <string name="art_refused_corrupt">не вдалося відкрити зображення</string>
     <string name="art_refused_too_big">зображення завелике</string>
     <string name="art_refused_save_failed">не вдалося зберегти зображення</string>
+    <string name="pages_layout_grid">сітка</string>
+    <string name="pages_layout_panels">панелі</string>
+    <string name="home_page_layout">макет сторінки</string>
 </resources>

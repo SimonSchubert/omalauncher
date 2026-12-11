@@ -15,6 +15,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withTimeoutOrNull
 import dev.omalauncher.art.ArtImage
+import dev.omalauncher.art.ArtPickActivity
 import dev.omalauncher.widgets.ArtItem
 import dev.omalauncher.widgets.FACE_PAGE
 import dev.omalauncher.widgets.isFacePage
@@ -496,6 +497,8 @@ fun HomeScreen(
             onGroup = { app, target -> engine.shortcuts.group(app, target) },
             onReorder = { app, before -> engine.shortcuts.moveBefore(app.key, before) },
             onRenameFolder = { folder, name -> engine.shortcuts.rename(folder.key, name) },
+            savedPanelLayouts = engine.savedPanelLayouts.items,
+            onEmptyPanelTap = { targetPage, cell -> ArtPickActivity.open(view.context, targetPage, cell) },
         )
         }
     }
