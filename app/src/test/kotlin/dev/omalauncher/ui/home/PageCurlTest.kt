@@ -9,32 +9,35 @@ import kotlin.math.exp
 
 class PageCurlTest {
     private val tall = 1.58f
+    private val stride = MESH_COLUMNS + 1
 
-    private fun sheet(p: Float) = CurlSheet(tall).also { it.hold(p) }
+    private fun pointAt(row: Int, column: Int) = (row * stride + column) * 3
+
+    private fun sheet(p: Float) = CurlSheet(tall).also { it.lay(p) }
 
     @Test
     fun aSheetNotTurnedLiesFlatToTheRight() {
         val s = sheet(0f).also { it.build() }
-        for (row in listOf(0, 30)) {
-            val k = (row * 57 + 56) * 3
-            assertEquals(1f, s.at[k], 1e-3f)
-            assertEquals(0f, s.at[k + 2], 1e-3f)
+        for (row in listOf(0, MESH_ROWS)) {
+            val k = pointAt(row, MESH_COLUMNS)
+            assertEquals(1f, s.points[k], 1e-3f)
+            assertEquals(0f, s.points[k + 2], 1e-3f)
         }
-        assertEquals(tall, s.at[(30 * 57) * 3 + 1], 1e-4f)
+        assertEquals(tall, s.points[pointAt(MESH_ROWS, 0) + 1], 1e-4f)
     }
 
     @Test
     fun aSheetTurnedLiesFlatToTheLeft() {
         val s = sheet(1f).also { it.build() }
-        val k = (15 * 57 + 56) * 3
-        assertEquals(-1f, s.at[k], 1e-3f)
-        assertEquals(0f, s.at[k + 2], 2e-3f)
+        val k = pointAt(MESH_ROWS / 2, MESH_COLUMNS)
+        assertEquals(-1f, s.points[k], 1e-3f)
+        assertEquals(0f, s.points[k + 2], 2e-3f)
     }
 
     @Test
     fun halfWayItStandsOffThePage() {
         val s = sheet(.5f).also { it.build() }
-        assertTrue((0 until 57 * 31).maxOf { s.at[it * 3 + 2] } > .2f)
+        assertTrue((0 until stride * (MESH_ROWS + 1)).maxOf { s.points[it * 3 + 2] } > .2f)
     }
 
     @Test
@@ -48,9 +51,9 @@ class PageCurlTest {
             s.tick(1f / 120)
         }
         repeat(60) { s.tick(1f / 120) }
-        assertTrue(s.drag)
-        assertEquals(.3f, s.grabX(s.p), .02f)
-        assertTrue(s.p > .1f && s.p < .9f)
+        assertTrue(s.held)
+        assertEquals(.3f, s.grabbedX(s.progress), .02f)
+        assertTrue(s.progress > .1f && s.progress < .9f)
     }
 
     @Test
@@ -63,7 +66,7 @@ class PageCurlTest {
         s.release(true, 1f)
         var frames = 0
         while (!s.tick(1f / 120) && frames < 400) frames++
-        assertEquals(1f, s.p, .01f)
+        assertEquals(1f, s.progress, .01f)
         assertTrue(frames < 180)
     }
 
@@ -77,7 +80,7 @@ class PageCurlTest {
             s.move(x, .5f)
             s.tick(1f / 120)
         }
-        assertTrue(s.p < .15f)
+        assertTrue(s.progress < .15f)
     }
 
     @Test
@@ -98,8 +101,8 @@ class PageCurlTest {
             s.move(x, .8f)
             s.tick(1f / 120)
         }
-        assertTrue(s.p >= .75f)
-        assertTrue(s.vp >= 0f)
+        assertTrue(s.progress >= .75f)
+        assertTrue(s.speed >= 0f)
     }
 
     @Test
@@ -112,8 +115,8 @@ class PageCurlTest {
             s.move(x, .8f)
             s.tick(1f / 120)
         }
-        assertTrue(s.p >= .45f)
-        assertTrue(s.vp >= 0f)
+        assertTrue(s.progress >= .45f)
+        assertTrue(s.speed >= 0f)
     }
 
     @Test
@@ -126,8 +129,8 @@ class PageCurlTest {
             s.move(x, .8f)
             s.tick(1f / 120)
         }
-        assertTrue(s.p <= .25f)
-        assertTrue(s.vp <= 0f)
+        assertTrue(s.progress <= .25f)
+        assertTrue(s.speed <= 0f)
     }
 
     @Test
@@ -156,12 +159,12 @@ class PageCurlTest {
                         fingerDownY = .8f,
                         dragDxPx = (fx - startX) * 1000f,
                         aspect = tall,
-                        per = per,
+                        pagesPerSide = per,
                         dt = dt,
                         heldStill = false,
                     )
                 }
-                val target = m.letGo(at = at, pageCount = pageCount, per = per, aspect = tall, heldStill = false, flingVel = 3.2f).target!!
+                val target = m.letGo(at = at, pageCount = pageCount, pagesPerSide = per, aspect = tall, heldStill = false, flingSpeed = 3.2f).target!!
                 targets += target
                 repeat(12) {
                     at += (target - at) * (1 - exp(-dt * 24))
@@ -177,7 +180,7 @@ class PageCurlTest {
                         fingerDownY = .8f,
                         dragDxPx = 0f,
                         aspect = tall,
-                        per = per,
+                        pagesPerSide = per,
                         dt = dt,
                         heldStill = false,
                     )
@@ -214,12 +217,12 @@ class PageCurlTest {
                         fingerDownY = .8f,
                         dragDxPx = (fx - startX) * 1000f,
                         aspect = tall,
-                        per = per,
+                        pagesPerSide = per,
                         dt = dt,
                         heldStill = false,
                     )
                 }
-                val target = m.letGo(at = at, pageCount = pageCount, per = per, aspect = tall, heldStill = false, flingVel = -3.2f).target!!
+                val target = m.letGo(at = at, pageCount = pageCount, pagesPerSide = per, aspect = tall, heldStill = false, flingSpeed = -3.2f).target!!
                 targets += target
                 repeat(12) {
                     at += (target - at) * (1 - exp(-dt * 24))
@@ -235,7 +238,7 @@ class PageCurlTest {
                         fingerDownY = .8f,
                         dragDxPx = 0f,
                         aspect = tall,
-                        per = per,
+                        pagesPerSide = per,
                         dt = dt,
                         heldStill = false,
                     )
@@ -248,9 +251,9 @@ class PageCurlTest {
     @Test
     fun quickFollowUpFlickBeforeNextDragFrameNeverReusesStaleDecided() {
         val m = CurlTurnMachine()
-        m.step(at = .2f, pageCount = 4, settledPage = 0, moving = true, held = true, fingerX = .65f, fingerY = .8f, fingerDownX = .85f, fingerDownY = .8f, dragDxPx = -200f, aspect = tall, per = 1, dt = 1f / 60, heldStill = false)
-        assertEquals(1, m.letGo(at = .3f, pageCount = 4, per = 1, aspect = tall, heldStill = false, flingVel = 3f).target)
-        val second = m.letGo(at = 1.15f, pageCount = 4, per = 1, aspect = tall, heldStill = false, flingVel = 3f)
+        m.step(at = .2f, pageCount = 4, settledPage = 0, moving = true, held = true, fingerX = .65f, fingerY = .8f, fingerDownX = .85f, fingerDownY = .8f, dragDxPx = -200f, aspect = tall, pagesPerSide = 1, dt = 1f / 60, heldStill = false)
+        assertEquals(1, m.letGo(at = .3f, pageCount = 4, pagesPerSide = 1, aspect = tall, heldStill = false, flingSpeed = 3f).target)
+        val second = m.letGo(at = 1.15f, pageCount = 4, pagesPerSide = 1, aspect = tall, heldStill = false, flingSpeed = 3f)
         assertEquals(null, second.target)
         assertFalse(second.turning)
         assertEquals(null, m.sheet)
@@ -259,13 +262,13 @@ class PageCurlTest {
     @Test
     fun crossingBoundaryRightBeforeReleaseAdvancesToNextPage() {
         val m = CurlTurnMachine()
-        m.step(at = .2f, pageCount = 4, settledPage = 0, moving = true, held = true, fingerX = .65f, fingerY = .8f, fingerDownX = .85f, fingerDownY = .8f, dragDxPx = -200f, aspect = tall, per = 2, dt = 1f / 60, heldStill = false)
-        assertEquals(1, m.letGo(at = .3f, pageCount = 4, per = 2, aspect = tall, heldStill = false, flingVel = 3f).target)
+        m.step(at = .2f, pageCount = 4, settledPage = 0, moving = true, held = true, fingerX = .65f, fingerY = .8f, fingerDownX = .85f, fingerDownY = .8f, dragDxPx = -200f, aspect = tall, pagesPerSide = 2, dt = 1f / 60, heldStill = false)
+        assertEquals(1, m.letGo(at = .3f, pageCount = 4, pagesPerSide = 2, aspect = tall, heldStill = false, flingSpeed = 3f).target)
         repeat(6) {
-            m.step(at = .88f, pageCount = 4, settledPage = 0, moving = true, held = false, fingerX = 0f, fingerY = 0f, fingerDownX = .85f, fingerDownY = .8f, dragDxPx = 0f, aspect = tall, per = 2, dt = 1f / 60, heldStill = false)
+            m.step(at = .88f, pageCount = 4, settledPage = 0, moving = true, held = false, fingerX = 0f, fingerY = 0f, fingerDownX = .85f, fingerDownY = .8f, dragDxPx = 0f, aspect = tall, pagesPerSide = 2, dt = 1f / 60, heldStill = false)
         }
-        m.step(at = .92f, pageCount = 4, settledPage = 0, moving = true, held = true, fingerX = .80f, fingerY = .8f, fingerDownX = .85f, fingerDownY = .8f, dragDxPx = -50f, aspect = tall, per = 2, dt = 1f / 60, heldStill = false)
-        val out = m.letGo(at = 1.12f, pageCount = 4, per = 2, aspect = tall, heldStill = false, flingVel = 3f)
+        m.step(at = .92f, pageCount = 4, settledPage = 0, moving = true, held = true, fingerX = .80f, fingerY = .8f, fingerDownX = .85f, fingerDownY = .8f, dragDxPx = -50f, aspect = tall, pagesPerSide = 2, dt = 1f / 60, heldStill = false)
+        val out = m.letGo(at = 1.12f, pageCount = 4, pagesPerSide = 2, aspect = tall, heldStill = false, flingSpeed = 3f)
         assertEquals(1, m.leaf)
         assertEquals(2, out.target)
     }
@@ -282,18 +285,18 @@ class PageCurlTest {
     fun intentionalCatchMidFlightCanStillPullPageBack() {
         val m = CurlTurnMachine()
         val dt = 1f / 60
-        m.step(at = .25f, pageCount = 4, settledPage = 0, moving = true, held = true, fingerX = .6f, fingerY = .8f, fingerDownX = .85f, fingerDownY = .8f, dragDxPx = -250f, aspect = tall, per = 1, dt = dt, heldStill = false)
-        assertEquals(1, m.letGo(at = .3f, pageCount = 4, per = 1, aspect = tall, heldStill = false, flingVel = 3f).target)
+        m.step(at = .25f, pageCount = 4, settledPage = 0, moving = true, held = true, fingerX = .6f, fingerY = .8f, fingerDownX = .85f, fingerDownY = .8f, dragDxPx = -250f, aspect = tall, pagesPerSide = 1, dt = dt, heldStill = false)
+        assertEquals(1, m.letGo(at = .3f, pageCount = 4, pagesPerSide = 1, aspect = tall, heldStill = false, flingSpeed = 3f).target)
         repeat(8) {
-            m.step(at = .75f, pageCount = 4, settledPage = 0, moving = true, held = false, fingerX = 0f, fingerY = 0f, fingerDownX = .85f, fingerDownY = .8f, dragDxPx = 0f, aspect = tall, per = 1, dt = dt, heldStill = false)
+            m.step(at = .75f, pageCount = 4, settledPage = 0, moving = true, held = false, fingerX = 0f, fingerY = 0f, fingerDownX = .85f, fingerDownY = .8f, dragDxPx = 0f, aspect = tall, pagesPerSide = 1, dt = dt, heldStill = false)
         }
         var fx = .2f
         var at = .75f
         repeat(12) {
             fx += .055f
             at -= .045f
-            m.step(at = at, pageCount = 4, settledPage = 0, moving = true, held = true, fingerX = fx, fingerY = .8f, fingerDownX = .2f, fingerDownY = .8f, dragDxPx = (fx - .2f) * 1000f, aspect = tall, per = 1, dt = dt, heldStill = false)
+            m.step(at = at, pageCount = 4, settledPage = 0, moving = true, held = true, fingerX = fx, fingerY = .8f, fingerDownX = .2f, fingerDownY = .8f, dragDxPx = (fx - .2f) * 1000f, aspect = tall, pagesPerSide = 1, dt = dt, heldStill = false)
         }
-        assertEquals(0, m.letGo(at = at, pageCount = 4, per = 1, aspect = tall, heldStill = false, flingVel = -2.5f).target)
+        assertEquals(0, m.letGo(at = at, pageCount = 4, pagesPerSide = 1, aspect = tall, heldStill = false, flingSpeed = -2.5f).target)
     }
 }
