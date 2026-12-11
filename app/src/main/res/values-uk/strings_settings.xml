@@ -12,6 +12,7 @@
         <item quantity="other">%1$d сторінки · порядок, зміна, видалення</item>
     </plurals>
     <string name="settings_gestures">жести</string>
+    <string name="settings_app_drawer">меню застосунків</string>
     <string name="settings_gestures_subtitle">вгору: %1$s · вниз: %2$s</string>
     <string name="settings_language">мова</string>
     <string name="settings_language_phone">мова телефона</string>

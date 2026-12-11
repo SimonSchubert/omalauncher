@@ -56,6 +56,7 @@ data class AndroidApp(
     /** Android can't uninstall a preinstalled app that wasn't updated in place, only disable it. */
     val system: Boolean = false,
     val clone: Boolean = false,
+    val category: Int = ApplicationInfo.CATEGORY_UNDEFINED,
 ) {
     /** Stable across restarts and unique across profiles; icons, usage and pinned apps go by it. */
     val key get() = androidAppKey(component, profile)
@@ -499,7 +500,7 @@ class AndroidAppCatalog(
                                         .onFailure { Log.w(TAG, "cannot list apps in $user", it) }
                                         .getOrDefault(emptyList())
                                         .filter { it.componentName.packageName != context.packageName }
-                                        .map { it to AndroidApp(it.label.toString(), it.componentName, user, profile, it.applicationInfo.flags and ApplicationInfo.FLAG_SYSTEM != 0, clone = clone) }
+                                        .map { it to AndroidApp(it.label.toString(), it.componentName, user, profile, it.applicationInfo.flags and ApplicationInfo.FLAG_SYSTEM != 0, clone = clone, category = it.applicationInfo.category) }
                                 }
                                 .sortedWith(compareBy({ it.second.label.lowercase() }, { it.second.profile != null }))
                         }

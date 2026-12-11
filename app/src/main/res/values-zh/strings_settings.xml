@@ -9,6 +9,7 @@
         <item quantity="other">%1$d 个页面 · 排列、编辑、移除</item>
     </plurals>
     <string name="settings_gestures">手势</string>
+    <string name="settings_app_drawer">应用抽屉</string>
     <string name="settings_gestures_subtitle">上滑：%1$s · 下滑：%2$s</string>
     <string name="settings_language">语言</string>
     <string name="settings_language_phone">跟随手机语言</string>

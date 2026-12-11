@@ -15,6 +15,7 @@
         <item quantity="other">%1$d صفحة · ترتيب، تعديل، إزالة</item>
     </plurals>
     <string name="settings_gestures">الإيماءات</string>
+    <string name="settings_app_drawer">درج التطبيقات</string>
     <!-- What swiping up and down on home open: a panel's name, or nothing. -->
     <string name="settings_gestures_subtitle">للأعلى: ⁨%1$s⁩ · للأسفل: ⁨%2$s⁩</string>
     <string name="settings_language">اللغة</string>

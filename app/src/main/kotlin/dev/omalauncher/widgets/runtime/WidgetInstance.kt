@@ -322,6 +322,22 @@ class WidgetInstance(
 
     override fun read(slot: Int): Value = cells[slot]!!.value
 
+    fun drawerFolder(): Obj? {
+        fun persisted(name: String): Value? {
+            val slot = program.globals.indexOfFirst { it is Global.State && it.name == name && it.persist && !it.secret }
+            return if (slot < 0) null else read(slot)
+        }
+
+        val declared = persisted("drawerFolder") as? Obj
+        val title = (declared?.fields?.get("name") ?: persisted("title")) as? Str ?: return null
+        val members = (declared?.fields?.get("apps") ?: persisted("picks")) as? Lst ?: return null
+        if (declared == null && program.globals.none { it is Global.Source && it.kind == "android.apps" }) return null
+        val keys = members.items.filterIsInstance<Str>().map { key ->
+            if (declared == null) Str("a:" + key.v) else key
+        }
+        return Obj(mapOf("name" to title, "apps" to Lst(keys)))
+    }
+
     fun androidValue(name: String): Value? = program.globals.indexOfFirst { it is Global.Source && it.kind == "android.$name" }.takeIf { it >= 0 }?.let(::read)
 
     override fun write(

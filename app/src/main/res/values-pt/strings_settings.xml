@@ -11,6 +11,7 @@
         <item quantity="other">%1$d páginas · ordenar, editar, remover</item>
     </plurals>
     <string name="settings_gestures">gestos</string>
+    <string name="settings_app_drawer">gaveta de apps</string>
     <string name="settings_gestures_subtitle">para cima: %1$s · para baixo: %2$s</string>
     <string name="settings_language">idioma</string>
     <string name="settings_language_phone">idioma do telefone</string>

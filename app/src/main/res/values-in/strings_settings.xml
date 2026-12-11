@@ -9,6 +9,7 @@
         <item quantity="other">%1$d halaman · susun, edit, hapus</item>
     </plurals>
     <string name="settings_gestures">gestur</string>
+    <string name="settings_app_drawer">laci aplikasi</string>
     <string name="settings_gestures_subtitle">atas: %1$s · bawah: %2$s</string>
     <string name="settings_language">bahasa</string>
     <string name="settings_language_phone">bahasa ponsel</string>

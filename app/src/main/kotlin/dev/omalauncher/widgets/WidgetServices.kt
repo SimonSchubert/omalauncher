@@ -496,6 +496,17 @@ class WidgetServices(
             mapOf(
                 "key" to Str(hit.key),
                 "kind" to Str(hit.kind),
+                "category" to when ((hit as? AppHit.Android)?.app?.category) {
+                    android.content.pm.ApplicationInfo.CATEGORY_GAME -> Str("games")
+                    android.content.pm.ApplicationInfo.CATEGORY_AUDIO,
+                    android.content.pm.ApplicationInfo.CATEGORY_VIDEO,
+                    android.content.pm.ApplicationInfo.CATEGORY_IMAGE -> Str("media")
+                    android.content.pm.ApplicationInfo.CATEGORY_SOCIAL -> Str("communication")
+                    android.content.pm.ApplicationInfo.CATEGORY_MAPS -> Str("transport")
+                    android.content.pm.ApplicationInfo.CATEGORY_PRODUCTIVITY -> Str("productivity")
+                    android.content.pm.ApplicationInfo.CATEGORY_ACCESSIBILITY -> Str("utilities")
+                    else -> Null
+                },
                 "name" to Str(hit.label),
                 "label" to Str(if (dot) context.getString(R.string.home_app_has_notifications, hit.spoken) else hit.spoken),
                 "dot" to bool(dot),
@@ -539,7 +550,20 @@ class WidgetServices(
         val voice = runtime.voice.canTalk
         val list = hits.take(Builtins.MAX_LIST).map { appValue(it, voice) }
         val work = if (apps.workProfiles.isEmpty()) Null else Obj(mapOf("paused" to bool(apps.workProfiles.any { apps.paused(it) })))
-        return Obj(mapOf("apps" to Lst(list), "linux" to Str(linuxWord(runtime.bootstrap.state.value)), "monochrome" to bool(LauncherStyle.monochromeIcons), "work" to work, "updates" to Num((runtime.updates.pending?.count ?: 0).toDouble())))
+        val widgets = runtime.widgets
+        val open = widgets.visible && widgets.drawerPanel()?.let { it in widgets.shownPanels } == true
+        return Obj(
+            mapOf(
+                "apps" to Lst(list),
+                "linux" to Str(linuxWord(runtime.bootstrap.state.value)),
+                "monochrome" to bool(LauncherStyle.monochromeIcons),
+                "work" to work,
+                "updates" to Num((runtime.updates.pending?.count ?: 0).toDouble()),
+                "open" to bool(open),
+                "homeSession" to Num(widgets.homeSession.toDouble()),
+                "folders" to Lst(widgets.drawerFolders()),
+            ),
+        )
     }
 
     /** Android sends no broadcast when the battery's current changes, and phones disagree on its units and sign. */

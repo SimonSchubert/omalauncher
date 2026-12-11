@@ -12,6 +12,7 @@
         <item quantity="other">%1$d страницы · порядок, правка, удаление</item>
     </plurals>
     <string name="settings_gestures">жесты</string>
+    <string name="settings_app_drawer">меню приложений</string>
     <string name="settings_gestures_subtitle">вверх: %1$s · вниз: %2$s</string>
     <string name="settings_language">язык</string>
     <string name="settings_language_phone">язык телефона</string>

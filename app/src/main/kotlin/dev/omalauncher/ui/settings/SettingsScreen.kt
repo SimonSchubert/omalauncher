@@ -135,6 +135,7 @@ fun SettingsScreen(
                     stringResource(R.string.settings_gestures_subtitle, runtime.gestureLabel(runtime.gestures.swipeUp), runtime.gestureLabel(runtime.gestures.swipeDown)),
                     onGestures,
                 ),
+                if (installed) drawerSettingsRow(runtime) else SettingsRow(R.string.settings_app_drawer, needsLinux, onLinux),
                 languageRow(),
                 SettingsRow(R.string.settings_linux, linuxStatus, onLinux),
                 if (installed) {
@@ -177,9 +178,26 @@ fun SettingsScreen(
     }
 }
 
+@Composable
+private fun drawerSettingsRow(runtime: Runtime): SettingsRow? {
+    val engine = runtime.widgets
+    val name = WidgetEngine.DRAWER_SETTINGS_APP
+    val spec = engine.specs.firstOrNull { it.file.name == name } ?: return null
+    if (!engine.isApp(name)) return null
+    val packages = engine.missing[name].orEmpty()
+    val subtitle = when {
+        engine.installs[name] == WidgetEngine.Install.Running -> stringResource(R.string.home_installing)
+        packages.isNotEmpty() -> stringResource(R.string.home_widget_needs, packages.joinToString(", "))
+        else -> null
+    }
+    return SettingsRow(R.string.settings_app_drawer, subtitle) {
+        if (engine.missing[name].isNullOrEmpty()) runtime.openOwlApp(name) else engine.installDependencies(spec)
+    }
+}
+
 private class SettingsRow(
     @StringRes val title: Int,
-    val subtitle: String,
+    val subtitle: String? = null,
     val onClick: () -> Unit,
 ) {
     var menu: (@Composable (close: () -> Unit) -> Unit)? = null
@@ -213,7 +231,9 @@ private fun SettingsRows(rows: List<SettingsRow>) {
                 ) {
                     Column(Modifier.weight(1f)) {
                         BasicText(stringResource(row.title), style = Mono.copy(fontSize = TextSize.Item))
-                        BasicText(row.subtitle, style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small))
+                        row.subtitle?.let {
+                            BasicText(it, style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small))
+                        }
                     }
                     Box {
                         Symbol(if (row.menu == null) Glyph.ChevronRight else if (open) Glyph.ChevronUp else Glyph.ChevronDown, Palette.accent, fontSize = TextSize.Title)

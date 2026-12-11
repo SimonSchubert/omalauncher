@@ -9,6 +9,7 @@
         <item quantity="other">%1$d ページ · 並べ替え、編集、削除</item>
     </plurals>
     <string name="settings_gestures">ジェスチャー</string>
+    <string name="settings_app_drawer">アプリ一覧</string>
     <string name="settings_gestures_subtitle">上：%1$s · 下：%2$s</string>
     <string name="settings_language">言語</string>
     <string name="settings_language_phone">スマートフォンの言語</string>
