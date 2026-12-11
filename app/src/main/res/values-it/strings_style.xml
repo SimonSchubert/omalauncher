@@ -177,4 +177,7 @@
     <string name="style_page_turn">cambio pagina</string>
     <string name="style_page_turn_flat">piatto</string>
     <string name="style_page_turn_curl">curva</string>
+    <string name="style_screens_frame">cornice</string>
+    <string name="style_screens_wrap">schermo intero</string>
+    <string name="style_screens_inset">con margine</string>
 </resources>

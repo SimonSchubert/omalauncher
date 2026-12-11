@@ -179,4 +179,7 @@
     <string name="style_page_turn">перелистывание</string>
     <string name="style_page_turn_flat">обычное</string>
     <string name="style_page_turn_curl">изгиб</string>
+    <string name="style_screens_frame">рамка</string>
+    <string name="style_screens_wrap">весь экран</string>
+    <string name="style_screens_inset">с отступом</string>
 </resources>

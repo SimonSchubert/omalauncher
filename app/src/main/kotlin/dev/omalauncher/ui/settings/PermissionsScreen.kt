@@ -1,5 +1,7 @@
 package dev.omalauncher.ui.settings
 
+import androidx.compose.foundation.layout.padding
+import dev.omalauncher.ui.LocalPanelScrollEnd
 import android.Manifest
 import android.annotation.SuppressLint
 import android.app.NotificationManager
@@ -93,7 +95,7 @@ fun PermissionsScreen(
     val askNotifications = rememberAskPermission(Manifest.permission.POST_NOTIFICATIONS, notificationSettings, answered)
     val askLocalNetwork = rememberAskPermission(LocalNetwork.PERMISSION, then = answered)
 
-    OverlayPanel(stringResource(R.string.permissions_title), onDismiss, contentWidth = ReadingWidth) {
+    OverlayPanel(stringResource(R.string.permissions_title), onDismiss, contentWidth = ReadingWidth, scrollsUnderBars = true) {
         tick
         val sdk = Build.VERSION.SDK_INT
         val notifications = context.getSystemService(NotificationManager::class.java)
@@ -228,7 +230,7 @@ fun PermissionsScreen(
                     runtime.widgets.media::openAccessSettings,
                 ),
             )
-        Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(Modifier.verticalScroll(rememberScrollState()).padding(LocalPanelScrollEnd.current), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             if (runtime.bootstrap.wanted) PhoneFoldersRow(runtime.phoneFolders)
             BasicText(stringResource(R.string.permissions_note), style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small))
             for (row in rows) PermissionRow(row)

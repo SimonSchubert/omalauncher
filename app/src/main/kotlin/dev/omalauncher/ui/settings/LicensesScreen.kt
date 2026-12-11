@@ -1,5 +1,6 @@
 package dev.omalauncher.ui.settings
 
+import dev.omalauncher.ui.LocalPanelScrollEnd
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -181,8 +182,8 @@ private val COMPONENTS =
 @Composable
 fun LicensesScreen(onDismiss: () -> Unit) {
     var open by rememberSaveable { mutableStateOf<String?>(null) }
-    OverlayPanel(stringResource(R.string.licenses_title), onDismiss, contentWidth = ReadingWidth) {
-        LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    OverlayPanel(stringResource(R.string.licenses_title), onDismiss, contentWidth = ReadingWidth, scrollsUnderBars = true) {
+        LazyColumn(contentPadding = LocalPanelScrollEnd.current, verticalArrangement = Arrangement.spacedBy(8.dp)) {
             item {
                 BasicText(
                     stringResource(R.string.licenses_header, BuildConfig.VERSION_NAME),

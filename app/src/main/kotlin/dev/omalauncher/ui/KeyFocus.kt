@@ -482,4 +482,4 @@ private val LocalKeysScreen = staticCompositionLocalOf<View?> { null }
 
 @Composable
 fun KeyIndicated(content: @Composable () -> Unit) =
-    CompositionLocalProvider(LocalIndication provides KeyIndication, LocalKeysScreen provides LocalView.current.rootView, content = content)
+    CompositionLocalProvider(LocalIndication provides KeyIndication, LocalKeysScreen provides LocalView.current.rootView) { ScreenShaped(content) }

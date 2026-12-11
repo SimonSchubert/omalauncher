@@ -220,4 +220,7 @@
     <string name="style_page_turn">قلب الصفحة</string>
     <string name="style_page_turn_flat">مسطح</string>
     <string name="style_page_turn_curl">ملتف</string>
+    <string name="style_screens_frame">الإطار</string>
+    <string name="style_screens_wrap">ملء الشاشة</string>
+    <string name="style_screens_inset">بهامش</string>
 </resources>

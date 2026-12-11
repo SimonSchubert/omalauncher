@@ -177,4 +177,7 @@
     <string name="style_page_turn">virar página</string>
     <string name="style_page_turn_flat">plano</string>
     <string name="style_page_turn_curl">curva</string>
+    <string name="style_screens_frame">moldura</string>
+    <string name="style_screens_wrap">tela inteira</string>
+    <string name="style_screens_inset">com margem</string>
 </resources>

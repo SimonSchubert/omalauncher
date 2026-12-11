@@ -81,6 +81,7 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -90,6 +91,7 @@ import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ColorProducer
 import androidx.compose.ui.graphics.ImageBitmapConfig
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.addOutline
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
@@ -134,6 +136,9 @@ import androidx.compose.ui.window.PopupProperties
 import androidx.compose.ui.unit.IntRect
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
+import dev.omalauncher.ui.CornerMaskOverlap
+import dev.omalauncher.ui.LocalScreenShape
+import dev.omalauncher.ui.screenRing
 import dev.omalauncher.ui.Mono
 import dev.omalauncher.ui.NerdSymbols
 import dev.omalauncher.ui.LauncherStyle
@@ -188,6 +193,7 @@ fun WidgetContent(
 ) {
     val program = inst.program
     SideEffect { inst.setTile(cells?.first, cells?.second, null, null) }
+    ScreenRadius(inst)
     val density = LocalDensity.current.density
     if (program.animated) FrameClock(inst, LocalHomeCovered.current)
     val bg = program.background
@@ -215,6 +221,12 @@ fun WidgetContent(
             }
         }
     }
+}
+
+@Composable
+private fun ScreenRadius(inst: WidgetInstance) {
+    val dp = with(LocalDensity.current) { LocalScreenShape.current.radius.toDp().value.toDouble() }
+    SideEffect { inst.setScreenRadius(dp) }
 }
 
 @Composable
@@ -281,6 +293,7 @@ private fun ScreenNodes(
     keys: Boolean = false,
 ) {
     val nodes = inst.program.screen ?: return
+    ScreenRadius(inst)
     if (inst.program.animated) FrameClock(inst, LocalScreenHidden.current)
     OwnDirection(inst.program.rtl && !keys) {
         BoxWithConstraints(modifier) {
@@ -858,6 +871,8 @@ private fun common(
                 IntOffset((o.x * density).toInt(), (o.y * density).toInt())
             }
     }
+    val followsScreen = p.has("radius") && p.followsScreen()
+    val screenShape = LocalScreenShape.current
     val hasLayer = p.has("opacity") || p.has("rotation") || p.has("scale") || p.has("clip")
     if (hasLayer) {
         val opacity = p.float("opacity", 1f)
@@ -876,7 +891,7 @@ private fun common(
                 }
                 if (clip) {
                     this.clip = true
-                    shape = RoundedCornerShape(radius.dp)
+                    shape = if (followsScreen) screenShape else RoundedCornerShape(radius.dp)
                 }
             }
     }
@@ -888,18 +903,42 @@ private fun common(
         val radius = p.float("radius", if (p.has("border")) 8f * LauncherStyle.cornerScale else 0f)
         val gradients = p.inst.program.level >= 10 && p.has("background") && "background" !in p.el.animations
         m =
-            m.drawBehind {
-                val r = CornerRadius(radius().dp.toPx())
-                if (gradients) {
-                    when (val v = p.now("background")) {
-                        is Gradient -> drawRoundRect(backgroundBrush(v, size, p.inst), cornerRadius = r)
-                        else -> p.color(v)?.let { drawRoundRect(it, cornerRadius = r) }
+            if (followsScreen) {
+                m.drawWithCache {
+                    val outline = Path().apply { addOutline(screenShape.createOutline(size, layoutDirection, this@drawWithCache)) }
+                    var ringWidth = 0f
+                    var ring: Path? = null
+                    onDrawBehind {
+                        if (gradients) {
+                            when (val v = p.now("background")) {
+                                is Gradient -> drawPath(outline, backgroundBrush(v, size, p.inst))
+                                else -> p.color(v)?.let { drawPath(outline, it) }
+                            }
+                        } else {
+                            drawPath(outline, bg())
+                        }
+                        val w = border().dp.toPx()
+                        if (w != ringWidth) {
+                            ringWidth = w
+                            ring = screenRing(size, w, CornerMaskOverlap.toPx(), screenShape, this)
+                        }
+                        ring?.let { drawPath(it, borderColor()) }
                     }
-                } else {
-                    drawRoundRect(bg(), cornerRadius = r)
                 }
-                val w = border().dp.toPx()
-                if (w > 0f) drawRoundRect(borderColor(), Offset(w / 2, w / 2), Size(size.width - w, size.height - w), r, style = Stroke(w))
+            } else {
+                m.drawBehind {
+                    val r = CornerRadius(radius().dp.toPx())
+                    if (gradients) {
+                        when (val v = p.now("background")) {
+                            is Gradient -> drawRoundRect(backgroundBrush(v, size, p.inst), cornerRadius = r)
+                            else -> p.color(v)?.let { drawRoundRect(it, cornerRadius = r) }
+                        }
+                    } else {
+                        drawRoundRect(bg(), cornerRadius = r)
+                    }
+                    val w = border().dp.toPx()
+                    if (w > 0f) drawRoundRect(borderColor(), Offset(w / 2, w / 2), Size(size.width - w, size.height - w), r, style = Stroke(w))
+                }
             }
     }
     m = m.then(handlers(p, held))

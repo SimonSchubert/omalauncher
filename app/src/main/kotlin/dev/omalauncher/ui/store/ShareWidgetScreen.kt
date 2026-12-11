@@ -1,5 +1,6 @@
 package dev.omalauncher.ui.store
 
+import dev.omalauncher.ui.LocalPanelScrollEnd
 import android.content.ClipData
 import android.content.Context
 import android.content.Intent
@@ -100,12 +101,12 @@ fun ShareWidgetScreen(
     var showSource by remember(file) { mutableStateOf(false) }
 
     val shareCode = remember { FocusRequester() }
-    OverlayPanel(stringResource(R.string.store_share_title, name), onDismiss, contentWidth = ReadingWidth) {
+    OverlayPanel(stringResource(R.string.store_share_title, name), onDismiss, contentWidth = ReadingWidth, scrollsUnderBars = true) {
         val prepared = prepared ?: return@OverlayPanel
         val text = prepared.text
         val link = prepared.link
         val code = pasted ?: prepared.code
-        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(LocalPanelScrollEnd.current), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             if (text != null) {
                 FlowRow {
                     BracketAction(stringResource(if (showSource) R.string.store_hide_file else R.string.store_show_file), Palette.accent) { showSource = !showSource }

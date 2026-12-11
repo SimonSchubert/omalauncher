@@ -1,5 +1,6 @@
 package dev.omalauncher.ui.settings
 
+import dev.omalauncher.ui.LocalPanelScrollEnd
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.annotation.StringRes
 import androidx.activity.result.PickVisualMediaRequest
@@ -160,8 +161,8 @@ fun StyleScreen(
     var installOpen by remember { mutableStateOf(false) }
     var removing by remember { mutableStateOf<OmarchyTheme?>(null) }
     val linux by runtime.bootstrap.state.collectAsState()
-    OverlayPanel(stringResource(R.string.style_title), onDismiss) {
-        Column(Modifier.verticalScroll(rememberScrollState())) {
+    OverlayPanel(stringResource(R.string.style_title), onDismiss, scrollsUnderBars = true) {
+        Column(Modifier.verticalScroll(rememberScrollState()).padding(LocalPanelScrollEnd.current)) {
             ThemeSection(
                 store,
                 onBrowse = onBrowse,
@@ -200,7 +201,8 @@ fun StyleScreen(
             Flag(R.string.style_frosted_glass, R.string.style_on, R.string.style_off, style, Style.TILE_FROST)
             WidgetPreview()
             Heading(R.string.style_screens)
-            Stepper(R.string.style_gaps_out, style, Style.SCREEN_GAPS_OUT)
+            Flag(R.string.style_screens_frame, R.string.style_screens_wrap, R.string.style_screens_inset, style, Style.SCREEN_WRAP)
+            if (!style.style[Style.SCREEN_WRAP]) Stepper(R.string.style_gaps_out, style, Style.SCREEN_GAPS_OUT)
             Stepper(R.string.style_border_width, style, Style.SCREEN_BORDER_WIDTH)
             // keybar.owl reads these as gapsOut and borderWidth.
             Heading(R.string.style_keybar)

@@ -175,4 +175,7 @@
     <string name="style_page_turn">seitenwechsel</string>
     <string name="style_page_turn_flat">flach</string>
     <string name="style_page_turn_curl">blättern</string>
+    <string name="style_screens_frame">rahmen</string>
+    <string name="style_screens_wrap">ganzer bildschirm</string>
+    <string name="style_screens_inset">eingerückt</string>
 </resources>

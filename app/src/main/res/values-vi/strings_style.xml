@@ -210,4 +210,7 @@
     <string name="style_page_turn">lật trang</string>
     <string name="style_page_turn_flat">phẳng</string>
     <string name="style_page_turn_curl">cuộn</string>
+    <string name="style_screens_frame">khung</string>
+    <string name="style_screens_wrap">toàn màn hình</string>
+    <string name="style_screens_inset">có lề</string>
 </resources>

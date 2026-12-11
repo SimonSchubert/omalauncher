@@ -179,4 +179,7 @@
     <string name="style_page_turn">перегортання</string>
     <string name="style_page_turn_flat">рівне</string>
     <string name="style_page_turn_curl">згин</string>
+    <string name="style_screens_frame">рамка</string>
+    <string name="style_screens_wrap">весь екран</string>
+    <string name="style_screens_inset">з відступом</string>
 </resources>

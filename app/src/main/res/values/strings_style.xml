@@ -215,4 +215,7 @@
     <string name="style_page_turn">page turn</string>
     <string name="style_page_turn_flat">flat</string>
     <string name="style_page_turn_curl">curl</string>
+    <string name="style_screens_frame">frame</string>
+    <string name="style_screens_wrap">full wrap</string>
+    <string name="style_screens_inset">inset</string>
 </resources>

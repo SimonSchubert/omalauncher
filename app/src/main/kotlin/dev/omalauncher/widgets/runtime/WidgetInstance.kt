@@ -429,6 +429,14 @@ class WidgetInstance(
         screenRight.doubleValue = right
     }
 
+    private val screenRadius = mutableDoubleStateOf(0.0)
+
+    val screenRadiusDp: Double get() = screenRadius.doubleValue
+
+    fun setScreenRadius(dp: Double) {
+        screenRadius.doubleValue = dp
+    }
+
     var query by mutableStateOf<() -> String>({ "" })
 
     override fun tile(name: String): Value {
@@ -446,6 +454,7 @@ class WidgetInstance(
                 "screenTop" -> screenTop.doubleValue
                 "screenLeft" -> screenLeft.doubleValue
                 "screenRight" -> screenRight.doubleValue
+                "screenRadius" -> screenRadius.doubleValue
                 "cols" -> tileSize.value[0]
                 "rows" -> tileSize.value[1]
                 "tileWidth" -> tileSize.value[2]

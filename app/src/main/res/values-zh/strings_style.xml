@@ -173,4 +173,7 @@
     <string name="style_page_turn">翻页效果</string>
     <string name="style_page_turn_flat">平铺</string>
     <string name="style_page_turn_curl">卷页</string>
+    <string name="style_screens_frame">边框</string>
+    <string name="style_screens_wrap">全屏</string>
+    <string name="style_screens_inset">内缩</string>
 </resources>

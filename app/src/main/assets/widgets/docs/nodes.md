@@ -88,6 +88,17 @@ corners` for cards and album art, `3 * corners` for small chips, and the same in
 `radius` follow it on their own; a fixed `radius`, a clipped Box, an Image or a Canvas shape
 doesn't. It needs `meta { owl: 6 }`.
 
+`radius: screen` (owl 31) gives a node that fills the whole screen the screen's own outline, rounded corners and all:
+its background, `clip` and `border` follow the glass, and a border is drawn a little heavier along the curves, where
+the screen's edge hides part of it, so it looks even all round. Only a node as big as the screen does: in a face that
+needs `edge: true` (without it the face starts below the status bar) and no `padding`, so a face framed in its accent
+colour is `face { edge: true ... Box { fill: true; border: 2; borderColor: accent; radius: screen ... } }` with
+the content inside the Box, padded by `screenTop`. A node of any other size gets a rounded rectangle with the screen's
+corner radii and an even border. `screenRadius` is that radius in dp, the largest if the corners differ, and 0 on a square
+screen or a phone that doesn't say: something inset by `g` from the edges looks right with
+`radius: max(screenRadius - g, 0)`, the same curve moved in. Both are the screen's, not the user's style, so don't
+multiply them by `corners`.
+
 `gapsIn`, `gapsOut` and `borderWidth` are the user's widget gaps and border width in dp, from settings › style: a
 widget with a frame of its own can space and outline it like home's tiles (`border: borderWidth`). In a keybar `gapsOut`
 and `borderWidth` are the terminal key bar's own settings instead. They need `meta { owl: 12 }`.

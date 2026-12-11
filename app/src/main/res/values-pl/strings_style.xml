@@ -216,4 +216,7 @@
     <string name="style_page_turn">zmiana strony</string>
     <string name="style_page_turn_flat">płasko</string>
     <string name="style_page_turn_curl">zagięcie</string>
+    <string name="style_screens_frame">ramka</string>
+    <string name="style_screens_wrap">cały ekran</string>
+    <string name="style_screens_inset">z marginesem</string>
 </resources>

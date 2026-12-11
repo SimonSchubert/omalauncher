@@ -173,4 +173,7 @@
     <string name="style_page_turn">ページめくり</string>
     <string name="style_page_turn_flat">フラット</string>
     <string name="style_page_turn_curl">カール</string>
+    <string name="style_screens_frame">枠</string>
+    <string name="style_screens_wrap">全画面</string>
+    <string name="style_screens_inset">余白あり</string>
 </resources>

@@ -177,4 +177,7 @@
     <string name="style_page_turn">changement de page</string>
     <string name="style_page_turn_flat">plat</string>
     <string name="style_page_turn_curl">courbe</string>
+    <string name="style_screens_frame">cadre</string>
+    <string name="style_screens_wrap">plein écran</string>
+    <string name="style_screens_inset">en retrait</string>
 </resources>

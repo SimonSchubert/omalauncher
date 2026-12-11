@@ -212,4 +212,7 @@
     <string name="style_page_turn">ورق زدن</string>
     <string name="style_page_turn_flat">تخت</string>
     <string name="style_page_turn_curl">خمیده</string>
+    <string name="style_screens_frame">قاب</string>
+    <string name="style_screens_wrap">تمام صفحه</string>
+    <string name="style_screens_inset">با حاشیه</string>
 </resources>

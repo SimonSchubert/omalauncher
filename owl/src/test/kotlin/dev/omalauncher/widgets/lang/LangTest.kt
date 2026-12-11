@@ -809,6 +809,23 @@ class LangTest {
         assertTrue(compileError("widget {\n meta { owl: 5 }\n Text { text: corners } }").contains("corners needs owl 6"))
     }
 
+    @Test fun screenRadiusIsTheScreensCorners() {
+        val rounded =
+            object : Host by TestHost(0) {
+                override fun tile(name: String): Value = if (name == "screenRadius") Num(38.0) else Null
+            }
+        val p = Compiler.compile("face {\n meta { owl: 31 }\n Box { border: 2; radius: screenRadius\n Text { text: screenRadius - 4 } } }")
+        val box = p.root.single() as WNode.Element
+        assertEquals(38.0, box.props["radius"]!!(Env.root(rounded)).num())
+        assertTrue(compileError("face {\n meta { owl: 30 }\n Box { radius: screenRadius } }").contains("screenRadius needs owl 31"))
+    }
+
+    @Test fun radiusCanFollowTheScreen() {
+        val p = Compiler.compile("face {\n meta { owl: 31 }\n Box { border: 2; radius: screen\n Text { text: 1 } } }")
+        assertEquals(Str("screen"), (p.root.single() as WNode.Element).props["radius"]!!.const)
+        assertTrue(compileError("face {\n meta { owl: 30 }\n Box { border: 2; radius: screen } }").contains("needs owl 31"))
+    }
+
     @Test fun gapsAndBorderFollowTheLauncherStyle() {
         val style =
             object : Host by TestHost(0) {

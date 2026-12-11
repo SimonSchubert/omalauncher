@@ -1,5 +1,6 @@
 package dev.omalauncher.ui.store
 
+import dev.omalauncher.ui.LocalPanelScrollEnd
 import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
 import androidx.compose.animation.core.LinearEasing
@@ -150,6 +151,7 @@ fun StoreScreen(
             alone?.e?.name ?: stringResource(storeTitle(kind)),
             onDismiss,
             onBack = if (alone != null) back else LocalPanelBack.current,
+            scrollsUnderBars = true,
             actions = {
                 if (alone == null) {
                     StoreSwitch(kind) {
@@ -383,6 +385,7 @@ private fun StoreList(
             columns = GridCells.Adaptive(if (apps) AppRowMinWidth else 150.dp),
             modifier = Modifier.fillMaxSize(),
             state = filter.grid,
+            contentPadding = LocalPanelScrollEnd.current,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
@@ -988,7 +991,7 @@ private fun Detail(
     val update = market.hasUpdate(e)
     val preview = rememberPreview(market, e, theme)
     val busy = market.busy[e.id]
-    Column(modifier.fillMaxSize().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    Column(modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(LocalPanelScrollEnd.current), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         val appPage = market.kind == OwlKind.App
         val screens = e.screensFor(theme)
         val shots = @Composable {

@@ -146,6 +146,8 @@ object LauncherStyle {
 
     val panelBorderWidth: Dp get() = style[Style.SCREEN_BORDER_WIDTH].toFloat().dp
 
+    val panelsWrapScreen: Boolean get() = style[Style.SCREEN_WRAP]
+
     val focusWidth: Dp get() = maxOf(borderWidth, 2.dp)
 
     val cornerScale get() = style[Style.CORNER_SCALE].toFloat()

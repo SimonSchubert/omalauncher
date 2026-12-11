@@ -2,6 +2,17 @@ package dev.omalauncher.ui
 
 import android.content.ClipData
 import android.content.ClipboardManager
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.exclude
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -85,6 +96,7 @@ fun OverlayPanel(
     actions: @Composable RowScope.() -> Unit = {},
     contentWidth: Dp = Dp.Unspecified,
     onBack: (() -> Unit)? = LocalPanelBack.current,
+    scrollsUnderBars: Boolean = false,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val close = remember { FocusRequester() }
@@ -94,13 +106,13 @@ fun OverlayPanel(
             .background(Palette.overlay)
             .focusProperties { canFocus = false }
             .clickable(onClick = onDismiss)
-            .safeDrawingPadding()
-            .padding(PanelGap),
+            .panelInsets(),
     ) {
         PanelFrame(
             onClose = onDismiss.takeIf { onBack == null },
             modifier = Modifier.pointerInput(Unit) { detectTapGestures { } }.holdsKeys(start = close),
             closeFocus = close,
+            scrollsUnderBars = scrollsUnderBars,
             title = { BackTitle(title, onBack) },
             actions = {
                 actions()
@@ -127,13 +139,18 @@ fun PanelFrame(
     title: @Composable () -> Unit,
     actions: @Composable RowScope.() -> Unit = {},
     contentWidth: Dp = Dp.Unspecified,
+    scrollsUnderBars: Boolean = false,
     content: @Composable ColumnScope.() -> Unit,
 ) {
+    val wrap = LauncherStyle.panelsWrapScreen
+    val underBars = wrap && scrollsUnderBars
+    val barsBelowKeyboard = WindowInsets.navigationBars.exclude(WindowInsets.ime).only(WindowInsetsSides.Bottom)
+    val scrollEnd = PaddingValues(bottom = barsBelowKeyboard.asPaddingValues().calculateBottomPadding() + PanelPadding)
     Column(
         modifier
             .fillMaxSize()
-            .frame(LauncherStyle.panelBorderWidth, Palette.accent, Palette.background, radius = 20.dp)
-            .padding(PanelPadding),
+            .panelOutline(if (underBars) WindowInsets.safeDrawing.exclude(barsBelowKeyboard) else WindowInsets.safeDrawing)
+            .padding(start = PanelPadding, end = PanelPadding, top = if (wrap) 0.dp else PanelPadding, bottom = if (underBars) 0.dp else PanelPadding),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.weight(1f)) { title() }
@@ -144,13 +161,17 @@ fun PanelFrame(
             }
         }
         Spacer(Modifier.height(8.dp))
-        if (contentWidth == Dp.Unspecified) {
-            content()
-        } else {
-            Column(Modifier.weight(1f).widthIn(max = contentWidth).fillMaxWidth().align(Alignment.CenterHorizontally), content = content)
+        CompositionLocalProvider(LocalPanelScrollEnd provides if (underBars) scrollEnd else PaddingValues()) {
+            if (contentWidth == Dp.Unspecified) {
+                content()
+            } else {
+                Column(Modifier.weight(1f).widthIn(max = contentWidth).fillMaxWidth().align(Alignment.CenterHorizontally), content = content)
+            }
         }
     }
 }
+
+val LocalPanelScrollEnd = compositionLocalOf { PaddingValues() }
 
 @Composable
 fun PanelTitle(text: String) = BasicText(text, style = Mono.copy(color = Palette.accent, fontSize = TextSize.Title), maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -475,4 +496,14 @@ fun MenuItems(
             )
         }
     }
+}
+
+
+fun Modifier.panelInsets(): Modifier = if (LauncherStyle.panelsWrapScreen) this else safeDrawingPadding().padding(PanelGap)
+
+@Composable
+private fun Modifier.panelOutline(keepClearOf: WindowInsets): Modifier {
+    if (!LauncherStyle.panelsWrapScreen) return frame(LauncherStyle.panelBorderWidth, Palette.accent, Palette.background, radius = 20.dp)
+    val screen = LocalScreenShape.current
+    return background(Palette.background, screen).screenBorder(LauncherStyle.panelBorderWidth, Palette.accent, screen).windowInsetsPadding(keepClearOf)
 }

@@ -21,7 +21,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
@@ -86,6 +85,7 @@ import dev.omalauncher.ui.Mono
 import dev.omalauncher.ui.Palette
 import dev.omalauncher.ui.PanelFrame
 import dev.omalauncher.ui.PanelGap
+import dev.omalauncher.ui.panelInsets
 import dev.omalauncher.ui.PanelIcon
 import dev.omalauncher.ui.PanelSearchField
 import dev.omalauncher.ui.PanelTitle
@@ -233,7 +233,7 @@ private fun EditorBody(
         if (query != null) closeFind() else close()
     }
 
-    Column(Modifier.fillMaxSize().background(Palette.background).safeDrawingPadding().padding(PanelGap).holdsKeys(start = editorFocus)) {
+    Column(Modifier.fillMaxSize().background(Palette.background).panelInsets().holdsKeys(start = editorFocus)) {
         val q = query
         PanelFrame(
             onClose = { if (q != null) closeFind() else close() },
@@ -511,7 +511,7 @@ fun EditorHome(
 
     BackHandler(onBack = onExit)
     val close = remember { FocusRequester() }
-    Box(Modifier.fillMaxSize().background(Palette.background).safeDrawingPadding().padding(PanelGap)) {
+    Box(Modifier.fillMaxSize().background(Palette.background).panelInsets()) {
         PanelFrame(
             onClose = onExit,
             modifier = Modifier.holdsKeys(start = close),

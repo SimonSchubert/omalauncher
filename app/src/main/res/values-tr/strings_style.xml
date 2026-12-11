@@ -175,4 +175,7 @@
     <string name="style_page_turn">sayfa çevirme</string>
     <string name="style_page_turn_flat">düz</string>
     <string name="style_page_turn_curl">kıvrımlı</string>
+    <string name="style_screens_frame">çerçeve</string>
+    <string name="style_screens_wrap">tam ekran</string>
+    <string name="style_screens_inset">kenar boşluklu</string>
 </resources>

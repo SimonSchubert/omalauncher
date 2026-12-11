@@ -173,4 +173,7 @@
     <string name="style_page_turn">balik halaman</string>
     <string name="style_page_turn_flat">datar</string>
     <string name="style_page_turn_curl">gulung</string>
+    <string name="style_screens_frame">bingkai</string>
+    <string name="style_screens_wrap">layar penuh</string>
+    <string name="style_screens_inset">dengan jarak</string>
 </resources>
