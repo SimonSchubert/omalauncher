@@ -1,0 +1,660 @@
+panel "controls triage" {
+  // Control center with priority-tiered, app-grouped notification triage:
+  // VIP stays flat on top, Inbox groups 2+ per app (solo stays flat), Quiet folds to 1 footer line, Muted auto-dismisses.
+  // Long-press an app group for app rules; long-press a notification for channel rules & Android channel settings.
+  meta { description: "Swipe-down control center with VIP / grouped Inbox / Quiet / auto-Mute notification triage"; version: "1.0"; license: "MIT"; category: "system"; owl: 31 }
+  fps: m.saver ? 15 : 30
+  asset gear = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNMTkuMTQsMTIuOTRjMC4wNCwtMC4zIDAuMDYsLTAuNjEgMC4wNiwtMC45NGMwLC0wLjMyIC0wLjAyLC0wLjY0IC0wLjA3LC0wLjk0bDIuMDMsLTEuNThjMC4xOCwtMC4xNCAwLjIzLC0wLjQxIDAuMTIsLTAuNjFsLTEuOTIsLTMuMzJjLTAuMTIsLTAuMjIgLTAuMzcsLTAuMjkgLTAuNTksLTAuMjJsLTIuMzksMC45NmMtMC41LC0wLjM4IC0xLjAzLC0wLjcgLTEuNjIsLTAuOTRMMTQuNCwyLjgxYy0wLjA0LC0wLjI0IC0wLjI0LC0wLjQxIC0wLjQ4LC0wLjQxaC0zLjg0Yy0wLjI0LDAgLTAuNDMsMC4xNyAtMC40NywwLjQxTDkuMjUsNS4zNUM4LjY2LDUuNTkgOC4xMiw1LjkyIDcuNjMsNi4yOUw1LjI0LDUuMzNjLTAuMjIsLTAuMDggLTAuNDcsMCAtMC41OSwwLjIyTDIuNzQsOC44N0MyLjYyLDkuMDggMi42Niw5LjM0IDIuODYsOS40OGwyLjAzLDEuNThDNC44NCwxMS4zNiA0LjgsMTEuNjkgNC44LDEyczAuMDIsMC42NCAwLjA3LDAuOTRsLTIuMDMsMS41OGMtMC4xOCwwLjE0IC0wLjIzLDAuNDEgLTAuMTIsMC42MWwxLjkyLDMuMzJjMC4xMiwwLjIyIDAuMzcsMC4yOSAwLjU5LDAuMjJsMi4zOSwtMC45NmMwLjUsMC4zOCAxLjAzLDAuNyAxLjYyLDAuOTRsMC4zNiwyLjU0YzAuMDUsMC4yNCAwLjI0LDAuNDEgMC40OCwwLjQxaDMuODRjMC4yNCwwIDAuNDQsLTAuMTcgMC40NywtMC40MWwwLjM2LC0yLjU0YzAuNTksLTAuMjQgMS4xMywtMC41NiAxLjYyLC0wLjk0bDIuMzksMC45NmMwLjIyLDAuMDggMC40NywwIDAuNTksLTAuMjJsMS45MiwtMy4zMmMwLjEyLC0wLjIyIDAuMDcsLTAuNDcgLTAuMTIsLTAuNjFMMTkuMTQsMTIuOTR6TTEyLDE1LjZjLTEuOTgsMCAtMy42LC0xLjYyIC0zLjYsLTMuNnMxLjYyLC0zLjYgMy42LC0zLjZzMy42LDEuNjIgMy42LDMuNlMxMy45OCwxNS42IDEyLDE1LjZ6Ii8+PC9zdmc+"
+  source m = android.modes
+  source v = android.volume
+  source md = android.media
+  source al = android.alarm
+  source d = android.drawer
+  source n = android.notifications
+  source now = clock every 30s
+
+  opacity: 0.97
+
+  state replying = ""
+  state dragging = ""
+  state dragX = 0
+  state swiped = ""
+  state menu = ""
+  state itemMenu = ""
+  state appMenu = ""
+  state expandedApp = ""
+  state showQuiet = false
+  state showRules = false
+  state snoozedUntil = 0 persist
+
+  let wide = screenWidth ?? 400
+  at snoozedUntil { snoozedUntil = 0 }
+  let snoozeLeft = ceil((snoozedUntil - now) / 60)
+
+  let toggles = [
+      {name: "torch", on: m.torch == true, sub: m.torch == null ? "none" : (m.torch ? (m.torchLevel != null ? "${m.torchLevel}%" : "on") : "off"), act: m.torch == null ? null : "torch"},
+      {name: "dnd", on: m.dnd == true, sub: m.dndAllows == "all" ? "off" : (m.dndAllows == "none" ? "silence" : m.dndAllows), act: "dnd"},
+      {name: "sound", on: !v.muted, sub: v.muted ? "muted" : "${v.level}%", act: "sound"}
+    ]
+  let dndLevels = [
+      {level: "all", name: "off", about: "everything gets through"},
+      {level: "priority", name: "priority only", about: "only the calls, messages and apps your Do Not Disturb settings let through, and alarms"},
+      {level: "alarms", name: "alarms only", about: "alarms, and sound from what's playing; calls and messages stay quiet"},
+      {level: "none", name: "total silence", about: "nothing, alarms included"}
+    ]
+
+  let allItems = filter(n.items ?? [], i => i.key != swiped)
+  let clearable = count(allItems, i => i.clearable)
+  let vipItems = filter(allItems, i => i.tier == "vip")
+  let inboxItems = filter(allItems, i => i.tier != "vip" && i.tier != "quiet")
+  let quietItems = filter(allItems, i => i.tier == "quiet")
+  let quietClearKeys = map(filter(quietItems, i => i.clearable), i => i.key)
+
+  let inboxByApp = groupBy(inboxItems, i => i.package)
+  let inboxGroups = map(keys(inboxByApp), pkg => {
+    pkg: pkg,
+    items: get(inboxByApp, pkg, []),
+    first: get(get(inboxByApp, pkg, []), 0, null),
+    clearKeys: map(filter(get(inboxByApp, pkg, []), x => x.clearable), x => x.key)
+  })
+
+  let quietByApp = groupBy(quietItems, i => i.package)
+  let quietGroups = map(keys(quietByApp), pkg => {
+    pkg: pkg,
+    items: get(quietByApp, pkg, []),
+    first: get(get(quietByApp, pkg, []), 0, null),
+    clearKeys: map(filter(get(quietByApp, pkg, []), x => x.clearable), x => x.key)
+  })
+
+  let rules = n.rules ?? []
+  let mutedCount = n.mutedCount ?? 0
+
+  component Control(kind, big = false) {
+    Box {
+      size: big ? 44 : 36
+      onTap: { haptic(); media(kind) }
+      Canvas {
+        let cx = width / 2
+        let cy = height / 2
+        let d = min(width, height)
+        if kind == "toggle" {
+          circle(cx, cy, d / 2, fill: foreground)
+          if md.playing == true {
+            rect(cx - d * 0.15, cy - d * 0.18, d * 0.11, d * 0.36, radius: d * 0.03, fill: background)
+            rect(cx + d * 0.04, cy - d * 0.18, d * 0.11, d * 0.36, radius: d * 0.03, fill: background)
+          } else {
+            path([[cx - d * 0.12, cy - d * 0.2], [cx + d * 0.21, cy], [cx - d * 0.12, cy + d * 0.2]], closed: true, fill: background)
+          }
+        } else {
+          let dir = kind == "next" ? 1 : -1
+          path([[cx - d * 0.19 * dir, cy - d * 0.2], [cx + d * 0.1 * dir, cy], [cx - d * 0.19 * dir, cy + d * 0.2]], closed: true, fill: foreground)
+          rect(dir > 0 ? cx + d * 0.1 : cx - d * 0.18, cy - d * 0.2, d * 0.08, d * 0.4, radius: d * 0.03, fill: foreground)
+        }
+      }
+    }
+  }
+
+  component Bars() {
+    Canvas {
+      width: 14
+      height: 12
+      for i in range(3) {
+        let h = 3 + (sin(time * (5 + i * 1.7) + i * 2) * 0.5 + 0.5) * (height - 3)
+        rect(i * 5, height - h, 3, h, radius: 1, color: accent)
+      }
+    }
+  }
+
+  component Art(src, d) {
+    Box {
+      size: d
+      radius: 8 * corners
+      clip: true
+      align: center
+      onTap: media("open")
+      if src != null {
+        Image { src: src; fit: cover; fill: true }
+      } else {
+        Canvas {
+          rect(0, 0, width, height, fill: linear(0, 0, width, height, [alpha(accent, 0.55), alpha(magenta, 0.35)]))
+          text("♪", width / 2, height / 2, size: d * 0.45, align: center, color: alpha(foreground, 0.85))
+        }
+      }
+    }
+  }
+
+  component NotifRow(item, indent = false, vip = false) {
+    Column {
+      fill: width
+      gap: 6
+      padding: [indent ? 14 : 0, 0, 0, 0]
+      offset: [dragging == item.key ? dragX : 0, 0]
+      animate offset: spring(0.8, 400)
+      opacity: dragging == item.key ? max(0.2, 1 - abs(dragX) / wide) : 1
+      drag: horizontal
+      onDrag: {
+        if item.clearable {
+          dragging = item.key
+          dragX = dragX + dx
+        }
+      }
+      onDragEnd: {
+        if dragging == item.key && (abs(dragX) > wide / 3 || abs(vx) > 1000 && sign(vx) == sign(dragX)) {
+          swiped = item.key
+          notification("dismiss", item.key)
+        }
+        dragging = ""
+        dragX = 0
+      }
+      Row {
+        fill: width
+        gap: 10
+        align: top
+        onTap: notification("open", item.key)
+        onLongPress: {
+          haptic()
+          appMenu = ""
+          itemMenu = item.key
+        }
+        if !indent {
+          Text { text: lower(item.app); color: vip ? accent : muted; width: 84; maxLines: 1 }
+        }
+        Text {
+          spans: [{text: item.title, color: foreground}, item.text != "" ? "  " : "", {text: item.text, color: muted}]
+          maxLines: 2
+          weight: 1
+        }
+        Text { text: fmtAgo(item.time, now); style: small; color: muted; width: 36; align: end }
+      }
+      Popup {
+        visible: itemMenu == item.key
+        onDismiss: itemMenu = ""
+        width: wide - 56
+        gap: 0
+        padding: [0, 4]
+        Text {
+          text: lower(item.app) + ((item.channelName ?? "") != "" ? " › " + lower(item.channelName) : "")
+          style: label
+          color: accent
+          maxLines: 1
+          padding: [12, 8, 12, 6]
+        }
+        Row {
+          fill: width
+          gap: 6
+          padding: [12, 4, 12, 8]
+          Text {
+            text: item.tier == "vip" ? "[★ vip]" : "[vip]"
+            color: item.tier == "vip" ? accent : foreground
+            padding: [4, 4]
+            onTap: { haptic(); itemMenu = ""; notification("tier", item.key, "vip") }
+          }
+          Text {
+            text: item.tier == "inbox" ? "[● inbox]" : "[inbox]"
+            color: item.tier == "inbox" ? accent : foreground
+            padding: [4, 4]
+            onTap: { haptic(); itemMenu = ""; notification("tier", item.key, "inbox") }
+          }
+          Text {
+            text: item.tier == "quiet" ? "[● quiet]" : "[quiet]"
+            color: item.tier == "quiet" ? accent : foreground
+            padding: [4, 4]
+            onTap: { haptic(); itemMenu = ""; notification("tier", item.key, "quiet") }
+          }
+          Text {
+            text: "[mute]"
+            color: red
+            padding: [4, 4]
+            onTap: { haptic(); itemMenu = ""; notification("tier", item.key, "mute") }
+          }
+        }
+        if item.clearable {
+          Row {
+            fill: width
+            gap: 8
+            padding: [12, 6]
+            Text { text: "snooze:"; color: muted }
+            Text { text: "[1h]"; color: accent; onTap: { haptic(); itemMenu = ""; notification("snooze", item.key, 3600) } }
+            Text { text: "[4h]"; color: accent; onTap: { haptic(); itemMenu = ""; notification("snooze", item.key, 14400) } }
+            Text { text: "[dismiss]"; color: red; onTap: { haptic(); itemMenu = ""; swiped = item.key; notification("dismiss", item.key) } }
+          }
+        }
+        Text {
+          text: "android channel settings"
+          fontSize: 14
+          fill: width
+          padding: [12, 10]
+          onTap: { haptic(); itemMenu = ""; notification("settings", item.key) }
+        }
+      }
+      if len(item.actions) > 0 {
+        Row {
+          fill: width
+          gap: 4
+          padding: [indent ? 14 : 94, 0, 0, 0]
+          for a, i in item.actions {
+            Text {
+              text: "[ ${lower(a.title)} ]"
+              style: small
+              color: accent
+              maxLines: 1
+              onTap: {
+                if a.reply {
+                  replying = replying == item.key ? "" : item.key
+                } else {
+                  notification("action", item.key, i)
+                }
+              }
+            }
+          }
+        }
+      }
+      if replying == item.key {
+        Input {
+          fill: width
+          padding: [indent ? 14 : 94, 0, 0, 0]
+          placeholder: "reply to ${item.title}"
+          focus: true
+          clear: true
+          onSubmit: {
+            notification("reply", item.key, value)
+            replying = ""
+          }
+        }
+      }
+    }
+  }
+
+  component GroupRow(g, inQuiet = false) {
+    let first = g.first
+    let open = expandedApp == g.pkg
+    if len(g.items) == 1 && first != null {
+      NotifRow { item: first; indent: false; vip: false }
+    } else if first != null {
+      Column {
+        fill: width
+        gap: 6
+        Row {
+          fill: width
+          gap: 10
+          align: center
+          padding: [0, 2]
+          onTap: { expandedApp = open ? "" : g.pkg }
+          onLongPress: {
+            haptic()
+            itemMenu = ""
+            appMenu = g.pkg
+          }
+          Text {
+            text: (open ? "▾ " : "▸ ") + lower(first.app)
+            color: open ? accent : (inQuiet ? muted : foreground)
+            width: 84
+            maxLines: 1
+          }
+          Text {
+            spans: [{text: "${len(g.items)} · ", color: accent}, {text: first.title, color: inQuiet ? muted : foreground}]
+            maxLines: 1
+            weight: 1
+          }
+          if len(g.clearKeys) > 0 {
+            Text {
+              text: "[×]"
+              style: small
+              color: muted
+              padding: [4, 2]
+              onTap: { haptic(); notification("dismissMany", g.clearKeys) }
+            }
+          }
+        }
+        Popup {
+          visible: appMenu == g.pkg
+          onDismiss: appMenu = ""
+          width: wide - 56
+          gap: 0
+          padding: [0, 4]
+          Text { text: lower(first.app) + " (all channels)"; style: label; color: accent; padding: [12, 8, 12, 6] }
+          Row {
+            fill: width
+            gap: 6
+            padding: [12, 4, 12, 8]
+            Text { text: "[vip]"; color: foreground; padding: [4, 4]; onTap: { haptic(); appMenu = ""; notification("appTier", g.pkg, "vip") } }
+            Text { text: "[inbox]"; color: foreground; padding: [4, 4]; onTap: { haptic(); appMenu = ""; notification("appTier", g.pkg, "inbox") } }
+            Text { text: "[quiet]"; color: foreground; padding: [4, 4]; onTap: { haptic(); appMenu = ""; notification("appTier", g.pkg, "quiet") } }
+            Text { text: "[mute]"; color: red; padding: [4, 4]; onTap: { haptic(); appMenu = ""; notification("appTier", g.pkg, "mute") } }
+          }
+          if len(g.clearKeys) > 0 {
+            Row {
+              fill: width
+              gap: 8
+              padding: [12, 6]
+              Text { text: "app:"; color: muted }
+              Text { text: "[snooze 1h]"; color: accent; onTap: { haptic(); appMenu = ""; notification("snoozeMany", g.clearKeys, 3600) } }
+              Text { text: "[snooze 4h]"; color: accent; onTap: { haptic(); appMenu = ""; notification("snoozeMany", g.clearKeys, 14400) } }
+              Text { text: "[clear ${len(g.clearKeys)}]"; color: red; onTap: { haptic(); appMenu = ""; notification("dismissMany", g.clearKeys) } }
+            }
+          }
+        }
+        if open {
+          for sub in g.items key sub.key {
+            NotifRow { item: sub; indent: true; vip: false }
+          }
+        }
+      }
+    }
+  }
+
+  Column {
+    fill: true
+    gap: 12
+    padding: 16
+    scroll: true
+
+    Row {
+      fill: width
+      align: center
+      Text { text: "control"; fontSize: 28; color: accent; weight: 1 }
+      Box {
+        size: 44
+        radius: 22 * corners
+        background: surface
+        align: center
+        onTap: launcher("settings")
+        Image { src: gear; size: 22; tint: accent; label: "settings" }
+        Box { visible: d.updates > 0; align: topEnd; size: 44; padding: 8; Box { size: 8; radius: 4; background: red } }
+      }
+    }
+
+    Column {
+      fill: width
+      gap: 8
+      padding: [14, 12]
+      background: surface
+      radius: 8 * corners
+      Text { text: "toggles"; style: label }
+      Popup {
+        visible: menu == "torch"
+        onDismiss: menu = ""
+        width: wide - 56
+        gap: 8
+        padding: [12, 10]
+        Text { text: "torch brightness"; style: label }
+        if m.torchLevel != null {
+          Row {
+            fill: width
+            align: center
+            gap: 4
+            Text { text: "["; color: accent }
+            Slider { value: m.torchLevel; min: 5; max: 100; step: 5; live: true; color: accent; track: background; weight: 1; onChange: torch(value) }
+            Text { text: "]"; color: accent }
+            Text { text: "${m.torchLevel}%"; color: orange; width: 48; align: end }
+          }
+          Text { text: "tap torch to switch it on and off at this brightness"; style: small; color: muted }
+        } else {
+          Text { text: "this phone's torch has one brightness"; style: small; color: muted }
+        }
+      }
+      Popup {
+        visible: menu == "dnd"
+        onDismiss: menu = ""
+        width: wide - 56
+        gap: 0
+        padding: [0, 2]
+        Text { text: "do not disturb"; style: label; padding: [12, 8, 12, 4] }
+        for l in dndLevels {
+          Row {
+            fill: width
+            gap: 10
+            align: top
+            padding: [12, 8]
+            onTap: { haptic(); menu = ""; dnd(l.level) }
+            Text { text: m.dndAllows == l.level ? "●" : "○"; color: m.dndAllows == l.level ? green : muted }
+            Column {
+              gap: 2
+              weight: 1
+              Text { text: l.name; color: m.dndAllows == l.level ? green : foreground }
+              Text { text: l.about; style: small; color: muted }
+            }
+          }
+        }
+      }
+      Row {
+        fill: width
+        gap: 0
+        for t in toggles {
+          Row {
+            weight: 1
+            gap: 8
+            align: top
+            padding: [0, 4]
+            onTap: {
+              haptic()
+              if t.act == "torch" {
+                torch("toggle")
+              } else if t.act == "dnd" {
+                dnd("toggle")
+              } else if t.act == "sound" {
+                volume("toggle")
+              }
+            }
+            onLongPress: {
+              if t.act == "torch" || t.act == "dnd" {
+                haptic()
+                menu = t.act
+              }
+            }
+            Text { text: t.on ? "●" : "○"; color: t.on ? green : muted }
+            Column {
+              gap: 0
+              weight: 1
+              Text { text: t.name; color: t.on ? green : foreground; maxLines: 1 }
+              Text { text: t.sub; style: small; color: muted; maxLines: 1 }
+            }
+          }
+        }
+      }
+    }
+
+    Column {
+      fill: width
+      gap: 8
+      padding: [14, 12]
+      background: surface
+      radius: 8 * corners
+      Text { text: "levels"; style: label }
+      Row {
+        fill: width
+        align: center
+        gap: 4
+        Text { text: "volume"; width: 72 }
+        Text { text: "["; color: accent }
+        Slider { value: v.muted ? 0 : v.level; step: 100 / (v.steps ?? 15); live: true; color: accent; track: background; weight: 1; onChange: volume(value) }
+        Text { text: "]"; color: accent }
+        Text { text: v.muted ? "♪ off" : "♪ on"; color: orange; width: 56; align: end; onTap: volume("toggle") }
+      }
+    }
+
+    Column {
+      visible: md.available == true && (md.title ?? "") != ""
+      fill: width
+      gap: 8
+      padding: [14, 12]
+      background: surface
+      radius: 8 * corners
+      Text { text: "media"; style: label }
+      Row {
+        fill: width
+        align: center
+        gap: 8
+        Art { src: md.art; d: 56 }
+        Column {
+          gap: 2
+          weight: 1
+          onTap: media("open")
+          Row {
+            align: center
+            gap: 6
+            if md.playing == true {
+              Bars { }
+            }
+            Text { text: lower(md.app ?? ""); style: label; color: md.playing == true ? accent : muted; maxLines: 1; weight: 1 }
+          }
+          Text { text: md.title; bold: true; maxLines: 1 }
+          Text { text: md.artist ?? ""; style: small; color: muted; maxLines: 1 }
+        }
+        Control { kind: "previous" }
+        Control { kind: "toggle"; big: true }
+        Control { kind: "next" }
+      }
+    }
+
+    Column {
+      visible: al.set == true
+      fill: width
+      gap: 8
+      padding: [14, 12]
+      background: surface
+      radius: 8 * corners
+      Text { text: "next alarm"; style: label }
+      Row {
+        fill: width
+        onTap: { if al.app != null { androidApp(al.app) } }
+        Text { text: fmtTime(al.time, "EEE HH:mm"); weight: 1 }
+        Text { text: "in " + fmtDuration(al.time - now); color: muted }
+      }
+    }
+
+    if !n.available {
+      Spacer { height: 1; fill: width; background: border }
+      Text { text: "[ allow notification access ]"; color: accent; onTap: notification("open", "") }
+    } else if len(allItems) > 0 || snoozedUntil > now || len(rules) > 0 || mutedCount > 0 {
+      Spacer { height: 1; fill: width; background: border }
+      Row {
+        fill: width
+        align: center
+        gap: 8
+        Text { text: "notifications"; fontSize: 22; color: accent; weight: 1 }
+        if len(rules) > 0 || mutedCount > 0 {
+          Text {
+            text: showRules ? "[done]" : "[rules ${len(rules)}]"
+            style: small
+            color: showRules ? accent : muted
+            onTap: showRules = !showRules
+          }
+        }
+        if snoozedUntil > now {
+          Text { text: (snoozeLeft >= 60 ? "1h" : "${snoozeLeft}m"); style: small; color: muted }
+          Text { text: "[unsnooze]"; style: small; color: accent; onTap: { haptic(); notification("unsnoozeAll"); snoozedUntil = 0 } }
+        } else if clearable > 0 {
+          Text {
+            text: "[snooze 1h]"
+            style: small
+            color: accent
+            onTap: {
+              notification("snoozeAll", 3600)
+              snoozedUntil = now + 3600
+            }
+          }
+        }
+      }
+
+      if showRules {
+        Column {
+          fill: width
+          gap: 6
+          padding: [12, 10]
+          background: surface
+          radius: 8 * corners
+          Row {
+            fill: width
+            Text { text: "triage rules"; style: label; weight: 1 }
+            if mutedCount > 0 {
+              Text { text: "${mutedCount} auto-muted"; style: small; color: muted }
+            }
+          }
+          if len(rules) == 0 {
+            Text { text: "long-press any notification or app group to set vip, quiet, or mute"; style: small; color: muted }
+          }
+          for r in rules key r.id {
+            Row {
+              fill: width
+              align: center
+              gap: 8
+              Text { text: r.tier; style: small; color: r.tier == "vip" ? accent : (r.tier == "mute" ? red : muted); width: 46 }
+              Text {
+                text: lower(r.app) + (r.scope == "channel" ? " › " + lower(r.channelName) : " (app)")
+                style: small
+                maxLines: 1
+                weight: 1
+              }
+              Text {
+                text: "[×]"
+                style: small
+                color: red
+                onTap: {
+                  haptic()
+                  if r.scope == "channel" {
+                    notification("tier", r.id, "clear")
+                  } else {
+                    notification("appTier", r.package, "clear")
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+
+      if len(vipItems) > 0 {
+        Text { text: "vip"; style: label; color: accent }
+        for item in vipItems key item.key {
+          NotifRow { item: item; indent: false; vip: true }
+        }
+        if len(inboxGroups) > 0 {
+          Spacer { height: 1; fill: width; background: border }
+        }
+      }
+
+      for g in inboxGroups key g.pkg {
+        GroupRow { g: g; inQuiet: false }
+      }
+
+      if len(quietItems) > 0 {
+        Spacer { height: 1; fill: width; background: border }
+        Row {
+          fill: width
+          align: center
+          gap: 8
+          padding: [0, 4]
+          onTap: showQuiet = !showQuiet
+          Text {
+            text: (showQuiet ? "▾ " : "▸ ") + "quiet · ${len(quietItems)} (${len(quietGroups)} apps)"
+            style: small
+            color: muted
+            weight: 1
+          }
+          if len(quietClearKeys) > 0 {
+            Text {
+              text: "[clear ${len(quietClearKeys)}]"
+              style: small
+              color: muted
+              onTap: { haptic(); notification("dismissMany", quietClearKeys) }
+            }
+          }
+        }
+        if showQuiet {
+          for g in quietGroups key g.pkg {
+            GroupRow { g: g; inQuiet: true }
+          }
+        }
+      }
+
+      if clearable > 0 {
+        Row {
+          fill: width
+          Spacer { weight: 1 }
+          Text { text: "[ clear all ]"; style: small; color: accent; onTap: notification("clear") }
+        }
+      }
+    }
+  }
+}

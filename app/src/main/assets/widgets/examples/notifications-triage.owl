@@ -1,0 +1,209 @@
+widget "notification triage" {
+  page: 1
+  order: 5
+  size: 5x3
+  minSize: 3x2
+
+  // Stackable notification triage widget: VIP flat on top, Inbox grouped by app, Quiet collapsed to 1 line.
+  // Long-press any notification or app group to promote to VIP, demote to Quiet, Mute, or open channel settings.
+  meta { owl: 31; description: "Notification triage widget with VIP, app-grouped Inbox, Quiet tray, and auto-Mute rules"; version: "1.0"; license: "MIT"; category: "productivity" }
+
+  source n = android.notifications
+  source now = clock every 30s
+
+  state expandedApp = ""
+  state showQuiet = false
+  state itemMenu = ""
+  state appMenu = ""
+
+  let allItems = n.items ?? []
+  let vipItems = filter(allItems, i => i.tier == "vip")
+  let inboxItems = filter(allItems, i => i.tier != "vip" && i.tier != "quiet")
+  let quietItems = filter(allItems, i => i.tier == "quiet")
+  let quietClearKeys = map(filter(quietItems, i => i.clearable), i => i.key)
+
+  let inboxByApp = groupBy(inboxItems, i => i.package)
+  let inboxGroups = map(keys(inboxByApp), pkg => {
+    pkg: pkg,
+    items: get(inboxByApp, pkg, []),
+    first: get(get(inboxByApp, pkg, []), 0, null),
+    clearKeys: map(filter(get(inboxByApp, pkg, []), x => x.clearable), x => x.key)
+  })
+
+  let quietByApp = groupBy(quietItems, i => i.package)
+  let quietGroups = map(keys(quietByApp), pkg => {
+    pkg: pkg,
+    items: get(quietByApp, pkg, []),
+    first: get(get(quietByApp, pkg, []), 0, null),
+    clearKeys: map(filter(get(quietByApp, pkg, []), x => x.clearable), x => x.key)
+  })
+
+  component RowItem(item, vip = false, indent = false) {
+    Column {
+      fill: width
+      gap: 2
+      padding: [indent ? 10 : 0, 0, 0, 0]
+      Row {
+        fill: width
+        gap: 6
+        align: top
+        onTap: notification("open", item.key)
+        onLongPress: {
+          haptic()
+          appMenu = ""
+          itemMenu = item.key
+        }
+        if !indent {
+          Text { text: lower(item.app); style: small; color: vip ? accent : muted; width: 68; maxLines: 1 }
+        }
+        Text {
+          spans: [{text: item.title, color: foreground}, item.text != "" ? " · " : "", {text: item.text, color: muted}]
+          style: small
+          maxLines: 1
+          weight: 1
+        }
+        if item.clearable {
+          Text { text: "×"; style: small; color: muted; padding: [4, 0]; onTap: notification("dismiss", item.key) }
+        }
+      }
+      Popup {
+        visible: itemMenu == item.key
+        onDismiss: itemMenu = ""
+        width: 260
+        gap: 0
+        padding: [0, 4]
+        Text {
+          text: lower(item.app) + ((item.channelName ?? "") != "" ? " › " + lower(item.channelName) : "")
+          style: label
+          color: accent
+          maxLines: 1
+          padding: [10, 6]
+        }
+        Row {
+          fill: width
+          gap: 6
+          padding: [10, 6]
+          Text { text: "[vip]"; style: small; color: item.tier == "vip" ? accent : foreground; onTap: { haptic(); itemMenu = ""; notification("tier", item.key, "vip") } }
+          Text { text: "[inbox]"; style: small; color: item.tier == "inbox" ? accent : foreground; onTap: { haptic(); itemMenu = ""; notification("tier", item.key, "inbox") } }
+          Text { text: "[quiet]"; style: small; color: item.tier == "quiet" ? accent : foreground; onTap: { haptic(); itemMenu = ""; notification("tier", item.key, "quiet") } }
+          Text { text: "[mute]"; style: small; color: red; onTap: { haptic(); itemMenu = ""; notification("tier", item.key, "mute") } }
+        }
+        Text { text: "channel settings"; style: small; fill: width; padding: [10, 8]; onTap: { haptic(); itemMenu = ""; notification("settings", item.key) } }
+      }
+    }
+  }
+
+  component AppBucket(g, inQuiet = false) {
+    let first = g.first
+    let open = expandedApp == g.pkg
+    if len(g.items) == 1 && first != null {
+      RowItem { item: first; vip: false; indent: false }
+    } else if first != null {
+      Column {
+        fill: width
+        gap: 4
+        Row {
+          fill: width
+          gap: 6
+          align: center
+          onTap: { expandedApp = open ? "" : g.pkg }
+          onLongPress: {
+            haptic()
+            itemMenu = ""
+            appMenu = g.pkg
+          }
+          Text { text: (open ? "▾ " : "▸ ") + lower(first.app); style: small; color: open ? accent : (inQuiet ? muted : foreground); width: 68; maxLines: 1 }
+          Text { spans: [{text: "${len(g.items)} · ", color: accent}, {text: first.title, color: inQuiet ? muted : foreground}]; style: small; maxLines: 1; weight: 1 }
+          if len(g.clearKeys) > 0 {
+            Text { text: "×"; style: small; color: muted; padding: [4, 0]; onTap: notification("dismissMany", g.clearKeys) }
+          }
+        }
+        Popup {
+          visible: appMenu == g.pkg
+          onDismiss: appMenu = ""
+          width: 260
+          gap: 0
+          padding: [0, 4]
+          Text { text: lower(first.app) + " (all channels)"; style: label; color: accent; padding: [10, 6] }
+          Row {
+            fill: width
+            gap: 6
+            padding: [10, 6]
+            Text { text: "[vip]"; style: small; color: foreground; onTap: { haptic(); appMenu = ""; notification("appTier", g.pkg, "vip") } }
+            Text { text: "[inbox]"; style: small; color: foreground; onTap: { haptic(); appMenu = ""; notification("appTier", g.pkg, "inbox") } }
+            Text { text: "[quiet]"; style: small; color: foreground; onTap: { haptic(); appMenu = ""; notification("appTier", g.pkg, "quiet") } }
+            Text { text: "[mute]"; style: small; color: red; onTap: { haptic(); appMenu = ""; notification("appTier", g.pkg, "mute") } }
+          }
+          if len(g.clearKeys) > 0 {
+            Row {
+              fill: width
+              gap: 8
+              padding: [10, 6]
+              Text { text: "[snooze 1h]"; style: small; color: accent; onTap: { haptic(); appMenu = ""; notification("snoozeMany", g.clearKeys, 3600) } }
+              Text { text: "[clear ${len(g.clearKeys)}]"; style: small; color: red; onTap: { haptic(); appMenu = ""; notification("dismissMany", g.clearKeys) } }
+            }
+          }
+        }
+        if open {
+          for sub in g.items key sub.key {
+            RowItem { item: sub; vip: false; indent: true }
+          }
+        }
+      }
+    }
+  }
+
+  if !n.available {
+    Column {
+      justify: center
+      fill: true
+      gap: 4
+      Text { text: "notifications"; style: label }
+      Text { text: "[ allow access ]"; style: small; color: accent; onTap: notification("open", "") }
+    }
+  } else {
+    Column {
+      fill: true
+      gap: 6
+      Row {
+        fill: width
+        align: center
+        Text { text: "triage"; style: label; color: accent; weight: 1 }
+        Text { text: "${len(vipItems)} vip · ${len(inboxItems)} in · ${len(quietItems)} q"; style: small; color: muted }
+      }
+      if len(allItems) == 0 {
+        Text { text: "all clear"; style: small; color: muted }
+      }
+      Column {
+        weight: 1
+        fill: width
+        scroll: true
+        gap: 6
+        for item in vipItems key item.key {
+          RowItem { item: item; vip: true; indent: false }
+        }
+        for g in inboxGroups key g.pkg {
+          AppBucket { g: g; inQuiet: false }
+        }
+        if len(quietItems) > 0 {
+          Spacer { height: 1; fill: width; background: border }
+          Row {
+            fill: width
+            align: center
+            gap: 6
+            onTap: showQuiet = !showQuiet
+            Text { text: (showQuiet ? "▾ " : "▸ ") + "quiet · ${len(quietItems)} (${len(quietGroups)})"; style: small; color: muted; weight: 1 }
+            if len(quietClearKeys) > 0 {
+              Text { text: "[clear]"; style: small; color: muted; onTap: notification("dismissMany", quietClearKeys) }
+            }
+          }
+          if showQuiet {
+            for g in quietGroups key g.pkg {
+              AppBucket { g: g; inQuiet: true }
+            }
+          }
+        }
+      }
+    }
+  }
+}

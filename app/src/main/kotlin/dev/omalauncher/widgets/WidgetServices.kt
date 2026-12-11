@@ -627,7 +627,7 @@ class WidgetServices(
             "launcher" -> launcherAction?.invoke(arg)
             "media" -> media.control(arg, args.getOrNull(1))
             "volume" -> volume.control(args[0], args.getOrNull(1).textOrNull())
-            "notification" -> notifications.control(arg, args.getOrNull(1).textOrNull(), args.getOrNull(2))
+            "notification" -> notifications.control(arg, args.getOrNull(1), args.getOrNull(2))
             "settings" -> panels.open(arg, media.playingPackage())
             "androidApp" -> openAndroidApp(arg)
             "copy" -> copy(arg)
