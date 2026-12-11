@@ -691,11 +691,12 @@ internal fun HomeGrid(
                 curl.paper = Palette.background
                 curl.shadow = Palette.foreground
                 LaunchedEffect(curl) { curl.run() }
+                val curlOver = remember(curl, curl.on) { curl.over() }
                 val flatFling = PagerDefaults.flingBehavior(pager)
                 val curlFling = remember(curl, flatFling) { CurlFling(curl, flatFling) }
                 HorizontalPager(
                     pager,
-                    Modifier.fillMaxSize().then(curl.over()),
+                    Modifier.fillMaxSize().then(curlOver),
                     beyondViewportPageCount = 2,
                     flingBehavior = if (curl.on) curlFling else flatFling,
                     key = { slots.getOrNull(it)?.first() ?: -it },

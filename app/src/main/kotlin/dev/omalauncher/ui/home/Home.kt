@@ -375,6 +375,8 @@ fun HomeScreen(
                     bottom = bars.getBottom(density) + if (side != null) 0 else barRoom.roundToPx(),
                 )
             }
+        val doubleTapChoice = runtime.gestures.doubleTap
+        val doubleTap = remember(runtime, state, doubleTapChoice) { runtime.doubleTapAction(state) { state.show(SettingsPage.Gestures) } }
         LeftToRight {
         HomeGrid(
             pager = pager,
@@ -445,7 +447,7 @@ fun HomeScreen(
             side = side,
             per = per,
             onLongPressEmpty = { state.homeMenuOpen = true },
-            onDoubleTap = runtime.doubleTapAction(state) { state.show(SettingsPage.Gestures) },
+            onDoubleTap = doubleTap,
             feed = { page ->
                 val agent = runtime.agents.default?.name
                 LauncherDirection {
