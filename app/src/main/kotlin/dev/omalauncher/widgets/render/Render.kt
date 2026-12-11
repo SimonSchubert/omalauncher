@@ -59,7 +59,21 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
+import androidx.compose.ui.graphics.nativeCanvas
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
+import androidx.lifecycle.compose.LifecycleStartEffect
+import kotlin.math.roundToInt
 import androidx.compose.runtime.referentialEqualityPolicy
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -696,6 +710,10 @@ private fun Element(
                     val tint = p.observe("tint")?.let { p.color(it) }
                     Image(remember(image) { PicturePainter(image) }, p.observe("label")?.toString(), mod, contentScale = scale, colorFilter = tint?.let { ColorFilter.tint(it) })
                 }
+                is WidgetImage.Animated -> {
+                    val tint = p.observe("tint")?.let { p.color(it) }
+                    AnimatedWidgetImage(image, p.observe("label")?.toString(), mod, scale, tint)
+                }
                 null -> {}
             }
         }
@@ -1286,6 +1304,67 @@ private class NextToAnchor(
             y.coerceAtMost(windowSize.height - h).coerceAtLeast(0),
         )
     }
+}
+
+@Composable
+private fun AnimatedWidgetImage(
+    image: WidgetImage.Animated,
+    label: String?,
+    modifier: Modifier,
+    contentScale: ContentScale,
+    tint: Color?,
+) {
+    var frame by remember(image) { mutableIntStateOf(0) }
+    var visible by remember(image) { mutableStateOf(false) }
+    var started by remember { mutableStateOf(false) }
+    val homeCovered = LocalHomeCovered.current
+    val covered by remember(homeCovered) { derivedStateOf { homeCovered() } }
+
+    LifecycleStartEffect(Unit) {
+        started = true
+        onStopOrDispose { started = false }
+    }
+    DisposableEffect(image) {
+        val detach = image.attach { frame++ }
+        onDispose(detach)
+    }
+    val playing = visible && started && !covered
+    DisposableEffect(image, playing) {
+        if (playing) image.setPlaying(true)
+        onDispose { if (playing) image.setPlaying(false) }
+    }
+
+    val filter = remember(tint) { tint?.let { android.graphics.PorterDuffColorFilter(it.toArgb(), android.graphics.PorterDuff.Mode.SRC_IN) } }
+    val semantic =
+        if (label != null) {
+            Modifier.semantics {
+                contentDescription = label
+                role = Role.Image
+            }
+        } else {
+            Modifier
+        }
+
+    Spacer(
+        modifier
+            .then(semantic)
+            .clipToBounds()
+            .onGloballyPositioned { visible = it.boundsInWindow().let { b -> b.width > 0f && b.height > 0f } }
+            .drawBehind {
+                frame
+                val srcSize = Size(image.width.toFloat(), image.height.toFloat())
+                if (srcSize.width <= 0f || srcSize.height <= 0f || size.width <= 0f || size.height <= 0f) return@drawBehind
+                val factor = contentScale.computeScaleFactor(srcSize, size)
+                val w = srcSize.width * factor.scaleX
+                val h = srcSize.height * factor.scaleY
+                val left = ((size.width - w) / 2f).roundToInt()
+                val top = ((size.height - h) / 2f).roundToInt()
+                image.drawable.setBounds(left, top, left + w.roundToInt(), top + h.roundToInt())
+                image.drawable.colorFilter = filter
+                clipRect { drawIntoCanvas { image.drawable.draw(it.nativeCanvas) } }
+                image.drawable.colorFilter = null
+            },
+    )
 }
 
 @Composable
