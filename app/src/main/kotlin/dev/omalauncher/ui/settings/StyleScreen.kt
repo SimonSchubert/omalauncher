@@ -182,6 +182,7 @@ fun StyleScreen(
             Flag(R.string.style_empty_page_left, R.string.style_shown, R.string.style_hidden, style, Style.EMPTY_PAGE_LEFT)
             Flag(R.string.style_empty_page_right, R.string.style_shown, R.string.style_hidden, style, Style.EMPTY_PAGE_RIGHT)
             Flag(R.string.style_parallax, R.string.style_on, R.string.style_off, style, Style.PARALLAX)
+            ChoiceOption(R.string.style_page_turn, listOf(R.string.style_page_turn_flat to "flat", R.string.style_page_turn_curl to "curl"), Style.PAGE_TURN, style)
             Flag(R.string.style_app_animation, R.string.style_on, R.string.style_off, style, Style.APP_ANIMATION)
             CountOption(R.string.style_columns, Style.COLUMNS, style)
             Flag(R.string.style_pages, R.string.style_pages_one, R.string.style_pages_auto, style, Style.FORCE_SINGLE_PAGE)
@@ -940,6 +941,19 @@ private fun Flag(
             null -> -1
         }
     StyleOption(label, listOf(stringResource(on), stringResource(off)), selected, stringResource(R.string.style_differ)) { i -> style.update { it.with(all) { i == 0 } } }
+}
+
+@Composable
+private fun ChoiceOption(
+    @StringRes label: Int,
+    presets: List<Pair<Int, String>>,
+    setting: Setting.Choice,
+    style: StyleStore,
+) {
+    val value = style.style[setting]
+    StyleOption(label, presets.map { stringResource(it.first) }, presets.indexOfFirst { it.second == value }, value) { i ->
+        style.update { it.with(setting, presets[i].second) }
+    }
 }
 
 @Composable

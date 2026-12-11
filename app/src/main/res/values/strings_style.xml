@@ -212,4 +212,7 @@
     <string name="gestures_share">share</string>
     <string name="gestures_app_drawer">app drawer</string>
     <string name="style_terminal_splash">launch animation</string>
+    <string name="style_page_turn">page turn</string>
+    <string name="style_page_turn_flat">flat</string>
+    <string name="style_page_turn_curl">curl</string>
 </resources>

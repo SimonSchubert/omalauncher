@@ -207,4 +207,7 @@
     <string name="gestures_share">공유</string>
     <string name="gestures_app_drawer">앱 서랍</string>
     <string name="style_terminal_splash">시작 애니메이션</string>
+    <string name="style_page_turn">페이지 넘기기</string>
+    <string name="style_page_turn_flat">평면</string>
+    <string name="style_page_turn_curl">넘김</string>
 </resources>

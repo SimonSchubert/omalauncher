@@ -170,4 +170,7 @@
     <string name="gestures_share">共有</string>
     <string name="gestures_app_drawer">アプリドロワー</string>
     <string name="style_terminal_splash">起動アニメーション</string>
+    <string name="style_page_turn">ページめくり</string>
+    <string name="style_page_turn_flat">フラット</string>
+    <string name="style_page_turn_curl">カール</string>
 </resources>

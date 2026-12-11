@@ -172,4 +172,7 @@
     <string name="gestures_share">teilen</string>
     <string name="gestures_app_drawer">app-übersicht</string>
     <string name="style_terminal_splash">startanimation</string>
+    <string name="style_page_turn">seitenwechsel</string>
+    <string name="style_page_turn_flat">flach</string>
+    <string name="style_page_turn_curl">blättern</string>
 </resources>

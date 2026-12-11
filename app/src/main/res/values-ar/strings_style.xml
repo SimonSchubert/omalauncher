@@ -217,4 +217,7 @@
     <string name="gestures_share">مشاركة</string>
     <string name="gestures_app_drawer">درج التطبيقات</string>
     <string name="style_terminal_splash">حركة البدء</string>
+    <string name="style_page_turn">قلب الصفحة</string>
+    <string name="style_page_turn_flat">مسطح</string>
+    <string name="style_page_turn_curl">ملتف</string>
 </resources>

@@ -209,4 +209,7 @@
     <string name="gestures_share">هم‌رسانی</string>
     <string name="gestures_app_drawer">کشوی برنامه‌ها</string>
     <string name="style_terminal_splash">انیمیشن شروع</string>
+    <string name="style_page_turn">ورق زدن</string>
+    <string name="style_page_turn_flat">تخت</string>
+    <string name="style_page_turn_curl">خمیده</string>
 </resources>
