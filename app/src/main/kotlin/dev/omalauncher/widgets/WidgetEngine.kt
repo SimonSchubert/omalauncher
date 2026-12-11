@@ -502,6 +502,7 @@ class WidgetEngine(
     }
 
     private val pageList by derivedStateOf {
+        layout.pageStamp
         (specs.filter(::onHome).map { it.page } + shortcuts.onGrid().map { it.page } + androidWidgets.records.filter { it.onHome }.map { layout.pageOn("android-widget:${it.appWidgetId}", 1) }).distinct().sorted().ifEmpty { listOf(1) }
     }
 

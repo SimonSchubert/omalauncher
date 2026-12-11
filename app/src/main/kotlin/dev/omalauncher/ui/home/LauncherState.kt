@@ -44,6 +44,7 @@ class LauncherState {
 
     fun closeScreens() {
         homeMenuOpen = false
+        androidWidgetProviders = null
         shared = null
         sharing = null
     }
