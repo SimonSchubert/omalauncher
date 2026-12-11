@@ -20,6 +20,7 @@ import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -51,15 +52,20 @@ internal fun AndroidWidgetPicker(
     var query by rememberSaveable { mutableStateOf("") }
     val context = LocalContext.current
     val packageManager = context.packageManager
-    val filtered = providers.filter {
-        val needle = query.trim()
-        val appName = runCatching {
-            packageManager.getApplicationLabel(packageManager.getApplicationInfo(it.provider.packageName, 0)).toString()
-        }.getOrDefault("")
-        needle.isEmpty() ||
-            it.loadLabel(packageManager).contains(needle, ignoreCase = true) ||
+    val labeledProviders = remember(providers, packageManager) {
+        providers.map { info ->
+            val label = info.loadLabel(packageManager).toString()
+            val appName = runCatching {
+                packageManager.getApplicationLabel(packageManager.getApplicationInfo(info.provider.packageName, 0)).toString()
+            }.getOrDefault("")
+            Triple(info, label, appName)
+        }
+    }
+    val needle = query.trim()
+    val filtered = labeledProviders.filter { (_, label, appName) ->
+        needle.isEmpty() || label.contains(needle, ignoreCase = true) ||
             appName.contains(needle, ignoreCase = true)
-    }.sortedBy { it.loadLabel(packageManager).toString().lowercase() }
+    }.sortedBy { (_, label, _) -> label.lowercase() }
 
     DialogFrame(onDismiss) {
         BasicText(stringResource(R.string.home_add_android_widget), style = Mono.copy(fontSize = TextSize.Title))
@@ -85,8 +91,8 @@ internal fun AndroidWidgetPicker(
                 modifier = Modifier.fillMaxWidth().heightIn(max = 440.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
-                items(filtered, key = { it.provider.flattenToString() }) { info ->
-                    WidgetProviderRow(info) { onSelect(info) }
+                items(filtered, key = { (info, _, _) -> info.provider.flattenToString() }) { (info, title, appName) ->
+                    WidgetProviderRow(info, title, appName) { onSelect(info) }
                 }
             }
         }
@@ -97,12 +103,8 @@ internal fun AndroidWidgetPicker(
 }
 
 @Composable
-private fun WidgetProviderRow(info: AppWidgetProviderInfo, onClick: () -> Unit) {
+private fun WidgetProviderRow(info: AppWidgetProviderInfo, title: String, appName: String, onClick: () -> Unit) {
     val context = LocalContext.current
-    val title = info.loadLabel(context.packageManager).toString()
-    val appName = info.provider?.let { context.packageManager.getApplicationLabel(
-        context.packageManager.getApplicationInfo(it.packageName, 0)
-    ).toString() } ?: ""
     val bitmap by produceState<androidx.compose.ui.graphics.ImageBitmap?>(null, info) {
         value = withContext(Dispatchers.IO) {
             val density = context.resources.displayMetrics.densityDpi

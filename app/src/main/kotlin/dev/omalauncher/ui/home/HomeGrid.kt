@@ -23,6 +23,7 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.zIndex
 import dev.omalauncher.widgets.Cell
+import dev.omalauncher.widgets.clampResize
 import dev.omalauncher.widgets.isFacePage
 import dev.omalauncher.widgets.Folder
 import dev.omalauncher.widgets.Shortcut
@@ -616,14 +617,14 @@ internal fun HomeGrid(
                                     edges.any -> {
                                         val others = placed.filter { it.first.key != item.key }.map { it.second }
                                         trackUntilUp(down.id) { position ->
-                                            val minW = item.minSize.first.coerceAtMost(g.cols)
-                                            val minH = item.minSize.second
+                                             val minW = item.minSize.first.coerceAtMost(g.cols)
+                                             val minH = item.minSize.second
                                             val p = g.local(position, selSide)
                                             val x0 = if (edges.left) g.colLine(p).coerceAtMost(cell.right - minW) else cell.x
                                             val x1 = if (edges.right) g.colLine(p).coerceAtLeast(cell.x + minW) else cell.right
                                             val y0 = if (edges.top) g.rowLine(p).coerceAtMost(cell.bottom - minH) else cell.y
                                             val y1 = if (edges.bottom) g.rowLine(p).coerceAtLeast(cell.y + minH) else cell.bottom
-                                            val next = Cell(x0, y0, x1 - x0, y1 - y0)
+                                            val next = clampResize(cell, Cell(x0, y0, x1 - x0, y1 - y0), item.minSize, item.maxSize, g.cols)
                                             if (others.none { it.overlaps(next) }) layout.set(item.key, next)
                                         }
                                         layout.save()

@@ -92,6 +92,7 @@ class MainActivity : ComponentActivity() {
         }
         applySystemBars(this, Palette.isLight)
         runtime.start()
+        runtime.widgets.androidWidgets.keepPendingId(pendingAndroidWidgetId)
         state.onSettings = { page, homePage -> runtime.openSettings(page, homePage) }
         state.onAddAndroidWidget = ::showAndroidWidgetPicker
         state.onSelectAndroidWidget = ::bindAndroidWidget

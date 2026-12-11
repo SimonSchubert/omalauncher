@@ -17,7 +17,7 @@ class HomeFileTest {
                         AppTile("org.mozilla.firefox", Cell(3, 0, 1, 1)),
                         FolderTile("Work", listOf("com.slack", "linux:foot"), Cell(4, 0, 1, 1)),
                         FolderTile(null, listOf("a", "b"), Cell(5, 0, 1, 1)),
-                        AndroidWidgetTile(123, Cell(0, 4, 2, 2)),
+                        AndroidWidgetTile(123, cell = Cell(0, 4, 2, 2)),
                     ),
                 ),
                 TilePage(listOf(WidgetTile("60-owl.owl", Cell(0, 0, 6, 3)))),
@@ -40,11 +40,32 @@ class HomeFileTest {
         }
 
     @Test fun writesAndReadsAndroidWidgetIds() {
-        val source = HomeLayout(6, listOf(TilePage(listOf(AndroidWidgetTile(431, Cell(1, 2, 3, 4))))))
+        val source = HomeLayout(6, listOf(TilePage(listOf(AndroidWidgetTile(431, "pkg/.Provider", Cell(1, 2, 3, 4))))))
         val text = Toml.write(HomeFile.encode(emptyMap(), source), HomeFile.HEADER)
         val decoded = HomeFile.decode(Toml.parse(text), 6)
         assertEquals(emptyList<String>(), decoded.problems)
+        assertTrue(decoded.isValid)
         assertEquals(source, decoded.layout)
+    }
+
+    @Test fun rejectsMalformedAndroidWidgetProvider() {
+        val decoded = HomeFile.decode(Toml.parse("[[page]]\ntiles = [ { androidWidget = 431, provider = \"not-a-component\" } ]\n"), 6)
+        assertTrue(decoded.problems.any { "provider takes a flattened component name" in it })
+        assertTrue(!decoded.isValid)
+    }
+
+    @Test fun clampsResizeToProviderMaximumAndKeepsOppositeEdge() {
+        val original = Cell(1, 2, 2, 3)
+        assertEquals(Cell(1, 2, 3, 4), clampResize(original, Cell(1, 2, 5, 8), 1 to 1, 3 to 4, 6))
+        assertEquals(Cell(0, 2, 3, 3), clampResize(original, Cell(0, 2, 5, 3), 1 to 1, 3 to 4, 6))
+        assertEquals(Cell(2, 2, 1, 3), clampResize(original, Cell(2, 2, 1, 3), 1 to 1, 3 to 4, 6))
+    }
+
+    @Test fun clampsImportedCellSpansToProviderBounds() {
+        assertEquals(
+            Cell(2, 3, 3, 4),
+            clampCellSize(Cell(2, 3, 5, 8), 2 to 2, 3 to 4, 6),
+        )
     }
 
     @Test fun keepsKeysItDoesntKnow() {

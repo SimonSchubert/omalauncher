@@ -18,6 +18,7 @@ sealed interface HomeItem {
     val page: Int
     val size: Pair<Int, Int>?
     val minSize: Pair<Int, Int>
+    val maxSize: Pair<Int, Int>? get() = null
 
     val resizable: Boolean get() = true
 
@@ -38,10 +39,45 @@ data class WidgetItem(
 data class AndroidWidgetItem(
     val appWidgetId: Int,
     override val page: Int = 1,
+    val provider: ComponentName? = null,
+    override val minSize: Pair<Int, Int> = 1 to 1,
+    override val maxSize: Pair<Int, Int>? = null,
+    override val size: Pair<Int, Int>? = null,
 ) : HomeItem {
     override val key = "android-widget:$appWidgetId"
-    override val size = 2 to 2
-    override val minSize = 1 to 1
+}
+
+fun clampResize(
+    original: Cell,
+    requested: Cell,
+    minimum: Pair<Int, Int>,
+    maximum: Pair<Int, Int>?,
+    columns: Int,
+): Cell {
+    val minWidth = minimum.first.coerceIn(1, columns)
+    val minHeight = minimum.second.coerceAtLeast(1)
+    val maxWidth = (maximum?.first ?: columns).coerceIn(minWidth, columns)
+    val maxHeight = maximum?.second?.coerceAtLeast(minHeight) ?: Int.MAX_VALUE
+    val width = requested.w.coerceIn(minWidth, maxWidth)
+    val height = requested.h.coerceIn(minHeight, maxHeight)
+    val x = if (requested.x != original.x) original.right - width else original.x
+    val y = if (requested.y != original.y) original.bottom - height else original.y
+    return Cell(x.coerceIn(0, columns - width), y.coerceAtLeast(0), width, height)
+}
+
+fun clampCellSize(
+    cell: Cell,
+    minimum: Pair<Int, Int>,
+    maximum: Pair<Int, Int>?,
+    columns: Int,
+): Cell {
+    val minWidth = minimum.first.coerceIn(1, columns)
+    val minHeight = minimum.second.coerceAtLeast(1)
+    val maxWidth = (maximum?.first ?: columns).coerceIn(minWidth, columns)
+    val maxHeight = maximum?.second?.coerceAtLeast(minHeight) ?: Int.MAX_VALUE
+    val width = cell.w.coerceIn(minWidth, maxWidth)
+    val height = cell.h.coerceIn(minHeight, maxHeight)
+    return cell.copy(x = cell.x.coerceIn(0, columns - width), y = cell.y.coerceAtLeast(0), w = width, h = height)
 }
 
 data class Shortcut(

@@ -1,6 +1,5 @@
 package dev.omalauncher.widgets
 
-
 sealed interface Tile {
     val cell: Cell?
 }
@@ -23,6 +22,7 @@ data class FolderTile(
 
 data class AndroidWidgetTile(
     val appWidgetId: Int,
+    val provider: String? = null,
     override val cell: Cell? = null,
 ) : Tile
 
@@ -62,7 +62,7 @@ object HomeFile {
         |# Home's pages, left to right: a face, or tiles on a grid of `columns` columns (home.columns in
         |# ../style/style.toml sets the grid). Moving things on the phone rewrites this file, and home
         |# follows edits to it. A tile is { widget = "file.owl" }, { app = "…" }, { folder = "name", apps = [...] }
-        |# or { androidWidget = <id> }. Tiles can be placed at x, y and sized w, h; without a place it takes
+        |# or { androidWidget = <id>, provider = "package/class" }. Tiles can be placed at x, y and sized w, h; without a place it takes
         |# the first free spot.
         |# A widget file left out stays where it is, and a new one goes by its own page:, order: and size:;
         |# an app left out comes off home. An app is a package, "pkg/activity" (with "@profile" for a work
@@ -78,6 +78,7 @@ object HomeFile {
         val layout: HomeLayout,
         val screens: Map<Screen, HomeLayout>,
         val problems: List<String>,
+        val isValid: Boolean,
     )
 
     /**
@@ -121,7 +122,10 @@ object HomeFile {
             is WidgetTile -> out["widget"] = tile.file
             is AppTile -> out["app"] = tile.app
             is FolderTile -> out["folder"] = tile.name.orEmpty()
-            is AndroidWidgetTile -> out["androidWidget"] = tile.appWidgetId.toDouble()
+            is AndroidWidgetTile -> {
+                out["androidWidget"] = tile.appWidgetId.toDouble()
+                tile.provider?.let { out["provider"] = it }
+            }
         }
         tile.cell?.let { c ->
             out["x"] = c.x.toDouble()
@@ -146,7 +150,7 @@ object HomeFile {
             if (screen != Screen.MAIN && pageKey(screen) !in table && columnsKey(screen) !in table) continue
             screens[screen] = decodeScreen(table, screen, columnsOf(screen), problems)
         }
-        return Decoded(screens.getValue(Screen.MAIN), screens, problems)
+        return Decoded(screens.getValue(Screen.MAIN), screens, problems, problems.isEmpty())
     }
 
     private fun decodeScreen(
@@ -209,7 +213,11 @@ object HomeFile {
             return null
         }
         val kind = kinds[0]
-        val known = setOf(kind, "x", "y", "w", "h") + if (kind == "folder") setOf("apps") else emptySet()
+        val known = setOf(kind, "x", "y", "w", "h") + when (kind) {
+            "folder" -> setOf("apps")
+            "androidWidget" -> setOf("provider")
+            else -> emptySet()
+        }
         for (k in t.keys) if (k !in known) problems += "$where: $k isn't a $kind tile's"
         if (kind == "androidWidget") {
             val id = whole(t[kind] ?: Double.NaN)?.takeIf { it >= 0 }
@@ -217,7 +225,11 @@ object HomeFile {
                 problems += "$where: androidWidget takes a non-negative widget ID"
                 return null
             }
-            return AndroidWidgetTile(id, cell(t, true, where, problems))
+            val provider = t["provider"] as? String
+            if ("provider" in t && (provider == null || !validProvider(provider))) {
+                problems += "$where: provider takes a flattened component name in quotes"
+            }
+            return AndroidWidgetTile(id, provider, cell(t, true, where, problems))
         }
         val name = t[kind] as? String
         if (name == null || (kind != "folder" && name.isBlank())) {
@@ -262,4 +274,13 @@ object HomeFile {
     }
 
     private fun whole(v: Any) = (v as? Double)?.takeIf { it == Math.rint(it) && kotlin.math.abs(it) < 1e6 }?.toInt()
+
+    private fun validProvider(value: String): Boolean {
+        val separator = value.indexOf('/')
+        if (separator <= 0 || separator == value.lastIndex) return false
+        val packageName = value.substring(0, separator)
+        val className = value.substring(separator + 1)
+        return packageName.split('.').all { it.isNotBlank() } &&
+            className.isNotBlank() && className.none(Char::isWhitespace)
+    }
 }

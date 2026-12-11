@@ -107,9 +107,12 @@ import dev.omalauncher.ui.LauncherStyle
 import dev.omalauncher.ui.MenuItems
 import dev.omalauncher.ui.Mono
 import dev.omalauncher.ui.Palette
+import androidx.compose.ui.graphics.toArgb
+import androidx.core.graphics.ColorUtils
 import dev.omalauncher.ui.TextSize
 import dev.omalauncher.ui.extraKeysWanted
 import dev.omalauncher.ui.frame
+import dev.omalauncher.ui.tile
 import dev.omalauncher.ui.passesKeys
 import dev.omalauncher.ui.settings.SettingsPage
 import dev.omalauncher.ui.keyActivated
@@ -669,9 +672,20 @@ private fun HomeTile(
         }
         is AndroidWidgetItem -> {
             AndroidView(
-                factory = { engine.androidWidgets.view(item.appWidgetId) },
-                modifier = tile.fillMaxSize().onSizeChanged { size ->
+                factory = { context ->
+                    engine.androidWidgets.view(
+                        context,
+                        item.appWidgetId,
+                        androidWidgetColors(),
+                    ) ?: android.view.View(context)
+                },
+                modifier = tile.tile(highlighted).fillMaxSize().onSizeChanged { size ->
                     engine.androidWidgets.updateSize(item.appWidgetId, (size.width / density.density).toInt(), (size.height / density.density).toInt())
+                },
+                update = { view ->
+                    (view as? android.appwidget.AppWidgetHostView)?.let {
+                        engine.androidWidgets.updateColors(it.context, it, androidWidgetColors())
+                    }
                 },
             )
         }
@@ -697,6 +711,31 @@ private fun HomeTile(
                 onTap = open,
                 dot = item.apps.any(runtime::hasDot),
             )
+    }
+}
+
+private fun androidWidgetColors(): Map<String, Int> {
+    val tones = listOf(0, 10, 50) + (100..1000 step 100)
+    val schemes = listOf(
+        "accent1" to Palette.accent.toArgb(),
+        "accent2" to Palette.surface.toArgb(),
+        "accent3" to Palette.muted.toArgb(),
+        "neutral1" to Palette.foreground.toArgb(),
+        "neutral2" to Palette.muted.toArgb(),
+    )
+    val background = Palette.background.toArgb()
+    return buildMap {
+        for ((scheme, high) in schemes) {
+            for (tone in tones) {
+                val ratio = tone / 1000f
+                val color = if (ratio <= 0.5f) {
+                    ColorUtils.blendARGB(background, high, ratio * 2f)
+                } else {
+                    ColorUtils.blendARGB(high, Palette.foreground.toArgb(), (ratio - 0.5f) * 2f)
+                }
+                put("system_${scheme}_$tone", color)
+            }
+        }
     }
 }
 
