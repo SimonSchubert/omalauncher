@@ -11,6 +11,7 @@
         <item quantity="other">%1$d pages · arrange, edit, remove</item>
     </plurals>
     <string name="settings_gestures">gestures</string>
+    <string name="settings_app_drawer">app drawer</string>
     <!-- What swiping up and down on home open: a panel's name, or nothing. -->
     <string name="settings_gestures_subtitle">up: %1$s · down: %2$s</string>
     <string name="settings_language">language</string>

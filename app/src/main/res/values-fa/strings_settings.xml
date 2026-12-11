@@ -11,6 +11,7 @@
         <item quantity="other">%1$d صفحه · چیدن، ویرایش، برداشتن</item>
     </plurals>
     <string name="settings_gestures">اشاره‌ها</string>
+    <string name="settings_app_drawer">کشوی برنامه‌ها</string>
     <!-- What swiping up and down on home open: a panel's name, or nothing. -->
     <string name="settings_gestures_subtitle">بالا: ⁨%1$s⁩ · پایین: ⁨%2$s⁩</string>
     <string name="settings_language">زبان</string>

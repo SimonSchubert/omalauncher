@@ -8,6 +8,7 @@ import dev.omalauncher.widgets.lang.Num
 import dev.omalauncher.widgets.lang.Value
 import kotlinx.coroutines.flow.Flow
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
@@ -66,6 +67,35 @@ class WidgetInstanceFrameTest {
         src: String,
         errors: MutableList<String>,
     ) = WidgetInstance(Compiler.compile(src), Nothing(), { errors += it })
+
+    @Test fun drawerFolderReadsTheWidgetsExistingSelection() {
+        val w = widget("""widget {
+            meta { owl: 9 }
+            source apps = android.apps
+            state title = "Work" persist
+            state picks = ["org.example/.Main"] persist
+            Text { text: title }
+        }""", ArrayList())
+        val folder = w.drawerFolder()!!
+        assertEquals("Work", folder.fields["name"].toString())
+        assertEquals("[a:org.example/.Main]", folder.fields["apps"].toString())
+    }
+
+    @Test fun unrelatedAndSecretStateCannotBecomeAFolder() {
+        val ordinary = widget("""widget {
+            meta { owl: 9 }
+            state title = "Disk" persist
+            state picks = [] persist
+            Text { text: title }
+        }""", ArrayList())
+        assertNull(ordinary.drawerFolder())
+        val privateWidget = widget("""widget {
+            meta { owl: 12 }
+            state drawerFolder = "" secret
+            Text { text: "Private" }
+        }""", ArrayList())
+        assertNull(privateWidget.drawerFolder())
+    }
 
     @Test fun everyFrameMovesByTheTimeSinceTheLastFrame() {
         val errors = ArrayList<String>()

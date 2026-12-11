@@ -1,0 +1,667 @@
+panel "app drawer" {
+  // The app drawer: swiping up on home opens it, above the prompt bar. It's a panel like any other, so it's yours to
+  // change: ask your agent to edit it, or pick another panel in settings › gestures. .stock-drawer.owl next to it is
+  // this file as the launcher ships it, kept up to date: compare the two to see what changed in a newer launcher.
+  meta { description: "The launcher's app drawer, written in owl: your apps by kind, search as you type in the prompt bar, and each app's long-press menu"; version: "1.4"; license: "MIT"; category: "system"; owl: 27 }
+  // The launcher's gear, as its settings buttons draw it; currentColor takes the accent.
+  asset gear = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNMTkuMTQsMTIuOTRjMC4wNCwtMC4zIDAuMDYsLTAuNjEgMC4wNiwtMC45NGMwLC0wLjMyIC0wLjAyLC0wLjY0IC0wLjA3LC0wLjk0bDIuMDMsLTEuNThjMC4xOCwtMC4xNCAwLjIzLC0wLjQxIDAuMTIsLTAuNjFsLTEuOTIsLTMuMzJjLTAuMTIsLTAuMjIgLTAuMzcsLTAuMjkgLTAuNTksLTAuMjJsLTIuMzksMC45NmMtMC41LC0wLjM4IC0xLjAzLC0wLjcgLTEuNjIsLTAuOTRMMTQuNCwyLjgxYy0wLjA0LC0wLjI0IC0wLjI0LC0wLjQxIC0wLjQ4LC0wLjQxaC0zLjg0Yy0wLjI0LDAgLTAuNDMsMC4xNyAtMC40NywwLjQxTDkuMjUsNS4zNUM4LjY2LDUuNTkgOC4xMiw1LjkyIDcuNjMsNi4yOUw1LjI0LDUuMzNjLTAuMjIsLTAuMDggLTAuNDcsMCAtMC41OSwwLjIyTDIuNzQsOC44N0MyLjYyLDkuMDggMi42Niw5LjM0IDIuODYsOS40OGwyLjAzLDEuNThDNC44NCwxMS4zNiA0LjgsMTEuNjkgNC44LDEyczAuMDIsMC42NCAwLjA3LDAuOTRsLTIuMDMsMS41OGMtMC4xOCwwLjE0IC0wLjIzLDAuNDEgLTAuMTIsMC42MWwxLjkyLDMuMzJjMC4xMiwwLjIyIDAuMzcsMC4yOSAwLjU5LDAuMjJsMi4zOSwtMC45NmMwLjUsMC4zOCAxLjAzLDAuNyAxLjYyLDAuOTRsMC4zNiwyLjU0YzAuMDUsMC4yNCAwLjI0LDAuNDEgMC40OCwwLjQxaDMuODRjMC4yNCwwIDAuNDQsLTAuMTcgMC40NywtMC40MWwwLjM2LC0yLjU0YzAuNTksLTAuMjQgMS4xMywtMC41NiAxLjYyLC0wLjk0bDIuMzksMC45NmMwLjIyLDAuMDggMC40NywwIDAuNTksLTAuMjJsMS45MiwtMy4zMmMwLjEyLC0wLjIyIDAuMDcsLTAuNDcgLTAuMTIsLTAuNjFMMTkuMTQsMTIuOTR6TTEyLDE1LjZjLTEuOTgsMCAtMy42LC0xLjYyIC0zLjYsLTMuNnMxLjYyLC0zLjYgMy42LC0zLjZzMy42LDEuNjIgMy42LDMuNlMxMy45OCwxNS42IDEyLDE1LjZ6Ii8+PC9zdmc+"
+  // A shopping bag with a sparkle cut out of it, the app store tile's icon; currentColor takes the tint.
+  asset bag = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjUgNiAzOCAzOCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0xNyAxN3YtMmE3IDcgMCAwIDEgMTQgMHYyaC0zdi0yYTQgNCAwIDAgMC04IDB2MnpNMTIuMiAxN2gyMy42YTIuMiAyLjIgMCAwIDEgMi4yIDJsMS41IDE5LjZhMy4yIDMuMiAwIDAgMS0zLjIgMy40SDExLjdhMy4yIDMuMiAwIDAgMS0zLjItMy40TDEwIDE5YTIuMiAyLjIgMCAwIDEgMi4yLTJ6TTI0IDIzLjVxMS4xIDUuNCA2LjUgNi41cS01LjQgMS4xLTYuNSA2LjVxLTEuMS01LjQtNi41LTYuNXE1LjQtMS4xIDYuNS02LjV6Ii8+PC9zdmc+"
+  // What the drawer says, in the phone's language where it has a set, and in English where it doesn't. The action
+  // words (pin, info, ...) are appAction's, so a long-press menu names each with get(str, word).
+  strings {
+    en {
+      folders: "Folders"; backToApps: "‹ All apps"
+      banks: "Banks and finance"; shopping: "Shopping"; games: "Games"; education: "Education"
+      communication: "Communication"; media: "Media"; transport: "Maps and travel"; health: "Health and fitness"
+      food: "Food"; productivity: "Productivity"; development: "Development"; utilities: "Utilities"; other: "Other apps"
+      personal: "personal"; work: "work"; apps: "apps"; linux: "linux"; shortcuts: "shortcuts"; android: "android"
+      workApps: "work apps"; workPaused: "work apps paused"; linuxApps: "linux apps"; appStore: "app store"
+      pin: "add to home"; info: "app info"; uninstall: "uninstall"; remove: "remove"; edit: "edit"; voice: "edit by voice"; share: "share"
+      settings: "settings"; turnOn: "turn on"; pause: "pause"; installing: "installing…"; installLinux: "install linux"
+      open: "open"; ask: "ask"; askInstallLinux: "ask an agent · install linux"; askInstallAgent: "ask an agent · install one"
+      askAgent: (bin, text) => "ask ${bin}: ${text}"
+    }
+    id {
+      folders: "Folder"; backToApps: "‹ Semua aplikasi"; banks: "Bank dan keuangan"; shopping: "Belanja"
+      games: "Game"; education: "Pendidikan"; communication: "Komunikasi"; media: "Media"
+      transport: "Peta dan transportasi"; health: "Kesehatan dan kebugaran"; food: "Makanan"; productivity: "Produktivitas"
+      development: "Pengembangan"; utilities: "Utilitas"; other: "Aplikasi lain"
+      personal: "pribadi"; work: "kerja"; apps: "aplikasi"; linux: "linux"; shortcuts: "pintasan"; android: "android"
+      workApps: "aplikasi kerja"; workPaused: "aplikasi kerja dijeda"; linuxApps: "aplikasi linux"; appStore: "toko aplikasi"
+      pin: "tambah ke layar utama"; info: "info aplikasi"; uninstall: "uninstal"; remove: "hapus"; edit: "edit"; voice: "edit dengan suara"; share: "bagikan"
+      settings: "setelan"; turnOn: "aktifkan"; pause: "jeda"; installing: "menginstal…"; installLinux: "instal linux"
+      open: "buka"; ask: "tanya"; askInstallLinux: "tanya agen · instal linux"; askInstallAgent: "tanya agen · instal satu"
+      askAgent: (bin, text) => "tanya ${bin}: ${text}"
+    }
+    es {
+      folders: "Carpetas"; backToApps: "‹ Todas las aplicaciones"; banks: "Banca y finanzas"; shopping: "Compras"
+      games: "Juegos"; education: "Educación"; communication: "Comunicación"; media: "Multimedia"
+      transport: "Mapas y transporte"; health: "Salud y deporte"; food: "Comida"; productivity: "Productividad"
+      development: "Desarrollo"; utilities: "Utilidades"; other: "Otras aplicaciones"
+      personal: "personal"; work: "trabajo"; apps: "apps"; linux: "linux"; shortcuts: "accesos directos"; android: "android"
+      workApps: "apps de trabajo"; workPaused: "apps de trabajo en pausa"; linuxApps: "apps de linux"; appStore: "tienda de apps"
+      pin: "agregar a inicio"; info: "info de la app"; uninstall: "desinstalar"; remove: "quitar"; edit: "editar"; voice: "editar por voz"; share: "compartir"
+      settings: "configuración"; turnOn: "activar"; pause: "pausar"; installing: "instalando…"; installLinux: "instalar linux"
+      open: "abrir"; ask: "preguntar"; askInstallLinux: "preguntar a un agente · instalar linux"; askInstallAgent: "preguntar a un agente · instalar uno"
+      askAgent: (bin, text) => "preguntar a ${bin}: ${text}"
+    }
+    pt {
+      folders: "Pastas"; backToApps: "‹ Todos os apps"; banks: "Bancos e finanças"; shopping: "Compras"
+      games: "Jogos"; education: "Educação"; communication: "Comunicação"; media: "Mídia"
+      transport: "Mapas e transporte"; health: "Saúde e esporte"; food: "Comida"; productivity: "Produtividade"
+      development: "Desenvolvimento"; utilities: "Utilitários"; other: "Outros apps"
+      personal: "pessoal"; work: "trabalho"; apps: "apps"; linux: "linux"; shortcuts: "atalhos"; android: "android"
+      workApps: "apps de trabalho"; workPaused: "apps de trabalho pausados"; linuxApps: "apps linux"; appStore: "loja de apps"
+      pin: "adicionar à tela inicial"; info: "informações do app"; uninstall: "desinstalar"; remove: "remover"; edit: "editar"; voice: "editar por voz"; share: "compartilhar"
+      settings: "configurações"; turnOn: "ativar"; pause: "pausar"; installing: "instalando…"; installLinux: "instalar linux"
+      open: "abrir"; ask: "perguntar"; askInstallLinux: "perguntar a um agente · instalar linux"; askInstallAgent: "perguntar a um agente · instalar um"
+      askAgent: (bin, text) => "perguntar ao ${bin}: ${text}"
+    }
+    de {
+      folders: "Ordner"; backToApps: "‹ Alle Apps"; banks: "Banken und Finanzen"; shopping: "Einkaufen"
+      games: "Spiele"; education: "Bildung"; communication: "Kommunikation"; media: "Medien"
+      transport: "Karten und Verkehr"; health: "Gesundheit und Sport"; food: "Essen"; productivity: "Produktivität"
+      development: "Entwicklung"; utilities: "Werkzeuge"; other: "Weitere Apps"
+      personal: "persönlich"; work: "arbeit"; apps: "apps"; linux: "linux"; shortcuts: "verknüpfungen"; android: "android"
+      workApps: "arbeits-apps"; workPaused: "arbeits-apps pausiert"; linuxApps: "linux-apps"; appStore: "app-store"
+      pin: "zum startbildschirm hinzufügen"; info: "app-info"; uninstall: "deinstallieren"; remove: "entfernen"; edit: "bearbeiten"; voice: "per sprache bearbeiten"; share: "teilen"
+      settings: "einstellungen"; turnOn: "aktivieren"; pause: "pausieren"; installing: "wird installiert…"; installLinux: "linux installieren"
+      open: "öffnen"; ask: "fragen"; askInstallLinux: "einen agenten fragen · linux installieren"; askInstallAgent: "einen agenten fragen · einen installieren"
+      askAgent: (bin, text) => "${bin} fragen: ${text}"
+    }
+    zh {
+      folders: "文件夹"; backToApps: "‹ 所有应用"; banks: "银行与金融"; shopping: "购物"
+      games: "游戏"; education: "教育"; communication: "通信"; media: "媒体"
+      transport: "地图与交通"; health: "健康与运动"; food: "美食"; productivity: "效率"
+      development: "开发"; utilities: "工具"; other: "其他应用"
+      personal: "个人"; work: "工作"; apps: "应用"; linux: "linux"; shortcuts: "快捷方式"; android: "android"
+      workApps: "工作应用"; workPaused: "工作应用已暂停"; linuxApps: "linux 应用"; appStore: "应用商店"
+      pin: "添加到主屏幕"; info: "应用信息"; uninstall: "卸载"; remove: "移除"; edit: "编辑"; voice: "语音编辑"; share: "分享"
+      settings: "设置"; turnOn: "开启"; pause: "暂停"; installing: "正在安装…"; installLinux: "安装 linux"
+      open: "打开"; ask: "提问"; askInstallLinux: "问智能体 · 安装 linux"; askInstallAgent: "问智能体 · 先装一个"
+      askAgent: (bin, text) => "问 ${bin}：${text}"
+    }
+    ru {
+      folders: "Папки"; backToApps: "‹ Все приложения"
+      banks: "Банки и финансы"; shopping: "Покупки"; games: "Игры"; education: "Образование"
+      communication: "Общение"; media: "Медиа"; transport: "Карты и транспорт"; health: "Здоровье и спорт"
+      food: "Еда"; productivity: "Работа"; development: "Разработка"; utilities: "Утилиты"; other: "Другие приложения"
+      personal: "личные"; work: "рабочие"; apps: "приложения"; linux: "linux"; shortcuts: "ярлыки"; android: "android"
+      workApps: "рабочие приложения"; workPaused: "рабочие приложения приостановлены"; linuxApps: "приложения linux"; appStore: "магазин приложений"
+      pin: "добавить на главный экран"; info: "о приложении"; uninstall: "удалить"; remove: "убрать"; edit: "изменить"; voice: "изменить голосом"; share: "поделиться"
+      settings: "настройки"; turnOn: "включить"; pause: "приостановить"; installing: "установка…"; installLinux: "установить linux"
+      open: "открыть"; ask: "спросить"; askInstallLinux: "спросить агента · установить linux"; askInstallAgent: "спросить агента · установить агента"
+      askAgent: (bin, text) => "спросить ${bin}: ${text}"
+    }
+    ja {
+      folders: "フォルダ"; backToApps: "‹ すべてのアプリ"; banks: "銀行・金融"; shopping: "ショッピング"
+      games: "ゲーム"; education: "教育"; communication: "コミュニケーション"; media: "メディア"
+      transport: "地図・交通"; health: "健康・スポーツ"; food: "フード"; productivity: "仕事効率化"
+      development: "開発"; utilities: "ツール"; other: "その他のアプリ"
+      personal: "個人用"; work: "仕事用"; apps: "アプリ"; linux: "linux"; shortcuts: "ショートカット"; android: "android"
+      workApps: "仕事用アプリ"; workPaused: "仕事用アプリは一時停止中"; linuxApps: "linux アプリ"; appStore: "アプリストア"
+      pin: "ホームに追加"; info: "アプリ情報"; uninstall: "アンインストール"; remove: "削除"; edit: "編集"; voice: "音声で編集"; share: "共有"
+      settings: "設定"; turnOn: "オンにする"; pause: "一時停止"; installing: "インストール中…"; installLinux: "linux をインストール"
+      open: "開く"; ask: "聞く"; askInstallLinux: "エージェントに聞く · linux をインストール"; askInstallAgent: "エージェントに聞く · まずインストール"
+      askAgent: (bin, text) => "${bin} に聞く：${text}"
+    }
+    uk {
+      folders: "Папки"; backToApps: "‹ Усі застосунки"; banks: "Банки й фінанси"; shopping: "Покупки"
+      games: "Ігри"; education: "Освіта"; communication: "Спілкування"; media: "Медіа"
+      transport: "Карти й транспорт"; health: "Здоров’я і спорт"; food: "Їжа"; productivity: "Продуктивність"
+      development: "Розробка"; utilities: "Утиліти"; other: "Інші застосунки"
+      personal: "особисті"; work: "робочі"; apps: "додатки"; linux: "linux"; shortcuts: "ярлики"; android: "android"
+      workApps: "робочі додатки"; workPaused: "робочі додатки призупинено"; linuxApps: "додатки linux"; appStore: "магазин додатків"
+      pin: "додати на головний екран"; info: "про додаток"; uninstall: "видалити"; remove: "прибрати"; edit: "змінити"; voice: "змінити голосом"; share: "поділитися"
+      settings: "налаштування"; turnOn: "увімкнути"; pause: "призупинити"; installing: "встановлення…"; installLinux: "встановити linux"
+      open: "відкрити"; ask: "запитати"; askInstallLinux: "запитати агента · встановити linux"; askInstallAgent: "запитати агента · встановити агента"
+      askAgent: (bin, text) => "запитати ${bin}: ${text}"
+    }
+    fr {
+      folders: "Dossiers"; backToApps: "‹ Toutes les applis"; banks: "Banque et finances"; shopping: "Achats"
+      games: "Jeux"; education: "Éducation"; communication: "Communication"; media: "Médias"
+      transport: "Cartes et transports"; health: "Santé et sport"; food: "Alimentation"; productivity: "Productivité"
+      development: "Développement"; utilities: "Utilitaires"; other: "Autres applis"
+      personal: "perso"; work: "pro"; apps: "applis"; linux: "linux"; shortcuts: "raccourcis"; android: "android"
+      workApps: "applis pro"; workPaused: "applis pro en pause"; linuxApps: "applis linux"; appStore: "boutique d’applis"
+      pin: "ajouter à l’accueil"; info: "infos sur l’appli"; uninstall: "désinstaller"; remove: "retirer"; edit: "modifier"; voice: "modifier à la voix"; share: "partager"
+      settings: "paramètres"; turnOn: "activer"; pause: "mettre en pause"; installing: "installation…"; installLinux: "installer linux"
+      open: "ouvrir"; ask: "demander"; askInstallLinux: "demander à un agent · installer linux"; askInstallAgent: "demander à un agent · en installer un"
+      askAgent: (bin, text) => "demander à ${bin} : ${text}"
+    }
+    tr {
+      folders: "Klasörler"; backToApps: "‹ Tüm uygulamalar"; banks: "Banka ve finans"; shopping: "Alışveriş"
+      games: "Oyunlar"; education: "Eğitim"; communication: "İletişim"; media: "Medya"
+      transport: "Haritalar ve ulaşım"; health: "Sağlık ve spor"; food: "Yemek"; productivity: "Üretkenlik"
+      development: "Geliştirme"; utilities: "Araçlar"; other: "Diğer uygulamalar"
+      personal: "kişisel"; work: "iş"; apps: "uygulamalar"; linux: "linux"; shortcuts: "kısayollar"; android: "android"
+      workApps: "iş uygulamaları"; workPaused: "iş uygulamaları duraklatıldı"; linuxApps: "linux uygulamaları"; appStore: "uygulama mağazası"
+      pin: "ana ekrana ekle"; info: "uygulama bilgileri"; uninstall: "yüklemeyi kaldır"; remove: "kaldır"; edit: "düzenle"; voice: "sesle düzenle"; share: "paylaş"
+      settings: "ayarlar"; turnOn: "etkinleştir"; pause: "duraklat"; installing: "yükleniyor…"; installLinux: "linux’u yükle"
+      open: "aç"; ask: "sor"; askInstallLinux: "bir ajana sor · linux’u yükle"; askInstallAgent: "bir ajana sor · önce ajan yükle"
+      // Not "${bin}’a sor": the suffix follows the name's vowels.
+      askAgent: (bin, text) => "${bin} ile sor: ${text}"
+    }
+    it {
+      folders: "Cartelle"; backToApps: "‹ Tutte le app"; banks: "Banche e finanza"; shopping: "Acquisti"
+      games: "Giochi"; education: "Istruzione"; communication: "Comunicazione"; media: "Media"
+      transport: "Mappe e trasporti"; health: "Salute e sport"; food: "Cibo"; productivity: "Produttività"
+      development: "Sviluppo"; utilities: "Utilità"; other: "Altre app"
+      personal: "personali"; work: "lavoro"; apps: "app"; linux: "linux"; shortcuts: "scorciatoie"; android: "android"
+      workApps: "app di lavoro"; workPaused: "app di lavoro in pausa"; linuxApps: "app linux"; appStore: "store delle app"
+      pin: "aggiungi alla schermata home"; info: "informazioni app"; uninstall: "disinstalla"; remove: "rimuovi"; edit: "modifica"; voice: "modifica con la voce"; share: "condividi"
+      settings: "impostazioni"; turnOn: "attiva"; pause: "metti in pausa"; installing: "installazione…"; installLinux: "installa linux"
+      open: "apri"; ask: "chiedi"; askInstallLinux: "chiedi a un agente · installa linux"; askInstallAgent: "chiedi a un agente · installane uno"
+      askAgent: (bin, text) => "chiedi a ${bin}: ${text}"
+    }
+    vi {
+      folders: "Thư mục"; backToApps: "‹ Tất cả ứng dụng"; banks: "Ngân hàng và tài chính"; shopping: "Mua sắm"
+      games: "Trò chơi"; education: "Giáo dục"; communication: "Liên lạc"; media: "Truyền thông"
+      transport: "Bản đồ và giao thông"; health: "Sức khỏe và thể thao"; food: "Ẩm thực"; productivity: "Năng suất"
+      development: "Phát triển"; utilities: "Tiện ích"; other: "Ứng dụng khác"
+      personal: "cá nhân"; work: "công việc"; apps: "ứng dụng"; linux: "linux"; shortcuts: "lối tắt"; android: "android"
+      workApps: "ứng dụng công việc"; workPaused: "ứng dụng công việc đã tạm dừng"; linuxApps: "ứng dụng linux"; appStore: "cửa hàng ứng dụng"
+      pin: "thêm vào màn hình chính"; info: "thông tin ứng dụng"; uninstall: "gỡ cài đặt"; remove: "gỡ"; edit: "chỉnh sửa"; voice: "chỉnh sửa bằng giọng nói"; share: "chia sẻ"
+      settings: "cài đặt"; turnOn: "bật"; pause: "tạm dừng"; installing: "đang cài đặt…"; installLinux: "cài đặt linux"
+      open: "mở"; ask: "hỏi"; askInstallLinux: "hỏi tác nhân · cài đặt linux"; askInstallAgent: "hỏi tác nhân · cài một tác nhân"
+      askAgent: (bin, text) => "hỏi ${bin}: ${text}"
+    }
+    ar {
+      folders: "المجلدات"; backToApps: "› كل التطبيقات"; banks: "البنوك والمال"; shopping: "التسوق"
+      games: "الألعاب"; education: "التعليم"; communication: "التواصل"; media: "الوسائط"
+      transport: "الخرائط والنقل"; health: "الصحة والرياضة"; food: "الطعام"; productivity: "الإنتاجية"
+      development: "التطوير"; utilities: "الأدوات"; other: "تطبيقات أخرى"
+      personal: "شخصي"; work: "العمل"; apps: "التطبيقات"; linux: "linux"; shortcuts: "الاختصارات"; android: "android"
+      workApps: "تطبيقات العمل"; workPaused: "تطبيقات العمل متوقفة مؤقتا"; linuxApps: "تطبيقات linux"; appStore: "متجر التطبيقات"
+      pin: "إضافة إلى الشاشة الرئيسية"; info: "معلومات التطبيق"; uninstall: "إلغاء التثبيت"; remove: "إزالة"; edit: "تعديل"; voice: "تعديل بالصوت"; share: "مشاركة"
+      settings: "الإعدادات"; turnOn: "تفعيل"; pause: "إيقاف مؤقت"; installing: "جارٍ التثبيت…"; installLinux: "تثبيت linux"
+      open: "فتح"; ask: "اسأل"; askInstallLinux: "اسأل وكيلا · ثبّت linux"; askInstallAgent: "اسأل وكيلا · ثبّت واحدا"
+      askAgent: (bin, text) => "اسأل ${bin}: ${text}"
+    }
+    fa {
+      folders: "پوشه‌ها"; backToApps: "› همهٔ برنامه‌ها"; banks: "بانک و امور مالی"; shopping: "خرید"
+      games: "بازی"; education: "آموزش"; communication: "ارتباطات"; media: "رسانه"
+      transport: "نقشه و حمل‌ونقل"; health: "سلامت و ورزش"; food: "غذا"; productivity: "بهره‌وری"
+      development: "توسعه"; utilities: "ابزارها"; other: "سایر برنامه‌ها"
+      personal: "شخصی"; work: "کاری"; apps: "برنامه‌ها"; linux: "linux"; shortcuts: "میان‌برها"; android: "android"
+      workApps: "برنامه‌های کاری"; workPaused: "برنامه‌های کاری در مکث"; linuxApps: "برنامه‌های linux"; appStore: "فروشگاه برنامه"
+      pin: "افزودن به صفحه اصلی"; info: "اطلاعات برنامه"; uninstall: "حذف نصب"; remove: "برداشتن"; edit: "ویرایش"; voice: "ویرایش با صدا"; share: "هم‌رسانی"
+      settings: "تنظیمات"; turnOn: "روشن کردن"; pause: "مکث"; installing: "در حال نصب…"; installLinux: "نصب linux"
+      open: "باز کردن"; ask: "پرسیدن"; askInstallLinux: "از عامل بپرسید · نصب linux"; askInstallAgent: "از عامل بپرسید · نصب یک عامل"
+      askAgent: (bin, text) => "از ${bin} بپرسید: ${text}"
+    }
+  }
+  source d = android.drawer
+  source ag = android.agents
+  source exportedFolders = cmd(d.folders == null ? "python ~/.config/omalauncher/drawer-tools.py providers" : null) every 5s optional json
+  source cfg = file("~/.config/omalauncher/drawer-settings.json") json
+  let providers = d.folders ?? exportedFolders
+  state folder = null
+  when d.open == false { folder = null; menu = "" }
+  on d.homeSession { folder = null; menu = "" }
+  let horizontal = cfg.direction == "horizontal"
+  let sort = cfg.sort ?? "default"
+  let personal = tab == "personal"
+  // The app whose long-press menu is open, by key, and the shortcuts it offers: null while they load, and the menu
+  // waits for them, so it opens whole rather than growing.
+  state menu = ""
+  state menuShortcuts = null
+  state tab = "personal"
+  // The result picked with the arrow or Tab keys, -1 for the ask row; null follows the ranking.
+  state pick = null
+
+  // As the launcher's drawer fits them: a column for every 76 dp.
+  let cols = max(1, floor(((screenWidth ?? 400) - 24) / 76))
+  let typed = trim(query)
+  let searching = typed != ""
+  let mine = d.apps.filter(a => personal == (a.profile != "work"))
+  let folders = (len(providers ?? []) > 0 ? flatten([cfg.folders ?? [], providers.filter(f => any(cfg.widgetFolders ?? [], name => name == f.provider))]) : []).map(f => {
+    key: f.provider != null ? "widget:" + f.provider : "folder:" + f.name,
+    name: f.name,
+    cells: (f.apps ?? []).map(k => find(mine, a => a.key == k)).filter(a => a != null)
+  }).filter(f => personal || len(f.cells) > 0)
+  let activeFolder = find(folders, f => f.key == folder)
+  let position = cfg.folderPosition ?? "top"
+  let depth = clamp(floor(num(cfg.folderDepth ?? 1)), 1, 3)
+  let showFolders = len(folders) > 0 && activeFolder == null
+  let sideFolders = showFolders && (position == "left" || position == "right")
+  let topFolders = showFolders && !sideFolders
+  let folderCell = clamp(floor(((screenWidth ?? 400) - 112) / depth), 1, 76)
+  let sideWidth = depth * folderCell
+  let appCols = max(1, floor(((screenWidth ?? 400) - 24 - (sideFolders ? sideWidth + 8 : 0)) / 76))
+  let topDepth = min(depth, max(1, floor(((screenHeight ?? 600) - 245) / 92)))
+  let topRows = min(topDepth, len(folders))
+  let perColumn = clamp(floor(((screenHeight ?? 600) - 164 - (topFolders ? 30 + 92 * topRows : 0)) / 100), 1, 8)
+  let loose = mine.filter(a => !any(folders, f => any(f.cells, item => item.key == a.key)))
+  let ordered = sort == "name" ? loose.sortBy(a => lower(a.name)) :
+                sort == "recent" ? loose.sortBy(a => -(a.last ?? 0)) : loose
+  let store = personal && len(d.apps) > 0 ? [{store: true}] : []
+  // Android drawer keys contain the package before the slash. Match package names first,
+  // then labels for apps whose publisher does not use a recognizable package name.
+  let categoryRules = [
+    {id: "banks", pkg: "sberbank|tinkoff|alfabank|alfa.|vtb|gazprombank|raiffeisen|revolut|wise.|wise_|paypal|monobank|privatbank|tochka|yoomoney|wallet|finance|banking|binance|bybit", name: "банк|bank|т-банк|т банк|сбербанк|втб|альфа-банк|альфа банк|кошелек|кошелёк|wallet|юmoney|сбербизнес|финанс"},
+    {id: "shopping", pkg: "wildberries|ozon|aliexpress|avito|amazon.mshop|ebay|temu|shein|vinted|yandex.market|pinduoduo|taobao|1688|jd.app|megamarket|shopify|lenta.", name: "wildberries|ozon|озон|авито|aliexpress|1688|temu|sima-land|sima.land|мегамаркет|яндекс маркет|покупк|лента онлайн|amazon shopping"},
+    {id: "games", pkg: "supercell|roblox|mojang|playrix|king.candy|king.farm|riotgames|tencent.ig|mihoyo|hoyoverse|gameloft|electronicarts|netflix.ngp|playdigious|infinitefall|tomorrowcorporation|.game|.idle", name: "7 billion humans|1st food factory|brainspot|roblox|minecraft|brawl stars|clash royale|darkstar|idle|puzzle|шахмат|chess|sudoku|судоку|=game|=games"},
+    {id: "education", pkg: "duolingo|ichi2.anki|busuu|coursera|khanacademy|memrise|quizlet|udemy|lingualeo|clozemaster|stepik|kinnu|brilliant|study|dictionary", name: "duolingo|ankidroid|busuu|clozemaster|ai study|coursera|учеб|словар|переводчик|translator|khan academy|образован"},
+    {id: "communication", pkg: "whatsapp|telegram|messenger|discord|signal|viber|threema|wechat|vk.client|vkontakte|bitchat|snapchat|instagram|facebook|twitter|reddit|bluesky|linkedin|slack|teams", name: "whatsapp|telegram|телеграм|discord|bitchat|signal|viber|мы вместе|=мобайл|сообщения|контакты|messages|contacts|телефон|=phone"},
+    {id: "media", pkg: "youtube|spotify|yandex.music|apple.android.music|soundcloud|deezer|netflix|kinopoisk|tiktok|rutube|vlc|pocketcasts|shazam|camera|gallery|photos", name: "youtube|spotify|кино|музык|music|видео|video|подкаст|podcast|фото|camera|камера|галерея|capcut|snapseed|lightroom|just player"},
+    {id: "transport", pkg: "maps|mapswithme|organicmaps|navigation|yandex.taxi|yandex.yandexnavi|uber|bolt|aviasales|dublgis|2gis|citymapper|rzd|railway|5post|cdek|pochta", name: "2гис|maps|карты|авиасейлс|aviasales|такси|метро|поезда|путешеств|навигатор|5post|сдэк|почта россии"},
+    {id: "health", pkg: "strava|garmin|fitbit|health|fitness|workout|myfitnesspal|yazio|flo.period|hevy|nike.plus|zepp|adidas.runtastic", name: "здоров|фитнес|трениров|fitbit|strava|спорт|fitness|health|пульс|шагомер"},
+    {id: "food", pkg: "deliveryclub|eda.yandex|doordash|ubereats|deliveroo|dodo|burgerking|mcdonald|kfc|samokat|lavka|vkusvill|pyaterochka|magnit", name: "burger king|два берега|2 берега|самокат|лавка|вкусвилл|вкусно — и точка|вкусно и точка|додо|яндекс еда|еда|kfc|пятерочка|пятёрочка"},
+    {id: "development", pkg: "termux|github|gitlab|pydroid|droidscript|replit|codeeditor", name: "github|gitlab|termux|pydroid|=code|код редактор"},
+    {id: "productivity", pkg: "notion|todoist|evernote|obsidian|office|google.android.apps.docs|google.android.apps.drive|outlook|gmail|calendar|trello|openai|anthropic|copilot|perplexity|keep", name: "chatgpt|claude|copilot|календар|calendar|заметки|notes|почта|gmail|облако|документ|офис|notion"},
+    {id: "utilities", pkg: "bitwarden|authenticator|chrome|browser|firefox|brave|vpn|settings|calculator|clock|apk|appgallery|filemanager|bixby", name: "аутентификатор|authenticator|bitwarden|bixby|browser|браузер|chrome|brave|firefox|vpn|настройки|settings|калькулятор|calculator|часы|apk|appgallery|переключатель"}
+  ]
+  // Each capturing group corresponds to one category, in rule order.
+  let packagePattern = "^" + join(categoryRules.map(r =>
+    ".*?(" + replace(r.pkg, ".", "\\.") + ")"
+  ), "|^")
+  let labelPattern = "^" + join(categoryRules.map(r =>
+    "(" + join(split(r.name, "|").map(token =>
+      startsWith(token, "=") ? sub(token, 1) + "$" : ".*?" + replace(token, ".", "\\.")
+    ), "|") + ")"
+  ), "|^")
+  let categoryOverrides = {"лента онлайн": "shopping", "мобайл": "communication", "2 берега": "food", "mfc47": "other"}
+  let androidItems = sort != "kind" ? [] : loose.filter(a => a.kind == "android").map(a => {
+    app: a,
+    matches: match(lower(split(sub(a.key, 2), "/")[0]), packagePattern) ?? match(lower(a.name), labelPattern)
+  })
+  let categoryIndices = range(len(categoryRules))
+  let categoryIds = flatten([categoryRules.map(r => r.id), ["other"]])
+  let categorized = androidItems.map(entry => {
+    app: entry.app,
+    category: find(categoryIds, id => id == get(cfg.categories ?? {}, entry.app.key)) ?? find(categoryIds, id => id == entry.app.category) ?? get(categoryOverrides, lower(entry.app.name)) ??
+      get(categoryRules, find(categoryIndices, i => (entry.matches[i] ?? "") != ""), {}).id ?? "other"
+  }).sortBy(entry => lower(entry.app.name))
+  let categorySections = categoryIds.map(id => {
+    id: id,
+    title: get(str, id),
+    apps: categorized.filter(entry => entry.category == id).map(entry => entry.app)
+  })
+  let baseSections = personal ? [
+    {id: "apps", title: str.apps, apps: flatten([store, loose.filter(a => a.kind == "owl")])},
+    {id: "linux", title: str.linux, apps: loose.filter(a => a.kind == "linux"), offer: !linux},
+    {id: "shortcuts", title: str.shortcuts, apps: loose.filter(a => a.kind == "shortcut")}
+  ] : [
+    {id: "work", title: d.work.paused ? str.workPaused : str.workApps, apps: [], work: true},
+    {id: "shortcuts", title: str.shortcuts, apps: loose.filter(a => a.kind == "shortcut")}
+  ]
+  let grouped = personal ? flatten([categorySections, baseSections]) : flatten([baseSections, categorySections])
+  let main = sort == "kind" ? grouped : [
+    {id: "all", title: personal ? str.apps : (d.work.paused ? str.workPaused : str.workApps),
+     apps: flatten([store, ordered]), work: !personal, offer: personal && !linux}
+  ]
+  let sections = (activeFolder != null ? [
+    {id: activeFolder.key, title: activeFolder.name, apps: activeFolder.cells}
+  ] : main).filter(s => len(s.apps) > 0 || s.work || s.offer || activeFolder != null)
+  let rows = flatten(sections.map(s => flatten([
+    [{key: "h:" + s.id, heading: s}],
+    chunk(s.apps, appCols).map((cells, r) => {key: s.id + ":" + r, cells: cells})
+  ])))
+  // Every profile's apps match while typing, best first; the list runs up from the bar, so the best sits right above it.
+  let hits = searching ? rank(d.apps, typed) : []
+  let hitRows = chunk(hits, cols).map((cells, r) => {key: "q:" + r, start: r * cols, cells: cells})
+  // Enter opens the best match when it names an app well, as the bar does; anything else, a prompt of more lines among it, goes to the agent.
+  let opens = len(hits) > 0 && strongMatch(hits[0], typed)
+  // What Enter acts on: a result by its place in hits, or -1 for the ask row.
+  let chosen = pick ?? (opens ? 0 : -1)
+  let agent = ag.default
+  // With a keyboard: Up and Tab move the pick away from the bar, Down and Shift+Tab back; the ask row sits lowest.
+  onKey: {
+    if searching {
+      pick = clamp(chosen + (value == "up" || value == "tab" ? 1 : -1), -1, len(hits) - 1)
+    }
+  }
+
+  // Typing starts the pick over, at the best match.
+  on typed { pick = null }
+
+  // Near-opaque by default so the apps remain legible over home.
+  opacity: 1 - clamp(num(cfg.transparency ?? 3), 0, 100) / 100
+  keyboard: false
+  enter: searching ? (chosen >= 0 ? "▸ " + str.open : "⏎ " + str.ask) : ""
+  // An empty bar's Enter does nothing, as on home.
+  onSubmit: {
+    if searching {
+      folder = null
+      if chosen >= 0 {
+        open(hits[chosen].key)
+      } else if !linux {
+        launcher("linux")
+      } else {
+        ask(value)
+      }
+    }
+  }
+
+  // An app's icon as the drawer draws it: its own, its silhouette on a badge with monochrome icons, or its initials.
+  component AppIcon(a) {
+    Box {
+      size: 52
+      align: topEnd
+      Box {
+        size: 52
+        align: center
+        radius: 26 * corners
+        background: a.hasIcon && !d.monochrome ? transparent : surface
+        if a.hasIcon {
+          Image { src: a.icon; size: d.monochrome ? 36 : 52; tint: d.monochrome ? accent : null; label: a.label }
+        } else {
+          Text { text: a.initials; fontSize: 18; color: accent }
+        }
+      }
+      // The notification dot, on the edge of a round icon as stock launchers draw it.
+      if a.dot {
+        Box { size: 12; radius: 6; offset: [-2, 2]; background: accent; border: 2; borderColor: background }
+      }
+    }
+  }
+
+  component Cell(a, picked) {
+    Column {
+      weight: 1
+      align: center
+      gap: 6
+      padding: [4, 10]
+      radius: 16 * corners
+      border: picked ? 2 : 0
+      borderColor: accent
+      // Paused work apps show dimmed; opening one turns work apps back on.
+      opacity: a.paused ? 0.4 : 1
+      onTap: { folder = null; open(a.key) }
+      onLongPress: {
+        haptic()
+        menuShortcuts = null
+        menu = a.key
+        menuShortcuts = shortcuts(a.key)
+      }
+      AppIcon { a: a }
+      // Always two lines tall, so a row keeps its height whichever apps fill it.
+      Text { text: a.name; fontSize: 12; align: center; maxLines: 2; minLines: 2; fill: width }
+      Popup {
+        visible: menu == a.key && menuShortcuts != null
+        position: above
+        onDismiss: menu = ""
+        width: 200
+        gap: 0
+        // The app's shortcuts first, as stock launchers list them: tap to open, + to put one on home.
+        for s in menuShortcuts key s.key {
+          Row {
+            fill: width
+            align: center
+            gap: 10
+            padding: [12, 6]
+            onTap: { menu = ""; folder = null; open(s.key) }
+            Image { src: s.icon; size: 24; tint: d.monochrome ? accent : null; label: s.name }
+            Text { text: s.name; weight: 1; maxLines: 1 }
+            Text { text: "[+]"; color: accent; onTap: { menu = ""; folder = null; appAction("pin", s.key) } }
+          }
+        }
+        Spacer { visible: len(menuShortcuts) > 0; height: 1; fill: width; background: border }
+        for w in a.actions {
+          Text { text: get(str, w, w); fontSize: 15; fill: width; padding: [12, 12]; onTap: {
+            menu = ""
+            if w == "pin" || w == "info" || w == "edit" || w == "voice" { folder = null }
+            appAction(w, a.key)
+          } }
+        }
+      }
+    }
+  }
+
+  // The app store, before the apps it installs: the bag in the accent on the theme's surface, as the settings button
+  // draws its gear, shaped like the apps' icons.
+  component StoreCell() {
+    Column {
+      weight: 1
+      align: center
+      gap: 6
+      padding: [4, 10]
+      radius: 16 * corners
+      onTap: launcher("store:apps")
+      Box {
+        size: 52
+        radius: 12
+        background: surface
+        align: center
+        Image { src: bag; size: 34; tint: accent; label: str.appStore }
+      }
+      Text { text: str.appStore; fontSize: 12; align: center; maxLines: 2; minLines: 2; fill: width }
+    }
+  }
+
+  component Heading(section) {
+    Row {
+      fill: width
+      gap: 8
+      align: center
+      padding: [8, 8, 0, 4]
+      Text { text: section.title; color: muted; weight: 1; maxLines: 1 }
+      if section.work {
+        Text { text: "[" + (d.work.paused ? str.turnOn : str.pause) + "]"; color: accent; onTap: workApps("toggle") }
+      }
+      if section.offer {
+        Text { text: "[" + (d.linux == "installing" ? str.installing : str.installLinux) + "]"; color: accent; onTap: launcher("linux") }
+      }
+    }
+  }
+
+  component DrawerItem(item) {
+    if item.store == true {
+      StoreCell { }
+    } else if item.cells != null {
+      Column {
+        weight: 1
+        align: center
+        gap: 6
+        padding: [4, 10]
+        onTap: folder = item.key
+        Box {
+          size: 52
+          radius: 12 * corners
+          background: surface
+          align: center
+          if len(item.cells) > 0 {
+            Grid {
+              width: 40
+              columns: 2
+              gap: 2
+              for a in item.cells.take(4) key a.key {
+                if a.hasIcon {
+                  Image { src: a.icon; size: 18; tint: d.monochrome ? accent : null; label: a.name }
+                } else {
+                  Text { text: a.initials; fontSize: 9; align: center; color: accent }
+                }
+              }
+            }
+          } else {
+            Text { text: "▦"; color: accent; fontSize: 24; fill: width; align: center }
+          }
+        }
+        Text { text: item.name; fontSize: 12; align: center; maxLines: 2; minLines: 2; fill: width }
+      }
+    } else {
+      Cell { a: item; picked: false }
+    }
+  }
+
+  component AppList() {
+    if horizontal {
+      Row {
+        scroll: true
+        align: top
+        fill: true
+        gap: 12
+        for section in sections key section.id {
+          Column {
+            width: max(section.work || section.offer ? 246 : 122, 84 * ceil(len(section.apps) / perColumn))
+            gap: 0
+            Box {
+              width: section.work || section.offer ? 246 : min(240, max(122, 84 * ceil(len(section.apps) / perColumn)))
+              Heading { section: section }
+            }
+            Row {
+              gap: 0
+              align: top
+              for cells in chunk(section.apps, perColumn) {
+                Column {
+                  width: 84
+                  gap: 0
+                  for a in cells {
+                    Row { fill: width; DrawerItem { item: a } }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    } else {
+      Column {
+        lazy: true
+        fill: true
+        gap: 0
+        for row in rows key row.key {
+          if row.heading != null {
+            Heading { section: row.heading }
+          } else {
+            Row {
+              fill: width
+              gap: 0
+              for a in row.cells { DrawerItem { item: a } }
+              for n in range(0, appCols - len(row.cells)) { Spacer { weight: 1 } }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  component SideFolders() {
+    Column {
+      width: sideWidth
+      fill: height
+      gap: 0
+      Text { text: str.folders; color: muted; style: small; padding: [6, 4]; maxLines: 1 }
+      Column {
+        lazy: true
+        weight: 1
+        fill: width
+        gap: 0
+        for items in chunk(folders, depth) {
+          Row {
+            gap: 0
+            for item in items key item.key {
+              Row { width: folderCell; height: 92; DrawerItem { item: item } }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  component TopFolders() {
+    Column {
+      fill: width
+      gap: 0
+      Text { text: str.folders; color: muted; style: small; padding: [6, 4] }
+      Row {
+        fill: width
+        height: 92 * topRows
+        scroll: true
+        align: top
+        gap: 0
+        for items in chunk(folders, topDepth) {
+          Column {
+            width: 76
+            gap: 0
+            for item in items key item.key {
+              Row { fill: width; height: 92; DrawerItem { item: item } }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  Column {
+    gap: 0
+    padding: [12, 0]
+    Row {
+      align: center
+      padding: [0, 12, 0, 8]
+      gap: 0
+      // Typing searches every profile, so the tabs step aside.
+      for t in d.work != null && !searching ? ["personal", "work"] : [] {
+        Text { text: get(str, t); color: tab == t ? accent : muted; background: tab == t ? surface : transparent; radius: 18 * corners; padding: [14, 10]; onTap: { tab = t; folder = null } }
+      }
+      Spacer { weight: 1 }
+      Box {
+        size: 44
+        radius: 22 * corners
+        background: surface
+        align: center
+        onTap: { folder = null; launcher("settings") }
+        Image { src: gear; size: 22; tint: accent; label: str.settings }
+        Box { visible: d.updates > 0; align: topEnd; size: 44; padding: 8; Box { size: 8; radius: 4; background: red } }
+      }
+    }
+    if !searching {
+      if activeFolder != null {
+        Text { text: str.backToApps; color: accent; padding: [8, 10]; onTap: folder = null }
+      }
+      if topFolders { TopFolders { } }
+      Row {
+        fill: width
+        weight: 1
+        gap: 8
+        if sideFolders && position == "left" { SideFolders { } }
+        Box { weight: 1; fill: height; AppList { } }
+        if sideFolders && position == "right" { SideFolders { } }
+      }
+    }
+    Column {
+      visible: searching
+      lazy: true
+      reverse: true
+      weight: 1
+      fill: width
+      gap: 0
+      for row in hitRows key row.key {
+        Row {
+          fill: width
+          gap: 0
+          for a, i in row.cells { Cell { a: a; picked: row.start + i == chosen } }
+          for s in range(0, cols - len(row.cells)) { Spacer { weight: 1 } }
+        }
+      }
+    }
+    // The one line above the bar that sends what's typed to the agent; outlined when that's what Enter does.
+    Row {
+      visible: searching
+      fill: width
+      gap: 4
+      padding: [12, 10]
+      border: chosen == -1 ? 2 : 0
+      borderColor: accent
+      radius: 16 * corners
+      onTap: {
+        if !linux {
+          launcher("linux")
+        } else if agent == null {
+          launcher("agents")
+        } else {
+          ask(typed)
+        }
+      }
+      Text { text: "⏎"; color: chosen == -1 ? accent : muted }
+      Text {
+        text: !linux ? str.askInstallLinux : agent == null ? str.askInstallAgent : str.askAgent(agent.bin, typed)
+        color: chosen == -1 ? foreground : muted
+        maxLines: 1
+        weight: 1
+      }
+    }
+  }
+}

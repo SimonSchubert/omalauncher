@@ -85,7 +85,7 @@ A file holds declarations, then the nodes it shows:
   while a is null. Lists have `map`, `filter`, `sortBy` and the rest. Colors are the theme's names (`accent`,
   `foreground`, `muted`, `red`, ...), so widgets follow theme changes.
 - `meta { owl: 12 }` says which version of the language the file needs. Declare the highest it uses; without it,
-  it's 1. This launcher has 30.
+  it's 1. This launcher has 31.
 - Text is written in the language of whoever uses the widget. One meant for the store keeps its text in
   `strings { en { ... } id { ... } }` and shows `str.name`, the phone's language's (owl 16, see Text in more
   languages in docs/declarations.md).
@@ -110,6 +110,7 @@ sources and states it reads (`load`, `cpu`) declared there.
 | docs/apps.md | apps in the app drawer, and their icons |
 | docs/browser.md | a web page in a tile: `Browser`, and `web` to steer it |
 | docs/panels.md | panels a swipe opens, the app drawer among them |
+| docs/drawer-folders.md | publishing a widget folder to the app drawer |
 | docs/keybar.md | the terminal key bar over the keyboard |
 | docs/strip.md | the strip of recent apps above home's prompt bar |
 | docs/home.md | home's layout.toml, and reaching a running widget from scripts with `owl-send` |

@@ -37,6 +37,8 @@ import dev.omalauncher.widgets.lang.Compiler
 import dev.omalauncher.widgets.lang.Json
 import dev.omalauncher.widgets.lang.OwlKind
 import dev.omalauncher.widgets.lang.Program
+import dev.omalauncher.widgets.lang.Obj
+import dev.omalauncher.widgets.lang.Str
 import dev.omalauncher.widgets.lang.Source
 import dev.omalauncher.widgets.lang.phoneLanguage
 import dev.omalauncher.widgets.market.Shared
@@ -189,6 +191,13 @@ class WidgetEngine(
 
     val visible get() = started > 0
 
+    var homeSession by mutableIntStateOf(0)
+        private set
+
+    fun homePaused() {
+        homeSession++
+    }
+
     fun homeStarted() {
         started++
     }
@@ -242,7 +251,16 @@ class WidgetEngine(
 
     val appCloses = MutableSharedFlow<String>(extraBufferCapacity = 4)
 
-    fun apps(): List<WidgetSpec> = specs.filter { it.kind == OwlKind.App && it.program != null && !waitsForLinux(it) }
+    fun drawerFolders() = specs.filter { it.kind == OwlKind.Widget }.mapNotNull { spec ->
+        val file = spec.file.name
+        instances[file]?.drawerFolder()?.let { folder ->
+            Obj(folder.fields + ("provider" to Str(file)))
+        }
+    }
+
+    fun apps(): List<WidgetSpec> = specs.filter {
+        it.kind == OwlKind.App && it.file.name != DRAWER_SETTINGS_APP && it.program != null && !waitsForLinux(it)
+    }
 
     fun panels(): List<WidgetSpec> = specs.filter { it.kind == OwlKind.Panel && it.file.name != STOCK_DRAWER }
 
@@ -1044,6 +1062,7 @@ class WidgetEngine(
             for (name in assets.list("widgets/docs").orEmpty()) add(asset("widgets/docs/$name", File(dir, "docs/$name"), Policy.Owned))
             for (name in assets.list("widgets/examples").orEmpty()) add(asset("widgets/examples/$name", File(dir, "examples/$name"), Policy.Seeded))
             for (name in assets.list("widgets").orEmpty().filter { it.endsWith(".owl") }) add(asset("widgets/$name", File(dir, name), Policy.Seeded))
+            add(asset("drawer/custom.owl", File(dir, "drawer-custom.owl"), Policy.Seeded))
             add(asset("widgets/$DRAWER", File(dir, STOCK_DRAWER), Policy.Owned))
             add(asset("widgets/$KEYBAR", File(dir, STOCK_KEYBAR), Policy.Owned))
             add(asset("widgets/$STRIP", File(dir, STOCK_STRIP), Policy.Owned))
@@ -1052,7 +1071,8 @@ class WidgetEngine(
 
     /** Agents run in a project of their own read only their own global file, which points at the guide. */
     fun guestManaged(): List<Managed> =
-        listOf(Managed.text(File(proot.home, GUEST_GUIDE), Policy.Owned) { agentGuide(limits) }) +
+        listOf(Managed.asset(context, "drawer/drawer-tools.py", File(proot.home, ".config/omalauncher/drawer-tools.py"), Policy.Owned)) +
+            listOf(Managed.text(File(proot.home, GUEST_GUIDE), Policy.Owned) { agentGuide(limits) }) +
             listOf("AGENTS.md", "CLAUDE.md").map { Managed.text(File(proot.home, it), Policy.Seeded) { agentGuideCopy(limits) } } +
             AGENT_GLOBAL_FILES.map { Managed.text(File(proot.home, it), Policy.Seeded) { AGENT_GLOBAL_POINTER } } +
             listOf("owl-check", "owl-send").map { bin ->
@@ -1065,6 +1085,8 @@ class WidgetEngine(
         private const val SCREEN_SETTLE_MS = 3_000L
 
         private const val TERMINAL_ASSET = "45-terminal.owl"
+
+        const val DRAWER_SETTINGS_APP = "market-app-ghostonthe3rdfloor-drawer-settings.owl"
 
         const val DRAWER = "drawer.owl"
 

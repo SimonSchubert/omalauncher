@@ -37,6 +37,12 @@ the bar brings it back. For a drawer that's more for scrolling, `keyboard: false
 (owl 15) leaves it down: tap the prompt bar to search, and a hardware keyboard types into it as before. It's `true` or
 `false` in the file, not an expression; a panel from the top has no bar, so there it changes nothing.
 
+`source d = android.drawer` provides `d.open`, which is false while the app drawer is closed.
+Use `when d.open == false { folder = null }` to reset a folder view when the user leaves the drawer.
+The value of `d.homeSession` changes when home loses foreground, including when Android shows its
+recent apps. Use `on d.homeSession { folder = null }` to reset after an app switch even if the drawer
+never reported itself closed. Older launchers leave both fields null.
+
 A panel that animates with `time` can say how many frames a second it needs with `fps:`, as a widget does (owl 19,
 see docs/declarations.md).
 

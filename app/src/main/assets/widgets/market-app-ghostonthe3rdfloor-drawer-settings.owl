@@ -1,0 +1,654 @@
+app "drawer settings" {
+  meta { description: "Configure the app drawer layout, sorting, transparency and folders"; version: "1.2"; license: "MIT"; category: "system"; owl: 16 }
+  requires { pacman: ["bash", "coreutils", "python", "python-tomlkit"] }
+  strings {
+    en {
+      categoryButton: "Correct app categories"
+      categorySearch: "Find an Android app"
+      categoryAuto: "Automatic"
+      categoryEmpty: "No apps found."
+      positionHeading: "Folder position"
+      depthHeading: "Rows or columns of folders"
+      top: "Top"
+      left: "Left"
+      right: "Right"
+      folderWidgetCheck: "Checking for a folder widget…"
+      folderWidgetNeeded: "Install a folder widget to enable these options."
+      builtin: "Use the standard app drawer"
+      custom: "Use the customized app drawer"
+      modeChanged: "App drawer switched."
+      banks: "Banks and finance"; shopping: "Shopping"; games: "Games"; education: "Education"
+      communication: "Communication"; media: "Media"; transport: "Maps and travel"; health: "Health and fitness"
+      food: "Food"; productivity: "Productivity"; development: "Development"; utilities: "Utilities"; other: "Other apps"
+      title: "drawer settings"
+      save: "Save"
+      saving: "Saving…"
+      saveError: "Couldn’t save. Try again."
+      cancel: "Cancel"
+      done: "Done"
+      sortHeading: "Sort apps in the drawer"
+      sortDefault: "Default"
+      sortDrawer: "By type"
+      sortName: "name A–Z"
+      sortRecent: "recently used"
+      sortHelp: "Default uses the launcher’s order. By type groups Android apps by purpose. Unrecognized apps go under Other apps."
+      directionHeading: "Scrolling direction"
+      vertical: "Vertical"
+      horizontal: "Horizontal"
+      backgroundHeading: "Drawer background"
+      transparency: "Transparency"
+      transparencyHelp: "0% is solid; 100% leaves the wallpaper fully visible behind the drawer."
+      widgetFolders: "Folders from widgets"
+      foldersHeading: n => "Folders (${n})"
+      foldersHelp: "apps in a folder leave their old section"
+      foldersEmpty: "No folders yet. Make one below, then add apps to it."
+      appsCount: n => "${n} apps"
+      up: "↑"
+      down: "↓"
+      edit: "edit"
+      remove: "✕"
+      newFolderPlaceholder: "new folder name"
+      add: "[ add ]"
+      duplicate: "that folder already exists"
+      back: "[‹ folders]"
+      folderNamePlaceholder: "folder name"
+      rename: "[ rename ]"
+      appsHeading: n => "Apps in this folder (${n})"
+      deleteFolder: "delete folder"
+      findPlaceholder: "find an app to add"
+      clear: "[ clear ]"
+      checked: "[x]"
+      unchecked: "[ ]"
+    }
+    ru {
+      categoryButton: "Исправить категории приложений"
+      categorySearch: "Найти приложение Android"
+      categoryAuto: "Автоматически"
+      categoryEmpty: "Приложения не найдены."
+      positionHeading: "Положение папок"
+      depthHeading: "Количество рядов или колонок папок"
+      top: "Сверху"
+      left: "Слева"
+      right: "Справа"
+      folderWidgetCheck: "Проверка виджетов папок…"
+      folderWidgetNeeded: "Установите виджет папок, чтобы включить эти настройки."
+      builtin: "Вернуть стандартное меню приложений"
+      custom: "Включить настроенное меню приложений"
+      modeChanged: "Меню приложений переключено."
+      banks: "Банки и финансы"; shopping: "Покупки"; games: "Игры"; education: "Образование"
+      communication: "Общение"; media: "Медиа"; transport: "Карты и транспорт"; health: "Здоровье и спорт"
+      food: "Еда"; productivity: "Работа"; development: "Разработка"; utilities: "Утилиты"; other: "Другие приложения"
+      title: "Меню приложений"
+      save: "Сохранить"
+      saving: "Сохранение…"
+      saveError: "Не удалось сохранить. Попробуйте ещё раз."
+      cancel: "Отмена"
+      done: "Готово"
+      sortHeading: "Сортировка"
+      sortDefault: "По умолч."
+      sortDrawer: "По типу"
+      sortName: "А–Я"
+      sortRecent: "Недавние"
+      sortHelp: "По умолчанию используется порядок лаунчера. По типу — группировка по назначению. Нераспознанные приложения попадают в «Другие приложения»."
+      directionHeading: "Прокрутка"
+      vertical: "Вертикальная"
+      horizontal: "Горизонтальная"
+      backgroundHeading: "Фон меню"
+      transparency: "Прозрачность"
+      transparencyHelp: "0% — сплошной фон, 100% — видны обои."
+      widgetFolders: "Папки из виджетов"
+      foldersHeading: n => "Папки (${n})"
+      foldersHelp: "Приложения перемещаются в папки"
+      foldersEmpty: "Создайте папку и добавьте в неё приложения."
+      appsCount: n => "Приложений: ${n}"
+      up: "↑"
+      down: "↓"
+      edit: "Открыть"
+      remove: "✕"
+      checked: "[x]"
+      unchecked: "[ ]"
+      newFolderPlaceholder: "Имя новой папки"
+      add: "Создать"
+      duplicate: "Папка с таким именем уже есть"
+      back: "‹ Папки"
+      folderNamePlaceholder: "Имя папки"
+      rename: "Переименовать"
+      appsHeading: n => "В папке (${n})"
+      deleteFolder: "Удалить папку"
+      findPlaceholder: "Найти приложение"
+      clear: "Сбросить"
+    }
+  }
+  title: str.title
+  icon: """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><rect width="256" height="256" rx="56" fill="#24283B"/><path d="M44 84a16 16 0 0 1 16-16h48l18 22h70a16 16 0 0 1 16 16v14H44z" fill="currentColor"/><path d="M44 120h168v68a16 16 0 0 1-16 16H60a16 16 0 0 1-16-16z" fill="#7AA2F7"/><circle cx="182" cy="154" r="26" fill="#1A1B26"/><path d="M182 132v8m0 28v8m-22-22h8m28 0h8m-37-16 6 6m22 22 6 6m0-34-6 6m-22 22-6 6" stroke="#F4E3A1" stroke-width="8" stroke-linecap="round"/><circle cx="182" cy="154" r="9" fill="#F4E3A1"/></svg>"""
+
+  // drawer.owl watches this file for saved settings.
+  source raw = file("~/.config/omalauncher/drawer-settings.json") json
+  source d = android.drawer
+  source exportedFolders = cmd(d.folders == null ? "python ~/.config/omalauncher/drawer-tools.py providers" : null) every 5s json
+  source drawerMode = cmd("python ~/.config/omalauncher/drawer-tools.py mode") every 5s
+
+  let defaults = {sort: "default", folders: []}
+  state cfg = {sort: "default", folders: []}
+  state baseline = {sort: "default", folders: []}
+  state view = "main"
+  state active = 0
+  state newName = ""
+  state renameText = ""
+  state query = ""
+  state note = ""
+  source now = clock every 1s
+  state saveDeadline = 0
+  state modeDeadline = 0
+  state saving = false
+  state saved = null
+  state modeResult = null
+  state switching = false
+  state categoryApp = null
+  state saveFailed = false
+
+  let providers = d.folders ?? exportedFolders
+  let apps = d.apps ?? []
+  let folders = cfg.folders ?? []
+  let foldersEnabled = len(providers ?? []) > 0
+  let position = cfg.folderPosition ?? "top"
+  let depth = cfg.folderDepth ?? 1
+  let stock = drawerMode != "drawer-custom.owl"
+  let categories = cfg.categories ?? {}
+  let categoryIds = ["banks", "shopping", "games", "education", "communication", "media", "transport", "health", "food", "productivity", "development", "utilities", "other"]
+  let androidApps = apps.filter(a => a.kind == "android")
+  let appForCategory = find(androidApps, a => a.key == categoryApp)
+  let categoryApps = trim(query) == "" ? androidApps.sortBy(a => lower(a.name)) : rank(androidApps, trim(query))
+  let sort = cfg.sort ?? "default"
+  let direction = cfg.direction ?? "vertical"
+  let transparency = clamp(num(cfg.transparency ?? 3), 0, 100)
+  let activeFolder = folders[active] ?? {name: "", apps: []}
+  let activeApps = activeFolder.apps ?? []
+  let found = trim(query)
+  let visibleApps = found == "" ? apps : rank(apps, found)
+
+  on raw first {
+    if raw != null && raw.folders != null { cfg = raw; baseline = raw }
+  }
+  on raw {
+    if raw != null && raw.folders != null && toJson(cfg) == toJson(baseline) {
+      cfg = raw
+      baseline = raw
+    }
+  }
+  on view {
+    note = ""
+    if view == "folder" {
+      renameText = activeFolder.name
+      query = ""
+    }
+  }
+
+  back: true
+  onBack: if !saving {
+    if view == "category" { view = "categories" }
+    else if view != "main" { view = "main"; query = "" }
+    else {
+      cfg = raw ?? defaults
+      baseline = cfg
+      newName = ""
+      note = ""
+      saveFailed = false
+      close()
+    }
+  }
+
+  when saving && now >= saveDeadline {
+    saving = false
+    saveFailed = true
+  }
+  when switching && now >= modeDeadline {
+    switching = false
+    note = str.saveError
+  }
+
+  on modeResult {
+    if switching && modeResult != "pending" {
+      switching = false
+      refresh()
+      note = trim(modeResult ?? "") == "ok" ? str.modeChanged : str.saveError
+    }
+  }
+
+  on saved {
+    if saving && saved != "pending" {
+      saving = false
+      if trim(saved ?? "") == "ok" {
+        baseline = cfg
+        newName = ""
+        note = ""
+        close()
+      }
+      else { saveFailed = true }
+    }
+  }
+
+  let sectionTitles = {
+    en: ["App settings", "Folder settings"],
+    ru: ["Настройка приложений", "Настройка папок"],
+    ar: ["إعدادات التطبيقات", "إعدادات المجلدات"],
+    de: ["App-Einstellungen", "Ordnereinstellungen"],
+    es: ["Configuración de aplicaciones", "Configuración de carpetas"],
+    fa: ["تنظیمات برنامه‌ها", "تنظیمات پوشه‌ها"],
+    fr: ["Réglages des applications", "Réglages des dossiers"],
+    id: ["Pengaturan aplikasi", "Pengaturan folder"],
+    it: ["Impostazioni delle app", "Impostazioni delle cartelle"],
+    ja: ["アプリの設定", "フォルダの設定"],
+    pt: ["Configurações de aplicativos", "Configurações de pastas"],
+    tr: ["Uygulama ayarları", "Klasör ayarları"],
+    uk: ["Налаштування застосунків", "Налаштування папок"],
+    vi: ["Cài đặt ứng dụng", "Cài đặt thư mục"],
+    zh: ["应用设置", "文件夹设置"]
+  }
+  let sections = get(sectionTitles, lang(), sectionTitles.en)
+
+  component SectionTitle(heading) {
+    Column {
+      fill: width
+      gap: 6
+      Text { text: heading; style: title }
+      Spacer { fill: width; height: 1; background: border }
+    }
+  }
+
+  component Choice(labelText, selected) {
+    Text {
+      text: labelText
+      color: selected ? accent : muted
+      background: selected ? surface : transparent
+      radius: 8 * corners
+      align: center
+      padding: [8, 6]
+      fill: width
+    }
+  }
+
+  Column {
+    gap: 8
+    padding: [12, 0]
+    if view == "folder" {
+      Row {
+        fill: width
+        align: center
+        gap: 8
+        padding: [0, 8]
+        Text { text: str.back; color: accent; onTap: view = "main" }
+        Text { text: activeFolder.name; weight: 1; maxLines: 1 }
+      }
+    }
+    if view == "categories" || view == "category" {
+      Text {
+        text: view == "category" ? appForCategory.name : str.categoryButton
+        style: label
+        maxLines: 1
+      }
+    }
+    Column {
+      visible: !saving
+      scroll: true
+      weight: 1
+      fill: width
+      gap: 12
+
+      if view == "main" {
+        SectionTitle { heading: sections[0] }
+        Text { text: str.sortHeading; style: label }
+
+        Row {
+          fill: width
+          gap: 4
+          for s in [{id: "default", label: str.sortDefault}, {id: "kind", label: str.sortDrawer}, {id: "name", label: str.sortName}, {id: "recent", label: str.sortRecent}] key s.id {
+            Text {
+              text: sort == s.id ? "[${s.label}]" : s.label
+              color: sort == s.id ? accent : muted
+              align: center
+              maxLines: 2
+              padding: [10, 3]
+              radius: 8 * corners
+              background: sort == s.id ? surface : transparent
+              weight: 1
+              onTap: {
+                let next = merge(cfg, {sort: s.id})
+                cfg = next
+              }
+            }
+          }
+        }
+        Text { text: str.sortHelp; style: small; color: muted }
+
+        if sort == "kind" {
+          Button {
+            text: str.categoryButton
+            onTap: { query = ""; view = "categories" }
+          }
+        }
+
+        Text { text: str.directionHeading; style: label }
+        Row {
+          fill: width
+          for mode in ["vertical", "horizontal"] {
+            Text {
+              text: get(str, mode)
+              color: direction == mode ? accent : muted
+              background: direction == mode ? surface : transparent
+              radius: 8 * corners
+              align: center
+              padding: [8, 6]
+              weight: 1
+              onTap: {
+                let next = merge(cfg, {direction: mode})
+                cfg = next
+              }
+            }
+          }
+        }
+
+        Text { text: str.backgroundHeading; style: label }
+
+        Row {
+          fill: width
+          align: center
+          gap: 8
+          Text { text: str.transparency; maxLines: 1 }
+          Slider {
+            value: transparency
+            min: 0
+            max: 100
+            step: 1
+            live: true
+            weight: 1
+            color: accent
+            track: alpha(muted, 0.25)
+            onChange: {
+              let next = merge(cfg, {transparency: round(value)})
+              cfg = next
+            }
+          }
+          Text { text: "${round(transparency)}%"; width: 56; align: end; color: accent }
+        }
+        Text { text: str.transparencyHelp; style: small; color: muted }
+
+        SectionTitle { heading: sections[1] }
+        if !foldersEnabled {
+          Text { text: str.foldersHeading(len(folders)); style: label; color: muted }
+          Text { text: providers == null ? str.folderWidgetCheck : str.folderWidgetNeeded; color: muted }
+        } else {
+          Text { text: str.positionHeading; style: label }
+          Row {
+            fill: width
+            for placement in ["left", "top", "right"] {
+              Box {
+                weight: 1
+                onTap: cfg = merge(cfg, {folderPosition: placement})
+                Choice { labelText: get(str, placement); selected: position == placement }
+              }
+            }
+          }
+          Text { text: str.depthHeading; style: label }
+          Row {
+            fill: width
+            for n in [1, 2, 3] {
+              Box {
+                weight: 1
+                onTap: cfg = merge(cfg, {folderDepth: n})
+                Choice { labelText: str(n); selected: depth == n }
+              }
+            }
+          }
+
+          Row {
+            fill: width
+            align: center
+            Text { text: str.foldersHeading(len(folders)); style: label; weight: 1 }
+            Text { text: str.foldersHelp; style: small; color: muted }
+          }
+
+          Text { text: str.widgetFolders; style: label }
+          for external in providers key external.provider {
+            Row {
+              fill: width
+              onTap: {
+                let selected = cfg.widgetFolders ?? []
+                let next = any(selected, name => name == external.provider) ? selected.filter(name => name != external.provider) : flatten([selected, [external.provider]])
+                cfg = merge(cfg, {widgetFolders: next})
+              }
+              Text { text: any(cfg.widgetFolders ?? [], name => name == external.provider) ? str.checked : str.unchecked; color: accent }
+              Text { text: external.name; weight: 1 }
+              Text { text: str.appsCount(len(external.apps)); color: muted; style: small }
+            }
+          }
+          if len(folders) == 0 {
+            Text { text: str.foldersEmpty; color: muted; padding: [8, 0] }
+          }
+
+          for f, i in folders key f.name {
+            Row {
+              fill: width
+              align: center
+              gap: 4
+              padding: [8, 0]
+              Text { text: i > 0 ? str.up : " "; color: accent; width: 24; align: center; onTap: if i > 0 {
+                let nf = set(set(folders, i, folders[i - 1]), i - 1, folders[i])
+                let next = merge(cfg, {folders: nf})
+                cfg = next
+              } }
+              Text { text: i < len(folders) - 1 ? str.down : " "; color: accent; width: 24; align: center; onTap: if i < len(folders) - 1 {
+                let nf = set(set(folders, i, folders[i + 1]), i + 1, folders[i])
+                let next = merge(cfg, {folders: nf})
+                cfg = next
+              } }
+              Text { text: "${f.name ?? ""}"; weight: 1; maxLines: 1; onTap: { active = i; view = "folder" } }
+              Text { text: str.appsCount(len(f.apps ?? [])); style: small; color: muted }
+              Text { text: str.edit; color: accent; onTap: { active = i; view = "folder" } }
+              Text { text: str.remove; color: red; onTap: {
+                let next = merge(cfg, {folders: remove(folders, i)})
+                cfg = next
+                if active >= len(folders) - 1 { active = max(0, len(folders) - 2) }
+              } }
+            }
+          }
+
+          Row {
+            fill: width
+            align: center
+            gap: 8
+            Input {
+              text: newName
+              placeholder: str.newFolderPlaceholder
+              weight: 1
+              clear: true
+              onChange: newName = value
+              onSubmit: if trim(value) != "" {
+                let name = trim(value)
+                if any(folders, f => lower(f.name ?? "") == lower(name)) {
+                  note = str.duplicate
+                } else {
+                  let next = merge(cfg, {folders: flatten([folders, [{name: name, apps: []}]])})
+                  cfg = next
+                  newName = ""
+                  active = len(folders) - 1
+                  view = "folder"
+                }
+              }
+            }
+            Text { text: str.add; color: accent; onTap: if trim(newName) != "" {
+              let name = trim(newName)
+              if any(folders, f => lower(f.name ?? "") == lower(name)) {
+                note = str.duplicate
+              } else {
+                let next = merge(cfg, {folders: flatten([folders, [{name: name, apps: []}]])})
+                cfg = next
+                newName = ""
+                active = len(folders) - 1
+                view = "folder"
+              }
+            } }
+          }
+        }
+
+        Spacer { fill: width; height: 1; background: border }
+        Button {
+          text: stock ? str.custom : str.builtin
+          onTap: if !switching {
+            modeResult = "pending"
+            modeDeadline = now + 35
+            switching = true
+            modeResult = run("python ~/.config/omalauncher/drawer-tools.py " + (stock ? "custom" : "stock"))
+          }
+        }
+        if note != "" { Text { text: note; color: orange; style: small } }
+      } else if view == "categories" {
+        Input { text: query; placeholder: str.categorySearch; clear: true; onChange: query = value }
+        if len(categoryApps) == 0 { Text { text: str.categoryEmpty; color: muted } }
+        for a in categoryApps key a.key {
+          Row {
+            fill: width
+            align: center
+            padding: [8, 0]
+            onTap: { categoryApp = a.key; view = "category" }
+            if a.hasIcon { Image { src: a.icon; size: 28; label: a.label } }
+            Text { text: a.name; weight: 1; maxLines: 1 }
+            Text { text: get(str, get(categories, a.key) ?? "categoryAuto"); color: muted; style: small }
+          }
+        }
+      } else if view == "category" {
+        for id in flatten([["categoryAuto"], categoryIds]) {
+          Row {
+            fill: width
+            padding: [10, 4]
+            background: (get(categories, categoryApp) ?? "categoryAuto") == id ? surface : transparent
+            radius: 8 * corners
+            onTap: {
+              cfg = merge(cfg, {categories: id == "categoryAuto" ? remove(categories, categoryApp) : set(categories, categoryApp, id)})
+              view = "categories"
+            }
+            Text { text: get(str, id) }
+          }
+        }
+      } else {
+        Row {
+          fill: width
+          align: center
+          gap: 8
+          Input {
+            text: renameText
+            placeholder: str.folderNamePlaceholder
+            weight: 1
+            onChange: renameText = value
+            onSubmit: if trim(value) != "" {
+              let name = trim(value)
+              if any(folders, f => f.name != activeFolder.name && lower(f.name ?? "") == lower(name)) {
+                note = str.duplicate
+              } else {
+                let next = merge(cfg, {folders: set(folders, active, merge(activeFolder, {name: name}))})
+                cfg = next
+                note = ""
+              }
+            }
+          }
+          Text { text: str.rename; color: accent; onTap: if trim(renameText) != "" {
+            let name = trim(renameText)
+            if any(folders, f => f.name != activeFolder.name && lower(f.name ?? "") == lower(name)) {
+              note = str.duplicate
+            } else {
+              let next = merge(cfg, {folders: set(folders, active, merge(activeFolder, {name: name}))})
+              cfg = next
+              note = ""
+            }
+          } }
+        }
+
+        Row {
+          fill: width
+          align: center
+          Text { text: str.appsHeading(len(activeApps)); style: label; weight: 1 }
+          Text { text: str.deleteFolder; color: red; onTap: {
+            let next = merge(cfg, {folders: remove(folders, active)})
+            cfg = next
+            active = 0
+            view = "main"
+          } }
+        }
+
+        Row {
+          fill: width
+          align: center
+          Input {
+            text: query
+            placeholder: str.findPlaceholder
+            weight: 1
+            clear: true
+            onChange: query = value
+          }
+          Text { text: str.clear; color: muted; onTap: query = "" }
+        }
+        if note != "" { Text { text: note; color: orange; style: small } }
+
+        for a in visibleApps key a.key {
+          Row {
+            fill: width
+            align: center
+            gap: 8
+            padding: [6, 0]
+            Text {
+              text: any(activeApps, k => k == a.key) ? str.checked : str.unchecked
+              color: any(activeApps, k => k == a.key) ? accent : muted
+              width: 28
+              onTap: {
+                let inFolder = any(activeApps, k => k == a.key)
+                let newApps = inFolder ? activeApps.filter(k => k != a.key) : flatten([activeApps, [a.key]])
+                let next = merge(cfg, {folders: set(folders, active, merge(activeFolder, {apps: newApps}))})
+                cfg = next
+              }
+            }
+            if a.icon != null {
+              Image { src: a.icon; size: 24; label: a.name }
+            }
+            Text { text: a.name; weight: 1; maxLines: 1 }
+          }
+        }
+      }
+    }
+    if saveFailed {
+      Text { text: str.saveError; color: red; style: small }
+    }
+    Row {
+      fill: width
+      align: center
+      gap: 8
+      padding: [0, 8, 0, 12]
+      if view != "main" {
+        Spacer { weight: 1 }
+        Button { text: str.done; onTap: if view == "category" { view = "categories" } else { view = "main"; query = "" } }
+      } else {
+        Button {
+          text: str.cancel
+          onTap: if !saving {
+            cfg = raw ?? defaults
+            baseline = cfg
+            newName = ""
+            note = ""
+            saveFailed = false
+            close()
+          }
+        }
+        Spacer { weight: 1 }
+        Button {
+          text: saving ? str.saving : str.save
+          onTap: if !saving {
+            saveFailed = false
+            saved = "pending"
+            saveDeadline = now + 35
+            saving = true
+            saved = run("f=$HOME/.config/omalauncher/drawer-settings.json; t=$(mktemp \"$f.XXXXXX\") && printf '%s' ${sh(toJson(cfg))} > \"$t\" && mv \"$t\" \"$f\" && printf ok")
+          }
+        }
+      }
+    }
+  }
+}

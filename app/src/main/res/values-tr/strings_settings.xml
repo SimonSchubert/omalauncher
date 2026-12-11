@@ -10,6 +10,7 @@
         <item quantity="other">%1$d sayfa · sırala, düzenle, kaldır</item>
     </plurals>
     <string name="settings_gestures">hareketler</string>
+    <string name="settings_app_drawer">uygulama çekmecesi</string>
     <string name="settings_gestures_subtitle">yukarı: %1$s · aşağı: %2$s</string>
     <string name="settings_language">dil</string>
     <string name="settings_language_phone">telefonun dili</string>

@@ -10,6 +10,7 @@
         <item quantity="other">%1$d trang · sắp xếp, chỉnh sửa, gỡ</item>
     </plurals>
     <string name="settings_gestures">cử chỉ</string>
+    <string name="settings_app_drawer">ngăn ứng dụng</string>
     <!-- What swiping up and down on home open: a panel's name, or nothing. -->
     <string name="settings_gestures_subtitle">lên: %1$s · xuống: %2$s</string>
     <string name="settings_language">ngôn ngữ</string>
