@@ -41,7 +41,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerDefaults
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
@@ -686,9 +685,8 @@ internal fun HomeGrid(
             CompositionLocalProvider(LocalLongPressClaim provides claims) {
                 // Composing the page beyond, a face's shaders drawn with it, as a swipe started held up its first frames.
                 val homeCovered = LocalHomeCovered.current
-                val context = LocalContext.current
                 val curl = remember(pager) { PageCurlStage(pager) }
-                curl.on = pagesCurl(LauncherStyle.pageTurn, reducedMotion(context))
+                curl.on = pagesCurl(LauncherStyle.pageTurn, reducedMotion())
                 curl.isSpread = { index -> (slots.getOrNull(index)?.size ?: 1) == 2 }
                 curl.paper = Palette.background
                 curl.shadow = Palette.foreground
