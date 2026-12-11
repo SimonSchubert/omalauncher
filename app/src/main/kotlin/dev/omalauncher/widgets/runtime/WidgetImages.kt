@@ -50,6 +50,7 @@ internal class WidgetImages(
             return
         }
         shown.remove(src)
+        (images[src] as? WidgetImage.Animated)?.stopAll()
         waiting.remove(src)
         if (waiting.isEmpty()) return
         scope?.launch {
@@ -116,7 +117,7 @@ internal class WidgetImages(
         val gone = requests.filter(which)
         requests.removeAll(gone.toSet())
         for (src in gone) {
-            images.remove(src)
+            (images.remove(src) as? WidgetImage.Animated)?.stopAll()
             stamps.remove(src)
             used.remove(src)
         }
@@ -169,13 +170,18 @@ internal class WidgetImages(
                     if (file.length() >= MAX_FILE_BYTES) return null
                     val head = ByteArray(64)
                     val n = file.inputStream().use { it.read(head) }
-                    if (n <= 0 || !isSvg(head.copyOf(n))) return raster(decodeSampled(file, MAX_IMAGE_SIDE / 2, maxBytes = MAX_IMAGE_BYTES.toLong()))
+                    val prefix = if (n > 0) head.copyOf(n) else ByteArray(0)
+                    if (n <= 0 || !isSvg(prefix)) {
+                        if (isMaybeAnimated(prefix)) decodeAnimated(file, MAX_IMAGE_SIDE, MAX_IMAGE_BYTES.toLong())?.let { return it }
+                        return raster(decodeSampled(file, MAX_IMAGE_SIDE / 2, maxBytes = MAX_IMAGE_BYTES.toLong()))
+                    }
                     file.readBytes()
                 }
                 src.startsWith("https://") -> if (program.level < 8) return null else services.remoteFile(src)?.readBytes() ?: return null
                 else -> program.asset(src.removePrefix("asset:")) ?: return null
             }
         if (isSvg(bytes)) return if (bytes.size <= MAX_SVG_BYTES) decodeSvg(bytes)?.let { WidgetImage.Vector(it) } else null
+        if (isMaybeAnimated(bytes)) decodeAnimated(bytes, MAX_IMAGE_SIDE, MAX_IMAGE_BYTES.toLong())?.let { return it }
         val minSide = if (src.startsWith("https://")) MAX_IMAGE_SIDE / 2 else Int.MAX_VALUE
         return raster(decodeSampled(bytes, minSide, maxBytes = MAX_IMAGE_BYTES.toLong()))
     }

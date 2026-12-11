@@ -74,6 +74,7 @@ import dev.omalauncher.widgets.lang.num
 import dev.omalauncher.widgets.lang.text
 import dev.omalauncher.widgets.runtime.WidgetImage
 import dev.omalauncher.widgets.runtime.WidgetInstance
+import dev.omalauncher.widgets.runtime.drawAnimated
 import dev.omalauncher.widgets.runtime.drawPicture
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.asAndroidBitmap
@@ -605,6 +606,11 @@ private class Painter(
                             val tint = color?.let { c -> android.graphics.PorterDuffColorFilter(c, android.graphics.PorterDuff.Mode.SRC_IN) }
                             drawPicture(it.nativeCanvas, image, v[1].toFloat(), v[2].toFloat(), v[3].toFloat(), v[4].toFloat(), tint)
                         }
+                    is WidgetImage.Animated ->
+                        drawIntoCanvas {
+                            val tint = color?.let { c -> android.graphics.PorterDuffColorFilter(c, android.graphics.PorterDuff.Mode.SRC_IN) }
+                            drawAnimated(it.nativeCanvas, image, v[1].toFloat(), v[2].toFloat(), v[3].toFloat(), v[4].toFloat(), tint)
+                        }
                 }
                 return
             }
@@ -840,6 +846,7 @@ private class Textures(
         when (image) {
             is WidgetImage.Raster -> image.bitmap.asAndroidBitmap()
             is WidgetImage.Vector -> svgBitmap(image)
+            is WidgetImage.Animated -> animatedBitmap(image)
         }
 
     fun shader(bitmap: android.graphics.Bitmap): android.graphics.BitmapShader {
@@ -860,6 +867,13 @@ private class Textures(
         drawPicture(android.graphics.Canvas(bitmap), image, 0f, 0f, bitmap.width.toFloat(), bitmap.height.toFloat())
         if (svgs.size >= MAX_KEPT) svgs.clear()
         svgs[picture] = bitmap
+        return bitmap
+    }
+
+    private fun animatedBitmap(image: WidgetImage.Animated): android.graphics.Bitmap? {
+        if (image.width <= 0 || image.height <= 0) return null
+        val bitmap = createBitmap(image.width, image.height)
+        drawAnimated(android.graphics.Canvas(bitmap), image, 0f, 0f, bitmap.width.toFloat(), bitmap.height.toFloat())
         return bitmap
     }
 }
