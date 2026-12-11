@@ -19,7 +19,7 @@ The store needs:
 - values in commands passed through `sh()` (see Values in commands in docs/declarations.md)
 - nothing personal: no tokens, personal paths or hard-coded location
 - a higher `version` for each update
-- a file of at most 1 MB, and a widget with a `size:`
+- a file of at most 1.5 MB, and a widget with a `size:`
 - ideally a `preview.png` next to it: the one `owl-check` points to will do
 
 The repo's CI checks the rules and summarizes every command for the reviewer. Store installs go on

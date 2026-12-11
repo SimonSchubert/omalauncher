@@ -6,6 +6,9 @@ Dates are when the build was uploaded to Play.
 
 ## Unreleased
 
+- The store takes widgets, faces and apps up to 1.5 MB instead of 1 MB, and so does the
+  computer link's put.
+
 ## 1.19.0 (versionCode 55) – 2026-12-08
 
 - New terminal windows open in omaterminal, the launcher's own terminal, on new and existing installs;

@@ -839,7 +839,7 @@ class ComputerLink(
             now: Long,
         ) = now - added in 0..INVITE_SECONDS * 1000L
 
-        const val MAX_BYTES = 1_048_576L
+        const val MAX_BYTES = 1_572_864L
 
         /** Only ed25519 keys: all the plugin makes. */
         private val KEY = Regex("^ssh-ed25519 [A-Za-z0-9+/]+=*$")

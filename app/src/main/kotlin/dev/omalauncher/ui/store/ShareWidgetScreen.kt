@@ -215,7 +215,7 @@ fun ShareWidgetScreen(
 
 /**
  * The longest whole-widget link the share sheet and the clipboard get: both go through a binder transaction, which
- * fails past about 1 MB (two bytes a character), and a widget near [Review.MAX_BYTES] makes a link of ~400K.
+ * fails past about 1 MB (two bytes a character), and a widget near [Review.MAX_BYTES] makes a link of ~600K.
  */
 private const val MAX_SENT_LINK = 100_000
 
