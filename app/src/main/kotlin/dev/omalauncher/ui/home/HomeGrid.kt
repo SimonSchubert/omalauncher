@@ -251,6 +251,8 @@ internal class Arrange {
     }
 }
 
+internal fun pagesMadeEitherSide(swiping: Boolean) = if (swiping) 1 else 2
+
 @Composable
 internal fun HomeGrid(
     pager: PagerState,
@@ -697,7 +699,7 @@ internal fun HomeGrid(
                 HorizontalPager(
                     pager,
                     Modifier.fillMaxSize().then(curlOver),
-                    beyondViewportPageCount = if (pager.isScrollInProgress) 1 else 2,
+                    beyondViewportPageCount = pagesMadeEitherSide(swiping = pager.isScrollInProgress),
                     flingBehavior = if (curl.on) curlFling else flatFling,
                     key = { slots.getOrNull(it)?.first() ?: -it },
                     userScrollEnabled = !locked,

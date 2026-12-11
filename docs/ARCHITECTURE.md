@@ -77,9 +77,10 @@ a module folder; the OWL language is under
   running widget and its `android.*` sources); the language itself, its
   compiler (`lang/`) and the store's checks (`market/`) are in the `owl` module.
   A widget's state and sources live in its `WidgetInstance`, which runs while
-  its page or a neighbour is on screen, but the pager composes only the
-  current page: a node drawn in Kotlin loses its `remember` state when its
-  page is swiped away, and keeps anything lasting in the instance
+  its page or a neighbour is on screen, but the pager composes only the pages
+  near the current one (two either side at rest, one during a swipe): a node
+  drawn in Kotlin loses its `remember` state once its page is further away,
+  and keeps anything lasting in the instance
 - `theme/`: Omarchy themes, applied to the launcher and the guest
 - `upgrade/`: how installs follow app updates (see below)
 
@@ -96,6 +97,34 @@ the rest of the frame from the buffer on screen, which cost more than the
 drawing. `BufferDamage` keeps what each buffer missed while the others were
 drawn, and that is what gets repainted. Hidden windows get no frame callbacks, so their clients stop
 drawing.
+
+## Launcher performance
+
+These look like they could be simpler, and each was slower that way. Measure on
+a device with a release build before changing one.
+
+- **Home's pager** (`pagesMadeEitherSide`, `ui/home/HomeGrid.kt`) makes two
+  pages either side while home rests and one while a swipe moves. The count
+  starts from the pages showing, so with a fixed two a swipe's first frame also
+  made the page beyond the one coming in: 41-44 ms of main thread on a Pixel 10,
+  now 13-15.
+- **What `HomeGrid` is given** stays the same object between recompositions:
+  the double-tap action (`ui/home/Home.kt`) and the page curl's modifier are
+  remembered. A new one each time recomposes the whole grid, and restarts the
+  curl's finger tracking partway through a swipe.
+- **The drawer** (`DesktopScreen`, `ui/home/Launcher.kt`) stays composed after
+  its first opening, upright and in landscape, so both go through the same
+  `Column`. Building its list on each opening held a Galaxy Tab A8's first frame
+  for 120-220 ms.
+- **A `Shader` node** (`ShaderNode`, `widgets/render/Canvas.kt`) always has a
+  graphics layer. One that reads `time` redraws every frame, and without a layer
+  of its own so does everything around it. One that doesn't is kept in an
+  offscreen layer, so its pixels are computed again only when what it draws
+  from changes.
+- **The store's list** (`StoreList`, `ui/store/StoreScreen.kt`) takes what's
+  installed and what has updates from `derivedStateOf`. Asking
+  `installedVersion` for each entry while composing checks files on disk with
+  every key typed in the search.
 
 ## Browser tiles
 
