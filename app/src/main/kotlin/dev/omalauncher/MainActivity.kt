@@ -255,9 +255,9 @@ class MainActivity : ComponentActivity() {
         val manager = AppWidgetManager.getInstance(this)
         val providers = runCatching {
             manager.getInstalledProvidersForProfile(
-                AppWidgetProviderInfo.WIDGET_CATEGORY_HOME_SCREEN,
                 android.os.Process.myUserHandle(),
-            ).sortedBy { it.loadLabel(packageManager).toString().lowercase() }
+            ).filter { it.widgetCategory == 0 || it.widgetCategory and AppWidgetProviderInfo.WIDGET_CATEGORY_HOME_SCREEN != 0 }
+                .sortedBy { it.loadLabel(packageManager).toString().lowercase() }
         }.getOrDefault(emptyList())
         state.androidWidgetProviders = providers
     }

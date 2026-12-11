@@ -107,7 +107,7 @@ private fun WidgetProviderRow(info: AppWidgetProviderInfo, onClick: () -> Unit) 
         value = withContext(Dispatchers.IO) {
             val density = context.resources.displayMetrics.densityDpi
             val drawable = runCatching { info.loadPreviewImage(context, density) }.getOrNull()
-                ?: runCatching { info.loadIcon(context.packageManager) }.getOrNull()
+                ?: runCatching { info.loadIcon(context, density) }.getOrNull()
             runCatching { drawable?.toBitmap()?.asImageBitmap() }.getOrNull()
         }
     }
