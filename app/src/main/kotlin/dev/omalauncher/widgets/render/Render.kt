@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import android.os.Build
 import android.os.SystemClock
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -23,6 +24,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.absoluteOffset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -116,6 +118,8 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.Velocity
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupPositionProvider
 import androidx.compose.ui.window.PopupProperties
@@ -1240,27 +1244,59 @@ private fun PopupNode(
     env: Env,
     inst: WidgetInstance,
 ) {
-    val above = p.observe("position")?.toString() == "above"
-    val position = remember(above) { NextToAnchor(above) }
+    val placement = p.observe("position")?.toString()
     val framed = p.has("background") || p.has("border")
     val opened = LocalMenuOpened.current
     LaunchedEffect(Unit) { opened() }
+    val dismiss = { el.handlers["onDismiss"]?.run(env, emptyList()) ?: Unit }
+    val gap = (p.observe("gap")?.num() ?: 4.0).dp
+    val align =
+        when (p.observe("align")?.toString()) {
+            "center" -> Alignment.CenterHorizontally
+            "end" -> Alignment.End
+            else -> Alignment.Start
+        }
+    val cardMod =
+        (if (framed) mod else Modifier.frame(2.dp, Palette.accent, Palette.background).then(mod).then(if (p.has("padding")) Modifier else Modifier.padding(4.dp)))
+            .pointerInput(Unit) { detectTapGestures { } }
+            .holdsKeys()
+    if (placement == "center") {
+        Dialog(
+            onDismissRequest = dismiss,
+            properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false),
+        ) {
+            OwnDirection(inst.program.rtl) {
+                Box(
+                    Modifier
+                        .fillMaxSize()
+                        .clickable(
+                            indication = null,
+                            interactionSource = remember { MutableInteractionSource() },
+                            onClick = dismiss,
+                        )
+                        .imePadding(),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Column(
+                        cardMod,
+                        verticalArrangement = Arrangement.spacedBy(gap),
+                        horizontalAlignment = align,
+                    ) { Nodes(el.children, env, inst, this) }
+                }
+            }
+        }
+        return
+    }
+    val position = remember(placement) { NextToAnchor(placement == "above") }
     Popup(
         popupPositionProvider = position,
-        onDismissRequest = { el.handlers["onDismiss"]?.run(env, emptyList()) },
+        onDismissRequest = dismiss,
         properties = PopupProperties(focusable = true),
     ) {
-        val gap = (p.observe("gap")?.num() ?: 4.0).dp
-        val align =
-            when (p.observe("align")?.toString()) {
-                "center" -> Alignment.CenterHorizontally
-                "end" -> Alignment.End
-                else -> Alignment.Start
-            }
         // Android lays out a popup's window left to right whatever the widget runs.
         OwnDirection(inst.program.rtl) {
             Column(
-                (if (framed) mod else Modifier.frame(2.dp, Palette.accent, Palette.background).then(mod).then(if (p.has("padding")) Modifier else Modifier.padding(4.dp))).holdsKeys(),
+                cardMod,
                 verticalArrangement = Arrangement.spacedBy(gap),
                 horizontalAlignment = align,
             ) { Nodes(el.children, env, inst, this) }

@@ -49,3 +49,4 @@ higher than the file needs only shuts out older launchers: a store widget at the
 - **28**: 4000 drawing calls per frame and 64 images on show at once, where launchers before it stop at 2000 and 32 (see Limits in README.md); no new names
 - **29**: Input's `font`, `android.calls` and `calls`; `x = paste()`, the clipboard's text; `android.sms` and `sms`
 - **30**: `launcher("lock")`, which locks the screen (the launcher from GitHub and F-Droid) and older launchers ignore
+- **31**: `Popup`'s `position: center` to center a popup on the screen

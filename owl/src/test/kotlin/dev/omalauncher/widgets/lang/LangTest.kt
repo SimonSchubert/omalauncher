@@ -1201,6 +1201,9 @@ class LangTest {
         assertTrue(compileError(ok.replace("owl: 10", "owl: 9")).contains("Popup needs owl 10"))
         assertTrue(compileError(ok.replace("; onDismiss: open = false", "")).contains("a Popup needs onDismiss"))
         assertTrue(compileError("widget {\n meta { owl: 10 }\n Text { text: 1; onDismiss: refresh() } }").contains("onDismiss only works on Popup"))
+        val centered = "widget {\n meta { owl: 31 }\n state open = false\n Box { Text { text: \"x\"; onTap: open = true }\n Popup { visible: open; position: center; onDismiss: open = false\n Text { text: \"y\" } } } }"
+        Compiler.compile(centered)
+        assertTrue(compileError(centered.replace("owl: 31", "owl: 30")).contains("Popup's position: center needs owl 31"))
     }
 
     @Test fun recentAppsOpenAndAgentsAsk() {

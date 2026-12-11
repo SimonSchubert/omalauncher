@@ -53,7 +53,7 @@ internal val ENUMS =
         "font" to setOf("mono", "sans", "serif", "icon"),
         "fill" to setOf("width", "height"),
         "cap" to setOf("round", "butt", "square"),
-        "position" to setOf("above", "below"),
+        "position" to setOf("above", "below", "center"),
         "drag" to setOf("horizontal", "vertical"),
     )
 
@@ -140,7 +140,8 @@ internal val SINCE =
         listOf("android.calls", "calls").associateWith { 29 } +
         mapOf("paste" to 29) +
         listOf("android.sms", "sms").associateWith { 29 } +
-        mapOf("launcher(\"lock\")" to 30)
+        mapOf("launcher(\"lock\")" to 30) +
+        mapOf(POPUP_CENTER to 31)
 
 internal const val RTL_LEVEL = 27
 
@@ -161,6 +162,8 @@ internal const val VOLUME_STREAM = "volume(…, stream)"
 internal const val TORCH_LEVEL = "torch(level)"
 
 internal const val HAPTIC_STRENGTH = "haptic(strength)"
+
+internal const val POPUP_CENTER = "Popup's position: center"
 
 internal val VOLUME_STREAMS = setOf("media", "ring", "notification", "alarm")
 
