@@ -113,6 +113,7 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.focus.onFocusChanged
 import dev.omalauncher.ui.activateKeys
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
@@ -517,6 +518,8 @@ private fun LazyNodes(
             !constraints.hasBoundedHeight && columns == null ->
                 Column(verticalArrangement = arrangement, horizontalAlignment = alignment) { Nodes(nodes, env, inst, this) }
             !constraints.hasBoundedHeight -> Grid(Modifier, columns!!, gap) { Nodes(nodes, env, inst, null) }
+            columns != null && !constraints.hasBoundedWidth ->
+                Grid(Modifier.scrolls(rememberScrollState()), columns, gap) { Nodes(nodes, env, inst, null) }
             columns == null ->
                 LazyColumn(state = listState, verticalArrangement = arrangement, horizontalAlignment = alignment, reverseLayout = reverse) {
                     slices.forEachIndexed { at, slice ->
@@ -828,6 +831,24 @@ private fun Modifier.scrolls(
 
 /** Small enough to fit a Constraints next to any screen's other side. */
 private const val UNBOUNDED_PX = 1 shl 17
+
+internal fun gridCell(
+    maxWidth: Int,
+    windowWidth: Int,
+    columns: Int,
+    gap: Int,
+): Int {
+    val room = if (maxWidth != Constraints.Infinity) maxWidth else windowWidth.takeIf { it > 0 } ?: UNBOUNDED_PX
+    return ((room.coerceAtMost(UNBOUNDED_PX) - gap * (columns - 1)) / columns).coerceAtLeast(0)
+}
+
+internal fun gridWidth(
+    minWidth: Int,
+    maxWidth: Int,
+    columns: Int,
+    gap: Int,
+    cell: Int,
+): Int = if (maxWidth == Constraints.Infinity) (cell * columns + gap * (columns - 1)).coerceAtMost(UNBOUNDED_PX).coerceAtLeast(minWidth) else maxWidth
 
 private fun padding(v: Value?): PaddingValues? {
     val n = v?.num()
@@ -1409,14 +1430,16 @@ private fun Grid(
     gap: androidx.compose.ui.unit.Dp,
     content: @Composable () -> Unit,
 ) {
+    val windowWidth = LocalWindowInfo.current.containerSize.width
     Layout(content, modifier) { measurables, constraints ->
         val g = gap.roundToPx()
-        val cell = ((constraints.maxWidth - g * (columns - 1)) / columns).coerceAtLeast(0)
-        val placeables = measurables.map { it.measure(Constraints(0, cell, 0, Constraints.Infinity)) }
+        val cell = gridCell(constraints.maxWidth, windowWidth, columns, g)
+        val placeables = measurables.map { it.measure(Constraints.fitPrioritizingWidth(0, cell, 0, Constraints.Infinity)) }
+        val width = gridWidth(constraints.minWidth, constraints.maxWidth, columns, g, cell)
         val rows = placeables.chunked(columns)
         val heights = rows.map { r -> r.maxOf { it.height } }
         val height = (heights.sum() + g * (rows.size - 1).coerceAtLeast(0)).coerceIn(constraints.minHeight, constraints.maxHeight)
-        layout(constraints.maxWidth, height) {
+        layout(width, height) {
             var y = 0
             rows.forEachIndexed { ri, r ->
                 r.forEachIndexed { ci, pl -> pl.placeRelative(ci * (cell + g), y) }
