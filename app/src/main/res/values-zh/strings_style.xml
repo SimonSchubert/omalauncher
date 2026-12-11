@@ -170,4 +170,7 @@
     <string name="gestures_share">分享</string>
     <string name="gestures_app_drawer">应用抽屉</string>
     <string name="style_terminal_splash">启动动画</string>
+    <string name="style_page_turn">翻页效果</string>
+    <string name="style_page_turn_flat">平铺</string>
+    <string name="style_page_turn_curl">卷页</string>
 </resources>

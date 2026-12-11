@@ -174,4 +174,7 @@
     <string name="gestures_share">compartilhar</string>
     <string name="gestures_app_drawer">gaveta de apps</string>
     <string name="style_terminal_splash">animação de abertura</string>
+    <string name="style_page_turn">virar página</string>
+    <string name="style_page_turn_flat">plano</string>
+    <string name="style_page_turn_curl">curva</string>
 </resources>

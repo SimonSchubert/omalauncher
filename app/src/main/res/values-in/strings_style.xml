@@ -170,4 +170,7 @@
     <string name="gestures_share">bagikan</string>
     <string name="gestures_app_drawer">laci aplikasi</string>
     <string name="style_terminal_splash">animasi pembuka</string>
+    <string name="style_page_turn">balik halaman</string>
+    <string name="style_page_turn_flat">datar</string>
+    <string name="style_page_turn_curl">gulung</string>
 </resources>

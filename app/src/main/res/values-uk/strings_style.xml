@@ -176,4 +176,7 @@
     <string name="gestures_share">поділитися</string>
     <string name="gestures_app_drawer">список додатків</string>
     <string name="style_terminal_splash">анімація запуску</string>
+    <string name="style_page_turn">перегортання</string>
+    <string name="style_page_turn_flat">рівне</string>
+    <string name="style_page_turn_curl">згин</string>
 </resources>

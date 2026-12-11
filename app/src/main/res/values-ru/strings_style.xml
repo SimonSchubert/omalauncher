@@ -176,4 +176,7 @@
     <string name="gestures_share">поделиться</string>
     <string name="gestures_app_drawer">список приложений</string>
     <string name="style_terminal_splash">анимация запуска</string>
+    <string name="style_page_turn">перелистывание</string>
+    <string name="style_page_turn_flat">обычное</string>
+    <string name="style_page_turn_curl">изгиб</string>
 </resources>

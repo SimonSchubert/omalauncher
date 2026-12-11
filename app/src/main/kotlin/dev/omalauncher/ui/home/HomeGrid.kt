@@ -40,6 +40,8 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.PagerDefaults
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
@@ -684,13 +686,29 @@ internal fun HomeGrid(
             CompositionLocalProvider(LocalLongPressClaim provides claims) {
                 // Composing the page beyond, a face's shaders drawn with it, as a swipe started held up its first frames.
                 val homeCovered = LocalHomeCovered.current
-                HorizontalPager(pager, Modifier.fillMaxSize(), beyondViewportPageCount = 2, key = { slots.getOrNull(it)?.first() ?: -it }, userScrollEnabled = !locked) { slot ->
+                val context = LocalContext.current
+                val curl = remember(pager) { PageCurlStage(pager) }
+                curl.on = pagesCurl(LauncherStyle.pageTurn, reducedMotion(context))
+                curl.isSpread = { index -> (slots.getOrNull(index)?.size ?: 1) == 2 }
+                curl.paper = Palette.background
+                curl.shadow = Palette.foreground
+                LaunchedEffect(curl) { curl.run() }
+                val flatFling = PagerDefaults.flingBehavior(pager)
+                val curlFling = remember(curl, flatFling) { CurlFling(curl, flatFling) }
+                HorizontalPager(
+                    pager,
+                    Modifier.fillMaxSize().then(curl.over()),
+                    beyondViewportPageCount = 2,
+                    flingBehavior = if (curl.on) curlFling else flatFling,
+                    key = { slots.getOrNull(it)?.first() ?: -it },
+                    userScrollEnabled = !locked,
+                ) { slot ->
                     val shown = pagesAt(slot, slots)
                     val g = gridFor(shown, grid to wide)
                     val covered = remember(homeCovered, pager, slot) { { homeCovered() || pager.layoutInfo.visiblePagesInfo.none { it.index == slot } } }
                     CompositionLocalProvider(LocalHomeCovered provides covered) {
                         // Compose sent the first arrow on home to the first page made, which needn't be the one showing.
-                        Row(Modifier.fillMaxSize().focusProperties { onEnter = { if (slot != pager.currentPage) cancelFocusChange() } }.focusGroup()) {
+                        Row(Modifier.fillMaxSize().then(curl.slot(slot)).focusProperties { onEnter = { if (slot != pager.currentPage) cancelFocusChange() } }.focusGroup()) {
                             for (page in shown) {
                                 Box(Modifier.width(with(density) { g.width.toDp() }).fillMaxHeight()) {
                                     TiledPage(page, itemsOn(page), layout, g, arrange, selected, tile, actions, onNoRoom, feed, invite)

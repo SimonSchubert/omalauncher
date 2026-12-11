@@ -172,4 +172,7 @@
     <string name="gestures_share">paylaş</string>
     <string name="gestures_app_drawer">uygulama çekmecesi</string>
     <string name="style_terminal_splash">açılış animasyonu</string>
+    <string name="style_page_turn">sayfa çevirme</string>
+    <string name="style_page_turn_flat">düz</string>
+    <string name="style_page_turn_curl">kıvrımlı</string>
 </resources>
