@@ -32,6 +32,10 @@
     <string name="store_tab">%1$s %2$d</string>
     <string name="store_tab_updates">%1$s %2$d · %3$d↑</string>
 
+    <string name="store_sort_listed">terdaftar</string>
+    <string name="store_sort_newest">terbaru</string>
+    <string name="store_sort_rating">rating</string>
+    <string name="store_filter_no_linux">tidak perlu Linux</string>
     <string name="store_builtin">bawaan</string>
 
     <string name="store_terminal">terminal</string>
@@ -44,6 +48,7 @@
     <string name="store_loading">memuat…</string>
     <string name="store_empty">belum ada %1$s</string>
     <string name="store_no_new">tidak ada %1$s baru</string>
+    <string name="store_no_linux_matches">tidak ada widget di sini yang berfungsi tanpa Linux</string>
     <string name="store_none_installed">belum ada %1$s yang diinstal dari toko</string>
     <string name="store_no_match">tidak ada yang cocok dengan \"%1$s\"</string>
 

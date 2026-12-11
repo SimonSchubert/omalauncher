@@ -127,6 +127,7 @@ fun StoreScreen(
     val marketRatings = remember(market.entries) { StoreRating.byEntry(market.entries) }
     val faceRatings = remember(faces?.entries) { faces?.let { StoreRating.byEntry(it.entries) }.orEmpty() }
     val ratingsOf = { l: Listed -> (if (l.market === faces) faceRatings else marketRatings)[l.e.id].orEmpty() }
+    val averageRating = { l: Listed -> StoreRating.average(ratingsOf(l).values) }
     val scope = rememberCoroutineScope()
     var open by remember { mutableStateOf<Pair<OwlKind, String>?>(null) }
     var message by remember { mutableStateOf<StoreMessage?>(null) }
@@ -163,7 +164,7 @@ fun StoreScreen(
         ) {
             BoxWithConstraints {
                 val paneWidth = (maxWidth * 0.42f).coerceIn(340.dp, 520.dp)
-                val picked = if (wide) detail ?: shownEntries(market, faces, filter).firstOrNull() else detail
+                val picked = if (wide) detail ?: shownEntries(market, faces, filter, averageRating).firstOrNull() else detail
                 val select = { l: Listed ->
                     open = l.market.kind to l.e.id
                     message = null
@@ -314,8 +315,46 @@ private fun StoreSwitch(
 private class StoreFilter {
     var query by mutableStateOf("")
     var tab by mutableStateOf(ALL)
+    var sort by mutableStateOf(StoreSort.LISTED)
+    var noLinux by mutableStateOf(false)
     val grid = LazyGridState()
 }
+
+internal enum class StoreSort {
+    LISTED,
+    NEWEST,
+    RATING,
+}
+
+internal fun <T> sortStoreEntries(
+    entries: List<T>,
+    sort: StoreSort,
+    added: (T) -> String?,
+    rating: (T) -> Double?,
+    name: (T) -> String,
+): List<T> =
+    when (sort) {
+        StoreSort.LISTED -> entries
+        StoreSort.NEWEST ->
+            entries.sortedWith { a, b ->
+                compareDescendingNullable(added(a), added(b)).takeIf { it != 0 } ?: name(a).compareTo(name(b))
+            }
+        StoreSort.RATING ->
+            entries.sortedWith { a, b ->
+                compareDescendingNullable(rating(a), rating(b)).takeIf { it != 0 } ?: name(a).compareTo(name(b))
+            }
+    }
+
+private fun <T : Comparable<T>> compareDescendingNullable(
+    a: T?,
+    b: T?,
+): Int =
+    when {
+        a == null && b == null -> 0
+        a == null -> 1
+        b == null -> -1
+        else -> b.compareTo(a)
+    }
 
 private data class Listed(
     val market: Market,
@@ -365,7 +404,7 @@ private fun StoreList(
         val featuring = apps && filter.tab == ALL && q.isEmpty()
         val notInstalled = { l: Listed -> l.market.installedVersion(l.e) == null }
         val featured = if (featuring) all.filter { it.e.supported && notInstalled(it) }.take(FEATURED) else emptyList()
-        val shown = shownEntries(market, faces, filter).filter { !featuring || notInstalled(it) } - featured.toSet()
+        val shown = shownEntries(market, faces, filter, starsOf).filter { !featuring || notInstalled(it) } - featured.toSet()
         val updates = installed.count { it.market.hasUpdate(it.e) }
         val loading = market.loading || faces?.loading == true
         val error = market.error ?: faces?.error
@@ -376,6 +415,18 @@ private fun StoreList(
             for ((name, n) in tabs) {
                 val label = if (name == INSTALLED && updates > 0) stringResource(R.string.store_tab_updates, tabName(name), n, updates) else stringResource(R.string.store_tab, tabName(name), n)
                 Chip(label, selected = filter.tab == name, highlight = name == FULL_SCREEN) { filter.tab = name }
+            }
+        }
+        if (!apps) {
+            Spacer(Modifier.height(8.dp))
+            Row(
+                Modifier.bleed(PanelPadding).horizontalScroll(rememberScrollState()).padding(horizontal = PanelPadding),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                Chip(stringResource(R.string.store_sort_listed), selected = filter.sort == StoreSort.LISTED) { filter.sort = StoreSort.LISTED }
+                Chip(stringResource(R.string.store_sort_newest), selected = filter.sort == StoreSort.NEWEST) { filter.sort = StoreSort.NEWEST }
+                Chip(stringResource(R.string.store_sort_rating), selected = filter.sort == StoreSort.RATING) { filter.sort = StoreSort.RATING }
+                Chip(stringResource(R.string.store_filter_no_linux), selected = filter.noLinux) { filter.noLinux = !filter.noLinux }
             }
         }
         Spacer(Modifier.height(10.dp))
@@ -444,6 +495,7 @@ private fun StoreList(
                         shown.isEmpty() && q.isEmpty() && filter.tab == FULL_SCREEN ->
                             faces?.error?.let { BasicText(it.resolve(), style = Mono.copy(color = Palette.red)) }
                                 ?: BasicText(stringResource(R.string.store_loading), style = Mono.copy(color = Palette.muted))
+                        shown.isEmpty() && q.isEmpty() && filter.noLinux -> BasicText(stringResource(R.string.store_no_linux_matches), style = Mono.copy(color = Palette.muted))
                         shown.isEmpty() && q.isNotEmpty() -> BasicText(stringResource(R.string.store_no_match, filter.query.trim()), style = Mono.copy(color = Palette.muted))
                     }
                 }
@@ -474,9 +526,10 @@ private fun shownEntries(
     market: Market,
     faces: Market?,
     filter: StoreFilter,
+    ratingOf: (Listed) -> Double?,
 ): List<Listed> {
     val q = filter.query.trim().lowercase()
-    // The store repo sets the catalog's order in order.txt.
+    // The store repo sets the catalog's default order in order.txt.
     return listed(market, faces)
         .filter { (m, e) ->
             when (filter.tab) {
@@ -487,8 +540,15 @@ private fun shownEntries(
                 OTHER -> m === market && e.category == null
                 else -> m === market && e.category == filter.tab
             }
-        }.filter { (_, e) -> q.isEmpty() || listOf(e.name, e.description, e.author, e.category.orEmpty()).any { searchMatches(q, it) } }
-        .let { l -> if (filter.tab == NEW) l.sortedByDescending { it.e.added } else l }
+        }.filter { (_, e) -> (!filter.noLinux || !e.needsLinux) && (q.isEmpty() || listOf(e.name, e.description, e.author, e.category.orEmpty()).any { searchMatches(q, it) }) }
+        .let { l ->
+            when {
+                filter.sort == StoreSort.NEWEST -> sortStoreEntries(l, filter.sort, { it.e.added }, { null }, { it.e.name })
+                filter.sort == StoreSort.RATING -> sortStoreEntries(l, filter.sort, { null }, ratingOf, { it.e.name })
+                filter.tab == NEW -> l.sortedByDescending { it.e.added }
+                else -> l
+            }
+        }
 }
 
 private const val ALL = "all"

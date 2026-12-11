@@ -43,6 +43,10 @@
     <!-- The installed tab with updates: its name, how many are installed, how many have an update. -->
     <string name="store_tab_updates">%1$s %2$d · %3$d↑</string>
 
+    <string name="store_sort_listed">حسب القائمة</string>
+    <string name="store_sort_newest">الأحدث</string>
+    <string name="store_sort_rating">التقييم</string>
+    <string name="store_filter_no_linux">لا يحتاج Linux</string>
     <!-- The terminal tiles the launcher has itself, above the store's. -->
     <string name="store_builtin">مدمجة</string>
     <string name="store_terminal">الطرفية</string>
@@ -58,6 +62,7 @@
     <!-- %1$s is what they are, like "widgets". -->
     <string name="store_empty">لا توجد %1$s بعد</string>
     <string name="store_no_new">لا توجد %1$s جديدة</string>
+    <string name="store_no_linux_matches">لا توجد عناصر هنا تعمل بدون Linux</string>
     <string name="store_none_installed">لا توجد %1$s مثبتة من المتجر</string>
     <!-- %1$s is what was searched for. -->
     <string name="store_no_match">لا شيء يطابق «⁨%1$s⁩»</string>
