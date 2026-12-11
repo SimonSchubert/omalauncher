@@ -431,7 +431,8 @@ fun VoiceScreen(
                             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
                         ) {
                             val entries = items()
-                            items(entries.size) { i -> Message(entries[i], bitmaps, onErase = speech::erase) { viewing = it } }
+                            val newest = entries.size - session.transcript.size
+                            items(entries.size, key = { i -> if (i < newest) entries[i].who else entries.size - 1 - i }) { i -> Message(entries[i], bitmaps, onErase = speech::erase) { viewing = it } }
                         }
                     }
                     val touch = remember { MutableInteractionSource() }

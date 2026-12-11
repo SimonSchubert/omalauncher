@@ -290,7 +290,7 @@ private fun EditorBody(
         ) {
             LeftToRight {
             Row(Modifier.weight(1f).fillMaxWidth()) {
-                Gutter(state, layout, scroll, Modifier.fillMaxHeight())
+                Gutter(state, { layout }, scroll, Modifier.fillMaxHeight())
                 BoxWithConstraints(Modifier.weight(1f).fillMaxHeight()) {
                     val viewport = maxWidth
                     val hScroll = rememberScrollState()
@@ -361,11 +361,11 @@ private fun EditorBody(
 @Composable
 private fun Gutter(
     state: TextFieldState,
-    layout: TextLayoutResult?,
+    layout: () -> TextLayoutResult?,
     scroll: ScrollState,
     modifier: Modifier,
 ) {
-    val measurer = rememberTextMeasurer()
+    val measurer = rememberTextMeasurer(cacheSize = GutterNumbers)
     val density = LocalDensity.current
     val style = Mono.copy(color = Palette.muted, fontSize = TextSize.Large)
     val text = state.text
@@ -373,7 +373,7 @@ private fun Gutter(
     val width = with(density) { measurer.measure("0".repeat(starts.size.toString().length), style).size.width.toDp() } + 8.dp
     val cursor = state.selection.start
     Canvas(modifier.width(width).reachLeft(GutterReach).clipToBounds()) {
-        val l = layout ?: return@Canvas
+        val l = layout() ?: return@Canvas
         // The layout trails an edit by a frame; draw only lines it already has.
         val length = l.layoutInput.text.length
         val top = scroll.value.toFloat()
@@ -391,6 +391,8 @@ private fun Gutter(
 }
 
 private val GutterReach = 4.dp
+
+private const val GutterNumbers = 160
 
 private fun Modifier.reachLeft(by: Dp) =
     layout { measurable, constraints ->

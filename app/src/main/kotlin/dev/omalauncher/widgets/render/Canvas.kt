@@ -948,7 +948,7 @@ internal fun ShaderNode(
     val readsTime = remember(code) { Compiler.shaderReadsTime(code) }
     // Every frame over every pixel costs a lot of GPU (manga on a Galaxy Tab A8: 125 ms a frame).
     Spacer(
-        (if (readsTime) modifier else modifier.graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }).drawBehind {
+        (if (readsTime) modifier.graphicsLayer() else modifier.graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }).drawBehind {
             val started = System.nanoTime()
             inst.drawing {
                 shader.setFloatUniform("size", size.width, size.height)

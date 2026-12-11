@@ -42,6 +42,7 @@ import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -165,7 +166,7 @@ fun StoreScreen(
         ) {
             BoxWithConstraints {
                 val paneWidth = (maxWidth * 0.42f).coerceIn(340.dp, 520.dp)
-                val picked = if (wide) detail ?: shownEntries(market, faces, filter).firstOrNull() else detail
+                val picked = if (wide) detail ?: shownEntries(market, faces, filter) { it.market.installedVersion(it.e) != null }.firstOrNull() else detail
                 val select = { l: Listed ->
                     open = l.market.kind to l.e.id
                     message = null
@@ -349,7 +350,11 @@ private fun StoreList(
     val keyboard = LocalSoftwareKeyboardController.current
     Column(modifier) {
         val all = listed(market, faces)
-        val installed = all.filter { it.market.installedVersion(it.e) != null }
+        val installedKeys by remember(market, faces) {
+            derivedStateOf { listed(market, faces).filter { it.market.installedVersion(it.e) != null }.mapTo(HashSet()) { it.key } }
+        }
+        val updates by remember(market, faces) { derivedStateOf { listed(market, faces).count { it.market.hasUpdate(it.e) } } }
+        val installed = all.filter { it.key in installedKeys }
         val tabs =
             buildList {
                 add(ALL to if (apps) market.entries.size - installed.size else market.entries.size)
@@ -365,10 +370,9 @@ private fun StoreList(
             }
         val q = filter.query.trim().lowercase()
         val featuring = apps && filter.tab == ALL && q.isEmpty()
-        val notInstalled = { l: Listed -> l.market.installedVersion(l.e) == null }
+        val notInstalled = { l: Listed -> l.key !in installedKeys }
         val featured = if (featuring) all.filter { it.e.supported && notInstalled(it) }.take(FEATURED) else emptyList()
-        val shown = shownEntries(market, faces, filter).filter { !featuring || notInstalled(it) } - featured.toSet()
-        val updates = installed.count { it.market.hasUpdate(it.e) }
+        val shown = shownEntries(market, faces, filter) { it.key in installedKeys }.filter { !featuring || notInstalled(it) } - featured.toSet()
         val loading = market.loading || faces?.loading == true
         val error = market.error ?: faces?.error
 
@@ -477,15 +481,17 @@ private fun shownEntries(
     market: Market,
     faces: Market?,
     filter: StoreFilter,
+    isInstalled: (Listed) -> Boolean,
 ): List<Listed> {
     val q = filter.query.trim().lowercase()
     // The store repo sets the catalog's order in order.txt.
     return listed(market, faces)
-        .filter { (m, e) ->
+        .filter { l ->
+            val (m, e) = l
             when (filter.tab) {
                 ALL -> m === market || q.isNotEmpty()
                 NEW -> e.new
-                INSTALLED -> m.installedVersion(e) != null
+                INSTALLED -> isInstalled(l)
                 FULL_SCREEN -> m === faces
                 OTHER -> m === market && e.category == null
                 else -> m === market && e.category == filter.tab
