@@ -17,6 +17,7 @@ class HomeFileTest {
                         AppTile("org.mozilla.firefox", Cell(3, 0, 1, 1)),
                         FolderTile("Work", listOf("com.slack", "linux:foot"), Cell(4, 0, 1, 1)),
                         FolderTile(null, listOf("a", "b"), Cell(5, 0, 1, 1)),
+                        ArtTile("0123456789abcdef", Cell(0, 4, 2, 2)),
                     ),
                 ),
                 TilePage(listOf(WidgetTile("60-owl.owl", Cell(0, 0, 6, 3)))),
@@ -27,7 +28,23 @@ class HomeFileTest {
         val text = Toml.write(HomeFile.encode(emptyMap(), layout), HomeFile.HEADER)
         val decoded = HomeFile.decode(Toml.parse(text), 6)
         assertEquals(emptyList<String>(), decoded.problems)
-        assertEquals(layout.copy(pages = layout.pages.map { p -> if (p is TilePage) TilePage(p.tiles.map(::unsized)) else p }), decoded.layout)
+        assertEquals(layout.copy(pages = layout.pages.map { p -> if (p is TilePage) TilePage(p.tiles.map(::unsized), p.panels) else p }), decoded.layout)
+    }
+
+    @Test fun writesAndReadsPerPagePanelLayouts() {
+        val withPanels =
+            HomeLayout(
+                6,
+                listOf(
+                    TilePage(listOf(ArtTile("0123456789abcdef", Cell(0, 0, 6, 4))), panels = "opening"),
+                    TilePage(emptyList(), panels = "h(48,48,L,L)"),
+                ),
+            )
+        val text = Toml.write(HomeFile.encode(emptyMap(), withPanels), HomeFile.HEADER)
+        assertTrue(text, "panels = \"opening\"" in text)
+        val decoded = HomeFile.decode(Toml.parse(text), 6)
+        assertEquals(emptyList<String>(), decoded.problems)
+        assertEquals(withPanels, decoded.layout)
     }
 
     private fun unsized(t: Tile) =
@@ -35,6 +52,7 @@ class HomeFileTest {
             is WidgetTile -> t
             is AppTile -> t.copy(cell = t.cell?.copy(w = 0, h = 0))
             is FolderTile -> t.copy(cell = t.cell?.copy(w = 0, h = 0))
+            is ArtTile -> t
         }
 
     @Test fun keepsKeysItDoesntKnow() {

@@ -107,11 +107,15 @@ class WidgetEngine(
     private val instances = mutableStateMapOf<String, WidgetInstance>()
     val layout = WidgetLayout(context)
     val shortcuts = Shortcuts(context, layout)
+    val artStore = dev.omalauncher.art.ArtStore(context)
+    val artTiles = ArtTiles(context, layout)
+    val savedPanelLayouts = SavedPanelLayouts(context)
 
     val home =
         HomeStore(context, this, runtime).also { home ->
             layout.onSave = home::changed
             shortcuts.onSave = home::changed
+            artTiles.onSave = home::changed
         }
     private val scope =
         CoroutineScope(SupervisorJob() + Dispatchers.Main + CoroutineExceptionHandler { _, e -> Log.e("widgets", "a widget's job failed", e) })
@@ -354,9 +358,13 @@ class WidgetEngine(
 
     fun arrangePages(order: List<Int>) {
         if (!loaded || order.sorted() != pages) return
-        val first = order.indexOfFirst { p -> itemsOn(p).any { !it.isFace } }.let { if (it < 0) order.size else it }
+        val first = order.indexOfFirst { p -> itemsOn(p).any { !it.isFace } || layout.panels(p) != null }.let { if (it < 0) order.size else it }
         val moves = order.mapIndexed { i, p -> itemsOn(p) to i - first + 1 }
+        val nextPanels = LinkedHashMap<Int, String>()
+        order.forEachIndexed { i, oldPage -> layout.panels(oldPage)?.let { nextPanels[i - first + 1] = it } }
         for ((items, to) in moves) for (item in items) if (item.page != to) moveToPage(item, to)
+        layout.replacePanels(nextPanels)
+        layout.save()
     }
 
     fun removePage(page: Int) {
@@ -365,9 +373,11 @@ class WidgetEngine(
             when (item) {
                 is WidgetItem -> removeWidget(item.spec)
                 is Shortcut, is Folder -> shortcuts.remove(item.key)
+                is ArtItem -> removeArt(item.key)
             }
             layout.remove(item.key)
         }
+        layout.setPanels(page, null)
         arrangePages(pages)
     }
 
@@ -379,7 +389,28 @@ class WidgetEngine(
         when (item) {
             is WidgetItem -> if (screen == layout.screen) placeOnPage(item.key, page) else layout.setPage(item.key, page, screen)
             is Shortcut, is Folder -> shortcuts.move(item.key, page, screen)
+            is ArtItem -> artTiles.move(item.key, page, screen)
         }
+    }
+
+    fun addArt(
+        id: String,
+        page: Int,
+        cell: Cell? = null,
+    ): ArtItem {
+        val item = artTiles.add(id, page)
+        if (cell != null) {
+            layout.set(item.key, cell)
+            layout.save()
+        }
+        return item
+    }
+
+    fun removeArt(key: String) {
+        artTiles.remove(key)
+        layout.remove(key)
+        val referenced = artTiles.ids()
+        scope.launch(Dispatchers.IO) { artStore.sweep(referenced) }
     }
 
     fun placeOnPage(
@@ -487,15 +518,15 @@ class WidgetEngine(
     fun itemsByPageOn(screen: Screen): Map<Int, List<HomeItem>> {
         if (screen == layout.screen) return itemsByPage
         val widgets = specs.filter(::onHome).map { spec -> WidgetItem(spec.onPage(layout.pageOn(spec.file.name, spec.program?.page ?: if (spec.isFace) FACE_PAGE else 1, screen))) }
-        return (widgets + shortcuts.onGrid(screen)).groupBy { it.page }
+        return (widgets + shortcuts.onGrid(screen) + artTiles.onGrid(screen)).groupBy { it.page }
     }
 
     private val itemsByPage by derivedStateOf {
-        (specs.filter(::onHome).map(::WidgetItem) + shortcuts.onGrid()).groupBy { it.page }
+        (specs.filter(::onHome).map(::WidgetItem) + shortcuts.onGrid() + artTiles.onGrid()).groupBy { it.page }
     }
 
     private val pageList by derivedStateOf {
-        (specs.filter(::onHome).map { it.page } + shortcuts.onGrid().map { it.page }).distinct().sorted().ifEmpty { listOf(1) }
+        (specs.filter(::onHome).map { it.page } + shortcuts.onGrid().map { it.page } + artTiles.onGrid().map { it.page } + layout.panelPages().keys).distinct().sorted().ifEmpty { listOf(1) }
     }
 
     val pages: List<Int> get() = pageList

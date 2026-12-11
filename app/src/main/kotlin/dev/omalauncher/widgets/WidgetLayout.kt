@@ -81,6 +81,7 @@ class WidgetLayout(
     private val prefs = context.getSharedPreferences("widget_grid", Context.MODE_PRIVATE)
     private val cellsOf = Screen.entries.associateWith { mutableStateMapOf<String, Cell>() }
     private val pagesOf = Screen.entries.associateWith { java.util.concurrent.ConcurrentHashMap<String, Int>() }
+    private val panelsOf = Screen.entries.associateWith { mutableStateMapOf<Int, String>() }
 
     var screen: Screen by mutableStateOf(Screen.MAIN)
         private set
@@ -91,7 +92,7 @@ class WidgetLayout(
     private val cells get() = cellsOf.getValue(screen)
     private val pages get() = pagesOf.getValue(screen)
 
-    fun has(screen: Screen) = cellsOf.getValue(screen).isNotEmpty() || pagesOf.getValue(screen).isNotEmpty()
+    fun has(screen: Screen) = cellsOf.getValue(screen).isNotEmpty() || pagesOf.getValue(screen).isNotEmpty() || panelsOf.getValue(screen).isNotEmpty()
 
     fun show(screen: Screen) {
         if (screen == this.screen) return
@@ -102,6 +103,7 @@ class WidgetLayout(
     fun reset(screen: Screen) {
         cellsOf.getValue(screen).clear()
         pagesOf.getValue(screen).clear()
+        panelsOf.getValue(screen).clear()
         pageStamp++
         save()
     }
@@ -138,6 +140,13 @@ class WidgetLayout(
             val suffix = suffix(screen)
             data.optJSONObject("cells$suffix")?.mapEntries { _, c -> Cell(c.getInt("x"), c.getInt("y"), c.getInt("w"), c.getInt("h")) }?.let(cellsOf.getValue(screen)::putAll)
             data.optJSONObject("pages$suffix")?.let { p -> for (k in p.keys()) pagesOf.getValue(screen)[k] = p.optInt(k, 1) }
+            data.optJSONObject("panels$suffix")?.let { p ->
+                for (k in p.keys()) {
+                    val page = k.toIntOrNull() ?: continue
+                    val spec = p.optString(k).takeIf { it.isNotBlank() } ?: continue
+                    panelsOf.getValue(screen)[page] = spec
+                }
+            }
         }
     }
 
@@ -218,6 +227,34 @@ class WidgetLayout(
     ) {
         val cells = cellsOf.getValue(screen)
         if (cells[name] != cell) cells[name] = cell
+    }
+
+    fun panels(
+        page: Int,
+        screen: Screen = this.screen,
+    ): String? = panelsOf.getValue(screen)[page]
+
+    fun panelPages(screen: Screen = this.screen): Map<Int, String> = panelsOf.getValue(screen).toMap()
+
+    fun setPanels(
+        page: Int,
+        spec: String?,
+        screen: Screen = this.screen,
+    ) {
+        val map = panelsOf.getValue(screen)
+        if (spec == null) map.remove(page) else map[page] = spec
+        pageStamp++
+        save()
+    }
+
+    fun replacePanels(
+        next: Map<Int, String>,
+        screen: Screen = this.screen,
+    ) {
+        val map = panelsOf.getValue(screen)
+        map.clear()
+        map.putAll(next)
+        pageStamp++
     }
 
     fun portraitRows(size: String) = prefs.getInt(PORTRAIT_ROWS + size, 0).takeIf { it > 0 }
@@ -341,7 +378,9 @@ class WidgetLayout(
             val suffix = suffix(screen)
             val json = JSONObject()
             for ((name, c) in cellsOf.getValue(screen)) json.put(name, JSONObject().put("x", c.x).put("y", c.y).put("w", c.w).put("h", c.h))
-            data.put("cells$suffix", json).put("pages$suffix", JSONObject(pagesOf.getValue(screen) as Map<*, *>))
+            val panelJson = JSONObject()
+            for ((page, spec) in panelsOf.getValue(screen)) panelJson.put(page.toString(), spec)
+            data.put("cells$suffix", json).put("pages$suffix", JSONObject(pagesOf.getValue(screen) as Map<*, *>)).put("panels$suffix", panelJson)
         }
         prefs.edit { putString(LAYOUT, Versioned.write(VERSION, data)) }
         onSave()

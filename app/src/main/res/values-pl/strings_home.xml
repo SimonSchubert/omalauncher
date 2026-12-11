@@ -104,4 +104,16 @@
     <string name="home_news_minutes">min</string>
     <string name="home_news_seconds">sek.</string>
     <string name="home_clear_text">wyczyść</string>
+    <string name="home_add_image">dodaj zdjęcie lub GIF</string>
+    <string name="activity_share_to_home">Ekran główny</string>
+    <string name="art_added_to_home">dodano na ekran główny</string>
+    <string name="art_refused_unreadable">nie można odczytać pliku</string>
+    <string name="art_refused_empty">plik jest pusty</string>
+    <string name="art_refused_not_image">nieobsługiwany obraz lub GIF</string>
+    <string name="art_refused_corrupt">nie można otworzyć obrazu</string>
+    <string name="art_refused_too_big">obraz jest za duży</string>
+    <string name="art_refused_save_failed">nie udało się zapisać obrazu</string>
+    <string name="pages_layout_grid">siatka</string>
+    <string name="pages_layout_panels">kadry</string>
+    <string name="home_page_layout">układ strony</string>
 </resources>

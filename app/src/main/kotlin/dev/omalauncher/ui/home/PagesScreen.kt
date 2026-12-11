@@ -1,6 +1,14 @@
 package dev.omalauncher.ui.home
 
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.drawscope.Stroke
+import dev.omalauncher.widgets.PanelLayout
+import dev.omalauncher.widgets.PanelLayouts
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.IntrinsicSize
@@ -82,6 +90,7 @@ internal fun PagesScreen(
     var offset by remember { mutableFloatStateOf(0f) }
     val heights = remember { mutableStateMapOf<Int, Int>() }
     var removing by remember { mutableStateOf<Int?>(null) }
+    var pickingPanelsFor by remember { mutableStateOf<Int?>(null) }
     val haptics = LocalHapticFeedback.current
     val gap = with(LocalDensity.current) { RowGap.roundToPx() }
     val handles = remember { mutableStateMapOf<Int, FocusRequester>() }
@@ -118,6 +127,14 @@ internal fun PagesScreen(
                         page = page,
                         items = engine.itemsOn(page),
                         owner = engine.layout.owner(engine.itemsOn(page)) as? WidgetItem,
+                        panelSpec = engine.layout.panels(page),
+                        savedPanelLayouts = engine.savedPanelLayouts.items,
+                        pickingPanels = pickingPanelsFor == page,
+                        onTogglePanels = { pickingPanelsFor = if (pickingPanelsFor == page) null else page },
+                        onPickPanels = { next ->
+                            engine.layout.setPanels(page, next)
+                            pickingPanelsFor = null
+                        },
                         lifted = lifted,
                         onAgent = onAgent,
                         onShare = onShare,
@@ -229,6 +246,11 @@ private fun PageRow(
     page: Int,
     items: List<HomeItem>,
     owner: WidgetItem?,
+    panelSpec: String?,
+    savedPanelLayouts: List<PanelLayout>,
+    pickingPanels: Boolean,
+    onTogglePanels: () -> Unit,
+    onPickPanels: (String?) -> Unit,
     lifted: Boolean,
     onAgent: (title: String, command: (bin: String) -> String) -> Unit,
     onShare: (WidgetSpec) -> Unit,
@@ -255,6 +277,7 @@ private fun PageRow(
                     when {
                         spec?.error != null -> stringResource(R.string.pages_doesnt_compile)
                         spec != null -> stringResource(R.string.pages_face)
+                        panelSpec != null -> PanelLayouts.name(panelSpec, savedPanelLayouts) ?: stringResource(R.string.pages_layout_panels)
                         page == 1 -> stringResource(R.string.pages_home)
                         else -> ""
                     },
@@ -265,8 +288,84 @@ private fun PageRow(
                 if (spec != null) {
                     BracketAction(stringResource(R.string.pages_edit), Palette.accent) { onAgent("Edit ${spec.name}") { editWidgetCommand(it, spec) } }
                     BracketAction(stringResource(R.string.pages_share), Palette.accent) { onShare(spec) }
+                } else {
+                    BracketAction(stringResource(R.string.pages_layout_panels), Palette.accent, onClick = onTogglePanels)
                 }
                 BracketAction(stringResource(R.string.pages_remove), Palette.red, onClick = onRemove)
+            }
+            if (spec == null && pickingPanels) {
+                Spacer(Modifier.height(6.dp))
+                PanelLayoutPicker(
+                    selected = panelSpec,
+                    saved = savedPanelLayouts,
+                    onPick = onPickPanels,
+                )
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun PanelLayoutPicker(
+    selected: String?,
+    saved: List<PanelLayout>,
+    onPick: (String?) -> Unit,
+) {
+    val all = remember(saved.toList()) { PanelLayouts.all + saved }
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        val gridSelected = selected == null
+        Column(
+            Modifier
+                .frame(if (gridSelected) 2.dp else 1.dp, if (gridSelected) Palette.accent else Palette.border, Palette.surface, radius = 8.dp)
+                .clickable { onPick(null) }
+                .padding(6.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            Canvas(Modifier.size(36.dp, 54.dp)) {
+                val stroke = Stroke(1.dp.toPx())
+                for (c in 0 until 3) {
+                    for (r in 0 until 4) {
+                        drawRect(
+                            Palette.muted,
+                            topLeft = Offset(c * size.width / 3f + 2f, r * size.height / 4f + 2f),
+                            size = androidx.compose.ui.geometry.Size(size.width / 3f - 4f, size.height / 4f - 4f),
+                            style = stroke,
+                        )
+                    }
+                }
+            }
+            BasicText(stringResource(R.string.pages_layout_grid), style = Mono.copy(fontSize = TextSize.Small, color = if (gridSelected) Palette.accent else Palette.foreground))
+        }
+        for (layout in all) {
+            val picked = selected == layout.id
+            val preview = remember(layout.id, layout.tree) { PanelLayouts.panels(layout.tree, 6, 9) }
+            Column(
+                Modifier
+                    .frame(if (picked) 2.dp else 1.dp, if (picked) Palette.accent else Palette.border, Palette.surface, radius = 8.dp)
+                    .clickable { onPick(layout.id) }
+                    .padding(6.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                Canvas(Modifier.size(36.dp, 54.dp)) {
+                    val stroke = Stroke(1.2.dp.toPx())
+                    val color = if (picked) Palette.accent else Palette.foreground
+                    for (p in preview) {
+                        val path =
+                            Path().apply {
+                                p.outline.forEachIndexed { idx, pt ->
+                                    val x = pt.x.toFloat() * size.width
+                                    val y = pt.y.toFloat() * size.height
+                                    if (idx == 0) moveTo(x, y) else lineTo(x, y)
+                                }
+                                close()
+                            }
+                        drawPath(path, color, style = stroke)
+                    }
+                }
+                BasicText(layout.name, style = Mono.copy(fontSize = TextSize.Small, color = if (picked) Palette.accent else Palette.foreground))
             }
         }
     }

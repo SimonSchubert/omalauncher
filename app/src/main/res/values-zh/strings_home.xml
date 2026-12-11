@@ -71,4 +71,16 @@
     <string name="home_news_minutes">分</string>
     <string name="home_news_seconds">秒</string>
     <string name="home_clear_text">清除</string>
+    <string name="home_add_image">添加图片或 GIF</string>
+    <string name="activity_share_to_home">主屏幕</string>
+    <string name="art_added_to_home">已添加到主屏幕</string>
+    <string name="art_refused_unreadable">无法读取该文件</string>
+    <string name="art_refused_empty">文件为空</string>
+    <string name="art_refused_not_image">不支持的图片或 GIF 格式</string>
+    <string name="art_refused_corrupt">无法打开该图片</string>
+    <string name="art_refused_too_big">图片过大</string>
+    <string name="art_refused_save_failed">无法保存该图片</string>
+    <string name="pages_layout_grid">网格</string>
+    <string name="pages_layout_panels">分格</string>
+    <string name="home_page_layout">页面布局</string>
 </resources>

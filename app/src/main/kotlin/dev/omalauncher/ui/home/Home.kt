@@ -14,6 +14,9 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withTimeoutOrNull
+import dev.omalauncher.art.ArtImage
+import dev.omalauncher.art.ArtPickActivity
+import dev.omalauncher.widgets.ArtItem
 import dev.omalauncher.widgets.FACE_PAGE
 import dev.omalauncher.widgets.isFacePage
 import dev.omalauncher.widgets.lang.OwlKind
@@ -108,6 +111,7 @@ import dev.omalauncher.ui.Palette
 import dev.omalauncher.ui.TextSize
 import dev.omalauncher.ui.extraKeysWanted
 import dev.omalauncher.ui.frame
+import dev.omalauncher.ui.tile
 import dev.omalauncher.ui.passesKeys
 import dev.omalauncher.ui.settings.SettingsPage
 import dev.omalauncher.ui.keyActivated
@@ -281,6 +285,7 @@ fun HomeScreen(
         when (item) {
             is WidgetItem -> engine.removeWidget(item.spec)
             is Shortcut, is Folder -> engine.shortcuts.remove(item.key)
+            is ArtItem -> engine.removeArt(item.key)
         }
         engine.layout.remove(item.key)
     }
@@ -492,6 +497,8 @@ fun HomeScreen(
             onGroup = { app, target -> engine.shortcuts.group(app, target) },
             onReorder = { app, before -> engine.shortcuts.moveBefore(app.key, before) },
             onRenameFolder = { folder, name -> engine.shortcuts.rename(folder.key, name) },
+            savedPanelLayouts = engine.savedPanelLayouts.items,
+            onEmptyPanelTap = { targetPage, cell -> ArtPickActivity.open(view.context, targetPage, cell) },
         )
         }
     }
@@ -628,6 +635,7 @@ private fun HomeTile(
                 runtime.open(item)
             }
             is Folder -> { -> arrange.folder = item.key }
+            is ArtItem -> { -> }
         }
     var keyed by remember(item.key) { mutableStateOf(false) }
     val inside = remember(item.key) { FocusRequester() }
@@ -685,6 +693,7 @@ private fun HomeTile(
                 onTap = open,
                 dot = item.apps.any(runtime::hasDot),
             )
+        is ArtItem -> ArtImage(item.id, tile.tile(highlighted))
     }
 }
 

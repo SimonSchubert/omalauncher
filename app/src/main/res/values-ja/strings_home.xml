@@ -70,4 +70,16 @@
     <string name="home_news_minutes">分</string>
     <string name="home_news_seconds">秒</string>
     <string name="home_clear_text">クリア</string>
+    <string name="home_add_image">写真やGIFを追加</string>
+    <string name="activity_share_to_home">ホーム</string>
+    <string name="art_added_to_home">ホームに追加しました</string>
+    <string name="art_refused_unreadable">ファイルを読み込めませんでした</string>
+    <string name="art_refused_empty">ファイルが空です</string>
+    <string name="art_refused_not_image">対応していない画像またはGIFです</string>
+    <string name="art_refused_corrupt">画像を開けませんでした</string>
+    <string name="art_refused_too_big">画像が大きすぎます</string>
+    <string name="art_refused_save_failed">画像を保存できませんでした</string>
+    <string name="pages_layout_grid">グリッド</string>
+    <string name="pages_layout_panels">コマ割り</string>
+    <string name="home_page_layout">ページレイアウト</string>
 </resources>

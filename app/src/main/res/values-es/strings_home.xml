@@ -75,4 +75,16 @@
     <string name="home_news_minutes">min</string>
     <string name="home_news_seconds">seg</string>
     <string name="home_clear_text">borrar</string>
+    <string name="home_add_image">añadir foto o GIF</string>
+    <string name="activity_share_to_home">Inicio</string>
+    <string name="art_added_to_home">añadido al inicio</string>
+    <string name="art_refused_unreadable">no se pudo leer el archivo</string>
+    <string name="art_refused_empty">el archivo está vacío</string>
+    <string name="art_refused_not_image">no es una imagen o GIF compatible</string>
+    <string name="art_refused_corrupt">no se pudo abrir la imagen</string>
+    <string name="art_refused_too_big">la imagen es demasiado grande</string>
+    <string name="art_refused_save_failed">no se pudo guardar la imagen</string>
+    <string name="pages_layout_grid">cuadrícula</string>
+    <string name="pages_layout_panels">viñetas</string>
+    <string name="home_page_layout">diseño de página</string>
 </resources>

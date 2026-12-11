@@ -21,6 +21,11 @@ data class FolderTile(
     override val cell: Cell? = null,
 ) : Tile
 
+data class ArtTile(
+    val image: String,
+    override val cell: Cell? = null,
+) : Tile
+
 sealed interface PageEntry
 
 data class FacePage(
@@ -29,6 +34,7 @@ data class FacePage(
 
 data class TilePage(
     val tiles: List<Tile>,
+    val panels: String? = null,
 ) : PageEntry
 
 data class HomeLayout(
@@ -56,7 +62,7 @@ object HomeFile {
         """
         |# Home's pages, left to right: a face, or tiles on a grid of `columns` columns (home.columns in
         |# ../style/style.toml sets the grid). Moving things on the phone rewrites this file, and home
-        |# follows edits to it. A tile is { widget = "file.owl" }, { app = "…" } or { folder = "name", apps = [...] },
+        |# follows edits to it. A tile is { widget = "file.owl" }, { app = "…" }, { folder = "name", apps = [...] } or { image = "id" },
         |# at x, y (cells from the top left) and w, h wide and tall; without x and y it takes the first free spot.
         |# A widget file left out stays where it is, and a new one goes by its own page:, order: and size:;
         |# an app left out comes off home. An app is a package, "pkg/activity" (with "@profile" for a work
@@ -105,7 +111,11 @@ object HomeFile {
         layout.pages.map { page ->
             when (page) {
                 is FacePage -> linkedMapOf<String, Any>("face" to page.file)
-                is TilePage -> linkedMapOf<String, Any>("tiles" to page.tiles.map(::encodeTile))
+                is TilePage ->
+                    linkedMapOf<String, Any>().apply {
+                        page.panels?.let { put("panels", it) }
+                        put("tiles", page.tiles.map(::encodeTile))
+                    }
             }
         }
 
@@ -115,11 +125,12 @@ object HomeFile {
             is WidgetTile -> out["widget"] = tile.file
             is AppTile -> out["app"] = tile.app
             is FolderTile -> out["folder"] = tile.name.orEmpty()
+            is ArtTile -> out["image"] = tile.image
         }
         tile.cell?.let { c ->
             out["x"] = c.x.toDouble()
             out["y"] = c.y.toDouble()
-            if (tile is WidgetTile) {
+            if (tile is WidgetTile || tile is ArtTile) {
                 out["w"] = c.w.toDouble()
                 out["h"] = c.h.toDouble()
             }
@@ -168,11 +179,18 @@ object HomeFile {
                 problems += "$where: write each page as [[$pageKey]]"
                 return@forEachIndexed
             }
-            for (k in p.keys) if (k != "face" && k != "tiles") problems += "$where: $k isn't a page's; a page has a face or tiles"
+            for (k in p.keys) if (k != "face" && k != "tiles" && k != "panels") problems += "$where: $k isn't a page's; a page has a face or tiles"
             val face = p["face"]
             if (face != null) {
                 if (face is String && face.isNotBlank()) pages += FacePage(face) else problems += "$where: face takes a widget file name in quotes"
             }
+            val rawPanels = p["panels"]
+            val panels =
+                when (rawPanels) {
+                    null -> null
+                    is String -> rawPanels.trim().takeIf { it.isNotEmpty() } ?: null.also { problems += "$where: panels takes a layout name or cut expression in quotes" }
+                    else -> null.also { problems += "$where: panels takes a layout name or cut expression in quotes" }
+                }
             val tiles = p["tiles"]
             if (tiles != null) {
                 if (face != null) problems += "$where: a face fills its page; its tiles went on the next"
@@ -180,8 +198,10 @@ object HomeFile {
                     problems += "$where: tiles takes a list, [ { widget = \"…\" }, … ]"
                 } else {
                     val decoded = tiles.mapIndexedNotNull { j, t -> tile(t, "$where, tile ${j + 1}", problems) }
-                    if (decoded.isNotEmpty()) pages += TilePage(decoded)
+                    if (decoded.isNotEmpty() || panels != null) pages += TilePage(decoded, panels)
                 }
+            } else if (panels != null && face == null) {
+                pages += TilePage(emptyList(), panels)
             }
         }
         return HomeLayout(cols, pages)
@@ -196,9 +216,9 @@ object HomeFile {
             problems += "$where: write a tile as { widget = \"…\" }, { app = \"…\" } or { folder = \"…\", apps = [...] }"
             return null
         }
-        val kinds = listOf("widget", "app", "folder").filter { it in t }
+        val kinds = listOf("widget", "app", "folder", "image").filter { it in t }
         if (kinds.size != 1) {
-            problems += "$where: a tile is one of widget, app or folder"
+            problems += "$where: a tile is one of widget, app, folder or image"
             return null
         }
         val kind = kinds[0]
@@ -209,10 +229,11 @@ object HomeFile {
             problems += "$where: $kind takes a name in quotes"
             return null
         }
-        val cell = cell(t, kind == "widget", where, problems)
+        val cell = cell(t, kind == "widget" || kind == "image", where, problems)
         return when (kind) {
             "widget" -> WidgetTile(name, cell)
             "app" -> AppTile(name, cell)
+            "image" -> ArtTile(name, cell)
             else -> {
                 val apps = (t["apps"] as? List<*>)?.filterIsInstance<String>()?.filter { it.isNotBlank() }.orEmpty()
                 if (t["apps"] !is List<*> || apps.size != (t["apps"] as List<*>).size) problems += "$where: apps takes a list of apps in quotes"

@@ -73,4 +73,16 @@
     <string name="home_news_minutes">min</string>
     <string name="home_news_seconds">sek</string>
     <string name="home_clear_text">leeren</string>
+    <string name="home_add_image">Foto oder GIF hinzufügen</string>
+    <string name="activity_share_to_home">Startbildschirm</string>
+    <string name="art_added_to_home">zum startbildschirm hinzugefügt</string>
+    <string name="art_refused_unreadable">die datei konnte nicht gelesen werden</string>
+    <string name="art_refused_empty">die datei ist leer</string>
+    <string name="art_refused_not_image">kein unterstütztes bild oder GIF</string>
+    <string name="art_refused_corrupt">das bild konnte nicht geöffnet werden</string>
+    <string name="art_refused_too_big">das bild ist zu groß</string>
+    <string name="art_refused_save_failed">das bild konnte nicht gespeichert werden</string>
+    <string name="pages_layout_grid">raster</string>
+    <string name="pages_layout_panels">panels</string>
+    <string name="home_page_layout">seitenlayout</string>
 </resources>

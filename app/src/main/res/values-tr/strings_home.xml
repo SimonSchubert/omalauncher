@@ -72,4 +72,16 @@
     <string name="home_news_minutes">dk</string>
     <string name="home_news_seconds">sn</string>
     <string name="home_clear_text">temizle</string>
+    <string name="home_add_image">fotoğraf veya GIF ekle</string>
+    <string name="activity_share_to_home">Ana ekran</string>
+    <string name="art_added_to_home">ana ekrana eklendi</string>
+    <string name="art_refused_unreadable">dosya okunamadı</string>
+    <string name="art_refused_empty">dosya boş</string>
+    <string name="art_refused_not_image">desteklenen bir görsel veya GIF değil</string>
+    <string name="art_refused_corrupt">görsel açılamadı</string>
+    <string name="art_refused_too_big">görsel çok büyük</string>
+    <string name="art_refused_save_failed">görsel kaydedilemedi</string>
+    <string name="pages_layout_grid">ızgara</string>
+    <string name="pages_layout_panels">paneller</string>
+    <string name="home_page_layout">sayfa düzeni</string>
 </resources>
