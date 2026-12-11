@@ -3,6 +3,7 @@ package dev.omalauncher
 import android.annotation.SuppressLint
 import android.app.ActivityManager
 import android.appwidget.AppWidgetManager
+import android.appwidget.AppWidgetProviderInfo
 import android.app.role.RoleManager
 import android.content.Intent
 import android.content.Context
@@ -55,7 +56,7 @@ class MainActivity : ComponentActivity() {
     private val imagePicker = ImagePicker(this) { runtime }
     private val asks = WidgetAsks(this)
     private var pendingAndroidWidgetId: Int? = null
-    private val androidWidgetPicker =
+    private val androidWidgetBinding =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
             val id = pendingAndroidWidgetId ?: return@registerForActivityResult
             if (result.resultCode != RESULT_OK) {
@@ -66,20 +67,7 @@ class MainActivity : ComponentActivity() {
             val selectedId = result.data?.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id) ?: id
             if (selectedId != id) runtime.widgets.androidWidgets.remove(id)
             pendingAndroidWidgetId = selectedId
-            val info = AppWidgetManager.getInstance(this).getAppWidgetInfo(selectedId)
-            if (info == null) {
-                runtime.widgets.androidWidgets.remove(selectedId)
-                pendingAndroidWidgetId = null
-            } else if (info.configure == null) {
-                saveAndroidWidget(selectedId)
-                pendingAndroidWidgetId = null
-            } else {
-                androidWidgetConfiguration.launch(
-                    Intent(AppWidgetManager.ACTION_APPWIDGET_CONFIGURE)
-                        .setComponent(info.configure)
-                        .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, selectedId),
-                )
-            }
+            finishAndroidWidgetBinding(selectedId)
         }
     private val androidWidgetConfiguration =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
@@ -105,7 +93,8 @@ class MainActivity : ComponentActivity() {
         applySystemBars(this, Palette.isLight)
         runtime.start()
         state.onSettings = { page, homePage -> runtime.openSettings(page, homePage) }
-        state.onAddAndroidWidget = ::pickAndroidWidget
+        state.onAddAndroidWidget = ::showAndroidWidgetPicker
+        state.onSelectAndroidWidget = ::bindAndroidWidget
         setContent {
             KeyIndicated { LauncherDirection { LauncherRoot(runtime, state) } }
             SystemBarsEffect(this@MainActivity)
@@ -262,17 +251,52 @@ class MainActivity : ComponentActivity() {
         super.onSaveInstanceState(outState)
     }
 
-    private fun pickAndroidWidget() {
+    private fun showAndroidWidgetPicker() {
+        val manager = AppWidgetManager.getInstance(this)
+        val providers = runCatching {
+            manager.getInstalledProvidersForProfile(
+                AppWidgetProviderInfo.WIDGET_CATEGORY_HOME_SCREEN,
+                android.os.Process.myUserHandle(),
+            ).sortedBy { it.loadLabel(packageManager).toString().lowercase() }
+        }.getOrDefault(emptyList())
+        state.androidWidgetProviders = providers
+    }
+
+    private fun bindAndroidWidget(providerInfo: AppWidgetProviderInfo) {
         val id = runtime.widgets.androidWidgets.allocateId()
         pendingAndroidWidgetId = id
+        val manager = AppWidgetManager.getInstance(this)
+        val provider = providerInfo.provider
         runCatching {
-            androidWidgetPicker.launch(
-                Intent(AppWidgetManager.ACTION_APPWIDGET_PICK)
-                    .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id),
-            )
+            if (manager.bindAppWidgetIdIfAllowed(id, provider)) {
+                finishAndroidWidgetBinding(id)
+            } else {
+                androidWidgetBinding.launch(
+                    Intent(AppWidgetManager.ACTION_APPWIDGET_BIND)
+                        .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id)
+                        .putExtra(AppWidgetManager.EXTRA_APPWIDGET_PROVIDER, provider),
+                )
+            }
         }.onFailure {
             runtime.widgets.androidWidgets.remove(id)
             pendingAndroidWidgetId = null
+        }
+    }
+
+    private fun finishAndroidWidgetBinding(id: Int) {
+        val info = AppWidgetManager.getInstance(this).getAppWidgetInfo(id)
+        if (info == null) {
+            runtime.widgets.androidWidgets.remove(id)
+            pendingAndroidWidgetId = null
+        } else if (info.configure == null) {
+            saveAndroidWidget(id)
+            pendingAndroidWidgetId = null
+        } else {
+            androidWidgetConfiguration.launch(
+                Intent(AppWidgetManager.ACTION_APPWIDGET_CONFIGURE)
+                    .setComponent(info.configure)
+                    .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id),
+            )
         }
     }
 

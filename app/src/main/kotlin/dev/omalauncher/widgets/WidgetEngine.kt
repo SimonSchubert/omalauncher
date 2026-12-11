@@ -489,12 +489,16 @@ class WidgetEngine(
 
     fun itemsByPageOn(screen: Screen): Map<Int, List<HomeItem>> {
         if (screen == layout.screen) return itemsByPage
+        // Native widget pages are stored outside Compose state; observe changes to their assignments.
+        layout.pageStamp
         val widgets = specs.filter(::onHome).map { spec -> WidgetItem(spec.onPage(layout.pageOn(spec.file.name, spec.program?.page ?: if (spec.isFace) FACE_PAGE else 1, screen))) }
         val nativeWidgets = androidWidgets.records.filter { it.onHome }.map { AndroidWidgetItem(it.appWidgetId, layout.pageOn("android-widget:${it.appWidgetId}", 1, screen)) }
         return (widgets + shortcuts.onGrid(screen) + nativeWidgets).groupBy { it.page }
     }
 
     private val itemsByPage by derivedStateOf {
+        // pageOn reads a ConcurrentHashMap, so page changes must be explicitly observed here.
+        layout.pageStamp
         (specs.filter(::onHome).map(::WidgetItem) + shortcuts.onGrid() +
             androidWidgets.records.filter { it.onHome }.map { AndroidWidgetItem(it.appWidgetId, layout.pageOn("android-widget:${it.appWidgetId}", 1)) }).groupBy { it.page }
     }
