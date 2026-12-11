@@ -274,7 +274,6 @@ class WidgetServices(
 
     override fun androidImage(src: String) = media.art(src)
 
-
     override fun speechUpdates(owner: Any) = runtime.dictation.updates(owner)
 
     override fun speech(
