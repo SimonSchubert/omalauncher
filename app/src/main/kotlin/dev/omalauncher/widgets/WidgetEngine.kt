@@ -99,6 +99,7 @@ class WidgetEngine(
     private val hashes = java.util.concurrent.ConcurrentHashMap<String, String>()
 
     private val stateDir = File(context.filesDir, "widget-state")
+    private val pickedDir = File(context.filesDir, "widget-picked")
     val specs = mutableStateListOf<WidgetSpec>()
     /**
      * Observed: Linux coming up after the first load recomposes a tile that needs it before the reload starts its
@@ -475,6 +476,7 @@ class WidgetEngine(
         layout.remove(fileName)
         File(stateDir, "$fileName.json").delete()
         File(stateDir, "$fileName.secret").delete()
+        File(pickedDir, fileName).deleteRecursively()
         hashes.remove(fileName)
         File(checkDir, "$fileName.txt").delete()
         writeError(File(dir, fileName), null)
@@ -663,6 +665,7 @@ class WidgetEngine(
                     linux = { linux },
                     foreground = { (shownApps[name] ?: 0) > 0 || openScreen == name || name in shownPanels },
                     onRetract = { message -> retractError(spec.file, message) },
+                    pickedDir = File(pickedDir, name),
                 )
             prev?.let(inst::adopt)
             instances[spec.file.name] = inst

@@ -101,6 +101,9 @@ import dev.omalauncher.widgets.runtime.Motion
 import dev.omalauncher.widgets.runtime.Notifications
 import dev.omalauncher.widgets.runtime.PhoneCalls
 import dev.omalauncher.widgets.runtime.PhoneSms
+import dev.omalauncher.widgets.runtime.PickedImages
+import dev.omalauncher.widgets.runtime.import
+import dev.omalauncher.PickActivity
 import dev.omalauncher.widgets.runtime.Services
 import dev.omalauncher.widgets.runtime.Sim
 import dev.omalauncher.widgets.runtime.Streams
@@ -967,6 +970,23 @@ class WidgetServices(
     }
 
     override fun clipboardText(): String = context.clipboardText(MAX_TEXT)
+
+    override fun pickImages(
+        many: Boolean,
+        into: PickedImages,
+        done: (List<String>) -> Unit,
+    ) {
+        val picked = PickActivity.picked()
+        val intent =
+            Intent(context, PickActivity::class.java)
+                .putExtra(PickActivity.EXTRA_PHOTOS, if (many) PickActivity.PHOTOS else PickActivity.PHOTO)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        if (runCatching { context.startActivity(intent) }.isFailure) return done(emptyList())
+        scope.launch {
+            val uris = picked.await()
+            done(withContext(Dispatchers.IO) { uris.mapNotNull { into.import(context.contentResolver, it) } })
+        }
+    }
 
     private fun copy(text: String) {
         context.copyText("widget", text)

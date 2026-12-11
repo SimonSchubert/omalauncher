@@ -18,6 +18,7 @@ internal class WidgetImages(
     private val services: Services,
     private val report: (String) -> Unit,
     private val retract: (String) -> Unit = {},
+    private val pickedFile: (String) -> File? = { null },
 ) {
     var scope: CoroutineScope? = null
 
@@ -147,7 +148,12 @@ internal class WidgetImages(
         if (remote && images[src] != null) return
         val decoded =
             withContext(Dispatchers.IO) {
-                val file = if (src.startsWith("asset:") || remote) null else services.guestFile(src)
+                val file =
+                    when {
+                        src.startsWith("asset:") || remote -> null
+                        src.startsWith(PickedImages.PREFIX) -> pickedFile(src) ?: return@withContext Result.success(null)
+                        else -> services.guestFile(src)
+                    }
                 val stamp = file?.lastModified() ?: 0L
                 if (!remote && stamps[src] == stamp) return@withContext null
                 stamps[src] = stamp

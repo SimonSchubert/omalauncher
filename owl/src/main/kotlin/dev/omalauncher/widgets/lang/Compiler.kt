@@ -1337,6 +1337,14 @@ class Compiler private constructor(
                     commands += "read the clipboard when you tap or long-press"
                     val run: (Env) -> Unit = { env -> env.host.pasteInto(slot) }
                     run
+                } else if (call?.name == "pickImage" || call?.name == "pickImages") {
+                    val many = call.name == "pickImages"
+                    if (call.args.isNotEmpty() || call.named.isNotEmpty()) fail("${call.name} takes no values: ${s.name} = ${call.name}()", call.pos)
+                    since(if (many) PICK_INTO_STATE else "pickImage", call.pos)
+                    if (handlerName != "onTap") fail("${call.name}() opens Android's photo picker over the widget, so it works only in onTap", call.pos)
+                    commands += "show photos you pick on Android"
+                    val run: (Env) -> Unit = { env -> env.host.pickImagesInto(slot, many) }
+                    run
                 } else {
                     val v = ex(s.value, scope)
                     val run: (Env) -> Unit = { env -> env.host.write(slot, v(env)) }
@@ -1348,6 +1356,7 @@ class Compiler private constructor(
                 if (call.name == "post") return post(call, scope, null)
                 if (call.name == "send") return send(call, scope)
                 if (call.name == "paste") fail("paste() puts the clipboard's text into a state: pasted = paste()", call.pos)
+                if (call.name == "pickImage") fail("pickImage() puts the photo picked into a state, once it's picked: photo = pickImage()", call.pos)
                 if (call.name == "shortcuts") fail("shortcuts(...) puts an app's shortcuts into a state, when they've loaded: menuShortcuts = shortcuts(a.key)", call.pos)
                 val arity = Builtins.actions[call.name] ?: fail("'${call.name}' isn't an action (${Builtins.actions.keys.joinToString()})", call.pos)
                 if (call.args.size !in arity) fail("${call.name} takes ${arity.first}-${arity.last} values", call.pos)
@@ -1846,6 +1855,7 @@ class Compiler private constructor(
     ): Ev {
         if (e.args.isNotEmpty() && isTexts(e.args[0], s) && (e.name in texts!! || e.name !in Builtins.all)) return textCall(e, s)
         if (e.name == "paste") fail("paste() puts the clipboard's text into a state, in onTap or onLongPress: pasted = paste()", e.pos)
+        if (e.name == "pickImage") fail("pickImage() puts the photo picked into a state, in onTap: photo = pickImage()", e.pos)
         if (e.name == "speech") fail("speech(...) is an action and gives nothing back: tap with onTap: speech(\"toggle\"), and read what's heard from source said = android.speech", e.pos)
         if (e.name in Builtins.actions) fail("${e.name}(...) is an action; use it in a handler like onTap", e.pos)
         if (e.name in setOf("history", "prev")) fail("${e.name}(...) keeps samples over time, so it only works as: let x = ${e.name}(...)", e.pos)

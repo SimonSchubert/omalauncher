@@ -80,6 +80,13 @@ class LangTest {
             slots[slot] = Str(clipboard)
             actions += "paste $slot"
         }
+
+        override fun pickImagesInto(
+            slot: Int,
+            many: Boolean,
+        ) {
+            actions += "pick $slot $many"
+        }
     }
 
     private fun text(
@@ -392,6 +399,23 @@ class LangTest {
         assertTrue(compileError("$widget Text { text: paste() } }").contains("puts the clipboard's text into a state"))
         assertTrue(compileError("$widget onTap: { let c = paste() }\n Text { text: clip } }").contains("puts the clipboard's text into a state"))
         assertTrue(compileError("widget {\n meta { owl: 28 }\n state clip = \"\"\n onTap: clip = paste()\n Text { text: clip } }").contains("needs owl 29"))
+    }
+
+    @Test fun pickedPhotosGoIntoAState() {
+        val p = Compiler.compile("widget {\n meta { owl: 31 }\n state photo = null persist\n state all = []\n onTap: { photo = pickImage(); all = pickImages() }\n Image { src: photo } }")
+        val host = TestHost(p)
+        p.onTap!!.run(Env.root(host), emptyList())
+        assertEquals(listOf("pick 0 false", "pick 1 true"), host.actions)
+        assertEquals(listOf("show photos you pick on Android"), p.commands.distinct())
+        val widget = "widget {\n meta { owl: 31 }\n state photo = null\n"
+        assertTrue(compileError("$widget onTap: pickImage()\n Image { src: photo } }").contains("photo = pickImage()"))
+        assertTrue(compileError("$widget onTap: photo = pickImage(1)\n Image { src: photo } }").contains("pickImage takes no values"))
+        assertTrue(compileError("app {\n meta { owl: 31 }\n state photo = null\n Box { onLongPress: photo = pickImage(); Image { src: photo } } }").contains("only in onTap"))
+        assertTrue(compileError("$widget every 5s { photo = pickImages() }\n Image { src: photo } }").contains("only in onTap"))
+        assertTrue(compileError("$widget Image { src: pickImage() } }").contains("photo = pickImage()"))
+        assertTrue(compileError("widget {\n meta { owl: 30 }\n state photo = null\n onTap: photo = pickImage()\n Image { src: photo } }").contains("needs owl 31"))
+        assertTrue(compileError("widget {\n meta { owl: 30 }\n state photo = null\n onTap: photo = pickImages()\n Image { src: photo } }").contains("needs owl 31"))
+        Compiler.compile("keybar {\n meta { owl: 15 }\n Box { onTap: pickImages(); Text { text: 1 } } }")
     }
 
     @Test fun httpSources() {

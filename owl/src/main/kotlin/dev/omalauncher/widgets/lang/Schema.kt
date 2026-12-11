@@ -142,7 +142,8 @@ internal val SINCE =
         mapOf("paste" to 29) +
         listOf("android.sms", "sms").associateWith { 29 } +
         mapOf("launcher(\"lock\")" to 30) +
-        listOf("screenRadius", RADIUS_SCREEN).associateWith { 31 }
+        listOf("screenRadius", RADIUS_SCREEN).associateWith { 31 } +
+        listOf("pickImage", PICK_INTO_STATE).associateWith { 31 }
 
 internal const val RTL_LEVEL = 27
 
@@ -271,6 +272,8 @@ internal class Words(
 )
 
 internal val PASTE_HANDLERS = setOf("onTap", "onLongPress")
+
+internal const val PICK_INTO_STATE = "x = pickImages()"
 
 internal val CALL_HANDLERS = setOf("onTap", "onLongPress")
 
