@@ -59,10 +59,8 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.key
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.draw.clipToBounds
-import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
@@ -73,7 +71,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.lifecycle.compose.LifecycleStartEffect
-import kotlin.math.roundToInt
 import androidx.compose.runtime.referentialEqualityPolicy
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -98,6 +95,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import dev.omalauncher.widgets.runtime.PicturePainter
 import dev.omalauncher.widgets.runtime.WidgetImage
+import dev.omalauncher.widgets.runtime.drawAnimated
 import androidx.compose.ui.input.pointer.PointerInputChange
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChanged
@@ -1307,6 +1305,23 @@ private class NextToAnchor(
 }
 
 @Composable
+internal fun rememberSeen(): MutableState<Boolean> = remember { mutableStateOf(false) }
+
+internal fun Modifier.tracksSeen(seen: MutableState<Boolean>) = onGloballyPositioned { seen.value = it.boundsInWindow().let { b -> b.width > 0f && b.height > 0f } }
+
+@Composable
+internal fun playsWhile(seen: Boolean): Boolean {
+    var started by remember { mutableStateOf(false) }
+    LifecycleStartEffect(Unit) {
+        started = true
+        onStopOrDispose { started = false }
+    }
+    val homeCovered = LocalHomeCovered.current
+    val covered by remember(homeCovered) { derivedStateOf { homeCovered() } }
+    return seen && started && !covered
+}
+
+@Composable
 private fun AnimatedWidgetImage(
     image: WidgetImage.Animated,
     label: String?,
@@ -1314,21 +1329,8 @@ private fun AnimatedWidgetImage(
     contentScale: ContentScale,
     tint: Color?,
 ) {
-    var frame by remember(image) { mutableIntStateOf(0) }
-    var visible by remember(image) { mutableStateOf(false) }
-    var started by remember { mutableStateOf(false) }
-    val homeCovered = LocalHomeCovered.current
-    val covered by remember(homeCovered) { derivedStateOf { homeCovered() } }
-
-    LifecycleStartEffect(Unit) {
-        started = true
-        onStopOrDispose { started = false }
-    }
-    DisposableEffect(image) {
-        val detach = image.attach { frame++ }
-        onDispose(detach)
-    }
-    val playing = visible && started && !covered
+    val seen = rememberSeen()
+    val playing = playsWhile(seen.value)
     DisposableEffect(image, playing) {
         if (playing) image.setPlaying(true)
         onDispose { if (playing) image.setPlaying(false) }
@@ -1349,20 +1351,14 @@ private fun AnimatedWidgetImage(
         modifier
             .then(semantic)
             .clipToBounds()
-            .onGloballyPositioned { visible = it.boundsInWindow().let { b -> b.width > 0f && b.height > 0f } }
+            .tracksSeen(seen)
             .drawBehind {
-                frame
                 val srcSize = Size(image.width.toFloat(), image.height.toFloat())
                 if (srcSize.width <= 0f || srcSize.height <= 0f || size.width <= 0f || size.height <= 0f) return@drawBehind
                 val factor = contentScale.computeScaleFactor(srcSize, size)
                 val w = srcSize.width * factor.scaleX
                 val h = srcSize.height * factor.scaleY
-                val left = ((size.width - w) / 2f).roundToInt()
-                val top = ((size.height - h) / 2f).roundToInt()
-                image.drawable.setBounds(left, top, left + w.roundToInt(), top + h.roundToInt())
-                image.drawable.colorFilter = filter
-                clipRect { drawIntoCanvas { image.drawable.draw(it.nativeCanvas) } }
-                image.drawable.colorFilter = null
+                drawIntoCanvas { drawAnimated(it.nativeCanvas, image, (size.width - w) / 2f, (size.height - h) / 2f, w, h, filter) }
             },
     )
 }

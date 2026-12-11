@@ -27,7 +27,7 @@ Canvas {
 | `line(x1, y1, x2, y2)` | |
 | `path(points)` | points are `[x, y]` or `{x, y}`; `closed: true`. Drawn only with `fill:` or `stroke:`: `color:` alone draws nothing |
 | `text(s, x, y)` | `size:`, `color:`, `align: start/center/end`, `bold:`; y is the text's middle. Since owl 10 also `font:`, `fontWeight:`, `italic:` and `letterSpacing:` as on a Text, and `s` can be a list of spans |
-| `image(src, x, y, w, h)` | `src` as for `Image`; `color:` paints an SVG, or an app's silhouette (`mask:` or a monochrome icon), in one color |
+| `image(src, x, y, w, h)` | `src` as for `Image`, an animated GIF or WebP playing (owl 31); `color:` paints an SVG, an animated image, or an app's silhouette (`mask:` or a monochrome icon), in one color |
 | `sprite(rows, x, y, pixel)` | pixel art (owl 3): `rows` is a list of strings, or one `"""` string of lines, with one letter per art pixel and `.` for empty. `palette: {b: accent, e: background}` colors each letter; letters it doesn't name aren't drawn, so one art can be drawn in parts that move separately. Without a palette every letter takes `fill`/`color`. `pixel` is the size of an art pixel in dp; edges land on whole screen pixels, so no seams show |
 | `translate(x, y) { }`, `rotate(deg, cx, cy) { }`, `scale(sx, sy, cx, cy) { }`, `clip(x, y, w, h) { }`, `layer(alpha) { }` | apply to the calls inside |
 
@@ -135,6 +135,7 @@ Since owl 22 a list can fill an array uniform, its numbers in order, lists in it
 flattened, at most 4096: `uniform float3 rocks[8];` takes `rocks.map(r => [r.x, r.y, r.size])`
 with exactly 8 of them. And `uniform shader name;` samples an image, given as a src the way
 `Image` takes one: `name.eval(uv)` is its color at `uv`, from 0 to 1 across it and repeating past.
+An animated GIF or WebP stays on one frame here, as it does as a model's `image:`.
 
 ```owl
 Shader {
