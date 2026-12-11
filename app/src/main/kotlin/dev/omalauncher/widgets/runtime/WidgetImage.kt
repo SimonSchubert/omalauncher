@@ -9,6 +9,8 @@ import android.graphics.drawable.AnimatedImageDrawable
 import android.graphics.drawable.Drawable
 import android.os.Handler
 import android.os.Looper
+import androidx.annotation.MainThread
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ImageBitmap
@@ -50,13 +52,13 @@ sealed interface WidgetImage {
         val width: Int,
         val height: Int,
     ) : WidgetImage {
-        private val listeners = LinkedHashSet<() -> Unit>()
+        val frame = mutableIntStateOf(0)
         private var playing = 0
-        private val callback by lazy {
-            val handler = Handler(Looper.getMainLooper())
+        private val handler = Handler(Looper.getMainLooper())
+        private val callback =
             object : Drawable.Callback {
                 override fun invalidateDrawable(who: Drawable) {
-                    for (listener in listeners.toList()) listener()
+                    handler.post { frame.intValue++ }
                 }
 
                 override fun scheduleDrawable(
@@ -74,20 +76,13 @@ sealed interface WidgetImage {
                     handler.removeCallbacks(what, who)
                 }
             }
+
+        init {
+            drawable.setBounds(0, 0, width, height)
+            drawable.callback = callback
         }
 
-        fun attach(onFrame: () -> Unit): () -> Unit {
-            if (listeners.isEmpty()) drawable.callback = callback
-            listeners += onFrame
-            return {
-                listeners -= onFrame
-                if (listeners.isEmpty()) {
-                    drawable.stop()
-                    drawable.callback = null
-                }
-            }
-        }
-
+        @MainThread
         fun setPlaying(active: Boolean) {
             if (active) {
                 playing++
@@ -98,6 +93,7 @@ sealed interface WidgetImage {
             }
         }
 
+        @MainThread
         fun stopAll() {
             playing = 0
             drawable.stop()
@@ -163,18 +159,19 @@ fun decodeAnimated(
     maxBytes: Long,
 ): WidgetImage.Animated? = decodeAnimated(ImageDecoder.createSource(ByteBuffer.wrap(bytes)), maxSide, maxBytes)
 
+private class NotAnimated : Exception(null, null, false, false)
+
 private fun decodeAnimated(
     source: ImageDecoder.Source,
     maxSide: Int,
     maxBytes: Long,
 ): WidgetImage.Animated? =
     try {
-        var animated = false
         var tw = 0
         var th = 0
         val drawable =
             ImageDecoder.decodeDrawable(source) { decoder, info, _ ->
-                animated = info.isAnimated
+                if (!info.isAnimated) throw NotAnimated()
                 val target = scaledTargetSize(info.size.width, info.size.height, maxSide, maxBytes)
                 if (target != null) {
                     tw = target.first
@@ -186,7 +183,7 @@ private fun decodeAnimated(
                 }
             }
         val anim = drawable as? AnimatedImageDrawable
-        if (!animated || anim == null || tw <= 0 || th <= 0) {
+        if (anim == null || tw <= 0 || th <= 0) {
             null
         } else {
             anim.repeatCount = AnimatedImageDrawable.REPEAT_INFINITE
@@ -204,17 +201,14 @@ fun drawAnimated(
     w: Float,
     h: Float,
     filter: android.graphics.ColorFilter? = null,
-    alpha: Float = 1f,
 ) {
+    image.frame.intValue
     if (image.width <= 0 || image.height <= 0 || w <= 0f || h <= 0f) return
     val save = canvas.save()
     canvas.translate(x, y)
-    image.drawable.setBounds(0, 0, max(1, w.roundToInt()), max(1, h.roundToInt()))
-    image.drawable.colorFilter = filter
-    image.drawable.alpha = (alpha.coerceIn(0f, 1f) * 255).roundToInt()
+    canvas.scale(w / image.width, h / image.height)
+    if (filter != null) canvas.saveLayer(0f, 0f, image.width.toFloat(), image.height.toFloat(), Paint().apply { colorFilter = filter })
     image.drawable.draw(canvas)
-    image.drawable.colorFilter = null
-    image.drawable.alpha = 255
     canvas.restoreToCount(save)
 }
 
