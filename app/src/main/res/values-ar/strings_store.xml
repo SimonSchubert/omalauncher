@@ -288,4 +288,6 @@
     <string name="store_panel_not_now">ليس الآن</string>
     <string name="store_panel_on">✓ يُفتح بـ: %1$s</string>
     <string name="store_panel_pick">اختر إيماءة</string>
+    <string name="store_tab_available_updates">تحديثات</string>
+    <string name="store_no_updates">لا توجد تحديثات لـ%1$s</string>
 </resources>

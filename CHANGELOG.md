@@ -6,6 +6,8 @@ Dates are when the build was uploaded to Play.
 
 ## Unreleased
 
+- The widget store has an updates tab that lists only the installed ones with an update available (#413).
+
 ## 1.19.0 (versionCode 55) – 2026-12-08
 
 - New terminal windows open in omaterminal, the launcher's own terminal, on new and existing installs;

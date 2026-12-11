@@ -194,4 +194,6 @@
     <string name="store_panel_not_now">あとで</string>
     <string name="store_panel_on">✓ %1$s で開きます</string>
     <string name="store_panel_pick">ジェスチャーを選ぶ</string>
+    <string name="store_tab_available_updates">アップデート</string>
+    <string name="store_no_updates">%1$sのアップデートはありません</string>
 </resources>

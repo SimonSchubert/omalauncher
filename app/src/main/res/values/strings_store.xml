@@ -263,4 +263,8 @@
     <string name="store_panel_not_now">not now</string>
     <string name="store_panel_on">✓ opens with %1$s</string>
     <string name="store_panel_pick">pick a gesture</string>
+    <!-- A store tab: the installed ones that have an update. -->
+    <string name="store_tab_available_updates">updates</string>
+    <!-- %1$s is what they are, like "widgets". -->
+    <string name="store_no_updates">no updates for %1$s</string>
 </resources>

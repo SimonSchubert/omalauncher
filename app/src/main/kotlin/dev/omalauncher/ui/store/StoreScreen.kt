@@ -348,10 +348,12 @@ private fun StoreList(
     Column(modifier) {
         val all = listed(market, faces)
         val installed = all.filter { it.market.installedVersion(it.e) != null }
+        val updates = installed.count { it.market.hasUpdate(it.e) }
         val tabs =
             buildList {
                 add(ALL to if (apps) market.entries.size - installed.size else market.entries.size)
                 add(NEW to all.count { it.e.new })
+                if (updates > 0 || filter.tab == UPDATES) add(UPDATES to updates)
                 if (faces != null) add(FULL_SCREEN to faces.entries.size)
                 // Categories the store added after this launcher was built get a tab too.
                 val known = { c: String -> Catalog.CATEGORIES.indexOf(c).takeIf { it >= 0 } ?: Int.MAX_VALUE }
@@ -366,7 +368,6 @@ private fun StoreList(
         val notInstalled = { l: Listed -> l.market.installedVersion(l.e) == null }
         val featured = if (featuring) all.filter { it.e.supported && notInstalled(it) }.take(FEATURED) else emptyList()
         val shown = shownEntries(market, faces, filter).filter { !featuring || notInstalled(it) } - featured.toSet()
-        val updates = installed.count { it.market.hasUpdate(it.e) }
         val loading = market.loading || faces?.loading == true
         val error = market.error ?: faces?.error
 
@@ -440,6 +441,7 @@ private fun StoreList(
                         error != null && all.isEmpty() -> BasicText(error.resolve(), style = Mono.copy(color = Palette.red))
                         all.isEmpty() -> BasicText(stringResource(R.string.store_empty, noun), style = Mono.copy(color = Palette.muted))
                         shown.isEmpty() && q.isEmpty() && filter.tab == NEW -> BasicText(stringResource(R.string.store_no_new, noun), style = Mono.copy(color = Palette.muted))
+                        shown.isEmpty() && q.isEmpty() && filter.tab == UPDATES -> BasicText(stringResource(R.string.store_no_updates, noun), style = Mono.copy(color = Palette.muted))
                         shown.isEmpty() && q.isEmpty() && filter.tab == INSTALLED -> BasicText(stringResource(R.string.store_none_installed, noun), style = Mono.copy(color = Palette.muted))
                         shown.isEmpty() && q.isEmpty() && filter.tab == FULL_SCREEN ->
                             faces?.error?.let { BasicText(it.resolve(), style = Mono.copy(color = Palette.red)) }
@@ -483,6 +485,7 @@ private fun shownEntries(
                 ALL -> m === market || q.isNotEmpty()
                 NEW -> e.new
                 INSTALLED -> m.installedVersion(e) != null
+                UPDATES -> m.installedVersion(e) != null && m.hasUpdate(e)
                 FULL_SCREEN -> m === faces
                 OTHER -> m === market && e.category == null
                 else -> m === market && e.category == filter.tab
@@ -496,12 +499,14 @@ private const val NEW = "new"
 private const val FULL_SCREEN = "full screen"
 private const val OTHER = "other"
 private const val INSTALLED = "installed"
+private const val UPDATES = "updates"
 
 @Composable
 private fun tabName(tab: String) =
     when (tab) {
         ALL -> stringResource(R.string.store_tab_all)
         NEW -> stringResource(R.string.store_tab_new)
+        UPDATES -> stringResource(R.string.store_tab_available_updates)
         OTHER -> stringResource(R.string.store_category_other)
         INSTALLED -> stringResource(R.string.store_tab_installed)
         FULL_SCREEN -> stringResource(R.string.store_full_screen)
