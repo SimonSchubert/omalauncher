@@ -71,4 +71,13 @@
     <string name="home_news_minutes">mnt</string>
     <string name="home_news_seconds">dtk</string>
     <string name="home_clear_text">hapus</string>
+    <string name="home_add_image">tambah foto atau GIF</string>
+    <string name="activity_share_to_home">Beranda</string>
+    <string name="art_added_to_home">ditambahkan ke beranda</string>
+    <string name="art_refused_unreadable">file tidak dapat dibaca</string>
+    <string name="art_refused_empty">file kosong</string>
+    <string name="art_refused_not_image">bukan gambar atau GIF yang didukung</string>
+    <string name="art_refused_corrupt">gambar tidak dapat dibuka</string>
+    <string name="art_refused_too_big">gambar terlalu besar</string>
+    <string name="art_refused_save_failed">gagal menyimpan gambar</string>
 </resources>

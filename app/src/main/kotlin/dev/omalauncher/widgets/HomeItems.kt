@@ -62,6 +62,17 @@ data class Folder(
     override val resizable get() = false
 }
 
+data class ArtItem(
+    val id: String,
+    override val page: Int,
+) : HomeItem {
+    override val key get() = "$ART_KEY_PREFIX$id"
+    override val size get() = 2 to 2
+    override val minSize get() = 1 to 1
+}
+
+const val ART_KEY_PREFIX = "art:"
+
 data class FolderEntry(
     val key: String,
     val page: Int,
@@ -347,6 +358,85 @@ class Shortcuts(
     private companion object {
         const val ITEMS = "items"
         const val FOLDERS = "folders"
+        const val VERSION = 1
+    }
+}
+
+class ArtTiles(
+    context: Context,
+    private val layout: WidgetLayout,
+) {
+    private val prefs = context.getSharedPreferences("art_tiles", Context.MODE_PRIVATE)
+    val items = mutableStateListOf<ArtItem>()
+
+    init {
+        (Versioned.read(prefs.getString(ITEMS, null), VERSION) as? JSONArray)?.let { array ->
+            items += array.mapObjects { ArtItem(it.getString("id"), it.optInt("page", 1)) }
+        }
+    }
+
+    fun onGrid(screen: Screen = layout.screen): List<ArtItem> {
+        if (screen == Screen.MAIN) return items.toList()
+        layout.pageStamp
+        return items.map { it.copy(page = layout.page(it.key, screen) ?: screen.fromMain(it.page)) }
+    }
+
+    fun add(
+        id: String,
+        page: Int,
+    ): ArtItem {
+        val item = ArtItem(id, page)
+        items.removeAll { it.id == id }
+        if (layout.screen == Screen.MAIN) {
+            items += item
+        } else {
+            items += item.copy(page = 1)
+            layout.setPage(item.key, page)
+        }
+        save()
+        return item
+    }
+
+    fun move(
+        key: String,
+        page: Int,
+        screen: Screen = layout.screen,
+    ) {
+        if (screen != Screen.MAIN) {
+            layout.setPage(key, page, screen)
+            return
+        }
+        val i = items.indexOfFirst { it.key == key }
+        if (i < 0) return
+        items[i] = items[i].copy(page = page)
+        save()
+    }
+
+    fun replace(next: List<ArtItem>) {
+        val keep = next.mapTo(HashSet()) { it.key }
+        items.map { it.key }.filter { it !in keep }.forEach(layout::remove)
+        items.clear()
+        items += next
+        save()
+    }
+
+    fun remove(key: String) {
+        if (items.removeAll { it.key == key }) save()
+    }
+
+    fun ids(): Set<String> = items.mapTo(HashSet()) { it.id }
+
+    private fun save() {
+        val array = JSONArray()
+        for (item in items) array.put(JSONObject().put("id", item.id).put("page", item.page))
+        prefs.edit { putString(ITEMS, Versioned.write(VERSION, array)) }
+        onSave()
+    }
+
+    var onSave: () -> Unit = {}
+
+    private companion object {
+        const val ITEMS = "items"
         const val VERSION = 1
     }
 }

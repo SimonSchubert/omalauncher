@@ -20,6 +20,7 @@ class HomeStore(
     private val dir = LauncherData.homeDir(context)
     private val layout get() = engine.layout
     private val shortcuts get() = engine.shortcuts
+    private val artTiles get() = engine.artTiles
 
     /** Keys this launcher doesn't know are written back as they were. */
     private var table: Map<String, Any> = emptyMap()
@@ -118,6 +119,7 @@ class HomeStore(
                             is WidgetItem -> WidgetTile(item.key, cell)
                             is Shortcut -> AppTile(fileKey(item.key), cell)
                             is Folder -> FolderTile(item.name, item.apps.map { fileKey(it.key) }, cell)
+                            is ArtItem -> ArtTile(item.id, cell)
                         }
                     }
             if (tiles.isNotEmpty()) pages += TilePage(tiles)
@@ -148,10 +150,11 @@ class HomeStore(
                     is WidgetTile -> tile.file
                     is AppTile -> shortcutKey(tile.app)
                     is FolderTile -> tile.apps.firstNotNullOfOrNull(::shortcutKey)?.let { first -> shortcuts.items.firstOrNull { it.key == first }?.folder }
+                    is ArtTile -> "$ART_KEY_PREFIX${tile.image}"
                 }
             val item = key?.let(onHome::get)
             return when {
-                item == null -> null.also { problems += "$where: ${(tile as? WidgetTile)?.file ?: (tile as? AppTile)?.app ?: "the folder"} isn't on home; the pages at the top put things on home" }
+                item == null -> null.also { problems += "$where: ${(tile as? WidgetTile)?.file ?: (tile as? AppTile)?.app ?: (tile as? ArtTile)?.image ?: "the folder"} isn't on home; the pages at the top put things on home" }
                 !placed.add(item.key) -> null.also { problems += "$where: ${item.key} is on this screen already; left out here" }
                 else -> item
             }
@@ -203,6 +206,7 @@ class HomeStore(
         val widgets = ArrayList<Pair<WidgetSpec, Int>>()
         val apps = ArrayList<Shortcut>()
         val folders = ArrayList<FolderEntry>()
+        val arts = ArrayList<ArtItem>()
         val cells = HashMap<String, Cell?>()
         val known = shortcuts.items.associateBy { it.key }
 
@@ -273,9 +277,24 @@ class HomeStore(
                                 key = folder
                                 size = 1 to 1
                             }
+                            is ArtTile -> {
+                                if (!dev.omalauncher.art.ArtStore.isId(tile.image) || engine.artStore.file(tile.image) == null) {
+                                    gone = true
+                                    problems += "$at: ${tile.image}$MISSING"
+                                    return@forEachIndexed
+                                }
+                                val item = ArtItem(tile.image, page)
+                                if (!placed.add(item.key)) {
+                                    problems += "$at: ${tile.image} is on home already; left out here"
+                                    return@forEachIndexed
+                                }
+                                arts += item
+                                key = item.key
+                                size = item.size
+                            }
                         }
                         if (key in cells) return@forEachIndexed
-                        cells[key] = cell(tile.cell, size, file.columns, cols, tile is WidgetTile, taken, at, problems)
+                        cells[key] = cell(tile.cell, size, file.columns, cols, tile is WidgetTile || tile is ArtTile, taken, at, problems)
                     }
                 }
             }
@@ -285,6 +304,7 @@ class HomeStore(
         try {
             for ((spec, page) in widgets) if (layout.page(spec.file.name, Screen.MAIN) != page) engine.moveToPage(WidgetItem(spec), page, Screen.MAIN)
             shortcuts.replace(apps, folders)
+            artTiles.replace(arts)
             for ((key, cell) in cells) if (cell == null) layout.clearCell(key, Screen.MAIN) else layout.set(key, cell, Screen.MAIN)
             layout.save()
         } finally {
@@ -298,7 +318,9 @@ class HomeStore(
         screen: Screen,
         specs: Map<String, WidgetSpec>,
         cols: Int,
-    ): Pair<Int, Int> = layout.cell(key, screen)?.let { it.w to it.h } ?: specs[key]?.size ?: (cols / 2 to 3)
+    ): Pair<Int, Int> =
+        layout.cell(key, screen)?.let { it.w to it.h }
+            ?: if (key.startsWith(ART_KEY_PREFIX)) (2 to 2) else specs[key]?.size ?: (cols / 2 to 3)
 
     private fun cell(
         cell: Cell?,

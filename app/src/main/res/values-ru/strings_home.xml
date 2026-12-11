@@ -76,4 +76,13 @@
     <string name="home_news_minutes">мин</string>
     <string name="home_news_seconds">сек</string>
     <string name="home_clear_text">очистить</string>
+    <string name="home_add_image">добавить фото или GIF</string>
+    <string name="activity_share_to_home">Главный экран</string>
+    <string name="art_added_to_home">добавлено на главный экран</string>
+    <string name="art_refused_unreadable">не удалось прочитать файл</string>
+    <string name="art_refused_empty">файл пуст</string>
+    <string name="art_refused_not_image">неподдерживаемое изображение или GIF</string>
+    <string name="art_refused_corrupt">не удалось открыть изображение</string>
+    <string name="art_refused_too_big">изображение слишком большое</string>
+    <string name="art_refused_save_failed">не удалось сохранить изображение</string>
 </resources>
