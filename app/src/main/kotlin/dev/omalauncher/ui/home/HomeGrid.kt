@@ -697,7 +697,10 @@ internal fun HomeGrid(
                 HorizontalPager(
                     pager,
                     Modifier.fillMaxSize().then(curlOver),
-                    beyondViewportPageCount = 2,
+                    // Two pages either side are made while home rests, one while a swipe moves: the window counts
+                    // from the pages showing, so with two a swipe's first frame made the page beyond the one coming in
+                    // (40-50 ms on a Pixel 10's release build). Made at rest, the next page waits for the swipe to land.
+                    beyondViewportPageCount = if (pager.isScrollInProgress) 1 else 2,
                     flingBehavior = if (curl.on) curlFling else flatFling,
                     key = { slots.getOrNull(it)?.first() ?: -it },
                     userScrollEnabled = !locked,
