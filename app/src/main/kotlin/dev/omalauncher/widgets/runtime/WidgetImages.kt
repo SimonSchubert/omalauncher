@@ -156,7 +156,7 @@ internal class WidgetImages(
         val image = decoded.getOrNull()
         val failure = if (remote) "image '$src' couldn't be downloaded, or isn't an image" else "image '$src' couldn't be loaded"
         if (image == null) report(failure) else retract(failure)
-        images[src] = image
+        (images.put(src, image) as? WidgetImage.Animated)?.stopAll()
     }
 
     private suspend fun decode(

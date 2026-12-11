@@ -682,7 +682,7 @@ internal class PageCurlStage(private val pager: PagerState) {
     var shadow = Color(0xff3c1e0a)
     var turning by mutableStateOf(false)
         private set
-    private var frame by mutableIntStateOf(0)
+    private val frame = mutableIntStateOf(0)
     private var snapshotFailed by mutableStateOf(false)
 
     private val layers = HashMap<Int, GraphicsLayer>()
@@ -755,7 +755,7 @@ internal class PageCurlStage(private val pager: PagerState) {
     }
 
     private fun DrawScope.turn() {
-        if (frame < 0) return
+        frame.intValue
         val sheet = machine.sheet ?: return
         val leaf = machine.leaf
         val book = bookAt(leaf)
@@ -796,7 +796,7 @@ internal class PageCurlStage(private val pager: PagerState) {
             try {
                 val picture = layer.toImageBitmap().asAndroidBitmap()
                 if (turning) snapshots[index] = picture
-                frame++
+                frame.intValue++
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Throwable) {
@@ -890,7 +890,7 @@ internal class PageCurlStage(private val pager: PagerState) {
                     step.snapTo?.let { pager.scrollToPage(it) }
                     break
                 }
-                frame++
+                frame.intValue++
             }
         } finally {
             turning = false

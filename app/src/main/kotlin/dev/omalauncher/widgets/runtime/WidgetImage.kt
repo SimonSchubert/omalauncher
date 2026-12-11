@@ -101,31 +101,13 @@ sealed interface WidgetImage {
     }
 }
 
-fun isMaybeAnimated(bytes: ByteArray): Boolean {
-    if (bytes.size >= 6) {
-        val isGif =
-            bytes[0] == 'G'.code.toByte() &&
-                bytes[1] == 'I'.code.toByte() &&
-                bytes[2] == 'F'.code.toByte() &&
-                bytes[3] == '8'.code.toByte() &&
-                (bytes[4] == '7'.code.toByte() || bytes[4] == '9'.code.toByte()) &&
-                bytes[5] == 'a'.code.toByte()
-        if (isGif) return true
-    }
-    if (bytes.size >= 12) {
-        val isWebp =
-            bytes[0] == 'R'.code.toByte() &&
-                bytes[1] == 'I'.code.toByte() &&
-                bytes[2] == 'F'.code.toByte() &&
-                bytes[3] == 'F'.code.toByte() &&
-                bytes[8] == 'W'.code.toByte() &&
-                bytes[9] == 'E'.code.toByte() &&
-                bytes[10] == 'B'.code.toByte() &&
-                bytes[11] == 'P'.code.toByte()
-        if (isWebp) return true
-    }
-    return false
-}
+fun isMaybeAnimated(bytes: ByteArray): Boolean =
+    bytes.startsWith("GIF87a") || bytes.startsWith("GIF89a") || (bytes.startsWith("RIFF") && bytes.startsWith("WEBP", at = 8))
+
+private fun ByteArray.startsWith(
+    ascii: String,
+    at: Int = 0,
+): Boolean = size >= at + ascii.length && ascii.indices.all { this[at + it] == ascii[it].code.toByte() }
 
 fun scaledTargetSize(
     width: Int,
@@ -172,22 +154,14 @@ private fun decodeAnimated(
         val drawable =
             ImageDecoder.decodeDrawable(source) { decoder, info, _ ->
                 if (!info.isAnimated) throw NotAnimated()
-                val target = scaledTargetSize(info.size.width, info.size.height, maxSide, maxBytes)
-                if (target != null) {
-                    tw = target.first
-                    th = target.second
-                    decoder.setTargetSize(tw, th)
-                } else {
-                    tw = info.size.width
-                    th = info.size.height
-                }
+                val (w, h) = scaledTargetSize(info.size.width, info.size.height, maxSide, maxBytes) ?: throw NotAnimated()
+                tw = w
+                th = h
+                decoder.setTargetSize(w, h)
             }
-        val anim = drawable as? AnimatedImageDrawable
-        if (anim == null || tw <= 0 || th <= 0) {
-            null
-        } else {
-            anim.repeatCount = AnimatedImageDrawable.REPEAT_INFINITE
-            WidgetImage.Animated(anim, tw, th)
+        (drawable as? AnimatedImageDrawable)?.let {
+            it.repeatCount = AnimatedImageDrawable.REPEAT_INFINITE
+            WidgetImage.Animated(it, tw, th)
         }
     } catch (_: Throwable) {
         null

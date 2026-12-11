@@ -498,7 +498,6 @@ fun MenuItems(
     }
 }
 
-
 fun Modifier.panelInsets(): Modifier = if (LauncherStyle.panelsWrapScreen) this else safeDrawingPadding().padding(PanelGap)
 
 @Composable
