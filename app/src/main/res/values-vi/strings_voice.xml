@@ -124,6 +124,11 @@
     <string name="voice_parakeet_damaged">bản tải xuống bị hỏng; thử lại</string>
     <!-- %1$s is a language name, like Japanese. -->
     <string name="voice_parakeet_language">Parakeet không hỗ trợ %1$s: trình nhận dạng của điện thoại sẽ nghe thay.</string>
+    <string name="voice_recognition_russian">nhận dạng giọng nói tiếng Nga</string>
+    <string name="voice_recognition_as_above">như trên</string>
+    <string name="voice_recognition_gigaam">GigaAM, trên điện thoại này</string>
+    <string name="voice_gigaam_about">GigaAM của Sber nhận dạng tiếng Nga ngay trên điện thoại này: không cần mạng, không có tiếng bíp, chỉ bằng một phần ba Parakeet. Văn bản không có chữ hoa và dấu câu. Dung lượng tải xuống %1$s.</string>
+    <string name="voice_gigaam_delete">xóa GigaAM · %1$s</string>
     <string name="voice_reading">đọc to</string>
     <string name="voice_reading_phone">chuyển văn bản thành giọng nói của điện thoại</string>
     <string name="voice_reading_supertonic">Supertonic, trên điện thoại này</string>

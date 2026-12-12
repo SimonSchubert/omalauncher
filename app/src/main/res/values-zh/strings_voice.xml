@@ -95,6 +95,11 @@
     <string name="voice_parakeet_space">空间不足：还需要 %1$s</string>
     <string name="voice_parakeet_damaged">下载的文件已损坏，请重试</string>
     <string name="voice_parakeet_language">Parakeet 不支持%1$s：改用手机自带的语音识别。</string>
+    <string name="voice_recognition_russian">俄语语音识别</string>
+    <string name="voice_recognition_as_above">同上</string>
+    <string name="voice_recognition_gigaam">GigaAM，在这部手机上</string>
+    <string name="voice_gigaam_about">Sber 的 GigaAM 直接在这部手机上识别俄语：离线运行，没有提示音，大小只有 Parakeet 的三分之一。识别出的文字没有大写和标点。需要下载 %1$s。</string>
+    <string name="voice_gigaam_delete">删除 GigaAM · %1$s</string>
     <string name="voice_reading">朗读</string>
     <string name="voice_reading_phone">手机自带的文字转语音</string>
     <string name="voice_reading_supertonic">Supertonic，在这部手机上</string>

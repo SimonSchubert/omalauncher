@@ -124,6 +124,11 @@
     <string name="voice_parakeet_damaged">다운로드한 파일이 손상되었습니다. 다시 시도하세요</string>
     <!-- %1$s is a language name, like Japanese. -->
     <string name="voice_parakeet_language">Parakeet은 %1$s을(를) 지원하지 않아 휴대전화의 음성 인식기가 대신 듣습니다.</string>
+    <string name="voice_recognition_russian">러시아어 음성 인식</string>
+    <string name="voice_recognition_as_above">위와 같음</string>
+    <string name="voice_recognition_gigaam">GigaAM, 이 휴대전화에서</string>
+    <string name="voice_gigaam_about">Sber의 GigaAM은 이 휴대전화에서 직접 러시아어 음성을 인식합니다. 오프라인으로, 신호음 없이, Parakeet의 3분의 1 크기입니다. 텍스트에는 대문자와 문장 부호가 없습니다. 다운로드 크기는 %1$s입니다.</string>
+    <string name="voice_gigaam_delete">GigaAM 삭제 · %1$s</string>
     <!-- Reading aloud in the voice settings: the phone's text-to-speech, or Supertonic, downloaded on request. -->
     <string name="voice_reading">소리 내어 읽기</string>
     <string name="voice_reading_phone">휴대전화의 텍스트 음성 변환</string>

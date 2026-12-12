@@ -125,6 +125,11 @@
     <string name="voice_parakeet_damaged">فایل بارگیری‌شده خراب بود؛ دوباره تلاش کنید</string>
     <!-- %1$s is a language name, like Japanese. -->
     <string name="voice_parakeet_language">\u200fParakeet این زبان را نمی‌شناسد: ⁨%1$s⁩. به‌جایش تشخیص گفتار تلفن گوش می‌دهد.</string>
+    <string name="voice_recognition_russian">تشخیص گفتار روسی</string>
+    <string name="voice_recognition_as_above">مانند بالا</string>
+    <string name="voice_recognition_gigaam">\u200fGigaAM، در همین تلفن</string>
+    <string name="voice_gigaam_about">\u200fGigaAM ساخت Sber گفتار روسی را در خود همین تلفن تشخیص می‌دهد: آفلاین، بدون بوق، با یک‌سوم حجم Parakeet. متن بدون حروف بزرگ و نشانه‌گذاری می‌آید. حجم بارگیری: ⁨%1$s⁩.</string>
+    <string name="voice_gigaam_delete">حذف GigaAM · ⁨%1$s⁩</string>
     <!-- Reading aloud in the voice settings: the phone's text-to-speech, or Supertonic, downloaded on request. -->
     <string name="voice_reading">خواندن با صدای بلند</string>
     <string name="voice_reading_phone">تبدیل متن به گفتار تلفن</string>
