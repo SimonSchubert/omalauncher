@@ -26,6 +26,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.geometry.toRect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Outline
+import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.graphics.PathMeasure
 import androidx.compose.ui.graphics.PathOperation
 import androidx.compose.ui.graphics.addOutline
@@ -151,8 +152,19 @@ internal fun screenRing(
         } else {
             Path().apply { addRoundRect(concentricInnerEdge(size, width, shape.cornersClockwiseFromTopLeft)) }
         }
-    return Path.combine(PathOperation.Difference, outer, inner)
+    val ring = Path()
+    return if (ring.op(outer, inner, PathOperation.Difference)) ring else evenOddRing(outer, inner)
 }
+
+private fun evenOddRing(
+    outer: Path,
+    inner: Path,
+): Path =
+    Path().apply {
+        fillType = PathFillType.EvenOdd
+        addPath(outer)
+        addPath(inner)
+    }
 
 internal fun concentricInnerEdge(
     size: Size,

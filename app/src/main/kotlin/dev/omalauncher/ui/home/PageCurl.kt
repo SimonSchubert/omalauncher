@@ -49,6 +49,8 @@ import dev.omalauncher.system.changeObserver
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlin.math.PI
@@ -750,6 +752,14 @@ private class CurlPainter {
     }
 }
 
+internal suspend fun untilInterrupted(scroll: suspend () -> Unit) {
+    try {
+        scroll()
+    } catch (_: CancellationException) {
+        currentCoroutineContext().ensureActive()
+    }
+}
+
 internal class PageCurlStage(private val pager: PagerState) {
     var on by mutableStateOf(false)
     var isSpread: (Int) -> Boolean = { false }
@@ -976,7 +986,7 @@ internal class PageCurlStage(private val pager: PagerState) {
                     if (bookAt(machine.leaf)) snapshot(scope, machine.leaf + 1)
                 }
                 if (step.done) {
-                    step.snapTo?.let { pager.scrollToPage(it) }
+                    step.snapTo?.let { page -> untilInterrupted { pager.scrollToPage(page) } }
                     break
                 }
                 frame.intValue++

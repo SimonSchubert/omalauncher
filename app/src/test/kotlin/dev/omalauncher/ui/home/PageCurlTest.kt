@@ -1,5 +1,11 @@
 package dev.omalauncher.ui.home
 
+import androidx.compose.foundation.MutatePriority
+import androidx.compose.foundation.MutatorMutex
+import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -317,4 +323,33 @@ class PageCurlTest {
         }
         assertEquals(0, m.letGo(at = at, pageCount = 4, pagesPerSide = 1, aspect = tall, heldStill = false, flingSpeed = -2.5f).target)
     }
+
+    @Test
+    fun aDragTakingOverTheLastScrollLeavesTheCurlRunning() =
+        runBlocking {
+            val scrolling = MutatorMutex()
+            var wentOn = false
+            val curl =
+                launch(start = CoroutineStart.UNDISPATCHED) {
+                    untilInterrupted { scrolling.mutate { awaitCancellation() } }
+                    wentOn = true
+                }
+            scrolling.mutate(MutatePriority.UserInput) {}
+            curl.join()
+            assertTrue(wentOn)
+        }
+
+    @Test
+    fun aCurlNoLongerShownStopsDuringItsLastScroll() =
+        runBlocking {
+            var wentOn = false
+            val curl =
+                launch(start = CoroutineStart.UNDISPATCHED) {
+                    untilInterrupted { awaitCancellation() }
+                    wentOn = true
+                }
+            curl.cancel()
+            curl.join()
+            assertFalse(wentOn)
+        }
 }
