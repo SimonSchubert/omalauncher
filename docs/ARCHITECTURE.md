@@ -118,7 +118,8 @@ a device with a release build before changing one.
 - **The drawer** (`DesktopScreen`, `ui/home/Launcher.kt`) stays composed after
   its first opening, upright and in landscape, so both go through the same
   `Column`. Building its list on each opening held a Galaxy Tab A8's first frame
-  for 120-220 ms.
+  for 120-220 ms. It's also made three seconds after home starts, while home
+  rests: the first opening's worst frame on a Pixel 10 went from 34 ms to 17.
 - **A `Shader` node** (`ShaderNode`, `widgets/render/Canvas.kt`) always has a
   graphics layer. One that reads `time` redraws every frame, and without a layer
   of its own so does everything around it. One that doesn't is kept in an
