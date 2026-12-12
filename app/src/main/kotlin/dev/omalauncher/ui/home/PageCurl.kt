@@ -6,6 +6,7 @@ import android.graphics.BitmapShader
 import android.graphics.Canvas
 import android.graphics.Matrix
 import android.graphics.Paint
+import android.graphics.Path
 import android.graphics.Shader
 import android.os.Handler
 import android.os.Looper
@@ -17,6 +18,7 @@ import androidx.compose.foundation.interaction.DragInteraction
 import androidx.compose.foundation.pager.PagerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -41,6 +43,7 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.PointerId
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
 import dev.omalauncher.system.changeObserver
 import kotlinx.coroutines.CancellationException
@@ -61,6 +64,7 @@ internal const val MESH_COLUMNS = 56
 internal const val MESH_ROWS = 30
 private const val MESH_POINTS = (MESH_COLUMNS + 1) * (MESH_ROWS + 1)
 private const val EYE_DISTANCE = 4.5f
+private const val EDGE_BLEED = 2f
 private const val BEND_START = .1f
 private const val BEND_LENGTH = .9f
 private const val PI_F = PI.toFloat()
@@ -519,152 +523,189 @@ internal class CurlTurnMachine {
     }
 }
 
+internal class CurlOutline {
+    val onScreen = FloatArray(MESH_POINTS * 2)
+    val foldColumn = IntArray(MESH_ROWS + 1)
+
+    fun isFolded(): Boolean = foldColumn.any { it < MESH_COLUMNS }
+
+    fun isFoldedInEveryRow(): Boolean = foldColumn.all { it < MESH_COLUMNS }
+
+    fun foldX(row: Int): Float = x(row, foldColumn[row])
+
+    fun x(
+        row: Int,
+        column: Int,
+    ): Float = onScreen[(row * (MESH_COLUMNS + 1) + column) * 2]
+
+    fun y(
+        row: Int,
+        column: Int,
+    ): Float = onScreen[(row * (MESH_COLUMNS + 1) + column) * 2 + 1]
+
+    fun project(
+        sheet: CurlSheet,
+        spine: Float,
+        wide: Float,
+        centerX: Float,
+        centerY: Float,
+    ) {
+        sheet.build()
+        val points = sheet.points
+        var k = 0
+        for (row in 0..MESH_ROWS) {
+            var fold = 0
+            var furthest = Float.NEGATIVE_INFINITY
+            for (column in 0..MESH_COLUMNS) {
+                val perspective = 1 - points[k * 3 + 2] / EYE_DISTANCE
+                val x = centerX + (spine + points[k * 3] * wide - centerX) / perspective
+                onScreen[k * 2] = x
+                onScreen[k * 2 + 1] = centerY + (points[k * 3 + 1] * wide - centerY) / perspective
+                if (x >= furthest) {
+                    furthest = x
+                    fold = column
+                }
+                k++
+            }
+            foldColumn[row] = fold
+        }
+    }
+}
+
 private class CurlPainter {
-    private val onScreen = FloatArray(MESH_POINTS * 2)
+    private val outline = CurlOutline()
     private val onPicture = FloatArray(MESH_POINTS * 2)
-    private val shadowAt = FloatArray(MESH_POINTS * 2)
-    private val frontLight = IntArray(MESH_POINTS * 2)
-    private val backLight = IntArray(MESH_POINTS * 2)
-    private val colors = IntArray(MESH_POINTS * 2)
-    private val facingUp = ShortArray(MESH_COLUMNS * MESH_ROWS * 6)
-    private val facingDown = ShortArray(MESH_COLUMNS * MESH_ROWS * 6)
-    private val allTriangles = ShortArray(MESH_COLUMNS * MESH_ROWS * 6)
-    private val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
+    private val triangles = ShortArray(MESH_COLUMNS * MESH_ROWS * 6)
+    private val picturePaint = Paint(Paint.FILTER_BITMAP_FLAG)
+    private val backPaint = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val uncovered = Path()
+    private val folded = Path()
     private val matrix = Matrix()
     private var frontShaderOf: Bitmap? = null
     private var frontShader: BitmapShader? = null
     private var backShaderOf: Bitmap? = null
     private var backShader: BitmapShader? = null
 
-    init {
-        var o = 0
-        for (row in 0 until MESH_ROWS) for (column in 0 until MESH_COLUMNS) {
-            val topLeft = row * (MESH_COLUMNS + 1) + column
-            val topRight = topLeft + 1
-            val bottomLeft = topLeft + MESH_COLUMNS + 1
-            val bottomRight = bottomLeft + 1
-            for (x in intArrayOf(topLeft, bottomLeft, topRight, topRight, bottomLeft, bottomRight)) allTriangles[o++] = x.toShort()
-        }
-    }
-
-    private fun tint(
-        argb: Int,
-        by: Float,
-    ): Int {
-        val r = ((argb shr 16 and 0xff) * by).toInt()
-        val g = ((argb shr 8 and 0xff) * by).toInt()
-        val b = ((argb and 0xff) * by).toInt()
-        return (0xff shl 24) or (r shl 16) or (g shl 8) or b
-    }
-
-    fun draw(
-        canvas: Canvas,
+    fun shape(
         sheet: CurlSheet,
         spine: Float,
-        top: Float,
         wide: Float,
         high: Float,
         centerX: Float,
         centerY: Float,
-        front: Bitmap?,
-        frontLeft: Float,
-        back: Bitmap?,
-        backLeft: Float,
-        paper: Int,
-        shadow: Int,
     ) {
-        sheet.build()
-        val points = sheet.points
-        val spineShade = sin(PI_F * clamp01(sheet.progress))
-        val lightLength = sqrt(.32f * .32f + .22f * .22f + .92f * .92f)
-        val lightX = -.32f / lightLength
-        val lightZ = .92f / lightLength
+        outline.project(sheet, spine, wide, centerX, centerY)
         var k = 0
-        for (row in 0..MESH_ROWS) {
-            val v = row.toFloat() / MESH_ROWS
-            for (column in 0..MESH_COLUMNS) {
-                val s = column.toFloat() / MESH_COLUMNS
-                val x = points[k * 3]
-                val y = points[k * 3 + 1]
-                val z = points[k * 3 + 2]
-                val perspective = 1 - z / EYE_DISTANCE
-                onScreen[k * 2] = centerX + (spine + x * wide - centerX) / perspective
-                onScreen[k * 2 + 1] = centerY + (top + y * wide - centerY) / perspective
-                onPicture[k * 2] = s * wide
-                onPicture[k * 2 + 1] = v * high
-                val a = sheet.angles[k]
-                val facing = -sin(a) * lightX + cos(a) * lightZ
-                val fold = 1 - .24f * spineShade * exp(-s / .05f)
-                frontLight[k] = tint(-1, (.5f + .5f * smoothstep(0f, .92f, clamp01(facing))) * fold)
-                backLight[k] = tint(-1, (.5f + .5f * smoothstep(0f, .92f, clamp01(-facing))) * fold)
-                shadowAt[k * 2] = spine + (x + z * .32f) * wide
-                shadowAt[k * 2 + 1] = top + (y + z * .10f) * wide
-                val edge = smoothstep(0f, .08f, 1 - s) * smoothstep(0f, .05f, v) * smoothstep(0f, .05f, 1 - v)
-                val alpha = .6f * smoothstep(.004f, .07f, z) / (1 + z * z / .09f) * edge
-                colors[k] = ((alpha * 255).toInt() shl 24) or (shadow and 0xffffff)
-                k++
-            }
+        for (row in 0..MESH_ROWS) for (column in 0..MESH_COLUMNS) {
+            onPicture[k++] = column.toFloat() / MESH_COLUMNS * wide
+            onPicture[k++] = row.toFloat() / MESH_ROWS * high
         }
-        var up = 0
-        var down = 0
-        for (row in 0 until MESH_ROWS) for (column in 0 until MESH_COLUMNS) {
-            val a = row * (MESH_COLUMNS + 1) + column
-            val o = (row * MESH_COLUMNS + column) * 6
-            if (cos((sheet.angles[a] + sheet.angles[a + 1]) / 2) >= 0f) {
-                allTriangles.copyInto(facingUp, up, o, o + 6)
-                up += 6
-            } else {
-                allTriangles.copyInto(facingDown, down, o, o + 6)
-                down += 6
-            }
-        }
-        paint.shader = null
-        paint.color = -1
-        canvas.drawVertices(Canvas.VertexMode.TRIANGLES, MESH_POINTS * 2, shadowAt, 0, null, 0, colors, 0, allTriangles, 0, allTriangles.size, paint)
-        face(canvas, facingUp, up, frontLight, front, frontLeft, wide, false, paper)
-        face(canvas, facingDown, down, backLight, back, backLeft, wide, true, paper)
-        paint.shader = null
+        val beyond = 2 * (centerX + wide)
+        uncovered.rewind()
+        uncovered.moveTo(beyond, -high)
+        uncovered.lineTo(outline.foldX(0), -high)
+        for (row in 0..MESH_ROWS) uncovered.lineTo(outline.foldX(row), outline.y(row, outline.foldColumn[row]))
+        uncovered.lineTo(outline.foldX(MESH_ROWS), 2 * high)
+        uncovered.lineTo(beyond, 2 * high)
+        uncovered.close()
+        folded.rewind()
+        if (!outline.isFolded()) return
+        folded.moveTo(outline.foldX(0), outline.y(0, outline.foldColumn[0]))
+        for (row in 1..MESH_ROWS) folded.lineTo(outline.foldX(row), outline.y(row, outline.foldColumn[row]))
+        for (column in outline.foldColumn[MESH_ROWS] + 1..MESH_COLUMNS) folded.lineTo(outline.x(MESH_ROWS, column), outline.y(MESH_ROWS, column))
+        for (row in MESH_ROWS - 1 downTo 0) folded.lineTo(outline.x(row, MESH_COLUMNS), outline.y(row, MESH_COLUMNS))
+        for (column in MESH_COLUMNS - 1 downTo outline.foldColumn[0] + 1) folded.lineTo(outline.x(0, column), outline.y(0, column))
+        folded.close()
     }
 
-    private fun face(
+    inline fun whereUncovered(
         canvas: Canvas,
-        triangles: ShortArray,
-        count: Int,
-        light: IntArray,
-        picture: Bitmap?,
+        draw: () -> Unit,
+    ) {
+        val saved = canvas.save()
+        canvas.clipPath(uncovered)
+        draw()
+        canvas.restoreToCount(saved)
+    }
+
+    inline fun whereNotFoldedOver(
+        canvas: Canvas,
+        draw: () -> Unit,
+    ) {
+        val saved = canvas.save()
+        canvas.clipOutPath(folded)
+        draw()
+        canvas.restoreToCount(saved)
+    }
+
+    fun front(
+        canvas: Canvas,
+        picture: Bitmap,
+        left: Float,
+        backHidesFront: Boolean,
+    ) {
+        if (frontShaderOf !== picture) {
+            frontShader = BitmapShader(picture, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP)
+            frontShaderOf = picture
+        }
+        matrix.setTranslate(-left, 0f)
+        val saved = canvas.save()
+        if (!outline.isFoldedInEveryRow()) canvas.clipOutPath(uncovered)
+        if (!backHidesFront) canvas.clipOutPath(folded)
+        for (row in 0..MESH_ROWS) if (outline.foldColumn[row] == MESH_COLUMNS) outline.onScreen[(row * (MESH_COLUMNS + 1) + MESH_COLUMNS) * 2] += EDGE_BLEED
+        mesh(canvas, frontShader!!) { upper, lower -> 0 until maxOf(upper, lower) }
+        canvas.restoreToCount(saved)
+    }
+
+    fun back(
+        canvas: Canvas,
+        color: Int,
+    ) {
+        backPaint.color = color
+        canvas.drawPath(folded, backPaint)
+    }
+
+    fun back(
+        canvas: Canvas,
+        picture: Bitmap,
         left: Float,
         wide: Float,
-        mirrored: Boolean,
-        paper: Int,
     ) {
-        if (count == 0) return
-        for (i in 0 until MESH_POINTS) colors[i] = tint(paper, (light[i] and 0xff) / 255f)
-        paint.shader = null
-        canvas.drawVertices(Canvas.VertexMode.TRIANGLES, MESH_POINTS * 2, onScreen, 0, null, 0, colors, 0, triangles, 0, count, paint)
-        if (picture == null || picture.isRecycled) return
-        val shader =
-            if (mirrored) {
-                if (backShaderOf !== picture) {
-                    backShader = BitmapShader(picture, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP)
-                    backShaderOf = picture
-                }
-                backShader!!
-            } else {
-                if (frontShaderOf !== picture) {
-                    frontShader = BitmapShader(picture, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP)
-                    frontShaderOf = picture
-                }
-                frontShader!!
-            }
-        if (mirrored) {
-            matrix.setScale(-1f, 1f)
-            matrix.postTranslate(wide + left, 0f)
-        } else {
-            matrix.setTranslate(-left, 0f)
+        if (backShaderOf !== picture) {
+            backShader = BitmapShader(picture, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP)
+            backShaderOf = picture
         }
+        matrix.setScale(-1f, 1f)
+        matrix.postTranslate(wide + left, 0f)
+        val saved = canvas.save()
+        canvas.clipPath(folded)
+        mesh(canvas, backShader!!) { upper, lower -> maxOf(0, minOf(upper, lower) - 1) until MESH_COLUMNS }
+        canvas.restoreToCount(saved)
+    }
+
+    private inline fun mesh(
+        canvas: Canvas,
+        shader: BitmapShader,
+        columnsBetween: (Int, Int) -> IntRange,
+    ) {
+        var count = 0
+        for (row in 0 until MESH_ROWS) {
+            for (column in columnsBetween(outline.foldColumn[row], outline.foldColumn[row + 1])) {
+                val topLeft = row * (MESH_COLUMNS + 1) + column
+                val bottomLeft = topLeft + MESH_COLUMNS + 1
+                triangles[count++] = topLeft.toShort()
+                triangles[count++] = bottomLeft.toShort()
+                triangles[count++] = (topLeft + 1).toShort()
+                triangles[count++] = (topLeft + 1).toShort()
+                triangles[count++] = bottomLeft.toShort()
+                triangles[count++] = (bottomLeft + 1).toShort()
+            }
+        }
+        if (count == 0) return
         shader.setLocalMatrix(matrix)
-        paint.shader = shader
-        canvas.drawVertices(Canvas.VertexMode.TRIANGLES, MESH_POINTS * 2, onScreen, 0, onPicture, 0, light, 0, triangles, 0, count, paint)
+        picturePaint.shader = shader
+        canvas.drawVertices(Canvas.VertexMode.TRIANGLES, MESH_POINTS * 2, outline.onScreen, 0, onPicture, 0, null, 0, triangles, 0, count, picturePaint)
+        picturePaint.shader = null
     }
 
     fun forget() {
@@ -678,12 +719,13 @@ private class CurlPainter {
 internal class PageCurlStage(private val pager: PagerState) {
     var on by mutableStateOf(false)
     var isSpread: (Int) -> Boolean = { false }
-    var paper = Color.White
-    var shadow = Color(0xff3c1e0a)
+    var backColor = Color.Black
     var turning by mutableStateOf(false)
         private set
     private val frame = mutableIntStateOf(0)
     private var snapshotFailed by mutableStateOf(false)
+
+    private val lifted by derivedStateOf { on && !snapshotFailed && (turning || abs(pager.currentPageOffsetFraction) > .001f) }
 
     private val layers = HashMap<Int, GraphicsLayer>()
     private val snapshots = HashMap<Int, Bitmap>()
@@ -717,11 +759,21 @@ internal class PageCurlStage(private val pager: PagerState) {
             layers[index] = layer
             onDispose { if (layers[index] === layer) layers.remove(index) }
         }
-        return Modifier.drawWithContent {
+        return Modifier.heldInPlace(index).drawWithContent {
             layer.record { this@drawWithContent.drawContent() }
-            if (!turning) drawLayer(layer) else clipRect(0f, 0f, 0f, 0f) { drawLayer(layer) }
+            if (!lifted) drawLayer(layer) else clipRect(0f, 0f, 0f, 0f) { drawLayer(layer) }
         }
     }
+
+    private fun Modifier.heldInPlace(index: Int): Modifier =
+        layout { measurable, constraints ->
+            val page = measurable.measure(constraints)
+            layout(page.width, page.height) {
+                val info = pager.layoutInfo
+                val moved = if (lifted) info.visiblePagesInfo.firstOrNull { it.index == index }?.offset ?: 0 else 0
+                page.place(if (abs(moved) < info.pageSize) -moved else 0, 0)
+            }
+        }
 
     fun over(): Modifier =
         if (!on) {
@@ -732,7 +784,7 @@ internal class PageCurlStage(private val pager: PagerState) {
                     drawContent()
                     width = size.width
                     height = size.height
-                    if (turning) turn()
+                    if (lifted) turn()
                 }.pointerInput(this) {
                     awaitPointerEventScope {
                         while (true) {
@@ -756,31 +808,34 @@ internal class PageCurlStage(private val pager: PagerState) {
 
     private fun DrawScope.turn() {
         frame.intValue
-        val sheet = machine.sheet ?: return
+        val sheet = machine.sheet
+        if (sheet == null || !turning) {
+            flat(pager.settledPage)
+            return
+        }
         val leaf = machine.leaf
         val book = bookAt(leaf)
         val w = size.width
         val h = size.height
         val spine = if (book) w / 2f else 0f
         val wide = if (book) w / 2f else w
-        if (book) {
-            clipRect(0f, 0f, w / 2f, h) { flat(leaf) }
-            clipRect(w / 2f, 0f, w, h) { flat(leaf + 1) }
-        } else {
-            flat(leaf + 1)
-        }
         val front = snapshots[leaf]
         val back = if (book) snapshots[leaf + 1] else null
         if (sheet.progress < .5f && front == null) {
-            clipRect(spine, 0f, w, h) { flat(leaf) }
+            flat(leaf)
             return
         }
         if (book && sheet.progress >= .5f && back == null) {
-            clipRect(0f, 0f, w / 2f, h) { flat(leaf + 1) }
+            flat(leaf + 1)
             return
         }
         drawIntoCanvas {
-            painter.draw(it.nativeCanvas, sheet, spine, 0f, wide, h, w / 2f, h / 2f, front, spine, back, 0f, paper.toArgb(), shadow.toArgb())
+            val canvas = it.nativeCanvas
+            painter.shape(sheet, spine, wide, h, w / 2f, h / 2f)
+            if (book) painter.whereNotFoldedOver(canvas) { clipRect(0f, 0f, w / 2f, h) { flat(leaf) } }
+            painter.whereUncovered(canvas) { clipRect(spine, 0f, w, h) { flat(leaf + 1) } }
+            if (front != null) painter.front(canvas, front, spine, backHidesFront = back == null)
+            if (back != null) painter.back(canvas, back, 0f, wide) else painter.back(canvas, backColor.toArgb())
         }
     }
 

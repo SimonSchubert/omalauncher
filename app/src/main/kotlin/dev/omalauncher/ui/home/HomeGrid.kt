@@ -690,8 +690,7 @@ internal fun HomeGrid(
                 val curl = remember(pager) { PageCurlStage(pager) }
                 curl.on = pagesCurl(LauncherStyle.pageTurn, reducedMotion())
                 curl.isSpread = { index -> (slots.getOrNull(index)?.size ?: 1) == 2 }
-                curl.paper = Palette.background
-                curl.shadow = Palette.foreground
+                curl.backColor = Palette.background
                 LaunchedEffect(curl) { curl.run() }
                 val curlOver = remember(curl, curl.on) { curl.over() }
                 val flatFling = PagerDefaults.flingBehavior(pager)

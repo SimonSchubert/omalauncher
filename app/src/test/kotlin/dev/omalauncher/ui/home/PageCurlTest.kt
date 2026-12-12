@@ -40,6 +40,24 @@ class PageCurlTest {
         assertTrue((0 until stride * (MESH_ROWS + 1)).maxOf { s.points[it * 3 + 2] } > .2f)
     }
 
+    private fun outline(p: Float) = CurlOutline().also { it.project(sheet(p), 0f, 1000f, 500f, 500f * tall) }
+
+    @Test
+    fun aSheetNotTurnedCoversItsPageAndHasNoFold() {
+        val o = outline(0f)
+        assertFalse(o.isFolded())
+        for (row in 0..MESH_ROWS) assertEquals(1000f, o.foldX(row), .5f)
+    }
+
+    @Test
+    fun noPartOfATurningSheetReachesPastItsFold() {
+        for (p in listOf(.2f, .4f, .6f, .8f)) {
+            val o = outline(p)
+            for (row in 0..MESH_ROWS) for (column in 0..MESH_COLUMNS) assertTrue(o.x(row, column) <= o.foldX(row))
+        }
+        assertTrue(outline(.6f).isFolded())
+    }
+
     @Test
     fun thePointTakenStaysUnderTheFinger() {
         val s = sheet(0f)
