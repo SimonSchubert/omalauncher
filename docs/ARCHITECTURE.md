@@ -78,7 +78,7 @@ a module folder; the OWL language is under
   compiler (`lang/`) and the store's checks (`market/`) are in the `owl` module.
   A widget's state and sources live in its `WidgetInstance`, which runs while
   its page or a neighbour is on screen, but the pager composes only the pages
-  near the current one (two either side at rest, one during a swipe): a node
+  near the current one (two either side): a node
   drawn in Kotlin loses its `remember` state once its page is further away,
   and keeps anything lasting in the instance
 - `theme/`: Omarchy themes, applied to the launcher and the guest
@@ -103,11 +103,11 @@ drawing.
 These look like they could be simpler, and each was slower that way. Measure on
 a device with a release build before changing one.
 
-- **Home's pager** (`pagesMadeEitherSide`, `ui/home/HomeGrid.kt`) makes two
-  pages either side while home rests and one while a swipe moves. The count
-  starts from the pages showing, so with a fixed two a swipe's first frame also
-  made the page beyond the one coming in: 41-44 ms of main thread on a Pixel 10,
-  now 13-15.
+- **Home's pager** (`beyondViewportPageCount`, `ui/home/HomeGrid.kt`) makes two
+  pages either side ahead. Dropping to one while a swipe moves was tried and
+  taken back: on a Pixel 10 the worst main thread frame of a swipe from one
+  face to the next went from 19-21 ms to 15-16, but on the way back from 7-8 ms
+  to 14-19, and no swipe had fewer slow frames.
 - **What `HomeGrid` is given** stays the same object between recompositions:
   the double-tap action (`ui/home/Home.kt`) and the page curl's modifier are
   remembered. A new one each time recomposes the whole grid, and restarts the
