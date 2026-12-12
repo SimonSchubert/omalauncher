@@ -24,6 +24,34 @@ data class AndroidWidgetCellSize(
     val maximum: Pair<Int, Int>,
 )
 
+internal fun providerCellSize(
+    columns: Int,
+    minWidthDp: Int,
+    minHeightDp: Int,
+    minResizeWidthDp: Int,
+    minResizeHeightDp: Int,
+    targetCellWidth: Int?,
+    targetCellHeight: Int?,
+    maxResizeWidthDp: Int,
+    maxResizeHeightDp: Int,
+): AndroidWidgetCellSize {
+    fun widthCells(dp: Int) = ((dp + 8) / 72).coerceIn(1, columns)
+    fun heightCells(dp: Int) = ((dp + 8) / 72).coerceAtLeast(1)
+
+    val minimum =
+        (if (minResizeWidthDp > 0) widthCells(minResizeWidthDp) else widthCells(minWidthDp)) to
+            (if (minResizeHeightDp > 0) heightCells(minResizeHeightDp) else heightCells(minHeightDp))
+    val maximum =
+        (if (maxResizeWidthDp > 0) widthCells(maxResizeWidthDp) else columns)
+            .coerceAtLeast(minimum.first).coerceAtMost(columns) to
+            (if (maxResizeHeightDp > 0) heightCells(maxResizeHeightDp) else Int.MAX_VALUE)
+                .coerceAtLeast(minimum.second)
+    val target =
+        (targetCellWidth ?: widthCells(minWidthDp)).coerceIn(minimum.first, maximum.first) to
+            (targetCellHeight ?: heightCells(minHeightDp)).coerceIn(minimum.second, maximum.second)
+    return AndroidWidgetCellSize(minimum, target, maximum)
+}
+
 class AndroidWidgets(
     context: Context,
     hostId: Int = DEFAULT_HOST_ID,
@@ -122,20 +150,18 @@ class AndroidWidgets(
 
     fun providerSize(appWidgetId: Int, columns: Int): AndroidWidgetCellSize {
         val info = manager.getAppWidgetInfo(appWidgetId) ?: return AndroidWidgetCellSize(1 to 1, 2 to 2, columns to Int.MAX_VALUE)
-        val min = dpCells(info.minWidth, columns).coerceAtLeast(dpCells(info.minResizeWidth, columns)) to
-            dpCells(info.minHeight, columns).coerceAtLeast(dpCells(info.minResizeHeight, columns))
-        val target = if (Build.VERSION.SDK_INT >= 31) {
-            (info.targetCellWidth.takeIf { it > 0 } ?: min.first).coerceAtLeast(min.first).coerceAtMost(columns) to
-                (info.targetCellHeight.takeIf { it > 0 } ?: min.second).coerceAtLeast(min.second)
-        } else min
-        val max = if (Build.VERSION.SDK_INT >= 31) {
-            (info.maxResizeWidth.takeIf { it > 0 }?.let { dpCells(it, columns) } ?: columns)
-                .coerceAtLeast(min.first).coerceAtMost(columns) to
-                (info.maxResizeHeight.takeIf { it > 0 }?.let(::dpHeightCells) ?: Int.MAX_VALUE).coerceAtLeast(min.second)
-        } else {
-            columns to Int.MAX_VALUE
-        }
-        return AndroidWidgetCellSize(min, target, max)
+        val supportsTargetCells = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+        return providerCellSize(
+            columns = columns,
+            minWidthDp = info.minWidth,
+            minHeightDp = info.minHeight,
+            minResizeWidthDp = info.minResizeWidth,
+            minResizeHeightDp = info.minResizeHeight,
+            targetCellWidth = info.targetCellWidth.takeIf { supportsTargetCells && it > 0 },
+            targetCellHeight = info.targetCellHeight.takeIf { supportsTargetCells && it > 0 },
+            maxResizeWidthDp = info.maxResizeWidth.takeIf { supportsTargetCells } ?: 0,
+            maxResizeHeightDp = info.maxResizeHeight.takeIf { supportsTargetCells } ?: 0,
+        )
     }
 
     fun remove(appWidgetId: Int) {
@@ -171,16 +197,11 @@ class AndroidWidgets(
         }
     }
 
-    private fun dpCells(dp: Int, columns: Int) = ((dp + CELL_GAP_DP) / CELL_DP).coerceIn(1, columns)
-    private fun dpHeightCells(dp: Int) = ((dp + CELL_GAP_DP) / CELL_DP).coerceAtLeast(1)
-
     companion object {
         private const val DEFAULT_HOST_ID = 0x4f4d
         private const val PREFERENCES = "android_app_widgets"
         private const val KEY_IDS = "ids"
         private const val KEY_PROVIDER_PREFIX = "provider_"
         private const val KEY_HOME_PREFIX = "home_"
-        private const val CELL_DP = 72
-        private const val CELL_GAP_DP = 8
     }
 }

@@ -68,6 +68,40 @@ class HomeFileTest {
         )
     }
 
+    @Test fun usesProviderResizeMinimumsAndClampsTargetToMaximum() {
+        assertEquals(
+            AndroidWidgetCellSize(1 to 1, 3 to 3, 3 to 3),
+            providerCellSize(
+                columns = 6,
+                minWidthDp = 152,
+                minHeightDp = 152,
+                minResizeWidthDp = 80,
+                minResizeHeightDp = 80,
+                targetCellWidth = 5,
+                targetCellHeight = 5,
+                maxResizeWidthDp = 224,
+                maxResizeHeightDp = 224,
+            ),
+        )
+    }
+
+    @Test fun fallsBackToProviderMinimumWhenResizeBoundsAreAbsent() {
+        assertEquals(
+            AndroidWidgetCellSize(2 to 2, 2 to 2, 6 to Int.MAX_VALUE),
+            providerCellSize(
+                columns = 6,
+                minWidthDp = 152,
+                minHeightDp = 152,
+                minResizeWidthDp = 0,
+                minResizeHeightDp = 0,
+                targetCellWidth = null,
+                targetCellHeight = null,
+                maxResizeWidthDp = 0,
+                maxResizeHeightDp = 0,
+            ),
+        )
+    }
+
     @Test fun keepsKeysItDoesntKnow() {
         val table = Toml.parse("version = 1\nfuture = \"x\"\n[[page]]\nface = \"a.owl\"\n")
         assertEquals("x", HomeFile.encode(table, layout)["future"])
