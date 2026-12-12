@@ -49,6 +49,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.movableContentOf
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
@@ -57,6 +58,7 @@ import androidx.compose.ui.focus.focusProperties
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -74,6 +76,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.stringResource
 import dev.omalauncher.R
 import androidx.compose.ui.unit.toOffset
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import dev.omalauncher.ui.EdgeGap
 import dev.omalauncher.ui.HomeGap
@@ -251,7 +254,28 @@ internal class Arrange {
     }
 }
 
-internal fun pagesMadeEitherSide(swiping: Boolean) = if (swiping) 1 else 2
+internal const val PAGES_KEPT_EITHER_SIDE = 2
+
+@Stable
+internal class TilesMadeOutOfSight {
+    private val made = mutableStateMapOf<String, Unit>()
+
+    operator fun contains(key: String) = key in made
+
+    fun make(key: String) {
+        made[key] = Unit
+    }
+
+    fun keepOnly(keys: Set<String>) {
+        (made.keys.toSet() - keys).forEach(made::remove)
+    }
+}
+
+internal fun nearestFirst(
+    current: Int,
+    count: Int,
+    reach: Int,
+): List<Int> = (0..reach).flatMap { listOf(current + it, current - it) }.distinct().filter { it in 0 until count }
 
 @Composable
 internal fun HomeGrid(
@@ -685,8 +709,22 @@ internal fun HomeGrid(
                 },
         ) {
             CompositionLocalProvider(LocalLongPressClaim provides claims) {
-                // Composing the page beyond, a face's shaders drawn with it, as a swipe started held up its first frames.
                 val homeCovered = LocalHomeCovered.current
+                val made = remember(pager) { TilesMadeOutOfSight() }
+                LaunchedEffect(pager, made) {
+                    snapshotFlow {
+                        if (pager.isScrollInProgress) return@snapshotFlow null
+                        nearestFirst(pager.currentPage, latestSlots.size, PAGES_KEPT_EITHER_SIDE).flatMap { latestSlots[it] }.flatMap(latestItemsOn).map { it.key }
+                    }.collectLatest { near ->
+                        if (near == null) return@collectLatest
+                        made.keepOnly(near.toSet())
+                        for (key in near) {
+                            if (key in made) continue
+                            withFrameNanos { }
+                            made.make(key)
+                        }
+                    }
+                }
                 val curl = remember(pager) { PageCurlStage(pager) }
                 curl.on = pagesCurl(LauncherStyle.pageTurn, reducedMotion())
                 curl.isSpread = { index -> (slots.getOrNull(index)?.size ?: 1) == 2 }
@@ -698,7 +736,7 @@ internal fun HomeGrid(
                 HorizontalPager(
                     pager,
                     Modifier.fillMaxSize().then(curlOver),
-                    beyondViewportPageCount = pagesMadeEitherSide(swiping = pager.isScrollInProgress),
+                    beyondViewportPageCount = PAGES_KEPT_EITHER_SIDE,
                     flingBehavior = if (curl.on) curlFling else flatFling,
                     key = { slots.getOrNull(it)?.first() ?: -it },
                     userScrollEnabled = !locked,
@@ -706,12 +744,14 @@ internal fun HomeGrid(
                     val shown = pagesAt(slot, slots)
                     val g = gridFor(shown, grid to wide)
                     val covered = remember(homeCovered, pager, slot) { { homeCovered() || pager.layoutInfo.visiblePagesInfo.none { it.index == slot } } }
+                    val inSight by remember(pager, slot) { derivedStateOf { pager.layoutInfo.visiblePagesInfo.let { v -> v.isEmpty() && slot == pager.currentPage || v.any { it.index == slot } } } }
+                    LaunchedEffect(inSight, shown) { if (inSight) shown.flatMap(itemsOn).forEach { made.make(it.key) } }
                     CompositionLocalProvider(LocalHomeCovered provides covered) {
                         // Compose sent the first arrow on home to the first page made, which needn't be the one showing.
                         Row(Modifier.fillMaxSize().then(curl.slot(slot)).focusProperties { onEnter = { if (slot != pager.currentPage) cancelFocusChange() } }.focusGroup()) {
                             for (page in shown) {
                                 Box(Modifier.width(with(density) { g.width.toDp() }).fillMaxHeight()) {
-                                    TiledPage(page, itemsOn(page), layout, g, arrange, selected, tile, actions, onNoRoom, feed, invite)
+                                    TiledPage(page, itemsOn(page), { inSight || it in made }, layout, g, arrange, selected, tile, actions, onNoRoom, feed, invite)
                                 }
                             }
                         }
@@ -795,6 +835,7 @@ private const val FOLDER_EXIT_MS = 400L
 private fun TiledPage(
     page: Int,
     items: List<HomeItem>,
+    shown: (String) -> Boolean,
     layout: WidgetLayout,
     grid: Grid,
     arrange: Arrange,
@@ -847,7 +888,7 @@ private fun TiledPage(
         if (carried != null) DropPreview(page, grid, arrange)
         val placed = layout.placed(items, grid)
         for ((item, cell) in placed) {
-            if (item.key == carried) continue
+            if (item.key == carried || !shown(item.key)) continue
             val rect = grid.rect(item, cell)
             androidx.compose.runtime.key(item.key) {
                 render(

@@ -103,12 +103,14 @@ drawing.
 These look like they could be simpler, and each was slower that way. Measure on
 a device with a release build before changing one.
 
-- **Home's pager** (`pagesMadeEitherSide`, `ui/home/HomeGrid.kt`) makes two
-  pages either side while home rests and one while a swipe moves. The count
-  starts from the pages showing, so with a fixed two a swipe's first frame also
-  made the page beyond the one coming in. On a Pixel 10 that frame's main thread
-  went from 49-53 ms to 21-22 where that page is heavy, and from 19-21 to 15-16
-  where it's light. Some swipes back got slower, 7-8 ms to 14.
+- **Home's pager** (`PAGES_KEPT_EITHER_SIDE`, `ui/home/HomeGrid.kt`) keeps two
+  pages either side, swiping or not. A page coming into that reach starts empty,
+  and `TilesMadeOutOfSight` adds its tiles one per frame once home rests; a page
+  in sight has all of its tiles at once. Making whole pages dropped a frame in
+  nearly every swipe: with one page during a swipe and two at rest, the swipe's
+  end made the second one in 20-30 ms on a Pixel 10. One tile a frame took the
+  time a swipe between tile pages runs late from 17 ms to 2. Four pages either
+  side swiped as well, but coming home and unlocking took 3-4 ms longer.
 - **What `HomeGrid` is given** stays the same object between recompositions:
   the double-tap action (`ui/home/Home.kt`) and the page curl's modifier are
   remembered. A new one each time recomposes the whole grid, and restarts the

@@ -4,10 +4,18 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class PagerPagesTest {
-    @Test fun aSwipeMakesNoPageBeyondTheOneComingIn() {
-        val why = "see docs/ARCHITECTURE.md, Launcher performance: pages made"
-        assertEquals("$why during a swipe", 1, pagesMadeEitherSide(swiping = true))
-        assertEquals("$why while home rests", 2, pagesMadeEitherSide(swiping = false))
+    @Test fun pagesOutOfSightAreMadeNearestFirst() {
+        assertEquals(listOf(3, 4, 2, 5, 1), nearestFirst(current = 3, count = 8, reach = 2))
+        assertEquals(listOf(0, 1, 2), nearestFirst(current = 0, count = 8, reach = 2))
+        assertEquals(listOf(7, 6, 5), nearestFirst(current = 7, count = 8, reach = 2))
+        assertEquals(listOf(0), nearestFirst(current = 0, count = 1, reach = 2))
+    }
+
+    @Test fun aPageThatWentOutOfReachIsMadeAgain() {
+        val made = TilesMadeOutOfSight()
+        listOf("near", "far").forEach(made::make)
+        made.keepOnly(setOf("near", "new"))
+        assertEquals(listOf(true, false, false), listOf("near" in made, "far" in made, "new" in made))
     }
 
     @Test fun bothAddAnEmptyPageAtEachEnd() {

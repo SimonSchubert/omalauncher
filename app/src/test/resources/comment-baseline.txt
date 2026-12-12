@@ -101,7 +101,7 @@
 2 app/src/main/kotlin/dev/omalauncher/ui/home/AppDrawer.kt
 3 app/src/main/kotlin/dev/omalauncher/ui/home/Gestures.kt
 6 app/src/main/kotlin/dev/omalauncher/ui/home/Home.kt
-6 app/src/main/kotlin/dev/omalauncher/ui/home/HomeGrid.kt
+5 app/src/main/kotlin/dev/omalauncher/ui/home/HomeGrid.kt
 6 app/src/main/kotlin/dev/omalauncher/ui/home/Launcher.kt
 2 app/src/main/kotlin/dev/omalauncher/ui/home/LauncherState.kt
 6 app/src/main/kotlin/dev/omalauncher/ui/home/LockCue.kt
