@@ -49,7 +49,7 @@ class HomeStore(
     private val pendingAndroidWidgetIds = linkedSetOf<Int>()
 
     fun changed() {
-        if (!applying && ready) synced.save()
+        if (!applying && ready && synced.readable) synced.save()
     }
 
     fun changed(androidWidgetId: Int) {
@@ -63,7 +63,6 @@ class HomeStore(
         ready = true
         when {
             text == null -> {
-                engine.androidWidgets.importLegacyHomeOnly()
                 synced.create()
             }
             // Unedited since the launcher wrote it: the saved layout may be newer (a launcher before this file ran in between).
@@ -83,7 +82,6 @@ class HomeStore(
             synced.readable = true
             synced.setProblems(emptyList())
             table = emptyMap()
-            engine.androidWidgets.importLegacyHomeOnly()
             synced.save()
             return
         }
@@ -113,8 +111,9 @@ class HomeStore(
         }
         val main = decoded.layout.copy(pages = appendWidgets(decoded.layout.pages, added))
         val screens = decoded.screens.toMutableMap().apply { put(Screen.MAIN, main) }
+        val declaredWidgetIds = declaredAndroidWidgetIds(listOf(main) + decoded.screens.filterKeys { it != Screen.MAIN }.values)
         val problems = ArrayList(decoded.problems)
-        val gone = apply(main, problems, decoded.isValid)
+        val gone = apply(main, problems)
         for (screen in Screen.entries) {
             if (screen == Screen.MAIN) continue
             val section = decoded.screens[screen]
@@ -129,14 +128,18 @@ class HomeStore(
                 val provider = tile.provider?.let(ComponentName::unflattenFromString) ?: record?.provider
                 provider?.let { tile.appWidgetId to it }
             }.toMap()
-            engine.androidWidgets.reconcile(validIds)
+            engine.androidWidgets.reconcile(validIds, declaredWidgetIds)
             for (id in knownWidgetIds - validIds.keys) layout.remove("android-widget:$id")
+            val registeredIds = engine.androidWidgets.records.map { it.appWidgetId }.toSet()
+            if ((declaredWidgetIds - registeredIds).isNotEmpty()) synced.readable = false
         }
         if (atStart && gone) problems.removeAll { it.endsWith(MISSING) }
         synced.setProblems(problems)
         if ((atStart && gone) || screens.any { (screen, l) -> l.columns != layout.columnsOf(screen) } ||
             decoded.layout.pages.filterIsInstance<TilePage>().flatMap { it.tiles }.filterIsInstance<AndroidWidgetTile>().any { it.provider == null } ||
-            added.isNotEmpty()) synced.save()
+            added.isNotEmpty()) {
+            if (synced.readable) synced.save()
+        }
     }
 
     private fun appendWidgets(pages: List<PageEntry>, widgets: List<AndroidWidgetTile>): List<PageEntry> {
@@ -263,7 +266,6 @@ class HomeStore(
     private fun apply(
         file: HomeLayout,
         problems: MutableList<String>,
-        allowCleanup: Boolean,
     ): Boolean {
         val numbers = HomeFile.numbers(file.pages)
         val specs = engine.specs.filter(engine::onHome).associateBy { it.file.name }
@@ -344,16 +346,12 @@ class HomeStore(
                                 key = folder
                                 size = 1 to 1
                             }
-                             is AndroidWidgetTile -> {
+                            is AndroidWidgetTile -> {
                                 val record = engine.androidWidgets.records.firstOrNull { it.appWidgetId == tile.appWidgetId }
                                 val provider = tile.provider?.let(ComponentName::unflattenFromString) ?: record?.provider
                                 val available = provider != null && engine.androidWidgets.registerFromLayout(tile.appWidgetId, provider)
                                 if (!available) {
                                     problems += "$at: Android widget ${tile.appWidgetId} isn't available; left out here"
-                                    if (allowCleanup) {
-                                        engine.androidWidgets.remove(tile.appWidgetId)
-                                        layout.remove("android-widget:${tile.appWidgetId}")
-                                    }
                                     return@forEachIndexed
                                 }
                                 val canonicalRecord = engine.androidWidgets.records.first { it.appWidgetId == tile.appWidgetId }

@@ -55,6 +55,18 @@ internal fun providerCellSize(
     return AndroidWidgetCellSize(minimum, target, maximum)
 }
 
+internal fun appWidgetIdsToDelete(
+    hostIds: Set<Int>,
+    declaredIds: Set<Int>,
+    pendingIds: Set<Int>,
+): Set<Int> = hostIds - declaredIds - pendingIds
+
+internal fun legacyWidgetIdsWithoutRecords(
+    legacyIds: Set<Int>,
+    hostIds: Set<Int>,
+    recordedIds: Set<Int>,
+): Set<Int> = (legacyIds intersect hostIds) - recordedIds
+
 class AndroidWidgets(
     context: Context,
     hostId: Int = DEFAULT_HOST_ID,
@@ -95,14 +107,14 @@ class AndroidWidgets(
         return true
     }
 
-    fun reconcile(placed: Map<Int, ComponentName>) {
+    fun reconcile(placed: Map<Int, ComponentName>, declaredIds: Set<Int>) {
         val validIds = host.appWidgetIds.toSet()
         val active = placed.filter { (id, provider) ->
             id in validIds && manager.getAppWidgetInfo(id)?.provider == provider
         }
         records.clear()
         records.addAll(active.map { AndroidWidgetRecord(it.key, it.value) })
-        (validIds - active.keys - pendingIds).forEach(host::deleteAppWidgetId)
+        appWidgetIdsToDelete(validIds, declaredIds, pendingIds).forEach(host::deleteAppWidgetId)
     }
 
     fun view(context: Context, appWidgetId: Int, colors: Map<String, Int>): AppWidgetHostView? {
@@ -180,12 +192,11 @@ class AndroidWidgets(
     fun cleanup() = host.stopListening()
 
     fun canonicalLayoutWritten() {
+        val legacyIds = legacy.getString(KEY_IDS, null)?.split(',')?.mapNotNull(String::toIntOrNull)?.toSet().orEmpty()
+        val hostIds = host.appWidgetIds.toSet()
+        val recordedIds = records.map { it.appWidgetId }.toSet()
+        if (legacyWidgetIdsWithoutRecords(legacyIds, hostIds, recordedIds).isNotEmpty()) return
         legacy.edit().clear().apply()
-    }
-
-    fun importLegacyHomeOnly() {
-        val placed = records.filter { it.onHome }.associate { it.appWidgetId to it.provider }
-        reconcile(placed)
     }
 
     private fun importLegacy() {
@@ -193,11 +204,9 @@ class AndroidWidgets(
         val live = host.appWidgetIds.toSet()
         for (id in ids) {
             if (id !in live) continue
-            val info = manager.getAppWidgetInfo(id) ?: continue
             val oldProvider = legacy.getString("$KEY_PROVIDER_PREFIX$id", null)?.let(ComponentName::unflattenFromString)
-            if (oldProvider == null || oldProvider == info.provider) {
-                records.add(AndroidWidgetRecord(id, info.provider, legacy.getBoolean("$KEY_HOME_PREFIX$id", true)))
-            }
+            val provider = manager.getAppWidgetInfo(id)?.provider ?: oldProvider ?: continue
+            records.add(AndroidWidgetRecord(id, provider, legacy.getBoolean("$KEY_HOME_PREFIX$id", true)))
         }
     }
 

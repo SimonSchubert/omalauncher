@@ -41,6 +41,15 @@ data class HomeLayout(
     val pages: List<PageEntry>,
 )
 
+internal fun declaredAndroidWidgetIds(layouts: Iterable<HomeLayout>): Set<Int> =
+    buildSet {
+        layouts.forEach { layout ->
+            layout.pages.filterIsInstance<TilePage>().forEach { page ->
+                page.tiles.filterIsInstance<AndroidWidgetTile>().forEach { add(it.appWidgetId) }
+            }
+        }
+    }
+
 /** Agents and the user edit layout.toml too: keys it doesn't know at the top are kept, as in style.toml. */
 object HomeFile {
     const val VERSION = 1

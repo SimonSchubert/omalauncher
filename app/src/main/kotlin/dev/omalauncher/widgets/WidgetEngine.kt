@@ -502,7 +502,7 @@ class WidgetEngine(
         layout.pageStamp
         (specs.filter(::onHome).map(::WidgetItem) + shortcuts.onGrid() +
             androidWidgets.records.filter { it.onHome }.map {
-                val size = androidWidgets.providerSize(it.appWidgetId, layout.columnsOf(Screen.MAIN))
+                val size = androidWidgets.providerSize(it.appWidgetId, layout.columns)
                 AndroidWidgetItem(it.appWidgetId, layout.pageOn("android-widget:${it.appWidgetId}", 1), it.provider, size.minimum, size.maximum, size.target)
             }).groupBy { it.page }
     }

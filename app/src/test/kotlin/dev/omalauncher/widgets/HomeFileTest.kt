@@ -68,6 +68,37 @@ class HomeFileTest {
         )
     }
 
+    @Test fun reconciliationProtectsDeclaredAndPendingHostIds() {
+        assertEquals(
+            setOf(5),
+            appWidgetIdsToDelete(
+                hostIds = setOf(1, 2, 3, 4, 5),
+                declaredIds = setOf(1, 2),
+                pendingIds = setOf(3, 4),
+            ),
+        )
+    }
+
+    @Test fun legacyIdsWithoutRecordsKeepTheirMigrationPreferences() {
+        assertEquals(
+            setOf(431),
+            legacyWidgetIdsWithoutRecords(
+                legacyIds = setOf(431, 432),
+                hostIds = setOf(431),
+                recordedIds = emptySet(),
+            ),
+        )
+    }
+
+    @Test fun declaredWidgetIdsDoNotDependOnProviderMetadata() {
+        assertEquals(
+            setOf(431),
+            declaredAndroidWidgetIds(
+                listOf(HomeLayout(6, listOf(TilePage(listOf(AndroidWidgetTile(431)))))),
+            ),
+        )
+    }
+
     @Test fun usesProviderResizeMinimumsAndClampsTargetToMaximum() {
         assertEquals(
             AndroidWidgetCellSize(1 to 1, 3 to 3, 3 to 3),

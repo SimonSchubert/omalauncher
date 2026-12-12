@@ -724,14 +724,18 @@ private fun androidWidgetColors(): Map<String, Int> {
         "neutral2" to Palette.muted.toArgb(),
     )
     val background = Palette.background.toArgb()
+    val foreground = Palette.foreground.toArgb()
+    val dark = ColorUtils.calculateLuminance(background) < ColorUtils.calculateLuminance(foreground)
+    val low = if (dark) foreground else background
+    val high = if (dark) background else foreground
     return buildMap {
-        for ((scheme, high) in schemes) {
+        for ((scheme, middle) in schemes) {
             for (tone in tones) {
                 val ratio = tone / 1000f
                 val color = if (ratio <= 0.5f) {
-                    ColorUtils.blendARGB(background, high, ratio * 2f)
+                    ColorUtils.blendARGB(low, middle, ratio * 2f)
                 } else {
-                    ColorUtils.blendARGB(high, Palette.foreground.toArgb(), (ratio - 0.5f) * 2f)
+                    ColorUtils.blendARGB(middle, high, (ratio - 0.5f) * 2f)
                 }
                 put("system_${scheme}_$tone", color)
             }
