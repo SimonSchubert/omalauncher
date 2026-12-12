@@ -39,7 +39,12 @@ class HomeStore(
         synced.onWritten = { text ->
             prefs.edit { putString(WRITTEN, hash(text)) }
             engine.androidWidgets.canonicalLayoutWritten()
-            pendingAndroidWidgetIds.clear()
+            val savedIds = runCatching { Toml.parse(text) }.getOrNull()?.let { parsed ->
+                val decoded = HomeFile.decode(parsed, layout.columnsOf(Screen.MAIN), layout::columnsOf)
+                declaredAndroidWidgetIds(listOf(decoded.layout) + decoded.screens.filterKeys { it != Screen.MAIN }.values)
+            }.orEmpty()
+            engine.androidWidgets.layoutWritten(savedIds)
+            pendingAndroidWidgetIds.removeAll(savedIds)
         }
     }
 
@@ -48,6 +53,7 @@ class HomeStore(
     private var applying = false
     private val pendingAndroidWidgetIds = linkedSetOf<Int>()
     private var currentAndroidWidgetTiles = emptyList<AndroidWidgetTile>()
+    private var acceptedLayout = false
 
     fun changed() {
         if (!applying && ready && synced.readable) synced.save()
@@ -55,9 +61,16 @@ class HomeStore(
 
     fun androidWidgetTiles(): List<AndroidWidgetTile> = currentAndroidWidgetTiles
 
+    fun removeAndroidWidgetTile(id: Int) {
+        currentAndroidWidgetTiles = currentAndroidWidgetTiles.filterNot { it.appWidgetId == id }
+        if (acceptedLayout) synced.readable = true
+        layout.remove("android-widget:$id")
+    }
+
     fun changed(androidWidgetId: Int) {
         if (applying) return
-        if (ready && synced.readable) synced.save() else pendingAndroidWidgetIds += androidWidgetId
+        pendingAndroidWidgetIds += androidWidgetId
+        if (ready && synced.readable) synced.save()
     }
 
     fun loaded() {
@@ -92,6 +105,7 @@ class HomeStore(
             try {
                 Toml.parse(text)
             } catch (e: Toml.Error) {
+                acceptedLayout = false
                 synced.readable = false
                 synced.setProblems(listOf("$FILE ${e.message}; nothing in it was applied, and moving things on home won't save it until it's fixed"))
                 return
@@ -100,15 +114,13 @@ class HomeStore(
         table = parsed
         // Says nothing about pages, as a file of only `version`: nothing to move, and apps left out mustn't all come off.
         if ("page" !in parsed) {
+            acceptedLayout = false
             synced.setProblems(listOf("$FILE: no [[page]]; home stays as it is"))
             return
         }
         val decoded = HomeFile.decode(parsed, layout.columnsOf(Screen.MAIN), layout::columnsOf)
-        if (!decoded.isValid) {
-            synced.readable = false
-            synced.setProblems(decoded.problems)
-            return
-        }
+        acceptedLayout = decoded.isValid
+        synced.readable = decoded.problems.isEmpty()
         val added = pendingAndroidWidgetIds.mapNotNull { id ->
             engine.androidWidgets.records.firstOrNull { it.appWidgetId == id }?.let { AndroidWidgetTile(id, it.provider.flattenToString()) }
         }
@@ -123,7 +135,7 @@ class HomeStore(
             val section = decoded.screens[screen]
             if (section != null) applyOn(screen, section, problems) else if (layout.has(screen)) layout.reset(screen)
         }
-        if (decoded.isValid) {
+        if (acceptedLayout) {
             val knownWidgetIds = engine.androidWidgets.records.map { it.appWidgetId }.toSet()
             val placed = main.pages.filterIsInstance<TilePage>()
                 .flatMap { it.tiles }.filterIsInstance<AndroidWidgetTile>()
@@ -360,7 +372,7 @@ class HomeStore(
                                 }
                                 val canonicalRecord = engine.androidWidgets.records.first { it.appWidgetId == tile.appWidgetId }
                                 val dimensions = engine.androidWidgets.providerSize(tile.appWidgetId, cols)
-                                val item = AndroidWidgetItem(tile.appWidgetId, page, canonicalRecord.provider, dimensions.minimum, dimensions.maximum, dimensions.target)
+                                val item = AndroidWidgetItem(tile.appWidgetId, page, canonicalRecord.provider, dimensions.minimum, dimensions.maximum, dimensions.target, dimensions.resizeMode)
                                 if (!placed.add(item.key)) {
                                     problems += "$at: Android widget ${tile.appWidgetId} is on home already; left out here"
                                     return@forEachIndexed

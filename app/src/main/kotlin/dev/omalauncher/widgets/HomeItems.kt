@@ -43,6 +43,7 @@ data class AndroidWidgetItem(
     override val minSize: Pair<Int, Int> = 1 to 1,
     override val maxSize: Pair<Int, Int>? = null,
     override val size: Pair<Int, Int>? = null,
+    val resizeMode: Int = android.appwidget.AppWidgetProviderInfo.RESIZE_BOTH,
 ) : HomeItem {
     override val key = "android-widget:$appWidgetId"
 }
@@ -78,6 +79,15 @@ fun clampCellSize(
     val width = cell.w.coerceIn(minWidth, maxWidth)
     val height = cell.h.coerceIn(minHeight, maxHeight)
     return cell.copy(x = cell.x.coerceIn(0, columns - width), y = cell.y.coerceAtLeast(0), w = width, h = height)
+}
+
+data class ResizeEdges(val left: Boolean, val right: Boolean, val top: Boolean, val bottom: Boolean) {
+    val any get() = left || right || top || bottom
+}
+
+fun allowedResizeEdges(edges: ResizeEdges, resizeMode: Int): ResizeEdges {
+    val (width, height) = allowedResizeDimensions(resizeMode)
+    return ResizeEdges(edges.left && width, edges.right && width, edges.top && height, edges.bottom && height)
 }
 
 data class Shortcut(

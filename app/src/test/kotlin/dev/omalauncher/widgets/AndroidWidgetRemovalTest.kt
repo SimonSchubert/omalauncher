@@ -1,18 +1,27 @@
 package dev.omalauncher.widgets
 
-import android.content.ComponentName
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class AndroidWidgetRemovalTest {
     @Test
     fun onlyConfirmedNonReplacementPackageRemovalRemovesItsPlacedWidgets() {
-        val provider = ComponentName("example.provider", "example.provider.Widget")
-        val other = ComponentName("example.other", "example.other.Widget")
-        val placed = mapOf(1 to provider, 2 to other)
+        val placed = mapOf(1 to "example.provider", 2 to "example.other")
 
         assertEquals(setOf(1), confirmedUninstalledWidgetIds(placed, "example.provider", false))
         assertEquals(emptySet<Int>(), confirmedUninstalledWidgetIds(placed, "example.provider", true))
         assertEquals(emptySet<Int>(), confirmedUninstalledWidgetIds(placed, "missing", false))
+    }
+
+    @Test
+    fun liveProviderBindingAlwaysPreservesId() {
+        assertEquals(false, confirmedUninstalled("example.provider", false))
+        assertEquals(false, confirmedUninstalled("example.other", false))
+    }
+
+    @Test
+    fun absentBindingOnlyRemovesWhenStoredPackageIsAbsent() {
+        assertEquals(true, confirmedUninstalled(null, false))
+        assertEquals(false, confirmedUninstalled(null, true))
     }
 }

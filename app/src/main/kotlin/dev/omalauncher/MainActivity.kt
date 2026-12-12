@@ -61,6 +61,7 @@ class MainActivity : ComponentActivity() {
     private val androidWidgetBinding =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
             val id = pendingAndroidWidgetId ?: return@registerForActivityResult
+            Log.d(ANDROID_WIDGET_TAG, "bind result id=$id result=${result.resultCode}")
             if (result.resultCode != RESULT_OK) {
                 runtime.widgets.androidWidgets.remove(id)
                 pendingAndroidWidgetId = null
@@ -74,6 +75,7 @@ class MainActivity : ComponentActivity() {
     private val androidWidgetConfiguration =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
             val id = pendingAndroidWidgetId ?: return@registerForActivityResult
+            Log.d(ANDROID_WIDGET_TAG, "configure result id=$id result=${result.resultCode}")
             if (result.resultCode == RESULT_OK) saveAndroidWidget(id)
             else runtime.widgets.androidWidgets.remove(id)
             pendingAndroidWidgetId = null
@@ -261,7 +263,7 @@ class MainActivity : ComponentActivity() {
     private var androidWidgetPackageReceiver: BroadcastReceiver? = null
 
     override fun onDestroy() {
-        if (application is App) runtime.widgets.androidWidgets.cleanup()
+        if (application is App) runtime.widgets.androidWidgets.clearViews(this)
         super.onDestroy()
     }
 
@@ -286,6 +288,7 @@ class MainActivity : ComponentActivity() {
         pendingAndroidWidgetId = id
         val manager = AppWidgetManager.getInstance(this)
         val provider = providerInfo.provider
+        Log.d(ANDROID_WIDGET_TAG, "bind provider=${provider.flattenToShortString()} id=$id")
         runCatching {
             if (manager.bindAppWidgetIdIfAllowed(id, provider)) {
                 finishAndroidWidgetBinding(id)
@@ -297,6 +300,7 @@ class MainActivity : ComponentActivity() {
                 )
             }
         }.onFailure {
+            Log.w(ANDROID_WIDGET_TAG, "binding failed provider=${provider.flattenToShortString()} id=$id", it)
             runtime.widgets.androidWidgets.remove(id)
             pendingAndroidWidgetId = null
         }
@@ -304,6 +308,7 @@ class MainActivity : ComponentActivity() {
 
     private fun finishAndroidWidgetBinding(id: Int) {
         val info = AppWidgetManager.getInstance(this).getAppWidgetInfo(id)
+        Log.d(ANDROID_WIDGET_TAG, "bound id=$id provider=${info?.provider?.flattenToShortString()} configure=${info?.configure}")
         if (info == null) {
             runtime.widgets.androidWidgets.remove(id)
             pendingAndroidWidgetId = null
@@ -320,11 +325,14 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun saveAndroidWidget(id: Int) {
-        if (runtime.widgets.androidWidgets.add(id)) runtime.widgets.home.changed(id)
+        val added = runtime.widgets.androidWidgets.add(id)
+        Log.d(ANDROID_WIDGET_TAG, "save id=$id added=$added provider=${AppWidgetManager.getInstance(this).getAppWidgetInfo(id)?.provider?.flattenToShortString()}")
+        if (added) runtime.widgets.home.changed(id)
         else runtime.widgets.androidWidgets.remove(id)
     }
 
     private companion object {
+        const val ANDROID_WIDGET_TAG = "AndroidWidget"
         const val PENDING_ANDROID_WIDGET_ID = "pending_android_widget_id"
     }
 

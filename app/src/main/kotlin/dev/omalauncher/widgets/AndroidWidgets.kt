@@ -3,6 +3,7 @@ package dev.omalauncher.widgets
 import android.appwidget.AppWidgetHost
 import android.appwidget.AppWidgetHostView
 import android.appwidget.AppWidgetManager
+import android.appwidget.AppWidgetProviderInfo
 import android.content.ComponentName
 import android.content.Context
 import android.content.ContextWrapper
@@ -23,7 +24,12 @@ data class AndroidWidgetCellSize(
     val minimum: Pair<Int, Int>,
     val target: Pair<Int, Int>,
     val maximum: Pair<Int, Int>,
+    val resizeMode: Int = AppWidgetProviderInfo.RESIZE_BOTH,
 )
+
+internal fun allowedResizeDimensions(resizeMode: Int): Pair<Boolean, Boolean> =
+    ((resizeMode and AppWidgetProviderInfo.RESIZE_HORIZONTAL) != 0) to
+        ((resizeMode and AppWidgetProviderInfo.RESIZE_VERTICAL) != 0)
 
 internal fun providerCellSize(
     columns: Int,
@@ -36,6 +42,7 @@ internal fun providerCellSize(
     targetCellHeight: Int?,
     maxResizeWidthPx: Int,
     maxResizeHeightPx: Int,
+    resizeMode: Int = AppWidgetProviderInfo.RESIZE_BOTH,
 ): AndroidWidgetCellSize {
     fun dp(px: Int) = (px / density).roundToInt()
     fun widthCells(dp: Int) = ((dp + 8) / 72).coerceIn(1, columns)
@@ -52,7 +59,7 @@ internal fun providerCellSize(
     val target =
         (targetCellWidth ?: widthCells(dp(minWidthPx))).coerceIn(minimum.first, maximum.first) to
             (targetCellHeight ?: heightCells(dp(minHeightPx))).coerceIn(minimum.second, maximum.second)
-    return AndroidWidgetCellSize(minimum, target, maximum)
+    return AndroidWidgetCellSize(minimum, target, maximum, resizeMode)
 }
 
 internal fun appWidgetIdsToDelete(
@@ -68,20 +75,28 @@ internal fun legacyWidgetIdsWithoutRecords(
 ): Set<Int> = (legacyIds intersect hostIds) - recordedIds
 
 internal fun confirmedUninstalledWidgetIds(
-    placed: Map<Int, ComponentName>,
+    placed: Map<Int, String>,
     packageName: String,
     replacing: Boolean,
-): Set<Int> = if (replacing) emptySet() else placed.filterValues { it.packageName == packageName }.keys
+): Set<Int> = if (replacing) emptySet() else placed.filterValues { it == packageName }.keys
+
+internal fun confirmedUninstalled(
+    actualProviderPackage: String?,
+    storedPackageInstalled: Boolean,
+): Boolean = actualProviderPackage == null && !storedPackageInstalled
 
 class AndroidWidgets(
     context: Context,
     hostId: Int = DEFAULT_HOST_ID,
 ) {
     private val appContext = context.applicationContext
-    private val host = AppWidgetHost(appContext, hostId)
+    private val host = object : AppWidgetHost(appContext, hostId) {
+        fun clearHostedViews() = clearViews()
+    }
     private val manager = AppWidgetManager.getInstance(appContext)
     private val legacy = appContext.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE)
     private val sizes = mutableMapOf<Int, Pair<Int, Int>>()
+    private var viewOwner: android.app.Activity? = null
     private val pendingIds = mutableSetOf<Int>()
     val records = mutableStateListOf<AndroidWidgetRecord>()
 
@@ -100,7 +115,6 @@ class AndroidWidgets(
         val provider = manager.getAppWidgetInfo(appWidgetId)?.provider ?: return false
         val existing = records.indexOfFirst { it.appWidgetId == appWidgetId }
         val record = AndroidWidgetRecord(appWidgetId, provider)
-        pendingIds.remove(appWidgetId)
         if (existing < 0) records.add(record) else records[existing] = record
         return true
     }
@@ -124,7 +138,11 @@ class AndroidWidgets(
     }
 
     fun packageRemoved(packageName: String, replacing: Boolean): Set<Int> =
-        confirmedUninstalledWidgetIds(records.filter { it.onHome }.associate { it.appWidgetId to it.provider }, packageName, replacing)
+        confirmedUninstalledWidgetIds(records.filter { it.onHome }.associate { it.appWidgetId to it.provider.packageName }, packageName, replacing)
+
+    fun layoutWritten(ids: Set<Int>) {
+        pendingIds.removeAll(ids)
+    }
 
     fun installed(packageName: String): Boolean =
         try {
@@ -134,6 +152,11 @@ class AndroidWidgets(
             false
         }
 
+    fun confirmedUninstalled(appWidgetId: Int, provider: ComponentName): Boolean {
+        val actualProvider = manager.getAppWidgetInfo(appWidgetId)?.provider
+        return confirmedUninstalled(actualProvider?.packageName, installed(provider.packageName))
+    }
+
     fun view(context: Context, appWidgetId: Int, colors: Map<String, Int>): AppWidgetHostView? {
         val record = records.firstOrNull { it.appWidgetId == appWidgetId } ?: return null
         val info = manager.getAppWidgetInfo(appWidgetId) ?: return null
@@ -141,6 +164,10 @@ class AndroidWidgets(
         val activity = generateSequence(context) { (it as? ContextWrapper)?.baseContext }
             .filterIsInstance<android.app.Activity>()
             .firstOrNull() ?: return null
+        if (viewOwner !== activity) {
+            host.clearHostedViews()
+            viewOwner = activity
+        }
         val view = try {
             host.createView(activity, appWidgetId, info)
         } catch (_: IllegalArgumentException) {
@@ -194,6 +221,7 @@ class AndroidWidgets(
             targetCellHeight = if (supportsTargetCells) info.targetCellHeight.takeIf { it > 0 } else null,
             maxResizeWidthPx = if (supportsTargetCells) info.maxResizeWidth else 0,
             maxResizeHeightPx = if (supportsTargetCells) info.maxResizeHeight else 0,
+            resizeMode = info.resizeMode,
         )
     }
 
@@ -206,7 +234,11 @@ class AndroidWidgets(
 
     fun startListening() = host.startListening()
     fun stopListening() = host.stopListening()
-    fun cleanup() = host.stopListening()
+    fun clearViews(activity: android.app.Activity) {
+        if (viewOwner !== activity) return
+        host.clearHostedViews()
+        viewOwner = null
+    }
 
     fun canonicalLayoutWritten() {
         val legacyIds = legacy.getString(KEY_IDS, null)?.split(',')?.mapNotNull(String::toIntOrNull)?.toSet().orEmpty()

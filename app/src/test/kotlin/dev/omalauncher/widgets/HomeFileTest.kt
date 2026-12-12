@@ -54,6 +54,30 @@ class HomeFileTest {
         assertTrue(!decoded.isValid)
     }
 
+    @Test fun keepsValidOrdinaryTilesWhenAnotherTileHasSemanticErrors() {
+        val decoded = HomeFile.decode(
+            Toml.parse("[[page]]\ntiles = [ { app = \"pkg/.Main\" }, { app = 4 } ]\n"),
+            6,
+        )
+        assertTrue(decoded.layout.pages.filterIsInstance<TilePage>().flatMap { it.tiles }.any { it is AppTile && it.app == "pkg/.Main" })
+        assertTrue(decoded.problems.isNotEmpty())
+    }
+
+    @Test fun androidWidgetResizeModeAllowsOnlyProviderAxes() {
+        assertEquals(false to false, allowedResizeDimensions(android.appwidget.AppWidgetProviderInfo.RESIZE_NONE))
+        assertEquals(true to false, allowedResizeDimensions(android.appwidget.AppWidgetProviderInfo.RESIZE_HORIZONTAL))
+        assertEquals(false to true, allowedResizeDimensions(android.appwidget.AppWidgetProviderInfo.RESIZE_VERTICAL))
+        assertEquals(true to true, allowedResizeDimensions(android.appwidget.AppWidgetProviderInfo.RESIZE_BOTH))
+    }
+
+    @Test fun androidWidgetResizeEdgesIgnoreForbiddenAxes() {
+        val diagonal = ResizeEdges(left = true, right = false, top = true, bottom = false)
+        assertEquals(ResizeEdges(false, false, false, false), allowedResizeEdges(diagonal, android.appwidget.AppWidgetProviderInfo.RESIZE_NONE))
+        assertEquals(ResizeEdges(true, false, false, false), allowedResizeEdges(diagonal, android.appwidget.AppWidgetProviderInfo.RESIZE_HORIZONTAL))
+        assertEquals(ResizeEdges(false, false, true, false), allowedResizeEdges(diagonal, android.appwidget.AppWidgetProviderInfo.RESIZE_VERTICAL))
+        assertEquals(diagonal, allowedResizeEdges(diagonal, android.appwidget.AppWidgetProviderInfo.RESIZE_BOTH))
+    }
+
     @Test fun clampsResizeToProviderMaximumAndKeepsOppositeEdge() {
         val original = Cell(1, 2, 2, 3)
         assertEquals(Cell(1, 2, 3, 4), clampResize(original, Cell(1, 2, 5, 8), 1 to 1, 3 to 4, 6))

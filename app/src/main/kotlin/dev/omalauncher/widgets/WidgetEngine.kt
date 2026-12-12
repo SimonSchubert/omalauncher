@@ -493,7 +493,7 @@ class WidgetEngine(
         val widgets = specs.filter(::onHome).map { spec -> WidgetItem(spec.onPage(layout.pageOn(spec.file.name, spec.program?.page ?: if (spec.isFace) FACE_PAGE else 1, screen))) }
         val nativeWidgets = androidWidgets.records.filter { it.onHome }.map {
             val size = androidWidgets.providerSize(it.appWidgetId, layout.columnsOf(screen))
-            AndroidWidgetItem(it.appWidgetId, layout.pageOn("android-widget:${it.appWidgetId}", 1, screen), it.provider, size.minimum, size.maximum, size.target)
+            AndroidWidgetItem(it.appWidgetId, layout.pageOn("android-widget:${it.appWidgetId}", 1, screen), it.provider, size.minimum, size.maximum, size.target, size.resizeMode)
         }
         return (widgets + shortcuts.onGrid(screen) + nativeWidgets).groupBy { it.page }
     }
@@ -503,7 +503,7 @@ class WidgetEngine(
         (specs.filter(::onHome).map(::WidgetItem) + shortcuts.onGrid() +
             androidWidgets.records.filter { it.onHome }.map {
                 val size = androidWidgets.providerSize(it.appWidgetId, layout.columns)
-                AndroidWidgetItem(it.appWidgetId, layout.pageOn("android-widget:${it.appWidgetId}", 1), it.provider, size.minimum, size.maximum, size.target)
+                AndroidWidgetItem(it.appWidgetId, layout.pageOn("android-widget:${it.appWidgetId}", 1), it.provider, size.minimum, size.maximum, size.target, size.resizeMode)
             }).groupBy { it.page }
     }
 
@@ -715,12 +715,12 @@ class WidgetEngine(
             tiles.filter { tile ->
                 val provider = tile.provider?.let(android.content.ComponentName::unflattenFromString)
                     ?: androidWidgets.records.firstOrNull { it.appWidgetId == tile.appWidgetId }?.provider
-                provider != null && !androidWidgets.installed(provider.packageName)
+                provider != null && androidWidgets.confirmedUninstalled(tile.appWidgetId, provider)
             }.map { it.appWidgetId }.toSet()
         }
         removeIds.forEach { id ->
             androidWidgets.remove(id)
-            layout.remove("android-widget:$id")
+            home.removeAndroidWidgetTile(id)
         }
     }
 
