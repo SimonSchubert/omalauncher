@@ -88,7 +88,7 @@ class OmalauncherScriptTest {
     }
 
     @Test fun wrongArgumentsGoToStderrAndExitTwo() {
-        for (args in listOf(arrayOf(), arrayOf("nope"), arrayOf("battery", "x"), arrayOf("notify"), arrayOf("notify", ""), arrayOf("share"), arrayOf("share", "missing.txt"))) {
+        for (args in listOf(arrayOf(), arrayOf("nope"), arrayOf("battery", "x"), arrayOf("notify"), arrayOf("notify", ""), arrayOf("share"), arrayOf("share", "missing.txt"), arrayOf("sms", "send", "+7"), arrayOf("sms", "5", "x"), arrayOf("calls", "5", "6"))) {
             val r = run(*args)
             assertEquals(args.joinToString(" "), 2, r.code)
             assertEquals("", r.out)
@@ -150,6 +150,20 @@ class OmalauncherScriptTest {
             assertEquals(args.joinToString(" "), 2, run(*args).code)
         }
         assertEquals("nothing went to the launcher", null, received)
+    }
+
+    @Test fun smsAndCallsPassTheirArguments() {
+        for ((args, sent) in listOf(
+            arrayOf("sms") to listOf("sms"),
+            arrayOf("sms", "5") to listOf("sms", "5"),
+            arrayOf("sms", "send", "+7999", "done", "at", "last") to listOf("sms", "send", "+7999", "done", "at", "last"),
+            arrayOf("calls") to listOf("calls"),
+            arrayOf("calls", "50") to listOf("calls", "50"),
+        )) {
+            received = null
+            assertEquals(args.joinToString(" "), 0, run(*args).code)
+            assertEquals(args.joinToString(" "), sent, received)
+        }
     }
 
     @Test fun answersBecomeExitCodes() {
