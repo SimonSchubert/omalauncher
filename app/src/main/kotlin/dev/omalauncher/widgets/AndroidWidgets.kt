@@ -11,6 +11,7 @@ import android.os.Bundle
 import android.util.SizeF
 import android.util.SparseIntArray
 import androidx.compose.runtime.mutableStateListOf
+import kotlin.math.roundToInt
 
 data class AndroidWidgetRecord(
     val appWidgetId: Int,
@@ -26,29 +27,31 @@ data class AndroidWidgetCellSize(
 
 internal fun providerCellSize(
     columns: Int,
-    minWidthDp: Int,
-    minHeightDp: Int,
-    minResizeWidthDp: Int,
-    minResizeHeightDp: Int,
+    density: Float,
+    minWidthPx: Int,
+    minHeightPx: Int,
+    minResizeWidthPx: Int,
+    minResizeHeightPx: Int,
     targetCellWidth: Int?,
     targetCellHeight: Int?,
-    maxResizeWidthDp: Int,
-    maxResizeHeightDp: Int,
+    maxResizeWidthPx: Int,
+    maxResizeHeightPx: Int,
 ): AndroidWidgetCellSize {
+    fun dp(px: Int) = (px / density).roundToInt()
     fun widthCells(dp: Int) = ((dp + 8) / 72).coerceIn(1, columns)
     fun heightCells(dp: Int) = ((dp + 8) / 72).coerceAtLeast(1)
 
     val minimum =
-        (if (minResizeWidthDp > 0) widthCells(minResizeWidthDp) else widthCells(minWidthDp)) to
-            (if (minResizeHeightDp > 0) heightCells(minResizeHeightDp) else heightCells(minHeightDp))
+        (if (minResizeWidthPx > 0) widthCells(dp(minResizeWidthPx)) else widthCells(dp(minWidthPx))) to
+            (if (minResizeHeightPx > 0) heightCells(dp(minResizeHeightPx)) else heightCells(dp(minHeightPx)))
     val maximum =
-        (if (maxResizeWidthDp > 0) widthCells(maxResizeWidthDp) else columns)
+        (if (maxResizeWidthPx > 0) widthCells(dp(maxResizeWidthPx)) else columns)
             .coerceAtLeast(minimum.first).coerceAtMost(columns) to
-            (if (maxResizeHeightDp > 0) heightCells(maxResizeHeightDp) else Int.MAX_VALUE)
+            (if (maxResizeHeightPx > 0) heightCells(dp(maxResizeHeightPx)) else Int.MAX_VALUE)
                 .coerceAtLeast(minimum.second)
     val target =
-        (targetCellWidth ?: widthCells(minWidthDp)).coerceIn(minimum.first, maximum.first) to
-            (targetCellHeight ?: heightCells(minHeightDp)).coerceIn(minimum.second, maximum.second)
+        (targetCellWidth ?: widthCells(dp(minWidthPx))).coerceIn(minimum.first, maximum.first) to
+            (targetCellHeight ?: heightCells(dp(minHeightPx))).coerceIn(minimum.second, maximum.second)
     return AndroidWidgetCellSize(minimum, target, maximum)
 }
 
@@ -153,14 +156,15 @@ class AndroidWidgets(
         val supportsTargetCells = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
         return providerCellSize(
             columns = columns,
-            minWidthDp = info.minWidth,
-            minHeightDp = info.minHeight,
-            minResizeWidthDp = info.minResizeWidth,
-            minResizeHeightDp = info.minResizeHeight,
+            density = appContext.resources.displayMetrics.density,
+            minWidthPx = info.minWidth,
+            minHeightPx = info.minHeight,
+            minResizeWidthPx = info.minResizeWidth,
+            minResizeHeightPx = info.minResizeHeight,
             targetCellWidth = if (supportsTargetCells) info.targetCellWidth.takeIf { it > 0 } else null,
             targetCellHeight = if (supportsTargetCells) info.targetCellHeight.takeIf { it > 0 } else null,
-            maxResizeWidthDp = if (supportsTargetCells) info.maxResizeWidth else 0,
-            maxResizeHeightDp = if (supportsTargetCells) info.maxResizeHeight else 0,
+            maxResizeWidthPx = if (supportsTargetCells) info.maxResizeWidth else 0,
+            maxResizeHeightPx = if (supportsTargetCells) info.maxResizeHeight else 0,
         )
     }
 
