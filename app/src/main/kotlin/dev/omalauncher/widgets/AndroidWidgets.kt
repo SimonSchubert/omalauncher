@@ -74,16 +74,19 @@ internal fun legacyWidgetIdsWithoutRecords(
     recordedIds: Set<Int>,
 ): Set<Int> = (legacyIds intersect hostIds) - recordedIds
 
-internal fun confirmedUninstalledWidgetIds(
-    placed: Map<Int, String>,
-    packageName: String,
-    replacing: Boolean,
-): Set<Int> = if (replacing) emptySet() else placed.filterValues { it == packageName }.keys
-
 internal fun confirmedUninstalled(
     actualProviderPackage: String?,
     storedPackageInstalled: Boolean,
 ): Boolean = actualProviderPackage == null && !storedPackageInstalled
+
+internal fun packageRemovalMatches(
+    storedProviderPackage: String,
+    actualProviderPackage: String?,
+    removedPackage: String,
+    replacing: Boolean,
+): Boolean =
+    !replacing && storedProviderPackage == removedPackage &&
+        (actualProviderPackage == null || actualProviderPackage == removedPackage)
 
 class AndroidWidgets(
     context: Context,
@@ -138,7 +141,14 @@ class AndroidWidgets(
     }
 
     fun packageRemoved(packageName: String, replacing: Boolean): Set<Int> =
-        confirmedUninstalledWidgetIds(records.filter { it.onHome }.associate { it.appWidgetId to it.provider.packageName }, packageName, replacing)
+        records.filter { it.onHome }.filter { record ->
+            packageRemovalMatches(
+                record.provider.packageName,
+                manager.getAppWidgetInfo(record.appWidgetId)?.provider?.packageName,
+                packageName,
+                replacing,
+            )
+        }.map { it.appWidgetId }.toSet()
 
     fun layoutWritten(ids: Set<Int>) {
         pendingIds.removeAll(ids)

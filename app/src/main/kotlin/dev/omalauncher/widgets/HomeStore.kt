@@ -115,6 +115,7 @@ class HomeStore(
         // Says nothing about pages, as a file of only `version`: nothing to move, and apps left out mustn't all come off.
         if ("page" !in parsed) {
             acceptedLayout = false
+            synced.readable = false
             synced.setProblems(listOf("$FILE: no [[page]]; home stays as it is"))
             return
         }
