@@ -78,8 +78,8 @@ a module folder; the OWL language is under
   compiler (`lang/`) and the store's checks (`market/`) are in the `owl` module.
   A widget's state and sources live in its `WidgetInstance`, which runs while
   its page or a neighbour is on screen, but the pager composes only the pages
-  near the current one (two either side at rest, one during a swipe): a node
-  drawn in Kotlin loses its `remember` state once its page is further away,
+  near the current one (`PAGES_KEPT_EITHER_SIDE`, see Launcher performance): a
+  node drawn in Kotlin loses its `remember` state once its page is further away,
   and keeps anything lasting in the instance
 - `theme/`: Omarchy themes, applied to the launcher and the guest
 - `upgrade/`: how installs follow app updates (see below)
@@ -129,6 +129,33 @@ a device with a release build before changing one.
   installed and what has updates from `derivedStateOf`. Asking
   `installedVersion` for each entry while composing checks files on disk with
   every key typed in the search.
+
+## Page curl
+
+`home.page-turn = "curl"` turns home's pages like sheets of paper; Android's
+animation setting switched off keeps them flat. It's all in
+`ui/home/PageCurl.kt`, drawn over the same `HorizontalPager` that slides the
+pages flat:
+
+- `CurlSheet` is the paper: springs move its progress from 0 (flat on the right)
+  to 1 (turned over), and `build` bends a mesh to match. The constants at the
+  top of the file set how it feels.
+- `CurlTurnMachine` decides which sheet (`leaf`) turns, whether the finger or
+  the pager leads it, and which page it lands on. Like `CurlSheet` it needs no
+  Android, so `PageCurlTest` plays whole swipes through it. A wrong landing or a
+  jump gets a test there first.
+- `CurlOutline` projects the mesh to the screen and finds the fold, and
+  `CurlPainter` draws the front and back of the sheet around it.
+- `PageCurlStage` ties these to the pager. Each page records into a
+  `GraphicsLayer`; while a sheet turns, the pages are held in place and drawn
+  from there, and the turning one from a bitmap of its layer. If that bitmap
+  fails, this swipe is flat. `CurlFling` brings the pager to the page the sheet
+  lands on.
+
+Unfolded, where two pages show side by side, the sheet turns around the middle
+and its back is the next spread's left page. Otherwise it turns around the
+screen's left edge and its back is the theme's background. `PageCurlTest` covers
+the sheet, outline and turns, not the painting: check that on a device.
 
 ## Browser tiles
 
@@ -328,6 +355,14 @@ they cover, in `owl/src/test` or `app/src/test`.
   permissions screen (`ui/settings/PermissionsScreen.kt`). It goes in
   `app/play-permissions.txt` too, or, if Play restricts it, in
   `app/src/foss/AndroidManifest.xml` only (see Two builds).
+- **A style setting** (a key in `style.toml`): a `Setting` in `theme/Style.kt`,
+  whose `doc` is what users and agents read in `defaults.toml`, and its place in
+  `StyleFile.ALL`, next to the others of its section: a setting missing there is
+  reported as unknown. Then a getter in `LauncherStyle` (`ui/Theme.kt`) if the
+  UI reads it, its row in `ui/settings/StyleScreen.kt`, that row's text in every
+  `strings_style.xml`, and a case in `StyleTest` for a new kind of value.
+  The default keeps existing installs as they are. Renaming a key or changing
+  what a value means takes a step in `StyleFile.MIGRATIONS`.
 - **A stock widget** (`assets/widgets/*.owl`): these are `Seeded` files, so
   an edit reaches every install that hasn't changed its copy. Raise the
   `version` in its `meta { }` and keep its `strings { }` sets in every app language.

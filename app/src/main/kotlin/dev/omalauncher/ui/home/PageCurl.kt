@@ -67,6 +67,37 @@ private const val EYE_DISTANCE = 4.5f
 private const val EDGE_BLEED = 2f
 private const val BEND_START = .1f
 private const val BEND_LENGTH = .9f
+private const val ARC_FULL_AT = .55f
+private const val BEND_TRAVELS_FROM = .3f
+private const val MOST_OVERBEND = .3f
+
+private const val TURN_STIFFNESS = 105f
+private const val TURN_DAMPING = .95f
+private const val TILT_STIFFNESS = 90f
+private const val TILT_DAMPING = .5f
+private const val FLUTTER_STIFFNESS = 150f
+private const val FLUTTER_DAMPING = .45f
+
+private const val TILT_BY_GRAB_ROW = .45f
+private const val TILT_BY_DRAG = 1.1f
+private const val MOST_TILT = .6f
+private const val FLUTTER_BY_SPEED = .34f
+private const val MOST_FLUTTER = .75f
+private const val ROW_LAG_BY_SPEED = .05f
+private const val MOST_ROW_LAG = .14f
+
+private const val ROW_LAG_RATE = 12
+private const val SPEED_RATE = 16
+private const val PAGER_CATCH_UP_RATE = 24
+private const val FINGER_CATCH_UP_RATE = 40
+
+private const val RELEASE_LOOKAHEAD_SECONDS = .16f
+private const val SLOWEST_FLING = .25f
+private const val SLACK_GONE_AFTER = .5f
+private const val LONGEST_SETTLE_SECONDS = 1.4f
+private const val SHORTEST_STEP_SECONDS = .001f
+private const val LONGEST_STEP_SECONDS = .034f
+private const val HELD_STILL_MS = 100
 private const val PI_F = PI.toFloat()
 
 private fun clamp01(x: Float) = if (x < 0f) 0f else if (x > 1f) 1f else x
@@ -79,6 +110,13 @@ private fun smoothstep(
     val t = clamp01((x - from) / (to - from))
     return t * t * (3 - 2 * t)
 }
+
+private fun springPull(
+    stiffness: Float,
+    damping: Float,
+    offset: Float,
+    speed: Float,
+): Float = -stiffness * offset - 2 * sqrt(stiffness) * damping * speed
 
 private fun animationsOff(resolver: ContentResolver): Boolean =
     runCatching { Settings.Global.getFloat(resolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f }.getOrDefault(false)
@@ -103,7 +141,7 @@ internal fun pagesCurl(
 internal fun curlGoesOver(
     progress: Float,
     speed: Float,
-): Boolean = progress + .16f * speed > .5f
+): Boolean = progress + RELEASE_LOOKAHEAD_SECONDS * speed > .5f
 
 internal fun curlStartsLeft(
     at: Float,
@@ -125,7 +163,7 @@ internal fun curlReleaseVelocity(
     heldStill: Boolean,
 ): Float {
     if (heldStill) return 0f
-    if (flingSpeed == null || abs(flingSpeed) < .25f) return sheetSpeed
+    if (flingSpeed == null || abs(flingSpeed) < SLOWEST_FLING) return sheetSpeed
     return if (sheetSpeed * flingSpeed > 0f) {
         if (abs(flingSpeed) > abs(sheetSpeed)) flingSpeed else sheetSpeed
     } else {
@@ -166,15 +204,15 @@ internal class CurlSheet(private val height: Float) {
         progress: Float,
         flutter: Float,
     ) {
-        bendArc = smoothstep(0f, .55f, progress) * PI_F
-        bendStart = BEND_START - (BEND_START + BEND_LENGTH) * smoothstep(.3f, 1f, progress)
+        bendArc = smoothstep(0f, ARC_FULL_AT, progress) * PI_F
+        bendStart = BEND_START - (BEND_START + BEND_LENGTH) * smoothstep(BEND_TRAVELS_FROM, 1f, progress)
         bendFlutter = flutter * sin(PI_F * progress)
     }
 
     private fun angleAt(along: Float): Float {
         val t = clamp01((along - bendStart) / BEND_LENGTH)
         val a = bendArc * t * t * (3 - 2 * t) - bendFlutter * along * along
-        return if (a < -.3f) -.3f else if (a > PI_F + .3f) PI_F + .3f else a
+        return if (a < -MOST_OVERBEND) -MOST_OVERBEND else if (a > PI_F + MOST_OVERBEND) PI_F + MOST_OVERBEND else a
     }
 
     fun grabbedX(progress: Float): Float {
@@ -220,15 +258,13 @@ internal class CurlSheet(private val height: Float) {
 
     private fun settle(dt: Float) {
         val envelope = sin(PI_F * clamp01(progress))
-        val wantTilt = if (held) (.45f * (2 * grabRow - 1) - 1.1f * (fingerY - fingerDownY) / height).coerceIn(-.6f, .6f) * envelope else 0f
-        var a = -90f * (tilt - wantTilt) - 2 * sqrt(90f) * .5f * tiltSpeed
-        tiltSpeed += a * dt
+        val wantTilt = if (held) (TILT_BY_GRAB_ROW * (2 * grabRow - 1) - TILT_BY_DRAG * (fingerY - fingerDownY) / height).coerceIn(-MOST_TILT, MOST_TILT) * envelope else 0f
+        tiltSpeed += springPull(TILT_STIFFNESS, TILT_DAMPING, tilt - wantTilt, tiltSpeed) * dt
         tilt += tiltSpeed * dt
-        val trail = (.34f * speed).coerceIn(-.75f, .75f)
-        a = -150f * (flutter - trail) - 2 * sqrt(150f) * .45f * flutterSpeed
-        flutterSpeed += a * dt
+        val trail = (FLUTTER_BY_SPEED * speed).coerceIn(-MOST_FLUTTER, MOST_FLUTTER)
+        flutterSpeed += springPull(FLUTTER_STIFFNESS, FLUTTER_DAMPING, flutter - trail, flutterSpeed) * dt
         flutter += flutterSpeed * dt
-        rowLag += ((.05f * speed).coerceIn(-.14f, .14f) - rowLag) * min(1f, dt * 12)
+        rowLag += ((ROW_LAG_BY_SPEED * speed).coerceIn(-MOST_ROW_LAG, MOST_ROW_LAG) - rowLag) * min(1f, dt * ROW_LAG_RATE)
     }
 
     fun lay(progress: Float) {
@@ -248,10 +284,10 @@ internal class CurlSheet(private val height: Float) {
         dt: Float,
     ) {
         val next = clamp01(progress)
-        if (dt > 0f) speed += ((next - this.progress) / dt - speed) * min(1f, dt * 16)
+        if (dt > 0f) speed += ((next - this.progress) / dt - speed) * min(1f, dt * SPEED_RATE)
         this.progress = next
         held = false
-        settle(dt.coerceIn(.001f, .034f))
+        settle(dt.coerceIn(SHORTEST_STEP_SECONDS, LONGEST_STEP_SECONDS))
     }
 
     fun grab(
@@ -289,24 +325,22 @@ internal class CurlSheet(private val height: Float) {
     }
 
     fun tick(seconds: Float): Boolean {
-        val dt = seconds.coerceIn(.001f, .034f)
+        val dt = seconds.coerceIn(SHORTEST_STEP_SECONDS, LONGEST_STEP_SECONDS)
         var resting = false
         if (held) {
             val towardSlack = if (grabSlack * (fingerX - fingerDownX) > 0f) abs(fingerX - fingerDownX) else 0f
-            val wantX = fingerX - grabSlack * (1 - towardSlack / .5f).coerceAtLeast(0f)
+            val wantX = fingerX - grabSlack * (1 - towardSlack / SLACK_GONE_AFTER).coerceAtLeast(0f)
             var lo = 0f
             var hi = 1f
             repeat(22) {
                 val mid = (lo + hi) / 2
                 if (grabbedX(mid) > wantX) lo = mid else hi = mid
             }
-            val next = progress + ((lo + hi) / 2 - progress) * (1 - exp(-dt * 40))
-            speed += ((next - progress) / dt - speed) * min(1f, dt * 16)
+            val next = progress + ((lo + hi) / 2 - progress) * (1 - exp(-dt * FINGER_CATCH_UP_RATE))
+            speed += ((next - progress) / dt - speed) * min(1f, dt * SPEED_RATE)
             progress = next
         } else {
-            val stiffness = 105f
-            val a = -stiffness * (progress - target) - 2 * sqrt(stiffness) * .95f * speed
-            speed += a * dt
+            speed += springPull(TURN_STIFFNESS, TURN_DAMPING, progress - target, speed) * dt
             progress += speed * dt
             if (progress <= 0f) {
                 progress = 0f
@@ -317,7 +351,7 @@ internal class CurlSheet(private val height: Float) {
                 if (speed > 0f) speed = 0f
             }
             secondsLoose += dt
-            resting = (abs(progress - target) < .004f && abs(speed) < .05f && abs(tilt) < .01f && abs(flutter) < .03f) || secondsLoose > 1.4f
+            resting = (abs(progress - target) < .004f && abs(speed) < .05f && abs(tilt) < .01f && abs(flutter) < .03f) || secondsLoose > LONGEST_SETTLE_SECONDS
         }
         settle(dt)
         return resting
@@ -872,7 +906,7 @@ internal class PageCurlStage(private val pager: PagerState) {
                 pageCount = pager.pageCount,
                 pagesPerSide = pagesPerSide(),
                 aspect = height / sideWidth().coerceAtLeast(1f),
-                heldStill = SystemClock.uptimeMillis() - movedAt > 100,
+                heldStill = SystemClock.uptimeMillis() - movedAt > HELD_STILL_MS,
                 flingSpeed = flingSpeed,
             )
         if (out.clearSnapshots) snapshots.clear()
@@ -928,7 +962,7 @@ internal class PageCurlStage(private val pager: PagerState) {
                         aspect = height / wide,
                         pagesPerSide = pagesPerSide(),
                         dt = dt,
-                        heldStill = SystemClock.uptimeMillis() - movedAt > 100,
+                        heldStill = SystemClock.uptimeMillis() - movedAt > HELD_STILL_MS,
                     )
                 if (step.clearSnapshots) snapshots.clear()
                 turning = step.turning
@@ -971,9 +1005,9 @@ internal class CurlFling(
             onRemainingDistanceUpdated(left)
             if (abs(left) < .5f) break
             val now = withFrameNanos { it }
-            val dt = if (last == 0L) 1f / 60 else ((now - last) / 1e9f).coerceIn(.001f, .034f)
+            val dt = if (last == 0L) 1f / 60 else ((now - last) / 1e9f).coerceIn(SHORTEST_STEP_SECONDS, LONGEST_STEP_SECONDS)
             last = now
-            val step = if (abs(left) < 2f) left else left * (1 - exp(-dt * 24))
+            val step = if (abs(left) < 2f) left else left * (1 - exp(-dt * PAGER_CATCH_UP_RATE))
             if (scrollBy(step) == 0f) break
         }
         return 0f
