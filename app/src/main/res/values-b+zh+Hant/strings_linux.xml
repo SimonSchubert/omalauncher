@@ -228,4 +228,13 @@
     <string name="link_paused">已暫停。恢復之前，任何裝置都無法存取此裝置，它也不跟隨任何裝置。</string>
     <string name="link_activity">活動</string>
     <string name="link_activity_none">暫無</string>
+    <string name="linux_xclipse_title">Xclipse 940（實驗性）</string>
+    <string name="linux_xclipse_diag">診斷</string>
+    <string name="linux_xclipse_diag_summary">DRM: %1$s · sysfs: %2$s · lavapipe: %3$s</string>
+    <string name="linux_xclipse_ok">ok</string>
+    <string name="linux_xclipse_missing">缺少</string>
+    <string name="linux_xclipse_warning">適用於 Xclipse 940 的實驗性 RADV 驅動程式。預設停用。僅按程序使用 ICD。若不可用則回退到軟體算繪。</string>
+    <string name="linux_zink_title">zink 執行環境（實驗性，可選）</string>
+    <string name="linux_zink_on">開 · zink Mesa（實驗性）· 按程序</string>
+    <string name="linux_zink_off">關 · 系統 Mesa</string>
 </resources>

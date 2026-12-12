@@ -243,4 +243,13 @@
     <string name="link_paused">đang tạm dừng. không thiết bị nào truy cập được thiết bị này và nó không theo thiết bị nào cho đến khi bạn tiếp tục.</string>
     <string name="link_activity">hoạt động</string>
     <string name="link_activity_none">chưa có gì</string>
+    <string name="linux_xclipse_title">Xclipse 940 (thực nghiệm)</string>
+    <string name="linux_xclipse_diag">chẩn đoán</string>
+    <string name="linux_xclipse_diag_summary">DRM: %1$s · sysfs: %2$s · lavapipe: %3$s</string>
+    <string name="linux_xclipse_ok">ok</string>
+    <string name="linux_xclipse_missing">thiếu</string>
+    <string name="linux_xclipse_warning">Trình điều khiển RADV thực nghiệm cho Xclipse 940. Mặc định tắt. ICD chỉ theo tiến trình. Dự phòng phần mềm nếu không có.</string>
+    <string name="linux_zink_title">runtime zink (thực nghiệm, tùy chọn)</string>
+    <string name="linux_zink_on">bật · Mesa zink (thực nghiệm) · theo tiến trình</string>
+    <string name="linux_zink_off">tắt · Mesa hệ thống</string>
 </resources>

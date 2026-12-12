@@ -1,0 +1,10 @@
+RADV Xclipse 940 (Samsung Exynos 2400) - experimental build
+Source: https://github.com/Samsung/mesa-termux (Ruraam-Xclipse fork lineage)
+Upstream base: Mesa RADV 27.0.0-devel, commit cc87fdf (v1.9.0 tag context)
+Patch applied: 0001-wsi-drm-no-implicit-sync-for-cpu-shm.patch
+  - wsi/drm: skip implicit dma-buf sync semaphore for CPU/SHM swapchains
+  - fixes VK_ERROR_FEATURE_NOT_PRESENT on vkQueuePresentKHR when wl_shm fallback is used (no zwp_linux_dmabuf_v1)
+Built: staging glibc build (aarch64), stripped
+Original reference (unpatched): 55b582fcd07f60deb8406f02f388cb276f270a0de91fa506685ea3d9e9c71bf5
+Patched stripped: a38bd5478344b37d352d6bf1fc40f00700f9342805ff42f5f1e1e2e9246ed9df
+Scope: Wayland SHM WSI path only. No DMA-BUF/Zink/Wine/iDroid.

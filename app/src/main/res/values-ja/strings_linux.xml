@@ -228,4 +228,13 @@
     <string name="link_paused">一時停止中。再開するまで、どのデバイスもこのデバイスに接続できず、このデバイスも他のデバイスに従いません。</string>
     <string name="link_activity">アクティビティ</string>
     <string name="link_activity_none">まだありません</string>
+    <string name="linux_xclipse_title">Xclipse 940（実験的）</string>
+    <string name="linux_xclipse_diag">診断</string>
+    <string name="linux_xclipse_diag_summary">DRM: %1$s · sysfs: %2$s · lavapipe: %3$s</string>
+    <string name="linux_xclipse_ok">ok</string>
+    <string name="linux_xclipse_missing">なし</string>
+    <string name="linux_xclipse_warning">Xclipse 940 向け実験的 RADV ドライバー。デフォルトでは無効です。ICD はプロセス単位のみ。利用できない場合はソフトウェアフォールバック。</string>
+    <string name="linux_zink_title">zinkランタイム（実験的、オプトイン）</string>
+    <string name="linux_zink_on">オン · zink Mesa（実験的）· プロセスごと</string>
+    <string name="linux_zink_off">オフ · システム Mesa</string>
 </resources>

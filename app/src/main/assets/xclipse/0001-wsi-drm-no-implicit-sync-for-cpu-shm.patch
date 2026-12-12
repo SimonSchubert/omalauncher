@@ -1,0 +1,48 @@
+From: Ruraam Xclipse <ruraam@localhost>
+Subject: [PATCH] wsi/drm: skip implicit dma-buf sync semaphore for CPU/SHM swapchains
+
+Wayland WSI falls back to CPU/SHM images (WSI_IMAGE_TYPE_CPU, wl_shm buffers)
+when the compositor does not advertise zwp_linux_dmabuf_v1. The generic
+swapchain init still called wsi_drm_init_swapchain_implicit_sync(), which
+created a dma-buf implicit-sync semaphore whenever explicit sync was absent and
+the driver supports DMA_BUF sync_file import/export.
+
+For CPU/SHM images dma_buf_fd is -1. At present, wsi_common_queue_present()
+saw the non-null dma_buf_semaphore and called
+wsi_signal_dma_buf_from_semaphore(), which attempted
+DMA_BUF_IOCTL_IMPORT_SYNC_FILE on fd -1. The ioctl fails with EBADF and is
+mapped to VK_ERROR_FEATURE_NOT_PRESENT, aborting present before
+queue_present() (no wl_surface.attach/commit).
+
+Acquire was unaffected because wsi_create_sync_for_dma_buf_wait() already
+returns FEATURE_NOT_PRESENT for dma_buf_fd < 0 and the caller falls back to a
+dummy sync.
+
+Fix by not creating the dma-buf implicit-sync semaphore for non-DRM image
+types. This matches the existing image_type == WSI_IMAGE_TYPE_DRM guard used
+for implicit_sync in wsi_common.c memory allocation.
+
+Staging-only fix for B-wayland-fix (Xclipse 940 / OmaLauncher wl_shm path).
+No active install modified.
+---
+ src/vulkan/wsi/wsi_common_drm.c | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/src/vulkan/wsi/wsi_common_drm.c b/src/vulkan/wsi/wsi_common_drm.c
+index 1111111..2222222 100644
+--- a/src/vulkan/wsi/wsi_common_drm.c
++++ b/src/vulkan/wsi/wsi_common_drm.c
+@@ -376,6 +376,14 @@ wsi_drm_init_swapchain_implicit_sync(struct wsi_swapchain *chain)
+    if (chain->image_info.explicit_sync)
+       return VK_SUCCESS;
+ 
++   /* CPU/SHM swapchain images have no dma-buf; do not create a dma-buf
++    * implicit-sync semaphore, otherwise present imports a sync_file into
++    * dma_buf_fd == -1 and fails with VK_ERROR_FEATURE_NOT_PRESENT.
++    */
++   if (chain->image_info.image_type != WSI_IMAGE_TYPE_DRM)
++      return VK_SUCCESS;
++
+    VkResult result =
+       wsi_drm_check_dma_buf_sync_file_import_export(chain->wsi, chain->device);
+    if (result == VK_ERROR_FEATURE_NOT_PRESENT)

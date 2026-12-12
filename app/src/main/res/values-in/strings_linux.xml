@@ -229,4 +229,13 @@
     <string name="link_paused">dijeda. tidak ada perangkat yang bisa menjangkau perangkat ini dan perangkat ini tidak mengikuti yang lain sampai kamu melanjutkan.</string>
     <string name="link_activity">aktivitas</string>
     <string name="link_activity_none">belum ada</string>
+    <string name="linux_xclipse_title">Xclipse 940 (eksperimental)</string>
+    <string name="linux_xclipse_diag">diagnostik</string>
+    <string name="linux_xclipse_diag_summary">DRM: %1$s · sysfs: %2$s · lavapipe: %3$s</string>
+    <string name="linux_xclipse_ok">ok</string>
+    <string name="linux_xclipse_missing">tidak ada</string>
+    <string name="linux_xclipse_warning">Driver RADV eksperimental untuk Xclipse 940. Nonaktif secara default. ICD hanya per proses. Cadangan perangkat lunak jika tidak tersedia.</string>
+    <string name="linux_zink_title">runtime zink (eksperimental, opt-in)</string>
+    <string name="linux_zink_on">nyala · Mesa zink (eksperimental) · per proses</string>
+    <string name="linux_zink_off">mati · Mesa sistem</string>
 </resources>

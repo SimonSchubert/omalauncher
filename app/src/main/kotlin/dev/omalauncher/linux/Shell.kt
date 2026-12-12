@@ -7,6 +7,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import java.io.File
 
 /** [s] as one single-quoted shell word; the owl language's `sh()` quotes the same way. */
 fun shellQuote(s: String) = shQuote(s)
@@ -18,7 +19,18 @@ fun shellQuote(s: String) = shQuote(s)
 fun pacmanInstall(
     packages: Collection<String>,
     refresh: Boolean = false,
-) = "pacman -Sy${if (refresh) "y" else ""}u --noconfirm --needed ${packages.joinToString(" ") { shellQuote(it) }} && $CLEAN_PACMAN_CACHE"
+    upgrade: Boolean = true,
+) = "pacman -S${if (refresh) "y" else ""}${if (upgrade) "yu" else "y"} --noconfirm --needed " +
+    "${packages.joinToString(" ") { shellQuote(it) }} && $CLEAN_PACMAN_CACHE"
+
+internal fun shellSyntaxError(script: String): String? {
+    val shell = if (File("/system/bin/sh").isFile) "/system/bin/sh" else "sh"
+    return runCatching {
+        val process = ProcessBuilder(shell, "-n", "-c", script).redirectErrorStream(true).start()
+        val output = process.inputStream.bufferedReader().use { it.readText() }.trim()
+        if (process.waitFor() == 0) null else output.ifEmpty { "$shell -n failed" }
+    }.getOrElse { "could not check the script with $shell -n: ${it.message}" }
+}
 
 /** `pacman -Scc --noconfirm` answers its "remove all?" prompt with the default, No, so delete directly. */
 const val CLEAN_PACMAN_CACHE = "rm -rf /var/cache/pacman/pkg/*"

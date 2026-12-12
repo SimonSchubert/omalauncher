@@ -298,4 +298,13 @@
     <string name="link_paused">wstrzymano. żadne urządzenie nie łączy się z tym, a to nie śledzi żadnego, dopóki nie wznowisz.</string>
     <string name="link_activity">aktywność</string>
     <string name="link_activity_none">jeszcze nic</string>
+    <string name="linux_xclipse_title">Xclipse 940 (eksperymentalny)</string>
+    <string name="linux_xclipse_diag">diagnostyka</string>
+    <string name="linux_xclipse_diag_summary">DRM: %1$s · sysfs: %2$s · lavapipe: %3$s</string>
+    <string name="linux_xclipse_ok">ok</string>
+    <string name="linux_xclipse_missing">brak</string>
+    <string name="linux_xclipse_warning">Eksperymentalny sterownik RADV dla Xclipse 940. Domyślnie wyłączony. ICD tylko per proces. Zastępstwo programowe, gdy niedostępny.</string>
+    <string name="linux_zink_title">runtime zink (eksperymentalny, opcjonalny)</string>
+    <string name="linux_zink_on">wł. · Mesa zink (eksperymentalny) · per proces</string>
+    <string name="linux_zink_off">wył. · Mesa systemowa</string>
 </resources>

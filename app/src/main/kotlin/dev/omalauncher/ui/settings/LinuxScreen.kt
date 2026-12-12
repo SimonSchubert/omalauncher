@@ -238,6 +238,28 @@ private fun GpuRow(runtime: Runtime) {
             }
         }
         JobLog(state)
+        if (gpu.isXclipseExperimental) {
+            val drm = if (gpu.drmRenderNodeAccessible()) stringResource(R.string.linux_xclipse_ok) else stringResource(R.string.linux_xclipse_missing)
+            val sysfs = if (gpu.xclipseSysfsPrepared()) stringResource(R.string.linux_xclipse_ok) else stringResource(R.string.linux_xclipse_missing)
+            val lavapipe = if (gpu.lavapipeAvailable()) stringResource(R.string.linux_xclipse_ok) else stringResource(R.string.linux_xclipse_missing)
+            BasicText(stringResource(R.string.linux_xclipse_warning), style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small))
+            BasicText(stringResource(R.string.linux_xclipse_diag_summary, drm, sysfs, lavapipe), style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    BasicText(stringResource(R.string.linux_zink_title), style = Mono.copy(fontSize = TextSize.Item))
+                    BasicText(
+                        stringResource(if (gpu.zinkWanted) R.string.linux_zink_on else R.string.linux_zink_off),
+                        style = Mono.copy(color = if (gpu.zinkWanted) Palette.green else Palette.muted, fontSize = TextSize.Small),
+                    )
+                }
+                val zpassed = Modifier.takesPassedKeys().passesKeys()
+                if (gpu.zinkWanted) {
+                    BracketAction(stringResource(R.string.linux_gpu_turn_off), Palette.red, zpassed) { runtime.setZink(false) }
+                } else {
+                    BracketAction(stringResource(R.string.linux_gpu_turn_on), Palette.accent, zpassed) { runtime.setZink(true) }
+                }
+            }
+        }
     }
 }
 
