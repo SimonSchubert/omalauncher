@@ -12,6 +12,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.PressInteraction
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -35,6 +37,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Size
@@ -66,6 +69,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
@@ -75,10 +79,14 @@ import androidx.compose.ui.unit.IntRect
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.window.PopupPositionProvider
+import android.view.View
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import dev.omalauncher.R
 import dev.omalauncher.Runtime
 import dev.omalauncher.linux.Agent
 import dev.omalauncher.linux.agentInvocation
+import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.collectLatest
 import androidx.compose.foundation.gestures.detectTapGestures
 import dev.omalauncher.system.hasPermission
@@ -114,12 +122,19 @@ internal fun PromptBar(
     val focusManager = LocalFocusManager.current
     val keyboard = LocalSoftwareKeyboardController.current
     val haptics = LocalHapticFeedback.current
+    val view = LocalView.current
+    val fieldInteraction = remember { MutableInteractionSource() }
+    var keyboardAsked by remember { mutableStateOf(false) }
     val text = state.query
     var focused by remember { mutableStateOf(false) }
     val panelShown by remember(state) { derivedStateOf { state.drawer.value > 0.01f } }
     val agent = runtime.agents.default
     val linux = linuxPhase(runtime) == LinuxPhase.Installed
     val opensVoice = rememberOpensVoice(runtime, agent, linux)
+
+    LaunchedEffect(fieldInteraction) {
+        fieldInteraction.interactions.collect { if (it is PressInteraction.Press) keyboardAsked = true }
+    }
 
     fun offerLinux() {
         focusManager.clearFocus()
@@ -195,6 +210,7 @@ internal fun PromptBar(
     LaunchedEffect(state.promptRequest) {
         when (state.promptRequest) {
             PromptRequest.Type -> {
+                keyboardAsked = true
                 focus.requestFocus()
                 keyboard?.show()
             }
@@ -209,13 +225,24 @@ internal fun PromptBar(
         state.promptRequest = null
     }
     LaunchedEffect(panelShown) {
-        // Focusing the field can raise the soft keyboard.
         if (panelShown && !speech.listening) {
             focus.requestFocus()
-            if (runtime.widgets.drawerPanel()?.let { runtime.widgets.panelInstance(it) }?.second?.program?.keyboard != false) keyboard?.show() else keyboard?.hide()
-        } else if (!panelShown && focused) {
-            focusManager.clearFocus()
-            keyboard?.hide()
+            if (runtime.widgets.drawerPanel()?.let { runtime.widgets.panelInstance(it) }?.second?.program?.keyboard != false) {
+                keyboard?.show()
+            } else {
+                // Android can start a just-composed field's input session after this, raising the keyboard: keep it down.
+                repeat(KEYBOARD_DOWN_FRAMES) {
+                    if (keyboardAsked) return@LaunchedEffect
+                    if (view.imeVisible()) keyboard?.hide()
+                    withFrameNanos {}
+                }
+            }
+        } else if (!panelShown) {
+            keyboardAsked = false
+            if (focused) {
+                focusManager.clearFocus()
+                keyboard?.hide()
+            }
         }
     }
     BackHandler(enabled = speech.listening) { speech.cancel() }
@@ -236,6 +263,7 @@ internal fun PromptBar(
             .focusProperties { if (!panelShown && !(LauncherStyle.recentApps && recentApps(runtime, 1).isNotEmpty())) up = state.homeEntry }
             .pointerInput(Unit) {
                 detectTapGestures {
+                    keyboardAsked = true
                     focus.requestFocus()
                     keyboard?.show()
                 }
@@ -273,6 +301,7 @@ internal fun PromptBar(
                     },
                     readOnly = listening,
                     maxLines = 5,
+                    interactionSource = fieldInteraction,
                     textStyle = Mono.copy(fontSize = TextSize.Item, color = if (listening) Palette.accent else Palette.foreground),
                     cursorBrush = SolidColor(Palette.accent),
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
@@ -358,6 +387,10 @@ internal fun PromptBar(
 }
 
 private const val HOLD_MILLIS = 250L
+
+private const val KEYBOARD_DOWN_FRAMES = 30
+
+private fun View.imeVisible() = ViewCompat.getRootWindowInsets(this)?.isVisible(WindowInsetsCompat.Type.ime()) == true
 
 @Composable
 private fun MicButton(
