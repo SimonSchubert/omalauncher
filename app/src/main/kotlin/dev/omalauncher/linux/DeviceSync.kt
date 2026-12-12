@@ -151,8 +151,14 @@ class DeviceSync(
     private var follower: Process? = null
     private var supervisor: Thread? = null
 
+    private val wantedLock = Object()
+
     @Volatile
     private var wanted = false
+        set(value) {
+            field = value
+            synchronized(wantedLock) { wantedLock.notifyAll() }
+        }
 
     /**
      * Devices are looked for on the network only while the screen is on: Android hardly hears them with it off anyway, and
@@ -177,10 +183,7 @@ class DeviceSync(
     private fun supervise() {
         var backoff = 5_000L
         while (true) {
-            if (!wanted) {
-                Thread.sleep(1000)
-                continue
-            }
+            synchronized(wantedLock) { while (!wanted) wantedLock.wait() }
             val code =
                 runCatching {
                     val p = proot.process(env("follow")).start()

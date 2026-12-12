@@ -138,6 +138,11 @@ builds `owl/build/cli/owl.jar`, the checker the widget store's CI runs.
 In debug builds you can launch guest commands with
 `adb shell am start -n dev.omalauncher/.MainActivity --es exec foot`.
 
+To see what a home page costs, keep it on screen and run
+`scripts/battery-bench.sh --header <label>`: the launcher's and Linux's CPU,
+wakeups and frames a second, and on a Pixel the energy in mW. `--saver on`
+measures with battery saver on, `--reset` gives the battery back to Android.
+
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): the compositor, rendering, GPU
   acceleration, and how updates reach existing installs
 - [docs/RELEASING.md](docs/RELEASING.md): Play releases and store assets
@@ -153,7 +158,7 @@ In debug builds you can launch guest commands with
 - `art/`: SVG masters for the app, agent and store icons
 - `store/`: Play listing sources (screenshot frames, privacy policy)
 - `fastlane/`: the Play listing and the upload lanes
-- `scripts/`: fetching proot and theme colors, rendering icons, screenshots and widget previews
+- `scripts/`: fetching proot and theme colors, rendering icons, screenshots and widget previews, measuring battery use
 
 ## License
 
