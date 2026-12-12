@@ -71,4 +71,9 @@
     <string name="home_news_seconds">秒</string>
     <string name="home_clear_text">クリア</string>
     <string name="home_add_android_widget">android ウィジェットを追加</string>
+    <string name="android_widget_diagnostic_title">ウィジェット設定の診断</string>
+    <string name="android_widget_diagnostic_copy">レポートをコピー</string>
+    <string name="android_widget_diagnostic_report">選択したプロバイダー: %1$s\nウィジェット ID: %2$s\nバインド処理の結果コード: %3$s\n設定処理の結果コード: %4$s\nAndroid が報告したプロバイダー: %5$s\n保存を試行: %6$s\nタイルを追加: %7$s</string>
+    <string name="android_widget_diagnostic_details">プロバイダーのサイズ変更モード（0=なし、1=横、2=縦、3=両方）: %1$s\n要求されたページ: %2$s</string>
+    <string name="android_widget_diagnostic_screen">要求された画面: %1$s</string>
 </resources>

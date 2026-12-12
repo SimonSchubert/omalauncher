@@ -73,4 +73,9 @@
     <string name="home_news_seconds">sn</string>
     <string name="home_clear_text">temizle</string>
     <string name="home_add_android_widget">android widget’ı ekle</string>
+    <string name="android_widget_diagnostic_title">widget kurulum tanılaması</string>
+    <string name="android_widget_diagnostic_copy">raporu kopyala</string>
+    <string name="android_widget_diagnostic_report">seçilen sağlayıcı: %1$s\nwidget kimliği: %2$s\nbağlama etkinliği sonuç kodu: %3$s\nyapılandırma etkinliği sonuç kodu: %4$s\nandroid tarafından bildirilen sağlayıcı: %5$s\nkaydetme denendi: %6$s\nkaro eklendi: %7$s</string>
+    <string name="android_widget_diagnostic_details">sağlayıcının yeniden boyutlandırma modu (0=yok, 1=yatay, 2=dikey, 3=ikisi): %1$s\nistenen sayfa: %2$s</string>
+    <string name="android_widget_diagnostic_screen">istenen ekran: %1$s</string>
 </resources>

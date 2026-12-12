@@ -45,6 +45,7 @@ class HomeStore(
             }.orEmpty()
             engine.androidWidgets.layoutWritten(savedIds)
             pendingAndroidWidgetIds.removeAll(savedIds)
+            pendingAndroidWidgetPages.keys.removeAll(savedIds)
         }
     }
 
@@ -52,6 +53,7 @@ class HomeStore(
 
     private var applying = false
     private val pendingAndroidWidgetIds = linkedSetOf<Int>()
+    private val pendingAndroidWidgetPages = mutableMapOf<Int, Pair<Screen, Int>>()
     private var currentAndroidWidgetTiles = emptyList<AndroidWidgetTile>()
     private var acceptedLayout = false
 
@@ -67,9 +69,13 @@ class HomeStore(
         layout.remove("android-widget:$id")
     }
 
-    fun changed(androidWidgetId: Int) {
+    fun changed(androidWidgetId: Int, page: Int? = null, screen: Screen = Screen.MAIN) {
         if (applying) return
         pendingAndroidWidgetIds += androidWidgetId
+        page?.let {
+            pendingAndroidWidgetPages[androidWidgetId] = screen to it
+            layout.setPage("android-widget:$androidWidgetId", it, screen)
+        }
         if (ready && synced.readable) synced.save()
     }
 
@@ -123,23 +129,44 @@ class HomeStore(
         acceptedLayout = decoded.isValid
         synced.readable = decoded.problems.isEmpty()
         val added = pendingAndroidWidgetIds.mapNotNull { id ->
-            engine.androidWidgets.records.firstOrNull { it.appWidgetId == id }?.let { AndroidWidgetTile(id, it.provider.flattenToString()) }
+            engine.androidWidgets.records.firstOrNull { it.appWidgetId == id }?.let {
+                pendingAndroidWidgetPages[id] to AndroidWidgetTile(id, it.provider.flattenToString())
+            }
         }
-        val main = decoded.layout.copy(pages = appendWidgets(decoded.layout.pages, added))
+        val mainAdded = added.mapNotNull { (placement, tile) ->
+            when {
+                placement == null -> null to tile
+                placement.first == Screen.MAIN -> placement.second to tile
+                else -> null
+            }
+        }
+        val main = decoded.layout.copy(pages = appendAndroidWidgetTiles(decoded.layout.pages, mainAdded))
         currentAndroidWidgetTiles = main.pages.filterIsInstance<TilePage>().flatMap { it.tiles }.filterIsInstance<AndroidWidgetTile>()
-        val screens = decoded.screens.toMutableMap().apply { put(Screen.MAIN, main) }
-        val declaredWidgetIds = declaredAndroidWidgetIds(listOf(main) + decoded.screens.filterKeys { it != Screen.MAIN }.values)
+        val screens = decoded.screens.toMutableMap().apply {
+            for (screen in Screen.entries.filter { it != Screen.MAIN }) {
+                val screenAdded = added.mapNotNull { (placement, tile) ->
+                    placement?.takeIf { it.first == screen }?.let { it.second to tile }
+                }
+                if (screenAdded.isNotEmpty()) {
+                    val existing = this[screen] ?: HomeLayout(layout.columnsOf(screen), emptyList())
+                    put(screen, existing.copy(pages = appendAndroidWidgetTiles(existing.pages, screenAdded)))
+                }
+            }
+            put(Screen.MAIN, main)
+        }
+        val declaredWidgetIds = declaredAndroidWidgetIds(screens.values)
         val problems = ArrayList(decoded.problems)
         val gone = apply(main, problems)
         for (screen in Screen.entries) {
             if (screen == Screen.MAIN) continue
-            val section = decoded.screens[screen]
+            val section = screens[screen]
             if (section != null) applyOn(screen, section, problems) else if (layout.has(screen)) layout.reset(screen)
         }
         if (acceptedLayout) {
             val knownWidgetIds = engine.androidWidgets.records.map { it.appWidgetId }.toSet()
-            val placed = main.pages.filterIsInstance<TilePage>()
-                .flatMap { it.tiles }.filterIsInstance<AndroidWidgetTile>()
+            val placed = screens.values.flatMap { screen ->
+                screen.pages.filterIsInstance<TilePage>().flatMap { it.tiles }
+            }.filterIsInstance<AndroidWidgetTile>()
             val validIds = placed.mapNotNull { tile ->
                 val record = engine.androidWidgets.records.firstOrNull { it.appWidgetId == tile.appWidgetId }
                 val provider = tile.provider?.let(ComponentName::unflattenFromString) ?: record?.provider
@@ -157,19 +184,6 @@ class HomeStore(
             added.isNotEmpty()) {
             if (synced.readable) synced.save()
         }
-    }
-
-    private fun appendWidgets(pages: List<PageEntry>, widgets: List<AndroidWidgetTile>): List<PageEntry> {
-        if (widgets.isEmpty()) return pages
-        val result = pages.toMutableList()
-        val tilePage = result.indexOfLast { it is TilePage }
-        if (tilePage >= 0) {
-            val page = result[tilePage] as TilePage
-            result[tilePage] = page.copy(tiles = page.tiles + widgets)
-        } else {
-            result += TilePage(widgets)
-        }
-        return result
     }
 
     private fun snapshot(screen: Screen): HomeLayout {

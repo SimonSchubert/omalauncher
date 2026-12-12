@@ -74,4 +74,9 @@
     <string name="home_news_seconds">sek</string>
     <string name="home_clear_text">leeren</string>
     <string name="home_add_android_widget">android-Widget hinzufügen</string>
+    <string name="android_widget_diagnostic_title">widget-einrichtungsdiagnose</string>
+    <string name="android_widget_diagnostic_copy">bericht kopieren</string>
+    <string name="android_widget_diagnostic_report">ausgewählter anbieter: %1$s\nwidget-id: %2$s\nergebniscode der bindungsaktivität: %3$s\nergebniscode der konfigurationsaktivität: %4$s\nvon android gemeldeter anbieter: %5$s\nspeichern versucht: %6$s\nkachel hinzugefügt: %7$s</string>
+    <string name="android_widget_diagnostic_details">resize-modus des anbieters (0=keiner, 1=horizontal, 2=vertikal, 3=beides): %1$s\nangeforderte seite: %2$s</string>
+    <string name="android_widget_diagnostic_screen">angeforderter bildschirm: %1$s</string>
 </resources>

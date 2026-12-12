@@ -105,4 +105,9 @@
     <string name="home_news_seconds">sek.</string>
     <string name="home_clear_text">wyczyść</string>
     <string name="home_add_android_widget">dodaj widżet Androida</string>
+    <string name="android_widget_diagnostic_title">diagnostyka konfiguracji widżetu</string>
+    <string name="android_widget_diagnostic_copy">kopiuj raport</string>
+    <string name="android_widget_diagnostic_report">wybrany dostawca: %1$s\nid widżetu: %2$s\nkod wyniku aktywności wiązania: %3$s\nkod wyniku aktywności konfiguracji: %4$s\ndostawca zgłoszony przez androida: %5$s\npróba zapisu: %6$s\ndodano kafelek: %7$s</string>
+    <string name="android_widget_diagnostic_details">tryb zmiany rozmiaru dostawcy (0=brak, 1=poziomo, 2=pionowo, 3=oba): %1$s\nżądana strona: %2$s</string>
+    <string name="android_widget_diagnostic_screen">żądany ekran: %1$s</string>
 </resources>

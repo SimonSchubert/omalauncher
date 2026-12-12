@@ -75,4 +75,9 @@
     <string name="home_news_seconds">sec</string>
     <string name="home_clear_text">effacer</string>
     <string name="home_add_android_widget">ajouter un widget Android</string>
+    <string name="android_widget_diagnostic_title">diagnostic de configuration du widget</string>
+    <string name="android_widget_diagnostic_copy">copier le rapport</string>
+    <string name="android_widget_diagnostic_report">fournisseur sélectionné : %1$s\nid du widget : %2$s\ncode de résultat de l’activité de liaison : %3$s\ncode de résultat de l’activité de configuration : %4$s\nfournisseur indiqué par android : %5$s\nenregistrement tenté : %6$s\ntuile ajoutée : %7$s</string>
+    <string name="android_widget_diagnostic_details">mode de redimensionnement du fournisseur (0=aucun, 1=horizontal, 2=vertical, 3=les deux) : %1$s\npage demandée : %2$s</string>
+    <string name="android_widget_diagnostic_screen">écran demandé : %1$s</string>
 </resources>

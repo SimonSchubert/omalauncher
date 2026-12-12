@@ -99,4 +99,9 @@
     <string name="home_news_seconds">초</string>
     <string name="home_clear_text">지우기</string>
     <string name="home_add_android_widget">android 위젯 추가</string>
+    <string name="android_widget_diagnostic_title">위젯 설정 진단</string>
+    <string name="android_widget_diagnostic_copy">보고서 복사</string>
+    <string name="android_widget_diagnostic_report">선택한 제공자: %1$s\n위젯 ID: %2$s\n바인딩 작업 결과 코드: %3$s\n구성 작업 결과 코드: %4$s\nAndroid가 보고한 제공자: %5$s\n저장 시도: %6$s\n타일 추가: %7$s</string>
+    <string name="android_widget_diagnostic_details">제공자 크기 조정 모드 (0=없음, 1=가로, 2=세로, 3=모두): %1$s\n요청한 페이지: %2$s</string>
+    <string name="android_widget_diagnostic_screen">요청한 화면: %1$s</string>
 </resources>

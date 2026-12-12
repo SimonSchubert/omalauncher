@@ -77,4 +77,9 @@
     <string name="home_news_seconds">с</string>
     <string name="home_clear_text">очистити</string>
     <string name="home_add_android_widget">додати віджет Android</string>
+    <string name="android_widget_diagnostic_title">діагностика налаштування віджета</string>
+    <string name="android_widget_diagnostic_copy">скопіювати звіт</string>
+    <string name="android_widget_diagnostic_report">вибраний провайдер: %1$s\nid віджета: %2$s\nкод результату прив’язування: %3$s\nкод результату налаштування: %4$s\nпровайдер, повідомлений android: %5$s\nзбереження виконано: %6$s\nплитку додано: %7$s</string>
+    <string name="android_widget_diagnostic_details">режим зміни розміру провайдера (0=немає, 1=горизонтальний, 2=вертикальний, 3=обидва): %1$s\nзапитана сторінка: %2$s</string>
+    <string name="android_widget_diagnostic_screen">запитаний екран: %1$s</string>
 </resources>

@@ -99,4 +99,9 @@
     <string name="home_news_seconds">giây</string>
     <string name="home_clear_text">xóa</string>
     <string name="home_add_android_widget">thêm tiện ích Android</string>
+    <string name="android_widget_diagnostic_title">chẩn đoán thiết lập tiện ích</string>
+    <string name="android_widget_diagnostic_copy">sao chép báo cáo</string>
+    <string name="android_widget_diagnostic_report">nhà cung cấp đã chọn: %1$s\nid tiện ích: %2$s\nmã kết quả hoạt động liên kết: %3$s\nmã kết quả hoạt động cấu hình: %4$s\nnhà cung cấp do android báo cáo: %5$s\nđã thử lưu: %6$s\nđã thêm ô: %7$s</string>
+    <string name="android_widget_diagnostic_details">chế độ đổi kích thước của nhà cung cấp (0=không, 1=ngang, 2=dọc, 3=cả hai): %1$s\ntrang được yêu cầu: %2$s</string>
+    <string name="android_widget_diagnostic_screen">màn hình được yêu cầu: %1$s</string>
 </resources>

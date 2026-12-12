@@ -48,6 +48,18 @@ class HomeFileTest {
         assertEquals(source, decoded.layout)
     }
 
+    @Test fun addsNewAndroidWidgetToRequestedExistingPage() {
+        val pages = listOf(
+            TilePage(listOf(AppTile("first.page"))),
+            TilePage(listOf(AppTile("current.page"))),
+        )
+
+        val placed = appendAndroidWidgetTiles(pages, listOf(2 to AndroidWidgetTile(432, "pkg/.Provider")))
+
+        assertEquals(pages[0], placed[0])
+        assertEquals(TilePage(listOf(AppTile("current.page"), AndroidWidgetTile(432, "pkg/.Provider"))), placed[1])
+    }
+
     @Test fun rejectsMalformedAndroidWidgetProvider() {
         val decoded = HomeFile.decode(Toml.parse("[[page]]\ntiles = [ { androidWidget = 431, provider = \"not-a-component\" } ]\n"), 6)
         assertTrue(decoded.problems.any { "provider takes a flattened component name" in it })

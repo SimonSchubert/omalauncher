@@ -109,4 +109,9 @@
     <string name="home_news_seconds">ثوان</string>
     <string name="home_clear_text">مسح</string>
     <string name="home_add_android_widget">إضافة أداة Android</string>
+    <string name="android_widget_diagnostic_title">تشخيص إعداد الأداة</string>
+    <string name="android_widget_diagnostic_copy">نسخ التقرير</string>
+    <string name="android_widget_diagnostic_report">موفر الأداة المحدد: %1$s\nمعرّف الأداة: %2$s\nرمز نتيجة نشاط الربط: %3$s\nرمز نتيجة نشاط الإعداد: %4$s\nالموفر الذي أبلغ عنه Android: %5$s\nتمت محاولة الحفظ: %6$s\nتمت إضافة المربع: %7$s</string>
+    <string name="android_widget_diagnostic_details">وضع تغيير حجم المزود (0=لا شيء، 1=أفقي، 2=عمودي، 3=كلاهما): %1$s\nالصفحة المطلوبة: %2$s</string>
+    <string name="android_widget_diagnostic_screen">الشاشة المطلوبة: %1$s</string>
 </resources>

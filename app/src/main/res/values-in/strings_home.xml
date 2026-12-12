@@ -72,4 +72,9 @@
     <string name="home_news_seconds">dtk</string>
     <string name="home_clear_text">hapus</string>
     <string name="home_add_android_widget">tambahkan widget Android</string>
+    <string name="android_widget_diagnostic_title">diagnostik penyiapan widget</string>
+    <string name="android_widget_diagnostic_copy">salin laporan</string>
+    <string name="android_widget_diagnostic_report">penyedia yang dipilih: %1$s\nid widget: %2$s\nkode hasil aktivitas pengaitan: %3$s\nkode hasil aktivitas konfigurasi: %4$s\npenyedia yang dilaporkan android: %5$s\npenyimpanan dicoba: %6$s\ntile ditambahkan: %7$s</string>
+    <string name="android_widget_diagnostic_details">mode ubah ukuran penyedia (0=tidak ada, 1=horizontal, 2=vertikal, 3=keduanya): %1$s\nhalaman yang diminta: %2$s</string>
+    <string name="android_widget_diagnostic_screen">layar yang diminta: %1$s</string>
 </resources>

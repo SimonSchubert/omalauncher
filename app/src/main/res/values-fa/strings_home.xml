@@ -101,4 +101,9 @@
     <string name="home_news_seconds">ثانیه</string>
     <string name="home_clear_text">پاک کردن</string>
     <string name="home_add_android_widget">افزودن ویجت اندروید</string>
+    <string name="android_widget_diagnostic_title">عیب‌یابی راه‌اندازی ویجت</string>
+    <string name="android_widget_diagnostic_copy">کپی گزارش</string>
+    <string name="android_widget_diagnostic_report">ارائه‌دهندهٔ انتخاب‌شده: %1$s\nشناسهٔ ویجت: %2$s\nکد نتیجهٔ فعالیت اتصال: %3$s\nکد نتیجهٔ فعالیت پیکربندی: %4$s\nارائه‌دهندهٔ گزارش‌شده توسط اندروید: %5$s\nذخیره‌سازی انجام شد: %6$s\nکاشی اضافه شد: %7$s</string>
+    <string name="android_widget_diagnostic_details">حالت تغییر اندازهٔ ارائه‌دهنده (0=هیچ‌کدام، 1=افقی، 2=عمودی، 3=هر دو): %1$s\nصفحهٔ درخواستی: %2$s</string>
+    <string name="android_widget_diagnostic_screen">صفحهٔ درخواستی: %1$s</string>
 </resources>

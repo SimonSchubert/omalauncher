@@ -101,4 +101,9 @@
     <string name="home_news_seconds">sec</string>
     <string name="home_clear_text">clear</string>
     <string name="home_add_android_widget">add Android widget</string>
+    <string name="android_widget_diagnostic_title">widget setup diagnostics</string>
+    <string name="android_widget_diagnostic_copy">copy report</string>
+    <string name="android_widget_diagnostic_report">selected provider: %1$s\nwidget id: %2$s\nbind activity result code: %3$s\nconfiguration activity result code: %4$s\nprovider reported by android: %5$s\nsave attempted: %6$s\ntile added: %7$s</string>
+    <string name="android_widget_diagnostic_details">provider resize mode (0=none, 1=horizontal, 2=vertical, 3=both): %1$s\nrequested page: %2$s</string>
+    <string name="android_widget_diagnostic_screen">requested screen: %1$s</string>
 </resources>

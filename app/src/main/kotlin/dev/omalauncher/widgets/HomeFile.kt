@@ -41,6 +41,38 @@ data class HomeLayout(
     val pages: List<PageEntry>,
 )
 
+internal fun appendAndroidWidgetTiles(
+    pages: List<PageEntry>,
+    widgets: List<Pair<Int?, AndroidWidgetTile>>,
+): List<PageEntry> {
+    val result = pages.toMutableList()
+    for ((targetPage, tile) in widgets) {
+        val targetIndex = targetPage?.let { HomeFile.numbers(result).indexOf(it) } ?: -1
+        when {
+            targetIndex >= 0 && result[targetIndex] is TilePage -> {
+                val page = result[targetIndex] as TilePage
+                result[targetIndex] = page.copy(tiles = page.tiles + tile)
+            }
+            targetIndex >= 0 -> result.add(targetIndex + 1, TilePage(listOf(tile)))
+            targetPage != null -> {
+                val firstTile = result.indexOfFirst { it is TilePage }.let { if (it < 0) result.size else it }
+                val insertion = (firstTile + targetPage - 1).coerceIn(0, result.size)
+                result.add(insertion, TilePage(listOf(tile)))
+            }
+            else -> {
+                val lastTile = result.indexOfLast { it is TilePage }
+                if (lastTile >= 0) {
+                    val page = result[lastTile] as TilePage
+                    result[lastTile] = page.copy(tiles = page.tiles + tile)
+                } else {
+                    result += TilePage(listOf(tile))
+                }
+            }
+        }
+    }
+    return result
+}
+
 internal fun declaredAndroidWidgetIds(layouts: Iterable<HomeLayout>): Set<Int> =
     buildSet {
         layouts.forEach { layout ->

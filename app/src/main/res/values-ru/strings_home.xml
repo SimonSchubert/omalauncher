@@ -77,4 +77,9 @@
     <string name="home_news_seconds">сек</string>
     <string name="home_clear_text">очистить</string>
     <string name="home_add_android_widget">добавить виджет Android</string>
+    <string name="android_widget_diagnostic_title">диагностика настройки виджета</string>
+    <string name="android_widget_diagnostic_copy">скопировать отчёт</string>
+    <string name="android_widget_diagnostic_report">выбранный провайдер: %1$s\nid виджета: %2$s\nкод результата привязки: %3$s\nкод результата настройки: %4$s\nпровайдер, сообщённый android: %5$s\nсохранение выполнено: %6$s\nплитка добавлена: %7$s</string>
+    <string name="android_widget_diagnostic_details">режим изменения размера провайдера (0=нет, 1=горизонтальный, 2=вертикальный, 3=оба): %1$s\nзапрошенная страница: %2$s</string>
+    <string name="android_widget_diagnostic_screen">запрошенный экран: %1$s</string>
 </resources>
