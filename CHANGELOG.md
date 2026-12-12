@@ -4,10 +4,23 @@ The most important changes in each release. The Play Store notes for a release
 are in `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt`.
 Dates are when the build was uploaded to Play.
 
-## Unreleased
+## 1.20.0 (versionCode 56) – 2026-12-12
 
-- The store takes widgets, faces and apps up to 1.5 MB instead of 1 MB, and so does the
-  computer link's put.
+- Home's pages can turn like paper: style › home screen › page turn › curl bends the sheet over as you swipe
+  (home.page-turn, flat by default) (#505, #518).
+- The launcher comes in Korean and Polish, with their own store listings.
+- Full-screen panels can fill the whole screen, their frame running along its rounded corners (style › screens ›
+  frame, screens.wrap).
+- Widgets: animated GIFs and WebPs play (#504), photo = pickImage() shows photos picked on the phone, and
+  radius: screen follows the screen's corners (owl 31). photo-panels is a new example face.
+- The built-in terminal has a third launch animation, a warp-speed starfield, and style › terminal picks which ones
+  play (terminal.splash).
+- Swiping between home's pages and the app drawer's first opening are smoother.
+- The store takes widgets, faces and apps up to 1.5 MB instead of 1 MB, and so does the computer link's put.
+- Pressing Home while typing on home hides the keyboard (#470), and so does scrolling the app drawer (#485).
+- Fix: a widget could stay on "too much work in one update" until its file changed (#482); a Grid in a Row that
+  scrolls sideways crashed the launcher; OpenCode couldn't update on installs that got it from npm.
+- Linux: proot 5.1.107.105, with about 1.7x faster tar.
 
 ## 1.19.0 (versionCode 55) – 2026-12-08
 
