@@ -157,10 +157,10 @@ class AndroidWidgets(
             minHeightDp = info.minHeight,
             minResizeWidthDp = info.minResizeWidth,
             minResizeHeightDp = info.minResizeHeight,
-            targetCellWidth = info.targetCellWidth.takeIf { supportsTargetCells && it > 0 },
-            targetCellHeight = info.targetCellHeight.takeIf { supportsTargetCells && it > 0 },
-            maxResizeWidthDp = info.maxResizeWidth.takeIf { supportsTargetCells } ?: 0,
-            maxResizeHeightDp = info.maxResizeHeight.takeIf { supportsTargetCells } ?: 0,
+            targetCellWidth = if (supportsTargetCells) info.targetCellWidth.takeIf { it > 0 } else null,
+            targetCellHeight = if (supportsTargetCells) info.targetCellHeight.takeIf { it > 0 } else null,
+            maxResizeWidthDp = if (supportsTargetCells) info.maxResizeWidth else 0,
+            maxResizeHeightDp = if (supportsTargetCells) info.maxResizeHeight else 0,
         )
     }
 
