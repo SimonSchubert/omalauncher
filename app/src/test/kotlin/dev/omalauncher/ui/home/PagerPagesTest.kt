@@ -4,6 +4,12 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class PagerPagesTest {
+    @Test fun aSwipeMakesNoPageBeyondTheOneComingIn() {
+        val why = "see docs/ARCHITECTURE.md, Launcher performance: pages made"
+        assertEquals("$why during a swipe", 1, pagesMadeEitherSide(swiping = true))
+        assertEquals("$why while home rests", 2, pagesMadeEitherSide(swiping = false))
+    }
+
     @Test fun bothAddAnEmptyPageAtEachEnd() {
         assertEquals(listOf(0, 1, 2, 3), pagerPages(listOf(1, 2), lastEmpty = false, emptyPageLeft = true, emptyPageRight = true))
     }
