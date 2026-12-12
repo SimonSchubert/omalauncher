@@ -239,4 +239,5 @@
     <string name="link_paused">en pausa. ningún dispositivo llega a este y este no sigue a ninguno hasta que reanudes.</string>
     <string name="link_activity">actividad</string>
     <string name="link_activity_none">nada todavía</string>
+    <string name="linux_agent_vibe">El agente de programación de Mistral AI</string>
 </resources>

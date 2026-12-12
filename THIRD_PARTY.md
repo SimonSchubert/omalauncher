@@ -16,6 +16,7 @@ agent in the launcher, which is not affiliated with or endorsed by any of them.
 | `agent-claude` | Claude | Anthropic | [simple-icons](https://github.com/simple-icons/simple-icons) (CC0-1.0) |
 | `agent-codex` | OpenAI | OpenAI | simple-icons (CC0-1.0) |
 | `agent-copilot` | GitHub Copilot | GitHub | simple-icons (CC0-1.0) |
+| `agent-vibe` | Mistral Vibe | Mistral AI | drawn for Omalauncher, a V in Mistral's colors |
 | `agent-cursor-agent` | Cursor | Anysphere | simple-icons (CC0-1.0) |
 | `agent-agy` | Antigravity | Google | [@lobehub/icons](https://github.com/lobehub/lobe-icons) (MIT) |
 | `agent-grok` | Grok | xAI | @lobehub/icons (MIT) |

@@ -288,4 +288,5 @@
     <string name="link_paused">paused. no device reaches this one and it follows none until you resume.</string>
     <string name="link_activity">activity</string>
     <string name="link_activity_none">nothing yet</string>
+    <string name="linux_agent_vibe">Mistral AI\'s coding agent</string>
 </resources>

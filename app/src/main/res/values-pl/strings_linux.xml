@@ -298,4 +298,5 @@
     <string name="link_paused">wstrzymano. żadne urządzenie nie łączy się z tym, a to nie śledzi żadnego, dopóki nie wznowisz.</string>
     <string name="link_activity">aktywność</string>
     <string name="link_activity_none">jeszcze nic</string>
+    <string name="linux_agent_vibe">Agent kodujący od Mistral AI</string>
 </resources>

@@ -134,6 +134,19 @@ val AGENTS =
         // From npm; every Amp release has a prerelease-style version (0.0.<n>-g<hash>), which mise skips unless told.
         Agent("amp", "Amp", R.string.linux_agent_amp, "amp[prerelease=true]", node = true),
         Agent("commandcode", "Command Code", R.string.linux_agent_commandcode, "npm:command-code"),
+        Agent(
+            "vibe",
+            "Mistral Vibe",
+            R.string.linux_agent_vibe,
+            pkg = "",
+            own =
+                OwnInstaller(
+                    install = "curl -LsSf https://mistral.ai/vibe/install.sh | bash",
+                    update = "curl -LsSf https://mistral.ai/vibe/install.sh | bash",
+                    remove = "uv tool uninstall mistral-vibe || true",
+                    done = ".local/share/uv/tools/mistral-vibe/uv-receipt.toml",
+                ),
+        ),
     )
 
 /**
