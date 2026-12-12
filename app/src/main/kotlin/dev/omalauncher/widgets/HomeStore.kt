@@ -46,6 +46,8 @@ class HomeStore(
         if (ready && !applying) synced.save()
     }
 
+    suspend fun settle() = synced.settle()
+
     fun loaded() {
         if (ready) return
         val text = synced.open()

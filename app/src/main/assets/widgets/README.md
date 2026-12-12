@@ -12,7 +12,7 @@ the same way. Save a file and it appears within a second. Then run `owl-check <f
 $ owl-check 50-memory.owl
 50-memory.owl: compiles
   preview: ~/.config/omalauncher/widgets/.preview/50-memory.owl.png (3x4 cells, 528x712 px, with live data); look at it to check the layout
-  on home: 3x4 cells at x=0 y=2, as ~/.config/omalauncher/home/layout.toml has it; change it there, not with size:
+  on home: 3x4 cells at x=0 y=2 on a grid of 6x12, as ~/.config/omalauncher/home/layout.toml has it; change it there, not with size:
 ```
 
 A widget with a `screen { }` (docs/screens.md) gets a second picture, of the screen as it opens. An

@@ -59,9 +59,10 @@ for arg in "$@"; do
   fi
   echo "$name: compiles"
 
-  # The launcher renders files that change while it runs; for anything else, ask.
-  has_preview() { grep -qE "^preview(-skipped)? $hash( |\$)" "$check"; }
-  has_preview || echo "$hash" >"$dir/.check/$name.want"
+  # The launcher takes the request once the preview it had is gone.
+  want="$dir/.check/$name.want"
+  has_preview() { [ ! -e "$want" ] && grep -qE "^preview(-skipped)? $hash( |\$)" "$check"; }
+  echo "$hash" >"$want"
   if wait_for has_preview 250; then
     if line=$(grep -E "^preview $hash " "$check"); then
       read -r _ _ cells px <<<"$line"
@@ -70,8 +71,8 @@ for arg in "$@"; do
       echo "  no preview: $(grep -E "^preview-skipped $hash " "$check" | cut -d' ' -f3-)"
     fi
     if line=$(grep -E "^home $hash " "$check"); then
-      read -r _ _ x y w h <<<"$line"
-      echo "  on home: ${w}x$h cells at x=$x y=$y, as ~/.config/omalauncher/home/layout.toml has it; change it there, not with size:"
+      read -r _ _ x y w h cols rows <<<"$line"
+      echo "  on home: ${w}x$h cells at x=$x y=$y${rows:+ on a grid of ${cols}x$rows}, as ~/.config/omalauncher/home/layout.toml has it; change it there, not with size:"
     fi
     if line=$(grep -E "^screen $hash " "$check"); then
       read -r _ _ px <<<"$line"
