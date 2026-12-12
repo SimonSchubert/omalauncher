@@ -5,6 +5,7 @@ import android.content.ComponentCallbacks
 import android.content.Context
 import android.content.res.Configuration
 import android.content.Intent
+import android.net.Uri
 import android.util.Log
 import android.view.KeyEvent
 import androidx.compose.runtime.getValue
@@ -608,13 +609,15 @@ class Runtime(
             return
         }
         if (builtInTerminal) {
+            terminalWindows.window(name)?.let { if (bringToFront(it)) return }
             val runs = agent ?: AGENTS.firstOrNull { it.name == name }
             val window = terminalWindows.add(command, name, runs, terminalFont.sizeOf(command))
-            openWindowTask(name, runs, "omarchy://${TerminalWindows.HOST}/${window.id}")
+            openWindowTask(name, runs, terminalUri(window))
             return
         }
         val slug = if (agent == null || agent.name == name) name else "${agent.bin} $name"
         val appId = "omarchy." + slug.lowercase().replace(Regex("[^a-z0-9]+"), "-").trim('-')
+        wm.appWindows.firstOrNull { it.appId == appId }?.let { if (bringToFront(it)) return }
         launchedNames[appId] = name
         if (agent != null) launchedAgents[appId] = agent
         val args = command?.let { " -e bash -c " + shellQuote(it) }.orEmpty()
@@ -646,9 +649,17 @@ class Runtime(
 
     private fun bringToFront(window: XdgToplevel): Boolean {
         val handle = wm.handleOf(window) ?: return false
+        return moveTaskToFront { it?.lastPathSegment == handle }
+    }
+
+    private fun bringToFront(window: TerminalWindows.Window): Boolean = moveTaskToFront { it?.toString() == terminalUri(window) }
+
+    private fun terminalUri(window: TerminalWindows.Window) = "omarchy://${TerminalWindows.HOST}/${window.id}"
+
+    private fun moveTaskToFront(matches: (Uri?) -> Boolean): Boolean {
         val task =
             context.getSystemService(ActivityManager::class.java).appTasks.firstOrNull {
-                runCatching { it.taskInfo?.baseIntent?.data?.lastPathSegment }.getOrNull() == handle
+                runCatching { matches(it.taskInfo?.baseIntent?.data) }.getOrNull() == true
             } ?: return false
         return runCatching { task.moveToFront() }.isSuccess
     }
