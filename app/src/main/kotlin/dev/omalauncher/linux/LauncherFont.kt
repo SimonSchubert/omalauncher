@@ -1,5 +1,7 @@
 package dev.omalauncher.linux
 
+import android.annotation.SuppressLint
+import android.content.Context
 import android.content.res.Resources
 import android.graphics.Typeface
 import android.graphics.fonts.Font
@@ -8,6 +10,8 @@ import android.util.Log
 import androidx.annotation.MainThread
 import androidx.compose.ui.text.font.FontFamily
 import dev.omalauncher.R
+import dev.omalauncher.upgrade.Managed
+import dev.omalauncher.upgrade.Policy
 import dev.omalauncher.theme.Style
 import dev.omalauncher.theme.StyleStore
 import dev.omalauncher.ui.LauncherStyle
@@ -183,3 +187,13 @@ class LauncherFont(
         fun escape(family: String) = family.replace(Regex("[\\\\:,\\-]")) { "\\" + it.value }
     }
 }
+
+@SuppressLint("ResourceType")
+fun guestSymbolFont(
+    context: Context,
+    rootfs: File,
+) = listOf(
+    Managed(File(rootfs, "usr/local/share/fonts/omalauncher/noto-symbols.ttf"), Policy.Owned) {
+        context.resources.openRawResource(R.font.noto_symbols).use { it.readBytes() }
+    },
+)
