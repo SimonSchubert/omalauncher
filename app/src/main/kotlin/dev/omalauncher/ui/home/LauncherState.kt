@@ -1,5 +1,6 @@
 package dev.omalauncher.ui.home
 
+import android.appwidget.AppWidgetProviderInfo
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.runtime.setValue
@@ -24,6 +25,12 @@ class LauncherState {
 
     var onSettings: (SettingsPage, Int) -> Unit = { _, _ -> }
 
+    var onAddAndroidWidget: () -> Unit = {}
+
+    var androidWidgetProviders by mutableStateOf<List<AppWidgetProviderInfo>?>(null)
+
+    var onSelectAndroidWidget: (AppWidgetProviderInfo) -> Unit = {}
+
     fun show(page: SettingsPage = SettingsPage.Settings) = onSettings(page, currentPage)
 
     var sharing by mutableStateOf<dev.omalauncher.widgets.WidgetSpec?>(null)
@@ -37,6 +44,7 @@ class LauncherState {
 
     fun closeScreens() {
         homeMenuOpen = false
+        androidWidgetProviders = null
         shared = null
         sharing = null
     }

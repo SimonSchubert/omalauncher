@@ -17,6 +17,7 @@ class HomeFileTest {
                         AppTile("org.mozilla.firefox", Cell(3, 0, 1, 1)),
                         FolderTile("Work", listOf("com.slack", "linux:foot"), Cell(4, 0, 1, 1)),
                         FolderTile(null, listOf("a", "b"), Cell(5, 0, 1, 1)),
+                        AndroidWidgetTile(123, cell = Cell(0, 4, 2, 2)),
                     ),
                 ),
                 TilePage(listOf(WidgetTile("60-owl.owl", Cell(0, 0, 6, 3)))),
@@ -35,7 +36,166 @@ class HomeFileTest {
             is WidgetTile -> t
             is AppTile -> t.copy(cell = t.cell?.copy(w = 0, h = 0))
             is FolderTile -> t.copy(cell = t.cell?.copy(w = 0, h = 0))
+            is AndroidWidgetTile -> t
         }
+
+    @Test fun writesAndReadsAndroidWidgetIds() {
+        val source = HomeLayout(6, listOf(TilePage(listOf(AndroidWidgetTile(431, "pkg/.Provider", Cell(1, 2, 3, 4))))))
+        val text = Toml.write(HomeFile.encode(emptyMap(), source), HomeFile.HEADER)
+        val decoded = HomeFile.decode(Toml.parse(text), 6)
+        assertEquals(emptyList<String>(), decoded.problems)
+        assertTrue(decoded.isValid)
+        assertEquals(source, decoded.layout)
+    }
+
+    @Test fun rejectsMalformedAndroidWidgetProvider() {
+        val decoded = HomeFile.decode(Toml.parse("[[page]]\ntiles = [ { androidWidget = 431, provider = \"not-a-component\" } ]\n"), 6)
+        assertTrue(decoded.problems.any { "provider takes a flattened component name" in it })
+        assertTrue(!decoded.isValid)
+    }
+
+    @Test fun keepsValidOrdinaryTilesWhenAnotherTileHasSemanticErrors() {
+        val decoded = HomeFile.decode(
+            Toml.parse("[[page]]\ntiles = [ { app = \"pkg/.Main\" }, { app = 4 } ]\n"),
+            6,
+        )
+        assertTrue(decoded.layout.pages.filterIsInstance<TilePage>().flatMap { it.tiles }.any { it is AppTile && it.app == "pkg/.Main" })
+        assertTrue(decoded.problems.isNotEmpty())
+    }
+
+    @Test fun androidWidgetResizeModeAllowsOnlyProviderAxes() {
+        assertEquals(false to false, allowedResizeDimensions(android.appwidget.AppWidgetProviderInfo.RESIZE_NONE))
+        assertEquals(true to false, allowedResizeDimensions(android.appwidget.AppWidgetProviderInfo.RESIZE_HORIZONTAL))
+        assertEquals(false to true, allowedResizeDimensions(android.appwidget.AppWidgetProviderInfo.RESIZE_VERTICAL))
+        assertEquals(true to true, allowedResizeDimensions(android.appwidget.AppWidgetProviderInfo.RESIZE_BOTH))
+    }
+
+    @Test fun androidWidgetResizeEdgesIgnoreForbiddenAxes() {
+        val diagonal = ResizeEdges(left = true, right = false, top = true, bottom = false)
+        assertEquals(ResizeEdges(false, false, false, false), allowedResizeEdges(diagonal, android.appwidget.AppWidgetProviderInfo.RESIZE_NONE))
+        assertEquals(ResizeEdges(true, false, false, false), allowedResizeEdges(diagonal, android.appwidget.AppWidgetProviderInfo.RESIZE_HORIZONTAL))
+        assertEquals(ResizeEdges(false, false, true, false), allowedResizeEdges(diagonal, android.appwidget.AppWidgetProviderInfo.RESIZE_VERTICAL))
+        assertEquals(diagonal, allowedResizeEdges(diagonal, android.appwidget.AppWidgetProviderInfo.RESIZE_BOTH))
+    }
+
+    @Test fun clampsResizeToProviderMaximumAndKeepsOppositeEdge() {
+        val original = Cell(1, 2, 2, 3)
+        assertEquals(Cell(1, 2, 3, 4), clampResize(original, Cell(1, 2, 5, 8), 1 to 1, 3 to 4, 6))
+        assertEquals(Cell(0, 2, 3, 3), clampResize(original, Cell(0, 2, 5, 3), 1 to 1, 3 to 4, 6))
+        assertEquals(Cell(2, 2, 1, 3), clampResize(original, Cell(2, 2, 1, 3), 1 to 1, 3 to 4, 6))
+    }
+
+    @Test fun clampsImportedCellSpansToProviderBounds() {
+        assertEquals(
+            Cell(2, 3, 3, 4),
+            clampCellSize(Cell(2, 3, 5, 8), 2 to 2, 3 to 4, 6),
+        )
+    }
+
+    @Test fun reconciliationProtectsDeclaredAndPendingHostIds() {
+        assertEquals(
+            setOf(5),
+            appWidgetIdsToDelete(
+                hostIds = setOf(1, 2, 3, 4, 5),
+                declaredIds = setOf(1, 2),
+                pendingIds = setOf(3, 4),
+            ),
+        )
+    }
+
+    @Test fun legacyIdsWithoutRecordsKeepTheirMigrationPreferences() {
+        assertEquals(
+            setOf(431),
+            legacyWidgetIdsWithoutRecords(
+                legacyIds = setOf(431, 432),
+                hostIds = setOf(431),
+                recordedIds = emptySet(),
+            ),
+        )
+    }
+
+    @Test fun declaredWidgetIdsDoNotDependOnProviderMetadata() {
+        assertEquals(
+            setOf(431),
+            declaredAndroidWidgetIds(
+                listOf(HomeLayout(6, listOf(TilePage(listOf(AndroidWidgetTile(431)))))),
+            ),
+        )
+    }
+
+    @Test fun usesProviderResizeMinimumsAndClampsTargetToMaximum() {
+        assertEquals(
+            AndroidWidgetCellSize(1 to 1, 3 to 3, 3 to 3),
+            providerCellSize(
+                columns = 6,
+                density = 1f,
+                minWidthPx = 152,
+                minHeightPx = 152,
+                minResizeWidthPx = 80,
+                minResizeHeightPx = 80,
+                targetCellWidth = 5,
+                targetCellHeight = 5,
+                maxResizeWidthPx = 224,
+                maxResizeHeightPx = 224,
+            ),
+        )
+    }
+
+    @Test fun convertsProviderPixelsToDpAtEachDisplayDensity() {
+        fun sizeAtDensity(density: Float) =
+            providerCellSize(
+                columns = 6,
+                density = density,
+                minWidthPx = (152 * density).toInt(),
+                minHeightPx = (152 * density).toInt(),
+                minResizeWidthPx = 0,
+                minResizeHeightPx = 0,
+                targetCellWidth = null,
+                targetCellHeight = null,
+                maxResizeWidthPx = 0,
+                maxResizeHeightPx = 0,
+            )
+
+        assertEquals(2 to 2, sizeAtDensity(1f).target)
+        assertEquals(2 to 2, sizeAtDensity(2f).target)
+    }
+
+    @Test fun keepsTargetCellCountsIndependentOfDisplayDensity() {
+        fun sizeAtDensity(density: Float) =
+            providerCellSize(
+                columns = 6,
+                density = density,
+                minWidthPx = (152 * density).toInt(),
+                minHeightPx = (152 * density).toInt(),
+                minResizeWidthPx = 0,
+                minResizeHeightPx = 0,
+                targetCellWidth = 3,
+                targetCellHeight = 2,
+                maxResizeWidthPx = 0,
+                maxResizeHeightPx = 0,
+            )
+
+        assertEquals(3 to 2, sizeAtDensity(1f).target)
+        assertEquals(3 to 2, sizeAtDensity(2f).target)
+    }
+
+    @Test fun fallsBackToProviderMinimumWhenResizeBoundsAreAbsent() {
+        assertEquals(
+            AndroidWidgetCellSize(2 to 2, 2 to 2, 6 to Int.MAX_VALUE),
+            providerCellSize(
+                columns = 6,
+                density = 1f,
+                minWidthPx = 152,
+                minHeightPx = 152,
+                minResizeWidthPx = 0,
+                minResizeHeightPx = 0,
+                targetCellWidth = null,
+                targetCellHeight = null,
+                maxResizeWidthPx = 0,
+                maxResizeHeightPx = 0,
+            ),
+        )
+    }
 
     @Test fun keepsKeysItDoesntKnow() {
         val table = Toml.parse("version = 1\nfuture = \"x\"\n[[page]]\nface = \"a.owl\"\n")

@@ -2,9 +2,13 @@ package dev.omalauncher
 
 import android.annotation.SuppressLint
 import android.app.ActivityManager
+import android.appwidget.AppWidgetManager
+import android.appwidget.AppWidgetProviderInfo
 import android.app.role.RoleManager
 import android.content.Intent
 import android.content.Context
+import android.content.BroadcastReceiver
+import android.content.IntentFilter
 import android.os.Bundle
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -14,6 +18,7 @@ import android.view.KeyEvent
 import android.view.MotionEvent
 import android.view.inputmethod.InputMethodManager
 import androidx.activity.ComponentActivity
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.compose.setContent
 import androidx.core.content.edit
 import androidx.lifecycle.lifecycleScope
@@ -52,6 +57,29 @@ class MainActivity : ComponentActivity() {
     private val state = LauncherState()
     private val imagePicker = ImagePicker(this) { runtime }
     private val asks = WidgetAsks(this)
+    private var pendingAndroidWidgetId: Int? = null
+    private val androidWidgetBinding =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            val id = pendingAndroidWidgetId ?: return@registerForActivityResult
+            Log.d(ANDROID_WIDGET_TAG, "bind result id=$id result=${result.resultCode}")
+            if (result.resultCode != RESULT_OK) {
+                runtime.widgets.androidWidgets.remove(id)
+                pendingAndroidWidgetId = null
+                return@registerForActivityResult
+            }
+            val selectedId = result.data?.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id) ?: id
+            if (selectedId != id) runtime.widgets.androidWidgets.remove(id)
+            pendingAndroidWidgetId = selectedId
+            finishAndroidWidgetBinding(selectedId)
+        }
+    private val androidWidgetConfiguration =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            val id = pendingAndroidWidgetId ?: return@registerForActivityResult
+            Log.d(ANDROID_WIDGET_TAG, "configure result id=$id result=${result.resultCode}")
+            if (result.resultCode == RESULT_OK) saveAndroidWidget(id)
+            else runtime.widgets.androidWidgets.remove(id)
+            pendingAndroidWidgetId = null
+        }
 
     override fun attachBaseContext(newBase: Context) {
         super.attachBaseContext(newBase)
@@ -60,6 +88,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        pendingAndroidWidgetId = savedInstanceState?.getInt(PENDING_ANDROID_WIDGET_ID)?.takeIf { it >= 0 }
         // While a backup or device transfer runs, Android gives the process a plain Application, and Home starts this activity in it anyway.
         if (application !is App) {
             finish()
@@ -67,7 +96,10 @@ class MainActivity : ComponentActivity() {
         }
         applySystemBars(this, Palette.isLight)
         runtime.start()
+        runtime.widgets.androidWidgets.keepPendingId(pendingAndroidWidgetId)
         state.onSettings = { page, homePage -> runtime.openSettings(page, homePage) }
+        state.onAddAndroidWidget = ::showAndroidWidgetPicker
+        state.onSelectAndroidWidget = ::bindAndroidWidget
         setContent {
             KeyIndicated { LauncherDirection { LauncherRoot(runtime, state) } }
             SystemBarsEffect(this@MainActivity)
@@ -189,6 +221,19 @@ class MainActivity : ComponentActivity() {
 
     override fun onStart() {
         super.onStart()
+        runtime.widgets.cleanupUninstalledAndroidWidgets()
+        val filter = IntentFilter(Intent.ACTION_PACKAGE_REMOVED).apply { addDataScheme("package") }
+        val receiver = object : BroadcastReceiver() {
+            override fun onReceive(context: Context, intent: Intent) {
+                val packageName = intent.data?.schemeSpecificPart ?: return
+                val replacing = intent.getBooleanExtra(Intent.EXTRA_REPLACING, false)
+                runtime.widgets.cleanupUninstalledAndroidWidgets(packageName, replacing)
+            }
+        }
+        if (android.os.Build.VERSION.SDK_INT >= 33) registerReceiver(receiver, filter, Context.RECEIVER_NOT_EXPORTED)
+        else registerReceiver(receiver, filter)
+        androidWidgetPackageReceiver = receiver
+        runtime.widgets.androidWidgets.startListening()
         runtime.widgets.homeStarted()
         runtime.screenStarted()
         BrowserPages.started(true)
@@ -208,8 +253,87 @@ class MainActivity : ComponentActivity() {
         state.closeNow()
         runtime.usage.settle()
         runtime.widgets.homeStopped()
+        runtime.widgets.androidWidgets.stopListening()
+        androidWidgetPackageReceiver?.let { runCatching { unregisterReceiver(it) } }
+        androidWidgetPackageReceiver = null
         runtime.screenStopped()
         BrowserPages.started(false)
+    }
+
+    private var androidWidgetPackageReceiver: BroadcastReceiver? = null
+
+    override fun onDestroy() {
+        if (application is App) runtime.widgets.androidWidgets.clearViews(this)
+        super.onDestroy()
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        pendingAndroidWidgetId?.let { outState.putInt(PENDING_ANDROID_WIDGET_ID, it) }
+        super.onSaveInstanceState(outState)
+    }
+
+    private fun showAndroidWidgetPicker() {
+        val manager = AppWidgetManager.getInstance(this)
+        val providers = runCatching {
+            manager.getInstalledProvidersForProfile(
+                android.os.Process.myUserHandle(),
+            ).filter { it.widgetCategory == 0 || it.widgetCategory and AppWidgetProviderInfo.WIDGET_CATEGORY_HOME_SCREEN != 0 }
+                .sortedBy { it.loadLabel(packageManager).toString().lowercase() }
+        }.getOrDefault(emptyList())
+        state.androidWidgetProviders = providers
+    }
+
+    private fun bindAndroidWidget(providerInfo: AppWidgetProviderInfo) {
+        val id = runtime.widgets.androidWidgets.allocateId()
+        pendingAndroidWidgetId = id
+        val manager = AppWidgetManager.getInstance(this)
+        val provider = providerInfo.provider
+        Log.d(ANDROID_WIDGET_TAG, "bind provider=${provider.flattenToShortString()} id=$id")
+        runCatching {
+            if (manager.bindAppWidgetIdIfAllowed(id, provider)) {
+                finishAndroidWidgetBinding(id)
+            } else {
+                androidWidgetBinding.launch(
+                    Intent(AppWidgetManager.ACTION_APPWIDGET_BIND)
+                        .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id)
+                        .putExtra(AppWidgetManager.EXTRA_APPWIDGET_PROVIDER, provider),
+                )
+            }
+        }.onFailure {
+            Log.w(ANDROID_WIDGET_TAG, "binding failed provider=${provider.flattenToShortString()} id=$id", it)
+            runtime.widgets.androidWidgets.remove(id)
+            pendingAndroidWidgetId = null
+        }
+    }
+
+    private fun finishAndroidWidgetBinding(id: Int) {
+        val info = AppWidgetManager.getInstance(this).getAppWidgetInfo(id)
+        Log.d(ANDROID_WIDGET_TAG, "bound id=$id provider=${info?.provider?.flattenToShortString()} configure=${info?.configure}")
+        if (info == null) {
+            runtime.widgets.androidWidgets.remove(id)
+            pendingAndroidWidgetId = null
+        } else if (info.configure == null) {
+            saveAndroidWidget(id)
+            pendingAndroidWidgetId = null
+        } else {
+            androidWidgetConfiguration.launch(
+                Intent(AppWidgetManager.ACTION_APPWIDGET_CONFIGURE)
+                    .setComponent(info.configure)
+                    .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id),
+            )
+        }
+    }
+
+    private fun saveAndroidWidget(id: Int) {
+        val added = runtime.widgets.androidWidgets.add(id)
+        Log.d(ANDROID_WIDGET_TAG, "save id=$id added=$added provider=${AppWidgetManager.getInstance(this).getAppWidgetInfo(id)?.provider?.flattenToShortString()}")
+        if (added) runtime.widgets.home.changed(id)
+        else runtime.widgets.androidWidgets.remove(id)
+    }
+
+    private companion object {
+        const val ANDROID_WIDGET_TAG = "AndroidWidget"
+        const val PENDING_ANDROID_WIDGET_ID = "pending_android_widget_id"
     }
 
     private fun shortcut(keyCode: Int): Boolean {
