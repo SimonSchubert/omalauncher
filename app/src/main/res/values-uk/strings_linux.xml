@@ -243,4 +243,13 @@
     <string name="link_paused">на паузі. жоден пристрій не дістанеться до цього, і він ні за ким не стежить, доки не відновиш.</string>
     <string name="link_activity">активність</string>
     <string name="link_activity_none">поки нічого</string>
+    <string name="linux_xclipse_title">Xclipse 940 (експериментально)</string>
+    <string name="linux_xclipse_diag">діагностика</string>
+    <string name="linux_xclipse_diag_summary">DRM: %1$s · sysfs: %2$s · lavapipe: %3$s</string>
+    <string name="linux_xclipse_ok">ok</string>
+    <string name="linux_xclipse_missing">відсутній</string>
+    <string name="linux_xclipse_warning">Експериментальний драйвер RADV для Xclipse 940. Вимкнено за замовчуванням. ICD лише для кожного процесу. Програмна заміна, якщо недоступний.</string>
+    <string name="linux_zink_title">середовище zink (експериментально, необов\'язково)</string>
+    <string name="linux_zink_on">увімк. · Mesa zink (експериментально) · за процесами</string>
+    <string name="linux_zink_off">вимк. · системна Mesa</string>
 </resources>

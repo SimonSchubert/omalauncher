@@ -2,6 +2,8 @@ package dev.omalauncher.linux
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
@@ -130,6 +132,112 @@ class GpuTest {
         assertTrue(script.contains("{ grep -qx '2f9a58343997e972bd2c82bb78c6a30fbbda342ac3e0df4ad148732ced541f93' '/usr/local/omalauncher-mesa/bundle.sha256'"))
         assertTrue(script.indexOf("> '/usr/local/omalauncher-mesa/bundle.sha256'") > extractAt)
         assertEquals("Adreno", driver.label)
+    }
+
+    @Test fun everyGeneratedGpuScriptParsesWithSh() {
+        for (kind in GpuKind.values()) {
+            val driver = GpuDrivers.of(kind)
+            assertParses(GpuDrivers.installScript(driver))
+            assertParses(GpuDrivers.manifestScript(driver))
+            assertParses(GpuDrivers.probeScript(driver))
+            assertParses(GpuDrivers.installScript(driver) + " && " + GpuDrivers.probeScript(driver))
+        }
+        assertParses(GpuDrivers.mesaZinkScript())
+        assertParses(GpuDrivers.xclipseSysfsSetupScript())
+        assertParses(GpuDrivers.xclipseSysfsCleanupScript())
+    }
+
+    @Test fun theOldOneLineAssignmentWouldStillBeRejected() {
+        assertNotNull(shellSyntaxError("{ XSYS=/sys if [ -e /sys ]; then true; fi; }"))
+        assertNull(shellSyntaxError("{ XSYS=/sys; if [ -e /sys ]; then true; fi; }"))
+    }
+
+    @Test fun xclipseSysfsMatchesTheValidatedFixture() {
+        val script = GpuDrivers.xclipseSysfsSetupScript()
+        for (field in listOf("OF_FULLNAME=/sgpu", "OF_COMPATIBLE_N=1", "OF_COMPATIBLE_0=samsung,xclipse-940")) {
+            assertTrue("$field missing from $script", script.contains(field))
+        }
+        assertTrue(script.contains("XSYS=/sys;"))
+        assertTrue(script.contains("dev/char/226:128/device"))
+        assertTrue(script.contains("ln -sfn /sys/dev/char/226:0/device"))
+        assertFalse(script.contains("XSYS=/sys if"))
+    }
+
+    @Test fun gpuActivationInstallsLavapipeWithoutUpgradingTheRootfs() {
+        val script = GpuDrivers.installScript(GpuDrivers.of(GpuKind.XCLIPSE))
+        assertTrue(script.startsWith("pacman -Sy --noconfirm --needed"))
+        assertFalse(script.contains("pacman -Syu"))
+        assertTrue(script.contains("'vulkan-swrast'"))
+        assertTrue(script.contains("DRIVER_ID_MESA_LLVMPIPE"))
+        assertTrue(script.contains("lvp_icd.json"))
+    }
+
+    @Test fun maliAndTurnipKeepTheirDriverScripts() {
+        for (kind in listOf(GpuKind.MALI, GpuKind.TURNIP)) {
+            val script = GpuDrivers.installScript(GpuDrivers.of(kind))
+            assertFalse(script.contains("omalauncher-xclipse-sysfs"))
+            assertFalse(script.contains("DRIVER_ID_MESA_LLVMPIPE"))
+            assertTrue(script.contains("'vulkan-swrast'"))
+            assertFalse(script.contains("pacman -Syu"))
+        }
+    }
+
+    @Test fun xclipseKeepsTheValidatedRadvAndShmWsi() {
+        val driver = GpuDrivers.of(GpuKind.XCLIPSE)
+        assertEquals("a38bd5478344b37d352d6bf1fc40f00700f9342805ff42f5f1e1e2e9246ed9df", driver.librarySha256)
+        assertEquals("/usr/local/lib64/libvulkan_radeon_xclipse.so", driver.driverPath)
+        assertFalse(driver.env.any { it.startsWith("MESA_VK_WSI_DEBUG") })
+        assertFalse(driver.env.any { it.startsWith("GALLIUM_DRIVER") })
+        val probe = GpuDrivers.probeScript(driver)
+        assertTrue(probe.contains("DRIVER_ID_MESA_RADV"))
+        assertFalse(probe.contains("eglinfo"))
+    }
+
+    @Test fun zinkEnvIsOptInAndXclipseOnly() {
+        assertEquals(emptyList<String>(), GpuDrivers.zinkEnv(enabled = false))
+        assertEquals(
+            listOf(
+                "LD_LIBRARY_PATH=/usr/local/share/omalauncher/ruraam-zink/lib",
+                "GBM_BACKENDS_PATH=/usr/local/share/omalauncher/ruraam-zink/lib/gbm",
+                "MESA_LOADER_DRIVER_OVERRIDE=zink",
+                "RURAAM_EGL_WAYLAND_SHM_FIX=1",
+                "RURAAM_EGL_RENDER_NODE=/dev/dri/renderD128",
+            ),
+            GpuDrivers.zinkEnv(enabled = true),
+        )
+        val xclipse = GpuDrivers.of(GpuKind.XCLIPSE)
+        assertFalse(xclipse.env.any { it.startsWith("LD_LIBRARY_PATH") || it.contains("RURAAM_") })
+        assertFalse(xclipse.env.any { it.startsWith("MESA_LOADER_DRIVER_OVERRIDE") })
+        assertEquals("2.43", GpuDrivers.ZINK_GLIBC_MIN)
+    }
+
+    @Test fun zinkStagingAndLaunchPathsAreTheSameDirectory() {
+        assertEquals("/usr/local/share/omalauncher/ruraam-zink", GpuDrivers.ZINK_BUNDLE_DIR)
+        assertEquals("${GpuDrivers.ZINK_BUNDLE_DIR}/lib", GpuDrivers.ZINK_LIB)
+        assertEquals("${GpuDrivers.ZINK_LIB}/gbm", GpuDrivers.ZINK_GBM_BACKENDS)
+        for (name in GpuDrivers.ZINK_ASSETS) {
+            val staged = "${GpuDrivers.ZINK_BUNDLE_DIR}/lib/$name"
+            assertTrue("$name is staged outside the launch library path", staged.startsWith("${GpuDrivers.ZINK_LIB}/"))
+            assertEquals(64, GpuDrivers.ZINK_ASSET_SHA256[name]?.length)
+        }
+        assertEquals(GpuDrivers.ZINK_ASSETS.toSet(), GpuDrivers.ZINK_ASSET_SHA256.keys)
+        assertTrue(GpuDrivers.ZINK_SYSTEM_DEPS.contains("/usr/lib/libSPIRV-Tools.so"))
+        for (kind in listOf(GpuKind.MALI, GpuKind.TURNIP)) {
+            val env = GpuDrivers.of(kind).env
+            assertFalse(env.any { it.contains("RURAAM_") || it.startsWith("GBM_BACKENDS_PATH") })
+        }
+    }
+
+    @Test fun zinkEnvPreservesTheExistingLibraryPathBehindTheValidatedRuntime() {
+        val env = GpuDrivers.zinkEnv(enabled = true, existingLdLibraryPath = "/home/user/lib:/opt/lib")
+        assertEquals("LD_LIBRARY_PATH=${GpuDrivers.ZINK_LIB}:/home/user/lib:/opt/lib", env.first())
+        val repeated = GpuDrivers.zinkEnv(enabled = true, existingLdLibraryPath = "${GpuDrivers.ZINK_LIB}:/home/user/lib")
+        assertEquals("LD_LIBRARY_PATH=${GpuDrivers.ZINK_LIB}:/home/user/lib", repeated.first())
+        assertEquals(emptyList<String>(), GpuDrivers.zinkEnv(enabled = false, existingLdLibraryPath = "/home/user/lib"))
+    }
+
+    private fun assertParses(script: String) {
+        assertNull("sh -n rejects:\n$script", shellSyntaxError(script))
     }
 
     private fun trapCoversCurl(script: String): Boolean {

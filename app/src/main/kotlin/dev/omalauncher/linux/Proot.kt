@@ -141,12 +141,64 @@ class Proot(
             }
         }
         for (sub in listOf("devices/system/cpu", "class", "block", "bus", "dev", "fs", "kernel")) File(sysDir, sub).mkdirs()
+        prepareXclipseSysfs()
         // The stand-in was bound over /usr/bin/bwrap, which left proot's empty mount point there; no package owned
         // it, so pacman refused to install bubblewrap and everything needing it (glycin, so GTK apps). A real
         // bwrap is never empty.
         File(rootfs, "usr/bin/bwrap").takeIf { it.isFile && it.length() == 0L }?.delete()
         File(filesDir, "bwrap-shim").delete()
     }
+
+    /**
+     * proot's fake /sys needs these synthetic nodes for Xclipse DRM discovery.
+     * No Android sysfs is modified. Only created when the render node belongs to Xclipse.
+     */
+    private fun prepareXclipseSysfs() {
+        if (!xclipseIdentity()) {
+            clearXclipseSysfs()
+            return
+        }
+        runCatching {
+            val charDir = File(sysDir, "dev/char")
+            val d0 = File(charDir, "226:0")
+            val d128 = File(charDir, "226:128")
+            val dev = File(d0, "device")
+            File(dev, "drm").mkdirs()
+            d128.mkdirs()
+            File(sysDir, "bus/platform").mkdirs()
+            File(dev, "uevent").writeText(
+                "OF_FULLNAME=/sgpu\nOF_COMPATIBLE_N=1\nOF_COMPATIBLE_0=samsung,xclipse-940\n",
+            )
+            val subsystem = File(dev, "subsystem").toPath()
+            runCatching { java.nio.file.Files.deleteIfExists(subsystem) }
+            runCatching { java.nio.file.Files.createSymbolicLink(subsystem, java.nio.file.Paths.get("/sys/bus/platform")) }
+            val devLink = File(d128, "device").toPath()
+            runCatching { java.nio.file.Files.deleteIfExists(devLink) }
+            runCatching { java.nio.file.Files.createSymbolicLink(devLink, java.nio.file.Paths.get("/sys/dev/char/226:0/device")) }
+            File(sysDir, ".omalauncher-xclipse-sysfs").writeText("synthetic\n")
+        }.onFailure { Log.w("proot", "xclipse sysfs prep failed", it) }
+    }
+
+    private fun clearXclipseSysfs() {
+        val marker = File(sysDir, ".omalauncher-xclipse-sysfs")
+        if (!marker.isFile) return
+        runCatching {
+            File(sysDir, "dev/char/226:128/device").delete()
+            File(sysDir, "dev/char/226:0/device/subsystem").delete()
+            File(sysDir, "dev/char/226:0/device/uevent").delete()
+            marker.delete()
+            File(sysDir, "dev/char/226:128").delete()
+            File(sysDir, "dev/char/226:0/device/drm").delete()
+            File(sysDir, "dev/char/226:0/device").delete()
+            File(sysDir, "dev/char/226:0").delete()
+        }.onFailure { Log.w("proot", "xclipse sysfs cleanup failed", it) }
+    }
+
+    fun xclipseSysfsPrepared(): Boolean =
+        File(sysDir, ".omalauncher-xclipse-sysfs").isFile &&
+            runCatching { File(sysDir, "dev/char/226:0/device/uevent").readText() }
+                .getOrDefault("")
+                .contains("OF_COMPATIBLE_0=samsung,xclipse-940")
 
     private fun releasePacman() {
         File(rootfs, "var/lib/pacman/db.lck").delete()

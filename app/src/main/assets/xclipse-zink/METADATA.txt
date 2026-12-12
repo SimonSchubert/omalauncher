@@ -1,0 +1,27 @@
+Ruraam-Xclipse Zink runtime (opt-in, per-process only)
+Source: Mesa f390577db1be8de4f694254f558a8ec6a48ab38e, -Dglvnd=disabled,
+gallium-drivers=zink, platforms=wayland, llvm disabled.
+Functional patches on top of pristine f390577d (see baseline v0.2 docs):
+  0001 EGL Wayland wl_shm render-node fallback (validated Xclipse node only)
+      + wl_shm format registration on the DRM display queue (config fix)
+  zink_render_rdev fstat dev_t fallback when libdrm sysfs parsing fails
+Files (SONAME-named copies of the validated install-wayland-config-fix build):
+  libEGL.so.1                  (from libEGL.so.1.0.0)
+  libGLESv2.so.2               (from libGLESv2.so.2.0.0)
+  libgallium-27.0.0-devel.so   (Gallium Zink driver)
+  libgbm.so.1                  (from libgbm.so.1.0.0)
+  gbm/dri_gbm.so
+Requirements: aarch64, glibc >= 2.43 (libgallium), Xclipse 940 only.
+Activation (per guest process tree, toggle in Linux settings):
+  LD_LIBRARY_PATH=/usr/local/share/omalauncher/ruraam-zink/lib:<existing LD_LIBRARY_PATH if any>
+  GBM_BACKENDS_PATH=/usr/local/share/omalauncher/ruraam-zink/lib/gbm
+  MESA_LOADER_DRIVER_OVERRIDE=zink
+  RURAAM_EGL_WAYLAND_SHM_FIX=1
+  RURAAM_EGL_RENDER_NODE=/dev/dri/renderD128
+  VK_DRIVER_FILES=<validated RADV ICD> (unchanged, set by GPU driver env)
+Staged atomically to /usr/local/share/omalauncher/ruraam-zink/lib in the rootfs
+(temporary sibling directory, SHA-256 of every asset verified before the swap;
+system libraries libSPIRV-Tools.so, libdrm.so.2 and libwayland-client.so.0 must
+already be present in the rootfs). The same directory is both the staging
+destination and the launch library path above.
+System Mesa (/usr/lib) is never replaced. Disable = toggle off (bundle removed).

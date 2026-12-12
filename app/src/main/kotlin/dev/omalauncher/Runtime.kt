@@ -463,6 +463,11 @@ class Runtime(
         if (on) scope.launch { gpu.turnOn() } else gpu.turnOff()
     }
 
+    fun setZink(on: Boolean) {
+        if (!linux) return
+        scope.launch { gpu.setZink(on) }
+    }
+
     fun checkUpdates() {
         if (linux) scope.launch { updates.check(force = true) }
         launcherUpdates.check(force = true)

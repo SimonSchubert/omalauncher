@@ -308,4 +308,13 @@
     <string name="link_paused">متوقف مؤقتا. لا يصل أي جهاز إلى هذا الجهاز ولا يتبع هو أي جهاز حتى تستأنف.</string>
     <string name="link_activity">النشاط</string>
     <string name="link_activity_none">لا شيء بعد</string>
+    <string name="linux_xclipse_title">Xclipse 940 (تجريبي)</string>
+    <string name="linux_xclipse_diag">التشخيص</string>
+    <string name="linux_xclipse_diag_summary">DRM: %1$s · sysfs: %2$s · lavapipe: %3$s</string>
+    <string name="linux_xclipse_ok">ok</string>
+    <string name="linux_xclipse_missing">مفقود</string>
+    <string name="linux_xclipse_warning">برنامج تشغيل RADV تجريبي لـ Xclipse 940. معطّل افتراضيًا. ICD لكل عملية فقط. بديل برمجي عند عدم التوفر.</string>
+    <string name="linux_zink_title">محرك zink (تجريبي، اختياري)</string>
+    <string name="linux_zink_on">يعمل · Mesa zink (تجريبي) · لكل عملية</string>
+    <string name="linux_zink_off">متوقف · Mesa النظام</string>
 </resources>

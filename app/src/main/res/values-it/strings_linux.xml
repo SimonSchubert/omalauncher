@@ -238,4 +238,13 @@
     <string name="link_paused">in pausa. nessun dispositivo raggiunge questo e questo non ne segue nessuno finché non riprendi.</string>
     <string name="link_activity">attività</string>
     <string name="link_activity_none">ancora niente</string>
+    <string name="linux_xclipse_title">Xclipse 940 (sperimentale)</string>
+    <string name="linux_xclipse_diag">diagnostica</string>
+    <string name="linux_xclipse_diag_summary">DRM: %1$s · sysfs: %2$s · lavapipe: %3$s</string>
+    <string name="linux_xclipse_ok">ok</string>
+    <string name="linux_xclipse_missing">mancante</string>
+    <string name="linux_xclipse_warning">Driver RADV sperimentale per Xclipse 940. Disabilitato per impostazione predefinita. ICD solo per processo. Fallback software se non disponibile.</string>
+    <string name="linux_zink_title">runtime zink (sperimentale, opt-in)</string>
+    <string name="linux_zink_on">attivo · Mesa zink (sperimentale) · per processo</string>
+    <string name="linux_zink_off">disattivo · Mesa di sistema</string>
 </resources>

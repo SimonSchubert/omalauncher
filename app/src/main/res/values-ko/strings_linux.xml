@@ -283,4 +283,13 @@
     <string name="link_paused">일시중지됨. 재개할 때까지 어떤 기기도 이 기기에 접근하지 않으며, 이 기기도 다른 기기를 따르지 않습니다.</string>
     <string name="link_activity">활동</string>
     <string name="link_activity_none">아직 없음</string>
+    <string name="linux_xclipse_title">Xclipse 940 (실험적)</string>
+    <string name="linux_xclipse_diag">진단</string>
+    <string name="linux_xclipse_diag_summary">DRM: %1$s · sysfs: %2$s · lavapipe: %3$s</string>
+    <string name="linux_xclipse_ok">ok</string>
+    <string name="linux_xclipse_missing">없음</string>
+    <string name="linux_xclipse_warning">Xclipse 940용 실험적 RADV 드라이버입니다. 기본적으로 비활성화되어 있습니다. ICD는 프로세스별로만 적용됩니다. 사용할 수 없으면 소프트웨어 대체를 사용합니다.</string>
+    <string name="linux_zink_title">zink 런타임 (실험적, 선택)</string>
+    <string name="linux_zink_on">켜짐 · zink Mesa (실험적) · 프로세스별</string>
+    <string name="linux_zink_off">꺼짐 · 시스템 Mesa</string>
 </resources>

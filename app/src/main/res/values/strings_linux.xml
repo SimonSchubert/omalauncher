@@ -288,4 +288,13 @@
     <string name="link_paused">paused. no device reaches this one and it follows none until you resume.</string>
     <string name="link_activity">activity</string>
     <string name="link_activity_none">nothing yet</string>
+    <string name="linux_xclipse_title">Xclipse 940 (experimental)</string>
+    <string name="linux_xclipse_diag">diagnostic</string>
+    <string name="linux_xclipse_diag_summary">DRM: %1$s · sysfs: %2$s · lavapipe: %3$s</string>
+    <string name="linux_xclipse_ok">ok</string>
+    <string name="linux_xclipse_missing">missing</string>
+    <string name="linux_xclipse_warning">Experimental RADV driver for Xclipse 940. Disabled by default. Per-process ICD only. Software fallback if unavailable.</string>
+    <string name="linux_zink_title">zink runtime (experimental, opt-in)</string>
+    <string name="linux_zink_on">on · zink Mesa (experimental) · per-process</string>
+    <string name="linux_zink_off">off · system Mesa</string>
 </resources>
