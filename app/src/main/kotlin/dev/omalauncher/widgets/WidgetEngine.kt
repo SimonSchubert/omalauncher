@@ -1178,8 +1178,8 @@ class WidgetEngine(
             The phone's approximate location, its calendar, the AirPods connected to it and its battery are
             `omalauncher location`, `omalauncher calendar [days]`, `omalauncher airpods` and `omalauncher battery`
             (JSON; `omalauncher --help` says more), where the launcher was allowed them.
-            `omalauncher notify <title> [text]` puts a notification on the phone, to tell the user something they should
-            know while away, such as a long task being done; `omalauncher share <file>...` opens Android's share sheet for files, to send them on
+            `omalauncher notify [--app <file>] <title> [text]` puts a notification on the phone, to tell the user something they should
+            know while away, such as a long task being done (`--app` opens that owl app when tapped); `omalauncher share <file>...` opens Android's share sheet for files, to send them on
             with an app the user picks. `omalauncher version` prints the launcher's version and the commands it has.
 
             ## Other devices

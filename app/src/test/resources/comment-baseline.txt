@@ -4,7 +4,7 @@
 2 app/src/main/assets/bwrap-shim.sh
 8 app/src/main/assets/omalauncher-link.sh
 111 app/src/main/assets/omalauncher-sync.sh
-14 app/src/main/assets/omalauncher.sh
+13 app/src/main/assets/omalauncher.sh
 5 app/src/main/assets/owl-check.sh
 3 app/src/main/assets/owl-send.sh
 12 app/src/main/cpp/mesh3d.c
