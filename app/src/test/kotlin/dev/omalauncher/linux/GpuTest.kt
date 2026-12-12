@@ -236,6 +236,41 @@ class GpuTest {
         assertEquals(emptyList<String>(), GpuDrivers.zinkEnv(enabled = false, existingLdLibraryPath = "/home/user/lib"))
     }
 
+    @Test fun zinkAliasesAreBareNamesPointingAtStagedAssets() {
+        assertEquals(mapOf("libEGL.so" to "libEGL.so.1", "libGLESv2.so" to "libGLESv2.so.2"), GpuDrivers.ZINK_ALIASES)
+        for ((alias, target) in GpuDrivers.ZINK_ALIASES) {
+            assertFalse(alias.contains('/'))
+            assertTrue(GpuDrivers.ZINK_ASSETS.contains(target))
+        }
+        assertFalse(GpuDrivers.ZINK_ALIASES.containsKey("libgbm.so"))
+    }
+
+    @Test fun zinkAliasesResolveInsideTheBundle() {
+        val lib = createTempDirectory().toFile()
+        for ((_, target) in GpuDrivers.ZINK_ALIASES) {
+            File(lib, target).writeText("fake")
+        }
+        assertTrue(GpuDrivers.createZinkAliases(lib))
+        for ((alias, target) in GpuDrivers.ZINK_ALIASES) {
+            assertTrue(GpuDrivers.zinkAliasOk(lib, alias, target))
+            assertEquals(target, Files.readSymbolicLink(File(lib, alias).toPath()).toString())
+        }
+    }
+
+    @Test fun zinkAliasChecksRejectEscapesDanglingAndRegularFiles() {
+        val lib = createTempDirectory().toFile()
+        val outside = createTempDirectory().toFile()
+        File(outside, "libEGL.so.1").writeText("fake")
+        Files.createSymbolicLink(File(lib, "libEGL.so").toPath(), File(outside, "libEGL.so.1").toPath())
+        assertFalse(GpuDrivers.zinkAliasOk(lib, "libEGL.so", "libEGL.so.1"))
+        Files.createSymbolicLink(File(lib, "libdangling.so").toPath(), File("libEGL.so.1").toPath())
+        assertFalse(GpuDrivers.zinkAliasOk(lib, "libdangling.so", "libEGL.so.1"))
+        File(lib, "libGLESv2.so.2").writeText("fake")
+        File(lib, "libGLESv2.so").writeText("regular file, not a link")
+        assertFalse(GpuDrivers.zinkAliasOk(lib, "libGLESv2.so", "libGLESv2.so.2"))
+        assertFalse(GpuDrivers.createZinkAliases(lib))
+    }
+
     private fun assertParses(script: String) {
         assertNull("sh -n rejects:\n$script", shellSyntaxError(script))
     }

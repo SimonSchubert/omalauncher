@@ -167,6 +167,9 @@ class Gpu(
             GpuDrivers.ZINK_ASSETS.all { name ->
                 val file = proot.hostFile("${GpuDrivers.ZINK_LIB}/$name")
                 file.isFile && file.length() > 0L && sha256(file) == GpuDrivers.ZINK_ASSET_SHA256[name]
+            } &&
+            GpuDrivers.ZINK_ALIASES.all { (alias, target) ->
+                GpuDrivers.zinkAliasOk(proot.hostFile(GpuDrivers.ZINK_LIB), alias, target)
             }
 
     suspend fun setZink(on: Boolean): Boolean = withContext(Dispatchers.IO) {
@@ -234,6 +237,11 @@ class Gpu(
                 runCatching { LauncherData.deleteTree(stagingDir) }
                 return false
             }
+        }
+        if (!GpuDrivers.createZinkAliases(stagingLib)) {
+            Log.w(TAG, "zink runtime alias staging failed")
+            runCatching { LauncherData.deleteTree(stagingDir) }
+            return false
         }
         bundleDir.parentFile?.mkdirs()
         if (bundleDir.exists() && !bundleDir.renameTo(backupDir)) {

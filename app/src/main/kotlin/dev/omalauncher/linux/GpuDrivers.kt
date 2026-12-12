@@ -178,11 +178,31 @@ internal object GpuDrivers {
         "libgbm.so.1" to "83fe1f08073eb13dece884dac97c93758dbdbd0fe7173e09bde055ffec1d7060",
         "gbm/dri_gbm.so" to "41c81b48f9afdfe5b1e7554700b66205212e0029a48e728c93d9b581906cd3ba",
     )
+    val ZINK_ALIASES = mapOf(
+        "libEGL.so" to "libEGL.so.1",
+        "libGLESv2.so" to "libGLESv2.so.2",
+    )
     val ZINK_SYSTEM_DEPS = listOf(
         "/usr/lib/libSPIRV-Tools.so",
         "/usr/lib/libdrm.so.2",
         "/usr/lib/libwayland-client.so.0",
     )
+
+    fun zinkAliasOk(libDir: File, alias: String, target: String): Boolean {
+        val link = File(libDir, alias).toPath()
+        if (!Files.isSymbolicLink(link)) return false
+        val rawTarget = runCatching { Files.readSymbolicLink(link) }.getOrNull() ?: return false
+        if (rawTarget.toString() != target) return false
+        val resolved = runCatching { link.toFile().canonicalFile }.getOrNull() ?: return false
+        return resolved.isFile && resolved.parentFile?.canonicalFile == libDir.canonicalFile
+    }
+
+    fun createZinkAliases(libDir: File): Boolean =
+        ZINK_ALIASES.all { (alias, target) ->
+            val link = File(libDir, alias)
+            runCatching { Files.createSymbolicLink(link.toPath(), File(target).toPath()) }.isSuccess &&
+                zinkAliasOk(libDir, alias, target)
+        }
 
     fun zinkEnv(
         enabled: Boolean,

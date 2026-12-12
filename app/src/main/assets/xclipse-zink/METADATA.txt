@@ -11,6 +11,11 @@ Files (SONAME-named copies of the validated install-wayland-config-fix build):
   libgallium-27.0.0-devel.so   (Gallium Zink driver)
   libgbm.so.1                  (from libgbm.so.1.0.0)
   gbm/dri_gbm.so
+Aliases created at staging time (relative symlinks inside the bundle, never
+outside it; removed with the bundle on deactivate):
+  libEGL.so -> libEGL.so.1
+  libGLESv2.so -> libGLESv2.so.2
+for consumers that dlopen the unversioned names first (e.g. glmark2).
 Requirements: aarch64, glibc >= 2.43 (libgallium), Xclipse 940 only.
 Activation (per guest process tree, toggle in Linux settings):
   LD_LIBRARY_PATH=/usr/local/share/omalauncher/ruraam-zink/lib:<existing LD_LIBRARY_PATH if any>
