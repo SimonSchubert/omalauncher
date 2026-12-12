@@ -4,12 +4,15 @@ widget "updates" {
   size: 3x3
   minSize: 2x2
 
-  // Syncs a private copy of the package databases in /tmp (what checkupdates does, without
-  // fakeroot), so the real ones stay untouched and pacman's lock is never taken.
+  // Syncs private copies of the package databases in /tmp (what checkupdates does, without
+  // fakeroot), so the real ones stay untouched, pacman's lock is never taken, and no link in a copy
+  // points back at the real database.
   source pending = cmd("""
     t=/tmp/owl-updates
     mkdir -p "$t"
-    ln -sfn /var/lib/pacman/local "$t/local"
+    rm -rf "$t/local"
+    mkdir -p "$t/local"
+    cp -aL /var/lib/pacman/local/. "$t/local/" 2>/dev/null || true
     pacman -Sy --dbpath "$t" --logfile /dev/null >/dev/null 2>&1 || { echo error; exit; }
     pacman -Qu --dbpath "$t"
   """) every 1h timeout 90s
