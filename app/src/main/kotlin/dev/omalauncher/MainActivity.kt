@@ -7,6 +7,8 @@ import android.appwidget.AppWidgetProviderInfo
 import android.app.role.RoleManager
 import android.content.Intent
 import android.content.Context
+import android.content.BroadcastReceiver
+import android.content.IntentFilter
 import android.os.Bundle
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -217,6 +219,18 @@ class MainActivity : ComponentActivity() {
 
     override fun onStart() {
         super.onStart()
+        runtime.widgets.cleanupUninstalledAndroidWidgets()
+        val filter = IntentFilter(Intent.ACTION_PACKAGE_REMOVED).apply { addDataScheme("package") }
+        val receiver = object : BroadcastReceiver() {
+            override fun onReceive(context: Context, intent: Intent) {
+                val packageName = intent.data?.schemeSpecificPart ?: return
+                val replacing = intent.getBooleanExtra(Intent.EXTRA_REPLACING, false)
+                runtime.widgets.cleanupUninstalledAndroidWidgets(packageName, replacing)
+            }
+        }
+        if (android.os.Build.VERSION.SDK_INT >= 33) registerReceiver(receiver, filter, Context.RECEIVER_NOT_EXPORTED)
+        else registerReceiver(receiver, filter)
+        androidWidgetPackageReceiver = receiver
         runtime.widgets.androidWidgets.startListening()
         runtime.widgets.homeStarted()
         runtime.screenStarted()
@@ -238,9 +252,13 @@ class MainActivity : ComponentActivity() {
         runtime.usage.settle()
         runtime.widgets.homeStopped()
         runtime.widgets.androidWidgets.stopListening()
+        androidWidgetPackageReceiver?.let { runCatching { unregisterReceiver(it) } }
+        androidWidgetPackageReceiver = null
         runtime.screenStopped()
         BrowserPages.started(false)
     }
+
+    private var androidWidgetPackageReceiver: BroadcastReceiver? = null
 
     override fun onDestroy() {
         if (application is App) runtime.widgets.androidWidgets.cleanup()

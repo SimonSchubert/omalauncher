@@ -67,6 +67,12 @@ internal fun legacyWidgetIdsWithoutRecords(
     recordedIds: Set<Int>,
 ): Set<Int> = (legacyIds intersect hostIds) - recordedIds
 
+internal fun confirmedUninstalledWidgetIds(
+    placed: Map<Int, ComponentName>,
+    packageName: String,
+    replacing: Boolean,
+): Set<Int> = if (replacing) emptySet() else placed.filterValues { it.packageName == packageName }.keys
+
 class AndroidWidgets(
     context: Context,
     hostId: Int = DEFAULT_HOST_ID,
@@ -116,6 +122,17 @@ class AndroidWidgets(
         records.addAll(active.map { AndroidWidgetRecord(it.key, it.value) })
         appWidgetIdsToDelete(validIds, declaredIds, pendingIds).forEach(host::deleteAppWidgetId)
     }
+
+    fun packageRemoved(packageName: String, replacing: Boolean): Set<Int> =
+        confirmedUninstalledWidgetIds(records.filter { it.onHome }.associate { it.appWidgetId to it.provider }, packageName, replacing)
+
+    fun installed(packageName: String): Boolean =
+        try {
+            appContext.packageManager.getPackageInfo(packageName, 0)
+            true
+        } catch (_: android.content.pm.PackageManager.NameNotFoundException) {
+            false
+        }
 
     fun view(context: Context, appWidgetId: Int, colors: Map<String, Int>): AppWidgetHostView? {
         val record = records.firstOrNull { it.appWidgetId == appWidgetId } ?: return null

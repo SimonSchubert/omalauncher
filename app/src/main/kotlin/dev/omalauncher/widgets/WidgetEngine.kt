@@ -701,8 +701,27 @@ class WidgetEngine(
             runtime.drawOwlIcons(parsed.filter { it.kind == OwlKind.App })
             allLoaded = true
             home.loaded()
+            cleanupUninstalledAndroidWidgets()
         }
         checkDependencies(parsed)
+    }
+
+    @androidx.annotation.MainThread
+    fun cleanupUninstalledAndroidWidgets(packageName: String? = null, replacing: Boolean = false) {
+        val tiles = home.androidWidgetTiles()
+        val removeIds = if (packageName != null) {
+            androidWidgets.packageRemoved(packageName, replacing)
+        } else {
+            tiles.filter { tile ->
+                val provider = tile.provider?.let(android.content.ComponentName::unflattenFromString)
+                    ?: androidWidgets.records.firstOrNull { it.appWidgetId == tile.appWidgetId }?.provider
+                provider != null && !androidWidgets.installed(provider.packageName)
+            }.map { it.appWidgetId }.toSet()
+        }
+        removeIds.forEach { id ->
+            androidWidgets.remove(id)
+            layout.remove("android-widget:$id")
+        }
     }
 
     /**

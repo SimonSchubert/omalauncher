@@ -47,10 +47,13 @@ class HomeStore(
 
     private var applying = false
     private val pendingAndroidWidgetIds = linkedSetOf<Int>()
+    private var currentAndroidWidgetTiles = emptyList<AndroidWidgetTile>()
 
     fun changed() {
         if (!applying && ready && synced.readable) synced.save()
     }
+
+    fun androidWidgetTiles(): List<AndroidWidgetTile> = currentAndroidWidgetTiles
 
     fun changed(androidWidgetId: Int) {
         if (applying) return
@@ -110,6 +113,7 @@ class HomeStore(
             engine.androidWidgets.records.firstOrNull { it.appWidgetId == id }?.let { AndroidWidgetTile(id, it.provider.flattenToString()) }
         }
         val main = decoded.layout.copy(pages = appendWidgets(decoded.layout.pages, added))
+        currentAndroidWidgetTiles = main.pages.filterIsInstance<TilePage>().flatMap { it.tiles }.filterIsInstance<AndroidWidgetTile>()
         val screens = decoded.screens.toMutableMap().apply { put(Screen.MAIN, main) }
         val declaredWidgetIds = declaredAndroidWidgetIds(listOf(main) + decoded.screens.filterKeys { it != Screen.MAIN }.values)
         val problems = ArrayList(decoded.problems)
