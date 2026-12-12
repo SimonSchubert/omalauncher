@@ -4,7 +4,7 @@ widget "notifications" {
   size: 6x4
   minSize: 3x2
 
-  meta { owl: 4; description: "The phone's notifications: tap one to open it, x to clear it."; version: "1.0"; license: "MIT"; category: "productivity" }
+  meta { owl: 31; description: "The phone's notifications: tap one to open it, x to clear it."; version: "1.1"; license: "MIT"; category: "productivity" }
 
   // Android's notification shade, updated as notifications come and go. No shell involved.
   source n = android.notifications
@@ -45,6 +45,10 @@ widget "notifications" {
               Text { text: item.title; bold: true; maxLines: 1 }
               if item.text != "" {
                 Text { text: item.text; style: small; maxLines: 2 }
+              }
+              // The photo, thumbnail or avatar the shade draws; most notifications have none.
+              if item.picture != null {
+                Image { src: item.picture; height: 120; radius: 8 * corners }
               }
             }
             if item.clearable {
