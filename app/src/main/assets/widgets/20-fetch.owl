@@ -345,6 +345,24 @@ widget "fetch" {
         "failing": "awaria", "wireless": "bezprzewodowo", "dock": "stacja dokująca"
       }, w, w)
     }
+    th {
+      uptime: "เปิดมาแล้ว"; packages: "แพ็กเกจ"; display: "จอแสดงผล"; theme: "ธีม"; memory: "หน่วยความจำ"; disk: "ดิสก์"
+      battery: "แบตเตอรี่"; apps: "แอป"; byDefault: "ค่าเริ่มต้น"; phone: "โทรศัพท์"; device: "อุปกรณ์"; hardware: "ฮาร์ดแวร์"
+      network: "เครือข่าย"; launcher: "ลอนเชอร์"; security: "ความปลอดภัย"; build: "บิลด์"; locale: "ภาษา"; cores: "คอร์"
+      storage: "พื้นที่เก็บข้อมูล"; speed: "ความเร็ว"; received: "รับ"; sent: "ส่ง"; mobile: "เน็ตมือถือ"
+      level: "ระดับ"; temperature: "อุณหภูมิ"; voltage: "แรงดันไฟฟ้า"; health: "สุขภาพ"; cycles: "จำนวนรอบ"
+      technology: "ชนิด"; version: "เวอร์ชัน"; explicit: "ติดตั้งเอง"; upgraded: "อัปเกรดล่าสุด"; never: "ไม่เคย"
+      unknown: "ไม่ทราบ"; installLinux: "ติดตั้ง linux"
+      notInstalled: "ยังไม่ได้ติดตั้ง arch linux arm เพิ่มเทอร์มินัล เอเจนต์ และ pacman ให้ลอนเชอร์"
+      upTo: ghz => " · สูงสุด ${ghz} GHz"
+      androidApps: n => "${n} แอป android"
+      appCount: n => "${n} แอป"
+      word: w => get({
+        "charging": "กำลังชาร์จ", "plugged in": "เสียบปลั๊กอยู่", "on battery": "ใช้แบตเตอรี่", "good": "ดี",
+        "overheating": "ร้อนเกินไป", "dead": "เสื่อมสภาพ", "over voltage": "แรงดันไฟฟ้าเกิน", "cold": "เย็นเกินไป",
+        "failing": "ผิดปกติ", "wireless": "ไร้สาย", "dock": "แท่นชาร์จ"
+      }, w, w)
+    }
   }
 
   // The phone, from Android: works without Linux.
