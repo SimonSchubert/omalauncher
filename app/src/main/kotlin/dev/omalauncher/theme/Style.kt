@@ -200,7 +200,7 @@ class Style(
         val UNFOLDED_COLUMNS = Setting.Count("home.unfolded-columns", 12, 6..12, "Columns of the unfolded inner screen's grid, with home.unfolded-layout.")
 
         val GAPS_IN = Setting.Number("widgets.gaps-in", 6.0, 0.0..24.0, "Space in dp between two of home's widgets (all of it, unlike Hyprland's gaps_in, which each window has on its side).")
-        val GAPS_OUT = Setting.Number("widgets.gaps-out", 6.0, 0.0..48.0, "Space in dp from home's widgets, the strip and the prompt bar to the screen's edges.")
+        val GAPS_OUT = Setting.Number("widgets.gaps-out", 6.0, 0.0..48.0, "Space in dp from home's widgets and the strip to the screen's edges; the prompt bar follows it too unless prompt-bar.gaps-out says otherwise.")
         val TILE_OPACITY =
             Setting.Number(
                 "widgets.opacity",
@@ -222,6 +222,9 @@ class Style(
 
         val KEYBAR_GAPS_OUT = Setting.Number("keybar.gaps-out", 6.0, 0.0..48.0, "Space in dp from the terminal key bar's frame to the screen's sides and the keyboard.")
         val KEYBAR_BORDER_WIDTH = Setting.Number("keybar.border-width", 2.0, 0.0..8.0, "How thick the terminal key bar's frame is, in dp. 0 draws none.")
+
+        val PROMPT_BAR_GAPS_OUT = Setting.Number("prompt-bar.gaps-out", -1.0, -1.0..48.0, "Space in dp from the prompt bar to the screen's sides and to the bottom edge, which narrows it; -1, the default, is widgets.gaps-out.")
+        val PROMPT_BAR_RADIUS = Setting.Number("prompt-bar.radius", -1.0, -1.0..48.0, "The prompt bar's corner radius in dp, where half its height makes it a pill; -1, the default, is 16 × corners.scale.")
 
         val MONOCHROME_ICONS = Setting.Flag("icons.monochrome", false, "App icons as silhouettes in the accent color, as on Omarchy, rather than in their own colors.")
         val ICON_PACK = Setting.Name("icons.pack", "An installed icon pack's package name (Arcticons: \"com.donnnno.arcticons\") whose icons Android apps take; apps it doesn't cover keep their own. Unset: apps' own icons. Works with icons.monochrome.")
@@ -277,6 +280,10 @@ class Style(
                 "none",
                 "What a double tap on home does where no tile or face takes the taps: \"none\" nothing, \"lock\" locks the screen (the launcher from GitHub and F-Droid, once its accessibility service is on in settings › gestures), or a panel's file name in ~/.config/omalauncher/widgets (\"my-panel.owl\") opens it; one that's gone or doesn't compile does nothing.",
             )
+
+        fun promptBarGap(style: Style) = style[PROMPT_BAR_GAPS_OUT].takeIf { it >= 0 } ?: style[GAPS_OUT]
+
+        fun promptBarRadius(style: Style) = style[PROMPT_BAR_RADIUS].takeIf { it >= 0 } ?: 16.0 * style[CORNER_SCALE]
     }
 
     @Immutable
@@ -312,7 +319,7 @@ object StyleFile {
     val ALL: List<Setting<*>> =
         with(Style) {
             listOf(THEME, BACKGROUND, FONT, APP_TILES, RECENT_APPS, APP_ANIMATION, EMPTY_PAGE_LEFT, EMPTY_PAGE_RIGHT, PARALLAX, PAGE_TURN, HOME_PAGE, COLUMNS, FORCE_SINGLE_PAGE, COVER_SCREEN, UNFOLDED_LAYOUT, UNFOLDED_COLUMNS, GAPS_IN, GAPS_OUT, TILE_OPACITY, TILE_FROST, TILE_BORDER_WIDTH, TILE_BORDER, TILE_BORDER_FOCUSED) +
-                listOf(SCREEN_GAPS_OUT, SCREEN_BORDER_WIDTH, SCREEN_WRAP, KEYBAR_GAPS_OUT, KEYBAR_BORDER_WIDTH, MONOCHROME_ICONS, ICON_PACK, CORNER_SCALE) +
+                listOf(SCREEN_GAPS_OUT, SCREEN_BORDER_WIDTH, SCREEN_WRAP, KEYBAR_GAPS_OUT, KEYBAR_BORDER_WIDTH, PROMPT_BAR_GAPS_OUT, PROMPT_BAR_RADIUS, MONOCHROME_ICONS, ICON_PACK, CORNER_SCALE) +
                 listOf(STATUS_BAR_SHOWN) + STATUS_BAR.all + NAVIGATION_BAR.all + listOf(TERMINAL_BUILT_IN, TERMINAL_FONT, TERMINAL_TEXT, TERMINAL_SUGGESTIONS, TERMINAL_SPLASH, KEYBOARD_BUTTON, SWIPE_UP, SWIPE_DOWN, DOUBLE_TAP)
         }
 

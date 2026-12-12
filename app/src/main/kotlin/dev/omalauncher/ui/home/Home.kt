@@ -105,6 +105,7 @@ import dev.omalauncher.ui.LauncherStyle
 import dev.omalauncher.ui.MenuItems
 import dev.omalauncher.ui.Mono
 import dev.omalauncher.ui.Palette
+import dev.omalauncher.ui.PromptBarGap
 import dev.omalauncher.ui.TextSize
 import dev.omalauncher.ui.extraKeysWanted
 import dev.omalauncher.ui.frame
@@ -317,7 +318,7 @@ fun HomeScreen(
     val focusManager = LocalFocusManager.current
     val turned = homeTurned()
     val sideRoom = sideWidth(runtime)
-    val barRoom = with(density) { state.barHeight.takeIf { it > 0 }?.toDp() ?: (PromptBarHeight + HomeGap + EdgeGap) }
+    val barRoom = with(density) { state.barHeight.takeIf { it > 0 }?.toDp() ?: (PromptBarHeight + HomeGap + PromptBarGap) }
     LaunchedEffect(extraKeys) { if (!extraKeys) terminals.extraKeys = null }
     Box(
         modifier
