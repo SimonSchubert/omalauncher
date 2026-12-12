@@ -32,6 +32,9 @@ Dates are when the build was uploaded to Play.
   its end (#452); a long press on a widget's text field opened the home menu (#454).
 - Linux: proot's fast lane only skips tracing for its own syscalls (#349).
 
+- App search ignores what separates words in a name: "clink" finds and opens C-Link, "steamlink"
+  Steam Link.
+
 ## 1.18.0 (versionCode 54) – 2026-12-08
 
 - The store has a panel section, with a drawer category for app drawers: installing a panel asks which gesture
