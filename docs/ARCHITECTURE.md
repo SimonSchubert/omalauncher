@@ -55,7 +55,7 @@ a module folder; the OWL language is under
 - `wayland/`: the Wayland server in Kotlin (wl_compositor, wl_shm,
   wl_subcompositor, wl_seat, wl_output, wl_data_device_manager, xdg_wm_base, xdg-decoration,
   KDE server decoration, and
-  text-input-v3 for where a client's text cursor is) and
+  text-input-v3 for where a client's text cursor is and for the phone IME's composing text) and
   `WindowRenderer`, which draws one window into its activity's SurfaceView
   (or, for a widget's `Terminal`, into a TextureView in the tile)
 - `linux/`: proot, the rootfs setup and its update steps, pacman, coding
