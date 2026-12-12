@@ -1,5 +1,6 @@
 package dev.omalauncher.wayland
 
+import dev.omalauncher.storage.LauncherData
 import java.io.File
 
 /** Spare keys bound to characters US keys can't type, the way wtype does it. */
@@ -16,7 +17,7 @@ class Keymap(
     private var generation = 0
 
     init {
-        dir.deleteRecursively()
+        LauncherData.deleteTree(dir)
         dir.mkdirs()
     }
 
