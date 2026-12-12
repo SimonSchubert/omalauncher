@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="files_failed">失敗</string>
+    <string name="files_cant_hand_over">無法把 %1$s 交給其他應用程式</string>
+    <string name="files_no_app">沒有應用程式能開啟 %1$s</string>
+    <string name="files_leads_to_nothing">它指向的目標不存在</string>
+    <string name="files_cant_open">無法開啟 %1$s：%2$s</string>
+    <string name="files_selected">已選擇 %1$d 項</string>
+    <string name="files_filter_hint">篩選此資料夾</string>
+    <string name="files_home">主目錄</string>
+    <string name="files_place_config">設定檔</string>
+    <string name="files_place_downloads">下載</string>
+    <string name="files_place_phone_folders">手機資料夾</string>
+    <string name="files_add_phone_folder">新增手機資料夾</string>
+    <string name="files_no_phone_folders">還沒有手機資料夾：從選單新增一個</string>
+    <string name="files_place_system">系統</string>
+    <string name="files_search">搜尋</string>
+    <string name="files_more">更多</string>
+    <string name="files_new_file">新增檔案</string>
+    <string name="files_new_folder">新增資料夾</string>
+    <string name="files_hide_hidden">不顯示隱藏檔案</string>
+    <string name="files_show_hidden">顯示隱藏檔案</string>
+    <string name="files_open_terminal">在此處開啟終端機</string>
+    <string name="files_empty_folder">空資料夾</string>
+    <string name="files_no_matches">沒有相符項目</string>
+    <string name="files_create">建立</string>
+    <string name="files_rename">重新命名</string>
+    <string name="files_delete_one">刪除 %1$s？</string>
+    <plurals name="files_delete_items">
+        <item quantity="other">刪除 %1$d 項？</item>
+    </plurals>
+    <string name="files_delete_message">此操作無法復原。</string>
+    <string name="files_delete">刪除</string>
+    <plurals name="files_items">
+        <item quantity="other">%1$d 項</item>
+    </plurals>
+    <string name="files_folder">資料夾</string>
+    <string name="files_copy">複製</string>
+    <string name="files_cut">剪下</string>
+    <string name="files_select_all">全選</string>
+    <string name="files_edit">編輯</string>
+    <string name="files_open_with">開啟方式…</string>
+    <string name="files_share">分享</string>
+    <string name="files_cancel">取消</string>
+    <string name="files_move_here">移到此處</string>
+    <string name="files_paste_here">貼上到此處</string>
+
+    <string name="editor_title">編輯器</string>
+    <string name="editor_cant_read">無法讀取 %1$s：%2$s</string>
+    <string name="editor_cant_save">無法儲存 %1$s：%2$s</string>
+    <string name="editor_not_found">未找到</string>
+    <string name="editor_find_hint">在檔案中尋找</string>
+    <string name="editor_title_unsaved">%1$s *</string>
+    <string name="editor_previous_match">上一個相符項目</string>
+    <string name="editor_next_match">下一個相符項目</string>
+    <string name="editor_save">儲存</string>
+    <string name="editor_find">尋找</string>
+    <string name="editor_no_wrap">不自動換行</string>
+    <string name="editor_wrap">自動換行</string>
+    <string name="editor_show_in_files">在檔案中顯示</string>
+    <string name="editor_open_in_micro">在 micro 中開啟</string>
+    <string name="editor_save_confirm">儲存 %1$s？</string>
+    <string name="editor_save_confirm_message">你有尚未儲存的變更。</string>
+    <string name="editor_discard">放棄</string>
+    <string name="editor_key_left">左</string>
+    <string name="editor_key_up">上</string>
+    <string name="editor_key_down">下</string>
+    <string name="editor_key_right">右</string>
+    <string name="editor_key_undo">復原</string>
+    <string name="editor_key_redo">重做</string>
+    <string name="editor_home_title">編輯器</string>
+    <string name="editor_new">新增</string>
+    <string name="editor_browse">瀏覽</string>
+    <string name="editor_recent">最近</string>
+    <string name="editor_recent_empty">你編輯過的檔案會顯示在這裡。</string>
+    <string name="editor_new_file_hint">Linux 中的路徑</string>
+
+    <string name="prompt_listening">正在聆聽…</string>
+    <string name="prompt_hint_apps">開啟應用程式…</string>
+    <string name="prompt_hint_ask">開啟應用程式或問 %1$s…</string>
+    <string name="prompt_enter_ask">⏎ 提問</string>
+    <string name="prompt_agent">AI 代理</string>
+    <string name="prompt_manage_agents">"  管理 AI 代理…"</string>
+
+    <string name="prompt_speech_no_recognizer">這部手機上沒有語音辨識器</string>
+    <string name="prompt_speech_refused">手機的語音辨識器不允許其他應用程式使用</string>
+    <string name="prompt_speech_failed">語音辨識失敗（%1$d）</string>
+    <string name="prompt_speech_language">這種語言無法使用語音輸入</string>
+    <string name="prompt_speech_not_downloaded">這部手機還沒有下載這種語言的語音輸入</string>
+    <string name="prompt_speech_mic_permission">需要麥克風權限</string>
+    <string name="prompt_speech_network">語音辨識需要網路連線</string>
+</resources>

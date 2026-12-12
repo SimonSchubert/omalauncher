@@ -2,7 +2,7 @@
 
 Part of the widget docs: README.md, one folder up, comes first, and paths here are from the widgets folder.
 
-`meta { owl: N }` is the language version a file needs; this launcher has 31, and without `meta` it's 1. Declare
+`meta { owl: N }` is the language version a file needs; this launcher has 32, and without `meta` it's 1. Declare
 the highest level of what the file uses: using something from a later level than the file declares is an error,
 and a launcher older than the level says "update the launcher" instead of failing on what it doesn't know. Declaring
 higher than the file needs only shuts out older launchers: a store widget at the lowest level that works reaches the most phones.
@@ -50,3 +50,4 @@ higher than the file needs only shuts out older launchers: a store widget at the
 - **29**: Input's `font`, `android.calls` and `calls`; `x = paste()`, the clipboard's text; `android.sms` and `sms`
 - **30**: `launcher("lock")`, which locks the screen (the launcher from GitHub and F-Droid) and older launchers ignore
 - **31**: an animated GIF or WebP plays in `Image` and Canvas `image(...)` while it's on screen, where launchers before it show its first frame; `radius: screen`, a node's outline following the screen's rounded corners, and `screenRadius`, their radius; `photo = pickImage()` and `photos = pickImages()`, photos picked on Android for a widget to show
+- **32**: a `zht` set in `strings`, shown on a phone in Traditional Chinese, where launchers before it show the `zh` set; a file with one can declare a lower level

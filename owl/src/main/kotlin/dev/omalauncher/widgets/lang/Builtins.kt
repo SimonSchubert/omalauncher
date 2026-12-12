@@ -931,3 +931,12 @@ fun urlEncode(s: String): String = URLEncoder.encode(s, "UTF-8").replace("+", "%
 
 /** Java's older code for Indonesian, in, is id here. */
 fun phoneLanguage(): String = Locale.getDefault().toLanguageTag().substringBefore('-').lowercase()
+
+internal const val TRADITIONAL_CHINESE = "zht"
+
+private val TRADITIONAL_CHINESE_REGIONS = setOf("TW", "HK", "MO")
+
+fun textsLanguage(locale: Locale = Locale.getDefault()): String {
+    val traditional = locale.language == "zh" && (locale.script == "Hant" || locale.script == "" && locale.country in TRADITIONAL_CHINESE_REGIONS)
+    return if (traditional) TRADITIONAL_CHINESE else phoneLanguage()
+}

@@ -1,0 +1,37 @@
+Omalauncher 是一款適合鍵盤操作的主畫面，把 Omarchy 的外觀帶到 Android 上，還能在手機應用程式旁邊執行完整的 Arch Linux ARM 系統。
+
+主題
+從 22 款 Omarchy 主題中挑選：Tokyo Night、Catppuccin、Gruvbox、Nord、Rose Pine、Kanagawa、Everforest 等。每款主題都會給整個啟動器換上配色，並附有桌布，也可以設為動態桌布。
+
+主畫面、小工具和 FACE
+• 格線上的多頁小工具和固定應用程式
+• 內建日期、天氣和系統小工具
+• Face：整頁繪製的主畫面，像是漫畫頁、終端機或包浩斯海報
+• 商店裡有小工具、face、迷你應用程式和小遊戲，用一種小巧開放、你自己也能修改的語言編寫
+• 帶搜尋的應用程式抽屜，收納你所有的 Android 應用程式
+
+ARCH LINUX（可選）
+不裝 Linux 也能用。需要的話，Omalauncher 會下載 Arch Linux ARM，並用 proot 執行，無需 root。
+• Linux 應用程式在各自的視窗中開啟，在最近使用的應用程式裡各有一張卡片
+• Omalauncher 就是 Wayland 合成器，所以 foot 等圖形介面應用程式都能執行
+• 搜尋並安裝 Arch Linux ARM 和 AUR 中的套件
+• 在主畫面上執行指令的終端機小工具
+• Files：檔案管理器，管理 Linux 主目錄，也能管理你選擇的手機資料夾：複製、移動、重新命名、刪除、開啟和分享檔案
+• 你的主題也會套用到 Linux 應用程式上
+
+程式開發代理
+裝好 Linux 後，主畫面底部的輸入列會把你的要求傳給 Claude Code、Codex、Copilot、Grok 或 opencode 等程式開發代理，並在終端機中開啟。AI 代理還能幫你做小工具。
+
+語音
+輕觸語音按鈕，就能和程式開發代理對話。它會出聲回答，顯示正在做什麼，並在執行指令或修改檔案前先問你。比較想打字？切換到打字模式，閱讀回覆即可。語音由 Android 辨識，只有文字會傳給 Linux。
+
+鍵盤快速鍵
+使用實體鍵盤時：Super+T 開啟終端機，Super+D 開啟應用程式抽屜，Super+1 到 9 切換頁面，Super+W 關閉視窗。
+
+語言
+English、Bahasa Indonesia、Español、Português、Deutsch、简体中文、繁體中文、Русский、日本語、Українська、Français、Türkçe、Italiano、Tiếng Việt、العربية、فارسی、한국어 和 Polski。
+
+隱私
+無需帳號，沒有廣告，沒有追蹤。Omalauncher 只在下載主題、小工具、天氣，以及（如果你選擇安裝）Linux 及其套件時連線。
+
+Omalauncher 是獨立專案，與 Omarchy 和 Arch Linux 沒有關聯。

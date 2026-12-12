@@ -27,7 +27,7 @@ import dev.omalauncher.storage.LauncherData
  * for a home app ("Can't change activity type once set").
  */
 object AppLanguage {
-    val supported = listOf("en", "id", "es", "pt", "de", "zh", "ru", "ja", "uk", "fr", "tr", "it", "vi", "ar", "fa", "ko", "pl")
+    val supported = listOf("en", "id", "es", "pt", "de", "zh", "zh-TW", "ru", "ja", "uk", "fr", "tr", "it", "vi", "ar", "fa", "ko", "pl")
 
     private val ownDigits = setOf("ar", "fa")
 
@@ -152,6 +152,10 @@ object AppLanguage {
         val config = Configuration(context.resources.configuration).apply { setLocale(latinDigits(locale)) }
         return context.createConfigurationContext(config).getString(id, *args)
     }
+
+    fun offeredName(tag: String): String = chineseNames[tag] ?: name(tag)
+
+    private val chineseNames = mapOf("zh" to "简体中文", "zh-TW" to "繁體中文")
 
     fun name(tag: String): String {
         val locale = Locale.forLanguageTag(tag)

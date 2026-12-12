@@ -191,7 +191,7 @@ private fun languageRow(): SettingsRow {
     val context = LocalContext.current
     val picked by AppLanguage.language.collectAsState()
     val phone = stringResource(R.string.settings_language_phone)
-    val label = { tag: String? -> tag?.let(AppLanguage::name) ?: phone }
+    val label = { tag: String? -> tag?.let(AppLanguage::offeredName) ?: phone }
     return SettingsRow(R.string.settings_language, label(picked)) {}.apply {
         menu = { close -> ChoicePopup(listOf(null) + AppLanguage.supported, picked, BelowAnchorEnd, onDismiss = close, onPick = { AppLanguage.pick(context, it) }, label = label) }
     }

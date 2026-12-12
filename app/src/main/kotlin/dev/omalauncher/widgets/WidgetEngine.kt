@@ -38,7 +38,7 @@ import dev.omalauncher.widgets.lang.Json
 import dev.omalauncher.widgets.lang.OwlKind
 import dev.omalauncher.widgets.lang.Program
 import dev.omalauncher.widgets.lang.Source
-import dev.omalauncher.widgets.lang.phoneLanguage
+import dev.omalauncher.widgets.lang.textsLanguage
 import dev.omalauncher.widgets.market.Shared
 import dev.omalauncher.widgets.runtime.WidgetInstance
 import kotlinx.coroutines.CoroutineExceptionHandler
@@ -511,7 +511,7 @@ class WidgetEngine(
 
     private val changes = Channel<Boolean>(Channel.CONFLATED)
 
-    private var language = phoneLanguage()
+    private var language = textsLanguage()
 
     @Suppress("unused") // Held so it isn't collected, which would stop the events.
     private var observer: FileObserver? = null
@@ -589,7 +589,7 @@ class WidgetEngine(
             context.registerComponentCallbacks(
                 object : ComponentCallbacks {
                     override fun onConfigurationChanged(newConfig: Configuration) {
-                        if (phoneLanguage() != language) changes.trySend(false)
+                        if (textsLanguage() != language) changes.trySend(false)
                     }
 
                     @Deprecated("Deprecated in Java")
@@ -619,8 +619,8 @@ class WidgetEngine(
         files: List<File>,
         complete: Boolean = true,
     ) {
-        val relanguaged = phoneLanguage() != language
-        language = phoneLanguage()
+        val relanguaged = textsLanguage() != language
+        language = textsLanguage()
         val old = specs.associateBy { it.file.name }
         val parsed =
             withContext(Dispatchers.IO) {

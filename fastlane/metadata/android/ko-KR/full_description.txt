@@ -29,7 +29,7 @@ Linux를 설치하면 홈 화면 하단의 프롬프트 바가 Claude Code, Code
 하드웨어 키보드에서: Super+T는 터미널을 열고, Super+D는 앱 서랍을 열고, Super+1~9는 페이지를 바꾸고, Super+W는 창을 닫습니다.
 
 언어
-English, Bahasa Indonesia, Español, Português, Deutsch, 简体中文, Русский, 日本語, Українська, Français, Türkçe, Italiano, Tiếng Việt, العربية, فارسی, 한국어, Polski.
+English, Bahasa Indonesia, Español, Português, Deutsch, 简体中文, 繁體中文, Русский, 日本語, Українська, Français, Türkçe, Italiano, Tiếng Việt, العربية, فارسی, 한국어, Polski.
 
 개인정보 보호
 계정, 광고, 추적이 없습니다. Omalauncher는 테마, 위젯, 날씨 그리고 원하는 경우 Linux와 그 패키지를 다운로드할 때만 인터넷에 연결합니다.

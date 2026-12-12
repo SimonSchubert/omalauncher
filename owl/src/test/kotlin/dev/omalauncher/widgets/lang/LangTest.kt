@@ -2387,6 +2387,23 @@ class LangTest {
         assertEquals("terasa", texts("get(str, k)", "id", "state k = \"feels\""))
     }
 
+    @Test fun traditionalChineseHasItsOwnStringsOrSimplifiedOnes() {
+        fun shown(sets: String, tag: String, expr: String = "str.a") =
+            inLocale(Locale.forLanguageTag(tag)) {
+                val p = Compiler.compile("widget \"t\" {\n meta { owl: 16 }\n strings { en { a: \"en\" } $sets }\n Text { text: $expr }\n}")
+                ((p.root.single() as WNode.Element).props["text"]!!(Env.root(TestHost(p)))).toString()
+            }
+        val both = "zh { a: \"zh\" } zht { a: \"zht\" }"
+        for (tag in listOf("zh-TW", "zh-HK", "zh-MO", "zh-Hant", "zh-Hant-TW")) {
+            assertEquals(tag, "zht", shown(both, tag))
+            assertEquals(tag, "zh", shown("zh { a: \"zh\" }", tag))
+            assertEquals(tag, "en", shown("", tag))
+            assertEquals(tag, "zh", shown(both, tag, "lang()"))
+        }
+        for (tag in listOf("zh", "zh-CN", "zh-SG", "zh-Hans-HK")) assertEquals(tag, "zh", shown(both, tag))
+        assertEquals("en", shown(both, "en-HK"))
+    }
+
     @Test fun stringsCatchWhatDoesntMatchEnglish() {
         fun error(strings: String, use: String = "str.a") = compileError("widget \"t\" {\n meta { owl: 16 }\n strings { $strings }\n Text { text: $use }\n}")
         assertTrue(error("en { a: \"a\" }", "str.b").contains("strings has no b"))

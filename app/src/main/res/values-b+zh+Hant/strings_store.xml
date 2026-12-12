@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="store_widgets_title">小工具商店</string>
+    <string name="store_apps_title">應用程式商店</string>
+    <string name="store_featured">精選</string>
+
+    <string name="store_kind_widgets">小工具</string>
+    <string name="store_kind_faces">全螢幕小工具</string>
+    <string name="store_kind_apps">應用程式</string>
+    <string name="store_kind_panels">面板</string>
+    <string name="store_kind_keybars">按鍵列</string>
+    <string name="store_kind_widget">小工具</string>
+    <string name="store_kind_face">全螢幕小工具</string>
+    <string name="store_kind_app">應用程式</string>
+    <string name="store_kind_panel">面板</string>
+    <string name="store_kind_keybar">按鍵列</string>
+
+    <string name="store_pick_widget">選一個小工具，看看它會安裝和執行什麼</string>
+    <string name="store_pick_face">選一個全螢幕小工具，看看它會安裝和執行什麼</string>
+    <string name="store_pick_app">選一個應用程式，看看它會安裝和執行什麼</string>
+    <string name="store_pick_panel">選一個面板，看看它會安裝和執行什麼</string>
+    <string name="store_pick_keybar">選一個按鍵列，看看它會安裝和執行什麼</string>
+    <string name="store_kind_strips">應用程式列</string>
+    <string name="store_kind_strip">應用程式列</string>
+    <string name="store_pick_strip">選一個應用程式列，看看它會安裝和執行什麼</string>
+
+    <string name="store_search">搜尋 %1$d 個%2$s</string>
+    <string name="store_tab_all">全部</string>
+    <string name="store_tab_new">新上架</string>
+    <string name="store_tab_installed">已安裝</string>
+    <string name="store_category_other">其他</string>
+    <string name="store_tab">%1$s %2$d</string>
+    <string name="store_tab_updates">%1$s %2$d · %3$d↑</string>
+
+    <string name="store_builtin">內建</string>
+
+    <string name="store_terminal">終端機</string>
+    <string name="store_terminal_details">6x4 · 一個 shell</string>
+    <string name="store_agent_details">6x6 · 執行 %1$s</string>
+    <string name="store_on_home">✓ 已在主畫面</string>
+    <string name="store_tap_to_add">輕觸新增到第 %1$d 頁</string>
+
+    <string name="store_reviewed">來自 github.com/%2$s 的已審核%1$s</string>
+    <string name="store_loading">正在載入…</string>
+    <string name="store_empty">還沒有%1$s</string>
+    <string name="store_no_new">沒有新的%1$s</string>
+    <string name="store_none_installed">還沒有從商店安裝的%1$s</string>
+    <string name="store_no_match">沒有與「%1$s」相符的內容</string>
+
+    <string name="store_update_available">有可用更新</string>
+    <string name="store_installed">✓ 已安裝</string>
+    <string name="store_needs_newer">需要新版啟動器</string>
+    <string name="store_needs_linux">需要 linux</string>
+    <string name="store_full_screen">全螢幕</string>
+    <plurals name="store_pages">
+        <item quantity="other">%1$d 頁</item>
+    </plurals>
+    <string name="store_badge_new">新</string>
+
+    <string name="store_needs_newer_detail">需要新版啟動器（owl %1$d）；更新啟動器後即可安裝</string>
+    <string name="store_ai_rating">AI 評分</string>
+    <string name="store_ai_rating_how">這不是使用者評價。下面每個 AI 模型都多次將它與商店中的其他項並排比較，每次選出哪個看起來更精緻、你更願意繼續使用哪個。這些選擇給整個商店排序，星級是它們評分的平均值。</string>
+    <string name="store_ai_rating_close">關閉</string>
+    <string name="store_ai_rating_by">排序模型</string>
+    <string name="store_rating_claude">Claude</string>
+    <string name="store_rating_grok">Grok</string>
+    <string name="store_ai_stars">AI 評分：5 星中的 %1$s 星</string>
+    <string name="store_may_have_changes">它可能包含你的修改，更新會覆蓋這些修改</string>
+    <string name="store_you_changed">你修改過它，更新會覆蓋你的修改</string>
+    <string name="store_update_anyway">仍然更新 %1$s → %2$s</string>
+    <string name="store_update">更新 %1$s → %2$s</string>
+    <string name="store_open">開啟</string>
+    <plurals name="store_add_missing_pages">
+        <item quantity="other">新增缺少的 %1$d 頁</item>
+    </plurals>
+    <string name="store_add_to_page">新增到第 %1$d 頁</string>
+    <string name="store_add_as_face">新增為全螢幕小工具</string>
+    <string name="store_install">安裝</string>
+    <string name="store_uninstall">解除安裝</string>
+    <string name="store_remove">移除</string>
+    <string name="store_uninstall_confirm">解除安裝 %1$s？</string>
+    <string name="store_remove_confirm">移除 %1$s？</string>
+    <string name="store_remove_file">它的檔案會移到小工具資料夾中的 .removed/。</string>
+    <string name="store_remove_files">它的檔案會移到小工具資料夾中的 .removed/。</string>
+    <string name="store_changed_since_approval">它的指令或套件與你核准的版本相比有變化</string>
+
+    <string name="store_added_widget">✓ 已在你的主畫面上</string>
+    <string name="store_added_face">✓ 已在第一頁左邊</string>
+    <string name="store_added_app">✓ 已在你的應用程式抽屜中</string>
+    <string name="store_added_panel">✓ 已在手勢設定中</string>
+    <string name="store_added_keybar">✓ 已在你的小工具資料夾中</string>
+
+    <string name="store_needs_linux_app">需要 Linux：它在 Arch 中執行指令，所以在設定裡安裝 Linux 後才會出現在應用程式抽屜中</string>
+    <string name="store_needs_linux_widget">需要 Linux：它在 Arch 中執行指令，所以在設定裡安裝 Linux 之前它只是一個預留位置</string>
+
+    <string name="store_installs_packages">安裝套件：%1$s</string>
+    <string name="store_packages_none">無</string>
+    <string name="store_runs_no_commands">不執行任何指令</string>
+    <string name="store_runs_commands">在 Arch 中執行這些指令：</string>
+
+    <string name="store_installing">正在安裝…</string>
+    <string name="store_updating">正在更新…</string>
+    <string name="store_adding_pages">正在新增頁面…</string>
+    <string name="store_load_failed">無法載入商店：%1$s</string>
+    <string name="store_download_mismatch">下載的內容與已審核的版本不符；請稍後再試</string>
+    <string name="store_install_failed">安裝失敗：%1$s</string>
+
+    <string name="store_shared_title">收到的%1$s</string>
+    <string name="store_shared_fetching">正在從 %1$s 取得…</string>
+    <string name="store_shared_unreadable">無法讀取</string>
+    <string name="store_shared_not_widget">這個連結裡沒有小工具：%1$s。</string>
+    <string name="store_shared_unnamed_app">一個應用程式</string>
+    <string name="store_shared_unnamed_widget">一個小工具</string>
+    <string name="store_shared_info">分享給你%1$s · %2$.1f KB</string>
+    <string name="store_shared_warning">只有信任傳送者時才新增它。它會以你的身分在 Arch 中執行下面的指令，可以存取你的檔案和網路。</string>
+    <string name="store_shared_needs_newer">需要新版啟動器（owl %1$d）；更新啟動器後即可新增</string>
+    <string name="store_shared_replace">取代之前分享的 %1$s</string>
+    <string name="store_add_to_drawer">新增到應用程式抽屜</string>
+    <string name="store_add_to_panels">新增到手勢面板</string>
+    <string name="store_add_to_widgets_folder">新增到你的小工具資料夾</string>
+    <string name="store_hide_file">隱藏檔案</string>
+    <string name="store_show_file">顯示完整檔案</string>
+    <string name="store_review_with_agent">讓 AI 代理審查</string>
+
+    <string name="store_share_title">分享 %1$s</string>
+    <string name="store_check_secrets">讓 AI 代理檢查有沒有外洩金鑰</string>
+    <string name="store_share_unreadable">無法讀取 %1$s</string>
+    <string name="store_share_too_big">%1$s 超過 %2$d KB，啟動器無法接收</string>
+    <string name="store_uploading">正在上傳…</string>
+    <string name="store_share_get_code">取得 QR 碼</string>
+    <string name="store_something_wrong">出了點問題</string>
+    <plurals name="store_share_uploads">
+        <item quantity="other">把它公開上傳到 %1$s，保留 %2$d 天</item>
+    </plurals>
+    <string name="store_share_send_link">也可以傳送連結：永久有效，整個檔案都在連結裡。</string>
+    <string name="store_share_too_big_link">太大了，無法作為連結傳送：請用 QR 碼分享。</string>
+    <plurals name="store_share_pasted_permanent">
+        <item quantity="other">連結指向 %1$s，%2$d 天後失效。下面的連結永久有效。</item>
+    </plurals>
+    <plurals name="store_share_pasted">
+        <item quantity="other">連結指向 %1$s，%2$d 天後失效。</item>
+    </plurals>
+    <string name="store_share_permanent">永久有效：整個檔案都在圖片裡。</string>
+    <string name="store_share_code">分享 QR 碼</string>
+    <string name="store_share_link">分享連結</string>
+    <string name="store_copied">已複製</string>
+    <string name="store_copy_link">複製連結</string>
+    <string name="store_share_subject">%1$s 小工具</string>
+    <string name="store_share_code_clip">%1$s QR 碼</string>
+    <string name="store_share_chooser">分享 %1$s</string>
+    <string name="store_in_store">上架商店</string>
+    <string name="store_issue_info">在 github.com/%1$s 上提一個 issue；審核通過後，任何人都能安裝。</string>
+    <string name="store_pr_info">或者讓你的 AI 代理提交 pull request，它還能附上預覽圖：</string>
+    <string name="store_create_pr">讓 AI 代理建立 pull request</string>
+    <string name="store_open_issue">提交 GitHub issue</string>
+    <string name="store_no_browser">沒有瀏覽器能開啟 %1$s</string>
+    <string name="store_issue_uploads">把它公開上傳到 %1$s 以供審核</string>
+    <string name="store_upload_failed">✗ 無法上傳：%1$s</string>
+
+    <string name="store_pin_title">加到主畫面？</string>
+    <string name="store_pin_from">來自 %1$s</string>
+    <string name="store_cancel">取消</string>
+    <string name="store_add">新增</string>
+
+    <string name="store_theme_title">社群主題</string>
+    <plurals name="store_theme_search">
+        <item quantity="other">搜尋 %1$d 個主題</item>
+    </plurals>
+    <string name="store_theme_header">由社群製作，列於 omarchy.org/themes · 從 GitHub 安裝</string>
+    <string name="store_theme_sort">排序</string>
+    <string name="store_theme_sort_listed">預設順序</string>
+    <string name="store_theme_sort_newest">最新</string>
+    <string name="store_theme_sort_rating">評分</string>
+    <string name="store_theme_in_use">✓ 使用中</string>
+    <string name="store_theme_light">淺色</string>
+    <string name="store_theme_dark">深色</string>
+    <plurals name="store_theme_wallpapers">
+        <item quantity="other">%d 張桌布</item>
+    </plurals>
+    <string name="store_theme_use">使用</string>
+    <string name="store_theme_github">GitHub</string>
+    <string name="store_theme_install_message">來自 %1$s。Linux 會獲得它的顏色和桌布，但不包括它的指令碼和終端機設定。</string>
+    <string name="store_theme_install_message_replaces">來自 %1$s。Linux 會獲得它的顏色和桌布，但不包括它的指令碼和終端機設定。\n\n它會取代你的 %2$s。</string>
+    <string name="store_theme_install_message_over">來自 %1$s。Linux 會獲得它的顏色和桌布，但不包括它的指令碼和終端機設定。\n\n它會覆蓋 Omarchy 的 %2$s；移除它即可還原。</string>
+    <string name="store_theme_installing">正在安裝 %1$s… %2$d MB</string>
+    <string name="store_theme_catalog_failed">無法載入 omarchy.org/themes：%1$s</string>
+    <string name="store_theme_page_changed">頁面已改變，無法讀取</string>
+    <string name="store_theme_not_github">不是 GitHub 儲存庫：%1$s</string>
+    <string name="store_theme_not_on_github">%1$s 不在 GitHub 上</string>
+    <string name="store_theme_no_colors">它沒有 colors.toml 或 alacritty.toml</string>
+    <string name="store_theme_cant_move">無法把主題移到目標位置</string>
+    <string name="store_panels_title">面板商店</string>
+    <string name="store_panel_gesture_title">用什麼手勢開啟 %1$s</string>
+    <string name="store_panel_instead">取代 %1$s</string>
+    <string name="store_panel_not_now">以後再說</string>
+    <string name="store_panel_on">✓ 透過%1$s開啟</string>
+    <string name="store_panel_pick">選擇手勢</string>
+</resources>

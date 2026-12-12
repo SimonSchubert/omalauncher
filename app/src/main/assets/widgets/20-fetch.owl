@@ -3,7 +3,7 @@ widget "fetch" {
   order: 2
   size: 3x3
   minSize: 2x2
-  meta { description: "Your phone at a glance, fastfetch style, with or without Linux: CPU, memory, storage, battery and theme, plus Arch's packages once Linux is installed. Tap it for every detail"; version: "1.12"; license: "MIT"; category: "system"; owl: 27 }
+  meta { description: "Your phone at a glance, fastfetch style, with or without Linux: CPU, memory, storage, battery and theme, plus Arch's packages once Linux is installed. Tap it for every detail"; version: "1.13"; license: "MIT"; category: "system"; owl: 27 }
 
   // What it says, in the phone's language where it has a set. Words fastfetch and Linux use as names (os, host,
   // kernel, cpu, shell) stay as they are. Android's battery words come in English, so a set names them itself.
@@ -114,6 +114,24 @@ widget "fetch" {
         "charging": "充电中", "plugged in": "已接电源", "on battery": "电池供电", "good": "良好",
         "overheating": "过热", "dead": "损坏", "over voltage": "过压", "cold": "过冷",
         "failing": "故障", "wireless": "无线", "dock": "底座"
+      }, w, w)
+    }
+    zht {
+      uptime: "運作時間"; packages: "套件"; display: "螢幕"; theme: "主題"; memory: "記憶體"; disk: "磁碟"
+      battery: "電池"; apps: "應用程式"; byDefault: "預設"; phone: "手機"; device: "裝置"; hardware: "硬體"
+      network: "網路"; launcher: "啟動器"; security: "安全性更新"; build: "版本號碼"; locale: "語言"; cores: "核心"
+      storage: "儲存空間"; speed: "網路速度"; received: "接收"; sent: "傳送"; mobile: "行動數據"
+      level: "電量"; temperature: "溫度"; voltage: "電壓"; health: "健康度"; cycles: "循環次數"
+      technology: "類型"; version: "版本"; explicit: "手動安裝"; upgraded: "上次升級"; never: "從未"
+      unknown: "未知"; installLinux: "安裝 linux"
+      notInstalled: "未安裝。arch linux arm 為啟動器帶來終端機、AI 代理和 pacman。"
+      upTo: ghz => " · 最高 ${ghz} GHz"
+      androidApps: n => "${n} 個 android 應用程式"
+      appCount: n => "${n} 個應用程式"
+      word: w => get({
+        "charging": "充電中", "plugged in": "已接電源", "on battery": "電池供電", "good": "良好",
+        "overheating": "過熱", "dead": "損壞", "over voltage": "電壓過高", "cold": "過冷",
+        "failing": "故障", "wireless": "無線", "dock": "底座"
       }, w, w)
     }
     ru {

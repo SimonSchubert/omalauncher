@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="linux_stage_download">下載 arch linux</string>
+    <string name="linux_stage_extract">解壓縮系統</string>
+    <string name="linux_stage_configure">設定 pacman</string>
+    <string name="linux_stage_packages">安裝 omarchy 的應用程式</string>
+    <string name="linux_stage_agents">安裝程式開發代理</string>
+    <string name="linux_stage_agents_named">安裝 %1$s</string>
+
+    <string name="linux_step_download">下載 Arch Linux ARM</string>
+    <string name="linux_step_configure">設定系統</string>
+    <string name="linux_step_forks">檢查程式能否啟動</string>
+    <string name="linux_step_keyring">初始化 pacman 金鑰圈</string>
+    <string name="linux_step_no_kernel">移除核心套件</string>
+    <string name="linux_step_packages">安裝套件</string>
+    <string name="linux_step_keymap">編譯鍵盤對應表</string>
+    <string name="linux_step_cliamp">安裝 cliamp</string>
+    <string name="linux_step_agent">安裝 %1$s</string>
+    <string name="linux_step_downloaded">%1$d / %2$d MB</string>
+    <string name="linux_step_downloaded_unknown">%1$d MB</string>
+    <string name="linux_step_extract_start">正在開始</string>
+    <plurals name="linux_step_extracted">
+        <item quantity="other">%d 個檔案</item>
+    </plurals>
+
+    <string name="linux_log_retrying">%1$s；正在重試（第 %2$d 次，共 %3$d 次）</string>
+    <string name="linux_log_step_failed">%1$s 失敗：%2$s；可在設定中重試</string>
+    <string name="linux_log_agent_failed">%1$s 沒有安裝成功；請在 設定 › 程式開發代理 中重試</string>
+
+    <string name="linux_error_no_space">空間不足：Linux 需要 %1$s 可用空間，手機只有 %2$s；清理一些空間後再試</string>
+    <string name="linux_error_out_of_space">手機空間用完了；Linux 需要約 %1$s 可用空間；清理一些空間後再試</string>
+    <string name="linux_error_http">下載失敗：HTTP %1$d</string>
+    <string name="linux_error_cut_short">下載中斷了；重試即可繼續</string>
+    <string name="linux_error_move_download">無法把下載的檔案移到目標位置</string>
+    <string name="linux_error_cant_run">Linux 無法在這裡執行指令（結束代碼 %1$d）</string>
+    <string name="linux_error_kernel">這部手機的核心不允許 Linux 程式啟動其他程式，所以安裝無法繼續。使用 4.14 核心的第三方 ROM 需要維護者加入核心提交 05b289263772；參見 github issue #105</string>
+    <string name="linux_error_command">`%1$s` 失敗（結束代碼 %2$d）</string>
+    <string name="linux_error_cliamp_mismatch">下載的 cliamp 與 %1$s 不符</string>
+    <string name="linux_error_cant_replace">無法取代 %1$s</string>
+
+    <string name="linux_job_installing">正在安裝</string>
+    <string name="linux_job_removing">正在移除</string>
+    <string name="linux_job_building">正在建置</string>
+    <string name="linux_job_updating">正在更新</string>
+    <string name="linux_job_waiting">正在等待</string>
+    <string name="linux_job_checking">正在檢測</string>
+    <string name="linux_job_working">%1$s…</string>
+
+    <string name="linux_updates_unreachable">無法連線到鏡像站</string>
+
+    <string name="linux_agent_claude">Anthropic 的程式開發代理</string>
+    <string name="linux_agent_opencode">開放原始碼 AI 代理，支援任意模型供應商</string>
+    <string name="linux_agent_codex">OpenAI 的程式開發代理</string>
+    <string name="linux_agent_grok">xAI 的程式開發代理</string>
+    <string name="linux_agent_copilot">GitHub 的程式開發代理</string>
+    <string name="linux_agent_crush">Charm 的終端機 AI 代理</string>
+    <string name="linux_agent_cursor">Cursor 的終端機 AI 代理</string>
+    <string name="linux_agent_antigravity">Google 的 Gemini 程式開發代理</string>
+    <string name="linux_agent_pi">精簡、可擴充的程式開發代理</string>
+    <string name="linux_agent_hermes">Nous Research 的 AI 代理，約 2.5 GB</string>
+    <string name="linux_agent_omp">內建工具和外掛的 Pi</string>
+    <string name="linux_agent_ori">OpenRouter 的程式開發代理</string>
+    <string name="linux_agent_muse">Meta 的程式開發代理</string>
+    <string name="linux_agent_kimi">Moonshot AI 的程式開發代理</string>
+    <string name="linux_agent_qwen">阿里巴巴的 Qwen 程式開發代理</string>
+    <string name="linux_agent_mcode">MiniMax 的程式開發代理</string>
+    <string name="linux_agent_kiro">Amazon 的程式開發代理</string>
+    <string name="linux_agent_kilo">基於 OpenCode 的開放原始碼 AI 代理</string>
+    <string name="linux_agent_devin">Cognition 的程式開發代理</string>
+    <string name="linux_agent_amp">來自 ampcode.com 的程式開發代理</string>
+    <string name="linux_agent_commandcode">來自 commandcode.ai 的程式開發代理</string>
+
+    <string name="linux_welcome_title">把 omarchy 放上主畫面</string>
+    <string name="linux_welcome_body">Omarchy 的主題和桌布、你的 Android 應用程式，以及主畫面小工具。Arch Linux 再帶來終端機應用程式和程式開發代理，現在安裝，或之後在設定裡安裝都可以。</string>
+    <string name="linux_welcome_linux">linux</string>
+    <string name="linux_welcome_choice">同時安裝 Arch Linux</string>
+    <string name="linux_welcome_choice_detail">終端機應用程式、AI 代理、pacman · 下載約 1 GB，佔用 3 GB</string>
+    <string name="linux_welcome_start">開始</string>
+    <string name="linux_welcome_start_linux">開始並安裝 linux</string>
+    <string name="linux_welcome_start_hint">現在下載這個主題的桌布，並在背景下載 Omarchy 的其他主題（約 70 MB）。</string>
+    <string name="linux_welcome_start_linux_hint">Linux 要下載約 1 GB（最好連 Wi-Fi），佔用 3 GB 空間。它會在背景安裝，大約 10 到 20 分鐘；主畫面馬上就能用。</string>
+    <string name="linux_welcome_getting">正在取得 %1$s</string>
+    <string name="linux_welcome_theme_failed">主題沒有下載成功</string>
+    <string name="linux_welcome_wallpaper">下載它的桌布</string>
+    <string name="linux_welcome_skip">不要桌布，繼續</string>
+    <string name="linux_welcome_skip_hint">主題的顏色照樣生效。啟動器稍後會再試，你也可以在 設定 › 外觀 中下載。</string>
+
+    <string name="linux_agents_label">程式開發代理</string>
+    <string name="linux_agents_hint">選幾個隨 Linux 一起安裝。以後可以在設定裡新增或移除。</string>
+    <string name="linux_theme_label">主題</string>
+    <string name="linux_more_themes">更多主題 ›</string>
+
+    <string name="linux_progress_title">正在安裝 linux</string>
+    <string name="linux_progress_stopped">安裝已中止</string>
+    <string name="linux_try_again">重試</string>
+    <string name="linux_cancel_install">取消安裝</string>
+    <string name="linux_progress_background">可以先關掉這個頁面，繼續用啟動器；安裝會在背景繼續。</string>
+    <string name="linux_output">輸出</string>
+    <string name="linux_output_less">收起</string>
+    <string name="linux_output_more">展開</string>
+
+    <string name="linux_title">linux</string>
+    <string name="linux_removing">正在移除 linux…</string>
+    <string name="linux_offer_title">arch linux（可選）</string>
+    <string name="linux_offer_body">Linux 應用程式、終端機小工具、程式開發代理、pacman 和檔案。下載約 1 GB，佔用 3 GB 空間；在背景安裝。</string>
+    <string name="linux_install">安裝 linux</string>
+    <plurals name="linux_install_with_agents">
+        <item quantity="other">安裝 linux 和 %d 個 AI 代理</item>
+    </plurals>
+    <string name="linux_arch">arch linux</string>
+    <string name="linux_installed_size">已安裝 · %1$s</string>
+    <string name="linux_measuring">正在計算…</string>
+    <string name="linux_remove">移除 linux</string>
+    <string name="linux_remove_ask">移除 linux？</string>
+    <string name="linux_remove_body">會刪除 Linux 應用程式、程式開發代理、套件，以及 /root 中的所有內容，比如 Downloads。主題、桌布、小工具和主畫面都會保留。</string>
+    <string name="linux_remove_confirm">移除</string>
+    <string name="linux_cancel">取消</string>
+    <string name="linux_gpu_title">GPU 加速</string>
+    <string name="linux_gpu_on">已開啟 · %1$s · 對之後開啟的應用程式生效</string>
+    <string name="linux_gpu_off_failed">已關閉：系統更新後 GPU 沒有通過檢查</string>
+    <string name="linux_gpu_waiting">已開啟 · 等待檢查</string>
+    <string name="linux_gpu_failed">GPU 沒有通過檢查；應用程式繼續使用軟體算繪</string>
+    <string name="linux_gpu_offer">實驗性 · %1$s · 讓 OpenGL 和 Vulkan 應用程式及遊戲更快；終端機應用程式不受影響</string>
+    <string name="linux_retry">重試</string>
+    <string name="linux_gpu_turn_off">關閉</string>
+    <string name="linux_gpu_turn_on">開啟</string>
+    <string name="linux_cpu_pinning_title">快速系統呼叫</string>
+    <string name="linux_cpu_pinning_on">已開啟 · 讓 Linux 在一個高效能 CPU 核心上執行 · 對之後啟動的程式生效</string>
+    <string name="linux_cpu_pinning_off">已關閉 · 對之後啟動的程式生效</string>
+    <string name="linux_session_title">工作階段</string>
+    <string name="linux_session_running">執行中 · Linux 應用程式、終端機和 AI 代理可用</string>
+    <string name="linux_session_starting">正在啟動…</string>
+    <string name="linux_session_stopped">已停止 · 不執行也不刪除任何內容 · 重新啟動後仍保持停止</string>
+    <string name="linux_stop">停止</string>
+    <string name="linux_start">啟動</string>
+    <string name="linux_stop_ask">停止 linux？</string>
+    <string name="linux_stop_body">會關閉 Linux 應用程式、終端機和程式開發代理，並結束它們正在做的事。不會刪除任何內容。需要 Linux 的小工具和應用程式會一直等待，直到你在這裡重新啟動它。</string>
+    <string name="linux_stop_confirm">停止</string>
+
+    <string name="linux_notification_channel">Linux 工作階段</string>
+    <string name="linux_notify_channel">AI 代理和指令碼</string>
+    <string name="linux_notification_installing">正在安裝 Linux · %1$s</string>
+    <string name="linux_notification_installing_percent">正在安裝 Linux · %1$d%% · %2$s</string>
+    <string name="linux_notification_failed">Linux 安裝已中止 · 開啟 設定 › linux 重試</string>
+    <string name="linux_notification_removing">正在移除 Linux</string>
+    <string name="linux_notification_running">Linux 工作階段執行中</string>
+
+    <string name="share_in_saving">正在儲存到 linux…</string>
+    <string name="share_in_saved">已儲存到 ~/Downloads</string>
+    <string name="share_in_failed">無法儲存到 linux</string>
+    <string name="share_in_no_linux">linux 尚未設定</string>
+
+    <string name="packages_title">套件</string>
+    <string name="packages_search">搜尋套件</string>
+    <string name="packages_intro">透過 pacman 安裝 Arch Linux ARM 套件，透過 yay 安裝 AUR 套件。安裝時也會更新系統，所以可能要等一會兒。AUR 套件由使用者提交，並在裝置上建置：請先在 aur.archlinux.org 上檢視它的 PKGBUILD。</string>
+    <string name="packages_loading">正在載入…</string>
+    <string name="packages_searching">正在搜尋…</string>
+    <string name="packages_installed">已安裝（%1$d）</string>
+    <string name="packages_none">沒有相符的套件</string>
+    <plurals name="packages_results">
+        <item quantity="other">%d 個結果</item>
+    </plurals>
+    <string name="packages_required">必要</string>
+    <string name="packages_confirm">確認</string>
+    <string name="packages_remove">移除</string>
+    <string name="packages_install">安裝</string>
+
+    <string name="licenses_title">開放原始碼授權</string>
+    <string name="licenses_header">Omalauncher %1$s · © 2026 Simon Schubert\n\n它包含以下開放原始碼軟體。</string>
+    <string name="licenses_website">網站</string>
+    <string name="licenses_source">原始碼</string>
+    <string name="licenses_use_proot">執行可選的 Linux 系統</string>
+    <string name="licenses_use_talloc">PRoot 使用的記憶體分配器</string>
+    <string name="licenses_use_shmem">PRoot 的共用記憶體</string>
+    <string name="licenses_use_mesa">在可選的 Linux 系統中為 Adreno GPU 提供 OpenGL</string>
+    <string name="licenses_use_wayland">Mesa 附帶的通訊協定檔案</string>
+    <string name="licenses_use_omarchy">應用程式附帶、供首次執行使用的主題顏色</string>
+    <string name="licenses_use_nerd_fonts">符號字型</string>
+    <string name="licenses_use_weather_icons">符號字型中的天氣圖示</string>
+    <string name="licenses_use_mdi">符號字型中的圖示</string>
+    <string name="licenses_use_compose">使用者介面</string>
+    <string name="licenses_use_jetpack">activity、Compose 及其他 AndroidX 程式庫</string>
+    <string name="licenses_use_kotlin">語言執行階段</string>
+    <string name="licenses_use_commons_compress">解壓縮下載內容</string>
+    <string name="licenses_use_androidsvg">繪製 SVG 圖示</string>
+    <string name="licenses_use_zxing">繪製分享小工具用的 QR 碼</string>
+    <string name="licenses_use_json">讀寫 JSON</string>
+    <string name="licenses_use_ghostty">omaterminal 的引擎</string>
+    <string name="licenses_use_ghostty_part">omaterminal 引擎的一部分</string>
+
+    <string name="link_title">連線裝置</string>
+    <string name="link_ask">%1$s 想連線到此裝置</string>
+    <string name="link_what">連線後，在 linux 執行期間，它可以透過網路列出、新增、修改和刪除你的小工具，並同步小工具及其數值、主題和背景。不會碰此裝置上的其他東西。</string>
+    <string name="link_compare">只有 %1$s 顯示這個代碼時才連線：</string>
+    <string name="link_confirm">連線</string>
+    <string name="link_done">已連線。兩者在同一網路時，%1$s 幾秒內就能找到此裝置。</string>
+    <string name="link_close">關閉</string>
+    <string name="link_unreadable">無法讀取這個代碼。顯示一個新的：在 omarchy 中，列上的 omalauncher、devices、connect a device。</string>
+    <string name="link_needs_linux">連線裝置需要 linux：先在設定中安裝，再重新掃描代碼。</string>
+    <string name="link_computers_title">已連線的裝置</string>
+    <string name="link_computers_none">無 · 從 omarchy 連線</string>
+    <string name="link_computers_listening">可透過網路存取 · 連接埠 %1$d</string>
+    <string name="link_computers_waiting">暫不可存取 · 由 linux 啟動</string>
+    <string name="link_unlink">中斷連線</string>
+    <string name="link_computers_about">讓你的裝置上的小工具及其數值、主題和背景保持一致。已連線的裝置可以在 linux 執行時變更此裝置的小工具、主題和背景。僅此而已。</string>
+    <string name="link_computers_how">連線裝置</string>
+    <string name="link_computers_how_body">另一部手機：在這裡顯示代碼，並用那部手機的相機掃描。omarchy：輕觸列上的 omalauncher，再輕觸 devices，然後 connect a device，用此裝置的相機掃描那個代碼。兩者需在同一網路。</string>
+    <plurals name="link_computers_count">
+        <item quantity="other">已連線 %1$d 部</item>
+    </plurals>
+    <string name="link_sync_theme">主題</string>
+    <string name="link_sync_background">背景</string>
+    <string name="link_sync_on">同步</string>
+    <string name="link_sync_off">關</string>
+    <string name="link_sync_widgets">小工具</string>
+    <plurals name="link_sync_widgets_count">
+        <item quantity="other">同步 %1$d 個</item>
+    </plurals>
+    <string name="link_show_code">顯示代碼</string>
+    <string name="link_code_making">正在產生代碼…</string>
+    <string name="link_code_scan">用另一部裝置的相機掃描；對方會詢問。只有顯示以下代碼時才連線：</string>
+    <string name="link_code_waiting">正在等待裝置…</string>
+    <string name="link_code_done">已連線 %1$s。</string>
+    <string name="link_code_failed">沒有裝置連線。請重試：兩者都需要 linux 並在同一網路。</string>
+    <string name="link_device_asking">正在詢問同步內容…</string>
+    <string name="link_pause">暫停</string>
+    <string name="link_resume">恢復</string>
+    <string name="link_paused">已暫停。恢復之前，任何裝置都無法存取此裝置，它也不跟隨任何裝置。</string>
+    <string name="link_activity">活動</string>
+    <string name="link_activity_none">暫無</string>
+</resources>

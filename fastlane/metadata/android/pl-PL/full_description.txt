@@ -29,7 +29,7 @@ SKRÓTY KLAWISZOWE
 Z klawiaturą sprzętową: Super+T otwiera terminal, Super+D szufladę aplikacji, Super+1 do 9 przełączają strony, a Super+W zamyka okno.
 
 JĘZYKI
-English, Bahasa Indonesia, Español, Português, Deutsch, 简体中文, Русский, 日本語, Українська, Français, Türkçe, Italiano, Tiếng Việt, العربية, فارسی, 한국어 i Polski.
+English, Bahasa Indonesia, Español, Português, Deutsch, 简体中文, 繁體中文, Русский, 日本語, Українська, Français, Türkçe, Italiano, Tiếng Việt, العربية, فارسی, 한국어 i Polski.
 
 PRYWATNOŚĆ
 Bez konta, bez reklam, bez śledzenia. Omalauncher łączy się z internetem tylko po to, by pobrać motywy, widżety, pogodę i, jeśli zechcesz, Linuksa i jego pakiety.

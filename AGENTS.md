@@ -77,7 +77,7 @@ These are what CI runs (`.github/workflows/ci.yml`), apart from
   the app for JVM 11, so an inline owl function fails the app build
   (`INLINE_FROM_HIGHER_PLATFORM`). Write a plain method instead.
 - **UI text goes in `res/values/strings_<area>.xml`**, with a translation in
-  every `values-*` folder (ar, de, es, fa, fr, in, it, ja, ko, pl, pt, ru, tr, uk, vi, zh). `HardcodedTextTest` fails on
+  every `values-*` folder (ar, de, es, fa, fr, in, it, ja, ko, pl, pt, ru, tr, uk, vi, zh, and b+zh+Hant for Traditional Chinese). `HardcodedTextTest` fails on
   literal text in UI calls. German is lower case wherever the English is, and
   casual (du). `scripts/add-string.py <area> <key> en=... de=... ...` adds
   one string to all of them in one call and checks placeholders and German
