@@ -214,6 +214,13 @@ class Shortcuts(
         page: Int,
     ) = add(Shortcut("linux:" + app.id, page, app.name, linux = app))
 
+    fun removeLinux(id: String) {
+        val key = "linux:$id"
+        if (items.none { it.key == key }) return
+        layout.remove(key)
+        remove(key)
+    }
+
     fun addAndroidShortcut(
         shortcut: AndroidShortcut,
         page: Int,

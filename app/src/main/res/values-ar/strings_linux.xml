@@ -308,4 +308,7 @@
     <string name="link_paused">متوقف مؤقتا. لا يصل أي جهاز إلى هذا الجهاز ولا يتبع هو أي جهاز حتى تستأنف.</string>
     <string name="link_activity">النشاط</string>
     <string name="link_activity_none">لا شيء بعد</string>
+    <string name="linux_app_removes_package">يحذف الحزمة ⁨%1$s⁩ وما كانت تحتاجه وحدها.</string>
+    <string name="linux_app_deletes_file">يحذف ⁨%1$s⁩.</string>
+    <string name="linux_app_uninstall_failed">تعذر إلغاء تثبيت ⁨%1$s⁩</string>
 </resources>

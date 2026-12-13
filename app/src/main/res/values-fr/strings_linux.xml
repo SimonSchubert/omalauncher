@@ -238,4 +238,7 @@
     <string name="link_paused">en pause. aucun appareil n\'atteint celui-ci et il n\'en suit aucun tant que tu ne reprends pas.</string>
     <string name="link_activity">activité</string>
     <string name="link_activity_none">rien pour l\'instant</string>
+    <string name="linux_app_removes_package">Supprime le paquet %1$s et ce dont lui seul avait besoin.</string>
+    <string name="linux_app_deletes_file">Supprime %1$s.</string>
+    <string name="linux_app_uninstall_failed">impossible de désinstaller %1$s</string>
 </resources>

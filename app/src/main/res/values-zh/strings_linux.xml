@@ -229,4 +229,7 @@
     <string name="link_paused">已暂停。恢复之前，任何设备都无法访问此设备，它也不跟随任何设备。</string>
     <string name="link_activity">活动</string>
     <string name="link_activity_none">暂无</string>
+    <string name="linux_app_removes_package">会移除软件包 %1$s 以及只有它需要的内容。</string>
+    <string name="linux_app_deletes_file">会删除 %1$s。</string>
+    <string name="linux_app_uninstall_failed">无法卸载 %1$s</string>
 </resources>

@@ -298,4 +298,7 @@
     <string name="link_paused">wstrzymano. żadne urządzenie nie łączy się z tym, a to nie śledzi żadnego, dopóki nie wznowisz.</string>
     <string name="link_activity">aktywność</string>
     <string name="link_activity_none">jeszcze nic</string>
+    <string name="linux_app_removes_package">Usuwa pakiet %1$s i to, co było potrzebne tylko jemu.</string>
+    <string name="linux_app_deletes_file">Usuwa %1$s.</string>
+    <string name="linux_app_uninstall_failed">nie udało się odinstalować %1$s</string>
 </resources>

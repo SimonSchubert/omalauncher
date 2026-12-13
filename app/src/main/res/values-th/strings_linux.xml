@@ -213,4 +213,7 @@
     <string name="link_paused">หยุดชั่วคราวอยู่ ไม่มีอุปกรณ์ใดเข้าถึงเครื่องนี้ และเครื่องนี้จะไม่ซิงค์ตามเครื่องใดจนกว่าคุณจะให้ทำต่อ</string>
     <string name="link_activity">กิจกรรม</string>
     <string name="link_activity_none">ยังไม่มี</string>
+    <string name="linux_app_removes_package">นำแพ็กเกจ %1$s และสิ่งที่มีเพียงแพ็กเกจนี้ต้องใช้ออก</string>
+    <string name="linux_app_deletes_file">ลบ %1$s</string>
+    <string name="linux_app_uninstall_failed">ถอนการติดตั้ง %1$s ไม่ได้</string>
 </resources>

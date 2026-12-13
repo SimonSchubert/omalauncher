@@ -181,6 +181,7 @@ private fun DesktopScreen(
                     runtime.androidApps.openInfo(app)
                 },
                 uninstall = { app -> runtime.androidApps.uninstall(app) },
+                uninstallLinux = { app, removal -> state.uninstalling = app to removal },
                 remove = { shortcut ->
                     runtime.androidApps.remove(shortcut)
                     runtime.widgets.shortcuts.removeAndroidShortcut(shortcut)
@@ -358,6 +359,12 @@ private fun ThemesOverlay(
             onReview = { path -> state.withAgent(runtime, "Review widget") { reviewSharedWidgetCommand(it, path) } },
             onDismiss = { state.shared = null },
         )
+    }
+    state.uninstalling?.let { (app, removal) ->
+        UninstallLinuxDialog(app, removal, onDismiss = { state.uninstalling = null }) {
+            state.uninstalling = null
+            runtime.uninstall(app, removal)
+        }
     }
     state.sharing?.let { spec ->
         ShareWidgetScreen(

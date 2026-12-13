@@ -234,4 +234,7 @@
     <string name="link_paused">pausiert. kein gerät erreicht dieses und es folgt keinem, bis du fortsetzt.</string>
     <string name="link_activity">aktivität</string>
     <string name="link_activity_none">noch nichts</string>
+    <string name="linux_app_removes_package">Entfernt das Paket %1$s und alles, was nur dafür nötig war.</string>
+    <string name="linux_app_deletes_file">Löscht %1$s.</string>
+    <string name="linux_app_uninstall_failed">%1$s konnte nicht deinstalliert werden</string>
 </resources>

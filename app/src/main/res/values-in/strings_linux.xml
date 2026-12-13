@@ -229,4 +229,7 @@
     <string name="link_paused">dijeda. tidak ada perangkat yang bisa menjangkau perangkat ini dan perangkat ini tidak mengikuti yang lain sampai kamu melanjutkan.</string>
     <string name="link_activity">aktivitas</string>
     <string name="link_activity_none">belum ada</string>
+    <string name="linux_app_removes_package">Menghapus paket %1$s dan semua yang hanya dibutuhkannya.</string>
+    <string name="linux_app_deletes_file">Menghapus %1$s.</string>
+    <string name="linux_app_uninstall_failed">gagal menguninstal %1$s</string>
 </resources>

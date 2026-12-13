@@ -169,7 +169,7 @@ class Bootstrap(
             },
             Step("packages-2", Stage.Packages, R.string.linux_step_packages, network = true) {
                 try {
-                    guest(pacmanInstall(PACKAGES, refresh = true))
+                    guest(pacmanInstall(if (journal.ranAny("packages-")) pacman.withoutRemoved(PACKAGES) else PACKAGES, refresh = true))
                 } catch (e: IllegalStateException) {
                     if (Mirrors.downloadFailed(log.toList())) {
                         Mirrors.rotate(proot.rootfs, log.toList())

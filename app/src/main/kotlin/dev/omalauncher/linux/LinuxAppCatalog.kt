@@ -29,6 +29,11 @@ class LinuxAppCatalog(
 
     val masks = mutableStateMapOf<String, ImageBitmap>()
 
+    var removals by mutableStateOf(emptyMap<String, AppRemoval>())
+        private set
+
+    private val appRemovals = AppRemovals(proot.rootfs, proot.applications)
+
     private val iconNames = HashMap<String, String>()
 
     var listed by mutableStateOf(false)
@@ -38,7 +43,12 @@ class LinuxAppCatalog(
     suspend fun refresh() = refreshing.withLock { rescan() }
 
     private suspend fun rescan() {
-        val loaded = withContext(Dispatchers.IO) { loadLinuxApps(proot) }
+        val (loaded, removable) =
+            withContext(Dispatchers.IO) {
+                val found = loadLinuxApps(proot.rootfs, proot.applications)
+                found to appRemovals.of(found)
+            }
+        removals = removable
         if (loaded != apps.toList()) {
             apps.clear()
             apps += loaded
@@ -73,6 +83,7 @@ class LinuxAppCatalog(
 
     fun clear() {
         apps.clear()
+        removals = emptyMap()
         icons.clear()
         masks.clear()
         iconNames.clear()

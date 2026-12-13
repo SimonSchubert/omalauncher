@@ -24,6 +24,14 @@ data class Package(
     val installed: Boolean,
 )
 
+private val OPTIONAL_PACKAGES = setOf("btop")
+
+/** `-Rns base` would take pacman and bash with it; pacman refuses to remove what something else requires. */
+val PROTECTED_PACKAGES = CORE_PACKAGES - OPTIONAL_PACKAGES + setOf("base", "archlinuxarm-keyring")
+
+/** The local database names a package's directory `name-pkgver-pkgrel`, where neither version part may contain a dash. */
+internal fun packageName(dir: String) = dir.substringBeforeLast('-').substringBeforeLast('-')
+
 class Pacman(
     private val context: Context,
     private val proot: Proot,
@@ -33,9 +41,6 @@ class Pacman(
     val states = mutableStateMapOf<String, JobState>()
 
     val revision = mutableIntStateOf(0)
-
-    /** `-Rns base` would take pacman and bash with it; pacman refuses to remove what something else requires. */
-    val core = CORE_PACKAGES + setOf("base", "archlinuxarm-keyring")
 
     private val localDb = File(proot.rootfs, "var/lib/pacman/local")
 
@@ -88,14 +93,12 @@ class Pacman(
         return results
     }
 
-    /**
-     * Every installed package's name, from the local database's directory names:
-     * `name-pkgver-pkgrel`, where neither version part may contain a dash.
-     */
     private suspend fun localNames(): Set<String> =
         withContext(Dispatchers.IO) {
-            localDb.list().orEmpty().mapTo(HashSet()) { it.substringBeforeLast('-').substringBeforeLast('-') }
+            localDb.list().orEmpty().mapTo(HashSet(), ::packageName)
         }
+
+    suspend fun withoutRemoved(packages: List<String>): List<String> = localNames().let { local -> packages.filter { it !in OPTIONAL_PACKAGES || it in local } }
 
     suspend fun installed(): List<Package> = withContext(Dispatchers.IO) { installedIn(localDb) }
 

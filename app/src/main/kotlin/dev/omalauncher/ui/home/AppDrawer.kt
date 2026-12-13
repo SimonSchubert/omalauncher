@@ -72,6 +72,7 @@ import dev.omalauncher.ui.LauncherStyle
 import dev.omalauncher.ui.Mono
 import dev.omalauncher.ui.Palette
 import dev.omalauncher.ui.TextSize
+import dev.omalauncher.linux.AppRemoval
 import dev.omalauncher.ui.leavesUpDown
 
 internal sealed interface AppHit {
@@ -88,6 +89,7 @@ internal sealed interface AppHit {
 
     data class Linux(
         val app: LinuxApp,
+        val removal: AppRemoval? = null,
     ) : AppHit {
         override val key get() = "l:" + app.id
         override val label get() = app.name
@@ -133,8 +135,10 @@ internal sealed interface AppHit {
     }
 }
 
+internal fun linuxHits(runtime: Runtime): List<AppHit.Linux> = runtime.linuxApps.let { linux -> linux.apps.map { AppHit.Linux(it, linux.removals[it.id]) } }
+
 internal fun allApps(runtime: Runtime): List<AppHit> =
-    runtime.widgets.apps().map { AppHit.Owl(it) } + runtime.linuxApps.apps.map { AppHit.Linux(it) } + runtime.androidApps.apps.map { AppHit.Android(it) } +
+    runtime.widgets.apps().map { AppHit.Owl(it) } + linuxHits(runtime) + runtime.androidApps.apps.map { AppHit.Android(it) } +
         runtime.androidApps.shortcuts.map { AppHit.Shortcut(it) }
 
 internal class AppHandlers(
@@ -142,6 +146,7 @@ internal class AppHandlers(
     val pin: (AppHit) -> Unit,
     val info: (AndroidApp) -> Unit,
     val uninstall: (AndroidApp) -> Unit,
+    val uninstallLinux: (LinuxApp, AppRemoval) -> Unit,
     val remove: (AndroidShortcut) -> Unit,
     val shortcuts: (AndroidApp) -> ShortcutMenu,
     val edit: (WidgetSpec) -> Unit,
@@ -171,7 +176,15 @@ internal val AppHit.profileKind: String?
 
 internal fun AppHit.actionWords(voice: Boolean = true): List<String> =
     when (this) {
-        is AppHit.Linux -> listOf("pin")
+        is AppHit.Linux ->
+            listOfNotNull(
+                "pin",
+                when (removal) {
+                    null -> null
+                    is AppRemoval.Entry -> "remove"
+                    is AppRemoval.Package, is AppRemoval.Program -> "uninstall"
+                },
+            )
         is AppHit.Owl -> listOfNotNull("pin", "edit", if (voice) "voice" else null, "share", "remove")
         is AppHit.Android -> listOfNotNull("pin", "info", if (app.system) null else "uninstall")
         is AppHit.Shortcut -> listOf("pin", "remove")
@@ -187,11 +200,17 @@ internal fun AppHit.act(
     when (word) {
         "pin" -> handlers.pin(this)
         "info" -> (this as? AppHit.Android)?.let { handlers.info(it.app) }
-        "uninstall" -> (this as? AppHit.Android)?.let { handlers.uninstall(it.app) }
+        "uninstall" ->
+            when (this) {
+                is AppHit.Android -> handlers.uninstall(app)
+                is AppHit.Linux -> removal?.let { handlers.uninstallLinux(app, it) }
+                else -> {}
+            }
         "remove" ->
             when (this) {
                 is AppHit.Shortcut -> handlers.remove(shortcut)
                 is AppHit.Owl -> handlers.removeOwl(spec)
+                is AppHit.Linux -> removal?.let { handlers.uninstallLinux(app, it) }
                 else -> {}
             }
         "edit" -> (this as? AppHit.Owl)?.let { handlers.edit(it.spec) }
@@ -332,7 +351,7 @@ internal fun recentApps(
             when (key.substringBefore(':')) {
                 "a" -> android.byKey[id]?.let(AppHit::Android)
                 "s" -> android.shortcuts.lastOrNull { it.key == id }?.let(AppHit::Shortcut)
-                "l" -> runtime.linuxApps.apps.lastOrNull { it.id == id }?.let(AppHit::Linux)
+                "l" -> runtime.linuxApps.apps.lastOrNull { it.id == id }?.let { AppHit.Linux(it, runtime.linuxApps.removals[id]) }
                 "o" -> owl.lastOrNull { it.file.name == id }?.let(AppHit::Owl)
                 else -> null
             }

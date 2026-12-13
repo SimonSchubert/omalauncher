@@ -26,6 +26,8 @@ class StepJournal(
 
     operator fun contains(id: String) = id in done
 
+    fun ranAny(prefix: String) = done.any { it.startsWith(prefix) }
+
     fun mark(id: String) {
         if (done.add(id)) save()
     }

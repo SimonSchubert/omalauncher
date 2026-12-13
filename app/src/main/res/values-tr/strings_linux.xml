@@ -233,4 +233,7 @@
     <string name="link_paused">duraklatıldı. sen sürdürene kadar hiçbir cihaz buna ulaşamaz ve bu cihaz hiçbirini izlemez.</string>
     <string name="link_activity">etkinlik</string>
     <string name="link_activity_none">henüz yok</string>
+    <string name="linux_app_removes_package">%1$s paketini ve yalnızca onun gerektirdiklerini kaldırır.</string>
+    <string name="linux_app_deletes_file">%1$s dosyasını siler.</string>
+    <string name="linux_app_uninstall_failed">%1$s kaldırılamadı</string>
 </resources>

@@ -228,4 +228,7 @@
     <string name="link_paused">一時停止中。再開するまで、どのデバイスもこのデバイスに接続できず、このデバイスも他のデバイスに従いません。</string>
     <string name="link_activity">アクティビティ</string>
     <string name="link_activity_none">まだありません</string>
+    <string name="linux_app_removes_package">パッケージ %1$s と、それだけが必要としていたものを削除します。</string>
+    <string name="linux_app_deletes_file">%1$s を削除します。</string>
+    <string name="linux_app_uninstall_failed">%1$s をアンインストールできませんでした</string>
 </resources>

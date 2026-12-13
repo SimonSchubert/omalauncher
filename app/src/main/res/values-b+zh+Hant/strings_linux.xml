@@ -228,4 +228,7 @@
     <string name="link_paused">已暫停。恢復之前，任何裝置都無法存取此裝置，它也不跟隨任何裝置。</string>
     <string name="link_activity">活動</string>
     <string name="link_activity_none">暫無</string>
+    <string name="linux_app_removes_package">會移除套件 %1$s 以及只有它需要的內容。</string>
+    <string name="linux_app_deletes_file">會刪除 %1$s。</string>
+    <string name="linux_app_uninstall_failed">無法解除安裝 %1$s</string>
 </resources>

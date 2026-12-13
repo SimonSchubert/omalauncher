@@ -288,4 +288,10 @@
     <string name="link_paused">paused. no device reaches this one and it follows none until you resume.</string>
     <string name="link_activity">activity</string>
     <string name="link_activity_none">nothing yet</string>
+    <!-- %1$s: a pacman package name, like btop. -->
+    <string name="linux_app_removes_package">Removes the package %1$s and whatever only it needed.</string>
+    <!-- %1$s: a path in Linux, like /usr/local/bin/cliamp. -->
+    <string name="linux_app_deletes_file">Deletes %1$s.</string>
+    <!-- A toast. %1$s: the app, like btop. -->
+    <string name="linux_app_uninstall_failed">couldn\'t uninstall %1$s</string>
 </resources>
