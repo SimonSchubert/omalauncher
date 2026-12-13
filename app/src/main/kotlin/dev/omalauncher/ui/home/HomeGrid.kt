@@ -188,7 +188,7 @@ internal data class GridPad(
 
 internal fun IntRect.has(p: Offset) = p.x >= left && p.x < right && p.y >= top && p.y < bottom
 
-private data class Edges(
+internal data class Edges(
     val left: Boolean,
     val top: Boolean,
     val right: Boolean,
@@ -198,7 +198,7 @@ private data class Edges(
 }
 
 /** Android's back gesture claims the outermost strip of the screen's side edges. */
-private fun edgesAt(
+internal fun edgesAt(
     rect: IntRect,
     p: Offset,
     grab: Int,
@@ -211,7 +211,7 @@ private fun edgesAt(
     return Edges(
         left = inY && p.x > rect.left - grab && p.x < rect.left + gx,
         top = inX && p.y > rect.top - grab && p.y < rect.top + gy,
-        right = inY && p.x < rect.right + grab && p.x > rect.right - gx,
+        right = inY && p.x <= rect.right + grab && p.x > rect.right - gx,
         bottom = inX && p.y < rect.bottom + grab && p.y > rect.bottom - gy,
     )
 }

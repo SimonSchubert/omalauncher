@@ -56,6 +56,7 @@ import dev.omalauncher.widgets.market.Share
 import dev.omalauncher.storage.LauncherData
 import dev.omalauncher.system.AppLanguage
 import dev.omalauncher.widgets.Screen
+import dev.omalauncher.widgets.shouldSaveConfiguredWidget
 
 class MainActivity : ComponentActivity() {
     private val runtime get() = (application as App).runtime
@@ -91,7 +92,11 @@ class MainActivity : ComponentActivity() {
             val id = pendingAndroidWidgetId ?: return@registerForActivityResult
             Log.d(ANDROID_WIDGET_TAG, "configure result id=$id result=${result.resultCode}")
             val info = AppWidgetManager.getInstance(this).getAppWidgetInfo(id)
-            val saveAttempted = result.resultCode == RESULT_OK
+            val saveAttempted = shouldSaveConfiguredWidget(
+                result.resultCode,
+                pendingAndroidWidgetProvider?.packageName,
+                info?.provider?.packageName,
+            )
             val saved = if (saveAttempted) saveAndroidWidget(id) else false
             if (!saveAttempted) runtime.widgets.androidWidgets.remove(id)
             pendingAndroidWidgetId = null

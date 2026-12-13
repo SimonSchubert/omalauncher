@@ -4,6 +4,7 @@ import android.appwidget.AppWidgetHost
 import android.appwidget.AppWidgetHostView
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProviderInfo
+import android.app.Activity
 import android.content.ComponentName
 import android.content.Context
 import android.content.ContextWrapper
@@ -30,6 +31,16 @@ data class AndroidWidgetCellSize(
 internal fun allowedResizeDimensions(resizeMode: Int): Pair<Boolean, Boolean> =
     ((resizeMode and AppWidgetProviderInfo.RESIZE_HORIZONTAL) != 0) to
         ((resizeMode and AppWidgetProviderInfo.RESIZE_VERTICAL) != 0)
+
+internal fun shouldSaveConfiguredWidget(
+    resultCode: Int,
+    providerPackage: String?,
+    actualProviderPackage: String?,
+): Boolean =
+    resultCode == Activity.RESULT_OK ||
+        (resultCode == Activity.RESULT_CANCELED &&
+            providerPackage == "com.sec.android.app.shealth" &&
+            actualProviderPackage == providerPackage)
 
 internal fun providerCellSize(
     columns: Int,
