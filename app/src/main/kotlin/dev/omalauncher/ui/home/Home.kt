@@ -242,7 +242,7 @@ fun HomeScreen(
         state.homeMoving = { pager.isScrollInProgress }
         state.barShift = { barShift(fullSlots, pager.currentPage + pager.currentPageOffsetFraction) }
     }
-    // Android passes the wallpaper offsets on to our live wallpaper.
+    // Android passes wallpaper offsets on to whichever live wallpaper is showing.
     val view = LocalView.current
     DisposableEffect(engine, view) {
         engine.view = view
@@ -254,10 +254,10 @@ fun HomeScreen(
             val last = pager.pageCount - 1
             val offset = if (last <= 0 || !LauncherStyle.parallax) 0.5f else ((pager.currentPage + pager.currentPageOffsetFraction) / last).coerceIn(0f, 1f)
             // A live wallpaper just picked starts out centered.
-            offset to runtime.themes.liveWallpaperActive
-        }.collect { (offset, live) ->
+            offset to runtime.themes.forwardsWallpaperOffsets
+        }.collect { (offset, forward) ->
             state.wallpaperOffset = offset
-            if (live) {
+            if (forward) {
                 view.windowToken?.let {
                     wallpapers.setWallpaperOffsetSteps(if (pager.pageCount > 1) 1f / (pager.pageCount - 1) else 1f, 1f)
                     wallpapers.setWallpaperOffsets(it, offset, 0.5f)

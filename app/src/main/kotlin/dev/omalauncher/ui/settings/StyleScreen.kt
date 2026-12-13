@@ -93,6 +93,7 @@ import dev.omalauncher.linux.LinuxState
 import dev.omalauncher.linux.TerminalFont
 import dev.omalauncher.linux.TerminalText
 import dev.omalauncher.terminal.TerminalLibrary
+import dev.omalauncher.theme.HomeWallpaper
 import dev.omalauncher.theme.OmarchyTheme
 import dev.omalauncher.theme.Setting
 import dev.omalauncher.theme.Style
@@ -172,7 +173,7 @@ fun StyleScreen(
                 },
                 onRemove = { removing = it },
             )
-            store.current?.let { BackgroundSection(store, it) }
+            store.current?.let { BackgroundSection(store, it, runtime.style) }
             Heading(R.string.style_home_screen)
             val style = runtime.style
             Flag(R.string.style_icons, R.string.style_monochrome, R.string.style_colored, style, Style.MONOCHROME_ICONS)
@@ -407,6 +408,7 @@ private fun ThemeSection(
 private fun BackgroundSection(
     store: ThemeStore,
     theme: OmarchyTheme,
+    style: StyleStore,
 ) {
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
@@ -458,6 +460,15 @@ private fun BackgroundSection(
             BasicText("[ ${stringResource(R.string.style_wallpaper_use)} ]", style = Mono.copy(color = Palette.accent))
         }
     }
+    Flag(R.string.style_system_wallpaper, R.string.style_shown, R.string.style_theme, style, Style.SYSTEM_WALLPAPER)
+    val wallpaperHint =
+        when (store.systemWallpaperHint) {
+            HomeWallpaper.Hint.OtherShown -> R.string.style_system_wallpaper_showing
+            HomeWallpaper.Hint.OtherCovered -> R.string.style_system_wallpaper_covered
+            HomeWallpaper.Hint.StaticStays -> R.string.style_system_wallpaper_static
+            null -> null
+        }
+    if (wallpaperHint != null) OptionHint(stringResource(wallpaperHint), Modifier.padding(bottom = 4.dp))
     removing?.let { file ->
         ConfirmDialog(
             stringResource(R.string.style_remove_background_title),

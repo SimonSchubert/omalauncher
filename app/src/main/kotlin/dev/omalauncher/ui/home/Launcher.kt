@@ -100,8 +100,8 @@ fun LauncherRoot(
 ) {
     state.bindScope()
     val ready = runtime.launcherReady
-    // With our live wallpaper active the window is transparent and Android draws the wallpaper behind it.
-    val showOwnBackground = !ready || !runtime.themes.liveWallpaperActive && runtime.themes.wallpaper == null
+    // With a live wallpaper showing through, the window is transparent and Android draws it behind the launcher.
+    val showOwnBackground = !ready || runtime.themes.drawsThemeImage && runtime.themes.wallpaper == null
     Box(
         Modifier
             .fillMaxSize()
@@ -128,7 +128,8 @@ private fun DesktopScreen(
         }
     }
 
-    if (!runtime.themes.liveWallpaperActive) {
+    LaunchedEffect(runtime.themes.drawsThemeImage, runtime.themes.background) { runtime.themes.syncWallpaperBitmap() }
+    if (runtime.themes.drawsThemeImage) {
         runtime.themes.wallpaper?.let { bmp ->
             Canvas(Modifier.fillMaxSize().graphicsLayer()) {
                 val src = wallpaperCrop(bmp.width, bmp.height, size.width.toInt(), size.height.toInt(), state.wallpaperOffset)
@@ -145,7 +146,8 @@ private fun DesktopScreen(
     if (!state.faceShowing) SystemBarFrames()
     val covered = remember(state) { { state.homeCovered || runtime.widgets.openScreen != null } }
     val backdrop = remember(runtime, state) { Backdrop({ runtime.themes.background }, { state.wallpaperOffset }) }
-    CompositionLocalProvider(LocalHomeCovered provides covered, LocalBackdrop provides backdrop) {
+    val frostBackdrop = if (runtime.themes.blursThemeImage) backdrop else null
+    CompositionLocalProvider(LocalHomeCovered provides covered, LocalBackdrop provides frostBackdrop) {
         HomeScreen(runtime, state, Modifier.fillMaxSize())
     }
 
@@ -237,7 +239,7 @@ private fun DesktopScreen(
     val side = homeSide()
     val railShown = side != null && !panelShown
     if (side != null && railShown && !runtime.terminals.typing) {
-        CompositionLocalProvider(LocalBackdrop provides backdrop) {
+        CompositionLocalProvider(LocalBackdrop provides frostBackdrop) {
             LeftToRight {
                 SideRail(runtime, state, handlers, side, Modifier.fillMaxSize().graphicsLayer { translationX = state.barShift() * size.width }.safePadding().lockedTaps(locked))
             }
@@ -279,7 +281,7 @@ private fun DesktopScreen(
         }
         if (!railShown && (!runtime.terminals.typing || runtime.terminals.keyboardLeaving)) {
             Column(Modifier.graphicsLayer { if (!panelShown) translationX = state.barShift() * size.width }) {
-                CompositionLocalProvider(LocalBackdrop provides backdrop) {
+                CompositionLocalProvider(LocalBackdrop provides frostBackdrop) {
                     // Compose's focus search doesn't go between the strip and home's tiles.
                     if (LauncherStyle.recentApps && !drawerOpen) {
                         RecentStrip(

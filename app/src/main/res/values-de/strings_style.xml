@@ -178,4 +178,8 @@
     <string name="style_screens_frame">rahmen</string>
     <string name="style_screens_wrap">ganzer bildschirm</string>
     <string name="style_screens_inset">eingerückt</string>
+    <string name="style_system_wallpaper">system-hintergrund</string>
+    <string name="style_system_wallpaper_showing">androids live-hintergrund wird gezeigt</string>
+    <string name="style_system_wallpaper_covered">android hat einen live-hintergrund; schalte das ein, um ihn zu zeigen</string>
+    <string name="style_system_wallpaper_static">kein live-hintergrund ist gesetzt, also bleibt das theme-bild</string>
 </resources>

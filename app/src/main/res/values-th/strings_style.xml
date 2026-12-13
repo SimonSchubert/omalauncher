@@ -167,4 +167,8 @@
     <string name="style_screens_frame">กรอบ</string>
     <string name="style_screens_wrap">เต็มขอบ</string>
     <string name="style_screens_inset">เว้นขอบ</string>
+    <string name="style_system_wallpaper">วอลเปเปอร์ของระบบ</string>
+    <string name="style_system_wallpaper_showing">กำลังแสดงวอลเปเปอร์เคลื่อนไหวของ android</string>
+    <string name="style_system_wallpaper_covered">android มีวอลเปเปอร์เคลื่อนไหว เปิดตัวเลือกนี้เพื่อแสดง</string>
+    <string name="style_system_wallpaper_static">ไม่ได้ตั้งวอลเปเปอร์เคลื่อนไหว จึงยังเป็นภาพของธีม</string>
 </resources>
