@@ -85,6 +85,7 @@ import androidx.compose.runtime.State
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -651,13 +652,16 @@ private fun VoiceSettings(
     val shown = language ?: launcher.language
     val supertonicOn = SupertonicModel.files.changes.let { SupertonicModel.files.used(context) }
     val bySupertonic = supertonicOn && speaker.supertonic(shown)
+    val engineLanguages by produceState(emptyList<String>(), ready, returns, supertonicOn) { value = speaker.languages() }
     val languages =
-        remember(ready, returns, supertonicOn) {
-            (speaker.languages() + AppLanguage.supported.map { Locale.forLanguageTag(it).language })
+        remember(engineLanguages) {
+            (engineLanguages + AppLanguage.supported.map { Locale.forLanguageTag(it).language })
                 .distinct()
                 .sortedBy { AppLanguage.name(it).lowercase(launcher) }
         }
-    val voices = remember(ready, shown, returns) { speaker.voices(shown) }
+    val voices by key(shown) { produceState(emptyList<android.speech.tts.Voice>(), ready, returns) { value = speaker.voices(shown) } }
+    val locale = speaker.locale
+    val reads by key(locale) { produceState(true, ready, returns, supertonicOn) { value = speaker.reads(locale) } }
 
     fun sample() {
         val locale = speaker.locale
@@ -727,12 +731,9 @@ private fun VoiceSettings(
                 }
             val current = voices.firstOrNull { it.name == session.voice }
             // A stand-in like Google's "de-DE-language" is left out of the engine's list.
-            val chosen =
-                remember(voices, current, session.language) {
-                    if (current != null) return@remember null
-                    val v = speaker.current() ?: return@remember null
-                    labels[v.name] ?: v.locale.getDisplayCountry(launcher).ifEmpty { null }
-                }
+            val chosen by produceState<String?>(null, voices, current, session.language) {
+                value = if (current != null) null else speaker.current()?.let { v -> labels[v.name] ?: v.locale.getDisplayCountry(launcher).ifEmpty { null } }
+            }
             val default = chosen?.let { stringResource(R.string.voice_default_named, it) } ?: stringResource(R.string.voice_default)
             Setting(stringResource(R.string.voice_voice)) {
                 Box {
@@ -760,7 +761,7 @@ private fun VoiceSettings(
             }
         }
 
-        if (!speaker.reads(speaker.locale)) {
+        if (!reads) {
             BasicText(stringResource(R.string.voice_no_voice, AppLanguage.name(speaker.locale.language)), style = Mono.copy(color = Palette.red, fontSize = TextSize.Small))
         }
         BracketAction(stringResource(R.string.voice_tts_settings), Palette.accent) {
