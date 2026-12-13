@@ -5,50 +5,73 @@ import java.nio.file.Files
 import java.nio.file.LinkOption
 
 internal val CLI_APPS =
-    mapOf(
-        "aerc" to "aerc",
-        "asciiquarium" to "Asciiquarium",
-        "bastet" to "Bastet",
-        "broot" to "Broot",
-        "btm" to "bottom",
-        "btop" to "btop",
-        "calcurse" to "Calcurse",
-        "castero" to "Castero",
-        "cava" to "Cava",
-        "cliamp" to "Cliamp",
-        "cmatrix" to "CMatrix",
-        "cmus" to "cmus",
-        "elinks" to "ELinks",
-        "gdu" to "gdu",
-        "glances" to "Glances",
-        "glow" to "Glow",
-        "htop" to "htop",
-        "irssi" to "Irssi",
-        "lazydocker" to "lazydocker",
-        "lazygit" to "lazygit",
-        "lf" to "lf",
-        "lynx" to "Lynx",
-        "mc" to "Midnight Commander",
-        "moon-buggy" to "Moon Buggy",
-        "musikcube" to "musikcube",
-        "mutt" to "Mutt",
-        "ncdu" to "ncdu",
-        "ncmpcpp" to "ncmpcpp",
-        "neomutt" to "NeoMutt",
-        "nethack" to "NetHack",
-        "newsboat" to "Newsboat",
-        "nnn" to "nnn",
-        "nudoku" to "nudoku",
-        "posting" to "Posting",
-        "ranger" to "ranger",
-        "sc-im" to "sc-im",
-        "spf" to "superfile",
-        "spotify_player" to "spotify_player",
-        "tty-clock" to "tty-clock",
-        "vd" to "VisiData",
-        "weechat" to "WeeChat",
-        "wiki-tui" to "wiki-tui",
-        "zellij" to "Zellij",
+    setOf(
+        "aerc",
+        "asciiquarium",
+        "astroterm",
+        "atac",
+        "bastet",
+        "broot",
+        "btm",
+        "btop",
+        "bulletty",
+        "calc",
+        "calcurse",
+        "castero",
+        "chess-tui",
+        "cliamp",
+        "cmatrix",
+        "cmus",
+        "cotp",
+        "diskonaut",
+        "elinks",
+        "felix",
+        "gdu",
+        "genact",
+        "glances",
+        "glow",
+        "gomuks",
+        "gurk",
+        "htop",
+        "irssi",
+        "kak",
+        "lazygit",
+        "lf",
+        "links",
+        "lynx",
+        "mc",
+        "moon-buggy",
+        "musikcube",
+        "mutt",
+        "ncdu",
+        "ncmpcpp",
+        "neomutt",
+        "nethack",
+        "newsboat",
+        "nnn",
+        "nudoku",
+        "nyancat",
+        "poketex",
+        "posting",
+        "profanity",
+        "pulsemixer",
+        "qalc",
+        "ranger",
+        "rebels-in-the-sky",
+        "rtorrent",
+        "sc-im",
+        "spotify_player",
+        "taskim",
+        "termscp",
+        "termusic",
+        "tty-clock",
+        "ttyper",
+        "tv",
+        "twt",
+        "vd",
+        "weechat",
+        "wiki-tui",
+        "zellij",
     )
 
 private const val SYSTEM_BIN = "usr/bin"
@@ -65,6 +88,24 @@ private val LinuxApp.command get() = exec.substringBefore(' ').substringAfterLas
 
 private val LinuxApp.isCli get() = id in CLI_APPS && command == id
 
+private val ICONS_IN_PACKAGES = mapOf("neomutt" to "/usr/share/neomutt/logo/neomutt-256.png")
+
+internal fun iconFile(
+    rootfs: File,
+    app: LinuxApp,
+): File? {
+    val known = app.command.takeIf { it in CLI_APPS }
+    val names =
+        listOfNotNull(
+            app.icon,
+            known,
+            ICONS_IN_PACKAGES[known],
+            known?.let { bundledIcon("cli-$it") },
+            bundledIcon("cli").takeIf { app.terminal || known != null },
+        )
+    return names.firstNotNullOfOrNull { resolveLinuxIcon(rootfs, it) }
+}
+
 private fun hasCommand(
     rootfs: File,
     command: String,
@@ -77,8 +118,8 @@ internal fun withCliApps(
 ): List<LinuxApp> {
     val installed = entries.filter { !it.isCli || hasCommand(rootfs, it.command) }
     val commands = installed.mapTo(HashSet()) { it.command }
-    val unlisted = CLI_APPS.filterKeys { it !in entryIds && it !in commands && hasCommand(rootfs, it) }
-    return installed + unlisted.map { (command, name) -> LinuxApp(name, command, terminal = true, id = command, wmClass = null, icon = command) }
+    val unlisted = CLI_APPS.filter { it !in entryIds && it !in commands && hasCommand(rootfs, it) }
+    return installed + unlisted.map { command -> LinuxApp(command, command, terminal = true, id = command, wmClass = null, icon = command) }
 }
 
 sealed interface AppRemoval {

@@ -1,7 +1,7 @@
 package dev.omalauncher.linux
 
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
@@ -42,6 +42,7 @@ class CliAppsTest {
         pkg("lazygit", "usr/bin/lazygit")
         val app = apps().single()
         assertEquals("lazygit", app.id)
+        assertEquals("lazygit", app.name)
         assertEquals(true, app.terminal)
         assertEquals(mapOf("lazygit" to AppRemoval.Package("lazygit")), removals())
     }
@@ -104,6 +105,43 @@ class CliAppsTest {
 
     @Test
     fun everyCuratedTerminalAppIsKnown() {
-        for (id in listOf("btop", "cliamp")) assertNotNull(CLI_APPS[id])
+        for (id in listOf("btop", "cliamp")) assertTrue(id in CLI_APPS)
+    }
+
+    private fun icon(id: String) = iconFile(rootfs, apps().single { it.id == id })?.relativeTo(rootfs)?.path
+
+    private fun bundled(name: String) = "root/.local/share/icons/hicolor/256x256/apps/omalauncher-$name.png".also { write(it) }
+
+    @Test
+    fun aTerminalAppsOwnIconComesBeforeTheBundledOnes() {
+        val terminal = bundled("cli")
+        pkg("kakoune", "usr/bin/kak")
+        pkg("lazygit", "usr/bin/lazygit")
+        assertEquals(terminal, icon("kak"))
+        val logo = bundled("cli-kak")
+        assertEquals(logo, icon("kak"))
+        assertEquals(terminal, icon("lazygit"))
+        write("usr/share/pixmaps/kak.png")
+        assertEquals("usr/share/pixmaps/kak.png", icon("kak"))
+    }
+
+    @Test
+    fun anEntryNamingAMissingIconGetsItsCommands() {
+        pkg("zellij", "usr/bin/zellij", "usr/share/applications/dev.zellij.Zellij.desktop", "usr/share/pixmaps/zellij.png")
+        entry("usr/share/applications/dev.zellij.Zellij.desktop", "zellij", "Icon=dev.zellij.Zellij\n")
+        assertEquals("usr/share/pixmaps/zellij.png", icon("dev.zellij.Zellij"))
+    }
+
+    @Test
+    fun aGraphicalAppWithoutAnIconKeepsItsInitials() {
+        bundled("cli")
+        entry("root/.local/share/applications/mail.desktop", "chromium --app=https://example.com")
+        assertEquals(null, icon("mail"))
+    }
+
+    @Test
+    fun everyBundledLogoBelongsToAKnownProgram() {
+        val logos = File("src/main/assets/icons").list()!!.filter { it.startsWith("cli-") }
+        assertEquals(emptyList<String>(), logos.map { it.removePrefix("cli-").removeSuffix(".png") } - CLI_APPS)
     }
 }
