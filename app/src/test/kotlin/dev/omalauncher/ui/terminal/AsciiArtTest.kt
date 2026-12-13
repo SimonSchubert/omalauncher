@@ -22,6 +22,15 @@ class AsciiArtTest {
         }
     }
 
+    @Test fun warpIsFullOfStarsFromItsFirstFrame() {
+        val warp = AsciiWarp(88, 60, 0.5f)
+        warp.frame(0f)
+        val first = warp.drawn().count { it != ' ' }
+        warp.frame(5f)
+        val cruising = warp.drawn().count { it != ' ' }
+        assertTrue("$first cells at first, $cruising later", first * 3 > cruising)
+    }
+
     @Test fun styleOffersEveryArtByItsName() {
         assertEquals(AsciiArt.ALL.map { it.name }, Style.TERMINAL_SPLASH.options)
     }

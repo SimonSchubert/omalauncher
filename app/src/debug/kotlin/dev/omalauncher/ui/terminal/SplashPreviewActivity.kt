@@ -101,7 +101,7 @@ private fun Round(
                 }
             }
         }
-        LaunchSplash("claude", landing, AsciiArt.ALL[index], Modifier.background(Palette.background))
+        LaunchSplash("claude", landing, typed = false, art = AsciiArt.ALL[index], modifier = Modifier.background(Palette.background))
     }
 }
 

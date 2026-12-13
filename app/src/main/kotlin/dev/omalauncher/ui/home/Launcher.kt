@@ -154,7 +154,8 @@ private fun DesktopScreen(
     LaunchedEffect(panelShown) { if (!panelShown) state.query = "" }
 
     fun launch(hit: AppHit) {
-        if (!hit.opensAnimated) {
+        val staysUntilCovered = hit is AppHit.Linux && runtime.opensBuiltInTerminal(hit.app)
+        if (!hit.opensAnimated && !staysUntilCovered) {
             state.query = ""
             state.closeNow()
         }
@@ -186,7 +187,7 @@ private fun DesktopScreen(
                 },
                 shortcuts = { app -> shortcutMenu(runtime, app, page = { state.currentPage }, onOpen = state::closeNow, onPinned = state::close) },
                 edit = { spec ->
-                    state.closeNow()
+                    if (!runtime.builtInTerminal) state.closeNow()
                     state.withAgent(runtime, "Edit ${spec.name}") { editWidgetCommand(it, spec) }
                 },
                 voice = { spec ->
@@ -201,6 +202,7 @@ private fun DesktopScreen(
             )
         }
 
+    LaunchedEffect(state) { runtime.linuxWindowShown.collect { state.closeNow() } }
     LaunchedEffect(handlers) { runtime.widgets.appHandlers = handlers }
 
     val drawer = runtime.widgets.drawerPanel()

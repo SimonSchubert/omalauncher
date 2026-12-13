@@ -111,14 +111,23 @@ internal class Flight(
 @Composable
 internal fun LaunchSplash(
     name: String,
-    landing: ScreenText?,
+    firstScreen: ScreenText?,
+    typed: Boolean,
     art: AsciiArt.Kind,
     modifier: Modifier = Modifier,
 ) {
     val morph = remember { Animatable(0f) }
     val alpha = remember { Animatable(1f) }
-    LaunchedEffect(landing) {
-        if (landing == null) {
+    var playedEnough by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        delay(MIN_PLAY_MS)
+        playedEnough = true
+    }
+    val landing = firstScreen.takeIf { playedEnough }
+    LaunchedEffect(landing, typed) {
+        if (typed) {
+            alpha.animateTo(0f, tween(FADE_OUT_MS))
+        } else if (landing == null) {
             delay(GIVE_UP_MS)
             alpha.animateTo(0f, tween(FADE_OUT_MS))
         } else if (landing.size > 0) {
@@ -374,6 +383,7 @@ private fun Status(
 
 private const val FADE_OUT_MS = 160
 private const val GIVE_UP_MS = 30_000L
+private const val MIN_PLAY_MS = 600L
 private const val MORPH_MS = 900
 private const val STAGGER = 0.35f
 private const val MAX_LANDING = 4000

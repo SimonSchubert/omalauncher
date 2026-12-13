@@ -139,10 +139,11 @@ internal fun PromptBar(
             return
         }
         runtime.terminal("${agentInvocation(target.bin, p)}; exec bash", target.name, target)
-        state.query = ""
+        val staysUntilCovered = runtime.builtInTerminal && panelShown
+        if (!staysUntilCovered) state.query = ""
         focusManager.clearFocus()
         keyboard?.hide()
-        state.closeNow()
+        if (!staysUntilCovered) state.closeNow()
     }
 
     fun drawer() = if (panelShown) runtime.widgets.drawerPanel()?.let { runtime.widgets.panelInstance(it)?.second } else null

@@ -222,7 +222,7 @@ internal class AsciiWarp(
             val phase = noise(i, 0, 0)
             val lap = floor(travelled + phase).toInt()
             val z = 1f - (travelled + phase - lap)
-            if (lap < 1 || z < NEAR) continue
+            if (z < NEAR) continue
             val angle = noise(i, lap, 1) * TAU
             val spread = (0.08f + 0.92f * noise(i, lap, 2)) * reach * SPAWN
             val head = spread / z
@@ -294,7 +294,7 @@ internal class AsciiWarp(
         const val SPAWN = 0.18f
         const val CRUISE = 0.9f
         const val MIN = 0.35f
-        const val RAMP_S = 1.2f
+        const val RAMP_S = 0.5f
         const val TRAIL_S = 0.12f
     }
 }
