@@ -14,7 +14,6 @@
     <string name="linux_step_no_kernel">移除核心套件</string>
     <string name="linux_step_packages">安裝套件</string>
     <string name="linux_step_keymap">編譯鍵盤對應表</string>
-    <string name="linux_step_cliamp">安裝 cliamp</string>
     <string name="linux_step_agent">安裝 %1$s</string>
     <string name="linux_step_downloaded">%1$d / %2$d MB</string>
     <string name="linux_step_downloaded_unknown">%1$d MB</string>
@@ -35,8 +34,6 @@
     <string name="linux_error_cant_run">Linux 無法在這裡執行指令（結束代碼 %1$d）</string>
     <string name="linux_error_kernel">這部手機的核心不允許 Linux 程式啟動其他程式，所以安裝無法繼續。使用 4.14 核心的第三方 ROM 需要維護者加入核心提交 05b289263772；參見 github issue #105</string>
     <string name="linux_error_command">`%1$s` 失敗（結束代碼 %2$d）</string>
-    <string name="linux_error_cliamp_mismatch">下載的 cliamp 與 %1$s 不符</string>
-    <string name="linux_error_cant_replace">無法取代 %1$s</string>
 
     <string name="linux_job_installing">正在安裝</string>
     <string name="linux_job_removing">正在移除</string>

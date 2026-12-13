@@ -14,7 +14,6 @@
     <string name="linux_step_no_kernel">移除内核软件包</string>
     <string name="linux_step_packages">安装软件包</string>
     <string name="linux_step_keymap">编译键盘映射</string>
-    <string name="linux_step_cliamp">安装 cliamp</string>
     <string name="linux_step_agent">安装 %1$s</string>
     <string name="linux_step_downloaded">%1$d / %2$d MB</string>
     <string name="linux_step_downloaded_unknown">%1$d MB</string>
@@ -35,8 +34,6 @@
     <string name="linux_error_cant_run">Linux 无法在这里运行命令（退出码 %1$d）</string>
     <string name="linux_error_kernel">这台手机的内核不允许 Linux 程序启动其他程序，所以安装无法继续。使用 4.14 内核的第三方 ROM 需要维护者加入内核提交 05b289263772；参见 github issue #105</string>
     <string name="linux_error_command">`%1$s` 失败（退出码 %2$d）</string>
-    <string name="linux_error_cliamp_mismatch">下载的 cliamp 与 %1$s 不符</string>
-    <string name="linux_error_cant_replace">无法替换 %1$s</string>
 
     <string name="linux_job_installing">正在安装</string>
     <string name="linux_job_removing">正在移除</string>

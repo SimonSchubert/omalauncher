@@ -39,7 +39,7 @@ Your home screen layout, widgets, theme settings and, if you install it, the Lin
 The App connects to the following services. Each request reveals your IP address to that service, which handles it under its own privacy policy.
 
 GitHub (github.com, raw.githubusercontent.com, codeload.github.com, simonschubert.github.io)
-- Downloads Omarchy themes and wallpapers, the widget store catalog and widgets, and the cliamp music player.
+- Downloads Omarchy themes and wallpapers, and the widget store catalog and widgets.
 - Privacy Policy: https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement
 
 dpaste.com (sharing widgets)

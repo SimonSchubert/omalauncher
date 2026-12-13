@@ -14,7 +14,6 @@
     <string name="linux_step_no_kernel">Menghapus paket kernel</string>
     <string name="linux_step_packages">Menginstal paket</string>
     <string name="linux_step_keymap">Mengompilasi keymap</string>
-    <string name="linux_step_cliamp">Menginstal cliamp</string>
     <string name="linux_step_agent">Menginstal %1$s</string>
     <string name="linux_step_downloaded">%1$d dari %2$d MB</string>
     <string name="linux_step_downloaded_unknown">%1$d MB</string>
@@ -35,8 +34,6 @@
     <string name="linux_error_cant_run">Linux tidak dapat menjalankan perintah di sini (exit %1$d)</string>
     <string name="linux_error_kernel">kernel ponsel ini mencegah program Linux menjalankan program lain, jadi penyiapan tidak dapat dilanjutkan. custom ROM dengan kernel 4.14 memerlukan commit kernel 05b289263772 dari maintainer-nya; lihat github issue #105</string>
     <string name="linux_error_command">`%1$s` gagal (exit %2$d)</string>
-    <string name="linux_error_cliamp_mismatch">unduhan cliamp tidak cocok dengan %1$s</string>
-    <string name="linux_error_cant_replace">tidak dapat mengganti %1$s</string>
 
     <string name="linux_job_installing">menginstal</string>
     <string name="linux_job_removing">menghapus</string>

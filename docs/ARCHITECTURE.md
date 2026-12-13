@@ -216,7 +216,7 @@ The app writes into the rootfs and keeps state of its own, so an update must
 reach existing installs without breaking them. There are four mechanisms:
 
 - **Rootfs steps** (`linux/Bootstrap.kt`): an ordered list of idempotent steps
-  (`/etc` configuration, packages, the keymap, cliamp).
+  (`/etc` configuration, packages, the keymap).
   Each one's id is recorded once it succeeds (`files/rootfs-steps.json`). To
   change what a step does on existing installs, give it a new id, for example
   `packages-1` → `packages-2` after changing the package list. A fresh install
@@ -263,15 +263,13 @@ them.
 
 Pinned versions: `ThemeStore.OMARCHY_REF` (the Omarchy commit) with
 `ThemeStore.BACKGROUNDS_REF` (the omarchy-themes-backgrounds commit, where the
-themes' backgrounds live since Omarchy 4.6), and `CLIAMP_VERSION` in
-`Bootstrap.kt`. Changing either of the first two makes every install
+themes' backgrounds live since Omarchy 4.6). Changing either makes every install
 download the new themes on its next start (`ThemeStore.ensureRelease`, with or
 without Linux); rerun `scripts/fetch-theme-colors.sh` with it, since first run
 fetches only the picked theme's colors and first background by the names that
 script bundles, and the download fetches the files it lists in
 `assets/omarchy-files.txt` one by one (about 80 MB, where the repo's tarball
-is 180), keeping what arrived across interrupted attempts. Changing `CLIAMP_VERSION` updates Linux installs through the steps
-above.
+is 180), keeping what arrived across interrupted attempts.
 
 Guest processes die with the app, so the Wayland protocol, the socket and the
 guest environment carry no state across an update. A guest command's leftover

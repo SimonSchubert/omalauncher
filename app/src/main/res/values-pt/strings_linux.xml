@@ -14,7 +14,6 @@
     <string name="linux_step_no_kernel">Removendo os pacotes do kernel</string>
     <string name="linux_step_packages">Instalando pacotes</string>
     <string name="linux_step_keymap">Compilando o mapa de teclado</string>
-    <string name="linux_step_cliamp">Instalando o cliamp</string>
     <string name="linux_step_agent">Instalando %1$s</string>
     <string name="linux_step_downloaded">%1$d de %2$d MB</string>
     <string name="linux_step_downloaded_unknown">%1$d MB</string>
@@ -37,8 +36,6 @@
     <string name="linux_error_cant_run">o Linux não consegue executar comandos aqui (saída %1$d)</string>
     <string name="linux_error_kernel">o kernel deste telefone impede que programas Linux iniciem outros programas, então a instalação não pode continuar. ROMs personalizadas com kernel 4.14 precisam do commit 05b289263772 do kernel, a pedir ao mantenedor; veja a issue #105 no github</string>
     <string name="linux_error_command">`%1$s` falhou (saída %2$d)</string>
-    <string name="linux_error_cliamp_mismatch">o download do cliamp não corresponde a %1$s</string>
-    <string name="linux_error_cant_replace">não é possível substituir %1$s</string>
 
     <string name="linux_job_installing">instalando</string>
     <string name="linux_job_removing">removendo</string>

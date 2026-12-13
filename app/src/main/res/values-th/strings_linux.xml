@@ -13,7 +13,6 @@
     <string name="linux_step_no_kernel">กำลังนำแพ็กเกจเคอร์เนลออก</string>
     <string name="linux_step_packages">กำลังติดตั้งแพ็กเกจ</string>
     <string name="linux_step_keymap">กำลังคอมไพล์ผังแป้นพิมพ์</string>
-    <string name="linux_step_cliamp">กำลังติดตั้ง cliamp</string>
     <string name="linux_step_agent">กำลังติดตั้ง %1$s</string>
     <string name="linux_step_downloaded">%1$d จาก %2$d MB</string>
     <string name="linux_step_downloaded_unknown">%1$d MB</string>
@@ -32,8 +31,6 @@
     <string name="linux_error_cant_run">Linux เรียกใช้คำสั่งบนเครื่องนี้ไม่ได้ (exit %1$d)</string>
     <string name="linux_error_kernel">เคอร์เนลของโทรศัพท์เครื่องนี้ไม่ให้โปรแกรม Linux เริ่มโปรแกรมอื่น จึงตั้งค่าต่อไม่ได้ รอมดัดแปลงที่ใช้เคอร์เนล 4.14 ต้องให้ผู้ดูแลรอมใส่ kernel commit 05b289263772 ดู github issue #105</string>
     <string name="linux_error_command">`%1$s` ไม่สำเร็จ (exit %2$d)</string>
-    <string name="linux_error_cliamp_mismatch">ไฟล์ cliamp ที่ดาวน์โหลดไม่ตรงกับ %1$s</string>
-    <string name="linux_error_cant_replace">แทนที่ %1$s ไม่ได้</string>
     <string name="linux_job_installing">กำลังติดตั้ง</string>
     <string name="linux_job_removing">กำลังนำออก</string>
     <string name="linux_job_building">กำลังบิลด์</string>
