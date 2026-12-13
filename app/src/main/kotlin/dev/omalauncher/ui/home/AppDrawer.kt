@@ -61,6 +61,7 @@ import dev.omalauncher.apps.AndroidApp
 import dev.omalauncher.apps.AndroidShortcut
 import dev.omalauncher.Runtime
 import dev.omalauncher.linux.LinuxApp
+import dev.omalauncher.widgets.lang.STORE_APP
 import dev.omalauncher.widgets.WidgetSpec
 import dev.omalauncher.widgets.runtime.NotificationDots
 import dev.omalauncher.ui.ClearTextButton
@@ -124,6 +125,12 @@ internal sealed interface AppHit {
 
         override fun paused(runtime: Runtime) = runtime.androidApps.paused(shortcut.profile)
     }
+
+    data class Store(
+        override val label: String,
+    ) : AppHit {
+        override val key get() = STORE_APP
+    }
 }
 
 internal fun allApps(runtime: Runtime): List<AppHit> =
@@ -151,6 +158,7 @@ internal val AppHit.kind: String
             is AppHit.Linux -> "linux"
             is AppHit.Owl -> "owl"
             is AppHit.Shortcut -> "shortcut"
+            is AppHit.Store -> "store"
         }
 
 internal val AppHit.profileKind: String?
@@ -167,6 +175,7 @@ internal fun AppHit.actionWords(voice: Boolean = true): List<String> =
         is AppHit.Owl -> listOfNotNull("pin", "edit", if (voice) "voice" else null, "share", "remove")
         is AppHit.Android -> listOfNotNull("pin", "info", if (app.system) null else "uninstall")
         is AppHit.Shortcut -> listOf("pin", "remove")
+        is AppHit.Store -> listOf("pin")
     }
 
 /** A word the app's menu doesn't offer does nothing: widgets call this through `appAction(...)`. */
@@ -197,18 +206,20 @@ internal fun AppHit.icons(runtime: Runtime): Pair<ImageBitmap?, ImageBitmap?> =
         is AppHit.Owl -> runtime.owlIcon(spec, mono = false) to runtime.owlIcon(spec, mono = true)
         is AppHit.Android -> runtime.androidApps.icons[app.key] to runtime.androidApps.masks[app.key]
         is AppHit.Shortcut -> runtime.androidApps.icons[shortcut.key] to runtime.androidApps.masks[shortcut.key]
+        is AppHit.Store -> runtime.storeIcon(mono = false) to runtime.storeIcon(mono = true)
     }
 
 internal val AppHit.opensAnimated: Boolean
     get() = LauncherStyle.appAnimation && (this is AppHit.Android || this is AppHit.Shortcut)
 
 internal fun AppHit.open(runtime: Runtime) {
-    runtime.usage.record(key)
+    if (this !is AppHit.Store) runtime.usage.record(key)
     when (this) {
         is AppHit.Linux -> runtime.launch(app)
         is AppHit.Android -> runtime.androidApps.open(app)
         is AppHit.Shortcut -> runtime.androidApps.open(shortcut)
         is AppHit.Owl -> runtime.openOwlApp(spec.file.name)
+        is AppHit.Store -> runtime.openAppStore()
     }
 }
 

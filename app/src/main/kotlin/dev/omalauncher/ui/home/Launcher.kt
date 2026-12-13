@@ -171,6 +171,7 @@ private fun DesktopScreen(
                         is AppHit.Android -> runtime.widgets.shortcuts.addAndroid(hit.app, state.currentPage)
                         is AppHit.Shortcut -> runtime.widgets.shortcuts.addAndroidShortcut(hit.shortcut, state.currentPage)
                         is AppHit.Owl -> runtime.widgets.shortcuts.addOwl(hit.spec, state.currentPage)
+                        is AppHit.Store -> runtime.widgets.shortcuts.addStore(hit.label, state.currentPage)
                     }
                     state.close()
                 },
