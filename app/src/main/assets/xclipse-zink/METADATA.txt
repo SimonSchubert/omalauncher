@@ -1,5 +1,7 @@
 Ruraam-Xclipse Zink runtime (opt-in, per-process only)
-Source: Mesa f390577db1be8de4f694254f558a8ec6a48ab38e, -Dglvnd=disabled,
+Source: Mesa f390577db1be8de4f694254f558a8ec6a48ab38e (Zink source only; the
+RADV driver comes from the separate radv-xclipse tree at cc87fdf, see
+assets/xclipse/METADATA.txt), -Dglvnd=disabled,
 gallium-drivers=zink, platforms=wayland, llvm disabled.
 Functional patches on top of pristine f390577d (see baseline v0.2 docs):
   0001 EGL Wayland wl_shm render-node fallback (validated Xclipse node only)

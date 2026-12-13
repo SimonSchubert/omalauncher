@@ -213,4 +213,13 @@
     <string name="link_paused">หยุดชั่วคราวอยู่ ไม่มีอุปกรณ์ใดเข้าถึงเครื่องนี้ และเครื่องนี้จะไม่ซิงค์ตามเครื่องใดจนกว่าคุณจะให้ทำต่อ</string>
     <string name="link_activity">กิจกรรม</string>
     <string name="link_activity_none">ยังไม่มี</string>
+    <string name="linux_xclipse_title">Xclipse 940 (ทดลอง)</string>
+    <string name="linux_xclipse_diag">วินิจฉัย</string>
+    <string name="linux_xclipse_diag_summary">DRM: %1$s · sysfs: %2$s · lavapipe: %3$s</string>
+    <string name="linux_xclipse_ok">ok</string>
+    <string name="linux_xclipse_missing">ไม่มี</string>
+    <string name="linux_xclipse_warning">ไดรเวอร์ RADV ทดลองสำหรับ Xclipse 940 ปิดโดยค่าเริ่มต้น ใช้ ICD เฉพาะต่อกระบวนการเท่านั้น หากใช้ไม่ได้จะกลับไปใช้ซอฟต์แวร์</string>
+    <string name="linux_zink_title">รันไทม์ zink (ทดลอง เลือกเปิดใช้)</string>
+    <string name="linux_zink_on">เปิด · Mesa zink (ทดลอง) · ต่อกระบวนการ</string>
+    <string name="linux_zink_off">ปิด · Mesa ของระบบ</string>
 </resources>

@@ -1,6 +1,9 @@
 RADV Xclipse 940 (Samsung Exynos 2400) - experimental build
-Source: https://github.com/Samsung/mesa-termux (Ruraam-Xclipse fork lineage)
-Upstream base: Mesa RADV 27.0.0-devel, commit cc87fdf (v1.9.0 tag context)
+Driver source: radv-xclipse by JimVulkan (https://github.com/JimVulkan/radv-xclipse),
+  branch radv-glibc, commit cc87fdf71267dd0acc3b470920a6566a1a46f0be
+  (a Mesa 27.0.0-devel tree; this commit is the RADV source only. It is not
+   f390577db1: that separate Mesa commit is what the Zink bundle in
+   assets/xclipse-zink is built from.)
 Patch applied: 0001-wsi-drm-no-implicit-sync-for-cpu-shm.patch
   - wsi/drm: skip implicit dma-buf sync semaphore for CPU/SHM swapchains
   - fixes VK_ERROR_FEATURE_NOT_PRESENT on vkQueuePresentKHR when wl_shm fallback is used (no zwp_linux_dmabuf_v1)
