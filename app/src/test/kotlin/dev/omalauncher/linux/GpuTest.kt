@@ -163,10 +163,9 @@ class GpuTest {
         assertFalse(script.contains("XSYS=/sys if"))
     }
 
-    @Test fun gpuActivationInstallsLavapipeWithoutUpgradingTheRootfs() {
+    @Test fun xclipseInstallsWithAFullUpgradeAndTheSoftwareFallback() {
         val script = GpuDrivers.installScript(GpuDrivers.of(GpuKind.XCLIPSE))
-        assertTrue(script.startsWith("pacman -Sy --noconfirm --needed"))
-        assertFalse(script.contains("pacman -Syu"))
+        assertTrue(script.startsWith("pacman -Syu --noconfirm --needed"))
         assertTrue(script.contains("'vulkan-swrast'"))
         assertTrue(script.contains("DRIVER_ID_MESA_LLVMPIPE"))
         assertTrue(script.contains("lvp_icd.json"))
@@ -177,8 +176,9 @@ class GpuTest {
             val script = GpuDrivers.installScript(GpuDrivers.of(kind))
             assertFalse(script.contains("omalauncher-xclipse-sysfs"))
             assertFalse(script.contains("DRIVER_ID_MESA_LLVMPIPE"))
-            assertTrue(script.contains("'vulkan-swrast'"))
-            assertFalse(script.contains("pacman -Syu"))
+            assertFalse(script.contains("'vulkan-swrast'"))
+            assertTrue(script.contains("pacman -Syu --noconfirm --needed"))
+            assertFalse(GpuDrivers.probeScript(GpuDrivers.of(kind)).contains("renderD128"))
         }
     }
 
@@ -190,6 +190,7 @@ class GpuTest {
         assertFalse(driver.env.any { it.startsWith("GALLIUM_DRIVER") })
         val probe = GpuDrivers.probeScript(driver)
         assertTrue(probe.contains("DRIVER_ID_MESA_RADV"))
+        assertTrue(probe.contains("/dev/dri/renderD128"))
         assertFalse(probe.contains("eglinfo"))
     }
 
@@ -269,6 +270,30 @@ class GpuTest {
         File(lib, "libGLESv2.so").writeText("regular file, not a link")
         assertFalse(GpuDrivers.zinkAliasOk(lib, "libGLESv2.so", "libGLESv2.so.2"))
         assertFalse(GpuDrivers.createZinkAliases(lib))
+    }
+
+    @Test fun xclipseIdentityRequiresTheExactGpuId() {
+        val dir = createTempDirectory().toFile()
+        val node = File(dir, "renderD128").apply { writeText("") }
+        val vendor = File(dir, "vendor")
+        val device = File(dir, "device")
+        assertFalse(xclipseIdentity(node, vendor, device))
+        vendor.writeText("0x144d\n")
+        device.writeText("0x73a0\n")
+        assertTrue(xclipseIdentity(node, vendor, device))
+        device.writeText("0x9999\n")
+        assertFalse(xclipseIdentity(node, vendor, device))
+        vendor.writeText("0x8086\n")
+        device.writeText("0x73a0\n")
+        assertFalse(xclipseIdentity(node, vendor, device))
+        assertFalse(xclipseIdentity(File(dir, "missing"), vendor, device))
+    }
+
+    @Test fun xclipseBundledOnlyWhenEveryLibraryIsBundled() {
+        assertTrue(GpuDrivers.xclipseBundled(GpuDrivers.ZINK_ASSETS, radvBundled = true))
+        assertFalse(GpuDrivers.xclipseBundled(GpuDrivers.ZINK_ASSETS, radvBundled = false))
+        assertFalse(GpuDrivers.xclipseBundled(GpuDrivers.ZINK_ASSETS - "gbm/dri_gbm.so", radvBundled = true))
+        assertFalse(GpuDrivers.xclipseBundled(emptyList(), radvBundled = true))
     }
 
     private fun assertParses(script: String) {

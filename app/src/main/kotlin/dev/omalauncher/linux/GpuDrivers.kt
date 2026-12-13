@@ -11,7 +11,6 @@ import java.nio.file.LinkOption
  * to DRM and would not see that node. Older Adreno GPUs are not offered:
  * Turnip cannot pass its probe there, and the install would still download.
  */
-/* Samsung Xclipse (Exynos 2400 / S926B) uses a RADV glibc build with a validated SHM WSI fix. */
 internal enum class GpuKind { MALI, TURNIP, XCLIPSE }
 
 internal sealed interface DriverPayload {
@@ -82,19 +81,11 @@ internal fun xclipseIdentity(
     renderNode: File = File("/dev/dri/renderD128"),
     vendorFile: File = File("/sys/class/drm/renderD128/device/vendor"),
     deviceFile: File = File("/sys/class/drm/renderD128/device/device"),
-    hardware: String? = android.os.Build.HARDWARE,
-    board: String? = android.os.Build.BOARD,
-    socModel: String? = runCatching { android.os.Build.SOC_MODEL }.getOrNull(),
 ): Boolean {
     if (!renderNode.exists()) return false
     val vendor = runCatching { vendorFile.readText().trim().lowercase() }.getOrNull()
     val device = runCatching { deviceFile.readText().trim().lowercase() }.getOrNull()
-    // Samsung vendor 0x144d and device 0x73a0 are the real Xclipse 940 identity.
-    if (vendor == "0x144d" && device == "0x73a0") return true
-    // Samsung Exynos 2400 / S926B markers are the fallback when sysfs identity is unreadable.
-    val blob = listOfNotNull(hardware, board, socModel).joinToString(" ").lowercase()
-    val exynos2400 = blob.contains("s5e9945") || blob.contains("exynos2400") || blob.contains("erd9945")
-    return exynos2400 && vendor == null && device == null
+    return vendor == "0x144d" && device == "0x73a0"
 }
 
 internal fun gpuKind(
@@ -124,7 +115,7 @@ internal fun turnipSupports(model: String?): Boolean {
 
 internal object GpuDrivers {
     private val basePackages =
-        listOf("mesa", "vulkan-icd-loader", "vulkan-tools", "mesa-utils", "vulkan-swrast")
+        listOf("mesa", "vulkan-icd-loader", "vulkan-tools", "mesa-utils")
 
     /** Removed on the way out. A previous install wrote Mali's manifest on pacman's path. */
     const val LEGACY_MALI_ICD = "/usr/share/vulkan/icd.d/panfrost_icd.aarch64.json"
@@ -156,7 +147,6 @@ internal object GpuDrivers {
     const val MESA_EGL_JSON = "/usr/local/share/glvnd/egl_vendor.d/50_mesa.json"
     const val MESA_ZINK_TAR_SHA256 = "2f9a58343997e972bd2c82bb78c6a30fbbda342ac3e0df4ad148732ced541f93"
 
-    // Mesa RADV (experimental, local asset). See assets/xclipse/METADATA.txt.
     const val XCLIPSE_BUNDLE = "/usr/local/share/omalauncher/xclipse/libvulkan_radeon.so"
 
     const val ZINK_BUNDLE_DIR = "/usr/local/share/omalauncher/ruraam-zink"
@@ -187,6 +177,9 @@ internal object GpuDrivers {
         "/usr/lib/libdrm.so.2",
         "/usr/lib/libwayland-client.so.0",
     )
+
+    fun xclipseBundled(zinkAssets: Collection<String>, radvBundled: Boolean): Boolean =
+        radvBundled && ZINK_ASSETS.all { it in zinkAssets }
 
     fun zinkAliasOk(libDir: File, alias: String, target: String): Boolean {
         val link = File(libDir, alias).toPath()
@@ -267,7 +260,7 @@ internal object GpuDrivers {
         kind = GpuKind.XCLIPSE,
         probeId = "DRIVER_ID_MESA_RADV",
         label = "Xclipse 940 (experimental)",
-        packages = basePackages,
+        packages = basePackages + listOf("vulkan-swrast"),
         url = "asset://xclipse/libvulkan_radeon.so",
         payload = DriverPayload.RawLibrary(
             sha256 = "a38bd5478344b37d352d6bf1fc40f00700f9342805ff42f5f1e1e2e9246ed9df",
@@ -275,7 +268,6 @@ internal object GpuDrivers {
         driverPath = "/usr/local/lib64/libvulkan_radeon_xclipse.so",
         icdPath = "/usr/local/share/vulkan/icd.d/radeon_xclipse_icd.aarch64.json",
         apiVersion = "1.4.368",
-        // Vulkan keeps the validated native Wayland SHM path: no Zink and no forced WSI debug.
         openGlEnv = emptyList(),
         extraEnv = emptyList(),
     )
@@ -288,7 +280,7 @@ internal object GpuDrivers {
 
     fun installScript(driver: GpuDriver): String {
         val fallback = if (driver.kind == GpuKind.XCLIPSE) lavapipeProbe() + " && " else ""
-        val base = pacmanInstall(driver.packages, upgrade = false) + " && " + fallback + fetch(driver)
+        val base = pacmanInstall(driver.packages) + " && " + fallback + fetch(driver)
         return when (driver.kind) {
             GpuKind.XCLIPSE -> base + " && " + xclipseSysfsSetupScript()
             else -> base + " && " + mesaZinkScript()
@@ -335,33 +327,28 @@ internal object GpuDrivers {
             "export $key=${shellQuote(value)};"
         }
         val failure = shellQuote("Vulkan: the ${driver.label} driver did not load")
+        if (driver.kind != GpuKind.XCLIPSE) {
+            return "{ unset LIBGL_ALWAYS_SOFTWARE VK_ICD_FILENAMES VK_DRIVER_FILES; " + exports +
+                " vk=\$(timeout 60 vulkaninfo --summary 2>/dev/null); echo \"\$vk\" | grep -E 'deviceName|driverID';" +
+                " { echo \"\$vk\" | grep -q ${shellQuote(driver.probeId)} || { echo $failure; false; }; } &&" +
+                " { timeout 60 eglinfo -B -p surfaceless 2>/dev/null | grep 'renderer: zink' || { echo 'OpenGL: zink did not start on the GPU'; false; }; }; }"
+        }
         val lavapipeCheck = "{ [ -f $LAVAPIPE_ICD ] || echo 'WARNING: lavapipe ICD missing (software fallback unavailable)'; }"
         val drmCheck = "{ [ -e /dev/dri/renderD128 ] && [ -r /dev/dri/renderD128 ] || { echo 'DRM: /dev/dri/renderD128 not accessible'; false; }; }"
-        val sysfs = if (driver.kind == GpuKind.XCLIPSE) xclipseSysfsSetupScript() + " && " else ""
-        val identityCheck = if (driver.kind == GpuKind.XCLIPSE) {
+        val sysfs = xclipseSysfsSetupScript() + " && "
+        val identityCheck =
             " { echo \"\$vk\" | grep -Eq '0x144[Dd]|144[Dd]' || true; } &&" +
             " { echo \"\$vk\" | grep -Eq 'Xclipse|MAGELLAN|0x73A0|73A0' || { echo 'Vulkan: Xclipse identity not confirmed'; false; }; } &&"
-        } else ""
-        val glCheck = if (driver.kind == GpuKind.XCLIPSE) {
-            ""
-        } else {
-            " { timeout 60 eglinfo -B -p surfaceless 2>/dev/null | grep 'renderer: zink' || { echo 'OpenGL: zink did not start on the GPU'; false; }; } &&"
-        }
         return "{ $lavapipeCheck && $drmCheck && $sysfs unset LIBGL_ALWAYS_SOFTWARE VK_ICD_FILENAMES VK_DRIVER_FILES; " + exports +
             " vk=\$(timeout 60 vulkaninfo --summary 2>/dev/null); echo \"\$vk\" | grep -E 'deviceName|driverID|vendorID|deviceID';" +
             " { echo \"\$vk\" | grep -q ${shellQuote(driver.probeId)} || { echo $failure; false; }; } &&" +
             identityCheck +
-            glCheck + " true; }"
+            " true; }"
     }
 
     fun manifestScript(driver: GpuDriver): String =
         "{ echo '${driver.librarySha256}  ${driver.driverPath}' | sha256sum -c - && " + writeManifest(driver) + "; }"
 
-    /**
-     * Linux libdrm needs these synthetic sysfs nodes for Xclipse render node enumeration.
-     * proot's guest /sys is the app-private sysDir bind, not Android sysfs.
-     * Idempotent; no-op if entries already exist.
-     */
     fun xclipseSysfsSetupScript(): String =
         "{ XSYS=/sys; " +
             "if [ ! -e \"\$XSYS/dev/char/226:128/device\" ] || " +
