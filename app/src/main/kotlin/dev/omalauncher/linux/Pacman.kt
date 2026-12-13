@@ -97,29 +97,7 @@ class Pacman(
             localDb.list().orEmpty().mapTo(HashSet()) { it.substringBeforeLast('-').substringBeforeLast('-') }
         }
 
-    suspend fun installed(): List<Package> =
-        withContext(Dispatchers.IO) {
-            localDb
-                .listFiles()
-                .orEmpty()
-                .mapNotNull { dir ->
-                    val fields = runCatching { parseDesc(File(dir, "desc").readLines()) }.getOrNull() ?: return@mapNotNull null
-                    // %REASON% 1 = installed as a dependency; explicit packages have no entry.
-                    if (fields["REASON"] == "1") return@mapNotNull null
-                    val name = fields["NAME"] ?: return@mapNotNull null
-                    Package(name, fields["VERSION"].orEmpty(), fields["DESC"].orEmpty(), null, installed = true)
-                }.sortedBy { it.name }
-        }
-
-    /** A local db `desc` file: `%KEY%` lines, each followed by its value (first line kept). */
-    private fun parseDesc(lines: List<String>): Map<String, String> {
-        val fields = HashMap<String, String>()
-        for (i in lines.indices) {
-            val key = lines[i]
-            if (key.length > 2 && key.startsWith('%') && key.endsWith('%')) fields[key.trim('%')] = lines.getOrNull(i + 1).orEmpty()
-        }
-        return fields
-    }
+    suspend fun installed(): List<Package> = withContext(Dispatchers.IO) { installedIn(localDb) }
 
     suspend fun install(pkg: Package) =
         if (pkg.repo == AUR) {
@@ -164,6 +142,30 @@ class Pacman(
         private const val TAG = "pacman"
 
         private const val MAX_RESULTS = 100
+
+        internal fun installedIn(localDb: File): List<Package> =
+            localDb
+                .listFiles()
+                .orEmpty()
+                .mapNotNull { dir -> runCatching { parseDesc(File(dir, "desc").readLines()) }.getOrNull() }
+                .sortedByDescending { it["INSTALLDATE"]?.toLongOrNull() ?: 0 }
+                .distinctBy { it["NAME"] }
+                .mapNotNull { fields ->
+                    // %REASON% 1 = installed as a dependency; explicit packages have no entry.
+                    if (fields["REASON"] == "1") return@mapNotNull null
+                    val name = fields["NAME"] ?: return@mapNotNull null
+                    Package(name, fields["VERSION"].orEmpty(), fields["DESC"].orEmpty(), null, installed = true)
+                }.sortedBy { it.name }
+
+        /** A local db `desc` file: `%KEY%` lines, each followed by its value (first line kept). */
+        private fun parseDesc(lines: List<String>): Map<String, String> {
+            val fields = HashMap<String, String>()
+            for (i in lines.indices) {
+                val key = lines[i]
+                if (key.length > 2 && key.startsWith('%') && key.endsWith('%')) fields[key.trim('%')] = lines.getOrNull(i + 1).orEmpty()
+            }
+            return fields
+        }
 
         /**
          * Deletes the local database entries a killed pacman left without a `desc` (#273), and returns their names.
