@@ -74,14 +74,6 @@ internal class AsciiTorus(
     private val depth = FloatArray(cols * rows)
 
     override fun frame(t: Float) {
-        val intro = (t / GROW_S).coerceIn(0f, 1f)
-        frame(t, 0.55f + 0.45f * (1f - (1f - intro).pow(3)))
-    }
-
-    fun frame(
-        t: Float,
-        scale: Float,
-    ) {
         clear()
         depth.fill(0f)
         val a = t * 1.1f
@@ -90,7 +82,7 @@ internal class AsciiTorus(
         val sinA = sin(a)
         val cosB = cos(b)
         val sinB = sin(b)
-        val k1 = cols * K2 * 3f / (8f * (R1 + R2)) * scale
+        val k1 = cols * K2 * 3f / (8f * (R1 + R2))
         var theta = 0f
         while (theta < TAU) {
             val cosT = cos(theta)
@@ -129,7 +121,6 @@ internal class AsciiTorus(
         const val SQRT2 = 1.4142135f
         const val THETA_STEP = 0.07f
         const val PHI_STEP = 0.02f
-        const val GROW_S = 0.8f
     }
 }
 
@@ -153,20 +144,15 @@ internal class AsciiRipples(
 
     override fun frame(t: Float) {
         clear()
-        val front = t * SPEED / WAVE + LEAD
         val active = drops.filter { t - it.at in 0f..DROP_LIFE_S }
         for (y in 0 until rows) {
             for (x in 0 until cols) {
                 val px = dx(x)
                 val py = dy(y)
                 val r = sqrt(px * px + py * py)
-                var h = 0f
-                if (r < front) {
-                    val angle = atan2(py, px)
-                    val bend = WOBBLE * min(1f, r / 12f) * (sin(3f * angle + wobble[0] + t * 0.7f) * 0.6f + sin(5f * angle + wobble[1] - t * 0.5f) * 0.4f)
-                    val edge = ((front - r) / LEAD).coerceAtMost(1f)
-                    h += cos((r + bend) * WAVE - t * SPEED) * (1f - 0.55f * r / reach) * edge
-                }
+                val angle = atan2(py, px)
+                val bend = WOBBLE * min(1f, r / 12f) * (sin(3f * angle + wobble[0] + t * 0.7f) * 0.6f + sin(5f * angle + wobble[1] - t * 0.5f) * 0.4f)
+                var h = cos((r + bend) * WAVE - t * SPEED) * (1f - 0.55f * r / reach)
                 for (drop in active) {
                     val age = t - drop.at
                     val ddx = px - drop.x
@@ -193,7 +179,6 @@ internal class AsciiRipples(
         const val TAU = 6.2831855f
         const val PI = 3.1415927f
         const val WAVE = 0.3f
-        const val LEAD = TAU / WAVE / 4f
         const val SPEED = 3.6f
         const val WOBBLE = 2.2f
         const val FLOOR = 0.3f

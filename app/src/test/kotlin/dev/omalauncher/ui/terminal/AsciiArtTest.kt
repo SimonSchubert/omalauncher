@@ -22,13 +22,15 @@ class AsciiArtTest {
         }
     }
 
-    @Test fun warpIsFullOfStarsFromItsFirstFrame() {
-        val warp = AsciiWarp(88, 60, 0.5f)
-        warp.frame(0f)
-        val first = warp.drawn().count { it != ' ' }
-        warp.frame(5f)
-        val cruising = warp.drawn().count { it != ' ' }
-        assertTrue("$first cells at first, $cruising later", first * 3 > cruising)
+    @Test fun everyArtIsWholeFromItsFirstFrame() {
+        for (kind in AsciiArt.ALL) {
+            val art = if (kind.fillsScreen) kind.make(88, 60, 0.5f) else kind.make(44, 22, 0.5f)
+            art.frame(0f)
+            val first = art.drawn().count { it != ' ' }
+            art.frame(5f)
+            val later = art.drawn().count { it != ' ' }
+            assertTrue("${kind.name}: $first cells at first, $later later", first * 3 > later)
+        }
     }
 
     @Test fun styleOffersEveryArtByItsName() {
@@ -60,13 +62,5 @@ class AsciiArtTest {
         val torus = AsciiTorus(44, 22, 0.5f)
         torus.frame(1f)
         assertTrue(torus.drawn().filter { it != ' ' }.all { it in AsciiArt.RAMP })
-    }
-
-    @Test fun torusFitsWhileItGrows() {
-        val torus = AsciiTorus(44, 22, 0.5f)
-        torus.frame(2f, 0.55f)
-        val small = torus.drawn().count { it != ' ' }
-        torus.frame(2f)
-        assertTrue(torus.drawn().count { it != ' ' } > small)
     }
 }

@@ -58,7 +58,6 @@ import dev.omalauncher.ui.linuxWindowInput
 import dev.omalauncher.ui.terminal.AsciiArt
 import dev.omalauncher.ui.terminal.LaunchSplash
 import dev.omalauncher.ui.terminal.NativeTerminalView
-import dev.omalauncher.ui.terminal.ScreenText
 import dev.omalauncher.ui.terminal.TerminalColors
 import dev.omalauncher.ui.terminal.TerminalWindows
 import dev.omalauncher.wayland.WindowRenderer
@@ -140,7 +139,7 @@ class LinuxWindowActivity : InstantActivity() {
                 val picked = LauncherStyle.style[Style.TERMINAL_SPLASH]
                 AsciiArt.ALL.filter { it.name in picked }.randomOrNull()
             }
-        var landing by remember { mutableStateOf<ScreenText?>(null) }
+        var ready by remember { mutableStateOf(false) }
         var typed by remember { mutableStateOf(false) }
         val density = LocalDensity.current
         val keyboard = ownKeyboardHeight(sink)
@@ -157,7 +156,7 @@ class LinuxWindowActivity : InstantActivity() {
                                 v.padPx = font.padPx
                                 v.colors = TerminalColors.from(runtime.themes.current?.colors.orEmpty())
                                 v.onTap = { sink?.takeUnless { it.showing }?.show() }
-                                v.onFirstContent = { landing = it }
+                                v.onFirstContent = { ready = true }
                                 v.onInput = { typed = true }
                                 v.onGrid = { _, _, _, _ -> startTerminal(v) }
                                 terminal.session?.let { v.session = it }
@@ -166,7 +165,7 @@ class LinuxWindowActivity : InstantActivity() {
                         },
                         modifier = Modifier.fillMaxSize(),
                     )
-                    if (splash != null) LaunchSplash(terminal.name, landing, typed, splash, Modifier.background(Palette.background))
+                    if (splash != null) LaunchSplash(terminal.name, ready, typed, splash, Modifier.background(Palette.background))
                     if (LauncherStyle.style[Style.KEYBOARD_BUTTON]) KeyboardButton(Modifier.align(Alignment.BottomEnd)) { sink?.toggle() }
                 }
                 if (keyboard > 0) ExtraKeys(runtime, Modifier.background(Palette.background))

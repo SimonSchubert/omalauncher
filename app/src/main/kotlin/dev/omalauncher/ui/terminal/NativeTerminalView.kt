@@ -113,7 +113,7 @@ class NativeTerminalView(
 
     var onTap: () -> Unit = {}
 
-    internal var onFirstContent: (ScreenText) -> Unit = {}
+    internal var onFirstContent: () -> Unit = {}
 
     internal var onInput: () -> Unit = {}
 
@@ -460,21 +460,7 @@ class NativeTerminalView(
     private fun firstContent() {
         if (hadContent) return
         hadContent = true
-        onFirstContent(screenText())
-    }
-
-    private fun screenText(): ScreenText {
-        val text = ScreenText(paints[0].textSize, paints[0].textScaleX, paints[0].typeface, cellWidth.toFloat())
-        for (row in 0 until cells.rows) {
-            for (col in 0 until cells.cols) {
-                val i = cells.index(col, row)
-                val f = cells.flags[i]
-                val cp = cells.codepoints[i]
-                if (cp == 0 || cp == ' '.code || f.has(Cells.SPACER) || f.has(Cells.INVISIBLE)) continue
-                text.add(cellLeft(col), cellTop(row) + baseline, cells.text(i), foregroundOf(i))
-            }
-        }
-        return text
+        onFirstContent()
     }
 
     private fun cellLeft(col: Int) = padPx + col * cellWidth.toFloat()
