@@ -149,10 +149,6 @@ class Proot(
         File(filesDir, "bwrap-shim").delete()
     }
 
-    /**
-     * proot's fake /sys needs these synthetic nodes for Xclipse DRM discovery.
-     * No Android sysfs is modified. Only created when the render node belongs to Xclipse.
-     */
     private fun prepareXclipseSysfs() {
         if (!xclipseIdentity()) {
             clearXclipseSysfs()

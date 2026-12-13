@@ -32,8 +32,22 @@ class Gpu(
         File("/dev/mali0").exists(),
         File("/dev/kgsl-3d0").exists(),
         runCatching { File("/sys/class/kgsl/kgsl-3d0/gpu_model").readText() }.getOrNull(),
-        hasXclipse = xclipseIdentity(),
+        hasXclipse = xclipseIdentity() && xclipseAssetsBundled(),
     )?.let(GpuDrivers::of)
+
+    private fun xclipseAssetsBundled(): Boolean =
+        runCatching {
+            val zink = mutableSetOf<String>()
+            context.assets.list(GpuDrivers.ZINK_ASSET_DIR)?.forEach { name ->
+                if (name == "gbm") {
+                    context.assets.list("${GpuDrivers.ZINK_ASSET_DIR}/gbm")?.forEach { zink += "gbm/$it" }
+                } else {
+                    zink += name
+                }
+            }
+            val radvBundled = context.assets.list("xclipse")?.contains("libvulkan_radeon.so") == true
+            GpuDrivers.xclipseBundled(zink, radvBundled)
+        }.getOrDefault(false)
 
     val supported = spec != null
 
