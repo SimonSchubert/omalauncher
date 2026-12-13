@@ -143,7 +143,12 @@ internal val SINCE =
         listOf("android.sms", "sms").associateWith { 29 } +
         mapOf("launcher(\"lock\")" to 30) +
         listOf("screenRadius", RADIUS_SCREEN).associateWith { 31 } +
-        listOf("pickImage", PICK_INTO_STATE).associateWith { 31 }
+        listOf("pickImage", PICK_INTO_STATE).associateWith { 31 } +
+        mapOf(STORE_ACTION to 32)
+
+const val STORE_APP = "launcher:store"
+
+internal const val STORE_ACTION = "appAction(…, \"$STORE_APP\")"
 
 internal const val RTL_LEVEL = 27
 

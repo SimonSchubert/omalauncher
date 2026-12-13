@@ -108,6 +108,11 @@ widget "owl" {
       music: "muzyka"; minutes: n => "${n} min"; hours: n => "${n} godz."
       day: d => "dzień ${d}"; tiredShort: b => "zmęczona · ${b}%"; tired: b => "zmęczona · bateria ${b}%"; fed: t => "karmiona ${t} temu"
     }
+    th {
+      eggShort: "แตะเพื่อฟัก"; egg: "ไข่ · แตะเพื่อฟัก"; hungryShort: "แตะเพื่อให้อาหาร"; hungry: "หิวแล้ว · แตะเพื่อให้อาหาร"
+      music: "เพลง"; minutes: n => "${n} นาที"; hours: n => "${n} ชม."
+      day: d => "วันที่ ${d}"; tiredShort: b => "เหนื่อย · ${b}%"; tired: b => "เหนื่อย · แบตเตอรี่ ${b}%"; fed: t => "กินเมื่อ ${t} ที่แล้ว"
+    }
   }
 
   source now = clock every 1s

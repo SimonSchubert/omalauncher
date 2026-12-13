@@ -1276,6 +1276,12 @@ class LangTest {
         assertTrue(compileError(voice.replace("owl: 26", "owl: 25")).contains("owl 26"))
     }
 
+    @Test fun theAppStoresMenuNeedsOwl32() {
+        val pin = "widget {\n meta { owl: 32 }\n Text { text: 1; onTap: appAction(\"pin\", \"launcher:store\") } }"
+        Compiler.compile(pin)
+        assertTrue(compileError(pin.replace("owl: 32", "owl: 31")).contains("owl 32"))
+    }
+
     @Test fun lockingTheScreenNeedsOwl30() {
         val lock = "widget {\n meta { owl: 30 }\n Text { text: 1; onTap: launcher(\"lock\") } }"
         Compiler.compile(lock)

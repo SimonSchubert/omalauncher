@@ -1,5 +1,6 @@
 package dev.omalauncher
 
+import androidx.annotation.MainThread
 import android.app.ActivityManager
 import android.content.ComponentCallbacks
 import android.content.Context
@@ -58,10 +59,12 @@ import dev.omalauncher.ui.home.TerminalTiles
 import dev.omalauncher.ui.terminal.TerminalWindows
 import dev.omalauncher.terminal.TerminalLibrary
 import dev.omalauncher.ui.WindowManager
+import dev.omalauncher.ui.STORE_BAG_SVG
 import dev.omalauncher.ui.bitmapMask
 import dev.omalauncher.ui.Palette
 import dev.omalauncher.ui.decodeImageIcon
 import dev.omalauncher.ui.decodeSvgIcon
+import dev.omalauncher.ui.storeSvg
 import dev.omalauncher.upgrade.Provisioner
 import dev.omalauncher.wayland.AndroidClipboard
 import dev.omalauncher.wayland.GuestImages
@@ -528,10 +531,29 @@ class Runtime(
         shortcut: Shortcut,
         mono: Boolean,
     ): ImageBitmap? {
+        if (shortcut.isStore) return storeIcon(mono)
         androidKeyOf(shortcut)?.let { return if (mono) androidApps.masks[it] else androidApps.icons[it] }
         shortcut.owl?.let { file -> return widgets.specs.app(file)?.let { owlIcon(it, mono) } }
         val id = shortcut.linux?.id ?: return null
         return if (mono) linuxApps.masks[id] else linuxApps.icons[id]
+    }
+
+    val storeLabel get() = context.getString(R.string.store_apps_title)
+
+    private var storeIcons: Triple<Int, Int, Pair<ImageBitmap, ImageBitmap>>? = null
+
+    @MainThread
+    fun storeIcon(mono: Boolean): ImageBitmap? {
+        val accent = Palette.accent.toArgb()
+        val plate = Palette.surface.toArgb()
+        val icons =
+            storeIcons?.takeIf { it.first == accent && it.second == plate }?.third ?: run {
+                val size = (52 * context.resources.displayMetrics.density).toInt()
+                val icon = decodeSvgIcon(storeSvg(plate), size, accent) ?: return null
+                val bag = decodeSvgIcon(STORE_BAG_SVG, size, accent) ?: return null
+                (icon.asImageBitmap() to bitmapMask(bag).asImageBitmap()).also { storeIcons = Triple(accent, plate, it) }
+            }
+        return if (mono) icons.second else icons.first
     }
 
     private val owlIcons = mutableStateMapOf<Pair<String, Int>, Pair<ImageBitmap, ImageBitmap>>()
@@ -578,7 +600,8 @@ class Runtime(
     }
 
     fun shortcutLabel(shortcut: Shortcut) =
-        androidKeyOf(shortcut)?.let { androidApps.labels[it] }
+        storeLabel.takeIf { shortcut.isStore }
+            ?: androidKeyOf(shortcut)?.let { androidApps.labels[it] }
             ?: shortcut.owl?.let { widgets.specs.app(it)?.name }
             ?: shortcut.label
 
@@ -633,6 +656,7 @@ class Runtime(
         shortcut.component?.let { c -> androidApps.pinned(c, shortcut.profile)?.let(androidApps::open) ?: androidApps.open(c, shortcut.profile) }
         shortcut.androidShortcut?.let { androidApps.open(it, shortcut.profile) }
         shortcut.owl?.let(::openOwlApp)
+        if (shortcut.isStore) openAppStore()
     }
 
     fun launch(app: LinuxApp) {
@@ -680,6 +704,8 @@ class Runtime(
     ) {
         InstantActivity.startInstantly(context, SettingsActivity.intent(context, page, homePage))
     }
+
+    fun openAppStore() = openSettings(SettingsPage.AppStore, widgets.activePage)
 
     fun openOwlApp(name: String) {
         if (widgets.isApp(name)) InstantActivity.startInstantly(context, OwlAppActivity.intent(context, name))

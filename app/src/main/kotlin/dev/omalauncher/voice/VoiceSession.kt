@@ -1087,6 +1087,10 @@ class VoiceSession(
          * told by a letter only Persian has before any punctuation ("تمام فایل‌ها…" is all files, "موافق نیستم" I don't agree).
          */
         private const val NOT_PERSIAN = "(?!\\s+[^\\p{P}]*[پچژگکی\\u200C])"
+
+        private const val THAI_POLITE = "(?:\\s*(?:ครับผม|ครับ|คับ|ค่ะ|คะ|จ้ะ|จ้า|นะ|เลย|สิ))*"
+        private const val THAI_OK = "(?:ใช่|ได้|โอเค|ตกลง)$THAI_POLITE"
+
         internal val YES =
             Regex(
                 "^$EDGE(?:(?:yes|yeah|yep|sure|ok|okay|allow|allowed|approve|go ahead|do it|go|fine|alright|please do|" +
@@ -1120,6 +1124,7 @@ class VoiceSession(
                     "|(?:oczywiście|no jasne|jasne że tak|zgoda|zgadzam się|zezwalam|pozwalam|zrób to|zrób tak|rób to|wykonaj|wykonaj to|w porządku|" +
                     "może być|spoko|okej|dawaj|śmiało|Śmiało|działaj|proszę bardzo)(?![\\p{L}\\p{N}])" +
                     "|(?:tak|tak tak|dobrze|jasne|pewnie|zezwól|pozwól|kontynuuj|zrób|rób|dalej)(?=\\p{P}|$EDGE$)" +
+                    "|(?:(?:$THAI_OK|(?:อนุญาต|อนุมัติ|ยืนยัน|เห็นด้วย|แน่นอน|ทำต่อ|ทำ|ไปต่อ|ดำเนินการต่อ|ดำเนินการ|ลุย|จัดไป|เอา|ดี|ไม่มีปัญหา|ครับ|ค่ะ|อืม|อือ|เออ)$THAI_POLITE)$EDGE)+$" +
                     "|是|好|可以|行|对|對(?!不)|允許|嗯|はい|ええ|うん|いいよ|どうぞ|お願い)",
                 RegexOption.IGNORE_CASE,
             )
@@ -1148,19 +1153,21 @@ class VoiceSession(
                     "취소|취소해|취소해 줘|취소해줘|취소해 주세요|취소할게|거부|거절|허용 안 함|허용하지 마|필요 없어|필요없어|필요 없어요|필요 없습니다|" +
                     "nie|nie nie|nie$EDGE(?:dziękuję|dzięki)|nie trzeba|nie rób|nie rób tego|nie rób tak|nie zgadzam się|nie zezwalaj|nie pozwalaj|nie zezwalam|nie pozwalam|" +
                     "nie chcę|nie ma mowy|w żadnym wypadku|absolutnie nie|odmawiam|odmów|anuluj|anuluj to|przestań|zatrzymaj|zatrzymaj się|zostaw|zostaw to|daj spokój|nieważne|niepotrzebne|" +
+                    "(?:(?:ไม่|ไม่ใช่|ไม่ได้|ไม่เอา|ไม่ต้อง|ไม่ต้องทำ|ไม่ต้องการ|ไม่ทำ|ไม่อนุญาต|ไม่อนุมัติ|ไม่ตกลง|ไม่โอเค|ไม่เห็นด้วย|ไม่เป็นไร|" +
+                    "อย่า|อย่าทำ|ห้าม|ห้ามทำ|หยุด|หยุดก่อน|พอ|พอแล้ว|ยกเลิก|ปฏิเสธ|ช่างมัน|ช่างเถอะ|เปล่า)$THAI_POLITE$EDGE)+(?:ขอบคุณ$THAI_POLITE)?|" +
                     "不要|不用|不行|不|别|別|算了|取消|拒絕|いいえ|いや|だめ|ダメ|やめて|キャンセル)$EDGE$",
                 RegexOption.IGNORE_CASE,
             )
 
         internal val ALWAYS =
             Regex(
-                "^$EDGE(?:(?:yes|yeah|yep|sure|ok|okay|ja|si|sí|sì|certo|oui|sim|ya|iya|да|так|evet|tamam|có|Có|vâng|ừ|Ừ|được|Được|نعم|[أا]جل|[أاإ]يو[هةا]|موافق|تمام|طيب|[أا]وكي|بله|[آا]ره|باشه|حتم$AN|البته|او$K$Y|네|예|응|좋아|그래|tak|dobrze|jasne)$EDGE|(?:是|好|對|はい)$EDGE)?" +
+                "^$EDGE(?:(?:yes|yeah|yep|sure|ok|okay|ja|si|sí|sì|certo|oui|sim|ya|iya|да|так|evet|tamam|có|Có|vâng|ừ|Ừ|được|Được|نعم|[أا]جل|[أاإ]يو[هةا]|موافق|تمام|طيب|[أا]وكي|بله|[آا]ره|باشه|حتم$AN|البته|او$K$Y|네|예|응|좋아|그래|tak|dobrze|jasne|$THAI_OK)$EDGE|(?:是|好|對|はい)$EDGE)?" +
                     "(?:allow always|always|immer|siempre|toujours|sempre|selalu|всегда|завжди|总是|始终|一直|永远|總是|始終|永遠|一律|いつも|常に|ずっと|her zaman|hep|daima|consenti sempre|luôn luôn|luôn cho phép|cho phép luôn|luôn|" +
                     // Arabic: دائما with ئ or ي, and "allow always" in the orders it is said.
                     "(?:(?:[أاإ]سمح|[أاإ]سمح به|[أاإ]سمح بذلك|السماح|سماح)$EDGE)?دا[ئي]م$AN|سماح دائم|دوم$AN|على الدوام|في كل مر[ةه]|كل مر[ةه]|" +
                     // Persian: همیشه, the card's word, and "allow always" in the orders it is said. دائما is in the Arabic.
-                    "(?:(?:اجازه بده|اجازه|مجاز)$EDGE)?(?:برا$Y )?هم${Y}شه|اجازه هم${Y}شگ$Y|هم${Y}شگ$Y|همواره|هر بار|هر دفعه|دا\\u06CCم$AN|항상|늘|언제나|매번|계속(?= 허용)|(?:(?:zezwalaj|zezwól|pozwalaj|pozwól)$EDGE)?zawsze|za każdym razem)" +
-                    "(?:$EDGE(?:allow it|allow|erlauben|autoriser|izin ver|consenti|autorizza|cho phép|[أاإ]سمح|[أاإ]سمح به|[أاإ]سمح بذلك|السماح|سماح|مسموح|اجازه بده|اجازه م$Y${ZW}ده?م|اجازه|مجاز|مجازه|مجاز است|مجاز باشه|مجاز باشد|허용|허용해|허용해 줘|허용해줘|허용해 주세요|허용해주세요|허용해요|허용합니다|허용할게|zezwalaj|zezwól|zezwalam|pozwalaj|pozwól|允许|允許|許可))?$EDGE$",
+                    "(?:(?:اجازه بده|اجازه|مجاز)$EDGE)?(?:برا$Y )?هم${Y}شه|اجازه هم${Y}شگ$Y|هم${Y}شگ$Y|همواره|هر بار|هر دفعه|دا\\u06CCم$AN|항상|늘|언제나|매번|계속(?= 허용)|(?:(?:zezwalaj|zezwól|pozwalaj|pozwól)$EDGE)?zawsze|za każdym razem|(?:อนุญาต$EDGE)?(?:ทุกครั้ง|เสมอ|ตลอดเวลา|ตลอดไป|ตลอด)$THAI_POLITE)" +
+                    "(?:$EDGE(?:allow it|allow|erlauben|autoriser|izin ver|consenti|autorizza|cho phép|[أاإ]سمح|[أاإ]سمح به|[أاإ]سمح بذلك|السماح|سماح|مسموح|اجازه بده|اجازه م$Y${ZW}ده?م|اجازه|مجاز|مجازه|مجاز است|مجاز باشه|مجاز باشد|허용|허용해|허용해 줘|허용해줘|허용해 주세요|허용해주세요|허용해요|허용합니다|허용할게|zezwalaj|zezwól|zezwalam|pozwalaj|pozwól|อนุญาต$THAI_POLITE|允许|允許|許可))?$EDGE$",
                 RegexOption.IGNORE_CASE,
             )
 
