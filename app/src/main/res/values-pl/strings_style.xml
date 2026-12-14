@@ -12,7 +12,6 @@
     <!-- The font of the launcher and its widgets. -->
     <string name="style_launcher_widgets">launcher i widżety</string>
     <string name="style_theme">motyw</string>
-    <string name="style_background">tło</string>
     <string name="style_terminal">terminal</string>
 
     <!-- Option names and their choices, in a narrow column beside the choices. -->
@@ -219,4 +218,10 @@
     <string name="style_screens_frame">ramka</string>
     <string name="style_screens_wrap">cały ekran</string>
     <string name="style_screens_inset">z marginesem</string>
+    <string name="style_wallpaper_animated">animowana</string>
+    <string name="style_wallpaper">tapeta</string>
+    <string name="style_wallpaper_lock">ekran blokady</string>
+    <string name="style_wallpaper_like_home">jak na ekranie głównym</string>
+    <string name="style_wallpaper_image">obraz</string>
+    <string name="style_wallpaper_lock_use">pokaż na ekranie blokady</string>
 </resources>

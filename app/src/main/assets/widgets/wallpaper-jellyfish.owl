@@ -1,0 +1,161 @@
+wallpaper "jellyfish" {
+  // A quiet deep sea: glowing jellyfish drift up through it in the theme's colors. By day some light falls in from
+  // above; from half past six in the evening it fades, and by ten only the jellyfish are left glowing.
+  meta { owl: 32; description: "Glowing jellyfish drifting up through a deep sea that gets darker at night"; version: "1.0.0"; license: "MIT" }
+
+  source modes = android.modes
+  source now = clock every 1m
+
+  background: mix(background, black, 0.5)
+  fps: modes.saver ? 8 : 20
+
+  // The hour with its minutes, 18.5 at half past six in the evening. Put a fixed number here to see another time.
+  let hour = num(fmtTime(now, "H"), 12) + num(fmtTime(now, "m"), 0) / 60
+
+  // 1 by day, 0 at night, changing slowly from 6 to 8:30 and from 18:30 to 22.
+  let day = hour < 12 ? clamp((hour - 6) / 2.5, 0, 1) : clamp((22 - hour) / 3.5, 0, 1)
+
+  Shader {
+    fill: true
+    fallback: mix(background, black, 0.5)
+    uniforms: { base: background, a: accent, b: magenta, c: cyan, deep: blue, day: day }
+    code: """
+      uniform half4 base;
+      uniform half4 a;
+      uniform half4 b;
+      uniform half4 c;
+      uniform half4 deep;
+      uniform float day;
+
+      const int JELLIES = 6;
+      const int TENTACLES = 5;
+
+      float rnd(float n) {
+        n = fract(n * 0.1031);
+        n *= n + 33.33;
+        n *= n + n;
+        return fract(n);
+      }
+
+      // One jellyfish's light at q, where its bell is about 1 wide to each side and its tentacles hang to y = 4.5.
+      // x is the body, y its bright lines, z the soft glow around it.
+      float3 jelly(float2 q, float beat, float seed) {
+        float squeeze = 0.5 + 0.5 * sin(beat);
+        float wide = 1.0 - 0.16 * squeeze;
+        float tall = 0.82 + 0.14 * squeeze;
+
+        float glow = exp(-dot(q, q) * 0.42);
+        float body = 0.0;
+        float lines = 0.0;
+
+        // the bell: a dome over a scalloped hem
+        float hem = 0.16 + 0.05 * cos(q.x / wide * 15.0);
+        float2 d = float2(q.x / wide, q.y / (q.y < 0.0 ? tall : 0.75));
+        float r = length(d);
+        float inside = smoothstep(1.0, 0.94, r) * smoothstep(hem + 0.05, hem - 0.03, q.y);
+        body += inside * (0.30 + 0.55 * r * r * r);
+        lines += inside * smoothstep(0.86, 0.98, r) * 0.55;
+        lines += inside * smoothstep(0.13, 0.0, abs(q.y - hem + 0.05)) * 0.35;
+        // ribs running down it, and the lit heart within
+        float rib = abs(sin(asin(clamp(d.x / max(sqrt(max(1.0 - d.y * d.y, 0.0)), 0.05), -1.0, 1.0)) * 4.0));
+        body += inside * smoothstep(0.25, 0.0, rib) * 0.14;
+        float2 h = (q - float2(0.0, -0.22)) / float2(0.42, 0.30);
+        lines += exp(-dot(h, h) * 2.0) * 0.55 * inside;
+
+        // what hangs from it trails behind each beat
+        float down = q.y - 0.12;
+        if (down > 0.0) {
+          for (int k = 0; k < TENTACLES; k++) {
+            float n = float(k);
+            float side = (n - 2.0) / 2.0;
+            float len = 2.6 + 1.7 * rnd(seed + n * 3.7);
+            float along = down / len;
+            if (along < 1.0) {
+              float sway = sin(down * 1.7 - beat * 0.55 + n * 1.3 + seed) * 0.27 * (1.0 - exp(-down * 0.8));
+              float x = side * 0.74 * wide * (1.0 - 0.22 * along) + sway;
+              float thin = mix(0.045, 0.018, along);
+              float away = abs(q.x - x);
+              float fade = (1.0 - along) * (1.0 - along) * smoothstep(0.0, 0.16, down);
+              lines += (smoothstep(thin, 0.0, away) * 0.55 + exp(-away * 11.0) * 0.10) * fade;
+            }
+          }
+          // two frilly arms in the middle
+          float arm = down / 1.9;
+          if (arm < 1.0) {
+            for (int k = 0; k < 2; k++) {
+              float s = float(k) * 2.0 - 1.0;
+              float x = s * 0.17 + 0.12 * down * sin(down * 2.1 - beat * 0.5 + s);
+              float w = (0.13 + 0.035 * sin(down * 13.0 + s * 2.0)) * (1.0 - arm);
+              body += smoothstep(w, w * 0.3, abs(q.x - x)) * 0.34 * (1.0 - arm) * smoothstep(0.0, 0.16, down);
+            }
+          }
+        }
+        return float3(body, lines, glow);
+      }
+
+      half4 main(float2 p) {
+        float2 uv = p / size;
+        float tallness = size.y / size.x;
+        float2 at = float2(uv.x, uv.y * tallness);
+        float light = smoothstep(0.0, 1.0, day);
+
+        // the water: the theme's background, made dark where the theme is a light one
+        float bright = dot(base.rgb, half3(0.3, 0.59, 0.11));
+        float3 dark = base.rgb * min(1.0, 0.11 / max(bright, 0.01));
+        float3 top = mix(dark * 0.6, mix(dark, mix(deep.rgb, a.rgb, 0.4), 0.30), light);
+        float3 low = mix(dark * 0.22, dark * 0.62, light);
+        float3 col = mix(top, low, smoothstep(0.0, 0.85, uv.y));
+
+        // light falling in from above, only by day
+        float slant = uv.x + uv.y * 0.35;
+        float rays = (0.5 + 0.5 * sin(slant * 9.0 + time * 0.11)) * (0.5 + 0.5 * sin(slant * 17.0 - time * 0.07 + 1.0));
+        col += mix(deep.rgb, a.rgb, 0.5) * rays * 0.16 * light * smoothstep(0.75, 0.0, uv.y);
+
+        // specks sinking slowly, in two layers
+        for (int i = 0; i < 2; i++) {
+          float n = float(i);
+          float2 g = at * (9.0 + 6.0 * n) + float2(0.25 * sin(time * 0.1 + n), -time * (0.05 + 0.03 * n));
+          float2 cell = floor(g);
+          float pick = rnd(cell.x * 7.0 + mod(cell.y, 512.0) * 131.0 + n * 57.0);
+          if (pick > 0.72) {
+            float2 spot = float2(0.2 + 0.6 * rnd(pick * 911.0), 0.2 + 0.6 * rnd(pick * 577.0));
+            float twinkle = 0.6 + 0.4 * sin(time * 0.5 + pick * 90.0);
+            col += mix(a.rgb, c.rgb, 0.5) * smoothstep(0.075, 0.0, length(fract(g) - spot)) * twinkle * (0.26 - 0.10 * n);
+          }
+        }
+
+        // the jellyfish, far ones first: smaller, dimmer and slower
+        for (int i = 0; i < JELLIES; i++) {
+          float n = float(i);
+          float near = (n + 1.0) / float(JELLIES);
+          float r = mix(0.045, 0.135, near * near);
+          float beat = time * mix(1.5, 1.05, near) + n * 2.4;
+          float trip = time * mix(0.006, 0.010, near) + fract(n * 0.618 + 0.30);
+          float lap = floor(trip);
+          // a little push with every beat
+          float y = mix(tallness + r * 2.6, -r * 5.0, fract(trip)) - r * 0.14 * sin(beat - 0.9);
+          float lane = fract(n * 0.382 + 0.2 + lap * 0.27);
+          float x = 0.14 + 0.72 * lane + 0.05 * sin(time * 0.09 + n * 1.9);
+          float2 q = (at - float2(x, y)) / r;
+          if (abs(q.x) < 3.4 && q.y > -3.4 && q.y < 4.6) {
+            float lean = 0.16 * sin(time * 0.13 + n * 2.7);
+            q = float2(q.x * cos(lean) - q.y * sin(lean), q.x * sin(lean) + q.y * cos(lean));
+            float3 j = jelly(q, beat, n * 17.0 + 3.0);
+            float kind = mod(n, 3.0);
+            float3 tint = kind < 0.5 ? c.rgb : (kind < 1.5 ? b.rgb : a.rgb);
+            float shown = mix(0.35, 0.95, near) * mix(0.85, 1.0, light);
+            // each beat lights it up a little
+            float pulse = 0.85 + 0.15 * sin(beat + 0.6);
+            col = mix(col, tint * 0.55, min(j.x, 1.0) * 0.5 * shown);
+            col += tint * (j.x * 0.45 + j.z * 0.17 * pulse) * shown;
+            col += mix(tint, float3(1.0), 0.35) * j.y * 0.75 * shown * pulse;
+          }
+        }
+
+        // a grain too fine to see, so the dark doesn't show in bands
+        col += (fract(sin(dot(floor(p), float2(12.9898, 78.233))) * 43758.5453) - 0.5) / 200.0;
+        return half4(clamp(col, 0.0, 1.0), 1.0);
+      }
+    """
+  }
+}

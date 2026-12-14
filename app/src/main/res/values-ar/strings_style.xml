@@ -12,7 +12,6 @@
     <!-- The font of the launcher and its widgets. -->
     <string name="style_launcher_widgets">المشغّل والأدوات</string>
     <string name="style_theme">السمة</string>
-    <string name="style_background">الخلفية</string>
     <string name="style_terminal">الطرفية</string>
 
     <!-- Option names and their choices, in a narrow column beside the choices. -->
@@ -223,4 +222,10 @@
     <string name="style_screens_frame">الإطار</string>
     <string name="style_screens_wrap">ملء الشاشة</string>
     <string name="style_screens_inset">بهامش</string>
+    <string name="style_wallpaper_animated">متحركة</string>
+    <string name="style_wallpaper">خلفية</string>
+    <string name="style_wallpaper_lock">شاشة القفل</string>
+    <string name="style_wallpaper_like_home">مثل الشاشة الرئيسية</string>
+    <string name="style_wallpaper_image">صورة</string>
+    <string name="style_wallpaper_lock_use">عرضها على شاشة القفل</string>
 </resources>

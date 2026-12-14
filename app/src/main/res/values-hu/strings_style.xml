@@ -8,7 +8,6 @@
     <string name="style_system_bars">rendszersávok</string>
     <string name="style_launcher_widgets">launcher és widgetek</string>
     <string name="style_theme">téma</string>
-    <string name="style_background">háttér</string>
     <string name="style_terminal">terminál</string>
     <string name="style_icons">ikonok</string>
     <string name="style_monochrome">egyszínű</string>
@@ -169,4 +168,10 @@
     <string name="style_screens_frame">keret</string>
     <string name="style_screens_wrap">teljes</string>
     <string name="style_screens_inset">behúzott</string>
+    <string name="style_wallpaper_animated">animált</string>
+    <string name="style_wallpaper">háttérkép</string>
+    <string name="style_wallpaper_lock">lezárási képernyő</string>
+    <string name="style_wallpaper_like_home">mint a kezdőképernyőn</string>
+    <string name="style_wallpaper_image">kép</string>
+    <string name="style_wallpaper_lock_use">megjelenítés a lezárási képernyőn</string>
 </resources>

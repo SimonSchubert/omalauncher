@@ -1,0 +1,85 @@
+wallpaper "tank" {
+  // The battery as a tank: it's as full as the battery, stays level when you tilt the phone, bubbles while charging
+  // and takes the theme's red when low.
+  meta { owl: 32; description: "A tank as full as the battery: it sloshes as you tilt the phone and bubbles while charging"; version: "1.0.0"; license: "MIT" }
+
+  source modes = android.modes
+  source tilt = android.motion
+  source bat = android.battery
+
+  background: background
+  fps: modes.saver ? 10 : 24
+
+  let full = (bat.level ?? 50) / 100
+  let liquid = full <= 0.2 ? red : accent
+
+  // Eased, so the tank fills up when the screen comes on and the surface swings back like water.
+  state level = 0
+  state lean = 0
+  state swing = 0
+  state fizz = 0
+  every frame {
+    let step = min(dt, 0.1)
+    level = level + (full - level) * min(1, step * 1.5)
+    swing = (swing + ((tilt.x ?? 0) - lean) * 30 * step) * max(0, 1 - step * 2.5)
+    lean = clamp(lean + swing * step, -1, 1)
+    fizz = fizz + ((bat.charging ? 1 : 0) - fizz) * min(1, step * 2)
+  }
+
+  Shader {
+    fill: true
+    fallback: alpha(liquid, 0.2)
+    uniforms: { base: background, liquid: liquid, lit: foreground, level: level, lean: lean, fizz: fizz }
+    code: """
+      uniform half4 base;
+      uniform half4 liquid;
+      uniform half4 lit;
+      uniform float level;
+      uniform float lean;
+      uniform float fizz;
+
+      float rnd(float n) {
+        n = fract(n * 0.1031);
+        n *= n + 33.33;
+        n *= n + n;
+        return fract(n);
+      }
+
+      float surface(float x, float speed, float shift) {
+        float wave = 0.007 * sin(x * 9.0 + time * speed + shift) + 0.004 * sin(x * 17.0 - time * speed * 1.4 + shift);
+        return 0.94 - level * 0.84 - (x - 0.5) * lean * 0.45 + wave;
+      }
+
+      half4 main(float2 p) {
+        float2 uv = p / size;
+        float wide = size.x / size.y;
+        float3 col = base.rgb;
+
+        // a second surface behind the first gives it depth
+        float back = surface(uv.x, 0.9, 2.0) - 0.012;
+        float front = surface(uv.x, 1.3, 0.0);
+        if (uv.y > back) col = mix(base.rgb, liquid.rgb, 0.14);
+        if (uv.y > front) {
+          float depth = clamp((uv.y - front) / 0.7, 0.0, 1.0);
+          col = mix(base.rgb, liquid.rgb, mix(0.42, 0.10, depth));
+
+          // slow light from above
+          float rays = sin(uv.x * 7.0 + uv.y * 3.0 + time * 0.3) * sin(uv.x * 13.0 - uv.y * 2.0 - time * 0.2);
+          col += liquid.rgb * max(rays, 0.0) * 0.07 * (1.0 - depth);
+
+          for (int i = 0; i < 14; i++) {
+            float n = float(i);
+            float rise = fract(rnd(n) + time * (0.05 + 0.07 * rnd(n + 40.0)));
+            float2 at = float2(rnd(n + 80.0) + 0.015 * sin(time * 1.5 + n), 1.02 - rise);
+            float r = 0.003 + 0.006 * rnd(n + 120.0);
+            float d = length((uv - at) * float2(wide, 1.0));
+            float ring = smoothstep(r, r * 0.8, d) * (0.25 + 0.75 * smoothstep(r * 0.4, r * 0.9, d));
+            col = mix(col, lit.rgb, ring * 0.4 * fizz * step(front + r, at.y));
+          }
+        }
+        col = mix(col, mix(liquid.rgb, lit.rgb, 0.35), smoothstep(0.0022, 0.0, abs(uv.y - front)) * 0.8);
+        return half4(col, 1.0);
+      }
+    """
+  }
+}

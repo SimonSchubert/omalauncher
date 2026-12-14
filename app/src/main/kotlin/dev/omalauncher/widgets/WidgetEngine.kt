@@ -28,6 +28,8 @@ import dev.omalauncher.linux.runJob
 import dev.omalauncher.ui.Palette
 import dev.omalauncher.theme.Style
 import dev.omalauncher.theme.StyleStore
+import dev.omalauncher.theme.WallpaperPlace
+import dev.omalauncher.theme.wallpaperState
 import dev.omalauncher.ui.LauncherStyle
 import dev.omalauncher.upgrade.Managed
 import dev.omalauncher.upgrade.Policy
@@ -50,11 +52,13 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import java.io.File
@@ -504,6 +508,59 @@ class WidgetEngine(
 
     fun instance(spec: WidgetSpec): WidgetInstance? = instances[spec.file.name]?.takeIf { it.program === spec.program }
 
+    fun wallpapers(): List<WidgetSpec> = specs.filter { it.kind == OwlKind.Wallpaper && it.program != null }
+
+    class Wallpaper(
+        val file: String,
+        val stamp: Long,
+        val instance: WidgetInstance,
+    )
+
+    fun wallpaperEdits(): Flow<Any> = snapshotFlow { specs.filter { it.kind == OwlKind.Wallpaper }.map { it.file.name to it.stamp } }
+
+    @MainThread
+    suspend fun wallpaperStill(spec: WidgetSpec): File? = drawingStill.withLock { drawStill(spec) }
+
+    private val drawingStill = Mutex()
+
+    private suspend fun drawStill(spec: WidgetSpec): File? {
+        val inst = instance(spec) ?: return null
+        val name = spec.file.name
+        val dm = context.resources.displayMetrics
+        val stills = File(context.cacheDir, "wallpapers")
+        val colors = Palette.current.named.hashCode()
+        val out = File(stills, "$name.${listOf(spec.stamp, colors, dm.widthPixels, dm.heightPixels).joinToString("-")}.png")
+        if (withContext(Dispatchers.IO) { out.isFile }) return out
+        previewing += name
+        val ok =
+            try {
+                previews.renderScreen(spec, inst, dm.widthPixels, dm.heightPixels, listOf(Previews.Shot(out, STILL_AFTER_MS, shrink = 3)), loadedOf(inst))
+            } finally {
+                previewing.remove(name)
+            }
+        withContext(Dispatchers.IO) { stills.listFiles { f -> f.name.startsWith("$name.") && f != out }?.forEach { it.delete() } }
+        return out.takeIf { ok }
+    }
+
+    @MainThread
+    suspend fun newWallpaper(
+        name: String,
+        current: Wallpaper?,
+        shown: () -> Boolean,
+    ): Wallpaper? {
+        val file = File(dir, name)
+        val stamp = withContext(Dispatchers.IO) { file.lastModified() }
+        if (current != null && current.file == file.name && current.stamp == stamp) return null
+        val program =
+            withContext(Dispatchers.IO) { runCatching { Compiler.compile(file.readText()) } }
+                .onFailure { Log.w("widgets", "can't show the wallpaper ${file.name}", it) }
+                .getOrNull()
+        if (program?.kind != OwlKind.Wallpaper) return null
+        val inst = WidgetInstance(program, services, { writeError(file, it, append = true) }, linux = { linux })
+        inst.start(scope, shown)
+        return Wallpaper(file.name, stamp, inst)
+    }
+
     fun tap(spec: WidgetSpec) {
         val inst = instance(spec) ?: return
         spec.program?.onTap?.run(inst.root, emptyList())
@@ -807,10 +864,13 @@ class WidgetEngine(
     ) {
         val name = spec.file.name
         val dm = context.resources.displayMetrics
+        val wallpaper = spec.kind == OwlKind.Wallpaper
+        val screen = File(previewDir, "$name.screen.png")
+        val shots = if (wallpaper) listOf(Previews.Shot(screen, 2_000), Previews.Shot(File(previewDir, "$name.later.png"), 3_000)) else listOf(Previews.Shot(screen))
         previewing += name
         val ok =
             try {
-                previews.renderScreen(spec, inst, dm.widthPixels, dm.heightPixels, File(previewDir, "$name.screen.png"), loadedOf(inst))
+                previews.renderScreen(spec, inst, dm.widthPixels, dm.heightPixels, shots, loadedOf(inst))
             } finally {
                 previewing.remove(name)
             }
@@ -821,9 +881,15 @@ class WidgetEngine(
                     OwlKind.Panel -> "a panel has no tile"
                     OwlKind.Keybar -> "the terminal key bar has no tile"
                     OwlKind.Strip -> "the strip has no tile"
+                    OwlKind.Wallpaper -> "a wallpaper has no tile"
                     else -> "an app has no tile"
                 }
-        writeCheck(spec.file, hash, "ok", if (ok) "$tile\nscreen $hash ${dm.widthPixels}x${dm.heightPixels}" else "$tile; rendering its screen failed")
+        val lines = mutableListOf(if (ok) "$tile\nscreen $hash ${dm.widthPixels}x${dm.heightPixels}" else "$tile; rendering its screen failed")
+        if (wallpaper) {
+            if (ok) lines += "later $hash"
+            lines += "wallpaper $hash ${wallpaperState(LauncherStyle.style, name, withContext(Dispatchers.IO) { WallpaperPlace.shown(context) })}"
+        }
+        writeCheck(spec.file, hash, "ok", lines.joinToString("\n"))
     }
 
     /**
@@ -954,7 +1020,8 @@ class WidgetEngine(
                     error == null -> target.delete()
                     append -> {
                         errorDir.mkdirs()
-                        if (target.length() < 64 shl 10) target.appendText("runtime: $error\n")
+                        val line = "runtime: $error"
+                        if (target.length() < 64 shl 10 && (!target.exists() || line !in target.readLines())) target.appendText("$line\n")
                     }
                     else -> {
                         errorDir.mkdirs()
@@ -1078,6 +1145,8 @@ class WidgetEngine(
 
         private const val SCREEN_SETTLE_MS = 3_000L
 
+        private const val STILL_AFTER_MS = 1_000L
+
         private const val TERMINAL_ASSET = "45-terminal.owl"
 
         const val DRAWER = "drawer.owl"
@@ -1157,6 +1226,11 @@ class WidgetEngine(
             keyboard while typing in a terminal, and .stock-keybar.owl the bar as shipped; strip.owl (`strip "name" { }`)
             is the strip of recent apps above home's prompt bar, and .stock-strip.owl the strip as shipped.
 
+            An animated wallpaper for the lock screen or home is a `wallpaper "name" { }` file there (docs/wallpapers.md),
+            picked in ${StyleStore.FILE} with wallpaper for home and lock-wallpaper for the lock screen. When the user asks for a
+            live wallpaper or an animated lock screen, write one. Only the user can make the launcher Android's wallpaper, once,
+            in settings › style › wallpaper; owl-check says whether they have.
+
             Saved files show up on the phone within a second. After saving, run `owl-check <file>`: it prints the errors
             and the path of a PNG of the tile or view, drawn with live data; look at it to check the layout. examples/
             holds more widgets to learn from or move up to use. Scripts and hooks can set a running widget's state or
@@ -1164,8 +1238,8 @@ class WidgetEngine(
 
             ## The launcher's look and home
 
-            The launcher's look (theme, background, tile spacing and borders, corners, the system bars' colors, the
-            terminals' font) is ~/${StyleStore.GUEST_DIR}/${StyleStore.FILE}; ${StyleStore.DEFAULTS} next to it lists
+            The launcher's look (theme, the wallpapers of home and the lock screen, an image or an animated one each, tile
+            spacing and borders, corners, the system bars' colors, the terminals' font) is ~/${StyleStore.GUEST_DIR}/${StyleStore.FILE}; ${StyleStore.DEFAULTS} next to it lists
             every setting with its default and range. Changes show within a second; ${StyleStore.ERRORS} there says what
             was ignored and why.
 

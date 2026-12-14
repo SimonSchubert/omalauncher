@@ -1,10 +1,7 @@
 package dev.omalauncher.ui.settings
 
 import dev.omalauncher.ui.LocalPanelScrollEnd
-import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.annotation.StringRes
-import androidx.activity.result.PickVisualMediaRequest
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -54,7 +51,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.focus.FocusRequester
@@ -172,7 +168,7 @@ fun StyleScreen(
                 },
                 onRemove = { removing = it },
             )
-            store.current?.let { BackgroundSection(store, it) }
+            store.current?.let { WallpaperSection(runtime, it, onAgent) }
             Heading(R.string.style_home_screen)
             val style = runtime.style
             Flag(R.string.style_icons, R.string.style_monochrome, R.string.style_colored, style, Style.MONOCHROME_ICONS)
@@ -399,77 +395,6 @@ private fun ThemeSection(
             )
             if (source != null) BracketAction(stringResource(R.string.style_update), Palette.accent) { scope.launch { store.update(current) } }
             BracketAction(stringResource(R.string.style_remove), Palette.red) { onRemove(current) }
-        }
-    }
-}
-
-@Composable
-private fun BackgroundSection(
-    store: ThemeStore,
-    theme: OmarchyTheme,
-) {
-    val scope = rememberCoroutineScope()
-    val context = LocalContext.current
-    var removed by remember { mutableIntStateOf(0) }
-    val backgrounds = remember(theme, store.background, removed) { theme.backgrounds() }
-    var removing by remember { mutableStateOf<File?>(null) }
-    val pickImage = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
-        if (uri != null) scope.launch { store.addBackground(uri) }
-    }
-    Heading(R.string.style_background)
-    LazyRow(Modifier.bleed(PanelPadding), contentPadding = PaddingValues(horizontal = PanelPadding), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        items(backgrounds, key = { it.path }) { file ->
-            Thumbnail(
-                file,
-                selected = file == store.background,
-                modifier = Modifier.width(120.dp).aspectRatio(16f / 10f),
-                onClick = { scope.launch { store.setBackground(file) } },
-                onLongClick = if (theme.isExtraBackground(file)) ({ removing = file }) else null,
-            )
-        }
-        item(key = "add") {
-            Box(
-                Modifier
-                    .width(120.dp)
-                    .aspectRatio(16f / 10f)
-                    .frame(2.dp, Palette.border, Palette.surface, radius = 12.dp)
-                    .clickable { pickImage.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
-                contentAlignment = Alignment.Center,
-            ) {
-                BasicText("[ ${stringResource(R.string.style_add_image)} ]", style = Mono.copy(color = Palette.accent))
-            }
-        }
-    }
-    Row(
-        Modifier
-            .fillMaxWidth()
-            // Some phones (Android Go) have no live wallpaper picker.
-            .clickable(enabled = !store.liveWallpaperActive) { runCatching { context.startActivity(store.liveWallpaperIntent()) } }
-            .padding(vertical = 8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        if (store.liveWallpaperActive) {
-            // SystemUI defers live-wallpaper color changes until the screen turns off.
-            BasicText(
-                stringResource(R.string.style_wallpaper_active),
-                style = Mono.copy(color = Palette.green),
-            )
-        } else {
-            BasicText("[ ${stringResource(R.string.style_wallpaper_use)} ]", style = Mono.copy(color = Palette.accent))
-        }
-    }
-    removing?.let { file ->
-        ConfirmDialog(
-            stringResource(R.string.style_remove_background_title),
-            stringResource(R.string.style_remove_deleted),
-            stringResource(R.string.style_remove),
-            onDismiss = { removing = null },
-        ) {
-            removing = null
-            scope.launch {
-                store.removeBackground(file)
-                removed++
-            }
         }
     }
 }
@@ -749,7 +674,7 @@ private fun previewText(columns: Int) =
     }
 
 @Composable
-private fun Heading(
+internal fun Heading(
     @StringRes text: Int,
     actions: @Composable RowScope.() -> Unit = {},
 ) {
@@ -992,24 +917,33 @@ private fun StyleOption(
 ) {
     Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
         OptionLabel(stringResource(label))
-        Box(Modifier.horizontalScroll(rememberScrollState())) {
-            Row(Modifier.frame(1.dp, Palette.border, radius = 12.dp)) {
-                options.forEachIndexed { i, option ->
-                    val active = i == selected
-                    BasicText(
-                        option,
-                        Modifier
-                            .background(if (active) Palette.accent else Color.Transparent)
-                            .clickable { onSelect(i) }
-                            .padding(horizontal = 14.dp, vertical = 8.dp),
-                        style = Mono.copy(color = if (active) Palette.background else Palette.foreground),
-                        softWrap = false,
-                    )
-                }
+        Segments(options, selected, onSelect)
+    }
+    if (selected < 0 && custom != null) OptionHint(stringResource(R.string.style_custom, custom), Modifier.padding(bottom = 4.dp))
+}
+
+@Composable
+internal fun Segments(
+    options: List<String>,
+    selected: Int,
+    onSelect: (Int) -> Unit,
+) {
+    Box(Modifier.horizontalScroll(rememberScrollState())) {
+        Row(Modifier.frame(1.dp, Palette.border, radius = 12.dp)) {
+            options.forEachIndexed { i, option ->
+                val active = i == selected
+                BasicText(
+                    option,
+                    Modifier
+                        .background(if (active) Palette.accent else Color.Transparent)
+                        .clickable { onSelect(i) }
+                        .padding(horizontal = 14.dp, vertical = 8.dp),
+                    style = Mono.copy(color = if (active) Palette.background else Palette.foreground),
+                    softWrap = false,
+                )
             }
         }
     }
-    if (selected < 0 && custom != null) OptionHint(stringResource(R.string.style_custom, custom), Modifier.padding(bottom = 4.dp))
 }
 
 @Composable
@@ -1058,7 +992,7 @@ private fun ThemeCard(
 }
 
 @Composable
-private fun Thumbnail(
+internal fun Thumbnail(
     file: File,
     selected: Boolean,
     modifier: Modifier,
@@ -1066,9 +1000,6 @@ private fun Thumbnail(
     onLongClick: (() -> Unit)? = null,
 ) {
     val haptics = LocalHapticFeedback.current
-    val image by produceState<ImageBitmap?>(null, file) {
-        value = withContext(Dispatchers.IO) { decodeSampled(file, 480, 0)?.asImageBitmap() }
-    }
     Box(
         modifier
             .frame(2.dp, if (selected) Palette.accent else Color.Transparent, Palette.surface, radius = 12.dp)
@@ -1089,8 +1020,19 @@ private fun Thumbnail(
                 },
             ),
     ) {
-        image?.let { Image(it, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) }
+        FileImage(file, Modifier.fillMaxSize())
     }
+}
+
+@Composable
+internal fun FileImage(
+    file: File,
+    modifier: Modifier,
+) {
+    val image by produceState<ImageBitmap?>(null, file) {
+        value = withContext(Dispatchers.IO) { decodeSampled(file, 480, 0)?.asImageBitmap() }
+    }
+    image?.let { Image(it, null, modifier, contentScale = ContentScale.Crop) }
 }
 
 private fun String?.toColor(): Color = hexColor(this) ?: Color.Gray

@@ -9,7 +9,6 @@
     <string name="style_system_bars">barras do sistema</string>
     <string name="style_launcher_widgets">launcher e widgets</string>
     <string name="style_theme">tema</string>
-    <string name="style_background">fundo</string>
     <string name="style_terminal">terminal</string>
 
     <string name="style_icons">ícones</string>
@@ -180,4 +179,10 @@
     <string name="style_screens_frame">moldura</string>
     <string name="style_screens_wrap">tela inteira</string>
     <string name="style_screens_inset">com margem</string>
+    <string name="style_wallpaper_animated">animado</string>
+    <string name="style_wallpaper">papel de parede</string>
+    <string name="style_wallpaper_lock">tela de bloqueio</string>
+    <string name="style_wallpaper_like_home">igual à inicial</string>
+    <string name="style_wallpaper_image">imagem</string>
+    <string name="style_wallpaper_lock_use">mostrar na tela de bloqueio</string>
 </resources>

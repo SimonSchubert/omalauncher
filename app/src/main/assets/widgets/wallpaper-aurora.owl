@@ -1,0 +1,43 @@
+wallpaper "aurora" {
+  // Light in the theme's colors, drifting on its own and leaning with the phone.
+  meta { owl: 32; description: "Soft light in your theme's colors that leans as you tilt the phone"; version: "1.0.0"; license: "MIT" }
+
+  source modes = android.modes
+  source tilt = android.motion
+
+  background: background
+  fps: modes.saver ? 10 : 20
+
+  state lean = 0
+  every frame { lean = lean + ((tilt.x ?? 0) - lean) * min(1, dt * 3) }
+
+  Shader {
+    fill: true
+    fallback: background
+    uniforms: { base: background, a: accent, b: magenta, c: cyan, lean: lean }
+    code: """
+      uniform half4 base;
+      uniform half4 a;
+      uniform half4 b;
+      uniform half4 c;
+      uniform float lean;
+
+      float band(float2 uv, float at, float speed, float wide) {
+        float y = at + 0.10 * sin(uv.x * 3.1 + time * speed) + 0.05 * sin(uv.x * 7.3 - time * speed * 1.7);
+        float d = (uv.y - y) / wide;
+        return exp(-d * d) * (0.65 + 0.35 * sin(uv.x * 11.0 + time * speed * 2.3));
+      }
+
+      half4 main(float2 p) {
+        float2 uv = p / size;
+        uv.x += lean * 0.25;
+        float3 col = base.rgb;
+        // mixed, not added: on a light theme, adding would burn out to white
+        col = mix(col, a.rgb, band(uv, 0.42, 0.21, 0.16) * 0.50);
+        col = mix(col, b.rgb, band(uv + float2(0.4, 0.0), 0.55, 0.16, 0.12) * 0.45);
+        col = mix(col, c.rgb, band(uv + float2(0.9, 0.0), 0.32, 0.12, 0.10) * 0.35);
+        return half4(col, 1.0);
+      }
+    """
+  }
+}

@@ -117,7 +117,7 @@
 2 app/src/main/kotlin/dev/omalauncher/ui/settings/PermissionsScreen.kt
 3 app/src/main/kotlin/dev/omalauncher/ui/settings/SettingsScreen.kt
 3 app/src/main/kotlin/dev/omalauncher/ui/settings/Setup.kt
-5 app/src/main/kotlin/dev/omalauncher/ui/settings/StyleScreen.kt
+3 app/src/main/kotlin/dev/omalauncher/ui/settings/StyleScreen.kt
 2 app/src/main/kotlin/dev/omalauncher/ui/settings/ThemeCatalogScreen.kt
 13 app/src/main/kotlin/dev/omalauncher/ui/store/ShareWidgetScreen.kt
 1 app/src/main/kotlin/dev/omalauncher/ui/store/SharedWidgetScreen.kt

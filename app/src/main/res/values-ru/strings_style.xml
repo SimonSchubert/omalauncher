@@ -9,7 +9,6 @@
     <string name="style_system_bars">системные панели</string>
     <string name="style_launcher_widgets">лаунчер и виджеты</string>
     <string name="style_theme">тема</string>
-    <string name="style_background">фон</string>
     <string name="style_terminal">терминал</string>
 
     <string name="style_icons">значки</string>
@@ -182,4 +181,10 @@
     <string name="style_screens_frame">рамка</string>
     <string name="style_screens_wrap">весь экран</string>
     <string name="style_screens_inset">с отступом</string>
+    <string name="style_wallpaper_animated">анимация</string>
+    <string name="style_wallpaper">обои</string>
+    <string name="style_wallpaper_lock">экран блокировки</string>
+    <string name="style_wallpaper_like_home">как на главном</string>
+    <string name="style_wallpaper_image">изображение</string>
+    <string name="style_wallpaper_lock_use">показать на экране блокировки</string>
 </resources>

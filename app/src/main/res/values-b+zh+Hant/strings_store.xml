@@ -195,4 +195,7 @@
     <string name="store_panel_not_now">以後再說</string>
     <string name="store_panel_on">✓ 透過%1$s開啟</string>
     <string name="store_panel_pick">選擇手勢</string>
+    <string name="store_kind_wallpapers">動態桌布</string>
+    <string name="store_kind_wallpaper">動態桌布</string>
+    <string name="store_pick_wallpaper">選一個動態桌布，看看它會讀取什麼</string>
 </resources>

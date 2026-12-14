@@ -201,4 +201,7 @@
     <string name="store_panel_not_now">şimdi değil</string>
     <string name="store_panel_on">✓ açılış: %1$s</string>
     <string name="store_panel_pick">hareket seç</string>
+    <string name="store_kind_wallpapers">hareketli duvar kâğıtları</string>
+    <string name="store_kind_wallpaper">hareketli duvar kâğıdı</string>
+    <string name="store_pick_wallpaper">ne okuduğunu görmek için hareketli bir duvar kâğıdı seç</string>
 </resources>

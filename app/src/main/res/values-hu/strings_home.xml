@@ -62,4 +62,5 @@
     <string name="home_news_minutes">perc</string>
     <string name="home_news_seconds">mp</string>
     <string name="home_clear_text">törlés</string>
+    <string name="home_create_wallpaper">háttérkép</string>
 </resources>

@@ -7,6 +7,11 @@ import android.graphics.Canvas
 import android.graphics.ImageDecoder
 import android.graphics.Paint
 import android.graphics.Rect
+import androidx.compose.ui.graphics.FilterQuality
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
 import androidx.core.graphics.createBitmap
 import com.caverock.androidsvg.RenderOptions
 import com.caverock.androidsvg.SVG
@@ -125,4 +130,19 @@ fun wallpaperCrop(
     val left = (bmpW - srcW - travel) / 2 + (travel * offset.coerceIn(0f, 1f)).roundToInt()
     val top = (bmpH - srcH) / 2
     return Rect(left, top, left + srcW, top + srcH)
+}
+
+fun DrawScope.drawWallpaper(
+    image: ImageBitmap,
+    offset: Float,
+) {
+    val (w, h) = size.width.toInt() to size.height.toInt()
+    val src = wallpaperCrop(image.width, image.height, w, h, offset)
+    drawImage(
+        image,
+        srcOffset = IntOffset(src.left, src.top),
+        srcSize = IntSize(src.width(), src.height()),
+        dstSize = IntSize(w, h),
+        filterQuality = FilterQuality.Medium,
+    )
 }

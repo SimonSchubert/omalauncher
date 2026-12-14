@@ -225,6 +225,14 @@ fun WidgetContent(
 }
 
 @Composable
+fun WallpaperContent(inst: WidgetInstance) {
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        inst.setScreen(maxWidth.value.toDouble(), maxHeight.value.toDouble())
+        WidgetContent(inst, Modifier.fillMaxSize())
+    }
+}
+
+@Composable
 private fun ScreenRadius(inst: WidgetInstance) {
     val dp = with(LocalDensity.current) { LocalScreenShape.current.radius.toDp().value.toDouble() }
     SideEffect { inst.setScreenRadius(dp) }

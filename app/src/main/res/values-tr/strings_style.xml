@@ -9,7 +9,6 @@
     <string name="style_system_bars">sistem çubukları</string>
     <string name="style_launcher_widgets">başlatıcı &amp; widget’lar</string>
     <string name="style_theme">tema</string>
-    <string name="style_background">duvar kâğıdı</string>
     <string name="style_terminal">terminal</string>
 
     <string name="style_icons">simgeler</string>
@@ -178,4 +177,10 @@
     <string name="style_screens_frame">çerçeve</string>
     <string name="style_screens_wrap">tam ekran</string>
     <string name="style_screens_inset">kenar boşluklu</string>
+    <string name="style_wallpaper_animated">hareketli</string>
+    <string name="style_wallpaper">duvar kağıdı</string>
+    <string name="style_wallpaper_lock">kilit ekranı</string>
+    <string name="style_wallpaper_like_home">ana ekranla aynı</string>
+    <string name="style_wallpaper_image">resim</string>
+    <string name="style_wallpaper_lock_use">kilit ekranında göster</string>
 </resources>

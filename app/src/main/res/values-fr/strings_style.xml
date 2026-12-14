@@ -9,7 +9,6 @@
     <string name="style_system_bars">barres système</string>
     <string name="style_launcher_widgets">launcher &amp; widgets</string>
     <string name="style_theme">thème</string>
-    <string name="style_background">fond d’écran</string>
     <string name="style_terminal">terminal</string>
 
     <string name="style_icons">icônes</string>
@@ -180,4 +179,10 @@
     <string name="style_screens_frame">cadre</string>
     <string name="style_screens_wrap">plein écran</string>
     <string name="style_screens_inset">en retrait</string>
+    <string name="style_wallpaper_animated">animé</string>
+    <string name="style_wallpaper">fond d\'écran</string>
+    <string name="style_wallpaper_lock">écran de verrouillage</string>
+    <string name="style_wallpaper_like_home">comme l’accueil</string>
+    <string name="style_wallpaper_image">image</string>
+    <string name="style_wallpaper_lock_use">afficher sur l’écran de verrouillage</string>
 </resources>

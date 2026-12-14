@@ -66,4 +66,5 @@
     <string name="home_news_minutes">min</string>
     <string name="home_news_seconds">s</string>
     <string name="home_clear_text">vymazat</string>
+    <string name="home_create_wallpaper">tapeta</string>
 </resources>

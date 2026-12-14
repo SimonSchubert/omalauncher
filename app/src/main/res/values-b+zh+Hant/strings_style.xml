@@ -9,7 +9,6 @@
     <string name="style_system_bars">系統列</string>
     <string name="style_launcher_widgets">啟動器和小工具</string>
     <string name="style_theme">主題</string>
-    <string name="style_background">背景</string>
     <string name="style_terminal">終端機</string>
 
     <string name="style_icons">圖示</string>
@@ -176,4 +175,10 @@
     <string name="style_screens_frame">邊框</string>
     <string name="style_screens_wrap">全螢幕</string>
     <string name="style_screens_inset">內縮</string>
+    <string name="style_wallpaper_animated">動態</string>
+    <string name="style_wallpaper">桌布</string>
+    <string name="style_wallpaper_lock">鎖定畫面</string>
+    <string name="style_wallpaper_like_home">與主畫面相同</string>
+    <string name="style_wallpaper_image">圖片</string>
+    <string name="style_wallpaper_lock_use">在鎖定畫面上顯示</string>
 </resources>

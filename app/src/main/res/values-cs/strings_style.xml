@@ -8,7 +8,6 @@
     <string name="style_system_bars">systémové lišty</string>
     <string name="style_launcher_widgets">launcher a widgety</string>
     <string name="style_theme">motiv</string>
-    <string name="style_background">pozadí</string>
     <string name="style_terminal">terminál</string>
     <string name="style_icons">ikony</string>
     <string name="style_monochrome">jednobarevné</string>
@@ -173,4 +172,10 @@
     <string name="style_screens_frame">rámeček</string>
     <string name="style_screens_wrap">kolem celé obrazovky</string>
     <string name="style_screens_inset">odsazený</string>
+    <string name="style_wallpaper_animated">animovaná</string>
+    <string name="style_wallpaper">tapeta</string>
+    <string name="style_wallpaper_lock">obrazovka uzamčení</string>
+    <string name="style_wallpaper_like_home">stejná jako na ploše</string>
+    <string name="style_wallpaper_image">obrázek</string>
+    <string name="style_wallpaper_lock_use">zobrazit na obrazovce uzamčení</string>
 </resources>

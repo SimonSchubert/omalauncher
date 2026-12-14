@@ -60,4 +60,5 @@
     <string name="home_news_minutes">นาที</string>
     <string name="home_news_seconds">วินาที</string>
     <string name="home_clear_text">ล้าง</string>
+    <string name="home_create_wallpaper">วอลเปเปอร์</string>
 </resources>

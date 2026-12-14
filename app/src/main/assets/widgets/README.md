@@ -5,7 +5,7 @@ written in OWL, a small declarative language in the spirit of QML. Its first
 word says what it is: `widget "name" { }` is a home-screen tile, `face "name" { }` a face, a whole home page
 left of your first one (docs/faces.md), and `app "name" { }` an app in the app drawer that opens full screen
 (docs/apps.md). `panel "name" { }` is a view a swipe on home opens (docs/panels.md), and `keybar "name" { }` the terminal key bar
-over the keyboard while typing in a terminal (docs/keybar.md), and `strip "name" { }` the strip of recent apps above home's prompt bar (docs/strip.md). Everything here and in docs/ is about widgets unless it says otherwise; the others are written
+over the keyboard while typing in a terminal (docs/keybar.md), `strip "name" { }` the strip of recent apps above home's prompt bar (docs/strip.md), and `wallpaper "name" { }` an animated wallpaper for the lock screen or home (docs/wallpapers.md). Everything here and in docs/ is about widgets unless it says otherwise; the others are written
 the same way. Save a file and it appears within a second. Then run `owl-check <file>`:
 
 ```
@@ -16,7 +16,8 @@ $ owl-check 50-memory.owl
 ```
 
 A widget with a `screen { }` (docs/screens.md) gets a second picture, of the screen as it opens. An
-app has no tile: its picture is the `screen:` line, of the whole view at the phone's size.
+app has no tile: its picture is the `screen:` line, of the whole view at the phone's size. A wallpaper gets two, to show
+what moves, and whether it's on the lock screen or home (docs/wallpapers.md).
 
 It waits until the launcher has loaded the file as saved, prints compile errors
 and problems found while running, and exits 1 if there are any (`runtime: warning:` lines don't count).
@@ -93,7 +94,7 @@ A file holds declarations, then the nodes it shows:
 ## The docs
 
 The rest is in `docs/`. Read the ones for what you're making before you write: a widget usually needs
-declarations.md, nodes.md, expressions.md and handlers.md; a face, an app, a panel, a key bar or the strip their own file too.
+declarations.md, nodes.md, expressions.md and handlers.md; a face, an app, a panel, a key bar, the strip or a wallpaper their own file too.
 A snippet there that doesn't start with `widget "…" {` is a part of one: it goes inside a file's braces, with the
 sources and states it reads (`load`, `cpu`) declared there.
 
@@ -112,6 +113,7 @@ sources and states it reads (`load`, `cpu`) declared there.
 | docs/panels.md | panels a swipe opens, the app drawer among them |
 | docs/keybar.md | the terminal key bar over the keyboard |
 | docs/strip.md | the strip of recent apps above home's prompt bar |
+| docs/wallpapers.md | animated wallpapers for the lock screen and home |
 | docs/home.md | home's layout.toml, and reaching a running widget from scripts with `owl-send` |
 | docs/sharing.md | the widget store, and sharing a file as a link or QR code |
 | docs/versions.md | what each owl version added |
@@ -137,7 +139,7 @@ OWL looks like QML and JavaScript but isn't either; these are what code written 
 
 Read the one closest to what you're making before you start. Files at the top of this folder are in use
 already (on home, or as the drawer, the terminal key bar and the strip), except `controls.owl`, a panel for
-swiping down that's off until picked (docs/panels.md); the rest are in `examples/`, off home until you move one up into this folder. Examples without `meta { owl: … }` are written for owl 1,
+swiping down that's off until picked (docs/panels.md), and the `wallpaper-*.owl` files, which show on home or the lock screen once picked (docs/wallpapers.md); the rest are in `examples/`, off home until you move one up into this folder. Examples without `meta { owl: … }` are written for owl 1,
 so they don't use what came later, like `if` in handlers or a Row's Texts as wide as their text; the
 docs say what's current.
 
@@ -153,6 +155,7 @@ docs say what's current.
 | a game | `examples/space-bounce` (an app: `every frame` moving things by their speed, steering by tilting with `android.motion`, aiming with a finger, a Shader grid behind a Canvas), `examples/sky-raid` (a pixel-art scrolling shooter: sprites in one palette, a pixel font drawn with `sprite`, scrolling ground from a Shader, stages and a boss, keeping under 2000 drawing calls, the limit before owl 28), `examples/sunset-heist` (a 3D city seen from above, made from a seed: two scenes on one camera, the ground first; traffic on a road grid, police that chase, getting in and out of seven kinds of vehicle, each a convex body made with `mesh` so it never sorts wrong, jobs, guns with auto-aim and a held fire button, health and armor, pickups placed from the seed that come back after a while, police that follow the road grid and get out to chase on foot, a minimap; a joystick wherever the thumb goes down, from `onTouch`), `examples/canyon-run` (3D: a Canvas `scene` of terrain tiles laid end to end, models spawned ahead and dropped behind, hits as distances, a camera following the ship, `project` for a sun behind the scene) |
 | faces, a whole page | `examples/00-start` (frost, Grid, spans), `examples/01-minimal`, `examples/02-pixel`, `examples/03-matrix`, `examples/photo-panels` (photos picked on the phone with `pickImage`, kept in a persisted list) |
 | panels and the prompt bar | `drawer.owl` (lazy lists, search with rank, Popup), `controls.owl` (the phone's switches, volume, media and notifications), `examples/65-ai-bar` (android.agents, ask, open) |
+| an animated wallpaper, for the lock screen or home | `wallpaper-aurora` (Shader, tilt), `wallpaper-horizon` (the time of day, pixel art), `wallpaper-tank` (the battery, tilt), `wallpaper-jellyfish` (darker at night), `wallpaper-constellation` (Canvas) |
 | the strip above the prompt bar | `strip.owl` (android.strip, a Row that scrolls, a long-press menu), `examples/strip-pinned` (apps kept in place, sized to fit) |
 | the terminal key bar | `keybar.owl`, `examples/keybar-layers` (latch, layers), `examples/keybar-vim`, `examples/keybar-gamepad`, `examples/keybar-commands` (typeText) |
 | a live terminal | `45-terminal` |

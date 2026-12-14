@@ -215,4 +215,7 @@
     <string name="store_panel_not_now">не зараз</string>
     <string name="store_panel_on">✓ відкривається: %1$s</string>
     <string name="store_panel_pick">вибрати жест</string>
+    <string name="store_kind_wallpapers">анімовані шпалери</string>
+    <string name="store_kind_wallpaper">анімовані шпалери</string>
+    <string name="store_pick_wallpaper">виберіть анімовані шпалери, щоб побачити, що вони зчитують</string>
 </resources>

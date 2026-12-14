@@ -8,7 +8,6 @@
     <string name="style_system_bars">แถบระบบ</string>
     <string name="style_launcher_widgets">ลอนเชอร์และวิดเจ็ต</string>
     <string name="style_theme">ธีม</string>
-    <string name="style_background">พื้นหลัง</string>
     <string name="style_terminal">เทอร์มินัล</string>
     <string name="style_icons">ไอคอน</string>
     <string name="style_monochrome">สีเดียว</string>
@@ -167,4 +166,10 @@
     <string name="style_screens_frame">กรอบ</string>
     <string name="style_screens_wrap">เต็มขอบ</string>
     <string name="style_screens_inset">เว้นขอบ</string>
+    <string name="style_wallpaper_animated">เคลื่อนไหว</string>
+    <string name="style_wallpaper">วอลเปเปอร์</string>
+    <string name="style_wallpaper_lock">หน้าจอล็อก</string>
+    <string name="style_wallpaper_like_home">เหมือนหน้าจอหลัก</string>
+    <string name="style_wallpaper_image">รูปภาพ</string>
+    <string name="style_wallpaper_lock_use">แสดงบนหน้าจอล็อก</string>
 </resources>

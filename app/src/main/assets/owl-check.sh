@@ -12,7 +12,8 @@ usage: owl-check <file.owl>...
 Waits for the launcher to load each file as saved, then prints its errors
 and the path of a PNG of it, drawn with live data: a widget's tile at its
 size on the home screen (and its screen { }, if it has one), an app's or a
-panel's view at the phone's size. Exits 1 if a file doesn't compile or reports problems.
+panel's view at the phone's size. A wallpaper gets two, three seconds apart, and
+whether it's picked and where Android shows it. Exits 1 if a file doesn't compile or reports problems.
 EOF
   exit 2
 fi
@@ -77,6 +78,29 @@ for arg in "$@"; do
     if line=$(grep -E "^screen $hash " "$check"); then
       read -r _ _ px <<<"$line"
       echo "  screen: $dir/.preview/$name.screen.png ($px px, opened full screen, with live data); look at it to check the layout"
+    fi
+    if grep -q "^later $hash" "$check"; then
+      echo "  later: $dir/.preview/$name.later.png (the same 3 seconds on); compare the two to see what moved"
+    fi
+    if line=$(grep -E "^wallpaper $hash " "$check"); then
+      read -r _ _ picked missing <<<"$line"
+      case $picked in
+        home) echo "  picked: for home, by wallpaper in ~/.config/omalauncher/style/style.toml" ;;
+        lock) echo "  picked: for the lock screen, by lock-wallpaper in ~/.config/omalauncher/style/style.toml" ;;
+        both) echo "  picked: for home and the lock screen, in ~/.config/omalauncher/style/style.toml" ;;
+        *) echo "  picked: no; in ~/.config/omalauncher/style/style.toml, set wallpaper = \"$name\" to show it on home or lock-wallpaper = \"$name\" for the lock screen" ;;
+      esac
+      case $missing in
+        home) where="home" ;;
+        lock) where="the lock screen" ;;
+        both) where="home or the lock screen" ;;
+        *) where="" ;;
+      esac
+      if [ -n "$where" ]; then
+        echo "  not on show yet: the launcher isn't Android's wallpaper on $where; ask the user to open settings › style › wallpaper, tap $where there and then the button below the pictures; only they can, once"
+      elif [ "$picked" != nowhere ]; then
+        echo "  on show: yes"
+      fi
     fi
   else
     echo "  no preview yet (the launcher may be busy); run owl-check again for it"

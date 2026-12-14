@@ -12,12 +12,14 @@ import android.media.ImageReader
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
+import android.view.Display
 import android.view.ViewGroup
 import androidx.annotation.MainThread
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ComposeView
 import androidx.core.graphics.createBitmap
+import androidx.core.graphics.scale
 import androidx.core.graphics.drawable.toDrawable
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
@@ -34,6 +36,7 @@ import dev.omalauncher.ui.home.OwlAppWindow
 import dev.omalauncher.ui.home.PanelPreview
 import dev.omalauncher.ui.home.WidgetScreenPanel
 import dev.omalauncher.widgets.lang.OwlKind
+import dev.omalauncher.widgets.render.WallpaperContent
 import dev.omalauncher.ui.home.WidgetTile
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -58,7 +61,7 @@ internal class Previews(
         out: File,
         ready: suspend () -> Unit,
     ): Boolean =
-        draw(spec, widthPx, heightPx, out, ready) {
+        draw(spec, widthPx, heightPx, listOf(Shot(out)), ready) {
             WidgetTile(
                 spec = spec,
                 instance = instance,
@@ -80,13 +83,23 @@ internal class Previews(
         heightPx: Int,
         out: File,
         ready: suspend () -> Unit,
+    ): Boolean = renderScreen(spec, instance, widthPx, heightPx, listOf(Shot(out)), ready)
+
+    suspend fun renderScreen(
+        spec: WidgetSpec,
+        instance: dev.omalauncher.widgets.runtime.WidgetInstance,
+        widthPx: Int,
+        heightPx: Int,
+        shots: List<Shot>,
+        ready: suspend () -> Unit,
     ): Boolean =
-        draw(spec, widthPx, heightPx, out, ready) {
+        draw(spec, widthPx, heightPx, shots, ready) {
             when (instance.program.kind) {
                 OwlKind.App -> OwlAppWindow(spec, instance)
                 OwlKind.Panel -> PanelPreview(instance)
                 OwlKind.Keybar -> KeybarPreview(instance)
                 OwlKind.Strip -> StripPreview(instance)
+                OwlKind.Wallpaper -> WallpaperContent(instance)
                 else -> WidgetScreenPanel(spec, instance, onDismiss = {})
             }
         }
@@ -95,12 +108,12 @@ internal class Previews(
         spec: WidgetSpec,
         widthPx: Int,
         heightPx: Int,
-        out: File,
+        shots: List<Shot>,
         ready: suspend () -> Unit,
         content: @Composable () -> Unit,
     ): Boolean {
         if (widthPx !in 1..MAX_SIDE || heightPx !in 1..MAX_SIDE) return false
-        return oneAtATime.withLock { drawNow(spec, widthPx, heightPx, out, ready, content) }
+        return oneAtATime.withLock { drawNow(spec, widthPx, heightPx, shots, ready, content) }
     }
 
     private val oneAtATime = Mutex()
@@ -109,7 +122,7 @@ internal class Previews(
         spec: WidgetSpec,
         widthPx: Int,
         heightPx: Int,
-        out: File,
+        shots: List<Shot>,
         ready: suspend () -> Unit,
         content: @Composable () -> Unit,
     ): Boolean {
@@ -123,35 +136,16 @@ internal class Previews(
                 latest = image
             }
         }, handler)
-        val owner = Owner()
+        val owner = OffscreenOwner()
         var presentation: Presentation? = null
         var display: VirtualDisplay? = null
         try {
             display = displayOf(widthPx, heightPx, reader)
-            presentation =
-                Presentation(context, display.display).apply {
-                    window?.setBackgroundDrawable(android.graphics.Color.TRANSPARENT.toDrawable())
-                    val view =
-                        ComposeView(this.context).apply {
-                            setContent { CompositionLocalProvider(LocalOffscreen provides true) { LauncherDirection { content() } } }
-                        }
-                    setContentView(view, ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
-                    window?.decorView?.let {
-                        it.setViewTreeLifecycleOwner(owner)
-                        it.setViewTreeSavedStateRegistryOwner(owner)
-                    }
-                    show()
-                }
+            presentation = offscreenWindow(context, display.display, owner, content)
             withTimeoutOrNull(READY_TIMEOUT_MS) { ready() }
-            delay(SETTLE_MS)
-            val image = latest ?: return false
-            val bitmap = image.toBitmap(widthPx, heightPx)
-            return withContext(Dispatchers.IO) {
-                out.parentFile?.mkdirs()
-                val tmp = File(out.path + ".tmp")
-                tmp.outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
-                bitmap.recycle()
-                tmp.renameTo(out)
+            return shots.all { shot ->
+                delay(shot.waitMs)
+                latest?.let { save(it.toBitmap(widthPx, heightPx).shrunk(shot.shrink), shot.out) } ?: false
             }
         } catch (e: Exception) {
             Log.w("widgets", "preview of ${spec.file.name} failed", e)
@@ -164,6 +158,17 @@ internal class Previews(
             latest?.close()
             reader.close()
         }
+    }
+
+    private suspend fun save(
+        bitmap: Bitmap,
+        out: File,
+    ) = withContext(Dispatchers.IO) {
+        out.parentFile?.mkdirs()
+        val tmp = File(out.path + ".tmp")
+        tmp.outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        bitmap.recycle()
+        tmp.renameTo(out)
     }
 
     /**
@@ -210,24 +215,13 @@ internal class Previews(
         return Bitmap.createBitmap(full, 0, 0, w, h).also { full.recycle() }
     }
 
-    /** What Compose needs from the window it's in; a Presentation, unlike an activity, provides none. */
-    private class Owner :
-        LifecycleOwner,
-        SavedStateRegistryOwner {
-        private val registry = LifecycleRegistry(this)
-        private val saved = SavedStateRegistryController.create(this)
-        override val lifecycle: Lifecycle get() = registry
-        override val savedStateRegistry get() = saved.savedStateRegistry
+    private fun Bitmap.shrunk(by: Int): Bitmap = if (by == 1) this else scale(width / by, height / by).also { recycle() }
 
-        init {
-            saved.performRestore(null)
-            registry.currentState = Lifecycle.State.RESUMED
-        }
-
-        fun destroy() {
-            registry.currentState = Lifecycle.State.DESTROYED
-        }
-    }
+    class Shot(
+        val out: File,
+        val waitMs: Long = SETTLE_MS,
+        val shrink: Int = 1,
+    )
 
     private companion object {
         const val READY_TIMEOUT_MS = 8_000L
@@ -238,3 +232,47 @@ internal class Previews(
         const val MAX_SIDE = 8192
     }
 }
+
+/** What Compose needs from the window it's in; a Presentation, unlike an activity, provides none. */
+internal class OffscreenOwner :
+    LifecycleOwner,
+    SavedStateRegistryOwner {
+    private val registry = LifecycleRegistry(this)
+    private val saved = SavedStateRegistryController.create(this)
+    override val lifecycle: Lifecycle get() = registry
+    override val savedStateRegistry get() = saved.savedStateRegistry
+
+    init {
+        saved.performRestore(null)
+        registry.currentState = Lifecycle.State.RESUMED
+    }
+
+    fun shown(on: Boolean) {
+        registry.currentState = if (on) Lifecycle.State.RESUMED else Lifecycle.State.CREATED
+    }
+
+    fun destroy() {
+        registry.currentState = Lifecycle.State.DESTROYED
+    }
+}
+
+@MainThread
+internal fun offscreenWindow(
+    context: Context,
+    display: Display,
+    owner: OffscreenOwner,
+    content: @Composable () -> Unit,
+): Presentation =
+    Presentation(context, display).apply {
+        window?.setBackgroundDrawable(android.graphics.Color.TRANSPARENT.toDrawable())
+        val view =
+            ComposeView(this.context).apply {
+                setContent { CompositionLocalProvider(LocalOffscreen provides true) { LauncherDirection { content() } } }
+            }
+        setContentView(view, ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+        window?.decorView?.let {
+            it.setViewTreeLifecycleOwner(owner)
+            it.setViewTreeSavedStateRegistryOwner(owner)
+        }
+        show()
+    }

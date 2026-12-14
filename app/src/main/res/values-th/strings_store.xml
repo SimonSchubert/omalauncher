@@ -179,4 +179,7 @@
     <string name="store_panel_not_now">ไว้ทีหลัง</string>
     <string name="store_panel_on">✓ เปิดด้วยการ%1$s</string>
     <string name="store_panel_pick">เลือกท่าทางสัมผัส</string>
+    <string name="store_kind_wallpapers">วอลเปเปอร์เคลื่อนไหว</string>
+    <string name="store_kind_wallpaper">วอลเปเปอร์เคลื่อนไหว</string>
+    <string name="store_pick_wallpaper">เลือกวอลเปเปอร์เคลื่อนไหวเพื่อดูว่าอ่านอะไรบ้าง</string>
 </resources>

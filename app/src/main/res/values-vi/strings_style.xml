@@ -12,7 +12,6 @@
     <!-- The font of the launcher and its widgets. -->
     <string name="style_launcher_widgets">launcher và tiện ích</string>
     <string name="style_theme">chủ đề</string>
-    <string name="style_background">hình nền</string>
     <string name="style_terminal">terminal</string>
 
     <!-- Option names and their choices, in a narrow column beside the choices. -->
@@ -213,4 +212,10 @@
     <string name="style_screens_frame">khung</string>
     <string name="style_screens_wrap">toàn màn hình</string>
     <string name="style_screens_inset">có lề</string>
+    <string name="style_wallpaper_animated">động</string>
+    <string name="style_wallpaper">hình nền</string>
+    <string name="style_wallpaper_lock">màn hình khóa</string>
+    <string name="style_wallpaper_like_home">giống màn hình chính</string>
+    <string name="style_wallpaper_image">hình ảnh</string>
+    <string name="style_wallpaper_lock_use">hiện trên màn hình khóa</string>
 </resources>

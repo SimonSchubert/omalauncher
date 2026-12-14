@@ -95,6 +95,7 @@ fun HomeMenu(
                             Triple(R.string.home_create_widget, "widget") { newOwlCommand(it, OwlKind.Widget) },
                             Triple(R.string.home_create_app, "app") { newOwlCommand(it, OwlKind.App) },
                             Triple(R.string.home_create_panel, "panel") { newOwlCommand(it, OwlKind.Panel) },
+                            Triple(R.string.home_create_wallpaper, "wallpaper") { newOwlCommand(it, OwlKind.Wallpaper) },
                         )
                     for ((title, label, command) in kinds) {
                         BracketAction(stringResource(title), Palette.accent) {

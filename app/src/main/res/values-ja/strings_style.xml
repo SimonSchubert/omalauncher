@@ -9,7 +9,6 @@
     <string name="style_system_bars">システムバー</string>
     <string name="style_launcher_widgets">ランチャーとウィジェット</string>
     <string name="style_theme">テーマ</string>
-    <string name="style_background">背景</string>
     <string name="style_terminal">ターミナル</string>
 
     <string name="style_icons">アイコン</string>
@@ -176,4 +175,10 @@
     <string name="style_screens_frame">枠</string>
     <string name="style_screens_wrap">全画面</string>
     <string name="style_screens_inset">余白あり</string>
+    <string name="style_wallpaper_animated">アニメーション</string>
+    <string name="style_wallpaper">壁紙</string>
+    <string name="style_wallpaper_lock">ロック画面</string>
+    <string name="style_wallpaper_like_home">ホームと同じ</string>
+    <string name="style_wallpaper_image">画像</string>
+    <string name="style_wallpaper_lock_use">ロック画面に表示</string>
 </resources>

@@ -277,4 +277,7 @@
     <string name="store_panel_not_now">nie teraz</string>
     <string name="store_panel_on">✓ otwiera się gestem: %1$s</string>
     <string name="store_panel_pick">wybierz gest</string>
+    <string name="store_kind_wallpapers">animowane tapety</string>
+    <string name="store_kind_wallpaper">animowana tapeta</string>
+    <string name="store_pick_wallpaper">wybierz animowaną tapetę, aby zobaczyć, co odczytuje</string>
 </resources>

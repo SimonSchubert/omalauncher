@@ -260,4 +260,7 @@
     <string name="store_panel_not_now">فعلاً نه</string>
     <string name="store_panel_on">✓ باز می‌شود با: %1$s</string>
     <string name="store_panel_pick">انتخاب اشاره</string>
+    <string name="store_kind_wallpapers">پس‌زمینه‌های متحرک</string>
+    <string name="store_kind_wallpaper">پس‌زمینه متحرک</string>
+    <string name="store_pick_wallpaper">یک پس‌زمینه متحرک انتخاب کنید تا ببینید چه چیزی می‌خواند</string>
 </resources>

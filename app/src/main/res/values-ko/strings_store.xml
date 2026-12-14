@@ -256,4 +256,7 @@
     <string name="store_panel_not_now">나중에</string>
     <string name="store_panel_on">✓ %1$s(으)로 열림</string>
     <string name="store_panel_pick">동작 선택</string>
+    <string name="store_kind_wallpapers">움직이는 배경화면</string>
+    <string name="store_kind_wallpaper">움직이는 배경화면</string>
+    <string name="store_pick_wallpaper">움직이는 배경화면을 선택하면 무엇을 읽는지 볼 수 있습니다</string>
 </resources>

@@ -28,9 +28,9 @@ a module folder; the OWL language is under
 
 - the package root: the `Application`, `Runtime` (the one object that holds
   the launcher's services and wires them together), and the activities and
-  services the manifest names (but `theme/OmarchyWallpaperService` and
-  `widgets/runtime/MediaListener`). Their class names are public (the home-screen
-  choice, pinned shortcuts, `am start`), so they stay where they are
+  services the manifest names (but `theme/OmarchyWallpaperService`
+  and `widgets/runtime/MediaListener`). Their class names are public (the home-screen
+  choice, the wallpaper set in Android, pinned shortcuts, `am start`), so they stay where they are
 - `app/src/main/cpp/wlbridge.c`: JNI for unix sockets with fd passing, shm
   mapping, per-surface pixel stores, and compositing them into a window's
   `ANativeWindow`

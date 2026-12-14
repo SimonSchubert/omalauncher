@@ -69,4 +69,29 @@ class OwlCheckScriptTest {
         val out = run { want.delete() }
         assertTrue(out, "on home: 2x2 cells at x=0 y=8, as" in out)
     }
+
+    private fun wallpaper(state: String): String {
+        check.writeText("sha256 $hash\nresult ok\npreview-skipped $hash a wallpaper has no tile\nscreen $hash 10x20\nlater $hash\nwallpaper $hash $state\n")
+        return run { want.delete() }
+    }
+
+    @Test fun aWallpaperSaysWhereItShows() {
+        val shown = wallpaper("lock nowhere")
+        assertTrue(shown, ".preview/a.owl.later.png" in shown)
+        assertTrue(shown, "picked: for the lock screen, by lock-wallpaper" in shown)
+        assertTrue(shown, "on show: yes" in shown)
+    }
+
+    @Test fun aWallpaperAndroidDoesntShowSaysWhatToDo() {
+        val hidden = wallpaper("both lock")
+        assertTrue(hidden, "picked: for home and the lock screen" in hidden)
+        assertTrue(hidden, "isn't Android's wallpaper on the lock screen; ask the user to open settings" in hidden)
+        assertFalse(hidden, "on show: yes" in hidden)
+    }
+
+    @Test fun aWallpaperNotPickedSaysHow() {
+        val unpicked = wallpaper("nowhere nowhere")
+        assertTrue(unpicked, "set wallpaper = \"a.owl\" to show it on home or lock-wallpaper = \"a.owl\"" in unpicked)
+        assertFalse(unpicked, "on show" in unpicked)
+    }
 }
