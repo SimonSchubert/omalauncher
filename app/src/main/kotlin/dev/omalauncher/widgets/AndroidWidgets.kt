@@ -291,7 +291,7 @@ class AndroidWidgets(
                 )
             }
         return options
-            .sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER, { it.appLabel }).thenBy(String.CASE_INSENSITIVE_ORDER) { it.label })
+            .sortedWith(compareBy<AndroidWidgetOption, String>(String.CASE_INSENSITIVE_ORDER) { it.appLabel }.thenBy(String.CASE_INSENSITIVE_ORDER) { it.label })
             .groupBy { it.appLabel }
             .entries
             .map { it.key to it.value }
