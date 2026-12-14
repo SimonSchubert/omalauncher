@@ -16,6 +16,7 @@ import android.content.ClipData
 import android.content.Intent
 import android.net.Uri
 import android.os.PowerManager
+import android.os.SystemClock
 import androidx.core.content.FileProvider
 import dev.omalauncher.system.postLinuxNotification
 import dev.omalauncher.upgrade.Managed
@@ -57,6 +58,7 @@ class PhoneBridge(
     private val context: Context,
     private val proot: Proot,
     private val location: PhoneLocation,
+    private val visible: () -> Boolean,
     private val calendar: PhoneCalendar,
     private val airpods: () -> AirPods,
     private val folders: PhoneFolders,
@@ -66,6 +68,7 @@ class PhoneBridge(
 ) {
     private val inbox = File(proot.runtimeDir, "phone")
     private var observer: FileObserver? = null
+    private var lastCalendarAt = 0L
 
     fun managed(): List<Managed> {
         val bin = File(proot.rootfs, "usr/local/bin")
@@ -140,8 +143,17 @@ class PhoneBridge(
     }
 
     private suspend fun calendar(days: String?): Answer {
+        if (!visible()) return Answer.Denied(NOT_IN_FRONT)
         val n = if (days.isNullOrEmpty()) DAYS else days.toIntOrNull()?.takeIf { it in 1..MAX_DAYS } ?: return Answer.Usage("days: 1 to $MAX_DAYS")
-        val events = calendar.read(n, MAX_EVENTS) ?: return Answer.Denied(NOT_ALLOWED.format("calendar"))
+        val now = SystemClock.elapsedRealtime()
+        if (now - lastCalendarAt < CALENDAR_EVERY_MS) return Answer.Denied(TOO_SOON.format("calendar", CALENDAR_EVERY_MS / 1000))
+        val before = lastCalendarAt
+        lastCalendarAt = now
+        val events = calendar.read(n, MAX_EVENTS) ?: run {
+            lastCalendarAt = before
+            return Answer.Denied(NOT_ALLOWED.format("calendar"))
+        }
+        if (!visible()) return Answer.Denied(NOT_IN_FRONT)
         return Answer.Ok(Lst(events))
     }
 
@@ -312,7 +324,10 @@ class PhoneBridge(
         val COMMANDS = listOf("location", "calendar", "airpods", "battery", "notify", "share", "folders", "ls", "get", "put", "pick", "devices", "version")
         const val NO_NOTIFICATIONS = "the launcher may not post notifications; turn them on in its settings (permissions), or the \"agents and scripts\" ones in Android's"
         const val NOT_ALLOWED = "the launcher isn't allowed the %s; a widget that shows it asks, or Android's settings for the app"
+        const val TOO_SOON = "the %s was just read; wait at least %d seconds and ask again"
+        const val NOT_IN_FRONT = "the launcher isn't on screen, so no widget could be showing this; bring it to the front and ask again"
         const val LOCATION_MS = 10_000L
+        const val CALENDAR_EVERY_MS = 60_000L
         const val AIRPODS_MS = 12_000L
         const val CONTROL_MS = 2_000L
         /** Under the script's 2 minutes, so a picker left open says nothing was picked. */
