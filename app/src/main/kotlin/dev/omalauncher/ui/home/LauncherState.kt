@@ -34,11 +34,13 @@ class LauncherState {
 
     var homeMenuOpen by mutableStateOf(false)
 
+    var androidWidgetPickerOpen by mutableStateOf(false)
     val homeCovered: Boolean
-        get() = drawer.value > 0.99f || shared != null || sharing != null
+        get() = drawer.value > 0.99f || shared != null || sharing != null || androidWidgetPickerOpen
 
     fun closeScreens() {
         homeMenuOpen = false
+        androidWidgetPickerOpen = false
         shared = null
         sharing = null
     }
@@ -49,7 +51,7 @@ class LauncherState {
 
     val stripEntry = FocusRequester()
 
-    fun focusHome() = drawer.value == 0f && pulled == null && !homeMenuOpen && homeEntry.requestFocus()
+    fun focusHome() = drawer.value == 0f && pulled == null && !homeMenuOpen && !androidWidgetPickerOpen && homeEntry.requestFocus()
 
     var wallpaperOffset by mutableFloatStateOf(0.5f)
 
@@ -64,7 +66,7 @@ class LauncherState {
     var statusBarAway by mutableStateOf(false)
 
     val fullScreen: Boolean
-        get() = statusBarAway && drawer.value < 0.01f && !homeMenuOpen && shared == null && sharing == null
+        get() = statusBarAway && drawer.value < 0.01f && !homeMenuOpen && !androidWidgetPickerOpen && shared == null && sharing == null
 
     var currentPage by mutableIntStateOf(1)
 

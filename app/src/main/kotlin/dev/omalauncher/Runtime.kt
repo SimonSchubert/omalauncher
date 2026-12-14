@@ -82,6 +82,9 @@ import dev.omalauncher.widgets.lang.Program
 import dev.omalauncher.widgets.runtime.Dictation
 import dev.omalauncher.widgets.runtime.PhoneLocation
 import dev.omalauncher.widgets.runtime.PhoneCalendar
+import dev.omalauncher.widgets.runtime.PhoneHealth
+import dev.omalauncher.widgets.runtime.PhoneShizuku
+import dev.omalauncher.widgets.runtime.AppData
 import dev.omalauncher.widgets.runtime.NotificationDots
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
@@ -143,6 +146,11 @@ class Runtime(
 
     val calendar = PhoneCalendar(context)
 
+    val health = PhoneHealth(context)
+
+    val shizuku = PhoneShizuku(context)
+
+    val appData = AppData(context)
     val phoneFolders = PhoneFolders(context)
 
     /** `omalauncher` in the guest; `phone` is its old name. */

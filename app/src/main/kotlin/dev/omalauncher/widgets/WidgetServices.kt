@@ -243,6 +243,13 @@ class WidgetServices(
         shared.getOrPut(name) { updatesOf(name)?.shareIn(scope, SharingStarted.WhileSubscribed(0, 0), replay = 1) }
 
     private fun updatesOf(name: String): Flow<Value>? =
+        when {
+            // android.app("…"), which WidgetInstance names app:<package>.
+            name.startsWith("app:") -> runtime.appData.updates(name.removePrefix("app:"))
+            else -> builtinUpdates(name)
+        }
+
+    private fun builtinUpdates(name: String): Flow<Value>? =
         when (name) {
             "media" -> media.updates()
             "notifications" -> notifications.updates()
@@ -253,6 +260,8 @@ class WidgetServices(
             "motion" -> motion.updates()
             "location" -> runtime.location.updates()
             "calendar" -> runtime.calendar.updates()
+            "health" -> runtime.health.updates()
+            "shizuku" -> runtime.shizuku.updates()
             "calls" -> calls.updates()
             "sms" -> sms.updates()
             "airpods" -> airpods.updates()
@@ -316,6 +325,16 @@ class WidgetServices(
 
     private val offered = ConcurrentHashMap<String, Pair<ShortcutMenu, OfferedShortcut>>()
     private var offeredCount = 0
+
+    override fun activities(
+        pkg: String,
+        done: (Value) -> Unit,
+    ) {
+        scope.launch {
+            val list = withContext(Dispatchers.IO) { runCatching { runtime.shizuku.activities(pkg) }.getOrDefault(Lst(emptyList())) }
+            done(list)
+        }
+    }
 
     override fun shortcuts(
         key: String,
@@ -603,6 +622,9 @@ class WidgetServices(
                     args.getOrNull(1) == Null -> Unit
                     else -> runtime.calendar.open(args.getOrNull(1))
                 }
+            "health" -> return if (arg == "request") runtime.health.request() else runtime.health.open()
+            "shizuku" -> return if (arg == "request") runtime.shizuku.request() else runtime.shizuku.open()
+            "intent" -> return (args.firstOrNull() as? Obj)?.let { runtime.shizuku.launchIntent(it) } ?: Unit
             "calls" -> {
                 if (args.getOrNull(1) == Null) return
                 return when (arg) {

@@ -1,8 +1,11 @@
 widget "koi pond" {
-  meta { owl: 19; description: "A pixel-art koi pond in your theme's colors. Tap the water to feed the koi"; version: "1.4"; license: "MIT"; category: "fun" }
+  meta { owl: 29; description: "A pixel-art koi pond with a koi for each of today's health goals: sleep, calories, protein, steps and water, from Health Connect. Each sleeps on the bottom until its day gets going, grows and colors in as you near its goal, and dies if it goes badly, coming back when you fix it. Tap the water to feed them"; version: "2.1"; license: "MIT"; category: "fun" }
   // Idle the koi move less than an art pixel a frame at 20; feeding, they dart, and 30 keeps that smooth.
   fps: feeding ? 30 : modes.saver ? 10 : 20
   source modes = android.modes
+  // Today's totals from Health Connect; nothing is read until a tap allows it.
+  source hc = android.health
+  source clk = clock every 1m
   page: 1
   order: 6
   size: 6x3
@@ -24,11 +27,46 @@ widget "koi pond" {
   state fromK = []
   state plan = []
 
+  // Each koi's metric, goal and label. Change the goals here: sleep in minutes,
+  // calories in kcal, protein in grams, steps, water in litres.
+  let goals = [480, 2000, 120, 8000, 2.5]
+  let allowed = hc.granted ?? false
+  let vals = [hc.sleep, hc.calories, hc.protein, hc.steps, hc.water]
+  // 0 to 1 towards each goal; a koi is half size and faded at 0, whole at 1.
+  let prog = vals.map((v, i) => clamp((v ?? 0) / goals[i], 0, 1))
+  let labels = [
+    "sleep ${fixed((vals[0] ?? 0) / 60, 1)}h",
+    "${round(vals[1] ?? 0)} kcal",
+    "protein ${round(vals[2] ?? 0)}g",
+    "${round(vals[3] ?? 0)} steps",
+    "water ${fixed(vals[4] ?? 0, 1)}L"
+  ]
+
+  // The time of day in hours, for the deadline.
+  let hour = clk == null ? 12 : num(fmtTime(clk, "H")) + num(fmtTime(clk, "m")) / 60
+  // By this hour a koi with nothing logged dies (steps: under 1500, sleep:
+  // under 5 hours).
+  let deadline = 15
+  // How far towards its goal a koi must get to wake up and swim; the sleep
+  // koi wakes once there's at least 5 hours of sleep.
+  let wake = [300 / 480, 0.2, 0.2, 0.2, 0.2]
+  // Each koi's mood: "dead", "asleep" or "swim". It follows the numbers, so
+  // a dead koi comes back once they're fixed. Dead: under 5 hours of sleep,
+  // over the calorie goal, or too little by the deadline.
+  let mood = vals.map((v, i) => !allowed ? "swim" :
+    (i == 0 && (v ?? 0) > 0 && v < 300) || (i == 1 && (v ?? 0) > goals[1]) || (hour >= deadline && (v ?? 0) < (i == 3 ? 1500 : i == 0 ? 300 : 0.001)) ? "dead" :
+    prog[i] >= wake[i] ? "swim" : "asleep")
+
   // Paths are in fractions of the tile: x = sin(t), y = cos(ratio * t + ph).
   // `spots` are [segment, side] pairs that get a patch in `spot`.
+  // In order: sleep, calories, protein, steps, water. They swim above the
+  // legend along the bottom.
   let koi = [
-    {cx: 0.46, cy: 0.50, rx: 0.32, ry: 0.30, ratio: 1, ph: 0.3, speed: 0.22, dir: 1, body: foreground, spot: red, spots: [[0, 0], [2, 1], [3, 0], [6, -1], [7, 1]]},
-    {cx: 0.50, cy: 0.48, rx: 0.38, ry: 0.36, ratio: 1, ph: -0.4, speed: 0.18, dir: -1, body: orange, spot: foreground, spots: [[2, -1], [5, 1]]}
+    {cx: 0.30, cy: 0.42, rx: 0.22, ry: 0.26, ratio: 1, ph: 0.3, speed: 0.20, dir: 1, body: blue, spot: foreground, spots: [[0, 0], [3, 1], [6, -1]]},
+    {cx: 0.70, cy: 0.42, rx: 0.22, ry: 0.26, ratio: 1, ph: -0.4, speed: 0.18, dir: -1, body: orange, spot: foreground, spots: [[2, -1], [5, 1]]},
+    {cx: 0.50, cy: 0.30, rx: 0.40, ry: 0.18, ratio: 2, ph: 2.6, speed: 0.12, dir: 1, body: red, spot: foreground, spots: [[0, 0], [2, 1], [4, -1], [7, 1]]},
+    {cx: 0.50, cy: 0.50, rx: 0.40, ry: 0.26, ratio: 1, ph: 3.4, speed: 0.24, dir: -1, body: green, spot: yellow, spots: [[1, 1], [4, 0], [6, -1]]},
+    {cx: 0.46, cy: 0.56, rx: 0.24, ry: 0.16, ratio: 1, ph: 6.0, speed: 0.16, dir: 1, body: cyan, spot: foreground, spots: [[0, 0], [3, -1], [5, 1]]}
   ]
   // Body half-width per segment in art pixels, head first.
   let profile = [2, 3, 3, 3, 3, 3, 3, 2, 2, 2, 1, 1, 1, 1, 0]
@@ -183,7 +221,7 @@ widget "koi pond" {
   // odometer, and put the segment where the head was then. Further back than
   // the tap it lies along the body as it was at the tap. Once it's all back on
   // the home loop, the idle body takes over.
-  let bodies = live.map((t, i) => !feeding || t.go == null || time > t.ret + 6 ? [[rig[i], t.dh]].map(loop)[0] :
+  let swimBodies = live.map((t, i) => !feeding || t.go == null || time > t.ret + 6 ? [[rig[i], t.dh]].map(loop)[0] :
     [range(33).map(j => time - j * min(since, 25) / 32)]
       .map(ts => [ts, ts.map(tau => [t, tau]).map(odometer)])
       .map(w => [w[0], w[1].map(o => w[1][0] - o)])
@@ -193,6 +231,12 @@ widget "koi pond" {
             .map(q => [lerp(q[0][0], q[1][0], q[2]), lerp(q[0][1], q[1][1], q[2])])[0] :
           [clamp(count(w[1], o => o <= k * ds) - 1, 0, 31)]
             .map(j => [[t, lerp(w[0][j], w[0][j + 1], clamp((k * ds - w[1][j]) / max(w[1][j + 1] - w[1][j], 0.001), 0, 1))]].map(headAt)[0])[0]))[0])
+
+  // A koi that isn't swimming lies still in a place of its own, bobbing a
+  // little: asleep along the bottom, dead floating at the top.
+  let bodies = swimBodies.map((b, i) => mood[i] == "swim" ? b :
+    [[W * (0.25 + 0.16 * i), mood[i] == "dead" ? H * 0.12 + (i % 2) * 9 * p : H - 9 * p - (i % 2) * 9 * p]]
+      .map(h0 => range(len(profile) + 1).map(k => [h0[0] - k * ds, h0[1] + sin(time * (mood[i] == "dead" ? 0.6 : 1.2) + i) * p * 0.6]))[0])
 
   // The lily pad only changes with the tile's size, so its rects are worked out
   // here, once, rather than every frame: [x, y, w, h, color]. A pixel disc a row
@@ -226,12 +270,16 @@ widget "koi pond" {
     let fed = since
 
     onTap: {
-      // Before fedAt changes: bodies and speeds read it.
-      fromK = bodies.map((b, i) => {body: b, speed: speeds[i]})
-      fedAt = time
-      foodX = x
-      foodY = y
-      plan = trips
+      if !allowed {
+        health("request")
+      } else {
+        // Before fedAt changes: bodies and speeds read it.
+        fromK = bodies.map((b, i) => {body: b, speed: speeds[i]})
+        fedAt = time
+        foodX = x
+        foodY = y
+        plan = trips
+      }
     }
 
     clip(0, 0, width, height) {
@@ -251,8 +299,12 @@ widget "koi pond" {
 
       for f, i in koi {
         let body = bodies[i]
-        let sway = sin(time * 4 + i * 2)
-        let fin = mix(f.body, background, 0.25)
+        // Asleep the tail barely stirs; dead it doesn't.
+        let sway = mood[i] == "swim" ? sin(time * 4 + i * 2) : mood[i] == "asleep" ? sin(time * 1.2 + i) * 0.3 : 0
+        // Faded and half as wide until its goal is near; grey when dead.
+        let col = mood[i] == "dead" ? mix(muted, background, 0.2) : mix(f.body, background, 0.55 * (1 - prog[i]))
+        let fin = mix(col, background, 0.25)
+        let sc = 0.5 + 0.5 * prog[i]
 
         // Tail first, so the head lands on top.
         for k in range(len(profile) - 1, -1, -1) {
@@ -266,7 +318,7 @@ widget "koi pond" {
           let hy = hy0 / hl
           let px = floor(x / p) * p
           let py = floor(y / p) * p
-          let h = profile[k]
+          let h = profile[k] == 0 ? 0 : max(round(profile[k] * sc), 1)
 
           if k == len(profile) - 1 {
             // Tail: two lobes of small blocks fanning out, swinging with the swim.
@@ -293,12 +345,12 @@ widget "koi pond" {
           if h > 0 {
             // A blocky disc: two overlapping rects make a pixel circle. Half a dp
             // extra keeps seams from showing where p isn't whole device pixels.
-            rect(px - h * p, py - (h - 1) * p, (2 * h + 1) * p + 0.5, (2 * h - 1) * p + 0.5, fill: f.body)
-            rect(px - (h - 1) * p, py - h * p, (2 * h - 1) * p + 0.5, (2 * h + 1) * p + 0.5, fill: f.body)
+            rect(px - h * p, py - (h - 1) * p, (2 * h + 1) * p + 0.5, (2 * h - 1) * p + 0.5, fill: col)
+            rect(px - (h - 1) * p, py - h * p, (2 * h - 1) * p + 0.5, (2 * h + 1) * p + 0.5, fill: col)
           } else {
-            rect(px, py, p, p, fill: f.body)
+            rect(px, py, p, p, fill: col)
           }
-          for sp in f.spots {
+          for sp in mood[i] == "dead" ? [] : f.spots {
             if sp[0] == k {
               let sx = floor((x - hy * sp[1] * h * 0.4 * p) / p) * p
               let sy = floor((y + hx * sp[1] * h * 0.4 * p) / p) * p
@@ -309,9 +361,22 @@ widget "koi pond" {
           }
           if k == 0 {
             for side in [-1, 1] {
-              rect(floor((x + hx * p - hy * side * 1.5 * p) / p) * p, floor((y + hy * p + hx * side * 1.5 * p) / p) * p, p, p, fill: background)
+              let ex = floor((x + hx * p - hy * side * 1.5 * p) / p) * p
+              let ey = floor((y + hy * p + hx * side * 1.5 * p) / p) * p
+              // Open, shut (a dash), or red when dead.
+              if mood[i] == "asleep" {
+                rect(ex - p / 2, ey + p * 0.3, 2 * p, p * 0.4, fill: mix(col, background, 0.7))
+              } else {
+                rect(ex, ey, p, p, fill: mood[i] == "dead" ? red : background)
+              }
             }
           }
+        }
+
+        // A sleeping koi breathes out z's that drift up and fade.
+        if mood[i] == "asleep" {
+          let zt = time * 0.35 + i * 0.37 - floor(time * 0.35 + i * 0.37)
+          text("z", body[0][0] + 2 * p + zt * 4 * p, body[0][1] - 3 * p - zt * 10 * p, size: 8 + zt * 5, color: alpha(foreground, 0.7 * (1 - zt)))
         }
       }
 
@@ -319,6 +384,16 @@ widget "koi pond" {
       let drift = round(sin(time * 0.07) * 2) * p
       for r in padRects {
         rect(r[0] + drift, r[1], r[2], r[3], fill: r[4])
+      }
+
+      // Each koi's metric along the bottom, in its color: a tick at its goal,
+      // z while it sleeps, a cross in red when it's dead.
+      for f, i in koi {
+        text(mood[i] == "dead" ? "✗ ${labels[i]}" : mood[i] == "asleep" ? "z ${labels[i]}" : prog[i] >= 1 ? "${labels[i]} ✓" : labels[i], width * (i + 0.5) / 5, height - 3 * p, size: clamp(width / 40, 8, 12), align: center, bold: prog[i] >= 1 && mood[i] != "dead", color: mood[i] == "dead" ? red : mix(f.body, foreground, 0.2))
+      }
+      if !allowed {
+        rect(0, height / 2 - 12, width, 24, fill: alpha(background, 0.75))
+        text(hc.available == false ? "Health Connect isn't on this phone" : "tap to connect Health Connect", width / 2, height / 2, size: 13, align: center, color: foreground)
       }
     }
   }

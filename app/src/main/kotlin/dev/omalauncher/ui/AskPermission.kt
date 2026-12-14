@@ -19,6 +19,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.core.content.edit
+import androidx.health.connect.client.PermissionController
 import dev.omalauncher.R
 import dev.omalauncher.Runtime
 
@@ -147,6 +148,13 @@ class WidgetAsks(
     private val place = AskPermission(activity, Manifest.permission.ACCESS_COARSE_LOCATION, orSettings = true)
     private val calendar = AskPermission(activity, Manifest.permission.READ_CALENDAR, orSettings = true)
 
+    private var healthThen: ((Set<String>) -> Unit)? = null
+    private val health =
+        activity.registerForActivityResult(PermissionController.createRequestPermissionResultContract()) { granted ->
+            val then = healthThen
+            healthThen = null
+            then?.invoke(granted)
+        }
     private val callLog = AskPermission(activity, Manifest.permission.READ_CALL_LOG, orSettings = true)
     private val contacts = AskPermission(activity, Manifest.permission.READ_CONTACTS, orSettings = true)
     private val calling = AskPermission(activity, Manifest.permission.CALL_PHONE)
@@ -166,6 +174,11 @@ class WidgetAsks(
         runtime.location.recheck()
         runtime.calendar.ask = calendar::ask
         runtime.calendar.recheck()
+        runtime.health.ask = { permissions, then ->
+            healthThen = then
+            runCatching { health.launch(permissions) }.onFailure { healthThen = null }
+        }
+        runtime.health.recheck()
         runtime.widgets.airpods.ask = bluetooth::ask
         runtime.widgets.airpods.recheck()
         runtime.widgets.volume.ask = bluetooth::ask
@@ -201,6 +214,7 @@ class WidgetAsks(
         runtime.dictation.askMic = null
         runtime.location.ask = null
         runtime.calendar.ask = null
+        runtime.health.ask = null
         runtime.widgets.airpods.ask = null
         runtime.widgets.volume.ask = null
         runtime.widgets.calls.ask = null

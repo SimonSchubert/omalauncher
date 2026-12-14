@@ -1,0 +1,133 @@
+widget "word" {
+  page: 1
+  order: 8
+  size: 4x3
+  minSize: 3x2
+
+  meta { owl: 29; description: "Your Bible reading in Word: the streak, today's goal, this week, the verse of the day and where to continue, read from the Word app on the phone. Allow it once in Word's Settings, Launchers."; version: "1.0"; license: "MIT"; category: "productivity" }
+
+  // What the Word app shares with launchers (see android.app in docs/android.md): its own habit figures, the verse
+  // of the day and where you left off, so no server, key or Linux. It updates as you read or listen in Word.
+  source w = android.app("app.word.bible")
+  let d = w.data
+  let ready = w.status == "ok" && d.v != null
+  let unit = d.goal.type == "chapters" ? "chapters" : d.goal.type == "plan" ? "readings" : "min"
+
+  // The day's reading once it's there; until then, where Word allows this launcher, or the app.
+  onTap: {
+    if ready {
+      screen()
+    } else if w.allow != null {
+      url(w.allow)
+    } else {
+      androidApp("app.word.bible")
+    }
+  }
+
+  if !ready {
+    Column {
+      justify: center
+      fill: true
+      gap: 4
+      Text { text: "word"; style: muted }
+      Text {
+        style: small
+        text: !w.installed ? "install Word to see your reading here"
+          : w.status == "ask" ? "tap, then allow this launcher under Launchers"
+          : w.status == "locked" ? "Word is locked"
+          : w.status == "missing" ? "update Word to share with launchers"
+          : "couldn't read Word"
+      }
+    }
+  } else {
+    Column {
+      gap: 4
+      fill: true
+      Row {
+        gap: 12
+        Ring { value: d.goal.fraction; max: 1; size: 48; color: d.goal.met ? green : accent; animate value: spring() }
+        Column {
+          gap: 0
+          weight: 1
+          Text { text: d.streak == 1 ? "1 day streak" : "${d.streak} day streak"; style: title; maxLines: 1 }
+          Text {
+            text: d.goal.met ? "today's goal met" : "${d.goal.current} of ${d.goal.target} ${unit} today"
+            style: small
+            maxLines: 1
+            color: d.goal.met ? green : muted
+          }
+        }
+      }
+      // This week, a dot a day: filled when you read or listened, ringed when a grace day kept the streak.
+      Row {
+        gap: 4
+        for day in d.week ?? [] key day.date {
+          Column {
+            gap: 0
+            weight: 1
+            Text { text: sub(day.day, 0, 1); style: label; align: center; color: day.today ? accent : muted }
+            Text { text: day.active ? "●" : day.protected ? "◎" : "○"; align: center; color: day.active ? accent : day.future ? alpha(muted, 0.4) : muted }
+          }
+        }
+      }
+      if d.verse != null {
+        Column {
+          gap: 0
+          weight: 1
+          onTap: url(d.verse.link)
+          Text { text: d.verse.text; font: serif; maxLines: 2 }
+          Text { text: d.verse.ref; style: small }
+        }
+      }
+      if d.continue != null {
+        Box {
+          onTap: url(d.continue.link)
+          Text { text: (d.continue.fresh ? "begin · " : d.continue.mode == "listen" ? "keep listening · " : "keep reading · ") + d.continue.label; style: small; color: accent; maxLines: 1 }
+        }
+      }
+    }
+  }
+
+  screen {
+    title: "word"
+    Column {
+      scroll: true
+      gap: 12
+      padding: 12
+      Row {
+        gap: 8
+        Button { text: "continue"; onTap: url(d.links.continue) }
+        Button { text: "today"; onTap: url(d.links.today) }
+        Button { text: "progress"; onTap: url(d.links.progress) }
+      }
+      if d.verse != null {
+        Column {
+          gap: 4
+          onTap: url(d.verse.link)
+          Text { text: "verse of the day"; style: muted }
+          Text { text: d.verse.text; font: serif }
+          Text { text: d.verse.ref; style: small }
+        }
+      }
+      Text { text: "today"; style: muted }
+      Column {
+        gap: 4
+        Progress { value: d.goal.fraction; max: 1; color: d.goal.met ? green : accent }
+        Text { text: "${d.today.minutes} min · ${d.today.readMinutes} reading, ${d.today.listenMinutes} listening · ${d.today.chapters} chapters"; style: small }
+        if d.plan != null {
+          Text { text: "plan: ${d.plan.done} of ${d.plan.total} readings"; style: small }
+        }
+      }
+      Text { text: "streak"; style: muted }
+      Text { text: "${d.streak} days now, ${d.longestStreak} at most · ${d.graceDays} grace " + (d.graceDays == 1 ? "day" : "days"); style: small }
+      Text { text: "last 7 days"; style: muted }
+      Text { text: "${d.last7Days.minutes} min on ${d.last7Days.activeDays} days · ${d.last7Days.chapters} chapters"; style: small }
+      Text { text: "the whole Bible"; style: muted }
+      Column {
+        gap: 4
+        Progress { value: d.bible.covered; max: d.bible.chapters > 0 ? d.bible.chapters : 1; color: accent }
+        Text { text: "${fmtNum(d.bible.covered)} of ${fmtNum(d.bible.chapters)} chapters read or heard · ${fmtNum(d.totalMinutes)} min in all"; style: small }
+      }
+    }
+  }
+}

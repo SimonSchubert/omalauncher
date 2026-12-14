@@ -8,6 +8,7 @@ import android.app.NotificationManager
 import android.content.Intent
 import android.os.Build
 import android.provider.Settings
+import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -23,6 +24,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.health.connect.client.HealthConnectClient
+import androidx.health.connect.client.PermissionController
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import dev.omalauncher.net.LocalNetwork
 import dev.omalauncher.R
@@ -42,6 +45,7 @@ import dev.omalauncher.ui.card
 import dev.omalauncher.ui.rememberAskPermission
 import dev.omalauncher.ui.rememberAskPermissions
 import dev.omalauncher.widgets.runtime.PhoneCalls
+import dev.omalauncher.widgets.runtime.PhoneHealth
 import dev.omalauncher.widgets.runtime.VoipCalls
 
 private class Permission(
@@ -64,6 +68,8 @@ fun PermissionsScreen(
         tick++
         runtime.location.recheck()
         runtime.calendar.recheck()
+        runtime.health.recheck()
+        runtime.shizuku.recheck()
         runtime.widgets.calls.recheck()
         runtime.widgets.sms.recheck()
         runtime.widgets.airpods.recheck()
@@ -83,6 +89,7 @@ fun PermissionsScreen(
     val askMic = rememberAskPermission(Manifest.permission.RECORD_AUDIO, then = answered)
     val askLocation = rememberAskPermission(Manifest.permission.ACCESS_COARSE_LOCATION, then = answered)
     val askCalendar = rememberAskPermission(Manifest.permission.READ_CALENDAR, then = answered)
+    val healthScreen = rememberLauncherForActivityResult(PermissionController.createRequestPermissionResultContract()) { changed() }
     val askCallLog = rememberAskPermission(Manifest.permission.READ_CALL_LOG, then = answered)
     val askContacts = rememberAskPermission(Manifest.permission.READ_CONTACTS, then = answered)
     val askCalling = rememberAskPermission(Manifest.permission.CALL_PHONE, then = answered)
@@ -122,6 +129,23 @@ fun PermissionsScreen(
                     askCalendar,
                     appDetails,
                 ),
+                if (runtime.health.status() != HealthConnectClient.SDK_UNAVAILABLE) {
+                    Permission(
+                        R.string.permissions_health,
+                        stringResource(R.string.permissions_health_uses),
+                        runtime.health.allGranted,
+                        turnOn = {
+                            if (runtime.health.status() == HealthConnectClient.SDK_AVAILABLE) {
+                                runCatching { healthScreen.launch(PhoneHealth.PERMISSIONS) }.onFailure { runtime.health.open() }
+                            } else {
+                                runtime.health.request()
+                            }
+                        },
+                        turnOff = runtime.health::open,
+                    )
+                } else {
+                    null
+                },
                 if (context.declares(Manifest.permission.READ_CALL_LOG)) {
                     Permission(
                         R.string.permissions_call_log,
@@ -222,6 +246,13 @@ fun PermissionsScreen(
                 } else {
                     null
                 },
+                Permission(
+                    R.string.permissions_shizuku,
+                    stringResource(R.string.permissions_shizuku_uses),
+                    runtime.shizuku.granted,
+                    turnOn = runtime.shizuku::request,
+                    turnOff = runtime.shizuku::open,
+                ),
                 Permission(
                     R.string.permissions_notification_access,
                     stringResource(R.string.permissions_notification_access_uses),

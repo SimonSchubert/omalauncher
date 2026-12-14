@@ -825,6 +825,16 @@ class Compiler private constructor(
                 Global.Source(d.name, "file", path, 0.0, d.json, 0, optional = d.optional)
             }
             e is Expr.Name && e.name == "clock" -> Global.Source(d.name, "clock", null, (every ?: 1.0).coerceAtLeast(0.1), false, 0)
+            e is Expr.Call && e.name == "app" && (e.args.firstOrNull() as? Expr.Name)?.name == "android" -> {
+                if (e.args.size != 2 || e.named.isNotEmpty()) fail("android.app(\"com.example.app\") takes one app's package", e.pos)
+                if (d.every != null || d.timeout != null) fail("android.app(...) updates when the app says its data changed; it takes no every or timeout", d.pos)
+                // Written out, so the store's review names the app whose data the widget reads.
+                val pkg = (ex(e.args[1], root).const as? Str)?.v ?: fail("android.app takes a package written out, like \"com.example.app\"", e.args[1].pos)
+                if (!PACKAGE.matches(pkg)) fail("'$pkg' isn't an Android package name, like \"com.example.app\"", e.args[1].pos)
+                since("android.app", e.pos)
+                commands += "read what $pkg shares with launchers, once you allow it there"
+                Global.Source(d.name, "android.app", Ev.of(Str(pkg)), 0.0, false, 0)
+            }
             e is Expr.Member && (e.e as? Expr.Name)?.name == "android" -> {
                 if (e.name !in ANDROID) fail("unknown android source '${e.name}' (${ANDROID.joinToString()})", e.pos)
                 since("android.${e.name}", e.pos)
@@ -837,11 +847,13 @@ class Compiler private constructor(
                 if (e.name == "calendar") commands += "read events in the phone's calendars, once you allow it"
                 if (e.name == "calls") commands += CALLS_COMMAND
                 if (e.name == "sms") commands += SMS_COMMAND
+                if (e.name == "health") commands += HEALTH_COMMAND
+                if (e.name == "shizuku") commands += SHIZUKU_COMMAND
                 if (e.name == "airpods") commands += AIRPODS_COMMAND
                 if (e.name == "motion") commands += "read how the phone is tilted while it shows"
                 Global.Source(d.name, "android.${e.name}", null, (every ?: 60.0).coerceAtLeast(1.0), false, 0)
             }
-            else -> fail("a source is cmd(\"...\"), stream(\"...\"), http(\"...\"), file(\"...\"), clock, or android.${ANDROID.joinToString("/")}", e.pos)
+            else -> fail("a source is cmd(\"...\"), stream(\"...\"), http(\"...\"), file(\"...\"), clock, android.${ANDROID.joinToString("/")}, or android.app(\"com.example.app\")", e.pos)
         }
     }
 
@@ -1331,6 +1343,13 @@ class Compiler private constructor(
                     commands += "read an app's shortcuts (the actions its long-press menu offers)"
                     val run: (Env) -> Unit = { env -> env.host.shortcutsInto(key(env).toString(), slot) }
                     run
+                } else if (call?.name == "activities") {
+                    if (call.args.size != 1 || call.named.isNotEmpty()) fail("activities takes an Android package name", call.pos)
+                    since("activities", call.pos)
+                    val pkg = ex(call.args[0], scope)
+                    commands += "read an app's declared Android activities"
+                    val run: (Env) -> Unit = { env -> env.host.activitiesInto(pkg(env).toString(), slot) }
+                    run
                 } else if (call?.name == "paste") {
                     if (call.args.isNotEmpty() || call.named.isNotEmpty()) fail("paste takes no values: x = paste()", call.pos)
                     since("paste", call.pos)
@@ -1359,6 +1378,7 @@ class Compiler private constructor(
                 if (call.name == "paste") fail("paste() puts the clipboard's text into a state: pasted = paste()", call.pos)
                 if (call.name == "pickImage") fail("pickImage() puts the photo picked into a state, once it's picked: photo = pickImage()", call.pos)
                 if (call.name == "shortcuts") fail("shortcuts(...) puts an app's shortcuts into a state, when they've loaded: menuShortcuts = shortcuts(a.key)", call.pos)
+                if (call.name == "activities") fail("activities(...) puts a package's activities into a state, when they've loaded: appClasses = activities(a.package)", call.pos)
                 val arity = Builtins.actions[call.name] ?: fail("'${call.name}' isn't an action (${Builtins.actions.keys.joinToString()})", call.pos)
                 if (call.args.size !in arity) fail("${call.name} takes ${arity.first}-${arity.last} values", call.pos)
                 val args = call.args.map { ex(it, scope) }
@@ -1405,6 +1425,7 @@ class Compiler private constructor(
                     if (TriggerKind.entries.any { it.word == handlerName } && word != null && word !in SPEECH_ANYWHERE) fail("speech(\"$word\") works in onTap, not in a trigger; stop and cancel work anywhere", call.pos)
                 }
                 if (call.name == "airpods") commands += AIRPODS_COMMAND
+                if (call.name == "intent") commands += SHIZUKU_COMMAND
                 if (call.name == "calls" && (args[0].const as? Str)?.v.let { it == "call" || it == null }) {
                     if (handlerName == "onPress" || handlerName == "onRelease") fail("calls(\"call\", …) places a phone call over the widget before the finger lifts: put it in onTap", call.pos)
                     if (TriggerKind.entries.any { it.word == handlerName }) fail("calls(\"call\", …) places a phone call, so it works in onTap, not in a trigger", call.pos)

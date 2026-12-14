@@ -1,0 +1,154 @@
+widget "flow" {
+  page: 1
+  order: 7
+  size: 4x3
+  minSize: 3x2
+
+  meta { owl: 29; description: "Your Flow tasks: what's overdue and due today, how much of today is done, and today's events, read from the Flow app on the phone. Allow it once in Flow's Settings, Launchers."; version: "1.0"; license: "MIT"; category: "productivity" }
+
+  // What the Flow app shares with launchers (see android.app in docs/android.md): its own tasks and today's events,
+  // so no server, key or Linux. It updates as soon as a task or event changes in Flow.
+  source fl = android.app("com.flow.randall")
+  let d = fl.data
+  let ready = fl.status == "ok" && d.v != null
+  let tasks = d.tasks ?? []
+  // Today's list: overdue first, then due today, as Flow's Tasks tab sorts them.
+  let due = tasks.filter(t => t.overdue || t.when == "Today")
+
+  // Today's list once it's there; until then, where Flow allows this launcher, or the app.
+  onTap: {
+    if ready {
+      screen()
+    } else if fl.allow != null {
+      url(fl.allow)
+    } else {
+      androidApp("com.flow.randall")
+    }
+  }
+
+  if !ready {
+    Column {
+      justify: center
+      fill: true
+      gap: 4
+      Text { text: "flow"; style: muted }
+      Text {
+        style: small
+        text: !fl.installed ? "install Flow to see your tasks here"
+          : fl.status == "ask" ? "tap, then allow this launcher under Launchers"
+          : fl.status == "locked" ? "Flow is locked"
+          : fl.status == "missing" ? "update Flow to share with launchers"
+          : "couldn't read Flow"
+      }
+    }
+  } else {
+    Column {
+      gap: 4
+      fill: true
+      Row {
+        gap: 8
+        Text { text: "flow · ${d.open} open"; style: muted; weight: 1; maxLines: 1 }
+        Box {
+          onTap: url(d.links.add)
+          Text { text: "+ add"; style: small; color: accent }
+        }
+      }
+      Row {
+        gap: 12
+        Ring { value: d.progress; max: 1; size: 44; color: accent; animate value: spring() }
+        Column {
+          gap: 0
+          weight: 1
+          Text { text: "${d.doneToday + d.eventsDone} of ${d.overdue + d.today + d.doneToday + d.eventsToday} done"; style: title; maxLines: 1 }
+          Text {
+            style: small
+            maxLines: 1
+            spans: [
+              d.overdue > 0 ? {text: "${d.overdue} overdue · ", color: red} : "",
+              "${d.today} today",
+              d.eventsToday > 0 ? " · ${d.eventsToday} events" : ""
+            ]
+          }
+        }
+      }
+      Column {
+        gap: 2
+        weight: 1
+        if len(due) == 0 {
+          Text { text: d.open > 0 ? "nothing due today" : "all clear"; style: small }
+        }
+        for t in due.take(4) key t.id {
+          Row {
+            gap: 6
+            onTap: url(d.links.tasks)
+            Text { text: t.flagged ? "⚑" : "○"; color: t.overdue ? red : t.flagged ? accent : muted }
+            Text { text: t.title; weight: 1; maxLines: 1 }
+            if t.overdue {
+              Text { text: t.when; style: small; color: red }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  screen {
+    title: "flow"
+    Column {
+      scroll: true
+      gap: 12
+      padding: 12
+      Row {
+        gap: 8
+        Button { text: "add"; onTap: url(d.links.add) }
+        Button { text: "voice"; onTap: url(d.links.voice) }
+        Button { text: "tasks"; onTap: url(d.links.tasks) }
+        Button { text: "calendar"; onTap: url(d.links.calendar) }
+      }
+      Column {
+        gap: 4
+        Progress { value: d.progress; max: 1; color: accent }
+        Text { text: "${round((d.progress ?? 0) * 100)}% of today done · ${d.upcoming} upcoming · ${d.noDate} without a date"; style: small }
+      }
+      if len(d.events ?? []) > 0 {
+        Text { text: "today"; style: muted }
+        for e in d.events key e.title + e.start {
+          Row {
+            gap: 8
+            onTap: url(d.links.calendar)
+            Text { text: "●"; color: e.color }
+            Text { text: e.allDay ? "all day" : fmtTime(e.start, "HH:mm"); style: small; width: 56 }
+            Text { text: e.title; weight: 1; maxLines: 1; color: e.done ? muted : foreground }
+            if e.done {
+              Text { text: "done"; style: small; color: green }
+            }
+          }
+        }
+      }
+      Text { text: "tasks"; style: muted }
+      if len(tasks) == 0 {
+        Text { text: "nothing open"; style: small }
+      }
+      for t in tasks key t.id {
+        Row {
+          gap: 8
+          onTap: url(d.links.tasks)
+          Text { text: t.flagged ? "⚑" : "○"; color: t.overdue ? red : t.flagged ? accent : muted }
+          Column {
+            gap: 0
+            weight: 1
+            Text { text: t.title; maxLines: 1 }
+            if t.subtasks > 0 || t.recurring {
+              Text { text: (t.subtasks > 0 ? "${t.subtasksDone}/${t.subtasks} steps" : "") + (t.subtasks > 0 && t.recurring ? " · " : "") + (t.recurring ? "repeats" : ""); style: small }
+            }
+          }
+          Text { text: t.when ?? ""; style: small; color: t.overdue ? red : muted }
+        }
+      }
+      if d.open > len(tasks) {
+        Text { text: "and ${d.open - len(tasks)} more in Flow"; style: small }
+      }
+      Text { text: fl.updated != null ? "changed " + fmtTime(fl.updated, "EEE HH:mm") : ""; style: small }
+    }
+  }
+}

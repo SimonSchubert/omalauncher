@@ -68,7 +68,7 @@ class LauncherUpdates(
 
     internal companion object {
         const val TAG = "LauncherUpdates"
-        const val RELEASES = "https://api.github.com/repos/SimonSchubert/omalauncher/releases?per_page=20"
+        const val RELEASES = "https://api.github.com/repos/Flexingg/omalauncher/releases?per_page=20"
         const val CHECK_EVERY = 60 * 60_000L
 
         val FDROID_CLIENTS = setOf("org.fdroid.fdroid", "org.fdroid.basic", "com.looker.droidify", "com.machiav3lli.fdroid")

@@ -23,7 +23,8 @@ android {
     ndkVersion = prootNdk
 
     defaultConfig {
-        applicationId = "dev.omalauncher"
+        // The Health Connect fork installs beside the Play build (another key can't update it) as its own app.
+        applicationId = "dev.omalauncher.health"
         minSdk = 29
         targetSdk = 37
         versionCode = 56
@@ -31,7 +32,10 @@ android {
         ndk { abiFilters += "arm64-v8a" }
     }
 
-    buildFeatures { buildConfig = true }
+    buildFeatures {
+        buildConfig = true
+        aidl = true
+    }
 
     dependenciesInfo {
         includeInApk = false
@@ -203,6 +207,11 @@ dependencies {
     implementation(libs.commons.compress)
     implementation(libs.androidsvg)
     implementation(libs.zxing.core)
+    // Health Connect, for widgets' android.health.
+    implementation(libs.health.connect)
+    // Shizuku, for widgets' android.shizuku and privileged intent(...) launches.
+    implementation(libs.shizuku.api)
+    implementation(libs.shizuku.provider)
     implementation(project(":owl"))
     implementation(files(sherpaAar))
     "playImplementation"(libs.play.app.update)

@@ -1,0 +1,138 @@
+widget "centsible" {
+  page: 1
+  order: 6
+  size: 4x3
+  minSize: 3x2
+
+  meta { owl: 29; description: "Your Centsible budget: what's left, this month's spending, net worth and bills, read from the Centsible app on the phone. Allow it once in Centsible's Settings, Widgets & tiles."; version: "1.0"; license: "MIT"; category: "productivity" }
+
+  // What the Centsible app shares with launchers (see android.app in docs/android.md): its own copy of the
+  // budget, so no server, key or Linux. It updates as Centsible refreshes, about hourly and after each change there.
+  source fin = android.app("app.centsible.budget")
+  let d = fin.data
+  let sym = d.symbol ?? "$"
+  let ready = fin.status == "ok" && d.budget != null
+  // Envelope budgets show what's still to assign; tracking budgets what's left of the spending budget.
+  let headline = d.envelope ? d.toBudget : d.leftInBudget
+  let worth = (d.netWorthHistory ?? []).map(p => p.value)
+  let over = d.overspent ?? []
+
+  // The budget behind the tile once it's there; until then, where Centsible allows this launcher, or the app.
+  onTap: {
+    if ready {
+      screen()
+    } else if fin.allow != null {
+      url(fin.allow)
+    } else {
+      androidApp("app.centsible.budget")
+    }
+  }
+
+  if !ready {
+    Column {
+      justify: center
+      fill: true
+      gap: 4
+      Text { text: "centsible"; style: muted }
+      Text {
+        style: small
+        text: !fin.installed ? "install Centsible to see your budget here"
+          : fin.status == "ask" ? "tap, then allow this launcher under Launchers"
+          : fin.status == "locked" ? "Centsible's app lock is on"
+          : fin.status == "ok" ? "open Centsible to choose a budget"
+          : fin.status == "missing" ? "update Centsible to share with launchers"
+          : "couldn't read Centsible"
+      }
+    }
+  } else {
+    Column {
+      gap: 4
+      fill: true
+      Row {
+        Text { text: "${d.budget} · ${d.month}"; style: muted; weight: 1; maxLines: 1 }
+        if d.reviewCount > 0 {
+          Box {
+            onTap: url(d.links.review)
+            Text { text: "review ${d.reviewCount}"; style: small; color: accent }
+          }
+        }
+      }
+      Text { text: (headline < 0 ? "-" : "") + sym + fmtNum(abs(headline)); style: title; color: headline < 0 ? red : foreground }
+      Text { text: d.envelope ? "to budget" : "left this month"; style: small }
+      Progress { value: d.spent; max: d.budgeted > 0 ? d.budgeted : 1; color: d.spent > d.budgeted ? red : accent; animate value: spring() }
+      Text { text: "${sym}${fmtNum(d.spent)} of ${sym}${fmtNum(d.budgeted)} spent"; style: small; maxLines: 1 }
+      if len(worth) > 1 {
+        Sparkline { values: worth; min: min(worth); max: max(worth); area: true; weight: 1; fill: width }
+      }
+      Row {
+        Text { text: d.netWorth != null ? "net worth ${sym}${fmtNum(d.netWorth, {compact: true})}" : ""; style: small; weight: 1; maxLines: 1 }
+        if len(over) > 0 {
+          Text { text: "${len(over)} over"; style: small; color: red }
+        }
+      }
+    }
+  }
+
+  screen {
+    title: "centsible"
+    Column {
+      scroll: true
+      gap: 12
+      padding: 12
+      Row {
+        gap: 8
+        Button { text: "add"; onTap: url(d.links.add) }
+        Button { text: "budget"; onTap: url(d.links.budget) }
+        Button { text: "accounts"; onTap: url(d.links.accounts) }
+      }
+      if len(over) > 0 {
+        Text { text: "overspent"; style: muted }
+        for c in over key c.name {
+          Row {
+            onTap: url(c.link ?? d.links.budget)
+            Text { text: c.name; weight: 1; maxLines: 1 }
+            Text { text: "-${sym}${fmtNum(abs(c.balance))}"; color: red }
+          }
+        }
+      }
+      if len(d.bills ?? []) > 0 {
+        Text { text: "bills"; style: muted }
+        for b in d.bills key b.title + b.date {
+          Row {
+            onTap: url(d.links.recurring)
+            Column {
+              gap: 0
+              weight: 1
+              Text { text: b.title; maxLines: 1 }
+              Text { text: b.when; style: small }
+            }
+            Text { text: "${sym}${fmtNum(abs(b.amount), 2)}" }
+          }
+        }
+      }
+      Text { text: "categories"; style: muted }
+      for c in (d.categories ?? []).filter(c => c.budgeted > 0 || c.spent > 0) key c.name {
+        Column {
+          gap: 2
+          onTap: url(c.link ?? d.links.budget)
+          Row {
+            Text { text: c.name; weight: 1; maxLines: 1 }
+            Text { text: (c.balance < 0 ? "-" : "") + sym + fmtNum(abs(c.balance)) + " left"; style: small; color: c.balance < 0 ? red : muted }
+          }
+          Progress { value: c.spent; max: c.budgeted > 0 ? c.budgeted : 1; color: c.spent > c.budgeted ? red : accent }
+        }
+      }
+      if len(d.months ?? []) > 0 {
+        Text { text: "money in and out"; style: muted }
+        for m in d.months key m.month {
+          Row {
+            Text { text: m.month; style: small; width: 72 }
+            Text { text: "+${sym}${fmtNum(m.income)}"; style: small; color: green; weight: 1 }
+            Text { text: "-${sym}${fmtNum(m.spending)}"; style: small; color: red; weight: 1 }
+          }
+        }
+      }
+      Text { text: fin.updated != null ? "updated " + fmtTime(fin.updated, "EEE HH:mm") : ""; style: small }
+    }
+  }
+}

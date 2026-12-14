@@ -120,6 +120,7 @@ private fun DesktopScreen(
     val context = LocalContext.current
     BackHandler {
         when {
+            state.androidWidgetPickerOpen -> state.androidWidgetPickerOpen = false
             state.shared != null -> state.shared = null
             state.sharing != null -> state.sharing = null
             runtime.widgets.openScreen != null -> runtime.widgets.openScreen = null
@@ -358,6 +359,16 @@ private fun ThemesOverlay(
             state.currentPage,
             onReview = { path -> state.withAgent(runtime, "Review widget") { reviewSharedWidgetCommand(it, path) } },
             onDismiss = { state.shared = null },
+        )
+    }
+    if (state.androidWidgetPickerOpen) {
+        AndroidWidgetPicker(
+            androidWidgets = runtime.widgets.androidWidgets,
+            onPick = { info ->
+                state.androidWidgetPickerOpen = false
+                runtime.widgets.androidWidgets.addWidget(info, state.currentPage)
+            },
+            onDismiss = { state.androidWidgetPickerOpen = false },
         )
     }
     state.uninstalling?.let { (app, removal) ->

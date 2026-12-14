@@ -32,6 +32,11 @@ interface Host {
         slot: Int,
     ) {}
 
+    fun activitiesInto(
+        pkg: String,
+        slot: Int,
+    ) {}
+
     fun pasteInto(slot: Int) {}
 
     fun pickImagesInto(

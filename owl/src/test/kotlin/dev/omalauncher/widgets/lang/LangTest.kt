@@ -1506,6 +1506,34 @@ class LangTest {
         assertTrue(compileError(src.replace("owl: 21", "owl: 20")).contains("every frame needs owl 21"))
     }
 
+    @Test fun androidHealthAskedForOnATap() {
+        val src = "widget {\n meta { owl: 29 }\n source h = android.health\n Text { text: h.granted ? \"\${h.steps} steps\" : \"allow\"; onTap: health(\"request\") } }"
+        val p = Compiler.compile(src)
+        assertEquals("android.health", (p.globals.single() as Global.Source).kind)
+        assertEquals(listOf("read today's sleep, steps, calories, protein and water from Health Connect, once you allow it"), p.commands)
+        val host = TestHost(p)
+        (p.root.single() as WNode.Element).handlers["onTap"]!!.run(Env.root(host), listOf(Num(0.0), Num(0.0)))
+        assertEquals(listOf("health request"), host.actions)
+        assertTrue(compileError(src.replace("owl: 29", "owl: 28")).contains("needs owl 29"))
+        assertTrue(compileError(src.replace("\"request\"", "\"close\"")).contains("health takes request or open"))
+        Compiler.compile(src.replace("health(\"request\")", "health(\"open\")"))
+        for (h in listOf("onPress", "onRelease")) assertTrue(compileError(src.replace("onTap", h)).contains("put it in onTap"))
+        assertTrue(compileError(src.replace(" Text {", " every 1m { health(\"request\") }\n Text {")).contains("not in a trigger"))
+        assertTrue(compileError(src.replace(" source h = android.health\n", "").replace("h.granted ? \"\${h.steps} steps\" : ", "")).contains("declare it"))
+        assertEquals(listOf("sees health data (sleep, steps, food, water); check nothing sends it elsewhere"), Review.risks(p.commands).map { it.removePrefix("command ").substringBefore(": ") })
+    }
+
+    @Test fun androidShizukuIntentsAndActivities() {
+        val src = "widget {\n meta { owl: 30 }\n source s = android.shizuku\n state cls = []\n Text { text: s.granted ? \"ok\" : \"ask\"; onTap: { shizuku(\"request\"); cls = activities(\"com.example\"); intent({action: \"android.intent.action.VIEW\", data: \"geo:0,0\"}) } } }"
+        val p = Compiler.compile(src)
+        assertEquals("android.shizuku", p.globals.filterIsInstance<Global.Source>().single().kind)
+        assertTrue(compileError(src.replace("owl: 30", "owl: 29")).contains("needs owl 30"))
+        assertTrue(compileError(src.replace("\"request\"", "\"close\"")).contains("shizuku takes request or open"))
+        Compiler.compile(src.replace("shizuku(\"request\")", "shizuku(\"open\")"))
+        assertTrue(compileError("widget {\n meta { owl: 30 }\n Text { text: \"a\"; onTap: activities(\"com.example\") } }").contains("into a state"))
+        assertTrue(compileError(src.replace(" source s = android.shizuku\n", "").replace("s.granted ? \"ok\" : ", "")).contains("declare it"))
+    }
+
     @Test fun androidCalendarAskedForOnATap() {
         val src = "widget {\n meta { owl: 18 }\n source agenda = android.calendar\n Text { text: agenda.granted ? \"events\" : \"allow\"; onTap: calendar(\"request\") } }"
         val p = Compiler.compile(src)
@@ -1527,6 +1555,24 @@ class LangTest {
         assertTrue(compileError(src.replace(" Text {", " every 1m { calendar(\"request\") }\n Text {")).contains("not in a trigger"))
         assertTrue(compileError(src.replace(" source agenda = android.calendar\n", "").replace("agenda.granted", "true")).contains("declare it"))
         assertEquals(listOf("sees calendar event titles, times and locations; check nothing sends them elsewhere"), Review.risks(p.commands).map { it.removePrefix("command ").substringBefore(": ") })
+    }
+
+    @Test fun androidAppReadsWhatAnAppShares() {
+        val src = "widget {\n meta { owl: 29 }\n source fin = android.app(\"app.centsible.budget\")\n Text { text: fin.status == \"ok\" ? fin.data.spent : \"allow\"; onTap: url(fin.allow) } }"
+        val p = Compiler.compile(src)
+        val s = p.globals.single() as Global.Source
+        assertEquals("android.app", s.kind)
+        assertEquals(Str("app.centsible.budget"), s.arg!!.const)
+        assertEquals(listOf("read what app.centsible.budget shares with launchers, once you allow it there"), p.commands)
+        assertEquals(
+            listOf("reads what another app on the phone shares with launchers (its own data, like balances or scores); check nothing sends it elsewhere"),
+            Review.risks(p.commands).map { it.removePrefix("command ").substringBefore(": ") },
+        )
+        assertTrue(compileError(src.replace("owl: 29", "owl: 28")).contains("android.app needs owl 29"))
+        assertTrue(compileError(src.replace(" Text {", " state p = \"a.b\"\n Text {").replace("(\"app.centsible.budget\")", "(p)")).contains("written out"))
+        assertTrue(compileError(src.replace("app.centsible.budget", "centsible")).contains("isn't an Android package name"))
+        assertTrue(compileError(src.replace("(\"app.centsible.budget\")", "()")).contains("takes one app's package"))
+        assertTrue(compileError(src.replace("budget\")", "budget\") every 5m")).contains("takes no every"))
     }
 
     @Test fun androidSmsAskedForOnATapAndSentOnlyByTheUser() {

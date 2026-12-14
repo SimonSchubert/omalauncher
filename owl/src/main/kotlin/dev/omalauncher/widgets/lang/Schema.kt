@@ -137,11 +137,14 @@ internal val SINCE =
         listOf(STRIP_FILE, "android.strip", "Row.scroll").associateWith { 24 } +
         mapOf("volume(\"request\")" to 25) +
         mapOf("appAction(\"voice\")" to 26) +
+        mapOf("android.app" to 29) +
         mapOf("Input.font" to 29) +
         listOf("android.calls", "calls").associateWith { 29 } +
         mapOf("paste" to 29) +
         listOf("android.sms", "sms").associateWith { 29 } +
+        listOf("android.health", "health").associateWith { 29 } +
         mapOf("launcher(\"lock\")" to 30) +
+        listOf("android.shizuku", "shizuku", "intent", "activities").associateWith { 30 } +
         listOf("screenRadius", RADIUS_SCREEN).associateWith { 31 } +
         listOf("pickImage", PICK_INTO_STATE).associateWith { 31 } +
         mapOf(STORE_ACTION to 32)
@@ -265,9 +268,11 @@ internal val TRIGGER_PARAMS = mapOf("on" to listOf("value", "old"))
 val SPEECH_ANYWHERE = setOf("stop", "cancel")
 
 /** Asked for only from a tap, never a press or a trigger: the compiler and WidgetInstance both check. */
-val ASKS = setOf("location", "calendar", "airpods", "volume", "calls", "sms")
+val ASKS = setOf("location", "calendar", "airpods", "volume", "calls", "sms", "health", "shizuku")
 
-internal val ANDROID = setOf("battery", "device", "media", "notifications", "volume", "system", "network", "power", "sim", "alarm", "modes", "apps", "agents", "recent", "drawer", "modifiers", "speech", "location", "airpods", "calendar", "motion", "strip", "calls", "sms")
+internal val PACKAGE = Regex("""[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z][A-Za-z0-9_]*)+""")
+
+internal val ANDROID = setOf("battery", "device", "media", "notifications", "volume", "system", "network", "power", "sim", "alarm", "modes", "apps", "agents", "recent", "drawer", "modifiers", "speech", "location", "airpods", "calendar", "motion", "strip", "calls", "sms", "health", "shizuku")
 
 internal class Words(
     val words: Set<String>,
@@ -294,6 +299,9 @@ internal const val SMS_SEND_COMMAND = "send text messages when you tap"
 
 internal const val AIRPODS_COMMAND = "read and change the AirPods connected to the phone over Bluetooth, once you allow it"
 
+internal const val HEALTH_COMMAND = "read today's sleep, steps, calories, protein and water from Health Connect, once you allow it"
+
+internal const val SHIZUKU_COMMAND = "launch Android intents and privileged activities through Shizuku, once you allow it"
 internal val AIRPODS_MODES = setOf("off", "anc", "transparency", "adaptive")
 
 internal val SETTINGS_PAGES = setOf("internet", "wifi", "bluetooth", "airplane", "data", "location", "cast", "nfc", "volume", "output", "sound", "dnd", "display", "dark", "battery", "notifications")
@@ -349,6 +357,18 @@ internal val ACTION_WORDS =
                 setOf("request", "open"),
                 "calendar takes request or open; the events are in source x = android.calendar",
                 forms = mapOf("request" to (1..1 to "calendar(\"request\")"), "open" to (1..2 to "calendar(\"open\"), or calendar(\"open\", event)")),
+            ),
+        "health" to
+            Words(
+                setOf("request", "open"),
+                "health takes request or open; today's totals are in source x = android.health",
+                forms = mapOf("request" to (1..1 to "health(\"request\")"), "open" to (1..1 to "health(\"open\")")),
+            ),
+        "shizuku" to
+            Words(
+                setOf("request", "open"),
+                "shizuku takes request or open; its status is in source x = android.shizuku",
+                forms = mapOf("request" to (1..1 to "shizuku(\"request\")"), "open" to (1..1 to "shizuku(\"open\")")),
             ),
         "sms" to
             Words(

@@ -61,6 +61,11 @@ Dates are when the build was uploaded to Play.
 - Fix: a widget's text field could crash the launcher when its lines changed while out of view (#437), and a
   widget showing the volume could make the launcher stop responding on a busy phone (#428).
 
+- Widgets read today's sleep, steps, calories, protein and water from Health Connect, once a tap allows it:
+  `android.health` and `health("request")` (owl 29). This fork installs as `dev.omalauncher.health`.
+- Native Android AppWidgets can be hosted on the home grid via a searchable widget picker from the home
+  long-press menu, with `layout.toml` support.
+
 ## 1.16.0 (versionCode 52) – 2026-12-03
 
 - Settings end with chips for @simonschubert on X, the GitHub repo with its star count, and a hall of

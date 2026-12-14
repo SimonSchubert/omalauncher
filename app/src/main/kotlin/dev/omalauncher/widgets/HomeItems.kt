@@ -65,6 +65,23 @@ data class Folder(
     override val resizable get() = false
 }
 
+data class AndroidWidgetItem(
+    val appWidgetId: Int,
+    override val page: Int,
+    val provider: ComponentName,
+    val label: String,
+    override val size: Pair<Int, Int> = 4 to 2,
+    override val minSize: Pair<Int, Int> = 1 to 1,
+    override val resizable: Boolean = true,
+) : HomeItem {
+    override val key get() = keyOf(appWidgetId)
+
+    companion object {
+        const val KEY_PREFIX = "appwidget:"
+
+        fun keyOf(appWidgetId: Int) = "$KEY_PREFIX$appWidgetId"
+    }
+}
 data class FolderEntry(
     val key: String,
     val page: Int,

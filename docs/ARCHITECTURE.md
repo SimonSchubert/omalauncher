@@ -353,6 +353,10 @@ they cover, in `owl/src/test` or `app/src/test`.
   permissions screen (`ui/settings/PermissionsScreen.kt`). It goes in
   `app/play-permissions.txt` too, or, if Play restricts it, in
   `app/src/foss/AndroidManifest.xml` only (see Two builds).
+- **Another app's data for widgets**: `android.app("…")` reads any app that
+  offers the provider in [APP_DATA.md](APP_DATA.md), in
+  `widgets/runtime/AppData.kt`. A new app needs no change here: it implements
+  that contract on its side.
 - **A style setting** (a key in `style.toml`): a `Setting` in `theme/Style.kt`,
   whose `doc` is what users and agents read in `defaults.toml`, and its place in
   `StyleFile.ALL`, next to the others of its section: a setting missing there is

@@ -1,11 +1,13 @@
 package dev.omalauncher
 
 import android.annotation.SuppressLint
+import android.app.Activity
 import android.app.ActivityManager
 import android.app.role.RoleManager
 import android.content.Intent
 import android.content.Context
 import android.os.Bundle
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.derivedStateOf
@@ -52,6 +54,10 @@ class MainActivity : ComponentActivity() {
     private val state = LauncherState()
     private val imagePicker = ImagePicker(this) { runtime }
     private val asks = WidgetAsks(this)
+    private val bindAndroidWidget =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            runtime.widgets.androidWidgets.onBindResult(result.resultCode == Activity.RESULT_OK)
+        }
 
     override fun attachBaseContext(newBase: Context) {
         super.attachBaseContext(newBase)
@@ -123,6 +129,13 @@ class MainActivity : ComponentActivity() {
         runtime.wm.focus(null)
         runtime.keyboard.imagePicker = imagePicker
         asks.resumed(runtime)
+        runtime.widgets.androidWidgets.launchBind = { intent ->
+            runCatching { bindAndroidWidget.launch(intent) }.onFailure { runtime.widgets.androidWidgets.onBindResult(false) }
+        }
+        runtime.widgets.androidWidgets.launchConfigure = { host, id ->
+            runCatching { host.startAppWidgetConfigureActivityForResult(this, id, 0, REQUEST_CONFIGURE_WIDGET, null) }
+                .onFailure { runtime.widgets.androidWidgets.onConfigureResult(false) }
+        }
         removeStaleWindowTasks()
         // Android shows pinned shortcuts only to the default home app.
         runtime.androidApps.checkShortcutAccess()
@@ -150,7 +163,7 @@ class MainActivity : ComponentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         val nothingOpen =
-            state.drawer.value == 0f && state.pulled == null && !state.homeMenuOpen && state.shared == null &&
+            state.drawer.value == 0f && state.pulled == null && !state.homeMenuOpen && !state.androidWidgetPickerOpen && state.shared == null &&
                 state.sharing == null && runtime.widgets.openScreen == null && state.editing == null
         val homePressed = !away && intent.hasCategory(Intent.CATEGORY_HOME)
         if (homePressed && nothingOpen) state.onHomeAgain()
@@ -190,6 +203,7 @@ class MainActivity : ComponentActivity() {
     override fun onStart() {
         super.onStart()
         runtime.widgets.homeStarted()
+        runtime.widgets.androidWidgets.startListening()
         runtime.screenStarted()
         BrowserPages.started(true)
     }
@@ -200,6 +214,8 @@ class MainActivity : ComponentActivity() {
         runtime.keyboard.releaseHeld()
         if (runtime.keyboard.imagePicker === imagePicker) runtime.keyboard.imagePicker = null
         asks.paused(runtime)
+        runtime.widgets.androidWidgets.launchBind = null
+        runtime.widgets.androidWidgets.launchConfigure = null
     }
 
     override fun onStop() {
@@ -208,8 +224,22 @@ class MainActivity : ComponentActivity() {
         state.closeNow()
         runtime.usage.settle()
         runtime.widgets.homeStopped()
+        runtime.widgets.androidWidgets.stopListening()
         runtime.screenStopped()
         BrowserPages.started(false)
+    }
+
+    @Deprecated("AppWidgetHost.startAppWidgetConfigureActivityForResult delivers its result here")
+    @Suppress("DEPRECATION")
+    override fun onActivityResult(
+        requestCode: Int,
+        resultCode: Int,
+        data: Intent?,
+    ) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == REQUEST_CONFIGURE_WIDGET) {
+            runtime.widgets.androidWidgets.onConfigureResult(resultCode == Activity.RESULT_OK)
+        }
     }
 
     private fun shortcut(keyCode: Int): Boolean {
@@ -229,5 +259,9 @@ class MainActivity : ComponentActivity() {
             else -> return false
         }
         return true
+    }
+
+    private companion object {
+        const val REQUEST_CONFIGURE_WIDGET = 2
     }
 }
