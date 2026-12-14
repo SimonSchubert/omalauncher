@@ -1,5 +1,5 @@
 widget "owl" {
-  meta { owl: 27; description: "A pixel owl to look after. Tap to hatch it, feed it and pet it; it sleeps at night and dances to your music"; version: "1.6"; license: "MIT"; category: "fun" }
+  meta { owl: 27; description: "A pixel owl to look after. Tap to hatch it, feed it and pet it; it sleeps at night and dances to your music"; version: "1.7"; license: "MIT"; category: "fun" }
   // Breathing, blinking and dancing step a few times a second: 10 is plenty. The rocking egg and the hop
   // and flap after a tap are smooth motion, so 30 for those.
   fps: time >= tapAt && time - tapAt < 3 ? 30 : !hatched ? (modes.saver ? 15 : 30) : modes.saver ? 5 : 10
@@ -117,6 +117,11 @@ widget "owl" {
       eggShort: "ťukněte na vejce"; egg: "vejce · klepnutím se vylíhne"; hungryShort: "klepnutím krmíte"; hungry: "má hlad · klepnutím nakrmíte"
       music: "hudba"; minutes: n => "${n} min"; hours: n => "${n} h"
       day: d => "den ${d}"; tiredShort: b => "unavená · ${b} %"; tired: b => "unavená · baterie ${b} %"; fed: t => "krmena před ${t}"
+    }
+    hu {
+      eggShort: "koppintson rá"; egg: "tojás · koppintson rá"; hungryShort: "etesse meg"; hungry: "éhes · etesse meg"
+      music: "zene"; minutes: n => "${n} perce"; hours: n => "${n} órája"
+      day: d => "${d}. nap"; tiredShort: b => "fáradt · ${b}%"; tired: b => "fáradt · akku ${b}%"; fed: t => "${t} evett"
     }
   }
 

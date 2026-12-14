@@ -3,7 +3,7 @@ widget "fetch" {
   order: 2
   size: 3x3
   minSize: 2x2
-  meta { description: "Your phone at a glance, fastfetch style, with or without Linux: CPU, memory, storage, battery and theme, plus Arch's packages once Linux is installed. Tap it for every detail"; version: "1.14"; license: "MIT"; category: "system"; owl: 27 }
+  meta { description: "Your phone at a glance, fastfetch style, with or without Linux: CPU, memory, storage, battery and theme, plus Arch's packages once Linux is installed. Tap it for every detail"; version: "1.15"; license: "MIT"; category: "system"; owl: 27 }
 
   // What it says, in the phone's language where it has a set. Words fastfetch and Linux use as names (os, host,
   // kernel, cpu, shell) stay as they are. Android's battery words come in English, so a set names them itself.
@@ -379,6 +379,24 @@ widget "fetch" {
         "charging": "nabíjí se", "plugged in": "připojeno", "on battery": "na baterii", "good": "dobrý",
         "overheating": "přehřátí", "dead": "nefunkční", "over voltage": "přepětí", "cold": "podchlazení",
         "failing": "porucha", "wireless": "bezdrátově", "dock": "dok"
+      }, w, w)
+    }
+    hu {
+      uptime: "üzemidő"; packages: "csomagok"; display: "kijelző"; theme: "téma"; memory: "memória"; disk: "lemez"
+      battery: "akku"; apps: "appok"; byDefault: "alapértelmezett"; phone: "telefon"; device: "eszköz"; hardware: "hardver"
+      network: "hálózat"; launcher: "launcher"; security: "biztonság"; build: "build"; locale: "nyelv"; cores: "magok"
+      storage: "tárhely"; speed: "sebesség"; received: "fogadott"; sent: "küldött"; mobile: "mobiladat"
+      level: "töltöttség"; temperature: "hőmérséklet"; voltage: "feszültség"; health: "állapot"; cycles: "ciklusok"
+      technology: "technológia"; version: "verzió"; explicit: "kézzel telepített"; upgraded: "utolsó frissítés"; never: "soha"
+      unknown: "ismeretlen"; installLinux: "a linux telepítése"
+      notInstalled: "nincs telepítve. az arch linux arm terminált, ügynököket és pacmant ad a launcherhez."
+      upTo: ghz => " · max. ${ghz} GHz"
+      androidApps: n => "${n} androidos app"
+      appCount: n => "${n} app"
+      word: w => get({
+        "charging": "töltődik", "plugged in": "csatlakoztatva", "on battery": "akkuról", "good": "jó",
+        "overheating": "túlmelegedett", "dead": "tönkrement", "over voltage": "túlfeszültség", "cold": "túl hideg",
+        "failing": "hibás", "wireless": "vezeték nélküli", "dock": "dokkoló"
       }, w, w)
     }
   }

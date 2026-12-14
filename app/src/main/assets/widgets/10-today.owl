@@ -3,7 +3,7 @@ widget "today" {
   order: 1
   size: 3x3
   minSize: 2x2
-  meta { description: "The date and the weather where you are: a city you type, or the phone's location once you allow it, or else by IP. Tap it for the next 24 hours, three days, wind, UV, sun and moon. Tap °C or °F to switch, and wttr.in or Open-Meteo to pick the source"; version: "1.12"; license: "MIT"; category: "world"; owl: 27 }
+  meta { description: "The date and the weather where you are: a city you type, or the phone's location once you allow it, or else by IP. Tap it for the next 24 hours, three days, wind, UV, sun and moon. Tap °C or °F to switch, and wttr.in or Open-Meteo to pick the source"; version: "1.13"; license: "MIT"; category: "world"; owl: 27 }
 
   // What it says, in the phone's language where it has a set. wttr names the sky and the moon in English, and
   // its own Indonesian misses newer conditions, so other languages name them from wttr's codes.
@@ -652,6 +652,38 @@ widget "today" {
         "Waxing Gibbous": "dorůstající měsíc", "Full Moon": "úplněk", "Waning Gibbous": "couvající měsíc",
         "Last Quarter": "poslední čtvrť", "Waning Crescent": "couvající srpek"
       }, phase, lower(phase)) + " · osvětleno ${lit} %"
+    }
+    hu {
+      title: "időjárás"; loading: "időjárás…"; offline: "időjárás offline"; city: "város · üres = auto"; here: "saját helyem használata"; source: "forrás"
+      feels: "hőérzet"; humidity: "páratartalom"; rainToday: "mai csapadék"; uv: "uv-index"; pressure: "légnyomás"
+      visibility: "látótávolság"; next24: "következő 24 óra"; now: "most"; days: "3 nap"; today: "ma"
+      sunrise: "napkelte"; sunset: "napnyugta"; moon: "hold"; kmh: "km/h"; yr: "yr.no megnyitása ↗"
+      monthYear: "yyyy. MMMM"
+      sky: (code, desc) => get({
+        "113": "derült", "116": "részben felhős", "119": "felhős", "122": "borult", "143": "párás",
+        "176": "helyenként eső", "179": "helyenként havazás", "182": "helyenként havas eső", "185": "helyenként ónos szitálás",
+        "200": "helyenként zivatar", "227": "hófúvás", "230": "hóvihar", "248": "köd", "260": "zúzmarás köd",
+        "263": "helyenként gyenge szitálás", "266": "gyenge szitálás", "281": "ónos szitálás", "284": "erős ónos szitálás",
+        "293": "helyenként gyenge eső", "296": "gyenge eső", "299": "időnként mérsékelt eső", "302": "mérsékelt eső",
+        "305": "időnként erős eső", "308": "erős eső", "311": "gyenge ónos eső", "314": "erős ónos eső",
+        "317": "gyenge havas eső", "320": "erős havas eső", "323": "helyenként gyenge havazás", "326": "gyenge havazás",
+        "329": "helyenként mérsékelt havazás", "332": "mérsékelt havazás", "335": "helyenként erős havazás", "338": "erős havazás",
+        "350": "fagyott eső", "353": "gyenge zápor", "356": "erős zápor", "359": "felhőszakadás",
+        "362": "gyenge havas eső zápor", "365": "erős havas eső zápor", "368": "gyenge hózápor",
+        "371": "erős hózápor", "374": "gyenge fagyott eső zápor", "377": "erős fagyott eső zápor",
+        "386": "gyenge eső zivatarral", "389": "erős eső zivatarral", "392": "gyenge havazás zivatarral",
+        "395": "erős havazás zivatarral"
+      }, code, lower(trim(desc)))
+      wind: dir => "szél: " + get({
+        "N": "É", "NNE": "ÉÉK", "NE": "ÉK", "ENE": "KÉK", "E": "K", "ESE": "KDK", "SE": "DK", "SSE": "DDK",
+        "S": "D", "SSW": "DDNy", "SW": "DNy", "WSW": "NyDNy", "W": "Ny", "WNW": "NyÉNy", "NW": "ÉNy", "NNW": "ÉÉNy"
+      }, dir, dir)
+      uvLevel: uv => uv >= 8 ? "nagyon magas" : uv >= 6 ? "magas" : uv >= 3 ? "mérsékelt" : "alacsony"
+      phase: (phase, lit) => get({
+        "New Moon": "újhold", "Waxing Crescent": "növekvő holdsarló", "First Quarter": "első negyed",
+        "Waxing Gibbous": "növekvő hold", "Full Moon": "telihold", "Waning Gibbous": "fogyó hold",
+        "Last Quarter": "utolsó negyed", "Waning Crescent": "fogyó holdsarló"
+      }, phase, lower(phase)) + " · ${lit}% megvilágítva"
     }
   }
 
