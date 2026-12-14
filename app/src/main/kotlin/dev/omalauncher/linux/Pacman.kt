@@ -178,34 +178,28 @@ class Pacman(
          * pacman writes `desc` only after unpacking a package (an upgrade drops the old version's entry before), so
          * an app killed meanwhile left the folder with just `mtree`, and every later transaction failed with
          * "invalid or corrupted package". A dangling `desc`, a `desc` that is not a file, files beside a missing
-         * `desc`, an unreadable folder, a locked `db.lck`, or more candidates than MAX_DROPPED: nothing is
+         * `desc`, an unreadable folder, a present `db.lck`, or more candidates than MAX_DROPPED: nothing is
          * deleted and it is logged. Only while no pacman runs.
          */
         fun dropUnfinished(localDb: File): List<String> {
             val lockFile = File(localDb.parentFile, "db.lck")
-            if (!lockFile.exists()) return dropUnfinishedLocked(localDb)
-            val held = runCatching {
-                val raf = java.io.RandomAccessFile(lockFile, "rw")
-                val channelLock = raf.channel.tryLock()
-                if (channelLock == null) {
-                    raf.close()
-                    null
-                } else {
-                    channelLock to raf
-                }
+            val lockChannel = runCatching {
+                java.nio.file.Files.newByteChannel(
+                    lockFile.toPath(),
+                    java.nio.file.StandardOpenOption.CREATE_NEW,
+                    java.nio.file.StandardOpenOption.WRITE,
+                )
             }.getOrNull()
-            if (held == null) {
+            if (lockChannel == null) {
                 runCatching {
-                    Log.e(TAG, "dropUnfinished aborted for ${localDb.path}: pacman db lock held; nothing deleted")
+                    Log.e(TAG, "dropUnfinished aborted for ${localDb.path}: pacman db lock present; nothing deleted")
                 }
                 return emptyList()
             }
-            val (channelLock, raf) = held
             return try {
                 dropUnfinishedLocked(localDb)
             } finally {
-                runCatching { channelLock.close() }
-                runCatching { raf.close() }
+                runCatching { lockChannel.close() }
                 runCatching { lockFile.delete() }
             }
         }

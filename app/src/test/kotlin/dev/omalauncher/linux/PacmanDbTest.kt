@@ -134,15 +134,16 @@ class PacmanDbTest {
     }
 
     @Test
-    fun aLockedDbLockAbortsAndDeletesNothing() {
+    fun aPresentDbLockAbortsAndDeletesNothing() {
         val npm = entry("npm-12.2.1-1", "mtree")
         val lockFile = File(dir.root, "db.lck")
-        java.io.RandomAccessFile(lockFile, "rw").use { raf ->
-            raf.channel.tryLock().use {
-                assertEquals(emptyList<String>(), Pacman.dropUnfinished(local))
-                assertTrue(npm.exists())
-            }
-        }
+        lockFile.writeText("")
+
+        assertEquals(emptyList<String>(), Pacman.dropUnfinished(local))
+        assertTrue(npm.exists())
+        assertTrue(lockFile.exists())
+
+        assertTrue(lockFile.delete())
         assertEquals(listOf("npm-12.2.1-1"), Pacman.dropUnfinished(local))
         assertFalse(npm.exists())
         assertFalse(lockFile.exists())
