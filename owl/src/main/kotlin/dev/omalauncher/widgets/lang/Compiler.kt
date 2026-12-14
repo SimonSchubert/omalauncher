@@ -1349,6 +1349,7 @@ class Compiler private constructor(
                     val pkg = ex(call.args[0], scope)
                     commands += "read an app's declared Android activities"
                     val run: (Env) -> Unit = { env -> env.host.activitiesInto(pkg(env).toString(), slot) }
+                    run
                 } else if (call?.name == "paste") {
                     if (call.args.isNotEmpty() || call.named.isNotEmpty()) fail("paste takes no values: x = paste()", call.pos)
                     since("paste", call.pos)
