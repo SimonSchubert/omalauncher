@@ -3,7 +3,7 @@ widget "fetch" {
   order: 2
   size: 3x3
   minSize: 2x2
-  meta { description: "Your phone at a glance, fastfetch style, with or without Linux: CPU, memory, storage, battery and theme, plus Arch's packages once Linux is installed. Tap it for every detail"; version: "1.13"; license: "MIT"; category: "system"; owl: 27 }
+  meta { description: "Your phone at a glance, fastfetch style, with or without Linux: CPU, memory, storage, battery and theme, plus Arch's packages once Linux is installed. Tap it for every detail"; version: "1.14"; license: "MIT"; category: "system"; owl: 27 }
 
   // What it says, in the phone's language where it has a set. Words fastfetch and Linux use as names (os, host,
   // kernel, cpu, shell) stay as they are. Android's battery words come in English, so a set names them itself.
@@ -361,6 +361,24 @@ widget "fetch" {
         "charging": "กำลังชาร์จ", "plugged in": "เสียบปลั๊กอยู่", "on battery": "ใช้แบตเตอรี่", "good": "ดี",
         "overheating": "ร้อนเกินไป", "dead": "เสื่อมสภาพ", "over voltage": "แรงดันไฟฟ้าเกิน", "cold": "เย็นเกินไป",
         "failing": "ผิดปกติ", "wireless": "ไร้สาย", "dock": "แท่นชาร์จ"
+      }, w, w)
+    }
+    cs {
+      uptime: "doba běhu"; packages: "balíčky"; display: "displej"; theme: "motiv"; memory: "paměť"; disk: "disk"
+      battery: "baterie"; apps: "aplikace"; byDefault: "výchozí"; phone: "telefon"; device: "zařízení"; hardware: "hardware"
+      network: "síť"; launcher: "launcher"; security: "zabezpečení"; build: "sestavení"; locale: "jazyk"; cores: "jádra"
+      storage: "úložiště"; speed: "rychlost"; received: "přijato"; sent: "odesláno"; mobile: "mobilní data"
+      level: "úroveň"; temperature: "teplota"; voltage: "napětí"; health: "stav"; cycles: "nabíjecí cykly"
+      technology: "technologie"; version: "verze"; explicit: "ručně nainstalované"; upgraded: "poslední aktualizace"; never: "nikdy"
+      unknown: "neznámé"; installLinux: "nainstalovat linux"
+      notInstalled: "nenainstalováno. arch linux arm přidá do launcheru terminál, agenty a pacman."
+      upTo: ghz => " · až ${ghz} GHz"
+      androidApps: n => "${n} " + (n >= 1 && n <= 4 ? "aplikace" : "aplikací") + " pro android"
+      appCount: n => "${n} " + (n >= 1 && n <= 4 ? "aplikace" : "aplikací")
+      word: w => get({
+        "charging": "nabíjí se", "plugged in": "připojeno", "on battery": "na baterii", "good": "dobrý",
+        "overheating": "přehřátí", "dead": "nefunkční", "over voltage": "přepětí", "cold": "podchlazení",
+        "failing": "porucha", "wireless": "bezdrátově", "dock": "dok"
       }, w, w)
     }
   }

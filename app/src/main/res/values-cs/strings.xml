@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Omalauncher</string>
+    <string name="wallpaper_label">Omarchy</string>
+    <string name="wallpaper_description">Pozadí aktuálního motivu Omarchy. Barvy systému se řídí motivem.</string>
+    <string name="activity_linux">Linux</string>
+    <string name="activity_terminal">Terminál</string>
+    <string name="activity_app">Aplikace</string>
+    <string name="activity_files">Soubory</string>
+    <string name="activity_voice">Hlas</string>
+    <string name="activity_settings">Nastavení</string>
+    <string name="notification_listener">Widgety Omalauncheru</string>
+</resources>

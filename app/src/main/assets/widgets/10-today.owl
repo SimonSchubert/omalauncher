@@ -3,7 +3,7 @@ widget "today" {
   order: 1
   size: 3x3
   minSize: 2x2
-  meta { description: "The date and the weather where you are: a city you type, or the phone's location once you allow it, or else by IP. Tap it for the next 24 hours, three days, wind, UV, sun and moon. Tap °C or °F to switch, and wttr.in or Open-Meteo to pick the source"; version: "1.11"; license: "MIT"; category: "world"; owl: 27 }
+  meta { description: "The date and the weather where you are: a city you type, or the phone's location once you allow it, or else by IP. Tap it for the next 24 hours, three days, wind, UV, sun and moon. Tap °C or °F to switch, and wttr.in or Open-Meteo to pick the source"; version: "1.12"; license: "MIT"; category: "world"; owl: 27 }
 
   // What it says, in the phone's language where it has a set. wttr names the sky and the moon in English, and
   // its own Indonesian misses newer conditions, so other languages name them from wttr's codes.
@@ -623,6 +623,35 @@ widget "today" {
         "Waxing Gibbous": "จันทร์ค่อนดวงข้างขึ้น", "Full Moon": "จันทร์เต็มดวง", "Waning Gibbous": "จันทร์ค่อนดวงข้างแรม",
         "Last Quarter": "จันทร์ครึ่งดวงข้างแรม", "Waning Crescent": "จันทร์เสี้ยวข้างแรม"
       }, phase, lower(phase)) + " · สว่าง ${lit}%"
+    }
+    cs {
+      title: "počasí"; loading: "počasí…"; offline: "počasí offline"; city: "město · prázdné = auto"; here: "použít moji polohu"; source: "zdroj"
+      feels: "pocitově"; humidity: "vlhkost"; rainToday: "srážky dnes"; uv: "uv index"; pressure: "tlak"
+      visibility: "viditelnost"; next24: "příštích 24 hodin"; now: "teď"; days: "3 dny"; today: "dnes"
+      sunrise: "východ slunce"; sunset: "západ slunce"; moon: "měsíc"; kmh: "km/h"; yr: "otevřít yr.no ↗"
+      monthYear: "LLLL yyyy"
+      sky: (code, desc) => get({
+        "113": "jasno", "116": "polojasno", "119": "oblačno", "122": "zataženo", "143": "opar",
+        "176": "místy déšť", "179": "místy sníh", "182": "místy déšť se sněhem", "185": "místy mrznoucí mrholení",
+        "200": "místy bouřky", "227": "zvířený sníh", "230": "sněhová vánice", "248": "mlha", "260": "mrznoucí mlha",
+        "263": "místy slabé mrholení", "266": "slabé mrholení", "281": "mrznoucí mrholení", "284": "silné mrznoucí mrholení",
+        "293": "místy slabý déšť", "296": "slabý déšť", "299": "chvílemi mírný déšť", "302": "mírný déšť",
+        "305": "chvílemi silný déšť", "308": "silný déšť", "311": "slabý mrznoucí déšť", "314": "silný mrznoucí déšť",
+        "317": "slabý déšť se sněhem", "320": "silný déšť se sněhem", "323": "místy slabé sněžení", "326": "slabé sněžení",
+        "329": "místy mírné sněžení", "332": "mírné sněžení", "335": "místy silné sněžení", "338": "silné sněžení",
+        "350": "zmrzlý déšť", "353": "slabé přeháňky", "356": "silné přeháňky", "359": "přívalový déšť",
+        "362": "slabé přeháňky deště se sněhem", "365": "silné přeháňky deště se sněhem", "368": "slabé sněhové přeháňky",
+        "371": "silné sněhové přeháňky", "374": "slabé přeháňky zmrzlého deště", "377": "silné přeháňky zmrzlého deště",
+        "386": "slabý déšť s bouřkou", "389": "silný déšť s bouřkou", "392": "slabé sněžení s bouřkou",
+        "395": "silné sněžení s bouřkou"
+      }, code, lower(trim(desc)))
+      wind: dir => "vítr ${dir}"
+      uvLevel: uv => uv >= 8 ? "velmi vysoký" : uv >= 6 ? "vysoký" : uv >= 3 ? "střední" : "nízký"
+      phase: (phase, lit) => get({
+        "New Moon": "nov", "Waxing Crescent": "dorůstající srpek", "First Quarter": "první čtvrť",
+        "Waxing Gibbous": "dorůstající měsíc", "Full Moon": "úplněk", "Waning Gibbous": "couvající měsíc",
+        "Last Quarter": "poslední čtvrť", "Waning Crescent": "couvající srpek"
+      }, phase, lower(phase)) + " · osvětleno ${lit} %"
     }
   }
 
