@@ -1,5 +1,6 @@
 package dev.omalauncher.linux
 
+import android.Manifest
 import android.content.Context
 import android.os.FileObserver
 import android.util.Log
@@ -17,6 +18,7 @@ import android.content.Intent
 import android.net.Uri
 import android.os.PowerManager
 import androidx.core.content.FileProvider
+import dev.omalauncher.system.declares
 import dev.omalauncher.system.postLinuxNotification
 import dev.omalauncher.upgrade.Managed
 import dev.omalauncher.upgrade.Policy
@@ -32,7 +34,9 @@ import dev.omalauncher.widgets.lang.bool
 import dev.omalauncher.widgets.runtime.Aap
 import dev.omalauncher.widgets.runtime.AirPods
 import dev.omalauncher.widgets.runtime.PhoneCalendar
+import dev.omalauncher.widgets.runtime.PhoneCalls
 import dev.omalauncher.widgets.runtime.PhoneLocation
+import dev.omalauncher.widgets.runtime.PhoneSms
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -59,6 +63,8 @@ class PhoneBridge(
     private val location: PhoneLocation,
     private val calendar: PhoneCalendar,
     private val airpods: () -> AirPods,
+    private val sms: () -> PhoneSms,
+    private val calls: () -> PhoneCalls,
     private val folders: PhoneFolders,
     private val link: () -> ComputerLink,
     private val deviceSync: () -> DeviceSync,
@@ -106,6 +112,8 @@ class PhoneBridge(
                     "location" -> location()
                     "calendar" -> calendar(args.getOrNull(1))
                     "battery" -> battery()
+                    "sms" -> sms(args.drop(1))
+                    "calls" -> calls(args.getOrNull(1))
                     "share" -> share(args.drop(1).filter { it.isNotEmpty() })
                     "version" -> Answer.Ok(Obj(mapOf("version" to Str(BuildConfig.VERSION_NAME), "versionCode" to Num(BuildConfig.VERSION_CODE.toDouble()), "commands" to Lst(COMMANDS.map(::Str)))))
                     "notify" -> notify(args.getOrNull(1).orEmpty(), args.getOrNull(2)?.takeIf { it.isNotEmpty() })
@@ -159,6 +167,27 @@ class PhoneBridge(
         val v = battery(context) as Obj
         return Answer.Ok(Obj(v.fields + ("saver" to bool(saver))))
     }
+
+    private suspend fun sms(args: List<String>): Answer {
+        if (args.firstOrNull() == "send") {
+            val to = args.getOrNull(1)?.takeIf { it.isNotBlank() } ?: return Answer.Usage("sms send: <number> <text>")
+            val body = args.drop(2).joinToString(" ").takeIf { it.isNotBlank() } ?: return Answer.Usage("sms send: <number> <text>")
+            val how = withContext(Dispatchers.IO) { sms().deliver(to, body) }
+            return Answer.Ok(Obj(mapOf("sent" to bool(how == "sent"), "opened" to bool(how == "opened"))))
+        }
+        if (args.size > 1) return Answer.Usage("sms: [limit] or send <number> <text>")
+        val n = limit(args.firstOrNull()) ?: return Answer.Usage("limit: 1 to $MAX_SMS")
+        val texts = withContext(Dispatchers.IO) { sms().texts(n) } ?: return Answer.Denied(if (context.declares(Manifest.permission.READ_SMS)) NOT_ALLOWED.format("texts") else NO_PLAY_TEXTS)
+        return Answer.Ok(Lst(texts))
+    }
+
+    private suspend fun calls(word: String?): Answer {
+        val n = limit(word) ?: return Answer.Usage("limit: 1 to $MAX_SMS")
+        val past = withContext(Dispatchers.IO) { calls().history(n) } ?: return Answer.Denied(if (context.declares(Manifest.permission.READ_CALL_LOG)) NOT_ALLOWED.format("call log") else NO_PLAY_CALLS)
+        return Answer.Ok(Lst(past))
+    }
+
+    private fun limit(word: String?): Int? = if (word.isNullOrEmpty()) SMS_CALLS else word.toIntOrNull()?.takeIf { it in 1..MAX_SMS }
 
     /** Only files Linux sees, through the launcher's FileProvider, which can't reach the launcher's own. */
     private suspend fun share(paths: List<String>): Answer {
@@ -309,9 +338,13 @@ class PhoneBridge(
         const val COMMAND = "omalauncher"
         const val OLD_COMMAND = "phone"
         const val SCRIPT = "$COMMAND.sh"
-        val COMMANDS = listOf("location", "calendar", "airpods", "battery", "notify", "share", "folders", "ls", "get", "put", "pick", "devices", "version")
+        val COMMANDS = listOf("location", "calendar", "sms", "calls", "airpods", "battery", "notify", "share", "folders", "ls", "get", "put", "pick", "devices", "version")
         const val NO_NOTIFICATIONS = "the launcher may not post notifications; turn them on in its settings (permissions), or the \"agents and scripts\" ones in Android's"
         const val NOT_ALLOWED = "the launcher isn't allowed the %s; a widget that shows it asks, or Android's settings for the app"
+        const val NO_PLAY_TEXTS = "this launcher, from Google Play, may not read texts; only the messaging app can — the FOSS launcher reads them once allowed"
+        const val NO_PLAY_CALLS = "this launcher, from Google Play, may not read the call log; the FOSS launcher does once allowed"
+        const val SMS_CALLS = 20
+        const val MAX_SMS = 200
         const val LOCATION_MS = 10_000L
         const val AIRPODS_MS = 12_000L
         const val CONTROL_MS = 2_000L

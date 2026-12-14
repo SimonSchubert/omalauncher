@@ -10,6 +10,7 @@ import android.os.Looper
 import android.provider.CallLog
 import android.provider.ContactsContract
 import android.telecom.TelecomManager
+import androidx.annotation.WorkerThread
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -347,6 +348,18 @@ class PhoneCalls(
             number = number, video = c.video, start = c.start, duration = c.duration,
             voip = false, contact = known?.id, callable = number.any(Char::isDigit),
         )
+    }
+
+    @WorkerThread
+    fun history(
+        limit: Int,
+    ): List<Value>? {
+        recheck()
+        if (!log) return null
+        val dialer = runCatching { context.getSystemService(TelecomManager::class.java)?.defaultDialerPackage }.getOrNull().orEmpty()
+        val byNumber = HashMap<String, Person>()
+        if (contacts) runCatching { for (p in people()) for (n in p.numbers) byNumber.putIfAbsent(numberKey(n), p) }
+        return runCatching { logged(dialer, byNumber).take(limit).map { it.second } }.getOrNull()
     }
 
     private fun logged(

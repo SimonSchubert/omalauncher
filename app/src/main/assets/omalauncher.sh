@@ -1,5 +1,5 @@
 #!/bin/bash
-# omalauncher: the phone's location, calendar, AirPods and battery as JSON,
+# omalauncher: the phone's location, calendar, texts, calls, AirPods and battery as JSON,
 # notifications and Android's share sheet, and the phone folders the user let
 # Linux reach, for agents and scripts (see PhoneBridge.kt). Only what the launcher was already allowed; nothing here
 # asks. Drops a request into the launcher's inbox and waits.
@@ -23,6 +23,19 @@ usage: omalauncher location       {lat, lon, accuracy (metres), time}, approxima
                                   adaptiveLevel <0-100>
        omalauncher battery        {level, charging, status, plugged, saver,
                                   temp, voltage, health, technology, cycles}
+       omalauncher sms [limit]    the newest texts: [{id, thread, address, name,
+                                  text, time, outgoing, failed, read}]; 20 unless
+                                  given, up to 200; empty when this launcher can't
+                                  read texts, like the one from Google Play
+       omalauncher sms send <number> <text...>
+                                  sends a text: {sent: true}, or {opened: true}
+                                  when only the messaging app could take it and
+                                  stays open for the user to send it
+       omalauncher calls [limit]  past calls: [{id, app, package, icon, direction
+                                  (in|out|missed), name, number, dial, video,
+                                  start, duration, voip, callable, contact}]; 20
+                                  unless given, up to 200; empty in the launcher
+                                  from Google Play, which may not read the log
        omalauncher notify <title> [text]
                                   a notification on the phone (tapped, it opens
                                   the home screen); prints nothing
@@ -116,6 +129,10 @@ case $1 in
   location | battery | version | folders) [ $# -eq 1 ] || usage ;;
   ls) [ $# -le 2 ] || usage ;;
   calendar) [ $# -le 2 ] || usage ;;
+  sms)
+    [ $# -le 2 ] || { [ $# -ge 4 ] && [ "$2" = send ]; } || usage
+    ;;
+  calls) [ $# -le 2 ] || usage ;;
   airpods) [ $# -le 3 ] || usage ;;
   notify) [ $# -ge 2 ] && [ $# -le 3 ] && [ -n "$2" ] || usage ;;
   share)

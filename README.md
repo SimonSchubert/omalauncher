@@ -61,6 +61,9 @@ omalauncher location          # approximate {lat, lon, accuracy, time}
 omalauncher calendar 7        # the events of the next 7 days (14 if not given)
 omalauncher battery           # level, charging, temperature, health...
 omalauncher airpods anc       # the connected AirPods: read them, or change a mode or setting
+omalauncher sms 5             # the newest texts (the launcher from Google Play can't read them)
+omalauncher sms send +7999 "done"   # sends a text, or opens the messaging app to finish it
+omalauncher calls             # past calls from the call log
 omalauncher notify "build done" "all tests passed"
 omalauncher share report.pdf  # Android's share sheet, for you to pick an app
 omalauncher folders           # the phone folders you let Linux reach
