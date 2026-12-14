@@ -151,12 +151,34 @@ class ThemeStore(
             .onSuccess { Palette.apply(it) }
     }
 
-    var liveWallpaperActive by mutableStateOf(false)
-        private set
+    private var wallpaperKind by mutableStateOf(HomeWallpaper.Kind.Static)
+
+    val liveWallpaperActive get() = wallpaperKind == HomeWallpaper.Kind.OwnLive
+
+    internal val drawsThemeImage get() = decision().drawTheme
+
+    internal val forwardsWallpaperOffsets get() = decision().forwardOffsets
+
+    internal val blursThemeImage get() = decision().frost
+
+    internal val systemWallpaperHint get() = decision().hint
+
+    private fun decision() = HomeWallpaper.decide(wallpaperKind, style.style[Style.SYSTEM_WALLPAPER])
 
     suspend fun refreshLiveWallpaper() {
-        liveWallpaperActive = WallpaperManager.getInstance(context).wallpaperInfo?.packageName == context.packageName
-        if (!liveWallpaperActive && wallpaper == null) wallpaper = decodeWallpaper(background)
+        val info = WallpaperManager.getInstance(context).wallpaperInfo
+        wallpaperKind = HomeWallpaper.kind(info?.packageName, context.packageName)
+        syncWallpaperBitmap()
+    }
+
+    internal suspend fun syncWallpaperBitmap() {
+        if (!drawsThemeImage) {
+            wallpaper = null
+            return
+        }
+        if (wallpaper != null) return
+        val decoded = decodeWallpaper(background)
+        if (drawsThemeImage) wallpaper = decoded
     }
 
     private suspend fun decodeWallpaper(file: File?) = file?.let { withContext(Dispatchers.IO) { decodeForScreen(it, context)?.asImageBitmap() } }
@@ -193,7 +215,10 @@ class ThemeStore(
         background = bg
         if (bg != null && isLinux()) withContext(Dispatchers.IO) { runCatching { guest.linkBackground(bg) } }
         refreshLiveWallpaper()
-        if (stale && !liveWallpaperActive) wallpaper = decodeWallpaper(bg)
+        if (stale && drawsThemeImage) {
+            val decoded = decodeWallpaper(bg)
+            if (drawsThemeImage) wallpaper = decoded
+        }
     }
 
     suspend fun reload() {
@@ -388,13 +413,14 @@ class ThemeStore(
     }
 
     suspend fun setBackground(file: File?) {
-        style.update { it.with(Style.BACKGROUND, file?.name) }
+        style.update { it.with(Style.BACKGROUND, file?.name).with(Style.SYSTEM_WALLPAPER, false) }
         showBackground(file)
     }
 
     private suspend fun showBackground(file: File?) {
         background = file
-        wallpaper = if (liveWallpaperActive) null else decodeWallpaper(file)
+        val decoded = if (drawsThemeImage) decodeWallpaper(file) else null
+        wallpaper = if (drawsThemeImage) decoded else null
         if (file != null && isLinux()) withContext(Dispatchers.IO) { guest.linkBackground(file) }
         changeListeners.forEach { it() }
     }

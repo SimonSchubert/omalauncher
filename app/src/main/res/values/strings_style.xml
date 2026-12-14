@@ -218,4 +218,8 @@
     <string name="style_screens_frame">frame</string>
     <string name="style_screens_wrap">full wrap</string>
     <string name="style_screens_inset">inset</string>
+    <string name="style_system_wallpaper">system</string>
+    <string name="style_system_wallpaper_showing">showing android\'s live wallpaper</string>
+    <string name="style_system_wallpaper_covered">android has a live wallpaper; select system to show it</string>
+    <string name="style_system_wallpaper_static">showing android\'s wallpaper</string>
 </resources>

@@ -93,6 +93,7 @@ import dev.omalauncher.linux.LinuxState
 import dev.omalauncher.linux.TerminalFont
 import dev.omalauncher.linux.TerminalText
 import dev.omalauncher.terminal.TerminalLibrary
+import dev.omalauncher.theme.HomeWallpaper
 import dev.omalauncher.theme.OmarchyTheme
 import dev.omalauncher.theme.Setting
 import dev.omalauncher.theme.Style
@@ -172,7 +173,7 @@ fun StyleScreen(
                 },
                 onRemove = { removing = it },
             )
-            store.current?.let { BackgroundSection(store, it) }
+            store.current?.let { BackgroundSection(store, it, runtime.style) }
             Heading(R.string.style_home_screen)
             val style = runtime.style
             Flag(R.string.style_icons, R.string.style_monochrome, R.string.style_colored, style, Style.MONOCHROME_ICONS)
@@ -407,6 +408,7 @@ private fun ThemeSection(
 private fun BackgroundSection(
     store: ThemeStore,
     theme: OmarchyTheme,
+    style: StyleStore,
 ) {
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
@@ -417,11 +419,15 @@ private fun BackgroundSection(
         if (uri != null) scope.launch { store.addBackground(uri) }
     }
     Heading(R.string.style_background)
+    val systemWallpaper = style.style[Style.SYSTEM_WALLPAPER]
     LazyRow(Modifier.bleed(PanelPadding), contentPadding = PaddingValues(horizontal = PanelPadding), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        item(key = "system") {
+            SystemWallpaperTile(selected = systemWallpaper) { style.update { it.with(Style.SYSTEM_WALLPAPER, true) } }
+        }
         items(backgrounds, key = { it.path }) { file ->
             Thumbnail(
                 file,
-                selected = file == store.background,
+                selected = !systemWallpaper && file == store.background,
                 modifier = Modifier.width(120.dp).aspectRatio(16f / 10f),
                 onClick = { scope.launch { store.setBackground(file) } },
                 onLongClick = if (theme.isExtraBackground(file)) ({ removing = file }) else null,
@@ -439,6 +445,16 @@ private fun BackgroundSection(
                 BasicText("[ ${stringResource(R.string.style_add_image)} ]", style = Mono.copy(color = Palette.accent))
             }
         }
+    }
+    val wallpaperHint =
+        when (store.systemWallpaperHint) {
+            HomeWallpaper.Hint.OtherShown -> R.string.style_system_wallpaper_showing
+            HomeWallpaper.Hint.OtherCovered -> R.string.style_system_wallpaper_covered
+            HomeWallpaper.Hint.StaticShown -> R.string.style_system_wallpaper_static
+            null -> null
+        }
+    if (wallpaperHint != null) {
+        BasicText(stringResource(wallpaperHint), Modifier.padding(top = 4.dp, bottom = 4.dp), style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small))
     }
     Row(
         Modifier
@@ -1054,6 +1070,23 @@ private fun ThemeCard(
                 Box(Modifier.padding(start = 2.dp).size(8.dp).background(theme.colors[key].toColor()))
             }
         }
+    }
+}
+
+@Composable
+private fun SystemWallpaperTile(
+    selected: Boolean,
+    onClick: () -> Unit,
+) {
+    Box(
+        Modifier
+            .width(120.dp)
+            .aspectRatio(16f / 10f)
+            .frame(2.dp, if (selected) Palette.accent else Color.Transparent, Palette.surface, radius = 12.dp)
+            .clickable(onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        BasicText(stringResource(R.string.style_system_wallpaper), style = Mono.copy(color = Palette.accent))
     }
 }
 

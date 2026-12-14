@@ -180,4 +180,8 @@
     <string name="style_screens_frame">cadre</string>
     <string name="style_screens_wrap">plein écran</string>
     <string name="style_screens_inset">en retrait</string>
+    <string name="style_system_wallpaper">système</string>
+    <string name="style_system_wallpaper_showing">affichage du fond animé d’android</string>
+    <string name="style_system_wallpaper_covered">android a un fond animé ; choisis système pour l’afficher</string>
+    <string name="style_system_wallpaper_static">affichage du fond d’android</string>
 </resources>

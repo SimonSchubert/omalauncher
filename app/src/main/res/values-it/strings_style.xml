@@ -180,4 +180,8 @@
     <string name="style_screens_frame">cornice</string>
     <string name="style_screens_wrap">schermo intero</string>
     <string name="style_screens_inset">con margine</string>
+    <string name="style_system_wallpaper">sistema</string>
+    <string name="style_system_wallpaper_showing">mostra lo sfondo animato di android</string>
+    <string name="style_system_wallpaper_covered">android ha uno sfondo animato; scegli sistema per vederlo</string>
+    <string name="style_system_wallpaper_static">mostra lo sfondo di android</string>
 </resources>

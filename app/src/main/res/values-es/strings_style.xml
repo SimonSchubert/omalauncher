@@ -180,4 +180,8 @@
     <string name="style_screens_frame">marco</string>
     <string name="style_screens_wrap">pantalla completa</string>
     <string name="style_screens_inset">con margen</string>
+    <string name="style_system_wallpaper">sistema</string>
+    <string name="style_system_wallpaper_showing">mostrando el fondo animado de android</string>
+    <string name="style_system_wallpaper_covered">android tiene un fondo animado; elige sistema para verlo</string>
+    <string name="style_system_wallpaper_static">mostrando el fondo de android</string>
 </resources>

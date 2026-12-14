@@ -178,4 +178,8 @@
     <string name="style_screens_frame">çerçeve</string>
     <string name="style_screens_wrap">tam ekran</string>
     <string name="style_screens_inset">kenar boşluklu</string>
+    <string name="style_system_wallpaper">sistem</string>
+    <string name="style_system_wallpaper_showing">android\'in canlı duvar kağıdı gösteriliyor</string>
+    <string name="style_system_wallpaper_covered">android\'de canlı duvar kağıdı var; görmek için sistem\'i seç</string>
+    <string name="style_system_wallpaper_static">android duvar kağıdı gösteriliyor</string>
 </resources>

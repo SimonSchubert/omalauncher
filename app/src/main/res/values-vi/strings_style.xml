@@ -213,4 +213,8 @@
     <string name="style_screens_frame">khung</string>
     <string name="style_screens_wrap">toàn màn hình</string>
     <string name="style_screens_inset">có lề</string>
+    <string name="style_system_wallpaper">hệ thống</string>
+    <string name="style_system_wallpaper_showing">đang hiện hình nền động của android</string>
+    <string name="style_system_wallpaper_covered">android có hình nền động; chọn hệ thống để hiện</string>
+    <string name="style_system_wallpaper_static">đang hiện hình nền android</string>
 </resources>

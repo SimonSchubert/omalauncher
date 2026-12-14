@@ -180,4 +180,8 @@
     <string name="style_screens_frame">moldura</string>
     <string name="style_screens_wrap">tela inteira</string>
     <string name="style_screens_inset">com margem</string>
+    <string name="style_system_wallpaper">sistema</string>
+    <string name="style_system_wallpaper_showing">a mostrar o papel de parede animado do android</string>
+    <string name="style_system_wallpaper_covered">o android tem um papel de parede animado; escolhe sistema para o mostrar</string>
+    <string name="style_system_wallpaper_static">a mostrar o papel de parede do android</string>
 </resources>

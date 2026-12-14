@@ -176,4 +176,8 @@
     <string name="style_screens_frame">边框</string>
     <string name="style_screens_wrap">全屏</string>
     <string name="style_screens_inset">内缩</string>
+    <string name="style_system_wallpaper">系统</string>
+    <string name="style_system_wallpaper_showing">正在显示 android 的动态壁纸</string>
+    <string name="style_system_wallpaper_covered">android 有动态壁纸；选择系统即可显示</string>
+    <string name="style_system_wallpaper_static">正在显示 android 的壁纸</string>
 </resources>

@@ -219,4 +219,8 @@
     <string name="style_screens_frame">ramka</string>
     <string name="style_screens_wrap">cały ekran</string>
     <string name="style_screens_inset">z marginesem</string>
+    <string name="style_system_wallpaper">system</string>
+    <string name="style_system_wallpaper_showing">widać animowaną tapetę androida</string>
+    <string name="style_system_wallpaper_covered">android ma animowaną tapetę; wybierz system, żeby ją pokazać</string>
+    <string name="style_system_wallpaper_static">widać tapetę androida</string>
 </resources>

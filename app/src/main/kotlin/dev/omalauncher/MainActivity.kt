@@ -3,7 +3,9 @@ package dev.omalauncher
 import android.annotation.SuppressLint
 import android.app.ActivityManager
 import android.app.role.RoleManager
+import android.content.BroadcastReceiver
 import android.content.Intent
+import android.content.IntentFilter
 import android.content.Context
 import android.os.Bundle
 import androidx.compose.runtime.getValue
@@ -15,6 +17,7 @@ import android.view.MotionEvent
 import android.view.inputmethod.InputMethodManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.core.content.ContextCompat
 import androidx.core.content.edit
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.withResumed
@@ -52,6 +55,18 @@ class MainActivity : ComponentActivity() {
     private val state = LauncherState()
     private val imagePicker = ImagePicker(this) { runtime }
     private val asks = WidgetAsks(this)
+    private var wallpaperReceiverRegistered = false
+
+    // Android broadcasts this when the wallpaper component changes; nothing replaced it.
+    @Suppress("DEPRECATION")
+    private fun wallpaperChangedAction() = Intent.ACTION_WALLPAPER_CHANGED
+
+    private val wallpaperReceiver =
+        object : BroadcastReceiver() {
+            override fun onReceive(context: Context?, intent: Intent?) {
+                lifecycleScope.launch { runtime.themes.refreshLiveWallpaper() }
+            }
+        }
 
     override fun attachBaseContext(newBase: Context) {
         super.attachBaseContext(newBase)
@@ -127,6 +142,15 @@ class MainActivity : ComponentActivity() {
         // Android shows pinned shortcuts only to the default home app.
         runtime.androidApps.checkShortcutAccess()
         lifecycleScope.launch { runtime.themes.refreshLiveWallpaper() }
+        if (!wallpaperReceiverRegistered) {
+            ContextCompat.registerReceiver(
+                this,
+                wallpaperReceiver,
+                IntentFilter(wallpaperChangedAction()),
+                ContextCompat.RECEIVER_NOT_EXPORTED,
+            )
+            wallpaperReceiverRegistered = true
+        }
     }
 
     /** Android's task list goes through the system for each task, a few ms each. */
@@ -200,6 +224,10 @@ class MainActivity : ComponentActivity() {
         runtime.keyboard.releaseHeld()
         if (runtime.keyboard.imagePicker === imagePicker) runtime.keyboard.imagePicker = null
         asks.paused(runtime)
+        if (wallpaperReceiverRegistered) {
+            unregisterReceiver(wallpaperReceiver)
+            wallpaperReceiverRegistered = false
+        }
     }
 
     override fun onStop() {

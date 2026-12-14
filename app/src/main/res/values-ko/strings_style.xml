@@ -213,4 +213,8 @@
     <string name="style_screens_frame">테두리</string>
     <string name="style_screens_wrap">전체 화면</string>
     <string name="style_screens_inset">여백</string>
+    <string name="style_system_wallpaper">시스템</string>
+    <string name="style_system_wallpaper_showing">android의 라이브 배경화면을 표시 중</string>
+    <string name="style_system_wallpaper_covered">android에 라이브 배경화면이 있습니다. 시스템을 고르면 보입니다</string>
+    <string name="style_system_wallpaper_static">android 배경화면을 표시 중</string>
 </resources>
