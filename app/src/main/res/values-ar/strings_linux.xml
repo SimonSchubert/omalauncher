@@ -305,4 +305,6 @@
     <string name="linux_app_removes_package">يحذف الحزمة ⁨%1$s⁩ وما كانت تحتاجه وحدها.</string>
     <string name="linux_app_deletes_file">يحذف ⁨%1$s⁩.</string>
     <string name="linux_app_uninstall_failed">تعذر إلغاء تثبيت ⁨%1$s⁩</string>
+    <string name="licenses_use_digital_eye">خلفية متحركة من daniil43ru</string>
+    <string name="licenses_use_jetbrains_mono">الأرقام في خلفية digital eye</string>
 </resources>

@@ -146,6 +146,20 @@ private val COMPONENTS =
             "https://pictogrammers.com/library/mdi/",
         ),
         Component(
+            "Digital eye",
+            R.string.licenses_use_digital_eye,
+            "mit",
+            "Copyright (c) 2026 daniil43ru",
+            "https://github.com/SimonSchubert/omarchy-widgets/tree/main/faces/daniil43ru/digital-eye",
+        ),
+        Component(
+            "JetBrains Mono",
+            R.string.licenses_use_jetbrains_mono,
+            "ofl-1.1",
+            "Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono). Licensed under the SIL Open Font License 1.1.",
+            "https://www.jetbrains.com/lp/mono/",
+        ),
+        Component(
             "Compose Multiplatform",
             R.string.licenses_use_compose,
             APACHE,

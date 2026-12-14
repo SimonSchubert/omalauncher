@@ -233,4 +233,6 @@
     <string name="linux_app_removes_package">%1$s paketini ve yalnızca onun gerektirdiklerini kaldırır.</string>
     <string name="linux_app_deletes_file">%1$s dosyasını siler.</string>
     <string name="linux_app_uninstall_failed">%1$s kaldırılamadı</string>
+    <string name="licenses_use_digital_eye">hareketli duvar kâğıdı, yapan: daniil43ru</string>
+    <string name="licenses_use_jetbrains_mono">digital eye duvar kâğıdındaki rakamlar</string>
 </resources>

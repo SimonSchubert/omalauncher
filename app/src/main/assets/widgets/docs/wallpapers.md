@@ -24,17 +24,18 @@ wallpaper "embers" {
 }
 ```
 
-The launcher comes with three; read the one closest to what you're making:
+The launcher comes with four; read the one closest to what you're making:
 
 | file | shows how to |
 |---|---|
 | `wallpaper-aurora.owl` | layer light in the theme's colors in a Shader, on dark and light themes, stronger at night, and ease the phone's tilt in a state |
 | `wallpaper-horizon.owl` | follow the time of day, draw pixel art in a Shader, and shift layers as the phone tilts |
 | `wallpaper-jellyfish.owl` | draw a living thing in a Shader, with depth behind it, make the whole scene darker at night, show the phone charging, and dance while music plays |
+| `wallpaper-digital-eye.owl` | draw with letters in a Shader, from a picture of them in the file (an asset), and let `every frame` move something at random moments |
 
 The example above draws on a Canvas, which works on every Android version.
 
-Save yours as `wallpaper-<name>.owl`. The three get updates for as long as they're unchanged, so copy one rather than
+Save yours as `wallpaper-<name>.owl`. The four get updates for as long as they're unchanged, so copy one rather than
 rewriting it, unless the user wants that one changed.
 
 ## Showing it

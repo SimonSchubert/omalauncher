@@ -88,4 +88,30 @@ class WallpaperPickTest {
         assertEquals(image, Style().withWallpaper(Lock, WallpaperPick.Image("1-ash.png")).withTheme("nord").wallpaperOn(Lock))
         assertTrue(Style().withTheme("nord").lockFollowsHome)
     }
+
+    private val both = setOf(Home, Lock)
+
+    private fun onLock(
+        lockId: Int,
+        drawnOn: Set<WallpaperPlace>,
+        home: Boolean = true,
+        lockIsOwn: Boolean = false,
+    ) = WallpaperPlace.onLock(home, lockIsOwn, lockId, drawnOn)
+
+    @Test fun withoutALockScreenWallpaperAndroidShowsHomesThere() {
+        assertTrue(onLock(lockId = -1, drawnOn = both))
+        assertFalse(onLock(lockId = -1, drawnOn = emptySet(), home = false))
+    }
+
+    @Test fun aLockScreenWallpaperOfItsOwnCountsOnlyWhenItIsOurs() {
+        assertTrue(onLock(lockId = 5, drawnOn = setOf(Lock), home = false, lockIsOwn = true))
+        assertFalse(onLock(lockId = 5, drawnOn = setOf(Home)))
+    }
+
+    @Test fun samsungSaysZeroWhetherOrNotTheLockScreenSharesHomes() {
+        assertTrue(onLock(lockId = 0, drawnOn = both))
+        assertFalse(onLock(lockId = 0, drawnOn = setOf(Home)))
+        assertTrue(onLock(lockId = 0, drawnOn = emptySet()))
+        assertFalse(onLock(lockId = 0, drawnOn = emptySet(), home = false))
+    }
 }
