@@ -3,6 +3,7 @@ package dev.omalauncher.widgets.runtime
 import android.graphics.Bitmap
 import android.util.Log
 import androidx.annotation.MainThread
+import dev.omalauncher.system.PowerSaver
 import dev.omalauncher.upgrade.writeAtomically
 import dev.omalauncher.widgets.lang.MAX_FPS
 import dev.omalauncher.widgets.lang.PersistedValues
@@ -645,7 +646,7 @@ class WidgetInstance(
         }
     }
 
-    private fun keepsFullRate() = program.kind == OwlKind.App && program.fps != null && frameRate() >= MAX_FPS
+    private fun keepsFullRate() = program.kind == OwlKind.App && program.fps != null && declaredFrameRate() >= MAX_FPS
 
     fun eval(
         ev: Ev,
@@ -845,7 +846,8 @@ class WidgetInstance(
                                 val extras = asks(g)
                                 val asked = extras?.invoke()
                                 val wait = (g.every * 1000).toLong().coerceAtLeast(100)
-                                if (due || arg != last || asked != lastAsked || System.currentTimeMillis() >= lastAt + lastWait) {
+                                val saver = PowerSaver.on
+                                if (due || arg != last || asked != lastAsked || System.currentTimeMillis() >= lastAt + PowerSaver.nextPollMillis(g.kind, wait, lastWait, saver)) {
                                     last = arg
                                     lastAsked = asked
                                     lastAt = System.currentTimeMillis()
@@ -858,10 +860,11 @@ class WidgetInstance(
                                         }
                                     lastWait = if (fetched) wait else minOf(wait, RETRY_MS)
                                 }
-                                val target = if (g.kind == "clock") wait - System.currentTimeMillis() % wait else (lastAt + lastWait - System.currentTimeMillis()).coerceAtLeast(0)
+                                val target = if (g.kind == "clock") wait - System.currentTimeMillis() % wait else (lastAt + PowerSaver.nextPollMillis(g.kind, wait, lastWait, saver) - System.currentTimeMillis()).coerceAtLeast(0)
+                                val saverChanged = snapshotFlow { PowerSaver.on }.filter { it != saver }.map { false }
                                 val changed = built?.let { snapshotFlow { eval(it, root, g.name) }.filter { v -> v != arg }.map { false } } ?: emptyFlow()
                                 val changedAsks = extras?.let { snapshotFlow { it() }.filter { v -> v != asked }.map { false } } ?: emptyFlow()
-                                due = withTimeoutOrNull(target) { merge(refreshes.filter { it != seen }.map { true }, changed, changedAsks).first() } ?: true
+                                due = withTimeoutOrNull(target) { merge(refreshes.filter { it != seen }.map { true }, changed, changedAsks, saverChanged).first() } ?: true
                                 if ((built != null || extras != null) && !due) delay((lastAt + MIN_RERUN_MS - System.currentTimeMillis()).coerceAtLeast(0))
                             }
                         }
@@ -1136,7 +1139,9 @@ class WidgetInstance(
 
     fun showsStatusBar() = program.statusBar?.let { eval(it, root, "statusBar").truthy } ?: true
 
-    fun frameRate(): Double {
+    fun frameRate(): Double = if (keepsFullRate()) declaredFrameRate() else PowerSaver.frameRate(declaredFrameRate())
+
+    private fun declaredFrameRate(): Double {
         val ev = program.fps ?: return MAX_FPS.toDouble()
         val read = timeRead
         val n = (eval(ev, root, "fps") as? Num)?.v
