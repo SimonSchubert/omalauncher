@@ -228,4 +228,6 @@
     <string name="linux_app_removes_package">Odebere balíček %1$s a vše, co potřeboval jen on.</string>
     <string name="linux_app_deletes_file">Smaže %1$s.</string>
     <string name="linux_app_uninstall_failed">%1$s se nepodařilo odinstalovat</string>
+    <string name="licenses_use_digital_eye">animovaná tapeta, autor: daniil43ru</string>
+    <string name="licenses_use_jetbrains_mono">číslice v tapetě digital eye</string>
 </resources>

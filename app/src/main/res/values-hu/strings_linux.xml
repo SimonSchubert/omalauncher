@@ -218,4 +218,6 @@
     <string name="linux_app_removes_package">Eltávolítja ezt a csomagot: %1$s, és mindazt, amire csak ennek volt szüksége.</string>
     <string name="linux_app_deletes_file">Törli ezt: %1$s.</string>
     <string name="linux_app_uninstall_failed">nem sikerült eltávolítani: %1$s</string>
+    <string name="licenses_use_digital_eye">animált háttérkép, készítette: daniil43ru</string>
+    <string name="licenses_use_jetbrains_mono">számjegyek a digital eye háttérképen</string>
 </resources>

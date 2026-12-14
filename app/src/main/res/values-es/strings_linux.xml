@@ -239,4 +239,6 @@
     <string name="linux_app_removes_package">Quita el paquete %1$s y lo que solo él necesitaba.</string>
     <string name="linux_app_deletes_file">Borra %1$s.</string>
     <string name="linux_app_uninstall_failed">no se pudo desinstalar %1$s</string>
+    <string name="licenses_use_digital_eye">fondo animado de daniil43ru</string>
+    <string name="licenses_use_jetbrains_mono">dígitos del fondo digital eye</string>
 </resources>

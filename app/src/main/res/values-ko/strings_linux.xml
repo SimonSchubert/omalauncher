@@ -280,4 +280,6 @@
     <string name="linux_app_removes_package">%1$s 패키지와 이 패키지에만 필요했던 항목을 삭제합니다.</string>
     <string name="linux_app_deletes_file">%1$s 파일을 삭제합니다.</string>
     <string name="linux_app_uninstall_failed">%1$s을(를) 제거하지 못했습니다</string>
+    <string name="licenses_use_digital_eye">daniil43ru 제작 움직이는 배경화면</string>
+    <string name="licenses_use_jetbrains_mono">digital eye 배경화면의 숫자</string>
 </resources>

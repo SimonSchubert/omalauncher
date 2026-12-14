@@ -243,4 +243,6 @@
     <string name="linux_app_removes_package">Видаляє пакет %1$s і все, що було потрібне лише йому.</string>
     <string name="linux_app_deletes_file">Видаляє %1$s.</string>
     <string name="linux_app_uninstall_failed">не вдалося видалити %1$s</string>
+    <string name="licenses_use_digital_eye">анімовані шпалери, автор daniil43ru</string>
+    <string name="licenses_use_jetbrains_mono">цифри в шпалерах digital eye</string>
 </resources>

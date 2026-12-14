@@ -234,4 +234,6 @@
     <string name="linux_app_removes_package">Entfernt das Paket %1$s und alles, was nur dafür nötig war.</string>
     <string name="linux_app_deletes_file">Löscht %1$s.</string>
     <string name="linux_app_uninstall_failed">%1$s konnte nicht deinstalliert werden</string>
+    <string name="licenses_use_digital_eye">animierter hintergrund von daniil43ru</string>
+    <string name="licenses_use_jetbrains_mono">ziffern im hintergrund digital eye</string>
 </resources>
