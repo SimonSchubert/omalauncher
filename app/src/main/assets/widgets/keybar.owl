@@ -3,7 +3,7 @@ keybar "terminal key bar" {
   // yours to change: ask your agent to edit them. .stock-keybar.owl next to it is this file as the launcher ships it, kept
   // up to date: compare the two to see what changed in a newer launcher. If this file is gone or doesn't compile, the
   // stock keys show instead.
-  meta { description: "The key bar over the keyboard while typing in a terminal: esc, tab, ctrl, alt, the arrows, copy, paste and photos"; version: "1.7"; license: "MIT"; category: "system"; owl: 23 }
+  meta { description: "The key bar over the keyboard while typing in a terminal: esc, tab, ctrl, alt, the arrows, copy, paste and photos"; version: "1.8"; license: "MIT"; category: "system"; owl: 23 }
   // The launcher's chevron; currentColor takes the tint.
   asset chevron = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNNy40MSwxNS40MUwxMiwxMC44M2w0LjU5LDQuNThMMTgsMTRsLTYsLTYgLTYsNnoiLz48L3N2Zz4="
   // Material Design Icons' copy, paste and image, for the clipboard keys and the one that pastes photos.
@@ -43,30 +43,32 @@ keybar "terminal key bar" {
   // sends again and again, like a keyboard's arrows; arrow: a chevron turned that many degrees instead of the label;
   // icon: an asset shown instead of the label. Ctrl+Insert and Shift+Insert are the clipboard keys foot, GTK and Qt all
   // know. images: Android's photo picker, whose picks paste as their paths in Linux, which opencode and Claude Code attach.
-  let rows = [
+  let two = [
     [
-      {label: "esc", key: "esc"},
-      {label: "/", key: "/"},
-      {label: "-", key: "-"},
-      {label: "home", key: "home"},
-      {label: "up", key: "up", repeats: true, arrow: 0},
-      {label: "end", key: "end"},
-      {label: "pgup", key: "pgup", repeats: true},
-      {label: str.copy, key: "ctrl+insert", icon: copyIcon},
-      {label: "|", key: "|"}
+      {label: "esc", at: 0, key: "esc"},
+      {label: "/", at: 4, key: "/"},
+      {label: "-", at: 5, key: "-"},
+      {label: "home", at: 7, key: "home"},
+      {label: "up", at: 10, key: "up", repeats: true, arrow: 0},
+      {label: "end", at: 8, key: "end"},
+      {label: "pgup", at: 13, key: "pgup", repeats: true},
+      {label: str.copy, at: 15, key: "ctrl+insert", icon: copyIcon},
+      {label: "|", at: 6, key: "|"}
     ],
     [
-      {label: "tab", key: "tab"},
-      {label: "ctrl", latch: "ctrl"},
-      {label: "alt", latch: "alt"},
-      {label: "left", key: "left", repeats: true, arrow: -90},
-      {label: "down", key: "down", repeats: true, arrow: 180},
-      {label: "right", key: "right", repeats: true, arrow: 90},
-      {label: "pgdn", key: "pgdn", repeats: true},
-      {label: str.paste, key: "shift+insert", icon: pasteIcon},
-      {label: str.photos, images: true, icon: photo}
+      {label: "tab", at: 1, key: "tab"},
+      {label: "ctrl", at: 2, latch: "ctrl"},
+      {label: "alt", at: 3, latch: "alt"},
+      {label: "left", at: 9, key: "left", repeats: true, arrow: -90},
+      {label: "down", at: 11, key: "down", repeats: true, arrow: 180},
+      {label: "right", at: 12, key: "right", repeats: true, arrow: 90},
+      {label: "pgdn", at: 14, key: "pgdn", repeats: true},
+      {label: str.paste, at: 16, key: "shift+insert", icon: pasteIcon},
+      {label: str.photos, at: 17, images: true, icon: photo}
     ]
   ]
+  // A phone on its side has room for them in one row, in the order of at, and little height to spare over its keyboard.
+  let rows = (screenWidth ?? 0) >= 720 && (screenHeight ?? 999) < 500 ? [sortBy(flatten(two), k => k.at)] : two
 
   // A key that sends as the finger goes down; held with repeats, again every 50 ms after 400 ms.
   component Plain(k) {

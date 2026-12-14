@@ -346,7 +346,7 @@ fun HomeScreen(
                         windowHeight = view.height,
                         margin = 8.dp.toPx() + keys,
                         top = statusBar.getTop(density) + EdgeGap.toPx(),
-                        minHeight = 64.dp.toPx(),
+                        minHeight = 40.dp.toPx(),
                     )
             }
             .drawWithContent {
