@@ -100,7 +100,6 @@
     <string name="style_download_themes">下载主题</string>
 
     <string name="style_add_image">+ 图片</string>
-    <string name="style_wallpaper_active">✓ android 壁纸和系统颜色跟随主题（系统颜色在屏幕关闭后更新）</string>
     <string name="style_wallpaper_use">用作 android 壁纸 + 系统颜色</string>
     <string name="style_remove_background_title">移除背景？</string>
 

@@ -100,7 +100,6 @@
     <string name="style_download_themes">scarica i temi</string>
 
     <string name="style_add_image">+ immagine</string>
-    <string name="style_wallpaper_active">✓ lo sfondo android e i colori di sistema seguono il tema (i colori di sistema si aggiornano dopo che lo schermo si spegne)</string>
     <string name="style_wallpaper_use">usa come sfondo android + colori di sistema</string>
     <string name="style_remove_background_title">rimuovere lo sfondo?</string>
 

@@ -2,7 +2,7 @@ package dev.omalauncher.widgets.lang
 
 internal val WALLPAPER_PROPS = setOf("background", "padding", "fps")
 
-internal val WALLPAPER_SOURCES = setOf("battery", "power", "modes", "motion")
+internal val WALLPAPER_SOURCES = setOf("battery", "power", "modes", "motion", "media")
 
 private val TOUCH_NODES = setOf("Button", "Slider", "Input", "Popup", "Terminal", "Browser")
 

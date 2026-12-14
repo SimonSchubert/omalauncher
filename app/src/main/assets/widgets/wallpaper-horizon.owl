@@ -8,7 +8,7 @@ wallpaper "horizon" {
   source now = clock every 1m
 
   background: background
-  fps: modes.saver ? 5 : 12
+  fps: modes.saver ? 0 : 12
 
   // The hour with its minutes, 18.5 at half past six in the evening. Put a fixed number here to see another time.
   let hour = num(fmtTime(now, "H"), 12) + num(fmtTime(now, "m"), 0) / 60

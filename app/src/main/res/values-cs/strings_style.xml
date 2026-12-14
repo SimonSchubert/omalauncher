@@ -95,7 +95,6 @@
     <string name="style_retry">zkusit znovu</string>
     <string name="style_download_themes">stáhnout motivy</string>
     <string name="style_add_image">+ obrázek</string>
-    <string name="style_wallpaper_active">✓ tapeta androidu a barvy systému se řídí motivem (barvy systému se změní po zhasnutí obrazovky)</string>
     <string name="style_wallpaper_use">použít jako tapetu androidu + barvy systému</string>
     <string name="style_remove_background_title">odebrat pozadí?</string>
     <string name="style_terminal_hint">pro nově otevřené terminály · další přes pacman, třeba ttf-cascadia-code</string>

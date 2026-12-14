@@ -95,7 +95,6 @@
     <string name="style_retry">ลองอีกครั้ง</string>
     <string name="style_download_themes">ดาวน์โหลดธีม</string>
     <string name="style_add_image">+ รูปภาพ</string>
-    <string name="style_wallpaper_active">✓ วอลเปเปอร์ android และสีของระบบเปลี่ยนตามธีม (สีของระบบจะอัปเดตหลังปิดหน้าจอ)</string>
     <string name="style_wallpaper_use">ใช้เป็นวอลเปเปอร์ android + สีของระบบ</string>
     <string name="style_remove_background_title">นำพื้นหลังออกไหม</string>
     <string name="style_terminal_hint">มีผลกับเทอร์มินัลที่เปิดตั้งแต่นี้ไป · ติดตั้งเพิ่มได้ด้วย pacman เช่น ttf-cascadia-code</string>

@@ -121,7 +121,6 @@
 
     <!-- Backgrounds. -->
     <string name="style_add_image">+ hình ảnh</string>
-    <string name="style_wallpaper_active">✓ hình nền android và màu hệ thống theo chủ đề (màu hệ thống cập nhật sau khi màn hình tắt)</string>
     <string name="style_wallpaper_use">dùng làm hình nền android + màu hệ thống</string>
     <string name="style_remove_background_title">gỡ hình nền?</string>
 

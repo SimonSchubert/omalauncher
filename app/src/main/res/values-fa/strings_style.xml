@@ -121,7 +121,6 @@
 
     <!-- Backgrounds. -->
     <string name="style_add_image">+ تصویر</string>
-    <string name="style_wallpaper_active">✓ پس‌زمینه android و رنگ‌های سیستم از پوسته پیروی می‌کنند (رنگ‌های سیستم پس از خاموش شدن صفحه به‌روز می‌شوند)</string>
     <string name="style_wallpaper_use">استفاده به‌عنوان پس‌زمینه android + رنگ‌های سیستم</string>
     <string name="style_remove_background_title">پس‌زمینه حذف شود؟</string>
 

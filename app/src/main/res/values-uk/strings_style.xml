@@ -100,7 +100,6 @@
     <string name="style_download_themes">завантажити теми</string>
 
     <string name="style_add_image">+ зображення</string>
-    <string name="style_wallpaper_active">✓ шпалери android і системні кольори відповідають темі (системні кольори оновляться, коли екран вимкнеться)</string>
     <string name="style_wallpaper_use">встановити як шпалери android + системні кольори</string>
     <string name="style_remove_background_title">видалити тло?</string>
 

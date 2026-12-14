@@ -1366,7 +1366,7 @@ class LangTest {
         val p =
             Compiler.compile(
                 wallpaper(
-                    " source modes = android.modes\n source tilt = android.motion\n source now = clock every 1s\n state x = 0\n background: black\n fps: modes.saver ? 10 : 20\n" +
+                    " source modes = android.modes\n source tilt = android.motion\n source music = android.media\n source now = clock every 1s\n state x = 0\n background: black\n fps: modes.saver ? 10 : 20\n" +
                         " every frame { if x > 1 { x = 0 } else { x = x + dt } }\n component Dot(n) { Box { size: n; background: red } }\n" +
                         " Canvas { fill: true; circle(screenWidth * x, 10, 5, fill: red) }\n Dot { n: 4 }",
                 ),
@@ -1397,7 +1397,7 @@ class LangTest {
     }
 
     @Test fun aWallpaperReadsNothingPersonalAndRunsNothing() {
-        for (source in listOf("cmd(\"date\")", "cmd(\"date\") optional", "stream(\"top\")", "http(\"https://example.com\")", "ws(\"wss://example.com\")", "file(\"~/x\")", "android.notifications", "android.calendar", "android.media", "android.location")) {
+        for (source in listOf("cmd(\"date\")", "cmd(\"date\") optional", "stream(\"top\")", "http(\"https://example.com\")", "ws(\"wss://example.com\")", "file(\"~/x\")", "android.notifications", "android.calendar", "android.location")) {
             assertTrue(source, compileError(wallpaper(" source s = $source\n Text { text: s }")).contains("before the phone is unlocked"))
         }
         val actions = "run no actions"

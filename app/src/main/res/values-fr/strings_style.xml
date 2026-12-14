@@ -100,7 +100,6 @@
     <string name="style_download_themes">télécharger les thèmes</string>
 
     <string name="style_add_image">+ image</string>
-    <string name="style_wallpaper_active">✓ le fond d’écran android et les couleurs système suivent le thème (les couleurs système changent une fois l’écran éteint)</string>
     <string name="style_wallpaper_use">utiliser comme fond d’écran android + couleurs système</string>
     <string name="style_remove_background_title">supprimer le fond d’écran ?</string>
 

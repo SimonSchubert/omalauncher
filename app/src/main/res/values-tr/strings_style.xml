@@ -100,7 +100,6 @@
     <string name="style_download_themes">temaları indir</string>
 
     <string name="style_add_image">+ resim</string>
-    <string name="style_wallpaper_active">✓ android duvar kâğıdı ve sistem renkleri temayı izliyor (sistem renkleri ekran kapandıktan sonra güncellenir)</string>
     <string name="style_wallpaper_use">android duvar kâğıdı + sistem renkleri olarak kullan</string>
     <string name="style_remove_background_title">duvar kâğıdı kaldırılsın mı?</string>
 

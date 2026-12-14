@@ -121,7 +121,6 @@
 
     <!-- Backgrounds. -->
     <string name="style_add_image">+ صورة</string>
-    <string name="style_wallpaper_active">✓ خلفية android وألوان النظام تتبع السمة (تُحدَّث ألوان النظام بعد انطفاء الشاشة)</string>
     <string name="style_wallpaper_use">استخدام كخلفية android + ألوان النظام</string>
     <string name="style_remove_background_title">إزالة الخلفية؟</string>
 

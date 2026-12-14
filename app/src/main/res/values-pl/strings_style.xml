@@ -121,7 +121,6 @@
 
     <!-- Backgrounds. -->
     <string name="style_add_image">+ obraz</string>
-    <string name="style_wallpaper_active">✓ tapeta androida i kolory systemowe podążają za motywem (kolory systemowe zmieniają się po wyłączeniu ekranu)</string>
     <string name="style_wallpaper_use">użyj jako tapety androida + kolorów systemowych</string>
     <string name="style_remove_background_title">usunąć tło?</string>
 

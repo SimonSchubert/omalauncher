@@ -100,7 +100,6 @@
     <string name="style_download_themes">скачать темы</string>
 
     <string name="style_add_image">+ изображение</string>
-    <string name="style_wallpaper_active">✓ обои android и системные цвета подстраиваются под тему (системные цвета обновятся, когда экран выключится)</string>
     <string name="style_wallpaper_use">установить как обои android + системные цвета</string>
     <string name="style_remove_background_title">удалить фон?</string>
 

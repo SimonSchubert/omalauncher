@@ -11,6 +11,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
@@ -62,6 +63,8 @@ import dev.omalauncher.ui.bleed
 import dev.omalauncher.ui.frame
 import dev.omalauncher.widgets.WidgetSpec
 import dev.omalauncher.widgets.editWidgetCommand
+import dev.omalauncher.widgets.lang.OwlKind
+import dev.omalauncher.widgets.newOwlCommand
 import kotlinx.coroutines.launch
 import java.io.File
 
@@ -146,15 +149,15 @@ internal fun WallpaperSection(
         WallpaperKind.Image -> ImageStrip(runtime, theme, place) { choose(WallpaperPick.Image(it.name)) }
         WallpaperKind.Animated -> AnimatedStrip(runtime, animated, (pick as WallpaperPick.Animated).file) { choose(WallpaperPick.Animated(it.file.name)) }
     }
-    if (place == WallpaperPlace.Home && shown) {
-        BasicText(stringResource(R.string.style_wallpaper_active), Modifier.padding(vertical = 8.dp), style = Mono.copy(color = Palette.green))
-    }
     if (!shown) {
         BracketAction(stringResource(if (place == WallpaperPlace.Home) R.string.style_wallpaper_use else R.string.style_wallpaper_lock_use), Palette.accent, onClick = ::askAndroid)
     }
-    if (kind == WallpaperKind.Animated) {
-        animated.firstOrNull { WallpaperPick.Animated(it.file.name) == pick }?.let { spec ->
-            BracketAction(stringResource(R.string.style_keybar_edit), Palette.accent) { onAgent("Edit ${spec.name}") { bin -> editWidgetCommand(bin, spec) } }
+    if (kind == WallpaperKind.Animated || animated.isEmpty()) {
+        FlowRow {
+            animated.firstOrNull { WallpaperPick.Animated(it.file.name) == pick }?.let { spec ->
+                BracketAction(stringResource(R.string.style_keybar_edit), Palette.accent) { onAgent("Edit ${spec.name}") { bin -> editWidgetCommand(bin, spec) } }
+            }
+            BracketAction(stringResource(R.string.home_create_with_an_agent), Palette.accent) { onAgent("New wallpaper") { bin -> newOwlCommand(bin, OwlKind.Wallpaper) } }
         }
     }
 }

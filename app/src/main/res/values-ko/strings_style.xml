@@ -121,7 +121,6 @@
 
     <!-- Backgrounds. -->
     <string name="style_add_image">+ 이미지</string>
-    <string name="style_wallpaper_active">✓ Android 배경화면과 시스템 색상이 테마를 따릅니다(시스템 색상은 화면이 꺼진 후 업데이트됩니다)</string>
     <string name="style_wallpaper_use">Android 배경화면 및 시스템 색상으로 사용</string>
     <string name="style_remove_background_title">배경을 삭제하시겠습니까?</string>
 

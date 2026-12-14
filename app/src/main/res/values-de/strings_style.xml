@@ -100,7 +100,6 @@
     <string name="style_download_themes">themes herunterladen</string>
 
     <string name="style_add_image">+ bild</string>
-    <string name="style_wallpaper_active">✓ android-hintergrund &amp; systemfarben folgen dem theme (systemfarben ändern sich, sobald der bildschirm einmal aus war)</string>
     <string name="style_wallpaper_use">als android-hintergrund + systemfarben nutzen</string>
     <string name="style_remove_background_title">hintergrund entfernen?</string>
 

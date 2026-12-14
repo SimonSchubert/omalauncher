@@ -95,7 +95,6 @@
     <string name="style_retry">újra</string>
     <string name="style_download_themes">témák letöltése</string>
     <string name="style_add_image">+ kép</string>
-    <string name="style_wallpaper_active">✓ az android háttérképe és a rendszerszínek a témát követik (a rendszerszínek a képernyő kikapcsolása után frissülnek)</string>
     <string name="style_wallpaper_use">használat android-háttérképként és rendszerszínekhez</string>
     <string name="style_remove_background_title">eltávolítja a hátteret?</string>
     <string name="style_terminal_hint">a mostantól megnyitott terminálokban · továbbiak a pacmannel, például ttf-cascadia-code</string>
