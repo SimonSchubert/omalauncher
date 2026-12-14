@@ -13,7 +13,7 @@ class Compiler private constructor(
 
         const val MAX_SCREEN_NODES = 1000
 
-        const val LEVEL = 30
+        const val LEVEL = 32
         private const val MAX_ASSET_BYTES = 2 shl 20
 
         private const val MAX_PAGE = 1000
@@ -22,7 +22,7 @@ class Compiler private constructor(
 
         fun compile(
             src: String,
-            language: String = phoneLanguage(),
+            language: String = textsLanguage(),
         ): Program =
             try {
                 Compiler(Parser.parse(src), src, language).program()
@@ -896,7 +896,8 @@ class Compiler private constructor(
                 warnings += "${Source(src).lineCol(d.pos).let { "${it.first}:${it.second}" }}: $lang has no ${missing.joinToString()}, so those show in English"
             }
         }
-        val mine = d.sets.firstOrNull { it.first == language }?.second.orEmpty().associateBy { it.name }
+        val set = d.sets.firstOrNull { it.first == language } ?: d.sets.firstOrNull { language == TRADITIONAL_CHINESE && it.first == "zh" }
+        val mine = set?.second.orEmpty().associateBy { it.name }
         val chosen = en.associate { it.name to (mine[it.name] ?: it).value }
         texts = chosen
         textsRtl = language in RTL_LANGUAGES && d.sets.any { it.first == language }
@@ -1244,7 +1245,7 @@ class Compiler private constructor(
     private fun prop(
         p: Prop,
         scope: Scope,
-    ): Ev = enumOrNull(p.name, p.value) ?: ex(p.value, scope)
+    ): Ev = enumOrNull(p.name, p.value)?.also { if (p.name == "radius") since(RADIUS_SCREEN, p.pos) } ?: ex(p.value, scope)
 
     private var handlerName: String? = null
 
@@ -1265,7 +1266,7 @@ class Compiler private constructor(
         return Action(params) { env, values ->
             val e = if (params.isEmpty()) env else env.child(*Array(params.size) { values.getOrElse(it) { Null } })
             try {
-                env.host.budget.run { run(e) }
+                env.host.handle { env.host.budget.run { run(e) } }
             } catch (x: RuntimeException) {
                 env.host.report("${h.name}: ${x.message ?: x}")
             } catch (x: StackOverflowError) {
@@ -1355,6 +1356,14 @@ class Compiler private constructor(
                     commands += "read the clipboard when you tap or long-press"
                     val run: (Env) -> Unit = { env -> env.host.pasteInto(slot) }
                     run
+                } else if (call?.name == "pickImage" || call?.name == "pickImages") {
+                    val many = call.name == "pickImages"
+                    if (call.args.isNotEmpty() || call.named.isNotEmpty()) fail("${call.name} takes no values: ${s.name} = ${call.name}()", call.pos)
+                    since(if (many) PICK_INTO_STATE else "pickImage", call.pos)
+                    if (handlerName != "onTap") fail("${call.name}() opens Android's photo picker over the widget, so it works only in onTap", call.pos)
+                    commands += "show photos you pick on Android"
+                    val run: (Env) -> Unit = { env -> env.host.pickImagesInto(slot, many) }
+                    run
                 } else {
                     val v = ex(s.value, scope)
                     val run: (Env) -> Unit = { env -> env.host.write(slot, v(env)) }
@@ -1366,6 +1375,7 @@ class Compiler private constructor(
                 if (call.name == "post") return post(call, scope, null)
                 if (call.name == "send") return send(call, scope)
                 if (call.name == "paste") fail("paste() puts the clipboard's text into a state: pasted = paste()", call.pos)
+                if (call.name == "pickImage") fail("pickImage() puts the photo picked into a state, once it's picked: photo = pickImage()", call.pos)
                 if (call.name == "shortcuts") fail("shortcuts(...) puts an app's shortcuts into a state, when they've loaded: menuShortcuts = shortcuts(a.key)", call.pos)
                 if (call.name == "activities") fail("activities(...) puts a package's activities into a state, when they've loaded: appClasses = activities(a.package)", call.pos)
                 val arity = Builtins.actions[call.name] ?: fail("'${call.name}' isn't an action (${Builtins.actions.keys.joinToString()})", call.pos)
@@ -1447,6 +1457,7 @@ class Compiler private constructor(
                 if (call.name == "latch") (args.getOrNull(1)?.const as? Str)?.v?.let { if (it !in KeyNames.hows) fail("latch's second value is ${KeyNames.hows.joinToString()}", call.args[1].pos) }
                 if (call.name == "screen" || call.name == "close") screenAction = screenAction ?: call.pos
                 if (call.name == "screen") openScreen = openScreen ?: call.pos
+                if (call.name == "appAction" && (args[1].const as? Str)?.v == STORE_APP) since(STORE_ACTION, call.pos)
                 if (call.name == "appAction") commands += "act on an app from the drawer's menu: " + ((args[0].const as? Str)?.v ?: "any of its entries")
                 if (call.name == "ask") commands += (args[0].const as? Str)?.v?.let { "ask the agent: $it" } ?: "ask the agent something built from widget values"
                 if (call.name in setOf("run", "terminal", "app")) {
@@ -1866,6 +1877,7 @@ class Compiler private constructor(
     ): Ev {
         if (e.args.isNotEmpty() && isTexts(e.args[0], s) && (e.name in texts!! || e.name !in Builtins.all)) return textCall(e, s)
         if (e.name == "paste") fail("paste() puts the clipboard's text into a state, in onTap or onLongPress: pasted = paste()", e.pos)
+        if (e.name == "pickImage") fail("pickImage() puts the photo picked into a state, in onTap: photo = pickImage()", e.pos)
         if (e.name == "speech") fail("speech(...) is an action and gives nothing back: tap with onTap: speech(\"toggle\"), and read what's heard from source said = android.speech", e.pos)
         if (e.name in Builtins.actions) fail("${e.name}(...) is an action; use it in a handler like onTap", e.pos)
         if (e.name in setOf("history", "prev")) fail("${e.name}(...) keeps samples over time, so it only works as: let x = ${e.name}(...)", e.pos)
@@ -1893,7 +1905,7 @@ class Compiler private constructor(
         if (e.args.size < b.min || e.args.size > b.max) {
             fail("${e.name} takes ${if (b.min == b.max) "${b.min}" else "${b.min}-${b.max}"} arguments, not ${e.args.size}", e.pos)
         }
-        if (e.name == "lang") return Ev.of(Str(language))
+        if (e.name == "lang") return Ev.of(Str(if (language == TRADITIONAL_CHINESE) "zh" else language))
         val urlSecret = (e.args.singleOrNull() as? Expr.Name)?.takeIf { e.name == "enc" && inUrl && isSecret(it, s) }
         val args = if (urlSecret != null) listOf(withSecrets { ex(urlSecret, s) }) else e.args.map { ex(it, s) }
         val impl = b.impl

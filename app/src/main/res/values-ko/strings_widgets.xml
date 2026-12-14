@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Toast when a widget opens a link no installed app handles. %1$s is the link (tel:, geo:, https://…). -->
+    <string name="widgets_no_app_opens">%1$s을(를) 열 수 있는 앱이 없습니다</string>
+    <!-- Toast after a widget copies text, shown only before Android 13 (which confirms copies itself). -->
+    <string name="widgets_copied">복사됨</string>
+    <!-- Name of the notification channel for notifications widgets post, shown in Android's notification settings. -->
+    <string name="widgets_notify_channel">위젯</string>
+</resources>

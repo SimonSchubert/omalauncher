@@ -76,4 +76,5 @@
     <string name="home_android_widgets_empty">未找到微件</string>
     <string name="home_android_widget_configure">配置</string>
     <string name="home_android_widget_unavailable">微件不可用</string>
+    <string name="home_clear_text">清除</string>
 </resources>

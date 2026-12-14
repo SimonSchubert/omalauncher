@@ -1,5 +1,6 @@
 package dev.omalauncher.ui.settings
 
+import dev.omalauncher.ui.LocalPanelScrollEnd
 import android.text.format.Formatter
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
@@ -106,6 +107,7 @@ fun ThemeCatalogScreen(
         stringResource(R.string.store_theme_title),
         onDismiss,
         onBack = if (viewing != null) ({ viewing = null }) else LocalPanelBack.current,
+        scrollsUnderBars = viewing == null,
         actions = {
             if (viewing == null) RefreshButton(catalog.loading) { scope.launch { catalog.refresh() } }
         },
@@ -133,6 +135,7 @@ fun ThemeCatalogScreen(
             columns = GridCells.Adaptive(150.dp),
             modifier = Modifier.fillMaxSize(),
             state = grid,
+            contentPadding = LocalPanelScrollEnd.current,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {

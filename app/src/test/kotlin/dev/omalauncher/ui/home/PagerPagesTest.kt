@@ -4,6 +4,20 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class PagerPagesTest {
+    @Test fun pagesOutOfSightAreMadeNearestFirst() {
+        assertEquals(listOf(3, 4, 2, 5, 1), nearestFirst(current = 3, count = 8, reach = 2))
+        assertEquals(listOf(0, 1, 2), nearestFirst(current = 0, count = 8, reach = 2))
+        assertEquals(listOf(7, 6, 5), nearestFirst(current = 7, count = 8, reach = 2))
+        assertEquals(listOf(0), nearestFirst(current = 0, count = 1, reach = 2))
+    }
+
+    @Test fun aPageThatWentOutOfReachIsMadeAgain() {
+        val made = TilesMadeOutOfSight()
+        listOf("near", "far").forEach(made::make)
+        made.keepOnly(setOf("near", "new"))
+        assertEquals(listOf(true, false, false), listOf("near" in made, "far" in made, "new" in made))
+    }
+
     @Test fun bothAddAnEmptyPageAtEachEnd() {
         assertEquals(listOf(0, 1, 2, 3), pagerPages(listOf(1, 2), lastEmpty = false, emptyPageLeft = true, emptyPageRight = true))
     }

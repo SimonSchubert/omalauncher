@@ -103,4 +103,5 @@
     <string name="home_android_widgets_empty">không tìm thấy tiện ích</string>
     <string name="home_android_widget_configure">cấu hình</string>
     <string name="home_android_widget_unavailable">tiện ích không khả dụng</string>
+    <string name="home_clear_text">xóa</string>
 </resources>

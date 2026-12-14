@@ -18,11 +18,6 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.ColorFilter
-import androidx.compose.ui.graphics.drawscope.clipRect
-import androidx.compose.ui.graphics.drawscope.rotate
-import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
@@ -32,9 +27,8 @@ import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Velocity
-import androidx.compose.ui.unit.dp
 import dev.omalauncher.ui.Icons
-import dev.omalauncher.ui.Palette
+import dev.omalauncher.ui.drawPullIndicator
 import dev.omalauncher.widgets.lang.Action
 import dev.omalauncher.widgets.lang.Env
 import dev.omalauncher.widgets.runtime.WidgetInstance
@@ -129,23 +123,7 @@ internal fun pullToRefresh(
         }
     return touches.nestedScroll(connection).graphicsLayer().drawWithContent {
         drawContent()
-        val d = state.distance
-        if (d <= 0f) return@drawWithContent
-        val disc = 36.dp.toPx()
-        val icon = 20.dp.toPx()
-        val progress = (d / threshold).coerceAtMost(1f)
-        val angle = if (state.refreshing) state.spin.value else progress * 270f
-        val ready = state.refreshing || d >= threshold
-        clipRect {
-            translate(size.width / 2 - disc / 2, d - disc) {
-                drawCircle(Palette.surface, disc / 2, Offset(disc / 2, disc / 2), alpha = progress)
-                rotate(angle, Offset(disc / 2, disc / 2)) {
-                    translate((disc - icon) / 2, (disc - icon) / 2) {
-                        with(painter) { draw(Size(icon, icon), progress, ColorFilter.tint(if (ready) Palette.accent else Palette.muted)) }
-                    }
-                }
-            }
-        }
+        drawPullIndicator(painter, state.distance, threshold, state.refreshing, state.spin.value)
     }.graphicsLayer()
 }
 

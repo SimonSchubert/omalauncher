@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The settings hub (ui/SettingsScreen.kt). -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="settings_title">설정</string>
+
+    <string name="settings_style">스타일</string>
+    <string name="settings_style_subtitle">테마, 배경, 홈 화면</string>
+    <string name="settings_pages">페이지</string>
+    <plurals name="settings_pages_subtitle">
+        <item quantity="other">페이지 %1$d개 · 정렬, 수정, 삭제</item>
+    </plurals>
+    <string name="settings_gestures">동작</string>
+    <!-- What swiping up and down on home open: a panel's name, or nothing. -->
+    <string name="settings_gestures_subtitle">위로: %1$s · 아래로: %2$s</string>
+    <string name="settings_language">언어</string>
+    <!-- Following the language the phone is set to, rather than one picked here. -->
+    <string name="settings_language_phone">휴대전화 언어</string>
+    <string name="settings_linux">Linux</string>
+    <string name="settings_linux_installed">설치됨 · 제거</string>
+    <string name="settings_linux_stopped">설치됨 · 중지됨</string>
+    <!-- %2$s is the setup stage, like "download arch linux". -->
+    <string name="settings_linux_installing_percent">설치 중 %1$d%% · %2$s</string>
+    <string name="settings_linux_installing">설치 중 · %1$s</string>
+    <string name="settings_linux_failed">설정 중단됨 · 다시 시도</string>
+    <string name="settings_linux_removing">제거 중…</string>
+    <string name="settings_linux_not_installed">설치되지 않음 · 터미널 앱과 에이전트를 위해 Arch Linux 설치</string>
+    <string name="settings_agents">코딩 에이전트</string>
+    <string name="settings_agents_default">기본값: %1$s</string>
+    <string name="settings_agents_install">Claude Code, OpenCode 등 설치</string>
+    <string name="settings_needs_linux">Linux 필요</string>
+    <string name="settings_packages">패키지</string>
+    <string name="settings_packages_subtitle">pacman과 AUR로 Linux 앱과 도구 설치</string>
+    <!-- Shown while Omalauncher isn't the default home app; tapping asks Android to make it one. -->
+    <string name="settings_home_app">기본 홈 앱</string>
+    <string name="settings_home_app_subtitle">Omalauncher를 홈 화면으로 설정</string>
+    <string name="settings_local_network">로컬 네트워크</string>
+    <string name="settings_local_network_subtitle">위젯과 Linux가 프린터, Home Assistant 등에 연결하도록 허용</string>
+    <string name="settings_permissions">권한</string>
+    <string name="settings_permissions_subtitle">마이크, 위치, 파일 등</string>
+
+    <!-- The permissions screen (ui/settings/PermissionsScreen.kt). Its rows reuse settings_local_network. -->
+    <string name="permissions_title">권한</string>
+    <!-- The phone folders Linux reaches (PhoneFoldersRow, on top of this screen); Files is the app's name. -->
+    <string name="permissions_folders_title">휴대전화 폴더</string>
+    <string name="permissions_folders_about">Linux에서 사용할 사진, 다운로드, 문서 폴더입니다. 파일 앱에서, 그리고 에이전트와 스크립트는 omalauncher를 통해 사용합니다</string>
+    <!-- After permissions_folders_about, on Android 11 and newer; %1$s: where Linux sees the phone's storage, /sdcard. -->
+    <string name="permissions_folders_sdcard">Linux가 %1$s/Download 또는 %1$s/Documents에 저장한 파일은 다른 앱에서도 볼 수 있습니다</string>
+    <string name="permissions_folders_add">폴더 추가</string>
+    <string name="permissions_folders_remove">삭제</string>
+    <string name="permissions_folders_cant_keep">Android에서 런처가 해당 폴더를 유지하도록 허용하지 않았습니다</string>
+    <string name="permissions_folders_no_picker">이 휴대전화에는 폴더 선택기가 없습니다</string>
+    <string name="permissions_note">위젯과 에이전트는 여기에서 켜진 항목을 모두 사용할 수 있습니다. 스위치는 Android가 관리합니다. 켜면 권한을 요청하고, 끄면 해당 Android 설정이 열립니다</string>
+    <!-- %1$s is what uses the permission, like "the prompt bar's mic". -->
+    <string name="permissions_on">사용 · %1$s</string>
+    <string name="permissions_off">사용 안함 · %1$s</string>
+    <string name="permissions_mic">마이크</string>
+    <string name="permissions_mic_uses">프롬프트 바의 마이크, 음성, 듣는 위젯</string>
+    <string name="permissions_location">위치</string>
+    <string name="permissions_location_uses">대략적인 위치 · 화면에 표시된 날씨 등의 위젯 · omalauncher location을 사용하는 에이전트</string>
+    <string name="permissions_calendar">캘린더</string>
+    <string name="permissions_calendar_uses">내 일정, 읽기 전용 · 캘린더 위젯 · omalauncher calendar를 사용하는 에이전트</string>
+    <string name="permissions_call_log">통화 기록</string>
+    <string name="permissions_call_log_uses">통화 내역 및 스와이프하여 지운 통화 삭제 · 전화 앱</string>
+    <string name="permissions_sms">문자 메시지</string>
+    <string name="permissions_sms_uses">내 문자 메시지 및 작성한 메시지 전송 · 메시지 앱과 위젯</string>
+    <string name="permissions_screen_lock">화면 잠금</string>
+    <string name="permissions_screen_lock_uses">화면 잠금만 하는 접근성 서비스 · 홈과 위젯에서 두 번 탭</string>
+    <string name="screen_lock_description">홈을 두 번 탭하거나 위젯이 요청하면 Omalauncher가 화면을 잠글 수 있게 합니다. 이벤트를 수신하지 않으며 화면의 내용을 읽지 않습니다.</string>
+    <string name="permissions_restricted_settings">⋮ › 제한된 설정 허용을 탭한 후 다시 시도하세요</string>
+    <string name="permissions_contacts">연락처</string>
+    <string name="permissions_contacts_uses">이름과 전화번호, 읽기 전용 · 전화 앱</string>
+    <string name="permissions_phone">전화</string>
+    <string name="permissions_phone_uses">전화 앱에서 거는 통화</string>
+    <!-- Calls kept from notifications for android.calls (VoipCalls), listed while that's on; turning it off stops it and forgets them. -->
+    <string name="permissions_kept_calls">저장된 통화</string>
+    <string name="permissions_kept_calls_uses">WhatsApp, Messenger 및 통화 기록 권한이 없을 때 휴대전화의 통화를 알림에서 저장 · 휴대전화에만 저장 · 끄면 삭제됨</string>
+    <string name="permissions_bluetooth">블루투스</string>
+    <string name="permissions_bluetooth_uses">AirPods 배터리와 설정 · AirPods 위젯 · omalauncher airpods를 사용하는 에이전트</string>
+    <string name="permissions_notifications">알림</string>
+    <string name="permissions_notifications_uses">실행 중인 Linux, 알림을 보내는 위젯</string>
+    <string name="permissions_notification_access">알림 액세스</string>
+    <string name="permissions_notification_access_uses">위젯용 알림 표시 점, 재생 중인 미디어, 방해 금지 모드</string>
+
+    <string name="settings_android">Android 설정</string>
+    <string name="settings_android_subtitle">휴대전화의 시스템 설정</string>
+    <string name="settings_licenses">라이선스</string>
+    <string name="settings_licenses_subtitle">Omalauncher의 오픈소스 소프트웨어</string>
+    <string name="settings_hall_of_fame">명예의 전당</string>
+    <string name="hall_of_fame_empty">아직 게시물이 없습니다</string>
+    <string name="hall_of_fame_offline">X에서 게시물을 불러올 수 없습니다</string>
+    <string name="hall_of_fame_intro">커뮤니티의 홈 화면과 멋진 설정을 엄선한 목록입니다. 여기에 소개되고 싶다면 X에서 %1$s을(를) 태그하세요.</string>
+
+    <!-- %1$s is what the running update does, like "upgrading packages". -->
+    <string name="settings_system_updating">시스템 업데이트 중: %1$s…</string>
+    <string name="settings_system_update_failed">시스템 업데이트가 완료되지 않았습니다</string>
+    <string name="settings_retry">다시 시도</string>
+    <string name="settings_system_updates">시스템 업데이트</string>
+    <string name="settings_widget_updates">위젯</string>
+    <!-- The updates box's section for a newer launcher, on Google Play (Play builds) or GitHub releases (GitHub builds). -->
+    <string name="settings_launcher_updates">런처</string>
+    <string name="settings_launcher_update_available">Google Play에 새 Omalauncher가 있습니다</string>
+    <string name="settings_launcher_update_failed">Google Play에서 Omalauncher를 업데이트하지 못했습니다</string>
+    <!-- The running version and the newer one on GitHub releases (GitHub builds). -->
+    <string name="settings_launcher_update_github">Omalauncher %1$s → GitHub의 %2$s</string>
+    <string name="settings_update_all">모두 업데이트</string>
+    <string name="settings_check">확인</string>
+    <string name="settings_update">업데이트</string>
+    <string name="settings_updating">업데이트 중…</string>
+    <string name="settings_checking">확인 중…</string>
+    <string name="settings_not_checked">아직 확인하지 않음</string>
+    <!-- %1$s is how long ago, like "5m ago". -->
+    <string name="settings_up_to_date">최신 상태 · %1$s 확인함</string>
+    <string name="settings_store_unreachable">스토어에 연결할 수 없습니다</string>
+    <!-- %1$s lists the edited widgets with their versions. -->
+    <string name="settings_updates_held">수정된 위젯이라 여기에서 업데이트하지 않음: %1$s · 스토어에서 업데이트하면 변경사항이 대체됩니다</string>
+    <!-- Below a list cut short: how many lines are left out. -->
+    <string name="settings_more_lines" tools:ignore="PluralsCandidate">외 %1$d줄</string>
+    <string name="settings_just_now">방금</string>
+    <string name="settings_minutes_ago">%1$d분 전</string>
+    <string name="settings_hours_ago">%1$d시간 전</string>
+    <string name="settings_days_ago">%1$d일 전</string>
+</resources>

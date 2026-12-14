@@ -76,4 +76,5 @@
     <string name="home_android_widgets_empty">tidak ada widget ditemukan</string>
     <string name="home_android_widget_configure">atur</string>
     <string name="home_android_widget_unavailable">widget tidak tersedia</string>
+    <string name="home_clear_text">hapus</string>
 </resources>

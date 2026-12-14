@@ -170,4 +170,16 @@
     <string name="agents_remove">видалити</string>
     <string name="agents_still_running">%1$s ще працює: закрийте його і спробуйте видалити знову</string>
     <string name="agents_install">встановити</string>
+    <string name="style_parallax">паралакс шпалер</string>
+    <string name="gestures_store">більше панелей у магазині</string>
+    <string name="style_app_animation">анімація відкриття застосунків</string>
+    <string name="gestures_share">поділитися</string>
+    <string name="gestures_app_drawer">список додатків</string>
+    <string name="style_terminal_splash">анімація запуску</string>
+    <string name="style_page_turn">перегортання</string>
+    <string name="style_page_turn_flat">рівне</string>
+    <string name="style_page_turn_curl">згин</string>
+    <string name="style_screens_frame">рамка</string>
+    <string name="style_screens_wrap">весь екран</string>
+    <string name="style_screens_inset">з відступом</string>
 </resources>

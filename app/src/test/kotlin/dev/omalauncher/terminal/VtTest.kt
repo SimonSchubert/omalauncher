@@ -35,6 +35,18 @@ class VtTest {
         assertEquals("hello\nworld", vt.text())
     }
 
+    @Test fun blankUntilSomethingShows() {
+        assertTrue(screen().blank)
+        write("\u001b[?1049h\u001b[2J\u001b[H   ")
+        assertTrue(screen().blank)
+        write("\u001b[48;5;4m ")
+        assertFalse(screen().blank)
+        write("\u001b[0m\u001b[2J")
+        assertTrue(screen().blank)
+        write("\u001b[5;3H>")
+        assertFalse(screen().blank)
+    }
+
     @Test fun cursorMoves() {
         write("\u001b[3;5Hx\u001b[1;2Hy")
         val s = screen()

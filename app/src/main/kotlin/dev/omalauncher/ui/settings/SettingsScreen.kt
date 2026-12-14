@@ -1,5 +1,6 @@
 package dev.omalauncher.ui.settings
 
+import dev.omalauncher.ui.LocalPanelScrollEnd
 import android.app.role.RoleManager
 import android.content.Intent
 import android.provider.Settings
@@ -113,7 +114,7 @@ fun SettingsScreen(
         }
     LaunchedEffect(Unit) { runtime.announcements.check() }
     AnnouncementDialog(runtime)
-    OverlayPanel(stringResource(R.string.settings_title), onDismiss, contentWidth = ReadingWidth) {
+    OverlayPanel(stringResource(R.string.settings_title), onDismiss, contentWidth = ReadingWidth, scrollsUnderBars = true) {
         val linuxStatus =
             when (val l = linux) {
                 LinuxState.Installed -> stringResource(if (runtime.linuxStopped) R.string.settings_linux_stopped else R.string.settings_linux_installed)
@@ -168,7 +169,7 @@ fun SettingsScreen(
                 },
                 SettingsRow(R.string.settings_licenses, stringResource(R.string.settings_licenses_subtitle), onLicenses),
             )
-        Column(Modifier.verticalScroll(rememberScrollState())) {
+        Column(Modifier.verticalScroll(rememberScrollState()).padding(LocalPanelScrollEnd.current)) {
             UpdatesBox(runtime, installed)
             if (installed) SetupUpdates(runtime)
             SettingsRows(rows)
@@ -190,7 +191,7 @@ private fun languageRow(): SettingsRow {
     val context = LocalContext.current
     val picked by AppLanguage.language.collectAsState()
     val phone = stringResource(R.string.settings_language_phone)
-    val label = { tag: String? -> tag?.let(AppLanguage::name) ?: phone }
+    val label = { tag: String? -> tag?.let(AppLanguage::offeredName) ?: phone }
     return SettingsRow(R.string.settings_language, label(picked)) {}.apply {
         menu = { close -> ChoicePopup(listOf(null) + AppLanguage.supported, picked, BelowAnchorEnd, onDismiss = close, onPick = { AppLanguage.pick(context, it) }, label = label) }
     }

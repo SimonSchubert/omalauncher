@@ -240,6 +240,7 @@ fun HomeScreen(
     SideEffect {
         state.faceShowing = faceShowing
         state.statusBarAway = statusBarAway
+        state.homeMoving = { pager.isScrollInProgress }
         state.barShift = { barShift(fullSlots, pager.currentPage + pager.currentPageOffsetFraction) }
     }
     // Android passes the wallpaper offsets on to our live wallpaper.
@@ -252,7 +253,7 @@ fun HomeScreen(
         val wallpapers = WallpaperManager.getInstance(view.context)
         snapshotFlow {
             val last = pager.pageCount - 1
-            val offset = if (last <= 0) 0.5f else ((pager.currentPage + pager.currentPageOffsetFraction) / last).coerceIn(0f, 1f)
+            val offset = if (last <= 0 || !LauncherStyle.parallax) 0.5f else ((pager.currentPage + pager.currentPageOffsetFraction) / last).coerceIn(0f, 1f)
             // A live wallpaper just picked starts out centered.
             offset to runtime.themes.liveWallpaperActive
         }.collect { (offset, live) ->
@@ -377,6 +378,8 @@ fun HomeScreen(
                     bottom = bars.getBottom(density) + if (side != null) 0 else barRoom.roundToPx(),
                 )
             }
+        val doubleTapChoice = runtime.gestures.doubleTap
+        val doubleTap = remember(runtime, state, doubleTapChoice) { runtime.doubleTapAction(state) { state.show(SettingsPage.Gestures) } }
         LeftToRight {
         HomeGrid(
             pager = pager,
@@ -453,7 +456,7 @@ fun HomeScreen(
             side = side,
             per = per,
             onLongPressEmpty = { state.homeMenuOpen = true },
-            onDoubleTap = runtime.doubleTapAction(state) { state.show(SettingsPage.Gestures) },
+            onDoubleTap = doubleTap,
             feed = { page ->
                 val agent = runtime.agents.default?.name
                 LauncherDirection {

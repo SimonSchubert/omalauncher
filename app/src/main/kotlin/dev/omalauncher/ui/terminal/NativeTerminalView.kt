@@ -113,6 +113,12 @@ class NativeTerminalView(
 
     var onTap: () -> Unit = {}
 
+    internal var onFirstContent: () -> Unit = {}
+
+    internal var onInput: () -> Unit = {}
+
+    private var hadContent = false
+
     var cellWidth = 1
         private set
     var cellHeight = 1
@@ -210,6 +216,7 @@ class NativeTerminalView(
         val bg = if (cells.cols > 0) cells.defaultBg else colors.background
         canvas.drawColor(bg)
         if (cells.cols == 0) return
+        if (read && !cells.blank) firstContent()
         val hardware = canvas.isHardwareAccelerated
         if (rowNodes.size != cells.rows) newGrid()
         if (read && hardware && cells.scrolled != 0) scrollNodes(cells.scrolled)
@@ -450,6 +457,12 @@ class NativeTerminalView(
         c.withScale(span / w, 1f, left, baseline) { drawText(text, left, baseline, paint) }
     }
 
+    private fun firstContent() {
+        if (hadContent) return
+        hadContent = true
+        onFirstContent()
+    }
+
     private fun cellLeft(col: Int) = padPx + col * cellWidth.toFloat()
 
     private fun cellTop(row: Int) = padPx + row * cellHeight.toFloat()
@@ -457,6 +470,7 @@ class NativeTerminalView(
     private fun drawCursor(canvas: Canvas) {
         val x = cells.cursorX
         val y = cells.cursorY
+        if (session?.hasOutput != true) return
         if (!cells.cursorVisible || x < 0 || y < 0 || x >= cells.cols || y >= cells.rows || composingText.isNotEmpty()) return
         val col = if (cells.cursorWideTail && x > 0) x - 1 else x
         val i = cells.index(col, y)
@@ -655,6 +669,7 @@ class NativeTerminalView(
         when (val a = keys.key(s.vt, code, pressed)) {
             is TerminalKeyboard.Action.Send -> {
                 if (selection != null) clearSelection()
+                onInput()
                 s.send(a.bytes)
                 toBottom()
             }
@@ -666,12 +681,14 @@ class NativeTerminalView(
 
     override fun typeCodePoint(cp: Int) {
         val s = session ?: return
+        onInput()
         s.type(String(Character.toChars(cp)))
         toBottom()
     }
 
     override fun paste(text: String) {
         val s = session ?: return
+        onInput()
         s.paste(text)
         toBottom()
     }

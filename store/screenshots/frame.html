@@ -1,94 +1,129 @@
 <!doctype html>
 <!-- Play Store screenshots. Rendered one slide at a time by scripts/render-screenshots.sh (frame.html?s=N).
-     Each is a capture from scripts/store-captures.sh (1080x2400), scaled down under a caption. -->
+     Each is a capture from scripts/store-captures.sh (1080x2400) in a phone, under a caption, on a backdrop made
+     from its theme: the wallpaper in backgrounds/, or for manga, halftone paper. -->
 <html>
 <head>
 <meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Noto+Sans+SC:wght@800&family=Noto+Sans+JP:wght@800&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;800&family=Noto+Sans+SC:wght@800&family=Noto+Sans+JP:wght@800&display=block" rel="stylesheet">
 <style>
   * { margin: 0; box-sizing: border-box; }
   html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
   .slide { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: 'JetBrains Mono', monospace; }
-  /* The backdrop is the shot's own top row drawn tall, so it has the screen's colors, softened so a single bright
-     pixel in that row doesn't become a line down the slide. It overhangs the slide so the blur has no faded edge. */
-  .band { position: absolute; inset: -80px; background-repeat: no-repeat; filter: blur(40px);
-          background-position: top left; background-size: 1240px 1920000px; }
-  .band::after { content: ''; position: absolute; inset: 0; background: var(--veil); }
-  .caption { position: absolute; z-index: 1; left: 64px; right: 64px; top: 0; height: 240px; display: flex; align-items: center; justify-content: center;
-             text-align: center; color: var(--ink);
-             font-size: 66px; font-weight: 800; line-height: 1.1; letter-spacing: -2px; }
-  .caption em { font-style: normal; color: var(--accent); }
+  /* It overhangs the slide so a blurred backdrop has no faded edge. */
+  .bg { position: absolute; inset: -60px; background-size: cover; background-position: center; }
+  .caption { position: absolute; z-index: 3; left: 60px; right: 60px; top: 70px; height: 250px; text-align: center;
+             display: flex; flex-direction: column; align-items: center; }
+  .kicker { display: inline-flex; align-items: center; gap: 14px; padding: 10px 22px 10px 16px; border-radius: 999px;
+            font-size: 26px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; }
+  .sw { display: inline-flex; gap: 5px; }
+  .sw i { width: 18px; height: 18px; border-radius: 50%; display: block; }
+  h1 { margin-top: 24px; font-size: 76px; font-weight: 800; line-height: 1.07; letter-spacing: -3px; text-wrap: balance; }
+  h1 em { font-style: normal; }
   /* JetBrains Mono has no Chinese or Japanese; its letter-spacing would squeeze the characters together. */
-  :lang(zh) .caption { font-family: 'JetBrains Mono', 'Noto Sans SC', sans-serif; letter-spacing: 0; }
-  :lang(ja) .caption { font-family: 'JetBrains Mono', 'Noto Sans JP', sans-serif; letter-spacing: 0; }
-  /* 20:9, a phone's screen shape, with a phone's round corners. */
-  .shot { position: absolute; top: 240px; left: 171px; display: block; width: 738px; height: 1640px;
-          border-radius: 56px; box-shadow: 0 0 0 2px rgba(255,255,255,0.10), 0 24px 64px rgba(0,0,0,0.45); }
+  :lang(zh) h1 { font-family: 'JetBrains Mono', 'Noto Sans SC', sans-serif; letter-spacing: 0; }
+  :lang(ja) h1 { font-family: 'JetBrains Mono', 'Noto Sans JP', sans-serif; letter-spacing: 0; word-break: auto-phrase; }
+
+  .phone { position: absolute; z-index: 2; left: 50%; top: 340px; transform: translateX(-50%);
+           width: 712px; height: 1544px; padding: 16px; border-radius: 76px; background: #0b0b0d; }
+  .phone::before { content: ''; position: absolute; inset: 0; border-radius: 76px; pointer-events: none;
+                   box-shadow: inset 0 0 0 2px rgba(255,255,255,0.16), inset 0 0 0 5px #000; }
+  .screen { position: relative; width: 680px; height: 1512px; border-radius: 62px; overflow: hidden; background: #000; }
+  .screen img { width: 100%; height: 100%; display: block; }
+  .punch { position: absolute; top: 22px; left: 50%; width: 26px; height: 26px; margin-left: -13px; border-radius: 50%; background: #050505; }
+  .float { position: absolute; z-index: 4; border-radius: 10px; }
 </style>
 </head>
 <body>
 <div id="root"></div>
 <script>
-// ink and accent come from each theme's colors (app/src/main/assets/themes/<theme>.toml); veil evens out the
-// backdrop under the caption where the top of the wallpaper is busy. ?l= picks the language: captures from raw/<l>/
-// and the caption in it.
+// Colors from each theme (app/src/main/assets/themes/<theme>.toml, or the GitHub theme's colors.toml). em styles the
+// caption's highlighted words; kicker is the theme's name, sw its palette.
+const wave = color => `<span style="display:flex;gap:9px;align-items:center">${[26, 48, 74, 48, 26, 40, 64, 36, 22]
+  .map(h => `<i style="display:block;width:10px;height:${h}px;border-radius:5px;background:${color}"></i>`).join('')}</span>`;
 const SLIDES = [
-  { shot: '1-home', ink: '#e4eff7', accent: '#ff503e', veil: 'rgba(7,11,18,0.30)' },
-  { shot: '2-manga', ink: '#fffcf0', accent: '#4385be', veil: 'rgba(16,15,15,0.82)' },
-  { shot: '3-voice', ink: '#dcd7ba', accent: '#98bb6c', veil: 'transparent' },
-  { shot: '4-linux', ink: '#bebebe', accent: '#e68e0d', veil: 'transparent' },
-  { shot: '5-live', ink: '#C1C497', accent: '#509475', veil: 'rgba(17,28,24,0.30)' },
-  { shot: '6-light', ink: '#4c4f69', accent: '#1e66f5', veil: 'rgba(239,241,245,0.25)' },
-  { shot: '7-store', ink: '#d4be98', accent: '#7daea3', veil: 'transparent' },
-  { shot: '8-style', ink: '#e6d9db', accent: '#f38d70', veil: 'transparent' },
+  { shot: '1-manga', kicker: 'manga', ink: '#100f0f', sw: ['#100f0f', '#fffcf0', '#d14d41', '#4385be'],
+    kickerStyle: 'background:#100f0f;color:#fffcf0',
+    em: 'background:linear-gradient(transparent 58%,#f6c445 58% 92%,transparent 92%);padding:0 6px',
+    bg: `background-color:#fffcf0;background-image:
+      radial-gradient(circle at 50% 62%, rgba(255,252,240,0) 30%, #fffcf0 78%),
+      repeating-conic-gradient(from 0deg at 50% 62%, rgba(16,15,15,0.10) 0deg 1.2deg, transparent 1.2deg 6deg),
+      radial-gradient(rgba(16,15,15,0.16) 3px, transparent 3.5px);
+      background-size: auto, auto, 22px 22px;`,
+    phone: '14px 14px 0 #100f0f' },
+  { shot: '2-aetheria', kicker: 'aetheria', ink: '#fff', sw: ['#BE3F50', '#14B9B5', '#FF7F41', '#9147a8', '#c8e967'],
+    kickerStyle: 'background:rgba(14,9,29,0.7);color:#14B9B5;box-shadow:inset 0 0 0 2px #BE3F50', em: 'color:#14B9B5',
+    bg: `background-image:linear-gradient(180deg, rgba(14,9,29,0.55) 0%, rgba(14,9,29,0.15) 40%, rgba(14,9,29,0.6) 100%), url(backgrounds/aetheria.jpg); filter: blur(18px) saturate(1.2);`,
+    phone: '0 0 0 2px rgba(190,63,80,0.5), 0 30px 90px rgba(190,63,80,0.45)' },
+  { shot: '3-redshift', kicker: 'redshift', ink: '#ead6b3', sw: ['#c43a2c', '#ead6b3', '#d3ac77', '#a38a68', '#121110'],
+    kickerStyle: 'background:rgba(18,17,16,0.85);color:#ead6b3;box-shadow:inset 0 0 0 2px #c43a2c', em: 'color:#c43a2c',
+    bg: `background-image:linear-gradient(180deg, rgba(18,17,16,0.95) 0%, rgba(18,17,16,0.5) 24%, rgba(18,17,16,0) 50%, rgba(18,17,16,0.55) 100%), url(backgrounds/redshift.jpg); background-position:center 70%;`,
+    phone: '0 0 0 2px rgba(196,58,44,0.55), 0 30px 100px rgba(196,58,44,0.35)' },
+  { shot: '4-agents', kicker: 'tokyo night', ink: '#c0caf5', sw: ['#7aa2f7', '#bb9af7', '#9ece6a', '#e0af68', '#f7768e'],
+    kickerStyle: 'background:rgba(26,27,38,0.85);color:#7aa2f7;box-shadow:inset 0 0 0 2px #414868', em: 'color:#7aa2f7',
+    bg: `background-image:linear-gradient(180deg, rgba(26,27,38,0.92) 0%, rgba(26,27,38,0.55) 22%, rgba(26,27,38,0.2) 60%, rgba(26,27,38,0.7) 100%), url(backgrounds/tokyo-night.jpg); background-position: 30% center;`,
+    phone: '0 0 0 2px rgba(122,162,247,0.45), 0 30px 90px rgba(0,0,0,0.6)',
+    float: `<img class="float" src="float-claude-rings.png" style="right:26px;top:1270px;width:300px;transform:rotate(4deg);box-shadow:0 24px 60px rgba(0,0,0,0.6), 0 0 0 3px #7aa2f7">` },
+  { shot: '5-vantablack', kicker: 'vantablack', ink: '#fff', sw: ['#000', '#505050', '#8d8d8d', '#cecece', '#fff'],
+    kickerStyle: 'background:#0d0d0d;color:#ececec;box-shadow:inset 0 0 0 2px #2a2a2a', em: 'color:#7a7a7a',
+    bg: `background-image:radial-gradient(ellipse at 50% 70%, rgba(0,0,0,0) 0%, #000 75%), url(backgrounds/vantablack.jpg);`,
+    phone: '0 0 0 2px #1c1c1c, 0 40px 120px rgba(255,255,255,0.07)' },
+  { shot: '6-voice', kicker: 'kanagawa', ink: '#dcd7ba', sw: ['#98bb6c', '#7e9cd8', '#dcd7ba', '#c34043', '#1f1f28'],
+    kickerStyle: 'background:rgba(31,31,40,0.9);color:#dcd7ba;box-shadow:inset 0 0 0 2px #98bb6c', em: 'color:#98bb6c',
+    bg: `background-image:linear-gradient(180deg, rgba(31,31,40,0.94) 0%, rgba(31,31,40,0.7) 16%, rgba(31,31,40,0.15) 40%, rgba(31,31,40,0.6) 100%), url(backgrounds/kanagawa.jpg); background-position: 20% center;`,
+    phone: '0 0 0 2px rgba(152,187,108,0.5), 0 30px 90px rgba(0,0,0,0.55)',
+    float: `<div class="float" style="right:40px;top:640px;padding:30px 36px;background:#2a2a37;border-radius:999px;box-shadow:0 24px 60px rgba(0,0,0,0.55),0 0 0 3px #98bb6c;transform:rotate(3deg)">${wave('#98bb6c')}</div>` },
+  { shot: '7-linux', kicker: 'matte black', ink: '#eaeaea', sw: ['#e68e0d', '#bebebe', '#8a8a8d', '#d35f5f', '#121212'],
+    kickerStyle: 'background:rgba(18,18,18,0.9);color:#e68e0d;box-shadow:inset 0 0 0 2px #333', em: 'color:#e68e0d',
+    bg: `background-image:linear-gradient(180deg, rgba(18,18,18,0.85) 0%, rgba(18,18,18,0.3) 30%, rgba(18,18,18,0.2) 60%, rgba(18,18,18,0.8) 100%), url(backgrounds/matte-black.jpg);`,
+    phone: '0 0 0 2px rgba(230,142,13,0.45), 0 30px 100px rgba(230,142,13,0.25)',
+    float: `<div class="float" style="right:24px;top:1530px;width:470px;padding:24px 28px;background:#121212;color:#bebebe;font-size:25px;line-height:1.5;border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,0.7),0 0 0 3px #e68e0d;transform:rotate(3deg)">
+      <span style="color:#e68e0d">~ ❯</span> sudo pacman -S neovim<br>
+      <span style="color:#8a8a8d">:: Proceed with installation?</span> Y<br>
+      neovim <span style="color:#e68e0d">[########]</span> 100%<br>
+      <span style="color:#e68e0d">~ ❯</span> nvim<span style="background:#e68e0d;color:#121212">&nbsp;</span></div>` },
+  { shot: '8-store', kicker: 'gruvbox', ink: '#d4be98', sw: ['#7daea3', '#a9b665', '#d8a657', '#ea6962', '#d4be98'],
+    kickerStyle: 'background:rgba(40,40,40,0.9);color:#7daea3;box-shadow:inset 0 0 0 2px #504945', em: 'color:#7daea3',
+    bg: `background-image:linear-gradient(180deg, rgba(40,40,40,0.85) 0%, rgba(40,40,40,0.35) 28%, rgba(40,40,40,0.25) 60%, rgba(40,40,40,0.8) 100%), url(backgrounds/gruvbox.jpg);`,
+    phone: '0 0 0 2px rgba(125,174,163,0.45), 0 30px 90px rgba(0,0,0,0.55)',
+    float: `<img class="float" src="float-today.png" style="right:22px;top:1440px;width:290px;transform:rotate(4deg);box-shadow:0 24px 60px rgba(0,0,0,0.6), 0 0 0 3px #7daea3">` },
 ];
 const TITLES = {
-  en: ['Arch Linux on <em>your phone</em>', 'Your home, <em>any style</em>', 'Talk to your <em>coding agent</em>',
-       'A real <em>terminal</em>', 'Widgets that <em>move</em>', '22 themes, <em>one tap</em>', 'A <em>widget store</em>',
-       'Make it <em>yours</em>'],
-  de: ['Arch Linux auf <em>deinem Smartphone</em>', 'Dein Startbildschirm, <em>jeder Stil</em>',
-       'Sprich mit deinem <em>Coding-Agent</em>', 'Ein echtes <em>Terminal</em>', 'Widgets, die sich <em>bewegen</em>',
-       '22 Themes, <em>ein Tipp</em>', 'Ein <em>Widget-Store</em>', 'Mach es zu <em>deinem</em>'],
-  es: ['Arch Linux en <em>tu teléfono</em>', 'Tu inicio, <em>en cualquier estilo</em>',
-       'Habla con tu <em>agente de programación</em>', 'Una <em>terminal</em> de verdad', 'Widgets que <em>se mueven</em>',
-       '22 temas, <em>un toque</em>', 'Una <em>tienda de widgets</em>', 'Hazlo <em>tuyo</em>'],
-  pt: ['Arch Linux no <em>seu celular</em>', 'Sua tela inicial, <em>qualquer estilo</em>',
-       'Fale com seu <em>agente de programação</em>', 'Um <em>terminal</em> de verdade', 'Widgets que <em>se mexem</em>',
-       '22 temas, <em>um toque</em>', 'Uma <em>loja de widgets</em>', 'Deixe do <em>seu jeito</em>'],
-  id: ['Arch Linux di <em>HP-mu</em>', 'Layar utama, <em>gaya apa pun</em>', 'Ngobrol dengan <em>agen coding</em>',
-       '<em>Terminal</em> sungguhan', 'Widget yang <em>bergerak</em>', '22 tema, <em>sekali ketuk</em>', '<em>Toko widget</em>',
-       'Buat jadi <em>milikmu</em>'],
-  zh: ['手机上的 <em>Arch Linux</em>', '主屏幕，<em>百变风格</em>', '和 <em>编程智能体</em> 对话', '真正的 <em>终端</em>',
-       '会 <em>动</em> 的小组件', '22 款主题，<em>一键切换</em>', '<em>小组件商店</em>', '打造 <em>你的</em> 风格'],
-  ru: ['Arch Linux на <em>телефоне</em>', 'Ваш экран, <em>любой стиль</em>', 'Говорите с <em>ИИ-агентом</em>',
-       'Настоящий <em>терминал</em>', 'Виджеты, которые <em>двигаются</em>', '22 темы, <em>одно касание</em>',
-       '<em>Магазин виджетов</em>', 'Настройте <em>под себя</em>'],
-  ja: ['スマホで <em>Arch Linux</em>', 'ホームを <em>好みのスタイルに</em>', '<em>コーディングエージェント</em><br>と話そう',
-       '本物の <em>ターミナル</em>', '<em>動く</em> ウィジェット', '22 のテーマを <em>ワンタップで</em>', '<em>ウィジェットストア</em>',
-       '<em>自分だけ</em> の画面に'],
-  uk: ['Arch Linux на <em>телефоні</em>', 'Екран у <em>будь-якому стилі</em>', 'Говоріть з <em>ШІ-агентом</em>',
-       'Справжній <em>термінал</em>', 'Віджети, що <em>рухаються</em>', '22 теми, <em>один дотик</em>',
-       '<em>Магазин віджетів</em>', 'Налаштуйте <em>під себе</em>'],
-  tr: ['<em>Telefonunda</em> Arch Linux', 'Ana ekranın, <em>her tarzda</em>', '<em>Kodlama ajanınla</em> konuş',
-       'Gerçek bir <em>terminal</em>', '<em>Hareket eden</em> widget’lar', '22 tema, <em>tek dokunuş</em>',
-       'Bir <em>widget mağazası</em>', '<em>Kendine göre</em> ayarla'],
-  it: ['Arch Linux sul <em>tuo telefono</em>', 'La tua home, <em>in ogni stile</em>',
-       'Parla con il tuo <em>agente di programmazione</em>', 'Un vero <em>terminale</em>', 'Widget che <em>si muovono</em>',
-       '22 temi, <em>un tocco</em>', 'Uno <em>store di widget</em>', 'Rendilo <em>tuo</em>'],
+  en: ['Your home screen, <em>drawn like a manga</em>', 'Arch Linux <em>on&nbsp;your&nbsp;home&nbsp;screen</em>', 'Ready for <em>liftoff</em>', 'Your coding agents, <em>one glance away</em>', 'Pure black. <em>Nothing else.</em>', 'Just <em>say</em> what you want built', 'A real <em>terminal</em>, a real Arch Linux', '500+ widgets, <em>one tap away</em>'],
+  de: ['Dein Startbildschirm, <em>gezeichnet wie ein Manga</em>', 'Arch Linux <em>auf deinem Startbildschirm</em>', 'Bereit zum <em>Abheben</em>', 'Deine Coding-Agents, <em>immer im Blick</em>', 'Tiefschwarz. <em>Sonst nichts.</em>', '<em>Sag</em> einfach, was du bauen willst', 'Ein echtes <em>Terminal</em>, ein echtes Arch Linux', '500+ Widgets, <em>ein Tipp entfernt</em>'],
+  es: ['Tu pantalla de inicio, <em>dibujada como un manga</em>', 'Arch Linux <em>en tu pantalla de inicio</em>', 'Listo para el <em>despegue</em>', 'Tus agentes de programación, <em>de un vistazo</em>', 'Negro puro. <em>Nada más.</em>', 'Solo <em>di</em> lo que quieres crear', 'Una <em>terminal</em> de verdad, un Arch Linux de verdad', 'Más de 500 widgets, <em>a un toque</em>'],
+  pt: ['Sua tela inicial, <em>desenhada como um mangá</em>', 'Arch Linux <em>na sua tela inicial</em>', 'Pronto para <em>decolar</em>', 'Seus agentes de programação, <em>num relance</em>', 'Preto puro. <em>Nada mais.</em>', 'É só <em>dizer</em> o que você quer criar', 'Um <em>terminal</em> de verdade, um Arch Linux de verdade', 'Mais de 500 widgets, <em>a um toque</em>'],
+  id: ['Layar utama, <em>digambar ala manga</em>', 'Arch Linux <em>di layar utama</em>', 'Siap <em>meluncur</em>', 'Agen coding-mu, <em>sekali lirik</em>', 'Hitam pekat. <em>Itu saja.</em>', 'Cukup <em>ucapkan</em> yang ingin kamu buat', '<em>Terminal</em> sungguhan, Arch Linux sungguhan', '500+ widget, <em>sekali ketuk</em>'],
+  zh: ['主屏幕，<em>画成漫画</em>', '<em>主屏幕上</em>的 Arch Linux', '准备<em>发射</em>', '你的编程智能体，<em>一眼掌握</em>', '纯黑。<em>别无其他。</em>', '<em>说出</em>你想做的', '真正的<em>终端</em>，真正的 Arch Linux', '500+ 小组件，<em>一键添加</em>'],
+  ru: ['Ваш экран <em>в стиле манги</em>', 'Arch Linux <em>на главном экране</em>', 'Готовы к <em>старту</em>', 'Ваши ИИ-агенты <em>всегда на виду</em>', 'Чистый чёрный. <em>Ничего лишнего.</em>', 'Просто <em>скажите</em>, что создать', 'Настоящий <em>терминал</em>, настоящий Arch Linux', '500+ виджетов <em>в одно касание</em>'],
+  ja: ['ホーム画面を<em>マンガのように</em>', '<em>ホーム画面に</em> Arch Linux', '<em>発射</em>準備完了', 'コーディングエージェントが<em>ひと目でわかる</em>', '漆黒。<em>それだけ。</em>', '作りたいものを<em>話すだけ</em>', '本物の<em>ターミナル</em>、本物の Arch Linux', '500 以上のウィジェットを<em>ワンタップで</em>'],
+  uk: ['Ваш екран <em>у стилі манґи</em>', 'Arch Linux <em>на головному екрані</em>', 'Готові до <em>старту</em>', 'Ваші ШІ-агенти <em>завжди на виду</em>', 'Чистий чорний. <em>Нічого зайвого.</em>', 'Просто <em>скажіть</em>, що створити', 'Справжній <em>термінал</em>, справжній Arch Linux', '500+ віджетів <em>в один дотик</em>'],
+  tr: ['Ana ekranın, <em>manga gibi çizilmiş</em>', 'Arch Linux <em>ana ekranında</em>', '<em>Kalkışa</em> hazır', 'Kodlama ajanların <em>bir bakışta</em>', 'Kapkara. <em>Başka hiçbir şey.</em>', 'Ne istediğini <em>söylemen</em> yeter', 'Gerçek bir <em>terminal</em>, gerçek bir Arch Linux', '500+ widget, <em>tek dokunuşla</em>'],
+  it: ['La tua home, <em>disegnata come un manga</em>', 'Arch Linux <em>sulla tua home</em>', 'Pronti al <em>decollo</em>', 'I tuoi agenti di programmazione, <em>a colpo d’occhio</em>', 'Nero puro. <em>Nient’altro.</em>', 'Basta <em>dire</em> cosa vuoi creare', 'Un vero <em>terminale</em>, un vero Arch Linux', 'Oltre 500 widget, <em>a un tocco</em>'],
 };
 const params = new URLSearchParams(location.search);
 const n = +(params.get('s') || 1);
 const l = params.get('l') || 'en';
 const s = SLIDES[n - 1];
-const img = `raw/${l}/${s.shot}.png`;
 document.documentElement.lang = l;
 document.getElementById('root').innerHTML = `
-  <div class="slide" style="--ink:${s.ink};--accent:${s.accent};--veil:${s.veil}">
-    <div class="band" style="background-image:url(${img})"></div>
-    <div class="caption"><span>${TITLES[l][n - 1]}</span></div>
-    <img class="shot" src="${img}">
+  <div class="slide">
+    <div class="bg" style="${s.bg}"></div>
+    <div class="caption" style="color:${s.ink}">
+      <span class="kicker" style="${s.kickerStyle}"><span class="sw">${s.sw.map(c => `<i style="background:${c}"></i>`).join('')}</span>${s.kicker}</span>
+      <h1>${TITLES[l][n - 1].replace(/<em>/g, `<em style="${s.em}">`)}</h1>
+    </div>
+    <div class="phone" style="box-shadow:${s.phone}">
+      <div class="screen"><img src="raw/${l}/${s.shot}.png"><div class="punch"></div></div>
+    </div>
+    ${s.float || ''}
   </div>`;
-document.title = String(SLIDES.length);
+// Two lines fit between the kicker and the phone; a longer caption gets smaller until it does.
+const h1 = document.querySelector('h1');
+document.fonts.ready.then(() => {
+  for (let size = 76; h1.offsetHeight > 172 && size > 44; size -= 2) h1.style.fontSize = `${size}px`;
+  document.title = String(SLIDES.length);
+});
 </script>
 </body>
 </html>

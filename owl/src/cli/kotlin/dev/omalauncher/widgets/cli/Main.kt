@@ -18,11 +18,13 @@ private const val USAGE = """owl: the widget language checker
   owl review <repo> <path>... [--base <dir>]
                                        marketplace rules for widgets/<author>/<name>/widget.owl,
                                        faces/<author>/<name>/face.owl (and its page-2.owl, ...) and
-                                       apps/<author>/<name>/app.owl, Markdown on stdout; --base holds
-                                       the main-branch copies
+                                       apps/<author>/<name>/app.owl and panels/<author>/<name>/panel.owl,
+                                       Markdown on stdout; --base holds the main-branch copies
   owl programs <file.owl>...           programs and packages, one "<kind> <name>" per line
-  owl index <repo> [--faces|--apps]    write index.json for every reviewed widget in <repo>/widgets,
-                                       or with --faces faces.json for <repo>/faces, with --apps apps.json for <repo>/apps
+  owl index <repo> [--faces|--apps|--panels]
+                                       write index.json for every reviewed widget in <repo>/widgets,
+                                       or with --faces faces.json for <repo>/faces, with --apps apps.json for <repo>/apps,
+                                       with --panels panels.json for <repo>/panels
 """
 
 fun main(args: Array<String>) {
@@ -123,11 +125,12 @@ private fun programs(files: List<String>): Int {
     return 0
 }
 
-/** faces.json and apps.json are catalogs of their own, which launchers from before faces or apps never read. */
+/** faces.json, apps.json and panels.json are catalogs of their own, which launchers from before them never read. */
 private fun index(args: List<String>): Int {
     val kind =
         when {
             "--apps" in args -> OwlKind.App
+            "--panels" in args -> OwlKind.Panel
             "--faces" in args -> OwlKind.Face
             else -> OwlKind.Widget
         }
@@ -138,7 +141,7 @@ private fun index(args: List<String>): Int {
         if (kind == OwlKind.App) File(repo, "widgets").listFiles().orEmpty().flatMap { a -> a.listFiles().orEmpty().map { "${a.name}/${it.name}" } }.toSet() else emptySet()
     // tools/rank.py's ratings, each kind among its own, one set per model in rankings/<model>/.
     // Claude's file is the published order and the elo/stars fields.
-    val rankFile = when (kind) { OwlKind.App -> "rank-apps.txt"; OwlKind.Face -> "rank-faces.txt"; else -> "rank.txt" }
+    val rankFile = when (kind) { OwlKind.App -> "rank-apps.txt"; OwlKind.Face -> "rank-faces.txt"; OwlKind.Panel -> "rank-panels.txt"; else -> "rank.txt" }
     val models = rankings(repo, rankFile)
     val elos = models[Catalog.DEFAULT_RANKING].orEmpty()
     val entries =

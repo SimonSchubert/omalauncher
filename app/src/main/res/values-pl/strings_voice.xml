@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="voice_listening">słucham · dotknij, by wysłać</string>
+    <string name="voice_listening_working">słucham · agent wciąż pracuje</string>
+    <!-- Under the orb right after a tap, while on-device speech recognition loads: what's said is kept. -->
+    <string name="voice_listening_preparing">przygotowuję się · możesz już mówić</string>
+    <string name="voice_starting">uruchamianie</string>
+    <!-- Under the orb while an agent waits for an OK; %1$s is the time it has been working, like 0:12. -->
+    <string name="voice_needs_ok">czeka na twoją zgodę · %1$s</string>
+    <string name="voice_working">pracuje · %1$s</string>
+    <!-- Under the orb while a reply is read aloud: a tap talks over it. -->
+    <string name="voice_tap_over">dotknij, by przerwać</string>
+    <string name="voice_tap">dotknij, by mówić</string>
+    <!-- A toggle: every question the agent asks is answered yes. -->
+    <string name="voice_allow_all">zezwalaj na wszystko</string>
+    <!-- Starts a new conversation; the last one can be resumed. -->
+    <string name="voice_new">nowa</string>
+    <!-- Brings back the last conversation. -->
+    <string name="voice_resume">wznów</string>
+    <string name="voice_no_speech">Głos potrzebuje rozpoznawania mowy, a ten telefon go nie ma. Zainstaluj je, np. Rozpoznawanie i synteza mowy od Google, i wybierz je w ustawieniach wprowadzania głosowego Androida. Albo pisz.</string>
+    <string name="voice_input_settings">wprowadzanie głosowe</string>
+    <!-- Switches from talking to typing. -->
+    <string name="voice_type">pisz</string>
+    <string name="voice_no_agent">Głos rozmawia z agentem kodującym w Linuksie. Zainstaluj go, żeby porozmawiać.</string>
+    <string name="voice_agents">agenci</string>
+    <string name="voice_log_in">zaloguj się</string>
+    <string name="voice_thinking">myśli</string>
+    <plurals name="voice_steps">
+        <item quantity="one">%1$d krok</item>
+        <item quantity="few">%1$d kroki</item>
+        <item quantity="many">%1$d kroków</item>
+        <item quantity="other">%1$d kroku</item>
+    </plurals>
+    <!-- The text field's hint; %1$s is the agent, like Claude Code. -->
+    <string name="voice_message">wiadomość do: %1$s</string>
+    <string name="voice_answer_hint">tak, nie lub co zrobić zamiast tego</string>
+    <string name="voice_send">wyślij</string>
+    <string name="voice_erase">wymaż to, co powiedziano</string>
+    <string name="voice_stop">zatrzymaj</string>
+    <!-- The approval card; %1$s is the agent, %2$s what it wants to do (a voice_do_ phrase, like "run a command"). -->
+    <string name="voice_wants">%1$s chce %2$s</string>
+    <string name="voice_allow">zezwól</string>
+    <string name="voice_always">zawsze</string>
+    <string name="voice_deny">odmów</string>
+    <string name="voice_or_type">albo wpisz: tak, nie lub co zrobić zamiast tego</string>
+    <string name="voice_or_say">albo dotknij kuli i powiedz: tak, nie lub co zrobić zamiast tego</string>
+    <!-- Under a picture shown whole. -->
+    <string name="voice_tap_close">dotknij, by zamknąć</string>
+    <!-- Steps of a task, shown as they happen. %1$s is a command's description or the command. -->
+    <string name="voice_step_run">uruchamianie: %1$s</string>
+    <!-- %1$s is a file name or a web site. -->
+    <string name="voice_step_read">czytanie: %1$s</string>
+    <string name="voice_step_write">zapisywanie: %1$s</string>
+    <string name="voice_step_edit">edycja: %1$s</string>
+    <string name="voice_step_delete">usuwanie: %1$s</string>
+    <string name="voice_step_search">wyszukiwanie: %1$s</string>
+    <string name="voice_step_web">wyszukiwanie w sieci: %1$s</string>
+    <string name="voice_step_subtask">podzadanie: %1$s</string>
+    <string name="voice_step_plan">planowanie</string>
+    <!-- A step whose tool has no name. -->
+    <string name="voice_step_tool">narzędzie</string>
+    <!-- What the agent wants to do, in "%1$s wants to %2$s" (voice_wants, voice_say_wants): an infinitive phrase. -->
+    <string name="voice_do_run">uruchomić polecenie: %1$s</string>
+    <!-- Like voice_do_run when the command itself is shown below. -->
+    <string name="voice_do_command">uruchomić polecenie</string>
+    <string name="voice_do_read">przeczytać %1$s</string>
+    <string name="voice_do_write">zapisać %1$s</string>
+    <string name="voice_do_edit">edytować %1$s</string>
+    <string name="voice_do_delete">usunąć %1$s</string>
+    <string name="voice_do_search">wyszukać: %1$s</string>
+    <string name="voice_do_web">wyszukać w sieci: %1$s</string>
+    <string name="voice_do_subtask">rozpocząć podzadanie: %1$s</string>
+    <string name="voice_do_plan">przygotować plan</string>
+    <string name="voice_do_tool">użyć narzędzia %1$s</string>
+    <string name="voice_do_tool_unknown">użyć narzędzia</string>
+    <!-- Said aloud when the agent asks to do something; %2$s is one of the voice_do_ phrases. -->
+    <string name="voice_say_wants">%1$s chce %2$s. Zezwolić?</string>
+    <!-- Said aloud while the agent works quietly. -->
+    <string name="voice_say_failed">Przepraszam, nie udało się.</string>
+    <!-- In place of the agent's name when there is none. -->
+    <string name="voice_the_agent">agent</string>
+    <!-- Notes in the conversation, lower case. -->
+    <string name="voice_note_allow_all">zezwalam na wszystko, o co prosi %1$s</string>
+    <string name="voice_note_ask_again">znowu pytam przed każdą czynnością</string>
+    <string name="voice_note_task_stopped">ostatnie zadanie zostało zatrzymane; powiedz „kontynuuj”, żeby je wznowić</string>
+    <string name="voice_note_cant_continue">nie udało się kontynuować ostatniej rozmowy; to jest nowa</string>
+    <string name="voice_cant_start">%1$s nie uruchomił się: %2$s</string>
+    <string name="voice_restarted">%1$s zatrzymał się i został uruchomiony ponownie; zapytaj jeszcze raz</string>
+    <!-- %2$s is what the agent printed last, in its own words. -->
+    <string name="voice_stopped">%1$s zatrzymał się: %2$s</string>
+    <string name="voice_nothing_to_say">%1$s nie miał nic do powiedzenia</string>
+    <string name="voice_no_answer">%1$s jeszcze nie odpowiedział; może wyczerpał limit albo nie jest zalogowany</string>
+    <string name="voice_quiet">%1$s milczy od dwóch minut; zatrzymaj go, jeśli się zawiesił</string>
+    <string name="voice_offline">brak internetu: %1$s nie odpowie, dopóki telefon nie będzie online</string>
+    <!-- When the agent gave no reason for a failure. -->
+    <string name="voice_failed">niepowodzenie</string>
+    <!-- %1$s is the agent's error, like a network error. -->
+    <string name="voice_retrying">ponawiam: %1$s</string>
+    <!-- The voice settings: the chip in the top row and the dialog it opens. -->
+    <string name="voice_voice">głos</string>
+    <string name="voice_language">język</string>
+    <!-- The language picked in the launcher, which Voice uses unless another is picked; %1$s is its name. -->
+    <string name="voice_language_launcher">domyślny (%1$s)</string>
+    <string name="voice_default">domyślny</string>
+    <string name="voice_default_named">domyślny (%1$s)</string>
+    <!-- After a voice that needs the internet. -->
+    <string name="voice_online">online</string>
+    <string name="voice_speed">szybkość</string>
+    <string name="voice_tts_settings">ustawienia zamiany tekstu na mowę</string>
+    <string name="voice_no_voice">Na tym telefonie nie ma jeszcze głosu w tym języku (%1$s): pobierz go w ustawieniach zamiany tekstu na mowę.</string>
+    <string name="voice_sample">Tak będą brzmieć odpowiedzi.</string>
+    <!-- Speech recognition in the voice settings: the phone's recognizer, or Parakeet, downloaded on request. -->
+    <string name="voice_recognition">rozpoznawanie mowy</string>
+    <!-- Which recognizer listens: the phone's own (usually Google's), as opposed to Parakeet. -->
+    <string name="voice_recognition_phone">z telefonu</string>
+    <string name="voice_recognition_parakeet">Parakeet, na tym telefonie</string>
+    <string name="voice_parakeet_about">Parakeet rozpoznaje mowę na samym telefonie: offline, bez sygnałów dźwiękowych, w 25 językach europejskich. Do pobrania: %1$s.</string>
+    <string name="voice_parakeet_download">pobierz</string>
+    <string name="voice_parakeet_mobile_data">używasz danych komórkowych</string>
+    <!-- Download progress: %1$s and %2$s are sizes, like 312 MB of 670 MB. -->
+    <string name="voice_parakeet_progress">%1$s z %2$s</string>
+    <string name="voice_parakeet_checking">sprawdzanie pobranego pliku…</string>
+    <string name="voice_parakeet_cancel">anuluj</string>
+    <string name="voice_parakeet_delete">usuń Parakeet · %1$s</string>
+    <string name="voice_parakeet_failed">pobieranie przerwane: %1$s</string>
+    <string name="voice_parakeet_space">za mało miejsca: potrzeba jeszcze %1$s</string>
+    <string name="voice_parakeet_damaged">pobrany plik jest uszkodzony; spróbuj ponownie</string>
+    <!-- %1$s is a language name, like Japanese. -->
+    <string name="voice_parakeet_language">Parakeet nie zna tego języka (%1$s): zamiast niego słucha rozpoznawanie mowy telefonu.</string>
+    <!-- Reading aloud in the voice settings: the phone's text-to-speech, or Supertonic, downloaded on request. -->
+    <string name="voice_reading">czytanie na głos</string>
+    <string name="voice_reading_phone">zamiana tekstu na mowę z telefonu</string>
+    <string name="voice_reading_supertonic">Supertonic, na tym telefonie</string>
+    <string name="voice_supertonic_about">Supertonic czyta odpowiedzi na głos na samym telefonie: offline, naturalnymi głosami, w 31 językach. Do pobrania: %1$s.</string>
+    <string name="voice_supertonic_delete">usuń Supertonic · %1$s</string>
+    <!-- %1$s is a language name, like Chinese. -->
+    <string name="voice_supertonic_language">Supertonic nie zna tego języka (%1$s): zamiast niego czyta zamiana tekstu na mowę z telefonu.</string>
+    <!-- Supertonic's voices, numbered: female 1 to 5, male 1 to 5. -->
+    <string name="voice_female">kobiecy %1$d</string>
+    <string name="voice_male">męski %1$d</string>
+    <!-- In the voice settings: how long a pause in speech sends it to the agent; off means only a tap on the orb does. -->
+    <string name="voice_send_after">wyślij po przerwie</string>
+    <string name="voice_send_after_off">wył.</string>
+    <!-- A number of seconds, short: 2 s. -->
+    <string name="voice_seconds">%1$d s</string>
+    <!-- Under the orb while the agent waits for the answer to a question it asked; %1$s is the time it has been working. -->
+    <string name="voice_needs_answer">czeka na twoją odpowiedź · %1$s</string>
+    <string name="voice_your_answer">twoja odpowiedź</string>
+    <!-- Above a question the agent asks the user; %1$s is the agent, like Hermes. -->
+    <string name="voice_asks">%1$s pyta</string>
+    <!-- Answers the agent's question with nothing. -->
+    <string name="voice_skip">pomiń</string>
+    <string name="voice_skipped">pominięto pytanie</string>
+    <string name="voice_or_type_answer">albo wpisz własną odpowiedź</string>
+    <string name="voice_or_say_answer">albo dotknij kuli i powiedz swoją odpowiedź</string>
+    <!-- Said aloud after a question the agent asks; %1$s is its choices, separated by commas. -->
+    <string name="voice_say_choices">Do wyboru: %1$s.</string>
+    <!-- In the conversation when Voice was opened to change a widget or app; %1$s is its name. -->
+    <string name="voice_note_edit">edycja: %1$s · powiedz, co zmienić</string>
+    <!-- The button by the controls that adds a picture or what's copied to the next message, said or typed. -->
+    <string name="voice_attach">załącz zdjęcie lub schowek</string>
+    <!-- Its two choices: one from the phone's photos, or what's on the clipboard. -->
+    <string name="voice_attach_picture">zdjęcie</string>
+    <string name="voice_attach_paste">wklej</string>
+    <string name="voice_attach_failed">nie udało się załączyć tego zdjęcia</string>
+    <!-- Takes a picture or pasted text off the message before it's sent. -->
+    <string name="voice_detach">usuń</string>
+</resources>

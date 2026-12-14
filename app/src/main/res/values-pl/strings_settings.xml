@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The settings hub (ui/SettingsScreen.kt). -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="settings_title">ustawienia</string>
+
+    <string name="settings_style">styl</string>
+    <string name="settings_style_subtitle">motyw, tło, ekran główny</string>
+    <string name="settings_pages">strony</string>
+    <plurals name="settings_pages_subtitle">
+        <item quantity="one">%1$d strona · układaj, edytuj, usuwaj</item>
+        <item quantity="few">%1$d strony · układaj, edytuj, usuwaj</item>
+        <item quantity="many">%1$d stron · układaj, edytuj, usuwaj</item>
+        <item quantity="other">%1$d strony · układaj, edytuj, usuwaj</item>
+    </plurals>
+    <string name="settings_gestures">gesty</string>
+    <!-- What swiping up and down on home open: a panel's name, or nothing. -->
+    <string name="settings_gestures_subtitle">w górę: %1$s · w dół: %2$s</string>
+    <string name="settings_language">język</string>
+    <!-- Following the language the phone is set to, rather than one picked here. -->
+    <string name="settings_language_phone">język telefonu</string>
+    <string name="settings_linux">linux</string>
+    <string name="settings_linux_installed">zainstalowany · usuń</string>
+    <string name="settings_linux_stopped">zainstalowany · zatrzymany</string>
+    <!-- %2$s is the setup stage, like "download arch linux". -->
+    <string name="settings_linux_installing_percent">instalowanie %1$d%% · %2$s</string>
+    <string name="settings_linux_installing">instalowanie · %1$s</string>
+    <string name="settings_linux_failed">konfiguracja przerwana · ponów</string>
+    <string name="settings_linux_removing">usuwanie…</string>
+    <string name="settings_linux_not_installed">nie zainstalowano · zainstaluj Arch Linux dla aplikacji terminalowych i agentów</string>
+    <string name="settings_agents">agenci kodujący</string>
+    <string name="settings_agents_default">domyślny: %1$s</string>
+    <string name="settings_agents_install">zainstaluj Claude Code, OpenCode, …</string>
+    <string name="settings_needs_linux">wymaga linuksa</string>
+    <string name="settings_packages">pakiety</string>
+    <string name="settings_packages_subtitle">instaluj aplikacje i narzędzia Linuksa przez pacman i AUR</string>
+    <!-- Shown while Omalauncher isn't the default home app; tapping asks Android to make it one. -->
+    <string name="settings_home_app">domyślna aplikacja ekranu głównego</string>
+    <string name="settings_home_app_subtitle">ustaw Omalauncher jako ekran główny</string>
+    <string name="settings_local_network">sieć lokalna</string>
+    <string name="settings_local_network_subtitle">pozwól widżetom i linuksowi łączyć się z drukarką, home assistantem, …</string>
+    <string name="settings_permissions">uprawnienia</string>
+    <string name="settings_permissions_subtitle">mikrofon, lokalizacja, pliki, …</string>
+
+    <!-- The permissions screen (ui/settings/PermissionsScreen.kt). Its rows reuse settings_local_network. -->
+    <string name="permissions_title">uprawnienia</string>
+    <!-- The phone folders Linux reaches (PhoneFoldersRow, on top of this screen); Files is the app's name. -->
+    <string name="permissions_folders_title">foldery telefonu</string>
+    <string name="permissions_folders_about">foldery ze zdjęciami, pobranymi plikami i dokumentami dla linuksa: w Plikach, a dla agentów i skryptów przez omalauncher</string>
+    <!-- After permissions_folders_about, on Android 11 and newer; %1$s: where Linux sees the phone's storage, /sdcard. -->
+    <string name="permissions_folders_sdcard">to, co linux zapisze w %1$s/Download lub %1$s/Documents, widzą też inne aplikacje</string>
+    <string name="permissions_folders_add">dodaj folder</string>
+    <string name="permissions_folders_remove">usuń</string>
+    <string name="permissions_folders_cant_keep">android nie pozwolił launcherowi zachować tego folderu</string>
+    <string name="permissions_folders_no_picker">ten telefon nie ma wyboru folderów</string>
+    <string name="permissions_note">widżety i agenci mogą korzystać ze wszystkiego, co tu włączone. przełączniki należą do androida: włączenie pyta o zgodę, wyłączenie otwiera ustawienia androida</string>
+    <!-- %1$s is what uses the permission, like "the prompt bar's mic". -->
+    <string name="permissions_on">wł. · %1$s</string>
+    <string name="permissions_off">wył. · %1$s</string>
+    <string name="permissions_mic">mikrofon</string>
+    <string name="permissions_mic_uses">mikrofon paska poleceń, Głos, widżety, które słuchają</string>
+    <string name="permissions_location">lokalizacja</string>
+    <string name="permissions_location_uses">przybliżona · widżety takie jak pogoda, gdy są na ekranie · agenci przez omalauncher location</string>
+    <string name="permissions_calendar">kalendarz</string>
+    <string name="permissions_calendar_uses">twoje wydarzenia, tylko odczyt · widżety kalendarza · agenci przez omalauncher calendar</string>
+    <string name="permissions_call_log">historia połączeń</string>
+    <string name="permissions_call_log_uses">twoje połączenia i usuwanie tych, które przesuniesz · aplikacje telefonu</string>
+    <string name="permissions_sms">SMS-y</string>
+    <string name="permissions_sms_uses">twoje SMS-y i wysyłanie tych, które napiszesz · aplikacje i widżety do wiadomości</string>
+    <string name="permissions_screen_lock">blokada ekranu</string>
+    <string name="permissions_screen_lock_uses">usługa ułatwień dostępu, która tylko blokuje ekran · dwukrotne dotknięcie ekranu głównego i widżetów</string>
+    <string name="screen_lock_description">Pozwala Omalauncher zablokować ekran, gdy dwukrotnie dotkniesz ekranu głównego lub gdy poprosi o to widżet. Nie widzi żadnych zdarzeń i nie odczytuje niczego z ekranu.</string>
+    <string name="permissions_restricted_settings">dotknij ⋮ › zezwól na ustawienia z ograniczonym dostępem, potem spróbuj ponownie</string>
+    <string name="permissions_contacts">kontakty</string>
+    <string name="permissions_contacts_uses">imiona i numery, tylko odczyt · aplikacje telefonu</string>
+    <string name="permissions_phone">połączenia telefoniczne</string>
+    <string name="permissions_phone_uses">połączenia rozpoczęte z aplikacji telefonu</string>
+    <!-- Calls kept from notifications for android.calls (VoipCalls), listed while that's on; turning it off stops it and forgets them. -->
+    <string name="permissions_kept_calls">zapisane połączenia</string>
+    <string name="permissions_kept_calls_uses">whatsapp, messenger, a bez historii połączeń także połączenia telefonu, z ich powiadomień · tylko na telefonie · wyłączenie je usuwa</string>
+    <string name="permissions_bluetooth">bluetooth</string>
+    <string name="permissions_bluetooth_uses">baterie i ustawienia twoich AirPods · widżety AirPods · agenci przez omalauncher airpods</string>
+    <string name="permissions_notifications">powiadomienia</string>
+    <string name="permissions_notifications_uses">linux, gdy działa, widżety, które cię powiadamiają</string>
+    <string name="permissions_notification_access">dostęp do powiadomień</string>
+    <string name="permissions_notification_access_uses">kropki powiadomień, co jest odtwarzane i tryb nie przeszkadzać dla widżetów</string>
+
+    <string name="settings_android">ustawienia androida</string>
+    <string name="settings_android_subtitle">ustawienia systemowe telefonu</string>
+    <string name="settings_licenses">licencje</string>
+    <string name="settings_licenses_subtitle">oprogramowanie open source w Omalauncher</string>
+    <string name="settings_hall_of_fame">galeria sław</string>
+    <string name="hall_of_fame_empty">brak postów</string>
+    <string name="hall_of_fame_offline">nie udało się wczytać postów z X</string>
+    <string name="hall_of_fame_intro">wybrane ekrany główne i fajne konfiguracje od społeczności. chcesz tu swój? oznacz %1$s na X.</string>
+
+    <!-- %1$s is what the running update does, like "upgrading packages". -->
+    <string name="settings_system_updating">aktualizowanie systemu: %1$s…</string>
+    <string name="settings_system_update_failed">aktualizacja systemu nie została ukończona</string>
+    <string name="settings_retry">ponów</string>
+    <string name="settings_system_updates">aktualizacje systemu</string>
+    <string name="settings_widget_updates">widżety</string>
+    <!-- The updates box's section for a newer launcher, on Google Play (Play builds) or GitHub releases (GitHub builds). -->
+    <string name="settings_launcher_updates">launcher</string>
+    <string name="settings_launcher_update_available">nowy Omalauncher jest w Google Play</string>
+    <string name="settings_launcher_update_failed">Google Play nie zaktualizował Omalaunchera</string>
+    <!-- The running version and the newer one on GitHub releases (GitHub builds). -->
+    <string name="settings_launcher_update_github">Omalauncher %1$s → %2$s na GitHubie</string>
+    <string name="settings_update_all">aktualizuj wszystko</string>
+    <string name="settings_check">sprawdź</string>
+    <string name="settings_update">aktualizuj</string>
+    <string name="settings_updating">aktualizowanie…</string>
+    <string name="settings_checking">sprawdzanie…</string>
+    <string name="settings_not_checked">jeszcze nie sprawdzono</string>
+    <!-- %1$s is how long ago, like "5m ago". -->
+    <string name="settings_up_to_date">aktualne · sprawdzono %1$s</string>
+    <string name="settings_store_unreachable">nie udało się połączyć ze sklepem</string>
+    <!-- %1$s lists the edited widgets with their versions. -->
+    <string name="settings_updates_held">edytowane, więc nie zaktualizowane tutaj: %1$s · aktualizacja w sklepie zastąpi twoje zmiany</string>
+    <!-- Below a list cut short: how many lines are left out. -->
+    <string name="settings_more_lines" tools:ignore="PluralsCandidate">+%1$d więcej</string>
+    <string name="settings_just_now">przed chwilą</string>
+    <string name="settings_minutes_ago">%1$d min temu</string>
+    <string name="settings_hours_ago">%1$d godz. temu</string>
+    <string name="settings_days_ago">%1$d d temu</string>
+</resources>

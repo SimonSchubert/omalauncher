@@ -78,4 +78,5 @@
     <string name="home_android_widgets_empty">keine widgets gefunden</string>
     <string name="home_android_widget_configure">konfigurieren</string>
     <string name="home_android_widget_unavailable">widget nicht verfügbar</string>
+    <string name="home_clear_text">leeren</string>
 </resources>

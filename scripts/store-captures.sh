@@ -7,9 +7,9 @@
 # The display is set to 1080x2400 for the run, a usual 20:9 phone screen, which frame.html shows scaled down
 # under its caption. System UI demo mode keeps the clock and icons tidy.
 #
-# Needs a debug build (run-as, the `theme` and `exec` extras) with Linux and the coding agents in RECENT installed,
-# on an emulator with Google Play so the Play Store is there to show: the Omalauncher_Play AVD, which needs no root.
-# The launcher's widgets, home layout, pinned apps, recent apps and theme are backed up first and put back
+# Needs a debug build (run-as, the `theme` and `exec` extras) with Linux installed, on a phone or an emulator, in the
+# Android user in front. Agents in RECENT that aren't installed get an empty stand-in for the run, so they show.
+# The launcher's widgets, home layout, pinned apps, recent apps and style are backed up first and put back
 # afterwards, as are the display size and demo mode.
 #
 # Voice is shown with a conversation from store/screenshots/l10n/voice-<language>.json, resumed, and a stand-in
@@ -24,60 +24,71 @@ set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 STORE="${1:-$HERE/../../omarchy-widgets}"
 shift || true
-export ANDROID_SERIAL="${ANDROID_SERIAL:-emulator-5562}"
+[ -n "${ANDROID_SERIAL:-}" ] || export ANDROID_SERIAL="$(adb get-serialno)"
 RAW="$HERE/../store/screenshots/raw"
 L10N="$HERE/../store/screenshots/l10n"
 RES="$HERE/../app/src/main/res"
 LANGS=(${LANGS:-en id es pt de zh ru ja uk tr it})
 SHIMS=files/arch/root/.local/share/mise/shims
 PKG=dev.omalauncher
-DATA=/data/data/$PKG
 BACKUP=cache/store-backup.tar
 SIZE=1080x2400
 
-# Shot, theme, then the widgets on its home screen in placement order (the launcher puts each in the first free
-# spot) as `<name>` for simonschubert's or `<author>/<name>`, `face:<name>` for a face or `app:<name>` for an app. A shot with a `shot_<name>` function below runs that
-# after they're placed, to open the screen it shows. Three rows of 3-high tiles fit above the recent apps.
+# Shot, theme, then its home screen's widgets in placement order (each takes the first free spot): `<name>` for simonschubert's, `<author>/<name>`, `face:<name>`, `app:<name>`,
+# `stock:<file>` (the launcher's own) or `gap:<w>x<h>` (empty cells). A `shot_<name>` function below then opens the screen it shows. Ten rows fit above the recent apps.
 SCENES=(
-  "home        to-beyond         fetch today koi-pond releases"
   "manga       flexoki-light     face:manga"
+  "aetheria    aetheria          stock:10-today.owl stock:20-fetch.owl stock:45-terminal.owl stock:50-koi.owl"
+  "redshift    redshift          analog-clock sun-and-moon gap:6x4 launches"
+  "agents      tokyo-night       aikudev/dev-pet amirinanto-r37/go-limit cipriandrei10/claude-top rcrohmana/codex-quota"
+  "vantablack  vantablack        aniksander/clock lava-lamp year-progress lev333-loh/reel-deck"
   "voice       kanagawa          today"
   "linux       matte-black       today"
-  "live        jade-horse        ssalentin/red-panda hieitheevileye/fatcat dimasmds/hootling asphyksia/companion daileng/omarcharium"
-  "light       catppuccin-latte  boogercheeseonrye/dog-of-the-day travonted/apod weebowiz/trip-view rcrohmana/classic-clock calendar sun-and-moon"
   "store       gruvbox           today"
-  "style       ristretto         today"
 )
 
 # Themes the scenes use that aren't built in, as GitHub owner/repo.
-REPO_THEMES=(cbarland/omarchy-to-beyond-theme)
+REPO_THEMES=(JJDizz1L/aetheria TheFifeDawg/omarchy-redshift-theme)
 WTTR_PORT=8787
 
-RECENT=(
-  l:agent-claude l:foot l:agent-grok a:com.android.vending/.AssetBrowserActivity l:agent-codex l:agent-opencode
-  l:agent-muse l:agent-kimi l:agent-omp
-)
+DEMO_SHOTS=(agents)
+RECENT=(l:agent-claude l:agent-grok l:agent-agy l:agent-hermes l:agent-codex l:agent-opencode l:foot)
 adb wait-for-device
+user=$(adb shell am get-current-user | tr -d '\r')
+DATA=/data/user/$user/$PKG
 
 # Files from the Mac come in through /data/local/tmp.
-app() { adb shell "run-as $PKG sh -c 'cd $DATA && $*'"; }
+app() { adb shell "run-as $PKG --user $user sh -c 'cd $DATA && $*'"; }
+
+standins=()
+for r in "${RECENT[@]}"; do
+  case $r in l:agent-hermes) f=files/arch/root/.hermes/hermes-agent/.hermes-bootstrap-complete ;; l:agent-*) f=$SHIMS/${r#l:agent-} ;; *) continue ;; esac
+  if ! app "test -L $f || test -e $f"; then standins+=("$f"); fi
+done
 
 adb shell am force-stop $PKG
-app "tar cf $BACKUP files/widgets files/voice shared_prefs"
+app "tar cf $BACKUP \$(ls -d files/widgets files/voice files/style shared_prefs 2>/dev/null)"
 restore() {
+  [ -z "${demo_on:-}" ] || guest_demo off
   [ -z "${mock:-}" ] || kill "$mock" 2>/dev/null || true
   adb shell am broadcast -a com.android.systemui.demo -e command exit >/dev/null
   adb shell wm size reset
+  [ -z "${stay:-}" ] || adb shell settings put global stay_on_while_plugged_in "$stay"
   adb shell settings delete secure stylus_handwriting_enabled >/dev/null
   if [ "${clock:-null}" = null ]; then adb shell settings delete system time_12_24 >/dev/null; else adb shell settings put system time_12_24 "$clock"; fi
   adb shell am force-stop $PKG
-  app "[ ! -e $SHIMS/.claude-store ] || mv $SHIMS/.claude-store $SHIMS/claude"
-  app "rm -rf files/widgets/*.owl files/widgets/.store-ff.sh files/voice shared_prefs/app_usage.xml && tar xf $BACKUP && rm $BACKUP"
+  app "if [ -L $SHIMS/.claude-store ] || [ -e $SHIMS/.claude-store ]; then mv $SHIMS/.claude-store $SHIMS/claude; fi"
+  for f in "${standins[@]}"; do app "rm -f $f"; done
+  adb reverse --remove tcp:$WTTR_PORT 2>/dev/null || true
+  app "rm -rf files/widgets/*.owl files/widgets/.store-ff.sh files/voice files/style shared_prefs/app_usage.xml cache/store-lang.sh && tar xf $BACKUP && rm $BACKUP"
+  adb shell am force-stop $PKG
   adb shell am start -n $PKG/.MainActivity >/dev/null
   echo "restored the launcher's widgets and theme"
 }
 trap restore EXIT
 
+stay=$(adb shell settings get global stay_on_while_plugged_in | tr -d '\r')
+adb shell settings put global stay_on_while_plugged_in 7
 adb shell wm size $SIZE
 adb shell settings put global sysui_demo_allowed 1
 # Otherwise Gboard can open its stylus tutorial over the drawer's keyboard.
@@ -89,6 +100,8 @@ clock=$(adb shell settings get system time_12_24 | tr -d '\r')
 adb shell settings put system time_12_24 24
 # Sent again before each capture: System UI can drop the Wi-Fi icon during the run.
 status_bar() {
+  adb shell input keyevent KEYCODE_WAKEUP
+  adb shell wm dismiss-keyguard
   demo clock -e hhmm "$(date +%H%M)"
   demo battery -e level 100 -e plugged false
   demo network -e wifi show -e level 4 -e fully true
@@ -97,14 +110,15 @@ status_bar() {
 }
 status_bar
 # The manga face reads the newest notification.
-adb shell cmd notification allow_listener $PKG/$PKG.widgets.runtime.MediaListener
-adb shell pm grant $PKG android.permission.RECORD_AUDIO
+adb shell cmd notification allow_listener $PKG/$PKG.widgets.runtime.MediaListener "$user"
+adb shell pm grant --user "$user" $PKG android.permission.RECORD_AUDIO
+for f in "${standins[@]}"; do app "mkdir -p \$(dirname $f) && touch $f"; done
 
 wait_for() {
   local secs=$1
   shift
   for _ in $(seq "$secs"); do
-    adb shell "$@" >/dev/null 2>&1 && return 0
+    adb shell "${@//run-as $PKG/run-as $PKG --user $user}" >/dev/null 2>&1 && return 0
     sleep 1
   done
   return 1
@@ -113,7 +127,7 @@ wait_for() {
 install() {
   local f
   f=$(mktemp)
-  if [ "${WTTR:-}" = live ]; then cp "$STORE/$1" "$f"; else sed "s#https://wttr.in/#http://10.0.2.2:$WTTR_PORT/#g" "$STORE/$1" >"$f"; fi
+  if [ "${WTTR:-}" = live ]; then cp "$1" "$f"; else sed "s#https://wttr.in/#http://127.0.0.1:$WTTR_PORT/#g" "$1" >"$f"; fi
   adb push "$f" /data/local/tmp/store.owl >/dev/null 2>&1
   rm "$f"
   app "cp /data/local/tmp/store.owl files/widgets/.$2 && mv files/widgets/.$2 files/widgets/$2"
@@ -183,6 +197,22 @@ tap_text() {
   adb shell input tap $(((x1 + x2) / 2)) $(((y1 + y2) / 2))
 }
 
+guest_demo() {
+  local f
+  f=$(mktemp)
+  printf 'bash ~/.config/omalauncher/widgets/.demo.sh %s; touch ~/.config/omalauncher/widgets/.demo.done\n' "$1" >"$f"
+  put "$HERE/store-previews-demo.sh" files/widgets/.demo.sh
+  put "$f" files/widgets/.demo-run.sh
+  rm "$f"
+  [ "$1" != on ] || app "ls -A files/arch/root > cache/store-home-before"
+  app "rm -f files/widgets/.demo.done"
+  adb shell am start -n $PKG/.MainActivity --es exec "'bash .config/omalauncher/widgets/.demo-run.sh'" >/dev/null
+  wait_for 120 "run-as $PKG test -f $DATA/files/widgets/.demo.done" || echo "demo $1 didn't finish" >&2
+  app "rm -f files/widgets/.demo.sh files/widgets/.demo-run.sh files/widgets/.demo.done"
+  [ "$1" != off ] || app "cd files/arch/root && for d in .claude .gemini .grok Projects projects; do grep -qx \$d ../../../cache/store-home-before || rm -rf \$d; done; rm ../../../cache/store-home-before"
+  if [ "$1" = on ]; then demo_on=1; else demo_on=; fi
+}
+
 w=${SIZE%x*}
 h=${SIZE#*x}
 swipe_right() { adb shell input swipe $((w / 5)) $((h / 2)) $((w * 4 / 5)) $((h / 2)) 300; }
@@ -198,7 +228,7 @@ shot_manga() {
 }
 shot_voice() {
   local f
-  app "[ -e $SHIMS/.claude-store ] || mv $SHIMS/claude $SHIMS/.claude-store"
+  app "[ -L $SHIMS/.claude-store ] || [ -e $SHIMS/.claude-store ] || mv $SHIMS/claude $SHIMS/.claude-store"
   f=$(mktemp)
   printf '#!/bin/sh\nexec cat >/dev/null\n' >"$f"
   put "$f" "$SHIMS/claude"
@@ -214,9 +244,11 @@ shot_voice() {
   # A fresh Voice can take a while to know the agents, and offer to resume.
   for _ in $(seq 15); do tap_text "$(str voice_resume)" 2>/dev/null && break; sleep 1; done
   sleep 3
-  # The orb: listening, lit.
-  adb shell input tap $((w / 2)) $((h * 32 / 100))
-  sleep 2
+  # The orb: listening, lit. A phone's microphone would hear the room, so there it stays asleep.
+  if [ "$(adb shell getprop ro.boot.qemu | tr -d '\r')" = 1 ]; then
+    adb shell input tap $((w / 2)) $((h * 32 / 100))
+    sleep 2
+  fi
 }
 # The store's games: colourful previews (fun has sip, which Simon doesn't want shown).
 shot_store() {
@@ -242,17 +274,11 @@ shot_linux() {
   adb shell am start -n $PKG/.MainActivity --es exec "'foot bash /root/.config/omalauncher/widgets/.store-ff.sh'" >/dev/null
   sleep 10
 }
-shot_style() {
-  long_press_home
-  tap_text "$(str home_settings)"
-  sleep 2
-  tap_text "$(str settings_style)"
-  sleep 4
-}
 
 if [ "${WTTR:-}" != live ]; then
   python3 -I "$HERE/../store/screenshots/wttr-mock.py" $WTTR_PORT &
   mock=$!
+  adb reverse tcp:$WTTR_PORT tcp:$WTTR_PORT >/dev/null
 fi
 for r in "${REPO_THEMES[@]}"; do repo_theme "$r"; done
 
@@ -272,24 +298,37 @@ for scene in "${SCENES[@]}"; do
   usage "${RECENT[@]}"
   adb shell am start -n $PKG/.MainActivity --es theme "$theme" >/dev/null
   sleep 3
+  if [[ " ${DEMO_SHOTS[*]} " == *" $shot "* ]]; then guest_demo on; fi
   # One at a time, each once the one before has its spot: the launcher places tiles as they load, so adding them
   # all at once mixes up the order.
   for item in $widgets; do
     if [[ $item == app:* ]]; then
       a=${item#app:}
-      install "apps/simonschubert/$a/app.owl" "market-app-simonschubert-$a.owl"
+      install "$STORE/apps/simonschubert/$a/app.owl" "market-app-simonschubert-$a.owl"
       continue
     elif [[ $item == face:* ]]; then
       # A face keeps no cell; it takes the empty page left of page 1.
       f=${item#face:}
-      install "faces/simonschubert/$f/face.owl" "$f.owl"
+      install "$STORE/faces/simonschubert/$f/face.owl" "$f.owl"
+      wait_for 30 "run-as $PKG grep -q 'result ok' $DATA/files/widgets/.check/$f.owl.txt" || echo "$shot: $f didn't compile" >&2
       continue
+    elif [[ $item == stock:* ]]; then
+      item=${item#stock:}
+      install "$HERE/../app/src/main/assets/widgets/$item" "$item"
+    elif [[ $item == gap:* ]]; then
+      g=$(mktemp)
+      printf 'widget "gap" {\n  size: %s\n  meta { owl: 2 }\n  Text { text: "" }\n}\n' "${item#gap:}" >"$g"
+      item=store-gap.owl
+      install "$g" "$item"
+      rm "$g"
     else
       [[ $item == */* ]] || item=simonschubert/$item
-      install "widgets/$item/widget.owl" "${item#*/}.owl"
+      install "$STORE/widgets/$item/widget.owl" "${item#*/}.owl"
+      item=${item#*/}.owl
     fi
-    wait_for 20 "run-as $PKG grep -q ${item#*/}.owl $DATA/shared_prefs/widget_grid.xml" || echo "$shot: $item got no spot" >&2
+    wait_for 20 "run-as $PKG grep -q $item $DATA/shared_prefs/widget_grid.xml" || echo "$shot: $item got no spot" >&2
   done
+  app "rm -f files/widgets/store-gap.owl"
   sleep "${WAIT:-12}"
   # Away from home and back, so the recent apps strip starts at its first app: it keeps the first icon it showed
   # in view while the rest load in, and Android's apps load before Linux's.
@@ -302,5 +341,6 @@ for scene in "${SCENES[@]}"; do
   sleep 2
   adb exec-out screencap -p >"$OUT/$(printf %d $n)-$shot.png"
   echo "$OUT/$n-$shot.png"
+  [ -z "${demo_on:-}" ] || guest_demo off
 done
 done

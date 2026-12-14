@@ -3,7 +3,7 @@ widget "today" {
   order: 1
   size: 3x3
   minSize: 2x2
-  meta { description: "The date and the weather where you are: a city you type, or the phone's location once you allow it, or else by IP. Tap it for the next 24 hours, three days, wind, UV, sun and moon. Tap °C or °F to switch, and wttr.in or Open-Meteo to pick the source"; version: "1.10"; license: "MIT"; category: "world"; owl: 27 }
+  meta { description: "The date and the weather where you are: a city you type, or the phone's location once you allow it, or else by IP. Tap it for the next 24 hours, three days, wind, UV, sun and moon. Tap °C or °F to switch, and wttr.in or Open-Meteo to pick the source"; version: "1.11"; license: "MIT"; category: "world"; owl: 27 }
 
   // What it says, in the phone's language where it has a set. wttr names the sky and the moon in English, and
   // its own Indonesian misses newer conditions, so other languages name them from wttr's codes.
@@ -190,12 +190,45 @@ widget "today" {
         "Last Quarter": "下弦月", "Waning Crescent": "残月"
       }, phase, lower(phase)) + " · 照亮 ${lit}%"
     }
+    zht {
+      title: "天氣"; loading: "天氣…"; offline: "無法取得天氣"; city: "城市 · 留空 = 自動"; here: "使用我的位置"; source: "來源"
+      feels: "體感"; humidity: "濕度"; rainToday: "今日降雨"; uv: "紫外線指數"; pressure: "氣壓"
+      visibility: "能見度"; next24: "未來 24 小時"; now: "現在"; days: "未來 3 天"; today: "今天"
+      sunrise: "日出"; sunset: "日落"; moon: "月亮"; kmh: "km/h"; yr: "開啟 yr.no ↗"
+      monthYear: "MMMM yyyy"
+      sky: (code, desc) => get({
+        "113": "晴", "116": "局部多雲", "119": "多雲", "122": "陰", "143": "薄霧",
+        "176": "局部有雨", "179": "局部有雪", "182": "局部雨夾雪", "185": "局部凍毛毛雨",
+        "200": "雷雨", "227": "吹雪", "230": "暴風雪", "248": "霧", "260": "凍霧",
+        "263": "局部毛毛雨", "266": "毛毛雨", "281": "凍毛毛雨", "284": "強凍毛毛雨",
+        "293": "局部小雨", "296": "小雨", "299": "間歇中雨", "302": "中雨",
+        "305": "間歇大雨", "308": "大雨", "311": "小凍雨", "314": "大凍雨",
+        "317": "小雨夾雪", "320": "大雨夾雪", "323": "局部小雪", "326": "小雪",
+        "329": "局部中雪", "332": "中雪", "335": "局部大雪", "338": "大雪",
+        "350": "冰珠", "353": "小陣雨", "356": "大陣雨", "359": "暴雨",
+        "362": "小陣雨夾雪", "365": "大陣雨夾雪", "368": "小陣雪",
+        "371": "大陣雪", "374": "小陣冰珠", "377": "大陣冰珠",
+        "386": "雷陣雨", "389": "強雷陣雨", "392": "小雷陣雪",
+        "395": "大雷陣雪"
+      }, code, lower(trim(desc)))
+      wind: dir => get({
+        "N": "北風", "NNE": "北風", "NE": "東北風", "ENE": "東風", "E": "東風", "ESE": "東風",
+        "SE": "東南風", "SSE": "南風", "S": "南風", "SSW": "南風", "SW": "西南風", "WSW": "西風",
+        "W": "西風", "WNW": "西風", "NW": "西北風", "NNW": "北風"
+      }, dir, "風向 ${dir}")
+      uvLevel: uv => uv >= 8 ? "很強" : uv >= 6 ? "強" : uv >= 3 ? "中等" : "弱"
+      phase: (phase, lit) => get({
+        "New Moon": "新月", "Waxing Crescent": "蛾眉月", "First Quarter": "上弦月",
+        "Waxing Gibbous": "盈凸月", "Full Moon": "滿月", "Waning Gibbous": "虧凸月",
+        "Last Quarter": "下弦月", "Waning Crescent": "殘月"
+      }, phase, lower(phase)) + " · 亮面 ${lit}%"
+    }
     ru {
       title: "погода"; loading: "погода…"; offline: "погода офлайн"; city: "город · пусто = авто"; here: "моё местоположение"; source: "источник"
       feels: "по ощущению"; humidity: "влажность"; rainToday: "осадки сегодня"; uv: "уф-индекс"; pressure: "давление"
       visibility: "видимость"; next24: "ближайшие 24 часа"; now: "сейчас"; days: "3 дня"; today: "сегодня"
       sunrise: "восход"; sunset: "закат"; moon: "луна"; kmh: "км/ч"; yr: "открыть yr.no ↗"
-      monthYear: "MMMM yyyy"
+      monthYear: "LLLL yyyy"
       sky: (code, desc) => get({
         "113": "ясно", "116": "переменная облачность", "119": "облачно", "122": "пасмурно", "143": "дымка",
         "176": "местами дождь", "179": "местами снег", "182": "местами мокрый снег", "185": "местами ледяная морось",
@@ -264,7 +297,7 @@ widget "today" {
       feels: "відчувається як"; humidity: "вологість"; rainToday: "опади сьогодні"; uv: "уф-індекс"; pressure: "тиск"
       visibility: "видимість"; next24: "найближчі 24 години"; now: "зараз"; days: "3 дні"; today: "сьогодні"
       sunrise: "схід"; sunset: "захід"; moon: "місяць"; kmh: "км/год"; yr: "відкрити yr.no ↗"
-      monthYear: "MMMM yyyy"
+      monthYear: "LLLL yyyy"
       sky: (code, desc) => get({
         "113": "ясно", "116": "мінлива хмарність", "119": "хмарно", "122": "похмуро", "143": "серпанок",
         "176": "місцями дощ", "179": "місцями сніг", "182": "місцями мокрий сніг", "185": "місцями крижана мряка",
@@ -497,6 +530,99 @@ widget "today" {
         "Waxing Gibbous": "کوژ فزاینده", "Full Moon": "ماه کامل", "Waning Gibbous": "کوژ کاهنده",
         "Last Quarter": "تربیع آخر", "Waning Crescent": "هلال کاهنده"
       }, phase, lower(phase)) + " · ${lit}% روشن"
+    }
+    ko {
+      title: "날씨"; loading: "날씨…"; offline: "날씨 오프라인"; city: "도시 · 비우면 자동"; here: "내 위치 사용"; source: "출처"
+      feels: "체감"; humidity: "습도"; rainToday: "오늘 강수"; uv: "자외선 지수"; pressure: "기압"
+      visibility: "가시거리"; next24: "앞으로 24시간"; now: "지금"; days: "3일"; today: "오늘"
+      sunrise: "일출"; sunset: "일몰"; moon: "달"; kmh: "km/h"; yr: "yr.no 열기 ↗"
+      monthYear: "yyyy년 M월"
+      // The words Korean forecasts use: 약한, 강한 and 매우 강한 for how hard it falls, 소나기 for showers.
+      sky: (code, desc) => get({
+        "113": "맑음", "116": "구름 조금", "119": "구름 많음", "122": "흐림", "143": "옅은 안개",
+        "176": "곳에 따라 비", "179": "곳에 따라 눈", "182": "곳에 따라 진눈깨비", "185": "곳에 따라 어는 이슬비",
+        "200": "곳에 따라 뇌우", "227": "날리는 눈", "230": "눈보라", "248": "안개", "260": "어는 안개",
+        "263": "곳에 따라 약한 이슬비", "266": "약한 이슬비", "281": "어는 이슬비", "284": "강한 어는 이슬비",
+        "293": "곳에 따라 약한 비", "296": "약한 비", "299": "때때로 비", "302": "비",
+        "305": "때때로 강한 비", "308": "강한 비", "311": "약한 어는 비", "314": "강한 어는 비",
+        "317": "약한 진눈깨비", "320": "강한 진눈깨비", "323": "곳에 따라 약한 눈", "326": "약한 눈",
+        "329": "곳에 따라 눈", "332": "눈", "335": "곳에 따라 많은 눈", "338": "많은 눈",
+        "350": "얼음싸라기", "353": "약한 소나기", "356": "강한 소나기", "359": "매우 강한 소나기",
+        "362": "약한 진눈깨비 소나기", "365": "강한 진눈깨비 소나기", "368": "약한 눈 소나기",
+        "371": "강한 눈 소나기", "374": "약한 얼음싸라기", "377": "강한 얼음싸라기",
+        "386": "천둥을 동반한 약한 비", "389": "천둥을 동반한 강한 비", "392": "천둥을 동반한 약한 눈",
+        "395": "천둥을 동반한 강한 눈"
+      }, code, lower(trim(desc)))
+      // The sixteen points, as Korean forecasts name them.
+      wind: dir => get({
+        "N": "북풍", "NNE": "북북동풍", "NE": "북동풍", "ENE": "동북동풍", "E": "동풍", "ESE": "동남동풍",
+        "SE": "남동풍", "SSE": "남남동풍", "S": "남풍", "SSW": "남남서풍", "SW": "남서풍", "WSW": "서남서풍",
+        "W": "서풍", "WNW": "서북서풍", "NW": "북서풍", "NNW": "북북서풍"
+      }, dir, "풍향 ${dir}")
+      uvLevel: uv => uv >= 8 ? "매우 높음" : uv >= 6 ? "높음" : uv >= 3 ? "보통" : "낮음"
+      phase: (phase, lit) => get({
+        "New Moon": "삭", "Waxing Crescent": "초승달", "First Quarter": "상현달",
+        "Waxing Gibbous": "차오르는 달", "Full Moon": "보름달", "Waning Gibbous": "기우는 달",
+        "Last Quarter": "하현달", "Waning Crescent": "그믐달"
+      }, phase, lower(phase)) + " · 밝기 ${lit}%"
+    }
+    pl {
+      title: "pogoda"; loading: "pogoda…"; offline: "pogoda offline"; city: "miasto · puste = auto"; here: "użyj mojej lokalizacji"; source: "źródło"
+      feels: "odczuwalna"; humidity: "wilgotność"; rainToday: "opady dziś"; uv: "indeks uv"; pressure: "ciśnienie"
+      visibility: "widoczność"; next24: "najbliższe 24 godziny"; now: "teraz"; days: "3 dni"; today: "dziś"
+      sunrise: "wschód słońca"; sunset: "zachód słońca"; moon: "księżyc"; kmh: "km/h"; yr: "otwórz yr.no ↗"
+      monthYear: "LLLL yyyy"
+      sky: (code, desc) => get({
+        "113": "bezchmurnie", "116": "częściowe zachmurzenie", "119": "pochmurno", "122": "całkowite zachmurzenie", "143": "zamglenie",
+        "176": "miejscami deszcz", "179": "miejscami śnieg", "182": "miejscami deszcz ze śniegiem", "185": "miejscami marznąca mżawka",
+        "200": "miejscami burze", "227": "zawieja śnieżna", "230": "zamieć śnieżna", "248": "mgła", "260": "marznąca mgła",
+        "263": "miejscami słaba mżawka", "266": "słaba mżawka", "281": "marznąca mżawka", "284": "silna marznąca mżawka",
+        "293": "miejscami słaby deszcz", "296": "słaby deszcz", "299": "okresami umiarkowany deszcz", "302": "umiarkowany deszcz",
+        "305": "okresami silny deszcz", "308": "silny deszcz", "311": "słaby marznący deszcz", "314": "silny marznący deszcz",
+        "317": "słaby deszcz ze śniegiem", "320": "silny deszcz ze śniegiem", "323": "miejscami słaby śnieg", "326": "słaby śnieg",
+        "329": "miejscami umiarkowany śnieg", "332": "umiarkowany śnieg", "335": "miejscami silny śnieg", "338": "silny śnieg",
+        "350": "krupa lodowa", "353": "słaby przelotny deszcz", "356": "silny przelotny deszcz", "359": "ulewa",
+        "362": "słaby przelotny deszcz ze śniegiem", "365": "silny przelotny deszcz ze śniegiem", "368": "słaby przelotny śnieg",
+        "371": "silny przelotny śnieg", "374": "słaba krupa lodowa", "377": "silna krupa lodowa",
+        "386": "słaby deszcz z burzą", "389": "silny deszcz z burzą", "392": "słaby śnieg z burzą",
+        "395": "silny śnieg z burzą"
+      }, code, lower(trim(desc)))
+      wind: dir => "wiatr ${dir}"
+      uvLevel: uv => uv >= 8 ? "bardzo wysoki" : uv >= 6 ? "wysoki" : uv >= 3 ? "umiarkowany" : "niski"
+      phase: (phase, lit) => get({
+        "New Moon": "nów", "Waxing Crescent": "przybywający sierp", "First Quarter": "pierwsza kwadra",
+        "Waxing Gibbous": "przybywający księżyc", "Full Moon": "pełnia", "Waning Gibbous": "ubywający księżyc",
+        "Last Quarter": "ostatnia kwadra", "Waning Crescent": "ubywający sierp"
+      }, phase, lower(phase)) + " · oświetlenie ${lit}%"
+    }
+    th {
+      title: "สภาพอากาศ"; loading: "สภาพอากาศ…"; offline: "สภาพอากาศออฟไลน์"; city: "เมือง · เว้นว่าง = อัตโนมัติ"; here: "ใช้ตำแหน่งของฉัน"; source: "แหล่งข้อมูล"
+      feels: "รู้สึกเหมือน"; humidity: "ความชื้น"; rainToday: "ฝนวันนี้"; uv: "ดัชนี uv"; pressure: "ความกดอากาศ"
+      visibility: "ทัศนวิสัย"; next24: "24 ชั่วโมงข้างหน้า"; now: "ตอนนี้"; days: "3 วัน"; today: "วันนี้"
+      sunrise: "ดวงอาทิตย์ขึ้น"; sunset: "ดวงอาทิตย์ตก"; moon: "ดวงจันทร์"; kmh: "กม./ชม."; yr: "เปิด yr.no ↗"
+      monthYear: "LLLL yyyy"
+      sky: (code, desc) => get({
+        "113": "ท้องฟ้าแจ่มใส", "116": "มีเมฆบางส่วน", "119": "มีเมฆมาก", "122": "เมฆครึ้ม", "143": "หมอกบาง",
+        "176": "ฝนตกบางแห่ง", "179": "หิมะตกบางแห่ง", "182": "ฝนปนหิมะบางแห่ง", "185": "ฝนละอองเยือกแข็งบางแห่ง",
+        "200": "ฝนฟ้าคะนองบางแห่ง", "227": "หิมะปลิว", "230": "พายุหิมะ", "248": "หมอก", "260": "หมอกเยือกแข็ง",
+        "263": "ฝนละอองเบาบางบางแห่ง", "266": "ฝนละอองเบาบาง", "281": "ฝนละอองเยือกแข็ง", "284": "ฝนละอองเยือกแข็งหนัก",
+        "293": "ฝนเล็กน้อยบางแห่ง", "296": "ฝนเล็กน้อย", "299": "ฝนปานกลางเป็นช่วงๆ", "302": "ฝนปานกลาง",
+        "305": "ฝนตกหนักเป็นช่วงๆ", "308": "ฝนตกหนัก", "311": "ฝนเยือกแข็งเล็กน้อย", "314": "ฝนเยือกแข็งหนัก",
+        "317": "ฝนปนหิมะเล็กน้อย", "320": "ฝนปนหิมะหนัก", "323": "หิมะเล็กน้อยบางแห่ง", "326": "หิมะเล็กน้อย",
+        "329": "หิมะปานกลางบางแห่ง", "332": "หิมะปานกลาง", "335": "หิมะตกหนักบางแห่ง", "338": "หิมะตกหนัก",
+        "350": "เม็ดน้ำแข็ง", "353": "ฝนซู่เล็กน้อย", "356": "ฝนซู่หนัก", "359": "ฝนตกหนักมาก",
+        "362": "ฝนซู่ปนหิมะเล็กน้อย", "365": "ฝนซู่ปนหิมะหนัก", "368": "หิมะซู่เล็กน้อย",
+        "371": "หิมะซู่หนัก", "374": "เม็ดน้ำแข็งเล็กน้อย", "377": "เม็ดน้ำแข็งหนัก",
+        "386": "ฝนฟ้าคะนองเล็กน้อย", "389": "ฝนฟ้าคะนองหนัก", "392": "หิมะเล็กน้อยและฟ้าคะนอง",
+        "395": "หิมะตกหนักและฟ้าคะนอง"
+      }, code, lower(trim(desc)))
+      wind: dir => "ลม ${dir}"
+      uvLevel: uv => uv >= 8 ? "สูงมาก" : uv >= 6 ? "สูง" : uv >= 3 ? "ปานกลาง" : "ต่ำ"
+      phase: (phase, lit) => get({
+        "New Moon": "จันทร์ดับ", "Waxing Crescent": "จันทร์เสี้ยวข้างขึ้น", "First Quarter": "จันทร์ครึ่งดวงข้างขึ้น",
+        "Waxing Gibbous": "จันทร์ค่อนดวงข้างขึ้น", "Full Moon": "จันทร์เต็มดวง", "Waning Gibbous": "จันทร์ค่อนดวงข้างแรม",
+        "Last Quarter": "จันทร์ครึ่งดวงข้างแรม", "Waning Crescent": "จันทร์เสี้ยวข้างแรม"
+      }, phase, lower(phase)) + " · สว่าง ${lit}%"
     }
   }
 

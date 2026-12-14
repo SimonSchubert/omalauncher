@@ -77,4 +77,5 @@
     <string name="home_android_widgets_empty">widget bulunamadı</string>
     <string name="home_android_widget_configure">yapılandır</string>
     <string name="home_android_widget_unavailable">widget kullanılamıyor</string>
+    <string name="home_clear_text">temizle</string>
 </resources>

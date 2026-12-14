@@ -92,4 +92,27 @@ class WidgetInstanceFrameTest {
         w.frame(0.016)
         assertEquals(0.0, (w.read(0) as Num).v, 0.0)
     }
+
+    @Test fun aTapBetweenSlowFramesReadsTheClockNotTheLastFrame() {
+        val errors = ArrayList<String>()
+        val w = widget("widget {\n meta { owl: 21 }\n state startT = 0\n onTap: { startT = time }\n Text { text: startT } }", errors)
+        w.startClock(System.nanoTime() - 5_000_000_000L)
+        w.time = 1.0
+        w.program.onTap!!.run(w.root, emptyList())
+        val tapped = (w.read(0) as Num).v
+        assertTrue("tap read $tapped", tapped >= 5.0)
+        w.time = 4.0
+        assertTrue(w.time() >= tapped)
+        assertTrue(errors.isEmpty())
+    }
+
+    @Test fun everyFrameReadsTheFramesTime() {
+        val errors = ArrayList<String>()
+        val w = widget("widget {\n meta { owl: 21 }\n state t = 0\n every frame { t = time }\n Text { text: t } }", errors)
+        w.startClock(System.nanoTime() - 5_000_000_000L)
+        w.time = 1.0
+        w.frame(1.0 / 60)
+        assertEquals(1.0, (w.read(0) as Num).v, 0.0)
+        assertTrue(errors.isEmpty())
+    }
 }

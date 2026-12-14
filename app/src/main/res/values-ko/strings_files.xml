@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Files (ui/FilesScreen.kt, FilesChrome.kt, FileDialogs.kt), the editor (ui/EditorScreen.kt) and the prompt bar
+     with its speech input (ui/PromptBar.kt, ui/Speech.kt). -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- A file operation failed without saying why. -->
+    <string name="files_failed">실패했습니다</string>
+    <!-- %1$s is a file name. -->
+    <string name="files_cant_hand_over">%1$s 파일을 다른 앱에 전달할 수 없습니다</string>
+    <!-- %1$s is a file name. -->
+    <string name="files_no_app">%1$s 파일을 열 수 있는 앱이 없습니다</string>
+    <!-- Why a link can't be opened: its target doesn't exist. Shown as %2$s of files_cant_open. -->
+    <string name="files_leads_to_nothing">링크 대상이 없습니다</string>
+    <!-- %1$s is a file name, %2$s why it can't be opened. -->
+    <string name="files_cant_open">%1$s 파일을 열 수 없음: %2$s</string>
+    <!-- The title while files are selected. -->
+    <string name="files_selected" tools:ignore="PluralsCandidate">%1$d개 선택됨</string>
+    <string name="files_filter_hint">이 폴더에서 필터링</string>
+    <!-- The home folder, /root: the title there and a quick jump. -->
+    <string name="files_home">홈</string>
+    <!-- Quick jumps to /root/.config, /root/Downloads and / -->
+    <string name="files_place_config">config</string>
+    <string name="files_place_downloads">다운로드</string>
+    <!-- The phone folders the user granted (PhoneFolders), and the list of them. -->
+    <string name="files_place_phone_folders">휴대전화 폴더</string>
+    <string name="files_add_phone_folder">휴대전화 폴더 추가</string>
+    <string name="files_no_phone_folders">아직 휴대전화 폴더가 없습니다. 메뉴에서 추가하세요</string>
+    <string name="files_place_system">시스템</string>
+    <string name="files_search">검색</string>
+    <string name="files_more">더보기</string>
+    <string name="files_new_file">새 파일</string>
+    <string name="files_new_folder">새 폴더</string>
+    <string name="files_hide_hidden">숨김 파일 숨기기</string>
+    <string name="files_show_hidden">숨김 파일 표시</string>
+    <string name="files_open_terminal">여기에서 터미널 열기</string>
+    <string name="files_empty_folder">빈 폴더</string>
+    <string name="files_no_matches">일치하는 항목 없음</string>
+    <string name="files_create">만들기</string>
+    <string name="files_rename">이름 바꾸기</string>
+    <!-- %1$s is a file or folder name. -->
+    <string name="files_delete_one">%1$s을(를) 삭제하시겠습니까?</string>
+    <plurals name="files_delete_items">
+        <item quantity="other">항목 %1$d개를 삭제하시겠습니까?</item>
+    </plurals>
+    <string name="files_delete_message">이 작업은 되돌릴 수 없습니다.</string>
+    <string name="files_delete">삭제</string>
+    <!-- How many items a folder holds, or how many are copied or cut. -->
+    <plurals name="files_items">
+        <item quantity="other">항목 %1$d개</item>
+    </plurals>
+    <!-- A folder whose contents can't be counted. -->
+    <string name="files_folder">폴더</string>
+    <string name="files_copy">복사</string>
+    <string name="files_cut">잘라내기</string>
+    <string name="files_select_all">모두 선택</string>
+    <string name="files_edit">수정</string>
+    <string name="files_open_with">다음으로 열기…</string>
+    <string name="files_share">공유</string>
+    <string name="files_cancel">취소</string>
+    <string name="files_move_here">여기로 이동</string>
+    <string name="files_paste_here">여기에 붙여넣기</string>
+
+    <!-- The editor's name in Recents when it opens without a file. -->
+    <string name="editor_title">편집기</string>
+    <!-- %1$s is a file name, %2$s why it can't be read. -->
+    <string name="editor_cant_read">%1$s 파일을 읽을 수 없음: %2$s</string>
+    <!-- %1$s is a file name, %2$s why it can't be saved. -->
+    <string name="editor_cant_save">%1$s 파일을 저장할 수 없음: %2$s</string>
+    <!-- Searching in the file found nothing. -->
+    <string name="editor_not_found">찾을 수 없음</string>
+    <string name="editor_find_hint">파일에서 찾기</string>
+    <!-- The title of a file with unsaved changes; %1$s is its name. -->
+    <string name="editor_title_unsaved">%1$s *</string>
+    <string name="editor_previous_match">이전 결과</string>
+    <string name="editor_next_match">다음 결과</string>
+    <string name="editor_save">저장</string>
+    <string name="editor_find">찾기</string>
+    <string name="editor_no_wrap">줄 바꿈 안 함</string>
+    <string name="editor_wrap">줄 바꿈</string>
+    <string name="editor_show_in_files">파일에서 보기</string>
+    <!-- micro is a terminal text editor. -->
+    <string name="editor_open_in_micro">micro에서 열기</string>
+    <!-- %1$s is a file name. -->
+    <string name="editor_save_confirm">%1$s을(를) 저장하시겠습니까?</string>
+    <string name="editor_save_confirm_message">저장하지 않은 변경사항이 있습니다.</string>
+    <string name="editor_discard">저장 안 함</string>
+    <!-- Screen reader names of the editor's arrow, undo and redo keys. -->
+    <string name="editor_key_left">왼쪽</string>
+    <string name="editor_key_up">위</string>
+    <string name="editor_key_down">아래</string>
+    <string name="editor_key_right">오른쪽</string>
+    <string name="editor_key_undo">실행취소</string>
+    <string name="editor_key_redo">다시 실행</string>
+    <!-- The editor's own screen, with recent files. -->
+    <string name="editor_home_title">편집기</string>
+    <string name="editor_new">새로 만들기</string>
+    <string name="editor_browse">찾아보기</string>
+    <string name="editor_recent">최근</string>
+    <string name="editor_recent_empty">수정한 파일이 여기에 표시됩니다.</string>
+    <string name="editor_new_file_hint">Linux 경로</string>
+
+    <string name="prompt_listening">듣는 중…</string>
+    <string name="prompt_hint_apps">앱 열기…</string>
+    <!-- %1$s is a coding agent's command, like claude. -->
+    <string name="prompt_hint_ask">앱을 열거나 %1$s에게 물어보기…</string>
+    <!-- Shown after typing: Enter sends the text to the coding agent. -->
+    <string name="prompt_enter_ask">⏎ 묻기</string>
+    <!-- In place of the coding agent's name when none is picked. -->
+    <string name="prompt_agent">에이전트</string>
+    <!-- The leading spaces line it up with the agents above it. -->
+    <string name="prompt_manage_agents">"  에이전트 관리…"</string>
+
+    <!-- Speech input errors, in the prompt bar and to widgets. -->
+    <string name="prompt_speech_no_recognizer">이 휴대전화에 음성 인식기가 없습니다</string>
+    <string name="prompt_speech_refused">휴대전화의 음성 인식기를 다른 앱에서 사용할 수 없습니다</string>
+    <!-- %1$d is the recognizer's error code. -->
+    <string name="prompt_speech_failed">음성 인식 실패(%1$d)</string>
+    <string name="prompt_speech_language">이 언어에서는 음성 인식을 사용할 수 없습니다</string>
+    <string name="prompt_speech_not_downloaded">이 언어의 음성 인식이 휴대전화에 다운로드되지 않았습니다</string>
+    <string name="prompt_speech_mic_permission">마이크 권한이 필요합니다</string>
+    <string name="prompt_speech_network">음성 인식에는 네트워크 연결이 필요합니다</string>
+</resources>

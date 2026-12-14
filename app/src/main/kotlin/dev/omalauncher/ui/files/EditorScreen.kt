@@ -21,7 +21,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
@@ -86,6 +85,7 @@ import dev.omalauncher.ui.Mono
 import dev.omalauncher.ui.Palette
 import dev.omalauncher.ui.PanelFrame
 import dev.omalauncher.ui.PanelGap
+import dev.omalauncher.ui.panelInsets
 import dev.omalauncher.ui.PanelIcon
 import dev.omalauncher.ui.PanelSearchField
 import dev.omalauncher.ui.PanelTitle
@@ -233,7 +233,7 @@ private fun EditorBody(
         if (query != null) closeFind() else close()
     }
 
-    Column(Modifier.fillMaxSize().background(Palette.background).safeDrawingPadding().padding(PanelGap).holdsKeys(start = editorFocus)) {
+    Column(Modifier.fillMaxSize().background(Palette.background).panelInsets().holdsKeys(start = editorFocus)) {
         val q = query
         PanelFrame(
             onClose = { if (q != null) closeFind() else close() },
@@ -290,7 +290,7 @@ private fun EditorBody(
         ) {
             LeftToRight {
             Row(Modifier.weight(1f).fillMaxWidth()) {
-                Gutter(state, layout, scroll, Modifier.fillMaxHeight())
+                Gutter(state, { layout }, scroll, Modifier.fillMaxHeight())
                 BoxWithConstraints(Modifier.weight(1f).fillMaxHeight()) {
                     val viewport = maxWidth
                     val hScroll = rememberScrollState()
@@ -361,11 +361,11 @@ private fun EditorBody(
 @Composable
 private fun Gutter(
     state: TextFieldState,
-    layout: TextLayoutResult?,
+    layout: () -> TextLayoutResult?,
     scroll: ScrollState,
     modifier: Modifier,
 ) {
-    val measurer = rememberTextMeasurer()
+    val measurer = rememberTextMeasurer(cacheSize = GutterNumbers)
     val density = LocalDensity.current
     val style = Mono.copy(color = Palette.muted, fontSize = TextSize.Large)
     val text = state.text
@@ -373,7 +373,7 @@ private fun Gutter(
     val width = with(density) { measurer.measure("0".repeat(starts.size.toString().length), style).size.width.toDp() } + 8.dp
     val cursor = state.selection.start
     Canvas(modifier.width(width).reachLeft(GutterReach).clipToBounds()) {
-        val l = layout ?: return@Canvas
+        val l = layout() ?: return@Canvas
         // The layout trails an edit by a frame; draw only lines it already has.
         val length = l.layoutInput.text.length
         val top = scroll.value.toFloat()
@@ -391,6 +391,8 @@ private fun Gutter(
 }
 
 private val GutterReach = 4.dp
+
+private const val GutterNumbers = 160
 
 private fun Modifier.reachLeft(by: Dp) =
     layout { measurable, constraints ->
@@ -511,7 +513,7 @@ fun EditorHome(
 
     BackHandler(onBack = onExit)
     val close = remember { FocusRequester() }
-    Box(Modifier.fillMaxSize().background(Palette.background).safeDrawingPadding().padding(PanelGap)) {
+    Box(Modifier.fillMaxSize().background(Palette.background).panelInsets()) {
         PanelFrame(
             onClose = onExit,
             modifier = Modifier.holdsKeys(start = close),

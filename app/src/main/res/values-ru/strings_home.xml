@@ -81,4 +81,5 @@
     <string name="home_android_widgets_empty">виджеты не найдены</string>
     <string name="home_android_widget_configure">настроить</string>
     <string name="home_android_widget_unavailable">виджет недоступен</string>
+    <string name="home_clear_text">очистить</string>
 </resources>

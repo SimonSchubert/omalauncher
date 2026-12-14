@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home, its tiles and menus, the app drawer, and shared bits of the launcher's UI. -->
+<resources>
+    <!-- A selected tile's edit bar, and the drawer's long-press menu. -->
+    <string name="home_edit">수정</string>
+    <!-- Beside edit on a selected tile and in the drawer's long-press menu: Voice, to say what to change. -->
+    <string name="home_edit_by_voice">음성으로 수정</string>
+    <string name="home_share">공유</string>
+    <string name="home_remove">삭제</string>
+
+    <!-- %1$s is a coding agent's name in lower case, like "claude code". -->
+    <string name="home_create_with">%1$s(으)로 만들기</string>
+    <string name="home_create_with_an_agent">에이전트로 만들기</string>
+    <string name="home_browse_store">스토어 둘러보기</string>
+    <!-- After "create with …" in home's long-press menu: what the agent builds. -->
+    <string name="home_create_widget">위젯</string>
+    <string name="home_create_app">앱</string>
+    <string name="home_create_panel">패널</string>
+
+    <!-- The empty page left of home's first, where a stock launcher has its news feed. A face is a full-screen widget, and the UI calls it that. -->
+    <string name="home_face_invite_title">나만의 전체 화면 위젯</string>
+    <!-- %1$s is a coding agent's name, like "Claude Code". -->
+    <string name="home_face_invite_text">이 페이지를 전체 화면 위젯으로 채워 보세요. 피드, 대시보드, 시작 페이지, 게임 등 원하는 것을 말하면 %1$s이(가) 여기에 만들어 줍니다.</string>
+    <string name="home_face_invite_text_no_agent">이 페이지를 전체 화면 위젯으로 채워 보세요. 피드, 대시보드, 시작 페이지, 게임 등 원하는 것을 말하면 에이전트가 여기에 만들어 줍니다.</string>
+    <!-- An empty page of home's tiles. -->
+    <string name="home_widget_invite_title">위젯을 위한 공간</string>
+    <!-- %1$s is a coding agent's name, like "Claude Code". -->
+    <string name="home_widget_invite_text">이 페이지는 아직 비어 있습니다. 시계, 날씨, 할 일 목록, 작업 중인 에이전트 등 위젯으로 채워 보세요. 원하는 것을 말하면 %1$s이(가) 만들어 줍니다.</string>
+    <string name="home_widget_invite_text_no_agent">이 페이지는 아직 비어 있습니다. 시계, 날씨, 할 일 목록, 작업 중인 에이전트 등 위젯으로 채워 보세요. 원하는 것을 말하면 에이전트가 만들어 줍니다.</string>
+
+    <!-- On an empty page while a tile is dragged. -->
+    <string name="home_drop_here">여기에 놓기</string>
+    <string name="home_drop_face_only">여기에는 전체 화면 위젯만 놓을 수 있습니다</string>
+    <!-- The cue over a locked home screen. -->
+    <string name="home_lock_locked">화면 잠김</string>
+    <string name="home_lock_unlock">잠금 해제</string>
+
+    <!-- The red banner over home when style.toml or layout.toml has errors. %1$s is the file's name. -->
+    <plurals name="home_file_problems">
+        <item quantity="other">%1$s: 문제 %2$d개</item>
+    </plurals>
+    <!-- %1$d problems more than the banner shows; errors.txt is a file name. -->
+    <plurals name="home_file_problems_more">
+        <item quantity="other">errors.txt에 %1$d개 더 있음 · 탭하여 숨기기</item>
+    </plurals>
+    <string name="home_file_problems_hide">탭하여 숨기기</string>
+
+    <!-- A widget tile whose Linux packages are missing. %1$s lists the packages, like "jq, curl". -->
+    <string name="home_widget_needs">%1$s 필요</string>
+    <string name="home_installing">설치 중…</string>
+    <string name="home_install">설치</string>
+    <string name="home_retry">다시 시도</string>
+    <string name="home_fix_with_agent">에이전트로 해결</string>
+    <!-- A widget tile that runs Linux commands, before Linux is installed. -->
+    <string name="home_widget_needs_linux">Linux 필요</string>
+    <string name="home_widget_needs_linux_text">선택사항인 Arch Linux에서 명령을 실행합니다</string>
+    <string name="home_widget_linux_stopped">Linux가 중지됨</string>
+    <string name="home_start_linux">시작</string>
+
+    <!-- A terminal tile whose terminal isn't showing. -->
+    <string name="home_terminal_starting">시작 중…</string>
+    <string name="home_terminal_exited">종료됨 · 탭하여 다시 시작</string>
+
+    <!-- The prompt bar's hint on the side rail in landscape, the longest that fits. %1$s is an agent's command, like "claude". -->
+    <string name="home_prompt_hint_agent">앱을 열거나 %1$s에게 물어보기</string>
+    <string name="home_prompt_hint">앱 열기</string>
+    <string name="home_prompt_hint_short">앱</string>
+
+    <!-- What screen readers say for a folder on home. %1$s is its name. -->
+    <string name="home_folder_named">%1$s 폴더</string>
+    <string name="home_app_has_notifications">%1$s, 알림 있음</string>
+    <string name="home_folder">폴더</string>
+    <!-- An open folder's name while it has none. -->
+    <string name="home_folder_tap_to_name">탭하여 이름 지정</string>
+
+    <!-- Screen reader labels of a list's refresh button. -->
+    <string name="home_refresh">새로고침</string>
+    <string name="home_refreshing">새로고침 중</string>
+    <!-- Above the last lines of a Linux job that failed. -->
+    <string name="home_job_failed">실패:</string>
+    <!-- Under the last lines of a Linux job: opens all of it, closes it again, copies it. -->
+    <string name="home_job_whole_log">전체 로그</string>
+    <string name="home_job_less">접기</string>
+    <string name="home_job_copy">복사</string>
+    <!-- Screen reader label of the gear that opens settings. -->
+    <string name="home_settings">설정</string>
+
+    <!-- A Linux window's name in Recents when it has no other. -->
+    <string name="home_linux_window">Linux</string>
+
+    <!-- The drawer's long-press menu of an app. -->
+    <!-- A message from the developer, shown once over home. -->
+    <string name="home_news_close">닫기</string>
+    <string name="home_news_off">소식 다시 표시 안 함</string>
+    <!-- Under the numbers of a message's countdown. -->
+    <string name="home_news_days">일</string>
+    <string name="home_news_hours">시간</string>
+    <string name="home_news_minutes">분</string>
+    <string name="home_news_seconds">초</string>
+    <string name="home_clear_text">지우기</string>
+</resources>

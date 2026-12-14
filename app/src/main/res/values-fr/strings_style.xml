@@ -168,4 +168,16 @@
     <string name="agents_remove">désinstaller</string>
     <string name="agents_still_running">%1$s tourne encore : ferme-le, puis désinstalle-le à nouveau</string>
     <string name="agents_install">installer</string>
+    <string name="style_parallax">parallaxe du fond</string>
+    <string name="gestures_store">plus de panneaux dans la boutique</string>
+    <string name="style_app_animation">animation d\'ouverture des apps</string>
+    <string name="gestures_share">partager</string>
+    <string name="gestures_app_drawer">tiroir d’applis</string>
+    <string name="style_terminal_splash">animation de démarrage</string>
+    <string name="style_page_turn">changement de page</string>
+    <string name="style_page_turn_flat">plat</string>
+    <string name="style_page_turn_curl">courbe</string>
+    <string name="style_screens_frame">cadre</string>
+    <string name="style_screens_wrap">plein écran</string>
+    <string name="style_screens_inset">en retrait</string>
 </resources>

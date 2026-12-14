@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Files (ui/FilesScreen.kt, FilesChrome.kt, FileDialogs.kt), the editor (ui/EditorScreen.kt) and the prompt bar
+     with its speech input (ui/PromptBar.kt, ui/Speech.kt). -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- A file operation failed without saying why. -->
+    <string name="files_failed">nie udało się</string>
+    <!-- %1$s is a file name. -->
+    <string name="files_cant_hand_over">nie można przekazać %1$s innym aplikacjom</string>
+    <!-- %1$s is a file name. -->
+    <string name="files_no_app">żadna aplikacja nie otworzy %1$s</string>
+    <!-- Why a link can't be opened: its target doesn't exist. Shown as %2$s of files_cant_open. -->
+    <string name="files_leads_to_nothing">prowadzi donikąd</string>
+    <!-- %1$s is a file name, %2$s why it can't be opened. -->
+    <string name="files_cant_open">nie można otworzyć %1$s: %2$s</string>
+    <!-- The title while files are selected. -->
+    <string name="files_selected" tools:ignore="PluralsCandidate">zaznaczono: %1$d</string>
+    <string name="files_filter_hint">filtruj ten folder</string>
+    <!-- The home folder, /root: the title there and a quick jump. -->
+    <string name="files_home">katalog domowy</string>
+    <!-- Quick jumps to /root/.config, /root/Downloads and / -->
+    <string name="files_place_config">konfiguracja</string>
+    <string name="files_place_downloads">pobrane</string>
+    <!-- The phone folders the user granted (PhoneFolders), and the list of them. -->
+    <string name="files_place_phone_folders">foldery telefonu</string>
+    <string name="files_add_phone_folder">dodaj folder telefonu</string>
+    <string name="files_no_phone_folders">brak folderów telefonu: dodaj je z menu</string>
+    <string name="files_place_system">system</string>
+    <string name="files_search">szukaj</string>
+    <string name="files_more">więcej</string>
+    <string name="files_new_file">nowy plik</string>
+    <string name="files_new_folder">nowy folder</string>
+    <string name="files_hide_hidden">ukryj ukryte pliki</string>
+    <string name="files_show_hidden">pokaż ukryte pliki</string>
+    <string name="files_open_terminal">otwórz tu terminal</string>
+    <string name="files_empty_folder">pusty folder</string>
+    <string name="files_no_matches">brak dopasowań</string>
+    <string name="files_create">utwórz</string>
+    <string name="files_rename">zmień nazwę</string>
+    <!-- %1$s is a file or folder name. -->
+    <string name="files_delete_one">usunąć %1$s?</string>
+    <plurals name="files_delete_items">
+        <item quantity="one">usunąć %1$d element?</item>
+        <item quantity="few">usunąć %1$d elementy?</item>
+        <item quantity="many">usunąć %1$d elementów?</item>
+        <item quantity="other">usunąć %1$d elementu?</item>
+    </plurals>
+    <string name="files_delete_message">Tego nie można cofnąć.</string>
+    <string name="files_delete">usuń</string>
+    <!-- How many items a folder holds, or how many are copied or cut. -->
+    <plurals name="files_items">
+        <item quantity="one">%1$d element</item>
+        <item quantity="few">%1$d elementy</item>
+        <item quantity="many">%1$d elementów</item>
+        <item quantity="other">%1$d elementu</item>
+    </plurals>
+    <!-- A folder whose contents can't be counted. -->
+    <string name="files_folder">folder</string>
+    <string name="files_copy">kopiuj</string>
+    <string name="files_cut">wytnij</string>
+    <string name="files_select_all">zaznacz wszystko</string>
+    <string name="files_edit">edytuj</string>
+    <string name="files_open_with">otwórz w…</string>
+    <string name="files_share">udostępnij</string>
+    <string name="files_cancel">anuluj</string>
+    <string name="files_move_here">przenieś tutaj</string>
+    <string name="files_paste_here">wklej tutaj</string>
+
+    <!-- The editor's name in Recents when it opens without a file. -->
+    <string name="editor_title">Edytor</string>
+    <!-- %1$s is a file name, %2$s why it can't be read. -->
+    <string name="editor_cant_read">nie można odczytać %1$s: %2$s</string>
+    <!-- %1$s is a file name, %2$s why it can't be saved. -->
+    <string name="editor_cant_save">nie można zapisać %1$s: %2$s</string>
+    <!-- Searching in the file found nothing. -->
+    <string name="editor_not_found">nie znaleziono</string>
+    <string name="editor_find_hint">znajdź w pliku</string>
+    <!-- The title of a file with unsaved changes; %1$s is its name. -->
+    <string name="editor_title_unsaved">%1$s *</string>
+    <string name="editor_previous_match">poprzednie dopasowanie</string>
+    <string name="editor_next_match">następne dopasowanie</string>
+    <string name="editor_save">zapisz</string>
+    <string name="editor_find">znajdź</string>
+    <string name="editor_no_wrap">nie zawijaj wierszy</string>
+    <string name="editor_wrap">zawijaj wiersze</string>
+    <string name="editor_show_in_files">pokaż w plikach</string>
+    <!-- micro is a terminal text editor. -->
+    <string name="editor_open_in_micro">otwórz w micro</string>
+    <!-- %1$s is a file name. -->
+    <string name="editor_save_confirm">zapisać %1$s?</string>
+    <string name="editor_save_confirm_message">Masz niezapisane zmiany.</string>
+    <string name="editor_discard">odrzuć</string>
+    <!-- Screen reader names of the editor's arrow, undo and redo keys. -->
+    <string name="editor_key_left">w lewo</string>
+    <string name="editor_key_up">w górę</string>
+    <string name="editor_key_down">w dół</string>
+    <string name="editor_key_right">w prawo</string>
+    <string name="editor_key_undo">cofnij</string>
+    <string name="editor_key_redo">ponów</string>
+    <!-- The editor's own screen, with recent files. -->
+    <string name="editor_home_title">edytor</string>
+    <string name="editor_new">nowy</string>
+    <string name="editor_browse">przeglądaj</string>
+    <string name="editor_recent">ostatnie</string>
+    <string name="editor_recent_empty">Tu pojawią się edytowane przez ciebie pliki.</string>
+    <string name="editor_new_file_hint">ścieżka w Linuksie</string>
+
+    <string name="prompt_listening">słucham…</string>
+    <string name="prompt_hint_apps">otwórz aplikację…</string>
+    <!-- %1$s is a coding agent's command, like claude. -->
+    <string name="prompt_hint_ask">otwórz aplikację lub zapytaj %1$s…</string>
+    <!-- Shown after typing: Enter sends the text to the coding agent. -->
+    <string name="prompt_enter_ask">⏎ zapytaj</string>
+    <!-- In place of the coding agent's name when none is picked. -->
+    <string name="prompt_agent">agent</string>
+    <!-- The leading spaces line it up with the agents above it. -->
+    <string name="prompt_manage_agents">"  zarządzaj agentami…"</string>
+
+    <!-- Speech input errors, in the prompt bar and to widgets. -->
+    <string name="prompt_speech_no_recognizer">brak rozpoznawania mowy na tym telefonie</string>
+    <string name="prompt_speech_refused">rozpoznawanie mowy w telefonie nie pozwala na użycie przez inne aplikacje</string>
+    <!-- %1$d is the recognizer's error code. -->
+    <string name="prompt_speech_failed">rozpoznawanie mowy nie powiodło się (%1$d)</string>
+    <string name="prompt_speech_language">mowa nie jest dostępna w tym języku</string>
+    <string name="prompt_speech_not_downloaded">mowa dla tego języka nie jest pobrana na ten telefon</string>
+    <string name="prompt_speech_mic_permission">wymagane uprawnienie do mikrofonu</string>
+    <string name="prompt_speech_network">rozpoznawanie mowy wymaga połączenia z siecią</string>
+</resources>

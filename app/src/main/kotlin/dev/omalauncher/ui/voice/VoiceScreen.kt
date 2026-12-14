@@ -75,6 +75,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
@@ -84,6 +85,7 @@ import androidx.compose.runtime.State
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -131,6 +133,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -208,8 +211,14 @@ fun VoiceScreen(
     val field = remember { FocusRequester() }
     val focus = LocalFocusManager.current
     val typing = session.typing
+    val view = LocalView.current
+    val active by remember { derivedStateOf { speech.listening || speaker.speaking || session.busy || session.approvals.isNotEmpty() } }
 
     DisposableEffect(Unit) { onDispose { speech.cancel() } }
+    DisposableEffect(view, active) {
+        view.keepScreenOn = active
+        onDispose { view.keepScreenOn = false }
+    }
     // The phone's text-to-speech engine may have been changed meanwhile.
     LifecycleResumeEffect(Unit) {
         speaker.warmUp()
@@ -423,7 +432,8 @@ fun VoiceScreen(
                             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
                         ) {
                             val entries = items()
-                            items(entries.size) { i -> Message(entries[i], bitmaps, onErase = speech::erase) { viewing = it } }
+                            val newest = entries.size - session.transcript.size
+                            items(entries.size, key = { i -> if (i < newest) entries[i].who else entries.size - 1 - i }) { i -> Message(entries[i], bitmaps, onErase = speech::erase) { viewing = it } }
                         }
                     }
                     val touch = remember { MutableInteractionSource() }
@@ -642,13 +652,16 @@ private fun VoiceSettings(
     val shown = language ?: launcher.language
     val supertonicOn = SupertonicModel.files.changes.let { SupertonicModel.files.used(context) }
     val bySupertonic = supertonicOn && speaker.supertonic(shown)
+    val engineLanguages by produceState(emptyList<String>(), ready, returns, supertonicOn) { value = speaker.languages() }
     val languages =
-        remember(ready, returns, supertonicOn) {
-            (speaker.languages() + AppLanguage.supported.map { Locale.forLanguageTag(it).language })
+        remember(engineLanguages) {
+            (engineLanguages + AppLanguage.supported.map { Locale.forLanguageTag(it).language })
                 .distinct()
                 .sortedBy { AppLanguage.name(it).lowercase(launcher) }
         }
-    val voices = remember(ready, shown, returns) { speaker.voices(shown) }
+    val voices by key(shown) { produceState(emptyList<android.speech.tts.Voice>(), ready, returns) { value = speaker.voices(shown) } }
+    val locale = speaker.locale
+    val reads by key(locale) { produceState(true, ready, returns, supertonicOn) { value = speaker.reads(locale) } }
 
     fun sample() {
         val locale = speaker.locale
@@ -718,12 +731,9 @@ private fun VoiceSettings(
                 }
             val current = voices.firstOrNull { it.name == session.voice }
             // A stand-in like Google's "de-DE-language" is left out of the engine's list.
-            val chosen =
-                remember(voices, current, session.language) {
-                    if (current != null) return@remember null
-                    val v = speaker.current() ?: return@remember null
-                    labels[v.name] ?: v.locale.getDisplayCountry(launcher).ifEmpty { null }
-                }
+            val chosen by produceState<String?>(null, voices, current, session.language) {
+                value = if (current != null) null else speaker.current()?.let { v -> labels[v.name] ?: v.locale.getDisplayCountry(launcher).ifEmpty { null } }
+            }
             val default = chosen?.let { stringResource(R.string.voice_default_named, it) } ?: stringResource(R.string.voice_default)
             Setting(stringResource(R.string.voice_voice)) {
                 Box {
@@ -751,7 +761,7 @@ private fun VoiceSettings(
             }
         }
 
-        if (!speaker.reads(speaker.locale)) {
+        if (!reads) {
             BasicText(stringResource(R.string.voice_no_voice, AppLanguage.name(speaker.locale.language)), style = Mono.copy(color = Palette.red, fontSize = TextSize.Small))
         }
         BracketAction(stringResource(R.string.voice_tts_settings), Palette.accent) {
@@ -972,13 +982,15 @@ private fun Message(
         HEARING -> Hearing(e.text, onErase)
         "you" ->
             Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterEnd) {
-                BasicText(
-                    e.text,
-                    Modifier.widthIn(max = 300.dp).clip(LauncherStyle.shape(14.dp)).background(Palette.surface).padding(horizontal = 12.dp, vertical = 8.dp),
-                    style = Mono.copy(color = Palette.foreground),
-                )
+                SelectionContainer {
+                    BasicText(
+                        e.text,
+                        Modifier.widthIn(max = 300.dp).clip(LauncherStyle.shape(14.dp)).background(Palette.surface).padding(horizontal = 12.dp, vertical = 8.dp),
+                        style = Mono.copy(color = Palette.foreground),
+                    )
+                }
             }
-        "note" -> BasicText("· " + e.text, Modifier.fillMaxWidth(), style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small))
+        "note" -> SelectionContainer { BasicText("· " + e.text, Modifier.fillMaxWidth(), style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small)) }
         "you-image" -> {
             val file = e.text.substringBefore('|')
             val bitmap = rememberBitmap(file, 600, bitmaps)
@@ -997,10 +1009,10 @@ private fun Message(
                     bitmap?.let { Image(it, name, Modifier.fillMaxWidth().heightIn(max = 260.dp), contentScale = ContentScale.Fit) }
                         ?: Spacer(Modifier.height(120.dp))
                 }
-                BasicText(name, style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small))
+                SelectionContainer { BasicText(name, style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small)) }
             }
         }
-        else -> BasicText(e.text.ifBlank { "…" }, Modifier.fillMaxWidth(), style = Mono.copy(color = Palette.foreground, fontSize = TextSize.Item))
+        else -> SelectionContainer { BasicText(e.text.ifBlank { "…" }, Modifier.fillMaxWidth(), style = Mono.copy(color = Palette.foreground, fontSize = TextSize.Item)) }
     }
 }
 

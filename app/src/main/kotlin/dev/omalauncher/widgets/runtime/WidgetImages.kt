@@ -18,6 +18,7 @@ internal class WidgetImages(
     private val services: Services,
     private val report: (String) -> Unit,
     private val retract: (String) -> Unit = {},
+    private val pickedFile: (String) -> File? = { null },
 ) {
     var scope: CoroutineScope? = null
 
@@ -116,7 +117,7 @@ internal class WidgetImages(
         val gone = requests.filter(which)
         requests.removeAll(gone.toSet())
         for (src in gone) {
-            images.remove(src)
+            (images.remove(src) as? WidgetImage.Animated)?.stopAll()
             stamps.remove(src)
             used.remove(src)
         }
@@ -147,7 +148,12 @@ internal class WidgetImages(
         if (remote && images[src] != null) return
         val decoded =
             withContext(Dispatchers.IO) {
-                val file = if (src.startsWith("asset:") || remote) null else services.guestFile(src)
+                val file =
+                    when {
+                        src.startsWith("asset:") || remote -> null
+                        src.startsWith(PickedImages.PREFIX) -> pickedFile(src) ?: return@withContext Result.success(null)
+                        else -> services.guestFile(src)
+                    }
                 val stamp = file?.lastModified() ?: 0L
                 if (!remote && stamps[src] == stamp) return@withContext null
                 stamps[src] = stamp
@@ -156,7 +162,7 @@ internal class WidgetImages(
         val image = decoded.getOrNull()
         val failure = if (remote) "image '$src' couldn't be downloaded, or isn't an image" else "image '$src' couldn't be loaded"
         if (image == null) report(failure) else retract(failure)
-        images[src] = image
+        (images.put(src, image) as? WidgetImage.Animated)?.stopAll()
     }
 
     private suspend fun decode(
@@ -169,13 +175,18 @@ internal class WidgetImages(
                     if (file.length() >= MAX_FILE_BYTES) return null
                     val head = ByteArray(64)
                     val n = file.inputStream().use { it.read(head) }
-                    if (n <= 0 || !isSvg(head.copyOf(n))) return raster(decodeSampled(file, MAX_IMAGE_SIDE / 2, maxBytes = MAX_IMAGE_BYTES.toLong()))
+                    val prefix = if (n > 0) head.copyOf(n) else ByteArray(0)
+                    if (n <= 0 || !isSvg(prefix)) {
+                        if (program.level >= ANIMATED_LEVEL && isMaybeAnimated(prefix)) decodeAnimated(file, MAX_IMAGE_SIDE, MAX_IMAGE_BYTES.toLong())?.let { return it }
+                        return raster(decodeSampled(file, MAX_IMAGE_SIDE / 2, maxBytes = MAX_IMAGE_BYTES.toLong()))
+                    }
                     file.readBytes()
                 }
                 src.startsWith("https://") -> if (program.level < 8) return null else services.remoteFile(src)?.readBytes() ?: return null
                 else -> program.asset(src.removePrefix("asset:")) ?: return null
             }
         if (isSvg(bytes)) return if (bytes.size <= MAX_SVG_BYTES) decodeSvg(bytes)?.let { WidgetImage.Vector(it) } else null
+        if (program.level >= ANIMATED_LEVEL && isMaybeAnimated(bytes)) decodeAnimated(bytes, MAX_IMAGE_SIDE, MAX_IMAGE_BYTES.toLong())?.let { return it }
         val minSide = if (src.startsWith("https://")) MAX_IMAGE_SIDE / 2 else Int.MAX_VALUE
         return raster(decodeSampled(bytes, minSide, maxBytes = MAX_IMAGE_BYTES.toLong()))
     }
@@ -198,6 +209,8 @@ internal class WidgetImages(
         private const val STREAM_RECHECK_MS = 1_000L
 
         private const val MAX_IMAGES = 64
+
+        private const val ANIMATED_LEVEL = 31
 
         private const val UNUSED_MS = 2_000L
 

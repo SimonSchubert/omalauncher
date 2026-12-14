@@ -16,6 +16,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import java.io.File
 
 /** Never writes over an edit it hasn't read, or over a file that didn't parse. */
@@ -99,6 +100,13 @@ class SyncedFile(
             }
     }
 
+    suspend fun settle() {
+        if (watching == null) return
+        withTimeoutOrNull(SETTLE_MS) {
+            while (withContext(Dispatchers.IO) { runCatching { file.readText().trimEnd() }.getOrNull() } != onDisk) delay(SETTLE_POLL_MS)
+        }
+    }
+
     val exists get() = file.isFile
 
     fun save() {
@@ -161,6 +169,10 @@ class SyncedFile(
 
     private companion object {
         const val SAVE_DELAY_MS = 400L
+
+        const val SETTLE_MS = 3_000L
+
+        const val SETTLE_POLL_MS = 50L
 
         const val MAX_OURS = 8
     }

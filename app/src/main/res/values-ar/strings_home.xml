@@ -113,4 +113,5 @@
     <string name="home_android_widgets_empty">لا توجد أدوات</string>
     <string name="home_android_widget_configure">إعداد</string>
     <string name="home_android_widget_unavailable">الأداة غير متوفرة</string>
+    <string name="home_clear_text">مسح</string>
 </resources>

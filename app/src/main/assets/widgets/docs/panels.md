@@ -15,6 +15,10 @@ swipe-down = "controls.owl"    # "none" by default: nothing until one is picked
 double-tap = "voice.owl"       # "none" by default; "lock" locks the screen (GitHub and F-Droid builds)
 ```
 
+The store has a section of panels too (settings › gestures › more panels in the store): installing one asks which
+gesture opens it. A store panel is `market-panel-<author>-<name>.owl`; docs/sharing.md says how to submit one.
+An app drawer goes in the store with `category: "drawer"` in its `meta`.
+
 A double tap counts where no tile takes the taps: empty space, or a face whose touch handlers don't take them.
 
 The drawer is the panel picked for swiping up, else `drawer.owl`, else `.stock-drawer.owl`: the drawer as this
@@ -28,7 +32,8 @@ through, to 1, solid; without one 0.97, so home barely shows (owl 13). `drawer.o
 a panel's outer node without a `background` of its own, or it covers home whatever `opacity` is; a background on the
 boxes inside it is fine.
 
-Opening the drawer brings up the keyboard, so search is ready. For a drawer that's more for scrolling, `keyboard: false`
+Opening the drawer brings up the keyboard, so search is ready; scrolling its list puts the keyboard away, and a tap on
+the bar brings it back. For a drawer that's more for scrolling, `keyboard: false`
 (owl 15) leaves it down: tap the prompt bar to search, and a hardware keyboard types into it as before. It's `true` or
 `false` in the file, not an expression; a panel from the top has no bar, so there it changes nothing.
 

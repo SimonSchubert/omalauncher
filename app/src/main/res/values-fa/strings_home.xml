@@ -105,4 +105,5 @@
     <string name="home_android_widgets_empty">ویجتی پیدا نشد</string>
     <string name="home_android_widget_configure">پیکربندی</string>
     <string name="home_android_widget_unavailable">ویجت در دسترس نیست</string>
+    <string name="home_clear_text">پاک کردن</string>
 </resources>

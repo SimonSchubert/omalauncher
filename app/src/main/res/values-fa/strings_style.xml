@@ -203,4 +203,16 @@
     <string name="agents_remove">حذف</string>
     <string name="agents_still_running">⁨%1$s⁩ هنوز در حال اجراست: آن را ببندید و دوباره حذفش کنید</string>
     <string name="agents_install">نصب</string>
+    <string name="style_parallax">پارالاکس پس‌زمینه</string>
+    <string name="gestures_store">پنل‌های بیشتر در فروشگاه</string>
+    <string name="style_app_animation">انیمیشن باز شدن برنامه‌ها</string>
+    <string name="gestures_share">هم‌رسانی</string>
+    <string name="gestures_app_drawer">کشوی برنامه‌ها</string>
+    <string name="style_terminal_splash">انیمیشن شروع</string>
+    <string name="style_page_turn">ورق زدن</string>
+    <string name="style_page_turn_flat">تخت</string>
+    <string name="style_page_turn_curl">خمیده</string>
+    <string name="style_screens_frame">قاب</string>
+    <string name="style_screens_wrap">تمام صفحه</string>
+    <string name="style_screens_inset">با حاشیه</string>
 </resources>

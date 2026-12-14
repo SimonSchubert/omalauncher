@@ -119,9 +119,15 @@ object LauncherStyle {
 
     val recentApps get() = style[Style.RECENT_APPS]
 
+    val appAnimation get() = style[Style.APP_ANIMATION]
+
     val emptyPageLeft get() = style[Style.EMPTY_PAGE_LEFT]
 
     val emptyPageRight get() = style[Style.EMPTY_PAGE_RIGHT]
+
+    val parallax get() = style[Style.PARALLAX]
+
+    val pageTurn get() = style[Style.PAGE_TURN]
 
     val homePage get() = style[Style.HOME_PAGE]
 
@@ -139,6 +145,8 @@ object LauncherStyle {
     val borderWidth: Dp get() = style[Style.TILE_BORDER_WIDTH].toFloat().dp
 
     val panelBorderWidth: Dp get() = style[Style.SCREEN_BORDER_WIDTH].toFloat().dp
+
+    val panelsWrapScreen: Boolean get() = style[Style.SCREEN_WRAP]
 
     val focusWidth: Dp get() = maxOf(borderWidth, 2.dp)
 

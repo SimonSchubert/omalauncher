@@ -9,7 +9,6 @@ import androidx.annotation.StringRes
 import dev.omalauncher.R
 import dev.omalauncher.system.CountingInputStream
 import dev.omalauncher.storage.LauncherData
-import dev.omalauncher.widgets.lang.hex
 import dev.omalauncher.net.openHttp
 import dev.omalauncher.upgrade.Provisioner
 import dev.omalauncher.upgrade.StepJournal
@@ -25,8 +24,7 @@ import java.io.BufferedInputStream
 import java.io.File
 import java.io.IOException
 import java.net.HttpURLConnection
-import java.security.DigestInputStream
-import java.security.MessageDigest
+import java.nio.file.Files
 import java.util.concurrent.TimeUnit
 import java.util.zip.GZIPInputStream
 import kotlin.concurrent.thread
@@ -64,11 +62,6 @@ private val PACKAGES =
         // (`su postgres` says the account expired, as Arch locks system accounts).
         "inetutils", "sudo",
     )
-
-/** Omarchy's Winamp-style player; not in Arch's ARM repos, but upstream ships an arm64 build. */
-private const val CLIAMP_VERSION = "v2.3.0"
-private const val CLIAMP_URL = "https://github.com/bjarneo/cliamp/releases/download/$CLIAMP_VERSION/cliamp-linux-arm64"
-private const val CLIAMP_SHA256 = "827b4aa879feecab33ea621dc1460c60ffa765c210b5046d679ce5a4073d2b32"
 
 /** Firmware and kernel modules are useless under proot; pacman never unpacks them. */
 private const val NO_EXTRACT = "NoExtract = usr/lib/firmware/* usr/lib/modules/*"
@@ -168,7 +161,7 @@ class Bootstrap(
             },
             Step("packages-2", Stage.Packages, R.string.linux_step_packages, network = true) {
                 try {
-                    guest(pacmanInstall(PACKAGES, refresh = true))
+                    guest(pacmanInstall(if (journal.ranAny("packages-")) pacman.withoutRemoved(PACKAGES) else PACKAGES, refresh = true))
                 } catch (e: IllegalStateException) {
                     if (Mirrors.downloadFailed(log.toList())) {
                         Mirrors.rotate(proot.rootfs, log.toList())
@@ -177,8 +170,8 @@ class Bootstrap(
                     throw e
                 }
             },
+            Step("opencode-npm-options-1", Stage.Configure, R.string.linux_step_configure, network = false) { dropOpenCodeNpmOptions() },
             Step("keymap-1", Stage.Packages, R.string.linux_step_keymap, network = false, isDone = { proot.keymap.exists() }) { compileKeymap() },
-            Step("cliamp-$CLIAMP_VERSION", Stage.Packages, R.string.linux_step_cliamp, network = true) { installCliamp() },
         )
 
     private fun Step.done() = isDone?.invoke() ?: (id in journal)
@@ -537,6 +530,14 @@ class Bootstrap(
         if (runCatching { file.readText() }.getOrDefault("").isBlank()) file.writeText(java.util.UUID.randomUUID().toString().replace("-", "") + "\n")
     }
 
+    private fun dropOpenCodeNpmOptions() {
+        val config = File(proot.home, MISE_GLOBAL_CONFIG)
+        if (!config.isFile || Files.isSymbolicLink(config.toPath())) return
+        val text = config.readText()
+        val fixed = withoutOpenCodeNpmOptions(text)
+        if (fixed != text) writeAtomically(config, fixed.toByteArray())
+    }
+
     private fun compileKeymap() {
         guest(
             "xkbcli compile-keymap --layout us > /tmp/keymap.xkb || " +
@@ -544,39 +545,6 @@ class Bootstrap(
         )
         // Clients mmap the keymap and parse it as a C string.
         writeAtomically(proot.keymap, proot.hostFile("/tmp/keymap.xkb").readBytes() + 0)
-    }
-
-    /**
-     * Streamed to disk and hashed on the way: the binary is ~36 MB, and holding it while a buffer
-     * doubles needs more heap than small phones give an app (48 MB on a 2 GB Android 10 device).
-     */
-    private fun installCliamp() {
-        val target = File(proot.rootfs, "usr/local/bin/cliamp")
-        val tmp = File(target.parentFile, ".cliamp.download")
-        val digest = MessageDigest.getInstance("SHA-256")
-        val conn = openHttp(CLIAMP_URL, connectTimeout = 10_000, readTimeout = 20_000)
-        try {
-            conn.useCaches = false
-            if (conn.responseCode != 200) throw IOException("HTTP ${conn.responseCode} for $CLIAMP_URL")
-            target.parentFile?.mkdirs()
-            DigestInputStream(conn.inputStream, digest).use { input ->
-                tmp.outputStream().use { out ->
-                    input.copyTo(out, 1 shl 16)
-                    out.fd.sync()
-                }
-            }
-        } finally {
-            conn.disconnect()
-        }
-        if (digest.digest().hex() != CLIAMP_SHA256) {
-            tmp.delete()
-            error(text(R.string.linux_error_cliamp_mismatch, CLIAMP_VERSION))
-        }
-        tmp.setExecutable(true, false)
-        if (!tmp.renameTo(target)) {
-            tmp.delete()
-            error(text(R.string.linux_error_cant_replace, target))
-        }
     }
 
     /**

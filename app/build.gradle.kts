@@ -27,8 +27,8 @@ android {
         applicationId = "dev.omalauncher.health"
         minSdk = 29
         targetSdk = 37
-        versionCode = 52
-        versionName = "1.16.0"
+        versionCode = 56
+        versionName = "1.20.0"
         ndk { abiFilters += "arm64-v8a" }
     }
 
@@ -200,6 +200,7 @@ composeCompiler {
 
 dependencies {
     implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.navigationevent)
     implementation(libs.compose.runtime)
     implementation(libs.compose.foundation)
     implementation(libs.compose.ui)

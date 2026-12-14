@@ -1,9 +1,16 @@
 package dev.omalauncher.widgets.runtime
 
 import android.graphics.Canvas
+import android.graphics.ImageDecoder
 import android.graphics.Paint
 import android.graphics.Picture
 import android.graphics.RenderNode
+import android.graphics.drawable.AnimatedImageDrawable
+import android.graphics.drawable.Drawable
+import android.os.Handler
+import android.os.Looper
+import androidx.annotation.MainThread
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ImageBitmap
@@ -13,7 +20,13 @@ import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.painter.Painter
 import com.caverock.androidsvg.SVG
+import java.io.File
+import java.nio.ByteBuffer
 import kotlin.math.ceil
+import kotlin.math.max
+import kotlin.math.min
+import kotlin.math.roundToInt
+import kotlin.math.sqrt
 
 sealed interface WidgetImage {
     data class Raster(val bitmap: ImageBitmap) : WidgetImage
@@ -33,6 +46,144 @@ sealed interface WidgetImage {
                     }
                 }
     }
+
+    class Animated(
+        val drawable: AnimatedImageDrawable,
+        val width: Int,
+        val height: Int,
+    ) : WidgetImage {
+        val frame = mutableIntStateOf(0)
+        private var playing = 0
+        private val handler = Handler(Looper.getMainLooper())
+        private val callback =
+            object : Drawable.Callback {
+                override fun invalidateDrawable(who: Drawable) {
+                    handler.post { frame.intValue++ }
+                }
+
+                override fun scheduleDrawable(
+                    who: Drawable,
+                    what: Runnable,
+                    `when`: Long,
+                ) {
+                    handler.postAtTime(what, who, `when`)
+                }
+
+                override fun unscheduleDrawable(
+                    who: Drawable,
+                    what: Runnable,
+                ) {
+                    handler.removeCallbacks(what, who)
+                }
+            }
+
+        init {
+            drawable.setBounds(0, 0, width, height)
+            drawable.callback = callback
+        }
+
+        @MainThread
+        fun setPlaying(active: Boolean) {
+            if (active) {
+                playing++
+                if (playing == 1) drawable.start()
+            } else if (playing > 0) {
+                playing--
+                if (playing == 0) drawable.stop()
+            }
+        }
+
+        @MainThread
+        fun stopAll() {
+            playing = 0
+            drawable.stop()
+        }
+    }
+}
+
+fun isMaybeAnimated(bytes: ByteArray): Boolean =
+    bytes.startsWith("GIF87a") || bytes.startsWith("GIF89a") || (bytes.startsWith("RIFF") && bytes.startsWith("WEBP", at = 8))
+
+private fun ByteArray.startsWith(
+    ascii: String,
+    at: Int = 0,
+): Boolean = size >= at + ascii.length && ascii.indices.all { this[at + it] == ascii[it].code.toByte() }
+
+fun scaledTargetSize(
+    width: Int,
+    height: Int,
+    maxSide: Int,
+    maxBytes: Long,
+): Pair<Int, Int>? {
+    if (width <= 0 || height <= 0 || maxSide <= 0 || maxBytes < 4L) return null
+    val longest = max(width, height).toDouble()
+    var scale = min(1.0, maxSide.toDouble() / longest)
+    val maxPixels = maxBytes / 4L
+    val scaledPixels = width * scale * height * scale
+    if (scaledPixels > maxPixels) {
+        scale *= sqrt(maxPixels.toDouble() / scaledPixels)
+    }
+    val w = max(1, (width * scale).roundToInt())
+    val h = max(1, (height * scale).roundToInt())
+    if (w.toLong() * h * 4L > maxBytes) return null
+    return w to h
+}
+
+fun decodeAnimated(
+    file: File,
+    maxSide: Int,
+    maxBytes: Long,
+): WidgetImage.Animated? = decodeAnimated(ImageDecoder.createSource(file), maxSide, maxBytes)
+
+fun decodeAnimated(
+    bytes: ByteArray,
+    maxSide: Int,
+    maxBytes: Long,
+): WidgetImage.Animated? = decodeAnimated(ImageDecoder.createSource(ByteBuffer.wrap(bytes)), maxSide, maxBytes)
+
+private class NotAnimated : Exception(null, null, false, false)
+
+private fun decodeAnimated(
+    source: ImageDecoder.Source,
+    maxSide: Int,
+    maxBytes: Long,
+): WidgetImage.Animated? =
+    try {
+        var tw = 0
+        var th = 0
+        val drawable =
+            ImageDecoder.decodeDrawable(source) { decoder, info, _ ->
+                if (!info.isAnimated) throw NotAnimated()
+                val (w, h) = scaledTargetSize(info.size.width, info.size.height, maxSide, maxBytes) ?: throw NotAnimated()
+                tw = w
+                th = h
+                decoder.setTargetSize(w, h)
+            }
+        (drawable as? AnimatedImageDrawable)?.let {
+            it.repeatCount = AnimatedImageDrawable.REPEAT_INFINITE
+            WidgetImage.Animated(it, tw, th)
+        }
+    } catch (_: Throwable) {
+        null
+    }
+
+fun drawAnimated(
+    canvas: Canvas,
+    image: WidgetImage.Animated,
+    x: Float,
+    y: Float,
+    w: Float,
+    h: Float,
+    filter: android.graphics.ColorFilter? = null,
+) {
+    image.frame.intValue
+    if (image.width <= 0 || image.height <= 0 || w <= 0f || h <= 0f) return
+    val save = canvas.save()
+    canvas.translate(x, y)
+    canvas.scale(w / image.width, h / image.height)
+    if (filter != null) canvas.saveLayer(0f, 0f, image.width.toFloat(), image.height.toFloat(), Paint().apply { colorFilter = filter })
+    image.drawable.draw(canvas)
+    canvas.restoreToCount(save)
 }
 
 /** XML starts with '<' (after a BOM or blank space), which no PNG, JPEG or WebP does. */

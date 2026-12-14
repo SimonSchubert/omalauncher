@@ -6,6 +6,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+CHROME="${CHROME:-$(command -v google-chrome chromium | head -1)}"
 CHROME="${CHROME:-/Applications/Google Chrome.app/Contents/MacOS/Google Chrome}"
 COUNT=8
 declare -A LANG_OF=([en-US]=en [id]=id [es-419]=es [es-ES]=es [pt-BR]=pt [de-DE]=de [zh-CN]=zh [ru-RU]=ru [ja-JP]=ja [uk]=uk [tr-TR]=tr [it-IT]=it)

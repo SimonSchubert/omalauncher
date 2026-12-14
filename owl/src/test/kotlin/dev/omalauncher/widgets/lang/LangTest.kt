@@ -9,6 +9,8 @@ import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
 import org.junit.Test
 import java.util.Locale
+import java.util.concurrent.CountDownLatch
+import kotlin.concurrent.thread
 
 class LangTest {
     private class TestHost(
@@ -77,6 +79,13 @@ class LangTest {
         override fun pasteInto(slot: Int) {
             slots[slot] = Str(clipboard)
             actions += "paste $slot"
+        }
+
+        override fun pickImagesInto(
+            slot: Int,
+            many: Boolean,
+        ) {
+            actions += "pick $slot $many"
         }
     }
 
@@ -390,6 +399,23 @@ class LangTest {
         assertTrue(compileError("$widget Text { text: paste() } }").contains("puts the clipboard's text into a state"))
         assertTrue(compileError("$widget onTap: { let c = paste() }\n Text { text: clip } }").contains("puts the clipboard's text into a state"))
         assertTrue(compileError("widget {\n meta { owl: 28 }\n state clip = \"\"\n onTap: clip = paste()\n Text { text: clip } }").contains("needs owl 29"))
+    }
+
+    @Test fun pickedPhotosGoIntoAState() {
+        val p = Compiler.compile("widget {\n meta { owl: 31 }\n state photo = null persist\n state all = []\n onTap: { photo = pickImage(); all = pickImages() }\n Image { src: photo } }")
+        val host = TestHost(p)
+        p.onTap!!.run(Env.root(host), emptyList())
+        assertEquals(listOf("pick 0 false", "pick 1 true"), host.actions)
+        assertEquals(listOf("show photos you pick on Android"), p.commands.distinct())
+        val widget = "widget {\n meta { owl: 31 }\n state photo = null\n"
+        assertTrue(compileError("$widget onTap: pickImage()\n Image { src: photo } }").contains("photo = pickImage()"))
+        assertTrue(compileError("$widget onTap: photo = pickImage(1)\n Image { src: photo } }").contains("pickImage takes no values"))
+        assertTrue(compileError("app {\n meta { owl: 31 }\n state photo = null\n Box { onLongPress: photo = pickImage(); Image { src: photo } } }").contains("only in onTap"))
+        assertTrue(compileError("$widget every 5s { photo = pickImages() }\n Image { src: photo } }").contains("only in onTap"))
+        assertTrue(compileError("$widget Image { src: pickImage() } }").contains("photo = pickImage()"))
+        assertTrue(compileError("widget {\n meta { owl: 30 }\n state photo = null\n onTap: photo = pickImage()\n Image { src: photo } }").contains("needs owl 31"))
+        assertTrue(compileError("widget {\n meta { owl: 30 }\n state photo = null\n onTap: photo = pickImages()\n Image { src: photo } }").contains("needs owl 31"))
+        Compiler.compile("keybar {\n meta { owl: 15 }\n Box { onTap: pickImages(); Text { text: 1 } } }")
     }
 
     @Test fun httpSources() {
@@ -807,6 +833,23 @@ class LangTest {
         assertTrue(compileError("widget {\n meta { owl: 5 }\n Text { text: corners } }").contains("corners needs owl 6"))
     }
 
+    @Test fun screenRadiusIsTheScreensCorners() {
+        val rounded =
+            object : Host by TestHost(0) {
+                override fun tile(name: String): Value = if (name == "screenRadius") Num(38.0) else Null
+            }
+        val p = Compiler.compile("face {\n meta { owl: 31 }\n Box { border: 2; radius: screenRadius\n Text { text: screenRadius - 4 } } }")
+        val box = p.root.single() as WNode.Element
+        assertEquals(38.0, box.props["radius"]!!(Env.root(rounded)).num())
+        assertTrue(compileError("face {\n meta { owl: 30 }\n Box { radius: screenRadius } }").contains("screenRadius needs owl 31"))
+    }
+
+    @Test fun radiusCanFollowTheScreen() {
+        val p = Compiler.compile("face {\n meta { owl: 31 }\n Box { border: 2; radius: screen\n Text { text: 1 } } }")
+        assertEquals(Str("screen"), (p.root.single() as WNode.Element).props["radius"]!!.const)
+        assertTrue(compileError("face {\n meta { owl: 30 }\n Box { border: 2; radius: screen } }").contains("needs owl 31"))
+    }
+
     @Test fun gapsAndBorderFollowTheLauncherStyle() {
         val style =
             object : Host by TestHost(0) {
@@ -878,6 +921,26 @@ class LangTest {
             fail("expected the budget to stop this")
         } catch (e: WidgetError) {
             assertTrue(e.message!!.contains("too much work"))
+        }
+    }
+
+    @Test fun anUpdateOnAnotherThreadLeavesThisThreadsStepsResetting() {
+        val budget = Budget(100)
+        val inside = CountDownLatch(1)
+        val done = CountDownLatch(1)
+        val other =
+            thread {
+                budget.run {
+                    inside.countDown()
+                    done.await()
+                }
+            }
+        inside.await()
+        try {
+            repeat(10) { budget.run { budget.tick(50) } }
+        } finally {
+            done.countDown()
+            other.join()
         }
     }
 
@@ -1211,6 +1274,12 @@ class LangTest {
         val voice = "widget {\n meta { owl: 26 }\n Text { text: 1; onTap: appAction(\"voice\", \"o:x.owl\") } }"
         Compiler.compile(voice)
         assertTrue(compileError(voice.replace("owl: 26", "owl: 25")).contains("owl 26"))
+    }
+
+    @Test fun theAppStoresMenuNeedsOwl32() {
+        val pin = "widget {\n meta { owl: 32 }\n Text { text: 1; onTap: appAction(\"pin\", \"launcher:store\") } }"
+        Compiler.compile(pin)
+        assertTrue(compileError(pin.replace("owl: 32", "owl: 31")).contains("owl 32"))
     }
 
     @Test fun lockingTheScreenNeedsOwl30() {
@@ -2368,6 +2437,23 @@ class LangTest {
         assertEquals("3 item", texts("str.items(n)", "id", "state n = 3"))
         assertEquals("id", texts("lang()", "id"))
         assertEquals("terasa", texts("get(str, k)", "id", "state k = \"feels\""))
+    }
+
+    @Test fun traditionalChineseHasItsOwnStringsOrSimplifiedOnes() {
+        fun shown(sets: String, tag: String, expr: String = "str.a") =
+            inLocale(Locale.forLanguageTag(tag)) {
+                val p = Compiler.compile("widget \"t\" {\n meta { owl: 16 }\n strings { en { a: \"en\" } $sets }\n Text { text: $expr }\n}")
+                ((p.root.single() as WNode.Element).props["text"]!!(Env.root(TestHost(p)))).toString()
+            }
+        val both = "zh { a: \"zh\" } zht { a: \"zht\" }"
+        for (tag in listOf("zh-TW", "zh-HK", "zh-MO", "zh-Hant", "zh-Hant-TW")) {
+            assertEquals(tag, "zht", shown(both, tag))
+            assertEquals(tag, "zh", shown("zh { a: \"zh\" }", tag))
+            assertEquals(tag, "en", shown("", tag))
+            assertEquals(tag, "zh", shown(both, tag, "lang()"))
+        }
+        for (tag in listOf("zh", "zh-CN", "zh-SG", "zh-Hans-HK")) assertEquals(tag, "zh", shown(both, tag))
+        assertEquals("en", shown(both, "en-HK"))
     }
 
     @Test fun stringsCatchWhatDoesntMatchEnglish() {

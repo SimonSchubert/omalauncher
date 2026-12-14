@@ -8,7 +8,7 @@ when lists reorder; over a map, `x` is each `{key, value}`), and `let x = ...` i
 
 | node | properties |
 |---|---|
-| `Column` | `gap` (dp, default 4), `align: start/center/end`, `justify: start/center/end/spaceBetween/spaceAround/spaceEvenly`, `scroll: true`, `lazy: true` (scrolls, and a `for` right inside builds its rows only as they come into view, so a list of hundreds opens as fast as a short one; give it a height to fill, such as `weight: 1`, since inside a scrolling Column it builds everything, owl 11), `reverse: true` with `lazy` (lists from the end: the first item at the bottom, as search results sit right above a bar; when its items change it scrolls back to the first, owl 11) |
+| `Column` | `gap` (dp, default 4), `align: start/center/end`, `justify: start/center/end/spaceBetween/spaceAround/spaceEvenly`, `scroll: true`, `lazy: true` (scrolls, and a `for` right inside builds its rows only as they come into view, so a list of hundreds opens as fast as a short one; give it a height to fill, such as `weight: 1`, since inside a scrolling Column it builds everything, owl 11), `reverse: true` with `lazy` (lists from the end: the first item at the bottom, as search results sit right above a bar; when its items change it scrolls back to the first, owl 11), `scroll: n` with `lazy` (a number: the list glides to item `n`, counting from 0, each time `n` changes to one 0 or over, so a rail of letters or colors beside it can jump it there; set it to -1 as the finger scrolls the list, with `onTouch`, so the same jump works again. Launcher 1.18; older ones ignore it) |
 | `Row` | `gap` (8), `align: top/center/bottom`, `justify`, `wrap: true`, `scroll: true` (as wide as its nodes, scrolling sideways when that's wider than its room, like the strip's apps; not with `wrap`, owl 24) |
 | `Flow` | a Row that wraps to new lines |
 | `Box` | stacks children on top of each other; `align: center/top/bottom/start/end/topStart/topEnd/bottomStart/bottomEnd` |
@@ -18,7 +18,7 @@ when lists reorder; over a map, `x` is each `{key, value}`), and `let x = ...` i
 | `Progress` | `value`, `max` (100), `color`, `track`. Full width and 8 dp high unless sized |
 | `Ring` | circular progress: `value`, `max` (1), `color`, `track`, `thickness` (6), `start`/`sweep` (degrees, 0 and 360; `start: 225; sweep: 270` makes a gauge). 64 dp unless sized |
 | `Sparkline` | `values` (a list, usually a `history`), `min` (0), `max`, `color`, `area: true` or a color, `thickness` (2). Full width and 48 dp high unless sized |
-| `Image` | `src`: an `asset`, a path in this system (`"~/pics/a.png"`), an `https://` URL (owl 8, see Images from the web) or an Android app's icon (`"app:org.pkg"`, as the drawer shows it, badge included; a silhouette in the foreground color with monochrome icons; `"app:org.pkg@work"` and `"@clone"` ask for the copy in a work profile or the clone, owl 7), or any app's icon by its `android.recent` key (`"icon:l:foot"`, Linux and owl apps and shortcuts too; `android.recent` and `android.agents` give it as `icon`), or its silhouette whatever the icon style (`"mask:l:foot"`, to `tint` any color; `android.drawer` and `android.strip` give it as `mask`, owl 24), `fit: contain/cover/fill`, `tint`, `label` (what screen readers say for it, owl 11) |
+| `Image` | `src`: an `asset`, a path in this system (`"~/pics/a.png"`), a photo from `pickImage()` (owl 31), an `https://` URL (owl 8, see Images from the web) or an Android app's icon (`"app:org.pkg"`, as the drawer shows it, badge included; a silhouette in the foreground color with monochrome icons; `"app:org.pkg@work"` and `"@clone"` ask for the copy in a work profile or the clone, owl 7), or any app's icon by its `android.recent` key (`"icon:l:foot"`, Linux and owl apps and shortcuts too; `android.recent` and `android.agents` give it as `icon`), or its silhouette whatever the icon style (`"mask:l:foot"`, to `tint` any color; `android.drawer` and `android.strip` give it as `mask`, owl 24), `fit: contain/cover/fill`, `tint`, `label` (what screen readers say for it, owl 11). An animated GIF or WebP plays while it's on screen (owl 31) |
 | `Canvas` | free drawing, see docs/drawing.md. Fills the space unless sized |
 | `Shader` | an AGSL shader, see docs/drawing.md. Fills the space unless sized |
 | `Spacer` | empty space: `size`, `width`, `height` or `weight` |
@@ -87,6 +87,17 @@ corners` for cards and album art, `3 * corners` for small chips, and the same in
 (`rect(x, y, w, h, radius: 8 * corners)`). The tile, buttons and bordered elements without a
 `radius` follow it on their own; a fixed `radius`, a clipped Box, an Image or a Canvas shape
 doesn't. It needs `meta { owl: 6 }`.
+
+`radius: screen` (owl 31) gives a node that fills the whole screen the screen's own outline, rounded corners and all:
+its background, `clip` and `border` follow the glass, and a border is drawn a little heavier along the curves, where
+the screen's edge hides part of it, so it looks even all round. Only a node as big as the screen does: in a face that
+needs `edge: true` (without it the face starts below the status bar) and no `padding`, so a face framed in its accent
+colour is `face { edge: true ... Box { fill: true; border: 2; borderColor: accent; radius: screen ... } }` with
+the content inside the Box, padded by `screenTop`. A node of any other size gets a rounded rectangle with the screen's
+corner radii and an even border. `screenRadius` is that radius in dp, the largest if the corners differ, and 0 on a square
+screen or a phone that doesn't say: something inset by `g` from the edges looks right with
+`radius: max(screenRadius - g, 0)`, the same curve moved in. Both are the screen's, not the user's style, so don't
+multiply them by `corners`.
 
 `gapsIn`, `gapsOut` and `borderWidth` are the user's widget gaps and border width in dp, from settings › style: a
 widget with a frame of its own can space and outline it like home's tiles (`border: borderWidth`). In a keybar `gapsOut`

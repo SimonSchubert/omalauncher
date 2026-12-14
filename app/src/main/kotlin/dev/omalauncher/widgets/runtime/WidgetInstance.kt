@@ -167,6 +167,12 @@ interface Services {
 
     fun clipboardText(): String = ""
 
+    fun pickImages(
+        many: Boolean,
+        into: PickedImages,
+        done: (List<String>) -> Unit,
+    ) = done(emptyList())
+
     fun act(
         name: String,
         args: List<Value>,
@@ -201,16 +207,21 @@ class WidgetInstance(
     /** Snapshot state. */
     private val foreground: () -> Boolean = { false },
     private val onRetract: (String) -> Unit = {},
+    pickedDir: File? = null,
 ) : Host {
     override val budget = Budget()
     val root = Env.root(this)
     private val frameTime = mutableDoubleStateOf(0.0)
     @Volatile var timeRead = true
     private val timeWake = Channel<Unit>(Channel.CONFLATED)
-    @Volatile private var parkedStart = RUNNING
-    @Volatile private var parkedTime = 0.0
+    @Volatile private var clockStart = NOT_STARTED
+    @Volatile private var parked = false
+    @Volatile private var lentTime = 0.0
+    private var handling = 0
+    private var inFrame = false
     private val cells = arrayOfNulls<State<Value>>(program.globals.size)
-    private val images = WidgetImages(program, services, ::report, ::retract)
+    private val picked = pickedDir?.let(::PickedImages)
+    private val images = WidgetImages(program, services, ::report, ::retract) { src -> picked?.file(src) }
     private val fonts = WidgetFonts(program, services, ::report)
 
     private var scope: CoroutineScope? = null
@@ -357,21 +368,34 @@ class WidgetInstance(
             timeWake.trySend(Unit)
         }
         val t = frameTime.doubleValue
-        val start = parkedStart
-        if (start == RUNNING) return t
-        parkedTime = maxOf(parkedTime, (System.nanoTime() - start) / 1e9)
-        return maxOf(t, parkedTime)
+        val start = clockStart
+        if (start == NOT_STARTED || !(parked || (handling > 0 && !inFrame))) return t
+        lentTime = maxOf(lentTime, (System.nanoTime() - start) / 1e9)
+        return maxOf(t, lentTime)
     }
 
-    suspend fun awaitTimeRead(start: Long) {
+    override fun handle(statements: () -> Unit) {
+        handling++
+        try {
+            statements()
+        } finally {
+            handling--
+        }
+    }
+
+    fun startClock(systemNanos: Long) {
+        clockStart = systemNanos
+        lentTime = 0.0
+    }
+
+    suspend fun awaitTimeRead() {
         while (timeWake.tryReceive().isSuccess) Unit
         if (timeRead) return
-        parkedTime = 0.0
-        parkedStart = start
+        parked = true
         try {
             timeWake.receive()
         } catch (e: kotlinx.coroutines.CancellationException) {
-            parkedStart = RUNNING
+            parked = false
             throw e
         }
     }
@@ -418,6 +442,14 @@ class WidgetInstance(
         screenRight.doubleValue = right
     }
 
+    private val screenRadius = mutableDoubleStateOf(0.0)
+
+    val screenRadiusDp: Double get() = screenRadius.doubleValue
+
+    fun setScreenRadius(dp: Double) {
+        screenRadius.doubleValue = dp
+    }
+
     var query by mutableStateOf<() -> String>({ "" })
 
     override fun tile(name: String): Value {
@@ -435,6 +467,7 @@ class WidgetInstance(
                 "screenTop" -> screenTop.doubleValue
                 "screenLeft" -> screenLeft.doubleValue
                 "screenRight" -> screenRight.doubleValue
+                "screenRadius" -> screenRadius.doubleValue
                 "cols" -> tileSize.value[0]
                 "rows" -> tileSize.value[1]
                 "tileWidth" -> tileSize.value[2]
@@ -456,8 +489,8 @@ class WidgetInstance(
     var time: Double
         get() = frameTime.doubleValue
         set(v) {
-            frameTime.doubleValue = if (parkedStart == RUNNING) v else maxOf(v, parkedTime)
-            parkedStart = RUNNING
+            frameTime.doubleValue = maxOf(v, lentTime)
+            parked = false
             ticked = true
             tickNanos = 0
         }
@@ -487,6 +520,18 @@ class WidgetInstance(
     override fun pasteInto(slot: Int) {
         if (inTrigger) return report("paste() works in a handler of a touch like onTap, not in a trigger")
         write(slot, Str(services.clipboardText()))
+    }
+
+    override fun pickImagesInto(
+        slot: Int,
+        many: Boolean,
+    ) {
+        if (inTrigger) return report("pickImage() works in onTap, not in a trigger")
+        val into = picked ?: return
+        services.pickImages(many, into) { srcs ->
+            if (srcs.isEmpty()) return@pickImages
+            write(slot, if (many) Lst(srcs.map(::Str)) else Str(srcs.first()))
+        }
     }
 
     private val posts = java.util.concurrent.ConcurrentHashMap<Int, Int>()
@@ -715,6 +760,10 @@ class WidgetInstance(
         this.scope = scope
         images.scope = scope
         fonts.scope = scope
+        picked?.let { store ->
+            val kept = PickedImages.mentioned(persisted.map { read(it) })
+            jobs += scope.launch(Dispatchers.IO) { store.sweep(kept) }
+        }
         jobs +=
             scope.launch {
                 var shown = foreground()
@@ -1043,10 +1092,12 @@ class WidgetInstance(
         if (!runsEachFrame) return
         val values = listOf(Num(dt.coerceIn(0.0, MAX_FRAME_DT)))
         inTrigger = true
+        inFrame = true
         try {
             for (t in program.triggers) if (t.kind == TriggerKind.FRAME) t.action.run(root, values)
         } finally {
             inTrigger = false
+            inFrame = false
         }
     }
 
@@ -1280,7 +1331,7 @@ class WidgetInstance(
     companion object {
         private const val SLOW_DRAW_NANOS = 4_000_000.0
 
-        private const val RUNNING = Long.MIN_VALUE
+        private const val NOT_STARTED = Long.MIN_VALUE
 
         private const val WARMUP_DRAWS = 120
 

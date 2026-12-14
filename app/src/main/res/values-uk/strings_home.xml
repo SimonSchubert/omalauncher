@@ -81,4 +81,5 @@
     <string name="home_android_widgets_empty">віджетів не знайдено</string>
     <string name="home_android_widget_configure">налаштувати</string>
     <string name="home_android_widget_unavailable">віджет недоступний</string>
+    <string name="home_clear_text">очистити</string>
 </resources>

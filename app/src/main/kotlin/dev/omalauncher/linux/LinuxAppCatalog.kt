@@ -11,13 +11,13 @@ import androidx.compose.ui.graphics.asImageBitmap
 import dev.omalauncher.linux.LinuxApp
 import dev.omalauncher.linux.Proot
 import dev.omalauncher.linux.loadLinuxApps
-import dev.omalauncher.linux.resolveLinuxIcon
 import dev.omalauncher.ui.bitmapMask
 import dev.omalauncher.ui.decodeIcon
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import java.io.File
 
 class LinuxAppCatalog(
     private val context: Context,
@@ -29,7 +29,12 @@ class LinuxAppCatalog(
 
     val masks = mutableStateMapOf<String, ImageBitmap>()
 
-    private val iconNames = HashMap<String, String>()
+    var removals by mutableStateOf(emptyMap<String, AppRemoval>())
+        private set
+
+    private val appRemovals = AppRemovals(proot.rootfs, proot.applications)
+
+    private val iconFiles = HashMap<String, File>()
 
     var listed by mutableStateOf(false)
 
@@ -38,43 +43,44 @@ class LinuxAppCatalog(
     suspend fun refresh() = refreshing.withLock { rescan() }
 
     private suspend fun rescan() {
-        val loaded = withContext(Dispatchers.IO) { loadLinuxApps(proot) }
+        val (loaded, removable) =
+            withContext(Dispatchers.IO) {
+                val found = loadLinuxApps(proot.rootfs, proot.applications)
+                found to appRemovals.of(found)
+            }
+        removals = removable
         if (loaded != apps.toList()) {
             apps.clear()
             apps += loaded
         }
         listed = true
         val ids = loaded.mapTo(HashSet()) { it.id }
-        // An entry can change its Icon= under the same id: on a fresh install, pacman's micro.desktop
-        // shows up before the launcher's Editor entry replaces it.
-        for (app in loaded) {
-            if (iconNames[app.id].let { it != null && it != app.icon }) {
-                icons -= app.id
-                masks -= app.id
-                iconNames -= app.id
-            }
+        val files = withContext(Dispatchers.IO) { loaded.mapNotNull { app -> iconFile(proot.rootfs, app)?.let { app.id to it } }.toMap() }
+        for (id in iconFiles.filter { (id, file) -> files[id] != file }.keys) {
+            icons -= id
+            masks -= id
+            iconFiles -= id
         }
         icons.keys.retainAll(ids)
         masks.keys.retainAll(ids)
-        iconNames.keys.retainAll(ids)
-        val missing = loaded.filter { it.icon != null && it.id !in icons }
-        if (missing.isEmpty()) return
         val size = (52 * context.resources.displayMetrics.density).toInt()
-        for (app in missing) {
-            val decoded =
+        for ((id, file) in files) {
+            if (id in icons) continue
+            val (icon, mask) =
                 withContext(Dispatchers.IO) {
-                    resolveLinuxIcon(proot.rootfs, app.icon!!)?.let { decodeIcon(it, size) }?.let { it.asImageBitmap() to bitmapMask(it).asImageBitmap() }
+                    decodeIcon(file, size)?.let { it.asImageBitmap() to bitmapMask(it).asImageBitmap() }
                 } ?: continue
-            icons[app.id] = decoded.first
-            masks[app.id] = decoded.second
-            iconNames[app.id] = app.icon!!
+            icons[id] = icon
+            masks[id] = mask
+            iconFiles[id] = file
         }
     }
 
     fun clear() {
         apps.clear()
+        removals = emptyMap()
         icons.clear()
         masks.clear()
-        iconNames.clear()
+        iconFiles.clear()
     }
 }

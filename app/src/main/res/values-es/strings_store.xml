@@ -138,7 +138,7 @@
         <item quantity="many">lo sube públicamente a %1$s durante %2$d días</item>
         <item quantity="other">lo sube públicamente a %1$s durante %2$d días</item>
     </plurals>
-    <string name="store_share_send_link">O envía el enlace: permanente, con el widget completo dentro.</string>
+    <string name="store_share_send_link">O envía el enlace: permanente, con el archivo completo dentro.</string>
     <string name="store_share_too_big_link">Demasiado grande para enviarlo como enlace: el código QR es la forma de compartirlo.</string>
     <plurals name="store_share_pasted_permanent">
         <item quantity="one">Apunta a %1$s, desaparece en %2$d día. El enlace de abajo es permanente.</item>
@@ -150,7 +150,7 @@
         <item quantity="many">Apunta a %1$s, desaparece en %2$d días.</item>
         <item quantity="other">Apunta a %1$s, desaparece en %2$d días.</item>
     </plurals>
-    <string name="store_share_permanent">Permanente: el widget completo está en la imagen.</string>
+    <string name="store_share_permanent">Permanente: el archivo completo está en la imagen.</string>
     <string name="store_share_code">compartir código QR</string>
     <string name="store_share_link">compartir enlace</string>
     <string name="store_copied">copiado</string>
@@ -203,4 +203,10 @@
     <string name="store_theme_not_on_github">%1$s no está en GitHub</string>
     <string name="store_theme_no_colors">no tiene colors.toml ni alacritty.toml</string>
     <string name="store_theme_cant_move">no se puede mover el tema a su lugar</string>
+    <string name="store_panels_title">tienda de paneles</string>
+    <string name="store_panel_gesture_title">abrir %1$s con</string>
+    <string name="store_panel_instead">en lugar de %1$s</string>
+    <string name="store_panel_not_now">ahora no</string>
+    <string name="store_panel_on">✓ se abre con: %1$s</string>
+    <string name="store_panel_pick">elegir gesto</string>
 </resources>

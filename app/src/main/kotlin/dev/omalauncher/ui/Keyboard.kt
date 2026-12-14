@@ -262,7 +262,7 @@ class KeyboardSink(
      * A focused editor makes Android route hardware keys through the keyboard app first, which hands some back
      * asynchronously and reorders or doubles keystrokes.
      */
-    private var softKeyboard = false
+    private var softKeyboard by mutableStateOf(false)
 
     val wanted get() = softKeyboard
 

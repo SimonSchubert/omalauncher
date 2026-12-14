@@ -18,6 +18,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.nestedScroll
@@ -50,7 +51,8 @@ internal fun UpPanel(
     val bar = remember(state) { { state.query } }
     if (inst.query !== bar) inst.query = bar
     DisposableEffect(inst, bar) { onDispose { if (inst.query === bar) inst.query = { "" } } }
-    val pull = rememberDrawerPull(state)
+    val keyboard = LocalSoftwareKeyboardController.current
+    val pull = rememberDrawerPull(state) { keyboard?.hide() }
     CompositionLocalProvider(LocalInputFocus provides true) {
         WidgetScreen(
             inst,

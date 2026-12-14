@@ -4,7 +4,62 @@ The most important changes in each release. The Play Store notes for a release
 are in `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt`.
 Dates are when the build was uploaded to Play.
 
-## Unreleased
+## 1.20.0 (versionCode 56) – 2026-12-12
+
+- Home's pages can turn like paper: style › home screen › page turn › curl bends the sheet over as you swipe
+  (home.page-turn, flat by default) (#505, #518).
+- The launcher comes in Korean and Polish, with their own store listings.
+- Full-screen panels can fill the whole screen, their frame running along its rounded corners (style › screens ›
+  frame, screens.wrap).
+- Widgets: animated GIFs and WebPs play (#504), photo = pickImage() shows photos picked on the phone, and
+  radius: screen follows the screen's corners (owl 31). photo-panels is a new example face.
+- The built-in terminal has a third launch animation, a warp-speed starfield, and style › terminal picks which ones
+  play (terminal.splash).
+- Swiping between home's pages and the app drawer's first opening are smoother.
+- The store takes widgets, faces and apps up to 1.5 MB instead of 1 MB, and so does the computer link's put.
+- Pressing Home while typing on home hides the keyboard (#470), and so does scrolling the app drawer (#485).
+- Fix: a widget could stay on "too much work in one update" until its file changed (#482); a Grid in a Row that
+  scrolls sideways crashed the launcher; OpenCode couldn't update on installs that got it from npm.
+- Linux: proot 5.1.107.105, with about 1.7x faster tar.
+
+## 1.19.0 (versionCode 55) – 2026-12-08
+
+- New terminal windows open in omaterminal, the launcher's own terminal, on new and existing installs;
+  style › terminal (terminal.built-in = false in style.toml) goes back to foot.
+- While an app starts in the built-in terminal, a spinning ASCII torus or ripples fill the screen in the theme's
+  colours and morph into the app's first screen. Typing, or 30 seconds with nothing on screen, ends it.
+- Fix: an animation started from a tap while a widget idled at fps: 0 started up to a second late and jumped to
+  its end (#452); a long press on a widget's text field opened the home menu (#454).
+- Linux: proot's fast lane only skips tracing for its own syscalls (#349).
+
+## 1.18.0 (versionCode 54) – 2026-12-08
+
+- The store has a panel section, with a drawer category for app drawers: installing a panel asks which gesture
+  opens it (swipe up, swipe down or double tap), and removing it puts that gesture back. Panels can be shared
+  from settings › gestures with the same link and QR code as widgets.
+- Android apps can open with an animation, in style › home screen (home.app-animation, off by default) (#420),
+  and the wallpaper's parallax can be turned off (home.parallax) (#433).
+- Owl widgets see each app's icon colour in android.drawer and android.strip (color, hue, light), and a lazy
+  Column scrolls to an item with scroll: n.
+- Search fields in the store, the theme catalog, Linux packages and the home bar have a clear button.
+- Voice keeps the screen on while it listens, speaks or the agent works, and its text can be selected and copied.
+- Pulling down in the hall of fame reloads it.
+- Fix: swiping back while a menu was open could crash the launcher; a widget idling at fps: 0 froze for up to a
+  second when it started moving again; the weather widget's month was in the wrong case in Russian and Ukrainian.
+
+## 1.17.0 (versionCode 53) – 2026-12-05
+
+- A double tap on home can lock the screen or open a panel, set in settings › gestures, and widgets can lock
+  it with launcher("lock") (owl 30). Locking uses an accessibility service that sees no events and reads
+  nothing, in the launcher from GitHub and F-Droid only (#247, #419).
+- The store shows widgets', apps' and faces' names and descriptions in the launcher's language where the
+  store translates them (Chinese, German, Indonesian, Portuguese, Russian, Spanish and Turkish), and its
+  English catalog otherwise.
+- Omarchy 4.6: themes and configs come from v4.6.0, with the themes' new wallpapers.
+- Linux setup recovers when pacman's database sync fails on a broken signature file (GPGME error: No data).
+- Fix: punctuation typed from a physical keyboard with a non-US layout came out wrong in the terminal (#418).
+- Fix: a widget's text field could crash the launcher when its lines changed while out of view (#437), and a
+  widget showing the volume could make the launcher stop responding on a busy phone (#428).
 
 - Widgets read today's sleep, steps, calories, protein and water from Health Connect, once a tap allows it:
   `android.health` and `health("request")` (owl 29). This fork installs as `dev.omalauncher.health`.
