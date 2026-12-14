@@ -1,7 +1,5 @@
 package dev.omalauncher.ui.settings
 
-import android.app.WallpaperManager
-import android.graphics.Bitmap
 import dev.omalauncher.ui.LocalPanelScrollEnd
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.annotation.StringRes
@@ -1080,10 +1078,6 @@ private fun SystemWallpaperTile(
     selected: Boolean,
     onClick: () -> Unit,
 ) {
-    val context = LocalContext.current
-    val image by produceState<ImageBitmap?>(null) {
-        value = withContext(Dispatchers.IO) { systemWallpaperPreview(context) }
-    }
     Box(
         Modifier
             .width(120.dp)
@@ -1092,25 +1086,9 @@ private fun SystemWallpaperTile(
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
-        image?.let { Image(it, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) }
-        BasicText(
-            stringResource(R.string.style_system_wallpaper),
-            if (image == null) Modifier else Modifier.background(Palette.background.copy(alpha = 0.72f)).padding(horizontal = 8.dp, vertical = 2.dp),
-            style = Mono.copy(color = if (image == null) Palette.accent else Palette.foreground),
-        )
+        BasicText(stringResource(R.string.style_system_wallpaper), style = Mono.copy(color = Palette.accent))
     }
 }
-
-@Suppress("DEPRECATION")
-private fun systemWallpaperPreview(context: android.content.Context): ImageBitmap? =
-    runCatching {
-        val drawable = WallpaperManager.getInstance(context).peekDrawable() ?: return null
-        val bmp = Bitmap.createBitmap(480, 300, Bitmap.Config.ARGB_8888)
-        val canvas = android.graphics.Canvas(bmp)
-        drawable.setBounds(0, 0, bmp.width, bmp.height)
-        drawable.draw(canvas)
-        bmp.asImageBitmap()
-    }.getOrNull()
 
 @Composable
 private fun Thumbnail(
