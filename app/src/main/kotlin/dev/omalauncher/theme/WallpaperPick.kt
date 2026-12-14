@@ -20,16 +20,27 @@ enum class WallpaperPlace {
             val manager = WallpaperManager.getInstance(context)
             val own = ComponentName(context, OmarchyWallpaperService::class.java)
             val home = manager.wallpaperInfo?.component == own
-            val lock =
-                when {
-                    lockSharesHome(manager) -> home
-                    Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE -> manager.getWallpaperInfo(WallpaperManager.FLAG_LOCK)?.component == own
-                    else -> false
-                }
+            val lockIsOwn = Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE && manager.getWallpaperInfo(WallpaperManager.FLAG_LOCK)?.component == own
+            val lock = onLock(home, lockIsOwn, manager.getWallpaperId(WallpaperManager.FLAG_LOCK), OmarchyWallpaperService.drawnOn.value)
             return setOfNotNull(Home.takeIf { home }, Lock.takeIf { lock })
         }
 
-        fun lockSharesHome(manager: WallpaperManager) = manager.getWallpaperId(WallpaperManager.FLAG_LOCK) < 0
+        internal fun onLock(
+            home: Boolean,
+            lockIsOwn: Boolean,
+            lockId: Int,
+            drawnOn: Set<WallpaperPlace>,
+        ): Boolean =
+            when {
+                lockIsOwn -> true
+                lockId < 0 -> home
+                lockId == SAMSUNG_NO_LOCK_ID -> home && (drawnOn.isEmpty() || Lock in drawnOn)
+                else -> false
+            }
+
+        fun lockMayShareHome(manager: WallpaperManager) = manager.getWallpaperId(WallpaperManager.FLAG_LOCK) <= SAMSUNG_NO_LOCK_ID
+
+        private const val SAMSUNG_NO_LOCK_ID = 0
     }
 }
 

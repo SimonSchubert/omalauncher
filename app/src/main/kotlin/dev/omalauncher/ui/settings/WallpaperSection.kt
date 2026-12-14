@@ -25,6 +25,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -48,6 +49,7 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import dev.omalauncher.R
 import dev.omalauncher.Runtime
 import dev.omalauncher.theme.OmarchyTheme
+import dev.omalauncher.theme.OmarchyWallpaperService
 import dev.omalauncher.theme.Style
 import dev.omalauncher.theme.WallpaperPick
 import dev.omalauncher.theme.WallpaperPlace
@@ -89,6 +91,7 @@ internal fun WallpaperSection(
         scope.launch { store.refreshLiveWallpaper() }
         onPauseOrDispose { }
     }
+    LaunchedEffect(Unit) { OmarchyWallpaperService.drawnOn.collect { store.refreshLiveWallpaper() } }
     val animated = runtime.widgets.wallpapers()
     val pick = style.wallpaperOn(place)
     val shown = place in store.wallpaperShown

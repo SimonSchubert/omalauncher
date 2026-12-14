@@ -51,6 +51,12 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -98,6 +104,7 @@ class OmarchyWallpaperService : WallpaperService() {
             super.onCreate(surfaceHolder)
             setOffsetNotificationsEnabled(true)
             place = currentPlace()
+            reportPlaces()
             ThemeStore.changeListeners.add(onThemeChanged)
             val filter = IntentFilter(Intent.ACTION_USER_PRESENT)
             filter.addAction(Intent.ACTION_SCREEN_OFF)
@@ -108,6 +115,7 @@ class OmarchyWallpaperService : WallpaperService() {
         }
 
         override fun onDestroy() {
+            engines.update { it - this }
             ThemeStore.changeListeners.remove(onThemeChanged)
             unregisterReceiver(onLock)
             scope.cancel()
@@ -161,8 +169,13 @@ class OmarchyWallpaperService : WallpaperService() {
 
         override fun onWallpaperFlagsChanged(which: Int) {
             super.onWallpaperFlagsChanged(which)
+            reportPlaces()
             turnTo(currentPlace())
             changes.trySend(Unit)
+        }
+
+        private fun reportPlaces() {
+            if (!isPreview && Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) engines.update { it + (this to places()) }
         }
 
         private fun places(): Set<WallpaperPlace> =
@@ -174,7 +187,7 @@ class OmarchyWallpaperService : WallpaperService() {
                         WallpaperManager.FLAG_LOCK -> setOf(WallpaperPlace.Lock)
                         else -> WallpaperPlace.entries.toSet()
                     }
-                WallpaperPlace.lockSharesHome(WallpaperManager.getInstance(this@OmarchyWallpaperService)) -> WallpaperPlace.entries.toSet()
+                WallpaperPlace.lockMayShareHome(WallpaperManager.getInstance(this@OmarchyWallpaperService)) -> WallpaperPlace.entries.toSet()
                 else -> setOf(WallpaperPlace.Home)
             }
 
@@ -258,6 +271,13 @@ class OmarchyWallpaperService : WallpaperService() {
 
     companion object {
         var previewed = WallpaperPlace.Home
+
+        private val engines = MutableStateFlow(emptyMap<Engine, Set<WallpaperPlace>>())
+
+        val drawnOn: StateFlow<Set<WallpaperPlace>> =
+            engines
+                .map { it.values.flatten().toSet() }
+                .stateIn(CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate), SharingStarted.Eagerly, emptySet())
     }
 }
 
