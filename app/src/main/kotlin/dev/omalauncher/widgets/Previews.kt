@@ -210,7 +210,7 @@ internal class Previews(
         val plane = planes[0]
         // Rows may be padded beyond the width: copy at the padded width, then crop.
         val full = createBitmap(plane.rowStride / plane.pixelStride, h)
-        full.copyPixelsFromBuffer(plane.buffer)
+        full.copyPixelsFromBuffer(plane.buffer.duplicate())
         if (full.width == w) return full
         return Bitmap.createBitmap(full, 0, 0, w, h).also { full.recycle() }
     }
