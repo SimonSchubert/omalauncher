@@ -17,6 +17,7 @@ class HomeFileTest {
                         AppTile("org.mozilla.firefox", Cell(3, 0, 1, 1)),
                         FolderTile("Work", listOf("com.slack", "linux:foot"), Cell(4, 0, 1, 1)),
                         FolderTile(null, listOf("a", "b"), Cell(5, 0, 1, 1)),
+                        ArtTile("0123456789abcdef", Cell(0, 4, 2, 2)),
                     ),
                 ),
                 TilePage(listOf(WidgetTile("60-owl.owl", Cell(0, 0, 6, 3)))),
@@ -35,6 +36,7 @@ class HomeFileTest {
             is WidgetTile -> t
             is AppTile -> t.copy(cell = t.cell?.copy(w = 0, h = 0))
             is FolderTile -> t.copy(cell = t.cell?.copy(w = 0, h = 0))
+            is ArtTile -> t
         }
 
     @Test fun keepsKeysItDoesntKnow() {

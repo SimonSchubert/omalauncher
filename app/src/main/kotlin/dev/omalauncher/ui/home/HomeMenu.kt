@@ -22,7 +22,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import dev.omalauncher.art.ArtPickActivity
 import dev.omalauncher.R
 import dev.omalauncher.Runtime
 import dev.omalauncher.widgets.lang.OwlKind
@@ -80,6 +82,7 @@ fun HomeMenu(
     val agent = runtime.agents.default
     val linux = linuxPhase(runtime) == LinuxPhase.Installed
     val scope = rememberCoroutineScope()
+    val context = LocalContext.current
 
     fun pickTheme(theme: dev.omalauncher.theme.BundledTheme) {
         runtime.themes.pick(theme)
@@ -112,6 +115,10 @@ fun HomeMenu(
         MenuItem(stringResource(R.string.home_browse_store)) {
             state.homeMenuOpen = false
             state.show(SettingsPage.Store)
+        }
+        MenuItem(stringResource(R.string.home_add_image)) {
+            state.homeMenuOpen = false
+            ArtPickActivity.open(context, state.currentPage)
         }
         Box(Modifier.padding(horizontal = 12.dp, vertical = 10.dp)) {
             ThemeStrip(

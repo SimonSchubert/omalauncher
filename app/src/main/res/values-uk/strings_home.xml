@@ -76,4 +76,13 @@
     <string name="home_news_minutes">хв</string>
     <string name="home_news_seconds">с</string>
     <string name="home_clear_text">очистити</string>
+    <string name="home_add_image">додати фото або GIF</string>
+    <string name="activity_share_to_home">Головний екран</string>
+    <string name="art_added_to_home">додано на головний екран</string>
+    <string name="art_refused_unreadable">не вдалося прочитати файл</string>
+    <string name="art_refused_empty">файл порожній</string>
+    <string name="art_refused_not_image">непідтримуване зображення або GIF</string>
+    <string name="art_refused_corrupt">не вдалося відкрити зображення</string>
+    <string name="art_refused_too_big">зображення завелике</string>
+    <string name="art_refused_save_failed">не вдалося зберегти зображення</string>
 </resources>

@@ -100,4 +100,13 @@
     <string name="home_news_minutes">min</string>
     <string name="home_news_seconds">sec</string>
     <string name="home_clear_text">clear</string>
+    <string name="home_add_image">add photo or GIF</string>
+    <string name="activity_share_to_home">Home</string>
+    <string name="art_added_to_home">added to home</string>
+    <string name="art_refused_unreadable">that file couldn\'t be read</string>
+    <string name="art_refused_empty">that file is empty</string>
+    <string name="art_refused_not_image">that isn\'t a supported image or GIF</string>
+    <string name="art_refused_corrupt">that image couldn\'t be opened</string>
+    <string name="art_refused_too_big">that image is too large</string>
+    <string name="art_refused_save_failed">couldn\'t save that image</string>
 </resources>

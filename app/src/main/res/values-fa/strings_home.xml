@@ -100,4 +100,13 @@
     <string name="home_news_minutes">دقیقه</string>
     <string name="home_news_seconds">ثانیه</string>
     <string name="home_clear_text">پاک کردن</string>
+    <string name="home_add_image">افزودن عکس یا GIF</string>
+    <string name="activity_share_to_home">خانه</string>
+    <string name="art_added_to_home">به خانه اضافه شد</string>
+    <string name="art_refused_unreadable">فایل خوانده نشد</string>
+    <string name="art_refused_empty">فایل خالی است</string>
+    <string name="art_refused_not_image">تصویر یا GIF پشتیبانی‌شده نیست</string>
+    <string name="art_refused_corrupt">تصویر باز نشد</string>
+    <string name="art_refused_too_big">تصویر بیش از حد بزرگ است</string>
+    <string name="art_refused_save_failed">ذخیره تصویر ناموفق بود</string>
 </resources>

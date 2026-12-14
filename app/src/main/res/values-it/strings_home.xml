@@ -74,4 +74,13 @@
     <string name="home_news_minutes">min</string>
     <string name="home_news_seconds">sec</string>
     <string name="home_clear_text">cancella</string>
+    <string name="home_add_image">aggiungi foto o GIF</string>
+    <string name="activity_share_to_home">Home</string>
+    <string name="art_added_to_home">aggiunto alla home</string>
+    <string name="art_refused_unreadable">impossibile leggere il file</string>
+    <string name="art_refused_empty">il file è vuoto</string>
+    <string name="art_refused_not_image">immagine o GIF non supportati</string>
+    <string name="art_refused_corrupt">impossibile aprire l\'immagine</string>
+    <string name="art_refused_too_big">l\'immagine è troppo grande</string>
+    <string name="art_refused_save_failed">impossibile salvare l\'immagine</string>
 </resources>
