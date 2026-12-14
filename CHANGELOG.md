@@ -4,6 +4,24 @@ The most important changes in each release. The Play Store notes for a release
 are in `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt`.
 Dates are when the build was uploaded to Play.
 
+## 1.21.0 (versionCode 57) – 2026-12-15
+
+- Animated wallpapers for home and the lock screen: four come with the launcher (northern lights, pixel mountains, a
+  jellyfish and daniil43ru's digital eye), settings › style › wallpaper gives each screen an image or an animated one,
+  and agents can write more (`wallpaper "name" { }`, owl 32). They hold still with battery saver on.
+- The launcher comes in Traditional Chinese, Thai, Czech and Hungarian, with their own store listings.
+- Linux apps can be uninstalled from the drawer with a long press. Popular terminal apps are in the drawer as soon as
+  they're installed, with icons drawn in ASCII, and omaterminal is there too.
+- The app store can go on home like any other app (launcher:store, owl 32).
+- Terminals open faster: the launch animation ends as soon as the app has something to show.
+- Settings and the stores open without a stutter when their frame fills the screen.
+- Typing in home's terminal with the phone on its side shows the line being typed.
+- Fix: a widget with a long Shader froze the launcher as it opened (#527), and one whose Shader crashes the graphics
+  driver no longer takes the launcher down at every start; scrolling through the installed packages could crash
+  (#528); opening voice settings could freeze (#529).
+- Linux: setup no longer downloads cliamp; phones that have it keep it. The built-in terminal runs on
+  libghostty-vt 1.1.0.
+
 ## 1.20.0 (versionCode 56) – 2026-12-12
 
 - Home's pages can turn like paper: style › home screen › page turn › curl bends the sheet over as you swipe
