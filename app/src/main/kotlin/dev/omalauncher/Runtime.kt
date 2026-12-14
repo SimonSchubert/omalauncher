@@ -254,6 +254,7 @@ class Runtime(
         scope.launch {
             snapshotFlow { style.style[Style.ICON_PACK] }.drop(1).collect { androidApps.iconPack = it }
         }
+        androidApps.onUninstalled = widgets.shortcuts::removePackage
         androidApps.start()
         keyboard.onShortcut = { code ->
             when (code) {

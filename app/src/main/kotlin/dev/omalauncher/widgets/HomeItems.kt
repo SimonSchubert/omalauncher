@@ -221,6 +221,17 @@ class Shortcuts(
         remove(key)
     }
 
+    fun removePackage(
+        packageName: String,
+        profile: Long?,
+    ) {
+        val gone = items.filter { it.profile == profile && (it.component?.packageName ?: it.androidShortcut?.packageName) == packageName }
+        for (app in gone) {
+            layout.remove(app.key)
+            remove(app.key)
+        }
+    }
+
     fun addAndroidShortcut(
         shortcut: AndroidShortcut,
         page: Int,
