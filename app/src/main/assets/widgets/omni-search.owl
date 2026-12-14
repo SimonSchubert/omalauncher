@@ -1,13 +1,22 @@
 panel "omni search" {
-  // Minimal Nibl-style custom search, shortcut manager, Android intent builder (with Shizuku), and Linux terminal launcher.
+  // Minimal custom search, shortcut manager, Android intent builder (with Shizuku), and Linux terminal launcher.
   // Reads & saves shortcuts in ~/.config/omalauncher/omni.json (auto-reloads on edit).
   meta {
     description: "Minimal omni search with custom shortcut manager, Android intent builder, Shizuku support, and Linux terminal launcher"
-    version: "3.0"
+    version: "3.1"
     license: "MIT"
     category: "system"
     owl: 30
   }
+
+  asset icon_spotify = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNMTIgMmExMCAxMCAwIDEgMCAwIDIwIDEwIDEwIDAgMCAwIDAtMjB6bTQuNiAxNC40YS43NS43NSAwIDAgMS0xLjAzLjI1Yy0yLjgyLTEuNzItNi4zNy0yLjExLTEwLjU1LTEuMTVhLjc1Ljc1IDAgMCAxLS4zMy0xLjQ2YzQuNTctMS4wNSA4LjUtLjYgMTEuNjYgMS4zM2EuNzUuNzUgMCAwIDEgLjI1IDEuMDN6bTEuMjMtMi43M2EuOTQuOTQgMCAwIDEtMS4yOS4zMWMtMy4yMy0xLjk4LTguMTUtMi41Ni0xMS45Ny0xLjRhLjk0Ljk0IDAgMSAxLS41NS0xLjhjNC4zNi0xLjMyIDkuNzgtLjY4IDEzLjUgMS42YS45NC45NCAwIDAgMSAuMzEgMS4yOXptLjEtMi44NGMtMy44Ny0yLjMtMTAuMjYtMi41MS0xMy45Ni0xLjM5YTEuMTIgMS4xMiAwIDEgMS0uNjUtMi4xNWM0LjI1LTEuMjkgMTEuMzEtMS4wNCAxNS43NiAxLjZhMS4xMiAxLjEyIDAgMCAxLTEuMTUgMS45NHoiLz48L3N2Zz4="
+  asset icon_google = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNMjEuMzUgMTEuMWgtOS4xN3YyLjczaDUuNTFjLS4yNCAxLjQ0LTEuNjkgNC4yMi01LjUxIDQuMjItMy4zMiAwLTYuMDItMi43NS02LjAyLTYuMDVzMi43LTYuMDUgNi4wMi02LjA1YzEuODkgMCAzLjE1LjggMy44NyAxLjQ5bDIuNjQtMi41NEMxNyAzLjMxIDE0LjgxIDIuNCAxMi4xOCAyLjQgNi44OCAyLjQgMi42IDYuNjggMi42IDEyczQuMjggOS42IDkuNTggOS42YzUuNTMgMCA5LjItMy44OSA5LjItOS4zNiAwLS42My0uMDctMS4xMS0uMTUtMS4xNHoiLz48L3N2Zz4="
+  asset icon_play = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNMy42IDIuNGMtLjM2LjM4LS42Ljk3LS42IDEuNzR2MTUuNzJjMCAuNzcuMjQgMS4zNi42IDEuNzRsLjEuMDkgOC44MS04Ljgxdi0uMjFMMy43IDIuMzFsLS4xLjA5em0xMS44NSAxMS45Ni0yLjk0LTIuOTR2LS4yMWwyLjk0LTIuOTQuMDcuMDQgMy40OCAxLjk4Yy45OS41Ni45OSAxLjQ5IDAgMi4wNWwtMy40OCAxLjk4LS4wNy4wNHptLTEuMTcgMS4xNy0zLjAxLTMuMDEtOC42IDguNmMuMzIuMzQuODUuMzggMS40NS4wNGwxMC4xNi01LjYzem0wLTcuMDZMNC4xMiAyLjg0Yy0uNi0uMzQtMS4xMy0uMy0xLjQ1LjA0bDguNiA4LjYgMy4wMS0zLjAxeiIvPjwvc3ZnPg=="
+  asset icon_salt = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNMTIgMiA5LjUgOC41IDMgMTFsNi41IDIuNUwxMiAyMGwyLjUtNi41TDIxIDExbC02LjUtMi41TDEyIDJ6Ii8+PC9zdmc+"
+  asset icon_maps = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNMTIgMkM4LjEzIDIgNSA1LjEzIDUgOWMwIDUuMjUgNyAxMyA3IDEzczctNy43NSA3LTEzYzAtMy44Ny0zLjEzLTctNy03em0wIDkuNWEyLjUgMi41IDAgMSAxIDAtNSAyLjUgMi41IDAgMCAxIDAgNXoiLz48L3N2Zz4="
+  asset icon_tasks = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNMTIgMmExMCAxMCAwIDEgMCAxMCAxMEExMCAxMCAwIDAgMCAxMiAyem0tMS4yIDE0LjJMNi42IDEybDEuNC0xLjQgMi44IDIuOCA1LjgtNS44TDE4IDl6Ii8+PC9zdmc+"
+
+  source now = clock every 1m
 
   source d = android.drawer
   source allAndroidApps = android.apps
@@ -45,7 +54,26 @@ panel "omni search" {
 
   let apps = d.apps ?? []
   let androidApps = allAndroidApps ?? []
-  let recentApps = take(r ?? [], 5)
+  let spotifyApp = find(androidApps, a => a.package == "com.spotify.music")
+  let googleApp = find(androidApps, a => a.package == "com.google.android.googlequicksearchbox") ?? find(androidApps, a => a.package == "com.android.chrome")
+  let playApp = find(androidApps, a => a.package == "com.android.vending")
+  let saltApp = find(androidApps, a => a.package == "com.cor925.salt") ?? find(androidApps, a => lower(a.name ?? "") == "salt")
+  let mapsApp = find(androidApps, a => a.package == "com.google.android.apps.maps")
+  let tasksApp = find(androidApps, a => a.package == "com.google.android.apps.tasks")
+  let quickSearchEngines = [
+    {id: "spotify", label: "Spotify", kind: "url", app: spotifyApp, pkg: "com.spotify.music", fallbackIcon: icon_spotify, searchUrl: "spotify:search:{q}", emptyUrl: ""},
+    {id: "google", label: "Google", kind: "url", app: googleApp, pkg: "", fallbackIcon: icon_google, searchUrl: "https://www.google.com/search?q={q}", emptyUrl: "https://www.google.com"},
+    {id: "play", label: "Play", kind: "url", app: playApp, pkg: "com.android.vending", fallbackIcon: icon_play, searchUrl: "market://search?q={q}&c=apps", emptyUrl: ""},
+    {id: "salt", label: "Salt", kind: "url", app: saltApp, pkg: "com.cor925.salt", fallbackIcon: icon_salt, searchUrl: "salt://search?q={q}", emptyUrl: ""},
+    {id: "maps", label: "Maps", kind: "url", app: mapsApp, pkg: "com.google.android.apps.maps", fallbackIcon: icon_maps, searchUrl: "geo:0,0?q={q}", emptyUrl: ""},
+    {id: "tasks", label: "Tasks", kind: "send", app: tasksApp, pkg: "com.google.android.apps.tasks", fallbackIcon: icon_tasks, searchUrl: "", emptyUrl: ""}
+  ]
+  // Top 10 most used apps in the past 24 hours (backfilled with next highest-score used apps if fewer than 10).
+  let cutoff24h = (now ?? 0) - 86400
+  let used24h = sortBy(apps.filter(a => a.last != null && a.last >= cutoff24h), a => -(a.score ?? 0))
+  let olderUsed = sortBy(apps.filter(a => a.last != null && a.last < cutoff24h), a => -(a.score ?? 0))
+  let topApps = take(flatten([used24h, olderUsed]), 10)
+  let topAppRows = chunk(topApps, 5)
   let rawCommands = cfg.commands ?? []
   let commands = rawCommands.map(c => merge(c, {
     kind: "cmd",
@@ -69,7 +97,7 @@ panel "omni search" {
   let hasArg = len(parts) > 1
   let arg = hasArg ? trim(join(drop(parts, 1), " ")) : ""
 
-  // Prefix command match (e.g. "! btop", "m coffee", "g weather", "t buy milk").
+  // Prefix command match (e.g. "! btop", "m coffee", "g weather", "log eggs").
   let exactPrefix = searching ? find(commands, c => c.prefix != null && c.prefix != "" && lower(c.prefix) == firstWord) : null
   let activePrefix = exactPrefix != null && ((hasArg && arg != "") || !exactPrefix.hasArgSlot)
 
@@ -380,84 +408,68 @@ panel "omni search" {
       }
     }
 
-    // 1. SEARCH VIEW: minimal empty state (anchored toward bottom)
+    // 1. SEARCH VIEW: minimal empty state (top 10 most used apps in past 24h, 2 rows of 5, anchored above quick bar)
     if view == "search" && !searching {
       Column {
         weight: 1
         fill: width
-        gap: 12
+        gap: 8
         padding: [0, 8]
 
         Spacer { weight: 1 }
 
-        if len(quickCommands) > 0 {
+        if len(topAppRows) > 0 {
           Column {
             fill: width
-            gap: 4
-            Row {
-              fill: width
-              align: center
-              padding: [12, 0, 12, 2]
-              Text { text: "shortcuts"; style: small; color: muted; weight: 1 }
-              Text { text: "+ add"; style: small; color: accent; onTap: {
-                fId = ""; fType = "intent"; fName = ""; fAlias = ""; fPrefix = ""; fPlaceholder = ""; fBadge = ""
-                fPinned = true; fUrl = ""; fAction = "android.intent.action.VIEW"; fPkg = ""; fCls = ""; fData = ""; fMime = ""; fShizuku = false; fCmd = ""
-                pkgClasses = []
-                statusMsg = ""
-                view = "edit"
-              } }
-            }
-            for c in quickCommands key c.key {
-              CmdRow { c: c; picked: false; liveArg: "" }
-            }
-          }
-        }
-
-        if len(recentApps) > 0 {
-          Column {
-            fill: width
-            gap: 6
+            gap: 8
             padding: [0, 4, 0, 8]
-            Text { text: "recent"; style: small; color: muted; padding: [12, 0, 0, 2] }
-            Row {
-              fill: width
-              gap: 6
-              for a in recentApps key a.key {
-                Column {
-                  weight: 1
-                  align: center
-                  gap: 4
-                  padding: [4, 6]
-                  radius: 12 * corners
-                  onTap: open(a.key)
-                  onLongPress: {
-                    haptic()
-                    menuShortcuts = null
-                    menu = a.key
-                    menuShortcuts = shortcuts(a.key)
-                  }
-                  AppBadge { a: a; sz: 42 }
-                  Text { text: a.name; fontSize: 11; align: center; maxLines: 1; color: muted; fill: width }
-                  Popup {
-                    visible: menu == a.key && menuShortcuts != null
-                    position: above
-                    onDismiss: menu = ""
-                    width: 220
-                    gap: 0
-                    for s in menuShortcuts key s.key {
-                      Row {
-                        fill: width
-                        align: center
-                        gap: 10
-                        padding: [12, 8]
-                        onTap: { menu = ""; open(s.key) }
-                        Image { src: s.icon; size: 22; tint: d.monochrome ? accent : null; label: s.name }
-                        Text { text: s.name; weight: 1; maxLines: 1 }
-                        Text { text: "[+]"; color: accent; onTap: { menu = ""; appAction("pin", s.key) } }
+            Text { text: "most used · 24h"; style: small; color: muted; padding: [8, 0, 0, 2] }
+            for row, rIdx in topAppRows key "top:" + rIdx {
+              Row {
+                fill: width
+                gap: 6
+                for a in row key a.key {
+                  Column {
+                    weight: 1
+                    align: center
+                    gap: 4
+                    padding: [4, 6]
+                    radius: 12 * corners
+                    onTap: open(a.key)
+                    onLongPress: {
+                      haptic()
+                      menuShortcuts = null
+                      menu = a.key
+                      menuShortcuts = shortcuts(a.key)
+                    }
+                    AppBadge { a: a; sz: 44 }
+                    Text { text: a.name; fontSize: 11; align: center; maxLines: 1; color: muted; fill: width }
+                    Popup {
+                      visible: menu == a.key && menuShortcuts != null
+                      position: above
+                      onDismiss: menu = ""
+                      width: 220
+                      gap: 0
+                      for s in menuShortcuts key s.key {
+                        Row {
+                          fill: width
+                          align: center
+                          gap: 10
+                          padding: [12, 8]
+                          onTap: { menu = ""; open(s.key) }
+                          Image { src: s.icon; size: 22; tint: d.monochrome ? accent : null; label: s.name }
+                          Text { text: s.name; weight: 1; maxLines: 1 }
+                          Text { text: "[+]"; color: accent; onTap: { menu = ""; appAction("pin", s.key) } }
+                        }
+                      }
+                      Spacer { visible: len(menuShortcuts) > 0; height: 1; fill: width; background: border }
+                      for w in a.actions ?? [] {
+                        Text { text: w; fontSize: 14; fill: width; padding: [12, 10]; onTap: { menu = ""; appAction(w, a.key) } }
                       }
                     }
                   }
                 }
+                for s in range(0, 5 - len(row)) { Spacer { weight: 1 } }
               }
             }
           }
@@ -509,6 +521,75 @@ panel "omni search" {
           color: chosen == -1 ? foreground : muted
           maxLines: 1
           weight: 1
+        }
+      }
+    }
+
+    // Direct quick-search & quick-add icon strip right above the search text box
+    if view == "search" {
+      Row {
+        fill: width
+        align: center
+        gap: 6
+        padding: [0, 4, 0, 6]
+        for eng in quickSearchEngines key eng.id {
+          Column {
+            weight: 1
+            align: center
+            gap: 3
+            padding: [4, 6]
+            radius: 12 * corners
+            background: surface
+            border: 1
+            borderColor: searching ? accent : border
+            onTap: {
+              haptic("light")
+              if searching {
+                if eng.kind == "send" {
+                  intent({
+                    action: "android.intent.action.SEND",
+                    package: eng.pkg,
+                    mime: "text/plain",
+                    extras: {"android.intent.extra.TEXT": typed}
+                  })
+                  close()
+                } else {
+                  url(replace(eng.searchUrl, "{q}", enc(typed)))
+                  close()
+                }
+              } else if eng.emptyUrl != "" {
+                url(eng.emptyUrl)
+                close()
+              } else if eng.app != null && eng.app.key != null {
+                open(eng.app.key)
+              } else if eng.pkg != "" {
+                androidApp(eng.pkg)
+              }
+            }
+            if eng.app != null && (eng.app.hasIcon ?? (eng.app.icon != null)) {
+              Image {
+                src: eng.app.icon
+                size: 22
+                tint: d.monochrome ? accent : null
+                label: eng.label
+              }
+            } else {
+              Image {
+                src: eng.fallbackIcon
+                size: 20
+                tint: searching ? accent : muted
+                label: eng.label
+              }
+            }
+            Text {
+              text: eng.label
+              fontSize: 10
+              bold: searching
+              color: searching ? foreground : muted
+              align: center
+              maxLines: 1
+            }
+          }
         }
       }
     }
