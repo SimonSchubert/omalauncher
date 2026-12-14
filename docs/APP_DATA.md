@@ -85,6 +85,9 @@ visible to your app). Switching one on or off calls `notifyChange` as above.
 
 Centsible does this in Settings → Widgets & tiles; see its
 `app/src/main/kotlin/app/centsible/glance/LauncherDataProvider.kt`.
+Jokarz Timeclock does it in Settings ▸ Launchers, and also shares links that
+clock in and out without opening the app; see its `docs/OMALAUNCHER.md` and
+`examples/jokarz-timeclock.owl` here.
 
 ## A minimal provider
 

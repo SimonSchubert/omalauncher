@@ -1,0 +1,153 @@
+widget "jokarz-timeclock" {
+  page: 1
+  order: 7
+  size: 4x3
+  minSize: 3x2
+
+  meta { owl: 29; description: "Clock in and out with Jokarz Timeclock from the home screen: the running shift ticking, a break button, today's and this week's hours, and when the standard shift ends. Read from the Jokarz Timeclock app on the phone; allow it once in its Settings, Launchers."; version: "1.0"; license: "MIT"; category: "productivity" }
+
+  // What Jokarz Timeclock shares with launchers (see android.app in docs/android.md), documented in that
+  // app's docs/OMALAUNCHER.md. It is read again the moment the shift changes there, whoever changed it.
+  source tc = android.app("com.randallengineering.jokarztimeclock")
+  // The timer ticks here, from the shift's start: the app isn't woken up to move it.
+  source now = clock every 1s
+  let d = tc.data
+  let ready = tc.status == "ok" && d != null
+  let on = ready && d.clockedIn
+  let paused = on && d.onBreak
+  let shift = on ? max(0, now - d.shiftStart) : 0
+  let breaks = on ? d.breakSeconds + (paused ? max(0, now - d.breakStart) : 0) : 0
+  // The totals count finished shifts; the running one belongs to the day it started on.
+  let today = ready ? d.todaySeconds + (on && d.shiftStart >= d.dayStart ? shift : 0) : 0
+  let week = ready ? d.weekSeconds + (on && d.shiftStart >= d.weekStart ? shift : 0) : 0
+  let target = on && d.clockOutAt != null ? d.clockOutAt - d.shiftStart : 0
+  let over = on && d.clockOutAt != null && now >= d.clockOutAt
+
+  // The details behind the tile once it's allowed; until then, where Jokarz Timeclock allows this launcher.
+  onTap: {
+    if ready {
+      screen()
+    } else if tc.allow != null {
+      url(tc.allow)
+    } else {
+      androidApp("com.randallengineering.jokarztimeclock")
+    }
+  }
+
+  if !ready {
+    Column {
+      justify: center
+      fill: true
+      gap: 4
+      Text { text: "timeclock"; style: muted }
+      Text {
+        style: small
+        text: !tc.installed ? "install Jokarz Timeclock to clock in from here"
+          : tc.status == "ask" ? "tap, then allow this launcher under Launchers"
+          : tc.status == "missing" ? "update Jokarz Timeclock to 2.12 or later"
+          : "couldn't read Jokarz Timeclock"
+      }
+    }
+  } else {
+    Column {
+      gap: 6
+      fill: true
+      Row {
+        gap: 6
+        align: center
+        Box { width: 8; height: 8; radius: 4; background: paused ? yellow : on ? green : muted }
+        Text { text: paused ? "on break" : on ? "on the clock" : "off the clock"; style: muted; weight: 1; maxLines: 1 }
+        if on {
+          Text { text: "since " + fmtTime(d.shiftStart, "h:mm a"); style: small; maxLines: 1 }
+        }
+      }
+      Text {
+        text: on ? (shift < 86400 ? fmtTime(shift, "H:mm:ss", "UTC") : fmtDuration(shift)) : fmtDuration(today)
+        style: title
+        font: mono
+        color: paused ? muted : over ? orange : foreground
+      }
+      if on && target > 0 {
+        Progress { value: min(shift, target); max: target; color: over ? orange : accent; animate value: spring() }
+      }
+      Text {
+        style: small
+        maxLines: 1
+        text: on && d.clockOutAt != null ? (over ? "overtime since " : "standard shift ends ") + fmtTime(d.clockOutAt, "h:mm a")
+          : "worked today · week " + fmtDuration(week)
+      }
+      Spacer { weight: 1 }
+      Row {
+        gap: 6
+        Button { text: on ? "clock out" : "clock in"; color: on ? red : accent; weight: 1; onTap: url(on ? d.links.clockOut : d.links.clockIn) }
+        if on {
+          Button { text: paused ? "resume" : "break"; weight: 1; onTap: url(get(d.links, "break")) }
+        }
+      }
+    }
+  }
+
+  screen {
+    title: "timeclock"
+    Column {
+      scroll: true
+      gap: 12
+      padding: 12
+      Row {
+        gap: 8
+        Button { text: on ? "clock out" : "clock in"; color: on ? red : accent; onTap: url(on ? d.links.clockOut : d.links.clockIn) }
+        if on {
+          Button { text: paused ? "end break" : "start break"; onTap: url(get(d.links, "break")) }
+        }
+        Button { text: "open app"; onTap: url(d.links.open) }
+      }
+      if on {
+        Text { text: "this shift"; style: muted }
+        Text { text: shift < 86400 ? fmtTime(shift, "H:mm:ss", "UTC") : fmtDuration(shift); style: huge; font: mono; color: paused ? muted : over ? orange : foreground }
+        Row {
+          Text { text: "started"; weight: 1 }
+          Text { text: fmtTime(d.shiftStart, "EEE h:mm a") }
+        }
+        Row {
+          Text { text: "breaks"; weight: 1 }
+          Text { text: fmtDuration(breaks) + (paused ? " (on break)" : "") }
+        }
+        if d.clockOutAt != null {
+          Row {
+            Text { text: over ? "overtime since" : "standard shift ends"; weight: 1 }
+            Text { text: fmtTime(d.clockOutAt, "h:mm a"); color: over ? orange : foreground }
+          }
+        }
+      }
+      Text { text: "hours"; style: muted }
+      Row {
+        Text { text: "today"; weight: 1 }
+        Text { text: fmtDuration(today) }
+      }
+      Row {
+        Text { text: "this week"; weight: 1 }
+        Text { text: fmtDuration(week) }
+      }
+      Row {
+        Text { text: "banked this week"; weight: 1 }
+        Text { text: (d.bankedHours >= 0 ? "+" : "") + fmtNum(d.bankedHours, 1) + "h"; color: d.bankedHours < -0.05 ? red : d.bankedHours > 0.05 ? green : foreground }
+      }
+      Row {
+        Text { text: "pay period " + fmtTime(d.periodStart, "M/d") + " – " + fmtTime(d.periodEnd, "M/d"); weight: 1; maxLines: 1 }
+        Text { text: fmtDuration(d.periodSeconds + (on && d.shiftStart >= d.periodStart ? shift : 0)) }
+      }
+      if d.money != null {
+        Text { text: "earned (" + d.money.mode + ")"; style: muted }
+        Row {
+          Text { text: "today"; weight: 1 }
+          Text { text: "$" + fmtNum(d.money.today, 2) }
+        }
+        Row {
+          Text { text: "pay period"; weight: 1 }
+          Text { text: "$" + fmtNum(d.money.period, 2) }
+        }
+      }
+      Text { text: tc.updated != null ? "updated " + fmtTime(tc.updated, "EEE h:mm a") : ""; style: small }
+    }
+  }
+}
