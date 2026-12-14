@@ -149,7 +149,6 @@ class Proot(
     }
 
     private fun releasePacman() {
-        File(rootfs, "var/lib/pacman/db.lck").delete()
         Pacman.dropUnfinished(File(rootfs, "var/lib/pacman/local")).takeIf { it.isNotEmpty() }?.let { Log.w("proot", "unfinished pacman entries dropped: $it") }
     }
 

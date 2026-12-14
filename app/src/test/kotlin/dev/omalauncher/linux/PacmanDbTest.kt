@@ -7,6 +7,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
 import java.io.File
+import java.nio.file.Files
 
 class PacmanDbTest {
     @get:Rule val dir = TemporaryFolder()
@@ -52,6 +53,99 @@ class PacmanDbTest {
     @Test
     fun noDatabaseYet() {
         assertEquals(emptyList<String>(), Pacman.dropUnfinished(File(dir.root, "missing")))
+    }
+
+    @Test
+    fun keepsAnEntryWhoseDescIsAValidLink() {
+        val bash = entry("bash-5.3-1", "files", "mtree")
+        File(bash, "real-desc").writeText("x")
+        Files.createSymbolicLink(File(bash, "desc").toPath(), File("real-desc").toPath())
+
+        assertEquals(emptyList<String>(), Pacman.dropUnfinished(local))
+        assertTrue(File(bash, "desc").isFile)
+    }
+
+    @Test
+    fun aDanglingDescAbortsAndDeletesNothing() {
+        val npm = entry("npm-12.2.1-1", "mtree")
+        val bash = entry("bash-5.3-1", "files", "mtree")
+        Files.createSymbolicLink(File(bash, "desc").toPath(), File("absent-desc").toPath())
+
+        assertEquals(emptyList<String>(), Pacman.dropUnfinished(local))
+        assertTrue(npm.exists())
+        assertTrue(Files.isSymbolicLink(File(bash, "desc").toPath()))
+    }
+
+    @Test
+    fun aDescThatIsNotAFileAbortsAndDeletesNothing() {
+        val npm = entry("npm-12.2.1-1", "mtree")
+        val bash = entry("bash-5.3-1", "files", "mtree")
+        File(bash, "desc").mkdirs()
+
+        assertEquals(emptyList<String>(), Pacman.dropUnfinished(local))
+        assertTrue(npm.exists())
+        assertTrue(File(bash, "desc").isDirectory)
+    }
+
+    @Test
+    fun moreCandidatesThanTheLimitAbortAndDeleteNothing() {
+        val names = (1..Pacman.MAX_DROPPED + 1).map { entry("pkg-$it-1-1", "mtree").name }
+
+        assertEquals(emptyList<String>(), Pacman.dropUnfinished(local))
+        assertTrue(names.all { File(local, it).exists() })
+    }
+
+    @Test
+    fun atTheLimitCandidatesAreStillDropped() {
+        val names = (1..Pacman.MAX_DROPPED).map { entry("pkg-$it-1-1", "mtree").name }
+
+        assertEquals(names.sorted(), Pacman.dropUnfinished(local))
+        assertTrue(names.none { File(local, it).exists() })
+    }
+
+    @Test
+    fun everyDescVanishingAtOnceAbortsAndDeletesNothing() {
+        val pkgs = (1..25).map { entry("pkg-$it-1-1", "desc", "files", "mtree") }
+        pkgs.forEach { File(it, "desc").delete() }
+
+        assertEquals(emptyList<String>(), Pacman.dropUnfinished(local))
+        assertTrue(pkgs.all { it.exists() && File(it, "files").isFile })
+    }
+
+    @Test
+    fun aFewDescsVanishingWithinTheLimitStillAbort() {
+        val partial = (1..3).map { entry("pkg-$it-1-1", "desc", "files", "mtree") }
+        val intact = entry("bash-5.3-1", "desc", "files", "mtree")
+        partial.forEach { File(it, "desc").delete() }
+
+        assertEquals(emptyList<String>(), Pacman.dropUnfinished(local))
+        assertTrue(partial.all { it.exists() })
+        assertTrue(File(intact, "desc").isFile)
+    }
+
+    @Test
+    fun anUnreadableDescIsKeptNotDropped() {
+        val bash = entry("bash-5.3-1", "desc", "files", "mtree")
+        File(bash, "desc").setReadable(false)
+
+        assertEquals(emptyList<String>(), Pacman.dropUnfinished(local))
+        assertTrue(File(bash, "desc").isFile)
+        File(bash, "desc").setReadable(true)
+    }
+
+    @Test
+    fun aLockedDbLockAbortsAndDeletesNothing() {
+        val npm = entry("npm-12.2.1-1", "mtree")
+        val lockFile = File(dir.root, "db.lck")
+        java.io.RandomAccessFile(lockFile, "rw").use { raf ->
+            raf.channel.tryLock().use {
+                assertEquals(emptyList<String>(), Pacman.dropUnfinished(local))
+                assertTrue(npm.exists())
+            }
+        }
+        assertEquals(listOf("npm-12.2.1-1"), Pacman.dropUnfinished(local))
+        assertFalse(npm.exists())
+        assertFalse(lockFile.exists())
     }
 
     private fun desc(

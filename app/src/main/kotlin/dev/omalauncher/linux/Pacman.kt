@@ -15,6 +15,7 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.withContext
 import java.io.File
+import java.nio.file.Files
 
 data class Package(
     val name: String,
@@ -170,19 +171,80 @@ class Pacman(
             return fields
         }
 
+        const val MAX_DROPPED = 10
+
         /**
          * Deletes the local database entries a killed pacman left without a `desc` (#273), and returns their names.
          * pacman writes `desc` only after unpacking a package (an upgrade drops the old version's entry before), so
-         * an app killed meanwhile (an update, Android, a force stop) left the folder with just `mtree`, and every later
-         * transaction failed with "invalid or corrupted package". The package then counts as not installed; installing
-         * it again needs `--overwrite '*'` for the files already there. Only while no pacman runs.
+         * an app killed meanwhile left the folder with just `mtree`, and every later transaction failed with
+         * "invalid or corrupted package". A dangling `desc`, a `desc` that is not a file, files beside a missing
+         * `desc`, an unreadable folder, a locked `db.lck`, or more candidates than MAX_DROPPED: nothing is
+         * deleted and it is logged. Only while no pacman runs.
          */
-        fun dropUnfinished(localDb: File): List<String> =
-            localDb
-                .listFiles()
-                .orEmpty()
-                .filter { it.isDirectory && !File(it, "desc").exists() && runCatching { LauncherData.deleteTree(it) }.isSuccess }
+        fun dropUnfinished(localDb: File): List<String> {
+            val lockFile = File(localDb.parentFile, "db.lck")
+            if (!lockFile.exists()) return dropUnfinishedLocked(localDb)
+            val held = runCatching {
+                val raf = java.io.RandomAccessFile(lockFile, "rw")
+                val channelLock = raf.channel.tryLock()
+                if (channelLock == null) {
+                    raf.close()
+                    null
+                } else {
+                    channelLock to raf
+                }
+            }.getOrNull()
+            if (held == null) {
+                runCatching {
+                    Log.e(TAG, "dropUnfinished aborted for ${localDb.path}: pacman db lock held; nothing deleted")
+                }
+                return emptyList()
+            }
+            val (channelLock, raf) = held
+            return try {
+                dropUnfinishedLocked(localDb)
+            } finally {
+                runCatching { channelLock.close() }
+                runCatching { raf.close() }
+                runCatching { lockFile.delete() }
+            }
+        }
+
+        private fun dropUnfinishedLocked(localDb: File): List<String> {
+            val entries = localDb.listFiles().orEmpty().filter { it.isDirectory }
+            val candidates = mutableListOf<File>()
+            for (entry in entries) {
+                val names = entry.list() ?: return abortDropUnfinished(localDb, entries.size, candidates)
+                val desc = File(entry, "desc")
+                when {
+                    desc.isFile -> Unit
+                    Files.isSymbolicLink(desc.toPath()) -> return abortDropUnfinished(localDb, entries.size, candidates)
+                    desc.exists() -> return abortDropUnfinished(localDb, entries.size, candidates)
+                    "desc" in names -> return abortDropUnfinished(localDb, entries.size, candidates)
+                    names.all { it == "mtree" } -> candidates += entry
+                    else -> return abortDropUnfinished(localDb, entries.size, candidates)
+                }
+            }
+            if (candidates.size > MAX_DROPPED) return abortDropUnfinished(localDb, entries.size, candidates)
+            return candidates
+                .filter { runCatching { LauncherData.deleteTree(it) }.isSuccess }
                 .map { it.name }
                 .sorted()
+        }
+
+        private fun abortDropUnfinished(
+            localDb: File,
+            total: Int,
+            candidates: List<File>,
+        ): List<String> {
+            runCatching {
+                Log.e(
+                    TAG,
+                    "dropUnfinished aborted for ${localDb.path}: ${candidates.size} of $total entries look unfinished " +
+                        "(${candidates.take(3).joinToString(",") { it.name }}); nothing deleted",
+                )
+            }
+            return emptyList()
+        }
     }
 }
