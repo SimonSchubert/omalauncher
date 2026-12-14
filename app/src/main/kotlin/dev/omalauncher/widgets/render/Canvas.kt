@@ -28,7 +28,9 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.layer.GraphicsLayer
 import androidx.compose.ui.graphics.layer.drawLayer
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalGraphicsContext
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.drawscope.DrawStyle
@@ -51,6 +53,7 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.sp
 import androidx.core.graphics.createBitmap
+import dev.omalauncher.App
 import dev.omalauncher.ui.LauncherStyle
 import dev.omalauncher.ui.Palette
 import dev.omalauncher.widgets.lang.Builtins
@@ -928,8 +931,14 @@ internal fun ShaderNode(
 ) {
     val inst = p.inst
     val code = p.observe("code")?.toString().orEmpty()
+    val view = LocalView.current
+    val guard = (LocalContext.current.applicationContext as App).runtime.shaderGuard
     val shader =
         remember(code) {
+            if (guard.blocks(code)) {
+                inst.report("Shader: this phone's graphics driver crashed while drawing it, so it stays off until the phone's next system update")
+                return@remember null
+            }
             // A shader that would hang the GPU freezes the screen every time the page shows.
             ShaderCost.problem(code)?.let {
                 inst.report("Shader: $it")
@@ -982,6 +991,7 @@ internal fun ShaderNode(
                     }
                 }
             }
+            guard.watchFirstDraw(code, view)
             drawRect(brush)
             inst.recordDraw(System.nanoTime() - started)
         },

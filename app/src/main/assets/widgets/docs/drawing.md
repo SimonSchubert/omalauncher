@@ -159,3 +159,7 @@ function's turns: a loop of 16 turns inside one of 8 takes 128. Over that, the s
 isn't drawn (the tile shows `fallback`), the widget's error says how many it
 took, and the store won't take it. Count with fixed numbers or a `const`:
 `for (int i = 0; i < 8; i++)` or `i < STEPS` after `const int STEPS = 8;`.
+
+Some phones' graphics drivers crash on a shader, which takes the launcher down. After
+such a crash the shader isn't drawn on that phone (the tile shows `fallback`, and the
+widget's error says so) until its next system update or until the code changes.
