@@ -26,7 +26,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
@@ -111,7 +110,7 @@ internal fun WidgetTile(
         } else if (bare) {
             val top = if (instance.showsStatusBar()) WindowInsets.statusBars.union(WindowInsets.displayCutout) else WindowInsets.displayCutout
             val covered = top.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal).union(WindowInsets.navigationBars.only(WindowInsetsSides.Horizontal))
-            WidgetContent(instance, Modifier.fillMaxSize().clipToBounds(), cells, if (instance.program.edge) WindowInsets(0, 0, 0, 0) else covered)
+            WidgetContent(instance, Modifier.fillMaxSize(), cells, if (instance.program.edge) WindowInsets(0, 0, 0, 0) else covered)
             ScreenInset(instance, face = true, keyboard = keyboard)
             if (instance.program.edge) EdgeFaceInsets(instance, covered)
         } else {
