@@ -176,8 +176,8 @@
     <string name="style_screens_frame">邊框</string>
     <string name="style_screens_wrap">全螢幕</string>
     <string name="style_screens_inset">內縮</string>
-    <string name="style_system_wallpaper">系統桌布</string>
+    <string name="style_system_wallpaper">系統</string>
     <string name="style_system_wallpaper_showing">正在顯示 android 的動態桌布</string>
-    <string name="style_system_wallpaper_covered">android 有動態桌布；開啟此項即可顯示</string>
-    <string name="style_system_wallpaper_static">沒有動態桌布，所以仍顯示主題圖片</string>
+    <string name="style_system_wallpaper_covered">android 有動態桌布；選擇系統即可顯示</string>
+    <string name="style_system_wallpaper_static">正在顯示 android 的桌布</string>
 </resources>

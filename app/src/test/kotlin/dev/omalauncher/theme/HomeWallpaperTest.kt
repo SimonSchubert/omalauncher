@@ -38,15 +38,18 @@ class HomeWallpaperTest {
         assertEquals(HomeWallpaper.Hint.OtherShown, shown.hint)
     }
 
-    @Test fun staticWallpaperStaysBehindTheThemeImage() {
-        for (follow in listOf(false, true)) {
-            val d = HomeWallpaper.decide(HomeWallpaper.Kind.Static, follow)
-            assertTrue(d.drawTheme)
-            assertFalse(d.forwardOffsets)
-            assertTrue(d.frost)
-        }
-        assertNull(HomeWallpaper.decide(HomeWallpaper.Kind.Static, false).hint)
-        assertEquals(HomeWallpaper.Hint.StaticStays, HomeWallpaper.decide(HomeWallpaper.Kind.Static, true).hint)
+    @Test fun staticWallpaperShowsThroughOnlyWhenAsked() {
+        val covered = HomeWallpaper.decide(HomeWallpaper.Kind.Static, false)
+        assertTrue(covered.drawTheme)
+        assertFalse(covered.forwardOffsets)
+        assertTrue(covered.frost)
+        assertNull(covered.hint)
+
+        val shown = HomeWallpaper.decide(HomeWallpaper.Kind.Static, true)
+        assertFalse(shown.drawTheme)
+        assertTrue(shown.forwardOffsets)
+        assertFalse(shown.frost)
+        assertEquals(HomeWallpaper.Hint.StaticShown, shown.hint)
     }
 
     @Test fun settingDefaultsOffSoAnotherWallpaperStaysCovered() {

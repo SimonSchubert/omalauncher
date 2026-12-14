@@ -3,7 +3,7 @@ package dev.omalauncher.theme
 internal object HomeWallpaper {
     enum class Kind { Static, OwnLive, OtherLive }
 
-    enum class Hint { OtherCovered, OtherShown, StaticStays }
+    enum class Hint { OtherCovered, OtherShown, StaticShown }
 
     data class Decision(
         val drawTheme: Boolean,
@@ -26,16 +26,16 @@ internal object HomeWallpaper {
         kind: Kind,
         followSystem: Boolean,
     ): Decision {
-        val showSystem = kind == Kind.OwnLive || kind == Kind.OtherLive && followSystem
+        val showSystem = kind == Kind.OwnLive || followSystem
         return Decision(
             drawTheme = !showSystem,
             forwardOffsets = showSystem,
-            frost = !(kind == Kind.OtherLive && followSystem),
+            frost = kind == Kind.OwnLive || !showSystem,
             hint =
                 when {
                     kind == Kind.OtherLive && followSystem -> Hint.OtherShown
                     kind == Kind.OtherLive -> Hint.OtherCovered
-                    kind == Kind.Static && followSystem -> Hint.StaticStays
+                    kind == Kind.Static && followSystem -> Hint.StaticShown
                     else -> null
                 },
         )

@@ -180,7 +180,7 @@ class Style(
             Setting.Flag(
                 "home.system-wallpaper",
                 false,
-                "Home shows Android's live wallpaper, this app's or another, instead of painting the theme image over it. Off, another app's stays covered; this app's own always shows through. A static system wallpaper stays covered either way. While another app's is showing, frosted glass falls back to widgets.opacity's tint: a live wallpaper's pixels can't be read.",
+                "Home shows Android's wallpaper, live or still, instead of painting the theme image over it. Off, another app's stays covered; this app's own live wallpaper always shows through. While the theme image isn't on screen, except for this app's own live wallpaper, frosted glass falls back to widgets.opacity's tint.",
             )
         val PAGE_TURN = Setting.Choice("home.page-turn", "flat", listOf("flat", "curl"), "How home's pages turn when swiped: \"flat\" slides them across, \"curl\" bends the sheet over a spine.")
         val HOME_PAGE = Setting.Count("home.home-page", 1, -99..99, "The page home opens on and Home returns to: 1 is the first page of tiles, 0 the face left of it, -1 the one left of that. A number with no page of its own takes the first page after it, or the last page when it is past them all.")

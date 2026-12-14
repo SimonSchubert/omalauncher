@@ -223,8 +223,8 @@
     <string name="style_screens_frame">الإطار</string>
     <string name="style_screens_wrap">ملء الشاشة</string>
     <string name="style_screens_inset">بهامش</string>
-    <string name="style_system_wallpaper">خلفية النظام</string>
+    <string name="style_system_wallpaper">النظام</string>
     <string name="style_system_wallpaper_showing">تظهر خلفية android المتحركة</string>
-    <string name="style_system_wallpaper_covered">لدى android خلفية متحركة؛ شغّل هذا لإظهارها</string>
-    <string name="style_system_wallpaper_static">لا توجد خلفية متحركة، فتبقى صورة السمة</string>
+    <string name="style_system_wallpaper_covered">لدى android خلفية متحركة؛ اختر النظام لإظهارها</string>
+    <string name="style_system_wallpaper_static">تظهر خلفية android</string>
 </resources>

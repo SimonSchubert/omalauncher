@@ -1,5 +1,7 @@
 package dev.omalauncher.ui.settings
 
+import android.app.WallpaperManager
+import android.graphics.Bitmap
 import dev.omalauncher.ui.LocalPanelScrollEnd
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.annotation.StringRes
@@ -419,11 +421,15 @@ private fun BackgroundSection(
         if (uri != null) scope.launch { store.addBackground(uri) }
     }
     Heading(R.string.style_background)
+    val systemWallpaper = style.style[Style.SYSTEM_WALLPAPER]
     LazyRow(Modifier.bleed(PanelPadding), contentPadding = PaddingValues(horizontal = PanelPadding), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        item(key = "system") {
+            SystemWallpaperTile(selected = systemWallpaper) { style.update { it.with(Style.SYSTEM_WALLPAPER, true) } }
+        }
         items(backgrounds, key = { it.path }) { file ->
             Thumbnail(
                 file,
-                selected = file == store.background,
+                selected = !systemWallpaper && file == store.background,
                 modifier = Modifier.width(120.dp).aspectRatio(16f / 10f),
                 onClick = { scope.launch { store.setBackground(file) } },
                 onLongClick = if (theme.isExtraBackground(file)) ({ removing = file }) else null,
@@ -441,6 +447,16 @@ private fun BackgroundSection(
                 BasicText("[ ${stringResource(R.string.style_add_image)} ]", style = Mono.copy(color = Palette.accent))
             }
         }
+    }
+    val wallpaperHint =
+        when (store.systemWallpaperHint) {
+            HomeWallpaper.Hint.OtherShown -> R.string.style_system_wallpaper_showing
+            HomeWallpaper.Hint.OtherCovered -> R.string.style_system_wallpaper_covered
+            HomeWallpaper.Hint.StaticShown -> R.string.style_system_wallpaper_static
+            null -> null
+        }
+    if (wallpaperHint != null) {
+        BasicText(stringResource(wallpaperHint), Modifier.padding(top = 4.dp, bottom = 4.dp), style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small))
     }
     Row(
         Modifier
@@ -460,15 +476,6 @@ private fun BackgroundSection(
             BasicText("[ ${stringResource(R.string.style_wallpaper_use)} ]", style = Mono.copy(color = Palette.accent))
         }
     }
-    Flag(R.string.style_system_wallpaper, R.string.style_shown, R.string.style_theme, style, Style.SYSTEM_WALLPAPER)
-    val wallpaperHint =
-        when (store.systemWallpaperHint) {
-            HomeWallpaper.Hint.OtherShown -> R.string.style_system_wallpaper_showing
-            HomeWallpaper.Hint.OtherCovered -> R.string.style_system_wallpaper_covered
-            HomeWallpaper.Hint.StaticStays -> R.string.style_system_wallpaper_static
-            null -> null
-        }
-    if (wallpaperHint != null) OptionHint(stringResource(wallpaperHint), Modifier.padding(bottom = 4.dp))
     removing?.let { file ->
         ConfirmDialog(
             stringResource(R.string.style_remove_background_title),
@@ -1067,6 +1074,43 @@ private fun ThemeCard(
         }
     }
 }
+
+@Composable
+private fun SystemWallpaperTile(
+    selected: Boolean,
+    onClick: () -> Unit,
+) {
+    val context = LocalContext.current
+    val image by produceState<ImageBitmap?>(null) {
+        value = withContext(Dispatchers.IO) { systemWallpaperPreview(context) }
+    }
+    Box(
+        Modifier
+            .width(120.dp)
+            .aspectRatio(16f / 10f)
+            .frame(2.dp, if (selected) Palette.accent else Color.Transparent, Palette.surface, radius = 12.dp)
+            .clickable(onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        image?.let { Image(it, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) }
+        BasicText(
+            stringResource(R.string.style_system_wallpaper),
+            if (image == null) Modifier else Modifier.background(Palette.background.copy(alpha = 0.72f)).padding(horizontal = 8.dp, vertical = 2.dp),
+            style = Mono.copy(color = if (image == null) Palette.accent else Palette.foreground),
+        )
+    }
+}
+
+@Suppress("DEPRECATION")
+private fun systemWallpaperPreview(context: android.content.Context): ImageBitmap? =
+    runCatching {
+        val drawable = WallpaperManager.getInstance(context).peekDrawable() ?: return null
+        val bmp = Bitmap.createBitmap(480, 300, Bitmap.Config.ARGB_8888)
+        val canvas = android.graphics.Canvas(bmp)
+        drawable.setBounds(0, 0, bmp.width, bmp.height)
+        drawable.draw(canvas)
+        bmp.asImageBitmap()
+    }.getOrNull()
 
 @Composable
 private fun Thumbnail(

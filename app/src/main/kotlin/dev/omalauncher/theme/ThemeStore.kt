@@ -413,7 +413,7 @@ class ThemeStore(
     }
 
     suspend fun setBackground(file: File?) {
-        style.update { it.with(Style.BACKGROUND, file?.name) }
+        style.update { it.with(Style.BACKGROUND, file?.name).with(Style.SYSTEM_WALLPAPER, false) }
         showBackground(file)
     }
 

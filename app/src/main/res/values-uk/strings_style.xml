@@ -182,8 +182,8 @@
     <string name="style_screens_frame">рамка</string>
     <string name="style_screens_wrap">весь екран</string>
     <string name="style_screens_inset">з відступом</string>
-    <string name="style_system_wallpaper">системні шпалери</string>
+    <string name="style_system_wallpaper">система</string>
     <string name="style_system_wallpaper_showing">показано живі шпалери android</string>
-    <string name="style_system_wallpaper_covered">в android є живі шпалери; увімкніть це, щоб їх бачити</string>
-    <string name="style_system_wallpaper_static">живі шпалери не задано, лишається зображення теми</string>
+    <string name="style_system_wallpaper_covered">в android є живі шпалери; виберіть систему, щоб їх бачити</string>
+    <string name="style_system_wallpaper_static">показано шпалери android</string>
 </resources>

@@ -176,8 +176,8 @@
     <string name="style_screens_frame">枠</string>
     <string name="style_screens_wrap">全画面</string>
     <string name="style_screens_inset">余白あり</string>
-    <string name="style_system_wallpaper">システムの壁紙</string>
+    <string name="style_system_wallpaper">システム</string>
     <string name="style_system_wallpaper_showing">android のライブ壁紙を表示しています</string>
-    <string name="style_system_wallpaper_covered">android にライブ壁紙があります。オンにすると表示されます</string>
-    <string name="style_system_wallpaper_static">ライブ壁紙がないので、テーマの画像のままです</string>
+    <string name="style_system_wallpaper_covered">android にライブ壁紙があります。システムを選ぶと表示されます</string>
+    <string name="style_system_wallpaper_static">android の壁紙を表示しています</string>
 </resources>
