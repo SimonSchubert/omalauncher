@@ -32,6 +32,12 @@ jobs:
           ndk=$(sed -n 's/^NDK_VERSION=//p' scripts/fetch-proot.sh)
           [ -d "$ANDROID_HOME/ndk/$ndk" ] || yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;$ndk" >/dev/null
 
+      # Fetch proot so the built-in Arch Linux environment works inside the debug APK.
+      - name: Fetch proot
+        run: |
+          sudo apt-get update -q && sudo apt-get install -yq libarchive-tools
+          scripts/fetch-proot.sh
+
       # libghostty-vt, the built-in terminal's engine: its library and its tests need it. Zig and its cache (the
       # source's packages and what it built) are kept between runs until the script changes.
       - uses: actions/cache@v6
@@ -65,10 +71,16 @@ jobs:
       - name: Test the C with sanitizers
         run: scripts/sanitize-c.sh
 
-      # Builds without proot (scripts/fetch-proot.sh), which is enough to compile wlbridge and run lint.
-      # The play build adds Play's in-app updates and their dependencies; linting it too catches what they break.
+      # Builds with proot included and runs lint checks across both flavors.
       - name: Build and lint
         run: ./gradlew :app:assembleFossDebug :app:lintFossDebug :app:lintPlayDebug
+
+      # Upload the installable debug APK as a downloadable workflow artifact.
+      - name: Upload APK
+        uses: actions/upload-artifact@v7
+        with:
+          name: omalauncher-foss-debug
+          path: app/build/outputs/apk/foss/debug/*.apk
 
       # The log shows only which test failed; its report has the message and the stack trace.
       - name: Upload test reports

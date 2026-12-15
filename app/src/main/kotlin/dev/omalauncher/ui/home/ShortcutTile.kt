@@ -52,11 +52,12 @@ fun ShortcutTile(
     onTap: () -> Unit,
     paused: Boolean = false,
     clone: Boolean = false,
+    privateSpace: Boolean = false,
     dot: Boolean = false,
 ) {
     val mono = LauncherStyle.monochromeIcons
     val bare = LauncherStyle.bareAppIcons
-    val name = spokenLabel(label, shortcut.profile, clone)
+    val name = spokenLabel(label, shortcut.profile, clone, privateSpace)
     val spoken = if (dot) stringResource(R.string.home_app_has_notifications, name) else name
     BoxWithConstraints(
         modifier
