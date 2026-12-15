@@ -2,6 +2,8 @@ package dev.omalauncher.ui
 
 import android.content.res.Resources
 import android.os.Build
+import android.os.Parcel
+import android.view.DisplayShape
 import android.view.RoundedCorner
 import android.view.Surface
 import android.view.View
@@ -90,7 +92,22 @@ class ScreenShape internal constructor(
                 .map { insets.getRoundedCorner(it)?.radius?.toFloat() ?: 0f }
 
         @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
-        private fun exactPath(insets: WindowInsets): Path? = insets.displayShape?.path?.takeUnless { it.isEmpty }?.asComposePath()
+        private fun exactPath(insets: WindowInsets): Path? {
+            val shape = insets.displayShape ?: return null
+            return unlessSpecEmpty(specLength(shape)) { shape.path }?.takeUnless { it.isEmpty }?.asComposePath()
+        }
+
+        @RequiresApi(Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
+        private fun specLength(shape: DisplayShape): Int {
+            val parcel = Parcel.obtain()
+            try {
+                shape.writeToParcel(parcel, 0)
+                parcel.setDataPosition(0)
+                return parcel.readInt()
+            } finally {
+                parcel.recycle()
+            }
+        }
 
         private fun frameworkDimenCorners(rotation: Int): List<Float> {
             val all = systemDimen("rounded_corner_radius")
@@ -164,6 +181,11 @@ private object LastScreenRing {
         return ring
     }
 }
+
+internal fun <P : Any> unlessSpecEmpty(
+    specLength: Int,
+    path: () -> P,
+): P? = if (specLength > 0) path() else null
 
 internal fun screenRing(
     size: Size,
