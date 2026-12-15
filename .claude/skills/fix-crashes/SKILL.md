@@ -12,9 +12,33 @@ fix, once it is verified. Read AGENTS.md first: its rules apply to the fix.
 ## 1. Fetch
 
 ```sh
-scripts/play-crashes.sh issues 30          # one JSON line per issue, most reports first
+scripts/play-crashes.sh todo 30            # only the issues that are new or back, most reports first
+scripts/play-crashes.sh issues 30          # every issue, each with its triage, status and note
 scripts/play-crashes.sh reports <id> 5     # the newest reports: device, API, versionCode, git revision, trace
 ```
+
+`docs/crashes.tsv` records every issue already looked at, one tab-separated
+row each: `id`, `status`, `version`, `note`. An issue is `new` without a row,
+and `back` when it has reports from a version newer than its row covers (for
+`fixed-in`, from that version on). Statuses:
+
+- `fixed-in`: the fix ships in `version` (the versionCode of that release);
+- `pr`: a pull request is open, named in the note; `version` is the newest
+  versionCode it was checked against;
+- `not-app`: no change in the app can avoid it (driver, system, no cause);
+- `watching`: maybe fixable, not worth it yet; the note says why;
+- `declined`: its pull request was turned down;
+- `unreviewed`: seen only in old versions and never looked into.
+
+Keep it up to date in every run, including runs that only check:
+
+- each issue you look at gets a row, or its row updated, with the newest
+  versionCode you checked and a short note of what you found (no Play Console
+  URLs: the repository is public);
+- when a `pr` row's pull request is merged, it becomes `fixed-in` with the
+  versionCode of the first release that contains it
+  (`git tag --contains <merge commit>`, then that tag's versionCode);
+- commit the file on its own, or with the fix.
 
 If `$ARGUMENTS` names an issue (an id, or a Play Console URL ending in
 `/crashes/<id>/details`), work on that one and skip to step 3.
@@ -30,7 +54,7 @@ and tell them.
 Map a versionCode to a release with `git log --oneline --grep "versionCode <N>)"`.
 The newest release is the top `Release` commit.
 
-Skip an issue when:
+Look at the `new` and `back` issues only. Skip one when:
 
 - a branch or pull request for it exists, open or closed (a closed one was
   turned down: report it, don't redo it). Run `git fetch origin` first, then
@@ -161,4 +185,5 @@ Tell the user:
 - the fix, the test, and the pull request's URL (or, if it wasn't opened, the
   branch and why);
 - the issues you skipped as not fixable in the app;
-- the next issue in line.
+- the next issue in line;
+- the rows you added or changed in `docs/crashes.tsv`.
