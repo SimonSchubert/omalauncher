@@ -7,7 +7,11 @@ Reads crashes and ANRs of the Play build from Play Console's Android vitals
 (Play Developer Reporting API), with the service account fastlane uses.
 
   scripts/play-crashes.sh issues [days, default 30] [CRASH|APPLICATION_NOT_RESPONDING|all, default all]
-      one JSON object per line, most reports first
+      one JSON object per line, most reports first, each with its triage from
+      docs/crashes.tsv: new (no row), back (reports from a version newer than
+      the row covers) or known, and the row's status and note
+  scripts/play-crashes.sh todo [days, default 30]
+      only the issues that are new or back
   scripts/play-crashes.sh reports <issue id> [count, default 5] [days, default 30]
       the newest reports of one issue: device, Android version, versionCode,
       the git revision it was built from, and the stack trace
@@ -20,6 +24,7 @@ EOF
 
 root=$(cd "$(dirname "$0")/.." && pwd)
 key=${PLAY_KEY:-$root/fastlane/play-store-key.json}
+triage_file=$root/docs/crashes.tsv
 app=dev.omalauncher
 api=https://playdeveloperreporting.googleapis.com/v1beta1/apps/$app
 
@@ -67,8 +72,24 @@ search() {
     done
 }
 
+with_triage() {
+    jq -c --rawfile rows "$triage_file" '
+        ($rows | split("\n") | .[1:] | map(select(length > 0) | split("\t")
+            | {key: .[0], value: {status: .[1], version: (.[2] | tonumber), note: .[3]}}) | from_entries) as $known
+        | $known[.id] as $row
+        | if $row == null then . + {triage: "new"}
+          else . + {triage: (if .lastVersionCode > $row.version
+                                 or ($row.status == "fixed-in" and .lastVersionCode == $row.version)
+                             then "back" else "known" end),
+                    status: $row.status, note: $row.note}
+          end'
+}
+
 cmd=${1:-}
 case $cmd in
+todo)
+    "$0" issues "${2:-30}" | jq -c 'select(.triage != "known")'
+    ;;
 issues)
     days=${2:-30}
     type=${3:-all}
@@ -83,7 +104,7 @@ issues)
                 lastVersionCode: (.lastAppVersion.versionCode | tonumber),
                 firstApi: .firstOsVersion.apiLevel, lastApi: .lastOsVersion.apiLevel,
                 lastSeen: .lastErrorReportTime, url: .issueUri}' |
-        jq -sc 'sort_by(-.reports)[]'
+        jq -sc 'sort_by(-.reports)[]' | with_triage
     ;;
 reports)
     [ -n "${2:-}" ] || usage
