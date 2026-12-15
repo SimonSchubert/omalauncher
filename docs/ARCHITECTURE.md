@@ -86,8 +86,9 @@ a module folder; the OWL language is under
   launcher's current palette and style (`LauncherStyle.kt`)
 - `graphics/`: decoding images and icons, icon masks and wallpaper crops, and
   `PixelsNative`
-- Packages other than `ui/` and `widgets/` don't import from `ui/`: what they
-  share with it goes in `theme/`, `graphics/`, `storage/` or `system/`
+- Only `ui/`, `widgets/` and the package root use `ui/` (`UiImportTest`): what
+  other packages share with it goes in `theme/`, `graphics/`, `storage/` or
+  `system/`
 - `upgrade/`: how installs follow app updates (see below)
 
 ## Rendering
