@@ -8,9 +8,7 @@ import dev.omalauncher.linux.Agent
 import dev.omalauncher.linux.Proot
 import dev.omalauncher.terminal.TerminalSession
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -78,16 +76,12 @@ class TerminalWindows(
         window.onEnd?.invoke() ?: window.session?.close()
     }
 
-    private var faces: Pair<String, Deferred<TerminalFaces>>? = null
+    private val faces = FacesByFamily(scope, Dispatchers.IO, ::loadFaces)
 
-    suspend fun faces(family: String): TerminalFaces {
-        val known = faces?.takeIf { it.first == family }
-        val loading = known ?: (family to scope.async(Dispatchers.IO) { loadFaces(family) }).also { faces = it }
-        return loading.second.await()
-    }
+    suspend fun faces(family: String): TerminalFaces = faces.get(family)
 
     @WorkerThread
-    private fun loadFaces(family: String): TerminalFaces {
+    private fun loadFaces(family: String): FacesByFamily.Loaded<TerminalFaces> {
         val stamp = TerminalFaces.stamp(proot)
         val cached = fontFiles.read(family, stamp)?.takeIf { files -> files.all { it.isEmpty() || proot.hostFile(it).isFile } }
         if (cached != null) {
@@ -97,11 +91,13 @@ class TerminalWindows(
                     delay(FONT_REFRESH_DELAY_MS)
                     TerminalFaces.ask(proot, family)?.takeIf { it != cached }?.let { fontFiles.write(family, TerminalFaces.stamp(proot), it) }
                 }
-                return faces
+                return FacesByFamily.Loaded(faces, answered = true)
             }
         }
-        val files = TerminalFaces.ask(proot, family) ?: return TerminalFaces.Fallback
-        return TerminalFaces.build(proot, family, files).also { if (it !== TerminalFaces.Fallback) fontFiles.write(family, stamp, files) }
+        val files = TerminalFaces.ask(proot, family) ?: return FacesByFamily.Loaded(TerminalFaces.Fallback, answered = false)
+        val faces = TerminalFaces.build(proot, family, files)
+        if (faces !== TerminalFaces.Fallback) fontFiles.write(family, stamp, files)
+        return FacesByFamily.Loaded(faces, answered = true)
     }
 
     companion object {

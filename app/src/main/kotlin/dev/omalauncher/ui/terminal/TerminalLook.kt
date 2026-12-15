@@ -68,10 +68,8 @@ class TerminalFaces(
             family: String,
         ): List<String>? {
             val files = ArrayList<String>()
-            return runCatching { proot.run(script(family)) { line -> files += line.trim() } }
-                .onFailure { Log.w(TAG, "can't ask fontconfig", it) }
-                .map { files.takeIf { it.size >= 4 } }
-                .getOrNull()
+            val exit = runCatching { proot.run(script(family)) { line -> files += line.trim() } }.onFailure { Log.w(TAG, "can't ask fontconfig", it) }
+            return files.takeIf { exit.getOrNull() == 0 }
         }
 
         @WorkerThread
