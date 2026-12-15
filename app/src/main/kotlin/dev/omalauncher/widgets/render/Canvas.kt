@@ -1,6 +1,7 @@
 package dev.omalauncher.widgets.render
 
 import android.graphics.RuntimeShader
+import androidx.annotation.MainThread
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Spacer
@@ -42,16 +43,16 @@ import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextMeasurer
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
-import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.TextUnit
-import androidx.compose.ui.unit.sp
 import androidx.core.graphics.createBitmap
 import dev.omalauncher.App
 import dev.omalauncher.theme.LauncherStyle
@@ -91,6 +92,18 @@ private const val MAX_ARGS = 8
 private const val MAX_SOLIDS = 256
 
 private const val MAX_KEPT = 256
+
+private const val MAX_TEXT_LAYOUTS = 512
+
+private class InstanceTexts {
+    var density = Float.NaN
+    var fontScale = Float.NaN
+    var direction: LayoutDirection? = null
+    val ops = IdentityHashMap<WNode.Draw, TextLayouts<TextLayoutResult>>()
+}
+
+@get:MainThread
+private val instanceTexts = WeakHashMap<WidgetInstance, InstanceTexts>()
 
 private class Kept {
     val solids = HashMap<Int, SolidColor>()
@@ -492,6 +505,20 @@ private class Painter(
         return path
     }
 
+    private fun textLayouts(n: WNode.Draw): TextLayouts<TextLayoutResult> {
+        val texts = instanceTexts.getOrPut(inst) { InstanceTexts() }
+        val ops = texts.ops
+        if (texts.density != outer.density || texts.fontScale != outer.fontScale || texts.direction != outer.layoutDirection) {
+            ops.clear()
+            texts.density = outer.density
+            texts.fontScale = outer.fontScale
+            texts.direction = outer.layoutDirection
+        }
+        ops[n]?.let { return it }
+        if (ops.size >= MAX_KEPT) ops.clear()
+        return TextLayouts<TextLayoutResult>(MAX_TEXT_LAYOUTS).also { ops[n] = it }
+    }
+
     private fun palette(palette: Obj): HashMap<Char, Brush?> {
         val palettes = kept.palettes
         followTheme()
@@ -509,12 +536,10 @@ private class Painter(
         }
     }
 
-    private inner class NamedArgs(
-        private val evs: Map<String, dev.omalauncher.widgets.lang.Ev>,
-        private val env: Env,
-    ) {
-        operator fun get(key: String): Value? = evs[key]?.let { eval(it, env) }
-    }
+    private fun WNode.Draw.arg(
+        key: String,
+        env: Env,
+    ): Value? = named[key]?.let { eval(it, env) }
 
     private val fillOnly = ArrayList<Pair<Brush, DrawStyle>>(2)
     private var stroke: Stroke? = null
@@ -564,7 +589,6 @@ private class Painter(
         val first = if (values > 0) eval(n.args[0], env) else Null
         for (i in values until n.args.size) v[i] = n.args[i].num(env, 0.0).toFloat()
         if (n.op == "model") return model(n, env, first)
-        val named = NamedArgs(n.named, env)
         when (n.op) {
             "scene" -> return scene(n, env, first)
             "translate" -> return translate(v[0], v[1]) { inside(n.children!!, env) }
@@ -575,35 +599,37 @@ private class Painter(
                 return scale(sx, sy, Offset(v.opt(n, 2), v.opt(n, 3))) { inside(n.children!!, env) }
             }
             "text" -> {
-                val color = Builtins.argb(named["color"] ?: named["fill"] ?: Num(0.0), inst)?.let { androidx.compose.ui.graphics.Color(it) } ?: Palette.foreground
+                val color = Builtins.argb(n.arg("color", env) ?: n.arg("fill", env) ?: Num(0.0), inst)?.let { androidx.compose.ui.graphics.Color(it) } ?: Palette.foreground
                 val styled = inst.program.level >= 10
-                val layout =
-                    measurer.measure(
-                        if (styled && first is Lst) spans(first, inst) else AnnotatedString(first.text()),
-                        TextStyle(
-                            color = color,
-                            fontFamily = if (styled) fontFamily(named["font"], inst) else LauncherStyle.font,
-                            fontSize = (named["size"]?.num() ?: 13.0).sp,
-                            fontWeight = (if (styled) weight(named["fontWeight"]) else null) ?: if (named["bold"]?.truthy == true) FontWeight.Bold else null,
-                            fontStyle = if (styled && named["italic"]?.truthy == true) FontStyle.Italic else null,
-                            letterSpacing = (if (styled) textUnit(named["letterSpacing"]) else null) ?: TextUnit.Unspecified,
-                        ),
+                val layouts = textLayouts(n)
+                val style =
+                    layouts.style(
+                        if (styled) fontFamily(n.arg("font", env), inst) else LauncherStyle.font,
+                        n.arg("size", env)?.num() ?: 13.0,
+                        (if (styled) weight(n.arg("fontWeight", env)) else null) ?: if (n.arg("bold", env)?.truthy == true) FontWeight.Bold else null,
+                        styled && n.arg("italic", env)?.truthy == true,
+                        (if (styled) textUnit(n.arg("letterSpacing", env)) else null) ?: TextUnit.Unspecified,
                     )
+                val text: CharSequence = if (styled && first is Lst) spans(first, inst) else first.text()
+                val layout =
+                    layouts[text] ?: measurer
+                        .measure(text as? AnnotatedString ?: AnnotatedString(text.toString()), style, layoutDirection = outer.layoutDirection, density = Density(outer.density, outer.fontScale))
+                        .also { layouts[text] = it }
                 val w = layout.size.width / density
                 val h = layout.size.height / density
                 val x =
-                    when (named["align"]?.toString()) {
+                    when (n.arg("align", env)?.toString()) {
                         "center" -> v[1] - w / 2
                         "end" -> v[1] - w
                         else -> v[1]
                     }
                 // Compose measures text in pixels.
                 val y = v[2] - h / 2
-                scale(1 / density, 1 / density, pivot = Offset.Zero) { drawText(layout, topLeft = Offset(x * density, y * density)) }
+                scale(1 / density, 1 / density, pivot = Offset.Zero) { drawText(layout, color, topLeft = Offset(x * density, y * density)) }
                 return
             }
             "image" -> {
-                val color = named["color"]?.let { Builtins.argb(it, inst) }
+                val color = n.arg("color", env)?.let { Builtins.argb(it, inst) }
                 if (first == Null) return
                 when (val image = inst.image(first.toString()) ?: return) {
                     is WidgetImage.Raster -> {
@@ -664,20 +690,20 @@ private class Painter(
                 return
             }
         }
-        val width = named["width"]?.num()?.toFloat() ?: 1f
+        val width = n.arg("width", env)?.num()?.toFloat() ?: 1f
         val cap =
-            when (named["cap"]?.toString()) {
+            when (n.arg("cap", env)?.toString()) {
                 "round" -> StrokeCap.Round
                 "square" -> StrokeCap.Square
                 else -> StrokeCap.Butt
             }
-        val stroke = brush(named["stroke"])
-        val fill = brush(named["fill"]) ?: if (stroke == null) brush(named["color"]) ?: solid(Palette.foreground.toArgb()) else null
+        val stroke = brush(n.arg("stroke", env))
+        val fill = brush(n.arg("fill", env)) ?: if (stroke == null) brush(n.arg("color", env)) ?: solid(Palette.foreground.toArgb()) else null
         val styles = styles(fill, stroke, width, cap)
 
         when (n.op) {
             "rect" -> {
-                val r = CornerRadius(named["radius"]?.num()?.toFloat() ?: 0f)
+                val r = CornerRadius(n.arg("radius", env)?.num()?.toFloat() ?: 0f)
                 for ((b, s) in styles) drawRoundRect(b, Offset(v[0], v[1]), Size(v[2], v[3]), r, alpha = alpha, style = s)
             }
             "circle" -> for ((b, s) in styles) drawCircle(b, v[2], Offset(v[0], v[1]), alpha = alpha, style = s)
@@ -688,7 +714,7 @@ private class Painter(
             }
             "line" -> drawLine(stroke ?: fill!!, Offset(v[0], v[1]), Offset(v[2], v[3]), width, cap, alpha = alpha)
             "path" -> {
-                val path = path(first, named["closed"]?.truthy == true) ?: return
+                val path = path(first, n.arg("closed", env)?.truthy == true) ?: return
                 for ((b, s) in styles) {
                     if (s is Fill && "fill" !in n.named) continue
                     drawPath(path, b, alpha = alpha, style = s)
@@ -701,7 +727,7 @@ private class Painter(
                 val x = v[1]
                 val y = v[2]
                 val px = v[3]
-                val paletteObj = named["palette"] as? Obj
+                val paletteObj = n.arg("palette", env) as? Obj
                 val palette = paletteObj?.fields
                 val brushes = paletteObj?.let(::palette)
                 for (i in 0 until sprite.size) {
@@ -723,10 +749,9 @@ private class Painter(
         env: Env,
         camera: Value,
     ) {
-        val named = NamedArgs(n.named, env)
         val s = kept.scene
-        val light = named["light"]?.let { Meshes.vec3(it, 0f, FloatArray(3)) } ?: DEFAULT_LIGHT
-        s.begin(Camera.of(camera), width, height, light, named["ambient"]?.num()?.toFloat() ?: 0.35f, named["fog"]?.let { Builtins.argb(it, inst) })
+        val light = n.arg("light", env)?.let { Meshes.vec3(it, 0f, FloatArray(3)) } ?: DEFAULT_LIGHT
+        s.begin(Camera.of(camera), width, height, light, n.arg("ambient", env)?.num()?.toFloat() ?: 0.35f, n.arg("fog", env)?.let { Builtins.argb(it, inst) })
         keptInside = null
         scene = s
         try {
