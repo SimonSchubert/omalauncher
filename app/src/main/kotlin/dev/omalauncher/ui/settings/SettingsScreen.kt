@@ -5,6 +5,7 @@ import android.app.role.RoleManager
 import android.content.Intent
 import android.provider.Settings
 import androidx.annotation.StringRes
+import androidx.annotation.WorkerThread
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
@@ -36,10 +37,12 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -59,6 +62,7 @@ import dev.omalauncher.widgets.Market
 import dev.omalauncher.widgets.WidgetEngine
 import dev.omalauncher.widgets.market.CatalogEntry
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.withContext
 import dev.omalauncher.ui.BelowAnchorEnd
 import dev.omalauncher.ui.BracketAction
@@ -265,8 +269,13 @@ private fun UpdatesBox(
         markets.forEach { it.refreshIfStale() }
     }
     val linuxPending = linux && (updates.pending?.count ?: 0) > 0
-    val pending = markets.flatMap { m -> m.updates.map { m to it } }
-    val (held, ready) = pending.partition { (m, e) -> m.edited(e) }
+    val marketUpdates by produceState(MarketUpdates(emptyList(), emptyList()), markets) {
+        snapshotFlow { markets.map { it.entries to it.installed.toMap() } to engine.specs.toList() }.collectLatest {
+            value = withContext(Dispatchers.IO) { marketUpdates(markets) }
+        }
+    }
+    val (held, ready) = marketUpdates
+    val pending = held + ready
     val busy = updates.job is JobState.Working || updates.checking || engine.updating || markets.any { it.loading } || launcher.checking
     val widgets = pending.isNotEmpty() || engine.updating || engine.updateError != null
     val launcherShown = launcher.available || launcher.failed
@@ -332,26 +341,45 @@ private fun LinuxUpdatesRows(runtime: Runtime) {
     JobLog(job)
 }
 
+private class MarketUpdate(
+    val entry: CatalogEntry,
+    val from: String?,
+) {
+    val line get() = "${entry.name} $from → ${entry.version}"
+}
+
+private data class MarketUpdates(
+    val held: List<MarketUpdate>,
+    val ready: List<MarketUpdate>,
+)
+
+@WorkerThread
+private fun marketUpdates(markets: List<Market>): MarketUpdates {
+    val (held, ready) = markets.flatMap { m -> m.updates.map { m to it } }.partition { (m, e) -> m.edited(e) }
+    fun lines(updates: List<Pair<Market, CatalogEntry>>) = updates.map { (m, e) -> MarketUpdate(e, m.installedVersion(e)?.version) }
+    return MarketUpdates(lines(held), lines(ready))
+}
+
 @Composable
 private fun WidgetUpdatesRows(
     engine: WidgetEngine,
     markets: List<Market>,
-    ready: List<Pair<Market, CatalogEntry>>,
-    held: List<Pair<Market, CatalogEntry>>,
+    ready: List<MarketUpdate>,
+    held: List<MarketUpdate>,
 ) {
     val checking = markets.any { it.loading }
     val lines =
         when {
             engine.updating -> listOf(stringResource(R.string.settings_updating))
             checking -> listOf(stringResource(R.string.settings_checking))
-            ready.isNotEmpty() || held.isNotEmpty() -> ready.map { (m, e) -> "${e.name} ${m.installedVersion(e)?.version} → ${e.version}" }
+            ready.isNotEmpty() || held.isNotEmpty() -> ready.map { it.line }
             markets.any { it.error != null } -> listOf(stringResource(R.string.settings_store_unreachable))
             markets.any { it.refreshedAt == 0L } -> listOf(stringResource(R.string.settings_not_checked))
             else -> listOf(stringResource(R.string.settings_up_to_date, ago(markets.minOf { it.refreshedAt })))
         }
     UpdateLines(lines, ready.isNotEmpty() && !engine.updating && !checking, engine::updateAll)
     if (!engine.updating && !checking && held.isNotEmpty()) {
-        val names = held.joinToString { (m, e) -> "${e.name} ${m.installedVersion(e)?.version} → ${e.version}" }
+        val names = held.joinToString { it.line }
         BasicText(stringResource(R.string.settings_updates_held, names), style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small))
     }
     engine.updateError?.let { BasicText(it, style = Mono.copy(color = Palette.red, fontSize = TextSize.Small), maxLines = 3) }

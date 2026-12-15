@@ -29,6 +29,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.util.Locale
+import java.util.concurrent.ConcurrentHashMap
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -160,7 +161,7 @@ class Market(
 
     val updates get() = entries.filter { hasUpdate(it) }
 
-    private val editedFiles = HashMap<String, Pair<Pair<Long, Long>, Boolean>>()
+    private val editedFiles = ConcurrentHashMap<String, Pair<Pair<Long, Long>, Boolean>>()
 
     /** One installed before installs were recorded with their hash counts as edited. */
     fun edited(e: CatalogEntry): Boolean {
