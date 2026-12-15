@@ -61,7 +61,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalResources
@@ -125,7 +124,7 @@ import dev.omalauncher.ui.Symbol
 import dev.omalauncher.ui.TextDialog
 import dev.omalauncher.ui.TextSize
 import dev.omalauncher.ui.bleed
-import dev.omalauncher.graphics.decodeSampled
+import dev.omalauncher.graphics.Thumbnails
 import dev.omalauncher.ui.frame
 import dev.omalauncher.theme.hexColor
 import dev.omalauncher.ui.home.IconBadge
@@ -1029,8 +1028,8 @@ internal fun FileImage(
     file: File,
     modifier: Modifier,
 ) {
-    val image by produceState<ImageBitmap?>(null, file) {
-        value = withContext(Dispatchers.IO) { decodeSampled(file, 480, 0)?.asImageBitmap() }
+    val image by produceState(Thumbnails.cached(file.path, 480), file) {
+        value = withContext(Dispatchers.IO) { Thumbnails.load(file.path, file, 480) }
     }
     image?.let { Image(it, null, modifier, contentScale = ContentScale.Crop) }
 }

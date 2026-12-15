@@ -70,7 +70,7 @@ import dev.omalauncher.ui.RefreshButton
 import dev.omalauncher.ui.TextSize
 import dev.omalauncher.ui.ZoomableImage
 import dev.omalauncher.graphics.decodeForScreen
-import dev.omalauncher.graphics.decodeSampled
+import dev.omalauncher.graphics.Thumbnails
 import dev.omalauncher.ui.frame
 import dev.omalauncher.theme.hexColor
 import dev.omalauncher.ui.home.SearchField
@@ -272,8 +272,8 @@ private fun PictureRow(
     onPick: (String?) -> Unit,
 ) {
     LazyRow(Modifier.fillMaxWidth().height(THUMB_HEIGHT), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        item(key = "screenshot") { Thumb(picked == null, { store.catalog.image(theme) }) { onPick(null) } }
-        items(wallpapers, key = { it }) { path -> Thumb(picked == path, { store.catalog.wallpaper(theme, path) }) { onPick(path) } }
+        item(key = "screenshot") { Thumb(picked == null, theme.image, { store.catalog.image(theme) }) { onPick(null) } }
+        items(wallpapers, key = { it }) { path -> Thumb(picked == path, "${theme.repo.label}/$path", { store.catalog.wallpaper(theme, path) }) { onPick(path) } }
     }
 }
 
@@ -282,12 +282,13 @@ private val THUMB_HEIGHT = 56.dp
 @Composable
 private fun Thumb(
     selected: Boolean,
+    name: String,
     file: suspend () -> File?,
     onClick: () -> Unit,
 ) {
-    val image by produceState<ImageBitmap?>(null) {
+    val image by produceState(Thumbnails.cached(name, 200)) {
         val f = file() ?: return@produceState
-        value = withContext(Dispatchers.IO) { runCatching { decodeSampled(f, 200, 0)?.asImageBitmap() }.getOrNull() }
+        value = withContext(Dispatchers.IO) { runCatching { Thumbnails.load(name, f, 200) }.getOrNull() }
     }
     Box(
         Modifier
@@ -336,9 +337,9 @@ private fun CatalogCard(
     status: Pair<String, Color>,
     onClick: () -> Unit,
 ) {
-    val image by produceState<ImageBitmap?>(null, theme.image) {
+    val image by produceState(Thumbnails.cached(theme.image, 400), theme.image) {
         val file = store.catalog.image(theme) ?: return@produceState
-        value = withContext(Dispatchers.IO) { decodeSampled(file, 400, 0)?.asImageBitmap() }
+        value = withContext(Dispatchers.IO) { Thumbnails.load(theme.image, file, 400) }
     }
     Column(
         Modifier
