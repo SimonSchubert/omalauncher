@@ -68,16 +68,18 @@ omalauncher ls Camera         # what's in one
 omalauncher get Camera/IMG_1.jpg .          # copy from one into Linux
 omalauncher put report.pdf Documents        # and back
 omalauncher pick              # Android's file picker; what you pick is copied to ~/Downloads
-omalauncher devices          # the other phones and Omarchy computers that sync with this one
+omalauncher devices           # the other phones and Omarchy computers that sync with this one
+omalauncher devices sync Laptop theme off   # what syncs with one; also connect, disconnect
+omalauncher-sync call widgets # a request to a device this phone follows
 omalauncher version           # the launcher's version and the commands it has
 ```
 
 It prints JSON and only uses what the launcher was already allowed: it never
 asks for a permission itself. Exit codes: 1 nothing to say (no location fix
-yet, no AirPods connected), 2 wrong arguments, 3 the launcher isn't allowed
-it, 4 the launcher isn't running or didn't answer. `omalauncher --help` has the details. The
-coding agents are told about it, so you can ask one to tell you when a long
-task is done. `phone`, its name before 0.20, still works.
+yet, no AirPods connected, no such file), 2 wrong arguments, 3 the launcher
+isn't allowed it, 4 the launcher isn't running or didn't answer.
+`omalauncher --help` has the details. The coding agents are told about it, so
+you can ask one to tell you when a long task is done. `phone`, its name before 0.20, still works.
 
 ### Phone files
 
