@@ -217,7 +217,7 @@ class WidgetServices(
 
     override suspend fun android(name: String): Value =
         when (name) {
-            "battery" -> battery(context)
+            "battery" -> withContext(Dispatchers.IO) { battery(context) }
             "power" -> withContext(Dispatchers.IO) { power() }
             "device" -> device()
             "system" -> system()
