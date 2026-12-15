@@ -2,9 +2,9 @@
 # Captures the Play listing's screens (store/screenshots/raw/<language>/, framed by store/screenshots/frame.html and
 # scripts/render-screenshots.sh): home screens and a face in several themes with widgets from the widget store,
 # and a few screens beyond home, in each of the launcher's languages (LANGS, default those with a conversation and a
-# notification in store/screenshots/l10n, so not French, Arabic, Persian or Vietnamese yet; the launcher's own language pick is set for the run).
+# notification in store/screenshots/l10n; the launcher's own language pick is set for the run).
 #
-# The display is set to 1080x2400 for the run, a usual 20:9 phone screen, which frame.html shows scaled down
+# The display is set to 1080x2400 at 420 dpi with gesture navigation for the run, a usual 20:9 phone screen, which frame.html shows scaled down
 # under its caption. System UI demo mode keeps the clock and icons tidy.
 #
 # Needs a debug build (run-as, the `theme` and `exec` extras) with Linux installed, on a phone or an emulator, in the
@@ -28,11 +28,13 @@ shift || true
 RAW="$HERE/../store/screenshots/raw"
 L10N="$HERE/../store/screenshots/l10n"
 RES="$HERE/../app/src/main/res"
-LANGS=(${LANGS:-en id es pt de zh ru ja uk tr it})
+LANGS=(${LANGS:-en id es pt de zh ru ja uk tr it fr pl cs hu vi ko th zh-TW ar fa})
 SHIMS=files/arch/root/.local/share/mise/shims
 PKG=dev.omalauncher
 BACKUP=cache/store-backup.tar
 SIZE=1080x2400
+DENSITY=420
+GESTURES=com.android.internal.systemui.navbar.gestural
 
 # Shot, theme, then its home screen's widgets in placement order (each takes the first free spot): `<name>` for simonschubert's, `<author>/<name>`, `face:<name>`, `app:<name>`,
 # `stock:<file>` (the launcher's own) or `gap:<w>x<h>` (empty cells). A `shot_<name>` function below then opens the screen it shows. Ten rows fit above the recent apps.
@@ -73,6 +75,8 @@ restore() {
   [ -z "${mock:-}" ] || kill "$mock" 2>/dev/null || true
   adb shell am broadcast -a com.android.systemui.demo -e command exit >/dev/null
   adb shell wm size reset
+  adb shell wm density reset
+  case ${nav:-} in "") ;; none) adb shell cmd overlay disable $GESTURES ;; *) adb shell cmd overlay enable-exclusive --category "$nav" ;; esac
   [ -z "${stay:-}" ] || adb shell settings put global stay_on_while_plugged_in "$stay"
   adb shell settings delete secure stylus_handwriting_enabled >/dev/null
   if [ "${clock:-null}" = null ]; then adb shell settings delete system time_12_24 >/dev/null; else adb shell settings put system time_12_24 "$clock"; fi
@@ -90,6 +94,10 @@ trap restore EXIT
 stay=$(adb shell settings get global stay_on_while_plugged_in | tr -d '\r')
 adb shell settings put global stay_on_while_plugged_in 7
 adb shell wm size $SIZE
+adb shell wm density $DENSITY
+nav=$(adb shell cmd overlay list | sed -n 's/^\[x\] \(com.android.internal.systemui.navbar.[a-z]*\)$/\1/p' | tr -d '\r')
+case $nav in "") nav=none ;; $GESTURES) nav= ;; esac
+adb shell cmd overlay enable-exclusive --category $GESTURES
 adb shell settings put global sysui_demo_allowed 1
 # Otherwise Gboard can open its stylus tutorial over the drawer's keyboard.
 adb shell settings put secure stylus_handwriting_enabled 0
@@ -140,7 +148,7 @@ put() {
 
 str() {
   local dir=values
-  case $L in en) ;; id) dir=values-in ;; *) dir=values-$L ;; esac
+  case $L in en) ;; id) dir=values-in ;; zh-TW) dir=values-b+zh+Hant ;; *) dir=values-$L ;; esac
   grep -h "name=\"$1\"" "$RES/$dir"/strings_*.xml | head -1 | sed -E 's/.*">(.*)<\/string>.*/\1/; s/\\(.)/\1/g'
 }
 
@@ -168,6 +176,7 @@ repo_theme() {
   echo "https://github.com/$1" >"$tmp/$name/.omalauncher-source"
   adb shell rm -rf /data/local/tmp/store-theme
   adb push "$tmp/$name" /data/local/tmp/store-theme >/dev/null 2>&1
+  adb shell chmod -R a+rX /data/local/tmp/store-theme
   rm -rf "$tmp"
   app "rm -rf files/themes/$name && mkdir -p files/themes && cp -r /data/local/tmp/store-theme files/themes/$name"
   adb shell rm -rf /data/local/tmp/store-theme
@@ -215,6 +224,7 @@ guest_demo() {
 
 w=${SIZE%x*}
 h=${SIZE#*x}
+right_to_left() { [ "$L" = ar ] || [ "$L" = fa ]; }
 swipe_right() { adb shell input swipe $((w / 5)) $((h / 2)) $((w * 4 / 5)) $((h / 2)) 300; }
 
 long_press_home() { adb shell input swipe $((w * 3 / 4)) $((h / 2)) $((w * 3 / 4)) $((h / 2)) 900; sleep 2; }
@@ -225,6 +235,13 @@ shot_manga() {
   adb shell cmd notification post -t "'${note%%|*}'" store-1 "'${note#*|}'" >/dev/null
   swipe_right
   sleep 6
+  for _ in 1 2 3; do
+    adb exec-out uiautomator dump /dev/tty 2>/dev/null | grep -q 'text="\(a full-screen widget of your own\|'"$(str home_face_invite_title)"'\)"' || break
+    adb shell input keyevent HOME
+    sleep 8
+    swipe_right
+    sleep 6
+  done
 }
 shot_voice() {
   local f
@@ -239,8 +256,10 @@ shot_voice() {
   put "$f" files/voice/previous-session-claude.json
   rm "$f"
   put "$L10N/voice-$L.json" files/voice/previous-transcript-claude.json
-  # The prompt bar's voice button, at its right end.
-  adb shell input tap $((w - 75)) $((h - 105))
+  # The prompt bar's voice button, at its end.
+  local x=$((w - 75))
+  if right_to_left; then x=75; fi
+  adb shell input tap $x $((h - 105))
   # A fresh Voice can take a while to know the agents, and offer to resume.
   for _ in $(seq 15); do tap_text "$(str voice_resume)" 2>/dev/null && break; sleep 1; done
   sleep 3
@@ -256,8 +275,10 @@ shot_store() {
   tap_text "$(str home_browse_store)"
   sleep 4
   # The category row scrolls sideways; games is near its end.
+  local from=$((w * 5 / 6)) to=$((w / 10))
+  if right_to_left; then from=$((w / 6)) to=$((w * 9 / 10)); fi
   for _ in 1 2 3; do
-    adb shell input swipe $((w * 5 / 6)) $((h * 28 / 100)) $((w / 10)) $((h * 28 / 100)) 400
+    adb shell input swipe $from $((h * 28 / 100)) $to $((h * 28 / 100)) 400
     sleep 2
     tap_text "games [0-9]*" 2>/dev/null && break
   done
@@ -294,7 +315,7 @@ for scene in "${SCENES[@]}"; do
   if [ $# -gt 0 ] && [[ " $* " != *" $shot "* ]]; then continue; fi
   adb shell am force-stop $PKG
   # The stock panels stay, or the style screen says the recent apps strip was removed.
-  app "for f in files/widgets/*.owl; do case \${f##*/} in drawer.owl|keybar.owl|strip.owl|controls.owl) ;; *) rm -f \$f ;; esac; done; rm -f shared_prefs/widget_grid.xml shared_prefs/shortcuts.xml"
+  app "for f in files/widgets/*.owl; do case \${f##*/} in drawer.owl|keybar.owl|strip.owl|controls.owl|wallpaper-*.owl) ;; *) rm -f \$f ;; esac; done; rm -f shared_prefs/widget_grid.xml shared_prefs/shortcuts.xml"
   usage "${RECENT[@]}"
   adb shell am start -n $PKG/.MainActivity --es theme "$theme" >/dev/null
   sleep 3
