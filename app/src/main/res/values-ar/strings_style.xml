@@ -127,6 +127,8 @@
     <string name="style_terminal_hint">للطرفيات التي تُفتح من الآن · المزيد عبر pacman، مثل ttf-cascadia-code</string>
     <string name="style_keyboard_suggestions">اقتراحات لوحة المفاتيح</string>
     <string name="style_keyboard_suggestions_hint">اقتراحات وكتابة بالتمرير وإملاء؛ يصل النص إلى الطرفية كلمة كلمة · من الفتح التالي للوحة المفاتيح</string>
+    <string name="style_terminal_scroll">التمرير بدون لوحة المفاتيح</string>
+    <string name="style_terminal_scroll_hint">اسحب رأسيًا للتمرير في طرفية غير نشطة دون فتح لوحة المفاتيح، واسحب أفقيًا للتنقل بين الصفحات</string>
     <string name="style_keyboard_button">زر لوحة المفاتيح</string>
     <string name="style_keyboard_button_hint">الزر ⌨ في زاوية الطرفيات وتطبيقات Linux · بدونه، انقر على سطر المؤشر لفتح لوحة المفاتيح</string>
     <string name="style_terminal_opens_in">تُفتح في</string>

@@ -127,6 +127,8 @@
     <string name="style_terminal_hint">áp dụng cho terminal mở từ giờ · thêm phông bằng pacman, như ttf-cascadia-code</string>
     <string name="style_keyboard_suggestions">gợi ý bàn phím</string>
     <string name="style_keyboard_suggestions_hint">gợi ý, nhập bằng cách vuốt và đọc chính tả; chữ đến terminal từng từ một · từ lần mở bàn phím tiếp theo</string>
+    <string name="style_terminal_scroll">cuộn không cần bàn phím</string>
+    <string name="style_terminal_scroll_hint">kéo dọc sẽ cuộn terminal chưa được chọn mà không mở bàn phím; vuốt ngang vẫn chuyển trang</string>
     <string name="style_keyboard_button">nút bàn phím</string>
     <string name="style_keyboard_button_hint">nút ⌨ ở góc terminal và ứng dụng Linux · khi ẩn, chạm vào dòng có con trỏ để mở bàn phím</string>
     <string name="style_terminal_opens_in">mở bằng</string>

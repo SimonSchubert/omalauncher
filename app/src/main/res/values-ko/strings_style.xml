@@ -127,6 +127,8 @@
     <string name="style_terminal_hint">지금부터 여는 터미널에 적용 · pacman으로 글꼴 추가 가능(예: ttf-cascadia-code)</string>
     <string name="style_keyboard_suggestions">키보드 추천 단어</string>
     <string name="style_keyboard_suggestions_hint">추천 단어, 글라이드 입력, 음성 입력 사용 가능. 텍스트는 단어 단위로 터미널에 전달됩니다 · 다음에 키보드를 열 때부터 적용</string>
+    <string name="style_terminal_scroll">키보드 없이 스크롤</string>
+    <string name="style_terminal_scroll_hint">비활성 터미널에서 위아래로 밀면 키보드를 열지 않고 스크롤하고, 좌우로 밀면 페이지를 넘깁니다</string>
     <string name="style_keyboard_button">키보드 버튼</string>
     <string name="style_keyboard_button_hint">터미널과 Linux 앱 모서리의 ⌨ · 버튼이 없으면 커서가 있는 줄을 탭하여 키보드를 엽니다</string>
     <string name="style_terminal_opens_in">열 위치</string>
