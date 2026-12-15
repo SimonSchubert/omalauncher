@@ -37,12 +37,18 @@ internal fun isText(
         .getOrDefault(false)
 }
 
-internal fun formatDate(
+internal class FileDates(
     context: Context,
-    millis: Long,
-): String {
-    val sameYear = DateFormat.format("yyyy", millis) == DateFormat.format("yyyy", System.currentTimeMillis())
+) {
+    private val thisYear = DateFormat.format("yyyy", System.currentTimeMillis()).toString()
+
     // The order a language writes a date in: "Nov 16" in English, "11月16日" in Japanese.
-    val date = DateFormat.format(DateFormat.getBestDateTimePattern(Locale.getDefault(), if (sameYear) "MMMd" else "yMMMd"), millis)
-    return "$date, ${DateFormat.getTimeFormat(context).format(millis)}"
+    private val sameYear = DateFormat.getBestDateTimePattern(Locale.getDefault(), "MMMd")
+    private val otherYear = DateFormat.getBestDateTimePattern(Locale.getDefault(), "yMMMd")
+    private val time = DateFormat.getTimeFormat(context)
+
+    fun format(millis: Long): String {
+        val pattern = if (DateFormat.format("yyyy", millis).toString() == thisYear) sameYear else otherYear
+        return "${DateFormat.format(pattern, millis)}, ${time.format(millis)}"
+    }
 }
