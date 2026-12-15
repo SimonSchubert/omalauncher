@@ -114,6 +114,40 @@ class OmalauncherScriptTest {
         assertEquals(listOf("notify", "build", "line one\nline two"), received)
     }
 
+    @Test fun notifyAppOptionIsForwarded() {
+        assertEquals(0, run("notify", "--app", "agy-chat.owl", "Agy Chat", "Reply ready").code)
+        assertEquals(listOf("notify", "--app", "agy-chat.owl", "Agy Chat", "Reply ready"), received)
+        assertEquals(0, run("notify", "--app=agy-chat.owl", "Agy Chat").code)
+        assertEquals(listOf("notify", "--app", "agy-chat.owl", "Agy Chat"), received)
+        assertEquals(0, run("notify", "--app", "agy-chat.owl", "--", "-5 degrees", "--out").code)
+        assertEquals(listOf("notify", "--app", "agy-chat.owl", "-5 degrees", "--out"), received)
+        assertEquals(0, run("notify", "--", "--app", "body").code)
+        assertEquals(listOf("notify", "--", "--app", "body"), received)
+        assertEquals(0, run("notify", "--", "--", "body").code)
+        assertEquals(listOf("notify", "--", "--", "body"), received)
+    }
+
+    @Test fun notifyAppChecksItsArguments() {
+        received = null
+        val bad =
+            listOf(
+                arrayOf("notify", "--app"),
+                arrayOf("notify", "--app", "", "Title"),
+                arrayOf("notify", "--app=", "Title"),
+                arrayOf("notify", "--app", "agy-chat.owl"),
+                arrayOf("notify", "--app", "agy-chat.owl", "a", "b", "c"),
+                arrayOf("battery", "--app", "agy-chat.owl"),
+                arrayOf("battery", "--app=agy-chat.owl"),
+            )
+        for (args in bad) {
+            val r = run(*args)
+            assertEquals(args.joinToString(" "), 2, r.code)
+            assertEquals("", r.out)
+            assertTrue(args.joinToString(" "), r.err.isNotEmpty())
+        }
+        assertEquals(null, received)
+    }
+
     @Test fun versionFlagIsTheVersionCommand() {
         answer = { "ok\n{\"version\":\"1\"}" }
         val r = run("--version")

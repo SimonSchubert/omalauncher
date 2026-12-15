@@ -5,6 +5,8 @@ import android.os.FileObserver
 import android.util.Log
 import androidx.annotation.AnyThread
 import dev.omalauncher.BuildConfig
+import dev.omalauncher.MainActivity
+import dev.omalauncher.OwlAppActivity
 import dev.omalauncher.storage.PhoneFolders
 import dev.omalauncher.PickActivity
 import dev.omalauncher.R
@@ -62,6 +64,7 @@ class PhoneBridge(
     private val folders: PhoneFolders,
     private val link: () -> ComputerLink,
     private val deviceSync: () -> DeviceSync,
+    private val isOwlApp: (String) -> Boolean,
     private val scope: CoroutineScope,
 ) {
     private val inbox = File(proot.runtimeDir, "phone")
@@ -108,7 +111,7 @@ class PhoneBridge(
                     "battery" -> battery()
                     "share" -> share(args.drop(1).filter { it.isNotEmpty() })
                     "version" -> Answer.Ok(Obj(mapOf("version" to Str(BuildConfig.VERSION_NAME), "versionCode" to Num(BuildConfig.VERSION_CODE.toDouble()), "commands" to Lst(COMMANDS.map(::Str)))))
-                    "notify" -> notify(args.getOrNull(1).orEmpty(), args.getOrNull(2)?.takeIf { it.isNotEmpty() })
+                    "notify" -> notify(args.drop(1))
                     "airpods" -> airpods(args.getOrNull(1)?.takeIf { it.isNotEmpty() }, args.getOrNull(2))
                     "folders" -> withContext(Dispatchers.IO) { folders() }
                     "ls" -> withContext(Dispatchers.IO) { ls(args.getOrNull(1).orEmpty()) }
@@ -145,12 +148,14 @@ class PhoneBridge(
         return Answer.Ok(Lst(events))
     }
 
-    private fun notify(
-        title: String,
-        text: String?,
-    ): Answer {
-        if (title.isBlank()) return Answer.Usage("notify: a title")
-        val posted = context.postLinuxNotification(title, text)
+    private fun notify(args: List<String>): Answer {
+        val parsed = parseNotify(args, isOwlApp)
+        if (parsed is NotifyTarget.Fail) return parsed.answer
+        val target = parsed as NotifyTarget.Ready
+        val open =
+            target.app?.let { OwlAppActivity.intent(context, it).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK) }
+                ?: Intent(context, MainActivity::class.java)
+        val posted = context.postLinuxNotification(target.title, target.text, open)
         return if (posted) Answer.Ok(null) else Answer.Denied(NO_NOTIFICATIONS)
     }
 
@@ -343,4 +348,40 @@ class PhoneBridge(
             return withTimeoutOrNull(ms) { onEach { last = it }.first(done) } ?: last
         }
     }
+}
+
+internal sealed class NotifyTarget {
+    data class Ready(
+        val app: String?,
+        val title: String,
+        val text: String?,
+    ) : NotifyTarget()
+
+    class Fail(
+        val answer: PhoneBridge.Answer,
+    ) : NotifyTarget()
+}
+
+internal fun parseNotify(
+    args: List<String>,
+    isOwlApp: (String) -> Boolean,
+): NotifyTarget {
+    val (app, rest) =
+        when (args.firstOrNull()) {
+            "--app" -> {
+                val raw = args.getOrNull(1)
+                if (raw.isNullOrBlank()) return NotifyTarget.Fail(PhoneBridge.Answer.Usage("notify: --app needs a file name"))
+                if ('/' in raw || '\\' in raw || raw.startsWith(".")) return NotifyTarget.Fail(PhoneBridge.Answer.Usage("notify: invalid owl app '$raw'"))
+                val name = if (raw.endsWith(".owl")) raw else "$raw.owl"
+                name to args.drop(2)
+            }
+            "--" -> null to args.drop(1)
+            else -> null to args
+        }
+    if (rest.size > 2) return NotifyTarget.Fail(PhoneBridge.Answer.Usage("notify: [--app <file>] <title> [text]"))
+    val title = rest.getOrNull(0).orEmpty()
+    if (title.isBlank()) return NotifyTarget.Fail(PhoneBridge.Answer.Usage("notify: a title"))
+    if (app != null && !isOwlApp(app)) return NotifyTarget.Fail(PhoneBridge.Answer.Error("no such owl app: $app"))
+    val text = rest.getOrNull(1)?.takeIf { it.isNotEmpty() }
+    return NotifyTarget.Ready(app, title, text)
 }
