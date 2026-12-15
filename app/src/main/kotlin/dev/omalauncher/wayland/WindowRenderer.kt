@@ -37,6 +37,50 @@ internal fun fitScale(
     viewH: Int,
 ): Float = if (w <= 0 || h <= 0 || viewW <= 0 || viewH <= 0) 1f else minOf(1f, viewW.toFloat() / w, viewH.toFloat() / h)
 
+private fun whole(
+    rect: IntArray,
+    out: IntArray,
+): Int {
+    rect.copyInto(out, 0, 0, 4)
+    return 1
+}
+
+internal fun uncovered(
+    rect: IntArray,
+    left: Int,
+    top: Int,
+    right: Int,
+    bottom: Int,
+    out: IntArray,
+): Int {
+    val (l, t, r, b) = rect
+    val cl = maxOf(left, l)
+    val ct = maxOf(top, t)
+    val cr = minOf(right, r)
+    val cb = minOf(bottom, b)
+    if (cl >= cr || ct >= cb) return whole(rect, out)
+    var n = put(out, 0, l, t, r, ct)
+    n = put(out, n, l, ct, cl, cb)
+    n = put(out, n, cr, ct, r, cb)
+    return put(out, n, l, cb, r, b)
+}
+
+private fun put(
+    out: IntArray,
+    n: Int,
+    x0: Int,
+    y0: Int,
+    x1: Int,
+    y1: Int,
+): Int {
+    if (x0 >= x1 || y0 >= y1) return n
+    out[n * 4] = x0
+    out[n * 4 + 1] = y0
+    out[n * 4 + 2] = x1
+    out[n * 4 + 3] = y1
+    return n + 1
+}
+
 class WindowRenderer(
     private val server: WaylandServer,
     private val window: XdgToplevel,
@@ -74,6 +118,7 @@ class WindowRenderer(
     @Volatile
     private var redrawAll = true
     private val dirty = IntArray(4)
+    private val fills = IntArray(16)
 
     private var buffers = BufferDamage()
     private val callback = Choreographer.FrameCallback(::frame)
@@ -174,13 +219,21 @@ class WindowRenderer(
         val buffer = Native.windowBegin(native)
         if (buffer == 0L) return false
         buffers.repaint(buffer, Native.windowCanary(native), dirty, width, height)
-        Native.windowClear(native, dirty, background)
+        var cleared = false
         for (layer in layers) {
             val store = layer.store ?: continue
             synchronized(store) {
-                if (store.ptr != 0L) Native.windowBlit(native, store.ptr, layer.x, layer.y, layer.width, layer.height, store.opaque)
+                val live = store.ptr != 0L
+                if (!cleared) {
+                    val covers = live && (store.opaque || Native.storeOpaque(store.ptr))
+                    val n = if (covers) uncovered(dirty, layer.x, layer.y, layer.x + layer.width, layer.y + layer.height, fills) else whole(dirty, fills)
+                    Native.windowClear(native, dirty, fills, n, background)
+                    cleared = true
+                }
+                if (live) Native.windowBlit(native, store.ptr, layer.x, layer.y, layer.width, layer.height, store.opaque)
             }
         }
+        if (!cleared) Native.windowClear(native, dirty, fills, whole(dirty, fills), background)
         buffers.drawn(buffer, Native.windowCanary(native))
         Native.windowEnd(native)
         return true

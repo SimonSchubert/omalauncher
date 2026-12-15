@@ -280,15 +280,17 @@ JNIEXPORT jlong JNICALL FN(windowCanary)(JNIEnv *env, jclass cls, jlong ptr) {
     return (jlong) h;
 }
 
-// Blits are clipped to rect (left, top, right, bottom). background is 0xAARRGGBB, whose alpha only a translucent
-// window keeps.
-JNIEXPORT void JNICALL FN(windowClear)(JNIEnv *env, jclass cls, jlong ptr, jintArray jrect, jint background) {
+// Blits are clipped to dirty (left, top, right, bottom). The first count rects of fills (the same form) are filled
+// with background, 0xAARRGGBB, whose alpha only a translucent window keeps.
+JNIEXPORT void JNICALL FN(windowClear)(JNIEnv *env, jclass cls, jlong ptr, jintArray jdirty, jintArray jfills, jint count,
+                                       jint background) {
     Window *win = (Window *) (intptr_t) ptr;
     if (!win->locked) return;
     jint d[4];
-    (*env)->GetIntArrayRegion(env, jrect, 0, 4, d);
+    (*env)->GetIntArrayRegion(env, jdirty, 0, 4, d);
     ARect r = {.left = max_i(d[0], 0), .top = max_i(d[1], 0), .right = min_i(d[2], win->buf.width), .bottom = min_i(d[3], win->buf.height)};
     win->dirty = r;
+    if (count <= 0 || (*env)->GetArrayLength(env, jfills) < count * 4) return;
 
     uint32_t bg = (uint32_t) background;
     uint32_t fill = 0xff000000u | ((bg & 0xffu) << 16) | (bg & 0xff00u) | ((bg >> 16) & 0xffu);
@@ -298,11 +300,23 @@ JNIEXPORT void JNICALL FN(windowClear)(JNIEnv *env, jclass cls, jlong ptr, jintA
         uint32_t g = ((fill & 0x0000ff00u) * a + 0x00008000u) >> 8 & 0x0000ff00u;
         fill = (a << 24) | rb | g;
     }
+    jint *fills = (*env)->GetIntArrayElements(env, jfills, NULL);
+    if (!fills) return;
     uint32_t *px = win->buf.bits;
-    for (int y = r.top; y < r.bottom; y++) {
-        uint32_t *row = px + (size_t) y * win->buf.stride;
-        for (int x = r.left; x < r.right; x++) row[x] = fill;
+    for (int i = 0; i < count; i++) {
+        int x0 = max_i(fills[i * 4], r.left), y0 = max_i(fills[i * 4 + 1], r.top);
+        int x1 = min_i(fills[i * 4 + 2], r.right), y1 = min_i(fills[i * 4 + 3], r.bottom);
+        for (int y = y0; y < y1; y++) {
+            uint32_t *row = px + (size_t) y * win->buf.stride;
+            for (int x = x0; x < x1; x++) row[x] = fill;
+        }
     }
+    (*env)->ReleaseIntArrayElements(env, jfills, fills, JNI_ABORT);
+}
+
+JNIEXPORT jboolean JNICALL FN(storeOpaque)(JNIEnv *env, jclass cls, jlong store) {
+    Store *st = (Store *) (intptr_t) store;
+    return st && !st->translucent;
 }
 
 JNIEXPORT void JNICALL FN(windowBlit)(JNIEnv *env, jclass cls, jlong ptr, jlong store, jint dx, jint dy, jint dw, jint dh,
