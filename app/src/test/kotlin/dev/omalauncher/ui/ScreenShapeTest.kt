@@ -8,6 +8,7 @@ import androidx.compose.ui.graphics.Outline
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import kotlin.math.cos
@@ -20,6 +21,13 @@ class ScreenShapeTest {
         assertEquals(listOf(10f, 20f, 20f, 10f), turnedCorners(10f, 20f, Surface.ROTATION_90))
         assertEquals(listOf(20f, 20f, 10f, 10f), turnedCorners(10f, 20f, Surface.ROTATION_180))
         assertEquals(listOf(20f, 10f, 10f, 20f), turnedCorners(10f, 20f, Surface.ROTATION_270))
+    }
+
+    @Test fun aDisplayWithoutAShapeSpecFallsBackToTheCorners() {
+        val emptyPathString = { throw IllegalArgumentException("Path string cannot be empty.") }
+        assertNull(unlessSpecEmpty(0, emptyPathString))
+        assertNull(unlessSpecEmpty(-1, emptyPathString))
+        assertEquals("M0,0", unlessSpecEmpty(4) { "M0,0" })
     }
 
     @Test fun anyNodeGetsTheScreensCornerRadii() {
