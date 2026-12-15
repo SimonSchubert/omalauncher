@@ -42,7 +42,7 @@ a module folder; the OWL language is under
   holds it, set in `App`, and the Kotlin it ports runs where it isn't set
   (`MeshNativeTest`). The native tests build the C for the machine they run
   on (`HostNative`) and are skipped without a compiler
-- `app/src/main/cpp/pixels.c`: frost's blur and icon masks, with the Kotlin
+- `app/src/main/cpp/pixels.c`: frost's blur and icon masks (`graphics/PixelsNative`), with the Kotlin
   kept as the fallback (`PixelsNativeTest`)
 - `app/src/main/cpp/procstat.c`: `ProcShim`'s count of CPU time, with the
   Kotlin kept as the fallback (`ProcStatNativeTest`)
@@ -60,8 +60,8 @@ a module folder; the OWL language is under
   (or, for a widget's `Terminal`, into a TextureView in the tile)
 - `linux/`: proot, the rootfs setup and its update steps, pacman, coding
   agents, and the bridges to Android (audio, URLs, /proc)
-- `ui/`: Compose. The package itself holds what every screen shares (the
-  palette, panels and dialogs, icons, key focus, the keyboard); `home/` is the
+- `ui/`: Compose. The package itself holds what every screen shares (text
+  styles, panels and dialogs, icons, key focus, the keyboard); `home/` is the
   home screen, the bar and its app list, folders and tiles; `settings/` the
   settings pages and first-run setup; `files/` Files and the editor;
   `store/` the widget store and sharing; `voice/` the Voice screen
@@ -69,8 +69,9 @@ a module folder; the OWL language is under
   speech to text (the phone's recognizer or Parakeet) and text to speech
 - `apps/`: the phone's Android apps, their shortcuts, usage and icon packs
 - `net/`: HTTPS with pinning, WebSocket, the local network
-- `storage/`: the launcher's own data directories (`LauncherData`) and the
-  phone's folders and shared storage that Files and Linux reach
+- `storage/`: the launcher's own data directories (`LauncherData`), the
+  phone's folders and shared storage that Files and Linux reach, and file
+  names' MIME types
 - `system/`: small Android helpers (notifications, broadcasts, permissions,
   URLs and sharing, the app language)
 - `widgets/`: the widget engine (`render/` draws nodes, `runtime/` holds a
@@ -81,7 +82,13 @@ a module folder; the OWL language is under
   near the current one (`PAGES_KEPT_EITHER_SIDE`, see Launcher performance): a
   node drawn in Kotlin loses its `remember` state once its page is further away,
   and keeps anything lasting in the instance
-- `theme/`: Omarchy themes, applied to the launcher and the guest
+- `theme/`: Omarchy themes, applied to the launcher and the guest, and the
+  launcher's current palette and style (`LauncherStyle.kt`)
+- `graphics/`: decoding images and icons, icon masks and wallpaper crops, and
+  `PixelsNative`
+- Only `ui/`, `widgets/` and the package root use `ui/` (`UiImportTest`): what
+  other packages share with it goes in `theme/`, `graphics/`, `storage/` or
+  `system/`
 - `upgrade/`: how installs follow app updates (see below)
 
 ## Rendering
@@ -356,7 +363,7 @@ they cover, in `owl/src/test` or `app/src/test`.
 - **A style setting** (a key in `style.toml`): a `Setting` in `theme/Style.kt`,
   whose `doc` is what users and agents read in `defaults.toml`, and its place in
   `StyleFile.ALL`, next to the others of its section: a setting missing there is
-  reported as unknown. Then a getter in `LauncherStyle` (`ui/Theme.kt`) if the
+  reported as unknown. Then a getter in `LauncherStyle` (`theme/LauncherStyle.kt`) if the
   UI reads it, its row in `ui/settings/StyleScreen.kt`, that row's text in every
   `strings_style.xml`, and a case in `StyleTest` for a new kind of value.
   The default keeps existing installs as they are. Renaming a key or changing

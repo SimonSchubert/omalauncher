@@ -21,7 +21,7 @@ import androidx.compose.ui.Modifier
 import dev.omalauncher.Runtime
 import dev.omalauncher.linux.LinuxState
 import dev.omalauncher.ui.LocalPanelBack
-import dev.omalauncher.ui.Palette
+import dev.omalauncher.theme.Palette
 import dev.omalauncher.ui.home.GesturesScreen
 import dev.omalauncher.ui.home.PagesScreen
 import dev.omalauncher.ui.store.ShareWidgetScreen

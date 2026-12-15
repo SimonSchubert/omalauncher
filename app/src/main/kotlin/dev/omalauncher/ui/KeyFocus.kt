@@ -71,6 +71,8 @@ import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.toSize
+import dev.omalauncher.theme.LauncherStyle
+import dev.omalauncher.theme.Palette
 
 private class KeyHold {
     var down = false

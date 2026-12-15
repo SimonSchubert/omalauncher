@@ -46,6 +46,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import java.io.ByteArrayInputStream
 import kotlin.math.roundToInt
 import dev.omalauncher.ui.home.TerminalTiles
+import dev.omalauncher.theme.Palette
 
 /**
  * What a page may reach is decided here and nowhere else: script and DOM storage only with `js: true`, no file or

@@ -1,4 +1,4 @@
-package dev.omalauncher.ui
+package dev.omalauncher.graphics
 
 import dev.omalauncher.HostNative
 import dev.omalauncher.widgets.render.FrostCache

@@ -65,10 +65,10 @@ import dev.omalauncher.ui.terminal.TerminalWindows
 import dev.omalauncher.terminal.TerminalLibrary
 import dev.omalauncher.ui.WindowManager
 import dev.omalauncher.ui.STORE_BAG_SVG
-import dev.omalauncher.ui.bitmapMask
-import dev.omalauncher.ui.Palette
-import dev.omalauncher.ui.decodeImageIcon
-import dev.omalauncher.ui.decodeSvgIcon
+import dev.omalauncher.graphics.bitmapMask
+import dev.omalauncher.theme.Palette
+import dev.omalauncher.graphics.decodeImageIcon
+import dev.omalauncher.graphics.decodeSvgIcon
 import dev.omalauncher.ui.storeSvg
 import dev.omalauncher.upgrade.Provisioner
 import dev.omalauncher.wayland.AndroidClipboard

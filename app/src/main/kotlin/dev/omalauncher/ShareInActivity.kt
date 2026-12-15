@@ -25,9 +25,9 @@ import androidx.lifecycle.lifecycleScope
 import dev.omalauncher.linux.Proot
 import dev.omalauncher.system.AppLanguage
 import dev.omalauncher.system.postLinuxNotification
-import dev.omalauncher.ui.LauncherStyle
+import dev.omalauncher.theme.LauncherStyle
 import dev.omalauncher.ui.Mono
-import dev.omalauncher.ui.Palette
+import dev.omalauncher.theme.Palette
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.isActive

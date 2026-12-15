@@ -16,17 +16,17 @@ a6de15e9a91794d45b55e1a9282d0460	not-app	56	input ANR, nativePollOnce without a 
 0878a7e559b9b01cef700f5aa7b3d2a4	not-app	56	ANR in libGLES_mali shader compile
 d6f045ccd040889d1a975d071fe8a68a	not-app	56	ANR, root cause unknown, nativePollOnce
 5de039f748e8339f8f743a9120482980	unreviewed	43	CRASH java.lang.IllegalStateException / Unknown Source - p12.n, not reviewed
-7eed1be192b4c2a320968e14c6d5116e	unreviewed	54	CRASH java.lang.ClassNotFoundException / dalvik.system.BaseDexClassLoader.findClass, not reviewed
+7eed1be192b4c2a320968e14c6d5116e	watching	57	ClassNotFoundException instantiating an activity, Honor devices only, no class name in the report, 3 users
 c002f2cb2cedf2c772ad5e23d562bc0b	unreviewed	54	ANR Input dispatching timed out (No focused window) / Native method - android.os.MessageQueue.nativePollOnce, not reviewed
 01a59150b54ce65aa5014dba7cab1371	unreviewed	43	CRASH java.lang.IllegalStateException / dev.omalauncher.voice.ParakeetModel.on, not reviewed
-111c48c0fbd6312e31f26ff625c2eec1	unreviewed	53	CRASH java.lang.IllegalStateException / androidx.navigationevent.NavigationEventInput.dispatchOnBackStarted, not reviewed
+111c48c0fbd6312e31f26ff625c2eec1	fixed-in	54	#444 popup back gesture, same "not added to any dispatcher" crash, no reports after 53
 cffa7ef3e0bac23aa16c1b8711d2a0d1	unreviewed	43	CRASH java.lang.IllegalStateException / Unknown Source - p12.n, not reviewed
 7535a2398e259f1aad238ede7decc494	unreviewed	50	CRASH java.lang.IllegalStateException / dev.omalauncher.widgets.render.RenderKt.scrolls$lambda$0, not reviewed
 b695c097f667e6ece8f99090504a56b0	unreviewed	52	ANR Input dispatching timed out / [libart.so] art::ConditionVariable::WaitHoldingLocks, not reviewed
 bec133f4cf8cd83ae9e7386de3f0d1e2	unreviewed	54	ANR Input dispatching timed out / [libGLES_mali.so] cmpbe_v2_compile_multiple_shaders, not reviewed
-6819bd8bf69b039cf49f0f23d62e909a	unreviewed	53	CRASH java.lang.IllegalStateException / androidx.navigationevent.NavigationEventInput.dispatchOnBackStarted, not reviewed
+6819bd8bf69b039cf49f0f23d62e909a	fixed-in	54	#444 popup back gesture, same "not added to any dispatcher" crash, no reports after 53
 8c18035251599991b3a0b5e69cea9519	unreviewed	50	ANR Input dispatching timed out / [libart.so] art::DumpNativeStack, not reviewed
-09273e68a2f8b4b004ba178e87805994	unreviewed	53	CRASH java.lang.IllegalStateException / androidx.navigationevent.NavigationEventInput.dispatchOnBackProgressed, not reviewed
+09273e68a2f8b4b004ba178e87805994	fixed-in	54	#444 popup back gesture, same "not added to any dispatcher" crash, no reports after 53
 80a0fa4a92238b324fbe8c3ad8ddd354	unreviewed	52	CRASH java.lang.IllegalStateException / Unknown Source - qb2.g, not reviewed
 1be18b4e7de80a9f63e8af8824efe435	unreviewed	50	ANR Input dispatching timed out / [libhwui.so] android::uirenderer::ThreadBase::waitForWork, not reviewed
 ed378e4a61637c408cb10e5cc81dfed7	unreviewed	46	CRASH java.lang.IllegalStateException / androidx.compose.ui.internal.InlineClassHelperKt.throwIllegalStateExceptionForNullCheck, not reviewed
@@ -34,11 +34,11 @@ ed378e4a61637c408cb10e5cc81dfed7	unreviewed	46	CRASH java.lang.IllegalStateExcep
 095fb65b5622311a47605b11fbef716f	unreviewed	53	CRASH java.lang.NullPointerException / android.app.ConfigurationController.updateLocaleListFromAppContext, not reviewed
 19caa58fd7ee6aa461ba0e37301c35ed	unreviewed	53	ANR Input dispatching timed out / [libc.so] fsync, not reviewed
 5eadb7fe7bc6a1fab10b0a79a9c917a9	unreviewed	46	CRASH SIGABRT / [libc.so] abort, not reviewed
-8ae1143eb139169ee1d6a63d3a919511	unreviewed	53	CRASH java.lang.IllegalStateException / androidx.navigationevent.NavigationEventInput.dispatchOnBackProgressed, not reviewed
+8ae1143eb139169ee1d6a63d3a919511	fixed-in	54	#444 popup back gesture, same "not added to any dispatcher" crash, no reports after 53
 8e0a207aeec407f2c4f2329713fec619	unreviewed	54	ANR Input dispatching timed out / [libc.so] __ioctl, not reviewed
 b0f143ef72035fa0dc633b60902993a0	unreviewed	50	ANR Input dispatching timed out / dev.omalauncher.widgets.WidgetServices.power$property, not reviewed
 d65767e46c7f9a1f1e748cc3f4535465	unreviewed	42	ANR Input dispatching timed out / dev.omalauncher.widgets.runtime.PhoneLocation$fixes$1.invokeSuspend, not reviewed
-e767e3ffb3b9fd57efb7af5734d4193c	unreviewed	53	CRASH java.lang.IllegalStateException / androidx.navigationevent.NavigationEventInput.dispatchOnBackProgressed, not reviewed
+e767e3ffb3b9fd57efb7af5734d4193c	fixed-in	54	#444 popup back gesture, same "not added to any dispatcher" crash, no reports after 53
 0146a25e9675d7680d6753cfc733db3c	unreviewed	54	CRASH java.lang.OutOfMemoryError / kotlinx.coroutines.internal.LimitedDispatcher.dispatch, not reviewed
 05919a387c20cec729e7be735a2fd758	unreviewed	40	ANR ANR triggered by slow operations in main thread / androidx.lifecycle.LifecycleDispatcher.<clinit>, not reviewed
 07a6ddf191067105f455ab1c8b8f7b2f	unreviewed	24	ANR Executing service dev.omalauncher/.LinuxService / Native method - android.os.MessageQueue.nativePollOnce, not reviewed
@@ -82,7 +82,7 @@ e767e3ffb3b9fd57efb7af5734d4193c	unreviewed	53	CRASH java.lang.IllegalStateExcep
 619ce49ca25ebd9604cd5df8d68a063a	unreviewed	38	ANR Input dispatching timed out / Program.kt - dev.omalauncher.widgets.lang.Budget.eval, not reviewed
 6c958a038d7beb924619a96910b74473	unreviewed	31	ANR Input dispatching timed out / dev.omalauncher.theme.ThemeStore.refreshLiveWallpaper, not reviewed
 6fdeb14b21d882540d1d1981837c003a	unreviewed	52	ANR Input dispatching timed out / [libart.so] art::ConditionVariable::WaitHoldingLocks, not reviewed
-704f7ccc7198168749bf9f53b9d4fca2	unreviewed	54	CRASH SIGABRT / [libscene3d.so] Java_dev_omalauncher_widgets_render_MeshNative_bsp, not reviewed
+704f7ccc7198168749bf9f53b9d4fca2	fixed-in	58	abort in MeshNative.bsp: a JNI allocation made with an OutOfMemoryError pending; the C now returns at the first failed allocation, so the widget shows out of memory
 7073e99086f9cc647519f2d06a480cff	unreviewed	54	CRASH SIGSEGV / [libart.so] nterp_helper, not reviewed
 70e0ce0d5f0ea21f3218b682a4ce7e8d	unreviewed	54	ANR Input dispatching timed out / dev.omalauncher.widgets.lang.ShaderCost.tokens, not reviewed
 75cf158628cff0657bb34a4500c53102	unreviewed	50	ANR Input dispatching timed out / dev.omalauncher.ui.KeyFocusKt.keyScrolled$lambda$9$0, not reviewed

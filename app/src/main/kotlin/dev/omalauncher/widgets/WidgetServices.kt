@@ -88,7 +88,7 @@ import dev.omalauncher.ui.home.actionWords
 import dev.omalauncher.ui.home.linuxHits
 import dev.omalauncher.ui.home.kind
 import dev.omalauncher.ui.home.profileKind
-import dev.omalauncher.ui.LauncherStyle
+import dev.omalauncher.theme.LauncherStyle
 import dev.omalauncher.ui.settings.SettingsPage
 import dev.omalauncher.ui.home.allApps
 import dev.omalauncher.ui.home.appIconOf

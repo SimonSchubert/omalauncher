@@ -88,6 +88,8 @@ import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupPositionProvider
 import androidx.compose.ui.window.PopupProperties
 import dev.omalauncher.linux.JobState
+import dev.omalauncher.theme.LauncherStyle
+import dev.omalauncher.theme.Palette
 
 @Composable
 fun OverlayPanel(

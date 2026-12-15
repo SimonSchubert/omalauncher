@@ -35,8 +35,8 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.vector.PathParser
 import androidx.core.graphics.createBitmap
 import androidx.core.net.toUri
-import dev.omalauncher.ui.LauncherStyle
-import dev.omalauncher.ui.iconMask
+import dev.omalauncher.theme.LauncherStyle
+import dev.omalauncher.graphics.iconMask
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers

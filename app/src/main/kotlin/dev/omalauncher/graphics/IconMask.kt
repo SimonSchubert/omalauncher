@@ -1,4 +1,4 @@
-package dev.omalauncher.ui
+package dev.omalauncher.graphics
 
 import android.graphics.Bitmap
 import android.graphics.Canvas

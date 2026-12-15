@@ -3,7 +3,7 @@ package dev.omalauncher.widgets.runtime
 import android.graphics.Bitmap
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.ui.graphics.asImageBitmap
-import dev.omalauncher.ui.decodeSampled
+import dev.omalauncher.graphics.decodeSampled
 import dev.omalauncher.widgets.lang.Program
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers

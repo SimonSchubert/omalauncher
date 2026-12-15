@@ -26,6 +26,7 @@ import dev.omalauncher.wayland.GuestImages
 import dev.omalauncher.wayland.Keys
 import dev.omalauncher.widgets.lang.KeyNames
 import kotlin.concurrent.thread
+import dev.omalauncher.theme.LauncherStyle
 
 enum class Latch { Off, Once, Locked }
 

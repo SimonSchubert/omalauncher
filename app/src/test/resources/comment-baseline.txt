@@ -27,6 +27,9 @@
 1 app/src/main/kotlin/dev/omalauncher/SpeakNowActivity.kt
 33 app/src/main/kotlin/dev/omalauncher/apps/AndroidApps.kt
 9 app/src/main/kotlin/dev/omalauncher/apps/IconPack.kt
+3 app/src/main/kotlin/dev/omalauncher/graphics/IconMask.kt
+3 app/src/main/kotlin/dev/omalauncher/graphics/Images.kt
+1 app/src/main/kotlin/dev/omalauncher/graphics/PixelsNative.kt
 80 app/src/main/kotlin/dev/omalauncher/linux/Agents.kt
 8 app/src/main/kotlin/dev/omalauncher/linux/AudioBridge.kt
 2 app/src/main/kotlin/dev/omalauncher/linux/Aur.kt
@@ -65,6 +68,7 @@
 10 app/src/main/kotlin/dev/omalauncher/terminal/TerminalSession.kt
 10 app/src/main/kotlin/dev/omalauncher/terminal/Vt.kt
 35 app/src/main/kotlin/dev/omalauncher/theme/GuestThemeConfig.kt
+5 app/src/main/kotlin/dev/omalauncher/theme/LauncherStyle.kt
 8 app/src/main/kotlin/dev/omalauncher/theme/OmarchyRelease.kt
 24 app/src/main/kotlin/dev/omalauncher/theme/OmarchyTheme.kt
 1 app/src/main/kotlin/dev/omalauncher/theme/OmarchyWallpaperService.kt
@@ -82,13 +86,10 @@
 2 app/src/main/kotlin/dev/omalauncher/ui/Components.kt
 3 app/src/main/kotlin/dev/omalauncher/ui/ExtraKeys.kt
 2 app/src/main/kotlin/dev/omalauncher/ui/FileDialogs.kt
-3 app/src/main/kotlin/dev/omalauncher/ui/IconMask.kt
 1 app/src/main/kotlin/dev/omalauncher/ui/Icons.kt
-3 app/src/main/kotlin/dev/omalauncher/ui/Images.kt
 17 app/src/main/kotlin/dev/omalauncher/ui/KeyFocus.kt
 24 app/src/main/kotlin/dev/omalauncher/ui/Keyboard.kt
-1 app/src/main/kotlin/dev/omalauncher/ui/PixelsNative.kt
-23 app/src/main/kotlin/dev/omalauncher/ui/Theme.kt
+18 app/src/main/kotlin/dev/omalauncher/ui/Theme.kt
 1 app/src/main/kotlin/dev/omalauncher/ui/WindowInput.kt
 6 app/src/main/kotlin/dev/omalauncher/ui/WindowManager.kt
 1 app/src/main/kotlin/dev/omalauncher/ui/ZoomableImage.kt

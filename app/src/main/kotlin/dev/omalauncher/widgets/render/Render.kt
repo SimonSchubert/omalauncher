@@ -142,8 +142,8 @@ import dev.omalauncher.ui.LocalScreenShape
 import dev.omalauncher.ui.screenRing
 import dev.omalauncher.ui.Mono
 import dev.omalauncher.ui.NerdSymbols
-import dev.omalauncher.ui.LauncherStyle
-import dev.omalauncher.ui.Palette
+import dev.omalauncher.theme.LauncherStyle
+import dev.omalauncher.theme.Palette
 import dev.omalauncher.ui.frame
 import dev.omalauncher.ui.holdsKeys
 import dev.omalauncher.ui.keyActivated

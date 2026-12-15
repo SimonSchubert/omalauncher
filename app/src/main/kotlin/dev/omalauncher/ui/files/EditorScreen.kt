@@ -82,7 +82,7 @@ import dev.omalauncher.ui.KeyGap
 import dev.omalauncher.ui.KeyRowHeight
 import dev.omalauncher.ui.LeftToRight
 import dev.omalauncher.ui.Mono
-import dev.omalauncher.ui.Palette
+import dev.omalauncher.theme.Palette
 import dev.omalauncher.ui.PanelFrame
 import dev.omalauncher.ui.PanelGap
 import dev.omalauncher.ui.panelInsets

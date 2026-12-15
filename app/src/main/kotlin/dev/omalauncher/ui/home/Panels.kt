@@ -25,7 +25,7 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import dev.omalauncher.Runtime
 import dev.omalauncher.widgets.render.LocalInputFocus
 import dev.omalauncher.widgets.render.WidgetScreen
-import dev.omalauncher.ui.Palette
+import dev.omalauncher.theme.Palette
 import dev.omalauncher.ui.holdsKeys
 
 @Composable

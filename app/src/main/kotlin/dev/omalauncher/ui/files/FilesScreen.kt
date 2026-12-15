@@ -52,7 +52,7 @@ import dev.omalauncher.ui.ConfirmDialog
 import dev.omalauncher.ui.Icons
 import dev.omalauncher.ui.ImageViewer
 import dev.omalauncher.ui.Mono
-import dev.omalauncher.ui.Palette
+import dev.omalauncher.theme.Palette
 import dev.omalauncher.ui.PanelFrame
 import dev.omalauncher.ui.panelInsets
 import dev.omalauncher.ui.PanelIcon
@@ -64,6 +64,7 @@ import dev.omalauncher.ui.holdsKeys
 import dev.omalauncher.ui.passesKeys
 import dev.omalauncher.ui.settings.rememberAddPhoneFolder
 import dev.omalauncher.ui.takesPassedKeys
+import dev.omalauncher.storage.mimeOf
 
 @Composable
 fun FilesScreen(
