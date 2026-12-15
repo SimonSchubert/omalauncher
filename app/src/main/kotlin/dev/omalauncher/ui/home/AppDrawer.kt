@@ -336,7 +336,15 @@ internal fun StripPreview(inst: WidgetInstance) {
 internal fun familiarApps(
     runtime: Runtime,
     limit: Int,
-): List<AppHit> = (recentApps(runtime, limit) + allApps(runtime)).distinctBy { it.key }.take(limit)
+): List<AppHit> = (recentApps(runtime, limit) + allApps(runtime)).filterNot { it.hiddenPrivate(runtime) }.distinctBy { it.key }.take(limit)
+
+internal fun AppHit.hiddenPrivate(runtime: Runtime): Boolean =
+    LauncherStyle.hidePrivateAppsWhenLocked &&
+        when (this) {
+            is AppHit.Android -> app.privateSpace && runtime.androidApps.paused(app.profile)
+            is AppHit.Shortcut -> shortcut.privateSpace && runtime.androidApps.paused(shortcut.profile)
+            else -> false
+        }
 
 internal fun recentApps(
     runtime: Runtime,

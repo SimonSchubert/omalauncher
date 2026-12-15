@@ -555,6 +555,7 @@ class WidgetServices(
                 "monochrome" to bool(LauncherStyle.monochromeIcons),
                 "work" to work,
                 "privateSpace" to privateSpace,
+                "hidePrivateAppsWhenLocked" to bool(LauncherStyle.hidePrivateAppsWhenLocked),
                 "updates" to Num((runtime.updates.pending?.count ?: 0).toDouble()),
             ),
         )

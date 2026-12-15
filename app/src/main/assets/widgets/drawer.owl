@@ -198,6 +198,7 @@ panel "app drawer" {
   let mine = d.apps.filter(a => (tab == "work") == (a.profile == "work") && a.profile != "private")
   let spaceApps = d.apps.filter(a => a.profile == "private")
   let privateLocked = d.privateSpace != null && d.privateSpace.locked
+  let privateHidden = privateLocked && d.hidePrivateAppsWhenLocked
   // Each section's id keys its rows; its title is the one shown.
   let sections = tab == "work" ? [
       {id: "shortcuts", title: str.shortcuts, apps: mine.filter(a => a.kind == "shortcut")},
@@ -208,7 +209,7 @@ panel "app drawer" {
       {id: "linux", title: str.linux, apps: mine.filter(a => a.kind == "linux"), linux: true},
       {id: "shortcuts", title: str.shortcuts, apps: mine.filter(a => a.kind == "shortcut")},
       {id: "android", title: str.android, apps: mine.filter(a => a.kind == "android")},
-      {id: "private", title: str.privateSpace, apps: privateOpen ? spaceApps : [], space: true, locked: privateLocked}
+      {id: "private", title: str.privateSpace, apps: privateOpen && !privateHidden ? spaceApps : [], space: true, locked: privateLocked}
     ]
   // A title, then rows of cols apps. Without Linux, its section is an offer to install it.
   let rows = flatten(sections.filter(s => (s.space != true || d.privateSpace != null) && (len(s.apps) > 0 || s.work || s.space || (s.linux && !linux))).map(s => flatten([
@@ -401,8 +402,8 @@ panel "app drawer" {
             gap: 0
             align: center
             padding: [8, 12, 0, 4]
-            Text { text: row.title; color: muted; weight: 1; onTap: { if (row.space == true) { privateOpen = !privateOpen } } }
-            Text { text: privateOpen ? "[-]" : "[+]"; visible: row.space == true; color: accent; onTap: privateOpen = !privateOpen }
+            Text { text: row.title; color: muted; weight: 1; onTap: { if (row.space == true && !privateHidden) { privateOpen = !privateOpen } } }
+            Text { text: privateOpen ? "[-]" : "[+]"; visible: row.space == true && !privateHidden; color: accent; onTap: { privateOpen = !privateOpen } }
             Text { text: "[" + (privateLocked ? str.unlock : str.lock) + "]"; visible: row.space == true; color: accent; onTap: privateApps(privateLocked ? "unlock" : "lock") }
             Text { text: "[" + (d.work.paused ? str.turnOn : str.pause) + "]"; visible: row.work == true; color: accent; onTap: workApps("toggle") }
             Text { text: "[" + (d.linux == "installing" ? str.installing : str.installLinux) + "]"; visible: row.offer == true; color: accent; onTap: launcher("linux") }

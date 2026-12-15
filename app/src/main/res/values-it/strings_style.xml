@@ -184,4 +184,5 @@
     <string name="style_wallpaper_like_home">come la home</string>
     <string name="style_wallpaper_image">immagine</string>
     <string name="style_wallpaper_lock_use">mostra nella schermata di blocco</string>
+    <string name="style_private_apps">app del spazio privato</string>
 </resources>

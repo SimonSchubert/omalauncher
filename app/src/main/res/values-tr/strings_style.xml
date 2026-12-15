@@ -182,4 +182,5 @@
     <string name="style_wallpaper_like_home">ana ekranla aynı</string>
     <string name="style_wallpaper_image">resim</string>
     <string name="style_wallpaper_lock_use">kilit ekranında göster</string>
+    <string name="style_private_apps">özel alan uygulamaları</string>
 </resources>

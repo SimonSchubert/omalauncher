@@ -225,4 +225,5 @@
     <string name="style_wallpaper_image">image</string>
     <!-- Opens Android\'s wallpaper picker, where the user confirms it. -->
     <string name="style_wallpaper_lock_use">show on the lock screen</string>
+    <string name="style_private_apps">private space apps</string>
 </resources>
