@@ -401,7 +401,7 @@ panel "app drawer" {
             gap: 0
             align: center
             padding: [8, 12, 0, 4]
-            Text { text: row.title; color: muted; weight: 1; onTap: { if (row.space == true) privateOpen = !privateOpen } }
+            Text { text: row.title; color: muted; weight: 1; onTap: { if (row.space == true) { privateOpen = !privateOpen } } }
             Text { text: privateOpen ? "[-]" : "[+]"; visible: row.space == true; color: accent; onTap: privateOpen = !privateOpen }
             Text { text: "[" + (privateLocked ? str.unlock : str.lock) + "]"; visible: row.space == true; color: accent; onTap: privateApps(privateLocked ? "unlock" : "lock") }
             Text { text: "[" + (d.work.paused ? str.turnOn : str.pause) + "]"; visible: row.work == true; color: accent; onTap: workApps("toggle") }
