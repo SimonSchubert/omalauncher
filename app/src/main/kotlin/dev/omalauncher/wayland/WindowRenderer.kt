@@ -3,6 +3,7 @@ package dev.omalauncher.wayland
 import android.os.Handler
 import android.os.HandlerThread
 import android.view.Choreographer
+import android.view.Display
 import androidx.annotation.AnyThread
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.locks.ReentrantLock
@@ -40,8 +41,11 @@ class WindowRenderer(
     private val server: WaylandServer,
     private val window: XdgToplevel,
     private val translucent: Boolean = false,
+    private val display: () -> Display? = { null },
 ) {
-    private var lastFrame = 0L
+    private val pacer = FramePacer(LINUX_APP_FPS)
+    private var vsyncPeriod = 1_000_000_000L / 60
+    private var periodRead = Long.MIN_VALUE / 2
 
     private val thread = HandlerThread("wl-render").apply { start() }
     private val handler = Handler(thread.looper)
@@ -116,11 +120,14 @@ class WindowRenderer(
     }
 
     private fun frame(nanos: Long) {
-        if (nanos - lastFrame < MIN_INTERVAL) {
+        if (nanos - periodRead > 1_000_000_000L) {
+            periodRead = nanos
+            display()?.refreshRate?.takeIf { it >= 1f }?.let { vsyncPeriod = (1_000_000_000L / it).toLong() }
+        }
+        if (!pacer.draws(nanos, vsyncPeriod)) {
             choreographer?.postFrameCallback(callback)
             return
         }
-        lastFrame = nanos
         frameRequested.set(false)
         lock.withLock {
             if (native == 0L) return
@@ -247,6 +254,6 @@ class WindowRenderer(
 
     private companion object {
         /** Linux apps draw in software under proot: following a 120 Hz screen took twice the CPU and battery. */
-        const val MIN_INTERVAL = 1_000_000_000L / 60 * 3 / 4
+        const val LINUX_APP_FPS = 60
     }
 }

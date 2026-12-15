@@ -218,7 +218,7 @@ private class EmbeddedWindowView(
     private fun bind() {
         val w = window ?: return
         if (renderer != null || !isAttachedToWindow) return
-        val r = WindowRenderer(tiles.server, w, translucent = true).also { it.background = android.graphics.Color.TRANSPARENT }
+        val r = WindowRenderer(tiles.server, w, translucent = true, display = ::getDisplay).also { it.background = android.graphics.Color.TRANSPARENT }
         renderer = r
         showing.getOrPut(w) { ArrayList() } += r
         w.renderer = r
