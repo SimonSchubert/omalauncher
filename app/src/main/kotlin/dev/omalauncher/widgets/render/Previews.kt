@@ -1,5 +1,6 @@
-package dev.omalauncher.widgets
+package dev.omalauncher.widgets.render
 
+import dev.omalauncher.widgets.WidgetSpec
 import android.app.Presentation
 import android.content.Context
 import android.graphics.Bitmap

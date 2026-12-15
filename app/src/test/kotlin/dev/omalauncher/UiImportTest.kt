@@ -37,21 +37,21 @@ class UiImportTest {
     }
 
     @Test
-    fun screensRootAndWidgetsMayUseUi() {
+    fun screensRootAndRenderMayUseUi() {
         assertEquals(
-            listOf(true, true, true, true, false, false),
-            listOf("ui/Theme.kt", "ui/home/Home.kt", "widgets/WidgetEngine.kt", "MainActivity.kt", "linux/Proot.kt", "theme/LauncherStyle.kt").map(::mayUseUi),
+            listOf(true, true, true, true, false, false, false),
+            listOf("ui/Theme.kt", "ui/home/Home.kt", "widgets/render/Render.kt", "MainActivity.kt", "linux/Proot.kt", "theme/LauncherStyle.kt", "widgets/WidgetEngine.kt").map(::mayUseUi),
         )
     }
 
-    private fun mayUseUi(path: String) = '/' !in path || path.startsWith("ui/") || path.startsWith("widgets/")
+    private fun mayUseUi(path: String) = '/' !in path || path.startsWith("ui/") || path.startsWith("widgets/render/")
 
     private fun uiReferences(text: String) = Regex("""\bdev\.omalauncher\.ui(?:\.\w+)+""").findAll(text).map { it.value }.distinct().toList()
 
     private companion object {
         const val MESSAGE =
-            "Only ui/, widgets/ and the package root may use dev.omalauncher.ui. Move what the code below needs " +
+            "Only ui/, widgets/render/ and the package root may use dev.omalauncher.ui. Move what the code below needs " +
                 "out of ui: style and palette to theme/, images and icons to graphics/, files and MIME types to " +
-                "storage/, Android helpers to system/.\n"
+                "storage/, the app list to apps/, Android helpers to system/.\n"
     }
 }

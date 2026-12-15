@@ -7,7 +7,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import dev.omalauncher.ui.settings.SettingsPage
 import dev.omalauncher.ui.voice.VoiceScreen
 import dev.omalauncher.voice.VoiceSession
 import dev.omalauncher.widgets.editByVoicePrompt

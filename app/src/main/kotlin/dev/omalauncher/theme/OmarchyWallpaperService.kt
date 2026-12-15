@@ -39,9 +39,9 @@ import dev.omalauncher.App
 import dev.omalauncher.graphics.decodeForScreen
 import dev.omalauncher.graphics.drawWallpaper
 import dev.omalauncher.graphics.wallpaperCrop
-import dev.omalauncher.widgets.OffscreenOwner
+import dev.omalauncher.widgets.render.OffscreenOwner
 import dev.omalauncher.widgets.WidgetEngine
-import dev.omalauncher.widgets.offscreenWindow
+import dev.omalauncher.widgets.render.offscreenWindow
 import dev.omalauncher.widgets.render.WallpaperContent
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers

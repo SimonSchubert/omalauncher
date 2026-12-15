@@ -34,7 +34,7 @@ import dev.omalauncher.theme.Palette
 import dev.omalauncher.ui.TextSize
 import dev.omalauncher.ui.frame
 import dev.omalauncher.ui.holdsKeys
-import dev.omalauncher.ui.settings.SettingsPage
+import dev.omalauncher.SettingsPage
 import dev.omalauncher.ui.settings.ThemeStrip
 
 @Composable

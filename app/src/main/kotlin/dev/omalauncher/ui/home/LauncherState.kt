@@ -17,7 +17,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import kotlinx.coroutines.Dispatchers
 import dev.omalauncher.Runtime
-import dev.omalauncher.ui.settings.SettingsPage
+import dev.omalauncher.SettingsPage
 
 class LauncherState {
     val drawer = Animatable(0f)

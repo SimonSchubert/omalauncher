@@ -12,7 +12,8 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
-import dev.omalauncher.ui.EmbeddedBrowser
+import dev.omalauncher.widgets.render.EmbeddedBrowser
+import dev.omalauncher.widgets.render.EmbeddedTerminal
 
 class ScreenLockTest {
     private class NoServices : Services {

@@ -62,6 +62,7 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import java.io.File
+import dev.omalauncher.widgets.render.Previews
 
 class WidgetSpec(
     val file: File,

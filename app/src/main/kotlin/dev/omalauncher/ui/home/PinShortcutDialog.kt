@@ -25,6 +25,7 @@ import dev.omalauncher.ui.DialogFrame
 import dev.omalauncher.ui.Mono
 import dev.omalauncher.theme.Palette
 import dev.omalauncher.ui.TextSize
+import dev.omalauncher.apps.initials
 
 @Composable
 internal fun PinShortcutDialog(

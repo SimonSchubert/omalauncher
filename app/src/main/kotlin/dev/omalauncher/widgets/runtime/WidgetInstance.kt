@@ -28,8 +28,8 @@ import androidx.compose.ui.graphics.toArgb
 import dev.omalauncher.linux.ShellResult
 import dev.omalauncher.theme.Setting
 import dev.omalauncher.theme.Style
-import dev.omalauncher.ui.home.EmbeddedTerminal
-import dev.omalauncher.ui.EmbeddedBrowser
+import dev.omalauncher.widgets.render.EmbeddedTerminal
+import dev.omalauncher.widgets.render.EmbeddedBrowser
 import dev.omalauncher.theme.LauncherStyle
 import dev.omalauncher.theme.Palette
 import dev.omalauncher.widgets.HTTP_TOO_BIG

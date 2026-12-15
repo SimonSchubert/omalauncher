@@ -109,8 +109,9 @@ import dev.omalauncher.ui.TextSize
 import dev.omalauncher.ui.extraKeysWanted
 import dev.omalauncher.ui.frame
 import dev.omalauncher.ui.passesKeys
-import dev.omalauncher.ui.settings.SettingsPage
+import dev.omalauncher.SettingsPage
 import dev.omalauncher.ui.keyActivated
+import dev.omalauncher.apps.shortcutMenu
 
 @Composable
 fun HomeScreen(

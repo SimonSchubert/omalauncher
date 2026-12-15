@@ -26,6 +26,7 @@
 3 app/src/main/kotlin/dev/omalauncher/ShareInActivity.kt
 1 app/src/main/kotlin/dev/omalauncher/SpeakNowActivity.kt
 33 app/src/main/kotlin/dev/omalauncher/apps/AndroidApps.kt
+3 app/src/main/kotlin/dev/omalauncher/apps/AppHits.kt
 9 app/src/main/kotlin/dev/omalauncher/apps/IconPack.kt
 3 app/src/main/kotlin/dev/omalauncher/graphics/IconMask.kt
 3 app/src/main/kotlin/dev/omalauncher/graphics/Images.kt
@@ -82,7 +83,6 @@
 25 app/src/main/kotlin/dev/omalauncher/theme/ThemeStore.kt
 9 app/src/main/kotlin/dev/omalauncher/theme/Toml.kt
 10 app/src/main/kotlin/dev/omalauncher/ui/AskPermission.kt
-26 app/src/main/kotlin/dev/omalauncher/ui/BrowserView.kt
 2 app/src/main/kotlin/dev/omalauncher/ui/Components.kt
 3 app/src/main/kotlin/dev/omalauncher/ui/ExtraKeys.kt
 2 app/src/main/kotlin/dev/omalauncher/ui/FileDialogs.kt
@@ -98,7 +98,6 @@
 1 app/src/main/kotlin/dev/omalauncher/ui/files/FileTypes.kt
 4 app/src/main/kotlin/dev/omalauncher/ui/files/FilesFs.kt
 3 app/src/main/kotlin/dev/omalauncher/ui/files/FilesScreen.kt
-2 app/src/main/kotlin/dev/omalauncher/ui/home/AppDrawer.kt
 3 app/src/main/kotlin/dev/omalauncher/ui/home/Gestures.kt
 6 app/src/main/kotlin/dev/omalauncher/ui/home/Home.kt
 5 app/src/main/kotlin/dev/omalauncher/ui/home/HomeGrid.kt
@@ -109,9 +108,9 @@
 1 app/src/main/kotlin/dev/omalauncher/ui/home/Panels.kt
 1 app/src/main/kotlin/dev/omalauncher/ui/home/PinShortcutDialog.kt
 5 app/src/main/kotlin/dev/omalauncher/ui/home/PromptBar.kt
-2 app/src/main/kotlin/dev/omalauncher/ui/home/ShortcutMenu.kt
+1 app/src/main/kotlin/dev/omalauncher/ui/home/ShortcutMenu.kt
 9 app/src/main/kotlin/dev/omalauncher/ui/home/SideRail.kt
-13 app/src/main/kotlin/dev/omalauncher/ui/home/TerminalTiles.kt
+8 app/src/main/kotlin/dev/omalauncher/ui/home/TerminalTiles.kt
 5 app/src/main/kotlin/dev/omalauncher/ui/settings/LicensesScreen.kt
 4 app/src/main/kotlin/dev/omalauncher/ui/settings/LinkComputer.kt
 1 app/src/main/kotlin/dev/omalauncher/ui/settings/LinuxScreen.kt
@@ -160,16 +159,18 @@
 1 app/src/main/kotlin/dev/omalauncher/widgets/HomeItems.kt
 4 app/src/main/kotlin/dev/omalauncher/widgets/HomeStore.kt
 9 app/src/main/kotlin/dev/omalauncher/widgets/Market.kt
-6 app/src/main/kotlin/dev/omalauncher/widgets/Previews.kt
 42 app/src/main/kotlin/dev/omalauncher/widgets/WidgetEngine.kt
 7 app/src/main/kotlin/dev/omalauncher/widgets/WidgetLayout.kt
 4 app/src/main/kotlin/dev/omalauncher/widgets/WidgetPrompts.kt
 25 app/src/main/kotlin/dev/omalauncher/widgets/WidgetServices.kt
+26 app/src/main/kotlin/dev/omalauncher/widgets/render/BrowserView.kt
 11 app/src/main/kotlin/dev/omalauncher/widgets/render/Canvas.kt
 2 app/src/main/kotlin/dev/omalauncher/widgets/render/Frost.kt
 1 app/src/main/kotlin/dev/omalauncher/widgets/render/Inputs.kt
+6 app/src/main/kotlin/dev/omalauncher/widgets/render/Previews.kt
 1 app/src/main/kotlin/dev/omalauncher/widgets/render/Pull.kt
 9 app/src/main/kotlin/dev/omalauncher/widgets/render/Render.kt
+5 app/src/main/kotlin/dev/omalauncher/widgets/render/TerminalView.kt
 30 app/src/main/kotlin/dev/omalauncher/widgets/runtime/Aap.kt
 10 app/src/main/kotlin/dev/omalauncher/widgets/runtime/AirPods.kt
 3 app/src/main/kotlin/dev/omalauncher/widgets/runtime/Battery.kt

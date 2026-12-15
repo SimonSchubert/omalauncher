@@ -55,6 +55,8 @@ import dev.omalauncher.ui.Mono
 import dev.omalauncher.theme.Palette
 import dev.omalauncher.ui.TextSize
 import dev.omalauncher.ui.tile
+import dev.omalauncher.apps.AppHandlers
+import dev.omalauncher.apps.recentApps
 
 enum class HomeSide { Left, Right }
 
