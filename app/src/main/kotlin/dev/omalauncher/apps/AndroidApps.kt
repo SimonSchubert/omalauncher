@@ -11,6 +11,8 @@ import android.content.pm.ShortcutInfo
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
+import android.graphics.ColorMatrix
+import android.graphics.ColorMatrixColorFilter
 import android.graphics.Matrix
 import android.graphics.Paint
 import android.graphics.Path
@@ -56,6 +58,7 @@ data class AndroidApp(
     /** Android can't uninstall a preinstalled app that wasn't updated in place, only disable it. */
     val system: Boolean = false,
     val clone: Boolean = false,
+    val suspended: Boolean = false,
 ) {
     /** Stable across restarts and unique across profiles; icons, usage and pinned apps go by it. */
     val key get() = androidAppKey(component, profile)
@@ -94,6 +97,7 @@ data class AndroidShortcut(
     val user: UserHandle,
     val profile: Long? = null,
     val clone: Boolean = false,
+    val suspended: Boolean = false,
 ) {
     val key get() = androidShortcutKey(ref, profile)
 
@@ -226,7 +230,9 @@ class AndroidAppCatalog(
     private var packRead: String? = null
     private var started = false
 
-    private val drawnWith = HashMap<String, String?>()
+    private data class IconStyle(val pack: String?, val suspended: Boolean)
+
+    private val drawnWith = HashMap<String, IconStyle>()
 
     private val iconPx = (52 * context.resources.displayMetrics.density).toInt().coerceAtLeast(48)
 
@@ -243,6 +249,10 @@ class AndroidAppCatalog(
                 override fun onPackagesAvailable(packageNames: Array<out String>, user: UserHandle, replacing: Boolean) = reload()
 
                 override fun onPackagesUnavailable(packageNames: Array<out String>, user: UserHandle, replacing: Boolean) = reload()
+
+                override fun onPackagesSuspended(packageNames: Array<out String>, user: UserHandle) = reload()
+
+                override fun onPackagesUnsuspended(packageNames: Array<out String>, user: UserHandle) = reload()
 
                 // Apps change their other shortcuts (a chat app's recent chats) often.
                 override fun onShortcutsChanged(
@@ -370,7 +380,7 @@ class AndroidAppCatalog(
         val density = context.resources.displayMetrics.densityDpi
         return offeredOrder(infos, { it.isDynamic }, { it.rank }).map { info ->
             val icon =
-                runCatching { launcherApps.getShortcutIconDrawable(info, density)?.let { render(it, app.profile, app.clone) } }
+                runCatching { launcherApps.getShortcutIconDrawable(info, density)?.let { render(it, app.profile, app.clone, app.suspended) } }
                     .onFailure { Log.w(TAG, "cannot load the icon of ${info.id}", it) }
                     .getOrNull()
             OfferedShortcut(shortcutLabel(info), ShortcutRef(info.`package`, info.id), app.user, icon?.first, icon?.second)
@@ -499,7 +509,18 @@ class AndroidAppCatalog(
                                         .onFailure { Log.w(TAG, "cannot list apps in $user", it) }
                                         .getOrDefault(emptyList())
                                         .filter { it.componentName.packageName != context.packageName }
-                                        .map { it to AndroidApp(it.label.toString(), it.componentName, user, profile, it.applicationInfo.flags and ApplicationInfo.FLAG_SYSTEM != 0, clone = clone) }
+                                        .map { info ->
+                                            val flags = info.applicationInfo.flags
+                                            info to AndroidApp(
+                                                info.label.toString(),
+                                                info.componentName,
+                                                user,
+                                                profile,
+                                                system = flags and ApplicationInfo.FLAG_SYSTEM != 0,
+                                                clone = clone,
+                                                suspended = flags and ApplicationInfo.FLAG_SUSPENDED != 0,
+                                            )
+                                        }
                                 }
                                 .sortedWith(compareBy({ it.second.label.lowercase() }, { it.second.profile != null }))
                         }
@@ -531,13 +552,16 @@ class AndroidAppCatalog(
                 drawnWith.keys.retainAll(present)
                 val first = iconsFirst()
                 for ((info, app) in infos.sortedBy { it.second.key !in first }) {
-                    if (app.key !in icons || drawnWith[app.key] != wanted || app.key !in drawnWith) {
-                        loadIcon(app.key, app.profile, app.clone, drawn = { drawnWith[app.key] = wanted }) { iconPack?.drawable(app.component, dpi) ?: info.getIcon(0) }
+                    val style = IconStyle(wanted, app.suspended)
+                    if (app.key !in icons || drawnWith[app.key] != style) {
+                        loadIcon(app.key, app.profile, app.clone, app.suspended, drawn = { drawnWith[app.key] = style }) {
+                            iconPack?.drawable(app.component, dpi) ?: info.getIcon(0)
+                        }
                     }
                 }
                 // Apps change a shortcut's icon without an update.
                 for ((info, shortcut) in made) {
-                    if (info != null) loadIcon(shortcut.key, shortcut.profile, shortcut.clone) { launcherApps.getShortcutIconDrawable(info, context.resources.displayMetrics.densityDpi) }
+                    if (info != null) loadShortcutIcon(info, shortcut)
                 }
             }
     }
@@ -547,11 +571,12 @@ class AndroidAppCatalog(
         user: UserHandle,
     ) {
         if (loading?.isActive == true || !listsShortcuts) return reload()
+        val catalogLoad = loading
         scope.launch {
             val profile = serialOf(user)
             val clone = cloned(profile)
             val made = withContext(Dispatchers.IO) { pinnedShortcuts(user, profile, clone, packageName) }
-            if (loading?.isActive == true) return@launch
+            if (loading != catalogLoad) return@launch
             val others = shortcuts.filterNot { it.ref.packageName == packageName && it.user == user }
             val pinned = (others + made.map { it.second }).sortedWith(shortcutOrder)
             if (pinned != shortcuts.toList()) {
@@ -562,7 +587,7 @@ class AndroidAppCatalog(
             val gone = icons.keys.filterTo(HashSet()) { it.startsWith("$packageName/#") && it !in present }
             icons.keys.removeAll(gone)
             masks.keys.removeAll(gone)
-            for ((info, shortcut) in made) loadIcon(shortcut.key, shortcut.profile, shortcut.clone) { launcherApps.getShortcutIconDrawable(info, context.resources.displayMetrics.densityDpi) }
+            for ((info, shortcut) in made) loadShortcutIcon(info, shortcut)
         }
     }
 
@@ -572,23 +597,38 @@ class AndroidAppCatalog(
         profile: Long?,
         clone: Boolean,
         packageName: String? = null,
-    ): List<Pair<ShortcutInfo, AndroidShortcut>> =
-        runCatching { launcherApps.getShortcuts(ShortcutQuery().setPackage(packageName).setQueryFlags(ShortcutQuery.FLAG_MATCH_PINNED), user) }
+    ): List<Pair<ShortcutInfo, AndroidShortcut>> {
+        val suspended = mutableMapOf<String, Boolean>()
+        return runCatching { launcherApps.getShortcuts(ShortcutQuery().setPackage(packageName).setQueryFlags(ShortcutQuery.FLAG_MATCH_PINNED), user) }
             .onFailure { Log.w(TAG, "cannot list shortcuts in $user", it) }
             .getOrNull()
             .orEmpty()
             .filter { it.isEnabled }
-            .map { it to AndroidShortcut(shortcutLabel(it), ShortcutRef(it.`package`, it.id), user, profile, clone) }
+            .map { info ->
+                val pkg = info.`package`
+                val blocked = suspended.getOrPut(pkg) {
+                    runCatching { launcherApps.getApplicationInfo(pkg, 0, user).flags and ApplicationInfo.FLAG_SUSPENDED != 0 }.getOrDefault(false)
+                }
+                info to AndroidShortcut(shortcutLabel(info), ShortcutRef(pkg, info.id), user, profile, clone, suspended = blocked)
+            }
+    }
+
+    private fun CoroutineScope.loadShortcutIcon(info: ShortcutInfo, shortcut: AndroidShortcut) =
+        loadIcon(shortcut.key, shortcut.profile, shortcut.clone, shortcut.suspended, current = { shortcut in shortcuts }) {
+            launcherApps.getShortcutIconDrawable(info, context.resources.displayMetrics.densityDpi)
+        }
 
     private fun CoroutineScope.loadIcon(
         key: String,
         profile: Long?,
         clone: Boolean,
+        suspended: Boolean,
         drawn: () -> Unit = {},
+        current: () -> Boolean = { true },
         drawable: () -> Drawable?,
     ) = launch {
-        val rendered = withContext(iconDispatcher) { runCatching { drawable()?.let { render(it, profile, clone) } }.getOrNull() }
-        if (rendered != null) {
+        val rendered = withContext(iconDispatcher) { runCatching { drawable()?.let { render(it, profile, clone, suspended) } }.getOrNull() }
+        if (rendered != null && current()) {
             icons[key] = rendered.first
             masks[key] = rendered.second
             drawn()
@@ -599,12 +639,26 @@ class AndroidAppCatalog(
         d: Drawable,
         profile: Long?,
         clone: Boolean,
+        suspended: Boolean = false,
     ): Pair<ImageBitmap, ImageBitmap> {
         val bmp = createBitmap(iconPx, iconPx)
         d.setBounds(0, 0, iconPx, iconPx)
-        d.draw(Canvas(bmp))
+        val canvas = Canvas(bmp)
+        if (suspended) {
+            val faded = Paint().apply {
+                colorFilter = ColorMatrixColorFilter(ColorMatrix().apply { setSaturation(0.2f) })
+                alpha = 217
+            }
+            val edge = iconPx.toFloat()
+            val layer = canvas.saveLayer(0f, 0f, edge, edge, faded)
+            d.draw(canvas)
+            canvas.restoreToCount(layer)
+        } else {
+            d.draw(canvas)
+        }
         var mask = iconMask(d, iconPx)
-        if (profile != null) mask = addBadge(bmp, mask, if (clone) cloneMark else briefcase)
+        if (profile != null) mask = addBadge(bmp, mask, if (clone) cloneMark else briefcase, left = suspended)
+        if (suspended) mask = addBadge(bmp, mask, lockMark, radiusFraction = 0.25f, glyphFraction = 0.8f)
         return bmp.asImageBitmap() to mask.asImageBitmap()
     }
 
@@ -618,13 +672,16 @@ class AndroidAppCatalog(
         icon: Bitmap,
         silhouette: Bitmap,
         mark: Path,
+        left: Boolean = false,
+        radiusFraction: Float = 0.2f,
+        glyphFraction: Float = 0.6f,
     ): Bitmap {
         val mask = if (silhouette.isMutable) silhouette else silhouette.copy(Bitmap.Config.ALPHA_8, true)
-        val r = iconPx * 0.2f
-        val cx = iconPx - r
+        val r = iconPx * radiusFraction
+        val cx = if (left) r else iconPx - r
         val cy = iconPx - r
         val glyph = Path(mark)
-        val scale = r * 1.2f / 24f
+        val scale = 2 * r * glyphFraction / 24f
         glyph.transform(Matrix().apply { setScale(scale, scale); postTranslate(cx - 12 * scale, cy - 12 * scale) })
         val paint = Paint(Paint.ANTI_ALIAS_FLAG)
         Canvas(icon).run {
@@ -671,6 +728,14 @@ class AndroidAppCatalog(
                     .apply { fillType = Path.FillType.EVEN_ODD }
             // Two paths in Launcher3, one here: the ring's even-odd fill must not cut into the disc.
             disc.apply { op(ring, Path.Op.UNION) }
+        }
+
+        private val lockMark by lazy {
+            PathParser()
+                .parsePathString("M6,10V7a6,6 0,0 1,12 0v3h1a2,2 0,0 1,2 2v8a2,2 0,0 1,-2 2H5a2,2 0,0 1,-2 -2v-8a2,2 0,0 1,2 -2zM9,10h6V7a3,3 0,0 0,-6 0z")
+                .toPath()
+                .asAndroidPath()
+                .apply { fillType = Path.FillType.EVEN_ODD }
         }
 
         private const val BADGE_BACKGROUND = 0xFF3C4043.toInt()
