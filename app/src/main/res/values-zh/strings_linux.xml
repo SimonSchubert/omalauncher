@@ -231,4 +231,14 @@
     <string name="linux_app_uninstall_failed">无法卸载 %1$s</string>
     <string name="licenses_use_digital_eye">动态壁纸，作者 daniil43ru</string>
     <string name="licenses_use_jetbrains_mono">digital eye 壁纸中的数字</string>
+    <string name="linux_recovery_title">软件包数据库</string>
+    <string name="linux_recovery_restore">恢复</string>
+    <string name="linux_recovery_description">从启动器的备份中恢复软件包列表。</string>
+    <string name="linux_recovery_working">正在恢复软件包数据库…</string>
+    <string name="linux_recovery_restored">已恢复软件包数据库。</string>
+    <string name="linux_recovery_present">软件包数据库已存在。</string>
+    <string name="linux_recovery_no_backup">尚无软件包数据库备份。</string>
+    <string name="linux_recovery_outdated">创建备份后软件包发生了变化。</string>
+    <string name="linux_recovery_busy">Pacman 正忙，请等操作完成后重试。</string>
+    <string name="linux_recovery_failed">无法恢复软件包数据库。</string>
 </resources>

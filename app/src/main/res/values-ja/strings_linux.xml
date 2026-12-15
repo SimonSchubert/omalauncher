@@ -230,4 +230,14 @@
     <string name="linux_app_uninstall_failed">%1$s をアンインストールできませんでした</string>
     <string name="licenses_use_digital_eye">daniil43ru 作のアニメーション壁紙</string>
     <string name="licenses_use_jetbrains_mono">壁紙 digital eye の数字</string>
+    <string name="linux_recovery_title">パッケージデータベース</string>
+    <string name="linux_recovery_restore">復元</string>
+    <string name="linux_recovery_description">ランチャーのバックアップからパッケージ一覧を復元します。</string>
+    <string name="linux_recovery_working">パッケージデータベースを復元中…</string>
+    <string name="linux_recovery_restored">パッケージデータベースを復元しました。</string>
+    <string name="linux_recovery_present">パッケージデータベースはすでに存在します。</string>
+    <string name="linux_recovery_no_backup">パッケージデータベースのバックアップがまだありません。</string>
+    <string name="linux_recovery_outdated">バックアップの作成後にパッケージが変更されました。</string>
+    <string name="linux_recovery_busy">Pacman が処理中です。完了後に再試行してください。</string>
+    <string name="linux_recovery_failed">パッケージデータベースを復元できませんでした。</string>
 </resources>

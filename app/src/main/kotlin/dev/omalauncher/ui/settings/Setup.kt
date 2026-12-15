@@ -404,7 +404,7 @@ private fun StageRow(
 }
 
 @Composable
-private fun Spinner() {
+internal fun Spinner(modifier: Modifier = Modifier) {
     val frames = "⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏"
     var i by remember { mutableIntStateOf(0) }
     LaunchedEffect(Unit) {
@@ -413,7 +413,7 @@ private fun Spinner() {
             i = (i + 1) % frames.length
         }
     }
-    BasicText(frames[i].toString(), style = Mono.copy(color = Palette.accent, fontWeight = FontWeight.Bold))
+    BasicText(frames[i].toString(), modifier, style = Mono.copy(color = Palette.accent, fontWeight = FontWeight.Bold))
 }
 
 @Composable

@@ -231,4 +231,14 @@
     <string name="linux_app_uninstall_failed">gagal menguninstal %1$s</string>
     <string name="licenses_use_digital_eye">wallpaper animasi oleh daniil43ru</string>
     <string name="licenses_use_jetbrains_mono">angka di wallpaper digital eye</string>
+    <string name="linux_recovery_title">basis data paket</string>
+    <string name="linux_recovery_restore">pulihkan</string>
+    <string name="linux_recovery_description">Pulihkan daftar paket dari cadangan peluncur.</string>
+    <string name="linux_recovery_working">Memulihkan basis data paket…</string>
+    <string name="linux_recovery_restored">Basis data paket telah dipulihkan.</string>
+    <string name="linux_recovery_present">Basis data paket sudah ada.</string>
+    <string name="linux_recovery_no_backup">Belum ada cadangan basis data paket.</string>
+    <string name="linux_recovery_outdated">Paket berubah setelah pencadangan.</string>
+    <string name="linux_recovery_busy">Pacman sedang sibuk. Coba lagi setelah selesai.</string>
+    <string name="linux_recovery_failed">Tidak dapat memulihkan basis data paket.</string>
 </resources>

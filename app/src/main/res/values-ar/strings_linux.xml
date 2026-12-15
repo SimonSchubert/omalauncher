@@ -307,4 +307,14 @@
     <string name="linux_app_uninstall_failed">تعذر إلغاء تثبيت ⁨%1$s⁩</string>
     <string name="licenses_use_digital_eye">خلفية متحركة من daniil43ru</string>
     <string name="licenses_use_jetbrains_mono">الأرقام في خلفية digital eye</string>
+    <string name="linux_recovery_title">قاعدة بيانات الحزم</string>
+    <string name="linux_recovery_restore">استعادة</string>
+    <string name="linux_recovery_description">استعد قائمة الحزم من نسخة المشغّل الاحتياطية.</string>
+    <string name="linux_recovery_working">جارٍ استعادة قاعدة بيانات الحزم…</string>
+    <string name="linux_recovery_restored">تمت استعادة قاعدة بيانات الحزم.</string>
+    <string name="linux_recovery_present">قاعدة بيانات الحزم موجودة بالفعل.</string>
+    <string name="linux_recovery_no_backup">لا توجد نسخة احتياطية لقاعدة بيانات الحزم بعد.</string>
+    <string name="linux_recovery_outdated">تغيّرت الحزم بعد إنشاء النسخة الاحتياطية.</string>
+    <string name="linux_recovery_busy">يعمل Pacman الآن. حاول مجددًا بعد انتهائه.</string>
+    <string name="linux_recovery_failed">تعذّرت استعادة قاعدة بيانات الحزم.</string>
 </resources>

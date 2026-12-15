@@ -236,4 +236,14 @@
     <string name="linux_app_uninstall_failed">%1$s konnte nicht deinstalliert werden</string>
     <string name="licenses_use_digital_eye">animierter hintergrund von daniil43ru</string>
     <string name="licenses_use_jetbrains_mono">ziffern im hintergrund digital eye</string>
+    <string name="linux_recovery_title">paketdatenbank</string>
+    <string name="linux_recovery_restore">wiederherstellen</string>
+    <string name="linux_recovery_description">stelle die paketliste aus der sicherung des launchers wieder her.</string>
+    <string name="linux_recovery_working">paketdatenbank wird wiederhergestellt…</string>
+    <string name="linux_recovery_restored">paketdatenbank wiederhergestellt.</string>
+    <string name="linux_recovery_present">die paketdatenbank ist bereits vorhanden.</string>
+    <string name="linux_recovery_no_backup">es gibt noch keine sicherung der paketdatenbank.</string>
+    <string name="linux_recovery_outdated">die pakete haben sich seit der sicherung geändert.</string>
+    <string name="linux_recovery_busy">pacman arbeitet gerade. versuch es danach erneut.</string>
+    <string name="linux_recovery_failed">die paketdatenbank konnte nicht wiederhergestellt werden.</string>
 </resources>

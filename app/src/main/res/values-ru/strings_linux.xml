@@ -246,4 +246,14 @@
     <string name="linux_app_uninstall_failed">не удалось удалить %1$s</string>
     <string name="licenses_use_digital_eye">анимированные обои, автор daniil43ru</string>
     <string name="licenses_use_jetbrains_mono">цифры в обоях digital eye</string>
+    <string name="linux_recovery_title">база пакетов</string>
+    <string name="linux_recovery_restore">восстановить</string>
+    <string name="linux_recovery_description">Восстановление списка пакетов из резервной копии лаунчера.</string>
+    <string name="linux_recovery_working">Восстанавливается база пакетов…</string>
+    <string name="linux_recovery_restored">База пакетов восстановлена.</string>
+    <string name="linux_recovery_present">База пакетов уже на месте.</string>
+    <string name="linux_recovery_no_backup">Резервная копия базы пакетов ещё не создана.</string>
+    <string name="linux_recovery_outdated">После создания копии пакеты изменились.</string>
+    <string name="linux_recovery_busy">Pacman занят. Повторите попытку после завершения операции.</string>
+    <string name="linux_recovery_failed">Не удалось восстановить базу пакетов.</string>
 </resources>

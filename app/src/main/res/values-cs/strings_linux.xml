@@ -230,4 +230,14 @@
     <string name="linux_app_uninstall_failed">%1$s se nepodařilo odinstalovat</string>
     <string name="licenses_use_digital_eye">animovaná tapeta, autor: daniil43ru</string>
     <string name="licenses_use_jetbrains_mono">číslice v tapetě digital eye</string>
+    <string name="linux_recovery_title">databáze balíčků</string>
+    <string name="linux_recovery_restore">obnovit</string>
+    <string name="linux_recovery_description">Obnovte seznam balíčků ze zálohy spouštěče.</string>
+    <string name="linux_recovery_working">Obnovuje se databáze balíčků…</string>
+    <string name="linux_recovery_restored">Databáze balíčků byla obnovena.</string>
+    <string name="linux_recovery_present">Databáze balíčků už existuje.</string>
+    <string name="linux_recovery_no_backup">Záloha databáze balíčků zatím neexistuje.</string>
+    <string name="linux_recovery_outdated">Balíčky se od vytvoření zálohy změnily.</string>
+    <string name="linux_recovery_busy">Pacman právě pracuje. Zkuste to znovu po dokončení.</string>
+    <string name="linux_recovery_failed">Databázi balíčků se nepodařilo obnovit.</string>
 </resources>

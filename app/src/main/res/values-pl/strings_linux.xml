@@ -297,4 +297,14 @@
     <string name="linux_app_uninstall_failed">nie udało się odinstalować %1$s</string>
     <string name="licenses_use_digital_eye">animowana tapeta, autor: daniil43ru</string>
     <string name="licenses_use_jetbrains_mono">cyfry w tapecie digital eye</string>
+    <string name="linux_recovery_title">baza danych pakietów</string>
+    <string name="linux_recovery_restore">przywróć</string>
+    <string name="linux_recovery_description">Przywróć listę pakietów z kopii zapasowej launchera.</string>
+    <string name="linux_recovery_working">Przywracanie bazy danych pakietów…</string>
+    <string name="linux_recovery_restored">Przywrócono bazę danych pakietów.</string>
+    <string name="linux_recovery_present">Baza danych pakietów już istnieje.</string>
+    <string name="linux_recovery_no_backup">Nie ma jeszcze kopii zapasowej bazy danych pakietów.</string>
+    <string name="linux_recovery_outdated">Pakiety zmieniły się po utworzeniu kopii zapasowej.</string>
+    <string name="linux_recovery_busy">Pacman jest zajęty. Spróbuj ponownie, gdy skończy.</string>
+    <string name="linux_recovery_failed">Nie udało się przywrócić bazy danych pakietów.</string>
 </resources>

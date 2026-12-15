@@ -241,4 +241,14 @@
     <string name="linux_app_uninstall_failed">não foi possível desinstalar %1$s</string>
     <string name="licenses_use_digital_eye">papel de parede animado de daniil43ru</string>
     <string name="licenses_use_jetbrains_mono">dígitos do papel de parede digital eye</string>
+    <string name="linux_recovery_title">base de dados de pacotes</string>
+    <string name="linux_recovery_restore">restaurar</string>
+    <string name="linux_recovery_description">Restaure a lista de pacotes a partir da cópia de segurança do iniciador.</string>
+    <string name="linux_recovery_working">A restaurar a base de dados de pacotes…</string>
+    <string name="linux_recovery_restored">Base de dados de pacotes restaurada.</string>
+    <string name="linux_recovery_present">A base de dados de pacotes já existe.</string>
+    <string name="linux_recovery_no_backup">Ainda não existe uma cópia de segurança da base de dados de pacotes.</string>
+    <string name="linux_recovery_outdated">Os pacotes mudaram desde a criação da cópia de segurança.</string>
+    <string name="linux_recovery_busy">O Pacman está ocupado. Tente novamente quando terminar.</string>
+    <string name="linux_recovery_failed">Não foi possível restaurar a base de dados de pacotes.</string>
 </resources>

@@ -220,4 +220,14 @@
     <string name="linux_app_uninstall_failed">nem sikerült eltávolítani: %1$s</string>
     <string name="licenses_use_digital_eye">animált háttérkép, készítette: daniil43ru</string>
     <string name="licenses_use_jetbrains_mono">számjegyek a digital eye háttérképen</string>
+    <string name="linux_recovery_title">csomagadatbázis</string>
+    <string name="linux_recovery_restore">visszaállítás</string>
+    <string name="linux_recovery_description">Állítsd vissza a csomaglistát az indító mentéséből.</string>
+    <string name="linux_recovery_working">A csomagadatbázis visszaállítása…</string>
+    <string name="linux_recovery_restored">A csomagadatbázis helyreállt.</string>
+    <string name="linux_recovery_present">A csomagadatbázis már létezik.</string>
+    <string name="linux_recovery_no_backup">A csomagadatbázisról még nincs mentés.</string>
+    <string name="linux_recovery_outdated">A csomagok megváltoztak a mentés óta.</string>
+    <string name="linux_recovery_busy">A Pacman dolgozik. Próbáld újra, ha végzett.</string>
+    <string name="linux_recovery_failed">A csomagadatbázist nem sikerült visszaállítani.</string>
 </resources>

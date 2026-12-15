@@ -245,4 +245,14 @@
     <string name="linux_app_uninstall_failed">не вдалося видалити %1$s</string>
     <string name="licenses_use_digital_eye">анімовані шпалери, автор daniil43ru</string>
     <string name="licenses_use_jetbrains_mono">цифри в шпалерах digital eye</string>
+    <string name="linux_recovery_title">база пакунків</string>
+    <string name="linux_recovery_restore">відновити</string>
+    <string name="linux_recovery_description">Відновлення списку пакунків із резервної копії лаунчера.</string>
+    <string name="linux_recovery_working">База пакунків відновлюється…</string>
+    <string name="linux_recovery_restored">Базу пакунків відновлено.</string>
+    <string name="linux_recovery_present">База пакунків уже існує.</string>
+    <string name="linux_recovery_no_backup">Резервної копії бази пакунків ще немає.</string>
+    <string name="linux_recovery_outdated">Пакунки змінилися після створення резервної копії.</string>
+    <string name="linux_recovery_busy">Pacman зайнятий. Повторіть спробу після завершення операції.</string>
+    <string name="linux_recovery_failed">Не вдалося відновити базу пакунків.</string>
 </resources>
