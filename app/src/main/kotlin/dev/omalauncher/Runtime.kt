@@ -591,20 +591,35 @@ class Runtime(
 
     val storeLabel get() = context.getString(R.string.store_apps_title)
 
-    private var storeIcons: Triple<Int, Int, Pair<ImageBitmap, ImageBitmap>>? = null
+    private var storeIcons by mutableStateOf<Triple<Int, Int, Pair<ImageBitmap, ImageBitmap>>?>(null)
+
+    private var storeIconsAsked: Pair<Int, Int>? = null
 
     @MainThread
     fun storeIcon(mono: Boolean): ImageBitmap? {
         val accent = Palette.accent.toArgb()
         val plate = Palette.surface.toArgb()
-        val icons =
-            storeIcons?.takeIf { it.first == accent && it.second == plate }?.third ?: run {
-                val size = (52 * context.resources.displayMetrics.density).toInt()
-                val icon = decodeSvgIcon(storeSvg(plate), size, accent) ?: return null
-                val bag = decodeSvgIcon(STORE_BAG_SVG, size, accent) ?: return null
-                (icon.asImageBitmap() to bitmapMask(bag).asImageBitmap()).also { storeIcons = Triple(accent, plate, it) }
+        val drawn = storeIcons
+        val wanted = accent to plate
+        if ((drawn == null || drawn.first != accent || drawn.second != plate) && storeIconsAsked != wanted) {
+            storeIconsAsked = wanted
+            scope.launch {
+                val icons = withContext(Dispatchers.Default) { drawStoreIcons(accent, plate) } ?: return@launch
+                if (storeIconsAsked == wanted) storeIcons = Triple(accent, plate, icons)
             }
+        }
+        val icons = drawn?.third ?: return null
         return if (mono) icons.second else icons.first
+    }
+
+    private fun drawStoreIcons(
+        accent: Int,
+        plate: Int,
+    ): Pair<ImageBitmap, ImageBitmap>? {
+        val size = (52 * context.resources.displayMetrics.density).toInt()
+        val icon = decodeSvgIcon(storeSvg(plate), size, accent) ?: return null
+        val bag = decodeSvgIcon(STORE_BAG_SVG, size, accent) ?: return null
+        return icon.asImageBitmap() to bitmapMask(bag).asImageBitmap()
     }
 
     private val owlIcons = mutableStateMapOf<Pair<String, Int>, Pair<ImageBitmap, ImageBitmap>>()
