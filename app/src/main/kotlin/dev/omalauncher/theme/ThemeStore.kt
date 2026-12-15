@@ -21,8 +21,7 @@ import dev.omalauncher.storage.LauncherData
 import dev.omalauncher.R
 import dev.omalauncher.linux.Proot
 import dev.omalauncher.system.assetText
-import dev.omalauncher.ui.Palette
-import dev.omalauncher.ui.decodeForScreen
+import dev.omalauncher.graphics.decodeForScreen
 import dev.omalauncher.upgrade.appStamp
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred

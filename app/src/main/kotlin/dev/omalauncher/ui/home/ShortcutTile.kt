@@ -35,9 +35,9 @@ import androidx.compose.ui.res.stringResource
 import dev.omalauncher.R
 import dev.omalauncher.apps.spokenLabel
 import dev.omalauncher.widgets.Shortcut
-import dev.omalauncher.ui.LauncherStyle
+import dev.omalauncher.theme.LauncherStyle
 import dev.omalauncher.ui.Mono
-import dev.omalauncher.ui.Palette
+import dev.omalauncher.theme.Palette
 import dev.omalauncher.ui.TextSize
 import dev.omalauncher.ui.frame
 import dev.omalauncher.ui.tile

@@ -17,8 +17,8 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import dev.omalauncher.R
 import dev.omalauncher.net.httpGet
-import dev.omalauncher.ui.decodeImageIcon
-import dev.omalauncher.ui.decodeSvgIcon
+import dev.omalauncher.graphics.decodeImageIcon
+import dev.omalauncher.graphics.decodeSvgIcon
 import dev.omalauncher.upgrade.Versioned
 import dev.omalauncher.upgrade.mapEntries
 import dev.omalauncher.upgrade.strings

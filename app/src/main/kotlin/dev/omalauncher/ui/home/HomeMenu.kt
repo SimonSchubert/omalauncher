@@ -30,7 +30,7 @@ import dev.omalauncher.widgets.newOwlCommand
 import kotlinx.coroutines.launch
 import dev.omalauncher.ui.BracketAction
 import dev.omalauncher.ui.Mono
-import dev.omalauncher.ui.Palette
+import dev.omalauncher.theme.Palette
 import dev.omalauncher.ui.TextSize
 import dev.omalauncher.ui.frame
 import dev.omalauncher.ui.holdsKeys

@@ -30,8 +30,8 @@ import dev.omalauncher.theme.Setting
 import dev.omalauncher.theme.Style
 import dev.omalauncher.ui.home.EmbeddedTerminal
 import dev.omalauncher.ui.EmbeddedBrowser
-import dev.omalauncher.ui.LauncherStyle
-import dev.omalauncher.ui.Palette
+import dev.omalauncher.theme.LauncherStyle
+import dev.omalauncher.theme.Palette
 import dev.omalauncher.widgets.HTTP_TOO_BIG
 import dev.omalauncher.widgets.lang.Budget
 import dev.omalauncher.widgets.lang.Env

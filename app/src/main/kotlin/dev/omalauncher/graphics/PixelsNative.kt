@@ -1,4 +1,4 @@
-package dev.omalauncher.ui
+package dev.omalauncher.graphics
 
 import android.util.Log
 

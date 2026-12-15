@@ -36,10 +36,9 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.toColorInt
 import dev.omalauncher.App
-import dev.omalauncher.ui.LauncherStyle
-import dev.omalauncher.ui.decodeForScreen
-import dev.omalauncher.ui.drawWallpaper
-import dev.omalauncher.ui.wallpaperCrop
+import dev.omalauncher.graphics.decodeForScreen
+import dev.omalauncher.graphics.drawWallpaper
+import dev.omalauncher.graphics.wallpaperCrop
 import dev.omalauncher.widgets.OffscreenOwner
 import dev.omalauncher.widgets.WidgetEngine
 import dev.omalauncher.widgets.offscreenWindow

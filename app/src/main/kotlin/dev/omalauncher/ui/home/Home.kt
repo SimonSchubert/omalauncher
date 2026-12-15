@@ -101,10 +101,10 @@ import dev.omalauncher.ui.ExtraKeys
 import dev.omalauncher.ui.ExtraKeysHeight
 import dev.omalauncher.ui.HomeGap
 import dev.omalauncher.ui.KeyboardSink
-import dev.omalauncher.ui.LauncherStyle
+import dev.omalauncher.theme.LauncherStyle
 import dev.omalauncher.ui.MenuItems
 import dev.omalauncher.ui.Mono
-import dev.omalauncher.ui.Palette
+import dev.omalauncher.theme.Palette
 import dev.omalauncher.ui.TextSize
 import dev.omalauncher.ui.extraKeysWanted
 import dev.omalauncher.ui.frame

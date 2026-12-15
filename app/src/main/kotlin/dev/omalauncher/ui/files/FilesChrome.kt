@@ -45,11 +45,11 @@ import dev.omalauncher.linux.GuestEntry
 import dev.omalauncher.ui.BracketAction
 import dev.omalauncher.ui.Glyph
 import dev.omalauncher.ui.Icons
-import dev.omalauncher.ui.LauncherStyle
+import dev.omalauncher.theme.LauncherStyle
 import dev.omalauncher.ui.MenuItems
 import dev.omalauncher.ui.LeftToRight
 import dev.omalauncher.ui.Mono
-import dev.omalauncher.ui.Palette
+import dev.omalauncher.theme.Palette
 import dev.omalauncher.ui.PanelPadding
 import dev.omalauncher.ui.Symbol
 import dev.omalauncher.ui.TextSize
@@ -58,6 +58,7 @@ import dev.omalauncher.ui.card
 import dev.omalauncher.ui.frame
 import dev.omalauncher.ui.holdsKeys
 import dev.omalauncher.ui.menuLongPresses
+import dev.omalauncher.storage.extension
 
 @Composable
 internal fun Breadcrumbs(

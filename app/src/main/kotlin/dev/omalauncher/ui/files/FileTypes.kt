@@ -2,13 +2,14 @@ package dev.omalauncher.ui.files
 
 import android.content.Context
 import android.text.format.DateFormat
-import android.webkit.MimeTypeMap
 import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import java.io.File
 import java.util.Locale
+import dev.omalauncher.storage.extension
+import dev.omalauncher.storage.mimeOf
 
 internal object FileClipboard {
     var paths by mutableStateOf<List<String>>(emptyList())
@@ -21,10 +22,6 @@ internal val TEXT_EXTENSIONS =
         "py", "js", "ts", "kt", "kts", "java", "c", "h", "cpp", "rs", "go", "lua", "rb", "pl", "css", "html", "desktop",
         "log", "csv", "service", "rules", "list", "gitignore", "patch", "diff", "vim", "el", "owl",
     )
-
-internal fun extension(name: String) = name.substringAfterLast('.', "").lowercase()
-
-internal fun mimeOf(name: String) = MimeTypeMap.getSingleton().getMimeTypeFromExtension(extension(name))
 
 internal fun isImage(name: String) = mimeOf(name)?.startsWith("image/") == true
 

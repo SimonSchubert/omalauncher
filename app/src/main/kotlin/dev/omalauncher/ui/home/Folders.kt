@@ -62,9 +62,9 @@ import dev.omalauncher.widgets.HomeItem
 import kotlin.math.ceil
 import kotlin.math.roundToInt
 import kotlin.math.sqrt
-import dev.omalauncher.ui.LauncherStyle
+import dev.omalauncher.theme.LauncherStyle
 import dev.omalauncher.ui.Mono
-import dev.omalauncher.ui.Palette
+import dev.omalauncher.theme.Palette
 import dev.omalauncher.ui.TextSize
 import dev.omalauncher.ui.frame
 import dev.omalauncher.ui.holdsKeys

@@ -63,7 +63,7 @@ import dev.omalauncher.R
 import dev.omalauncher.system.assetText
 import dev.omalauncher.system.openUrl
 import dev.omalauncher.ui.OverlayPanel
-import dev.omalauncher.ui.Palette
+import dev.omalauncher.theme.Palette
 import dev.omalauncher.ui.Mono
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext

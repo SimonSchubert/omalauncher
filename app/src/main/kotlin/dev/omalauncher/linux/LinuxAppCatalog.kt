@@ -11,8 +11,8 @@ import androidx.compose.ui.graphics.asImageBitmap
 import dev.omalauncher.linux.LinuxApp
 import dev.omalauncher.linux.Proot
 import dev.omalauncher.linux.loadLinuxApps
-import dev.omalauncher.ui.bitmapMask
-import dev.omalauncher.ui.decodeIcon
+import dev.omalauncher.graphics.bitmapMask
+import dev.omalauncher.graphics.decodeIcon
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock

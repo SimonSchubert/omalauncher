@@ -54,7 +54,7 @@ import java.util.WeakHashMap
 import dev.omalauncher.ui.EmbeddedBrowser
 import dev.omalauncher.ui.KeyboardSink
 import dev.omalauncher.ui.Mono
-import dev.omalauncher.ui.Palette
+import dev.omalauncher.theme.Palette
 import dev.omalauncher.ui.TextSize
 import dev.omalauncher.ui.keyActivated
 import dev.omalauncher.ui.linuxWindowInput

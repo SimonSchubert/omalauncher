@@ -45,6 +45,8 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import dev.omalauncher.theme.LauncherStyle
+import dev.omalauncher.theme.Palette
 
 internal val KeyRowHeight = 40.dp
 internal val KeyGap = 3.dp

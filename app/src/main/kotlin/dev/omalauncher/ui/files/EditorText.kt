@@ -4,6 +4,7 @@ import java.io.File
 import java.nio.ByteBuffer
 import java.nio.charset.CharacterCodingException
 import java.nio.charset.CodingErrorAction
+import dev.omalauncher.storage.extension
 
 /** A text field lays out all of its text, and that gets slow: files past this go to micro. */
 internal const val EDITOR_MAX_BYTES = 1L shl 20
