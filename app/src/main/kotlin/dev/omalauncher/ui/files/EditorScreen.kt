@@ -41,6 +41,7 @@ import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
@@ -72,6 +73,9 @@ import dev.omalauncher.Runtime
 import dev.omalauncher.linux.GuestFs
 import dev.omalauncher.linux.shellQuote
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.conflate
+import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import dev.omalauncher.ui.BracketAction
@@ -368,12 +372,14 @@ private fun Gutter(
     val measurer = rememberTextMeasurer(cacheSize = GutterNumbers)
     val density = LocalDensity.current
     val style = Mono.copy(color = Palette.muted, fontSize = TextSize.Large)
-    val text = state.text
-    val starts = remember(text) { lineStarts(text) }
-    val width = with(density) { measurer.measure("0".repeat(starts.size.toString().length), style).size.width.toDp() } + 8.dp
-    val cursor = state.selection.start
+    val starts by produceState(IntArray(0), state) {
+        snapshotFlow { state.text }.conflate().map { lineStarts(it) }.flowOn(Dispatchers.Default).collect { value = it }
+    }
+    val digits = starts.size.toString().length
+    val width = remember(digits, style, density) { with(density) { measurer.measure("0".repeat(digits), style).size.width.toDp() } + 8.dp }
     Canvas(modifier.width(width).reachLeft(GutterReach).clipToBounds()) {
         val l = layout() ?: return@Canvas
+        val cursor = state.selection.start
         // The layout trails an edit by a frame; draw only lines it already has.
         val length = l.layoutInput.text.length
         val top = scroll.value.toFloat()
