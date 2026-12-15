@@ -135,6 +135,9 @@
     <string name="gestures_title">手勢</string>
     <string name="gestures_swipe_up">上滑</string>
     <string name="gestures_swipe_down">下滑</string>
+    <string name="gestures_notifications">通知</string>
+    <string name="gestures_quick_settings">快速設定</string>
+    <string name="gestures_split_shade">左側通知 · 右側快速設定</string>
     <string name="gestures_double_tap">雙擊</string>
     <string name="gestures_lock">鎖定螢幕</string>
     <string name="gestures_nothing">無</string>
@@ -145,7 +148,6 @@
     <string name="gestures_lock_settings">設定</string>
     <string name="gestures_lock_on">螢幕鎖定服務已開啟</string>
     <string name="gestures_lock_off">螢幕鎖定服務已關閉</string>
-    <string name="gestures_lock_why">android 只允許啟動器透過無障礙服務鎖定螢幕。omalauncher 的服務不接收任何事件，也不讀取螢幕內容：它只負責螢幕鎖定。請在開啟的清單中開啟它</string>
     <string name="gestures_lock_restricted">如果 android 提示這是受限設定：應用程式資訊 › ⋮ › 允許受限設定，然後再開啟</string>
     <string name="gestures_hint">面板是 owl 檔案，應用程式抽屜也是其中之一：可以像小工具一樣編輯，也可以在主畫面選單裡讓 AI 代理新增一個。上滑未設定時，輕觸輸入列仍會開啟應用程式抽屜</string>
     <string name="gestures_stock_drawer">預設抽屜</string>

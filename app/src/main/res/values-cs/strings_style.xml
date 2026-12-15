@@ -133,6 +133,9 @@
     <string name="gestures_title">gesta</string>
     <string name="gestures_swipe_up">přejetí nahoru</string>
     <string name="gestures_swipe_down">přejetí dolů</string>
+    <string name="gestures_notifications">oznámení</string>
+    <string name="gestures_quick_settings">rychlá nastavení</string>
+    <string name="gestures_split_shade">vlevo oznámení · vpravo rychlá nastavení</string>
     <string name="gestures_double_tap">dvojité klepnutí</string>
     <string name="gestures_lock">zamknout obrazovku</string>
     <string name="gestures_nothing">nic</string>
@@ -143,7 +146,6 @@
     <string name="gestures_lock_settings">nastavení</string>
     <string name="gestures_lock_on">zamykání obrazovky je zapnuté</string>
     <string name="gestures_lock_off">zamykání obrazovky je vypnuté</string>
-    <string name="gestures_lock_why">android dovolí launcheru zamknout obrazovku jen přes službu přístupnosti. ta od omalauncheru nevidí žádné události a z obrazovky nic nečte: jen zamyká. zapněte ji v seznamu, který se otevře</string>
     <string name="gestures_lock_restricted">pokud android hlásí omezené nastavení: informace o aplikaci › ⋮ › povolit omezená nastavení, pak ji zapněte</string>
     <string name="gestures_hint">panely jsou soubory owl, včetně zásuvky aplikací: upravujte je jako widgety, nebo si nechte vytvořit nový agentem z nabídky plochy. když přejetí nahoru nic neotevírá, zásuvku dál otevřete klepnutím na lištu</string>
     <string name="gestures_stock_drawer">původní zásuvka</string>

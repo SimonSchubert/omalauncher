@@ -56,8 +56,8 @@
     <string name="permissions_sms">textové zprávy</string>
     <string name="permissions_sms_uses">vaše zprávy a odesílání těch, které napíšete · aplikace a widgety pro zprávy</string>
     <string name="permissions_screen_lock">zámek obrazovky</string>
-    <string name="permissions_screen_lock_uses">služba přístupnosti, která jen zamyká obrazovku · dvojité klepnutí na plochu a widgety</string>
-    <string name="screen_lock_description">Umožní Omalauncheru zamknout obrazovku, když dvakrát klepnete na plochu nebo o to požádá widget. Nevidí žádné události a z obrazovky nic nečte.</string>
+    <string name="permissions_screen_lock_uses">Služba usnadnění pro zamknutí obrazovky a otevření oznámení a rychlých nastavení.</string>
+    <string name="screen_lock_description">Umožní Omalauncheru zamknout obrazovku, když dvakrát klepnete na plochu nebo o to požádá widget. Nevidí žádné události a z obrazovky nic nečte. Může také otevřít oznámení a rychlá nastavení.</string>
     <string name="permissions_restricted_settings">klepněte na ⋮ › povolit omezená nastavení a zkuste to znovu</string>
     <string name="permissions_contacts">kontakty</string>
     <string name="permissions_contacts_uses">jména a čísla, jen ke čtení · telefonní aplikace</string>

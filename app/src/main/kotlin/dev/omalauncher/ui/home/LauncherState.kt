@@ -140,6 +140,8 @@ class LauncherState {
         if (open) composeScope?.launch { pull.animateTo(1f, spring(stiffness = Spring.StiffnessMediumLow)) } else closePull()
     }
 
+    internal var touchStartedOnRight = false
+
     fun openPull(name: String) {
         val compose = composeScope ?: return
         close()

@@ -135,6 +135,9 @@
     <string name="gestures_title">ジェスチャー</string>
     <string name="gestures_swipe_up">上にスワイプ</string>
     <string name="gestures_swipe_down">下にスワイプ</string>
+    <string name="gestures_notifications">通知</string>
+    <string name="gestures_quick_settings">クイック設定</string>
+    <string name="gestures_split_shade">左は通知 · 右はクイック設定</string>
     <string name="gestures_double_tap">ダブルタップ</string>
     <string name="gestures_lock">画面をロック</string>
     <string name="gestures_nothing">なし</string>
@@ -145,7 +148,6 @@
     <string name="gestures_lock_settings">設定</string>
     <string name="gestures_lock_on">画面ロックはオンです</string>
     <string name="gestures_lock_off">画面ロックはオフです</string>
-    <string name="gestures_lock_why">android ではランチャーが画面をロックするにはユーザー補助サービスが必要です。omalauncher のサービスはイベントを受け取らず、画面の内容も読みません。ロックするだけです。開いた一覧でオンにしてください</string>
     <string name="gestures_lock_restricted">android が制限付き設定と表示した場合：アプリ情報 › ⋮ › 制限付き設定を許可、その後オンにしてください</string>
     <string name="gestures_hint">パネルは owl ファイルで、ドロワーもそのひとつです。ウィジェットと同じように編集でき、ホームのメニューからエージェントで新しく作ることもできます。上スワイプが「なし」でも、バーをタップすればドロワーが開きます</string>
     <string name="gestures_stock_drawer">標準のドロワー</string>

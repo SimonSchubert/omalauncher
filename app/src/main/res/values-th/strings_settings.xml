@@ -53,8 +53,8 @@
     <string name="permissions_sms">ข้อความ SMS</string>
     <string name="permissions_sms_uses">ข้อความของคุณ และการส่งข้อความที่คุณเขียน · แอปและวิดเจ็ตรับส่งข้อความ</string>
     <string name="permissions_screen_lock">ล็อกหน้าจอ</string>
-    <string name="permissions_screen_lock_uses">บริการการช่วยเหลือพิเศษที่ทำแค่ล็อกหน้าจอ · แตะสองครั้งบนหน้าจอหลักและวิดเจ็ต</string>
-    <string name="screen_lock_description">ให้ Omalauncher ล็อกหน้าจอเมื่อคุณแตะหน้าจอหลักสองครั้งหรือเมื่อวิดเจ็ตขอ บริการนี้ไม่เห็นเหตุการณ์ใดๆ และไม่อ่านสิ่งที่อยู่บนหน้าจอ</string>
+    <string name="permissions_screen_lock_uses">บริการการช่วยเหลือพิเศษสำหรับล็อกหน้าจอและเปิดการแจ้งเตือนกับการตั้งค่าด่วน</string>
+    <string name="screen_lock_description">ให้ Omalauncher ล็อกหน้าจอเมื่อคุณแตะหน้าจอหลักสองครั้งหรือเมื่อวิดเจ็ตขอ บริการนี้ไม่เห็นเหตุการณ์ใดๆ และไม่อ่านสิ่งที่อยู่บนหน้าจอ บริการนี้ยังเปิดการแจ้งเตือนและการตั้งค่าด่วนได้</string>
     <string name="permissions_restricted_settings">แตะ ⋮ › อนุญาตการตั้งค่าที่จำกัด แล้วลองอีกครั้ง</string>
     <string name="permissions_contacts">รายชื่อติดต่อ</string>
     <string name="permissions_contacts_uses">ชื่อและหมายเลข อ่านอย่างเดียว · แอปโทรศัพท์</string>

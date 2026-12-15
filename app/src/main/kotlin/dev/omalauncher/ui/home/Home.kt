@@ -83,6 +83,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.res.stringResource
 import dev.omalauncher.R
 import dev.omalauncher.system.ScreenLock
+import dev.omalauncher.system.SystemShade
 import dev.omalauncher.Runtime
 import dev.omalauncher.linux.LinuxState
 import androidx.compose.foundation.layout.Arrangement
@@ -181,6 +182,7 @@ fun HomeScreen(
                 "drawer" -> state.open()
                 "settings" -> state.show()
                 "lock" -> if (runtime.gestures.canLock && !ScreenLock.lock()) state.show(SettingsPage.Permissions)
+                "notifications", "quick-settings" -> SystemShade.forAction(action)?.let { runtime.openSystemShade(it, state) }
                 else ->
                     action.removePrefix("page:").takeIf { it != action }?.toIntOrNull()?.let {
                         state.close()

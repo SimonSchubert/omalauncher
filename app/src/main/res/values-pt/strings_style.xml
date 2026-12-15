@@ -139,6 +139,9 @@
     <string name="gestures_title">gestos</string>
     <string name="gestures_swipe_up">deslizar para cima</string>
     <string name="gestures_swipe_down">deslizar para baixo</string>
+    <string name="gestures_notifications">notificações</string>
+    <string name="gestures_quick_settings">configurações rápidas</string>
+    <string name="gestures_split_shade">notificações à esquerda · configurações rápidas à direita</string>
     <string name="gestures_double_tap">toque duplo</string>
     <string name="gestures_lock">bloquear tela</string>
     <string name="gestures_nothing">nada</string>
@@ -149,7 +152,6 @@
     <string name="gestures_lock_settings">configurações</string>
     <string name="gestures_lock_on">o bloqueio de tela está ativado</string>
     <string name="gestures_lock_off">o bloqueio de tela está desativado</string>
-    <string name="gestures_lock_why">o android só deixa um launcher bloquear a tela por um serviço de acessibilidade. o do omalauncher não recebe eventos nem lê nada da tela: só bloqueia. ative-o na lista que abrir</string>
     <string name="gestures_lock_restricted">se o android disser que é uma configuração restrita: informações do app › ⋮ › permitir configurações restritas, depois ative-o</string>
     <string name="gestures_hint">os painéis são arquivos owl, a gaveta entre eles: edite-os como widgets, ou crie um com seu agente pelo menu do início. sem nada em deslizar para cima, tocar na barra ainda abre a gaveta</string>
     <string name="gestures_stock_drawer">a gaveta original</string>

@@ -54,8 +54,8 @@
     <string name="permissions_sms">sms-ek</string>
     <string name="permissions_sms_uses">az sms-ei, és az Ön által írtak elküldése · üzenetküldő alkalmazások és widgetek</string>
     <string name="permissions_screen_lock">képernyő lezárása</string>
-    <string name="permissions_screen_lock_uses">kisegítő szolgáltatás, amely csak lezárja a képernyőt · dupla koppintás a kezdőképernyőn és a widgetekben</string>
-    <string name="screen_lock_description">Lehetővé teszi, hogy az Omalauncher lezárja a képernyőt, ha Ön duplán koppint a kezdőképernyőre, vagy ha egy widget kéri. Nem lát eseményeket, és semmit sem olvas a képernyőről.</string>
+    <string name="permissions_screen_lock_uses">Kisegítő szolgáltatás a képernyő zárolásához, valamint az értesítések és a gyorsbeállítások megnyitásához.</string>
+    <string name="screen_lock_description">Lehetővé teszi, hogy az Omalauncher lezárja a képernyőt, ha Ön duplán koppint a kezdőképernyőre, vagy ha egy widget kéri. Nem lát eseményeket, és semmit sem olvas a képernyőről. Az értesítéseket és a gyorsbeállításokat is megnyithatja.</string>
     <string name="permissions_restricted_settings">koppintson ide: ⋮ › korlátozott beállítások engedélyezése, majd próbálja újra</string>
     <string name="permissions_contacts">névjegyek</string>
     <string name="permissions_contacts_uses">nevek és telefonszámok, csak olvasásra · telefonalkalmazások</string>

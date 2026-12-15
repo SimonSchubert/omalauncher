@@ -127,6 +127,9 @@
     <string name="gestures_title">ท่าทางสัมผัส</string>
     <string name="gestures_swipe_up">ปัดขึ้น</string>
     <string name="gestures_swipe_down">ปัดลง</string>
+    <string name="gestures_notifications">การแจ้งเตือน</string>
+    <string name="gestures_quick_settings">การตั้งค่าด่วน</string>
+    <string name="gestures_split_shade">ซ้ายเปิดการแจ้งเตือน · ขวาเปิดการตั้งค่าด่วน</string>
     <string name="gestures_double_tap">แตะสองครั้ง</string>
     <string name="gestures_lock">ล็อกหน้าจอ</string>
     <string name="gestures_nothing">ไม่มี</string>
@@ -137,7 +140,6 @@
     <string name="gestures_lock_settings">การตั้งค่า</string>
     <string name="gestures_lock_on">เปิดการล็อกหน้าจออยู่</string>
     <string name="gestures_lock_off">ปิดการล็อกหน้าจออยู่</string>
-    <string name="gestures_lock_why">android ให้ลอนเชอร์ล็อกหน้าจอได้ผ่านบริการการช่วยเหลือพิเศษเท่านั้น บริการของ omalauncher ไม่เห็นเหตุการณ์ใดๆ และไม่อ่านสิ่งที่อยู่บนหน้าจอ ทำแค่ล็อกหน้าจอ เปิดใช้ในรายการที่เปิดขึ้นมา</string>
     <string name="gestures_lock_restricted">หาก android แจ้งว่าเป็นการตั้งค่าที่จำกัด: ข้อมูลแอป › ⋮ › อนุญาตการตั้งค่าที่จำกัด แล้วเปิดใช้</string>
     <string name="gestures_hint">แผงคือไฟล์ owl รวมถึงลิ้นชักแอปด้วย: แก้ไขได้เหมือนวิดเจ็ต หรือสร้างใหม่ด้วยเอเจนต์จากเมนูของหน้าจอหลัก แม้ไม่ได้ตั้งอะไรไว้ที่การปัดขึ้น การแตะแถบก็ยังเปิดลิ้นชักได้</string>
     <string name="gestures_stock_drawer">ลิ้นชักแบบเดิม</string>

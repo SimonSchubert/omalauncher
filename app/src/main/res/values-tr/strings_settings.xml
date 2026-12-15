@@ -56,8 +56,8 @@
     <string name="permissions_sms">SMS</string>
     <string name="permissions_sms_uses">SMS\'lerin ve yazdıklarını göndermek · mesaj uygulamaları ve widget\'ları</string>
     <string name="permissions_screen_lock">ekran kilidi</string>
-    <string name="permissions_screen_lock_uses">yalnızca ekranı kilitleyen bir erişilebilirlik hizmeti · ana ekranda çift dokunma ve widget\'lar</string>
-    <string name="screen_lock_description">Ana ekrana çift dokunduğunda veya bir widget istediğinde Omalauncher\'ın ekranı kilitlemesini sağlar. Hiçbir olay almaz ve ekranda hiçbir şey okumaz.</string>
+    <string name="permissions_screen_lock_uses">Ekranı kilitlemek, bildirimleri ve hızlı ayarları açmak için erişilebilirlik hizmeti.</string>
+    <string name="screen_lock_description">Ana ekrana çift dokunduğunda veya bir widget istediğinde Omalauncher\'ın ekranı kilitlemesini sağlar. Hiçbir olay almaz ve ekranda hiçbir şey okumaz. Bildirimleri ve hızlı ayarları da açabilir.</string>
     <string name="permissions_restricted_settings">⋮ › kısıtlanmış ayarlara izin ver\'e dokunup tekrar deneyin</string>
     <string name="permissions_contacts">kişiler</string>
     <string name="permissions_contacts_uses">adlar ve numaralar, salt okunur · telefon uygulamaları</string>

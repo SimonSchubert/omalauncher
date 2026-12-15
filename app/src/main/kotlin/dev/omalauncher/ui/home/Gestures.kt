@@ -30,6 +30,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.core.content.edit
 import dev.omalauncher.storage.LauncherData
 import dev.omalauncher.system.ScreenLock
+import dev.omalauncher.system.SystemShade
+import dev.omalauncher.ui.settings.SettingsPage
 import dev.omalauncher.ui.RestrictedSettings
 import dev.omalauncher.R
 import dev.omalauncher.Runtime
@@ -100,10 +102,21 @@ class Gestures(
 
 internal fun Runtime.panelOf(choice: String) = choice.takeIf { it != Gestures.NONE }?.takeIf { widgets.panelInstance(it) != null }
 
+internal fun Runtime.openSystemShade(shade: SystemShade, state: LauncherState) {
+    if (!shade.open(gestures.context) && gestures.canLock && !ScreenLock.on) state.show(SettingsPage.Permissions)
+}
+
+private val shadeLabels = mapOf(
+    SystemShade.Notifications.action to R.string.gestures_notifications,
+    SystemShade.QuickSettings.action to R.string.gestures_quick_settings,
+    SystemShade.SPLIT to R.string.gestures_split_shade,
+)
+
 internal fun Runtime.gestureLabel(choice: String) =
     when {
         choice == Gestures.NONE -> gestures.context.getString(R.string.gestures_nothing)
         choice == Gestures.LOCK && gestures.canLock -> gestures.context.getString(R.string.gestures_lock)
+        choice in shadeLabels -> gestures.context.getString(shadeLabels.getValue(choice))
         else -> widgets.panels().firstOrNull { it.file.name == choice }?.let(::panelName) ?: choice.removeSuffix(".owl")
     }
 
@@ -191,7 +204,16 @@ internal fun Modifier.homeSwipe(
                         when {
                             state.drawer.value > 0f -> HomeDrag.Drawer
                             dy < 0f && gestures.swipeUp != Gestures.NONE -> HomeDrag.Drawer
-                            dy > 0f -> runtime.panelOf(gestures.swipeDown)?.let { name -> state.pulled = name; HomeDrag.Pull } ?: HomeDrag.Ignored
+                            dy > 0f -> {
+                                val choice = gestures.swipeDown
+                                val shade = SystemShade.forSwipe(choice, state.touchStartedOnRight)
+                                if (shade != null) {
+                                    runtime.openSystemShade(shade, state)
+                                    HomeDrag.Ignored
+                                } else {
+                                    runtime.panelOf(choice)?.let { name -> state.pulled = name; HomeDrag.Pull } ?: HomeDrag.Ignored
+                                }
+                            }
                             else -> HomeDrag.Ignored
                         }
                 }
@@ -272,7 +294,8 @@ fun GesturesScreen(
         GestureRow(stringResource(R.string.gestures_swipe_up), panels + listOf(nothing), gestures.swipeUp) { gestures.swipeUp = it }
         EditPanel(runtime, gestures.swipeUp, onAgent, onShare)
         Spacer(Modifier.height(8.dp))
-        GestureRow(stringResource(R.string.gestures_swipe_down), listOf(nothing) + panels, gestures.swipeDown) { gestures.swipeDown = it }
+        val shades = shadeLabels.map { (choice, label) -> choice to stringResource(label) }
+        GestureRow(stringResource(R.string.gestures_swipe_down), listOf(nothing) + shades + panels, gestures.swipeDown) { gestures.swipeDown = it }
         EditPanel(runtime, gestures.swipeDown, onAgent, onShare)
         Spacer(Modifier.height(8.dp))
         val lock = if (gestures.canLock) listOf(Gestures.LOCK to stringResource(R.string.gestures_lock)) else emptyList()
@@ -312,7 +335,7 @@ private fun ScreenLockRow(context: Context) {
             )
         }
         if (!on) {
-            val notes = listOf(R.string.gestures_lock_why) + if (restricted) listOf(R.string.gestures_lock_restricted) else emptyList()
+            val notes = listOf(R.string.screen_lock_description) + if (restricted) listOf(R.string.gestures_lock_restricted) else emptyList()
             for (note in notes) {
                 BasicText(
                     stringResource(note),
