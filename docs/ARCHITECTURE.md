@@ -139,6 +139,12 @@ a device with a release build before changing one.
   installed and what has updates from `derivedStateOf`. Asking
   `installedVersion` for each entry while composing checks files on disk with
   every key typed in the search.
+- **The store's grid** (`StoreFilter`, `ui/store/StoreScreen.kt`) prefetches
+  with `LazyGridPrefetchStrategy()`, not Compose's default cache window. The
+  cache window composes the cards around the visible ones again inside the
+  measure pass after each change to the filter: after a scroll, typing in the
+  search spent up to 48 ms of a frame there on a Pixel 10. What it shows is
+  filtered once, in `Shelf`, for the list and the tablet's detail pane.
 
 ## Page curl
 
