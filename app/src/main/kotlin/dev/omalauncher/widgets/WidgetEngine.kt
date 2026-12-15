@@ -122,6 +122,7 @@ class WidgetEngine(
     private val scope =
         CoroutineScope(SupervisorJob() + Dispatchers.Main + CoroutineExceptionHandler { _, e -> Log.e("widgets", "a widget's job failed", e) })
     private val services = WidgetServices(context, proot, runtime, scope)
+    private val stateFiles = WidgetStateFiles(stateDir, pickedDir, scope)
 
     var launcherAction by services::launcherAction
 
@@ -221,7 +222,7 @@ class WidgetEngine(
     var openScreen by mutableStateOf<String?>(null)
 
     /** Where [name]'s `persist` values are kept: `{"v":1,"savedAt":…,"values":{…}}` (PersistedValues). */
-    fun persistedFile(name: String) = File(stateDir, "$name.json")
+    fun persistedFile(name: String) = stateFiles.saved(name)
 
     @MainThread
     fun reloadPersisted(name: String) {
@@ -454,7 +455,7 @@ class WidgetEngine(
     fun removeWidget(spec: WidgetSpec) {
         val trash = File(dir, ".removed").apply { mkdirs() }
         spec.file.renameTo(File(trash, spec.file.name))
-        instances.remove(spec.file.name)?.stop()
+        instances.remove(spec.file.name)?.let(stateFiles::stop)
         if (spec.kind == OwlKind.App) dropAppTasks(setOf(spec.file.name))
         if (openScreen == spec.file.name) openScreen = null
         shortcuts.removeOwl(spec)
@@ -479,9 +480,7 @@ class WidgetEngine(
 
     private fun forget(fileName: String) {
         layout.remove(fileName)
-        File(stateDir, "$fileName.json").delete()
-        File(stateDir, "$fileName.secret").delete()
-        File(pickedDir, fileName).deleteRecursively()
+        stateFiles.forget(fileName)
         hashes.remove(fileName)
         File(checkDir, "$fileName.txt").delete()
         writeError(File(dir, fileName), null)
@@ -680,10 +679,22 @@ class WidgetEngine(
         val relanguaged = textsLanguage() != language
         language = textsLanguage()
         val old = specs.associateBy { it.file.name }
-        val parsed =
+        val running = instances.mapValues { it.value.program }
+        val linuxNow = linux
+        val compiled =
             withContext(Dispatchers.IO) {
-                files.map { f -> async { old[f.name]?.takeIf { !relanguaged && it.stamp == f.lastModified() } ?: compile(f, old[f.name]) } }.awaitAll()
+                stateFiles.settled()
+                files
+                    .map { f ->
+                        async {
+                            val spec = old[f.name]?.takeIf { !relanguaged && it.stamp == f.lastModified() } ?: compile(f, old[f.name])
+                            val starts = spec.program?.takeIf { running[f.name] !== it && (linuxNow || !it.needsLinux) }
+                            spec to starts?.let { stateFiles.kept(it, services, f.name) }
+                        }
+                    }.awaitAll()
             }
+        val parsed = compiled.map { it.first }
+        val kept = compiled.mapNotNull { (spec, k) -> k?.let { spec.file.name to it } }.toMap()
         unsized.retainAll(parsed.mapTo(HashSet()) { it.file.name })
         for (spec in parsed) {
             val name = spec.file.name
@@ -706,15 +717,15 @@ class WidgetEngine(
                 instances[spec.file.name] = prev
                 continue
             }
-            prev?.stop()
+            prev?.let(stateFiles::stop)
             val name = spec.file.name
             val inst =
                 WidgetInstance(
                     program,
                     services,
                     { message -> writeError(spec.file, message, append = true) },
-                    File(stateDir, "$name.json"),
-                    File(stateDir, "$name.secret"),
+                    stateFiles.saved(name),
+                    stateFiles.sealed(name),
                     onScreen = { open ->
                         when {
                             program.kind == OwlKind.App -> if (!open) appCloses.tryEmit(name)
@@ -726,7 +737,9 @@ class WidgetEngine(
                     linux = { linux },
                     foreground = { (shownApps[name] ?: 0) > 0 || openScreen == name || name in shownPanels },
                     onRetract = { message -> retractError(spec.file, message) },
-                    pickedDir = File(pickedDir, name),
+                    pickedDir = stateFiles.picked(name),
+                    kept = kept[name],
+                    writer = stateFiles.writer,
                 )
             prev?.let(inst::adopt)
             instances[spec.file.name] = inst
@@ -734,7 +747,7 @@ class WidgetEngine(
         }
         if (openScreen?.let { instances[it]?.program?.screen } == null) openScreen = null
         // Stopped first: stopping saves persisted values, which forget() then deletes.
-        previous.values.forEach { it.stop() }
+        previous.values.forEach(stateFiles::stop)
         dropAppTasks(previous.filterValues { it.program.kind == OwlKind.App }.keys.toSet())
         // An empty listing at startup must not wipe the layout.
         if (old.isNotEmpty() && files.isNotEmpty()) {

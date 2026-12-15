@@ -118,7 +118,7 @@ class OmarchyWallpaperService : WallpaperService() {
             ThemeStore.changeListeners.remove(onThemeChanged)
             unregisterReceiver(onLock)
             scope.cancel()
-            pictures.values.forEach { it.animated?.instance?.stop() }
+            pictures.values.forEach { it.animated?.instance?.stop()?.invoke() }
             imageSurface?.release()
             window?.close()
             super.onDestroy()
@@ -207,7 +207,7 @@ class OmarchyWallpaperService : WallpaperService() {
             val recolored = saved.colors != colors
             colors = saved.colors
             pictures = next
-            (old.mapNotNull { it.animated } - next.values.mapNotNull { it.animated }.toSet()).forEach { it.instance.stop() }
+            (old.mapNotNull { it.animated } - next.values.mapNotNull { it.animated }.toSet()).forEach { it.instance.stop().invoke() }
             show()
             if (recolored) notifyColorsChanged()
         }
