@@ -377,6 +377,7 @@ fun HomeScreen(
                     bottom = bars.getBottom(density) + if (side != null) 0 else barRoom.roundToPx(),
                 )
             }
+        val recognizer = rememberRecognizer()
         val doubleTapChoice = runtime.gestures.doubleTap
         val doubleTap = remember(runtime, state, doubleTapChoice) { runtime.doubleTapAction(state) { state.show(SettingsPage.Gestures) } }
         LeftToRight {
@@ -431,7 +432,7 @@ fun HomeScreen(
                     EditBar {
                         val spec = if (item is WidgetItem) item.spec else (item as? Shortcut)?.owl?.let(engine.specs::app)
                         if (spec != null) EditAction(stringResource(R.string.home_edit)) { edit(spec) }
-                        if (spec != null && runtime.voice.canTalk) VoiceEditAction { editByVoice(spec) }
+                        if (spec != null && recognizer.value && runtime.voice.voiceAgents.isNotEmpty()) VoiceEditAction { editByVoice(spec) }
                         if (spec != null && !engine.isAgentWidget(spec)) {
                             EditAction(stringResource(R.string.home_share)) {
                                 state.editing = null
