@@ -628,9 +628,10 @@ class VoiceSession(
             runCatching {
                 p.inputStream.bufferedReader().forEachLine { line ->
                     trace('<', line)
+                    val ev = AgentLink.parse(line) ?: return@forEachLine
                     main.post {
                         if (process === p) {
-                            runCatching { events(read(l, line)) }.onFailure { Log.w(TAG, "couldn't handle the agent's line", it) }
+                            runCatching { events(read(l, ev)) }.onFailure { Log.w(TAG, "couldn't handle the agent's line", it) }
                         }
                     }
                 }
@@ -652,9 +653,9 @@ class VoiceSession(
 
     private fun read(
         l: AgentLink,
-        line: String,
+        ev: JSONObject,
     ): List<LinkEvent> =
-        runCatching { l.read(line) }.getOrElse {
+        runCatching { l.read(ev) }.getOrElse {
             Log.w(TAG, "couldn't read the agent's line", it)
             emptyList()
         }

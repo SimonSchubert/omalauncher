@@ -1,5 +1,6 @@
 package dev.omalauncher.voice
 
+import androidx.annotation.MainThread
 import dev.omalauncher.linux.Proot
 import dev.omalauncher.linux.shellQuote
 import dev.omalauncher.widgets.WidgetEngine
@@ -80,11 +81,18 @@ abstract class AgentLink(
         answer: String?,
     ) {}
 
-    abstract fun read(line: String): List<LinkEvent>
+    fun read(line: String): List<LinkEvent> = parse(line)?.let(::read).orEmpty()
+
+    @MainThread
+    abstract fun read(ev: JSONObject): List<LinkEvent>
 
     open val foldsPrompts = false
 
     open val instructed = false
+
+    companion object {
+        fun parse(line: String): JSONObject? = runCatching { JSONObject(line) }.getOrNull()
+    }
 }
 
 const val VOICE_PROMPT =
@@ -177,8 +185,7 @@ class ClaudeLink(
 
     private fun respond(response: JSONObject) = send(json("type" to "control_response", "response" to response))
 
-    override fun read(line: String): List<LinkEvent> {
-        val ev = runCatching { JSONObject(line) }.getOrNull() ?: return emptyList()
+    override fun read(ev: JSONObject): List<LinkEvent> {
         val out = ArrayList<LinkEvent>()
         ev.optString("session_id").takeIf { it.isNotEmpty() && it != session }?.let {
             session = it
@@ -281,8 +288,7 @@ abstract class RpcLink(
         startTurn(queue.removeFirst())
     }
 
-    final override fun read(line: String): List<LinkEvent> {
-        val ev = runCatching { JSONObject(line) }.getOrNull() ?: return emptyList()
+    final override fun read(ev: JSONObject): List<LinkEvent> {
         val method = ev.optString("method")
         if (method.isEmpty() && ev.has("id")) {
             val then = calls.remove(ev.optInt("id")) ?: return emptyList()
@@ -761,8 +767,7 @@ class PiLink(
         write(command.put("id", id).toString())
     }
 
-    override fun read(line: String): List<LinkEvent> {
-        val ev = runCatching { JSONObject(line) }.getOrNull() ?: return emptyList()
+    override fun read(ev: JSONObject): List<LinkEvent> {
         return when (ev.optString("type")) {
             "response" -> calls.remove(ev.optString("id"))?.invoke(ev) ?: emptyList()
             "message_update" -> {

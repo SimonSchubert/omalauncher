@@ -4,6 +4,8 @@ import android.Manifest
 import android.content.ClipboardManager
 import android.content.Intent
 import android.graphics.BitmapFactory
+import dev.omalauncher.graphics.decodeForScreen
+import java.io.File
 import android.net.ConnectivityManager
 import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -40,7 +42,6 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -97,6 +98,7 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -280,26 +282,6 @@ fun VoiceScreen(
     LaunchedEffect(session.approvals.firstOrNull()) { if (session.approvals.isNotEmpty()) haptics.performHapticFeedback(HapticFeedbackType.LongPress) }
 
     val agentName = session.agent?.name ?: "agent"
-    val busy = session.busy
-    val now by produceState(System.currentTimeMillis(), busy) {
-        while (busy) {
-            value = System.currentTimeMillis()
-            delay(1000)
-        }
-    }
-    val elapsed = if (session.busy && session.since > 0) ((now - session.since) / 1000).let { "%d:%02d".format(it / 60, it % 60) } else ""
-    val status =
-        when {
-            speech.listening && speech.preparing -> stringResource(R.string.voice_listening_preparing)
-            speech.listening -> stringResource(if (session.busy) R.string.voice_listening_working else R.string.voice_listening)
-            session.phase == Phase.Starting -> stringResource(R.string.voice_starting)
-            session.approvals.isNotEmpty() -> stringResource(if (session.approvals.first().choices != null) R.string.voice_needs_answer else R.string.voice_needs_ok, elapsed)
-            session.busy -> stringResource(R.string.voice_working, elapsed)
-            typing -> ""
-            speaker.speaking -> stringResource(R.string.voice_tap_over)
-            else -> stringResource(R.string.voice_tap)
-        }
-
     val items = {
         buildList {
             if (speech.listening && speech.text.isNotBlank()) add(VoiceSession.Entry(HEARING, speech.text))
@@ -311,6 +293,7 @@ fun VoiceScreen(
         derivedStateOf { (speech.listening && speech.text.isNotBlank()) || session.reply.isNotBlank() || session.transcript.isNotEmpty() }
     }
     val bitmaps = remember(session) { HashMap<String, ImageBitmap>() }
+    val viewed = remember(session) { HashMap<String, ImageBitmap>() }
     val installing = session.installing
     val linux by runtime.bootstrap.state.collectAsState()
     val ready = session.agent != null && installing == null && (canHear || typing)
@@ -447,7 +430,7 @@ fun VoiceScreen(
                     ) {
                         Orb(session = session, speech = speech, speaker = speaker, pressed = pressed, modifier = Modifier.size(orb))
                         Box(Modifier.height(CAPTION).offset(y = -orb * 0.1f), contentAlignment = Alignment.TopCenter) {
-                            BasicText(status, Modifier.wrapContentWidth(unbounded = true), style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small, textAlign = TextAlign.Center), maxLines = 1, softWrap = false)
+                            VoiceStatus(session, speech, speaker, typing, Modifier.wrapContentWidth(unbounded = true))
                         }
                     }
                 }
@@ -455,19 +438,7 @@ fun VoiceScreen(
 
             if (ready) {
                 Column(Modifier.fillMaxWidth().onSizeChanged { bottomHeight = it.height }) {
-                    if (session.busy && session.approvals.isEmpty()) {
-                        val steps = session.steps
-                        Column(Modifier.fillMaxWidth().clickable { showSteps = !showSteps }.padding(horizontal = 16.dp, vertical = 6.dp)) {
-                            if (showSteps) {
-                                for (s in steps.dropLast(1).takeLast(6)) BasicText("  " + s.trim(), style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                            }
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                BasicText("● ", style = Mono.copy(color = yellow))
-                                BasicText(steps.lastOrNull()?.trim() ?: stringResource(R.string.voice_thinking), Modifier.weight(1f), style = Mono.copy(color = Palette.foreground, fontSize = TextSize.Small), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                                if (steps.size > 1) BasicText(pluralStringResource(R.plurals.voice_steps, steps.size, steps.size), style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small))
-                            }
-                        }
-                    }
+                    if (session.busy && session.approvals.isEmpty()) StepsStrip(session, showSteps, yellow) { showSteps = !showSteps }
                     val trouble = session.notice ?: speech.error
                     val silent = if (!typing) speaker.problem else null
                     (trouble ?: silent)?.let { BasicText(it, Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp), style = Mono.copy(color = if (trouble != null) Palette.red else Palette.muted, fontSize = TextSize.Small)) }
@@ -620,12 +591,62 @@ fun VoiceScreen(
             }
         }
 
-        viewing?.let { path -> ImageViewer(path) { viewing = null } }
+        viewing?.let { path -> ImageViewer(path, viewed) { viewing = null } }
         if (tuning) {
             VoiceSettings(session, speaker) {
                 tuning = false
                 speaker.stop()
             }
+        }
+    }
+}
+
+@Composable
+private fun VoiceStatus(
+    session: VoiceSession,
+    speech: Speech,
+    speaker: Speaker,
+    typing: Boolean,
+    modifier: Modifier,
+) {
+    val busy = session.busy
+    val now by produceState(System.currentTimeMillis(), busy) {
+        while (busy) {
+            value = System.currentTimeMillis()
+            delay(1000)
+        }
+    }
+    val elapsed = if (session.busy && session.since > 0) ((now - session.since) / 1000).let { "%d:%02d".format(it / 60, it % 60) } else ""
+    val status =
+        when {
+            speech.listening && speech.preparing -> stringResource(R.string.voice_listening_preparing)
+            speech.listening -> stringResource(if (session.busy) R.string.voice_listening_working else R.string.voice_listening)
+            session.phase == Phase.Starting -> stringResource(R.string.voice_starting)
+            session.approvals.isNotEmpty() -> stringResource(if (session.approvals.first().choices != null) R.string.voice_needs_answer else R.string.voice_needs_ok, elapsed)
+            session.busy -> stringResource(R.string.voice_working, elapsed)
+            typing -> ""
+            speaker.speaking -> stringResource(R.string.voice_tap_over)
+            else -> stringResource(R.string.voice_tap)
+        }
+    BasicText(status, modifier, style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small, textAlign = TextAlign.Center), maxLines = 1, softWrap = false)
+}
+
+@Composable
+private fun StepsStrip(
+    session: VoiceSession,
+    showSteps: Boolean,
+    yellow: Color,
+    onToggle: () -> Unit,
+) {
+    val steps = session.steps
+    Column(Modifier.fillMaxWidth().clickable(onClick = onToggle).padding(horizontal = 16.dp, vertical = 6.dp)) {
+        if (showSteps) {
+            for (s in steps.dropLast(1).takeLast(6)) BasicText("  " + s.trim(), style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small), maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            BasicText("● ", style = Mono.copy(color = yellow))
+            BasicText(steps.lastOrNull()?.trim() ?: stringResource(R.string.voice_thinking), Modifier.weight(1f), style = Mono.copy(color = Palette.foreground, fontSize = TextSize.Small), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            if (steps.size > 1) BasicText(pluralStringResource(R.plurals.voice_steps, steps.size, steps.size), style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small))
         }
     }
 }
@@ -1167,83 +1188,123 @@ private fun Orb(
     val press by animateFloatAsState(if (pressed) 1f else 0f, spring(dampingRatio = 0.55f, stiffness = Spring.StiffnessMedium), label = "press")
     val loops = if (working || speaking || waiting || speech.listening) orbLoops() else null
     val shape = remember { Path() }
-    Canvas(modifier.graphicsLayer { (size.value * (1f - 0.07f * press) * (1f + 0.045f * kick.value)).let { scaleX = it; scaleY = it } }) {
-        val loud = level.value
-        val turn = loops?.turn?.value ?: 0f
-        val breath = loops?.breath?.value ?: 0f
-        val ripple = loops?.ripple?.value ?: 0f
-        val drift = loops?.drift?.value ?: 0f
-        val fill = max(fill, 0.45f * press)
-        val c = Offset(this.size.width / 2, this.size.height / 2)
-        val r = min(this.size.width, this.size.height) / 2 - 10.dp.toPx()
-        // A radial gradient of radius ≤ 0 throws.
-        if (r <= 0f) return@Canvas
-        val swell = if (waiting) breath else 0f
-        val core = r * 0.72f * (1f + 0.035f * swell)
-        val warm = hue(color, -32f)
-        val cool = hue(color, 32f)
-        val glow = 0.06f + fill * (0.14f + 0.10f * swell + 0.16f * loud + 0.14f * kick.value) + 0.10f * press
-        drawCircle(
-            Brush.radialGradient(0f to color.copy(alpha = glow), 0.5f to lerp(color, cool, 0.5f).copy(alpha = glow), 1f to Color.Transparent, center = c, radius = r),
-            r, c,
-        )
-        if (speech.listening) {
-            for (k in 0..1) {
-                val p = (ripple + k * 0.5f) % 1f
-                val a = 6.75f * p * p * (1f - p) * (0.25f + 0.55f * loud)
-                drawCircle(color.copy(alpha = a), r - (r - core) * p, c, style = Stroke(1.5.dp.toPx()))
+    val warm = remember(color) { hue(color, -32f) }
+    val cool = remember(color) { hue(color, 32f) }
+    val drawing =
+        Modifier.drawWithCache {
+            val c = Offset(this.size.width / 2, this.size.height / 2)
+            val r = min(this.size.width, this.size.height) / 2 - 10.dp.toPx()
+            // A radial gradient of radius ≤ 0 throws.
+            if (r <= 0f) return@drawWithCache onDrawBehind {}
+            val brushes = OrbBrushes(color, warm, cool, accent, c, r)
+            onDrawBehind {
+                val loud = level.value
+                val turn = loops?.turn?.value ?: 0f
+                val breath = loops?.breath?.value ?: 0f
+                val ripple = loops?.ripple?.value ?: 0f
+                val drift = loops?.drift?.value ?: 0f
+                val fill = max(fill, 0.45f * press)
+                val swell = if (waiting) breath else 0f
+                val core = r * 0.72f * (1f + 0.035f * swell)
+                val glow = 0.06f + fill * (0.14f + 0.10f * swell + 0.16f * loud + 0.14f * kick.value) + 0.10f * press
+                drawCircle(brushes.glow, r, c, alpha = glow)
+                if (speech.listening) {
+                    for (k in 0..1) {
+                        val p = (ripple + k * 0.5f) % 1f
+                        val a = 6.75f * p * p * (1f - p) * (0.25f + 0.55f * loud)
+                        drawCircle(color.copy(alpha = a), r - (r - core) * p, c, style = Stroke(1.5.dp.toPx()))
+                    }
+                }
+                for (ring in pulses) {
+                    val p = ring.value
+                    drawCircle(color.copy(alpha = 0.6f * (1f - p) * (1f - p)), core + (r - core) * p, c, style = Stroke((2.5f - 1.5f * p).dp.toPx()))
+                }
+                val body = brushes.at(core)
+                if (fill > 0f) {
+                    val a = wobble + 0.04f * loud
+                    shape.blob(c, core * (1f + 0.6f * a), a * 1.4f, 2, drift * 2f, 3, drift)
+                    drawPath(shape, body.warmBlob, alpha = 0.55f * fill)
+                    shape.blob(c, core * (1f + 0.4f * a), a * 1.4f, 3, -drift, 2, drift * 3f)
+                    drawPath(shape, body.coolBlob, alpha = 0.55f * fill)
+                    shape.blob(c, core, a, 3, drift * 2f, 5, drift)
+                    drawPath(shape, body.surface, alpha = fill)
+                    // A clip to a path isn't anti-aliased on every GPU.
+                    drawPath(shape, body.spot, alpha = fill)
+                    drawPath(shape, Color.White.copy(alpha = 0.14f), alpha = fill, style = Stroke(1.dp.toPx()))
+                }
+                if (fill < 1f) {
+                    drawCircle(color.copy(alpha = 0.05f * (1f - fill)), core, c)
+                    drawCircle(body.rim, core, c, alpha = 1f - fill, style = Stroke(1.5.dp.toPx()))
+                }
+                if (working) {
+                    val ring = r * 0.9f
+                    rotate(turn, c) {
+                        drawArc(
+                            brushes.sweep,
+                            15f, 255f, false, Offset(c.x - ring, c.y - ring), Size(ring * 2, ring * 2),
+                            style = Stroke(2.5.dp.toPx(), cap = StrokeCap.Round),
+                        )
+                    }
+                }
             }
         }
-        for (ring in pulses) {
-            val p = ring.value
-            drawCircle(color.copy(alpha = 0.6f * (1f - p) * (1f - p)), core + (r - core) * p, c, style = Stroke((2.5f - 1.5f * p).dp.toPx()))
-        }
-        if (fill > 0f) {
-            val a = wobble + 0.04f * loud
-            shape.blob(c, core * (1f + 0.6f * a), a * 1.4f, 2, drift * 2f, 3, drift)
-            drawPath(shape, Brush.radialGradient(listOf(warm, warm.copy(alpha = 0f)), c, core * 1.15f), alpha = 0.55f * fill)
-            shape.blob(c, core * (1f + 0.4f * a), a * 1.4f, 3, -drift, 2, drift * 3f)
-            drawPath(shape, Brush.radialGradient(listOf(cool, cool.copy(alpha = 0f)), c, core * 1.15f), alpha = 0.55f * fill)
-            shape.blob(c, core, a, 3, drift * 2f, 5, drift)
-            drawPath(
-                shape,
-                Brush.linearGradient(
-                    listOf(lerp(warm, Color.White, 0.3f), color, lerp(cool, Color.Black, 0.25f)),
-                    Offset(c.x - core * 0.7f, c.y - core), Offset(c.x + core * 0.7f, c.y + core),
-                ),
-                alpha = fill,
+    Spacer(modifier.graphicsLayer { (size.value * (1f - 0.07f * press) * (1f + 0.045f * kick.value)).let { scaleX = it; scaleY = it } }.then(drawing))
+}
+
+private class OrbBrushes(
+    private val color: Color,
+    private val warm: Color,
+    private val cool: Color,
+    accent: Color,
+    private val c: Offset,
+    r: Float,
+) {
+    val glow = Brush.radialGradient(0f to color.copy(alpha = 1f), 0.5f to lerp(color, cool, 0.5f).copy(alpha = 1f), 1f to Color.Transparent, center = c, radius = r)
+    val sweep = Brush.sweepGradient(0f to accent.copy(alpha = 0f), 0.04f to accent.copy(alpha = 0f), 0.72f to accent, 0.75f to accent, center = c)
+    private var core = Float.NaN
+    lateinit var warmBlob: Brush
+        private set
+    lateinit var coolBlob: Brush
+        private set
+    lateinit var surface: Brush
+        private set
+    lateinit var spot: Brush
+        private set
+    lateinit var rim: Brush
+        private set
+
+    fun at(core: Float): OrbBrushes {
+        if (core == this.core) return this
+        this.core = core
+        warmBlob = Brush.radialGradient(listOf(warm, warm.copy(alpha = 0f)), c, core * 1.15f)
+        coolBlob = Brush.radialGradient(listOf(cool, cool.copy(alpha = 0f)), c, core * 1.15f)
+        surface =
+            Brush.linearGradient(
+                listOf(lerp(warm, Color.White, 0.3f), color, lerp(cool, Color.Black, 0.25f)),
+                Offset(c.x - core * 0.7f, c.y - core), Offset(c.x + core * 0.7f, c.y + core),
             )
-            // A clip to a path isn't anti-aliased on every GPU.
-            val spot = Offset(c.x - core * 0.3f, c.y - core * 0.45f)
-            drawPath(shape, Brush.radialGradient(listOf(Color.White.copy(alpha = 0.24f), Color.White.copy(alpha = 0f)), spot, core * 0.9f), alpha = fill)
-            drawPath(shape, Color.White.copy(alpha = 0.14f), alpha = fill, style = Stroke(1.dp.toPx()))
-        }
-        if (fill < 1f) {
-            drawCircle(color.copy(alpha = 0.05f * (1f - fill)), core, c)
-            drawCircle(
-                Brush.linearGradient(listOf(lerp(color, Color.White, 0.25f), color.copy(alpha = 0.45f)), Offset(c.x, c.y - core), Offset(c.x, c.y + core)),
-                core, c, alpha = 1f - fill, style = Stroke(1.5.dp.toPx()),
-            )
-        }
-        if (working) {
-            val ring = r * 0.9f
-            rotate(turn, c) {
-                drawArc(
-                    Brush.sweepGradient(0f to accent.copy(alpha = 0f), 0.04f to accent.copy(alpha = 0f), 0.72f to accent, 0.75f to accent, center = c),
-                    15f, 255f, false, Offset(c.x - ring, c.y - ring), Size(ring * 2, ring * 2),
-                    style = Stroke(2.5.dp.toPx(), cap = StrokeCap.Round),
-                )
-            }
-        }
+        spot = Brush.radialGradient(listOf(Color.White.copy(alpha = 0.24f), Color.White.copy(alpha = 0f)), Offset(c.x - core * 0.3f, c.y - core * 0.45f), core * 0.9f)
+        rim = Brush.linearGradient(listOf(lerp(color, Color.White, 0.25f), color.copy(alpha = 0.45f)), Offset(c.x, c.y - core), Offset(c.x, c.y + core))
+        return this
     }
 }
 
 @Composable
 private fun ImageViewer(
     path: String,
+    last: MutableMap<String, ImageBitmap>,
     onClose: () -> Unit,
 ) {
-    val bitmap = rememberBitmap(path, 2000)
+    val context = LocalContext.current
+    val bitmap by produceState(last[path], path) {
+        if (value != null) return@produceState
+        value =
+            withContext(Dispatchers.IO) { runCatching { decodeForScreen(File(path), context)?.asImageBitmap() }.getOrNull() }
+                ?.also {
+                    last.clear()
+                    last[path] = it
+                }
+    }
     var scale by remember { mutableFloatStateOf(1f) }
     var pan by remember { mutableStateOf(Offset.Zero) }
     Box(
