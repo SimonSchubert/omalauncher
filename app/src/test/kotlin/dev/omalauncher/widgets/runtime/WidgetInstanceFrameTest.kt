@@ -46,10 +46,10 @@ class WidgetInstanceFrameTest {
 
         override suspend fun stream(
             command: String,
-            onLine: (String) -> Unit,
+            onLine: suspend (String) -> Unit,
         ) = error("no stream")
 
-        override fun android(name: String): Value = error("no android")
+        override suspend fun android(name: String): Value = error("no android")
 
         override fun act(
             name: String,

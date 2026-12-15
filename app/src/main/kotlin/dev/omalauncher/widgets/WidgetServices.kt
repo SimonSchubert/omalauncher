@@ -21,6 +21,7 @@ import android.os.StatFs
 import android.view.Display
 import android.view.HapticFeedbackConstants
 import android.view.View
+import androidx.annotation.WorkerThread
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.snapshotFlow
@@ -211,16 +212,16 @@ class WidgetServices(
 
     override suspend fun stream(
         command: String,
-        onLine: (String) -> Unit,
+        onLine: suspend (String) -> Unit,
     ) = streams.collect(command, onLine)
 
-    override fun android(name: String): Value =
+    override suspend fun android(name: String): Value =
         when (name) {
             "battery" -> battery(context)
-            "power" -> power()
+            "power" -> withContext(Dispatchers.IO) { power() }
             "device" -> device()
             "system" -> system()
-            "network" -> network()
+            "network" -> withContext(Dispatchers.IO) { network() }
             "media" -> media.value()
             "notifications" -> notifications.value()
             "volume" -> volume.value()
@@ -259,7 +260,7 @@ class WidgetServices(
             "apps" -> snapshotFlow { apps() }.flowOn(Dispatchers.Default)
             "agents" -> snapshotFlow { agents() }
             "recent" -> snapshotFlow { recent() }
-            "strip" -> snapshotFlow { strip() }
+            "strip" -> snapshotFlow { strip() }.flowOn(Dispatchers.Default)
             "modifiers" -> snapshotFlow { modifiers() }
             "drawer" -> runtime.bootstrap.state.map(::linuxWord).distinctUntilChanged().flatMapLatest { snapshotFlow { drawer() } }
                 .conflate()
@@ -271,7 +272,7 @@ class WidgetServices(
             "battery" ->
                 callbackFlow {
                     // The broadcast is sticky: registering delivers the current state at once.
-                    val receiver = context.registerNotExported(IntentFilter(Intent.ACTION_BATTERY_CHANGED)) { trySend(battery(context)) }
+                    val receiver = context.registerNotExported(IntentFilter(Intent.ACTION_BATTERY_CHANGED)) { trySend(battery(it)) }
                     awaitClose { context.unregisterReceiver(receiver) }
                 }.distinctUntilChanged()
             else -> null
@@ -377,6 +378,7 @@ class WidgetServices(
     }
 
     /** Android counts the bytes for every app, with no permission needed; a phone that doesn't keep a counter answers -1. */
+    @WorkerThread
     private fun network(): Value {
         fun bytes(v: Long) = if (v == TrafficStats.UNSUPPORTED.toLong()) Null else Num(v.toDouble())
         return Obj(
@@ -390,47 +392,55 @@ class WidgetServices(
         )
     }
 
-    private fun system(): Value {
+    private suspend fun system(): Value {
+        val hardware = withContext(Dispatchers.IO) { hardware() }
+        return Obj(
+            hardware +
+                mapOf(
+                    "theme" to (runtime.themes.current?.title?.let(::Str) ?: Null),
+                    "apps" to Num(runtime.androidApps.apps.size.toDouble()),
+                ),
+        )
+    }
+
+    @WorkerThread
+    private fun hardware(): Map<String, Value> {
         val memory = ActivityManager.MemoryInfo().also { context.getSystemService(ActivityManager::class.java).getMemoryInfo(it) }
         val data = StatFs(Environment.getDataDirectory().path)
         val display = context.getSystemService(DisplayManager::class.java).getDisplay(Display.DEFAULT_DISPLAY)
         val mode = display?.mode
         fun num(v: Long) = Num(v.toDouble())
-        return Obj(
-            mapOf(
-                "kernel" to Str(System.getProperty("os.version").orEmpty()),
-                "uptime" to num(SystemClock.elapsedRealtime() / 1000),
-                "memory" to Obj(mapOf("total" to num(memory.totalMem), "used" to num(memory.totalMem - memory.availMem), "available" to num(memory.availMem))),
-                "storage" to Obj(mapOf("total" to num(data.totalBytes), "used" to num(data.totalBytes - data.availableBytes), "free" to num(data.availableBytes))),
-                "cpu" to
-                    Obj(
-                        mapOf(
-                            "soc" to Str(if (Build.VERSION.SDK_INT >= 31) Build.SOC_MODEL.takeUnless { it == Build.UNKNOWN }.orEmpty() else ""),
-                            "maker" to Str(if (Build.VERSION.SDK_INT >= 31) Build.SOC_MANUFACTURER.takeUnless { it == Build.UNKNOWN }.orEmpty() else ""),
-                            "hardware" to Str(Build.HARDWARE),
-                            "cores" to num(java.lang.Runtime.getRuntime().availableProcessors().toLong()),
-                            "abi" to Str(Build.SUPPORTED_ABIS.firstOrNull().orEmpty()),
-                            "maxMhz" to (maxFreq?.let { num(it / 1000) } ?: Null),
-                        ),
+        return mapOf(
+            "kernel" to Str(System.getProperty("os.version").orEmpty()),
+            "uptime" to num(SystemClock.elapsedRealtime() / 1000),
+            "memory" to Obj(mapOf("total" to num(memory.totalMem), "used" to num(memory.totalMem - memory.availMem), "available" to num(memory.availMem))),
+            "storage" to Obj(mapOf("total" to num(data.totalBytes), "used" to num(data.totalBytes - data.availableBytes), "free" to num(data.availableBytes))),
+            "cpu" to
+                Obj(
+                    mapOf(
+                        "soc" to Str(if (Build.VERSION.SDK_INT >= 31) Build.SOC_MODEL.takeUnless { it == Build.UNKNOWN }.orEmpty() else ""),
+                        "maker" to Str(if (Build.VERSION.SDK_INT >= 31) Build.SOC_MANUFACTURER.takeUnless { it == Build.UNKNOWN }.orEmpty() else ""),
+                        "hardware" to Str(Build.HARDWARE),
+                        "cores" to num(java.lang.Runtime.getRuntime().availableProcessors().toLong()),
+                        "abi" to Str(Build.SUPPORTED_ABIS.firstOrNull().orEmpty()),
+                        "maxMhz" to (maxFreq?.let { num(it / 1000) } ?: Null),
                     ),
-                "display" to
-                    Obj(
-                        mapOf(
-                            "width" to (mode?.let { num(it.physicalWidth.toLong()) } ?: Null),
-                            "height" to (mode?.let { num(it.physicalHeight.toLong()) } ?: Null),
-                            "hz" to (mode?.let { Num(Math.round(it.refreshRate).toDouble()) } ?: Null),
-                            "dpi" to num(context.resources.displayMetrics.densityDpi.toLong()),
-                        ),
+                ),
+            "display" to
+                Obj(
+                    mapOf(
+                        "width" to (mode?.let { num(it.physicalWidth.toLong()) } ?: Null),
+                        "height" to (mode?.let { num(it.physicalHeight.toLong()) } ?: Null),
+                        "hz" to (mode?.let { Num(Math.round(it.refreshRate).toDouble()) } ?: Null),
+                        "dpi" to num(context.resources.displayMetrics.densityDpi.toLong()),
                     ),
-                "build" to Str(Build.DISPLAY),
-                "codename" to Str(Build.DEVICE),
-                "patch" to Str(Build.VERSION.SECURITY_PATCH),
-                "locale" to Str(java.util.Locale.getDefault().toLanguageTag()),
-                "timezone" to Str(java.util.TimeZone.getDefault().id),
-                "launcher" to Str(BuildConfig.VERSION_NAME),
-                "theme" to (runtime.themes.current?.title?.let(::Str) ?: Null),
-                "apps" to num(runtime.androidApps.apps.size.toLong()),
-            ),
+                ),
+            "build" to Str(Build.DISPLAY),
+            "codename" to Str(Build.DEVICE),
+            "patch" to Str(Build.VERSION.SECURITY_PATCH),
+            "locale" to Str(java.util.Locale.getDefault().toLanguageTag()),
+            "timezone" to Str(java.util.TimeZone.getDefault().id),
+            "launcher" to Str(BuildConfig.VERSION_NAME),
         )
     }
 
@@ -548,6 +558,7 @@ class WidgetServices(
     }
 
     /** Android sends no broadcast when the battery's current changes, and phones disagree on its units and sign. */
+    @WorkerThread
     private fun power(): Value {
         val manager = context.getSystemService(BatteryManager::class.java)
         val intent = context.registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
