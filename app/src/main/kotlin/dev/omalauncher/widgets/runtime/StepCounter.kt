@@ -16,6 +16,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.core.content.edit
+import dev.omalauncher.system.declares
 import dev.omalauncher.system.hasPermission
 import dev.omalauncher.widgets.lang.Null
 import dev.omalauncher.widgets.lang.Num
@@ -37,7 +38,7 @@ class StepCounter(
     private val context: Context,
 ) {
     private val manager = context.getSystemService(SensorManager::class.java)
-    private val sensor: Sensor? = manager?.getDefaultSensor(Sensor.TYPE_STEP_COUNTER)
+    private val sensor: Sensor? = manager?.takeIf { context.declares(Manifest.permission.ACTIVITY_RECOGNITION) }?.getDefaultSensor(Sensor.TYPE_STEP_COUNTER)
     private val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
     private val boot = runCatching { Settings.Global.getInt(context.contentResolver, Settings.Global.BOOT_COUNT) }.getOrDefault(StepDay.UNKNOWN_BOOT)
 
@@ -77,7 +78,7 @@ class StepCounter(
 
     fun request() {
         recheck()
-        if (granted) return
+        if (granted || sensor == null) return
         ask?.invoke { recheck() }
     }
 

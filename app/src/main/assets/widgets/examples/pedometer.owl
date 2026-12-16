@@ -11,7 +11,7 @@ widget "pedometer" {
   let goals = [4000, 6000, 8000, 10000, 12000]
 
   if !s.available {
-    Text { text: "this phone has no step counter"; style: small }
+    Text { text: "no step counter here"; style: small }
   } else if !s.granted {
     Column {
       justify: center

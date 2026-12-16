@@ -16,8 +16,6 @@
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <!-- Widgets' android.calendar, only after a tap on calendar("request"). -->
     <uses-permission android:name="android.permission.READ_CALENDAR" />
-    <!-- Widgets' android.steps, only after a tap on steps("request"); the step counter counts only while an app listens. -->
-    <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" />
     <!-- Widgets' android.calls (a phone app's contacts, and calling back), only after a tap on calls("request"). The
          call log is read by the foss build only: src/foss/AndroidManifest.xml. -->
     <uses-permission android:name="android.permission.READ_CONTACTS" />

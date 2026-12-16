@@ -124,13 +124,17 @@ fun PermissionsScreen(
                     askCalendar,
                     appDetails,
                 ),
-                Permission(
-                    R.string.permissions_steps,
-                    stringResource(R.string.permissions_steps_uses),
-                    context.hasPermission(Manifest.permission.ACTIVITY_RECOGNITION),
-                    askSteps,
-                    appDetails,
-                ),
+                if (context.declares(Manifest.permission.ACTIVITY_RECOGNITION)) {
+                    Permission(
+                        R.string.permissions_steps,
+                        stringResource(R.string.permissions_steps_uses),
+                        context.hasPermission(Manifest.permission.ACTIVITY_RECOGNITION),
+                        askSteps,
+                        appDetails,
+                    )
+                } else {
+                    null
+                },
                 if (context.declares(Manifest.permission.READ_CALL_LOG)) {
                     Permission(
                         R.string.permissions_call_log,

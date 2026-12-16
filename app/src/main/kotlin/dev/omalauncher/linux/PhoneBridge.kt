@@ -170,8 +170,8 @@ class PhoneBridge(
         steps.recheck()
         val v = steps.now() as Obj
         return when {
+            v.fields["available"] != bool(true) -> Answer.Error("no step counter: this phone has none, or this is the launcher from Google Play")
             v.fields["granted"] != bool(true) -> Answer.Denied(NOT_ALLOWED.format("physical activity"))
-            v.fields["available"] != bool(true) -> Answer.Error("this phone has no step counter")
             v.fields["since"] == Null -> Answer.Error("no steps counted yet; the launcher counts from when it was allowed")
             else -> Answer.Ok(v.without("granted", "available"))
         }
