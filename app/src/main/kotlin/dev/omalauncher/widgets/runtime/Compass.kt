@@ -6,8 +6,6 @@ import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
 import android.hardware.SensorManager
 import android.hardware.display.DisplayManager
-import android.os.Handler
-import android.os.Looper
 import android.view.Display
 import android.view.Surface
 import androidx.annotation.MainThread
@@ -65,9 +63,8 @@ class Compass(
                         accuracy: Int,
                     ) = Unit
                 }
-            val handler = Handler(Looper.getMainLooper())
-            manager.registerListener(listener, rotation, SensorManager.SENSOR_DELAY_UI, handler)
-            manager.registerListener(listener, magnet, SensorManager.SENSOR_DELAY_UI, handler)
+            manager.registerListener(listener, rotation, SensorManager.SENSOR_DELAY_UI, SensorThread.handler)
+            manager.registerListener(listener, magnet, SensorManager.SENSOR_DELAY_UI, SensorThread.handler)
             awaitClose { manager.unregisterListener(listener) }
         }.conflate().distinctUntilChanged()
     }

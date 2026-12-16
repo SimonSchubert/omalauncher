@@ -1551,6 +1551,17 @@ class LangTest {
         assertTrue(compileError(src.replace("owl: 21", "owl: 20")).contains("android.motion needs owl 21"))
     }
 
+    @Test fun motionSpinNeedsItsLevel() {
+        val read = "widget {\n meta { owl: 32 }\n source m = android.motion\n Text { text: \"\${m.spin}\" } }"
+        assertTrue(compileError(read).contains("android.motion.spin needs owl 33"))
+        Compiler.compile(read.replace("owl: 32", "owl: 33"))
+        val watched = "widget {\n meta { owl: 32 }\n source m = android.motion\n state n = 0\n on m { if value.spin > 90 { n = n + 1 } }\n Text { text: \"\$n\" } }"
+        assertTrue(compileError(watched).contains("android.motion.spin needs owl 33"))
+        assertTrue(compileError(watched.replace("on m {", "on m.spin {").replace("value.spin", "value")).contains("android.motion.spin needs owl 33"))
+        Compiler.compile("widget {\n meta { owl: 32 }\n source m = android.motion\n state n = 0\n state spin = 0\n on m.roll { n = n + 1 }\n on n { spin = value }\n Text { text: \"\${m.roll} \$spin\" } }")
+        Compiler.compile("widget {\n meta { owl: 32 }\n state m = { spin: 1 }\n Text { text: \"\${m.spin}\" } }")
+    }
+
     @Test fun androidCompassAndSteps() {
         val src = "widget {\n meta { owl: 33 }\n source c = android.compass\n source s = android.steps\n Text { text: s.granted ? \"\${s.today} \${c.heading}\" : \"allow\"; onTap: steps(\"request\") } }"
         val p = Compiler.compile(src)

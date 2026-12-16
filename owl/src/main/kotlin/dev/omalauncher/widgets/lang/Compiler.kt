@@ -213,6 +213,8 @@ class Compiler private constructor(
 
     private var needs: Triple<Int, String, Int>? = null
 
+    private var watched: String? = null
+
     private fun since(
         feature: String,
         pos: Int,
@@ -1002,7 +1004,29 @@ class Compiler private constructor(
                 null
             }
         val dictation = d.kind == "on" && (d.expr as? Expr.Member)?.let { m -> m.name == "final" && (m.e as? Expr.Name)?.name in speechSources } == true
-        return Trigger(TriggerKind.of(d.kind), expr, handler(Handler(d.kind, d.stmts, d.pos), root, TRIGGER_PARAMS[d.kind].orEmpty()), d.pos, d.first, dictation, each)
+        watched = if (d.kind == "on") androidSource(d.expr, root) else null
+        val action =
+            try {
+                handler(Handler(d.kind, d.stmts, d.pos), root, TRIGGER_PARAMS[d.kind].orEmpty())
+            } finally {
+                watched = null
+            }
+        return Trigger(TriggerKind.of(d.kind), expr, action, d.pos, d.first, dictation, each)
+    }
+
+    private fun androidSource(
+        e: Expr,
+        s: Scope,
+    ): String? {
+        val name = (e as? Expr.Name)?.name ?: return null
+        var scope: Scope? = s
+        while (scope != null) {
+            val here = scope
+            if (name in here.names.subList(0, here.visible)) return watched.takeIf { here.parent === root && here.names.take(2) == TRIGGER_PARAMS["on"] }
+            scope = here.parent
+        }
+        val source = ast.body.decls.firstOrNull { it is Decl.Source && it.name == name } as Decl.Source? ?: return null
+        return (source.expr as? Expr.Member)?.takeIf { (it.e as? Expr.Name)?.name == "android" }?.let { "android.${it.name}" }
     }
 
     private val speechSources by lazy { androidSources("speech") }
@@ -1769,6 +1793,7 @@ class Compiler private constructor(
                     val n = (text(e.name, e.pos) as Expr.Lambda).params.size
                     fail("str.${e.name} takes $n value${if (n == 1) "" else "s"}: str.${e.name}(…)", e.pos)
                 }
+                androidSource(e.e, s)?.let { since("$it.${e.name}", e.pos) }
                 val o = ex(e.e, s)
                 fold(listOf(o)) { env -> Builtins.member(o(env), e.name) }
             }

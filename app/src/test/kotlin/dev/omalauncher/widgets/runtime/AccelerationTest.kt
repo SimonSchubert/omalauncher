@@ -5,6 +5,7 @@ import dev.omalauncher.widgets.lang.Num
 import dev.omalauncher.widgets.lang.Obj
 import dev.omalauncher.widgets.lang.TRUE
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class AccelerationTest {
@@ -27,10 +28,34 @@ class AccelerationTest {
 
     @Test fun gravityIsTakenOutOfTheAccelerometer() {
         val g = Acceleration.Gravity()
-        repeat(100) { g.add(0.0, 9.81, 0.0) }
-        val last = g.add(5.0, 9.81, 0.0)
+        var ns = 0L
+        repeat(100) { g.add(ns, 0.0, 9.81, 0.0).also { ns += 20_000_000 } }
+        val last = g.add(ns, 5.0, 9.81, 0.0)
         assertEquals(0.5, last[0], 0.01)
         assertEquals(9.81, last[1], 0.01)
+    }
+
+    @Test fun gravityFollowsATurnAsFastAtAnySensorRate() {
+        fun afterTurn(hz: Int): Double {
+            val g = Acceleration.Gravity()
+            val step = 1_000_000_000L / hz
+            var ns = 0L
+            repeat(hz) { g.add(ns, 0.0, 9.81, 0.0).also { ns += step } }
+            var x = 0.0
+            repeat(hz / 5) { x = g.add(ns, 9.81, 0.0, 0.0)[0].also { ns += step } }
+            return x
+        }
+        val slow = afterTurn(25)
+        val fast = afterTurn(200)
+        assertEquals(slow, fast, 0.6)
+        assertTrue(fast > 6.0)
+    }
+
+    @Test fun gravityStartsOverAfterAGap() {
+        val g = Acceleration.Gravity()
+        g.add(0, 0.0, 9.81, 0.0)
+        g.add(20_000_000, 0.0, 9.81, 0.0)
+        assertEquals(9.81, g.add(2_000_000_000, 9.81, 0.0, 0.0)[0], 0.001)
     }
 
     @Test fun shakingBackAndForthCountsOnce() {

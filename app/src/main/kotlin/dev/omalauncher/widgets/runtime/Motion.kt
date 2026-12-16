@@ -6,8 +6,6 @@ import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
 import android.hardware.SensorManager
 import android.hardware.display.DisplayManager
-import android.os.Handler
-import android.os.Looper
 import android.view.Display
 import android.view.Surface
 import androidx.annotation.MainThread
@@ -70,7 +68,7 @@ class Motion(
                         accuracy: Int,
                     ) = Unit
                 }
-            manager.registerListener(listener, sensor, SensorManager.SENSOR_DELAY_GAME, Handler(Looper.getMainLooper()))
+            manager.registerListener(listener, sensor, SensorManager.SENSOR_DELAY_GAME, SensorThread.handler)
             awaitClose { manager.unregisterListener(listener) }
         }.conflate().distinctUntilChanged()
     }

@@ -145,7 +145,7 @@ internal val SINCE =
         listOf("screenRadius", RADIUS_SCREEN).associateWith { 31 } +
         listOf("pickImage", PICK_INTO_STATE).associateWith { 31 } +
         mapOf(STORE_ACTION to 32, WALLPAPER_FILE to 32) +
-        listOf("android.acceleration", "android.environment", "android.compass", "android.steps", "steps").associateWith { 33 }
+        listOf("android.acceleration", "android.environment", "android.compass", "android.steps", "steps", "android.motion.spin").associateWith { 33 }
 
 const val STORE_APP = "launcher:store"
 

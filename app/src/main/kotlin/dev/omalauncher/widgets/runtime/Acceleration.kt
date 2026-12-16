@@ -6,8 +6,6 @@ import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
 import android.hardware.SensorManager
 import android.hardware.display.DisplayManager
-import android.os.Handler
-import android.os.Looper
 import android.view.Display
 import android.view.Surface
 import androidx.annotation.MainThread
@@ -42,7 +40,7 @@ class Acceleration(
         if (manager == null || sensor == null) return flowOf(value(false, 0.0, 0.0, 0.0, 0))
         return callbackFlow {
             val gravity = if (sensor.type == Sensor.TYPE_ACCELEROMETER) Gravity() else null
-            shakes.restart()
+            SensorThread.handler.post { shakes.restart() }
             val listener =
                 object : SensorEventListener {
                     override fun onSensorChanged(event: SensorEvent) {
@@ -51,7 +49,7 @@ class Acceleration(
                         var y = v[1].toDouble()
                         var z = v[2].toDouble()
                         if (gravity != null) {
-                            val g = gravity.add(x, y, z)
+                            val g = gravity.add(event.timestamp, x, y, z)
                             x -= g[0]
                             y -= g[1]
                             z -= g[2]
@@ -66,24 +64,30 @@ class Acceleration(
                         accuracy: Int,
                     ) = Unit
                 }
-            manager.registerListener(listener, sensor, SensorManager.SENSOR_DELAY_GAME, Handler(Looper.getMainLooper()))
+            manager.registerListener(listener, sensor, SensorManager.SENSOR_DELAY_GAME, SensorThread.handler)
             awaitClose { manager.unregisterListener(listener) }
         }.conflate().distinctUntilChanged()
     }
 
     class Gravity {
         private var g: DoubleArray? = null
+        private var lastNs = 0L
 
         fun add(
+            ns: Long,
             x: Double,
             y: Double,
             z: Double,
         ): DoubleArray {
-            val g = g ?: doubleArrayOf(x, y, z).also { g = it }
-            g[0] = SMOOTHING * g[0] + (1 - SMOOTHING) * x
-            g[1] = SMOOTHING * g[1] + (1 - SMOOTHING) * y
-            g[2] = SMOOTHING * g[2] + (1 - SMOOTHING) * z
-            return g
+            val dt = (ns - lastNs) / 1e9
+            lastNs = ns
+            val before = g
+            if (before == null || dt <= 0 || dt > MAX_GAP_S) return doubleArrayOf(x, y, z).also { g = it }
+            val keep = GRAVITY_SECONDS / (GRAVITY_SECONDS + dt)
+            before[0] = keep * before[0] + (1 - keep) * x
+            before[1] = keep * before[1] + (1 - keep) * y
+            before[2] = keep * before[2] + (1 - keep) * z
+            return before
         }
     }
 
@@ -123,7 +127,8 @@ class Acceleration(
         const val SHAKE_JOLTS = 3
         const val SHAKE_WINDOW_MS = 1000L
         const val SHAKE_QUIET_MS = 1000L
-        private const val SMOOTHING = 0.9
+        private const val GRAVITY_SECONDS = 0.18
+        private const val MAX_GAP_S = 0.5
 
         fun onScreen(
             x: Double,
