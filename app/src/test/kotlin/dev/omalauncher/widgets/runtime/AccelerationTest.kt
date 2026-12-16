@@ -50,6 +50,23 @@ class AccelerationTest {
         assertEquals(2, s.count)
     }
 
+    @Test fun theCountKeepsGrowingWhenReadingStartsAgain() {
+        val s = Acceleration.Shakes()
+        var t = 0L
+        fun shake() =
+            repeat(3) {
+                s.add(t, 20.0)
+                s.add(t + 20, 1.0)
+                t += 40
+            }
+        shake()
+        s.add(t, 20.0)
+        s.restart()
+        t += 10_000
+        shake()
+        assertEquals(2, s.count)
+    }
+
     @Test fun oneBumpOrSlowJoltsAreNoShake() {
         val s = Acceleration.Shakes()
         s.add(0, 30.0)

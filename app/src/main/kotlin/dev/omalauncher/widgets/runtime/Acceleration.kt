@@ -34,13 +34,15 @@ class Acceleration(
     private val sensor: Sensor? =
         manager?.let { m -> listOf(Sensor.TYPE_LINEAR_ACCELERATION, Sensor.TYPE_ACCELEROMETER).firstNotNullOfOrNull { m.getDefaultSensor(it) } }
 
+    private val shakes = Shakes()
+
     fun updates(): Flow<Value> {
         val manager = manager
         val sensor = sensor
         if (manager == null || sensor == null) return flowOf(value(false, 0.0, 0.0, 0.0, 0))
         return callbackFlow {
             val gravity = if (sensor.type == Sensor.TYPE_ACCELEROMETER) Gravity() else null
-            val shakes = Shakes()
+            shakes.restart()
             val listener =
                 object : SensorEventListener {
                     override fun onSensorChanged(event: SensorEvent) {
@@ -91,6 +93,12 @@ class Acceleration(
         private val jolts = ArrayDeque<Long>()
         private var above = false
         private var quietUntil = 0L
+
+        fun restart() {
+            jolts.clear()
+            above = false
+            quietUntil = 0L
+        }
 
         fun add(
             ms: Long,

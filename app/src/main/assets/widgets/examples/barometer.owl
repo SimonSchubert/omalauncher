@@ -1,0 +1,39 @@
+widget "barometer" {
+  size: 3x2
+  minSize: 3x2
+
+  meta { owl: 33; description: "Air pressure and how it moved in the last three hours, with the light, temperature and humidity where the phone has those sensors."; version: "1.0"; license: "MIT"; category: "system" }
+
+  // The phone's environment sensors, read on the phone while the tile shows. Each is null without its sensor.
+  source e = android.environment
+  source now = clock every 10m
+
+  // A reading every 10 minutes, kept across restarts: the last 3 hours.
+  state history = [] persist
+  on now first {
+    if e.pressure != null {
+      let next = history + [e.pressure]
+      history = drop(next, max(0, len(next) - 18))
+    }
+  }
+
+  let trend = len(history) > 1 ? history[len(history) - 1] - history[0] : 0
+
+  if e.pressure == null && e.light == null && e.temp == null && e.humidity == null {
+    Text { text: "this phone has no environment sensors"; style: small }
+  } else {
+    Column {
+      gap: 2
+      Text { text: "air"; style: muted }
+      if e.pressure != null {
+        Text { text: "${fmtNum(e.pressure, 1)} hPa"; style: title }
+        // Falling pressure often brings weather; rising, clearing.
+        Text { text: abs(trend) < 1 ? "steady" : trend < 0 ? "falling ${fmtNum(-trend, 1)}" : "rising ${fmtNum(trend, 1)}"; style: small }
+      }
+      Text {
+        text: join([e.light != null ? "${fmtNum(e.light)} lx" : null, e.temp != null ? "${e.temp}°C" : null, e.humidity != null ? "${e.humidity}%" : null].filter(x => x != null), " · ")
+        style: small
+      }
+    }
+  }
+}

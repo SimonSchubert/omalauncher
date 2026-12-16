@@ -48,7 +48,10 @@ class StepCounter(
     private val listener =
         object : SensorEventListener {
             override fun onSensorChanged(event: SensorEvent) {
-                val next = StepDay.next(day, event.values[0].toLong(), System.currentTimeMillis(), SystemClock.elapsedRealtime(), ZoneId.systemDefault())
+                val elapsedMs = SystemClock.elapsedRealtime()
+                val stepElapsedMs = (event.timestamp / 1_000_000).coerceIn(0, elapsedMs)
+                val nowMs = System.currentTimeMillis()
+                val next = StepDay.next(day, event.values[0].toLong(), nowMs - (elapsedMs - stepElapsedMs), nowMs, stepElapsedMs, ZoneId.systemDefault())
                 day = next
                 next.save(prefs)
             }
@@ -165,12 +168,13 @@ data class StepDay(
         fun next(
             before: StepDay?,
             counter: Long,
+            stepMs: Long,
             nowMs: Long,
             uptimeMs: Long,
             zone: ZoneId,
         ): StepDay {
-            val today = epochDay(nowMs, zone)
-            if (before == null) return StepDay(today, counter, counter, nowMs / 1000, uptimeMs)
+            if (before == null) return StepDay(epochDay(nowMs, zone), counter, counter, nowMs / 1000, uptimeMs)
+            val today = maxOf(epochDay(stepMs, zone), before.day)
             val restarted = counter < before.last || uptimeMs < before.uptimeMs
             val last = if (restarted) 0L else before.last
             val base = if (restarted) before.base - before.last else before.base

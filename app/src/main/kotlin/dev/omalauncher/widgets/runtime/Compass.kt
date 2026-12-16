@@ -57,7 +57,7 @@ class Compass(
                             SensorManager.getRotationMatrixFromVector(matrix, v)
                             heading = heading(DoubleArray(9) { matrix[it].toDouble() }, display?.rotation ?: Surface.ROTATION_0) ?: heading
                         }
-                        if (heading != null) trySend(value(heading, accuracy, field))
+                        if (heading != null && field != null) trySend(value(heading, accuracy, field))
                     }
 
                     override fun onAccuracyChanged(

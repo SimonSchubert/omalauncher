@@ -1568,7 +1568,7 @@ class LangTest {
     }
 
     @Test fun androidAccelerationAndEnvironment() {
-        val src = "widget {\n meta { owl: 33 }\n source a = android.acceleration\n source e = android.environment\n state n = 0\n on a { if value.shakes > old.shakes { n = n + 1 } }\n Text { text: \"\${n} \${e.pressure ?? \"-\"}\" } }"
+        val src = "widget {\n meta { owl: 33 }\n source a = android.acceleration\n source e = android.environment\n state n = 0\n on a.shakes { n = n + 1 }\n Text { text: \"\${n} \${e.pressure ?? \"-\"}\" } }"
         val p = Compiler.compile(src)
         assertEquals(listOf("android.acceleration", "android.environment"), p.globals.filterIsInstance<Global.Source>().map { it.kind })
         assertTrue(!p.needsLinux)
