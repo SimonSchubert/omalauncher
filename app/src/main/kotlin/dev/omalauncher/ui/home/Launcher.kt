@@ -431,7 +431,7 @@ private fun Band(
 }
 
 @Composable
-private fun Modifier.placedWhile(shown: () -> Boolean): Modifier {
+internal fun Modifier.placedWhile(shown: () -> Boolean): Modifier {
     val kept = remember { arrayOfNulls<Constraints>(1) }
     return layout { measurable, constraints ->
         val show = shown()

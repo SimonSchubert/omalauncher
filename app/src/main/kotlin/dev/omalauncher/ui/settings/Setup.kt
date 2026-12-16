@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -450,6 +451,7 @@ internal fun ThemeStrip(
     onBrowse: (() -> Unit)? = null,
     pickOnFocus: Boolean = false,
     pickedFocus: FocusRequester? = null,
+    listState: LazyListState? = null,
 ) {
     RescanThemes(themes)
     val list = themes.choices
@@ -467,7 +469,7 @@ internal fun ThemeStrip(
         val start = list.indexOfFirst { it.name == themes.picked }.coerceAtLeast(0)
         LazyRow(
             Modifier.bleed(gutter),
-            state = rememberLazyListState(initialFirstVisibleItemIndex = start),
+            state = listState ?: rememberLazyListState(initialFirstVisibleItemIndex = start),
             contentPadding = PaddingValues(horizontal = gutter),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
