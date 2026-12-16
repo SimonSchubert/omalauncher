@@ -59,6 +59,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.ui.graphics.ColorFilter
 import dev.omalauncher.apps.AndroidApp
 import dev.omalauncher.apps.AndroidShortcut
+import dev.omalauncher.apps.ShortcutMenu
 import dev.omalauncher.Runtime
 import dev.omalauncher.linux.LinuxApp
 import dev.omalauncher.widgets.lang.STORE_APP
