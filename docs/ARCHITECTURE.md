@@ -135,6 +135,16 @@ a device with a release build before changing one.
   of its own so does everything around it. One that doesn't is kept in an
   offscreen layer, so its pixels are computed again only when what it draws
   from changes.
+- **A `path` that moved** (`KeptPath`, `widgets/render/Canvas.kt`) is drawn
+  under a skew of a millionth (`SKEW_PAST_SKIA_MASK_CACHE`). Skia draws an
+  antialiased path it can't fill on the GPU, such as a concave shape or a
+  thick stroke, from a mask it rasterizes on the CPU. Under a matrix that keeps
+  axes aligned it caches that mask in a texture of the path's exact size, so a
+  path that moves every frame made a new GPU image each time: the fish pond
+  made about 45 a frame, a third of the render thread's time. Skewed, the mask
+  comes from Skia's pool of textures. Each draw of a `path` op keeps its own
+  `Path`, built again only when its points change, so one that stays put keeps
+  its cached mask.
 - **The store's list** (`StoreList`, `ui/store/StoreScreen.kt`) takes what's
   installed and what has updates from `derivedStateOf`. Asking
   `installedVersion` for each entry while composing checks files on disk with
