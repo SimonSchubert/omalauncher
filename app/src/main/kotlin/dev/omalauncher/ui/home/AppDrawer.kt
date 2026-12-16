@@ -156,7 +156,6 @@ internal class AppHandlers(
     val removeOwl: (WidgetSpec) -> Unit,
 )
 
-/** What `android.drawer` and `android.recent` call its kind. */
 internal val AppHit.kind: String
     get() =
         when (this) {
@@ -192,7 +191,6 @@ internal fun AppHit.actionWords(voice: Boolean = true): List<String> =
         is AppHit.Store -> listOf("pin")
     }
 
-/** A word the app's menu doesn't offer does nothing: widgets call this through `appAction(...)`. */
 internal fun AppHit.act(
     word: String,
     handlers: AppHandlers,
