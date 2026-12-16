@@ -47,7 +47,9 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
@@ -116,6 +118,7 @@ import dev.omalauncher.ui.Glyph
 import dev.omalauncher.ui.HomeGap
 import dev.omalauncher.theme.LauncherStyle
 import dev.omalauncher.ui.LeftToRight
+import dev.omalauncher.ui.LocalTileOpacity
 import dev.omalauncher.ui.TextAlignEnd
 import dev.omalauncher.ui.Mono
 import dev.omalauncher.ui.OverlayPanel
@@ -159,6 +162,7 @@ fun StyleScreen(
     val linux by runtime.bootstrap.state.collectAsState()
     OverlayPanel(stringResource(R.string.style_title), onDismiss, scrollsUnderBars = true) {
         val style = runtime.style
+        val draggedOpacity = remember { mutableStateOf<Double?>(null) }
         LazyColumn(contentPadding = LocalPanelScrollEnd.current) {
             item {
                 ThemeSection(
@@ -189,15 +193,15 @@ fun StyleScreen(
             item { Flag(R.string.style_unfolded, R.string.style_unfolded_own, R.string.style_unfolded_pages, style, Style.UNFOLDED_LAYOUT) }
             if (style.style[Style.UNFOLDED_LAYOUT]) item { CountOption(R.string.style_unfolded_columns, Style.UNFOLDED_COLUMNS, style) }
             item { NumberOption(R.string.style_corners, Corners.entries.map { it.label to it.scale.toDouble() }, Style.CORNER_SCALE, style) }
-            item { HomePreview(runtime) }
+            item { HomePreview(runtime, draggedOpacity.value) }
             // Like Hyprland's gaps_in, gaps_out and border_size; the colors are in style.toml.
             item { Heading(R.string.style_widgets) }
             item { Stepper(R.string.style_gaps_in, style, Style.GAPS_IN) }
             item { Stepper(R.string.style_gaps_out, style, Style.GAPS_OUT) }
             item { Stepper(R.string.style_border_width, style, Style.TILE_BORDER_WIDTH) }
-            item { NumberSlider(R.string.style_opacity, style, Style.TILE_OPACITY) }
+            item { NumberSlider(R.string.style_opacity, style, Style.TILE_OPACITY, draggedOpacity) }
             item { Flag(R.string.style_frosted_glass, R.string.style_on, R.string.style_off, style, Style.TILE_FROST) }
-            item { WidgetPreview() }
+            item { WidgetPreview(draggedOpacity.value) }
             item { Heading(R.string.style_screens) }
             item { Flag(R.string.style_screens_frame, R.string.style_screens_wrap, R.string.style_screens_inset, style, Style.SCREEN_WRAP) }
             if (!style.style[Style.SCREEN_WRAP]) item { Stepper(R.string.style_gaps_out, style, Style.SCREEN_GAPS_OUT) }
@@ -525,12 +529,15 @@ private fun TerminalPreview(
 }
 
 @Composable
-private fun HomePreview(runtime: Runtime) {
+private fun HomePreview(
+    runtime: Runtime,
+    opacity: Double?,
+) {
     val columns = runtime.style.style[Style.COLUMNS]
     val apps by remember(columns) { derivedStateOf { familiarApps(runtime, columns + 4) } }
     val mono = LauncherStyle.monochromeIcons
     val bare = LauncherStyle.bareAppIcons
-    PreviewScreen {
+    PreviewScreen(opacity) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(HomeGap)) {
             for (i in 0 until columns) {
                 val app = apps.getOrNull(i)
@@ -600,8 +607,8 @@ private fun PreviewIcon(
 }
 
 @Composable
-private fun WidgetPreview() {
-    PreviewScreen {
+private fun WidgetPreview(opacity: Double?) {
+    PreviewScreen(opacity) {
         Box(Modifier.fillMaxWidth().height(40.dp).tile())
         Row(Modifier.fillMaxWidth().height(40.dp), horizontalArrangement = Arrangement.spacedBy(HomeGap)) {
             Box(Modifier.weight(1f).fillMaxHeight().tile())
@@ -611,18 +618,23 @@ private fun WidgetPreview() {
 }
 
 @Composable
-private fun PreviewScreen(content: @Composable ColumnScope.() -> Unit) {
+private fun PreviewScreen(
+    opacity: Double?,
+    content: @Composable ColumnScope.() -> Unit,
+) {
     Row(Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 4.dp)) {
         OptionLabel(stringResource(R.string.style_preview))
-        Column(
-            Modifier
-                .weight(1f)
-                .clip(LauncherStyle.shape(12.dp))
-                .background(Palette.surface)
-                .padding(EdgeGap),
-            verticalArrangement = Arrangement.spacedBy(HomeGap),
-            content = content,
-        )
+        CompositionLocalProvider(LocalTileOpacity provides opacity) {
+            Column(
+                Modifier
+                    .weight(1f)
+                    .clip(LauncherStyle.shape(12.dp))
+                    .background(Palette.surface)
+                    .padding(EdgeGap),
+                verticalArrangement = Arrangement.spacedBy(HomeGap),
+                content = content,
+            )
+        }
     }
 }
 
@@ -811,16 +823,21 @@ private fun NumberSlider(
     @StringRes label: Int,
     style: StyleStore,
     setting: Setting.Number,
+    dragged: MutableState<Double?>,
 ) {
-    val value = style.style[setting]
+    val value = dragged.value ?: style.style[setting]
     val range = setting.range
-    fun set(
+    fun at(
         x: Float,
         width: Int,
-    ) {
+    ): Double {
         val f = (x / width.coerceAtLeast(1)).coerceIn(0f, 1f)
-        val v = Math.round((range.start + f * (range.endInclusive - range.start)) * 100) / 100.0
-        style.update { it.with(setting, v) }
+        return Math.round((range.start + f * (range.endInclusive - range.start)) * 100) / 100.0
+    }
+
+    fun drop() {
+        dragged.value?.let { v -> style.update { it.with(setting, v) } }
+        dragged.value = null
     }
     val accent = Palette.accent
     val track = Palette.surface
@@ -836,11 +853,16 @@ private fun NumberSlider(
                     if (v == value) return@keyStepped false
                     style.update { it.with(setting, v) }
                     true
-                }.pointerInput(setting) { detectTapGestures { set(it.x, size.width) } }
+                }.pointerInput(setting) {
+                    detectTapGestures { tap ->
+                        val v = at(tap.x, size.width)
+                        style.update { it.with(setting, v) }
+                    }
+                }
                 .pointerInput(setting) {
-                    detectHorizontalDragGestures { change, _ ->
+                    detectHorizontalDragGestures(onDragEnd = ::drop, onDragCancel = ::drop) { change, _ ->
                         change.consume()
-                        set(change.position.x, size.width)
+                        dragged.value = at(change.position.x, size.width)
                     }
                 }.drawBehind {
                     val f = ((value - range.start) / (range.endInclusive - range.start)).toFloat().coerceIn(0f, 1f)
