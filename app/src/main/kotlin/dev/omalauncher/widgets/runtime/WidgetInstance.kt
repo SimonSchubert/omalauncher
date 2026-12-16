@@ -801,10 +801,10 @@ class WidgetInstance(
                     var lastWait = 0L
                     var due = true
                     while (isActive) {
-                        snapshotFlow { active() }.first { it }
+                        awaitTrue(active)
                         if (g.optional && !linux()) {
                             write(slot, Null)
-                            snapshotFlow { linux() }.first { it }
+                            awaitTrue(linux)
                             continue
                         }
                         val pushed =
@@ -894,6 +894,10 @@ class WidgetInstance(
                     }
                 }
         }
+    }
+
+    private suspend fun awaitTrue(condition: () -> Boolean) {
+        if (!condition()) snapshotFlow(condition).first { it }
     }
 
     private suspend fun untilPaused(
@@ -1031,7 +1035,7 @@ class WidgetInstance(
                         TriggerKind.EVERY -> {
                             val ms = (t.expr.const!!.num()!! * 1000).toLong().coerceAtLeast(1000)
                             while (isActive) {
-                                snapshotFlow { active() }.first { it }
+                                awaitTrue(active)
                                 delay(ms)
                                 if (active()) fire(i, t)
                             }
