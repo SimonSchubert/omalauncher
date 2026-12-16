@@ -103,4 +103,6 @@
     <string name="settings_minutes_ago">%1$d 分钟前</string>
     <string name="settings_hours_ago">%1$d 小时前</string>
     <string name="settings_days_ago">%1$d 天前</string>
+    <string name="permissions_steps">身体活动</string>
+    <string name="permissions_steps_uses">你今天的步数，来自计步器 · 步数小组件 · 智能体用 omalauncher steps</string>
 </resources>

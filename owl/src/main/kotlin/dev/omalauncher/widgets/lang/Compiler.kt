@@ -883,6 +883,8 @@ class Compiler private constructor(
                 if (e.name == "airpods") commands += AIRPODS_COMMAND
                 if (e.name == "motion") commands += "read how the phone is tilted while it shows"
                 if (e.name == "acceleration") commands += "read how the phone is moved and shaken while it shows"
+                if (e.name == "compass") commands += "read which way the phone points while it shows"
+                if (e.name == "steps") commands += "read how many steps you walked today, once you allow it"
                 if (e.name == "environment") commands += "read the phone's air pressure, light, temperature and humidity sensors while it shows"
                 Global.Source(d.name, "android.${e.name}", null, (every ?: 60.0).coerceAtLeast(1.0), false, 0)
             }

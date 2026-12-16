@@ -106,4 +106,6 @@
     <string name="settings_minutes_ago">%1$d мин назад</string>
     <string name="settings_hours_ago">%1$d ч назад</string>
     <string name="settings_days_ago">%1$d дн. назад</string>
+    <string name="permissions_steps">физическая активность</string>
+    <string name="permissions_steps_uses">ваши шаги за сегодня, со счётчика шагов · виджеты шагов · агенты через omalauncher steps</string>
 </resources>

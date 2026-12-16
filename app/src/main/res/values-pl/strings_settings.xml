@@ -122,4 +122,6 @@
     <string name="settings_minutes_ago">%1$d min temu</string>
     <string name="settings_hours_ago">%1$d godz. temu</string>
     <string name="settings_days_ago">%1$d d temu</string>
+    <string name="permissions_steps">aktywność fizyczna</string>
+    <string name="permissions_steps_uses">twoje dzisiejsze kroki z krokomierza · widżety kroków · agenci przez omalauncher steps</string>
 </resources>

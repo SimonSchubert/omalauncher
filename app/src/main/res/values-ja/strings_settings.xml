@@ -103,4 +103,6 @@
     <string name="settings_minutes_ago">%1$d 分前</string>
     <string name="settings_hours_ago">%1$d 時間前</string>
     <string name="settings_days_ago">%1$d 日前</string>
+    <string name="permissions_steps">身体活動</string>
+    <string name="permissions_steps_uses">今日の歩数（歩数計から） · 歩数ウィジェット · omalauncher steps を使うエージェント</string>
 </resources>

@@ -103,4 +103,6 @@
     <string name="settings_minutes_ago">%1$d 分鐘前</string>
     <string name="settings_hours_ago">%1$d 小時前</string>
     <string name="settings_days_ago">%1$d 天前</string>
+    <string name="permissions_steps">體能活動</string>
+    <string name="permissions_steps_uses">你今天的步數，來自計步器 · 步數小工具 · AI 代理用 omalauncher steps</string>
 </resources>

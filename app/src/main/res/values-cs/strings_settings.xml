@@ -102,4 +102,6 @@
     <string name="settings_minutes_ago">před %1$d min</string>
     <string name="settings_hours_ago">před %1$d h</string>
     <string name="settings_days_ago">před %1$d d</string>
+    <string name="permissions_steps">fyzická aktivita</string>
+    <string name="permissions_steps_uses">vaše dnešní kroky z krokoměru · widgety kroků · agenti přes omalauncher steps</string>
 </resources>

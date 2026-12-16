@@ -23,4 +23,6 @@
     <!-- Calls kept for android.calls stay on the phone (store/omalauncher.txt), and keeping them starts only on it. -->
     <exclude domain="file" path="voip-calls.json" />
     <exclude domain="sharedpref" path="calls.xml" />
+    <!-- Android's step counter counts from this phone's start, so the day's first count means nothing on another. -->
+    <exclude domain="sharedpref" path="steps.xml" />
 </full-backup-content>

@@ -119,4 +119,6 @@
     <string name="settings_minutes_ago">%1$d دقیقه پیش</string>
     <string name="settings_hours_ago">%1$d ساعت پیش</string>
     <string name="settings_days_ago">%1$d روز پیش</string>
+    <string name="permissions_steps">فعالیت بدنی</string>
+    <string name="permissions_steps_uses">قدم‌های امروز شما از گام‌شمار · ابزارک‌های قدم · عامل‌ها با ⁨omalauncher steps⁩</string>
 </resources>

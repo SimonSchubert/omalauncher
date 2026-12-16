@@ -99,6 +99,7 @@ import dev.omalauncher.widgets.runtime.battery
 import dev.omalauncher.widgets.runtime.AirPods
 import dev.omalauncher.widgets.runtime.Acceleration
 import dev.omalauncher.widgets.runtime.Alarm
+import dev.omalauncher.widgets.runtime.Compass
 import dev.omalauncher.widgets.runtime.Media
 import dev.omalauncher.widgets.runtime.Modes
 import dev.omalauncher.widgets.runtime.Motion
@@ -186,6 +187,7 @@ class WidgetServices(
     private val motion = Motion(context)
     private val acceleration = Acceleration(context)
     val surroundings = Surroundings(context)
+    private val compass = Compass(context)
     val airpods = AirPods(context, scope)
     val calls = PhoneCalls(context, media)
     val sms = PhoneSms(context)
@@ -258,6 +260,8 @@ class WidgetServices(
             "motion" -> motion.updates()
             "acceleration" -> acceleration.updates()
             "environment" -> surroundings.updates()
+            "compass" -> compass.updates()
+            "steps" -> runtime.steps.updates()
             "location" -> runtime.location.updates()
             "calendar" -> runtime.calendar.updates()
             "calls" -> calls.updates()
@@ -614,6 +618,7 @@ class WidgetServices(
             "latch" -> return runtime.keyboard.latch(arg, args.getOrNull(1).textOrNull())
             "pickImages" -> return runtime.keyboard.pickImages()
             "location" -> return runtime.location.request()
+            "steps" -> return runtime.steps.request()
             "calendar" ->
                 return when {
                     arg == "request" -> runtime.calendar.request()

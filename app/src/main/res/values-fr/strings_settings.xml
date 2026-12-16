@@ -105,4 +105,6 @@
     <string name="settings_minutes_ago">il y a %1$d min</string>
     <string name="settings_hours_ago">il y a %1$d h</string>
     <string name="settings_days_ago">il y a %1$d j</string>
+    <string name="permissions_steps">activité physique</string>
+    <string name="permissions_steps_uses">tes pas du jour, du podomètre · widgets de pas · agents avec omalauncher steps</string>
 </resources>

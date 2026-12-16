@@ -120,4 +120,6 @@
     <string name="settings_minutes_ago">%1$dm ago</string>
     <string name="settings_hours_ago">%1$dh ago</string>
     <string name="settings_days_ago">%1$dd ago</string>
+    <string name="permissions_steps">physical activity</string>
+    <string name="permissions_steps_uses">your steps today, from the step counter · step widgets · agents with omalauncher steps</string>
 </resources>
