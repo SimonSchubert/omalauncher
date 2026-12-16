@@ -40,15 +40,16 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.BasicText
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -157,70 +158,76 @@ fun StyleScreen(
     var removing by remember { mutableStateOf<OmarchyTheme?>(null) }
     val linux by runtime.bootstrap.state.collectAsState()
     OverlayPanel(stringResource(R.string.style_title), onDismiss, scrollsUnderBars = true) {
-        Column(Modifier.verticalScroll(rememberScrollState()).padding(LocalPanelScrollEnd.current)) {
-            ThemeSection(
-                store,
-                onBrowse = onBrowse,
-                onInstall = {
-                    store.clearInstallError()
-                    installOpen = true
-                },
-                onRemove = { removing = it },
-            )
-            store.current?.let { WallpaperSection(runtime, it, onAgent) }
-            Heading(R.string.style_home_screen)
-            val style = runtime.style
-            Flag(R.string.style_icons, R.string.style_monochrome, R.string.style_colored, style, Style.MONOCHROME_ICONS)
-            IconPackOption(style)
-            Flag(R.string.style_home_apps, R.string.style_boxed, R.string.style_icon_only, style, Style.APP_TILES)
-            Flag(R.string.style_recent_apps, R.string.style_shown, R.string.style_hidden, style, Style.RECENT_APPS)
-            if (style.style[Style.RECENT_APPS]) BarFileOption(runtime, onAgent, STRIP_TEXTS)
-            Flag(R.string.style_empty_page_left, R.string.style_shown, R.string.style_hidden, style, Style.EMPTY_PAGE_LEFT)
-            Flag(R.string.style_empty_page_right, R.string.style_shown, R.string.style_hidden, style, Style.EMPTY_PAGE_RIGHT)
-            Flag(R.string.style_parallax, R.string.style_on, R.string.style_off, style, Style.PARALLAX)
-            ChoiceOption(R.string.style_page_turn, listOf(R.string.style_page_turn_flat to "flat", R.string.style_page_turn_curl to "curl"), Style.PAGE_TURN, style)
-            Flag(R.string.style_app_animation, R.string.style_on, R.string.style_off, style, Style.APP_ANIMATION)
-            CountOption(R.string.style_columns, Style.COLUMNS, style)
-            Flag(R.string.style_pages, R.string.style_pages_one, R.string.style_pages_auto, style, Style.FORCE_SINGLE_PAGE)
-            Flag(R.string.style_cover_screen, R.string.style_cover_upright, R.string.style_cover_turned, style, Style.COVER_SCREEN)
-            Flag(R.string.style_unfolded, R.string.style_unfolded_own, R.string.style_unfolded_pages, style, Style.UNFOLDED_LAYOUT)
-            if (style.style[Style.UNFOLDED_LAYOUT]) CountOption(R.string.style_unfolded_columns, Style.UNFOLDED_COLUMNS, style)
-            NumberOption(R.string.style_corners, Corners.entries.map { it.label to it.scale.toDouble() }, Style.CORNER_SCALE, style)
-            HomePreview(runtime)
-            // Like Hyprland's gaps_in, gaps_out and border_size; the colors are in style.toml.
-            Heading(R.string.style_widgets)
-            Stepper(R.string.style_gaps_in, style, Style.GAPS_IN)
-            Stepper(R.string.style_gaps_out, style, Style.GAPS_OUT)
-            Stepper(R.string.style_border_width, style, Style.TILE_BORDER_WIDTH)
-            NumberSlider(R.string.style_opacity, style, Style.TILE_OPACITY)
-            Flag(R.string.style_frosted_glass, R.string.style_on, R.string.style_off, style, Style.TILE_FROST)
-            WidgetPreview()
-            Heading(R.string.style_screens)
-            Flag(R.string.style_screens_frame, R.string.style_screens_wrap, R.string.style_screens_inset, style, Style.SCREEN_WRAP)
-            if (!style.style[Style.SCREEN_WRAP]) Stepper(R.string.style_gaps_out, style, Style.SCREEN_GAPS_OUT)
-            Stepper(R.string.style_border_width, style, Style.SCREEN_BORDER_WIDTH)
-            // keybar.owl reads these as gapsOut and borderWidth.
-            Heading(R.string.style_keybar)
-            BarFileOption(runtime, onAgent, KEYBAR_TEXTS)
-            Stepper(R.string.style_gaps_out, style, Style.KEYBAR_GAPS_OUT)
-            Stepper(R.string.style_border_width, style, Style.KEYBAR_BORDER_WIDTH)
-            Heading(R.string.style_system_bars)
-            Flag(R.string.style_status_bar, R.string.style_shown, R.string.style_hidden, style, Style.STATUS_BAR_SHOWN)
-            Flag(R.string.style_bars_background, R.string.style_shown, R.string.style_hidden, style, Style.STATUS_BAR.framed, Style.NAVIGATION_BAR.framed)
-            Stepper(R.string.style_border_width, style, Style.STATUS_BAR.borderWidth, Style.NAVIGATION_BAR.borderWidth)
-            if (linux == LinuxState.Installed) {
-                Heading(R.string.style_launcher_widgets)
-                val fonts = listOf(Style.SYSTEM_FONT) + runtime.terminalFont.families
-                val systemFont = stringResource(R.string.style_system_font)
-                FontOption(fonts, style.style[Style.FONT], label = { if (it == Style.SYSTEM_FONT) systemFont else it }) { family ->
-                    style.update { it.with(Style.FONT, family) }
-                }
-                TerminalSection(runtime.terminalFont, runtime.launcherFont, style, runtime.agents.default?.name)
-                BasicText(
-                    stringResource(R.string.style_more_settings, "~/${StyleStore.GUEST_DIR}/defaults.toml"),
-                    Modifier.padding(top = 20.dp),
-                    style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small),
+        val style = runtime.style
+        LazyColumn(contentPadding = LocalPanelScrollEnd.current) {
+            item {
+                ThemeSection(
+                    store,
+                    onBrowse = onBrowse,
+                    onInstall = {
+                        store.clearInstallError()
+                        installOpen = true
+                    },
+                    onRemove = { removing = it },
                 )
+            }
+            store.current?.let { theme -> item { WallpaperSection(runtime, theme, onAgent) } }
+            item { Heading(R.string.style_home_screen) }
+            item { Flag(R.string.style_icons, R.string.style_monochrome, R.string.style_colored, style, Style.MONOCHROME_ICONS) }
+            item { IconPackOption(style) }
+            item { Flag(R.string.style_home_apps, R.string.style_boxed, R.string.style_icon_only, style, Style.APP_TILES) }
+            item { Flag(R.string.style_recent_apps, R.string.style_shown, R.string.style_hidden, style, Style.RECENT_APPS) }
+            if (style.style[Style.RECENT_APPS]) item { BarFileOption(runtime, onAgent, STRIP_TEXTS) }
+            item { Flag(R.string.style_empty_page_left, R.string.style_shown, R.string.style_hidden, style, Style.EMPTY_PAGE_LEFT) }
+            item { Flag(R.string.style_empty_page_right, R.string.style_shown, R.string.style_hidden, style, Style.EMPTY_PAGE_RIGHT) }
+            item { Flag(R.string.style_parallax, R.string.style_on, R.string.style_off, style, Style.PARALLAX) }
+            item { ChoiceOption(R.string.style_page_turn, listOf(R.string.style_page_turn_flat to "flat", R.string.style_page_turn_curl to "curl"), Style.PAGE_TURN, style) }
+            item { Flag(R.string.style_app_animation, R.string.style_on, R.string.style_off, style, Style.APP_ANIMATION) }
+            item { CountOption(R.string.style_columns, Style.COLUMNS, style) }
+            item { Flag(R.string.style_pages, R.string.style_pages_one, R.string.style_pages_auto, style, Style.FORCE_SINGLE_PAGE) }
+            item { Flag(R.string.style_cover_screen, R.string.style_cover_upright, R.string.style_cover_turned, style, Style.COVER_SCREEN) }
+            item { Flag(R.string.style_unfolded, R.string.style_unfolded_own, R.string.style_unfolded_pages, style, Style.UNFOLDED_LAYOUT) }
+            if (style.style[Style.UNFOLDED_LAYOUT]) item { CountOption(R.string.style_unfolded_columns, Style.UNFOLDED_COLUMNS, style) }
+            item { NumberOption(R.string.style_corners, Corners.entries.map { it.label to it.scale.toDouble() }, Style.CORNER_SCALE, style) }
+            item { HomePreview(runtime) }
+            // Like Hyprland's gaps_in, gaps_out and border_size; the colors are in style.toml.
+            item { Heading(R.string.style_widgets) }
+            item { Stepper(R.string.style_gaps_in, style, Style.GAPS_IN) }
+            item { Stepper(R.string.style_gaps_out, style, Style.GAPS_OUT) }
+            item { Stepper(R.string.style_border_width, style, Style.TILE_BORDER_WIDTH) }
+            item { NumberSlider(R.string.style_opacity, style, Style.TILE_OPACITY) }
+            item { Flag(R.string.style_frosted_glass, R.string.style_on, R.string.style_off, style, Style.TILE_FROST) }
+            item { WidgetPreview() }
+            item { Heading(R.string.style_screens) }
+            item { Flag(R.string.style_screens_frame, R.string.style_screens_wrap, R.string.style_screens_inset, style, Style.SCREEN_WRAP) }
+            if (!style.style[Style.SCREEN_WRAP]) item { Stepper(R.string.style_gaps_out, style, Style.SCREEN_GAPS_OUT) }
+            item { Stepper(R.string.style_border_width, style, Style.SCREEN_BORDER_WIDTH) }
+            // keybar.owl reads these as gapsOut and borderWidth.
+            item { Heading(R.string.style_keybar) }
+            item { BarFileOption(runtime, onAgent, KEYBAR_TEXTS) }
+            item { Stepper(R.string.style_gaps_out, style, Style.KEYBAR_GAPS_OUT) }
+            item { Stepper(R.string.style_border_width, style, Style.KEYBAR_BORDER_WIDTH) }
+            item { Heading(R.string.style_system_bars) }
+            item { Flag(R.string.style_status_bar, R.string.style_shown, R.string.style_hidden, style, Style.STATUS_BAR_SHOWN) }
+            item { Flag(R.string.style_bars_background, R.string.style_shown, R.string.style_hidden, style, Style.STATUS_BAR.framed, Style.NAVIGATION_BAR.framed) }
+            item { Stepper(R.string.style_border_width, style, Style.STATUS_BAR.borderWidth, Style.NAVIGATION_BAR.borderWidth) }
+            if (linux == LinuxState.Installed) {
+                item { Heading(R.string.style_launcher_widgets) }
+                item {
+                    val fonts = listOf(Style.SYSTEM_FONT) + runtime.terminalFont.families
+                    val systemFont = stringResource(R.string.style_system_font)
+                    FontOption(fonts, style.style[Style.FONT], label = { if (it == Style.SYSTEM_FONT) systemFont else it }) { family ->
+                        style.update { it.with(Style.FONT, family) }
+                    }
+                }
+                item { TerminalSection(runtime.terminalFont, runtime.launcherFont, style, runtime.agents.default?.name) }
+                item {
+                    BasicText(
+                        stringResource(R.string.style_more_settings, "~/${StyleStore.GUEST_DIR}/defaults.toml"),
+                        Modifier.padding(top = 20.dp),
+                        style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small),
+                    )
+                }
             }
         }
         if (installOpen) {
@@ -520,7 +527,7 @@ private fun TerminalPreview(
 @Composable
 private fun HomePreview(runtime: Runtime) {
     val columns = runtime.style.style[Style.COLUMNS]
-    val apps = familiarApps(runtime, columns + 4)
+    val apps by remember(columns) { derivedStateOf { familiarApps(runtime, columns + 4) } }
     val mono = LauncherStyle.monochromeIcons
     val bare = LauncherStyle.bareAppIcons
     PreviewScreen {
