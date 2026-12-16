@@ -100,4 +100,6 @@
     <string name="settings_minutes_ago">%1$d perce</string>
     <string name="settings_hours_ago">%1$d órája</string>
     <string name="settings_days_ago">%1$d napja</string>
+    <string name="permissions_steps">testmozgás</string>
+    <string name="permissions_steps_uses">a mai lépéseid a lépésszámlálóból · lépésszámláló-widgetek · ügynököknek az omalauncher steps paranccsal</string>
 </resources>

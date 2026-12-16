@@ -123,4 +123,6 @@
     <string name="settings_minutes_ago">منذ %1$d د</string>
     <string name="settings_hours_ago">منذ %1$d س</string>
     <string name="settings_days_ago">منذ %1$d ي</string>
+    <string name="permissions_steps">النشاط البدني</string>
+    <string name="permissions_steps_uses">خطواتك اليوم من عدّاد الخطوات · أدوات الخطوات · الوكلاء عبر omalauncher steps</string>
 </resources>

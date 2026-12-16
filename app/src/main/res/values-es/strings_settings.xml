@@ -105,4 +105,6 @@
     <string name="settings_minutes_ago">hace %1$d min</string>
     <string name="settings_hours_ago">hace %1$d h</string>
     <string name="settings_days_ago">hace %1$d d</string>
+    <string name="permissions_steps">actividad física</string>
+    <string name="permissions_steps_uses">tus pasos de hoy, del podómetro · widgets de pasos · agentes con omalauncher steps</string>
 </resources>

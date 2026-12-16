@@ -4,6 +4,7 @@ import android.app.Application
 import android.content.Context
 import android.content.res.Configuration
 import android.content.res.Resources
+import android.os.StrictMode
 import dev.omalauncher.system.AppLanguage
 import dev.omalauncher.widgets.lang.MeshKernels
 import dev.omalauncher.widgets.render.NativeMeshKernel
@@ -13,6 +14,9 @@ class App : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        if (BuildConfig.DEBUG) {
+            StrictMode.setThreadPolicy(StrictMode.ThreadPolicy.Builder().detectDiskReads().detectDiskWrites().detectCustomSlowCalls().penaltyLog().build())
+        }
         MeshKernels.kernel = NativeMeshKernel
     }
 

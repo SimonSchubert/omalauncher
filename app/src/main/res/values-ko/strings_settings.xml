@@ -119,4 +119,6 @@
     <string name="settings_minutes_ago">%1$d분 전</string>
     <string name="settings_hours_ago">%1$d시간 전</string>
     <string name="settings_days_ago">%1$d일 전</string>
+    <string name="permissions_steps">신체 활동</string>
+    <string name="permissions_steps_uses">오늘 걸음 수, 걸음 수 센서에서 · 걸음 수 위젯 · omalauncher steps를 사용하는 에이전트</string>
 </resources>

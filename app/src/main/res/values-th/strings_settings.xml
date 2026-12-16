@@ -99,4 +99,6 @@
     <string name="settings_minutes_ago">เมื่อ %1$d นาทีที่แล้ว</string>
     <string name="settings_hours_ago">เมื่อ %1$d ชม. ที่แล้ว</string>
     <string name="settings_days_ago">เมื่อ %1$d วันที่แล้ว</string>
+    <string name="permissions_steps">การเคลื่อนไหวร่างกาย</string>
+    <string name="permissions_steps_uses">จำนวนก้าววันนี้จากตัวนับก้าว · วิดเจ็ตนับก้าว · เอเจนต์ที่ใช้ omalauncher steps</string>
 </resources>

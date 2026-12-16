@@ -454,6 +454,31 @@ class VtTest {
         assertEquals(0, vt.write("x".encodeToByteArray()))
     }
 
+    @Test fun aLongWriteSplitInsideCharactersAndSequencesReadsWhole() {
+        val bytes = ByteArray(64 * 1024)
+        fun put(
+            at: Int,
+            s: String,
+        ) = s.encodeToByteArray().copyInto(bytes, at)
+        val k = 8 * 1024
+        put(k - 1, "é")
+        put(2 * k - 1, "é")
+        put(3 * k - 2, "\u001b[31mR")
+        put(4 * k - 2, "\u001b[31mR")
+        put(5 * k - 2, "\u001b[6n")
+        put(6 * k - 2, "\u001b[6n")
+        put(7 * k - 1, "日")
+        put(bytes.size - 1, "Z")
+        assertEquals(Vt.REPLIES, vt.write(bytes))
+        val s = screen()
+        assertEquals("ééRR日Z", s.row(0))
+        assertEquals(0xe9, s.codepoints[1])
+        assertEquals(0x65e5, s.codepoints[4])
+        assertEquals(s.fg[2], s.fg[4])
+        assertNotEquals(s.fg[0], s.fg[2])
+        assertEquals("\u001b[1;5R\u001b[1;5R", vt.replies()?.decodeToString())
+    }
+
     companion object {
         @BeforeClass
         @JvmStatic

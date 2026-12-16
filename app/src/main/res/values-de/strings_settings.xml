@@ -112,4 +112,6 @@
     <string name="settings_minutes_ago">vor %1$d min</string>
     <string name="settings_hours_ago">vor %1$d std</string>
     <string name="settings_days_ago">vor %1$d tg</string>
+    <string name="permissions_steps">körperliche aktivität</string>
+    <string name="permissions_steps_uses">deine schritte heute, vom schrittzähler · schritt-widgets · agenten mit omalauncher steps</string>
 </resources>

@@ -19,6 +19,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ImageBitmapConfig
+import androidx.compose.ui.graphics.Matrix
 import androidx.compose.ui.graphics.Paint
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.ShaderBrush
@@ -42,6 +43,7 @@ import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextMeasurer
@@ -93,7 +95,7 @@ private const val MAX_SOLIDS = 256
 
 private const val MAX_KEPT = 256
 
-private const val MAX_TEXT_LAYOUTS = 512
+private const val MAX_TEXT_LAYOUTS = 64
 
 private class InstanceTexts {
     var density = Float.NaN
@@ -107,8 +109,8 @@ private val instanceTexts = WeakHashMap<WidgetInstance, InstanceTexts>()
 
 private class Kept {
     val solids = HashMap<Int, SolidColor>()
-    val paths = IdentityHashMap<Value, Path>()
-    val closedPaths = IdentityHashMap<Value, Path>()
+    val paths = IdentityHashMap<WNode.Draw, OpPaths<Path>>()
+    var pass = 0L
     val palettes = IdentityHashMap<Obj, HashMap<Char, Brush?>>()
     var theme: Any? = null
 
@@ -127,6 +129,8 @@ private class Kept {
     val layerPaint by lazy { Paint() }
     val vertexPaint by lazy { android.graphics.Paint().apply { isFilterBitmap = true } }
 }
+
+private val SKEW_PAST_SKIA_MASK_CACHE = Matrix().apply { values[Matrix.SkewX] = 1e-6f }
 
 private class MeshPalette(
     val color: Int,
@@ -318,6 +322,8 @@ private class Painter(
 ) {
     private var scene: Scene3d? = null
 
+    private val pass = ++kept.pass
+
     private val at = FloatArray(3)
     private val turn = FloatArray(3)
     private val scale3 = FloatArray(3)
@@ -490,19 +496,59 @@ private class Painter(
     }
 
     private fun path(
+        n: WNode.Draw,
         points: Value,
         closed: Boolean,
-    ): Path? {
-        val paths = if (closed) kept.closedPaths else kept.paths
-        paths[points]?.let { return it }
-        val offsets = Builtins.iterable(points).mapNotNull(::point)
-        if (offsets.size < 2) return null
-        val path = Path()
-        offsets.forEachIndexed { i, o -> if (i == 0) path.moveTo(o.x, o.y) else path.lineTo(o.x, o.y) }
-        if (closed) path.close()
-        if (paths.size >= MAX_KEPT) paths.clear()
-        paths[points] = path
-        return path
+    ): KeptPath<Path>? {
+        val paths = kept.paths
+        val op =
+            paths[n] ?: OpPaths(MAX_KEPT) { Path() }.also {
+                if (paths.size >= MAX_KEPT) paths.clear()
+                paths[n] = it
+            }
+        val kp = op.next(pass)
+        if (kp.isFor(points, closed)) {
+            kp.unchanged()
+        } else {
+            val size = coords(points)
+            if (kp.take(points, closed, scratch, size)) {
+                val path = kp.path
+                val c = kp.coords
+                path.rewind()
+                if (size >= 4) {
+                    path.moveTo(c[0], c[1])
+                    for (k in 2 until size step 2) path.lineTo(c[k], c[k + 1])
+                    if (closed) path.close()
+                }
+            }
+        }
+        return kp.takeIf { it.size >= 4 }
+    }
+
+    private var scratch = FloatArray(32)
+
+    private fun coords(points: Value): Int {
+        var size = 0
+        for (v in Builtins.iterable(points)) {
+            val x: Float
+            val y: Float
+            when (v) {
+                is Lst -> {
+                    if (v.items.size < 2) continue
+                    x = f(v.items[0])
+                    y = f(v.items[1])
+                }
+                is Obj -> {
+                    x = f(v.fields["x"] ?: continue)
+                    y = f(v.fields["y"] ?: continue)
+                }
+                else -> continue
+            }
+            if (size + 2 > scratch.size) scratch = scratch.copyOf(scratch.size * 2)
+            scratch[size++] = x
+            scratch[size++] = y
+        }
+        return size
     }
 
     private fun textLayouts(n: WNode.Draw): TextLayouts<TextLayoutResult> {
@@ -714,11 +760,8 @@ private class Painter(
             }
             "line" -> drawLine(stroke ?: fill!!, Offset(v[0], v[1]), Offset(v[2], v[3]), width, cap, alpha = alpha)
             "path" -> {
-                val path = path(first, n.arg("closed", env)?.truthy == true) ?: return
-                for ((b, s) in styles) {
-                    if (s is Fill && "fill" !in n.named) continue
-                    drawPath(path, b, alpha = alpha, style = s)
-                }
+                val kp = path(n, first, n.arg("closed", env)?.truthy == true) ?: return
+                if (kp.moved) withTransform({ transform(SKEW_PAST_SKIA_MASK_CACHE) }) { drawPath(n, kp.path, styles) } else drawPath(n, kp.path, styles)
             }
             "sprite" -> {
                 val sprite = inst.sprite(first)
@@ -741,6 +784,17 @@ private class Painter(
                     drawRect(b, Offset(left, top), Size(snap(x + (col + sprite.runs[3 * i + 2]) * px) - left, snap(y + (row + 1) * px) - top), alpha = alpha)
                 }
             }
+        }
+    }
+
+    private fun DrawScope.drawPath(
+        n: WNode.Draw,
+        path: Path,
+        styles: List<Pair<Brush, DrawStyle>>,
+    ) {
+        for ((b, s) in styles) {
+            if (s is Fill && "fill" !in n.named) continue
+            drawPath(path, b, alpha = alpha, style = s)
         }
     }
 
@@ -873,13 +927,6 @@ private class Painter(
     ) = if (n.args.size > i) this[i] else 0f
 
     private fun snap(v: Float) = Math.round(v * density) / density
-
-    private fun point(v: Value): Offset? =
-        when (v) {
-            is Lst -> if (v.items.size >= 2) Offset(f(v.items[0]), f(v.items[1])) else null
-            is Obj -> Offset(f(v.fields["x"] ?: return null), f(v.fields["y"] ?: return null))
-            else -> null
-        }
 }
 
 private class Textures(

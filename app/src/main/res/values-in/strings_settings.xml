@@ -103,4 +103,6 @@
     <string name="settings_minutes_ago">%1$d mnt lalu</string>
     <string name="settings_hours_ago">%1$d jam lalu</string>
     <string name="settings_days_ago">%1$d hr lalu</string>
+    <string name="permissions_steps">aktivitas fisik</string>
+    <string name="permissions_steps_uses">langkahmu hari ini, dari penghitung langkah · widget langkah · agen dengan omalauncher steps</string>
 </resources>

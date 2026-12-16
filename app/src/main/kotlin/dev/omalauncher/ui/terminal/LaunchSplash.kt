@@ -1,6 +1,8 @@
 package dev.omalauncher.ui.terminal
 
+import android.graphics.BitmapShader
 import android.graphics.Paint
+import android.graphics.Shader
 import android.graphics.Typeface
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
@@ -36,9 +38,11 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.ColorUtils
+import androidx.core.graphics.createBitmap
 import dev.omalauncher.ui.Mono
 import dev.omalauncher.theme.Palette
 import kotlinx.coroutines.delay
+import kotlin.math.ceil
 import kotlin.math.min
 import kotlin.math.roundToInt
 import android.graphics.Canvas as NativeCanvas
@@ -75,6 +79,7 @@ internal fun SplashLoop(
         if (cellWidth < 1f) return@BoxWithConstraints
         val paint = remember(cellWidth) { cellPaint(cellWidth) }
         val cellHeight = paint.textSize * 1.2f
+        val glyphs = remember(paint) { ArtGlyphs(paint, cellWidth, cellHeight) }
         val art = rememberArt(kind, cellWidth, cellHeight, with(density) { maxWidth.toPx() }, with(density) { maxHeight.toPx() })
         val boxHeight = cellHeight * ROWS
         val lift = with(density) { STATUS_ROOM.toPx() } / 2
@@ -83,7 +88,7 @@ internal fun SplashLoop(
             val left = (size.width - cellWidth * art.cols) / 2
             val top = (size.height - cellHeight * art.rows) / 2 - artLift
             art.frame(time.value)
-            drawArt(drawContext.canvas.nativeCanvas, art, paint, left, top, cellWidth, cellHeight, ramp)
+            glyphs.draw(drawContext.canvas.nativeCanvas, art, left, top, ramp)
         }
         Status(
             name,
@@ -108,35 +113,90 @@ internal fun SplashThumbnail(
         if (cellWidth < 1f) return@BoxWithConstraints
         val paint = remember(cellWidth) { cellPaint(cellWidth) }
         val cellHeight = paint.textSize * 1.2f
+        val glyphs = remember(paint) { ArtGlyphs(paint, cellWidth, cellHeight) }
         val art = rememberArt(kind, cellWidth, cellHeight, with(density) { maxWidth.toPx() }, with(density) { maxHeight.toPx() })
         Canvas(Modifier.fillMaxSize()) {
             art.frame(tick / THUMB_FPS % THUMB_LOOP_S)
             val left = (size.width - cellWidth * art.cols) / 2
             val top = (size.height - cellHeight * art.rows) / 2
-            drawArt(drawContext.canvas.nativeCanvas, art, paint, left, top, cellWidth, cellHeight, ramp)
+            glyphs.draw(drawContext.canvas.nativeCanvas, art, left, top, ramp)
         }
     }
 }
 
-private fun drawArt(
-    canvas: NativeCanvas,
-    art: AsciiArt,
-    paint: Paint,
-    left: Float,
-    top: Float,
-    cellWidth: Float,
-    cellHeight: Float,
-    ramp: List<Int>,
+private class ArtGlyphs(
+    font: Paint,
+    private val cellWidth: Float,
+    private val cellHeight: Float,
 ) {
-    val baseline = cellHeight * 0.8f
-    for (i in art.chars.indices) {
-        if (art.chars[i] == ' ') continue
-        val x = i % art.cols
-        val y = i / art.cols
-        val px = left + x * cellWidth
-        val py = top + y * cellHeight + baseline
-        paint.color = gradient(ramp, art.light[i])
-        canvas.drawText(art.chars, i, 1, px, py, paint)
+    private val pad = ceil(cellHeight / 4).toInt()
+    private val slotW = ceil(cellWidth).toInt() + 2 * pad
+    private val slotH = ceil(cellHeight).toInt() + 2 * pad
+    private val bitmap = createBitmap(slotW * PER_ROW, slotH * ((LAST - FIRST) / PER_ROW + 1))
+    val paint = Paint().apply { isFilterBitmap = false }
+
+    private var verts = FloatArray(0)
+    private var texs = FloatArray(0)
+    private var colors = IntArray(0)
+
+    init {
+        val white = Paint(font).apply { color = android.graphics.Color.WHITE }
+        val canvas = NativeCanvas(bitmap)
+        val text = CharArray(1)
+        for (c in FIRST..LAST) {
+            text[0] = c
+            canvas.drawText(text, 0, 1, slotX(c) + pad.toFloat(), slotY(c) + pad + cellHeight * BASELINE, white)
+        }
+        paint.shader = BitmapShader(bitmap, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP)
+    }
+
+    private fun slotX(c: Char) = (c - FIRST) % PER_ROW * slotW
+
+    private fun slotY(c: Char) = (c - FIRST) / PER_ROW * slotH
+
+    fun draw(
+        canvas: NativeCanvas,
+        art: AsciiArt,
+        left: Float,
+        top: Float,
+        ramp: List<Int>,
+    ) {
+        val cells = art.chars.size
+        if (colors.size < cells * 6) {
+            verts = FloatArray(cells * 12)
+            texs = FloatArray(cells * 12)
+            colors = IntArray(cells * 6)
+        }
+        var quads = 0
+        for (i in art.chars.indices) {
+            val c = art.chars[i]
+            if (c == ' ') continue
+            val glyph = if (c in FIRST..LAST) c else '?'
+            val l = left + i % art.cols * cellWidth - pad
+            val t = top + i / art.cols * cellHeight - pad
+            val r = l + slotW
+            val b = t + slotH
+            val tl = slotX(glyph).toFloat()
+            val tt = slotY(glyph).toFloat()
+            val tr = tl + slotW
+            val tb = tt + slotH
+            val v = quads * 12
+            verts[v] = l; verts[v + 1] = t; verts[v + 2] = r; verts[v + 3] = t; verts[v + 4] = l; verts[v + 5] = b
+            verts[v + 6] = r; verts[v + 7] = t; verts[v + 8] = r; verts[v + 9] = b; verts[v + 10] = l; verts[v + 11] = b
+            texs[v] = tl; texs[v + 1] = tt; texs[v + 2] = tr; texs[v + 3] = tt; texs[v + 4] = tl; texs[v + 5] = tb
+            texs[v + 6] = tr; texs[v + 7] = tt; texs[v + 8] = tr; texs[v + 9] = tb; texs[v + 10] = tl; texs[v + 11] = tb
+            colors.fill(gradient(ramp, art.light[i]), quads * 6, quads * 6 + 6)
+            quads++
+        }
+        if (quads == 0) return
+        canvas.drawVertices(NativeCanvas.VertexMode.TRIANGLES, quads * 12, verts, 0, texs, 0, colors, 0, null, 0, 0, paint)
+    }
+
+    private companion object {
+        const val FIRST = ' '
+        const val LAST = '~'
+        const val PER_ROW = 16
+        const val BASELINE = 0.8f
     }
 }
 

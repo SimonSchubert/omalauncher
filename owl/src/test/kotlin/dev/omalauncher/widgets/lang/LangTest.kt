@@ -1557,6 +1557,42 @@ class LangTest {
         assertTrue(compileError(src.replace("owl: 21", "owl: 20")).contains("android.motion needs owl 21"))
     }
 
+    @Test fun motionSpinNeedsItsLevel() {
+        val read = "widget {\n meta { owl: 32 }\n source m = android.motion\n Text { text: \"\${m.spin}\" } }"
+        assertTrue(compileError(read).contains("android.motion.spin needs owl 33"))
+        Compiler.compile(read.replace("owl: 32", "owl: 33"))
+        val watched = "widget {\n meta { owl: 32 }\n source m = android.motion\n state n = 0\n on m { if value.spin > 90 { n = n + 1 } }\n Text { text: \"\$n\" } }"
+        assertTrue(compileError(watched).contains("android.motion.spin needs owl 33"))
+        assertTrue(compileError(watched.replace("on m {", "on m.spin {").replace("value.spin", "value")).contains("android.motion.spin needs owl 33"))
+        Compiler.compile("widget {\n meta { owl: 32 }\n source m = android.motion\n state n = 0\n state spin = 0\n on m.roll { n = n + 1 }\n on n { spin = value }\n Text { text: \"\${m.roll} \$spin\" } }")
+        Compiler.compile("widget {\n meta { owl: 32 }\n state m = { spin: 1 }\n Text { text: \"\${m.spin}\" } }")
+    }
+
+    @Test fun androidCompassAndSteps() {
+        val src = "widget {\n meta { owl: 33 }\n source c = android.compass\n source s = android.steps\n Text { text: s.granted ? \"\${s.today} \${c.heading}\" : \"allow\"; onTap: steps(\"request\") } }"
+        val p = Compiler.compile(src)
+        assertEquals(listOf("android.compass", "android.steps"), p.globals.filterIsInstance<Global.Source>().map { it.kind })
+        assertEquals(listOf("read which way the phone points while it shows", "read how many steps you walked today, once you allow it"), p.commands)
+        assertEquals(listOf("knows how much you walk each day; check where it sends that"), Review.risks(p.commands).map { it.removePrefix("command ").substringBefore(": ") })
+        val host = TestHost(p)
+        (p.root.single() as WNode.Element).handlers["onTap"]!!.run(Env.root(host), listOf(Num(0.0), Num(0.0)))
+        assertEquals(listOf("steps request"), host.actions)
+        assertTrue(compileError(src.replace("owl: 33", "owl: 32")).contains("needs owl 33"))
+        assertTrue(compileError(src.replace("\"request\"", "\"open\"")).contains("steps takes request"))
+        assertTrue(compileError(src.replace(" Text {", " every 1m { steps(\"request\") }\n Text {")).contains("not in a trigger"))
+        assertTrue(compileError("widget {\n meta { owl: 33 }\n Text { text: \"allow\"; onTap: steps(\"request\") } }").contains("declare it"))
+        Compiler.compile("widget {\n meta { owl: 33 }\n let steps = 4\n Text { text: steps } }")
+    }
+
+    @Test fun androidAccelerationAndEnvironment() {
+        val src = "widget {\n meta { owl: 33 }\n source a = android.acceleration\n source e = android.environment\n state n = 0\n on a.shakes { n = n + 1 }\n Text { text: \"\${n} \${e.pressure ?? \"-\"}\" } }"
+        val p = Compiler.compile(src)
+        assertEquals(listOf("android.acceleration", "android.environment"), p.globals.filterIsInstance<Global.Source>().map { it.kind })
+        assertTrue(!p.needsLinux)
+        assertEquals(listOf("read how the phone is moved and shaken while it shows", "read the phone's air pressure, light, temperature and humidity sensors while it shows"), p.commands)
+        assertTrue(compileError(src.replace("owl: 33", "owl: 32")).contains("android.acceleration needs owl 33"))
+    }
+
     @Test fun everyFrame() {
         val src = "widget {\n meta { owl: 21 }\n state x = 0\n every frame { x = x + 100 * dt }\n Text { text: x } }"
         val p = Compiler.compile(src)

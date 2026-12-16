@@ -115,7 +115,7 @@ class WidgetInstanceBrowserTest {
         val a = Any()
 
         val page = w.browser(a, "https://a.example", false, 1.0)
-        w.stop()
+        w.stop().invoke()
         assertNotSame(page, w.browser(a, "https://a.example", false, 1.0))
         assertTrue(errors.isEmpty())
     }

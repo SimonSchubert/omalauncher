@@ -51,7 +51,9 @@ a module folder; the OWL language is under
   there is no built-in terminal
 - `app/src/main/cpp/aap.c`: the classic L2CAP socket `android.airpods` talks AAP on
 - `terminal/`: the built-in terminal's session, pty and screen (`TerminalSession`, `PtyNative`,
-  `Vt`) and its keys; `ui/terminal/` draws it (`NativeTerminalView`, the glyph atlas, box drawing)
+  `Vt`) and its keys; `ui/terminal/` draws it (`NativeTerminalView`, the glyph atlas, box drawing).
+  Its font files come from the guest's `fc-match`, kept in cacheDir's `terminal-fonts` (`FontFilesCache`)
+  until the guest's fontconfig dates change
 - `wayland/`: the Wayland server in Kotlin (wl_compositor, wl_shm,
   wl_subcompositor, wl_seat, wl_output, wl_data_device_manager, xdg_wm_base, xdg-decoration,
   KDE server decoration, and
@@ -98,7 +100,8 @@ a module folder; the OWL language is under
 
 A client's commit copies only the damaged rectangles of its shm buffer into
 the surface's pixel store, outside the server lock, and hands the buffer back
-right away. Each window's `WindowRenderer` runs on its own thread: at vsync it
+right away. Each window's `WindowRenderer` runs on its own thread: at a vsync
+`FramePacer` picks, at most 60 a second on any refresh rate, it
 snapshots the surface tree, redraws only the dirty region of the SurfaceView
 (everything, if a surface moved or appeared), posts, and then sends the frame
 callbacks. The SurfaceView has a few buffers that take turns, and the whole
@@ -130,11 +133,26 @@ a device with a release build before changing one.
   `Column`. Building its list on each opening held a Galaxy Tab A8's first frame
   for 120-220 ms. It's also made three seconds after home starts, while home
   rests: the first opening's worst frame on a Pixel 10 went from 34 ms to 17.
+- **Home's menu** (`HomeMenu`, `ui/home/HomeMenu.kt`) is composed the same
+  way, three seconds after home starts and hidden until a long press, with its
+  theme strip scrolled back to the picked theme at each opening. Composing it
+  and measuring the strip on the press took the opening's main thread on a
+  Pixel 10 from 11 ms to 19.
 - **A `Shader` node** (`ShaderNode`, `widgets/render/Canvas.kt`) always has a
   graphics layer. One that reads `time` redraws every frame, and without a layer
   of its own so does everything around it. One that doesn't is kept in an
   offscreen layer, so its pixels are computed again only when what it draws
   from changes.
+- **A `path` that moved** (`KeptPath`, `widgets/render/Canvas.kt`) is drawn
+  under a skew of a millionth (`SKEW_PAST_SKIA_MASK_CACHE`). Skia draws an
+  antialiased path it can't fill on the GPU, such as a concave shape or a
+  thick stroke, from a mask it rasterizes on the CPU. Under a matrix that keeps
+  axes aligned it caches that mask in a texture of the path's exact size, so a
+  path that moves every frame made a new GPU image each time: the fish pond
+  made about 45 a frame, a third of the render thread's time. Skewed, the mask
+  comes from Skia's pool of textures. Each draw of a `path` op keeps its own
+  `Path`, built again only when its points change, so one that stays put keeps
+  its cached mask.
 - **The store's list** (`StoreList`, `ui/store/StoreScreen.kt`) takes what's
   installed and what has updates from `derivedStateOf`. Asking
   `installedVersion` for each entry while composing checks files on disk with

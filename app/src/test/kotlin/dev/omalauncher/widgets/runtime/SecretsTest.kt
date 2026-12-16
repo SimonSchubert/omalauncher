@@ -51,7 +51,7 @@ class SecretsTest {
         val a = instance()
         a.typeToken("s3cr3t")
         assertEquals(null, a.setState("host", Str("pc.lan")))
-        a.stop()
+        a.stop().invoke()
         assertTrue(sealed.isFile)
         assertFalse(String(sealed.readBytes()).contains("s3cr3t"))
         assertFalse(saved.readText().contains("s3cr3t"))
@@ -59,14 +59,14 @@ class SecretsTest {
         val b = instance()
         assertEquals(Str("s3cr3t"), b.token())
         b.write(program.globals.indexOfFirst { it.name == "token" }, Null)
-        b.stop()
+        b.stop().invoke()
         assertFalse(sealed.exists())
     }
 
     @Test fun lostWhenItWouldGoElsewhere() {
         val a = instance()
         a.typeToken("s3cr3t")
-        a.stop()
+        a.stop().invoke()
         assertEquals(Null, instance(widget(host = "evil.test")).token())
         assertEquals(Str("s3cr3t"), instance().token())
 
@@ -88,10 +88,10 @@ class SecretsTest {
         val errors = ArrayList<String>()
         val a = instance(errors = errors)
         assertEquals(Null, a.token())
-        a.stop()
+        a.stop().invoke()
         assertTrue(sealed.isFile)
         assertTrue(errors.toString(), errors.single().contains("couldn't read the secrets"))
-        instance().also { it.typeToken("s3cr3t") }.stop()
+        instance().also { it.typeToken("s3cr3t") }.stop().invoke()
         assertEquals(Str("s3cr3t"), instance().token())
     }
 

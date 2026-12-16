@@ -1,0 +1,45 @@
+widget "pedometer" {
+  size: 3x2
+  minSize: 3x2
+
+  meta { owl: 33; description: "The steps you walked today against a daily goal you set with a tap. Nothing is counted until you tap to allow it."; version: "1.0"; license: "MIT"; category: "productivity" }
+
+  // The phone's step counter, counted from midnight. Nothing is read until a tap allows it.
+  source s = android.steps
+
+  state goal = 8000 persist
+  let goals = [4000, 6000, 8000, 10000, 12000]
+
+  if !s.available {
+    Text { text: "this phone has no step counter"; style: small }
+  } else if !s.granted {
+    Column {
+      justify: center
+      fill: true
+      Text { text: "steps"; style: muted }
+      Text { text: "your steps today"; style: small }
+      // Only a tap asks; after two refusals it opens the launcher's settings page in Android.
+      Button { text: "allow"; onTap: steps("request") }
+    }
+  } else {
+    Row {
+      gap: 12
+      Ring {
+        value: s.today; max: goal; size: 56; thickness: 6
+        color: s.today >= goal ? green : accent
+        animate value: spring()
+      }
+      Column {
+        weight: 1
+        Text { text: "steps"; style: muted }
+        Text { text: fmtNum(s.today); style: title }
+        // A tap picks the next goal.
+        Text { text: "goal ${fmtNum(goal)}"; style: small; onTap: goal = goals[(indexOf(goals, goal) + 1) % len(goals)] }
+        // since is midnight, or on the first day the time counting began; null until the first count.
+        if s.since != null && fmtTime(s.since, "HH:mm") != "00:00" {
+          Text { text: "since ${fmtTime(s.since, "HH:mm")}"; style: small }
+        }
+      }
+    }
+  }
+}

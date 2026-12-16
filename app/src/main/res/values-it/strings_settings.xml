@@ -105,4 +105,6 @@
     <string name="settings_minutes_ago">%1$d min fa</string>
     <string name="settings_hours_ago">%1$d h fa</string>
     <string name="settings_days_ago">%1$d g fa</string>
+    <string name="permissions_steps">attività fisica</string>
+    <string name="permissions_steps_uses">i tuoi passi di oggi, dal contapassi · widget dei passi · agenti con omalauncher steps</string>
 </resources>

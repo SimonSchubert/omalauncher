@@ -1,0 +1,45 @@
+widget "barometer" {
+  size: 3x2
+  minSize: 3x2
+
+  meta { owl: 33; description: "Air pressure and how it moved in the last three hours, with the light, temperature and humidity where the phone has those sensors."; version: "1.0"; license: "MIT"; category: "system" }
+
+  // The phone's environment sensors, read on the phone while the tile shows. Each is null without its sensor,
+  // and e itself until the first reading, up to a second after the tile shows.
+  source e = android.environment
+  source now = clock every 1m
+
+  // A reading at most every 10 minutes, with when it was taken, kept across restarts. The sensor is read only
+  // while the tile shows, so readings come with gaps: the trend compares the oldest and newest of the last 3 hours.
+  state history = [] persist
+  on e first {
+    if value != null && value.pressure != null && now != null {
+      if len(history) == 0 || now - history[len(history) - 1].t >= 600 {
+        history = (history + [{t: now, p: value.pressure}]).filter(h => now - h.t <= 3 * 3600)
+      }
+    }
+  }
+
+  let recent = now == null ? [] : history.filter(h => now - h.t <= 3 * 3600)
+  let trend = len(recent) > 1 ? recent[len(recent) - 1].p - recent[0].p : 0
+
+  if e == null {
+    Text { text: "reading…"; style: small }
+  } else if e.pressure == null && e.light == null && e.temp == null && e.humidity == null {
+    Text { text: "this phone has no environment sensors"; style: small }
+  } else {
+    Column {
+      gap: 2
+      Text { text: "air"; style: muted }
+      if e.pressure != null {
+        Text { text: "${fmtNum(e.pressure, 1)} hPa"; style: title }
+        // Falling pressure often brings weather; rising, clearing.
+        Text { text: abs(trend) < 1 ? "steady" : trend < 0 ? "falling ${fmtNum(-trend, 1)}" : "rising ${fmtNum(trend, 1)}"; style: small }
+      }
+      Text {
+        text: join([e.light != null ? "${fmtNum(e.light)} lx" : null, e.temp != null ? "${e.temp}°C" : null, e.humidity != null ? "${e.humidity}%" : null].filter(x => x != null), " · ")
+        style: small
+      }
+    }
+  }
+}

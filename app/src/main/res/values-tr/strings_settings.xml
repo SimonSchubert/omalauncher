@@ -104,4 +104,6 @@
     <string name="settings_minutes_ago">%1$d dk önce</string>
     <string name="settings_hours_ago">%1$d sa önce</string>
     <string name="settings_days_ago">%1$d gün önce</string>
+    <string name="permissions_steps">fiziksel etkinlik</string>
+    <string name="permissions_steps_uses">bugünkü adımların, adım sayardan · adım widget’ları · omalauncher steps ile ajanlar</string>
 </resources>

@@ -106,4 +106,6 @@
     <string name="settings_minutes_ago">%1$d хв тому</string>
     <string name="settings_hours_ago">%1$d год тому</string>
     <string name="settings_days_ago">%1$d дн. тому</string>
+    <string name="permissions_steps">фізична активність</string>
+    <string name="permissions_steps_uses">ваші кроки за сьогодні, з лічильника кроків · віджети кроків · агенти через omalauncher steps</string>
 </resources>

@@ -185,7 +185,16 @@ private object LastScreenRing {
 internal fun <P : Any> unlessSpecEmpty(
     specLength: Int,
     path: () -> P,
-): P? = if (specLength > 0) path() else null
+): P? =
+    if (specLength > 0) {
+        try {
+            path()
+        } catch (_: IllegalArgumentException) {
+            null
+        }
+    } else {
+        null
+    }
 
 internal fun screenRing(
     size: Size,

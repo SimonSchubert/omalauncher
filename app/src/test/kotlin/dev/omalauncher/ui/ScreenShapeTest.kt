@@ -30,6 +30,10 @@ class ScreenShapeTest {
         assertEquals("M0,0", unlessSpecEmpty(4) { "M0,0" })
     }
 
+    @Test fun aSpecAndroidCantReadFallsBackToTheCorners() {
+        assertNull(unlessSpecEmpty(4) { throw IllegalArgumentException("Path string cannot be empty.") })
+    }
+
     @Test fun anyNodeGetsTheScreensCornerRadii() {
         val shape = ScreenShape(1080, 2400, Surface.ROTATION_0, listOf(100f, 100f, 120f, 120f), null)
         val outline = shape.createOutline(Size(500f, 300f), LayoutDirection.Rtl, Density(1f)) as Outline.Rounded

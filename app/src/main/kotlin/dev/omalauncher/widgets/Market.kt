@@ -18,6 +18,7 @@ import androidx.compose.ui.graphics.asImageBitmap
 import dev.omalauncher.R
 import dev.omalauncher.net.httpGet
 import dev.omalauncher.graphics.decodeImageIcon
+import dev.omalauncher.graphics.decodeSampled
 import dev.omalauncher.graphics.decodeSvgIcon
 import dev.omalauncher.upgrade.Versioned
 import dev.omalauncher.upgrade.mapEntries
@@ -29,6 +30,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.util.Locale
+import java.util.concurrent.ConcurrentHashMap
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -50,6 +52,10 @@ class Market(
         private const val VERSION = 1
 
         private const val PREVIEW_BYTES = 32L shl 20
+
+        private const val FETCHED_BYTES = 8L shl 20
+
+        private const val IMAGE_RETRY_MS = 5 * 60 * 1000L
 
         private const val STALE_MS = 60 * 60 * 1000L
 
@@ -107,7 +113,7 @@ class Market(
         private set
     val busy = mutableStateMapOf<String, Int>()
     val installed = mutableStateMapOf<String, Installed>()
-    private val previews = StoreImages(PREVIEW_BYTES)
+    private val previews = StoreImages(PREVIEW_BYTES, FETCHED_BYTES, IMAGE_RETRY_MS)
     private val icons = HashMap<Pair<String, Int>, ImageBitmap?>()
     private val catalog = if (kind == OwlKind.Widget) "index.json" else "${kind.word}s.json"
 
@@ -160,7 +166,7 @@ class Market(
 
     val updates get() = entries.filter { hasUpdate(it) }
 
-    private val editedFiles = HashMap<String, Pair<Pair<Long, Long>, Boolean>>()
+    private val editedFiles = ConcurrentHashMap<String, Pair<Pair<Long, Long>, Boolean>>()
 
     /** One installed before installs were recorded with their hash counts as edited. */
     fun edited(e: CatalogEntry): Boolean {
@@ -262,16 +268,30 @@ class Market(
         theme: String?,
     ): ImageBitmap? = e.previewFor(theme)?.let { image(it) }
 
-    fun decodedImage(path: String): ImageBitmap? = previews.decoded(path)
+    fun decodedImage(
+        path: String,
+        minHeight: Int? = null,
+    ): ImageBitmap? = previews.decoded(imageKey(path, minHeight))
 
-    suspend fun image(path: String): ImageBitmap? {
-        previews.decoded(path)?.let { return it }
+    suspend fun image(
+        path: String,
+        minHeight: Int? = null,
+    ): ImageBitmap? {
+        val key = imageKey(path, minHeight)
+        previews.decoded(key)?.let { return it }
         return withContext(Dispatchers.IO) {
             bytes(path)
-                ?.let { runCatching { BitmapFactory.decodeByteArray(it, 0, it.size)?.asImageBitmap() }.getOrNull() }
-                ?.also { previews.decoded(path, it) }
+                ?.let { b ->
+                    runCatching { (if (minHeight == null) BitmapFactory.decodeByteArray(b, 0, b.size) else decodeSampled(b, 1, minHeight))?.asImageBitmap() }.getOrNull()
+                }
+                ?.also { previews.decoded(key, it) }
         }
     }
+
+    private fun imageKey(
+        path: String,
+        minHeight: Int?,
+    ) = if (minHeight == null) path else "$path#h$minHeight"
 
     suspend fun thumbnail(
         e: CatalogEntry,
@@ -291,11 +311,7 @@ class Market(
     }
 
     private fun bytes(path: String): ByteArray? =
-        if (previews.wasFetched(path)) {
-            previews.fetched(path)
-        } else {
-            runCatching { httpGet(BASE + path) }.getOrNull().also { previews.fetched(path, it) }
-        }
+        previews.fetched(path) ?: if (previews.mayFetch(path)) runCatching { httpGet(BASE + path) }.getOrNull().also { previews.fetched(path, it) } else null
 
     suspend fun icon(
         e: CatalogEntry,
@@ -387,25 +403,41 @@ private fun decodeThumbnail(
     }
 }
 
-private class StoreImages(
+internal class StoreImages(
     private val maxBytes: Long,
+    private val maxFetchedBytes: Long,
+    private val retryMs: Long,
+    private val now: () -> Long = System::currentTimeMillis,
 ) {
-    private val fetched = HashMap<String, ByteArray?>()
+    private val fetched = LinkedHashMap<String, ByteArray>(16, 0.75f, true)
+    private var fetchedBytes = 0L
+    private val failed = HashMap<String, Long>()
 
     private val decoded = LinkedHashMap<String, ImageBitmap>(16, 0.75f, true)
     private var decodedBytes = 0L
 
     private val ImageBitmap.bytes get() = width.toLong() * height * 4
 
-    @Synchronized fun wasFetched(path: String) = path in fetched
+    @Synchronized fun fetched(path: String): ByteArray? = fetched[path]
 
-    @Synchronized fun fetched(path: String) = fetched[path]
+    @Synchronized fun mayFetch(path: String) = path !in fetched && failed[path]?.let { now() - it >= retryMs } != false
 
     @Synchronized fun fetched(
         path: String,
         bytes: ByteArray?,
     ) {
-        fetched[path] = bytes
+        if (bytes == null) {
+            failed[path] = now()
+            return
+        }
+        failed.remove(path)
+        fetched.put(path, bytes)?.let { fetchedBytes -= it.size }
+        fetchedBytes += bytes.size
+        val eldest = fetched.values.iterator()
+        while (fetchedBytes > maxFetchedBytes && fetched.size > 1) {
+            fetchedBytes -= eldest.next().size
+            eldest.remove()
+        }
     }
 
     @Synchronized fun decoded(path: String) = decoded[path]

@@ -64,6 +64,7 @@ fun PermissionsScreen(
         tick++
         runtime.location.recheck()
         runtime.calendar.recheck()
+        runtime.steps.recheck()
         runtime.widgets.calls.recheck()
         runtime.widgets.sms.recheck()
         runtime.widgets.airpods.recheck()
@@ -83,6 +84,7 @@ fun PermissionsScreen(
     val askMic = rememberAskPermission(Manifest.permission.RECORD_AUDIO, then = answered)
     val askLocation = rememberAskPermission(Manifest.permission.ACCESS_COARSE_LOCATION, then = answered)
     val askCalendar = rememberAskPermission(Manifest.permission.READ_CALENDAR, then = answered)
+    val askSteps = rememberAskPermission(Manifest.permission.ACTIVITY_RECOGNITION, then = answered)
     val askCallLog = rememberAskPermission(Manifest.permission.READ_CALL_LOG, then = answered)
     val askContacts = rememberAskPermission(Manifest.permission.READ_CONTACTS, then = answered)
     val askCalling = rememberAskPermission(Manifest.permission.CALL_PHONE, then = answered)
@@ -120,6 +122,13 @@ fun PermissionsScreen(
                     stringResource(R.string.permissions_calendar_uses),
                     context.hasPermission(Manifest.permission.READ_CALENDAR),
                     askCalendar,
+                    appDetails,
+                ),
+                Permission(
+                    R.string.permissions_steps,
+                    stringResource(R.string.permissions_steps_uses),
+                    context.hasPermission(Manifest.permission.ACTIVITY_RECOGNITION),
+                    askSteps,
                     appDetails,
                 ),
                 if (context.declares(Manifest.permission.READ_CALL_LOG)) {
