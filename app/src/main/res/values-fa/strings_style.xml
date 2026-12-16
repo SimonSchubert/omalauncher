@@ -219,4 +219,5 @@
     <string name="style_wallpaper_like_home">مثل صفحه اصلی</string>
     <string name="style_wallpaper_image">تصویر</string>
     <string name="style_wallpaper_lock_use">نمایش در صفحه قفل</string>
+    <string name="style_app_names">نام برنامه‌ها</string>
 </resources>

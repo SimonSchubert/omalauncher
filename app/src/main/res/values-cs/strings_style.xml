@@ -177,4 +177,5 @@
     <string name="style_wallpaper_like_home">stejná jako na ploše</string>
     <string name="style_wallpaper_image">obrázek</string>
     <string name="style_wallpaper_lock_use">zobrazit na obrazovce uzamčení</string>
+    <string name="style_app_names">názvy aplikací</string>
 </resources>

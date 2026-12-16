@@ -182,4 +182,5 @@
     <string name="style_wallpaper_like_home">wie home</string>
     <string name="style_wallpaper_image">bild</string>
     <string name="style_wallpaper_lock_use">auf dem sperrbildschirm zeigen</string>
+    <string name="style_app_names">app-namen</string>
 </resources>

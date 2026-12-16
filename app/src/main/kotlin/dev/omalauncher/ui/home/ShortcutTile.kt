@@ -111,7 +111,7 @@ internal fun Modifier.notificationDot(show: Boolean): Modifier {
     }
 }
 
-internal fun BoxWithConstraintsScope.showsLabel() = maxHeight > 64.dp
+internal fun BoxWithConstraintsScope.showsLabel() = LauncherStyle.appNames && maxHeight > 64.dp
 
 internal fun BoxWithConstraintsScope.tileIconSize(
     label: Boolean,
