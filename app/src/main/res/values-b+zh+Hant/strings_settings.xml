@@ -55,8 +55,8 @@
     <string name="permissions_sms">簡訊</string>
     <string name="permissions_sms_uses">你的簡訊，以及傳送你寫的簡訊 · 簡訊應用程式和小工具</string>
     <string name="permissions_screen_lock">螢幕鎖定</string>
-    <string name="permissions_screen_lock_uses">只用於鎖定螢幕的無障礙服務 · 主畫面雙擊和小工具</string>
-    <string name="screen_lock_description">讓 Omalauncher 在你雙擊主畫面或小工具要求時鎖定螢幕。它不接收任何事件，也不讀取螢幕內容。</string>
+    <string name="permissions_screen_lock_uses">用於鎖定螢幕及開啟通知和快速設定的無障礙服務。</string>
+    <string name="screen_lock_description">讓 Omalauncher 在你雙擊主畫面或小工具要求時鎖定螢幕。它不接收任何事件，也不讀取螢幕內容。 它也可以開啟通知和快速設定。</string>
     <string name="permissions_restricted_settings">輕觸 ⋮ › 允許受限制的設定，然後重試</string>
     <string name="permissions_contacts">聯絡人</string>
     <string name="permissions_contacts_uses">姓名和號碼，唯讀 · 電話應用程式</string>

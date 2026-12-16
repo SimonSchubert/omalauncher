@@ -35,7 +35,9 @@ import dev.omalauncher.ui.keyPressed
 import dev.omalauncher.ui.keysFocused
 import dev.omalauncher.ui.keysStartAgain
 import dev.omalauncher.ui.movesFocus
+import dev.omalauncher.ui.home.openSystemShade
 import dev.omalauncher.ui.home.panelOf
+import dev.omalauncher.system.SystemShade
 import dev.omalauncher.theme.LauncherStyle
 import dev.omalauncher.ui.SystemBarsEffect
 import dev.omalauncher.ui.applySystemBars
@@ -171,7 +173,11 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun dispatchTouchEvent(event: MotionEvent): Boolean {
-        runtime.androidApps.openAnimation.touched(window.decorView, event)
+        val decor = window.decorView
+        if (event.actionMasked == MotionEvent.ACTION_DOWN) {
+            state.touchStartedOnRight = SystemShade.startsOnRight(event.x, decor.width)
+        }
+        runtime.androidApps.openAnimation.touched(decor, event)
         return super.dispatchTouchEvent(event)
     }
 
@@ -222,7 +228,13 @@ class MainActivity : ComponentActivity() {
                 if (state.pulled != null) {
                     state.closePull()
                 } else {
-                    state.openPull(runtime.panelOf(runtime.gestures.swipeDown) ?: return false)
+                    val choice = runtime.gestures.swipeDown
+                    val shade = SystemShade.forSwipe(choice, startedOnRight = false)
+                    if (shade != null) {
+                        runtime.openSystemShade(shade, state)
+                    } else {
+                        state.openPull(runtime.panelOf(choice) ?: return false)
+                    }
                 }
             KeyEvent.KEYCODE_A -> state.promptRequest = PromptRequest.Type
             in KeyEvent.KEYCODE_1..KeyEvent.KEYCODE_9 -> state.requestedPage = keyCode - KeyEvent.KEYCODE_0

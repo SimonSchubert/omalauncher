@@ -44,7 +44,10 @@ class ScreenLock : AccessibilityService() {
             declaredHere ?: runCatching { context.packageManager.getServiceInfo(ComponentName(context, ScreenLock::class.java), 0) }.isSuccess.also { declaredHere = it }
 
         @MainThread
-        fun lock(): Boolean = connected?.performGlobalAction(GLOBAL_ACTION_LOCK_SCREEN) == true
+        fun lock(): Boolean = perform(GLOBAL_ACTION_LOCK_SCREEN)
+
+        @MainThread
+        internal fun perform(action: Int): Boolean = connected?.performGlobalAction(action) == true
 
         fun settings(): Intent = Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
     }

@@ -144,7 +144,8 @@ internal val SINCE =
         mapOf("launcher(\"lock\")" to 30) +
         listOf("screenRadius", RADIUS_SCREEN).associateWith { 31 } +
         listOf("pickImage", PICK_INTO_STATE).associateWith { 31 } +
-        mapOf(STORE_ACTION to 32, WALLPAPER_FILE to 32)
+        mapOf(STORE_ACTION to 32, WALLPAPER_FILE to 32) +
+        listOf("launcher(\"notifications\")", "launcher(\"quick-settings\")").associateWith { 33 }
 
 const val STORE_APP = "launcher:store"
 

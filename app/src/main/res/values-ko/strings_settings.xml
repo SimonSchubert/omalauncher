@@ -64,8 +64,8 @@
     <string name="permissions_sms">문자 메시지</string>
     <string name="permissions_sms_uses">내 문자 메시지 및 작성한 메시지 전송 · 메시지 앱과 위젯</string>
     <string name="permissions_screen_lock">화면 잠금</string>
-    <string name="permissions_screen_lock_uses">화면 잠금만 하는 접근성 서비스 · 홈과 위젯에서 두 번 탭</string>
-    <string name="screen_lock_description">홈을 두 번 탭하거나 위젯이 요청하면 Omalauncher가 화면을 잠글 수 있게 합니다. 이벤트를 수신하지 않으며 화면의 내용을 읽지 않습니다.</string>
+    <string name="permissions_screen_lock_uses">화면을 잠그고 알림과 빠른 설정을 여는 접근성 서비스입니다.</string>
+    <string name="screen_lock_description">홈을 두 번 탭하거나 위젯이 요청하면 Omalauncher가 화면을 잠글 수 있게 합니다. 이벤트를 수신하지 않으며 화면의 내용을 읽지 않습니다. 알림과 빠른 설정을 열 수도 있습니다.</string>
     <string name="permissions_restricted_settings">⋮ › 제한된 설정 허용을 탭한 후 다시 시도하세요</string>
     <string name="permissions_contacts">연락처</string>
     <string name="permissions_contacts_uses">이름과 전화번호, 읽기 전용 · 전화 앱</string>

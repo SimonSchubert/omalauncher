@@ -15,6 +15,11 @@ swipe-down = "controls.owl"    # "none" by default: nothing until one is picked
 double-tap = "voice.owl"       # "none" by default; "lock" locks the screen (GitHub and F-Droid builds)
 ```
 
+Set `swipe-down = "notifications"` or `"quick-settings"` to open one Android panel across all of home.
+With `"split-shade"`, a swipe that starts on the left opens Notifications, and one that starts on the right
+opens Quick Settings. Super+Down opens Notifications when Split Shade is selected. The GitHub and F-Droid
+builds can use the accessibility service in settings › permissions if Android blocks the status bar call.
+
 The store has a section of panels too (settings › gestures › more panels in the store): installing one asks which
 gesture opens it. A store panel is `market-panel-<author>-<name>.owl`; docs/sharing.md says how to submit one.
 An app drawer goes in the store with `category: "drawer"` in its `meta`.

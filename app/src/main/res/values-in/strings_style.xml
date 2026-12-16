@@ -135,6 +135,9 @@
     <string name="gestures_title">gestur</string>
     <string name="gestures_swipe_up">geser ke atas</string>
     <string name="gestures_swipe_down">geser ke bawah</string>
+    <string name="gestures_notifications">notifikasi</string>
+    <string name="gestures_quick_settings">setelan cepat</string>
+    <string name="gestures_split_shade">notifikasi di kiri · setelan cepat di kanan</string>
     <string name="gestures_double_tap">ketuk dua kali</string>
     <string name="gestures_lock">kunci layar</string>
     <string name="gestures_nothing">tidak ada</string>
@@ -145,7 +148,6 @@
     <string name="gestures_lock_settings">setelan</string>
     <string name="gestures_lock_on">kunci layar aktif</string>
     <string name="gestures_lock_off">kunci layar nonaktif</string>
-    <string name="gestures_lock_why">android hanya mengizinkan launcher mengunci layar lewat layanan aksesibilitas. milik omalauncher tidak menerima peristiwa dan tidak membaca apa pun di layar: hanya mengunci. aktifkan di daftar yang terbuka</string>
     <string name="gestures_lock_restricted">jika android bilang ini setelan terbatas: info aplikasi › ⋮ › izinkan setelan terbatas, lalu aktifkan</string>
     <string name="gestures_hint">panel adalah file owl, termasuk laci aplikasi: edit seperti widget, atau buat baru dengan agenmu dari menu layar utama. jika geser ke atas diatur ke tidak ada, mengetuk bilah tetap membuka laci aplikasi</string>
     <string name="gestures_stock_drawer">laci aplikasi bawaan</string>
