@@ -51,7 +51,9 @@ a module folder; the OWL language is under
   there is no built-in terminal
 - `app/src/main/cpp/aap.c`: the classic L2CAP socket `android.airpods` talks AAP on
 - `terminal/`: the built-in terminal's session, pty and screen (`TerminalSession`, `PtyNative`,
-  `Vt`) and its keys; `ui/terminal/` draws it (`NativeTerminalView`, the glyph atlas, box drawing)
+  `Vt`) and its keys; `ui/terminal/` draws it (`NativeTerminalView`, the glyph atlas, box drawing).
+  Its font files come from the guest's `fc-match`, kept in cacheDir's `terminal-fonts` (`FontFilesCache`)
+  until the guest's fontconfig dates change
 - `wayland/`: the Wayland server in Kotlin (wl_compositor, wl_shm,
   wl_subcompositor, wl_seat, wl_output, wl_data_device_manager, xdg_wm_base, xdg-decoration,
   KDE server decoration, and
@@ -98,7 +100,8 @@ a module folder; the OWL language is under
 
 A client's commit copies only the damaged rectangles of its shm buffer into
 the surface's pixel store, outside the server lock, and hands the buffer back
-right away. Each window's `WindowRenderer` runs on its own thread: at vsync it
+right away. Each window's `WindowRenderer` runs on its own thread: at a vsync
+`FramePacer` picks, at most 60 a second on any refresh rate, it
 snapshots the surface tree, redraws only the dirty region of the SurfaceView
 (everything, if a surface moved or appeared), posts, and then sends the frame
 callbacks. The SurfaceView has a few buffers that take turns, and the whole

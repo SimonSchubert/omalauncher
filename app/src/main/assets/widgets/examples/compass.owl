@@ -9,7 +9,10 @@ widget "compass" {
 
   let names = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"]
 
-  if !c.available {
+  // Null until the sensors first report, a moment after the tile shows.
+  if c == null {
+    Text { text: "finding north…"; style: small }
+  } else if !c.available {
     Text { text: "this phone has no compass"; style: small }
   } else {
     Column {

@@ -27,8 +27,8 @@ usage: omalauncher location       {lat, lon, accuracy (metres), time}, approxima
                                   pressure), light (lux), temp (°C), humidity
                                   (%)}, null where the phone has no such sensor
        omalauncher steps          {today, since}: the steps walked today, counted
-                                  from since (midnight, or when the launcher was
-                                  allowed to count them that day)
+                                  from since, in Unix seconds (midnight, or when
+                                  the launcher started counting that day)
        omalauncher notify <title> [text]
                                   a notification on the phone (tapped, it opens
                                   the home screen); prints nothing

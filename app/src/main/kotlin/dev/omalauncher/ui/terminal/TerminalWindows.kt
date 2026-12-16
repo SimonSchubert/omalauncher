@@ -89,14 +89,16 @@ class TerminalWindows(
             if (faces !== TerminalFaces.Fallback) {
                 scope.launch(Dispatchers.IO) {
                     delay(FONT_REFRESH_DELAY_MS)
-                    TerminalFaces.ask(proot, family)?.takeIf { it != cached }?.let { fontFiles.write(family, TerminalFaces.stamp(proot), it) }
+                    val files = TerminalFaces.ask(proot, family) ?: return@launch
+                    val after = TerminalFaces.stamp(proot)
+                    if (files != cached || after != stamp) fontFiles.write(family, after, files)
                 }
                 return FacesByFamily.Loaded(faces, answered = true)
             }
         }
         val files = TerminalFaces.ask(proot, family) ?: return FacesByFamily.Loaded(TerminalFaces.Fallback, answered = false)
         val faces = TerminalFaces.build(proot, family, files)
-        if (faces !== TerminalFaces.Fallback) fontFiles.write(family, stamp, files)
+        if (faces !== TerminalFaces.Fallback) fontFiles.write(family, TerminalFaces.stamp(proot), files)
         return FacesByFamily.Loaded(faces, answered = true)
     }
 

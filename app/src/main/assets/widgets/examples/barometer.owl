@@ -4,22 +4,28 @@ widget "barometer" {
 
   meta { owl: 33; description: "Air pressure and how it moved in the last three hours, with the light, temperature and humidity where the phone has those sensors."; version: "1.0"; license: "MIT"; category: "system" }
 
-  // The phone's environment sensors, read on the phone while the tile shows. Each is null without its sensor.
+  // The phone's environment sensors, read on the phone while the tile shows. Each is null without its sensor,
+  // and e itself until the first reading, up to a second after the tile shows.
   source e = android.environment
-  source now = clock every 10m
+  source now = clock every 1m
 
-  // A reading every 10 minutes, kept across restarts: the last 3 hours.
+  // A reading at most every 10 minutes, with when it was taken, kept across restarts. The sensor is read only
+  // while the tile shows, so readings come with gaps: the trend compares the oldest and newest of the last 3 hours.
   state history = [] persist
-  on now first {
-    if e.pressure != null {
-      let next = history + [e.pressure]
-      history = drop(next, max(0, len(next) - 18))
+  on e first {
+    if value != null && value.pressure != null && now != null {
+      if len(history) == 0 || now - history[len(history) - 1].t >= 600 {
+        history = (history + [{t: now, p: value.pressure}]).filter(h => now - h.t <= 3 * 3600)
+      }
     }
   }
 
-  let trend = len(history) > 1 ? history[len(history) - 1] - history[0] : 0
+  let recent = now == null ? [] : history.filter(h => now - h.t <= 3 * 3600)
+  let trend = len(recent) > 1 ? recent[len(recent) - 1].p - recent[0].p : 0
 
-  if e.pressure == null && e.light == null && e.temp == null && e.humidity == null {
+  if e == null {
+    Text { text: "reading…"; style: small }
+  } else if e.pressure == null && e.light == null && e.temp == null && e.humidity == null {
     Text { text: "this phone has no environment sensors"; style: small }
   } else {
     Column {

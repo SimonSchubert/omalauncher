@@ -18,6 +18,7 @@ class FontFilesCache(
         return lines.drop(HEADER)
     }
 
+    @Synchronized
     fun write(
         family: String,
         stamp: String,

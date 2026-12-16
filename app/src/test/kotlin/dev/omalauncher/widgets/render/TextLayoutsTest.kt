@@ -36,6 +36,20 @@ class TextLayoutsTest {
         }
     }
 
+    @Test fun aFullCacheLetsGoOfTheTextUnusedLongest() {
+        val l = TextLayouts<Measured>(3)
+        l.layout("12:00")
+        l.layout("label")
+        l.layout("12:01")
+        l.layout("label")
+        l.layout("12:02")
+        assertEquals(3, l.count)
+        assertNull(l["12:00"])
+        measured = 0
+        l.layout("label")
+        assertEquals(0, measured)
+    }
+
     @Test fun theSameTextInTheSameStyleIsMeasuredOnce() {
         val l = TextLayouts<Measured>(8)
         val a = l.layout("ｱ")
@@ -90,16 +104,5 @@ class TextLayoutsTest {
         assertNotSame(red, l.layout(ok(Color.Blue)))
         assertSame(red, l.layout(ok(Color.Red)))
         assertEquals(3, measured)
-    }
-
-    @Test fun aFullCacheStartsOver() {
-        val l = TextLayouts<Measured>(3)
-        for (c in "abc") l.layout(c.toString())
-        assertEquals(3, l.count)
-        l.layout("d")
-        assertEquals(1, l.count)
-        assertNull(l["a"])
-        l.layout("d")
-        assertEquals(4, measured)
     }
 }

@@ -16,7 +16,10 @@ internal class TextLayouts<L : Any>(
     private var italic = false
     private var spacing = TextUnit.Unspecified
     private var style: TextStyle? = null
-    private val layouts = HashMap<CharSequence, L>()
+    private val layouts =
+        object : LinkedHashMap<CharSequence, L>(16, 0.75f, true) {
+            override fun removeEldestEntry(eldest: MutableMap.MutableEntry<CharSequence, L>) = size > max
+        }
 
     val count get() = layouts.size
 
@@ -50,7 +53,6 @@ internal class TextLayouts<L : Any>(
         text: CharSequence,
         layout: L,
     ) {
-        if (layouts.size >= max) layouts.clear()
         layouts[text] = layout
     }
 }

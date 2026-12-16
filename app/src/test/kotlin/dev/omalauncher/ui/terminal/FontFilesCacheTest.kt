@@ -33,6 +33,16 @@ class FontFilesCacheTest {
         assertEquals(noFallbacks, cache.read("Mono", "1"))
     }
 
+    @Test fun writersAtOnceLeaveOneWholeFile() {
+        val cache = cache
+        val families = (1..8).map { "Family $it" }
+        val writers = families.map { family -> Thread { repeat(200) { cache.write(family, "1", files.map { f -> f.replace("JetBrains", family) }) } } }
+        writers.forEach(Thread::start)
+        writers.forEach(Thread::join)
+        val whole = families.filter { family -> cache.read(family, "1") == files.map { f -> f.replace("JetBrains", family) } }
+        assertEquals(1, whole.size)
+    }
+
     @Test fun anotherFamilyOrStampMisses() {
         cache.write("JetBrainsMono Nerd Font", "1 2 3", files)
         assertNull(cache.read("Hack", "1 2 3"))

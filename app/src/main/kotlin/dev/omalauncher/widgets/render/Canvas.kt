@@ -95,7 +95,7 @@ private const val MAX_SOLIDS = 256
 
 private const val MAX_KEPT = 256
 
-private const val MAX_TEXT_LAYOUTS = 512
+private const val MAX_TEXT_LAYOUTS = 64
 
 private class InstanceTexts {
     var density = Float.NaN
