@@ -67,15 +67,18 @@ a module folder; the OWL language is under
   `store/` the widget store and sharing; `voice/` the Voice screen
 - `voice/`: what Voice runs on: its session with an agent, the agents' links,
   speech to text (the phone's recognizer or Parakeet) and text to speech
-- `apps/`: the phone's Android apps, their shortcuts, usage and icon packs
+- `apps/`: the phone's Android apps, their shortcuts, usage and icon packs,
+  and `AppHit`, one entry of the launcher's app list (Android, Linux, OWL,
+  shortcut or the store) with how it opens and its menu's actions
 - `net/`: HTTPS with pinning, WebSocket, the local network
 - `storage/`: the launcher's own data directories (`LauncherData`), the
   phone's folders and shared storage that Files and Linux reach, and file
   names' MIME types
 - `system/`: small Android helpers (notifications, broadcasts, permissions,
   URLs and sharing, the app language)
-- `widgets/`: the widget engine (`render/` draws nodes, `runtime/` holds a
-  running widget and its `android.*` sources); the language itself, its
+- `widgets/`: the widget engine (`render/` draws nodes, a Browser's WebView
+  and a Terminal's window among them, and renders previews offscreen;
+  `runtime/` holds a running widget and its `android.*` sources); the language itself, its
   compiler (`lang/`) and the store's checks (`market/`) are in the `owl` module.
   A widget's state and sources live in its `WidgetInstance`, which runs while
   its page or a neighbour is on screen, but the pager composes only the pages
@@ -86,9 +89,9 @@ a module folder; the OWL language is under
   launcher's current palette and style (`LauncherStyle.kt`)
 - `graphics/`: decoding images and icons, icon masks and wallpaper crops, and
   `PixelsNative`
-- Only `ui/`, `widgets/` and the package root use `ui/` (`UiImportTest`): what
-  other packages share with it goes in `theme/`, `graphics/`, `storage/` or
-  `system/`
+- Only `ui/`, `widgets/render/` and the package root use `ui/`
+  (`UiImportTest`): what other packages share with it goes in `theme/`,
+  `graphics/`, `storage/`, `apps/` or `system/`
 - `upgrade/`: how installs follow app updates (see below)
 
 ## Rendering
@@ -136,6 +139,12 @@ a device with a release build before changing one.
   installed and what has updates from `derivedStateOf`. Asking
   `installedVersion` for each entry while composing checks files on disk with
   every key typed in the search.
+- **The store's grid** (`StoreFilter`, `ui/store/StoreScreen.kt`) prefetches
+  with `LazyGridPrefetchStrategy()`, not Compose's default cache window. The
+  cache window composes the cards around the visible ones again inside the
+  measure pass after each change to the filter: after a scroll, typing in the
+  search spent up to 48 ms of a frame there on a Pixel 10. What it shows is
+  filtered once, in `Shelf`, for the list and the tablet's detail pane.
 
 ## Page curl
 
@@ -167,7 +176,7 @@ the sheet, outline and turns, not the painting: check that on a device.
 ## Browser tiles
 
 A widget's `Browser` node draws an Android System WebView inside the tile
-(`ui/BrowserView.kt`), not a client of the Wayland compositor. Nothing runs in
+(`widgets/render/BrowserView.kt`), not a client of the Wayland compositor. Nothing runs in
 the guest, so a file with a Browser needs no Linux, and its frames go into the
 tile the way any other view's do. What the page may reach is decided there and
 nowhere else: https only, no file or content access, script and DOM storage only

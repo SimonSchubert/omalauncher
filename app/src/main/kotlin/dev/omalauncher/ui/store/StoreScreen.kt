@@ -8,6 +8,7 @@ import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -32,6 +33,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
+import androidx.compose.foundation.lazy.grid.LazyGridPrefetchStrategy
 import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
@@ -139,6 +141,7 @@ fun StoreScreen(
             OwlKind.entries.associateWith { StoreFilter() }.also { if (initialKind == OwlKind.Face) it.getValue(OwlKind.Widget).tab = FULL_SCREEN }
         }
     val filter = filters.getValue(kind)
+    val shelf = remember(market, faces, filter) { Shelf(market, faces, filter) }
     LaunchedEffect(kind) { for (m in shelves) launch { m.refresh() } }
     val detail = open?.let { (k, id) -> shelves.firstOrNull { it.kind == k }?.let { m -> m.entries.firstOrNull { it.id == id }?.let { Listed(m, it) } } }
     val back = {
@@ -166,7 +169,7 @@ fun StoreScreen(
         ) {
             BoxWithConstraints {
                 val paneWidth = (maxWidth * 0.42f).coerceIn(340.dp, 520.dp)
-                val picked = if (wide) detail ?: shownEntries(market, faces, filter) { it.market.installedVersion(it.e) != null }.firstOrNull() else detail
+                val picked = if (wide) detail ?: shelf.first else detail
                 val select = { l: Listed ->
                     open = l.market.kind to l.e.id
                     message = null
@@ -210,7 +213,7 @@ fun StoreScreen(
                     )
                 }
                 val list = @Composable { modifier: Modifier ->
-                    StoreList(engine, market, faces, agents, page, theme, filter, ratingsOf, if (wide) picked?.key else null, modifier, select, onDismiss, onOpenApp)
+                    StoreList(engine, market, faces, agents, page, theme, filter, shelf, ratingsOf, if (wide) picked?.key else null, modifier, select, onDismiss, onOpenApp)
                 }
                 when {
                     wide ->
@@ -314,10 +317,22 @@ private fun StoreSwitch(
     }
 }
 
+@OptIn(ExperimentalFoundationApi::class)
 private class StoreFilter {
     var query by mutableStateOf("")
     var tab by mutableStateOf(ALL)
-    val grid = LazyGridState()
+    val grid = LazyGridState(prefetchStrategy = LazyGridPrefetchStrategy())
+}
+
+private class Shelf(
+    market: Market,
+    faces: Market?,
+    filter: StoreFilter,
+) {
+    val installedKeys by derivedStateOf { listed(market, faces).filter { it.market.installedVersion(it.e) != null }.mapTo(HashSet()) { it.key } }
+    val updates by derivedStateOf { listed(market, faces).count { it.market.hasUpdate(it.e) } }
+    val shown by derivedStateOf { shownEntries(market, faces, filter) { it.key in installedKeys } }
+    val first by derivedStateOf { shown.firstOrNull() }
 }
 
 private data class Listed(
@@ -336,6 +351,7 @@ private fun StoreList(
     page: Int,
     theme: String?,
     filter: StoreFilter,
+    shelf: Shelf,
     ratingsOf: (Listed) -> Map<String, Double>,
     selected: String?,
     modifier: Modifier,
@@ -350,10 +366,8 @@ private fun StoreList(
     val keyboard = LocalSoftwareKeyboardController.current
     Column(modifier) {
         val all = listed(market, faces)
-        val installedKeys by remember(market, faces) {
-            derivedStateOf { listed(market, faces).filter { it.market.installedVersion(it.e) != null }.mapTo(HashSet()) { it.key } }
-        }
-        val updates by remember(market, faces) { derivedStateOf { listed(market, faces).count { it.market.hasUpdate(it.e) } } }
+        val installedKeys = shelf.installedKeys
+        val updates = shelf.updates
         val installed = all.filter { it.key in installedKeys }
         val tabs =
             buildList {
@@ -372,7 +386,7 @@ private fun StoreList(
         val featuring = apps && filter.tab == ALL && q.isEmpty()
         val notInstalled = { l: Listed -> l.key !in installedKeys }
         val featured = if (featuring) all.filter { it.e.supported && notInstalled(it) }.take(FEATURED) else emptyList()
-        val shown = shownEntries(market, faces, filter) { it.key in installedKeys }.filter { !featuring || notInstalled(it) } - featured.toSet()
+        val shown = shelf.shown.filter { !featuring || notInstalled(it) } - featured.toSet()
         val loading = market.loading || faces?.loading == true
         val error = market.error ?: faces?.error
 

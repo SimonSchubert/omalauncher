@@ -1,4 +1,4 @@
-package dev.omalauncher.ui.home
+package dev.omalauncher.apps
 
 import dev.omalauncher.linux.AppRemoval
 import dev.omalauncher.linux.LinuxApp

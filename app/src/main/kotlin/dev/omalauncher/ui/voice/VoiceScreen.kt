@@ -182,7 +182,7 @@ import dev.omalauncher.ui.TextSize
 import dev.omalauncher.ui.card
 import dev.omalauncher.ui.home.MicIcon
 import dev.omalauncher.ui.home.VoiceIcon
-import dev.omalauncher.ui.settings.SettingsPage
+import dev.omalauncher.SettingsPage
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable

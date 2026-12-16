@@ -68,6 +68,7 @@ import dev.omalauncher.theme.Palette
 import dev.omalauncher.ui.TextSize
 import dev.omalauncher.ui.frame
 import dev.omalauncher.ui.holdsKeys
+import dev.omalauncher.apps.initials
 
 @Composable
 fun FolderTile(

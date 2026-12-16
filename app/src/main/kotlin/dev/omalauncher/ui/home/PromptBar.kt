@@ -32,7 +32,9 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.State
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
@@ -79,7 +81,9 @@ import dev.omalauncher.R
 import dev.omalauncher.Runtime
 import dev.omalauncher.linux.Agent
 import dev.omalauncher.linux.agentInvocation
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.withContext
 import androidx.compose.foundation.gestures.detectTapGestures
 import dev.omalauncher.system.hasPermission
 import dev.omalauncher.ui.ChoicePopup
@@ -93,9 +97,10 @@ import dev.omalauncher.theme.Palette
 import dev.omalauncher.ui.Symbol
 import dev.omalauncher.ui.TextSize
 import dev.omalauncher.ui.keyActivated
-import dev.omalauncher.ui.settings.SettingsPage
+import dev.omalauncher.SettingsPage
 import dev.omalauncher.ui.tile
 import dev.omalauncher.voice.Speech
+import dev.omalauncher.apps.recentApps
 
 enum class PromptRequest { Type, Send, Listen, Release }
 
@@ -529,17 +534,29 @@ private class AboveAnchor(
     )
 }
 
-/** Asking means package manager calls; a recognizer may have been installed or picked meanwhile. */
 @Composable
 internal fun rememberOpensVoice(
     runtime: Runtime,
     agent: Agent?,
     linux: Boolean,
 ): Boolean {
+    val recognizer by rememberRecognizer()
+    return linux && runtime.voice.talksTo(agent) && recognizer
+}
+
+private var recognizerFound = false
+
+/** Asking means package manager calls; a recognizer may have been installed or picked meanwhile. */
+@Composable
+internal fun rememberRecognizer(): State<Boolean> {
+    val context = LocalContext.current.applicationContext
     var resumes by remember { mutableIntStateOf(0) }
     LifecycleResumeEffect(Unit) {
         resumes++
         onPauseOrDispose {}
     }
-    return remember(agent, linux, resumes) { linux && runtime.voice.opensFor(agent) }
+    return produceState(recognizerFound, resumes) {
+        value = withContext(Dispatchers.IO) { Speech.available(context) }
+        recognizerFound = value
+    }
 }

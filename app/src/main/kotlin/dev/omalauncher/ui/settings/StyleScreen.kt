@@ -133,9 +133,9 @@ import dev.omalauncher.ui.terminal.AsciiArt
 import dev.omalauncher.ui.terminal.SplashLoop
 import dev.omalauncher.ui.terminal.SplashThumbnail
 import dev.omalauncher.ui.home.TileLabel
-import dev.omalauncher.ui.home.familiarApps
-import dev.omalauncher.ui.home.icons
-import dev.omalauncher.ui.home.initials
+import dev.omalauncher.apps.familiarApps
+import dev.omalauncher.apps.icons
+import dev.omalauncher.apps.initials
 import dev.omalauncher.ui.home.showsLabel
 import dev.omalauncher.ui.home.tileFrame
 import dev.omalauncher.ui.home.tileIconSize

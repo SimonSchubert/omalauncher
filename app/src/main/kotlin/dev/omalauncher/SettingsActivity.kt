@@ -7,7 +7,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.setValue
-import dev.omalauncher.ui.settings.SettingsPage
 import dev.omalauncher.ui.settings.SettingsPages
 
 class SettingsActivity : InstantActivity() {
@@ -64,4 +63,32 @@ class SettingsActivity : InstantActivity() {
                 .putExtra(EXTRA_PAGE, page.name)
                 .apply { if (homePage != null) putExtra(EXTRA_HOME_PAGE, homePage) }
     }
+}
+
+enum class SettingsPage {
+    Settings,
+    Style,
+
+    Pages,
+
+    Themes,
+    Agents,
+    Store,
+
+    FaceStore,
+
+    AppStore,
+    Packages,
+
+    Linux,
+    Licenses,
+    Gestures,
+
+    Permissions,
+
+    Computers,
+
+    HallOfFame,
+
+    PanelStore,
 }

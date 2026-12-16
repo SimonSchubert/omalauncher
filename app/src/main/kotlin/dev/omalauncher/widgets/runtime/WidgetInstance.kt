@@ -28,8 +28,8 @@ import androidx.compose.ui.graphics.toArgb
 import dev.omalauncher.linux.ShellResult
 import dev.omalauncher.theme.Setting
 import dev.omalauncher.theme.Style
-import dev.omalauncher.ui.home.EmbeddedTerminal
-import dev.omalauncher.ui.EmbeddedBrowser
+import dev.omalauncher.widgets.render.EmbeddedTerminal
+import dev.omalauncher.widgets.render.EmbeddedBrowser
 import dev.omalauncher.theme.LauncherStyle
 import dev.omalauncher.theme.Palette
 import dev.omalauncher.widgets.HTTP_TOO_BIG
@@ -75,6 +75,8 @@ import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.isActive
@@ -134,10 +136,10 @@ interface Services {
 
     suspend fun stream(
         command: String,
-        onLine: (String) -> Unit,
+        onLine: suspend (String) -> Unit,
     )
 
-    fun android(name: String): Value
+    suspend fun android(name: String): Value
 
     fun androidUpdates(name: String): Flow<Value>? = null
 
@@ -550,8 +552,9 @@ class WidgetInstance(
             val r = services.http(url, sent, POST_TIMEOUT_S, bytes, method, pin)
             val ok = r.code in 200..299
             if (!ok && slot == null) report("post: ${httpFailure(r)}")
+            val out = if (slot == null || r.out.isEmpty()) Null else withContext(Dispatchers.Default) { Json.parseOrText(r.out) }
             if (slot != null && posts[slot] == n) {
-                write(slot, Obj(mapOf("code" to Num(r.code.toDouble()), "ok" to if (ok) TRUE else FALSE, "out" to if (r.out.isEmpty()) Null else Json.parseOrText(r.out), "err" to Str(r.err))))
+                write(slot, Obj(mapOf("code" to Num(r.code.toDouble()), "ok" to if (ok) TRUE else FALSE, "out" to out, "err" to Str(r.err))))
             }
             if (ok) refresh()
         }
@@ -826,14 +829,25 @@ class WidgetInstance(
                                     continue
                                 }
                                 val current = if (g.arg!!.const == null) ({ active() && eval(g.arg!!, root, g.name) == command }) else active
-                                val ended = untilPaused(current, g) { services.stream(command.toString()) { line -> set(slot, g, line) } }
+                                val ended =
+                                    untilPaused(current, g) {
+                                        flow { services.stream(command.toString()) { line -> emit(line) } }
+                                            .map { line -> valueOf(g, line) }
+                                            .flowOn(Dispatchers.Default)
+                                            .collect { set(slot, g, it) }
+                                    }
                                 if (ended) delay(5000)
                             }
                             "ws" -> untilPaused(active, g) { listen(slot, g) }
                             "file" ->
                                 untilPaused(active, g) {
                                     snapshotFlow { eval(g.arg!!, root, g.name) }.collectLatest { path ->
-                                        if (path != Null) services.fileUpdates(path.toString()).collect { text -> set(slot, g, text) }
+                                        if (path != Null) {
+                                            services.fileUpdates(path.toString())
+                                                .map { text -> valueOf(g, text) }
+                                                .flowOn(Dispatchers.Default)
+                                                .collect { set(slot, g, it) }
+                                        }
                                     }
                                 }
                             else -> {
@@ -1300,12 +1314,17 @@ class WidgetInstance(
         }
     }
 
+    private fun valueOf(
+        g: Global.Source,
+        text: String,
+    ) = if (g.json) Json.parseOrText(text) else Str(text)
+
     private fun set(
         slot: Int,
         g: Global.Source,
-        line: String,
+        value: Value,
     ) {
-        write(slot, if (g.json) Json.parseOrText(line) else Str(line))
+        write(slot, value)
         sample(g)
     }
 
