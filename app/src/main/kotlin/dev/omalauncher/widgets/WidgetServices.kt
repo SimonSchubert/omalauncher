@@ -97,6 +97,7 @@ import dev.omalauncher.apps.open
 import dev.omalauncher.apps.recentApps
 import dev.omalauncher.widgets.runtime.battery
 import dev.omalauncher.widgets.runtime.AirPods
+import dev.omalauncher.widgets.runtime.Acceleration
 import dev.omalauncher.widgets.runtime.Alarm
 import dev.omalauncher.widgets.runtime.Media
 import dev.omalauncher.widgets.runtime.Modes
@@ -110,6 +111,7 @@ import dev.omalauncher.PickActivity
 import dev.omalauncher.widgets.runtime.Services
 import dev.omalauncher.widgets.runtime.Sim
 import dev.omalauncher.widgets.runtime.Streams
+import dev.omalauncher.widgets.runtime.Surroundings
 import dev.omalauncher.widgets.runtime.SystemPanels
 import dev.omalauncher.widgets.runtime.Volume
 import dev.omalauncher.widgets.runtime.watchFile
@@ -182,6 +184,8 @@ class WidgetServices(
     private val modes = Modes(context)
     private val sim = Sim(context)
     private val motion = Motion(context)
+    private val acceleration = Acceleration(context)
+    val surroundings = Surroundings(context)
     val airpods = AirPods(context, scope)
     val calls = PhoneCalls(context, media)
     val sms = PhoneSms(context)
@@ -252,6 +256,8 @@ class WidgetServices(
             "modes" -> modes.updates()
             "sim" -> sim.updates()
             "motion" -> motion.updates()
+            "acceleration" -> acceleration.updates()
+            "environment" -> surroundings.updates()
             "location" -> runtime.location.updates()
             "calendar" -> runtime.calendar.updates()
             "calls" -> calls.updates()

@@ -131,6 +131,7 @@ class WidgetEngine(
     var view by services::view
 
     val airpods get() = services.airpods
+    val surroundings get() = services.surroundings
 
     val volume get() = services.volume
 
@@ -1263,8 +1264,9 @@ class WidgetEngine(
 
             ## The phone
 
-            The phone's approximate location, its calendar, the AirPods connected to it and its battery are
-            `omalauncher location`, `omalauncher calendar [days]`, `omalauncher airpods` and `omalauncher battery`
+            The phone's approximate location, its calendar, the AirPods connected to it, its battery and what its
+            air pressure, light, temperature and humidity sensors read are `omalauncher location`,
+            `omalauncher calendar [days]`, `omalauncher airpods`, `omalauncher battery` and `omalauncher environment`
             (JSON; `omalauncher --help` says more), where the launcher was allowed them.
             `omalauncher notify <title> [text]` puts a notification on the phone, to tell the user something they should
             know while away, such as a long task being done; `omalauncher share <file>...` opens Android's share sheet for files, to send them on

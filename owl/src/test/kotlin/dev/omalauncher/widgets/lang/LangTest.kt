@@ -1551,6 +1551,15 @@ class LangTest {
         assertTrue(compileError(src.replace("owl: 21", "owl: 20")).contains("android.motion needs owl 21"))
     }
 
+    @Test fun androidAccelerationAndEnvironment() {
+        val src = "widget {\n meta { owl: 33 }\n source a = android.acceleration\n source e = android.environment\n state n = 0\n on a { if value.shakes > old.shakes { n = n + 1 } }\n Text { text: \"\${n} \${e.pressure ?? \"-\"}\" } }"
+        val p = Compiler.compile(src)
+        assertEquals(listOf("android.acceleration", "android.environment"), p.globals.filterIsInstance<Global.Source>().map { it.kind })
+        assertTrue(!p.needsLinux)
+        assertEquals(listOf("read how the phone is moved and shaken while it shows", "read the phone's air pressure, light, temperature and humidity sensors while it shows"), p.commands)
+        assertTrue(compileError(src.replace("owl: 33", "owl: 32")).contains("android.acceleration needs owl 33"))
+    }
+
     @Test fun everyFrame() {
         val src = "widget {\n meta { owl: 21 }\n state x = 0\n every frame { x = x + 100 * dt }\n Text { text: x } }"
         val p = Compiler.compile(src)
