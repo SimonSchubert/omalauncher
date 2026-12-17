@@ -11,13 +11,13 @@ a3db0ca53167690a5c5923ca0f05e38f	fixed-in	57	ANR in Path.op in screenRing (Scree
 9f2dcee378bace3327d7f2f61b0ef78a	not-app	56	ANR in IWindowSession.relayout binder call, realme 11x, no app frame
 bc6d88313cbe52882affbaf21631c6df	not-app	56	ANR in libminikin line breaking, one report, not looked into further
 0ba258ba1ad8f8371f62389c1d6ffe9a	watching	56	SIGSEGV in vulkan.samsung.so, Samsung API 37 only, 7 users; driver crash, might be avoidable by not using Vulkan there
-df0e1dd19a31e299cb4668528c7c200b	not-app	56	input ANR (no focused window), nativePollOnce without a cause
-a6de15e9a91794d45b55e1a9282d0460	not-app	56	input ANR, nativePollOnce without a cause
+df0e1dd19a31e299cb4668528c7c200b	not-app	57	input ANR (no focused window), nativePollOnce without a cause
+a6de15e9a91794d45b55e1a9282d0460	not-app	57	input ANR, nativePollOnce without a cause
 0878a7e559b9b01cef700f5aa7b3d2a4	not-app	56	ANR in libGLES_mali shader compile
 d6f045ccd040889d1a975d071fe8a68a	not-app	56	ANR, root cause unknown, nativePollOnce
 5de039f748e8339f8f743a9120482980	unreviewed	43	CRASH java.lang.IllegalStateException / Unknown Source - p12.n, not reviewed
 7eed1be192b4c2a320968e14c6d5116e	watching	57	ClassNotFoundException instantiating an activity, Honor devices only, no class name in the report, 3 users
-c002f2cb2cedf2c772ad5e23d562bc0b	unreviewed	54	ANR Input dispatching timed out (No focused window) / Native method - android.os.MessageQueue.nativePollOnce, not reviewed
+c002f2cb2cedf2c772ad5e23d562bc0b	not-app	57	input ANR (no focused window), nativePollOnce without a cause, API 36 only
 01a59150b54ce65aa5014dba7cab1371	unreviewed	43	CRASH java.lang.IllegalStateException / dev.omalauncher.voice.ParakeetModel.on, not reviewed
 111c48c0fbd6312e31f26ff625c2eec1	fixed-in	54	#444 popup back gesture, same "not added to any dispatcher" crash, no reports after 53
 cffa7ef3e0bac23aa16c1b8711d2a0d1	unreviewed	43	CRASH java.lang.IllegalStateException / Unknown Source - p12.n, not reviewed
@@ -140,3 +140,8 @@ fb4731badc25ca95f84fdecd83b96bfd	unreviewed	54	ANR Input dispatching timed out /
 fc5c741bcafded789a73123a870134c2	unreviewed	50	ANR Input dispatching timed out / [libminikin.so] minikin::getPrevWordBreakForCache, not reviewed
 fe209b5f4965b53edae6b46f7dcfc386	unreviewed	54	ANR Input dispatching timed out / Unknown Source - h62.h, not reviewed
 fee1ac46283ef721c522be63657e1745	unreviewed	52	ANR Input dispatching timed out / com.transsion.hubcore.appturbo.Implement.TranAppturboComponentImpl.doAnimationBegin, not reviewed
+411409a82e6dbffeaae513262283ec02	fixed-in	59	createVirtualDisplay refused an empty wallpaper surface (0 width or height) on Galaxy Z Folds, API 37; the engine now treats it as no surface
+27d831ecf09eedfd6794e4886ea460f3	fixed-in	59	createVirtualDisplay refused an empty wallpaper surface (0 width or height) on Galaxy Z Folds, API 37; the engine now treats it as no surface
+560390270329a261bf336fa45403bb5f	fixed-in	59	createVirtualDisplay refused an empty wallpaper surface (0 width or height) on Galaxy Z Folds, API 37; the engine now treats it as no surface
+075f63d036e9601c88184db0ae05bee5	not-app	56	Mali driver hang compiling shaders (libGLES_mali cmpbe_v2_compile_multiple_shaders)
+44ea4c9d0b204c4e07b699a262e32ff1	not-app	56	Mali driver hang compiling shaders (libGLES_mali cmpbe_v2_compile_multiple_shaders)

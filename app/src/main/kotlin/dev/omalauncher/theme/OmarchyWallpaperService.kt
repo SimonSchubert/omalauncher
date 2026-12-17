@@ -131,7 +131,7 @@ class OmarchyWallpaperService : WallpaperService() {
             height: Int,
         ) {
             super.onSurfaceChanged(holder, format, width, height)
-            size = width to height
+            size = drawableSize(width, height)
             imageSurface?.release()
             imageSurface = null
             window?.detach()
@@ -279,6 +279,11 @@ class OmarchyWallpaperService : WallpaperService() {
                 .stateIn(CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate), SharingStarted.Eagerly, emptySet())
     }
 }
+
+internal fun drawableSize(
+    width: Int,
+    height: Int,
+): Pair<Int, Int>? = if (width > 0 && height > 0) width to height else null
 
 private fun releasableCopyOf(surface: Surface): Surface {
     val parcel = Parcel.obtain()
