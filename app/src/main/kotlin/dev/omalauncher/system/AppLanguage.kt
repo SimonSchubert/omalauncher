@@ -45,6 +45,21 @@ object AppLanguage {
 
     private const val KEY = "language"
 
+    fun forAgents(): String? {
+        val phone: LocaleList? = LocaleList.getDefault()
+        val languages = phone?.let { list -> (0 until list.size()).map { list[it].language } } ?: listOf(Locale.getDefault().language)
+        return forAgents(picked.value, languages)
+    }
+
+    internal fun forAgents(
+        picked: String?,
+        phone: List<String>,
+    ): String? {
+        val code = picked ?: phone.map { if (it == "in") "id" else it }.firstOrNull { it in supported }
+        if (code == null || code == "en") return null
+        return Locale.forLanguageTag(code).getDisplayLanguage(Locale.ENGLISH)
+    }
+
     /** res/values-ar and values-fa set R.bool.rtl. A Hebrew phone gets English, left to right. */
     var rightToLeft by mutableStateOf(false)
         private set
