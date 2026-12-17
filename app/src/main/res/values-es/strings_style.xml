@@ -184,4 +184,5 @@
     <string name="style_wallpaper_like_home">igual que la principal</string>
     <string name="style_wallpaper_image">imagen</string>
     <string name="style_wallpaper_lock_use">mostrar en la pantalla de bloqueo</string>
+    <string name="style_app_names">nombres de las apps</string>
 </resources>

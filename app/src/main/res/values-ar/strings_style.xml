@@ -227,4 +227,5 @@
     <string name="style_wallpaper_like_home">مثل الشاشة الرئيسية</string>
     <string name="style_wallpaper_image">صورة</string>
     <string name="style_wallpaper_lock_use">عرضها على شاشة القفل</string>
+    <string name="style_app_names">أسماء التطبيقات</string>
 </resources>

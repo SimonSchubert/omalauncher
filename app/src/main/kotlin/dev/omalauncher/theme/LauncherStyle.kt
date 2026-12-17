@@ -99,6 +99,8 @@ object LauncherStyle {
 
     val bareAppIcons get() = !style[Style.APP_TILES]
 
+    val appNames get() = style[Style.APP_NAMES]
+
     val recentApps get() = style[Style.RECENT_APPS]
 
     val appAnimation get() = style[Style.APP_ANIMATION]

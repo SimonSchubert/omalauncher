@@ -90,6 +90,13 @@ class StyleTest {
         assertEquals(ColorSpec.NONE, decoded.style[Style.NAVIGATION_BAR.border])
     }
 
+    @Test fun appNamesShowUntilTurnedOff() {
+        assertTrue(Style()[Style.APP_NAMES])
+        val hidden = StyleFile.decode(mapOf("home.app-names" to false))
+        assertEquals(emptyList<String>(), hidden.problems)
+        assertFalse(hidden.style[Style.APP_NAMES])
+    }
+
     @Test fun appsOpenWithoutAnimationUnlessAsked() {
         assertFalse(Style()[Style.APP_ANIMATION])
         val decoded = StyleFile.decode(mapOf("home.app-animation" to true))

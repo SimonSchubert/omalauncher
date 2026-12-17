@@ -180,4 +180,5 @@
     <string name="style_wallpaper_like_home">sama seperti layar utama</string>
     <string name="style_wallpaper_image">gambar</string>
     <string name="style_wallpaper_lock_use">tampilkan di layar kunci</string>
+    <string name="style_app_names">nama aplikasi</string>
 </resources>

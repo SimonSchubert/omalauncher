@@ -217,4 +217,5 @@
     <string name="style_wallpaper_like_home">홈과 동일</string>
     <string name="style_wallpaper_image">이미지</string>
     <string name="style_wallpaper_lock_use">잠금 화면에 표시</string>
+    <string name="style_app_names">앱 이름</string>
 </resources>

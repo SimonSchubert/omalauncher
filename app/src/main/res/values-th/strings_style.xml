@@ -171,4 +171,5 @@
     <string name="style_wallpaper_like_home">เหมือนหน้าจอหลัก</string>
     <string name="style_wallpaper_image">รูปภาพ</string>
     <string name="style_wallpaper_lock_use">แสดงบนหน้าจอล็อก</string>
+    <string name="style_app_names">ชื่อแอป</string>
 </resources>
