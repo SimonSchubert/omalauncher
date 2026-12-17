@@ -101,4 +101,8 @@
     <string name="settings_days_ago">เมื่อ %1$d วันที่แล้ว</string>
     <string name="permissions_steps">การเคลื่อนไหวร่างกาย</string>
     <string name="permissions_steps_uses">จำนวนก้าววันนี้จากตัวนับก้าว · วิดเจ็ตนับก้าว · เอเจนต์ที่ใช้ omalauncher steps</string>
+    <string name="permissions_screen_agent">เอเจนต์ใช้หน้าจอ</string>
+    <string name="permissions_screen_agent_uses">บริการการช่วยเหลือพิเศษ · เอเจนต์ใน linux อ่านหน้าจอ ถ่ายภาพหน้าจอ และแตะและพิมพ์ในแอปที่คุณอนุญาต · ฟองเสียงแสดงทับแอปอื่น</string>
+    <string name="screen_agent_label">เอเจนต์ Omalauncher</string>
+    <string name="screen_agent_description">ให้เอเจนต์เขียนโค้ดใน Linux ของ Omalauncher อ่านหน้าจอ ถ่ายภาพหน้าจอ และแตะและพิมพ์ในแอปเมื่อคุณอนุญาต และแสดงฟองเสียงของ Omalauncher ทับแอปอื่นระหว่างการสนทนา การปิดจะลืมแอปที่อนุญาตไว้</string>
 </resources>

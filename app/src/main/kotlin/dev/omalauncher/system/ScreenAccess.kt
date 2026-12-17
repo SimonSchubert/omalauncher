@@ -1,0 +1,346 @@
+package dev.omalauncher.system
+
+import android.accessibilityservice.AccessibilityService
+import android.accessibilityservice.GestureDescription
+import android.app.KeyguardManager
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.graphics.Bitmap
+import android.graphics.Path
+import android.graphics.Rect
+import android.net.Uri
+import android.os.Build
+import android.os.Bundle
+import android.os.PowerManager
+import android.os.SystemClock
+import android.view.Display
+import android.view.KeyEvent
+import android.view.accessibility.AccessibilityNodeInfo
+import androidx.annotation.MainThread
+import androidx.annotation.RequiresApi
+import dev.omalauncher.linux.ScreenApp
+import dev.omalauncher.linux.ScreenControl
+import dev.omalauncher.linux.ScreenKey
+import dev.omalauncher.linux.ScreenShot
+import dev.omalauncher.linux.ScreenView
+import dev.omalauncher.linux.ScrollWay
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlinx.coroutines.withContext
+import java.io.ByteArrayOutputStream
+import kotlin.coroutines.resume
+
+internal class ScreenAccess(
+    private val service: AccessibilityService,
+    private val ours: Ours,
+) : ScreenControl {
+    interface Ours {
+        suspend fun aside()
+
+        @MainThread
+        fun hide(hidden: Boolean): Boolean
+
+        @MainThread
+        fun asking(): Boolean
+    }
+
+    val reader = ScreenReader(service)
+
+    @Volatile private var changedAt = 0L
+
+    fun changed() {
+        changedAt = SystemClock.uptimeMillis()
+    }
+
+    override fun locked(): Boolean =
+        service.getSystemService(KeyguardManager::class.java)?.isKeyguardLocked == true ||
+            service.getSystemService(PowerManager::class.java)?.isInteractive == false
+
+    override suspend fun aside() = ours.aside()
+
+    override suspend fun read(): ScreenView? = reader.read()
+
+    override fun nodeApp(id: Int): ScreenApp? = reader.app(reader.node(id))
+
+    override fun appAt(
+        x: Int,
+        y: Int,
+    ): ScreenApp? = reader.appAt(x, y)
+
+    override suspend fun inputApp(): ScreenApp? = reader.inputApp()
+
+    override fun scrollApp(id: Int?): ScreenApp? = reader.app(reader.scrollable(id) ?: if (id == null) reader.appWindow()?.second else reader.node(id))
+
+    override suspend fun tap(id: Int): Boolean {
+        val n = reader.node(id) ?: return false
+        if (n.upTo { it.isClickable }?.performAction(AccessibilityNodeInfo.ACTION_CLICK) == true) return true
+        val (x, y) = uncovered(n) ?: return false
+        return tap(x, y)
+    }
+
+    override suspend fun tap(
+        x: Int,
+        y: Int,
+    ): Boolean = gesture(point(x, y), TAP_MS)
+
+    override suspend fun hold(id: Int): Boolean {
+        val n = reader.node(id) ?: return false
+        if (n.upTo { it.isLongClickable }?.performAction(AccessibilityNodeInfo.ACTION_LONG_CLICK) == true) return true
+        val (x, y) = uncovered(n) ?: return false
+        return hold(x, y)
+    }
+
+    override suspend fun hold(
+        x: Int,
+        y: Int,
+    ): Boolean = gesture(point(x, y), HOLD_MS)
+
+    override suspend fun swipe(
+        from: Pair<Int, Int>,
+        to: Pair<Int, Int>,
+        ms: Long,
+    ): Boolean = gesture(line(from.first.toFloat(), from.second.toFloat(), to.first.toFloat(), to.second.toFloat()), ms)
+
+    override suspend fun scroll(
+        id: Int?,
+        way: ScrollWay,
+    ): Boolean {
+        val n = reader.scrollable(id) ?: return swipeAcross((if (id != null) reader.node(id) else reader.appWindow()?.second) ?: return false, way)
+        val offered = n.actionList.map { it.id }
+        val direct = DIRECT.getValue(way).id
+        if (direct in offered) return n.performAction(direct)
+        val r = Rect().also { n.getBoundsInScreen(it) }
+        val vertical = way == ScrollWay.Up || way == ScrollWay.Down
+        if (vertical != r.width() > r.height() * SIDEWAYS) {
+            val step = if (way == ScrollWay.Down || way == ScrollWay.Right) AccessibilityNodeInfo.ACTION_SCROLL_FORWARD else AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD
+            if (step in offered) return n.performAction(step)
+        }
+        return swipeAcross(n, way)
+    }
+
+    private suspend fun swipeAcross(
+        n: AccessibilityNodeInfo,
+        way: ScrollWay,
+    ): Boolean {
+        val r = Rect().also { n.getBoundsInScreen(it) }
+        if (r.isEmpty) return false
+        val near = 1 - FLICK
+        val x = r.exactCenterX()
+        val y = r.exactCenterY()
+        val path =
+            when (way) {
+                ScrollWay.Down -> line(x, r.top + r.height() * near, x, r.top + r.height() * FLICK)
+                ScrollWay.Up -> line(x, r.top + r.height() * FLICK, x, r.top + r.height() * near)
+                ScrollWay.Right -> line(r.left + r.width() * near, y, r.left + r.width() * FLICK, y)
+                ScrollWay.Left -> line(r.left + r.width() * FLICK, y, r.left + r.width() * near, y)
+            }
+        return gesture(path, SCROLL_MS)
+    }
+
+    override fun type(text: String): Boolean {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            val connection = service.inputMethod?.currentInputConnection
+            if (connection != null) {
+                connection.commitText(text, 1, null)
+                return true
+            }
+        }
+        val n = reader.input() ?: return false
+        val before = if (n.isShowingHintText) "" else n.text?.toString().orEmpty()
+        return setText(n, before + text)
+    }
+
+    override fun fill(text: String): Boolean = reader.input()?.let { setText(it, text) } == true
+
+    private fun setText(
+        n: AccessibilityNodeInfo,
+        text: String,
+    ): Boolean {
+        val args = Bundle().apply { putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE, text) }
+        return n.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, args)
+    }
+
+    override fun key(key: ScreenKey): Boolean? {
+        if (key == ScreenKey.Enter) {
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return null
+            return reader.input()?.performAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_IME_ENTER.id) == true
+        }
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return null
+        val connection = service.inputMethod?.currentInputConnection ?: return false
+        val code = KEYS.getValue(key)
+        val at = SystemClock.uptimeMillis()
+        connection.sendKeyEvent(KeyEvent(at, at, KeyEvent.ACTION_DOWN, code, 0))
+        connection.sendKeyEvent(KeyEvent(at, at, KeyEvent.ACTION_UP, code, 0))
+        return true
+    }
+
+    override fun open(target: String): String? {
+        val intent =
+            if (LINK.matches(target)) {
+                Intent(Intent.ACTION_VIEW, Uri.parse(target))
+            } else {
+                val pm = service.packageManager
+                val launchable = pm.queryIntentActivities(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0)
+                val named = launchable.map { it.activityInfo to it.loadLabel(pm).toString() }
+                val picked =
+                    named.filter { it.first.packageName == target }
+                        .ifEmpty { named.filter { it.second.equals(target, true) } }
+                        .ifEmpty { named.filter { it.second.contains(target, true) } }
+                val apps = picked.distinctBy { it.first.packageName }
+                if (apps.isEmpty()) return "no app is called $target"
+                if (apps.size > 1) return "several apps match $target: ${apps.take(MAX_LISTED).joinToString(", ") { "${it.second} (${it.first.packageName})" }}; open one by its package"
+                val activity = apps.first().first
+                Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER).setClassName(activity.packageName, activity.name)
+            }
+        return try {
+            service.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            null
+        } catch (_: ActivityNotFoundException) {
+            "nothing on the phone opens $target"
+        } catch (e: SecurityException) {
+            "Android won't open $target: ${e.message}"
+        }
+    }
+
+    override fun back() = service.performGlobalAction(AccessibilityService.GLOBAL_ACTION_BACK)
+
+    override fun home() = service.performGlobalAction(AccessibilityService.GLOBAL_ACTION_HOME)
+
+    override suspend fun settle() {
+        val start = SystemClock.uptimeMillis()
+        delay(SETTLE_FIRST_MS)
+        while (SystemClock.uptimeMillis() - changedAt < SETTLE_QUIET_MS && SystemClock.uptimeMillis() - start < SETTLE_MAX_MS) delay(SETTLE_STEP_MS)
+    }
+
+    override suspend fun shot(): ScreenShot? {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return null
+        val bitmap = clear { capture() ?: delay(SHOT_AGAIN_MS).let { capture() } } ?: return null
+        return withContext(Dispatchers.Default) {
+            val png = ByteArrayOutputStream().also { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }.toByteArray()
+            ScreenShot(png, bitmap.width, bitmap.height).also { bitmap.recycle() }
+        }
+    }
+
+    @RequiresApi(Build.VERSION_CODES.R)
+    private suspend fun capture(): Bitmap? =
+        withContext(Dispatchers.Main) {
+            suspendCancellableCoroutine { done ->
+                service.takeScreenshot(
+                    Display.DEFAULT_DISPLAY,
+                    service.mainExecutor,
+                    object : AccessibilityService.TakeScreenshotCallback {
+                        override fun onSuccess(result: AccessibilityService.ScreenshotResult) {
+                            val buffer = result.hardwareBuffer
+                            val wrapped = Bitmap.wrapHardwareBuffer(buffer, result.colorSpace)
+                            val copy = wrapped?.copy(Bitmap.Config.ARGB_8888, false)
+                            wrapped?.recycle()
+                            buffer.close()
+                            done.resume(copy)
+                        }
+
+                        override fun onFailure(errorCode: Int) = done.resume(null)
+                    },
+                )
+            }
+        }
+
+    private suspend fun <T> clear(action: suspend () -> T): T {
+        val hid = withContext(Dispatchers.Main) { ours.hide(true) }
+        if (hid) delay(PEEK_MS)
+        try {
+            return action()
+        } finally {
+            if (hid) withContext(Dispatchers.Main) { ours.hide(false) }
+        }
+    }
+
+    private suspend fun gesture(
+        path: Path,
+        ms: Long,
+    ): Boolean =
+        clear {
+            withContext(Dispatchers.Main) {
+                if (ours.asking()) return@withContext false
+                suspendCancellableCoroutine { done ->
+                    val sent =
+                        service.dispatchGesture(
+                            GestureDescription.Builder().addStroke(GestureDescription.StrokeDescription(path, 0, ms)).build(),
+                            object : AccessibilityService.GestureResultCallback() {
+                                override fun onCompleted(gestureDescription: GestureDescription?) = done.resume(true)
+
+                                override fun onCancelled(gestureDescription: GestureDescription?) = done.resume(false)
+                            },
+                            null,
+                        )
+                    if (!sent) done.resume(false)
+                }
+            }
+        }
+
+    private fun uncovered(n: AccessibilityNodeInfo): Pair<Int, Int>? {
+        val r = Rect().also { n.getBoundsInScreen(it) }
+        val on = reader.appAt(r.centerX(), r.centerY()) ?: return null
+        return if (on.pkg == n.packageName?.toString()) r.centerX() to r.centerY() else null
+    }
+
+    private fun AccessibilityNodeInfo.upTo(what: (AccessibilityNodeInfo) -> Boolean): AccessibilityNodeInfo? {
+        var n: AccessibilityNodeInfo? = this
+        while (n != null && !what(n)) n = n.parent
+        return n
+    }
+
+    private fun point(
+        x: Int,
+        y: Int,
+    ) = Path().apply { moveTo(x.toFloat(), y.toFloat()) }
+
+    private fun line(
+        x1: Float,
+        y1: Float,
+        x2: Float,
+        y2: Float,
+    ) = Path().apply {
+        moveTo(x1, y1)
+        lineTo(x2, y2)
+    }
+
+    private companion object {
+        const val TAP_MS = 50L
+        const val HOLD_MS = 700L
+        const val SCROLL_MS = 400L
+        const val FLICK = 0.25f
+        const val SIDEWAYS = 2f
+        const val SETTLE_FIRST_MS = 150L
+        const val SETTLE_QUIET_MS = 300L
+        const val SETTLE_MAX_MS = 2_500L
+        const val SETTLE_STEP_MS = 50L
+        const val SHOT_AGAIN_MS = 400L
+        const val PEEK_MS = 80L
+        const val MAX_LISTED = 8
+        val LINK = Regex("^[a-zA-Z][a-zA-Z0-9+.-]*:\\S+$")
+        val DIRECT =
+            mapOf(
+                ScrollWay.Up to AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_UP,
+                ScrollWay.Down to AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_DOWN,
+                ScrollWay.Left to AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_LEFT,
+                ScrollWay.Right to AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_RIGHT,
+            )
+        val KEYS =
+            mapOf(
+                ScreenKey.Tab to KeyEvent.KEYCODE_TAB,
+                ScreenKey.Backspace to KeyEvent.KEYCODE_DEL,
+                ScreenKey.Delete to KeyEvent.KEYCODE_FORWARD_DEL,
+                ScreenKey.Escape to KeyEvent.KEYCODE_ESCAPE,
+                ScreenKey.Space to KeyEvent.KEYCODE_SPACE,
+                ScreenKey.Up to KeyEvent.KEYCODE_DPAD_UP,
+                ScreenKey.Down to KeyEvent.KEYCODE_DPAD_DOWN,
+                ScreenKey.Left to KeyEvent.KEYCODE_DPAD_LEFT,
+                ScreenKey.Right to KeyEvent.KEYCODE_DPAD_RIGHT,
+                ScreenKey.Home to KeyEvent.KEYCODE_MOVE_HOME,
+                ScreenKey.End to KeyEvent.KEYCODE_MOVE_END,
+                ScreenKey.PageUp to KeyEvent.KEYCODE_PAGE_UP,
+                ScreenKey.PageDown to KeyEvent.KEYCODE_PAGE_DOWN,
+            )
+    }
+}

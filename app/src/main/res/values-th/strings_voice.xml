@@ -120,5 +120,10 @@
     <string name="voice_attach_paste">วาง</string>
     <string name="voice_attach_failed">แนบรูปภาพนั้นไม่ได้</string>
     <string name="voice_detach">นำออก</string>
+    <string name="screen_ask_title">ให้เอเจนต์ใช้ %1$s ไหม</string>
+    <string name="screen_ask_detail">เอเจนต์จะแตะและพิมพ์ในแอปนั้น อนุญาตมีผล 10 นาที เสมอจนกว่าคุณจะปิดในการตั้งค่า</string>
+    <string name="screen_ask_no">ไม่</string>
+    <string name="screen_ask_allow">อนุญาต</string>
+    <string name="screen_ask_always">เสมอ</string>
     <string name="voice_home_bubble">ฟองบนหน้าจอหลัก</string>
 </resources>

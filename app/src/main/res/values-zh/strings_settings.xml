@@ -105,4 +105,8 @@
     <string name="settings_days_ago">%1$d 天前</string>
     <string name="permissions_steps">身体活动</string>
     <string name="permissions_steps_uses">你今天的步数，来自计步器 · 步数小组件 · 智能体用 omalauncher steps</string>
+    <string name="permissions_screen_agent">智能体使用屏幕</string>
+    <string name="permissions_screen_agent_uses">无障碍服务 · Linux 中的智能体可读取屏幕、截屏，并在你允许的应用中点按和输入 · 语音气泡会显示在其他应用上方</string>
+    <string name="screen_agent_label">Omalauncher 智能体</string>
+    <string name="screen_agent_description">让 Omalauncher 的 Linux 中的编程智能体读取屏幕、截屏，并在你允许后于应用中点按和输入，并在对话期间将 Omalauncher 的语音气泡显示在其他应用上方。关闭后会忘记已允许的应用。</string>
 </resources>

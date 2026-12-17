@@ -105,4 +105,8 @@
     <string name="settings_days_ago">%1$d 天前</string>
     <string name="permissions_steps">體能活動</string>
     <string name="permissions_steps_uses">你今天的步數，來自計步器 · 步數小工具 · AI 代理用 omalauncher steps</string>
+    <string name="permissions_screen_agent">AI 代理使用螢幕</string>
+    <string name="permissions_screen_agent_uses">無障礙服務 · Linux 中的 AI 代理可讀取螢幕、截圖，並在你允許的應用程式中點按和輸入 · 語音氣泡會顯示在其他應用程式上方</string>
+    <string name="screen_agent_label">Omalauncher AI 代理</string>
+    <string name="screen_agent_description">讓 Omalauncher 的 Linux 中的程式開發代理讀取螢幕、截圖，並在你允許後於應用程式中點按和輸入，並在對話期間將 Omalauncher 的語音氣泡顯示在其他應用程式上方。關閉後會忘記已允許的應用程式。</string>
 </resources>

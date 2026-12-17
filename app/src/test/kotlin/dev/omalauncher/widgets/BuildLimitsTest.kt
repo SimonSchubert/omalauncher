@@ -7,8 +7,8 @@ import org.junit.Test
 import java.io.File
 
 class BuildLimitsTest {
-    private val play = BuildLimits(readsTexts = false, readsCallLog = false)
-    private val github = BuildLimits(readsTexts = true, readsCallLog = true)
+    private val play = BuildLimits(readsTexts = false, readsCallLog = false, usesScreen = false)
+    private val github = BuildLimits(readsTexts = true, readsCallLog = true, usesScreen = true)
 
     private fun example(name: String) = Compiler.compile(File("src/main/assets/widgets/examples/$name.owl").readText())
 
@@ -21,7 +21,7 @@ class BuildLimitsTest {
     @Test fun githubWarnsAboutNothing() {
         assertEquals(emptyList<String>(), github.warnings(example("messages")))
         assertEquals(emptyList<String>(), github.warnings(example("phone")))
-        assertEquals("", github.guide)
+        assertEquals(BuildLimits.SCREEN, github.guide)
     }
 
     @Test fun playGuideSaysWhatItCantRead() {
@@ -30,10 +30,12 @@ class BuildLimitsTest {
         assertTrue(guide.contains(BuildLimits.NO_TEXTS))
         assertTrue(guide.contains(BuildLimits.NO_CALL_LOG))
         assertTrue(guide.endsWith("instead.\n"))
+        assertTrue(!guide.contains("omalauncher screen"))
     }
 
-    @Test fun githubGuideIsUnchanged() {
-        assertEquals(WidgetEngine.agentGuide(github), WidgetEngine.agentGuide(BuildLimits(readsTexts = true, readsCallLog = true)))
-        assertTrue(!WidgetEngine.agentGuide(github).contains("Google Play"))
+    @Test fun githubGuideTellsAboutTheScreenOnly() {
+        val guide = WidgetEngine.agentGuide(github)
+        assertTrue(guide.endsWith(BuildLimits.SCREEN))
+        assertTrue(!guide.contains("Google Play"))
     }
 }

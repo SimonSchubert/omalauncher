@@ -36,6 +36,7 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.lifecycle.compose.LifecycleStartEffect
 import dev.omalauncher.R
 import dev.omalauncher.Runtime
+import dev.omalauncher.ScreenAgent
 import dev.omalauncher.ui.voice.BubbleOrb
 import dev.omalauncher.ui.voice.BubbleSize
 import dev.omalauncher.ui.voice.PixelBin
@@ -51,7 +52,7 @@ internal fun VoiceBubble(
     modifier: Modifier = Modifier,
 ) {
     val session = runtime.voice
-    if (session.phase == VoiceSession.Phase.Off || !session.homeBubble) return
+    if (session.phase == VoiceSession.Phase.Off || !session.homeBubble || ScreenAgent.on) return
     val context = LocalContext.current
     val speaker = runtime.speaker
     val speech = remember { Speech(context.applicationContext) { speaker.locale } }

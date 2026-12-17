@@ -1,0 +1,353 @@
+package dev.omalauncher.linux
+
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.async
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class ScreenCommandsTest {
+    private val chat = ScreenApp("org.chat", "Chat")
+    private val own = ScreenApp("dev.omalauncher", "Omalauncher")
+
+    private class FakeScreen(
+        var app: ScreenApp,
+    ) : ScreenControl {
+        val done = ArrayList<String>()
+        var focusedField = true
+        var asides = 0
+        var settles = 0
+        var lockedNow = false
+
+        var lockAfterReads: Int? = null
+
+        override fun locked() = lockedNow || lockAfterReads?.let { reads >= it } == true
+
+        override suspend fun aside() {
+            asides++
+        }
+
+        var extra = emptyList<ScreenNode>()
+        var reads = 0
+
+        override suspend fun read() =
+            ScreenView(
+                app,
+                1080,
+                2400,
+                keyboard = false,
+                nodes =
+                    listOf(
+                        ScreenNode("Button", "Send", "", "send", listOf(900, 2200, 1060, 2300), click = true),
+                        ScreenNode("EditText", "", "Message", "input", listOf(0, 2200, 880, 2300), edit = true, focused = true),
+                    ) + extra,
+            ).also { reads++ }
+
+        override suspend fun shot() = ScreenShot(byteArrayOf(1, 2, 3), 1080, 2400)
+
+        override fun nodeApp(id: Int) = app.takeIf { id in 0..1 + extra.size }
+
+        override fun appAt(
+            x: Int,
+            y: Int,
+        ) = app.takeIf { x < 1080 && y < 2400 }
+
+        override suspend fun inputApp() = app.takeIf { focusedField }
+
+        override suspend fun tap(id: Int) = true.also { done += "tap $id" }
+
+        override suspend fun tap(
+            x: Int,
+            y: Int,
+        ) = true.also { done += "tap $x $y" }
+
+        var scrollsLeft = 1
+
+        override fun scrollApp(id: Int?) = app.takeIf { id == null || id == 0 }
+
+        override suspend fun scroll(
+            id: Int?,
+            way: ScrollWay,
+        ) = (scrollsLeft-- > 0).also { if (it) done += "scroll $id $way" }
+
+        override suspend fun swipe(
+            from: Pair<Int, Int>,
+            to: Pair<Int, Int>,
+            ms: Long,
+        ) = true.also { done += "swipe $from $to $ms" }
+
+        override suspend fun hold(id: Int) = true.also { done += "hold $id" }
+
+        override suspend fun hold(
+            x: Int,
+            y: Int,
+        ) = true.also { done += "hold $x $y" }
+
+        var oldAndroid = false
+
+        override fun open(target: String) = if (target == "Nope") "no app is called Nope" else null.also { done += "open $target" }
+
+        override fun type(text: String) = true.also { done += "type $text" }
+
+        override fun fill(text: String) = true.also { done += "fill $text" }
+
+        var android10 = false
+
+        override fun key(key: ScreenKey) = if ((oldAndroid && key != ScreenKey.Enter) || android10) null else true.also { done += "key $key" }
+
+        override fun back() = true.also { done += "back" }
+
+        override fun home() = true.also { done += "home" }
+
+        override suspend fun settle() {
+            settles++
+        }
+    }
+
+    private val screen = FakeScreen(chat)
+    private val asked = ArrayList<ScreenApp>()
+    private var yes = true
+    private val saved = HashMap<String, ByteArray>()
+    private var clock = 1234L
+    private var whileAsked: () -> Unit = {}
+
+    private fun commands(
+        declared: Boolean = true,
+        on: Boolean = true,
+    ) = ScreenCommands(
+        declared,
+        { screen.takeIf { on } },
+        { app ->
+            asked += app
+            whileAsked()
+            yes
+        },
+        save = { path, png -> path.also { saved[it] = png } },
+        now = { clock },
+        sleep = { clock += it },
+    )
+
+    private fun run(
+        vararg args: String,
+        declared: Boolean = true,
+        on: Boolean = true,
+    ) = runBlocking { commands(declared, on).run(args.toList()).text }
+
+    @Test fun thePlayBuildSaysItCant() {
+        assertEquals("error: " + ScreenCommands.NOT_HERE, run("tap", "1", declared = false))
+        assertTrue(screen.done.isEmpty())
+    }
+
+    @Test fun anOffServiceIsDenied() {
+        assertEquals("denied: " + ScreenCommands.OFF, run(on = false))
+    }
+
+    @Test fun nothingWhileLocked() {
+        screen.lockedNow = true
+        for (args in listOf(arrayOf<String>(), arrayOf("shot"), arrayOf("tap", "0"), arrayOf("home"))) {
+            assertEquals("error: " + ScreenCommands.LOCKED, run(*args))
+        }
+        assertTrue(screen.done.isEmpty())
+        assertTrue(asked.isEmpty())
+        assertEquals(0, screen.asides)
+    }
+
+    @Test fun anUnknownWordIsAUsageError() {
+        assertTrue(run("pinch").startsWith("usage: screen: one of dump, shot"))
+    }
+
+    @Test fun dumpIsTheDefaultAndNumbersTheNodes() {
+        val text = run()
+        assertTrue(text, text.startsWith("ok\n"))
+        assertTrue(text, text.contains("\"app\":\"org.chat\""))
+        assertTrue(text, text.contains("{\"id\":0,\"role\":\"Button\",\"text\":\"Send\",\"res\":\"send\",\"bounds\":[900,2200,1060,2300],\"click\":true}"))
+        assertTrue(text, text.contains("{\"id\":1,\"role\":\"EditText\",\"desc\":\"Message\",\"res\":\"input\",\"bounds\":[0,2200,880,2300],\"edit\":true,\"focused\":true}"))
+        assertTrue(asked.isEmpty())
+        assertEquals(1, screen.asides)
+        assertEquals(0, screen.settles)
+    }
+
+    @Test fun tappingInAnAppAsksForItAndWaitsForTheScreen() {
+        assertEquals("ok", run("tap", "0"))
+        assertEquals(listOf(chat), asked)
+        assertEquals(listOf("tap 0"), screen.done)
+        assertEquals(1, screen.settles)
+    }
+
+    @Test fun aNoStopsTheTap() {
+        yes = false
+        assertEquals("denied: the user didn't let you use Chat", run("tap", "0"))
+        assertTrue(screen.done.isEmpty())
+    }
+
+    @Test fun theLauncherItselfIsAskedForToo() {
+        screen.app = own
+        assertEquals("ok", run("tap", "500", "100"))
+        assertEquals(listOf(own), asked)
+        assertEquals(listOf("tap 500 100"), screen.done)
+    }
+
+    @Test fun commandsRunOneAtATime() =
+        runBlocking {
+            val answer = CompletableDeferred<Boolean>()
+            val commands = ScreenCommands(true, { screen }, { answer.await() }, save = { path, _ -> path })
+            val first = async { commands.run(listOf("tap", "0")) }
+            val second = async { commands.run(listOf("back")) }
+            delay(50)
+            assertTrue(screen.done.isEmpty())
+            answer.complete(true)
+            first.await()
+            second.await()
+            assertEquals(listOf("tap 0", "back"), screen.done)
+        }
+
+    @Test fun nothingHappensWhenTheScreenChangedWhileAsking() {
+        whileAsked = { screen.app = own }
+        assertEquals("error: the screen changed while the user was asked; list it again and retry", run("tap", "0"))
+        assertTrue(screen.done.isEmpty())
+    }
+
+    @Test fun nothingHappensWhenThePhoneLockedWhileAsking() {
+        whileAsked = { screen.lockedNow = true }
+        assertEquals("error: " + ScreenCommands.LOCKED, run("type", "hi"))
+        assertTrue(screen.done.isEmpty())
+    }
+
+    @Test fun waitStopsWhenThePhoneLocks() {
+        screen.lockAfterReads = 2
+        assertEquals("error: " + ScreenCommands.LOCKED, run("wait", "Delivered", "10"))
+        assertEquals(2, screen.reads)
+    }
+
+    @Test fun aGoneNodeSaysToReadAgain() {
+        assertTrue(run("tap", "7").startsWith("error: no such node"))
+        assertTrue(asked.isEmpty())
+    }
+
+    @Test fun tapTakesAnIdOrAPoint() {
+        assertTrue(run("tap").startsWith("usage:"))
+        assertTrue(run("tap", "").startsWith("usage:"))
+        assertTrue(run("tap", "1", "a").startsWith("usage:"))
+        assertTrue(run("tap", "1", "2", "3").startsWith("usage:"))
+        assertTrue(run("tap", "-1").startsWith("usage:"))
+    }
+
+    @Test fun scrollGoesOneWayInAListAndAsks() {
+        assertEquals("ok", run("scroll", "down"))
+        assertEquals(listOf(chat), asked)
+        assertEquals("error: it doesn't scroll further up", run("scroll", "up", "0"))
+        assertEquals(listOf("scroll null Down"), screen.done)
+        assertEquals(1, screen.settles)
+    }
+
+    @Test fun scrollNeedsAWayAndAScrollingNode() {
+        assertTrue(run("scroll").startsWith("usage:"))
+        assertTrue(run("scroll", "sideways").startsWith("usage:"))
+        assertTrue(run("scroll", "down", "x").startsWith("usage:"))
+        assertTrue(run("scroll", "down", "0", "1").startsWith("usage:"))
+        assertTrue(run("scroll", "down", "1").startsWith("error: node 1 doesn't scroll"))
+        assertTrue(screen.done.isEmpty())
+    }
+
+    @Test fun swipeTakesTwoPointsAndATime() {
+        assertEquals("ok", run("swipe", "500", "1800", "500", "600"))
+        assertEquals("ok", run("swipe", "900", "1000", "100", "1000", "800"))
+        assertEquals(listOf("swipe (500, 1800) (500, 600) 300", "swipe (900, 1000) (100, 1000) 800"), screen.done)
+        assertTrue(run("swipe", "1", "2", "3").startsWith("usage:"))
+        assertTrue(run("swipe", "1", "2", "3", "4", "10").startsWith("usage: screen swipe: the time"))
+        assertEquals("error: nothing at 2000,5", run("swipe", "2000", "5", "1", "1"))
+    }
+
+    @Test fun typingNeedsAField() {
+        screen.focusedField = false
+        assertEquals("error: no text field has the focus; tap one first", run("type", "hi"))
+        screen.focusedField = true
+        assertEquals("ok", run("type", "hi there"))
+        assertEquals("ok", run("enter"))
+        assertEquals("ok", run("fill", "new"))
+        assertEquals(listOf("type hi there", "key Enter", "fill new"), screen.done)
+    }
+
+    @Test fun aTapFindsTheNodeByItsText() {
+        assertEquals("ok", run("tap", "send"))
+        assertEquals("ok", run("hold", "mess"))
+        assertEquals(listOf("tap 0", "hold 1"), screen.done)
+        assertEquals("error: nothing on the screen says \"Call\"", run("tap", "Call"))
+    }
+
+    @Test fun aTextOnSeveralNodesPrefersTheOneThatTaps() {
+        screen.extra = listOf(ScreenNode("TextView", "Send", "", "", listOf(0, 0, 10, 10)))
+        assertEquals("ok", run("tap", "Send"))
+        assertEquals(listOf("tap 0"), screen.done)
+        screen.extra = listOf(ScreenNode("Button", "Send later", "", "", listOf(0, 0, 10, 10), click = true))
+        assertEquals("ok", run("tap", "Send"))
+        screen.extra = listOf(ScreenNode("Button", "send", "", "", listOf(0, 0, 10, 10), click = true))
+        assertEquals("error: several nodes say \"Send\": 0 \"Send\", 2 \"send\"; tap one by its id", run("tap", "Send"))
+    }
+
+    @Test fun holdTakesWhatTapTakes() {
+        assertEquals("ok", run("hold", "1"))
+        assertEquals("ok", run("hold", "40", "50"))
+        assertEquals(listOf("hold 1", "hold 40 50"), screen.done)
+        assertEquals(listOf(chat), asked.distinct())
+    }
+
+    @Test fun openNeedsNoAskingAndSaysWhatsMissing() {
+        assertEquals("ok", run("open", "Signal"))
+        assertEquals("ok", run("open", "https://example.com"))
+        assertEquals("error: no app is called Nope", run("open", "Nope"))
+        assertTrue(run("open").startsWith("usage:"))
+        assertTrue(asked.isEmpty())
+        assertEquals(listOf("open Signal", "open https://example.com"), screen.done)
+    }
+
+    @Test fun keysByName() {
+        assertEquals("ok", run("key", "tab"))
+        assertEquals("ok", run("key", "backspace"))
+        assertTrue(run("key", "f13").startsWith("usage: screen key <key>: one of enter, tab"))
+        screen.oldAndroid = true
+        assertEquals("error: Android 13 or later sends tab; this phone is older", run("key", "tab"))
+        assertEquals("ok", run("key", "enter"))
+        screen.android10 = true
+        assertEquals("error: Android 11 or later sends enter; this phone is older", run("key", "enter"))
+        assertEquals(listOf("key Tab", "key Backspace", "key Enter"), screen.done)
+    }
+
+    @Test fun waitReturnsTheNodeOnceItShows() {
+        val text = run("wait", "Message")
+        assertEquals("ok\n{\"id\":1,\"role\":\"EditText\",\"desc\":\"Message\",\"res\":\"input\",\"bounds\":[0,2200,880,2300],\"edit\":true,\"focused\":true}", text)
+        assertEquals(0, screen.settles)
+    }
+
+    @Test fun waitPrefersTheNodeClosestToTheText() {
+        screen.extra =
+            listOf(
+                ScreenNode("ScrollView", "Internet Use Wi-Fi Wi-Fi hotspot", "", "", listOf(0, 0, 1080, 2000), scroll = true),
+                ScreenNode("TextView", "Wi-Fi hotspot", "", "", listOf(0, 300, 1080, 400)),
+                ScreenNode("TextView", "Use Wi-Fi", "", "", listOf(0, 100, 1080, 200)),
+            )
+        assertTrue(run("wait", "Wi-Fi").startsWith("ok\n{\"id\":4,"))
+    }
+
+    @Test fun waitGivesUpAfterItsTime() {
+        assertEquals("error: nothing said \"Delivered\" within 3 s", run("wait", "Delivered", "3"))
+        assertEquals(7, screen.reads)
+        assertTrue(run("wait", "x", "0").startsWith("usage:"))
+        assertTrue(run("wait").startsWith("usage:"))
+    }
+
+    @Test fun backAndHomeAskNoOne() {
+        assertEquals("ok", run("back"))
+        assertEquals("ok", run("home"))
+        assertTrue(asked.isEmpty())
+        assertTrue(run("back", "x").startsWith("usage:"))
+    }
+
+    @Test fun aShotGoesToTmpUnlessToldWhere() {
+        assertEquals("ok\n{\"path\":\"/tmp/screen-1234.png\",\"width\":1080,\"height\":2400}", run("shot"))
+        assertEquals("ok\n{\"path\":\"/root/s.png\",\"width\":1080,\"height\":2400}", run("shot", "/root/s.png"))
+        assertEquals(setOf("/tmp/screen-1234.png", "/root/s.png"), saved.keys)
+    }
+}

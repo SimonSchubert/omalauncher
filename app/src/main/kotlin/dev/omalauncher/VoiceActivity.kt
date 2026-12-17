@@ -3,6 +3,7 @@ package dev.omalauncher
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import androidx.annotation.MainThread
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -54,12 +55,14 @@ class VoiceActivity : InstantActivity() {
 
     override fun onStart() {
         super.onStart()
+        front = this
         if (isFinishing || shown) return
         shown = true
         runtime.voice.opened()
     }
 
     override fun onStop() {
+        if (front === this) front = null
         if (shown) {
             shown = false
             runtime.voice.closed()
@@ -73,6 +76,10 @@ class VoiceActivity : InstantActivity() {
         private const val EXTRA_EDIT = "edit"
 
         private const val EXTRA_BACK = "back"
+
+        var front by mutableStateOf<VoiceActivity?>(null)
+            @MainThread get
+            private set
 
         fun back(context: Context): Intent = Intent(context, VoiceActivity::class.java).putExtra(EXTRA_BACK, true)
 

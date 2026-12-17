@@ -1,0 +1,158 @@
+package dev.omalauncher.system
+
+import android.accessibilityservice.AccessibilityService
+import android.graphics.Rect
+import android.view.accessibility.AccessibilityNodeInfo
+import android.view.accessibility.AccessibilityWindowInfo
+import dev.omalauncher.linux.ScreenApp
+import dev.omalauncher.linux.ScreenNode
+import dev.omalauncher.linux.ScreenView
+import kotlinx.coroutines.delay
+
+internal class ScreenReader(
+    private val service: AccessibilityService,
+) {
+    @Volatile private var listed: List<AccessibilityNodeInfo> = emptyList()
+
+    private val windows get() = runCatching { service.windows }.getOrNull().orEmpty()
+
+    fun topApp(): String? =
+        windows
+            .filter { it.type == AccessibilityWindowInfo.TYPE_APPLICATION }
+            .sortedByDescending { it.layer }
+            .firstNotNullOfOrNull { it.root?.packageName?.toString() }
+
+    fun appWindow(): Pair<AccessibilityWindowInfo, AccessibilityNodeInfo>? {
+        val shown = windows.filter { it.type == AccessibilityWindowInfo.TYPE_APPLICATION || it.type == AccessibilityWindowInfo.TYPE_SYSTEM }
+        val order = shown.filter { it.isActive } + shown.filter { it.type == AccessibilityWindowInfo.TYPE_APPLICATION }.sortedByDescending { it.layer }
+        return order.firstNotNullOfOrNull { w -> w.root?.let { w to it } }
+    }
+
+    fun app(node: AccessibilityNodeInfo?): ScreenApp? {
+        val pkg = node?.packageName?.toString() ?: return null
+        val pm = service.packageManager
+        val label =
+            runCatching { pm.getApplicationLabel(pm.getApplicationInfo(pkg, 0)).toString() }.getOrNull()
+                ?: node.window?.title?.toString()?.takeIf { it.isNotBlank() }
+                ?: pkg
+        return ScreenApp(pkg, label)
+    }
+
+    suspend fun read(): ScreenView? {
+        var found = appWindow()
+        var tries = 0
+        while (found == null && tries++ < TRIES) {
+            delay(AGAIN_MS)
+            found = appWindow()
+        }
+        val (window, root) = found ?: return null
+        val nodes = ArrayList<Pair<AccessibilityNodeInfo, ScreenNode>>()
+        collect(root, nodes)
+        listed = nodes.map { it.first }
+        val bounds = Rect().also { window.getBoundsInScreen(it) }
+        val keyboard = windows.any { it.type == AccessibilityWindowInfo.TYPE_INPUT_METHOD }
+        val metrics = service.resources.displayMetrics
+        return ScreenView(app(root) ?: ScreenApp("", ""), maxOf(bounds.right, metrics.widthPixels), maxOf(bounds.bottom, metrics.heightPixels), keyboard, nodes.map { it.second })
+    }
+
+    private fun collect(
+        n: AccessibilityNodeInfo,
+        out: MutableList<Pair<AccessibilityNodeInfo, ScreenNode>>,
+    ) {
+        if (!n.isVisibleToUser || out.size >= MAX_NODES) return
+        val text = n.text?.toString().orEmpty().trim()
+        val desc = n.contentDescription?.toString().orEmpty().trim()
+        val acts = n.isClickable || n.isLongClickable || n.isEditable || n.isScrollable || n.isCheckable
+        if (text.isNotEmpty() || desc.isNotEmpty() || acts) {
+            val shown = text.ifEmpty { if (desc.isEmpty() && acts) inner(n) else "" }
+            val r = Rect().also { n.getBoundsInScreen(it) }
+            out +=
+                n to
+                ScreenNode(
+                    role = n.className?.toString().orEmpty().substringAfterLast('.'),
+                    text = shown.take(MAX_TEXT),
+                    desc = desc.take(MAX_TEXT),
+                    res = n.viewIdResourceName.orEmpty().substringAfter(":id/"),
+                    bounds = listOf(r.left, r.top, r.right, r.bottom),
+                    click = n.isClickable || n.isLongClickable,
+                    edit = n.isEditable,
+                    scroll = n.isScrollable,
+                    checked = if (n.isCheckable) n.isChecked else null,
+                    selected = n.isSelected,
+                    focused = n.isFocused,
+                )
+        }
+        for (i in 0 until n.childCount) n.getChild(i)?.let { collect(it, out) }
+    }
+
+    private fun inner(n: AccessibilityNodeInfo): String {
+        val words = ArrayList<String>()
+
+        fun walk(c: AccessibilityNodeInfo) {
+            if (words.sumOf { it.length } > MAX_TEXT) return
+            (c.text ?: c.contentDescription)?.toString()?.trim()?.takeIf { it.isNotEmpty() }?.let(words::add)
+            for (i in 0 until c.childCount) c.getChild(i)?.let(::walk)
+        }
+        for (i in 0 until n.childCount) n.getChild(i)?.let(::walk)
+        return words.joinToString(" ")
+    }
+
+    fun node(id: Int): AccessibilityNodeInfo? = listed.getOrNull(id)?.takeIf { it.refresh() && it.isVisibleToUser }
+
+    fun appAt(
+        x: Int,
+        y: Int,
+    ): ScreenApp? {
+        val r = Rect()
+        val window =
+            windows
+                .filter { it.type != AccessibilityWindowInfo.TYPE_ACCESSIBILITY_OVERLAY }
+                .sortedByDescending { it.layer }
+                .firstOrNull { it.getBoundsInScreen(r); r.contains(x, y) }
+        return app(window?.root)
+    }
+
+    fun input(): AccessibilityNodeInfo? =
+        service.findFocus(AccessibilityNodeInfo.FOCUS_INPUT)?.takeIf { it.isEditable && it.window?.type != AccessibilityWindowInfo.TYPE_ACCESSIBILITY_OVERLAY }
+
+    suspend fun inputApp(): ScreenApp? {
+        var tries = 0
+        while (input() == null && tries++ < TRIES) delay(FOCUS_AGAIN_MS)
+        return app(input())
+    }
+
+    fun scrollable(id: Int?): AccessibilityNodeInfo? {
+        if (id != null) {
+            var n = node(id)
+            while (n != null && !n.isScrollable) n = n.parent
+            return n
+        }
+        val root = appWindow()?.second ?: return null
+        var best: AccessibilityNodeInfo? = null
+        var bestArea = 0L
+        val todo = ArrayDeque(listOf(root))
+        var seen = 0
+        while (todo.isNotEmpty() && seen++ < MAX_NODES * 4) {
+            val n = todo.removeFirst()
+            if (!n.isVisibleToUser) continue
+            if (n.isScrollable) {
+                val r = Rect().also { n.getBoundsInScreen(it) }
+                val area = r.width().toLong() * r.height()
+                if (area > bestArea) {
+                    best = n
+                    bestArea = area
+                }
+            }
+            for (i in 0 until n.childCount) n.getChild(i)?.let(todo::addLast)
+        }
+        return best
+    }
+
+    private companion object {
+        const val MAX_NODES = 500
+        const val MAX_TEXT = 200
+        const val TRIES = 10
+        const val AGAIN_MS = 100L
+        const val FOCUS_AGAIN_MS = 150L
+    }
+}

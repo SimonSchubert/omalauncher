@@ -107,4 +107,8 @@
     <string name="settings_days_ago">%1$d g fa</string>
     <string name="permissions_steps">attività fisica</string>
     <string name="permissions_steps_uses">i tuoi passi di oggi, dal contapassi · widget dei passi · agenti con omalauncher steps</string>
+    <string name="permissions_screen_agent">gli agenti usano lo schermo</string>
+    <string name="permissions_screen_agent_uses">un servizio di accessibilità · gli agenti in linux leggono lo schermo, fanno screenshot, toccano e scrivono nelle app che consenti · la bolla della voce appare sopra le altre app</string>
+    <string name="screen_agent_label">Agenti di Omalauncher</string>
+    <string name="screen_agent_description">Permette agli agenti di programmazione nel Linux di Omalauncher di leggere lo schermo, fare screenshot e toccare e scrivere in un’app dopo che l’hai consentita, e mostra la bolla della voce di Omalauncher sopra le altre app durante una conversazione. Disattivarlo dimentica le app consentite.</string>
 </resources>

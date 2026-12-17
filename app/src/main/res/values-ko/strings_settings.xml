@@ -121,4 +121,8 @@
     <string name="settings_days_ago">%1$d일 전</string>
     <string name="permissions_steps">신체 활동</string>
     <string name="permissions_steps_uses">오늘 걸음 수, 걸음 수 센서에서 · 걸음 수 위젯 · omalauncher steps를 사용하는 에이전트</string>
+    <string name="permissions_screen_agent">에이전트의 화면 사용</string>
+    <string name="permissions_screen_agent_uses">접근성 서비스 · linux의 에이전트가 화면을 읽고 스크린샷을 찍으며, 허용한 앱에서 탭하고 입력합니다 · 음성 버블이 다른 앱 위에 표시됩니다</string>
+    <string name="screen_agent_label">Omalauncher 에이전트</string>
+    <string name="screen_agent_description">Omalauncher Linux의 코딩 에이전트가 화면을 읽고 스크린샷을 찍으며, 허용한 앱에서 탭하고 입력할 수 있게 하고, 대화 중에는 Omalauncher 음성 버블을 다른 앱 위에 표시합니다. 끄면 허용한 앱 목록이 지워집니다.</string>
 </resources>

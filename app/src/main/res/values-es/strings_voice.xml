@@ -122,5 +122,10 @@
     <string name="voice_attach_paste">pegar</string>
     <string name="voice_attach_failed">no se pudo adjuntar la imagen</string>
     <string name="voice_detach">quitar</string>
+    <string name="screen_ask_title">¿dejar que un agente use %1$s?</string>
+    <string name="screen_ask_detail">quiere tocar y escribir ahí. permitir dura 10 minutos; siempre, hasta que lo desactives en ajustes</string>
+    <string name="screen_ask_no">no</string>
+    <string name="screen_ask_allow">permitir</string>
+    <string name="screen_ask_always">siempre</string>
     <string name="voice_home_bubble">burbuja en inicio</string>
 </resources>

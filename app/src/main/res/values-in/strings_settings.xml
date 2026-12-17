@@ -105,4 +105,8 @@
     <string name="settings_days_ago">%1$d hr lalu</string>
     <string name="permissions_steps">aktivitas fisik</string>
     <string name="permissions_steps_uses">langkahmu hari ini, dari penghitung langkah · widget langkah · agen dengan omalauncher steps</string>
+    <string name="permissions_screen_agent">agen memakai layar</string>
+    <string name="permissions_screen_agent_uses">layanan aksesibilitas · agen di linux membaca layar, mengambil screenshot, serta mengetuk dan mengetik di aplikasi yang Anda izinkan · gelembung suara muncul di atas aplikasi lain</string>
+    <string name="screen_agent_label">Agen Omalauncher</string>
+    <string name="screen_agent_description">Memungkinkan agen coding di Linux Omalauncher membaca layar, mengambil screenshot, serta mengetuk dan mengetik di aplikasi setelah Anda mengizinkannya, dan menampilkan gelembung suara Omalauncher di atas aplikasi lain selama percakapan. Mematikannya melupakan aplikasi yang diizinkan.</string>
 </resources>

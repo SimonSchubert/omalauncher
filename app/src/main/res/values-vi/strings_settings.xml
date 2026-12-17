@@ -120,4 +120,8 @@
     <string name="settings_days_ago">%1$d ngày trước</string>
     <string name="permissions_steps">hoạt động thể chất</string>
     <string name="permissions_steps_uses">số bước hôm nay của bạn, từ bộ đếm bước · tiện ích bước chân · tác nhân qua omalauncher steps</string>
+    <string name="permissions_screen_agent">agent dùng màn hình</string>
+    <string name="permissions_screen_agent_uses">một dịch vụ hỗ trợ tiếp cận · agent trong linux đọc màn hình, chụp màn hình, chạm và gõ trong các ứng dụng bạn cho phép · bong bóng giọng nói hiện trên các ứng dụng khác</string>
+    <string name="screen_agent_label">Agent Omalauncher</string>
+    <string name="screen_agent_description">Cho các agent lập trình trong Linux của Omalauncher đọc màn hình, chụp màn hình, chạm và gõ trong một ứng dụng khi bạn cho phép, và hiện bong bóng giọng nói của Omalauncher trên các ứng dụng khác trong khi trò chuyện. Tắt nó sẽ quên các ứng dụng đã cho phép.</string>
 </resources>

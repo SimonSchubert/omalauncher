@@ -122,5 +122,10 @@
     <string name="voice_attach_paste">incolla</string>
     <string name="voice_attach_failed">non è stato possibile allegare l\'immagine</string>
     <string name="voice_detach">rimuovi</string>
+    <string name="screen_ask_title">lasciare che un agente usi %1$s?</string>
+    <string name="screen_ask_detail">vuole toccare e scrivere lì. consenti dura 10 minuti, sempre finché non lo disattivi nelle impostazioni</string>
+    <string name="screen_ask_no">no</string>
+    <string name="screen_ask_allow">consenti</string>
+    <string name="screen_ask_always">sempre</string>
     <string name="voice_home_bubble">bolla nella home</string>
 </resources>

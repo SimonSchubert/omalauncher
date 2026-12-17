@@ -33,5 +33,19 @@
                 android:name="android.accessibilityservice"
                 android:resource="@xml/screen_lock" />
         </service>
+
+        <!-- Play allows an accessibility service only with a declaration, so only this build has the screen agent. -->
+        <service
+            android:name="dev.omalauncher.ScreenAgent"
+            android:exported="true"
+            android:label="@string/screen_agent_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/screen_agent" />
+        </service>
     </application>
 </manifest>

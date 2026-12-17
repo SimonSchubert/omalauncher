@@ -108,4 +108,8 @@
     <string name="settings_days_ago">%1$d дн. тому</string>
     <string name="permissions_steps">фізична активність</string>
     <string name="permissions_steps_uses">ваші кроки за сьогодні, з лічильника кроків · віджети кроків · агенти через omalauncher steps</string>
+    <string name="permissions_screen_agent">агенти користуються екраном</string>
+    <string name="permissions_screen_agent_uses">служба спеціальних можливостей · агенти в linux читають екран, роблять знімки, торкаються й друкують у дозволених вами застосунках · бульбашка голосу з’являється поверх інших застосунків</string>
+    <string name="screen_agent_label">Агенти Omalauncher</string>
+    <string name="screen_agent_description">Дає агентам-програмістам у Linux Omalauncher читати екран, робити знімки, торкатися й друкувати в застосунку, щойно ви його дозволите, і під час розмови показує бульбашку голосу Omalauncher поверх інших застосунків. Вимкнення забуває дозволені застосунки.</string>
 </resources>

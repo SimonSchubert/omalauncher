@@ -361,6 +361,33 @@ updater (see Updates), both builds run the same code:
 A flavor-specific class (`app/src/foss` and `app/src/play`) is only for code
 the other build can't ship, like Play's closed-source update library.
 
+## The screen agent
+
+`omalauncher screen` lets agents in Linux see the phone's screen and use it.
+It runs on `ScreenAgent`, an accessibility service only the foss build
+declares; code checks `ScreenAgent.declared(context)`, and the guest's
+AGENTS.md describes the commands only where it is (`BuildLimits.SCREEN`).
+
+- `linux/ScreenCommands.kt` parses the words and does the checks, in this
+  order: declared, turned on, the phone unlocked, the user's consent. It
+  talks to the phone through `ScreenControl`, so its tests run on the JVM
+  with a fake.
+- `system/ScreenReader.kt` turns the window on top into numbered nodes;
+  `system/ScreenAccess.kt` taps, types, scrolls and opens apps. Ids are
+  positions in the last listing and go stale when the screen changes.
+- Acting in an app, this launcher included, needs the user's yes, per app,
+  on a card at the bottom of the screen (`ui/voice/ScreenAsk.kt`, kept by
+  `system/ScreenApps.kt`): ten minutes, or always until the service is
+  turned off. Gestures are refused while the card shows, so an agent can't
+  tap its own yes. Commands run one at a time, and after the yes the target
+  is looked up again: if the screen changed meanwhile, nothing happens.
+  Reading the screen, opening an app and back or home don't ask.
+- While a voice conversation runs, `ui/voice/FloatingBubble.kt` keeps its
+  orb over other apps. It is an accessibility overlay (`ui/Overlay.kt`);
+  those windows sit above the status bar, so Voice itself stays an activity
+  started over the app. A screen command first sends Voice to the back, so
+  the agent sees the app.
+
 ## Where to change what
 
 Each recipe lists what a complete change touches. Tests go next to the code

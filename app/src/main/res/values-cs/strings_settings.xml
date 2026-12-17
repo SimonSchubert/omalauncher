@@ -104,4 +104,8 @@
     <string name="settings_days_ago">před %1$d d</string>
     <string name="permissions_steps">fyzická aktivita</string>
     <string name="permissions_steps_uses">vaše dnešní kroky z krokoměru · widgety kroků · agenti přes omalauncher steps</string>
+    <string name="permissions_screen_agent">agenti používají obrazovku</string>
+    <string name="permissions_screen_agent_uses">služba přístupnosti · agenti v linuxu čtou obrazovku, pořizují snímky a klepají a píšou v aplikacích, které povolíte · hlasová bublina se zobrazí nad ostatními aplikacemi</string>
+    <string name="screen_agent_label">Agenti Omalauncheru</string>
+    <string name="screen_agent_description">Umožní programovacím agentům v Linuxu Omalauncheru číst obrazovku, pořizovat snímky a klepat a psát v aplikaci, jakmile ji povolíte, a během konverzace zobrazuje hlasovou bublinu Omalauncheru nad ostatními aplikacemi. Vypnutím se povolené aplikace zapomenou.</string>
 </resources>

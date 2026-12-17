@@ -162,5 +162,10 @@
     <string name="voice_attach_failed">사진을 첨부할 수 없습니다</string>
     <!-- Takes a picture or pasted text off the message before it's sent. -->
     <string name="voice_detach">삭제</string>
+    <string name="screen_ask_title">에이전트가 %1$s 앱을 쓰도록 허용할까요?</string>
+    <string name="screen_ask_detail">그 앱에서 탭하고 입력하려고 합니다. 허용은 10분, 항상은 설정에서 끌 때까지 유효합니다</string>
+    <string name="screen_ask_no">아니요</string>
+    <string name="screen_ask_allow">허용</string>
+    <string name="screen_ask_always">항상</string>
     <string name="voice_home_bubble">홈 화면 버블</string>
 </resources>

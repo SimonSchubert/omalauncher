@@ -26,6 +26,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import dev.omalauncher.net.LocalNetwork
 import dev.omalauncher.R
+import dev.omalauncher.ScreenAgent
 import dev.omalauncher.system.ScreenLock
 import dev.omalauncher.Runtime
 import dev.omalauncher.system.declares
@@ -153,6 +154,18 @@ fun PermissionsScreen(
                         context.hasPermission(Manifest.permission.READ_SMS) && context.hasPermission(Manifest.permission.SEND_SMS),
                         askSms,
                         appDetails,
+                    )
+                } else {
+                    null
+                },
+                if (ScreenAgent.declared(context)) {
+                    val accessibility: () -> Unit = { runCatching { context.startActivity(ScreenAgent.settings()) } }
+                    Permission(
+                        R.string.permissions_screen_agent,
+                        stringResource(R.string.permissions_screen_agent_uses),
+                        ScreenAgent.on,
+                        accessibility,
+                        accessibility,
                     )
                 } else {
                     null
