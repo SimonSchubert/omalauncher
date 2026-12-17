@@ -3,13 +3,16 @@ keybar "terminal key bar" {
   // yours to change: ask your agent to edit them. .stock-keybar.owl next to it is this file as the launcher ships it, kept
   // up to date: compare the two to see what changed in a newer launcher. If this file is gone or doesn't compile, the
   // stock keys show instead.
-  meta { description: "The key bar over the keyboard while typing in a terminal: esc, tab, ctrl, alt, the arrows, copy, paste and photos"; version: "1.8"; license: "MIT"; category: "system"; owl: 23 }
+  meta { description: "The key bar over the keyboard while typing in a terminal: esc, tab, ctrl, alt, shift, the arrows, copy, paste and photos"; version: "1.9"; license: "MIT"; category: "system"; owl: 23 }
   // The launcher's chevron; currentColor takes the tint.
   asset chevron = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNNy40MSwxNS40MUwxMiwxMC44M2w0LjU5LDQuNThMMTgsMTRsLTYsLTYgLTYsNnoiLz48L3N2Zz4="
   // Material Design Icons' copy, paste and image, for the clipboard keys and the one that pastes photos.
   asset copyIcon = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNMTksMjFIOFY3SDE5TTE5LDVIOEEyLDIgMCAwLDAgNiw3VjIxQTIsMiAwIDAsMCA4LDIzSDE5QTIsMiAwIDAsMCAyMSwyMVY3QTIsMiAwIDAsMCAxOSw1TTE2LDFINEEyLDIgMCAwLDAgMiwzVjE3SDRWM0gxNlYxWiIvPjwvc3ZnPg=="
   asset pasteIcon = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNMTksMjBINVY0SDdWN0gxN1Y0SDE5TTEyLDJBMSwxIDAgMCwxIDEzLDNBMSwxIDAgMCwxIDEyLDRBMSwxIDAgMCwxIDExLDNBMSwxIDAgMCwxIDEyLDJNMTksMkgxNC44MkMxNC40LDAuODQgMTMuMywwIDEyLDBDMTAuNywwIDkuNiwwLjg0IDkuMTgsMkg1QTIsMiAwIDAsMCAzLDRWMjBBMiwyIDAgMCwwIDUsMjJIMTlBMiwyIDAgMCwwIDIxLDIwVjRBMiwyIDAgMCwwIDE5LDJaIi8+PC9zdmc+"
   asset photo = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNMTksMTlINVY1SDE5TTE5LDNINUEyLDIgMCAwLDAgMyw1VjE5QTIsMiAwIDAsMCA1LDIxSDE5QTIsMiAwIDAsMCAyMSwxOVY1QTIsMiAwIDAsMCAxOSwzTTEzLjk2LDEyLjI5TDExLjIxLDE1LjgzTDkuMjUsMTMuNDdMNi41LDE3SDE3LjVMMTMuOTYsMTIuMjlaIi8+PC9zdmc+"
+  // Material Design Icons' keyboard shift and double chevron, for shift and the page keys.
+  asset shiftIcon = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNMTUsMThWMTJIMTcuMTdMMTIsNi44M0w2LjgzLDEySDlWMThIMTVNMTIsNEwyMiwxNEgxN1YyMEg3VjE0SDJMMTIsNFoiLz48L3N2Zz4="
+  asset pageIcon = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNNy40MSwxOC40MUw2LDE3TDEyLDExTDE4LDE3TDE2LjU5LDE4LjQxTDEyLDEzLjgzTDcuNDEsMTguNDFNNy40MSwxMi40MUw2LDExTDEyLDVMMTgsMTFMMTYuNTksMTIuNDFMMTIsNy44M0w3LjQxLDEyLjQxWiIvPjwvc3ZnPg=="
   // Whether ctrl, alt and shift are latched: "off", "once" (for the next key) or "locked".
   // The names TalkBack reads for the icon keys, in the phone's language where it has a set.
   strings {
@@ -41,30 +44,32 @@ keybar "terminal key bar" {
 
   // Each key: what it shows, then what it sends, pressKey(...)'s names, or the modifier it latches. repeats: held, it
   // sends again and again, like a keyboard's arrows; arrow: a chevron turned that many degrees instead of the label;
-  // icon: an asset shown instead of the label. Ctrl+Insert and Shift+Insert are the clipboard keys foot, GTK and Qt all
-  // know. images: Android's photo picker, whose picks paste as their paths in Linux, which opencode and Claude Code attach.
+  // icon: an asset shown instead of the label, turned rotation degrees. Ctrl+Insert and Shift+Insert are the clipboard
+  // keys foot, GTK and Qt all know. images: Android's photo picker, whose picks paste as their paths in Linux, which
+  // opencode and Claude Code attach.
   let two = [
     [
       {label: "esc", at: 0, key: "esc"},
-      {label: "/", at: 4, key: "/"},
-      {label: "-", at: 5, key: "-"},
-      {label: "home", at: 7, key: "home"},
-      {label: "up", at: 10, key: "up", repeats: true, arrow: 0},
-      {label: "end", at: 8, key: "end"},
-      {label: "pgup", at: 13, key: "pgup", repeats: true},
-      {label: str.copy, at: 15, key: "ctrl+insert", icon: copyIcon},
-      {label: "|", at: 6, key: "|"}
+      {label: "/", at: 5, key: "/"},
+      {label: "-", at: 6, key: "-"},
+      {label: "home", at: 8, key: "home"},
+      {label: "up", at: 11, key: "up", repeats: true, arrow: 0},
+      {label: "end", at: 9, key: "end"},
+      {label: "pgup", at: 14, key: "pgup", repeats: true, icon: pageIcon},
+      {label: str.copy, at: 16, key: "ctrl+insert", icon: copyIcon},
+      {label: "|", at: 7, key: "|"}
     ],
     [
       {label: "tab", at: 1, key: "tab"},
       {label: "ctrl", at: 2, latch: "ctrl"},
       {label: "alt", at: 3, latch: "alt"},
-      {label: "left", at: 9, key: "left", repeats: true, arrow: -90},
-      {label: "down", at: 11, key: "down", repeats: true, arrow: 180},
-      {label: "right", at: 12, key: "right", repeats: true, arrow: 90},
-      {label: "pgdn", at: 14, key: "pgdn", repeats: true},
-      {label: str.paste, at: 16, key: "shift+insert", icon: pasteIcon},
-      {label: str.photos, at: 17, images: true, icon: photo}
+      {label: "shift", at: 4, latch: "shift", icon: shiftIcon},
+      {label: "left", at: 10, key: "left", repeats: true, arrow: -90},
+      {label: "down", at: 12, key: "down", repeats: true, arrow: 180},
+      {label: "right", at: 13, key: "right", repeats: true, arrow: 90},
+      {label: "pgdn", at: 15, key: "pgdn", repeats: true, icon: pageIcon, rotation: 180},
+      {label: str.paste, at: 17, key: "shift+insert", icon: pasteIcon},
+      {label: str.photos, at: 18, images: true, icon: photo}
     ]
   ]
   // A phone on its side has room for them in one row, in the order of at, and little height to spare over its keyboard.
@@ -89,7 +94,7 @@ keybar "terminal key bar" {
       if k.arrow != null {
         Image { src: chevron; size: 20; rotation: k.arrow; tint: down == k.label ? background : foreground; label: k.label }
       } else if k.icon != null {
-        Image { src: k.icon; size: 20; tint: down == k.label ? background : foreground; label: k.label }
+        Image { src: k.icon; size: 20; rotation: k.rotation ?? 0; tint: down == k.label ? background : foreground; label: k.label }
       } else {
         Text { text: k.label; font: mono; fontSize: 14; maxLines: 1; align: center; color: down == k.label ? background : foreground }
       }
@@ -113,9 +118,10 @@ keybar "terminal key bar" {
     }
   }
 
-  // ctrl and alt: a tap holds them for the next key, outlined, and a long press until tapped again, filled.
+  // ctrl, alt and shift: a tap holds them for the next key, outlined, and a long press until tapped again, filled.
   component Latched(k) {
     let held = get(kb ?? {}, k.latch, "off")
+    let tint = held == "locked" ? background : held == "once" ? accent : foreground
     Box {
       fill: true
       align: center
@@ -126,7 +132,11 @@ keybar "terminal key bar" {
       onPress: haptic("light")
       onTap: latch(k.latch)
       onLongPress: latch(k.latch, "locked")
-      Text { text: k.label; font: mono; fontSize: 14; align: center; color: held == "locked" ? background : held == "once" ? accent : foreground }
+      if k.icon != null {
+        Image { src: k.icon; size: 20; tint: tint; label: k.label }
+      } else {
+        Text { text: k.label; font: mono; fontSize: 14; align: center; color: tint }
+      }
     }
   }
 
