@@ -98,26 +98,21 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.lerp
-import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawOutline
 import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.key.Key
@@ -165,9 +160,8 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.launch
 import java.util.Locale
 import kotlin.math.PI
-import kotlin.math.cos
+import kotlin.math.floor
 import kotlin.math.max
-import kotlin.math.sin
 import kotlin.math.min
 import dev.omalauncher.system.hasPermission
 import dev.omalauncher.ui.BelowAnchorStart
@@ -1099,23 +1093,6 @@ private fun hue(c: Color, degrees: Float): Color {
     return Color(android.graphics.Color.HSVToColor(hsv)).copy(alpha = c.alpha)
 }
 
-private const val BLOB_POINTS = 96
-private val blobAngle = FloatArray(BLOB_POINTS) { it * 2f * PI.toFloat() / BLOB_POINTS }
-private val blobCos = FloatArray(BLOB_POINTS) { cos(blobAngle[it]) }
-private val blobSin = FloatArray(BLOB_POINTS) { sin(blobAngle[it]) }
-
-private fun Path.blob(c: Offset, r: Float, a: Float, k1: Int, p1: Float, k2: Int, p2: Float) {
-    reset()
-    for (i in 0 until BLOB_POINTS) {
-        val t = blobAngle[i]
-        val d = r * (1f + a * (0.6f * sin(k1 * t + p1) + 0.4f * sin(k2 * t - p2)))
-        val x = c.x + d * blobCos[i]
-        val y = c.y + d * blobSin[i]
-        if (i == 0) moveTo(x, y) else lineTo(x, y)
-    }
-    close()
-}
-
 @Composable
 private fun Orb(
     session: VoiceSession,
@@ -1187,107 +1164,81 @@ private fun Orb(
     )
     val press by animateFloatAsState(if (pressed) 1f else 0f, spring(dampingRatio = 0.55f, stiffness = Spring.StiffnessMedium), label = "press")
     val loops = if (working || speaking || waiting || speech.listening) orbLoops() else null
-    val shape = remember { Path() }
-    val warm = remember(color) { hue(color, -32f) }
-    val cool = remember(color) { hue(color, 32f) }
+    val background = Palette.background
+    val foreground = Palette.foreground
+    val ramp = remember(color, background, foreground) { listOf(lerp(hue(color, -32f), background, 0.3f), color, lerp(hue(color, 32f), foreground, 0.35f), foreground).map { it.toArgb() } }
+    val grid = remember { OrbGrid() }
     val drawing =
-        Modifier.drawWithCache {
-            val c = Offset(this.size.width / 2, this.size.height / 2)
-            val r = min(this.size.width, this.size.height) / 2 - 10.dp.toPx()
-            // A radial gradient of radius ≤ 0 throws.
-            if (r <= 0f) return@drawWithCache onDrawBehind {}
-            val brushes = OrbBrushes(color, warm, cool, accent, c, r)
-            onDrawBehind {
-                val loud = level.value
-                val turn = loops?.turn?.value ?: 0f
-                val breath = loops?.breath?.value ?: 0f
-                val ripple = loops?.ripple?.value ?: 0f
-                val drift = loops?.drift?.value ?: 0f
-                val fill = max(fill, 0.45f * press)
-                val swell = if (waiting) breath else 0f
-                val core = r * 0.72f * (1f + 0.035f * swell)
-                val glow = 0.06f + fill * (0.14f + 0.10f * swell + 0.16f * loud + 0.14f * kick.value) + 0.10f * press
-                drawCircle(brushes.glow, r, c, alpha = glow)
-                if (speech.listening) {
-                    for (k in 0..1) {
-                        val p = (ripple + k * 0.5f) % 1f
-                        val a = 6.75f * p * p * (1f - p) * (0.25f + 0.55f * loud)
-                        drawCircle(color.copy(alpha = a), r - (r - core) * p, c, style = Stroke(1.5.dp.toPx()))
-                    }
-                }
-                for (ring in pulses) {
-                    val p = ring.value
-                    drawCircle(color.copy(alpha = 0.6f * (1f - p) * (1f - p)), core + (r - core) * p, c, style = Stroke((2.5f - 1.5f * p).dp.toPx()))
-                }
-                val body = brushes.at(core)
-                if (fill > 0f) {
-                    val a = wobble + 0.04f * loud
-                    shape.blob(c, core * (1f + 0.6f * a), a * 1.4f, 2, drift * 2f, 3, drift)
-                    drawPath(shape, body.warmBlob, alpha = 0.55f * fill)
-                    shape.blob(c, core * (1f + 0.4f * a), a * 1.4f, 3, -drift, 2, drift * 3f)
-                    drawPath(shape, body.coolBlob, alpha = 0.55f * fill)
-                    shape.blob(c, core, a, 3, drift * 2f, 5, drift)
-                    drawPath(shape, body.surface, alpha = fill)
-                    // A clip to a path isn't anti-aliased on every GPU.
-                    drawPath(shape, body.spot, alpha = fill)
-                    drawPath(shape, Color.White.copy(alpha = 0.14f), alpha = fill, style = Stroke(1.dp.toPx()))
-                }
-                if (fill < 1f) {
-                    drawCircle(color.copy(alpha = 0.05f * (1f - fill)), core, c)
-                    drawCircle(body.rim, core, c, alpha = 1f - fill, style = Stroke(1.5.dp.toPx()))
-                }
-                if (working) {
-                    val ring = r * 0.9f
-                    rotate(turn, c) {
-                        drawArc(
-                            brushes.sweep,
-                            15f, 255f, false, Offset(c.x - ring, c.y - ring), Size(ring * 2, ring * 2),
-                            style = Stroke(2.5.dp.toPx(), cap = StrokeCap.Round),
-                        )
-                    }
-                }
+        Modifier.drawBehind {
+            val art = grid.at(this.size.width, this.size.height, 10.dp.toPx(), ORB_CELL.toPx()) ?: return@drawBehind
+            val fill = max(fill, 0.45f * press)
+            val swell = if (waiting) loops?.breath?.value ?: 0f else 0f
+            art.fill = fill
+            art.loud = level.value
+            art.wobble = wobble
+            art.swell = swell
+            art.glow = 0.06f + fill * (0.14f + 0.10f * swell + 0.16f * level.value + 0.14f * kick.value) + 0.10f * press
+            art.drift = loops?.drift?.value ?: 0f
+            art.ripple = loops?.ripple?.value ?: 0f
+            art.turn = loops?.turn?.value ?: 0f
+            art.listening = speech.listening
+            art.working = working
+            art.pulseCount = 0
+            art.scale = size.value * (1f - 0.07f * press) * (1f + 0.045f * kick.value)
+            for (ring in pulses) if (art.pulseCount < art.pulses.size) art.pulses[art.pulseCount++] = ring.value
+            art.frame(0f)
+            grid.draw(drawContext.canvas.nativeCanvas, ramp)
+        }
+    Spacer(modifier.then(drawing))
+}
+
+private class OrbGrid {
+    private var width = -1f
+    private var height = -1f
+    private var pixels: OrbPixels? = null
+    private var art: OrbArt? = null
+    private var left = 0f
+    private var top = 0f
+
+    fun at(
+        width: Float,
+        height: Float,
+        margin: Float,
+        cell: Float,
+    ): OrbArt? {
+        if (width != this.width || height != this.height) {
+            this.width = width
+            this.height = height
+            val inner = min(width, height) - 2 * margin
+            val cols = ((inner / cell).toInt() / 2 * 2 + 1).coerceIn(MIN_COLS, MAX_COLS)
+            val side = floor(inner / cols / 2) * 2
+            if (inner <= 0f || side < 2f) {
+                pixels = null
+                art = null
+            } else {
+                val made = OrbArt(cols).apply { pulses = FloatArray(MAX_PULSES) }
+                pixels = OrbPixels(side, listOf(made.under, made))
+                art = made
+                left = floor((width - side * cols) / 2)
+                top = floor((height - side * cols) / 2)
             }
         }
-    Spacer(modifier.graphicsLayer { (size.value * (1f - 0.07f * press) * (1f + 0.045f * kick.value)).let { scaleX = it; scaleY = it } }.then(drawing))
-}
+        return art
+    }
 
-private class OrbBrushes(
-    private val color: Color,
-    private val warm: Color,
-    private val cool: Color,
-    accent: Color,
-    private val c: Offset,
-    r: Float,
-) {
-    val glow = Brush.radialGradient(0f to color.copy(alpha = 1f), 0.5f to lerp(color, cool, 0.5f).copy(alpha = 1f), 1f to Color.Transparent, center = c, radius = r)
-    val sweep = Brush.sweepGradient(0f to accent.copy(alpha = 0f), 0.04f to accent.copy(alpha = 0f), 0.72f to accent, 0.75f to accent, center = c)
-    private var core = Float.NaN
-    lateinit var warmBlob: Brush
-        private set
-    lateinit var coolBlob: Brush
-        private set
-    lateinit var surface: Brush
-        private set
-    lateinit var spot: Brush
-        private set
-    lateinit var rim: Brush
-        private set
-
-    fun at(core: Float): OrbBrushes {
-        if (core == this.core) return this
-        this.core = core
-        warmBlob = Brush.radialGradient(listOf(warm, warm.copy(alpha = 0f)), c, core * 1.15f)
-        coolBlob = Brush.radialGradient(listOf(cool, cool.copy(alpha = 0f)), c, core * 1.15f)
-        surface =
-            Brush.linearGradient(
-                listOf(lerp(warm, Color.White, 0.3f), color, lerp(cool, Color.Black, 0.25f)),
-                Offset(c.x - core * 0.7f, c.y - core), Offset(c.x + core * 0.7f, c.y + core),
-            )
-        spot = Brush.radialGradient(listOf(Color.White.copy(alpha = 0.24f), Color.White.copy(alpha = 0f)), Offset(c.x - core * 0.3f, c.y - core * 0.45f), core * 0.9f)
-        rim = Brush.linearGradient(listOf(lerp(color, Color.White, 0.25f), color.copy(alpha = 0.45f)), Offset(c.x, c.y - core), Offset(c.x, c.y + core))
-        return this
+    fun draw(
+        canvas: android.graphics.Canvas,
+        ramp: List<Int>,
+    ) {
+        pixels?.draw(canvas, left, top, ramp)
     }
 }
+
+private val ORB_CELL = 6.dp
+
+private const val MIN_COLS = 21
+
+private const val MAX_COLS = 41
 
 @Composable
 private fun ImageViewer(
