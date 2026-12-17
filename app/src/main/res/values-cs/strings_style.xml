@@ -167,4 +167,8 @@
     <string name="style_icons_smooth">hladké</string>
     <string name="style_icons_pixel">pixelové</string>
     <string name="style_wallpaper_store">další v obchodě</string>
+    <string name="style_notification_dot">značka oznámení</string>
+    <string name="style_notification_circle">kruh</string>
+    <string name="style_notification_square">čtverec</string>
+    <string name="style_notification_size">velikost značky</string>
 </resources>

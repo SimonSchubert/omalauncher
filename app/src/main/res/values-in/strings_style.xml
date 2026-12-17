@@ -170,4 +170,8 @@
     <string name="style_icons_smooth">halus</string>
     <string name="style_icons_pixel">piksel</string>
     <string name="style_wallpaper_store">lainnya di toko</string>
+    <string name="style_notification_dot">titik notifikasi</string>
+    <string name="style_notification_circle">lingkaran</string>
+    <string name="style_notification_square">persegi</string>
+    <string name="style_notification_size">ukuran titik</string>
 </resources>

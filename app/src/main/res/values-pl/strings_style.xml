@@ -212,4 +212,8 @@
     <string name="style_icons_smooth">gładkie</string>
     <string name="style_icons_pixel">pikselowe</string>
     <string name="style_wallpaper_store">więcej w sklepie</string>
+    <string name="style_notification_dot">kropka alertu</string>
+    <string name="style_notification_circle">koło</string>
+    <string name="style_notification_square">kwadrat</string>
+    <string name="style_notification_size">rozmiar kropki</string>
 </resources>

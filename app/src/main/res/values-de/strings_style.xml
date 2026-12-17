@@ -172,4 +172,8 @@
     <string name="style_icons_smooth">glatt</string>
     <string name="style_icons_pixel">pixel</string>
     <string name="style_wallpaper_store">mehr im store</string>
+    <string name="style_notification_dot">hinweis-punkt</string>
+    <string name="style_notification_circle">kreis</string>
+    <string name="style_notification_square">quadrat</string>
+    <string name="style_notification_size">punktgröße</string>
 </resources>

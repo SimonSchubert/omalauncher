@@ -170,4 +170,8 @@
     <string name="style_icons_smooth">なめらか</string>
     <string name="style_icons_pixel">ピクセル</string>
     <string name="style_wallpaper_store">ストアで探す</string>
+    <string name="style_notification_dot">通知ドット</string>
+    <string name="style_notification_circle">丸</string>
+    <string name="style_notification_square">四角</string>
+    <string name="style_notification_size">ドットの大きさ</string>
 </resources>

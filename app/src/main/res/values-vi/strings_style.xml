@@ -206,4 +206,8 @@
     <string name="style_icons_smooth">mịn</string>
     <string name="style_icons_pixel">pixel</string>
     <string name="style_wallpaper_store">xem thêm trong cửa hàng</string>
+    <string name="style_notification_dot">chấm thông báo</string>
+    <string name="style_notification_circle">tròn</string>
+    <string name="style_notification_square">vuông</string>
+    <string name="style_notification_size">cỡ chấm</string>
 </resources>

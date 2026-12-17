@@ -163,4 +163,8 @@
     <string name="style_icons_smooth">ομαλά</string>
     <string name="style_icons_pixel">pixel</string>
     <string name="style_wallpaper_store">περισσότερες στο κατάστημα</string>
+    <string name="style_notification_dot">κουκκίδα ειδοποίησης</string>
+    <string name="style_notification_circle">κύκλος</string>
+    <string name="style_notification_square">τετράγωνο</string>
+    <string name="style_notification_size">μέγεθος κουκκίδας</string>
 </resources>

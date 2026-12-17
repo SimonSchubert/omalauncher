@@ -170,4 +170,8 @@
     <string name="style_icons_smooth">平滑</string>
     <string name="style_icons_pixel">像素</string>
     <string name="style_wallpaper_store">在商店中获取更多</string>
+    <string name="style_notification_dot">通知圆点</string>
+    <string name="style_notification_circle">圆形</string>
+    <string name="style_notification_square">方形</string>
+    <string name="style_notification_size">圆点大小</string>
 </resources>

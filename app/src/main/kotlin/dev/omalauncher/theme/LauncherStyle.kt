@@ -121,6 +121,12 @@ object LauncherStyle {
 
     val bareAppIcons get() = !style[Style.APP_TILES]
 
+    val squareNotifications get() = style[Style.NOTIFICATION_SHAPE] == "square"
+
+    val notificationColor: Color get() = color(style[Style.NOTIFICATION_COLOR], Palette.accent)
+
+    val notificationSize get() = style[Style.NOTIFICATION_SIZE].toFloat()
+
     val recentApps get() = style[Style.RECENT_APPS]
 
     val appAnimation get() = style[Style.APP_ANIMATION]

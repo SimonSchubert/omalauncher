@@ -163,4 +163,8 @@
     <string name="style_icons_smooth">glatte</string>
     <string name="style_icons_pixel">piksel</string>
     <string name="style_wallpaper_store">flere i butikken</string>
+    <string name="style_notification_dot">varselprikk</string>
+    <string name="style_notification_circle">sirkel</string>
+    <string name="style_notification_square">firkant</string>
+    <string name="style_notification_size">prikkstørrelse</string>
 </resources>

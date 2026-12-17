@@ -174,4 +174,8 @@
     <string name="style_icons_smooth">lisce</string>
     <string name="style_icons_pixel">pixel</string>
     <string name="style_wallpaper_store">altri nello store</string>
+    <string name="style_notification_dot">pallino notifica</string>
+    <string name="style_notification_circle">cerchio</string>
+    <string name="style_notification_square">quadrato</string>
+    <string name="style_notification_size">dimensione pallino</string>
 </resources>

@@ -176,4 +176,8 @@
     <string name="style_icons_smooth">гладкі</string>
     <string name="style_icons_pixel">піксельні</string>
     <string name="style_wallpaper_store">більше в магазині</string>
+    <string name="style_notification_dot">позначка сповіщення</string>
+    <string name="style_notification_circle">коло</string>
+    <string name="style_notification_square">квадрат</string>
+    <string name="style_notification_size">розмір позначки</string>
 </resources>

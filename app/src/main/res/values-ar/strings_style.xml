@@ -216,4 +216,8 @@
     <string name="style_icons_smooth">ناعمة</string>
     <string name="style_icons_pixel">بكسل</string>
     <string name="style_wallpaper_store">المزيد في المتجر</string>
+    <string name="style_notification_dot">علامة الإشعار</string>
+    <string name="style_notification_circle">دائرة</string>
+    <string name="style_notification_square">مربع</string>
+    <string name="style_notification_size">حجم العلامة</string>
 </resources>

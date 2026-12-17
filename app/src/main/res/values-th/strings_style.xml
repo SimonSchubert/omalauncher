@@ -161,4 +161,8 @@
     <string name="style_icons_smooth">เรียบ</string>
     <string name="style_icons_pixel">พิกเซล</string>
     <string name="style_wallpaper_store">เพิ่มเติมในร้าน</string>
+    <string name="style_notification_dot">จุดแจ้งเตือน</string>
+    <string name="style_notification_circle">วงกลม</string>
+    <string name="style_notification_square">สี่เหลี่ยม</string>
+    <string name="style_notification_size">ขนาดจุด</string>
 </resources>
