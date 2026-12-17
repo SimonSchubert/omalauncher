@@ -1103,8 +1103,16 @@ private fun Orb(
 ) {
     val speaking = speaker.speaking
     val waiting = session.approvals.isNotEmpty()
-    val accent = Palette.accent
-    val color by animateColorAsState(if (speech.listening || waiting || speaking || session.busy) accent else Palette.muted, tween(300), label = "color")
+    val color by animateColorAsState(
+        when {
+            speech.listening -> Palette.green
+            waiting || speaking || session.busy -> Palette.accent
+            else -> Palette.muted
+        },
+        tween(300),
+        label = "color",
+    )
+    val hollow by animateFloatAsState(if (speech.listening) 1f else 0f, tween(400), label = "hollow")
     val speakingNow by rememberUpdatedState(speaking)
     val sizeNow = {
         when {
@@ -1181,6 +1189,7 @@ private fun Orb(
             art.drift = loops?.drift?.value ?: 0f
             art.ripple = loops?.ripple?.value ?: 0f
             art.turn = loops?.turn?.value ?: 0f
+            art.hollow = hollow
             art.listening = speech.listening
             art.working = working
             art.pulseCount = 0

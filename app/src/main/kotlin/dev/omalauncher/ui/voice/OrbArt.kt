@@ -22,6 +22,7 @@ internal class OrbArt(
     var drift = 0f
     var ripple = 0f
     var turn = 0f
+    var hollow = 0f
     var listening = false
     var working = false
     var pulses = FloatArray(0)
@@ -57,9 +58,12 @@ internal class OrbArt(
                     val nx = px / edge
                     val ny = py / edge
                     val nz = sqrt(max(0f, 1f - nx * nx - ny * ny))
-                    var lit = max(0f, nx * lx + ny * ly + nz * lz)
-                    if (listening) lit += loud * 0.2f * sin(d * 0.6f - drift * 6f)
-                    level = fill * (0.08f + 0.92f * lit.coerceIn(0f, 1f))
+                    val shine = if (listening) loud * 0.2f * sin(d * 0.6f - drift * 6f) else 0f
+                    val lit = (max(0f, nx * lx + ny * ly + nz * lz) + shine).coerceIn(0f, 1f)
+                    val solid = fill * (0.08f + 0.92f * lit)
+                    val shell = ((d / edge - 1f) / (SHELL * (1f + 1.5f * loud)) + 1f).coerceIn(0f, 1f)
+                    val open = fill * (0.05f + shell * shell * (0.6f + 0.4f * loud) * (0.75f + 0.25f * lit))
+                    level = solid + (open - solid) * hollow
                     body = level
                 }
                 val rim = 1f - abs(d - core) / RING
@@ -146,6 +150,7 @@ internal class OrbArt(
         const val BANDS = 5
         const val REACH = 0.9f
         const val CORE = 0.8f
+        const val SHELL = 0.18f
         const val SPINNER = 0.92f
         const val RING = 0.5f
         const val HAZE = 0.1f
