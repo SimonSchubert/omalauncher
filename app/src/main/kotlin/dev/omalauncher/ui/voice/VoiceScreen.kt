@@ -107,6 +107,7 @@ import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.PathEffect
@@ -1127,6 +1128,7 @@ internal fun Orb(
     margin: Dp = 10.dp,
     cell: Dp = ORB_CELL,
     rest: Float = 0f,
+    frame: Color? = null,
 ) {
     val listening = speech?.listening == true
     val speaking = speaker.speaking
@@ -1204,6 +1206,7 @@ internal fun Orb(
     val foreground = Palette.foreground
     val ramp = remember(color, background, foreground) { listOf(lerp(hue(color, -32f), background, 0.3f), color, lerp(hue(color, 32f), foreground, 0.35f), foreground).map { it.toArgb() } }
     val grid = remember { OrbGrid() }
+    val frameBack = background.copy(alpha = 0.85f)
     val drawing =
         Modifier.drawBehind {
             val art = grid.at(this.size.width, this.size.height, margin.toPx(), cell.toPx()) ?: return@drawBehind
@@ -1224,10 +1227,13 @@ internal fun Orb(
             art.scale = size.value * (1f - 0.07f * press) * (1f + 0.045f * kick.value)
             for (ring in pulses) if (art.pulseCount < art.pulses.size) art.pulses[art.pulseCount++] = ring.value
             art.frame(0f)
+            if (frame != null) grid.frame(this, art.sphere + (art.outer - art.sphere) * hollow + FRAME_GAP, frameBack, frame)
             grid.draw(drawContext.canvas.nativeCanvas, ramp)
         }
     Spacer(modifier.then(drawing))
 }
+
+private const val FRAME_GAP = 3.5f
 
 private class OrbGrid {
     private var width = -1f
@@ -1236,6 +1242,7 @@ private class OrbGrid {
     private var art: OrbArt? = null
     private var left = 0f
     private var top = 0f
+    private var pixel = 0f
 
     fun at(
         width: Float,
@@ -1256,11 +1263,22 @@ private class OrbGrid {
                 val made = OrbArt(cols).apply { pulses = FloatArray(MAX_PULSES) }
                 pixels = OrbPixels(side, listOf(made.under, made))
                 art = made
+                pixel = side
                 left = floor((width - side * cols) / 2)
                 top = floor((height - side * cols) / 2)
             }
         }
         return art
+    }
+
+    fun frame(
+        scope: DrawScope,
+        radius: Float,
+        back: Color,
+        rim: Color,
+    ) {
+        val cols = art?.cols ?: return
+        scope.pixelRing(left, top, pixel, cols, radius.coerceAtMost(cols / 2f), back, rim)
     }
 
     fun draw(

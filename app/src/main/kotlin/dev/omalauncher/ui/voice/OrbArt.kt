@@ -33,6 +33,10 @@ internal class OrbArt(
 
     private val reach = (cols / 2f - 0.5f) * REACH
 
+    val sphere get() = reach * scale * CORE
+
+    val outer get() = reach * scale
+
     override fun frame(t: Float) {
         clear()
         under.chars.fill(' ')
