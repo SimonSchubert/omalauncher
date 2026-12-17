@@ -48,6 +48,7 @@ import androidx.core.graphics.createBitmap
 import dev.omalauncher.ui.ExtraKeys
 import dev.omalauncher.ui.ImagePicker
 import dev.omalauncher.ui.KeyboardSink
+import dev.omalauncher.system.MetaKeys
 import dev.omalauncher.theme.Style
 import dev.omalauncher.theme.LauncherStyle
 import dev.omalauncher.ui.LeftToRight
@@ -205,6 +206,7 @@ class LinuxWindowActivity : InstantActivity() {
 
     override fun onStart() {
         super.onStart()
+        MetaKeys.acquire(componentName)
         runtime.screenStarted()
     }
 
@@ -218,6 +220,7 @@ class LinuxWindowActivity : InstantActivity() {
 
     override fun onStop() {
         super.onStop()
+        MetaKeys.release(componentName)
         runtime.screenStopped()
     }
 
