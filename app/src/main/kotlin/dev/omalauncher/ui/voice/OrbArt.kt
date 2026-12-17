@@ -63,7 +63,7 @@ internal class OrbArt(
                     val solid = fill * (0.08f + 0.92f * lit)
                     val shell = ((d / edge - 1f) / (SHELL * (1f + 1.5f * loud)) + 1f).coerceIn(0f, 1f)
                     val open = fill * (0.05f + shell * shell * (0.6f + 0.4f * loud) * (0.75f + 0.25f * lit))
-                    level = solid + (open - solid) * hollow
+                    level = (solid + (open - solid) * hollow).coerceAtMost(1f)
                     body = level
                 }
                 val rim = 1f - abs(d - core) / RING

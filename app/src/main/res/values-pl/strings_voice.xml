@@ -165,4 +165,5 @@
     <string name="voice_attach_failed">nie udało się załączyć tego zdjęcia</string>
     <!-- Takes a picture or pasted text off the message before it's sent. -->
     <string name="voice_detach">usuń</string>
+    <string name="voice_home_bubble">bańka na ekranie głównym</string>
 </resources>

@@ -28,10 +28,12 @@ class VoiceActivity : InstantActivity() {
         }
         // Android can bring this back in a new process before home, which starts the rest.
         runtime.start()
-        opens = 1
-        // Android brings it back from Recents with the intent it was first opened with.
-        val again = savedInstanceState != null || intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0
-        runtime.voice.openedAnew(if (again) null else about(intent))
+        if (!intent.backToSession) {
+            opens = 1
+            // Android brings it back from Recents with the intent it was first opened with.
+            val again = savedInstanceState != null || intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0
+            runtime.voice.openedAnew(if (again) null else about(intent))
+        }
         setInstantContent {
             VoiceScreen(runtime, opens = opens, shown = shown, onExit = ::backInstantly)
         }
@@ -39,6 +41,7 @@ class VoiceActivity : InstantActivity() {
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
+        if (intent.backToSession) return
         opens++
         runtime.voice.openedAnew(about(intent))
     }
@@ -64,8 +67,14 @@ class VoiceActivity : InstantActivity() {
         super.onStop()
     }
 
+    private val Intent.backToSession get() = getBooleanExtra(EXTRA_BACK, false)
+
     companion object {
         private const val EXTRA_EDIT = "edit"
+
+        private const val EXTRA_BACK = "back"
+
+        fun back(context: Context): Intent = Intent(context, VoiceActivity::class.java).putExtra(EXTRA_BACK, true)
 
         fun edit(
             context: Context,

@@ -120,4 +120,5 @@
     <string name="voice_attach_paste">貼上</string>
     <string name="voice_attach_failed">無法附加這張圖片</string>
     <string name="voice_detach">移除</string>
+    <string name="voice_home_bubble">主畫面氣泡</string>
 </resources>

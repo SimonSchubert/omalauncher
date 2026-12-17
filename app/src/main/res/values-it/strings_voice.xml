@@ -122,4 +122,5 @@
     <string name="voice_attach_paste">incolla</string>
     <string name="voice_attach_failed">non è stato possibile allegare l\'immagine</string>
     <string name="voice_detach">rimuovi</string>
+    <string name="voice_home_bubble">bolla nella home</string>
 </resources>

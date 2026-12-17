@@ -120,4 +120,5 @@
     <string name="voice_attach_paste">粘贴</string>
     <string name="voice_attach_failed">无法附加这张图片</string>
     <string name="voice_detach">移除</string>
+    <string name="voice_home_bubble">主屏幕气泡</string>
 </resources>

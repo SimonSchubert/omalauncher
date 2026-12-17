@@ -134,6 +134,7 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.pluralStringResource
@@ -225,23 +226,10 @@ fun VoiceScreen(
     LaunchedEffect(shown) { if (!shown) speech.cancel() }
     LaunchedEffect(session.voiceAgents.map { it.bin }) { session.wake() }
 
-    fun listen() {
-        // The reply still coming would be read aloud into the microphone.
-        session.hush()
-        // Android's recognizers' own end of speech cuts in at a breath.
-        val after = session.sendAfter.takeIf { it > 0 } ?: QUIET_STOP_MS
-        speech.start(hold = true, quietStop = after, waitStop = QUIET_STOP_MS) { heard -> if (heard.isNotBlank()) session.ask(heard) }
-    }
-
-    val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted -> if (granted) listen() }
-
-    fun talk() {
-        haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-        if (speech.listening) return speech.stop()
-        if (context.hasPermission(Manifest.permission.RECORD_AUDIO)) listen() else permission.launch(Manifest.permission.RECORD_AUDIO)
-    }
+    val talk = rememberTalk(session, speech)
 
     LaunchedEffect(opens) {
+        if (opens == 0) return@LaunchedEffect
         while (session.phase == Phase.Starting) delay(100)
         if (session.agent != null && canHear && !typing && !speech.listening) talk()
     }
@@ -725,6 +713,13 @@ private fun VoiceSettings(
             }
         }
 
+        Setting(stringResource(R.string.voice_home_bubble)) {
+            Row {
+                Chip(stringResource(R.string.style_on), if (session.homeBubble) Palette.accent else Palette.muted) { session.showHomeBubble(true) }
+                Chip(stringResource(R.string.style_off), if (session.homeBubble) Palette.muted else Palette.accent) { session.showHomeBubble(false) }
+            }
+        }
+
         Reading(shown)
 
         if (bySupertonic) {
@@ -934,6 +929,35 @@ private fun Pick(
     style = Mono.copy(color = Palette.foreground, fontSize = TextSize.Item),
 )
 
+@Composable
+internal fun rememberTalk(
+    session: VoiceSession,
+    speech: Speech,
+): () -> Unit {
+    val context = LocalContext.current
+    val haptics = LocalHapticFeedback.current
+
+    fun listen() {
+        // The reply still coming would be read aloud into the microphone.
+        session.hush()
+        // Android's recognizers' own end of speech cuts in at a breath.
+        val after = session.sendAfter.takeIf { it > 0 } ?: QUIET_STOP_MS
+        speech.start(hold = true, quietStop = after, waitStop = QUIET_STOP_MS) { heard -> if (heard.isNotBlank()) session.ask(heard) }
+    }
+
+    val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted -> if (granted) listen() }
+    return {
+        haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+        if (speech.listening) {
+            speech.stop()
+        } else if (context.hasPermission(Manifest.permission.RECORD_AUDIO)) {
+            listen()
+        } else {
+            permission.launch(Manifest.permission.RECORD_AUDIO)
+        }
+    }
+}
+
 private const val QUIET_STOP_MS = 30_000L
 
 private val CAPTION = 28.dp
@@ -1094,29 +1118,33 @@ private fun hue(c: Color, degrees: Float): Color {
 }
 
 @Composable
-private fun Orb(
+internal fun Orb(
     session: VoiceSession,
-    speech: Speech,
+    speech: Speech?,
     speaker: Speaker,
     pressed: Boolean,
     modifier: Modifier,
+    margin: Dp = 10.dp,
+    cell: Dp = ORB_CELL,
+    rest: Float = 0f,
 ) {
+    val listening = speech?.listening == true
     val speaking = speaker.speaking
     val waiting = session.approvals.isNotEmpty()
     val color by animateColorAsState(
         when {
-            speech.listening -> Palette.green
+            listening -> Palette.green
             waiting || speaking || session.busy -> Palette.accent
             else -> Palette.muted
         },
         tween(300),
         label = "color",
     )
-    val hollow by animateFloatAsState(if (speech.listening) 1f else 0f, tween(400), label = "hollow")
+    val hollow by animateFloatAsState(if (listening) 1f else 0f, tween(400), label = "hollow")
     val speakingNow by rememberUpdatedState(speaking)
     val sizeNow = {
         when {
-            speech.listening -> 0.84f + 0.16f * speech.level
+            speech?.listening == true -> 0.84f + 0.16f * speech.level
             speakingNow -> 0.86f
             session.approvals.isNotEmpty() -> 0.8f
             session.busy -> 0.74f
@@ -1127,7 +1155,7 @@ private fun Orb(
     val level = remember { Animatable(0f) }
     LaunchedEffect(session, speech) {
         launch { snapshotFlow(sizeNow).collect { launch { size.animateTo(it, spring(dampingRatio = 0.6f, stiffness = Spring.StiffnessMediumLow)) } } }
-        snapshotFlow { if (speech.listening) speech.level else 0f }
+        snapshotFlow { if (speech?.listening == true) speech.level else 0f }
             .collect { launch { level.animateTo(it, spring(stiffness = Spring.StiffnessMediumLow)) } }
     }
     // Not every text-to-speech engine says which word it's at.
@@ -1158,11 +1186,11 @@ private fun Orb(
         }
     }
     val working = session.busy && !waiting
-    val active = speech.listening || speaking || session.busy || waiting
+    val active = listening || speaking || session.busy || waiting
     val fill by animateFloatAsState(if (active) 1f else 0f, tween(450), label = "fill")
     val wobble by animateFloatAsState(
         when {
-            speech.listening -> 0.03f
+            listening -> 0.03f
             speaking -> 0.035f
             waiting || session.busy -> 0.02f
             else -> 0f
@@ -1171,15 +1199,15 @@ private fun Orb(
         label = "wobble",
     )
     val press by animateFloatAsState(if (pressed) 1f else 0f, spring(dampingRatio = 0.55f, stiffness = Spring.StiffnessMedium), label = "press")
-    val loops = if (working || speaking || waiting || speech.listening) orbLoops() else null
+    val loops = if (working || speaking || waiting || listening) orbLoops() else null
     val background = Palette.background
     val foreground = Palette.foreground
     val ramp = remember(color, background, foreground) { listOf(lerp(hue(color, -32f), background, 0.3f), color, lerp(hue(color, 32f), foreground, 0.35f), foreground).map { it.toArgb() } }
     val grid = remember { OrbGrid() }
     val drawing =
         Modifier.drawBehind {
-            val art = grid.at(this.size.width, this.size.height, 10.dp.toPx(), ORB_CELL.toPx()) ?: return@drawBehind
-            val fill = max(fill, 0.45f * press)
+            val art = grid.at(this.size.width, this.size.height, margin.toPx(), cell.toPx()) ?: return@drawBehind
+            val fill = max(max(fill, rest), 0.45f * press)
             val swell = if (waiting) loops?.breath?.value ?: 0f else 0f
             art.fill = fill
             art.loud = level.value
@@ -1190,7 +1218,7 @@ private fun Orb(
             art.ripple = loops?.ripple?.value ?: 0f
             art.turn = loops?.turn?.value ?: 0f
             art.hollow = hollow
-            art.listening = speech.listening
+            art.listening = listening
             art.working = working
             art.pulseCount = 0
             art.scale = size.value * (1f - 0.07f * press) * (1f + 0.045f * kick.value)

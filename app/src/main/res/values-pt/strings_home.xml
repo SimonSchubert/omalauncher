@@ -76,4 +76,5 @@
     <string name="home_news_seconds">seg</string>
     <string name="home_clear_text">limpar</string>
     <string name="home_create_wallpaper">papel de parede</string>
+    <string name="home_back_to_voice">voltar à voz</string>
 </resources>

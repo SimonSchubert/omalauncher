@@ -122,4 +122,5 @@
     <string name="voice_attach_paste">colar</string>
     <string name="voice_attach_failed">não foi possível anexar a imagem</string>
     <string name="voice_detach">remover</string>
+    <string name="voice_home_bubble">bolha na tela inicial</string>
 </resources>

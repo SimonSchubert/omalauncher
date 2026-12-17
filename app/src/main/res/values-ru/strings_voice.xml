@@ -123,4 +123,5 @@
     <string name="voice_attach_paste">вставить</string>
     <string name="voice_attach_failed">не удалось прикрепить картинку</string>
     <string name="voice_detach">убрать</string>
+    <string name="voice_home_bubble">пузырь на главном экране</string>
 </resources>

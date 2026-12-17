@@ -99,4 +99,5 @@
     <string name="home_news_seconds">giây</string>
     <string name="home_clear_text">xóa</string>
     <string name="home_create_wallpaper">hình nền</string>
+    <string name="home_back_to_voice">quay lại giọng nói</string>
 </resources>

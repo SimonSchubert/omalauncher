@@ -163,4 +163,5 @@
     <string name="voice_attach_failed">couldn\'t attach that picture</string>
     <!-- Takes a picture or pasted text off the message before it's sent. -->
     <string name="voice_detach">remove</string>
+    <string name="voice_home_bubble">bubble on home</string>
 </resources>

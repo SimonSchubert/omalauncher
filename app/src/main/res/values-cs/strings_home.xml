@@ -67,4 +67,5 @@
     <string name="home_news_seconds">s</string>
     <string name="home_clear_text">vymazat</string>
     <string name="home_create_wallpaper">tapeta</string>
+    <string name="home_back_to_voice">zpět k hlasu</string>
 </resources>

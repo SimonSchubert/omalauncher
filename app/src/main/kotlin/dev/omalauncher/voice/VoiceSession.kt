@@ -281,6 +281,9 @@ class VoiceSession(
     var sendAfter by mutableLongStateOf(saved?.optLong("sendAfter", DEFAULT_SEND_AFTER)?.takeIf { it in SEND_AFTER } ?: DEFAULT_SEND_AFTER)
         private set
 
+    var homeBubble by mutableStateOf(saved?.optBoolean("homeBubble", true) ?: true)
+        private set
+
     init {
         speaker.use(language, voice, rate)
     }
@@ -299,6 +302,13 @@ class VoiceSession(
 
     fun useSendAfter(ms: Long) {
         sendAfter = ms
+        saveSettings()
+    }
+
+    fun end() = stopAgent()
+
+    fun showHomeBubble(on: Boolean) {
+        homeBubble = on
         saveSettings()
     }
 
@@ -946,7 +956,7 @@ class VoiceSession(
     private fun saveSettings() =
         writeFile(
             settingsFile,
-            json("agent" to agent?.bin, "approveAll" to approveAll, "typing" to typing, "language" to language, "voice" to voice, "rate" to rate.toDouble(), "sendAfter" to sendAfter).toString(),
+            json("agent" to agent?.bin, "approveAll" to approveAll, "typing" to typing, "language" to language, "voice" to voice, "rate" to rate.toDouble(), "sendAfter" to sendAfter, "homeBubble" to homeBubble).toString(),
         )
 
     private fun writeFile(

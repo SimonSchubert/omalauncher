@@ -122,4 +122,5 @@
     <string name="voice_attach_paste">pegar</string>
     <string name="voice_attach_failed">no se pudo adjuntar la imagen</string>
     <string name="voice_detach">quitar</string>
+    <string name="voice_home_bubble">burbuja en inicio</string>
 </resources>

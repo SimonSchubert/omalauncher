@@ -167,4 +167,5 @@
     <string name="voice_attach_failed">تعذر إرفاق هذه الصورة</string>
     <!-- Takes a picture or pasted text off the message before it's sent. -->
     <string name="voice_detach">إزالة</string>
+    <string name="voice_home_bubble">فقاعة على الشاشة الرئيسية</string>
 </resources>

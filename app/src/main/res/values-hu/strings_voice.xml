@@ -121,4 +121,5 @@
     <string name="voice_attach_paste">beillesztés</string>
     <string name="voice_attach_failed">a képet nem sikerült csatolni</string>
     <string name="voice_detach">eltávolítás</string>
+    <string name="voice_home_bubble">buborék a kezdőképernyőn</string>
 </resources>

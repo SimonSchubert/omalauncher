@@ -123,4 +123,5 @@
     <string name="voice_attach_paste">вставити</string>
     <string name="voice_attach_failed">не вдалося прикріпити зображення</string>
     <string name="voice_detach">прибрати</string>
+    <string name="voice_home_bubble">бульбашка на головному екрані</string>
 </resources>

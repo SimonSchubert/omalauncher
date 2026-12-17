@@ -794,6 +794,10 @@ class Runtime(
         InstantActivity.startInstantly(context, Intent(context, VoiceActivity::class.java))
     }
 
+    fun backToVoice() {
+        InstantActivity.startInstantly(context, VoiceActivity.back(context))
+    }
+
     fun editByVoice(spec: WidgetSpec) {
         InstantActivity.startInstantly(context, VoiceActivity.edit(context, spec.file.name))
     }

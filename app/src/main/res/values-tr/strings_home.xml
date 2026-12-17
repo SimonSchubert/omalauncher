@@ -73,4 +73,5 @@
     <string name="home_news_seconds">sn</string>
     <string name="home_clear_text">temizle</string>
     <string name="home_create_wallpaper">duvar kağıdı</string>
+    <string name="home_back_to_voice">sese dön</string>
 </resources>

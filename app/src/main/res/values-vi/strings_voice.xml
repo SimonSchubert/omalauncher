@@ -156,4 +156,5 @@
     <string name="voice_attach_paste">dán</string>
     <string name="voice_attach_failed">không đính kèm được ảnh đó</string>
     <string name="voice_detach">bỏ</string>
+    <string name="voice_home_bubble">bong bóng trên màn hình chính</string>
 </resources>

@@ -121,4 +121,5 @@
     <string name="voice_attach_paste">einfügen</string>
     <string name="voice_attach_failed">das bild ließ sich nicht anhängen</string>
     <string name="voice_detach">entfernen</string>
+    <string name="voice_home_bubble">blase auf dem startbildschirm</string>
 </resources>

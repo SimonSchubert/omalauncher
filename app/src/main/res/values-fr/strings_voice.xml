@@ -122,4 +122,5 @@
     <string name="voice_attach_paste">coller</string>
     <string name="voice_attach_failed">impossible de joindre cette image</string>
     <string name="voice_detach">retirer</string>
+    <string name="voice_home_bubble">bulle sur l’accueil</string>
 </resources>

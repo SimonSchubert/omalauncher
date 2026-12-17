@@ -123,4 +123,5 @@
     <string name="voice_attach_paste">vložit</string>
     <string name="voice_attach_failed">obrázek se nepodařilo přiložit</string>
     <string name="voice_detach">odebrat</string>
+    <string name="voice_home_bubble">bublina na ploše</string>
 </resources>
