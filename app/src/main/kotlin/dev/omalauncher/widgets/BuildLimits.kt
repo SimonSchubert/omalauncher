@@ -22,6 +22,8 @@ internal class BuildLimits(
 
     val guide: String get() = (if (usesScreen) SCREEN else "") + cant
 
+    val abilities: String get() = ABILITIES + (if (usesScreen) SCREEN_ABILITY else "") + ABILITIES_ASKED
+
     private val cant: String
         get() {
             if (readsTexts && readsCallLog) return ""
@@ -40,6 +42,24 @@ internal class BuildLimits(
         }
 
     companion object {
+        private const val ABILITIES =
+            "## What you can do here\n\n" +
+                "Besides working in this Linux, you can do these on the user's phone:\n\n" +
+                "- write and change home-screen widgets, apps, games, panels and animated wallpapers (`.owl` files)\n" +
+                "- change the launcher's theme, wallpaper and look, and what's on home and where\n" +
+                "- read the phone's location, calendar, battery and sensors, where the launcher was allowed them\n" +
+                "- send notifications, share files to Android apps, and copy files from and to the phone folders the user picked\n"
+
+        private const val SCREEN_ABILITY =
+            "- see and control the phone's screen, in any Android app: read what's on it, take screenshots, open apps, " +
+                "tap, type, scroll and swipe, with `omalauncher screen`. It works through the launcher's Android " +
+                "accessibility service, which the user turns on once in the launcher's settings (permissions, \"screen " +
+                "lock and agents\"); acting in an app then asks them for that app\n"
+
+        private const val ABILITIES_ASKED =
+            "\nWhen the user asks what you can do, name these too. Before telling them something on the phone can't be " +
+                "done, look here and in `omalauncher --help`.\n"
+
         const val SCREEN =
             "\n## The screen\n\n" +
                 "`omalauncher screen` lists what's on the phone's screen: each node with an id, its text and bounds, a field's `label`, and `disabled` when it can't be used. A terminal's text is what it shows. " +

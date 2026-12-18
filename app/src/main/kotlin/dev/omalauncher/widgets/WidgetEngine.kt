@@ -1150,7 +1150,7 @@ class WidgetEngine(
     fun guestManaged(): List<Managed> =
         listOf(Managed.text(File(proot.home, GUEST_GUIDE), Policy.Owned) { agentGuide(limits) }) +
             listOf("AGENTS.md", "CLAUDE.md").map { Managed.text(File(proot.home, it), Policy.Seeded) { agentGuideCopy(limits) } } +
-            AGENT_GLOBAL_FILES.map { Managed.text(File(proot.home, it), Policy.Seeded) { AGENT_GLOBAL_POINTER } } +
+            AGENT_GLOBAL_FILES.map { Managed.text(File(proot.home, it), Policy.Seeded) { agentPointer(limits) } } +
             listOf("owl-check", "owl-send").map { bin ->
                 Managed.asset(context, "$bin.sh", File(proot.rootfs, "usr/local/bin/$bin"), Policy.Owned, executable = true)
             }
@@ -1195,6 +1195,8 @@ class WidgetEngine(
             the phone, its home screen, widgets or apps (`.owl` files), or on why something doesn't work in this Linux
             (there is no systemd), read ~/$GUEST_GUIDE: the launcher keeps it up to date.
             """.trimIndent() + "\n"
+
+        private const val LINUX_SECTION = "\n\n## This Linux"
 
         private val AGENT_GUIDE =
             """
@@ -1286,13 +1288,15 @@ class WidgetEngine(
             theme…); `--device=<name>` picks one when there are several.
             """.trimIndent() + "\n"
 
-        internal fun agentGuide(limits: BuildLimits) = AGENT_GUIDE + limits.guide
+        internal fun agentPointer(limits: BuildLimits) = AGENT_GLOBAL_POINTER + "\n" + limits.abilities
+
+        internal fun agentGuide(limits: BuildLimits) = AGENT_GUIDE.replaceFirst(LINUX_SECTION, "\n\n" + limits.abilities + LINUX_SECTION.drop(1)) + limits.guide
 
         private fun agentGuideCopy(limits: BuildLimits) =
             agentGuide(limits).replaceFirst(
-                "\n\n## This Linux",
+                "\n\n## What you can do here",
                 "\n\nThe launcher keeps this file up to date until it's edited; ~/$GUEST_GUIDE always matches the installed " +
-                    "launcher, so where the two differ, that one is right.\n\n## This Linux",
+                    "launcher, so where the two differ, that one is right.\n\n## What you can do here",
             )
     }
 }

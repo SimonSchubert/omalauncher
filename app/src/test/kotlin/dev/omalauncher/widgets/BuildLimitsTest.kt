@@ -38,4 +38,15 @@ class BuildLimitsTest {
         assertTrue(guide.endsWith(BuildLimits.SCREEN))
         assertTrue(!guide.contains("Google Play"))
     }
+
+    @Test fun agentsReadWhatTheyCanDoBeforeAnythingElse() {
+        for (text in listOf(WidgetEngine.agentPointer(github), WidgetEngine.agentGuide(github).substringBefore("\n## This Linux"))) {
+            assertTrue(text, text.contains("see and control the phone's screen"))
+            assertTrue(text, text.contains("accessibility service"))
+        }
+        for (text in listOf(WidgetEngine.agentPointer(play), WidgetEngine.agentGuide(play))) {
+            assertTrue(text, text.contains("## What you can do here"))
+            assertTrue(text, !text.contains("accessibility") && !text.contains("control the phone's screen"))
+        }
+    }
 }

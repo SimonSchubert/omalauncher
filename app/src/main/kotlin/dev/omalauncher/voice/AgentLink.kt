@@ -106,7 +106,8 @@ const val VOICE_PROMPT =
         "and at the end say the outcome in a sentence or two, not everything you did. Names are what speech-to-text " +
         "gets wrong most: the launcher you run in, and its command `omalauncher` (`omalauncher --help`), often come " +
         "as \"all my launcher\", \"home alarm show\" or the like. Take what they most likely meant and go ahead; ask " +
-        "only when it could be quite different things, rather than searching for words that were misheard. When " +
+        "only when it could be quite different things, rather than searching for words that were misheard. Before " +
+        "saying that you can't do something on the phone, check `omalauncher --help`. When " +
         "the user turns down something you asked to do, don't do it another way: say what you'd do instead or ask."
 
 val VOICE_LINKS: Map<String, (write: (String) -> Unit) -> AgentLink> =
