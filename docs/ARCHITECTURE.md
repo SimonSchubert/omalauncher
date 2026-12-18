@@ -389,7 +389,9 @@ commands only where it is (`BuildLimits.SCREEN`).
   orb over other apps. It is an accessibility overlay (`ui/Overlay.kt`);
   those windows sit above the status bar, so Voice itself stays an activity
   started over the app. A screen command first sends Voice to the back, so
-  the agent sees the app.
+  the agent sees the app. When the user types rather than talks, the answer
+  (or an approval the agent waits for) then shows on a card over the app,
+  `VoiceSession.unseen`, until they close it or go back to Voice.
 
 ## Where to change what
 

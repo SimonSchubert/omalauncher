@@ -23,6 +23,7 @@ import dev.omalauncher.system.ScreenAccess
 import dev.omalauncher.system.ScreenApps
 import dev.omalauncher.system.registerNotExported
 import dev.omalauncher.ui.Overlay
+import dev.omalauncher.ui.voice.AnswerCard
 import dev.omalauncher.ui.voice.FloatingBubble
 import dev.omalauncher.ui.voice.ScreenAskCard
 import dev.omalauncher.voice.VoiceSession
@@ -38,6 +39,8 @@ class ScreenAgent : AccessibilityService() {
 
     private val bubble by lazy { FloatingBubble(this) { runtime } }
 
+    private val answer by lazy { Overlay(this, Gravity.BOTTOM, wide = true) }
+
     private var card: Overlay? = null
 
     private var cardFor: ScreenApps.Ask? = null
@@ -51,7 +54,11 @@ class ScreenAgent : AccessibilityService() {
                     if (moved) delay(ASIDE_MS)
                 }
 
-                override fun hide(hidden: Boolean) = bubble.peek(hidden)
+                override fun hide(hidden: Boolean): Boolean {
+                    val answered = answer.shown
+                    if (answered) answer.visible(!hidden)
+                    return bubble.peek(hidden) || answered
+                }
 
                 override fun asking() = card != null
 
@@ -96,7 +103,18 @@ class ScreenAgent : AccessibilityService() {
             }
         val voice = runtime?.voice ?: return
         scope.launch { snapshotFlow { bubbleWanted(voice) }.collect { if (it) bubble.show() else bubble.hide() } }
+        scope.launch { snapshotFlow { awake && overApp && VoiceActivity.front == null && voice.unseen != null }.collect { if (it) showAnswer(voice) else answer.hide() } }
     }
+
+    private fun showAnswer(voice: VoiceSession) =
+        answer.show {
+            voice.unseen?.let { text ->
+                AnswerCard(text, onOpen = {
+                    voice.seen()
+                    runtime?.backToVoice()
+                }, onClose = voice::seen)
+            }
+        }
 
     private fun bubbleWanted(voice: VoiceSession): Boolean =
         awake && overApp && VoiceActivity.front == null && voice.homeBubble && voice.phase != VoiceSession.Phase.Off
@@ -137,6 +155,7 @@ class ScreenAgent : AccessibilityService() {
         scope.cancel()
         main.removeCallbacks(lookAgain)
         bubble.destroy()
+        answer.destroy()
         card?.destroy()
         card = null
         if (connected === this) connected = null

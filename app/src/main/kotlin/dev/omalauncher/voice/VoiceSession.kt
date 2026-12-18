@@ -204,6 +204,17 @@ class VoiceSession(
     var typing by mutableStateOf(false)
         private set
 
+    var unseen by mutableStateOf<String?>(null)
+        private set
+
+    fun seen() {
+        unseen = null
+    }
+
+    private fun tell(text: String?) {
+        if (typing && screens == 0) unseen = text
+    }
+
     private var toldTyping = false
 
     var canResume by mutableStateOf(false)
@@ -305,7 +316,10 @@ class VoiceSession(
         saveSettings()
     }
 
-    fun end() = stopAgent()
+    fun end() {
+        seen()
+        stopAgent()
+    }
 
     fun showHomeBubble(on: Boolean) {
         homeBubble = on
@@ -322,6 +336,7 @@ class VoiceSession(
 
     fun opened() {
         screens++
+        seen()
         main.removeCallbacks(idleStop)
         wake()
     }
@@ -360,6 +375,7 @@ class VoiceSession(
         val said = text.trim()
         if (said.isEmpty() && (attached.isEmpty() || approvals.isNotEmpty())) return
         if (agent == null) return
+        seen()
         notice = null
         hushed = false
         val kept = reply.isNotBlank()
@@ -815,6 +831,7 @@ class VoiceSession(
                     }
                     if (turns == 0) {
                         settle()
+                        tell(notice ?: answerTo(transcript))
                         scheduleIdleStop()
                     }
                 }
@@ -833,6 +850,7 @@ class VoiceSession(
     }
 
     private fun announce(a: Approval) {
+        tell(if (a.choices == null) str(R.string.voice_wants, name, said(a.act)) else a.label)
         if (a.choices == null) return say(spoken(R.string.voice_say_wants, name, said(a.act, aloud = true)))
         say(a.label)
         if (a.choices.isNotEmpty()) say(spoken(R.string.voice_say_choices, a.choices.joinToString(", ")))
@@ -1214,3 +1232,5 @@ class VoiceSession(
                 .joinToString(" ")
     }
 }
+
+internal fun answerTo(transcript: List<VoiceSession.Entry>): String? = transcript.takeLastWhile { it.who != "you" }.lastOrNull { it.who == "agent" }?.text
