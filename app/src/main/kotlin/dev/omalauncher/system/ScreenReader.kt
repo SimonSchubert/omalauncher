@@ -56,33 +56,39 @@ internal class ScreenReader(
     }
 
     private fun collect(
-        n: AccessibilityNodeInfo,
+        root: AccessibilityNodeInfo,
         out: MutableList<Pair<AccessibilityNodeInfo, ScreenNode>>,
     ) {
-        if (!n.isVisibleToUser || out.size >= MAX_NODES) return
+        var seen = 0
+
+        fun walk(n: AccessibilityNodeInfo) {
+            if (out.size >= MAX_NODES || seen++ >= MAX_SEEN) return
+            if (n.isVisibleToUser) describe(n)?.let { out += n to it }
+            for (i in 0 until n.childCount) n.getChild(i)?.let(::walk)
+        }
+        walk(root)
+    }
+
+    private fun describe(n: AccessibilityNodeInfo): ScreenNode? {
         val text = n.text?.toString().orEmpty().trim()
         val desc = n.contentDescription?.toString().orEmpty().trim()
         val acts = n.isClickable || n.isLongClickable || n.isEditable || n.isScrollable || n.isCheckable
-        if (text.isNotEmpty() || desc.isNotEmpty() || acts) {
-            val shown = text.ifEmpty { if (desc.isEmpty() && acts) inner(n) else "" }
-            val r = Rect().also { n.getBoundsInScreen(it) }
-            out +=
-                n to
-                ScreenNode(
-                    role = n.className?.toString().orEmpty().substringAfterLast('.'),
-                    text = shown.take(MAX_TEXT),
-                    desc = desc.take(MAX_TEXT),
-                    res = n.viewIdResourceName.orEmpty().substringAfter(":id/"),
-                    bounds = listOf(r.left, r.top, r.right, r.bottom),
-                    click = n.isClickable || n.isLongClickable,
-                    edit = n.isEditable,
-                    scroll = n.isScrollable,
-                    checked = if (n.isCheckable) n.isChecked else null,
-                    selected = n.isSelected,
-                    focused = n.isFocused,
-                )
-        }
-        for (i in 0 until n.childCount) n.getChild(i)?.let { collect(it, out) }
+        if (text.isEmpty() && desc.isEmpty() && !acts) return null
+        val shown = text.ifEmpty { if (desc.isEmpty()) inner(n) else "" }
+        val r = Rect().also { n.getBoundsInScreen(it) }
+        return ScreenNode(
+            role = n.className?.toString().orEmpty().substringAfterLast('.'),
+            text = shown.take(MAX_TEXT),
+            desc = desc.take(MAX_TEXT),
+            res = n.viewIdResourceName.orEmpty().substringAfter(":id/"),
+            bounds = listOf(r.left, r.top, r.right, r.bottom),
+            click = n.isClickable || n.isLongClickable,
+            edit = n.isEditable,
+            scroll = n.isScrollable,
+            checked = if (n.isCheckable) n.isChecked else null,
+            selected = n.isSelected,
+            focused = n.isFocused,
+        )
     }
 
     private fun inner(n: AccessibilityNodeInfo): String {
@@ -132,10 +138,9 @@ internal class ScreenReader(
         var bestArea = 0L
         val todo = ArrayDeque(listOf(root))
         var seen = 0
-        while (todo.isNotEmpty() && seen++ < MAX_NODES * 4) {
+        while (todo.isNotEmpty() && seen++ < MAX_SEEN) {
             val n = todo.removeFirst()
-            if (!n.isVisibleToUser) continue
-            if (n.isScrollable) {
+            if (n.isVisibleToUser && n.isScrollable) {
                 val r = Rect().also { n.getBoundsInScreen(it) }
                 val area = r.width().toLong() * r.height()
                 if (area > bestArea) {
@@ -150,6 +155,7 @@ internal class ScreenReader(
 
     private companion object {
         const val MAX_NODES = 500
+        const val MAX_SEEN = 2_000
         const val MAX_TEXT = 200
         const val TRIES = 10
         const val AGAIN_MS = 100L
