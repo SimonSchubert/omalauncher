@@ -8,6 +8,7 @@ import dev.omalauncher.theme.Palette
 import dev.omalauncher.voice.Speaker
 import dev.omalauncher.voice.Speech
 import dev.omalauncher.voice.VoiceSession
+import kotlin.math.abs
 import kotlin.math.hypot
 
 internal object BubbleSize {
@@ -28,6 +29,15 @@ internal class BubbleRoom(
     fun edge(onRight: Boolean) = if (onRight) right else left
 
     fun onRight(x: Float) = x > (left + right) / 2
+
+    fun under(
+        center: Pair<Float, Float>,
+        left: Float,
+        top: Float,
+        right: Float,
+        bottom: Float,
+    ) = abs(center.first - center.first.coerceIn(left, right)) <= side / 2f &&
+        abs(center.second - center.second.coerceIn(top, bottom)) <= side / 2f
 
     fun down(y: Float) = if (bottom > 0f) y.coerceIn(0f, bottom) / bottom else BubbleSize.START
 

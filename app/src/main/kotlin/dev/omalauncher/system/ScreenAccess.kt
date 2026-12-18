@@ -7,6 +7,7 @@ import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Path
+import android.graphics.RectF
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -30,6 +31,7 @@ import dev.omalauncher.linux.ScrollWay
 import dev.omalauncher.linux.appsCalled
 import kotlinx.coroutines.CancellableContinuation
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
@@ -46,6 +48,15 @@ internal class ScreenAccess(
 
         @MainThread
         fun hide(hidden: Boolean): Boolean
+
+        @MainThread
+        fun letThrough(area: RectF): Boolean
+
+        @MainThread
+        fun touchable()
+
+        @MainThread
+        fun touched(): Boolean
 
         @MainThread
         fun asking(): Boolean
@@ -349,27 +360,59 @@ internal class ScreenAccess(
         ms: Long,
     ): Boolean = gesture(listOf(path), ms)
 
+    private suspend fun untouched(): Boolean =
+        withTimeoutOrNull(TOUCHED_MAX_MS) {
+            while (withContext(Dispatchers.Main) { ours.touched() }) delay(SETTLE_STEP_MS)
+            true
+        } == true
+
+    private suspend fun <T> through(
+        paths: List<Path>,
+        action: suspend () -> T,
+    ): T {
+        val area = RectF()
+        val each = RectF()
+        for ((i, path) in paths.withIndex()) {
+            path.computeBounds(each, true)
+            if (i == 0) {
+                area.set(each)
+            } else {
+                area.set(minOf(area.left, each.left), minOf(area.top, each.top), maxOf(area.right, each.right), maxOf(area.bottom, each.bottom))
+            }
+        }
+        val under = withContext(Dispatchers.Main) { ours.letThrough(area) }
+        try {
+            if (under) delay(PEEK_MS)
+            return action()
+        } finally {
+            if (under) withContext(NonCancellable + Dispatchers.Main) { ours.touchable() }
+        }
+    }
+
     private suspend fun gesture(
         paths: List<Path>,
         ms: Long,
-    ): Boolean =
-        clear {
-            withContext(Dispatchers.Main) {
-                if (ours.asking()) return@withContext false
-                answered(within = ms + CALLBACK_MS) { done ->
-                    val sent =
-                        service.dispatchGesture(
-                            GestureDescription.Builder().apply { for (path in paths) addStroke(GestureDescription.StrokeDescription(path, 0, ms)) }.build(),
-                            object : AccessibilityService.GestureResultCallback() {
-                                override fun onCompleted(gestureDescription: GestureDescription?) = done.resume(true)
+    ): Boolean = untouched() && clear { through(paths) { send(paths, ms) } }
 
-                                override fun onCancelled(gestureDescription: GestureDescription?) = done.resume(false)
-                            },
-                            null,
-                        )
-                    if (!sent) done.resume(false)
-                } == true
-            }
+    private suspend fun send(
+        paths: List<Path>,
+        ms: Long,
+    ): Boolean =
+        withContext(Dispatchers.Main) {
+            if (ours.asking()) return@withContext false
+            answered(within = ms + CALLBACK_MS) { done ->
+                val sent =
+                    service.dispatchGesture(
+                        GestureDescription.Builder().apply { for (path in paths) addStroke(GestureDescription.StrokeDescription(path, 0, ms)) }.build(),
+                        object : AccessibilityService.GestureResultCallback() {
+                            override fun onCompleted(gestureDescription: GestureDescription?) = done.resume(true)
+
+                            override fun onCancelled(gestureDescription: GestureDescription?) = done.resume(false)
+                        },
+                        null,
+                    )
+                if (!sent) done.resume(false)
+            } == true
         }
 
     private suspend fun <T> answered(
@@ -418,6 +461,7 @@ internal class ScreenAccess(
         const val SETTLE_STEP_MS = 50L
         const val SHOT_AGAIN_MS = 400L
         const val PEEK_MS = 80L
+        const val TOUCHED_MAX_MS = 10_000L
         const val CALLBACK_MS = 3_000L
         const val MAX_LISTED = 8
         val LINK = Regex("^[a-zA-Z][a-zA-Z0-9+.-]*:\\S+$")

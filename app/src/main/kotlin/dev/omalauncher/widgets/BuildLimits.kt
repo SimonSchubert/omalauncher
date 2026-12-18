@@ -63,7 +63,7 @@ internal class BuildLimits(
         const val SCREEN =
             "\n## The screen\n\n" +
                 "`omalauncher screen` lists what's on the phone's screen: each node with an id, its text and bounds, a field's `label`, and `disabled` when it can't be used. A terminal's text is what it shows. " +
-                "`omalauncher screen shot` saves a PNG of it to look at. `omalauncher screen open <app>` starts an Android or Linux app by " +
+                "`omalauncher screen shot` saves a PNG of it to look at; a small round bubble at its edge is the launcher's voice bubble, not part of the app, and your taps go through it. `omalauncher screen open <app>` starts an Android or Linux app by " +
                 "its name (or opens a link); start there rather than looking for its icon. `tap` and `hold` (a long press) " +
                 "take a node's id, a point, or the text on the node: `omalauncher screen tap Send`. Prefer ids and text to points: a tap can move what's below it. A number alone is an id, so a key that says 7 is `tap text 7`. `scroll down` (up, left, " +
                 "right; with an id, the list that node is in) reaches what's further down a page, `scroll to <text>` scrolls until something says it, `swipe <x1> <y1> <x2> <y2>` " +
