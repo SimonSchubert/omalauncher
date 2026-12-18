@@ -171,6 +171,12 @@ class VtTest {
         assertEquals("\u001b", key(VtKey.ESCAPE))
     }
 
+    @Test fun cellsGiveTheTextOnTheScreen() {
+        write("hello  \r\n\r\n日本 x")
+        assertTrue(vt.cells(cells))
+        assertEquals("hello\n\n日本 x", cells.text())
+    }
+
     @Test fun closedTerminalAnswersNothing() {
         vt.close()
         assertEquals("", vt.text())

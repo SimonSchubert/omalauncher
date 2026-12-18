@@ -3,6 +3,7 @@ package dev.omalauncher.ui
 import android.view.Surface
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Outline
 import androidx.compose.ui.unit.Density
@@ -32,6 +33,13 @@ class ScreenShapeTest {
 
     @Test fun aSpecAndroidCantReadFallsBackToTheCorners() {
         assertNull(unlessSpecEmpty(4) { throw IllegalArgumentException("Path string cannot be empty.") })
+    }
+
+    @Test fun aShapeThatIsntTheWindowsSizeIsIgnored() {
+        assertTrue(spansWindow(Rect(0f, 0f, 1440f, 3120f), 1440, 3120))
+        assertTrue(spansWindow(Rect(0f, 0f, 1439.5f, 3119.5f), 1440, 3120))
+        assertTrue(!spansWindow(Rect(0f, 0f, 1000f, 1000f), 1440, 3120))
+        assertTrue(!spansWindow(Rect(0f, 0f, 1080f, 2400f), 1440, 3168))
     }
 
     @Test fun anyNodeGetsTheScreensCornerRadii() {

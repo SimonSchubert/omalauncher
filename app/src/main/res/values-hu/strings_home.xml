@@ -63,4 +63,5 @@
     <string name="home_news_seconds">mp</string>
     <string name="home_clear_text">törlés</string>
     <string name="home_create_wallpaper">háttérkép</string>
+    <string name="home_back_to_voice">vissza a hanghoz</string>
 </resources>

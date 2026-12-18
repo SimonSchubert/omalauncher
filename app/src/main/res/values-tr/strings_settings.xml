@@ -55,9 +55,6 @@
     <string name="permissions_call_log_uses">aramaların ve kaydırıp sildiklerin · telefon uygulamaları</string>
     <string name="permissions_sms">SMS</string>
     <string name="permissions_sms_uses">SMS\'lerin ve yazdıklarını göndermek · mesaj uygulamaları ve widget\'ları</string>
-    <string name="permissions_screen_lock">ekran kilidi</string>
-    <string name="permissions_screen_lock_uses">yalnızca ekranı kilitleyen bir erişilebilirlik hizmeti · ana ekranda çift dokunma ve widget\'lar</string>
-    <string name="screen_lock_description">Ana ekrana çift dokunduğunda veya bir widget istediğinde Omalauncher\'ın ekranı kilitlemesini sağlar. Hiçbir olay almaz ve ekranda hiçbir şey okumaz.</string>
     <string name="permissions_restricted_settings">⋮ › kısıtlanmış ayarlara izin ver\'e dokunup tekrar deneyin</string>
     <string name="permissions_contacts">kişiler</string>
     <string name="permissions_contacts_uses">adlar ve numaralar, salt okunur · telefon uygulamaları</string>
@@ -106,4 +103,7 @@
     <string name="settings_days_ago">%1$d gün önce</string>
     <string name="permissions_steps">fiziksel etkinlik</string>
     <string name="permissions_steps_uses">bugünkü adımların, adım sayardan · adım widget’ları · omalauncher steps ile ajanlar</string>
+    <string name="permissions_screen_agent">ekran kilidi ve ajanlar</string>
+    <string name="permissions_screen_agent_uses">bir erişilebilirlik hizmeti · çift dokunma ekranı kilitler · linux’taki ajanlar ekranı okur, ekran görüntüsü alır, izin verdiğin uygulamalarda dokunur ve yazar · ses baloncuğu diğer uygulamaların üstünde görünür</string>
+    <string name="screen_agent_description">Ana ekrana çift dokunduğunda veya bir widget istediğinde Omalauncher\'ın ekranı kilitlemesini sağlar. Omalauncher’ın Linux’undaki kodlama ajanlarının ekranı okumasına, ekran görüntüsü almasına ve izin verdiğin bir uygulamada dokunup yazmasına izin verir; konuşma sırasında Omalauncher’ın ses baloncuğunu diğer uygulamaların üstünde gösterir. Kapatınca izin verilen uygulamalar unutulur.</string>
 </resources>

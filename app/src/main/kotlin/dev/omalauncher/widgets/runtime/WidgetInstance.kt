@@ -27,6 +27,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.structuralEqualityPolicy
 import androidx.compose.ui.graphics.toArgb
+import dev.omalauncher.graphics.PixelArt
 import dev.omalauncher.linux.ShellResult
 import dev.omalauncher.theme.Setting
 import dev.omalauncher.theme.Style
@@ -162,6 +163,8 @@ interface Services {
     fun launcherIcon(key: String): ImageBitmap? = null
 
     fun launcherMask(key: String): ImageBitmap? = null
+
+    fun pixelIcon(name: String): PixelArt? = null
 
     fun shortcuts(
         key: String,
@@ -466,6 +469,7 @@ class WidgetInstance(
                 "linux" -> return bool(linux())
                 "corners" -> return Num(LauncherStyle.cornerScale.toDouble())
                 "gapsIn", "gapsOut", "borderWidth" -> return Num(LauncherStyle.style[frameSetting(name)])
+                "pixelIcons" -> return bool(LauncherStyle.pixelIcons)
                 "tileOpacity" -> return Num(LauncherStyle.style[Style.TILE_OPACITY])
                 "tileFrost" -> return Num(if (LauncherStyle.style[Style.TILE_FROST]) Style.TILE_FROST_DP else 0.0)
                 "screenWidth" -> screenSize.value[0]

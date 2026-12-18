@@ -109,4 +109,5 @@
     <string name="home_news_seconds">ثوان</string>
     <string name="home_clear_text">مسح</string>
     <string name="home_create_wallpaper">خلفية</string>
+    <string name="home_back_to_voice">العودة إلى الصوت</string>
 </resources>

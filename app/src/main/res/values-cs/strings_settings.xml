@@ -55,9 +55,6 @@
     <string name="permissions_call_log_uses">vaše hovory a mazání těch, které odsunete · telefonní aplikace</string>
     <string name="permissions_sms">textové zprávy</string>
     <string name="permissions_sms_uses">vaše zprávy a odesílání těch, které napíšete · aplikace a widgety pro zprávy</string>
-    <string name="permissions_screen_lock">zámek obrazovky</string>
-    <string name="permissions_screen_lock_uses">služba přístupnosti, která jen zamyká obrazovku · dvojité klepnutí na plochu a widgety</string>
-    <string name="screen_lock_description">Umožní Omalauncheru zamknout obrazovku, když dvakrát klepnete na plochu nebo o to požádá widget. Nevidí žádné události a z obrazovky nic nečte.</string>
     <string name="permissions_restricted_settings">klepněte na ⋮ › povolit omezená nastavení a zkuste to znovu</string>
     <string name="permissions_contacts">kontakty</string>
     <string name="permissions_contacts_uses">jména a čísla, jen ke čtení · telefonní aplikace</string>
@@ -104,4 +101,7 @@
     <string name="settings_days_ago">před %1$d d</string>
     <string name="permissions_steps">fyzická aktivita</string>
     <string name="permissions_steps_uses">vaše dnešní kroky z krokoměru · widgety kroků · agenti přes omalauncher steps</string>
+    <string name="permissions_screen_agent">zámek obrazovky a agenti</string>
+    <string name="permissions_screen_agent_uses">služba přístupnosti · dvojí klepnutí zamkne obrazovku · agenti v linuxu čtou obrazovku, pořizují snímky a klepají a píšou v aplikacích, které povolíte · hlasová bublina se zobrazí nad ostatními aplikacemi</string>
+    <string name="screen_agent_description">Umožní Omalauncheru zamknout obrazovku, když dvakrát klepnete na plochu nebo o to požádá widget. Umožní programovacím agentům v Linuxu Omalauncheru číst obrazovku, pořizovat snímky a klepat a psát v aplikaci, jakmile ji povolíte, a během konverzace zobrazuje hlasovou bublinu Omalauncheru nad ostatními aplikacemi. Vypnutím se povolené aplikace zapomenou.</string>
 </resources>

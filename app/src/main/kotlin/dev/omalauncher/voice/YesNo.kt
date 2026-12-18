@@ -1,0 +1,132 @@
+package dev.omalauncher.voice
+
+internal object YesNo {
+    /*
+     * Yes and no to a question, in the screen's languages, as speech-to-text writes them. Not \W or \b: Android's
+     * ICU counts CJK as word characters and the JVM doesn't, and Chinese has no word breaks to find anyway.
+     */
+    private const val EDGE = "[\\s\\p{P}]*"
+
+    /** How an Arabic word in -an ends, as speech-to-text writes it: a bare alef, or with the tanween before or after it. */
+    private const val AN = "(?:ا\\u064B?|\\u064Bا)"
+
+    /** Persian ی and ک, or the Arabic letters speech-to-text may write for them. */
+    private const val Y = "[یي]"
+    private const val K = "[کك]"
+
+    /** Inside a Persian compound (نمی‌خوام): a half-space, a space or nothing. */
+    private const val ZW = "[\\u200C ]?"
+
+    /** تأیید as it's spelled: تأیید, تایید, تائید. */
+    private const val TAYID = "ت[أا][یيئ]${Y}د"
+
+    /**
+     * After an Arabic yes that is also the first word of Persian sentences: not when a Persian sentence goes on,
+     * told by a letter only Persian has before any punctuation ("تمام فایل‌ها…" is all files, "موافق نیستم" I don't agree).
+     */
+    private const val NOT_PERSIAN = "(?!\\s+[^\\p{P}]*[پچژگکی\\u200C])"
+
+    private const val THAI_POLITE = "(?:\\s*(?:ครับผม|ครับ|คับ|ค่ะ|คะ|จ้ะ|จ้า|นะ|เลย|สิ))*"
+    private const val THAI_OK = "(?:ใช่|ได้|โอเค|ตกลง)$THAI_POLITE"
+
+    private const val CZECH_YES =
+        "(?:ano|jo|jasně|jasně že ano|jasně že jo|tak jo|dobře|dobrá|fajn|určitě|jistě|samozřejmě|rozhodně|rozhodně ano|klidně|platí|" +
+            "souhlasím|povolit|povol|povolte|povoluji|povoluju|můžeš|můžete|může být|v pořádku|není problém|žádný problém|Žádný problém|" +
+            "udělej to|udělejte to|proveď to|proveďte to|spusť to|spusťte to|pokračuj|pokračujte|do toho)"
+
+    private const val HUNGARIAN_YES =
+        "(?:igen|persze(?!,? hogy n)|hát persze(?!,? hogy n)|jó|jól van|jó lesz|rendben|rendben van|oké|okés|oksa|naná|hogyne|természetesen|biztosan|nyugodtan|" +
+            "egyetértek|engedélyezés|engedélyezem|engedélyezd|engedélyezze|engedem|megengedem|mehet|csináld|csinálja|csináld meg|csinálja meg|" +
+            "tedd meg|tegye meg|futtasd|futtassa|indítsd|indítsa|indítsd el|indítsa el|folytasd|folytassa|folytathatod|folytathatja|hajrá|rajta|" +
+            "nem probléma|nem gond|semmi gond|semmi probléma|úgy van|Úgy van)"
+
+    internal val YES =
+        Regex(
+            "^$EDGE(?:(?:yes|yeah|yep|sure|ok|okay|allow|allowed|approve|go ahead|do it|go|fine|alright|please do|" +
+                "ja|klar|si|sí|vale|claro|oui|ouais|d'accord|d’accord|vas-y|vas y|bien sûr|sim|pode|ya|iya|boleh|oke|да|конечно|давай|хорошо|ладно|можно|" +
+                "звісно|гаразд|добре|можна|evet|tamam|tamamdır|olur|tabii|tabi|elbette|onayla|onaylıyorum|izin ver|devam et|sì|certo|certamente|va bene|d'accordo|d’accordo|vai pure|procedi|fallo|consenti|autorizza|" +
+                // Vietnamese; capitals listed where speech-to-text may start with one (no UNICODE_CASE).
+                "vâng|ừ|Ừ|ừm|Ừm|dạ được|đồng ý|Đồng ý|cho phép|làm đi|tiếp tục|được rồi|Được rồi|chắc chắn rồi)(?![\\p{L}\\p{N}])" +
+                // Vietnamese yes, but only alone: "có thể…" (can …) and "được…" start other sentences.
+                "|(?:có|Có|được|Được|dạ|Dạ)(?=$EDGE$)" +
+                // Arabic, with the spellings speech-to-text gives a hamza (أ ا إ). The letter check after it keeps
+                // "نعمل…" (we work …) and "تماما…" from counting as نعم and تمام.
+                "|(?:نعم|[أاإ]يو[هةا]|موافق$NOT_PERSIAN|[أا]وافق|تمام$NOT_PERSIAN|حسن$AN|طيب|ماشي|[أا]كيد|بالت[أا]كيد|طبع$AN|بالطبع|تفضل|[أاإ]سمح|سماح|السماح|مسموح|" +
+                "[أا]وكي|[أا]وكيه|[أا]وك|[اإ]فعلها|[اإ]فعل ذلك|[اإ]فعل هذا|نفذ ذلك|نفذه|نفذها|لا ب[أا]س|لا مانع|لا مشكل[ةه])(?![\\p{L}\\p{N}])" +
+                // Arabic yes, but only alone: "أجل المهمة" (postpone the task), "ممكن…" (could you …), "تابع…" and
+                // "افعل…" start other sentences.
+                "|(?:[أا]جل|ممكن|جيد|صح|صحيح|تابع|[أا]كمل|كمل|[اإ]ستمر|[اإ]فعل|نفذ|[إاأ]ي|[إا]يه|[آأا]ه|يلا|هيا)(?=$EDGE$)" +
+                // Persian, with ی / ي, ک / ك and the half-space as speech-to-text writes them.
+                "|(?:بله|بل$Y|[آا]ره|[آا]ر$Y|باشه|باشد|حتم$AN|او$K$Y|او$K${Y}ه|ا$K$Y|قبوله|قبول دارم|قبول م$Y$ZW${K}نم|موافقم|" +
+                "$TAYID م$Y$ZW${K}نم|$TAYID شد|$TAYID${K}ن|$TAYID ${K}ن|اجازه بده|اجازه م$Y${ZW}ده?م|اجازه دادم|مجازه|مجاز است|" +
+                "انجام بده|انجامش بده|اجرا ${K}ن|اجراش ${K}ن|ادامه بده|شروع ${K}ن|بزن بر${Y}م|بفرما|بفرما[یيئ]${Y}د|" +
+                "درسته|خوبه|عال${Y}ه|حله|مش${K}ل$Y ن${Y}ست|اش${K}ال$Y ندار[هد]|ع${Y}ب$Y ندار[هد]|مانع$Y ندار[هد]|چرا ${K}ه نه)(?![\\p{L}\\p{N}])" +
+                // Persian yes, but only alone: the "not" comes after these ("اجازه نده" don't allow, "قبول نمی‌کنم",
+                // "تایید نکن"), "البته که نه" is of course not, and "برو به…" (go to …) starts another sentence.
+                "|(?:اجازه|مجاز|قبول|$TAYID|البته|انجام|ادامه|اجرا|درست|خوب|عال$Y|برو|ب${K}ن)(?=$EDGE$)" +
+                // Ukrainian yes, but only alone: a Russian sentence often starts with it ("so, …").
+                "|так(?=$EDGE$)" +
+                "|(?:좋아요|좋습니다|그래요|알겠어|알겠어요|알겠습니다|알았어|알았어요|물론이죠|물론입니다|당연하죠|당연하지|오케이|" +
+                "진행하세요|진행해 주세요|진행해주세요|진행해 줘|진행해줘|계속하세요|계속해 주세요|계속해 줘|계속해줘|해 주세요|해주세요|해 줘|해줘|" +
+                "그렇게 해|그렇게 해 줘|그렇게 해 주세요|허용합니다|허용해 주세요|허용해주세요|허용해 줘|허용해줘|승인합니다)(?![\\p{L}\\p{N}])" +
+                "|(?:네|예|응|어|엉|웅|네 네|네네|예 예|좋아|그래|그럼|물론|허용|허용해|승인|확인|진행|계속)(?=\\p{P}|$EDGE$)" +
+                "|(?:oczywiście|no jasne|jasne że tak|zgoda|zgadzam się|zezwalam|pozwalam|zrób to|zrób tak|rób to|wykonaj|wykonaj to|w porządku|" +
+                "może być|spoko|okej|dawaj|śmiało|Śmiało|działaj|proszę bardzo)(?![\\p{L}\\p{N}])" +
+                "|(?:tak|tak tak|dobrze|jasne|pewnie|zezwól|pozwól|kontynuuj|zrób|rób|dalej)(?=\\p{P}|$EDGE$)" +
+                "|(?:(?:$THAI_OK|(?:อนุญาต|อนุมัติ|ยืนยัน|เห็นด้วย|แน่นอน|ทำต่อ|ทำ|ไปต่อ|ดำเนินการต่อ|ดำเนินการ|ลุย|จัดไป|เอา|ดี|ไม่มีปัญหา|ครับ|ค่ะ|อืม|อือ|เออ)$THAI_POLITE)$EDGE)+$" +
+                "|(?:$CZECH_YES(?:\\s+$CZECH_YES)*)(?=\\p{P}|$EDGE$)" +
+                "|(?:$HUNGARIAN_YES(?:\\s+$HUNGARIAN_YES)*)(?=\\p{P}|$EDGE$)" +
+                "|是|好|可以|行|对|對(?!不)|允許|嗯|はい|ええ|うん|いいよ|どうぞ|お願い)",
+            RegexOption.IGNORE_CASE,
+        )
+    internal val NO =
+        Regex(
+            "^$EDGE(?:no|nope|deny|don't|do not|stop|cancel|never mind|nevermind|nein|non|não|nao|tidak|jangan|" +
+                "non merci|annule|arrête|laisse tomber|pas question|" +
+                // Turkish İ has no lower case match without UNICODE_CASE, so both are listed.
+                "no grazie|annulla|lascia perdere|lascia stare|non farlo|fermati|assolutamente no|" +
+                "hayır|hayır teşekkürler|yok|olmaz|istemiyorum|İstemiyorum|gerek yok|iptal|iptal et|İptal|İptal et|dur|vazgeç|boş ver|yapma|" +
+                "không|không cần|không được|không, cảm ơn|thôi|thôi khỏi|khỏi|hủy|hủy bỏ|đừng|Đừng|đừng làm|Đừng làm|dừng lại|bỏ qua|" +
+                "nggak|gak|enggak|нет|не надо|не нужно|стоп|отмена|ні|не треба|скасуй|" +
+                // Arabic, with the spellings speech-to-text gives a hamza (أ ا إ), ة / ه and ى / ي.
+                "لا|ل[أا]ء?|كلا|لا،? شكر$AN|[إاأ]لغاء|[أا]لغ[يه]?|[أا]لغها|توقف|قف|وقف|[أا]وقف|[أا]وقفه|[أا]وقفها|كف[ىي]|كفاي[ةه]|" +
+                "لا تفعل|لا تفعل ذلك|لا تفعل هذا|لا تفعلها|لا تنفذ|لا تنفذه|لا تنفذها|لا تسمح|لا [أا]ريد|لا [أا]وافق|غير موافق|[أا]رفض|رفض|مرفوض|ممنوع|" +
+                "لا داعي|لا يهم|[اإ]نس[ىي]?|[اإ]نس[ىي]? ال[أا]مر|دعك من ذلك|دعك من هذا|خلاص|بلاش|" +
+                // Persian, with ی / ي, ک / ك and the half-space as speech-to-text writes them. توقف is in the Arabic.
+                "نه|نه نه|نه[،,]? ممنون|نه[،,]? مرس$Y|نه[،,]? متش${K}رم|نخ${Y}ر|نه خ${Y}ر|لغو|لغو ${K}ن|لغوش ${K}ن|${K}نسل|${K}نسل ${K}ن|${K}نسلش ${K}ن|" +
+                "متوقف ${K}ن|متوقفش ${K}ن|متوقف شو|وا${Y}سا|وا${Y}ستا|ا${Y}ست|ب[ایي]?${Y}ست|بس ${K}ن|بسه|بس است|${K}اف${Y}ه|${K}اف$Y است|" +
+                "ن${K}ن|ا${Y}ن ${K}ار رو ن${K}ن|ا${Y}ن ${K}ار را ن${K}ن|انجام نده|انجامش نده|اجرا ن${K}ن|اجراش ن${K}ن|ادامه نده|اجازه نده|اجازه نم$Y${ZW}ده?م|اجازه ن${Y}ست|مجاز ن${Y}ست|" +
+                "نم$Y${ZW}خواه?م|لازم ن${Y}ست|ن${Y}از$Y? ن${Y}ست|موافق ن${Y}ستم|مخالفم|قبول ن${Y}ست|قبول ن${K}ن|قبول نم$Y$ZW${K}نم|$TAYID ن${K}ن|$TAYID نم$Y$ZW${K}نم|" +
+                "رد|رد ${K}ن|ردش ${K}ن|رد م$Y$ZW${K}نم|ب$Y${ZW}خ${Y}ال|ب$Y${ZW}خ${Y}الش|ب$Y${ZW}خ${Y}ال شو|ب$Y${ZW}خ${Y}الش شو|ولش|ولش ${K}ن|مهم ن${Y}ست|فراموشش ${K}ن|فراموش ${K}ن|" +
+                "ه${Y}چ$Y|اصل$AN|ابد$AN|هرگز|به ه${Y}چ وجه|" +
+                "아니|아니요|아니오|아뇨|아니야|아니에요|(?:아니|아니요|아뇨)$EDGE(?:괜찮아|괜찮아요|괜찮습니다|됐어|됐어요)|됐어|됐어요|됐습니다|싫어|싫어요|" +
+                "안 돼|안돼|안 돼요|안돼요|안 됩니다|하지 마|하지마|하지 마세요|하지 말아 줘|그만|그만해|그만해요|그만하세요|멈춰|중지|중단|" +
+                "취소|취소해|취소해 줘|취소해줘|취소해 주세요|취소할게|거부|거절|허용 안 함|허용하지 마|필요 없어|필요없어|필요 없어요|필요 없습니다|" +
+                "nie|nie nie|nie$EDGE(?:dziękuję|dzięki)|nie trzeba|nie rób|nie rób tego|nie rób tak|nie zgadzam się|nie zezwalaj|nie pozwalaj|nie zezwalam|nie pozwalam|" +
+                "nie chcę|nie ma mowy|w żadnym wypadku|absolutnie nie|odmawiam|odmów|anuluj|anuluj to|przestań|zatrzymaj|zatrzymaj się|zostaw|zostaw to|daj spokój|nieważne|niepotrzebne|" +
+                "(?:(?:ไม่|ไม่ใช่|ไม่ได้|ไม่เอา|ไม่ต้อง|ไม่ต้องทำ|ไม่ต้องการ|ไม่ทำ|ไม่อนุญาต|ไม่อนุมัติ|ไม่ตกลง|ไม่โอเค|ไม่เห็นด้วย|ไม่เป็นไร|" +
+                "อย่า|อย่าทำ|ห้าม|ห้ามทำ|หยุด|หยุดก่อน|พอ|พอแล้ว|ยกเลิก|ปฏิเสธ|ช่างมัน|ช่างเถอะ|เปล่า)$THAI_POLITE$EDGE)+(?:ขอบคุณ$THAI_POLITE)?|" +
+                "ne|ne ne|nene|ne$EDGE(?:děkuji|děkuju|díky)|nechci|to nechci|nedělej|nedělejte|nedělej to|nedělejte to|nepovolit|nepovoluj|nepovolujte|nepovoluji|nepovoluju|" +
+                "nesouhlasím|zamítnout|zamítám|odmítnout|odmítám|zrušit|zruš|zrušte|zruš to|zrušte to|přestaň|přestaňte|zastav|zastavte|zastavit|nech to|nechte to|nech to být|nechte to být|" +
+                "raději ne|radši ne|určitě ne|rozhodně ne|v žádném případě|ani náhodou|není potřeba|není třeba|" +
+                "nem|nem nem|nem$EDGE(?:köszönöm|köszi|kösz)|köszönöm,? nem|nem kell|nem szükséges|nem szeretném|nem akarom|nem engedem|nem engedélyezem|nem értek egyet|" +
+                "ne engedd|ne engedje|ne engedélyezd|ne engedélyezze|ne csináld|ne csinálja|ne csináld ezt|ne csinálja ezt|ne tedd|ne tegye|ne folytasd|ne folytassa|" +
+                "elutasítás|elutasítom|utasítsd el|utasítsa el|mégse|mégsem|hagyd|hagyja|hagyd abba|hagyja abba|állj|Állj|állj le|Állj le|álljon le|Álljon le|megállj|" +
+                "mindegy|inkább ne|inkább nem|semmiképp|semmiképpen|semmi esetre sem|szó sem lehet róla|dehogy|dehogyis|soha|kizárt|felejtsd el|felejtse el|" +
+                "biztosan nem|természetesen nem|persze,? hogy nem|" +
+                "不要|不用|不行|不|别|別|算了|取消|拒絕|いいえ|いや|だめ|ダメ|やめて|キャンセル)$EDGE$",
+            RegexOption.IGNORE_CASE,
+        )
+
+    internal val ALWAYS =
+        Regex(
+            "^$EDGE(?:(?:yes|yeah|yep|sure|ok|okay|ja|si|sí|sì|certo|oui|sim|ya|iya|да|так|evet|tamam|có|Có|vâng|ừ|Ừ|được|Được|نعم|[أا]جل|[أاإ]يو[هةا]|موافق|تمام|طيب|[أا]وكي|بله|[آا]ره|باشه|حتم$AN|البته|او$K$Y|네|예|응|좋아|그래|tak|dobrze|jasne|ano|jo|jasně|dobře|igen|persze|jó|rendben|oké|$THAI_OK)$EDGE|(?:是|好|對|はい)$EDGE)?" +
+                "(?:allow always|always|immer|siempre|toujours|sempre|selalu|всегда|завжди|总是|始终|一直|永远|總是|始終|永遠|一律|いつも|常に|ずっと|her zaman|hep|daima|consenti sempre|luôn luôn|luôn cho phép|cho phép luôn|luôn|" +
+                // Arabic: دائما with ئ or ي, and "allow always" in the orders it is said.
+                "(?:(?:[أاإ]سمح|[أاإ]سمح به|[أاإ]سمح بذلك|السماح|سماح)$EDGE)?دا[ئي]م$AN|سماح دائم|دوم$AN|على الدوام|في كل مر[ةه]|كل مر[ةه]|" +
+                // Persian: همیشه, the card's word, and "allow always" in the orders it is said. دائما is in the Arabic.
+                "(?:(?:اجازه بده|اجازه|مجاز)$EDGE)?(?:برا$Y )?هم${Y}شه|اجازه هم${Y}شگ$Y|هم${Y}شگ$Y|همواره|هر بار|هر دفعه|دا\\u06CCم$AN|항상|늘|언제나|매번|계속(?= 허용)|(?:(?:zezwalaj|zezwól|pozwalaj|pozwól)$EDGE)?zawsze|za każdym razem|(?:(?:povolit|povol|povoluj|povolovat)$EDGE)?(?:vždycky|vždy|pokaždé)|(?:(?:engedélyezés|engedélyezd|engedélyezze|engedélyezem)$EDGE)?(?:mindig|mindenkor|minden alkalommal|mindannyiszor)|(?:อนุญาต$EDGE)?(?:ทุกครั้ง|เสมอ|ตลอดเวลา|ตลอดไป|ตลอด)$THAI_POLITE)" +
+                "(?:$EDGE(?:allow it|allow|erlauben|autoriser|izin ver|consenti|autorizza|cho phép|[أاإ]سمح|[أاإ]سمح به|[أاإ]سمح بذلك|السماح|سماح|مسموح|اجازه بده|اجازه م$Y${ZW}ده?م|اجازه|مجاز|مجازه|مجاز است|مجاز باشه|مجاز باشد|허용|허용해|허용해 줘|허용해줘|허용해 주세요|허용해주세요|허용해요|허용합니다|허용할게|zezwalaj|zezwól|zezwalam|pozwalaj|pozwól|povolit|povol|povoluj|povolovat|engedélyezés|engedélyezd|engedélyezze|engedélyezem|engedélyezheted|engedélyezheti|engedd|engedje|อนุญาต$THAI_POLITE|允许|允許|許可))?$EDGE$",
+            RegexOption.IGNORE_CASE,
+        )
+}

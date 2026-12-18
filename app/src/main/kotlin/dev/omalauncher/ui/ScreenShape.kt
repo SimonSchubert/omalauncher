@@ -24,6 +24,7 @@ import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.center
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.geometry.toRect
@@ -82,7 +83,7 @@ class ScreenShape internal constructor(
             val root = view.rootView
             val rotation = view.display?.rotation ?: Surface.ROTATION_0
             val corners = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) corners(insets) else frameworkDimenCorners(rotation)
-            val exact = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) exactPath(insets) else null
+            val exact = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) exactPath(insets)?.takeIf { spansWindow(it.getBounds(), root.width, root.height) } else null
             return ScreenShape(root.width, root.height, rotation, corners, exact)
         }
 
@@ -124,6 +125,12 @@ class ScreenShape internal constructor(
         }
     }
 }
+
+internal fun spansWindow(
+    bounds: Rect,
+    width: Int,
+    height: Int,
+) = abs(bounds.left) <= 2f && abs(bounds.top) <= 2f && abs(bounds.right - width) <= 2f && abs(bounds.bottom - height) <= 2f
 
 internal fun turnedCorners(
     uprightTop: Float,

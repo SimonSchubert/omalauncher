@@ -53,9 +53,6 @@
     <string name="permissions_call_log_uses">a hívásai, és az elhúzott hívások törlése · telefonalkalmazások</string>
     <string name="permissions_sms">sms-ek</string>
     <string name="permissions_sms_uses">az sms-ei, és az Ön által írtak elküldése · üzenetküldő alkalmazások és widgetek</string>
-    <string name="permissions_screen_lock">képernyő lezárása</string>
-    <string name="permissions_screen_lock_uses">kisegítő szolgáltatás, amely csak lezárja a képernyőt · dupla koppintás a kezdőképernyőn és a widgetekben</string>
-    <string name="screen_lock_description">Lehetővé teszi, hogy az Omalauncher lezárja a képernyőt, ha Ön duplán koppint a kezdőképernyőre, vagy ha egy widget kéri. Nem lát eseményeket, és semmit sem olvas a képernyőről.</string>
     <string name="permissions_restricted_settings">koppintson ide: ⋮ › korlátozott beállítások engedélyezése, majd próbálja újra</string>
     <string name="permissions_contacts">névjegyek</string>
     <string name="permissions_contacts_uses">nevek és telefonszámok, csak olvasásra · telefonalkalmazások</string>
@@ -102,4 +99,7 @@
     <string name="settings_days_ago">%1$d napja</string>
     <string name="permissions_steps">testmozgás</string>
     <string name="permissions_steps_uses">a mai lépéseid a lépésszámlálóból · lépésszámláló-widgetek · ügynököknek az omalauncher steps paranccsal</string>
+    <string name="permissions_screen_agent">képernyőzár és ügynökök</string>
+    <string name="permissions_screen_agent_uses">kisegítő szolgáltatás · dupla koppintás lezárja a képernyőt · a linuxos ügynökök olvassák a képernyőt, képernyőképet készítenek, és koppintanak, gépelnek az engedélyezett appokban · a hang buboréka a többi app fölött jelenik meg</string>
+    <string name="screen_agent_description">Lehetővé teszi, hogy az Omalauncher lezárja a képernyőt, ha Ön duplán koppint a kezdőképernyőre, vagy ha egy widget kéri. Az Omalauncher Linuxában futó kódolóügynökök olvashatják a képernyőt, képernyőképet készíthetnek, és koppinthatnak, gépelhetnek egy appban, miután engedélyezte, és beszélgetés közben az Omalauncher hangbuboréka a többi app fölött jelenik meg. Kikapcsoláskor az engedélyezett appok törlődnek.</string>
 </resources>

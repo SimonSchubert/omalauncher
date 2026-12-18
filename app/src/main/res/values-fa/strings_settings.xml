@@ -64,9 +64,6 @@
     <string name="permissions_call_log_uses">تماس‌های شما، و حذف آن‌هایی که کنار می‌زنید · برنامه‌های تلفن</string>
     <string name="permissions_sms">پیامک‌ها</string>
     <string name="permissions_sms_uses">پیامک‌های شما، و ارسال آن‌هایی که می‌نویسید · برنامه‌ها و ویجت‌های پیام</string>
-    <string name="permissions_screen_lock">قفل صفحه</string>
-    <string name="permissions_screen_lock_uses">سرویس دسترس‌پذیری که فقط صفحه را قفل می‌کند · دو ضربه روی صفحه اصلی و ابزارک‌ها</string>
-    <string name="screen_lock_description">به Omalauncher اجازه می‌دهد وقتی روی صفحه اصلی دو ضربه می‌زنید یا ابزارکی درخواست می‌کند، صفحه را قفل کند. هیچ رویدادی دریافت نمی‌کند و چیزی از صفحه نمی‌خواند.</string>
     <string name="permissions_restricted_settings">روی ⋮ › اجازه دادن به تنظیمات محدودشده بزن و دوباره امتحان کن</string>
     <string name="permissions_contacts">مخاطبین</string>
     <string name="permissions_contacts_uses">نام‌ها و شماره‌ها، فقط خواندن · برنامه‌های تلفن</string>
@@ -121,4 +118,7 @@
     <string name="settings_days_ago">%1$d روز پیش</string>
     <string name="permissions_steps">فعالیت بدنی</string>
     <string name="permissions_steps_uses">قدم‌های امروز شما از گام‌شمار · ابزارک‌های قدم · عامل‌ها با ⁨omalauncher steps⁩</string>
+    <string name="permissions_screen_agent">قفل صفحه و عامل‌ها</string>
+    <string name="permissions_screen_agent_uses">یک سرویس دسترس‌پذیری · دو ضربه صفحه را قفل می‌کند · عامل‌های لینوکس صفحه را می‌خوانند، از آن عکس می‌گیرند و در برنامه‌هایی که اجازه بدهی ضربه می‌زنند و تایپ می‌کنند · حباب صدا روی برنامه‌های دیگر نمایش داده می‌شود</string>
+    <string name="screen_agent_description">به Omalauncher اجازه می‌دهد وقتی روی صفحه اصلی دو ضربه می‌زنید یا ابزارکی درخواست می‌کند، صفحه را قفل کند. به عامل‌های برنامه‌نویسی در لینوکس Omalauncher اجازه می‌دهد صفحه را بخوانند، از آن عکس بگیرند و پس از اجازه‌ی تو در یک برنامه ضربه بزنند و تایپ کنند، و در طول گفتگو حباب صدای Omalauncher را روی برنامه‌های دیگر نشان می‌دهد. خاموش کردنش برنامه‌های مجاز را فراموش می‌کند.</string>
 </resources>

@@ -56,9 +56,6 @@
     <string name="permissions_call_log_uses">tes appels, et supprimer ceux que tu balaies · apps téléphone</string>
     <string name="permissions_sms">SMS</string>
     <string name="permissions_sms_uses">tes SMS, et envoyer ceux que tu écris · apps et widgets de messages</string>
-    <string name="permissions_screen_lock">verrouillage de l\'écran</string>
-    <string name="permissions_screen_lock_uses">un service d\'accessibilité qui ne fait que verrouiller l\'écran · double appui sur l\'accueil et widgets</string>
-    <string name="screen_lock_description">Permet à Omalauncher de verrouiller l\'écran quand tu appuies deux fois sur l\'accueil ou qu\'un widget le demande. Il ne reçoit aucun événement et ne lit rien à l\'écran.</string>
     <string name="permissions_restricted_settings">touche ⋮ › autoriser les paramètres restreints, puis réessaie</string>
     <string name="permissions_contacts">contacts</string>
     <string name="permissions_contacts_uses">noms et numéros, en lecture seule · apps téléphone</string>
@@ -107,4 +104,7 @@
     <string name="settings_days_ago">il y a %1$d j</string>
     <string name="permissions_steps">activité physique</string>
     <string name="permissions_steps_uses">tes pas du jour, du podomètre · widgets de pas · agents avec omalauncher steps</string>
+    <string name="permissions_screen_agent">verrouillage et agents</string>
+    <string name="permissions_screen_agent_uses">un service d’accessibilité · appuyer deux fois verrouille l’écran · les agents dans linux lisent l’écran, font des captures, et touchent et écrivent dans les apps que vous autorisez · la bulle de la voix s’affiche par-dessus les autres apps</string>
+    <string name="screen_agent_description">Permet à Omalauncher de verrouiller l\'écran quand tu appuies deux fois sur l\'accueil ou qu\'un widget le demande. Permet aux agents de code du Linux d’Omalauncher de lire l’écran, de faire des captures, et de toucher et d’écrire dans une app une fois que vous l’autorisez, et affiche la bulle de la voix d’Omalauncher par-dessus les autres apps pendant une conversation. La désactiver oublie les apps autorisées.</string>
 </resources>

@@ -84,6 +84,8 @@ import dev.omalauncher.widgets.runtime.drawAnimated
 import dev.omalauncher.widgets.runtime.drawPicture
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.asAndroidBitmap
+import dev.omalauncher.graphics.PixelPainter
+import dev.omalauncher.graphics.pixelTile
 import java.util.IdentityHashMap
 import java.util.WeakHashMap
 
@@ -692,6 +694,12 @@ private class Painter(
                                 },
                         )
                     }
+                    is WidgetImage.Pixels ->
+                        translate(v[1], v[2]) {
+                            with(PixelPainter(image.art)) {
+                                draw(Size(v[3], v[4]), colorFilter = ColorFilter.tint(androidx.compose.ui.graphics.Color(color ?: Palette.foreground.toArgb())))
+                            }
+                        }
                     is WidgetImage.Vector ->
                         drawIntoCanvas {
                             val tint = color?.let { c -> android.graphics.PorterDuffColorFilter(c, android.graphics.PorterDuff.Mode.SRC_IN) }
@@ -939,6 +947,7 @@ private class Textures(
     fun bitmap(image: WidgetImage): android.graphics.Bitmap? =
         when (image) {
             is WidgetImage.Raster -> image.bitmap.asAndroidBitmap()
+            is WidgetImage.Pixels -> pixelTile(image.art, SVG_TEXTURE_SIDE, 0, image.art.rows.flatMap { it.toSet() }.associateWith { android.graphics.Color.WHITE })
             is WidgetImage.Vector -> svgBitmap(image)
             is WidgetImage.Animated -> animatedBitmap(image)
         }

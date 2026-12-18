@@ -128,7 +128,10 @@
 9 app/src/main/kotlin/dev/omalauncher/ui/terminal/NativeTerminalView.kt
 3 app/src/main/kotlin/dev/omalauncher/ui/terminal/TerminalLook.kt
 3 app/src/main/kotlin/dev/omalauncher/ui/terminal/TerminalWindows.kt
-14 app/src/main/kotlin/dev/omalauncher/ui/voice/VoiceScreen.kt
+1 app/src/main/kotlin/dev/omalauncher/ui/voice/Orb.kt
+1 app/src/main/kotlin/dev/omalauncher/ui/voice/Talk.kt
+5 app/src/main/kotlin/dev/omalauncher/ui/voice/VoiceScreen.kt
+5 app/src/main/kotlin/dev/omalauncher/ui/voice/VoiceSettings.kt
 4 app/src/main/kotlin/dev/omalauncher/upgrade/AppVersion.kt
 22 app/src/main/kotlin/dev/omalauncher/upgrade/ManagedFiles.kt
 3 app/src/main/kotlin/dev/omalauncher/upgrade/Provisioner.kt
@@ -142,7 +145,8 @@
 6 app/src/main/kotlin/dev/omalauncher/voice/Speaker.kt
 51 app/src/main/kotlin/dev/omalauncher/voice/Speech.kt
 3 app/src/main/kotlin/dev/omalauncher/voice/SupertonicModel.kt
-54 app/src/main/kotlin/dev/omalauncher/voice/VoiceSession.kt
+27 app/src/main/kotlin/dev/omalauncher/voice/VoiceSession.kt
+27 app/src/main/kotlin/dev/omalauncher/voice/YesNo.kt
 5 app/src/main/kotlin/dev/omalauncher/wayland/BufferDamage.kt
 11 app/src/main/kotlin/dev/omalauncher/wayland/Client.kt
 3 app/src/main/kotlin/dev/omalauncher/wayland/Clipboard.kt

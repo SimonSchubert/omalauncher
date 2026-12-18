@@ -142,6 +142,14 @@ class StyleTest {
         assertFalse(decoded.style[Style.KEYBOARD_BUTTON])
     }
 
+    @Test fun iconsStaySmoothUntilPixelIsPicked() {
+        assertEquals("smooth", Style()[Style.ICON_STYLE])
+        assertEquals("pixel", StyleFile.decode(mapOf("icons.style" to "pixel")).style[Style.ICON_STYLE])
+        val unknown = StyleFile.decode(mapOf("icons.style" to "round"))
+        assertEquals("smooth", unknown.style[Style.ICON_STYLE])
+        assertEquals(1, unknown.problems.size)
+    }
+
     @Test fun eachBarHasItsOwnBorderWidth() {
         val decoded = StyleFile.decode(mapOf("status-bar.border-width" to 0.0, "navigation-bar.border-width" to 9.0))
         assertEquals(0.0, decoded.style[Style.STATUS_BAR.borderWidth], 0.0)

@@ -351,7 +351,7 @@ panel "app drawer" {
         radius: 12
         background: surface
         align: center
-        Image { src: bag; size: 34; tint: accent; label: str.appStore }
+        Image { src: pixelIcons ? "pixel:bag" : bag; size: 34; tint: accent; label: str.appStore }
       }
       Name { name: str.appStore }
       Popup {
@@ -383,7 +383,7 @@ panel "app drawer" {
         background: surface
         align: center
         onTap: launcher("settings")
-        Image { src: gear; size: 22; tint: accent; label: str.settings }
+        Image { src: pixelIcons ? "pixel:gear" : gear; size: 22; tint: accent; label: str.settings }
         // System updates are waiting: settings › system updates lists them.
         Box { visible: d.updates > 0; align: topEnd; size: 44; padding: 8; Box { size: 8; radius: 4; background: red } }
       }
@@ -459,7 +459,7 @@ panel "app drawer" {
           ask(typed)
         }
       }
-      Text { text: "⏎"; color: chosen == -1 ? accent : muted }
+      if pixelIcons { Image { src: "pixel:enter"; size: 18; tint: chosen == -1 ? accent : muted } } else { Text { text: "⏎"; color: chosen == -1 ? accent : muted } }
       Text {
         text: !linux ? str.askInstallLinux : agent == null ? str.askInstallAgent : str.askAgent(agent.bin, typed)
         color: chosen == -1 ? foreground : muted

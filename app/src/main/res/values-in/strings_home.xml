@@ -72,4 +72,5 @@
     <string name="home_news_seconds">dtk</string>
     <string name="home_clear_text">hapus</string>
     <string name="home_create_wallpaper">wallpaper</string>
+    <string name="home_back_to_voice">kembali ke suara</string>
 </resources>

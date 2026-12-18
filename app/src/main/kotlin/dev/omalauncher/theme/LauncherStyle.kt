@@ -97,6 +97,8 @@ object LauncherStyle {
 
     val monochromeIcons get() = style[Style.MONOCHROME_ICONS]
 
+    val pixelIcons get() = style[Style.ICON_STYLE] == Style.PIXEL_ICONS
+
     val bareAppIcons get() = !style[Style.APP_TILES]
 
     val recentApps get() = style[Style.RECENT_APPS]

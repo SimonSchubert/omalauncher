@@ -11,15 +11,17 @@
          allows SMS only to the default messaging app; the Play build's sms("send", ...) opens the messaging app instead. -->
     <uses-permission android:name="android.permission.READ_SMS" />
     <uses-permission android:name="android.permission.SEND_SMS" />
+    <!-- Widgets' android.steps, only after a tap on steps("request"); the step counter counts only while an app listens.
+         Play takes a build with it only after a health apps declaration, so the Play build doesn't have it yet. -->
+    <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" />
     <uses-feature
         android:name="android.hardware.telephony"
         android:required="false" />
 
     <application>
-        <!-- Double tap on home and launcher("lock") lock the screen with it. It asks for no events and no window
-             content. Play allows an accessibility service only with a declaration, so the Play build doesn't have it. -->
+        <!-- Play allows an accessibility service only with a declaration, so only this build has the screen agent and double-tap lock. -->
         <service
-            android:name="dev.omalauncher.system.ScreenLock"
+            android:name="dev.omalauncher.ScreenAgent"
             android:exported="true"
             android:label="@string/app_name"
             android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
@@ -28,7 +30,7 @@
             </intent-filter>
             <meta-data
                 android:name="android.accessibilityservice"
-                android:resource="@xml/screen_lock" />
+                android:resource="@xml/screen_agent" />
         </service>
     </application>
 </manifest>

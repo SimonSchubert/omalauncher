@@ -77,4 +77,5 @@
     <string name="home_news_seconds">сек</string>
     <string name="home_clear_text">очистить</string>
     <string name="home_create_wallpaper">обои</string>
+    <string name="home_back_to_voice">вернуться к голосу</string>
 </resources>

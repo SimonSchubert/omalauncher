@@ -99,4 +99,5 @@
     <string name="home_news_seconds">초</string>
     <string name="home_clear_text">지우기</string>
     <string name="home_create_wallpaper">배경화면</string>
+    <string name="home_back_to_voice">음성으로 돌아가기</string>
 </resources>

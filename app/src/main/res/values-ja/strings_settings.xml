@@ -54,9 +54,6 @@
     <string name="permissions_call_log_uses">通話（スワイプで削除も） · 電話アプリ</string>
     <string name="permissions_sms">SMS</string>
     <string name="permissions_sms_uses">SMS（書いたものの送信も） · メッセージアプリとウィジェット</string>
-    <string name="permissions_screen_lock">画面ロック</string>
-    <string name="permissions_screen_lock_uses">画面をロックするだけのユーザー補助サービス · ホームのダブルタップとウィジェット</string>
-    <string name="screen_lock_description">ホームをダブルタップしたときやウィジェットが求めたときに、Omalauncher が画面をロックできるようにします。イベントを受け取らず、画面の内容も読みません。</string>
     <string name="permissions_restricted_settings">⋮ › 制限付き設定を許可 をタップして、もう一度お試しください</string>
     <string name="permissions_contacts">連絡先</string>
     <string name="permissions_contacts_uses">名前と番号（読み取りのみ） · 電話アプリ</string>
@@ -105,4 +102,7 @@
     <string name="settings_days_ago">%1$d 日前</string>
     <string name="permissions_steps">身体活動</string>
     <string name="permissions_steps_uses">今日の歩数（歩数計から） · 歩数ウィジェット · omalauncher steps を使うエージェント</string>
+    <string name="permissions_screen_agent">画面ロックとエージェント</string>
+    <string name="permissions_screen_agent_uses">ユーザー補助サービス · ダブルタップで画面をロック · Linux のエージェントが画面を読み取り、スクリーンショットを撮り、許可したアプリでタップや入力をします · 音声のバブルが他のアプリの上に表示されます</string>
+    <string name="screen_agent_description">ホームをダブルタップしたときやウィジェットが求めたときに、Omalauncher が画面をロックできるようにします。Omalauncher の Linux 内のコーディングエージェントが画面を読み取り、スクリーンショットを撮り、許可したアプリでタップや入力をできるようにし、会話中は Omalauncher の音声バブルを他のアプリの上に表示します。オフにすると許可したアプリは消去されます。</string>
 </resources>

@@ -63,9 +63,6 @@
     <string name="permissions_call_log_uses">통화 내역 및 스와이프하여 지운 통화 삭제 · 전화 앱</string>
     <string name="permissions_sms">문자 메시지</string>
     <string name="permissions_sms_uses">내 문자 메시지 및 작성한 메시지 전송 · 메시지 앱과 위젯</string>
-    <string name="permissions_screen_lock">화면 잠금</string>
-    <string name="permissions_screen_lock_uses">화면 잠금만 하는 접근성 서비스 · 홈과 위젯에서 두 번 탭</string>
-    <string name="screen_lock_description">홈을 두 번 탭하거나 위젯이 요청하면 Omalauncher가 화면을 잠글 수 있게 합니다. 이벤트를 수신하지 않으며 화면의 내용을 읽지 않습니다.</string>
     <string name="permissions_restricted_settings">⋮ › 제한된 설정 허용을 탭한 후 다시 시도하세요</string>
     <string name="permissions_contacts">연락처</string>
     <string name="permissions_contacts_uses">이름과 전화번호, 읽기 전용 · 전화 앱</string>
@@ -121,4 +118,7 @@
     <string name="settings_days_ago">%1$d일 전</string>
     <string name="permissions_steps">신체 활동</string>
     <string name="permissions_steps_uses">오늘 걸음 수, 걸음 수 센서에서 · 걸음 수 위젯 · omalauncher steps를 사용하는 에이전트</string>
+    <string name="permissions_screen_agent">화면 잠금과 에이전트</string>
+    <string name="permissions_screen_agent_uses">접근성 서비스 · 두 번 탭하면 화면이 잠깁니다 · linux의 에이전트가 화면을 읽고 스크린샷을 찍으며, 허용한 앱에서 탭하고 입력합니다 · 음성 버블이 다른 앱 위에 표시됩니다</string>
+    <string name="screen_agent_description">홈을 두 번 탭하거나 위젯이 요청하면 Omalauncher가 화면을 잠글 수 있게 합니다. Omalauncher Linux의 코딩 에이전트가 화면을 읽고 스크린샷을 찍으며, 허용한 앱에서 탭하고 입력할 수 있게 하고, 대화 중에는 Omalauncher 음성 버블을 다른 앱 위에 표시합니다. 끄면 허용한 앱 목록이 지워집니다.</string>
 </resources>

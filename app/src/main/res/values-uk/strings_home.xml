@@ -77,4 +77,5 @@
     <string name="home_news_seconds">с</string>
     <string name="home_clear_text">очистити</string>
     <string name="home_create_wallpaper">шпалери</string>
+    <string name="home_back_to_voice">повернутися до голосу</string>
 </resources>

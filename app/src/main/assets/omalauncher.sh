@@ -1,8 +1,8 @@
 #!/bin/bash
 # omalauncher: the phone's location, calendar, AirPods, battery, sensors and steps as JSON,
-# notifications and Android's share sheet, and the phone folders the user let
-# Linux reach, for agents and scripts (see PhoneBridge.kt). Only what the launcher was already allowed; nothing here
-# asks. Drops a request into the launcher's inbox and waits.
+# notifications and Android's share sheet, the phone folders the user let
+# Linux reach, and the screen, for agents and scripts (see PhoneBridge.kt). Only what the launcher was already allowed; nothing here
+# asks for a permission. Drops a request into the launcher's inbox and waits.
 # /usr/local/bin/phone, its name until 0.20, runs this too.
 set -u
 inbox=${OMALAUNCHER_INBOX:-/run/user/0/phone}
@@ -64,6 +64,67 @@ usage: omalauncher location       {lat, lon, accuracy (metres), time}, approxima
                                   shows a code on the phone's screen for the
                                   user to scan with the other device, which asks
                                   them; the user confirms there, not you
+       omalauncher screen         what's on the screen now: {app, label, width,
+                                  height, keyboard, nodes: [{id, role, text,
+                                  desc, label, state, res, bounds: [left, top,
+                                  right, bottom], click, edit, scroll, checked,
+                                  selected, focused, disabled, range: [min, max,
+                                  now]}]}, a line per node; label is what a
+                                  field is called, text what's in it; cut: true
+                                  when there was more than it lists
+       omalauncher screen shot [file]
+                                  a PNG of the screen (in /tmp unless given):
+                                  {path, width, height}
+       omalauncher screen open <app|link>
+                                  starts an Android or Linux app by its name,
+                                  package or id, or opens a link (https:, tel:, geo:, mailto:...)
+       omalauncher screen tap <id> | <x> <y> | <text> | text <text>
+                                  taps a node of the last \`omalauncher screen\`,
+                                  a point in pixels, or the node with that text;
+                                  a number alone is an id, so a button that says
+                                  7 is: tap text 7
+       omalauncher screen hold <id> | <x> <y> | <text> | text <text>
+                                  the same, held down (a long press)
+       omalauncher screen scroll up|down|left|right [id]
+                                  scrolls the list a node is in, or the
+                                  screen's biggest (down shows what's below)
+       omalauncher screen scroll to <text>
+                                  until a node says it, down to the list's end
+                                  and then up: prints that node
+       omalauncher screen swipe <x1> <y1> <x2> <y2> [ms]
+                                  a finger from one point to the other
+                                  (300 ms unless given)
+       omalauncher screen zoom in|out [<x> <y>]
+                                  two fingers around a point, or the middle of
+                                  the screen
+       omalauncher screen set <id> | <text> <value>
+                                  moves a slider (a node with a range)
+       omalauncher screen type [<id> | <label>] <text>
+                                  types at the cursor of the field with the
+                                  focus, or the one named, like the keyboard
+       omalauncher screen fill [<id> | <label>] <text>
+                                  replaces that field's whole text
+       omalauncher screen key <key>
+                                  enter, tab, backspace, delete, escape, space,
+                                  up, down, left, right, home, end, pageup,
+                                  pagedown, selectall, copy, cut or paste in
+                                  that field (enter needs Android 11, the
+                                  others 13)
+       omalauncher screen wait <text> [seconds]
+                                  until a node with that text shows (10 s
+                                  unless given): prints that node
+       omalauncher screen back | home | recents
+                                  Android's back, home and recent apps
+       omalauncher screen notifications | quick
+                                  pulls down the notifications or the quick
+                                  settings; back closes them
+                                  acting in an app (tap, hold, scroll, swipe,
+                                  zoom, set, type, fill, key) asks the user once for each
+                                  app; all of screen needs the launcher from
+                                  GitHub or F-Droid, with "screen lock and
+                                  agents" on in its settings (permissions).
+                                  Each prints nothing once the screen has
+                                  settled
        omalauncher-sync call <request>...
                                   a request to a device this phone follows, as
                                   JSON (omalauncher-sync --help lists them)
@@ -78,7 +139,7 @@ Times are Unix seconds. Prints JSON and exits 0, or says why not on stderr:
   2  wrong arguments
   3  the launcher isn't allowed it: a widget showing it asks, or Android's
      settings for the app (notifications: the launcher's settings, permissions;
-     a phone folder: the launcher's settings, permissions)
+     a phone folder: the launcher's settings, permissions); or the user said no
   4  the launcher isn't running or didn't answer
 USAGE
   exit $code
@@ -157,6 +218,9 @@ case $1 in
     [ $# -eq 1 ] || set -- pick "$(absolute "$2")"
     ;;
   devices) [ $# -le 5 ] || usage ;;
+  screen)
+    [ "${2-}" != shot ] || [ $# -ne 3 ] || set -- screen shot "$(absolute "$3")"
+    ;;
   # A linked computer's request, from omalauncher-link (ComputerLink.kt); not for agents, so not in the usage.
   link) [ $# -ge 3 ] || usage ;;
   *) usage ;;

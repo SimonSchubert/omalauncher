@@ -53,6 +53,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import dev.omalauncher.R
 import dev.omalauncher.Runtime
+import dev.omalauncher.theme.LauncherStyle
 import dev.omalauncher.widgets.HomeItem
 import dev.omalauncher.widgets.WidgetItem
 import dev.omalauncher.widgets.WidgetSpec
@@ -62,6 +63,7 @@ import dev.omalauncher.ui.ConfirmDialog
 import dev.omalauncher.ui.Mono
 import dev.omalauncher.ui.OverlayPanel
 import dev.omalauncher.theme.Palette
+import dev.omalauncher.ui.Mark
 import dev.omalauncher.ui.ReadingWidth
 import dev.omalauncher.ui.TextSize
 import dev.omalauncher.ui.activateKeys
@@ -245,7 +247,7 @@ private fun PageRow(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(handle.width(56.dp).fillMaxHeight(), contentAlignment = Alignment.Center) {
-            BasicText("≡", style = Mono.copy(color = if (lifted) Palette.accent else Palette.muted, fontSize = 34.sp))
+            Mark("≡", "handle", if (lifted) Palette.accent else Palette.muted, fontSize = if (LauncherStyle.pixelIcons) 18.sp else 34.sp)
         }
         Spacer(Modifier.width(4.dp))
         Column(Modifier.weight(1f).padding(vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {

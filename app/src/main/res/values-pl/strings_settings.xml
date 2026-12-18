@@ -66,9 +66,6 @@
     <string name="permissions_call_log_uses">twoje połączenia i usuwanie tych, które przesuniesz · aplikacje telefonu</string>
     <string name="permissions_sms">SMS-y</string>
     <string name="permissions_sms_uses">twoje SMS-y i wysyłanie tych, które napiszesz · aplikacje i widżety do wiadomości</string>
-    <string name="permissions_screen_lock">blokada ekranu</string>
-    <string name="permissions_screen_lock_uses">usługa ułatwień dostępu, która tylko blokuje ekran · dwukrotne dotknięcie ekranu głównego i widżetów</string>
-    <string name="screen_lock_description">Pozwala Omalauncher zablokować ekran, gdy dwukrotnie dotkniesz ekranu głównego lub gdy poprosi o to widżet. Nie widzi żadnych zdarzeń i nie odczytuje niczego z ekranu.</string>
     <string name="permissions_restricted_settings">dotknij ⋮ › zezwól na ustawienia z ograniczonym dostępem, potem spróbuj ponownie</string>
     <string name="permissions_contacts">kontakty</string>
     <string name="permissions_contacts_uses">imiona i numery, tylko odczyt · aplikacje telefonu</string>
@@ -124,4 +121,7 @@
     <string name="settings_days_ago">%1$d d temu</string>
     <string name="permissions_steps">aktywność fizyczna</string>
     <string name="permissions_steps_uses">twoje dzisiejsze kroki z krokomierza · widżety kroków · agenci przez omalauncher steps</string>
+    <string name="permissions_screen_agent">blokada ekranu i agenci</string>
+    <string name="permissions_screen_agent_uses">usługa ułatwień dostępu · podwójne stuknięcie blokuje ekran · agenci w linuksie czytają ekran, robią zrzuty oraz stukają i piszą w aplikacjach, na które pozwolisz · bańka głosu pojawia się nad innymi aplikacjami</string>
+    <string name="screen_agent_description">Pozwala Omalauncher zablokować ekran, gdy dwukrotnie dotkniesz ekranu głównego lub gdy poprosi o to widżet. Pozwala agentom programistycznym w Linuksie Omalaunchera czytać ekran, robić zrzuty oraz stukać i pisać w aplikacji, gdy na nią pozwolisz, i podczas rozmowy pokazuje bańkę głosu Omalaunchera nad innymi aplikacjami. Wyłączenie zapomina dozwolone aplikacje.</string>
 </resources>

@@ -57,9 +57,6 @@
     <string name="permissions_call_log_uses">ваши звонки и удаление смахнутых · приложения-телефоны</string>
     <string name="permissions_sms">SMS</string>
     <string name="permissions_sms_uses">ваши SMS и отправка написанных · приложения и виджеты сообщений</string>
-    <string name="permissions_screen_lock">блокировка экрана</string>
-    <string name="permissions_screen_lock_uses">служба специальных возможностей, которая только блокирует экран · двойное касание на главном экране и виджеты</string>
-    <string name="screen_lock_description">Позволяет Omalauncher блокировать экран при двойном касании главного экрана или по запросу виджета. Не получает событий и ничего не читает с экрана.</string>
     <string name="permissions_restricted_settings">нажмите ⋮ › разрешить настройки с ограниченным доступом и повторите</string>
     <string name="permissions_contacts">контакты</string>
     <string name="permissions_contacts_uses">имена и номера, только чтение · приложения-телефоны</string>
@@ -108,4 +105,7 @@
     <string name="settings_days_ago">%1$d дн. назад</string>
     <string name="permissions_steps">физическая активность</string>
     <string name="permissions_steps_uses">ваши шаги за сегодня, со счётчика шагов · виджеты шагов · агенты через omalauncher steps</string>
+    <string name="permissions_screen_agent">блокировка экрана и агенты</string>
+    <string name="permissions_screen_agent_uses">служба специальных возможностей · двойное касание блокирует экран · агенты в linux читают экран, делают скриншоты, нажимают и печатают в разрешённых вами приложениях · пузырь голоса появляется поверх других приложений</string>
+    <string name="screen_agent_description">Позволяет Omalauncher блокировать экран при двойном касании главного экрана или по запросу виджета. Позволяет агентам-программистам в Linux Omalauncher читать экран, делать скриншоты, нажимать и печатать в приложении, когда вы его разрешите, и во время разговора показывает пузырь голоса Omalauncher поверх других приложений. При выключении разрешённые приложения забываются.</string>
 </resources>

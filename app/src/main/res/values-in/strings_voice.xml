@@ -120,4 +120,14 @@
     <string name="voice_attach_paste">tempel</string>
     <string name="voice_attach_failed">gambar itu tidak bisa dilampirkan</string>
     <string name="voice_detach">hapus</string>
+    <string name="screen_ask_title">izinkan agen memakai %1$s?</string>
+    <string name="screen_ask_detail">agen ingin mengetuk dan mengetik di sana. izinkan berlaku 10 menit, selalu sampai Anda mematikannya di pengaturan</string>
+    <string name="screen_ask_no">tidak</string>
+    <string name="screen_ask_allow">izinkan</string>
+    <string name="screen_ask_always">selalu</string>
+    <string name="voice_home_bubble">gelembung di beranda</string>
+    <string name="voice_screen">layar</string>
+    <string name="voice_screen_on">agen bisa melihat dan memakai layar</string>
+    <string name="voice_screen_off">agen tidak bisa melihat layar</string>
+    <string name="voice_screen_why">android hanya mengizinkan agen melihat layar lewat layanan aksesibilitas. aktifkan milik omalauncher di daftar yang terbuka: agen lalu membaca layar, dan mengetuk serta mengetik hanya di aplikasi yang kamu izinkan. layanan yang sama mengunci layar saat ketuk dua kali</string>
 </resources>

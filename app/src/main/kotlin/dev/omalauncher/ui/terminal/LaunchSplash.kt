@@ -229,7 +229,7 @@ private fun ramp() =
         Palette.foreground,
     ).map { it.toArgb() }
 
-private fun gradient(
+internal fun gradient(
     stops: List<Int>,
     at: Float,
 ): Int {

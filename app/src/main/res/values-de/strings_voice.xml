@@ -121,4 +121,14 @@
     <string name="voice_attach_paste">einfügen</string>
     <string name="voice_attach_failed">das bild ließ sich nicht anhängen</string>
     <string name="voice_detach">entfernen</string>
+    <string name="screen_ask_title">einen agenten %1$s benutzen lassen?</string>
+    <string name="screen_ask_detail">er will dort tippen und schreiben. erlauben gilt 10 minuten, immer bis du es in den einstellungen ausschaltest</string>
+    <string name="screen_ask_no">nein</string>
+    <string name="screen_ask_allow">erlauben</string>
+    <string name="screen_ask_always">immer</string>
+    <string name="voice_home_bubble">blase auf dem startbildschirm</string>
+    <string name="voice_screen">bildschirm</string>
+    <string name="voice_screen_on">der agent kann den bildschirm sehen und nutzen</string>
+    <string name="voice_screen_off">der agent sieht den bildschirm nicht</string>
+    <string name="voice_screen_why">android lässt einen agenten den bildschirm nur über eine bedienungshilfe sehen. schalte die von omalauncher in der liste ein, die sich öffnet: dann liest der agent den bildschirm und tippt und schreibt nur in apps, die du erlaubst. dieselbe bedienungshilfe sperrt den bildschirm beim doppeltippen</string>
 </resources>

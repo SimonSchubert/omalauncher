@@ -137,6 +137,7 @@ import androidx.compose.ui.window.PopupProperties
 import androidx.compose.ui.unit.IntRect
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
+import dev.omalauncher.graphics.PixelPainter
 import dev.omalauncher.ui.CornerMaskOverlap
 import dev.omalauncher.ui.LocalScreenShape
 import dev.omalauncher.ui.screenRing
@@ -737,6 +738,10 @@ private fun Element(
                     val bitmap = image.bitmap
                     val tint = p.observe("tint")?.let { p.color(it) } ?: Palette.foreground.takeIf { bitmap.config == ImageBitmapConfig.Alpha8 }
                     Image(bitmap, p.observe("label")?.toString(), mod, contentScale = scale, colorFilter = tint?.let { ColorFilter.tint(it) })
+                }
+                is WidgetImage.Pixels -> {
+                    val tint = p.observe("tint")?.let { p.color(it) } ?: Palette.foreground
+                    Image(remember(image.art) { PixelPainter(image.art) }, p.observe("label")?.toString(), mod, contentScale = scale, colorFilter = ColorFilter.tint(tint))
                 }
                 is WidgetImage.Vector -> {
                     val tint = p.observe("tint")?.let { p.color(it) }

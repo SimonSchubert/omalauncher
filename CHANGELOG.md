@@ -4,6 +4,22 @@ The most important changes in each release. The Play Store notes for a release
 are in `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt`.
 Dates are when the build was uploaded to Play.
 
+## 1.22.0 (versionCode 58) – 2026-12-16
+
+- Widgets read the phone's sensors (owl 33): which way it points (`android.compass`), the steps walked today
+  (`android.steps`, once allowed), the barometer, light, temperature and humidity (`android.environment`), and how it's
+  moved, shaken and turned (`android.acceleration`, `on a.shakes`, spin in `android.motion`). Agents in Linux read
+  the same with `omalauncher environment` and `omalauncher steps`, and get compass, pedometer, shake-dice and
+  barometer examples (#516, #481, #392).
+- Smoother: home, its menu, settings › style, the widget store's search, files, voice and the editor no longer do
+  their disk and layout work on the main thread, and animated widgets draw their text and moving paths with less
+  work each frame.
+- Linux apps on a 90 Hz screen run at 60 fps instead of 45.
+- The first terminal after a launcher start no longer waits for fontconfig, and a burst of program output no longer
+  holds up typing.
+- Fix: the launcher crashed at start on a Galaxy S22 Ultra; a 3D widget that runs out of memory shows an error
+  instead of taking the launcher down.
+
 ## 1.21.0 (versionCode 57) – 2026-12-15
 
 - Animated wallpapers for home and the lock screen: four come with the launcher (northern lights, pixel mountains, a

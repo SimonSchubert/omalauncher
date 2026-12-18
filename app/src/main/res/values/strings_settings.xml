@@ -64,9 +64,6 @@
     <string name="permissions_call_log_uses">your calls, and deleting ones you swipe away · phone apps</string>
     <string name="permissions_sms">text messages</string>
     <string name="permissions_sms_uses">your texts, and sending the ones you write · messaging apps and widgets</string>
-    <string name="permissions_screen_lock">screen lock</string>
-    <string name="permissions_screen_lock_uses">an accessibility service that only locks the screen · double tap on home and widgets</string>
-    <string name="screen_lock_description">Lets Omalauncher lock the screen when you double tap home or a widget asks. It sees no events and reads nothing on the screen.</string>
     <string name="permissions_restricted_settings">tap ⋮ › allow restricted settings, then try again</string>
     <string name="permissions_contacts">contacts</string>
     <string name="permissions_contacts_uses">names and numbers, read only · phone apps</string>
@@ -122,4 +119,7 @@
     <string name="settings_days_ago">%1$dd ago</string>
     <string name="permissions_steps">physical activity</string>
     <string name="permissions_steps_uses">your steps today, from the step counter · step widgets · agents with omalauncher steps</string>
+    <string name="permissions_screen_agent">screen lock and agents</string>
+    <string name="permissions_screen_agent_uses">an accessibility service · double tap locks the screen · agents in linux read the screen and take screenshots, and tap and type in apps you allow · the voice bubble shows over other apps</string>
+    <string name="screen_agent_description">Lets Omalauncher lock the screen when you double tap home or a widget asks. Lets the coding agents in Omalauncher\'s Linux read what\'s on the screen and take screenshots, and tap and type in an app once you allow it, and shows Omalauncher\'s voice bubble over other apps during a conversation. Turning it off forgets the apps you allowed.</string>
 </resources>

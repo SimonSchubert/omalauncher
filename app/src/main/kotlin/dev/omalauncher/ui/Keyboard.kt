@@ -10,17 +10,21 @@ import android.provider.Settings
 import android.text.InputType
 import android.view.KeyEvent
 import android.view.View
+import android.view.accessibility.AccessibilityNodeInfo
 import android.view.inputmethod.BaseInputConnection
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputConnection
 import android.view.inputmethod.InputContentInfo
 import android.view.inputmethod.InputMethodManager
 import android.view.inputmethod.TextAttribute
+import android.widget.EditText
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat
 import dev.omalauncher.theme.Style
 import dev.omalauncher.wayland.GuestImages
 import dev.omalauncher.wayland.Keys
@@ -315,6 +319,35 @@ class KeyboardSink(
     }
 
     override fun onCheckIsTextEditor() = softKeyboard
+
+    override fun onInitializeAccessibilityNodeInfo(info: AccessibilityNodeInfo) {
+        super.onInitializeAccessibilityNodeInfo(info)
+        if (!softKeyboard) return
+        info.className = EditText::class.java.name
+        info.isEditable = true
+        info.addAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SET_TEXT)
+        AccessibilityNodeInfoCompat.wrap(info).addAction(AccessibilityActionCompat.ACTION_IME_ENTER)
+    }
+
+    override fun performAccessibilityAction(
+        action: Int,
+        arguments: Bundle?,
+    ): Boolean {
+        if (softKeyboard) {
+            when (action) {
+                AccessibilityNodeInfo.ACTION_SET_TEXT -> {
+                    val text = arguments?.getCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE) ?: return false
+                    bridge.type(text)
+                    return true
+                }
+                AccessibilityActionCompat.ACTION_IME_ENTER.id -> {
+                    bridge.tap(Keys.KEY_ENTER)
+                    return true
+                }
+            }
+        }
+        return super.performAccessibilityAction(action, arguments)
+    }
 
     override fun onCreateInputConnection(outAttrs: EditorInfo): InputConnection {
         cjk = cjkKeyboard()

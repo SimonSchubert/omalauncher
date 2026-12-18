@@ -102,7 +102,11 @@ object TextSize {
  * weatherIcon()) plus the launcher's own [Glyph]s. A subset of Symbols Nerd Font 3.5.1, made
  * with pyftsubset; Weather Icons by Erik Flowers, SIL OFL 1.1; Material Design Icons, Apache 2.0.
  */
-val NerdSymbols = FontFamily(Font(R.font.nerd_symbols))
+private val SmoothSymbols = FontFamily(Font(R.font.nerd_symbols))
+
+private val PixelSymbols = FontFamily(Font(R.font.nerd_symbols_pixel))
+
+val NerdSymbols get() = if (LauncherStyle.pixelIcons) PixelSymbols else SmoothSymbols
 
 object Glyph {
     /** nf-md-check 󰄬 */
@@ -119,6 +123,8 @@ object Glyph {
 
     /** nf-md-chevron_up 󰅃 */
     const val ChevronUp = "\uDB80\uDD43"
+
+    val PIXEL = mapOf(Check to "check", Close to "close", ChevronDown to "down", ChevronRight to "right", ChevronUp to "up")
 }
 
 fun applySystemBars(

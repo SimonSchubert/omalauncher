@@ -56,9 +56,6 @@
     <string name="permissions_call_log_uses">suas chamadas, e apagar as que você desliza · apps de telefone</string>
     <string name="permissions_sms">mensagens de texto</string>
     <string name="permissions_sms_uses">seus SMS, e enviar os que você escreve · apps e widgets de mensagens</string>
-    <string name="permissions_screen_lock">bloqueio de tela</string>
-    <string name="permissions_screen_lock_uses">um serviço de acessibilidade que só bloqueia a tela · toque duplo na tela inicial e widgets</string>
-    <string name="screen_lock_description">Permite que o Omalauncher bloqueie a tela quando você toca duas vezes na tela inicial ou um widget pede. Não recebe eventos nem lê nada da tela.</string>
     <string name="permissions_restricted_settings">toque em ⋮ › permitir configurações restritas e tente de novo</string>
     <string name="permissions_contacts">contatos</string>
     <string name="permissions_contacts_uses">nomes e números, só leitura · apps de telefone</string>
@@ -107,4 +104,7 @@
     <string name="settings_days_ago">há %1$d d</string>
     <string name="permissions_steps">atividade física</string>
     <string name="permissions_steps_uses">seus passos de hoje, do contador de passos · widgets de passos · agentes com omalauncher steps</string>
+    <string name="permissions_screen_agent">bloqueio de tela e agentes</string>
+    <string name="permissions_screen_agent_uses">um serviço de acessibilidade · tocar duas vezes bloqueia a tela · agentes no linux leem a tela, fazem capturas e tocam e digitam nos apps que você permitir · a bolha de voz aparece sobre outros apps</string>
+    <string name="screen_agent_description">Permite que o Omalauncher bloqueie a tela quando você toca duas vezes na tela inicial ou um widget pede. Permite que os agentes de programação no Linux do Omalauncher leiam a tela, façam capturas e toquem e digitem em um app depois que você permitir, e mostra a bolha de voz do Omalauncher sobre outros apps durante uma conversa. Desativar esquece os apps permitidos.</string>
 </resources>
