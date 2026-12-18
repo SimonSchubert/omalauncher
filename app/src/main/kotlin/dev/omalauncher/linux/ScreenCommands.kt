@@ -443,6 +443,7 @@ class ScreenCommands(
                 if (turn == SCROLLS_MAX) whole = false
             }
         }
+        if (c.locked()) return Answer.Error(LOCKED)
         return Answer.Error("nothing says \"$text\"" + if (whole) ", from the list's top to its end" else " within $SCROLLS_MAX scrolls, and the list goes on; its app may have a search")
     }
 
@@ -564,7 +565,7 @@ class ScreenCommands(
         private const val BLANK =
             "lists nothing in the window in front; `omalauncher screen shot` shows it. A game or a drawing takes taps at points; " +
                 "a dialog that ignores them is kept from agents by its app, so ask the user to answer it"
-        private const val STALE = "no such node on the screen any more; run `omalauncher screen` again for fresh ids"
+        private const val STALE = "no such node on the screen any more, or it shows something else by now; run `omalauncher screen` again for fresh ids, or use the text on it if that keeps changing"
         private const val MOVED = "the screen changed while the user was asked; list it again and retry"
         private const val LATE = "the commands before it, or the user's answer, took too long, so nothing was done; try again"
         private const val NOT_TYPED = "the field didn't take the text; one that holds a password already takes only fill"

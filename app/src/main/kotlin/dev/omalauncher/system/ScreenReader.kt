@@ -74,18 +74,37 @@ internal class ScreenReader(
     private suspend fun readOnce(): ScreenView? {
         still()
         val (_, root) = appWindow() ?: return null
-        val nodes = ArrayList<Pair<AccessibilityNodeInfo, ScreenNode>>()
+        val nodes = ArrayList<Listed>()
         val all = collect(root, nodes)
-        val numbers = nodes.map { (info, node) -> ids.id(info, node.looks) }
+        val numbers = nodes.map { ids.id(it.info, it.node.looks(it.row)) }
         ids.trim()
         val keyboard = windows.any { it.type == AccessibilityWindowInfo.TYPE_INPUT_METHOD }
         val display = display()
-        return ScreenView(app(root) ?: ScreenApp("", ""), display.x, display.y, keyboard, nodes.map { it.second }, cut = !all, ids = numbers)
+        return ScreenView(app(root) ?: ScreenApp("", ""), display.x, display.y, keyboard, nodes.map { it.node }, cut = !all, ids = numbers)
+    }
+
+    private class Listed(
+        val info: AccessibilityNodeInfo,
+        val node: ScreenNode,
+        val row: String,
+    )
+
+    private fun rowText(row: AccessibilityNodeInfo) = listOf(row.text ?: row.contentDescription ?: "", inner(row, fields = false)).joinToString(" ").trim()
+
+    private fun rowAround(n: AccessibilityNodeInfo): String {
+        var below = n
+        var above = n.parent
+        while (above != null) {
+            if (above.collectionInfo != null) return if (below === n) "" else rowText(below)
+            below = above
+            above = above.parent
+        }
+        return ""
     }
 
     private fun collect(
         root: AccessibilityNodeInfo,
-        out: MutableList<Pair<AccessibilityNodeInfo, ScreenNode>>,
+        out: MutableList<Listed>,
     ): Boolean {
         var seen = 0
         var all = true
@@ -93,17 +112,21 @@ internal class ScreenReader(
         fun walk(
             n: AccessibilityNodeInfo,
             parent: Int?,
+            row: String,
+            isRow: Boolean,
         ) {
             if (out.size >= MAX_NODES || seen++ >= MAX_SEEN) {
                 all = false
                 return
             }
             val node = if (n.isVisibleToUser) describe(n) else null
-            if (node != null) out += n to node.copy(parent = parent)
+            if (node != null) out += Listed(n, node.copy(parent = parent), row)
             val above = if (node != null) out.lastIndex else parent
-            for (i in 0 until n.childCount) n.getChild(i)?.let { walk(it, above) }
+            val list = n.collectionInfo != null
+            val around = if (isRow) rowText(n) else row
+            for (i in 0 until n.childCount) n.getChild(i)?.let { walk(it, above, if (list) "" else around, isRow = list) }
         }
-        walk(root, null)
+        walk(root, null, "", isRow = false)
         return all
     }
 
@@ -176,7 +199,7 @@ internal class ScreenReader(
 
     fun node(id: Int): AccessibilityNodeInfo? {
         val (node, looks) = ids.node(id) ?: return null
-        return node.takeIf { it.refresh() && it.isVisibleToUser && describe(it)?.looks == looks }
+        return node.takeIf { it.refresh() && it.isVisibleToUser && describe(it)?.looks(rowAround(it)) == looks }
     }
 
     fun appAt(

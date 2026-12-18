@@ -8,13 +8,13 @@ internal data class Looks(
     val desc: String,
     val text: String,
     val label: String,
+    val row: String,
 )
 
-internal val ScreenNode.looks: Looks
-    get() {
-        val changesWithUse = edit || range != null
-        return Looks(role, res, desc, text.takeUnless { changesWithUse }.orEmpty(), label.takeUnless { edit }.orEmpty())
-    }
+internal fun ScreenNode.looks(row: String): Looks {
+    val changesWithUse = edit || range != null
+    return Looks(role, res, desc, text.takeUnless { changesWithUse }.orEmpty(), label.takeUnless { edit }.orEmpty(), row)
+}
 
 internal class NodeIds<N : Any>(
     private val kept: Int,

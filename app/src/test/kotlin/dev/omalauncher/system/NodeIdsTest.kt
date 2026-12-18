@@ -7,7 +7,7 @@ import org.junit.Assert.assertNull
 import org.junit.Test
 
 class NodeIdsTest {
-    private fun row(text: String) = ScreenNode("TextView", text, "", "name", listOf(0, 0, 10, 10)).looks
+    private fun row(text: String) = ScreenNode("TextView", text, "", "name", listOf(0, 0, 10, 10)).looks("")
 
     @Test fun aNodeKeepsItsIdAcrossListings() {
         val ids = NodeIds<String>(10)
@@ -36,7 +36,13 @@ class NodeIdsTest {
 
     @Test fun aFieldIsTheSameWhateverIsTypedIntoIt() {
         val field = ScreenNode("EditText", "", "", "to", listOf(0, 0, 10, 10), edit = true, label = "To")
-        assertEquals(field.looks, field.copy(text = "Eva", focused = true, label = "").looks)
+        assertEquals(field.looks("Trip"), field.copy(text = "Eva", focused = true, label = "").looks("Trip"))
+    }
+
+    @Test fun aButtonThatLooksTheSameInEveryRowIsTiedToItsRow() {
+        val ids = NodeIds<String>(10)
+        val call = ScreenNode("ImageButton", "", "Call", "call", listOf(0, 0, 10, 10), click = true)
+        assertNotEquals(ids.id("button", call.looks("Alice")), ids.id("button", call.looks("Bob")))
     }
 
     @Test fun typingGoesToTheCursor() {

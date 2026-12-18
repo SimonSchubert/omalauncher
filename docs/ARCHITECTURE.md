@@ -375,7 +375,7 @@ commands only where it is (`BuildLimits.SCREEN`).
   with a fake.
 - `system/ScreenReader.kt` turns the window on top into numbered nodes;
   `system/ScreenAccess.kt` taps, types, scrolls and opens apps. `NodeIds`
-  keeps a node's id for as long as it says the same, across listings, and
+  keeps a node's id for as long as it and its list row say the same, across listings, and
   never gives the id to another node: a list row that came to show something
   else is refused. A row's
   text is listed once, on the row: ids skip the nodes that only repeat it.

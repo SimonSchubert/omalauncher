@@ -743,7 +743,10 @@ class VoiceSession(
         } else {
             phase = Phase.Off
             if (wasBusy || screens > 0) notice = str(R.string.voice_stopped, name, complaints.lastOrNull().orEmpty().take(200))
-            if (wasBusy) tell(notice)
+            if (wasBusy) {
+                tell(notice)
+                say(spoken(R.string.voice_say_failed))
+            }
         }
     }
 
@@ -840,9 +843,11 @@ class VoiceSession(
                 }
                 is LinkEvent.Retrying -> notice = str(R.string.voice_retrying, e.error)
                 is LinkEvent.Failed -> {
+                    val wasBusy = busy
                     stopAgent()
                     notice = "$name: " + e.message.ifEmpty { str(R.string.voice_failed) }
                     tell(notice)
+                    if (wasBusy) say(spoken(R.string.voice_say_failed))
                     return
                 }
             }
