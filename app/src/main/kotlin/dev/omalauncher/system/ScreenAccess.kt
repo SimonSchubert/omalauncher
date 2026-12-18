@@ -24,6 +24,7 @@ import dev.omalauncher.linux.ScreenApp
 import dev.omalauncher.linux.ScreenControl
 import dev.omalauncher.linux.ScreenKey
 import dev.omalauncher.linux.ScreenPlace
+import dev.omalauncher.linux.ScreenReveal
 import dev.omalauncher.linux.ScreenShot
 import dev.omalauncher.linux.ScreenView
 import dev.omalauncher.linux.ScrollWay
@@ -152,6 +153,14 @@ internal class ScreenAccess(
         val args = Bundle().apply { putFloat(AccessibilityNodeInfo.ACTION_ARGUMENT_PROGRESS_VALUE, value) }
         return n.performAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SET_PROGRESS.id, args)
     }
+
+    override fun reveal(text: String): ScreenReveal {
+        val n = reader.offScreen(text)
+        if (n == null) return if (reader.scrollable(null)?.onWebPage() == true) ScreenReveal.NotOnThePage else ScreenReveal.NotListed
+        return if (n.performAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SHOW_ON_SCREEN.id)) ScreenReveal.Shown else ScreenReveal.NotListed
+    }
+
+    override fun focused(id: Int): Boolean = reader.node(id)?.isFocused == true
 
     private suspend fun swipeAcross(
         n: AccessibilityNodeInfo,

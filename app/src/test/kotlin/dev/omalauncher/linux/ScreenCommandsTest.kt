@@ -66,7 +66,11 @@ class ScreenCommandsTest {
 
         override suspend fun inputApp() = app.takeIf { focusedField }
 
-        override suspend fun tap(id: Int) = true.also { done += "tap $id" }
+        override suspend fun tap(id: Int) =
+            true.also {
+                done += "tap $id"
+                if (tapsFocus) focusedId = id
+            }
 
         override suspend fun tap(
             x: Int,
@@ -85,6 +89,20 @@ class ScreenCommandsTest {
             val to = if (way == ScrollWay.Down) page + 1 else page - 1
             return (to in pages.indices).also { if (it) page = to }
         }
+
+        var wholeTree = false
+
+        override fun reveal(text: String): ScreenReveal {
+            if (!wholeTree) return ScreenReveal.NotListed
+            page = pages.indexOf(text).takeIf { it >= 0 } ?: return ScreenReveal.NotOnThePage
+            done += "reveal $text"
+            return ScreenReveal.Shown
+        }
+
+        var focusedId = 1
+        var tapsFocus = true
+
+        override fun focused(id: Int) = focusedId == id
 
         override suspend fun swipe(
             from: Pair<Int, Int>,
@@ -460,6 +478,41 @@ class ScreenCommandsTest {
         screen.pages = listOf("Top", "", "", "", "", "", "Send request")
         assertTrue(run("scroll", "to", "Send request").startsWith("ok\n"))
         assertEquals(6, screen.page)
+    }
+
+    @Test fun scrollToJumpsToATextTheAppAlreadyLists() {
+        screen.pages = List(60) { "Part $it" }
+        screen.wholeTree = true
+        assertTrue(run("scroll", "to", "Part 59").contains("\"text\":\"Part 59\""))
+        assertEquals(listOf("reveal Part 59"), screen.done)
+    }
+
+    @Test fun scrollToDoesntSearchAWebPageTwice() {
+        screen.pages = List(60) { "Part $it" }
+        screen.wholeTree = true
+        assertEquals("error: nothing on the page says \"Nope\"; a section that's folded up may", run("scroll", "to", "Nope"))
+        assertEquals(0, screen.page)
+    }
+
+    @Test fun fillTakesAFieldByIdOrLabel() {
+        screen.extra = listOf(ScreenNode("TextView", "Email", "", "", listOf(0, 0, 10, 10)), ScreenNode("EditText", "", "", "", listOf(0, 0, 10, 10), edit = true, label = "Email"))
+        assertEquals("ok", run("fill", "Email", "eva@example.org"))
+        assertEquals("ok", run("type", "1", "hi"))
+        assertEquals("ok", run("type", "1", " there"))
+        assertEquals(listOf("tap 3", "fill eva@example.org", "tap 1", "type hi", "type  there"), screen.done)
+        assertTrue(run("fill", "Phone", "1").startsWith("error: nothing on the screen says \"Phone\""))
+        assertTrue(run("fill", "a", "b", "c").startsWith("usage:"))
+    }
+
+    @Test fun aFieldThatDoesntTakeTheFocusIsntFilled() {
+        screen.tapsFocus = false
+        assertEquals("error: 0 didn't take the focus, so nothing was typed; is it a text field?", run("fill", "0", "x"))
+        assertEquals(listOf("tap 0"), screen.done)
+    }
+
+    @Test fun scrollToSaysWhenTheListGoesOn() {
+        screen.pages = List(60) { "Part $it" }
+        assertEquals("error: nothing says \"Part 59\" within 25 scrolls, and the list goes on; its app may have a search", run("scroll", "to", "Part 59"))
     }
 
     @Test fun scrollToStopsAtANo() {

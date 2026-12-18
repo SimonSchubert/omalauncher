@@ -99,10 +99,10 @@ usage: omalauncher location       {lat, lon, accuracy (metres), time}, approxima
                                   the screen
        omalauncher screen set <id> | <text> <value>
                                   moves a slider (a node with a range)
-       omalauncher screen type <text>
+       omalauncher screen type [<id> | <label>] <text>
                                   types at the cursor of the field with the
-                                  focus, like the keyboard
-       omalauncher screen fill <text>
+                                  focus, or the one named, like the keyboard
+       omalauncher screen fill [<id> | <label>] <text>
                                   replaces that field's whole text
        omalauncher screen key <key>
                                   enter, tab, backspace, delete, escape, space,

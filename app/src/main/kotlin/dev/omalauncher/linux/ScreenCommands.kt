@@ -103,6 +103,8 @@ enum class ScrollWay { Up, Down, Left, Right }
 
 enum class ScreenKey { Enter, Tab, Backspace, Delete, Escape, Space, Up, Down, Left, Right, Home, End, PageUp, PageDown, SelectAll, Copy, Cut, Paste }
 
+enum class ScreenReveal { Shown, NotListed, NotOnThePage }
+
 enum class ScreenPlace { Back, Home, Recents, Notifications, Quick }
 
 class ScreenShot(
@@ -153,6 +155,10 @@ interface ScreenControl {
         id: Int?,
         way: ScrollWay,
     ): Boolean
+
+    fun reveal(text: String): ScreenReveal
+
+    fun focused(id: Int): Boolean
 
     suspend fun swipe(
         from: Pair<Int, Int>,
@@ -389,19 +395,35 @@ class ScreenCommands(
         rest: List<String>,
     ): Answer {
         val text = rest.singleOrNull()?.takeIf { it.isNotBlank() } ?: return Answer.Usage(SCROLL_USAGE)
+        fun found(view: ScreenView) = find(view, text, clickable = false).first?.let { Answer.Ok(view.nodes[it].json(it)) }
+        found(c.read() ?: return Answer.Error(unread(c)))?.let { return it }
+        var reveal = ScreenReveal.NotListed
+        val asked =
+            act(c, { c.scrollApp(null) }, "nothing on the screen scrolls") {
+                reveal = c.reveal(text)
+                true
+            }
+        if (asked !is Answer.Ok) return asked
+        if (reveal == ScreenReveal.NotOnThePage) return Answer.Error("nothing on the page says \"$text\"; a section that's folded up may")
+        if (reveal == ScreenReveal.Shown) {
+            c.settle()
+            c.read()?.let(::found)?.let { return it }
+        }
+        var whole = true
         for (way in listOf(ScrollWay.Down, ScrollWay.Up)) {
             var unchanged = 0
             for (turn in 1..SCROLLS_MAX) {
                 val view = c.read() ?: return Answer.Error(unread(c))
-                find(view, text, clickable = false).first?.let { return Answer.Ok(view.nodes[it].json(it)) }
+                found(view)?.let { return it }
                 val moved = scroll(c, listOf(way.name.lowercase()))
                 if (moved is Answer.Denied || c.locked()) return moved
                 c.settle()
                 unchanged = if (c.read()?.nodes == view.nodes) unchanged + 1 else 0
                 if (moved !is Answer.Ok || unchanged == UNCHANGED_MAX) break
+                if (turn == SCROLLS_MAX) whole = false
             }
         }
-        return Answer.Error("nothing says \"$text\", from the list's top to its end")
+        return Answer.Error("nothing says \"$text\"" + if (whole) ", from the list's top to its end" else " within $SCROLLS_MAX scrolls, and the list goes on; its app may have a search")
     }
 
     private suspend fun swipe(
@@ -421,7 +443,21 @@ class ScreenCommands(
         word: String,
         action: (String) -> Boolean,
     ): Answer {
-        val text = rest.singleOrNull() ?: return Answer.Usage("screen $word <text>: one word, quoted when it has spaces")
+        val usage = "screen $word [<id|label>] <text>: the text in quotes when it has spaces, into the field with the focus or the one named"
+        val text = rest.lastOrNull()?.takeIf { rest.size <= 2 } ?: return Answer.Usage(usage)
+        if (rest.size == 2) {
+            var field = -1
+            val tapped =
+                onNamed(c, rest[0], labelled = false, word, usage, {
+                    field = it
+                    c.focused(it) || c.tap(it)
+                }, among = { it.edit })
+            if (tapped !is Answer.Ok) return tapped
+            c.settle()
+            var tries = 0
+            while (!c.focused(field) && tries++ < FOCUS_TRIES) sleep(FOCUS_STEP_MS)
+            if (!c.focused(field)) return Answer.Error("${rest[0]} didn't take the focus, so nothing was typed; is it a text field?")
+        }
         return act(c, { c.inputApp() }, NO_FIELD) { action(text) }
     }
 
@@ -484,6 +520,8 @@ class ScreenCommands(
         private const val SCROLL_USAGE = "screen scroll up|down|left|right [id] | to <text>: the list a node of the last dump is in, or the screen's biggest; to looks for a text, down to the end and then up"
         private const val SCROLLS_MAX = 25
         private const val UNCHANGED_MAX = 6
+        private const val FOCUS_TRIES = 10
+        private const val FOCUS_STEP_MS = 150L
         private const val SET_USAGE = "screen set <id|text> <value>: moves a slider, to a value in its range"
         private const val ZOOM_USAGE = "screen zoom in|out [<x> <y>]: two fingers around a point in pixels, or the middle of the screen"
         private const val SWIPE_USAGE = "screen swipe <x1> <y1> <x2> <y2> [ms]: a finger from one point to the other, in pixels"

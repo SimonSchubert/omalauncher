@@ -151,6 +151,22 @@ internal class ScreenReader(
         return words.joinToString(" ")
     }
 
+    fun offScreen(text: String): AccessibilityNodeInfo? {
+        val todo = ArrayDeque(listOfNotNull(appWindow()?.second))
+        var best: Pair<AccessibilityNodeInfo, Int>? = null
+        var seen = 0
+        while (todo.isNotEmpty() && seen++ < MAX_SEARCHED) {
+            val n = todo.removeLast()
+            val named = if (n.isEditable || n.isCheckable || n.rangeInfo != null || n.isClickable) labels(n) else ""
+            val said = listOfNotNull(n.text, n.contentDescription, n.hintText, named).map { it.toString().trim() }.filter { it.isNotEmpty() }
+            if (said.any { it.equals(text, true) }) return n
+            val length = said.filter { it.contains(text, true) }.minOfOrNull { it.length }
+            if (length != null && length < (best?.second ?: Int.MAX_VALUE)) best = n to length
+            for (i in n.childCount - 1 downTo 0) n.getChild(i)?.let(todo::addLast)
+        }
+        return best?.first
+    }
+
     fun node(id: Int): AccessibilityNodeInfo? = listed.getOrNull(id)?.takeIf { it.refresh() && it.isVisibleToUser }
 
     fun appAt(
@@ -204,6 +220,7 @@ internal class ScreenReader(
     private companion object {
         const val MAX_NODES = 500
         const val MAX_SEEN = 2_000
+        const val MAX_SEARCHED = 10_000
         const val MAX_TEXT = 200
         const val MAX_FIELD = 4_000
         const val TRIES = 10

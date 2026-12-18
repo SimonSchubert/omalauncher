@@ -45,9 +45,9 @@ internal class BuildLimits(
                 "`omalauncher screen` lists what's on the phone's screen: each node with an id, its text and bounds, a field's `label`, and `disabled` when it can't be used. A terminal's text is what it shows. " +
                 "`omalauncher screen shot` saves a PNG of it to look at. `omalauncher screen open <app>` starts an Android or Linux app by " +
                 "its name (or opens a link); start there rather than looking for its icon. `tap` and `hold` (a long press) " +
-                "take a node's id, a point, or the text on the node: `omalauncher screen tap Send`. A number alone is an id, so a key that says 7 is `tap text 7`. `scroll down` (up, left, " +
+                "take a node's id, a point, or the text on the node: `omalauncher screen tap Send`. Prefer ids and text to points: a tap can move what's below it. A number alone is an id, so a key that says 7 is `tap text 7`. `scroll down` (up, left, " +
                 "right; with an id, the list that node is in) reaches what's further down a page, `scroll to <text>` scrolls until something says it, `swipe <x1> <y1> <x2> <y2>` " +
-                "anything else a finger drags, `zoom in` (out) pinches a map or picture. `set <id> <value>` moves a slider within its `range`. `type <text>` types at the cursor, `fill <text>` replaces a field's text, " +
+                "anything else a finger drags, `zoom in` (out) pinches a map or picture. `set <id> <value>` moves a slider within its `range`. `type <text>` types at the cursor, `fill <field> <text>` replaces the text of a field, given by its id or label, " +
                 "`key enter` (tab, backspace, selectall, copy, paste and the like) presses a key. `wait <text>` waits until something with that " +
                 "text shows, rather than listing the screen again and again while an app loads. `back`, `home` and `recents` are " +
                 "Android's, `notifications` and `quick` pull down its notifications and quick settings (`back` closes them). " +
