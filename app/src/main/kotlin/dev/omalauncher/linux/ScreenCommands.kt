@@ -209,19 +209,21 @@ class ScreenCommands(
         onNode: suspend (Int) -> Boolean,
         onPoint: suspend (Int, Int) -> Boolean,
     ): Answer {
-        val usage = "screen $word <id> | <x> <y> | <text>: a node's id from the last dump, a point in pixels, or the text on it"
+        val usage = "screen $word <id> | <x> <y> | <text> | text <text>: a node's id from the last dump, a point in pixels, or the text on it (text 7 for a button that says 7: a number alone is an id)"
         val first = rest.firstOrNull() ?: return Answer.Usage(usage)
-        if (rest.size == 2) {
+        val labelled = rest.size == 2 && first == "text"
+        if (rest.size == 2 && !labelled) {
             val (x, y) = rest.map { it.toIntOrNull()?.takeIf { n -> n >= 0 } ?: return Answer.Usage(usage) }
             return act(c, { c.appAt(x, y) }, "nothing at $x,$y") { onPoint(x, y) }
         }
-        if (rest.size > 2 || first.isBlank()) return Answer.Usage(usage)
+        val named = rest.last()
+        if (rest.size > 2 || named.isBlank()) return Answer.Usage(usage)
         val id =
-            first.toIntOrNull()?.let { it.takeIf { n -> n >= 0 } ?: return Answer.Usage(usage) }
-                ?: when (val found = find(c.read() ?: return Answer.Error(NOTHING), first, clickable = true)) {
+            named.takeUnless { labelled }?.toIntOrNull()?.let { it.takeIf { n -> n >= 0 } ?: return Answer.Usage(usage) }
+                ?: when (val found = find(c.read() ?: return Answer.Error(NOTHING), named, clickable = true)) {
                     is Found.One -> found.id
-                    is Found.Many -> return Answer.Error("several nodes say \"$first\": ${found.list}; $word one by its id")
-                    Found.None -> return Answer.Error("nothing on the screen says \"$first\"")
+                    is Found.Many -> return Answer.Error("several nodes say \"$named\": ${found.list}; $word one by its id")
+                    Found.None -> return Answer.Error("nothing on the screen says \"$named\"")
                 }
         return act(c, { c.nodeApp(id) }, STALE) { onNode(id) }
     }

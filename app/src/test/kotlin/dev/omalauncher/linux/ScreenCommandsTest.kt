@@ -289,6 +289,16 @@ class ScreenCommandsTest {
         assertEquals("error: nothing on the screen says \"Call\"", run("tap", "Call"))
     }
 
+    @Test fun aNumberIsAnIdUnlessCalledText() {
+        screen.extra = listOf(ScreenNode("Button", "0", "", "", listOf(0, 0, 10, 10), click = true))
+        assertEquals("ok", run("tap", "0"))
+        assertEquals("ok", run("tap", "text", "0"))
+        assertEquals("ok", run("hold", "text", "0"))
+        assertEquals(listOf("tap 0", "tap 2", "hold 2"), screen.done)
+        assertEquals("error: nothing on the screen says \"9\"", run("tap", "text", "9"))
+        assertTrue(run("tap", "text", " ").startsWith("usage:"))
+    }
+
     @Test fun aTextOnSeveralNodesPrefersTheOneThatTaps() {
         screen.extra = listOf(ScreenNode("TextView", "Send", "", "", listOf(0, 0, 10, 10)))
         assertEquals("ok", run("tap", "Send"))

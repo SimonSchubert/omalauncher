@@ -82,7 +82,7 @@ internal class ScreenAccess(
 
     override suspend fun tap(id: Int): Boolean {
         val n = reader.node(id) ?: return false
-        if (n.upTo { it.isClickable }?.performAction(AccessibilityNodeInfo.ACTION_CLICK) == true) return true
+        if (!n.onWebPage() && n.upTo { it.isClickable }?.performAction(AccessibilityNodeInfo.ACTION_CLICK) == true) return true
         val (x, y) = uncovered(n) ?: return false
         return tap(x, y)
     }
@@ -293,6 +293,8 @@ internal class ScreenAccess(
         return if (on.pkg == n.packageName?.toString()) r.centerX() to r.centerY() else null
     }
 
+    private fun AccessibilityNodeInfo.onWebPage() = upTo { it.className?.toString() == WEB_VIEW } != null
+
     private fun AccessibilityNodeInfo.upTo(what: (AccessibilityNodeInfo) -> Boolean): AccessibilityNodeInfo? {
         var n: AccessibilityNodeInfo? = this
         while (n != null && !what(n)) n = n.parent
@@ -315,6 +317,7 @@ internal class ScreenAccess(
     }
 
     private companion object {
+        const val WEB_VIEW = "android.webkit.WebView"
         const val TAP_MS = 50L
         const val HOLD_MS = 700L
         const val SCROLL_MS = 400L

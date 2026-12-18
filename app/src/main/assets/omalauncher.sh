@@ -75,10 +75,12 @@ usage: omalauncher location       {lat, lon, accuracy (metres), time}, approxima
        omalauncher screen open <app|link>
                                   starts an Android or Linux app by its name,
                                   package or id, or opens a link (https:, tel:, geo:, mailto:...)
-       omalauncher screen tap <id> | <x> <y> | <text>
+       omalauncher screen tap <id> | <x> <y> | <text> | text <text>
                                   taps a node of the last \`omalauncher screen\`,
-                                  a point in pixels, or the node with that text
-       omalauncher screen hold <id> | <x> <y> | <text>
+                                  a point in pixels, or the node with that text;
+                                  a number alone is an id, so a button that says
+                                  7 is: tap text 7
+       omalauncher screen hold <id> | <x> <y> | <text> | text <text>
                                   the same, held down (a long press)
        omalauncher screen scroll up|down|left|right [id]
                                   scrolls the list a node is in, or the

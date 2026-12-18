@@ -45,7 +45,7 @@ internal class BuildLimits(
                 "`omalauncher screen` lists what's on the phone's screen: each node with an id, its text and bounds. " +
                 "`omalauncher screen shot` saves a PNG of it to look at. `omalauncher screen open <app>` starts an Android or Linux app by " +
                 "its name (or opens a link); start there rather than looking for its icon. `tap` and `hold` (a long press) " +
-                "take a node's id, a point, or the text on the node: `omalauncher screen tap Send`. `scroll down` (up, left, " +
+                "take a node's id, a point, or the text on the node: `omalauncher screen tap Send`. A number alone is an id, so a key that says 7 is `tap text 7`. `scroll down` (up, left, " +
                 "right; with an id, the list that node is in) reaches what's further down a page, `swipe <x1> <y1> <x2> <y2>` " +
                 "anything else a finger drags. `type <text>` types at the cursor, `fill <text>` replaces a field's text, " +
                 "`key enter` (tab, backspace and the like) presses a key. `wait <text>` waits until something with that " +
