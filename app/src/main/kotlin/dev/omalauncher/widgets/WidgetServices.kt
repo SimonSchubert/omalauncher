@@ -303,7 +303,7 @@ class WidgetServices(
     private fun profileKind(user: UserHandle): String? =
         if (user == Process.myUserHandle()) null else profileKind(context.getSystemService(UserManager::class.java).getSerialNumberForUser(user))
 
-    private fun profileKind(profile: Long?): String? = profile?.let { if (runtime.androidApps.cloned(it)) "clone" else "work" }
+    private fun profileKind(profile: Long?): String? = profile?.let { runtime.androidApps.kindOf(it)?.word }
 
     private val appsByPackage by derivedStateOf { runtime.androidApps.apps.groupBy { it.component.packageName } }
 
@@ -314,6 +314,7 @@ class WidgetServices(
             when (pkg.substringAfter('@', "")) {
                 "work" -> copies.firstOrNull { it.work }
                 "clone" -> copies.firstOrNull { it.clone }
+                "private" -> copies.firstOrNull { it.privateSpace }
                 "" -> copies.firstOrNull { it.profile == null } ?: copies.first()
                 else -> null
             } ?: return null
@@ -562,12 +563,25 @@ class WidgetServices(
         val apps = runtime.androidApps
         val hits =
             runtime.widgets.apps().sortedBy { it.name.lowercase() }.map { AppHit.Owl(it) } + linuxHits(runtime) +
-                apps.shortcuts.filter { !it.work }.map { AppHit.Shortcut(it) } + apps.apps.filter { !it.work }.map { AppHit.Android(it) } +
-                apps.shortcuts.filter { it.work }.map { AppHit.Shortcut(it) } + apps.apps.filter { it.work }.map { AppHit.Android(it) }
+                apps.shortcuts.filter { !it.work && !it.privateSpace }.map { AppHit.Shortcut(it) } +
+                apps.apps.filter { !it.work && !it.privateSpace }.map { AppHit.Android(it) } +
+                apps.shortcuts.filter { it.work }.map { AppHit.Shortcut(it) } + apps.apps.filter { it.work }.map { AppHit.Android(it) } +
+                apps.shortcuts.filter { it.privateSpace }.map { AppHit.Shortcut(it) } + apps.apps.filter { it.privateSpace }.map { AppHit.Android(it) }
         val voice = runtime.voice.canTalk
         val list = hits.take(Builtins.MAX_LIST).map { appValue(it, voice) }
         val work = if (apps.workProfiles.isEmpty()) Null else Obj(mapOf("paused" to bool(apps.workProfiles.any { apps.paused(it) })))
-        return Obj(mapOf("apps" to Lst(list), "linux" to Str(linuxWord(runtime.bootstrap.state.value)), "monochrome" to bool(LauncherStyle.monochromeIcons), "work" to work, "updates" to Num((runtime.updates.pending?.count ?: 0).toDouble())))
+        val privateSpace = if (apps.privateProfiles.isEmpty()) Null else Obj(mapOf("locked" to bool(apps.privateProfiles.any { apps.paused(it) })))
+        return Obj(
+            mapOf(
+                "apps" to Lst(list),
+                "linux" to Str(linuxWord(runtime.bootstrap.state.value)),
+                "monochrome" to bool(LauncherStyle.monochromeIcons),
+                "work" to work,
+                "privateSpace" to privateSpace,
+                "hidePrivateAppsWhenLocked" to bool(LauncherStyle.hidePrivateAppsWhenLocked),
+                "updates" to Num((runtime.updates.pending?.count ?: 0).toDouble()),
+            ),
+        )
     }
 
     /** Android sends no broadcast when the battery's current changes, and phones disagree on its units and sign. */
@@ -688,6 +702,7 @@ class WidgetServices(
             "ask" -> ask(arg, args.getOrNull(1).textOrNull())
             "appAction" -> args.getOrNull(1).textOrNull()?.let { appAction(arg, it) }
             "workApps" -> workApps(arg)
+            "privateApps" -> privateApps(arg)
         }
         scope.launch {
             delay(500)
@@ -981,6 +996,18 @@ class WidgetServices(
                 "pause" -> true
                 "resume" -> false
                 else -> apps.workProfiles.none { apps.paused(it) }
+            },
+        )
+    }
+
+    private fun privateApps(word: String) {
+        val apps = runtime.androidApps
+        if (apps.privateProfiles.isEmpty()) return
+        apps.setPrivateLocked(
+            when (word) {
+                "lock" -> true
+                "unlock" -> false
+                else -> apps.privateProfiles.none { apps.paused(it) }
             },
         )
     }

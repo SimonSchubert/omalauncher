@@ -173,6 +173,7 @@
     <string name="style_wallpaper_like_home">mint a kezdőképernyőn</string>
     <string name="style_wallpaper_image">kép</string>
     <string name="style_wallpaper_lock_use">megjelenítés a lezárási képernyőn</string>
+    <string name="style_private_apps">privát tér appjai</string>
     <string name="style_launcher_icons">launcher ikonjai</string>
     <string name="style_icons_smooth">sima</string>
     <string name="style_icons_pixel">pixeles</string>

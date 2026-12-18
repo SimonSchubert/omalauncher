@@ -184,6 +184,7 @@
     <string name="style_wallpaper_like_home">comme l’accueil</string>
     <string name="style_wallpaper_image">image</string>
     <string name="style_wallpaper_lock_use">afficher sur l’écran de verrouillage</string>
+    <string name="style_private_apps">applis de l\'espace privé</string>
     <string name="style_launcher_icons">icônes du lanceur</string>
     <string name="style_icons_smooth">lisses</string>
     <string name="style_icons_pixel">pixel</string>

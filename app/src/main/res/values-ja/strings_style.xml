@@ -180,6 +180,7 @@
     <string name="style_wallpaper_like_home">ホームと同じ</string>
     <string name="style_wallpaper_image">画像</string>
     <string name="style_wallpaper_lock_use">ロック画面に表示</string>
+    <string name="style_private_apps">プライベートスペースのアプリ</string>
     <string name="style_launcher_icons">ランチャーのアイコン</string>
     <string name="style_icons_smooth">なめらか</string>
     <string name="style_icons_pixel">ピクセル</string>

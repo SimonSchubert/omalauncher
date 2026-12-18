@@ -102,6 +102,8 @@ object LauncherStyle {
     val bareAppIcons get() = !style[Style.APP_TILES]
 
     val recentApps get() = style[Style.RECENT_APPS]
+	
+	val hidePrivateAppsWhenLocked get() = style[Style.HIDE_PRIVATE_APPS]
 
     val appAnimation get() = style[Style.APP_ANIMATION]
 

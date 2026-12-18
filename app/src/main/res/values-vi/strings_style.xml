@@ -217,6 +217,7 @@
     <string name="style_wallpaper_like_home">giống màn hình chính</string>
     <string name="style_wallpaper_image">hình ảnh</string>
     <string name="style_wallpaper_lock_use">hiện trên màn hình khóa</string>
+    <string name="style_private_apps">ứng dụng không gian riêng</string>
     <string name="style_launcher_icons">biểu tượng launcher</string>
     <string name="style_icons_smooth">mịn</string>
     <string name="style_icons_pixel">pixel</string>
