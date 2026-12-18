@@ -1,8 +1,11 @@
 package dev.omalauncher.system
 
 import android.accessibilityservice.AccessibilityService
+import android.graphics.Point
 import android.graphics.Rect
+import android.hardware.display.DisplayManager
 import android.os.Build
+import android.view.Display
 import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityWindowInfo
 import dev.omalauncher.linux.ScreenApp
@@ -14,7 +17,7 @@ import kotlinx.coroutines.delay
 internal class ScreenReader(
     private val service: AccessibilityService,
 ) {
-    @Volatile private var listed: List<AccessibilityNodeInfo> = emptyList()
+    private val ids = NodeIds<AccessibilityNodeInfo>(MAX_KNOWN)
 
     private val windows get() = runCatching { service.windows }.getOrNull().orEmpty()
 
@@ -23,9 +26,12 @@ internal class ScreenReader(
     private fun place(): Rect? = appWindow()?.first?.let { window -> Rect().also { window.getBoundsInScreen(it) } }
 
     private fun onDisplay(at: Rect): Boolean {
-        val metrics = service.resources.displayMetrics
-        return at.left >= 0 && at.top >= 0 && at.right <= metrics.widthPixels && at.bottom <= metrics.heightPixels
+        val display = display()
+        return at.left >= 0 && at.top >= 0 && at.right <= display.x && at.bottom <= display.y
     }
+
+    @Suppress("DEPRECATION")
+    fun display(): Point = Point().also { service.getSystemService(DisplayManager::class.java).getDisplay(Display.DEFAULT_DISPLAY).getRealSize(it) }
 
     suspend fun still() {
         var at = place()
@@ -70,10 +76,11 @@ internal class ScreenReader(
         val (_, root) = appWindow() ?: return null
         val nodes = ArrayList<Pair<AccessibilityNodeInfo, ScreenNode>>()
         val all = collect(root, nodes)
-        listed = nodes.map { it.first }
+        val numbers = nodes.map { (info, node) -> ids.id(info, node.looks) }
+        ids.trim()
         val keyboard = windows.any { it.type == AccessibilityWindowInfo.TYPE_INPUT_METHOD }
-        val metrics = service.resources.displayMetrics
-        return ScreenView(app(root) ?: ScreenApp("", ""), metrics.widthPixels, metrics.heightPixels, keyboard, nodes.map { it.second }, cut = !all)
+        val display = display()
+        return ScreenView(app(root) ?: ScreenApp("", ""), display.x, display.y, keyboard, nodes.map { it.second }, cut = !all, ids = numbers)
     }
 
     private fun collect(
@@ -167,7 +174,10 @@ internal class ScreenReader(
         return best?.first
     }
 
-    fun node(id: Int): AccessibilityNodeInfo? = listed.getOrNull(id)?.takeIf { it.refresh() && it.isVisibleToUser }
+    fun node(id: Int): AccessibilityNodeInfo? {
+        val (node, looks) = ids.node(id) ?: return null
+        return node.takeIf { it.refresh() && it.isVisibleToUser && describe(it)?.looks == looks }
+    }
 
     fun appAt(
         x: Int,
@@ -219,6 +229,7 @@ internal class ScreenReader(
 
     private companion object {
         const val MAX_NODES = 500
+        const val MAX_KNOWN = 5_000
         const val MAX_SEEN = 2_000
         const val MAX_SEARCHED = 10_000
         const val MAX_TEXT = 200

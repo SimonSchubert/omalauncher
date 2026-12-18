@@ -156,6 +156,7 @@ class ScreenAgent : AccessibilityService() {
         main.removeCallbacks(lookAgain)
         bubble.destroy()
         answer.destroy()
+        cardFor?.reply?.complete(ScreenApps.Reply.None)
         card?.destroy()
         card = null
         if (connected === this) connected = null

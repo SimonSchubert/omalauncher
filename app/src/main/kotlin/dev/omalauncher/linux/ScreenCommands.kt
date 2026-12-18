@@ -53,6 +53,7 @@ data class ScreenView(
     val keyboard: Boolean,
     val nodes: List<ScreenNode>,
     val cut: Boolean = false,
+    val ids: List<Int> = nodes.indices.toList(),
 ) {
     private fun repeatsItsRow(node: ScreenNode): Boolean {
         if (!node.plain) return false
@@ -61,9 +62,11 @@ data class ScreenView(
     }
 
     fun json(): String {
-        val lines = nodes.withIndex().filterNot { repeatsItsRow(it.value) }.mapNotNull { (i, n) -> Json.write(n.json(i)) }
+        val lines = nodes.withIndex().filterNot { repeatsItsRow(it.value) }.mapNotNull { (at, _) -> Json.write(line(at)) }
         return Json.write(head()).orEmpty().removeSuffix("}") + ",\"nodes\":[\n" + lines.joinToString(",\n") + "\n]}"
     }
+
+    internal fun line(at: Int): Value = nodes[at].json(ids[at])
 
     private fun head(): Value =
         Obj(
@@ -158,6 +161,8 @@ interface ScreenControl {
 
     fun reveal(text: String): ScreenReveal
 
+    fun field(id: Int): Boolean
+
     fun focused(id: Int): Boolean
 
     suspend fun swipe(
@@ -192,6 +197,8 @@ enum class ScreenAnswer { Yes, No, Unanswered, NotAsked }
 
 fun interface ScreenConsent {
     suspend fun ask(app: ScreenApp): ScreenAnswer
+
+    fun granted(app: ScreenApp): Boolean = false
 }
 
 class ScreenCommands(
@@ -204,7 +211,17 @@ class ScreenCommands(
 ) {
     private val oneAtATime = Mutex()
 
-    internal suspend fun run(args: List<String>): Answer = oneAtATime.withLock { runAlone(args) }
+    private var deadline = 0L
+
+    private val late get() = now() > deadline
+
+    internal suspend fun run(args: List<String>): Answer {
+        val arrived = now()
+        return oneAtATime.withLock {
+            deadline = arrived + BUDGET_MS
+            if (late) Answer.Error(LATE) else runAlone(args)
+        }
+    }
 
     private suspend fun runAlone(args: List<String>): Answer {
         val word = args.firstOrNull()?.takeIf { it.isNotEmpty() } ?: "dump"
@@ -269,7 +286,7 @@ class ScreenCommands(
         val labelled = rest.size == 2 && first == "text"
         if (rest.size == 2 && !labelled) {
             val (x, y) = rest.map { it.toIntOrNull()?.takeIf { n -> n >= 0 } ?: return Answer.Usage(usage) }
-            return act(c, { c.appAt(x, y) }, c.hidden()?.let(::withheld) ?: "nothing at $x,$y") { onPoint(x, y) }
+            return act(c, { c.appAt(x, y) }, c.hidden()?.let(::withheld) ?: "nothing at $x,$y", sameScreen = true) { onPoint(x, y) }
         }
         if (rest.size > 2) return Answer.Usage(usage)
         return onNamed(c, rest.last(), labelled, word, usage, onNode)
@@ -313,7 +330,7 @@ class ScreenCommands(
         if (rest.size != 1 && rest.size != 3) return Answer.Usage(ZOOM_USAGE)
         val at = rest.drop(1).map { it.toIntOrNull()?.takeIf { n -> n >= 0 } ?: return Answer.Usage(ZOOM_USAGE) }
         val (x, y) = at.ifEmpty { (c.read() ?: return Answer.Error(unread(c))).let { listOf(it.width / 2, it.height / 2) } }
-        return act(c, { c.appAt(x, y) }, "nothing at $x,$y") { c.zoom(into == 1, x, y) }
+        return act(c, { c.appAt(x, y) }, "nothing at $x,$y", sameScreen = true) { c.zoom(into == 1, x, y) }
     }
 
     private suspend fun wait(
@@ -322,13 +339,13 @@ class ScreenCommands(
     ): Answer {
         if (rest.size !in 1..2 || rest[0].isBlank()) return Answer.Usage(WAIT_USAGE)
         val seconds = rest.getOrNull(1)?.let { it.toIntOrNull()?.takeIf { s -> s in 1..WAIT_MAX_S } ?: return Answer.Usage(WAIT_USAGE) } ?: WAIT_S
-        val until = now() + seconds * 1000L
+        val until = minOf(now() + seconds * 1000L, deadline)
         while (true) {
             if (c.locked()) return Answer.Error(LOCKED)
             val view = c.read()
             if (view != null) {
-                val id = find(view, rest[0], clickable = false).first
-                if (id != null) return Answer.Ok(view.nodes[id].json(id))
+                val id = find(view, rest[0], clickable = false).at
+                if (id != null) return Answer.Ok(view.line(id))
             }
             if (now() >= until) return Answer.Error(c.hidden()?.takeIf { view == null }?.let(::withheld) ?: "nothing said \"${rest[0]}\" within $seconds s")
             sleep(WAIT_STEP_MS)
@@ -341,17 +358,18 @@ class ScreenCommands(
         "the window in front${if (title.isEmpty()) "" else " (\"$title\")"} keeps its contents from agents, as Android's permission dialogs do; " +
             "only the user can answer it, so ask them"
 
-    private val Found.first: Int? get() = (this as? Found.One)?.id ?: (this as? Found.Many)?.ids?.first()
+    private val Found.at: Int? get() = (this as? Found.One)?.at ?: (this as? Found.Many)?.first
 
     private sealed interface Found {
         data object None : Found
 
         data class One(
+            val at: Int,
             val id: Int,
         ) : Found
 
         data class Many(
-            val ids: List<Int>,
+            val first: Int,
             val list: String,
         ) : Found
     }
@@ -373,8 +391,8 @@ class ScreenCommands(
         if (clickable && hits.size > 1) hits.filter { it.value.click || it.value.edit }.takeIf { it.isNotEmpty() }?.let { hits = it }
         return when (hits.size) {
             0 -> Found.None
-            1 -> Found.One(hits[0].index)
-            else -> Found.Many(hits.map { it.index }, hits.take(MAX_LISTED).joinToString(", ") { (i, n) -> "$i \"${n.said.first().take(40)}\"" })
+            1 -> Found.One(hits[0].index, view.ids[hits[0].index])
+            else -> Found.Many(hits[0].index, hits.take(MAX_LISTED).joinToString(", ") { (at, n) -> "${view.ids[at]} \"${n.said.first().take(40)}\"" })
         }
     }
 
@@ -395,7 +413,7 @@ class ScreenCommands(
         rest: List<String>,
     ): Answer {
         val text = rest.singleOrNull()?.takeIf { it.isNotBlank() } ?: return Answer.Usage(SCROLL_USAGE)
-        fun found(view: ScreenView) = find(view, text, clickable = false).first?.let { Answer.Ok(view.nodes[it].json(it)) }
+        fun found(view: ScreenView) = find(view, text, clickable = false).at?.let { Answer.Ok(view.line(it)) }
         found(c.read() ?: return Answer.Error(unread(c)))?.let { return it }
         var reveal = ScreenReveal.NotListed
         val asked =
@@ -413,10 +431,12 @@ class ScreenCommands(
         for (way in listOf(ScrollWay.Down, ScrollWay.Up)) {
             var unchanged = 0
             for (turn in 1..SCROLLS_MAX) {
+                if (c.locked()) return Answer.Error(LOCKED)
                 val view = c.read() ?: return Answer.Error(unread(c))
                 found(view)?.let { return it }
+                if (late) return Answer.Error("nothing says \"$text\" so far, and it took too long; run it again to go on from here")
                 val moved = scroll(c, listOf(way.name.lowercase()))
-                if (moved is Answer.Denied || c.locked()) return moved
+                if (moved is Answer.Denied) return moved
                 c.settle()
                 unchanged = if (c.read()?.nodes == view.nodes) unchanged + 1 else 0
                 if (moved !is Answer.Ok || unchanged == UNCHANGED_MAX) break
@@ -434,7 +454,7 @@ class ScreenCommands(
         val n = rest.map { it.toIntOrNull()?.takeIf { v -> v >= 0 } ?: return Answer.Usage(SWIPE_USAGE) }
         val ms = n.getOrNull(4)?.toLong() ?: SWIPE_MS
         if (ms !in SWIPE_MIN_MS..SWIPE_MAX_MS) return Answer.Usage("screen swipe: the time is $SWIPE_MIN_MS to $SWIPE_MAX_MS ms")
-        return act(c, { c.appAt(n[0], n[1]) }, "nothing at ${n[0]},${n[1]}") { c.swipe(n[0] to n[1], n[2] to n[3], ms) }
+        return act(c, { c.appAt(n[0], n[1]) }, "nothing at ${n[0]},${n[1]}", sameScreen = true) { c.swipe(n[0] to n[1], n[2] to n[3], ms) }
     }
 
     private suspend fun text(
@@ -446,6 +466,8 @@ class ScreenCommands(
         val usage = "screen $word [<id|label>] <text>: the text in quotes when it has spaces, into the field with the focus or the one named"
         val text = rest.lastOrNull()?.takeIf { rest.size <= 2 } ?: return Answer.Usage(usage)
         if (rest.size == 2) {
+            val id = rest[0].toIntOrNull()
+            if (id != null && c.nodeApp(id) != null && !c.field(id)) return Answer.Error("node $id is no text field, so nothing was typed; put a text with spaces in quotes")
             var field = -1
             val tapped =
                 onNamed(c, rest[0], labelled = false, word, usage, {
@@ -458,7 +480,7 @@ class ScreenCommands(
             while (!c.focused(field) && tries++ < FOCUS_TRIES) sleep(FOCUS_STEP_MS)
             if (!c.focused(field)) return Answer.Error("${rest[0]} didn't take the focus, so nothing was typed; is it a text field?")
         }
-        return act(c, { c.inputApp() }, NO_FIELD) { action(text) }
+        return act(c, { c.inputApp() }, NO_FIELD, NOT_TYPED, sameScreen = true) { action(text) }
     }
 
     private suspend fun key(
@@ -469,7 +491,7 @@ class ScreenCommands(
         if (rest.size > 1) return Answer.Usage(KEY_USAGE)
         var unsupported = false
         val answer =
-            act(c, { c.inputApp() }, NO_FIELD) {
+            act(c, { c.inputApp() }, NO_FIELD, sameScreen = true) {
                 val sent = c.key(key)
                 unsupported = sent == null
                 sent == true
@@ -483,9 +505,12 @@ class ScreenCommands(
         target: suspend () -> ScreenApp?,
         missing: String,
         refused: String? = null,
+        sameScreen: Boolean = false,
         action: suspend () -> Boolean,
     ): Answer {
         val app = target() ?: return Answer.Error(missing)
+        val compare = sameScreen && !consent.granted(app)
+        val before = if (compare) c.read() else null
         when (consent.ask(app)) {
             ScreenAnswer.Yes -> Unit
             ScreenAnswer.No -> return Answer.Denied("the user was asked and said no to you using ${app.label}")
@@ -493,7 +518,8 @@ class ScreenCommands(
             ScreenAnswer.NotAsked -> return Answer.Denied(OFF)
         }
         if (c.locked()) return Answer.Error(LOCKED)
-        if (target()?.pkg != app.pkg) return Answer.Error(MOVED)
+        if (late) return Answer.Error(LATE)
+        if (compare && c.read() != before || target()?.pkg != app.pkg) return Answer.Error(MOVED)
         return if (action()) Answer.Ok(null) else Answer.Error(refused ?: "${app.label} didn't take it")
     }
 
@@ -510,7 +536,8 @@ class ScreenCommands(
         val WORDS = listOf("dump", "shot", "open", "tap", "hold", "scroll", "swipe", "zoom", "set", "type", "fill", "key", "enter", "wait") + PLACES
         private val ACTS = WORDS - setOf("dump", "shot", "wait")
         private const val WAIT_S = 10
-        private const val WAIT_MAX_S = 120
+        private const val WAIT_MAX_S = 90
+        private const val BUDGET_MS = 100_000L
         private const val OPEN_USAGE = "screen open <app|link>: an Android or Linux app's name, package or id, or a link such as https://…, tel:…, geo:…"
         private const val WAIT_USAGE = "screen wait <text> [seconds]: until a node says it, $WAIT_S s unless given, at most $WAIT_MAX_S"
         private val KEY_USAGE = "screen key <key>: one of ${ScreenKey.entries.joinToString(", ") { it.name.lowercase() }}"
@@ -539,6 +566,8 @@ class ScreenCommands(
                 "a dialog that ignores them is kept from agents by its app, so ask the user to answer it"
         private const val STALE = "no such node on the screen any more; run `omalauncher screen` again for fresh ids"
         private const val MOVED = "the screen changed while the user was asked; list it again and retry"
+        private const val LATE = "the commands before it, or the user's answer, took too long, so nothing was done; try again"
+        private const val NOT_TYPED = "the field didn't take the text; one that holds a password already takes only fill"
         private const val NO_FIELD = "no text field has the focus; tap one first"
     }
 }

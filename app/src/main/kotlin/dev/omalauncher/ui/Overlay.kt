@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.PixelFormat
 import android.os.Build
+import android.view.ContextThemeWrapper
 import android.view.Gravity
 import android.view.MotionEvent
 import android.view.View
@@ -23,6 +24,7 @@ import androidx.lifecycle.setViewTreeViewModelStoreOwner
 import androidx.savedstate.SavedStateRegistryController
 import androidx.savedstate.SavedStateRegistryOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
+import dev.omalauncher.system.AppLanguage
 
 class Overlay(
     private val context: Context,
@@ -55,7 +57,8 @@ class Overlay(
     @MainThread
     fun show(content: @Composable () -> Unit) {
         if (view != null) return visible(true)
-        val compose = ComposeView(context).apply { setContent { LauncherDirection { content() } } }
+        val localized = ContextThemeWrapper(context, 0).also(AppLanguage::applyTo)
+        val compose = ComposeView(localized).apply { setContent { LauncherDirection { content() } } }
         val touch = onTouch
         val v =
             object : FrameLayout(context) {

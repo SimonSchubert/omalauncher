@@ -702,6 +702,7 @@ class VoiceSession(
         process = null
         if (turns > 0) saveSession(busy = true)
         speaker.stop()
+        if (approvals.isNotEmpty()) seen()
         approvals.clear()
         turns = 0
         endReply()
@@ -725,6 +726,7 @@ class VoiceSession(
         Log.i(TAG, "${agent?.bin} exited $code" + if (BuildConfig.DEBUG) ": ${said.takeLast(300)}" else ", ${said.length} chars of output")
         val wasBusy = busy
         turns = 0
+        if (approvals.isNotEmpty()) seen()
         approvals.clear()
         endReply()
         if (session != null && Regex("no conversation|not found|invalid session").containsMatchIn(said)) {
@@ -741,6 +743,7 @@ class VoiceSession(
         } else {
             phase = Phase.Off
             if (wasBusy || screens > 0) notice = str(R.string.voice_stopped, name, complaints.lastOrNull().orEmpty().take(200))
+            if (wasBusy) tell(notice)
         }
     }
 
@@ -839,6 +842,7 @@ class VoiceSession(
                 is LinkEvent.Failed -> {
                     stopAgent()
                     notice = "$name: " + e.message.ifEmpty { str(R.string.voice_failed) }
+                    tell(notice)
                     return
                 }
             }

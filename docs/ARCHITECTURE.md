@@ -374,15 +374,19 @@ commands only where it is (`BuildLimits.SCREEN`).
   talks to the phone through `ScreenControl`, so its tests run on the JVM
   with a fake.
 - `system/ScreenReader.kt` turns the window on top into numbered nodes;
-  `system/ScreenAccess.kt` taps, types, scrolls and opens apps. Ids are
-  positions in the last listing and go stale when the screen changes. A row's
+  `system/ScreenAccess.kt` taps, types, scrolls and opens apps. `NodeIds`
+  keeps a node's id for as long as it says the same, across listings, and
+  never gives the id to another node: a list row that came to show something
+  else is refused. A row's
   text is listed once, on the row: ids skip the nodes that only repeat it.
 - Acting in an app, this launcher included, needs the user's yes, per app,
   on a card at the bottom of the screen (`ui/voice/ScreenAsk.kt`, kept by
   `system/ScreenApps.kt`): ten minutes, or always until the service is
   turned off. Gestures are refused while the card shows, so an agent can't
   tap its own yes. Commands run one at a time, and after the yes the target
-  is looked up again: if the screen changed meanwhile, nothing happens.
+  is looked up again: if the screen changed meanwhile, nothing happens. A
+  command acts within 100 s or not at all, as the script in the guest gives
+  up after two minutes.
   Reading the screen, opening an app and Android's own places (back, home,
   recents, notifications, quick settings) don't ask.
 - While a voice conversation runs, `ui/voice/FloatingBubble.kt` keeps its

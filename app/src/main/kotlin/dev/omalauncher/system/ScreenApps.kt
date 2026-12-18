@@ -54,6 +54,8 @@ class ScreenApps(
     private val grants = AppGrants(prefs.getStringSet(ALWAYS, null).orEmpty(), System::currentTimeMillis)
     private val one = Mutex()
 
+    override fun granted(app: ScreenApp) = grants.allowed(app.pkg)
+
     override suspend fun ask(app: ScreenApp): ScreenAnswer =
         one.withLock {
             if (grants.allowed(app.pkg)) return@withLock ScreenAnswer.Yes

@@ -136,10 +136,10 @@ internal class ScreenAccess(
         x: Int,
         y: Int,
     ): Boolean {
-        val metrics = service.resources.displayMetrics
-        val near = metrics.density * ZOOM_NEAR_DP
-        val room = minOf(x, metrics.widthPixels - x).toFloat() - 1
-        val far = (metrics.widthPixels * ZOOM_FAR).coerceAtMost(room)
+        val width = reader.display().x
+        val near = service.resources.displayMetrics.density * ZOOM_NEAR_DP
+        val room = minOf(x, width - x).toFloat() - 1
+        val far = (width * ZOOM_FAR).coerceAtMost(room)
         if (far <= near) return false
         val (from, to) = if (into) near to far else far to near
         return gesture(listOf(-1, 1).map { side -> line(x + side * from, y.toFloat(), x + side * to, y.toFloat()) }, SCROLL_MS)
@@ -159,6 +159,8 @@ internal class ScreenAccess(
         if (n == null) return if (reader.scrollable(null)?.onWebPage() == true) ScreenReveal.NotOnThePage else ScreenReveal.NotListed
         return if (n.performAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SHOW_ON_SCREEN.id)) ScreenReveal.Shown else ScreenReveal.NotListed
     }
+
+    override fun field(id: Int): Boolean = reader.node(id)?.isEditable == true
 
     override fun focused(id: Int): Boolean = reader.node(id)?.isFocused == true
 
@@ -191,7 +193,16 @@ internal class ScreenAccess(
         }
         val n = reader.input() ?: return false
         val before = if (n.isShowingHintText) "" else n.text?.toString().orEmpty()
-        return setText(n, before + text)
+        if (n.isPassword && before.isNotEmpty()) return false
+        val (whole, cursor) = insert(before, n.textSelectionStart, n.textSelectionEnd, text)
+        if (!setText(n, whole)) return false
+        val at =
+            Bundle().apply {
+                putInt(AccessibilityNodeInfo.ACTION_ARGUMENT_SELECTION_START_INT, cursor)
+                putInt(AccessibilityNodeInfo.ACTION_ARGUMENT_SELECTION_END_INT, cursor)
+            }
+        n.performAction(AccessibilityNodeInfo.ACTION_SET_SELECTION, at)
+        return true
     }
 
     override fun fill(text: String): Boolean {
@@ -249,7 +260,7 @@ internal class ScreenAccess(
                     withContext(Dispatchers.Main) { ours.launch(linux) }
                     return null
                 }
-                val activity = launchable.first { it.activityInfo.packageName == app.id }.activityInfo
+                val activity = launchable.first { it.activityInfo.packageName == app.id && it.loadLabel(pm).toString() == app.name }.activityInfo
                 Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER).setClassName(activity.packageName, activity.name)
             }
         return try {
@@ -443,4 +454,14 @@ internal class ScreenAccess(
                 ScreenKey.PageDown to KeyEvent.KEYCODE_PAGE_DOWN,
             )
     }
+}
+
+internal fun insert(
+    before: String,
+    from: Int,
+    to: Int,
+    text: String,
+): Pair<String, Int> {
+    val (start, end) = if (from in 0..before.length && to in 0..before.length) minOf(from, to) to maxOf(from, to) else before.length to before.length
+    return before.replaceRange(start, end, text) to start + text.length
 }

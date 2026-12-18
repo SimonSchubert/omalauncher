@@ -99,6 +99,8 @@ class ScreenCommandsTest {
             return ScreenReveal.Shown
         }
 
+        override fun field(id: Int) = id == 1 || extra.getOrNull(id - 2)?.edit == true
+
         var focusedId = 1
         var tapsFocus = true
 
@@ -506,8 +508,42 @@ class ScreenCommandsTest {
 
     @Test fun aFieldThatDoesntTakeTheFocusIsntFilled() {
         screen.tapsFocus = false
-        assertEquals("error: 0 didn't take the focus, so nothing was typed; is it a text field?", run("fill", "0", "x"))
-        assertEquals(listOf("tap 0"), screen.done)
+        screen.focusedId = 0
+        assertEquals("error: 1 didn't take the focus, so nothing was typed; is it a text field?", run("fill", "1", "x"))
+        assertEquals(listOf("tap 1"), screen.done)
+    }
+
+    @Test fun typingNeverTapsANodeThatIsNoField() {
+        assertEquals("error: node 0 is no text field, so nothing was typed; put a text with spaces in quotes", run("type", "0", "tickets"))
+        assertTrue(screen.done.isEmpty())
+    }
+
+    @Test fun aPointIsntTappedWhenTheSameAppShowsSomethingElseAfterTheYes() {
+        whileAsked = { screen.extra = listOf(ScreenNode("Button", "Delete", "", "", listOf(0, 0, 10, 10), click = true)) }
+        for (args in listOf(arrayOf("tap", "900", "2200"), arrayOf("swipe", "1", "2", "3", "4"), arrayOf("type", "hi"), arrayOf("key", "enter"))) {
+            screen.extra = emptyList()
+            assertTrue(run(*args).startsWith("error: the screen changed while the user was asked"))
+        }
+        assertTrue(screen.done.isEmpty())
+    }
+
+    @Test fun nothingIsDoneAfterTheScriptGaveUp() {
+        whileAsked = { clock += 101_000 }
+        assertTrue(run("tap", "0").startsWith("error: the commands before it"))
+        assertTrue(screen.done.isEmpty())
+    }
+
+    @Test fun scrollToSaysThatThePhoneLocked() {
+        screen.pages = List(60) { "Part $it" }
+        screen.lockAfterReads = 6
+        assertEquals("error: " + ScreenCommands.LOCKED, run("scroll", "to", "Part 59"))
+    }
+
+    @Test fun scrollToStopsInTime() {
+        screen.pages = List(60) { "Part $it" }
+        whileAsked = { clock += 20_000 }
+        val text = run("scroll", "to", "Part 59")
+        assertTrue(text, text.startsWith("error: ") && screen.page < 10)
     }
 
     @Test fun scrollToSaysWhenTheListGoesOn() {
