@@ -29,10 +29,12 @@ import dev.omalauncher.linux.ScreenShot
 import dev.omalauncher.linux.ScreenView
 import dev.omalauncher.linux.ScrollWay
 import dev.omalauncher.linux.appsCalled
+import kotlinx.coroutines.CancellableContinuation
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import java.io.ByteArrayOutputStream
 import kotlin.coroutines.resume
 
@@ -316,7 +318,7 @@ internal class ScreenAccess(
     @RequiresApi(Build.VERSION_CODES.R)
     private suspend fun capture(): Bitmap? =
         withContext(Dispatchers.Main) {
-            suspendCancellableCoroutine { done ->
+            answered(within = CALLBACK_MS) { done ->
                 service.takeScreenshot(
                     Display.DEFAULT_DISPLAY,
                     service.mainExecutor,
@@ -358,7 +360,7 @@ internal class ScreenAccess(
         clear {
             withContext(Dispatchers.Main) {
                 if (ours.asking()) return@withContext false
-                suspendCancellableCoroutine { done ->
+                answered(within = ms + CALLBACK_MS) { done ->
                     val sent =
                         service.dispatchGesture(
                             GestureDescription.Builder().apply { for (path in paths) addStroke(GestureDescription.StrokeDescription(path, 0, ms)) }.build(),
@@ -370,9 +372,14 @@ internal class ScreenAccess(
                             null,
                         )
                     if (!sent) done.resume(false)
-                }
+                } == true
             }
         }
+
+    private suspend fun <T> answered(
+        within: Long,
+        ask: (CancellableContinuation<T?>) -> Unit,
+    ): T? = withTimeoutOrNull(within) { suspendCancellableCoroutine(ask) }
 
     private fun uncovered(n: AccessibilityNodeInfo): Pair<Int, Int>? {
         val r = Rect().also { n.getBoundsInScreen(it) }
@@ -421,6 +428,7 @@ internal class ScreenAccess(
         const val SETTLE_STEP_MS = 50L
         const val SHOT_AGAIN_MS = 400L
         const val PEEK_MS = 80L
+        const val CALLBACK_MS = 3_000L
         const val MAX_LISTED = 8
         val LINK = Regex("^[a-zA-Z][a-zA-Z0-9+.-]*:\\S+$")
         val DIRECT =
