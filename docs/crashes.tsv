@@ -155,3 +155,5 @@ f8b6919fb2d65c855e905ce4eccc9c14	watching	58	OutOfMemoryError, the trace only sh
 69d4fc597189a15e83f6821c9b7e7935	watching	54	OutOfMemoryError, the trace only shows where the allocation failed; Galaxy A52 on API 34, the same model in six issues
 38f7bc0804725ec43bace3c422db9258	watching	54	OutOfMemoryError, the trace only shows where the allocation failed; Galaxy A52 on API 34, the same model in six issues
 4b17980aa71814b59bc92d87822f2c6f	watching	54	OutOfMemoryError, the trace only shows where the allocation failed; Galaxy A52 on API 34, the same model in six issues
+1ab64da4d432ce481d8cf674f33141c0	fixed-in	59	onDestroy unregistered a receiver that wasn't registered: Android skips onCreate when the wallpaper's connection is already gone, and on Vivo the engine's own thread can come after the service's cleanup; the app's context holds the receiver now, and only a registered one is removed
+a14c1dca1b8b052fcd6f7e776d50c160	fixed-in	59	Vivo runs the wallpaper's engine on its own thread, and the animated window's lifecycle needs the main one; the engine's callbacks now run on the main thread

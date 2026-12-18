@@ -39,6 +39,7 @@ import dev.omalauncher.App
 import dev.omalauncher.graphics.decodeForScreen
 import dev.omalauncher.graphics.drawWallpaper
 import dev.omalauncher.graphics.wallpaperCrop
+import dev.omalauncher.system.onMainThread
 import dev.omalauncher.widgets.render.OffscreenOwner
 import dev.omalauncher.widgets.WidgetEngine
 import dev.omalauncher.widgets.render.offscreenWindow
@@ -91,37 +92,51 @@ class OmarchyWallpaperService : WallpaperService() {
 
         private val onThemeChanged: () -> Unit = { changes.trySend(Unit) }
 
-        private val onLock =
-            object : BroadcastReceiver() {
-                override fun onReceive(
-                    context: Context,
-                    intent: Intent,
-                ) = turnTo(currentPlace())
-            }
+        private var stopWatchingLock: (() -> Unit)? = null
 
         override fun onCreate(surfaceHolder: SurfaceHolder) {
             super.onCreate(surfaceHolder)
             setOffsetNotificationsEnabled(true)
+            onMainThread(::start)
+        }
+
+        override fun onDestroy() {
+            onMainThread(::stop)
+            super.onDestroy()
+        }
+
+        private fun start() {
             place = currentPlace()
             reportPlaces()
             ThemeStore.changeListeners.add(onThemeChanged)
-            val filter = IntentFilter(Intent.ACTION_USER_PRESENT)
-            filter.addAction(Intent.ACTION_SCREEN_OFF)
-            filter.addAction(Intent.ACTION_SCREEN_ON)
-            ContextCompat.registerReceiver(this@OmarchyWallpaperService, onLock, filter, ContextCompat.RECEIVER_EXPORTED)
+            stopWatchingLock = watchLock()
             scope.launch { snapshotFlow { LauncherStyle.style.let { it[Style.WALLPAPER] to it[Style.LOCK_WALLPAPER] } }.collect { changes.trySend(Unit) } }
             scope.launch { for (change in changes) load() }
         }
 
-        override fun onDestroy() {
+        private fun stop() {
             engines.update { it - this }
             ThemeStore.changeListeners.remove(onThemeChanged)
-            unregisterReceiver(onLock)
+            stopWatchingLock?.invoke()
             scope.cancel()
             pictures.values.forEach { it.animated?.instance?.stop()?.invoke() }
             imageSurface?.release()
             window?.close()
-            super.onDestroy()
+        }
+
+        private fun watchLock(): () -> Unit {
+            val onLock =
+                object : BroadcastReceiver() {
+                    override fun onReceive(
+                        context: Context,
+                        intent: Intent,
+                    ) = turnTo(currentPlace())
+                }
+            val filter = IntentFilter(Intent.ACTION_USER_PRESENT)
+            filter.addAction(Intent.ACTION_SCREEN_OFF)
+            filter.addAction(Intent.ACTION_SCREEN_ON)
+            ContextCompat.registerReceiver(applicationContext, onLock, filter, ContextCompat.RECEIVER_EXPORTED)
+            return { applicationContext.unregisterReceiver(onLock) }
         }
 
         override fun onSurfaceChanged(
@@ -131,19 +146,25 @@ class OmarchyWallpaperService : WallpaperService() {
             height: Int,
         ) {
             super.onSurfaceChanged(holder, format, width, height)
-            size = drawableSize(width, height)
-            imageSurface?.release()
-            imageSurface = null
-            window?.detach()
-            show()
+            onMainThread {
+                size = drawableSize(width, height)
+                dropSurface()
+                show()
+            }
         }
 
         override fun onSurfaceDestroyed(holder: SurfaceHolder) {
-            size = null
+            onMainThread {
+                size = null
+                dropSurface()
+            }
+            super.onSurfaceDestroyed(holder)
+        }
+
+        private fun dropSurface() {
             imageSurface?.release()
             imageSurface = null
             window?.detach()
-            super.onSurfaceDestroyed(holder)
         }
 
         override fun onOffsetsChanged(
@@ -153,24 +174,28 @@ class OmarchyWallpaperService : WallpaperService() {
             yOffsetStep: Float,
             xPixelOffset: Int,
             yPixelOffset: Int,
-        ) {
-            if (xOffset == offset) return
-            offset = xOffset
-            if (isVisible && window == null) show()
+        ) = onMainThread {
+            if (xOffset != offset) {
+                offset = xOffset
+                if (isVisible && window == null) show()
+            }
         }
 
-        override fun onVisibilityChanged(visible: Boolean) {
-            shown = visible
-            turnTo(currentPlace())
-            window?.run(visible)
-            if (visible) show()
-        }
+        override fun onVisibilityChanged(visible: Boolean) =
+            onMainThread {
+                shown = visible
+                turnTo(currentPlace())
+                window?.run(visible)
+                if (visible) show()
+            }
 
         override fun onWallpaperFlagsChanged(which: Int) {
             super.onWallpaperFlagsChanged(which)
-            reportPlaces()
-            turnTo(currentPlace())
-            changes.trySend(Unit)
+            onMainThread {
+                reportPlaces()
+                turnTo(currentPlace())
+                changes.trySend(Unit)
+            }
         }
 
         private fun reportPlaces() {
