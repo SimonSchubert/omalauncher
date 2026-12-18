@@ -21,7 +21,7 @@ c002f2cb2cedf2c772ad5e23d562bc0b	not-app	57	input ANR (no focused window), nativ
 01a59150b54ce65aa5014dba7cab1371	unreviewed	43	CRASH java.lang.IllegalStateException / dev.omalauncher.voice.ParakeetModel.on, not reviewed
 111c48c0fbd6312e31f26ff625c2eec1	fixed-in	54	#444 popup back gesture, same "not added to any dispatcher" crash, no reports after 53
 cffa7ef3e0bac23aa16c1b8711d2a0d1	unreviewed	43	CRASH java.lang.IllegalStateException / Unknown Source - p12.n, not reviewed
-7535a2398e259f1aad238ede7decc494	unreviewed	50	CRASH java.lang.IllegalStateException / dev.omalauncher.widgets.render.RenderKt.scrolls$lambda$0, not reviewed
+7535a2398e259f1aad238ede7decc494	watching	57	LayoutNode should be attached to an owner while measuring a scrolling widget node (Render.kt scrolls), API 37 only; not reproduced, cause unknown
 b695c097f667e6ece8f99090504a56b0	unreviewed	52	ANR Input dispatching timed out / [libart.so] art::ConditionVariable::WaitHoldingLocks, not reviewed
 bec133f4cf8cd83ae9e7386de3f0d1e2	unreviewed	54	ANR Input dispatching timed out / [libGLES_mali.so] cmpbe_v2_compile_multiple_shaders, not reviewed
 6819bd8bf69b039cf49f0f23d62e909a	fixed-in	54	#444 popup back gesture, same "not added to any dispatcher" crash, no reports after 53
@@ -39,7 +39,7 @@ ed378e4a61637c408cb10e5cc81dfed7	unreviewed	46	CRASH java.lang.IllegalStateExcep
 b0f143ef72035fa0dc633b60902993a0	unreviewed	50	ANR Input dispatching timed out / dev.omalauncher.widgets.WidgetServices.power$property, not reviewed
 d65767e46c7f9a1f1e748cc3f4535465	unreviewed	42	ANR Input dispatching timed out / dev.omalauncher.widgets.runtime.PhoneLocation$fixes$1.invokeSuspend, not reviewed
 e767e3ffb3b9fd57efb7af5734d4193c	fixed-in	54	#444 popup back gesture, same "not added to any dispatcher" crash, no reports after 53
-0146a25e9675d7680d6753cfc733db3c	unreviewed	54	CRASH java.lang.OutOfMemoryError / kotlinx.coroutines.internal.LimitedDispatcher.dispatch, not reviewed
+0146a25e9675d7680d6753cfc733db3c	watching	57	OutOfMemoryError, the trace only shows where the allocation failed; Galaxy A52 on API 34, the same model in six issues
 05919a387c20cec729e7be735a2fd758	unreviewed	40	ANR ANR triggered by slow operations in main thread / androidx.lifecycle.LifecycleDispatcher.<clinit>, not reviewed
 07a6ddf191067105f455ab1c8b8f7b2f	unreviewed	24	ANR Executing service dev.omalauncher/.LinuxService / Native method - android.os.MessageQueue.nativePollOnce, not reviewed
 09d3dd5041cbb6722e6760835ad49fac	unreviewed	54	ANR Input dispatching timed out / Unknown Source - o6.m0, not reviewed
@@ -145,3 +145,15 @@ fee1ac46283ef721c522be63657e1745	unreviewed	52	ANR Input dispatching timed out /
 560390270329a261bf336fa45403bb5f	fixed-in	59	createVirtualDisplay refused an empty wallpaper surface (0 width or height) on Galaxy Z Folds, API 37; the engine now treats it as no surface
 075f63d036e9601c88184db0ae05bee5	not-app	56	Mali driver hang compiling shaders (libGLES_mali cmpbe_v2_compile_multiple_shaders)
 44ea4c9d0b204c4e07b699a262e32ff1	not-app	56	Mali driver hang compiling shaders (libGLES_mali cmpbe_v2_compile_multiple_shaders)
+ef55351e11644c3b740ac06b86b4a685	watching	57	NullPointerException inside SpeechRecognizer.handleCheckRecognitionSupport after Speech.kt calls checkRecognitionSupport; one Oppo on API 33
+f6138927c39e91e0856e4a41af2008df	watching	56	OutOfMemoryError, the trace only shows where the allocation failed; newest report a moto e13
+2194dbe41a312cecef66d79cab48e862	watching	58	OutOfMemoryError, the trace only shows where the allocation failed; Nothing Phone (3a)
+992070e605612e020fe98e1cf4dd0a7d	watching	58	OutOfMemoryError, the trace only shows where the allocation failed; Nothing Phone (3a)
+225262d5175ed5df63deedd69ae27ad1	watching	57	OutOfMemoryError, the trace only shows where the allocation failed; Galaxy S24+
+69c9dbcf78932f5d61704af4ecbd9815	watching	58	OutOfMemoryError, the trace only shows where the allocation failed; Galaxy A52 on API 34, the same model in six issues
+f8b6919fb2d65c855e905ce4eccc9c14	watching	58	OutOfMemoryError, the trace only shows where the allocation failed; Galaxy A52 on API 34, the same model in six issues
+69d4fc597189a15e83f6821c9b7e7935	watching	54	OutOfMemoryError, the trace only shows where the allocation failed; Galaxy A52 on API 34, the same model in six issues
+38f7bc0804725ec43bace3c422db9258	watching	54	OutOfMemoryError, the trace only shows where the allocation failed; Galaxy A52 on API 34, the same model in six issues
+4b17980aa71814b59bc92d87822f2c6f	watching	54	OutOfMemoryError, the trace only shows where the allocation failed; Galaxy A52 on API 34, the same model in six issues
+1ab64da4d432ce481d8cf674f33141c0	fixed-in	59	onDestroy unregistered a receiver that wasn't registered: Android skips onCreate when the wallpaper's connection is already gone, and on Vivo the engine's own thread can come after the service's cleanup; the app's context holds the receiver now, and only a registered one is removed
+a14c1dca1b8b052fcd6f7e776d50c160	fixed-in	59	Vivo runs the wallpaper's engine on its own thread, and the animated window's lifecycle needs the main one; the engine's callbacks now run on the main thread
