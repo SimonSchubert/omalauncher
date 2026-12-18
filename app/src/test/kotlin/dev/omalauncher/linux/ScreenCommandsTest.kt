@@ -43,7 +43,11 @@ class ScreenCommandsTest {
                         ScreenNode("Button", "Send", "", "send", listOf(900, 2200, 1060, 2300), click = true),
                         ScreenNode("EditText", "", "Message", "input", listOf(0, 2200, 880, 2300), edit = true, focused = true),
                     ) + extra,
-            ).also { reads++ }
+            ).also { reads++ }.takeIf { withheld == null }
+
+        var withheld: String? = null
+
+        override fun hidden() = withheld
 
         override suspend fun shot() = ScreenShot(byteArrayOf(1, 2, 3), 1080, 2400)
 
@@ -363,6 +367,15 @@ class ScreenCommandsTest {
                 ScreenNode("TextView", "Use Wi-Fi", "", "", listOf(0, 100, 1080, 200)),
             )
         assertTrue(run("wait", "Wi-Fi").startsWith("ok\n{\"id\":4,"))
+    }
+
+    @Test fun aWindowThatHidesItsContentsIsForTheUser() {
+        screen.withheld = "Allow Chat to send you notifications?"
+        val said = "error: the window in front (\"Allow Chat to send you notifications?\") keeps its contents from agents"
+        for (args in listOf(arrayOf("dump"), arrayOf("tap", "Allow"), arrayOf("wait", "Send", "1"), arrayOf("tap", "5000", "5000"))) {
+            assertTrue(args.joinToString(" "), run(*args).startsWith(said))
+        }
+        assertTrue(screen.done.isEmpty())
     }
 
     @Test fun waitGivesUpAfterItsTime() {

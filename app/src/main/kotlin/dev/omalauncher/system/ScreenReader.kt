@@ -29,6 +29,8 @@ internal class ScreenReader(
         return order.firstNotNullOfOrNull { w -> w.root?.let { w to it } }
     }
 
+    fun hidden(): String? = windows.firstOrNull { it.type == AccessibilityWindowInfo.TYPE_APPLICATION && it.isActive && it.root == null }?.let { it.title?.toString().orEmpty() }
+
     fun app(node: AccessibilityNodeInfo?): ScreenApp? {
         val pkg = node?.packageName?.toString() ?: return null
         val pm = service.packageManager

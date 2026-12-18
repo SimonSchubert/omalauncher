@@ -93,6 +93,8 @@ interface ScreenControl {
 
     suspend fun read(): ScreenView?
 
+    fun hidden(): String?
+
     suspend fun shot(): ScreenShot?
 
     fun nodeApp(id: Int): ScreenApp?
@@ -173,7 +175,7 @@ class ScreenCommands(
         c.aside()
         val rest = args.drop(1)
         return when (word) {
-            "dump" -> if (rest.isNotEmpty()) Answer.Usage("screen dump: no arguments") else c.read()?.let { Answer.Ok(it.json()) } ?: Answer.Error(NOTHING)
+            "dump" -> if (rest.isNotEmpty()) Answer.Usage("screen dump: no arguments") else c.read()?.let { Answer.Ok(it.json()) } ?: Answer.Error(unread(c))
             "shot" -> shot(c, rest)
             "open" -> open(c, rest)
             "tap" -> press(c, rest, "tap", { c.tap(it) }) { x, y -> c.tap(x, y) }
@@ -222,13 +224,13 @@ class ScreenCommands(
         val labelled = rest.size == 2 && first == "text"
         if (rest.size == 2 && !labelled) {
             val (x, y) = rest.map { it.toIntOrNull()?.takeIf { n -> n >= 0 } ?: return Answer.Usage(usage) }
-            return act(c, { c.appAt(x, y) }, "nothing at $x,$y") { onPoint(x, y) }
+            return act(c, { c.appAt(x, y) }, c.hidden()?.let(::withheld) ?: "nothing at $x,$y") { onPoint(x, y) }
         }
         val named = rest.last()
         if (rest.size > 2 || named.isBlank()) return Answer.Usage(usage)
         val id =
             named.takeUnless { labelled }?.toIntOrNull()?.let { it.takeIf { n -> n >= 0 } ?: return Answer.Usage(usage) }
-                ?: when (val found = find(c.read() ?: return Answer.Error(NOTHING), named, clickable = true)) {
+                ?: when (val found = find(c.read() ?: return Answer.Error(unread(c)), named, clickable = true)) {
                     is Found.One -> found.id
                     is Found.Many -> return Answer.Error("several nodes say \"$named\": ${found.list}; $word one by its id")
                     Found.None -> return Answer.Error("nothing on the screen says \"$named\"")
@@ -251,10 +253,16 @@ class ScreenCommands(
                 val id = (found as? Found.One)?.id ?: (found as? Found.Many)?.ids?.first()
                 if (id != null) return Answer.Ok(view.nodes[id].json(id))
             }
-            if (now() >= until) return Answer.Error("nothing said \"${rest[0]}\" within $seconds s")
+            if (now() >= until) return Answer.Error(c.hidden()?.takeIf { view == null }?.let(::withheld) ?: "nothing said \"${rest[0]}\" within $seconds s")
             sleep(WAIT_STEP_MS)
         }
     }
+
+    private fun unread(c: ScreenControl) = c.hidden()?.let(::withheld) ?: NOTHING
+
+    private fun withheld(title: String) =
+        "the window in front${if (title.isEmpty()) "" else " (\"$title\")"} keeps its contents from agents, as Android's permission dialogs do; " +
+            "only the user can answer it, so ask them"
 
     private sealed interface Found {
         data object None : Found

@@ -69,6 +69,8 @@ internal class ScreenAccess(
 
     override suspend fun read(): ScreenView? = reader.read()
 
+    override fun hidden(): String? = reader.hidden()
+
     override fun nodeApp(id: Int): ScreenApp? = reader.app(reader.node(id))
 
     override fun appAt(
@@ -159,7 +161,18 @@ internal class ScreenAccess(
         return setText(n, before + text)
     }
 
-    override fun fill(text: String): Boolean = reader.input()?.let { setText(it, text) } == true
+    override fun fill(text: String): Boolean {
+        val n = reader.input() ?: return false
+        if (n.onWebPage() && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            val connection = service.inputMethod?.currentInputConnection
+            if (connection != null) {
+                connection.performContextMenuAction(android.R.id.selectAll)
+                connection.commitText(text, 1, null)
+                return true
+            }
+        }
+        return setText(n, text)
+    }
 
     private fun setText(
         n: AccessibilityNodeInfo,
