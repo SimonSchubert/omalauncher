@@ -87,7 +87,7 @@ class ScreenCommandsTest {
 
         var oldAndroid = false
 
-        override fun open(target: String) = if (target == "Nope") "no app is called Nope" else null.also { done += "open $target" }
+        override suspend fun open(target: String) = if (target == "Nope") "no app is called Nope" else null.also { done += "open $target" }
 
         override fun type(text: String) = true.also { done += "type $text" }
 
@@ -108,7 +108,7 @@ class ScreenCommandsTest {
 
     private val screen = FakeScreen(chat)
     private val asked = ArrayList<ScreenApp>()
-    private var yes = true
+    private var answer = ScreenAnswer.Yes
     private val saved = HashMap<String, ByteArray>()
     private var clock = 1234L
     private var whileAsked: () -> Unit = {}
@@ -122,7 +122,7 @@ class ScreenCommandsTest {
         { app ->
             asked += app
             whileAsked()
-            yes
+            answer
         },
         save = { path, png -> path.also { saved[it] = png } },
         now = { clock },
@@ -177,8 +177,20 @@ class ScreenCommandsTest {
     }
 
     @Test fun aNoStopsTheTap() {
-        yes = false
-        assertEquals("denied: the user didn't let you use Chat", run("tap", "0"))
+        answer = ScreenAnswer.No
+        assertEquals("denied: the user was asked and said no to you using Chat", run("tap", "0"))
+        assertTrue(screen.done.isEmpty())
+    }
+
+    @Test fun noAnswerStopsTheTapAndDoesntCountAsANo() {
+        answer = ScreenAnswer.Unanswered
+        assertEquals("denied: the user was asked whether you may use Chat and didn't answer in time; the next try asks again", run("tap", "0"))
+        assertTrue(screen.done.isEmpty())
+    }
+
+    @Test fun aServiceThatWentOffCantAsk() {
+        answer = ScreenAnswer.NotAsked
+        assertEquals("denied: " + ScreenCommands.OFF, run("tap", "0"))
         assertTrue(screen.done.isEmpty())
     }
 
@@ -191,13 +203,13 @@ class ScreenCommandsTest {
 
     @Test fun commandsRunOneAtATime() =
         runBlocking {
-            val answer = CompletableDeferred<Boolean>()
+            val answer = CompletableDeferred<ScreenAnswer>()
             val commands = ScreenCommands(true, { screen }, { answer.await() }, save = { path, _ -> path })
             val first = async { commands.run(listOf("tap", "0")) }
             val second = async { commands.run(listOf("back")) }
             delay(50)
             assertTrue(screen.done.isEmpty())
-            answer.complete(true)
+            answer.complete(ScreenAnswer.Yes)
             first.await()
             second.await()
             assertEquals(listOf("tap 0", "back"), screen.done)

@@ -16,6 +16,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
+import dev.omalauncher.linux.LinuxApp
 import dev.omalauncher.linux.ScreenControl
 import dev.omalauncher.system.ScreenAccess
 import dev.omalauncher.system.ScreenApps
@@ -52,6 +53,12 @@ class ScreenAgent : AccessibilityService() {
                 override fun hide(hidden: Boolean) = bubble.peek(hidden)
 
                 override fun asking() = card != null
+
+                override fun linuxApps() = runtime?.linuxApps?.apps.orEmpty()
+
+                override fun launch(app: LinuxApp) {
+                    runtime?.launch(app)
+                }
             },
         )
 
@@ -84,7 +91,7 @@ class ScreenAgent : AccessibilityService() {
             ) {
                 val off = it.action == Intent.ACTION_SCREEN_OFF
                 awake = !off && !access.locked()
-                if (off) cardFor?.reply?.complete(ScreenApps.Reply.No)
+                if (off) cardFor?.reply?.complete(ScreenApps.Reply.None)
             }
         val voice = runtime?.voice ?: return
         scope.launch { snapshotFlow { bubbleWanted(voice) }.collect { if (it) bubble.show() else bubble.hide() } }

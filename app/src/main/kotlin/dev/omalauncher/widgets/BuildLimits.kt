@@ -43,7 +43,7 @@ internal class BuildLimits(
         const val SCREEN =
             "\n## The screen\n\n" +
                 "`omalauncher screen` lists what's on the phone's screen: each node with an id, its text and bounds. " +
-                "`omalauncher screen shot` saves a PNG of it to look at. `omalauncher screen open <app>` starts an app by " +
+                "`omalauncher screen shot` saves a PNG of it to look at. `omalauncher screen open <app>` starts an Android or Linux app by " +
                 "its name (or opens a link); start there rather than looking for its icon. `tap` and `hold` (a long press) " +
                 "take a node's id, a point, or the text on the node: `omalauncher screen tap Send`. `scroll down` (up, left, " +
                 "right; with an id, the list that node is in) reaches what's further down a page, `swipe <x1> <y1> <x2> <y2>` " +
@@ -53,7 +53,7 @@ internal class BuildLimits(
                 "Android's. Use them for what the user asks done in an app that no command does, such as sending a message " +
                 "or changing a setting, not for what an `omalauncher` command or a widget already does. List the screen " +
                 "again after each step: ids last only until it changes. Acting in an app asks the user once for each app; " +
-                "when they say no (exit 3), stop and tell them, don't look for another way in. The user turns this on in " +
+                "when they say no (exit 3), stop and tell them, don't look for another way in; when they didn't answer, ask them before trying again. The user turns this on in " +
                 "the launcher's settings (permissions, \"screen lock and agents\"); until then every `omalauncher screen` " +
                 "exits 3 and says so.\n"
 

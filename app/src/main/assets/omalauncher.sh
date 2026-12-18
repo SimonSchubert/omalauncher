@@ -73,8 +73,8 @@ usage: omalauncher location       {lat, lon, accuracy (metres), time}, approxima
                                   a PNG of the screen (in /tmp unless given):
                                   {path, width, height}
        omalauncher screen open <app|link>
-                                  starts an app by its name or package, or
-                                  opens a link (https:, tel:, geo:, mailto:...)
+                                  starts an Android or Linux app by its name,
+                                  package or id, or opens a link (https:, tel:, geo:, mailto:...)
        omalauncher screen tap <id> | <x> <y> | <text>
                                   taps a node of the last \`omalauncher screen\`,
                                   a point in pixels, or the node with that text

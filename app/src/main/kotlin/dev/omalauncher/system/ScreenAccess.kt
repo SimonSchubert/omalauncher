@@ -18,12 +18,15 @@ import android.view.KeyEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.annotation.MainThread
 import androidx.annotation.RequiresApi
+import dev.omalauncher.linux.LinuxApp
+import dev.omalauncher.linux.OpenableApp
 import dev.omalauncher.linux.ScreenApp
 import dev.omalauncher.linux.ScreenControl
 import dev.omalauncher.linux.ScreenKey
 import dev.omalauncher.linux.ScreenShot
 import dev.omalauncher.linux.ScreenView
 import dev.omalauncher.linux.ScrollWay
+import dev.omalauncher.linux.appsCalled
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.suspendCancellableCoroutine
@@ -43,6 +46,11 @@ internal class ScreenAccess(
 
         @MainThread
         fun asking(): Boolean
+
+        fun linuxApps(): List<LinuxApp>
+
+        @MainThread
+        fun launch(app: LinuxApp)
     }
 
     val reader = ScreenReader(service)
@@ -175,22 +183,23 @@ internal class ScreenAccess(
         return true
     }
 
-    override fun open(target: String): String? {
+    override suspend fun open(target: String): String? {
         val intent =
             if (LINK.matches(target)) {
                 Intent(Intent.ACTION_VIEW, Uri.parse(target))
             } else {
                 val pm = service.packageManager
                 val launchable = pm.queryIntentActivities(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0)
-                val named = launchable.map { it.activityInfo to it.loadLabel(pm).toString() }
-                val picked =
-                    named.filter { it.first.packageName == target }
-                        .ifEmpty { named.filter { it.second.equals(target, true) } }
-                        .ifEmpty { named.filter { it.second.contains(target, true) } }
-                val apps = picked.distinctBy { it.first.packageName }
+                val android = launchable.map { OpenableApp(it.activityInfo.packageName, it.loadLabel(pm).toString()) }
+                val apps = appsCalled(target, android + ours.linuxApps().map { OpenableApp(it.id, it.name, it) })
                 if (apps.isEmpty()) return "no app is called $target"
-                if (apps.size > 1) return "several apps match $target: ${apps.take(MAX_LISTED).joinToString(", ") { "${it.second} (${it.first.packageName})" }}; open one by its package"
-                val activity = apps.first().first
+                if (apps.size > 1) return "several apps match $target: ${apps.take(MAX_LISTED).joinToString(", ") { "${it.name} (${it.id})" }}; open one by what's in the brackets"
+                val app = apps.first()
+                app.linux?.let { linux ->
+                    withContext(Dispatchers.Main) { ours.launch(linux) }
+                    return null
+                }
+                val activity = launchable.first { it.activityInfo.packageName == app.id }.activityInfo
                 Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER).setClassName(activity.packageName, activity.name)
             }
         return try {

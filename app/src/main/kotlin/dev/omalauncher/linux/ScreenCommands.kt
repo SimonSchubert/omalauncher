@@ -110,7 +110,7 @@ interface ScreenControl {
         y: Int,
     ): Boolean
 
-    fun open(target: String): String?
+    suspend fun open(target: String): String?
 
     fun scrollApp(id: Int?): ScreenApp?
 
@@ -138,8 +138,10 @@ interface ScreenControl {
     suspend fun settle()
 }
 
+enum class ScreenAnswer { Yes, No, Unanswered, NotAsked }
+
 fun interface ScreenConsent {
-    suspend fun allows(app: ScreenApp): Boolean
+    suspend fun ask(app: ScreenApp): ScreenAnswer
 }
 
 class ScreenCommands(
@@ -192,7 +194,7 @@ class ScreenCommands(
         return Answer.Ok(Obj(mapOf("path" to Str(written), "width" to Num(picture.width.toDouble()), "height" to Num(picture.height.toDouble()))))
     }
 
-    private fun open(
+    private suspend fun open(
         c: ScreenControl,
         rest: List<String>,
     ): Answer {
@@ -335,7 +337,12 @@ class ScreenCommands(
         action: suspend () -> Boolean,
     ): Answer {
         val app = target() ?: return Answer.Error(missing)
-        if (!consent.allows(app)) return Answer.Denied("the user didn't let you use ${app.label}")
+        when (consent.ask(app)) {
+            ScreenAnswer.Yes -> Unit
+            ScreenAnswer.No -> return Answer.Denied("the user was asked and said no to you using ${app.label}")
+            ScreenAnswer.Unanswered -> return Answer.Denied("the user was asked whether you may use ${app.label} and didn't answer in time; the next try asks again")
+            ScreenAnswer.NotAsked -> return Answer.Denied(OFF)
+        }
         if (c.locked()) return Answer.Error(LOCKED)
         if (target()?.pkg != app.pkg) return Answer.Error(MOVED)
         return if (action()) Answer.Ok(null) else Answer.Error(refused ?: "${app.label} didn't take it")
@@ -354,7 +361,7 @@ class ScreenCommands(
         private val ACTS = setOf("open", "tap", "hold", "scroll", "swipe", "type", "fill", "key", "enter", "back", "home")
         private const val WAIT_S = 10
         private const val WAIT_MAX_S = 120
-        private const val OPEN_USAGE = "screen open <app|link>: an app's name or package, or a link such as https://…, tel:…, geo:…"
+        private const val OPEN_USAGE = "screen open <app|link>: an Android or Linux app's name, package or id, or a link such as https://…, tel:…, geo:…"
         private const val WAIT_USAGE = "screen wait <text> [seconds]: until a node says it, $WAIT_S s unless given, at most $WAIT_MAX_S"
         private val KEY_USAGE = "screen key <key>: one of ${ScreenKey.entries.joinToString(", ") { it.name.lowercase() }}"
         private const val NOTHING = "nothing on the screen to read; is it on and unlocked?"

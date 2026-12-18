@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.core.content.edit
 import dev.omalauncher.ScreenAgent
 import dev.omalauncher.linux.ScreenApp
+import dev.omalauncher.linux.ScreenAnswer
 import dev.omalauncher.linux.ScreenConsent
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
@@ -41,7 +42,7 @@ class AppGrants(
 class ScreenApps(
     context: Context,
 ) : ScreenConsent {
-    enum class Reply { No, Allow, Always }
+    enum class Reply { No, Allow, Always, None }
 
     class Ask(
         val app: ScreenApp,
@@ -53,18 +54,19 @@ class ScreenApps(
     private val grants = AppGrants(prefs.getStringSet(ALWAYS, null).orEmpty(), System::currentTimeMillis)
     private val one = Mutex()
 
-    override suspend fun allows(app: ScreenApp): Boolean =
+    override suspend fun ask(app: ScreenApp): ScreenAnswer =
         one.withLock {
-            if (grants.allowed(app.pkg)) return@withLock true
+            if (grants.allowed(app.pkg)) return@withLock ScreenAnswer.Yes
             val ask = Ask(app)
             val shown = withContext(Dispatchers.Main) { ScreenAgent.ask(ask) }
-            if (!shown) return@withLock false
-            val reply = withTimeoutOrNull(ASK_MS) { ask.reply.await() } ?: Reply.No
+            if (!shown) return@withLock ScreenAnswer.NotAsked
+            val reply = withTimeoutOrNull(ASK_MS) { ask.reply.await() } ?: Reply.None
             withContext(Dispatchers.Main) { ScreenAgent.asked(ask) }
-            if (reply == Reply.No) return@withLock false
+            if (reply == Reply.No) return@withLock ScreenAnswer.No
+            if (reply == Reply.None) return@withLock ScreenAnswer.Unanswered
             grants.allow(app.pkg, forever = reply == Reply.Always)
             if (reply == Reply.Always) prefs.edit { putStringSet(ALWAYS, grants.always.toSet()) }
-            true
+            ScreenAnswer.Yes
         }
 
     fun forget() {
