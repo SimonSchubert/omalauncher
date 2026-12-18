@@ -54,7 +54,7 @@ internal class BuildLimits(
                 "or changing a setting, not for what an `omalauncher` command or a widget already does. List the screen " +
                 "again after each step: ids last only until it changes. Acting in an app asks the user once for each app; " +
                 "when they say no (exit 3), stop and tell them, don't look for another way in. The user turns this on in " +
-                "the launcher's settings (permissions, \"agents use the screen\"); until then every `omalauncher screen` " +
+                "the launcher's settings (permissions, \"screen lock and agents\"); until then every `omalauncher screen` " +
                 "exits 3 and says so.\n"
 
         const val NO_TEXTS =

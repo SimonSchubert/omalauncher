@@ -173,4 +173,8 @@
     <string name="screen_ask_allow">السماح</string>
     <string name="screen_ask_always">دائمًا</string>
     <string name="voice_home_bubble">فقاعة على الشاشة الرئيسية</string>
+    <string name="voice_screen">الشاشة</string>
+    <string name="voice_screen_on">يستطيع الوكيل رؤية الشاشة واستخدامها</string>
+    <string name="voice_screen_off">لا يستطيع الوكيل رؤية الشاشة</string>
+    <string name="voice_screen_why">لا يسمح android للوكيل برؤية الشاشة إلا عبر خدمة إمكانية الوصول. فعّل خدمة omalauncher في القائمة التي تُفتح: عندها يقرأ الوكيل الشاشة، وينقر ويكتب فقط في التطبيقات التي تسمح بها. الخدمة نفسها تقفل الشاشة عند النقر المزدوج</string>
 </resources>

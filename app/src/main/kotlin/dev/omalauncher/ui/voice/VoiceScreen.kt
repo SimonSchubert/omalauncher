@@ -181,6 +181,8 @@ import dev.omalauncher.ui.card
 import dev.omalauncher.ui.home.MicIcon
 import dev.omalauncher.ui.home.VoiceIcon
 import dev.omalauncher.SettingsPage
+import dev.omalauncher.ScreenAgent
+import dev.omalauncher.ui.ScreenAccessRow
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -332,6 +334,9 @@ fun VoiceScreen(
                             },
                         )
                     }
+                }
+                if (ready && ScreenAgent.declared(context) && !ScreenAgent.on) {
+                    Chip("○ " + stringResource(R.string.voice_screen), Palette.accent) { runCatching { context.startActivity(ScreenAgent.settings()) } }
                 }
                 if (ready) Chip((if (session.approveAll) "● " else "○ ") + stringResource(R.string.voice_allow_all), if (session.approveAll) yellow else Palette.muted) { session.approveEverything(!session.approveAll) }
                 if (ready && !session.busy) {
@@ -718,6 +723,12 @@ private fun VoiceSettings(
             Row {
                 Chip(stringResource(R.string.style_on), if (session.homeBubble) Palette.accent else Palette.muted) { session.showHomeBubble(true) }
                 Chip(stringResource(R.string.style_off), if (session.homeBubble) Palette.muted else Palette.accent) { session.showHomeBubble(false) }
+            }
+        }
+
+        if (ScreenAgent.declared(context)) {
+            Setting(stringResource(R.string.voice_screen)) {
+                ScreenAccessRow(stringResource(R.string.voice_screen_on), stringResource(R.string.voice_screen_off), stringResource(R.string.voice_screen_why))
             }
         }
 

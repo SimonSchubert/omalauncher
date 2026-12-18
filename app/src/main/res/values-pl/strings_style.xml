@@ -183,7 +183,7 @@
     <string name="gestures_lock_settings">ustawienia</string>
     <string name="gestures_lock_on">blokada ekranu jest włączona</string>
     <string name="gestures_lock_off">blokada ekranu jest wyłączona</string>
-    <string name="gestures_lock_why">android pozwala launcherowi blokować ekran tylko przez usługę ułatwień dostępu. usługa omalaunchera nie odbiera żadnych zdarzeń i nic nie czyta z ekranu: tylko blokuje. włącz ją na liście, która się otworzy</string>
+    <string name="gestures_lock_why">android pozwala launcherowi blokować ekran tylko przez usługę ułatwień dostępu. usługa omalaunchera pozwala też agentom w linuksie używać ekranu. włącz ją na liście, która się otworzy</string>
     <string name="gestures_lock_restricted">jeśli android mówi, że to ustawienie z ograniczeniami: informacje o aplikacji › ⋮ › zezwól na ustawienia z ograniczeniami, a potem ją włącz</string>
     <string name="gestures_hint">panele to pliki owl, w tym szuflada: edytuj je jak widżety albo utwórz nowy z agentem z menu ekranu głównego. gdy przesunięcie w górę nic nie robi, dotknięcie paska i tak otwiera szufladę</string>
     <!-- Home's error banner, for a panel that doesn't compile. -->

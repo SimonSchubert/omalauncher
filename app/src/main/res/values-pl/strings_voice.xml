@@ -171,4 +171,8 @@
     <string name="screen_ask_allow">zezwól</string>
     <string name="screen_ask_always">zawsze</string>
     <string name="voice_home_bubble">bańka na ekranie głównym</string>
+    <string name="voice_screen">ekran</string>
+    <string name="voice_screen_on">agent widzi ekran i może go używać</string>
+    <string name="voice_screen_off">agent nie widzi ekranu</string>
+    <string name="voice_screen_why">android pozwala agentowi widzieć ekran tylko przez usługę ułatwień dostępu. włącz usługę omalaunchera na liście, która się otworzy: agent będzie wtedy czytać ekran, a stukać i pisać tylko w aplikacjach, na które pozwolisz. ta sama usługa blokuje ekran podwójnym stuknięciem</string>
 </resources>

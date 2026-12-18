@@ -127,4 +127,8 @@
     <string name="screen_ask_allow">izin ver</string>
     <string name="screen_ask_always">her zaman</string>
     <string name="voice_home_bubble">ana ekranda baloncuk</string>
+    <string name="voice_screen">ekran</string>
+    <string name="voice_screen_on">ajan ekranı görebilir ve kullanabilir</string>
+    <string name="voice_screen_off">ajan ekranı göremez</string>
+    <string name="voice_screen_why">android, bir ajanın ekranı yalnızca bir erişilebilirlik hizmetiyle görmesine izin verir. açılan listede omalauncher\'ınkini aç: ajan ekranı okur, yalnızca izin verdiğin uygulamalarda dokunur ve yazar. aynı hizmet çift dokunmayla ekranı kilitler</string>
 </resources>

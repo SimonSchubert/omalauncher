@@ -364,9 +364,10 @@ the other build can't ship, like Play's closed-source update library.
 ## The screen agent
 
 `omalauncher screen` lets agents in Linux see the phone's screen and use it.
-It runs on `ScreenAgent`, an accessibility service only the foss build
-declares; code checks `ScreenAgent.declared(context)`, and the guest's
-AGENTS.md describes the commands only where it is (`BuildLimits.SCREEN`).
+It runs on `ScreenAgent`, the foss build's only accessibility service, which
+also locks the screen for the double-tap gesture; code checks
+`ScreenAgent.declared(context)`, and the guest's AGENTS.md describes the
+commands only where it is (`BuildLimits.SCREEN`).
 
 - `linux/ScreenCommands.kt` parses the words and does the checks, in this
   order: declared, turned on, the phone unlocked, the user's consent. It

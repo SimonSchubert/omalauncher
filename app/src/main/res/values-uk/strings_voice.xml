@@ -129,4 +129,8 @@
     <string name="screen_ask_allow">дозволити</string>
     <string name="screen_ask_always">завжди</string>
     <string name="voice_home_bubble">бульбашка на головному екрані</string>
+    <string name="voice_screen">екран</string>
+    <string name="voice_screen_on">агент бачить екран і може ним користуватися</string>
+    <string name="voice_screen_off">агент не бачить екрана</string>
+    <string name="voice_screen_why">android дозволяє агенту бачити екран лише через службу спеціальних можливостей. увімкніть службу omalauncher у списку, що відкриється: агент читатиме екран, а торкатиметься й друкуватиме лише в дозволених вами застосунках. ця ж служба блокує екран подвійним торканням</string>
 </resources>

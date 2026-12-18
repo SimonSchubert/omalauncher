@@ -104,8 +104,8 @@ usage: omalauncher location       {lat, lon, accuracy (metres), time}, approxima
                                   acting in an app (tap, hold, scroll, swipe,
                                   type, fill, key) asks the user once for each
                                   app; all of screen needs the launcher from
-                                  GitHub or F-Droid, with "agents use the
-                                  screen" on in its settings (permissions).
+                                  GitHub or F-Droid, with "screen lock and
+                                  agents" on in its settings (permissions).
                                   Each prints nothing once the screen has
                                   settled
        omalauncher-sync call <request>...

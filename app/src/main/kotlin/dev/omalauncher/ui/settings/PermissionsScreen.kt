@@ -27,7 +27,6 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import dev.omalauncher.net.LocalNetwork
 import dev.omalauncher.R
 import dev.omalauncher.ScreenAgent
-import dev.omalauncher.system.ScreenLock
 import dev.omalauncher.Runtime
 import dev.omalauncher.system.declares
 import dev.omalauncher.system.hasPermission
@@ -164,18 +163,6 @@ fun PermissionsScreen(
                         R.string.permissions_screen_agent,
                         stringResource(R.string.permissions_screen_agent_uses),
                         ScreenAgent.on,
-                        accessibility,
-                        accessibility,
-                    )
-                } else {
-                    null
-                },
-                if (runtime.gestures.canLock) {
-                    val accessibility: () -> Unit = { runCatching { context.startActivity(ScreenLock.settings()) } }
-                    Permission(
-                        R.string.permissions_screen_lock,
-                        stringResource(R.string.permissions_screen_lock_uses),
-                        ScreenLock.on,
                         accessibility,
                         accessibility,
                     )

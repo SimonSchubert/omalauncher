@@ -179,7 +179,7 @@
     <string name="gestures_lock_settings">تنظیمات</string>
     <string name="gestures_lock_on">قفل صفحه روشن است</string>
     <string name="gestures_lock_off">قفل صفحه خاموش است</string>
-    <string name="gestures_lock_why">android فقط از طریق سرویس دسترس‌پذیری به لانچر اجازه قفل صفحه می‌دهد. سرویس omalauncher هیچ رویدادی دریافت نمی‌کند و چیزی از صفحه نمی‌خواند: فقط قفل می‌کند. آن را در فهرستی که باز می‌شود روشن کنید</string>
+    <string name="gestures_lock_why">android فقط از طریق سرویس دسترس‌پذیری به لانچر اجازه قفل صفحه می‌دهد. سرویس omalauncher به عامل‌های لینوکس هم اجازه می‌دهد از صفحه استفاده کنند. آن را در فهرستی که باز می‌شود روشن کنید</string>
     <string name="gestures_lock_restricted">اگر android گفت تنظیم محدودشده است: اطلاعات برنامه › ⋮ › اجازه دادن به تنظیمات محدودشده، سپس روشنش کنید</string>
     <string name="gestures_hint">پنل‌ها فایل owl هستند و کشو هم یکی از آن‌هاست: مثل ابزارک ویرایششان کنید، یا از منوی صفحه اصلی با عاملتان یکی بسازید. اگر برای تند کشیدن به بالا «هیچ‌چیز» انتخاب شود، ضربه زدن روی نوار همچنان کشو را باز می‌کند</string>
     <!-- Home's error banner, for a panel that doesn't compile. -->

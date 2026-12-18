@@ -129,4 +129,8 @@
     <string name="screen_ask_allow">разрешить</string>
     <string name="screen_ask_always">всегда</string>
     <string name="voice_home_bubble">пузырь на главном экране</string>
+    <string name="voice_screen">экран</string>
+    <string name="voice_screen_on">агент видит экран и может им пользоваться</string>
+    <string name="voice_screen_off">агент не видит экран</string>
+    <string name="voice_screen_why">android позволяет агенту видеть экран только через службу специальных возможностей. включите службу omalauncher в открывшемся списке: агент будет читать экран, а нажимать и печатать только в разрешённых вами приложениях. эта же служба блокирует экран двойным касанием</string>
 </resources>

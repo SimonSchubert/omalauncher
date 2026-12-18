@@ -167,6 +167,9 @@ class ScreenAgent : AccessibilityService() {
             connected?.close(ask)
         }
 
+        @MainThread
+        fun lock(): Boolean = connected?.performGlobalAction(GLOBAL_ACTION_LOCK_SCREEN) == true
+
         fun settings(): Intent = Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
 
         private const val ASIDE_MS = 600L

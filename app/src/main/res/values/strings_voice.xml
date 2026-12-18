@@ -169,4 +169,8 @@
     <string name="screen_ask_allow">allow</string>
     <string name="screen_ask_always">always</string>
     <string name="voice_home_bubble">bubble on home</string>
+    <string name="voice_screen">screen</string>
+    <string name="voice_screen_on">the agent can see and use the screen</string>
+    <string name="voice_screen_off">the agent can\'t see the screen</string>
+    <string name="voice_screen_why">android lets an agent see the screen only through an accessibility service. turn on omalauncher\'s in the list that opens: the agent then reads the screen, and taps and types only in apps you allow. the same service locks the screen on double tap</string>
 </resources>

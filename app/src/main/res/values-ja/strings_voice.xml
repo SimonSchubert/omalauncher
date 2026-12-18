@@ -126,4 +126,8 @@
     <string name="screen_ask_allow">許可</string>
     <string name="screen_ask_always">常に許可</string>
     <string name="voice_home_bubble">ホームにバブル</string>
+    <string name="voice_screen">画面</string>
+    <string name="voice_screen_on">エージェントは画面を見て操作できます</string>
+    <string name="voice_screen_off">エージェントは画面を見られません</string>
+    <string name="voice_screen_why">android ではエージェントが画面を見るにはユーザー補助サービスが必要です。開いた一覧で omalauncher のサービスをオンにしてください。エージェントは画面を読み取り、許可したアプリでのみタップや入力をします。同じサービスがダブルタップで画面をロックします</string>
 </resources>

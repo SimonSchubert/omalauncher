@@ -139,7 +139,7 @@
     <string name="gestures_lock_settings">beállítások</string>
     <string name="gestures_lock_on">a képernyő lezárása be van kapcsolva</string>
     <string name="gestures_lock_off">a képernyő lezárása ki van kapcsolva</string>
-    <string name="gestures_lock_why">az android csak kisegítő szolgáltatáson keresztül engedi, hogy egy launcher lezárja a képernyőt. az omalauncheré nem lát eseményeket, és semmit sem olvas a képernyőről: csak lezár. kapcsolja be a megnyíló listában</string>
+    <string name="gestures_lock_why">az android csak kisegítő szolgáltatáson keresztül engedi, hogy egy launcher lezárja a képernyőt. az omalauncheré a linuxos ügynököknek is engedi használni a képernyőt. kapcsolja be a megnyíló listában</string>
     <string name="gestures_lock_restricted">ha az android szerint ez korlátozott beállítás: alkalmazásinfó › ⋮ › korlátozott beállítások engedélyezése, majd kapcsolja be</string>
     <string name="gestures_hint">a panelek owl-fájlok, a fiók is az: szerkessze őket úgy, mint a widgeteket, vagy készítsen egyet az ügynökével a kezdőképernyő menüjéből. ha a felfelé csúsztatáshoz semmi sem tartozik, a sávra koppintva akkor is megnyílik a fiók</string>
     <string name="gestures_stock_drawer">a gyári fiók</string>

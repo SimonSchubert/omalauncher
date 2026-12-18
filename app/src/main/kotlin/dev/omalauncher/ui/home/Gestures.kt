@@ -6,9 +6,7 @@ import android.content.Context
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.draggable
 import androidx.compose.foundation.gestures.rememberDraggableState
-import android.os.Build
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
@@ -28,9 +26,9 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.stringResource
 import androidx.core.content.edit
+import dev.omalauncher.ScreenAgent
 import dev.omalauncher.storage.LauncherData
-import dev.omalauncher.system.ScreenLock
-import dev.omalauncher.ui.RestrictedSettings
+import dev.omalauncher.ui.ScreenAccessRow
 import dev.omalauncher.R
 import dev.omalauncher.Runtime
 import dev.omalauncher.theme.Style
@@ -73,7 +71,7 @@ class Gestures(
         get() = LauncherStyle.style[Style.DOUBLE_TAP]
         set(choice) = style.update { it.with(Style.DOUBLE_TAP, choice) }
 
-    val canLock: Boolean get() = ScreenLock.declared(context)
+    val canLock: Boolean get() = ScreenAgent.declared(context)
 
     fun forget(panel: String) {
         if (swipeUp == panel) swipeUp = Style.SWIPE_UP.default
@@ -121,7 +119,7 @@ internal fun Runtime.doubleTapAction(
     val choice = gestures.doubleTap
     return when {
         choice == Gestures.NONE -> null
-        choice == Gestures.LOCK -> if (gestures.canLock) ({ if (!ScreenLock.lock()) onLockOff() }) else null
+        choice == Gestures.LOCK -> if (gestures.canLock) ({ if (!ScreenAgent.lock()) onLockOff() }) else null
         else -> ({ panelOf(choice)?.let(state::openPull) })
     }
 }
@@ -277,7 +275,14 @@ fun GesturesScreen(
         Spacer(Modifier.height(8.dp))
         val lock = if (gestures.canLock) listOf(Gestures.LOCK to stringResource(R.string.gestures_lock)) else emptyList()
         GestureRow(stringResource(R.string.gestures_double_tap), listOf(nothing) + lock + panels, gestures.doubleTap) { gestures.doubleTap = it }
-        if (gestures.doubleTap == Gestures.LOCK && gestures.canLock) ScreenLockRow(gestures.context)
+        if (gestures.doubleTap == Gestures.LOCK && gestures.canLock) {
+            ScreenAccessRow(
+                stringResource(R.string.gestures_lock_on),
+                stringResource(R.string.gestures_lock_off),
+                stringResource(R.string.gestures_lock_why),
+                Modifier.padding(start = 6.dp, top = 2.dp),
+            )
+        }
         EditPanel(runtime, gestures.doubleTap, onAgent, onShare)
         Spacer(Modifier.height(8.dp))
         BracketAction(stringResource(R.string.gestures_store), Palette.accent, Modifier.padding(start = 6.dp), onStore)
@@ -286,41 +291,6 @@ fun GesturesScreen(
             Modifier.padding(top = 12.dp, start = 14.dp, end = 14.dp),
             style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small),
         )
-    }
-}
-
-@Composable
-private fun ScreenLockRow(context: Context) {
-    val on = ScreenLock.on
-    val restricted = !on && RestrictedSettings.blocksAccessibility(Build.VERSION.SDK_INT, RestrictedSettings.source(context))
-    Column(Modifier.padding(start = 6.dp, top = 2.dp).fillMaxWidth()) {
-        Row(
-            Modifier
-                .fillMaxWidth()
-                .clickable { runCatching { context.startActivity(ScreenLock.settings()) } }
-                .padding(horizontal = 8.dp, vertical = 6.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            BasicText(
-                "[ ${stringResource(if (on) R.string.gestures_lock_settings else R.string.gestures_lock_allow)} ]",
-                Modifier.padding(end = 8.dp),
-                style = Mono.copy(color = if (on) Palette.muted else Palette.accent),
-            )
-            BasicText(
-                stringResource(if (on) R.string.gestures_lock_on else R.string.gestures_lock_off),
-                style = Mono.copy(color = if (on) Palette.green else Palette.muted, fontSize = TextSize.Small),
-            )
-        }
-        if (!on) {
-            val notes = listOf(R.string.gestures_lock_why) + if (restricted) listOf(R.string.gestures_lock_restricted) else emptyList()
-            for (note in notes) {
-                BasicText(
-                    stringResource(note),
-                    Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                    style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small),
-                )
-            }
-        }
     }
 }
 
