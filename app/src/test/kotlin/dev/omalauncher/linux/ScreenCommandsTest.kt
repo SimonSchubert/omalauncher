@@ -289,6 +289,18 @@ class ScreenCommandsTest {
         assertEquals("error: nothing on the screen says \"Call\"", run("tap", "Call"))
     }
 
+    @Test fun aFieldIsListedAndFoundByItsLabel() {
+        screen.extra = listOf(ScreenNode("EditText", "Ada", "", "", listOf(0, 0, 10, 10), edit = true, label = "Name"), ScreenNode("TextView", "Name", "", "", listOf(0, 0, 10, 10)))
+        assertTrue(run().contains("\"text\":\"Ada\",\"label\":\"Name\""))
+        assertEquals("ok", run("tap", "name"))
+        assertEquals(listOf("tap 2"), screen.done)
+    }
+
+    @Test fun aNodeSaysItsStateAndThatItsDisabled() {
+        screen.extra = listOf(ScreenNode("Button", "Buy", "", "", listOf(0, 0, 10, 10), state = "sold out", disabled = true))
+        assertTrue(run().contains("\"text\":\"Buy\",\"state\":\"sold out\",\"bounds\":[0,0,10,10],\"disabled\":true}"))
+    }
+
     @Test fun aNumberIsAnIdUnlessCalledText() {
         screen.extra = listOf(ScreenNode("Button", "0", "", "", listOf(0, 0, 10, 10), click = true))
         assertEquals("ok", run("tap", "0"))

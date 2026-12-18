@@ -2,6 +2,7 @@ package dev.omalauncher.system
 
 import android.accessibilityservice.AccessibilityService
 import android.graphics.Rect
+import android.os.Build
 import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityWindowInfo
 import dev.omalauncher.linux.ScreenApp
@@ -70,15 +71,17 @@ internal class ScreenReader(
     }
 
     private fun describe(n: AccessibilityNodeInfo): ScreenNode? {
-        val text = n.text?.toString().orEmpty().trim()
+        val text = if (n.isShowingHintText) "" else n.text?.toString().orEmpty().trim()
+        val label = labels(n).ifEmpty { n.hintText?.toString().orEmpty().trim() }.ifEmpty { if (n.isEditable && text.isEmpty()) inner(n) else "" }
+        val state = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) n.stateDescription?.toString().orEmpty().trim() else ""
         val desc = n.contentDescription?.toString().orEmpty().trim()
         val acts = n.isClickable || n.isLongClickable || n.isEditable || n.isScrollable || n.isCheckable
-        if (text.isEmpty() && desc.isEmpty() && !acts) return null
-        val shown = text.ifEmpty { if (desc.isEmpty()) inner(n) else "" }
+        if (text.isEmpty() && desc.isEmpty() && label.isEmpty() && !acts) return null
+        val shown = text.ifEmpty { if (desc.isEmpty() && !n.isEditable) inner(n) else "" }
         val r = Rect().also { n.getBoundsInScreen(it) }
         return ScreenNode(
             role = n.className?.toString().orEmpty().substringAfterLast('.'),
-            text = shown.take(MAX_TEXT),
+            text = shown.take(if (n.isEditable) MAX_FIELD else MAX_TEXT),
             desc = desc.take(MAX_TEXT),
             res = n.viewIdResourceName.orEmpty().substringAfter(":id/"),
             bounds = listOf(r.left, r.top, r.right, r.bottom),
@@ -88,14 +91,28 @@ internal class ScreenReader(
             checked = if (n.isCheckable) n.isChecked else null,
             selected = n.isSelected,
             focused = n.isFocused,
+            label = label.take(MAX_TEXT),
+            state = state.take(MAX_TEXT),
+            disabled = !n.isEnabled,
         )
     }
 
-    private fun inner(n: AccessibilityNodeInfo): String {
+    private fun labels(n: AccessibilityNodeInfo): String {
+        val newer = Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA
+        val own = if (newer) n.supplementalDescription?.toString().orEmpty().trim() else ""
+        if (own.isNotEmpty()) return own
+        val by = if (newer) n.labeledByList else listOfNotNull(n.labeledBy)
+        return by.joinToString(" ") { (it.text ?: it.contentDescription)?.toString()?.trim().orEmpty().ifEmpty { inner(it, fields = false) } }.trim()
+    }
+
+    private fun inner(
+        n: AccessibilityNodeInfo,
+        fields: Boolean = true,
+    ): String {
         val words = ArrayList<String>()
 
         fun walk(c: AccessibilityNodeInfo) {
-            if (words.sumOf { it.length } > MAX_TEXT) return
+            if (words.sumOf { it.length } > MAX_TEXT || !fields && c.isEditable) return
             (c.text ?: c.contentDescription)?.toString()?.trim()?.takeIf { it.isNotEmpty() }?.let(words::add)
             for (i in 0 until c.childCount) c.getChild(i)?.let(::walk)
         }
@@ -157,6 +174,7 @@ internal class ScreenReader(
         const val MAX_NODES = 500
         const val MAX_SEEN = 2_000
         const val MAX_TEXT = 200
+        const val MAX_FIELD = 4_000
         const val TRIES = 10
         const val AGAIN_MS = 100L
         const val FOCUS_AGAIN_MS = 150L

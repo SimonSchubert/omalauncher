@@ -892,6 +892,7 @@ class NativeTerminalView(
         super.onInitializeAccessibilityNodeInfo(info)
         info.className = EditText::class.java.name
         info.isEditable = true
+        info.text = cells.text()
     }
 
     override fun performClick(): Boolean {

@@ -66,9 +66,10 @@ usage: omalauncher location       {lat, lon, accuracy (metres), time}, approxima
                                   them; the user confirms there, not you
        omalauncher screen         what's on the screen now: {app, label, width,
                                   height, keyboard, nodes: [{id, role, text,
-                                  desc, res, bounds: [left, top, right, bottom],
-                                  click, edit, scroll, checked, selected,
-                                  focused}]}
+                                  desc, label, state, res, bounds: [left, top,
+                                  right, bottom], click, edit, scroll, checked,
+                                  selected, focused, disabled}]}; label is what a
+                                  field is called, text what's in it
        omalauncher screen shot [file]
                                   a PNG of the screen (in /tmp unless given):
                                   {path, width, height}

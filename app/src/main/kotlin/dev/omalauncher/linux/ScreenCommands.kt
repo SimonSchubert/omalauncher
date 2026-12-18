@@ -28,7 +28,12 @@ data class ScreenNode(
     val checked: Boolean? = null,
     val selected: Boolean = false,
     val focused: Boolean = false,
-)
+    val label: String = "",
+    val state: String = "",
+    val disabled: Boolean = false,
+) {
+    val said: List<String> get() = listOf(text, desc, label).filter { it.isNotEmpty() }
+}
 
 data class ScreenView(
     val app: ScreenApp,
@@ -57,6 +62,8 @@ internal fun ScreenNode.json(id: Int): Value =
             put("role", Str(role))
             if (text.isNotEmpty()) put("text", Str(text))
             if (desc.isNotEmpty() && desc != text) put("desc", Str(desc))
+            if (label.isNotEmpty() && label != text && label != desc) put("label", Str(label))
+            if (state.isNotEmpty()) put("state", Str(state))
             if (res.isNotEmpty()) put("res", Str(res))
             put("bounds", Lst(bounds.map { Num(it.toDouble()) }))
             if (click) put("click", bool(true))
@@ -65,6 +72,7 @@ internal fun ScreenNode.json(id: Int): Value =
             checked?.let { put("checked", bool(it)) }
             if (selected) put("selected", bool(true))
             if (focused) put("focused", bool(true))
+            if (disabled) put("disabled", bool(true))
         },
     )
 
@@ -268,17 +276,17 @@ class ScreenCommands(
     ): Found {
         val want = text.trim()
         val nodes = view.nodes.withIndex()
-        var hits = nodes.filter { (_, n) -> n.text.equals(want, true) || n.desc.equals(want, true) }
+        var hits = nodes.filter { (_, n) -> n.said.any { it.equals(want, true) } }
         if (hits.isEmpty()) {
-            hits = nodes.filter { (_, n) -> n.text.contains(want, true) || n.desc.contains(want, true) }
+            hits = nodes.filter { (_, n) -> n.said.any { it.contains(want, true) } }
             hits.filterNot { it.value.scroll }.takeIf { it.isNotEmpty() }?.let { hits = it }
-            hits = hits.sortedBy { minOf(it.value.text.length.takeIf { l -> l > 0 } ?: Int.MAX_VALUE, it.value.desc.length.takeIf { l -> l > 0 } ?: Int.MAX_VALUE) }
+            hits = hits.sortedBy { hit -> hit.value.said.minOf { it.length } }
         }
         if (clickable && hits.size > 1) hits.filter { it.value.click || it.value.edit }.takeIf { it.isNotEmpty() }?.let { hits = it }
         return when (hits.size) {
             0 -> Found.None
             1 -> Found.One(hits[0].index)
-            else -> Found.Many(hits.map { it.index }, hits.take(MAX_LISTED).joinToString(", ") { (i, n) -> "$i \"${n.text.ifEmpty { n.desc }.take(40)}\"" })
+            else -> Found.Many(hits.map { it.index }, hits.take(MAX_LISTED).joinToString(", ") { (i, n) -> "$i \"${n.said.first().take(40)}\"" })
         }
     }
 
