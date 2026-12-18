@@ -1,6 +1,7 @@
 package dev.omalauncher.linux
 
 import dev.omalauncher.linux.PhoneBridge.Answer
+import dev.omalauncher.widgets.lang.Json
 import dev.omalauncher.widgets.lang.Lst
 import dev.omalauncher.widgets.lang.Num
 import dev.omalauncher.widgets.lang.Obj
@@ -31,9 +32,19 @@ data class ScreenNode(
     val label: String = "",
     val state: String = "",
     val disabled: Boolean = false,
+    val range: ScreenRange? = null,
+    val parent: Int? = null,
 ) {
     val said: List<String> get() = listOf(text, desc, label).filter { it.isNotEmpty() }
+
+    val plain: Boolean get() = !click && !edit && !scroll && checked == null && !selected && !focused && !disabled && state.isEmpty() && range == null
 }
+
+data class ScreenRange(
+    val min: Float,
+    val max: Float,
+    val now: Float,
+)
 
 data class ScreenView(
     val app: ScreenApp,
@@ -41,8 +52,20 @@ data class ScreenView(
     val height: Int,
     val keyboard: Boolean,
     val nodes: List<ScreenNode>,
+    val cut: Boolean = false,
 ) {
-    fun json(): Value =
+    private fun repeatsItsRow(node: ScreenNode): Boolean {
+        if (!node.plain) return false
+        val rows = generateSequence(node.parent) { nodes[it].parent }.map { nodes[it] }
+        return rows.any { row -> row.click && node.said.all { it in row.text || it in row.desc } }
+    }
+
+    fun json(): String {
+        val lines = nodes.withIndex().filterNot { repeatsItsRow(it.value) }.mapNotNull { (i, n) -> Json.write(n.json(i)) }
+        return Json.write(head()).orEmpty().removeSuffix("}") + ",\"nodes\":[\n" + lines.joinToString(",\n") + "\n]}"
+    }
+
+    private fun head(): Value =
         Obj(
             mapOf(
                 "app" to Str(app.pkg),
@@ -50,8 +73,7 @@ data class ScreenView(
                 "width" to Num(width.toDouble()),
                 "height" to Num(height.toDouble()),
                 "keyboard" to bool(keyboard),
-                "nodes" to Lst(nodes.mapIndexed { i, n -> n.json(i) }),
-            ),
+            ) + if (cut) mapOf("cut" to bool(true)) else emptyMap(),
         )
 }
 
@@ -73,12 +95,15 @@ internal fun ScreenNode.json(id: Int): Value =
             if (selected) put("selected", bool(true))
             if (focused) put("focused", bool(true))
             if (disabled) put("disabled", bool(true))
+            range?.let { r -> put("range", Lst(listOf(r.min, r.max, r.now).map { Num(it.toDouble()) })) }
         },
     )
 
 enum class ScrollWay { Up, Down, Left, Right }
 
-enum class ScreenKey { Enter, Tab, Backspace, Delete, Escape, Space, Up, Down, Left, Right, Home, End, PageUp, PageDown }
+enum class ScreenKey { Enter, Tab, Backspace, Delete, Escape, Space, Up, Down, Left, Right, Home, End, PageUp, PageDown, SelectAll, Copy, Cut, Paste }
+
+enum class ScreenPlace { Back, Home, Recents, Notifications, Quick }
 
 class ScreenShot(
     val png: ByteArray,
@@ -141,9 +166,18 @@ interface ScreenControl {
 
     fun key(key: ScreenKey): Boolean?
 
-    fun back(): Boolean
+    suspend fun zoom(
+        into: Boolean,
+        x: Int,
+        y: Int,
+    ): Boolean
 
-    fun home(): Boolean
+    fun set(
+        id: Int,
+        value: Float,
+    ): Boolean
+
+    fun go(place: ScreenPlace): Boolean
 
     suspend fun settle()
 }
@@ -175,7 +209,7 @@ class ScreenCommands(
         c.aside()
         val rest = args.drop(1)
         return when (word) {
-            "dump" -> if (rest.isNotEmpty()) Answer.Usage("screen dump: no arguments") else c.read()?.let { Answer.Ok(it.json()) } ?: Answer.Error(unread(c))
+            "dump" -> if (rest.isNotEmpty()) Answer.Usage("screen dump: no arguments") else dump(c)
             "shot" -> shot(c, rest)
             "open" -> open(c, rest)
             "tap" -> press(c, rest, "tap", { c.tap(it) }) { x, y -> c.tap(x, y) }
@@ -187,10 +221,15 @@ class ScreenCommands(
             "key" -> key(c, rest)
             "enter" -> key(c, listOf("enter") + rest)
             "wait" -> wait(c, rest)
-            "back" -> global(rest) { c.back() }
-            "home" -> global(rest) { c.home() }
-            else -> Answer.Usage("screen: $word")
+            "zoom" -> zoom(c, rest)
+            "set" -> set(c, rest)
+            else -> global(rest) { c.go(ScreenPlace.entries.first { it.name.lowercase() == word }) }
         }.also { if (word in ACTS && it is Answer.Ok) c.settle() }
+    }
+
+    private suspend fun dump(c: ScreenControl): Answer {
+        val view = c.read() ?: return Answer.Error(unread(c))
+        return if (view.nodes.isEmpty()) Answer.Error("${view.app.label} $BLANK") else Answer.OkJson(view.json())
     }
 
     private suspend fun shot(
@@ -226,16 +265,49 @@ class ScreenCommands(
             val (x, y) = rest.map { it.toIntOrNull()?.takeIf { n -> n >= 0 } ?: return Answer.Usage(usage) }
             return act(c, { c.appAt(x, y) }, c.hidden()?.let(::withheld) ?: "nothing at $x,$y") { onPoint(x, y) }
         }
-        val named = rest.last()
-        if (rest.size > 2 || named.isBlank()) return Answer.Usage(usage)
+        if (rest.size > 2) return Answer.Usage(usage)
+        return onNamed(c, rest.last(), labelled, word, usage, onNode)
+    }
+
+    private suspend fun onNamed(
+        c: ScreenControl,
+        named: String,
+        labelled: Boolean,
+        word: String,
+        usage: String,
+        action: suspend (Int) -> Boolean,
+        refused: String? = null,
+        among: (ScreenNode) -> Boolean = { true },
+    ): Answer {
+        if (named.isBlank()) return Answer.Usage(usage)
         val id =
             named.takeUnless { labelled }?.toIntOrNull()?.let { it.takeIf { n -> n >= 0 } ?: return Answer.Usage(usage) }
-                ?: when (val found = find(c.read() ?: return Answer.Error(unread(c)), named, clickable = true)) {
+                ?: when (val found = find(c.read() ?: return Answer.Error(unread(c)), named, clickable = true, among)) {
                     is Found.One -> found.id
                     is Found.Many -> return Answer.Error("several nodes say \"$named\": ${found.list}; $word one by its id")
                     Found.None -> return Answer.Error("nothing on the screen says \"$named\"")
                 }
-        return act(c, { c.nodeApp(id) }, STALE) { onNode(id) }
+        return act(c, { c.nodeApp(id) }, STALE, refused) { action(id) }
+    }
+
+    private suspend fun set(
+        c: ScreenControl,
+        rest: List<String>,
+    ): Answer {
+        val value = rest.getOrNull(1)?.toFloatOrNull()?.takeIf { it.isFinite() }
+        if (rest.size != 2 || value == null) return Answer.Usage(SET_USAGE)
+        return onNamed(c, rest[0], labelled = false, "set", SET_USAGE, { c.set(it, value) }, "that's no slider that can be set; a node with a range is", among = { it.range != null })
+    }
+
+    private suspend fun zoom(
+        c: ScreenControl,
+        rest: List<String>,
+    ): Answer {
+        val into = listOf("out", "in").indexOf(rest.firstOrNull()).takeIf { it >= 0 } ?: return Answer.Usage(ZOOM_USAGE)
+        if (rest.size != 1 && rest.size != 3) return Answer.Usage(ZOOM_USAGE)
+        val at = rest.drop(1).map { it.toIntOrNull()?.takeIf { n -> n >= 0 } ?: return Answer.Usage(ZOOM_USAGE) }
+        val (x, y) = at.ifEmpty { (c.read() ?: return Answer.Error(unread(c))).let { listOf(it.width / 2, it.height / 2) } }
+        return act(c, { c.appAt(x, y) }, "nothing at $x,$y") { c.zoom(into == 1, x, y) }
     }
 
     private suspend fun wait(
@@ -249,8 +321,7 @@ class ScreenCommands(
             if (c.locked()) return Answer.Error(LOCKED)
             val view = c.read()
             if (view != null) {
-                val found = find(view, rest[0], clickable = false)
-                val id = (found as? Found.One)?.id ?: (found as? Found.Many)?.ids?.first()
+                val id = find(view, rest[0], clickable = false).first
                 if (id != null) return Answer.Ok(view.nodes[id].json(id))
             }
             if (now() >= until) return Answer.Error(c.hidden()?.takeIf { view == null }?.let(::withheld) ?: "nothing said \"${rest[0]}\" within $seconds s")
@@ -263,6 +334,8 @@ class ScreenCommands(
     private fun withheld(title: String) =
         "the window in front${if (title.isEmpty()) "" else " (\"$title\")"} keeps its contents from agents, as Android's permission dialogs do; " +
             "only the user can answer it, so ask them"
+
+    private val Found.first: Int? get() = (this as? Found.One)?.id ?: (this as? Found.Many)?.ids?.first()
 
     private sealed interface Found {
         data object None : Found
@@ -281,9 +354,10 @@ class ScreenCommands(
         view: ScreenView,
         text: String,
         clickable: Boolean,
+        among: (ScreenNode) -> Boolean = { true },
     ): Found {
         val want = text.trim()
-        val nodes = view.nodes.withIndex()
+        val nodes = view.nodes.withIndex().filter { among(it.value) }
         var hits = nodes.filter { (_, n) -> n.said.any { it.equals(want, true) } }
         if (hits.isEmpty()) {
             hits = nodes.filter { (_, n) -> n.said.any { it.contains(want, true) } }
@@ -302,11 +376,32 @@ class ScreenCommands(
         c: ScreenControl,
         rest: List<String>,
     ): Answer {
+        if (rest.firstOrNull() == "to") return scrollTo(c, rest.drop(1))
         val way = ScrollWay.entries.firstOrNull { it.name.lowercase() == rest.firstOrNull() } ?: return Answer.Usage(SCROLL_USAGE)
         if (rest.size > 2) return Answer.Usage(SCROLL_USAGE)
         val id = rest.getOrNull(1)?.let { it.toIntOrNull()?.takeIf { n -> n >= 0 } ?: return Answer.Usage(SCROLL_USAGE) }
         val missing = if (id == null) "nothing on the screen scrolls" else "node $id doesn't scroll, nor anything around it; ${STALE.substringAfter("; ")}"
         return act(c, { c.scrollApp(id) }, missing, "it doesn't scroll further ${way.name.lowercase()}") { c.scroll(id, way) }
+    }
+
+    private suspend fun scrollTo(
+        c: ScreenControl,
+        rest: List<String>,
+    ): Answer {
+        val text = rest.singleOrNull()?.takeIf { it.isNotBlank() } ?: return Answer.Usage(SCROLL_USAGE)
+        for (way in listOf(ScrollWay.Down, ScrollWay.Up)) {
+            var unchanged = 0
+            for (turn in 1..SCROLLS_MAX) {
+                val view = c.read() ?: return Answer.Error(unread(c))
+                find(view, text, clickable = false).first?.let { return Answer.Ok(view.nodes[it].json(it)) }
+                val moved = scroll(c, listOf(way.name.lowercase()))
+                if (moved is Answer.Denied || c.locked()) return moved
+                c.settle()
+                unchanged = if (c.read()?.nodes == view.nodes) unchanged + 1 else 0
+                if (moved !is Answer.Ok || unchanged == UNCHANGED_MAX) break
+            }
+        }
+        return Answer.Error("nothing says \"$text\", from the list's top to its end")
     }
 
     private suspend fun swipe(
@@ -375,8 +470,9 @@ class ScreenCommands(
     }
 
     companion object {
-        val WORDS = listOf("dump", "shot", "open", "tap", "hold", "scroll", "swipe", "type", "fill", "key", "enter", "wait", "back", "home")
-        private val ACTS = setOf("open", "tap", "hold", "scroll", "swipe", "type", "fill", "key", "enter", "back", "home")
+        private val PLACES = ScreenPlace.entries.map { it.name.lowercase() }
+        val WORDS = listOf("dump", "shot", "open", "tap", "hold", "scroll", "swipe", "zoom", "set", "type", "fill", "key", "enter", "wait") + PLACES
+        private val ACTS = WORDS - setOf("dump", "shot", "wait")
         private const val WAIT_S = 10
         private const val WAIT_MAX_S = 120
         private const val OPEN_USAGE = "screen open <app|link>: an Android or Linux app's name, package or id, or a link such as https://…, tel:…, geo:…"
@@ -385,7 +481,11 @@ class ScreenCommands(
         private const val NOTHING = "nothing on the screen to read; is it on and unlocked?"
         private const val WAIT_STEP_MS = 500L
         private const val MAX_LISTED = 6
-        private const val SCROLL_USAGE = "screen scroll up|down|left|right [id]: the list a node of the last dump is in, or the screen's biggest"
+        private const val SCROLL_USAGE = "screen scroll up|down|left|right [id] | to <text>: the list a node of the last dump is in, or the screen's biggest; to looks for a text, down to the end and then up"
+        private const val SCROLLS_MAX = 25
+        private const val UNCHANGED_MAX = 6
+        private const val SET_USAGE = "screen set <id|text> <value>: moves a slider, to a value in its range"
+        private const val ZOOM_USAGE = "screen zoom in|out [<x> <y>]: two fingers around a point in pixels, or the middle of the screen"
         private const val SWIPE_USAGE = "screen swipe <x1> <y1> <x2> <y2> [ms]: a finger from one point to the other, in pixels"
         private const val SWIPE_MS = 300L
         private const val SWIPE_MIN_MS = 50L
@@ -396,6 +496,9 @@ class ScreenCommands(
             "the user hasn't let the launcher use the screen; they turn it on in the launcher's settings (permissions), " +
                 "an accessibility service"
         const val LOCKED = "the phone is locked or its screen is off; the screen commands work only while the user has it unlocked"
+        private const val BLANK =
+            "lists nothing in the window in front; `omalauncher screen shot` shows it. A game or a drawing takes taps at points; " +
+                "a dialog that ignores them is kept from agents by its app, so ask the user to answer it"
         private const val STALE = "no such node on the screen any more; run `omalauncher screen` again for fresh ids"
         private const val MOVED = "the screen changed while the user was asked; list it again and retry"
         private const val NO_FIELD = "no text field has the focus; tap one first"

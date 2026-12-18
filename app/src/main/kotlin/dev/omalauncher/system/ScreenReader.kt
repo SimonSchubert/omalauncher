@@ -7,6 +7,7 @@ import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityWindowInfo
 import dev.omalauncher.linux.ScreenApp
 import dev.omalauncher.linux.ScreenNode
+import dev.omalauncher.linux.ScreenRange
 import dev.omalauncher.linux.ScreenView
 import kotlinx.coroutines.delay
 
@@ -17,11 +18,24 @@ internal class ScreenReader(
 
     private val windows get() = runCatching { service.windows }.getOrNull().orEmpty()
 
-    fun topApp(): String? =
-        windows
-            .filter { it.type == AccessibilityWindowInfo.TYPE_APPLICATION }
-            .sortedByDescending { it.layer }
-            .firstNotNullOfOrNull { it.root?.packageName?.toString() }
+    fun showsApp(): Boolean = windows.any { it.type == AccessibilityWindowInfo.TYPE_APPLICATION }
+
+    private fun place(): Rect? = appWindow()?.first?.let { window -> Rect().also { window.getBoundsInScreen(it) } }
+
+    private fun onDisplay(at: Rect): Boolean {
+        val metrics = service.resources.displayMetrics
+        return at.left >= 0 && at.top >= 0 && at.right <= metrics.widthPixels && at.bottom <= metrics.heightPixels
+    }
+
+    suspend fun still() {
+        var at = place()
+        repeat(STILL_TRIES) {
+            delay(STILL_MS)
+            val now = place()
+            if (now != null && now == at && onDisplay(now)) return
+            at = now
+        }
+    }
 
     fun appWindow(): Pair<AccessibilityWindowInfo, AccessibilityNodeInfo>? {
         val shown = windows.filter { it.type == AccessibilityWindowInfo.TYPE_APPLICATION || it.type == AccessibilityWindowInfo.TYPE_SYSTEM }
@@ -42,34 +56,48 @@ internal class ScreenReader(
     }
 
     suspend fun read(): ScreenView? {
-        var found = appWindow()
+        var view = readOnce()
         var tries = 0
-        while (found == null && tries++ < TRIES) {
+        while (view?.nodes?.isEmpty() == true && tries++ < TRIES) {
             delay(AGAIN_MS)
-            found = appWindow()
+            view = readOnce()
         }
-        val (window, root) = found ?: return null
+        return view
+    }
+
+    private suspend fun readOnce(): ScreenView? {
+        still()
+        val (_, root) = appWindow() ?: return null
         val nodes = ArrayList<Pair<AccessibilityNodeInfo, ScreenNode>>()
-        collect(root, nodes)
+        val all = collect(root, nodes)
         listed = nodes.map { it.first }
-        val bounds = Rect().also { window.getBoundsInScreen(it) }
         val keyboard = windows.any { it.type == AccessibilityWindowInfo.TYPE_INPUT_METHOD }
         val metrics = service.resources.displayMetrics
-        return ScreenView(app(root) ?: ScreenApp("", ""), maxOf(bounds.right, metrics.widthPixels), maxOf(bounds.bottom, metrics.heightPixels), keyboard, nodes.map { it.second })
+        return ScreenView(app(root) ?: ScreenApp("", ""), metrics.widthPixels, metrics.heightPixels, keyboard, nodes.map { it.second }, cut = !all)
     }
 
     private fun collect(
         root: AccessibilityNodeInfo,
         out: MutableList<Pair<AccessibilityNodeInfo, ScreenNode>>,
-    ) {
+    ): Boolean {
         var seen = 0
+        var all = true
 
-        fun walk(n: AccessibilityNodeInfo) {
-            if (out.size >= MAX_NODES || seen++ >= MAX_SEEN) return
-            if (n.isVisibleToUser) describe(n)?.let { out += n to it }
-            for (i in 0 until n.childCount) n.getChild(i)?.let(::walk)
+        fun walk(
+            n: AccessibilityNodeInfo,
+            parent: Int?,
+        ) {
+            if (out.size >= MAX_NODES || seen++ >= MAX_SEEN) {
+                all = false
+                return
+            }
+            val node = if (n.isVisibleToUser) describe(n) else null
+            if (node != null) out += n to node.copy(parent = parent)
+            val above = if (node != null) out.lastIndex else parent
+            for (i in 0 until n.childCount) n.getChild(i)?.let { walk(it, above) }
         }
-        walk(root)
+        walk(root, null)
+        return all
     }
 
     private fun describe(n: AccessibilityNodeInfo): ScreenNode? {
@@ -79,7 +107,7 @@ internal class ScreenReader(
         val desc = n.contentDescription?.toString().orEmpty().trim()
         val acts = n.isClickable || n.isLongClickable || n.isEditable || n.isScrollable || n.isCheckable
         if (text.isEmpty() && desc.isEmpty() && label.isEmpty() && !acts) return null
-        val shown = text.ifEmpty { if (desc.isEmpty() && !n.isEditable) inner(n) else "" }
+        val shown = text.ifEmpty { if (desc.isEmpty() && !n.isEditable && !n.isScrollable) inner(n).takeIf { it.length <= MAX_TEXT }.orEmpty() else "" }
         val r = Rect().also { n.getBoundsInScreen(it) }
         return ScreenNode(
             role = n.className?.toString().orEmpty().substringAfterLast('.'),
@@ -96,6 +124,7 @@ internal class ScreenReader(
             label = label.take(MAX_TEXT),
             state = state.take(MAX_TEXT),
             disabled = !n.isEnabled,
+            range = n.rangeInfo?.takeIf { it.max > it.min }?.let { ScreenRange(it.min, it.max, it.current) },
         )
     }
 
@@ -103,8 +132,8 @@ internal class ScreenReader(
         val newer = Build.VERSION.SDK_INT >= Build.VERSION_CODES.BAKLAVA
         val own = if (newer) n.supplementalDescription?.toString().orEmpty().trim() else ""
         if (own.isNotEmpty()) return own
-        val by = if (newer) n.labeledByList else listOfNotNull(n.labeledBy)
-        return by.joinToString(" ") { (it.text ?: it.contentDescription)?.toString()?.trim().orEmpty().ifEmpty { inner(it, fields = false) } }.trim()
+        val by: List<AccessibilityNodeInfo?> = if (newer) n.labeledByList else listOf(n.labeledBy)
+        return by.filterNotNull().joinToString(" ") { (it.text ?: it.contentDescription)?.toString()?.trim().orEmpty().ifEmpty { inner(it, fields = false) } }.trim()
     }
 
     private fun inner(
@@ -179,6 +208,8 @@ internal class ScreenReader(
         const val MAX_FIELD = 4_000
         const val TRIES = 10
         const val AGAIN_MS = 100L
+        const val STILL_TRIES = 20
+        const val STILL_MS = 50L
         const val FOCUS_AGAIN_MS = 150L
     }
 }

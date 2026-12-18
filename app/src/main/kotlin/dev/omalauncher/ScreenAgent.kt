@@ -6,6 +6,7 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import android.content.res.Configuration
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
@@ -64,7 +65,7 @@ class ScreenAgent : AccessibilityService() {
 
     private var screenEvents: BroadcastReceiver? = null
 
-    private var foreground by mutableStateOf<String?>(null)
+    private var overApp by mutableStateOf(false)
 
     private var awake by mutableStateOf(true)
 
@@ -75,7 +76,7 @@ class ScreenAgent : AccessibilityService() {
     private val lookAgain =
         Runnable {
             awake = !access.locked()
-            foreground = access.reader.topApp()
+            overApp = access.reader.showsApp()
         }
 
     @MainThread
@@ -98,7 +99,7 @@ class ScreenAgent : AccessibilityService() {
     }
 
     private fun bubbleWanted(voice: VoiceSession): Boolean =
-        awake && foreground != null && VoiceActivity.front == null && voice.homeBubble && voice.phase != VoiceSession.Phase.Off
+        awake && overApp && VoiceActivity.front == null && voice.homeBubble && voice.phase != VoiceSession.Phase.Off
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
         access.changed()
@@ -110,6 +111,12 @@ class ScreenAgent : AccessibilityService() {
     }
 
     override fun onInterrupt() = Unit
+
+    @MainThread
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        bubble.turned()
+    }
 
     @MainThread
     override fun onUnbind(intent: Intent?): Boolean {
@@ -161,6 +168,13 @@ class ScreenAgent : AccessibilityService() {
 
         fun declared(context: Context): Boolean =
             declaredHere ?: runCatching { context.packageManager.getServiceInfo(ComponentName(context, ScreenAgent::class.java), 0) }.isSuccess.also { declaredHere = it }
+
+        fun enabled(context: Context): Boolean =
+            Settings.Secure
+                .getString(context.contentResolver, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES)
+                .orEmpty()
+                .split(':')
+                .any { ComponentName.unflattenFromString(it) == ComponentName(context, ScreenAgent::class.java) }
 
         @MainThread
         internal fun ask(ask: ScreenApps.Ask): Boolean {

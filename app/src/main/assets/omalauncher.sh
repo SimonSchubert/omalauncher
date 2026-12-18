@@ -68,8 +68,10 @@ usage: omalauncher location       {lat, lon, accuracy (metres), time}, approxima
                                   height, keyboard, nodes: [{id, role, text,
                                   desc, label, state, res, bounds: [left, top,
                                   right, bottom], click, edit, scroll, checked,
-                                  selected, focused, disabled}]}; label is what a
-                                  field is called, text what's in it
+                                  selected, focused, disabled, range: [min, max,
+                                  now]}]}, a line per node; label is what a
+                                  field is called, text what's in it; cut: true
+                                  when there was more than it lists
        omalauncher screen shot [file]
                                   a PNG of the screen (in /tmp unless given):
                                   {path, width, height}
@@ -86,9 +88,17 @@ usage: omalauncher location       {lat, lon, accuracy (metres), time}, approxima
        omalauncher screen scroll up|down|left|right [id]
                                   scrolls the list a node is in, or the
                                   screen's biggest (down shows what's below)
+       omalauncher screen scroll to <text>
+                                  until a node says it, down to the list's end
+                                  and then up: prints that node
        omalauncher screen swipe <x1> <y1> <x2> <y2> [ms]
                                   a finger from one point to the other
                                   (300 ms unless given)
+       omalauncher screen zoom in|out [<x> <y>]
+                                  two fingers around a point, or the middle of
+                                  the screen
+       omalauncher screen set <id> | <text> <value>
+                                  moves a slider (a node with a range)
        omalauncher screen type <text>
                                   types at the cursor of the field with the
                                   focus, like the keyboard
@@ -96,16 +106,20 @@ usage: omalauncher location       {lat, lon, accuracy (metres), time}, approxima
                                   replaces that field's whole text
        omalauncher screen key <key>
                                   enter, tab, backspace, delete, escape, space,
-                                  up, down, left, right, home, end, pageup or
-                                  pagedown in that field (enter needs Android
-                                  11, the others 13)
+                                  up, down, left, right, home, end, pageup,
+                                  pagedown, selectall, copy, cut or paste in
+                                  that field (enter needs Android 11, the
+                                  others 13)
        omalauncher screen wait <text> [seconds]
                                   until a node with that text shows (10 s
                                   unless given): prints that node
-       omalauncher screen back | home
-                                  Android's back and home
+       omalauncher screen back | home | recents
+                                  Android's back, home and recent apps
+       omalauncher screen notifications | quick
+                                  pulls down the notifications or the quick
+                                  settings; back closes them
                                   acting in an app (tap, hold, scroll, swipe,
-                                  type, fill, key) asks the user once for each
+                                  zoom, set, type, fill, key) asks the user once for each
                                   app; all of screen needs the launcher from
                                   GitHub or F-Droid, with "screen lock and
                                   agents" on in its settings (permissions).
@@ -205,7 +219,6 @@ case $1 in
     ;;
   devices) [ $# -le 5 ] || usage ;;
   screen)
-    [ $# -le 4 ] || usage
     [ "${2-}" != shot ] || [ $# -ne 3 ] || set -- screen shot "$(absolute "$3")"
     ;;
   # A linked computer's request, from omalauncher-link (ComputerLink.kt); not for agents, so not in the usage.

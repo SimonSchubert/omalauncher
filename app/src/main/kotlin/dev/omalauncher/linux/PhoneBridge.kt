@@ -314,6 +314,10 @@ class PhoneBridge(
             value: Value?,
         ) : Answer("ok" + (value?.let { "\n" + (Json.write(it) ?: "null") } ?: ""))
 
+        class OkJson(
+            json: String,
+        ) : Answer("ok\n$json")
+
         /** Nothing to say: exit code 1. */
         class Error(
             message: String,

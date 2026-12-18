@@ -375,14 +375,16 @@ commands only where it is (`BuildLimits.SCREEN`).
   with a fake.
 - `system/ScreenReader.kt` turns the window on top into numbered nodes;
   `system/ScreenAccess.kt` taps, types, scrolls and opens apps. Ids are
-  positions in the last listing and go stale when the screen changes.
+  positions in the last listing and go stale when the screen changes. A row's
+  text is listed once, on the row: ids skip the nodes that only repeat it.
 - Acting in an app, this launcher included, needs the user's yes, per app,
   on a card at the bottom of the screen (`ui/voice/ScreenAsk.kt`, kept by
   `system/ScreenApps.kt`): ten minutes, or always until the service is
   turned off. Gestures are refused while the card shows, so an agent can't
   tap its own yes. Commands run one at a time, and after the yes the target
   is looked up again: if the screen changed meanwhile, nothing happens.
-  Reading the screen, opening an app and back or home don't ask.
+  Reading the screen, opening an app and Android's own places (back, home,
+  recents, notifications, quick settings) don't ask.
 - While a voice conversation runs, `ui/voice/FloatingBubble.kt` keeps its
   orb over other apps. It is an accessibility overlay (`ui/Overlay.kt`);
   those windows sit above the status bar, so Voice itself stays an activity

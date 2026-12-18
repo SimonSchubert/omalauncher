@@ -151,6 +151,8 @@ class OmalauncherScriptTest {
         assertEquals(listOf("screen", "shot", File(dir, "s.png").path), received)
         assertEquals(0, run("screen", "type", "--", "-5 degrees").code)
         assertEquals(listOf("screen", "type", "-5 degrees"), received)
+        assertEquals(0, run("screen", "swipe", "500", "1800", "500", "600", "800").code)
+        assertEquals(listOf("screen", "swipe", "500", "1800", "500", "600", "800"), received)
         assertEquals(0, run("screen").code)
         assertEquals(listOf("screen"), received)
     }

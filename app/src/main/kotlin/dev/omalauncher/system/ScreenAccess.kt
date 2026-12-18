@@ -23,6 +23,7 @@ import dev.omalauncher.linux.OpenableApp
 import dev.omalauncher.linux.ScreenApp
 import dev.omalauncher.linux.ScreenControl
 import dev.omalauncher.linux.ScreenKey
+import dev.omalauncher.linux.ScreenPlace
 import dev.omalauncher.linux.ScreenShot
 import dev.omalauncher.linux.ScreenView
 import dev.omalauncher.linux.ScrollWay
@@ -129,6 +130,29 @@ internal class ScreenAccess(
         return swipeAcross(n, way)
     }
 
+    override suspend fun zoom(
+        into: Boolean,
+        x: Int,
+        y: Int,
+    ): Boolean {
+        val metrics = service.resources.displayMetrics
+        val near = metrics.density * ZOOM_NEAR_DP
+        val room = minOf(x, metrics.widthPixels - x).toFloat() - 1
+        val far = (metrics.widthPixels * ZOOM_FAR).coerceAtMost(room)
+        if (far <= near) return false
+        val (from, to) = if (into) near to far else far to near
+        return gesture(listOf(-1, 1).map { side -> line(x + side * from, y.toFloat(), x + side * to, y.toFloat()) }, SCROLL_MS)
+    }
+
+    override fun set(
+        id: Int,
+        value: Float,
+    ): Boolean {
+        val n = reader.node(id) ?: return false
+        val args = Bundle().apply { putFloat(AccessibilityNodeInfo.ACTION_ARGUMENT_PROGRESS_VALUE, value) }
+        return n.performAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_SET_PROGRESS.id, args)
+    }
+
     private suspend fun swipeAcross(
         n: AccessibilityNodeInfo,
         way: ScrollWay,
@@ -189,6 +213,10 @@ internal class ScreenAccess(
         }
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return null
         val connection = service.inputMethod?.currentInputConnection ?: return false
+        EDITS[key]?.let {
+            connection.performContextMenuAction(it)
+            return true
+        }
         val code = KEYS.getValue(key)
         val at = SystemClock.uptimeMillis()
         connection.sendKeyEvent(KeyEvent(at, at, KeyEvent.ACTION_DOWN, code, 0))
@@ -216,7 +244,9 @@ internal class ScreenAccess(
                 Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER).setClassName(activity.packageName, activity.name)
             }
         return try {
+            val opens = intent.component?.packageName ?: intent.resolveActivity(service.packageManager)?.packageName
             service.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            if (opens != null && opens != CHOOSER) arrival(opens)
             null
         } catch (_: ActivityNotFoundException) {
             "nothing on the phone opens $target"
@@ -225,14 +255,33 @@ internal class ScreenAccess(
         }
     }
 
-    override fun back() = service.performGlobalAction(AccessibilityService.GLOBAL_ACTION_BACK)
+    private suspend fun arrival(pkg: String) {
+        val start = SystemClock.uptimeMillis()
+        var readableAt = start
+        while (reader.appWindow()?.second?.packageName?.toString() != pkg) {
+            val now = SystemClock.uptimeMillis()
+            if (reader.hidden() == null) readableAt = now
+            if (now - start > ARRIVE_MAX_MS || now - readableAt > WITHHELD_MS) return
+            delay(SETTLE_STEP_MS)
+        }
+    }
 
-    override fun home() = service.performGlobalAction(AccessibilityService.GLOBAL_ACTION_HOME)
+    override fun go(place: ScreenPlace) =
+        service.performGlobalAction(
+            when (place) {
+                ScreenPlace.Back -> AccessibilityService.GLOBAL_ACTION_BACK
+                ScreenPlace.Home -> AccessibilityService.GLOBAL_ACTION_HOME
+                ScreenPlace.Recents -> AccessibilityService.GLOBAL_ACTION_RECENTS
+                ScreenPlace.Notifications -> AccessibilityService.GLOBAL_ACTION_NOTIFICATIONS
+                ScreenPlace.Quick -> AccessibilityService.GLOBAL_ACTION_QUICK_SETTINGS
+            },
+        )
 
     override suspend fun settle() {
         val start = SystemClock.uptimeMillis()
         delay(SETTLE_FIRST_MS)
         while (SystemClock.uptimeMillis() - changedAt < SETTLE_QUIET_MS && SystemClock.uptimeMillis() - start < SETTLE_MAX_MS) delay(SETTLE_STEP_MS)
+        reader.still()
     }
 
     override suspend fun shot(): ScreenShot? {
@@ -280,6 +329,11 @@ internal class ScreenAccess(
     private suspend fun gesture(
         path: Path,
         ms: Long,
+    ): Boolean = gesture(listOf(path), ms)
+
+    private suspend fun gesture(
+        paths: List<Path>,
+        ms: Long,
     ): Boolean =
         clear {
             withContext(Dispatchers.Main) {
@@ -287,7 +341,7 @@ internal class ScreenAccess(
                 suspendCancellableCoroutine { done ->
                     val sent =
                         service.dispatchGesture(
-                            GestureDescription.Builder().addStroke(GestureDescription.StrokeDescription(path, 0, ms)).build(),
+                            GestureDescription.Builder().apply { for (path in paths) addStroke(GestureDescription.StrokeDescription(path, 0, ms)) }.build(),
                             object : AccessibilityService.GestureResultCallback() {
                                 override fun onCompleted(gestureDescription: GestureDescription?) = done.resume(true)
 
@@ -330,12 +384,17 @@ internal class ScreenAccess(
     }
 
     private companion object {
+        const val CHOOSER = "android"
+        const val ARRIVE_MAX_MS = 6_000L
+        const val WITHHELD_MS = 1_000L
         const val WEB_VIEW = "android.webkit.WebView"
         const val TAP_MS = 50L
         const val HOLD_MS = 700L
         const val SCROLL_MS = 400L
         const val FLICK = 0.25f
         const val SIDEWAYS = 2f
+        const val ZOOM_NEAR_DP = 30f
+        const val ZOOM_FAR = 0.35f
         const val SETTLE_FIRST_MS = 150L
         const val SETTLE_QUIET_MS = 300L
         const val SETTLE_MAX_MS = 2_500L
@@ -350,6 +409,13 @@ internal class ScreenAccess(
                 ScrollWay.Down to AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_DOWN,
                 ScrollWay.Left to AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_LEFT,
                 ScrollWay.Right to AccessibilityNodeInfo.AccessibilityAction.ACTION_SCROLL_RIGHT,
+            )
+        val EDITS =
+            mapOf(
+                ScreenKey.SelectAll to android.R.id.selectAll,
+                ScreenKey.Copy to android.R.id.copy,
+                ScreenKey.Cut to android.R.id.cut,
+                ScreenKey.Paste to android.R.id.paste,
             )
         val KEYS =
             mapOf(

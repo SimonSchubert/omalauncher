@@ -46,11 +46,12 @@ internal class BuildLimits(
                 "`omalauncher screen shot` saves a PNG of it to look at. `omalauncher screen open <app>` starts an Android or Linux app by " +
                 "its name (or opens a link); start there rather than looking for its icon. `tap` and `hold` (a long press) " +
                 "take a node's id, a point, or the text on the node: `omalauncher screen tap Send`. A number alone is an id, so a key that says 7 is `tap text 7`. `scroll down` (up, left, " +
-                "right; with an id, the list that node is in) reaches what's further down a page, `swipe <x1> <y1> <x2> <y2>` " +
-                "anything else a finger drags. `type <text>` types at the cursor, `fill <text>` replaces a field's text, " +
-                "`key enter` (tab, backspace and the like) presses a key. `wait <text>` waits until something with that " +
-                "text shows, rather than listing the screen again and again while an app loads. `back` and `home` are " +
-                "Android's. Use them for what the user asks done in an app that no command does, such as sending a message " +
+                "right; with an id, the list that node is in) reaches what's further down a page, `scroll to <text>` scrolls until something says it, `swipe <x1> <y1> <x2> <y2>` " +
+                "anything else a finger drags, `zoom in` (out) pinches a map or picture. `set <id> <value>` moves a slider within its `range`. `type <text>` types at the cursor, `fill <text>` replaces a field's text, " +
+                "`key enter` (tab, backspace, selectall, copy, paste and the like) presses a key. `wait <text>` waits until something with that " +
+                "text shows, rather than listing the screen again and again while an app loads. `back`, `home` and `recents` are " +
+                "Android's, `notifications` and `quick` pull down its notifications and quick settings (`back` closes them). " +
+                "Each command returns once the screen has settled, so don't sleep after one. The listing has a line per node, for grep. Use them for what the user asks done in an app that no command does, such as sending a message " +
                 "or changing a setting, not for what an `omalauncher` command or a widget already does. List the screen " +
                 "again after each step: ids last only until it changes. Acting in an app asks the user once for each app; " +
                 "when they say no (exit 3), stop and tell them, don't look for another way in; when they didn't answer, ask them before trying again. The user turns this on in " +

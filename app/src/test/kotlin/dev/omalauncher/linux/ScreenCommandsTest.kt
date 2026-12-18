@@ -32,6 +32,12 @@ class ScreenCommandsTest {
         var extra = emptyList<ScreenNode>()
         var reads = 0
 
+        var blank = false
+        var pages = emptyList<String>()
+        var page = 0
+
+        private fun onPage() = pages.getOrNull(page)?.let { listOf(ScreenNode("TextView", it, "", "", listOf(0, 0, 10, 10))) }.orEmpty()
+
         override suspend fun read() =
             ScreenView(
                 app,
@@ -42,7 +48,7 @@ class ScreenCommandsTest {
                     listOf(
                         ScreenNode("Button", "Send", "", "send", listOf(900, 2200, 1060, 2300), click = true),
                         ScreenNode("EditText", "", "Message", "input", listOf(0, 2200, 880, 2300), edit = true, focused = true),
-                    ) + extra,
+                    ).filterNot { blank } + extra + onPage(),
             ).also { reads++ }.takeIf { withheld == null }
 
         var withheld: String? = null
@@ -74,7 +80,11 @@ class ScreenCommandsTest {
         override suspend fun scroll(
             id: Int?,
             way: ScrollWay,
-        ) = (scrollsLeft-- > 0).also { if (it) done += "scroll $id $way" }
+        ): Boolean {
+            if (pages.isEmpty()) return (scrollsLeft-- > 0).also { if (it) done += "scroll $id $way" }
+            val to = if (way == ScrollWay.Down) page + 1 else page - 1
+            return (to in pages.indices).also { if (it) page = to }
+        }
 
         override suspend fun swipe(
             from: Pair<Int, Int>,
@@ -101,9 +111,18 @@ class ScreenCommandsTest {
 
         override fun key(key: ScreenKey) = if ((oldAndroid && key != ScreenKey.Enter) || android10) null else true.also { done += "key $key" }
 
-        override fun back() = true.also { done += "back" }
+        override fun go(place: ScreenPlace) = true.also { done += place.name.lowercase() }
 
-        override fun home() = true.also { done += "home" }
+        override suspend fun zoom(
+            into: Boolean,
+            x: Int,
+            y: Int,
+        ) = true.also { done += "zoom $into $x $y" }
+
+        override fun set(
+            id: Int,
+            value: Float,
+        ) = true.also { done += "set $id $value" }
 
         override suspend fun settle() {
             settles++
@@ -390,6 +409,90 @@ class ScreenCommandsTest {
         assertEquals("ok", run("home"))
         assertTrue(asked.isEmpty())
         assertTrue(run("back", "x").startsWith("usage:"))
+    }
+
+    @Test fun theShadeQuickSettingsAndRecentsAskNoOne() {
+        for (place in listOf("notifications", "quick", "recents")) assertEquals("ok", run(place))
+        assertEquals(listOf("notifications", "quick", "recents"), screen.done)
+        assertEquals(3, screen.settles)
+        assertTrue(asked.isEmpty())
+    }
+
+    @Test fun zoomGoesAroundAPointOrTheMiddle() {
+        assertEquals("ok", run("zoom", "in"))
+        assertEquals("ok", run("zoom", "out", "100", "200"))
+        assertEquals(listOf("zoom true 540 1200", "zoom false 100 200"), screen.done)
+        assertEquals(listOf(chat), asked.distinct())
+        for (args in listOf(arrayOf("zoom"), arrayOf("zoom", "up"), arrayOf("zoom", "in", "1"), arrayOf("zoom", "in", "1", "x"))) {
+            assertTrue(run(*args).startsWith("usage:"))
+        }
+    }
+
+    @Test fun setMovesASliderByIdOrText() {
+        screen.extra = listOf(ScreenNode("SeekBar", "", "Media volume", "", listOf(0, 0, 10, 10), range = ScreenRange(0f, 25f, 5f)))
+        assertTrue(run().contains("\"range\":[0,25,5]"))
+        assertEquals("ok", run("set", "2", "12"))
+        assertEquals("ok", run("set", "media volume", "7.5"))
+        assertEquals(listOf("set 2 12.0", "set 2 7.5"), screen.done)
+        for (args in listOf(arrayOf("set"), arrayOf("set", "2"), arrayOf("set", "2", "half"), arrayOf("set", "2", "NaN"))) {
+            assertTrue(run(*args).startsWith("usage:"))
+        }
+    }
+
+    @Test fun setSkipsTheTextNextToTheSlider() {
+        screen.extra = listOf(ScreenNode("TextView", "Alarm", "", "", listOf(0, 0, 10, 10)), ScreenNode("SeekBar", "", "Alarm,", "", listOf(0, 0, 10, 10), range = ScreenRange(1f, 7f, 5f)))
+        assertEquals("ok", run("set", "Alarm", "3"))
+        assertEquals(listOf("set 3 3.0"), screen.done)
+    }
+
+    @Test fun scrollToLooksDownThenUp() {
+        screen.pages = listOf("Wi-Fi", "Sound", "Display", "About")
+        screen.page = 1
+        assertTrue(run("scroll", "to", "About").contains("\"text\":\"About\""))
+        assertEquals(3, screen.page)
+        assertTrue(run("scroll", "to", "wi-fi").contains("\"text\":\"Wi-Fi\""))
+        assertEquals(0, screen.page)
+        assertEquals("error: nothing says \"Nope\", from the list's top to its end", run("scroll", "to", "Nope"))
+        assertTrue(run("scroll", "to").startsWith("usage:"))
+    }
+
+    @Test fun scrollToCrossesABlankStretch() {
+        screen.pages = listOf("Top", "", "", "", "", "", "Send request")
+        assertTrue(run("scroll", "to", "Send request").startsWith("ok\n"))
+        assertEquals(6, screen.page)
+    }
+
+    @Test fun scrollToStopsAtANo() {
+        screen.pages = listOf("Wi-Fi", "Sound")
+        answer = ScreenAnswer.No
+        assertTrue(run("scroll", "to", "Sound").startsWith("denied:"))
+        assertEquals(1, asked.size)
+    }
+
+    @Test fun aWindowThatListsNothingSaysToLook() {
+        screen.blank = true
+        assertTrue(run().startsWith("error: Chat lists nothing in the window in front; `omalauncher screen shot` shows it"))
+    }
+
+    @Test fun aRowsTextIsListedOnce() {
+        screen.extra =
+            listOf(
+                ScreenNode("LinearLayout", "Storage 36% used", "", "", listOf(0, 0, 10, 10), click = true),
+                ScreenNode("TextView", "Storage", "", "", listOf(0, 0, 10, 10), parent = 2),
+                ScreenNode("TextView", "36% used", "", "", listOf(0, 0, 10, 10), parent = 2),
+                ScreenNode("Switch", "", "Storage", "", listOf(0, 0, 10, 10), checked = true, parent = 2),
+                ScreenNode("TextView", "Storage", "", "", listOf(0, 0, 10, 10)),
+            )
+        val text = run()
+        assertEquals(text, listOf(0, 1, 2, 5, 6), Regex("\"id\":(\\d+)").findAll(text).map { it.groupValues[1].toInt() }.toList())
+        assertEquals("ok", run("tap", "36% used"))
+        assertEquals(listOf("tap 4"), screen.done)
+    }
+
+    @Test fun aListingHasALinePerNode() {
+        val lines = run().lines()
+        assertEquals(listOf("ok", "{\"id\":0,", "{\"id\":1,", "]}"), listOf(lines[0], lines[2].take(8), lines[3].take(8), lines[4]))
+        assertEquals("]}", lines.last())
     }
 
     @Test fun aShotGoesToTmpUnlessToldWhere() {

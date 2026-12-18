@@ -94,6 +94,11 @@ class FloatingBubble(
     }
 
     @MainThread
+    fun turned() {
+        if (orb.shown && !dragging) snap(animate = false)
+    }
+
+    @MainThread
     fun peek(hidden: Boolean): Boolean {
         if (!orb.shown) return false
         orb.visible(!hidden)
