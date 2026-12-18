@@ -204,6 +204,17 @@ class VoiceSession(
     var typing by mutableStateOf(false)
         private set
 
+    var unseen by mutableStateOf<String?>(null)
+        private set
+
+    fun seen() {
+        unseen = null
+    }
+
+    private fun tell(text: String?) {
+        if (typing && screens == 0) unseen = text
+    }
+
     private var toldTyping = false
 
     var canResume by mutableStateOf(false)
@@ -281,6 +292,9 @@ class VoiceSession(
     var sendAfter by mutableLongStateOf(saved?.optLong("sendAfter", DEFAULT_SEND_AFTER)?.takeIf { it in SEND_AFTER } ?: DEFAULT_SEND_AFTER)
         private set
 
+    var homeBubble by mutableStateOf(saved?.optBoolean("homeBubble", true) ?: true)
+        private set
+
     init {
         speaker.use(language, voice, rate)
     }
@@ -302,6 +316,16 @@ class VoiceSession(
         saveSettings()
     }
 
+    fun end() {
+        seen()
+        stopAgent()
+    }
+
+    fun showHomeBubble(on: Boolean) {
+        homeBubble = on
+        saveSettings()
+    }
+
     private fun transcriptFile(bin: String) = File(dir, "transcript-$bin.json")
 
     private fun sessionFile(bin: String) = File(dir, "session-$bin.json")
@@ -312,6 +336,7 @@ class VoiceSession(
 
     fun opened() {
         screens++
+        seen()
         main.removeCallbacks(idleStop)
         wake()
     }
@@ -350,6 +375,7 @@ class VoiceSession(
         val said = text.trim()
         if (said.isEmpty() && (attached.isEmpty() || approvals.isNotEmpty())) return
         if (agent == null) return
+        seen()
         notice = null
         hushed = false
         val kept = reply.isNotBlank()
@@ -676,6 +702,7 @@ class VoiceSession(
         process = null
         if (turns > 0) saveSession(busy = true)
         speaker.stop()
+        if (approvals.isNotEmpty()) seen()
         approvals.clear()
         turns = 0
         endReply()
@@ -699,6 +726,7 @@ class VoiceSession(
         Log.i(TAG, "${agent?.bin} exited $code" + if (BuildConfig.DEBUG) ": ${said.takeLast(300)}" else ", ${said.length} chars of output")
         val wasBusy = busy
         turns = 0
+        if (approvals.isNotEmpty()) seen()
         approvals.clear()
         endReply()
         if (session != null && Regex("no conversation|not found|invalid session").containsMatchIn(said)) {
@@ -715,6 +743,10 @@ class VoiceSession(
         } else {
             phase = Phase.Off
             if (wasBusy || screens > 0) notice = str(R.string.voice_stopped, name, complaints.lastOrNull().orEmpty().take(200))
+            if (wasBusy) {
+                tell(notice)
+                say(spoken(R.string.voice_say_failed))
+            }
         }
     }
 
@@ -805,13 +837,17 @@ class VoiceSession(
                     }
                     if (turns == 0) {
                         settle()
+                        tell(notice ?: answerTo(transcript))
                         scheduleIdleStop()
                     }
                 }
                 is LinkEvent.Retrying -> notice = str(R.string.voice_retrying, e.error)
                 is LinkEvent.Failed -> {
+                    val wasBusy = busy
                     stopAgent()
                     notice = "$name: " + e.message.ifEmpty { str(R.string.voice_failed) }
+                    tell(notice)
+                    if (wasBusy) say(spoken(R.string.voice_say_failed))
                     return
                 }
             }
@@ -823,6 +859,7 @@ class VoiceSession(
     }
 
     private fun announce(a: Approval) {
+        tell(if (a.choices == null) str(R.string.voice_wants, name, said(a.act)) else a.label)
         if (a.choices == null) return say(spoken(R.string.voice_say_wants, name, said(a.act, aloud = true)))
         say(a.label)
         if (a.choices.isNotEmpty()) say(spoken(R.string.voice_say_choices, a.choices.joinToString(", ")))
@@ -946,7 +983,7 @@ class VoiceSession(
     private fun saveSettings() =
         writeFile(
             settingsFile,
-            json("agent" to agent?.bin, "approveAll" to approveAll, "typing" to typing, "language" to language, "voice" to voice, "rate" to rate.toDouble(), "sendAfter" to sendAfter).toString(),
+            json("agent" to agent?.bin, "approveAll" to approveAll, "typing" to typing, "language" to language, "voice" to voice, "rate" to rate.toDouble(), "sendAfter" to sendAfter, "homeBubble" to homeBubble).toString(),
         )
 
     private fun writeFile(
@@ -1204,3 +1241,5 @@ class VoiceSession(
                 .joinToString(" ")
     }
 }
+
+internal fun answerTo(transcript: List<VoiceSession.Entry>): String? = transcript.takeLastWhile { it.who != "you" }.lastOrNull { it.who == "agent" }?.text

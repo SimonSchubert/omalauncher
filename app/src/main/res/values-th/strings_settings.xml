@@ -52,9 +52,6 @@
     <string name="permissions_call_log_uses">สายของคุณ และการลบสายที่คุณปัดทิ้ง · แอปโทรศัพท์</string>
     <string name="permissions_sms">ข้อความ SMS</string>
     <string name="permissions_sms_uses">ข้อความของคุณ และการส่งข้อความที่คุณเขียน · แอปและวิดเจ็ตรับส่งข้อความ</string>
-    <string name="permissions_screen_lock">ล็อกหน้าจอ</string>
-    <string name="permissions_screen_lock_uses">บริการการช่วยเหลือพิเศษที่ทำแค่ล็อกหน้าจอ · แตะสองครั้งบนหน้าจอหลักและวิดเจ็ต</string>
-    <string name="screen_lock_description">ให้ Omalauncher ล็อกหน้าจอเมื่อคุณแตะหน้าจอหลักสองครั้งหรือเมื่อวิดเจ็ตขอ บริการนี้ไม่เห็นเหตุการณ์ใดๆ และไม่อ่านสิ่งที่อยู่บนหน้าจอ</string>
     <string name="permissions_restricted_settings">แตะ ⋮ › อนุญาตการตั้งค่าที่จำกัด แล้วลองอีกครั้ง</string>
     <string name="permissions_contacts">รายชื่อติดต่อ</string>
     <string name="permissions_contacts_uses">ชื่อและหมายเลข อ่านอย่างเดียว · แอปโทรศัพท์</string>
@@ -101,4 +98,7 @@
     <string name="settings_days_ago">เมื่อ %1$d วันที่แล้ว</string>
     <string name="permissions_steps">การเคลื่อนไหวร่างกาย</string>
     <string name="permissions_steps_uses">จำนวนก้าววันนี้จากตัวนับก้าว · วิดเจ็ตนับก้าว · เอเจนต์ที่ใช้ omalauncher steps</string>
+    <string name="permissions_screen_agent">ล็อกหน้าจอและเอเจนต์</string>
+    <string name="permissions_screen_agent_uses">บริการการช่วยเหลือพิเศษ · แตะสองครั้งเพื่อล็อกหน้าจอ · เอเจนต์ใน linux อ่านหน้าจอ ถ่ายภาพหน้าจอ และแตะและพิมพ์ในแอปที่คุณอนุญาต · ฟองเสียงแสดงทับแอปอื่น</string>
+    <string name="screen_agent_description">ให้ Omalauncher ล็อกหน้าจอเมื่อคุณแตะหน้าจอหลักสองครั้งหรือเมื่อวิดเจ็ตขอ ให้เอเจนต์เขียนโค้ดใน Linux ของ Omalauncher อ่านหน้าจอ ถ่ายภาพหน้าจอ และแตะและพิมพ์ในแอปเมื่อคุณอนุญาต และแสดงฟองเสียงของ Omalauncher ทับแอปอื่นระหว่างการสนทนา การปิดจะลืมแอปที่อนุญาตไว้</string>
 </resources>

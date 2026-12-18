@@ -123,4 +123,14 @@
     <string name="voice_attach_paste">вставити</string>
     <string name="voice_attach_failed">не вдалося прикріпити зображення</string>
     <string name="voice_detach">прибрати</string>
+    <string name="screen_ask_title">дозволити агенту користуватися %1$s?</string>
+    <string name="screen_ask_detail">він хоче торкатися й друкувати там. «дозволити» діє 10 хвилин, «завжди» — доки не вимкнете в налаштуваннях</string>
+    <string name="screen_ask_no">ні</string>
+    <string name="screen_ask_allow">дозволити</string>
+    <string name="screen_ask_always">завжди</string>
+    <string name="voice_home_bubble">бульбашка на головному екрані</string>
+    <string name="voice_screen">екран</string>
+    <string name="voice_screen_on">агент бачить екран і може ним користуватися</string>
+    <string name="voice_screen_off">агент не бачить екрана</string>
+    <string name="voice_screen_why">android дозволяє агенту бачити екран лише через службу спеціальних можливостей. увімкніть службу omalauncher у списку, що відкриється: агент читатиме екран, а торкатиметься й друкуватиме лише в дозволених вами застосунках. ця ж служба блокує екран подвійним торканням</string>
 </resources>

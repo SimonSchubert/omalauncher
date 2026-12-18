@@ -123,4 +123,14 @@
     <string name="voice_attach_paste">vložit</string>
     <string name="voice_attach_failed">obrázek se nepodařilo přiložit</string>
     <string name="voice_detach">odebrat</string>
+    <string name="screen_ask_title">nechat agenta používat %1$s?</string>
+    <string name="screen_ask_detail">chce tam klepat a psát. povolit platí 10 minut, vždy dokud to nevypnete v nastavení</string>
+    <string name="screen_ask_no">ne</string>
+    <string name="screen_ask_allow">povolit</string>
+    <string name="screen_ask_always">vždy</string>
+    <string name="voice_home_bubble">bublina na ploše</string>
+    <string name="voice_screen">obrazovka</string>
+    <string name="voice_screen_on">agent vidí obrazovku a může ji používat</string>
+    <string name="voice_screen_off">agent obrazovku nevidí</string>
+    <string name="voice_screen_why">android dovolí agentovi vidět obrazovku jen přes službu přístupnosti. zapněte tu od omalauncheru v seznamu, který se otevře: agent pak čte obrazovku a klepá a píše jen v aplikacích, které povolíte. stejná služba zamyká obrazovku dvojím klepnutím</string>
 </resources>

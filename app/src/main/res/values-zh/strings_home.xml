@@ -72,4 +72,5 @@
     <string name="home_news_seconds">秒</string>
     <string name="home_clear_text">清除</string>
     <string name="home_create_wallpaper">壁纸</string>
+    <string name="home_back_to_voice">返回语音</string>
 </resources>

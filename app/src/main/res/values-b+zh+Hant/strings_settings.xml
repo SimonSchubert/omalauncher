@@ -54,9 +54,6 @@
     <string name="permissions_call_log_uses">你的通話，以及刪除你滑掉的通話 · 電話應用程式</string>
     <string name="permissions_sms">簡訊</string>
     <string name="permissions_sms_uses">你的簡訊，以及傳送你寫的簡訊 · 簡訊應用程式和小工具</string>
-    <string name="permissions_screen_lock">螢幕鎖定</string>
-    <string name="permissions_screen_lock_uses">只用於鎖定螢幕的無障礙服務 · 主畫面雙擊和小工具</string>
-    <string name="screen_lock_description">讓 Omalauncher 在你雙擊主畫面或小工具要求時鎖定螢幕。它不接收任何事件，也不讀取螢幕內容。</string>
     <string name="permissions_restricted_settings">輕觸 ⋮ › 允許受限制的設定，然後重試</string>
     <string name="permissions_contacts">聯絡人</string>
     <string name="permissions_contacts_uses">姓名和號碼，唯讀 · 電話應用程式</string>
@@ -105,4 +102,7 @@
     <string name="settings_days_ago">%1$d 天前</string>
     <string name="permissions_steps">體能活動</string>
     <string name="permissions_steps_uses">你今天的步數，來自計步器 · 步數小工具 · AI 代理用 omalauncher steps</string>
+    <string name="permissions_screen_agent">螢幕鎖定與 AI 代理</string>
+    <string name="permissions_screen_agent_uses">無障礙服務 · 雙擊即可鎖定螢幕 · Linux 中的 AI 代理可讀取螢幕、截圖，並在你允許的應用程式中點按和輸入 · 語音氣泡會顯示在其他應用程式上方</string>
+    <string name="screen_agent_description">讓 Omalauncher 在你雙擊主畫面或小工具要求時鎖定螢幕。讓 Omalauncher 的 Linux 中的程式開發代理讀取螢幕、截圖，並在你允許後於應用程式中點按和輸入，並在對話期間將 Omalauncher 的語音氣泡顯示在其他應用程式上方。關閉後會忘記已允許的應用程式。</string>
 </resources>

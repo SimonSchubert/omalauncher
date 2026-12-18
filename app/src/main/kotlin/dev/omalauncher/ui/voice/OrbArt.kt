@@ -33,6 +33,10 @@ internal class OrbArt(
 
     private val reach = (cols / 2f - 0.5f) * REACH
 
+    val sphere get() = reach * scale * CORE
+
+    val outer get() = reach * scale
+
     override fun frame(t: Float) {
         clear()
         under.chars.fill(' ')
@@ -63,7 +67,7 @@ internal class OrbArt(
                     val solid = fill * (0.08f + 0.92f * lit)
                     val shell = ((d / edge - 1f) / (SHELL * (1f + 1.5f * loud)) + 1f).coerceIn(0f, 1f)
                     val open = fill * (0.05f + shell * shell * (0.6f + 0.4f * loud) * (0.75f + 0.25f * lit))
-                    level = solid + (open - solid) * hollow
+                    level = (solid + (open - solid) * hollow).coerceAtMost(1f)
                     body = level
                 }
                 val rim = 1f - abs(d - core) / RING

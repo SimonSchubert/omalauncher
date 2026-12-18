@@ -382,6 +382,8 @@ class Cells {
             }
         }.trimEnd()
 
+    fun text(): String = (0 until rows).joinToString("\n", transform = ::row).trimEnd()
+
     companion object {
         const val BOLD = 1 shl 0
         const val ITALIC = 1 shl 1

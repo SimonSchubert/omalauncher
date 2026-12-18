@@ -163,4 +163,14 @@
     <string name="voice_attach_failed">couldn\'t attach that picture</string>
     <!-- Takes a picture or pasted text off the message before it's sent. -->
     <string name="voice_detach">remove</string>
+    <string name="screen_ask_title">let an agent use %1$s?</string>
+    <string name="screen_ask_detail">it wants to tap and type there. allow lasts 10 minutes, always until you turn it off in settings</string>
+    <string name="screen_ask_no">no</string>
+    <string name="screen_ask_allow">allow</string>
+    <string name="screen_ask_always">always</string>
+    <string name="voice_home_bubble">bubble on home</string>
+    <string name="voice_screen">screen</string>
+    <string name="voice_screen_on">the agent can see and use the screen</string>
+    <string name="voice_screen_off">the agent can\'t see the screen</string>
+    <string name="voice_screen_why">android lets an agent see the screen only through an accessibility service. turn on omalauncher\'s in the list that opens: the agent then reads the screen, and taps and types only in apps you allow. the same service locks the screen on double tap</string>
 </resources>

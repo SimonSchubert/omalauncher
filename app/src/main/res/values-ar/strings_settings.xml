@@ -68,9 +68,6 @@
     <string name="permissions_call_log_uses">مكالماتك، وحذف ما تسحبه جانبا · تطبيقات الهاتف</string>
     <string name="permissions_sms">الرسائل النصية</string>
     <string name="permissions_sms_uses">رسائلك النصية، وإرسال ما تكتبه · تطبيقات وأدوات الرسائل</string>
-    <string name="permissions_screen_lock">قفل الشاشة</string>
-    <string name="permissions_screen_lock_uses">خدمة إمكانية وصول تقفل الشاشة فقط · النقر المزدوج على الشاشة الرئيسية والأدوات</string>
-    <string name="screen_lock_description">تتيح لـ Omalauncher قفل الشاشة عند النقر المزدوج على الشاشة الرئيسية أو عندما تطلب أداة ذلك. لا تتلقى أي أحداث ولا تقرأ شيئًا من الشاشة.</string>
     <string name="permissions_restricted_settings">اضغط ⋮ › السماح بالإعدادات المقيّدة، ثم حاول مجددًا</string>
     <string name="permissions_contacts">جهات الاتصال</string>
     <string name="permissions_contacts_uses">الأسماء والأرقام، للقراءة فقط · تطبيقات الهاتف</string>
@@ -125,4 +122,7 @@
     <string name="settings_days_ago">منذ %1$d ي</string>
     <string name="permissions_steps">النشاط البدني</string>
     <string name="permissions_steps_uses">خطواتك اليوم من عدّاد الخطوات · أدوات الخطوات · الوكلاء عبر omalauncher steps</string>
+    <string name="permissions_screen_agent">قفل الشاشة والوكلاء</string>
+    <string name="permissions_screen_agent_uses">خدمة إمكانية وصول · النقر المزدوج يقفل الشاشة · يقرأ الوكلاء في لينكس الشاشة ويلتقطون صورًا لها، وينقرون ويكتبون في التطبيقات التي تسمح بها · تظهر فقاعة الصوت فوق التطبيقات الأخرى</string>
+    <string name="screen_agent_description">تتيح لـ Omalauncher قفل الشاشة عند النقر المزدوج على الشاشة الرئيسية أو عندما تطلب أداة ذلك. يتيح لوكلاء البرمجة في لينكس Omalauncher قراءة ما على الشاشة والتقاط صور لها، والنقر والكتابة في تطبيق بعد أن تسمح به، ويُظهر فقاعة صوت Omalauncher فوق التطبيقات الأخرى أثناء المحادثة. إيقافه ينسى التطبيقات المسموح بها.</string>
 </resources>

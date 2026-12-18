@@ -56,9 +56,6 @@
     <string name="permissions_call_log_uses">le tue chiamate, ed eliminare quelle che scorri via · app telefono</string>
     <string name="permissions_sms">SMS</string>
     <string name="permissions_sms_uses">i tuoi SMS, e inviare quelli che scrivi · app e widget di messaggi</string>
-    <string name="permissions_screen_lock">blocco schermo</string>
-    <string name="permissions_screen_lock_uses">un servizio di accessibilità che blocca solo lo schermo · doppio tocco sulla home e widget</string>
-    <string name="screen_lock_description">Permette a Omalauncher di bloccare lo schermo quando tocchi due volte la home o un widget lo chiede. Non riceve eventi e non legge nulla sullo schermo.</string>
     <string name="permissions_restricted_settings">tocca ⋮ › consenti impostazioni con limitazioni, poi riprova</string>
     <string name="permissions_contacts">contatti</string>
     <string name="permissions_contacts_uses">nomi e numeri, in sola lettura · app telefono</string>
@@ -107,4 +104,7 @@
     <string name="settings_days_ago">%1$d g fa</string>
     <string name="permissions_steps">attività fisica</string>
     <string name="permissions_steps_uses">i tuoi passi di oggi, dal contapassi · widget dei passi · agenti con omalauncher steps</string>
+    <string name="permissions_screen_agent">blocco schermo e agenti</string>
+    <string name="permissions_screen_agent_uses">un servizio di accessibilità · il doppio tocco blocca lo schermo · gli agenti in linux leggono lo schermo, fanno screenshot, toccano e scrivono nelle app che consenti · la bolla della voce appare sopra le altre app</string>
+    <string name="screen_agent_description">Permette a Omalauncher di bloccare lo schermo quando tocchi due volte la home o un widget lo chiede. Permette agli agenti di programmazione nel Linux di Omalauncher di leggere lo schermo, fare screenshot e toccare e scrivere in un’app dopo che l’hai consentita, e mostra la bolla della voce di Omalauncher sopra le altre app durante una conversazione. Disattivarlo dimentica le app consentite.</string>
 </resources>

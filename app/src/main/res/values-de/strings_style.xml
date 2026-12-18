@@ -147,7 +147,7 @@
     <string name="gestures_lock_settings">einstellungen</string>
     <string name="gestures_lock_on">die bildschirmsperre ist an</string>
     <string name="gestures_lock_off">die bildschirmsperre ist aus</string>
-    <string name="gestures_lock_why">android lässt einen launcher den bildschirm nur über eine bedienungshilfe sperren. die von omalauncher bekommt keine ereignisse und liest nichts auf dem bildschirm: sie sperrt nur. schalte sie in der liste ein, die sich öffnet</string>
+    <string name="gestures_lock_why">android lässt einen launcher den bildschirm nur über eine bedienungshilfe sperren. die von omalauncher lässt auch agenten in linux den bildschirm nutzen. schalte sie in der liste ein, die sich öffnet</string>
     <string name="gestures_lock_restricted">wenn android sagt, es sei eine eingeschränkte einstellung: app-info › ⋮ › eingeschränkte einstellungen zulassen, dann einschalten</string>
     <string name="gestures_hint">panels sind owl-dateien, die app-übersicht auch: bearbeite sie wie widgets oder lass deinen agenten eins bauen, übers menü des startbildschirms. ist nach oben wischen frei, öffnet ein tipp auf die leiste trotzdem die app-übersicht</string>
     <string name="gestures_stock_drawer">die standard-app-übersicht</string>

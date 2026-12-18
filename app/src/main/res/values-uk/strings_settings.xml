@@ -57,9 +57,6 @@
     <string name="permissions_call_log_uses">ваші дзвінки та видалення змахнутих · застосунки-телефони</string>
     <string name="permissions_sms">SMS</string>
     <string name="permissions_sms_uses">ваші SMS та надсилання написаних · застосунки й віджети повідомлень</string>
-    <string name="permissions_screen_lock">блокування екрана</string>
-    <string name="permissions_screen_lock_uses">служба спеціальних можливостей, яка лише блокує екран · подвійний дотик на головному екрані й віджети</string>
-    <string name="screen_lock_description">Дозволяє Omalauncher блокувати екран, коли ви двічі торкаєтеся головного екрана або про це просить віджет. Не отримує подій і нічого не читає з екрана.</string>
     <string name="permissions_restricted_settings">торкніться ⋮ › дозволити обмежені налаштування й спробуйте ще раз</string>
     <string name="permissions_contacts">контакти</string>
     <string name="permissions_contacts_uses">імена й номери, лише читання · застосунки-телефони</string>
@@ -108,4 +105,7 @@
     <string name="settings_days_ago">%1$d дн. тому</string>
     <string name="permissions_steps">фізична активність</string>
     <string name="permissions_steps_uses">ваші кроки за сьогодні, з лічильника кроків · віджети кроків · агенти через omalauncher steps</string>
+    <string name="permissions_screen_agent">блокування екрана й агенти</string>
+    <string name="permissions_screen_agent_uses">служба спеціальних можливостей · подвійне торкання блокує екран · агенти в linux читають екран, роблять знімки, торкаються й друкують у дозволених вами застосунках · бульбашка голосу з’являється поверх інших застосунків</string>
+    <string name="screen_agent_description">Дозволяє Omalauncher блокувати екран, коли ви двічі торкаєтеся головного екрана або про це просить віджет. Дає агентам-програмістам у Linux Omalauncher читати екран, робити знімки, торкатися й друкувати в застосунку, щойно ви його дозволите, і під час розмови показує бульбашку голосу Omalauncher поверх інших застосунків. Вимкнення забуває дозволені застосунки.</string>
 </resources>

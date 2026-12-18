@@ -36,6 +36,8 @@ import dev.omalauncher.linux.LinuxDns
 import dev.omalauncher.linux.LinuxState
 import dev.omalauncher.linux.OpenBridge
 import dev.omalauncher.linux.PhoneBridge
+import dev.omalauncher.linux.ScreenCommands
+import dev.omalauncher.system.ScreenApps
 import dev.omalauncher.linux.ComputerLink
 import dev.omalauncher.linux.DeviceSync
 import dev.omalauncher.linux.Pacman
@@ -158,7 +160,17 @@ class Runtime(
     val phoneFolders = PhoneFolders(context)
 
     /** `omalauncher` in the guest; `phone` is its old name. */
-    private val phoneBridge by lazy { PhoneBridge(context, proot, location, calendar, steps, { widgets.airpods }, { widgets.surroundings }, phoneFolders, { computerLink }, { deviceSync }, scope) }
+    val screenApps by lazy { ScreenApps(context) }
+
+    private val screenCommands by lazy {
+        ScreenCommands(ScreenAgent.declared(context), { ScreenAgent.control }, screenApps, save = { path, png ->
+            proot.guestFile(path)?.takeIf { it.parentFile?.isDirectory == true }?.let { file ->
+                runCatching { file.writeBytes(png) }.getOrNull()?.let { proot.guestFs.normalize(path) }
+            }
+        })
+    }
+
+    private val phoneBridge by lazy { PhoneBridge(context, proot, location, calendar, steps, { widgets.airpods }, { widgets.surroundings }, phoneFolders, { computerLink }, { deviceSync }, { screenCommands }, scope) }
 
     /** Computers linked through the Omarchy plugin, over SSH to the guest. */
     val computerLink: ComputerLink by lazy { ComputerLink(context, proot, widgets, themes, scope, { deviceSync.devices.isNotEmpty() }).also { it.onPauseChanged = { deviceSync.pauseChanged() } } }
@@ -324,6 +336,7 @@ class Runtime(
     fun start() {
         if (started) return
         started = true
+        if (ScreenAgent.declared(context) && !ScreenAgent.enabled(context)) screenApps.forget()
         scope.launch {
             withContext(Dispatchers.IO) {
                 launcherFiles.sync()
@@ -801,6 +814,10 @@ class Runtime(
 
     fun openVoice() {
         InstantActivity.startInstantly(context, Intent(context, VoiceActivity::class.java))
+    }
+
+    fun backToVoice() {
+        InstantActivity.startInstantly(context, VoiceActivity.back(context))
     }
 
     fun editByVoice(spec: WidgetSpec) {

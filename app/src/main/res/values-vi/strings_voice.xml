@@ -156,4 +156,14 @@
     <string name="voice_attach_paste">dán</string>
     <string name="voice_attach_failed">không đính kèm được ảnh đó</string>
     <string name="voice_detach">bỏ</string>
+    <string name="screen_ask_title">cho một agent dùng %1$s?</string>
+    <string name="screen_ask_detail">nó muốn chạm và gõ ở đó. cho phép kéo dài 10 phút, luôn luôn cho đến khi bạn tắt trong cài đặt</string>
+    <string name="screen_ask_no">không</string>
+    <string name="screen_ask_allow">cho phép</string>
+    <string name="screen_ask_always">luôn luôn</string>
+    <string name="voice_home_bubble">bong bóng trên màn hình chính</string>
+    <string name="voice_screen">màn hình</string>
+    <string name="voice_screen_on">agent có thể xem và dùng màn hình</string>
+    <string name="voice_screen_off">agent không xem được màn hình</string>
+    <string name="voice_screen_why">android chỉ cho agent xem màn hình qua một dịch vụ hỗ trợ tiếp cận. hãy bật dịch vụ của omalauncher trong danh sách vừa mở: agent sẽ đọc màn hình, và chỉ chạm, gõ trong các ứng dụng bạn cho phép. cùng dịch vụ đó khóa màn hình khi chạm hai lần</string>
 </resources>

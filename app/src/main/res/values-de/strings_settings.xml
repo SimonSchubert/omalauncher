@@ -59,9 +59,6 @@
     <string name="permissions_call_log_uses">deine anrufe, und löschen, was du wegwischst · telefon-apps</string>
     <string name="permissions_sms">sms</string>
     <string name="permissions_sms_uses">deine sms, und senden, was du schreibst · nachrichten-apps und -widgets</string>
-    <string name="permissions_screen_lock">bildschirmsperre</string>
-    <string name="permissions_screen_lock_uses">eine bedienungshilfe, die nur den bildschirm sperrt · doppeltippen auf home und widgets</string>
-    <string name="screen_lock_description">Lässt Omalauncher den Bildschirm sperren, wenn du doppelt auf Home tippst oder ein Widget darum bittet. Sie bekommt keine Ereignisse und liest nichts auf dem Bildschirm.</string>
     <string name="permissions_restricted_settings">tippe auf ⋮ › eingeschränkte einstellungen zulassen, dann nochmal</string>
     <string name="permissions_contacts">kontakte</string>
     <string name="permissions_contacts_uses">namen und nummern, nur lesen · telefon-apps</string>
@@ -114,4 +111,7 @@
     <string name="settings_days_ago">vor %1$d tg</string>
     <string name="permissions_steps">körperliche aktivität</string>
     <string name="permissions_steps_uses">deine schritte heute, vom schrittzähler · schritt-widgets · agenten mit omalauncher steps</string>
+    <string name="permissions_screen_agent">bildschirmsperre und agenten</string>
+    <string name="permissions_screen_agent_uses">eine bedienungshilfe · doppeltippen sperrt den bildschirm · agenten in linux lesen den bildschirm, machen screenshots und tippen und schreiben in apps, die du erlaubst · die blase von sprechen erscheint über anderen apps</string>
+    <string name="screen_agent_description">Lässt Omalauncher den Bildschirm sperren, wenn du doppelt auf Home tippst oder ein Widget darum bittet. Lässt die Coding-Agenten in Omalaunchers Linux lesen, was auf dem Bildschirm ist, Screenshots machen und in einer App tippen und schreiben, sobald du sie erlaubst, und zeigt während eines Gesprächs die Blase von Omalaunchers Sprechen über anderen Apps. Ausschalten vergisst die erlaubten Apps.</string>
 </resources>

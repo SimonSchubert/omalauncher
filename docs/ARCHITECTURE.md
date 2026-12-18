@@ -361,6 +361,42 @@ updater (see Updates), both builds run the same code:
 A flavor-specific class (`app/src/foss` and `app/src/play`) is only for code
 the other build can't ship, like Play's closed-source update library.
 
+## The screen agent
+
+`omalauncher screen` lets agents in Linux see the phone's screen and use it.
+It runs on `ScreenAgent`, the foss build's only accessibility service, which
+also locks the screen for the double-tap gesture; code checks
+`ScreenAgent.declared(context)`, and the guest's AGENTS.md describes the
+commands only where it is (`BuildLimits.SCREEN`).
+
+- `linux/ScreenCommands.kt` parses the words and does the checks, in this
+  order: declared, turned on, the phone unlocked, the user's consent. It
+  talks to the phone through `ScreenControl`, so its tests run on the JVM
+  with a fake.
+- `system/ScreenReader.kt` turns the window on top into numbered nodes;
+  `system/ScreenAccess.kt` taps, types, scrolls and opens apps. `NodeIds`
+  keeps a node's id for as long as it and its list row say the same, across listings, and
+  never gives the id to another node: a list row that came to show something
+  else is refused. A row's
+  text is listed once, on the row: ids skip the nodes that only repeat it.
+- Acting in an app, this launcher included, needs the user's yes, per app,
+  on a card at the bottom of the screen (`ui/voice/ScreenAsk.kt`, kept by
+  `system/ScreenApps.kt`): ten minutes, or always until the service is
+  turned off. Gestures are refused while the card shows, so an agent can't
+  tap its own yes. Commands run one at a time, and after the yes the target
+  is looked up again: if the screen changed meanwhile, nothing happens. A
+  command acts within 100 s or not at all, as the script in the guest gives
+  up after two minutes.
+  Reading the screen, opening an app and Android's own places (back, home,
+  recents, notifications, quick settings) don't ask.
+- While a voice conversation runs, `ui/voice/FloatingBubble.kt` keeps its
+  orb over other apps. It is an accessibility overlay (`ui/Overlay.kt`);
+  those windows sit above the status bar, so Voice itself stays an activity
+  started over the app. A screen command first sends Voice to the back, so
+  the agent sees the app. When the user types rather than talks, the answer
+  (or an approval the agent waits for) then shows on a card over the app,
+  `VoiceSession.unseen`, until they close it or go back to Voice.
+
 ## Where to change what
 
 Each recipe lists what a complete change touches. Tests go next to the code

@@ -123,4 +123,14 @@
     <string name="voice_attach_paste">вставить</string>
     <string name="voice_attach_failed">не удалось прикрепить картинку</string>
     <string name="voice_detach">убрать</string>
+    <string name="screen_ask_title">разрешить агенту пользоваться %1$s?</string>
+    <string name="screen_ask_detail">он хочет нажимать и печатать там. «разрешить» действует 10 минут, «всегда» — пока не выключите в настройках</string>
+    <string name="screen_ask_no">нет</string>
+    <string name="screen_ask_allow">разрешить</string>
+    <string name="screen_ask_always">всегда</string>
+    <string name="voice_home_bubble">пузырь на главном экране</string>
+    <string name="voice_screen">экран</string>
+    <string name="voice_screen_on">агент видит экран и может им пользоваться</string>
+    <string name="voice_screen_off">агент не видит экран</string>
+    <string name="voice_screen_why">android позволяет агенту видеть экран только через службу специальных возможностей. включите службу omalauncher в открывшемся списке: агент будет читать экран, а нажимать и печатать только в разрешённых вами приложениях. эта же служба блокирует экран двойным касанием</string>
 </resources>

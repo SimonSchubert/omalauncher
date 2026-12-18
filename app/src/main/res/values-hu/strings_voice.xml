@@ -121,4 +121,14 @@
     <string name="voice_attach_paste">beillesztés</string>
     <string name="voice_attach_failed">a képet nem sikerült csatolni</string>
     <string name="voice_detach">eltávolítás</string>
+    <string name="screen_ask_title">használhatja egy ügynök ezt: %1$s?</string>
+    <string name="screen_ask_detail">koppintani és gépelni szeretne benne. az engedélyezés 10 percig tart, a mindig addig, amíg a beállításokban ki nem kapcsolja</string>
+    <string name="screen_ask_no">nem</string>
+    <string name="screen_ask_allow">engedélyezés</string>
+    <string name="screen_ask_always">mindig</string>
+    <string name="voice_home_bubble">buborék a kezdőképernyőn</string>
+    <string name="voice_screen">képernyő</string>
+    <string name="voice_screen_on">az ügynök látja és használhatja a képernyőt</string>
+    <string name="voice_screen_off">az ügynök nem látja a képernyőt</string>
+    <string name="voice_screen_why">az android csak kisegítő szolgáltatáson keresztül engedi, hogy egy ügynök lássa a képernyőt. kapcsolja be az omalauncherét a megnyíló listában: az ügynök ezután olvassa a képernyőt, és csak az engedélyezett appokban koppint és gépel. ugyanez a szolgáltatás dupla koppintásra lezárja a képernyőt</string>
 </resources>
