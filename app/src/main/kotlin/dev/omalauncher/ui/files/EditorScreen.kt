@@ -52,7 +52,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.drawscope.translate
-import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
@@ -409,7 +409,7 @@ private fun Modifier.reachLeft(by: Dp) =
 
 private class EditorKey(
     val label: String,
-    val icon: ImageVector? = null,
+    val icon: Painter? = null,
     val rotation: Float = 0f,
     val repeats: Boolean = false,
     val action: () -> Unit,

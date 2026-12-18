@@ -2,6 +2,7 @@ package dev.omalauncher.ui.home
 
 import dev.omalauncher.R
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Arrangement
@@ -23,18 +24,21 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import dev.omalauncher.theme.LauncherStyle
 import dev.omalauncher.ui.BracketAction
 import dev.omalauncher.ui.EdgeGap
 import dev.omalauncher.ui.Mono
 import dev.omalauncher.theme.Palette
 import dev.omalauncher.ui.TextSize
 import dev.omalauncher.ui.frame
+import dev.omalauncher.ui.rememberPixelPainter
 import dev.omalauncher.ui.tile
 
 /**
@@ -87,6 +91,7 @@ internal fun Modifier.lockedTaps(locked: Boolean): Modifier =
 /** The symbols font has no lock. */
 @Composable
 private fun LockIcon(color: Color) {
+    if (LauncherStyle.pixelIcons) return Image(rememberPixelPainter("lock"), null, Modifier.size(16.dp), colorFilter = ColorFilter.tint(color))
     Canvas(Modifier.size(14.dp)) {
         val u = size.width / 24f
         val stroke = Stroke(2f * u, cap = StrokeCap.Round)

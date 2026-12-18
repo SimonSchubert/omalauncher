@@ -177,4 +177,7 @@
     <string name="style_wallpaper_like_home">stejná jako na ploše</string>
     <string name="style_wallpaper_image">obrázek</string>
     <string name="style_wallpaper_lock_use">zobrazit na obrazovce uzamčení</string>
+    <string name="style_launcher_icons">ikony launcheru</string>
+    <string name="style_icons_smooth">hladké</string>
+    <string name="style_icons_pixel">pixelové</string>
 </resources>

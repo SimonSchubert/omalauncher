@@ -5,6 +5,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -39,6 +40,7 @@ import dev.omalauncher.ui.CodeBlock
 import dev.omalauncher.ui.Mono
 import dev.omalauncher.ui.OverlayPanel
 import dev.omalauncher.theme.Palette
+import dev.omalauncher.ui.Mark
 import dev.omalauncher.ui.ReadingWidth
 import dev.omalauncher.ui.TextSize
 
@@ -127,7 +129,12 @@ fun SharedWidgetScreen(
 
             if (p != null) {
                 Spacer(Modifier.height(4.dp))
-                for (risk in shared.risks) BasicText("⚠ $risk", style = Mono.copy(color = Palette.red, fontSize = TextSize.Small))
+                for (risk in shared.risks) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Mark("⚠", "warning", Palette.red, fontSize = TextSize.Small)
+                        BasicText(risk, style = Mono.copy(color = Palette.red, fontSize = TextSize.Small))
+                    }
+                }
                 InstallDisclosure(shared.requires, shared.commands)
             }
 

@@ -109,6 +109,7 @@ import dev.omalauncher.widgets.runtime.PhoneSms
 import dev.omalauncher.widgets.runtime.PickedImages
 import dev.omalauncher.widgets.runtime.import
 import dev.omalauncher.PickActivity
+import dev.omalauncher.graphics.PixelIcons
 import dev.omalauncher.widgets.runtime.Services
 import dev.omalauncher.widgets.runtime.Sim
 import dev.omalauncher.widgets.runtime.Streams
@@ -322,6 +323,8 @@ class WidgetServices(
 
     override fun launcherIcon(key: String) =
         offered[key]?.let { (_, s) -> if (LauncherStyle.monochromeIcons) s.mask else s.icon } ?: appIconOf(runtime, key, LauncherStyle.monochromeIcons)
+
+    override fun pixelIcon(name: String) = PixelIcons.named(context, name)
 
     override fun launcherMask(key: String) = offered[key]?.let { (_, s) -> s.mask } ?: appIconOf(runtime, key, mono = true)
 

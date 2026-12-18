@@ -155,7 +155,7 @@ internal fun AppHit.act(
 
 internal fun AppHit.icons(runtime: Runtime): Pair<ImageBitmap?, ImageBitmap?> =
     when (this) {
-        is AppHit.Linux -> runtime.linuxApps.icons[app.id] to runtime.linuxApps.masks[app.id]
+        is AppHit.Linux -> runtime.linuxApps.icon(app.id, mono = false) to runtime.linuxApps.icon(app.id, mono = true)
         is AppHit.Owl -> runtime.owlIcon(spec, mono = false) to runtime.owlIcon(spec, mono = true)
         is AppHit.Android -> runtime.androidApps.icons[app.key] to runtime.androidApps.masks[app.key]
         is AppHit.Shortcut -> runtime.androidApps.icons[shortcut.key] to runtime.androidApps.masks[shortcut.key]
@@ -184,7 +184,7 @@ internal fun appIconOf(
     val id = key.substringAfter(':')
     return when (key.substringBefore(':')) {
         "a", "s" -> (if (mono) runtime.androidApps.masks else runtime.androidApps.icons)[id]
-        "l" -> (if (mono) runtime.linuxApps.masks else runtime.linuxApps.icons)[id]
+        "l" -> runtime.linuxApps.icon(id, mono)
         "o" -> runtime.widgets.apps().firstOrNull { it.file.name == id }?.let { runtime.owlIcon(it, mono) }
         else -> null
     }

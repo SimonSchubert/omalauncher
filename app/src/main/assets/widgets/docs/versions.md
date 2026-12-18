@@ -52,3 +52,4 @@ higher than the file needs only shuts out older launchers: a store widget at the
 - **31**: an animated GIF or WebP plays in `Image` and Canvas `image(...)` while it's on screen, where launchers before it show its first frame; `radius: screen`, a node's outline following the screen's rounded corners, and `screenRadius`, their radius; `photo = pickImage()` and `photos = pickImages()`, photos picked on Android for a widget to show
 - **32**: a `zht` set in `strings`, shown on a phone in Traditional Chinese, where launchers before it show the `zh` set; a file with one can declare a lower level; `appAction("pin", "launcher:store")`, the app store put on home; `wallpaper "…" { }` files
 - **33**: `android.acceleration`, `android.environment`, `android.compass`, `android.steps` and `steps("request")`, and `spin` in `android.motion`
+- **34**: `pixelIcons`, whether the launcher draws its icons in pixels, and `Image { src: "pixel:gear" }`, its pixel icons

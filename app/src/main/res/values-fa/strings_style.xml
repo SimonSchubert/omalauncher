@@ -219,4 +219,7 @@
     <string name="style_wallpaper_like_home">مثل صفحه اصلی</string>
     <string name="style_wallpaper_image">تصویر</string>
     <string name="style_wallpaper_lock_use">نمایش در صفحه قفل</string>
+    <string name="style_launcher_icons">نمادهای لانچر</string>
+    <string name="style_icons_smooth">صاف</string>
+    <string name="style_icons_pixel">پیکسلی</string>
 </resources>

@@ -3,7 +3,7 @@ keybar "terminal key bar" {
   // yours to change: ask your agent to edit them. .stock-keybar.owl next to it is this file as the launcher ships it, kept
   // up to date: compare the two to see what changed in a newer launcher. If this file is gone or doesn't compile, the
   // stock keys show instead.
-  meta { description: "The key bar over the keyboard while typing in a terminal: esc, tab, ctrl, alt, shift, the arrows, copy, paste and photos"; version: "1.9"; license: "MIT"; category: "system"; owl: 23 }
+  meta { description: "The key bar over the keyboard while typing in a terminal: esc, tab, ctrl, alt, shift, the arrows, copy, paste and photos"; version: "1.10"; license: "MIT"; category: "system"; owl: 34 }
   // The launcher's chevron; currentColor takes the tint.
   asset chevron = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNNy40MSwxNS40MUwxMiwxMC44M2w0LjU5LDQuNThMMTgsMTRsLTYsLTYgLTYsNnoiLz48L3N2Zz4="
   // Material Design Icons' copy, paste and image, for the clipboard keys and the one that pastes photos.
@@ -55,21 +55,21 @@ keybar "terminal key bar" {
       {label: "home", at: 8, key: "home"},
       {label: "up", at: 11, key: "up", repeats: true, arrow: 0},
       {label: "end", at: 9, key: "end"},
-      {label: "pgup", at: 14, key: "pgup", repeats: true, icon: pageIcon},
-      {label: str.copy, at: 16, key: "ctrl+insert", icon: copyIcon},
+      {label: "pgup", at: 14, key: "pgup", repeats: true, icon: pageIcon, pixel: "page"},
+      {label: str.copy, at: 16, key: "ctrl+insert", icon: copyIcon, pixel: "copy"},
       {label: "|", at: 7, key: "|"}
     ],
     [
       {label: "tab", at: 1, key: "tab"},
       {label: "ctrl", at: 2, latch: "ctrl"},
       {label: "alt", at: 3, latch: "alt"},
-      {label: "shift", at: 4, latch: "shift", icon: shiftIcon},
+      {label: "shift", at: 4, latch: "shift", icon: shiftIcon, pixel: "shift"},
       {label: "left", at: 10, key: "left", repeats: true, arrow: -90},
       {label: "down", at: 12, key: "down", repeats: true, arrow: 180},
       {label: "right", at: 13, key: "right", repeats: true, arrow: 90},
-      {label: "pgdn", at: 15, key: "pgdn", repeats: true, icon: pageIcon, rotation: 180},
-      {label: str.paste, at: 17, key: "shift+insert", icon: pasteIcon},
-      {label: str.photos, at: 18, images: true, icon: photo}
+      {label: "pgdn", at: 15, key: "pgdn", repeats: true, icon: pageIcon, pixel: "page", rotation: 180},
+      {label: str.paste, at: 17, key: "shift+insert", icon: pasteIcon, pixel: "paste"},
+      {label: str.photos, at: 18, images: true, icon: photo, pixel: "image"}
     ]
   ]
   // A phone on its side has room for them in one row, in the order of at, and little height to spare over its keyboard.
@@ -92,9 +92,9 @@ keybar "terminal key bar" {
       }
       onRelease: down = ""
       if k.arrow != null {
-        Image { src: chevron; size: 20; rotation: k.arrow; tint: down == k.label ? background : foreground; label: k.label }
+        Image { src: pixelIcons ? "pixel:up" : chevron; size: 20; rotation: k.arrow; tint: down == k.label ? background : foreground; label: k.label }
       } else if k.icon != null {
-        Image { src: k.icon; size: 20; rotation: k.rotation ?? 0; tint: down == k.label ? background : foreground; label: k.label }
+        Image { src: pixelIcons ? "pixel:" + k.pixel : k.icon; size: 20; rotation: k.rotation ?? 0; tint: down == k.label ? background : foreground; label: k.label }
       } else {
         Text { text: k.label; font: mono; fontSize: 14; maxLines: 1; align: center; color: down == k.label ? background : foreground }
       }
@@ -114,7 +114,7 @@ keybar "terminal key bar" {
       }
       onRelease: down = ""
       onTap: pickImages()
-      Image { src: k.icon; size: 20; tint: down == k.label ? background : foreground; label: k.label }
+      Image { src: pixelIcons ? "pixel:" + k.pixel : k.icon; size: 20; tint: down == k.label ? background : foreground; label: k.label }
     }
   }
 
@@ -133,7 +133,7 @@ keybar "terminal key bar" {
       onTap: latch(k.latch)
       onLongPress: latch(k.latch, "locked")
       if k.icon != null {
-        Image { src: k.icon; size: 20; tint: tint; label: k.label }
+        Image { src: pixelIcons ? "pixel:" + k.pixel : k.icon; size: 20; tint: tint; label: k.label }
       } else {
         Text { text: k.label; font: mono; fontSize: 14; align: center; color: tint }
       }

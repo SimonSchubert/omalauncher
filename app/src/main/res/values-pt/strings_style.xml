@@ -184,4 +184,7 @@
     <string name="style_wallpaper_like_home">igual à inicial</string>
     <string name="style_wallpaper_image">imagem</string>
     <string name="style_wallpaper_lock_use">mostrar na tela de bloqueio</string>
+    <string name="style_launcher_icons">ícones do launcher</string>
+    <string name="style_icons_smooth">suaves</string>
+    <string name="style_icons_pixel">pixel</string>
 </resources>

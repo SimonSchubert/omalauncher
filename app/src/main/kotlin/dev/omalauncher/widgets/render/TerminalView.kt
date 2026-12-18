@@ -42,6 +42,7 @@ import dev.omalauncher.wayland.WindowRenderer
 import dev.omalauncher.wayland.XdgToplevel
 import dev.omalauncher.ui.Mono
 import dev.omalauncher.theme.Palette
+import dev.omalauncher.ui.Mark
 import dev.omalauncher.ui.TextSize
 import dev.omalauncher.ui.keyActivated
 import dev.omalauncher.ui.linuxWindowInput
@@ -156,7 +157,7 @@ fun TerminalView(
                         .clickable { tiles.keyboard?.toggle() },
                     contentAlignment = Alignment.Center,
                 ) {
-                    BasicText("⌨", style = Mono.copy(color = Palette.foreground))
+                    Mark("⌨", "keyboard", Palette.foreground)
                 }
             }
             interactive ->

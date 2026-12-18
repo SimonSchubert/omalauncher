@@ -108,9 +108,12 @@ import dev.omalauncher.apps.AndroidAppCatalog
 import dev.omalauncher.apps.AppUsage
 import dev.omalauncher.apps.androidAppKey
 import dev.omalauncher.apps.androidShortcutKey
+import dev.omalauncher.graphics.PixelIcons
+import dev.omalauncher.graphics.pixelTile
 import dev.omalauncher.linux.LinuxAppCatalog
 import dev.omalauncher.storage.LauncherData
 import dev.omalauncher.storage.PhoneFolders
+import dev.omalauncher.theme.LauncherStyle
 
 class Runtime(
     private val context: Context,
@@ -602,39 +605,45 @@ class Runtime(
         androidKeyOf(shortcut)?.let { return if (mono) androidApps.masks[it] else androidApps.icons[it] }
         shortcut.owl?.let { file -> return widgets.specs.app(file)?.let { owlIcon(it, mono) } }
         val id = shortcut.linux?.id ?: return null
-        return if (mono) linuxApps.masks[id] else linuxApps.icons[id]
+        return linuxApps.icon(id, mono)
     }
 
     val storeLabel get() = context.getString(R.string.store_apps_title)
 
-    private var storeIcons by mutableStateOf<Triple<Int, Int, Pair<ImageBitmap, ImageBitmap>>?>(null)
+    private data class StoreLook(
+        val accent: Int,
+        val plate: Int,
+        val mark: Int,
+        val pixel: Boolean,
+    )
 
-    private var storeIconsAsked: Pair<Int, Int>? = null
+    private var storeIcons by mutableStateOf<Pair<StoreLook, Pair<ImageBitmap, ImageBitmap>>?>(null)
+
+    private var storeIconsAsked: StoreLook? = null
 
     @MainThread
     fun storeIcon(mono: Boolean): ImageBitmap? {
-        val accent = Palette.accent.toArgb()
-        val plate = Palette.surface.toArgb()
         val drawn = storeIcons
-        val wanted = accent to plate
-        if ((drawn == null || drawn.first != accent || drawn.second != plate) && storeIconsAsked != wanted) {
+        val wanted = StoreLook(Palette.accent.toArgb(), Palette.surface.toArgb(), (Palette.named("bright_magenta") ?: Palette.accent).toArgb(), LauncherStyle.pixelIcons)
+        if (drawn?.first != wanted && storeIconsAsked != wanted) {
             storeIconsAsked = wanted
             scope.launch {
-                val icons = withContext(Dispatchers.Default) { drawStoreIcons(accent, plate) } ?: return@launch
-                if (storeIconsAsked == wanted) storeIcons = Triple(accent, plate, icons)
+                val icons = withContext(Dispatchers.Default) { drawStoreIcons(wanted) } ?: return@launch
+                if (storeIconsAsked == wanted) storeIcons = wanted to icons
             }
         }
-        val icons = drawn?.third ?: return null
+        val icons = drawn?.second ?: return null
         return if (mono) icons.second else icons.first
     }
 
-    private fun drawStoreIcons(
-        accent: Int,
-        plate: Int,
-    ): Pair<ImageBitmap, ImageBitmap>? {
+    private fun drawStoreIcons(look: StoreLook): Pair<ImageBitmap, ImageBitmap>? {
         val size = (52 * context.resources.displayMetrics.density).toInt()
-        val icon = decodeSvgIcon(storeSvg(plate), size, accent) ?: return null
-        val bag = decodeSvgIcon(STORE_BAG_SVG, size, accent) ?: return null
+        if (look.pixel) {
+            val tile = pixelTile(PixelIcons.named(context, "app-store") ?: return null, size, look.plate, mapOf('m' to look.accent, 'k' to look.mark))
+            return tile.asImageBitmap() to bitmapMask(tile).asImageBitmap()
+        }
+        val icon = decodeSvgIcon(storeSvg(look.plate), size, look.accent) ?: return null
+        val bag = decodeSvgIcon(STORE_BAG_SVG, size, look.accent) ?: return null
         return icon.asImageBitmap() to bitmapMask(bag).asImageBitmap()
     }
 
@@ -787,7 +796,7 @@ class Runtime(
         name: String?,
     ): Agent? = launchedAgents[appId] ?: AGENTS.firstOrNull { it.name == name }
 
-    fun iconNamed(name: String): ImageBitmap? = linuxApps.apps.firstOrNull { it.name == name }?.let { linuxApps.icons[it.id] }
+    fun iconNamed(name: String): ImageBitmap? = linuxApps.apps.firstOrNull { it.name == name }?.let { linuxApps.icon(it.id, mono = false) }
 
     fun openSettings(
         page: SettingsPage = SettingsPage.Settings,
