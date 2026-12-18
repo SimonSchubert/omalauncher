@@ -1,205 +1,12 @@
 package dev.omalauncher.linux
 
 import dev.omalauncher.linux.PhoneBridge.Answer
-import dev.omalauncher.widgets.lang.Json
-import dev.omalauncher.widgets.lang.Lst
 import dev.omalauncher.widgets.lang.Num
 import dev.omalauncher.widgets.lang.Obj
 import dev.omalauncher.widgets.lang.Str
-import dev.omalauncher.widgets.lang.Value
-import dev.omalauncher.widgets.lang.bool
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-
-data class ScreenApp(
-    val pkg: String,
-    val label: String,
-)
-
-data class ScreenNode(
-    val role: String,
-    val text: String,
-    val desc: String,
-    val res: String,
-    val bounds: List<Int>,
-    val click: Boolean = false,
-    val edit: Boolean = false,
-    val scroll: Boolean = false,
-    val checked: Boolean? = null,
-    val selected: Boolean = false,
-    val focused: Boolean = false,
-    val label: String = "",
-    val state: String = "",
-    val disabled: Boolean = false,
-    val range: ScreenRange? = null,
-    val parent: Int? = null,
-) {
-    val said: List<String> get() = listOf(text, desc, label).filter { it.isNotEmpty() }
-
-    val plain: Boolean get() = !click && !edit && !scroll && checked == null && !selected && !focused && !disabled && state.isEmpty() && range == null
-}
-
-data class ScreenRange(
-    val min: Float,
-    val max: Float,
-    val now: Float,
-)
-
-data class ScreenView(
-    val app: ScreenApp,
-    val width: Int,
-    val height: Int,
-    val keyboard: Boolean,
-    val nodes: List<ScreenNode>,
-    val cut: Boolean = false,
-    val ids: List<Int> = nodes.indices.toList(),
-) {
-    private fun repeatsItsRow(node: ScreenNode): Boolean {
-        if (!node.plain) return false
-        val rows = generateSequence(node.parent) { nodes[it].parent }.map { nodes[it] }
-        return rows.any { row -> row.click && node.said.all { it in row.text || it in row.desc } }
-    }
-
-    fun json(): String {
-        val lines = nodes.withIndex().filterNot { repeatsItsRow(it.value) }.mapNotNull { (at, _) -> Json.write(line(at)) }
-        return Json.write(head()).orEmpty().removeSuffix("}") + ",\"nodes\":[\n" + lines.joinToString(",\n") + "\n]}"
-    }
-
-    internal fun line(at: Int): Value = nodes[at].json(ids[at])
-
-    private fun head(): Value =
-        Obj(
-            mapOf(
-                "app" to Str(app.pkg),
-                "label" to Str(app.label),
-                "width" to Num(width.toDouble()),
-                "height" to Num(height.toDouble()),
-                "keyboard" to bool(keyboard),
-            ) + if (cut) mapOf("cut" to bool(true)) else emptyMap(),
-        )
-}
-
-internal fun ScreenNode.json(id: Int): Value =
-    Obj(
-        buildMap {
-            put("id", Num(id.toDouble()))
-            put("role", Str(role))
-            if (text.isNotEmpty()) put("text", Str(text))
-            if (desc.isNotEmpty() && desc != text) put("desc", Str(desc))
-            if (label.isNotEmpty() && label != text && label != desc) put("label", Str(label))
-            if (state.isNotEmpty()) put("state", Str(state))
-            if (res.isNotEmpty()) put("res", Str(res))
-            put("bounds", Lst(bounds.map { Num(it.toDouble()) }))
-            if (click) put("click", bool(true))
-            if (edit) put("edit", bool(true))
-            if (scroll) put("scroll", bool(true))
-            checked?.let { put("checked", bool(it)) }
-            if (selected) put("selected", bool(true))
-            if (focused) put("focused", bool(true))
-            if (disabled) put("disabled", bool(true))
-            range?.let { r -> put("range", Lst(listOf(r.min, r.max, r.now).map { Num(it.toDouble()) })) }
-        },
-    )
-
-enum class ScrollWay { Up, Down, Left, Right }
-
-enum class ScreenKey { Enter, Tab, Backspace, Delete, Escape, Space, Up, Down, Left, Right, Home, End, PageUp, PageDown, SelectAll, Copy, Cut, Paste }
-
-enum class ScreenReveal { Shown, NotListed, NotOnThePage }
-
-enum class ScreenPlace { Back, Home, Recents, Notifications, Quick }
-
-class ScreenShot(
-    val png: ByteArray,
-    val width: Int,
-    val height: Int,
-)
-
-interface ScreenControl {
-    fun locked(): Boolean
-
-    suspend fun aside()
-
-    suspend fun read(): ScreenView?
-
-    fun hidden(): String?
-
-    suspend fun shot(): ScreenShot?
-
-    fun nodeApp(id: Int): ScreenApp?
-
-    fun appAt(
-        x: Int,
-        y: Int,
-    ): ScreenApp?
-
-    suspend fun inputApp(): ScreenApp?
-
-    suspend fun tap(id: Int): Boolean
-
-    suspend fun tap(
-        x: Int,
-        y: Int,
-    ): Boolean
-
-    suspend fun hold(id: Int): Boolean
-
-    suspend fun hold(
-        x: Int,
-        y: Int,
-    ): Boolean
-
-    suspend fun open(target: String): String?
-
-    fun scrollApp(id: Int?): ScreenApp?
-
-    suspend fun scroll(
-        id: Int?,
-        way: ScrollWay,
-    ): Boolean
-
-    fun reveal(text: String): ScreenReveal
-
-    fun field(id: Int): Boolean
-
-    fun focused(id: Int): Boolean
-
-    suspend fun swipe(
-        from: Pair<Int, Int>,
-        to: Pair<Int, Int>,
-        ms: Long,
-    ): Boolean
-
-    fun type(text: String): Boolean
-
-    fun fill(text: String): Boolean
-
-    fun key(key: ScreenKey): Boolean?
-
-    suspend fun zoom(
-        into: Boolean,
-        x: Int,
-        y: Int,
-    ): Boolean
-
-    fun set(
-        id: Int,
-        value: Float,
-    ): Boolean
-
-    fun go(place: ScreenPlace): Boolean
-
-    suspend fun settle()
-}
-
-enum class ScreenAnswer { Yes, No, Unanswered, NotAsked }
-
-fun interface ScreenConsent {
-    suspend fun ask(app: ScreenApp): ScreenAnswer
-
-    fun granted(app: ScreenApp): Boolean = false
-}
 
 class ScreenCommands(
     private val declared: Boolean,
@@ -246,7 +53,7 @@ class ScreenCommands(
             "wait" -> wait(c, rest)
             "zoom" -> zoom(c, rest)
             "set" -> set(c, rest)
-            else -> global(rest) { c.go(ScreenPlace.entries.first { it.name.lowercase() == word }) }
+            else -> global(rest) { c.go(ScreenPlace.entries.first { it.word == word }) }
         }.also { if (word in ACTS && it is Answer.Ok) c.settle() }
     }
 
@@ -285,7 +92,7 @@ class ScreenCommands(
         val first = rest.firstOrNull() ?: return Answer.Usage(usage)
         val labelled = rest.size == 2 && first == "text"
         if (rest.size == 2 && !labelled) {
-            val (x, y) = rest.map { it.toIntOrNull()?.takeIf { n -> n >= 0 } ?: return Answer.Usage(usage) }
+            val (x, y) = rest.map { it.whole() ?: return Answer.Usage(usage) }
             return act(c, { c.appAt(x, y) }, c.hidden()?.let(::withheld) ?: "nothing at $x,$y", sameScreen = true) { onPoint(x, y) }
         }
         if (rest.size > 2) return Answer.Usage(usage)
@@ -326,11 +133,16 @@ class ScreenCommands(
         c: ScreenControl,
         rest: List<String>,
     ): Answer {
-        val into = listOf("out", "in").indexOf(rest.firstOrNull()).takeIf { it >= 0 } ?: return Answer.Usage(ZOOM_USAGE)
+        val into =
+            when (rest.firstOrNull()) {
+                "in" -> true
+                "out" -> false
+                else -> return Answer.Usage(ZOOM_USAGE)
+            }
         if (rest.size != 1 && rest.size != 3) return Answer.Usage(ZOOM_USAGE)
-        val at = rest.drop(1).map { it.toIntOrNull()?.takeIf { n -> n >= 0 } ?: return Answer.Usage(ZOOM_USAGE) }
+        val at = rest.drop(1).map { it.whole() ?: return Answer.Usage(ZOOM_USAGE) }
         val (x, y) = at.ifEmpty { (c.read() ?: return Answer.Error(unread(c))).let { listOf(it.width / 2, it.height / 2) } }
-        return act(c, { c.appAt(x, y) }, "nothing at $x,$y", sameScreen = true) { c.zoom(into == 1, x, y) }
+        return act(c, { c.appAt(x, y) }, "nothing at $x,$y", sameScreen = true) { c.zoom(into, x, y) }
     }
 
     private suspend fun wait(
@@ -401,11 +213,11 @@ class ScreenCommands(
         rest: List<String>,
     ): Answer {
         if (rest.firstOrNull() == "to") return scrollTo(c, rest.drop(1))
-        val way = ScrollWay.entries.firstOrNull { it.name.lowercase() == rest.firstOrNull() } ?: return Answer.Usage(SCROLL_USAGE)
+        val way = ScrollWay.entries.firstOrNull { it.word == rest.firstOrNull() } ?: return Answer.Usage(SCROLL_USAGE)
         if (rest.size > 2) return Answer.Usage(SCROLL_USAGE)
-        val id = rest.getOrNull(1)?.let { it.toIntOrNull()?.takeIf { n -> n >= 0 } ?: return Answer.Usage(SCROLL_USAGE) }
+        val id = rest.getOrNull(1)?.let { it.whole() ?: return Answer.Usage(SCROLL_USAGE) }
         val missing = if (id == null) "nothing on the screen scrolls" else "node $id doesn't scroll, nor anything around it; ${STALE.substringAfter("; ")}"
-        return act(c, { c.scrollApp(id) }, missing, "it doesn't scroll further ${way.name.lowercase()}") { c.scroll(id, way) }
+        return act(c, { c.scrollApp(id) }, missing, "it doesn't scroll further ${way.word}") { c.scroll(id, way) }
     }
 
     private suspend fun scrollTo(
@@ -435,7 +247,7 @@ class ScreenCommands(
                 val view = c.read() ?: return Answer.Error(unread(c))
                 found(view)?.let { return it }
                 if (late) return Answer.Error("nothing says \"$text\" so far, and it took too long; run it again to go on from here")
-                val moved = scroll(c, listOf(way.name.lowercase()))
+                val moved = scroll(c, listOf(way.word))
                 if (moved is Answer.Denied) return moved
                 c.settle()
                 unchanged = if (c.read()?.nodes == view.nodes) unchanged + 1 else 0
@@ -452,7 +264,7 @@ class ScreenCommands(
         rest: List<String>,
     ): Answer {
         if (rest.size !in 4..5) return Answer.Usage(SWIPE_USAGE)
-        val n = rest.map { it.toIntOrNull()?.takeIf { v -> v >= 0 } ?: return Answer.Usage(SWIPE_USAGE) }
+        val n = rest.map { it.whole() ?: return Answer.Usage(SWIPE_USAGE) }
         val ms = n.getOrNull(4)?.toLong() ?: SWIPE_MS
         if (ms !in SWIPE_MIN_MS..SWIPE_MAX_MS) return Answer.Usage("screen swipe: the time is $SWIPE_MIN_MS to $SWIPE_MAX_MS ms")
         return act(c, { c.appAt(n[0], n[1]) }, "nothing at ${n[0]},${n[1]}", sameScreen = true) { c.swipe(n[0] to n[1], n[2] to n[3], ms) }
@@ -488,7 +300,7 @@ class ScreenCommands(
         c: ScreenControl,
         rest: List<String>,
     ): Answer {
-        val key = ScreenKey.entries.firstOrNull { it.name.lowercase() == rest.firstOrNull() } ?: return Answer.Usage(KEY_USAGE)
+        val key = ScreenKey.entries.firstOrNull { it.word == rest.firstOrNull() } ?: return Answer.Usage(KEY_USAGE)
         if (rest.size > 1) return Answer.Usage(KEY_USAGE)
         var unsupported = false
         val answer =
@@ -498,7 +310,7 @@ class ScreenCommands(
                 sent == true
             }
         val needs = if (key == ScreenKey.Enter) 11 else 13
-        return if (unsupported) Answer.Error("Android $needs or later sends ${key.name.lowercase()}; this phone is older") else answer
+        return if (unsupported) Answer.Error("Android $needs or later sends ${key.word}; this phone is older") else answer
     }
 
     private suspend fun act(
@@ -533,7 +345,7 @@ class ScreenCommands(
     }
 
     companion object {
-        private val PLACES = ScreenPlace.entries.map { it.name.lowercase() }
+        private val PLACES = ScreenPlace.entries.map { it.word }
         val WORDS = listOf("dump", "shot", "open", "tap", "hold", "scroll", "swipe", "zoom", "set", "type", "fill", "key", "enter", "wait") + PLACES
         private val ACTS = WORDS - setOf("dump", "shot", "wait")
         private const val WAIT_S = 10
@@ -541,7 +353,7 @@ class ScreenCommands(
         private const val BUDGET_MS = 100_000L
         private const val OPEN_USAGE = "screen open <app|link>: an Android or Linux app's name, package or id, or a link such as https://…, tel:…, geo:…"
         private const val WAIT_USAGE = "screen wait <text> [seconds]: until a node says it, $WAIT_S s unless given, at most $WAIT_MAX_S"
-        private val KEY_USAGE = "screen key <key>: one of ${ScreenKey.entries.joinToString(", ") { it.name.lowercase() }}"
+        private val KEY_USAGE = "screen key <key>: one of ${ScreenKey.entries.joinToString(", ") { it.word }}"
         private const val NOTHING = "nothing on the screen to read; is it on and unlocked?"
         private const val WAIT_STEP_MS = 500L
         private const val MAX_LISTED = 6
@@ -572,3 +384,7 @@ class ScreenCommands(
         private const val NO_FIELD = "no text field has the focus; tap one first"
     }
 }
+
+private val Enum<*>.word get() = name.lowercase()
+
+private fun String.whole(): Int? = toIntOrNull()?.takeIf { it >= 0 }

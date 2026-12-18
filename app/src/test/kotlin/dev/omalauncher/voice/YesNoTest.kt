@@ -5,11 +5,11 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class YesNoTest {
-    private fun yes(s: String) = VoiceSession.YES.containsMatchIn(s)
+    private fun yes(s: String) = YesNo.YES.containsMatchIn(s)
 
-    private fun no(s: String) = VoiceSession.NO.matches(s)
+    private fun no(s: String) = YesNo.NO.matches(s)
 
-    private fun always(s: String) = VoiceSession.ALWAYS.containsMatchIn(s)
+    private fun always(s: String) = YesNo.ALWAYS.containsMatchIn(s)
 
     @Test
     fun yesInEachLanguage() {

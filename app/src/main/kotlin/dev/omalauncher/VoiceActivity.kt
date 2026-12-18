@@ -36,7 +36,7 @@ class VoiceActivity : InstantActivity() {
             runtime.voice.openedAnew(if (again) null else about(intent))
         }
         setInstantContent {
-            VoiceScreen(runtime, opens = opens, shown = shown, onExit = ::backInstantly)
+            VoiceScreen(runtime, opens = opens, shown = shown)
         }
     }
 

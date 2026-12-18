@@ -8,7 +8,7 @@ class OpenableApp(
 
 internal fun appsCalled(
     target: String,
-    apps: List<OpenableApp>,
+    apps: Collection<OpenableApp>,
 ): List<OpenableApp> {
     val (linux, android) = apps.partition { it.linux != null }
     val exact = listOf<(OpenableApp) -> Boolean>({ it.id.equals(target, true) }, { it.name.equals(target, true) })

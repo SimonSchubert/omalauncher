@@ -71,8 +71,6 @@ class FloatingBubble(
             open()
         }
 
-    val shown get() = orb.shown
-
     @MainThread
     fun show() {
         if (orb.shown) return
@@ -118,17 +116,12 @@ class FloatingBubble(
         return bounds.width() to bounds.height()
     }
 
-    private fun edges(): Triple<Int, Int, Int> {
-        val (w, h) = screen()
-        val near = -(side * BubbleSize.OVERHANG).roundToInt()
-        val far = w - side + (side * BubbleSize.OVERHANG).roundToInt()
-        return Triple(near, far, (h - side).coerceAtLeast(0))
-    }
+    private fun room() = screen().let { (w, h) -> BubbleRoom(w, h, side) }
 
     private fun snap(animate: Boolean) {
-        val (near, far, bottom) = edges()
-        val toX = if (right) far else near
-        val toY = (down * bottom).roundToInt().coerceIn(0, bottom)
+        val room = room()
+        val toX = room.edge(right).roundToInt()
+        val toY = (down * room.bottom).roundToInt()
         settling?.cancel()
         if (!animate) return moveTo(toX, toY)
         val fromX = x
@@ -182,8 +175,8 @@ class FloatingBubble(
                     bin.visible(true)
                 }
                 if (dragging) {
-                    val (near, far, bottom) = edges()
-                    moveTo((startX + dx).roundToInt().coerceIn(near, far), (startY + dy).roundToInt().coerceIn(0, bottom))
+                    val room = room()
+                    moveTo((startX + dx).coerceIn(room.left, room.right).roundToInt(), (startY + dy).coerceIn(0f, room.bottom).roundToInt())
                     val over = nearBin()
                     if (over && !overBin) orb.haptic(HapticFeedbackConstants.CLOCK_TICK)
                     overBin = over
@@ -198,9 +191,9 @@ class FloatingBubble(
                     overBin = false
                     bin.visible(false)
                     if (drop) runtime()?.voice?.end()
-                    val (near, far, bottom) = edges()
-                    right = x > (near + far) / 2
-                    down = if (bottom > 0) y.toFloat() / bottom else BubbleSize.START
+                    val room = room()
+                    right = room.onRight(x.toFloat())
+                    down = room.down(y.toFloat())
                     snap(animate = true)
                 } else if (!held && e.actionMasked == MotionEvent.ACTION_UP) {
                     tap()
@@ -212,8 +205,7 @@ class FloatingBubble(
 
     private fun nearBin(): Boolean {
         val (bx, by) = bin.center() ?: return false
-        val reach = side * BubbleSize.DROP_REACH
-        return hypot(x + side / 2f - bx, y + side / 2f - by) < reach
+        return room().reaches(x.toFloat(), y.toFloat(), bx, by)
     }
 
     private fun tap() {

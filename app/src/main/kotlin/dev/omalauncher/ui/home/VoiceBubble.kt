@@ -38,6 +38,7 @@ import dev.omalauncher.R
 import dev.omalauncher.Runtime
 import dev.omalauncher.ScreenAgent
 import dev.omalauncher.ui.voice.BubbleOrb
+import dev.omalauncher.ui.voice.BubbleRoom
 import dev.omalauncher.ui.voice.BubbleSize
 import dev.omalauncher.ui.voice.PixelBin
 import dev.omalauncher.ui.voice.rememberTalk
@@ -63,14 +64,12 @@ internal fun VoiceBubble(
     var down by rememberSaveable { mutableFloatStateOf(BubbleSize.START) }
     BoxWithConstraints(modifier.fillMaxSize()) {
         val side = with(LocalDensity.current) { BubbleSize.SIDE.roundToPx() }
-        val nearX = -side * BubbleSize.OVERHANG
-        val farX = constraints.maxWidth - side + side * BubbleSize.OVERHANG
-        val farY = (constraints.maxHeight - side).coerceAtLeast(0).toFloat()
-        val x = remember { Animatable(if (right) farX else nearX) }
-        val y = remember { Animatable(down * farY) }
-        LaunchedEffect(farX, farY) {
-            x.snapTo(if (right) farX else nearX)
-            y.snapTo(down * farY)
+        val room = remember(constraints.maxWidth, constraints.maxHeight, side) { BubbleRoom(constraints.maxWidth, constraints.maxHeight, side) }
+        val x = remember { Animatable(room.edge(right)) }
+        val y = remember { Animatable(down * room.bottom) }
+        LaunchedEffect(room) {
+            x.snapTo(room.edge(right))
+            y.snapTo(down * room.bottom)
         }
         val scope = rememberCoroutineScope()
         val touch = remember { MutableInteractionSource() }
@@ -82,12 +81,8 @@ internal fun VoiceBubble(
         val bin = with(LocalDensity.current) { BubbleSize.BIN.roundToPx() }
         val binX = (constraints.maxWidth - bin) / 2f
         val binY = constraints.maxHeight - side / 2f - bin / 2f
-        val over by remember(binX, binY) {
-            derivedStateOf {
-                val dx = x.value + side / 2f - (binX + bin / 2f)
-                val dy = y.value + side / 2f - (binY + bin / 2f)
-                dragging && dx * dx + dy * dy < side * side * BubbleSize.DROP_REACH * BubbleSize.DROP_REACH
-            }
+        val over by remember(room, binX, binY) {
+            derivedStateOf { dragging && room.reaches(x.value, y.value, binX + bin / 2f, binY + bin / 2f) }
         }
         LaunchedEffect(over) { if (over) haptics.performHapticFeedback(HapticFeedbackType.SegmentTick) }
         fun settle() {
@@ -101,10 +96,10 @@ internal fun VoiceBubble(
                 }
                 return
             }
-            right = x.value > (nearX + farX) / 2
-            down = if (farY > 0f) y.value.coerceIn(0f, farY) / farY else BubbleSize.START
-            scope.launch { x.animateTo(if (right) farX else nearX, spring(dampingRatio = 0.7f, stiffness = Spring.StiffnessMediumLow)) }
-            scope.launch { y.animateTo(down * farY) }
+            right = room.onRight(x.value)
+            down = room.down(y.value)
+            scope.launch { x.animateTo(room.edge(right), spring(dampingRatio = 0.7f, stiffness = Spring.StiffnessMediumLow)) }
+            scope.launch { y.animateTo(down * room.bottom) }
         }
         if (dragging) {
             val grow by animateFloatAsState(if (over) 1.25f else 1f, label = "bin")
@@ -126,17 +121,17 @@ internal fun VoiceBubble(
             pressed = pressed,
             modifier =
                 Modifier
-                    .offset { IntOffset(x.value.roundToInt(), y.value.coerceIn(0f, farY).roundToInt()) }
+                    .offset { IntOffset(x.value.roundToInt(), y.value.coerceIn(0f, room.bottom).roundToInt()) }
                     .semantics { contentDescription = label }
-                    .pointerInput(farX, farY, binX, binY) {
+                    .pointerInput(room, binX, binY) {
                         detectDragGestures(
                             onDragStart = { dragging = true },
                             onDragEnd = ::settle,
                             onDragCancel = ::settle,
                         ) { change, drag ->
                             change.consume()
-                            scope.launch { x.snapTo((x.value + drag.x).coerceIn(nearX, farX)) }
-                            scope.launch { y.snapTo((y.value + drag.y).coerceIn(0f, farY)) }
+                            scope.launch { x.snapTo((x.value + drag.x).coerceIn(room.left, room.right)) }
+                            scope.launch { y.snapTo((y.value + drag.y).coerceIn(0f, room.bottom)) }
                         }
                     }.combinedClickable(
                         interactionSource = touch,

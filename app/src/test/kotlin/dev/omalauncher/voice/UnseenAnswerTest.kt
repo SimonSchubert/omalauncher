@@ -13,6 +13,7 @@ class UnseenAnswerTest {
 
     @Test fun anOldAnswerIsntShownAgain() {
         assertEquals(null, answerTo(listOf(Entry("agent", "hello"), Entry("you", "37 times 18?"))))
+        assertEquals(null, answerTo(listOf(Entry("agent", "hello"), Entry("you-image", "/x/a.png|/root/a.png"))))
         assertEquals(null, answerTo(emptyList()))
     }
 }

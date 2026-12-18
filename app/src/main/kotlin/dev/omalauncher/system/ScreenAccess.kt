@@ -7,7 +7,6 @@ import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Path
-import android.graphics.Rect
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -124,7 +123,7 @@ internal class ScreenAccess(
         val offered = n.actionList.map { it.id }
         val direct = DIRECT.getValue(way).id
         if (direct in offered) return n.performAction(direct)
-        val r = Rect().also { n.getBoundsInScreen(it) }
+        val r = n.bounds()
         val vertical = way == ScrollWay.Up || way == ScrollWay.Down
         if (vertical != r.width() > r.height() * SIDEWAYS) {
             val step = if (way == ScrollWay.Down || way == ScrollWay.Right) AccessibilityNodeInfo.ACTION_SCROLL_FORWARD else AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD
@@ -170,7 +169,7 @@ internal class ScreenAccess(
         n: AccessibilityNodeInfo,
         way: ScrollWay,
     ): Boolean {
-        val r = Rect().also { n.getBoundsInScreen(it) }
+        val r = n.bounds()
         if (r.isEmpty) return false
         val near = 1 - FLICK
         val x = r.exactCenterX()
@@ -186,13 +185,7 @@ internal class ScreenAccess(
     }
 
     override fun type(text: String): Boolean {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            val connection = service.inputMethod?.currentInputConnection
-            if (connection != null) {
-                connection.commitText(text, 1, null)
-                return true
-            }
-        }
+        if (commit(text, overAll = false)) return true
         val n = reader.input() ?: return false
         val before = if (n.isShowingHintText) "" else n.text?.toString().orEmpty()
         if (n.isPassword && before.isNotEmpty()) return false
@@ -209,15 +202,18 @@ internal class ScreenAccess(
 
     override fun fill(text: String): Boolean {
         val n = reader.input() ?: return false
-        if (n.onWebPage() && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            val connection = service.inputMethod?.currentInputConnection
-            if (connection != null) {
-                connection.performContextMenuAction(android.R.id.selectAll)
-                connection.commitText(text, 1, null)
-                return true
-            }
-        }
-        return setText(n, text)
+        return n.onWebPage() && commit(text, overAll = true) || setText(n, text)
+    }
+
+    private fun commit(
+        text: String,
+        overAll: Boolean,
+    ): Boolean {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return false
+        val connection = service.inputMethod?.currentInputConnection ?: return false
+        if (overAll) connection.performContextMenuAction(android.R.id.selectAll)
+        connection.commitText(text, 1, null)
+        return true
     }
 
     private fun setText(
@@ -253,8 +249,8 @@ internal class ScreenAccess(
             } else {
                 val pm = service.packageManager
                 val launchable = pm.queryIntentActivities(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0)
-                val android = launchable.map { OpenableApp(it.activityInfo.packageName, it.loadLabel(pm).toString()) }
-                val apps = appsCalled(target, android + ours.linuxApps().map { OpenableApp(it.id, it.name, it) })
+                val android = launchable.associateBy { OpenableApp(it.activityInfo.packageName, it.loadLabel(pm).toString()) }
+                val apps = appsCalled(target, android.keys + ours.linuxApps().map { OpenableApp(it.id, it.name, it) })
                 if (apps.isEmpty()) return "no app is called $target"
                 if (apps.size > 1) return "several apps match $target: ${apps.take(MAX_LISTED).joinToString(", ") { "${it.name} (${it.id})" }}; open one by what's in the brackets"
                 val app = apps.first()
@@ -262,7 +258,7 @@ internal class ScreenAccess(
                     withContext(Dispatchers.Main) { ours.launch(linux) }
                     return null
                 }
-                val activity = launchable.first { it.activityInfo.packageName == app.id && it.loadLabel(pm).toString() == app.name }.activityInfo
+                val activity = android.getValue(app).activityInfo
                 Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER).setClassName(activity.packageName, activity.name)
             }
         return try {
@@ -382,18 +378,12 @@ internal class ScreenAccess(
     ): T? = withTimeoutOrNull(within) { suspendCancellableCoroutine(ask) }
 
     private fun uncovered(n: AccessibilityNodeInfo): Pair<Int, Int>? {
-        val r = Rect().also { n.getBoundsInScreen(it) }
+        val r = n.bounds()
         val on = reader.appAt(r.centerX(), r.centerY()) ?: return null
         return if (on.pkg == n.packageName?.toString()) r.centerX() to r.centerY() else null
     }
 
     private fun AccessibilityNodeInfo.onWebPage() = upTo { it.className?.toString() == WEB_VIEW } != null
-
-    private fun AccessibilityNodeInfo.upTo(what: (AccessibilityNodeInfo) -> Boolean): AccessibilityNodeInfo? {
-        var n: AccessibilityNodeInfo? = this
-        while (n != null && !what(n)) n = n.parent
-        return n
-    }
 
     private fun point(
         x: Int,

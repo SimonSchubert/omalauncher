@@ -138,7 +138,7 @@ internal class ScreenReader(
         val acts = n.isClickable || n.isLongClickable || n.isEditable || n.isScrollable || n.isCheckable
         if (text.isEmpty() && desc.isEmpty() && label.isEmpty() && !acts) return null
         val shown = text.ifEmpty { if (desc.isEmpty() && !n.isEditable && !n.isScrollable) inner(n).takeIf { it.length <= MAX_TEXT }.orEmpty() else "" }
-        val r = Rect().also { n.getBoundsInScreen(it) }
+        val r = n.bounds()
         return ScreenNode(
             role = n.className?.toString().orEmpty().substringAfterLast('.'),
             text = shown.take(if (n.isEditable) MAX_FIELD else MAX_TEXT),
@@ -225,11 +225,7 @@ internal class ScreenReader(
     }
 
     fun scrollable(id: Int?): AccessibilityNodeInfo? {
-        if (id != null) {
-            var n = node(id)
-            while (n != null && !n.isScrollable) n = n.parent
-            return n
-        }
+        if (id != null) return node(id)?.upTo { it.isScrollable }
         val root = appWindow()?.second ?: return null
         var best: AccessibilityNodeInfo? = null
         var bestArea = 0L
@@ -238,7 +234,7 @@ internal class ScreenReader(
         while (todo.isNotEmpty() && seen++ < MAX_SEEN) {
             val n = todo.removeFirst()
             if (n.isVisibleToUser && n.isScrollable) {
-                val r = Rect().also { n.getBoundsInScreen(it) }
+                val r = n.bounds()
                 val area = r.width().toLong() * r.height()
                 if (area > bestArea) {
                     best = n
@@ -263,4 +259,12 @@ internal class ScreenReader(
         const val STILL_MS = 50L
         const val FOCUS_AGAIN_MS = 150L
     }
+}
+
+internal fun AccessibilityNodeInfo.bounds() = Rect().also(::getBoundsInScreen)
+
+internal fun AccessibilityNodeInfo.upTo(what: (AccessibilityNodeInfo) -> Boolean): AccessibilityNodeInfo? {
+    var n: AccessibilityNodeInfo? = this
+    while (n != null && !what(n)) n = n.parent
+    return n
 }
