@@ -100,6 +100,7 @@ import dev.omalauncher.ui.LocalPanelBack
 import dev.omalauncher.ui.Mono
 import dev.omalauncher.ui.OverlayPanel
 import dev.omalauncher.theme.Palette
+import dev.omalauncher.ui.Mark
 import dev.omalauncher.ui.PanelGap
 import dev.omalauncher.ui.PanelPadding
 import dev.omalauncher.ui.ReadingWidth
@@ -944,13 +945,9 @@ private fun Stars(stars: Double) =
             for (i in 1..5) {
                 val fill = (stars - (i - 1)).coerceIn(0.0, 1.0).toFloat()
                 Box {
-                    BasicText("★", style = Mono.copy(color = Palette.muted.copy(alpha = 0.4f), fontSize = TextSize.Body))
+                    Mark("★", "star", Palette.muted.copy(alpha = 0.4f))
                     if (fill > 0f) {
-                        BasicText(
-                            "★",
-                            Modifier.drawWithContent { clipRect(right = size.width * fill) { this@drawWithContent.drawContent() } },
-                            style = Mono.copy(color = Palette.accent, fontSize = TextSize.Body),
-                        )
+                        Mark("★", "star", Palette.accent, Modifier.drawWithContent { clipRect(right = size.width * fill) { this@drawWithContent.drawContent() } })
                     }
                 }
             }

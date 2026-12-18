@@ -182,4 +182,7 @@
     <string name="style_wallpaper_like_home">ana ekranla aynı</string>
     <string name="style_wallpaper_image">resim</string>
     <string name="style_wallpaper_lock_use">kilit ekranında göster</string>
+    <string name="style_launcher_icons">launcher simgeleri</string>
+    <string name="style_icons_smooth">pürüzsüz</string>
+    <string name="style_icons_pixel">piksel</string>
 </resources>

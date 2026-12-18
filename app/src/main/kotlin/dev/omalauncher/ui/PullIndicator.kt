@@ -7,12 +7,12 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.drawscope.translate
-import androidx.compose.ui.graphics.vector.VectorPainter
+import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.unit.dp
 import dev.omalauncher.theme.Palette
 
 fun DrawScope.drawPullIndicator(
-    painter: VectorPainter,
+    painter: Painter,
     distance: Float,
     threshold: Float,
     refreshing: Boolean,

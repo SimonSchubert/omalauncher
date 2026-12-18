@@ -227,4 +227,7 @@
     <string name="style_wallpaper_like_home">مثل الشاشة الرئيسية</string>
     <string name="style_wallpaper_image">صورة</string>
     <string name="style_wallpaper_lock_use">عرضها على شاشة القفل</string>
+    <string name="style_launcher_icons">أيقونات المشغّل</string>
+    <string name="style_icons_smooth">ناعمة</string>
+    <string name="style_icons_pixel">بكسل</string>
 </resources>

@@ -18,7 +18,7 @@ when lists reorder; over a map, `x` is each `{key, value}`), and `let x = ...` i
 | `Progress` | `value`, `max` (100), `color`, `track`. Full width and 8 dp high unless sized |
 | `Ring` | circular progress: `value`, `max` (1), `color`, `track`, `thickness` (6), `start`/`sweep` (degrees, 0 and 360; `start: 225; sweep: 270` makes a gauge). 64 dp unless sized |
 | `Sparkline` | `values` (a list, usually a `history`), `min` (0), `max`, `color`, `area: true` or a color, `thickness` (2). Full width and 48 dp high unless sized |
-| `Image` | `src`: an `asset`, a path in this system (`"~/pics/a.png"`), a photo from `pickImage()` (owl 31), an `https://` URL (owl 8, see Images from the web) or an Android app's icon (`"app:org.pkg"`, as the drawer shows it, badge included; a silhouette in the foreground color with monochrome icons; `"app:org.pkg@work"` and `"@clone"` ask for the copy in a work profile or the clone, owl 7), or any app's icon by its `android.recent` key (`"icon:l:foot"`, Linux and owl apps and shortcuts too; `android.recent` and `android.agents` give it as `icon`), or its silhouette whatever the icon style (`"mask:l:foot"`, to `tint` any color; `android.drawer` and `android.strip` give it as `mask`, owl 24), `fit: contain/cover/fill`, `tint`, `label` (what screen readers say for it, owl 11). An animated GIF or WebP plays while it's on screen (owl 31) |
+| `Image` | `src`: an `asset`, a path in this system (`"~/pics/a.png"`), a photo from `pickImage()` (owl 31), an `https://` URL (owl 8, see Images from the web) or an Android app's icon (`"app:org.pkg"`, as the drawer shows it, badge included; a silhouette in the foreground color with monochrome icons; `"app:org.pkg@work"` and `"@clone"` ask for the copy in a work profile or the clone, owl 7), or any app's icon by its `android.recent` key (`"icon:l:foot"`, Linux and owl apps and shortcuts too; `android.recent` and `android.agents` give it as `icon`), or its silhouette whatever the icon style (`"mask:l:foot"`, to `tint` any color; `android.drawer` and `android.strip` give it as `mask`, owl 24), `fit: contain/cover/fill`, `tint`, `label` (what screen readers say for it, owl 11). An animated GIF or WebP plays while it's on screen (owl 31). `"pixel:gear"` is one of the launcher's pixel icons (owl 34, see Pixel icons) |
 | `Canvas` | free drawing, see docs/drawing.md. Fills the space unless sized |
 | `Shader` | an AGSL shader, see docs/drawing.md. Fills the space unless sized |
 | `Spacer` | empty space: `size`, `width`, `height` or `weight` |
@@ -70,6 +70,25 @@ Every node also takes:
 
 `opacity`, `rotation`, `scale`, `offset`, colors and the contents of Canvas and
 Shader apply at draw time. Changing them, even every frame, costs no layout.
+
+## Pixel icons
+
+`pixelIcons` (owl 34) is true when the user picked pixel icons in settings › style (`style = "pixel"` under `[icons]` in
+style.toml), and `Image { src: "pixel:gear"; size: 22; tint: accent }` draws one of the launcher's own pixel icons, in
+the foreground color without a `tint`, whatever the user picked. A widget with icons of its own can follow the user:
+`Image { src: pixelIcons ? "pixel:gear" : gear; size: 22; tint: accent }`. Weather glyphs (`weatherIcon()` in
+`font: icon`) follow on their own. They look sharpest at `size: 20` and up. The names:
+
+`gear`, `folder`, `file`, `text`, `image`, `attach`, `search`, `more`, `plus`, `close`, `refresh`, `undo`,
+`redo`, `up`, `right`, `down`, `left`, `check`, `voice`, `mic`, `lock`, `keyboard`, `star`, `on`, `off`,
+`external`, `warning`, `play`, `pause`, `next`, `handle`, `minus`, `enter`, `diamond`, `note`, `copy`,
+`shift`, `page`, `previous`, `paste`, `bag`, `call`, `call-missed`, `backspace`, `message`, `person`,
+`add-person`, `video`, `recents`, `pad`, `contacts`, `delete`, `open`, `call-out`, `call-in`, `sun`, `uv`,
+`moon`, `partly-day`, `fog-day`, `showers-day`, `flurries-day`, `partly-night`, `fog-night`, `showers-night`,
+`flurries-night`, `cloudy`, `rain`, `snow`, `sleet`, `thunder`, `wind`, `humidity`, `rain-today`,
+`visibility`, `sunrise`, `sunset`, `pressure`, `moon-new`, `moon-waxing-crescent`, `moon-first-quarter`,
+`moon-waxing-gibbous`, `moon-full`, `moon-waning-gibbous`, `moon-last-quarter`, `moon-waning-crescent`, `x`,
+`github`
 
 ## The tile's size and corners
 

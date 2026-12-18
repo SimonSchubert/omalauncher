@@ -1312,7 +1312,7 @@ private fun rememberBitmap(
 
 @Composable
 private fun TopIcon(
-    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    icon: androidx.compose.ui.graphics.painter.Painter,
     label: String,
     onClick: () -> Unit,
 ) = Box(

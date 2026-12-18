@@ -1,10 +1,14 @@
 package dev.omalauncher.ui
 
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.PathParser
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.unit.dp
+import dev.omalauncher.theme.LauncherStyle
 
 /** Material glyphs, Apache 2.0. */
 private fun icon(
@@ -16,7 +20,7 @@ private fun icon(
         .addPath(PathParser().parsePathString(path).toNodes(), fill = SolidColor(Color.White))
         .build()
 
-object Icons {
+private object SmoothIcons {
     val Gear by lazy {
         icon(
             "gear",
@@ -110,4 +114,60 @@ object Icons {
     }
 
     val Chevron by lazy { icon("chevron", "M7.41,15.41L12,10.83l4.59,4.58L18,14l-6,-6 -6,6z") }
+}
+
+@Composable
+private fun painter(
+    smooth: ImageVector,
+    pixel: String,
+): Painter = if (LauncherStyle.pixelIcons) rememberPixelPainter(pixel) else rememberVectorPainter(smooth)
+
+object Icons {
+    val Gear: Painter
+        @Composable get() = painter(SmoothIcons.Gear, "gear")
+
+    val Folder: Painter
+        @Composable get() = painter(SmoothIcons.Folder, "folder")
+
+    val File: Painter
+        @Composable get() = painter(SmoothIcons.File, "file")
+
+    val TextFile: Painter
+        @Composable get() = painter(SmoothIcons.TextFile, "text")
+
+    val Image: Painter
+        @Composable get() = painter(SmoothIcons.Image, "image")
+
+    val Attach: Painter
+        @Composable get() = painter(SmoothIcons.Attach, "attach")
+
+    val X: Painter
+        @Composable get() = painter(SmoothIcons.X, "x")
+
+    val GitHub: Painter
+        @Composable get() = painter(SmoothIcons.GitHub, "github")
+
+    val Plus: Painter
+        @Composable get() = painter(SmoothIcons.Plus, "plus")
+
+    val Close: Painter
+        @Composable get() = painter(SmoothIcons.Close, "close")
+
+    val Refresh: Painter
+        @Composable get() = painter(SmoothIcons.Refresh, "refresh")
+
+    val More: Painter
+        @Composable get() = painter(SmoothIcons.More, "more")
+
+    val Search: Painter
+        @Composable get() = painter(SmoothIcons.Search, "search")
+
+    val Undo: Painter
+        @Composable get() = painter(SmoothIcons.Undo, "undo")
+
+    val Redo: Painter
+        @Composable get() = painter(SmoothIcons.Redo, "redo")
+
+    val Chevron: Painter
+        @Composable get() = painter(SmoothIcons.Chevron, "up")
 }
