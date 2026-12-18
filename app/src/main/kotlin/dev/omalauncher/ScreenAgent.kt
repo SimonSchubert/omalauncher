@@ -139,7 +139,7 @@ class ScreenAgent : AccessibilityService() {
     private fun show(ask: ScreenApps.Ask) {
         card?.destroy()
         cardFor = ask
-        card = Overlay(this, Gravity.BOTTOM, wide = true).also { it.show { ScreenAskCard(ask.app.label) { reply -> ask.reply.complete(reply) } } }
+        card = Overlay(this, Gravity.BOTTOM, wide = true, keepsScreenOn = true).also { it.show { ScreenAskCard(ask.app.label) { reply -> ask.reply.complete(reply) } } }
     }
 
     @MainThread

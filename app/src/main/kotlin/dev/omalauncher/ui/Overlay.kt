@@ -29,6 +29,7 @@ class Overlay(
     private val gravity: Int = Gravity.NO_GRAVITY,
     private val wide: Boolean = false,
     private val movable: Boolean = false,
+    private val keepsScreenOn: Boolean = false,
     private val onTouch: ((MotionEvent) -> Boolean)? = null,
 ) : LifecycleOwner,
     SavedStateRegistryOwner,
@@ -64,6 +65,7 @@ class Overlay(
                 override fun onTouchEvent(event: MotionEvent) = touch?.invoke(event) ?: super.onTouchEvent(event)
             }.apply {
                 addView(compose)
+                keepScreenOn = keepsScreenOn
                 setViewTreeLifecycleOwner(this@Overlay)
                 setViewTreeSavedStateRegistryOwner(this@Overlay)
                 setViewTreeViewModelStoreOwner(this@Overlay)
