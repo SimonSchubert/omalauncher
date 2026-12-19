@@ -60,6 +60,7 @@
     <string name="linux_agent_devin">เอเจนต์เขียนโค้ดของ Cognition</string>
     <string name="linux_agent_amp">เอเจนต์เขียนโค้ดจาก ampcode.com</string>
     <string name="linux_agent_commandcode">เอเจนต์เขียนโค้ดจาก commandcode.ai</string>
+    <string name="linux_agent_vibe">เอเจนต์เขียนโค้ดของ Mistral AI</string>
     <string name="linux_welcome_title">omarchy บนหน้าจอหลักของคุณ</string>
     <string name="linux_welcome_body">ธีมและวอลเปเปอร์ของ Omarchy แอป Android ของคุณ และวิดเจ็ตอยู่ด้วยกันบนหน้าจอหลัก ส่วน Arch Linux จะเพิ่มแอปเทอร์มินัลและเอเจนต์เขียนโค้ด ติดตั้งตอนนี้หรือภายหลังในการตั้งค่าก็ได้</string>
     <string name="linux_welcome_linux">linux</string>

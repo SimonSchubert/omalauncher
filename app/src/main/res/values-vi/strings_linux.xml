@@ -245,4 +245,5 @@
     <string name="linux_app_uninstall_failed">không gỡ cài đặt được %1$s</string>
     <string name="licenses_use_digital_eye">hình nền động của daniil43ru</string>
     <string name="licenses_use_jetbrains_mono">chữ số trong hình nền digital eye</string>
+    <string name="linux_agent_vibe">Tác nhân lập trình của Mistral AI</string>
 </resources>

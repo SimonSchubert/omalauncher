@@ -240,4 +240,5 @@
     <string name="linux_app_uninstall_failed">impossible de désinstaller %1$s</string>
     <string name="licenses_use_digital_eye">fond d\'écran animé de daniil43ru</string>
     <string name="licenses_use_jetbrains_mono">chiffres du fond d\'écran digital eye</string>
+    <string name="linux_agent_vibe">L’agent de code de Mistral AI</string>
 </resources>
