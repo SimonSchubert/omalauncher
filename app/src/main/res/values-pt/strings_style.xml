@@ -187,4 +187,5 @@
     <string name="style_launcher_icons">ícones do launcher</string>
     <string name="style_icons_smooth">suaves</string>
     <string name="style_icons_pixel">pixel</string>
+    <string name="style_home_page">abre na página</string>
 </resources>
