@@ -130,11 +130,9 @@
     <string name="backup_confirm_title">diese datei importieren?</string>
     <string name="backup_made">exportiert am %1$s von omalauncher %2$s</string>
     <string name="backup_imported">importiert</string>
-    <string name="backup_imported_todo">ist das eine neue installation, richte das neu ein: berechtigungen, omalauncher als home-app, telefonordner, live-hintergrund, linux, verbundene geräte, angeheftete app-verknüpfungen sowie passwörter und schlüssel in widgets.</string>
     <string name="backup_import_failed">der import ist fehlgeschlagen. hier ist alles wie vorher.</string>
     <string name="backup_no_picker">dieses telefon hat keine dateiauswahl</string>
     <string name="backup_export_about">speichert, was du ankreuzt, in einer datei. importiere sie in einer anderen installation, etwa der von github.</string>
-    <string name="backup_import_about">ersetzt, was hier ist, durch den inhalt der datei. das lässt sich nicht rückgängig machen: exportiere vorher, was du behalten willst. der launcher startet neu, offene linux-apps werden geschlossen.</string>
     <string name="backup_contents">in der datei: %1$s</string>
     <string name="backup_part_home">home und widgets</string>
     <string name="backup_part_home_about">seiten, ordner, widgets und ihre gespeicherten werte</string>
@@ -142,4 +140,18 @@
     <string name="backup_part_style_about">aussehen, gesten, deine eigenen themes und hintergründe</string>
     <string name="backup_part_settings">weitere einstellungen</string>
     <string name="backup_part_settings_about">sprache, voice, editor</string>
+    <string name="backup_import_about">ersetzt, was hier ist, durch den inhalt der datei. deine anderen widgets bleiben. das lässt sich nicht rückgängig machen: exportiere vorher, was du behalten willst. der launcher startet neu, offene linux-apps werden geschlossen.</string>
+    <string name="backup_imported_todo">ist das eine neue installation, richte das neu ein: berechtigungen, omalauncher als home-app, telefonordner, live-hintergrund, linux, verbundene geräte, angeheftete app-verknüpfungen sowie passwörter und schlüssel in widgets, falls du sie nicht importiert hast.</string>
+    <string name="backup_left_out_with_keys">nicht in der datei: linux und alles darin sowie verbundene geräte. wird der launcher deinstalliert, sind sie gelöscht.</string>
+    <string name="backup_part_keys">passwörter und schlüssel</string>
+    <string name="backup_part_keys_about">die in widgets gespeicherten, gesichert mit einem passwort deiner wahl</string>
+    <string name="backup_replaced">diese widgets gibt es hier und in der datei. die aus der datei ersetzen deine, samt gespeicherten werten: %1$s</string>
+    <string name="backup_password">passwort</string>
+    <string name="backup_password_again">passwort wiederholen</string>
+    <string name="backup_password_new">wähle ein passwort</string>
+    <string name="backup_password_about">es sichert die passwörter und schlüssel in der datei. ohne es lassen sie sich nicht importieren, und niemand kann es wiederherstellen.</string>
+    <string name="backup_password_import">die datei enthält passwörter und schlüssel. gib ihr passwort ein oder lass das feld leer, um ohne sie zu importieren.</string>
+    <string name="backup_password_wrong">falsches passwort</string>
+    <string name="backup_password_short">mindestens %1$d zeichen</string>
+    <string name="backup_passwords_differ">die passwörter stimmen nicht überein</string>
 </resources>

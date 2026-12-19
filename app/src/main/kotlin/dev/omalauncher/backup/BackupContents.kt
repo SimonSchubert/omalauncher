@@ -6,6 +6,7 @@ enum class BackupPart(
     val singleFiles: List<String> = emptyList(),
 ) {
     Home("home", listOf("home", "widgets", "widget-state", "widget-picked"), listOf("launcher-managed.json")),
+    Keys("keys"),
     Style("style", listOf("style", "themes", "backgrounds")),
     Settings("settings", singleFiles = listOf("voice/settings.json")),
     ;

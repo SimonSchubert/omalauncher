@@ -1,8 +1,12 @@
 package dev.omalauncher.backup
 
+import dev.omalauncher.upgrade.Managed
+import dev.omalauncher.upgrade.ManagedFiles
+import dev.omalauncher.upgrade.Policy
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertThrows
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -82,7 +86,7 @@ class BackupTest {
         new.put("voice/transcript-claude.json", "talk")
     }
 
-    private val all = BackupPart.entries.toSet()
+    private val all = BackupPart.entries.toSet() - BackupPart.Keys
 
     private fun export(
         version: Int = 60,
@@ -112,7 +116,8 @@ class BackupTest {
 
     private fun assertImported() {
         assertEquals("mine", new.text("widgets/mine.owl"))
-        assertEquals(null, new.text("widgets/stock.owl"))
+        assertEquals("stock", new.text("widgets/stock.owl"))
+        assertEquals("kept on failure", new.text("widget-state/stock.owl.secret"))
         assertEquals("{}", new.text("widget-state/mine.owl.json"))
         assertEquals(null, new.text("widget-state/mine.owl.secret"))
         assertEquals("green", new.text("themes/Grün/colors.toml"))
@@ -149,6 +154,74 @@ class BackupTest {
         assertEquals(emptyMap<String, Any>(), newPrefs.read("shortcuts"))
     }
 
+    @Test fun theFilesVersionOfAWidgetWinsButItsMissingKeyStays() {
+        new.put("widgets/mine.owl", "my other one")
+        new.put("widget-state/mine.owl.json", "[1]")
+        new.put("widget-state/mine.owl.secret", "my key")
+        new.put("widgets/.mine/data.json", "data")
+        new.put("widgets/.errors/stock.owl.txt", "error")
+        new.put("widget-picked/stock.owl/photo.jpg", "photo")
+        val swap = unpacked()
+        assertEquals(listOf("mine"), WidgetMerge(new, swap.staging).replaced())
+        swap.commit()
+        assertEquals(SwapOutcome.Imported, swap().apply())
+        assertEquals("mine", new.text("widgets/mine.owl"))
+        assertEquals("{}", new.text("widget-state/mine.owl.json"))
+        assertEquals("my key", new.text("widget-state/mine.owl.secret"))
+        assertEquals("data", new.text("widgets/.mine/data.json"))
+        assertEquals(null, new.text("widgets/.errors/stock.owl.txt"))
+        assertEquals("photo", new.text("widget-picked/stock.owl/photo.jpg"))
+    }
+
+    @Test fun aStockWidgetDeletedInTheExportStaysDeletedUnlessItIsUsedHere() {
+        val shipped = listOf("unused", "used", "edited").map { Managed(File(new, "widgets/$it.owl"), Policy.Seeded) { it.toByteArray() } }
+        ManagedFiles(new, File(new, "launcher-managed.json")).sync(shipped)
+        new.put("widget-state/used.owl.json", "{}")
+        new.put("widgets/edited.owl", "my edit")
+        new.text("launcher-managed.json")?.let { old.put("launcher-managed.json", it) }
+        val swap = unpacked()
+        assertEquals(emptyList<String>(), WidgetMerge(new, swap.staging).replaced())
+        swap.commit()
+        assertEquals(SwapOutcome.Imported, swap().apply())
+        assertEquals(null, new.text("widgets/unused.owl"))
+        assertEquals("used", new.text("widgets/used.owl"))
+        assertEquals("my edit", new.text("widgets/edited.owl"))
+    }
+
+    @Test fun finishesAMergeThatWasKilled() {
+        new.put("widget-state/stock.owl.json", "[2]")
+        unpacked().commit()
+        new.put("backup/ready/copy/half.txt", "half")
+        new.put("backup/ready/files/widget-state/stock.owl.json", "[2]")
+        assertEquals(SwapOutcome.Imported, swap().apply())
+        assertImported()
+        assertEquals("[2]", new.text("widget-state/stock.owl.json"))
+    }
+
+    @Test fun locksKeysWithAPassword() {
+        val keys = mapOf("a.owl" to "schlüssel".toByteArray())
+        val locked = BackupKeys.lock(keys, "pässword", iterations = 1000)
+        assertFalse("schl" in locked)
+        assertEquals("schlüssel", BackupKeys.unlock(locked, "pa\u0308ssword").getValue("a.owl").decodeToString())
+        assertThrows(WrongPassword::class.java) { BackupKeys.unlock(locked, "password") }
+        assertThrows(NotABackup::class.java) { BackupKeys.unlock("{}", "pässword") }
+    }
+
+    @Test fun carriesLockedKeysOnlyWhenTheyAreInTheExport() {
+        val parts = setOf(BackupPart.Home, BackupPart.Keys)
+        val out = tmp.newFolder("out")
+        val file = ByteArrayOutputStream().also { BackupFile.write(it, old, oldPrefs.saved(parts), BackupInfo(60, "2.1.0", 1000, parts), "locked") }
+        assertEquals(parts, BackupFile.unpack(file.toByteArray().inputStream(), out, 60).parts)
+        assertEquals("locked", out.text("keys.json"))
+        assertEquals(null, out.text("files/widget-state/mine.owl.secret"))
+        assertThrows(IllegalArgumentException::class.java) { BackupFile.write(ByteArrayOutputStream(), old, emptyMap(), BackupInfo(60, "2.1.0", 1000, parts)) }
+    }
+
+    @Test fun knowsAnEmptyKey() {
+        assertTrue(BackupKeys.isFilled("""{"key":{"value":"abc","hosts":["a.com"]}}""".toByteArray()))
+        assertFalse(BackupKeys.isFilled("""{"key":{"value":"","hosts":[]},"b":{"value":null}}""".toByteArray()))
+    }
+
     @Test fun describesTheExport() {
         val parts = setOf(BackupPart.Home, BackupPart.Settings)
         val out = tmp.newFolder("out")
@@ -159,6 +232,8 @@ class BackupTest {
 
     @Test fun finishesAfterAKilledStart() {
         unpacked().commit()
+        WidgetMerge(new, File(new, "backup/ready")).keepOwn()
+        new.put("backup/ready/merged", "")
         File(new, "backup/previous/files").mkdirs()
         File(new, "widgets").renameTo(File(new, "backup/previous/files/widgets"))
         File(new, "home").renameTo(File(new, "backup/previous/files/home"))

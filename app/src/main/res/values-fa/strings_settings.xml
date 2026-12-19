@@ -137,11 +137,9 @@
     <string name="backup_confirm_title">این فایل درون‌ریزی شود؟</string>
     <string name="backup_made">برون‌بری در %1$s با omalauncher %2$s</string>
     <string name="backup_imported">درون‌ریزی شد</string>
-    <string name="backup_imported_todo">اگر این نصب تازه است، این‌ها را دوباره تنظیم کنید: مجوزها، omalauncher به‌عنوان برنامهٔ خانه، پوشه‌های گوشی، کاغذدیواری زنده، لینوکس، دستگاه‌های متصل، میان‌برهای سنجاق‌شده، و گذرواژه‌ها و کلیدهای ویجت‌ها.</string>
     <string name="backup_import_failed">درون‌ریزی ناموفق بود. همه‌چیز مانند قبل است.</string>
     <string name="backup_no_picker">این گوشی انتخابگر فایل ندارد</string>
     <string name="backup_export_about">آنچه را علامت بزنید در یک فایل ذخیره می‌کند. آن را در نصب دیگری، مانند نسخهٔ github، درون‌ریزی کنید.</string>
-    <string name="backup_import_about">آنچه اینجاست را با محتوای فایل جایگزین می‌کند. این کار واگرد ندارد: برای نگه داشتن وضعیت فعلی، ابتدا آن را برون‌بری کنید. لانچر دوباره راه‌اندازی می‌شود و برنامه‌های باز لینوکس بسته می‌شوند.</string>
     <string name="backup_contents">در فایل: %1$s</string>
     <string name="backup_part_home">صفحهٔ اصلی و ویجت‌ها</string>
     <string name="backup_part_home_about">صفحه‌ها، پوشه‌ها، ویجت‌ها و مقدارهای ذخیره‌شده‌شان</string>
@@ -149,4 +147,18 @@
     <string name="backup_part_style_about">نما، حرکت‌ها، پوسته‌ها و پس‌زمینه‌های خودتان</string>
     <string name="backup_part_settings">تنظیمات دیگر</string>
     <string name="backup_part_settings_about">زبان، صدا، ویرایشگر</string>
+    <string name="backup_import_about">آنچه اینجاست را با محتوای فایل جایگزین می‌کند. ویجت‌های دیگرتان می‌مانند. این کار واگرد ندارد: برای نگه داشتن وضعیت فعلی، ابتدا آن را برون‌بری کنید. لانچر دوباره راه‌اندازی می‌شود و برنامه‌های باز لینوکس بسته می‌شوند.</string>
+    <string name="backup_imported_todo">اگر این نصب تازه است، این‌ها را دوباره تنظیم کنید: مجوزها، omalauncher به‌عنوان برنامهٔ خانه، پوشه‌های گوشی، کاغذدیواری زنده، لینوکس، دستگاه‌های متصل، میان‌برهای سنجاق‌شده، و گذرواژه‌ها و کلیدهای ویجت‌ها اگر درون‌ریزی‌شان نکرده‌اید.</string>
+    <string name="backup_left_out_with_keys">در فایل نیست: لینوکس و هرچه در آن است، و دستگاه‌های متصل. حذف لانچر آن‌ها را پاک می‌کند.</string>
+    <string name="backup_part_keys">گذرواژه‌ها و کلیدها</string>
+    <string name="backup_part_keys_about">آن‌هایی که در ویجت‌ها ذخیره شده‌اند، با گذرواژه‌ای که خودتان انتخاب می‌کنید</string>
+    <string name="backup_replaced">این ویجت‌ها در هر دو جا هستند. آن‌هایی که در فایل‌اند، با مقدارهای ذخیره‌شده‌شان، جای مال شما را می‌گیرند: %1$s</string>
+    <string name="backup_password">گذرواژه</string>
+    <string name="backup_password_again">تکرار گذرواژه</string>
+    <string name="backup_password_new">یک گذرواژه انتخاب کنید</string>
+    <string name="backup_password_about">از گذرواژه‌ها و کلیدهای درون فایل محافظت می‌کند. بدون آن درون‌ریزی نمی‌شوند و هیچ‌کس نمی‌تواند بازیابی‌اش کند.</string>
+    <string name="backup_password_import">این فایل گذرواژه و کلید دارد. گذرواژهٔ آن را وارد کنید، یا برای درون‌ریزی بدون آن‌ها خالی بگذارید.</string>
+    <string name="backup_password_wrong">گذرواژه نادرست است</string>
+    <string name="backup_password_short">دست‌کم %1$d نویسه</string>
+    <string name="backup_passwords_differ">گذرواژه‌ها یکسان نیستند</string>
 </resources>

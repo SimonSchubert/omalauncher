@@ -323,8 +323,8 @@ the bridges stay up, and whatever needs Linux opens its settings.
 
 Settings › backup writes the launcher's data to one file and reads it back, so
 it can move to an install signed with another key (Play to GitHub), where
-Android wants the old app uninstalled first. Linux, connected devices and
-widgets' sealed secrets aren't in it.
+Android wants the old app uninstalled first. Linux and connected devices aren't
+in it.
 
 - `BackupPart` is what the export screen lists to tick, each with its size; an
   import replaces only the parts its file holds. `BackupContents` lists what is
@@ -334,6 +334,12 @@ widgets' sealed secrets aren't in it.
 - `BackupFile` is the format: a `.tar.gz` with `manifest.json` first, then
   `prefs.json` and `files/`. A file from a newer launcher is refused. Older
   data needs no conversion here: the readers migrate it (`Versioned`).
+- Widgets' secrets are sealed with a key Android never gives out, so an export
+  opens them and locks them with a password (`BackupKeys`, in `keys.json`). An
+  import seals them again for this install before anything else is written.
+- Widgets that aren't in the file stay, with their values and secrets
+  (`WidgetMerge`). For a widget in both, the file's version and values win, and
+  its secrets too if the file has them.
 - An import unpacks into `files/backup/staging` and restarts the launcher.
   `App.attachBaseContext` then swaps it in (`BackupSwap`) before anything reads
   the data. What it replaces waits in `files/backup/previous` until it's done,

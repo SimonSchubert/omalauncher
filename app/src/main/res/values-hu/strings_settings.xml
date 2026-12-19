@@ -118,11 +118,9 @@
     <string name="backup_confirm_title">importálod ezt a fájlt?</string>
     <string name="backup_made">exportálva: %1$s, omalauncher %2$s</string>
     <string name="backup_imported">importálva</string>
-    <string name="backup_imported_todo">ha ez új telepítés, állítsd be újra: engedélyek, omalauncher mint kezdőképernyő-app, telefonmappák, élő háttérkép, linux, csatlakoztatott eszközök, kitűzött parancsikonok, valamint a widgetek jelszavai és kulcsai.</string>
     <string name="backup_import_failed">az importálás nem sikerült. minden maradt a régiben.</string>
     <string name="backup_no_picker">ezen a telefonon nincs fájlválasztó</string>
     <string name="backup_export_about">egy fájlba menti, amit bejelölsz. importáld egy másik telepítésben, például a githubosban.</string>
-    <string name="backup_import_about">az ittenieket a fájl tartalmára cseréli. nem vonható vissza: amit meg akarsz tartani, előbb exportáld. a launcher újraindul, a nyitott linuxos appok bezárulnak.</string>
     <string name="backup_contents">a fájlban: %1$s</string>
     <string name="backup_part_home">kezdőképernyő és widgetek</string>
     <string name="backup_part_home_about">oldalak, mappák, widgetek és mentett értékeik</string>
@@ -130,4 +128,18 @@
     <string name="backup_part_style_about">külső, gesztusok, saját témáid és háttereid</string>
     <string name="backup_part_settings">egyéb beállítások</string>
     <string name="backup_part_settings_about">nyelv, hang, szerkesztő</string>
+    <string name="backup_import_about">az ittenieket a fájl tartalmára cseréli. a többi widgeted megmarad. nem vonható vissza: amit meg akarsz tartani, előbb exportáld. a launcher újraindul, a nyitott linuxos appok bezárulnak.</string>
+    <string name="backup_imported_todo">ha ez új telepítés, állítsd be újra: engedélyek, omalauncher mint kezdőképernyő-app, telefonmappák, élő háttérkép, linux, csatlakoztatott eszközök, kitűzött parancsikonok, valamint a widgetek jelszavai és kulcsai, ha nem importáltad őket.</string>
+    <string name="backup_left_out_with_keys">nincs a fájlban: a linux és minden benne, valamint a csatlakoztatott eszközök. a launcher eltávolítása törli őket.</string>
+    <string name="backup_part_keys">jelszavak és kulcsok</string>
+    <string name="backup_part_keys_about">a widgetekben mentettek, egy általad választott jelszóval védve</string>
+    <string name="backup_replaced">ezek a widgetek mindkét helyen megvannak. a fájlban lévők a mentett értékeikkel a tieid helyére lépnek: %1$s</string>
+    <string name="backup_password">jelszó</string>
+    <string name="backup_password_again">jelszó újra</string>
+    <string name="backup_password_new">válassz jelszót</string>
+    <string name="backup_password_about">ez védi a fájlban lévő jelszavakat és kulcsokat. nélküle nem importálhatók, és senki sem tudja visszaállítani.</string>
+    <string name="backup_password_import">a fájl jelszavakat és kulcsokat tartalmaz. írd be a jelszavát, vagy hagyd üresen, ha nélkülük importálnál.</string>
+    <string name="backup_password_wrong">hibás jelszó</string>
+    <string name="backup_password_short">legalább %1$d karakter</string>
+    <string name="backup_passwords_differ">a jelszavak nem egyeznek</string>
 </resources>

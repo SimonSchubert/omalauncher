@@ -117,11 +117,9 @@
     <string name="backup_confirm_title">นำเข้าไฟล์นี้ไหม</string>
     <string name="backup_made">ส่งออกเมื่อ %1$s โดย omalauncher %2$s</string>
     <string name="backup_imported">นำเข้าแล้ว</string>
-    <string name="backup_imported_todo">หากเป็นการติดตั้งใหม่ ให้ตั้งค่าเหล่านี้อีกครั้ง: สิทธิ์ omalauncher เป็นแอปหน้าแรก โฟลเดอร์ในโทรศัพท์ วอลเปเปอร์เคลื่อนไหว linux อุปกรณ์ที่เชื่อมต่อ ทางลัดที่ปักหมุด และรหัสผ่านกับคีย์ในวิดเจ็ต</string>
     <string name="backup_import_failed">นำเข้าไม่สำเร็จ ทุกอย่างยังเหมือนเดิม</string>
     <string name="backup_no_picker">โทรศัพท์นี้ไม่มีตัวเลือกไฟล์</string>
     <string name="backup_export_about">บันทึกสิ่งที่คุณเลือกไว้ในไฟล์เดียว นำเข้าได้ในการติดตั้งอื่น เช่น เวอร์ชันจาก github</string>
-    <string name="backup_import_about">แทนที่สิ่งที่มีอยู่ที่นี่ด้วยข้อมูลในไฟล์ เลิกทำไม่ได้ หากต้องการเก็บของเดิมไว้ ให้ส่งออกก่อน ตัวเรียกใช้จะเริ่มใหม่และแอป linux ที่เปิดอยู่จะปิด</string>
     <string name="backup_contents">ในไฟล์: %1$s</string>
     <string name="backup_part_home">หน้าจอหลักและวิดเจ็ต</string>
     <string name="backup_part_home_about">หน้า โฟลเดอร์ วิดเจ็ตและค่าที่บันทึกไว้</string>
@@ -129,4 +127,18 @@
     <string name="backup_part_style_about">รูปลักษณ์ ท่าทาง ธีมและพื้นหลังของคุณ</string>
     <string name="backup_part_settings">การตั้งค่าอื่นๆ</string>
     <string name="backup_part_settings_about">ภาษา เสียง ตัวแก้ไข</string>
+    <string name="backup_import_about">แทนที่สิ่งที่มีอยู่ที่นี่ด้วยข้อมูลในไฟล์ วิดเจ็ตอื่นของคุณจะยังอยู่ เลิกทำไม่ได้ หากต้องการเก็บของเดิมไว้ ให้ส่งออกก่อน ตัวเรียกใช้จะเริ่มใหม่และแอป linux ที่เปิดอยู่จะปิด</string>
+    <string name="backup_imported_todo">หากเป็นการติดตั้งใหม่ ให้ตั้งค่าเหล่านี้อีกครั้ง: สิทธิ์ omalauncher เป็นแอปหน้าแรก โฟลเดอร์ในโทรศัพท์ วอลเปเปอร์เคลื่อนไหว linux อุปกรณ์ที่เชื่อมต่อ ทางลัดที่ปักหมุด และรหัสผ่านกับคีย์ในวิดเจ็ตหากไม่ได้นำเข้า</string>
+    <string name="backup_left_out_with_keys">ไม่อยู่ในไฟล์: linux และทุกอย่างในนั้น และอุปกรณ์ที่เชื่อมต่อ การถอนการติดตั้งตัวเรียกใช้จะลบสิ่งเหล่านี้</string>
+    <string name="backup_part_keys">รหัสผ่านและคีย์</string>
+    <string name="backup_part_keys_about">ที่บันทึกในวิดเจ็ต ล็อกด้วยรหัสผ่านที่คุณเลือก</string>
+    <string name="backup_replaced">วิดเจ็ตเหล่านี้มีทั้งสองที่ ตัวที่อยู่ในไฟล์พร้อมค่าที่บันทึกไว้จะแทนที่ของคุณ: %1$s</string>
+    <string name="backup_password">รหัสผ่าน</string>
+    <string name="backup_password_again">ใส่รหัสผ่านอีกครั้ง</string>
+    <string name="backup_password_new">เลือกรหัสผ่าน</string>
+    <string name="backup_password_about">ใช้ล็อกรหัสผ่านและคีย์ในไฟล์ หากไม่มีจะนำเข้าไม่ได้ และไม่มีใครกู้คืนได้</string>
+    <string name="backup_password_import">ไฟล์นี้มีรหัสผ่านและคีย์ ใส่รหัสผ่านของไฟล์ หรือเว้นว่างไว้เพื่อนำเข้าโดยไม่รวมสิ่งเหล่านี้</string>
+    <string name="backup_password_wrong">รหัสผ่านไม่ถูกต้อง</string>
+    <string name="backup_password_short">อย่างน้อย %1$d ตัวอักษร</string>
+    <string name="backup_passwords_differ">รหัสผ่านไม่ตรงกัน</string>
 </resources>

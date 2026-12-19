@@ -124,11 +124,9 @@
     <string name="backup_confirm_title">импортировать этот файл?</string>
     <string name="backup_made">экспортировано %1$s из omalauncher %2$s</string>
     <string name="backup_imported">импортировано</string>
-    <string name="backup_imported_todo">если это новая установка, настройте заново: разрешения, omalauncher как главный экран, папки телефона, живые обои, linux, подключённые устройства, закреплённые ярлыки, пароли и ключи в виджетах.</string>
     <string name="backup_import_failed">импорт не удался. всё осталось как было.</string>
     <string name="backup_no_picker">на этом телефоне нет выбора файлов</string>
     <string name="backup_export_about">сохраняет отмеченное в один файл. импортируйте его в другой установке, например с github.</string>
-    <string name="backup_import_about">заменяет то, что здесь есть, содержимым файла. это нельзя отменить: чтобы сохранить текущее, сначала экспортируйте его. лаунчер перезапустится, открытые приложения linux закроются.</string>
     <string name="backup_contents">в файле: %1$s</string>
     <string name="backup_part_home">главный экран и виджеты</string>
     <string name="backup_part_home_about">страницы, папки, виджеты и их сохранённые значения</string>
@@ -136,4 +134,18 @@
     <string name="backup_part_style_about">внешний вид, жесты, ваши темы и фоны</string>
     <string name="backup_part_settings">другие настройки</string>
     <string name="backup_part_settings_about">язык, голос, редактор</string>
+    <string name="backup_import_about">заменяет то, что здесь есть, содержимым файла. остальные ваши виджеты останутся. это нельзя отменить: чтобы сохранить текущее, сначала экспортируйте его. лаунчер перезапустится, открытые приложения linux закроются.</string>
+    <string name="backup_imported_todo">если это новая установка, настройте заново: разрешения, omalauncher как главный экран, папки телефона, живые обои, linux, подключённые устройства, закреплённые ярлыки, а также пароли и ключи в виджетах, если вы их не импортировали.</string>
+    <string name="backup_left_out_with_keys">не входит в файл: linux и всё в нём, подключённые устройства. при удалении лаунчера они стираются.</string>
+    <string name="backup_part_keys">пароли и ключи</string>
+    <string name="backup_part_keys_about">сохранённые в виджетах, под защитой пароля, который вы выберете</string>
+    <string name="backup_replaced">эти виджеты есть и здесь, и в файле. версии из файла вместе с сохранёнными значениями заменят ваши: %1$s</string>
+    <string name="backup_password">пароль</string>
+    <string name="backup_password_again">повторите пароль</string>
+    <string name="backup_password_new">выберите пароль</string>
+    <string name="backup_password_about">он защищает пароли и ключи в файле. без него их не импортировать, и восстановить его никто не сможет.</string>
+    <string name="backup_password_import">в файле есть пароли и ключи. введите его пароль или оставьте поле пустым, чтобы импортировать без них.</string>
+    <string name="backup_password_wrong">неверный пароль</string>
+    <string name="backup_password_short">минимум символов: %1$d</string>
+    <string name="backup_passwords_differ">пароли не совпадают</string>
 </resources>

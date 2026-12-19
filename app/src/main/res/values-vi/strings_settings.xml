@@ -136,11 +136,9 @@
     <string name="backup_confirm_title">nhập tệp này?</string>
     <string name="backup_made">xuất ngày %1$s bởi omalauncher %2$s</string>
     <string name="backup_imported">đã nhập</string>
-    <string name="backup_imported_todo">nếu đây là bản cài mới, hãy thiết lập lại: quyền, omalauncher làm ứng dụng màn hình chính, thư mục điện thoại, hình nền động, linux, thiết bị đã kết nối, lối tắt đã ghim, mật khẩu và khóa trong widget.</string>
     <string name="backup_import_failed">nhập thất bại. mọi thứ ở đây vẫn như cũ.</string>
     <string name="backup_no_picker">điện thoại này không có trình chọn tệp</string>
     <string name="backup_export_about">lưu những mục bạn chọn vào một tệp. nhập tệp đó ở bản cài khác, như bản từ github.</string>
-    <string name="backup_import_about">thay những gì ở đây bằng nội dung trong tệp. không thể hoàn tác: muốn giữ những gì đang có, hãy xuất trước. launcher khởi động lại và các ứng dụng linux đang mở sẽ đóng.</string>
     <string name="backup_contents">trong tệp: %1$s</string>
     <string name="backup_part_home">màn hình chính và widget</string>
     <string name="backup_part_home_about">trang, thư mục, widget và giá trị đã lưu</string>
@@ -148,4 +146,18 @@
     <string name="backup_part_style_about">diện mạo, cử chỉ, chủ đề và hình nền của bạn</string>
     <string name="backup_part_settings">cài đặt khác</string>
     <string name="backup_part_settings_about">ngôn ngữ, giọng nói, trình soạn thảo</string>
+    <string name="backup_import_about">thay những gì ở đây bằng nội dung trong tệp. các widget khác của bạn vẫn còn. không thể hoàn tác: muốn giữ những gì đang có, hãy xuất trước. launcher khởi động lại và các ứng dụng linux đang mở sẽ đóng.</string>
+    <string name="backup_imported_todo">nếu đây là bản cài mới, hãy thiết lập lại: quyền, omalauncher làm ứng dụng màn hình chính, thư mục điện thoại, hình nền động, linux, thiết bị đã kết nối, lối tắt đã ghim, và mật khẩu cùng khóa trong widget nếu bạn chưa nhập chúng.</string>
+    <string name="backup_left_out_with_keys">không có trong tệp: linux và mọi thứ bên trong, thiết bị đã kết nối. gỡ launcher sẽ xóa chúng.</string>
+    <string name="backup_part_keys">mật khẩu và khóa</string>
+    <string name="backup_part_keys_about">được lưu trong widget, khóa bằng mật khẩu bạn chọn</string>
+    <string name="backup_replaced">các widget này có ở cả hai nơi. bản trong tệp, cùng giá trị đã lưu, sẽ thay bản của bạn: %1$s</string>
+    <string name="backup_password">mật khẩu</string>
+    <string name="backup_password_again">nhập lại mật khẩu</string>
+    <string name="backup_password_new">chọn mật khẩu</string>
+    <string name="backup_password_about">nó khóa mật khẩu và khóa trong tệp. không có nó thì không nhập được, và không ai khôi phục được.</string>
+    <string name="backup_password_import">tệp có chứa mật khẩu và khóa. nhập mật khẩu của tệp, hoặc để trống để nhập mà không có chúng.</string>
+    <string name="backup_password_wrong">sai mật khẩu</string>
+    <string name="backup_password_short">ít nhất %1$d ký tự</string>
+    <string name="backup_passwords_differ">mật khẩu không khớp</string>
 </resources>

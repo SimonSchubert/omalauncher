@@ -140,11 +140,9 @@
     <string name="backup_confirm_title">zaimportować ten plik?</string>
     <string name="backup_made">wyeksportowano %1$s przez omalauncher %2$s</string>
     <string name="backup_imported">zaimportowano</string>
-    <string name="backup_imported_todo">jeśli to nowa instalacja, ustaw ponownie: uprawnienia, omalauncher jako ekran główny, foldery telefonu, animowaną tapetę, linuksa, połączone urządzenia, przypięte skróty oraz hasła i klucze w widżetach.</string>
     <string name="backup_import_failed">import nie powiódł się. wszystko zostało po staremu.</string>
     <string name="backup_no_picker">ten telefon nie ma selektora plików</string>
     <string name="backup_export_about">zapisuje zaznaczone rzeczy w jednym pliku. zaimportuj go w innej instalacji, np. tej z githuba.</string>
-    <string name="backup_import_about">zastępuje to, co tu jest, zawartością pliku. nie można tego cofnąć: aby zachować obecny stan, najpierw go wyeksportuj. launcher uruchomi się ponownie, a otwarte aplikacje linuksa się zamkną.</string>
     <string name="backup_contents">w pliku: %1$s</string>
     <string name="backup_part_home">ekran główny i widżety</string>
     <string name="backup_part_home_about">strony, foldery, widżety i ich zapisane wartości</string>
@@ -152,4 +150,18 @@
     <string name="backup_part_style_about">wygląd, gesty, twoje motywy i tła</string>
     <string name="backup_part_settings">inne ustawienia</string>
     <string name="backup_part_settings_about">język, głos, edytor</string>
+    <string name="backup_import_about">zastępuje to, co tu jest, zawartością pliku. twoje pozostałe widżety zostają. nie można tego cofnąć: aby zachować obecny stan, najpierw go wyeksportuj. launcher uruchomi się ponownie, a otwarte aplikacje linuksa się zamkną.</string>
+    <string name="backup_imported_todo">jeśli to nowa instalacja, ustaw ponownie: uprawnienia, omalauncher jako ekran główny, foldery telefonu, animowaną tapetę, linuksa, połączone urządzenia, przypięte skróty oraz hasła i klucze w widżetach, jeśli ich nie zaimportowano.</string>
+    <string name="backup_left_out_with_keys">poza plikiem: linux i cała jego zawartość oraz połączone urządzenia. odinstalowanie launchera je usuwa.</string>
+    <string name="backup_part_keys">hasła i klucze</string>
+    <string name="backup_part_keys_about">zapisane w widżetach, chronione wybranym przez ciebie hasłem</string>
+    <string name="backup_replaced">te widżety są w obu miejscach. te z pliku, z zapisanymi wartościami, zastąpią twoje: %1$s</string>
+    <string name="backup_password">hasło</string>
+    <string name="backup_password_again">powtórz hasło</string>
+    <string name="backup_password_new">wybierz hasło</string>
+    <string name="backup_password_about">chroni hasła i klucze w pliku. bez niego nie da się ich zaimportować i nikt go nie odzyska.</string>
+    <string name="backup_password_import">plik zawiera hasła i klucze. podaj jego hasło albo zostaw puste, aby zaimportować bez nich.</string>
+    <string name="backup_password_wrong">błędne hasło</string>
+    <string name="backup_password_short">minimalna liczba znaków: %1$d</string>
+    <string name="backup_passwords_differ">hasła się różnią</string>
 </resources>

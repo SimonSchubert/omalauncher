@@ -38,6 +38,7 @@ class NewerBackup(
 object BackupFile {
     const val MANIFEST = "manifest.json"
     const val PREFS = "prefs.json"
+    const val KEYS = "keys.json"
     const val FILES = "files"
     private const val VERSION = 1
     private const val MAX_JSON = 16L shl 20
@@ -48,7 +49,9 @@ object BackupFile {
         filesDir: File,
         prefs: SavedPrefs,
         info: BackupInfo,
+        lockedKeys: String? = null,
     ) {
+        require((BackupPart.Keys in info.parts) == (lockedKeys != null))
         TarArchiveOutputStream(GZIPOutputStream(out, 1 shl 16), "UTF-8").use { tar ->
             tar.setLongFileMode(TarArchiveOutputStream.LONGFILE_POSIX)
             tar.setBigNumberMode(TarArchiveOutputStream.BIGNUMBER_POSIX)
@@ -56,6 +59,7 @@ object BackupFile {
             val manifest = JSONObject().put("versionCode", info.versionCode).put("versionName", info.versionName).put("created", info.created).put("parts", JSONArray(info.parts.map { it.id }))
             tar.text(MANIFEST, Versioned.write(VERSION, manifest))
             tar.text(PREFS, encodePrefs(prefs))
+            lockedKeys?.let { tar.text(KEYS, it) }
             for (path in savedFiles(filesDir, info.parts)) {
                 val input = try {
                     FileInputStream(File(filesDir, path))
@@ -123,6 +127,7 @@ object BackupFile {
                         File(target, PREFS).writeText(encodePrefs(decodePrefs(tar.text(entry), info.parts)))
                         hasPrefs = true
                     }
+                    entry.name == KEYS && BackupPart.Keys in info.parts -> File(target, KEYS).writeText(tar.text(entry))
                     path != entry.name && BackupContents.savesFile(path) && BackupPart.ofFile(path) in info.parts -> {
                         val file = File(target, entry.name)
                         file.parentFile?.mkdirs()
@@ -130,7 +135,7 @@ object BackupFile {
                     }
                 }
             }
-            if (!hasPrefs) throw NotABackup()
+            if (!hasPrefs || (BackupPart.Keys in info.parts) != File(target, KEYS).isFile) throw NotABackup()
             while (gzip.read() >= 0) Unit
             info
         }

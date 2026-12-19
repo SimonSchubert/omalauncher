@@ -138,11 +138,9 @@
     <string name="backup_confirm_title">import this file?</string>
     <string name="backup_made">exported %1$s by omalauncher %2$s</string>
     <string name="backup_imported">imported</string>
-    <string name="backup_imported_todo">if this is a new install, set these up again: permissions, omalauncher as the home app, phone folders, the live wallpaper, linux, connected devices, pinned app shortcuts, and passwords and keys in widgets.</string>
     <string name="backup_import_failed">the import failed. everything here is as it was.</string>
     <string name="backup_no_picker">this phone has no file picker</string>
     <string name="backup_export_about">saves what you tick in one file. import it in another install, such as the one from github.</string>
-    <string name="backup_import_about">replaces what\'s here with what\'s in the file. this can\'t be undone: to keep what you have, export it first. the launcher restarts, and open linux apps close.</string>
     <string name="backup_contents">in the file: %1$s</string>
     <string name="backup_part_home">home and widgets</string>
     <string name="backup_part_home_about">pages, folders, widgets and their saved values</string>
@@ -150,4 +148,18 @@
     <string name="backup_part_style_about">look, gestures, your own themes and backgrounds</string>
     <string name="backup_part_settings">other settings</string>
     <string name="backup_part_settings_about">language, voice, editor</string>
+    <string name="backup_import_about">replaces what\'s here with what\'s in the file. your other widgets stay. this can\'t be undone: to keep what you have, export it first. the launcher restarts, and open linux apps close.</string>
+    <string name="backup_imported_todo">if this is a new install, set these up again: permissions, omalauncher as the home app, phone folders, the live wallpaper, linux, connected devices, pinned app shortcuts, and passwords and keys in widgets if you didn\'t import them.</string>
+    <string name="backup_left_out_with_keys">not in the file: linux and everything in it, and connected devices. uninstalling the launcher deletes them.</string>
+    <string name="backup_part_keys">passwords and keys</string>
+    <string name="backup_part_keys_about">the ones saved in widgets, locked with a password you choose</string>
+    <string name="backup_replaced">these widgets are in both places. the ones in the file, with their saved values, replace yours: %1$s</string>
+    <string name="backup_password">password</string>
+    <string name="backup_password_again">repeat the password</string>
+    <string name="backup_password_new">choose a password</string>
+    <string name="backup_password_about">it locks the passwords and keys in the file. without it they can\'t be imported, and nobody can recover it.</string>
+    <string name="backup_password_import">the file holds passwords and keys. enter its password, or leave this empty to import without them.</string>
+    <string name="backup_password_wrong">wrong password</string>
+    <string name="backup_password_short">at least %1$d characters</string>
+    <string name="backup_passwords_differ">the passwords don\'t match</string>
 </resources>

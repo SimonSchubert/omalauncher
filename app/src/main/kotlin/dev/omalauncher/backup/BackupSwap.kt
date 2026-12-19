@@ -51,6 +51,7 @@ class BackupSwap(
             try {
                 val parts = BackupFile.info(File(ready, BackupFile.MANIFEST).readText()).parts
                 try {
+                    if (BackupPart.Home in parts) keepOwnWidgets()
                     for (path in parts.flatMap { it.roots }) swap(path)
                     swapPrefs(parts)
                     SwapOutcome.Imported
@@ -65,6 +66,13 @@ class BackupSwap(
         runCatching { LauncherData.deleteTree(ready) }
         runCatching { LauncherData.deleteTree(previous) }
         return outcome
+    }
+
+    private fun keepOwnWidgets() {
+        val done = File(ready, "merged")
+        if (done.exists()) return
+        WidgetMerge(filesDir, ready).keepOwn()
+        done.createNewFile()
     }
 
     private fun swap(path: String) {

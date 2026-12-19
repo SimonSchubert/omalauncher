@@ -120,11 +120,9 @@
     <string name="backup_confirm_title">importovat tento soubor?</string>
     <string name="backup_made">exportováno %1$s z omalauncheru %2$s</string>
     <string name="backup_imported">importováno</string>
-    <string name="backup_imported_todo">pokud je to nová instalace, nastav znovu: oprávnění, omalauncher jako domovskou aplikaci, složky telefonu, živou tapetu, linux, připojená zařízení, připnuté zkratky a hesla a klíče ve widgetech.</string>
     <string name="backup_import_failed">import selhal. vše zůstalo, jak bylo.</string>
     <string name="backup_no_picker">tento telefon nemá výběr souborů</string>
     <string name="backup_export_about">uloží, co zaškrtneš, do jednoho souboru. importuj ho v jiné instalaci, třeba té z githubu.</string>
-    <string name="backup_import_about">nahradí to, co je tady, obsahem souboru. nejde to vrátit: co si chceš nechat, nejdřív exportuj. launcher se restartuje a otevřené linuxové aplikace se zavřou.</string>
     <string name="backup_contents">v souboru: %1$s</string>
     <string name="backup_part_home">plocha a widgety</string>
     <string name="backup_part_home_about">stránky, složky, widgety a jejich uložené hodnoty</string>
@@ -132,4 +130,18 @@
     <string name="backup_part_style_about">vzhled, gesta, tvoje motivy a pozadí</string>
     <string name="backup_part_settings">další nastavení</string>
     <string name="backup_part_settings_about">jazyk, hlas, editor</string>
+    <string name="backup_import_about">nahradí to, co je tady, obsahem souboru. tvoje ostatní widgety zůstanou. nejde to vrátit: co si chceš nechat, nejdřív exportuj. launcher se restartuje a otevřené linuxové aplikace se zavřou.</string>
+    <string name="backup_imported_todo">pokud je to nová instalace, nastav znovu: oprávnění, omalauncher jako domovskou aplikaci, složky telefonu, živou tapetu, linux, připojená zařízení, připnuté zkratky a hesla a klíče ve widgetech, pokud jsi je neimportoval(a).</string>
+    <string name="backup_left_out_with_keys">v souboru není: linux a vše v něm a připojená zařízení. odinstalováním launcheru se smažou.</string>
+    <string name="backup_part_keys">hesla a klíče</string>
+    <string name="backup_part_keys_about">uložené ve widgetech, chráněné heslem, které si zvolíš</string>
+    <string name="backup_replaced">tyto widgety jsou na obou místech. ty ze souboru i s uloženými hodnotami nahradí tvoje: %1$s</string>
+    <string name="backup_password">heslo</string>
+    <string name="backup_password_again">zopakuj heslo</string>
+    <string name="backup_password_new">zvol si heslo</string>
+    <string name="backup_password_about">chrání hesla a klíče v souboru. bez něj je nejde importovat a nikdo ho neobnoví.</string>
+    <string name="backup_password_import">soubor obsahuje hesla a klíče. zadej jeho heslo, nebo nech prázdné a importuj bez nich.</string>
+    <string name="backup_password_wrong">špatné heslo</string>
+    <string name="backup_password_short">minimální počet znaků: %1$d</string>
+    <string name="backup_passwords_differ">hesla se neshodují</string>
 </resources>
