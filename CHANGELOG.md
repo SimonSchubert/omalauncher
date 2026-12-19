@@ -4,6 +4,20 @@ The most important changes in each release. The Play Store notes for a release
 are in `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt`.
 Dates are when the build was uploaded to Play.
 
+## 2.1.0 (versionCode 60) – 2026-12-20
+
+- Home, widgets, style and settings can be exported to a file and imported in another install, such as when switching
+  from Google Play to GitHub: settings › backup. Your other widgets stay, and passwords and keys saved in widgets can
+  come along, locked with a password (#57).
+- An export can list the Linux apps you installed, and settings › packages installs everything that's missing at once,
+  after an import or when widgets need it.
+- The prompt bar's agent menu shows each agent's icon.
+- A long press in a face, app or panel goes to the nearest node with `onLongPress`, also from a child with only
+  `onTap`, instead of opening the home menu.
+- Fix: adding a widget crashed the launcher when the widgets folder was missing. A widget that keeps rebuilding a
+  colored 3D model filled the memory until the launcher crashed. Themes and wallpapers stayed missing after a failed
+  download until the next start.
+
 ## 2.0.0 (versionCode 59) – 2026-12-18
 
 - Only in the version from GitHub and F-Droid, once its accessibility service is turned on: agents in Linux can see
