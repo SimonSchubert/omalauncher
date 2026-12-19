@@ -95,6 +95,11 @@
     <string name="voice_parakeet_space">พื้นที่ไม่พอ: ต้องการอีก %1$s</string>
     <string name="voice_parakeet_damaged">ไฟล์ที่ดาวน์โหลดเสียหาย ลองอีกครั้ง</string>
     <string name="voice_parakeet_language">Parakeet ไม่รองรับ%1$s ระบบจดจำคำพูดของโทรศัพท์จะฟังแทน</string>
+    <string name="voice_recognition_russian">การจดจำคำพูดภาษารัสเซีย</string>
+    <string name="voice_recognition_as_above">เหมือนด้านบน</string>
+    <string name="voice_recognition_gigaam">GigaAM ในโทรศัพท์เครื่องนี้</string>
+    <string name="voice_gigaam_about">GigaAM ของ Sber จดจำภาษารัสเซียในโทรศัพท์เครื่องนี้เอง: ใช้ได้แบบออฟไลน์ ไม่มีเสียงบี๊บ ขนาดเพียงหนึ่งในสามของ Parakeet ดาวน์โหลด %1$s</string>
+    <string name="voice_gigaam_delete">ลบ GigaAM · %1$s</string>
     <string name="voice_reading">การอ่านออกเสียง</string>
     <string name="voice_reading_phone">การอ่านออกเสียงข้อความของโทรศัพท์</string>
     <string name="voice_reading_supertonic">Supertonic ในโทรศัพท์เครื่องนี้</string>
