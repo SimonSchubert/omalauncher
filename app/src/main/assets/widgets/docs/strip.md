@@ -66,6 +66,12 @@ for which ones.
 app's shortcuts for its menu. With a keyboard, the arrows move between the strip's apps, and on toward home's tiles from
 its edge.
 
-`strip.owl` is the stock strip: the recent apps, the long-press menu with shortcuts, and both directions.
+`strip.owl` is the stock strip, in two modes it switches between from any app's menu, or a tap on the strip's own
+empty ground, kept across restarts: the recent apps, with the long-press menu with shortcuts, and a pinned dock of at
+most seven apps, centred. Everything the dock knows lives in the panel's own persisted state — nothing outside feeds
+it — so the whole strip works on any phone, with Linux stopped or never installed. Each app's menu ends with the
+panel's controls: in history, the jump to the dock and whether this app joins it ("pin to dock", or back out again);
+in dock mode, the jump back and — for a pinned app — "<" and ">" around the unpin button, which move it a place left
+or right.
 `examples/strip-pinned` keeps apps in place first, sized to share the strip, with the recent ones after them; move it
 up into this folder as `strip.owl` to use it. `owl-check strip.owl` draws the strip above where the bar would be.
