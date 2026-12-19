@@ -184,7 +184,7 @@ fun StyleScreen(
             item { Flag(R.string.style_home_apps, R.string.style_boxed, R.string.style_icon_only, style, Style.APP_TILES) }
             item { Flag(R.string.style_recent_apps, R.string.style_shown, R.string.style_hidden, style, Style.RECENT_APPS) }
             if (style.style[Style.RECENT_APPS]) item { BarFileOption(runtime, onAgent, STRIP_TEXTS) }
-            item { HomePageOption(runtime.widgets.pages, style) }
+            item { HomePageOption(runtime.widgets, style) }
             item { Flag(R.string.style_empty_page_left, R.string.style_shown, R.string.style_hidden, style, Style.EMPTY_PAGE_LEFT) }
             item { Flag(R.string.style_empty_page_right, R.string.style_shown, R.string.style_hidden, style, Style.EMPTY_PAGE_RIGHT) }
             item { Flag(R.string.style_parallax, R.string.style_on, R.string.style_off, style, Style.PARALLAX) }
@@ -940,11 +940,16 @@ private fun CountOption(
 
 @Composable
 private fun HomePageOption(
-    pages: List<Int>,
+    engine: WidgetEngine,
     style: StyleStore,
 ) {
+    val pages = engine.pages
+    val numbers = engine.numbersOf(pages)
     val home = homePageIn(pages, style.style[Style.HOME_PAGE])
-    StyleOption(R.string.style_home_page, pages.map(Int::toString), pages.indexOf(home)) { i -> style.update { it.with(Style.HOME_PAGE, pages[i]) } }
+    StyleOption(R.string.style_home_page, numbers.map(Int::toString), pages.indexOf(home)) { i ->
+        engine.arrangePages(pages)
+        style.update { it.with(Style.HOME_PAGE, numbers[i]) }
+    }
 }
 
 @Composable
