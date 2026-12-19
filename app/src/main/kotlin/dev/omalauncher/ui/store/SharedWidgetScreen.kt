@@ -1,9 +1,11 @@
 package dev.omalauncher.ui.store
 
+import dev.omalauncher.ui.LocalPanelScrollEnd
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -37,7 +39,8 @@ import dev.omalauncher.ui.BracketAction
 import dev.omalauncher.ui.CodeBlock
 import dev.omalauncher.ui.Mono
 import dev.omalauncher.ui.OverlayPanel
-import dev.omalauncher.ui.Palette
+import dev.omalauncher.theme.Palette
+import dev.omalauncher.ui.Mark
 import dev.omalauncher.ui.ReadingWidth
 import dev.omalauncher.ui.TextSize
 
@@ -60,7 +63,7 @@ fun SharedWidgetScreen(
     var showSource by remember(link) { mutableStateOf(false) }
     val kind = result?.getOrNull()?.let { OwlKind.of(it.text) } ?: OwlKind.Widget
     val app = kind == OwlKind.App
-    OverlayPanel(stringResource(R.string.store_shared_title, stringResource(kindName(kind))), onDismiss, contentWidth = ReadingWidth) {
+    OverlayPanel(stringResource(R.string.store_shared_title, stringResource(kindName(kind))), onDismiss, contentWidth = ReadingWidth, scrollsUnderBars = true) {
         val result = result
         if (result == null) {
             if (Share.pasteId(link) != null) BasicText(stringResource(R.string.store_shared_fetching, Paste.HOST), style = Mono.copy(color = Palette.muted, fontSize = TextSize.Body))
@@ -73,7 +76,7 @@ fun SharedWidgetScreen(
             return@OverlayPanel
         }
         val p = shared.program
-        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(LocalPanelScrollEnd.current), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             BasicText(shared.name.ifEmpty { stringResource(if (app) R.string.store_shared_unnamed_app else R.string.store_shared_unnamed_widget) }, style = Mono.copy(fontSize = TextSize.Title))
             if (p != null) {
                 val size = p.size?.let { " · ${it.first}x${it.second}" } ?: ""
@@ -110,7 +113,7 @@ fun SharedWidgetScreen(
                                     OwlKind.Face -> stringResource(R.string.store_add_as_face)
                                     OwlKind.Widget -> stringResource(R.string.store_add_to_page, page)
                                     OwlKind.Panel -> stringResource(R.string.store_add_to_panels)
-                                    OwlKind.Keybar, OwlKind.Strip -> stringResource(R.string.store_add_to_widgets_folder)
+                                    OwlKind.Keybar, OwlKind.Strip, OwlKind.Wallpaper -> stringResource(R.string.store_add_to_widgets_folder)
                                 },
                                 Palette.accent,
                             ) {
@@ -126,7 +129,12 @@ fun SharedWidgetScreen(
 
             if (p != null) {
                 Spacer(Modifier.height(4.dp))
-                for (risk in shared.risks) BasicText("⚠ $risk", style = Mono.copy(color = Palette.red, fontSize = TextSize.Small))
+                for (risk in shared.risks) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Mark("⚠", "warning", Palette.red, fontSize = TextSize.Small)
+                        BasicText(risk, style = Mono.copy(color = Palette.red, fontSize = TextSize.Small))
+                    }
+                }
                 InstallDisclosure(shared.requires, shared.commands)
             }
 

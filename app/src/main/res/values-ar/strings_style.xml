@@ -12,7 +12,6 @@
     <!-- The font of the launcher and its widgets. -->
     <string name="style_launcher_widgets">المشغّل والأدوات</string>
     <string name="style_theme">السمة</string>
-    <string name="style_background">الخلفية</string>
     <string name="style_terminal">الطرفية</string>
 
     <!-- Option names and their choices, in a narrow column beside the choices. -->
@@ -122,7 +121,6 @@
 
     <!-- Backgrounds. -->
     <string name="style_add_image">+ صورة</string>
-    <string name="style_wallpaper_active">✓ خلفية android وألوان النظام تتبع السمة (تُحدَّث ألوان النظام بعد انطفاء الشاشة)</string>
     <string name="style_wallpaper_use">استخدام كخلفية android + ألوان النظام</string>
     <string name="style_remove_background_title">إزالة الخلفية؟</string>
 
@@ -189,7 +187,7 @@
     <string name="gestures_lock_settings">الإعدادات</string>
     <string name="gestures_lock_on">قفل الشاشة مفعّل</string>
     <string name="gestures_lock_off">قفل الشاشة متوقف</string>
-    <string name="gestures_lock_why">لا يسمح android للمشغّل بقفل الشاشة إلا عبر خدمة إمكانية الوصول. خدمة omalauncher لا تتلقى أي أحداث ولا تقرأ شيئًا من الشاشة: إنها تقفل فقط. فعّلها في القائمة التي تُفتح</string>
+    <string name="gestures_lock_why">لا يسمح android للمشغّل بقفل الشاشة إلا عبر خدمة إمكانية الوصول. خدمة omalauncher تتيح أيضًا للوكلاء في لينكس استخدام الشاشة. فعّلها في القائمة التي تُفتح</string>
     <string name="gestures_lock_restricted">إذا قال android إنه إعداد مقيّد: معلومات التطبيق › ⋮ › السماح بالإعدادات المقيّدة، ثم فعّلها</string>
     <string name="gestures_hint">اللوحات ملفات owl، ومنها الدرج: عدّلها كما تعدّل الأدوات، أو أنشئ لوحة عبر وكيلك من قائمة الشاشة الرئيسية. إذا لم يُعيَّن شيء للسحب للأعلى، يبقى النقر على شريط الإدخال يفتح الدرج</string>
     <!-- Home's error banner, for a panel that doesn't compile. -->
@@ -217,4 +215,19 @@
     <string name="gestures_share">مشاركة</string>
     <string name="gestures_app_drawer">درج التطبيقات</string>
     <string name="style_terminal_splash">حركة البدء</string>
+    <string name="style_page_turn">قلب الصفحة</string>
+    <string name="style_page_turn_flat">مسطح</string>
+    <string name="style_page_turn_curl">ملتف</string>
+    <string name="style_screens_frame">الإطار</string>
+    <string name="style_screens_wrap">ملء الشاشة</string>
+    <string name="style_screens_inset">بهامش</string>
+    <string name="style_wallpaper_animated">متحركة</string>
+    <string name="style_wallpaper">خلفية</string>
+    <string name="style_wallpaper_lock">شاشة القفل</string>
+    <string name="style_wallpaper_like_home">مثل الشاشة الرئيسية</string>
+    <string name="style_wallpaper_image">صورة</string>
+    <string name="style_wallpaper_lock_use">عرضها على شاشة القفل</string>
+    <string name="style_launcher_icons">أيقونات المشغّل</string>
+    <string name="style_icons_smooth">ناعمة</string>
+    <string name="style_icons_pixel">بكسل</string>
 </resources>

@@ -12,7 +12,6 @@
     <!-- The font of the launcher and its widgets. -->
     <string name="style_launcher_widgets">런처 및 위젯</string>
     <string name="style_theme">테마</string>
-    <string name="style_background">배경</string>
     <string name="style_terminal">터미널</string>
 
     <!-- Option names and their choices, in a narrow column beside the choices. -->
@@ -122,7 +121,6 @@
 
     <!-- Backgrounds. -->
     <string name="style_add_image">+ 이미지</string>
-    <string name="style_wallpaper_active">✓ Android 배경화면과 시스템 색상이 테마를 따릅니다(시스템 색상은 화면이 꺼진 후 업데이트됩니다)</string>
     <string name="style_wallpaper_use">Android 배경화면 및 시스템 색상으로 사용</string>
     <string name="style_remove_background_title">배경을 삭제하시겠습니까?</string>
 
@@ -179,7 +177,7 @@
     <string name="gestures_lock_settings">설정</string>
     <string name="gestures_lock_on">화면 잠금이 사용 중입니다</string>
     <string name="gestures_lock_off">화면 잠금이 사용 중지되었습니다</string>
-    <string name="gestures_lock_why">Android에서 런처가 화면을 잠그려면 접근성 서비스가 필요합니다. Omalauncher의 서비스는 이벤트를 받지 않고 화면의 내용도 읽지 않으며, 화면을 잠그기만 합니다. 열리는 목록에서 사용 설정하세요</string>
+    <string name="gestures_lock_why">Android에서 런처가 화면을 잠그려면 접근성 서비스가 필요합니다. Omalauncher의 서비스는 linux의 에이전트가 화면을 사용하는 데에도 쓰입니다. 열리는 목록에서 사용 설정하세요</string>
     <string name="gestures_lock_restricted">Android에서 제한된 설정이라고 표시되면 앱 정보 › ⋮ › 제한된 설정 허용을 선택한 후 사용 설정하세요</string>
     <string name="gestures_hint">패널은 owl 파일이며 앱 서랍도 그중 하나입니다. 위젯처럼 수정하거나, 홈 메뉴에서 에이전트로 새로 만들 수 있습니다. 위로 스와이프가 \'없음\'이어도 바를 탭하면 앱 서랍이 열립니다</string>
     <!-- Home's error banner, for a panel that doesn't compile. -->
@@ -207,4 +205,19 @@
     <string name="gestures_share">공유</string>
     <string name="gestures_app_drawer">앱 서랍</string>
     <string name="style_terminal_splash">시작 애니메이션</string>
+    <string name="style_page_turn">페이지 넘기기</string>
+    <string name="style_page_turn_flat">평면</string>
+    <string name="style_page_turn_curl">넘김</string>
+    <string name="style_screens_frame">테두리</string>
+    <string name="style_screens_wrap">전체 화면</string>
+    <string name="style_screens_inset">여백</string>
+    <string name="style_wallpaper_animated">움직임</string>
+    <string name="style_wallpaper">배경화면</string>
+    <string name="style_wallpaper_lock">잠금 화면</string>
+    <string name="style_wallpaper_like_home">홈과 동일</string>
+    <string name="style_wallpaper_image">이미지</string>
+    <string name="style_wallpaper_lock_use">잠금 화면에 표시</string>
+    <string name="style_launcher_icons">런처 아이콘</string>
+    <string name="style_icons_smooth">부드럽게</string>
+    <string name="style_icons_pixel">픽셀</string>
 </resources>

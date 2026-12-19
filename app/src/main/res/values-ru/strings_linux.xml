@@ -14,7 +14,6 @@
     <string name="linux_step_no_kernel">Удаление пакетов ядра</string>
     <string name="linux_step_packages">Установка пакетов</string>
     <string name="linux_step_keymap">Компиляция раскладки клавиатуры</string>
-    <string name="linux_step_cliamp">Установка cliamp</string>
     <string name="linux_step_agent">Установка %1$s</string>
     <string name="linux_step_downloaded">%1$d из %2$d МБ</string>
     <string name="linux_step_downloaded_unknown">%1$d МБ</string>
@@ -38,8 +37,6 @@
     <string name="linux_error_cant_run">Linux не может выполнять здесь команды (код %1$d)</string>
     <string name="linux_error_kernel">ядро этого телефона не даёт программам Linux запускать другие программы, поэтому установку продолжить нельзя. кастомным прошивкам с ядром 4.14 нужен коммит ядра 05b289263772 от их мейнтейнера; подробнее в issue #105 на github</string>
     <string name="linux_error_command">`%1$s`: ошибка (код %2$d)</string>
-    <string name="linux_error_cliamp_mismatch">загруженный cliamp не совпадает с %1$s</string>
-    <string name="linux_error_cant_replace">не удаётся заменить %1$s</string>
 
     <string name="linux_job_installing">установка</string>
     <string name="linux_job_removing">удаление</string>
@@ -244,4 +241,9 @@
     <string name="link_paused">на паузе. ни одно устройство не достанет до этого, и оно ни за кем не следует, пока не возобновишь.</string>
     <string name="link_activity">активность</string>
     <string name="link_activity_none">пока ничего</string>
+    <string name="linux_app_removes_package">Будет удалён пакет %1$s и всё, что было нужно только ему.</string>
+    <string name="linux_app_deletes_file">Будет удалён файл %1$s.</string>
+    <string name="linux_app_uninstall_failed">не удалось удалить %1$s</string>
+    <string name="licenses_use_digital_eye">анимированные обои, автор daniil43ru</string>
+    <string name="licenses_use_jetbrains_mono">цифры в обоях digital eye</string>
 </resources>

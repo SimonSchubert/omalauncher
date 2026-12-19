@@ -1,5 +1,5 @@
 widget "owl" {
-  meta { owl: 27; description: "A pixel owl to look after. Tap to hatch it, feed it and pet it; it sleeps at night and dances to your music"; version: "1.4"; license: "MIT"; category: "fun" }
+  meta { owl: 27; description: "A pixel owl to look after. Tap to hatch it, feed it and pet it; it sleeps at night and dances to your music"; version: "1.7"; license: "MIT"; category: "fun" }
   // Breathing, blinking and dancing step a few times a second: 10 is plenty. The rocking egg and the hop
   // and flap after a tap are smooth motion, so 30 for those.
   fps: time >= tapAt && time - tapAt < 3 ? 30 : !hatched ? (modes.saver ? 15 : 30) : modes.saver ? 5 : 10
@@ -47,6 +47,11 @@ widget "owl" {
       eggShort: "点按孵化"; egg: "一颗蛋 · 点按孵化"; hungryShort: "点按喂食"; hungry: "饿了 · 点按喂食"
       music: "音乐"; minutes: n => "${n}分钟"; hours: n => "${n}小时"
       day: d => "第 ${d} 天"; tiredShort: b => "累了 · ${b}%"; tired: b => "累了 · 电量 ${b}%"; fed: t => "${t}前喂过"
+    }
+    zht {
+      eggShort: "輕觸孵化"; egg: "一顆蛋 · 輕觸孵化"; hungryShort: "輕觸餵食"; hungry: "餓了 · 輕觸餵食"
+      music: "音樂"; minutes: n => "${n}分鐘"; hours: n => "${n}小時"
+      day: d => "第 ${d} 天"; tiredShort: b => "累了 · ${b}%"; tired: b => "累了 · 電量 ${b}%"; fed: t => "${t}前餵過"
     }
     ru {
       eggShort: "яйцо · нажмите"; egg: "яйцо · нажмите, и сова вылупится"; hungryShort: "покормить"; hungry: "голодная · нажмите, чтобы покормить"
@@ -102,6 +107,21 @@ widget "owl" {
       eggShort: "dotknij, aby wykluć"; egg: "jajo · dotknij, aby wykluć"; hungryShort: "dotknij, aby nakarmić"; hungry: "głodna · dotknij, aby nakarmić"
       music: "muzyka"; minutes: n => "${n} min"; hours: n => "${n} godz."
       day: d => "dzień ${d}"; tiredShort: b => "zmęczona · ${b}%"; tired: b => "zmęczona · bateria ${b}%"; fed: t => "karmiona ${t} temu"
+    }
+    th {
+      eggShort: "แตะเพื่อฟัก"; egg: "ไข่ · แตะเพื่อฟัก"; hungryShort: "แตะเพื่อให้อาหาร"; hungry: "หิวแล้ว · แตะเพื่อให้อาหาร"
+      music: "เพลง"; minutes: n => "${n} นาที"; hours: n => "${n} ชม."
+      day: d => "วันที่ ${d}"; tiredShort: b => "เหนื่อย · ${b}%"; tired: b => "เหนื่อย · แบตเตอรี่ ${b}%"; fed: t => "กินเมื่อ ${t} ที่แล้ว"
+    }
+    cs {
+      eggShort: "ťukněte na vejce"; egg: "vejce · klepnutím se vylíhne"; hungryShort: "klepnutím krmíte"; hungry: "má hlad · klepnutím nakrmíte"
+      music: "hudba"; minutes: n => "${n} min"; hours: n => "${n} h"
+      day: d => "den ${d}"; tiredShort: b => "unavená · ${b} %"; tired: b => "unavená · baterie ${b} %"; fed: t => "krmena před ${t}"
+    }
+    hu {
+      eggShort: "koppintson rá"; egg: "tojás · koppintson rá"; hungryShort: "etesse meg"; hungry: "éhes · etesse meg"
+      music: "zene"; minutes: n => "${n} perce"; hours: n => "${n} órája"
+      day: d => "${d}. nap"; tiredShort: b => "fáradt · ${b}%"; tired: b => "fáradt · akku ${b}%"; fed: t => "${t} evett"
     }
   }
 

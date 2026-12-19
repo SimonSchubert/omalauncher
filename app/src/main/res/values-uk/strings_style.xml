@@ -9,7 +9,6 @@
     <string name="style_system_bars">системні панелі</string>
     <string name="style_launcher_widgets">лаунчер і віджети</string>
     <string name="style_theme">тема</string>
-    <string name="style_background">тло</string>
     <string name="style_terminal">термінал</string>
 
     <string name="style_icons">значки</string>
@@ -101,7 +100,6 @@
     <string name="style_download_themes">завантажити теми</string>
 
     <string name="style_add_image">+ зображення</string>
-    <string name="style_wallpaper_active">✓ шпалери android і системні кольори відповідають темі (системні кольори оновляться, коли екран вимкнеться)</string>
     <string name="style_wallpaper_use">встановити як шпалери android + системні кольори</string>
     <string name="style_remove_background_title">видалити тло?</string>
 
@@ -153,7 +151,7 @@
     <string name="gestures_lock_settings">налаштування</string>
     <string name="gestures_lock_on">блокування екрана увімкнено</string>
     <string name="gestures_lock_off">блокування екрана вимкнено</string>
-    <string name="gestures_lock_why">android дозволяє лаунчеру блокувати екран лише через службу спеціальних можливостей. служба omalauncher не отримує подій і нічого не читає з екрана: вона лише блокує. увімкніть її у списку, що відкриється</string>
+    <string name="gestures_lock_why">android дозволяє лаунчеру блокувати екран лише через службу спеціальних можливостей. служба omalauncher також дає агентам у linux користуватися екраном. увімкніть її у списку, що відкриється</string>
     <string name="gestures_lock_restricted">якщо android каже, що це обмежене налаштування: про застосунок › ⋮ › дозволити обмежені налаштування, потім увімкніть</string>
     <string name="gestures_hint">панелі — це owl-файли, і список додатків теж: змінюйте їх як віджети або створіть нову через агента в меню головного екрана. якщо на свайп угору нічого не призначено, натискання на рядок введення все одно відкриває список додатків</string>
     <string name="gestures_stock_drawer">стандартний список додатків</string>
@@ -176,4 +174,19 @@
     <string name="gestures_share">поділитися</string>
     <string name="gestures_app_drawer">список додатків</string>
     <string name="style_terminal_splash">анімація запуску</string>
+    <string name="style_page_turn">перегортання</string>
+    <string name="style_page_turn_flat">рівне</string>
+    <string name="style_page_turn_curl">згин</string>
+    <string name="style_screens_frame">рамка</string>
+    <string name="style_screens_wrap">весь екран</string>
+    <string name="style_screens_inset">з відступом</string>
+    <string name="style_wallpaper_animated">анімація</string>
+    <string name="style_wallpaper">шпалери</string>
+    <string name="style_wallpaper_lock">екран блокування</string>
+    <string name="style_wallpaper_like_home">як на головному</string>
+    <string name="style_wallpaper_image">зображення</string>
+    <string name="style_wallpaper_lock_use">показати на екрані блокування</string>
+    <string name="style_launcher_icons">значки лаунчера</string>
+    <string name="style_icons_smooth">гладкі</string>
+    <string name="style_icons_pixel">піксельні</string>
 </resources>

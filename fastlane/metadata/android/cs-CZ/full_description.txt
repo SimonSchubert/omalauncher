@@ -1,0 +1,37 @@
+Omalauncher je domovská obrazovka přátelská ke klávesnici, která přináší vzhled Omarchy na Android a vedle aplikací v telefonu umí spustit plnohodnotný systém Arch Linux ARM.
+
+MOTIVY
+Vyberte si z 22 motivů Omarchy: Tokyo Night, Catppuccin, Gruvbox, Nord, Rose Pine, Kanagawa, Everforest a další. Každý motiv obarví celý launcher a má vlastní tapety, které můžete použít i jako živou tapetu.
+
+PLOCHA, WIDGETY A OBRAZOVKY
+• Stránky s widgety a připnutými aplikacemi v mřížce
+• Vestavěné widgety s datem, počasím a informacemi o systému
+• Obrazovky: celá stránka nakreslená jako jeden celek, třeba stránka mangy, terminál nebo plakát ve stylu Bauhausu
+• Obchod s widgety, obrazovkami, malými aplikacemi a hrami, napsanými v malém otevřeném jazyce, který můžete sami upravovat
+• Zásuvka aplikací s vyhledáváním ve všech aplikacích pro Android
+
+ARCH LINUX (VOLITELNÝ)
+Launcher funguje i bez něj. Pokud ho chcete, Omalauncher stáhne Arch Linux ARM a spustí ho přes proot, bez rootu.
+• Linuxové aplikace se otevírají ve vlastních oknech, každá s vlastní kartou v nedávných aplikacích
+• Omalauncher je kompozitor Waylandu, takže fungují i grafické aplikace jako foot
+• Vyhledávání a instalace balíčků z Arch Linux ARM a AUR
+• Terminálové widgety, které spouštějí příkazy na ploše
+• Soubory, správce souborů pro domovskou složku Linuxu a složky telefonu, které vyberete: kopírování, přesouvání, přejmenování, mazání, otevírání a sdílení souborů
+• Váš motiv se použije i na linuxové aplikace
+
+PROGRAMOVACÍ AGENTI
+S nainstalovaným Linuxem pošle příkazový řádek v dolní části plochy zadání programovacímu agentovi, jako je Claude Code, Codex, Copilot, Grok nebo opencode, který se otevře v terminálu. Agent vám také může vytvořit widget.
+
+HLAS
+Klepněte na tlačítko hlasu a mluvte se svým programovacím agentem. Odpovídá nahlas, ukazuje, co dělá, a než spustí příkaz nebo změní soubor, zeptá se. Raději píšete? Přepněte na psaní a odpovědi si čtěte. Řeč rozpoznává Android, takže se do Linuxu dostane jen text.
+
+KLÁVESOVÉ ZKRATKY
+S hardwarovou klávesnicí: Super+T otevře terminál, Super+D zásuvku aplikací, Super+1 až 9 přepíná stránky a Super+W zavře okno.
+
+JAZYKY
+English, Bahasa Indonesia, Español, Português, Deutsch, 简体中文, 繁體中文, Русский, 日本語, Українська, Français, Türkçe, Italiano, Tiếng Việt, العربية, فارسی, 한국어, Čeština, Magyar, Polski a ไทย.
+
+SOUKROMÍ
+Žádný účet, žádné reklamy, žádné sledování. Omalauncher se k internetu připojuje jen kvůli stahování motivů, widgetů, počasí a, pokud chcete, Linuxu a jeho balíčků.
+
+Omalauncher je nezávislý projekt a není spojen s Omarchy ani s Arch Linuxem.

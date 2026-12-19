@@ -14,7 +14,6 @@
     <string name="linux_step_no_kernel">Menghapus paket kernel</string>
     <string name="linux_step_packages">Menginstal paket</string>
     <string name="linux_step_keymap">Mengompilasi keymap</string>
-    <string name="linux_step_cliamp">Menginstal cliamp</string>
     <string name="linux_step_agent">Menginstal %1$s</string>
     <string name="linux_step_downloaded">%1$d dari %2$d MB</string>
     <string name="linux_step_downloaded_unknown">%1$d MB</string>
@@ -35,8 +34,6 @@
     <string name="linux_error_cant_run">Linux tidak dapat menjalankan perintah di sini (exit %1$d)</string>
     <string name="linux_error_kernel">kernel ponsel ini mencegah program Linux menjalankan program lain, jadi penyiapan tidak dapat dilanjutkan. custom ROM dengan kernel 4.14 memerlukan commit kernel 05b289263772 dari maintainer-nya; lihat github issue #105</string>
     <string name="linux_error_command">`%1$s` gagal (exit %2$d)</string>
-    <string name="linux_error_cliamp_mismatch">unduhan cliamp tidak cocok dengan %1$s</string>
-    <string name="linux_error_cant_replace">tidak dapat mengganti %1$s</string>
 
     <string name="linux_job_installing">menginstal</string>
     <string name="linux_job_removing">menghapus</string>
@@ -229,4 +226,9 @@
     <string name="link_paused">dijeda. tidak ada perangkat yang bisa menjangkau perangkat ini dan perangkat ini tidak mengikuti yang lain sampai kamu melanjutkan.</string>
     <string name="link_activity">aktivitas</string>
     <string name="link_activity_none">belum ada</string>
+    <string name="linux_app_removes_package">Menghapus paket %1$s dan semua yang hanya dibutuhkannya.</string>
+    <string name="linux_app_deletes_file">Menghapus %1$s.</string>
+    <string name="linux_app_uninstall_failed">gagal menguninstal %1$s</string>
+    <string name="licenses_use_digital_eye">wallpaper animasi oleh daniil43ru</string>
+    <string name="licenses_use_jetbrains_mono">angka di wallpaper digital eye</string>
 </resources>

@@ -1,6 +1,7 @@
 package dev.omalauncher.widgets.render
 
 import android.graphics.RuntimeShader
+import androidx.annotation.MainThread
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Spacer
@@ -18,6 +19,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ImageBitmapConfig
+import androidx.compose.ui.graphics.Matrix
 import androidx.compose.ui.graphics.Paint
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.ShaderBrush
@@ -28,7 +30,9 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.layer.GraphicsLayer
 import androidx.compose.ui.graphics.layer.drawLayer
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalGraphicsContext
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.drawscope.DrawStyle
@@ -39,20 +43,22 @@ import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextMeasurer
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
-import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.TextUnit
-import androidx.compose.ui.unit.sp
 import androidx.core.graphics.createBitmap
-import dev.omalauncher.ui.LauncherStyle
-import dev.omalauncher.ui.Palette
+import dev.omalauncher.App
+import dev.omalauncher.theme.LauncherStyle
+import dev.omalauncher.theme.Palette
 import dev.omalauncher.widgets.lang.Builtins
 import dev.omalauncher.widgets.lang.Camera
 import dev.omalauncher.widgets.lang.Mesh
@@ -74,10 +80,14 @@ import dev.omalauncher.widgets.lang.num
 import dev.omalauncher.widgets.lang.text
 import dev.omalauncher.widgets.runtime.WidgetImage
 import dev.omalauncher.widgets.runtime.WidgetInstance
+import dev.omalauncher.widgets.runtime.drawAnimated
 import dev.omalauncher.widgets.runtime.drawPicture
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.asAndroidBitmap
+import dev.omalauncher.graphics.PixelPainter
+import dev.omalauncher.graphics.pixelTile
 import java.util.IdentityHashMap
+import java.util.WeakHashMap
 
 private const val MAX_OPS = 4000
 
@@ -87,10 +97,22 @@ private const val MAX_SOLIDS = 256
 
 private const val MAX_KEPT = 256
 
+private const val MAX_TEXT_LAYOUTS = 64
+
+private class InstanceTexts {
+    var density = Float.NaN
+    var fontScale = Float.NaN
+    var direction: LayoutDirection? = null
+    val ops = IdentityHashMap<WNode.Draw, TextLayouts<TextLayoutResult>>()
+}
+
+@get:MainThread
+private val instanceTexts = WeakHashMap<WidgetInstance, InstanceTexts>()
+
 private class Kept {
     val solids = HashMap<Int, SolidColor>()
-    val paths = IdentityHashMap<Value, Path>()
-    val closedPaths = IdentityHashMap<Value, Path>()
+    val paths = IdentityHashMap<WNode.Draw, OpPaths<Path>>()
+    var pass = 0L
     val palettes = IdentityHashMap<Obj, HashMap<Char, Brush?>>()
     var theme: Any? = null
 
@@ -102,10 +124,15 @@ private class Kept {
 
     val textures = Textures(unit = false)
 
+    var playing = false
+    val animated = HashSet<WidgetImage.Animated>()
+
     /** saveLayer copies its paint. */
     val layerPaint by lazy { Paint() }
     val vertexPaint by lazy { android.graphics.Paint().apply { isFilterBitmap = true } }
 }
+
+private val SKEW_PAST_SKIA_MASK_CACHE = Matrix().apply { values[Matrix.SkewX] = 1e-6f }
 
 private class MeshPalette(
     val color: Int,
@@ -249,7 +276,19 @@ internal fun CanvasNode(
             runs.clear()
         }
     }
-    Canvas(modifier.graphicsLayer()) {
+    val seen = rememberSeen()
+    val playing = playsWhile(seen.value)
+    DisposableEffect(playing) {
+        kept.playing = playing
+        runs.clear()
+        runs.version.intValue++
+        onDispose {
+            for (image in kept.animated) image.setPlaying(false)
+            kept.animated.clear()
+            kept.playing = false
+        }
+    }
+    Canvas(modifier.tracksSeen(seen).graphicsLayer()) {
         runs.version.intValue
         val d = density
         val env = p.env.child(Num((size.width / d).toDouble()), Num((size.height / d).toDouble()))
@@ -284,6 +323,8 @@ private class Painter(
     val height: Float,
 ) {
     private var scene: Scene3d? = null
+
+    private val pass = ++kept.pass
 
     private val at = FloatArray(3)
     private val turn = FloatArray(3)
@@ -457,19 +498,73 @@ private class Painter(
     }
 
     private fun path(
+        n: WNode.Draw,
         points: Value,
         closed: Boolean,
-    ): Path? {
-        val paths = if (closed) kept.closedPaths else kept.paths
-        paths[points]?.let { return it }
-        val offsets = Builtins.iterable(points).mapNotNull(::point)
-        if (offsets.size < 2) return null
-        val path = Path()
-        offsets.forEachIndexed { i, o -> if (i == 0) path.moveTo(o.x, o.y) else path.lineTo(o.x, o.y) }
-        if (closed) path.close()
-        if (paths.size >= MAX_KEPT) paths.clear()
-        paths[points] = path
-        return path
+    ): KeptPath<Path>? {
+        val paths = kept.paths
+        val op =
+            paths[n] ?: OpPaths(MAX_KEPT) { Path() }.also {
+                if (paths.size >= MAX_KEPT) paths.clear()
+                paths[n] = it
+            }
+        val kp = op.next(pass)
+        if (kp.isFor(points, closed)) {
+            kp.unchanged()
+        } else {
+            val size = coords(points)
+            if (kp.take(points, closed, scratch, size)) {
+                val path = kp.path
+                val c = kp.coords
+                path.rewind()
+                if (size >= 4) {
+                    path.moveTo(c[0], c[1])
+                    for (k in 2 until size step 2) path.lineTo(c[k], c[k + 1])
+                    if (closed) path.close()
+                }
+            }
+        }
+        return kp.takeIf { it.size >= 4 }
+    }
+
+    private var scratch = FloatArray(32)
+
+    private fun coords(points: Value): Int {
+        var size = 0
+        for (v in Builtins.iterable(points)) {
+            val x: Float
+            val y: Float
+            when (v) {
+                is Lst -> {
+                    if (v.items.size < 2) continue
+                    x = f(v.items[0])
+                    y = f(v.items[1])
+                }
+                is Obj -> {
+                    x = f(v.fields["x"] ?: continue)
+                    y = f(v.fields["y"] ?: continue)
+                }
+                else -> continue
+            }
+            if (size + 2 > scratch.size) scratch = scratch.copyOf(scratch.size * 2)
+            scratch[size++] = x
+            scratch[size++] = y
+        }
+        return size
+    }
+
+    private fun textLayouts(n: WNode.Draw): TextLayouts<TextLayoutResult> {
+        val texts = instanceTexts.getOrPut(inst) { InstanceTexts() }
+        val ops = texts.ops
+        if (texts.density != outer.density || texts.fontScale != outer.fontScale || texts.direction != outer.layoutDirection) {
+            ops.clear()
+            texts.density = outer.density
+            texts.fontScale = outer.fontScale
+            texts.direction = outer.layoutDirection
+        }
+        ops[n]?.let { return it }
+        if (ops.size >= MAX_KEPT) ops.clear()
+        return TextLayouts<TextLayoutResult>(MAX_TEXT_LAYOUTS).also { ops[n] = it }
     }
 
     private fun palette(palette: Obj): HashMap<Char, Brush?> {
@@ -489,12 +584,10 @@ private class Painter(
         }
     }
 
-    private inner class NamedArgs(
-        private val evs: Map<String, dev.omalauncher.widgets.lang.Ev>,
-        private val env: Env,
-    ) {
-        operator fun get(key: String): Value? = evs[key]?.let { eval(it, env) }
-    }
+    private fun WNode.Draw.arg(
+        key: String,
+        env: Env,
+    ): Value? = named[key]?.let { eval(it, env) }
 
     private val fillOnly = ArrayList<Pair<Brush, DrawStyle>>(2)
     private var stroke: Stroke? = null
@@ -544,7 +637,6 @@ private class Painter(
         val first = if (values > 0) eval(n.args[0], env) else Null
         for (i in values until n.args.size) v[i] = n.args[i].num(env, 0.0).toFloat()
         if (n.op == "model") return model(n, env, first)
-        val named = NamedArgs(n.named, env)
         when (n.op) {
             "scene" -> return scene(n, env, first)
             "translate" -> return translate(v[0], v[1]) { inside(n.children!!, env) }
@@ -555,35 +647,37 @@ private class Painter(
                 return scale(sx, sy, Offset(v.opt(n, 2), v.opt(n, 3))) { inside(n.children!!, env) }
             }
             "text" -> {
-                val color = Builtins.argb(named["color"] ?: named["fill"] ?: Num(0.0), inst)?.let { androidx.compose.ui.graphics.Color(it) } ?: Palette.foreground
+                val color = Builtins.argb(n.arg("color", env) ?: n.arg("fill", env) ?: Num(0.0), inst)?.let { androidx.compose.ui.graphics.Color(it) } ?: Palette.foreground
                 val styled = inst.program.level >= 10
-                val layout =
-                    measurer.measure(
-                        if (styled && first is Lst) spans(first, inst) else AnnotatedString(first.text()),
-                        TextStyle(
-                            color = color,
-                            fontFamily = if (styled) fontFamily(named["font"], inst) else LauncherStyle.font,
-                            fontSize = (named["size"]?.num() ?: 13.0).sp,
-                            fontWeight = (if (styled) weight(named["fontWeight"]) else null) ?: if (named["bold"]?.truthy == true) FontWeight.Bold else null,
-                            fontStyle = if (styled && named["italic"]?.truthy == true) FontStyle.Italic else null,
-                            letterSpacing = (if (styled) textUnit(named["letterSpacing"]) else null) ?: TextUnit.Unspecified,
-                        ),
+                val layouts = textLayouts(n)
+                val style =
+                    layouts.style(
+                        if (styled) fontFamily(n.arg("font", env), inst) else LauncherStyle.font,
+                        n.arg("size", env)?.num() ?: 13.0,
+                        (if (styled) weight(n.arg("fontWeight", env)) else null) ?: if (n.arg("bold", env)?.truthy == true) FontWeight.Bold else null,
+                        styled && n.arg("italic", env)?.truthy == true,
+                        (if (styled) textUnit(n.arg("letterSpacing", env)) else null) ?: TextUnit.Unspecified,
                     )
+                val text: CharSequence = if (styled && first is Lst) spans(first, inst) else first.text()
+                val layout =
+                    layouts[text] ?: measurer
+                        .measure(text as? AnnotatedString ?: AnnotatedString(text.toString()), style, layoutDirection = outer.layoutDirection, density = Density(outer.density, outer.fontScale))
+                        .also { layouts[text] = it }
                 val w = layout.size.width / density
                 val h = layout.size.height / density
                 val x =
-                    when (named["align"]?.toString()) {
+                    when (n.arg("align", env)?.toString()) {
                         "center" -> v[1] - w / 2
                         "end" -> v[1] - w
                         else -> v[1]
                     }
                 // Compose measures text in pixels.
                 val y = v[2] - h / 2
-                scale(1 / density, 1 / density, pivot = Offset.Zero) { drawText(layout, topLeft = Offset(x * density, y * density)) }
+                scale(1 / density, 1 / density, pivot = Offset.Zero) { drawText(layout, color, topLeft = Offset(x * density, y * density)) }
                 return
             }
             "image" -> {
-                val color = named["color"]?.let { Builtins.argb(it, inst) }
+                val color = n.arg("color", env)?.let { Builtins.argb(it, inst) }
                 if (first == Null) return
                 when (val image = inst.image(first.toString()) ?: return) {
                     is WidgetImage.Raster -> {
@@ -600,11 +694,24 @@ private class Painter(
                                 },
                         )
                     }
+                    is WidgetImage.Pixels ->
+                        translate(v[1], v[2]) {
+                            with(PixelPainter(image.art)) {
+                                draw(Size(v[3], v[4]), colorFilter = ColorFilter.tint(androidx.compose.ui.graphics.Color(color ?: Palette.foreground.toArgb())))
+                            }
+                        }
                     is WidgetImage.Vector ->
                         drawIntoCanvas {
                             val tint = color?.let { c -> android.graphics.PorterDuffColorFilter(c, android.graphics.PorterDuff.Mode.SRC_IN) }
                             drawPicture(it.nativeCanvas, image, v[1].toFloat(), v[2].toFloat(), v[3].toFloat(), v[4].toFloat(), tint)
                         }
+                    is WidgetImage.Animated -> {
+                        if (kept.playing && kept.animated.add(image)) image.setPlaying(true)
+                        drawIntoCanvas {
+                            val tint = color?.let { c -> android.graphics.PorterDuffColorFilter(c, android.graphics.PorterDuff.Mode.SRC_IN) }
+                            drawAnimated(it.nativeCanvas, image, v[1].toFloat(), v[2].toFloat(), v[3].toFloat(), v[4].toFloat(), tint)
+                        }
+                    }
                 }
                 return
             }
@@ -637,20 +744,20 @@ private class Painter(
                 return
             }
         }
-        val width = named["width"]?.num()?.toFloat() ?: 1f
+        val width = n.arg("width", env)?.num()?.toFloat() ?: 1f
         val cap =
-            when (named["cap"]?.toString()) {
+            when (n.arg("cap", env)?.toString()) {
                 "round" -> StrokeCap.Round
                 "square" -> StrokeCap.Square
                 else -> StrokeCap.Butt
             }
-        val stroke = brush(named["stroke"])
-        val fill = brush(named["fill"]) ?: if (stroke == null) brush(named["color"]) ?: solid(Palette.foreground.toArgb()) else null
+        val stroke = brush(n.arg("stroke", env))
+        val fill = brush(n.arg("fill", env)) ?: if (stroke == null) brush(n.arg("color", env)) ?: solid(Palette.foreground.toArgb()) else null
         val styles = styles(fill, stroke, width, cap)
 
         when (n.op) {
             "rect" -> {
-                val r = CornerRadius(named["radius"]?.num()?.toFloat() ?: 0f)
+                val r = CornerRadius(n.arg("radius", env)?.num()?.toFloat() ?: 0f)
                 for ((b, s) in styles) drawRoundRect(b, Offset(v[0], v[1]), Size(v[2], v[3]), r, alpha = alpha, style = s)
             }
             "circle" -> for ((b, s) in styles) drawCircle(b, v[2], Offset(v[0], v[1]), alpha = alpha, style = s)
@@ -661,11 +768,8 @@ private class Painter(
             }
             "line" -> drawLine(stroke ?: fill!!, Offset(v[0], v[1]), Offset(v[2], v[3]), width, cap, alpha = alpha)
             "path" -> {
-                val path = path(first, named["closed"]?.truthy == true) ?: return
-                for ((b, s) in styles) {
-                    if (s is Fill && "fill" !in n.named) continue
-                    drawPath(path, b, alpha = alpha, style = s)
-                }
+                val kp = path(n, first, n.arg("closed", env)?.truthy == true) ?: return
+                if (kp.moved) withTransform({ transform(SKEW_PAST_SKIA_MASK_CACHE) }) { drawPath(n, kp.path, styles) } else drawPath(n, kp.path, styles)
             }
             "sprite" -> {
                 val sprite = inst.sprite(first)
@@ -674,7 +778,7 @@ private class Painter(
                 val x = v[1]
                 val y = v[2]
                 val px = v[3]
-                val paletteObj = named["palette"] as? Obj
+                val paletteObj = n.arg("palette", env) as? Obj
                 val palette = paletteObj?.fields
                 val brushes = paletteObj?.let(::palette)
                 for (i in 0 until sprite.size) {
@@ -691,15 +795,25 @@ private class Painter(
         }
     }
 
+    private fun DrawScope.drawPath(
+        n: WNode.Draw,
+        path: Path,
+        styles: List<Pair<Brush, DrawStyle>>,
+    ) {
+        for ((b, s) in styles) {
+            if (s is Fill && "fill" !in n.named) continue
+            drawPath(path, b, alpha = alpha, style = s)
+        }
+    }
+
     private fun DrawScope.scene(
         n: WNode.Draw,
         env: Env,
         camera: Value,
     ) {
-        val named = NamedArgs(n.named, env)
         val s = kept.scene
-        val light = named["light"]?.let { Meshes.vec3(it, 0f, FloatArray(3)) } ?: DEFAULT_LIGHT
-        s.begin(Camera.of(camera), width, height, light, named["ambient"]?.num()?.toFloat() ?: 0.35f, named["fog"]?.let { Builtins.argb(it, inst) })
+        val light = n.arg("light", env)?.let { Meshes.vec3(it, 0f, FloatArray(3)) } ?: DEFAULT_LIGHT
+        s.begin(Camera.of(camera), width, height, light, n.arg("ambient", env)?.num()?.toFloat() ?: 0.35f, n.arg("fog", env)?.let { Builtins.argb(it, inst) })
         keptInside = null
         scene = s
         try {
@@ -821,13 +935,6 @@ private class Painter(
     ) = if (n.args.size > i) this[i] else 0f
 
     private fun snap(v: Float) = Math.round(v * density) / density
-
-    private fun point(v: Value): Offset? =
-        when (v) {
-            is Lst -> if (v.items.size >= 2) Offset(f(v.items[0]), f(v.items[1])) else null
-            is Obj -> Offset(f(v.fields["x"] ?: return null), f(v.fields["y"] ?: return null))
-            else -> null
-        }
 }
 
 private class Textures(
@@ -835,11 +942,14 @@ private class Textures(
 ) {
     private val shaders = IdentityHashMap<android.graphics.Bitmap, android.graphics.BitmapShader>()
     private val svgs = IdentityHashMap<android.graphics.Picture, android.graphics.Bitmap>()
+    private val frames = WeakHashMap<WidgetImage.Animated, android.graphics.Bitmap>()
 
     fun bitmap(image: WidgetImage): android.graphics.Bitmap? =
         when (image) {
             is WidgetImage.Raster -> image.bitmap.asAndroidBitmap()
+            is WidgetImage.Pixels -> pixelTile(image.art, SVG_TEXTURE_SIDE, 0, image.art.rows.flatMap { it.toSet() }.associateWith { android.graphics.Color.WHITE })
             is WidgetImage.Vector -> svgBitmap(image)
+            is WidgetImage.Animated -> animatedBitmap(image)
         }
 
     fun shader(bitmap: android.graphics.Bitmap): android.graphics.BitmapShader {
@@ -860,6 +970,15 @@ private class Textures(
         drawPicture(android.graphics.Canvas(bitmap), image, 0f, 0f, bitmap.width.toFloat(), bitmap.height.toFloat())
         if (svgs.size >= MAX_KEPT) svgs.clear()
         svgs[picture] = bitmap
+        return bitmap
+    }
+
+    private fun animatedBitmap(image: WidgetImage.Animated): android.graphics.Bitmap? {
+        frames[image]?.let { return it }
+        if (image.width <= 0 || image.height <= 0) return null
+        val bitmap = createBitmap(image.width, image.height)
+        drawAnimated(android.graphics.Canvas(bitmap), image, 0f, 0f, bitmap.width.toFloat(), bitmap.height.toFloat())
+        frames[image] = bitmap
         return bitmap
     }
 }
@@ -893,8 +1012,14 @@ internal fun ShaderNode(
 ) {
     val inst = p.inst
     val code = p.observe("code")?.toString().orEmpty()
+    val view = LocalView.current
+    val guard = (LocalContext.current.applicationContext as App).runtime.shaderGuard
     val shader =
         remember(code) {
+            if (guard.blocks(code)) {
+                inst.report("Shader: this phone's graphics driver crashed while drawing it, so it stays off until the phone's next system update")
+                return@remember null
+            }
             // A shader that would hang the GPU freezes the screen every time the page shows.
             ShaderCost.problem(code)?.let {
                 inst.report("Shader: $it")
@@ -913,7 +1038,7 @@ internal fun ShaderNode(
     val readsTime = remember(code) { Compiler.shaderReadsTime(code) }
     // Every frame over every pixel costs a lot of GPU (manga on a Galaxy Tab A8: 125 ms a frame).
     Spacer(
-        (if (readsTime) modifier else modifier.graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }).drawBehind {
+        (if (readsTime) modifier.graphicsLayer() else modifier.graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }).drawBehind {
             val started = System.nanoTime()
             inst.drawing {
                 shader.setFloatUniform("size", size.width, size.height)
@@ -947,6 +1072,7 @@ internal fun ShaderNode(
                     }
                 }
             }
+            guard.watchFirstDraw(code, view)
             drawRect(brush)
             inst.recordDraw(System.nanoTime() - started)
         },

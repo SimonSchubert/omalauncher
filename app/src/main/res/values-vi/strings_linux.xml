@@ -18,7 +18,6 @@
     <string name="linux_step_no_kernel">Đang xóa gói kernel</string>
     <string name="linux_step_packages">Đang cài đặt gói</string>
     <string name="linux_step_keymap">Đang biên dịch keymap</string>
-    <string name="linux_step_cliamp">Đang cài đặt cliamp</string>
     <string name="linux_step_agent">Đang cài đặt %1$s</string>
     <string name="linux_step_downloaded">%1$d trên %2$d MB</string>
     <string name="linux_step_downloaded_unknown">%1$d MB</string>
@@ -41,8 +40,6 @@
     <string name="linux_error_cant_run">Linux không chạy được lệnh ở đây (mã thoát %1$d)</string>
     <string name="linux_error_kernel">kernel của điện thoại này không cho chương trình Linux khởi chạy chương trình khác, nên không thể tiếp tục cài đặt. ROM tùy chỉnh dùng kernel 4.14 cần commit kernel 05b289263772 từ người bảo trì ROM; xem github issue #105</string>
     <string name="linux_error_command">`%1$s` bị lỗi (mã thoát %2$d)</string>
-    <string name="linux_error_cliamp_mismatch">bản tải xuống cliamp không khớp với %1$s</string>
-    <string name="linux_error_cant_replace">không thay thế được %1$s</string>
 
     <!-- What a job in the guest is doing, shown as "installing…" on its row. -->
     <string name="linux_job_installing">đang cài đặt</string>
@@ -243,4 +240,9 @@
     <string name="link_paused">đang tạm dừng. không thiết bị nào truy cập được thiết bị này và nó không theo thiết bị nào cho đến khi bạn tiếp tục.</string>
     <string name="link_activity">hoạt động</string>
     <string name="link_activity_none">chưa có gì</string>
+    <string name="linux_app_removes_package">Xóa gói %1$s và những gì chỉ gói này cần.</string>
+    <string name="linux_app_deletes_file">Xóa %1$s.</string>
+    <string name="linux_app_uninstall_failed">không gỡ cài đặt được %1$s</string>
+    <string name="licenses_use_digital_eye">hình nền động của daniil43ru</string>
+    <string name="licenses_use_jetbrains_mono">chữ số trong hình nền digital eye</string>
 </resources>

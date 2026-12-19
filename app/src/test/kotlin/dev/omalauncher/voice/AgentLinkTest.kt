@@ -366,4 +366,9 @@ class AgentLinkTest {
         assertFalse(Steps.covered(Steps.alwaysKey("Bash", "cd w && rm -rf build"), always))
         assertFalse(Steps.covered(Steps.alwaysKey("Bash", "FOO=1 cd x; echo $(whoami)"), always))
     }
+
+    @Test fun aLineThatIsntJsonIsDroppedBeforeTheLinkSeesIt() {
+        assertEquals(null, AgentLink.parse("Loading model..."))
+        assertTrue(ClaudeLink(write).read("Loading model...").isEmpty())
+    }
 }

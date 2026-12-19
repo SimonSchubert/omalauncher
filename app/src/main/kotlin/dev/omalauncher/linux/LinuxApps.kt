@@ -20,13 +20,18 @@ fun LinuxApp.matches(appId: String): Boolean {
 private val FIELD_CODE = Regex("%[fFuUdDnNickvm]")
 
 /** A user entry replaces the system one with the same file name (XDG), so a NoDisplay=true file in ~/.local/share/applications hides a package's entry. */
-fun loadLinuxApps(proot: Proot): List<LinuxApp> {
-    val dirs = listOf(proot.applications, File(proot.rootfs, "usr/share/applications"))
-    return dirs
-        .flatMap { it.listFiles { f -> f.extension == "desktop" }.orEmpty().toList() }
-        .distinctBy { it.name }
+fun loadLinuxApps(
+    rootfs: File,
+    applications: File,
+): List<LinuxApp> {
+    val files =
+        listOf(applications, File(rootfs, "usr/share/applications"))
+            .flatMap { it.listFiles { f -> f.extension == "desktop" }.orEmpty().toList() }
+            .distinctBy { it.name }
+    val entries =
         // An entry may be a link to an absolute guest path (AUR packages link from /opt), which the host can't open.
-        .mapNotNull { runCatching { parseDesktopEntry(it) }.getOrNull() }
+        files.mapNotNull { runCatching { parseDesktopEntry(it) }.getOrNull() }
+    return withCliApps(entries, files.mapTo(HashSet()) { it.nameWithoutExtension }, rootfs)
         .distinctBy { it.name }
         .sortedBy { it.name.lowercase() }
 }

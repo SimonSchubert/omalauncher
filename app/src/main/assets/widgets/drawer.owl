@@ -2,7 +2,7 @@ panel "app drawer" {
   // The app drawer: swiping up on home opens it, above the prompt bar. It's a panel like any other, so it's yours to
   // change: ask your agent to edit it, or pick another panel in settings › gestures. .stock-drawer.owl next to it is
   // this file as the launcher ships it, kept up to date: compare the two to see what changed in a newer launcher.
-  meta { description: "The launcher's app drawer, written in owl: your apps by kind, search as you type in the prompt bar, and each app's long-press menu"; version: "1.5"; license: "MIT"; category: "system"; owl: 27 }
+  meta { description: "The launcher's app drawer, written in owl: your apps by kind, search as you type in the prompt bar, and each app's long-press menu"; version: "1.11"; license: "MIT"; category: "system"; owl: 34 }
   // The launcher's gear, as its settings buttons draw it; currentColor takes the accent.
   asset gear = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNMTkuMTQsMTIuOTRjMC4wNCwtMC4zIDAuMDYsLTAuNjEgMC4wNiwtMC45NGMwLC0wLjMyIC0wLjAyLC0wLjY0IC0wLjA3LC0wLjk0bDIuMDMsLTEuNThjMC4xOCwtMC4xNCAwLjIzLC0wLjQxIDAuMTIsLTAuNjFsLTEuOTIsLTMuMzJjLTAuMTIsLTAuMjIgLTAuMzcsLTAuMjkgLTAuNTksLTAuMjJsLTIuMzksMC45NmMtMC41LC0wLjM4IC0xLjAzLC0wLjcgLTEuNjIsLTAuOTRMMTQuNCwyLjgxYy0wLjA0LC0wLjI0IC0wLjI0LC0wLjQxIC0wLjQ4LC0wLjQxaC0zLjg0Yy0wLjI0LDAgLTAuNDMsMC4xNyAtMC40NywwLjQxTDkuMjUsNS4zNUM4LjY2LDUuNTkgOC4xMiw1LjkyIDcuNjMsNi4yOUw1LjI0LDUuMzNjLTAuMjIsLTAuMDggLTAuNDcsMCAtMC41OSwwLjIyTDIuNzQsOC44N0MyLjYyLDkuMDggMi42Niw5LjM0IDIuODYsOS40OGwyLjAzLDEuNThDNC44NCwxMS4zNiA0LjgsMTEuNjkgNC44LDEyczAuMDIsMC42NCAwLjA3LDAuOTRsLTIuMDMsMS41OGMtMC4xOCwwLjE0IC0wLjIzLDAuNDEgLTAuMTIsMC42MWwxLjkyLDMuMzJjMC4xMiwwLjIyIDAuMzcsMC4yOSAwLjU5LDAuMjJsMi4zOSwtMC45NmMwLjUsMC4zOCAxLjAzLDAuNyAxLjYyLDAuOTRsMC4zNiwyLjU0YzAuMDUsMC4yNCAwLjI0LDAuNDEgMC40OCwwLjQxaDMuODRjMC4yNCwwIDAuNDQsLTAuMTcgMC40NywtMC40MWwwLjM2LC0yLjU0YzAuNTksLTAuMjQgMS4xMywtMC41NiAxLjYyLC0wLjk0bDIuMzksMC45NmMwLjIyLDAuMDggMC40NywwIDAuNTksLTAuMjJsMS45MiwtMy4zMmMwLjEyLC0wLjIyIDAuMDcsLTAuNDcgLTAuMTIsLTAuNjFMMTkuMTQsMTIuOTR6TTEyLDE1LjZjLTEuOTgsMCAtMy42LC0xLjYyIC0zLjYsLTMuNnMxLjYyLC0zLjYgMy42LC0zLjZzMy42LDEuNjIgMy42LDMuNlMxMy45OCwxNS42IDEyLDE1LjZ6Ii8+PC9zdmc+"
   // A shopping bag with a sparkle cut out of it, the app store tile's icon; currentColor takes the tint.
@@ -57,6 +57,14 @@ panel "app drawer" {
       settings: "设置"; turnOn: "开启"; pause: "暂停"; installing: "正在安装…"; installLinux: "安装 linux"
       open: "打开"; ask: "提问"; askInstallLinux: "问智能体 · 安装 linux"; askInstallAgent: "问智能体 · 先装一个"
       askAgent: (bin, text) => "问 ${bin}：${text}"
+    }
+    zht {
+      personal: "個人"; work: "工作"; apps: "應用程式"; linux: "linux"; shortcuts: "捷徑"; android: "android"
+      workApps: "工作應用程式"; workPaused: "工作應用程式已暫停"; linuxApps: "linux 應用程式"; appStore: "應用程式商店"
+      pin: "加到主畫面"; widgets: "小工具"; info: "應用程式資訊"; uninstall: "解除安裝"; remove: "移除"; edit: "編輯"; voice: "語音編輯"; share: "分享"
+      settings: "設定"; turnOn: "開啟"; pause: "暫停"; installing: "正在安裝…"; installLinux: "安裝 linux"
+      open: "開啟"; ask: "提問"; askInstallLinux: "問 AI 代理 · 安裝 linux"; askInstallAgent: "問 AI 代理 · 先裝一個"
+      askAgent: (bin, text) => "問 ${bin}：${text}"
     }
     ru {
       personal: "личные"; work: "рабочие"; apps: "приложения"; linux: "linux"; shortcuts: "ярлыки"; android: "android"
@@ -146,6 +154,30 @@ panel "app drawer" {
       settings: "ustawienia"; turnOn: "włącz"; pause: "wstrzymaj"; installing: "instalowanie…"; installLinux: "zainstaluj linux"
       open: "otwórz"; ask: "zapytaj"; askInstallLinux: "zapytaj agenta · zainstaluj linux"; askInstallAgent: "zapytaj agenta · zainstaluj go"
       askAgent: (bin, text) => "zapytaj ${bin}: ${text}"
+    }
+    th {
+      personal: "ส่วนตัว"; work: "งาน"; apps: "แอป"; linux: "linux"; shortcuts: "ทางลัด"; android: "android"
+      workApps: "แอปงาน"; workPaused: "แอปงานหยุดชั่วคราว"; linuxApps: "แอป linux"; appStore: "ร้านแอป"
+      pin: "เพิ่มลงในหน้าจอหลัก"; widgets: "วิดเจ็ต"; info: "ข้อมูลแอป"; uninstall: "ถอนการติดตั้ง"; remove: "นำออก"; edit: "แก้ไข"; voice: "แก้ไขด้วยเสียง"; share: "แชร์"
+      settings: "การตั้งค่า"; turnOn: "เปิด"; pause: "หยุดชั่วคราว"; installing: "กำลังติดตั้ง…"; installLinux: "ติดตั้ง linux"
+      open: "เปิด"; ask: "ถาม"; askInstallLinux: "ถามเอเจนต์ · ติดตั้ง linux"; askInstallAgent: "ถามเอเจนต์ · ติดตั้งเอเจนต์ก่อน"
+      askAgent: (bin, text) => "ถาม ${bin}: ${text}"
+    }
+    cs {
+      personal: "osobní"; work: "pracovní"; apps: "aplikace"; linux: "linux"; shortcuts: "zkratky"; android: "android"
+      workApps: "pracovní aplikace"; workPaused: "pracovní aplikace pozastaveny"; linuxApps: "linuxové aplikace"; appStore: "obchod"
+      pin: "přidat na plochu"; widgets: "widgety"; info: "informace o aplikaci"; uninstall: "odinstalovat"; remove: "odebrat"; edit: "upravit"; voice: "upravit hlasem"; share: "sdílet"
+      settings: "nastavení"; turnOn: "zapnout"; pause: "pozastavit"; installing: "instaluje se…"; installLinux: "nainstalovat linux"
+      open: "otevřít"; ask: "zeptat se"; askInstallLinux: "zeptat se agenta · nainstalovat linux"; askInstallAgent: "zeptat se agenta · nainstalovat ho"
+      askAgent: (bin, text) => "zeptat se ${bin}: ${text}"
+    }
+    hu {
+      personal: "személyes"; work: "munkahelyi"; apps: "appok"; linux: "linux"; shortcuts: "parancsikonok"; android: "android"
+      workApps: "munkahelyi appok"; workPaused: "munkahelyi appok szüneteltetve"; linuxApps: "linuxos appok"; appStore: "áruház"
+      pin: "kezdőképernyőre"; widgets: "widgetek"; info: "alkalmazásinfó"; uninstall: "eltávolítás"; remove: "eltávolítás"; edit: "szerkesztés"; voice: "szerkesztés hanggal"; share: "megosztás"
+      settings: "beállítások"; turnOn: "bekapcsolás"; pause: "szüneteltetés"; installing: "telepítés…"; installLinux: "a linux telepítése"
+      open: "megnyitás"; ask: "kérdezés"; askInstallLinux: "ügynök kérdezése · a linux telepítése"; askInstallAgent: "ügynök kérdezése · telepítsen egyet"
+      askAgent: (bin, text) => "${bin} kérdezése: ${text}"
     }
   }
   source d = android.drawer
@@ -237,6 +269,19 @@ panel "app drawer" {
     }
   }
 
+  // Always two lines tall, so a row keeps its height whichever apps fill it. A long word, like calculator, is set
+  // smaller, down to 9, so it doesn't break in the middle.
+  component Name(name) {
+    Text {
+      text: name
+      fontSize: clamp(112 / max(1, reduce(words(name), (longest, w) => max(longest, len(w)), 0)), 9, 12)
+      align: center
+      maxLines: 2
+      minLines: 2
+      fill: width
+    }
+  }
+
   component Cell(a, picked) {
     Column {
       weight: 1
@@ -256,8 +301,7 @@ panel "app drawer" {
         menuShortcuts = shortcuts(a.key)
       }
       AppIcon { a: a }
-      // Always two lines tall, so a row keeps its height whichever apps fill it.
-      Text { text: a.name; fontSize: 12; align: center; maxLines: 2; minLines: 2; fill: width }
+      Name { name: a.name }
       Popup {
         visible: menu == a.key && menuShortcuts != null
         position: above
@@ -295,14 +339,23 @@ panel "app drawer" {
       padding: [4, 10]
       radius: 16 * corners
       onTap: launcher("store:apps")
+      onLongPress: { haptic(); menu = "launcher:store" }
       Box {
         size: 52
         radius: 12
         background: surface
         align: center
-        Image { src: bag; size: 34; tint: accent; label: str.appStore }
+        Image { src: pixelIcons ? "pixel:bag" : bag; size: 34; tint: accent; label: str.appStore }
       }
-      Text { text: str.appStore; fontSize: 12; align: center; maxLines: 2; minLines: 2; fill: width }
+      Name { name: str.appStore }
+      Popup {
+        visible: menu == "launcher:store"
+        position: above
+        onDismiss: menu = ""
+        width: 200
+        gap: 0
+        Text { text: str.pin; fontSize: 15; fill: width; padding: [12, 12]; onTap: { menu = ""; appAction("pin", "launcher:store") } }
+      }
     }
   }
 
@@ -324,7 +377,7 @@ panel "app drawer" {
         background: surface
         align: center
         onTap: launcher("settings")
-        Image { src: gear; size: 22; tint: accent; label: str.settings }
+        Image { src: pixelIcons ? "pixel:gear" : gear; size: 22; tint: accent; label: str.settings }
         // System updates are waiting: settings › system updates lists them.
         Box { visible: d.updates > 0; align: topEnd; size: 44; padding: 8; Box { size: 8; radius: 4; background: red } }
       }
@@ -398,7 +451,7 @@ panel "app drawer" {
           ask(typed)
         }
       }
-      Text { text: "⏎"; color: chosen == -1 ? accent : muted }
+      if pixelIcons { Image { src: "pixel:enter"; size: 18; tint: chosen == -1 ? accent : muted } } else { Text { text: "⏎"; color: chosen == -1 ? accent : muted } }
       Text {
         text: !linux ? str.askInstallLinux : agent == null ? str.askInstallAgent : str.askAgent(agent.bin, typed)
         color: chosen == -1 ? foreground : muted

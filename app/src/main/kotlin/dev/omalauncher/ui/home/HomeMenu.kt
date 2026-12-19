@@ -12,9 +12,16 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.focusProperties
@@ -27,14 +34,16 @@ import dev.omalauncher.R
 import dev.omalauncher.Runtime
 import dev.omalauncher.widgets.lang.OwlKind
 import dev.omalauncher.widgets.newOwlCommand
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import dev.omalauncher.ui.BracketAction
 import dev.omalauncher.ui.Mono
-import dev.omalauncher.ui.Palette
+import dev.omalauncher.theme.Palette
 import dev.omalauncher.ui.TextSize
 import dev.omalauncher.ui.frame
 import dev.omalauncher.ui.holdsKeys
-import dev.omalauncher.ui.settings.SettingsPage
+import dev.omalauncher.SettingsPage
 import dev.omalauncher.ui.settings.ThemeStrip
 
 @Composable
@@ -75,7 +84,21 @@ fun HomeMenu(
     runtime: Runtime,
     state: LauncherState,
 ) {
-    if (!state.homeMenuOpen) return
+    val open = state.homeMenuOpen
+    var kept by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        delay(MENU_AHEAD_MS)
+        snapshotFlow { state.homeMoving() }.first { !it }
+        kept = true
+    }
+    if (!open && !kept) return
+    fun pickedIndex() = runtime.themes.choices.indexOfFirst { it.name == runtime.themes.picked }.coerceAtLeast(0)
+    val themes = rememberLazyListState(pickedIndex())
+    LaunchedEffect(open) {
+        if (!open || !kept) return@LaunchedEffect
+        if (runtime.themes.loaded) runtime.themes.rescan()
+        themes.scrollToItem(pickedIndex())
+    }
     val engine = runtime.widgets
     val agent = runtime.agents.default
     val linux = linuxPhase(runtime) == LinuxPhase.Installed
@@ -85,7 +108,7 @@ fun HomeMenu(
         runtime.themes.pick(theme)
         scope.launch { if (runtime.themes.complete) runtime.themes.applyPicked() else runtime.themes.fetchPicked() }
     }
-    Menu(onDismiss = { state.homeMenuOpen = false }) {
+    Menu(open, onDismiss = { state.homeMenuOpen = false }) {
         Row(Modifier.fillMaxWidth()) {
             Column(Modifier.weight(1f).padding(start = 12.dp, end = 4.dp, top = 10.dp)) {
                 BasicText(createWithLabel(agent?.name), style = Mono.copy(fontSize = TextSize.Item))
@@ -95,6 +118,7 @@ fun HomeMenu(
                             Triple(R.string.home_create_widget, "widget") { newOwlCommand(it, OwlKind.Widget) },
                             Triple(R.string.home_create_app, "app") { newOwlCommand(it, OwlKind.App) },
                             Triple(R.string.home_create_panel, "panel") { newOwlCommand(it, OwlKind.Panel) },
+                            Triple(R.string.home_create_wallpaper, "wallpaper") { newOwlCommand(it, OwlKind.Wallpaper) },
                         )
                     for ((title, label, command) in kinds) {
                         BracketAction(stringResource(title), Palette.accent) {
@@ -122,6 +146,7 @@ fun HomeMenu(
                 runtime.themes,
                 gutter = 20.dp,
                 onPick = ::pickTheme,
+                listState = themes,
                 onBrowse = {
                     state.homeMenuOpen = false
                     state.show(SettingsPage.Themes)
@@ -133,11 +158,13 @@ fun HomeMenu(
 
 @Composable
 private fun Menu(
+    open: Boolean,
     onDismiss: () -> Unit,
     content: @Composable () -> Unit,
 ) {
     Box(
         Modifier
+            .placedWhile { open }
             .fillMaxSize()
             .background(Palette.overlay)
             .focusProperties { canFocus = false }
@@ -149,7 +176,7 @@ private fun Menu(
                 .widthIn(min = 240.dp, max = 360.dp)
                 .frame(2.dp, Palette.accent, Palette.background, radius = 20.dp)
                 .clickable(enabled = false) {}
-                .holdsKeys()
+                .then(if (open) Modifier.holdsKeys() else Modifier)
                 .padding(8.dp),
         ) { content() }
     }
@@ -167,3 +194,5 @@ private fun MenuItem(
             .padding(horizontal = 12.dp, vertical = 10.dp),
     ) { BasicText(label, style = Mono.copy(fontSize = TextSize.Item)) }
 }
+
+private const val MENU_AHEAD_MS = 3_000L

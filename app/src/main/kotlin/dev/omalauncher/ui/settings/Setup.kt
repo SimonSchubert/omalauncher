@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -62,13 +63,13 @@ import kotlinx.coroutines.launch
 import dev.omalauncher.ui.BracketAction
 import dev.omalauncher.ui.Glyph
 import dev.omalauncher.ui.Mono
-import dev.omalauncher.ui.Palette
+import dev.omalauncher.theme.Palette
 import dev.omalauncher.ui.Symbol
 import dev.omalauncher.ui.TextSize
 import dev.omalauncher.ui.bleed
 import dev.omalauncher.ui.focusFromKey
 import dev.omalauncher.ui.frame
-import dev.omalauncher.ui.hexColor
+import dev.omalauncher.theme.hexColor
 import dev.omalauncher.ui.holdsKeys
 import dev.omalauncher.ui.passesKeys
 import dev.omalauncher.ui.takesPassedKeys
@@ -450,6 +451,7 @@ internal fun ThemeStrip(
     onBrowse: (() -> Unit)? = null,
     pickOnFocus: Boolean = false,
     pickedFocus: FocusRequester? = null,
+    listState: LazyListState? = null,
 ) {
     RescanThemes(themes)
     val list = themes.choices
@@ -467,7 +469,7 @@ internal fun ThemeStrip(
         val start = list.indexOfFirst { it.name == themes.picked }.coerceAtLeast(0)
         LazyRow(
             Modifier.bleed(gutter),
-            state = rememberLazyListState(initialFirstVisibleItemIndex = start),
+            state = listState ?: rememberLazyListState(initialFirstVisibleItemIndex = start),
             contentPadding = PaddingValues(horizontal = gutter),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {

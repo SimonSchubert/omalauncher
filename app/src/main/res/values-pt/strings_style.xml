@@ -9,7 +9,6 @@
     <string name="style_system_bars">barras do sistema</string>
     <string name="style_launcher_widgets">launcher e widgets</string>
     <string name="style_theme">tema</string>
-    <string name="style_background">fundo</string>
     <string name="style_terminal">terminal</string>
 
     <string name="style_icons">ícones</string>
@@ -101,7 +100,6 @@
     <string name="style_download_themes">baixar temas</string>
 
     <string name="style_add_image">+ imagem</string>
-    <string name="style_wallpaper_active">✓ o papel de parede do android e as cores do sistema seguem o tema (as cores do sistema se atualizam depois que a tela apaga)</string>
     <string name="style_wallpaper_use">usar como papel de parede do android + cores do sistema</string>
     <string name="style_remove_background_title">remover o fundo?</string>
 
@@ -151,7 +149,7 @@
     <string name="gestures_lock_settings">configurações</string>
     <string name="gestures_lock_on">o bloqueio de tela está ativado</string>
     <string name="gestures_lock_off">o bloqueio de tela está desativado</string>
-    <string name="gestures_lock_why">o android só deixa um launcher bloquear a tela por um serviço de acessibilidade. o do omalauncher não recebe eventos nem lê nada da tela: só bloqueia. ative-o na lista que abrir</string>
+    <string name="gestures_lock_why">o android só deixa um launcher bloquear a tela por um serviço de acessibilidade. o do omalauncher também deixa os agentes no linux usarem a tela. ative-o na lista que abrir</string>
     <string name="gestures_lock_restricted">se o android disser que é uma configuração restrita: informações do app › ⋮ › permitir configurações restritas, depois ative-o</string>
     <string name="gestures_hint">os painéis são arquivos owl, a gaveta entre eles: edite-os como widgets, ou crie um com seu agente pelo menu do início. sem nada em deslizar para cima, tocar na barra ainda abre a gaveta</string>
     <string name="gestures_stock_drawer">a gaveta original</string>
@@ -174,4 +172,19 @@
     <string name="gestures_share">compartilhar</string>
     <string name="gestures_app_drawer">gaveta de apps</string>
     <string name="style_terminal_splash">animação de abertura</string>
+    <string name="style_page_turn">virar página</string>
+    <string name="style_page_turn_flat">plano</string>
+    <string name="style_page_turn_curl">curva</string>
+    <string name="style_screens_frame">moldura</string>
+    <string name="style_screens_wrap">tela inteira</string>
+    <string name="style_screens_inset">com margem</string>
+    <string name="style_wallpaper_animated">animado</string>
+    <string name="style_wallpaper">papel de parede</string>
+    <string name="style_wallpaper_lock">tela de bloqueio</string>
+    <string name="style_wallpaper_like_home">igual à inicial</string>
+    <string name="style_wallpaper_image">imagem</string>
+    <string name="style_wallpaper_lock_use">mostrar na tela de bloqueio</string>
+    <string name="style_launcher_icons">ícones do launcher</string>
+    <string name="style_icons_smooth">suaves</string>
+    <string name="style_icons_pixel">pixel</string>
 </resources>

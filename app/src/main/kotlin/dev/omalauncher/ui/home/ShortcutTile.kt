@@ -35,12 +35,13 @@ import androidx.compose.ui.res.stringResource
 import dev.omalauncher.R
 import dev.omalauncher.apps.spokenLabel
 import dev.omalauncher.widgets.Shortcut
-import dev.omalauncher.ui.LauncherStyle
+import dev.omalauncher.theme.LauncherStyle
 import dev.omalauncher.ui.Mono
-import dev.omalauncher.ui.Palette
+import dev.omalauncher.theme.Palette
 import dev.omalauncher.ui.TextSize
 import dev.omalauncher.ui.frame
 import dev.omalauncher.ui.tile
+import dev.omalauncher.apps.initials
 
 @Composable
 fun ShortcutTile(
@@ -149,13 +150,3 @@ internal fun IconBadge(
     content: @Composable BoxScope.() -> Unit,
 ) = Box(Modifier.size(size).clip(LauncherStyle.shape(size / 2)).background(fill), contentAlignment = Alignment.Center, content = content)
 
-private val NON_ALNUM = Regex("[^A-Za-z0-9]+")
-
-internal fun initials(name: String): String {
-    val words = name.split(NON_ALNUM).filter { it.isNotEmpty() }
-    return when {
-        words.size >= 2 -> "${words[0][0]}${words[1][0]}".uppercase()
-        words.isNotEmpty() -> words[0].take(2).replaceFirstChar(Char::uppercase)
-        else -> "?"
-    }
-}

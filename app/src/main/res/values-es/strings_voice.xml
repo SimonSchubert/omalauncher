@@ -122,4 +122,14 @@
     <string name="voice_attach_paste">pegar</string>
     <string name="voice_attach_failed">no se pudo adjuntar la imagen</string>
     <string name="voice_detach">quitar</string>
+    <string name="screen_ask_title">¿dejar que un agente use %1$s?</string>
+    <string name="screen_ask_detail">quiere tocar y escribir ahí. permitir dura 10 minutos; siempre, hasta que lo desactives en ajustes</string>
+    <string name="screen_ask_no">no</string>
+    <string name="screen_ask_allow">permitir</string>
+    <string name="screen_ask_always">siempre</string>
+    <string name="voice_home_bubble">burbuja en inicio</string>
+    <string name="voice_screen">pantalla</string>
+    <string name="voice_screen_on">el agente puede ver y usar la pantalla</string>
+    <string name="voice_screen_off">el agente no ve la pantalla</string>
+    <string name="voice_screen_why">android solo deja que un agente vea la pantalla con un servicio de accesibilidad. activa el de omalauncher en la lista que se abre: el agente lee la pantalla y toca y escribe solo en las apps que permitas. el mismo servicio bloquea la pantalla al tocar dos veces</string>
 </resources>

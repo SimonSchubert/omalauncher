@@ -12,7 +12,6 @@
     <!-- The font of the launcher and its widgets. -->
     <string name="style_launcher_widgets">launcher i widżety</string>
     <string name="style_theme">motyw</string>
-    <string name="style_background">tło</string>
     <string name="style_terminal">terminal</string>
 
     <!-- Option names and their choices, in a narrow column beside the choices. -->
@@ -122,7 +121,6 @@
 
     <!-- Backgrounds. -->
     <string name="style_add_image">+ obraz</string>
-    <string name="style_wallpaper_active">✓ tapeta androida i kolory systemowe podążają za motywem (kolory systemowe zmieniają się po wyłączeniu ekranu)</string>
     <string name="style_wallpaper_use">użyj jako tapety androida + kolorów systemowych</string>
     <string name="style_remove_background_title">usunąć tło?</string>
 
@@ -185,7 +183,7 @@
     <string name="gestures_lock_settings">ustawienia</string>
     <string name="gestures_lock_on">blokada ekranu jest włączona</string>
     <string name="gestures_lock_off">blokada ekranu jest wyłączona</string>
-    <string name="gestures_lock_why">android pozwala launcherowi blokować ekran tylko przez usługę ułatwień dostępu. usługa omalaunchera nie odbiera żadnych zdarzeń i nic nie czyta z ekranu: tylko blokuje. włącz ją na liście, która się otworzy</string>
+    <string name="gestures_lock_why">android pozwala launcherowi blokować ekran tylko przez usługę ułatwień dostępu. usługa omalaunchera pozwala też agentom w linuksie używać ekranu. włącz ją na liście, która się otworzy</string>
     <string name="gestures_lock_restricted">jeśli android mówi, że to ustawienie z ograniczeniami: informacje o aplikacji › ⋮ › zezwól na ustawienia z ograniczeniami, a potem ją włącz</string>
     <string name="gestures_hint">panele to pliki owl, w tym szuflada: edytuj je jak widżety albo utwórz nowy z agentem z menu ekranu głównego. gdy przesunięcie w górę nic nie robi, dotknięcie paska i tak otwiera szufladę</string>
     <!-- Home's error banner, for a panel that doesn't compile. -->
@@ -213,4 +211,19 @@
     <string name="gestures_share">udostępnij</string>
     <string name="gestures_app_drawer">szuflada aplikacji</string>
     <string name="style_terminal_splash">animacja uruchamiania</string>
+    <string name="style_page_turn">zmiana strony</string>
+    <string name="style_page_turn_flat">płasko</string>
+    <string name="style_page_turn_curl">zagięcie</string>
+    <string name="style_screens_frame">ramka</string>
+    <string name="style_screens_wrap">cały ekran</string>
+    <string name="style_screens_inset">z marginesem</string>
+    <string name="style_wallpaper_animated">animowana</string>
+    <string name="style_wallpaper">tapeta</string>
+    <string name="style_wallpaper_lock">ekran blokady</string>
+    <string name="style_wallpaper_like_home">jak na ekranie głównym</string>
+    <string name="style_wallpaper_image">obraz</string>
+    <string name="style_wallpaper_lock_use">pokaż na ekranie blokady</string>
+    <string name="style_launcher_icons">ikony launchera</string>
+    <string name="style_icons_smooth">gładkie</string>
+    <string name="style_icons_pixel">pikselowe</string>
 </resources>

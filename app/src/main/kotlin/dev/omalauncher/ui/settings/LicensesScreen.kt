@@ -1,5 +1,6 @@
 package dev.omalauncher.ui.settings
 
+import dev.omalauncher.ui.LocalPanelScrollEnd
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -33,7 +34,7 @@ import dev.omalauncher.ui.BracketAction
 import dev.omalauncher.ui.Glyph
 import dev.omalauncher.ui.Mono
 import dev.omalauncher.ui.OverlayPanel
-import dev.omalauncher.ui.Palette
+import dev.omalauncher.theme.Palette
 import dev.omalauncher.ui.ReadingWidth
 import dev.omalauncher.ui.Symbol
 import dev.omalauncher.ui.TextSize
@@ -114,9 +115,9 @@ private val COMPONENTS =
             "libghostty-vt",
             R.string.licenses_use_ghostty,
             "mit",
-            "Copyright (c) 2024 Mitchell Hashimoto, Ghostty contributors. Release vt-1.0.2.",
+            "Copyright (c) 2024 Mitchell Hashimoto, Ghostty contributors. Release vt-1.1.0.",
             "https://ghostty.org",
-            source = "https://github.com/ghostty-org/ghostty/tree/573c4a21e02311ae87844af26b6a7a179f82858e",
+            source = "https://github.com/ghostty-org/ghostty/tree/58deb5fb92503433c9da25047f9e7932b0ef1a2c",
         ),
         Component("simdutf", R.string.licenses_use_ghostty_part, "mit", "Copyright 2021 The simdutf authors", "https://simdutf.github.io/simdutf/"),
         Component("Highway", R.string.licenses_use_ghostty_part, APACHE, "Copyright (c) The Highway Project Authors", "https://github.com/google/highway"),
@@ -143,6 +144,20 @@ private val COMPONENTS =
             APACHE,
             "Copyright (c) Pictogrammers",
             "https://pictogrammers.com/library/mdi/",
+        ),
+        Component(
+            "Digital eye",
+            R.string.licenses_use_digital_eye,
+            "mit",
+            "Copyright (c) 2026 daniil43ru",
+            "https://github.com/SimonSchubert/omarchy-widgets/tree/main/faces/daniil43ru/digital-eye",
+        ),
+        Component(
+            "JetBrains Mono",
+            R.string.licenses_use_jetbrains_mono,
+            "ofl-1.1",
+            "Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono). Licensed under the SIL Open Font License 1.1.",
+            "https://www.jetbrains.com/lp/mono/",
         ),
         Component(
             "Compose Multiplatform",
@@ -181,8 +196,8 @@ private val COMPONENTS =
 @Composable
 fun LicensesScreen(onDismiss: () -> Unit) {
     var open by rememberSaveable { mutableStateOf<String?>(null) }
-    OverlayPanel(stringResource(R.string.licenses_title), onDismiss, contentWidth = ReadingWidth) {
-        LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    OverlayPanel(stringResource(R.string.licenses_title), onDismiss, contentWidth = ReadingWidth, scrollsUnderBars = true) {
+        LazyColumn(contentPadding = LocalPanelScrollEnd.current, verticalArrangement = Arrangement.spacedBy(8.dp)) {
             item {
                 BasicText(
                     stringResource(R.string.licenses_header, BuildConfig.VERSION_NAME),

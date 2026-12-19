@@ -12,7 +12,6 @@
     <!-- The font of the launcher and its widgets. -->
     <string name="style_launcher_widgets">لانچر و ابزارک‌ها</string>
     <string name="style_theme">پوسته</string>
-    <string name="style_background">پس‌زمینه</string>
     <string name="style_terminal">ترمینال</string>
 
     <!-- Option names and their choices, in a narrow column beside the choices. -->
@@ -122,7 +121,6 @@
 
     <!-- Backgrounds. -->
     <string name="style_add_image">+ تصویر</string>
-    <string name="style_wallpaper_active">✓ پس‌زمینه android و رنگ‌های سیستم از پوسته پیروی می‌کنند (رنگ‌های سیستم پس از خاموش شدن صفحه به‌روز می‌شوند)</string>
     <string name="style_wallpaper_use">استفاده به‌عنوان پس‌زمینه android + رنگ‌های سیستم</string>
     <string name="style_remove_background_title">پس‌زمینه حذف شود؟</string>
 
@@ -181,7 +179,7 @@
     <string name="gestures_lock_settings">تنظیمات</string>
     <string name="gestures_lock_on">قفل صفحه روشن است</string>
     <string name="gestures_lock_off">قفل صفحه خاموش است</string>
-    <string name="gestures_lock_why">android فقط از طریق سرویس دسترس‌پذیری به لانچر اجازه قفل صفحه می‌دهد. سرویس omalauncher هیچ رویدادی دریافت نمی‌کند و چیزی از صفحه نمی‌خواند: فقط قفل می‌کند. آن را در فهرستی که باز می‌شود روشن کنید</string>
+    <string name="gestures_lock_why">android فقط از طریق سرویس دسترس‌پذیری به لانچر اجازه قفل صفحه می‌دهد. سرویس omalauncher به عامل‌های لینوکس هم اجازه می‌دهد از صفحه استفاده کنند. آن را در فهرستی که باز می‌شود روشن کنید</string>
     <string name="gestures_lock_restricted">اگر android گفت تنظیم محدودشده است: اطلاعات برنامه › ⋮ › اجازه دادن به تنظیمات محدودشده، سپس روشنش کنید</string>
     <string name="gestures_hint">پنل‌ها فایل owl هستند و کشو هم یکی از آن‌هاست: مثل ابزارک ویرایششان کنید، یا از منوی صفحه اصلی با عاملتان یکی بسازید. اگر برای تند کشیدن به بالا «هیچ‌چیز» انتخاب شود، ضربه زدن روی نوار همچنان کشو را باز می‌کند</string>
     <!-- Home's error banner, for a panel that doesn't compile. -->
@@ -209,4 +207,19 @@
     <string name="gestures_share">هم‌رسانی</string>
     <string name="gestures_app_drawer">کشوی برنامه‌ها</string>
     <string name="style_terminal_splash">انیمیشن شروع</string>
+    <string name="style_page_turn">ورق زدن</string>
+    <string name="style_page_turn_flat">تخت</string>
+    <string name="style_page_turn_curl">خمیده</string>
+    <string name="style_screens_frame">قاب</string>
+    <string name="style_screens_wrap">تمام صفحه</string>
+    <string name="style_screens_inset">با حاشیه</string>
+    <string name="style_wallpaper_animated">متحرک</string>
+    <string name="style_wallpaper">کاغذدیواری</string>
+    <string name="style_wallpaper_lock">صفحه قفل</string>
+    <string name="style_wallpaper_like_home">مثل صفحه اصلی</string>
+    <string name="style_wallpaper_image">تصویر</string>
+    <string name="style_wallpaper_lock_use">نمایش در صفحه قفل</string>
+    <string name="style_launcher_icons">نمادهای لانچر</string>
+    <string name="style_icons_smooth">صاف</string>
+    <string name="style_icons_pixel">پیکسلی</string>
 </resources>

@@ -15,7 +15,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.ui.Alignment
 import dev.omalauncher.R
-import dev.omalauncher.ui.Palette
+import dev.omalauncher.theme.Palette
 
 @Composable
 internal fun AndroidWidgetUnavailable(modifier: Modifier = Modifier, message: Int = R.string.home_widget_unavailable) {

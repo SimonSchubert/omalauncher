@@ -14,7 +14,6 @@
     <string name="linux_step_no_kernel">カーネルパッケージの削除</string>
     <string name="linux_step_packages">パッケージのインストール</string>
     <string name="linux_step_keymap">キーマップのコンパイル</string>
-    <string name="linux_step_cliamp">cliamp のインストール</string>
     <string name="linux_step_agent">%1$s のインストール</string>
     <string name="linux_step_downloaded">%1$d / %2$d MB</string>
     <string name="linux_step_downloaded_unknown">%1$d MB</string>
@@ -35,8 +34,6 @@
     <string name="linux_error_cant_run">このスマートフォンでは Linux のコマンドを実行できません（終了コード %1$d）</string>
     <string name="linux_error_kernel">このスマートフォンのカーネルでは、Linux のプログラムがほかのプログラムを起動できないため、セットアップを続けられません。4.14 カーネルのカスタム ROM では、メンテナーがカーネルコミット 05b289263772 を取り込む必要があります。GitHub の issue #105 をご覧ください</string>
     <string name="linux_error_command">`%1$s` が失敗しました（終了コード %2$d）</string>
-    <string name="linux_error_cliamp_mismatch">ダウンロードした cliamp が %1$s と一致しません</string>
-    <string name="linux_error_cant_replace">%1$s を置き換えられません</string>
 
     <string name="linux_job_installing">インストール中</string>
     <string name="linux_job_removing">削除中</string>
@@ -228,4 +225,9 @@
     <string name="link_paused">一時停止中。再開するまで、どのデバイスもこのデバイスに接続できず、このデバイスも他のデバイスに従いません。</string>
     <string name="link_activity">アクティビティ</string>
     <string name="link_activity_none">まだありません</string>
+    <string name="linux_app_removes_package">パッケージ %1$s と、それだけが必要としていたものを削除します。</string>
+    <string name="linux_app_deletes_file">%1$s を削除します。</string>
+    <string name="linux_app_uninstall_failed">%1$s をアンインストールできませんでした</string>
+    <string name="licenses_use_digital_eye">daniil43ru 作のアニメーション壁紙</string>
+    <string name="licenses_use_jetbrains_mono">壁紙 digital eye の数字</string>
 </resources>

@@ -60,6 +60,17 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
+import androidx.compose.ui.graphics.nativeCanvas
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
+import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.compose.runtime.referentialEqualityPolicy
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -70,6 +81,7 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -79,11 +91,13 @@ import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ColorProducer
 import androidx.compose.ui.graphics.ImageBitmapConfig
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.addOutline
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import dev.omalauncher.widgets.runtime.PicturePainter
 import dev.omalauncher.widgets.runtime.WidgetImage
+import dev.omalauncher.widgets.runtime.drawAnimated
 import androidx.compose.ui.input.pointer.PointerInputChange
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChanged
@@ -99,6 +113,7 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.focus.onFocusChanged
 import dev.omalauncher.ui.activateKeys
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
@@ -122,15 +137,17 @@ import androidx.compose.ui.window.PopupProperties
 import androidx.compose.ui.unit.IntRect
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
+import dev.omalauncher.graphics.PixelPainter
+import dev.omalauncher.ui.CornerMaskOverlap
+import dev.omalauncher.ui.LocalScreenShape
+import dev.omalauncher.ui.screenRing
 import dev.omalauncher.ui.Mono
 import dev.omalauncher.ui.NerdSymbols
-import dev.omalauncher.ui.LauncherStyle
-import dev.omalauncher.ui.Palette
+import dev.omalauncher.theme.LauncherStyle
+import dev.omalauncher.theme.Palette
 import dev.omalauncher.ui.frame
 import dev.omalauncher.ui.holdsKeys
 import dev.omalauncher.ui.keyActivated
-import dev.omalauncher.ui.home.TerminalView
-import dev.omalauncher.ui.BrowserView
 import dev.omalauncher.widgets.lang.Action
 import dev.omalauncher.widgets.lang.Builtins
 import dev.omalauncher.widgets.lang.Env
@@ -176,6 +193,7 @@ fun WidgetContent(
 ) {
     val program = inst.program
     SideEffect { inst.setTile(cells?.first, cells?.second, null, null) }
+    ScreenRadius(inst)
     val density = LocalDensity.current.density
     if (program.animated) FrameClock(inst, LocalHomeCovered.current)
     val bg = program.background
@@ -203,6 +221,20 @@ fun WidgetContent(
             }
         }
     }
+}
+
+@Composable
+fun WallpaperContent(inst: WidgetInstance) {
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        inst.setScreen(maxWidth.value.toDouble(), maxHeight.value.toDouble())
+        WidgetContent(inst, Modifier.fillMaxSize())
+    }
+}
+
+@Composable
+private fun ScreenRadius(inst: WidgetInstance) {
+    val dp = with(LocalDensity.current) { LocalScreenShape.current.radius.toDp().value.toDouble() }
+    SideEffect { inst.setScreenRadius(dp) }
 }
 
 @Composable
@@ -269,6 +301,7 @@ private fun ScreenNodes(
     keys: Boolean = false,
 ) {
     val nodes = inst.program.screen ?: return
+    ScreenRadius(inst)
     if (inst.program.animated) FrameClock(inst, LocalScreenHidden.current)
     OwnDirection(inst.program.rtl && !keys) {
         BoxWithConstraints(modifier) {
@@ -289,7 +322,9 @@ private fun FrameClock(
     covered: () -> Boolean,
 ) {
     LaunchedEffect(inst, covered) {
-        val start = withFrameNanos { it }
+        var rate = inst.frameRate()
+        launch { snapshotFlow { inst.frameRate() }.collect { rate = it } }
+        var start = withFrameNanos { it }
         inst.startClock(start)
         var frame = 0L
         var unread = 0
@@ -301,7 +336,17 @@ private fun FrameClock(
                 inst.awaitTimeRead()
                 unread = 0
             }
-            val tick = (1e9 / inst.frameRate()).toLong()
+            if (rate == 0.0) {
+                inst.holdClock()
+                snapshotFlow { inst.standsStill }.first { !it }
+                rate = inst.frameRate()
+                val now = withFrameNanos { it }
+                start += now - last
+                due = now
+                last = now
+                inst.startClock(start)
+            }
+            val tick = (1e9 / rate).toLong()
             withFrameNanos { now ->
                 if (due - now > tick) due = now
                 if (now < due - tick / 4) return@withFrameNanos
@@ -492,6 +537,8 @@ private fun LazyNodes(
             !constraints.hasBoundedHeight && columns == null ->
                 Column(verticalArrangement = arrangement, horizontalAlignment = alignment) { Nodes(nodes, env, inst, this) }
             !constraints.hasBoundedHeight -> Grid(Modifier, columns!!, gap) { Nodes(nodes, env, inst, null) }
+            columns != null && !constraints.hasBoundedWidth ->
+                Grid(Modifier.scrolls(rememberScrollState()), columns, gap) { Nodes(nodes, env, inst, null) }
             columns == null ->
                 LazyColumn(state = listState, verticalArrangement = arrangement, horizontalAlignment = alignment, reverseLayout = reverse) {
                     slices.forEachIndexed { at, slice ->
@@ -692,9 +739,17 @@ private fun Element(
                     val tint = p.observe("tint")?.let { p.color(it) } ?: Palette.foreground.takeIf { bitmap.config == ImageBitmapConfig.Alpha8 }
                     Image(bitmap, p.observe("label")?.toString(), mod, contentScale = scale, colorFilter = tint?.let { ColorFilter.tint(it) })
                 }
+                is WidgetImage.Pixels -> {
+                    val tint = p.observe("tint")?.let { p.color(it) } ?: Palette.foreground
+                    Image(remember(image.art) { PixelPainter(image.art) }, p.observe("label")?.toString(), mod, contentScale = scale, colorFilter = ColorFilter.tint(tint))
+                }
                 is WidgetImage.Vector -> {
                     val tint = p.observe("tint")?.let { p.color(it) }
                     Image(remember(image) { PicturePainter(image) }, p.observe("label")?.toString(), mod, contentScale = scale, colorFilter = tint?.let { ColorFilter.tint(it) })
+                }
+                is WidgetImage.Animated -> {
+                    val tint = p.observe("tint")?.let { p.color(it) }
+                    AnimatedWidgetImage(image, p.observe("label")?.toString(), mod, scale, tint)
                 }
                 null -> {}
             }
@@ -800,6 +855,24 @@ private fun Modifier.scrolls(
 /** Small enough to fit a Constraints next to any screen's other side. */
 private const val UNBOUNDED_PX = 1 shl 17
 
+internal fun gridCell(
+    maxWidth: Int,
+    windowWidth: Int,
+    columns: Int,
+    gap: Int,
+): Int {
+    val room = if (maxWidth != Constraints.Infinity) maxWidth else windowWidth.takeIf { it > 0 } ?: UNBOUNDED_PX
+    return ((room.coerceAtMost(UNBOUNDED_PX) - gap * (columns - 1)) / columns).coerceAtLeast(0)
+}
+
+internal fun gridWidth(
+    minWidth: Int,
+    maxWidth: Int,
+    columns: Int,
+    gap: Int,
+    cell: Int,
+): Int = if (maxWidth == Constraints.Infinity) (cell * columns + gap * (columns - 1)).coerceAtMost(UNBOUNDED_PX).coerceAtLeast(minWidth) else maxWidth
+
 private fun padding(v: Value?): PaddingValues? {
     val n = v?.num()
     if (n != null) return PaddingValues(inset(n))
@@ -842,6 +915,8 @@ private fun common(
                 IntOffset((o.x * density).toInt(), (o.y * density).toInt())
             }
     }
+    val followsScreen = p.has("radius") && p.followsScreen()
+    val screenShape = LocalScreenShape.current
     val hasLayer = p.has("opacity") || p.has("rotation") || p.has("scale") || p.has("clip")
     if (hasLayer) {
         val opacity = p.float("opacity", 1f)
@@ -860,7 +935,7 @@ private fun common(
                 }
                 if (clip) {
                     this.clip = true
-                    shape = RoundedCornerShape(radius.dp)
+                    shape = if (followsScreen) screenShape else RoundedCornerShape(radius.dp)
                 }
             }
     }
@@ -872,18 +947,42 @@ private fun common(
         val radius = p.float("radius", if (p.has("border")) 8f * LauncherStyle.cornerScale else 0f)
         val gradients = p.inst.program.level >= 10 && p.has("background") && "background" !in p.el.animations
         m =
-            m.drawBehind {
-                val r = CornerRadius(radius().dp.toPx())
-                if (gradients) {
-                    when (val v = p.now("background")) {
-                        is Gradient -> drawRoundRect(backgroundBrush(v, size, p.inst), cornerRadius = r)
-                        else -> p.color(v)?.let { drawRoundRect(it, cornerRadius = r) }
+            if (followsScreen) {
+                m.drawWithCache {
+                    val outline = Path().apply { addOutline(screenShape.createOutline(size, layoutDirection, this@drawWithCache)) }
+                    var ringWidth = 0f
+                    var ring: Path? = null
+                    onDrawBehind {
+                        if (gradients) {
+                            when (val v = p.now("background")) {
+                                is Gradient -> drawPath(outline, backgroundBrush(v, size, p.inst))
+                                else -> p.color(v)?.let { drawPath(outline, it) }
+                            }
+                        } else {
+                            drawPath(outline, bg())
+                        }
+                        val w = border().dp.toPx()
+                        if (w != ringWidth) {
+                            ringWidth = w
+                            ring = screenRing(size, w, CornerMaskOverlap.toPx(), screenShape, this)
+                        }
+                        ring?.let { drawPath(it, borderColor()) }
                     }
-                } else {
-                    drawRoundRect(bg(), cornerRadius = r)
                 }
-                val w = border().dp.toPx()
-                if (w > 0f) drawRoundRect(borderColor(), Offset(w / 2, w / 2), Size(size.width - w, size.height - w), r, style = Stroke(w))
+            } else {
+                m.drawBehind {
+                    val r = CornerRadius(radius().dp.toPx())
+                    if (gradients) {
+                        when (val v = p.now("background")) {
+                            is Gradient -> drawRoundRect(backgroundBrush(v, size, p.inst), cornerRadius = r)
+                            else -> p.color(v)?.let { drawRoundRect(it, cornerRadius = r) }
+                        }
+                    } else {
+                        drawRoundRect(bg(), cornerRadius = r)
+                    }
+                    val w = border().dp.toPx()
+                    if (w > 0f) drawRoundRect(borderColor(), Offset(w / 2, w / 2), Size(size.width - w, size.height - w), r, style = Stroke(w))
+                }
             }
     }
     m = m.then(handlers(p, held))
@@ -1289,20 +1388,81 @@ private class NextToAnchor(
 }
 
 @Composable
+internal fun rememberSeen(): MutableState<Boolean> = remember { mutableStateOf(false) }
+
+internal fun Modifier.tracksSeen(seen: MutableState<Boolean>) = onGloballyPositioned { seen.value = it.boundsInWindow().let { b -> b.width > 0f && b.height > 0f } }
+
+@Composable
+internal fun playsWhile(seen: Boolean): Boolean {
+    var started by remember { mutableStateOf(false) }
+    LifecycleStartEffect(Unit) {
+        started = true
+        onStopOrDispose { started = false }
+    }
+    val homeCovered = LocalHomeCovered.current
+    val covered by remember(homeCovered) { derivedStateOf { homeCovered() } }
+    return seen && started && !covered
+}
+
+@Composable
+private fun AnimatedWidgetImage(
+    image: WidgetImage.Animated,
+    label: String?,
+    modifier: Modifier,
+    contentScale: ContentScale,
+    tint: Color?,
+) {
+    val seen = rememberSeen()
+    val playing = playsWhile(seen.value)
+    DisposableEffect(image, playing) {
+        if (playing) image.setPlaying(true)
+        onDispose { if (playing) image.setPlaying(false) }
+    }
+
+    val filter = remember(tint) { tint?.let { android.graphics.PorterDuffColorFilter(it.toArgb(), android.graphics.PorterDuff.Mode.SRC_IN) } }
+    val semantic =
+        if (label != null) {
+            Modifier.semantics {
+                contentDescription = label
+                role = Role.Image
+            }
+        } else {
+            Modifier
+        }
+
+    Spacer(
+        modifier
+            .then(semantic)
+            .clipToBounds()
+            .tracksSeen(seen)
+            .drawBehind {
+                val srcSize = Size(image.width.toFloat(), image.height.toFloat())
+                if (srcSize.width <= 0f || srcSize.height <= 0f || size.width <= 0f || size.height <= 0f) return@drawBehind
+                val factor = contentScale.computeScaleFactor(srcSize, size)
+                val w = srcSize.width * factor.scaleX
+                val h = srcSize.height * factor.scaleY
+                drawIntoCanvas { drawAnimated(it.nativeCanvas, image, (size.width - w) / 2f, (size.height - h) / 2f, w, h, filter) }
+            },
+    )
+}
+
+@Composable
 private fun Grid(
     modifier: Modifier,
     columns: Int,
     gap: androidx.compose.ui.unit.Dp,
     content: @Composable () -> Unit,
 ) {
+    val windowWidth = LocalWindowInfo.current.containerSize.width
     Layout(content, modifier) { measurables, constraints ->
         val g = gap.roundToPx()
-        val cell = ((constraints.maxWidth - g * (columns - 1)) / columns).coerceAtLeast(0)
-        val placeables = measurables.map { it.measure(Constraints(0, cell, 0, Constraints.Infinity)) }
+        val cell = gridCell(constraints.maxWidth, windowWidth, columns, g)
+        val placeables = measurables.map { it.measure(Constraints.fitPrioritizingWidth(0, cell, 0, Constraints.Infinity)) }
+        val width = gridWidth(constraints.minWidth, constraints.maxWidth, columns, g, cell)
         val rows = placeables.chunked(columns)
         val heights = rows.map { r -> r.maxOf { it.height } }
         val height = (heights.sum() + g * (rows.size - 1).coerceAtLeast(0)).coerceIn(constraints.minHeight, constraints.maxHeight)
-        layout(constraints.maxWidth, height) {
+        layout(width, height) {
             var y = 0
             rows.forEachIndexed { ri, r ->
                 r.forEachIndexed { ci, pl -> pl.placeRelative(ci * (cell + g), y) }

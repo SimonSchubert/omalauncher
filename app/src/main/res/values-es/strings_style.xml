@@ -9,7 +9,6 @@
     <string name="style_system_bars">barras del sistema</string>
     <string name="style_launcher_widgets">launcher y widgets</string>
     <string name="style_theme">tema</string>
-    <string name="style_background">fondo</string>
     <string name="style_terminal">terminal</string>
 
     <string name="style_icons">iconos</string>
@@ -101,7 +100,6 @@
     <string name="style_download_themes">descargar temas</string>
 
     <string name="style_add_image">+ imagen</string>
-    <string name="style_wallpaper_active">✓ el fondo de android y los colores del sistema siguen al tema (los colores del sistema se actualizan después de que se apague la pantalla)</string>
     <string name="style_wallpaper_use">usar como fondo de android + colores del sistema</string>
     <string name="style_remove_background_title">¿quitar el fondo?</string>
 
@@ -151,7 +149,7 @@
     <string name="gestures_lock_settings">ajustes</string>
     <string name="gestures_lock_on">el bloqueo de pantalla está activado</string>
     <string name="gestures_lock_off">el bloqueo de pantalla está desactivado</string>
-    <string name="gestures_lock_why">android solo deja que un launcher bloquee la pantalla con un servicio de accesibilidad. el de omalauncher no recibe eventos ni lee nada de la pantalla: solo bloquea. actívalo en la lista que se abre</string>
+    <string name="gestures_lock_why">android solo deja que un launcher bloquee la pantalla con un servicio de accesibilidad. el de omalauncher también deja que los agentes en linux usen la pantalla. actívalo en la lista que se abre</string>
     <string name="gestures_lock_restricted">si android dice que es un ajuste restringido: info de la app › ⋮ › permitir ajustes restringidos, y luego actívalo</string>
     <string name="gestures_hint">los paneles son archivos owl, el cajón de apps entre ellos: edítalos como widgets, o crea uno con tu agente desde el menú de inicio. sin nada al deslizar hacia arriba, tocar la barra sigue abriendo el cajón</string>
     <string name="gestures_stock_drawer">el cajón original</string>
@@ -174,4 +172,19 @@
     <string name="gestures_share">compartir</string>
     <string name="gestures_app_drawer">cajón de apps</string>
     <string name="style_terminal_splash">animación de inicio</string>
+    <string name="style_page_turn">paso de página</string>
+    <string name="style_page_turn_flat">plano</string>
+    <string name="style_page_turn_curl">curva</string>
+    <string name="style_screens_frame">marco</string>
+    <string name="style_screens_wrap">pantalla completa</string>
+    <string name="style_screens_inset">con margen</string>
+    <string name="style_wallpaper_animated">animado</string>
+    <string name="style_wallpaper">fondo de pantalla</string>
+    <string name="style_wallpaper_lock">pantalla de bloqueo</string>
+    <string name="style_wallpaper_like_home">igual que la principal</string>
+    <string name="style_wallpaper_image">imagen</string>
+    <string name="style_wallpaper_lock_use">mostrar en la pantalla de bloqueo</string>
+    <string name="style_launcher_icons">iconos del launcher</string>
+    <string name="style_icons_smooth">suaves</string>
+    <string name="style_icons_pixel">píxel</string>
 </resources>

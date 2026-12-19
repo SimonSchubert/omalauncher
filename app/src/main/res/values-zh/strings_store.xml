@@ -195,4 +195,7 @@
     <string name="store_panel_not_now">以后再说</string>
     <string name="store_panel_on">✓ 通过%1$s打开</string>
     <string name="store_panel_pick">选择手势</string>
+    <string name="store_kind_wallpapers">动态壁纸</string>
+    <string name="store_kind_wallpaper">动态壁纸</string>
+    <string name="store_pick_wallpaper">选一个动态壁纸，看看它会读取什么</string>
 </resources>

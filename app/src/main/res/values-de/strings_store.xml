@@ -257,4 +257,7 @@
     <string name="store_panel_not_now">später</string>
     <string name="store_panel_on">✓ öffnet mit: %1$s</string>
     <string name="store_panel_pick">geste wählen</string>
+    <string name="store_kind_wallpapers">animierte hintergründe</string>
+    <string name="store_kind_wallpaper">animierter hintergrund</string>
+    <string name="store_pick_wallpaper">tipp einen animierten hintergrund an und sieh, was er liest</string>
 </resources>

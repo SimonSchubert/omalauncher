@@ -9,7 +9,6 @@
     <string name="style_system_bars">系统栏</string>
     <string name="style_launcher_widgets">启动器和小组件</string>
     <string name="style_theme">主题</string>
-    <string name="style_background">背景</string>
     <string name="style_terminal">终端</string>
 
     <string name="style_icons">图标</string>
@@ -101,7 +100,6 @@
     <string name="style_download_themes">下载主题</string>
 
     <string name="style_add_image">+ 图片</string>
-    <string name="style_wallpaper_active">✓ android 壁纸和系统颜色跟随主题（系统颜色在屏幕关闭后更新）</string>
     <string name="style_wallpaper_use">用作 android 壁纸 + 系统颜色</string>
     <string name="style_remove_background_title">移除背景？</string>
 
@@ -147,7 +145,7 @@
     <string name="gestures_lock_settings">设置</string>
     <string name="gestures_lock_on">锁屏服务已开启</string>
     <string name="gestures_lock_off">锁屏服务已关闭</string>
-    <string name="gestures_lock_why">android 只允许启动器通过无障碍服务锁定屏幕。omalauncher 的服务不接收任何事件，也不读取屏幕内容：它只负责锁屏。请在打开的列表中开启它</string>
+    <string name="gestures_lock_why">android 只允许启动器通过无障碍服务锁定屏幕。omalauncher 的服务也让 Linux 中的智能体使用屏幕。请在打开的列表中开启它</string>
     <string name="gestures_lock_restricted">如果 android 提示这是受限设置：应用信息 › ⋮ › 允许受限设置，然后再开启</string>
     <string name="gestures_hint">面板是 owl 文件，应用抽屉也是其中之一：可以像小组件一样编辑，也可以在主屏幕菜单里让智能体新建一个。上滑未设置时，点按输入栏仍会打开应用抽屉</string>
     <string name="gestures_stock_drawer">默认抽屉</string>
@@ -170,4 +168,19 @@
     <string name="gestures_share">分享</string>
     <string name="gestures_app_drawer">应用抽屉</string>
     <string name="style_terminal_splash">启动动画</string>
+    <string name="style_page_turn">翻页效果</string>
+    <string name="style_page_turn_flat">平铺</string>
+    <string name="style_page_turn_curl">卷页</string>
+    <string name="style_screens_frame">边框</string>
+    <string name="style_screens_wrap">全屏</string>
+    <string name="style_screens_inset">内缩</string>
+    <string name="style_wallpaper_animated">动态</string>
+    <string name="style_wallpaper">壁纸</string>
+    <string name="style_wallpaper_lock">锁屏</string>
+    <string name="style_wallpaper_like_home">与主屏幕相同</string>
+    <string name="style_wallpaper_image">图片</string>
+    <string name="style_wallpaper_lock_use">在锁屏上显示</string>
+    <string name="style_launcher_icons">启动器图标</string>
+    <string name="style_icons_smooth">平滑</string>
+    <string name="style_icons_pixel">像素</string>
 </resources>

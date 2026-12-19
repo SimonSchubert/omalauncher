@@ -1,0 +1,235 @@
+package dev.omalauncher
+
+import android.accessibilityservice.AccessibilityService
+import android.content.BroadcastReceiver
+import android.content.ComponentName
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
+import android.content.res.Configuration
+import android.graphics.RectF
+import android.os.Handler
+import android.os.Looper
+import android.provider.Settings
+import android.view.Gravity
+import android.view.accessibility.AccessibilityEvent
+import androidx.annotation.MainThread
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
+import dev.omalauncher.linux.LinuxApp
+import dev.omalauncher.linux.ScreenControl
+import dev.omalauncher.system.ScreenAccess
+import dev.omalauncher.system.ScreenApps
+import dev.omalauncher.system.registerNotExported
+import dev.omalauncher.ui.Overlay
+import dev.omalauncher.ui.voice.AnswerCard
+import dev.omalauncher.ui.voice.FloatingBubble
+import dev.omalauncher.ui.voice.ScreenAskCard
+import dev.omalauncher.voice.VoiceSession
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.MainScope
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+
+class ScreenAgent : AccessibilityService() {
+    private val runtime get() = (application as? App)?.runtime
+
+    private val bubble by lazy { FloatingBubble(this) { runtime } }
+
+    private val answer by lazy { Overlay(this, Gravity.BOTTOM, wide = true) }
+
+    private var card: Overlay? = null
+
+    private var cardFor: ScreenApps.Ask? = null
+
+    private val access =
+        ScreenAccess(
+            this,
+            object : ScreenAccess.Ours {
+                override suspend fun aside() {
+                    val moved = withContext(Dispatchers.Main) { VoiceActivity.front?.backInstantly() != null }
+                    if (moved) delay(ASIDE_MS)
+                }
+
+                override fun hide(hidden: Boolean): Boolean {
+                    val answered = answer.shown
+                    if (answered) answer.visible(!hidden)
+                    return answered
+                }
+
+                override fun letThrough(area: RectF) = bubble.letThrough(area)
+
+                override fun touchable() = bubble.touchable()
+
+                override fun touched() = bubble.touched
+
+                override fun asking() = card != null
+
+                override fun linuxApps() = runtime?.linuxApps?.apps.orEmpty()
+
+                override fun launch(app: LinuxApp) {
+                    runtime?.launch(app)
+                }
+            },
+        )
+
+    private var screenEvents: BroadcastReceiver? = null
+
+    private var overApp by mutableStateOf(false)
+
+    private var awake by mutableStateOf(true)
+
+    private val main = Handler(Looper.getMainLooper())
+
+    private val scope = MainScope()
+
+    private val noApp = Runnable { overApp = access.reader.showsApp() }
+
+    private val lookAgain =
+        Runnable {
+            awake = !access.locked()
+            if (access.reader.showsApp()) {
+                main.removeCallbacks(noApp)
+                overApp = true
+            } else if (overApp) {
+                main.postDelayed(noApp, NO_APP_MS)
+            }
+        }
+
+    @MainThread
+    override fun onServiceConnected() {
+        connected = this
+        lookAgain.run()
+        screenEvents =
+            registerNotExported(
+                IntentFilter(Intent.ACTION_SCREEN_OFF).apply {
+                    addAction(Intent.ACTION_SCREEN_ON)
+                    addAction(Intent.ACTION_USER_PRESENT)
+                },
+            ) {
+                val off = it.action == Intent.ACTION_SCREEN_OFF
+                awake = !off && !access.locked()
+                if (off) cardFor?.reply?.complete(ScreenApps.Reply.None)
+            }
+        val voice = runtime?.voice ?: return
+        scope.launch { snapshotFlow { bubbleWanted(voice) }.collect { if (it) bubble.show() else bubble.hide() } }
+        scope.launch { snapshotFlow { awake && overApp && VoiceActivity.front == null && voice.unseen != null }.collect { if (it) showAnswer(voice) else answer.hide() } }
+    }
+
+    private fun showAnswer(voice: VoiceSession) =
+        answer.show {
+            voice.unseen?.let { text ->
+                AnswerCard(text, onOpen = {
+                    voice.seen()
+                    runtime?.backToVoice()
+                }, onClose = voice::seen)
+            }
+        }
+
+    private fun bubbleWanted(voice: VoiceSession): Boolean =
+        awake && overApp && VoiceActivity.front == null && voice.homeBubble && voice.phase != VoiceSession.Phase.Off
+
+    override fun onAccessibilityEvent(event: AccessibilityEvent?) {
+        access.changed()
+        val type = event?.eventType ?: return
+        if (type == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED || type == AccessibilityEvent.TYPE_WINDOWS_CHANGED) {
+            main.removeCallbacks(lookAgain)
+            main.postDelayed(lookAgain, LOOK_AGAIN_MS)
+        }
+    }
+
+    override fun onInterrupt() = Unit
+
+    @MainThread
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        bubble.turned()
+    }
+
+    @MainThread
+    override fun onUnbind(intent: Intent?): Boolean {
+        runtime?.screenApps?.forget()
+        gone()
+        return super.onUnbind(intent)
+    }
+
+    @MainThread
+    override fun onDestroy() {
+        gone()
+        super.onDestroy()
+    }
+
+    private fun gone() {
+        screenEvents?.let { runCatching { unregisterReceiver(it) } }
+        screenEvents = null
+        scope.cancel()
+        main.removeCallbacks(lookAgain)
+        main.removeCallbacks(noApp)
+        bubble.destroy()
+        answer.destroy()
+        cardFor?.reply?.complete(ScreenApps.Reply.None)
+        card?.destroy()
+        card = null
+        if (connected === this) connected = null
+    }
+
+    @MainThread
+    private fun show(ask: ScreenApps.Ask) {
+        card?.destroy()
+        cardFor = ask
+        card = Overlay(this, Gravity.BOTTOM, wide = true, keepsScreenOn = true).also { it.show { ScreenAskCard(ask.app.label) { reply -> ask.reply.complete(reply) } } }
+    }
+
+    @MainThread
+    private fun close(ask: ScreenApps.Ask) {
+        if (cardFor !== ask) return
+        cardFor = null
+        card?.destroy()
+        card = null
+    }
+
+    companion object {
+        private var connected by mutableStateOf<ScreenAgent?>(null)
+
+        @Volatile private var declaredHere: Boolean? = null
+
+        val on: Boolean get() = connected != null
+
+        val control: ScreenControl? get() = connected?.access
+
+        fun declared(context: Context): Boolean =
+            declaredHere ?: runCatching { context.packageManager.getServiceInfo(ComponentName(context, ScreenAgent::class.java), 0) }.isSuccess.also { declaredHere = it }
+
+        fun enabled(context: Context): Boolean =
+            Settings.Secure
+                .getString(context.contentResolver, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES)
+                .orEmpty()
+                .split(':')
+                .any { ComponentName.unflattenFromString(it) == ComponentName(context, ScreenAgent::class.java) }
+
+        @MainThread
+        internal fun ask(ask: ScreenApps.Ask): Boolean {
+            val agent = connected ?: return false
+            agent.show(ask)
+            return true
+        }
+
+        @MainThread
+        internal fun asked(ask: ScreenApps.Ask) {
+            connected?.close(ask)
+        }
+
+        @MainThread
+        fun lock(): Boolean = connected?.performGlobalAction(GLOBAL_ACTION_LOCK_SCREEN) == true
+
+        fun settings(): Intent = Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+
+        private const val ASIDE_MS = 600L
+        private const val LOOK_AGAIN_MS = 150L
+        private const val NO_APP_MS = 700L
+    }
+}

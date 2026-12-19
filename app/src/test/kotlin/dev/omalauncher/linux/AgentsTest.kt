@@ -153,4 +153,27 @@ class AgentsTest {
         assertEquals(prompt + "\n", run(agentInvocation("amp", prompt)))
         dir.deleteRecursively()
     }
+
+    @Test fun openCodeLosesTheNpmBuildOptionTheGithubBackendRejects() {
+        val config = "[tools]\nnode = \"lts\"\nopencode = { version = \"latest\", allow_builds = [\"@opencode/cli\"] }\ncopilot = \"latest\"\n"
+        assertEquals("[tools]\nnode = \"lts\"\nopencode = \"latest\"\ncopilot = \"latest\"\n", withoutOpenCodeNpmOptions(config))
+    }
+
+    @Test fun openCodeKeepsItsOtherOptions() {
+        assertEquals(
+            "opencode = { version = \"2.5\", os = [\"linux\"] }",
+            withoutOpenCodeNpmOptions("opencode = { allow_builds = [ \"@opencode/cli\" ], version = \"2.5\", os = [\"linux\"] }"),
+        )
+    }
+
+    @Test fun configsWithoutTheNpmOptionStayAsTheyAre() {
+        for (config in listOf(
+            "[tools]\nopencode = \"latest\"\n",
+            "[tools]\n\"npm:@minimax-ai/code\" = { version = \"latest\", allow_builds = \"better-sqlite3\" }\n",
+            "[tools]\nopencode = { version = \"latest\", allow_builds = [\"sharp\"] }\n",
+            "",
+        )) {
+            assertEquals(config, withoutOpenCodeNpmOptions(config))
+        }
+    }
 }

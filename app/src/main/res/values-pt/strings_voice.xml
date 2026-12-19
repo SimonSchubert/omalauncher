@@ -122,4 +122,14 @@
     <string name="voice_attach_paste">colar</string>
     <string name="voice_attach_failed">não foi possível anexar a imagem</string>
     <string name="voice_detach">remover</string>
+    <string name="screen_ask_title">deixar um agente usar %1$s?</string>
+    <string name="screen_ask_detail">ele quer tocar e digitar lá. permitir dura 10 minutos; sempre, até você desativar nas configurações</string>
+    <string name="screen_ask_no">não</string>
+    <string name="screen_ask_allow">permitir</string>
+    <string name="screen_ask_always">sempre</string>
+    <string name="voice_home_bubble">bolha na tela inicial</string>
+    <string name="voice_screen">tela</string>
+    <string name="voice_screen_on">o agente pode ver e usar a tela</string>
+    <string name="voice_screen_off">o agente não vê a tela</string>
+    <string name="voice_screen_why">o android só deixa um agente ver a tela por um serviço de acessibilidade. ative o do omalauncher na lista que abrir: o agente então lê a tela, e toca e digita só nos apps que você permitir. o mesmo serviço bloqueia a tela ao tocar duas vezes</string>
 </resources>

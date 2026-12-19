@@ -5,18 +5,19 @@ written in OWL, a small declarative language in the spirit of QML. Its first
 word says what it is: `widget "name" { }` is a home-screen tile, `face "name" { }` a face, a whole home page
 left of your first one (docs/faces.md), and `app "name" { }` an app in the app drawer that opens full screen
 (docs/apps.md). `panel "name" { }` is a view a swipe on home opens (docs/panels.md), and `keybar "name" { }` the terminal key bar
-over the keyboard while typing in a terminal (docs/keybar.md), and `strip "name" { }` the strip of recent apps above home's prompt bar (docs/strip.md). Everything here and in docs/ is about widgets unless it says otherwise; the others are written
+over the keyboard while typing in a terminal (docs/keybar.md), `strip "name" { }` the strip of recent apps above home's prompt bar (docs/strip.md), and `wallpaper "name" { }` an animated wallpaper for the lock screen or home (docs/wallpapers.md). Everything here and in docs/ is about widgets unless it says otherwise; the others are written
 the same way. Save a file and it appears within a second. Then run `owl-check <file>`:
 
 ```
 $ owl-check 50-memory.owl
 50-memory.owl: compiles
   preview: ~/.config/omalauncher/widgets/.preview/50-memory.owl.png (3x4 cells, 528x712 px, with live data); look at it to check the layout
-  on home: 3x4 cells at x=0 y=2, as ~/.config/omalauncher/home/layout.toml has it; change it there, not with size:
+  on home: 3x4 cells at x=0 y=2 on a grid of 6x12, as ~/.config/omalauncher/home/layout.toml has it; change it there, not with size:
 ```
 
 A widget with a `screen { }` (docs/screens.md) gets a second picture, of the screen as it opens. An
-app has no tile: its picture is the `screen:` line, of the whole view at the phone's size.
+app has no tile: its picture is the `screen:` line, of the whole view at the phone's size. A wallpaper gets two, to show
+what moves, and whether it's on the lock screen or home (docs/wallpapers.md).
 
 It waits until the launcher has loaded the file as saved, prints compile errors
 and problems found while running, and exits 1 if there are any (`runtime: warning:` lines don't count).
@@ -85,7 +86,7 @@ A file holds declarations, then the nodes it shows:
   while a is null. Lists have `map`, `filter`, `sortBy` and the rest. Colors are the theme's names (`accent`,
   `foreground`, `muted`, `red`, ...), so widgets follow theme changes.
 - `meta { owl: 12 }` says which version of the language the file needs. Declare the highest it uses; without it,
-  it's 1. This launcher has 30.
+  it's 1. This launcher has 34.
 - Text is written in the language of whoever uses the widget. One meant for the store keeps its text in
   `strings { en { ... } id { ... } }` and shows `str.name`, the phone's language's (owl 16, see Text in more
   languages in docs/declarations.md).
@@ -93,14 +94,14 @@ A file holds declarations, then the nodes it shows:
 ## The docs
 
 The rest is in `docs/`. Read the ones for what you're making before you write: a widget usually needs
-declarations.md, nodes.md, expressions.md and handlers.md; a face, an app, a panel, a key bar or the strip their own file too.
+declarations.md, nodes.md, expressions.md and handlers.md; a face, an app, a panel, a key bar, the strip or a wallpaper their own file too.
 A snippet there that doesn't start with `widget "…" {` is a part of one: it goes inside a file's braces, with the
 sources and states it reads (`load`, `cpu`) declared there.
 
 | read | for |
 |---|---|
 | docs/declarations.md | sources (`cmd`, `http`, `ws`, `stream`, `file`, `clock`), state, lets, triggers (`every`, `every frame`, `at`, `when`, `on`, `on … each`), putting values into commands and URLs, `requires` and working without Linux |
-| docs/android.md | the phone's data: battery, power, the device and system, network, SIM, media, notifications, volume, the next alarm, modes, apps, recent apps, the drawer, the strip, agents, key bar modifiers, speech, location, calendar, motion, AirPods, calls and contacts, text messages |
+| docs/android.md | the phone's data: battery, power, the device and system, network, SIM, media, notifications, volume, the next alarm, modes, apps, recent apps, the drawer, the strip, agents, key bar modifiers, speech, location, calendar, motion (tilt and spin), acceleration and shakes, the compass, environment sensors (air pressure, light, temperature, humidity), steps, AirPods, calls and contacts, text messages |
 | docs/expressions.md | operators and every function, dates and times, numbers, changing lists and maps, chance |
 | docs/nodes.md | every node and its properties, the tile's size, text in pieces, fonts, gradients, frosted glass, images from the web, components, Terminal, Browser |
 | docs/handlers.md | handlers, every action, sending to web APIs with `post`, tokens and passwords, sounds |
@@ -112,6 +113,7 @@ sources and states it reads (`load`, `cpu`) declared there.
 | docs/panels.md | panels a swipe opens, the app drawer among them |
 | docs/keybar.md | the terminal key bar over the keyboard |
 | docs/strip.md | the strip of recent apps above home's prompt bar |
+| docs/wallpapers.md | animated wallpapers for the lock screen and home |
 | docs/home.md | home's layout.toml, and reaching a running widget from scripts with `owl-send` |
 | docs/sharing.md | the widget store, and sharing a file as a link or QR code |
 | docs/versions.md | what each owl version added |
@@ -137,7 +139,7 @@ OWL looks like QML and JavaScript but isn't either; these are what code written 
 
 Read the one closest to what you're making before you start. Files at the top of this folder are in use
 already (on home, or as the drawer, the terminal key bar and the strip), except `controls.owl`, a panel for
-swiping down that's off until picked (docs/panels.md); the rest are in `examples/`, off home until you move one up into this folder. Examples without `meta { owl: … }` are written for owl 1,
+swiping down that's off until picked (docs/panels.md), and the `wallpaper-*.owl` files, which show on home or the lock screen once picked (docs/wallpapers.md); the rest are in `examples/`, off home until you move one up into this folder. Examples without `meta { owl: … }` are written for owl 1,
 so they don't use what came later, like `if` in handlers or a Row's Texts as wide as their text; the
 docs say what's current.
 
@@ -147,12 +149,13 @@ docs say what's current.
 | a number over time | `examples/20-system` (history, Sparkline, requires), `examples/93-latency` (stream: one long-running command) |
 | JSON and lists from commands | `examples/80-system-info` (json), `examples/70-processes` (lines into maps, a bar per row), `examples/94-scripts`, `examples/95-updates` (pending pacman updates), `examples/96-ai-usage` (jq in a `"""` command) |
 | the web, no Linux needed | `examples/50-weather` (http), `examples/86-whats-new` (a screen behind the tile), `10-today` (weather, Input for a city, persist), `examples/75-live-price` (ws: a WebSocket, greeting each connection, every message) |
-| the phone's own data | `examples/40-battery` (Ring), `examples/60-agents` (the coding agents installed, for, if, Button), `examples/85-quick` (alarm, modes, torch), `examples/97-now-playing` (media, album art), `examples/98-notifications`, `examples/99-volume` (Slider), `examples/airpods` (AirPods' batteries and settings, a screen), `examples/calendar` (the phone's calendars, asked for on a tap), `examples/messages` (texts by conversation, a reply sent on a tap), `examples/phone` (an app: calls by day, the phone's and WhatsApp's, contacts and a keypad, asked for on a tap), `20-fetch` (with or without Linux) |
+| the phone's own data | `examples/40-battery` (Ring), `examples/60-agents` (the coding agents installed, for, if, Button), `examples/85-quick` (alarm, modes, torch), `examples/97-now-playing` (media, album art), `examples/98-notifications`, `examples/99-volume` (Slider), `examples/airpods` (AirPods' batteries and settings, a screen), `examples/calendar` (the phone's calendars, asked for on a tap), `examples/messages` (texts by conversation, a reply sent on a tap), `examples/phone` (an app: calls by day, the phone's and WhatsApp's, contacts and a keypad, asked for on a tap), `examples/compass` (android.compass, a dial turned on a Canvas), `examples/pedometer` (android.steps against a goal, asked for on a tap), `examples/shake-dice` (android.acceleration: `on a.shakes`), `examples/barometer` (android.environment, a pressure trend kept with persist), `examples/trail` (pixel art from rects on a grid and a 3x5 font drawn with `sprite`: steps, the climb from android.environment's altitude, a live x/y/z trace of android.acceleration kept in `every frame`, waypoints, a screen), `20-fetch` (with or without Linux) |
 | state, buttons and timers | `examples/91-focus` (persist, `at`, notify), `examples/87-breathe` (a session paced by the clock), `examples/88-notes` (Input, a saved list), `examples/47-lock` (a drawing pad that holds home still with `lock:`) |
 | drawing | `examples/90-analog-clock` (Canvas), `50-koi` (pixel art, taps), `60-owl` (sprites, a pet that keeps its state), `examples/92-aurora` and `examples/89-lava` (Shader) |
 | a game | `examples/space-bounce` (an app: `every frame` moving things by their speed, steering by tilting with `android.motion`, aiming with a finger, a Shader grid behind a Canvas), `examples/sky-raid` (a pixel-art scrolling shooter: sprites in one palette, a pixel font drawn with `sprite`, scrolling ground from a Shader, stages and a boss, keeping under 2000 drawing calls, the limit before owl 28), `examples/sunset-heist` (a 3D city seen from above, made from a seed: two scenes on one camera, the ground first; traffic on a road grid, police that chase, getting in and out of seven kinds of vehicle, each a convex body made with `mesh` so it never sorts wrong, jobs, guns with auto-aim and a held fire button, health and armor, pickups placed from the seed that come back after a while, police that follow the road grid and get out to chase on foot, a minimap; a joystick wherever the thumb goes down, from `onTouch`), `examples/canyon-run` (3D: a Canvas `scene` of terrain tiles laid end to end, models spawned ahead and dropped behind, hits as distances, a camera following the ship, `project` for a sun behind the scene) |
-| faces, a whole page | `examples/00-start` (frost, Grid, spans), `examples/01-minimal`, `examples/02-pixel`, `examples/03-matrix` |
+| faces, a whole page | `examples/00-start` (frost, Grid, spans), `examples/01-minimal`, `examples/02-pixel`, `examples/03-matrix`, `examples/photo-panels` (photos picked on the phone with `pickImage`, kept in a persisted list) |
 | panels and the prompt bar | `drawer.owl` (lazy lists, search with rank, Popup), `controls.owl` (the phone's switches, volume, media and notifications), `examples/65-ai-bar` (android.agents, ask, open) |
+| an animated wallpaper, for the lock screen or home | `wallpaper-aurora` (Shader, tilt), `wallpaper-horizon` (the time of day, pixel art), `wallpaper-jellyfish` (a living thing, darker at night), `wallpaper-digital-eye` (drawn in digits, looks around at random), a Canvas one in docs/wallpapers.md |
 | the strip above the prompt bar | `strip.owl` (android.strip, a Row that scrolls, a long-press menu), `examples/strip-pinned` (apps kept in place, sized to fit) |
 | the terminal key bar | `keybar.owl`, `examples/keybar-layers` (latch, layers), `examples/keybar-vim`, `examples/keybar-gamepad`, `examples/keybar-commands` (typeText) |
 | a live terminal | `45-terminal` |

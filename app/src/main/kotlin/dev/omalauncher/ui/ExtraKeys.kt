@@ -29,7 +29,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
-import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.input.pointer.AwaitPointerEventScope
 import androidx.compose.ui.input.pointer.PointerInputScope
 import androidx.compose.ui.input.pointer.pointerInput
@@ -45,6 +45,8 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import dev.omalauncher.theme.LauncherStyle
+import dev.omalauncher.theme.Palette
 
 internal val KeyRowHeight = 40.dp
 internal val KeyGap = 3.dp
@@ -90,7 +92,7 @@ internal fun KeybarPreview(inst: WidgetInstance) {
 @Composable
 internal fun RepeatingKeyCap(
     label: String,
-    icon: ImageVector?,
+    icon: Painter?,
     rotation: Float,
     repeats: Boolean,
     modifier: Modifier,

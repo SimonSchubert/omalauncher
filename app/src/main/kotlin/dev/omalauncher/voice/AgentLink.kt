@@ -1,5 +1,6 @@
 package dev.omalauncher.voice
 
+import androidx.annotation.MainThread
 import dev.omalauncher.linux.Proot
 import dev.omalauncher.linux.shellQuote
 import dev.omalauncher.widgets.WidgetEngine
@@ -80,11 +81,18 @@ abstract class AgentLink(
         answer: String?,
     ) {}
 
-    abstract fun read(line: String): List<LinkEvent>
+    fun read(line: String): List<LinkEvent> = parse(line)?.let(::read).orEmpty()
+
+    @MainThread
+    abstract fun read(ev: JSONObject): List<LinkEvent>
 
     open val foldsPrompts = false
 
     open val instructed = false
+
+    companion object {
+        fun parse(line: String): JSONObject? = runCatching { JSONObject(line) }.getOrNull()
+    }
 }
 
 const val VOICE_PROMPT =
@@ -98,7 +106,8 @@ const val VOICE_PROMPT =
         "and at the end say the outcome in a sentence or two, not everything you did. Names are what speech-to-text " +
         "gets wrong most: the launcher you run in, and its command `omalauncher` (`omalauncher --help`), often come " +
         "as \"all my launcher\", \"home alarm show\" or the like. Take what they most likely meant and go ahead; ask " +
-        "only when it could be quite different things, rather than searching for words that were misheard. When " +
+        "only when it could be quite different things, rather than searching for words that were misheard. Before " +
+        "saying that you can't do something on the phone, check `omalauncher --help`. When " +
         "the user turns down something you asked to do, don't do it another way: say what you'd do instead or ask."
 
 val VOICE_LINKS: Map<String, (write: (String) -> Unit) -> AgentLink> =
@@ -177,8 +186,7 @@ class ClaudeLink(
 
     private fun respond(response: JSONObject) = send(json("type" to "control_response", "response" to response))
 
-    override fun read(line: String): List<LinkEvent> {
-        val ev = runCatching { JSONObject(line) }.getOrNull() ?: return emptyList()
+    override fun read(ev: JSONObject): List<LinkEvent> {
         val out = ArrayList<LinkEvent>()
         ev.optString("session_id").takeIf { it.isNotEmpty() && it != session }?.let {
             session = it
@@ -281,8 +289,7 @@ abstract class RpcLink(
         startTurn(queue.removeFirst())
     }
 
-    final override fun read(line: String): List<LinkEvent> {
-        val ev = runCatching { JSONObject(line) }.getOrNull() ?: return emptyList()
+    final override fun read(ev: JSONObject): List<LinkEvent> {
         val method = ev.optString("method")
         if (method.isEmpty() && ev.has("id")) {
             val then = calls.remove(ev.optInt("id")) ?: return emptyList()
@@ -761,8 +768,7 @@ class PiLink(
         write(command.put("id", id).toString())
     }
 
-    override fun read(line: String): List<LinkEvent> {
-        val ev = runCatching { JSONObject(line) }.getOrNull() ?: return emptyList()
+    override fun read(ev: JSONObject): List<LinkEvent> {
         return when (ev.optString("type")) {
             "response" -> calls.remove(ev.optString("id"))?.invoke(ev) ?: emptyList()
             "message_update" -> {

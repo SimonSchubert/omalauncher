@@ -10,7 +10,7 @@ tmpdir=${OMALAUNCHER_LINK_TMP:-/tmp}
 # The picked theme's name, which the launcher keeps up to date (ComputerLink.linuxChanged).
 themefile=${OMALAUNCHER_LINK_THEME:-/var/lib/omalauncher-link/theme}
 # The most a widget may be, and a background; the launcher refuses bigger ones too.
-max=1048576
+max=1572864
 bgmax=33554432
 
 usage() {

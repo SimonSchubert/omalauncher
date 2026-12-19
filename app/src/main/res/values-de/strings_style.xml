@@ -9,7 +9,6 @@
     <string name="style_system_bars">systemleisten</string>
     <string name="style_launcher_widgets">launcher &amp; widgets</string>
     <string name="style_theme">theme</string>
-    <string name="style_background">hintergrund</string>
     <string name="style_terminal">terminal</string>
 
     <string name="style_icons">symbole</string>
@@ -101,7 +100,6 @@
     <string name="style_download_themes">themes herunterladen</string>
 
     <string name="style_add_image">+ bild</string>
-    <string name="style_wallpaper_active">✓ android-hintergrund &amp; systemfarben folgen dem theme (systemfarben ändern sich, sobald der bildschirm einmal aus war)</string>
     <string name="style_wallpaper_use">als android-hintergrund + systemfarben nutzen</string>
     <string name="style_remove_background_title">hintergrund entfernen?</string>
 
@@ -149,7 +147,7 @@
     <string name="gestures_lock_settings">einstellungen</string>
     <string name="gestures_lock_on">die bildschirmsperre ist an</string>
     <string name="gestures_lock_off">die bildschirmsperre ist aus</string>
-    <string name="gestures_lock_why">android lässt einen launcher den bildschirm nur über eine bedienungshilfe sperren. die von omalauncher bekommt keine ereignisse und liest nichts auf dem bildschirm: sie sperrt nur. schalte sie in der liste ein, die sich öffnet</string>
+    <string name="gestures_lock_why">android lässt einen launcher den bildschirm nur über eine bedienungshilfe sperren. die von omalauncher lässt auch agenten in linux den bildschirm nutzen. schalte sie in der liste ein, die sich öffnet</string>
     <string name="gestures_lock_restricted">wenn android sagt, es sei eine eingeschränkte einstellung: app-info › ⋮ › eingeschränkte einstellungen zulassen, dann einschalten</string>
     <string name="gestures_hint">panels sind owl-dateien, die app-übersicht auch: bearbeite sie wie widgets oder lass deinen agenten eins bauen, übers menü des startbildschirms. ist nach oben wischen frei, öffnet ein tipp auf die leiste trotzdem die app-übersicht</string>
     <string name="gestures_stock_drawer">die standard-app-übersicht</string>
@@ -172,4 +170,19 @@
     <string name="gestures_share">teilen</string>
     <string name="gestures_app_drawer">app-übersicht</string>
     <string name="style_terminal_splash">startanimation</string>
+    <string name="style_page_turn">seitenwechsel</string>
+    <string name="style_page_turn_flat">flach</string>
+    <string name="style_page_turn_curl">blättern</string>
+    <string name="style_screens_frame">rahmen</string>
+    <string name="style_screens_wrap">ganzer bildschirm</string>
+    <string name="style_screens_inset">eingerückt</string>
+    <string name="style_wallpaper_animated">animiert</string>
+    <string name="style_wallpaper">hintergrund</string>
+    <string name="style_wallpaper_lock">sperrbildschirm</string>
+    <string name="style_wallpaper_like_home">wie home</string>
+    <string name="style_wallpaper_image">bild</string>
+    <string name="style_wallpaper_lock_use">auf dem sperrbildschirm zeigen</string>
+    <string name="style_launcher_icons">launcher-symbole</string>
+    <string name="style_icons_smooth">glatt</string>
+    <string name="style_icons_pixel">pixel</string>
 </resources>

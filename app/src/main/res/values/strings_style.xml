@@ -12,7 +12,6 @@
     <!-- The font of the launcher and its widgets. -->
     <string name="style_launcher_widgets">launcher &amp; widgets</string>
     <string name="style_theme">theme</string>
-    <string name="style_background">background</string>
     <string name="style_terminal">terminal</string>
 
     <!-- Option names and their choices, in a narrow column beside the choices. -->
@@ -122,7 +121,6 @@
 
     <!-- Backgrounds. -->
     <string name="style_add_image">+ image</string>
-    <string name="style_wallpaper_active">✓ android wallpaper &amp; system colors follow the theme (system colors update after the screen turns off)</string>
     <string name="style_wallpaper_use">use as android wallpaper + system colors</string>
     <string name="style_remove_background_title">remove background?</string>
 
@@ -184,7 +182,7 @@
     <string name="gestures_lock_settings">settings</string>
     <string name="gestures_lock_on">the screen lock is on</string>
     <string name="gestures_lock_off">the screen lock is off</string>
-    <string name="gestures_lock_why">android lets a launcher lock the screen only through an accessibility service. omalauncher\'s sees no events and reads nothing on screen: it only locks. turn it on in the list that opens</string>
+    <string name="gestures_lock_why">android lets a launcher lock the screen only through an accessibility service. omalauncher\'s also lets agents in linux use the screen. turn it on in the list that opens</string>
     <string name="gestures_lock_restricted">if android says it\'s a restricted setting: app info › ⋮ › allow restricted settings, then turn it on</string>
     <string name="gestures_hint">panels are owl files, the drawer among them: edit them like widgets, or create one with your agent from home\'s menu. with nothing on swipe up, tapping the bar still opens the drawer</string>
     <!-- Home's error banner, for a panel that doesn't compile. -->
@@ -212,4 +210,23 @@
     <string name="gestures_share">share</string>
     <string name="gestures_app_drawer">app drawer</string>
     <string name="style_terminal_splash">launch animation</string>
+    <string name="style_page_turn">page turn</string>
+    <string name="style_page_turn_flat">flat</string>
+    <string name="style_page_turn_curl">curl</string>
+    <string name="style_screens_frame">frame</string>
+    <string name="style_screens_wrap">full wrap</string>
+    <string name="style_screens_inset">inset</string>
+    <!-- Style menu: the wallpaper moves; a choice next to image. -->
+    <string name="style_wallpaper_animated">animated</string>
+    <string name="style_wallpaper">wallpaper</string>
+    <string name="style_wallpaper_lock">lock screen</string>
+    <!-- Style menu: the lock screen shows the wallpaper home has; one of three choices next to image and animated. -->
+    <string name="style_wallpaper_like_home">same as home</string>
+    <string name="style_wallpaper_image">image</string>
+    <!-- Opens Android\'s wallpaper picker, where the user confirms it. -->
+    <string name="style_wallpaper_lock_use">show on the lock screen</string>
+    <!-- The look of the launcher\'s own icons, beside its choices smooth and pixel. -->
+    <string name="style_launcher_icons">launcher icons</string>
+    <string name="style_icons_smooth">smooth</string>
+    <string name="style_icons_pixel">pixel</string>
 </resources>

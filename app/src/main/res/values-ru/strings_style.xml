@@ -9,7 +9,6 @@
     <string name="style_system_bars">системные панели</string>
     <string name="style_launcher_widgets">лаунчер и виджеты</string>
     <string name="style_theme">тема</string>
-    <string name="style_background">фон</string>
     <string name="style_terminal">терминал</string>
 
     <string name="style_icons">значки</string>
@@ -101,7 +100,6 @@
     <string name="style_download_themes">скачать темы</string>
 
     <string name="style_add_image">+ изображение</string>
-    <string name="style_wallpaper_active">✓ обои android и системные цвета подстраиваются под тему (системные цвета обновятся, когда экран выключится)</string>
     <string name="style_wallpaper_use">установить как обои android + системные цвета</string>
     <string name="style_remove_background_title">удалить фон?</string>
 
@@ -153,7 +151,7 @@
     <string name="gestures_lock_settings">настройки</string>
     <string name="gestures_lock_on">блокировка экрана включена</string>
     <string name="gestures_lock_off">блокировка экрана выключена</string>
-    <string name="gestures_lock_why">android разрешает лаунчеру блокировать экран только через службу специальных возможностей. служба omalauncher не получает событий и ничего не читает с экрана: она только блокирует. включите её в открывшемся списке</string>
+    <string name="gestures_lock_why">android разрешает лаунчеру блокировать экран только через службу специальных возможностей. служба omalauncher также позволяет агентам в linux пользоваться экраном. включите её в открывшемся списке</string>
     <string name="gestures_lock_restricted">если android пишет, что это ограниченная настройка: о приложении › ⋮ › разрешить ограниченные настройки, затем включите</string>
     <string name="gestures_hint">панели — это owl-файлы, и список приложений тоже: меняйте их как виджеты или создайте новую через агента в меню главного экрана. если на свайп вверх ничего не назначено, нажатие на строку ввода всё равно открывает список приложений</string>
     <string name="gestures_stock_drawer">стандартный список приложений</string>
@@ -176,4 +174,19 @@
     <string name="gestures_share">поделиться</string>
     <string name="gestures_app_drawer">список приложений</string>
     <string name="style_terminal_splash">анимация запуска</string>
+    <string name="style_page_turn">перелистывание</string>
+    <string name="style_page_turn_flat">обычное</string>
+    <string name="style_page_turn_curl">изгиб</string>
+    <string name="style_screens_frame">рамка</string>
+    <string name="style_screens_wrap">весь экран</string>
+    <string name="style_screens_inset">с отступом</string>
+    <string name="style_wallpaper_animated">анимация</string>
+    <string name="style_wallpaper">обои</string>
+    <string name="style_wallpaper_lock">экран блокировки</string>
+    <string name="style_wallpaper_like_home">как на главном</string>
+    <string name="style_wallpaper_image">изображение</string>
+    <string name="style_wallpaper_lock_use">показать на экране блокировки</string>
+    <string name="style_launcher_icons">значки лаунчера</string>
+    <string name="style_icons_smooth">гладкие</string>
+    <string name="style_icons_pixel">пиксельные</string>
 </resources>

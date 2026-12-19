@@ -47,13 +47,37 @@ class TerminalFaces(
                 "fc-match -s -f '%{file}\\n' $f"
         }
 
+        private val STAMPED =
+            listOf(
+                "/etc/fonts",
+                "/etc/fonts/conf.d",
+                "/var/cache/fontconfig",
+                "/usr/share/fonts",
+                "${Proot.GUEST_HOME}/.cache/fontconfig",
+                "${Proot.GUEST_HOME}/.config/fontconfig",
+                "${Proot.GUEST_HOME}/.config/fontconfig/fonts.conf",
+                "${Proot.GUEST_HOME}/.local/share/fonts",
+            )
+
         @WorkerThread
-        fun load(
+        fun stamp(proot: Proot) = STAMPED.joinToString(" ") { proot.hostFile(it).lastModified().toString() }
+
+        @WorkerThread
+        fun ask(
             proot: Proot,
             family: String,
-        ): TerminalFaces {
+        ): List<String>? {
             val files = ArrayList<String>()
-            runCatching { proot.run(script(family)) { line -> files += line.trim() } }.onFailure { Log.w(TAG, "can't ask fontconfig", it) }
+            val exit = runCatching { proot.run(script(family)) { line -> files += line.trim() } }.onFailure { Log.w(TAG, "can't ask fontconfig", it) }
+            return files.takeIf { exit.getOrNull() == 0 }
+        }
+
+        @WorkerThread
+        fun build(
+            proot: Proot,
+            family: String,
+            files: List<String>,
+        ): TerminalFaces {
             if (files.size < 4) return Fallback
             val (regular, bold, italic, boldItalic) = files.take(4).map { it.takeIf(String::isNotEmpty)?.let(proot::hostFile) }
             val base = regular?.let(::font) ?: return Fallback

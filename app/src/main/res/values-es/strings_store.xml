@@ -209,4 +209,7 @@
     <string name="store_panel_not_now">ahora no</string>
     <string name="store_panel_on">✓ se abre con: %1$s</string>
     <string name="store_panel_pick">elegir gesto</string>
+    <string name="store_kind_wallpapers">fondos animados</string>
+    <string name="store_kind_wallpaper">fondo animado</string>
+    <string name="store_pick_wallpaper">elige un fondo animado para ver qué lee</string>
 </resources>

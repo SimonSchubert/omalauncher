@@ -20,8 +20,6 @@
     <string name="linux_step_no_kernel">حذف حزم النواة</string>
     <string name="linux_step_packages">تثبيت الحزم</string>
     <string name="linux_step_keymap">بناء خريطة المفاتيح</string>
-    <!-- cliamp is a music player's name. -->
-    <string name="linux_step_cliamp">تثبيت cliamp</string>
     <!-- %1$s: a coding agent's name. -->
     <string name="linux_step_agent">تثبيت ⁨%1$s⁩</string>
     <!-- Download progress in megabytes: %1$d done of %2$d. -->
@@ -42,7 +40,7 @@
 
     <!-- Lines setup adds to the output it shows. %1$s: the error (technical, English). %2$d of %3$d: the attempt. -->
     <string name="linux_log_retrying">⁨%1$s⁩؛ إعادة المحاولة (%2$d من %3$d)</string>
-    <!-- %1$s: the step (Installing cliamp), %2$s: the error (technical, English). -->
+    <!-- %1$s: the step (Installing packages), %2$s: the error (technical, English). -->
     <string name="linux_log_step_failed">فشل ⁨%1$s⁩: ⁨%2$s⁩؛ أعد المحاولة من الإعدادات</string>
     <!-- %1$s: a coding agent's name. -->
     <string name="linux_log_agent_failed">تعذر تثبيت ⁨%1$s⁩؛ أعد المحاولة من الإعدادات › وكلاء البرمجة</string>
@@ -60,10 +58,6 @@
     <string name="linux_error_kernel">نواة هذا الهاتف تمنع برامج Linux من تشغيل برامج أخرى، فلا يمكن متابعة الإعداد. الرومات المعدلة ذات النواة 4.14 تحتاج إلى إيداع النواة (commit) 05b289263772 من القائمين عليها؛ راجع المسألة ⁨#105⁩ على github</string>
     <!-- %1$s: the start of a shell command, %2$d: its exit code. -->
     <string name="linux_error_command">فشل الأمر ⁨`%1$s`⁩ (رمز الخروج %2$d)</string>
-    <!-- %1$s: the version expected, like v2.3.0. -->
-    <string name="linux_error_cliamp_mismatch">تنزيل cliamp لا يطابق ⁨%1$s⁩</string>
-    <!-- %1$s: a file path. -->
-    <string name="linux_error_cant_replace">تعذر استبدال ⁨%1$s⁩</string>
 
     <!-- What a job in the guest is doing, shown as "installing…" on its row. -->
     <string name="linux_job_installing">التثبيت</string>
@@ -308,4 +302,9 @@
     <string name="link_paused">متوقف مؤقتا. لا يصل أي جهاز إلى هذا الجهاز ولا يتبع هو أي جهاز حتى تستأنف.</string>
     <string name="link_activity">النشاط</string>
     <string name="link_activity_none">لا شيء بعد</string>
+    <string name="linux_app_removes_package">يحذف الحزمة ⁨%1$s⁩ وما كانت تحتاجه وحدها.</string>
+    <string name="linux_app_deletes_file">يحذف ⁨%1$s⁩.</string>
+    <string name="linux_app_uninstall_failed">تعذر إلغاء تثبيت ⁨%1$s⁩</string>
+    <string name="licenses_use_digital_eye">خلفية متحركة من daniil43ru</string>
+    <string name="licenses_use_jetbrains_mono">الأرقام في خلفية digital eye</string>
 </resources>

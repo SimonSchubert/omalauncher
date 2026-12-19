@@ -14,7 +14,6 @@
     <string name="linux_step_no_kernel">Rimozione dei pacchetti del kernel</string>
     <string name="linux_step_packages">Installazione dei pacchetti</string>
     <string name="linux_step_keymap">Compilazione del layout di tastiera</string>
-    <string name="linux_step_cliamp">Installazione di cliamp</string>
     <string name="linux_step_agent">Installazione di %1$s</string>
     <string name="linux_step_downloaded">%1$d di %2$d MB</string>
     <string name="linux_step_downloaded_unknown">%1$d MB</string>
@@ -37,8 +36,6 @@
     <string name="linux_error_cant_run">Linux non riesce a eseguire comandi qui (exit %1$d)</string>
     <string name="linux_error_kernel">il kernel di questo telefono impedisce ai programmi Linux di avviare altri programmi, quindi l’installazione non può continuare. le ROM custom con kernel 4.14 hanno bisogno del commit 05b289263772 dal loro maintainer; vedi la issue github #105</string>
     <string name="linux_error_command">`%1$s` non riuscito (exit %2$d)</string>
-    <string name="linux_error_cliamp_mismatch">il download di cliamp non corrisponde a %1$s</string>
-    <string name="linux_error_cant_replace">impossibile sostituire %1$s</string>
 
     <string name="linux_job_installing">installazione</string>
     <string name="linux_job_removing">rimozione</string>
@@ -238,4 +235,9 @@
     <string name="link_paused">in pausa. nessun dispositivo raggiunge questo e questo non ne segue nessuno finché non riprendi.</string>
     <string name="link_activity">attività</string>
     <string name="link_activity_none">ancora niente</string>
+    <string name="linux_app_removes_package">Rimuove il pacchetto %1$s e ciò che serviva solo a lui.</string>
+    <string name="linux_app_deletes_file">Elimina %1$s.</string>
+    <string name="linux_app_uninstall_failed">impossibile disinstallare %1$s</string>
+    <string name="licenses_use_digital_eye">sfondo animato di daniil43ru</string>
+    <string name="licenses_use_jetbrains_mono">cifre dello sfondo digital eye</string>
 </resources>

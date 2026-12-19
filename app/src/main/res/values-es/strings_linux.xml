@@ -14,7 +14,6 @@
     <string name="linux_step_no_kernel">Quitando paquetes del kernel</string>
     <string name="linux_step_packages">Instalando paquetes</string>
     <string name="linux_step_keymap">Compilando el mapa de teclado</string>
-    <string name="linux_step_cliamp">Instalando cliamp</string>
     <string name="linux_step_agent">Instalando %1$s</string>
     <string name="linux_step_downloaded">%1$d de %2$d MB</string>
     <string name="linux_step_downloaded_unknown">%1$d MB</string>
@@ -37,8 +36,6 @@
     <string name="linux_error_cant_run">Linux no puede ejecutar comandos aquí (exit %1$d)</string>
     <string name="linux_error_kernel">el kernel de este teléfono impide que los programas de Linux inicien otros programas, así que la instalación no puede continuar. las ROMs personalizadas con kernel 4.14 necesitan que su mantenedor incluya el commit 05b289263772 del kernel; consulta el issue #105 en github</string>
     <string name="linux_error_command">`%1$s` falló (exit %2$d)</string>
-    <string name="linux_error_cliamp_mismatch">la descarga de cliamp no coincide con %1$s</string>
-    <string name="linux_error_cant_replace">no se puede reemplazar %1$s</string>
 
     <string name="linux_job_installing">instalando</string>
     <string name="linux_job_removing">eliminando</string>
@@ -239,4 +236,9 @@
     <string name="link_paused">en pausa. ningún dispositivo llega a este y este no sigue a ninguno hasta que reanudes.</string>
     <string name="link_activity">actividad</string>
     <string name="link_activity_none">nada todavía</string>
+    <string name="linux_app_removes_package">Quita el paquete %1$s y lo que solo él necesitaba.</string>
+    <string name="linux_app_deletes_file">Borra %1$s.</string>
+    <string name="linux_app_uninstall_failed">no se pudo desinstalar %1$s</string>
+    <string name="licenses_use_digital_eye">fondo animado de daniil43ru</string>
+    <string name="licenses_use_jetbrains_mono">dígitos del fondo digital eye</string>
 </resources>

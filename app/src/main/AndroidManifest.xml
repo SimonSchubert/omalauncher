@@ -165,7 +165,7 @@
         <activity
             android:name=".LinuxWindowActivity"
             android:label="@string/activity_linux"
-            android:theme="@style/Theme.Omalauncher.Window"
+            android:theme="@style/Theme.Omalauncher.LinuxWindow"
             android:autoRemoveFromRecents="true"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|density|uiMode"
             android:documentLaunchMode="always"
@@ -178,6 +178,13 @@
             android:name=".TerminalWindow"
             android:exported="false"
             android:label="@string/activity_terminal"
+            android:targetActivity=".LinuxWindowActivity" />
+
+        <activity-alias
+            android:name=".OmaterminalWindow"
+            android:exported="false"
+            android:icon="@drawable/omaterminal"
+            android:label="omaterminal"
             android:targetActivity=".LinuxWindowActivity" />
 
         <activity-alias

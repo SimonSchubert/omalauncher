@@ -20,8 +20,6 @@
     <string name="linux_step_no_kernel">커널 패키지 삭제 중</string>
     <string name="linux_step_packages">패키지 설치 중</string>
     <string name="linux_step_keymap">키맵 컴파일 중</string>
-    <!-- cliamp is a music player's name. -->
-    <string name="linux_step_cliamp">cliamp 설치 중</string>
     <!-- %1$s: a coding agent's name. -->
     <string name="linux_step_agent">%1$s 설치 중</string>
     <!-- Download progress in megabytes: %1$d done of %2$d. -->
@@ -37,7 +35,7 @@
 
     <!-- Lines setup adds to the output it shows. %1$s: the error (technical, English). %2$d of %3$d: the attempt. -->
     <string name="linux_log_retrying">%1$s. 다시 시도하는 중(%2$d/%3$d)</string>
-    <!-- %1$s: the step (Installing cliamp), %2$s: the error (technical, English). -->
+    <!-- %1$s: the step (Installing packages), %2$s: the error (technical, English). -->
     <string name="linux_log_step_failed">%1$s 실패: %2$s. 설정에서 다시 시도하세요</string>
     <!-- %1$s: a coding agent's name. -->
     <string name="linux_log_agent_failed">%1$s을(를) 설치하지 못했습니다. 설정 › 코딩 에이전트에서 다시 시도하세요</string>
@@ -55,10 +53,6 @@
     <string name="linux_error_kernel">이 휴대전화의 커널은 Linux 프로그램이 다른 프로그램을 시작하지 못하게 막기 때문에 설정을 계속할 수 없습니다. 4.14 커널을 쓰는 커스텀 ROM은 유지관리자에게 커널 커밋 05b289263772가 필요합니다. GitHub 이슈 #105를 참고하세요</string>
     <!-- %1$s: the start of a shell command, %2$d: its exit code. -->
     <string name="linux_error_command">`%1$s` 실패(종료 코드 %2$d)</string>
-    <!-- %1$s: the version expected, like v2.3.0. -->
-    <string name="linux_error_cliamp_mismatch">다운로드한 cliamp가 %1$s와(과) 일치하지 않습니다</string>
-    <!-- %1$s: a file path. -->
-    <string name="linux_error_cant_replace">%1$s을(를) 바꿀 수 없습니다</string>
 
     <!-- What a job in the guest is doing, shown as "installing…" on its row. -->
     <string name="linux_job_installing">설치 중</string>
@@ -283,4 +277,9 @@
     <string name="link_paused">일시중지됨. 재개할 때까지 어떤 기기도 이 기기에 접근하지 않으며, 이 기기도 다른 기기를 따르지 않습니다.</string>
     <string name="link_activity">활동</string>
     <string name="link_activity_none">아직 없음</string>
+    <string name="linux_app_removes_package">%1$s 패키지와 이 패키지에만 필요했던 항목을 삭제합니다.</string>
+    <string name="linux_app_deletes_file">%1$s 파일을 삭제합니다.</string>
+    <string name="linux_app_uninstall_failed">%1$s을(를) 제거하지 못했습니다</string>
+    <string name="licenses_use_digital_eye">daniil43ru 제작 움직이는 배경화면</string>
+    <string name="licenses_use_jetbrains_mono">digital eye 배경화면의 숫자</string>
 </resources>

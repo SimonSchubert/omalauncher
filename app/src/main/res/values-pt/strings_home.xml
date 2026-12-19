@@ -75,6 +75,8 @@
     <string name="home_news_minutes">min</string>
     <string name="home_news_seconds">seg</string>
     <string name="home_clear_text">limpar</string>
+    <string name="home_create_wallpaper">papel de parede</string>
+    <string name="home_back_to_voice">voltar à voz</string>
     <string name="home_add_android_widget">adicionar widget Android</string>
     <string name="home_configure">configurar</string>
     <string name="home_widget_unavailable">este widget não está disponível</string>

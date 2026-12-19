@@ -1,6 +1,8 @@
 package dev.omalauncher.ui.terminal
 
+import android.graphics.BitmapShader
 import android.graphics.Paint
+import android.graphics.Shader
 import android.graphics.Typeface
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
@@ -36,101 +38,31 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.ColorUtils
+import androidx.core.graphics.createBitmap
 import dev.omalauncher.ui.Mono
-import dev.omalauncher.ui.Palette
+import dev.omalauncher.theme.Palette
 import kotlinx.coroutines.delay
-import kotlin.math.max
+import kotlin.math.ceil
 import kotlin.math.min
-import kotlin.math.pow
 import kotlin.math.roundToInt
-import kotlin.math.sin
 import android.graphics.Canvas as NativeCanvas
-
-internal class ScreenText(
-    val textSize: Float,
-    val textScaleX: Float,
-    val typeface: Typeface?,
-    val cellWidth: Float,
-) {
-    internal val left = ArrayList<Float>()
-    internal val baseline = ArrayList<Float>()
-    internal val text = ArrayList<String>()
-    internal val color = ArrayList<Int>()
-
-    val size get() = text.size
-
-    fun add(
-        left: Float,
-        baseline: Float,
-        text: String,
-        color: Int,
-    ) {
-        if (size >= MAX_LANDING) return
-        this.left += left
-        this.baseline += baseline
-        this.text += text
-        this.color += color
-    }
-}
-
-internal class Flight(
-    val from: IntArray,
-    val to: IntArray,
-) {
-    companion object {
-        fun between(
-            sources: Int,
-            targets: Int,
-        ): Flight {
-            if (sources == 0 || targets == 0) return Flight(IntArray(0), IntArray(0))
-            val from = ArrayList<Int>()
-            val to = ArrayList<Int>()
-            val reached = BooleanArray(targets)
-            for (k in 0 until sources) {
-                val t = spread(k, sources, targets)
-                from += k
-                to += t
-                reached[t] = true
-            }
-            for (t in 0 until targets) {
-                if (reached[t]) continue
-                from += spread(t, targets, sources)
-                to += t
-            }
-            return Flight(from.toIntArray(), to.toIntArray())
-        }
-
-        private fun spread(
-            i: Int,
-            count: Int,
-            into: Int,
-        ) = if (count == 1) 0 else ((i.toLong() * (into - 1) + (count - 1) / 2) / (count - 1)).toInt()
-    }
-}
 
 @Composable
 internal fun LaunchSplash(
     name: String,
-    landing: ScreenText?,
+    ready: Boolean,
+    typed: Boolean,
     art: AsciiArt.Kind,
     modifier: Modifier = Modifier,
 ) {
-    val morph = remember { Animatable(0f) }
     val alpha = remember { Animatable(1f) }
-    LaunchedEffect(landing) {
-        if (landing == null) {
-            delay(GIVE_UP_MS)
-            alpha.animateTo(0f, tween(FADE_OUT_MS))
-        } else if (landing.size > 0) {
-            morph.animateTo(1f, tween(MORPH_MS, easing = LinearEasing))
-            alpha.snapTo(0f)
-        } else {
-            alpha.animateTo(0f, tween(FADE_OUT_MS))
-        }
+    LaunchedEffect(typed) {
+        if (!typed) delay(GIVE_UP_MS)
+        alpha.animateTo(0f, tween(FADE_OUT_MS))
     }
-    val gone by remember { derivedStateOf { alpha.value == 0f } }
-    if (gone) return
-    SplashContent(name, landing, morph, art, modifier.graphicsLayer { this.alpha = alpha.value })
+    val faded by remember { derivedStateOf { alpha.value == 0f } }
+    if (ready || faded) return
+    SplashLoop(name, art, modifier.graphicsLayer { this.alpha = alpha.value })
 }
 
 @Composable
@@ -139,50 +71,29 @@ internal fun SplashLoop(
     kind: AsciiArt.Kind,
     modifier: Modifier = Modifier,
 ) {
-    val still = remember { Animatable(0f) }
-    SplashContent(name, null, still, kind, modifier)
-}
-
-@Composable
-private fun SplashContent(
-    name: String,
-    landing: ScreenText?,
-    morph: Animatable<Float, *>,
-    kind: AsciiArt.Kind,
-    modifier: Modifier,
-) {
     val time = clock()
     val ramp = ramp()
-    val scramble = Palette.border.toArgb()
     BoxWithConstraints(modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         val density = LocalDensity.current
         val cellWidth = with(density) { min(maxWidth.toPx() * 0.9f / COLS, maxHeight.toPx() * 0.25f / ROWS) }
         if (cellWidth < 1f) return@BoxWithConstraints
         val paint = remember(cellWidth) { cellPaint(cellWidth) }
         val cellHeight = paint.textSize * 1.2f
+        val glyphs = remember(paint) { ArtGlyphs(paint, cellWidth, cellHeight) }
         val art = rememberArt(kind, cellWidth, cellHeight, with(density) { maxWidth.toPx() }, with(density) { maxHeight.toPx() })
         val boxHeight = cellHeight * ROWS
         val lift = with(density) { STATUS_ROOM.toPx() } / 2
         val artLift = if (kind.fillsScreen) 0f else lift
-        val sky = remember(art, landing) { landing?.let { Sky(art, it) } }
         Canvas(Modifier.fillMaxSize()) {
             val left = (size.width - cellWidth * art.cols) / 2
             val top = (size.height - cellHeight * art.rows) / 2 - artLift
-            val canvas = drawContext.canvas.nativeCanvas
-            val t = time.value
-            if (sky != null) {
-                sky.draw(canvas, paint, morph.value, left, top, cellWidth, cellHeight, ramp, scramble)
-                return@Canvas
-            }
-            art.frame(t)
-            drawArt(canvas, art, paint, left, top, cellWidth, cellHeight, ramp, scramble, intro = (t / INTRO_S).coerceIn(0f, 1f), tick = (t * 30).toInt())
+            art.frame(time.value)
+            glyphs.draw(drawContext.canvas.nativeCanvas, art, left, top, ramp)
         }
         Status(
             name,
             time,
-            Modifier
-                .offset { IntOffset(0, (boxHeight / 2 + lift).roundToInt()) }
-                .graphicsLayer { alpha = 1f - (morph.value * 4f).coerceAtMost(1f) },
+            Modifier.offset { IntOffset(0, (boxHeight / 2 + lift).roundToInt()) },
         )
     }
 }
@@ -196,51 +107,96 @@ internal fun SplashThumbnail(
     val time = clock(running = onScreen)
     val tick by remember { derivedStateOf { (time.value * THUMB_FPS).toInt() } }
     val ramp = ramp()
-    val scramble = Palette.border.toArgb()
     BoxWithConstraints(modifier.onGloballyPositioned { onScreen = it.boundsInWindow().height > 0f }) {
         val density = LocalDensity.current
         val cellWidth = with(density) { if (kind.fillsScreen) THUMB_CELL.toPx() else min(maxWidth.toPx() / COLS, maxHeight.toPx() / (ROWS * 2f)) }
         if (cellWidth < 1f) return@BoxWithConstraints
         val paint = remember(cellWidth) { cellPaint(cellWidth) }
         val cellHeight = paint.textSize * 1.2f
+        val glyphs = remember(paint) { ArtGlyphs(paint, cellWidth, cellHeight) }
         val art = rememberArt(kind, cellWidth, cellHeight, with(density) { maxWidth.toPx() }, with(density) { maxHeight.toPx() })
         Canvas(Modifier.fillMaxSize()) {
             art.frame(tick / THUMB_FPS % THUMB_LOOP_S)
             val left = (size.width - cellWidth * art.cols) / 2
             val top = (size.height - cellHeight * art.rows) / 2
-            drawArt(drawContext.canvas.nativeCanvas, art, paint, left, top, cellWidth, cellHeight, ramp, scramble, intro = 1f, tick = 0)
+            glyphs.draw(drawContext.canvas.nativeCanvas, art, left, top, ramp)
         }
     }
 }
 
-private fun drawArt(
-    canvas: NativeCanvas,
-    art: AsciiArt,
-    paint: Paint,
-    left: Float,
-    top: Float,
-    cellWidth: Float,
-    cellHeight: Float,
-    ramp: List<Int>,
-    scramble: Int,
-    intro: Float,
-    tick: Int,
+private class ArtGlyphs(
+    font: Paint,
+    private val cellWidth: Float,
+    private val cellHeight: Float,
 ) {
-    val baseline = cellHeight * 0.8f
-    for (i in art.chars.indices) {
-        if (art.chars[i] == ' ') continue
-        val x = i % art.cols
-        val y = i / art.cols
-        val px = left + x * cellWidth
-        val py = top + y * cellHeight + baseline
-        if (intro < 1f && noise(x, y, tick) > intro) {
-            val g = (noise(y, x, tick) * GLYPHS.length).toInt()
-            paint.color = scramble
-            canvas.drawText(GLYPHS, g, g + 1, px, py, paint)
-        } else {
-            paint.color = gradient(ramp, art.light[i])
-            canvas.drawText(art.chars, i, 1, px, py, paint)
+    private val pad = ceil(cellHeight / 4).toInt()
+    private val slotW = ceil(cellWidth).toInt() + 2 * pad
+    private val slotH = ceil(cellHeight).toInt() + 2 * pad
+    private val bitmap = createBitmap(slotW * PER_ROW, slotH * ((LAST - FIRST) / PER_ROW + 1))
+    val paint = Paint().apply { isFilterBitmap = false }
+
+    private var verts = FloatArray(0)
+    private var texs = FloatArray(0)
+    private var colors = IntArray(0)
+
+    init {
+        val white = Paint(font).apply { color = android.graphics.Color.WHITE }
+        val canvas = NativeCanvas(bitmap)
+        val text = CharArray(1)
+        for (c in FIRST..LAST) {
+            text[0] = c
+            canvas.drawText(text, 0, 1, slotX(c) + pad.toFloat(), slotY(c) + pad + cellHeight * BASELINE, white)
         }
+        paint.shader = BitmapShader(bitmap, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP)
+    }
+
+    private fun slotX(c: Char) = (c - FIRST) % PER_ROW * slotW
+
+    private fun slotY(c: Char) = (c - FIRST) / PER_ROW * slotH
+
+    fun draw(
+        canvas: NativeCanvas,
+        art: AsciiArt,
+        left: Float,
+        top: Float,
+        ramp: List<Int>,
+    ) {
+        val cells = art.chars.size
+        if (colors.size < cells * 6) {
+            verts = FloatArray(cells * 12)
+            texs = FloatArray(cells * 12)
+            colors = IntArray(cells * 6)
+        }
+        var quads = 0
+        for (i in art.chars.indices) {
+            val c = art.chars[i]
+            if (c == ' ') continue
+            val glyph = if (c in FIRST..LAST) c else '?'
+            val l = left + i % art.cols * cellWidth - pad
+            val t = top + i / art.cols * cellHeight - pad
+            val r = l + slotW
+            val b = t + slotH
+            val tl = slotX(glyph).toFloat()
+            val tt = slotY(glyph).toFloat()
+            val tr = tl + slotW
+            val tb = tt + slotH
+            val v = quads * 12
+            verts[v] = l; verts[v + 1] = t; verts[v + 2] = r; verts[v + 3] = t; verts[v + 4] = l; verts[v + 5] = b
+            verts[v + 6] = r; verts[v + 7] = t; verts[v + 8] = r; verts[v + 9] = b; verts[v + 10] = l; verts[v + 11] = b
+            texs[v] = tl; texs[v + 1] = tt; texs[v + 2] = tr; texs[v + 3] = tt; texs[v + 4] = tl; texs[v + 5] = tb
+            texs[v + 6] = tr; texs[v + 7] = tt; texs[v + 8] = tr; texs[v + 9] = tb; texs[v + 10] = tl; texs[v + 11] = tb
+            colors.fill(gradient(ramp, art.light[i]), quads * 6, quads * 6 + 6)
+            quads++
+        }
+        if (quads == 0) return
+        canvas.drawVertices(NativeCanvas.VertexMode.TRIANGLES, quads * 12, verts, 0, texs, 0, colors, 0, null, 0, 0, paint)
+    }
+
+    private companion object {
+        const val FIRST = ' '
+        const val LAST = '~'
+        const val PER_ROW = 16
+        const val BASELINE = 0.8f
     }
 }
 
@@ -273,66 +229,7 @@ private fun ramp() =
         Palette.foreground,
     ).map { it.toArgb() }
 
-private class Sky(
-    art: AsciiArt,
-    private val landing: ScreenText,
-) {
-    private val cols = art.cols
-    private val cells: IntArray = art.chars.indices.filter { art.chars[it] != ' ' }.toIntArray()
-    private val chars = Array(cells.size) { art.chars[cells[it]].toString() }
-    private val light = FloatArray(cells.size) { art.light[cells[it]] }
-    private val flight = Flight.between(cells.size, landing.size)
-    private val target = Paint(Paint.ANTI_ALIAS_FLAG)
-
-    fun draw(
-        canvas: NativeCanvas,
-        paint: Paint,
-        m: Float,
-        left: Float,
-        top: Float,
-        cellWidth: Float,
-        cellHeight: Float,
-        ramp: List<Int>,
-        scramble: Int,
-    ) {
-        val from = paint.textSize
-        target.typeface = landing.typeface
-        target.textScaleX = landing.textScaleX
-        val tick = (m * 40).toInt()
-        for (k in flight.from.indices) {
-            val s = flight.from[k]
-            val d = flight.to[k]
-            val cell = cells[s]
-            val seed = noise(cell, d, 0)
-            val p = ((m - seed * STAGGER) / (1f - STAGGER)).coerceIn(0f, 1f)
-            val e = if (p < 0.5f) 4f * p * p * p else 1f - (-2f * p + 2f).pow(3) / 2f
-            val sx = left + (cell % cols) * cellWidth
-            val sy = top + (cell / cols) * cellHeight + cellHeight * 0.8f
-            val tx = landing.left[d]
-            val ty = landing.baseline[d]
-            val arc = sin(e * PI_F) * (seed - 0.5f) * cellHeight * 6f
-            val x = sx + (tx - sx) * e + arc
-            val y = sy + (ty - sy) * e
-            val land = p >= 0.62f
-            val text =
-                when {
-                    p < 0.3f -> chars[s]
-                    !land -> GLYPH_TEXT[(noise(s, d, tick) * GLYPHS.length).toInt()]
-                    else -> landing.text[d]
-                }
-            val color = ColorUtils.blendARGB(if (p < 0.3f) gradient(ramp, light[s]) else scramble, landing.color[d], ((p - 0.3f) / 0.7f).coerceIn(0f, 1f))
-            val drawWith = if (land) target else paint
-            drawWith.textSize = from + (landing.textSize - from) * e
-            drawWith.color = color
-            val w = drawWith.measureText(text)
-            val span = if (land) landing.cellWidth else cellWidth
-            canvas.drawText(text, x + ((span - w) / 2).coerceAtLeast(0f), y, drawWith)
-        }
-        paint.textSize = from
-    }
-}
-
-private fun gradient(
+internal fun gradient(
     stops: List<Int>,
     at: Float,
 ): Int {
@@ -357,7 +254,6 @@ private fun Status(
     modifier: Modifier,
 ) {
     val spinner by remember { derivedStateOf { SPINNER[(time.value * 12).toInt() % SPINNER.length] } }
-    val typed by remember(name) { derivedStateOf { min(name.length, max(0, ((time.value - TYPE_FROM_S) * 22).toInt())) } }
     val cursor by remember { derivedStateOf { (time.value * 2).toInt() % 2 == 0 } }
     val accent = Palette.accent
     val muted = Palette.muted
@@ -365,27 +261,18 @@ private fun Status(
         buildAnnotatedString {
             withStyle(SpanStyle(color = accent)) { append(spinner) }
             append("  ")
-            append(name.take(typed))
+            append(name)
             withStyle(SpanStyle(color = if (cursor) accent else Color.Transparent)) { append('▌') }
-            withStyle(SpanStyle(color = Color.Transparent)) { append(name.drop(typed)) }
         }
     BasicText(text, modifier, style = Mono.copy(color = muted))
 }
 
 private const val FADE_OUT_MS = 160
 private const val GIVE_UP_MS = 30_000L
-private const val MORPH_MS = 900
-private const val STAGGER = 0.35f
-private const val MAX_LANDING = 4000
-private const val PI_F = 3.1415927f
 private val STATUS_ROOM = 48.dp
-private const val INTRO_S = 0.8f
-private const val TYPE_FROM_S = 0.4f
 private val THUMB_CELL = 3.dp
 private const val THUMB_LOOP_S = 8f
 private const val THUMB_FPS = 24f
 private const val COLS = 44
 private const val ROWS = 22
-private const val GLYPHS = "01<>/\\|{}[]#%&*+=?"
-private val GLYPH_TEXT = Array(GLYPHS.length) { GLYPHS[it].toString() }
 private const val SPINNER = "⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏"

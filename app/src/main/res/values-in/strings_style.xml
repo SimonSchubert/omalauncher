@@ -9,7 +9,6 @@
     <string name="style_system_bars">bilah sistem</string>
     <string name="style_launcher_widgets">launcher &amp; widget</string>
     <string name="style_theme">tema</string>
-    <string name="style_background">latar belakang</string>
     <string name="style_terminal">terminal</string>
 
     <string name="style_icons">ikon</string>
@@ -101,7 +100,6 @@
     <string name="style_download_themes">unduh tema</string>
 
     <string name="style_add_image">+ gambar</string>
-    <string name="style_wallpaper_active">✓ wallpaper android &amp; warna sistem mengikuti tema (warna sistem diperbarui setelah layar mati)</string>
     <string name="style_wallpaper_use">jadikan wallpaper android + warna sistem</string>
     <string name="style_remove_background_title">hapus latar belakang?</string>
 
@@ -147,7 +145,7 @@
     <string name="gestures_lock_settings">setelan</string>
     <string name="gestures_lock_on">kunci layar aktif</string>
     <string name="gestures_lock_off">kunci layar nonaktif</string>
-    <string name="gestures_lock_why">android hanya mengizinkan launcher mengunci layar lewat layanan aksesibilitas. milik omalauncher tidak menerima peristiwa dan tidak membaca apa pun di layar: hanya mengunci. aktifkan di daftar yang terbuka</string>
+    <string name="gestures_lock_why">android hanya mengizinkan launcher mengunci layar lewat layanan aksesibilitas. milik omalauncher juga membuat agen di linux bisa memakai layar. aktifkan di daftar yang terbuka</string>
     <string name="gestures_lock_restricted">jika android bilang ini setelan terbatas: info aplikasi › ⋮ › izinkan setelan terbatas, lalu aktifkan</string>
     <string name="gestures_hint">panel adalah file owl, termasuk laci aplikasi: edit seperti widget, atau buat baru dengan agenmu dari menu layar utama. jika geser ke atas diatur ke tidak ada, mengetuk bilah tetap membuka laci aplikasi</string>
     <string name="gestures_stock_drawer">laci aplikasi bawaan</string>
@@ -170,4 +168,19 @@
     <string name="gestures_share">bagikan</string>
     <string name="gestures_app_drawer">laci aplikasi</string>
     <string name="style_terminal_splash">animasi pembuka</string>
+    <string name="style_page_turn">balik halaman</string>
+    <string name="style_page_turn_flat">datar</string>
+    <string name="style_page_turn_curl">gulung</string>
+    <string name="style_screens_frame">bingkai</string>
+    <string name="style_screens_wrap">layar penuh</string>
+    <string name="style_screens_inset">dengan jarak</string>
+    <string name="style_wallpaper_animated">animasi</string>
+    <string name="style_wallpaper">wallpaper</string>
+    <string name="style_wallpaper_lock">layar kunci</string>
+    <string name="style_wallpaper_like_home">sama seperti layar utama</string>
+    <string name="style_wallpaper_image">gambar</string>
+    <string name="style_wallpaper_lock_use">tampilkan di layar kunci</string>
+    <string name="style_launcher_icons">ikon launcher</string>
+    <string name="style_icons_smooth">halus</string>
+    <string name="style_icons_pixel">piksel</string>
 </resources>

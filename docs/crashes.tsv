@@ -1,0 +1,159 @@
+id	status	version	note
+1daf777b1482e2b039f43ef40748ba6b	fixed-in	57	#529 voice settings read the TTS engine off the main thread
+ff9043982e4a685d4944a28c735011cb	fixed-in	57	#528 package listed twice
+c2913b8664d92172d1c0a9510be2fb85	fixed-in	57	#527 shader cost check off the main thread
+1e5ddf2d36e19c7c6a68d4eaa80e1e0d	fixed-in	54	#444 popup back gesture
+8346d5ced1707635fc1633275bda4966	fixed-in	53	#437 input lines scroller
+c91423bb6d2e9b964edae52add08f3da	fixed-in	53	#428 volume off the main thread
+9847d054ab140919a1591037ad646a26	fixed-in	58	#548 empty display shape on a Galaxy S22 Ultra
+a3db0ca53167690a5c5923ca0f05e38f	fixed-in	57	ANR in Path.op in screenRing (ScreenShape.kt:156); 6a6dd824 builds the outline from its bends and keeps it. Not confirmed on the device
+1019cf6f3f092a181c5e6ae20f73696c	not-app	56	abort in libhwui SkiaOpenGLPipeline::getFrame, Redmi 8 API 29, no app frame
+9f2dcee378bace3327d7f2f61b0ef78a	not-app	56	ANR in IWindowSession.relayout binder call, realme 11x, no app frame
+bc6d88313cbe52882affbaf21631c6df	not-app	56	ANR in libminikin line breaking, one report, not looked into further
+0ba258ba1ad8f8371f62389c1d6ffe9a	watching	56	SIGSEGV in vulkan.samsung.so, Samsung API 37 only, 7 users; driver crash, might be avoidable by not using Vulkan there
+df0e1dd19a31e299cb4668528c7c200b	not-app	57	input ANR (no focused window), nativePollOnce without a cause
+a6de15e9a91794d45b55e1a9282d0460	not-app	57	input ANR, nativePollOnce without a cause
+0878a7e559b9b01cef700f5aa7b3d2a4	not-app	56	ANR in libGLES_mali shader compile
+d6f045ccd040889d1a975d071fe8a68a	not-app	56	ANR, root cause unknown, nativePollOnce
+5de039f748e8339f8f743a9120482980	unreviewed	43	CRASH java.lang.IllegalStateException / Unknown Source - p12.n, not reviewed
+7eed1be192b4c2a320968e14c6d5116e	watching	57	ClassNotFoundException instantiating an activity, Honor devices only, no class name in the report, 3 users
+c002f2cb2cedf2c772ad5e23d562bc0b	not-app	57	input ANR (no focused window), nativePollOnce without a cause, API 36 only
+01a59150b54ce65aa5014dba7cab1371	unreviewed	43	CRASH java.lang.IllegalStateException / dev.omalauncher.voice.ParakeetModel.on, not reviewed
+111c48c0fbd6312e31f26ff625c2eec1	fixed-in	54	#444 popup back gesture, same "not added to any dispatcher" crash, no reports after 53
+cffa7ef3e0bac23aa16c1b8711d2a0d1	unreviewed	43	CRASH java.lang.IllegalStateException / Unknown Source - p12.n, not reviewed
+7535a2398e259f1aad238ede7decc494	watching	57	LayoutNode should be attached to an owner while measuring a scrolling widget node (Render.kt scrolls), API 37 only; not reproduced, cause unknown
+b695c097f667e6ece8f99090504a56b0	unreviewed	52	ANR Input dispatching timed out / [libart.so] art::ConditionVariable::WaitHoldingLocks, not reviewed
+bec133f4cf8cd83ae9e7386de3f0d1e2	unreviewed	54	ANR Input dispatching timed out / [libGLES_mali.so] cmpbe_v2_compile_multiple_shaders, not reviewed
+6819bd8bf69b039cf49f0f23d62e909a	fixed-in	54	#444 popup back gesture, same "not added to any dispatcher" crash, no reports after 53
+8c18035251599991b3a0b5e69cea9519	unreviewed	50	ANR Input dispatching timed out / [libart.so] art::DumpNativeStack, not reviewed
+09273e68a2f8b4b004ba178e87805994	fixed-in	54	#444 popup back gesture, same "not added to any dispatcher" crash, no reports after 53
+80a0fa4a92238b324fbe8c3ad8ddd354	unreviewed	52	CRASH java.lang.IllegalStateException / Unknown Source - qb2.g, not reviewed
+1be18b4e7de80a9f63e8af8824efe435	unreviewed	50	ANR Input dispatching timed out / [libhwui.so] android::uirenderer::ThreadBase::waitForWork, not reviewed
+ed378e4a61637c408cb10e5cc81dfed7	unreviewed	46	CRASH java.lang.IllegalStateException / androidx.compose.ui.internal.InlineClassHelperKt.throwIllegalStateExceptionForNullCheck, not reviewed
+0099f4ca26a691f63ec9c28974e9166e	unreviewed	52	ANR Input dispatching timed out (No focused window) / [libart.so] art::ConditionVariable::WaitHoldingLocks, not reviewed
+095fb65b5622311a47605b11fbef716f	unreviewed	53	CRASH java.lang.NullPointerException / android.app.ConfigurationController.updateLocaleListFromAppContext, not reviewed
+19caa58fd7ee6aa461ba0e37301c35ed	unreviewed	53	ANR Input dispatching timed out / [libc.so] fsync, not reviewed
+5eadb7fe7bc6a1fab10b0a79a9c917a9	unreviewed	46	CRASH SIGABRT / [libc.so] abort, not reviewed
+8ae1143eb139169ee1d6a63d3a919511	fixed-in	54	#444 popup back gesture, same "not added to any dispatcher" crash, no reports after 53
+8e0a207aeec407f2c4f2329713fec619	unreviewed	54	ANR Input dispatching timed out / [libc.so] __ioctl, not reviewed
+b0f143ef72035fa0dc633b60902993a0	unreviewed	50	ANR Input dispatching timed out / dev.omalauncher.widgets.WidgetServices.power$property, not reviewed
+d65767e46c7f9a1f1e748cc3f4535465	unreviewed	42	ANR Input dispatching timed out / dev.omalauncher.widgets.runtime.PhoneLocation$fixes$1.invokeSuspend, not reviewed
+e767e3ffb3b9fd57efb7af5734d4193c	fixed-in	54	#444 popup back gesture, same "not added to any dispatcher" crash, no reports after 53
+0146a25e9675d7680d6753cfc733db3c	watching	57	OutOfMemoryError, the trace only shows where the allocation failed; Galaxy A52 on API 34, the same model in six issues
+05919a387c20cec729e7be735a2fd758	unreviewed	40	ANR ANR triggered by slow operations in main thread / androidx.lifecycle.LifecycleDispatcher.<clinit>, not reviewed
+07a6ddf191067105f455ab1c8b8f7b2f	unreviewed	24	ANR Executing service dev.omalauncher/.LinuxService / Native method - android.os.MessageQueue.nativePollOnce, not reviewed
+09d3dd5041cbb6722e6760835ad49fac	unreviewed	54	ANR Input dispatching timed out / Unknown Source - o6.m0, not reviewed
+0eb640ec857b91efe685026933977ed9	unreviewed	52	CRASH SIGSEGV / [libutils.so] android::RefBase::incStrong(void const*) const, not reviewed
+0f3be815f2f44b6cf249ee18cd8009cd	unreviewed	39	ANR Input dispatching timed out / [libc.so] __memcpy, not reviewed
+0fb48560cfd76737d31ba68fa33f503e	unreviewed	54	ANR Input dispatching timed out / dev.omalauncher.ui.home.PromptBarKt$PromptBar$8$1.invoke, not reviewed
+1171fa2fbfea036f3ad70bbbc8526c6a	unreviewed	50	ANR Input dispatching timed out / Unknown Source - t51.q, not reviewed
+148e57baa3cb9152cef4f1b1688f8ad6	unreviewed	50	CRASH sw / androidx.compose.runtime.ComposerKt.composeImmediateRuntimeError, not reviewed
+14a501cd456db14631e1e7daff3ca0c1	unreviewed	48	ANR Input dispatching timed out / [libart.so] art::DumpNativeStack, not reviewed
+14cfe82618f2034adf4e7aa1226fc653	unreviewed	54	ANR Input dispatching timed out / androidx.compose.ui.node.NodeCoordinator.invalidateLayer, not reviewed
+1a9a6c539de8387f1e57ddaf34728603	unreviewed	53	ANR Input dispatching timed out / dev.omalauncher.ui.KeyboardSink.cjkKeyboard, not reviewed
+1b93ff18fabc3e35e479823ff65a03d2	unreviewed	53	CRASH java.lang.OutOfMemoryError / android.os.Message.obtain, not reviewed
+1cd37ae632907800b244fc81026ed9c1	unreviewed	54	ANR Input dispatching timed out / android.view.accessibility.AccessibilityManager.removeHighContrastTextStateChangeListener, not reviewed
+2508e2ae81cbc84f2269339a2da9988e	unreviewed	52	ANR Root cause for this ANR is unknown / Native method - android.os.MessageQueue.nativePollOnce, not reviewed
+2dd6d38894c8404bbb3543a97ce2ba24	unreviewed	39	ANR Input dispatching timed out / R8$$SyntheticClass - dev.omalauncher.widgets.lang.Compiler$$ExternalSyntheticLambda18.a, not reviewed
+2f4d1ee8f498ae2c8fe0b06485ed3e32	unreviewed	53	ANR Input dispatching timed out / androidx.compose.ui.input.indirect.AndroidIndirectPointerEvent.j, not reviewed
+2fa3583a75e4f4ca39d991bcab627c33	unreviewed	49	ANR Input dispatching timed out / Canvas.kt - dev.omalauncher.widgets.render.Painter.draw, not reviewed
+313659223e4fd44c9953ab2cd7b29706	unreviewed	50	CRASH android.os.TransactionTooLargeException / android.os.BinderProxy.transactNative, not reviewed
+347b751c4a0c176fecbd9d351555e8b8	unreviewed	52	ANR Input dispatching timed out / Unknown Source - w01.a, not reviewed
+351ca7c592c8d3345f17e2305356decc	unreviewed	52	ANR Input dispatching timed out / dev.omalauncher.widgets.runtime.PhoneLocation.lastKnown, not reviewed
+36253c97cb311af541ff58e834fea4cb	unreviewed	46	ANR Input dispatching timed out / [libGLES_mali.so] cmpbe_v2_compile_multiple_shaders, not reviewed
+37510d846ca58fac75664a0051ddc1d3	unreviewed	52	CRASH java.lang.IllegalStateException / dev.omalauncher.voice.ModelFiles.prefs, not reviewed
+3df874ac667348e1e5924a5895385aa4	unreviewed	54	ANR Input dispatching timed out / [libart.so] art::ConditionVariable::WaitHoldingLocks(art::Thread*), not reviewed
+3e122cde211d6c306871298232bafb9b	unreviewed	54	ANR Input dispatching timed out / dev.omalauncher.voice.Speech$Companion.onDeviceAvailable, not reviewed
+40efeaed7926115ab8f28a213699a3ec	unreviewed	48	ANR Input dispatching timed out / [libc.so] __ioctl, not reviewed
+40ff2e49565adc5c54a555454e3171c5	unreviewed	52	ANR Input dispatching timed out / [libGLES_mali.so] cmpbe_v2_compile_multiple_shaders, not reviewed
+47f60f61ae31a0e72bfe2166298ee83d	unreviewed	40	ANR Input dispatching timed out (No focused window) / [libart.so] art::ConditionVariable::WaitHoldingLocks, not reviewed
+487387b246d6ca85e17f1f6d6ed69169	unreviewed	50	CRASH java.lang.IllegalStateException / dev.omalauncher.voice.ModelFiles.prefs, not reviewed
+4e0a844ffbaa6cdd062ed3ceac8e8077	unreviewed	53	ANR Input dispatching timed out / dev.omalauncher.ui.KeyboardSink.cjkKeyboard, not reviewed
+52d333e44ac32a1f7a595aa67de223ad	unreviewed	54	ANR Input dispatching timed out / dev.omalauncher.ui.home.LauncherKt.placedWhile$lambda$1$0, not reviewed
+538c6bd7e3df610e22db3d62065cb9f9	unreviewed	50	CRASH java.lang.ArithmeticException / android.view.Choreographer.canAddVSync, not reviewed
+53c8ea5a983d3fe7b21531060a6e88b9	unreviewed	47	ANR Input dispatching timed out / Unknown Source - j51.q, not reviewed
+53cf9834367850d7542d0376efeceadb	unreviewed	49	ANR Input dispatching timed out / dev.omalauncher.widgets.runtime.Modes.flash_delegate$lambda$0, not reviewed
+540d86324fa70a1f8c4b86df2f8b5f06	unreviewed	40	ANR Input dispatching timed out (No focused window) / Unknown Source - dev.omalauncher.MainActivity.onCreate, not reviewed
+557c1ffee6adc28cd9c4c7750c0582e3	unreviewed	37	ANR Input dispatching timed out / androidx.collection.MutableScatterMap.g, not reviewed
+56eca898dc2a8f61d65a255e9c2c85d5	unreviewed	53	CRASH android.os.DeadSystemRuntimeException / android.view.inputmethod.IInputMethodManagerGlobalInvoker.reportPerceptible, not reviewed
+59008cf11713f346afbd91fb630b25fc	unreviewed	37	ANR Input dispatching timed out / Native method - android.view.Surface.nativeSetPresentTimeMode, not reviewed
+5b93ce2dda5d723478df88ec8b6af8ef	unreviewed	53	ANR Input dispatching timed out / dev.omalauncher.widgets.lang.ShaderCost.tokens, not reviewed
+5ed14e5ae5cf0f40a184a5c8bdfba9e9	unreviewed	53	CRASH SIGABRT / [libc.so] abort, not reviewed
+619ce49ca25ebd9604cd5df8d68a063a	unreviewed	38	ANR Input dispatching timed out / Program.kt - dev.omalauncher.widgets.lang.Budget.eval, not reviewed
+6c958a038d7beb924619a96910b74473	unreviewed	31	ANR Input dispatching timed out / dev.omalauncher.theme.ThemeStore.refreshLiveWallpaper, not reviewed
+6fdeb14b21d882540d1d1981837c003a	unreviewed	52	ANR Input dispatching timed out / [libart.so] art::ConditionVariable::WaitHoldingLocks, not reviewed
+704f7ccc7198168749bf9f53b9d4fca2	fixed-in	58	abort in MeshNative.bsp: a JNI allocation made with an OutOfMemoryError pending; the C now returns at the first failed allocation, so the widget shows out of memory
+7073e99086f9cc647519f2d06a480cff	unreviewed	54	CRASH SIGSEGV / [libart.so] nterp_helper, not reviewed
+70e0ce0d5f0ea21f3218b682a4ce7e8d	unreviewed	54	ANR Input dispatching timed out / dev.omalauncher.widgets.lang.ShaderCost.tokens, not reviewed
+75cf158628cff0657bb34a4500c53102	unreviewed	50	ANR Input dispatching timed out / dev.omalauncher.ui.KeyFocusKt.keyScrolled$lambda$9$0, not reviewed
+770327a3a193ac9a44bd3d7c98aad5ad	unreviewed	40	ANR Input dispatching timed out / [libart.so] art::ConditionVariable::WaitHoldingLocks, not reviewed
+7d7825da3d038686d2993a8bac2f29ea	unreviewed	47	ANR Input dispatching timed out / Unknown Source - w7.a, not reviewed
+7f3fc8edf36c689703ddd53dbbfe9f47	unreviewed	50	ANR Input dispatching timed out / Native method - android.os.BinderProxy.transactNative, not reviewed
+81324263784e0a335311c28b645fcfcc	unreviewed	52	ANR Input dispatching timed out / Unknown Source - gr2.f, not reviewed
+82b27189b81f15fde177646c0758858b	unreviewed	48	ANR Input dispatching timed out / [libart.so] art::ConditionVariable::WaitHoldingLocks, not reviewed
+8b5d4a20e929d61235e20105f0ae568b	unreviewed	50	ANR Input dispatching timed out / [libart.so] art::gc::Heap::WaitForGcToCompleteLocked, not reviewed
+8b7a67edebc9aa1a04819756f7ac2286	unreviewed	53	CRASH ww / androidx.compose.runtime.ComposerKt.composeImmediateRuntimeError, not reviewed
+92a5ae35f851f81754985a08a68d5a00	unreviewed	52	CRASH SIGSEGV / [base.apk] b00.<init>, not reviewed
+94824aa26824654628bf6ffec99e068c	unreviewed	52	CRASH SIGSEGV / [libart.so] artQuickToInterpreterBridge, not reviewed
+94cc7e98574006ee5ebc4773b9a9111e	unreviewed	40	ANR Input dispatching timed out / Unknown Source - r5.c, not reviewed
+95c9239e308b25116e1df93c61bf6f44	unreviewed	46	ANR Input dispatching timed out (No focused window) / Native method - android.os.MessageQueue.nativePollOnce, not reviewed
+9972aa967107ec4d736ac008f8109c59	unreviewed	31	CRASH java.lang.RuntimeException / android.os.Parcel.readTypedArray, not reviewed
+99d770f83f96890ad5c96b87708cb316	unreviewed	49	ANR Input dispatching timed out / android.util.ArrayMap.indexOf, not reviewed
+9a30af0a0237e400388e8d8d8c1c3496	unreviewed	54	ANR ANR triggered by slow operations in main thread / unavailable - com.pairip.application.Application.<init>, not reviewed
+9af50c83cf09357a6b8811b57923ba72	unreviewed	54	ANR Input dispatching timed out / [libc.so] __ioctl, not reviewed
+9b18fe6cc91739eaefb4dbabd11dc6a4	unreviewed	40	ANR Input dispatching timed out / Unknown Source - kg1.t, not reviewed
+9b3d10ed93e987cf31fbb3bd16de155a	unreviewed	40	ANR Input dispatching timed out / Unknown Source - l1.f, not reviewed
+a2eb4f3ff69813e634ff1bd7f1ef3a91	unreviewed	40	ANR Input dispatching timed out (No focused window) / Unknown Source - kg1.t, not reviewed
+a3aca457306dd43ce56069301a4cc72e	unreviewed	45	ANR Executing service dev.omalauncher/.widgets.runtime.MediaListener / Native method - android.os.MessageQueue.nativePollOnce, not reviewed
+a5b6fd6a20ebd1b81e7a0276cac3be16	unreviewed	50	ANR Input dispatching timed out / com.mediatek.boostfwk.BoostModuleDispatcher.scenarioActionDispatcher, not reviewed
+a85df26cee9fe413b9c0be2da458f3ec	unreviewed	54	ANR Input dispatching timed out / androidx.compose.ui.node.LayoutNodeLayoutDelegate.onCoordinatesUsed, not reviewed
+ab865b3f85d1c786f3a366b3bc8f958d	unreviewed	54	ANR Input dispatching timed out / Unknown Source - ym0.c, not reviewed
+af3e66b85fe4a50671ff4f91fcadaf2b	unreviewed	50	ANR Input dispatching timed out / androidx.compose.runtime.snapshots.SnapshotStateObserver$ObservedScopeMap.recordInvalidation, not reviewed
+afe6854eeb76941a88681efdf407f842	unreviewed	31	ANR Input dispatching timed out / [libc.so] __ioctl, not reviewed
+b55a9cc1a6d6f2dba8a1d4bcbf6f9b25	unreviewed	54	CRASH java.lang.OutOfMemoryError / kotlinx.coroutines.CancellableContinuationImpl.resumedState, not reviewed
+b589c8794f4c164709e221cd8439e853	unreviewed	50	ANR Input dispatching timed out / [libllvm-qgl.so] !!!0000!283e56d2866aa5d8e0e95f8de41917!0c393b63cf!, not reviewed
+b9cb18000c8c475e84316b98d1625589	unreviewed	54	ANR Input dispatching timed out / Unknown Source - wx.d, not reviewed
+bbafebf5729a3afca2766010d1310508	unreviewed	50	CRASH SIGSEGV / [libharfbuzz_ng.so] hb_ot_layout_table_find_feature_variations, not reviewed
+c4cd717caba15143a3a6e296d23e9673	unreviewed	53	CRASH android.os.DeadSystemRuntimeException / android.app.LoadedApk.registerAppInfoToArt, not reviewed
+c5b8174ae3c1f408d17b14e4e12bdf39	unreviewed	54	ANR Input dispatching timed out / [base.apk] o71.a, not reviewed
+c727c492539809d9191b72e980af9883	unreviewed	46	ANR Input dispatching timed out / [libminikin.so] minikin::getNextWordBreakForCache, not reviewed
+ca8377865979b38c61f7ebade35ac64c	unreviewed	53	CRASH android.os.DeadSystemRuntimeException / android.view.inputmethod.IInputMethodManagerGlobalInvoker.reportPerceptibleAsync, not reviewed
+cc63506c1469a9955d4e9983b1054036	unreviewed	48	ANR Input dispatching timed out (No focused window) / [libart.so] art::ConditionVariable::WaitHoldingLocks, not reviewed
+cf63742bcb3ae81b4c79df294395e996	unreviewed	52	CRASH java.io.FileNotFoundException / dex-id-dab1f2f518208582e61744787f8be6f03277482c - uh0.U, not reviewed
+d818881f6bda19ac70c2c58e2f74feee	unreviewed	50	ANR Input dispatching timed out / dev.omalauncher.widgets.runtime.WidgetImageKt.drawPicture, not reviewed
+daa4c7e13b7bbd91ed5cb59755f02141	unreviewed	38	ANR Input dispatching timed out / [libart.so] art::ConditionVariable::WaitHoldingLocks, not reviewed
+dbcd718f4660a7543766aa0d532a737e	unreviewed	52	ANR Input dispatching timed out (No focused window) / java.lang.ThreadLocal.get, not reviewed
+de41b3c97eba173126de4418c4da46b7	unreviewed	53	ANR Input dispatching timed out / dev.omalauncher.system.BroadcastsKt.registerNotExported, not reviewed
+dfa1b002f5024db430972b14fe5463a5	unreviewed	41	CRASH java.lang.IllegalArgumentException / dev.omalauncher.widgets.runtime.Notifications.title, not reviewed
+e17cb9451396d14c79c9788cec59be51	unreviewed	52	CRASH java.lang.IllegalStateException / dev.omalauncher.storage.LauncherData.prefs, not reviewed
+e1c670eeb3e50ba3bc8131788fdee5d0	unreviewed	46	ANR Input dispatching timed out / [libhwui.so] GrGLUniformHandler::internalAddUniformArray, not reviewed
+e38d600bcdd54241563ad41e5ef497b5	unreviewed	50	ANR Input dispatching timed out / [libc.so] __ioctl, not reviewed
+e472c9ef9bee4dd2e497fe824fe3b5ee	unreviewed	40	ANR Input dispatching timed out / dev.omalauncher.widgets.runtime.Modes$updates$1.invokeSuspend, not reviewed
+e7f2932832c2f1ef9255efe0906ea1d5	unreviewed	53	ANR Input dispatching timed out / androidx.compose.ui.layout.MeasureScope.layout, not reviewed
+e861c361d8c4a78722155e2d02d8c080	unreviewed	46	CRASH java.lang.IllegalArgumentException / chromium-SystemWebViewGoogle6432.aab-stable-810305003 - WV.uh1.onDeviceAdded, not reviewed
+eb3328f7cdc2a7efb40f2c8a1848e10d	unreviewed	52	ANR Input dispatching timed out / Unknown Source - o03.drawText, not reviewed
+f0935f872ca8bc96447150afcd907e9f	unreviewed	52	ANR Input dispatching timed out (No focused window) / android.graphics.RecordingCanvas.drawRenderNode, not reviewed
+f254b8c425ed19efc0a6f0730e01de60	unreviewed	45	ANR Input dispatching timed out / dev.omalauncher.voice.Speech$Companion.onDeviceAvailable, not reviewed
+f818d44ff6e16cd7558729384e950ea7	unreviewed	54	ANR Input dispatching timed out / [linker64] __dl_do_dl_iterate_phdr, not reviewed
+f987b339643dfd1117e7ab10ab007673	unreviewed	54	ANR Input dispatching timed out / dev.omalauncher.MainActivity.requestHomeRole, not reviewed
+fb4731badc25ca95f84fdecd83b96bfd	unreviewed	54	ANR Input dispatching timed out / dev.omalauncher.linux.DeviceSync$discovering$1.invokeSuspend, not reviewed
+fc5c741bcafded789a73123a870134c2	unreviewed	50	ANR Input dispatching timed out / [libminikin.so] minikin::getPrevWordBreakForCache, not reviewed
+fe209b5f4965b53edae6b46f7dcfc386	unreviewed	54	ANR Input dispatching timed out / Unknown Source - h62.h, not reviewed
+fee1ac46283ef721c522be63657e1745	unreviewed	52	ANR Input dispatching timed out / com.transsion.hubcore.appturbo.Implement.TranAppturboComponentImpl.doAnimationBegin, not reviewed
+411409a82e6dbffeaae513262283ec02	fixed-in	59	createVirtualDisplay refused an empty wallpaper surface (0 width or height) on Galaxy Z Folds, API 37; the engine now treats it as no surface
+27d831ecf09eedfd6794e4886ea460f3	fixed-in	59	createVirtualDisplay refused an empty wallpaper surface (0 width or height) on Galaxy Z Folds, API 37; the engine now treats it as no surface
+560390270329a261bf336fa45403bb5f	fixed-in	59	createVirtualDisplay refused an empty wallpaper surface (0 width or height) on Galaxy Z Folds, API 37; the engine now treats it as no surface
+075f63d036e9601c88184db0ae05bee5	not-app	56	Mali driver hang compiling shaders (libGLES_mali cmpbe_v2_compile_multiple_shaders)
+44ea4c9d0b204c4e07b699a262e32ff1	not-app	56	Mali driver hang compiling shaders (libGLES_mali cmpbe_v2_compile_multiple_shaders)
+ef55351e11644c3b740ac06b86b4a685	watching	57	NullPointerException inside SpeechRecognizer.handleCheckRecognitionSupport after Speech.kt calls checkRecognitionSupport; one Oppo on API 33
+f6138927c39e91e0856e4a41af2008df	watching	56	OutOfMemoryError, the trace only shows where the allocation failed; newest report a moto e13
+2194dbe41a312cecef66d79cab48e862	watching	58	OutOfMemoryError, the trace only shows where the allocation failed; Nothing Phone (3a)
+992070e605612e020fe98e1cf4dd0a7d	watching	58	OutOfMemoryError, the trace only shows where the allocation failed; Nothing Phone (3a)
+225262d5175ed5df63deedd69ae27ad1	watching	57	OutOfMemoryError, the trace only shows where the allocation failed; Galaxy S24+
+69c9dbcf78932f5d61704af4ecbd9815	watching	58	OutOfMemoryError, the trace only shows where the allocation failed; Galaxy A52 on API 34, the same model in six issues
+f8b6919fb2d65c855e905ce4eccc9c14	watching	58	OutOfMemoryError, the trace only shows where the allocation failed; Galaxy A52 on API 34, the same model in six issues
+69d4fc597189a15e83f6821c9b7e7935	watching	54	OutOfMemoryError, the trace only shows where the allocation failed; Galaxy A52 on API 34, the same model in six issues
+38f7bc0804725ec43bace3c422db9258	watching	54	OutOfMemoryError, the trace only shows where the allocation failed; Galaxy A52 on API 34, the same model in six issues
+4b17980aa71814b59bc92d87822f2c6f	watching	54	OutOfMemoryError, the trace only shows where the allocation failed; Galaxy A52 on API 34, the same model in six issues
+1ab64da4d432ce481d8cf674f33141c0	fixed-in	59	onDestroy unregistered a receiver that wasn't registered: Android skips onCreate when the wallpaper's connection is already gone, and on Vivo the engine's own thread can come after the service's cleanup; the app's context holds the receiver now, and only a registered one is removed
+a14c1dca1b8b052fcd6f7e776d50c160	fixed-in	59	Vivo runs the wallpaper's engine on its own thread, and the animated window's lifecycle needs the main one; the engine's callbacks now run on the main thread

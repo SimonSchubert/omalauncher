@@ -20,8 +20,6 @@
     <string name="linux_step_no_kernel">Usuwanie pakietów jądra</string>
     <string name="linux_step_packages">Instalowanie pakietów</string>
     <string name="linux_step_keymap">Kompilowanie mapy klawiszy</string>
-    <!-- cliamp is a music player's name. -->
-    <string name="linux_step_cliamp">Instalowanie cliamp</string>
     <!-- %1$s: a coding agent's name. -->
     <string name="linux_step_agent">Instalowanie: %1$s</string>
     <!-- Download progress in megabytes: %1$d done of %2$d. -->
@@ -40,7 +38,7 @@
 
     <!-- Lines setup adds to the output it shows. %1$s: the error (technical, English). %2$d of %3$d: the attempt. -->
     <string name="linux_log_retrying">%1$s; ponowna próba (%2$d z %3$d)</string>
-    <!-- %1$s: the step (Installing cliamp), %2$s: the error (technical, English). -->
+    <!-- %1$s: the step (Installing packages), %2$s: the error (technical, English). -->
     <string name="linux_log_step_failed">%1$s nie powiodło się: %2$s; ponów w ustawieniach</string>
     <!-- %1$s: a coding agent's name. -->
     <string name="linux_log_agent_failed">nie udało się zainstalować: %1$s; spróbuj ponownie w ustawieniach › agenci kodujący</string>
@@ -58,10 +56,6 @@
     <string name="linux_error_kernel">jądro tego telefonu nie pozwala programom Linuksa uruchamiać innych programów, więc konfiguracja nie może być kontynuowana. niestandardowe ROM-y z jądrem 4.14 potrzebują od swojego opiekuna commita jądra 05b289263772; zobacz zgłoszenie #105 na githubie</string>
     <!-- %1$s: the start of a shell command, %2$d: its exit code. -->
     <string name="linux_error_command">`%1$s` nie powiodło się (kod wyjścia %2$d)</string>
-    <!-- %1$s: the version expected, like v2.3.0. -->
-    <string name="linux_error_cliamp_mismatch">pobrany cliamp nie zgadza się z %1$s</string>
-    <!-- %1$s: a file path. -->
-    <string name="linux_error_cant_replace">nie można zastąpić %1$s</string>
 
     <!-- What a job in the guest is doing, shown as "installing…" on its row. -->
     <string name="linux_job_installing">instalowanie</string>
@@ -298,4 +292,9 @@
     <string name="link_paused">wstrzymano. żadne urządzenie nie łączy się z tym, a to nie śledzi żadnego, dopóki nie wznowisz.</string>
     <string name="link_activity">aktywność</string>
     <string name="link_activity_none">jeszcze nic</string>
+    <string name="linux_app_removes_package">Usuwa pakiet %1$s i to, co było potrzebne tylko jemu.</string>
+    <string name="linux_app_deletes_file">Usuwa %1$s.</string>
+    <string name="linux_app_uninstall_failed">nie udało się odinstalować %1$s</string>
+    <string name="licenses_use_digital_eye">animowana tapeta, autor: daniil43ru</string>
+    <string name="licenses_use_jetbrains_mono">cyfry w tapecie digital eye</string>
 </resources>

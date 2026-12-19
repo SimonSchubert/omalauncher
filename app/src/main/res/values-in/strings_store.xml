@@ -195,4 +195,7 @@
     <string name="store_panel_not_now">nanti saja</string>
     <string name="store_panel_on">✓ terbuka dengan: %1$s</string>
     <string name="store_panel_pick">pilih gestur</string>
+    <string name="store_kind_wallpapers">wallpaper animasi</string>
+    <string name="store_kind_wallpaper">wallpaper animasi</string>
+    <string name="store_pick_wallpaper">pilih wallpaper animasi untuk melihat apa yang dibacanya</string>
 </resources>

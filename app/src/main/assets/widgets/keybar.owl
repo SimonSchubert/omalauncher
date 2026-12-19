@@ -3,13 +3,16 @@ keybar "terminal key bar" {
   // yours to change: ask your agent to edit them. .stock-keybar.owl next to it is this file as the launcher ships it, kept
   // up to date: compare the two to see what changed in a newer launcher. If this file is gone or doesn't compile, the
   // stock keys show instead.
-  meta { description: "The key bar over the keyboard while typing in a terminal: esc, tab, ctrl, alt, the arrows, copy, paste and photos"; version: "1.4"; license: "MIT"; category: "system"; owl: 23 }
+  meta { description: "The key bar over the keyboard while typing in a terminal: esc, tab, ctrl, alt, shift, the arrows, copy, paste and photos"; version: "1.10"; license: "MIT"; category: "system"; owl: 34 }
   // The launcher's chevron; currentColor takes the tint.
   asset chevron = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNNy40MSwxNS40MUwxMiwxMC44M2w0LjU5LDQuNThMMTgsMTRsLTYsLTYgLTYsNnoiLz48L3N2Zz4="
   // Material Design Icons' copy, paste and image, for the clipboard keys and the one that pastes photos.
   asset copyIcon = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNMTksMjFIOFY3SDE5TTE5LDVIOEEyLDIgMCAwLDAgNiw3VjIxQTIsMiAwIDAsMCA4LDIzSDE5QTIsMiAwIDAsMCAyMSwyMVY3QTIsMiAwIDAsMCAxOSw1TTE2LDFINEEyLDIgMCAwLDAgMiwzVjE3SDRWM0gxNlYxWiIvPjwvc3ZnPg=="
   asset pasteIcon = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNMTksMjBINVY0SDdWN0gxN1Y0SDE5TTEyLDJBMSwxIDAgMCwxIDEzLDNBMSwxIDAgMCwxIDEyLDRBMSwxIDAgMCwxIDExLDNBMSwxIDAgMCwxIDEyLDJNMTksMkgxNC44MkMxNC40LDAuODQgMTMuMywwIDEyLDBDMTAuNywwIDkuNiwwLjg0IDkuMTgsMkg1QTIsMiAwIDAsMCAzLDRWMjBBMiwyIDAgMCwwIDUsMjJIMTlBMiwyIDAgMCwwIDIxLDIwVjRBMiwyIDAgMCwwIDE5LDJaIi8+PC9zdmc+"
   asset photo = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNMTksMTlINVY1SDE5TTE5LDNINUEyLDIgMCAwLDAgMyw1VjE5QTIsMiAwIDAsMCA1LDIxSDE5QTIsMiAwIDAsMCAyMSwxOVY1QTIsMiAwIDAsMCAxOSwzTTEzLjk2LDEyLjI5TDExLjIxLDE1LjgzTDkuMjUsMTMuNDdMNi41LDE3SDE3LjVMMTMuOTYsMTIuMjlaIi8+PC9zdmc+"
+  // Material Design Icons' keyboard shift and double chevron, for shift and the page keys.
+  asset shiftIcon = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNMTUsMThWMTJIMTcuMTdMMTIsNi44M0w2LjgzLDEySDlWMThIMTVNMTIsNEwyMiwxNEgxN1YyMEg3VjE0SDJMMTIsNFoiLz48L3N2Zz4="
+  asset pageIcon = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNNy40MSwxOC40MUw2LDE3TDEyLDExTDE4LDE3TDE2LjU5LDE4LjQxTDEyLDEzLjgzTDcuNDEsMTguNDFNNy40MSwxMi40MUw2LDExTDEyLDVMMTgsMTFMMTYuNTksMTIuNDFMMTIsNy44M0w3LjQxLDEyLjQxWiIvPjwvc3ZnPg=="
   // Whether ctrl, alt and shift are latched: "off", "once" (for the next key) or "locked".
   // The names TalkBack reads for the icon keys, in the phone's language where it has a set.
   strings {
@@ -19,6 +22,7 @@ keybar "terminal key bar" {
     pt { copy: "copiar"; paste: "colar"; photos: "fotos" }
     de { copy: "kopieren"; paste: "einfügen"; photos: "fotos" }
     zh { copy: "复制"; paste: "粘贴"; photos: "照片" }
+    zht { copy: "複製"; paste: "貼上"; photos: "照片" }
     ru { copy: "копировать"; paste: "вставить"; photos: "фото" }
     ja { copy: "コピー"; paste: "貼り付け"; photos: "写真" }
     uk { copy: "копіювати"; paste: "вставити"; photos: "фото" }
@@ -30,6 +34,9 @@ keybar "terminal key bar" {
     fa { copy: "کپی"; paste: "جای‌گذاری"; photos: "عکس‌ها" }
     ko { copy: "복사"; paste: "붙여넣기"; photos: "사진" }
     pl { copy: "kopiuj"; paste: "wklej"; photos: "zdjęcia" }
+    th { copy: "คัดลอก"; paste: "วาง"; photos: "รูปภาพ" }
+    cs { copy: "kopírovat"; paste: "vložit"; photos: "fotky" }
+    hu { copy: "másolás"; paste: "beillesztés"; photos: "fotók" }
   }
   source kb = android.modifiers
   // The key under the finger, drawn pressed.
@@ -37,32 +44,36 @@ keybar "terminal key bar" {
 
   // Each key: what it shows, then what it sends, pressKey(...)'s names, or the modifier it latches. repeats: held, it
   // sends again and again, like a keyboard's arrows; arrow: a chevron turned that many degrees instead of the label;
-  // icon: an asset shown instead of the label. Ctrl+Insert and Shift+Insert are the clipboard keys foot, GTK and Qt all
-  // know. images: Android's photo picker, whose picks paste as their paths in Linux, which opencode and Claude Code attach.
-  let rows = [
+  // icon: an asset shown instead of the label, turned rotation degrees. Ctrl+Insert and Shift+Insert are the clipboard
+  // keys foot, GTK and Qt all know. images: Android's photo picker, whose picks paste as their paths in Linux, which
+  // opencode and Claude Code attach.
+  let two = [
     [
-      {label: "esc", key: "esc"},
-      {label: "/", key: "/"},
-      {label: "-", key: "-"},
-      {label: "home", key: "home"},
-      {label: "up", key: "up", repeats: true, arrow: 0},
-      {label: "end", key: "end"},
-      {label: "pgup", key: "pgup", repeats: true},
-      {label: str.copy, key: "ctrl+insert", icon: copyIcon},
-      {label: "|", key: "|"}
+      {label: "esc", at: 0, key: "esc"},
+      {label: "/", at: 5, key: "/"},
+      {label: "-", at: 6, key: "-"},
+      {label: "home", at: 8, key: "home"},
+      {label: "up", at: 11, key: "up", repeats: true, arrow: 0},
+      {label: "end", at: 9, key: "end"},
+      {label: "pgup", at: 14, key: "pgup", repeats: true, icon: pageIcon, pixel: "page"},
+      {label: str.copy, at: 16, key: "ctrl+insert", icon: copyIcon, pixel: "copy"},
+      {label: "|", at: 7, key: "|"}
     ],
     [
-      {label: "tab", key: "tab"},
-      {label: "ctrl", latch: "ctrl"},
-      {label: "alt", latch: "alt"},
-      {label: "left", key: "left", repeats: true, arrow: -90},
-      {label: "down", key: "down", repeats: true, arrow: 180},
-      {label: "right", key: "right", repeats: true, arrow: 90},
-      {label: "pgdn", key: "pgdn", repeats: true},
-      {label: str.paste, key: "shift+insert", icon: pasteIcon},
-      {label: str.photos, images: true, icon: photo}
+      {label: "tab", at: 1, key: "tab"},
+      {label: "ctrl", at: 2, latch: "ctrl"},
+      {label: "alt", at: 3, latch: "alt"},
+      {label: "shift", at: 4, latch: "shift", icon: shiftIcon, pixel: "shift"},
+      {label: "left", at: 10, key: "left", repeats: true, arrow: -90},
+      {label: "down", at: 12, key: "down", repeats: true, arrow: 180},
+      {label: "right", at: 13, key: "right", repeats: true, arrow: 90},
+      {label: "pgdn", at: 15, key: "pgdn", repeats: true, icon: pageIcon, pixel: "page", rotation: 180},
+      {label: str.paste, at: 17, key: "shift+insert", icon: pasteIcon, pixel: "paste"},
+      {label: str.photos, at: 18, images: true, icon: photo, pixel: "image"}
     ]
   ]
+  // A phone on its side has room for them in one row, in the order of at, and little height to spare over its keyboard.
+  let rows = (screenWidth ?? 0) >= 720 && (screenHeight ?? 999) < 500 ? [sortBy(flatten(two), k => k.at)] : two
 
   // A key that sends as the finger goes down; held with repeats, again every 50 ms after 400 ms.
   component Plain(k) {
@@ -81,9 +92,9 @@ keybar "terminal key bar" {
       }
       onRelease: down = ""
       if k.arrow != null {
-        Image { src: chevron; size: 20; rotation: k.arrow; tint: down == k.label ? background : foreground; label: k.label }
+        Image { src: pixelIcons ? "pixel:up" : chevron; size: 20; rotation: k.arrow; tint: down == k.label ? background : foreground; label: k.label }
       } else if k.icon != null {
-        Image { src: k.icon; size: 20; tint: down == k.label ? background : foreground; label: k.label }
+        Image { src: pixelIcons ? "pixel:" + k.pixel : k.icon; size: 20; rotation: k.rotation ?? 0; tint: down == k.label ? background : foreground; label: k.label }
       } else {
         Text { text: k.label; font: mono; fontSize: 14; maxLines: 1; align: center; color: down == k.label ? background : foreground }
       }
@@ -103,13 +114,14 @@ keybar "terminal key bar" {
       }
       onRelease: down = ""
       onTap: pickImages()
-      Image { src: k.icon; size: 20; tint: down == k.label ? background : foreground; label: k.label }
+      Image { src: pixelIcons ? "pixel:" + k.pixel : k.icon; size: 20; tint: down == k.label ? background : foreground; label: k.label }
     }
   }
 
-  // ctrl and alt: a tap holds them for the next key, outlined, and a long press until tapped again, filled.
+  // ctrl, alt and shift: a tap holds them for the next key, outlined, and a long press until tapped again, filled.
   component Latched(k) {
     let held = get(kb ?? {}, k.latch, "off")
+    let tint = held == "locked" ? background : held == "once" ? accent : foreground
     Box {
       fill: true
       align: center
@@ -120,7 +132,11 @@ keybar "terminal key bar" {
       onPress: haptic("light")
       onTap: latch(k.latch)
       onLongPress: latch(k.latch, "locked")
-      Text { text: k.label; font: mono; fontSize: 14; align: center; color: held == "locked" ? background : held == "once" ? accent : foreground }
+      if k.icon != null {
+        Image { src: pixelIcons ? "pixel:" + k.pixel : k.icon; size: 20; tint: tint; label: k.label }
+      } else {
+        Text { text: k.label; font: mono; fontSize: 14; align: center; color: tint }
+      }
     }
   }
 

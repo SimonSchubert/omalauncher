@@ -255,4 +255,7 @@
     <string name="store_panel_not_now">để sau</string>
     <string name="store_panel_on">✓ mở bằng: %1$s</string>
     <string name="store_panel_pick">chọn cử chỉ</string>
+    <string name="store_kind_wallpapers">hình nền động</string>
+    <string name="store_kind_wallpaper">hình nền động</string>
+    <string name="store_pick_wallpaper">chọn một hình nền động để xem nó đọc gì</string>
 </resources>

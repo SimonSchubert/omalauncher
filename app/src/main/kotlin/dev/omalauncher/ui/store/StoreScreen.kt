@@ -1,5 +1,6 @@
 package dev.omalauncher.ui.store
 
+import dev.omalauncher.ui.LocalPanelScrollEnd
 import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
 import androidx.compose.animation.core.LinearEasing
@@ -7,6 +8,7 @@ import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -31,6 +33,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
+import androidx.compose.foundation.lazy.grid.LazyGridPrefetchStrategy
 import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
@@ -41,6 +44,7 @@ import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -91,11 +95,12 @@ import dev.omalauncher.ui.BracketAction
 import dev.omalauncher.ui.CodeBlock
 import dev.omalauncher.ui.ConfirmDialog
 import dev.omalauncher.ui.ImageViewer
-import dev.omalauncher.ui.LauncherStyle
+import dev.omalauncher.theme.LauncherStyle
 import dev.omalauncher.ui.LocalPanelBack
 import dev.omalauncher.ui.Mono
 import dev.omalauncher.ui.OverlayPanel
-import dev.omalauncher.ui.Palette
+import dev.omalauncher.theme.Palette
+import dev.omalauncher.ui.Mark
 import dev.omalauncher.ui.PanelGap
 import dev.omalauncher.ui.PanelPadding
 import dev.omalauncher.ui.ReadingWidth
@@ -130,13 +135,14 @@ fun StoreScreen(
     val scope = rememberCoroutineScope()
     var open by remember { mutableStateOf<Pair<OwlKind, String>?>(null) }
     var message by remember { mutableStateOf<StoreMessage?>(null) }
-    var viewing by remember { mutableStateOf<ImageBitmap?>(null) }
+    var viewing by remember { mutableStateOf<Viewed?>(null) }
     var placing by remember { mutableStateOf<CatalogEntry?>(null) }
     val filters =
         remember {
             OwlKind.entries.associateWith { StoreFilter() }.also { if (initialKind == OwlKind.Face) it.getValue(OwlKind.Widget).tab = FULL_SCREEN }
         }
     val filter = filters.getValue(kind)
+    val shelf = remember(market, faces, filter) { Shelf(market, faces, filter) }
     LaunchedEffect(kind) { for (m in shelves) launch { m.refresh() } }
     val detail = open?.let { (k, id) -> shelves.firstOrNull { it.kind == k }?.let { m -> m.entries.firstOrNull { it.id == id }?.let { Listed(m, it) } } }
     val back = {
@@ -150,6 +156,7 @@ fun StoreScreen(
             alone?.e?.name ?: stringResource(storeTitle(kind)),
             onDismiss,
             onBack = if (alone != null) back else LocalPanelBack.current,
+            scrollsUnderBars = true,
             actions = {
                 if (alone == null) {
                     StoreSwitch(kind) {
@@ -163,7 +170,7 @@ fun StoreScreen(
         ) {
             BoxWithConstraints {
                 val paneWidth = (maxWidth * 0.42f).coerceIn(340.dp, 520.dp)
-                val picked = if (wide) detail ?: shownEntries(market, faces, filter).firstOrNull() else detail
+                val picked = if (wide) detail ?: shelf.first else detail
                 val select = { l: Listed ->
                     open = l.market.kind to l.e.id
                     message = null
@@ -180,7 +187,7 @@ fun StoreScreen(
                         message = message,
                         ratings = ratingsOf(l),
                         modifier = modifier,
-                        onView = { viewing = it },
+                        onView = { image, whole -> viewing = Viewed(image, whole) },
                         onOpen = { market.installedVersion(e)?.let { onOpenApp(it.file) } },
                         gestures = gestures?.takeIf { market.kind == OwlKind.Panel },
                         onPlace = { placing = e },
@@ -207,7 +214,7 @@ fun StoreScreen(
                     )
                 }
                 val list = @Composable { modifier: Modifier ->
-                    StoreList(engine, market, faces, agents, page, theme, filter, ratingsOf, if (wide) picked?.key else null, modifier, select, onDismiss, onOpenApp)
+                    StoreList(engine, market, faces, agents, page, theme, filter, shelf, ratingsOf, if (wide) picked?.key else null, modifier, select, onDismiss, onOpenApp)
                 }
                 when {
                     wide ->
@@ -233,7 +240,8 @@ fun StoreScreen(
         }
         viewing?.let {
             BackHandler { viewing = null }
-            ImageViewer(it, title = null) { viewing = null }
+            val whole by produceState(it.image, it) { it.whole?.invoke()?.let { b -> value = b } }
+            ImageViewer(whole, title = null) { viewing = null }
         }
         val placed = placing?.let { e -> engine.panelMarket.installedVersion(e)?.file?.let { e to it } }
         if (placed != null && gestures != null) PanelGestureDialog(engine, gestures, placed.first.name, placed.second) { placing = null }
@@ -311,10 +319,22 @@ private fun StoreSwitch(
     }
 }
 
+@OptIn(ExperimentalFoundationApi::class)
 private class StoreFilter {
     var query by mutableStateOf("")
     var tab by mutableStateOf(ALL)
-    val grid = LazyGridState()
+    val grid = LazyGridState(prefetchStrategy = LazyGridPrefetchStrategy())
+}
+
+private class Shelf(
+    market: Market,
+    faces: Market?,
+    filter: StoreFilter,
+) {
+    val installedKeys by derivedStateOf { listed(market, faces).filter { it.market.installedVersion(it.e) != null }.mapTo(HashSet()) { it.key } }
+    val updates by derivedStateOf { listed(market, faces).count { it.market.hasUpdate(it.e) } }
+    val shown by derivedStateOf { shownEntries(market, faces, filter) { it.key in installedKeys } }
+    val first by derivedStateOf { shown.firstOrNull() }
 }
 
 private data class Listed(
@@ -333,6 +353,7 @@ private fun StoreList(
     page: Int,
     theme: String?,
     filter: StoreFilter,
+    shelf: Shelf,
     ratingsOf: (Listed) -> Map<String, Double>,
     selected: String?,
     modifier: Modifier,
@@ -347,7 +368,9 @@ private fun StoreList(
     val keyboard = LocalSoftwareKeyboardController.current
     Column(modifier) {
         val all = listed(market, faces)
-        val installed = all.filter { it.market.installedVersion(it.e) != null }
+        val installedKeys = shelf.installedKeys
+        val updates = shelf.updates
+        val installed = all.filter { it.key in installedKeys }
         val tabs =
             buildList {
                 add(ALL to if (apps) market.entries.size - installed.size else market.entries.size)
@@ -363,10 +386,9 @@ private fun StoreList(
             }
         val q = filter.query.trim().lowercase()
         val featuring = apps && filter.tab == ALL && q.isEmpty()
-        val notInstalled = { l: Listed -> l.market.installedVersion(l.e) == null }
+        val notInstalled = { l: Listed -> l.key !in installedKeys }
         val featured = if (featuring) all.filter { it.e.supported && notInstalled(it) }.take(FEATURED) else emptyList()
-        val shown = shownEntries(market, faces, filter).filter { !featuring || notInstalled(it) } - featured.toSet()
-        val updates = installed.count { it.market.hasUpdate(it.e) }
+        val shown = shelf.shown.filter { !featuring || notInstalled(it) } - featured.toSet()
         val loading = market.loading || faces?.loading == true
         val error = market.error ?: faces?.error
 
@@ -383,6 +405,7 @@ private fun StoreList(
             columns = GridCells.Adaptive(if (apps) AppRowMinWidth else 150.dp),
             modifier = Modifier.fillMaxSize(),
             state = filter.grid,
+            contentPadding = LocalPanelScrollEnd.current,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
@@ -474,15 +497,17 @@ private fun shownEntries(
     market: Market,
     faces: Market?,
     filter: StoreFilter,
+    isInstalled: (Listed) -> Boolean,
 ): List<Listed> {
     val q = filter.query.trim().lowercase()
     // The store repo sets the catalog's order in order.txt.
     return listed(market, faces)
-        .filter { (m, e) ->
+        .filter { l ->
+            val (m, e) = l
             when (filter.tab) {
                 ALL -> m === market || q.isNotEmpty()
                 NEW -> e.new
-                INSTALLED -> m.installedVersion(e) != null
+                INSTALLED -> isInstalled(l)
                 FULL_SCREEN -> m === faces
                 OTHER -> m === market && e.category == null
                 else -> m === market && e.category == filter.tab
@@ -517,6 +542,7 @@ private fun kindPlural(kind: OwlKind) =
         OwlKind.Panel -> R.string.store_kind_panels
         OwlKind.Keybar -> R.string.store_kind_keybars
         OwlKind.Strip -> R.string.store_kind_strips
+        OwlKind.Wallpaper -> R.string.store_kind_wallpapers
     }
 
 @StringRes
@@ -528,6 +554,7 @@ internal fun kindName(kind: OwlKind) =
         OwlKind.Panel -> R.string.store_kind_panel
         OwlKind.Keybar -> R.string.store_kind_keybar
         OwlKind.Strip -> R.string.store_kind_strip
+        OwlKind.Wallpaper -> R.string.store_kind_wallpaper
     }
 
 @StringRes
@@ -539,6 +566,7 @@ private fun pickText(kind: OwlKind) =
         OwlKind.Panel -> R.string.store_pick_panel
         OwlKind.Keybar -> R.string.store_pick_keybar
         OwlKind.Strip -> R.string.store_pick_strip
+        OwlKind.Wallpaper -> R.string.store_pick_wallpaper
     }
 
 @Composable
@@ -917,13 +945,9 @@ private fun Stars(stars: Double) =
             for (i in 1..5) {
                 val fill = (stars - (i - 1)).coerceIn(0.0, 1.0).toFloat()
                 Box {
-                    BasicText("★", style = Mono.copy(color = Palette.muted.copy(alpha = 0.4f), fontSize = TextSize.Body))
+                    Mark("★", "star", Palette.muted.copy(alpha = 0.4f))
                     if (fill > 0f) {
-                        BasicText(
-                            "★",
-                            Modifier.drawWithContent { clipRect(right = size.width * fill) { this@drawWithContent.drawContent() } },
-                            style = Mono.copy(color = Palette.accent, fontSize = TextSize.Body),
-                        )
+                        Mark("★", "star", Palette.accent, Modifier.drawWithContent { clipRect(right = size.width * fill) { this@drawWithContent.drawContent() } })
                     }
                 }
             }
@@ -931,20 +955,26 @@ private fun Stars(stars: Double) =
         BasicText(starsText(stars), style = Mono.copy(color = Palette.foreground, fontSize = TextSize.Small))
     }
 
+private class Viewed(
+    val image: ImageBitmap,
+    val whole: (suspend () -> ImageBitmap?)?,
+)
+
 @Composable
 private fun Screens(
     market: Market,
     preview: ImageBitmap?,
     screens: List<String>,
-    onView: (ImageBitmap) -> Unit,
+    onView: (ImageBitmap, (suspend () -> ImageBitmap?)?) -> Unit,
 ) = BoxWithConstraints(Modifier.fillMaxWidth()) {
     val most = maxWidth * 0.8f
+    val shotHeight = with(LocalDensity.current) { ScreenHeight.roundToPx() }
     LazyRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
         val placeholder = preview?.let { it.width.toFloat() / it.height } ?: PHONE_RATIO
-        item(key = "preview") { Shot(preview, most, placeholder, onView) }
+        item(key = "preview") { Shot(preview, most, placeholder) { onView(it, null) } }
         items(screens, key = { it }) { path ->
-            val img by produceState(market.decodedImage(path), path) { if (value == null) value = market.image(path) }
-            Shot(img, most, placeholder, onView)
+            val img by produceState(market.decodedImage(path, shotHeight), path, shotHeight) { if (value == null) value = market.image(path, shotHeight) }
+            Shot(img, most, placeholder) { onView(it) { market.image(path) } }
         }
     }
 }
@@ -976,7 +1006,7 @@ private fun Detail(
     message: StoreMessage?,
     ratings: Map<String, Double>,
     modifier: Modifier,
-    onView: (ImageBitmap) -> Unit,
+    onView: (ImageBitmap, (suspend () -> ImageBitmap?)?) -> Unit,
     onOpen: () -> Unit,
     gestures: Gestures?,
     onPlace: () -> Unit,
@@ -988,7 +1018,7 @@ private fun Detail(
     val update = market.hasUpdate(e)
     val preview = rememberPreview(market, e, theme)
     val busy = market.busy[e.id]
-    Column(modifier.fillMaxSize().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    Column(modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(LocalPanelScrollEnd.current), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         val appPage = market.kind == OwlKind.App
         val screens = e.screensFor(theme)
         val shots = @Composable {
@@ -998,7 +1028,7 @@ private fun Detail(
                 preview?.let {
                     val ratio = it.width.toFloat() / it.height
                     Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-                        val tap = if (market.kind == OwlKind.Widget) Modifier else Modifier.clickable { onView(it) }
+                        val tap = if (market.kind == OwlKind.Widget) Modifier else Modifier.clickable { onView(it, null) }
                         Image(it, null, Modifier.widthIn(max = ScreenHeight * ratio).fillMaxWidth().aspectRatio(ratio).then(tap), contentScale = ContentScale.Fit)
                     }
                 }
@@ -1061,7 +1091,7 @@ private fun Detail(
                     when (market.kind) {
                         OwlKind.Widget -> stringResource(R.string.store_add_to_page, page)
                         OwlKind.Face -> stringResource(R.string.store_add_as_face)
-                        OwlKind.App, OwlKind.Panel, OwlKind.Keybar, OwlKind.Strip -> stringResource(R.string.store_install)
+                        OwlKind.App, OwlKind.Panel, OwlKind.Keybar, OwlKind.Strip, OwlKind.Wallpaper -> stringResource(R.string.store_install)
                     },
                     Palette.accent,
                     Modifier.passesKeys(),
@@ -1127,7 +1157,7 @@ internal fun AddedMark(kind: OwlKind) =
             OwlKind.Face -> stringResource(R.string.store_added_face)
             OwlKind.App -> stringResource(R.string.store_added_app)
             OwlKind.Panel -> stringResource(R.string.store_added_panel)
-            OwlKind.Keybar, OwlKind.Strip -> stringResource(R.string.store_added_keybar)
+            OwlKind.Keybar, OwlKind.Strip, OwlKind.Wallpaper -> stringResource(R.string.store_added_keybar)
         },
         style = Mono.copy(color = Palette.green),
     )

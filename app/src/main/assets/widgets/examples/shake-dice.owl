@@ -1,0 +1,30 @@
+widget "shake dice" {
+  size: 3x2
+  minSize: 2x2
+
+  meta { owl: 33; description: "Two dice: shake the phone, or tap them, to roll."; version: "1.0"; license: "MIT"; category: "games" }
+
+  // How the phone is moved, read on the phone while the tile shows. No permission.
+  source a = android.acceleration
+
+  state d1 = random(1, 6)
+  state d2 = random(1, 6)
+
+  // shakes counts up once for each shake. Watch it alone: `on a` would run with every reading, many times a second,
+  // more than a trigger may. A jolt in force or x itself is read in `every frame`.
+  on a.shakes {
+    d1 = random(1, 6)
+    d2 = random(1, 6)
+    haptic()
+  }
+
+  Row {
+    gap: 12
+    justify: center
+    fill: true
+    onTap: { d1 = random(1, 6); d2 = random(1, 6) }
+    for d in [d1, d2] {
+      Text { text: ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"][d - 1]; fontSize: 64 }
+    }
+  }
+}
