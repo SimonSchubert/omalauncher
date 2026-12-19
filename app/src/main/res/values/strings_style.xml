@@ -229,4 +229,6 @@
     <string name="style_launcher_icons">launcher icons</string>
     <string name="style_icons_smooth">smooth</string>
     <string name="style_icons_pixel">pixel</string>
+    <!-- The page home opens on; the options are page numbers. -->
+    <string name="style_home_page">opens on page</string>
 </resources>

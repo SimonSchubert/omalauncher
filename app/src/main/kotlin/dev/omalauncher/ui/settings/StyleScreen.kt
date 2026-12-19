@@ -139,6 +139,7 @@ import dev.omalauncher.ui.home.TileLabel
 import dev.omalauncher.apps.familiarApps
 import dev.omalauncher.apps.icons
 import dev.omalauncher.apps.initials
+import dev.omalauncher.ui.home.homePageIn
 import dev.omalauncher.ui.home.showsLabel
 import dev.omalauncher.ui.home.tileFrame
 import dev.omalauncher.ui.home.tileIconSize
@@ -183,6 +184,7 @@ fun StyleScreen(
             item { Flag(R.string.style_home_apps, R.string.style_boxed, R.string.style_icon_only, style, Style.APP_TILES) }
             item { Flag(R.string.style_recent_apps, R.string.style_shown, R.string.style_hidden, style, Style.RECENT_APPS) }
             if (style.style[Style.RECENT_APPS]) item { BarFileOption(runtime, onAgent, STRIP_TEXTS) }
+            item { HomePageOption(runtime.widgets, style) }
             item { Flag(R.string.style_empty_page_left, R.string.style_shown, R.string.style_hidden, style, Style.EMPTY_PAGE_LEFT) }
             item { Flag(R.string.style_empty_page_right, R.string.style_shown, R.string.style_hidden, style, Style.EMPTY_PAGE_RIGHT) }
             item { Flag(R.string.style_parallax, R.string.style_on, R.string.style_off, style, Style.PARALLAX) }
@@ -934,6 +936,20 @@ private fun CountOption(
 ) {
     val counts = setting.range.toList()
     StyleOption(label, counts.map(Int::toString), counts.indexOf(style.style[setting])) { i -> style.update { it.with(setting, counts[i]) } }
+}
+
+@Composable
+private fun HomePageOption(
+    engine: WidgetEngine,
+    style: StyleStore,
+) {
+    val pages = engine.pages
+    val numbers = engine.numbersOf(pages)
+    val home = homePageIn(pages, style.style[Style.HOME_PAGE])
+    StyleOption(R.string.style_home_page, numbers.map(Int::toString), pages.indexOf(home)) { i ->
+        engine.arrangePages(pages)
+        style.update { it.with(Style.HOME_PAGE, numbers[i]) }
+    }
 }
 
 @Composable
