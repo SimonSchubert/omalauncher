@@ -104,8 +104,13 @@ import androidx.compose.ui.input.pointer.positionChanged
 import androidx.compose.ui.input.pointer.util.VelocityTracker
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.layout
+import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.modifier.modifierLocalConsumer
+import androidx.compose.ui.modifier.modifierLocalOf
+import androidx.compose.ui.modifier.modifierLocalProvider
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
@@ -267,6 +272,26 @@ class LongPressClaim {
 }
 
 val LocalLongPressClaim = staticCompositionLocalOf<LongPressClaim?> { null }
+
+private class LongPressTarget(
+    val run: (Offset) -> Unit,
+) {
+    var coordinates: LayoutCoordinates? = null
+
+    fun runFrom(
+        child: LayoutCoordinates?,
+        at: Offset,
+    ) {
+        val own = coordinates?.takeIf { it.isAttached } ?: return
+        if (child?.isAttached == true) run(own.localPositionOf(child, at))
+    }
+}
+
+private class PlacedAt {
+    var coordinates: LayoutCoordinates? = null
+}
+
+private val ParentLongPress = modifierLocalOf<LongPressTarget?> { null }
 
 internal val WidgetMono get() = Mono.copy(fontSize = WIDGET_TEXT_SIZE, textAlign = TextAlign.Unspecified)
 
@@ -1008,24 +1033,38 @@ private fun handlers(
     val haptics = LocalHapticFeedback.current
     val claim = LocalLongPressClaim.current
     if (tap != null || long != null) {
+        var parentTarget by remember { mutableStateOf<LongPressTarget?>(null) }
+        val placed = remember { PlacedAt() }
+        val hold: ((Offset) -> Unit)? =
+            if (long != null) {
+                { o -> fire(long, o.x, o.y) }
+            } else {
+                parentTarget?.let { target -> { o -> target.runFrom(placed.coordinates, o) } }
+            }
+        if (long != null) {
+            val target = remember(el, p.env, density) { LongPressTarget { o -> fire(long, o.x, o.y) } }
+            m = m.modifierLocalProvider(ParentLongPress) { target }.onPlaced { target.coordinates = it }
+        } else {
+            m = m.modifierLocalConsumer { parentTarget = ParentLongPress.current }.onPlaced { placed.coordinates = it }
+        }
         val presses = remember { MutableInteractionSource() }
         val ripple = LocalRipple.current && p.observe("ripple")?.truthy != false
         if (ripple) m = m.ripple(presses, p.float("radius", if (el.kind == "Button" || p.has("border")) 8f * LauncherStyle.cornerScale else 0f))
         m =
-            m.pointerInput(el, p.env, long != null, ripple) {
+            m.pointerInput(el, p.env, long != null, parentTarget, ripple) {
                 detectTapGestures(
                     onPress = { o -> if (ripple) press(presses, o) },
                     onLongPress =
-                        long?.let { a ->
+                        hold?.let { run ->
                             { o ->
                                 claim?.claim()
                                 haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-                                fire(a, o.x, o.y)
+                                run(o)
                             }
                         },
                     onTap = tap?.let { a -> { o -> fire(a, o.x, o.y) } },
                 )
-            }.then(keyFocus(p, tap, long) { a, x, y -> fire(a, x, y) })
+            }.then(keyFocus(p, tap, hold) { a, x, y -> fire(a, x, y) })
     }
     el.handlers["onDrag"]?.let { a ->
         val end = el.handlers["onDragEnd"]
@@ -1188,7 +1227,7 @@ private fun keyPressed(
 private fun keyFocus(
     p: Props,
     tap: Action?,
-    long: Action?,
+    hold: ((Offset) -> Unit)?,
     fire: (Action, Float, Float) -> Unit,
 ): Modifier {
     val haptics = LocalHapticFeedback.current
@@ -1201,11 +1240,11 @@ private fun keyFocus(
         .keyActivated(
             onTap = tap?.let { { at(it) } },
             onLongPress =
-                long?.let {
+                hold?.let { run ->
                     {
                         claim?.claim()
                         haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-                        at(it)
+                        run(Offset(bounds.value.width / 2f, bounds.value.height / 2f))
                     }
                 },
             ring = true,
