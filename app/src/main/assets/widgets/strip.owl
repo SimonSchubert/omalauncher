@@ -3,37 +3,102 @@ strip "recent apps" {
   // to change: ask your agent to edit it, to pin apps, make the icons bigger or leave some apps out. .stock-strip.owl next
   // to it is this file as the launcher ships it, kept up to date: compare the two to see what changed in a newer
   // launcher. If this file is gone or doesn't compile, the stock strip shows instead.
-  meta { description: "The strip of recent apps above the prompt bar on home, with each app's long-press menu"; version: "1.3"; license: "MIT"; category: "system"; owl: 27 }
+  //
+  // Pinned apps: long-press one and pick "pin to strip", up to five. They stay first in the order you pinned them, in a
+  // part of the strip that doesn't scroll, so they stay in sight while the recent apps scroll past them. Long-press a
+  // pinned app and use the arrows in its menu to move it one place among the pinned apps: it can change places with
+  // another pinned app, never with a recent one. Pinned apps show a few tones darker than the recent ones. A pinned
+  // app shows even after it falls off the recent list, and
+  // unpinning brings it back among the recent ones. The pins persist across restarts and sync with connected devices
+  // like any other persisted state. A sideways swipe anywhere on the strip, over the pinned apps too, moves the recent
+  // apps the same way, following the finger, and a flick carries them on for a moment, slowing down to a stop at their
+  // end; touching them while they glide stops them where the finger lands.
+  //
+  // Hiding: long-press a recent app (not a pinned one) and pick "hide from strip" and it never shows there again. The
+  // same menu's "hidden apps" lists them, and "show" puts one back among the recent ones. Hidden keys persist like the
+  // pins. With every app hidden and none pinned, the strip keeps a small count to open that list from, so the last one
+  // hidden can always be brought back.
+  meta { description: "The strip of recent apps above the prompt bar on home, with up to five apps pinned in place, apps hidden from it, and each app's long-press menu"; version: "1.4"; license: "MIT"; category: "system"; owl: 27 }
   // The long-press menu's entries, by appAction's words, in the phone's language where it has a set.
   strings {
-    en { pin: "add to home"; info: "app info"; uninstall: "uninstall"; remove: "remove"; edit: "edit"; voice: "edit by voice"; share: "share" }
-    id { pin: "tambah ke layar utama"; info: "info aplikasi"; uninstall: "uninstal"; remove: "hapus"; edit: "edit"; voice: "edit dengan suara"; share: "bagikan" }
-    es { pin: "agregar a inicio"; info: "info de la app"; uninstall: "desinstalar"; remove: "quitar"; edit: "editar"; voice: "editar por voz"; share: "compartir" }
-    pt { pin: "adicionar à tela inicial"; info: "informações do app"; uninstall: "desinstalar"; remove: "remover"; edit: "editar"; voice: "editar por voz"; share: "compartilhar" }
-    de { pin: "zum startbildschirm hinzufügen"; info: "app-info"; uninstall: "deinstallieren"; remove: "entfernen"; edit: "bearbeiten"; voice: "per sprache bearbeiten"; share: "teilen" }
-    zh { pin: "添加到主屏幕"; info: "应用信息"; uninstall: "卸载"; remove: "移除"; edit: "编辑"; voice: "语音编辑"; share: "分享" }
-    zht { pin: "加到主畫面"; info: "應用程式資訊"; uninstall: "解除安裝"; remove: "移除"; edit: "編輯"; voice: "語音編輯"; share: "分享" }
-    ru { pin: "добавить на главный экран"; info: "о приложении"; uninstall: "удалить"; remove: "убрать"; edit: "изменить"; voice: "изменить голосом"; share: "поделиться" }
-    ja { pin: "ホームに追加"; info: "アプリ情報"; uninstall: "アンインストール"; remove: "削除"; edit: "編集"; voice: "音声で編集"; share: "共有" }
-    uk { pin: "додати на головний екран"; info: "про додаток"; uninstall: "видалити"; remove: "прибрати"; edit: "змінити"; voice: "змінити голосом"; share: "поділитися" }
-    fr { pin: "ajouter à l’accueil"; info: "infos sur l’appli"; uninstall: "désinstaller"; remove: "retirer"; edit: "modifier"; voice: "modifier à la voix"; share: "partager" }
-    tr { pin: "ana ekrana ekle"; info: "uygulama bilgileri"; uninstall: "yüklemeyi kaldır"; remove: "kaldır"; edit: "düzenle"; voice: "sesle düzenle"; share: "paylaş" }
-    it { pin: "aggiungi alla schermata home"; info: "informazioni app"; uninstall: "disinstalla"; remove: "rimuovi"; edit: "modifica"; voice: "modifica con la voce"; share: "condividi" }
-    vi { pin: "thêm vào màn hình chính"; info: "thông tin ứng dụng"; uninstall: "gỡ cài đặt"; remove: "gỡ"; edit: "chỉnh sửa"; voice: "chỉnh sửa bằng giọng nói"; share: "chia sẻ" }
-    ar { pin: "إضافة إلى الشاشة الرئيسية"; info: "معلومات التطبيق"; uninstall: "إلغاء التثبيت"; remove: "إزالة"; edit: "تعديل"; voice: "تعديل بالصوت"; share: "مشاركة" }
-    fa { pin: "افزودن به صفحه اصلی"; info: "اطلاعات برنامه"; uninstall: "حذف نصب"; remove: "برداشتن"; edit: "ویرایش"; voice: "ویرایش با صدا"; share: "هم‌رسانی" }
-    ko { pin: "홈 화면에 추가"; info: "앱 정보"; uninstall: "제거"; remove: "삭제"; edit: "수정"; voice: "음성으로 수정"; share: "공유" }
-    pl { pin: "dodaj do ekranu głównego"; info: "informacje o aplikacji"; uninstall: "odinstaluj"; remove: "usuń"; edit: "edytuj"; voice: "edytuj głosem"; share: "udostępnij" }
-    th { pin: "เพิ่มลงในหน้าจอหลัก"; info: "ข้อมูลแอป"; uninstall: "ถอนการติดตั้ง"; remove: "นำออก"; edit: "แก้ไข"; voice: "แก้ไขด้วยเสียง"; share: "แชร์" }
-    cs { pin: "přidat na plochu"; info: "informace o aplikaci"; uninstall: "odinstalovat"; remove: "odebrat"; edit: "upravit"; voice: "upravit hlasem"; share: "sdílet" }
-    hu { pin: "kezdőképernyőre"; info: "alkalmazásinfó"; uninstall: "eltávolítás"; remove: "eltávolítás"; edit: "szerkesztés"; voice: "szerkesztés hanggal"; share: "megosztás" }
+    en { pin: "add to home"; info: "app info"; uninstall: "uninstall"; remove: "remove"; edit: "edit"; voice: "edit by voice"; share: "share"; keep: "pin to strip"; unkeep: "unpin from strip"; full: "5 pinned at most"; hide: "hide from strip"; hidden: "hidden apps"; hiddenShort: "hidden"; show: "show"; back: "back"; none: "nothing hidden" }
+    id { pin: "tambah ke layar utama"; info: "info aplikasi"; uninstall: "uninstal"; remove: "hapus"; edit: "edit"; voice: "edit dengan suara"; share: "bagikan"; keep: "sematkan di strip"; unkeep: "lepas dari strip"; full: "paling banyak 5 disematkan"; hide: "sembunyikan dari strip"; hidden: "aplikasi tersembunyi"; hiddenShort: "tersembunyi"; show: "tampilkan"; back: "kembali"; none: "tidak ada yang disembunyikan" }
+    es { pin: "agregar a inicio"; info: "info de la app"; uninstall: "desinstalar"; remove: "quitar"; edit: "editar"; voice: "editar por voz"; share: "compartir"; keep: "fijar en la barra"; unkeep: "quitar de la barra"; full: "máximo 5 fijadas"; hide: "ocultar de la barra"; hidden: "apps ocultas"; hiddenShort: "ocultas"; show: "mostrar"; back: "atrás"; none: "nada oculto" }
+    pt { pin: "adicionar à tela inicial"; info: "informações do app"; uninstall: "desinstalar"; remove: "remover"; edit: "editar"; voice: "editar por voz"; share: "compartilhar"; keep: "fixar na barra"; unkeep: "desafixar da barra"; full: "no máximo 5 fixados"; hide: "ocultar da barra"; hidden: "apps ocultos"; hiddenShort: "ocultos"; show: "mostrar"; back: "voltar"; none: "nada oculto" }
+    de { pin: "zum startbildschirm hinzufügen"; info: "app-info"; uninstall: "deinstallieren"; remove: "entfernen"; edit: "bearbeiten"; voice: "per sprache bearbeiten"; share: "teilen"; keep: "in der leiste anheften"; unkeep: "von der leiste lösen"; full: "höchstens 5 angeheftet"; hide: "aus der leiste ausblenden"; hidden: "ausgeblendete apps"; hiddenShort: "ausgeblendet"; show: "anzeigen"; back: "zurück"; none: "nichts ausgeblendet" }
+    zh { pin: "添加到主屏幕"; info: "应用信息"; uninstall: "卸载"; remove: "移除"; edit: "编辑"; voice: "语音编辑"; share: "分享"; keep: "固定到栏"; unkeep: "取消固定"; full: "最多固定 5 个"; hide: "从栏中隐藏"; hidden: "已隐藏的应用"; hiddenShort: "已隐藏"; show: "显示"; back: "返回"; none: "没有隐藏的应用" }
+    zht { pin: "加到主畫面"; info: "應用程式資訊"; uninstall: "解除安裝"; remove: "移除"; edit: "編輯"; voice: "語音編輯"; share: "分享"; keep: "釘選到欄"; unkeep: "從欄取消釘選"; full: "最多釘選 5 個"; hide: "從欄中隱藏"; hidden: "隱藏的應用程式"; hiddenShort: "已隱藏"; show: "顯示"; back: "返回"; none: "沒有隱藏的項目" }
+    ru { pin: "добавить на главный экран"; info: "о приложении"; uninstall: "удалить"; remove: "убрать"; edit: "изменить"; voice: "изменить голосом"; share: "поделиться"; keep: "закрепить в панели"; unkeep: "открепить от панели"; full: "закреплено 5, больше нельзя"; hide: "скрыть из панели"; hidden: "скрытые приложения"; hiddenShort: "скрыто"; show: "показать"; back: "назад"; none: "ничего не скрыто" }
+    ja { pin: "ホームに追加"; info: "アプリ情報"; uninstall: "アンインストール"; remove: "削除"; edit: "編集"; voice: "音声で編集"; share: "共有"; keep: "バーに固定"; unkeep: "固定を解除"; full: "固定は最大5個"; hide: "バーから隠す"; hidden: "非表示のアプリ"; hiddenShort: "非表示"; show: "表示"; back: "戻る"; none: "非表示はありません" }
+    uk { pin: "додати на головний екран"; info: "про додаток"; uninstall: "видалити"; remove: "прибрати"; edit: "змінити"; voice: "змінити голосом"; share: "поділитися"; keep: "закріпити в панелі"; unkeep: "відкріпити від панелі"; full: "закріплено 5, більше не можна"; hide: "сховати з панелі"; hidden: "приховані додатки"; hiddenShort: "приховано"; show: "показати"; back: "назад"; none: "нічого не приховано" }
+    fr { pin: "ajouter à l’accueil"; info: "infos sur l’appli"; uninstall: "désinstaller"; remove: "retirer"; edit: "modifier"; voice: "modifier à la voix"; share: "partager"; keep: "épingler à la barre"; unkeep: "détacher de la barre"; full: "5 épinglées au maximum"; hide: "masquer de la barre"; hidden: "applis masquées"; hiddenShort: "masquées"; show: "afficher"; back: "retour"; none: "rien de masqué" }
+    tr { pin: "ana ekrana ekle"; info: "uygulama bilgileri"; uninstall: "yüklemeyi kaldır"; remove: "kaldır"; edit: "düzenle"; voice: "sesle düzenle"; share: "paylaş"; keep: "şeride sabitle"; unkeep: "şeritten çöz"; full: "en fazla 5 sabitlenir"; hide: "şeritten gizle"; hidden: "gizli uygulamalar"; hiddenShort: "gizli"; show: "göster"; back: "geri"; none: "gizli uygulama yok" }
+    it { pin: "aggiungi alla schermata home"; info: "informazioni app"; uninstall: "disinstalla"; remove: "rimuovi"; edit: "modifica"; voice: "modifica con la voce"; share: "condividi"; keep: "fissa nella barra"; unkeep: "togli dalla barra"; full: "al massimo 5 fissate"; hide: "nascondi dalla barra"; hidden: "app nascoste"; hiddenShort: "nascoste"; show: "mostra"; back: "indietro"; none: "niente nascosto" }
+    vi { pin: "thêm vào màn hình chính"; info: "thông tin ứng dụng"; uninstall: "gỡ cài đặt"; remove: "gỡ"; edit: "chỉnh sửa"; voice: "chỉnh sửa bằng giọng nói"; share: "chia sẻ"; keep: "ghim vào thanh"; unkeep: "bỏ ghim khỏi thanh"; full: "ghim tối đa 5 ứng dụng"; hide: "ẩn khỏi thanh"; hidden: "ứng dụng đã ẩn"; hiddenShort: "đã ẩn"; show: "hiện"; back: "quay lại"; none: "không có gì bị ẩn" }
+    ar { pin: "إضافة إلى الشاشة الرئيسية"; info: "معلومات التطبيق"; uninstall: "إلغاء التثبيت"; remove: "إزالة"; edit: "تعديل"; voice: "تعديل بالصوت"; share: "مشاركة"; keep: "تثبيت في الشريط"; unkeep: "إلغاء التثبيت من الشريط"; full: "الحد الأقصى 5 مثبتة"; hide: "إخفاء من الشريط"; hidden: "التطبيقات المخفية"; hiddenShort: "مخفي"; show: "إظهار"; back: "رجوع"; none: "لا شيء مخفي" }
+    fa { pin: "افزودن به صفحه اصلی"; info: "اطلاعات برنامه"; uninstall: "حذف نصب"; remove: "برداشتن"; edit: "ویرایش"; voice: "ویرایش با صدا"; share: "هم‌رسانی"; keep: "سنجاق به نوار"; unkeep: "برداشتن سنجاق از نوار"; full: "حداکثر 5 سنجاق"; hide: "پنهان کردن از نوار"; hidden: "برنامه‌های پنهان"; hiddenShort: "پنهان"; show: "نمایش"; back: "بازگشت"; none: "چیزی پنهان نیست" }
+    ko { pin: "홈 화면에 추가"; info: "앱 정보"; uninstall: "제거"; remove: "삭제"; edit: "수정"; voice: "음성으로 수정"; share: "공유"; keep: "바에 고정"; unkeep: "바에서 고정 해제"; full: "최대 5개까지 고정"; hide: "바에서 숨기기"; hidden: "숨긴 앱"; hiddenShort: "숨김"; show: "표시"; back: "뒤로"; none: "숨긴 항목 없음" }
+    pl { pin: "dodaj do ekranu głównego"; info: "informacje o aplikacji"; uninstall: "odinstaluj"; remove: "usuń"; edit: "edytuj"; voice: "edytuj głosem"; share: "udostępnij"; keep: "przypnij do paska"; unkeep: "odepnij od paska"; full: "można przypiąć najwyżej 5"; hide: "ukryj z paska"; hidden: "ukryte aplikacje"; hiddenShort: "ukryte"; show: "pokaż"; back: "wstecz"; none: "nic nie ukryto" }
+    th { pin: "เพิ่มลงในหน้าจอหลัก"; info: "ข้อมูลแอป"; uninstall: "ถอนการติดตั้ง"; remove: "นำออก"; edit: "แก้ไข"; voice: "แก้ไขด้วยเสียง"; share: "แชร์"; keep: "ปักหมุดไว้ที่แถบ"; unkeep: "เลิกปักหมุดจากแถบ"; full: "ปักหมุดได้สูงสุด 5 รายการ"; hide: "ซ่อนจากแถบ"; hidden: "แอปที่ซ่อนอยู่"; hiddenShort: "ซ่อนอยู่"; show: "แสดง"; back: "กลับ"; none: "ไม่มีรายการที่ซ่อน" }
+    cs { pin: "přidat na plochu"; info: "informace o aplikaci"; uninstall: "odinstalovat"; remove: "odebrat"; edit: "upravit"; voice: "upravit hlasem"; share: "sdílet"; keep: "připnout na lištu"; unkeep: "odepnout z lišty"; full: "nejvýše 5 připnutých"; hide: "skrýt z lišty"; hidden: "skryté aplikace"; hiddenShort: "skryté"; show: "zobrazit"; back: "zpět"; none: "nic není skryté" }
+    hu { pin: "kezdőképernyőre"; info: "alkalmazásinfó"; uninstall: "eltávolítás"; remove: "eltávolítás"; edit: "szerkesztés"; voice: "szerkesztés hanggal"; share: "megosztás"; keep: "rögzítés a sávon"; unkeep: "rögzítés feloldása"; full: "legfeljebb 5 rögzíthető"; hide: "elrejtés a sávról"; hidden: "rejtett alkalmazások"; hiddenShort: "rejtett"; show: "megjelenítés"; back: "vissza"; none: "nincs rejtett elem" }
   }
   // The recent apps, last opened first, and how home draws its apps: vertical beside the grid in landscape, monochrome
   // silhouettes, bare icons without a tile, and the tiles' outline color.
   source s = android.strip
-  // The app whose long-press menu is open, by key, and the shortcuts it offers: null while they load.
+  // Every app, so a pinned one still shows after it falls off the recent list.
+  source d = android.drawer
+  // The app whose long-press menu is open, by key, and the shortcuts it offers: null while they load. menuView says which
+  // part of it shows: the app's own entries, or the list of hidden apps.
   state menu = ""
   state menuShortcuts = null
+  state menuView = "app"
+  // The recent apps' scroll, in dp along the strip: it's moved by a drag on the recent apps or on the pinned ones alike,
+  // so both feel the same, and it's kept in a state so the strip redraws as the finger moves.
+  state scrollX = 0
+  state scrollY = 0
+  // A flick carries on for a moment and slows down: how fast it was let go (dp a second), when it was let go, and
+  // whether it's still gliding. A drag takes it over at once (see the drag handlers below), so it never fights the finger.
+  state glidingX = false
+  state glidingY = false
+  state glideT0X = 0
+  state glideT0Y = 0
+  state glideV0X = 0
+  state glideV0Y = 0
+  // The pinned apps' keys, in the order they were pinned, kept across restarts; at most five.
+  let maxKept = 5
+  state kept = [] persist
+  // The keys of the apps hidden from the strip, kept across restarts like the pins: they never show among the recent
+  // ones until "show" in the hidden list puts one back. hiddenOpen is the empty strip's count, opened to that list.
+  state hidden = [] persist
+  state hiddenOpen = false
+  // Only apps that still exist count, so uninstalling a pinned app frees its place.
+  let liveKeys = filter(unique(kept), k => find(d.apps ?? [], a => a.key == k) != null)
+  let keptKeys = take(liveKeys, maxKept)
+  let pinned = filter(map(keptKeys, k => find(d.apps ?? [], a => a.key == k)), a => a != null)
+  // Hidden apps still installed, and only recent ones: a pinned app can't be hidden.
+  let hiddenKeys = filter(unique(hidden), k => find(d.apps ?? [], a => a.key == k) != null && indexOf(keptKeys, k) < 0)
+  let hiddenApps = filter(map(hiddenKeys, k => find(d.apps ?? [], a => a.key == k)), a => a != null)
+  let recent = filter(s.apps, a => indexOf(keptKeys, a.key) < 0 && indexOf(hiddenKeys, a.key) < 0)
+  // How far the recent apps can slide: the strip's length (the screen's, as the strip fills it but for home's outer gaps,
+  // which screenWidth and screenHeight leave out already), less its own 4 dp padding at each end, the pinned apps' room
+  // and the divider between them. The recent apps take 48 dp each. The bounds keep the last app at the strip's edge
+  // rather than letting the list slide into empty glass.
+  let stripLen = s.vertical ? (screenHeight ?? 400) : (screenWidth ?? 400)
+  let recentsRoom = max(1, stripLen - 8 - len(pinned) * 48 - (len(pinned) > 0 && len(recent) > 0 ? 1 : 0))
+  let minScroll = min(0, recentsRoom - len(recent) * 48)
+  // A flick's glide: it sets off at the speed the finger had (the list, doing 2× the finger, is let go at
+  // glideV0, itself 2× vx), then loses speed the way a sliding thing does, covering a fifth of a second of that
+  // speed in all — a flick across the strip lands a little further on, never to the far end. The steep drop to
+  // a fiftieth of the way in the first 0.8 s is the friction. Past 1.6 s nothing of it is left in sight, so it
+  // rests at its end and stops asking for frames, and a touch on the strip takes that end into scrollX.
+  let glideDist = 0.2
+  let glideTau = 0.8
+  let glideX = glidingX ? (time >= glideT0X && time - glideT0X < 1.6 ? clamp(scrollX + glideV0X * glideDist * (1 - pow(0.02, (time - glideT0X) / glideTau)), minScroll, 0) - scrollX : clamp(scrollX + glideV0X * glideDist, minScroll, 0) - scrollX) : 0
+  let glideY = glidingY ? (time >= glideT0Y && time - glideT0Y < 1.6 ? clamp(scrollY + glideV0Y * glideDist * (1 - pow(0.02, (time - glideT0Y) / glideTau)), minScroll, 0) - scrollY : clamp(scrollY + glideV0Y * glideDist, minScroll, 0) - scrollY) : 0
+  // Clamped when drawn too, so unpinning an app can't leave the list pushed past its end.
+  let scrollXOff = clamp(scrollX + glideX, minScroll, 0)
+  let scrollYOff = clamp(scrollY + glideY, minScroll, 0)
 
   // An app's icon as home draws it: its silhouette or its initials on a badge when home's apps are bare, so they read on
   // any wallpaper.
@@ -59,28 +124,201 @@ strip "recent apps" {
     }
   }
 
-  component Cell(a) {
+  // An arrow for the menu's move buttons, drawn from boxes so its lines are thick: a shaft and a two-bar head at 45
+  // degrees, pointing where dir says.
+  component Arrow(dir, c) {
+    Box {
+      size: 30
+      align: center
+      if dir == "left" || dir == "right" {
+        Box { width: 18; height: 3; radius: 1.5; background: c }
+        Box { width: 10; height: 3; radius: 1.5; background: c; rotation: 45 * (dir == "left" ? -1 : 1); offset: [5.5 * (dir == "left" ? -1 : 1), -3.5] }
+        Box { width: 10; height: 3; radius: 1.5; background: c; rotation: -45 * (dir == "left" ? -1 : 1); offset: [5.5 * (dir == "left" ? -1 : 1), 3.5] }
+      } else {
+        Box { width: 3; height: 18; radius: 1.5; background: c }
+        Box { width: 10; height: 3; radius: 1.5; background: c; rotation: dir == "up" ? 45 : -45; offset: [3.5, 5.5 * (dir == "up" ? -1 : 1)] }
+        Box { width: 10; height: 3; radius: 1.5; background: c; rotation: dir == "up" ? -45 : 45; offset: [-3.5, 5.5 * (dir == "up" ? -1 : 1)] }
+      }
+    }
+  }
+
+  // The hidden apps and the way back: "show" puts one among the recent apps again. The long-press menu's hidden view and
+  // the empty strip's count both draw this list, so it looks and works the same in both.
+  component HiddenList() {
+    if len(hiddenApps) == 0 {
+      Text { text: get(str, "none", "nothing hidden"); fontSize: 15; fill: width; padding: [12, 12]; style: muted }
+    } else {
+      Column {
+        fill: width
+        scroll: len(hiddenApps) > 7
+        height: min(320, len(hiddenApps) * 44)
+        for h in hiddenApps key h.key {
+          Row {
+            fill: width
+            height: 44
+            align: center
+            gap: 10
+            padding: [12, 0]
+            Image { src: h.icon; size: 24; tint: s.monochrome ? accent : null; label: h.label }
+            Text { text: h.name; weight: 1; maxLines: 1 }
+            Text {
+              text: get(str, "show", "show")
+              color: accent
+              onTap: {
+                hidden = filter(hidden, k => k != h.key)
+                hiddenOpen = false
+                haptic("light")
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  // Nothing visible and nothing pinned, but some hidden: the strip keeps a small count in their place, and a tap lists
+  // the hidden apps, so the last one hidden can always be brought back.
+  component HiddenButton() {
     Box {
       size: 48
       align: center
       radius: 12 * corners
-      clip: true
-      // Paused work apps show dimmed; opening one turns work apps back on.
-      opacity: a.paused ? 0.4 : 1
-      onTap: open(a.key)
-      onLongPress: {
-        haptic()
-        menuShortcuts = null
-        menu = a.key
-        menuShortcuts = shortcuts(a.key)
-      }
-      Icon { a: a }
-      Popup {
-        visible: menu == a.key && menuShortcuts != null
-        position: above
-        onDismiss: menu = ""
-        width: 200
+      onTap: hiddenOpen = true
+      Column {
+        align: center
         gap: 0
+        Text { text: "${len(hiddenApps)}"; color: accent; fontSize: 16 }
+        Text { text: get(str, "hiddenShort", "hidden"); style: muted; fontSize: 8 }
+      }
+      Popup {
+        visible: hiddenOpen
+        position: above
+        onDismiss: hiddenOpen = false
+        width: 220
+        gap: 0
+        Row {
+          fill: width
+          align: center
+          padding: [12, 10]
+          Text { text: get(str, "hidden", "hidden apps"); weight: 1; fontSize: 15; style: muted }
+        }
+        Spacer { height: 1; fill: width; background: border }
+        HiddenList { }
+      }
+    }
+  }
+
+  // The long-press menu: pin or unpin first (a pinned app's arrows move it among the pinned ones), then hide or the
+  // hidden apps, then the app's shortcuts and actions. "hidden apps" opens the list of hidden ones, where "show" puts
+  // one back among the recent apps.
+  component Menu(a, isKept) {
+    Popup {
+      visible: menu == a.key && menuShortcuts != null
+      position: above
+      onDismiss: {
+        menu = ""
+        menuView = "app"
+      }
+      width: 220
+      gap: 0
+      if menuView == "hidden" {
+        Row {
+          fill: width
+          align: center
+          padding: [12, 10]
+          Text { text: get(str, "hidden", "hidden apps"); weight: 1; fontSize: 15; style: muted }
+          Text { text: get(str, "back", "back"); color: accent; onTap: menuView = "app" }
+        }
+        Spacer { height: 1; fill: width; background: border }
+        HiddenList { }
+      } else {
+        if isKept {
+          Text {
+            text: get(str, "unkeep", "unpin from strip")
+            fontSize: 15
+            fill: width
+            padding: [12, 12]
+            onTap: {
+              menu = ""
+              kept = filter(kept, k => k != a.key)
+            }
+          }
+          // Thick arrows to move it one place among the pinned apps, muted at either end.
+          if len(keptKeys) > 1 {
+            Row {
+              fill: width
+              gap: 0
+              // Each arrow fills half the menu, a big target for a thumb.
+              Box {
+                weight: 1
+                height: 44
+                align: center
+                onTap: {
+                  let from = indexOf(keptKeys, a.key)
+                  if from > 0 {
+                    let to = from - 1
+                    let without = remove(keptKeys, from)
+                    kept = flatten([take(without, to), [a.key], drop(without, to)])
+                    haptic("light")
+                  }
+                }
+                Arrow { dir: s.vertical ? "up" : "left"; c: indexOf(keptKeys, a.key) > 0 ? accent : alpha(muted, 0.35) }
+              }
+              Box {
+                weight: 1
+                height: 44
+                align: center
+                onTap: {
+                  let from = indexOf(keptKeys, a.key)
+                  if from >= 0 && from < len(keptKeys) - 1 {
+                    let to = from + 1
+                    let without = remove(keptKeys, from)
+                    kept = flatten([take(without, to), [a.key], drop(without, to)])
+                    haptic("light")
+                  }
+                }
+                Arrow { dir: s.vertical ? "down" : "right"; c: indexOf(keptKeys, a.key) < len(keptKeys) - 1 ? accent : alpha(muted, 0.35) }
+              }
+            }
+          }
+        } else {
+          if len(keptKeys) < maxKept {
+            Text {
+              text: get(str, "keep", "pin to strip")
+              fontSize: 15
+              fill: width
+              padding: [12, 12]
+              onTap: {
+                menu = ""
+                kept = flatten([kept, [a.key]])
+              }
+            }
+          } else {
+            Text { text: get(str, "full", "5 pinned at most"); fontSize: 15; fill: width; padding: [12, 12]; style: muted }
+          }
+          // Only a recent app can hide: a pinned one stays where it's put, and unpinning brings it back among the recents.
+          Text {
+            text: get(str, "hide", "hide from strip")
+            fontSize: 15
+            fill: width
+            padding: [12, 12]
+            onTap: {
+              menu = ""
+              hidden = unique(flatten([hidden, [a.key]]))
+              haptic("light")
+            }
+          }
+        }
+        // The hidden apps and how many there are: a tap opens the list, where one goes back among the recent ones.
+        Row {
+          fill: width
+          align: center
+          padding: [12, 12]
+          onTap: menuView = "hidden"
+          Text { text: get(str, "hidden", "hidden apps"); weight: 1; fontSize: 15 }
+          Text { visible: len(hiddenApps) > 0; text: "${len(hiddenApps)}"; style: muted; fontSize: 13 }
+        }
+        Spacer { visible: len(menuShortcuts) > 0 || len(a.actions) > 0; height: 1; fill: width; background: border }
         // The app's shortcuts first, as stock launchers list them: tap to open, + to put one on home.
         for sc in menuShortcuts key sc.key {
           Row {
@@ -102,16 +340,164 @@ strip "recent apps" {
     }
   }
 
-  // Nothing opened yet: no strip, but its room stays, so home doesn't shift when the first app shows up.
-  if len(s.apps) == 0 {
-    Spacer { size: 56 }
+  // A recent app: tap to open, long-press for its menu. The list it sits in handles the swipes that scroll it.
+  component Cell(a) {
+    Box {
+      size: 48
+      align: center
+      radius: 12 * corners
+      clip: true
+      // Paused work apps show dimmed; opening one turns work apps back on.
+      opacity: a.paused ? 0.4 : 1
+      onTap: open(a.key)
+      onLongPress: {
+        haptic()
+        menuShortcuts = null
+        menuView = "app"
+        menu = a.key
+        menuShortcuts = shortcuts(a.key)
+      }
+      Icon { a: a }
+      Menu { a: a; isKept: false }
+    }
+  }
+
+  // A pinned app, laid out above the bar: long-press it and its menu's arrows move it among the pinned apps. A sideways
+  // swipe on it scrolls the recent list, the same as swiping the recent list itself.
+  component PinnedH(a) {
+    Box {
+      size: 48
+      align: center
+      radius: 12 * corners
+      clip: true
+      // The pinned ones' base is darker than the strip's glass, so their part reads as its own, set back from the rest.
+      background: alpha(#000000, 0.3)
+      opacity: a.paused ? 0.4 : 1
+      onTap: open(a.key)
+      onLongPress: {
+        haptic()
+        menuShortcuts = null
+        menuView = "app"
+        menu = a.key
+        menuShortcuts = shortcuts(a.key)
+      }
+      onPress: {
+        // A flick still running stops where the finger lands, as a list does, rather than sliding on under a
+        // press-and-hold; the drag that may follow starts from there.
+        if glidingX {
+          scrollX = clamp(scrollX + glideX, minScroll, 0)
+          glidingX = false
+        }
+      }
+      drag: horizontal
+      onDrag: {
+        if glidingX {
+          scrollX = clamp(scrollX + glideX, minScroll, 0)
+          glidingX = false
+        }
+        scrollX = clamp(scrollX + dx * 2, minScroll, 0)
+      }
+      onDragEnd: {
+        glideV0X = clamp(vx * 2, -4000, 4000)
+        glideT0X = time
+        glidingX = abs(glideV0X) > 60
+      }
+      Icon { a: a }
+      // Several tones darker than the recent ones, so the part that stays put reads as pinned, not as one more app that
+      // scrolls: the tile's own base is darker, and the icon keeps a little over half its brightness.
+      Box { fill: true; background: alpha(#000000, 0.4) }
+      Menu { a: a; isKept: true }
+    }
+  }
+
+  // A pinned app, laid out beside the grid: long-press it and its menu's arrows move it among the pinned apps. A
+  // vertical swipe on it scrolls the recent list, the same as swiping the recent list itself.
+  component PinnedV(a) {
+    Box {
+      size: 48
+      align: center
+      radius: 12 * corners
+      clip: true
+      // The pinned ones' base is darker than the strip's glass, so their part reads as its own, set back from the rest.
+      background: alpha(#000000, 0.3)
+      opacity: a.paused ? 0.4 : 1
+      onTap: open(a.key)
+      onLongPress: {
+        haptic()
+        menuShortcuts = null
+        menuView = "app"
+        menu = a.key
+        menuShortcuts = shortcuts(a.key)
+      }
+      onPress: {
+        // A flick still running stops where the finger lands, as a list does, rather than sliding on under a
+        // press-and-hold; the drag that may follow starts from there.
+        if glidingY {
+          scrollY = clamp(scrollY + glideY, minScroll, 0)
+          glidingY = false
+        }
+      }
+      drag: vertical
+      onDrag: {
+        if glidingY {
+          scrollY = clamp(scrollY + glideY, minScroll, 0)
+          glidingY = false
+        }
+        scrollY = clamp(scrollY + dy * 2, minScroll, 0)
+      }
+      onDragEnd: {
+        glideV0Y = clamp(vy * 2, -4000, 4000)
+        glideT0Y = time
+        glidingY = abs(glideV0Y) > 60
+      }
+      Icon { a: a }
+      // Several tones darker than the recent ones, so the part that stays put reads as pinned, not as one more app that
+      // scrolls: the tile's own base is darker, and the icon keeps a little over half its brightness.
+      Box { fill: true; background: alpha(#000000, 0.4) }
+      Menu { a: a; isKept: true }
+    }
+  }
+
+  // Nothing opened and nothing pinned yet: no strip, but its room stays, so home doesn't shift when the first app shows up.
+  // If only hidden apps are left, that room holds a small count that opens the list they can be brought back from.
+  if len(recent) == 0 && len(pinned) == 0 {
+    if len(hiddenApps) > 0 {
+      if s.vertical {
+        Column {
+          width: 56
+          fill: height
+          gap: 0
+          align: center
+          padding: [0, 4]
+          background: s.bare ? transparent : alpha(background, tileOpacity)
+          frost: s.bare ? 0 : tileFrost
+          border: s.bare ? 0 : borderWidth
+          borderColor: s.border
+          radius: 16 * corners
+          HiddenButton { }
+        }
+      } else {
+        Row {
+          fill: width
+          height: 56
+          padding: [4, 0]
+          background: s.bare ? transparent : alpha(background, tileOpacity)
+          frost: s.bare ? 0 : tileFrost
+          border: s.bare ? 0 : borderWidth
+          borderColor: s.border
+          radius: 16 * corners
+          HiddenButton { }
+        }
+      }
+    } else {
+      Spacer { size: 56 }
+    }
   } else {
     if s.vertical {
-      // Beside the grid in landscape, scrolling down.
+      // Beside the grid in landscape: the pinned apps at the top, then the recent ones scrolling down.
       Column {
         width: 56
         fill: height
-        scroll: true
         gap: 0
         align: center
         padding: [0, 4]
@@ -121,16 +507,59 @@ strip "recent apps" {
         border: s.bare ? 0 : borderWidth
         borderColor: s.border
         radius: 16 * corners
-        for a in s.apps key a.key {
-          Cell { a: a }
+        for a in pinned key a.key {
+          PinnedV { a: a }
+        }
+        Spacer { visible: len(pinned) > 0 && len(recent) > 0; width: 32; height: 1; background: border }
+        // The recent apps scroll down: a scrolling Column measures them all at their height while the offset slides them
+        // under its window, so a swipe on a pinned app above moves them as well.
+        Box {
+          weight: 1
+          fill: width
+          clip: true
+          Column {
+            fill: width
+            scroll: true
+            Box {
+              offset: [0, scrollYOff]
+              onPress: {
+                // A flick still running stops where the finger lands, as a list does, rather than sliding on under a
+                // press-and-hold; the drag that may follow starts from there.
+                if glidingY {
+                  scrollY = clamp(scrollY + glideY, minScroll, 0)
+                  glidingY = false
+                }
+              }
+              drag: vertical
+              onDrag: {
+                if glidingY {
+                  scrollY = clamp(scrollY + glideY, minScroll, 0)
+                  glidingY = false
+                }
+                scrollY = clamp(scrollY + dy * 2, minScroll, 0)
+              }
+              onDragEnd: {
+                glideV0Y = clamp(vy * 2, -4000, 4000)
+                glideT0Y = time
+                glidingY = abs(glideV0Y) > 60
+              }
+              Column {
+                fill: width
+                gap: 0
+                align: center
+                for a in recent key a.key {
+                  Cell { a: a }
+                }
+              }
+            }
+          }
         }
       }
     } else {
-      // Above the bar, scrolling sideways.
+      // Above the bar: the pinned apps first, then the recent ones scrolling sideways, so the pins stay in sight.
       Row {
         fill: width
         height: 56
-        scroll: true
         gap: 0
         padding: [4, 0]
         background: s.bare ? transparent : alpha(background, tileOpacity)
@@ -138,8 +567,51 @@ strip "recent apps" {
         border: s.bare ? 0 : borderWidth
         borderColor: s.border
         radius: 16 * corners
-        for a in s.apps key a.key {
-          Cell { a: a }
+        for a in pinned key a.key {
+          PinnedH { a: a }
+        }
+        Spacer { visible: len(pinned) > 0 && len(recent) > 0; width: 1; height: 32; background: border }
+        // The recent apps scroll sideways: a scrolling Row measures them all at their width while the offset slides them
+        // under its window, so a swipe on a pinned app before them moves them as well.
+        Box {
+          weight: 1
+          fill: height
+          clip: true
+          Row {
+            fill: height
+            scroll: true
+            Box {
+              offset: [scrollXOff, 0]
+              onPress: {
+                // A flick still running stops where the finger lands, as a list does, rather than sliding on under a
+                // press-and-hold; the drag that may follow starts from there.
+                if glidingX {
+                  scrollX = clamp(scrollX + glideX, minScroll, 0)
+                  glidingX = false
+                }
+              }
+              drag: horizontal
+              onDrag: {
+                if glidingX {
+                  scrollX = clamp(scrollX + glideX, minScroll, 0)
+                  glidingX = false
+                }
+                scrollX = clamp(scrollX + dx * 2, minScroll, 0)
+              }
+              onDragEnd: {
+                glideV0X = clamp(vx * 2, -4000, 4000)
+                glideT0X = time
+                glidingX = abs(glideV0X) > 60
+              }
+              Row {
+                height: 48
+                gap: 0
+                for a in recent key a.key {
+                  Cell { a: a }
+                }
+              }
+            }
+          }
         }
       }
     }
