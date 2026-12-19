@@ -374,11 +374,15 @@ class WidgetEngine(
             when (item) {
                 is WidgetItem -> removeWidget(item.spec)
                 is Shortcut, is Folder -> shortcuts.remove(item.key)
-                is AndroidWidgetItem -> androidWidgets.remove(item.appWidgetId)
+                is AndroidWidgetItem -> {
+                    androidWidgets.remove(item.appWidgetId)
+                    home.removeAndroidWidgetTile(item.appWidgetId)
+                }
             }
             layout.remove(item.key)
         }
         arrangePages(pages)
+        home.changed()
     }
 
     fun moveToPage(
@@ -497,14 +501,13 @@ class WidgetEngine(
     private fun nativeWidgetItems(screen: Screen): List<AndroidWidgetItem> {
         val records = androidWidgets.records.filter { it.onHome }.associateBy { it.appWidgetId }
         val saved = home.androidWidgetTiles(screen).associateBy { it.appWidgetId }
-        return (records.keys + saved.keys).distinct().map { id ->
+        return saved.map { (id, tile) ->
             val record = records[id]
-            val tile = saved[id]
             val size = androidWidgets.providerSize(id, screen, layout.geometry?.takeIf { it.screen == screen })
             AndroidWidgetItem(
                 appWidgetId = id,
                 page = layout.pageOn("android-widget:$id", 1, screen),
-                provider = record?.provider ?: tile?.provider?.let(android.content.ComponentName::unflattenFromString),
+                provider = tile.provider?.let(android.content.ComponentName::unflattenFromString) ?: record?.provider,
                 minSize = size.minimum.takeIf { size.geometryReady } ?: (1 to 1),
                 maxSize = size.maximum,
                 size = size.target,
@@ -800,20 +803,20 @@ class WidgetEngine(
 
     @androidx.annotation.MainThread
     fun cleanupUninstalledAndroidWidgets(packageName: String? = null, replacing: Boolean = false) {
+        androidWidgets.refreshProviderAvailability()
+        if (replacing) return
         val tiles = home.androidWidgetTiles()
-        val removeIds = if (packageName != null) {
-            androidWidgets.packageRemoved(packageName, replacing)
-        } else {
-            tiles.filter { tile ->
-                val provider = tile.provider?.let(android.content.ComponentName::unflattenFromString)
-                    ?: androidWidgets.records.firstOrNull { it.appWidgetId == tile.appWidgetId }?.provider
-                provider != null && androidWidgets.confirmedUninstalled(tile.appWidgetId, provider)
-            }.map { it.appWidgetId }.toSet()
-        }
+        val removeIds = tiles.filter { tile ->
+            val provider = tile.provider?.let(android.content.ComponentName::unflattenFromString)
+                ?: androidWidgets.records.firstOrNull { it.appWidgetId == tile.appWidgetId }?.provider
+            provider != null && (packageName == null || packageName == provider.packageName) &&
+                androidWidgets.confirmedUninstalled(tile.appWidgetId, provider)
+        }.map { it.appWidgetId }.toSet()
         removeIds.forEach { id ->
             androidWidgets.remove(id)
             home.removeAndroidWidgetTile(id)
         }
+        if (removeIds.isNotEmpty()) home.changed()
     }
 
     /**

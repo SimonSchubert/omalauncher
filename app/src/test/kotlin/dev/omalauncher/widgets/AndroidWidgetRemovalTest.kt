@@ -34,14 +34,6 @@ class AndroidWidgetRemovalTest {
     }
 
     @Test
-    fun livePackageRemovalRequiresStoredAndActualProviderToMatch() {
-        assertEquals(true, packageRemovalMatches("pkg", "pkg", "pkg", false))
-        assertEquals(false, packageRemovalMatches("pkg", "other", "pkg", false))
-        assertEquals(true, packageRemovalMatches("pkg", null, "pkg", false))
-        assertEquals(false, packageRemovalMatches("pkg", "pkg", "pkg", true))
-    }
-
-    @Test
     fun invalidLayoutNeverAuthorizesHostIdDeletion() {
         assertEquals(emptySet<Int>(), appWidgetIdsToDelete(setOf(1, 2), emptySet(), emptySet(), false))
     }

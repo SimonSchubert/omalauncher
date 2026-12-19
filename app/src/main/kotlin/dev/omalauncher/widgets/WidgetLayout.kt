@@ -266,6 +266,7 @@ class WidgetLayout(
                 continue
             }
             if (cells[item.key] != null) continue
+            if (item is AndroidWidgetItem && !item.providerSizeReady) continue
             val spot = freeSpot(item, items, cols, rows)
             if (spot == null) {
                 homeless += item

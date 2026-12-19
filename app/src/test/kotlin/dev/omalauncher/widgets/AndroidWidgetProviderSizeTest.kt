@@ -21,8 +21,18 @@ class AndroidWidgetProviderSizeTest {
 
     @Test fun targetsAndMaximaRespectBounds() {
         val actual = size(minW = 100, minH = 80, targetW = 4, targetH = 4, maxW = 210, maxH = 170)
-        assertEquals(3 to 3, actual.target)
-        assertEquals(3 to 3, actual.maximum)
+        assertEquals(2 to 2, actual.target)
+        assertEquals(2 to 2, actual.maximum)
+    }
+
+    @Test fun maximumRoundsDownAtPhysicalCellBoundary() {
+        val actual = size(maxW = 209, maxH = 159)
+        assertEquals(2 to 2, actual.maximum)
+    }
+
+    @Test fun maximumIncludesExactCellBoundary() {
+        val actual = size(maxW = 210, maxH = 160)
+        assertEquals(2 to 2, actual.maximum)
     }
 
     @Test fun minimumResizeIsOneByOneAndInitialTargetIsPreserved() {

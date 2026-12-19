@@ -24,6 +24,13 @@ class AndroidWidgetPickerMetadataTest {
         assertTrue(grouped.flatMap { it.second }.contains(sameNameOtherPackage))
     }
 
+    @Test
+    fun samePackageInTwoProfilesIsGroupedSeparately() {
+        val personal = entry("app.pkg", "App").copy(profileKey = "0")
+        val work = entry("app.pkg", "App (work)").copy(profileKey = "10")
+        assertEquals(listOf("app.pkg@0" to listOf(personal), "app.pkg@10" to listOf(work)), groupWidgetPickerEntries(listOf(work, personal)))
+    }
+
     private fun entry(packageName: String, appName: String) = WidgetPickerEntry(
         packageName,
         AppWidgetProviderInfo(),

@@ -11,6 +11,7 @@ import android.content.Context
 import android.content.BroadcastReceiver
 import android.content.IntentFilter
 import android.os.Bundle
+import android.os.Process
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.derivedStateOf
@@ -101,7 +102,8 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        pendingAndroidWidgetId = savedInstanceState?.getInt(PENDING_ANDROID_WIDGET_ID)?.takeIf { it >= 0 }
+        pendingAndroidWidgetId = savedInstanceState?.takeIf { it.containsKey(PENDING_ANDROID_WIDGET_ID) }
+            ?.getInt(PENDING_ANDROID_WIDGET_ID)?.takeIf { it > 0 }
         pendingAndroidWidgetProvider = savedInstanceState?.getString(PENDING_ANDROID_WIDGET_PROVIDER)
             ?.let(ComponentName::unflattenFromString)
         pendingAndroidWidgetPage = savedInstanceState?.takeIf { it.containsKey(PENDING_ANDROID_WIDGET_PAGE) }
@@ -176,6 +178,7 @@ class MainActivity : ComponentActivity() {
         runtime.wm.focus(null)
         runtime.keyboard.imagePicker = imagePicker
         asks.resumed(runtime)
+        runtime.widgets.cleanupUninstalledAndroidWidgets()
         removeStaleWindowTasks()
         // Android shows pinned shortcuts only to the default home app.
         runtime.androidApps.checkShortcutAccess()
@@ -317,8 +320,16 @@ class MainActivity : ComponentActivity() {
         androidWidgetPickerJob?.cancel()
         androidWidgetPickerJob = lifecycleScope.launch {
             val providers = withContext(Dispatchers.IO) {
-                runtime.widgets.androidWidgets.installedHomeProviders(profile)
+                val widgetManager = runtime.widgets.androidWidgets
+                val profiles = if (profile != null || packageName != null) listOf(profile) else {
+                    getSystemService(android.os.UserManager::class.java).userProfiles.map {
+                        if (it == Process.myUserHandle()) null
+                        else getSystemService(android.os.UserManager::class.java).getSerialNumberForUser(it)
+                    }
+                }
+                profiles.flatMap { userProfile -> widgetManager.installedHomeProviders(userProfile) }
                     .filter { widgetPickerPackage(it.provider.packageName, packageName, this@MainActivity.packageName) }
+                    .distinctBy { "${it.provider.flattenToString()}@${it.profile}" }
                     .sortedBy { runCatching { it.loadLabel(packageManager).toString().lowercase() }.getOrDefault(it.provider.packageName) }
             }
             if (!isFinishing && !isDestroyed && state.androidWidgetProviders != null) {

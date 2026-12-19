@@ -683,7 +683,7 @@ private fun HomeTile(
             when (item) {
                 is Shortcut -> runtime.hasDot(item)
                 is Folder -> item.apps.any(runtime::hasDot)
-                is WidgetItem -> false
+                is WidgetItem, is AndroidWidgetItem -> false
             }
         }
     }
@@ -722,8 +722,12 @@ private fun HomeTile(
         }
         is AndroidWidgetItem -> {
             val localView = LocalView.current
-            val hostView = remember(item.appWidgetId) {
-                engine.androidWidgets.view(localView.context, item.appWidgetId, androidWidgetColors())
+            val revision = engine.androidWidgets.providerRevision
+            val available = remember(item.appWidgetId, item.provider, revision) {
+                item.provider != null && engine.androidWidgets.providerInfo(item.appWidgetId)?.provider == item.provider
+            }
+            val hostView = remember(localView.context, item.appWidgetId, item.provider, available) {
+                if (available) engine.androidWidgets.view(localView.context, item.appWidgetId, androidWidgetColors()) else null
             }
             if (item.provider == null) AndroidWidgetUnavailable(tile.tile(highlighted).fillMaxSize(), R.string.home_widget_unavailable)
             else if (hostView == null) AndroidWidgetUnavailable(tile.tile(highlighted).fillMaxSize(), R.string.home_widget_unavailable)

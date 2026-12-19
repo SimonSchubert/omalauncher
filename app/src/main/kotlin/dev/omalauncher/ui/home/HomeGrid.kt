@@ -887,7 +887,9 @@ private fun TiledPage(
 ) {
     val density = LocalDensity.current
     val carried = arrange.carry?.item?.key
-    val unplaced = items.filter { layout.cell(it.key) == null }.map { it.key }
+    val unplaced = items.filter { item ->
+        layout.cell(item.key) == null && (item !is dev.omalauncher.widgets.AndroidWidgetItem || item.providerSizeReady)
+    }.map { it.key }
     LaunchedEffect(items.map { it.key }, unplaced, grid.cols, grid.rows) {
         layout.place(items, grid.cols, grid.rows).forEach(onNoRoom)
     }

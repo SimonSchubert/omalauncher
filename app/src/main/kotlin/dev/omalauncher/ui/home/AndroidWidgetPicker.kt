@@ -58,14 +58,15 @@ internal data class WidgetPickerEntry(
     val appName: String,
     val description: String?,
     val size: Pair<Int, Int>,
-)
+    val profileKey: String? = null,
+) {
+    val groupKey: String get() = profileKey?.let { "$packageName@$it" } ?: packageName
+}
 
 internal fun groupWidgetPickerEntries(entries: List<WidgetPickerEntry>): List<Pair<String, List<WidgetPickerEntry>>> {
-    val appNames = entries.groupBy { it.packageName }
-        .mapValues { (_, widgets) -> widgets.first().appName }
-    return entries.groupBy { it.packageName }.entries
+    return entries.groupBy { it.groupKey }.entries
         .sortedWith(compareBy<Map.Entry<String, List<WidgetPickerEntry>>>(
-            { appNames[it.key].orEmpty().trim().lowercase() },
+            { it.value.first().appName.trim().lowercase() },
             { it.key.lowercase() },
             { it.key },
         ))
@@ -95,14 +96,18 @@ internal fun AndroidWidgetPicker(
             val launcherApps = context.getSystemService(LauncherApps::class.java)
             providers.map { info ->
                 val packageName = info.provider.packageName
+                val profile = info.profile
                 val appName = runCatching {
-                    launcherApps.getApplicationInfo(packageName, 0, info.profile).loadLabel(context.packageManager).toString()
+                    val pm = context.packageManager
+                    val name = launcherApps.getApplicationInfo(packageName, 0, profile).loadLabel(pm)
+                    pm.getUserBadgedLabel(name, profile).toString()
                 }.getOrDefault(packageName)
                 val title = runCatching { info.loadLabel(context.packageManager).toString() }.getOrDefault(appName)
                 WidgetPickerEntry(
                     packageName, info, title, appName,
                     pickerDescription(info, Build.VERSION.SDK_INT, context)?.toString(),
                     androidWidgets.providerSize(info, screen, geometry).target,
+                    profile.toString(),
                 )
             }
         }
@@ -131,12 +136,12 @@ internal fun AndroidWidgetPicker(
         )
         if (groups.isEmpty()) BasicText(stringResource(R.string.files_no_matches), style = Mono.copy(color = Palette.muted))
         else LazyColumn(Modifier.fillMaxWidth().heightIn(max = 440.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            groups.forEach { (packageName, appEntries) ->
+            groups.forEach { (groupKey, appEntries) ->
                 val appName = appEntries.first().appName
-                item(key = "app:$packageName") {
+                item(key = "app:$groupKey") {
                     AppGroupHeader(appName, appEntries.first().info)
                 }
-                items(appEntries, key = { it.info.provider.flattenToString() }) { entry ->
+                items(appEntries, key = { "widget:${it.groupKey}:${it.info.provider.flattenToString()}" }) { entry ->
                     WidgetProviderRow(entry) { onSelect(entry.info) }
                 }
             }
@@ -153,9 +158,11 @@ private fun AppGroupHeader(appName: String, info: AppWidgetProviderInfo) {
     val bitmap by produceState<ImageBitmap?>(null, info.provider.packageName, info.profile) {
         value = withContext(Dispatchers.IO) {
             runCatching {
-                context.getSystemService(LauncherApps::class.java)
+                val pm = context.packageManager
+                val icon = context.getSystemService(LauncherApps::class.java)
                     .getApplicationInfo(info.provider.packageName, 0, info.profile)
-                    .loadIcon(context.packageManager).toBitmap().asImageBitmap()
+                    .loadUnbadgedIcon(pm)
+                pm.getUserBadgedIcon(icon, info.profile).toBitmap().asImageBitmap()
             }.getOrNull()
         }
     }
