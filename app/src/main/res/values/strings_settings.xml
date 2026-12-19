@@ -162,4 +162,8 @@
     <string name="backup_password_wrong">wrong password</string>
     <string name="backup_password_short">at least %1$d characters</string>
     <string name="backup_passwords_differ">the passwords don\'t match</string>
+    <string name="backup_part_linux_apps">linux apps</string>
+    <string name="backup_part_linux_apps_about">a list of the ones you installed. settings › packages can install them again after an import.</string>
+    <string name="backup_part_none">none</string>
+    <string name="settings_packages_missing">%1$d missing. tap to install them</string>
 </resources>

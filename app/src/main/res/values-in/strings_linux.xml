@@ -231,4 +231,7 @@
     <string name="linux_app_uninstall_failed">gagal menguninstal %1$s</string>
     <string name="licenses_use_digital_eye">wallpaper animasi oleh daniil43ru</string>
     <string name="licenses_use_jetbrains_mono">angka di wallpaper digital eye</string>
+    <string name="packages_missing">belum terpasang (%1$d)</string>
+    <string name="packages_missing_about">dari impormu, atau dibutuhkan widget kamu.</string>
+    <string name="packages_missing_forget">lupakan daftar</string>
 </resources>

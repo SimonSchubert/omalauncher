@@ -1,5 +1,6 @@
 package dev.omalauncher.backup
 
+import dev.omalauncher.linux.LinuxAppList
 import dev.omalauncher.upgrade.Managed
 import dev.omalauncher.upgrade.ManagedFiles
 import dev.omalauncher.upgrade.Policy
@@ -86,7 +87,7 @@ class BackupTest {
         new.put("voice/transcript-claude.json", "talk")
     }
 
-    private val all = BackupPart.entries.toSet() - BackupPart.Keys
+    private val all = setOf(BackupPart.Home, BackupPart.Style, BackupPart.Settings)
 
     private fun export(
         version: Int = 60,
@@ -215,6 +216,26 @@ class BackupTest {
         assertEquals("locked", out.text("keys.json"))
         assertEquals(null, out.text("files/widget-state/mine.owl.secret"))
         assertThrows(IllegalArgumentException::class.java) { BackupFile.write(ByteArrayOutputStream(), old, emptyMap(), BackupInfo(60, "2.1.0", 1000, parts)) }
+    }
+
+    @Test fun theLinuxAppsWaitForTheImportToInstallThem() {
+        old.put("linux-apps.json", "from an older import")
+        val parts = setOf(BackupPart.LinuxApps)
+        val file = ByteArrayOutputStream().also { BackupFile.write(it, old, emptyMap(), BackupInfo(60, "2.1.0", 1000, parts), linuxApps = listOf("btop", "yazi")) }
+        val swap = swap().also { it.staging.mkdirs() }
+        BackupFile.unpack(file.toByteArray().inputStream(), swap.staging, 60)
+        swap.commit()
+        assertEquals(SwapOutcome.Imported, swap().apply())
+        assertEquals(listOf("btop", "yazi"), LinuxAppList(new).read())
+        LinuxAppList(new).keepOnly(setOf("yazi", "jq"))
+        assertEquals(listOf("yazi"), LinuxAppList(new).read())
+        LinuxAppList(new).keepOnly(setOf("jq"))
+        assertEquals(null, new.text("linux-apps.json"))
+    }
+
+    @Test fun ignoresWhatIsNotAPackageName() {
+        assertEquals(listOf("gtk4", "lib32-x"), LinuxAppList.decode(LinuxAppList.encode(listOf("gtk4", "--root=/", "a b", "x;rm", "lib32-x", "gtk4", ""))))
+        assertEquals(emptyList<String>(), LinuxAppList.decode("[1"))
     }
 
     @Test fun knowsAnEmptyKey() {

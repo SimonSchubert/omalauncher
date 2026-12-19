@@ -145,4 +145,8 @@
     <string name="backup_password_wrong">sandi salah</string>
     <string name="backup_password_short">minimal %1$d karakter</string>
     <string name="backup_passwords_differ">sandi tidak cocok</string>
+    <string name="backup_part_linux_apps">aplikasi linux</string>
+    <string name="backup_part_linux_apps_about">daftar yang kamu pasang. setelah impor, setelan › paket bisa memasangnya lagi.</string>
+    <string name="backup_part_none">tidak ada</string>
+    <string name="settings_packages_missing">%1$d belum terpasang. ketuk untuk memasang</string>
 </resources>

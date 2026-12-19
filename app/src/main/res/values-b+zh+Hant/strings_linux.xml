@@ -230,4 +230,7 @@
     <string name="linux_app_uninstall_failed">無法解除安裝 %1$s</string>
     <string name="licenses_use_digital_eye">動態桌布，作者 daniil43ru</string>
     <string name="licenses_use_jetbrains_mono">digital eye 桌布中的數字</string>
+    <string name="packages_missing">缺少 (%1$d)</string>
+    <string name="packages_missing_about">來自你的匯入，或你的小工具需要。</string>
+    <string name="packages_missing_forget">捨棄清單</string>
 </resources>

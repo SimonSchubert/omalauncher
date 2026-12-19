@@ -13,6 +13,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import dev.omalauncher.BuildConfig
 import dev.omalauncher.MainActivity
+import dev.omalauncher.linux.LinuxAppList
+import dev.omalauncher.linux.Pacman
 import dev.omalauncher.linux.Proot
 import dev.omalauncher.upgrade.writeAtomically
 import dev.omalauncher.widgets.runtime.SecretBox
@@ -58,6 +60,7 @@ sealed interface BackupJob {
 class Backup(
     private val context: Context,
     private val proot: Proot,
+    private val pacman: Pacman,
 ) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     private val prefs = AndroidPrefs(context)
@@ -70,8 +73,17 @@ class Backup(
 
     suspend fun sizes(): Map<BackupPart, Long> =
         withContext(Dispatchers.IO) {
-            BackupPart.entries.associateWith { if (it == BackupPart.Keys) widgetKeys().values.sumOf { key -> key.size.toLong() } else BackupFile.size(context.filesDir, it) }
+            BackupPart.entries.associateWith { part ->
+                when (part) {
+                    BackupPart.Keys -> widgetKeys().values.sumOf { it.size.toLong() }
+                    BackupPart.LinuxApps -> linuxApps().let { if (it.isEmpty()) 0 else LinuxAppList.encode(it).length.toLong() }
+                    else -> BackupFile.size(context.filesDir, part)
+                }
+            }
         }
+
+    @WorkerThread
+    private fun linuxApps(): List<String> = (pacman.addedByUser() + LinuxAppList(context.filesDir).read()).distinct().sorted()
 
     @WorkerThread
     private fun widgetKeys(): WidgetKeys =
@@ -112,7 +124,7 @@ class Backup(
         try {
             val keys = if (BackupPart.Keys in parts) BackupKeys.lock(widgetKeys(), checkNotNull(password)) else null
             val out = context.contentResolver.openOutputStream(to, "wt") ?: throw FileNotFoundException("$to")
-            out.use { BackupFile.write(it, context.filesDir, prefs.saved(parts), info, keys) }
+            out.use { BackupFile.write(it, context.filesDir, prefs.saved(parts), info, keys, linuxApps().takeIf { BackupPart.LinuxApps in parts }) }
         } catch (e: Exception) {
             delete(to)
             throw e

@@ -142,4 +142,8 @@
     <string name="backup_password_wrong">hibás jelszó</string>
     <string name="backup_password_short">legalább %1$d karakter</string>
     <string name="backup_passwords_differ">a jelszavak nem egyeznek</string>
+    <string name="backup_part_linux_apps">linuxos appok</string>
+    <string name="backup_part_linux_apps_about">az általad telepítettek listája. importálás után a beállítások › csomagok újra telepítheti őket.</string>
+    <string name="backup_part_none">nincs</string>
+    <string name="settings_packages_missing">%1$d hiányzik. koppints a telepítéshez</string>
 </resources>

@@ -147,4 +147,8 @@
     <string name="backup_password_wrong">password errata</string>
     <string name="backup_password_short">almeno %1$d caratteri</string>
     <string name="backup_passwords_differ">le password non corrispondono</string>
+    <string name="backup_part_linux_apps">app linux</string>
+    <string name="backup_part_linux_apps_about">un elenco di quelle che hai installato. impostazioni › pacchetti può reinstallarle dopo un\'importazione.</string>
+    <string name="backup_part_none">nessuna</string>
+    <string name="settings_packages_missing">%1$d mancanti. tocca per installarli</string>
 </resources>

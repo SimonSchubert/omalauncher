@@ -161,4 +161,8 @@
     <string name="backup_password_wrong">گذرواژه نادرست است</string>
     <string name="backup_password_short">دست‌کم %1$d نویسه</string>
     <string name="backup_passwords_differ">گذرواژه‌ها یکسان نیستند</string>
+    <string name="backup_part_linux_apps">برنامه‌های لینوکس</string>
+    <string name="backup_part_linux_apps_about">فهرست آن‌هایی که نصب کرده‌اید. پس از درون‌ریزی، تنظیمات › بسته‌ها می‌تواند دوباره نصبشان کند.</string>
+    <string name="backup_part_none">هیچ</string>
+    <string name="settings_packages_missing">%1$d مورد نصب نیست. برای نصب ضربه بزنید</string>
 </resources>

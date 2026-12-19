@@ -141,4 +141,8 @@
     <string name="backup_password_wrong">รหัสผ่านไม่ถูกต้อง</string>
     <string name="backup_password_short">อย่างน้อย %1$d ตัวอักษร</string>
     <string name="backup_passwords_differ">รหัสผ่านไม่ตรงกัน</string>
+    <string name="backup_part_linux_apps">แอป linux</string>
+    <string name="backup_part_linux_apps_about">รายการแอปที่คุณติดตั้ง หลังนำเข้า ติดตั้งใหม่ได้ที่การตั้งค่า › แพ็กเกจ</string>
+    <string name="backup_part_none">ไม่มี</string>
+    <string name="settings_packages_missing">ขาด %1$d รายการ แตะเพื่อติดตั้ง</string>
 </resources>

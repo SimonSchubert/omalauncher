@@ -145,4 +145,8 @@
     <string name="backup_password_wrong">密碼錯誤</string>
     <string name="backup_password_short">至少 %1$d 個字元</string>
     <string name="backup_passwords_differ">兩次密碼不一致</string>
+    <string name="backup_part_linux_apps">linux 應用程式</string>
+    <string name="backup_part_linux_apps_about">你安裝過的應用程式清單。匯入後可在設定 › 套件中重新安裝。</string>
+    <string name="backup_part_none">無</string>
+    <string name="settings_packages_missing">缺少 %1$d 個。點一下即可安裝</string>
 </resources>

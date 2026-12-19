@@ -160,4 +160,8 @@
     <string name="backup_password_wrong">sai mật khẩu</string>
     <string name="backup_password_short">ít nhất %1$d ký tự</string>
     <string name="backup_passwords_differ">mật khẩu không khớp</string>
+    <string name="backup_part_linux_apps">ứng dụng linux</string>
+    <string name="backup_part_linux_apps_about">danh sách những ứng dụng bạn đã cài. sau khi nhập, cài đặt › gói có thể cài lại.</string>
+    <string name="backup_part_none">không có</string>
+    <string name="settings_packages_missing">thiếu %1$d. chạm để cài</string>
 </resources>

@@ -148,4 +148,8 @@
     <string name="backup_password_wrong">неправильний пароль</string>
     <string name="backup_password_short">мінімум символів: %1$d</string>
     <string name="backup_passwords_differ">паролі не збігаються</string>
+    <string name="backup_part_linux_apps">програми linux</string>
+    <string name="backup_part_linux_apps_about">список установлених вами. після імпорту їх можна знову встановити в налаштування › пакунки.</string>
+    <string name="backup_part_none">немає</string>
+    <string name="settings_packages_missing">бракує: %1$d. торкніться, щоб установити</string>
 </resources>

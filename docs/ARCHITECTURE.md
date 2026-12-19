@@ -337,6 +337,9 @@ in it.
 - Widgets' secrets are sealed with a key Android never gives out, so an export
   opens them and locks them with a password (`BackupKeys`, in `keys.json`). An
   import seals them again for this install before anything else is written.
+- Linux itself isn't in the file, only the names of the packages the user added
+  (`LinuxAppList`). After an import they wait in `files/linux-apps.json`, and
+  settings › packages offers to install them with whatever widgets still need.
 - Widgets that aren't in the file stay, with their values and secrets
   (`WidgetMerge`). For a widget in both, the file's version and values win, and
   its secrets too if the file has them.

@@ -1,6 +1,7 @@
 package dev.omalauncher.backup
 
 import androidx.annotation.WorkerThread
+import dev.omalauncher.linux.LinuxAppList
 import dev.omalauncher.upgrade.Versioned
 import dev.omalauncher.upgrade.strings
 import org.apache.commons.compress.archivers.tar.TarArchiveEntry
@@ -50,8 +51,10 @@ object BackupFile {
         prefs: SavedPrefs,
         info: BackupInfo,
         lockedKeys: String? = null,
+        linuxApps: List<String>? = null,
     ) {
         require((BackupPart.Keys in info.parts) == (lockedKeys != null))
+        require((BackupPart.LinuxApps in info.parts) == (linuxApps != null))
         TarArchiveOutputStream(GZIPOutputStream(out, 1 shl 16), "UTF-8").use { tar ->
             tar.setLongFileMode(TarArchiveOutputStream.LONGFILE_POSIX)
             tar.setBigNumberMode(TarArchiveOutputStream.BIGNUMBER_POSIX)
@@ -60,7 +63,8 @@ object BackupFile {
             tar.text(MANIFEST, Versioned.write(VERSION, manifest))
             tar.text(PREFS, encodePrefs(prefs))
             lockedKeys?.let { tar.text(KEYS, it) }
-            for (path in savedFiles(filesDir, info.parts)) {
+            linuxApps?.let { tar.text("$FILES/${LinuxAppList.FILE}", LinuxAppList.encode(it)) }
+            for (path in savedFiles(filesDir, info.parts - BackupPart.LinuxApps)) {
                 val input = try {
                     FileInputStream(File(filesDir, path))
                 } catch (_: FileNotFoundException) {

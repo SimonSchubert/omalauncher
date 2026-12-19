@@ -230,4 +230,7 @@
     <string name="linux_app_uninstall_failed">%1$s se nepodařilo odinstalovat</string>
     <string name="licenses_use_digital_eye">animovaná tapeta, autor: daniil43ru</string>
     <string name="licenses_use_jetbrains_mono">číslice v tapetě digital eye</string>
+    <string name="packages_missing">chybějící (%1$d)</string>
+    <string name="packages_missing_about">z importu nebo je potřebují tvoje widgety.</string>
+    <string name="packages_missing_forget">zapomenout seznam</string>
 </resources>

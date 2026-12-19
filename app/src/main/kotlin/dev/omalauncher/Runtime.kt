@@ -32,8 +32,11 @@ import dev.omalauncher.linux.TERMINAL_COMMAND
 import dev.omalauncher.linux.VOICE_COMMAND
 import dev.omalauncher.linux.Gpu
 import dev.omalauncher.linux.LinuxApp
+import dev.omalauncher.linux.LinuxAppList
 import dev.omalauncher.linux.LinuxDns
 import dev.omalauncher.linux.LinuxState
+import dev.omalauncher.linux.MissingApp
+import dev.omalauncher.linux.MissingApps
 import dev.omalauncher.linux.OpenBridge
 import dev.omalauncher.linux.PhoneBridge
 import dev.omalauncher.linux.ScreenCommands
@@ -147,6 +150,7 @@ class Runtime(
     val agents = AgentStore(proot, text = { id, arg -> context.getString(id, arg) }, onChanged = ::syncGuest)
     val pacman = Pacman(context, proot)
     val widgets = WidgetEngine(context, proot, this)
+    val missingApps = MissingApps(LinuxAppList(context.filesDir), pacman) { widgets.missing.values.flatten() }
 
     internal val shaderGuard by lazy { ShaderGuard.of(context) }
 
@@ -160,7 +164,7 @@ class Runtime(
 
     val phoneFolders = PhoneFolders(context)
 
-    val backup by lazy { Backup(context, proot) }
+    val backup by lazy { Backup(context, proot, pacman) }
 
     /** `omalauncher` in the guest; `phone` is its old name. */
     val screenApps by lazy { ScreenApps(context) }
@@ -574,6 +578,14 @@ class Runtime(
     }
 
     val appsListed get() = androidApps.listed && linuxApps.listed && widgets.allLoaded
+
+    fun installMissing(apps: List<MissingApp>) {
+        scope.launch {
+            missingApps.install(apps)
+            widgets.recheckDependencies()
+            refreshApps()
+        }
+    }
 
     suspend fun refreshApps() {
         if (linux) linuxApps.refresh()

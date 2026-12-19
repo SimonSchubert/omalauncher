@@ -145,4 +145,8 @@
     <string name="backup_password_wrong">パスワードが違います</string>
     <string name="backup_password_short">%1$d 文字以上</string>
     <string name="backup_passwords_differ">パスワードが一致しません</string>
+    <string name="backup_part_linux_apps">linux アプリ</string>
+    <string name="backup_part_linux_apps_about">インストールしたものの一覧。読み込み後に設定 › パッケージから入れ直せます。</string>
+    <string name="backup_part_none">なし</string>
+    <string name="settings_packages_missing">%1$d 個が未インストール。タップしてインストール</string>
 </resources>

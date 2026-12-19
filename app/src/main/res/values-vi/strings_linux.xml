@@ -245,4 +245,7 @@
     <string name="linux_app_uninstall_failed">không gỡ cài đặt được %1$s</string>
     <string name="licenses_use_digital_eye">hình nền động của daniil43ru</string>
     <string name="licenses_use_jetbrains_mono">chữ số trong hình nền digital eye</string>
+    <string name="packages_missing">còn thiếu (%1$d)</string>
+    <string name="packages_missing_about">từ lần nhập của bạn hoặc widget của bạn cần.</string>
+    <string name="packages_missing_forget">bỏ danh sách</string>
 </resources>

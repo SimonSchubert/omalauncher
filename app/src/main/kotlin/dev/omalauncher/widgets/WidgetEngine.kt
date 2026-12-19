@@ -1094,6 +1094,10 @@ class WidgetEngine(
         }
     }
 
+    fun recheckDependencies() {
+        scope.launch { checkDependencies(specs.toList()) }
+    }
+
     private suspend fun checkDependencies(specs: List<WidgetSpec>) {
         if (!linux) return
         val programs = specs.mapNotNull { it.program }

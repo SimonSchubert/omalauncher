@@ -79,11 +79,13 @@ fun BackupScreen(
     val resources = LocalResources.current
     var picked by rememberSaveable { mutableStateOf(BackupPart.entries - BackupPart.Keys) }
     var toLock by rememberSaveable { mutableStateOf<Uri?>(null) }
+    val sizes by produceState(emptyMap<BackupPart, Long>()) { value = backup.sizes() }
+    val none = setOf(BackupPart.Keys, BackupPart.LinuxApps).filterTo(HashSet()) { sizes[it] == 0L }
+    val chosen = picked.toSet() - none
     val create = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/gzip")) { to ->
-        if (BackupPart.Keys in picked) toLock = to else to?.let { backup.export(it, picked.toSet()) }
+        if (BackupPart.Keys in chosen) toLock = to else to?.let { backup.export(it, chosen) }
     }
     val open = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { it?.let(backup::read) }
-    val sizes by produceState(emptyMap<BackupPart, Long>()) { value = backup.sizes() }
 
     fun <T> ActivityResultLauncher<T>.pick(input: T) {
         try {
@@ -99,16 +101,15 @@ fun BackupScreen(
             BackupCard(stringResource(R.string.backup_export)) {
                 Note(stringResource(R.string.backup_export_about))
                 for (part in BackupPart.entries) {
-                    if (part == BackupPart.Keys && (sizes[part] ?: 0) == 0L) continue
-                    PartRow(part, sizes[part], part in picked) { on -> picked = picked.toggled(part, on) }
+                    PartRow(part, sizes[part], part in chosen, enabled = part !in none) { on -> picked = picked.toggled(part, on) }
                 }
-                Note(stringResource(if (BackupPart.Keys in picked) R.string.backup_left_out_with_keys else R.string.backup_left_out), Palette.red)
+                Note(stringResource(if (BackupPart.Keys in chosen) R.string.backup_left_out_with_keys else R.string.backup_left_out), Palette.red)
                 when (job) {
                     BackupJob.Exporting -> Note(stringResource(R.string.backup_exporting), Palette.accent)
                     else -> {
                         if (job == BackupJob.Exported) Note(stringResource(R.string.backup_exported), Palette.accent)
                         if (job is BackupJob.ExportFailed) Note(stringResource(R.string.backup_export_failed, job.reason), Palette.red)
-                        if (picked.isNotEmpty()) BracketAction(stringResource(R.string.backup_export), Palette.accent) { create.pick("omalauncher-${LocalDate.now()}.tar.gz") }
+                        if (chosen.isNotEmpty()) BracketAction(stringResource(R.string.backup_export), Palette.accent) { create.pick("omalauncher-${LocalDate.now()}.tar.gz") }
                     }
                 }
             }
@@ -136,7 +137,7 @@ fun BackupScreen(
             },
             onConfirm = { password ->
                 toLock = null
-                backup.export(to, picked.toSet(), password)
+                backup.export(to, chosen, password)
             },
         )
     }
@@ -278,6 +279,7 @@ private val BackupPart.title
             BackupPart.Keys -> R.string.backup_part_keys
             BackupPart.Style -> R.string.backup_part_style
             BackupPart.Settings -> R.string.backup_part_settings
+            BackupPart.LinuxApps -> R.string.backup_part_linux_apps
         }
 
 private val BackupPart.about
@@ -287,6 +289,7 @@ private val BackupPart.about
             BackupPart.Keys -> R.string.backup_part_keys_about
             BackupPart.Style -> R.string.backup_part_style_about
             BackupPart.Settings -> R.string.backup_part_settings_about
+            BackupPart.LinuxApps -> R.string.backup_part_linux_apps_about
         }
 
 @Composable
@@ -294,19 +297,24 @@ private fun PartRow(
     part: BackupPart,
     size: Long?,
     on: Boolean,
+    enabled: Boolean,
     onChange: (Boolean) -> Unit,
 ) {
     Row(
-        Modifier.fillMaxWidth().toggleable(on, role = Role.Checkbox, onValueChange = onChange).padding(vertical = 6.dp),
+        Modifier.fillMaxWidth().toggleable(on, enabled, role = Role.Checkbox, onValueChange = onChange).padding(vertical = 6.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Check(on)
         Column(Modifier.weight(1f)) {
-            BasicText(stringResource(part.title), style = Mono)
+            BasicText(stringResource(part.title), style = if (enabled) Mono else Mono.copy(color = Palette.muted))
             Note(stringResource(part.about))
         }
-        if (size != null) Note(Formatter.formatShortFileSize(LocalContext.current, size))
+        when {
+            size == null -> Unit
+            !enabled -> Note(stringResource(R.string.backup_part_none))
+            else -> Note(Formatter.formatShortFileSize(LocalContext.current, size))
+        }
     }
 }
 

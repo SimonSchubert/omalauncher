@@ -146,4 +146,8 @@
     <string name="backup_password_wrong">yanlış parola</string>
     <string name="backup_password_short">en az %1$d karakter</string>
     <string name="backup_passwords_differ">parolalar eşleşmiyor</string>
+    <string name="backup_part_linux_apps">linux uygulamaları</string>
+    <string name="backup_part_linux_apps_about">yüklediklerinin listesi. içe aktardıktan sonra ayarlar › paketler bunları yeniden yükleyebilir.</string>
+    <string name="backup_part_none">yok</string>
+    <string name="settings_packages_missing">%1$d eksik. yüklemek için dokun</string>
 </resources>

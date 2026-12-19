@@ -230,4 +230,7 @@
     <string name="linux_app_uninstall_failed">%1$s をアンインストールできませんでした</string>
     <string name="licenses_use_digital_eye">daniil43ru 作のアニメーション壁紙</string>
     <string name="licenses_use_jetbrains_mono">壁紙 digital eye の数字</string>
+    <string name="packages_missing">未インストール (%1$d)</string>
+    <string name="packages_missing_about">読み込んだもの、またはウィジェットに必要なもの。</string>
+    <string name="packages_missing_forget">リストを破棄</string>
 </resources>

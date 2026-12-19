@@ -144,4 +144,8 @@
     <string name="backup_password_wrong">špatné heslo</string>
     <string name="backup_password_short">minimální počet znaků: %1$d</string>
     <string name="backup_passwords_differ">hesla se neshodují</string>
+    <string name="backup_part_linux_apps">linuxové aplikace</string>
+    <string name="backup_part_linux_apps_about">seznam těch, které máš nainstalované. nastavení › balíčky je po importu umí znovu nainstalovat.</string>
+    <string name="backup_part_none">žádné</string>
+    <string name="settings_packages_missing">chybí: %1$d. klepnutím je nainstaluješ</string>
 </resources>

@@ -291,4 +291,7 @@
     <!-- Settings, licenses: what Digital eye is. daniil43ru is its author\'s name. -->
     <string name="licenses_use_digital_eye">animated wallpaper by daniil43ru</string>
     <string name="licenses_use_jetbrains_mono">digits in the digital eye wallpaper</string>
+    <string name="packages_missing">missing (%1$d)</string>
+    <string name="packages_missing_about">from your import, or needed by your widgets.</string>
+    <string name="packages_missing_forget">forget the list</string>
 </resources>

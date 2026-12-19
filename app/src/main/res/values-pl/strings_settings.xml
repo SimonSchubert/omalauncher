@@ -164,4 +164,8 @@
     <string name="backup_password_wrong">błędne hasło</string>
     <string name="backup_password_short">minimalna liczba znaków: %1$d</string>
     <string name="backup_passwords_differ">hasła się różnią</string>
+    <string name="backup_part_linux_apps">aplikacje linuksa</string>
+    <string name="backup_part_linux_apps_about">lista tych, które zainstalowano. ustawienia › pakiety mogą je ponownie zainstalować po imporcie.</string>
+    <string name="backup_part_none">brak</string>
+    <string name="settings_packages_missing">brakuje: %1$d. stuknij, aby zainstalować</string>
 </resources>

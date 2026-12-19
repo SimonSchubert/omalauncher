@@ -236,4 +236,7 @@
     <string name="linux_app_uninstall_failed">%1$s konnte nicht deinstalliert werden</string>
     <string name="licenses_use_digital_eye">animierter hintergrund von daniil43ru</string>
     <string name="licenses_use_jetbrains_mono">ziffern im hintergrund digital eye</string>
+    <string name="packages_missing">fehlen (%1$d)</string>
+    <string name="packages_missing_about">aus deinem import oder von deinen widgets gebraucht.</string>
+    <string name="packages_missing_forget">liste vergessen</string>
 </resources>

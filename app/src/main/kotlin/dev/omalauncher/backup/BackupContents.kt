@@ -1,5 +1,7 @@
 package dev.omalauncher.backup
 
+import dev.omalauncher.linux.LinuxAppList
+
 enum class BackupPart(
     val id: String,
     val folders: List<String> = emptyList(),
@@ -9,6 +11,7 @@ enum class BackupPart(
     Keys("keys"),
     Style("style", listOf("style", "themes", "backgrounds")),
     Settings("settings", singleFiles = listOf("voice/settings.json")),
+    LinuxApps("linux-apps", singleFiles = listOf(LinuxAppList.FILE)),
     ;
 
     val roots get() = folders + singleFiles

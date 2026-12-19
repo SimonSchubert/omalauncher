@@ -147,4 +147,8 @@
     <string name="backup_password_wrong">mot de passe incorrect</string>
     <string name="backup_password_short">au moins %1$d caractères</string>
     <string name="backup_passwords_differ">les mots de passe ne correspondent pas</string>
+    <string name="backup_part_linux_apps">applis linux</string>
+    <string name="backup_part_linux_apps_about">une liste de celles que tu as installées. réglages › paquets peut les réinstaller après un import.</string>
+    <string name="backup_part_none">aucune</string>
+    <string name="settings_packages_missing">%1$d manquants. touche pour les installer</string>
 </resources>
