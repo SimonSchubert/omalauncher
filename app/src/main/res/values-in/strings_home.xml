@@ -73,4 +73,10 @@
     <string name="home_clear_text">hapus</string>
     <string name="home_create_wallpaper">wallpaper</string>
     <string name="home_back_to_voice">kembali ke suara</string>
+    <string name="home_add_android_widget">tambahkan widget Android</string>
+    <string name="home_configure">konfigurasi</string>
+    <string name="home_widget_unavailable">widget ini tidak tersedia</string>
+    <string name="home_widget_doesnt_fit">Widget tidak muat di kisi ini</string>
+    <string name="home_widget_sizing">Menyesuaikan ukuran widget…</string>
+    <string name="home_widgets">widget</string>
 </resources>

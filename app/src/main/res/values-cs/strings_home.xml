@@ -68,4 +68,10 @@
     <string name="home_clear_text">vymazat</string>
     <string name="home_create_wallpaper">tapeta</string>
     <string name="home_back_to_voice">zpět k hlasu</string>
+    <string name="home_add_android_widget">přidat widget pro Android</string>
+    <string name="home_configure">nastavit</string>
+    <string name="home_widget_unavailable">Tento widget není dostupný</string>
+    <string name="home_widget_doesnt_fit">Widget se do této mřížky nevejde</string>
+    <string name="home_widget_sizing">Upravuji velikost widgetu…</string>
+    <string name="home_widgets">widgety</string>
 </resources>

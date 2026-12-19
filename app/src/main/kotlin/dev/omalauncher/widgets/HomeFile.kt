@@ -1,6 +1,5 @@
 package dev.omalauncher.widgets
 
-
 sealed interface Tile {
     val cell: Cell?
 }
@@ -21,6 +20,12 @@ data class FolderTile(
     override val cell: Cell? = null,
 ) : Tile
 
+data class AndroidWidgetTile(
+    val appWidgetId: Int,
+    val provider: String? = null,
+    override val cell: Cell? = null,
+) : Tile
+
 sealed interface PageEntry
 
 data class FacePage(
@@ -35,6 +40,47 @@ data class HomeLayout(
     val columns: Int,
     val pages: List<PageEntry>,
 )
+
+internal fun appendAndroidWidgetTiles(
+    pages: List<PageEntry>,
+    widgets: List<Pair<Int?, AndroidWidgetTile>>,
+): List<PageEntry> {
+    val result = pages.toMutableList()
+    for ((targetPage, tile) in widgets) {
+        val targetIndex = targetPage?.let { HomeFile.numbers(result).indexOf(it) } ?: -1
+        when {
+            targetIndex >= 0 && result[targetIndex] is TilePage -> {
+                val page = result[targetIndex] as TilePage
+                result[targetIndex] = page.copy(tiles = page.tiles + tile)
+            }
+            targetIndex >= 0 -> result.add(targetIndex + 1, TilePage(listOf(tile)))
+            targetPage != null -> {
+                val firstTile = result.indexOfFirst { it is TilePage }.let { if (it < 0) result.size else it }
+                val insertion = (firstTile + targetPage - 1).coerceIn(0, result.size)
+                result.add(insertion, TilePage(listOf(tile)))
+            }
+            else -> {
+                val lastTile = result.indexOfLast { it is TilePage }
+                if (lastTile >= 0) {
+                    val page = result[lastTile] as TilePage
+                    result[lastTile] = page.copy(tiles = page.tiles + tile)
+                } else {
+                    result += TilePage(listOf(tile))
+                }
+            }
+        }
+    }
+    return result
+}
+
+internal fun declaredAndroidWidgetIds(layouts: Iterable<HomeLayout>): Set<Int> =
+    buildSet {
+        layouts.forEach { layout ->
+            layout.pages.filterIsInstance<TilePage>().forEach { page ->
+                page.tiles.filterIsInstance<AndroidWidgetTile>().forEach { add(it.appWidgetId) }
+            }
+        }
+    }
 
 /** Agents and the user edit layout.toml too: keys it doesn't know at the top are kept, as in style.toml. */
 object HomeFile {
@@ -56,8 +102,9 @@ object HomeFile {
         """
         |# Home's pages, left to right: a face, or tiles on a grid of `columns` columns (home.columns in
         |# ../style/style.toml sets the grid). Moving things on the phone rewrites this file, and home
-        |# follows edits to it. A tile is { widget = "file.owl" }, { app = "…" } or { folder = "name", apps = [...] },
-        |# at x, y (cells from the top left) and w, h wide and tall; without x and y it takes the first free spot.
+        |# follows edits to it. A tile is { widget = "file.owl" }, { app = "…" }, { folder = "name", apps = [...] }
+        |# or { androidWidget = <id>, provider = "package/class" }. Tiles can be placed at x, y and sized w, h; without a place it takes
+        |# the first free spot.
         |# A widget file left out stays where it is, and a new one goes by its own page:, order: and size:;
         |# an app left out comes off home. An app is a package, "pkg/activity" (with "@profile" for a work
         |# profile's), "linux:<desktop id>", "owl:<file>" or "launcher:store", the app store.
@@ -72,6 +119,7 @@ object HomeFile {
         val layout: HomeLayout,
         val screens: Map<Screen, HomeLayout>,
         val problems: List<String>,
+        val isValid: Boolean,
     )
 
     /**
@@ -115,11 +163,15 @@ object HomeFile {
             is WidgetTile -> out["widget"] = tile.file
             is AppTile -> out["app"] = tile.app
             is FolderTile -> out["folder"] = tile.name.orEmpty()
+            is AndroidWidgetTile -> {
+                out["androidWidget"] = tile.appWidgetId.toDouble()
+                tile.provider?.let { out["provider"] = it }
+            }
         }
         tile.cell?.let { c ->
             out["x"] = c.x.toDouble()
             out["y"] = c.y.toDouble()
-            if (tile is WidgetTile) {
+            if (tile is WidgetTile || tile is AndroidWidgetTile) {
                 out["w"] = c.w.toDouble()
                 out["h"] = c.h.toDouble()
             }
@@ -139,7 +191,7 @@ object HomeFile {
             if (screen != Screen.MAIN && pageKey(screen) !in table && columnsKey(screen) !in table) continue
             screens[screen] = decodeScreen(table, screen, columnsOf(screen), problems)
         }
-        return Decoded(screens.getValue(Screen.MAIN), screens, problems)
+        return Decoded(screens.getValue(Screen.MAIN), screens, problems, problems.isEmpty())
     }
 
     private fun decodeScreen(
@@ -193,17 +245,33 @@ object HomeFile {
         problems: MutableList<String>,
     ): Tile? {
         if (t !is Map<*, *>) {
-            problems += "$where: write a tile as { widget = \"…\" }, { app = \"…\" } or { folder = \"…\", apps = [...] }"
+            problems += "$where: write a tile as { widget = \"…\" }, { app = \"…\" }, { folder = \"…\", apps = [...] } or { androidWidget = <id> }"
             return null
         }
-        val kinds = listOf("widget", "app", "folder").filter { it in t }
+        val kinds = listOf("widget", "app", "folder", "androidWidget").filter { it in t }
         if (kinds.size != 1) {
-            problems += "$where: a tile is one of widget, app or folder"
+            problems += "$where: a tile is one of widget, app, folder or androidWidget"
             return null
         }
         val kind = kinds[0]
-        val known = setOf(kind, "x", "y", "w", "h") + if (kind == "folder") setOf("apps") else emptySet()
+        val known = setOf(kind, "x", "y", "w", "h") + when (kind) {
+            "folder" -> setOf("apps")
+            "androidWidget" -> setOf("provider")
+            else -> emptySet()
+        }
         for (k in t.keys) if (k !in known) problems += "$where: $k isn't a $kind tile's"
+        if (kind == "androidWidget") {
+            val id = whole(t[kind] ?: Double.NaN)?.takeIf { it >= 0 }
+            if (id == null) {
+                problems += "$where: androidWidget takes a non-negative widget ID"
+                return null
+            }
+            val provider = t["provider"] as? String
+            if ("provider" in t && (provider == null || !validProvider(provider))) {
+                problems += "$where: provider takes a flattened component name in quotes"
+            }
+            return AndroidWidgetTile(id, provider, cell(t, true, where, problems))
+        }
         val name = t[kind] as? String
         if (name == null || (kind != "folder" && name.isBlank())) {
             problems += "$where: $kind takes a name in quotes"
@@ -247,4 +315,13 @@ object HomeFile {
     }
 
     private fun whole(v: Any) = (v as? Double)?.takeIf { it == Math.rint(it) && kotlin.math.abs(it) < 1e6 }?.toInt()
+
+    private fun validProvider(value: String): Boolean {
+        val separator = value.indexOf('/')
+        if (separator <= 0 || separator == value.lastIndex) return false
+        val packageName = value.substring(0, separator)
+        val className = value.substring(separator + 1)
+        return packageName.split('.').all { it.isNotBlank() } &&
+            className.isNotBlank() && className.none(Char::isWhitespace)
+    }
 }

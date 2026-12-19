@@ -75,4 +75,10 @@
     <string name="home_clear_text">leeren</string>
     <string name="home_create_wallpaper">hintergrund</string>
     <string name="home_back_to_voice">zurück zur sprache</string>
+    <string name="home_add_android_widget">android-Widget hinzufügen</string>
+    <string name="home_configure">konfigurieren</string>
+    <string name="home_widget_unavailable">dieses widget ist nicht verfügbar</string>
+    <string name="home_widget_doesnt_fit">widget passt nicht in dieses raster</string>
+    <string name="home_widget_sizing">widget wird angepasst…</string>
+    <string name="home_widgets">widgets</string>
 </resources>

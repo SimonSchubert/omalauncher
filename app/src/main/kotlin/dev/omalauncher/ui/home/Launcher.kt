@@ -195,6 +195,11 @@ private fun DesktopScreen(
                     state.sharing = spec
                 },
                 removeOwl = { spec -> runtime.widgets.removeWidget(spec) },
+                hasWidgets = runtime.widgets.androidWidgets::hasProviders,
+                widgets = { packageName, profile ->
+                    state.closeNow()
+                    state.onAddAndroidWidgetsForApp(packageName, profile)
+                },
             )
         }
 
@@ -296,6 +301,19 @@ private fun DesktopScreen(
 
     if (!panelShown) VoiceBubble(runtime, Modifier.safePadding())
     HomeMenu(runtime, state)
+    state.androidWidgetProviders?.let { providers ->
+        AndroidWidgetPicker(
+            providers = providers,
+            androidWidgets = runtime.widgets.androidWidgets,
+            screen = runtime.widgets.layout.screen,
+            geometry = runtime.widgets.layout.geometry,
+            onSelect = { provider ->
+                state.androidWidgetProviders = null
+                state.onSelectAndroidWidget(provider)
+            },
+            onDismiss = { state.androidWidgetProviders = null },
+        )
+    }
     PulledPanel(runtime, state)
     ThemesOverlay(runtime, state)
     FileErrors(listOf(StyleStore.FILE to runtime.style.errors, HomeStore.FILE to runtime.widgets.home.errors) + runtime.gestureProblems())

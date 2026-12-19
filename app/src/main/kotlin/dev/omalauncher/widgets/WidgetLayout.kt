@@ -39,6 +39,18 @@ const val FACE_PAGE = 0
 
 fun isFacePage(page: Int) = page <= FACE_PAGE
 
+data class WidgetGridGeometry(
+    val cellWidthPx: Float,
+    val cellHeightPx: Float,
+    val gapPx: Int,
+    val availableWidthPx: Int,
+    val availableHeightPx: Int,
+    val columns: Int,
+    val rows: Int,
+    val screen: Screen,
+    val turned: Boolean,
+)
+
 /** A saved layout that doesn't say its columns has this many. */
 const val CLASSIC_COLUMNS = 6
 
@@ -254,6 +266,7 @@ class WidgetLayout(
                 continue
             }
             if (cells[item.key] != null) continue
+            if (item is AndroidWidgetItem && !item.providerSizeReady) continue
             val spot = freeSpot(item, items, cols, rows)
             if (spot == null) {
                 homeless += item
@@ -312,18 +325,19 @@ class WidgetLayout(
         save()
     }
 
-    @Volatile var geometry: Triple<Float, Float, Int>? = null
+    var geometry: WidgetGridGeometry? by mutableStateOf(null)
 
     @Volatile var pageSize: Pair<Int, Int>? = null
 
-    @Volatile var turned = false
+    var turned by mutableStateOf(false)
 
     fun tilePx(
         cells: Pair<Int, Int>,
         metrics: android.util.DisplayMetrics,
     ): Pair<Int, Int> {
+        val measured = geometry
         val (cellW, cellH, gap) =
-            geometry ?: run {
+            measured?.let { Triple(it.cellWidthPx, it.cellHeightPx, it.gapPx) } ?: run {
                 val gap = Math.round(6 * metrics.density)
                 val cell = (metrics.widthPixels - gap) / columns.toFloat()
                 Triple(cell, cell, gap)

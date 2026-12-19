@@ -78,4 +78,10 @@
     <string name="home_clear_text">очистить</string>
     <string name="home_create_wallpaper">обои</string>
     <string name="home_back_to_voice">вернуться к голосу</string>
+    <string name="home_add_android_widget">добавить виджет Android</string>
+    <string name="home_configure">настроить</string>
+    <string name="home_widget_unavailable">этот виджет недоступен</string>
+    <string name="home_widget_doesnt_fit">Виджет не помещается в эту сетку</string>
+    <string name="home_widget_sizing">Подгоняем размер виджета…</string>
+    <string name="home_widgets">виджеты</string>
 </resources>

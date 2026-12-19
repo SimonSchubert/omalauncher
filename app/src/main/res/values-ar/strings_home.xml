@@ -110,4 +110,10 @@
     <string name="home_clear_text">مسح</string>
     <string name="home_create_wallpaper">خلفية</string>
     <string name="home_back_to_voice">العودة إلى الصوت</string>
+    <string name="home_add_android_widget">إضافة أداة Android</string>
+    <string name="home_configure">تهيئة</string>
+    <string name="home_widget_unavailable">هذه الأداة غير متاحة</string>
+    <string name="home_widget_doesnt_fit">لا يتسع هذا الإطار للشبكة</string>
+    <string name="home_widget_sizing">جارٍ تحديد حجم الأداة…</string>
+    <string name="home_widgets">أدوات</string>
 </resources>

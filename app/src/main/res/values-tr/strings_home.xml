@@ -74,4 +74,10 @@
     <string name="home_clear_text">temizle</string>
     <string name="home_create_wallpaper">duvar kağıdı</string>
     <string name="home_back_to_voice">sese dön</string>
+    <string name="home_add_android_widget">android widget’ı ekle</string>
+    <string name="home_configure">yapılandır</string>
+    <string name="home_widget_unavailable">bu widget kullanılamıyor</string>
+    <string name="home_widget_doesnt_fit">Widget bu ızgaraya sığmıyor</string>
+    <string name="home_widget_sizing">Widget boyutu ayarlanıyor…</string>
+    <string name="home_widgets">widget</string>
 </resources>

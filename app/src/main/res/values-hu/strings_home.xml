@@ -64,4 +64,10 @@
     <string name="home_clear_text">törlés</string>
     <string name="home_create_wallpaper">háttérkép</string>
     <string name="home_back_to_voice">vissza a hanghoz</string>
+    <string name="home_add_android_widget">Android-widget hozzáadása</string>
+    <string name="home_configure">beállítás</string>
+    <string name="home_widget_unavailable">Ez a widget nem érhető el</string>
+    <string name="home_widget_doesnt_fit">A widget nem fér el ezen a rácson</string>
+    <string name="home_widget_sizing">Widget méretezése…</string>
+    <string name="home_widgets">widgetek</string>
 </resources>

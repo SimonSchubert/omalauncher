@@ -77,4 +77,10 @@
     <string name="home_clear_text">borrar</string>
     <string name="home_create_wallpaper">fondo de pantalla</string>
     <string name="home_back_to_voice">volver a voz</string>
+    <string name="home_add_android_widget">añadir widget de Android</string>
+    <string name="home_configure">configurar</string>
+    <string name="home_widget_unavailable">este widget no está disponible</string>
+    <string name="home_widget_doesnt_fit">El widget no cabe en esta cuadrícula</string>
+    <string name="home_widget_sizing">Ajustando el tamaño del widget…</string>
+    <string name="home_widgets">widgets</string>
 </resources>

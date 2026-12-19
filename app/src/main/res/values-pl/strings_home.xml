@@ -106,4 +106,10 @@
     <string name="home_clear_text">wyczyść</string>
     <string name="home_create_wallpaper">tapeta</string>
     <string name="home_back_to_voice">wróć do głosu</string>
+    <string name="home_add_android_widget">dodaj widżet Androida</string>
+    <string name="home_configure">konfiguruj</string>
+    <string name="home_widget_unavailable">ten widżet jest niedostępny</string>
+    <string name="home_widget_doesnt_fit">Widget nie mieści się w tej siatce</string>
+    <string name="home_widget_sizing">Dopasowywanie rozmiaru widżetu…</string>
+    <string name="home_widgets">widżety</string>
 </resources>

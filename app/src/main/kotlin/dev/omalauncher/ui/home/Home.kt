@@ -23,6 +23,7 @@ import dev.omalauncher.widgets.HomeItem
 import dev.omalauncher.widgets.Screen
 import dev.omalauncher.widgets.Shortcut
 import dev.omalauncher.widgets.WidgetItem
+import dev.omalauncher.widgets.AndroidWidgetItem
 import dev.omalauncher.widgets.WidgetSpec
 import dev.omalauncher.widgets.app
 import androidx.compose.foundation.layout.Box
@@ -47,6 +48,7 @@ import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.viewinterop.AndroidView
@@ -109,9 +111,12 @@ import dev.omalauncher.theme.LauncherStyle
 import dev.omalauncher.ui.MenuItems
 import dev.omalauncher.ui.Mono
 import dev.omalauncher.theme.Palette
+import androidx.compose.ui.graphics.toArgb
+import androidx.core.graphics.ColorUtils
 import dev.omalauncher.ui.TextSize
 import dev.omalauncher.ui.extraKeysWanted
 import dev.omalauncher.ui.frame
+import dev.omalauncher.ui.tile
 import dev.omalauncher.ui.passesKeys
 import dev.omalauncher.SettingsPage
 import dev.omalauncher.ui.keyActivated
@@ -292,6 +297,11 @@ fun HomeScreen(
         when (item) {
             is WidgetItem -> engine.removeWidget(item.spec)
             is Shortcut, is Folder -> engine.shortcuts.remove(item.key)
+            is AndroidWidgetItem -> {
+                engine.androidWidgets.remove(item.appWidgetId)
+                engine.home.removeAndroidWidgetTile(item.appWidgetId)
+                return
+            }
         }
         engine.layout.remove(item.key)
     }
@@ -446,6 +456,20 @@ fun HomeScreen(
                             EditAction(stringResource(R.string.home_share)) {
                                 state.editing = null
                                 state.sharing = spec
+                            }
+                        }
+                        if (item is Shortcut && item.component != null && engine.androidWidgets.hasProviders(item.component.packageName, item.profile)) {
+                            EditAction(stringResource(R.string.home_widgets)) {
+                                state.editing = null
+                                state.onAddAndroidWidgetsForApp(item.component.packageName, item.profile)
+                            }
+                        }
+                        if (item is AndroidWidgetItem && engine.androidWidgets.providerInfo(item.appWidgetId)?.let {
+                                it.configure != null && it.widgetFeatures and android.appwidget.AppWidgetProviderInfo.WIDGET_FEATURE_RECONFIGURABLE != 0
+                            } == true) {
+                            EditAction(stringResource(R.string.home_configure)) {
+                                state.editing = null
+                                state.onConfigureAndroidWidget(item.appWidgetId)
                             }
                         }
                         EditAction(stringResource(R.string.home_remove), Palette.red) { remove(item) }
@@ -646,6 +670,7 @@ private fun HomeTile(
     val open: () -> Unit =
         when (item) {
             is WidgetItem -> { -> engine.tap(item.spec) }
+            is AndroidWidgetItem -> { -> }
             is Shortcut -> { ->
                 arrange.folder = null
                 runtime.open(item)
@@ -658,7 +683,7 @@ private fun HomeTile(
             when (item) {
                 is Shortcut -> runtime.hasDot(item)
                 is Folder -> item.apps.any(runtime::hasDot)
-                is WidgetItem -> false
+                is WidgetItem, is AndroidWidgetItem -> false
             }
         }
     }
@@ -695,6 +720,31 @@ private fun HomeTile(
                 onFix = { log -> state.withAgent(runtime, "Fix ${item.spec.name}") { fixDependenciesCommand(it, item.spec, log) } },
             )
         }
+        is AndroidWidgetItem -> {
+            val localView = LocalView.current
+            val revision = engine.androidWidgets.providerRevision
+            val available = remember(item.appWidgetId, item.provider, revision) {
+                item.provider != null && engine.androidWidgets.providerInfo(item.appWidgetId)?.provider == item.provider
+            }
+            val hostView = remember(localView.context, item.appWidgetId, item.provider, available) {
+                if (available) engine.androidWidgets.view(localView.context, item.appWidgetId, androidWidgetColors()) else null
+            }
+            if (item.provider == null) AndroidWidgetUnavailable(tile.tile(highlighted).fillMaxSize(), R.string.home_widget_unavailable)
+            else if (hostView == null) AndroidWidgetUnavailable(tile.tile(highlighted).fillMaxSize(), R.string.home_widget_unavailable)
+            else if (!item.providerSizeReady) AndroidWidgetUnavailable(tile.tile(highlighted).fillMaxSize(), R.string.home_widget_sizing)
+            else if (!item.providerSizeFits) AndroidWidgetUnavailable(tile.tile(highlighted).fillMaxSize(), R.string.home_widget_doesnt_fit)
+            else AndroidView(
+                factory = { hostView },
+                modifier = tile.tile(highlighted).fillMaxSize().clearFocusOnDetach(hostView).onSizeChanged { size ->
+                    engine.androidWidgets.updateSize(item.appWidgetId, with(density) { size.width.toDp().value.toInt() }, with(density) { size.height.toDp().value.toInt() })
+                },
+                update = { view ->
+                    (view as? android.appwidget.AppWidgetHostView)?.let {
+                        engine.androidWidgets.updateColors(it.context, it, androidWidgetColors())
+                    }
+                },
+            )
+        }
         is Shortcut ->
             ShortcutTile(
                 shortcut = item,
@@ -717,6 +767,35 @@ private fun HomeTile(
                 onTap = open,
                 dot = dot,
             )
+    }
+}
+
+private fun androidWidgetColors(): Map<String, Int> {
+    val tones = listOf(0, 10, 50) + (100..1000 step 100)
+    val schemes = listOf(
+        "accent1" to Palette.accent.toArgb(),
+        "accent2" to Palette.surface.toArgb(),
+        "accent3" to Palette.muted.toArgb(),
+        "neutral1" to Palette.foreground.toArgb(),
+        "neutral2" to Palette.muted.toArgb(),
+    )
+    val background = Palette.background.toArgb()
+    val foreground = Palette.foreground.toArgb()
+    val dark = ColorUtils.calculateLuminance(background) < ColorUtils.calculateLuminance(foreground)
+    val low = if (dark) foreground else background
+    val high = if (dark) background else foreground
+    return buildMap {
+        for ((scheme, middle) in schemes) {
+            for (tone in tones) {
+                val ratio = tone / 1000f
+                val color = if (ratio <= 0.5f) {
+                    ColorUtils.blendARGB(low, middle, ratio * 2f)
+                } else {
+                    ColorUtils.blendARGB(middle, high, (ratio - 0.5f) * 2f)
+                }
+                put("system_${scheme}_$tone", color)
+            }
+        }
     }
 }
 

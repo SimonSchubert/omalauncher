@@ -100,4 +100,10 @@
     <string name="home_clear_text">xóa</string>
     <string name="home_create_wallpaper">hình nền</string>
     <string name="home_back_to_voice">quay lại giọng nói</string>
+    <string name="home_add_android_widget">thêm tiện ích Android</string>
+    <string name="home_configure">cấu hình</string>
+    <string name="home_widget_unavailable">tiện ích này không khả dụng</string>
+    <string name="home_widget_doesnt_fit">Widget không vừa lưới này</string>
+    <string name="home_widget_sizing">Đang điều chỉnh kích thước tiện ích…</string>
+    <string name="home_widgets">tiện ích</string>
 </resources>

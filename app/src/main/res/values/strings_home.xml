@@ -102,4 +102,10 @@
     <string name="home_clear_text">clear</string>
     <string name="home_create_wallpaper">wallpaper</string>
     <string name="home_back_to_voice">back to voice</string>
+    <string name="home_add_android_widget">add Android widget</string>
+    <string name="home_configure">configure</string>
+    <string name="home_widget_unavailable">This widget is unavailable</string>
+    <string name="home_widget_doesnt_fit">Widget doesn’t fit this grid</string>
+    <string name="home_widget_sizing">Sizing widget…</string>
+    <string name="home_widgets">widgets</string>
 </resources>

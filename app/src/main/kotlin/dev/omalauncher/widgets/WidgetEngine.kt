@@ -113,6 +113,7 @@ class WidgetEngine(
     private val instances = mutableStateMapOf<String, WidgetInstance>()
     val layout = WidgetLayout(context)
     val shortcuts = Shortcuts(context, layout)
+    val androidWidgets = AndroidWidgets(context)
 
     val home =
         HomeStore(context, this, runtime).also { home ->
@@ -373,10 +374,15 @@ class WidgetEngine(
             when (item) {
                 is WidgetItem -> removeWidget(item.spec)
                 is Shortcut, is Folder -> shortcuts.remove(item.key)
+                is AndroidWidgetItem -> {
+                    androidWidgets.remove(item.appWidgetId)
+                    home.removeAndroidWidgetTile(item.appWidgetId)
+                }
             }
             layout.remove(item.key)
         }
         arrangePages(pages)
+        home.changed()
     }
 
     fun moveToPage(
@@ -387,6 +393,7 @@ class WidgetEngine(
         when (item) {
             is WidgetItem -> if (screen == layout.screen) placeOnPage(item.key, page) else layout.setPage(item.key, page, screen)
             is Shortcut, is Folder -> shortcuts.move(item.key, page, screen)
+            is AndroidWidgetItem -> layout.setPage(item.key, page, screen)
         }
     }
 
@@ -491,18 +498,42 @@ class WidgetEngine(
 
     fun itemsOn(page: Int): List<HomeItem> = itemsByPage[page].orEmpty()
 
+    private fun nativeWidgetItems(screen: Screen): List<AndroidWidgetItem> {
+        val records = androidWidgets.records.filter { it.onHome }.associateBy { it.appWidgetId }
+        val saved = home.androidWidgetTiles(screen).associateBy { it.appWidgetId }
+        return saved.map { (id, tile) ->
+            val record = records[id]
+            val size = androidWidgets.providerSize(id, screen, layout.geometry?.takeIf { it.screen == screen })
+            AndroidWidgetItem(
+                appWidgetId = id,
+                page = layout.pageOn("android-widget:$id", 1, screen),
+                provider = tile.provider?.let(android.content.ComponentName::unflattenFromString) ?: record?.provider,
+                minSize = size.minimum.takeIf { size.geometryReady } ?: (1 to 1),
+                maxSize = size.maximum,
+                size = size.target,
+                resizeMode = size.resizeMode,
+                providerSizeReady = size.geometryReady,
+                providerSizeFits = size.fits,
+            )
+        }
+    }
+
     fun itemsByPageOn(screen: Screen): Map<Int, List<HomeItem>> {
         if (screen == layout.screen) return itemsByPage
+        layout.pageStamp
         val widgets = specs.filter(::onHome).map { spec -> WidgetItem(spec.onPage(layout.pageOn(spec.file.name, spec.program?.page ?: if (spec.isFace) FACE_PAGE else 1, screen))) }
-        return (widgets + shortcuts.onGrid(screen)).groupBy { it.page }
+        val nativeWidgets = nativeWidgetItems(screen)
+        return (widgets + shortcuts.onGrid(screen) + nativeWidgets).groupBy { it.page }
     }
 
     private val itemsByPage by derivedStateOf {
-        (specs.filter(::onHome).map(::WidgetItem) + shortcuts.onGrid()).groupBy { it.page }
+        layout.pageStamp
+        (specs.filter(::onHome).map(::WidgetItem) + shortcuts.onGrid() + nativeWidgetItems(layout.screen)).groupBy { it.page }
     }
 
     private val pageList by derivedStateOf {
-        (specs.filter(::onHome).map { it.page } + shortcuts.onGrid().map { it.page }).distinct().sorted().ifEmpty { listOf(1) }
+        layout.pageStamp
+        (specs.filter(::onHome).map { it.page } + shortcuts.onGrid().map { it.page } + nativeWidgetItems(layout.screen).map { it.page }).distinct().sorted().ifEmpty { listOf(1) }
     }
 
     val pages: List<Int> get() = pageList
@@ -765,8 +796,27 @@ class WidgetEngine(
             runtime.drawOwlIcons(parsed.filter { it.kind == OwlKind.App })
             allLoaded = true
             home.loaded()
+            cleanupUninstalledAndroidWidgets()
         }
         checkDependencies(parsed)
+    }
+
+    @androidx.annotation.MainThread
+    fun cleanupUninstalledAndroidWidgets(packageName: String? = null, replacing: Boolean = false) {
+        androidWidgets.refreshProviderAvailability()
+        if (replacing) return
+        val tiles = home.androidWidgetTiles()
+        val removeIds = tiles.filter { tile ->
+            val provider = tile.provider?.let(android.content.ComponentName::unflattenFromString)
+                ?: androidWidgets.records.firstOrNull { it.appWidgetId == tile.appWidgetId }?.provider
+            provider != null && (packageName == null || packageName == provider.packageName) &&
+                androidWidgets.confirmedUninstalled(tile.appWidgetId, provider)
+        }.map { it.appWidgetId }.toSet()
+        removeIds.forEach { id ->
+            androidWidgets.remove(id)
+            home.removeAndroidWidgetTile(id)
+        }
+        if (removeIds.isNotEmpty()) home.changed()
     }
 
     /**
@@ -1252,6 +1302,11 @@ class WidgetEngine(
             and the path of a PNG of the tile or view, drawn with live data; look at it to check the layout. examples/
             holds more widgets to learn from or move up to use. Scripts and hooks can set a running widget's state or
             refresh it with `owl-send <file> set <state> <value>` and `owl-send <file> refresh`.
+
+            To add a real Android app widget as its own home-screen tile, long-press empty home space,
+            choose “Add Android widget”, then select and configure the provider. The widget appears as a
+            standalone resizable tile; Android widgets cannot be embedded inside an OWL file. Remove its
+            tile through the launcher's normal home-tile removal action.
 
             ## The launcher's look and home
 

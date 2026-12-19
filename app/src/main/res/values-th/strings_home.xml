@@ -62,4 +62,10 @@
     <string name="home_clear_text">ล้าง</string>
     <string name="home_create_wallpaper">วอลเปเปอร์</string>
     <string name="home_back_to_voice">กลับไปที่เสียง</string>
+    <string name="home_add_android_widget">เพิ่มวิดเจ็ต Android</string>
+    <string name="home_configure">กำหนดค่า</string>
+    <string name="home_widget_unavailable">วิดเจ็ตนี้ไม่พร้อมใช้งาน</string>
+    <string name="home_widget_doesnt_fit">วิดเจ็ตไม่พอดีกับตารางนี้</string>
+    <string name="home_widget_sizing">กำลังปรับขนาดวิดเจ็ต…</string>
+    <string name="home_widgets">วิดเจ็ต</string>
 </resources>
