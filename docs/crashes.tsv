@@ -162,3 +162,4 @@ a14c1dca1b8b052fcd6f7e776d50c160	fixed-in	59	Vivo runs the wallpaper's engine on
 dab9a06b9654bc21f9880302ee79791f	not-app	58	SIGABRT with only a worker thread waiting in an ART suspend check, no cause in the trace; one Pixel 10 Pro on API 37
 e6dad16c8ba94ba448b8efef83be6bca	not-app	57	DeadSystemException: the system server had died; one Tecno POVA 7 on API 36
 de1457469895a09986260d83059aa953	not-app	57	DeadSystemException in Activity.onStop: the system server had died; one Tecno POVA 7 on API 36
+5f4ef3edb877d34267d491ffbe38f198	fixed-in	60	adding a terminal widget from the store while the widgets folder was missing (before the launcher's first start had created it, or after it was deleted); writing a widget creates the folder now
