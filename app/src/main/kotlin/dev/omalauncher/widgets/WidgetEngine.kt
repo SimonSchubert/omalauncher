@@ -218,6 +218,10 @@ class WidgetEngine(
         changes.trySend(false)
     }
 
+    internal fun packageDatabaseRestored() {
+        changes.trySend(false)
+    }
+
     fun waitsForLinux(spec: WidgetSpec) = !linux && spec.program?.needsLinux == true
 
     var openScreen by mutableStateOf<String?>(null)

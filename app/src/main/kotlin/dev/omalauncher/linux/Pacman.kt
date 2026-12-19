@@ -1,18 +1,30 @@
 package dev.omalauncher.linux
 
 import android.content.Context
+import android.os.FileObserver
 import android.util.Log
 import androidx.annotation.StringRes
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import dev.omalauncher.storage.LauncherData
 import dev.omalauncher.R
 import dev.omalauncher.upgrade.Managed
 import dev.omalauncher.upgrade.Policy
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import java.io.File
 
@@ -43,6 +55,79 @@ class Pacman(
     val revision = mutableIntStateOf(0)
 
     private val localDb = File(proot.rootfs, "var/lib/pacman/local")
+
+    private val database = PacmanDatabase(proot.rootfs, File(proot.filesDir, "pacman-db-v1.zip"))
+    private var databaseObserver: FileObserver? = null
+    private var snapshotJob: Job? = null
+
+    internal enum class Recovery { Idle, Working, Restored, Present, NoBackup, Outdated, Busy, Failed }
+
+    internal var recovery by mutableStateOf(Recovery.Idle)
+        private set
+
+    internal fun startDatabaseBackups(scope: CoroutineScope) {
+        if (databaseObserver != null) return
+        val requests = Channel<Unit>(Channel.CONFLATED)
+        val watched = File(proot.rootfs, "var/log")
+        databaseObserver =
+            object : FileObserver(watched, CLOSE_WRITE or MOVED_TO) {
+                override fun onEvent(event: Int, path: String?) {
+                    if (path == "pacman.log") requests.trySend(Unit)
+                }
+            }.also { it.startWatching() }
+        requests.trySend(Unit)
+        snapshotJob = scope.launch {
+            for (request in requests) {
+                delay(500)
+                requests.tryReceive()
+                lock.withLock {
+                    withContext(Dispatchers.IO) {
+                        runCatching { database.snapshot() }.onFailure { Log.w(TAG, "could not back up the package database", it) }
+                    }
+                }
+            }
+        }
+    }
+
+    internal suspend fun stopDatabaseBackups() {
+        databaseObserver?.stopWatching()
+        databaseObserver = null
+        snapshotJob?.cancelAndJoin()
+        snapshotJob = null
+    }
+
+    internal suspend fun forgetDatabaseBackup() {
+        stopDatabaseBackups()
+        lock.withLock {
+            withContext(Dispatchers.IO) {
+                runCatching { database.forget() }.onFailure { Log.w(TAG, "could not delete the package database backup", it) }
+            }
+        }
+        recovery = Recovery.Idle
+    }
+
+    internal suspend fun restoreDatabase(): Boolean {
+        recovery = Recovery.Working
+        try {
+            val result = lock.withLock { withContext(Dispatchers.IO) { database.restore() } }
+            recovery =
+                when (result) {
+                    PacmanDatabase.Restore.Restored -> Recovery.Restored
+                    PacmanDatabase.Restore.Present -> Recovery.Present
+                    PacmanDatabase.Restore.NoBackup -> Recovery.NoBackup
+                    PacmanDatabase.Restore.Outdated -> Recovery.Outdated
+                    PacmanDatabase.Restore.Busy -> Recovery.Busy
+                }
+            if (recovery == Recovery.Restored) revision.intValue++
+        } catch (e: CancellationException) {
+            recovery = Recovery.Idle
+            throw e
+        } catch (e: Exception) {
+            Log.w(TAG, "could not restore the package database", e)
+            recovery = Recovery.Failed
+        }
+        return recovery == Recovery.Restored
+    }
 
     suspend fun search(query: String): List<Package> =
         coroutineScope {

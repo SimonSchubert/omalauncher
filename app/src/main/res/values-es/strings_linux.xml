@@ -241,4 +241,14 @@
     <string name="linux_app_uninstall_failed">no se pudo desinstalar %1$s</string>
     <string name="licenses_use_digital_eye">fondo animado de daniil43ru</string>
     <string name="licenses_use_jetbrains_mono">dígitos del fondo digital eye</string>
+    <string name="linux_recovery_title">base de datos de paquetes</string>
+    <string name="linux_recovery_restore">restaurar</string>
+    <string name="linux_recovery_description">Restaura la lista de paquetes desde la copia de seguridad del lanzador.</string>
+    <string name="linux_recovery_working">Restaurando la base de datos de paquetes…</string>
+    <string name="linux_recovery_restored">Se restauró la base de datos de paquetes.</string>
+    <string name="linux_recovery_present">La base de datos de paquetes ya existe.</string>
+    <string name="linux_recovery_no_backup">Aún no hay una copia de seguridad de la base de datos de paquetes.</string>
+    <string name="linux_recovery_outdated">Los paquetes cambiaron después de crear la copia.</string>
+    <string name="linux_recovery_busy">Pacman está ocupado. Vuelve a intentarlo cuando termine.</string>
+    <string name="linux_recovery_failed">No se pudo restaurar la base de datos de paquetes.</string>
 </resources>

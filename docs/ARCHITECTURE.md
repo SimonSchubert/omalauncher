@@ -286,6 +286,12 @@ untouched, plus `mise outdated`. When updates are pending, a dot shows on the
 app list's settings gear. "update all" in settings runs `pacman -Syyu` and then
 `mise upgrade` as one job. Nothing updates automatically.
 
+Settings › Linux restores a missing pacman database from a copy kept in the
+launcher's Android files. The launcher takes a copy when Linux starts and
+after pacman writes its transaction log. Recovery takes pacman's database
+lock and checks the transaction log against the copy before restoring it.
+It runs on the Android side, including while Linux is stopped.
+
 **The launcher itself** updates through whatever installed it. The `play`
 build flavor asks Google Play when settings opens (`LauncherUpdates.kt` in
 `app/src/play`) and lists a newer version in the same updates box; its

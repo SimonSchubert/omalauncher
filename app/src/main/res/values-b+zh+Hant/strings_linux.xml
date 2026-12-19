@@ -230,4 +230,14 @@
     <string name="linux_app_uninstall_failed">無法解除安裝 %1$s</string>
     <string name="licenses_use_digital_eye">動態桌布，作者 daniil43ru</string>
     <string name="licenses_use_jetbrains_mono">digital eye 桌布中的數字</string>
+    <string name="linux_recovery_title">套件資料庫</string>
+    <string name="linux_recovery_restore">還原</string>
+    <string name="linux_recovery_description">從啟動器的備份還原套件清單。</string>
+    <string name="linux_recovery_working">正在還原套件資料庫…</string>
+    <string name="linux_recovery_restored">已還原套件資料庫。</string>
+    <string name="linux_recovery_present">套件資料庫已存在。</string>
+    <string name="linux_recovery_no_backup">尚無套件資料庫備份。</string>
+    <string name="linux_recovery_outdated">套件在建立備份後已變更。</string>
+    <string name="linux_recovery_busy">Pacman 正忙碌，請在完成後再試。</string>
+    <string name="linux_recovery_failed">無法還原套件資料庫。</string>
 </resources>

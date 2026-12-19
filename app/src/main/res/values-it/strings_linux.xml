@@ -240,4 +240,14 @@
     <string name="linux_app_uninstall_failed">impossibile disinstallare %1$s</string>
     <string name="licenses_use_digital_eye">sfondo animato di daniil43ru</string>
     <string name="licenses_use_jetbrains_mono">cifre dello sfondo digital eye</string>
+    <string name="linux_recovery_title">database dei pacchetti</string>
+    <string name="linux_recovery_restore">ripristina</string>
+    <string name="linux_recovery_description">Ripristina l’elenco dei pacchetti dalla copia di backup del launcher.</string>
+    <string name="linux_recovery_working">Ripristino del database dei pacchetti…</string>
+    <string name="linux_recovery_restored">Database dei pacchetti ripristinato.</string>
+    <string name="linux_recovery_present">Il database dei pacchetti è già presente.</string>
+    <string name="linux_recovery_no_backup">Non c’è ancora un backup del database dei pacchetti.</string>
+    <string name="linux_recovery_outdated">I pacchetti sono cambiati dopo la creazione del backup.</string>
+    <string name="linux_recovery_busy">Pacman è occupato. Riprova quando ha finito.</string>
+    <string name="linux_recovery_failed">Impossibile ripristinare il database dei pacchetti.</string>
 </resources>

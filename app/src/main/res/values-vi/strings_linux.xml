@@ -245,4 +245,14 @@
     <string name="linux_app_uninstall_failed">không gỡ cài đặt được %1$s</string>
     <string name="licenses_use_digital_eye">hình nền động của daniil43ru</string>
     <string name="licenses_use_jetbrains_mono">chữ số trong hình nền digital eye</string>
+    <string name="linux_recovery_title">cơ sở dữ liệu gói</string>
+    <string name="linux_recovery_restore">khôi phục</string>
+    <string name="linux_recovery_description">Khôi phục danh sách gói từ bản sao lưu của trình khởi chạy.</string>
+    <string name="linux_recovery_working">Đang khôi phục cơ sở dữ liệu gói…</string>
+    <string name="linux_recovery_restored">Đã khôi phục cơ sở dữ liệu gói.</string>
+    <string name="linux_recovery_present">Cơ sở dữ liệu gói đã tồn tại.</string>
+    <string name="linux_recovery_no_backup">Chưa có bản sao lưu cơ sở dữ liệu gói.</string>
+    <string name="linux_recovery_outdated">Các gói đã thay đổi sau khi tạo bản sao lưu.</string>
+    <string name="linux_recovery_busy">Pacman đang bận. Hãy thử lại khi tác vụ kết thúc.</string>
+    <string name="linux_recovery_failed">Không thể khôi phục cơ sở dữ liệu gói.</string>
 </resources>

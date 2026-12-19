@@ -4,6 +4,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
+import java.nio.file.Files
 import kotlin.io.path.createTempDirectory
 
 class SystemUpdatesTest {
@@ -11,6 +12,8 @@ class SystemUpdatesTest {
     @Test fun checkClearsALockNoPacmanHolds() {
         val dir = createTempDirectory("updates").toFile()
         val t = File(dir, "omalauncher-updates")
+        val local = File(dir, "local-db").apply { mkdirs() }
+        val record = File(local, "package-record").apply { writeText("installed") }
         val bin = File(dir, "bin").apply { mkdirs() }
         // pacman as it behaves: -Sy fails on a lock, otherwise takes and drops it.
         File(bin, "pacman").apply {
@@ -27,7 +30,10 @@ class SystemUpdatesTest {
         }
         val pgrep = File(bin, "pgrep").apply { writeText(""); setExecutable(true) }
         fun check(): String {
-            val script = SystemUpdates.CHECK_SCRIPT.replace("/tmp/omalauncher-updates", t.path)
+            val script =
+                SystemUpdates.CHECK_SCRIPT
+                    .replace("/tmp/omalauncher-updates", t.path)
+                    .replace("/var/lib/pacman/local", local.path)
             val process = ProcessBuilder("sh", "-c", script).redirectErrorStream(true)
             process.environment()["PATH"] = "${bin.path}:${System.getenv("PATH")}"
             return process.start().inputStream.bufferedReader().use { it.readText() }
@@ -44,6 +50,9 @@ class SystemUpdatesTest {
         pgrep.writeText("#!/bin/sh\nexit 0\n")
         assertEquals("#pacman-error\n#mise\n", check().substringBefore("{"))
         assertTrue("a held lock went", File(t, "db.lck").exists())
+        Files.delete(File(t, "local").toPath())
+        assertTrue(t.deleteRecursively())
+        assertTrue(record.isFile)
         dir.deleteRecursively()
     }
 }

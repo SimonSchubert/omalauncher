@@ -240,4 +240,14 @@
     <string name="linux_app_uninstall_failed">impossible de désinstaller %1$s</string>
     <string name="licenses_use_digital_eye">fond d\'écran animé de daniil43ru</string>
     <string name="licenses_use_jetbrains_mono">chiffres du fond d\'écran digital eye</string>
+    <string name="linux_recovery_title">base de données des paquets</string>
+    <string name="linux_recovery_restore">restaurer</string>
+    <string name="linux_recovery_description">Restaurez la liste des paquets depuis la sauvegarde du lanceur.</string>
+    <string name="linux_recovery_working">Restauration de la base de données des paquets…</string>
+    <string name="linux_recovery_restored">Base de données des paquets restaurée.</string>
+    <string name="linux_recovery_present">La base de données des paquets est déjà présente.</string>
+    <string name="linux_recovery_no_backup">La base de données des paquets n’a pas encore de sauvegarde.</string>
+    <string name="linux_recovery_outdated">Les paquets ont changé depuis la sauvegarde.</string>
+    <string name="linux_recovery_busy">Pacman est occupé. Réessayez une fois son opération terminée.</string>
+    <string name="linux_recovery_failed">Impossible de restaurer la base de données des paquets.</string>
 </resources>

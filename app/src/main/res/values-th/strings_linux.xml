@@ -215,4 +215,14 @@
     <string name="linux_app_uninstall_failed">ถอนการติดตั้ง %1$s ไม่ได้</string>
     <string name="licenses_use_digital_eye">วอลเปเปอร์เคลื่อนไหวโดย daniil43ru</string>
     <string name="licenses_use_jetbrains_mono">ตัวเลขในวอลเปเปอร์ digital eye</string>
+    <string name="linux_recovery_title">ฐานข้อมูลแพ็กเกจ</string>
+    <string name="linux_recovery_restore">กู้คืน</string>
+    <string name="linux_recovery_description">กู้คืนรายการแพ็กเกจจากข้อมูลสำรองของตัวเรียกใช้งาน</string>
+    <string name="linux_recovery_working">กำลังกู้คืนฐานข้อมูลแพ็กเกจ…</string>
+    <string name="linux_recovery_restored">กู้คืนฐานข้อมูลแพ็กเกจแล้ว</string>
+    <string name="linux_recovery_present">มีฐานข้อมูลแพ็กเกจอยู่แล้ว</string>
+    <string name="linux_recovery_no_backup">ยังไม่มีข้อมูลสำรองของฐานข้อมูลแพ็กเกจ</string>
+    <string name="linux_recovery_outdated">แพ็กเกจเปลี่ยนแปลงหลังจากสร้างข้อมูลสำรอง</string>
+    <string name="linux_recovery_busy">Pacman กำลังทำงาน โปรดลองอีกครั้งเมื่อเสร็จสิ้น</string>
+    <string name="linux_recovery_failed">ไม่สามารถกู้คืนฐานข้อมูลแพ็กเกจได้</string>
 </resources>

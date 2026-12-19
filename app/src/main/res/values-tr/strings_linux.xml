@@ -235,4 +235,14 @@
     <string name="linux_app_uninstall_failed">%1$s kaldırılamadı</string>
     <string name="licenses_use_digital_eye">hareketli duvar kâğıdı, yapan: daniil43ru</string>
     <string name="licenses_use_jetbrains_mono">digital eye duvar kâğıdındaki rakamlar</string>
+    <string name="linux_recovery_title">paket veritabanı</string>
+    <string name="linux_recovery_restore">geri yükle</string>
+    <string name="linux_recovery_description">Paket listesini başlatıcının yedeğinden geri yükleyin.</string>
+    <string name="linux_recovery_working">Paket veritabanı geri yükleniyor…</string>
+    <string name="linux_recovery_restored">Paket veritabanı geri yüklendi.</string>
+    <string name="linux_recovery_present">Paket veritabanı zaten mevcut.</string>
+    <string name="linux_recovery_no_backup">Paket veritabanının henüz yedeği yok.</string>
+    <string name="linux_recovery_outdated">Yedek alındıktan sonra paketler değişti.</string>
+    <string name="linux_recovery_busy">Pacman meşgul. İşlem tamamlandığında tekrar deneyin.</string>
+    <string name="linux_recovery_failed">Paket veritabanı geri yüklenemedi.</string>
 </resources>

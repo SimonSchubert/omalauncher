@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.progressSemantics
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.verticalScroll
@@ -37,6 +38,7 @@ import dev.omalauncher.R
 import dev.omalauncher.linux.AGENTS
 import dev.omalauncher.linux.JobState
 import dev.omalauncher.linux.LinuxState
+import dev.omalauncher.linux.Pacman.Recovery
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -138,6 +140,8 @@ private fun Installed(runtime: Runtime) {
     }
     Spacer(Modifier.height(8.dp))
     CpuPinningRow(runtime)
+    Spacer(Modifier.height(8.dp))
+    PackageRecoveryRow(runtime)
     Spacer(Modifier.height(16.dp))
     val ask = remember { FocusRequester() }
     val cancel = remember { FocusRequester() }
@@ -157,6 +161,36 @@ private fun Installed(runtime: Runtime) {
                 BracketAction(stringResource(R.string.linux_remove_confirm), Palette.red, Modifier.passesKeys(), runtime::removeLinux)
                 BracketAction(stringResource(R.string.linux_cancel), Palette.muted, Modifier.focusRequester(cancel).passesKeys(ask)) { confirm = false }
             }
+        }
+    }
+}
+
+@Composable
+private fun PackageRecoveryRow(runtime: Runtime) {
+    val state = runtime.pacman.recovery
+    val status =
+        when (state) {
+            Recovery.Idle -> R.string.linux_recovery_description
+            Recovery.Working -> R.string.linux_recovery_working
+            Recovery.Restored -> R.string.linux_recovery_restored
+            Recovery.Present -> R.string.linux_recovery_present
+            Recovery.NoBackup -> R.string.linux_recovery_no_backup
+            Recovery.Outdated -> R.string.linux_recovery_outdated
+            Recovery.Busy -> R.string.linux_recovery_busy
+            Recovery.Failed -> R.string.linux_recovery_failed
+        }
+    Row(Modifier.card(), verticalAlignment = Alignment.CenterVertically) {
+        Column(Modifier.weight(1f)) {
+            BasicText(stringResource(R.string.linux_recovery_title), style = Mono.copy(fontSize = TextSize.Item))
+            BasicText(
+                stringResource(status),
+                style = Mono.copy(color = if (state == Recovery.Restored) Palette.green else Palette.muted, fontSize = TextSize.Small),
+            )
+        }
+        if (state == Recovery.Working) {
+            Spinner(Modifier.progressSemantics())
+        } else {
+            BracketAction(stringResource(R.string.linux_recovery_restore), Palette.accent, Modifier.takesPassedKeys().passesKeys(), runtime::restorePackageDatabase)
         }
     }
 }

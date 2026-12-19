@@ -414,6 +414,7 @@ class Runtime(
                 sessionBus.stop()
                 computerLink.linuxChanged(false)
                 deviceSync.linuxChanged(false)
+                pacman.stopDatabaseBackups()
                 withContext(Dispatchers.IO) { proot.stop() }
                 setService(false)
             }
@@ -431,6 +432,13 @@ class Runtime(
             }
     }
 
+    fun restorePackageDatabase() {
+        if (!bootstrap.isInstalled || linuxJob?.isActive == true) return
+        linuxJob = scope.launch {
+            if (pacman.restoreDatabase()) widgets.packageDatabaseRestored()
+        }
+    }
+
     fun removeLinux() {
         if (!bootstrap.isInstalled || linuxJob?.isActive == true) return
         linuxJob =
@@ -443,6 +451,7 @@ class Runtime(
                 computerLink.linuxChanged(false)
                 deviceSync.linuxChanged(false)
                 withContext(Dispatchers.IO) { proot.killAll() }
+                pacman.forgetDatabaseBackup()
                 bootstrap.remove()
                 withContext(Dispatchers.IO) {
                     updates.forget()
@@ -468,6 +477,7 @@ class Runtime(
     private var servicesStarted = false
 
     private suspend fun onLinuxReady() {
+        pacman.startDatabaseBackups(scope)
         if (linux) return
         if (!servicesStarted) {
             servicesStarted = true

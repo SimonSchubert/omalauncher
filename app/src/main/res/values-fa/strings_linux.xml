@@ -287,4 +287,14 @@
     <string name="linux_app_uninstall_failed">نصب ⁨%1$s⁩ حذف نشد</string>
     <string name="licenses_use_digital_eye">پس‌زمینه متحرک از daniil43ru</string>
     <string name="licenses_use_jetbrains_mono">رقم‌های پس‌زمینه digital eye</string>
+    <string name="linux_recovery_title">پایگاه دادهٔ بسته‌ها</string>
+    <string name="linux_recovery_restore">بازیابی</string>
+    <string name="linux_recovery_description">فهرست بسته‌ها را از نسخهٔ پشتیبان راه‌انداز بازیابی کنید.</string>
+    <string name="linux_recovery_working">در حال بازیابی پایگاه دادهٔ بسته‌ها…</string>
+    <string name="linux_recovery_restored">پایگاه دادهٔ بسته‌ها بازیابی شد.</string>
+    <string name="linux_recovery_present">پایگاه دادهٔ بسته‌ها از قبل وجود دارد.</string>
+    <string name="linux_recovery_no_backup">هنوز نسخهٔ پشتیبانی از پایگاه دادهٔ بسته‌ها وجود ندارد.</string>
+    <string name="linux_recovery_outdated">بسته‌ها پس از تهیهٔ نسخهٔ پشتیبان تغییر کرده‌اند.</string>
+    <string name="linux_recovery_busy">Pacman مشغول است. پس از پایان دوباره تلاش کنید.</string>
+    <string name="linux_recovery_failed">بازیابی پایگاه دادهٔ بسته‌ها ممکن نشد.</string>
 </resources>
