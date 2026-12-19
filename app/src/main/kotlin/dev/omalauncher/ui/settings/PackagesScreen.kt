@@ -9,9 +9,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -64,6 +66,12 @@ fun PackagesScreen(
     }
     val missing by produceState(emptyList<MissingApp>(), revision, runtime.missingApps.installing, runtime.widgets.missing.toMap()) { value = runtime.missingApps.find() }
     val searching = loaded?.first != query.trim()
+    val showMissing = query.isBlank() && missing.isNotEmpty()
+    val listState = rememberLazyListState()
+    LaunchedEffect(showMissing) {
+        val belowInsertedCard = listState.firstVisibleItemIndex <= 1 && listState.firstVisibleItemScrollOffset == 0
+        if (showMissing && belowInsertedCard) listState.requestScrollToItem(0)
+    }
 
     fun act(block: suspend () -> Boolean) {
         scope.launch { if (block()) runtime.refreshApps() }
@@ -85,8 +93,8 @@ fun PackagesScreen(
                 else -> pluralStringResource(R.plurals.packages_results, list.size, list.size)
             }
         BasicText(status, Modifier.padding(bottom = 6.dp), style = Mono.copy(color = Palette.muted))
-        LazyColumn(contentPadding = LocalPanelScrollEnd.current, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            if (query.isBlank() && missing.isNotEmpty()) {
+        LazyColumn(state = listState, contentPadding = LocalPanelScrollEnd.current, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (showMissing) {
                 item(key = "missing") {
                     MissingAppsCard(
                         missing,
