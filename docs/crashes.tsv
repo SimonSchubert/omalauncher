@@ -157,3 +157,8 @@ f8b6919fb2d65c855e905ce4eccc9c14	watching	58	OutOfMemoryError, the trace only sh
 4b17980aa71814b59bc92d87822f2c6f	watching	54	OutOfMemoryError, the trace only shows where the allocation failed; Galaxy A52 on API 34, the same model in six issues
 1ab64da4d432ce481d8cf674f33141c0	fixed-in	59	onDestroy unregistered a receiver that wasn't registered: Android skips onCreate when the wallpaper's connection is already gone, and on Vivo the engine's own thread can come after the service's cleanup; the app's context holds the receiver now, and only a registered one is removed
 a14c1dca1b8b052fcd6f7e776d50c160	fixed-in	59	Vivo runs the wallpaper's engine on its own thread, and the animated window's lifecycle needs the main one; the engine's callbacks now run on the main thread
+01443ff825c15b2569926e937d2648aa	watching	58	OutOfMemoryError while the store catalog downloads, the trace only shows where the allocation failed; Galaxy A52 on API 34, the same model as the other memory issues
+938b6f90d2e0c681d9634fd5c20f737f	not-app	58	NullPointerException in Android handleBindApplication, before any app code runs; one Redmi Note 13 on API 35
+dab9a06b9654bc21f9880302ee79791f	not-app	58	SIGABRT with only a worker thread waiting in an ART suspend check, no cause in the trace; one Pixel 10 Pro on API 37
+e6dad16c8ba94ba448b8efef83be6bca	not-app	57	DeadSystemException: the system server had died; one Tecno POVA 7 on API 36
+de1457469895a09986260d83059aa953	not-app	57	DeadSystemException in Activity.onStop: the system server had died; one Tecno POVA 7 on API 36
