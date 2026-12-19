@@ -53,6 +53,7 @@ import dev.omalauncher.ui.HomeGap
 import dev.omalauncher.theme.LauncherStyle
 import dev.omalauncher.ui.Mono
 import dev.omalauncher.theme.Palette
+import dev.omalauncher.ui.PromptBarGap
 import dev.omalauncher.ui.TextSize
 import dev.omalauncher.ui.tile
 import dev.omalauncher.apps.AppHandlers
@@ -210,7 +211,7 @@ internal fun sideWidth(runtime: Runtime): Dp {
     val strip = stripRoom(runtime, vertical = true)
     return with(LocalDensity.current) {
         val gap = HomeGap.roundToPx()
-        ((if (LauncherStyle.recentApps) strip.roundToPx() + gap else 0) + PromptBarHeight.roundToPx() + EdgeGap.roundToPx()).toDp()
+        ((if (LauncherStyle.recentApps) strip.roundToPx() + gap else 0) + PromptBarHeight.roundToPx() + PromptBarGap.roundToPx()).toDp()
     }
 }
 

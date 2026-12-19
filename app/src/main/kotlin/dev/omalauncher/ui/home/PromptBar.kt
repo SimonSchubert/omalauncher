@@ -90,12 +90,13 @@ import androidx.compose.ui.graphics.ColorFilter
 import dev.omalauncher.system.hasPermission
 import dev.omalauncher.ui.ChoicePopup
 import dev.omalauncher.ui.ClearTextButton
-import dev.omalauncher.ui.EdgeGap
 import dev.omalauncher.ui.Glyph
 import dev.omalauncher.ui.HomeGap
 import dev.omalauncher.theme.LauncherStyle
 import dev.omalauncher.ui.Mono
 import dev.omalauncher.theme.Palette
+import dev.omalauncher.ui.PromptBarGap
+import dev.omalauncher.ui.PromptBarRadius
 import dev.omalauncher.ui.Symbol
 import dev.omalauncher.ui.TextSize
 import dev.omalauncher.ui.keyActivated
@@ -236,7 +237,7 @@ internal fun PromptBar(
     }
     var frame by remember { mutableIntStateOf(0) }
     val gap = with(LocalDensity.current) { HomeGap.roundToPx() }
-    val edge = with(LocalDensity.current) { EdgeGap.roundToPx() }
+    val edge = with(LocalDensity.current) { PromptBarGap.roundToPx() }
     LaunchedEffect(frame, panelShown, gap, edge) { if (frame > 0 && !panelShown) state.barHeight = frame + gap + edge }
     Column(
         modifier
@@ -248,7 +249,7 @@ internal fun PromptBar(
                     focus.requestFocus()
                     keyboard?.show()
                 }
-            }.padding(start = EdgeGap, top = HomeGap, end = EdgeGap, bottom = EdgeGap),
+            }.padding(start = PromptBarGap, top = HomeGap, end = PromptBarGap, bottom = PromptBarGap),
     ) {
         speech.error?.takeIf { !listening }?.let {
             BasicText(
@@ -268,7 +269,7 @@ internal fun PromptBar(
                 Modifier
                     .fillMaxWidth()
                     .heightIn(min = PromptBarHeight)
-                    .tile(listening || focused)
+                    .tile(listening || focused, PromptBarRadius)
                     .padding(start = 2.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
