@@ -35,6 +35,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.stringResource
 import dev.omalauncher.R
 import dev.omalauncher.widgets.WidgetSpec
+import dev.omalauncher.widgets.lang.Builtins
 import dev.omalauncher.widgets.lang.text
 import dev.omalauncher.widgets.render.WidgetContent
 import dev.omalauncher.widgets.render.WidgetScreen
@@ -70,11 +71,16 @@ internal fun WidgetTile(
     keyboard: Float = 0f,
 ) {
     val bare = spec.isFace && waitsForLinux == null && instance != null && needs.isEmpty()
+    val clear =
+        instance != null && instance.program.background?.let { bg ->
+            runCatching { Builtins.argb(instance.eval(bg, instance.root, "background"), instance)?.let { (it ushr 24) == 0 } }.getOrNull()
+        } == true
     Box(
         modifier
             .then(
                 when {
-                    !bare -> Modifier.tile(focused)
+                    !bare && !clear -> Modifier.tile(focused)
+                    clear && !bare -> if (focused) Modifier.frame(LauncherStyle.focusWidth, LauncherStyle.focusBorder) else Modifier
                     focused -> Modifier.screenBorder(LauncherStyle.focusWidth, LauncherStyle.focusBorder, LocalScreenShape.current)
                     else -> Modifier
                 },
