@@ -84,6 +84,7 @@ import dev.omalauncher.ui.home.AppHit
 import dev.omalauncher.ui.EmbeddedBrowser
 import dev.omalauncher.ui.home.act
 import dev.omalauncher.ui.home.actionWords
+import dev.omalauncher.ui.home.hasWidgets
 import dev.omalauncher.ui.home.kind
 import dev.omalauncher.ui.home.profileKind
 import dev.omalauncher.ui.LauncherStyle
@@ -506,7 +507,7 @@ class WidgetServices(
                 "paused" to bool(hit.paused(runtime)),
                 "hasIcon" to bool(appIconOf(runtime, hit.key, LauncherStyle.monochromeIcons) != null),
                 "initials" to Str(initials(hit.label)),
-                "actions" to Lst(hit.actionWords(voice = voice).map(::Str)),
+                "actions" to Lst(hit.actionWords(voice = voice, widgets = hit.hasWidgets(runtime.widgets.androidWidgets::hasProviders)).map(::Str)),
                 "score" to Num(Math.round(runtime.usage.score(hit.key) * 10.0) / 10.0),
                 "last" to (runtime.usage.last(hit.key)?.let { Num((it / 1000).toDouble()) } ?: Null),
                 "color" to (tone?.let { Col(null, it.argb) } ?: Null),

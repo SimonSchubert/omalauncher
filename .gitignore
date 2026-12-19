@@ -25,3 +25,4 @@ store/collage/raw/
 .claude/skills/*/evals/
 .claude/skills/*-workspace/
 .claude/worktrees/
+.slim/deepwork/

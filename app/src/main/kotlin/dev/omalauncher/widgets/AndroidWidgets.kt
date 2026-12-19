@@ -1,5 +1,6 @@
 package dev.omalauncher.widgets
 
+import android.annotation.SuppressLint
 import android.appwidget.AppWidgetHost
 import android.appwidget.AppWidgetHostView
 import android.appwidget.AppWidgetManager
@@ -10,10 +11,16 @@ import android.content.Context
 import android.content.ContextWrapper
 import android.os.Build
 import android.os.Bundle
+import android.os.Process
+import android.os.UserManager
 import android.util.SizeF
 import android.util.SparseIntArray
 import androidx.compose.runtime.mutableStateListOf
-import kotlin.math.roundToInt
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 data class AndroidWidgetRecord(
     val appWidgetId: Int,
@@ -26,58 +33,70 @@ data class AndroidWidgetCellSize(
     val target: Pair<Int, Int>,
     val maximum: Pair<Int, Int>,
     val resizeMode: Int = AppWidgetProviderInfo.RESIZE_BOTH,
+    val geometryReady: Boolean = true,
+    val fits: Boolean = true,
 )
 
 internal fun allowedResizeDimensions(resizeMode: Int): Pair<Boolean, Boolean> =
     ((resizeMode and AppWidgetProviderInfo.RESIZE_HORIZONTAL) != 0) to
         ((resizeMode and AppWidgetProviderInfo.RESIZE_VERTICAL) != 0)
 
+internal fun hasOptionalInitialWidgetConfiguration(widgetFeatures: Int): Boolean =
+    widgetFeatures and AppWidgetProviderInfo.WIDGET_FEATURE_CONFIGURATION_OPTIONAL != 0
+
 internal fun shouldSaveConfiguredWidget(
     resultCode: Int,
-    providerPackage: String?,
-    actualProviderPackage: String?,
-): Boolean =
-    resultCode == Activity.RESULT_OK ||
-        (resultCode == Activity.RESULT_CANCELED &&
-            providerPackage == "com.sec.android.app.shealth" &&
-            actualProviderPackage == providerPackage)
+    selectedProvider: String?,
+    actualProvider: String?,
+): Boolean = resultCode == Activity.RESULT_OK && selectedProvider != null && selectedProvider == actualProvider
 
 internal fun providerCellSize(
-    columns: Int,
-    density: Float,
+    geometry: WidgetGridGeometry?,
+    screen: Screen,
+    turned: Boolean,
     minWidthPx: Int,
     minHeightPx: Int,
-    minResizeWidthPx: Int,
-    minResizeHeightPx: Int,
     targetCellWidth: Int?,
     targetCellHeight: Int?,
     maxResizeWidthPx: Int,
     maxResizeHeightPx: Int,
     resizeMode: Int = AppWidgetProviderInfo.RESIZE_BOTH,
 ): AndroidWidgetCellSize {
-    fun dp(px: Int) = (px / density).roundToInt()
-    fun widthCells(dp: Int) = ((dp + 8) / 72).coerceIn(1, columns)
-    fun heightCells(dp: Int) = ((dp + 8) / 72).coerceAtLeast(1)
-
-    val minimum =
-        (if (minResizeWidthPx > 0) widthCells(dp(minResizeWidthPx)) else widthCells(dp(minWidthPx))) to
-            (if (minResizeHeightPx > 0) heightCells(dp(minResizeHeightPx)) else heightCells(dp(minHeightPx)))
-    val maximum =
-        (if (maxResizeWidthPx > 0) widthCells(dp(maxResizeWidthPx)) else columns)
-            .coerceAtLeast(minimum.first).coerceAtMost(columns) to
-            (if (maxResizeHeightPx > 0) heightCells(dp(maxResizeHeightPx)) else Int.MAX_VALUE)
-                .coerceAtLeast(minimum.second)
-    val target =
-        (targetCellWidth ?: widthCells(dp(minWidthPx))).coerceIn(minimum.first, maximum.first) to
-            (targetCellHeight ?: heightCells(dp(minHeightPx))).coerceIn(minimum.second, maximum.second)
-    return AndroidWidgetCellSize(minimum, target, maximum, resizeMode)
+    val g = geometry?.takeIf {
+        it.screen == screen && it.cellWidthPx > 0 && it.cellHeightPx > 0 && it.columns > 0 && it.rows > 0 &&
+            it.availableWidthPx > 0 && it.availableHeightPx > 0
+    }
+        ?: return AndroidWidgetCellSize(1 to 1, 1 to 1, 1 to 1, resizeMode, geometryReady = false)
+    fun widthCells(px: Int) = kotlin.math.ceil((px.coerceAtLeast(0) + g.gapPx) / g.cellWidthPx).toInt().coerceAtLeast(1)
+    fun heightCells(px: Int) = kotlin.math.ceil((px.coerceAtLeast(0) + g.gapPx) / g.cellHeightPx).toInt().coerceAtLeast(1)
+    fun physical(w: Int, h: Int) = if (turned) h to w else w to h
+    val columns = g.columns
+    val rows = g.rows
+    val physicalCapacity = if (turned) rows to columns else columns to rows
+    val targetWidth = targetCellWidth?.takeIf { it in 1..physicalCapacity.first } ?: widthCells(minWidthPx)
+    val targetHeight = targetCellHeight?.takeIf { it in 1..physicalCapacity.second } ?: heightCells(minHeightPx)
+    val target = physical(targetWidth, targetHeight).let { it.first.coerceIn(1, columns) to it.second.coerceIn(1, rows) }
+    val rawMaximum =
+        physical(
+            if (maxResizeWidthPx > 0) widthCells(maxResizeWidthPx) else physicalCapacity.first,
+            if (maxResizeHeightPx > 0) heightCells(maxResizeHeightPx) else physicalCapacity.second,
+        )
+    val maximum = rawMaximum.let {
+        it.first.coerceIn(1, columns) to it.second.coerceIn(1, rows)
+    }
+    val minimum = 1 to 1
+    val boundedTarget = target.let {
+        it.first.coerceIn(minimum.first, maximum.first) to it.second.coerceIn(minimum.second, maximum.second)
+    }
+    return AndroidWidgetCellSize(minimum, boundedTarget, maximum, resizeMode, true, true)
 }
 
 internal fun appWidgetIdsToDelete(
     hostIds: Set<Int>,
     declaredIds: Set<Int>,
     pendingIds: Set<Int>,
-): Set<Int> = hostIds - declaredIds - pendingIds
+    layoutAccepted: Boolean = true,
+): Set<Int> = if (layoutAccepted) hostIds - declaredIds - pendingIds else emptySet()
 
 internal fun legacyWidgetIdsWithoutRecords(
     legacyIds: Set<Int>,
@@ -107,8 +126,33 @@ class AndroidWidgets(
     private val host = object : AppWidgetHost(appContext, hostId) {
         fun clearHostedViews() = clearViews()
     }
+    fun startConfigureActivityForResult(activity: Activity, appWidgetId: Int, requestCode: Int) {
+        host.startAppWidgetConfigureActivityForResult(activity, appWidgetId, 0, requestCode, null)
+    }
     private val manager = AppWidgetManager.getInstance(appContext)
+    private val users = appContext.getSystemService(UserManager::class.java)
+    private var widgetApps by mutableStateOf<Map<Long?, Set<String>>>(emptyMap())
+
+    fun hasProviders(packageName: String, profile: Long?): Boolean = widgetApps[profile]?.contains(packageName) == true
+
+    @androidx.annotation.WorkerThread
+    fun installedHomeProviders(profile: Long?): List<AppWidgetProviderInfo> = runCatching {
+        val user = if (profile == null) Process.myUserHandle() else users.getUserForSerialNumber(profile)
+        if (user == null) emptyList() else manager.getInstalledProvidersForProfile(user).filter {
+            it.provider.packageName != appContext.packageName &&
+                (it.widgetCategory == 0 || it.widgetCategory and AppWidgetProviderInfo.WIDGET_CATEGORY_HOME_SCREEN != 0)
+        }
+    }.getOrDefault(emptyList())
+
+    suspend fun refreshWidgetApps() {
+        widgetApps = withContext(Dispatchers.IO) {
+            val profiles = users.userProfiles.map { if (it == Process.myUserHandle()) null else users.getSerialNumberForUser(it) }
+            profiles.associateWith { profile -> installedHomeProviders(profile).map { it.provider.packageName }.toSet() }
+        }
+    }
+
     private val legacy = appContext.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE)
+    fun providerInfo(appWidgetId: Int): AppWidgetProviderInfo? = manager.getAppWidgetInfo(appWidgetId)
     private val sizes = mutableMapOf<Int, Pair<Int, Int>>()
     private var viewOwner: android.app.Activity? = null
     private val pendingIds = mutableSetOf<Int>()
@@ -141,14 +185,19 @@ class AndroidWidgets(
         return true
     }
 
-    fun reconcile(placed: Map<Int, ComponentName>, declaredIds: Set<Int>) {
+    fun reconcile(placed: Map<Int, ComponentName>, declaredIds: Set<Int>, layoutAccepted: Boolean = true) {
         val validIds = host.appWidgetIds.toSet()
         val active = placed.filter { (id, provider) ->
             id in validIds && manager.getAppWidgetInfo(id)?.provider == provider
         }
+        val unavailable = records.filter { it.appWidgetId in declaredIds } +
+            if (layoutAccepted) placed.mapNotNull { (id, provider) ->
+                if (id !in validIds || manager.getAppWidgetInfo(id)?.provider != provider) AndroidWidgetRecord(id, provider) else null
+            } else emptyList()
         records.clear()
-        records.addAll(active.map { AndroidWidgetRecord(it.key, it.value) })
-        appWidgetIdsToDelete(validIds, declaredIds, pendingIds).forEach(host::deleteAppWidgetId)
+        records.addAll((active.map { AndroidWidgetRecord(it.key, it.value) } + unavailable)
+            .distinctBy { it.appWidgetId })
+        appWidgetIdsToDelete(validIds, declaredIds, pendingIds, layoutAccepted).forEach(host::deleteAppWidgetId)
     }
 
     fun packageRemoved(packageName: String, replacing: Boolean): Set<Int> =
@@ -228,20 +277,26 @@ class AndroidWidgets(
         manager.updateAppWidgetOptions(appWidgetId, options)
     }
 
-    fun providerSize(appWidgetId: Int, columns: Int): AndroidWidgetCellSize {
-        val info = manager.getAppWidgetInfo(appWidgetId) ?: return AndroidWidgetCellSize(1 to 1, 2 to 2, columns to Int.MAX_VALUE)
+    fun providerSize(appWidgetId: Int, screen: Screen, geometry: WidgetGridGeometry?): AndroidWidgetCellSize {
+        val info = manager.getAppWidgetInfo(appWidgetId) ?: return AndroidWidgetCellSize(1 to 1, 1 to 1, 1 to 1, geometryReady = false)
+        return providerSize(info, screen, geometry)
+    }
+
+    @SuppressLint("NewApi")
+    fun providerSize(info: AppWidgetProviderInfo, screen: Screen, geometry: WidgetGridGeometry?): AndroidWidgetCellSize {
         val supportsTargetCells = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+        val density = appContext.resources.displayMetrics.density
+        fun px(dp: Int) = kotlin.math.ceil(dp.coerceAtLeast(0) * density).toInt()
         return providerCellSize(
-            columns = columns,
-            density = appContext.resources.displayMetrics.density,
-            minWidthPx = info.minWidth,
-            minHeightPx = info.minHeight,
-            minResizeWidthPx = info.minResizeWidth,
-            minResizeHeightPx = info.minResizeHeight,
+            geometry = geometry,
+            screen = screen,
+            turned = geometry?.turned ?: false,
+            minWidthPx = px(info.minWidth),
+            minHeightPx = px(info.minHeight),
             targetCellWidth = if (supportsTargetCells) info.targetCellWidth.takeIf { it > 0 } else null,
             targetCellHeight = if (supportsTargetCells) info.targetCellHeight.takeIf { it > 0 } else null,
-            maxResizeWidthPx = if (supportsTargetCells) info.maxResizeWidth else 0,
-            maxResizeHeightPx = if (supportsTargetCells) info.maxResizeHeight else 0,
+            maxResizeWidthPx = if (supportsTargetCells) px(info.maxResizeWidth) else 0,
+            maxResizeHeightPx = if (supportsTargetCells) px(info.maxResizeHeight) else 0,
             resizeMode = info.resizeMode,
         )
     }

@@ -44,6 +44,8 @@ data class AndroidWidgetItem(
     override val maxSize: Pair<Int, Int>? = null,
     override val size: Pair<Int, Int>? = null,
     val resizeMode: Int = android.appwidget.AppWidgetProviderInfo.RESIZE_BOTH,
+    val providerSizeReady: Boolean = false,
+    val providerSizeFits: Boolean = true,
 ) : HomeItem {
     override val key = "android-widget:$appWidgetId"
 }
@@ -54,8 +56,10 @@ fun clampResize(
     minimum: Pair<Int, Int>,
     maximum: Pair<Int, Int>?,
     columns: Int,
+    rows: Int = Int.MAX_VALUE,
 ): Cell {
-    val minWidth = minimum.first.coerceIn(1, columns)
+    if (minimum.first > columns || minimum.second > rows) return original
+    val minWidth = minimum.first.coerceAtLeast(1)
     val minHeight = minimum.second.coerceAtLeast(1)
     val maxWidth = (maximum?.first ?: columns).coerceIn(minWidth, columns)
     val maxHeight = maximum?.second?.coerceAtLeast(minHeight) ?: Int.MAX_VALUE
@@ -71,8 +75,10 @@ fun clampCellSize(
     minimum: Pair<Int, Int>,
     maximum: Pair<Int, Int>?,
     columns: Int,
+    rows: Int = Int.MAX_VALUE,
 ): Cell {
-    val minWidth = minimum.first.coerceIn(1, columns)
+    if (minimum.first > columns || minimum.second > rows) return cell
+    val minWidth = minimum.first.coerceAtLeast(1)
     val minHeight = minimum.second.coerceAtLeast(1)
     val maxWidth = (maximum?.first ?: columns).coerceIn(minWidth, columns)
     val maxHeight = maximum?.second?.coerceAtLeast(minHeight) ?: Int.MAX_VALUE

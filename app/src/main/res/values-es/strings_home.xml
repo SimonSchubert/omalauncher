@@ -76,9 +76,9 @@
     <string name="home_news_seconds">seg</string>
     <string name="home_clear_text">borrar</string>
     <string name="home_add_android_widget">añadir widget de Android</string>
-    <string name="android_widget_diagnostic_title">diagnóstico de configuración del widget</string>
-    <string name="android_widget_diagnostic_copy">copiar informe</string>
-    <string name="android_widget_diagnostic_report">proveedor seleccionado: %1$s\nid del widget: %2$s\ncódigo de resultado de vinculación: %3$s\ncódigo de resultado de configuración: %4$s\nproveedor indicado por android: %5$s\nse intentó guardar: %6$s\nse añadió el mosaico: %7$s</string>
-    <string name="android_widget_diagnostic_details">modo de cambio de tamaño del proveedor (0=ninguno, 1=horizontal, 2=vertical, 3=ambos): %1$s\npágina solicitada: %2$s</string>
-    <string name="android_widget_diagnostic_screen">pantalla solicitada: %1$s</string>
+    <string name="home_configure">configurar</string>
+    <string name="home_widget_unavailable">este widget no está disponible</string>
+    <string name="home_widget_doesnt_fit">El widget no cabe en esta cuadrícula</string>
+    <string name="home_widget_sizing">Ajustando el tamaño del widget…</string>
+    <string name="home_widgets">widgets</string>
 </resources>
