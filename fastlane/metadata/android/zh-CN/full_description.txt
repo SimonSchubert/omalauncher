@@ -1,7 +1,7 @@
 Omalauncher 是一款适合键盘操作的主屏幕，把 Omarchy 的外观带到 Android 上，还能在手机应用旁边运行完整的 Arch Linux ARM 系统。
 
 主题
-从 22 款 Omarchy 主题中挑选：Tokyo Night、Catppuccin、Gruvbox、Nord、Rose Pine、Kanagawa、Everforest 等。每款主题都会给整个启动器换上配色，并自带壁纸，也可以设为动态壁纸。
+从 23 款 Omarchy 主题中挑选：Tokyo Night、Catppuccin、Gruvbox、Nord、Rose Pine、Kanagawa、Everforest 等。每款主题都会给整个启动器换上配色，并自带壁纸，也可以设为动态壁纸。
 
 主屏幕、小组件和 FACE
 • 网格上的多页小组件和固定应用
@@ -23,7 +23,7 @@ ARCH LINUX（可选）
 装好 Linux 后，主屏幕底部的输入栏会把你的请求发给 Claude Code、Codex、Copilot、Grok 或 opencode 等编程智能体，并在终端中打开。智能体还能帮你做小组件。
 
 语音
-点一下语音按钮，就能和编程智能体对话。它会出声回答，显示正在做什么，并在运行命令或修改文件前先问你。更想打字？切换到打字模式，阅读回复即可。语音由 Android 识别，只有文字会传给 Linux。
+点一下语音按钮，就能和编程智能体对话。它会出声回答，显示正在做什么，并在运行命令或修改文件前先问你。更想打字？切换到打字模式，阅读回复即可。语音由 Android 识别，或由你下载到手机上的模型识别，只有文字会传给 Linux。
 
 键盘快捷键
 使用实体键盘时：Super+T 打开终端，Super+D 打开应用抽屉，Super+1 到 9 切换页面，Super+W 关闭窗口。

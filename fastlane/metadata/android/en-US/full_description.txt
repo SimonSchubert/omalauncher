@@ -1,7 +1,7 @@
 Omalauncher is a keyboard-friendly home screen that brings the look of Omarchy to Android, and can run a full Arch Linux ARM system next to your phone apps.
 
 THEMES
-Pick from 22 Omarchy themes: Tokyo Night, Catppuccin, Gruvbox, Nord, Rose Pine, Kanagawa, Everforest and more. Each theme colors the whole launcher and comes with its own wallpapers, which you can also use as a live wallpaper.
+Pick from 23 Omarchy themes: Tokyo Night, Catppuccin, Gruvbox, Nord, Rose Pine, Kanagawa, Everforest and more. Each theme colors the whole launcher and comes with its own wallpapers, which you can also use as a live wallpaper.
 
 HOME SCREEN, WIDGETS AND FACES
 • Pages of widgets and pinned apps on a grid
@@ -23,7 +23,7 @@ CODING AGENTS
 With Linux installed, the prompt bar at the bottom of the home screen sends a prompt to a coding agent such as Claude Code, Codex, Copilot, Grok or opencode, which opens in a terminal. An agent can also make a widget for you.
 
 VOICE
-Tap the voice button and talk to your coding agent. It answers out loud, shows what it's doing and asks before it runs a command or changes a file. Rather type? Switch to typing and read the replies. Speech is recognized by Android, so only the text reaches Linux.
+Tap the voice button and talk to your coding agent. It answers out loud, shows what it's doing and asks before it runs a command or changes a file. Rather type? Switch to typing and read the replies. Speech is recognized by Android or, if you download it, by a model on your phone, so only the text reaches Linux.
 
 KEYBOARD SHORTCUTS
 With a hardware keyboard: Super+T opens a terminal, Super+D the drawer, Super+1 to 9 switch pages and Super+W closes a window.

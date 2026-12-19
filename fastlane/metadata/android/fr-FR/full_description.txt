@@ -1,7 +1,7 @@
 Omalauncher est un écran d’accueil pensé pour le clavier, qui donne à Android le look d’Omarchy et peut faire tourner un vrai système Arch Linux ARM à côté de tes applis.
 
 THÈMES
-Choisis parmi 22 thèmes Omarchy : Tokyo Night, Catppuccin, Gruvbox, Nord, Rose Pine, Kanagawa, Everforest et d’autres. Chaque thème colore tout le launcher et arrive avec ses propres fonds d’écran, que tu peux aussi utiliser en fond d’écran animé.
+Choisis parmi 23 thèmes Omarchy : Tokyo Night, Catppuccin, Gruvbox, Nord, Rose Pine, Kanagawa, Everforest et d’autres. Chaque thème colore tout le launcher et arrive avec ses propres fonds d’écran, que tu peux aussi utiliser en fond d’écran animé.
 
 ÉCRAN D’ACCUEIL ET WIDGETS
 • Des pages de widgets et d’applis épinglées sur une grille
@@ -23,7 +23,7 @@ AGENTS DE CODE
 Une fois Linux installé, la barre de saisie en bas de l’écran d’accueil envoie ta demande à un agent de code comme Claude Code, Codex, Copilot, Grok ou opencode, qui s’ouvre dans un terminal. Un agent peut aussi te créer un widget.
 
 VOIX
-Touche le bouton voix et parle à ton agent de code. Il te répond à voix haute, montre ce qu’il fait et demande avant de lancer une commande ou de modifier un fichier. Tu préfères écrire ? Passe au clavier et lis ses réponses. La parole est reconnue par Android, seul le texte arrive dans Linux.
+Touche le bouton voix et parle à ton agent de code. Il te répond à voix haute, montre ce qu’il fait et demande avant de lancer une commande ou de modifier un fichier. Tu préfères écrire ? Passe au clavier et lis ses réponses. La parole est reconnue par Android ou, si tu le télécharges, par un modèle sur ton téléphone, seul le texte arrive dans Linux.
 
 RACCOURCIS CLAVIER
 Avec un clavier physique : Super+T ouvre un terminal, Super+D le tiroir d’applis, Super+1 à 9 changent de page et Super+W ferme une fenêtre.

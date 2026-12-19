@@ -1,7 +1,7 @@
 Omalauncher to ekran główny przyjazny klawiaturze, który przenosi wygląd Omarchy na Androida i potrafi uruchomić pełny system Arch Linux ARM obok aplikacji na telefonie.
 
 MOTYWY
-Wybierz jeden z 22 motywów Omarchy: Tokyo Night, Catppuccin, Gruvbox, Nord, Rose Pine, Kanagawa, Everforest i inne. Każdy motyw koloruje cały launcher i ma własne tapety, których możesz też używać jako tapety animowanej.
+Wybierz jeden z 23 motywów Omarchy: Tokyo Night, Catppuccin, Gruvbox, Nord, Rose Pine, Kanagawa, Everforest i inne. Każdy motyw koloruje cały launcher i ma własne tapety, których możesz też używać jako tapety animowanej.
 
 EKRAN GŁÓWNY, WIDŻETY I EKRANY
 • Strony z widżetami i przypiętymi aplikacjami na siatce
@@ -23,7 +23,7 @@ AGENCI KODUJĄCY
 Gdy Linux jest zainstalowany, pasek poleceń na dole ekranu głównego wysyła polecenie do agenta kodującego, takiego jak Claude Code, Codex, Copilot, Grok czy opencode, który otwiera się w terminalu. Agent może też zrobić dla ciebie widżet.
 
 GŁOS
-Dotknij przycisku głosu i rozmawiaj ze swoim agentem kodującym. Odpowiada na głos, pokazuje, co robi, i pyta, zanim uruchomi polecenie lub zmieni plik. Wolisz pisać? Przełącz na pisanie i czytaj odpowiedzi. Mowę rozpoznaje Android, więc do Linuksa trafia tylko tekst.
+Dotknij przycisku głosu i rozmawiaj ze swoim agentem kodującym. Odpowiada na głos, pokazuje, co robi, i pyta, zanim uruchomi polecenie lub zmieni plik. Wolisz pisać? Przełącz na pisanie i czytaj odpowiedzi. Mowę rozpoznaje Android lub, jeśli go pobierzesz, model na twoim telefonie, więc do Linuksa trafia tylko tekst.
 
 SKRÓTY KLAWISZOWE
 Z klawiaturą sprzętową: Super+T otwiera terminal, Super+D szufladę aplikacji, Super+1 do 9 przełączają strony, a Super+W zamyka okno.

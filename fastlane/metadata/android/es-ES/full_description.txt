@@ -1,7 +1,7 @@
 Omalauncher es una pantalla de inicio pensada para el teclado que lleva el estilo de Omarchy a Android y puede ejecutar un sistema Arch Linux ARM completo junto a tus apps.
 
 TEMAS
-Elige entre 22 temas de Omarchy: Tokyo Night, Catppuccin, Gruvbox, Nord, Rose Pine, Kanagawa, Everforest y más. Cada tema pinta todo el launcher y trae sus propios fondos, que también puedes usar como fondo animado.
+Elige entre 23 temas de Omarchy: Tokyo Night, Catppuccin, Gruvbox, Nord, Rose Pine, Kanagawa, Everforest y más. Cada tema pinta todo el launcher y trae sus propios fondos, que también puedes usar como fondo animado.
 
 PANTALLA DE INICIO, WIDGETS Y FACES
 • Páginas de widgets y apps fijadas en una cuadrícula
@@ -23,7 +23,7 @@ AGENTES DE PROGRAMACIÓN
 Con Linux instalado, la barra de abajo en la pantalla de inicio envía tu pedido a un agente de programación como Claude Code, Codex, Copilot, Grok u opencode, que se abre en una terminal. Un agente también puede hacerte un widget.
 
 VOZ
-Toca el botón de voz y habla con tu agente de programación. Te responde en voz alta, muestra lo que está haciendo y te pregunta antes de ejecutar un comando o cambiar un archivo. ¿Prefieres escribir? Cambia a escribir y lee las respuestas. Android reconoce la voz, así que solo el texto llega a Linux.
+Toca el botón de voz y habla con tu agente de programación. Te responde en voz alta, muestra lo que está haciendo y te pregunta antes de ejecutar un comando o cambiar un archivo. ¿Prefieres escribir? Cambia a escribir y lee las respuestas. La voz la reconoce Android o, si lo descargas, un modelo en tu teléfono, así que solo el texto llega a Linux.
 
 ATAJOS DE TECLADO
 Con un teclado físico: Super+T abre una terminal, Super+D el cajón, Super+1 a 9 cambian de página y Super+W cierra una ventana.

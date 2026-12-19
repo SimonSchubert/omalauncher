@@ -1,7 +1,7 @@
 Omalauncher, Omarchy’nin görünümünü Android’e getiren, klavyeyle rahat kullanılan bir ana ekran. Telefon uygulamalarının yanında tam bir Arch Linux ARM sistemi de çalıştırabilir.
 
 TEMALAR
-22 Omarchy teması arasından seç: Tokyo Night, Catppuccin, Gruvbox, Nord, Rose Pine, Kanagawa, Everforest ve daha fazlası. Her tema tüm başlatıcıyı renklendirir ve kendi duvar kâğıtlarıyla gelir; bunları canlı duvar kâğıdı olarak da kullanabilirsin.
+23 Omarchy teması arasından seç: Tokyo Night, Catppuccin, Gruvbox, Nord, Rose Pine, Kanagawa, Everforest ve daha fazlası. Her tema tüm başlatıcıyı renklendirir ve kendi duvar kâğıtlarıyla gelir; bunları canlı duvar kâğıdı olarak da kullanabilirsin.
 
 ANA EKRAN, WIDGET’LAR VE TAM EKRAN WIDGET’LAR
 • Izgarada widget’lar ve sabitlenmiş uygulamalarla dolu sayfalar
@@ -23,7 +23,7 @@ KODLAMA AJANLARI
 Linux yüklüyken ana ekranın altındaki giriş çubuğu, yazdığını Claude Code, Codex, Copilot, Grok ya da opencode gibi bir kodlama ajanına gönderir; ajan bir terminalde açılır. Bir ajan senin için widget da yapabilir.
 
 SES
-Ses düğmesine dokun ve kodlama ajanınla konuş. Sesli yanıt verir, ne yaptığını gösterir ve bir komut çalıştırmadan ya da bir dosyayı değiştirmeden önce sorar. Yazmayı mı tercih edersin? Yazmaya geç ve yanıtları oku. Konuşmayı Android tanır, Linux’a yalnızca metin ulaşır.
+Ses düğmesine dokun ve kodlama ajanınla konuş. Sesli yanıt verir, ne yaptığını gösterir ve bir komut çalıştırmadan ya da bir dosyayı değiştirmeden önce sorar. Yazmayı mı tercih edersin? Yazmaya geç ve yanıtları oku. Konuşmayı Android ya da indirirsen telefonundaki bir model tanır, Linux’a yalnızca metin ulaşır.
 
 KLAVYE KISAYOLLARI
 Donanım klavyesiyle: Super+T bir terminal açar, Super+D çekmeceyi açar, Super+1–9 sayfalar arasında geçiş yapar, Super+W bir pencereyi kapatır.

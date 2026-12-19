@@ -1,7 +1,7 @@
 Omalauncher là màn hình chính dễ dùng với bàn phím, mang phong cách của Omarchy lên Android và có thể chạy cả một hệ thống Arch Linux ARM đầy đủ bên cạnh các ứng dụng trên điện thoại.
 
 CHỦ ĐỀ
-Chọn trong 22 chủ đề Omarchy: Tokyo Night, Catppuccin, Gruvbox, Nord, Rose Pine, Kanagawa, Everforest và nhiều chủ đề khác. Mỗi chủ đề tô màu toàn bộ launcher và đi kèm hình nền riêng, có thể dùng làm cả hình nền động.
+Chọn trong 23 chủ đề Omarchy: Tokyo Night, Catppuccin, Gruvbox, Nord, Rose Pine, Kanagawa, Everforest và nhiều chủ đề khác. Mỗi chủ đề tô màu toàn bộ launcher và đi kèm hình nền riêng, có thể dùng làm cả hình nền động.
 
 MÀN HÌNH CHÍNH, TIỆN ÍCH VÀ TIỆN ÍCH TOÀN MÀN HÌNH
 • Các trang tiện ích và ứng dụng ghim trên lưới
@@ -23,7 +23,7 @@ TÁC NHÂN LẬP TRÌNH
 Khi đã cài Linux, thanh nhập ở cuối màn hình chính gửi yêu cầu đến một tác nhân lập trình như Claude Code, Codex, Copilot, Grok hoặc opencode, mở trong một terminal. Tác nhân cũng có thể tạo tiện ích cho bạn.
 
 GIỌNG NÓI
-Chạm vào nút giọng nói và trò chuyện với tác nhân lập trình của bạn. Tác nhân trả lời thành tiếng, cho thấy đang làm gì và hỏi trước khi chạy lệnh hay thay đổi tệp. Thích gõ hơn? Chuyển sang gõ phím và đọc câu trả lời. Giọng nói do Android nhận dạng, nên chỉ có văn bản được gửi đến Linux.
+Chạm vào nút giọng nói và trò chuyện với tác nhân lập trình của bạn. Tác nhân trả lời thành tiếng, cho thấy đang làm gì và hỏi trước khi chạy lệnh hay thay đổi tệp. Thích gõ hơn? Chuyển sang gõ phím và đọc câu trả lời. Giọng nói do Android hoặc, nếu bạn tải xuống, một mô hình trên điện thoại nhận dạng, nên chỉ có văn bản được gửi đến Linux.
 
 PHÍM TẮT
 Với bàn phím vật lý: Super+T mở terminal, Super+D mở danh sách ứng dụng, Super+1 đến 9 chuyển trang và Super+W đóng cửa sổ.

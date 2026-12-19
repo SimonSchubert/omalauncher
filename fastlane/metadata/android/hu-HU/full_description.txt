@@ -1,7 +1,7 @@
 Az Omalauncher egy billentyűzetbarát kezdőképernyő, amely az Omarchy megjelenését hozza el Androidra, és a telefon alkalmazásai mellett egy teljes Arch Linux ARM rendszert is tud futtatni.
 
 TÉMÁK
-Válasszon 22 Omarchy-téma közül: Tokyo Night, Catppuccin, Gruvbox, Nord, Rose Pine, Kanagawa, Everforest és mások. Minden téma az egész launchert átszínezi, és saját háttérképeket hoz, amelyeket élő háttérképként is használhat.
+Válasszon 23 Omarchy-téma közül: Tokyo Night, Catppuccin, Gruvbox, Nord, Rose Pine, Kanagawa, Everforest és mások. Minden téma az egész launchert átszínezi, és saját háttérképeket hoz, amelyeket élő háttérképként is használhat.
 
 KEZDŐKÉPERNYŐ, WIDGETEK ÉS KÉPERNYŐK
 • Oldalak widgetekkel és kitűzött alkalmazásokkal, rácsba rendezve
@@ -23,7 +23,7 @@ KÓDOLÓÜGYNÖKÖK
 Ha a Linux telepítve van, a kezdőképernyő alján lévő parancssor elküldi a kérését egy kódolóügynöknek, például a Claude Code-nak, a Codexnek, a Copilotnak, a Groknak vagy az opencode-nak, amely egy terminálban nyílik meg. Egy ügynök widgetet is készíthet Önnek.
 
 HANG
-Koppintson a hang gombra, és beszéljen a kódolóügynökével. Hangosan válaszol, megmutatja, mit csinál, és kérdez, mielőtt parancsot futtatna vagy fájlt módosítana. Inkább írna? Váltson írásra, és olvassa a válaszokat. A beszédet az Android ismeri fel, így csak a szöveg jut el a Linuxhoz.
+Koppintson a hang gombra, és beszéljen a kódolóügynökével. Hangosan válaszol, megmutatja, mit csinál, és kérdez, mielőtt parancsot futtatna vagy fájlt módosítana. Inkább írna? Váltson írásra, és olvassa a válaszokat. A beszédet az Android vagy, ha letölti, egy a telefonján futó modell ismeri fel, így csak a szöveg jut el a Linuxhoz.
 
 BILLENTYŰPARANCSOK
 Hardveres billentyűzettel: a Super+T terminált nyit, a Super+D az alkalmazásfiókot, a Super+1–9 az oldalak között vált, a Super+W pedig bezár egy ablakot.

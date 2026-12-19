@@ -1,7 +1,7 @@
 Omalauncher ist ein Startbildschirm für Tastatur-Fans, der den Look von Omarchy auf Android bringt und ein komplettes Arch Linux ARM neben deinen Apps laufen lassen kann.
 
 THEMES
-Such dir eins von 22 Omarchy-Themes aus: Tokyo Night, Catppuccin, Gruvbox, Nord, Rose Pine, Kanagawa, Everforest und mehr. Jedes Theme färbt den ganzen Launcher ein und bringt eigene Hintergründe mit, die du auch als Live-Hintergrund nutzen kannst.
+Such dir eins von 23 Omarchy-Themes aus: Tokyo Night, Catppuccin, Gruvbox, Nord, Rose Pine, Kanagawa, Everforest und mehr. Jedes Theme färbt den ganzen Launcher ein und bringt eigene Hintergründe mit, die du auch als Live-Hintergrund nutzen kannst.
 
 STARTBILDSCHIRM, WIDGETS UND FACES
 • Seiten mit Widgets und angehefteten Apps in einem Raster
@@ -23,7 +23,7 @@ CODING-AGENTEN
 Mit Linux schickt die Eingabeleiste unten auf dem Startbildschirm deine Anfrage an einen Coding-Agenten wie Claude Code, Codex, Copilot, Grok oder opencode, der sich in einem Terminal öffnet. Ein Agent kann dir auch ein Widget bauen.
 
 VOICE
-Tipp auf den Voice-Button und sprich mit deinem Coding-Agenten. Er antwortet laut, zeigt, was er gerade macht, und fragt nach, bevor er einen Befehl ausführt oder eine Datei ändert. Lieber tippen? Schalt aufs Schreiben um und lies die Antworten. Die Sprache erkennt Android, nur der Text landet in Linux.
+Tipp auf den Voice-Button und sprich mit deinem Coding-Agenten. Er antwortet laut, zeigt, was er gerade macht, und fragt nach, bevor er einen Befehl ausführt oder eine Datei ändert. Lieber tippen? Schalt aufs Schreiben um und lies die Antworten. Die Sprache erkennt Android oder, wenn du es herunterlädst, ein Modell auf deinem Handy, nur der Text landet in Linux.
 
 TASTENKÜRZEL
 Mit Hardware-Tastatur: Super+T öffnet ein Terminal, Super+D die App-Übersicht, Super+1 bis 9 wechseln die Seite und Super+W schließt ein Fenster.

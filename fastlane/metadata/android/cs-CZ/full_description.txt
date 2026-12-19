@@ -1,7 +1,7 @@
 Omalauncher je domovská obrazovka přátelská ke klávesnici, která přináší vzhled Omarchy na Android a vedle aplikací v telefonu umí spustit plnohodnotný systém Arch Linux ARM.
 
 MOTIVY
-Vyberte si z 22 motivů Omarchy: Tokyo Night, Catppuccin, Gruvbox, Nord, Rose Pine, Kanagawa, Everforest a další. Každý motiv obarví celý launcher a má vlastní tapety, které můžete použít i jako živou tapetu.
+Vyberte si z 23 motivů Omarchy: Tokyo Night, Catppuccin, Gruvbox, Nord, Rose Pine, Kanagawa, Everforest a další. Každý motiv obarví celý launcher a má vlastní tapety, které můžete použít i jako živou tapetu.
 
 PLOCHA, WIDGETY A OBRAZOVKY
 • Stránky s widgety a připnutými aplikacemi v mřížce
@@ -23,7 +23,7 @@ PROGRAMOVACÍ AGENTI
 S nainstalovaným Linuxem pošle příkazový řádek v dolní části plochy zadání programovacímu agentovi, jako je Claude Code, Codex, Copilot, Grok nebo opencode, který se otevře v terminálu. Agent vám také může vytvořit widget.
 
 HLAS
-Klepněte na tlačítko hlasu a mluvte se svým programovacím agentem. Odpovídá nahlas, ukazuje, co dělá, a než spustí příkaz nebo změní soubor, zeptá se. Raději píšete? Přepněte na psaní a odpovědi si čtěte. Řeč rozpoznává Android, takže se do Linuxu dostane jen text.
+Klepněte na tlačítko hlasu a mluvte se svým programovacím agentem. Odpovídá nahlas, ukazuje, co dělá, a než spustí příkaz nebo změní soubor, zeptá se. Raději píšete? Přepněte na psaní a odpovědi si čtěte. Řeč rozpoznává Android, nebo pokud si ho stáhnete, model ve vašem telefonu, takže se do Linuxu dostane jen text.
 
 KLÁVESOVÉ ZKRATKY
 S hardwarovou klávesnicí: Super+T otevře terminál, Super+D zásuvku aplikací, Super+1 až 9 přepíná stránky a Super+W zavře okno.

@@ -1,7 +1,7 @@
 Omalauncher è una schermata home comoda da usare con la tastiera che porta su Android lo stile di Omarchy e può far girare un sistema Arch Linux ARM completo accanto alle app del telefono.
 
 TEMI
-Scegli tra 22 temi Omarchy: Tokyo Night, Catppuccin, Gruvbox, Nord, Rose Pine, Kanagawa, Everforest e altri. Ogni tema colora tutto il launcher e ha i suoi sfondi, che puoi usare anche come sfondo animato.
+Scegli tra 23 temi Omarchy: Tokyo Night, Catppuccin, Gruvbox, Nord, Rose Pine, Kanagawa, Everforest e altri. Ogni tema colora tutto il launcher e ha i suoi sfondi, che puoi usare anche come sfondo animato.
 
 SCHERMATA HOME, WIDGET E WIDGET A SCHERMO INTERO
 • Pagine di widget e app fissate su una griglia
@@ -23,7 +23,7 @@ AGENTI DI PROGRAMMAZIONE
 Con Linux installato, la barra di input in fondo alla schermata home invia un prompt a un agente di programmazione come Claude Code, Codex, Copilot, Grok o opencode, che si apre in un terminale. Un agente può anche creare un widget per te.
 
 VOCE
-Tocca il pulsante della voce e parla con il tuo agente di programmazione. Risponde ad alta voce, mostra cosa sta facendo e chiede prima di eseguire un comando o modificare un file. Preferisci scrivere? Passa alla tastiera e leggi le risposte. Il riconoscimento vocale lo fa Android, quindi a Linux arriva solo il testo.
+Tocca il pulsante della voce e parla con il tuo agente di programmazione. Risponde ad alta voce, mostra cosa sta facendo e chiede prima di eseguire un comando o modificare un file. Preferisci scrivere? Passa alla tastiera e leggi le risposte. Il riconoscimento vocale lo fa Android o, se lo scarichi, un modello sul tuo telefono, quindi a Linux arriva solo il testo.
 
 SCORCIATOIE DA TASTIERA
 Con una tastiera fisica: Super+T apre un terminale, Super+D l’elenco app, Super+1–9 cambiano pagina e Super+W chiude una finestra.
