@@ -44,6 +44,7 @@ import dev.omalauncher.ui.home.LauncherRoot
 import dev.omalauncher.ui.home.LauncherState
 import dev.omalauncher.ui.home.PromptRequest
 import dev.omalauncher.widgets.market.Share
+import dev.omalauncher.backup.Backup
 import dev.omalauncher.storage.LauncherData
 import dev.omalauncher.system.AppLanguage
 
@@ -77,6 +78,7 @@ class MainActivity : ComponentActivity() {
         }
         handleDebugExec(intent)
         handleSharedWidget(intent)
+        if (Backup.takeOutcomeToShow()) runtime.openSettings(SettingsPage.Backup)
         lifecycleScope.launch {
             snapshotFlow { runtime.launcherReady }.first { it }
             withResumed { requestHomeRole() }

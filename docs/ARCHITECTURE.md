@@ -95,6 +95,7 @@ a module folder; the OWL language is under
   (`UiImportTest`): what other packages share with it goes in `theme/`,
   `graphics/`, `storage/`, `apps/` or `system/`
 - `upgrade/`: how installs follow app updates (see below)
+- `backup/`: export and import of the launcher's own data (see Export and import)
 
 ## Rendering
 
@@ -316,6 +317,27 @@ refuses to start another until it's started again. The `linux_stopped`
 preference keeps it stopped across restarts; meanwhile the Wayland server and
 the bridges stay up, and whatever needs Linux opens its settings.
 
+## Export and import
+
+Settings › backup writes the launcher's data to one file and reads it back, so
+it can move to an install signed with another key (Play to GitHub), where
+Android wants the old app uninstalled first. Linux, connected devices and
+widgets' sealed secrets aren't in it.
+
+- `BackupPart` is what the export screen lists to tick, each with its size; an
+  import replaces only the parts its file holds. `BackupContents` lists what is
+  saved, in which part, and what is left out. New preference
+  files, keys in the `launcher` preferences and files under `files/` go in one
+  of the lists; `BackupContentsTest` fails until they do.
+- `BackupFile` is the format: a `.tar.gz` with `manifest.json` first, then
+  `prefs.json` and `files/`. A file from a newer launcher is refused. Older
+  data needs no conversion here: the readers migrate it (`Versioned`).
+- An import unpacks into `files/backup/staging` and restarts the launcher.
+  `App.attachBaseContext` then swaps it in (`BackupSwap`) before anything reads
+  the data. What it replaces waits in `files/backup/previous` until it's done,
+  and goes back if it fails.
+  A start killed halfway is finished by the next one.
+
 ## Speech
 
 `voice/Speech.kt` turns speech into text for Voice, the prompt bar and
@@ -458,3 +480,4 @@ they cover, in `owl/src/test` or `app/src/test`.
   `Runtime.kt`), synced by `upgrade/ManagedFiles.kt`. See "Updates" above.
 - **A saved format** (preferences, JSON in `files/`): it is stored through
   `upgrade/Versioned.kt`: bump its version and add a migration; never drop the old reader.
+  A new file or preference also goes in `backup/BackupContents.kt`.

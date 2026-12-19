@@ -111,6 +111,7 @@ import dev.omalauncher.apps.androidShortcutKey
 import dev.omalauncher.graphics.PixelIcons
 import dev.omalauncher.graphics.pixelTile
 import dev.omalauncher.linux.LinuxAppCatalog
+import dev.omalauncher.backup.Backup
 import dev.omalauncher.storage.LauncherData
 import dev.omalauncher.storage.PhoneFolders
 import dev.omalauncher.theme.LauncherStyle
@@ -158,6 +159,8 @@ class Runtime(
     val steps = StepCounter(context)
 
     val phoneFolders = PhoneFolders(context)
+
+    val backup by lazy { Backup(context, proot) }
 
     /** `omalauncher` in the guest; `phone` is its old name. */
     val screenApps by lazy { ScreenApps(context) }

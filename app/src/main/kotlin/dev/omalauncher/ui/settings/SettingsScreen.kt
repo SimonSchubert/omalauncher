@@ -95,6 +95,7 @@ fun SettingsScreen(
     onPermissions: () -> Unit,
     onComputers: () -> Unit,
     onHallOfFame: () -> Unit,
+    onBackup: () -> Unit,
 ) {
     val context = LocalContext.current
     val linux by runtime.bootstrap.state.collectAsState()
@@ -168,6 +169,7 @@ fun SettingsScreen(
                     null
                 },
                 SettingsRow(R.string.settings_permissions, stringResource(R.string.settings_permissions_subtitle), onPermissions),
+                SettingsRow(R.string.backup_title, stringResource(R.string.backup_subtitle), onBackup),
                 SettingsRow(R.string.settings_android, stringResource(R.string.settings_android_subtitle)) {
                     context.startActivity(Intent(Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                 },
