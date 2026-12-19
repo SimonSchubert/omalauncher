@@ -304,7 +304,9 @@ without Linux); rerun `scripts/fetch-theme-colors.sh` with it, since first run
 fetches only the picked theme's colors and first background by the names that
 script bundles, and the download fetches the files it lists in
 `assets/omarchy-files.txt` one by one (about 80 MB, where the repo's tarball
-is 180), keeping what arrived across interrupted attempts.
+is 180), keeping what arrived across interrupted attempts. A failed download is
+tried again after 5 seconds, then at longer waits for a bit over an hour, and on
+the next start.
 
 Guest processes die with the app, so the Wayland protocol, the socket and the
 guest environment carry no state across an update. A guest command's leftover

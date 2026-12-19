@@ -349,7 +349,7 @@ class Runtime(
             widgets.start()
             themes.load()
             style.start()
-            if (launcherReady) scope.launch { themes.ensureRelease() }
+            if (launcherReady) scope.launch { themes.ensureReleaseRetrying() }
             when {
                 !bootstrap.wanted -> bootstrap.run()
                 linuxStopped && bootstrap.installedWhileStopped() -> Unit
@@ -367,7 +367,7 @@ class Runtime(
     fun finishWelcome() {
         prefs.edit { putBoolean(SETUP_DONE, true) }
         launcherReady = true
-        scope.launch { themes.ensureRelease() }
+        scope.launch { themes.ensureReleaseRetrying() }
     }
 
     fun installLinux(agents: List<Agent>) = runLinux { bootstrap.install(agents) }
