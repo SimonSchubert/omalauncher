@@ -4,6 +4,48 @@ The most important changes in each release. From 1.0.0 on they're OmaLauncher++'
 dated when they were released on GitHub. The ones before are Omalauncher's, dated
 when they were uploaded to Play.
 
+## 2.9.0-beta.1 (versionCode 46) – 2026-12-20
+
+A pre-release with Omalauncher 1.20.0 to 2.1.0 merged in.
+
+- OmaLauncher++'s own text comes in Traditional Chinese, Thai, Czech and Hungarian too, with the
+  launcher.
+- Settings › backup is Omalauncher's: pick what goes in, and lock widgets' passwords and keys with a
+  password. It also takes OmaLauncher++'s renamed and hidden apps, app timers, focus modes and
+  scheduled jobs. A zip from OmaLauncher++'s own backup up to 2.8 still comes in with settings ›
+  older backup.
+- In the GitHub and F-Droid build, Omalauncher's screen agent (`omalauncher screen`) is a second
+  accessibility service next to OmaLauncher++'s, which stays the one for gestures and locking the
+  screen.
+- `android.steps` keeps OmaLauncher++'s fields from owl 17 and reads Omalauncher's `available` and
+  `today` too from owl 33; agents in Linux read the steps with `omalauncher steps`.
+- Linux's shut down, settings › gestures and the icon settings stay OmaLauncher++'s.
+
+### From Omalauncher 1.20.0 to 2.1.0
+
+- Animated wallpapers for home and the lock screen, four of them with the launcher, and agents can
+  write more (`wallpaper "name" { }`, owl 32). Home's pages can turn like paper (style › home screen
+  › page turn), and full-screen panels can follow the screen's rounded corners.
+- Widgets read the phone's sensors (owl 33): compass, barometer, light, temperature, humidity,
+  motion and shakes. They play animated GIFs and WebPs, show photos picked on the phone
+  (`pickImage()`), and can use pixel icons (owl 34).
+- In the GitHub and F-Droid build, agents in Linux can see and use the phone's screen with
+  `omalauncher screen`, asking before they tap or type in an app, and the voice bubble floats over
+  other apps. Agents know what they can do on the phone.
+- The launcher's icons can be drawn in pixels, and the voice orb is drawn as dithered pixel art.
+- Linux apps can be uninstalled from the drawer with a long press, popular terminal apps are in the
+  drawer as soon as they're installed, and settings › packages installs everything that's missing at
+  once.
+- The terminal has a warp-speed launch animation and a shift key on its key bar; terminals open
+  faster, and Linux apps on a 90 Hz screen run at 60 fps.
+- Smoother home, settings, store, files, voice and editor, with their disk and layout work off the
+  main thread.
+- Linux: proot 5.1.107.105, with about 1.7x faster tar; the built-in terminal runs on libghostty-vt
+  1.1.0; setup no longer downloads cliamp.
+- Fix: downloading Parakeet, the offline speech model, could never finish; app search stayed empty
+  when Android listed no apps at start; a widget with a long Shader froze the launcher; and more,
+  listed in Omalauncher's changelog.
+
 ## 2.8.0-beta.3 (versionCode 45) – 2026-12-11
 
 A pre-release on top of 2.8.0-beta.2.
