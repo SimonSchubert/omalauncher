@@ -4,6 +4,12 @@ The most important changes in each release. From 1.0.0 on they're OmaLauncher++'
 dated when they were released on GitHub. The ones before are Omalauncher's, dated
 when they were uploaded to Play.
 
+## 2.9.1 (versionCode 50) – 2026-12-20
+
+Each home page can have its own background, an image or an animated wallpaper, and Linux no longer
+freezes when Claude starts an MCP server: everything from 2.9.1-beta.2 and 2.9.1-beta.3 below. The
+same build as 2.9.1-beta.3 apart from its version.
+
 ## 2.9.1-beta.3 (versionCode 49) – 2026-12-20
 
 A pre-release: a home page's own background can be an animated wallpaper, and Linux no longer
