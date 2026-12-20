@@ -43,12 +43,30 @@ and don't grow the entries at its top.
 |---|---|
 | code | its own package or files (`focus/`, `jobs/`, `search/`, `mcp/`, `tiles/`, `AppTweaks.kt`, `ui/SnapshotsScreen.kt`). Upstream's files (`Runtime.kt`, `ui/home/Launcher.kt`, the settings screens, `WidgetInstance.kt`) get the one call or row that connects it, not the logic |
 | style.toml settings | an object of the fork's own (`theme/ForkStyle.kt`, `GestureStyle.kt`, `SearchStyle.kt`), not upstream's `Style`; each still needs its place in `StyleFile.ALL` |
-| UI text | a `strings_<feature>.xml` of its own (`strings_focus_mode.xml`, `strings_ssh.xml`, or `strings_fork.xml` for a few), added with `scripts/add-string.py`; see the fork-translations skill |
+| UI text | a `strings_<feature>.xml` of its own (`strings_focus_mode.xml`, `strings_ssh.xml`, or `strings_fork.xml` for a few), in every language (see "Every language, every time" below) |
 | tests | their own test classes. Checks that list every file or package (`UiImportTest`, `BackupContentsTest`) get the fork's entries and will conflict |
 | manifest entries | `app/src/main/AndroidManifest.xml` (`app/src/foss/` for permissions Play restricts), next to each other rather than spread between upstream's |
 
 Don't reformat, rename or move upstream's code as part of a feature. Every
 line changed there can come back as a conflict.
+
+### Every language, every time
+
+A feature is only done when all of its text is in every language the app has
+(`ls -d app/src/main/res/values-*`, `b+zh+Hant` included), each one translated
+in full. English alone, or "the translations later", is not done.
+
+- Every new string goes in with `scripts/add-string.py`, all languages in the
+  one call. It refuses a string that misses a language or whose placeholders
+  differ. Don't add keys by editing the XML by hand.
+- A translation is a translation: no English copied in as a placeholder, no
+  "TODO", nothing left empty. The tone follows the fork-translations skill.
+- A changed English string changes in every language in the same commit.
+- Text in `.owl` files too: when a stock widget gets new text, its
+  `strings { }` gets it in every language the app has (`ExamplesTest` checks
+  the stock widgets), and a new stock widget comes with sets for all of them.
+- What stays English (AGENTS.md): agent prompts, owl errors, logs, and the
+  guest's AGENTS.md.
 
 ## 3. Widgets and the OWL level
 
