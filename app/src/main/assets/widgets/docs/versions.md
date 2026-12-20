@@ -2,7 +2,7 @@
 
 Part of the widget docs: README.md, one folder up, comes first, and paths here are from the widgets folder.
 
-`meta { owl: N }` is the language version a file needs; this launcher has 33, and without `meta` it's 1. Declare
+`meta { owl: N }` is the language version a file needs; this launcher has 34, and without `meta` it's 1. Declare
 the highest level of what the file uses: using something from a later level than the file declares is an error,
 and a launcher older than the level says "update the launcher" instead of failing on what it doesn't know. Declaring
 higher than the file needs only shuts out older launchers: a store widget at the lowest level that works reaches the most phones.

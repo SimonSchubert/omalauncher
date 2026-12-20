@@ -395,8 +395,9 @@ already open, and stays loaded while Voice is in sight.
 
 The app has two build flavors. `foss` (GitHub releases, F-Droid, the default)
 may do what Google Play doesn't allow: it asks for permissions Play restricts,
-like the call log. `play` is what goes on the Play Store. Apart from the
-updater (see Updates), both builds run the same code:
+like the call log. `play` is what upstream puts on the Play Store;
+OmaLauncher++ ships `foss` only and keeps `play` to stay close to upstream.
+Apart from the updater (see Updates), both builds run the same code:
 
 - **The manifest decides.** A permission only the foss build has goes in
   `app/src/foss/AndroidManifest.xml`, which Gradle merges over the main one.

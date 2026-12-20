@@ -1,10 +1,16 @@
 ---
 name: fix-crashes
-description: Check the Play build's crashes and ANRs in Android vitals, pick the most important one that isn't fixed yet, reproduce it, fix it with a test, verify it, and push the fix to main. Use when asked to check crashes, Play vitals, Play Console or Crashlytics (the app has no Crashlytics: vitals is where its crashes are), or to fix a crash users hit.
+description: Upstream Omalauncher's process for the crashes and ANRs of its Play build, in Play Console's Android vitals. Not for OmaLauncher++, which isn't on Play and can't read upstream's vitals; use only when the user asks for upstream's Play crashes by name.
 argument-hint: "[issue id or Play Console crash URL, default: the top open one]"
 ---
 
 # Fix a crash from Play vitals
+
+This is upstream Omalauncher's skill, kept as upstream wrote it so merges stay
+small. OmaLauncher++ ships on GitHub only: it has no Play listing, and
+`scripts/play-crashes.sh` needs upstream's Play service account. A crash in
+OmaLauncher++ comes from a GitHub issue or the user; fix it with a test like
+any other bug.
 
 One run fixes one crash cluster ("issue") and ends with the fix pushed to
 main, once it is verified. No branch or pull request: the maintainer wants
