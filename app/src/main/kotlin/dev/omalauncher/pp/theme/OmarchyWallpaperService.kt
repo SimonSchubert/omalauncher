@@ -25,10 +25,12 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
@@ -43,6 +45,7 @@ import dev.omalauncher.pp.system.onMainThread
 import dev.omalauncher.pp.widgets.render.OffscreenOwner
 import dev.omalauncher.pp.widgets.WidgetEngine
 import dev.omalauncher.pp.widgets.render.offscreenWindow
+import dev.omalauncher.pp.widgets.render.LocalHomeCovered
 import dev.omalauncher.pp.widgets.render.WallpaperContent
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -267,8 +270,9 @@ class OmarchyWallpaperService : WallpaperService() {
         @Composable
         private fun Showing() {
             val picture = pictures[place]
+            val covered = remember { { place == WallpaperPlace.Home && HomeWallpaperCover.covered } }
             Box(Modifier.fillMaxSize().background(androidx.compose.ui.graphics.Color(themeColor(colors, "background", Color.BLACK)))) {
-                picture?.animated?.let { key(it) { WallpaperContent(it.instance) } }
+                picture?.animated?.let { key(it) { CompositionLocalProvider(LocalHomeCovered provides covered) { WallpaperContent(it.instance) } } }
                 picture?.image?.let { bmp ->
                     val image = bmp.asImageBitmap()
                     Canvas(Modifier.fillMaxSize()) { drawWallpaper(image, offset) }
