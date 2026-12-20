@@ -20,7 +20,6 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -59,7 +58,7 @@ internal fun HomeMenuPageBackground(
 ) {
     Column(Modifier.fillMaxWidth().padding(vertical = 6.dp)) {
         BasicText(stringResource(R.string.page_background_title), Modifier.padding(horizontal = 12.dp, vertical = 4.dp), style = Mono.copy(fontSize = TextSize.Item))
-        key(screen, page) { PageBackgroundStrip(runtime, screen, page) }
+        PageBackgroundStrip(runtime, screen, page)
     }
 }
 

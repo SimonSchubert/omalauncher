@@ -5,5 +5,5 @@
     <string name="style_page_backgrounds_slide">posouvat</string>
     <string name="page_background_title">pozadí stránky</string>
     <string name="page_background_like_all">jako všechny stránky</string>
-    <string name="page_background_animated">Vlastní obrázek stránky se zobrazí, jen když má plocha obrázek, ne animovanou tapetu</string>
+    <string name="page_background_animated">vlastní obrázek stránky se zobrazí, jen když má plocha obrázek, ne animovanou tapetu</string>
 </resources>
