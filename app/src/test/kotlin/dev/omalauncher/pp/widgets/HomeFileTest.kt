@@ -125,4 +125,28 @@ class HomeFileTest {
             assertTrue(problems, part in problems)
         }
     }
+
+    @Test fun backgroundsRoundTrip() {
+        val l = HomeLayout(6, listOf(FacePage("f.owl", background = "a.jpg"), TilePage(listOf(AppTile("x", Cell(0, 0, 1, 1))), background = "b.png")))
+        val cover = HomeLayout(6, listOf(TilePage(listOf(AppTile("x", Cell(0, 0, 1, 1))), background = "c.jpg")))
+        val text = Toml.write(HomeFile.encode(emptyMap(), l, mapOf(Screen.COVER to cover)), HomeFile.HEADER)
+        assertTrue(text.contains("background = \"a.jpg\""))
+        val decoded = HomeFile.decode(Toml.parse(text), 6)
+        assertEquals(emptyList<String>(), decoded.problems)
+        assertEquals(mapOf(0 to "a.jpg", 1 to "b.png"), HomeFile.backgrounds(decoded.layout.pages))
+        assertEquals(mapOf(1 to "c.jpg"), HomeFile.backgrounds(decoded.screens.getValue(Screen.COVER).pages))
+    }
+
+    @Test fun noBackgroundWritesAsBefore() {
+        val before = Toml.write(HomeFile.encode(emptyMap(), layout), "")
+        assertTrue(!before.contains("background ="))
+    }
+
+    @Test fun badBackgroundsAreProblems() {
+        val text = "version = 1\n[[page]]\ntiles = [ { app = \"x\" } ]\nbackground = \"\"\n[[page]]\ntiles = [ { app = \"y\" } ]\nbackground = 3\n[[page]]\nbackground = \"c.jpg\"\n"
+        val decoded = HomeFile.decode(Toml.parse(text), 6)
+        assertEquals(2, decoded.layout.pages.size)
+        assertEquals(emptyMap<Int, String>(), HomeFile.backgrounds(decoded.layout.pages))
+        assertEquals(3, decoded.problems.size)
+    }
 }
