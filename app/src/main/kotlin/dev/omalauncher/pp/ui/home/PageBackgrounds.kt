@@ -30,3 +30,11 @@ fun backdropLayers(
 
 fun slotImage(pages: List<Int>, imageOf: (Int) -> File?): File? =
     pages.firstNotNullOfOrNull(imageOf)
+
+fun withoutCommon(layers: List<BackdropLayer>): List<BackdropLayer> =
+    layers.mapIndexedNotNull { i, layer ->
+        layer.image?.let {
+            val covering = layers.drop(i + 1).filter { above -> above.image == null && above.shift == layer.shift }
+            layer.copy(alpha = covering.fold(layer.alpha) { alpha, above -> alpha * (1f - above.alpha) })
+        }
+    }

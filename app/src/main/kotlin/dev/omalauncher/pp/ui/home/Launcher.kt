@@ -137,7 +137,10 @@ private fun DesktopScreen(
         }
     }
 
-    if (!runtime.themes.liveWallpaperActive) {
+    val pageBackdrop by remember(runtime, state) { derivedStateOf { showsPageBackdrop(runtime, state) } }
+    if (pageBackdrop) {
+        PageBackdrop(runtime, state)
+    } else if (!runtime.themes.liveWallpaperActive) {
         runtime.themes.wallpaper?.let { bmp ->
             Canvas(Modifier.fillMaxSize().graphicsLayer()) {
                 drawWallpaper(bmp, state.wallpaperOffset)

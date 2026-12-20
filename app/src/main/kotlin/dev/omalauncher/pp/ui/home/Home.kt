@@ -266,6 +266,7 @@ fun HomeScreen(
         state.barShift = { barShift(fullSlots, pager.currentPage + pager.currentPageOffsetFraction) }
         onDispose {}
     }
+    PublishPageBackgrounds(runtime, state, screen, slots, pager)
     // Android passes the wallpaper offsets on to our live wallpaper.
     val view = LocalView.current
     DisposableEffect(engine, view) {
