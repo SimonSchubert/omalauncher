@@ -85,6 +85,7 @@ internal fun PagesScreen(
     var offset by remember { mutableFloatStateOf(0f) }
     val heights = remember { mutableStateMapOf<Int, Int>() }
     var removing by remember { mutableStateOf<Int?>(null) }
+    var picking by remember { mutableStateOf<Int?>(null) }
     val haptics = LocalHapticFeedback.current
     val gap = with(LocalDensity.current) { RowGap.roundToPx() }
     val handles = remember { mutableStateMapOf<Int, FocusRequester>() }
@@ -118,12 +119,14 @@ internal fun PagesScreen(
                     }
                     val lifted = dragged == page || grabbed != null && grabbed == pages.indexOf(page)
                     PageRow(
+                        runtime = runtime,
                         page = page,
                         items = engine.itemsOn(page),
                         owner = engine.layout.owner(engine.itemsOn(page)) as? WidgetItem,
                         lifted = lifted,
                         onAgent = onAgent,
                         onShare = onShare,
+                        onBackground = { picking = page },
                         onRemove = { removing = page },
                         modifier =
                                 Modifier
@@ -197,6 +200,9 @@ internal fun PagesScreen(
             }
         }
     }
+    picking?.let { page ->
+        PageBackgroundDialog(runtime, engine.layout.screen, page) { picking = null }
+    }
     removing?.let { page ->
         val items = engine.itemsOn(page)
         val owner = engine.layout.owner(items) as? WidgetItem
@@ -229,12 +235,14 @@ private fun pageContents(items: List<HomeItem>): String {
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun PageRow(
+    runtime: Runtime,
     page: Int,
     items: List<HomeItem>,
     owner: WidgetItem?,
     lifted: Boolean,
     onAgent: (title: String, command: (bin: String) -> String) -> Unit,
     onShare: (WidgetSpec) -> Unit,
+    onBackground: () -> Unit,
     onRemove: () -> Unit,
     modifier: Modifier,
     handle: Modifier,
@@ -249,7 +257,8 @@ private fun PageRow(
         Box(handle.width(56.dp).fillMaxHeight(), contentAlignment = Alignment.Center) {
             Mark("≡", "handle", if (lifted) Palette.accent else Palette.muted, fontSize = if (LauncherStyle.pixelIcons) 18.sp else 34.sp)
         }
-        Spacer(Modifier.width(4.dp))
+        PageBackgroundThumbnail(runtime, runtime.widgets.layout.screen, page)
+        Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f).padding(vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             val spec = owner?.spec
             Row(verticalAlignment = Alignment.Top) {
@@ -269,6 +278,7 @@ private fun PageRow(
                     BracketAction(stringResource(R.string.pages_edit), Palette.accent) { onAgent("Edit ${spec.name}") { editWidgetCommand(it, spec) } }
                     BracketAction(stringResource(R.string.pages_share), Palette.accent) { onShare(spec) }
                 }
+                BracketAction(stringResource(R.string.pages_background), Palette.accent, onClick = onBackground)
                 BracketAction(stringResource(R.string.pages_remove), Palette.red, onClick = onRemove)
             }
         }

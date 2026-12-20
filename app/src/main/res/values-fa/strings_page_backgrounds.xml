@@ -6,4 +6,5 @@
     <string name="page_background_title">پس‌زمینهٔ صفحه</string>
     <string name="page_background_like_all">مثل همهٔ صفحه‌ها</string>
     <string name="page_background_animated">تصویر خود صفحه فقط وقتی نشان داده می‌شود که صفحهٔ اصلی تصویر داشته باشد، نه والپیپر متحرک</string>
+    <string name="pages_background">پس‌زمینه</string>
 </resources>

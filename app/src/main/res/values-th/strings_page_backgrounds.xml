@@ -6,4 +6,5 @@
     <string name="page_background_title">พื้นหลังของหน้า</string>
     <string name="page_background_like_all">เหมือนทุกหน้า</string>
     <string name="page_background_animated">รูปของหน้าจะแสดงเมื่อหน้าหลักใช้รูปภาพ ไม่ใช่วอลเปเปอร์แบบเคลื่อนไหว</string>
+    <string name="pages_background">พื้นหลัง</string>
 </resources>

@@ -6,4 +6,5 @@
     <string name="page_background_title">hintergrund dieser seite</string>
     <string name="page_background_like_all">wie alle seiten</string>
     <string name="page_background_animated">eigene bilder der seiten zeigen sich nur, wenn home ein bild hat, kein animiertes</string>
+    <string name="pages_background">hintergrund</string>
 </resources>

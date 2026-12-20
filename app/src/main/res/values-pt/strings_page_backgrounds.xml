@@ -6,4 +6,5 @@
     <string name="page_background_title">fundo da página</string>
     <string name="page_background_like_all">como todas as páginas</string>
     <string name="page_background_animated">a imagem própria de uma página aparece quando o início tem uma imagem, não um fundo animado</string>
+    <string name="pages_background">fundo</string>
 </resources>

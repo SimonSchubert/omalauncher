@@ -6,4 +6,5 @@
     <string name="page_background_title">sfondo della pagina</string>
     <string name="page_background_like_all">come tutte le pagine</string>
     <string name="page_background_animated">l’immagine di una pagina si vede quando la home ha un’immagine, non uno sfondo animato</string>
+    <string name="pages_background">sfondo</string>
 </resources>

@@ -6,4 +6,5 @@
     <string name="page_background_title">latar halaman</string>
     <string name="page_background_like_all">seperti semua halaman</string>
     <string name="page_background_animated">gambar milik halaman tampil saat layar utama memakai gambar, bukan wallpaper animasi</string>
+    <string name="pages_background">latar</string>
 </resources>

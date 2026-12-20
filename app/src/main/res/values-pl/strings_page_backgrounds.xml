@@ -6,4 +6,5 @@
     <string name="page_background_title">tło strony</string>
     <string name="page_background_like_all">jak wszystkie strony</string>
     <string name="page_background_animated">własny obraz strony widać, gdy ekran główny ma obraz, a nie animowaną tapetę</string>
+    <string name="pages_background">tło</string>
 </resources>

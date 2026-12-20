@@ -6,4 +6,5 @@
     <string name="page_background_title">page background</string>
     <string name="page_background_like_all">like all pages</string>
     <string name="page_background_animated">a page\'s own image shows while home has an image, not an animated wallpaper</string>
+    <string name="pages_background">background</string>
 </resources>
