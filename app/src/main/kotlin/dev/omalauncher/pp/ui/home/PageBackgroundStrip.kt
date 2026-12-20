@@ -97,7 +97,7 @@ internal fun PageBackgroundStrip(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         item(key = "common") {
-            LikeAllPages(store.background, selected = picked == null) { home.setBackground(screen, page, null) }
+            LikeAllPages(store.background, selected = picked == null && wallpapers.none { it.file.name == name }) { home.setBackground(screen, page, null) }
         }
         items(images, key = { it.path }) { file ->
             Thumbnail(
