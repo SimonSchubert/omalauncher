@@ -13,6 +13,8 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -168,6 +170,8 @@ private fun Menu(
     onDismiss: () -> Unit,
     content: @Composable () -> Unit,
 ) {
+    val scroll = rememberScrollState()
+    LaunchedEffect(open) { if (open) scroll.scrollTo(0) }
     Box(
         Modifier
             .placedWhile { open }
@@ -183,6 +187,7 @@ private fun Menu(
                 .frame(2.dp, Palette.accent, Palette.background, radius = 20.dp)
                 .clickable(enabled = false) {}
                 .then(if (open) Modifier.holdsKeys() else Modifier)
+                .verticalScroll(scroll)
                 .padding(8.dp),
         ) { content() }
     }
