@@ -27,6 +27,7 @@ strip "recent apps" {
     th { pin: "เพิ่มลงในหน้าจอหลัก"; info: "ข้อมูลแอป"; uninstall: "ถอนการติดตั้ง"; remove: "นำออก"; edit: "แก้ไข"; voice: "แก้ไขด้วยเสียง"; share: "แชร์" }
     cs { pin: "přidat na plochu"; info: "informace o aplikaci"; uninstall: "odinstalovat"; remove: "odebrat"; edit: "upravit"; voice: "upravit hlasem"; share: "sdílet" }
     hu { pin: "kezdőképernyőre"; info: "alkalmazásinfó"; uninstall: "eltávolítás"; remove: "eltávolítás"; edit: "szerkesztés"; voice: "szerkesztés hanggal"; share: "megosztás" }
+    ro { pin: "adaugă pe ecranul de pornire"; info: "informații despre aplicație"; uninstall: "dezinstalează"; remove: "elimină"; edit: "editează"; voice: "editează cu vocea"; share: "trimite" }
   }
   // The recent apps, last opened first, and how home draws its apps: vertical beside the grid in landscape, monochrome
   // silhouettes, bare icons without a tile, and the tiles' outline color.

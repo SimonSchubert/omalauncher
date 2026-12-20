@@ -10,9 +10,9 @@ CHROME="${CHROME:-$(command -v google-chrome chromium | head -1)}"
 CHROME="${CHROME:-/Applications/Google Chrome.app/Contents/MacOS/Google Chrome}"
 COUNT=8
 declare -A LANG_OF=([en-US]=en [id]=id [es-419]=es [es-ES]=es [pt-BR]=pt [de-DE]=de [zh-CN]=zh [ru-RU]=ru [ja-JP]=ja [uk]=uk [tr-TR]=tr [it-IT]=it
-  [fr-FR]=fr [pl-PL]=pl [cs-CZ]=cs [hu-HU]=hu [vi]=vi [ko-KR]=ko [th]=th [zh-TW]=zh-TW [ar]=ar [fa]=fa)
+  [fr-FR]=fr [pl-PL]=pl [cs-CZ]=cs [hu-HU]=hu [ro]=ro [vi]=vi [ko-KR]=ko [th]=th [zh-TW]=zh-TW [ar]=ar [fa]=fa)
 LOCALES=("$@")
-[ ${#LOCALES[@]} -gt 0 ] || LOCALES=(en-US id es-419 es-ES pt-BR de-DE zh-CN ru-RU ja-JP uk tr-TR it-IT fr-FR pl-PL cs-CZ hu-HU vi ko-KR th zh-TW ar fa)
+[ ${#LOCALES[@]} -gt 0 ] || LOCALES=(en-US id es-419 es-ES pt-BR de-DE zh-CN ru-RU ja-JP uk tr-TR it-IT fr-FR pl-PL cs-CZ hu-HU ro vi ko-KR th zh-TW ar fa)
 
 for locale in "${LOCALES[@]}"; do
   l=${LANG_OF[$locale]}

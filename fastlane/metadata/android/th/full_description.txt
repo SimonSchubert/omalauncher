@@ -29,7 +29,7 @@ VOICE
 เมื่อใช้แป้นพิมพ์จริง: Super+T เปิดเทอร์มินัล, Super+D เปิดลิ้นชักแอป, Super+1 ถึง 9 สลับหน้า และ Super+W ปิดหน้าต่าง
 
 ภาษา
-English, Bahasa Indonesia, Español, Português, Deutsch, 简体中文, 繁體中文, Русский, 日本語, Українська, Français, Türkçe, Italiano, Tiếng Việt, العربية, فارسی, 한국어, Čeština, Magyar, Polski และ ไทย
+English, Bahasa Indonesia, Español, Português, Deutsch, 简体中文, 繁體中文, Русский, 日本語, Українська, Français, Türkçe, Italiano, Tiếng Việt, العربية, فارسی, 한국어, Čeština, Magyar, Polski, Română และ ไทย
 
 ความเป็นส่วนตัว
 ไม่ต้องมีบัญชี ไม่มีโฆษณา ไม่มีการติดตาม Omalauncher เชื่อมต่ออินเทอร์เน็ตเพื่อดาวน์โหลดธีม วิดเจ็ต สภาพอากาศ และหากคุณเลือก ก็รวมถึง Linux และแพ็กเกจเท่านั้น
