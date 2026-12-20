@@ -143,6 +143,7 @@ fun wallpaperCrop(
 fun DrawScope.drawWallpaper(
     image: ImageBitmap,
     offset: Float,
+    alpha: Float = 1f,
 ) {
     val (w, h) = size.width.toInt() to size.height.toInt()
     val src = wallpaperCrop(image.width, image.height, w, h, offset)
@@ -151,6 +152,7 @@ fun DrawScope.drawWallpaper(
         srcOffset = IntOffset(src.left, src.top),
         srcSize = IntSize(src.width(), src.height()),
         dstSize = IntSize(w, h),
+        alpha = alpha,
         filterQuality = FilterQuality.Medium,
     )
 }

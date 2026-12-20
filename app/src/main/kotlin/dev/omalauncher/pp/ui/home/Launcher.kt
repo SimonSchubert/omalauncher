@@ -137,7 +137,10 @@ private fun DesktopScreen(
         }
     }
 
-    if (!runtime.themes.liveWallpaperActive) {
+    val pageBackdrop by remember(runtime, state) { derivedStateOf { showsPageBackdrop(runtime, state) } }
+    if (pageBackdrop) {
+        PageBackdrop(runtime, state)
+    } else if (!runtime.themes.liveWallpaperActive) {
         runtime.themes.wallpaper?.let { bmp ->
             Canvas(Modifier.fillMaxSize().graphicsLayer()) {
                 drawWallpaper(bmp, state.wallpaperOffset)
@@ -146,7 +149,11 @@ private fun DesktopScreen(
     }
     if (!state.faceShowing) SystemBarFrames()
     val covered = remember(state) { { state.homeCovered || runtime.widgets.openScreen != null } }
-    val backdrop = remember(runtime, state) { Backdrop({ runtime.themes.backdrop }, { state.wallpaperOffset }) }
+    val backdrop =
+        remember(runtime, state) {
+            val file = derivedStateOf { nearestBackdropFile(state.slotBackgrounds, state.slotPosition, runtime.themes.backdrop, showsPageBackdrop(runtime, state)) }
+            Backdrop({ file.value }, { state.wallpaperOffset })
+        }
     CompositionLocalProvider(LocalHomeCovered provides covered, LocalBackdrop provides backdrop) {
         HomeScreen(runtime, state, Modifier.fillMaxSize())
     }

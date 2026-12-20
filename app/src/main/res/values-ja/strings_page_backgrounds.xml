@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="style_page_backgrounds">ページの背景</string>
+    <string name="style_page_backgrounds_fade">フェード</string>
+    <string name="style_page_backgrounds_slide">スライド</string>
+    <string name="page_background_title">このページの背景</string>
+    <string name="page_background_like_all">全ページと同じ</string>
+    <string name="page_background_animated">ページ独自の画像は、ホームが画像のとき（アニメーション壁紙でないとき）に表示されます</string>
+    <string name="pages_background">背景</string>
+</resources>

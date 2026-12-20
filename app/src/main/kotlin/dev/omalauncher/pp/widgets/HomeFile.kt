@@ -45,14 +45,18 @@ data class AndroidTile(
     val id: Int,
     override val cell: Cell? = null,
 ) : Tile
-sealed interface PageEntry
+sealed interface PageEntry {
+    val background: String?
+}
 
 data class FacePage(
     val file: String,
+    override val background: String? = null,
 ) : PageEntry
 
 data class TilePage(
     val tiles: List<Tile>,
+    override val background: String? = null,
 ) : PageEntry
 
 data class HomeLayout(
@@ -92,6 +96,7 @@ object HomeFile {
         |# A foldable's cover screen has pages of its own under [cover], as [[cover.page]]; without them it
         |# starts from the pages above. With home.unfolded-layout, a Fold's inner screen has its own under
         |# [unfolded] (its columns home.unfolded-columns), starting from the pages above side by side.
+        |# A page may take background = "file.jpg", an image from the style's backgrounds, shown behind that page only.
         |# What couldn't be read is in errors.txt next to this file.
         |
         """.trimMargin()
@@ -109,6 +114,15 @@ object HomeFile {
     fun numbers(pages: List<PageEntry>): List<Int> {
         val first = pages.indexOfFirst { it is TilePage }.let { if (it < 0) pages.size else it }
         return pages.indices.map { it - first + 1 }
+    }
+
+    fun backgrounds(pages: List<PageEntry>): Map<Int, String> {
+        val out = LinkedHashMap<Int, String>()
+        numbers(pages).forEachIndexed { i, n ->
+            val name = pages[i].background
+            if (name != null && n !in out) out[n] = name
+        }
+        return out
     }
 
     fun encode(
@@ -134,7 +148,7 @@ object HomeFile {
             when (page) {
                 is FacePage -> linkedMapOf<String, Any>("face" to page.file)
                 is TilePage -> linkedMapOf<String, Any>("tiles" to page.tiles.map(::encodeTile))
-            }
+            }.also { out -> page.background?.let { out["background"] = it } }
         }
 
     private fun encodeTile(tile: Tile): Map<String, Any> {
@@ -204,7 +218,8 @@ object HomeFile {
                 problems += "$where: write each page as [[$pageKey]]"
                 return@forEachIndexed
             }
-            for (k in p.keys) if (k != "face" && k != "tiles") problems += "$where: $k isn't a page's; a page has a face or tiles"
+            for (k in p.keys) if (k != "face" && k != "tiles" && k != "background") problems += "$where: $k isn't a page's; a page has a face or tiles"
+            val first = pages.size
             val face = p["face"]
             if (face != null) {
                 if (face is String && face.isNotBlank()) pages += FacePage(face) else problems += "$where: face takes a widget file name in quotes"
@@ -217,6 +232,21 @@ object HomeFile {
                 } else {
                     val decoded = tiles.mapIndexedNotNull { j, t -> tile(t, "$where, tile ${j + 1}", problems) }
                     if (decoded.isNotEmpty()) pages += TilePage(decoded)
+                }
+            }
+            val background = p["background"]
+            if (background != null) {
+                if (background !is String || background.isBlank()) {
+                    problems += "$where: background takes an image's file name in quotes"
+                } else if (pages.size == first) {
+                    problems += "$where: a page has a face or tiles; its background went nowhere"
+                } else {
+                    val page = pages[first]
+                    pages[first] =
+                        when (page) {
+                            is FacePage -> page.copy(background = background)
+                            is TilePage -> page.copy(background = background)
+                        }
                 }
             }
         }

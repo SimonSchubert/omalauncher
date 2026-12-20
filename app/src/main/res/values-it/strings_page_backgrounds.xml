@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="style_page_backgrounds">sfondi delle pagine</string>
+    <string name="style_page_backgrounds_fade">dissolvenza</string>
+    <string name="style_page_backgrounds_slide">scorrimento</string>
+    <string name="page_background_title">sfondo della pagina</string>
+    <string name="page_background_like_all">come tutte le pagine</string>
+    <string name="page_background_animated">l’immagine di una pagina si vede quando la home ha un’immagine, non uno sfondo animato</string>
+    <string name="pages_background">sfondo</string>
+</resources>

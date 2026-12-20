@@ -90,6 +90,7 @@ import dev.omalauncher.pp.linux.LinuxState
 import dev.omalauncher.pp.linux.TerminalFont
 import dev.omalauncher.pp.linux.TerminalText
 import dev.omalauncher.pp.terminal.TerminalLibrary
+import dev.omalauncher.pp.theme.ForkStyle
 import dev.omalauncher.pp.theme.OmarchyTheme
 import dev.omalauncher.pp.theme.Setting
 import dev.omalauncher.pp.theme.Style
@@ -186,6 +187,7 @@ fun StyleScreen(
             item { Flag(R.string.style_empty_page_right, R.string.style_shown, R.string.style_hidden, style, Style.EMPTY_PAGE_RIGHT) }
             item { Flag(R.string.style_parallax, R.string.style_on, R.string.style_off, style, Style.PARALLAX) }
             item { ChoiceOption(R.string.style_page_turn, listOf(R.string.style_page_turn_flat to "flat", R.string.style_page_turn_curl to "curl"), Style.PAGE_TURN, style) }
+            item { ChoiceOption(R.string.style_page_backgrounds, listOf(R.string.style_page_backgrounds_fade to ForkStyle.FADE, R.string.style_page_backgrounds_slide to ForkStyle.SLIDE), ForkStyle.PAGE_BACKGROUNDS, style) }
             item { Flag(R.string.style_app_animation, R.string.style_on, R.string.style_off, style, Style.APP_ANIMATION) }
             item { CountOption(R.string.style_columns, Style.COLUMNS, style) }
             item { Flag(R.string.style_pages, R.string.style_pages_one, R.string.style_pages_auto, style, Style.FORCE_SINGLE_PAGE) }

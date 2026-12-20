@@ -177,7 +177,7 @@ class Runtime(
     /** Coding agents' sessions in terminals, reported by their hooks: notifications, and widgets' android.agents. */
     val agentStatus = AgentStatus(context, this)
     val pacman = Pacman(context, proot)
-    val widgets = WidgetEngine(context, proot, this)
+    val widgets = WidgetEngine(context, proot, this).also { themes.onBackgroundRemoved = it.home::forgetImage }
     val missingApps = MissingApps(LinuxAppList(context.filesDir), pacman) { widgets.missing.values.flatten() }
 
     internal val shaderGuard by lazy { ShaderGuard.of(context) }

@@ -47,6 +47,60 @@ class HomeStore(
         if (look.isDefault) looks.remove(file) else looks[file] = look
         changed()
     }
+
+    private val backgrounds = mutableStateMapOf<Screen, Map<Int, String>>()
+
+    private fun keeperOf(screen: Screen) = if (screen != Screen.MAIN && layout.has(screen)) screen else Screen.MAIN
+
+    private fun backgroundsOf(screen: Screen): Map<Int, String> {
+        val keeper = keeperOf(screen)
+        return backgrounds[keeper] ?: if (keeper == Screen.MAIN) emptyMap() else seededFor(keeper, backgrounds[Screen.MAIN].orEmpty())
+    }
+
+    fun background(
+        screen: Screen,
+        page: Int,
+    ): String? = backgroundsOf(screen)[page]?.takeUnless { engine.itemsByPageOn(screen)[page].isNullOrEmpty() }
+
+    fun setBackground(
+        screen: Screen,
+        page: Int,
+        name: String?,
+    ) {
+        val now = backgroundsOf(screen)
+        backgrounds[keeperOf(screen)] = if (name == null) now - page else now + (page to name)
+        changed()
+    }
+
+    fun renumberBackgrounds(
+        screen: Screen,
+        oldToNew: Map<Int, Int>,
+    ) {
+        if (oldToNew.all { (old, new) -> old == new }) return
+        backgrounds[screen] = renumbered(backgroundsOf(screen), oldToNew)
+        changed()
+    }
+
+    fun forgetImage(name: String) {
+        val now = backgrounds.toMap()
+        val after = now.mapValues { (_, map) -> withoutImage(map, name) }
+        if (after == now) return
+        backgrounds.putAll(after)
+        changed()
+    }
+
+    private fun takeBackgrounds(
+        decoded: HomeFile.Decoded,
+        of: (Screen, HomeLayout) -> Map<Int, String>?,
+    ) {
+        backgrounds.clear()
+        for ((screen, section) in decoded.screens) of(screen, section)?.let { backgrounds[screen] = it }
+    }
+
+    private fun entryPages(screen: Screen): List<Int> =
+        engine.itemsByPageOn(screen).toSortedMap().flatMap { (page, items) ->
+            List(items.count { it is WidgetItem && it.isFace } + if (items.any { !it.isFace }) 1 else 0) { page }
+        }
     val errors get() = synced.errors
 
     private val prefs = LauncherData.prefs(context)
@@ -75,7 +129,13 @@ class HomeStore(
             hash(text) == prefs.getString(WRITTEN, null) -> {
                 table = runCatching { Toml.parse(text) }.getOrDefault(emptyMap())
                 // Looks are only in the file: they come from it either way.
-                if ("page" in table) takeLooks(HomeFile.decode(table, layout.columns).layout, replace = true)
+                if ("page" in table) {
+                    val decoded = HomeFile.decode(table, layout.columns)
+                    takeLooks(decoded.layout, replace = true)
+                    takeBackgrounds(decoded) { screen, section ->
+                        if (screen == Screen.MAIN || layout.has(screen)) writtenBackgrounds(section.pages, entryPages(screen)) else null
+                    }
+                }
                 synced.setProblems(emptyList())
                 synced.save()
             }
@@ -118,6 +178,7 @@ class HomeStore(
             val section = decoded.screens[screen]
             if (section != null) applyOn(screen, section, problems) else if (layout.has(screen)) layout.reset(screen)
         }
+        takeBackgrounds(decoded) { _, section -> HomeFile.backgrounds(section.pages) }
         if (atStart && gone) problems.removeAll { it.endsWith(MISSING) }
         synced.setProblems(problems)
         if ((atStart && gone) || decoded.screens.any { (screen, l) -> l.columns != layout.columnsOf(screen) }) synced.save()
@@ -126,9 +187,17 @@ class HomeStore(
     private fun snapshot(screen: Screen): HomeLayout {
         val pages = ArrayList<PageEntry>()
         val byPage = engine.itemsByPageOn(screen)
+        val kept = pruned(backgroundsOf(screen), byPage.keys)
+        if (backgrounds[keeperOf(screen)] != kept) backgrounds[keeperOf(screen)] = kept
         for (page in byPage.keys.sorted()) {
             val items = byPage.getValue(page)
-            for (item in items) if (item is WidgetItem && item.isFace) pages += FacePage(item.key)
+            var background = kept[page]
+            for (item in items) {
+                if (item is WidgetItem && item.isFace) {
+                    pages += FacePage(item.key, background)
+                    background = null
+                }
+            }
             val tiles =
                 items
                     .filterNot { it.isFace }
@@ -142,7 +211,7 @@ class HomeStore(
                             is AndroidWidget -> AndroidTile(item.provider.flattenToShortString(), item.id, cell)
                         }
                     }
-            if (tiles.isNotEmpty()) pages += TilePage(tiles)
+            if (tiles.isNotEmpty()) pages += TilePage(tiles, background)
         }
         return HomeLayout(layout.columnsOf(screen), pages)
     }

@@ -266,6 +266,7 @@ fun HomeScreen(
         state.barShift = { barShift(fullSlots, pager.currentPage + pager.currentPageOffsetFraction) }
         onDispose {}
     }
+    PublishPageBackgrounds(runtime, state, screen, slots, pager)
     // Android passes the wallpaper offsets on to our live wallpaper.
     val view = LocalView.current
     DisposableEffect(engine, view) {
@@ -412,6 +413,7 @@ fun HomeScreen(
             itemsOn = engine::itemsOn,
             layout = engine.layout,
             arrange = arrange,
+            backdropOf = rememberPageBackdrops(runtime, state),
             modifier =
                 Modifier
                     .weight(1f)
@@ -497,7 +499,10 @@ fun HomeScreen(
             turned = turned,
             side = side,
             per = per,
-            onLongPressEmpty = { state.homeMenuOpen = true },
+            onLongPressEmpty = { page ->
+                state.homeMenuPage = page
+                state.homeMenuOpen = true
+            },
             onDoubleTap = { runtime.performOnHome(HomeGesture.DoubleTap, state) }.takeIf { runtime.gestures[HomeGesture.DoubleTap] != GestureAction.None },
             feed = { page ->
                 val agent = runtime.agents.default?.name

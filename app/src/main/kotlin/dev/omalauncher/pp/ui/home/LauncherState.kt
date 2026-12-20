@@ -20,6 +20,7 @@ import dev.omalauncher.pp.Runtime
 import dev.omalauncher.pp.SettingsPage
 import dev.omalauncher.pp.ui.WidgetPick
 import dev.omalauncher.pp.apps.AppHit
+import java.io.File
 
 class LauncherState {
     val drawer = Animatable(0f)
@@ -35,6 +36,8 @@ class LauncherState {
     var shared by mutableStateOf<String?>(null)
 
     var homeMenuOpen by mutableStateOf(false)
+
+    var homeMenuPage by mutableStateOf<Int?>(null)
 
     /** The list of the phone's apps' widgets, while it's open: every app's, or one app's. */
     var pickingWidget by mutableStateOf<WidgetPick?>(null)
@@ -60,6 +63,12 @@ class LauncherState {
     fun focusHome() = drawer.value == 0f && pulled == null && !homeMenuOpen && homeEntry.requestFocus()
 
     var wallpaperOffset by mutableFloatStateOf(0.5f)
+
+    var slotBackgrounds by mutableStateOf<List<File?>>(emptyList())
+
+    var slotPosition by mutableFloatStateOf(0f)
+
+    var slotWidth by mutableIntStateOf(0)
 
     var barHeight by mutableIntStateOf(0)
 

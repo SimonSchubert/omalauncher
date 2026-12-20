@@ -10,6 +10,9 @@ object ForkStyle {
     const val SHAPE_CIRCLE = "circle"
     const val SHAPE_SQUIRCLE = "squircle"
 
+    const val FADE = "fade"
+    const val SLIDE = "slide"
+
     val ICON_PACK =
         Setting.Name(
             "icons.pack",
@@ -37,6 +40,14 @@ object ForkStyle {
         )
     val HOME_LABELS = Setting.Flag("icons.home-labels", true, "App names under their icons on home, where a cell is tall enough; false draws icons alone, bigger.")
     val DRAWER_LABELS = Setting.Flag("icons.drawer-labels", true, "App names under their icons in the app drawer (android.drawer's labels).")
+
+    val PAGE_BACKGROUNDS =
+        Setting.Choice(
+            "home.page-backgrounds",
+            FADE,
+            listOf(FADE, SLIDE),
+            "How a home page's own background (layout.toml's background) changes to the next page's while swiping: \"fade\" crossfades them, \"slide\" moves each image with its page. Pages showing the same image don't change either way.",
+        )
 
     val ICONS: List<Setting<*>> = listOf(ICON_PACK, ICON_SIZE, ICON_SHAPE, ICON_BACKDROP, ICON_GRAYSCALE, ICON_TINT, ICON_TINT_BOTTOM, HOME_LABELS, DRAWER_LABELS)
 }

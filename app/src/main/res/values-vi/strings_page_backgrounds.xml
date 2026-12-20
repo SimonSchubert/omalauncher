@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="style_page_backgrounds">nền trang</string>
+    <string name="style_page_backgrounds_fade">mờ dần</string>
+    <string name="style_page_backgrounds_slide">trượt</string>
+    <string name="page_background_title">hình nền trang</string>
+    <string name="page_background_like_all">giống mọi trang</string>
+    <string name="page_background_animated">ảnh riêng của trang chỉ hiện khi màn hình chính dùng ảnh, không phải hình nền động</string>
+    <string name="pages_background">nền</string>
+</resources>

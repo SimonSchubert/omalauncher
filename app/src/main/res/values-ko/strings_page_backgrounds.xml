@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="style_page_backgrounds">페이지 배경</string>
+    <string name="style_page_backgrounds_fade">페이드</string>
+    <string name="style_page_backgrounds_slide">슬라이드</string>
+    <string name="page_background_title">페이지 배경</string>
+    <string name="page_background_like_all">모든 페이지와 같게</string>
+    <string name="page_background_animated">페이지 고유 이미지는 홈에 애니메이션 배경화면이 아닌 이미지가 있을 때 표시됩니다</string>
+    <string name="pages_background">배경</string>
+</resources>
