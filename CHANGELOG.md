@@ -4,6 +4,11 @@ The most important changes in each release. From 1.0.0 on they're OmaLauncher++'
 dated when they were released on GitHub. The ones before are Omalauncher's, dated
 when they were uploaded to Play.
 
+## 2.9.0 (versionCode 47) – 2026-12-20
+
+The first stable release since 2.6.0: everything from the 2.7.0, 2.8.0 and 2.9.0 betas below, with
+Omalauncher 1.8.1 to 2.1.0 merged in. The same build as 2.9.0-beta.1 apart from its version.
+
 ## 2.9.0-beta.1 (versionCode 46) – 2026-12-20
 
 A pre-release with Omalauncher 1.20.0 to 2.1.0 merged in.
