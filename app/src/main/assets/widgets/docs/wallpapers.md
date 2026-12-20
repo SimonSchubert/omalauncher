@@ -58,6 +58,8 @@ changes along with home, so when only home should change, write the line with wh
 | another image on home | `background = "<file name>"`, and no `wallpaper` line, as that hides the image |
 | an image of its own on the lock screen | `lock-wallpaper = "<file name>"` |
 
+A home page can also take one as its own background: `background = "wallpaper-embers.owl"` on a `[[page]]` in layout.toml (see home.md).
+
 Both take a file name, never a path. Images are the theme's own, or ones in ~/.config/omarchy/backgrounds/<theme>/: copy
 the user's picture there first (jpg, png or webp), then write its name. Changing the theme goes back to its first. After writing style.toml, read errors.txt next to it: it says when a name there can't be shown and why, and it's
 gone when all is well.

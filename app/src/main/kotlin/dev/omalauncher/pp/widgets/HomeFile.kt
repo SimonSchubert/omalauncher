@@ -96,7 +96,7 @@ object HomeFile {
         |# A foldable's cover screen has pages of its own under [cover], as [[cover.page]]; without them it
         |# starts from the pages above. With home.unfolded-layout, a Fold's inner screen has its own under
         |# [unfolded] (its columns home.unfolded-columns), starting from the pages above side by side.
-        |# A page may take background = "file.jpg", an image from the style's backgrounds, shown behind that page only.
+        |# A page may take background = "file.jpg", an image from the style's backgrounds, or "wallpaper-name.owl", an animated wallpaper, shown behind that page only.
         |# What couldn't be read is in errors.txt next to this file.
         |
         """.trimMargin()
