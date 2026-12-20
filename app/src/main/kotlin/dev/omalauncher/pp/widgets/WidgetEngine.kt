@@ -375,12 +375,14 @@ class WidgetEngine(
     fun arrangePages(order: List<Int>) {
         if (!loaded || order.sorted() != pages) return
         val first = order.indexOfFirst { p -> itemsOn(p).any { !it.isFace } }.let { if (it < 0) order.size else it }
+        home.renumberBackgrounds(layout.screen, order.mapIndexed { i, p -> p to i - first + 1 }.toMap())
         val moves = order.mapIndexed { i, p -> itemsOn(p) to i - first + 1 }
         for ((items, to) in moves) for (item in items) if (item.page != to) moveToPage(item, to)
     }
 
     fun removePage(page: Int) {
         if (!loaded) return
+        home.setBackground(layout.screen, page, null)
         for (item in itemsOn(page)) {
             when (item) {
                 is WidgetItem -> removeWidget(item.spec)
