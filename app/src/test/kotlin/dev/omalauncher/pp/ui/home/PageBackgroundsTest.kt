@@ -38,4 +38,26 @@ class PageBackgroundsTest {
 
     @Test fun withoutCommonKeepsTwoImages() =
         assertEquals(backdropLayers(listOf(a, b), 0.5f, false, all), withoutCommon(backdropLayers(listOf(a, b), 0.5f, false, all)))
+
+    private val common = File("common")
+
+    @Test fun frostBlursItsPagesImage() = assertEquals(b, pageBackdropFile(listOf(a, b), 1, common, true))
+
+    @Test fun frostBlursCommonOnCommonPage() = assertEquals(common, pageBackdropFile(listOf(a, null), 1, common, true))
+
+    @Test fun frostBlursCommonWhenPageImagesHidden() = assertEquals(common, pageBackdropFile(listOf(a, b), 0, common, false))
+
+    @Test fun frostShiftFollowsSlidingPage() = assertEquals(0.75f, pageBackdropShift(listOf(a, b), 1, 0.25f, true, true))
+
+    @Test fun frostShiftLeavingPage() = assertEquals(-0.25f, pageBackdropShift(listOf(a, b), 0, 0.25f, true, true))
+
+    @Test fun frostShiftNoneWhenFading() = assertEquals(0f, pageBackdropShift(listOf(a, b), 1, 0.25f, false, true))
+
+    @Test fun frostShiftNoneBetweenSameImages() = assertEquals(0f, pageBackdropShift(listOf(null, null), 1, 0.25f, true, true))
+
+    @Test fun frostShiftNoneWithoutSlots() = assertEquals(0f, pageBackdropShift(emptyList(), 0, 0f, true, true))
+
+    @Test fun frostShiftCommonStaysUnderLiveWallpaper() = assertEquals(0f, pageBackdropShift(listOf(a, null), 1, 0.5f, true, false))
+
+    @Test fun frostShiftCommonSlidesWhenDrawn() = assertEquals(0.5f, pageBackdropShift(listOf(a, null), 1, 0.5f, true, true))
 }

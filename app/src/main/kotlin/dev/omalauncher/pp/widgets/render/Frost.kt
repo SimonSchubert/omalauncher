@@ -42,25 +42,37 @@ import kotlin.math.roundToInt
 class Backdrop(
     val file: () -> File?,
     val offset: () -> Float,
+    val shift: () -> Float = { 0f },
 )
 
 val LocalBackdrop = staticCompositionLocalOf<Backdrop?> { null }
 
 internal object FrostCache {
     const val SCALE = 8
+    private const val FILES = 3
 
-    private val made = HashMap<Pair<String, Int>, CompletableDeferred<ImageBitmap?>>()
+    private data class Key(
+        val path: String,
+        val modified: Long,
+        val radius: Int,
+    )
+
+    private val made = HashMap<Key, CompletableDeferred<ImageBitmap?>>()
+    private val recent = ArrayDeque<String>()
 
     suspend fun get(
         file: File,
         radius: Int,
         context: Context,
     ): ImageBitmap? {
-        val key = "${file.path}:${file.lastModified()}" to radius
+        val key = Key(file.path, file.lastModified(), radius)
         val (job, mine) =
             synchronized(made) {
+                recent.remove(key.path)
+                recent.addLast(key.path)
+                while (recent.size > FILES) recent.removeFirst().let { old -> made.keys.removeAll { it.path == old } }
                 made[key]?.let { it to false } ?: run {
-                    made.keys.removeAll { it.first != key.first }
+                    made.keys.removeAll { it.path == key.path && it.modified != key.modified }
                     CompletableDeferred<ImageBitmap?>().also { made[key] = it } to true
                 }
             }
@@ -219,7 +231,7 @@ private class FrostNode(
         clipPath(clip) {
             drawImage(
                 img,
-                dstOffset = IntOffset((-left * scale - pos.x).roundToInt(), (-top * scale - pos.y).roundToInt()),
+                dstOffset = IntOffset((-left * scale - pos.x + backdrop.shift()).roundToInt(), (-top * scale - pos.y).roundToInt()),
                 dstSize = IntSize((bw * scale).roundToInt(), (bh * scale).roundToInt()),
                 filterQuality = FilterQuality.Low,
             )

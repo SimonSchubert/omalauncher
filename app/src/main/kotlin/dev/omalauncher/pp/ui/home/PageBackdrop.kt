@@ -13,6 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalWindowInfo
 import dev.omalauncher.pp.Runtime
 import dev.omalauncher.pp.graphics.drawWallpaper
 import dev.omalauncher.pp.theme.ForkStyle
@@ -21,6 +22,7 @@ import dev.omalauncher.pp.theme.WallpaperPick
 import dev.omalauncher.pp.theme.WallpaperPlace
 import dev.omalauncher.pp.theme.wallpaperOn
 import dev.omalauncher.pp.widgets.Screen
+import dev.omalauncher.pp.widgets.render.Backdrop
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.withContext
@@ -60,6 +62,28 @@ internal fun showsPageBackdrop(
 ): Boolean = state.slotBackgrounds.any { it != null } && runtime.style.style.wallpaperOn(WallpaperPlace.Home) !is WallpaperPick.Animated
 
 @Composable
+private fun pageBackgroundsSlide(): Boolean =
+    LauncherStyle.style[ForkStyle.PAGE_BACKGROUNDS] == ForkStyle.SLIDE && !pagesCurl(LauncherStyle.pageTurn, reducedMotion())
+
+@Composable
+internal fun rememberPageBackdrops(
+    runtime: Runtime,
+    state: LauncherState,
+): (Int) -> Backdrop {
+    val slide by rememberUpdatedState(pageBackgroundsSlide())
+    val width by rememberUpdatedState(LocalWindowInfo.current.containerSize.width)
+    return remember(runtime, state) {
+        { slot ->
+            Backdrop(
+                { pageBackdropFile(state.slotBackgrounds, slot, runtime.themes.backdrop, showsPageBackdrop(runtime, state)) },
+                { state.wallpaperOffset },
+                { pageBackdropShift(state.slotBackgrounds, slot, state.slotPosition, slide, !runtime.themes.liveWallpaperActive) * width },
+            )
+        }
+    }
+}
+
+@Composable
 internal fun PageBackdrop(
     runtime: Runtime,
     state: LauncherState,
@@ -73,7 +97,7 @@ internal fun PageBackdrop(
             (at - 1..at + 1).mapNotNullTo(HashSet()) { slots.getOrNull(it) }
         }.collectLatest { images.keep(it) }
     }
-    val slide = LauncherStyle.style[ForkStyle.PAGE_BACKGROUNDS] == ForkStyle.SLIDE && !pagesCurl(LauncherStyle.pageTurn, reducedMotion())
+    val slide = pageBackgroundsSlide()
     Canvas(Modifier.fillMaxSize().graphicsLayer()) {
         val common = if (runtime.themes.liveWallpaperActive) null else runtime.themes.wallpaper
         val layers = backdropLayers(state.slotBackgrounds, state.slotPosition, slide, images::has)

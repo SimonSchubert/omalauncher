@@ -38,3 +38,24 @@ fun withoutCommon(layers: List<BackdropLayer>): List<BackdropLayer> =
             layer.copy(alpha = covering.fold(layer.alpha) { alpha, above -> alpha * (1f - above.alpha) })
         }
     }
+
+fun pageBackdropFile(
+    slots: List<File?>,
+    slot: Int,
+    common: File?,
+    pageImagesShown: Boolean,
+): File? = slots.getOrNull(slot).takeIf { pageImagesShown } ?: common
+
+fun pageBackdropShift(
+    slots: List<File?>,
+    slot: Int,
+    position: Float,
+    slide: Boolean,
+    commonMoves: Boolean,
+): Float {
+    if (!slide || slots.isEmpty()) return 0f
+    val at = position.coerceIn(0f, (slots.size - 1).toFloat())
+    if (slots[floor(at).toInt()] == slots[ceil(at).toInt()]) return 0f
+    if (slots.getOrNull(slot) == null && !commonMoves) return 0f
+    return slot - at
+}

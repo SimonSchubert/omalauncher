@@ -413,6 +413,7 @@ fun HomeScreen(
             itemsOn = engine::itemsOn,
             layout = engine.layout,
             arrange = arrange,
+            backdropOf = rememberPageBackdrops(runtime, state),
             modifier =
                 Modifier
                     .weight(1f)
