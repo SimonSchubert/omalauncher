@@ -4,6 +4,23 @@ The most important changes in each release. From 1.0.0 on they're OmaLauncher++'
 dated when they were released on GitHub. The ones before are Omalauncher's, dated
 when they were uploaded to Play.
 
+## 2.9.1-beta.2 (versionCode 48) – 2026-12-20
+
+A pre-release: each home page can have its own background image.
+
+- Long-press an empty spot on a home page and pick its background in the home menu, from the
+  theme's images, your own, or a new one from the gallery; "like all pages" goes back to the common
+  one. Settings › pages shows each page's background and sets it too, also for full-screen widget
+  pages.
+- Settings › style › page backgrounds chooses whether the images fade or slide with their pages
+  while swiping. Pages showing the same image don't change.
+- It works when the launcher is Android's wallpaper too, and frosted tiles, the prompt bar and the
+  rails blur the image of the page they're on.
+- A page's background is `background = "file"` on its `[[page]]` in layout.toml, so agents can set
+  it; it moves with its page when pages are reordered. While home shows an animated wallpaper,
+  pages' own images aren't drawn.
+- The home menu scrolls when it's taller than the screen, as in landscape or on a cover screen.
+
 ## 2.9.0 (versionCode 47) – 2026-12-20
 
 The first stable release since 2.6.0: everything from the 2.7.0, 2.8.0 and 2.9.0 betas below, with
