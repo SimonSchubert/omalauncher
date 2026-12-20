@@ -47,7 +47,7 @@ internal fun PublishPageBackgrounds(
                 if (names.values.all { it == null }) {
                     slots.map { null }
                 } else {
-                    withContext(Dispatchers.IO) { slots.map { slotImage(it) { page -> runtime.themes.pageImage(names[page]) } } }
+                    withContext(Dispatchers.IO) { slots.map { slotBackground(it) { page -> runtime.themes.pageImage(names[page])?.let(PageBackground::Image) } } }
                 }
         }
     }
@@ -106,15 +106,15 @@ internal fun PageBackdrop(
         snapshotFlow {
             val slots = state.slotBackgrounds
             val at = state.slotPosition.roundToInt()
-            (at - 1..at + 1).mapNotNullTo(HashSet()) { slots.getOrNull(it) }
+            (at - 1..at + 1).mapNotNullTo(HashSet()) { (slots.getOrNull(it) as? PageBackground.Image)?.file }
         }.collectLatest { images.keep(it) }
     }
     val slide = pageBackgroundsSlide()
     Canvas(Modifier.fillMaxSize().graphicsLayer()) {
         val common = if (runtime.themes.liveWallpaperActive) null else runtime.themes.wallpaper
-        val layers = backdropLayers(state.slotBackgrounds, state.slotPosition, slide, images::has)
+        val layers = backdropLayers(state.slotBackgrounds, state.slotPosition, slide) { it is PageBackground.Image && images.has(it.file) }
         for (layer in if (common == null) withoutCommon(layers) else layers) {
-            val image = layer.image?.let(images::get) ?: common ?: continue
+            val image = (layer.background as? PageBackground.Image)?.let { images.get(it.file) } ?: common ?: continue
             translate(left = layer.shift * state.slideWidth(size.width)) { drawWallpaper(image, state.wallpaperOffset, layer.alpha) }
         }
     }
