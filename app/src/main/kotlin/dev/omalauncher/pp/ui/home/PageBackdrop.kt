@@ -54,7 +54,12 @@ internal fun PublishPageBackgrounds(
     LaunchedEffect(state, pager) {
         snapshotFlow { pager.currentPage + pager.currentPageOffsetFraction }.collect { state.slotPosition = it }
     }
+    LaunchedEffect(state, pager) {
+        snapshotFlow { pager.layoutInfo.pageSize + pager.layoutInfo.pageSpacing }.collect { state.slotWidth = it }
+    }
 }
+
+private fun LauncherState.slideWidth(window: Float): Float = slotWidth.takeIf { it > 0 }?.toFloat() ?: window
 
 internal fun showsPageBackdrop(
     runtime: Runtime,
@@ -79,7 +84,8 @@ internal fun rememberPageBackdrops(
                 { state.wallpaperOffset },
                 {
                     if (slide) {
-                        pageBackdropShift(state.slotBackgrounds, slot, state.slotPosition, true, !runtime.themes.liveWallpaperActive, showsPageBackdrop(runtime, state)) * width
+                        pageBackdropShift(state.slotBackgrounds, slot, state.slotPosition, true, !runtime.themes.liveWallpaperActive, showsPageBackdrop(runtime, state)) *
+                            state.slideWidth(width.toFloat())
                     } else {
                         0f
                     }
@@ -109,7 +115,7 @@ internal fun PageBackdrop(
         val layers = backdropLayers(state.slotBackgrounds, state.slotPosition, slide, images::has)
         for (layer in if (common == null) withoutCommon(layers) else layers) {
             val image = layer.image?.let(images::get) ?: common ?: continue
-            translate(left = layer.shift * size.width) { drawWallpaper(image, state.wallpaperOffset, layer.alpha) }
+            translate(left = layer.shift * state.slideWidth(size.width)) { drawWallpaper(image, state.wallpaperOffset, layer.alpha) }
         }
     }
 }

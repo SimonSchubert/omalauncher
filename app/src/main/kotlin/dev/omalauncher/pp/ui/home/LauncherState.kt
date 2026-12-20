@@ -68,6 +68,8 @@ class LauncherState {
 
     var slotPosition by mutableFloatStateOf(0f)
 
+    var slotWidth by mutableIntStateOf(0)
+
     var barHeight by mutableIntStateOf(0)
 
     var faceShowing by mutableStateOf(false)

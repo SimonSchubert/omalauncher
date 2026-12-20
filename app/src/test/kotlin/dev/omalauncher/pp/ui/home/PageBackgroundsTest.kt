@@ -47,6 +47,14 @@ class PageBackgroundsTest {
 
     @Test fun frostBlursCommonWhenPageImagesHidden() = assertEquals(common, pageBackdropFile(listOf(a, b), 0, common, false))
 
+    @Test fun barsFrostLeavingPageBeforeHalfway() = assertEquals(a, nearestBackdropFile(listOf(a, b), 0.4f, common, true))
+
+    @Test fun barsFrostNextPageFromHalfway() = assertEquals(b, nearestBackdropFile(listOf(a, b), 0.6f, common, true))
+
+    @Test fun barsFrostCommonOverCommonPage() = assertEquals(common, nearestBackdropFile(listOf(a, null), 0.8f, common, true))
+
+    @Test fun barsFrostCommonWhenPageImagesHidden() = assertEquals(common, nearestBackdropFile(listOf(a, b), 0f, common, false))
+
     @Test fun frostShiftFollowsSlidingPage() = assertEquals(0.75f, pageBackdropShift(listOf(a, b), 1, 0.25f, true, true, true))
 
     @Test fun frostShiftLeavingPage() = assertEquals(-0.25f, pageBackdropShift(listOf(a, b), 0, 0.25f, true, true, true))

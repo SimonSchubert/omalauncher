@@ -3,6 +3,7 @@ package dev.omalauncher.pp.ui.home
 import java.io.File
 import kotlin.math.ceil
 import kotlin.math.floor
+import kotlin.math.roundToInt
 
 data class BackdropLayer(val image: File?, val alpha: Float, val shift: Float)
 
@@ -45,6 +46,13 @@ fun pageBackdropFile(
     common: File?,
     pageImagesShown: Boolean,
 ): File? = slots.getOrNull(slot).takeIf { pageImagesShown } ?: common
+
+fun nearestBackdropFile(
+    slots: List<File?>,
+    position: Float,
+    common: File?,
+    pageImagesShown: Boolean,
+): File? = pageBackdropFile(slots, position.roundToInt(), common, pageImagesShown)
 
 fun pageBackdropShift(
     slots: List<File?>,
