@@ -33,17 +33,19 @@ tiles = [
   left of page 1).
 - A `[[page]]` can take `background = "file.jpg"`: an image from the style's
   backgrounds (the theme's `backgrounds/` or `~/.config/omarchy/backgrounds/<theme>/`,
-  as style.toml's `background` takes), shown behind that page only. A name the
-  current theme doesn't have shows the common background, and the name stays.
+  as style.toml's `background` takes), or `"wallpaper-name.owl"`: an animated
+  wallpaper from the widgets folder (see wallpapers.md). It shows behind that
+  page only, and an animated one runs only while its page shows. A name the
+  current theme doesn't have, or a `.owl` file that isn't a compiled wallpaper,
+  shows the common background, and the name stays.
   Copy the image into the backgrounds folder before layout.toml names it: a
   name written first shows the common background until the launcher restarts
   or that page's background changes.
   It moves with its page when pages are reordered and goes when the page is
-  removed; a page with nothing on it can't have one. While home shows an
-  animated wallpaper, pages' own images aren't drawn. `home.page-backgrounds` in
-  ../style/style.toml is `"fade"` (default) or `"slide"`: how one page's image
-  turns into the next page's while swiping. The same goes for `[[cover.page]]`
-  and `[[unfolded.page]]`.
+  removed; a page with nothing on it can't have one. `home.page-backgrounds` in
+  ../style/style.toml is `"fade"` (default) or `"slide"`: how one page's
+  background, image or animated, turns into the next page's while swiping.
+  The same goes for `[[cover.page]]` and `[[unfolded.page]]`.
 - `x` and `y` count cells from the top left; `w` and `h` are a widget's size.
   Apps and folders are one cell. A tile off the grid or on top of one before it
   takes the first free spot instead. How many rows fit depends on the phone: `owl-check <a widget on home>`

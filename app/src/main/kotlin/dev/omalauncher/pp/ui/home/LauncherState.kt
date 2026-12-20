@@ -20,7 +20,6 @@ import dev.omalauncher.pp.Runtime
 import dev.omalauncher.pp.SettingsPage
 import dev.omalauncher.pp.ui.WidgetPick
 import dev.omalauncher.pp.apps.AppHit
-import java.io.File
 
 class LauncherState {
     val drawer = Animatable(0f)
@@ -64,7 +63,7 @@ class LauncherState {
 
     var wallpaperOffset by mutableFloatStateOf(0.5f)
 
-    var slotBackgrounds by mutableStateOf<List<File?>>(emptyList())
+    var slotBackgrounds by mutableStateOf<List<PageBackground?>>(emptyList())
 
     var slotPosition by mutableFloatStateOf(0f)
 

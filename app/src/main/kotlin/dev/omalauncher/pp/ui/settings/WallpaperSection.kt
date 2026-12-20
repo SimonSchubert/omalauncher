@@ -329,7 +329,7 @@ private fun AnimatedStrip(
 }
 
 @Composable
-private fun Still(
+internal fun Still(
     runtime: Runtime,
     spec: WidgetSpec,
     modifier: Modifier,

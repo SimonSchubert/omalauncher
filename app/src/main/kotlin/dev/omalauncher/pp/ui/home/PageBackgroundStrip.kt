@@ -34,14 +34,12 @@ import androidx.compose.ui.unit.dp
 import dev.omalauncher.pp.R
 import dev.omalauncher.pp.Runtime
 import dev.omalauncher.pp.theme.Palette
-import dev.omalauncher.pp.theme.WallpaperPick
-import dev.omalauncher.pp.theme.WallpaperPlace
-import dev.omalauncher.pp.theme.wallpaperOn
 import dev.omalauncher.pp.ui.ConfirmDialog
 import dev.omalauncher.pp.ui.Mono
 import dev.omalauncher.pp.ui.TextSize
 import dev.omalauncher.pp.ui.frame
 import dev.omalauncher.pp.ui.settings.FileImage
+import dev.omalauncher.pp.ui.settings.Still
 import dev.omalauncher.pp.ui.settings.Thumbnail
 import dev.omalauncher.pp.widgets.Screen
 import kotlinx.coroutines.launch
@@ -76,6 +74,7 @@ internal fun PageBackgroundStrip(
     val images = remember(theme, store.background, changed) { theme.backgrounds() }
     val name = home.background(screen, page)
     val picked = remember(images, name) { name?.let(theme::backgroundNamed) }
+    val wallpapers = runtime.widgets.wallpapers()
     var removing by remember { mutableStateOf<File?>(null) }
     val pickImage = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         if (uri != null) {
@@ -87,12 +86,18 @@ internal fun PageBackgroundStrip(
     }
     LazyRow(
         Modifier.fillMaxWidth(),
-        state = rememberLazyListState(if (picked == null) 0 else images.indexOf(picked) + 1),
+        state = rememberLazyListState(
+            when {
+                picked != null -> images.indexOf(picked) + 1
+                name != null -> wallpapers.indexOfFirst { it.file.name == name }.let { if (it < 0) 0 else images.size + 1 + it }
+                else -> 0
+            },
+        ),
         contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         item(key = "common") {
-            LikeAllPages(store.background, selected = picked == null) { home.setBackground(screen, page, null) }
+            LikeAllPages(store.background, selected = picked == null && wallpapers.none { it.file.name == name }) { home.setBackground(screen, page, null) }
         }
         items(images, key = { it.path }) { file ->
             Thumbnail(
@@ -102,6 +107,24 @@ internal fun PageBackgroundStrip(
                 onClick = { home.setBackground(screen, page, file.name) },
                 onLongClick = if (theme.isExtraBackground(file)) ({ removing = file }) else null,
             )
+        }
+        items(wallpapers, key = { it.file.name }) { spec ->
+            Box(
+                Modifier
+                    .width(TileWidth)
+                    .aspectRatio(TILE_RATIO)
+                    .frame(2.dp, if (spec.file.name == name) Palette.accent else Color.Transparent, Palette.surface, radius = 12.dp)
+                    .clickable { home.setBackground(screen, page, spec.file.name) },
+            ) {
+                Still(runtime, spec, Modifier.fillMaxSize())
+                BasicText(
+                    "▶ ${spec.name}",
+                    Modifier.align(Alignment.BottomStart).fillMaxWidth().background(Palette.overlay).padding(horizontal = 8.dp, vertical = 4.dp),
+                    style = Mono.copy(fontSize = TextSize.Small),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
         }
         item(key = "add") {
             Box(
@@ -115,13 +138,6 @@ internal fun PageBackgroundStrip(
                 BasicText("[ ${stringResource(R.string.style_add_image)} ]", style = Mono.copy(color = Palette.accent))
             }
         }
-    }
-    if (runtime.style.style.wallpaperOn(WallpaperPlace.Home) is WallpaperPick.Animated) {
-        BasicText(
-            stringResource(R.string.page_background_animated),
-            Modifier.padding(horizontal = 12.dp, vertical = 4.dp),
-            style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small),
-        )
     }
     removing?.let { file ->
         ConfirmDialog(
