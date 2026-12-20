@@ -87,6 +87,11 @@ class PageBackgroundsTest {
 
     @Test fun frostOnCommonSlotTakesCommon() = assertEquals(File("common"), pageBackdropFile(listOf(null), 0, File("common"), true))
 
+    @Test fun withoutCommonFadesAnimatedIn() =
+        assertEquals(listOf(BackdropLayer(w, 0.5f, 0f)), withoutCommon(backdropLayers(listOf(null, w), 0.5f, false) { true }))
+
+    @Test fun missingImageIsCommon() = assertNull(resolvePageBackground("gone.jpg", emptySet(), { null }, null, false))
+
     @Test fun resolvesAnimated() = assertEquals(w, resolvePageBackground("wallpaper-w.owl", setOf("wallpaper-w.owl"), { null }, null, false))
 
     @Test fun resolvesImage() = assertEquals(a, resolvePageBackground("a", emptySet(), { File(it) }, null, false))

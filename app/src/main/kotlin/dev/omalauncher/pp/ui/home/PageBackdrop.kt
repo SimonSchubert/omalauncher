@@ -1,6 +1,7 @@
 package dev.omalauncher.pp.ui.home
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.pager.PagerState
@@ -26,6 +27,7 @@ import dev.omalauncher.pp.theme.ForkStyle
 import dev.omalauncher.pp.theme.HomeWallpaperCover
 import dev.omalauncher.pp.theme.LauncherStyle
 import dev.omalauncher.pp.theme.OmarchyTheme
+import dev.omalauncher.pp.theme.Palette
 import dev.omalauncher.pp.theme.ThemeStore
 import dev.omalauncher.pp.theme.WallpaperPick
 import dev.omalauncher.pp.theme.WallpaperPlace
@@ -145,13 +147,13 @@ internal fun PageBackdrop(
             }
         }
     val wallpapers =
-        remember(engine, onScreen) {
+        remember(engine, state, onScreen) {
             PageWallpapers<WidgetEngine.Wallpaper>(
-                start = { file, current -> engine.newWallpaper(file, current) { engine.visible && engine.openScreen == null && file in onScreen.value } },
+                start = { file, current -> engine.newWallpaper(file, current) { engine.visible && !(state.homeCovered || engine.openScreen != null) && file in onScreen.value } },
                 stop = { it.instance.stop()() },
             )
         }
-    val covered = remember(engine) { { engine.openScreen != null } }
+    val covered = remember(engine, state) { { state.homeCovered || engine.openScreen != null } }
     DisposableEffect(wallpapers) { onDispose { wallpapers.stopAll() } }
     LaunchedEffect(images, state) {
         snapshotFlow { state.nearBackgrounds().mapNotNullTo(HashSet()) { (it as? PageBackground.Image)?.file } }
@@ -197,7 +199,7 @@ internal fun PageBackdrop(
                             val shown = layer()
                             alpha = shown?.alpha ?: 0f
                             translationX = (shown?.shift ?: 0f) * state.slideWidth(size.width)
-                        },
+                        }.background(Palette.background),
                     ) {
                         key(wallpaper) { CompositionLocalProvider(LocalHomeCovered provides covered) { WallpaperContent(wallpaper.instance) } }
                     }
