@@ -40,6 +40,33 @@ same as English, `\'` and `\"` escaped, and `\n` kept. Also add the fork's
 keys to that language's set in each stock widget's `strings { }`
 (`ExamplesTest` checks them).
 
+## Plurals
+
+Text with a count ("3 keys added") is a `<plurals>`, not a string with a
+number, and `add-string.py` doesn't write those. Write it by hand into
+`strings_<area>.xml` in `values/` and every `values-*`, with the quantities
+that language has, not English's `one` and `other`. Copy them from a
+`<plurals>` already in that language's files (`strings_ssh.xml` has one):
+
+| quantities | languages |
+|---|---|
+| `other` | Japanese, Chinese (`zh`), Korean, Vietnamese, Indonesian |
+| `one`, `other` | English, German, Turkish, Hungarian, Persian, Thai, Traditional Chinese |
+| `one`, `many`, `other` | Spanish, French, Italian, Portuguese |
+| `one`, `few`, `many`, `other` | Russian, Ukrainian, Polish, Czech |
+| `zero`, `one`, `two`, `few`, `many`, `other` | Arabic |
+
+Every item keeps the English placeholder (`%d`). Code reads it with
+`pluralStringResource(R.plurals.<key>, count, count)`, or `getQuantityString`
+outside Compose.
+
+## What stays English
+
+Agent prompts, owl compiler errors, log lines, the guest's AGENTS.md
+(`WidgetEngine.kt`), `omalauncher` command output, and the stock `.owl` files'
+code (only their `strings { }` sets are translated). Agents and scripts read
+these, not users.
+
 ## Tone
 
 Match the strings that language already has. What they use now:

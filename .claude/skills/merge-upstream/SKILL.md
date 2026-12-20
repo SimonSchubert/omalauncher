@@ -101,6 +101,9 @@ depend on, and take upstream's additions on top.** What came up last time:
 | widget docs (`assets/widgets/README.md`, `docs/*.md`) | merge by hand; keep the "in OmaLauncher++ only" notes in `versions.md` and set its "this launcher has N" to the merged `Compiler.LEVEL` |
 | `Compiler.LEVEL`, `SINCE` | upstream's level (the higher one); fork items keep the level they shipped at |
 | `CHANGELOG.md`, `comment-baseline.txt` | ours for now; both are redone later (steps 5 and 7) |
+| `.github/workflows/release.yml` | stays deleted: it publishes upstream's Play and GitHub releases. `ci.yml` merges normally |
+| `fastlane/` | theirs: it's upstream's Play listing, which the fork doesn't publish. Only the screenshots README.md shows matter here |
+| README.md, AGENTS.md, docs/ | the fork's framing stays (OmaLauncher++, GitHub releases, "What OmaLauncher++ adds"); take upstream's new facts into it |
 
 **Code upstream moved to another file** (like `AppHit`, from
 `ui/home/AppDrawer.kt` to `apps/AppHits.kt`): take upstream's layout, then put
@@ -125,17 +128,54 @@ D-Bus session bus). Don't drop either side:
   gestures).
 - Say in the merge commit what you kept from which side.
 
+### Numbers both sides gave out
+
+Installs remember some ids and version numbers, so the same one from both
+sides can't mean two things. Check each of these that both sides touched
+since the base, even where git merged it without a conflict:
+
+- **Rootfs steps** (`linux/Bootstrap.kt`): a step id is done forever once an
+  install ran it. If upstream's new or changed step has an id the fork already
+  shipped with other content, give upstream's step a new id, or fork installs
+  skip it. No id may appear twice.
+- **Saved formats** (`upgrade/Versioned.kt` readers, `StyleFile.MIGRATIONS`):
+  if both sides raised the same format to the same number, the fork's
+  meaning keeps that number, because fork installs already wrote it.
+  Upstream's migration comes next as the number after, and the old readers
+  stay.
+- **Stock widgets** (`assets/widgets/*.owl`): if both sides changed one, its
+  `meta { version }` ends up higher than both sides' versions, so every install
+  takes the merged file.
+
+```sh
+git diff $B $U -- app/src/main/kotlin/dev/omalauncher/linux/Bootstrap.kt app/src/main/assets/widgets/
+git diff $B main -- app/src/main/kotlin/dev/omalauncher/pp/linux/Bootstrap.kt app/src/main/assets/widgets/
+```
+
 Then:
 
 ```sh
 git add -A
 git diff --cached --name-only --diff-filter=U    # must be empty
-git grep -nP 'dev[._/]omalauncher(?![._/]pp)' -- '*.kt' '*.kts' '*.c' '*.xml' '*.pro' '*.txt'
+git grep -nP 'dev[._/]omalauncher(?![._/]pp)' -- '*.kt' '*.kts' '*.c' '*.xml' '*.pro' '*.txt' '*.sh' '*.py'
+FORK='johannSo/omalauncher\.pp|OmaLauncher-pp|OmaLauncher\+\+'
+join -t: -a1 -e0 -o 0,1.2,2.2 <(git grep -cE "$FORK" main -- app scripts | sed 's/^main://' | sort) \
+  <(git grep -cE "$FORK" -- app scripts | sort) | awk -F: '$3 < $2'    # file:on main:now
 ```
 
-The `git grep` should only find the app id (`"dev.omalauncher"` strings),
-test fixtures with a package path, and comments. Anything that names a class
-or a package is a miss for ppify.py: fix it here, and fix the script too.
+The first `git grep` should only find the app id (`"dev.omalauncher"`
+strings), test fixtures with a package path, comments, and
+`scripts/play-crashes.sh`, which is upstream's Play tool. Anything that names
+a class or a package is a miss for ppify.py: fix it here, and fix the script
+too. A script's `PKG=dev.omalauncher` is a revert: it must say
+`dev.omalauncher.pp`.
+
+The `join` lists files where the fork's own name or repo now shows less often
+than on `main`: upstream's change put its own back. Look at each one. The
+updater (`LauncherUpdates.kt` in `app/src/foss`), the licenses screen's source
+links, the web user agent and the guest's AGENTS.md (`WidgetEngine.kt`) must
+point at OmaLauncher++. The store, the hall of fame and the GitHub stars
+point at upstream's on purpose.
 
 ## 4. Commit with both parents
 

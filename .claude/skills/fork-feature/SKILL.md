@@ -58,7 +58,9 @@ in full. English alone, or "the translations later", is not done.
 
 - Every new string goes in with `scripts/add-string.py`, all languages in the
   one call. It refuses a string that misses a language or whose placeholders
-  differ. Don't add keys by editing the XML by hand.
+  differ. Don't add keys by editing the XML by hand. The exception is text
+  with a count, a `<plurals>`, which the fork-translations skill shows how to
+  write in every language.
 - A translation is a translation: no English copied in as a placeholder, no
   "TODO", nothing left empty. The tone follows the fork-translations skill.
 - A changed English string changes in every language in the same commit.
@@ -91,7 +93,43 @@ Old widgets keep working, and from the level where upstream's version landed,
 its fields read the way Omalauncher's do (`android.steps`: the fork's fields
 from 17, upstream's `available` from 33).
 
-## 4. What the fork shows of itself
+## 4. What every feature must handle
+
+AGENTS.md has these as rules. They are here so a fork feature doesn't miss
+one:
+
+- **Existing installs keep working.** Saved data goes through
+  `upgrade/Versioned.kt` (a format change bumps its number and adds a
+  migration, and the old reader stays), setup in Linux through a rootfs step
+  in `linux/Bootstrap.kt` (a changed step gets a new id, like `dbus-1` →
+  `dbus-2`), and files the launcher writes through `upgrade/ManagedFiles.kt`.
+  A new style.toml setting's default keeps installs as they are.
+- **Both builds.** A permission Play restricts goes in
+  `app/src/foss/AndroidManifest.xml` only, any other in
+  `app/play-permissions.txt` too, and the code checks
+  `context.declares(...)`, never the flavor. The play build without it shows
+  the feature as unavailable, not broken.
+- **Tests.** New behavior gets a test in `app/src/test` or `owl/src/test`,
+  with the logic kept out of Android classes so a plain JVM test reaches it.
+- **Icons.** A launcher icon goes in `ui/Icons.kt` with both of its forms: the
+  smooth vector and a pixel one in `assets/pixel-icons.txt`, which `icons.style =
+  "pixel"` switches to (`PixelIconsTest` checks the names). Don't draw a
+  Material icon directly: it stays smooth in the pixel style.
+- **Apps the user hid.** Anything new that lists, counts, searches or suggests
+  apps follows the same rules as the drawer and search:
+  - hidden apps (`AppTweaks`) stay out, and renamed apps show their new name;
+  - apps the current focus profile leaves out stay out (`focus/`);
+  - while the private space is locked, none of its apps show anywhere, search
+    included, and private apps never go on home or into app usage. Android
+    asks this of every launcher holding `ACCESS_HIDDEN_PROFILES`.
+
+  Use what the drawer and search already use, rather than filtering again.
+- **Every layout.** Check it right to left (debug builds have the `ar-XB`
+  pseudo-locale: `adb shell cmd locale set-app-locales dev.omalauncher.pp
+  --locales ar-XB`), in landscape, and on a tablet or unfolded screen if the
+  feature has a screen of its own.
+
+## 5. What the fork shows of itself
 
 - **README.md**: one bullet under "What OmaLauncher++ adds", in the voice of
   the bullets already there.
@@ -107,11 +145,12 @@ from 17, upstream's `available` from 33).
   `store/screenshots/raw/fork-*`, a caption in `store/screenshots/fork.html`,
   then `scripts/render-fork-screenshots.sh`.
 
-## 5. Finish
+## 6. Finish
 
 1. Run every check in AGENTS.md "Build and test".
 2. Try it on a device (`scripts/dev.sh install`, `scripts/dev.sh shot`) when
-   it has UI or touches Linux.
+   it has UI or touches Linux: in English, in one other language, right to
+   left, and with `icons.style = "pixel"` if it shows icons.
 3. Commit with a subject like the ones in `git log`: what changed for the
    user, as a sentence. No CHANGELOG entry and no version bump: those come
    with a release (fork-release skill).

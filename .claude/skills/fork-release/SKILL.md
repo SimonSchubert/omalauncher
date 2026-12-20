@@ -36,6 +36,18 @@ changed.
 
 ## 3. Build and check
 
+**CI first.** Release only from a commit whose CI passed on GitHub
+(2.6.0-beta.2 exists only because beta.1 was built from a `main` whose CI
+failed). The version bump changes only the version and the changelog, so the
+commit before it is the one to check:
+
+```sh
+gh run list -R johannSo/omalauncher.pp --commit $(git rev-parse main) --json workflowName,status,conclusion
+```
+
+Every run must be `completed` with `success`. If one failed or isn't pushed
+yet, fix that first, or ask the user.
+
 ```sh
 ./scripts/fetch-proot.sh       # the release needs the real proot; the other fetch scripts as AGENTS.md says
 ./gradlew :owl:test :app:testFossDebugUnitTest :app:lintFossDebug :app:assembleFossRelease
@@ -67,6 +79,13 @@ diff <("$AAPT2" dump permissions $S/*.apk | sort) <("$AAPT2" dump permissions $A
 install the last release, then this one over it with `adb install -r`, and
 open it with `scripts/dev.sh open` / `shot`. A debug build installed there
 won't take a release-signed APK: don't uninstall someone's app to make room.
+
+**Smoke test.** Some start crashes only show in a release build on an install
+that's in use (Linux, a coding agent, settings changed, widgets), in some
+languages. With such an install on that device, run
+`scripts/release-smoke.sh <adb serial> $APK`. It installs the APK over it,
+keeping the data, and cold-starts it many times in several languages, failing
+on any crash or ANR.
 
 ## 4. Publish
 
