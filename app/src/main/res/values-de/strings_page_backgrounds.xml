@@ -3,4 +3,7 @@
     <string name="style_page_backgrounds">seitenhintergründe</string>
     <string name="style_page_backgrounds_fade">überblenden</string>
     <string name="style_page_backgrounds_slide">mitschieben</string>
+    <string name="page_background_title">hintergrund dieser seite</string>
+    <string name="page_background_like_all">wie alle seiten</string>
+    <string name="page_background_animated">eigene bilder der seiten zeigen sich nur, wenn home ein bild hat, kein animiertes</string>
 </resources>

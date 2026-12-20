@@ -499,7 +499,10 @@ fun HomeScreen(
             turned = turned,
             side = side,
             per = per,
-            onLongPressEmpty = { state.homeMenuOpen = true },
+            onLongPressEmpty = { page ->
+                state.homeMenuPage = page
+                state.homeMenuOpen = true
+            },
             onDoubleTap = { runtime.performOnHome(HomeGesture.DoubleTap, state) }.takeIf { runtime.gestures[HomeGesture.DoubleTap] != GestureAction.None },
             feed = { page ->
                 val agent = runtime.agents.default?.name

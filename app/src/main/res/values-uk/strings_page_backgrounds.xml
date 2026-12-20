@@ -3,4 +3,7 @@
     <string name="style_page_backgrounds">фони сторінок</string>
     <string name="style_page_backgrounds_fade">плавно</string>
     <string name="style_page_backgrounds_slide">зсув</string>
+    <string name="page_background_title">фон сторінки</string>
+    <string name="page_background_like_all">як усі сторінки</string>
+    <string name="page_background_animated">власне зображення сторінки видно, коли на головному екрані зображення, а не анімовані шпалери</string>
 </resources>

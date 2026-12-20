@@ -3,4 +3,7 @@
     <string name="style_page_backgrounds">خلفيات الصفحات</string>
     <string name="style_page_backgrounds_fade">تلاشٍ</string>
     <string name="style_page_backgrounds_slide">انزلاق</string>
+    <string name="page_background_title">خلفية الصفحة</string>
+    <string name="page_background_like_all">مثل كل الصفحات</string>
+    <string name="page_background_animated">تظهر صورة الصفحة الخاصة عندما تكون خلفية الشاشة الرئيسية صورة، لا خلفية متحركة</string>
 </resources>

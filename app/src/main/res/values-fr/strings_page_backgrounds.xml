@@ -3,4 +3,7 @@
     <string name="style_page_backgrounds">fonds des pages</string>
     <string name="style_page_backgrounds_fade">fondu</string>
     <string name="style_page_backgrounds_slide">glisser</string>
+    <string name="page_background_title">fond de la page</string>
+    <string name="page_background_like_all">comme toutes les pages</string>
+    <string name="page_background_animated">l’image propre d’une page s’affiche quand l’accueil a une image, pas un fond animé</string>
 </resources>

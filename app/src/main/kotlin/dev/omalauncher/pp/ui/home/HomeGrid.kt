@@ -293,7 +293,7 @@ internal fun HomeGrid(
     onSelect: (String?) -> Unit,
     render: @Composable (HomeItem, Modifier, Boolean) -> Unit,
     actions: @Composable (HomeItem) -> Unit,
-    onLongPressEmpty: () -> Unit,
+    onLongPressEmpty: (page: Int) -> Unit,
     onDoubleTap: (() -> Unit)?,
     feed: @Composable (Int) -> Unit,
     invite: @Composable () -> Unit,
@@ -686,14 +686,14 @@ internal fun HomeGrid(
                             }
                             if (hit == null) {
                                 haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-                                onLongPressEmpty()
+                                onLongPressEmpty(page)
                                 return@awaitEachGesture
                             }
                             val held = SystemClock.uptimeMillis()
                             withTimeoutOrNull(CLAIM_MS) { while (true) awaitPointerEvent(PointerEventPass.Initial) }
                             if (claims.at < held - viewConfiguration.longPressTimeoutMillis) {
                                 haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-                                onLongPressEmpty()
+                                onLongPressEmpty(page)
                             }
                             return@awaitEachGesture
                         }

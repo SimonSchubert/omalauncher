@@ -3,4 +3,7 @@
     <string name="style_page_backgrounds">page backgrounds</string>
     <string name="style_page_backgrounds_fade">fade</string>
     <string name="style_page_backgrounds_slide">slide</string>
+    <string name="page_background_title">page background</string>
+    <string name="page_background_like_all">like all pages</string>
+    <string name="page_background_animated">a page\'s own image shows while home has an image, not an animated wallpaper</string>
 </resources>

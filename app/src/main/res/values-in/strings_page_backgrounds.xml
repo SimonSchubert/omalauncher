@@ -3,4 +3,7 @@
     <string name="style_page_backgrounds">latar halaman</string>
     <string name="style_page_backgrounds_fade">memudar</string>
     <string name="style_page_backgrounds_slide">geser</string>
+    <string name="page_background_title">latar halaman</string>
+    <string name="page_background_like_all">seperti semua halaman</string>
+    <string name="page_background_animated">gambar milik halaman tampil saat layar utama memakai gambar, bukan wallpaper animasi</string>
 </resources>

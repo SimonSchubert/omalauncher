@@ -3,4 +3,7 @@
     <string name="style_page_backgrounds">tła stron</string>
     <string name="style_page_backgrounds_fade">przenikanie</string>
     <string name="style_page_backgrounds_slide">przesuwanie</string>
+    <string name="page_background_title">tło strony</string>
+    <string name="page_background_like_all">jak wszystkie strony</string>
+    <string name="page_background_animated">własny obraz strony widać, gdy ekran główny ma obraz, a nie animowaną tapetę</string>
 </resources>

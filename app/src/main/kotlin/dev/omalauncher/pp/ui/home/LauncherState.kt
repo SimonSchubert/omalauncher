@@ -37,6 +37,8 @@ class LauncherState {
 
     var homeMenuOpen by mutableStateOf(false)
 
+    var homeMenuPage by mutableStateOf<Int?>(null)
+
     /** The list of the phone's apps' widgets, while it's open: every app's, or one app's. */
     var pickingWidget by mutableStateOf<WidgetPick?>(null)
 

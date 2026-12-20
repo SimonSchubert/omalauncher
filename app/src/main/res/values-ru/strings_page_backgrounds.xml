@@ -3,4 +3,7 @@
     <string name="style_page_backgrounds">фоны страниц</string>
     <string name="style_page_backgrounds_fade">плавно</string>
     <string name="style_page_backgrounds_slide">сдвиг</string>
+    <string name="page_background_title">фон страницы</string>
+    <string name="page_background_like_all">как у всех страниц</string>
+    <string name="page_background_animated">своё изображение страницы видно, когда на главном экране картинка, а не анимированные обои</string>
 </resources>

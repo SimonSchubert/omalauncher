@@ -3,4 +3,7 @@
     <string name="style_page_backgrounds">fundos das páginas</string>
     <string name="style_page_backgrounds_fade">esmaecer</string>
     <string name="style_page_backgrounds_slide">deslizar</string>
+    <string name="page_background_title">fundo da página</string>
+    <string name="page_background_like_all">como todas as páginas</string>
+    <string name="page_background_animated">a imagem própria de uma página aparece quando o início tem uma imagem, não um fundo animado</string>
 </resources>

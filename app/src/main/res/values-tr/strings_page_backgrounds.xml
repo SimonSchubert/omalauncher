@@ -3,4 +3,7 @@
     <string name="style_page_backgrounds">sayfa arka planları</string>
     <string name="style_page_backgrounds_fade">geçiş</string>
     <string name="style_page_backgrounds_slide">kaydır</string>
+    <string name="page_background_title">sayfa arka planı</string>
+    <string name="page_background_like_all">tüm sayfalar gibi</string>
+    <string name="page_background_animated">sayfanın kendi görseli, ana ekranda hareketli duvar kâğıdı değil görsel varken görünür</string>
 </resources>

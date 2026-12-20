@@ -144,6 +144,9 @@ fun HomeMenu(
             state.homeMenuOpen = false
             state.pickingWidget = WidgetPick()
         }
+        state.homeMenuPage?.takeIf { engine.itemsOn(it).isNotEmpty() }?.let { page ->
+            HomeMenuPageBackground(runtime, engine.layout.screen, page)
+        }
         Box(Modifier.padding(horizontal = 12.dp, vertical = 10.dp)) {
             ThemeStrip(
                 runtime.themes,

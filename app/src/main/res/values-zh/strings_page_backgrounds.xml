@@ -3,4 +3,7 @@
     <string name="style_page_backgrounds">页面背景</string>
     <string name="style_page_backgrounds_fade">淡入淡出</string>
     <string name="style_page_backgrounds_slide">跟随滑动</string>
+    <string name="page_background_title">页面背景</string>
+    <string name="page_background_like_all">与所有页面相同</string>
+    <string name="page_background_animated">主屏幕使用图片（而非动态壁纸）时，才会显示页面自己的图片</string>
 </resources>
