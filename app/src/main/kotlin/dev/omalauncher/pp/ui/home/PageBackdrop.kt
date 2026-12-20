@@ -77,7 +77,13 @@ internal fun rememberPageBackdrops(
             Backdrop(
                 { pageBackdropFile(state.slotBackgrounds, slot, runtime.themes.backdrop, showsPageBackdrop(runtime, state)) },
                 { state.wallpaperOffset },
-                { pageBackdropShift(state.slotBackgrounds, slot, state.slotPosition, slide, !runtime.themes.liveWallpaperActive) * width },
+                {
+                    if (slide) {
+                        pageBackdropShift(state.slotBackgrounds, slot, state.slotPosition, true, !runtime.themes.liveWallpaperActive, showsPageBackdrop(runtime, state)) * width
+                    } else {
+                        0f
+                    }
+                },
             )
         }
     }

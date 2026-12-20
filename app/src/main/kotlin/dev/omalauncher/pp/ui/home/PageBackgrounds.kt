@@ -52,8 +52,9 @@ fun pageBackdropShift(
     position: Float,
     slide: Boolean,
     commonMoves: Boolean,
+    pageImagesShown: Boolean,
 ): Float {
-    if (!slide || slots.isEmpty()) return 0f
+    if (!slide || !pageImagesShown || slots.isEmpty()) return 0f
     val at = position.coerceIn(0f, (slots.size - 1).toFloat())
     if (slots[floor(at).toInt()] == slots[ceil(at).toInt()]) return 0f
     if (slots.getOrNull(slot) == null && !commonMoves) return 0f
