@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="style_page_backgrounds">页面背景</string>
+    <string name="style_page_backgrounds_fade">淡入淡出</string>
+    <string name="style_page_backgrounds_slide">跟随滑动</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="style_page_backgrounds">خلفيات الصفحات</string>
+    <string name="style_page_backgrounds_fade">تلاشٍ</string>
+    <string name="style_page_backgrounds_slide">انزلاق</string>
+</resources>

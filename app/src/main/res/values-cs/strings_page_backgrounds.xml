@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="style_page_backgrounds">pozadí stránek</string>
+    <string name="style_page_backgrounds_fade">prolnout</string>
+    <string name="style_page_backgrounds_slide">posouvat</string>
+</resources>

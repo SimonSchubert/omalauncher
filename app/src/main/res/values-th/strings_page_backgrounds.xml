@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="style_page_backgrounds">พื้นหลังหน้า</string>
+    <string name="style_page_backgrounds_fade">จางเข้าออก</string>
+    <string name="style_page_backgrounds_slide">เลื่อนตาม</string>
+</resources>

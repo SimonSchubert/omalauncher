@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="style_page_backgrounds">seitenhintergründe</string>
+    <string name="style_page_backgrounds_fade">überblenden</string>
+    <string name="style_page_backgrounds_slide">mitschieben</string>
+</resources>

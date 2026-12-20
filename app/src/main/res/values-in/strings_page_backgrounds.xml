@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="style_page_backgrounds">latar halaman</string>
+    <string name="style_page_backgrounds_fade">memudar</string>
+    <string name="style_page_backgrounds_slide">geser</string>
+</resources>

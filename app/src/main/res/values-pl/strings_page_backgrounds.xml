@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="style_page_backgrounds">tła stron</string>
+    <string name="style_page_backgrounds_fade">przenikanie</string>
+    <string name="style_page_backgrounds_slide">przesuwanie</string>
+</resources>

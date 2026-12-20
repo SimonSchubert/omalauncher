@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="style_page_backgrounds">sfondi delle pagine</string>
+    <string name="style_page_backgrounds_fade">dissolvenza</string>
+    <string name="style_page_backgrounds_slide">scorrimento</string>
+</resources>

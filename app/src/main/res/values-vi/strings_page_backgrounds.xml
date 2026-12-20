@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="style_page_backgrounds">nền trang</string>
+    <string name="style_page_backgrounds_fade">mờ dần</string>
+    <string name="style_page_backgrounds_slide">trượt</string>
+</resources>

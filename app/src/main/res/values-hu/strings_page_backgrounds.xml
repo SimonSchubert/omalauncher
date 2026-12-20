@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="style_page_backgrounds">oldalhátterek</string>
+    <string name="style_page_backgrounds_fade">áttűnés</string>
+    <string name="style_page_backgrounds_slide">csúszás</string>
+</resources>

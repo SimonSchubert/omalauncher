@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="style_page_backgrounds">фони сторінок</string>
+    <string name="style_page_backgrounds_fade">плавно</string>
+    <string name="style_page_backgrounds_slide">зсув</string>
+</resources>

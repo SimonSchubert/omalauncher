@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="style_page_backgrounds">페이지 배경</string>
+    <string name="style_page_backgrounds_fade">페이드</string>
+    <string name="style_page_backgrounds_slide">슬라이드</string>
+</resources>

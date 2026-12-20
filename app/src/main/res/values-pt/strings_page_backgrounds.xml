@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="style_page_backgrounds">fundos das páginas</string>
+    <string name="style_page_backgrounds_fade">esmaecer</string>
+    <string name="style_page_backgrounds_slide">deslizar</string>
+</resources>
