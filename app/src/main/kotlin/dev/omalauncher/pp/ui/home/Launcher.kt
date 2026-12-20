@@ -137,7 +137,7 @@ private fun DesktopScreen(
         }
     }
 
-    val pageBackdrop by remember(runtime, state) { derivedStateOf { showsPageBackdrop(runtime, state) } }
+    val pageBackdrop by remember(runtime, state) { derivedStateOf { showsPageBackdrop(state) } }
     if (pageBackdrop) {
         PageBackdrop(runtime, state)
     } else if (!runtime.themes.liveWallpaperActive) {
@@ -151,7 +151,7 @@ private fun DesktopScreen(
     val covered = remember(state) { { state.homeCovered || runtime.widgets.openScreen != null } }
     val backdrop =
         remember(runtime, state) {
-            val file = derivedStateOf { nearestBackdropFile(state.slotBackgrounds, state.slotPosition, runtime.themes.backdrop, showsPageBackdrop(runtime, state)) }
+            val file = derivedStateOf { nearestBackdropFile(state.slotBackgrounds, state.slotPosition, runtime.themes.backdrop, showsPageBackdrop(state)) }
             Backdrop({ file.value }, { state.wallpaperOffset })
         }
     CompositionLocalProvider(LocalHomeCovered provides covered, LocalBackdrop provides backdrop) {
