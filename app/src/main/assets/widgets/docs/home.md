@@ -31,6 +31,16 @@ tiles = [
   Home opens on page 1 and returns to it when Home is pressed with nothing
   open; `home.home-page` in ../style/style.toml picks another (0 is the face
   left of page 1).
+- A `[[page]]` can take `background = "file.jpg"`: an image from the style's
+  backgrounds (the theme's `backgrounds/` or `~/.config/omarchy/backgrounds/<theme>/`,
+  as style.toml's `background` takes), shown behind that page only. A name the
+  current theme doesn't have shows the common background, and the name stays.
+  It moves with its page when pages are reordered and goes when the page is
+  removed; a page with nothing on it can't have one. While home shows an
+  animated wallpaper, pages' own images aren't drawn. `home.page-backgrounds` in
+  ../style/style.toml is `"fade"` (default) or `"slide"`: how one page's image
+  turns into the next page's while swiping. The same goes for `[[cover.page]]`
+  and `[[unfolded.page]]`.
 - `x` and `y` count cells from the top left; `w` and `h` are a widget's size.
   Apps and folders are one cell. A tile off the grid or on top of one before it
   takes the first free spot instead. How many rows fit depends on the phone: `owl-check <a widget on home>`
