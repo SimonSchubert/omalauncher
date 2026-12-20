@@ -362,9 +362,13 @@ class WidgetEngine(
 
     fun arrangePages(order: List<Int>) {
         if (!loaded || order.sorted() != pages) return
-        val first = order.indexOfFirst { p -> itemsOn(p).any { !it.isFace } }.let { if (it < 0) order.size else it }
-        val moves = order.mapIndexed { i, p -> itemsOn(p) to i - first + 1 }
+        val moves = order.map(::itemsOn).zip(numbersOf(order))
         for ((items, to) in moves) for (item in items) if (item.page != to) moveToPage(item, to)
+    }
+
+    fun numbersOf(order: List<Int>): List<Int> {
+        val first = order.map(::itemsOn).indexOfFirst { items -> items.isEmpty() || items.any { !it.isFace } }.let { if (it < 0) order.size else it }
+        return order.indices.map { it - first + 1 }
     }
 
     fun removePage(page: Int) {
