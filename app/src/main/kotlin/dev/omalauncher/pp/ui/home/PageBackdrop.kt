@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.pager.PagerState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
@@ -31,6 +32,7 @@ import dev.omalauncher.pp.theme.wallpaperOn
 import dev.omalauncher.pp.widgets.Screen
 import dev.omalauncher.pp.widgets.WidgetEngine
 import dev.omalauncher.pp.widgets.render.Backdrop
+import dev.omalauncher.pp.widgets.render.LocalHomeCovered
 import dev.omalauncher.pp.widgets.render.WallpaperContent
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collectLatest
@@ -141,12 +143,13 @@ internal fun PageBackdrop(
             }
         }
     val wallpapers =
-        remember(engine) {
+        remember(engine, onScreen) {
             PageWallpapers<WidgetEngine.Wallpaper>(
-                start = { file, current -> engine.newWallpaper(file, current) { engine.visible && file in onScreen.value } },
+                start = { file, current -> engine.newWallpaper(file, current) { engine.visible && engine.openScreen == null && file in onScreen.value } },
                 stop = { it.instance.stop()() },
             )
         }
+    val covered = remember(engine) { { engine.openScreen != null } }
     DisposableEffect(wallpapers) { onDispose { wallpapers.stopAll() } }
     LaunchedEffect(images, state) {
         snapshotFlow { state.nearBackgrounds().mapNotNullTo(HashSet()) { (it as? PageBackground.Image)?.file } }
@@ -185,7 +188,9 @@ internal fun PageBackdrop(
                             alpha = shown?.alpha ?: 0f
                             translationX = (shown?.shift ?: 0f) * state.slideWidth(size.width)
                         },
-                    ) { key(wallpaper) { WallpaperContent(wallpaper.instance) } }
+                    ) {
+                        key(wallpaper) { CompositionLocalProvider(LocalHomeCovered provides covered) { WallpaperContent(wallpaper.instance) } }
+                    }
                 } else {
                     Canvas(Modifier.fillMaxSize().graphicsLayer()) {
                         val shown = layer() ?: return@Canvas
