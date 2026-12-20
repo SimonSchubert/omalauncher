@@ -50,12 +50,15 @@ import dev.omalauncher.pp.R
 import dev.omalauncher.pp.Runtime
 import dev.omalauncher.pp.ui.EdgeGap
 import dev.omalauncher.pp.ui.HomeGap
-import dev.omalauncher.pp.ui.LauncherStyle
+import dev.omalauncher.pp.theme.LauncherStyle
 import dev.omalauncher.pp.ui.Mono
-import dev.omalauncher.pp.ui.Palette
+import dev.omalauncher.pp.theme.Palette
 import dev.omalauncher.pp.ui.TextSize
 import dev.omalauncher.pp.ui.tile
 import dev.omalauncher.pp.linux.LinuxState
+import dev.omalauncher.pp.apps.AppHandlers
+import dev.omalauncher.pp.apps.recentApps
+import dev.omalauncher.pp.ui.Mark
 
 enum class HomeSide { Left, Right }
 
@@ -284,7 +287,7 @@ private fun PromptRail(
             val hint = if (AppLanguage.rightToLeft) "" else hints.firstOrNull { it.length <= room }.orEmpty()
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Box(Modifier.height(line), contentAlignment = Alignment.Center) {
-                    BasicText("❯", Modifier.rotate(90f), style = style.copy(color = Palette.accent))
+                    Mark("❯", "right", Palette.accent, Modifier.rotate(90f), style.fontSize)
                 }
                 for (c in hint) {
                     Box(Modifier.height(if (c == ' ') line / 2 else line), contentAlignment = Alignment.Center) {

@@ -6,6 +6,7 @@ import androidx.core.content.edit
 import dev.omalauncher.pp.storage.LauncherData
 import androidx.compose.runtime.mutableStateMapOf
 import dev.omalauncher.pp.Runtime
+import dev.omalauncher.pp.widgets.lang.STORE_APP
 import dev.omalauncher.pp.widgets.lang.sha256Hex
 import dev.omalauncher.pp.theme.Toml
 import dev.omalauncher.pp.upgrade.SyncedFile
@@ -61,6 +62,8 @@ class HomeStore(
     fun changed() {
         if (ready && !applying) synced.save()
     }
+
+    suspend fun settle() = synced.settle()
 
     fun loaded() {
         if (ready) return
@@ -410,6 +413,7 @@ class HomeStore(
                 runtime.androidApps.shortcuts.firstOrNull { SHORTCUT + it.key == key && !it.privateSpace }?.let {
                     Shortcut(key, 1, it.label, profile = it.profile, androidShortcut = it.ref)
                 }
+            key == STORE_APP -> Shortcut(key, 1, runtime.storeLabel)
             else -> null
         }
 
@@ -425,7 +429,7 @@ class HomeStore(
         private const val LINUX = "linux:"
         private const val OWL = "owl:"
         private const val SHORTCUT = "shortcut:"
-        private val PREFIXES = listOf(APP, LINUX, OWL, SHORTCUT)
+        private val PREFIXES = listOf(APP, LINUX, OWL, SHORTCUT, STORE_APP)
     }
 
     private fun hash(text: String) = sha256Hex(text.toByteArray())

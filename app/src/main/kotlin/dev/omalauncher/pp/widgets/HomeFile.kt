@@ -88,7 +88,7 @@ object HomeFile {
         |# A widget tile may also take opacity = 0..1 (its own widgets.opacity) and border = false (no outline).
         |# A widget file or Android widget left out stays where it is, and a new file goes by its own page:, order: and size:;
         |# an app left out comes off home. An app is a package, "pkg/activity" (with "@profile" for a work
-        |# profile's), "linux:<desktop id>" or "owl:<file>".
+        |# profile's), "linux:<desktop id>", "owl:<file>" or "launcher:store", the app store.
         |# A foldable's cover screen has pages of its own under [cover], as [[cover.page]]; without them it
         |# starts from the pages above. With home.unfolded-layout, a Fold's inner screen has its own under
         |# [unfolded] (its columns home.unfolded-columns), starting from the pages above side by side.

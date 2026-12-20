@@ -45,12 +45,6 @@
     <string name="fork_style_home_labels">홈의 이름</string>
     <string name="fork_style_drawer_labels">앱 서랍의 이름</string>
     <string name="fork_style_icons_monochrome">단색 아이콘이 켜져 있습니다. 아이콘을 컬러로 바꾸면 팩, 모양, 흑백, 색조가 적용됩니다</string>
-    <string name="fork_settings_backup">백업</string>
-    <string name="fork_settings_backup_subtitle">홈, 위젯, 스타일 내보내기 또는 가져오기</string>
-    <string name="fork_backup_export">파일로 내보내기</string>
-    <string name="fork_backup_import">파일에서 가져오기</string>
-    <string name="fork_backup_exported">백업을 저장했습니다</string>
-    <string name="fork_backup_export_failed">백업을 저장하지 못했습니다: %1$s</string>
     <string name="fork_backup_import_title">이 백업을 가져올까요?</string>
     <string name="fork_backup_import_message">홈, 스타일, 위젯, 페이스, owl 앱, 테마가 백업의 것으로 바뀌고 런처가 다시 시작됩니다. Linux 앱과 터미널은 닫힙니다. 다른 휴대전화의 Android 위젯은 탭해서 다시 추가하는 타일로 돌아오고, 위젯의 비밀 값은 다시 입력해야 합니다. Linux 자체는 백업에 들어 있지 않습니다.</string>
     <string name="fork_backup_import_confirm">가져오기</string>
@@ -58,4 +52,6 @@
     <string name="fork_backup_newer">더 새로운 OmaLauncher++의 백업입니다. 먼저 이 앱을 업데이트하세요</string>
     <string name="fork_backup_import_failed">백업을 가져오지 못했습니다: %1$s</string>
     <string name="fork_app_widget_restore">탭해서 다시 추가</string>
+    <string name="fork_settings_older_backup">이전 백업</string>
+    <string name="fork_settings_older_backup_subtitle">OmaLauncher++ 2.8 이하의 zip 가져오기</string>
 </resources>

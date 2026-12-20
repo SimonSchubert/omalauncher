@@ -14,9 +14,7 @@ import androidx.lifecycle.lifecycleScope
 import dev.omalauncher.pp.R
 import dev.omalauncher.pp.Runtime
 import dev.omalauncher.pp.linux.LinuxState
-import dev.omalauncher.pp.ui.home.LauncherState
-import dev.omalauncher.pp.ui.home.PromptRequest
-import dev.omalauncher.pp.ui.settings.SettingsPage
+import dev.omalauncher.pp.SettingsPage
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
@@ -109,7 +107,7 @@ object QuickTiles {
     fun onHomeResumed(
         activity: ComponentActivity,
         runtime: Runtime,
-        state: LauncherState,
+        prompt: (listen: Boolean) -> Unit,
     ) {
         val request = pending ?: return
         pending = null
@@ -125,7 +123,7 @@ object QuickTiles {
                 if (down) scope.launch { whenLinuxUp(runtime) }
                 activity.lifecycleScope.launch {
                     activity.awaitWindowFocus()
-                    state.promptRequest = PromptRequest.Type
+                    prompt(false)
                 }
             }
             // The bar listens only for the agent, so once Linux is up.
@@ -134,7 +132,7 @@ object QuickTiles {
                 activity.lifecycleScope.launch {
                     if (!whenLinuxUp(runtime)) return@launch runtime.openSettings(SettingsPage.Linux)
                     activity.awaitWindowFocus()
-                    state.promptRequest = PromptRequest.Listen
+                    prompt(true)
                 }
             }
         }

@@ -26,8 +26,9 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.snapshotFlow
 import dev.omalauncher.pp.theme.ForkStyle
 import dev.omalauncher.pp.tiles.QuickTiles
+import dev.omalauncher.pp.widgets.render.BrowserPages
 import dev.omalauncher.pp.ui.ImagePicker
-import dev.omalauncher.pp.ui.Palette
+import dev.omalauncher.pp.theme.Palette
 import dev.omalauncher.pp.theme.Style
 import dev.omalauncher.pp.ui.KeyIndicated
 import dev.omalauncher.pp.ui.LauncherDirection
@@ -36,7 +37,7 @@ import dev.omalauncher.pp.ui.keysFocused
 import dev.omalauncher.pp.ui.keysStartAgain
 import dev.omalauncher.pp.ui.movesFocus
 import dev.omalauncher.pp.ui.home.panelOf
-import dev.omalauncher.pp.ui.LauncherStyle
+import dev.omalauncher.pp.theme.LauncherStyle
 import dev.omalauncher.pp.ui.SystemBarsEffect
 import dev.omalauncher.pp.ui.applySystemBars
 import dev.omalauncher.pp.ui.showStatusBar
@@ -44,8 +45,8 @@ import dev.omalauncher.pp.ui.home.LauncherRoot
 import dev.omalauncher.pp.ui.home.LauncherState
 import dev.omalauncher.pp.ui.home.PromptRequest
 import dev.omalauncher.pp.widgets.market.Share
-import dev.omalauncher.pp.ui.BrowserPages
 import dev.omalauncher.pp.ui.WidgetAsks
+import dev.omalauncher.pp.backup.Backup
 import dev.omalauncher.pp.storage.LauncherData
 import dev.omalauncher.pp.system.AppLanguage
 
@@ -79,6 +80,7 @@ class MainActivity : ComponentActivity() {
         }
         handleDebugExec(intent)
         handleSharedWidget(intent)
+        if (Backup.takeOutcomeToShow()) runtime.openSettings(SettingsPage.Backup)
         lifecycleScope.launch {
             snapshotFlow { runtime.launcherReady }.first { it }
             withResumed { requestHomeRole() }
@@ -126,7 +128,7 @@ class MainActivity : ComponentActivity() {
         runtime.keyboard.imagePicker = imagePicker
         asks.resumed(runtime)
         // A quick settings tile opened home for a terminal or a prompt.
-        QuickTiles.onHomeResumed(this, runtime, state)
+        QuickTiles.onHomeResumed(this, runtime) { listen -> state.promptRequest = if (listen) PromptRequest.Listen else PromptRequest.Type }
         removeStaleWindowTasks()
         // Android shows pinned shortcuts only to the default home app.
         runtime.androidApps.checkShortcutAccess()

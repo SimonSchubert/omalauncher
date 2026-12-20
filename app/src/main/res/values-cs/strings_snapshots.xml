@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="snapshots_title">snímky</string>
+    <string name="snapshots_row_none">zatím žádné · vrátit aktualizaci, která něco rozbila</string>
+    <plurals name="snapshots_row">
+        <item quantity="one">%d snímek k návratu</item>
+        <item quantity="few">%d snímky k návratu</item>
+        <item quantity="many">%d snímku k návratu</item>
+        <item quantity="other">%d snímků k návratu</item>
+    </plurals>
+    <string name="snapshots_body">Snímek uchová linuxový systém tak, jak je: jeho balíčky a vše v /etc, /usr, /var a /opt. Obnovením snímku vrátíte aktualizaci, která něco rozbila. /root a /home, vaše vlastní soubory, zůstanou, jak jsou, pokud nezvolíte jinak. Snímky sdílejí to, co se mezi nimi nezměnilo, takže snímek po aktualizaci zabere jen tolik místa, kolik aktualizace změnila.</string>
+    <string name="snapshots_storage">volno %1$s · snímky zabírají %2$s</string>
+    <string name="snapshots_take">pořídit snímek</string>
+    <string name="snapshots_low_space">málo místa: snímek před aktualizací se vynechá, když na něj není místo</string>
+    <string name="snapshots_list">snímky</string>
+    <string name="snapshots_none">zatím žádné</string>
+    <string name="snapshots_options">možnosti</string>
+    <string name="snapshots_option_before_update">před aktualizacemi</string>
+    <string name="snapshots_option_on">pořídit snímek</string>
+    <string name="snapshots_option_off">nepořizovat</string>
+    <string name="snapshots_option_keep">ponechat</string>
+    <string name="snapshots_option_keep_hint">nejnovější; další snímek smaže starší</string>
+    <string name="snapshots_option_home">/root, /home</string>
+    <string name="snapshots_option_home_in">ve snímcích</string>
+    <string name="snapshots_option_home_out">vynechány</string>
+    <string name="snapshots_reason_update">před aktualizací</string>
+    <string name="snapshots_reason_manual">pořízen ručně</string>
+    <string name="snapshots_details">%1$s · %2$s vlastních · systém %3$s</string>
+    <string name="snapshots_restore">obnovit</string>
+    <string name="snapshots_delete">smazat</string>
+    <string name="snapshots_restore_ask">vrátit Linux k tomuto snímku?</string>
+    <string name="snapshots_restore_body">Linux se vypne, vrátí se do tehdejšího stavu a znovu se spustí: balíčky nainstalované nebo aktualizované od té doby se vrátí také. /root a /home zůstanou, jak jsou.</string>
+    <string name="snapshots_restore_body_home">Linux se vypne, vrátí se do tehdejšího stavu a znovu se spustí: balíčky nainstalované nebo aktualizované od té doby se vrátí také, stejně jako /root a /home. Soubory, které se tam od té doby změnily, budou ztraceny.</string>
+    <string name="snapshots_restore_home">/root, /home</string>
+    <string name="snapshots_restore_home_keep">ponechat</string>
+    <string name="snapshots_restore_home_back">vrátit</string>
+    <string name="snapshots_delete_ask">smazat tento snímek?</string>
+    <string name="snapshots_job_taking">pořizuje se snímek</string>
+    <string name="snapshots_job_restoring">obnovuje se snímek</string>
+    <string name="snapshots_step_scanning">čte se systém…</string>
+    <string name="snapshots_step_storing">uloženo %1$s z %2$s</string>
+    <string name="snapshots_step_saving">ukládá se…</string>
+    <string name="snapshots_step_unpacking">%1$d z %2$d souborů</string>
+    <string name="snapshots_step_swapping">umisťuje se na místo…</string>
+    <string name="snapshots_no_room">žádný snímek: potřebuje %1$s volného místa a volno je %2$s</string>
+    <string name="snapshots_no_room_restore">na obnovení není dost místa: potřebuje %1$s volného místa a volno je %2$s</string>
+    <string name="snapshots_ran_out">došlo místo, takže se snímek zastavil</string>
+    <string name="snapshots_gone">tento snímek už neexistuje</string>
+    <string name="snapshots_damaged">soubor snímku je poškozený (%1$s); nic se nezměnilo</string>
+</resources>

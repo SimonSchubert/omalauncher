@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="owl_intents_setting">értékek más appokból</string>
+    <string name="owl_intents_setting_off">ki: egy app sem állíthatja be, mit mutatnak a widgetek</string>
+    <string name="owl_intents_setting_on">be: a tasker és más appok értékeket állíthatnak be az ezt fogadó widgetekben</string>
+    <string name="owl_intents_allow">engedélyezés</string>
+    <string name="owl_intents_deny">ki</string>
+</resources>

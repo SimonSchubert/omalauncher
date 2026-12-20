@@ -5,7 +5,7 @@
 <html>
 <head>
 <meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;800&family=Noto+Sans+SC:wght@800&family=Noto+Sans+JP:wght@800&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;800&family=Noto+Sans+SC:wght@800&family=Noto+Sans+JP:wght@800&family=Noto+Sans+TC:wght@800&family=Noto+Sans+KR:wght@800&family=Noto+Sans+Thai:wght@800&family=Vazirmatn:wght@800&display=block" rel="stylesheet">
 <style>
   * { margin: 0; box-sizing: border-box; }
   html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
@@ -23,6 +23,10 @@
   /* JetBrains Mono has no Chinese or Japanese; its letter-spacing would squeeze the characters together. */
   :lang(zh) h1 { font-family: 'JetBrains Mono', 'Noto Sans SC', sans-serif; letter-spacing: 0; }
   :lang(ja) h1 { font-family: 'JetBrains Mono', 'Noto Sans JP', sans-serif; letter-spacing: 0; word-break: auto-phrase; }
+  :lang(zh-TW) h1 { font-family: 'JetBrains Mono', 'Noto Sans TC', sans-serif; word-break: keep-all; }
+  :lang(ko) h1 { font-family: 'JetBrains Mono', 'Noto Sans KR', sans-serif; letter-spacing: 0; word-break: keep-all; }
+  :lang(th) h1 { font-family: 'JetBrains Mono', 'Noto Sans Thai', sans-serif; letter-spacing: 0; line-height: 1.25; }
+  :lang(ar) h1, :lang(fa) h1 { font-family: 'Vazirmatn', sans-serif; letter-spacing: 0; line-height: 1.25; direction: rtl; }
 
   .phone { position: absolute; z-index: 2; left: 50%; top: 340px; transform: translateX(-50%);
            width: 712px; height: 1544px; padding: 16px; border-radius: 76px; background: #0b0b0d; }
@@ -100,6 +104,16 @@ const TITLES = {
   uk: ['Ваш екран <em>у стилі манґи</em>', 'Arch Linux <em>на головному екрані</em>', 'Готові до <em>старту</em>', 'Ваші ШІ-агенти <em>завжди на виду</em>', 'Чистий чорний. <em>Нічого зайвого.</em>', 'Просто <em>скажіть</em>, що створити', 'Справжній <em>термінал</em>, справжній Arch Linux', '500+ віджетів <em>в один дотик</em>'],
   tr: ['Ana ekranın, <em>manga gibi çizilmiş</em>', 'Arch Linux <em>ana ekranında</em>', '<em>Kalkışa</em> hazır', 'Kodlama ajanların <em>bir bakışta</em>', 'Kapkara. <em>Başka hiçbir şey.</em>', 'Ne istediğini <em>söylemen</em> yeter', 'Gerçek bir <em>terminal</em>, gerçek bir Arch Linux', '500+ widget, <em>tek dokunuşla</em>'],
   it: ['La tua home, <em>disegnata come un manga</em>', 'Arch Linux <em>sulla tua home</em>', 'Pronti al <em>decollo</em>', 'I tuoi agenti di programmazione, <em>a colpo d’occhio</em>', 'Nero puro. <em>Nient’altro.</em>', 'Basta <em>dire</em> cosa vuoi creare', 'Un vero <em>terminale</em>, un vero Arch Linux', 'Oltre 500 widget, <em>a un tocco</em>'],
+  fr: ['Ton écran d’accueil, <em>dessiné comme un manga</em>', 'Arch Linux <em>sur ton écran d’accueil</em>', 'Prêt au <em>décollage</em>', 'Tes agents de code, <em>en un coup d’œil</em>', 'Noir pur. <em>Rien d’autre.</em>', '<em>Dis</em> simplement ce que tu veux créer', 'Un vrai <em>terminal</em>, un vrai Arch Linux', 'Plus de 500 widgets, <em>à portée de doigt</em>'],
+  pl: ['Twój ekran główny, <em>narysowany jak manga</em>', 'Arch Linux <em>na ekranie głównym</em>', 'Gotowi do <em>startu</em>', 'Twoi agenci kodujący <em>zawsze na oku</em>', 'Czysta czerń. <em>Nic więcej.</em>', 'Po prostu <em>powiedz</em>, co chcesz stworzyć', 'Prawdziwy <em>terminal</em>, prawdziwy Arch Linux', 'Ponad 500 widżetów <em>jednym dotknięciem</em>'],
+  cs: ['Vaše plocha <em>nakreslená jako manga</em>', 'Arch Linux <em>na vaší ploše</em>', 'Připraveno ke <em>startu</em>', 'Vaši programovací agenti <em>stále na očích</em>', 'Čistě černá. <em>Nic víc.</em>', 'Stačí <em>říct</em>, co chcete vytvořit', 'Skutečný <em>terminál</em>, skutečný Arch Linux', 'Přes 500 widgetů <em>na jedno klepnutí</em>'],
+  hu: ['A kezdőképernyője, <em>mangaként megrajzolva</em>', 'Arch Linux <em>a kezdőképernyőn</em>', '<em>Felszállásra</em> készen', 'A kódolóügynökei <em>egy pillantásra</em>', 'Mélyfekete. <em>Semmi más.</em>', 'Csak <em>mondja el</em>, mit szeretne készíteni', 'Igazi <em>terminál</em>, igazi Arch Linux', 'Több mint 500 widget, <em>egyetlen koppintásra</em>'],
+  vi: ['Màn hình chính <em>vẽ như truyện manga</em>', 'Arch Linux <em>trên màn hình chính</em>', 'Sẵn sàng <em>cất cánh</em>', 'Các tác nhân lập trình <em>trong tầm mắt</em>', 'Đen tuyền. <em>Không gì khác.</em>', 'Chỉ cần <em>nói</em> điều bạn muốn tạo', '<em>Terminal</em> thật, Arch Linux thật', 'Hơn 500 tiện ích, <em>chỉ một chạm</em>'],
+  ko: ['<em>만화처럼 그린</em> 홈 화면', '<em>홈 화면에서 만나는</em> Arch Linux', '<em>발사</em> 준비 완료', '코딩 에이전트를 <em>한눈에</em>', '완전한 검정. <em>그뿐입니다.</em>', '만들고 싶은 것을 <em>말하기만</em> 하세요', '진짜 <em>터미널</em>, 진짜&nbsp;Arch&nbsp;Linux', '500개 이상의 위젯을 <em>탭 한 번으로</em>'],
+  th: ['หน้าจอหลัก<em>ลายเส้นมังงะ</em>', 'Arch Linux <em>บนหน้าจอหลัก</em>', 'พร้อม<em>ทะยาน</em>', 'เอเจนต์เขียนโค้ด <em>ดูได้ในพริบตา</em>', 'ดำสนิท <em>ไม่มีอะไรอื่น</em>', 'แค่<em>พูด</em>สิ่งที่อยากสร้าง', '<em>เทอร์มินัล</em>ของจริง Arch Linux ของจริง', 'วิดเจ็ตกว่า&nbsp;500&nbsp;แบบ <em>แค่แตะเดียว</em>'],
+  'zh-TW': ['主畫面，<em>畫成漫畫</em>', '<em>主畫面上</em>的 Arch Linux', '準備<em>升空</em>', '你的程式開發代理，<em>一眼掌握</em>', '純黑。<em>別無其他。</em>', '<em>說出</em>你想做的', '真正的<em>終端機</em>，真正的 Arch Linux', '500+ 小工具，<em>一鍵新增</em>'],
+  ar: ['شاشتك الرئيسية <em>مرسومة كالمانغا</em>', 'Arch Linux <em>على شاشتك الرئيسية</em>', 'جاهز <em>للانطلاق</em>', 'وكلاء البرمجة <em>بنظرة واحدة</em>', 'أسود خالص. <em>لا شيء غيره.</em>', 'فقط <em>قل</em> ما تريد إنشاءه', '<em>طرفية</em> حقيقية ونظام Arch Linux حقيقي', 'أكثر من 500 أداة <em>بنقرة واحدة</em>'],
+  fa: ['صفحه اصلی شما، <em>به سبک مانگا</em>', 'Arch Linux <em>روی صفحه اصلی</em>', 'آماده <em>پرتاب</em>', 'عامل‌های برنامه‌نویسی، <em>در یک نگاه</em>', 'سیاه خالص. <em>و دیگر هیچ.</em>', 'فقط <em>بگویید</em> چه می‌خواهید بسازید', '<em>ترمینال</em> واقعی، Arch Linux واقعی', 'بیش از 500 ابزارک، <em>با یک ضربه</em>'],
 };
 const params = new URLSearchParams(location.search);
 const n = +(params.get('s') || 1);

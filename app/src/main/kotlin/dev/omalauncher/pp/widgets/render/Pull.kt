@@ -19,7 +19,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
@@ -55,7 +54,7 @@ internal fun pullToRefresh(
     val density = LocalDensity.current.density
     val threshold = PULL_DP * density
     val run by rememberUpdatedState { action.run(env, emptyList()) }
-    val painter = rememberVectorPainter(Icons.Refresh)
+    val painter = Icons.Refresh
     val state = remember { PullState() }
     val connection =
         remember(threshold, inst) {

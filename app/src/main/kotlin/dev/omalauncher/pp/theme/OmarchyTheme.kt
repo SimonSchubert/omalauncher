@@ -94,7 +94,7 @@ class ThemeDirs(
     fun scan(onError: (String, Throwable) -> Unit = { _, _ -> }): List<OmarchyTheme> =
         (names(builtIn) + names(user))
             .distinct()
-            .mapNotNull { name -> runCatching { load(name) }.onFailure { onError(name, it) }.getOrNull() }
+            .mapNotNull { name -> runCatching { load(name)?.also { it.preview } }.onFailure { onError(name, it) }.getOrNull() }
             .sortedBy { it.name }
 
     fun load(name: String): OmarchyTheme? {

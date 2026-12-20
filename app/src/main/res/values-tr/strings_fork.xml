@@ -45,12 +45,6 @@
     <string name="fork_style_home_labels">ana ekranda adlar</string>
     <string name="fork_style_drawer_labels">çekmecede adlar</string>
     <string name="fork_style_icons_monochrome">tek renkli simgeler açık: paket, şekil, gri tonlama ve renk tonu simgeler renkli olunca görünür</string>
-    <string name="fork_settings_backup">yedek</string>
-    <string name="fork_settings_backup_subtitle">ana ekranı, widget’ları ve görünümü dışa ya da içe aktar</string>
-    <string name="fork_backup_export">dosyaya aktar</string>
-    <string name="fork_backup_import">dosyadan içe aktar</string>
-    <string name="fork_backup_exported">yedek kaydedildi</string>
-    <string name="fork_backup_export_failed">yedek kaydedilemedi: %1$s</string>
     <string name="fork_backup_import_title">bu yedek içe aktarılsın mı?</string>
     <string name="fork_backup_import_message">Ana ekran, görünüm, widget’ların, tam ekran widget’ların, owl uygulamaların ve temaların yedektekilerle değişir ve başlatıcı yeniden başlar: Linux uygulamaları ve terminaller kapanır. Başka bir telefondan gelen Android widget’ları, dokunup yeniden ekleyeceğin kutucuklar olarak geri gelir; widget’ların gizli bilgilerini yeniden girmen gerekir. Linux’un kendisi yedekte yer almaz.</string>
     <string name="fork_backup_import_confirm">içe aktar</string>
@@ -58,4 +52,6 @@
     <string name="fork_backup_newer">bu yedek daha yeni bir OmaLauncher++’tan: önce bunu güncelle</string>
     <string name="fork_backup_import_failed">yedek içe aktarılamadı: %1$s</string>
     <string name="fork_app_widget_restore">yeniden eklemek için dokun</string>
+    <string name="fork_settings_older_backup">eski yedek</string>
+    <string name="fork_settings_older_backup_subtitle">OmaLauncher++ 2.8 veya öncesinden bir zip içe aktar</string>
 </resources>

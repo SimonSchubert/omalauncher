@@ -121,4 +121,14 @@
     <string name="voice_attach_paste">yapıştır</string>
     <string name="voice_attach_failed">resim eklenemedi</string>
     <string name="voice_detach">kaldır</string>
+    <string name="screen_ask_title">bir ajan %1$s uygulamasını kullanabilsin mi?</string>
+    <string name="screen_ask_detail">orada dokunmak ve yazmak istiyor. izin ver 10 dakika geçerli, her zaman ise ayarlardan kapatana kadar</string>
+    <string name="screen_ask_no">hayır</string>
+    <string name="screen_ask_allow">izin ver</string>
+    <string name="screen_ask_always">her zaman</string>
+    <string name="voice_home_bubble">ana ekranda baloncuk</string>
+    <string name="voice_screen">ekran</string>
+    <string name="voice_screen_on">ajan ekranı görebilir ve kullanabilir</string>
+    <string name="voice_screen_off">ajan ekranı göremez</string>
+    <string name="voice_screen_why">android, bir ajanın ekranı yalnızca bir erişilebilirlik hizmetiyle görmesine izin verir. açılan listede omalauncher\'ınkini aç: ajan ekranı okur, yalnızca izin verdiğin uygulamalarda dokunur ve yazar. aynı hizmet çift dokunmayla ekranı kilitler</string>
 </resources>

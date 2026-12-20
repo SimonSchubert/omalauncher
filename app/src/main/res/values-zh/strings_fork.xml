@@ -45,12 +45,6 @@
     <string name="fork_style_home_labels">主屏幕上的名称</string>
     <string name="fork_style_drawer_labels">抽屉里的名称</string>
     <string name="fork_style_icons_monochrome">单色图标已开启：图标包、形状、灰度和着色要在图标设为彩色后才会显示</string>
-    <string name="fork_settings_backup">备份</string>
-    <string name="fork_settings_backup_subtitle">导出或导入主屏幕、小组件和外观</string>
-    <string name="fork_backup_export">导出到文件</string>
-    <string name="fork_backup_import">从文件导入</string>
-    <string name="fork_backup_exported">备份已保存</string>
-    <string name="fork_backup_export_failed">无法保存备份：%1$s</string>
     <string name="fork_backup_import_title">导入这个备份？</string>
     <string name="fork_backup_import_message">主屏幕、外观、你的小组件、face 和 owl 应用，以及你的主题，都会换成备份里的，然后启动器会重新启动：Linux 应用和终端会关闭。来自另一部手机的 Android 小组件会以图块的形式回来，点按即可重新添加；小组件的密钥需要重新输入。备份不包含 Linux 本身。</string>
     <string name="fork_backup_import_confirm">导入</string>
@@ -58,4 +52,6 @@
     <string name="fork_backup_newer">这个备份来自更新版本的 OmaLauncher++：请先更新这个启动器</string>
     <string name="fork_backup_import_failed">无法导入备份：%1$s</string>
     <string name="fork_app_widget_restore">点按重新添加</string>
+    <string name="fork_settings_older_backup">旧版备份</string>
+    <string name="fork_settings_older_backup_subtitle">导入 OmaLauncher++ 2.8 或更早版本的 zip</string>
 </resources>

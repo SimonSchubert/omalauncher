@@ -12,7 +12,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asAndroidBitmap
 import dev.omalauncher.pp.ui.WidgetAsks
 import dev.omalauncher.pp.ui.home.OwlAppWindow
-import dev.omalauncher.pp.ui.Palette
+import dev.omalauncher.pp.theme.Palette
 import dev.omalauncher.pp.ui.holdsKeys
 import dev.omalauncher.pp.ui.showStatusBar
 import dev.omalauncher.pp.widgets.render.LocalInputFocus

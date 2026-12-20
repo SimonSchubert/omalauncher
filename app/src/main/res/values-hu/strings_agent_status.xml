@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="agent_status_channel">Kódolóügynökök</string>
+    <string name="agent_status_channel_description">Mit csinál épp az egyes terminálokban futó kódolóügynök: kész, Önre vár vagy engedélyt kér</string>
+    <string name="agent_status_title">%1$s · %2$s</string>
+    <string name="agent_status_line">%1$s · %2$s</string>
+    <string name="agent_status_running">Dolgozik</string>
+    <string name="agent_status_input">Önre vár</string>
+    <string name="agent_status_permission">Engedélyt kér</string>
+    <string name="agent_status_permission_terminal">Engedélyt kér a terminálban</string>
+    <string name="agent_status_done">Kész</string>
+    <string name="agent_status_allow">Engedélyezés</string>
+    <string name="agent_status_deny">Elutasítás</string>
+    <string name="agent_status_setting">értesítések</string>
+    <string name="agent_status_setting_description">Minden terminálos munkamenet értesítést kap, amikor kész vagy Önre vár; az engedélykérésre ott is válaszolhat. Hogy hogyan szólnak, azt az értesítési beállításai döntik el.</string>
+    <string name="agent_status_on">be</string>
+    <string name="agent_status_off">ki</string>
+</resources>

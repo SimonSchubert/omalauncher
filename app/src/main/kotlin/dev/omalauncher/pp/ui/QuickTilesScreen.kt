@@ -36,6 +36,8 @@ import dev.omalauncher.pp.theme.TileStyle
 import dev.omalauncher.pp.tiles.AgentTile
 import dev.omalauncher.pp.tiles.LinuxTile
 import dev.omalauncher.pp.tiles.TerminalTile
+import dev.omalauncher.pp.theme.LauncherStyle
+import dev.omalauncher.pp.theme.Palette
 
 /**
  * The launcher's quick settings tiles: what each does, a way to add it (Android 13+ asks with its own dialog; before

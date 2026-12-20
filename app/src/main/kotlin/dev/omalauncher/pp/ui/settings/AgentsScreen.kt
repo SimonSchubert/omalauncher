@@ -1,5 +1,6 @@
 package dev.omalauncher.pp.ui.settings
 
+import dev.omalauncher.pp.ui.LocalPanelScrollEnd
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
@@ -22,7 +23,7 @@ import dev.omalauncher.pp.ui.BracketAction
 import dev.omalauncher.pp.ui.JobLog
 import dev.omalauncher.pp.ui.Mono
 import dev.omalauncher.pp.ui.OverlayPanel
-import dev.omalauncher.pp.ui.Palette
+import dev.omalauncher.pp.theme.Palette
 import dev.omalauncher.pp.ui.ReadingWidth
 import dev.omalauncher.pp.ui.TextSize
 import dev.omalauncher.pp.ui.card
@@ -45,6 +46,7 @@ fun AgentsScreen(
         onDismiss,
         actions = { BracketAction(stringResource(R.string.jobs_open), Palette.accent, onClick = onJobs) },
         contentWidth = ReadingWidth,
+        scrollsUnderBars = true,
     ) {
         BasicText(
             stringResource(R.string.agents_intro),
@@ -52,7 +54,7 @@ fun AgentsScreen(
             style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small),
         )
         AgentStatusSetting(runtime)
-        LazyColumn(Modifier.padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        LazyColumn(Modifier.padding(top = 8.dp), contentPadding = LocalPanelScrollEnd.current, verticalArrangement = Arrangement.spacedBy(8.dp)) {
             items(AGENTS, key = { it.bin }) { agent ->
                 AgentRow(
                     agent = agent,

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="snapshots_title">快照</string>
+    <string name="snapshots_row_none">尚無 · 還原造成問題的更新</string>
+    <plurals name="snapshots_row">
+        <item quantity="one">%d 個可還原的快照</item>
+        <item quantity="other">%d 個可還原的快照</item>
+    </plurals>
+    <string name="snapshots_body">快照會將 Linux 系統保存為目前的狀態：它的套件以及 /etc、/usr、/var 和 /opt 中的所有內容。還原快照可以復原造成問題的更新。/root 和 /home（你自己的檔案）會維持原樣，除非你另行選擇。快照之間會共用未變更的內容，所以更新後建立的快照只佔用它所變更部分的空間。</string>
+    <string name="snapshots_storage">可用 %1$s · 快照佔用 %2$s</string>
+    <string name="snapshots_take">立即建立快照</string>
+    <string name="snapshots_low_space">儲存空間不足：空間不夠時會略過更新前的快照</string>
+    <string name="snapshots_list">快照</string>
+    <string name="snapshots_none">尚無</string>
+    <string name="snapshots_options">選項</string>
+    <string name="snapshots_option_before_update">更新前</string>
+    <string name="snapshots_option_on">建立快照</string>
+    <string name="snapshots_option_off">不建立</string>
+    <string name="snapshots_option_keep">保留</string>
+    <string name="snapshots_option_keep_hint">最新的幾個；下次建立快照時會刪除較舊的</string>
+    <string name="snapshots_option_home">/root、/home</string>
+    <string name="snapshots_option_home_in">包含在快照中</string>
+    <string name="snapshots_option_home_out">不包含</string>
+    <string name="snapshots_reason_update">更新前</string>
+    <string name="snapshots_reason_manual">手動建立</string>
+    <string name="snapshots_details">%1$s · 獨佔 %2$s · 系統 %3$s</string>
+    <string name="snapshots_restore">還原</string>
+    <string name="snapshots_delete">刪除</string>
+    <string name="snapshots_restore_ask">要將 Linux 還原到這個快照嗎？</string>
+    <string name="snapshots_restore_body">Linux 會關機，回到當時的狀態，然後重新啟動：之後安裝或更新的套件也會回到當時的樣子。/root 和 /home 維持原樣。</string>
+    <string name="snapshots_restore_body_home">Linux 會關機，回到當時的狀態，然後重新啟動：之後安裝或更新的套件也會回到當時的樣子，/root 和 /home 也一樣。之後在那裡修改的檔案將會遺失。</string>
+    <string name="snapshots_restore_home">/root、/home</string>
+    <string name="snapshots_restore_home_keep">保留</string>
+    <string name="snapshots_restore_home_back">還原</string>
+    <string name="snapshots_delete_ask">要刪除這個快照嗎？</string>
+    <string name="snapshots_job_taking">正在建立快照</string>
+    <string name="snapshots_job_restoring">正在還原快照</string>
+    <string name="snapshots_step_scanning">正在讀取系統…</string>
+    <string name="snapshots_step_storing">已儲存 %1$s / %2$s</string>
+    <string name="snapshots_step_saving">正在儲存…</string>
+    <string name="snapshots_step_unpacking">%1$d / %2$d 個檔案</string>
+    <string name="snapshots_step_swapping">正在替換到位…</string>
+    <string name="snapshots_no_room">未建立快照：需要 %1$s 可用空間，但只有 %2$s</string>
+    <string name="snapshots_no_room_restore">儲存空間不足，無法還原：需要 %1$s 可用空間，但只有 %2$s</string>
+    <string name="snapshots_ran_out">儲存空間不足，快照已停止</string>
+    <string name="snapshots_gone">這個快照已不存在</string>
+    <string name="snapshots_damaged">快照檔案已損毀（%1$s）；未做任何變更</string>
+</resources>

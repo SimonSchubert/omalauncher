@@ -18,7 +18,6 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.LocalDensity
 import dev.omalauncher.pp.ui.Icons
 import dev.omalauncher.pp.ui.drawPullIndicator
@@ -63,7 +62,7 @@ import dev.omalauncher.pp.R
 import dev.omalauncher.pp.system.assetText
 import dev.omalauncher.pp.system.openUrl
 import dev.omalauncher.pp.ui.OverlayPanel
-import dev.omalauncher.pp.ui.Palette
+import dev.omalauncher.pp.theme.Palette
 import dev.omalauncher.pp.ui.Mono
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -162,7 +161,7 @@ fun HallOfFameScreen(
                     },
                     modifier = Modifier.fillMaxSize(),
                 )
-                val painter = rememberVectorPainter(Icons.Refresh)
+                val painter = Icons.Refresh
                 Spacer(
                     Modifier.fillMaxSize().drawBehind {
                         drawPullIndicator(painter, pull.distance, pull.threshold, pull.refreshing, pull.spin.value)

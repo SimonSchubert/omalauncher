@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="agent_status_channel">Programovací agenti</string>
+    <string name="agent_status_channel_description">Co dělá každý programovací agent v terminálu: hotovo, čeká na vás, nebo žádá o povolení</string>
+    <string name="agent_status_title">%1$s · %2$s</string>
+    <string name="agent_status_line">%1$s · %2$s</string>
+    <string name="agent_status_running">Pracuje</string>
+    <string name="agent_status_input">Čeká na vás</string>
+    <string name="agent_status_permission">Žádá o povolení</string>
+    <string name="agent_status_permission_terminal">Žádá o povolení v terminálu</string>
+    <string name="agent_status_done">Hotovo</string>
+    <string name="agent_status_allow">Povolit</string>
+    <string name="agent_status_deny">Zamítnout</string>
+    <string name="agent_status_setting">oznámení</string>
+    <string name="agent_status_setting_description">Každá relace v terminálu dostane oznámení, když je hotová nebo na vás čeká; na žádost o povolení můžete odpovědět přímo tam. Jak zní, určuje vaše nastavení oznámení.</string>
+    <string name="agent_status_on">zapnuto</string>
+    <string name="agent_status_off">vypnuto</string>
+</resources>

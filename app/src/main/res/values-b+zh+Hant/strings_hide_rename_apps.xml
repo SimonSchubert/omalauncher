@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_tweaks_rename">重新命名</string>
+    <string name="app_tweaks_hide">隱藏</string>
+    <string name="app_tweaks_unhide">取消隱藏</string>
+    <string name="app_tweaks_settings">隱藏的應用程式</string>
+    <plurals name="app_tweaks_settings_subtitle">
+        <item quantity="one">已隱藏 %1$d 個 · 隱藏及重新命名應用程式</item>
+        <item quantity="other">已隱藏 %1$d 個 · 隱藏及重新命名應用程式</item>
+    </plurals>
+    <string name="app_tweaks_settings_none">隱藏及重新命名應用程式</string>
+    <string name="app_tweaks_title">隱藏的應用程式</string>
+    <string name="app_tweaks_search">搜尋應用程式</string>
+    <string name="app_tweaks_intro">隱藏的應用程式不會出現在應用程式匣、最近使用的應用程式和輸入列的搜尋中；已在主畫面上的仍會留在那裡。重新命名的應用程式在所有地方都使用新名稱。代理可以在 ~/.config/omalauncher/apps/apps.toml 中修改這兩項。</string>
+    <string name="app_tweaks_find_hidden">輸入完整名稱可找到隱藏的應用程式</string>
+    <string name="app_tweaks_on">開</string>
+    <string name="app_tweaks_off">關</string>
+    <string name="app_tweaks_hidden_section">已隱藏</string>
+    <string name="app_tweaks_shown_section">顯示中</string>
+    <string name="app_tweaks_show">顯示</string>
+    <string name="app_tweaks_none">沒有符合的應用程式</string>
+    <string name="app_tweaks_own_name">原名 %1$s</string>
+    <string name="app_tweaks_kind_linux">linux</string>
+    <string name="app_tweaks_kind_owl">owl 應用程式</string>
+    <string name="app_tweaks_kind_shortcut">捷徑</string>
+    <string name="app_tweaks_kind_work">工作</string>
+    <string name="app_tweaks_kind_clone">分身</string>
+    <string name="app_tweaks_rename_title">重新命名 %1$s</string>
+    <string name="app_tweaks_rename_hint">在所有地方使用：主畫面、應用程式匣、最近使用的應用程式和搜尋</string>
+    <string name="app_tweaks_rename_confirm">重新命名</string>
+    <string name="app_tweaks_rename_reset">恢復原名</string>
+</resources>

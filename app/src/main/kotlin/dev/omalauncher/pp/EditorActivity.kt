@@ -10,7 +10,7 @@ import android.system.Os
 import android.system.OsConstants
 import androidx.compose.ui.graphics.toArgb
 import dev.omalauncher.pp.linux.shellQuote
-import dev.omalauncher.pp.ui.Palette
+import dev.omalauncher.pp.theme.Palette
 import dev.omalauncher.pp.ui.files.EditorHome
 import dev.omalauncher.pp.ui.files.EditorScreen
 

@@ -11,7 +11,7 @@ import dev.omalauncher.pp.AppTweakStore
 import dev.omalauncher.pp.apps.ShortcutRef
 import dev.omalauncher.pp.apps.shortcutLabel
 import dev.omalauncher.pp.widgets.lang.matchScore
-import dev.omalauncher.pp.ui.home.open
+import dev.omalauncher.pp.apps.open
 
 /** A shortcut an app offers ("New incognito tab"), and the app offering it, for its name and icon. */
 class OfferedEntry(

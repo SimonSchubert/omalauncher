@@ -66,6 +66,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import dev.omalauncher.pp.ui.store.QrCode
 import dev.omalauncher.pp.ui.store.qrCode
+import dev.omalauncher.pp.theme.LauncherStyle
+import dev.omalauncher.pp.theme.Palette
 
 /** settings › linux's row for [SshScreen]: whether sshd is on, and the command to log in with. */
 @Composable

@@ -30,13 +30,15 @@ import dev.omalauncher.pp.Runtime
 import dev.omalauncher.pp.widgets.HomeItem
 import dev.omalauncher.pp.widgets.Shortcut
 import dev.omalauncher.pp.widgets.app
-import dev.omalauncher.pp.ui.home.AppHit
+import dev.omalauncher.pp.apps.AppHit
 import dev.omalauncher.pp.ui.home.SearchField
-import dev.omalauncher.pp.ui.home.allApps
-import dev.omalauncher.pp.ui.home.icons
-import dev.omalauncher.pp.ui.home.initials
-import dev.omalauncher.pp.ui.home.profileKind
+import dev.omalauncher.pp.apps.allApps
+import dev.omalauncher.pp.apps.icons
+import dev.omalauncher.pp.apps.initials
+import dev.omalauncher.pp.apps.profileKind
 import dev.omalauncher.pp.ui.settings.StyleOption
+import dev.omalauncher.pp.theme.LauncherStyle
+import dev.omalauncher.pp.theme.Palette
 
 /**
  * Settings › hidden apps: every app but the private space's, the hidden ones first, each to show or hide and to
@@ -131,6 +133,7 @@ private fun AppTweakRow(
                         is AppHit.Linux -> stringResource(R.string.app_tweaks_kind_linux)
                         is AppHit.Owl -> stringResource(R.string.app_tweaks_kind_owl)
                         is AppHit.Shortcut -> stringResource(R.string.app_tweaks_kind_shortcut)
+                        is AppHit.Store -> null
                         is AppHit.Android ->
                             when (hit.profileKind) {
                                 "work" -> stringResource(R.string.app_tweaks_kind_work)

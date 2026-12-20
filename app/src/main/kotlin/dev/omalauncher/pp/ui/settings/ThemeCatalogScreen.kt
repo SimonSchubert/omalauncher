@@ -1,5 +1,6 @@
 package dev.omalauncher.pp.ui.settings
 
+import dev.omalauncher.pp.ui.LocalPanelScrollEnd
 import android.text.format.Formatter
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
@@ -60,22 +61,23 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import dev.omalauncher.pp.theme.sortThemes
-import dev.omalauncher.pp.ui.LauncherStyle
+import dev.omalauncher.pp.ui.BracketAction
+import dev.omalauncher.pp.theme.LauncherStyle
+import dev.omalauncher.pp.ui.LocalPanelBack
 import dev.omalauncher.pp.ui.Mono
 import dev.omalauncher.pp.ui.OverlayPanel
-import dev.omalauncher.pp.ui.Palette
+import dev.omalauncher.pp.theme.Palette
 import dev.omalauncher.pp.ui.RefreshButton
 import dev.omalauncher.pp.ui.TextSize
-import dev.omalauncher.pp.ui.decodeSampled
+import dev.omalauncher.pp.graphics.decodeSampled
+import dev.omalauncher.pp.ui.ZoomableImage
+import dev.omalauncher.pp.graphics.decodeForScreen
+import dev.omalauncher.pp.graphics.Thumbnails
 import dev.omalauncher.pp.ui.frame
+import dev.omalauncher.pp.theme.hexColor
 import dev.omalauncher.pp.ui.home.SearchField
 import dev.omalauncher.pp.theme.CatalogDetails
 import dev.omalauncher.pp.theme.OmarchyTheme
-import dev.omalauncher.pp.ui.BracketAction
-import dev.omalauncher.pp.ui.LocalPanelBack
-import dev.omalauncher.pp.ui.ZoomableImage
-import dev.omalauncher.pp.ui.decodeForScreen
-import dev.omalauncher.pp.ui.hexColor
 import java.io.File
 
 /** The community themes on omarchy.org/themes. */
@@ -106,6 +108,7 @@ fun ThemeCatalogScreen(
         stringResource(R.string.store_theme_title),
         onDismiss,
         onBack = if (viewing != null) ({ viewing = null }) else LocalPanelBack.current,
+        scrollsUnderBars = viewing == null,
         actions = {
             if (viewing == null) RefreshButton(catalog.loading) { scope.launch { catalog.refresh() } }
         },
@@ -133,6 +136,7 @@ fun ThemeCatalogScreen(
             columns = GridCells.Adaptive(150.dp),
             modifier = Modifier.fillMaxSize(),
             state = grid,
+            contentPadding = LocalPanelScrollEnd.current,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
@@ -269,8 +273,8 @@ private fun PictureRow(
     onPick: (String?) -> Unit,
 ) {
     LazyRow(Modifier.fillMaxWidth().height(THUMB_HEIGHT), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        item(key = "screenshot") { Thumb(picked == null, { store.catalog.image(theme) }) { onPick(null) } }
-        items(wallpapers, key = { it }) { path -> Thumb(picked == path, { store.catalog.wallpaper(theme, path) }) { onPick(path) } }
+        item(key = "screenshot") { Thumb(picked == null, theme.image, { store.catalog.image(theme) }) { onPick(null) } }
+        items(wallpapers, key = { it }) { path -> Thumb(picked == path, "${theme.repo.label}/$path", { store.catalog.wallpaper(theme, path) }) { onPick(path) } }
     }
 }
 
@@ -279,12 +283,13 @@ private val THUMB_HEIGHT = 56.dp
 @Composable
 private fun Thumb(
     selected: Boolean,
+    name: String,
     file: suspend () -> File?,
     onClick: () -> Unit,
 ) {
-    val image by produceState<ImageBitmap?>(null) {
+    val image by produceState(Thumbnails.cached(name, 200)) {
         val f = file() ?: return@produceState
-        value = withContext(Dispatchers.IO) { runCatching { decodeSampled(f, 200, 0)?.asImageBitmap() }.getOrNull() }
+        value = withContext(Dispatchers.IO) { runCatching { Thumbnails.load(name, f, 200) }.getOrNull() }
     }
     Box(
         Modifier
@@ -333,9 +338,9 @@ private fun CatalogCard(
     status: Pair<String, Color>,
     onClick: () -> Unit,
 ) {
-    val image by produceState<ImageBitmap?>(null, theme.image) {
+    val image by produceState(Thumbnails.cached(theme.image, 400), theme.image) {
         val file = store.catalog.image(theme) ?: return@produceState
-        value = withContext(Dispatchers.IO) { decodeSampled(file, 400, 0)?.asImageBitmap() }
+        value = withContext(Dispatchers.IO) { Thumbnails.load(theme.image, file, 400) }
     }
     Column(
         Modifier

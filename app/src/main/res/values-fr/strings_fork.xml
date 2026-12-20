@@ -44,12 +44,6 @@
     <string name="fork_style_home_labels">noms sur l’accueil</string>
     <string name="fork_style_drawer_labels">noms dans le tiroir</string>
     <string name="fork_style_icons_monochrome">les icônes monochromes sont activées : le pack, la forme, les niveaux de gris et la teinte s’affichent avec les icônes en couleur</string>
-    <string name="fork_settings_backup">sauvegarde</string>
-    <string name="fork_settings_backup_subtitle">exporter ou importer l’accueil, les widgets et le style</string>
-    <string name="fork_backup_export">exporter dans un fichier</string>
-    <string name="fork_backup_import">importer depuis un fichier</string>
-    <string name="fork_backup_exported">sauvegarde enregistrée</string>
-    <string name="fork_backup_export_failed">impossible d’enregistrer la sauvegarde : %1$s</string>
     <string name="fork_backup_import_title">importer cette sauvegarde ?</string>
     <string name="fork_backup_import_message">L’accueil, le style, tes widgets, widgets plein écran et applis owl, et tes thèmes deviennent ceux de la sauvegarde, et le launcher redémarre : les applis Linux et les terminaux se ferment. Les widgets Android d’un autre téléphone reviennent en tuiles à toucher pour les ajouter à nouveau, et les secrets des widgets sont à saisir à nouveau. Linux lui-même n’est pas dans une sauvegarde.</string>
     <string name="fork_backup_import_confirm">importer</string>
@@ -57,4 +51,6 @@
     <string name="fork_backup_newer">cette sauvegarde vient d’un OmaLauncher++ plus récent : mets d’abord celui-ci à jour</string>
     <string name="fork_backup_import_failed">impossible d’importer la sauvegarde : %1$s</string>
     <string name="fork_app_widget_restore">touche pour l’ajouter à nouveau</string>
+    <string name="fork_settings_older_backup">ancienne sauvegarde</string>
+    <string name="fork_settings_older_backup_subtitle">importer un zip d’OmaLauncher++ 2.8 ou antérieur</string>
 </resources>

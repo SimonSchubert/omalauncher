@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="owl_data_allow_location">aby šlo ukázat, kde jste, povolte polohu v oprávněních</string>
+    <string name="owl_data_allow_steps">aby šlo počítat vaše kroky, povolte fyzickou aktivitu v oprávněních</string>
+</resources>

@@ -52,8 +52,8 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import dev.omalauncher.pp.ui.LauncherStyle
-import dev.omalauncher.pp.ui.Palette
+import dev.omalauncher.pp.theme.LauncherStyle
+import dev.omalauncher.pp.theme.Palette
 import dev.omalauncher.pp.ui.home.TileField
 import dev.omalauncher.pp.ui.keyStepped
 import dev.omalauncher.pp.ui.leavesUpDown

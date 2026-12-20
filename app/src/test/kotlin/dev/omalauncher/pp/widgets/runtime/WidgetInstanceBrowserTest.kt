@@ -1,8 +1,8 @@
 package dev.omalauncher.pp.widgets.runtime
 
 import dev.omalauncher.pp.linux.ShellResult
-import dev.omalauncher.pp.ui.EmbeddedBrowser
-import dev.omalauncher.pp.ui.home.EmbeddedTerminal
+import dev.omalauncher.pp.widgets.render.EmbeddedBrowser
+import dev.omalauncher.pp.widgets.render.EmbeddedTerminal
 import dev.omalauncher.pp.widgets.lang.Compiler
 import dev.omalauncher.pp.widgets.lang.Program
 import dev.omalauncher.pp.widgets.lang.Value
@@ -44,10 +44,10 @@ class WidgetInstanceBrowserTest {
 
         override suspend fun stream(
             command: String,
-            onLine: (String) -> Unit,
+            onLine: suspend (String) -> Unit,
         ) = error("no stream")
 
-        override fun android(name: String): Value = error("no android")
+        override suspend fun android(name: String): Value = error("no android")
 
         override fun act(
             name: String,
@@ -115,7 +115,7 @@ class WidgetInstanceBrowserTest {
         val a = Any()
 
         val page = w.browser(a, "https://a.example", false, 1.0)
-        w.stop()
+        w.stop().invoke()
         assertNotSame(page, w.browser(a, "https://a.example", false, 1.0))
         assertTrue(errors.isEmpty())
     }

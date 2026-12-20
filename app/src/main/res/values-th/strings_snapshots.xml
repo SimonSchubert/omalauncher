@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="snapshots_title">สแนปชอต</string>
+    <string name="snapshots_row_none">ยังไม่มี · ย้อนการอัปเดตที่ทำให้บางอย่างเสีย</string>
+    <plurals name="snapshots_row">
+        <item quantity="one">%d สแนปชอตที่ย้อนกลับได้</item>
+        <item quantity="other">%d สแนปชอตที่ย้อนกลับได้</item>
+    </plurals>
+    <string name="snapshots_body">สแนปชอตจะเก็บระบบ Linux ไว้ตามสภาพปัจจุบัน ทั้งแพ็กเกจและทุกอย่างใน /etc, /usr, /var และ /opt การกู้คืนสแนปชอตจะย้อนการอัปเดตที่ทำให้บางอย่างเสีย ส่วน /root และ /home ซึ่งเป็นไฟล์ของคุณเองจะยังเหมือนเดิม เว้นแต่คุณจะเลือกเป็นอย่างอื่น สแนปชอตใช้ส่วนที่ไม่เปลี่ยนแปลงร่วมกัน สแนปชอตหลังการอัปเดตจึงใช้พื้นที่เท่ากับส่วนที่เปลี่ยนไปเท่านั้น</string>
+    <string name="snapshots_storage">ว่าง %1$s · สแนปชอตใช้ %2$s</string>
+    <string name="snapshots_take">สร้างสแนปชอตเลย</string>
+    <string name="snapshots_low_space">พื้นที่เก็บข้อมูลเหลือน้อย: จะข้ามสแนปชอตก่อนอัปเดตเมื่อพื้นที่ไม่พอ</string>
+    <string name="snapshots_list">สแนปชอต</string>
+    <string name="snapshots_none">ยังไม่มี</string>
+    <string name="snapshots_options">ตัวเลือก</string>
+    <string name="snapshots_option_before_update">ก่อนอัปเดต</string>
+    <string name="snapshots_option_on">สร้างสแนปชอต</string>
+    <string name="snapshots_option_off">ไม่สร้าง</string>
+    <string name="snapshots_option_keep">เก็บไว้</string>
+    <string name="snapshots_option_keep_hint">รายการล่าสุด สแนปชอตถัดไปจะลบรายการที่เก่ากว่า</string>
+    <string name="snapshots_option_home">/root, /home</string>
+    <string name="snapshots_option_home_in">อยู่ในสแนปชอต</string>
+    <string name="snapshots_option_home_out">ไม่รวม</string>
+    <string name="snapshots_reason_update">ก่อนการอัปเดต</string>
+    <string name="snapshots_reason_manual">สร้างด้วยตนเอง</string>
+    <string name="snapshots_details">%1$s · ส่วนของตัวเอง %2$s · ระบบ %3$s</string>
+    <string name="snapshots_restore">กู้คืน</string>
+    <string name="snapshots_delete">ลบ</string>
+    <string name="snapshots_restore_ask">ย้อน Linux กลับไปยังสแนปชอตนี้ไหม</string>
+    <string name="snapshots_restore_body">Linux จะปิดระบบ กลับไปเป็นเหมือนตอนนั้น แล้วเริ่มใหม่: แพ็กเกจที่ติดตั้งหรืออัปเดตหลังจากนั้นจะย้อนกลับด้วย /root และ /home จะยังเหมือนเดิม</string>
+    <string name="snapshots_restore_body_home">Linux จะปิดระบบ กลับไปเป็นเหมือนตอนนั้น แล้วเริ่มใหม่: แพ็กเกจที่ติดตั้งหรืออัปเดตหลังจากนั้นจะย้อนกลับด้วย รวมทั้ง /root และ /home ไฟล์ที่เปลี่ยนในนั้นหลังจากนั้นจะหายไป</string>
+    <string name="snapshots_restore_home">/root, /home</string>
+    <string name="snapshots_restore_home_keep">เก็บไว้</string>
+    <string name="snapshots_restore_home_back">ย้อนกลับ</string>
+    <string name="snapshots_delete_ask">ลบสแนปชอตนี้ไหม</string>
+    <string name="snapshots_job_taking">กำลังสร้างสแนปชอต</string>
+    <string name="snapshots_job_restoring">กำลังกู้คืนสแนปชอต</string>
+    <string name="snapshots_step_scanning">กำลังอ่านระบบ…</string>
+    <string name="snapshots_step_storing">จัดเก็บแล้ว %1$s จาก %2$s</string>
+    <string name="snapshots_step_saving">กำลังบันทึก…</string>
+    <string name="snapshots_step_unpacking">%1$d จาก %2$d ไฟล์</string>
+    <string name="snapshots_step_swapping">กำลังวางเข้าที่…</string>
+    <string name="snapshots_no_room">ไม่ได้สร้างสแนปชอต: ต้องมีพื้นที่ว่าง %1$s แต่มีอยู่ %2$s</string>
+    <string name="snapshots_no_room_restore">พื้นที่ไม่พอสำหรับกู้คืน: ต้องมีพื้นที่ว่าง %1$s แต่มีอยู่ %2$s</string>
+    <string name="snapshots_ran_out">พื้นที่เก็บข้อมูลเหลือน้อย สแนปชอตจึงหยุด</string>
+    <string name="snapshots_gone">สแนปชอตนี้ไม่มีแล้ว</string>
+    <string name="snapshots_damaged">ไฟล์สแนปชอตเสียหาย (%1$s) ไม่มีการเปลี่ยนแปลงใด</string>
+</resources>

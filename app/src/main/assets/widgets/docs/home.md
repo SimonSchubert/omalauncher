@@ -33,7 +33,8 @@ tiles = [
   left of page 1).
 - `x` and `y` count cells from the top left; `w` and `h` are a widget's size.
   Apps and folders are one cell. A tile off the grid or on top of one before it
-  takes the first free spot instead.
+  takes the first free spot instead. How many rows fit depends on the phone: `owl-check <a widget on home>`
+  says the grid, as `on a grid of 6x11` (columns x rows).
 - A widget tile can have its own look: `opacity` from 0 (clear, only what it
   draws shows) to 1 (solid) in place of the style's `widgets.opacity`, and
   `border = false` for no outline (the one in use still shows the focus outline).
@@ -41,7 +42,7 @@ tiles = [
   on the wallpaper. The MCP tool `set_widget_look` changes them for one widget.
 - `app` is an Android package (`"org.mozilla.firefox"`), an activity with its
   profile when there's more than one (`"com.android.chrome/.Main@10"`),
-  `"linux:<desktop id>"`, `"owl:<file>"` for an owl app, or `"shortcut:<id>"` for an app's shortcut pinned
+  `"linux:<desktop id>"`, `"owl:<file>"` for an owl app, `"launcher:store"` for the app store, or `"shortcut:<id>"` for an app's shortcut pinned
   from its long-press menu (leave those as they are: only the launcher knows the id). Adding one pins it;
   removing it takes it off home (it stays installed). The private space's apps
   can't go on home, which shows while the space is locked too.

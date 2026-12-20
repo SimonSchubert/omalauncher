@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="linux_notifications_channel">Linux-appok</string>
+    <string name="linux_notifications_channel_urgent">Linux-appok: sürgős</string>
+    <string name="linux_notifications_channel_quiet">Linux-appok: alacsony prioritás</string>
+    <string name="linux_step_dbus">D-Bus telepítése</string>
+</resources>

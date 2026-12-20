@@ -4,8 +4,6 @@ import android.content.Context
 import androidx.annotation.MainThread
 import dev.omalauncher.pp.linux.TerminalText
 import dev.omalauncher.pp.storage.LauncherData
-import dev.omalauncher.pp.ui.Corners
-import dev.omalauncher.pp.ui.LauncherStyle
 import dev.omalauncher.pp.upgrade.Managed
 import dev.omalauncher.pp.upgrade.Policy
 import dev.omalauncher.pp.upgrade.SyncedFile
@@ -54,6 +52,8 @@ class StyleStore(
     }
 
     fun report(problem: String) = synced.report(problem)
+
+    fun solved(problems: List<String>) = synced.drop { it in problems }
 
     fun managed(): List<Managed> = listOf(Managed.text(File(dir, DEFAULTS), Policy.Owned) { StyleFile.defaultsText() })
 

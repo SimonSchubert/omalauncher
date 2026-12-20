@@ -20,6 +20,8 @@ import java.io.File
 import java.nio.file.Files
 import java.nio.file.LinkOption
 
+internal const val AGENT_ENTRY = "agent-"
+
 /**
  * A coding agent CLI, installed the way Omarchy's omarchy-default-agent does it: via mise, or with its
  * [own] installer when mise has no package for it.
@@ -317,7 +319,7 @@ class AgentStore(
 
     fun managed(): List<Managed> =
         installed.map { agent ->
-            Managed.text(File(proot.applications, "agent-${agent.bin}.desktop"), Policy.Owned) {
+            Managed.text(File(proot.applications, "$AGENT_ENTRY${agent.bin}.desktop"), Policy.Owned) {
                 "[Desktop Entry]\nType=Application\nName=${agent.name}\nTerminal=true\nExec=${agent.command}\nIcon=${bundledIcon("agent-${agent.bin}")}\n"
             }
         } + codexConfig()

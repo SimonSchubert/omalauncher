@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="owl_data_allow_location">若要顯示你的位置，請在權限中允許位置資訊</string>
+    <string name="owl_data_allow_steps">若要計算步數，請在權限中允許體能活動</string>
+</resources>

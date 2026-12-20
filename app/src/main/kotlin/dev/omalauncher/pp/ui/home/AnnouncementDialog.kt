@@ -37,7 +37,7 @@ import dev.omalauncher.pp.system.openUrl
 import dev.omalauncher.pp.ui.BracketAction
 import dev.omalauncher.pp.ui.DialogFrame
 import dev.omalauncher.pp.ui.Mono
-import dev.omalauncher.pp.ui.Palette
+import dev.omalauncher.pp.theme.Palette
 import dev.omalauncher.pp.ui.TextSize
 
 @OptIn(ExperimentalLayoutApi::class)

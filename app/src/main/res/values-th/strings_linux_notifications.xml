@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="linux_notifications_channel">แอป Linux</string>
+    <string name="linux_notifications_channel_urgent">แอป Linux: ด่วน</string>
+    <string name="linux_notifications_channel_quiet">แอป Linux: ลำดับความสำคัญต่ำ</string>
+    <string name="linux_step_dbus">กำลังติดตั้ง D-Bus</string>
+</resources>

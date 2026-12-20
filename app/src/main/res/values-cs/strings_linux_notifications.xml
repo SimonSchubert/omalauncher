@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="linux_notifications_channel">Linuxové aplikace</string>
+    <string name="linux_notifications_channel_urgent">Linuxové aplikace: naléhavé</string>
+    <string name="linux_notifications_channel_quiet">Linuxové aplikace: nízká priorita</string>
+    <string name="linux_step_dbus">Instalace D-Bus</string>
+</resources>

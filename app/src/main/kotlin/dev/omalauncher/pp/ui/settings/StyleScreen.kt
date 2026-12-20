@@ -1,9 +1,7 @@
 package dev.omalauncher.pp.ui.settings
 
-import androidx.activity.compose.rememberLauncherForActivityResult
+import dev.omalauncher.pp.ui.LocalPanelScrollEnd
 import androidx.annotation.StringRes
-import androidx.activity.result.PickVisualMediaRequest
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -42,18 +40,20 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.BasicText
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.focus.FocusRequester
@@ -64,7 +64,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalResources
@@ -112,32 +111,33 @@ import dev.omalauncher.pp.ui.BelowAnchorStart
 import dev.omalauncher.pp.ui.BracketAction
 import dev.omalauncher.pp.ui.ChoicePopup
 import dev.omalauncher.pp.ui.ConfirmDialog
-import dev.omalauncher.pp.ui.Corners
+import dev.omalauncher.pp.theme.Corners
 import dev.omalauncher.pp.ui.EdgeGap
 import dev.omalauncher.pp.ui.Glyph
 import dev.omalauncher.pp.ui.HomeGap
-import dev.omalauncher.pp.ui.LauncherStyle
+import dev.omalauncher.pp.theme.LauncherStyle
 import dev.omalauncher.pp.ui.LeftToRight
+import dev.omalauncher.pp.ui.LocalTileOpacity
 import dev.omalauncher.pp.ui.TextAlignEnd
 import dev.omalauncher.pp.ui.Mono
 import dev.omalauncher.pp.ui.OverlayPanel
-import dev.omalauncher.pp.ui.Palette
+import dev.omalauncher.pp.theme.Palette
 import dev.omalauncher.pp.ui.PanelPadding
 import dev.omalauncher.pp.ui.Symbol
 import dev.omalauncher.pp.ui.TextDialog
 import dev.omalauncher.pp.ui.TextSize
 import dev.omalauncher.pp.ui.bleed
-import dev.omalauncher.pp.ui.decodeSampled
+import dev.omalauncher.pp.graphics.Thumbnails
 import dev.omalauncher.pp.ui.frame
-import dev.omalauncher.pp.ui.hexColor
+import dev.omalauncher.pp.theme.hexColor
 import dev.omalauncher.pp.ui.home.IconBadge
 import dev.omalauncher.pp.ui.terminal.AsciiArt
 import dev.omalauncher.pp.ui.terminal.SplashLoop
 import dev.omalauncher.pp.ui.terminal.SplashThumbnail
 import dev.omalauncher.pp.ui.home.TileLabel
-import dev.omalauncher.pp.ui.home.familiarApps
-import dev.omalauncher.pp.ui.home.icons
-import dev.omalauncher.pp.ui.home.initials
+import dev.omalauncher.pp.apps.familiarApps
+import dev.omalauncher.pp.apps.icons
+import dev.omalauncher.pp.apps.initials
 import dev.omalauncher.pp.ui.home.showsLabel
 import dev.omalauncher.pp.ui.home.tileFrame
 import dev.omalauncher.pp.ui.home.tileIconSize
@@ -160,70 +160,80 @@ fun StyleScreen(
     var installOpen by remember { mutableStateOf(false) }
     var removing by remember { mutableStateOf<OmarchyTheme?>(null) }
     val linux by runtime.bootstrap.state.collectAsState()
-    OverlayPanel(stringResource(R.string.style_title), onDismiss) {
-        Column(Modifier.verticalScroll(rememberScrollState())) {
-            ThemeSection(
-                store,
-                onBrowse = onBrowse,
-                onInstall = {
-                    store.clearInstallError()
-                    installOpen = true
-                },
-                onRemove = { removing = it },
-            )
-            store.current?.let { BackgroundSection(store, it) }
-            Heading(R.string.style_home_screen)
-            val style = runtime.style
-            Flag(R.string.style_icons, R.string.style_monochrome, R.string.style_colored, style, Style.MONOCHROME_ICONS)
-            Flag(R.string.style_home_apps, R.string.style_boxed, R.string.style_icon_only, style, Style.APP_TILES)
-            Flag(R.string.style_recent_apps, R.string.style_shown, R.string.style_hidden, style, Style.RECENT_APPS)
-            if (style.style[Style.RECENT_APPS]) BarFileOption(runtime, onAgent, STRIP_TEXTS)
-            Flag(R.string.style_empty_page_left, R.string.style_shown, R.string.style_hidden, style, Style.EMPTY_PAGE_LEFT)
-            Flag(R.string.style_empty_page_right, R.string.style_shown, R.string.style_hidden, style, Style.EMPTY_PAGE_RIGHT)
-            Flag(R.string.style_parallax, R.string.style_on, R.string.style_off, style, Style.PARALLAX)
-            Flag(R.string.style_app_animation, R.string.style_on, R.string.style_off, style, Style.APP_ANIMATION)
-            CountOption(R.string.style_columns, Style.COLUMNS, style)
-            Flag(R.string.style_pages, R.string.style_pages_one, R.string.style_pages_auto, style, Style.FORCE_SINGLE_PAGE)
-            Flag(R.string.style_cover_screen, R.string.style_cover_upright, R.string.style_cover_turned, style, Style.COVER_SCREEN)
-            Flag(R.string.style_unfolded, R.string.style_unfolded_own, R.string.style_unfolded_pages, style, Style.UNFOLDED_LAYOUT)
-            if (style.style[Style.UNFOLDED_LAYOUT]) CountOption(R.string.style_unfolded_columns, Style.UNFOLDED_COLUMNS, style)
-            NumberOption(R.string.style_corners, Corners.entries.map { it.label to it.scale.toDouble() }, Style.CORNER_SCALE, style)
-            HomePreview(runtime)
-            // This fork's icon settings (style.toml's [icons], from Omalauncher+).
-            IconOptions(runtime, style)
-            // Like Hyprland's gaps_in, gaps_out and border_size; the colors are in style.toml.
-            Heading(R.string.style_widgets)
-            Stepper(R.string.style_gaps_in, style, Style.GAPS_IN)
-            Stepper(R.string.style_gaps_out, style, Style.GAPS_OUT)
-            Stepper(R.string.style_border_width, style, Style.TILE_BORDER_WIDTH)
-            NumberSlider(R.string.style_opacity, style, Style.TILE_OPACITY)
-            Flag(R.string.style_frosted_glass, R.string.style_on, R.string.style_off, style, Style.TILE_FROST)
-            WidgetPreview()
-            Heading(R.string.style_screens)
-            Stepper(R.string.style_gaps_out, style, Style.SCREEN_GAPS_OUT)
-            Stepper(R.string.style_border_width, style, Style.SCREEN_BORDER_WIDTH)
-            // keybar.owl reads these as gapsOut and borderWidth.
-            Heading(R.string.style_keybar)
-            BarFileOption(runtime, onAgent, KEYBAR_TEXTS)
-            Stepper(R.string.style_gaps_out, style, Style.KEYBAR_GAPS_OUT)
-            Stepper(R.string.style_border_width, style, Style.KEYBAR_BORDER_WIDTH)
-            Heading(R.string.style_system_bars)
-            Flag(R.string.style_status_bar, R.string.style_shown, R.string.style_hidden, style, Style.STATUS_BAR_SHOWN)
-            Flag(R.string.style_bars_background, R.string.style_shown, R.string.style_hidden, style, Style.STATUS_BAR.framed, Style.NAVIGATION_BAR.framed)
-            Stepper(R.string.style_border_width, style, Style.STATUS_BAR.borderWidth, Style.NAVIGATION_BAR.borderWidth)
-            if (linux == LinuxState.Installed) {
-                Heading(R.string.style_launcher_widgets)
-                val fonts = listOf(Style.SYSTEM_FONT) + runtime.terminalFont.families
-                val systemFont = stringResource(R.string.style_system_font)
-                FontOption(fonts, style.style[Style.FONT], label = { if (it == Style.SYSTEM_FONT) systemFont else it }) { family ->
-                    style.update { it.with(Style.FONT, family) }
-                }
-                TerminalSection(runtime.terminalFont, runtime.launcherFont, style, runtime.agents.default?.name)
-                BasicText(
-                    stringResource(R.string.style_more_settings, "~/${StyleStore.GUEST_DIR}/defaults.toml"),
-                    Modifier.padding(top = 20.dp),
-                    style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small),
+    OverlayPanel(stringResource(R.string.style_title), onDismiss, scrollsUnderBars = true) {
+        val style = runtime.style
+        val draggedOpacity = remember { mutableStateOf<Double?>(null) }
+        LazyColumn(contentPadding = LocalPanelScrollEnd.current) {
+            item {
+                ThemeSection(
+                    store,
+                    onBrowse = onBrowse,
+                    onInstall = {
+                        store.clearInstallError()
+                        installOpen = true
+                    },
+                    onRemove = { removing = it },
                 )
+            }
+            store.current?.let { theme -> item { WallpaperSection(runtime, theme, onAgent) } }
+            item { Heading(R.string.style_home_screen) }
+            item { Flag(R.string.style_icons, R.string.style_monochrome, R.string.style_colored, style, Style.MONOCHROME_ICONS) }
+            item { ChoiceOption(R.string.style_launcher_icons, listOf(R.string.style_icons_smooth to Style.SMOOTH_ICONS, R.string.style_icons_pixel to Style.PIXEL_ICONS), Style.ICON_STYLE, style) }
+            item { Flag(R.string.style_home_apps, R.string.style_boxed, R.string.style_icon_only, style, Style.APP_TILES) }
+            item { Flag(R.string.style_recent_apps, R.string.style_shown, R.string.style_hidden, style, Style.RECENT_APPS) }
+            if (style.style[Style.RECENT_APPS]) item { BarFileOption(runtime, onAgent, STRIP_TEXTS) }
+            item { Flag(R.string.style_empty_page_left, R.string.style_shown, R.string.style_hidden, style, Style.EMPTY_PAGE_LEFT) }
+            item { Flag(R.string.style_empty_page_right, R.string.style_shown, R.string.style_hidden, style, Style.EMPTY_PAGE_RIGHT) }
+            item { Flag(R.string.style_parallax, R.string.style_on, R.string.style_off, style, Style.PARALLAX) }
+            item { ChoiceOption(R.string.style_page_turn, listOf(R.string.style_page_turn_flat to "flat", R.string.style_page_turn_curl to "curl"), Style.PAGE_TURN, style) }
+            item { Flag(R.string.style_app_animation, R.string.style_on, R.string.style_off, style, Style.APP_ANIMATION) }
+            item { CountOption(R.string.style_columns, Style.COLUMNS, style) }
+            item { Flag(R.string.style_pages, R.string.style_pages_one, R.string.style_pages_auto, style, Style.FORCE_SINGLE_PAGE) }
+            item { Flag(R.string.style_cover_screen, R.string.style_cover_upright, R.string.style_cover_turned, style, Style.COVER_SCREEN) }
+            item { Flag(R.string.style_unfolded, R.string.style_unfolded_own, R.string.style_unfolded_pages, style, Style.UNFOLDED_LAYOUT) }
+            if (style.style[Style.UNFOLDED_LAYOUT]) item { CountOption(R.string.style_unfolded_columns, Style.UNFOLDED_COLUMNS, style) }
+            item { NumberOption(R.string.style_corners, Corners.entries.map { it.label to it.scale.toDouble() }, Style.CORNER_SCALE, style) }
+            item { HomePreview(runtime, draggedOpacity.value) }
+            // This fork's icon settings (style.toml's [icons], from Omalauncher+).
+            item { IconOptions(runtime, style) }
+            // Like Hyprland's gaps_in, gaps_out and border_size; the colors are in style.toml.
+            item { Heading(R.string.style_widgets) }
+            item { Stepper(R.string.style_gaps_in, style, Style.GAPS_IN) }
+            item { Stepper(R.string.style_gaps_out, style, Style.GAPS_OUT) }
+            item { Stepper(R.string.style_border_width, style, Style.TILE_BORDER_WIDTH) }
+            item { NumberSlider(R.string.style_opacity, style, Style.TILE_OPACITY, draggedOpacity) }
+            item { Flag(R.string.style_frosted_glass, R.string.style_on, R.string.style_off, style, Style.TILE_FROST) }
+            item { WidgetPreview(draggedOpacity.value) }
+            item { Heading(R.string.style_screens) }
+            item { Flag(R.string.style_screens_frame, R.string.style_screens_wrap, R.string.style_screens_inset, style, Style.SCREEN_WRAP) }
+            if (!style.style[Style.SCREEN_WRAP]) item { Stepper(R.string.style_gaps_out, style, Style.SCREEN_GAPS_OUT) }
+            item { Stepper(R.string.style_border_width, style, Style.SCREEN_BORDER_WIDTH) }
+            // keybar.owl reads these as gapsOut and borderWidth.
+            item { Heading(R.string.style_keybar) }
+            item { BarFileOption(runtime, onAgent, KEYBAR_TEXTS) }
+            item { Stepper(R.string.style_gaps_out, style, Style.KEYBAR_GAPS_OUT) }
+            item { Stepper(R.string.style_border_width, style, Style.KEYBAR_BORDER_WIDTH) }
+            item { Heading(R.string.style_system_bars) }
+            item { Flag(R.string.style_status_bar, R.string.style_shown, R.string.style_hidden, style, Style.STATUS_BAR_SHOWN) }
+            item { Flag(R.string.style_bars_background, R.string.style_shown, R.string.style_hidden, style, Style.STATUS_BAR.framed, Style.NAVIGATION_BAR.framed) }
+            item { Stepper(R.string.style_border_width, style, Style.STATUS_BAR.borderWidth, Style.NAVIGATION_BAR.borderWidth) }
+            if (linux == LinuxState.Installed) {
+                item { Heading(R.string.style_launcher_widgets) }
+                item {
+                    val fonts = listOf(Style.SYSTEM_FONT) + runtime.terminalFont.families
+                    val systemFont = stringResource(R.string.style_system_font)
+                    FontOption(fonts, style.style[Style.FONT], label = { if (it == Style.SYSTEM_FONT) systemFont else it }) { family ->
+                        style.update { it.with(Style.FONT, family) }
+                    }
+                }
+                item { TerminalSection(runtime.terminalFont, runtime.launcherFont, style, runtime.agents.default?.name) }
+                item {
+                    BasicText(
+                        stringResource(R.string.style_more_settings, "~/${StyleStore.GUEST_DIR}/defaults.toml"),
+                        Modifier.padding(top = 20.dp),
+                        style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small),
+                    )
+                }
             }
         }
         if (installOpen) {
@@ -402,77 +412,6 @@ private fun ThemeSection(
 }
 
 @Composable
-private fun BackgroundSection(
-    store: ThemeStore,
-    theme: OmarchyTheme,
-) {
-    val scope = rememberCoroutineScope()
-    val context = LocalContext.current
-    var removed by remember { mutableIntStateOf(0) }
-    val backgrounds = remember(theme, store.background, removed) { theme.backgrounds() }
-    var removing by remember { mutableStateOf<File?>(null) }
-    val pickImage = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
-        if (uri != null) scope.launch { store.addBackground(uri) }
-    }
-    Heading(R.string.style_background)
-    LazyRow(Modifier.bleed(PanelPadding), contentPadding = PaddingValues(horizontal = PanelPadding), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        items(backgrounds, key = { it.path }) { file ->
-            Thumbnail(
-                file,
-                selected = file == store.background,
-                modifier = Modifier.width(120.dp).aspectRatio(16f / 10f),
-                onClick = { scope.launch { store.setBackground(file) } },
-                onLongClick = if (theme.isExtraBackground(file)) ({ removing = file }) else null,
-            )
-        }
-        item(key = "add") {
-            Box(
-                Modifier
-                    .width(120.dp)
-                    .aspectRatio(16f / 10f)
-                    .frame(2.dp, Palette.border, Palette.surface, radius = 12.dp)
-                    .clickable { pickImage.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
-                contentAlignment = Alignment.Center,
-            ) {
-                BasicText("[ ${stringResource(R.string.style_add_image)} ]", style = Mono.copy(color = Palette.accent))
-            }
-        }
-    }
-    Row(
-        Modifier
-            .fillMaxWidth()
-            // Some phones (Android Go) have no live wallpaper picker.
-            .clickable(enabled = !store.liveWallpaperActive) { runCatching { context.startActivity(store.liveWallpaperIntent()) } }
-            .padding(vertical = 8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        if (store.liveWallpaperActive) {
-            // SystemUI defers live-wallpaper color changes until the screen turns off.
-            BasicText(
-                stringResource(R.string.style_wallpaper_active),
-                style = Mono.copy(color = Palette.green),
-            )
-        } else {
-            BasicText("[ ${stringResource(R.string.style_wallpaper_use)} ]", style = Mono.copy(color = Palette.accent))
-        }
-    }
-    removing?.let { file ->
-        ConfirmDialog(
-            stringResource(R.string.style_remove_background_title),
-            stringResource(R.string.style_remove_deleted),
-            stringResource(R.string.style_remove),
-            onDismiss = { removing = null },
-        ) {
-            removing = null
-            scope.launch {
-                store.removeBackground(file)
-                removed++
-            }
-        }
-    }
-}
-
-@Composable
 private fun TerminalSection(
     font: TerminalFont,
     launcherFont: LauncherFont,
@@ -592,12 +531,15 @@ private fun TerminalPreview(
 }
 
 @Composable
-private fun HomePreview(runtime: Runtime) {
+private fun HomePreview(
+    runtime: Runtime,
+    opacity: Double?,
+) {
     val columns = runtime.style.style[Style.COLUMNS]
-    val apps = familiarApps(runtime, columns + 4)
+    val apps by remember(columns) { derivedStateOf { familiarApps(runtime, columns + 4) } }
     val mono = LauncherStyle.monochromeIcons
     val bare = LauncherStyle.bareAppIcons
-    PreviewScreen {
+    PreviewScreen(opacity) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(HomeGap)) {
             for (i in 0 until columns) {
                 val app = apps.getOrNull(i)
@@ -667,8 +609,8 @@ private fun PreviewIcon(
 }
 
 @Composable
-private fun WidgetPreview() {
-    PreviewScreen {
+private fun WidgetPreview(opacity: Double?) {
+    PreviewScreen(opacity) {
         Box(Modifier.fillMaxWidth().height(40.dp).tile())
         Row(Modifier.fillMaxWidth().height(40.dp), horizontalArrangement = Arrangement.spacedBy(HomeGap)) {
             Box(Modifier.weight(1f).fillMaxHeight().tile())
@@ -678,18 +620,23 @@ private fun WidgetPreview() {
 }
 
 @Composable
-private fun PreviewScreen(content: @Composable ColumnScope.() -> Unit) {
+private fun PreviewScreen(
+    opacity: Double?,
+    content: @Composable ColumnScope.() -> Unit,
+) {
     Row(Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 4.dp)) {
         OptionLabel(stringResource(R.string.style_preview))
-        Column(
-            Modifier
-                .weight(1f)
-                .clip(LauncherStyle.shape(12.dp))
-                .background(Palette.surface)
-                .padding(EdgeGap),
-            verticalArrangement = Arrangement.spacedBy(HomeGap),
-            content = content,
-        )
+        CompositionLocalProvider(LocalTileOpacity provides opacity) {
+            Column(
+                Modifier
+                    .weight(1f)
+                    .clip(LauncherStyle.shape(12.dp))
+                    .background(Palette.surface)
+                    .padding(EdgeGap),
+                verticalArrangement = Arrangement.spacedBy(HomeGap),
+                content = content,
+            )
+        }
     }
 }
 
@@ -861,16 +808,21 @@ private fun NumberSlider(
     @StringRes label: Int,
     style: StyleStore,
     setting: Setting.Number,
+    dragged: MutableState<Double?>,
 ) {
-    val value = style.style[setting]
+    val value = dragged.value ?: style.style[setting]
     val range = setting.range
-    fun set(
+    fun at(
         x: Float,
         width: Int,
-    ) {
+    ): Double {
         val f = (x / width.coerceAtLeast(1)).coerceIn(0f, 1f)
-        val v = Math.round((range.start + f * (range.endInclusive - range.start)) * 100) / 100.0
-        style.update { it.with(setting, v) }
+        return Math.round((range.start + f * (range.endInclusive - range.start)) * 100) / 100.0
+    }
+
+    fun drop() {
+        dragged.value?.let { v -> style.update { it.with(setting, v) } }
+        dragged.value = null
     }
     val accent = Palette.accent
     val track = Palette.surface
@@ -886,11 +838,16 @@ private fun NumberSlider(
                     if (v == value) return@keyStepped false
                     style.update { it.with(setting, v) }
                     true
-                }.pointerInput(setting) { detectTapGestures { set(it.x, size.width) } }
+                }.pointerInput(setting) {
+                    detectTapGestures { tap ->
+                        val v = at(tap.x, size.width)
+                        style.update { it.with(setting, v) }
+                    }
+                }
                 .pointerInput(setting) {
-                    detectHorizontalDragGestures { change, _ ->
+                    detectHorizontalDragGestures(onDragEnd = ::drop, onDragCancel = ::drop) { change, _ ->
                         change.consume()
-                        set(change.position.x, size.width)
+                        dragged.value = at(change.position.x, size.width)
                     }
                 }.drawBehind {
                     val f = ((value - range.start) / (range.endInclusive - range.start)).toFloat().coerceIn(0f, 1f)
@@ -927,6 +884,19 @@ internal fun Flag(
 }
 
 @Composable
+private fun ChoiceOption(
+    @StringRes label: Int,
+    presets: List<Pair<Int, String>>,
+    setting: Setting.Choice,
+    style: StyleStore,
+) {
+    val value = style.style[setting]
+    StyleOption(label, presets.map { stringResource(it.first) }, presets.indexOfFirst { it.second == value }, value) { i ->
+        style.update { it.with(setting, presets[i].second) }
+    }
+}
+
+@Composable
 internal fun NumberOption(
     @StringRes label: Int,
     presets: List<Pair<Int, Double>>,
@@ -960,24 +930,33 @@ internal fun StyleOption(
 ) {
     Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
         OptionLabel(stringResource(label))
-        Box(Modifier.horizontalScroll(rememberScrollState())) {
-            Row(Modifier.frame(1.dp, Palette.border, radius = 12.dp)) {
-                options.forEachIndexed { i, option ->
-                    val active = i == selected
-                    BasicText(
-                        option,
-                        Modifier
-                            .background(if (active) Palette.accent else Color.Transparent)
-                            .clickable { onSelect(i) }
-                            .padding(horizontal = 14.dp, vertical = 8.dp),
-                        style = Mono.copy(color = if (active) Palette.background else Palette.foreground),
-                        softWrap = false,
-                    )
-                }
+        Segments(options, selected, onSelect)
+    }
+    if (selected < 0 && custom != null) OptionHint(stringResource(R.string.style_custom, custom), Modifier.padding(bottom = 4.dp))
+}
+
+@Composable
+internal fun Segments(
+    options: List<String>,
+    selected: Int,
+    onSelect: (Int) -> Unit,
+) {
+    Box(Modifier.horizontalScroll(rememberScrollState())) {
+        Row(Modifier.frame(1.dp, Palette.border, radius = 12.dp)) {
+            options.forEachIndexed { i, option ->
+                val active = i == selected
+                BasicText(
+                    option,
+                    Modifier
+                        .background(if (active) Palette.accent else Color.Transparent)
+                        .clickable { onSelect(i) }
+                        .padding(horizontal = 14.dp, vertical = 8.dp),
+                    style = Mono.copy(color = if (active) Palette.background else Palette.foreground),
+                    softWrap = false,
+                )
             }
         }
     }
-    if (selected < 0 && custom != null) OptionHint(stringResource(R.string.style_custom, custom), Modifier.padding(bottom = 4.dp))
 }
 
 @Composable
@@ -1026,7 +1005,7 @@ private fun ThemeCard(
 }
 
 @Composable
-private fun Thumbnail(
+internal fun Thumbnail(
     file: File,
     selected: Boolean,
     modifier: Modifier,
@@ -1034,9 +1013,6 @@ private fun Thumbnail(
     onLongClick: (() -> Unit)? = null,
 ) {
     val haptics = LocalHapticFeedback.current
-    val image by produceState<ImageBitmap?>(null, file) {
-        value = withContext(Dispatchers.IO) { decodeSampled(file, 480, 0)?.asImageBitmap() }
-    }
     Box(
         modifier
             .frame(2.dp, if (selected) Palette.accent else Color.Transparent, Palette.surface, radius = 12.dp)
@@ -1057,8 +1033,19 @@ private fun Thumbnail(
                 },
             ),
     ) {
-        image?.let { Image(it, null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop) }
+        FileImage(file, Modifier.fillMaxSize())
     }
+}
+
+@Composable
+internal fun FileImage(
+    file: File,
+    modifier: Modifier,
+) {
+    val image by produceState(Thumbnails.cached(file.path, 480), file) {
+        value = withContext(Dispatchers.IO) { Thumbnails.load(file.path, file, 480) }
+    }
+    image?.let { Image(it, null, modifier, contentScale = ContentScale.Crop) }
 }
 
 private fun String?.toColor(): Color = hexColor(this) ?: Color.Gray

@@ -71,7 +71,7 @@ class WidgetInstanceHttpTest {
         try {
             body(w, slot, seen)
         } finally {
-            w.stop()
+            w.stop().invoke()
             scope.cancel()
         }
     }

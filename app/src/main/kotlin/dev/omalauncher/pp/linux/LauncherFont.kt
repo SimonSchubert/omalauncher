@@ -10,7 +10,7 @@ import androidx.compose.ui.text.font.FontFamily
 import dev.omalauncher.pp.R
 import dev.omalauncher.pp.theme.Style
 import dev.omalauncher.pp.theme.StyleStore
-import dev.omalauncher.pp.ui.LauncherStyle
+import dev.omalauncher.pp.theme.LauncherStyle
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File

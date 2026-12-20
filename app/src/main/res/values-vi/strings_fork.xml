@@ -45,12 +45,6 @@
     <string name="fork_style_home_labels">tên trên màn hình chính</string>
     <string name="fork_style_drawer_labels">tên trong danh sách ứng dụng</string>
     <string name="fork_style_icons_monochrome">biểu tượng đơn sắc đang bật: gói, hình dạng, thang xám và phủ màu sẽ hiện khi biểu tượng có màu</string>
-    <string name="fork_settings_backup">sao lưu</string>
-    <string name="fork_settings_backup_subtitle">xuất hoặc nhập màn hình chính, tiện ích và giao diện</string>
-    <string name="fork_backup_export">xuất ra tệp</string>
-    <string name="fork_backup_import">nhập từ tệp</string>
-    <string name="fork_backup_exported">đã lưu bản sao lưu</string>
-    <string name="fork_backup_export_failed">không lưu được bản sao lưu: %1$s</string>
     <string name="fork_backup_import_title">nhập bản sao lưu này?</string>
     <string name="fork_backup_import_message">Màn hình chính, giao diện, tiện ích, tiện ích toàn màn hình, ứng dụng owl và chủ đề của bạn sẽ được thay bằng nội dung trong bản sao lưu, và launcher khởi động lại: ứng dụng Linux và terminal sẽ đóng. Tiện ích Android từ điện thoại khác quay lại dưới dạng ô để chạm và thêm lại, và phải nhập lại bí mật của tiện ích. Bản thân Linux không có trong bản sao lưu.</string>
     <string name="fork_backup_import_confirm">nhập</string>
@@ -58,4 +52,6 @@
     <string name="fork_backup_newer">bản sao lưu đó từ một OmaLauncher++ mới hơn: hãy cập nhật bản này trước</string>
     <string name="fork_backup_import_failed">không nhập được bản sao lưu: %1$s</string>
     <string name="fork_app_widget_restore">chạm để thêm lại</string>
+    <string name="fork_settings_older_backup">bản sao lưu cũ</string>
+    <string name="fork_settings_older_backup_subtitle">nhập tệp zip từ OmaLauncher++ 2.8 trở về trước</string>
 </resources>

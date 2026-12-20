@@ -80,11 +80,14 @@ class Steps(
         val today = LocalDate.now()
         val log = if (available) synchronized(this) { log() } else null
         val days = log?.last(today, DAYS_SHOWN) ?: (DAYS_SHOWN - 1 downTo 0).map { today.minusDays(it.toLong()).toString() to null }
+        val counted = log?.on(today.toString()) != null
         return Obj(
             mapOf(
                 "available" to bool(available),
                 "sensor" to bool(counter != null),
+                "granted" to bool(granted),
                 "today" to if (available) Num((log?.on(today.toString()) ?: 0L).toDouble()) else Null,
+                "since" to if (available && counted) Num(today.atStartOfDay(ZoneId.systemDefault()).toEpochSecond().toDouble()) else Null,
                 "days" to Lst(days.map { (d, n) -> Obj(mapOf("date" to Str(d), "steps" to (n?.let { Num(it.toDouble()) } ?: Null))) }),
             ),
         )

@@ -163,4 +163,14 @@
     <string name="voice_attach_failed">آن تصویر پیوست نشد</string>
     <!-- Takes a picture or pasted text off the message before it's sent. -->
     <string name="voice_detach">برداشتن</string>
+    <string name="screen_ask_title">اجازه می‌دهی یک عامل از %1$s استفاده کند؟</string>
+    <string name="screen_ask_detail">می‌خواهد آنجا ضربه بزند و تایپ کند. اجازه ۱۰ دقیقه اعتبار دارد و همیشه تا وقتی در تنظیمات خاموشش کنی</string>
+    <string name="screen_ask_no">نه</string>
+    <string name="screen_ask_allow">اجازه</string>
+    <string name="screen_ask_always">همیشه</string>
+    <string name="voice_home_bubble">حباب در صفحه اصلی</string>
+    <string name="voice_screen">صفحه</string>
+    <string name="voice_screen_on">عامل می‌تواند صفحه را ببیند و از آن استفاده کند</string>
+    <string name="voice_screen_off">عامل صفحه را نمی‌بیند</string>
+    <string name="voice_screen_why">android فقط از طریق سرویس دسترس‌پذیری به عامل اجازه دیدن صفحه را می‌دهد. سرویس omalauncher را در فهرستی که باز می‌شود روشن کنید: آن‌وقت عامل صفحه را می‌خواند و فقط در برنامه‌هایی که اجازه بدهید ضربه می‌زند و تایپ می‌کند. همین سرویس با دو ضربه صفحه را قفل می‌کند</string>
 </resources>

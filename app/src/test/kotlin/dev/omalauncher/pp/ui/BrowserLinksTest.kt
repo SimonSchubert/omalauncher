@@ -1,7 +1,7 @@
 package dev.omalauncher.pp.ui
 
-import dev.omalauncher.pp.ui.EmbeddedBrowser.Companion.linkGoes
-import dev.omalauncher.pp.ui.EmbeddedBrowser.LinkGoes
+import dev.omalauncher.pp.widgets.render.EmbeddedBrowser.Companion.linkGoes
+import dev.omalauncher.pp.widgets.render.EmbeddedBrowser.LinkGoes
 import org.junit.Assert.assertEquals
 import org.junit.Test
 

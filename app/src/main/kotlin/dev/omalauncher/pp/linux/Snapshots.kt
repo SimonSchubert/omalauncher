@@ -78,7 +78,7 @@ private const val WORKERS = 3
  * after an update only what the update changed. Deleting a snapshot deletes the contents no other one uses.
  *
  * It all lives in filesDir/snapshots, outside the rootfs and the directories proot binds into it, so tools in the
- * guest that walk the filesystem (du, find, pacman) never see it, and [dev.omalauncher.pp.Backup] doesn't take it.
+ * guest that walk the filesystem (du, find, pacman) never see it, and [dev.omalauncher.pp.backup.ZipBackup] doesn't take it.
  * [restore] unpacks a snapshot next to the rootfs and swaps the two by renaming, so the rootfs is the old one or the
  * restored one, never a mix; see [restoreSteps].
  */

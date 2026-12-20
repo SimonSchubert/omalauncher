@@ -1,5 +1,6 @@
 package dev.omalauncher.pp.ui.settings
 
+import dev.omalauncher.pp.SettingsPage
 import dev.omalauncher.pp.widgets.lang.OwlKind
 import dev.omalauncher.pp.widgets.checkSecretsCommand
 import dev.omalauncher.pp.widgets.publishWidgetCommand
@@ -21,7 +22,7 @@ import androidx.compose.ui.Modifier
 import dev.omalauncher.pp.Runtime
 import dev.omalauncher.pp.linux.LinuxState
 import dev.omalauncher.pp.ui.LocalPanelBack
-import dev.omalauncher.pp.ui.Palette
+import dev.omalauncher.pp.theme.Palette
 import dev.omalauncher.pp.ui.GesturesScreen
 import dev.omalauncher.pp.ui.home.PagesScreen
 import dev.omalauncher.pp.ui.store.ShareWidgetScreen
@@ -32,49 +33,7 @@ import dev.omalauncher.pp.ui.QuickTilesScreen
 import dev.omalauncher.pp.ui.SearchScreen
 import dev.omalauncher.pp.ui.SnapshotsScreen
 import dev.omalauncher.pp.ui.SshScreen
-
-enum class SettingsPage {
-    Settings,
-    Style,
-
-    Pages,
-
-    Themes,
-    Agents,
-    Store,
-
-    FaceStore,
-
-    AppStore,
-    Packages,
-
-    Linux,
-
-    /** The SSH server and Linux's local servers, from settings › linux. */
-    Ssh,
-    Licenses,
-    Gestures,
-
-    /** What the bar finds besides apps. */
-    Search,
-    /** Apps hidden and renamed (apps.toml). */
-    HiddenApps,
-    /** The quick settings tiles, to add; a long press on the terminal or ask tile opens it too. */
-    QuickTiles,
-    /** Focus mode's profiles and the app timers. */
-    Focus,
-    /** Snapshots of Linux to roll back to, from settings › linux. */
-    Snapshots,
-    /** Scheduled agent jobs, from the agents screen. */
-    Jobs,
-    Permissions,
-
-    Computers,
-
-    HallOfFame,
-
-    PanelStore,
-}
+import dev.omalauncher.pp.ui.focus.FocusScreen
 
 fun SnapshotStateList<SettingsPage>.push(page: SettingsPage) {
     val at = indexOf(page)
@@ -145,6 +104,7 @@ private fun SettingsPage(
                 onPermissions = { stack.push(SettingsPage.Permissions) },
                 onComputers = { stack.push(SettingsPage.Computers) },
                 onHallOfFame = { stack.push(SettingsPage.HallOfFame) },
+                onBackup = { stack.push(SettingsPage.Backup) },
             )
         SettingsPage.Style -> StyleScreen(runtime, onDismiss = close, onBrowse = { stack.push(SettingsPage.Themes) }, onAgent = ::agent)
         SettingsPage.Pages -> {
@@ -183,11 +143,12 @@ private fun SettingsPage(
         SettingsPage.Search -> SearchScreen(runtime, onDismiss = close)
         SettingsPage.HiddenApps -> HiddenAppsScreen(runtime, onDismiss = close)
         SettingsPage.QuickTiles -> QuickTilesScreen(runtime, onDismiss = close)
-        SettingsPage.Focus -> dev.omalauncher.pp.focus.FocusScreen(runtime, onDismiss = close)
+        SettingsPage.Focus -> dev.omalauncher.pp.ui.focus.FocusScreen(runtime, onDismiss = close)
         SettingsPage.Snapshots -> SnapshotsScreen(runtime, onDismiss = close)
         SettingsPage.Jobs -> JobsScreen(runtime, onDismiss = close)
         SettingsPage.Permissions -> PermissionsScreen(runtime, onDismiss = close)
         SettingsPage.Computers -> LinkedComputersScreen(runtime, onDismiss = close, onLinux = { stack.push(SettingsPage.Linux) })
+        SettingsPage.Backup -> BackupScreen(runtime, onDismiss = close)
         SettingsPage.HallOfFame -> HallOfFameScreen(runtime.hallOfFame, onDismiss = close)
     }
 }

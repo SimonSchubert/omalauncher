@@ -17,8 +17,9 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import kotlinx.coroutines.Dispatchers
 import dev.omalauncher.pp.Runtime
-import dev.omalauncher.pp.ui.settings.SettingsPage
+import dev.omalauncher.pp.SettingsPage
 import dev.omalauncher.pp.ui.WidgetPick
+import dev.omalauncher.pp.apps.AppHit
 
 class LauncherState {
     val drawer = Animatable(0f)
@@ -26,6 +27,8 @@ class LauncherState {
     var onSettings: (SettingsPage, Int) -> Unit = { _, _ -> }
 
     fun show(page: SettingsPage = SettingsPage.Settings) = onSettings(page, currentPage)
+
+    var uninstalling by mutableStateOf<Pair<dev.omalauncher.pp.linux.LinuxApp, dev.omalauncher.pp.linux.AppRemoval>?>(null)
 
     var sharing by mutableStateOf<dev.omalauncher.pp.widgets.WidgetSpec?>(null)
 
@@ -63,6 +66,8 @@ class LauncherState {
     var faceShowing by mutableStateOf(false)
 
     var barShift by mutableStateOf<() -> Float>({ 0f })
+
+    var homeMoving by mutableStateOf<() -> Boolean>({ false })
 
     var statusBarAway by mutableStateOf(false)
 

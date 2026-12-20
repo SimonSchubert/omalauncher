@@ -17,8 +17,8 @@ import dev.omalauncher.pp.linux.Proot
 import dev.omalauncher.pp.system.openUrl
 import dev.omalauncher.pp.theme.SearchStyle
 import dev.omalauncher.pp.theme.Setting
-import dev.omalauncher.pp.ui.LauncherStyle
-import dev.omalauncher.pp.ui.files.isText
+import dev.omalauncher.pp.theme.LauncherStyle
+import dev.omalauncher.pp.storage.isText
 import dev.omalauncher.pp.widgets.lang.Lst
 import dev.omalauncher.pp.widgets.lang.Null
 import dev.omalauncher.pp.widgets.lang.Num

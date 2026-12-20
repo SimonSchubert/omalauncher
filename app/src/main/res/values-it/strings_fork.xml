@@ -45,12 +45,6 @@
     <string name="fork_style_home_labels">nomi nella home</string>
     <string name="fork_style_drawer_labels">nomi nell’elenco app</string>
     <string name="fork_style_icons_monochrome">le icone monocromatiche sono attive: pacchetto, forma, scala di grigi e tinta si vedono quando le icone sono a colori</string>
-    <string name="fork_settings_backup">backup</string>
-    <string name="fork_settings_backup_subtitle">esporta o importa home, widget e stile</string>
-    <string name="fork_backup_export">esporta in un file</string>
-    <string name="fork_backup_import">importa da un file</string>
-    <string name="fork_backup_exported">backup salvato</string>
-    <string name="fork_backup_export_failed">impossibile salvare il backup: %1$s</string>
     <string name="fork_backup_import_title">importare questo backup?</string>
     <string name="fork_backup_import_message">Home, stile, i tuoi widget, widget a schermo intero e app owl, e i tuoi temi diventano quelli del backup, e il launcher si riavvia: app Linux e terminali si chiudono. I widget Android di un altro telefono tornano come riquadri da toccare per aggiungerli di nuovo, e i segreti dei widget vanno inseriti di nuovo. Linux in sé non è nel backup.</string>
     <string name="fork_backup_import_confirm">importa</string>
@@ -58,4 +52,6 @@
     <string name="fork_backup_newer">quel backup viene da un OmaLauncher++ più recente: prima aggiorna questo</string>
     <string name="fork_backup_import_failed">impossibile importare il backup: %1$s</string>
     <string name="fork_app_widget_restore">tocca per aggiungerlo di nuovo</string>
+    <string name="fork_settings_older_backup">backup precedente</string>
+    <string name="fork_settings_older_backup_subtitle">importa uno zip da OmaLauncher++ 2.8 o precedente</string>
 </resources>

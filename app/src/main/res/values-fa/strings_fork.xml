@@ -45,12 +45,6 @@
     <string name="fork_style_home_labels">نام‌ها در صفحه اصلی</string>
     <string name="fork_style_drawer_labels">نام‌ها در کشو</string>
     <string name="fork_style_icons_monochrome">نمادهای تک‌رنگ روشن است: بسته، شکل، خاکستری و ته‌رنگ وقتی نمادها رنگی باشند دیده می‌شوند</string>
-    <string name="fork_settings_backup">پشتیبان</string>
-    <string name="fork_settings_backup_subtitle">برون‌بری یا درون‌ریزی صفحه اصلی، ابزارک‌ها و ظاهر</string>
-    <string name="fork_backup_export">برون‌بری به فایل</string>
-    <string name="fork_backup_import">درون‌ریزی از فایل</string>
-    <string name="fork_backup_exported">پشتیبان ذخیره شد</string>
-    <string name="fork_backup_export_failed">پشتیبان ذخیره نشد: ⁨%1$s⁩</string>
     <string name="fork_backup_import_title">این پشتیبان درون‌ریزی شود؟</string>
     <string name="fork_backup_import_message">صفحه اصلی، ظاهر، ابزارک‌ها، ابزارک‌های تمام‌صفحه و برنامه‌های owl و پوسته‌های شما همان‌هایی می‌شوند که در پشتیبان است و لانچر دوباره شروع می‌شود: برنامه‌ها و ترمینال‌های Linux بسته می‌شوند. ابزارک‌های Android از تلفنی دیگر به‌شکل کاشی برمی‌گردند که باید رویشان ضربه بزنید و دوباره اضافه‌شان کنید، و رمزهای ابزارک‌ها را باید دوباره وارد کنید. خود Linux در پشتیبان نیست.</string>
     <string name="fork_backup_import_confirm">درون‌ریزی</string>
@@ -58,4 +52,6 @@
     <string name="fork_backup_newer">این پشتیبان از OmaLauncher++ جدیدتری است: اول این یکی را به‌روز کنید</string>
     <string name="fork_backup_import_failed">پشتیبان درون‌ریزی نشد: ⁨%1$s⁩</string>
     <string name="fork_app_widget_restore">برای افزودن دوباره ضربه بزنید</string>
+    <string name="fork_settings_older_backup">پشتیبان قدیمی‌تر</string>
+    <string name="fork_settings_older_backup_subtitle">وارد کردن فایل zip از OmaLauncher++ 2.8 یا قدیمی‌تر</string>
 </resources>

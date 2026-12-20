@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="linux_notifications_channel">Linux 應用程式</string>
+    <string name="linux_notifications_channel_urgent">Linux 應用程式：緊急</string>
+    <string name="linux_notifications_channel_quiet">Linux 應用程式：低優先順序</string>
+    <string name="linux_step_dbus">正在安裝 D-Bus</string>
+</resources>

@@ -45,12 +45,6 @@
     <string name="fork_style_home_labels">الأسماء على الشاشة الرئيسية</string>
     <string name="fork_style_drawer_labels">الأسماء في الدرج</string>
     <string name="fork_style_icons_monochrome">الأيقونات أحادية اللون مفعّلة: تظهر الحزمة والشكل والتدرج الرمادي والتلوين حين تصبح الأيقونات ملونة</string>
-    <string name="fork_settings_backup">النسخ الاحتياطي</string>
-    <string name="fork_settings_backup_subtitle">تصدير أو استيراد الشاشة الرئيسية والأدوات والمظهر</string>
-    <string name="fork_backup_export">تصدير إلى ملف</string>
-    <string name="fork_backup_import">استيراد من ملف</string>
-    <string name="fork_backup_exported">تم حفظ النسخة الاحتياطية</string>
-    <string name="fork_backup_export_failed">تعذر حفظ النسخة الاحتياطية: ⁨%1$s⁩</string>
     <string name="fork_backup_import_title">استيراد هذه النسخة الاحتياطية؟</string>
     <string name="fork_backup_import_message">تصبح الشاشة الرئيسية والمظهر وأدواتك وأدواتك بملء الشاشة وتطبيقات owl وسماتك كما في النسخة الاحتياطية، ويُعاد تشغيل المشغّل: تُغلق تطبيقات Linux والطرفيات. أدوات Android من هاتف آخر تعود بطاقات تنقر عليها لتضيفها من جديد، ويجب إدخال أسرار الأدوات مرة أخرى. لا يدخل Linux نفسه في النسخة الاحتياطية.</string>
     <string name="fork_backup_import_confirm">استيراد</string>
@@ -58,4 +52,6 @@
     <string name="fork_backup_newer">هذه النسخة الاحتياطية من إصدار أحدث من OmaLauncher++: حدّث هذا أولا</string>
     <string name="fork_backup_import_failed">تعذر استيراد النسخة الاحتياطية: ⁨%1$s⁩</string>
     <string name="fork_app_widget_restore">انقر لإضافتها من جديد</string>
+    <string name="fork_settings_older_backup">نسخة احتياطية أقدم</string>
+    <string name="fork_settings_older_backup_subtitle">استيراد ملف zip من OmaLauncher++ 2.8 أو أقدم</string>
 </resources>

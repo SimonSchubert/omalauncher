@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="qs_tiles_linux">Linux</string>
+    <string name="qs_tiles_terminal">Terminál</string>
+    <string name="qs_tiles_ask">Kérdés az ügynöknek</string>
+    <string name="qs_tiles_not_installed">nincs telepítve</string>
+    <string name="qs_tiles_installing">telepítés…</string>
+    <string name="qs_tiles_failed">a beállítás sikertelen</string>
+    <string name="qs_tiles_removing">eltávolítás…</string>
+    <string name="qs_tiles_off">ki</string>
+    <string name="qs_tiles_starting">indul…</string>
+    <string name="qs_tiles_running">fut</string>
+    <string name="qs_tiles_stopping">leállítás…</string>
+    <string name="qs_tiles_starts_linux">elindítja a Linuxot</string>
+    <string name="qs_tiles_needs_linux">Linux beállítása</string>
+    <string name="qs_tiles_starting_linux">A Linux indul…</string>
+    <string name="qs_tiles_shut_down_title">leállítja a linuxot?</string>
+    <string name="qs_tiles_shut_down_body">Bezárja a Linux-appokat és a terminálokat, és leállítja a bennük dolgozó ügynököket; a fájlok és a csomagok maradnak. Kikapcsolva marad, újraindítás után is, amíg újra el nem indítja.</string>
+    <string name="qs_tiles_title">gyorsbeállítás-csempék</string>
+    <string name="qs_tiles_subtitle">linux, terminál és kérdés az ügynöknek az android gyorsbeállításaiban</string>
+    <string name="qs_tiles_linux_about">Mutatja, hogy fut-e a Linux. Egy koppintás elindítja vagy leállítja; a hosszú nyomás megnyitja a beállítások › linux oldalt.</string>
+    <string name="qs_tiles_terminal_about">Megnyit egy terminált, és előbb elindítja a Linuxot, ha ki van kapcsolva.</string>
+    <string name="qs_tiles_ask_about">Megnyitja a kezdőképernyőt, a sáv készen áll egy promptra az ügynökének.</string>
+    <string name="qs_tiles_add">hozzáadás</string>
+    <string name="qs_tiles_added">hozzáadva a gyorsbeállításokhoz</string>
+    <string name="qs_tiles_already_added">már a gyorsbeállításokban van</string>
+    <string name="qs_tiles_add_failed">az android nem adta hozzá; adja hozzá az értesítési panel szerkesztési módjában</string>
+    <string name="qs_tiles_ask_opens">a kérdés az ügynöknek ezt nyitja meg</string>
+    <string name="qs_tiles_ask_type">billentyűzet</string>
+    <string name="qs_tiles_ask_voice">hang</string>
+    <string name="qs_tiles_ask_no_mic">a mikrofon nincs engedélyezve, ezért a billentyűzet nyílik meg</string>
+    <string name="qs_tiles_hint">Vagy húzza le teljesen az értesítési panelt, koppintson a ceruzára, és húzza be a csempéket.</string>
+</resources>

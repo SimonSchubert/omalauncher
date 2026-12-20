@@ -10,6 +10,7 @@ import androidx.compose.ui.unit.dp
 import dev.omalauncher.pp.R
 import dev.omalauncher.pp.Runtime
 import dev.omalauncher.pp.theme.AgentStatusStyle
+import dev.omalauncher.pp.theme.Palette
 
 /** Settings › agents' switch for sessions' notifications: style.toml's `agents.status`, which agents can set too. */
 @Composable

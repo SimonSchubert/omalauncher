@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="owl_intents_setting">ค่าจากแอปอื่น</string>
+    <string name="owl_intents_setting_off">ปิด: ไม่มีแอปใดกำหนดสิ่งที่วิดเจ็ตแสดงได้</string>
+    <string name="owl_intents_setting_on">เปิด: tasker และแอปอื่นกำหนดค่าในวิดเจ็ตที่รับค่าได้</string>
+    <string name="owl_intents_allow">อนุญาต</string>
+    <string name="owl_intents_deny">ปิด</string>
+</resources>

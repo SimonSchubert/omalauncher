@@ -100,4 +100,6 @@
     <string name="home_news_minutes">min</string>
     <string name="home_news_seconds">sec</string>
     <string name="home_clear_text">clear</string>
+    <string name="home_create_wallpaper">wallpaper</string>
+    <string name="home_back_to_voice">back to voice</string>
 </resources>

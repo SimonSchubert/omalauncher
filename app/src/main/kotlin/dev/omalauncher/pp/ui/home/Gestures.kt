@@ -15,6 +15,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.stringResource
 import androidx.core.content.edit
+import dev.omalauncher.pp.ScreenAgent
 import dev.omalauncher.pp.storage.LauncherData
 import dev.omalauncher.pp.R
 import dev.omalauncher.pp.Runtime
@@ -34,10 +35,10 @@ import dev.omalauncher.pp.ui.BelowAnchorEnd
 import dev.omalauncher.pp.ui.BracketAction
 import dev.omalauncher.pp.ui.ChoicePopup
 import dev.omalauncher.pp.ui.Glyph
-import dev.omalauncher.pp.ui.LauncherStyle
+import dev.omalauncher.pp.theme.LauncherStyle
 import dev.omalauncher.pp.ui.Mono
 import dev.omalauncher.pp.ui.OverlayPanel
-import dev.omalauncher.pp.ui.Palette
+import dev.omalauncher.pp.theme.Palette
 import dev.omalauncher.pp.ui.ReadingWidth
 import dev.omalauncher.pp.ui.Symbol
 import dev.omalauncher.pp.ui.TextSize

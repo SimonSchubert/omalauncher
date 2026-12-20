@@ -288,7 +288,7 @@
         <activity
             android:name=".LinuxWindowActivity"
             android:label="@string/activity_linux"
-            android:theme="@style/Theme.Omalauncher.Window"
+            android:theme="@style/Theme.Omalauncher.LinuxWindow"
             android:autoRemoveFromRecents="true"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|density|uiMode"
             android:documentLaunchMode="always"
@@ -301,6 +301,13 @@
             android:name=".TerminalWindow"
             android:exported="false"
             android:label="@string/activity_terminal"
+            android:targetActivity=".LinuxWindowActivity" />
+
+        <activity-alias
+            android:name=".OmaterminalWindow"
+            android:exported="false"
+            android:icon="@drawable/omaterminal"
+            android:label="omaterminal"
             android:targetActivity=".LinuxWindowActivity" />
 
         <activity-alias
@@ -588,7 +595,7 @@
 
         <!-- Focus mode's time's-up screen, in place of an app it leaves out or one whose time is up; out of Recents. -->
         <activity
-            android:name=".focus.TimesUpActivity"
+            android:name=".TimesUpActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|density|uiMode"
             android:excludeFromRecents="true"
             android:exported="false"
@@ -689,7 +696,7 @@
 
         <!-- The Linux tile's "shut down?" while Linux windows are open; only the dialog shows. -->
         <activity
-            android:name=".tiles.LinuxPowerActivity"
+            android:name=".LinuxPowerActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|density|uiMode"
             android:excludeFromRecents="true"
             android:exported="false"
@@ -699,7 +706,7 @@
 
         <!-- A long press on a tile: its page in settings. Exported for System UI; it only opens settings. -->
         <activity
-            android:name=".tiles.TileSettingsActivity"
+            android:name=".TileSettingsActivity"
             android:excludeFromRecents="true"
             android:exported="true"
             android:noHistory="true"

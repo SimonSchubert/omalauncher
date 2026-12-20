@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="qs_tiles_linux">Linux</string>
+    <string name="qs_tiles_terminal">เทอร์มินัล</string>
+    <string name="qs_tiles_ask">ถาม agent</string>
+    <string name="qs_tiles_not_installed">ไม่ได้ติดตั้ง</string>
+    <string name="qs_tiles_installing">กำลังติดตั้ง…</string>
+    <string name="qs_tiles_failed">ตั้งค่าไม่สำเร็จ</string>
+    <string name="qs_tiles_removing">กำลังนำออก…</string>
+    <string name="qs_tiles_off">ปิด</string>
+    <string name="qs_tiles_starting">กำลังเริ่ม…</string>
+    <string name="qs_tiles_running">ทำงานอยู่</string>
+    <string name="qs_tiles_stopping">กำลังปิดระบบ…</string>
+    <string name="qs_tiles_starts_linux">เริ่ม Linux</string>
+    <string name="qs_tiles_needs_linux">ตั้งค่า Linux</string>
+    <string name="qs_tiles_starting_linux">กำลังเริ่ม Linux…</string>
+    <string name="qs_tiles_shut_down_title">ปิดระบบ linux ไหม</string>
+    <string name="qs_tiles_shut_down_body">ปิดแอป Linux และเทอร์มินัล และหยุด agent ที่ทำงานอยู่ในนั้น ไฟล์และแพ็กเกจยังอยู่ Linux จะปิดอยู่ แม้หลังรีสตาร์ท จนกว่าคุณจะเริ่มอีกครั้ง</string>
+    <string name="qs_tiles_title">ไทล์การตั้งค่าด่วน</string>
+    <string name="qs_tiles_subtitle">linux เทอร์มินัล และถาม agent ในการตั้งค่าด่วนของ android</string>
+    <string name="qs_tiles_linux_about">แสดงว่า Linux ทำงานอยู่หรือไม่ แตะเพื่อเริ่มหรือปิดระบบ กดค้างเพื่อเปิดการตั้งค่า › linux</string>
+    <string name="qs_tiles_terminal_about">เปิดเทอร์มินัล โดยเริ่ม Linux ก่อนหากปิดอยู่</string>
+    <string name="qs_tiles_ask_about">เปิดหน้าแรกพร้อมแถบที่พร้อมรับพรอมต์ถึง agent ของคุณ</string>
+    <string name="qs_tiles_add">เพิ่ม</string>
+    <string name="qs_tiles_added">เพิ่มในการตั้งค่าด่วนแล้ว</string>
+    <string name="qs_tiles_already_added">อยู่ในการตั้งค่าด่วนแล้ว</string>
+    <string name="qs_tiles_add_failed">android ไม่ได้เพิ่มไทล์นี้ ให้เพิ่มจากโหมดแก้ไขของแถบการแจ้งเตือน</string>
+    <string name="qs_tiles_ask_opens">ถาม agent จะเปิด</string>
+    <string name="qs_tiles_ask_type">แป้นพิมพ์</string>
+    <string name="qs_tiles_ask_voice">เสียง</string>
+    <string name="qs_tiles_ask_no_mic">ไม่ได้อนุญาตไมโครโฟน จึงเปิดแป้นพิมพ์แทน</string>
+    <string name="qs_tiles_hint">หรือดึงแถบการแจ้งเตือนลงจนสุด แตะรูปดินสอ แล้วลากไทล์เข้าไป</string>
+</resources>

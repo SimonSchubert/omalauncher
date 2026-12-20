@@ -28,6 +28,8 @@ import dev.omalauncher.pp.R
 import dev.omalauncher.pp.Runtime
 import dev.omalauncher.pp.sizeWidget
 import dev.omalauncher.pp.widgets.AndroidWidget
+import dev.omalauncher.pp.theme.LauncherStyle
+import dev.omalauncher.pp.theme.Palette
 
 /**
  * One of the phone's apps' widgets on home, drawn by its app. Taps reach it; a long press lifts it like any tile,

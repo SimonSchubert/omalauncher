@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="agent_status_channel">程式設計代理</string>
+    <string name="agent_status_channel_description">終端機中每個程式設計代理正在做什麼：已完成、在等你，或在要求權限</string>
+    <string name="agent_status_title">%1$s · %2$s</string>
+    <string name="agent_status_line">%1$s · %2$s</string>
+    <string name="agent_status_running">工作中</string>
+    <string name="agent_status_input">在等你</string>
+    <string name="agent_status_permission">要求權限</string>
+    <string name="agent_status_permission_terminal">在終端機中要求權限</string>
+    <string name="agent_status_done">已完成</string>
+    <string name="agent_status_allow">允許</string>
+    <string name="agent_status_deny">拒絕</string>
+    <string name="agent_status_setting">通知</string>
+    <string name="agent_status_setting_description">終端機中的每個工作階段完成或在等你時都會發出通知；權限要求可以直接在通知中回覆。音效等由你的通知設定決定。</string>
+    <string name="agent_status_on">開</string>
+    <string name="agent_status_off">關</string>
+</resources>

@@ -3,6 +3,7 @@ package dev.omalauncher.pp.linux
 import android.content.Context
 import android.util.Log
 import androidx.annotation.StringRes
+import androidx.annotation.WorkerThread
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateMapOf
 import dev.omalauncher.pp.storage.LauncherData
@@ -24,6 +25,14 @@ data class Package(
     val installed: Boolean,
 )
 
+private val OPTIONAL_PACKAGES = setOf("btop")
+
+/** `-Rns base` would take pacman and bash with it; pacman refuses to remove what something else requires. */
+val PROTECTED_PACKAGES = CORE_PACKAGES - OPTIONAL_PACKAGES + setOf("base", "archlinuxarm-keyring")
+
+/** The local database names a package's directory `name-pkgver-pkgrel`, where neither version part may contain a dash. */
+internal fun packageName(dir: String) = dir.substringBeforeLast('-').substringBeforeLast('-')
+
 class Pacman(
     private val context: Context,
     private val proot: Proot,
@@ -33,9 +42,6 @@ class Pacman(
     val states = mutableStateMapOf<String, JobState>()
 
     val revision = mutableIntStateOf(0)
-
-    /** `-Rns base` would take pacman and bash with it; pacman refuses to remove what something else requires. */
-    val core = CORE_PACKAGES + setOf("base", "archlinuxarm-keyring")
 
     private val localDb = File(proot.rootfs, "var/lib/pacman/local")
 
@@ -88,42 +94,42 @@ class Pacman(
         return results
     }
 
-    /**
-     * Every installed package's name, from the local database's directory names:
-     * `name-pkgver-pkgrel`, where neither version part may contain a dash.
-     */
     private suspend fun localNames(): Set<String> =
-        withContext(Dispatchers.IO) {
-            localDb.list().orEmpty().mapTo(HashSet()) { it.substringBeforeLast('-').substringBeforeLast('-') }
-        }
+        withContext(Dispatchers.IO) { localNamesNow() }
 
-    suspend fun installed(): List<Package> =
-        withContext(Dispatchers.IO) {
-            localDb
-                .listFiles()
-                .orEmpty()
-                .mapNotNull { dir ->
-                    val fields = runCatching { parseDesc(File(dir, "desc").readLines()) }.getOrNull() ?: return@mapNotNull null
-                    // %REASON% 1 = installed as a dependency; explicit packages have no entry.
-                    if (fields["REASON"] == "1") return@mapNotNull null
-                    val name = fields["NAME"] ?: return@mapNotNull null
-                    Package(name, fields["VERSION"].orEmpty(), fields["DESC"].orEmpty(), null, installed = true)
-                }.sortedBy { it.name }
-        }
+    @WorkerThread
+    private fun localNamesNow(): Set<String> = localDb.list().orEmpty().mapTo(HashSet(), ::packageName)
 
-    /** A local db `desc` file: `%KEY%` lines, each followed by its value (first line kept). */
-    private fun parseDesc(lines: List<String>): Map<String, String> {
-        val fields = HashMap<String, String>()
-        for (i in lines.indices) {
-            val key = lines[i]
-            if (key.length > 2 && key.startsWith('%') && key.endsWith('%')) fields[key.trim('%')] = lines.getOrNull(i + 1).orEmpty()
-        }
-        return fields
+    suspend fun withoutRemoved(packages: List<String>): List<String> = localNames().let { local -> packages.filter { it !in OPTIONAL_PACKAGES || it in local } }
+
+    suspend fun installed(): List<Package> = withContext(Dispatchers.IO) { installedIn(localDb) }
+
+    @WorkerThread
+    fun addedByUser(): List<String> = installedIn(localDb).map { it.name } - PROTECTED_PACKAGES
+
+    @WorkerThread
+    fun notInstalled(names: Collection<String>): List<String> {
+        val local = localNamesNow()
+        return names.distinct().filter { it !in local }
     }
+
+    suspend fun inRepos(names: Collection<String>): Set<String>? {
+        if (names.isEmpty()) return emptySet()
+        val patterns = names.joinToString(" ") { "-e ${shellQuote(it)}" }
+        val lines = output("all=\$(pacman -Slq) && [ -n \"\$all\" ] && echo $LISTED && printf '%s\\n' \"\$all\" | grep -Fx $patterns || true").lines().map { it.trim() }
+        return if (LISTED in lines) lines.toSet() - LISTED else null
+    }
+
+    suspend fun installAll(
+        names: List<String>,
+        publish: (JobState) -> Unit,
+    ) = run(names.joinToString(" "), R.string.linux_job_installing, pacmanInstall(names), publish)
+
+    suspend fun installFromAur(name: String) = run(name, R.string.linux_job_building, "/usr/local/lib/aur/install.sh ${shellQuote(name)}")
 
     suspend fun install(pkg: Package) =
         if (pkg.repo == AUR) {
-            run(pkg.name, R.string.linux_job_building, "/usr/local/lib/aur/install.sh ${shellQuote(pkg.name)}")
+            installFromAur(pkg.name)
         } else {
             run(pkg.name, R.string.linux_job_installing, pacmanInstall(listOf(pkg.name)))
         }
@@ -153,8 +159,9 @@ class Pacman(
         name: String,
         @StringRes action: Int,
         script: String,
+        publish: (JobState) -> Unit = { if (it == JobState.Idle) states.remove(name) else states[name] = it },
     ): Boolean {
-        val (ok, _) = proot.trackedJob(action, script, lock) { if (it == JobState.Idle) states.remove(name) else states[name] = it }
+        val (ok, _) = proot.trackedJob(action, script, lock, publish)
         Log.i(TAG, "${context.getString(action)} $name: ${if (ok) "ok" else "failed"}")
         revision.intValue++
         return ok
@@ -162,8 +169,33 @@ class Pacman(
 
     companion object {
         private const val TAG = "pacman"
+        private const val LISTED = "=listed="
 
         private const val MAX_RESULTS = 100
+
+        internal fun installedIn(localDb: File): List<Package> =
+            localDb
+                .listFiles()
+                .orEmpty()
+                .mapNotNull { dir -> runCatching { parseDesc(File(dir, "desc").readLines()) }.getOrNull() }
+                .sortedByDescending { it["INSTALLDATE"]?.toLongOrNull() ?: 0 }
+                .distinctBy { it["NAME"] }
+                .mapNotNull { fields ->
+                    // %REASON% 1 = installed as a dependency; explicit packages have no entry.
+                    if (fields["REASON"] == "1") return@mapNotNull null
+                    val name = fields["NAME"] ?: return@mapNotNull null
+                    Package(name, fields["VERSION"].orEmpty(), fields["DESC"].orEmpty(), null, installed = true)
+                }.sortedBy { it.name }
+
+        /** A local db `desc` file: `%KEY%` lines, each followed by its value (first line kept). */
+        private fun parseDesc(lines: List<String>): Map<String, String> {
+            val fields = HashMap<String, String>()
+            for (i in lines.indices) {
+                val key = lines[i]
+                if (key.length > 2 && key.startsWith('%') && key.endsWith('%')) fields[key.trim('%')] = lines.getOrNull(i + 1).orEmpty()
+            }
+            return fields
+        }
 
         /**
          * Deletes the local database entries a killed pacman left without a `desc` (#273), and returns their names.

@@ -7,7 +7,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.setValue
-import dev.omalauncher.pp.ui.settings.SettingsPage
 import dev.omalauncher.pp.ui.settings.SettingsPages
 
 class SettingsActivity : InstantActivity() {
@@ -64,4 +63,49 @@ class SettingsActivity : InstantActivity() {
                 .putExtra(EXTRA_PAGE, page.name)
                 .apply { if (homePage != null) putExtra(EXTRA_HOME_PAGE, homePage) }
     }
+}
+
+enum class SettingsPage {
+    Settings,
+    Style,
+
+    Pages,
+
+    Themes,
+    Agents,
+    Store,
+
+    FaceStore,
+
+    AppStore,
+    Packages,
+
+    Linux,
+
+    /** The SSH server and Linux's local servers, from settings › linux. */
+    Ssh,
+    Licenses,
+    Gestures,
+
+    /** What the bar finds besides apps. */
+    Search,
+    /** Apps hidden and renamed (apps.toml). */
+    HiddenApps,
+    /** The quick settings tiles, to add; a long press on the terminal or ask tile opens it too. */
+    QuickTiles,
+    /** Focus mode's profiles and the app timers. */
+    Focus,
+    /** Snapshots of Linux to roll back to, from settings › linux. */
+    Snapshots,
+    /** Scheduled agent jobs, from the agents screen. */
+    Jobs,
+    Permissions,
+
+    Computers,
+
+    HallOfFame,
+
+    PanelStore,
+
+    Backup,
 }

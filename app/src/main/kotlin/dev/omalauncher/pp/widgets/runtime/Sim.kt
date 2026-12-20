@@ -19,12 +19,14 @@ import dev.omalauncher.pp.widgets.lang.Str
 import dev.omalauncher.pp.widgets.lang.Value
 import dev.omalauncher.pp.widgets.lang.bool
 import dev.omalauncher.pp.system.changeObserver
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.withContext
 
 /** Android needs the phone permission for the network type (LTE, 5G) and which SIM takes calls. */
 class Sim(
@@ -101,7 +103,7 @@ class Sim(
                 unregister()
                 context.contentResolver.unregisterContentObserver(observer)
             }
-        }.conflate().map { value() }.distinctUntilChanged()
+        }.conflate().map { withContext(Dispatchers.IO) { value() } }.distinctUntilChanged()
     }
 
     private companion object {

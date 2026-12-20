@@ -55,6 +55,7 @@ internal val ENUMS =
         "cap" to setOf("round", "butt", "square"),
         "position" to setOf("above", "below"),
         "drag" to setOf("horizontal", "vertical"),
+        "radius" to setOf(SCREEN_RADIUS),
     )
 
 internal val TEXT_STYLE = setOf("font", "fontWeight", "italic", "letterSpacing")
@@ -157,7 +158,16 @@ internal val SINCE =
         listOf("android.calls", "calls").associateWith { 29 } +
         mapOf("paste" to 29) +
         listOf("android.sms", "sms").associateWith { 29 } +
-        mapOf("launcher(\"lock\")" to 30)
+        mapOf("launcher(\"lock\")" to 30) +
+        listOf("screenRadius", RADIUS_SCREEN).associateWith { 31 } +
+        listOf("pickImage", PICK_INTO_STATE).associateWith { 31 } +
+        mapOf(STORE_ACTION to 32, WALLPAPER_FILE to 32) +
+        listOf("android.acceleration", "android.environment", "android.compass", "steps", "android.motion.spin").associateWith { 33 } +
+        mapOf("pixelIcons" to 34)
+
+const val STORE_APP = "launcher:store"
+
+internal const val STORE_ACTION = "appAction(…, \"$STORE_APP\")"
 
 internal const val RTL_LEVEL = 27
 
@@ -208,6 +218,8 @@ internal const val KEYBAR_FILE = "keybar \"…\" { }"
 
 internal const val STRIP_FILE = "strip \"…\" { }"
 
+internal const val WALLPAPER_FILE = "wallpaper \"…\" { }"
+
 internal const val QUERY = "query"
 
 internal const val GRADIENT_BACKGROUND = "a gradient background"
@@ -221,6 +233,8 @@ const val MAX_FPS = 60
 internal const val HOME_LOCK = "lock"
 
 internal const val FACE_EDGE = "a face's edge"
+const val SCREEN_RADIUS = "screen"
+internal const val RADIUS_SCREEN = "radius: screen"
 
 internal const val FONT_FILE = "a font of its own"
 
@@ -281,14 +295,14 @@ internal val TRIGGER_PARAMS = mapOf("on" to listOf("value", "old"))
 val SPEECH_ANYWHERE = setOf("stop", "cancel")
 
 /** Asked for only from a tap, never a press or a trigger: the compiler and WidgetInstance both check. */
-val ASKS = setOf("location", "calendar", "airpods", "volume", "calls", "sms")
+val ASKS = setOf("location", "calendar", "airpods", "volume", "calls", "sms", "steps")
 
-internal val ANDROID = setOf("battery", "device", "media", "notifications", "volume", "system", "network", "power", "sim", "alarm", "modes", "apps", "agents", "recent", "drawer", "modifiers", "speech", "location", "steps", "usage", "focus", "airpods", "calendar", "ssh", "motion", "strip", "calls", "sms")
+internal val ANDROID = setOf("battery", "device", "media", "notifications", "volume", "system", "network", "power", "sim", "alarm", "modes", "apps", "agents", "recent", "drawer", "modifiers", "speech", "location", "steps", "usage", "focus", "airpods", "calendar", "ssh", "motion", "strip", "calls", "sms", "acceleration", "environment", "compass")
 
 /**
  * permission(...)'s words, each an Android permission a source needs: what android.location and android.steps read stays
  * unavailable until the user allows it, from a tap on a widget that explains why. location("request") asks for the same
- * one as permission("location").
+ * one as permission("location"), and steps("request") as permission("steps").
  */
 val PERMISSIONS = setOf("location", "steps")
 
@@ -300,6 +314,8 @@ internal class Words(
 )
 
 internal val PASTE_HANDLERS = setOf("onTap", "onLongPress")
+
+internal const val PICK_INTO_STATE = "x = pickImages()"
 
 internal val CALL_HANDLERS = setOf("onTap", "onLongPress")
 
@@ -378,6 +394,7 @@ internal val ACTION_WORDS =
         "latch" to KeyNames.latches.toSet().let { Words(it, "latch takes ${it.joinToString()}, and optionally once, locked or off") },
         "privateSpace" to setOf("lock", "unlock", "toggle", "settings", "install", "hide", "show").let { Words(it, "privateSpace takes ${it.joinToString()}") },
         "location" to setOf("request").let { Words(it, "location takes request; where the phone is is in source x = android.location") },
+        "steps" to setOf("request").let { Words(it, "steps takes request; the steps are in source x = android.steps") },
         "calendar" to
             Words(
                 setOf("request", "open"),
@@ -423,7 +440,7 @@ internal val ACTION_WORDS =
             ),
     )
 
-internal val TILE = setOf("cols", "rows", "tileWidth", "tileHeight", "screenWidth", "screenHeight", "screenInset", "screenTop", "screenLeft", "screenRight", "corners", "gapsIn", "gapsOut", "borderWidth", "tileOpacity", "tileFrost")
+internal val TILE = setOf("cols", "rows", "tileWidth", "tileHeight", "screenWidth", "screenHeight", "screenInset", "screenTop", "screenLeft", "screenRight", "screenRadius", "corners", "gapsIn", "gapsOut", "borderWidth", "tileOpacity", "tileFrost", "pixelIcons")
 
 internal val NUMBERS = setOf("int", "round", "floor", "ceil", "abs", "fixed", "len", "count", "sum", "min", "max", "clamp")
 

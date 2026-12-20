@@ -27,26 +27,26 @@ class PersistedSyncTest {
     private fun WidgetInstance.note() = read(program.globals.indexOfFirst { it.name == "note" })
 
     @Test fun startingValuesArentSaved() {
-        instance().stop()
+        instance().stop().invoke()
         assertFalse(saved.exists())
     }
 
     @Test fun changedValuesAre() {
         val a = instance()
         a.setState("note", Str("milk"))
-        a.stop()
+        a.stop().invoke()
         assertTrue(saved.readText().contains("milk"))
     }
 
     @Test fun aRunningWidgetTakesInValuesWrittenElsewhere() {
         val a = instance()
         a.setState("note", Str("milk"))
-        a.stop()
+        a.stop().invoke()
         val running = instance()
         saved.writeText("{\"v\":1,\"savedAt\":2000000000,\"values\":{\"note\":\"eggs\"}}")
         running.reloadPersisted()
         assertEquals(Str("eggs"), running.note())
-        running.stop()
+        running.stop().invoke()
         assertTrue(saved.readText().contains("2000000000"))
     }
 }

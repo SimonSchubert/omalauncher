@@ -49,15 +49,15 @@ import dev.omalauncher.pp.ui.ExtraKeys
 import dev.omalauncher.pp.ui.ImagePicker
 import dev.omalauncher.pp.ui.KeyboardSink
 import dev.omalauncher.pp.theme.Style
-import dev.omalauncher.pp.ui.LauncherStyle
+import dev.omalauncher.pp.theme.LauncherStyle
 import dev.omalauncher.pp.ui.LeftToRight
 import dev.omalauncher.pp.ui.Mono
-import dev.omalauncher.pp.ui.Palette
+import dev.omalauncher.pp.theme.Palette
+import dev.omalauncher.pp.ui.Mark
 import dev.omalauncher.pp.ui.linuxWindowInput
 import dev.omalauncher.pp.ui.terminal.AsciiArt
 import dev.omalauncher.pp.ui.terminal.LaunchSplash
 import dev.omalauncher.pp.ui.terminal.NativeTerminalView
-import dev.omalauncher.pp.ui.terminal.ScreenText
 import dev.omalauncher.pp.ui.terminal.TerminalColors
 import dev.omalauncher.pp.ui.terminal.TerminalWindows
 import dev.omalauncher.pp.wayland.WindowRenderer
@@ -77,6 +77,7 @@ class LinuxWindowActivity : InstantActivity() {
     private val closeWhenEnded = { closeInstantly() }
 
     override fun create(savedInstanceState: Bundle?) {
+        openOverPrevious { runtime.linuxWindowShown.tryEmit(Unit) }
         if (intent.data?.host == TerminalWindows.HOST) return createTerminal()
         val window = runtime.wm.windowByHandle(intent.data?.lastPathSegment)
         if (window == null) {
@@ -131,19 +132,19 @@ class LinuxWindowActivity : InstantActivity() {
         }
     }
 
-    @OptIn(ExperimentalLayoutApi::class)
     @Composable
     private fun TerminalWindow(terminal: TerminalWindows.Window) {
         var sink by remember { mutableStateOf<KeyboardSink?>(null) }
         val splash =
             remember {
-                if (terminal.command == null || terminal.session != null) return@remember null
+                if (terminal.session != null) return@remember null
                 val picked = LauncherStyle.style[Style.TERMINAL_SPLASH]
                 AsciiArt.ALL.filter { it.name in picked }.randomOrNull()
             }
-        var landing by remember { mutableStateOf<ScreenText?>(null) }
+        var ready by remember { mutableStateOf(false) }
+        var typed by remember { mutableStateOf(false) }
         val density = LocalDensity.current
-        val keyboard = (WindowInsets.imeAnimationTarget.getBottom(density) - WindowInsets.navigationBars.getBottom(density)).coerceAtLeast(0)
+        val keyboard = ownKeyboardHeight(sink)
         Box(Modifier.fillMaxSize().background(Palette.background).systemBarsPadding()) {
             AndroidView(factory = { KeyboardSink(it, runtime.keyboard).also { v -> sink = v } }, modifier = Modifier.size(1.dp))
             Column(Modifier.fillMaxSize().padding(bottom = with(density) { keyboard.toDp() })) {
@@ -157,7 +158,8 @@ class LinuxWindowActivity : InstantActivity() {
                                 v.padPx = font.padPx
                                 v.colors = TerminalColors.from(runtime.themes.current?.colors.orEmpty())
                                 v.onTap = { sink?.takeUnless { it.showing }?.show() }
-                                v.onFirstContent = { landing = it }
+                                v.onFirstContent = { ready = true }
+                                v.onInput = { typed = true }
                                 v.onGrid = { _, _, _, _ -> startTerminal(v) }
                                 terminal.session?.let { v.session = it }
                                 if (hasWindowFocus()) takeKeyboard()
@@ -165,7 +167,7 @@ class LinuxWindowActivity : InstantActivity() {
                         },
                         modifier = Modifier.fillMaxSize(),
                     )
-                    if (splash != null) LaunchSplash(terminal.name, landing, splash, Modifier.background(Palette.background))
+                    if (splash != null) LaunchSplash(terminal.name, ready, typed, splash, Modifier.background(Palette.background))
                     if (LauncherStyle.style[Style.KEYBOARD_BUTTON]) KeyboardButton(Modifier.align(Alignment.BottomEnd)) { sink?.toggle() }
                 }
                 if (keyboard > 0) ExtraKeys(runtime, Modifier.background(Palette.background))
@@ -264,6 +266,15 @@ class LinuxWindowActivity : InstantActivity() {
     }
 }
 
+/** Android gives a window opened over a shown keyboard that keyboard's insets until it has hidden it. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun ownKeyboardHeight(sink: KeyboardSink?): Int {
+    val density = LocalDensity.current
+    val height = WindowInsets.imeAnimationTarget.getBottom(density) - WindowInsets.navigationBars.getBottom(density)
+    return if (sink?.wanted == true) height.coerceAtLeast(0) else 0
+}
+
 /** Recents shows the manifest label, but it does use the task icon. */
 internal fun taskIcon(
     name: String,
@@ -293,7 +304,6 @@ internal fun taskIcon(
     return bmp
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun AppWindow(
     runtime: Runtime,
@@ -303,7 +313,7 @@ private fun AppWindow(
     var surfaceView by remember { mutableStateOf<WindowSurfaceView?>(null) }
     val background = Palette.background.toArgb()
     val density = LocalDensity.current
-    val keyboard = (WindowInsets.imeAnimationTarget.getBottom(density) - WindowInsets.navigationBars.getBottom(density)).coerceAtLeast(0)
+    val keyboard = ownKeyboardHeight(sink)
     Box(
         Modifier
             .fillMaxSize()
@@ -354,7 +364,7 @@ private fun KeyboardButton(
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
-        BasicText("⌨", style = Mono.copy(color = Palette.foreground))
+        Mark("⌨", "keyboard", Palette.foreground)
     }
 }
 
@@ -364,7 +374,7 @@ private class WindowSurfaceView(
     private val window: XdgToplevel,
 ) : SurfaceView(context),
     SurfaceHolder.Callback {
-    private val renderer = WindowRenderer(runtime.server, window)
+    private val renderer = WindowRenderer(runtime.server, window, display = ::getDisplay)
 
     var background by renderer::background
 

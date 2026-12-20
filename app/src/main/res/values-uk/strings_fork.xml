@@ -44,12 +44,6 @@
     <string name="fork_style_home_labels">назви на головному екрані</string>
     <string name="fork_style_drawer_labels">назви в списку додатків</string>
     <string name="fork_style_icons_monochrome">увімкнено монохромні значки: набір, форма, відтінки сірого й тонування діють лише на кольорові значки</string>
-    <string name="fork_settings_backup">резервна копія</string>
-    <string name="fork_settings_backup_subtitle">експорт та імпорт головного екрана, віджетів і оформлення</string>
-    <string name="fork_backup_export">експортувати у файл</string>
-    <string name="fork_backup_import">імпортувати з файлу</string>
-    <string name="fork_backup_exported">резервну копію збережено</string>
-    <string name="fork_backup_export_failed">не вдалося зберегти резервну копію: %1$s</string>
     <string name="fork_backup_import_title">імпортувати цю резервну копію?</string>
     <string name="fork_backup_import_message">Головний екран, оформлення, ваші віджети, повноекранні віджети, owl-додатки й теми буде замінено даними з копії, а лаунчер перезапуститься: додатки Linux і термінали закриються. Віджети Android з іншого телефона повернуться плитками, на які треба натиснути, щоб додати їх знову, а секрети віджетів доведеться ввести заново. Сам Linux до резервної копії не входить.</string>
     <string name="fork_backup_import_confirm">імпортувати</string>
@@ -57,4 +51,6 @@
     <string name="fork_backup_newer">копію створено новішою версією OmaLauncher++: спершу оновіть цю</string>
     <string name="fork_backup_import_failed">не вдалося імпортувати резервну копію: %1$s</string>
     <string name="fork_app_widget_restore">торкніться, щоб додати знову</string>
+    <string name="fork_settings_older_backup">старіша резервна копія</string>
+    <string name="fork_settings_older_backup_subtitle">імпорт zip з OmaLauncher++ 2.8 або старішого</string>
 </resources>

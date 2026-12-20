@@ -8,6 +8,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
@@ -32,7 +33,9 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.State
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
@@ -78,25 +81,31 @@ import androidx.compose.ui.window.PopupPositionProvider
 import dev.omalauncher.pp.R
 import dev.omalauncher.pp.Runtime
 import dev.omalauncher.pp.linux.LinuxState
+import dev.omalauncher.pp.linux.AGENT_ENTRY
 import dev.omalauncher.pp.linux.agentInvocation
 import dev.omalauncher.pp.linux.Agent
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.withContext
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.ui.graphics.ColorFilter
 import dev.omalauncher.pp.system.hasPermission
 import dev.omalauncher.pp.ui.ChoicePopup
 import dev.omalauncher.pp.ui.ClearTextButton
 import dev.omalauncher.pp.ui.EdgeGap
 import dev.omalauncher.pp.ui.Glyph
 import dev.omalauncher.pp.ui.HomeGap
-import dev.omalauncher.pp.ui.LauncherStyle
+import dev.omalauncher.pp.theme.LauncherStyle
 import dev.omalauncher.pp.ui.Mono
-import dev.omalauncher.pp.ui.Palette
+import dev.omalauncher.pp.theme.Palette
 import dev.omalauncher.pp.ui.Symbol
 import dev.omalauncher.pp.ui.TextSize
 import dev.omalauncher.pp.ui.keyActivated
-import dev.omalauncher.pp.ui.settings.SettingsPage
+import dev.omalauncher.pp.SettingsPage
 import dev.omalauncher.pp.ui.tile
 import dev.omalauncher.pp.voice.Speech
+import dev.omalauncher.pp.apps.recentApps
+import dev.omalauncher.pp.ui.rememberPixelPainter
 
 enum class PromptRequest { Type, Send, Listen, Release }
 
@@ -140,10 +149,11 @@ internal fun PromptBar(
             return
         }
         runtime.terminal("${agentInvocation(target.bin, p)}; exec bash", target.name, target)
-        state.query = ""
+        val staysUntilCovered = runtime.builtInTerminal && panelShown
+        if (!staysUntilCovered) state.query = ""
         focusManager.clearFocus()
         keyboard?.hide()
-        state.closeNow()
+        if (!staysUntilCovered) state.closeNow()
     }
 
     fun drawer() = if (panelShown) runtime.widgets.drawerPanel()?.let { runtime.widgets.panelInstance(it)?.second } else null
@@ -427,6 +437,7 @@ private fun MicButton(
 
 @Composable
 internal fun VoiceIcon(color: Color) {
+    if (LauncherStyle.pixelIcons) return Image(rememberPixelPainter("voice"), null, Modifier.size(22.dp), colorFilter = ColorFilter.tint(color))
     Canvas(Modifier.size(22.dp)) {
         val u = size.width / 24f
         // x and half-height of each bar, as in art/icons/voice.svg.
@@ -438,6 +449,7 @@ internal fun VoiceIcon(color: Color) {
 
 @Composable
 internal fun MicIcon(color: Color) {
+    if (LauncherStyle.pixelIcons) return Image(rememberPixelPainter("mic"), null, Modifier.size(22.dp), colorFilter = ColorFilter.tint(color))
     Canvas(Modifier.size(22.dp)) {
         val u = size.width / 24f
         val stroke = Stroke(2 * u, cap = StrokeCap.Round)
@@ -506,6 +518,7 @@ private fun AgentsMenu(
         label = { it.name },
         minWidth = 200.dp,
         sublabel = { it.bin },
+        icon = { runtime.linuxApps.icon(AGENT_ENTRY + it.bin, LauncherStyle.monochromeIcons) },
     ) {
         Box(Modifier.fillMaxWidth().padding(vertical = 4.dp).height(1.dp).background(Palette.border))
         Box(
@@ -533,17 +546,29 @@ private class AboveAnchor(
     )
 }
 
-/** Asking means package manager calls; a recognizer may have been installed or picked meanwhile. */
 @Composable
 internal fun rememberOpensVoice(
     runtime: Runtime,
     agent: Agent?,
     linux: Boolean,
 ): Boolean {
+    val recognizer by rememberRecognizer()
+    return linux && runtime.voice.talksTo(agent) && recognizer
+}
+
+private var recognizerFound = false
+
+/** Asking means package manager calls; a recognizer may have been installed or picked meanwhile. */
+@Composable
+internal fun rememberRecognizer(): State<Boolean> {
+    val context = LocalContext.current.applicationContext
     var resumes by remember { mutableIntStateOf(0) }
     LifecycleResumeEffect(Unit) {
         resumes++
         onPauseOrDispose {}
     }
-    return remember(agent, linux, resumes) { linux && runtime.voice.opensFor(agent) }
+    return produceState(recognizerFound, resumes) {
+        value = withContext(Dispatchers.IO) { Speech.available(context) }
+        recognizerFound = value
+    }
 }

@@ -36,15 +36,10 @@ import dev.omalauncher.pp.ui.settings.NumberOption
 import dev.omalauncher.pp.ui.settings.OptionHint
 import dev.omalauncher.pp.ui.settings.OptionLabel
 import dev.omalauncher.pp.ui.settings.StyleOption
-
-/** How big app icons draw (style.toml's icons.size), as a multiple of each place's own size. */
-val LauncherStyle.iconScale get() = style[ForkStyle.ICON_SIZE].toFloat()
-
-/** App names under their icons on home, where a cell is tall enough. */
-val LauncherStyle.homeLabels get() = style[ForkStyle.HOME_LABELS]
-
-/** App names under their icons in the drawer; android.drawer passes it on as `labels`. */
-val LauncherStyle.drawerLabels get() = style[ForkStyle.DRAWER_LABELS]
+import dev.omalauncher.pp.theme.LauncherStyle
+import dev.omalauncher.pp.theme.Palette
+import dev.omalauncher.pp.theme.hexColor
+import dev.omalauncher.pp.graphics.IconPackStore
 
 /** The colors the tint rows offer besides accent, by theme name: they follow the theme. */
 private val TintColors = listOf("red", "yellow", "green", "cyan", "blue", "magenta", "foreground")

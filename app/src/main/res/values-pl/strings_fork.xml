@@ -45,12 +45,6 @@
     <string name="fork_style_home_labels">nazwy na ekranie głównym</string>
     <string name="fork_style_drawer_labels">nazwy w szufladzie</string>
     <string name="fork_style_icons_monochrome">ikony monochromatyczne są włączone: pakiet, kształt, skala szarości i zabarwienie zadziałają, gdy ikony będą kolorowe</string>
-    <string name="fork_settings_backup">kopia zapasowa</string>
-    <string name="fork_settings_backup_subtitle">eksportuj lub importuj ekran główny, widżety i styl</string>
-    <string name="fork_backup_export">eksportuj do pliku</string>
-    <string name="fork_backup_import">importuj z pliku</string>
-    <string name="fork_backup_exported">kopia zapasowa zapisana</string>
-    <string name="fork_backup_export_failed">nie udało się zapisać kopii zapasowej: %1$s</string>
     <string name="fork_backup_import_title">zaimportować tę kopię zapasową?</string>
     <string name="fork_backup_import_message">Ekran główny, styl, twoje widżety, tarcze i aplikacje owl oraz motywy zostaną zastąpione tymi z kopii, a launcher uruchomi się ponownie: aplikacje linuksowe i terminale zostaną zamknięte. Widżety androida z innego telefonu wrócą jako kafelki do dotknięcia i ponownego dodania, a sekrety widżetów trzeba będzie wpisać jeszcze raz. Samego linuksa nie ma w kopii zapasowej.</string>
     <string name="fork_backup_import_confirm">importuj</string>
@@ -58,4 +52,6 @@
     <string name="fork_backup_newer">ta kopia pochodzi z nowszego OmaLauncher++: najpierw zaktualizuj ten</string>
     <string name="fork_backup_import_failed">nie udało się zaimportować kopii zapasowej: %1$s</string>
     <string name="fork_app_widget_restore">dotknij, by dodać go ponownie</string>
+    <string name="fork_settings_older_backup">starsza kopia zapasowa</string>
+    <string name="fork_settings_older_backup_subtitle">importuj zip z OmaLauncher++ 2.8 lub starszego</string>
 </resources>

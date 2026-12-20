@@ -9,7 +9,7 @@ PLACEHOLDER = re.compile(r"%(\d+\$)?[-#+ 0,(]*\d*(\.\d+)?[a-zA-Z%]")
 
 
 def locales():
-    return sorted(p.name.removeprefix("values-") for p in RES.glob("values-*") if re.fullmatch(r"values-[a-z]{2}", p.name))
+    return sorted(p.name.removeprefix("values-") for p in RES.glob("values-*") if re.fullmatch(r"values-([a-z]{2}|b\+zh\+Hant)", p.name))
 
 
 def escape(text):

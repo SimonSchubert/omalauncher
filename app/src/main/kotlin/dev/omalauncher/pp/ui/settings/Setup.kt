@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -62,13 +63,13 @@ import kotlinx.coroutines.launch
 import dev.omalauncher.pp.ui.BracketAction
 import dev.omalauncher.pp.ui.Glyph
 import dev.omalauncher.pp.ui.Mono
-import dev.omalauncher.pp.ui.Palette
+import dev.omalauncher.pp.theme.Palette
 import dev.omalauncher.pp.ui.Symbol
 import dev.omalauncher.pp.ui.TextSize
 import dev.omalauncher.pp.ui.bleed
 import dev.omalauncher.pp.ui.focusFromKey
 import dev.omalauncher.pp.ui.frame
-import dev.omalauncher.pp.ui.hexColor
+import dev.omalauncher.pp.theme.hexColor
 import dev.omalauncher.pp.ui.holdsKeys
 import dev.omalauncher.pp.ui.passesKeys
 import dev.omalauncher.pp.ui.takesPassedKeys
@@ -271,7 +272,7 @@ private fun Choice(
 }
 
 @Composable
-private fun Check(on: Boolean) {
+internal fun Check(on: Boolean) {
     val fill by animateColorAsState(if (on) Palette.accent else Color.Transparent, label = "check")
     Box(
         Modifier.size(22.dp).frame(1.5.dp, if (on) Palette.accent else Palette.border, fill, radius = 6.dp),
@@ -450,6 +451,7 @@ internal fun ThemeStrip(
     onBrowse: (() -> Unit)? = null,
     pickOnFocus: Boolean = false,
     pickedFocus: FocusRequester? = null,
+    listState: LazyListState? = null,
 ) {
     RescanThemes(themes)
     val list = themes.choices
@@ -467,7 +469,7 @@ internal fun ThemeStrip(
         val start = list.indexOfFirst { it.name == themes.picked }.coerceAtLeast(0)
         LazyRow(
             Modifier.bleed(gutter),
-            state = rememberLazyListState(initialFirstVisibleItemIndex = start),
+            state = listState ?: rememberLazyListState(initialFirstVisibleItemIndex = start),
             contentPadding = PaddingValues(horizontal = gutter),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {

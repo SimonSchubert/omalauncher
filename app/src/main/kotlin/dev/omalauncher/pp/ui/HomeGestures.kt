@@ -23,10 +23,10 @@ import dev.omalauncher.pp.theme.GestureAction
 import dev.omalauncher.pp.ui.home.GestureDistance
 import dev.omalauncher.pp.ui.home.HomeGesture
 import dev.omalauncher.pp.ui.home.LauncherState
-import dev.omalauncher.pp.ui.home.open
+import dev.omalauncher.pp.apps.open
 import dev.omalauncher.pp.ui.home.panelOf
 import dev.omalauncher.pp.ui.home.withAgent
-import dev.omalauncher.pp.ui.settings.SettingsPage
+import dev.omalauncher.pp.SettingsPage
 
 /** How soon a second finger has to follow the first for the two to be one gesture, rather than a swipe or a press already under way. */
 private const val TOGETHER_MS = 250L

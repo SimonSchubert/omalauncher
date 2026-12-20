@@ -49,12 +49,6 @@
     <string name="fork_style_drawer_labels">ドロワーに名前を表示</string>
     <string name="fork_style_icons_monochrome">モノクロアイコンがオンです。アイコンパック、形、グレースケール、色合いは、アイコンをカラーにすると反映されます</string>
 
-    <string name="fork_settings_backup">バックアップ</string>
-    <string name="fork_settings_backup_subtitle">ホーム、ウィジェット、スタイルをエクスポート・インポート</string>
-    <string name="fork_backup_export">ファイルにエクスポート</string>
-    <string name="fork_backup_import">ファイルからインポート</string>
-    <string name="fork_backup_exported">バックアップを保存しました</string>
-    <string name="fork_backup_export_failed">バックアップを保存できませんでした：%1$s</string>
     <string name="fork_backup_import_title">このバックアップをインポートしますか？</string>
     <string name="fork_backup_import_message">ホーム、スタイル、ウィジェット、全画面ウィジェット、owl アプリ、テーマがバックアップの内容に置き換わり、ランチャーが再起動します。Linux アプリとターミナルは閉じます。別のスマートフォンの Android ウィジェットはタイルとして戻るので、タップしてもう一度追加してください。ウィジェットの機密情報は入力し直す必要があります。Linux 自体はバックアップに含まれません。</string>
     <string name="fork_backup_import_confirm">インポート</string>
@@ -62,4 +56,6 @@
     <string name="fork_backup_newer">このバックアップは新しいバージョンの OmaLauncher++ で作成されています。先にこのランチャーを更新してください</string>
     <string name="fork_backup_import_failed">バックアップをインポートできませんでした：%1$s</string>
     <string name="fork_app_widget_restore">タップしてもう一度追加</string>
+    <string name="fork_settings_older_backup">以前のバックアップ</string>
+    <string name="fork_settings_older_backup_subtitle">OmaLauncher++ 2.8 以前の zip をインポート</string>
 </resources>

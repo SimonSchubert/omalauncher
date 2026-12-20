@@ -150,6 +150,7 @@ class WidgetAsks(
     // settings itself once Android won't ask again.
     private val any = MicPermission(activity)
     private val calendar = AskPermission(activity, Manifest.permission.READ_CALENDAR, orSettings = true)
+    private val activityRecognition = AskPermission(activity, Manifest.permission.ACTIVITY_RECOGNITION, orSettings = true)
 
     private val callLog = AskPermission(activity, Manifest.permission.READ_CALL_LOG, orSettings = true)
     private val contacts = AskPermission(activity, Manifest.permission.READ_CONTACTS, orSettings = true)
@@ -169,6 +170,8 @@ class WidgetAsks(
         WidgetPermissions.ask = any::ask
         runtime.calendar.ask = calendar::ask
         runtime.calendar.recheck()
+        runtime.steps.ask = activityRecognition::ask
+        runtime.steps.recheck()
         runtime.widgets.airpods.ask = bluetooth::ask
         runtime.widgets.airpods.recheck()
         runtime.widgets.volume.ask = bluetooth::ask
@@ -204,6 +207,7 @@ class WidgetAsks(
         runtime.dictation.askMic = null
         WidgetPermissions.ask = null
         runtime.calendar.ask = null
+        runtime.steps.ask = null
         runtime.widgets.airpods.ask = null
         runtime.widgets.volume.ask = null
         runtime.widgets.calls.ask = null

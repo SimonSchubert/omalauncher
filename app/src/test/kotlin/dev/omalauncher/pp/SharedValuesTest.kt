@@ -66,8 +66,8 @@ class SharedValuesTest {
 
     @Test
     fun everyLanguageOfferedHasItsStrings() {
-        val folders = File(root, "app/src/main/res").list()!!.filter { Regex("values-[a-z]{2}").matches(it) }.map { it.removePrefix("values-") }.toSet()
-        val offered = AppLanguage.supported.filter { it != "en" }.map { if (it == "id") "in" else it }.toSet()
+        val folders = File(root, "app/src/main/res").list()!!.filter { Regex("""values-([a-z]{2}|b\+[a-zA-Z+]+)""").matches(it) }.map { it.removePrefix("values-") }.toSet()
+        val offered = AppLanguage.supported.filter { it != "en" }.map { mapOf("id" to "in", "zh-TW" to "b+zh+Hant")[it] ?: it }.toSet()
         assertEquals("AppLanguage.supported and the res/values-* folders", folders, offered)
     }
 

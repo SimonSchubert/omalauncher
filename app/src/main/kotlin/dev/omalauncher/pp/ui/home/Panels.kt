@@ -26,7 +26,7 @@ import dev.omalauncher.pp.Runtime
 import dev.omalauncher.pp.widgets.render.LocalInputFocus
 import dev.omalauncher.pp.widgets.lang.Null
 import dev.omalauncher.pp.widgets.render.WidgetScreen
-import dev.omalauncher.pp.ui.Palette
+import dev.omalauncher.pp.theme.Palette
 import dev.omalauncher.pp.ui.holdsKeys
 
 @Composable

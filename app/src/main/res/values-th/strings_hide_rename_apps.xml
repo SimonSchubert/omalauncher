@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_tweaks_rename">เปลี่ยนชื่อ</string>
+    <string name="app_tweaks_hide">ซ่อน</string>
+    <string name="app_tweaks_unhide">เลิกซ่อน</string>
+    <string name="app_tweaks_settings">แอปที่ซ่อน</string>
+    <plurals name="app_tweaks_settings_subtitle">
+        <item quantity="one">ซ่อนอยู่ %1$d · ซ่อนและเปลี่ยนชื่อแอป</item>
+        <item quantity="other">ซ่อนอยู่ %1$d · ซ่อนและเปลี่ยนชื่อแอป</item>
+    </plurals>
+    <string name="app_tweaks_settings_none">ซ่อนและเปลี่ยนชื่อแอป</string>
+    <string name="app_tweaks_title">แอปที่ซ่อน</string>
+    <string name="app_tweaks_search">ค้นหาแอป</string>
+    <string name="app_tweaks_intro">แอปที่ซ่อนจะไม่อยู่ในลิ้นชักแอป แอปล่าสุด และการค้นหาของแถบ แต่แอปที่อยู่บนหน้าแรกจะยังอยู่ แอปที่เปลี่ยนชื่อจะใช้ชื่อใหม่ทุกที่ Agent เปลี่ยนทั้งสองอย่างได้ใน ~/.config/omalauncher/apps/apps.toml</string>
+    <string name="app_tweaks_find_hidden">ค้นหาแอปที่ซ่อนด้วยชื่อเต็ม</string>
+    <string name="app_tweaks_on">เปิด</string>
+    <string name="app_tweaks_off">ปิด</string>
+    <string name="app_tweaks_hidden_section">ซ่อนอยู่</string>
+    <string name="app_tweaks_shown_section">แสดงอยู่</string>
+    <string name="app_tweaks_show">แสดง</string>
+    <string name="app_tweaks_none">ไม่มีแอปที่ตรงกัน</string>
+    <string name="app_tweaks_own_name">เดิมชื่อ %1$s</string>
+    <string name="app_tweaks_kind_linux">linux</string>
+    <string name="app_tweaks_kind_owl">แอป owl</string>
+    <string name="app_tweaks_kind_shortcut">ทางลัด</string>
+    <string name="app_tweaks_kind_work">งาน</string>
+    <string name="app_tweaks_kind_clone">โคลน</string>
+    <string name="app_tweaks_rename_title">เปลี่ยนชื่อ %1$s</string>
+    <string name="app_tweaks_rename_hint">ใช้ทุกที่: หน้าแรก ลิ้นชักแอป แอปล่าสุด และการค้นหา</string>
+    <string name="app_tweaks_rename_confirm">เปลี่ยนชื่อ</string>
+    <string name="app_tweaks_rename_reset">ชื่อเดิม</string>
+</resources>

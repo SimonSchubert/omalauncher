@@ -36,6 +36,9 @@ class TerminalSession(
     private val outbox = LinkedBlockingQueue<ByteArray>()
     private val writer: Thread
 
+    @Volatile var hasOutput = false
+        private set
+
     @Volatile var exitCode: Int? = null
         private set
 
@@ -71,6 +74,7 @@ class TerminalSession(
             val left = vt.write(buf, n)
             if (left and Vt.REPLIES != 0) vt.replies()?.let(::send)
             if (left and Vt.EVENTS != 0) for (e in vt.events()) onEvent(e)
+            hasOutput = true
             onOutput()
         }
         open = false

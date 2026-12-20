@@ -16,7 +16,7 @@ import dev.omalauncher.pp.InstantActivity
 import dev.omalauncher.pp.storage.LauncherData
 import dev.omalauncher.pp.R
 import dev.omalauncher.pp.theme.Toml
-import dev.omalauncher.pp.ui.home.AppHit
+import dev.omalauncher.pp.apps.AppHit
 import dev.omalauncher.pp.upgrade.SyncedFile
 import dev.omalauncher.pp.widgets.Shortcut
 import dev.omalauncher.pp.widgets.runtime.MediaListener
@@ -30,6 +30,7 @@ import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.temporal.ChronoUnit
 import dev.omalauncher.pp.widgets.app
+import dev.omalauncher.pp.TimesUpActivity
 
 /**
  * Focus mode and app timers on the phone. focus.toml ([FocusFile]) in the launcher's data, which Linux sees as
@@ -312,6 +313,7 @@ class Focus(
                 is AppHit.Shortcut -> listOf(hit.shortcut.ref.packageName)
                 is AppHit.Linux -> listOf("linux:" + hit.app.id)
                 is AppHit.Owl -> listOf("owl:" + hit.spec.file.name)
+                is AppHit.Store -> emptyList()
             }
 
         fun ids(shortcut: Shortcut): List<String> =

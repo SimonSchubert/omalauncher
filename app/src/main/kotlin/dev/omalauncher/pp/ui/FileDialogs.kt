@@ -53,6 +53,9 @@ import dev.omalauncher.pp.R
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
+import dev.omalauncher.pp.graphics.decodeForScreen
+import dev.omalauncher.pp.theme.LauncherStyle
+import dev.omalauncher.pp.theme.Palette
 
 @Composable
 internal fun DialogFrame(

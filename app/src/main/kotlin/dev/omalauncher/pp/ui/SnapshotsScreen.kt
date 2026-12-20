@@ -43,6 +43,7 @@ import dev.omalauncher.pp.ui.settings.Heading
 import dev.omalauncher.pp.ui.settings.LinuxScreen
 import dev.omalauncher.pp.ui.settings.OptionHint
 import dev.omalauncher.pp.ui.settings.StyleOption
+import dev.omalauncher.pp.theme.Palette
 
 /** Settings › linux's row for [SnapshotsScreen]: how many there are, or what they're for while there are none. */
 @Composable

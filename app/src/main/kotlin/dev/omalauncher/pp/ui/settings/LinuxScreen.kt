@@ -1,5 +1,6 @@
 package dev.omalauncher.pp.ui.settings
 
+import dev.omalauncher.pp.ui.LocalPanelScrollEnd
 import android.Manifest
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -50,7 +51,7 @@ import dev.omalauncher.pp.ui.BracketAction
 import dev.omalauncher.pp.ui.JobLog
 import dev.omalauncher.pp.ui.Mono
 import dev.omalauncher.pp.ui.OverlayPanel
-import dev.omalauncher.pp.ui.Palette
+import dev.omalauncher.pp.theme.Palette
 import dev.omalauncher.pp.ui.ReadingWidth
 import dev.omalauncher.pp.ui.TextSize
 import dev.omalauncher.pp.ui.card
@@ -69,8 +70,8 @@ fun LinuxScreen(
     onSnapshots: (() -> Unit)? = null,
 ) {
     val state by runtime.bootstrap.state.collectAsState()
-    OverlayPanel(stringResource(R.string.linux_title), onDismiss, contentWidth = ReadingWidth) {
-        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 4.dp)) {
+    OverlayPanel(stringResource(R.string.linux_title), onDismiss, contentWidth = ReadingWidth, scrollsUnderBars = true) {
+        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(LocalPanelScrollEnd.current).padding(horizontal = 4.dp)) {
             when (val s = state) {
                 LinuxState.Checking -> BasicText(stringResource(R.string.settings_checking), style = Mono.copy(color = Palette.muted))
                 LinuxState.NotInstalled -> InstallOffer(runtime)

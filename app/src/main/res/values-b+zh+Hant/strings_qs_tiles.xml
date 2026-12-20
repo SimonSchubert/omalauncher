@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="qs_tiles_linux">Linux</string>
+    <string name="qs_tiles_terminal">終端機</string>
+    <string name="qs_tiles_ask">詢問代理</string>
+    <string name="qs_tiles_not_installed">未安裝</string>
+    <string name="qs_tiles_installing">正在安裝…</string>
+    <string name="qs_tiles_failed">安裝失敗</string>
+    <string name="qs_tiles_removing">正在移除…</string>
+    <string name="qs_tiles_off">已關機</string>
+    <string name="qs_tiles_starting">正在啟動…</string>
+    <string name="qs_tiles_running">執行中</string>
+    <string name="qs_tiles_stopping">正在關機…</string>
+    <string name="qs_tiles_starts_linux">會啟動 Linux</string>
+    <string name="qs_tiles_needs_linux">安裝 Linux</string>
+    <string name="qs_tiles_starting_linux">正在啟動 Linux…</string>
+    <string name="qs_tiles_shut_down_title">要將 linux 關機嗎？</string>
+    <string name="qs_tiles_shut_down_body">關閉 Linux 應用程式和終端機，並停止在其中工作的代理；檔案和套件都會保留。它會一直保持關機（重新啟動後也是），直到你再次啟動它。</string>
+    <string name="qs_tiles_title">快速設定圖塊</string>
+    <string name="qs_tiles_subtitle">在 android 快速設定中加入 linux、終端機和詢問代理</string>
+    <string name="qs_tiles_linux_about">顯示 Linux 是否正在執行。輕觸即可啟動或關機；長按會開啟 設定 › linux。</string>
+    <string name="qs_tiles_terminal_about">開啟終端機；如果 Linux 已關機，會先啟動它。</string>
+    <string name="qs_tiles_ask_about">開啟主畫面，輸入列已準備好接收傳給代理的提示詞。</string>
+    <string name="qs_tiles_add">新增</string>
+    <string name="qs_tiles_added">已新增到快速設定</string>
+    <string name="qs_tiles_already_added">已在快速設定中</string>
+    <string name="qs_tiles_add_failed">android 沒有新增它；請在通知欄的編輯模式中新增</string>
+    <string name="qs_tiles_ask_opens">詢問代理開啟</string>
+    <string name="qs_tiles_ask_type">鍵盤</string>
+    <string name="qs_tiles_ask_voice">語音</string>
+    <string name="qs_tiles_ask_no_mic">未允許使用麥克風，所以會開啟鍵盤</string>
+    <string name="qs_tiles_hint">也可以把通知欄完全拉下，輕觸鉛筆圖示，再把圖塊拖進去。</string>
+</resources>

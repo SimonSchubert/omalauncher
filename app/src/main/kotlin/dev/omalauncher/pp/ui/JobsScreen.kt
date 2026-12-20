@@ -68,6 +68,7 @@ import java.util.Locale
 import dev.omalauncher.pp.ui.settings.OptionHint
 import dev.omalauncher.pp.ui.settings.OptionLabel
 import dev.omalauncher.pp.ui.settings.StyleOption
+import dev.omalauncher.pp.theme.Palette
 
 /**
  * Scheduled agent jobs (see [dev.omalauncher.pp.jobs.Jobs]): each one's schedule and last run, to run now, edit or

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="agent_status_channel">Coding agent</string>
+    <string name="agent_status_channel_description">สิ่งที่ coding agent แต่ละตัวในเทอร์มินัลกำลังทำ: เสร็จแล้ว รอคุณ หรือขออนุญาต</string>
+    <string name="agent_status_title">%1$s · %2$s</string>
+    <string name="agent_status_line">%1$s · %2$s</string>
+    <string name="agent_status_running">กำลังทำงาน</string>
+    <string name="agent_status_input">รอคุณอยู่</string>
+    <string name="agent_status_permission">ขออนุญาต</string>
+    <string name="agent_status_permission_terminal">ขออนุญาตในเทอร์มินัล</string>
+    <string name="agent_status_done">เสร็จแล้ว</string>
+    <string name="agent_status_allow">อนุญาต</string>
+    <string name="agent_status_deny">ปฏิเสธ</string>
+    <string name="agent_status_setting">การแจ้งเตือน</string>
+    <string name="agent_status_setting_description">แต่ละเซสชันในเทอร์มินัลจะได้รับการแจ้งเตือนเมื่อเสร็จหรือรอคุณ และตอบคำขออนุญาตได้จากตรงนั้น เสียงของการแจ้งเตือนเป็นไปตามการตั้งค่าการแจ้งเตือนของคุณ</string>
+    <string name="agent_status_on">เปิด</string>
+    <string name="agent_status_off">ปิด</string>
+</resources>

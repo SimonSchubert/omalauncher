@@ -1,5 +1,6 @@
 package dev.omalauncher.pp.ui.home
 
+import dev.omalauncher.pp.ui.LocalPanelScrollEnd
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -52,6 +53,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import dev.omalauncher.pp.R
 import dev.omalauncher.pp.Runtime
+import dev.omalauncher.pp.theme.LauncherStyle
 import dev.omalauncher.pp.widgets.HomeItem
 import dev.omalauncher.pp.widgets.WidgetItem
 import dev.omalauncher.pp.widgets.WidgetSpec
@@ -60,7 +62,8 @@ import dev.omalauncher.pp.ui.BracketAction
 import dev.omalauncher.pp.ui.ConfirmDialog
 import dev.omalauncher.pp.ui.Mono
 import dev.omalauncher.pp.ui.OverlayPanel
-import dev.omalauncher.pp.ui.Palette
+import dev.omalauncher.pp.theme.Palette
+import dev.omalauncher.pp.ui.Mark
 import dev.omalauncher.pp.ui.ReadingWidth
 import dev.omalauncher.pp.ui.TextSize
 import dev.omalauncher.pp.ui.activateKeys
@@ -93,7 +96,7 @@ internal fun PagesScreen(
         engine.pages.getOrNull(i)?.let { handles[it]?.requestFocus() }
         follow = null
     }
-    OverlayPanel(stringResource(R.string.pages_title), onDismiss, contentWidth = ReadingWidth) {
+    OverlayPanel(stringResource(R.string.pages_title), onDismiss, contentWidth = ReadingWidth, scrollsUnderBars = true) {
         BasicText(
             stringResource(R.string.pages_intro),
             style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small),
@@ -105,7 +108,7 @@ internal fun PagesScreen(
             BasicText(stringResource(R.string.pages_loading), style = Mono.copy(color = Palette.muted))
             return@OverlayPanel
         }
-        Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(RowGap)) {
+        Column(Modifier.verticalScroll(rememberScrollState()).padding(LocalPanelScrollEnd.current), verticalArrangement = Arrangement.spacedBy(RowGap)) {
             for (page in if (dragged == null) pages else order) {
                 key(page) {
                     val handleFocus = remember { FocusRequester() }
@@ -244,7 +247,7 @@ private fun PageRow(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(handle.width(56.dp).fillMaxHeight(), contentAlignment = Alignment.Center) {
-            BasicText("≡", style = Mono.copy(color = if (lifted) Palette.accent else Palette.muted, fontSize = 34.sp))
+            Mark("≡", "handle", if (lifted) Palette.accent else Palette.muted, fontSize = if (LauncherStyle.pixelIcons) 18.sp else 34.sp)
         }
         Spacer(Modifier.width(4.dp))
         Column(Modifier.weight(1f).padding(vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {

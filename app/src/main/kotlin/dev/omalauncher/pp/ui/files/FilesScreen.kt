@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -32,6 +31,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.foundation.focusGroup
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.pluralStringResource
@@ -45,6 +45,7 @@ import dev.omalauncher.pp.Runtime
 import dev.omalauncher.pp.linux.GuestEntry
 import dev.omalauncher.pp.linux.shellQuote
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -53,9 +54,9 @@ import dev.omalauncher.pp.ui.ConfirmDialog
 import dev.omalauncher.pp.ui.Icons
 import dev.omalauncher.pp.ui.ImageViewer
 import dev.omalauncher.pp.ui.Mono
-import dev.omalauncher.pp.ui.Palette
+import dev.omalauncher.pp.theme.Palette
 import dev.omalauncher.pp.ui.PanelFrame
-import dev.omalauncher.pp.ui.PanelGap
+import dev.omalauncher.pp.ui.panelInsets
 import dev.omalauncher.pp.ui.PanelIcon
 import dev.omalauncher.pp.ui.PanelSearchField
 import dev.omalauncher.pp.ui.PanelTitle
@@ -65,6 +66,8 @@ import dev.omalauncher.pp.ui.holdsKeys
 import dev.omalauncher.pp.ui.passesKeys
 import dev.omalauncher.pp.ui.settings.rememberAddPhoneFolder
 import dev.omalauncher.pp.ui.takesPassedKeys
+import dev.omalauncher.pp.storage.mimeOf
+import dev.omalauncher.pp.storage.isText
 
 @Composable
 fun FilesScreen(
@@ -92,12 +95,14 @@ fun FilesScreen(
     var viewing by remember { mutableStateOf<File?>(null) }
     var dialog by remember { mutableStateOf<FileDialog?>(null) }
     var menuOpen by remember { mutableStateOf(false) }
+    var opening by remember { mutableStateOf<Job?>(null) }
+    val dates = remember(context, LocalConfiguration.current) { FileDates(context) }
     val atPhoneFolders = path == FilesFs.PHONE + "/"
 
     val entries by produceState<List<GuestEntry>?>(null, path, showHidden, reload, runtime.phoneFolders.changes) {
         value = withContext(Dispatchers.IO) { runCatching { fs.list(path, showHidden) }.getOrDefault(emptyList()) }
     }
-    val shown = entries?.filter { e -> query.isNullOrBlank() || query!!.lowercase() in e.name.lowercase() }
+    val shown = remember(entries, query) { entries?.filter { e -> query.isNullOrBlank() || query!!.lowercase() in e.name.lowercase() } }
     val listState = rememberLazyListState()
     LaunchedEffect(path) { listState.scrollToItem(0) }
     var landing by remember { mutableStateOf<String?>(null) }
@@ -168,31 +173,35 @@ fun FilesScreen(
     fun edit(entry: GuestEntry) = runtime.edit(entry.path)
 
     /** Null for a link out of Linux, like one into /proc, which Linux sees and Files doesn't. */
-    fun hostFile(entry: GuestEntry): File? =
+    suspend fun hostFile(entry: GuestEntry): File? =
         try {
-            fs.host(entry.path).also { if (!it.exists()) throw IOException(resources.getString(R.string.files_leads_to_nothing)) }
+            withContext(Dispatchers.IO) { fs.host(entry.path).also { if (!it.exists()) throw IOException(resources.getString(R.string.files_leads_to_nothing)) } }
         } catch (e: IOException) {
             toast(resources.getString(R.string.files_cant_open, entry.name, e.message))
             null
         }
 
     fun handOver(entry: GuestEntry, share: Boolean) {
-        if (!fs.isPhone(entry.path)) return hostFile(entry)?.let { openWithAndroid(it, share) } ?: Unit
         scope.launch {
+            if (!fs.isPhone(entry.path)) return@launch hostFile(entry)?.let { openWithAndroid(it, share) } ?: Unit
             val uri = withContext(Dispatchers.IO) { runCatching { fs.uri(entry.path) }.getOrNull() }
             if (uri == null) toast(resources.getString(R.string.files_cant_hand_over, entry.name)) else openUri(uri, entry.name, share)
         }
     }
 
     fun open(entry: GuestEntry) {
-        if (entry.isDir) return navigate(fs.resolve(entry.path))
-        if (fs.isPhone(entry.path)) return handOver(entry, share = false)
-        val file = hostFile(entry) ?: return
-        when {
-            isImage(entry.name) -> viewing = file
-            isText(entry.name, file) -> edit(entry)
-            else -> openWithAndroid(file)
-        }
+        if (fs.isPhone(entry.path)) return if (entry.isDir) navigate(fs.resolve(entry.path)) else handOver(entry, share = false)
+        if (opening?.isActive == true) return
+        opening =
+            scope.launch {
+                if (entry.isDir) return@launch navigate(withContext(Dispatchers.IO) { fs.resolve(entry.path) })
+                val file = hostFile(entry) ?: return@launch
+                when {
+                    isImage(entry.name) -> viewing = file
+                    withContext(Dispatchers.IO) { isText(entry.name, file) } -> edit(entry)
+                    else -> openWithAndroid(file)
+                }
+            }
     }
 
     BackHandler {
@@ -209,7 +218,7 @@ fun FilesScreen(
         }
     }
 
-    Box(Modifier.fillMaxSize().background(Palette.background).safeDrawingPadding().padding(PanelGap)) {
+    Box(Modifier.fillMaxSize().background(Palette.background).panelInsets()) {
         val q = query
         val close = remember { FocusRequester() }
         PanelFrame(
@@ -285,6 +294,7 @@ fun FilesScreen(
                                 FileRow(
                                     modifier = (if (i == landAt) Modifier.focusRequester(land).takesPassedKeys() else Modifier).passesKeys(land, rows),
                                     entry = entry,
+                                    dates = dates,
                                     selected = entry.path in selected,
                                     onClick = {
                                         if (selected.isEmpty()) {

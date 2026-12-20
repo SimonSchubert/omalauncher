@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_tweaks_rename">přejmenovat</string>
+    <string name="app_tweaks_hide">skrýt</string>
+    <string name="app_tweaks_unhide">zobrazit</string>
+    <string name="app_tweaks_settings">skryté aplikace</string>
+    <plurals name="app_tweaks_settings_subtitle">
+        <item quantity="one">%1$d skrytá · skrýt a přejmenovat aplikace</item>
+        <item quantity="few">%1$d skryté · skrýt a přejmenovat aplikace</item>
+        <item quantity="many">%1$d skryté · skrýt a přejmenovat aplikace</item>
+        <item quantity="other">%1$d skrytých · skrýt a přejmenovat aplikace</item>
+    </plurals>
+    <string name="app_tweaks_settings_none">skrýt a přejmenovat aplikace</string>
+    <string name="app_tweaks_title">skryté aplikace</string>
+    <string name="app_tweaks_search">hledat aplikace</string>
+    <string name="app_tweaks_intro">Skryté aplikace se nezobrazují v seznamu aplikací, nedávných aplikacích ani v hledání v liště; aplikace na ploše tam zůstane. Přejmenovaná aplikace se všude jmenuje novým názvem. Agenti můžou obojí změnit v ~/.config/omalauncher/apps/apps.toml.</string>
+    <string name="app_tweaks_find_hidden">najít skryté podle celého názvu</string>
+    <string name="app_tweaks_on">zapnuto</string>
+    <string name="app_tweaks_off">vypnuto</string>
+    <string name="app_tweaks_hidden_section">skryté</string>
+    <string name="app_tweaks_shown_section">zobrazené</string>
+    <string name="app_tweaks_show">zobrazit</string>
+    <string name="app_tweaks_none">žádná aplikace neodpovídá</string>
+    <string name="app_tweaks_own_name">dříve %1$s</string>
+    <string name="app_tweaks_kind_linux">linux</string>
+    <string name="app_tweaks_kind_owl">owl aplikace</string>
+    <string name="app_tweaks_kind_shortcut">zkratka</string>
+    <string name="app_tweaks_kind_work">pracovní</string>
+    <string name="app_tweaks_kind_clone">klon</string>
+    <string name="app_tweaks_rename_title">přejmenovat %1$s</string>
+    <string name="app_tweaks_rename_hint">platí všude: na ploše, v seznamu aplikací, nedávných aplikacích a hledání</string>
+    <string name="app_tweaks_rename_confirm">přejmenovat</string>
+    <string name="app_tweaks_rename_reset">původní název</string>
+</resources>

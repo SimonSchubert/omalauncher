@@ -35,14 +35,15 @@ import androidx.compose.ui.res.stringResource
 import dev.omalauncher.pp.R
 import dev.omalauncher.pp.apps.spokenLabel
 import dev.omalauncher.pp.widgets.Shortcut
-import dev.omalauncher.pp.ui.LauncherStyle
+import dev.omalauncher.pp.theme.LauncherStyle
 import dev.omalauncher.pp.ui.Mono
-import dev.omalauncher.pp.ui.Palette
+import dev.omalauncher.pp.theme.Palette
 import dev.omalauncher.pp.ui.TextSize
 import dev.omalauncher.pp.ui.frame
 import dev.omalauncher.pp.ui.tile
-import dev.omalauncher.pp.ui.homeLabels
-import dev.omalauncher.pp.ui.iconScale
+import dev.omalauncher.pp.theme.homeLabels
+import dev.omalauncher.pp.theme.iconScale
+import dev.omalauncher.pp.apps.initials
 
 @Composable
 fun ShortcutTile(
@@ -154,13 +155,3 @@ internal fun IconBadge(
     content: @Composable BoxScope.() -> Unit,
 ) = Box(Modifier.size(size).clip(LauncherStyle.shape(size / 2)).background(fill), contentAlignment = Alignment.Center, content = content)
 
-private val NON_ALNUM = Regex("[^A-Za-z0-9]+")
-
-internal fun initials(name: String): String {
-    val words = name.split(NON_ALNUM).filter { it.isNotEmpty() }
-    return when {
-        words.size >= 2 -> "${words[0][0]}${words[1][0]}".uppercase()
-        words.isNotEmpty() -> words[0].take(2).replaceFirstChar(Char::uppercase)
-        else -> "?"
-    }
-}

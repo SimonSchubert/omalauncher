@@ -28,7 +28,7 @@ import dev.omalauncher.pp.linux.Proot
 import dev.omalauncher.pp.linux.forEachOutputLine
 import dev.omalauncher.pp.system.registerNotExported
 import dev.omalauncher.pp.theme.Toml
-import dev.omalauncher.pp.ui.settings.SettingsPage
+import dev.omalauncher.pp.SettingsPage
 import dev.omalauncher.pp.upgrade.Managed
 import dev.omalauncher.pp.upgrade.Policy
 import dev.omalauncher.pp.upgrade.SyncedFile

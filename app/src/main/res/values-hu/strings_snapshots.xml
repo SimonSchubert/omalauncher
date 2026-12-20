@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="snapshots_title">pillanatképek</string>
+    <string name="snapshots_row_none">még nincs · visszavonhat egy frissítést, ami elrontott valamit</string>
+    <plurals name="snapshots_row">
+    <item quantity="one">%d pillanatkép, amire visszaállhat</item>
+    <item quantity="other">%d pillanatkép, amire visszaállhat</item>
+    </plurals>
+    <string name="snapshots_body">A pillanatkép megőrzi a Linux-rendszert úgy, ahogy van: a csomagjait és mindent az /etc, /usr, /var és /opt mappában. Egy visszaállítása visszavon egy frissítést, ami elrontott valamit. A /root és a /home, a saját fájljai, változatlanok maradnak, hacsak másképp nem dönt. A pillanatképek megosztják egymással azt, ami nem változott közöttük, így egy frissítés utáni csak annyi helyet foglal, amennyit a frissítés megváltoztatott.</string>
+    <string name="snapshots_storage">%1$s szabad · a pillanatképek %2$s helyet foglalnak</string>
+    <string name="snapshots_take">pillanatkép most</string>
+    <string name="snapshots_low_space">kevés a tárhely: a frissítés előtti pillanatkép kimarad, ha nincs hely neki</string>
+    <string name="snapshots_list">pillanatképek</string>
+    <string name="snapshots_none">még nincs</string>
+    <string name="snapshots_options">beállítások</string>
+    <string name="snapshots_option_before_update">frissítések előtt</string>
+    <string name="snapshots_option_on">pillanatkép</string>
+    <string name="snapshots_option_off">nem kell</string>
+    <string name="snapshots_option_keep">megtartás</string>
+    <string name="snapshots_option_keep_hint">a legújabbak; a következő pillanatkép törli a régebbieket</string>
+    <string name="snapshots_option_home">/root, /home</string>
+    <string name="snapshots_option_home_in">a pillanatképekben</string>
+    <string name="snapshots_option_home_out">kihagyva</string>
+    <string name="snapshots_reason_update">frissítés előtt</string>
+    <string name="snapshots_reason_manual">kézzel készült</string>
+    <string name="snapshots_details">%1$s · %2$s saját · %3$s rendszer</string>
+    <string name="snapshots_restore">visszaállítás</string>
+    <string name="snapshots_delete">törlés</string>
+    <string name="snapshots_restore_ask">visszaállítja a Linuxot erre a pillanatképre?</string>
+    <string name="snapshots_restore_body">A Linux leáll, visszaáll az akkori állapotára, és újraindul: az azóta telepített vagy frissített csomagok is visszaállnak. A /root és a /home változatlan marad.</string>
+    <string name="snapshots_restore_body_home">A Linux leáll, visszaáll az akkori állapotára, és újraindul: az azóta telepített vagy frissített csomagok is visszaállnak, és a /root és a /home is. Az ott azóta módosított fájlok elvesznek.</string>
+    <string name="snapshots_restore_home">/root, /home</string>
+    <string name="snapshots_restore_home_keep">megtartás</string>
+    <string name="snapshots_restore_home_back">visszaállítás</string>
+    <string name="snapshots_delete_ask">törli ezt a pillanatképet?</string>
+    <string name="snapshots_job_taking">pillanatkép készítése</string>
+    <string name="snapshots_job_restoring">pillanatkép visszaállítása</string>
+    <string name="snapshots_step_scanning">a rendszer beolvasása…</string>
+    <string name="snapshots_step_storing">%1$s / %2$s tárolva</string>
+    <string name="snapshots_step_saving">mentés…</string>
+    <string name="snapshots_step_unpacking">%1$d / %2$d fájl</string>
+    <string name="snapshots_step_swapping">a helyére tétel…</string>
+    <string name="snapshots_no_room">nincs pillanatkép: %1$s szabad hely kell hozzá, és csak %2$s van</string>
+    <string name="snapshots_no_room_restore">nincs elég tárhely a visszaállításhoz: %1$s szabad hely kell, és csak %2$s van</string>
+    <string name="snapshots_ran_out">elfogyott a tárhely, ezért a pillanatkép leállt</string>
+    <string name="snapshots_gone">ez a pillanatkép már nincs meg</string>
+    <string name="snapshots_damaged">egy pillanatképfájl sérült (%1$s); semmi sem változott</string>
+</resources>

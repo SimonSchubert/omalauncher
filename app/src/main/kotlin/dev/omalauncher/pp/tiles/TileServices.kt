@@ -17,11 +17,12 @@ import dev.omalauncher.pp.R
 import dev.omalauncher.pp.Runtime
 import dev.omalauncher.pp.SettingsActivity
 import dev.omalauncher.pp.theme.TileStyle
-import dev.omalauncher.pp.ui.settings.SettingsPage
+import dev.omalauncher.pp.SettingsPage
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
+import dev.omalauncher.pp.LinuxPowerActivity
 
 /**
  * A quick settings tile of the launcher's. While the shade shows it, it follows [QuickTiles.updates]; in between,

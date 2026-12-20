@@ -33,17 +33,18 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asAndroidPath
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.vector.PathParser
 import androidx.core.graphics.createBitmap
 import androidx.core.net.toUri
-import dev.omalauncher.pp.ui.IconLook
-import dev.omalauncher.pp.ui.IconPackStore
-import dev.omalauncher.pp.ui.LauncherStyle
-import dev.omalauncher.pp.ui.finishIcon
-import dev.omalauncher.pp.ui.iconMask
+import dev.omalauncher.pp.graphics.IconLook
+import dev.omalauncher.pp.graphics.IconPackStore
+import dev.omalauncher.pp.theme.LauncherStyle
+import dev.omalauncher.pp.graphics.finishIcon
+import dev.omalauncher.pp.graphics.iconMask
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -284,6 +285,21 @@ class AndroidAppCatalog(
         reload()
     }
 
+    private class Landed(
+        val icon: ImageBitmap,
+        val mask: ImageBitmap,
+    )
+
+    private val landing =
+        Batched<String, Landed>(scope, ICONS_EVERY_MS) { batch ->
+            Snapshot.withMutableSnapshot {
+                for ((key, l) in batch) {
+                    icons[key] = l.icon
+                    masks[key] = l.mask
+                }
+            }
+        }
+
     fun start() {
         launcherApps.registerCallback(
             object : LauncherApps.Callback() {
@@ -499,7 +515,8 @@ class AndroidAppCatalog(
 
     fun checkShortcutAccess() {
         scope.launch {
-            if (withContext(Dispatchers.IO) { canListShortcuts() } != listsShortcuts) reload()
+            val access = withContext(Dispatchers.IO) { canListShortcuts() }
+            if (access != listsShortcuts || (!listed && loading?.isActive != true)) reload()
         }
     }
 
@@ -577,6 +594,7 @@ class AndroidAppCatalog(
         loading?.cancel()
         loading =
             scope.launch {
+                landing.flush()
                 if (evict != null) {
                     icons.keys.removeAll { it.startsWith("$evict/") }
                     masks.keys.removeAll { it.startsWith("$evict/") }
@@ -591,7 +609,11 @@ class AndroidAppCatalog(
                 // The system can fail a call partway: a label's lookup threw BadParcelableException on a Galaxy A15
                 // when its process died or binder ran out of buffer.
                 val infos =
-                    try {
+                    retrying(LIST_AGAIN_MS, failed = { Log.w(TAG, "cannot list apps", it) }) {
+                        paused = emptySet()
+                        clones = emptySet()
+                        works = emptySet()
+                        made = emptyList()
                         withContext(Dispatchers.IO) {
                             val me = Process.myUserHandle()
                             // The system lists the profiles it lets a launcher see, ours included.
@@ -618,16 +640,12 @@ class AndroidAppCatalog(
                                         .onFailure { Log.w(TAG, "cannot list apps in $user", it) }
                                         .getOrDefault(emptyList())
                                         .filter { it.componentName.packageName != context.packageName }
+                                        .also { if (user == me) check(it.isNotEmpty()) { "Android listed no apps" } }
                                         .map { it to AndroidApp(it.label.toString(), it.componentName, user, profile, it.applicationInfo.flags and ApplicationInfo.FLAG_SYSTEM != 0, clone = clone, privateSpace = secret) }
                                 }
                                 .sortedWith(compareBy({ it.second.label.lowercase() }, { it.second.profile != null }))
                         }
-                    } catch (e: CancellationException) {
-                        throw e
-                    } catch (e: Exception) {
-                        Log.w(TAG, "cannot list apps", e)
-                        return@launch
-                    }
+                    } ?: return@launch
                 listsShortcuts = canList
                 pausedProfiles = paused
                 cloneProfiles = clones
@@ -650,7 +668,7 @@ class AndroidAppCatalog(
                 masks.keys.retainAll(present)
                 val first = iconsFirst()
                 for ((info, app) in infos.sortedBy { it.second.key !in first }) {
-                    if (app.key !in icons || app.key in stale) loadIcon(app.key, markOf(app.profile)) { iconPacks.iconFor(look, app.component) ?: info.getIcon(0) }
+                    if (app.key !in icons || app.key in stale) loadIcon(app.key, markOf(app.profile), now = app.key in first) { iconPacks.iconFor(look, app.component) ?: info.getIcon(0) }
                 }
                 // Apps change a shortcut's icon without an update.
                 for ((info, shortcut) in made) {
@@ -677,6 +695,7 @@ class AndroidAppCatalog(
                 shortcuts += pinned
             }
             val present = pinned.mapTo(HashSet()) { it.key }
+            landing.flush()
             val gone = icons.keys.filterTo(HashSet()) { it.startsWith("$packageName/#") && it !in present }
             icons.keys.removeAll(gone)
             masks.keys.removeAll(gone)
@@ -702,6 +721,7 @@ class AndroidAppCatalog(
     private fun CoroutineScope.loadIcon(
         key: String,
         mark: Path?,
+        now: Boolean = false,
         drawable: () -> Drawable?,
     ) = launch {
         val drawn = look
@@ -709,10 +729,7 @@ class AndroidAppCatalog(
         // One drawn in a look that changed meanwhile waits for the next reload, which draws it in the new one.
         if (drawn != look) return@launch
         stale -= key
-        if (rendered != null) {
-            icons[key] = rendered.first
-            masks[key] = rendered.second
-        }
+        if (rendered != null) landing.put(key, Landed(rendered.first, rendered.second), now)
     }
 
     private fun render(
@@ -786,6 +803,8 @@ class AndroidAppCatalog(
 
     companion object {
         private const val TAG = "apps"
+        private const val ICONS_EVERY_MS = 16L
+        private val LIST_AGAIN_MS = listOf(1_000L, 2_000L, 5_000L, 15_000L, 60_000L)
 
         private const val HIDE_PRIVATE = "hide_while_locked"
         private val shortcutOrder = compareBy<AndroidShortcut>({ it.label.lowercase() }, { it.profile != null })

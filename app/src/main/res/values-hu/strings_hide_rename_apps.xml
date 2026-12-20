@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_tweaks_rename">átnevezés</string>
+    <string name="app_tweaks_hide">elrejtés</string>
+    <string name="app_tweaks_unhide">megjelenítés</string>
+    <string name="app_tweaks_settings">rejtett appok</string>
+    <plurals name="app_tweaks_settings_subtitle">
+    <item quantity="one">%1$d rejtett · appok elrejtése és átnevezése</item>
+    <item quantity="other">%1$d rejtett · appok elrejtése és átnevezése</item>
+    </plurals>
+    <string name="app_tweaks_settings_none">appok elrejtése és átnevezése</string>
+    <string name="app_tweaks_title">rejtett appok</string>
+    <string name="app_tweaks_search">appok keresése</string>
+    <string name="app_tweaks_intro">A rejtett appok nem jelennek meg az appfiókban, a legutóbbi appok között és a sáv keresésében; a kezdőképernyőn lévő ott marad. Az átnevezett app mindenhol az új nevén szerepel. Az ügynökök mindkettőt módosíthatják a ~/.config/omalauncher/apps/apps.toml fájlban.</string>
+    <string name="app_tweaks_find_hidden">rejtettek keresése teljes névvel</string>
+    <string name="app_tweaks_on">be</string>
+    <string name="app_tweaks_off">ki</string>
+    <string name="app_tweaks_hidden_section">rejtett</string>
+    <string name="app_tweaks_shown_section">látható</string>
+    <string name="app_tweaks_show">megjelenítés</string>
+    <string name="app_tweaks_none">nincs egyező app</string>
+    <string name="app_tweaks_own_name">korábban: %1$s</string>
+    <string name="app_tweaks_kind_linux">linux</string>
+    <string name="app_tweaks_kind_owl">owl-app</string>
+    <string name="app_tweaks_kind_shortcut">parancsikon</string>
+    <string name="app_tweaks_kind_work">munkahelyi</string>
+    <string name="app_tweaks_kind_clone">klón</string>
+    <string name="app_tweaks_rename_title">%1$s átnevezése</string>
+    <string name="app_tweaks_rename_hint">mindenhol érvényes: kezdőképernyő, appfiók, legutóbbi appok és keresés</string>
+    <string name="app_tweaks_rename_confirm">átnevezés</string>
+    <string name="app_tweaks_rename_reset">saját név</string>
+</resources>

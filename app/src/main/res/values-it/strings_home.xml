@@ -74,4 +74,6 @@
     <string name="home_news_minutes">min</string>
     <string name="home_news_seconds">sec</string>
     <string name="home_clear_text">cancella</string>
+    <string name="home_create_wallpaper">sfondo</string>
+    <string name="home_back_to_voice">torna alla voce</string>
 </resources>

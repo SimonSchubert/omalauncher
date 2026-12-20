@@ -120,4 +120,14 @@
     <string name="voice_attach_paste">粘贴</string>
     <string name="voice_attach_failed">无法附加这张图片</string>
     <string name="voice_detach">移除</string>
+    <string name="screen_ask_title">允许智能体使用 %1$s？</string>
+    <string name="screen_ask_detail">它想在那里点按和输入。允许有效 10 分钟，始终则一直有效，直到你在设置中关闭</string>
+    <string name="screen_ask_no">不允许</string>
+    <string name="screen_ask_allow">允许</string>
+    <string name="screen_ask_always">始终允许</string>
+    <string name="voice_home_bubble">主屏幕气泡</string>
+    <string name="voice_screen">屏幕</string>
+    <string name="voice_screen_on">智能体可以查看和使用屏幕</string>
+    <string name="voice_screen_off">智能体无法查看屏幕</string>
+    <string name="voice_screen_why">android 只允许智能体通过无障碍服务查看屏幕。请在打开的列表中开启 omalauncher 的服务：之后智能体会读取屏幕，并只在你允许的应用中点按和输入。同一个服务也会在双击时锁屏</string>
 </resources>

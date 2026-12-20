@@ -62,12 +62,13 @@ import dev.omalauncher.pp.widgets.HomeItem
 import kotlin.math.ceil
 import kotlin.math.roundToInt
 import kotlin.math.sqrt
-import dev.omalauncher.pp.ui.LauncherStyle
+import dev.omalauncher.pp.theme.LauncherStyle
 import dev.omalauncher.pp.ui.Mono
-import dev.omalauncher.pp.ui.Palette
+import dev.omalauncher.pp.theme.Palette
 import dev.omalauncher.pp.ui.TextSize
 import dev.omalauncher.pp.ui.frame
 import dev.omalauncher.pp.ui.holdsKeys
+import dev.omalauncher.pp.apps.initials
 
 @Composable
 fun FolderTile(

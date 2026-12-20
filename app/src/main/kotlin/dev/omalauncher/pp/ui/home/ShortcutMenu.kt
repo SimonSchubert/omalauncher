@@ -31,38 +31,13 @@ import dev.omalauncher.pp.Runtime
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import dev.omalauncher.pp.ui.BracketAction
-import dev.omalauncher.pp.ui.LauncherStyle
+import dev.omalauncher.pp.theme.LauncherStyle
 import dev.omalauncher.pp.ui.Mono
-import dev.omalauncher.pp.ui.Palette
+import dev.omalauncher.pp.theme.Palette
 import dev.omalauncher.pp.ui.TextSize
-import dev.omalauncher.pp.ui.iconScale
-
-internal class ShortcutMenu(
-    /** Blocks; called off the main thread. */
-    val load: () -> List<OfferedShortcut>,
-    val open: (OfferedShortcut) -> Unit,
-    val pin: (OfferedShortcut) -> Unit,
-)
-
-internal fun shortcutMenu(
-    runtime: Runtime,
-    app: AndroidApp,
-    page: () -> Int,
-    onOpen: () -> Unit = {},
-    onPinned: () -> Unit = {},
-) = ShortcutMenu(
-    load = { runtime.androidApps.offered(app) },
-    open = {
-        onOpen()
-        runtime.androidApps.open(it)
-    },
-    pin = { offered ->
-        runtime.androidApps.pin(offered) {
-            runtime.widgets.shortcuts.addAndroidShortcut(it, page())
-            onPinned()
-        }
-    },
-)
+import dev.omalauncher.pp.theme.iconScale
+import dev.omalauncher.pp.apps.ShortcutMenu
+import dev.omalauncher.pp.apps.initials
 
 @Composable
 internal fun offeredShortcuts(
