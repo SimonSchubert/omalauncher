@@ -4,6 +4,22 @@ The most important changes in each release. From 1.0.0 on they're OmaLauncher++'
 dated when they were released on GitHub. The ones before are Omalauncher's, dated
 when they were uploaded to Play.
 
+## 2.9.1-beta.3 (versionCode 49) – 2026-12-20
+
+A pre-release: a home page's own background can be an animated wallpaper, and Linux no longer
+freezes when Claude starts an MCP server.
+
+- The page background strip in the home menu and Settings › pages offers the animated wallpapers
+  after the images, so page 1 can animate while page 2 shows a still image. The launcher draws them
+  itself, whether or not it's Android's wallpaper, and fade or slide works between any of them.
+- An animated page background runs only while its page is on screen and the launcher is visible,
+  and pauses behind the drawer, sharing, the widget picker and full-screen widgets. When the pages'
+  own backgrounds cover home's animated wallpaper completely, that one pauses too.
+- Pages' own backgrounds now also show while home's common wallpaper is animated.
+- Agents set one with `background = "wallpaper-name.owl"` on a page's `[[page]]` in layout.toml.
+- Linux no longer freezes when Claude starts an MCP server, which left Voice without an answer,
+  `claude -p` hanging and the terminal and ssh stuck (a proot fix).
+
 ## 2.9.1-beta.2 (versionCode 48) – 2026-12-20
 
 A pre-release: each home page can have its own background image.
