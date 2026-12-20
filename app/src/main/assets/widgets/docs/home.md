@@ -35,6 +35,9 @@ tiles = [
   backgrounds (the theme's `backgrounds/` or `~/.config/omarchy/backgrounds/<theme>/`,
   as style.toml's `background` takes), shown behind that page only. A name the
   current theme doesn't have shows the common background, and the name stays.
+  Copy the image into the backgrounds folder before layout.toml names it: a
+  name written first shows the common background until the launcher restarts
+  or that page's background changes.
   It moves with its page when pages are reordered and goes when the page is
   removed; a page with nothing on it can't have one. While home shows an
   animated wallpaper, pages' own images aren't drawn. `home.page-backgrounds` in

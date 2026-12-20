@@ -113,7 +113,7 @@ class LauncherTools(
             McpTool(
                 "list_pages",
                 "Home's pages left to right as the phone shows them now: each page's number, its face or tiles (with app names), " +
-                    "and which page is on screen.",
+                    "its own background image if it has one, and which page is on screen.",
                 schema(),
                 readOnly = true,
             ) { listPages() },
@@ -312,6 +312,7 @@ class LauncherTools(
                     val items = engine.itemsOn(page)
                     val out = JSONObject().put("page", page)
                     items.firstOrNull { it.isFace }?.let { out.put("face", it.key) }
+                    engine.home.background(engine.layout.screen, page)?.let { out.put("background", it) }
                     out.put(
                         "tiles",
                         JSONArray(
