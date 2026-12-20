@@ -60,7 +60,7 @@ class HomeStore(
     fun background(
         screen: Screen,
         page: Int,
-    ): String? = backgroundsOf(screen)[page]
+    ): String? = backgroundsOf(screen)[page]?.takeUnless { engine.itemsByPageOn(screen)[page].isNullOrEmpty() }
 
     fun setBackground(
         screen: Screen,
@@ -91,10 +91,10 @@ class HomeStore(
 
     private fun takeBackgrounds(
         decoded: HomeFile.Decoded,
-        of: (Screen, HomeLayout) -> Map<Int, String>,
+        of: (Screen, HomeLayout) -> Map<Int, String>?,
     ) {
         backgrounds.clear()
-        for ((screen, section) in decoded.screens) backgrounds[screen] = of(screen, section)
+        for ((screen, section) in decoded.screens) of(screen, section)?.let { backgrounds[screen] = it }
     }
 
     private fun entryPages(screen: Screen): List<Int> =
@@ -132,7 +132,9 @@ class HomeStore(
                 if ("page" in table) {
                     val decoded = HomeFile.decode(table, layout.columns)
                     takeLooks(decoded.layout, replace = true)
-                    takeBackgrounds(decoded) { screen, section -> writtenBackgrounds(section.pages, entryPages(screen)) }
+                    takeBackgrounds(decoded) { screen, section ->
+                        if (screen == Screen.MAIN || layout.has(screen)) writtenBackgrounds(section.pages, entryPages(screen)) else null
+                    }
                 }
                 synced.setProblems(emptyList())
                 synced.save()
