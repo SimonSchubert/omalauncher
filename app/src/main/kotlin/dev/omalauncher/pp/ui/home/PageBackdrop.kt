@@ -23,6 +23,7 @@ import androidx.compose.ui.platform.LocalWindowInfo
 import dev.omalauncher.pp.Runtime
 import dev.omalauncher.pp.graphics.drawWallpaper
 import dev.omalauncher.pp.theme.ForkStyle
+import dev.omalauncher.pp.theme.HomeWallpaperCover
 import dev.omalauncher.pp.theme.LauncherStyle
 import dev.omalauncher.pp.theme.OmarchyTheme
 import dev.omalauncher.pp.theme.ThemeStore
@@ -37,6 +38,7 @@ import dev.omalauncher.pp.widgets.render.WallpaperContent
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.withContext
 import kotlin.math.roundToInt
 
@@ -162,19 +164,27 @@ internal fun PageBackdrop(
         ) { files, _ -> files }
             .collectLatest { wallpapers.keep(it) }
     }
-    val layers =
-        remember(runtime, state, images, wallpapers) {
+    val all =
+        remember(state, images, wallpapers) {
             derivedStateOf {
-                val all =
-                    backdropLayers(state.slotBackgrounds, state.slotPosition, slide) {
-                        when (it) {
-                            is PageBackground.Image -> images.has(it.file)
-                            is PageBackground.Animated -> wallpapers.has(it.file)
-                        }
+                backdropLayers(state.slotBackgrounds, state.slotPosition, slide) {
+                    when (it) {
+                        is PageBackground.Image -> images.has(it.file)
+                        is PageBackground.Animated -> wallpapers.has(it.file)
                     }
-                if (runtime.themes.commonImage() == null) withoutCommon(all) else all
+                }
             }
         }
+    val layers =
+        remember(runtime, all) {
+            derivedStateOf { if (runtime.themes.commonImage() == null) withoutCommon(all.value) else all.value }
+        }
+    LaunchedEffect(engine, runtime, all) {
+        snapshotFlow { engine.visible && runtime.themes.liveWallpaperActive && commonCovered(all.value) }
+            .distinctUntilChanged()
+            .collect { HomeWallpaperCover.covered = it }
+    }
+    DisposableEffect(Unit) { onDispose { HomeWallpaperCover.covered = false } }
     val stack by remember(layers) { derivedStateOf { layers.value.map { it.background } } }
     Box(Modifier.fillMaxSize()) {
         for (background in stack) {

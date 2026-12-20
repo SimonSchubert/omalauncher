@@ -245,7 +245,7 @@ class OmarchyWallpaperService : WallpaperService() {
                 val widgets = (application as App).runtime.widgets
                 if (following == null) following = scope.launch { widgets.wallpaperEdits().collect { changes.trySend(Unit) } }
                 val current = old.firstNotNullOfOrNull { picture -> picture.animated?.takeIf { it.file == source.animated } }
-                val animated = widgets.newWallpaper(source.animated, current) { shown && pictures[place]?.animated?.file == source.animated } ?: current
+                val animated = widgets.newWallpaper(source.animated, current) { shown && pictures[place]?.animated?.file == source.animated && !(place == WallpaperPlace.Home && HomeWallpaperCover.covered) } ?: current
                 if (animated != null) return Picture(source, null, animated)
             }
             val same = old.firstOrNull { it.animated == null && it.source.image == source.image }
