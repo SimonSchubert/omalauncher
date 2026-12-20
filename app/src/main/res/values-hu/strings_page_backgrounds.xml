@@ -5,6 +5,5 @@
     <string name="style_page_backgrounds_slide">csúszás</string>
     <string name="page_background_title">az oldal háttere</string>
     <string name="page_background_like_all">mint a többi oldal</string>
-    <string name="page_background_animated">az oldal saját képe csak akkor látszik, ha a kezdőképernyőn kép van, nem animált háttér</string>
     <string name="pages_background">háttér</string>
 </resources>

@@ -5,6 +5,5 @@
     <string name="style_page_backgrounds_slide">跟著滑動</string>
     <string name="page_background_title">頁面背景</string>
     <string name="page_background_like_all">與所有頁面相同</string>
-    <string name="page_background_animated">主畫面使用圖片（而非動態桌布）時，才會顯示頁面自己的圖片</string>
     <string name="pages_background">背景</string>
 </resources>
