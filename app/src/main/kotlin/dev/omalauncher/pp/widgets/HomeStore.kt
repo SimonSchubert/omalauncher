@@ -89,10 +89,18 @@ class HomeStore(
         changed()
     }
 
-    private fun takeBackgrounds(decoded: HomeFile.Decoded) {
+    private fun takeBackgrounds(
+        decoded: HomeFile.Decoded,
+        of: (Screen, HomeLayout) -> Map<Int, String>,
+    ) {
         backgrounds.clear()
-        for ((screen, section) in decoded.screens) backgrounds[screen] = HomeFile.backgrounds(section.pages)
+        for ((screen, section) in decoded.screens) backgrounds[screen] = of(screen, section)
     }
+
+    private fun entryPages(screen: Screen): List<Int> =
+        engine.itemsByPageOn(screen).toSortedMap().flatMap { (page, items) ->
+            List(items.count { it is WidgetItem && it.isFace } + if (items.any { !it.isFace }) 1 else 0) { page }
+        }
     val errors get() = synced.errors
 
     private val prefs = LauncherData.prefs(context)
@@ -124,7 +132,7 @@ class HomeStore(
                 if ("page" in table) {
                     val decoded = HomeFile.decode(table, layout.columns)
                     takeLooks(decoded.layout, replace = true)
-                    takeBackgrounds(decoded)
+                    takeBackgrounds(decoded) { screen, section -> writtenBackgrounds(section.pages, entryPages(screen)) }
                 }
                 synced.setProblems(emptyList())
                 synced.save()
@@ -168,7 +176,7 @@ class HomeStore(
             val section = decoded.screens[screen]
             if (section != null) applyOn(screen, section, problems) else if (layout.has(screen)) layout.reset(screen)
         }
-        takeBackgrounds(decoded)
+        takeBackgrounds(decoded) { _, section -> HomeFile.backgrounds(section.pages) }
         if (atStart && gone) problems.removeAll { it.endsWith(MISSING) }
         synced.setProblems(problems)
         if ((atStart && gone) || decoded.screens.any { (screen, l) -> l.columns != layout.columnsOf(screen) }) synced.save()

@@ -34,3 +34,13 @@ fun pageImage(
     name: String?,
     named: (String) -> File?,
 ): File? = name?.let(named)
+
+fun writtenBackgrounds(
+    pages: List<PageEntry>,
+    writtenFrom: List<Int>,
+): Map<Int, String> {
+    if (writtenFrom.size != pages.size) return HomeFile.backgrounds(pages)
+    val out = LinkedHashMap<Int, String>()
+    pages.forEachIndexed { i, entry -> entry.background?.let { out.getOrPut(writtenFrom[i]) { it } } }
+    return out
+}
