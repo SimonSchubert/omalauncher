@@ -122,5 +122,12 @@ is an issue or PR. No body is needed. Stage files by name, not with
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): the compositor, rendering,
   GPU, updates, and where to change what
 - [docs/RELEASING.md](docs/RELEASING.md): Play releases (the maintainer's job)
+- [.claude/skills/](.claude/skills/): step-by-step guides for the fork's
+  recurring jobs, which agents other than Claude can read too: a feature only
+  OmaLauncher++ has (`fork-feature`), merging a new Omalauncher release
+  (`merge-upstream`), picking one upstream commit (`cherry-pick-upstream`),
+  sending a change upstream (`send-upstream`), translations
+  (`fork-translations`), releases (`fork-release`) and Play crashes
+  (`fix-crashes`)
 - [docs/plans/](docs/plans/): design plans for features that have landed.
   They are history: where a plan and the code disagree, the code is right
