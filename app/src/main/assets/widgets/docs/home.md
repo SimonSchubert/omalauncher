@@ -44,8 +44,8 @@ tiles = [
   It moves with its page when pages are reordered and goes when the page is
   removed; a page with nothing on it can't have one. `home.page-backgrounds` in
   ../style/style.toml is `"fade"` (default) or `"slide"`: how one page's
-  background, image or animated, turns into the next page's while swiping. The same goes for `[[cover.page]]`
-  and `[[unfolded.page]]`.
+  background, image or animated, turns into the next page's while swiping.
+  The same goes for `[[cover.page]]` and `[[unfolded.page]]`.
 - `x` and `y` count cells from the top left; `w` and `h` are a widget's size.
   Apps and folders are one cell. A tile off the grid or on top of one before it
   takes the first free spot instead. How many rows fit depends on the phone: `owl-check <a widget on home>`
