@@ -45,6 +45,7 @@ and don't grow the entries at its top.
 | style.toml settings | an object of the fork's own (`theme/ForkStyle.kt`, `GestureStyle.kt`, `SearchStyle.kt`), not upstream's `Style`; each still needs its place in `StyleFile.ALL` |
 | UI text | a `strings_<feature>.xml` of its own (`strings_focus_mode.xml`, `strings_ssh.xml`, or `strings_fork.xml` for a few), in every language (see "Every language, every time" below) |
 | tests | their own test classes. Checks that list every file or package (`UiImportTest`, `BackupContentsTest`) get the fork's entries and will conflict |
+| proot fixes | a new `patches/proot/NNNN-*.patch`, numbered after the last one (`fetch-proot.sh` applies them in name order), with a test under proot's `tests/` that fails without it. Never edit upstream's patches |
 | manifest entries | `app/src/main/AndroidManifest.xml` (`app/src/foss/` for permissions Play restricts), next to each other rather than spread between upstream's |
 
 Don't reformat, rename or move upstream's code as part of a feature. Every

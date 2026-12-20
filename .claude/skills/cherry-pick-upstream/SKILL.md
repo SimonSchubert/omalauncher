@@ -37,6 +37,10 @@ git am -3 $P
 - **A crash fix with a test**: run that test before and after the pick, so
   the test proves the fix here too.
 
+When the commit touches `patches/proot` or `scripts/fetch-proot.sh`, rerun
+`fetch-proot.sh` and check the fork's own proot patch as the merge-upstream
+skill's step 5.1 says.
+
 When the commit touches `Compiler.LEVEL`, `SINCE` or `versions.md`, it adds to
 the widget language: keep upstream's level for it and update `versions.md`'s
 "this launcher has N" if the level rose.

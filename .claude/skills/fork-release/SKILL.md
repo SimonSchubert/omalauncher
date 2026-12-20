@@ -87,6 +87,13 @@ languages. With such an install on that device, run
 keeping the data, and cold-starts it many times in several languages, failing
 on any crash or ANR.
 
+**Linux.** The APK carries the proot built on this machine, so a stale or
+missing `jniLibs` ships a broken Linux. On the updated install, open the
+terminal and run `claude -p hi` (or have the user do it). It must answer
+within seconds. A frozen terminal means proot is hanging on a pipe: check
+that `patches/proot/0008-*` was applied (merge-upstream skill, step 5.1, has
+a test for it).
+
 ## 4. Publish
 
 Ask the user before this step: tags and releases are public.

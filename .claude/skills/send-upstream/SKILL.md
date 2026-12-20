@@ -37,6 +37,11 @@ fork's and not upstream's:
   in upstream's next unreleased level, by upstream's AGENTS.md rule;
 - strings for languages upstream doesn't have.
 
+A proot patch (`patches/proot/*.patch`) is a diff against Termux's proot.
+Upstream applies its patches in name order, so give ours upstream's next free
+number. A proot bug is Termux's too: tell the user it can also go to
+termux/proot.
+
 Upstream's own rules apply in that worktree: its AGENTS.md (the same rules as
 here, with its Play release in mind), its commit style, and its checks.
 

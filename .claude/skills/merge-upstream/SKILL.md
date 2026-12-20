@@ -200,6 +200,34 @@ In this order, each with `--continue` so you see every failure at once:
 1. **Native and fetched pieces.**
    `git diff --stat main HEAD -- scripts/fetch-*.sh patches/ gradle/ app/src/main/cpp/CMakeLists.txt`.
    Rerun every fetch script that changed.
+
+   `patches/proot/0008-pipe-shadow-never-wait-for-a-pipe-lock.patch` is the
+   fork's; the other proot patches are upstream's. Without it Linux freezes
+   (terminal, ssh, Voice) as soon as Claude starts an MCP server, and the fork
+   registers one for every Claude session. When upstream changes
+   `patches/proot` or `PROOT=` in `fetch-proot.sh`:
+   - `fetch-proot.sh` stops if 0008 no longer applies. Port it to the new
+     `src/syscall/pipe_shadow.c`: the reaper may only `poll()` a shadow, never
+     `fcntl`, `ioctl` or `close` it on proot's own thread.
+   - Patches apply in name order. If upstream adds one numbered 0008 or later,
+     rename ours to come after it.
+   - Drop 0008 only when upstream's proot already does the above.
+   - Check it on a phone. The patch carries a test that hangs on a proot
+     without the fix. It runs as adb's shell user, so it needs no debug build
+     and doesn't touch the app's data:
+     ```sh
+     NDK=$(sed -n 's/^sdk\.dir=//p' local.properties)/ndk/$(sed -n 's/^NDK_VERSION=//p' scripts/fetch-proot.sh)
+     S=$(mktemp -d); R=$PWD
+     (cd $S && git apply --include='tests/test-5b1ce0d4.c' $R/patches/proot/0008-*.patch)
+     "$(ls $NDK/toolchains/llvm/prebuilt/*/bin/aarch64-linux-android29-clang)" -O2 -static \
+       -o $S/proot-pipe-test $S/tests/test-5b1ce0d4.c
+     adb shell mkdir -p /data/local/tmp/pt/tmp
+     adb push -q app/src/main/jniLibs/arm64-v8a/. $S/proot-pipe-test /data/local/tmp/pt/
+     adb shell 'cd /data/local/tmp/pt && chmod 755 *.so proot-pipe-test &&
+       LD_LIBRARY_PATH=$PWD PROOT_LOADER=$PWD/libproot-loader.so PROOT_TMP_DIR=$PWD/tmp \
+       timeout 15 ./libproot.so ./proot-pipe-test; echo "exit $?"; pkill -9 -x proot-pipe-test; cd .. && rm -rf pt'
+     ```
+     `exit 0` passes. `exit 124` means it hung: the bug is back.
 2. **Compile.**
    ```sh
    ./gradlew :owl:compileTestKotlin :app:compileFossDebugKotlin :app:compilePlayDebugKotlin \
