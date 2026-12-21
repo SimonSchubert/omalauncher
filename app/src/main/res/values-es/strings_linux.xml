@@ -241,4 +241,7 @@
     <string name="linux_app_uninstall_failed">no se pudo desinstalar %1$s</string>
     <string name="licenses_use_digital_eye">fondo animado de daniil43ru</string>
     <string name="licenses_use_jetbrains_mono">dígitos del fondo digital eye</string>
+    <string name="packages_missing">faltan (%1$d)</string>
+    <string name="packages_missing_about">de tu importación o que tus widgets necesitan.</string>
+    <string name="packages_missing_forget">olvidar la lista</string>
 </resources>

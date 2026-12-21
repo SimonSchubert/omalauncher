@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="files_failed">mislukt</string>
+    <string name="files_cant_hand_over">kan %1$s niet aan andere apps doorgeven</string>
+    <string name="files_no_app">geen app kan %1$s openen</string>
+    <string name="files_leads_to_nothing">het doel bestaat niet</string>
+    <string name="files_cant_open">kan %1$s niet openen: %2$s</string>
+    <string name="files_selected">%1$d geselecteerd</string>
+    <string name="files_filter_hint">deze map filteren</string>
+    <string name="files_home">persoonlijk</string>
+    <string name="files_place_config">config</string>
+    <string name="files_place_downloads">downloads</string>
+    <string name="files_place_phone_folders">telefoonmappen</string>
+    <string name="files_add_phone_folder">telefoonmap toevoegen</string>
+    <string name="files_no_phone_folders">nog geen telefoonmappen: voeg er een toe via het menu</string>
+    <string name="files_place_system">systeem</string>
+    <string name="files_search">zoeken</string>
+    <string name="files_more">meer</string>
+    <string name="files_new_file">nieuw bestand</string>
+    <string name="files_new_folder">nieuwe map</string>
+    <string name="files_hide_hidden">verborgen bestanden verbergen</string>
+    <string name="files_show_hidden">verborgen bestanden tonen</string>
+    <string name="files_open_terminal">terminal hier openen</string>
+    <string name="files_empty_folder">lege map</string>
+    <string name="files_no_matches">niets gevonden</string>
+    <string name="files_create">maken</string>
+    <string name="files_rename">naam wijzigen</string>
+    <string name="files_delete_one">%1$s verwijderen?</string>
+    <plurals name="files_delete_items">
+        <item quantity="one">%1$d item verwijderen?</item>
+        <item quantity="other">%1$d items verwijderen?</item>
+    </plurals>
+    <string name="files_delete_message">Dit kan niet ongedaan worden gemaakt.</string>
+    <string name="files_delete">verwijderen</string>
+    <plurals name="files_items">
+        <item quantity="one">%1$d item</item>
+        <item quantity="other">%1$d items</item>
+    </plurals>
+    <string name="files_folder">map</string>
+    <string name="files_copy">kopiëren</string>
+    <string name="files_cut">knippen</string>
+    <string name="files_select_all">alles selecteren</string>
+    <string name="files_edit">bewerken</string>
+    <string name="files_open_with">openen met…</string>
+    <string name="files_share">delen</string>
+    <string name="files_cancel">annuleren</string>
+    <string name="files_move_here">hierheen verplaatsen</string>
+    <string name="files_paste_here">hier plakken</string>
+
+    <string name="editor_title">Editor</string>
+    <string name="editor_cant_read">kan %1$s niet lezen: %2$s</string>
+    <string name="editor_cant_save">kan %1$s niet opslaan: %2$s</string>
+    <string name="editor_not_found">niet gevonden</string>
+    <string name="editor_find_hint">zoeken in bestand</string>
+    <string name="editor_title_unsaved">%1$s *</string>
+    <string name="editor_previous_match">vorige overeenkomst</string>
+    <string name="editor_next_match">volgende overeenkomst</string>
+    <string name="editor_save">opslaan</string>
+    <string name="editor_find">zoeken</string>
+    <string name="editor_no_wrap">regels niet afbreken</string>
+    <string name="editor_wrap">regels afbreken</string>
+    <string name="editor_show_in_files">tonen in bestanden</string>
+    <string name="editor_open_in_micro">openen in micro</string>
+    <string name="editor_save_confirm">%1$s opslaan?</string>
+    <string name="editor_save_confirm_message">Je hebt wijzigingen die nog niet zijn opgeslagen.</string>
+    <string name="editor_discard">weggooien</string>
+    <string name="editor_key_left">links</string>
+    <string name="editor_key_up">omhoog</string>
+    <string name="editor_key_down">omlaag</string>
+    <string name="editor_key_right">rechts</string>
+    <string name="editor_key_undo">ongedaan maken</string>
+    <string name="editor_key_redo">opnieuw</string>
+    <string name="editor_home_title">editor</string>
+    <string name="editor_new">nieuw</string>
+    <string name="editor_browse">bladeren</string>
+    <string name="editor_recent">recent</string>
+    <string name="editor_recent_empty">Bestanden die je bewerkt, verschijnen hier.</string>
+    <string name="editor_new_file_hint">een pad in Linux</string>
+
+    <string name="prompt_listening">luisteren…</string>
+    <string name="prompt_hint_apps">open een app…</string>
+    <string name="prompt_hint_ask">open een app of vraag het %1$s…</string>
+    <string name="prompt_enter_ask">⏎ vragen</string>
+    <string name="prompt_agent">agent</string>
+    <string name="prompt_manage_agents">"  agents beheren…"</string>
+
+    <string name="prompt_speech_no_recognizer">geen spraakherkenning op deze telefoon</string>
+    <string name="prompt_speech_refused">de spraakherkenning van de telefoon laat andere apps er niet bij</string>
+    <string name="prompt_speech_failed">spraakherkenning mislukt (%1$d)</string>
+    <string name="prompt_speech_language">spraak is niet beschikbaar in deze taal</string>
+    <string name="prompt_speech_not_downloaded">spraak voor deze taal is niet gedownload op deze telefoon</string>
+    <string name="prompt_speech_mic_permission">microfoontoestemming nodig</string>
+    <string name="prompt_speech_network">spraakherkenning heeft een netwerkverbinding nodig</string>
+</resources>

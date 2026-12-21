@@ -116,7 +116,7 @@ private class Kept {
     val palettes = IdentityHashMap<Obj, HashMap<Char, Brush?>>()
     var theme: Any? = null
 
-    val meshPalettes = IdentityHashMap<Mesh, MeshPalette>()
+    val meshPalettes = MeshPalettes()
 
     val modelArgs = IdentityHashMap<WNode.Draw, ModelArgs>()
 
@@ -133,11 +133,6 @@ private class Kept {
 }
 
 private val SKEW_PAST_SKIA_MASK_CACHE = Matrix().apply { values[Matrix.SkewX] = 1e-6f }
-
-private class MeshPalette(
-    val color: Int,
-    val argb: IntArray,
-)
 
 private class ModelArgs(
     named: Map<String, Ev>,
@@ -893,12 +888,7 @@ private class Painter(
         color: Int,
     ): IntArray {
         followTheme()
-        val palettes = kept.meshPalettes
-        palettes[mesh]?.takeIf { it.color == color }?.let { return it.argb }
-        if (palettes.size >= MAX_KEPT) palettes.clear()
-        val argb = IntArray(mesh.palette.size) { Builtins.argb(mesh.palette[it], inst) ?: color }
-        palettes[mesh] = MeshPalette(color, argb)
-        return argb
+        return kept.meshPalettes[mesh, color] ?: IntArray(mesh.palette.size) { Builtins.argb(mesh.palette[it], inst) ?: color }.also { kept.meshPalettes[mesh, color] = it }
     }
 
     private fun vec3(

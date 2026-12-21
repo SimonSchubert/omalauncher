@@ -287,4 +287,7 @@
     <string name="linux_app_uninstall_failed">نصب ⁨%1$s⁩ حذف نشد</string>
     <string name="licenses_use_digital_eye">پس‌زمینه متحرک از daniil43ru</string>
     <string name="licenses_use_jetbrains_mono">رقم‌های پس‌زمینه digital eye</string>
+    <string name="packages_missing">نصب‌نشده (%1$d)</string>
+    <string name="packages_missing_about">از درون‌ریزی شما یا مورد نیاز ویجت‌هایتان.</string>
+    <string name="packages_missing_forget">فراموش کردن فهرست</string>
 </resources>

@@ -240,4 +240,7 @@
     <string name="linux_app_uninstall_failed">impossible de désinstaller %1$s</string>
     <string name="licenses_use_digital_eye">fond d\'écran animé de daniil43ru</string>
     <string name="licenses_use_jetbrains_mono">chiffres du fond d\'écran digital eye</string>
+    <string name="packages_missing">manquants (%1$d)</string>
+    <string name="packages_missing_about">de ton import, ou nécessaires à tes widgets.</string>
+    <string name="packages_missing_forget">oublier la liste</string>
 </resources>

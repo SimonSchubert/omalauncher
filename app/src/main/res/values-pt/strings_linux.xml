@@ -241,4 +241,7 @@
     <string name="linux_app_uninstall_failed">não foi possível desinstalar %1$s</string>
     <string name="licenses_use_digital_eye">papel de parede animado de daniil43ru</string>
     <string name="licenses_use_jetbrains_mono">dígitos do papel de parede digital eye</string>
+    <string name="packages_missing">faltando (%1$d)</string>
+    <string name="packages_missing_about">da sua importação ou exigidos pelos seus widgets.</string>
+    <string name="packages_missing_forget">esquecer a lista</string>
 </resources>

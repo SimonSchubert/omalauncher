@@ -5,16 +5,21 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -22,10 +27,13 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import dev.omalauncher.Runtime
 import dev.omalauncher.R
+import dev.omalauncher.linux.AUR
 import dev.omalauncher.linux.JobState
+import dev.omalauncher.linux.MissingApp
 import dev.omalauncher.linux.Package
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -56,7 +64,14 @@ fun PackagesScreen(
         if (q.isNotEmpty()) delay(350)
         value = q to (if (q.isEmpty()) pacman.installed() else pacman.search(q))
     }
+    val missing by produceState(emptyList<MissingApp>(), revision, runtime.missingApps.installing, runtime.widgets.missing.toMap()) { value = runtime.missingApps.find() }
     val searching = loaded?.first != query.trim()
+    val showMissing = query.isBlank() && missing.isNotEmpty()
+    val listState = rememberLazyListState()
+    LaunchedEffect(showMissing) {
+        val belowInsertedCard = listState.firstVisibleItemIndex <= 1 && listState.firstVisibleItemScrollOffset == 0
+        if (showMissing && belowInsertedCard) listState.requestScrollToItem(0)
+    }
 
     fun act(block: suspend () -> Boolean) {
         scope.launch { if (block()) runtime.refreshApps() }
@@ -78,7 +93,19 @@ fun PackagesScreen(
                 else -> pluralStringResource(R.plurals.packages_results, list.size, list.size)
             }
         BasicText(status, Modifier.padding(bottom = 6.dp), style = Mono.copy(color = Palette.muted))
-        LazyColumn(contentPadding = LocalPanelScrollEnd.current, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        LazyColumn(state = listState, contentPadding = LocalPanelScrollEnd.current, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (showMissing) {
+                item(key = "missing") {
+                    MissingAppsCard(
+                        missing,
+                        installing = runtime.missingApps.installing,
+                        repoJob = runtime.missingApps.repoJob,
+                        aurJobs = pacman.states,
+                        onInstall = runtime::installMissing,
+                        onForget = { scope.launch { runtime.missingApps.forgetImported() } },
+                    )
+                }
+            }
             // pacman lists a package in two repos (one the user added) twice.
             items(list, key = { "${it.repo}/${it.name}" }) { pkg ->
                 PackageRow(
@@ -88,6 +115,47 @@ fun PackagesScreen(
                     onInstall = { act { pacman.install(pkg) } },
                     onRemove = { act { pacman.remove(pkg.name) } },
                 )
+            }
+        }
+    }
+}
+
+@Composable
+private fun MissingAppsCard(
+    missing: List<MissingApp>,
+    installing: Boolean,
+    repoJob: JobState,
+    aurJobs: Map<String, JobState>,
+    onInstall: (List<MissingApp>) -> Unit,
+    onForget: () -> Unit,
+) {
+    var changed by rememberSaveable { mutableStateOf(emptyList<String>()) }
+    val picked = missing.filter { it.fromAur == (it.name in changed) }
+    Column(Modifier.card(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        BasicText(stringResource(R.string.packages_missing, missing.size), style = Mono.copy(fontSize = TextSize.Item))
+        BasicText(stringResource(R.string.packages_missing_about), style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small))
+        for (app in missing) {
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .toggleable(app in picked, enabled = !installing, role = Role.Checkbox) { changed = if (app.name in changed) changed - app.name else changed + app.name }
+                    .padding(vertical = 4.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Check(app in picked)
+                BasicText(app.name, Modifier.weight(1f), style = Mono)
+                if (app.fromAur) BasicText(AUR, style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small))
+            }
+            JobLog(aurJobs[app.name] ?: JobState.Idle)
+        }
+        JobLog(repoJob)
+        Row {
+            if (installing) {
+                BasicText(stringResource(R.string.linux_job_working, stringResource(R.string.linux_job_installing)), style = Mono.copy(color = Palette.accent))
+            } else {
+                if (picked.isNotEmpty()) BracketAction(stringResource(R.string.packages_install), Palette.accent) { onInstall(picked) }
+                if (missing.any { it.imported }) BracketAction(stringResource(R.string.packages_missing_forget), Palette.muted, onClick = onForget)
             }
         }
     }

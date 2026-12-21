@@ -37,6 +37,8 @@ keybar "terminal key bar" {
     th { copy: "คัดลอก"; paste: "วาง"; photos: "รูปภาพ" }
     cs { copy: "kopírovat"; paste: "vložit"; photos: "fotky" }
     hu { copy: "másolás"; paste: "beillesztés"; photos: "fotók" }
+    ro { copy: "copiază"; paste: "inserează"; photos: "fotografii" }
+    nl { copy: "kopiëren"; paste: "plakken"; photos: "foto's" }
   }
   source kb = android.modifiers
   // The key under the finger, drawn pressed.

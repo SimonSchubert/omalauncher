@@ -220,4 +220,7 @@
     <string name="linux_app_uninstall_failed">nem sikerült eltávolítani: %1$s</string>
     <string name="licenses_use_digital_eye">animált háttérkép, készítette: daniil43ru</string>
     <string name="licenses_use_jetbrains_mono">számjegyek a digital eye háttérképen</string>
+    <string name="packages_missing">hiányzik (%1$d)</string>
+    <string name="packages_missing_about">az importodból, vagy a widgetjeidnek kell.</string>
+    <string name="packages_missing_forget">lista elvetése</string>
 </resources>

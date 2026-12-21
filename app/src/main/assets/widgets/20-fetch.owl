@@ -399,6 +399,42 @@ widget "fetch" {
         "failing": "hibás", "wireless": "vezeték nélküli", "dock": "dokkoló"
       }, w, w)
     }
+    ro {
+      uptime: "activ"; packages: "pachete"; display: "ecran"; theme: "temă"; memory: "memorie"; disk: "disc"
+      battery: "baterie"; apps: "aplicații"; byDefault: "prestabilit"; phone: "telefon"; device: "dispozitiv"; hardware: "hardware"
+      network: "rețea"; launcher: "launcher"; security: "securitate"; build: "build"; locale: "limbă"; cores: "nuclee"
+      storage: "stocare"; speed: "viteză"; received: "primit"; sent: "trimis"; mobile: "date mobile"
+      level: "nivel"; temperature: "temperatură"; voltage: "tensiune"; health: "stare"; cycles: "cicluri"
+      technology: "tehnologie"; version: "versiune"; explicit: "instalate manual"; upgraded: "ultima actualizare"; never: "niciodată"
+      unknown: "necunoscut"; installLinux: "instalează linux"
+      notInstalled: "neinstalat. arch linux arm adaugă launcherului un terminal, agenți și pacman."
+      upTo: ghz => " · până la ${ghz} GHz"
+      androidApps: n => "${n} " + (n == 1 ? "aplicație" : n == 0 || n % 100 >= 1 && n % 100 <= 19 ? "aplicații" : "de aplicații") + " android"
+      appCount: n => "${n} " + (n == 1 ? "aplicație" : n == 0 || n % 100 >= 1 && n % 100 <= 19 ? "aplicații" : "de aplicații")
+      word: w => get({
+        "charging": "se încarcă", "plugged in": "conectată", "on battery": "pe baterie", "good": "bună",
+        "overheating": "supraîncălzită", "dead": "defectă", "over voltage": "supratensiune", "cold": "prea rece",
+        "failing": "defecțiune", "wireless": "wireless", "dock": "andocare"
+      }, w, w)
+    }
+    nl {
+      uptime: "uptime"; packages: "pakketten"; display: "scherm"; theme: "thema"; memory: "geheugen"; disk: "schijf"
+      battery: "batterij"; apps: "apps"; byDefault: "standaard"; phone: "telefoon"; device: "apparaat"; hardware: "hardware"
+      network: "netwerk"; launcher: "launcher"; security: "beveiliging"; build: "build"; locale: "taal"; cores: "kernen"
+      storage: "opslag"; speed: "snelheid"; received: "ontvangen"; sent: "verzonden"; mobile: "mobiel"
+      level: "niveau"; temperature: "temperatuur"; voltage: "spanning"; health: "conditie"; cycles: "laadcycli"
+      technology: "technologie"; version: "versie"; explicit: "handmatig"; upgraded: "bijgewerkt"; never: "nooit"
+      unknown: "onbekend"; installLinux: "linux installeren"
+      notInstalled: "niet geïnstalleerd. arch linux arm geeft de launcher een terminal, agents en pacman."
+      upTo: ghz => " · tot ${ghz} GHz"
+      androidApps: n => "${n} android-" + (n == 1 ? "app" : "apps")
+      appCount: n => "${n} " + (n == 1 ? "app" : "apps")
+      word: w => get({
+        "charging": "wordt opgeladen", "plugged in": "aangesloten", "on battery": "op batterij", "good": "goed",
+        "overheating": "oververhit", "dead": "defect", "over voltage": "overspanning", "cold": "koud",
+        "failing": "gaat achteruit", "wireless": "draadloos", "dock": "dock"
+      }, w, w)
+    }
   }
 
   // The phone, from Android: works without Linux.

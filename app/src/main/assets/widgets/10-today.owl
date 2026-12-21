@@ -685,6 +685,69 @@ widget "today" {
         "Last Quarter": "utolsó negyed", "Waning Crescent": "fogyó holdsarló"
       }, phase, lower(phase)) + " · ${lit}% megvilágítva"
     }
+    ro {
+      title: "vremea"; loading: "vremea…"; offline: "vremea offline"; city: "oraș · gol = auto"; here: "folosește locația mea"; source: "sursă"
+      feels: "se simte ca"; humidity: "umiditate"; rainToday: "ploaie azi"; uv: "indice uv"; pressure: "presiune"
+      visibility: "vizibilitate"; next24: "următoarele 24 de ore"; now: "acum"; days: "3 zile"; today: "azi"
+      sunrise: "răsărit"; sunset: "apus"; moon: "luna"; kmh: "km/h"; yr: "deschide yr.no ↗"
+      monthYear: "LLLL yyyy"
+      sky: (code, desc) => get({
+        "113": "senin", "116": "parțial noros", "119": "noros", "122": "cer acoperit", "143": "aer cețos",
+        "176": "ploaie pe alocuri", "179": "ninsoare pe alocuri", "182": "lapoviță pe alocuri", "185": "burniță înghețată pe alocuri",
+        "200": "furtuni pe alocuri", "227": "zăpadă viscolită", "230": "viscol", "248": "ceață", "260": "ceață înghețată",
+        "263": "burniță slabă pe alocuri", "266": "burniță slabă", "281": "burniță înghețată", "284": "burniță înghețată puternică",
+        "293": "ploaie slabă pe alocuri", "296": "ploaie slabă", "299": "ploaie moderată uneori", "302": "ploaie moderată",
+        "305": "ploaie puternică uneori", "308": "ploaie puternică", "311": "ploaie înghețată slabă", "314": "ploaie înghețată puternică",
+        "317": "lapoviță slabă", "320": "lapoviță puternică", "323": "ninsoare slabă pe alocuri", "326": "ninsoare slabă",
+        "329": "ninsoare moderată pe alocuri", "332": "ninsoare moderată", "335": "ninsoare puternică pe alocuri", "338": "ninsoare puternică",
+        "350": "granule de gheață", "353": "averse slabe", "356": "averse puternice", "359": "ploaie torențială",
+        "362": "averse slabe de lapoviță", "365": "averse puternice de lapoviță", "368": "averse slabe de ninsoare",
+        "371": "averse puternice de ninsoare", "374": "averse slabe de granule de gheață", "377": "averse puternice de granule de gheață",
+        "386": "ploaie slabă cu tunete", "389": "ploaie puternică cu tunete", "392": "ninsoare slabă cu tunete",
+        "395": "ninsoare puternică cu tunete"
+      }, code, lower(trim(desc)))
+      wind: dir => "vânt " + get({
+        "SSW": "SSV", "SW": "SV", "WSW": "VSV", "W": "V", "WNW": "VNV", "NW": "NV", "NNW": "NNV"
+      }, dir, dir)
+      uvLevel: uv => uv >= 8 ? "foarte ridicat" : uv >= 6 ? "ridicat" : uv >= 3 ? "moderat" : "scăzut"
+      phase: (phase, lit) => get({
+        "New Moon": "lună nouă", "Waxing Crescent": "semilună în creștere", "First Quarter": "primul pătrar",
+        "Waxing Gibbous": "lună în creștere", "Full Moon": "lună plină", "Waning Gibbous": "lună în descreștere",
+        "Last Quarter": "ultimul pătrar", "Waning Crescent": "semilună în descreștere"
+      }, phase, lower(phase)) + " · luminată ${lit}%"
+    }
+    nl {
+      title: "weer"; loading: "weer…"; offline: "weer offline"; city: "stad · leeg = auto"; here: "mijn locatie gebruiken"; source: "bron"
+      feels: "voelt als"; humidity: "luchtvochtigheid"; rainToday: "regen vandaag"; uv: "uv-index"; pressure: "luchtdruk"
+      visibility: "zicht"; next24: "komende 24 uur"; now: "nu"; days: "3 dagen"; today: "vandaag"
+      sunrise: "zonsopkomst"; sunset: "zonsondergang"; moon: "maan"; kmh: "km/u"; yr: "open yr.no ↗"
+      monthYear: "LLLL yyyy"
+      sky: (code, desc) => get({
+        "113": "helder", "116": "half bewolkt", "119": "bewolkt", "122": "zwaar bewolkt", "143": "nevel",
+        "176": "plaatselijk regen", "179": "plaatselijk sneeuw", "182": "plaatselijk natte sneeuw", "185": "plaatselijk ijzel",
+        "200": "plaatselijk onweer", "227": "stuifsneeuw", "230": "sneeuwstorm", "248": "mist", "260": "aanvriezende mist",
+        "263": "plaatselijk lichte motregen", "266": "lichte motregen", "281": "ijzel", "284": "zware ijzel",
+        "293": "plaatselijk lichte regen", "296": "lichte regen", "299": "af en toe matige regen", "302": "matige regen",
+        "305": "af en toe zware regen", "308": "zware regen", "311": "lichte aanvriezende regen", "314": "zware aanvriezende regen",
+        "317": "lichte natte sneeuw", "320": "zware natte sneeuw", "323": "plaatselijk lichte sneeuw", "326": "lichte sneeuw",
+        "329": "plaatselijk matige sneeuw", "332": "matige sneeuw", "335": "plaatselijk zware sneeuw", "338": "zware sneeuw",
+        "350": "ijskorrels", "353": "lichte buien", "356": "zware buien", "359": "stortregen",
+        "362": "lichte buien met natte sneeuw", "365": "zware buien met natte sneeuw", "368": "lichte sneeuwbuien",
+        "371": "zware sneeuwbuien", "374": "lichte buien met ijskorrels", "377": "zware buien met ijskorrels",
+        "386": "lichte regen met onweer", "389": "zware regen met onweer", "392": "lichte sneeuw met onweer",
+        "395": "zware sneeuw met onweer"
+      }, code, lower(trim(desc)))
+      wind: dir => "wind " + get({
+        "E": "O", "ENE": "ONO", "NE": "NO", "NNE": "NNO", "ESE": "OZO", "SE": "ZO", "SSE": "ZZO",
+        "S": "Z", "SSW": "ZZW", "SW": "ZW"
+      }, dir, dir)
+      uvLevel: uv => uv >= 8 ? "zeer hoog" : uv >= 6 ? "hoog" : uv >= 3 ? "matig" : "laag"
+      phase: (phase, lit) => get({
+        "New Moon": "nieuwe maan", "Waxing Crescent": "wassende sikkel", "First Quarter": "eerste kwartier",
+        "Waxing Gibbous": "wassende maan", "Full Moon": "volle maan", "Waning Gibbous": "afnemende maan",
+        "Last Quarter": "laatste kwartier", "Waning Crescent": "afnemende sikkel"
+      }, phase, lower(phase)) + " · ${lit}% verlicht"
+    }
   }
 
   source now = clock every 1m

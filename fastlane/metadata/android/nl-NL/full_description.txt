@@ -1,0 +1,37 @@
+Omalauncher is een startscherm dat goed met een toetsenbord werkt, de look van Omarchy naar Android brengt en naast je telefoon-apps een volledig Arch Linux ARM-systeem kan draaien.
+
+THEMA'S
+Kies uit 23 Omarchy-thema's: Tokyo Night, Catppuccin, Gruvbox, Nord, Rose Pine, Kanagawa, Everforest en meer. Elk thema kleurt de hele launcher en heeft eigen achtergronden, die je ook als live achtergrond kunt gebruiken.
+
+STARTSCHERM, WIDGETS EN FACES
+• Pagina's met widgets en vastgezette apps in een raster
+• Ingebouwde widgets voor de datum, het weer en je systeem
+• Faces: een hele pagina als één geheel getekend, zoals een mangapagina, een terminal of een Bauhaus-poster
+• Een winkel met widgets, faces, kleine apps en games, geschreven in een kleine open taal die je zelf kunt bewerken
+• Een app-lade met zoekfunctie voor al je Android-apps
+
+ARCH LINUX (OPTIONEEL)
+De launcher werkt ook zonder. Als je het wilt, downloadt Omalauncher Arch Linux ARM en draait het met proot, zonder root.
+• Linux-apps openen in hun eigen vensters, elk met een eigen kaart in Recent
+• Omalauncher is de Wayland-compositor, dus grafische apps zoals foot werken
+• Zoek en installeer pakketten uit Arch Linux ARM en de AUR
+• Terminalwidgets die opdrachten uitvoeren op je startscherm
+• Bestanden, een bestandsbeheerder voor de Linux-thuismap en de telefoonmappen die je kiest: bestanden kopiëren, verplaatsen, hernoemen, verwijderen, openen en delen
+• Je thema wordt ook op de Linux-apps toegepast
+
+CODEERAGENTS
+Met Linux geïnstalleerd stuurt de invoerbalk onderaan het startscherm een prompt naar een codeeragent zoals Claude Code, Codex, Copilot, Grok of opencode, die in een terminal opent. Een agent kan ook een widget voor je maken.
+
+SPRAAK
+Tik op de spraakknop en praat met je codeeragent. Hij antwoordt hardop, laat zien wat hij doet en vraagt het eerst voordat hij een opdracht uitvoert of een bestand wijzigt. Liever typen? Schakel over naar typen en lees de antwoorden. Spraak wordt herkend door Android of, als je het downloadt, door een model op je telefoon, zodat alleen de tekst Linux bereikt.
+
+SNELTOETSEN
+Met een hardwaretoetsenbord: Super+T opent een terminal, Super+D de app-lade, Super+1 t/m 9 wisselen van pagina en Super+W sluit een venster.
+
+TALEN
+English, Bahasa Indonesia, Español, Português, Deutsch, 简体中文, 繁體中文, Русский, 日本語, Українська, Français, Türkçe, Italiano, Tiếng Việt, العربية, فارسی, 한국어, Čeština, Magyar, Nederlands, Polski, Română en ไทย.
+
+PRIVACY
+Geen account, geen advertenties, geen tracking. Omalauncher maakt alleen verbinding met internet om thema's, widgets, het weer en, als je dat wilt, Linux en de pakketten ervan te downloaden.
+
+Omalauncher is een onafhankelijk project en is niet verbonden aan Omarchy of Arch Linux.

@@ -15,8 +15,8 @@
 # Voice is shown with a conversation from store/screenshots/l10n/voice-<language>.json, resumed, and a stand-in
 # `claude` that only waits, so no account is needed.
 #
-# Weather comes from store/screenshots/wttr-mock.py rather than wttr.in (WTTR=live for the real one), so every
-# shot has the same sky. Themes from GitHub in REPO_THEMES are installed first, as the style screen's [ install ] would.
+# Weather and Hacker News come from store/screenshots/wttr-mock.py rather than the sites (WTTR=live for the real ones),
+# so every shot has the same sky and headlines. Themes from GitHub in REPO_THEMES are installed first, as the style screen's [ install ] would.
 #
 #   [LANGS="en de"] scripts/store-captures.sh [store repo, default ../omarchy-widgets] [shot...]
 set -euo pipefail
@@ -28,7 +28,7 @@ shift || true
 RAW="$HERE/../store/screenshots/raw"
 L10N="$HERE/../store/screenshots/l10n"
 RES="$HERE/../app/src/main/res"
-LANGS=(${LANGS:-en id es pt de zh ru ja uk tr it fr pl cs hu vi ko th zh-TW ar fa})
+LANGS=(${LANGS:-en id es pt de zh ru ja uk tr it fr pl cs hu ro nl vi ko th zh-TW ar fa})
 SHIMS=files/arch/root/.local/share/mise/shims
 PKG=dev.omalauncher
 BACKUP=cache/store-backup.tar
@@ -68,8 +68,13 @@ for r in "${RECENT[@]}"; do
   if ! app "test -L $f || test -e $f"; then standins+=("$f"); fi
 done
 
+if { [ $# = 0 ] || [[ " $* " == *" agents "* ]]; } && ! app "test -e files/arch/usr/bin/python3"; then
+  echo "the agents shot needs python in the launcher's Linux: pacman -S python" >&2
+  exit 1
+fi
+
 adb shell am force-stop $PKG
-app "tar cf $BACKUP \$(ls -d files/widgets files/voice files/style shared_prefs 2>/dev/null)"
+app "tar cf $BACKUP \$(ls -d files/widgets files/voice files/style files/home shared_prefs 2>/dev/null)"
 restore() {
   [ -z "${demo_on:-}" ] || guest_demo off
   [ -z "${mock:-}" ] || kill "$mock" 2>/dev/null || true
@@ -79,12 +84,12 @@ restore() {
   case ${nav:-} in "") ;; none) adb shell cmd overlay disable $GESTURES ;; *) adb shell cmd overlay enable-exclusive --category "$nav" ;; esac
   [ -z "${stay:-}" ] || adb shell settings put global stay_on_while_plugged_in "$stay"
   adb shell settings delete secure stylus_handwriting_enabled >/dev/null
-  if [ "${clock:-null}" = null ]; then adb shell settings delete system time_12_24 >/dev/null; else adb shell settings put system time_12_24 "$clock"; fi
+  if [ "${clock:-null}" = null ]; then adb shell settings --user "$user" delete system time_12_24 >/dev/null; else adb shell settings --user "$user" put system time_12_24 "$clock"; fi
   adb shell am force-stop $PKG
   app "if [ -L $SHIMS/.claude-store ] || [ -e $SHIMS/.claude-store ]; then mv $SHIMS/.claude-store $SHIMS/claude; fi"
   for f in "${standins[@]}"; do app "rm -f $f"; done
   adb reverse --remove tcp:$WTTR_PORT 2>/dev/null || true
-  app "rm -rf files/widgets/*.owl files/widgets/.store-ff.sh files/voice files/style shared_prefs/app_usage.xml cache/store-lang.sh && tar xf $BACKUP && rm $BACKUP"
+  app "rm -rf files/widgets/*.owl files/widgets/.store-ff.sh files/voice files/style files/home shared_prefs/app_usage.xml cache/store-lang.sh && tar xf $BACKUP && rm $BACKUP"
   adb shell am force-stop $PKG
   adb shell am start -n $PKG/.MainActivity >/dev/null
   echo "restored the launcher's widgets and theme"
@@ -102,10 +107,11 @@ adb shell settings put global sysui_demo_allowed 1
 # Otherwise Gboard can open its stylus tutorial over the drawer's keyboard.
 adb shell settings put secure stylus_handwriting_enabled 0
 demo() { adb shell am broadcast -a com.android.systemui.demo -e command "$@" >/dev/null; }
-demo enter
 # The real time on a 24-hour clock, so the status bar agrees with clock widgets and faces.
-clock=$(adb shell settings get system time_12_24 | tr -d '\r')
-adb shell settings put system time_12_24 24
+clock=$(adb shell settings --user "$user" get system time_12_24 | tr -d '\r')
+adb shell settings --user "$user" put system time_12_24 24
+demo exit
+demo enter
 # Sent again before each capture: System UI can drop the Wi-Fi icon during the run.
 status_bar() {
   adb shell input keyevent KEYCODE_WAKEUP
@@ -135,7 +141,7 @@ wait_for() {
 install() {
   local f
   f=$(mktemp)
-  if [ "${WTTR:-}" = live ]; then cp "$1" "$f"; else sed "s#https://wttr.in/#http://127.0.0.1:$WTTR_PORT/#g" "$1" >"$f"; fi
+  if [ "${WTTR:-}" = live ]; then cp "$1" "$f"; else sed "s#https://wttr.in/#http://127.0.0.1:$WTTR_PORT/#g; s#https://hn.algolia.com/#http://127.0.0.1:$WTTR_PORT/hn/#g" "$1" >"$f"; fi
   adb push "$f" /data/local/tmp/store.owl >/dev/null 2>&1
   rm "$f"
   app "cp /data/local/tmp/store.owl files/widgets/.$2 && mv files/widgets/.$2 files/widgets/$2"
@@ -229,19 +235,31 @@ swipe_right() { adb shell input swipe $((w / 5)) $((h / 2)) $((w * 4 / 5)) $((h 
 
 long_press_home() { adb shell input swipe $((w * 3 / 4)) $((h / 2)) $((w * 3 / 4)) $((h / 2)) 900; sleep 2; }
 
+on_screen() { grep -qF "$1" <<<"$(adb exec-out uiautomator dump /dev/tty 2>/dev/null)"; }
+
+note_tag=
+hide_note() {
+  local key
+  key=$(adb shell cmd notification list | tr -d '\r' | grep -F "|$note_tag|" | head -1)
+  [ -z "$key" ] || adb shell "cmd notification snooze --for 86400000 '$key'" >/dev/null
+  note_tag=
+}
+
 shot_manga() {
-  local note
+  local note title
   note=$(cat "$L10N/notification-$L.txt")
-  adb shell cmd notification post -t "'${note%%|*}'" store-1 "'${note#*|}'" >/dev/null
-  swipe_right
-  sleep 6
-  for _ in 1 2 3; do
-    adb exec-out uiautomator dump /dev/tty 2>/dev/null | grep -q 'text="\(a full-screen widget of your own\|'"$(str home_face_invite_title)"'\)"' || break
+  title=${note%%|*}
+  note_tag=store-$L-$(date +%s)
+  adb shell cmd notification post -u "$user" -t "'$title'" "$note_tag" "'${note#*|}'" >/dev/null
+  for _ in $(seq 6); do
     adb shell input keyevent HOME
-    sleep 8
+    sleep 2
+    on_screen "text=\"$title\"" && return
     swipe_right
-    sleep 6
+    sleep 2
+    on_screen "text=\"$title\"" && return
   done
+  echo "manga: the face with its notification didn't come up" >&2
 }
 shot_voice() {
   local f
@@ -250,12 +268,15 @@ shot_voice() {
   printf '#!/bin/sh\nexec cat >/dev/null\n' >"$f"
   put "$f" "$SHIMS/claude"
   app "chmod 755 $SHIMS/claude && rm -rf files/voice && mkdir files/voice"
-  printf '{"agent":"claude","approveAll":false,"typing":false}' >"$f"
+  printf '{"agent":"claude","approveAll":false,"typing":false,"language":"en"}' >"$f"
   put "$f" files/voice/settings.json
   printf '{"id":"store-shot","at":%s}' "$(($(date +%s) * 1000))" >"$f"
   put "$f" files/voice/previous-session-claude.json
   rm "$f"
   put "$L10N/voice-$L.json" files/voice/previous-transcript-claude.json
+  adb shell am force-stop $PKG
+  adb shell am start -n $PKG/.MainActivity >/dev/null
+  for _ in $(seq 20); do on_screen 'text="claude' && break; sleep 1; done
   # The prompt bar's voice button, at its end.
   local x=$((w - 75))
   if right_to_left; then x=75; fi
@@ -263,6 +284,7 @@ shot_voice() {
   # A fresh Voice can take a while to know the agents, and offer to resume.
   for _ in $(seq 15); do tap_text "$(str voice_resume)" 2>/dev/null && break; sleep 1; done
   sleep 3
+  ! on_screen "$(str prompt_speech_language)" || echo "voice: the speech error is on screen" >&2
   # The orb: listening, lit. A phone's microphone would hear the room, so there it stays asleep.
   if [ "$(adb shell getprop ro.boot.qemu | tr -d '\r')" = 1 ]; then
     adb shell input tap $((w / 2)) $((h * 32 / 100))
@@ -289,6 +311,7 @@ shot_linux() {
   local ff
   ff=$(mktemp)
   printf '%s\n' clear 'fastfetch -c none --logo-type file --logo ~/.config/omarchy/branding/about.txt --logo-color-1 green --logo-position top -s os:uptime:packages:shell:terminal:memory:break:colors' 'exec bash' >"$ff"
+  wait_for 60 "run-as $PKG grep -q background=121212 $DATA/files/arch/root/.local/state/omarchy/current/theme/foot.ini" || echo "linux: matte-black didn't reach the guest" >&2
   adb push "$ff" /data/local/tmp/store-ff.sh >/dev/null
   rm "$ff"
   app "cp /data/local/tmp/store-ff.sh files/widgets/.store-ff.sh"
@@ -362,6 +385,7 @@ for scene in "${SCENES[@]}"; do
   sleep 2
   adb exec-out screencap -p >"$OUT/$(printf %d $n)-$shot.png"
   echo "$OUT/$n-$shot.png"
+  [ -z "$note_tag" ] || hide_note
   [ -z "${demo_on:-}" ] || guest_demo off
 done
 done

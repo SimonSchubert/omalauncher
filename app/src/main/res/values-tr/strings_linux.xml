@@ -235,4 +235,7 @@
     <string name="linux_app_uninstall_failed">%1$s kaldırılamadı</string>
     <string name="licenses_use_digital_eye">hareketli duvar kâğıdı, yapan: daniil43ru</string>
     <string name="licenses_use_jetbrains_mono">digital eye duvar kâğıdındaki rakamlar</string>
+    <string name="packages_missing">eksik (%1$d)</string>
+    <string name="packages_missing_about">içe aktarmandan ya da widget\'larının gerektirdikleri.</string>
+    <string name="packages_missing_forget">listeyi unut</string>
 </resources>
