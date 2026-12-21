@@ -187,6 +187,14 @@ panel "app drawer" {
       open: "deschide"; ask: "întreabă"; askInstallLinux: "întreabă un agent · instalează linux"; askInstallAgent: "întreabă un agent · instalează unul"
       askAgent: (bin, text) => "întreabă ${bin}: ${text}"
     }
+    nl {
+      personal: "privé"; work: "werk"; apps: "apps"; linux: "linux"; shortcuts: "snelkoppelingen"; android: "android"
+      workApps: "werk-apps"; workPaused: "werk-apps onderbroken"; linuxApps: "linux-apps"; appStore: "winkel"
+      pin: "toevoegen aan startscherm"; info: "app-info"; uninstall: "verwijderen"; remove: "weghalen"; edit: "bewerken"; voice: "bewerken met spraak"; share: "delen"
+      settings: "instellingen"; turnOn: "aanzetten"; pause: "onderbreken"; installing: "installeren…"; installLinux: "linux installeren"
+      open: "openen"; ask: "vragen"; askInstallLinux: "vraag een agent · installeer linux"; askInstallAgent: "vraag een agent · installeer er een"
+      askAgent: (bin, text) => "vraag ${bin}: ${text}"
+    }
   }
   source d = android.drawer
   source ag = android.agents

@@ -417,6 +417,24 @@ widget "fetch" {
         "failing": "defecțiune", "wireless": "wireless", "dock": "andocare"
       }, w, w)
     }
+    nl {
+      uptime: "uptime"; packages: "pakketten"; display: "scherm"; theme: "thema"; memory: "geheugen"; disk: "schijf"
+      battery: "batterij"; apps: "apps"; byDefault: "standaard"; phone: "telefoon"; device: "apparaat"; hardware: "hardware"
+      network: "netwerk"; launcher: "launcher"; security: "beveiliging"; build: "build"; locale: "taal"; cores: "kernen"
+      storage: "opslag"; speed: "snelheid"; received: "ontvangen"; sent: "verzonden"; mobile: "mobiel"
+      level: "niveau"; temperature: "temperatuur"; voltage: "spanning"; health: "conditie"; cycles: "laadcycli"
+      technology: "technologie"; version: "versie"; explicit: "handmatig"; upgraded: "bijgewerkt"; never: "nooit"
+      unknown: "onbekend"; installLinux: "linux installeren"
+      notInstalled: "niet geïnstalleerd. arch linux arm geeft de launcher een terminal, agents en pacman."
+      upTo: ghz => " · tot ${ghz} GHz"
+      androidApps: n => "${n} android-" + (n == 1 ? "app" : "apps")
+      appCount: n => "${n} " + (n == 1 ? "app" : "apps")
+      word: w => get({
+        "charging": "wordt opgeladen", "plugged in": "aangesloten", "on battery": "op batterij", "good": "goed",
+        "overheating": "oververhit", "dead": "defect", "over voltage": "overspanning", "cold": "koud",
+        "failing": "gaat achteruit", "wireless": "draadloos", "dock": "dock"
+      }, w, w)
+    }
   }
 
   // The phone, from Android: works without Linux.

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Omalauncher</string>
+    <string name="wallpaper_label">Omarchy</string>
+    <string name="wallpaper_description">De achtergrond van het huidige Omarchy-thema. Systeemkleuren volgen het thema.</string>
+    <string name="activity_linux">Linux</string>
+    <string name="activity_terminal">Terminal</string>
+    <string name="activity_app">App</string>
+    <string name="activity_files">Bestanden</string>
+    <string name="activity_voice">Spraak</string>
+    <string name="activity_settings">Instellingen</string>
+    <string name="notification_listener">Omalauncher-widgets</string>
+</resources>

@@ -45,6 +45,11 @@ internal object YesNo {
             "permite|permit|aprob|aprobă|accept|acceptă|confirm|poți|se poate|fă asta|fă-o|fă așa|rulează|rulează-o|pornește|pornește-o|" +
             "continuă|mergi mai departe|dă-i drumul|dă-i bătaie|hai|haide|nicio problemă|nu e nicio problemă|cum să nu)"
 
+    private const val DUTCH_YES =
+        "(?:ja|jazeker|ja hoor|ja graag|ja zeker|zeker|zeker weten|natuurlijk|tuurlijk|oké|okee|prima|goed|is goed|dat is goed|het is goed|helemaal goed|" +
+            "in orde|akkoord|klopt|absoluut|graag|top|mag|dat mag|geen probleem|geen punt|ga je gang|ga door|ga verder|ga maar|doe maar|doe het|doe het maar|" +
+            "doe dat maar|doen|voer uit|voer het uit|uitvoeren|toestaan|sta toe|sta het toe|ik sta het toe|goedkeuren|keur goed|ik keur het goed|vooruit|kom maar op)"
+
     internal val YES =
         Regex(
             "^$EDGE(?:(?:yes|yeah|yep|sure|ok|okay|allow|allowed|approve|go ahead|do it|go|fine|alright|please do|" +
@@ -82,6 +87,7 @@ internal object YesNo {
                 "|(?:$CZECH_YES(?:\\s+$CZECH_YES)*)(?=\\p{P}|$EDGE$)" +
                 "|(?:$HUNGARIAN_YES(?:\\s+$HUNGARIAN_YES)*)(?=\\p{P}|$EDGE$)" +
                 "|(?:$ROMANIAN_YES(?:\\s+$ROMANIAN_YES)*)(?=\\p{P}|$EDGE$)" +
+                "|(?:$DUTCH_YES(?:\\s+$DUTCH_YES)*)(?=\\p{P}|$EDGE$)" +
                 "|是|好|可以|行|对|對(?!不)|允許|嗯|はい|ええ|うん|いいよ|どうぞ|お願い)",
             RegexOption.IGNORE_CASE,
         )
@@ -124,19 +130,24 @@ internal object YesNo {
                 "nu sunt de acord|nu e în regulă|nu se poate|nu rula|nu continua|refuz|refuză|respinge|resping|anulează|anulează asta|anuleaz-o|oprește|oprește-te|oprește asta|stai|" +
                 "renunță|renunț|las-o|las-o baltă|las-o așa|lasă|lasă asta|lasă așa|nu contează|nici vorbă|nici gând|în niciun caz|În niciun caz|sub nicio formă|categoric nu|" +
                 "sigur nu|sigur că nu|bineînțeles că nu|desigur că nu|mai bine nu|niciodată|" +
+                "nee|neen|nee nee|nee hoor|nee$EDGE(?:dank je|dank je wel|dankjewel|dank u|bedankt)|niet doen|doe het niet|doe dat niet|doe maar niet|niet uitvoeren|" +
+                "niet toestaan|sta niet toe|sta het niet toe|ik sta het niet toe|niet akkoord|niet mee eens|ik ben het er niet mee eens|ik wil het niet|ik wil niet|" +
+                "hoeft niet|het hoeft niet|niet nodig|is niet nodig|niet nu|liever niet|weiger|weigeren|ik weiger|afwijzen|wijs af|wijs het af|annuleer|annuleren|annuleer het|" +
+                "stoppen|stop maar|hou op|houd op|laat maar|laat maar zitten|laat het|laat het maar|laat zitten|vergeet het|vergeet het maar|maakt niet uit|" +
+                "geen sprake van|geen denken aan|in geen geval|echt niet|zeker niet|natuurlijk niet|absoluut niet|helemaal niet|nooit|" +
                 "不要|不用|不行|不|别|別|算了|取消|拒絕|いいえ|いや|だめ|ダメ|やめて|キャンセル)$EDGE$",
             RegexOption.IGNORE_CASE,
         )
 
     internal val ALWAYS =
         Regex(
-            "^$EDGE(?:(?:yes|yeah|yep|sure|ok|okay|ja|si|sí|sì|certo|oui|sim|ya|iya|да|так|da|evet|tamam|có|Có|vâng|ừ|Ừ|được|Được|نعم|[أا]جل|[أاإ]يو[هةا]|موافق|تمام|طيب|[أا]وكي|بله|[آا]ره|باشه|حتم$AN|البته|او$K$Y|네|예|응|좋아|그래|tak|dobrze|jasne|ano|jo|jasně|dobře|igen|persze|jó|rendben|oké|bine|sigur|desigur|de acord|în regulă|În regulă|$THAI_OK)$EDGE|(?:是|好|對|はい)$EDGE)?" +
+            "^$EDGE(?:(?:yes|yeah|yep|sure|ok|okay|ja|si|sí|sì|certo|oui|sim|ya|iya|да|так|da|evet|tamam|có|Có|vâng|ừ|Ừ|được|Được|نعم|[أا]جل|[أاإ]يو[هةا]|موافق|تمام|طيب|[أا]وكي|بله|[آا]ره|باشه|حتم$AN|البته|او$K$Y|네|예|응|좋아|그래|tak|dobrze|jasne|ano|jo|jasně|dobře|igen|persze|jó|rendben|oké|bine|sigur|desigur|de acord|în regulă|În regulă|jazeker|oké|okee|goed|is goed|prima|zeker|akkoord|$THAI_OK)$EDGE|(?:是|好|對|はい)$EDGE)?" +
                 "(?:allow always|always|immer|siempre|toujours|sempre|selalu|всегда|завжди|总是|始终|一直|永远|總是|始終|永遠|一律|いつも|常に|ずっと|her zaman|hep|daima|consenti sempre|luôn luôn|luôn cho phép|cho phép luôn|luôn|" +
                 // Arabic: دائما with ئ or ي, and "allow always" in the orders it is said.
                 "(?:(?:[أاإ]سمح|[أاإ]سمح به|[أاإ]سمح بذلك|السماح|سماح)$EDGE)?دا[ئي]م$AN|سماح دائم|دوم$AN|على الدوام|في كل مر[ةه]|كل مر[ةه]|" +
                 // Persian: همیشه, the card's word, and "allow always" in the orders it is said. دائما is in the Arabic.
-                "(?:(?:اجازه بده|اجازه|مجاز)$EDGE)?(?:برا$Y )?هم${Y}شه|اجازه هم${Y}شگ$Y|هم${Y}شگ$Y|همواره|هر بار|هر دفعه|دا\\u06CCم$AN|항상|늘|언제나|매번|계속(?= 허용)|(?:(?:zezwalaj|zezwól|pozwalaj|pozwól)$EDGE)?zawsze|za każdym razem|(?:(?:povolit|povol|povoluj|povolovat)$EDGE)?(?:vždycky|vždy|pokaždé)|(?:(?:engedélyezés|engedélyezd|engedélyezze|engedélyezem)$EDGE)?(?:mindig|mindenkor|minden alkalommal|mindannyiszor)|(?:(?:permite|permit|permite asta)$EDGE)?(?:întotdeauna|Întotdeauna|mereu|totdeauna|de fiecare dată)|(?:อนุญาต$EDGE)?(?:ทุกครั้ง|เสมอ|ตลอดเวลา|ตลอดไป|ตลอด)$THAI_POLITE)" +
-                "(?:$EDGE(?:allow it|allow|erlauben|autoriser|izin ver|consenti|autorizza|cho phép|[أاإ]سمح|[أاإ]سمح به|[أاإ]سمح بذلك|السماح|سماح|مسموح|اجازه بده|اجازه م$Y${ZW}ده?م|اجازه|مجاز|مجازه|مجاز است|مجاز باشه|مجاز باشد|허용|허용해|허용해 줘|허용해줘|허용해 주세요|허용해주세요|허용해요|허용합니다|허용할게|zezwalaj|zezwól|zezwalam|pozwalaj|pozwól|povolit|povol|povoluj|povolovat|engedélyezés|engedélyezd|engedélyezze|engedélyezem|engedélyezheted|engedélyezheti|engedd|engedje|permite|permit|permite asta|อนุญาต$THAI_POLITE|允许|允許|許可))?$EDGE$",
+                "(?:(?:اجازه بده|اجازه|مجاز)$EDGE)?(?:برا$Y )?هم${Y}شه|اجازه هم${Y}شگ$Y|هم${Y}شگ$Y|همواره|هر بار|هر دفعه|دا\\u06CCم$AN|항상|늘|언제나|매번|계속(?= 허용)|(?:(?:zezwalaj|zezwól|pozwalaj|pozwól)$EDGE)?zawsze|za każdym razem|(?:(?:povolit|povol|povoluj|povolovat)$EDGE)?(?:vždycky|vždy|pokaždé)|(?:(?:engedélyezés|engedélyezd|engedélyezze|engedélyezem)$EDGE)?(?:mindig|mindenkor|minden alkalommal|mindannyiszor)|(?:(?:permite|permit|permite asta)$EDGE)?(?:întotdeauna|Întotdeauna|mereu|totdeauna|de fiecare dată)|(?:(?:toestaan|sta|sta het)$EDGE)?(?:altijd|elke keer|iedere keer|telkens)|(?:อนุญาต$EDGE)?(?:ทุกครั้ง|เสมอ|ตลอดเวลา|ตลอดไป|ตลอด)$THAI_POLITE)" +
+                "(?:$EDGE(?:allow it|allow|erlauben|autoriser|izin ver|consenti|autorizza|cho phép|[أاإ]سمح|[أاإ]سمح به|[أاإ]سمح بذلك|السماح|سماح|مسموح|اجازه بده|اجازه م$Y${ZW}ده?م|اجازه|مجاز|مجازه|مجاز است|مجاز باشه|مجاز باشد|허용|허용해|허용해 줘|허용해줘|허용해 주세요|허용해주세요|허용해요|허용합니다|허용할게|zezwalaj|zezwól|zezwalam|pozwalaj|pozwól|povolit|povol|povoluj|povolovat|engedélyezés|engedélyezd|engedélyezze|engedélyezem|engedélyezheted|engedélyezheti|engedd|engedje|permite|permit|permite asta|toestaan|toe|sta toe|sta het toe|อนุญาต$THAI_POLITE|允许|允許|許可))?$EDGE$",
             RegexOption.IGNORE_CASE,
         )
 }
