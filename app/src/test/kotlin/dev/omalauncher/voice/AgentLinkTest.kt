@@ -96,7 +96,7 @@ class AgentLinkTest {
         assertEquals(LinkEvent.Ask("p7", Act(Act.Verb.Run, "rm"), "rm -rf b", "Bash:rm"), ask)
         assertFalse("ACP can't take words with a refusal", link.answer("p7", true, true, null))
         assertEquals(7, written.last().getInt("id"))
-        assertEquals("a2", written.last().getJSONObject("result").getJSONObject("outcome").getString("optionId"))
+        assertEquals("the app keeps the always itself", "a1", written.last().getJSONObject("result").getJSONObject("outcome").getString("optionId"))
 
         link.read("""{"jsonrpc":"2.0","id":8,"method":"fs/read_text_file","params":{}}""")
         assertEquals(-32601, written.last().getJSONObject("error").getInt("code"))
@@ -151,7 +151,7 @@ class AgentLinkTest {
         assertTrue("a stopped message isn't sent again", link.read("""{"jsonrpc":"2.0","id":4,"error":{"code":-32601,"message":"Method not found"}}""").isEmpty())
         link.prompt("something else")
         assertEquals("Grok drops what's put into a stopped turn", "session/cancel", written.last().getString("method"))
-        assertEquals(listOf(LinkEvent.Done(cancelled = true)), link.read("""{"jsonrpc":"2.0","id":3,"result":{"stopReason":"cancelled"}}"""))
+        assertEquals(listOf(LinkEvent.Done(cancelled = true, stopped = true)), link.read("""{"jsonrpc":"2.0","id":3,"result":{"stopReason":"cancelled"}}"""))
         assertEquals("something else", lastPrompt())
     }
 
@@ -302,7 +302,7 @@ class AgentLinkTest {
         assertEquals("turn/interrupt", written.last().getString("method"))
         assertEquals("u1", written.last().getJSONObject("params").getString("turnId"))
         assertEquals(
-            listOf(LinkEvent.Done(cancelled = true)),
+            listOf(LinkEvent.Done(cancelled = true, stopped = true)),
             link.read("""{"method":"turn/completed","params":{"threadId":"t1","turn":{"id":"u1","status":"interrupted","error":null}}}"""),
         )
         assertEquals("turn/interrupt", written.last().getString("method"))
@@ -389,7 +389,7 @@ class AgentLinkTest {
         )
         link.cancel()
         assertEquals("abort", written.last().getString("type"))
-        assertEquals(listOf(LinkEvent.Done(cancelled = true)), link.read("""{"type":"agent_settled","aborted":true}"""))
+        assertEquals(listOf(LinkEvent.Done(cancelled = true, stopped = true)), link.read("""{"type":"agent_settled","aborted":true}"""))
         link.read("""{"type":"extension_ui_request","id":"u1","method":"confirm","title":"Sure?"}""")
         assertTrue(written.last().getBoolean("cancelled"))
         assertFalse(link.answer("x", true, false, null))

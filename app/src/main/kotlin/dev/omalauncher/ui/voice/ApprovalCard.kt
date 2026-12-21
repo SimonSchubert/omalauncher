@@ -61,7 +61,7 @@ internal fun ApprovalCard(
         if (showDetail) Box(Modifier.heightIn(max = 120.dp).verticalScroll(rememberScrollState())) { CodeBlock(a.detail) }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Answer(stringResource(R.string.voice_allow), Palette.green, filled = true) { session.answer(a.id, true) }
-            Answer(stringResource(R.string.voice_always), Palette.accent) { session.answer(a.id, true, always = true) }
+            if (a.key != null) Answer(stringResource(R.string.voice_always), Palette.accent) { session.answer(a.id, true, always = true) }
             Answer(stringResource(R.string.voice_deny), Palette.red) { session.answer(a.id, false) }
         }
         BasicText(stringResource(if (session.typing) R.string.voice_or_type else R.string.voice_or_say), style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small))
