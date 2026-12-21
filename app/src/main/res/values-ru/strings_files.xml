@@ -91,4 +91,9 @@
     <string name="editor_changed_message">Другая программа изменила этот файл после того, как вы его открыли. При перезаписи пропадут её изменения, при повторной загрузке — ваши.</string>
     <string name="editor_overwrite">перезаписать</string>
     <string name="editor_reload">загрузить снова</string>
+    <string name="files_sort">сортировка</string>
+    <string name="files_sort_name">имя</string>
+    <string name="files_sort_kind">тип</string>
+    <string name="files_sort_modified">дата изменения</string>
+    <string name="files_sort_size">размер</string>
 </resources>

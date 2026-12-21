@@ -86,4 +86,9 @@
     <string name="editor_changed_message">Jokin muu muutti tiedostoa sen jälkeen, kun avasit sen. Korvaaminen hävittää ne muutokset, uudelleenlataus omasi.</string>
     <string name="editor_overwrite">korvaa</string>
     <string name="editor_reload">lataa uudelleen</string>
+    <string name="files_sort">järjestä</string>
+    <string name="files_sort_name">nimi</string>
+    <string name="files_sort_kind">tyyppi</string>
+    <string name="files_sort_modified">muokkauspäivä</string>
+    <string name="files_sort_size">koko</string>
 </resources>

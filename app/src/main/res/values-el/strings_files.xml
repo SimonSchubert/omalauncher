@@ -84,4 +84,9 @@
     <string name="editor_changed_message">Κάτι άλλο άλλαξε το αρχείο αφού το άνοιξες. Με την αντικατάσταση χάνονται εκείνες οι αλλαγές, με την επαναφόρτωση οι δικές σου.</string>
     <string name="editor_overwrite">αντικατάσταση</string>
     <string name="editor_reload">επαναφόρτωση</string>
+    <string name="files_sort">ταξινόμηση κατά</string>
+    <string name="files_sort_name">όνομα</string>
+    <string name="files_sort_kind">είδος</string>
+    <string name="files_sort_modified">ημερομηνία αλλαγής</string>
+    <string name="files_sort_size">μέγεθος</string>
 </resources>

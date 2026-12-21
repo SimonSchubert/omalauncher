@@ -115,4 +115,9 @@
     <string name="editor_changed_message">پس از باز کردن این فایل، برنامهٔ دیگری آن را تغییر داده است. با بازنویسی، آن تغییرها از بین می‌روند و با بارگذاری دوباره، تغییرهای شما.</string>
     <string name="editor_overwrite">بازنویسی</string>
     <string name="editor_reload">بارگذاری دوباره</string>
+    <string name="files_sort">مرتب‌سازی بر اساس</string>
+    <string name="files_sort_name">نام</string>
+    <string name="files_sort_kind">نوع</string>
+    <string name="files_sort_modified">تاریخ تغییر</string>
+    <string name="files_sort_size">اندازه</string>
 </resources>

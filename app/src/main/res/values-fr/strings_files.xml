@@ -89,4 +89,9 @@
     <string name="editor_changed_message">Autre chose a modifié ce fichier depuis que tu l\'as ouvert. L\'écraser efface ces modifications, le recharger efface les tiennes.</string>
     <string name="editor_overwrite">écraser</string>
     <string name="editor_reload">recharger</string>
+    <string name="files_sort">trier par</string>
+    <string name="files_sort_name">nom</string>
+    <string name="files_sort_kind">type</string>
+    <string name="files_sort_modified">date de modification</string>
+    <string name="files_sort_size">taille</string>
 </resources>

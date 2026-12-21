@@ -90,4 +90,9 @@
     <string name="editor_changed_message">Một chương trình khác đã thay đổi tệp này sau khi bạn mở. Ghi đè sẽ làm mất những thay đổi đó, tải lại sẽ bỏ thay đổi của bạn.</string>
     <string name="editor_overwrite">ghi đè</string>
     <string name="editor_reload">tải lại</string>
+    <string name="files_sort">sắp xếp theo</string>
+    <string name="files_sort_name">tên</string>
+    <string name="files_sort_kind">loại</string>
+    <string name="files_sort_modified">ngày sửa đổi</string>
+    <string name="files_sort_size">kích thước</string>
 </resources>

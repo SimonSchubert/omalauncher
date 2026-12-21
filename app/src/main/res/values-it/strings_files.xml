@@ -89,4 +89,9 @@
     <string name="editor_changed_message">Qualcos\'altro ha modificato il file dopo che l\'hai aperto. Se lo sovrascrivi perdi quelle modifiche, se lo ricarichi perdi le tue.</string>
     <string name="editor_overwrite">sovrascrivi</string>
     <string name="editor_reload">ricarica</string>
+    <string name="files_sort">ordina per</string>
+    <string name="files_sort_name">nome</string>
+    <string name="files_sort_kind">tipo</string>
+    <string name="files_sort_modified">data di modifica</string>
+    <string name="files_sort_size">dimensione</string>
 </resources>

@@ -85,4 +85,9 @@
     <string name="editor_changed_message">開いた後に、このファイルはほかのプログラムによって変更されました。上書きするとその変更が、再読み込みするとあなたの変更が失われます。</string>
     <string name="editor_overwrite">上書き</string>
     <string name="editor_reload">再読み込み</string>
+    <string name="files_sort">並べ替え</string>
+    <string name="files_sort_name">名前</string>
+    <string name="files_sort_kind">種類</string>
+    <string name="files_sort_modified">変更日</string>
+    <string name="files_sort_size">サイズ</string>
 </resources>

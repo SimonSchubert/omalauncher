@@ -84,4 +84,9 @@
     <string name="editor_changed_message">Något annat har ändrat filen sedan du öppnade den. Skriver du över den försvinner de ändringarna, laddar du om den försvinner dina.</string>
     <string name="editor_overwrite">skriv över</string>
     <string name="editor_reload">ladda om</string>
+    <string name="files_sort">sortera efter</string>
+    <string name="files_sort_name">namn</string>
+    <string name="files_sort_kind">typ</string>
+    <string name="files_sort_modified">ändringsdatum</string>
+    <string name="files_sort_size">storlek</string>
 </resources>

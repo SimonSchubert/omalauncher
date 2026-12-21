@@ -101,9 +101,13 @@ fun FilesScreen(
     val entries by produceState<List<GuestEntry>?>(null, path, showHidden, reload, runtime.phoneFolders.changes) {
         value = withContext(Dispatchers.IO) { runCatching { fs.list(path, showHidden) }.getOrDefault(emptyList()) }
     }
-    val shown = remember(entries, query) { entries?.filter { e -> query.isNullOrBlank() || query!!.lowercase() in e.name.lowercase() } }
+    val prefs = remember(context) { FilesPrefs(context) }
+    var order by remember(prefs) { mutableStateOf(prefs.order) }
+    var sortOpen by remember { mutableStateOf(false) }
+    val sorted = remember(entries, order, atPhoneFolders) { if (atPhoneFolders) entries else entries?.let(order::sorted) }
+    val shown = remember(sorted, query) { sorted?.filter { e -> query.isNullOrBlank() || query!!.lowercase() in e.name.lowercase() } }
     val listState = rememberLazyListState()
-    LaunchedEffect(path) { listState.scrollToItem(0) }
+    LaunchedEffect(path, order) { listState.scrollToItem(0) }
     var landing by remember { mutableStateOf<String?>(null) }
     var scrollTo by remember { mutableStateOf<String?>(null) }
     val land = remember { FocusRequester() }
@@ -256,10 +260,22 @@ fun FilesScreen(
                                     (stringResource(R.string.files_new_file) to { dialog = FileDialog.NewFile }).takeIf { !atPhoneFolders },
                                     (stringResource(R.string.files_new_folder) to { dialog = FileDialog.NewFolder }).takeIf { !atPhoneFolders },
                                     (stringResource(R.string.files_add_phone_folder) to addFolder).takeIf { fs.isPhone(path) },
+                                    (stringResource(R.string.files_sort) to { sortOpen = true }).takeIf { !atPhoneFolders },
                                     stringResource(if (showHidden) R.string.files_hide_hidden else R.string.files_show_hidden) to { showHidden = !showHidden },
                                     (stringResource(R.string.files_open_terminal) to { runtime.terminal("cd ${shellQuote(path)} && exec bash", "Terminal") }).takeIf { !fs.isPhone(path) },
                                 ),
                                 onDismiss = { menuOpen = false },
+                            )
+                        }
+                        if (sortOpen) {
+                            MenuPopup(
+                                FileSort.entries.map { sort ->
+                                    sort.label() + order.arrow(sort) to {
+                                        order = order.picked(sort)
+                                        prefs.order = order
+                                    }
+                                },
+                                onDismiss = { sortOpen = false },
                             )
                         }
                     }
@@ -394,6 +410,24 @@ fun FilesScreen(
         }
     }
 }
+
+@Composable
+private fun FileSort.label() =
+    stringResource(
+        when (this) {
+            FileSort.NAME -> R.string.files_sort_name
+            FileSort.KIND -> R.string.files_sort_kind
+            FileSort.MODIFIED -> R.string.files_sort_modified
+            FileSort.SIZE -> R.string.files_sort_size
+        },
+    )
+
+private fun FileOrder.arrow(of: FileSort) =
+    when {
+        of != sort -> ""
+        descending -> " ↓"
+        else -> " ↑"
+    }
 
 private sealed interface FileDialog {
     data object NewFile : FileDialog
