@@ -53,3 +53,4 @@ higher than the file needs only shuts out older launchers: a store widget at the
 - **32**: a `zht` set in `strings`, shown on a phone in Traditional Chinese, where launchers before it show the `zh` set; a file with one can declare a lower level; `appAction("pin", "launcher:store")`, the app store put on home; `wallpaper "…" { }` files
 - **33**: `android.acceleration`, `android.environment`, `android.compass`, `android.steps` and `steps("request")`, and `spin` in `android.motion`
 - **34**: `pixelIcons`, whether the launcher draws its icons in pixels, and `Image { src: "pixel:gear" }`, its pixel icons
+- **35**: a panel's `bar`, how the prompt bar under it looks

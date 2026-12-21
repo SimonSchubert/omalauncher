@@ -13,7 +13,7 @@ class Compiler private constructor(
 
         const val MAX_SCREEN_NODES = 1000
 
-        const val LEVEL = 34
+        const val LEVEL = 35
         private const val MAX_ASSET_BYTES = 2 shl 20
 
         private const val MAX_PAGE = 1000
@@ -456,8 +456,8 @@ class Compiler private constructor(
         triggers: List<Trigger>,
     ): Program {
         since(PANEL_FILE, 0)
-        body.props.firstOrNull { it.name !in setOf("enter", "opacity", "keyboard", "fps") }?.let {
-            fail("a panel only takes enter (what the prompt bar says Enter does), opacity (how much it covers home), keyboard (whether the keyboard comes up as it opens) and fps (how often it animates); the launcher frames it, and gesture settings pick which swipe opens it", it.pos)
+        body.props.firstOrNull { it.name !in setOf("enter", "opacity", "keyboard", "bar", "fps") }?.let {
+            fail("a panel only takes enter (what the prompt bar says Enter does), opacity (how much it covers home), keyboard (whether the keyboard comes up as it opens), bar (how the prompt bar looks under it) and fps (how often it animates); the launcher frames it, and gesture settings pick which swipe opens it", it.pos)
         }
         body.handlers.firstOrNull { it.name != "onSubmit" && it.name != "onKey" }?.let {
             fail("handlers go on the nodes inside a panel; only onSubmit (Enter in the prompt bar) and onKey (its arrow and Tab keys) go at its top", it.pos)
@@ -485,6 +485,14 @@ class Compiler private constructor(
                 since(PANEL_KEYBOARD, it.pos)
                 ((it.value as? Expr.Lit)?.value as? Bool)?.v ?: fail("keyboard is true or false, not an expression", it.pos)
             } ?: true
+        val bar =
+            body.props.firstOrNull { it.name == "bar" }?.let {
+                since(PANEL_BAR, it.pos)
+                val look = it.value as? Expr.MapLit ?: fail("bar is a map, like {background: surface, color: foreground}", it.pos)
+                look.entries.firstOrNull { (key) -> key !in PANEL_BAR_KEYS }?.let { (key) -> fail("bar has no '$key'; it takes ${PANEL_BAR_KEYS.joinToString()}", it.pos) }
+                spanFonts(look, root)
+                ex(look, root)
+            }
         val fps = body.props.firstOrNull { it.name == "fps" }?.let(::frameRate)
         finish(level)
         return Program(
@@ -499,6 +507,7 @@ class Compiler private constructor(
             enter = enter,
             opacity = opacity,
             keyboard = keyboard,
+            bar = bar,
             fps = fps,
             triggers = triggers,
             commands = commands.toList(),
