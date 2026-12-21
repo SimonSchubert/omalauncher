@@ -60,7 +60,12 @@ object BackupContents {
                             "language" to BackupPart.Settings,
                             "proot_cpu_pinning" to BackupPart.Settings,
                         ),
-                    leftOut = setOf("setup_done", "linux_stopped", "home_role_asked", "gpu_wanted", "gpu_checked_build", "gpu_device", "strip_height_px", "strip_width_px"),
+                    leftOut =
+                        setOf(
+                            "setup_done", "linux_stopped", "home_role_asked", "gpu_wanted", "gpu_checked_build", "gpu_device",
+                            "strip_height_px", "strip_width_px", "pending_android_widget_id", "pending_android_widget_page",
+                            "pending_android_widget_provider", "pending_android_widget_screen",
+                        ),
                 ),
             "shortcuts" to Prefs(BackupPart.Home),
             "widget_grid" to Prefs(BackupPart.Home, leftOutPrefix = "portrait_rows_"),
@@ -71,7 +76,7 @@ object BackupContents {
             "announcements" to Prefs(BackupPart.Settings),
         )
 
-    val leftOutPrefs = setOf("app_usage", "github", "link", "calls", "steps", "screen_agent", "permissions_refused")
+    val leftOutPrefs = setOf("app_usage", "github", "link", "calls", "steps", "screen_agent", "permissions_refused", "android_app_widgets")
 
     fun savesFile(path: String): Boolean {
         if (BackupPart.entries.any { path in it.singleFiles }) return true
