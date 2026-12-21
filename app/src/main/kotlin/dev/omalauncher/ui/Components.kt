@@ -236,7 +236,10 @@ fun PanelIcon(
 }
 
 @Composable
-fun ClearTextButton(onClear: () -> Unit) {
+fun ClearTextButton(
+    color: Color = Palette.muted,
+    onClear: () -> Unit,
+) {
     Box(
         Modifier
             .layout { measurable, constraints ->
@@ -246,7 +249,7 @@ fun ClearTextButton(onClear: () -> Unit) {
             .clickable(onClick = onClear)
             .padding(6.dp),
     ) {
-        Image(Icons.Close, stringResource(R.string.home_clear_text), Modifier.size(20.dp), colorFilter = ColorFilter.tint(Palette.muted))
+        Image(Icons.Close, stringResource(R.string.home_clear_text), Modifier.size(20.dp), colorFilter = ColorFilter.tint(color))
     }
 }
 

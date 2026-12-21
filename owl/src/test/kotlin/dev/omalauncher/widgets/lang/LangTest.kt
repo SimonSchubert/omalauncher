@@ -1348,6 +1348,17 @@ class LangTest {
         assertTrue(compileError("widget {\n meta { owl: 13 }\n opacity: 0.9\n Text { text: 1 } }").isNotEmpty())
     }
 
+    @Test fun aPanelDressesThePromptBar() {
+        assertNull(Compiler.compile("panel {\n meta { owl: 11 }\n Text { text: 1 } }").bar)
+        val p = Compiler.compile("panel {\n meta { owl: 35 }\n let pixels = \"https://example.com/a.ttf\"\n bar: {background: #dccfe6, bevel: [#ffffff, #9484b4], font: pixels}\n Text { text: 1 } }")
+        assertNotNull(p.bar)
+        assertTrue(p.commands.toString(), p.commands.any { "example.com" in it })
+        assertTrue(compileError("panel {\n meta { owl: 34 }\n bar: {color: red}\n Text { text: 1 } }").contains("needs owl 35"))
+        assertTrue(compileError("panel {\n meta { owl: 35 }\n bar: {colour: red}\n Text { text: 1 } }").contains("bar has no 'colour'"))
+        assertTrue(compileError("panel {\n meta { owl: 35 }\n bar: red\n Text { text: 1 } }").contains("bar is a map"))
+        assertTrue(compileError("widget {\n meta { owl: 35 }\n bar: {color: red}\n Text { text: 1 } }").isNotEmpty())
+    }
+
     @Test fun aPanelCanKeepTheKeyboardDown() {
         assertTrue(Compiler.compile("panel {\n meta { owl: 11 }\n Text { text: 1 } }").keyboard)
         assertFalse(Compiler.compile("panel {\n meta { owl: 15 }\n keyboard: false\n Text { text: 1 } }").keyboard)

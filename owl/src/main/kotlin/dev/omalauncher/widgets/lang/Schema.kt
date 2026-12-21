@@ -146,7 +146,8 @@ internal val SINCE =
         listOf("pickImage", PICK_INTO_STATE).associateWith { 31 } +
         mapOf(STORE_ACTION to 32, WALLPAPER_FILE to 32) +
         listOf("android.acceleration", "android.environment", "android.compass", "android.steps", "steps", "android.motion.spin").associateWith { 33 } +
-        mapOf("pixelIcons" to 34)
+        mapOf("pixelIcons" to 34) +
+        mapOf(PANEL_BAR to 35)
 
 const val STORE_APP = "launcher:store"
 
@@ -189,6 +190,10 @@ internal const val PANEL_FILE = "panel \"…\" { }"
 internal const val PANEL_OPACITY = "panel opacity"
 
 internal const val PANEL_KEYBOARD = "panel keyboard"
+
+internal const val PANEL_BAR = "panel bar"
+
+internal val PANEL_BAR_KEYS = setOf("background", "color", "muted", "accent", "border", "borderWidth", "bevel", "radius", "font", "fontSize")
 
 internal const val KEYBAR_FILE = "keybar \"…\" { }"
 
