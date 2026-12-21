@@ -212,4 +212,11 @@
     <string name="store_kind_wallpapers">papéis de parede animados</string>
     <string name="store_kind_wallpaper">papel de parede animado</string>
     <string name="store_pick_wallpaper">escolha um papel de parede animado para ver o que ele lê</string>
+    <string name="store_wallpapers_title">loja de papéis de parede</string>
+    <string name="store_chip_wallpapers">papéis de parede</string>
+    <string name="store_wallpaper_place_title">mostrar %1$s em</string>
+    <string name="store_wallpaper_both">tela inicial + tela de bloqueio</string>
+    <string name="store_wallpaper_on">✓ aparece em: %1$s</string>
+    <string name="store_wallpaper_pick">escolher tela</string>
+    <string name="store_added_wallpaper">✓ nas configurações do papel de parede</string>
 </resources>

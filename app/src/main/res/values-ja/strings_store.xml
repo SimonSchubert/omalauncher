@@ -197,4 +197,11 @@
     <string name="store_kind_wallpapers">アニメーション壁紙</string>
     <string name="store_kind_wallpaper">アニメーション壁紙</string>
     <string name="store_pick_wallpaper">アニメーション壁紙を選ぶと、読み取るものを確認できます</string>
+    <string name="store_wallpapers_title">壁紙ストア</string>
+    <string name="store_chip_wallpapers">壁紙</string>
+    <string name="store_wallpaper_place_title">%1$s を表示する画面</string>
+    <string name="store_wallpaper_both">ホーム画面 + ロック画面</string>
+    <string name="store_wallpaper_on">✓ 表示中：%1$s</string>
+    <string name="store_wallpaper_pick">画面を選ぶ</string>
+    <string name="store_added_wallpaper">✓ 壁紙の設定に追加しました</string>
 </resources>

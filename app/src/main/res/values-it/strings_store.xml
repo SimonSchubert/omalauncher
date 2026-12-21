@@ -211,4 +211,11 @@
     <string name="store_kind_wallpapers">sfondi animati</string>
     <string name="store_kind_wallpaper">sfondo animato</string>
     <string name="store_pick_wallpaper">scegli uno sfondo animato per vedere cosa legge</string>
+    <string name="store_wallpapers_title">store degli sfondi</string>
+    <string name="store_chip_wallpapers">sfondi</string>
+    <string name="store_wallpaper_place_title">mostra %1$s su</string>
+    <string name="store_wallpaper_both">schermata home + di blocco</string>
+    <string name="store_wallpaper_on">✓ visibile su: %1$s</string>
+    <string name="store_wallpaper_pick">scegli una schermata</string>
+    <string name="store_added_wallpaper">✓ nelle impostazioni dello sfondo</string>
 </resources>

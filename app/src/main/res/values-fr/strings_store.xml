@@ -211,4 +211,11 @@
     <string name="store_kind_wallpapers">fonds d’écran animés</string>
     <string name="store_kind_wallpaper">fond d’écran animé</string>
     <string name="store_pick_wallpaper">choisis un fond d’écran animé pour voir ce qu’il lit</string>
+    <string name="store_wallpapers_title">boutique de fonds d’écran</string>
+    <string name="store_chip_wallpapers">fonds d’écran</string>
+    <string name="store_wallpaper_place_title">afficher %1$s sur</string>
+    <string name="store_wallpaper_both">écran d’accueil + de verrouillage</string>
+    <string name="store_wallpaper_on">✓ affiché sur : %1$s</string>
+    <string name="store_wallpaper_pick">choisir un écran</string>
+    <string name="store_added_wallpaper">✓ dans les paramètres du fond d’écran</string>
 </resources>

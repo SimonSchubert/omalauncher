@@ -38,6 +38,9 @@ The example above draws on a Canvas, which works on every Android version.
 Save yours as `wallpaper-<name>.owl`. The four get updates for as long as they're unchanged, so copy one rather than
 rewriting it, unless the user wants that one changed.
 
+The store has a section of animated wallpapers too (settings › style › wallpaper › more in the store): installing one
+asks which screen shows it. A store one is `market-wallpaper-<author>-<name>.owl`; docs/sharing.md says how to submit one.
+
 ## Showing it
 
 Home and the lock screen each show an image or an animated wallpaper. The user picks them in settings › style › wallpaper;

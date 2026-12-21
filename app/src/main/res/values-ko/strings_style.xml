@@ -220,4 +220,5 @@
     <string name="style_launcher_icons">런처 아이콘</string>
     <string name="style_icons_smooth">부드럽게</string>
     <string name="style_icons_pixel">픽셀</string>
+    <string name="style_wallpaper_store">스토어에서 더 보기</string>
 </resources>

@@ -291,4 +291,11 @@
     <string name="store_kind_wallpapers">خلفيات متحركة</string>
     <string name="store_kind_wallpaper">خلفية متحركة</string>
     <string name="store_pick_wallpaper">اختر خلفية متحركة لترى ما تقرؤه</string>
+    <string name="store_wallpapers_title">متجر الخلفيات</string>
+    <string name="store_chip_wallpapers">خلفيات</string>
+    <string name="store_wallpaper_place_title">عرض %1$s على</string>
+    <string name="store_wallpaper_both">الشاشة الرئيسية + شاشة القفل</string>
+    <string name="store_wallpaper_on">✓ تظهر على: %1$s</string>
+    <string name="store_wallpaper_pick">اختر شاشة</string>
+    <string name="store_added_wallpaper">✓ في إعدادات الخلفية</string>
 </resources>

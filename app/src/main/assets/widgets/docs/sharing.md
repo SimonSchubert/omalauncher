@@ -8,7 +8,8 @@ https://github.com/SimonSchubert/omarchy-widgets. To publish one you made, long-
 or **open GitHub issue** (which uploads the file publicly to dpaste.com for the review). By hand, open a
 pull request that adds it as `widgets/<github-username>/<name>/widget.owl` (a face as
 `faces/<github-username>/<name>/face.owl`, an app as `apps/<github-username>/<name>/app.owl`, a panel as
-`panels/<github-username>/<name>/panel.owl`), the names in
+`panels/<github-username>/<name>/panel.owl`, an animated wallpaper as
+`wallpapers/<github-username>/<name>/wallpaper.owl`), the names in
 lowercase letters, digits and dashes. A face can have several pages, installed side
 by side: the others go beside it as `page-2.owl`, `page-3.owl`, ..., as the store's README says.
 The store needs:

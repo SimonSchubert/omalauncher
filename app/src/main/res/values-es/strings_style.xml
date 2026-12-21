@@ -187,4 +187,5 @@
     <string name="style_launcher_icons">iconos del launcher</string>
     <string name="style_icons_smooth">suaves</string>
     <string name="style_icons_pixel">píxel</string>
+    <string name="style_wallpaper_store">más en la tienda</string>
 </resources>

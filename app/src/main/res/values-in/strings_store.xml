@@ -198,4 +198,11 @@
     <string name="store_kind_wallpapers">wallpaper animasi</string>
     <string name="store_kind_wallpaper">wallpaper animasi</string>
     <string name="store_pick_wallpaper">pilih wallpaper animasi untuk melihat apa yang dibacanya</string>
+    <string name="store_wallpapers_title">toko wallpaper</string>
+    <string name="store_chip_wallpapers">wallpaper</string>
+    <string name="store_wallpaper_place_title">tampilkan %1$s di</string>
+    <string name="store_wallpaper_both">layar utama + layar kunci</string>
+    <string name="store_wallpaper_on">✓ tampil di: %1$s</string>
+    <string name="store_wallpaper_pick">pilih layar</string>
+    <string name="store_added_wallpaper">✓ di setelan wallpaper</string>
 </resources>

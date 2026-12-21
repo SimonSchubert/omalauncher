@@ -226,4 +226,5 @@
     <string name="style_launcher_icons">ikony launchera</string>
     <string name="style_icons_smooth">gładkie</string>
     <string name="style_icons_pixel">pikselowe</string>
+    <string name="style_wallpaper_store">więcej w sklepie</string>
 </resources>

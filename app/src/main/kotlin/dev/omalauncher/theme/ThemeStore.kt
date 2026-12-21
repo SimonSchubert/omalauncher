@@ -182,6 +182,14 @@ class ThemeStore(
 
     fun lockLikeHome() = style.update { it.with(Style.LOCK_WALLPAPER, null) }
 
+    fun wallpaperOn(place: WallpaperPlace): WallpaperPick = style.style.wallpaperOn(place)
+
+    val lockFollowsHome get() = style.style.lockFollowsHome
+
+    fun placesShowing(file: String): List<WallpaperPlace> = WallpaperPlace.entries.filter { it in wallpaperShown && wallpaperOn(it) == WallpaperPick.Animated(file) }
+
+    fun forgetWallpaper(file: String) = style.update { it.withoutWallpaper(file) }
+
     val lastAnimated: String? get() = prefs.getString(LAST_ANIMATED, null)
 
     val backdrop: File? get() = background.takeUnless { liveWallpaperActive && style.style.wallpaperOn(WallpaperPlace.Home) is WallpaperPick.Animated }
