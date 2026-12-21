@@ -267,4 +267,8 @@
     <string name="store_wallpaper_on">✓ zu sehen auf: %1$s</string>
     <string name="store_wallpaper_pick">bildschirm wählen</string>
     <string name="store_added_wallpaper">✓ in den hintergrund-einstellungen</string>
+    <string name="store_goes_with">passt zu</string>
+    <string name="store_install_both">beide installieren</string>
+    <string name="store_install_all">alle %1$d installieren</string>
+    <string name="store_panel_will_open">öffnet mit: %1$s</string>
 </resources>

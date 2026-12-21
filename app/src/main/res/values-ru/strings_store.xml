@@ -225,4 +225,8 @@
     <string name="store_wallpaper_on">✓ показывается: %1$s</string>
     <string name="store_wallpaper_pick">выбрать экран</string>
     <string name="store_added_wallpaper">✓ в настройках обоев</string>
+    <string name="store_goes_with">в комплекте</string>
+    <string name="store_install_both">установить оба</string>
+    <string name="store_install_all">установить все (%1$d)</string>
+    <string name="store_panel_will_open">открывается: %1$s</string>
 </resources>

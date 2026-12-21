@@ -277,4 +277,8 @@
     <!-- Opens the choice between the home screen and the lock screen. -->
     <string name="store_wallpaper_pick">pick a screen</string>
     <string name="store_added_wallpaper">✓ in wallpaper settings</string>
+    <string name="store_goes_with">goes with</string>
+    <string name="store_install_both">install both</string>
+    <string name="store_install_all">install all %1$d</string>
+    <string name="store_panel_will_open">opens with %1$s</string>
 </resources>

@@ -6,6 +6,7 @@ import dev.omalauncher.widgets.lang.Lst
 import dev.omalauncher.widgets.lang.Num
 import dev.omalauncher.widgets.lang.Bool
 import dev.omalauncher.widgets.lang.Obj
+import dev.omalauncher.widgets.lang.OwlKind
 import dev.omalauncher.widgets.lang.Str
 import dev.omalauncher.widgets.lang.Value
 import dev.omalauncher.widgets.lang.WidgetError
@@ -41,6 +42,7 @@ data class CatalogEntry(
     val stars: Double? = null,
     /** Launchers from before this field show [elo] and [stars], which stay Claude's. */
     val ratings: Map<String, Int> = emptyMap(),
+    val goesWith: List<Partner> = emptyList(),
 ) {
     fun previewFor(theme: String?) = themePreviews[theme] ?: preview
 
@@ -49,6 +51,22 @@ data class CatalogEntry(
     val supported get() = owl <= Compiler.LEVEL
 
     val needsLinux get() = requires.isNotEmpty() || commands.any { c -> NO_LINUX.none { c.startsWith(it) } && !c.startsWith(Compiler.IF_LINUX) }
+}
+
+data class Partner(
+    val kind: OwlKind,
+    val id: String,
+) {
+    val folder get() = "${kind.word}s/$id"
+
+    companion object {
+        val KINDS = listOf(OwlKind.Widget, OwlKind.Face, OwlKind.App, OwlKind.Panel, OwlKind.Wallpaper)
+
+        fun of(folder: String): Partner? {
+            val kind = KINDS.firstOrNull { folder.startsWith("${it.word}s/") } ?: return null
+            return folder.substringAfter('/').takeIf { it.matches(Catalog.ID) }?.let { Partner(kind, it) }
+        }
+    }
 }
 
 data class FacePage(
@@ -85,7 +103,7 @@ object Catalog {
         return day <= today && day > today.minusDays(NEW_DAYS)
     }
 
-    private val ID = Regex("""[a-z0-9][a-z0-9-]{0,38}/[a-z0-9][a-z0-9-]{0,38}""")
+    val ID = Regex("""[a-z0-9][a-z0-9-]{0,38}/[a-z0-9][a-z0-9-]{0,38}""")
 
     fun parse(
         text: String,
@@ -142,8 +160,43 @@ object Catalog {
                 (f["ratings"] as? Obj)?.fields.orEmpty().mapNotNull { (k, v) ->
                     v.num()?.toInt()?.takeIf { k.matches(RANKING_ID) }?.let { k to it }
                 }.toMap(),
+            goesWith =
+                (f["with"] as? Lst)?.items.orEmpty().mapNotNull { v -> (v as? Str)?.v?.let(Partner::of) }
+                    .filter { it.id.substringBefore('/') == author },
         )
     }
+
+    fun withProblems(
+        folder: String,
+        text: String,
+        exists: (Partner) -> Boolean,
+    ): List<String> {
+        val self = Partner.of(folder)
+        return withLines(text).mapNotNull { line ->
+            val other = Partner.of(line)
+            when {
+                other == null -> "with.txt names one folder per line, like panels/<author>/<name> (got $line)"
+                other == self -> "with.txt names its own folder"
+                other.id.substringBefore('/') != self?.id?.substringBefore('/') -> "with.txt can only name entries of the same author (got $line)"
+                !exists(other) -> "with.txt names $line, which isn't in the store"
+                else -> null
+            }
+        }
+    }
+
+    fun companions(
+        withTxt: Map<String, String>,
+        exists: (Partner) -> Boolean,
+    ): Map<Partner, List<Partner>> {
+        val pairs =
+            withTxt.flatMap { (folder, text) ->
+                val self = Partner.of(folder) ?: return@flatMap emptyList()
+                withLines(text).filter { withProblems(folder, it, exists).isEmpty() }.mapNotNull(Partner::of).flatMap { listOf(self to it, it to self) }
+            }
+        return pairs.distinct().groupBy({ it.first }, { it.second })
+    }
+
+    private fun withLines(text: String) = text.lines().map { it.substringBefore('#').trim() }.filter { it.isNotEmpty() }
 
     /**
      * The store repo's order.txt: one widget id per line, shown first in that order; the rest follow by name.
@@ -235,6 +288,7 @@ object Catalog {
                 sb.append(e.pages.joinToString(",") { "\n        {\"path\": ${q(it.path)}, \"sha256\": ${q(it.sha256)}}" })
                 sb.append("\n      ]")
             }
+            if (e.goesWith.isNotEmpty()) sb.append(",\n      \"with\": [${e.goesWith.joinToString(", ") { q(it.folder) }}]")
             sb.append("\n    }")
         }
         sb.append("\n  ]\n}\n")

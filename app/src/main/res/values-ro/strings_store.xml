@@ -203,4 +203,8 @@
     <string name="store_wallpaper_on">✓ apare pe: %1$s</string>
     <string name="store_wallpaper_pick">alege un ecran</string>
     <string name="store_added_wallpaper">✓ în setările imaginii de fundal</string>
+    <string name="store_goes_with">se potrivește cu</string>
+    <string name="store_install_both">instalează ambele</string>
+    <string name="store_install_all">instalează tot (%1$d)</string>
+    <string name="store_panel_will_open">se deschide cu %1$s</string>
 </resources>

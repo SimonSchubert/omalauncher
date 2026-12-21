@@ -266,4 +266,8 @@
     <string name="store_wallpaper_on">✓ 표시 위치: %1$s</string>
     <string name="store_wallpaper_pick">화면 선택</string>
     <string name="store_added_wallpaper">✓ 배경화면 설정에 추가됨</string>
+    <string name="store_goes_with">함께 쓰면 좋은 것</string>
+    <string name="store_install_both">둘 다 설치</string>
+    <string name="store_install_all">%1$d개 모두 설치</string>
+    <string name="store_panel_will_open">%1$s(으)로 열림</string>
 </resources>

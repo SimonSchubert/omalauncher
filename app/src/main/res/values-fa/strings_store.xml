@@ -270,4 +270,8 @@
     <string name="store_wallpaper_on">✓ نمایش روی: %1$s</string>
     <string name="store_wallpaper_pick">انتخاب صفحه</string>
     <string name="store_added_wallpaper">✓ در تنظیمات پس‌زمینه</string>
+    <string name="store_goes_with">همراه با</string>
+    <string name="store_install_both">نصب هر دو</string>
+    <string name="store_install_all">نصب همه (%1$d)</string>
+    <string name="store_panel_will_open">باز می‌شود با: %1$s</string>
 </resources>

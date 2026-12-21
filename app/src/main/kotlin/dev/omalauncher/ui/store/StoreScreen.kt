@@ -39,6 +39,7 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.verticalScroll
@@ -56,10 +57,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import dev.omalauncher.ui.DialogFrame
 import androidx.compose.ui.semantics.onClick
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.graphics.drawscope.clipRect
@@ -100,6 +101,7 @@ import dev.omalauncher.ui.LocalPanelBack
 import dev.omalauncher.ui.Mono
 import dev.omalauncher.ui.OverlayPanel
 import dev.omalauncher.theme.Palette
+import dev.omalauncher.theme.Style
 import dev.omalauncher.theme.ThemeStore
 import dev.omalauncher.theme.WallpaperPick
 import dev.omalauncher.theme.WallpaperPlace
@@ -143,7 +145,7 @@ fun StoreScreen(
     var open by remember { mutableStateOf<Pair<OwlKind, String>?>(null) }
     var message by remember { mutableStateOf<StoreMessage?>(null) }
     var viewing by remember { mutableStateOf<Viewed?>(null) }
-    var placing by remember { mutableStateOf<Placing?>(null) }
+    var placing by remember { mutableStateOf<List<Placing>>(emptyList()) }
     val filters =
         remember {
             OwlKind.entries.associateWith { StoreFilter() }.also { if (initialKind == OwlKind.Face) it.getValue(OwlKind.Widget).tab = FULL_SCREEN }
@@ -180,6 +182,15 @@ fun StoreScreen(
                 val showDetail = @Composable { l: Listed, modifier: Modifier ->
                     val (market, e) = l
                     val pick = { open = market.kind to e.id }
+                    val companions = companionsOf(engine, e)
+                    var skipped by remember(l.key) { mutableStateOf(emptySet<String>()) }
+                    LaunchedEffect(l.key) { for (m in e.goesWith.map { engine.market(it.kind) }.distinct()) launch { m.refreshIfStale() } }
+                    suspend fun installCompanion(c: Listed): StoreMessage? {
+                        c.market.install(c.e, page)?.let { return it }
+                        val file = c.market.installedVersion(c.e)?.file ?: return null
+                        if (gestures != null && c.isDrawer) gestures.swipeUp = file else if (c.market.kind in PLACED) placing += Placing(c.market.kind, c.e.name, file)
+                        return null
+                    }
                     Detail(
                         market = market,
                         e = e,
@@ -192,15 +203,26 @@ fun StoreScreen(
                         onView = { image, whole -> viewing = Viewed(image, whole) },
                         onOpen = { market.installedVersion(e)?.let { onOpenApp(it.file) } },
                         placement = market.installedVersion(e)?.let { placement(market.kind, it.file, gestures, themes) },
-                        onPlace = { market.installedVersion(e)?.let { placing = Placing(market.kind, e.name, it.file) } },
+                        onPlace = { market.installedVersion(e)?.let { placing = listOf(Placing(market.kind, e.name, it.file)) } },
+                        companions = companions,
+                        skipped = skipped,
+                        drawerOpens = gestures?.let { swipeUpText(engine, it) },
+                        onSkip = { c -> skipped = if (c.key in skipped) skipped - c.key else skipped + c.key },
+                        onInstallCompanion = { c ->
+                            pick()
+                            scope.launch { message = installCompanion(c) }
+                        },
                         onInstall = {
                             pick()
                             scope.launch {
                                 val fresh = market.installedVersion(e) == null
+                                val along = if (fresh) companions.filter { it.canInstall && it.key !in skipped } else emptyList()
                                 message = market.install(e, page)
-                                if (message == null && market.kind == OwlKind.Widget) onDismiss()
+                                if (message != null) return@launch
                                 val file = market.installedVersion(e)?.file
-                                if (message == null && fresh && file != null) placing = Placing(market.kind, e.name, file)
+                                if (fresh && file != null && market.kind in PLACED) placing = listOf(Placing(market.kind, e.name, file))
+                                message = along.mapNotNull { installCompanion(it) }.firstOrNull()
+                                if (message == null && market.kind == OwlKind.Widget && placing.isEmpty()) onDismiss()
                             }
                         },
                         onAddPages = {
@@ -254,10 +276,11 @@ fun StoreScreen(
             val whole by produceState(it.image, it) { it.whole?.invoke()?.let { b -> value = b } }
             ImageViewer(whole, title = null) { viewing = null }
         }
-        placing?.let { p ->
+        placing.firstOrNull()?.let { p ->
+            val next = { placing = placing.drop(1) }
             when {
-                p.kind == OwlKind.Panel && gestures != null -> PanelGestureDialog(engine, gestures, p.name, p.file) { placing = null }
-                p.kind == OwlKind.Wallpaper && themes != null && chooser != null -> WallpaperPlaceDialog(engine, themes, chooser, p.name, p.file) { placing = null }
+                p.kind == OwlKind.Panel && gestures != null -> PanelGestureDialog(engine, gestures, p.name, p.file, next)
+                p.kind == OwlKind.Wallpaper && themes != null && chooser != null -> WallpaperPlaceDialog(engine, themes, chooser, p.name, p.file, next)
             }
         }
     }
@@ -273,6 +296,8 @@ private fun storeTitle(kind: OwlKind) =
     }
 
 private val SHELVES = listOf(OwlKind.Widget, OwlKind.App, OwlKind.Panel, OwlKind.Wallpaper)
+
+private val PLACED = listOf(OwlKind.Panel, OwlKind.Wallpaper)
 
 private class Placing(
     val kind: OwlKind,
@@ -325,6 +350,16 @@ private fun gestureChoiceLabel(
     choice == Gestures.NONE -> stringResource(R.string.gestures_nothing)
     choice == Gestures.LOCK && gestures.canLock -> stringResource(R.string.gestures_lock)
     else -> engine.panels().firstOrNull { it.file.name == choice }?.name ?: choice.removeSuffix(".owl")
+}
+
+@Composable
+private fun swipeUpText(
+    engine: WidgetEngine,
+    gestures: Gestures,
+): String {
+    val opens = stringResource(R.string.store_panel_will_open, stringResource(R.string.gestures_swipe_up))
+    if (gestures.swipeUp == Style.SWIPE_UP.default) return opens
+    return "$opens · " + stringResource(R.string.store_panel_instead, gestureChoiceLabel(engine, gestures, gestures.swipeUp))
 }
 
 @Composable
@@ -439,7 +474,18 @@ private data class Listed(
     val e: CatalogEntry,
 ) {
     val key get() = "${market.kind}:${e.id}"
+
+    val installed get() = market.installedVersion(e) != null
+
+    val canInstall get() = e.supported && !installed
+
+    val isDrawer get() = market.kind == OwlKind.Panel && e.category == "drawer"
 }
+
+private fun companionsOf(
+    engine: WidgetEngine,
+    e: CatalogEntry,
+) = e.goesWith.mapNotNull { c -> engine.market(c.kind).let { m -> m.entries.firstOrNull { it.id == c.id }?.let { Listed(m, it) } } }
 
 @Composable
 private fun StoreList(
@@ -1107,6 +1153,11 @@ private fun Detail(
     onOpen: () -> Unit,
     placement: Placement?,
     onPlace: () -> Unit,
+    companions: List<Listed>,
+    skipped: Set<String>,
+    drawerOpens: String?,
+    onSkip: (Listed) -> Unit,
+    onInstallCompanion: (Listed) -> Unit,
     onInstall: () -> Unit,
     onAddPages: () -> Unit,
     onRemove: () -> Unit,
@@ -1115,6 +1166,7 @@ private fun Detail(
     val update = market.hasUpdate(e)
     val preview = rememberPreview(market, e, theme)
     val busy = market.busy[e.id]
+    val along = companions.filter { it.canInstall && it.key !in skipped }
     Column(modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(LocalPanelScrollEnd.current), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         val appPage = market.kind == OwlKind.App
         val screens = e.screensFor(theme)
@@ -1150,6 +1202,9 @@ private fun Detail(
             BasicText(e.description, style = Mono.copy(fontSize = TextSize.Body))
             Spacer(Modifier.height(4.dp))
         }
+        if (companions.isNotEmpty()) {
+            GoesWith(companions, theme, linux, choosing = installed == null && e.supported && busy == null, skipped, drawerOpens, onView, onSkip, onInstallCompanion)
+        }
         when {
             busy != null -> BasicText(stringResource(busy), style = Mono.copy(color = Palette.accent))
             !e.supported -> BasicText(stringResource(R.string.store_needs_newer_detail, e.owl), style = Mono.copy(color = Palette.red, fontSize = TextSize.Small))
@@ -1184,10 +1239,12 @@ private fun Detail(
             installed != null -> AddedMark(market.kind)
             else ->
                 BracketAction(
-                    when (market.kind) {
-                        OwlKind.Widget -> stringResource(R.string.store_add_to_page, page)
-                        OwlKind.Face -> stringResource(R.string.store_add_as_face)
-                        OwlKind.App, OwlKind.Panel, OwlKind.Keybar, OwlKind.Strip, OwlKind.Wallpaper -> stringResource(R.string.store_install)
+                    when {
+                        along.size == 1 -> stringResource(R.string.store_install_both)
+                        along.isNotEmpty() -> stringResource(R.string.store_install_all, 1 + along.size)
+                        market.kind == OwlKind.Widget -> stringResource(R.string.store_add_to_page, page)
+                        market.kind == OwlKind.Face -> stringResource(R.string.store_add_as_face)
+                        else -> stringResource(R.string.store_install)
                     },
                     Palette.accent,
                     Modifier.passesKeys(),
@@ -1228,6 +1285,54 @@ private fun Detail(
         InstallDisclosure(e.requires, e.commands) {
             if (market.changedSinceApproval(e)) {
                 BasicText(stringResource(R.string.store_changed_since_approval), style = Mono.copy(color = Palette.red, fontSize = TextSize.Small))
+            }
+        }
+        for (c in along) {
+            Spacer(Modifier.height(4.dp))
+            BasicText("${c.e.name} · ${category(c.e)}", style = Mono.copy(color = Palette.accent, fontSize = TextSize.Small))
+            InstallDisclosure(c.e.requires, c.e.commands)
+        }
+    }
+}
+
+@Composable
+private fun GoesWith(
+    companions: List<Listed>,
+    theme: String?,
+    linux: Boolean,
+    choosing: Boolean,
+    skipped: Set<String>,
+    drawerOpens: String?,
+    onView: (ImageBitmap, (suspend () -> ImageBitmap?)?) -> Unit,
+    onSkip: (Listed) -> Unit,
+    onInstall: (Listed) -> Unit,
+) = Column(Modifier.padding(vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    BasicText(stringResource(R.string.store_goes_with), style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small))
+    for (c in companions) {
+        val picking = choosing && c.canInstall
+        val on = c.key !in skipped
+        val preview = rememberPreview(c.market, c.e, theme)
+        val toggle = if (picking) Modifier.toggleable(on, role = Role.Checkbox) { onSkip(c) } else Modifier
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            preview?.let {
+                Image(it, null, Modifier.height(72.dp).widthIn(max = 72.dp).clip(RoundedCornerShape(6.dp)).clickable { onView(it, null) }, contentScale = ContentScale.Fit)
+            }
+            Row(Modifier.weight(1f).then(toggle).padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                if (picking) BasicText(if (on) "[x] " else "[ ] ", style = Mono.copy(color = if (on) Palette.accent else Palette.muted))
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                    BasicText("${c.e.name} · ${category(c.e)}", style = Mono.copy(fontSize = TextSize.Body))
+                    val status = c.market.busy[c.e.id]
+                    when {
+                        status != null -> BasicText(stringResource(status), style = Mono.copy(color = Palette.accent, fontSize = TextSize.Small))
+                        c.installed -> AddedMark(c.market.kind)
+                        !c.e.supported -> BasicText(stringResource(R.string.store_needs_newer_detail, c.e.owl), style = Mono.copy(color = Palette.red, fontSize = TextSize.Small))
+                        drawerOpens != null && c.isDrawer -> BasicText(drawerOpens, style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small))
+                    }
+                    if (!linux && c.e.needsLinux) NeedsLinuxNote(c.market.kind == OwlKind.App)
+                }
+            }
+            if (!choosing && c.canInstall && c.market.busy[c.e.id] == null) {
+                BracketAction(stringResource(R.string.store_install), Palette.accent) { onInstall(c) }
             }
         }
     }

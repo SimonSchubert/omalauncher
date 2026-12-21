@@ -205,4 +205,8 @@
     <string name="store_wallpaper_on">✓ 显示于：%1$s</string>
     <string name="store_wallpaper_pick">选择屏幕</string>
     <string name="store_added_wallpaper">✓ 已在壁纸设置中</string>
+    <string name="store_goes_with">配套</string>
+    <string name="store_install_both">两个都安装</string>
+    <string name="store_install_all">全部安装（%1$d）</string>
+    <string name="store_panel_will_open">通过%1$s打开</string>
 </resources>
