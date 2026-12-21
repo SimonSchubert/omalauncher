@@ -4,6 +4,36 @@ The most important changes in each release. The Play Store notes for a release
 are in `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt`.
 Dates are when the build was uploaded to Play.
 
+## 2.1.0 (versionCode 60) – 2026-12-20
+
+- Home, widgets, style and settings can be exported to a file and imported in another install, such as when switching
+  from Google Play to GitHub: settings › backup. Your other widgets stay, and passwords and keys saved in widgets can
+  come along, locked with a password (#57).
+- An export can list the Linux apps you installed, and settings › packages installs everything that's missing at once,
+  after an import or when widgets need it.
+- The prompt bar's agent menu shows each agent's icon.
+- A long press in a face, app or panel goes to the nearest node with `onLongPress`, also from a child with only
+  `onTap`, instead of opening the home menu.
+- Fix: adding a widget crashed the launcher when the widgets folder was missing. A widget that keeps rebuilding a
+  colored 3D model filled the memory until the launcher crashed. Themes and wallpapers stayed missing after a failed
+  download until the next start.
+
+## 2.0.0 (versionCode 59) – 2026-12-18
+
+- Only in the version from GitHub and F-Droid, once its accessibility service is turned on: agents in Linux can see
+  and use the phone's screen with `omalauncher screen`, asking before they tap or type in an app, and the voice bubble
+  floats over other apps (#569).
+- Agents know what they can do on the phone, such as using its screen where the launcher can, and say so when asked.
+- The launcher's icons can be drawn in pixels (`icons.style = "pixel"`, or settings › style › launcher icons), and
+  widgets can follow with `pixelIcons` and `"pixel:gear"` (owl 34).
+- The voice orb is drawn as dithered pixel art, and turns into a green ring while it listens.
+- The terminal's key bar has a shift key, for Shift+Tab and Shift+Enter.
+- A new example widget, trail, shows a walk in pixel art.
+- Play: steps aren't counted for now; `android.steps` reads available false.
+- Fix: downloading Parakeet, the offline speech model, could never finish (#561). App search stayed empty when Android
+  listed no apps as the launcher started (#565). The animated wallpaper crashed on Galaxy Z Folds and some Vivo
+  phones. The screen outline was drawn too small on phones that report a wrong screen shape (#573).
+
 ## 1.22.0 (versionCode 58) – 2026-12-16
 
 - Widgets read the phone's sensors (owl 33): which way it points (`android.compass`), the steps walked today

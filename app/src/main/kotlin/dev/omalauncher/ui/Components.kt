@@ -66,6 +66,7 @@ import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
@@ -330,6 +331,7 @@ fun <T> ChoicePopup(
     label: (T) -> String,
     minWidth: Dp = 180.dp,
     sublabel: ((T) -> String?)? = null,
+    icon: ((T) -> ImageBitmap?)? = null,
     footer: @Composable ColumnScope.() -> Unit = {},
 ) {
     Popup(popupPositionProvider = position, onDismissRequest = onDismiss, properties = PopupProperties(focusable = true)) {
@@ -358,6 +360,13 @@ fun <T> ChoicePopup(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         BasicText(if (current) "● " else "  ", style = Mono.copy(color = Palette.accent))
+                        if (icon != null) {
+                            Box(Modifier.padding(end = 10.dp).size(24.dp)) {
+                                icon(option)?.let {
+                                    Image(it, null, Modifier.size(24.dp), colorFilter = if (LauncherStyle.monochromeIcons) ColorFilter.tint(Palette.accent) else null)
+                                }
+                            }
+                        }
                         Column(Modifier.weight(1f)) {
                             BasicText(label(option), style = Mono.copy(color = if (current) Palette.accent else Palette.foreground))
                             sublabel?.invoke(option)?.let { BasicText(it, style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small)) }

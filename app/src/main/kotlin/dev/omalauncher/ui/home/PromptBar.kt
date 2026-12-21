@@ -80,6 +80,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.window.PopupPositionProvider
 import dev.omalauncher.R
 import dev.omalauncher.Runtime
+import dev.omalauncher.linux.AGENT_ENTRY
 import dev.omalauncher.linux.Agent
 import dev.omalauncher.linux.agentInvocation
 import kotlinx.coroutines.Dispatchers
@@ -512,6 +513,7 @@ private fun AgentsMenu(
         label = { it.name },
         minWidth = 200.dp,
         sublabel = { it.bin },
+        icon = { runtime.linuxApps.icon(AGENT_ENTRY + it.bin, LauncherStyle.monochromeIcons) },
     ) {
         Box(Modifier.fillMaxWidth().padding(vertical = 4.dp).height(1.dp).background(Palette.border))
         Box(

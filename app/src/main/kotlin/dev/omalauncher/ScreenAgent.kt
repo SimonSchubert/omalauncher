@@ -7,6 +7,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.content.res.Configuration
+import android.graphics.RectF
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
@@ -57,8 +58,14 @@ class ScreenAgent : AccessibilityService() {
                 override fun hide(hidden: Boolean): Boolean {
                     val answered = answer.shown
                     if (answered) answer.visible(!hidden)
-                    return bubble.peek(hidden) || answered
+                    return answered
                 }
+
+                override fun letThrough(area: RectF) = bubble.letThrough(area)
+
+                override fun touchable() = bubble.touchable()
+
+                override fun touched() = bubble.touched
 
                 override fun asking() = card != null
 
@@ -80,10 +87,17 @@ class ScreenAgent : AccessibilityService() {
 
     private val scope = MainScope()
 
+    private val noApp = Runnable { overApp = access.reader.showsApp() }
+
     private val lookAgain =
         Runnable {
             awake = !access.locked()
-            overApp = access.reader.showsApp()
+            if (access.reader.showsApp()) {
+                main.removeCallbacks(noApp)
+                overApp = true
+            } else if (overApp) {
+                main.postDelayed(noApp, NO_APP_MS)
+            }
         }
 
     @MainThread
@@ -154,6 +168,7 @@ class ScreenAgent : AccessibilityService() {
         screenEvents = null
         scope.cancel()
         main.removeCallbacks(lookAgain)
+        main.removeCallbacks(noApp)
         bubble.destroy()
         answer.destroy()
         cardFor?.reply?.complete(ScreenApps.Reply.None)
@@ -215,5 +230,6 @@ class ScreenAgent : AccessibilityService() {
 
         private const val ASIDE_MS = 600L
         private const val LOOK_AGAIN_MS = 150L
+        private const val NO_APP_MS = 700L
     }
 }

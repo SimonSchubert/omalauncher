@@ -413,6 +413,15 @@ class WidgetEngine(
             markets.none { m -> m.installed.values.any { i -> i.files.any { it.file == name } } }
     }
 
+    @WorkerThread
+    fun write(
+        name: String,
+        bytes: ByteArray,
+    ) {
+        writeWidget(dir, name, bytes)
+        changes.trySend(true)
+    }
+
     fun hasAgentWidget(agent: Agent) = specs.any { it.file.name == agentWidgetFile(agent) }
 
     suspend fun addAgentWidget(
@@ -421,14 +430,14 @@ class WidgetEngine(
     ) = withContext(Dispatchers.IO) {
         val name = agentWidgetFile(agent)
         setPage(name, page)
-        File(dir, name).writeText(agentWidget(agent))
+        write(name, agentWidget(agent).toByteArray())
     }
 
     suspend fun addTerminalWidget(page: Int) =
         withContext(Dispatchers.IO) {
             val name = TERMINAL_PREFIX + System.currentTimeMillis().toString(36) + ".owl"
             setPage(name, page)
-            File(dir, name).writeBytes(context.assets.open("widgets/$TERMINAL_ASSET").use { it.readBytes() })
+            write(name, context.assets.open("widgets/$TERMINAL_ASSET").use { it.readBytes() })
         }
 
     fun sharedWidgetIsSame(shared: Shared): Boolean? = File(dir, shared.fileName).takeIf { it.exists() }?.let { it.readText() == shared.text }
@@ -440,7 +449,7 @@ class WidgetEngine(
         val name = shared.fileName
         if (!File(dir, name).exists()) setPage(name, if (OwlKind.of(shared.text) == OwlKind.Face) newFacePage() else page)
         installDependenciesWhenLoaded(name)
-        File(dir, name).writeText(shared.text)
+        write(name, shared.text.toByteArray())
     }
 
     suspend fun saveForReview(shared: Shared): String =
@@ -1085,6 +1094,10 @@ class WidgetEngine(
         }
     }
 
+    fun recheckDependencies() {
+        scope.launch { checkDependencies(specs.toList()) }
+    }
+
     private suspend fun checkDependencies(specs: List<WidgetSpec>) {
         if (!linux) return
         val programs = specs.mapNotNull { it.program }
@@ -1150,7 +1163,7 @@ class WidgetEngine(
     fun guestManaged(): List<Managed> =
         listOf(Managed.text(File(proot.home, GUEST_GUIDE), Policy.Owned) { agentGuide(limits) }) +
             listOf("AGENTS.md", "CLAUDE.md").map { Managed.text(File(proot.home, it), Policy.Seeded) { agentGuideCopy(limits) } } +
-            AGENT_GLOBAL_FILES.map { Managed.text(File(proot.home, it), Policy.Seeded) { AGENT_GLOBAL_POINTER } } +
+            AGENT_GLOBAL_FILES.map { Managed.text(File(proot.home, it), Policy.Seeded) { agentPointer(limits) } } +
             listOf("owl-check", "owl-send").map { bin ->
                 Managed.asset(context, "$bin.sh", File(proot.rootfs, "usr/local/bin/$bin"), Policy.Owned, executable = true)
             }
@@ -1195,6 +1208,8 @@ class WidgetEngine(
             the phone, its home screen, widgets or apps (`.owl` files), or on why something doesn't work in this Linux
             (there is no systemd), read ~/$GUEST_GUIDE: the launcher keeps it up to date.
             """.trimIndent() + "\n"
+
+        private const val LINUX_SECTION = "\n\n## This Linux"
 
         private val AGENT_GUIDE =
             """
@@ -1286,13 +1301,15 @@ class WidgetEngine(
             theme…); `--device=<name>` picks one when there are several.
             """.trimIndent() + "\n"
 
-        internal fun agentGuide(limits: BuildLimits) = AGENT_GUIDE + limits.guide
+        internal fun agentPointer(limits: BuildLimits) = AGENT_GLOBAL_POINTER + "\n" + limits.abilities
+
+        internal fun agentGuide(limits: BuildLimits) = AGENT_GUIDE.replaceFirst(LINUX_SECTION, "\n\n" + limits.abilities + LINUX_SECTION.drop(1)) + limits.guide
 
         private fun agentGuideCopy(limits: BuildLimits) =
             agentGuide(limits).replaceFirst(
-                "\n\n## This Linux",
+                "\n\n## What you can do here",
                 "\n\nThe launcher keeps this file up to date until it's edited; ~/$GUEST_GUIDE always matches the installed " +
-                    "launcher, so where the two differ, that one is right.\n\n## This Linux",
+                    "launcher, so where the two differ, that one is right.\n\n## What you can do here",
             )
     }
 }

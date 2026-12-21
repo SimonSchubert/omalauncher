@@ -2,7 +2,7 @@
 agp = "9.5.3"
 kotlin = "2.5.0"
 compose-multiplatform = "1.13.0"
-androidx-activity = "1.13.0"
+androidx-activity = "1.13.1"
 androidx-navigationevent = "1.2.0"
 androidsvg = "1.4"
 commons-compress = "1.28.0"

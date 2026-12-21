@@ -39,7 +39,7 @@ ed378e4a61637c408cb10e5cc81dfed7	unreviewed	46	CRASH java.lang.IllegalStateExcep
 b0f143ef72035fa0dc633b60902993a0	unreviewed	50	ANR Input dispatching timed out / dev.omalauncher.widgets.WidgetServices.power$property, not reviewed
 d65767e46c7f9a1f1e748cc3f4535465	unreviewed	42	ANR Input dispatching timed out / dev.omalauncher.widgets.runtime.PhoneLocation$fixes$1.invokeSuspend, not reviewed
 e767e3ffb3b9fd57efb7af5734d4193c	fixed-in	54	#444 popup back gesture, same "not added to any dispatcher" crash, no reports after 53
-0146a25e9675d7680d6753cfc733db3c	watching	57	OutOfMemoryError, the trace only shows where the allocation failed; Galaxy A52 on API 34, the same model in six issues
+0146a25e9675d7680d6753cfc733db3c	watching	57	OutOfMemoryError, the trace only shows where the allocation failed; Samsung Galaxy A52 on API 34; this model also ran out of memory building a 3D mesh (704f7ccc), so probably the mesh cache that kept replaced meshes alive, fixed in 60
 05919a387c20cec729e7be735a2fd758	unreviewed	40	ANR ANR triggered by slow operations in main thread / androidx.lifecycle.LifecycleDispatcher.<clinit>, not reviewed
 07a6ddf191067105f455ab1c8b8f7b2f	unreviewed	24	ANR Executing service dev.omalauncher/.LinuxService / Native method - android.os.MessageQueue.nativePollOnce, not reviewed
 09d3dd5041cbb6722e6760835ad49fac	unreviewed	54	ANR Input dispatching timed out / Unknown Source - o6.m0, not reviewed
@@ -51,7 +51,7 @@ e767e3ffb3b9fd57efb7af5734d4193c	fixed-in	54	#444 popup back gesture, same "not 
 14a501cd456db14631e1e7daff3ca0c1	unreviewed	48	ANR Input dispatching timed out / [libart.so] art::DumpNativeStack, not reviewed
 14cfe82618f2034adf4e7aa1226fc653	unreviewed	54	ANR Input dispatching timed out / androidx.compose.ui.node.NodeCoordinator.invalidateLayer, not reviewed
 1a9a6c539de8387f1e57ddaf34728603	unreviewed	53	ANR Input dispatching timed out / dev.omalauncher.ui.KeyboardSink.cjkKeyboard, not reviewed
-1b93ff18fabc3e35e479823ff65a03d2	unreviewed	53	CRASH java.lang.OutOfMemoryError / android.os.Message.obtain, not reviewed
+1b93ff18fabc3e35e479823ff65a03d2	watching	53	OutOfMemoryError, the trace only shows where the allocation failed; Google Pixel 9a on API 37; the mesh cache fixed in 60 is a possible cause, not confirmed
 1cd37ae632907800b244fc81026ed9c1	unreviewed	54	ANR Input dispatching timed out / android.view.accessibility.AccessibilityManager.removeHighContrastTextStateChangeListener, not reviewed
 2508e2ae81cbc84f2269339a2da9988e	unreviewed	52	ANR Root cause for this ANR is unknown / Native method - android.os.MessageQueue.nativePollOnce, not reviewed
 2dd6d38894c8404bbb3543a97ce2ba24	unreviewed	39	ANR Input dispatching timed out / R8$$SyntheticClass - dev.omalauncher.widgets.lang.Compiler$$ExternalSyntheticLambda18.a, not reviewed
@@ -110,7 +110,7 @@ a85df26cee9fe413b9c0be2da458f3ec	unreviewed	54	ANR Input dispatching timed out /
 ab865b3f85d1c786f3a366b3bc8f958d	unreviewed	54	ANR Input dispatching timed out / Unknown Source - ym0.c, not reviewed
 af3e66b85fe4a50671ff4f91fcadaf2b	unreviewed	50	ANR Input dispatching timed out / androidx.compose.runtime.snapshots.SnapshotStateObserver$ObservedScopeMap.recordInvalidation, not reviewed
 afe6854eeb76941a88681efdf407f842	unreviewed	31	ANR Input dispatching timed out / [libc.so] __ioctl, not reviewed
-b55a9cc1a6d6f2dba8a1d4bcbf6f9b25	unreviewed	54	CRASH java.lang.OutOfMemoryError / kotlinx.coroutines.CancellableContinuationImpl.resumedState, not reviewed
+b55a9cc1a6d6f2dba8a1d4bcbf6f9b25	watching	54	OutOfMemoryError, the trace only shows where the allocation failed; Samsung Galaxy A52 on API 34; this model also ran out of memory building a 3D mesh (704f7ccc), so probably the mesh cache that kept replaced meshes alive, fixed in 60
 b589c8794f4c164709e221cd8439e853	unreviewed	50	ANR Input dispatching timed out / [libllvm-qgl.so] !!!0000!283e56d2866aa5d8e0e95f8de41917!0c393b63cf!, not reviewed
 b9cb18000c8c475e84316b98d1625589	unreviewed	54	ANR Input dispatching timed out / Unknown Source - wx.d, not reviewed
 bbafebf5729a3afca2766010d1310508	unreviewed	50	CRASH SIGSEGV / [libharfbuzz_ng.so] hb_ot_layout_table_find_feature_variations, not reviewed
@@ -146,14 +146,20 @@ fee1ac46283ef721c522be63657e1745	unreviewed	52	ANR Input dispatching timed out /
 075f63d036e9601c88184db0ae05bee5	not-app	56	Mali driver hang compiling shaders (libGLES_mali cmpbe_v2_compile_multiple_shaders)
 44ea4c9d0b204c4e07b699a262e32ff1	not-app	56	Mali driver hang compiling shaders (libGLES_mali cmpbe_v2_compile_multiple_shaders)
 ef55351e11644c3b740ac06b86b4a685	watching	57	NullPointerException inside SpeechRecognizer.handleCheckRecognitionSupport after Speech.kt calls checkRecognitionSupport; one Oppo on API 33
-f6138927c39e91e0856e4a41af2008df	watching	56	OutOfMemoryError, the trace only shows where the allocation failed; newest report a moto e13
-2194dbe41a312cecef66d79cab48e862	watching	58	OutOfMemoryError, the trace only shows where the allocation failed; Nothing Phone (3a)
-992070e605612e020fe98e1cf4dd0a7d	watching	58	OutOfMemoryError, the trace only shows where the allocation failed; Nothing Phone (3a)
-225262d5175ed5df63deedd69ae27ad1	watching	57	OutOfMemoryError, the trace only shows where the allocation failed; Galaxy S24+
-69c9dbcf78932f5d61704af4ecbd9815	watching	58	OutOfMemoryError, the trace only shows where the allocation failed; Galaxy A52 on API 34, the same model in six issues
-f8b6919fb2d65c855e905ce4eccc9c14	watching	58	OutOfMemoryError, the trace only shows where the allocation failed; Galaxy A52 on API 34, the same model in six issues
-69d4fc597189a15e83f6821c9b7e7935	watching	54	OutOfMemoryError, the trace only shows where the allocation failed; Galaxy A52 on API 34, the same model in six issues
-38f7bc0804725ec43bace3c422db9258	watching	54	OutOfMemoryError, the trace only shows where the allocation failed; Galaxy A52 on API 34, the same model in six issues
-4b17980aa71814b59bc92d87822f2c6f	watching	54	OutOfMemoryError, the trace only shows where the allocation failed; Galaxy A52 on API 34, the same model in six issues
+f6138927c39e91e0856e4a41af2008df	watching	58	OutOfMemoryError, the trace only shows where the allocation failed; Motorola moto e13 on API 33; the mesh cache fixed in 60 is a possible cause, not confirmed
+2194dbe41a312cecef66d79cab48e862	watching	58	OutOfMemoryError, the trace only shows where the allocation failed; Nothing Nothing Phone (3a) on API 37; the mesh cache fixed in 60 is a possible cause, not confirmed
+992070e605612e020fe98e1cf4dd0a7d	watching	58	OutOfMemoryError, the trace only shows where the allocation failed; Nothing Nothing Phone (3a) on API 37; the mesh cache fixed in 60 is a possible cause, not confirmed
+225262d5175ed5df63deedd69ae27ad1	watching	57	OutOfMemoryError, the trace only shows where the allocation failed; Samsung Galaxy S24+ on API 37; the mesh cache fixed in 60 is a possible cause, not confirmed
+69c9dbcf78932f5d61704af4ecbd9815	watching	58	OutOfMemoryError, the trace only shows where the allocation failed; Samsung Galaxy A52 on API 34; this model also ran out of memory building a 3D mesh (704f7ccc), so probably the mesh cache that kept replaced meshes alive, fixed in 60
+f8b6919fb2d65c855e905ce4eccc9c14	watching	58	OutOfMemoryError, the trace only shows where the allocation failed; Samsung Galaxy A52 on API 34; this model also ran out of memory building a 3D mesh (704f7ccc), so probably the mesh cache that kept replaced meshes alive, fixed in 60
+69d4fc597189a15e83f6821c9b7e7935	watching	54	OutOfMemoryError, the trace only shows where the allocation failed; Samsung Galaxy A52 on API 34; this model also ran out of memory building a 3D mesh (704f7ccc), so probably the mesh cache that kept replaced meshes alive, fixed in 60
+38f7bc0804725ec43bace3c422db9258	watching	54	OutOfMemoryError, the trace only shows where the allocation failed; Samsung Galaxy A52 on API 34; this model also ran out of memory building a 3D mesh (704f7ccc), so probably the mesh cache that kept replaced meshes alive, fixed in 60
+4b17980aa71814b59bc92d87822f2c6f	watching	54	OutOfMemoryError, the trace only shows where the allocation failed; Samsung Galaxy A52 on API 34; this model also ran out of memory building a 3D mesh (704f7ccc), so probably the mesh cache that kept replaced meshes alive, fixed in 60
 1ab64da4d432ce481d8cf674f33141c0	fixed-in	59	onDestroy unregistered a receiver that wasn't registered: Android skips onCreate when the wallpaper's connection is already gone, and on Vivo the engine's own thread can come after the service's cleanup; the app's context holds the receiver now, and only a registered one is removed
 a14c1dca1b8b052fcd6f7e776d50c160	fixed-in	59	Vivo runs the wallpaper's engine on its own thread, and the animated window's lifecycle needs the main one; the engine's callbacks now run on the main thread
+01443ff825c15b2569926e937d2648aa	watching	58	OutOfMemoryError, the trace only shows where the allocation failed; Samsung Galaxy A52 on API 34; this model also ran out of memory building a 3D mesh (704f7ccc), so probably the mesh cache that kept replaced meshes alive, fixed in 60
+938b6f90d2e0c681d9634fd5c20f737f	not-app	58	NullPointerException in Android handleBindApplication, before any app code runs; one Redmi Note 13 on API 35
+dab9a06b9654bc21f9880302ee79791f	not-app	58	SIGABRT with only a worker thread waiting in an ART suspend check, no cause in the trace; one Pixel 10 Pro on API 37
+e6dad16c8ba94ba448b8efef83be6bca	not-app	57	DeadSystemException: the system server had died; one Tecno POVA 7 on API 36
+de1457469895a09986260d83059aa953	not-app	57	DeadSystemException in Activity.onStop: the system server had died; one Tecno POVA 7 on API 36
+5f4ef3edb877d34267d491ffbe38f198	fixed-in	60	adding a terminal widget from the store while the widgets folder was missing (before the launcher's first start had created it, or after it was deleted); writing a widget creates the folder now

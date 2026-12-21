@@ -246,4 +246,7 @@
     <string name="linux_app_uninstall_failed">не удалось удалить %1$s</string>
     <string name="licenses_use_digital_eye">анимированные обои, автор daniil43ru</string>
     <string name="licenses_use_jetbrains_mono">цифры в обоях digital eye</string>
+    <string name="packages_missing">не хватает (%1$d)</string>
+    <string name="packages_missing_about">из импорта или нужны вашим виджетам.</string>
+    <string name="packages_missing_forget">забыть список</string>
 </resources>

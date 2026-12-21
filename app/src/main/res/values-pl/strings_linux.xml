@@ -297,4 +297,7 @@
     <string name="linux_app_uninstall_failed">nie udało się odinstalować %1$s</string>
     <string name="licenses_use_digital_eye">animowana tapeta, autor: daniil43ru</string>
     <string name="licenses_use_jetbrains_mono">cyfry w tapecie digital eye</string>
+    <string name="packages_missing">brakujące (%1$d)</string>
+    <string name="packages_missing_about">z importu albo potrzebne twoim widżetom.</string>
+    <string name="packages_missing_forget">zapomnij listę</string>
 </resources>

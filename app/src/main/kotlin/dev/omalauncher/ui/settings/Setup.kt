@@ -272,7 +272,7 @@ private fun Choice(
 }
 
 @Composable
-private fun Check(on: Boolean) {
+internal fun Check(on: Boolean) {
     val fill by animateColorAsState(if (on) Palette.accent else Color.Transparent, label = "check")
     Box(
         Modifier.size(22.dp).frame(1.5.dp, if (on) Palette.accent else Palette.border, fill, radius = 6.dp),

@@ -27,4 +27,12 @@ class BubbleRoomTest {
         assertTrue(room.reaches(450f, 1900f, 500f, 1999f))
         assertFalse(room.reaches(450f, 1900f, 500f, 2001f))
     }
+
+    @Test fun onlyAGestureThatReachesItGoesThroughIt() {
+        val at = 900f to 1000f
+        assertTrue(room.under(at, 940f, 1040f, 940f, 1040f))
+        assertFalse(room.under(at, 500f, 1000f, 500f, 1000f))
+        assertTrue(room.under(at, 100f, 990f, 990f, 1010f))
+        assertFalse(room.under(at, 900f, 1100f, 900f, 1800f))
+    }
 }

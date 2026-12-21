@@ -2,6 +2,7 @@ package dev.omalauncher.ui.voice
 
 import android.animation.ValueAnimator
 import android.content.Context
+import android.graphics.RectF
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
@@ -60,6 +61,10 @@ class FloatingBubble(
     private var startX = 0
     private var startY = 0
     private var dragging = false
+
+    var touched = false
+        @MainThread get
+        private set
     private var held = false
     private var settling: ValueAnimator? = null
 
@@ -87,6 +92,7 @@ class FloatingBubble(
         settling?.cancel()
         pressed = false
         dragging = false
+        touched = false
         bin.hide()
         orb.hide()
     }
@@ -97,11 +103,15 @@ class FloatingBubble(
     }
 
     @MainThread
-    fun peek(hidden: Boolean): Boolean {
-        if (!orb.shown) return false
-        orb.visible(!hidden)
+    fun letThrough(area: RectF): Boolean {
+        val at = orb.center() ?: return false
+        if (!room().under(at, area.left, area.top, area.right, area.bottom)) return false
+        orb.touchable(false)
         return true
     }
+
+    @MainThread
+    fun touchable() = orb.touchable(true)
 
     @MainThread
     fun destroy() {
@@ -155,6 +165,7 @@ class FloatingBubble(
     private fun touch(e: MotionEvent): Boolean {
         when (e.actionMasked) {
             MotionEvent.ACTION_DOWN -> {
+                touched = true
                 settling?.cancel()
                 startRawX = e.rawX
                 startRawY = e.rawY
@@ -183,6 +194,7 @@ class FloatingBubble(
                 }
             }
             MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                touched = false
                 main.removeCallbacks(hold)
                 pressed = false
                 if (dragging) {

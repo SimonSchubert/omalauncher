@@ -231,4 +231,7 @@
     <string name="linux_app_uninstall_failed">无法卸载 %1$s</string>
     <string name="licenses_use_digital_eye">动态壁纸，作者 daniil43ru</string>
     <string name="licenses_use_jetbrains_mono">digital eye 壁纸中的数字</string>
+    <string name="packages_missing">缺少 (%1$d)</string>
+    <string name="packages_missing_about">来自你的导入，或你的小部件需要。</string>
+    <string name="packages_missing_forget">忽略此列表</string>
 </resources>

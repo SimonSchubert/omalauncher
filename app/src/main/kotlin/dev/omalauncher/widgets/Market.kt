@@ -231,7 +231,7 @@ class Market(
                 withContext(Dispatchers.IO) {
                     for (n in picked) {
                         engine.installDependenciesWhenLoaded(names[n])
-                        File(engine.dir, names[n]).writeBytes(bytes.getValue(n))
+                        engine.write(names[n], bytes.getValue(n))
                         written += n
                     }
                 }

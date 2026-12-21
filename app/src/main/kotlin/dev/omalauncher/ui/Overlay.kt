@@ -118,6 +118,14 @@ class Overlay(
     }
 
     @MainThread
+    fun touchable(on: Boolean) {
+        val v = view ?: return
+        val p = params ?: return
+        p.flags = flags(on)
+        windows.updateViewLayout(v, p)
+    }
+
+    @MainThread
     fun hide() {
         val v = view ?: return
         view = null
