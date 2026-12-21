@@ -204,4 +204,8 @@
     <string name="store_wallpaper_on">✓ 表示中：%1$s</string>
     <string name="store_wallpaper_pick">画面を選ぶ</string>
     <string name="store_added_wallpaper">✓ 壁紙の設定に追加しました</string>
+    <string name="store_goes_with">セットの相手</string>
+    <string name="store_install_both">両方インストール</string>
+    <string name="store_install_all">%1$d 件すべてインストール</string>
+    <string name="store_panel_will_open">%1$s で開きます</string>
 </resources>

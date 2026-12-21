@@ -225,4 +225,8 @@
     <string name="store_wallpaper_on">✓ показується: %1$s</string>
     <string name="store_wallpaper_pick">вибрати екран</string>
     <string name="store_added_wallpaper">✓ у налаштуваннях шпалер</string>
+    <string name="store_goes_with">у комплекті</string>
+    <string name="store_install_both">встановити обидва</string>
+    <string name="store_install_all">встановити все (%1$d)</string>
+    <string name="store_panel_will_open">відкривається: %1$s</string>
 </resources>

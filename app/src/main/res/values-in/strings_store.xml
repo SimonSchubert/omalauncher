@@ -205,4 +205,8 @@
     <string name="store_wallpaper_on">✓ tampil di: %1$s</string>
     <string name="store_wallpaper_pick">pilih layar</string>
     <string name="store_added_wallpaper">✓ di setelan wallpaper</string>
+    <string name="store_goes_with">serasi dengan</string>
+    <string name="store_install_both">instal keduanya</string>
+    <string name="store_install_all">instal semua (%1$d)</string>
+    <string name="store_panel_will_open">terbuka dengan: %1$s</string>
 </resources>

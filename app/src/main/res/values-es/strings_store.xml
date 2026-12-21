@@ -219,4 +219,8 @@
     <string name="store_wallpaper_on">✓ se muestra en: %1$s</string>
     <string name="store_wallpaper_pick">elegir pantalla</string>
     <string name="store_added_wallpaper">✓ en la configuración del fondo</string>
+    <string name="store_goes_with">combina con</string>
+    <string name="store_install_both">instalar ambos</string>
+    <string name="store_install_all">instalar todo (%1$d)</string>
+    <string name="store_panel_will_open">se abre con: %1$s</string>
 </resources>

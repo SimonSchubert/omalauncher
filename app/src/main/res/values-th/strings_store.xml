@@ -189,4 +189,8 @@
     <string name="store_wallpaper_on">✓ แสดงบน: %1$s</string>
     <string name="store_wallpaper_pick">เลือกหน้าจอ</string>
     <string name="store_added_wallpaper">✓ อยู่ในการตั้งค่าวอลเปเปอร์</string>
+    <string name="store_goes_with">เข้าชุดกับ</string>
+    <string name="store_install_both">ติดตั้งทั้งคู่</string>
+    <string name="store_install_all">ติดตั้งทั้งหมด (%1$d)</string>
+    <string name="store_panel_will_open">เปิดด้วยการ%1$s</string>
 </resources>

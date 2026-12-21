@@ -210,4 +210,8 @@
     <string name="store_wallpaper_on">✓ zobrazuje se na: %1$s</string>
     <string name="store_wallpaper_pick">vyberte obrazovku</string>
     <string name="store_added_wallpaper">✓ v nastavení tapety</string>
+    <string name="store_goes_with">patří k tomu</string>
+    <string name="store_install_both">nainstalovat obojí</string>
+    <string name="store_install_all">nainstalovat vše (%1$d)</string>
+    <string name="store_panel_will_open">otevírá se gestem: %1$s</string>
 </resources>

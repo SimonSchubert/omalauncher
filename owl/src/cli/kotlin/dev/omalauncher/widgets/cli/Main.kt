@@ -5,6 +5,7 @@ import dev.omalauncher.widgets.lang.Compiler
 import dev.omalauncher.widgets.lang.OwlKind
 import dev.omalauncher.widgets.lang.Source
 import dev.omalauncher.widgets.market.Catalog
+import dev.omalauncher.widgets.market.Partner
 import dev.omalauncher.widgets.market.Review
 import java.io.File
 import java.time.Instant
@@ -86,6 +87,7 @@ private fun review(args: List<String>): Int {
         if (r.page == 1 && File(file.parentFile, "preview.png").exists().not()) r.warnings += "no preview.png next to the ${r.kind.word}; the store shows a placeholder"
         if (r.page > 2 && !File(file.parentFile, "page-${r.page - 1}.owl").exists()) r.errors += "there's no page-${r.page - 1}.owl before it: pages are numbered from 2 without gaps"
         pageChange(repo, base, path, previous, r.text)?.let { r.errors += it }
+        File(file.parentFile, WITH).takeIf { r.page == 1 && it.exists() }?.let { r.errors += Catalog.withProblems(path.substringBeforeLast('/'), it.readText()) { c -> inStore(repo, c) } }
         println(r.markdown())
         if (r.errors.isNotEmpty()) failed++
     }
@@ -192,12 +194,23 @@ private fun index(args: List<String>): Int {
             val stars = Catalog.stars(all.mapNotNull { e -> elos[e.id]?.let { e.id to it } }.toMap())
             all.map { it.copy(elo = elos[it.id], stars = stars[it.id], ratings = Catalog.ratingsFor(it.id, models)) }
         }
+    val withTxt =
+        Partner.KINDS.flatMap { k -> File(repo, "${k.word}s").walkTopDown().maxDepth(3).filter { it.name == WITH } }
+            .associate { it.parentFile.relativeTo(repo).invariantSeparatorsPath to it.readText() }
+    val companions = Catalog.companions(withTxt) { inStore(repo, it) }
     val order = File(repo, "order.txt").takeIf { it.exists() }?.readText().orEmpty()
     val out = if (kind == OwlKind.Widget) "index.json" else "${kind.word}s.json"
-    File(repo, out).writeText(Catalog.write(Catalog.ordered(entries, order), Instant.now().toString(), "${kind.word}s"))
+    File(repo, out).writeText(Catalog.write(Catalog.ordered(entries.map { it.copy(goesWith = companions[Partner(kind, it.id)].orEmpty()) }, order), Instant.now().toString(), "${kind.word}s"))
     System.err.println("$out: ${entries.size} ${kind.word}s")
     return 0
 }
+
+private const val WITH = "with.txt"
+
+private fun inStore(
+    repo: File,
+    c: Partner,
+) = File(repo, "${c.folder}/${c.kind.word}.owl").exists()
 
 private val PAGE_FILE = Regex("""page-(\d{1,3})\.owl""")
 

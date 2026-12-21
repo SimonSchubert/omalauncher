@@ -196,4 +196,8 @@
     <string name="store_wallpaper_on">✓ itt látható: %1$s</string>
     <string name="store_wallpaper_pick">képernyő kiválasztása</string>
     <string name="store_added_wallpaper">✓ a háttérkép beállításaiban</string>
+    <string name="store_goes_with">ehhez illik</string>
+    <string name="store_install_both">mindkettő telepítése</string>
+    <string name="store_install_all">összes telepítése (%1$d)</string>
+    <string name="store_panel_will_open">ezzel nyílik meg: %1$s</string>
 </resources>

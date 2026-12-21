@@ -211,4 +211,8 @@
     <string name="store_wallpaper_on">✓ gösterildiği yer: %1$s</string>
     <string name="store_wallpaper_pick">ekran seç</string>
     <string name="store_added_wallpaper">✓ duvar kâğıdı ayarlarında</string>
+    <string name="store_goes_with">bununla uyumlu</string>
+    <string name="store_install_both">ikisini de yükle</string>
+    <string name="store_install_all">tümünü yükle (%1$d)</string>
+    <string name="store_panel_will_open">açılış: %1$s</string>
 </resources>

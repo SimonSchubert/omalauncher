@@ -265,4 +265,8 @@
     <string name="store_wallpaper_on">✓ hiện trên: %1$s</string>
     <string name="store_wallpaper_pick">chọn màn hình</string>
     <string name="store_added_wallpaper">✓ trong cài đặt hình nền</string>
+    <string name="store_goes_with">đi cùng với</string>
+    <string name="store_install_both">cài đặt cả hai</string>
+    <string name="store_install_all">cài đặt tất cả (%1$d)</string>
+    <string name="store_panel_will_open">mở bằng: %1$s</string>
 </resources>

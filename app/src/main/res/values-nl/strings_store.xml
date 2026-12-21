@@ -196,4 +196,8 @@
     <string name="store_wallpaper_on">✓ te zien op: %1$s</string>
     <string name="store_wallpaper_pick">kies een scherm</string>
     <string name="store_added_wallpaper">✓ in de achtergrondinstellingen</string>
+    <string name="store_goes_with">hoort bij</string>
+    <string name="store_install_both">beide installeren</string>
+    <string name="store_install_all">alle %1$d installeren</string>
+    <string name="store_panel_will_open">opent met %1$s</string>
 </resources>

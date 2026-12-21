@@ -218,4 +218,8 @@
     <string name="store_wallpaper_on">✓ visibile su: %1$s</string>
     <string name="store_wallpaper_pick">scegli una schermata</string>
     <string name="store_added_wallpaper">✓ nelle impostazioni dello sfondo</string>
+    <string name="store_goes_with">si abbina a</string>
+    <string name="store_install_both">installa entrambi</string>
+    <string name="store_install_all">installa tutti (%1$d)</string>
+    <string name="store_panel_will_open">si apre con: %1$s</string>
 </resources>

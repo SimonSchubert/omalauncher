@@ -287,4 +287,8 @@
     <string name="store_wallpaper_on">✓ widoczna na: %1$s</string>
     <string name="store_wallpaper_pick">wybierz ekran</string>
     <string name="store_added_wallpaper">✓ w ustawieniach tapety</string>
+    <string name="store_goes_with">pasuje do</string>
+    <string name="store_install_both">zainstaluj oba</string>
+    <string name="store_install_all">zainstaluj wszystkie (%1$d)</string>
+    <string name="store_panel_will_open">otwiera się gestem: %1$s</string>
 </resources>
