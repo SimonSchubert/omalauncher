@@ -7,11 +7,11 @@ import android.graphics.Canvas
 import android.graphics.ImageDecoder
 import android.graphics.Paint
 import android.graphics.Rect
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.drawscope.DrawScope
-import androidx.compose.ui.unit.IntOffset
-import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.core.graphics.createBitmap
 import com.caverock.androidsvg.RenderOptions
 import com.caverock.androidsvg.SVG
@@ -124,33 +124,39 @@ fun decodeForScreen(
     }.getOrNull()
 }
 
-fun wallpaperCrop(
+class WallpaperPosition(
+    val scale: Float,
+    val x: Float,
+    val y: Float,
+)
+
+fun placeWallpaper(
     bmpW: Int,
     bmpH: Int,
     w: Int,
     h: Int,
     offset: Float,
-): Rect {
+): WallpaperPosition {
     val scale = maxOf(w.toFloat() / bmpW, h.toFloat() / bmpH)
-    val srcW = (w / scale).toInt()
-    val srcH = (h / scale).toInt()
-    val travel = minOf(bmpW - srcW, srcW / 2)
-    val left = (bmpW - srcW - travel) / 2 + (travel * offset.coerceIn(0f, 1f)).roundToInt()
-    val top = (bmpH - srcH) / 2
-    return Rect(left, top, left + srcW, top + srcH)
+    val hidden = bmpW * scale - w
+    val travel = minOf(hidden, w / 2f)
+    return WallpaperPosition(
+        scale,
+        x = -((hidden - travel) / 2 + travel * offset.coerceIn(0f, 1f)),
+        y = -(bmpH * scale - h) / 2,
+    )
 }
 
 fun DrawScope.drawWallpaper(
     image: ImageBitmap,
     offset: Float,
 ) {
-    val (w, h) = size.width.toInt() to size.height.toInt()
-    val src = wallpaperCrop(image.width, image.height, w, h, offset)
-    drawImage(
-        image,
-        srcOffset = IntOffset(src.left, src.top),
-        srcSize = IntSize(src.width(), src.height()),
-        dstSize = IntSize(w, h),
-        filterQuality = FilterQuality.Medium,
-    )
+    val at = placeWallpaper(image.width, image.height, size.width.toInt(), size.height.toInt(), offset)
+    withTransform({
+        clipRect()
+        translate(at.x, at.y)
+        scale(at.scale, at.scale, Offset.Zero)
+    }) {
+        drawImage(image, filterQuality = FilterQuality.Medium)
+    }
 }
