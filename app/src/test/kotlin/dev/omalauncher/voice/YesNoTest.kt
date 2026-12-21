@@ -22,6 +22,19 @@ class YesNoTest {
     }
 
     @Test
+    fun yesWithMoreYesOrThanks() {
+        for (s in listOf("yes please", "Yes, please do it.", "yeah go for it", "sure, no problem", "okay thanks", "ja bitte", "ja, mach das", "sí, hazlo por favor", "oui, allez-y", "sim, pode fazer", "да, пожалуйста", "好的，谢谢", "はい、お願いします", "tak, proszę", "ano, prosím", "ja, dank je")) assertTrue(s, yes(s))
+    }
+
+    @Test
+    fun yesThatGoesOnToSomethingElseApprovesNothing() {
+        for (s in listOf("OK stop", "okay, no, don't do that", "ok wait", "sure, but don't delete the backup", "go back", "yes but not that folder", "fine, cancel it", "allow nothing", "do it differently", "go to the other folder instead", "yeah no", "ja nein, lieber nicht", "ja, aber nicht löschen", "klar ist das falsch", "oui mais non", "vale, no lo hagas", "да нет", "好，但是不要删除", "はい、でも消さないで", "네, 하지만 삭제하지 마", "tak, ale nie usuwaj", "ano, ale nemaž to", "igen, de ne töröld", "da, dar nu șterge", "prima, maar niet doen", "oké, stop", "نعم، لكن لا تحذف", "بله، ولی پاک نکن", "thanks", "danke", "please")) {
+            assertFalse(s, yes(s))
+            assertFalse(s, always(s))
+        }
+    }
+
+    @Test
     fun noInEachLanguage() {
         for (s in listOf("No.", "nein", "não", "nao!", "tidak", "jangan", "不", "不要", "别。", "別。", "算了", "取消", "拒絕", "Нет.", "не надо", "ні", "いいえ", "だめ", "Non.", "non merci", "laisse tomber", "Hayır.", "iptal", "İptal.", "boş ver", "gerek yok", "No grazie.", "annulla", "lascia perdere", "Không.", "không cần", "thôi", "Hủy", "đừng", "لا", "لا.", "لأ", "كلا", "لا، شكرا", "لا شكرًا", "إلغاء", "الغاء", "ألغ", "الغي", "توقف", "لا تفعل", "لا أريد", "لا داعي", "انس الأمر", "انسى الامر", "نه", "نه.", "نه، ممنون", "نه ممنون", "نخیر", "لغو", "لغو کن", "کنسل", "كنسل كن", "متوقف کن", "توقف", "بسه", "نکن", "انجام نده", "اجازه نده", "نمی‌خوام", "نمی خوام", "نمیخوام", "نمي‌خواهم", "موافق نیستم", "رد کن", "بی‌خیال", "بیخیال", "بی خیال شو", "ولش کن", "مهم نیست", "ایست", "بایست", "هرگز", "اصلا", "아니요.", "아뇨", "아니요, 괜찮아요", "취소", "하지 마", "됐어요", "안 돼", "Nie.", "nie, dziękuję", "nie dzięki", "anuluj", "nie rób tego", "przestań", "daj spokój", "nie zezwalaj", "nie ma mowy", "ไม่", "ไม่ครับ", "ไม่ใช่ค่ะ", "ไม่ต้อง", "ไม่เป็นไร ขอบคุณครับ", "ไม่อนุญาต", "อย่าทำ", "ยกเลิก", "หยุดก่อน", "ปฏิเสธ", "Ne.", "ne, děkuji", "ne díky", "zrušit", "zamítnout", "nedělej to", "přestaň", "nech to být", "v žádném případě", "určitě ne", "Nem.", "nem, köszönöm", "nem kösz", "köszönöm, nem", "ne", "mégse", "elutasítás", "ne csináld", "hagyd abba", "Állj!", "persze, hogy nem", "szó sem lehet róla", "inkább ne", "Nu.", "nu, mulțumesc", "nu mulțumesc", "Anulează.", "oprește", "las-o baltă", "În niciun caz.", "sigur că nu", "refuz", "nu e nevoie", "Nee.", "nee, dank je", "nee bedankt", "Annuleren.", "niet doen", "laat maar", "Geen sprake van.", "natuurlijk niet", "sta het niet toe", "liever niet", "hoeft niet")) assertTrue(s, no(s))
     }
