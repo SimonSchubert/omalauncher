@@ -295,14 +295,6 @@ internal val SMS_HANDLERS = setOf("onTap", "onLongPress", "onSubmit")
 
 internal val DELETE_HANDLERS = setOf("onTap", "onLongPress", "onDragEnd")
 
-internal const val CALLS_COMMAND = "read the phone's calls and contacts, once you allow it"
-
-internal const val SMS_COMMAND = "read your text messages, once you allow it"
-
-internal const val SMS_SEND_COMMAND = "send text messages when you tap"
-
-internal const val AIRPODS_COMMAND = "read and change the AirPods connected to the phone over Bluetooth, once you allow it"
-
 internal val AIRPODS_MODES = setOf("off", "anc", "transparency", "adaptive")
 
 internal val SETTINGS_PAGES = setOf("internet", "wifi", "bluetooth", "airplane", "data", "location", "cast", "nfc", "volume", "output", "sound", "dnd", "display", "dark", "battery", "notifications")

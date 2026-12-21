@@ -1,5 +1,6 @@
 package dev.omalauncher.widgets.market
 
+import dev.omalauncher.widgets.lang.ANDROID
 import dev.omalauncher.widgets.lang.Compiler
 import dev.omalauncher.widgets.lang.OwlKind
 import dev.omalauncher.widgets.lang.WidgetError
@@ -21,6 +22,22 @@ class MarketTest {
           Text { text: df }
         }
         """.trimIndent()
+
+    private fun listed(commands: List<String>) =
+        CatalogEntry("a/b", "b", "a", "1.0", "", "MIT", "widgets/a/b/widget.owl", "", null, emptyMap(), commands, null)
+
+    @Test fun readingThePhoneNeedsNoLinux() {
+        for (source in ANDROID) {
+            val kind = if (source == "drawer") "panel" else if (source == "strip") "strip" else "widget"
+            val p = Compiler.compile("$kind \"t\" {\n meta { owl: ${Compiler.LEVEL} }\n source x = android.$source\n Text { text: \"x\" }\n}")
+            assertFalse("android.$source: ${p.commands}", listed(p.commands).needsLinux)
+        }
+        val taps = Compiler.compile("widget {\n meta { owl: ${Compiler.LEVEL} }\n state t = \"\"\n Text { text: t; onTap: { t = paste(); ask(\"hi\"); ask(t) } }\n}")
+        assertEquals(3, taps.commands.size)
+        assertFalse(listed(taps.commands).needsLinux)
+        assertFalse(listed(listOf("${Compiler.IF_LINUX}uptime", "http GET https://x.test")).needsLinux)
+        assertTrue(listed(listOf("read how the phone is tilted while it shows", "uptime")).needsLinux)
+    }
 
     @Test fun aHeavyShaderIsRefused() {
         fun shader(n: Int) =

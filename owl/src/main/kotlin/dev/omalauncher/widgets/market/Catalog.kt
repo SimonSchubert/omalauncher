@@ -3,6 +3,7 @@ package dev.omalauncher.widgets.market
 import dev.omalauncher.widgets.lang.Compiler
 import dev.omalauncher.widgets.lang.Json
 import dev.omalauncher.widgets.lang.Lst
+import dev.omalauncher.widgets.lang.PhoneAccess
 import dev.omalauncher.widgets.lang.Num
 import dev.omalauncher.widgets.lang.Bool
 import dev.omalauncher.widgets.lang.Obj
@@ -50,7 +51,7 @@ data class CatalogEntry(
 
     val supported get() = owl <= Compiler.LEVEL
 
-    val needsLinux get() = requires.isNotEmpty() || commands.any { c -> NO_LINUX.none { c.startsWith(it) } && !c.startsWith(Compiler.IF_LINUX) }
+    val needsLinux get() = requires.isNotEmpty() || commands.any { c -> !PhoneAccess.covers(c) && NO_LINUX.none { c.startsWith(it) } }
 }
 
 data class Partner(
@@ -74,7 +75,7 @@ data class FacePage(
     val sha256: String,
 )
 
-private val NO_LINUX = listOf("http GET ", "http POST ", "browser GET ", "image GET ", "sound GET ", "font GET ", "read Android ", "read installed Android apps", "read the recently opened apps")
+private val NO_LINUX = listOf("http GET ", "http POST ", "browser GET ", "image GET ", "sound GET ", "font GET ", Compiler.IF_LINUX)
 
 object Catalog {
     /**

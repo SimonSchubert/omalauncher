@@ -1219,20 +1219,20 @@ private fun Detail(
             update -> BracketAction(stringResource(R.string.store_update, installed?.version.toString(), e.version), Palette.accent, Modifier.passesKeys(), onInstall)
             installed != null && market.kind == OwlKind.App && (linux || !e.needsLinux) ->
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    AddedMark(market.kind)
+                    AddedMark(market.kind, Modifier.weight(1f, fill = false))
                     Spacer(Modifier.width(8.dp))
                     BracketAction(stringResource(R.string.store_open), Palette.accent, Modifier.takesPassedKeys(), onOpen)
                 }
             installed != null && market.missingPages(e) > 0 ->
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    AddedMark(market.kind)
+                    AddedMark(market.kind, Modifier.weight(1f, fill = false))
                     Spacer(Modifier.width(8.dp))
                     val n = market.missingPages(e)
                     BracketAction(pluralStringResource(R.plurals.store_add_missing_pages, n, n), Palette.accent, Modifier.passesKeys(), onAddPages)
                 }
             installed != null && placement != null ->
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    if (placement.on.isEmpty()) AddedMark(market.kind) else BasicText(stringResource(placement.shown, placement.on.joinToString(", ")), Modifier.weight(1f, fill = false), style = Mono.copy(color = Palette.green))
+                    if (placement.on.isEmpty()) AddedMark(market.kind, Modifier.weight(1f, fill = false)) else BasicText(stringResource(placement.shown, placement.on.joinToString(", ")), Modifier.weight(1f, fill = false), style = Mono.copy(color = Palette.green))
                     Spacer(Modifier.width(8.dp))
                     BracketAction(stringResource(placement.pick), Palette.accent, Modifier.takesPassedKeys(), onPlace)
                 }
@@ -1351,7 +1351,10 @@ private fun pagesText(e: CatalogEntry) = if (e.pages.isEmpty()) "" else " · " +
 private fun category(e: CatalogEntry) = e.category ?: stringResource(R.string.store_category_other)
 
 @Composable
-internal fun AddedMark(kind: OwlKind) =
+internal fun AddedMark(
+    kind: OwlKind,
+    modifier: Modifier = Modifier,
+) =
     BasicText(
         when (kind) {
             OwlKind.Widget -> stringResource(R.string.store_added_widget)
@@ -1361,6 +1364,7 @@ internal fun AddedMark(kind: OwlKind) =
             OwlKind.Wallpaper -> stringResource(R.string.store_added_wallpaper)
             OwlKind.Keybar, OwlKind.Strip -> stringResource(R.string.store_added_keybar)
         },
+        modifier,
         style = Mono.copy(color = Palette.green),
     )
 
