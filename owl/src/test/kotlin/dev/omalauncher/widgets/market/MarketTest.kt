@@ -130,6 +130,17 @@ class MarketTest {
         assertTrue(Catalog.parse(json, "apps").isEmpty())
     }
 
+    @Test fun wallpapersGoUnderWallpapers() {
+        val wallpaper = "wallpaper \"embers\" {\n  meta { owl: 32; description: \"embers that rise\"; version: \"1.0\"; license: \"MIT\"; category: \"fun\" }\n  Text { text: \"x\" }\n}"
+        val r = Review("wallpapers/simon/embers/wallpaper.owl", wallpaper)
+        assertEquals(emptyList<String>(), r.errors + r.warnings)
+        assertEquals(OwlKind.Wallpaper, r.kind)
+        assertTrue(Review("widgets/simon/embers/widget.owl", wallpaper).errors.single().contains("it goes at wallpapers/<author>/<name>/wallpaper.owl"))
+        val json = Catalog.write(listOf(r.entry(null)), "now", "wallpapers")
+        assertEquals("simon/embers", Catalog.parse(json, "wallpapers").single().id)
+        assertTrue(Catalog.parse(json, "panels").isEmpty())
+    }
+
     @Test fun webFilesFromAnyServerAreFlagged() {
         fun risks(cmd: String) = Review.risks(listOf(cmd))
         assertTrue(risks("image GET https://…").single().contains("server put together while the widget runs"))

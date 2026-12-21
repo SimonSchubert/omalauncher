@@ -183,4 +183,5 @@
     <string name="style_launcher_icons">启动器图标</string>
     <string name="style_icons_smooth">平滑</string>
     <string name="style_icons_pixel">像素</string>
+    <string name="style_wallpaper_store">在商店中获取更多</string>
 </resources>

@@ -198,4 +198,11 @@
     <string name="store_kind_wallpapers">動態桌布</string>
     <string name="store_kind_wallpaper">動態桌布</string>
     <string name="store_pick_wallpaper">選一個動態桌布，看看它會讀取什麼</string>
+    <string name="store_wallpapers_title">桌布商店</string>
+    <string name="store_chip_wallpapers">桌布</string>
+    <string name="store_wallpaper_place_title">在哪裡顯示 %1$s</string>
+    <string name="store_wallpaper_both">主畫面 + 鎖定畫面</string>
+    <string name="store_wallpaper_on">✓ 顯示於：%1$s</string>
+    <string name="store_wallpaper_pick">選擇畫面</string>
+    <string name="store_added_wallpaper">✓ 已在桌布設定中</string>
 </resources>

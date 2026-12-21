@@ -189,4 +189,11 @@
     <string name="store_kind_wallpapers">animált háttérképek</string>
     <string name="store_kind_wallpaper">animált háttérkép</string>
     <string name="store_pick_wallpaper">válasszon egy animált háttérképet, hogy lássa, mit olvas</string>
+    <string name="store_wallpapers_title">háttérképáruház</string>
+    <string name="store_chip_wallpapers">háttérképek</string>
+    <string name="store_wallpaper_place_title">hol jelenjen meg: %1$s?</string>
+    <string name="store_wallpaper_both">kezdőképernyő + lezárási képernyő</string>
+    <string name="store_wallpaper_on">✓ itt látható: %1$s</string>
+    <string name="store_wallpaper_pick">képernyő kiválasztása</string>
+    <string name="store_added_wallpaper">✓ a háttérkép beállításaiban</string>
 </resources>

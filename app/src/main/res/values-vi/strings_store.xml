@@ -258,4 +258,11 @@
     <string name="store_kind_wallpapers">hình nền động</string>
     <string name="store_kind_wallpaper">hình nền động</string>
     <string name="store_pick_wallpaper">chọn một hình nền động để xem nó đọc gì</string>
+    <string name="store_wallpapers_title">cửa hàng hình nền</string>
+    <string name="store_chip_wallpapers">hình nền</string>
+    <string name="store_wallpaper_place_title">hiện %1$s trên</string>
+    <string name="store_wallpaper_both">màn hình chính + màn hình khóa</string>
+    <string name="store_wallpaper_on">✓ hiện trên: %1$s</string>
+    <string name="store_wallpaper_pick">chọn màn hình</string>
+    <string name="store_added_wallpaper">✓ trong cài đặt hình nền</string>
 </resources>

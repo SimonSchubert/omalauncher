@@ -47,6 +47,16 @@ class WallpaperPickTest {
         assertEquals("2-dusk.jpg", style[Style.BACKGROUND])
     }
 
+    @Test fun aRemovedWallpaperLeavesTheOtherScreenAlone() {
+        val koi = WallpaperPick.Animated("koi.owl")
+        val both = Style().withWallpaper(Home, koi).withWallpaper(Lock, eye)
+        assertEquals(koi, both.withoutWallpaper("eye.owl").wallpaperOn(Home))
+        assertTrue(both.withoutWallpaper("eye.owl").lockFollowsHome)
+        assertEquals(image, both.withoutWallpaper("koi.owl").wallpaperOn(Home))
+        assertEquals(eye, both.withoutWallpaper("koi.owl").wallpaperOn(Lock))
+        assertEquals(both, both.withoutWallpaper("fern.owl"))
+    }
+
     @Test fun owlCheckIsToldWhereItIsPickedAndNotOnShow() {
         assertEquals("nowhere nowhere", wallpaperState(Style(), "eye.owl", setOf(Home)))
         val home = Style().withWallpaper(Home, eye)

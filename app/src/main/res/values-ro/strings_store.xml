@@ -196,4 +196,11 @@
     <string name="store_kind_wallpapers">imagini de fundal animate</string>
     <string name="store_kind_wallpaper">imagine de fundal animată</string>
     <string name="store_pick_wallpaper">alege o imagine de fundal animată ca să vezi ce citește</string>
+    <string name="store_wallpapers_title">magazin de imagini de fundal</string>
+    <string name="store_chip_wallpapers">fundaluri</string>
+    <string name="store_wallpaper_place_title">arată %1$s pe</string>
+    <string name="store_wallpaper_both">ecran de pornire + de blocare</string>
+    <string name="store_wallpaper_on">✓ apare pe: %1$s</string>
+    <string name="store_wallpaper_pick">alege un ecran</string>
+    <string name="store_added_wallpaper">✓ în setările imaginii de fundal</string>
 </resources>

@@ -229,4 +229,6 @@
     <string name="style_launcher_icons">launcher icons</string>
     <string name="style_icons_smooth">smooth</string>
     <string name="style_icons_pixel">pixel</string>
+    <!-- Below the animated wallpapers: opens the store, which has more of them. -->
+    <string name="style_wallpaper_store">more in the store</string>
 </resources>
