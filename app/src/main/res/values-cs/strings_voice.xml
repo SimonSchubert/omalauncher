@@ -133,4 +133,5 @@
     <string name="voice_screen_on">agent vidí obrazovku a může ji používat</string>
     <string name="voice_screen_off">agent obrazovku nevidí</string>
     <string name="voice_screen_why">android dovolí agentovi vidět obrazovku jen přes službu přístupnosti. zapněte tu od omalauncheru v seznamu, který se otevře: agent pak čte obrazovku a klepá a píše jen v aplikacích, které povolíte. stejná služba zamyká obrazovku dvojím klepnutím</string>
+    <string name="voice_message_waits">tvoje zpráva půjde do %1$s, až tohle skončí</string>
 </resources>

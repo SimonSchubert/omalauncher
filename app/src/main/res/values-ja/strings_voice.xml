@@ -130,4 +130,5 @@
     <string name="voice_screen_on">エージェントは画面を見て操作できます</string>
     <string name="voice_screen_off">エージェントは画面を見られません</string>
     <string name="voice_screen_why">android ではエージェントが画面を見るにはユーザー補助サービスが必要です。開いた一覧で omalauncher のサービスをオンにしてください。エージェントは画面を読み取り、許可したアプリでのみタップや入力をします。同じサービスがダブルタップで画面をロックします</string>
+    <string name="voice_message_waits">これが終わるとメッセージが%1$sに届きます</string>
 </resources>

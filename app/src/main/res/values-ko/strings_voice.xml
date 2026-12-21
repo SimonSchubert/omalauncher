@@ -172,4 +172,5 @@
     <string name="voice_screen_on">에이전트가 화면을 보고 사용할 수 있습니다</string>
     <string name="voice_screen_off">에이전트가 화면을 볼 수 없습니다</string>
     <string name="voice_screen_why">Android에서 에이전트가 화면을 보려면 접근성 서비스가 필요합니다. 열리는 목록에서 omalauncher의 서비스를 사용 설정하세요. 그러면 에이전트가 화면을 읽고, 허용한 앱에서만 탭하고 입력합니다. 같은 서비스가 두 번 탭하면 화면을 잠급니다</string>
+    <string name="voice_message_waits">이 작업이 끝나면 메시지가 %1$s에 전달됩니다</string>
 </resources>

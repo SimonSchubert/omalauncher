@@ -132,4 +132,5 @@
     <string name="voice_screen_on">l’agent peut voir et utiliser l’écran</string>
     <string name="voice_screen_off">l’agent ne voit pas l’écran</string>
     <string name="voice_screen_why">android ne laisse un agent voir l\'écran que via un service d\'accessibilité. active celui d\'omalauncher dans la liste qui s\'ouvre : l\'agent lit alors l\'écran, et touche et écrit seulement dans les apps que tu autorises. le même service verrouille l\'écran en appuyant deux fois</string>
+    <string name="voice_message_waits">ton message sera transmis à %1$s une fois ceci terminé</string>
 </resources>

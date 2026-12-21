@@ -130,4 +130,5 @@
     <string name="voice_screen_on">智能体可以查看和使用屏幕</string>
     <string name="voice_screen_off">智能体无法查看屏幕</string>
     <string name="voice_screen_why">android 只允许智能体通过无障碍服务查看屏幕。请在打开的列表中开启 omalauncher 的服务：之后智能体会读取屏幕，并只在你允许的应用中点按和输入。同一个服务也会在双击时锁屏</string>
+    <string name="voice_message_waits">这项完成后，你的消息会发给 %1$s</string>
 </resources>

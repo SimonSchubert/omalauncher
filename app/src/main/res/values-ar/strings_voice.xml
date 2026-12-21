@@ -177,4 +177,5 @@
     <string name="voice_screen_on">يستطيع الوكيل رؤية الشاشة واستخدامها</string>
     <string name="voice_screen_off">لا يستطيع الوكيل رؤية الشاشة</string>
     <string name="voice_screen_why">لا يسمح android للوكيل برؤية الشاشة إلا عبر خدمة إمكانية الوصول. فعّل خدمة omalauncher في القائمة التي تُفتح: عندها يقرأ الوكيل الشاشة، وينقر ويكتب فقط في التطبيقات التي تسمح بها. الخدمة نفسها تقفل الشاشة عند النقر المزدوج</string>
+    <string name="voice_message_waits">ستصل رسالتك إلى %1$s عند انتهاء هذا</string>
 </resources>

@@ -131,4 +131,5 @@
     <string name="voice_screen_on">de agent kan het scherm zien en gebruiken</string>
     <string name="voice_screen_off">de agent kan het scherm niet zien</string>
     <string name="voice_screen_why">android laat een agent het scherm alleen zien via een toegankelijkheidsservice. zet die van omalauncher aan in de lijst die opent: de agent leest dan het scherm, en tikt en typt alleen in apps die je toestaat. dezelfde service vergrendelt het scherm bij dubbeltikken</string>
+    <string name="voice_message_waits">je bericht gaat naar %1$s zodra dit klaar is</string>
 </resources>

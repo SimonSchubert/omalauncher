@@ -48,6 +48,8 @@ sealed interface LinkEvent {
         val cancelled: Boolean = false,
     ) : LinkEvent
 
+    data object Folded : LinkEvent
+
     data class Retrying(
         val error: String,
     ) : LinkEvent
@@ -114,7 +116,7 @@ val VOICE_LINKS: Map<String, (write: (String) -> Unit) -> AgentLink> =
     mapOf(
         "claude" to ::ClaudeLink,
         "codex" to { w -> CodexLink(w) },
-        "grok" to { w -> AcpLink(w, "grok agent stdio") },
+        "grok" to { w -> AcpLink(w, "grok agent stdio", interjects = true) },
         // OpenCode snapshots its folder with git before every turn, and all of home took minutes before its first
         // word; the widgets are what voice is mostly for.
         "opencode" to { w -> AcpLink(w, "opencode acp", "${Proot.GUEST_HOME}/${WidgetEngine.GUEST_DIR}") },
@@ -253,10 +255,14 @@ abstract class RpcLink(
     private var nextId = 0
     private val calls = HashMap<Int, (JSONObject?, JSONObject?) -> List<LinkEvent>>()
     private var ready = false
-    private var inFlight = false
+    protected var inFlight = false
+        private set
+    private var stopping = false
     private val queue = ArrayDeque<String>()
 
     protected abstract fun startTurn(text: String)
+
+    protected open fun interject(text: String): Boolean = false
 
     protected abstract fun handle(
         method: String,
@@ -265,8 +271,17 @@ abstract class RpcLink(
     ): List<LinkEvent>?
 
     final override fun prompt(text: String) {
+        if (inFlight && !stopping && queue.isEmpty() && interject(text)) return
+        enqueue(text)
+    }
+
+    protected fun enqueue(text: String) {
         queue.addLast(text)
         next()
+    }
+
+    protected fun startedItself() {
+        inFlight = true
     }
 
     protected fun becomeReady(): List<LinkEvent> {
@@ -277,11 +292,15 @@ abstract class RpcLink(
 
     protected fun finished(done: LinkEvent.Done): List<LinkEvent> {
         inFlight = false
+        stopping = false
         next()
         return listOf(done)
     }
 
-    protected fun dropQueued() = queue.clear()
+    protected fun dropQueued() {
+        queue.clear()
+        stopping = inFlight
+    }
 
     private fun next() {
         if (!ready || inFlight || queue.isEmpty()) return
@@ -333,10 +352,14 @@ class AcpLink(
     write: (String) -> Unit,
     private val serve: String,
     private val cwd: String = Proot.GUEST_HOME,
+    private val interjects: Boolean = false,
 ) : RpcLink(write, jsonrpc = true) {
     private var session: String? = null
     private var loading = false
     private var primed = false
+    private var interjections = 0
+    private val interjecting = HashMap<String, String>()
+    private var ownTurn = false
     private val asked = HashMap<String, Pair<Any, JSONArray>>()
 
     /** Questions waiting for an answer: the request, the form's one field, and whether it takes a list. */
@@ -390,8 +413,38 @@ class AcpLink(
         }
     }
 
+    override fun interject(text: String): Boolean {
+        if (!interjects) return false
+        val id = "i${++interjections}"
+        interjecting[id] = text
+        call("_x.ai/interject", json("sessionId" to session, "text" to text, "interjectionId" to id)) { _, error ->
+            val waiting = interjecting.remove(id)
+            when {
+                waiting == null -> emptyList()
+                error != null -> {
+                    enqueue(waiting)
+                    emptyList()
+                }
+                inFlight -> listOf(LinkEvent.Folded)
+                else -> {
+                    startedItself()
+                    ownTurn = true
+                    emptyList()
+                }
+            }
+        }
+        return true
+    }
+
+    private fun grokTurnEnded(u: JSONObject): List<LinkEvent> {
+        if (!ownTurn || u.optString("sessionUpdate") != "turn_completed" || !u.optString("prompt_id").startsWith("interject-fallback")) return emptyList()
+        ownTurn = false
+        return finished(LinkEvent.Done(cancelled = u.optString("stop_reason") == "cancelled"))
+    }
+
     override fun cancel() {
         dropQueued()
+        interjecting.clear()
         session?.let { notify("session/cancel", json("sessionId" to it)) }
     }
 
@@ -418,6 +471,7 @@ class AcpLink(
             "session/update" -> if (loading) emptyList() else update(params.optJSONObject("update") ?: JSONObject())
             "session/request_permission" -> if (id == null) emptyList() else listOf(permission(id, params))
             "elicitation/create" -> if (id == null) emptyList() else question(id, params)
+            "_x.ai/session_notification" -> grokTurnEnded(params.optJSONObject("update") ?: JSONObject())
             // fs/… or terminal/…, which we said we don't offer; notifications (_x.ai/…) need nothing.
             else -> null
         }
@@ -429,7 +483,7 @@ class AcpLink(
                     // Copilot's note of the file a change it was allowed touched, sent as reply text: not to be read out.
                     ?.takeUnless { NOTICE.matches(it) }
                     ?.let { listOf(LinkEvent.Text(it)) } ?: emptyList()
-            "tool_call" -> listOf(LinkEvent.Working, LinkEvent.Step(Steps.acpLabel(u), Steps.acpPaths(u).filter(::isImage)))
+            "tool_call" -> listOf(LinkEvent.Working, LinkEvent.Step(Steps.acpLabel(u), Steps.acpPaths(u).filter(::isImage).map { if (it.startsWith('/')) it else "$cwd/$it" }))
             "agent_thought_chunk" -> listOf(LinkEvent.Thinking)
             else -> emptyList()
         }
@@ -854,15 +908,19 @@ object Steps {
         val raw = u.optJSONObject("rawInput") ?: JSONObject()
         val locations = u.optJSONArray("locations")?.objects()?.mapNotNull { it.optString("path").takeIf(String::isNotEmpty) } ?: emptyList()
         val diffs = u.optJSONArray("content")?.objects()?.filter { it.optString("type") == "diff" }?.mapNotNull { it.optString("path").takeIf(String::isNotEmpty) } ?: emptyList()
-        return locations + listOf("path", "file_path").mapNotNull { k -> raw.optString(k).takeIf(String::isNotEmpty) } + diffs
+        return locations + listOf("path", "file_path", "target_file", "target_directory").mapNotNull { k -> raw.optString(k).takeIf(String::isNotEmpty) } + diffs
     }
 
     fun acpLabel(u: JSONObject): Act {
-        val kind = u.optString("kind")
+        val grok = u.optJSONObject("_meta")?.optJSONObject("x.ai/tool")
+        val kind = u.optString("kind").ifEmpty { grok?.optString("kind").orEmpty() }
         val title = u.optString("title").trim()
         val raw = u.optJSONObject("rawInput") ?: JSONObject()
         val path = acpPaths(u).firstOrNull()
         return when {
+            grok != null && kind == "execute" -> Act(Act.Verb.Run, raw.firstString("description", "command").ifEmpty { title }.take(60))
+            grok != null && kind == "search" && raw.optString("pattern").isNotEmpty() -> Act(Act.Verb.Search, raw.optString("pattern").take(50))
+            grok != null && kind == "list" && path != null -> Act(Act.Verb.Read, fileName(path))
             // omp's title is the command as typed: "$ ls".
             kind == "execute" -> Act(Act.Verb.Run, raw.optString("description").ifEmpty { title.removePrefix("$ ").ifEmpty { raw.optString("command") } }.take(60))
             kind in setOf("read", "edit", "delete") && path != null ->

@@ -131,4 +131,5 @@
     <string name="voice_screen_on">ajan ekranı görebilir ve kullanabilir</string>
     <string name="voice_screen_off">ajan ekranı göremez</string>
     <string name="voice_screen_why">android, bir ajanın ekranı yalnızca bir erişilebilirlik hizmetiyle görmesine izin verir. açılan listede omalauncher\'ınkini aç: ajan ekranı okur, yalnızca izin verdiğin uygulamalarda dokunur ve yazar. aynı hizmet çift dokunmayla ekranı kilitler</string>
+    <string name="voice_message_waits">bu bitince mesajın %1$s için iletilecek</string>
 </resources>

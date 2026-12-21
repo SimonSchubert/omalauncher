@@ -132,4 +132,5 @@
     <string name="voice_screen_on">l’agente può vedere e usare lo schermo</string>
     <string name="voice_screen_off">l’agente non vede lo schermo</string>
     <string name="voice_screen_why">android permette a un agente di vedere lo schermo solo con un servizio di accessibilità. attiva quello di omalauncher nell\'elenco che si apre: l\'agente legge lo schermo, e tocca e scrive solo nelle app che consenti. lo stesso servizio blocca lo schermo con il doppio tocco</string>
+    <string name="voice_message_waits">il tuo messaggio arriverà a %1$s quando avrà finito</string>
 </resources>

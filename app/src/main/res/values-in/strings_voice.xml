@@ -130,4 +130,5 @@
     <string name="voice_screen_on">agen bisa melihat dan memakai layar</string>
     <string name="voice_screen_off">agen tidak bisa melihat layar</string>
     <string name="voice_screen_why">android hanya mengizinkan agen melihat layar lewat layanan aksesibilitas. aktifkan milik omalauncher di daftar yang terbuka: agen lalu membaca layar, dan mengetuk serta mengetik hanya di aplikasi yang kamu izinkan. layanan yang sama mengunci layar saat ketuk dua kali</string>
+    <string name="voice_message_waits">pesanmu dikirim ke %1$s setelah ini selesai</string>
 </resources>

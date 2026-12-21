@@ -173,4 +173,6 @@
     <string name="voice_screen_on">the agent can see and use the screen</string>
     <string name="voice_screen_off">the agent can\'t see the screen</string>
     <string name="voice_screen_why">android lets an agent see the screen only through an accessibility service. turn on omalauncher\'s in the list that opens: the agent then reads the screen, and taps and types only in apps you allow. the same service locks the screen on double tap</string>
+    <!-- Under the steps while a message sent mid-task waits; %1$s is the agent, like Claude Code. -->
+    <string name="voice_message_waits">your message goes to %1$s when this is done</string>
 </resources>

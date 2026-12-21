@@ -365,7 +365,7 @@ fun VoiceScreen(
 
             if (ready) {
                 Column(Modifier.fillMaxWidth().onSizeChanged { bottomHeight = it.height }) {
-                    if (session.busy && session.approvals.isEmpty()) StepsStrip(session, showSteps, yellow) { showSteps = !showSteps }
+                    if (session.busy && session.approvals.isEmpty()) StepsStrip(session, agentName, showSteps, yellow) { showSteps = !showSteps }
                     val trouble = session.notice ?: speech.error
                     val silent = if (!typing) speaker.problem else null
                     (trouble ?: silent)?.let { BasicText(it, Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp), style = Mono.copy(color = if (trouble != null) Palette.red else Palette.muted, fontSize = TextSize.Small)) }
@@ -532,6 +532,7 @@ private fun VoiceStatus(
 @Composable
 private fun StepsStrip(
     session: VoiceSession,
+    agentName: String,
     showSteps: Boolean,
     yellow: Color,
     onToggle: () -> Unit,
@@ -546,6 +547,7 @@ private fun StepsStrip(
             BasicText(steps.lastOrNull()?.trim() ?: stringResource(R.string.voice_thinking), Modifier.weight(1f), style = Mono.copy(color = Palette.foreground, fontSize = TextSize.Small), maxLines = 1, overflow = TextOverflow.Ellipsis)
             if (steps.size > 1) BasicText(pluralStringResource(R.plurals.voice_steps, steps.size, steps.size), style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small))
         }
+        if (session.messageWaits) BasicText(stringResource(R.string.voice_message_waits, agentName), style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small))
     }
 }
 

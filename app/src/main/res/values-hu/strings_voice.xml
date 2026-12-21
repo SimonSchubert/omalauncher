@@ -131,4 +131,5 @@
     <string name="voice_screen_on">az ügynök látja és használhatja a képernyőt</string>
     <string name="voice_screen_off">az ügynök nem látja a képernyőt</string>
     <string name="voice_screen_why">az android csak kisegítő szolgáltatáson keresztül engedi, hogy egy ügynök lássa a képernyőt. kapcsolja be az omalauncherét a megnyíló listában: az ügynök ezután olvassa a képernyőt, és csak az engedélyezett appokban koppint és gépel. ugyanez a szolgáltatás dupla koppintásra lezárja a képernyőt</string>
+    <string name="voice_message_waits">az üzeneted akkor jut el ide: %1$s, ha ez kész</string>
 </resources>

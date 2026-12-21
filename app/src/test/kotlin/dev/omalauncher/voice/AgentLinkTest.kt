@@ -105,6 +105,73 @@ class AgentLinkTest {
         assertEquals("and again", written.last().getJSONObject("params").getJSONArray("prompt").getJSONObject(0).getString("text"))
     }
 
+    private fun grokAtWork(): AcpLink {
+        val link = VOICE_LINKS.getValue("grok")(write) as AcpLink
+        link.open(null)
+        link.read("""{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":1}}""")
+        link.read("""{"jsonrpc":"2.0","id":2,"result":{"sessionId":"g1"}}""")
+        link.prompt("play it")
+        link.prompt("what's going on?")
+        assertEquals("_x.ai/interject", written.last().getString("method"))
+        assertEquals("what's going on?", written.last().getJSONObject("params").getString("text"))
+        return link
+    }
+
+    private fun lastPrompt() = written.last { it.optString("method") == "session/prompt" }.getJSONObject("params").getJSONArray("prompt").getJSONObject(0).getString("text")
+
+    @Test fun grokTakesAMessageIntoTheRunningTask() {
+        val link = grokAtWork()
+        assertEquals(listOf(LinkEvent.Folded), link.read("""{"jsonrpc":"2.0","id":4,"result":{"result":{"status":"queued"}}}"""))
+        assertEquals(listOf(LinkEvent.Done()), link.read("""{"jsonrpc":"2.0","id":3,"result":{"stopReason":"end_turn"}}"""))
+        link.prompt("next")
+        assertEquals("next", lastPrompt())
+    }
+
+    @Test fun grokWithoutInterjectGetsTheMessageAfterTheTask() {
+        val link = grokAtWork()
+        assertTrue(link.read("""{"jsonrpc":"2.0","id":4,"error":{"code":-32601,"message":"Method not found"}}""").isEmpty())
+        assertTrue(lastPrompt().endsWith("play it"))
+        link.read("""{"jsonrpc":"2.0","id":3,"result":{"stopReason":"end_turn"}}""")
+        assertEquals("what's going on?", lastPrompt())
+    }
+
+    @Test fun grokAnswersAMessageThatCameAsTheTaskEnded() {
+        val link = grokAtWork()
+        assertEquals(listOf(LinkEvent.Done()), link.read("""{"jsonrpc":"2.0","id":3,"result":{"stopReason":"end_turn"}}"""))
+        assertTrue(link.read("""{"jsonrpc":"2.0","id":4,"result":{"result":{"status":"queued"}}}""").isEmpty())
+        fun ended(prompt: String) = link.read("""{"jsonrpc":"2.0","method":"_x.ai/session_notification","params":{"sessionId":"g1","update":{"sessionUpdate":"turn_completed","prompt_id":"$prompt","stop_reason":"end_turn"}}}""")
+        assertTrue(ended("6033476a").isEmpty())
+        assertEquals(listOf(LinkEvent.Done()), ended("interject-fallback-01a2"))
+        assertTrue(ended("interject-fallback-01a2").isEmpty())
+    }
+
+    @Test fun grokStoppedTakesTheNextMessageAsANewPrompt() {
+        val link = grokAtWork()
+        link.cancel()
+        assertTrue("a stopped message isn't sent again", link.read("""{"jsonrpc":"2.0","id":4,"error":{"code":-32601,"message":"Method not found"}}""").isEmpty())
+        link.prompt("something else")
+        assertEquals("Grok drops what's put into a stopped turn", "session/cancel", written.last().getString("method"))
+        assertEquals(listOf(LinkEvent.Done(cancelled = true)), link.read("""{"jsonrpc":"2.0","id":3,"result":{"stopReason":"cancelled"}}"""))
+        assertEquals("something else", lastPrompt())
+    }
+
+    @Test fun grokStepsSayWhatTheyDo() {
+        fun step(
+            name: String,
+            kind: String,
+            input: String,
+        ) = AcpLink(write, "grok agent stdio")
+            .read("""{"jsonrpc":"2.0","method":"session/update","params":{"sessionId":"g1","update":{"sessionUpdate":"tool_call","toolCallId":"c1","title":"$name","rawInput":$input,"_meta":{"x.ai/tool":{"version":1,"name":"$name","kind":"$kind"}}}}}""")
+            .last()
+        assertEquals(LinkEvent.Step(Act(Act.Verb.Run, "List widgets")), step("run_terminal_command", "execute", """{"command":"ls w","description":"List widgets"}"""))
+        assertEquals(LinkEvent.Step(Act(Act.Verb.Run, "ls w")), step("run_terminal_command", "execute", """{"command":"ls w"}"""))
+        assertEquals(LinkEvent.Step(Act(Act.Verb.Read, "a.owl")), step("read_file", "read", """{"target_file":"/root/w/a.owl"}"""))
+        assertEquals(LinkEvent.Step(Act(Act.Verb.Read, "p.png"), listOf("/root/w/p.png")), step("read_file", "read", """{"target_file":"w/p.png"}"""))
+        assertEquals(LinkEvent.Step(Act(Act.Verb.Read, "w")), step("list_dir", "list", """{"target_directory":"/root/w"}"""))
+        assertEquals(LinkEvent.Step(Act(Act.Verb.Search, "tower")), step("grep", "search", """{"pattern":"tower"}"""))
+        assertEquals(LinkEvent.Step(Act(Act.Verb.Tool, "todo_write")), step("todo_write", "other", "{}"))
+    }
+
     @Test fun thinkingIsWork() {
         assertEquals(
             listOf(LinkEvent.Thinking),

@@ -131,4 +131,5 @@
     <string name="voice_screen_on">der agent kann den bildschirm sehen und nutzen</string>
     <string name="voice_screen_off">der agent sieht den bildschirm nicht</string>
     <string name="voice_screen_why">android lässt einen agenten den bildschirm nur über eine bedienungshilfe sehen. schalte die von omalauncher in der liste ein, die sich öffnet: dann liest der agent den bildschirm und tippt und schreibt nur in apps, die du erlaubst. dieselbe bedienungshilfe sperrt den bildschirm beim doppeltippen</string>
+    <string name="voice_message_waits">deine nachricht geht an %1$s, sobald das hier fertig ist</string>
 </resources>

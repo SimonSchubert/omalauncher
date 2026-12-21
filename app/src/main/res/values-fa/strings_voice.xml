@@ -173,4 +173,5 @@
     <string name="voice_screen_on">عامل می‌تواند صفحه را ببیند و از آن استفاده کند</string>
     <string name="voice_screen_off">عامل صفحه را نمی‌بیند</string>
     <string name="voice_screen_why">android فقط از طریق سرویس دسترس‌پذیری به عامل اجازه دیدن صفحه را می‌دهد. سرویس omalauncher را در فهرستی که باز می‌شود روشن کنید: آن‌وقت عامل صفحه را می‌خواند و فقط در برنامه‌هایی که اجازه بدهید ضربه می‌زند و تایپ می‌کند. همین سرویس با دو ضربه صفحه را قفل می‌کند</string>
+    <string name="voice_message_waits">پیامت پس از پایان این کار به %1$s می‌رسد</string>
 </resources>

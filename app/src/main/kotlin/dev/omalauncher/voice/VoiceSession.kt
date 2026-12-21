@@ -200,6 +200,8 @@ class VoiceSession(
         private set
     val busy get() = turns > 0
 
+    val messageWaits get() = turns > 1 && link?.foldsPrompts == false
+
     var approveAll by mutableStateOf(false)
         private set
 
@@ -844,6 +846,7 @@ class VoiceSession(
                         scheduleIdleStop()
                     }
                 }
+                LinkEvent.Folded -> turns = (turns - 1).coerceAtLeast(0)
                 is LinkEvent.Retrying -> notice = str(R.string.voice_retrying, e.error)
                 is LinkEvent.Failed -> {
                     val wasBusy = busy

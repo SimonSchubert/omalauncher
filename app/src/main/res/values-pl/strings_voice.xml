@@ -175,4 +175,5 @@
     <string name="voice_screen_on">agent widzi ekran i może go używać</string>
     <string name="voice_screen_off">agent nie widzi ekranu</string>
     <string name="voice_screen_why">android pozwala agentowi widzieć ekran tylko przez usługę ułatwień dostępu. włącz usługę omalaunchera na liście, która się otworzy: agent będzie wtedy czytać ekran, a stukać i pisać tylko w aplikacjach, na które pozwolisz. ta sama usługa blokuje ekran podwójnym stuknięciem</string>
+    <string name="voice_message_waits">twoja wiadomość trafi do %1$s, gdy to się skończy</string>
 </resources>
