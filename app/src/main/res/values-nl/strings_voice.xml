@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="voice_listening">luistert · tik om te sturen</string>
+    <string name="voice_listening">luistert · tik om te versturen</string>
     <string name="voice_listening_working">luistert · nog bezig</string>
     <string name="voice_listening_preparing">wordt klaargemaakt · je kunt al praten</string>
     <string name="voice_starting">starten</string>
@@ -24,7 +24,7 @@
     </plurals>
     <string name="voice_message">bericht aan %1$s</string>
     <string name="voice_answer_hint">ja, nee, of wat het anders moet doen</string>
-    <string name="voice_send">sturen</string>
+    <string name="voice_send">versturen</string>
     <string name="voice_erase">wissen wat je zei</string>
     <string name="voice_stop">stoppen</string>
     <string name="voice_wants">%1$s wil %2$s</string>
@@ -61,7 +61,7 @@
     <string name="voice_the_agent">de agent</string>
     <string name="voice_note_allow_all">alles toestaan waar %1$s om vraagt</string>
     <string name="voice_note_ask_again">weer vragen voor elke actie</string>
-    <string name="voice_note_task_stopped">de laatste taak is gestopt; zeg ga verder om hem op te pakken</string>
+    <string name="voice_note_task_stopped">de laatste taak is gestopt; zeg \"ga verder\" om hem op te pakken</string>
     <string name="voice_note_cant_continue">kan het laatste gesprek niet voortzetten; dit is een nieuw gesprek</string>
     <string name="voice_cant_start">kan %1$s niet starten: %2$s</string>
     <string name="voice_restarted">%1$s is gestopt en opnieuw gestart; vraag het nog een keer</string>
@@ -104,7 +104,7 @@
     <string name="voice_supertonic_language">Supertonic kent geen %1$s: tekst-naar-spraak van de telefoon leest in plaats daarvan voor.</string>
     <string name="voice_female">vrouw %1$d</string>
     <string name="voice_male">man %1$d</string>
-    <string name="voice_send_after">sturen na een pauze</string>
+    <string name="voice_send_after">versturen na een pauze</string>
     <string name="voice_send_after_off">uit</string>
     <string name="voice_seconds">%1$d s</string>
     <string name="voice_needs_answer">wacht op je antwoord · %1$s</string>

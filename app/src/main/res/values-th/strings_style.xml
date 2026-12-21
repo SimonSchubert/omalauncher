@@ -28,7 +28,7 @@
     <string name="style_pages_auto">อัตโนมัติ</string>
     <string name="style_cover_screen">หน้าจอด้านนอก</string>
     <string name="style_cover_upright">แนวตั้ง</string>
-    <string name="style_cover_turned">หมุน</string>
+    <string name="style_cover_turned">แนวนอน</string>
     <string name="style_unfolded">เมื่อกางออก</string>
     <string name="style_unfolded_own">หน้าจอหลักแยก</string>
     <string name="style_unfolded_pages">หน้า</string>
@@ -48,7 +48,7 @@
     <string name="style_bars_background">พื้นหลัง</string>
     <string name="style_font">แบบอักษร</string>
     <string name="style_system_font">ค่าเริ่มต้นของระบบ</string>
-    <string name="style_text">ข้อความ</string>
+    <string name="style_text">ขนาดข้อความ</string>
     <string name="style_text_smaller">เล็กลง</string>
     <string name="style_text_default">ค่าเริ่มต้น</string>
     <string name="style_text_larger">ใหญ่ขึ้น</string>
@@ -141,7 +141,7 @@
     <string name="gestures_lock_restricted">หาก android แจ้งว่าเป็นการตั้งค่าที่จำกัด: ข้อมูลแอป › ⋮ › อนุญาตการตั้งค่าที่จำกัด แล้วเปิดใช้</string>
     <string name="gestures_hint">แผงคือไฟล์ owl รวมถึงลิ้นชักแอปด้วย: แก้ไขได้เหมือนวิดเจ็ต หรือสร้างใหม่ด้วยเอเจนต์จากเมนูของหน้าจอหลัก แม้ไม่ได้ตั้งอะไรไว้ที่การปัดขึ้น การแตะแถบก็ยังเปิดลิ้นชักได้</string>
     <string name="gestures_stock_drawer">ลิ้นชักแบบเดิม</string>
-    <string name="gestures_drawer_shows">ลิ้นชักจะแสดง %1$s</string>
+    <string name="gestures_drawer_shows">ลิ้นชัก: %1$s</string>
     <string name="gestures_swipe_down_nothing">การปัดลงจะไม่เปิดอะไร</string>
     <string name="gestures_double_tap_nothing">การแตะสองครั้งจะไม่ทำอะไร</string>
     <string name="gestures_until_fixed">%1$s จนกว่าจะแก้ไข: %2$s</string>
@@ -171,7 +171,7 @@
     <string name="style_wallpaper_like_home">เหมือนหน้าจอหลัก</string>
     <string name="style_wallpaper_image">รูปภาพ</string>
     <string name="style_wallpaper_lock_use">แสดงบนหน้าจอล็อก</string>
-    <string name="style_launcher_icons">ไอคอนลันเชอร์</string>
+    <string name="style_launcher_icons">ไอคอนลอนเชอร์</string>
     <string name="style_icons_smooth">เรียบ</string>
     <string name="style_icons_pixel">พิกเซล</string>
     <string name="style_wallpaper_store">เพิ่มเติมในร้าน</string>

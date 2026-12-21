@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="voice_listening">正在听 · 轻点发送</string>
+    <string name="voice_listening">正在听 · 点按发送</string>
     <string name="voice_listening_working">正在听 · 仍在工作</string>
     <string name="voice_listening_preparing">准备中 · 可以开始说了</string>
     <string name="voice_starting">正在启动</string>
@@ -11,11 +11,11 @@
     <string name="voice_allow_all">全部允许</string>
     <string name="voice_new">新对话</string>
     <string name="voice_resume">继续上次</string>
-    <string name="voice_no_speech">语音需要语音识别，但这部手机没有。请安装一个，例如 Google 的语音识别和合成，并在 Android 的语音输入设置中选择它。或者改为打字。</string>
+    <string name="voice_no_speech">“语音”需要语音识别，但这部手机没有。请安装一个，例如 Google 的语音识别和合成，并在 Android 的语音输入设置中选择它。或者改为打字。</string>
     <string name="voice_input_settings">语音输入</string>
     <string name="voice_type">打字</string>
-    <string name="voice_no_agent">语音可与 Linux 中的编程智能体对话。安装一个即可开始。</string>
-    <string name="voice_agents">代理</string>
+    <string name="voice_no_agent">“语音”可与 Linux 中的编程智能体对话。安装一个即可开始。</string>
+    <string name="voice_agents">智能体</string>
     <string name="voice_log_in">登录</string>
     <string name="voice_thinking">思考中</string>
     <plurals name="voice_steps">
@@ -30,8 +30,8 @@
     <string name="voice_allow">允许</string>
     <string name="voice_always">始终允许</string>
     <string name="voice_deny">拒绝</string>
-    <string name="voice_or_type">或输入 是、不，或者改做什么</string>
-    <string name="voice_or_say">或点按圆圈说 是、不，或者改做什么</string>
+    <string name="voice_or_type">或输入“是”“不”，或者改做什么</string>
+    <string name="voice_or_say">或点按圆圈，说“是”“不”，或者改做什么</string>
     <string name="voice_tap_close">点按关闭</string>
     <string name="voice_step_run">运行：%1$s</string>
     <string name="voice_step_read">读取 %1$s</string>
@@ -79,7 +79,7 @@
     <string name="voice_online">在线</string>
     <string name="voice_speed">语速</string>
     <string name="voice_tts_settings">文字转语音设置</string>
-    <string name="voice_no_voice">这部手机还没有 %1$s 的语音：请在文字转语音设置中下载一个。</string>
+    <string name="voice_no_voice">这部手机还没有%1$s的语音：请在文字转语音设置中下载一个。</string>
     <string name="voice_sample">回复听起来会是这样。</string>
     <string name="voice_recognition">语音识别</string>
     <string name="voice_recognition_phone">手机自带的</string>
@@ -121,7 +121,7 @@
     <string name="voice_attach_failed">无法附加这张图片</string>
     <string name="voice_detach">移除</string>
     <string name="screen_ask_title">允许智能体使用 %1$s？</string>
-    <string name="screen_ask_detail">它想在那里点按和输入。允许有效 10 分钟，始终则一直有效，直到你在设置中关闭</string>
+    <string name="screen_ask_detail">它想在那里点按和输入。“允许”有效 10 分钟，“始终允许”一直有效，直到你在设置中关闭</string>
     <string name="screen_ask_no">不允许</string>
     <string name="screen_ask_allow">允许</string>
     <string name="screen_ask_always">始终允许</string>

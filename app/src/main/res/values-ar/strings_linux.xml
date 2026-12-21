@@ -262,7 +262,7 @@
     <string name="link_unreadable">تعذرت قراءة هذا الرمز. اعرض رمزا جديدا: في omarchy انقر omalauncher في الشريط، ثم devices، ثم connect a device.</string>
     <string name="link_needs_linux">توصيل جهاز يحتاج إلى linux: ثبّته من الإعدادات ثم امسح الرمز مجددا.</string>
     <string name="link_computers_title">الأجهزة المتصلة</string>
-    <string name="link_computers_none">لا شيء · وصّل جهازا من omarchy</string>
+    <string name="link_computers_none">لا أجهزة · وصّل جهازا من omarchy</string>
     <string name="link_computers_listening">متاح على الشبكة · المنفذ %1$d</string>
     <string name="link_computers_waiting">غير متاح بعد · يشغّله linux</string>
     <string name="link_unlink">قطع الاتصال</string>

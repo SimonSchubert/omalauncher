@@ -22,7 +22,7 @@
     <string name="home_drop_here">hier ablegen</string>
     <string name="home_drop_face_only">hierhin passt nur ein vollbild-widget</string>
     <!-- The cue over a locked home screen. -->
-    <string name="home_lock_locked">Bildschirm gesperrt</string>
+    <string name="home_lock_locked">bildschirm gesperrt</string>
     <string name="home_lock_unlock">entsperren</string>
 
     <plurals name="home_file_problems">
@@ -74,5 +74,5 @@
     <string name="home_news_seconds">sek</string>
     <string name="home_clear_text">leeren</string>
     <string name="home_create_wallpaper">hintergrund</string>
-    <string name="home_back_to_voice">zurück zur sprache</string>
+    <string name="home_back_to_voice">zurück zum sprechen</string>
 </resources>

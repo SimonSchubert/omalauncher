@@ -206,7 +206,7 @@
     <string name="store_pick_wallpaper">ne okuduğunu görmek için hareketli bir duvar kâğıdı seç</string>
     <string name="store_wallpapers_title">duvar kâğıdı mağazası</string>
     <string name="store_chip_wallpapers">duvar kâğıtları</string>
-    <string name="store_wallpaper_place_title">%1$s nerede gösterilsin</string>
+    <string name="store_wallpaper_place_title">%1$s nerede gösterilsin?</string>
     <string name="store_wallpaper_both">ana ekran + kilit ekranı</string>
     <string name="store_wallpaper_on">✓ gösterildiği yer: %1$s</string>
     <string name="store_wallpaper_pick">ekran seç</string>

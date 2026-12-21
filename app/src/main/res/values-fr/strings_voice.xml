@@ -81,7 +81,7 @@
     <string name="voice_online">en ligne</string>
     <string name="voice_speed">vitesse</string>
     <string name="voice_tts_settings">paramètres de synthèse vocale</string>
-    <string name="voice_no_voice">Pas encore de voix pour %1$s sur ce téléphone : télécharges-en une dans les paramètres de synthèse vocale.</string>
+    <string name="voice_no_voice">Pas encore de voix pour cette langue (%1$s) sur ce téléphone : télécharges-en une dans les paramètres de synthèse vocale.</string>
     <string name="voice_sample">Voilà comment sonneront les réponses.</string>
     <string name="voice_recognition">reconnaissance vocale</string>
     <string name="voice_recognition_phone">celle du téléphone</string>
@@ -116,14 +116,14 @@
     <string name="voice_or_type_answer">ou écris ta propre réponse</string>
     <string name="voice_or_say_answer">ou touche l’orbe et dis ta réponse</string>
     <string name="voice_say_choices">Choix : %1$s.</string>
-    <string name="voice_note_edit">modification de %1$s · dis ce qu\'il faut changer</string>
+    <string name="voice_note_edit">modification de %1$s · dis ce qu’il faut changer</string>
     <string name="voice_attach">joindre une image ou le presse-papiers</string>
     <string name="voice_attach_picture">une image</string>
     <string name="voice_attach_paste">coller</string>
     <string name="voice_attach_failed">impossible de joindre cette image</string>
     <string name="voice_detach">retirer</string>
     <string name="screen_ask_title">laisser un agent utiliser %1$s ?</string>
-    <string name="screen_ask_detail">il veut toucher et écrire dans cette app. autoriser dure 10 minutes, toujours jusqu’à ce que vous le désactiviez dans les réglages</string>
+    <string name="screen_ask_detail">il veut toucher et écrire dans cette appli. « autoriser » dure 10 minutes, « toujours » jusqu’à ce que tu le désactives dans les paramètres</string>
     <string name="screen_ask_no">non</string>
     <string name="screen_ask_allow">autoriser</string>
     <string name="screen_ask_always">toujours</string>
@@ -131,6 +131,6 @@
     <string name="voice_screen">écran</string>
     <string name="voice_screen_on">l’agent peut voir et utiliser l’écran</string>
     <string name="voice_screen_off">l’agent ne voit pas l’écran</string>
-    <string name="voice_screen_why">android ne laisse un agent voir l\'écran que via un service d\'accessibilité. active celui d\'omalauncher dans la liste qui s\'ouvre : l\'agent lit alors l\'écran, et touche et écrit seulement dans les apps que tu autorises. le même service verrouille l\'écran en appuyant deux fois</string>
+    <string name="voice_screen_why">android ne laisse un agent voir l’écran que via un service d’accessibilité. active celui d’omalauncher dans la liste qui s’ouvre : l’agent lit alors l’écran, et touche et écrit seulement dans les applis que tu autorises. le même service verrouille l’écran au double appui</string>
     <string name="voice_message_waits">ton message sera transmis à %1$s une fois ceci terminé</string>
 </resources>

@@ -79,7 +79,7 @@
     <!-- Notes in the conversation, lower case. -->
     <string name="voice_note_allow_all">cho phép mọi thứ %1$s yêu cầu</string>
     <string name="voice_note_ask_again">lại hỏi trước mỗi hành động</string>
-    <string name="voice_note_task_stopped">tác vụ trước đã bị dừng; nói tiếp tục để làm tiếp</string>
+    <string name="voice_note_task_stopped">tác vụ trước đã bị dừng; nói \"tiếp tục\" để làm tiếp</string>
     <string name="voice_note_cant_continue">không tiếp tục được cuộc trò chuyện trước; đây là cuộc trò chuyện mới</string>
     <string name="voice_cant_start">không khởi động được %1$s: %2$s</string>
     <string name="voice_restarted">%1$s đã dừng và được khởi động lại; hãy hỏi lại</string>
@@ -151,20 +151,20 @@
     <string name="voice_say_choices">Các lựa chọn: %1$s.</string>
     <!-- In the conversation when Voice was opened to change a widget or app; %1$s is its name. -->
     <string name="voice_note_edit">đang chỉnh sửa %1$s · nói cần thay đổi gì</string>
-    <string name="voice_attach">đính kèm ảnh hoặc bộ nhớ tạm</string>
+    <string name="voice_attach">đính kèm ảnh hoặc bảng nhớ tạm</string>
     <string name="voice_attach_picture">một ảnh</string>
     <string name="voice_attach_paste">dán</string>
     <string name="voice_attach_failed">không đính kèm được ảnh đó</string>
     <string name="voice_detach">bỏ</string>
-    <string name="screen_ask_title">cho một agent dùng %1$s?</string>
-    <string name="screen_ask_detail">nó muốn chạm và gõ ở đó. cho phép kéo dài 10 phút, luôn luôn cho đến khi bạn tắt trong cài đặt</string>
+    <string name="screen_ask_title">cho một tác nhân dùng %1$s?</string>
+    <string name="screen_ask_detail">nó muốn chạm và gõ ở đó. \"cho phép\" có hiệu lực 10 phút, \"luôn luôn\" có hiệu lực đến khi bạn tắt trong cài đặt</string>
     <string name="screen_ask_no">không</string>
     <string name="screen_ask_allow">cho phép</string>
     <string name="screen_ask_always">luôn luôn</string>
     <string name="voice_home_bubble">bong bóng trên màn hình chính</string>
     <string name="voice_screen">màn hình</string>
-    <string name="voice_screen_on">agent có thể xem và dùng màn hình</string>
-    <string name="voice_screen_off">agent không xem được màn hình</string>
-    <string name="voice_screen_why">android chỉ cho agent xem màn hình qua một dịch vụ hỗ trợ tiếp cận. hãy bật dịch vụ của omalauncher trong danh sách vừa mở: agent sẽ đọc màn hình, và chỉ chạm, gõ trong các ứng dụng bạn cho phép. cùng dịch vụ đó khóa màn hình khi chạm hai lần</string>
+    <string name="voice_screen_on">tác nhân có thể xem và dùng màn hình</string>
+    <string name="voice_screen_off">tác nhân không xem được màn hình</string>
+    <string name="voice_screen_why">android chỉ cho tác nhân xem màn hình qua một dịch vụ hỗ trợ tiếp cận. hãy bật dịch vụ của omalauncher trong danh sách sẽ mở ra: tác nhân sẽ đọc màn hình, và chỉ chạm, gõ trong các ứng dụng bạn cho phép. dịch vụ đó cũng khóa màn hình khi chạm hai lần</string>
     <string name="voice_message_waits">tin nhắn của bạn sẽ đến %1$s khi việc này xong</string>
 </resources>

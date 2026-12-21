@@ -242,7 +242,7 @@
     <!-- Linking a computer (ui/settings/LinkComputer.kt, linux/ComputerLink.kt). -->
     <string name="link_title">اتصال دستگاه</string>
     <string name="link_ask">⁨%1$s⁩ می‌خواهد به این دستگاه وصل شود</string>
-    <string name="link_what">پس از اتصال می‌تواند ابزارک‌های شما را فهرست، اضافه، تغییر و حذف کند و آن‌ها، مقدارهایشان، پوسته و پس‌زمینه را از راه شبکه همگام نگه دارد، تا وقتی linux در حال اجراست. به هیچ چیز دیگری در این دستگاه دست نمی‌زند.</string>
+    <string name="link_what">پس از اتصال می‌تواند ابزارک‌های شما را ببیند، اضافه کند، تغییر دهد و حذف کند و آن‌ها، مقدارهایشان، پوسته و پس‌زمینه را از راه شبکه همگام نگه دارد، تا وقتی linux در حال اجراست. به هیچ چیز دیگری در این دستگاه دست نمی‌زند.</string>
     <string name="link_compare">فقط اگر ⁨%1$s⁩ همین کد را نشان می‌دهد وصلش کنید:</string>
     <string name="link_confirm">اتصال</string>
     <string name="link_done">وصل شد. تا وقتی هر دو در یک شبکه باشند، ⁨%1$s⁩ این دستگاه را در چند ثانیه پیدا می‌کند.</string>
@@ -282,12 +282,12 @@
     <string name="link_paused">مکث شده. تا ادامه ندهید، هیچ دستگاهی به این دستگاه نمی‌رسد و این دستگاه هم از هیچ‌کدام پیروی نمی‌کند.</string>
     <string name="link_activity">فعالیت</string>
     <string name="link_activity_none">هنوز چیزی نیست</string>
-    <string name="linux_app_removes_package">بستهٔ ⁨%1$s⁩ و هر چه فقط برای آن لازم بود حذف می‌شود.</string>
+    <string name="linux_app_removes_package">بسته ⁨%1$s⁩ و هر چه فقط برای آن لازم بود حذف می‌شود.</string>
     <string name="linux_app_deletes_file">⁨%1$s⁩ حذف می‌شود.</string>
     <string name="linux_app_uninstall_failed">نصب ⁨%1$s⁩ حذف نشد</string>
     <string name="licenses_use_digital_eye">پس‌زمینه متحرک از daniil43ru</string>
     <string name="licenses_use_jetbrains_mono">رقم‌های پس‌زمینه digital eye</string>
     <string name="packages_missing">نصب‌نشده (%1$d)</string>
-    <string name="packages_missing_about">از درون‌ریزی شما یا مورد نیاز ویجت‌هایتان.</string>
+    <string name="packages_missing_about">از درون‌ریزی شما یا مورد نیاز ابزارک‌هایتان.</string>
     <string name="packages_missing_forget">فراموش کردن فهرست</string>
 </resources>

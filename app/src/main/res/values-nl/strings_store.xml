@@ -21,7 +21,7 @@
     <string name="store_kind_strips">app-balken</string>
     <string name="store_kind_strip">app-balk</string>
     <string name="store_pick_strip">kies een app-balk om te zien wat die installeert en uitvoert</string>
-    <string name="store_search">%1$d %2$s zoeken</string>
+    <string name="store_search">zoeken in %1$d %2$s</string>
     <string name="store_tab_all">alle</string>
     <string name="store_tab_new">nieuw</string>
     <string name="store_tab_installed">geïnstalleerd</string>
@@ -94,14 +94,14 @@
     <string name="store_load_failed">kan de winkel niet laden: %1$s</string>
     <string name="store_download_mismatch">de download komt niet overeen met de gecontroleerde versie; probeer het later opnieuw</string>
     <string name="store_install_failed">installeren mislukt: %1$s</string>
-    <string name="store_shared_title">%1$s gedeeld</string>
+    <string name="store_shared_title">gedeeld: %1$s</string>
     <string name="store_shared_fetching">ophalen van %1$s…</string>
     <string name="store_shared_unreadable">het is niet leesbaar</string>
     <string name="store_shared_not_widget">Deze link bevat geen widget: %1$s.</string>
     <string name="store_shared_unnamed_app">een app</string>
     <string name="store_shared_unnamed_widget">een widget</string>
     <string name="store_shared_info">met je gedeeld%1$s · %2$.1f KB</string>
-    <string name="store_shared_warning">Voeg het alleen toe als je de afzender vertrouwt. Het voert de opdrachten hieronder uit in Arch, als jou, met je bestanden en het netwerk.</string>
+    <string name="store_shared_warning">Voeg het alleen toe als je de afzender vertrouwt. Het voert de opdrachten hieronder in Arch uit met jouw rechten, en kan bij je bestanden en het netwerk.</string>
     <string name="store_shared_needs_newer">nieuwere launcher nodig (owl %1$d); update de launcher om dit toe te voegen</string>
     <string name="store_shared_replace">eerder gedeelde %1$s vervangen</string>
     <string name="store_add_to_drawer">toevoegen aan app-lade</string>
@@ -153,12 +153,12 @@
     <string name="store_add">toevoegen</string>
     <string name="store_theme_title">community-thema\'s</string>
     <plurals name="store_theme_search">
-        <item quantity="one">%1$d thema zoeken</item>
-        <item quantity="other">%1$d thema\'s zoeken</item>
+        <item quantity="one">zoeken in %1$d thema</item>
+        <item quantity="other">zoeken in %1$d thema\'s</item>
     </plurals>
     <string name="store_theme_header">gemaakt door de community, vermeld op omarchy.org/themes · geïnstalleerd vanaf GitHub</string>
     <string name="store_theme_sort">sorteren</string>
-    <string name="store_theme_sort_listed">vermeld</string>
+    <string name="store_theme_sort_listed">zoals vermeld</string>
     <string name="store_theme_sort_newest">nieuwste</string>
     <string name="store_theme_sort_rating">beoordeling</string>
     <string name="store_theme_in_use">✓ in gebruik</string>
@@ -196,7 +196,7 @@
     <string name="store_wallpaper_on">✓ te zien op: %1$s</string>
     <string name="store_wallpaper_pick">kies een scherm</string>
     <string name="store_added_wallpaper">✓ in de achtergrondinstellingen</string>
-    <string name="store_goes_with">hoort bij</string>
+    <string name="store_goes_with">past bij</string>
     <string name="store_install_both">beide installeren</string>
     <string name="store_install_all">alle %1$d installeren</string>
     <string name="store_panel_will_open">opent met %1$s</string>

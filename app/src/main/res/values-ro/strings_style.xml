@@ -32,7 +32,7 @@
     <string name="style_unfolded">desfăcut</string>
     <string name="style_unfolded_own">ecran propriu</string>
     <string name="style_unfolded_pages">pagini</string>
-    <string name="style_unfolded_columns">coloane desfăcut</string>
+    <string name="style_unfolded_columns">coloane (desfăcut)</string>
     <string name="style_corners">colțuri</string>
     <string name="style_corners_edge">drepte</string>
     <string name="style_corners_soft">line</string>
@@ -145,14 +145,14 @@
     <string name="gestures_lock_restricted">dacă android spune că e o setare restricționată: informații despre aplicație › ⋮ › permite setările restricționate, apoi activeaz-o</string>
     <string name="gestures_hint">panourile sunt fișiere owl, inclusiv sertarul: editează-le ca pe widgeturi sau creează unul cu agentul tău din meniul ecranului de pornire. dacă glisarea în sus nu deschide nimic, atingerea barei deschide în continuare sertarul</string>
     <string name="gestures_stock_drawer">sertarul standard</string>
-    <string name="gestures_drawer_shows">sertarul arată %1$s</string>
+    <string name="gestures_drawer_shows">sertar: %1$s</string>
     <string name="gestures_swipe_down_nothing">glisarea în jos nu deschide nimic</string>
     <string name="gestures_double_tap_nothing">atingerea dublă nu face nimic</string>
     <string name="gestures_until_fixed">%1$s până la remediere: %2$s</string>
     <string name="gestures_keybar_until_fixed">bara de taste a terminalului e cea standard până la remediere: %1$s</string>
     <string name="gestures_strip_until_fixed">banda cu aplicații recente e cea standard până la remediere: %1$s</string>
     <string name="agents_title">agenți de programare</string>
-    <string name="agents_intro">Instalați la fel ca în Omarchy, majoritatea cu mise. Conectările se deschid în browser; inserează cheile din clipboardul tastaturii.</string>
+    <string name="agents_intro">Se instalează la fel ca în Omarchy, majoritatea cu mise. Conectările se deschid în browser; inserează cheile din clipboardul tastaturii.</string>
     <string name="agents_open">deschide</string>
     <string name="agents_remove">elimină</string>
     <string name="agents_still_running">%1$s încă rulează: închide-l, apoi elimină-l din nou</string>

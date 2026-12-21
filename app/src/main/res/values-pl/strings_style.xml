@@ -24,8 +24,8 @@
     <string name="style_boxed">w ramkach</string>
     <string name="style_icon_only">tylko ikona</string>
     <string name="style_recent_apps">ostatnie aplikacje</string>
-    <string name="style_shown">widoczne</string>
-    <string name="style_hidden">ukryte</string>
+    <string name="style_shown">pokaż</string>
+    <string name="style_hidden">ukryj</string>
     <string name="style_empty_page_left">pusta strona z lewej</string>
     <string name="style_empty_page_right">pusta strona z prawej</string>
     <string name="style_columns">kolumny</string>
@@ -69,7 +69,7 @@
     <string name="style_preview_app">aplikacja</string>
     <string name="style_reset">resetuj</string>
     <!-- Under an option that sets several settings at once, which style.toml set to different values. -->
-    <string name="style_differ_step">różnią się w style.toml; jeden krok ustawia je wszystkie</string>
+    <string name="style_differ_step">różnią się w style.toml; − lub + ustawi wszystkie</string>
     <string name="style_differ">różnią się</string>
     <!-- %1$s is the value from style.toml, like "0.7" or "they differ". -->
     <string name="style_custom">własne: %1$s, ze style.toml</string>
@@ -124,11 +124,11 @@
     <string name="style_wallpaper_use">użyj jako tapety androida + kolorów systemowych</string>
     <string name="style_remove_background_title">usunąć tło?</string>
 
-    <string name="style_terminal_hint">terminale otwierane od teraz · więcej przez pacman, np. ttf-cascadia-code</string>
+    <string name="style_terminal_hint">terminale otwierane od teraz · więcej przez pacmana, np. ttf-cascadia-code</string>
     <string name="style_keyboard_suggestions">podpowiedzi klawiatury</string>
     <string name="style_keyboard_suggestions_hint">podpowiedzi, pisanie gestami i dyktowanie; tekst trafia do terminala po jednym słowie · od następnego otwarcia klawiatury</string>
     <string name="style_keyboard_button">przycisk klawiatury</string>
-    <string name="style_keyboard_button_hint">⌨ w rogu terminali i aplikacji Linux · bez niego dotknij wiersza z kursorem, aby otworzyć klawiaturę</string>
+    <string name="style_keyboard_button_hint">⌨ w rogu terminali i aplikacji Linuksa · bez niego dotknij wiersza z kursorem, aby otworzyć klawiaturę</string>
     <string name="style_terminal_opens_in">otwieraj w</string>
     <string name="style_terminal_built_in_hint">omaterminal: własny terminal Omalaunchera, z klawiaturą telefonu jak w każdej aplikacji · dla terminali otwieranych od teraz</string>
     <!-- %1$s is the terminal's font size in points, like "10.5"; %2$d how many characters fit across the phone in portrait. -->
@@ -184,7 +184,7 @@
     <string name="gestures_lock_on">blokada ekranu jest włączona</string>
     <string name="gestures_lock_off">blokada ekranu jest wyłączona</string>
     <string name="gestures_lock_why">android pozwala launcherowi blokować ekran tylko przez usługę ułatwień dostępu. usługa omalaunchera pozwala też agentom w linuksie używać ekranu. włącz ją na liście, która się otworzy</string>
-    <string name="gestures_lock_restricted">jeśli android mówi, że to ustawienie z ograniczeniami: informacje o aplikacji › ⋮ › zezwól na ustawienia z ograniczeniami, a potem ją włącz</string>
+    <string name="gestures_lock_restricted">jeśli android mówi, że to ustawienie z ograniczonym dostępem: informacje o aplikacji › ⋮ › zezwól na ustawienia z ograniczonym dostępem, a potem ją włącz</string>
     <string name="gestures_hint">panele to pliki owl, w tym szuflada: edytuj je jak widżety albo utwórz nowy z agentem z menu ekranu głównego. gdy przesunięcie w górę nic nie robi, dotknięcie paska i tak otwiera szufladę</string>
     <!-- Home's error banner, for a panel that doesn't compile. -->
     <string name="gestures_stock_drawer">domyślna szuflada</string>

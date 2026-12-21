@@ -11,5 +11,5 @@
     <string name="activity_voice">Głos</string>
     <string name="activity_settings">Ustawienia</string>
     <!-- In Android's notification access settings. -->
-    <string name="notification_listener">Widżety Omalauncher</string>
+    <string name="notification_listener">Widżety Omalaunchera</string>
 </resources>

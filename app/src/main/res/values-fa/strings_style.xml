@@ -128,9 +128,9 @@
     <string name="style_keyboard_suggestions">پیشنهادهای صفحه‌کلید</string>
     <string name="style_keyboard_suggestions_hint">پیشنهادها، تایپ لغزشی و تایپ صوتی؛ متن واژه‌به‌واژه به ترمینال می‌رسد · از دفعه بعد که صفحه‌کلید باز شود</string>
     <string name="style_keyboard_button">دکمه صفحه‌کلید</string>
-    <string name="style_keyboard_button_hint">دکمه ⌨ در گوشه ترمینال‌ها و برنامه‌های Linux · بدون آن، برای باز کردن صفحه‌کلید روی سطر مکان‌نما بزن</string>
+    <string name="style_keyboard_button_hint">دکمه ⌨ در گوشه ترمینال‌ها و برنامه‌های Linux · بدون آن، برای باز کردن صفحه‌کلید روی سطر مکان‌نما ضربه بزنید</string>
     <string name="style_terminal_opens_in">باز شدن در</string>
-    <string name="style_terminal_built_in_hint">omaterminal: ترمینال خود Omalauncher، با صفحه‌کلید گوشی مثل هر برنامه‌ای · برای ترمینال‌هایی که از این پس باز می‌شوند</string>
+    <string name="style_terminal_built_in_hint">\u200fomaterminal: ترمینال خود Omalauncher، با صفحه‌کلید تلفن مثل هر برنامه‌ای · برای ترمینال‌هایی که از این پس باز می‌شوند</string>
     <!-- %1$s is the terminal's font size in points, like "10.5"; %2$d how many characters fit across the phone in portrait. -->
     <plurals name="style_terminal_size">
         <item quantity="one">⁨%1$s pt⁩ · %2$d ستون در حالت عمودی</item>
@@ -179,7 +179,7 @@
     <string name="gestures_lock_settings">تنظیمات</string>
     <string name="gestures_lock_on">قفل صفحه روشن است</string>
     <string name="gestures_lock_off">قفل صفحه خاموش است</string>
-    <string name="gestures_lock_why">android فقط از طریق سرویس دسترس‌پذیری به لانچر اجازه قفل صفحه می‌دهد. سرویس omalauncher به عامل‌های لینوکس هم اجازه می‌دهد از صفحه استفاده کنند. آن را در فهرستی که باز می‌شود روشن کنید</string>
+    <string name="gestures_lock_why">\u200fandroid فقط از طریق سرویس دسترس‌پذیری به لانچر اجازه قفل صفحه می‌دهد. سرویس omalauncher به عامل‌های linux هم اجازه می‌دهد از صفحه استفاده کنند. آن را در فهرستی که باز می‌شود روشن کنید</string>
     <string name="gestures_lock_restricted">اگر android گفت تنظیم محدودشده است: اطلاعات برنامه › ⋮ › اجازه دادن به تنظیمات محدودشده، سپس روشنش کنید</string>
     <string name="gestures_hint">پنل‌ها فایل owl هستند و کشو هم یکی از آن‌هاست: مثل ابزارک ویرایششان کنید، یا از منوی صفحه اصلی با عاملتان یکی بسازید. اگر برای تند کشیدن به بالا «هیچ‌چیز» انتخاب شود، ضربه زدن روی نوار همچنان کشو را باز می‌کند</string>
     <!-- Home's error banner, for a panel that doesn't compile. -->
@@ -211,10 +211,10 @@
     <string name="style_page_turn_flat">تخت</string>
     <string name="style_page_turn_curl">خمیده</string>
     <string name="style_screens_frame">قاب</string>
-    <string name="style_screens_wrap">تمام صفحه</string>
+    <string name="style_screens_wrap">تمام‌صفحه</string>
     <string name="style_screens_inset">با حاشیه</string>
     <string name="style_wallpaper_animated">متحرک</string>
-    <string name="style_wallpaper">کاغذدیواری</string>
+    <string name="style_wallpaper">پس‌زمینه</string>
     <string name="style_wallpaper_lock">صفحه قفل</string>
     <string name="style_wallpaper_like_home">مثل صفحه اصلی</string>
     <string name="style_wallpaper_image">تصویر</string>

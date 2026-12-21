@@ -5,7 +5,7 @@
     <string name="files_no_app">nicio aplicație nu poate deschide %1$s</string>
     <string name="files_leads_to_nothing">nu duce nicăieri</string>
     <string name="files_cant_open">nu se poate deschide %1$s: %2$s</string>
-    <string name="files_selected" tools:ignore="PluralsCandidate">%1$d selectate</string>
+    <string name="files_selected" tools:ignore="PluralsCandidate">selectate: %1$d</string>
     <string name="files_filter_hint">filtrează dosarul</string>
     <string name="files_home">acasă</string>
     <string name="files_place_config">configurare</string>

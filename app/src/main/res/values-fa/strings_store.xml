@@ -80,12 +80,12 @@
     <!-- An entry's page. %1$d is the version of the widget language it needs. -->
     <string name="store_needs_newer_detail">لانچر جدیدتری می‌خواهد (⁨owl %1$d⁩)؛ برای نصبش لانچر را به‌روز کنید</string>
     <string name="store_ai_rating">امتیاز هوش مصنوعی</string>
-    <string name="store_ai_rating_how">این نظر کاربران نیست. هر مدل هوش مصنوعی زیر این مورد را بارها کنار موارد دیگر فروشگاه دید و هر بار انتخاب کرد کدام آراسته‌تر به نظر می‌رسد و کدام را ترجیح می‌دهید به استفاده از آن ادامه دهید. این انتخاب‌ها کل فروشگاه را رتبه‌بندی می‌کنند و ستاره‌ها میانگین امتیازهای آن‌هاست.</string>
+    <string name="store_ai_rating_how">این‌ها نظر کاربران نیست. این مورد بارها کنار موارد دیگر فروشگاه به هر یک از مدل‌های هوش مصنوعی زیر نشان داده شده و هر بار از مدل پرسیده شده کدام آراسته‌تر به نظر می‌رسد و خودش ترجیح می‌دهد به استفاده از کدام ادامه دهد. این انتخاب‌ها کل فروشگاه را رتبه‌بندی می‌کنند و ستاره‌ها میانگین امتیازهای این مدل‌ها هستند.</string>
     <string name="store_ai_rating_close">بستن</string>
-    <string name="store_ai_rating_by">رتبه‌بندی از</string>
+    <string name="store_ai_rating_by">رتبه‌بندی توسط</string>
     <string name="store_rating_claude">Claude</string>
     <string name="store_rating_grok">Grok</string>
-    <string name="store_ai_stars">امتیاز هوش مصنوعی: %1$s از ۵ ستاره</string>
+    <string name="store_ai_stars">امتیاز هوش مصنوعی: %1$s از 5 ستاره</string>
     <string name="store_may_have_changes">شاید تغییرهای شما را داشته باشد و به‌روزرسانی آن‌ها را از بین می‌برد</string>
     <string name="store_you_changed">آن را تغییر داده‌اید و به‌روزرسانی تغییرهایتان را از بین می‌برد</string>
     <!-- %1$s is the installed version, %2$s the new one. -->
@@ -255,8 +255,8 @@
     <string name="store_theme_no_colors">نه colors.toml دارد نه alacritty.toml</string>
     <string name="store_theme_cant_move">پوسته را نمی‌توان سر جایش گذاشت</string>
     <string name="store_panels_title">فروشگاه پنل</string>
-    <string name="store_panel_gesture_title">باز کردن %1$s با</string>
-    <string name="store_panel_instead">به جای %1$s</string>
+    <string name="store_panel_gesture_title">باز کردن ⁨%1$s⁩ با</string>
+    <string name="store_panel_instead">به جای ⁨%1$s⁩</string>
     <string name="store_panel_not_now">فعلاً نه</string>
     <string name="store_panel_on">✓ باز می‌شود با: %1$s</string>
     <string name="store_panel_pick">انتخاب اشاره</string>
@@ -265,7 +265,7 @@
     <string name="store_pick_wallpaper">یک پس‌زمینه متحرک انتخاب کنید تا ببینید چه چیزی می‌خواند</string>
     <string name="store_wallpapers_title">فروشگاه پس‌زمینه</string>
     <string name="store_chip_wallpapers">پس‌زمینه‌ها</string>
-    <string name="store_wallpaper_place_title">نمایش %1$s روی</string>
+    <string name="store_wallpaper_place_title">نمایش ⁨%1$s⁩ روی</string>
     <string name="store_wallpaper_both">صفحه اصلی + صفحه قفل</string>
     <string name="store_wallpaper_on">✓ نمایش روی: %1$s</string>
     <string name="store_wallpaper_pick">انتخاب صفحه</string>

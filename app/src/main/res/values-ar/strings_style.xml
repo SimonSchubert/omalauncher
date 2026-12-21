@@ -23,7 +23,7 @@
     <string name="style_home_apps">تطبيقات الرئيسية</string>
     <string name="style_boxed">بإطار</string>
     <string name="style_icon_only">أيقونة فقط</string>
-    <string name="style_recent_apps">شريط التطبيقات</string>
+    <string name="style_recent_apps">التطبيقات الأخيرة</string>
     <string name="style_shown">إظهار</string>
     <string name="style_hidden">إخفاء</string>
     <string name="style_empty_page_left">صفحة فارغة يسارا</string>
@@ -130,7 +130,7 @@
     <string name="style_keyboard_button">زر لوحة المفاتيح</string>
     <string name="style_keyboard_button_hint">الزر ⌨ في زاوية الطرفيات وتطبيقات Linux · بدونه، انقر على سطر المؤشر لفتح لوحة المفاتيح</string>
     <string name="style_terminal_opens_in">تُفتح في</string>
-    <string name="style_terminal_built_in_hint">omaterminal: طرفية Omalauncher نفسه، بلوحة مفاتيح الهاتف كما في أي تطبيق · للطرفيات التي تُفتح من الآن</string>
+    <string name="style_terminal_built_in_hint">\u200fomaterminal: طرفية Omalauncher نفسه، بلوحة مفاتيح الهاتف كما في أي تطبيق · للطرفيات التي تُفتح من الآن</string>
     <!-- %1$s is the terminal's font size in points, like "10.5"; %2$d how many characters fit across the phone in portrait. -->
     <plurals name="style_terminal_size">
         <item quantity="zero">⁨%1$s pt⁩ · بلا أعمدة في الوضع العمودي</item>
@@ -187,7 +187,7 @@
     <string name="gestures_lock_settings">الإعدادات</string>
     <string name="gestures_lock_on">قفل الشاشة مفعّل</string>
     <string name="gestures_lock_off">قفل الشاشة متوقف</string>
-    <string name="gestures_lock_why">لا يسمح android للمشغّل بقفل الشاشة إلا عبر خدمة إمكانية الوصول. خدمة omalauncher تتيح أيضًا للوكلاء في لينكس استخدام الشاشة. فعّلها في القائمة التي تُفتح</string>
+    <string name="gestures_lock_why">لا يسمح android للمشغّل بقفل الشاشة إلا عبر خدمة إمكانية الوصول. خدمة omalauncher تتيح أيضا للوكلاء في linux استخدام الشاشة. فعّلها في القائمة التي تُفتح</string>
     <string name="gestures_lock_restricted">إذا قال android إنه إعداد مقيّد: معلومات التطبيق › ⋮ › السماح بالإعدادات المقيّدة، ثم فعّلها</string>
     <string name="gestures_hint">اللوحات ملفات owl، ومنها الدرج: عدّلها كما تعدّل الأدوات، أو أنشئ لوحة عبر وكيلك من قائمة الشاشة الرئيسية. إذا لم يُعيَّن شيء للسحب للأعلى، يبقى النقر على شريط الإدخال يفتح الدرج</string>
     <!-- Home's error banner, for a panel that doesn't compile. -->
@@ -195,12 +195,12 @@
     <!-- %1$s is a panel's name, "the stock drawer" or "nothing". -->
     <string name="gestures_drawer_shows">الدرج يعرض: ⁨%1$s⁩</string>
     <string name="gestures_swipe_down_nothing">السحب للأسفل لا يفتح شيئا</string>
-    <string name="gestures_double_tap_nothing">النقر المزدوج لا يفعل شيئًا</string>
+    <string name="gestures_double_tap_nothing">النقر المزدوج لا يفعل شيئا</string>
     <!-- %1$s is what happens meanwhile, like "the drawer shows the stock drawer"; %2$s the widget language's error, in English. -->
     <string name="gestures_until_fixed">\u200f%1$s، إلى أن يُصلح الخطأ: ⁨%2$s⁩</string>
     <!-- %1$s is the widget language's error, in English. -->
     <string name="gestures_keybar_until_fixed">شريط مفاتيح الطرفية هو الأصلي إلى أن يُصلح الخطأ: ⁨%1$s⁩</string>
-    <string name="gestures_strip_until_fixed">شريط التطبيقات هو الأصلي إلى أن يُصلح الخطأ: ⁨%1$s⁩</string>
+    <string name="gestures_strip_until_fixed">شريط التطبيقات الأخيرة هو الأصلي إلى أن يُصلح الخطأ: ⁨%1$s⁩</string>
 
     <!-- Settings › coding agents (ui/AgentsScreen.kt). -->
     <string name="agents_title">وكلاء البرمجة</string>

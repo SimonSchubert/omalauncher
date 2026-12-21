@@ -78,8 +78,10 @@ These are what CI runs (`.github/workflows/ci.yml`), apart from
   (`INLINE_FROM_HIGHER_PLATFORM`). Write a plain method instead.
 - **UI text goes in `res/values/strings_<area>.xml`**, with a translation in
   every `values-*` folder (ar, cs, de, es, fa, fr, hu, in, it, ja, ko, nl, pl, pt, ro, ru, th, tr, uk, vi, zh, and b+zh+Hant for Traditional Chinese). `HardcodedTextTest` fails on
-  literal text in UI calls. German is lower case wherever the English is, and
-  casual (du). `scripts/add-string.py <area> <key> en=... de=... ...` adds
+  literal text in UI calls. Read [docs/translations.md](docs/translations.md)
+  before writing translations: it says how each language addresses the user and
+  where its terms are. `TranslationsTest` checks what a test can.
+  `scripts/add-string.py <area> <key> en=... de=... ...` adds
   one string to all of them in one call and checks placeholders and German
   case. Agent prompts, owl errors, logs and the stock `.owl` files stay
   English.
@@ -121,6 +123,8 @@ is an issue or PR. No body is needed. Stage files by name, not with
 
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): the compositor, rendering,
   GPU, updates, and where to change what
+- [docs/translations.md](docs/translations.md): tone, address and terms of
+  each language's UI text
 - [docs/RELEASING.md](docs/RELEASING.md): Play releases (the maintainer's job)
 - [docs/plans/](docs/plans/): design plans for features that have landed.
   They are history: where a plan and the code disagree, the code is right

@@ -34,7 +34,7 @@
     <string name="store_agent_details">6x6 · spouští %1$s</string>
     <string name="store_on_home">✓ na ploše</string>
     <string name="store_tap_to_add">klepnutím přidáte na stránku %1$d</string>
-    <string name="store_reviewed">%1$s po kontrole, z github.com/%2$s</string>
+    <string name="store_reviewed">zkontrolované %1$s z github.com/%2$s</string>
     <string name="store_loading">načítá se…</string>
     <string name="store_empty">%1$s: zatím nic</string>
     <string name="store_no_new">%1$s: nic nového</string>
@@ -154,7 +154,7 @@
     <string name="store_pr_info">Nebo pull request od vašeho agenta, který může přidat i náhled:</string>
     <string name="store_create_pr">vytvořit pull request s agentem</string>
     <string name="store_open_issue">otevřít issue na GitHubu</string>
-    <string name="store_no_browser">%1$s nemá co otevřít, chybí prohlížeč</string>
+    <string name="store_no_browser">chybí prohlížeč, který by otevřel %1$s</string>
     <string name="store_issue_uploads">nahraje se veřejně na %1$s ke kontrole</string>
     <string name="store_upload_failed">✗ nahrání se nezdařilo: %1$s</string>
     <string name="store_pin_title">přidat na plochu?</string>

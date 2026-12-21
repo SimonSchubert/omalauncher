@@ -6,10 +6,10 @@
     <string name="voice_starting">pornește</string>
     <string name="voice_needs_ok">așteaptă acordul tău · %1$s</string>
     <string name="voice_working">lucrează · %1$s</string>
-    <string name="voice_tap_over">atinge pentru a vorbi peste</string>
+    <string name="voice_tap_over">atinge pentru a întrerupe</string>
     <string name="voice_tap">atinge pentru a vorbi</string>
     <string name="voice_allow_all">permite tot</string>
-    <string name="voice_new">nou</string>
+    <string name="voice_new">nouă</string>
     <string name="voice_resume">reia</string>
     <string name="voice_no_speech">Voce are nevoie de recunoaștere vocală, iar telefonul nu are. Instalează o aplicație pentru asta, cum ar fi Recunoaștere și sinteză vocală de la Google, și alege-o în setările Android pentru introducerea vocală. Sau scrie.</string>
     <string name="voice_input_settings">introducere vocală</string>

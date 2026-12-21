@@ -55,7 +55,7 @@
     <string name="store_tap_to_add">dotknij, aby dodać na stronę %1$d</string>
 
     <!-- %1$s is what they are, like "widgets"; %2$s the store's repo, like "SimonSchubert/omarchy-widgets". -->
-    <string name="store_reviewed">%1$s sprawdzone, z github.com/%2$s</string>
+    <string name="store_reviewed">sprawdzone %1$s z github.com/%2$s</string>
     <string name="store_loading">wczytywanie…</string>
     <!-- %1$s is what they are, like "widgets". -->
     <string name="store_empty">%1$s: na razie brak</string>
@@ -68,7 +68,7 @@
     <string name="store_update_available">dostępna aktualizacja</string>
     <string name="store_installed">✓ zainstalowano</string>
     <string name="store_needs_newer">wymaga nowszego launchera</string>
-    <string name="store_needs_linux">potrzebny linux</string>
+    <string name="store_needs_linux">wymaga linuksa</string>
     <!-- Full-screen widgets (faces), a whole home page each: their tab and their shape on a card where a widget's size goes ("clock · full screen"). -->
     <string name="store_full_screen">pełny ekran</string>
     <!-- A face's page count, after its category: "clock · 3 pages". -->
@@ -79,19 +79,19 @@
         <item quantity="other">%1$d strony</item>
     </plurals>
     <!-- Beside the name of one added to the store in the last few days. -->
-    <string name="store_badge_new">nowy</string>
+    <string name="store_badge_new">nowość</string>
 
     <!-- An entry's page. %1$d is the version of the widget language it needs. -->
     <string name="store_needs_newer_detail">wymaga nowszego launchera (owl %1$d); zaktualizuj launcher, aby to zainstalować</string>
     <string name="store_ai_rating">ocena AI</string>
-    <string name="store_ai_rating_how">To nie recenzje ludzi. Każdy z poniższych modeli AI wiele razy oglądał ten element obok innych ze sklepu i za każdym razem wybierał, który wygląda na bardziej dopracowany i z którego wolisz dalej korzystać. Te wybory układają ranking całego sklepu, a gwiazdki to średnia ich ocen.</string>
+    <string name="store_ai_rating_how">To nie recenzje ludzi. Każdy z poniższych modeli AI wiele razy oglądał ten element obok innych ze sklepu i za każdym razem wybierał, który wygląda na bardziej dopracowany i z którego wolałby dalej korzystać. Z tych wyborów powstaje ranking całego sklepu, a gwiazdki to średnia ich ocen.</string>
     <string name="store_ai_rating_close">zamknij</string>
     <string name="store_ai_rating_by">ranking według</string>
     <string name="store_rating_claude">Claude</string>
     <string name="store_rating_grok">Grok</string>
     <string name="store_ai_stars">ocena AI: %1$s z 5 gwiazdek</string>
     <string name="store_may_have_changes">może zawierać twoje zmiany, a aktualizacja je zastąpi</string>
-    <string name="store_you_changed">wprowadzono w nim zmiany, a aktualizacja je zastąpi</string>
+    <string name="store_you_changed">zawiera twoje zmiany, a aktualizacja je zastąpi</string>
     <!-- %1$s is the installed version, %2$s the new one. -->
     <string name="store_update_anyway">zaktualizuj mimo to %1$s → %2$s</string>
     <string name="store_update">zaktualizuj %1$s → %2$s</string>
@@ -121,8 +121,8 @@
     <string name="store_added_panel">✓ w ustawieniach gestów</string>
     <string name="store_added_keybar">✓ w twoim folderze widżetów</string>
 
-    <string name="store_needs_linux_app">potrzebny Linux: uruchamia polecenia w Arch, więc pojawi się w szufladzie aplikacji, gdy Linux zostanie zainstalowany w ustawieniach</string>
-    <string name="store_needs_linux_widget">potrzebny Linux: uruchamia polecenia w Arch, więc czeka jako symbol zastępczy, aż Linux zostanie zainstalowany w ustawieniach</string>
+    <string name="store_needs_linux_app">wymaga Linuksa: uruchamia polecenia w Arch, więc pojawi się w szufladzie aplikacji, gdy zainstalujesz Linuksa w ustawieniach</string>
+    <string name="store_needs_linux_widget">wymaga Linuksa: uruchamia polecenia w Arch, więc zamiast niego będzie kafelek zastępczy, dopóki nie zainstalujesz Linuksa w ustawieniach</string>
 
     <!-- %1$s lists them by package manager, like "pacman: jq, curl; aur: yay". -->
     <string name="store_installs_packages">instaluje pakiety: %1$s</string>
@@ -152,7 +152,7 @@
     <string name="store_shared_unnamed_widget">widżet</string>
     <!-- %1$s is its version and size when it says them, like " · v1.2 · 4x2", or nothing; %2$.1f its size in kilobytes. -->
     <string name="store_shared_info">udostępniono ci%1$s · %2$.1f KB</string>
-    <string name="store_shared_warning">Dodawaj tylko, jeśli ufasz nadawcy. Uruchamia poniższe polecenia w Arch jako ty, z dostępem do twoich plików i sieci.</string>
+    <string name="store_shared_warning">Dodaj tylko, jeśli ufasz nadawcy. Poniższe polecenia uruchomią się w Arch z twoimi uprawnieniami oraz dostępem do twoich plików i sieci.</string>
     <!-- %1$d is the version of the widget language it needs. -->
     <string name="store_shared_needs_newer">wymaga nowszego launchera (owl %1$d); zaktualizuj launcher, aby to dodać</string>
     <!-- %1$s is its name. -->

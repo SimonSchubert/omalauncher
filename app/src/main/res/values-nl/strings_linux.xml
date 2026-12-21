@@ -110,7 +110,7 @@
     <string name="linux_gpu_waiting">aan · wacht op de controle</string>
     <string name="linux_gpu_failed">de GPU slaagde niet voor de controle; apps blijven in software draaien</string>
     <string name="linux_gpu_offer">experimenteel · %1$s · snellere OpenGL- en Vulkan-apps en -games; terminal-apps veranderen niet</string>
-    <string name="linux_retry">opnieuw</string>
+    <string name="linux_retry">opnieuw proberen</string>
     <string name="linux_gpu_turn_off">uitzetten</string>
     <string name="linux_gpu_turn_on">aanzetten</string>
     <string name="linux_cpu_pinning_title">snelle systeemaanroepen</string>
@@ -180,7 +180,7 @@
     <string name="link_confirm">verbinden</string>
     <string name="link_done">verbonden. %1$s vindt dit apparaat binnen een paar seconden zolang beide op hetzelfde netwerk zitten.</string>
     <string name="link_close">sluiten</string>
-    <string name="link_unreadable">deze code is niet te lezen. toon een nieuwe: in omarchy, omalauncher in de balk, apparaten, een apparaat verbinden.</string>
+    <string name="link_unreadable">deze code is niet te lezen. toon een nieuwe: in omarchy, omalauncher in de balk, devices, connect a device.</string>
     <string name="link_needs_linux">een apparaat verbinden vereist linux: installeer het in instellingen en scan de code daarna opnieuw.</string>
     <string name="link_computers_title">verbonden apparaten</string>
     <string name="link_computers_none">geen · verbind er een vanuit omarchy</string>
@@ -189,7 +189,7 @@
     <string name="link_unlink">verbinding verbreken</string>
     <string name="link_computers_about">houd widgets, hun waarden, het thema en de achtergrond gelijk op je apparaten. een verbonden apparaat kan de widgets, het thema en de achtergrond van dit apparaat wijzigen terwijl linux draait. verder niets.</string>
     <string name="link_computers_how">een apparaat verbinden</string>
-    <string name="link_computers_how_body">een andere telefoon: toon hier een code en scan die met de camera van die telefoon. omarchy: klik op omalauncher in de balk, dan apparaten, dan een apparaat verbinden, en scan die code met de camera van dit apparaat. beide op hetzelfde netwerk.</string>
+    <string name="link_computers_how_body">een andere telefoon: toon hier een code en scan die met de camera van die telefoon. omarchy: klik op omalauncher in de balk, dan devices, dan connect a device, en scan die code met de camera van dit apparaat. beide op hetzelfde netwerk.</string>
     <plurals name="link_computers_count">
         <item quantity="one">%1$d verbonden</item>
         <item quantity="other">%1$d verbonden</item>
@@ -205,7 +205,7 @@
     </plurals>
     <string name="link_show_code">een code tonen</string>
     <string name="link_code_making">code maken…</string>
-    <string name="link_code_scan">scan hem met de camera van het andere apparaat; daar wordt het gevraagd. verbind alleen als het toont:</string>
+    <string name="link_code_scan">scan hem met de camera van het andere apparaat; daar wordt het gevraagd. verbind alleen als het deze code toont:</string>
     <string name="link_code_waiting">wachten op het apparaat…</string>
     <string name="link_code_done">%1$s verbonden.</string>
     <string name="link_code_failed">geen apparaat verbonden. probeer het opnieuw: beide hebben linux en hetzelfde netwerk nodig.</string>
@@ -218,7 +218,7 @@
     <string name="linux_app_removes_package">Verwijdert het pakket %1$s en alles wat alleen dat pakket nodig had.</string>
     <string name="linux_app_deletes_file">Verwijdert %1$s.</string>
     <string name="linux_app_uninstall_failed">kan %1$s niet verwijderen</string>
-    <string name="licenses_use_digital_eye">geanimeerde achtergrond van daniil43ru</string>
+    <string name="licenses_use_digital_eye">bewegende achtergrond van daniil43ru</string>
     <string name="licenses_use_jetbrains_mono">cijfers in de achtergrond digital eye</string>
     <string name="packages_missing">ontbrekend (%1$d)</string>
     <string name="packages_missing_about">uit je import, of nodig voor je widgets.</string>

@@ -109,7 +109,7 @@
     <string name="style_keyboard_button">キーボードボタン</string>
     <string name="style_keyboard_button_hint">ターミナルや Linux アプリの隅にある ⌨ · 非表示のときは、カーソルのある行をタップするとキーボードが開きます</string>
     <string name="style_terminal_opens_in">開くターミナル</string>
-    <string name="style_terminal_built_in_hint">omaterminal：Omalauncher 自身のターミナル。ほかのアプリと同じくスマホのキーボードで入力できます · これから開くターミナルに適用</string>
+    <string name="style_terminal_built_in_hint">omaterminal：Omalauncher 自身のターミナル。ほかのアプリと同じくスマートフォンのキーボードで入力できます · これから開くターミナルに適用</string>
     <plurals name="style_terminal_size">
         <item quantity="other">%1$s pt · 縦向きで %2$d 桁</item>
     </plurals>
@@ -151,7 +151,7 @@
     <string name="gestures_stock_drawer">標準のドロワー</string>
     <string name="gestures_drawer_shows">ドロワーは「%1$s」になります</string>
     <string name="gestures_swipe_down_nothing">下スワイプでは何も開きません</string>
-    <string name="gestures_double_tap_nothing">ダブルタップは何もしません</string>
+    <string name="gestures_double_tap_nothing">ダブルタップしても何も起こりません</string>
     <string name="gestures_until_fixed">修正されるまで、%1$s：%2$s</string>
     <string name="gestures_keybar_until_fixed">修正されるまで、ターミナルのキーバーは標準のものになります：%1$s</string>
     <string name="gestures_strip_until_fixed">修正されるまで、アプリのバーは標準のものになります：%1$s</string>

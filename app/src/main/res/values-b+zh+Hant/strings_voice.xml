@@ -14,7 +14,7 @@
     <string name="voice_no_speech">「語音」需要語音辨識，但這部手機沒有。請安裝一個，例如 Google 的語音辨識與合成，並在 Android 的語音輸入設定中選擇它。或者改為打字。</string>
     <string name="voice_input_settings">語音輸入</string>
     <string name="voice_type">打字</string>
-    <string name="voice_no_agent">語音可與 Linux 中的程式開發代理對話。安裝一個即可開始。</string>
+    <string name="voice_no_agent">「語音」可與 Linux 中的程式開發代理對話。安裝一個即可開始。</string>
     <string name="voice_agents">AI 代理</string>
     <string name="voice_log_in">登入</string>
     <string name="voice_thinking">思考中</string>
@@ -30,8 +30,8 @@
     <string name="voice_allow">允許</string>
     <string name="voice_always">一律允許</string>
     <string name="voice_deny">拒絕</string>
-    <string name="voice_or_type">或輸入 是、不，或者改做什麼</string>
-    <string name="voice_or_say">或輕觸圓圈說 是、不，或者改做什麼</string>
+    <string name="voice_or_type">或輸入「是」「不」，或者改做什麼</string>
+    <string name="voice_or_say">或輕觸圓圈，說「是」「不」，或者改做什麼</string>
     <string name="voice_tap_close">輕觸關閉</string>
     <string name="voice_step_run">執行：%1$s</string>
     <string name="voice_step_read">讀取 %1$s</string>
@@ -79,7 +79,7 @@
     <string name="voice_online">線上</string>
     <string name="voice_speed">語速</string>
     <string name="voice_tts_settings">文字轉語音設定</string>
-    <string name="voice_no_voice">這部手機還沒有 %1$s 的語音：請在文字轉語音設定中下載一個。</string>
+    <string name="voice_no_voice">這部手機還沒有%1$s的語音：請在文字轉語音設定中下載一個。</string>
     <string name="voice_sample">回覆聽起來會是這樣。</string>
     <string name="voice_recognition">語音辨識</string>
     <string name="voice_recognition_phone">手機內建的</string>
@@ -121,7 +121,7 @@
     <string name="voice_attach_failed">無法附加這張圖片</string>
     <string name="voice_detach">移除</string>
     <string name="screen_ask_title">允許 AI 代理使用 %1$s？</string>
-    <string name="screen_ask_detail">它想在那裡點按和輸入。允許有效 10 分鐘，一律允許則持續有效，直到你在設定中關閉</string>
+    <string name="screen_ask_detail">它想在那裡輕觸和輸入。「允許」有效 10 分鐘，「一律允許」則持續有效，直到你在設定中關閉</string>
     <string name="screen_ask_no">不允許</string>
     <string name="screen_ask_allow">允許</string>
     <string name="screen_ask_always">一律允許</string>
@@ -129,6 +129,6 @@
     <string name="voice_screen">螢幕</string>
     <string name="voice_screen_on">AI 代理可以查看和使用螢幕</string>
     <string name="voice_screen_off">AI 代理無法查看螢幕</string>
-    <string name="voice_screen_why">android 只允許 AI 代理透過無障礙服務查看螢幕。請在開啟的清單中開啟 omalauncher 的服務：之後 AI 代理會讀取螢幕，並只在你允許的應用程式中點按和輸入。同一個服務也會在雙擊時鎖定螢幕</string>
+    <string name="voice_screen_why">android 只允許 AI 代理透過無障礙服務查看螢幕。請在開啟的清單中開啟 omalauncher 的服務：之後 AI 代理會讀取螢幕，並只在你允許的應用程式中輕觸和輸入。同一個服務也會在輕觸兩下時鎖定螢幕</string>
     <string name="voice_message_waits">這項完成後，你的訊息會傳給 %1$s</string>
 </resources>

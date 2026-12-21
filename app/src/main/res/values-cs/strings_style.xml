@@ -55,7 +55,7 @@
     <string name="style_preview">náhled</string>
     <string name="style_preview_app">aplikace</string>
     <string name="style_reset">obnovit</string>
-    <string name="style_differ_step">v style.toml se liší; krok nastaví všechny</string>
+    <string name="style_differ_step">ve style.toml se liší; − nebo + nastaví všechny</string>
     <string name="style_differ">liší se</string>
     <string name="style_custom">vlastní: %1$s, ze style.toml</string>
     <string name="style_more_settings">další nastavení, třeba barvy okrajů a lišt: %1$s</string>
@@ -147,7 +147,7 @@
     <string name="gestures_lock_restricted">pokud android hlásí omezené nastavení: informace o aplikaci › ⋮ › povolit omezená nastavení, pak ji zapněte</string>
     <string name="gestures_hint">panely jsou soubory owl, včetně zásuvky aplikací: upravujte je jako widgety, nebo si nechte vytvořit nový agentem z nabídky plochy. když přejetí nahoru nic neotevírá, zásuvku dál otevřete klepnutím na lištu</string>
     <string name="gestures_stock_drawer">původní zásuvka</string>
-    <string name="gestures_drawer_shows">v zásuvce se zobrazuje %1$s</string>
+    <string name="gestures_drawer_shows">zásuvka: %1$s</string>
     <string name="gestures_swipe_down_nothing">přejetí dolů nic neotevírá</string>
     <string name="gestures_double_tap_nothing">dvojité klepnutí nic nedělá</string>
     <string name="gestures_until_fixed">%1$s, dokud se to neopraví: %2$s</string>

@@ -97,11 +97,11 @@
     <string name="voice_parakeet_damaged">indirilen dosya bozuk; tekrar dene</string>
     <string name="voice_parakeet_language">Parakeet %1$s bilmiyor: onun yerine telefonun tanıyıcısı dinler.</string>
     <string name="voice_reading">sesli okuma</string>
-    <string name="voice_reading_phone">telefonun metin okuması</string>
+    <string name="voice_reading_phone">telefonun metin okuyucusu</string>
     <string name="voice_reading_supertonic">Supertonic, bu telefonda</string>
     <string name="voice_supertonic_about">Supertonic yanıtları doğrudan bu telefonda sesli okur: çevrimdışı, doğal seslerle, 31 dilde. İndirme boyutu: %1$s.</string>
     <string name="voice_supertonic_delete">Supertonic’i sil · %1$s</string>
-    <string name="voice_supertonic_language">Supertonic %1$s bilmiyor: onun yerine telefonun metin okuması okur.</string>
+    <string name="voice_supertonic_language">Supertonic %1$s bilmiyor: onun yerine telefonun metin okuyucusu okur.</string>
     <string name="voice_female">kadın %1$d</string>
     <string name="voice_male">erkek %1$d</string>
     <string name="voice_send_after">duraklamadan sonra gönder</string>
@@ -130,6 +130,6 @@
     <string name="voice_screen">ekran</string>
     <string name="voice_screen_on">ajan ekranı görebilir ve kullanabilir</string>
     <string name="voice_screen_off">ajan ekranı göremez</string>
-    <string name="voice_screen_why">android, bir ajanın ekranı yalnızca bir erişilebilirlik hizmetiyle görmesine izin verir. açılan listede omalauncher\'ınkini aç: ajan ekranı okur, yalnızca izin verdiğin uygulamalarda dokunur ve yazar. aynı hizmet çift dokunmayla ekranı kilitler</string>
-    <string name="voice_message_waits">bu bitince mesajın %1$s için iletilecek</string>
+    <string name="voice_screen_why">android, bir ajanın ekranı yalnızca bir erişilebilirlik hizmetiyle görmesine izin verir. açılan listede omalauncher’ınkini aç: ajan ekranı okur, yalnızca izin verdiğin uygulamalarda dokunur ve yazar. aynı hizmet çift dokunmayla ekranı kilitler</string>
+    <string name="voice_message_waits">bu bitince %1$s mesajını alacak</string>
 </resources>

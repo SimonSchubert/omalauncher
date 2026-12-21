@@ -83,7 +83,7 @@
     <string name="voice_sample">返答はこのような声で読み上げます。</string>
     <string name="voice_recognition">音声認識</string>
     <string name="voice_recognition_phone">スマートフォンの音声認識</string>
-    <string name="voice_recognition_parakeet">Parakeet（この端末で動作）</string>
+    <string name="voice_recognition_parakeet">Parakeet（このスマートフォンで動作）</string>
     <string name="voice_parakeet_about">Parakeet はこのスマートフォン上で音声を認識します。オフラインで動作し、ビープ音もなく、ヨーロッパの 25 言語に対応しています。ダウンロードサイズは %1$s です。</string>
     <string name="voice_parakeet_download">ダウンロード</string>
     <string name="voice_parakeet_mobile_data">モバイルデータ通信を使用中です</string>
@@ -97,7 +97,7 @@
     <string name="voice_parakeet_language">Parakeet は%1$sに対応していません。代わりにスマートフォンの音声認識を使います。</string>
     <string name="voice_reading">読み上げ</string>
     <string name="voice_reading_phone">スマートフォンのテキスト読み上げ</string>
-    <string name="voice_reading_supertonic">Supertonic（この端末で動作）</string>
+    <string name="voice_reading_supertonic">Supertonic（このスマートフォンで動作）</string>
     <string name="voice_supertonic_about">Supertonic はこのスマートフォン上で返答を読み上げます。オフラインで動作し、自然な音声で、31 言語に対応しています。ダウンロードサイズは %1$s です。</string>
     <string name="voice_supertonic_delete">Supertonic を削除 · %1$s</string>
     <string name="voice_supertonic_language">Supertonic は%1$sに対応していません。代わりにスマートフォンのテキスト読み上げを使います。</string>
@@ -121,7 +121,7 @@
     <string name="voice_attach_failed">画像を添付できませんでした</string>
     <string name="voice_detach">削除</string>
     <string name="screen_ask_title">エージェントに %1$s を使わせますか？</string>
-    <string name="screen_ask_detail">そこでタップや入力をしようとしています。許可は 10 分間、常には設定でオフにするまで有効です</string>
+    <string name="screen_ask_detail">そのアプリでタップや入力をしようとしています。「許可」は 10 分間、「常に許可」は設定でオフにするまで有効です</string>
     <string name="screen_ask_no">いいえ</string>
     <string name="screen_ask_allow">許可</string>
     <string name="screen_ask_always">常に許可</string>
@@ -130,5 +130,5 @@
     <string name="voice_screen_on">エージェントは画面を見て操作できます</string>
     <string name="voice_screen_off">エージェントは画面を見られません</string>
     <string name="voice_screen_why">android ではエージェントが画面を見るにはユーザー補助サービスが必要です。開いた一覧で omalauncher のサービスをオンにしてください。エージェントは画面を読み取り、許可したアプリでのみタップや入力をします。同じサービスがダブルタップで画面をロックします</string>
-    <string name="voice_message_waits">これが終わるとメッセージが%1$sに届きます</string>
+    <string name="voice_message_waits">これが終わると、メッセージが %1$s に届きます</string>
 </resources>

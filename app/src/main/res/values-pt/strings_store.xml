@@ -63,7 +63,7 @@
     <string name="store_ai_rating">avaliação IA</string>
     <string name="store_ai_rating_how">Não são avaliações de pessoas. Cada modelo de IA abaixo viu isto lado a lado com outros da loja muitas vezes e, em cada uma, escolheu qual parece mais caprichado e qual você preferiria continuar usando. Essas escolhas ordenam a loja inteira, e as estrelas são a média das notas deles.</string>
     <string name="store_ai_rating_close">fechar</string>
-    <string name="store_ai_rating_by">ordenado por</string>
+    <string name="store_ai_rating_by">classificado por</string>
     <string name="store_rating_claude">Claude</string>
     <string name="store_rating_grok">Grok</string>
     <string name="store_ai_stars">avaliação IA: %1$s de 5 estrelas</string>
@@ -95,7 +95,7 @@
     <string name="store_added_keybar">✓ na sua pasta de widgets</string>
 
     <string name="store_needs_linux_app">requer Linux: executa comandos no Arch, então aparece na gaveta de apps quando você instalar o Linux nas configurações</string>
-    <string name="store_needs_linux_widget">requer Linux: executa comandos no Arch, então espera como marcador até você instalar o Linux nas configurações</string>
+    <string name="store_needs_linux_widget">requer Linux: executa comandos no Arch, então fica só um espaço reservado até você instalar o Linux nas configurações</string>
 
     <string name="store_installs_packages">instala pacotes: %1$s</string>
     <string name="store_packages_none">nenhum</string>
@@ -134,9 +134,9 @@
     <string name="store_share_get_code">gerar QR code</string>
     <string name="store_something_wrong">algo deu errado</string>
     <plurals name="store_share_uploads">
-        <item quantity="one">envia, público, para %1$s por %2$d dia</item>
-        <item quantity="many">envia, público, para %1$s por %2$d dias</item>
-        <item quantity="other">envia, público, para %1$s por %2$d dias</item>
+        <item quantity="one">publica em %1$s por %2$d dia</item>
+        <item quantity="many">publica em %1$s por %2$d dias</item>
+        <item quantity="other">publica em %1$s por %2$d dias</item>
     </plurals>
     <string name="store_share_send_link">Ou envie o link: permanente, o arquivo inteiro está nele.</string>
     <string name="store_share_too_big_link">Grande demais para enviar como link: o QR code é o jeito de compartilhar.</string>
@@ -164,7 +164,7 @@
     <string name="store_create_pr">criar pull request com agente</string>
     <string name="store_open_issue">abrir issue no GitHub</string>
     <string name="store_no_browser">nenhum navegador para abrir %1$s</string>
-    <string name="store_issue_uploads">envia, público, para %1$s para revisão</string>
+    <string name="store_issue_uploads">publica em %1$s para revisão</string>
     <string name="store_upload_failed">✗ não foi possível enviar: %1$s</string>
 
     <string name="store_pin_title">adicionar à tela inicial?</string>
@@ -195,14 +195,14 @@
     <string name="store_theme_github">GitHub</string>
     <string name="store_theme_install_message">De %1$s. O Linux recebe as cores e os papéis de parede, não os scripts nem as configurações de terminal.</string>
     <string name="store_theme_install_message_replaces">De %1$s. O Linux recebe as cores e os papéis de parede, não os scripts nem as configurações de terminal.\n\nEle substitui o seu %2$s.</string>
-    <string name="store_theme_install_message_over">De %1$s. O Linux recebe as cores e os papéis de parede, não os scripts nem as configurações de terminal.\n\nEle fica por cima do %2$s do Omarchy; removê-lo traz aquele de volta.</string>
+    <string name="store_theme_install_message_over">De %1$s. O Linux recebe as cores e os papéis de parede, não os scripts nem as configurações de terminal.\n\nEle fica por cima do %2$s do Omarchy; se você o remover, o original volta.</string>
     <string name="store_theme_installing">instalando %1$s… %2$d MB</string>
     <string name="store_theme_catalog_failed">não foi possível carregar omarchy.org/themes: %1$s</string>
     <string name="store_theme_page_changed">a página mudou e não pode ser lida</string>
     <string name="store_theme_not_github">não é um repositório do GitHub: %1$s</string>
     <string name="store_theme_not_on_github">%1$s não está no GitHub</string>
     <string name="store_theme_no_colors">não tem colors.toml nem alacritty.toml</string>
-    <string name="store_theme_cant_move">não é possível mover o tema para o lugar</string>
+    <string name="store_theme_cant_move">não é possível mover o tema para o lugar certo</string>
     <string name="store_panels_title">loja de painéis</string>
     <string name="store_panel_gesture_title">abrir %1$s com</string>
     <string name="store_panel_instead">em vez de %1$s</string>

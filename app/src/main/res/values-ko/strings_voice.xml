@@ -71,7 +71,7 @@
     <string name="voice_do_tool">%1$s 사용</string>
     <string name="voice_do_tool_unknown">도구 사용</string>
     <!-- Said aloud when the agent asks to do something; %2$s is one of the voice_do_ phrases. -->
-    <string name="voice_say_wants">%1$s이(가) 다음 작업을 하려고 합니다. %2$s. 허용하시겠습니까?</string>
+    <string name="voice_say_wants">%1$s의 요청입니다. %2$s. 허용하시겠습니까?</string>
     <!-- Said aloud while the agent works quietly. -->
     <string name="voice_say_failed">죄송합니다. 제대로 되지 않았습니다.</string>
     <!-- In place of the agent's name when there is none. -->
@@ -79,13 +79,13 @@
     <!-- Notes in the conversation, lower case. -->
     <string name="voice_note_allow_all">%1$s의 모든 요청을 허용합니다</string>
     <string name="voice_note_ask_again">작업할 때마다 다시 물어봅니다</string>
-    <string name="voice_note_task_stopped">마지막 작업이 중지되었습니다. 이어서 하려면 계속이라고 말하세요</string>
+    <string name="voice_note_task_stopped">마지막 작업이 중지되었습니다. 이어서 하려면 \'계속\'이라고 말하세요</string>
     <string name="voice_note_cant_continue">마지막 대화를 이어갈 수 없어 새 대화를 시작합니다</string>
     <string name="voice_cant_start">%1$s을(를) 시작할 수 없음: %2$s</string>
     <string name="voice_restarted">%1$s이(가) 중지되어 다시 시작했습니다. 다시 요청하세요</string>
     <!-- %2$s is what the agent printed last, in its own words. -->
     <string name="voice_stopped">%1$s 중지됨: %2$s</string>
-    <string name="voice_nothing_to_say">%1$s이(가) 할 말이 없다고 답했습니다</string>
+    <string name="voice_nothing_to_say">%1$s의 응답이 비어 있습니다</string>
     <string name="voice_no_answer">%1$s의 응답이 아직 없습니다. 할당량을 초과했거나 로그인하지 않았을 수 있습니다</string>
     <string name="voice_quiet">%1$s이(가) 2분 동안 응답하지 않습니다. 멈춘 것 같으면 중지하세요</string>
     <string name="voice_offline">인터넷 연결 없음: 휴대전화가 온라인 상태가 될 때까지 %1$s이(가) 응답할 수 없습니다</string>
@@ -110,7 +110,7 @@
     <string name="voice_recognition">음성 인식</string>
     <!-- Which recognizer listens: the phone's own (usually Google's), as opposed to Parakeet. -->
     <string name="voice_recognition_phone">휴대전화 기본</string>
-    <string name="voice_recognition_parakeet">Parakeet, 이 휴대전화에서</string>
+    <string name="voice_recognition_parakeet">Parakeet(이 휴대전화에서 실행)</string>
     <string name="voice_parakeet_about">Parakeet은 이 휴대전화에서 직접 음성을 인식합니다. 오프라인으로, 신호음 없이, 25개 유럽 언어를 지원합니다. 다운로드 크기는 %1$s입니다.</string>
     <string name="voice_parakeet_download">다운로드</string>
     <string name="voice_parakeet_mobile_data">모바일 데이터를 사용 중입니다</string>
@@ -127,7 +127,7 @@
     <!-- Reading aloud in the voice settings: the phone's text-to-speech, or Supertonic, downloaded on request. -->
     <string name="voice_reading">소리 내어 읽기</string>
     <string name="voice_reading_phone">휴대전화의 텍스트 음성 변환</string>
-    <string name="voice_reading_supertonic">Supertonic, 이 휴대전화에서</string>
+    <string name="voice_reading_supertonic">Supertonic(이 휴대전화에서 실행)</string>
     <string name="voice_supertonic_about">Supertonic은 이 휴대전화에서 직접 답변을 소리 내어 읽습니다. 오프라인으로, 자연스러운 음성으로, 31개 언어를 지원합니다. 다운로드 크기는 %1$s입니다.</string>
     <string name="voice_supertonic_delete">Supertonic 삭제 · %1$s</string>
     <!-- %1$s is a language name, like Chinese. -->
@@ -162,8 +162,8 @@
     <string name="voice_attach_failed">사진을 첨부할 수 없습니다</string>
     <!-- Takes a picture or pasted text off the message before it's sent. -->
     <string name="voice_detach">삭제</string>
-    <string name="screen_ask_title">에이전트가 %1$s 앱을 쓰도록 허용할까요?</string>
-    <string name="screen_ask_detail">그 앱에서 탭하고 입력하려고 합니다. 허용은 10분, 항상은 설정에서 끌 때까지 유효합니다</string>
+    <string name="screen_ask_title">에이전트가 %1$s 앱을 사용하도록 허용하시겠습니까?</string>
+    <string name="screen_ask_detail">그 앱에서 탭하고 입력하려고 합니다. \'허용\'은 10분 동안, \'항상\'은 설정에서 끌 때까지 유효합니다</string>
     <string name="screen_ask_no">아니요</string>
     <string name="screen_ask_allow">허용</string>
     <string name="screen_ask_always">항상</string>
@@ -171,6 +171,6 @@
     <string name="voice_screen">화면</string>
     <string name="voice_screen_on">에이전트가 화면을 보고 사용할 수 있습니다</string>
     <string name="voice_screen_off">에이전트가 화면을 볼 수 없습니다</string>
-    <string name="voice_screen_why">Android에서 에이전트가 화면을 보려면 접근성 서비스가 필요합니다. 열리는 목록에서 omalauncher의 서비스를 사용 설정하세요. 그러면 에이전트가 화면을 읽고, 허용한 앱에서만 탭하고 입력합니다. 같은 서비스가 두 번 탭하면 화면을 잠급니다</string>
-    <string name="voice_message_waits">이 작업이 끝나면 메시지가 %1$s에 전달됩니다</string>
+    <string name="voice_screen_why">Android에서 에이전트가 화면을 보려면 접근성 서비스가 필요합니다. 열리는 목록에서 Omalauncher의 서비스를 사용 설정하세요. 그러면 에이전트가 화면을 읽고, 허용한 앱에서만 탭하고 입력합니다. 두 번 탭하면 같은 서비스가 화면을 잠급니다</string>
+    <string name="voice_message_waits">이 작업이 끝나면 메시지가 %1$s에게 전달됩니다</string>
 </resources>

@@ -61,7 +61,7 @@
 
     <string name="store_needs_newer_detail">нужна более новая версия лаунчера (owl %1$d); обновите лаунчер, чтобы установить</string>
     <string name="store_ai_rating">оценка ИИ</string>
-    <string name="store_ai_rating_how">Это не отзывы людей. Каждая модель ИИ ниже много раз видела это рядом с другими из магазина и каждый раз выбирала, что выглядит аккуратнее и чем вы скорее продолжите пользоваться. Эти выборы ранжируют весь магазин, а звёзды — среднее их оценок.</string>
+    <string name="store_ai_rating_how">Это не отзывы людей. Каждая модель ИИ ниже много раз видела это рядом с другими из магазина и каждый раз выбирала, что выглядит аккуратнее и чем она скорее пользовалась бы дальше. Эти выборы ранжируют весь магазин, а звёзды — среднее их оценок.</string>
     <string name="store_ai_rating_close">закрыть</string>
     <string name="store_ai_rating_by">рейтинг от</string>
     <string name="store_rating_claude">Claude</string>
@@ -222,10 +222,10 @@
     <string name="store_chip_wallpapers">обои</string>
     <string name="store_wallpaper_place_title">где показывать %1$s</string>
     <string name="store_wallpaper_both">главный экран + экран блокировки</string>
-    <string name="store_wallpaper_on">✓ показывается: %1$s</string>
+    <string name="store_wallpaper_on">✓ показываются: %1$s</string>
     <string name="store_wallpaper_pick">выбрать экран</string>
     <string name="store_added_wallpaper">✓ в настройках обоев</string>
-    <string name="store_goes_with">в комплекте</string>
+    <string name="store_goes_with">сочетается с</string>
     <string name="store_install_both">установить оба</string>
     <string name="store_install_all">установить все (%1$d)</string>
     <string name="store_panel_will_open">открывается: %1$s</string>

@@ -98,7 +98,7 @@
 
     <string name="linux_title">linux</string>
     <string name="linux_removing">正在移除 linux…</string>
-    <string name="linux_offer_title">arch linux（可選）</string>
+    <string name="linux_offer_title">arch linux（選用）</string>
     <string name="linux_offer_body">Linux 應用程式、終端機小工具、程式開發代理、pacman 和檔案。下載約 1 GB，佔用 3 GB 空間；在背景安裝。</string>
     <string name="linux_install">安裝 linux</string>
     <plurals name="linux_install_with_agents">
@@ -109,7 +109,7 @@
     <string name="linux_measuring">正在計算…</string>
     <string name="linux_remove">移除 linux</string>
     <string name="linux_remove_ask">移除 linux？</string>
-    <string name="linux_remove_body">會刪除 Linux 應用程式、程式開發代理、套件，以及 /root 中的所有內容，比如 Downloads。主題、桌布、小工具和主畫面都會保留。</string>
+    <string name="linux_remove_body">會刪除 Linux 應用程式、程式開發代理、套件，以及 /root 中的所有內容，例如 Downloads。主題、桌布、小工具和主畫面都會保留。</string>
     <string name="linux_remove_confirm">移除</string>
     <string name="linux_cancel">取消</string>
     <string name="linux_gpu_title">GPU 加速</string>
@@ -145,7 +145,7 @@
     <string name="share_in_saving">正在儲存到 linux…</string>
     <string name="share_in_saved">已儲存到 ~/Downloads</string>
     <string name="share_in_failed">無法儲存到 linux</string>
-    <string name="share_in_no_linux">linux 尚未設定</string>
+    <string name="share_in_no_linux">linux 尚未安裝</string>
 
     <string name="packages_title">套件</string>
     <string name="packages_search">搜尋套件</string>
@@ -166,10 +166,10 @@
     <string name="licenses_header">Omalauncher %1$s · © 2026 Simon Schubert\n\n它包含以下開放原始碼軟體。</string>
     <string name="licenses_website">網站</string>
     <string name="licenses_source">原始碼</string>
-    <string name="licenses_use_proot">執行可選的 Linux 系統</string>
+    <string name="licenses_use_proot">執行選用的 Linux 系統</string>
     <string name="licenses_use_talloc">PRoot 使用的記憶體分配器</string>
     <string name="licenses_use_shmem">PRoot 的共用記憶體</string>
-    <string name="licenses_use_mesa">在可選的 Linux 系統中為 Adreno GPU 提供 OpenGL</string>
+    <string name="licenses_use_mesa">在選用的 Linux 系統中為 Adreno GPU 提供 OpenGL</string>
     <string name="licenses_use_wayland">Mesa 附帶的通訊協定檔案</string>
     <string name="licenses_use_omarchy">應用程式附帶、供首次執行使用的主題顏色</string>
     <string name="licenses_use_nerd_fonts">符號字型</string>
@@ -187,21 +187,21 @@
 
     <string name="link_title">連線裝置</string>
     <string name="link_ask">%1$s 想連線到此裝置</string>
-    <string name="link_what">連線後，在 linux 執行期間，它可以透過網路列出、新增、修改和刪除你的小工具，並同步小工具及其數值、主題和背景。不會碰此裝置上的其他東西。</string>
-    <string name="link_compare">只有 %1$s 顯示這個代碼時才連線：</string>
+    <string name="link_what">連線後，在 linux 執行期間，它可以透過網路列出、新增、修改和移除你的小工具，並同步小工具及其儲存的值、主題和背景。不會碰此裝置上的其他東西。</string>
+    <string name="link_compare">只有 %1$s 顯示這個配對碼時才連線：</string>
     <string name="link_confirm">連線</string>
     <string name="link_done">已連線。兩者在同一網路時，%1$s 幾秒內就能找到此裝置。</string>
     <string name="link_close">關閉</string>
-    <string name="link_unreadable">無法讀取這個代碼。顯示一個新的：在 omarchy 中，列上的 omalauncher、devices、connect a device。</string>
-    <string name="link_needs_linux">連線裝置需要 linux：先在設定中安裝，再重新掃描代碼。</string>
+    <string name="link_unreadable">無法讀取這個 QR 碼。請顯示一個新的：在 omarchy 中按一下狀態列上的 omalauncher，再依序選擇 devices、connect a device。</string>
+    <string name="link_needs_linux">連線裝置需要 linux：先在設定中安裝，再重新掃描 QR 碼。</string>
     <string name="link_computers_title">已連線的裝置</string>
     <string name="link_computers_none">無 · 從 omarchy 連線</string>
     <string name="link_computers_listening">可透過網路存取 · 連接埠 %1$d</string>
-    <string name="link_computers_waiting">暫不可存取 · 由 linux 啟動</string>
+    <string name="link_computers_waiting">暫時無法存取 · linux 啟動後即可存取</string>
     <string name="link_unlink">中斷連線</string>
-    <string name="link_computers_about">讓你的裝置上的小工具及其數值、主題和背景保持一致。已連線的裝置可以在 linux 執行時變更此裝置的小工具、主題和背景。僅此而已。</string>
+    <string name="link_computers_about">讓各部裝置上的小工具及其儲存的值、主題和背景保持一致。已連線的裝置可以在 linux 執行時變更此裝置的小工具、主題和背景。僅此而已。</string>
     <string name="link_computers_how">連線裝置</string>
-    <string name="link_computers_how_body">另一部手機：在這裡顯示代碼，並用那部手機的相機掃描。omarchy：輕觸列上的 omalauncher，再輕觸 devices，然後 connect a device，用此裝置的相機掃描那個代碼。兩者需在同一網路。</string>
+    <string name="link_computers_how_body">另一部手機：在這裡顯示 QR 碼，並用那部手機的相機掃描。omarchy：按一下狀態列上的 omalauncher，再按 devices，然後按 connect a device，用此裝置的相機掃描那個 QR 碼。兩部裝置需在同一網路。</string>
     <plurals name="link_computers_count">
         <item quantity="other">已連線 %1$d 部</item>
     </plurals>
@@ -213,9 +213,9 @@
     <plurals name="link_sync_widgets_count">
         <item quantity="other">同步 %1$d 個</item>
     </plurals>
-    <string name="link_show_code">顯示代碼</string>
-    <string name="link_code_making">正在產生代碼…</string>
-    <string name="link_code_scan">用另一部裝置的相機掃描；對方會詢問。只有顯示以下代碼時才連線：</string>
+    <string name="link_show_code">顯示 QR 碼</string>
+    <string name="link_code_making">正在產生 QR 碼…</string>
+    <string name="link_code_scan">用另一部裝置的相機掃描；那部裝置會詢問你。只有它顯示以下配對碼時才連線：</string>
     <string name="link_code_waiting">正在等待裝置…</string>
     <string name="link_code_done">已連線 %1$s。</string>
     <string name="link_code_failed">沒有裝置連線。請重試：兩者都需要 linux 並在同一網路。</string>
@@ -230,7 +230,7 @@
     <string name="linux_app_uninstall_failed">無法解除安裝 %1$s</string>
     <string name="licenses_use_digital_eye">動態桌布，作者 daniil43ru</string>
     <string name="licenses_use_jetbrains_mono">digital eye 桌布中的數字</string>
-    <string name="packages_missing">缺少 (%1$d)</string>
-    <string name="packages_missing_about">來自你的匯入，或你的小工具需要。</string>
+    <string name="packages_missing">缺少（%1$d）</string>
+    <string name="packages_missing_about">來自你匯入的檔案，或是你的小工具需要的。</string>
     <string name="packages_missing_forget">捨棄清單</string>
 </resources>

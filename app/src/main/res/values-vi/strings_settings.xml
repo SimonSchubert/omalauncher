@@ -21,7 +21,7 @@
     <!-- %2$s is the setup stage, like "download arch linux". -->
     <string name="settings_linux_installing_percent">đang cài đặt %1$d%% · %2$s</string>
     <string name="settings_linux_installing">đang cài đặt · %1$s</string>
-    <string name="settings_linux_failed">thiết lập đã dừng · thử lại</string>
+    <string name="settings_linux_failed">đã dừng cài đặt · thử lại</string>
     <string name="settings_linux_removing">đang xóa…</string>
     <string name="settings_linux_not_installed">chưa cài đặt · cài Arch Linux để dùng ứng dụng terminal và tác nhân</string>
     <string name="settings_agents">tác nhân lập trình</string>
@@ -49,7 +49,7 @@
     <string name="permissions_folders_remove">gỡ</string>
     <string name="permissions_folders_cant_keep">android không cho launcher giữ thư mục đó</string>
     <string name="permissions_folders_no_picker">điện thoại này không có trình chọn thư mục</string>
-    <string name="permissions_note">tiện ích và tác nhân có thể dùng mọi thứ ở đây. android giữ các công tắc: bật sẽ hỏi, tắt sẽ mở cài đặt android cho quyền đó</string>
+    <string name="permissions_note">tiện ích và tác nhân có thể dùng mọi thứ đang bật ở đây. android giữ các công tắc: bật sẽ hỏi, tắt sẽ mở cài đặt android cho quyền đó</string>
     <!-- %1$s is what uses the permission, like "the prompt bar's mic". -->
     <string name="permissions_on">bật · %1$s</string>
     <string name="permissions_off">tắt · %1$s</string>
@@ -62,8 +62,8 @@
     <string name="permissions_call_log">nhật ký cuộc gọi</string>
     <string name="permissions_call_log_uses">cuộc gọi của bạn, và xóa cuộc gọi bạn vuốt đi · ứng dụng điện thoại</string>
     <string name="permissions_sms">tin nhắn SMS</string>
-    <string name="permissions_sms_uses">tin nhắn SMS của bạn, và gửi tin bạn viết · ứng dụng và widget tin nhắn</string>
-    <string name="permissions_restricted_settings">nhấn ⋮ › cho phép chế độ cài đặt bị hạn chế, rồi thử lại</string>
+    <string name="permissions_sms_uses">tin nhắn SMS của bạn, và gửi tin bạn viết · ứng dụng và tiện ích tin nhắn</string>
+    <string name="permissions_restricted_settings">chạm ⋮ › cho phép chế độ cài đặt bị hạn chế, rồi thử lại</string>
     <string name="permissions_contacts">danh bạ</string>
     <string name="permissions_contacts_uses">tên và số, chỉ đọc · ứng dụng điện thoại</string>
     <string name="permissions_phone">gọi điện</string>
@@ -80,11 +80,11 @@
     <string name="settings_android">cài đặt android</string>
     <string name="settings_android_subtitle">cài đặt hệ thống của điện thoại</string>
     <string name="settings_licenses">giấy phép</string>
-    <string name="settings_licenses_subtitle">phần mềm nguồn mở trong Omalauncher</string>
+    <string name="settings_licenses_subtitle">phần mềm mã nguồn mở trong Omalauncher</string>
     <string name="settings_hall_of_fame">đại sảnh danh vọng</string>
     <string name="hall_of_fame_empty">chưa có bài đăng nào</string>
     <string name="hall_of_fame_offline">không tải được bài đăng từ X</string>
-    <string name="hall_of_fame_intro">danh sách chọn lọc các màn hình chính và thiết lập thú vị từ cộng đồng. muốn của bạn có ở đây? hãy gắn thẻ %1$s trên X.</string>
+    <string name="hall_of_fame_intro">danh sách chọn lọc các màn hình chính và thiết lập thú vị từ cộng đồng. muốn màn hình của bạn có ở đây? hãy gắn thẻ %1$s trên X.</string>
 
     <!-- %1$s is what the running update does, like "upgrading packages". -->
     <string name="settings_system_updating">đang cập nhật hệ thống: %1$s…</string>
@@ -117,13 +117,13 @@
     <string name="settings_days_ago">%1$d ngày trước</string>
     <string name="permissions_steps">hoạt động thể chất</string>
     <string name="permissions_steps_uses">số bước hôm nay của bạn, từ bộ đếm bước · tiện ích bước chân · tác nhân qua omalauncher steps</string>
-    <string name="permissions_screen_agent">khóa màn hình và agent</string>
-    <string name="permissions_screen_agent_uses">một dịch vụ hỗ trợ tiếp cận · chạm hai lần để khóa màn hình · agent trong linux đọc màn hình, chụp màn hình, chạm và gõ trong các ứng dụng bạn cho phép · bong bóng giọng nói hiện trên các ứng dụng khác</string>
-    <string name="screen_agent_description">Cho phép Omalauncher khóa màn hình khi bạn chạm hai lần vào màn hình chính hoặc một widget yêu cầu. Cho các agent lập trình trong Linux của Omalauncher đọc màn hình, chụp màn hình, chạm và gõ trong một ứng dụng khi bạn cho phép, và hiện bong bóng giọng nói của Omalauncher trên các ứng dụng khác trong khi trò chuyện. Tắt nó sẽ quên các ứng dụng đã cho phép.</string>
+    <string name="permissions_screen_agent">khóa màn hình và tác nhân</string>
+    <string name="permissions_screen_agent_uses">một dịch vụ hỗ trợ tiếp cận · chạm hai lần để khóa màn hình · tác nhân trong linux đọc màn hình, chụp màn hình, chạm và gõ trong các ứng dụng bạn cho phép · bong bóng giọng nói hiện trên các ứng dụng khác</string>
+    <string name="screen_agent_description">Cho phép Omalauncher khóa màn hình khi bạn chạm hai lần vào màn hình chính hoặc một tiện ích yêu cầu. Cho các tác nhân lập trình trong Linux của Omalauncher đọc màn hình, chụp màn hình, chạm và gõ trong một ứng dụng khi bạn cho phép, và hiện bong bóng giọng nói của Omalauncher trên các ứng dụng khác trong khi trò chuyện. Khi tắt, danh sách ứng dụng đã cho phép sẽ bị xóa.</string>
     <string name="backup_title">sao lưu</string>
-    <string name="backup_subtitle">xuất hoặc nhập màn hình chính, widget và giao diện</string>
+    <string name="backup_subtitle">xuất hoặc nhập màn hình chính, tiện ích và giao diện</string>
     <string name="backup_export">xuất</string>
-    <string name="backup_left_out">không có trong tệp: linux và mọi thứ bên trong, thiết bị đã kết nối, mật khẩu và khóa lưu trong widget. gỡ launcher sẽ xóa chúng.</string>
+    <string name="backup_left_out">không có trong tệp: linux và mọi thứ bên trong, thiết bị đã kết nối, mật khẩu và khóa lưu trong tiện ích. gỡ cài đặt launcher sẽ xóa chúng.</string>
     <string name="backup_exporting">đang xuất…</string>
     <string name="backup_exported">đã xuất</string>
     <string name="backup_export_failed">xuất thất bại: %1$s</string>
@@ -140,23 +140,23 @@
     <string name="backup_no_picker">điện thoại này không có trình chọn tệp</string>
     <string name="backup_export_about">lưu những mục bạn chọn vào một tệp. nhập tệp đó ở bản cài khác, như bản từ github.</string>
     <string name="backup_contents">trong tệp: %1$s</string>
-    <string name="backup_part_home">màn hình chính và widget</string>
-    <string name="backup_part_home_about">trang, thư mục, widget và giá trị đã lưu</string>
+    <string name="backup_part_home">màn hình chính và tiện ích</string>
+    <string name="backup_part_home_about">trang, thư mục, tiện ích và giá trị đã lưu</string>
     <string name="backup_part_style">giao diện</string>
     <string name="backup_part_style_about">diện mạo, cử chỉ, chủ đề và hình nền của bạn</string>
     <string name="backup_part_settings">cài đặt khác</string>
-    <string name="backup_part_settings_about">ngôn ngữ, giọng nói, trình soạn thảo</string>
-    <string name="backup_import_about">thay những gì ở đây bằng nội dung trong tệp. các widget khác của bạn vẫn còn. không thể hoàn tác: muốn giữ những gì đang có, hãy xuất trước. launcher khởi động lại và các ứng dụng linux đang mở sẽ đóng.</string>
-    <string name="backup_imported_todo">nếu đây là bản cài mới, hãy thiết lập lại: quyền, omalauncher làm ứng dụng màn hình chính, thư mục điện thoại, hình nền động, linux, thiết bị đã kết nối, lối tắt đã ghim, và mật khẩu cùng khóa trong widget nếu bạn chưa nhập chúng.</string>
-    <string name="backup_left_out_with_keys">không có trong tệp: linux và mọi thứ bên trong, thiết bị đã kết nối. gỡ launcher sẽ xóa chúng.</string>
+    <string name="backup_part_settings_about">ngôn ngữ, giọng nói, trình chỉnh sửa</string>
+    <string name="backup_import_about">thay những gì ở đây bằng nội dung trong tệp. các tiện ích khác của bạn vẫn còn. không thể hoàn tác: muốn giữ những gì đang có, hãy xuất trước. launcher khởi động lại và các ứng dụng linux đang mở sẽ đóng.</string>
+    <string name="backup_imported_todo">nếu đây là bản cài mới, hãy thiết lập lại: quyền, omalauncher làm ứng dụng màn hình chính, thư mục điện thoại, hình nền động, linux, thiết bị đã kết nối, lối tắt ứng dụng đã ghim, và mật khẩu cùng khóa trong tiện ích nếu bạn chưa nhập chúng.</string>
+    <string name="backup_left_out_with_keys">không có trong tệp: linux và mọi thứ bên trong, thiết bị đã kết nối. gỡ cài đặt launcher sẽ xóa chúng.</string>
     <string name="backup_part_keys">mật khẩu và khóa</string>
-    <string name="backup_part_keys_about">được lưu trong widget, khóa bằng mật khẩu bạn chọn</string>
-    <string name="backup_replaced">các widget này có ở cả hai nơi. bản trong tệp, cùng giá trị đã lưu, sẽ thay bản của bạn: %1$s</string>
+    <string name="backup_part_keys_about">được lưu trong tiện ích, khóa bằng mật khẩu bạn chọn</string>
+    <string name="backup_replaced">các tiện ích này có ở cả hai nơi. bản trong tệp, cùng giá trị đã lưu, sẽ thay bản của bạn: %1$s</string>
     <string name="backup_password">mật khẩu</string>
     <string name="backup_password_again">nhập lại mật khẩu</string>
     <string name="backup_password_new">chọn mật khẩu</string>
-    <string name="backup_password_about">nó khóa mật khẩu và khóa trong tệp. không có nó thì không nhập được, và không ai khôi phục được.</string>
-    <string name="backup_password_import">tệp có chứa mật khẩu và khóa. nhập mật khẩu của tệp, hoặc để trống để nhập mà không có chúng.</string>
+    <string name="backup_password_about">mật khẩu này bảo vệ các mật khẩu và khóa trong tệp. không có nó thì không nhập được chúng, và không ai khôi phục được nó.</string>
+    <string name="backup_password_import">tệp có chứa mật khẩu và khóa. điền mật khẩu của tệp, hoặc để trống để nhập tệp mà không kèm chúng.</string>
     <string name="backup_password_wrong">sai mật khẩu</string>
     <string name="backup_password_short">ít nhất %1$d ký tự</string>
     <string name="backup_passwords_differ">mật khẩu không khớp</string>

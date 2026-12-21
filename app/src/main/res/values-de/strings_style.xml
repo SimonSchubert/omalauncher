@@ -109,7 +109,7 @@
     <string name="style_keyboard_button">tastaturknopf</string>
     <string name="style_keyboard_button_hint">das ⌨ in der ecke von terminals und Linux-apps · ohne es öffnet ein tipp auf die zeile mit dem cursor die tastatur</string>
     <string name="style_terminal_opens_in">öffnet in</string>
-    <string name="style_terminal_built_in_hint">omaterminal: das eigene terminal von Omalauncher, mit der tastatur des handys wie in jeder app · für ab jetzt geöffnete terminals</string>
+    <string name="style_terminal_built_in_hint">omaterminal: das eigene terminal von Omalauncher, mit der tastatur des smartphones wie in jeder app · für ab jetzt geöffnete terminals</string>
     <plurals name="style_terminal_size">
         <item quantity="one">%1$s pt · %2$d spalte im hochformat</item>
         <item quantity="other">%1$s pt · %2$d spalten im hochformat</item>
@@ -162,7 +162,7 @@
     <string name="agents_intro">Installiert wie bei Omarchy, die meisten mit mise. Anmeldungen öffnen sich im Browser; füge Schlüssel über die Zwischenablage der Tastatur ein.</string>
     <string name="agents_open">öffnen</string>
     <string name="agents_remove">deinstallieren</string>
-    <string name="agents_still_running">%1$s läuft noch: schließ es und deinstalliere es dann noch mal</string>
+    <string name="agents_still_running">%1$s läuft noch: schließ es und deinstalliere es dann nochmal</string>
     <string name="agents_install">installieren</string>
     <string name="style_parallax">hintergrund-parallaxe</string>
     <string name="gestures_store">mehr panels im store</string>

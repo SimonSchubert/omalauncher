@@ -3,13 +3,13 @@
      screen (packages_), the licenses screen (licenses_), and the share activity (ShareInActivity). -->
 <resources>
     <!-- The phases of a fresh install, as the setup screen lists them. -->
-    <string name="linux_stage_download">pobierz arch linux</string>
-    <string name="linux_stage_extract">rozpakuj system</string>
-    <string name="linux_stage_configure">skonfiguruj pacman</string>
-    <string name="linux_stage_packages">zainstaluj aplikacje omarchy</string>
-    <string name="linux_stage_agents">zainstaluj agentów kodujących</string>
+    <string name="linux_stage_download">pobieranie arch linux</string>
+    <string name="linux_stage_extract">rozpakowywanie systemu</string>
+    <string name="linux_stage_configure">konfigurowanie pacmana</string>
+    <string name="linux_stage_packages">instalowanie aplikacji omarchy</string>
+    <string name="linux_stage_agents">instalowanie agentów kodujących</string>
     <!-- The last phase when coding agents were picked. %1$s: their names, comma-separated (Claude Code, Codex). -->
-    <string name="linux_stage_agents_named">zainstaluj %1$s</string>
+    <string name="linux_stage_agents_named">instalowanie: %1$s</string>
 
     <!-- What setup is doing right now, under its phase on the setup screen. Settings shows these lowercased while an
          update of an installed system runs them ("updating the system: installing packages…"). -->
@@ -78,7 +78,7 @@
     <string name="linux_agent_opencode">Agent open source, dowolny dostawca modeli</string>
     <string name="linux_agent_codex">Agent kodujący od OpenAI</string>
     <string name="linux_agent_grok">Agent kodujący od xAI</string>
-    <string name="linux_agent_copilot">Agent kodujący od GitHub</string>
+    <string name="linux_agent_copilot">Agent kodujący od GitHuba</string>
     <string name="linux_agent_crush">Agent do terminala od Charm</string>
     <string name="linux_agent_cursor">Agent do terminala od Cursor</string>
     <string name="linux_agent_antigravity">Agent kodujący Gemini od Google</string>
@@ -86,11 +86,11 @@
     <string name="linux_agent_hermes">Agent od Nous Research, około 2,5 GB</string>
     <string name="linux_agent_omp">Pi z wbudowanymi narzędziami i wtyczkami</string>
     <string name="linux_agent_ori">Agent kodujący od OpenRouter</string>
-    <string name="linux_agent_muse">Agent kodujący od Meta</string>
+    <string name="linux_agent_muse">Agent kodujący od Mety</string>
     <string name="linux_agent_kimi">Agent kodujący od Moonshot AI</string>
-    <string name="linux_agent_qwen">Agent kodujący Qwen od Alibaba</string>
+    <string name="linux_agent_qwen">Agent kodujący Qwen od Alibaby</string>
     <string name="linux_agent_mcode">Agent kodujący od MiniMax</string>
-    <string name="linux_agent_kiro">Agent kodujący od Amazon</string>
+    <string name="linux_agent_kiro">Agent kodujący od Amazona</string>
     <string name="linux_agent_kilo">Agent open source oparty na OpenCode</string>
     <string name="linux_agent_devin">Agent kodujący od Cognition</string>
     <string name="linux_agent_amp">Agent kodujący z ampcode.com</string>
@@ -138,19 +138,19 @@
     <string name="linux_removing">usuwanie linuksa…</string>
     <string name="linux_offer_title">arch linux, opcjonalnie</string>
     <string name="linux_offer_body">Aplikacje Linuksa, widżety terminala, agenci kodujący, pacman i Pliki. Około 1 GB do pobrania i 3 GB miejsca; instaluje się w tle.</string>
-    <string name="linux_install">zainstaluj linux</string>
+    <string name="linux_install">zainstaluj linuksa</string>
     <plurals name="linux_install_with_agents">
-        <item quantity="one">zainstaluj linux i %d agenta</item>
-        <item quantity="few">zainstaluj linux i %d agentów</item>
-        <item quantity="many">zainstaluj linux i %d agentów</item>
-        <item quantity="other">zainstaluj linux i %d agenta</item>
+        <item quantity="one">zainstaluj linuksa i %d agenta</item>
+        <item quantity="few">zainstaluj linuksa i %d agentów</item>
+        <item quantity="many">zainstaluj linuksa i %d agentów</item>
+        <item quantity="other">zainstaluj linuksa i %d agenta</item>
     </plurals>
     <string name="linux_arch">arch linux</string>
     <!-- %1$s: the size on disk, like 2.1 GB, or "measuring…". -->
     <string name="linux_installed_size">zainstalowano · %1$s</string>
     <string name="linux_measuring">mierzenie…</string>
-    <string name="linux_remove">usuń linux</string>
-    <string name="linux_remove_ask">usunąć linux?</string>
+    <string name="linux_remove">usuń linuksa</string>
+    <string name="linux_remove_ask">usunąć linuksa?</string>
     <string name="linux_remove_body">Usuwa aplikacje Linuksa, agentów kodujących, pakiety i wszystko w /root, np. Downloads. Motywy, tapety, widżety i twój ekran główny zostają.</string>
     <string name="linux_remove_confirm">usuń</string>
     <string name="linux_cancel">anuluj</string>
@@ -174,14 +174,14 @@
     <string name="linux_session_stopped">zatrzymana · nic nie działa i nic nie zostaje usunięte · pozostaje zatrzymana po restarcie</string>
     <string name="linux_stop">zatrzymaj</string>
     <string name="linux_start">uruchom</string>
-    <string name="linux_stop_ask">zatrzymać linux?</string>
-    <string name="linux_stop_body">Zamyka aplikacje Linuksa, terminale i agentów kodujących oraz przerywa to, co robiły. Nic nie zostaje usunięte. Widżety i aplikacje, które potrzebują Linuksa, czekają, aż znów go tu uruchomisz.</string>
+    <string name="linux_stop_ask">zatrzymać linuksa?</string>
+    <string name="linux_stop_body">Zamyka aplikacje Linuksa, terminale i agentów kodujących oraz przerywa ich pracę. Nic nie zostaje usunięte. Widżety i aplikacje, które potrzebują Linuksa, czekają, aż znów go tu uruchomisz.</string>
     <string name="linux_stop_confirm">zatrzymaj</string>
 
     <!-- The ongoing notification while Linux runs. -->
     <string name="linux_notification_channel">Sesja Linuksa</string>
     <!-- Name of the notification channel for what agents and scripts in Linux post with `omalauncher notify`, shown in Android's notification settings. -->
-    <string name="linux_notify_channel">Agenty i skrypty</string>
+    <string name="linux_notify_channel">Agenci i skrypty</string>
     <!-- %1$s: the install's phase (download arch linux). -->
     <string name="linux_notification_installing">Instalowanie Linuksa · %1$s</string>
     <!-- %1$d: percent done, %2$s: the install's phase (download arch linux). -->
@@ -199,7 +199,7 @@
     <!-- Settings › packages. -->
     <string name="packages_title">pakiety</string>
     <string name="packages_search">szukaj pakietów</string>
-    <string name="packages_intro">Pakiety Arch Linux ARM przez pacman i AUR przez yay. Instalowanie aktualizuje też system, więc może chwilę potrwać. Pakiety AUR są dodawane przez użytkowników i budowane na urządzeniu: najpierw sprawdź ich PKGBUILD na aur.archlinux.org.</string>
+    <string name="packages_intro">Pakiety Arch Linux ARM przez pacmana, a AUR przez yay. Instalowanie aktualizuje też system, więc może chwilę potrwać. Pakiety AUR są dodawane przez użytkowników i budowane na urządzeniu: najpierw sprawdź ich PKGBUILD na aur.archlinux.org.</string>
     <string name="packages_loading">wczytywanie…</string>
     <string name="packages_searching">wyszukiwanie…</string>
     <!-- %1$d: how many packages are installed. -->
@@ -253,16 +253,16 @@
     <string name="link_confirm">połącz</string>
     <string name="link_done">połączono. %1$s znajdzie to urządzenie w ciągu kilku sekund, gdy oba są w tej samej sieci.</string>
     <string name="link_close">zamknij</string>
-    <string name="link_unreadable">nie można odczytać tego kodu. pokaż nowy: w omarchy omalauncher na pasku, urządzenia, połącz urządzenie.</string>
+    <string name="link_unreadable">nie można odczytać tego kodu. pokaż nowy: w omarchy omalauncher na pasku, devices, connect a device.</string>
     <string name="link_needs_linux">połączenie urządzenia wymaga linuksa: zainstaluj go w ustawieniach, a potem zeskanuj kod ponownie.</string>
     <string name="link_computers_title">połączone urządzenia</string>
-    <string name="link_computers_none">brak · połącz jedno z omarchy</string>
+    <string name="link_computers_none">brak · połącz z poziomu omarchy</string>
     <string name="link_computers_listening">dostępne w sieci · port %1$d</string>
-    <string name="link_computers_waiting">jeszcze niedostępne · uruchamia je linux</string>
+    <string name="link_computers_waiting">jeszcze niedostępne · uruchomi to linux</string>
     <string name="link_unlink">rozłącz</string>
     <string name="link_computers_about">miej te same widżety, ich wartości, motyw i tło na swoich urządzeniach. połączone urządzenie może zmieniać widżety, motyw i tło tego urządzenia, gdy działa linux. nic więcej.</string>
     <string name="link_computers_how">połącz urządzenie</string>
-    <string name="link_computers_how_body">inny telefon: pokaż tu kod i zeskanuj go aparatem tamtego telefonu. omarchy: kliknij omalauncher na pasku, potem urządzenia, potem połącz urządzenie, i zeskanuj ten kod aparatem tego urządzenia. oba w tej samej sieci.</string>
+    <string name="link_computers_how_body">inny telefon: pokaż tu kod i zeskanuj go aparatem tamtego telefonu. omarchy: kliknij omalauncher na pasku, potem devices, potem connect a device, i zeskanuj ten kod aparatem tego urządzenia. oba w tej samej sieci.</string>
     <plurals name="link_computers_count">
         <item quantity="one">połączone: %1$d</item>
         <item quantity="few">połączone: %1$d</item>
@@ -286,7 +286,7 @@
     <string name="link_code_waiting">oczekiwanie na urządzenie…</string>
     <string name="link_code_done">połączono: %1$s.</string>
     <string name="link_code_failed">nie połączono żadnego urządzenia. spróbuj ponownie: oba potrzebują linuksa i tej samej sieci.</string>
-    <string name="link_device_asking">pytanie, co synchronizować…</string>
+    <string name="link_device_asking">sprawdzanie, co się synchronizuje…</string>
     <string name="link_pause">wstrzymaj</string>
     <string name="link_resume">wznów</string>
     <string name="link_paused">wstrzymano. żadne urządzenie nie łączy się z tym, a to nie śledzi żadnego, dopóki nie wznowisz.</string>

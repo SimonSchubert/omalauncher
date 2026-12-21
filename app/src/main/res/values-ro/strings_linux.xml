@@ -77,7 +77,7 @@
     <string name="linux_welcome_skip">continuă fără imagini de fundal</string>
     <string name="linux_welcome_skip_hint">Culorile temei se aplică oricum. Launcherul încearcă din nou mai târziu sau le poți descărca din setări › stil.</string>
     <string name="linux_agents_label">agenți de programare</string>
-    <string name="linux_agents_hint">Alege oricare pentru a-i instala odată cu Linux. Îi poți adăuga sau elimina mai târziu din setări.</string>
+    <string name="linux_agents_hint">Alege agenții pe care vrei să-i instalezi odată cu Linux. Poți adăuga sau elimina agenți mai târziu din setări.</string>
     <string name="linux_theme_label">temă</string>
     <string name="linux_more_themes">mai multe teme ›</string>
     <string name="linux_progress_title">se configurează linux</string>
@@ -116,8 +116,8 @@
     <string name="linux_gpu_turn_off">dezactivează</string>
     <string name="linux_gpu_turn_on">activează</string>
     <string name="linux_cpu_pinning_title">apeluri de sistem rapide</string>
-    <string name="linux_cpu_pinning_on">activat · ține Linux pe un singur nucleu CPU rapid · pentru programele pornite de acum înainte</string>
-    <string name="linux_cpu_pinning_off">dezactivat · pentru programele pornite de acum înainte</string>
+    <string name="linux_cpu_pinning_on">activate · ține Linux pe un singur nucleu CPU rapid · pentru programele pornite de acum înainte</string>
+    <string name="linux_cpu_pinning_off">dezactivate · pentru programele pornite de acum înainte</string>
     <string name="linux_session_title">sesiune</string>
     <string name="linux_session_running">rulează · aplicațiile Linux, terminalele și agenții funcționează</string>
     <string name="linux_session_starting">pornește…</string>
@@ -183,7 +183,7 @@
     <string name="link_confirm">conectează</string>
     <string name="link_done">conectat. %1$s găsește dispozitivul acesta în câteva secunde cât timp ambele sunt în aceeași rețea.</string>
     <string name="link_close">închide</string>
-    <string name="link_unreadable">codul acesta nu poate fi citit. afișează unul nou: în omarchy, omalauncher din bară, dispozitive, conectează un dispozitiv.</string>
+    <string name="link_unreadable">codul acesta nu poate fi citit. afișează unul nou: în omarchy, omalauncher din bară, devices, connect a device.</string>
     <string name="link_needs_linux">conectarea unui dispozitiv are nevoie de linux: instalează-l din setări, apoi scanează codul din nou.</string>
     <string name="link_computers_title">dispozitive conectate</string>
     <string name="link_computers_none">niciunul · conectează unul din omarchy</string>
@@ -192,7 +192,7 @@
     <string name="link_unlink">deconectează</string>
     <string name="link_computers_about">păstrează la fel pe toate dispozitivele tale widgeturile, valorile lor, tema și fundalul. un dispozitiv conectat poate schimba widgeturile, tema și fundalul acestuia, cât timp rulează linux. nimic altceva.</string>
     <string name="link_computers_how">conectează un dispozitiv</string>
-    <string name="link_computers_how_body">alt telefon: afișează un cod aici și scanează-l cu camera acelui telefon. omarchy: dă clic pe omalauncher în bară, apoi dispozitive, apoi conectează un dispozitiv și scanează codul cu camera acestui dispozitiv. ambele în aceeași rețea.</string>
+    <string name="link_computers_how_body">alt telefon: afișează un cod aici și scanează-l cu camera acelui telefon. omarchy: dă clic pe omalauncher în bară, apoi devices, apoi connect a device și scanează codul cu camera acestui dispozitiv. ambele în aceeași rețea.</string>
     <plurals name="link_computers_count">
         <item quantity="one">%1$d conectat</item>
         <item quantity="few">%1$d conectate</item>
@@ -214,7 +214,7 @@
     <string name="link_code_waiting">se așteaptă dispozitivul…</string>
     <string name="link_code_done">%1$s s-a conectat.</string>
     <string name="link_code_failed">nu s-a conectat niciun dispozitiv. încearcă din nou: ambele au nevoie de linux și de aceeași rețea.</string>
-    <string name="link_device_asking">se întreabă ce se sincronizează…</string>
+    <string name="link_device_asking">se verifică ce se sincronizează…</string>
     <string name="link_pause">întrerupe</string>
     <string name="link_resume">reia</string>
     <string name="link_paused">întrerupt. niciun dispozitiv nu ajunge la acesta și nici el nu urmează vreunul până nu reiei.</string>
@@ -224,7 +224,7 @@
     <string name="linux_app_deletes_file">Șterge %1$s.</string>
     <string name="linux_app_uninstall_failed">nu s-a putut dezinstala %1$s</string>
     <string name="licenses_use_digital_eye">imagine de fundal animată de daniil43ru</string>
-    <string name="licenses_use_jetbrains_mono">cifrele din imaginea de fundal cu ochiul digital</string>
+    <string name="licenses_use_jetbrains_mono">cifrele din imaginea de fundal digital eye</string>
     <string name="packages_missing">lipsesc (%1$d)</string>
     <string name="packages_missing_about">din import sau necesare widgeturilor tale.</string>
     <string name="packages_missing_forget">uită lista</string>

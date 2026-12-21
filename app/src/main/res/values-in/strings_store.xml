@@ -59,7 +59,7 @@
 
     <string name="store_needs_newer_detail">perlu launcher yang lebih baru (owl %1$d); perbarui launcher untuk menginstalnya</string>
     <string name="store_ai_rating">rating AI</string>
-    <string name="store_ai_rating_how">Bukan ulasan dari orang. Setiap model AI di bawah ditunjukkan ini berdampingan dengan yang lain dari toko berkali-kali, dan setiap kali memilih mana yang tampak lebih rapi dan mana yang lebih ingin kamu pakai terus. Pilihan itu mengurutkan seluruh toko, dan bintangnya adalah rata-rata nilai mereka.</string>
+    <string name="store_ai_rating_how">Bukan ulasan dari orang. Setiap model AI di bawah berkali-kali melihat yang ini berdampingan dengan yang lain dari toko, dan setiap kali memilih mana yang tampak lebih rapi dan mana yang lebih ingin kamu pakai terus. Pilihan itu menentukan peringkat seluruh toko, dan bintangnya adalah rata-rata nilai mereka.</string>
     <string name="store_ai_rating_close">tutup</string>
     <string name="store_ai_rating_by">diurutkan oleh</string>
     <string name="store_rating_claude">Claude</string>

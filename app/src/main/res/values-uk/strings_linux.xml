@@ -27,7 +27,7 @@
 
     <string name="linux_log_retrying">%1$s; ще одна спроба (%2$d з %3$d)</string>
     <string name="linux_log_step_failed">%1$s — помилка: %2$s; повторіть у налаштуваннях</string>
-    <string name="linux_log_agent_failed">%1$s не встановився; спробуйте ще раз у налаштуваннях › ШІ-агенти</string>
+    <string name="linux_log_agent_failed">не вдалося встановити %1$s; спробуйте ще раз у налаштуваннях › ШІ-агенти</string>
 
     <string name="linux_error_no_space">замало місця: Linux потрібно %1$s вільного місця, а на телефоні %2$s; звільніть місце й спробуйте ще раз</string>
     <string name="linux_error_out_of_space">на телефоні закінчилося місце; Linux потрібно близько %1$s вільного місця; звільніть місце й спробуйте ще раз</string>
@@ -35,8 +35,8 @@
     <string name="linux_error_cut_short">завантаження перервалося; повторіть, щоб продовжити</string>
     <string name="linux_error_move_download">не вдається перемістити завантажений файл</string>
     <string name="linux_error_cant_run">Linux не може виконувати команди тут (код %1$d)</string>
-    <string name="linux_error_kernel">ядро цього телефона не дозволяє програмам Linux запускати інші програми, тож налаштування не може продовжитися. кастомним прошивкам з ядром 4.14 потрібен коміт ядра 05b289263772 від їхнього розробника; див. github issue #105</string>
-    <string name="linux_error_command">`%1$s` завершилася з помилкою (код %2$d)</string>
+    <string name="linux_error_kernel">ядро цього телефона не дозволяє програмам Linux запускати інші програми, тож продовжити встановлення не можна. кастомним прошивкам з ядром 4.14 потрібен коміт ядра 05b289263772 від їхнього розробника; див. github issue #105</string>
+    <string name="linux_error_command">команда `%1$s` завершилася з помилкою (код %2$d)</string>
 
     <string name="linux_job_installing">встановлення</string>
     <string name="linux_job_removing">видалення</string>
@@ -48,27 +48,27 @@
 
     <string name="linux_updates_unreachable">не вдалося зв\'язатися з дзеркалами</string>
 
-    <string name="linux_agent_claude">Агент для програмування від Anthropic</string>
+    <string name="linux_agent_claude">ШІ-агент від Anthropic</string>
     <string name="linux_agent_opencode">Відкритий агент, будь-який постачальник моделей</string>
-    <string name="linux_agent_codex">Агент для програмування від OpenAI</string>
-    <string name="linux_agent_grok">Агент для програмування від xAI</string>
-    <string name="linux_agent_copilot">Агент для програмування від GitHub</string>
+    <string name="linux_agent_codex">ШІ-агент від OpenAI</string>
+    <string name="linux_agent_grok">ШІ-агент від xAI</string>
+    <string name="linux_agent_copilot">ШІ-агент від GitHub</string>
     <string name="linux_agent_crush">Агент для термінала від Charm</string>
     <string name="linux_agent_cursor">Агент для термінала від Cursor</string>
-    <string name="linux_agent_antigravity">Агент для програмування Gemini від Google</string>
-    <string name="linux_agent_pi">Мінімальний агент для програмування, що розширюється</string>
-    <string name="linux_agent_hermes">Агент від Nous Research, близько 2.5 ГБ</string>
+    <string name="linux_agent_antigravity">ШІ-агент Gemini від Google</string>
+    <string name="linux_agent_pi">Мінімалістичний розширюваний ШІ-агент</string>
+    <string name="linux_agent_hermes">Агент від Nous Research, близько 2,5 ГБ</string>
     <string name="linux_agent_omp">Pi з вбудованими інструментами й плагінами</string>
-    <string name="linux_agent_ori">Агент для програмування від OpenRouter</string>
-    <string name="linux_agent_muse">Агент для програмування від Meta</string>
-    <string name="linux_agent_kimi">Агент для програмування від Moonshot AI</string>
-    <string name="linux_agent_qwen">Агент для програмування Qwen від Alibaba</string>
-    <string name="linux_agent_mcode">Агент для програмування від MiniMax</string>
-    <string name="linux_agent_kiro">Агент для програмування від Amazon</string>
+    <string name="linux_agent_ori">ШІ-агент від OpenRouter</string>
+    <string name="linux_agent_muse">ШІ-агент від Meta</string>
+    <string name="linux_agent_kimi">ШІ-агент від Moonshot AI</string>
+    <string name="linux_agent_qwen">ШІ-агент Qwen від Alibaba</string>
+    <string name="linux_agent_mcode">ШІ-агент від MiniMax</string>
+    <string name="linux_agent_kiro">ШІ-агент від Amazon</string>
     <string name="linux_agent_kilo">Відкритий агент на основі OpenCode</string>
-    <string name="linux_agent_devin">Агент для програмування від Cognition</string>
-    <string name="linux_agent_amp">Агент для програмування від ampcode.com</string>
-    <string name="linux_agent_commandcode">Агент для програмування від commandcode.ai</string>
+    <string name="linux_agent_devin">ШІ-агент від Cognition</string>
+    <string name="linux_agent_amp">ШІ-агент від ampcode.com</string>
+    <string name="linux_agent_commandcode">ШІ-агент від commandcode.ai</string>
 
     <string name="linux_welcome_title">omarchy на головному екрані</string>
     <string name="linux_welcome_body">Теми й шпалери Omarchy, ваші Android-додатки та віджети на головному екрані. Arch Linux додасть термінальні додатки та ШІ-агентів — зараз або пізніше в налаштуваннях.</string>
@@ -77,7 +77,7 @@
     <string name="linux_welcome_choice_detail">термінальні додатки, агенти, pacman · ~1 ГБ завантаження, 3 ГБ місця</string>
     <string name="linux_welcome_start">почати</string>
     <string name="linux_welcome_start_linux">почати й налаштувати linux</string>
-    <string name="linux_welcome_start_hint">Зараз завантажуються шпалери теми, а інші теми Omarchy (близько 70 МБ) — у фоні.</string>
+    <string name="linux_welcome_start_hint">Шпалери теми завантажаться одразу, а інші теми Omarchy (близько 70 МБ) — у фоні.</string>
     <string name="linux_welcome_start_linux_hint">Linux завантажує близько 1 ГБ, тож краще через Wi-Fi, і займає 3 ГБ місця. Він встановлюється у фоні за 10–20 хвилин; головний екран готовий одразу.</string>
     <string name="linux_welcome_getting">завантаження %1$s</string>
     <string name="linux_welcome_theme_failed">тема не завантажилася</string>
@@ -85,16 +85,16 @@
     <string name="linux_welcome_skip">продовжити без шпалер</string>
     <string name="linux_welcome_skip_hint">Кольори теми однаково застосуються. Лаунчер спробує ще раз пізніше, або завантажте їх у налаштуваннях › стиль.</string>
 
-    <string name="linux_agents_label">ші-агенти</string>
+    <string name="linux_agents_label">ШІ-агенти</string>
     <string name="linux_agents_hint">Виберіть будь-які, щоб встановити разом із Linux. Додати чи видалити їх можна пізніше в налаштуваннях.</string>
     <string name="linux_theme_label">тема</string>
     <string name="linux_more_themes">більше тем ›</string>
 
-    <string name="linux_progress_title">налаштування linux</string>
-    <string name="linux_progress_stopped">налаштування зупинилося</string>
+    <string name="linux_progress_title">встановлення linux</string>
+    <string name="linux_progress_stopped">встановлення зупинилося</string>
     <string name="linux_try_again">ще раз</string>
     <string name="linux_cancel_install">скасувати встановлення</string>
-    <string name="linux_progress_background">Можете закрити це й користуватися лаунчером; налаштування триває у фоні.</string>
+    <string name="linux_progress_background">Можете закрити це й користуватися лаунчером; встановлення триває у фоні.</string>
     <string name="linux_output">вивід</string>
     <string name="linux_output_less">менше</string>
     <string name="linux_output_more">більше</string>
@@ -122,7 +122,7 @@
     <string name="linux_gpu_on">увімк · %1$s · для додатків, відкритих відтепер</string>
     <string name="linux_gpu_off_failed">вимк: GPU не пройшов перевірку після оновлення системи</string>
     <string name="linux_gpu_waiting">увімк · очікує перевірки</string>
-    <string name="linux_gpu_failed">GPU не пройшов перевірку; додатки працюють програмно</string>
+    <string name="linux_gpu_failed">GPU не пройшов перевірку; додатки працюють із програмним рендерингом</string>
     <string name="linux_gpu_offer">експериментально · %1$s · швидші додатки й ігри на OpenGL і Vulkan; термінальні додатки не змінюються</string>
     <string name="linux_retry">ще раз</string>
     <string name="linux_gpu_turn_off">вимкнути</string>
@@ -144,7 +144,7 @@
     <string name="linux_notify_channel">Агенти й скрипти</string>
     <string name="linux_notification_installing">Встановлення Linux · %1$s</string>
     <string name="linux_notification_installing_percent">Встановлення Linux · %1$d%% · %2$s</string>
-    <string name="linux_notification_failed">Налаштування Linux зупинилося · відкрийте налаштування › linux, щоб повторити</string>
+    <string name="linux_notification_failed">Встановлення Linux зупинилося · відкрийте налаштування › linux, щоб повторити</string>
     <string name="linux_notification_removing">Видалення Linux</string>
     <string name="linux_notification_running">Сеанс Linux працює</string>
 
@@ -184,33 +184,33 @@
     <string name="licenses_use_kotlin">середовище виконання мови</string>
     <string name="licenses_use_commons_compress">розпаковує завантаження</string>
     <string name="licenses_use_androidsvg">малює значки SVG</string>
-    <string name="licenses_use_zxing">малює QR-коди, якими діляться віджетами</string>
+    <string name="licenses_use_zxing">малює QR-коди, щоб ділитися віджетами</string>
     <string name="licenses_use_json">читає й записує JSON</string>
     <string name="licenses_use_ghostty">рушій omaterminal</string>
     <string name="licenses_use_ghostty_part">частина рушія omaterminal</string>
 
-    <string name="share_in_saving">зберігаємо в linux…</string>
+    <string name="share_in_saving">збереження в linux…</string>
     <string name="share_in_saved">збережено в ~/Downloads</string>
     <string name="share_in_failed">не вдалося зберегти в linux</string>
     <string name="share_in_no_linux">linux ще не налаштовано</string>
 
     <string name="link_title">під\'єднати пристрій</string>
     <string name="link_ask">%1$s хоче під\'єднатися до цього пристрою</string>
-    <string name="link_what">після під\'єднання він зможе переглядати, додавати, змінювати й видаляти твої віджети та синхронізувати їх, їхні значення, тему й фон — через мережу, поки працює linux. більше нічого на цьому пристрої.</string>
-    <string name="link_compare">під\'єднуй, лише якщо %1$s показує цей код:</string>
+    <string name="link_what">після під\'єднання він зможе переглядати, додавати, змінювати й видаляти ваші віджети та синхронізувати їх, їхні значення, тему й фон — через мережу, поки працює linux. більше нічого на цьому пристрої.</string>
+    <string name="link_compare">під\'єднуйте, лише якщо %1$s показує цей код:</string>
     <string name="link_confirm">під\'єднати</string>
     <string name="link_done">під\'єднано. %1$s знайде цей пристрій за кілька секунд, якщо обидва в одній мережі.</string>
     <string name="link_close">закрити</string>
-    <string name="link_unreadable">цей код не читається. покажи новий: в omarchy omalauncher на панелі, devices, connect a device.</string>
-    <string name="link_needs_linux">для під\'єднання пристрою потрібен linux: встанови його в налаштуваннях і знову відскануй код.</string>
+    <string name="link_unreadable">цей код не читається. покажіть новий: в omarchy omalauncher на панелі, devices, connect a device.</string>
+    <string name="link_needs_linux">для під\'єднання пристрою потрібен linux: встановіть його в налаштуваннях і знову відскануйте код.</string>
     <string name="link_computers_title">під\'єднані пристрої</string>
-    <string name="link_computers_none">немає · під\'єднай з omarchy</string>
+    <string name="link_computers_none">немає · під\'єднайте з omarchy</string>
     <string name="link_computers_listening">доступний у мережі · порт %1$d</string>
-    <string name="link_computers_waiting">поки недоступний · його запускає linux</string>
+    <string name="link_computers_waiting">поки недоступний · запрацює разом із linux</string>
     <string name="link_unlink">від\'єднати</string>
-    <string name="link_computers_about">однакові віджети, їхні значення, тема й фон на всіх твоїх пристроях. під\'єднаний пристрій може змінювати віджети, тему й фон цього, поки працює linux. більше нічого.</string>
+    <string name="link_computers_about">однакові віджети, їхні значення, тема й фон на всіх ваших пристроях. під\'єднаний пристрій може змінювати віджети, тему й фон на цьому, поки працює linux. більше нічого.</string>
     <string name="link_computers_how">під\'єднати пристрій</string>
-    <string name="link_computers_how_body">інший телефон: покажи тут код і відскануй його камерою того телефона. omarchy: натисни omalauncher на панелі, потім devices, потім connect a device, і відскануй той код камерою цього пристрою. обидва в одній мережі.</string>
+    <string name="link_computers_how_body">інший телефон: покажіть тут код і відскануйте його камерою того телефона. omarchy: натисніть omalauncher на панелі, потім devices, потім connect a device, і відскануйте той код камерою цього пристрою. обидва в одній мережі.</string>
     <plurals name="link_computers_count">
         <item quantity="one">%1$d під\'єднано</item>
         <item quantity="few">%1$d під\'єднано</item>
@@ -230,14 +230,14 @@
     </plurals>
     <string name="link_show_code">показати код</string>
     <string name="link_code_making">створюю код…</string>
-    <string name="link_code_scan">відскануй його камерою іншого пристрою; там спитають. під\'єднуй, лише якщо він показує:</string>
+    <string name="link_code_scan">відскануйте його камерою іншого пристрою; там з\'явиться запит. під\'єднуйте, лише якщо він показує:</string>
     <string name="link_code_waiting">чекаю на пристрій…</string>
     <string name="link_code_done">%1$s під\'єднано.</string>
-    <string name="link_code_failed">жоден пристрій не під\'єднався. спробуй знову: обом потрібен linux і одна мережа.</string>
+    <string name="link_code_failed">жоден пристрій не під\'єднався. спробуйте ще раз: на обох потрібен linux, і вони мають бути в одній мережі.</string>
     <string name="link_device_asking">питаю, що синхронізується…</string>
     <string name="link_pause">пауза</string>
     <string name="link_resume">відновити</string>
-    <string name="link_paused">на паузі. жоден пристрій не дістанеться до цього, і він ні за ким не стежить, доки не відновиш.</string>
+    <string name="link_paused">на паузі. інші пристрої не можуть зв\'язатися з цим, і він ні з ким не синхронізується, доки ви не відновите.</string>
     <string name="link_activity">активність</string>
     <string name="link_activity_none">поки нічого</string>
     <string name="linux_app_removes_package">Видаляє пакет %1$s і все, що було потрібне лише йому.</string>

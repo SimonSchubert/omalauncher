@@ -12,7 +12,7 @@
     <string name="home_create_app">app</string>
     <string name="home_create_panel">panel</string>
 
-    <string name="home_face_invite_title">un widget de pantalla completa propio</string>
+    <string name="home_face_invite_title">tu propio widget de pantalla completa</string>
     <string name="home_face_invite_text">Llena esta página con un widget de pantalla completa: un feed, un dashboard, una página de inicio, un juego. Di lo que quieres y %1$s lo crea aquí.</string>
     <string name="home_face_invite_text_no_agent">Llena esta página con un widget de pantalla completa: un feed, un dashboard, una página de inicio, un juego. Di lo que quieres y un agente lo crea aquí.</string>
     <string name="home_widget_invite_title">espacio para widgets</string>

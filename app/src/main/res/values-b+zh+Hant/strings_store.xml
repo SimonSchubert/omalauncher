@@ -59,12 +59,12 @@
 
     <string name="store_needs_newer_detail">需要新版啟動器（owl %1$d）；更新啟動器後即可安裝</string>
     <string name="store_ai_rating">AI 評分</string>
-    <string name="store_ai_rating_how">這不是使用者評價。下面每個 AI 模型都多次將它與商店中的其他項並排比較，每次選出哪個看起來更精緻、你更願意繼續使用哪個。這些選擇給整個商店排序，星級是它們評分的平均值。</string>
+    <string name="store_ai_rating_how">這不是使用者評價。下面每個 AI 模型都多次將它與商店中的其他項目並排比較，每次選出哪個看起來更精緻、你更願意繼續使用哪個。整個商店的排名由這些選擇得出，星級是各模型評分的平均值。</string>
     <string name="store_ai_rating_close">關閉</string>
-    <string name="store_ai_rating_by">排序模型</string>
+    <string name="store_ai_rating_by">評分模型</string>
     <string name="store_rating_claude">Claude</string>
     <string name="store_rating_grok">Grok</string>
-    <string name="store_ai_stars">AI 評分：5 星中的 %1$s 星</string>
+    <string name="store_ai_stars">AI 評分：%1$s 星（滿分 5 星）</string>
     <string name="store_may_have_changes">它可能包含你的修改，更新會覆蓋這些修改</string>
     <string name="store_you_changed">你修改過它，更新會覆蓋你的修改</string>
     <string name="store_update_anyway">仍然更新 %1$s → %2$s</string>

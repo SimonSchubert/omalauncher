@@ -84,9 +84,9 @@
     <!-- An entry's page. %1$d is the version of the widget language it needs. -->
     <string name="store_needs_newer_detail">بحاجة إلى مشغّل أحدث (⁨owl %1$d⁩)؛ حدّث المشغّل للتثبيت</string>
     <string name="store_ai_rating">تقييم الذكاء الاصطناعي</string>
-    <string name="store_ai_rating_how">ليست مراجعات من أشخاص. رأى كل نموذج ذكاء اصطناعي أدناه هذا بجانب عناصر أخرى من المتجر مرات عديدة، وفي كل مرة اختار أيها يبدو أكثر إتقانًا وأيها تفضّل الاستمرار في استخدامه. هذه الاختيارات ترتّب المتجر كله، والنجوم هي متوسط تقييماتها.</string>
+    <string name="store_ai_rating_how">ليست مراجعات من أشخاص. عُرض هذا العنصر على كل نموذج ذكاء اصطناعي أدناه بجانب عناصر أخرى من المتجر مرات عديدة، وسُئل النموذج في كل مرة أيها يبدو أكثر إتقانا وأيها يفضّل هو الاستمرار في استخدامه. هذه الاختيارات ترتّب المتجر كله، والنجوم هي متوسط تقييمات النماذج.</string>
     <string name="store_ai_rating_close">إغلاق</string>
-    <string name="store_ai_rating_by">الترتيب من</string>
+    <string name="store_ai_rating_by">بتقييم من</string>
     <string name="store_rating_claude">Claude</string>
     <string name="store_rating_grok">Grok</string>
     <string name="store_ai_stars">تقييم الذكاء الاصطناعي: %1$s من 5 نجوم</string>
@@ -283,17 +283,17 @@
     <string name="store_theme_no_colors">ليس فيها colors.toml ولا alacritty.toml</string>
     <string name="store_theme_cant_move">تعذر نقل السمة إلى مكانها</string>
     <string name="store_panels_title">متجر اللوحات</string>
-    <string name="store_panel_gesture_title">افتح %1$s بـ</string>
-    <string name="store_panel_instead">بدلًا من %1$s</string>
+    <string name="store_panel_gesture_title">فتح ⁨%1$s⁩ بـ</string>
+    <string name="store_panel_instead">بدلا من ⁨%1$s⁩</string>
     <string name="store_panel_not_now">ليس الآن</string>
-    <string name="store_panel_on">✓ يُفتح بـ: %1$s</string>
+    <string name="store_panel_on">✓ تُفتح بـ: %1$s</string>
     <string name="store_panel_pick">اختر إيماءة</string>
     <string name="store_kind_wallpapers">خلفيات متحركة</string>
     <string name="store_kind_wallpaper">خلفية متحركة</string>
     <string name="store_pick_wallpaper">اختر خلفية متحركة لترى ما تقرؤه</string>
     <string name="store_wallpapers_title">متجر الخلفيات</string>
     <string name="store_chip_wallpapers">خلفيات</string>
-    <string name="store_wallpaper_place_title">عرض %1$s على</string>
+    <string name="store_wallpaper_place_title">عرض ⁨%1$s⁩ على</string>
     <string name="store_wallpaper_both">الشاشة الرئيسية + شاشة القفل</string>
     <string name="store_wallpaper_on">✓ تظهر على: %1$s</string>
     <string name="store_wallpaper_pick">اختر شاشة</string>
@@ -301,5 +301,5 @@
     <string name="store_goes_with">يتناسب مع</string>
     <string name="store_install_both">تثبيت الاثنين</string>
     <string name="store_install_all">تثبيت الكل (%1$d)</string>
-    <string name="store_panel_will_open">يُفتح بـ: %1$s</string>
+    <string name="store_panel_will_open">تُفتح بـ: %1$s</string>
 </resources>

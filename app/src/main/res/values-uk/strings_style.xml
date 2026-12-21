@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="style_title">оформлення</string>
+    <string name="style_title">стиль</string>
 
     <string name="style_home_screen">головний екран</string>
     <string name="style_widgets">віджети</string>
@@ -40,14 +40,14 @@
     <string name="style_corners_soft">м\'які</string>
     <string name="style_corners_round">заокруглені</string>
     <string name="style_gaps_in">відступи всередині</string>
-    <string name="style_gaps_out">відступи назовні</string>
+    <string name="style_gaps_out">відступи зовні</string>
     <string name="style_border_width">товщина рамки</string>
-    <string name="style_opacity">щільність</string>
+    <string name="style_opacity">непрозорість</string>
     <string name="style_frosted_glass">матове скло</string>
     <string name="style_on">увімк</string>
     <string name="style_off">вимк</string>
     <string name="style_status_bar">рядок стану</string>
-    <string name="style_bars_background">тло</string>
+    <string name="style_bars_background">фон</string>
     <string name="style_font">шрифт</string>
     <string name="style_system_font">системний</string>
     <string name="style_text">текст</string>
@@ -101,15 +101,15 @@
 
     <string name="style_add_image">+ зображення</string>
     <string name="style_wallpaper_use">встановити як шпалери android + системні кольори</string>
-    <string name="style_remove_background_title">видалити тло?</string>
+    <string name="style_remove_background_title">видалити фон?</string>
 
     <string name="style_terminal_hint">для терміналів, відкритих відтепер · інші шрифти через pacman, як-от ttf-cascadia-code</string>
     <string name="style_keyboard_suggestions">підказки клавіатури</string>
     <string name="style_keyboard_suggestions_hint">підказки, безперервне введення і диктування; текст потрапляє в термінал по одному слову · з наступного відкриття клавіатури</string>
     <string name="style_keyboard_button">кнопка клавіатури</string>
-    <string name="style_keyboard_button_hint">⌨ у кутку терміналів і застосунків Linux · без неї клавіатуру відкриває дотик до рядка з курсором</string>
+    <string name="style_keyboard_button_hint">⌨ у кутку терміналів і додатків Linux · без неї клавіатуру відкриває дотик до рядка з курсором</string>
     <string name="style_terminal_opens_in">відкривати в</string>
-    <string name="style_terminal_built_in_hint">omaterminal: власний термінал Omalauncher, з клавіатурою телефона, як у будь-якому застосунку · для терміналів, відкритих відтепер</string>
+    <string name="style_terminal_built_in_hint">omaterminal: власний термінал Omalauncher, з клавіатурою телефона, як у будь-якому додатку · для терміналів, відкритих відтепер</string>
     <plurals name="style_terminal_size">
         <item quantity="one">%1$s пт · %2$d стовпець у книжковій орієнтації</item>
         <item quantity="few">%1$s пт · %2$d стовпці у книжковій орієнтації</item>
@@ -152,7 +152,7 @@
     <string name="gestures_lock_on">блокування екрана увімкнено</string>
     <string name="gestures_lock_off">блокування екрана вимкнено</string>
     <string name="gestures_lock_why">android дозволяє лаунчеру блокувати екран лише через службу спеціальних можливостей. служба omalauncher також дає агентам у linux користуватися екраном. увімкніть її у списку, що відкриється</string>
-    <string name="gestures_lock_restricted">якщо android каже, що це обмежене налаштування: про застосунок › ⋮ › дозволити обмежені налаштування, потім увімкніть</string>
+    <string name="gestures_lock_restricted">якщо android пише «налаштування з обмеженнями»: про додаток › ⋮ › дозволити налаштування з обмеженнями, потім увімкніть</string>
     <string name="gestures_hint">панелі — це owl-файли, і список додатків теж: змінюйте їх як віджети або створіть нову через агента в меню головного екрана. якщо на свайп угору нічого не призначено, натискання на рядок введення все одно відкриває список додатків</string>
     <string name="gestures_stock_drawer">стандартний список додатків</string>
     <string name="gestures_drawer_shows">список додатків → %1$s</string>
@@ -170,7 +170,7 @@
     <string name="agents_install">встановити</string>
     <string name="style_parallax">паралакс шпалер</string>
     <string name="gestures_store">більше панелей у магазині</string>
-    <string name="style_app_animation">анімація відкриття застосунків</string>
+    <string name="style_app_animation">анімація відкриття додатків</string>
     <string name="gestures_share">поділитися</string>
     <string name="gestures_app_drawer">список додатків</string>
     <string name="style_terminal_splash">анімація запуску</string>

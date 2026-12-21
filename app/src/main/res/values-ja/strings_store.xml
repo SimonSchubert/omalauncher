@@ -57,13 +57,13 @@
     <string name="store_badge_new">新着</string>
 
     <string name="store_needs_newer_detail">新しいバージョンのランチャーが必要です（owl %1$d）。インストールするには、ランチャーを更新してください</string>
-    <string name="store_ai_rating">AI評価</string>
-    <string name="store_ai_rating_how">人によるレビューではありません。下の各AIモデルがストアの他の項目と並べて何度も比較し、そのたびにどちらが洗練されて見えるか、どちらを使い続けたいかを選びました。その結果でストア全体を順位付けし、星はそれぞれの評価の平均です。</string>
+    <string name="store_ai_rating">AI 評価</string>
+    <string name="store_ai_rating_how">人によるレビューではありません。下の各 AI モデルがストアのほかの項目と並べて何度も比較し、そのたびにどちらが洗練されて見えるか、どちらを使い続けたいかを選びました。その結果でストア全体を順位付けし、星はそれぞれの評価の平均です。</string>
     <string name="store_ai_rating_close">閉じる</string>
-    <string name="store_ai_rating_by">順位のモデル</string>
+    <string name="store_ai_rating_by">順位付けしたモデル</string>
     <string name="store_rating_claude">Claude</string>
     <string name="store_rating_grok">Grok</string>
-    <string name="store_ai_stars">AI評価: 5つ星中%1$s</string>
+    <string name="store_ai_stars">AI 評価：星 5 つ中 %1$s</string>
     <string name="store_may_have_changes">変更を加えている可能性があり、更新すると上書きされます</string>
     <string name="store_you_changed">変更を加えているため、更新すると上書きされます</string>
     <string name="store_update_anyway">それでも更新 %1$s → %2$s</string>
@@ -204,7 +204,7 @@
     <string name="store_wallpaper_on">✓ 表示中：%1$s</string>
     <string name="store_wallpaper_pick">画面を選ぶ</string>
     <string name="store_added_wallpaper">✓ 壁紙の設定に追加しました</string>
-    <string name="store_goes_with">セットの相手</string>
+    <string name="store_goes_with">一緒に使うもの</string>
     <string name="store_install_both">両方インストール</string>
     <string name="store_install_all">%1$d 件すべてインストール</string>
     <string name="store_panel_will_open">%1$s で開きます</string>

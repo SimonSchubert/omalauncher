@@ -149,8 +149,8 @@
     <string name="gestures_lock_settings">impostazioni</string>
     <string name="gestures_lock_on">il blocco schermo è attivo</string>
     <string name="gestures_lock_off">il blocco schermo è disattivato</string>
-    <string name="gestures_lock_why">android permette a un launcher di bloccare lo schermo solo con un servizio di accessibilità. quello di omalauncher permette anche agli agenti in linux di usare lo schermo. attivalo nell\'elenco che si apre</string>
-    <string name="gestures_lock_restricted">se android dice che è un\'impostazione con limitazioni: info app › ⋮ › consenti impostazioni con limitazioni, poi attivalo</string>
+    <string name="gestures_lock_why">android permette a un launcher di bloccare lo schermo solo con un servizio di accessibilità. quello di omalauncher permette anche agli agenti in linux di usare lo schermo. attivalo nell’elenco che si apre</string>
+    <string name="gestures_lock_restricted">se android dice che è un’impostazione con limitazioni: info app › ⋮ › consenti impostazioni con limitazioni, poi attivalo</string>
     <string name="gestures_hint">i pannelli sono file owl, elenco app compreso: modificali come i widget, o creane uno con il tuo agente dal menu della home. se lo scorrimento verso l’alto non apre niente, un tocco sulla barra apre comunque l’elenco app</string>
     <string name="gestures_stock_drawer">l’elenco app originale</string>
     <string name="gestures_drawer_shows">l’elenco app mostra: %1$s</string>
@@ -174,7 +174,7 @@
     <string name="style_terminal_splash">animazione di avvio</string>
     <string name="style_page_turn">cambio pagina</string>
     <string name="style_page_turn_flat">piatto</string>
-    <string name="style_page_turn_curl">curva</string>
+    <string name="style_page_turn_curl">curvo</string>
     <string name="style_screens_frame">cornice</string>
     <string name="style_screens_wrap">schermo intero</string>
     <string name="style_screens_inset">con margine</string>

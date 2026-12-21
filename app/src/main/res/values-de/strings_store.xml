@@ -56,9 +56,9 @@
     <string name="store_reviewed">geprüfte %1$s von github.com/%2$s</string>
     <string name="store_loading">lädt…</string>
     <!-- %1$s is what they are, like "widgets". -->
-    <string name="store_empty">noch keine %1$s</string>
-    <string name="store_no_new">keine neuen %1$s</string>
-    <string name="store_none_installed">keine %1$s aus dem store installiert</string>
+    <string name="store_empty">%1$s: noch keine</string>
+    <string name="store_no_new">%1$s: nichts neues</string>
+    <string name="store_none_installed">%1$s: keine aus dem store installiert</string>
     <!-- %1$s is what was searched for. -->
     <string name="store_no_match">keine treffer für „%1$s“</string>
 

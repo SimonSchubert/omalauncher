@@ -247,6 +247,7 @@
     <string name="link_confirm">connect</string>
     <string name="link_done">connected. %1$s finds this device within seconds while both are on the same network.</string>
     <string name="link_close">close</string>
+    <!-- "devices" and "connect a device" are buttons of the Omarchy plugin, which is only in English: keep them. Also in link_computers_how_body. -->
     <string name="link_unreadable">this code can\'t be read. show a new one: in omarchy, omalauncher in the bar, devices, connect a device.</string>
     <string name="link_needs_linux">connecting a device needs linux: install it in settings, then scan the code again.</string>
     <string name="link_computers_title">connected devices</string>

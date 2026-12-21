@@ -50,7 +50,7 @@
     <string name="linux_job_checking">đang kiểm tra</string>
     <string name="linux_job_working">%1$s…</string>
 
-    <string name="linux_updates_unreachable">không kết nối được tới mirrors</string>
+    <string name="linux_updates_unreachable">không kết nối được tới các mirror</string>
 
     <!-- One line under each coding agent's name in the agent lists. -->
     <string name="linux_agent_claude">Tác nhân lập trình của Anthropic</string>
@@ -212,7 +212,7 @@
     <string name="link_computers_title">thiết bị đã kết nối</string>
     <string name="link_computers_none">chưa có · kết nối từ omarchy</string>
     <string name="link_computers_listening">truy cập được qua mạng · cổng %1$d</string>
-    <string name="link_computers_waiting">chưa truy cập được · linux sẽ khởi động</string>
+    <string name="link_computers_waiting">chưa truy cập được · linux sẽ khởi chạy tính năng này</string>
     <string name="link_unlink">ngắt kết nối</string>
     <string name="link_computers_about">giữ tiện ích, giá trị của chúng, chủ đề và hình nền giống nhau trên các thiết bị của bạn. thiết bị đã kết nối có thể đổi tiện ích, chủ đề và hình nền của thiết bị này khi linux đang chạy. không gì khác.</string>
     <string name="link_computers_how">kết nối thiết bị</string>
@@ -230,7 +230,7 @@
     </plurals>
     <string name="link_show_code">hiện mã</string>
     <string name="link_code_making">đang tạo mã…</string>
-    <string name="link_code_scan">quét bằng camera của thiết bị kia; bên đó sẽ hỏi. chỉ kết nối nếu nó hiện:</string>
+    <string name="link_code_scan">quét bằng camera của thiết bị kia; bên đó sẽ hỏi. chỉ kết nối nếu nó hiện mã này:</string>
     <string name="link_code_waiting">đang chờ thiết bị…</string>
     <string name="link_code_done">đã kết nối %1$s.</string>
     <string name="link_code_failed">chưa có thiết bị nào kết nối. thử lại: cả hai cần linux và cùng một mạng.</string>
@@ -246,6 +246,6 @@
     <string name="licenses_use_digital_eye">hình nền động của daniil43ru</string>
     <string name="licenses_use_jetbrains_mono">chữ số trong hình nền digital eye</string>
     <string name="packages_missing">còn thiếu (%1$d)</string>
-    <string name="packages_missing_about">từ lần nhập của bạn hoặc widget của bạn cần.</string>
+    <string name="packages_missing_about">từ lần nhập của bạn, hoặc tiện ích của bạn cần.</string>
     <string name="packages_missing_forget">bỏ danh sách</string>
 </resources>

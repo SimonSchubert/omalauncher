@@ -25,7 +25,7 @@
     <string name="store_pick_strip">scegli una barra app recenti per vedere cosa installa ed esegue</string>
 
     <string name="store_search">cerca tra %1$d %2$s</string>
-    <string name="store_tab_all">tutti</string>
+    <string name="store_tab_all">tutto</string>
     <string name="store_tab_new">novità</string>
     <string name="store_tab_installed">installati</string>
     <string name="store_category_other">altro</string>
@@ -114,8 +114,8 @@
     <string name="store_shared_not_widget">Questo link non contiene un widget: %1$s.</string>
     <string name="store_shared_unnamed_app">un’app</string>
     <string name="store_shared_unnamed_widget">un widget</string>
-    <string name="store_shared_info">in condivisione%1$s · %2$.1f KB</string>
-    <string name="store_shared_warning">Aggiungi solo se ti fidi di chi te l’ha mandato. Esegue i comandi qui sotto in Arch come te, con i tuoi file e la rete.</string>
+    <string name="store_shared_info">in condivisione con te%1$s · %2$.1f KB</string>
+    <string name="store_shared_warning">Aggiungi solo se ti fidi di chi te l’ha mandato. Esegue i comandi qui sotto in Arch a tuo nome, con accesso ai tuoi file e alla rete.</string>
     <string name="store_shared_needs_newer">richiede un launcher più recente (owl %1$d); aggiorna il launcher prima di aggiungere</string>
     <string name="store_shared_replace">sostituisci la versione di %1$s condivisa prima</string>
     <string name="store_add_to_drawer">aggiungi all’elenco app</string>
@@ -179,7 +179,7 @@
     </plurals>
     <string name="store_theme_header">creati dalla community, elencati su omarchy.org/themes · installati da GitHub</string>
     <string name="store_theme_sort">ordina</string>
-    <string name="store_theme_sort_listed">come elencati</string>
+    <string name="store_theme_sort_listed">ordine del sito</string>
     <string name="store_theme_sort_newest">più recenti</string>
     <string name="store_theme_sort_rating">valutazione</string>
     <string name="store_theme_in_use">✓ in uso</string>

@@ -80,8 +80,8 @@
     <string name="voice_default_named">predeterminada (%1$s)</string>
     <string name="voice_online">en línea</string>
     <string name="voice_speed">velocidad</string>
-    <string name="voice_tts_settings">ajustes de texto a voz</string>
-    <string name="voice_no_voice">Aún no hay una voz para %1$s en este teléfono: descarga una en los ajustes de texto a voz.</string>
+    <string name="voice_tts_settings">configuración de texto a voz</string>
+    <string name="voice_no_voice">Aún no hay una voz para %1$s en este teléfono: descarga una en la configuración de texto a voz.</string>
     <string name="voice_sample">Así sonarán las respuestas.</string>
     <string name="voice_recognition">reconocimiento de voz</string>
     <string name="voice_recognition_phone">el del teléfono</string>
@@ -96,13 +96,13 @@
     <string name="voice_parakeet_failed">la descarga se detuvo: %1$s</string>
     <string name="voice_parakeet_space">no hay espacio suficiente: faltan %1$s</string>
     <string name="voice_parakeet_damaged">la descarga llegó dañada; inténtalo de nuevo</string>
-    <string name="voice_parakeet_language">Parakeet no conoce el idioma %1$s: escucha el reconocimiento de voz del teléfono.</string>
+    <string name="voice_parakeet_language">Parakeet no conoce el idioma %1$s: en su lugar se usa el reconocimiento de voz del teléfono.</string>
     <string name="voice_reading">lectura en voz alta</string>
     <string name="voice_reading_phone">el texto a voz del teléfono</string>
     <string name="voice_reading_supertonic">Supertonic, en este teléfono</string>
     <string name="voice_supertonic_about">Supertonic lee las respuestas en voz alta en el propio teléfono: sin conexión, con voces naturales, en 31 idiomas. Una descarga de %1$s.</string>
     <string name="voice_supertonic_delete">eliminar Supertonic · %1$s</string>
-    <string name="voice_supertonic_language">Supertonic no conoce el idioma %1$s: lee el texto a voz del teléfono.</string>
+    <string name="voice_supertonic_language">Supertonic no conoce el idioma %1$s: en su lugar se usa el texto a voz del teléfono.</string>
     <string name="voice_female">femenina %1$d</string>
     <string name="voice_male">masculina %1$d</string>
     <string name="voice_send_after">enviar tras una pausa</string>
@@ -123,7 +123,7 @@
     <string name="voice_attach_failed">no se pudo adjuntar la imagen</string>
     <string name="voice_detach">quitar</string>
     <string name="screen_ask_title">¿dejar que un agente use %1$s?</string>
-    <string name="screen_ask_detail">quiere tocar y escribir ahí. permitir dura 10 minutos; siempre, hasta que lo desactives en ajustes</string>
+    <string name="screen_ask_detail">quiere tocar y escribir ahí. permitir dura 10 minutos; siempre, hasta que lo desactives en configuración</string>
     <string name="screen_ask_no">no</string>
     <string name="screen_ask_allow">permitir</string>
     <string name="screen_ask_always">siempre</string>

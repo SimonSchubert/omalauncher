@@ -5,7 +5,7 @@
     <string name="style_home_screen">layar utama</string>
     <string name="style_widgets">widget</string>
     <string name="style_screens">layar</string>
-    <string name="style_keybar">bilah tombol terminal</string>
+    <string name="style_keybar">keybar terminal</string>
     <string name="style_system_bars">bilah sistem</string>
     <string name="style_launcher_widgets">launcher &amp; widget</string>
     <string name="style_theme">tema</string>
@@ -34,7 +34,7 @@
     <string name="style_unfolded">terbuka</string>
     <string name="style_unfolded_own">layar sendiri</string>
     <string name="style_unfolded_pages">halaman</string>
-    <string name="style_unfolded_columns">kolom terbuka</string>
+    <string name="style_unfolded_columns">kolom saat terbuka</string>
     <string name="style_corners">sudut</string>
     <string name="style_corners_edge">tajam</string>
     <string name="style_corners_soft">lembut</string>
@@ -153,7 +153,7 @@
     <string name="gestures_swipe_down_nothing">geser ke bawah tidak membuka apa pun</string>
     <string name="gestures_double_tap_nothing">ketuk dua kali tidak melakukan apa-apa</string>
     <string name="gestures_until_fixed">%1$s sampai diperbaiki: %2$s</string>
-    <string name="gestures_keybar_until_fixed">bilah tombol terminal memakai bawaan sampai diperbaiki: %1$s</string>
+    <string name="gestures_keybar_until_fixed">keybar terminal memakai bawaan sampai diperbaiki: %1$s</string>
     <string name="gestures_strip_until_fixed">bilah aplikasi memakai bawaan sampai diperbaiki: %1$s</string>
 
     <string name="agents_title">agen coding</string>
@@ -172,7 +172,7 @@
     <string name="style_page_turn_flat">datar</string>
     <string name="style_page_turn_curl">gulung</string>
     <string name="style_screens_frame">bingkai</string>
-    <string name="style_screens_wrap">layar penuh</string>
+    <string name="style_screens_wrap">penuh</string>
     <string name="style_screens_inset">dengan jarak</string>
     <string name="style_wallpaper_animated">animasi</string>
     <string name="style_wallpaper">wallpaper</string>

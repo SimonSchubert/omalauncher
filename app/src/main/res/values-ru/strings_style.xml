@@ -42,7 +42,7 @@
     <string name="style_gaps_in">отступы внутри</string>
     <string name="style_gaps_out">отступы снаружи</string>
     <string name="style_border_width">толщина рамки</string>
-    <string name="style_opacity">плотность</string>
+    <string name="style_opacity">непрозрачность</string>
     <string name="style_frosted_glass">матовое стекло</string>
     <string name="style_on">вкл</string>
     <string name="style_off">выкл</string>
@@ -152,7 +152,7 @@
     <string name="gestures_lock_on">блокировка экрана включена</string>
     <string name="gestures_lock_off">блокировка экрана выключена</string>
     <string name="gestures_lock_why">android разрешает лаунчеру блокировать экран только через службу специальных возможностей. служба omalauncher также позволяет агентам в linux пользоваться экраном. включите её в открывшемся списке</string>
-    <string name="gestures_lock_restricted">если android пишет, что это ограниченная настройка: о приложении › ⋮ › разрешить ограниченные настройки, затем включите</string>
+    <string name="gestures_lock_restricted">если android пишет «настройки с ограниченным доступом»: о приложении › ⋮ › разрешить доступ к настройкам, затем включите</string>
     <string name="gestures_hint">панели — это owl-файлы, и список приложений тоже: меняйте их как виджеты или создайте новую через агента в меню главного экрана. если на свайп вверх ничего не назначено, нажатие на строку ввода всё равно открывает список приложений</string>
     <string name="gestures_stock_drawer">стандартный список приложений</string>
     <string name="gestures_drawer_shows">список приложений → %1$s</string>

@@ -83,7 +83,7 @@
     <string name="store_ai_rating">AI 평점</string>
     <string name="store_ai_rating_how">사용자 리뷰가 아닙니다. 아래의 각 AI 모델에 이 항목을 스토어의 다른 항목과 나란히 여러 번 보여 주고, 매번 어느 쪽이 더 완성도 있어 보이는지, 어느 쪽을 계속 쓰고 싶은지 물었습니다. 이 선택으로 스토어 전체의 순위를 매기며, 별점은 각 모델 평점의 평균입니다.</string>
     <string name="store_ai_rating_close">닫기</string>
-    <string name="store_ai_rating_by">순위 평가</string>
+    <string name="store_ai_rating_by">순위를 매긴 모델</string>
     <string name="store_rating_claude">Claude</string>
     <string name="store_rating_grok">Grok</string>
     <string name="store_ai_stars">AI 평점: 별 5개 중 %1$s개</string>
@@ -176,10 +176,10 @@
     <string name="store_share_too_big_link">너무 커서 링크로 보낼 수 없습니다. QR 코드로 공유하세요.</string>
     <!-- %1$s is the site, like "dpaste.com"; %2$d how many days it keeps it. -->
     <plurals name="store_share_pasted_permanent">
-        <item quantity="other">%1$s로 연결되며 %2$d일 후 사라집니다. 아래 링크는 영구적입니다.</item>
+        <item quantity="other">%1$s 링크이며 %2$d일 후 사라집니다. 아래 링크는 영구적입니다.</item>
     </plurals>
     <plurals name="store_share_pasted">
-        <item quantity="other">%1$s로 연결되며 %2$d일 후 사라집니다.</item>
+        <item quantity="other">%1$s 링크이며 %2$d일 후 사라집니다.</item>
     </plurals>
     <string name="store_share_permanent">영구적: 이미지에 파일 전체가 담겨 있습니다.</string>
     <string name="store_share_code">QR 코드 공유</string>
@@ -197,7 +197,7 @@
     <string name="store_issue_info">github.com/%1$s에 이슈로 올립니다. 검토가 끝나면 누구나 설치할 수 있습니다.</string>
     <string name="store_pr_info">또는 에이전트로 풀 리퀘스트를 만들면 미리보기도 추가할 수 있습니다.</string>
     <string name="store_create_pr">에이전트로 풀 리퀘스트 만들기</string>
-    <string name="store_open_issue">GitHub 이슈 열기</string>
+    <string name="store_open_issue">GitHub 이슈 만들기</string>
     <!-- %1$s is a web address. -->
     <string name="store_no_browser">%1$s을(를) 열 브라우저가 없습니다</string>
     <!-- %1$s is the site, like "dpaste.com". -->

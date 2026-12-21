@@ -92,7 +92,7 @@
     <string name="style_themes_not_installed">De thema\'s van Omarchy zijn nog niet geïnstalleerd. Ze worden gedownload van github.com/omacom/omarchy (~70 MB).</string>
     <string name="style_downloading">downloaden… %1$d MB</string>
     <string name="style_failed">mislukt: %1$s</string>
-    <string name="style_retry">opnieuw</string>
+    <string name="style_retry">opnieuw proberen</string>
     <string name="style_download_themes">thema\'s downloaden</string>
     <string name="style_add_image">+ afbeelding</string>
     <string name="style_wallpaper_use">gebruiken als android-achtergrond + systeemkleuren</string>
@@ -101,7 +101,7 @@
     <string name="style_keyboard_suggestions">toetsenbordsuggesties</string>
     <string name="style_keyboard_suggestions_hint">suggesties, glijdend typen en dicteren; tekst komt woord voor woord in de terminal · vanaf de volgende keer dat het toetsenbord opent</string>
     <string name="style_keyboard_button">toetsenbordknop</string>
-    <string name="style_keyboard_button_hint">de ⌨ in de hoek van terminals en Linux-apps · zonder tik je op de regel van de cursor om het toetsenbord te openen</string>
+    <string name="style_keyboard_button_hint">de ⌨ in de hoek van terminals en Linux-apps · staat hij uit, tik dan op de regel van de cursor om het toetsenbord te openen</string>
     <string name="style_terminal_opens_in">opent in</string>
     <string name="style_terminal_built_in_hint">omaterminal: de eigen terminal van Omalauncher, met het toetsenbord van de telefoon zoals in elke app · voor terminals die je vanaf nu opent</string>
     <plurals name="style_terminal_size">
@@ -109,12 +109,12 @@
         <item quantity="other">%1$s pt · %2$d kolommen staand</item>
     </plurals>
     <string name="pages_title">pagina\'s</string>
-    <string name="pages_intro">De pagina\'s van start, van links naar rechts. Sleep er een aan ≡ om hem te verplaatsen, of pak ≡ met toetsen op met Enter en verplaats hem met de pijltjes. Start opent op de eerste met tegels; schermvullende widgets daarvoor staan links ervan.</string>
+    <string name="pages_intro">De pagina\'s van je startscherm, van links naar rechts. Sleep er een aan ≡ om hem te verplaatsen, of gebruik toetsen: pak ≡ op met Enter en verplaats hem met de pijltjes. Het startscherm opent op de eerste met tegels; schermvullende widgets daarvoor staan links ervan.</string>
     <string name="pages_loading">laden…</string>
     <string name="pages_remove_named">%1$s weghalen?</string>
     <string name="pages_remove_page">deze pagina weghalen?</string>
     <string name="pages_remove_face_message">Het bestand gaat naar .removed/ in de widgetmap.</string>
-    <string name="pages_remove_tiles_message">%1$s. De widgets gaan naar .removed/ in de widgetmap; de apps gaan van start af en blijven geïnstalleerd.</string>
+    <string name="pages_remove_tiles_message">%1$s. De widgets gaan naar .removed/ in de widgetmap; de apps verdwijnen van het startscherm en blijven geïnstalleerd.</string>
     <string name="pages_remove">weghalen</string>
     <plurals name="pages_apps">
         <item quantity="one">%1$d app</item>
@@ -141,19 +141,19 @@
     <string name="gestures_lock_off">de schermvergrendeling staat uit</string>
     <string name="gestures_lock_why">android laat een launcher het scherm alleen vergrendelen via een toegankelijkheidsservice. die van omalauncher laat agents in linux ook het scherm gebruiken. zet hem aan in de lijst die opent</string>
     <string name="gestures_lock_restricted">als android zegt dat het een beperkte instelling is: app-info › ⋮ › beperkte instellingen toestaan, en zet hem dan aan</string>
-    <string name="gestures_hint">panelen zijn owl-bestanden, de lade ook: bewerk ze net als widgets, of maak er een met je agent vanuit het menu van start. als omhoog swipen niets doet, opent een tik op de balk nog steeds de lade</string>
+    <string name="gestures_hint">panelen zijn owl-bestanden, de lade ook: bewerk ze net als widgets, of maak er een met je agent vanuit het menu van het startscherm. als omhoog swipen niets doet, opent een tik op de balk nog steeds de lade</string>
     <string name="gestures_stock_drawer">de standaardlade</string>
     <string name="gestures_drawer_shows">de lade toont %1$s</string>
     <string name="gestures_swipe_down_nothing">omlaag swipen opent niets</string>
     <string name="gestures_double_tap_nothing">dubbeltikken doet niets</string>
     <string name="gestures_until_fixed">%1$s tot het is opgelost: %2$s</string>
     <string name="gestures_keybar_until_fixed">de terminal-toetsenbalk is de standaard tot het is opgelost: %1$s</string>
-    <string name="gestures_strip_until_fixed">de balk met recente apps is de standaard tot het is opgelost: %1$s</string>
+    <string name="gestures_strip_until_fixed">de app-balk is de standaard tot het is opgelost: %1$s</string>
     <string name="agents_title">codeeragents</string>
     <string name="agents_intro">Geïnstalleerd zoals Omarchy het doet, de meeste met mise. Inloggen gaat in je browser; plak sleutels via het klembord van het toetsenbord.</string>
     <string name="agents_open">openen</string>
-    <string name="agents_remove">weghalen</string>
-    <string name="agents_still_running">%1$s draait nog: sluit het en haal het dan opnieuw weg</string>
+    <string name="agents_remove">verwijderen</string>
+    <string name="agents_still_running">%1$s draait nog: sluit het en verwijder het dan opnieuw</string>
     <string name="agents_install">installeren</string>
     <string name="style_parallax">parallax van achtergrond</string>
     <string name="gestures_store">meer panelen in de winkel</string>
@@ -170,7 +170,7 @@
     <string name="style_wallpaper_animated">bewegend</string>
     <string name="style_wallpaper">achtergrond</string>
     <string name="style_wallpaper_lock">vergrendelscherm</string>
-    <string name="style_wallpaper_like_home">zelfde als start</string>
+    <string name="style_wallpaper_like_home">zelfde als startscherm</string>
     <string name="style_wallpaper_image">afbeelding</string>
     <string name="style_wallpaper_lock_use">tonen op vergrendelscherm</string>
     <string name="style_launcher_icons">launchericonen</string>
