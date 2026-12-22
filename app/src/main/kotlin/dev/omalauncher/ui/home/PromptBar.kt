@@ -223,7 +223,8 @@ internal fun PromptBar(
         // Focusing the field can raise the soft keyboard.
         if (panelShown && !speech.listening) {
             focus.requestFocus()
-            if (runtime.widgets.drawerPanel()?.let { runtime.widgets.panelInstance(it) }?.second?.program?.keyboard != false) keyboard?.show() else keyboard?.hide()
+            if (drawerTypes) keyboard?.show() else keyboard?.hide()
+    val drawerTypes = runtime.widgets.drawerPanel()?.let { runtime.widgets.panelInstance(it) }?.second?.program?.keyboard != false
         } else if (!panelShown && focused) {
             focusManager.clearFocus()
             keyboard?.hide()
@@ -286,7 +287,7 @@ internal fun PromptBar(
                     maxLines = 5,
                     textStyle = look.style(if (listening) look.accent else look.text, TextSize.Item),
                     cursorBrush = SolidColor(look.accent),
-                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
+                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send, showKeyboardOnFocus = drawerTypes),
                     keyboardActions = KeyboardActions(onSend = { submit() }),
                     modifier =
                         Modifier
