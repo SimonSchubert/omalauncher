@@ -356,7 +356,7 @@ class WidgetInstance(
             "accent" -> Palette.accent
             "foreground" -> Palette.foreground
             "background" -> Palette.background
-            "muted" -> Palette.muted
+            "muted" -> Palette.themeMuted
             "surface" -> Palette.surface
             "border" -> Palette.border
             "white" -> androidx.compose.ui.graphics.Color.White
