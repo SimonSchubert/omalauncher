@@ -203,7 +203,7 @@
     <string name="packages_none">no packages match</string>
     <!-- Search results. English keeps "1 results" as the app always showed it. -->
     <plurals name="packages_results">
-        <item quantity="one">%d results</item>
+        <item quantity="one">%d result</item>
         <item quantity="other">%d results</item>
     </plurals>
     <!-- In place of remove, for packages the launcher needs. -->

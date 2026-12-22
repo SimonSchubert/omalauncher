@@ -931,7 +931,7 @@ private fun CardLabel(
         }
         description?.let { BasicText(it, style = Mono.copy(color = Palette.foreground, fontSize = TextSize.Small), maxLines = 2, overflow = TextOverflow.Ellipsis) }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            BasicText(status, Modifier.weight(1f, fill = false), style = Mono.copy(color = color, fontSize = TextSize.Small), maxLines = 1, overflow = TextOverflow.Ellipsis)
+            BasicText(status, Modifier.weight(1f), style = Mono.copy(color = color, fontSize = TextSize.Small), maxLines = 1, overflow = TextOverflow.Ellipsis)
             stars?.let { stars ->
                 val label = stringResource(R.string.store_ai_stars, starsText(stars))
                 BasicText(
