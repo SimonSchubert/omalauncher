@@ -353,7 +353,7 @@ private fun FrameClock(
         inst.startClock(start)
         var frame = 0L
         var unread = 0
-        var due = start
+        val pacer = TickPacer(start)
         var last = start
         while (true) {
             if (covered()) snapshotFlow { covered() }.first { !it }
@@ -367,15 +367,13 @@ private fun FrameClock(
                 rate = inst.frameRate()
                 val now = withFrameNanos { it }
                 start += now - last
-                due = now
+                pacer.restart(now)
                 last = now
                 inst.startClock(start)
             }
             val tick = (1e9 / rate).toLong()
             withFrameNanos { now ->
-                if (due - now > tick) due = now
-                if (now < due - tick / 4) return@withFrameNanos
-                due = if (now - due > tick) now + tick else due + tick
+                if (!pacer.ticks(now, tick)) return@withFrameNanos
                 if (inst.slow && frame++ % 2 != 0L) return@withFrameNanos
                 unread = if (inst.timeRead) 0 else unread + 1
                 inst.timeRead = false
@@ -1323,7 +1321,7 @@ private fun TextNode(
             "small", "label" -> 11.sp
             else -> WIDGET_TEXT_SIZE
         }
-    val defaultColor: () -> Color = if (style == "muted" || style == "label") ({ Palette.muted }) else ({ Palette.foreground })
+    val defaultColor: () -> Color = if (style == "muted" || style == "label") ({ Palette.themeMuted }) else ({ Palette.foreground })
     val color = p.color("color", defaultColor)
     val rtl = p.inst.program.rtl
     val textStyle =

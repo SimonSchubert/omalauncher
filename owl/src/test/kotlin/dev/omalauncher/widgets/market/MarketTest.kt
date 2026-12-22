@@ -1,5 +1,6 @@
 package dev.omalauncher.widgets.market
 
+import dev.omalauncher.widgets.lang.ANDROID
 import dev.omalauncher.widgets.lang.Compiler
 import dev.omalauncher.widgets.lang.OwlKind
 import dev.omalauncher.widgets.lang.WidgetError
@@ -21,6 +22,22 @@ class MarketTest {
           Text { text: df }
         }
         """.trimIndent()
+
+    private fun listed(commands: List<String>) =
+        CatalogEntry("a/b", "b", "a", "1.0", "", "MIT", "widgets/a/b/widget.owl", "", null, emptyMap(), commands, null)
+
+    @Test fun readingThePhoneNeedsNoLinux() {
+        for (source in ANDROID) {
+            val kind = if (source == "drawer") "panel" else if (source == "strip") "strip" else "widget"
+            val p = Compiler.compile("$kind \"t\" {\n meta { owl: ${Compiler.LEVEL} }\n source x = android.$source\n Text { text: \"x\" }\n}")
+            assertFalse("android.$source: ${p.commands}", listed(p.commands).needsLinux)
+        }
+        val taps = Compiler.compile("widget {\n meta { owl: ${Compiler.LEVEL} }\n state t = \"\"\n Text { text: t; onTap: { t = paste(); ask(\"hi\"); ask(t) } }\n}")
+        assertEquals(3, taps.commands.size)
+        assertFalse(listed(taps.commands).needsLinux)
+        assertFalse(listed(listOf("${Compiler.IF_LINUX}uptime", "http GET https://x.test")).needsLinux)
+        assertTrue(listed(listOf("read how the phone is tilted while it shows", "uptime")).needsLinux)
+    }
 
     @Test fun aHeavyShaderIsRefused() {
         fun shader(n: Int) =
@@ -128,6 +145,17 @@ class MarketTest {
         val json = Catalog.write(listOf(r.entry(null)), "now", "panels")
         assertEquals("simon/dock", Catalog.parse(json, "panels").single().id)
         assertTrue(Catalog.parse(json, "apps").isEmpty())
+    }
+
+    @Test fun wallpapersGoUnderWallpapers() {
+        val wallpaper = "wallpaper \"embers\" {\n  meta { owl: 32; description: \"embers that rise\"; version: \"1.0\"; license: \"MIT\"; category: \"fun\" }\n  Text { text: \"x\" }\n}"
+        val r = Review("wallpapers/simon/embers/wallpaper.owl", wallpaper)
+        assertEquals(emptyList<String>(), r.errors + r.warnings)
+        assertEquals(OwlKind.Wallpaper, r.kind)
+        assertTrue(Review("widgets/simon/embers/widget.owl", wallpaper).errors.single().contains("it goes at wallpapers/<author>/<name>/wallpaper.owl"))
+        val json = Catalog.write(listOf(r.entry(null)), "now", "wallpapers")
+        assertEquals("simon/embers", Catalog.parse(json, "wallpapers").single().id)
+        assertTrue(Catalog.parse(json, "panels").isEmpty())
     }
 
     @Test fun webFilesFromAnyServerAreFlagged() {
@@ -358,5 +386,33 @@ class MarketTest {
     @Test fun aNewerCatalogFormatAsksForAnUpdate() {
         val e = assertThrows(WidgetError::class.java) { Catalog.parse("{\"format\": ${Catalog.FORMAT + 1}, \"widgets\": []}") }
         assertTrue(e.message!!.contains("newer launcher"))
+    }
+
+    private val coast = Partner(OwlKind.Face, "simon/coast")
+    private val drawer = Partner(OwlKind.Panel, "simon/coast")
+    private val inStore = setOf(coast, drawer, Partner(OwlKind.Panel, "mira/drawer"))
+
+    @Test fun oneWithTxtLinksBothEntries() {
+        val links = Catalog.companions(mapOf("faces/simon/coast" to "# the set\npanels/simon/coast  # its drawer\n")) { it in inStore }
+        assertEquals(mapOf(coast to listOf(drawer), drawer to listOf(coast)), links)
+        val both = mapOf("faces/simon/coast" to "panels/simon/coast", "panels/simon/coast" to "faces/simon/coast")
+        assertEquals(links, Catalog.companions(both) { it in inStore })
+    }
+
+    @Test fun withTxtTakesOnlyTheAuthorsOwnEntriesInTheStore() {
+        fun problems(line: String) = Catalog.withProblems("faces/simon/coast", line) { it in inStore }
+        assertEquals(emptyList<String>(), problems("panels/simon/coast"))
+        assertTrue(problems("panels/mira/drawer").single().contains("same author"))
+        assertTrue(problems("panels/simon/gone").single().contains("isn't in the store"))
+        assertTrue(problems("faces/simon/coast").single().contains("its own folder"))
+        assertTrue(problems("../secrets").single().contains("one folder per line"))
+        assertEquals(emptyMap<Partner, List<Partner>>(), Catalog.companions(mapOf("faces/simon/coast" to "panels/mira/drawer")) { it in inStore })
+    }
+
+    @Test fun companionsRoundTripAndAnotherAuthorsAreIgnored() {
+        val e = Review("widgets/simon/disk/widget.owl", good).entry(null).copy(goesWith = listOf(drawer))
+        val json = Catalog.write(listOf(e), "now")
+        assertEquals(listOf(drawer), Catalog.parse(json).single().goesWith)
+        assertEquals(emptyList<Partner>(), Catalog.parse(json.replace("panels/simon/coast", "panels/mira/drawer")).single().goesWith)
     }
 }

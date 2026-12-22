@@ -118,7 +118,7 @@ internal fun PagesScreen(
                     }
                     val lifted = dragged == page || grabbed != null && grabbed == pages.indexOf(page)
                     PageRow(
-                        page = page,
+                        isHome = page == homePageIn(pages, LauncherStyle.homePage),
                         items = engine.itemsOn(page),
                         owner = engine.layout.owner(engine.itemsOn(page)) as? WidgetItem,
                         lifted = lifted,
@@ -229,7 +229,7 @@ private fun pageContents(items: List<HomeItem>): String {
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun PageRow(
-    page: Int,
+    isHome: Boolean,
     items: List<HomeItem>,
     owner: WidgetItem?,
     lifted: Boolean,
@@ -257,8 +257,8 @@ private fun PageRow(
                 BasicText(
                     when {
                         spec?.error != null -> stringResource(R.string.pages_doesnt_compile)
+                        isHome -> stringResource(R.string.pages_home)
                         spec != null -> stringResource(R.string.pages_face)
-                        page == 1 -> stringResource(R.string.pages_home)
                         else -> ""
                     },
                     style = Mono.copy(color = if (spec?.error != null) Palette.red else Palette.muted, fontSize = TextSize.Small),

@@ -54,16 +54,16 @@
     <string name="permissions_calendar">календарь</string>
     <string name="permissions_calendar_uses">ваши события, только чтение · виджеты календаря · агенты через omalauncher calendar</string>
     <string name="permissions_call_log">журнал звонков</string>
-    <string name="permissions_call_log_uses">ваши звонки и удаление смахнутых · приложения-телефоны</string>
+    <string name="permissions_call_log_uses">ваши звонки и удаление смахнутых · приложения для звонков</string>
     <string name="permissions_sms">SMS</string>
     <string name="permissions_sms_uses">ваши SMS и отправка написанных · приложения и виджеты сообщений</string>
-    <string name="permissions_restricted_settings">нажмите ⋮ › разрешить настройки с ограниченным доступом и повторите</string>
+    <string name="permissions_restricted_settings">нажмите ⋮ › разрешить доступ к настройкам и повторите</string>
     <string name="permissions_contacts">контакты</string>
-    <string name="permissions_contacts_uses">имена и номера, только чтение · приложения-телефоны</string>
+    <string name="permissions_contacts_uses">имена и номера, только чтение · приложения для звонков</string>
     <string name="permissions_phone">звонки</string>
-    <string name="permissions_phone_uses">звонки, которые вы начинаете из приложения-телефона</string>
+    <string name="permissions_phone_uses">звонки, которые вы начинаете из приложения для звонков</string>
     <string name="permissions_kept_calls">сохранённые звонки</string>
-    <string name="permissions_kept_calls_uses">whatsapp, messenger и без журнала звонков звонки телефона, из их уведомлений · только на телефоне · выключение их удаляет</string>
+    <string name="permissions_kept_calls_uses">whatsapp, messenger, а без журнала звонков — и звонки телефона · берутся из уведомлений · только на телефоне · при выключении удаляются</string>
     <string name="permissions_bluetooth">bluetooth</string>
     <string name="permissions_bluetooth_uses">заряд и настройки ваших AirPods · виджеты AirPods · агенты через omalauncher airpods</string>
     <string name="permissions_notifications">уведомления</string>
@@ -78,7 +78,7 @@
     <string name="settings_hall_of_fame">зал славы</string>
     <string name="hall_of_fame_empty">пока нет постов</string>
     <string name="hall_of_fame_offline">не удалось загрузить посты из X</string>
-    <string name="hall_of_fame_intro">подборка домашних экранов и крутых сетапов от сообщества. хочешь попасть сюда? отметь %1$s в X.</string>
+    <string name="hall_of_fame_intro">подборка домашних экранов и крутых сетапов от сообщества. хотите попасть сюда? отметьте %1$s в X.</string>
 
     <string name="settings_system_updating">обновление системы: %1$s…</string>
     <string name="settings_system_update_failed">обновление системы не завершилось</string>
@@ -107,7 +107,7 @@
     <string name="permissions_steps_uses">ваши шаги за сегодня, со счётчика шагов · виджеты шагов · агенты через omalauncher steps</string>
     <string name="permissions_screen_agent">блокировка экрана и агенты</string>
     <string name="permissions_screen_agent_uses">служба специальных возможностей · двойное касание блокирует экран · агенты в linux читают экран, делают скриншоты, нажимают и печатают в разрешённых вами приложениях · пузырь голоса появляется поверх других приложений</string>
-    <string name="screen_agent_description">Позволяет Omalauncher блокировать экран при двойном касании главного экрана или по запросу виджета. Позволяет агентам-программистам в Linux Omalauncher читать экран, делать скриншоты, нажимать и печатать в приложении, когда вы его разрешите, и во время разговора показывает пузырь голоса Omalauncher поверх других приложений. При выключении разрешённые приложения забываются.</string>
+    <string name="screen_agent_description">Позволяет Omalauncher блокировать экран при двойном касании главного экрана или по запросу виджета. Позволяет ИИ-агентам в Linux Omalauncher читать экран, делать скриншоты, нажимать и печатать в приложении, когда вы его разрешите, и во время разговора показывает пузырь голоса Omalauncher поверх других приложений. При выключении разрешённые приложения забываются.</string>
     <string name="backup_title">резервная копия</string>
     <string name="backup_subtitle">экспорт и импорт главного экрана, виджетов и оформления</string>
     <string name="backup_export">экспорт</string>
@@ -119,7 +119,7 @@
     <string name="backup_reading">чтение файла…</string>
     <string name="backup_restarting">перезапуск…</string>
     <string name="backup_cant_read">не удалось прочитать файл: %1$s</string>
-    <string name="backup_not_an_export">этот файл не экспорт omalauncher или повреждён</string>
+    <string name="backup_not_an_export">этот файл — не экспорт omalauncher, или он повреждён</string>
     <string name="backup_newer">создан в omalauncher %1$s, который новее этого. сначала обновите этот лаунчер.</string>
     <string name="backup_confirm_title">импортировать этот файл?</string>
     <string name="backup_made">экспортировано %1$s из omalauncher %2$s</string>
@@ -149,7 +149,7 @@
     <string name="backup_password_short">минимум символов: %1$d</string>
     <string name="backup_passwords_differ">пароли не совпадают</string>
     <string name="backup_part_linux_apps">приложения linux</string>
-    <string name="backup_part_linux_apps_about">список установленных вами. после импорта их можно снова установить в настройки › пакеты.</string>
+    <string name="backup_part_linux_apps_about">список установленных вами. после импорта их можно снова установить в разделе настройки › пакеты.</string>
     <string name="backup_part_none">нет</string>
     <string name="settings_packages_missing">не хватает: %1$d. нажмите, чтобы установить</string>
 </resources>

@@ -59,12 +59,12 @@
 
     <string name="store_needs_newer_detail">需要新版启动器（owl %1$d）；更新启动器后即可安装</string>
     <string name="store_ai_rating">AI 评分</string>
-    <string name="store_ai_rating_how">这不是用户评价。下面每个 AI 模型都多次将它与商店中的其他项并排比较,每次选出哪个看起来更精致、你更愿意继续使用哪个。这些选择给整个商店排序,星级是它们评分的平均值。</string>
+    <string name="store_ai_rating_how">这不是用户评价。下面每个 AI 模型都多次将它与商店中的其他项目并排比较，每次选出哪个看起来更精致、你更愿意继续使用哪个。整个商店的排名由这些选择得出，星级是各模型评分的平均值。</string>
     <string name="store_ai_rating_close">关闭</string>
-    <string name="store_ai_rating_by">排序模型</string>
+    <string name="store_ai_rating_by">评分模型</string>
     <string name="store_rating_claude">Claude</string>
     <string name="store_rating_grok">Grok</string>
-    <string name="store_ai_stars">AI 评分:5 星中的 %1$s 星</string>
+    <string name="store_ai_stars">AI 评分：%1$s 星（满分 5 星）</string>
     <string name="store_may_have_changes">它可能包含你的修改，更新会覆盖这些修改</string>
     <string name="store_you_changed">你修改过它，更新会覆盖你的修改</string>
     <string name="store_update_anyway">仍然更新 %1$s → %2$s</string>
@@ -198,4 +198,16 @@
     <string name="store_kind_wallpapers">动态壁纸</string>
     <string name="store_kind_wallpaper">动态壁纸</string>
     <string name="store_pick_wallpaper">选一个动态壁纸，看看它会读取什么</string>
+    <string name="store_wallpapers_title">壁纸商店</string>
+    <string name="store_chip_wallpapers">壁纸</string>
+    <string name="store_wallpaper_place_title">在哪里显示 %1$s</string>
+    <string name="store_wallpaper_both">主屏幕 + 锁屏</string>
+    <string name="store_wallpaper_on">✓ 显示于：%1$s</string>
+    <string name="store_wallpaper_pick">选择屏幕</string>
+    <string name="store_added_wallpaper">✓ 已在壁纸设置中</string>
+    <string name="store_goes_with">配套</string>
+    <string name="store_install_both">两个都安装</string>
+    <string name="store_install_all">全部安装（%1$d）</string>
+    <string name="store_panel_will_open">通过%1$s打开</string>
+    <string name="store_wallpaper_needs_android_13">在这部手机上可能只显示单一颜色：用着色器绘制的壁纸需要 Android 13</string>
 </resources>

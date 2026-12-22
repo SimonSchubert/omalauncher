@@ -59,7 +59,7 @@
 
     <string name="store_needs_newer_detail">perlu launcher yang lebih baru (owl %1$d); perbarui launcher untuk menginstalnya</string>
     <string name="store_ai_rating">rating AI</string>
-    <string name="store_ai_rating_how">Bukan ulasan dari orang. Setiap model AI di bawah ditunjukkan ini berdampingan dengan yang lain dari toko berkali-kali, dan setiap kali memilih mana yang tampak lebih rapi dan mana yang lebih ingin kamu pakai terus. Pilihan itu mengurutkan seluruh toko, dan bintangnya adalah rata-rata nilai mereka.</string>
+    <string name="store_ai_rating_how">Bukan ulasan dari orang. Setiap model AI di bawah berkali-kali melihat yang ini berdampingan dengan yang lain dari toko, dan setiap kali memilih mana yang tampak lebih rapi dan mana yang lebih ingin kamu pakai terus. Pilihan itu menentukan peringkat seluruh toko, dan bintangnya adalah rata-rata nilai mereka.</string>
     <string name="store_ai_rating_close">tutup</string>
     <string name="store_ai_rating_by">diurutkan oleh</string>
     <string name="store_rating_claude">Claude</string>
@@ -198,4 +198,16 @@
     <string name="store_kind_wallpapers">wallpaper animasi</string>
     <string name="store_kind_wallpaper">wallpaper animasi</string>
     <string name="store_pick_wallpaper">pilih wallpaper animasi untuk melihat apa yang dibacanya</string>
+    <string name="store_wallpapers_title">toko wallpaper</string>
+    <string name="store_chip_wallpapers">wallpaper</string>
+    <string name="store_wallpaper_place_title">tampilkan %1$s di</string>
+    <string name="store_wallpaper_both">layar utama + layar kunci</string>
+    <string name="store_wallpaper_on">✓ tampil di: %1$s</string>
+    <string name="store_wallpaper_pick">pilih layar</string>
+    <string name="store_added_wallpaper">✓ di setelan wallpaper</string>
+    <string name="store_goes_with">serasi dengan</string>
+    <string name="store_install_both">instal keduanya</string>
+    <string name="store_install_all">instal semua (%1$d)</string>
+    <string name="store_panel_will_open">terbuka dengan: %1$s</string>
+    <string name="store_wallpaper_needs_android_13">di sini mungkin hanya tampil sebagai satu warna: wallpaper yang digambar dengan shader perlu Android 13</string>
 </resources>

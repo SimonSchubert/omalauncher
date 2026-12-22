@@ -12,7 +12,7 @@
     <string name="files_place_downloads">letöltések</string>
     <string name="files_place_phone_folders">a telefon mappái</string>
     <string name="files_add_phone_folder">telefonos mappa hozzáadása</string>
-    <string name="files_no_phone_folders">még nincsenek telefonos mappák: a menüből adhat hozzá</string>
+    <string name="files_no_phone_folders">még nincsenek telefonos mappák: a menüből adhatsz hozzá</string>
     <string name="files_place_system">rendszer</string>
     <string name="files_search">keresés</string>
     <string name="files_more">továbbiak</string>
@@ -25,10 +25,10 @@
     <string name="files_no_matches">nincs találat</string>
     <string name="files_create">létrehozás</string>
     <string name="files_rename">átnevezés</string>
-    <string name="files_delete_one">törli ezt: %1$s?</string>
+    <string name="files_delete_one">törlöd ezt: %1$s?</string>
     <plurals name="files_delete_items">
-        <item quantity="one">töröl %1$d elemet?</item>
-        <item quantity="other">töröl %1$d elemet?</item>
+        <item quantity="one">törölsz %1$d elemet?</item>
+        <item quantity="other">törölsz %1$d elemet?</item>
     </plurals>
     <string name="files_delete_message">Ez nem vonható vissza.</string>
     <string name="files_delete">törlés</string>
@@ -60,8 +60,8 @@
     <string name="editor_wrap">sortörés bekapcsolása</string>
     <string name="editor_show_in_files">megjelenítés a fájlok között</string>
     <string name="editor_open_in_micro">megnyitás a micróban</string>
-    <string name="editor_save_confirm">menti ezt: %1$s?</string>
-    <string name="editor_save_confirm_message">Vannak még nem mentett módosításai.</string>
+    <string name="editor_save_confirm">mented ezt: %1$s?</string>
+    <string name="editor_save_confirm_message">Vannak még nem mentett módosításaid.</string>
     <string name="editor_discard">elvetés</string>
     <string name="editor_key_left">balra</string>
     <string name="editor_key_up">fel</string>
@@ -77,7 +77,7 @@
     <string name="editor_new_file_hint">egy útvonal a Linuxban</string>
     <string name="prompt_listening">figyelek…</string>
     <string name="prompt_hint_apps">alkalmazás megnyitása…</string>
-    <string name="prompt_hint_ask">nyisson meg egy appot, vagy kérdezzen: %1$s…</string>
+    <string name="prompt_hint_ask">nyiss meg egy appot, vagy kérdezz: %1$s…</string>
     <string name="prompt_enter_ask">⏎ kérdezés</string>
     <string name="prompt_agent">ügynök</string>
     <string name="prompt_manage_agents">"  ügynökök kezelése…"</string>

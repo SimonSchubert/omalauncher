@@ -1,0 +1,136 @@
+package dev.omalauncher.ui
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import org.w3c.dom.Element
+import java.io.File
+import javax.xml.parsers.DocumentBuilderFactory
+
+class TranslationsTest {
+    private val res = File("src/main/res")
+    private val placeholder = Regex("""%(\d+\$)?[-#+ 0,(]*\d*(\.\d+)?[a-zA-Z]""")
+    private val english = texts("values")
+    private val languages =
+        res.listFiles { dir -> dir.name.startsWith("values-") && File(dir, "strings.xml").exists() }!!
+            .map { it.name.removePrefix("values-") }
+            .sorted()
+
+    private val pluralForms =
+        mapOf(
+            "ar" to setOf("zero", "one", "two", "few", "many", "other"),
+            "cs" to setOf("one", "few", "many", "other"),
+            "pl" to setOf("one", "few", "many", "other"),
+            "ru" to setOf("one", "few", "many", "other"),
+            "uk" to setOf("one", "few", "many", "other"),
+            "ro" to setOf("one", "few", "other"),
+            "es" to setOf("one", "many", "other"),
+            "fr" to setOf("one", "many", "other"),
+            "it" to setOf("one", "many", "other"),
+            "pt" to setOf("one", "many", "other"),
+        ) + listOf("de", "fa", "hu", "nl", "tr").associateWith { setOf("one", "other") } +
+            listOf("b+zh+Hant", "in", "ja", "ko", "th", "vi", "zh").associateWith { setOf("other") }
+
+    private val formsForOneNumber =
+        mapOf("ar" to setOf("zero", "one", "two")) +
+            listOf("cs", "de", "es", "hu", "it", "nl", "pl", "ro", "tr").associateWith { setOf("one") }
+
+    private val wrongAddress =
+        mapOf(
+            "cs" to words("tě|tobě|tvůj|tvoje|tvou|tvé|tvá|tvých|tvým|tvými|jsi|chceš|můžeš|máš"),
+            "de" to Regex("""\b(Ihnen|Ihr|Ihre|Ihrem|Ihren|Ihrer)\b|\p{L} Sie\b"""),
+            "fr" to words("vous|votre|vos"),
+            "hu" to words("ön|önt|önnek|önnel|öné"),
+            "in" to words("anda"),
+            "ro" to words("dumneavoastră|dvs"),
+            "ru" to words("ты|тебя|тебе|тобой|твой|твоя|твоё|твое|твои|твоих|твоим|твоими|твоей|твою|твоего"),
+            "th" to Regex("ครับ|ค่ะ"),
+            "tr" to words("siz|sizi|size|sizin|sizden"),
+            "uk" to words("ти|тебе|тобі|тобою|твій|твоя|твоє|твої|твоїх|твоїм|твоїми|твоєї|твою|твого"),
+            "zh" to Regex("您"),
+            "b+zh+Hant" to Regex("您"),
+        )
+
+    private fun words(alternatives: String) = Regex("""(?<!\p{L})($alternatives)(?!\p{L})""", RegexOption.IGNORE_CASE)
+
+    private fun texts(folder: String): Map<String, Map<String, String>> =
+        File(res, folder).listFiles { file -> file.name.matches(Regex("strings(_.*)?\\.xml")) }!!.flatMap { file ->
+            val root = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(file).documentElement
+            root.children().filter { it.getAttribute("translatable") != "false" }.map { entry ->
+                val forms =
+                    if (entry.tagName == "plurals") {
+                        entry.children().associate { it.getAttribute("quantity") to it.textContent }
+                    } else {
+                        mapOf("" to entry.textContent)
+                    }
+                entry.getAttribute("name") to forms
+            }
+        }.toMap()
+
+    private fun Element.children() = (0 until childNodes.length).map { childNodes.item(it) }.filterIsInstance<Element>()
+
+    private fun placeholders(text: String) = placeholder.findAll(text.replace("%%", "")).map { it.value }.toSet()
+
+    private fun assertNone(advice: String, problems: List<String>) =
+        assertTrue("$advice (see docs/translations.md):\n" + problems.joinToString("\n"), problems.isEmpty())
+
+    private fun problems(check: (language: String, key: String, form: String, text: String) -> String?) =
+        languages.flatMap { language ->
+            texts("values-$language").flatMap { (key, forms) ->
+                forms.mapNotNull { (form, text) -> check(language, key, form, text)?.let { "$language $key $form: $it" } }
+            }
+        }
+
+    @Test
+    fun everyLanguageHasEveryString() {
+        languages.forEach { assertEquals("strings in values-$it", english.keys.sorted(), texts("values-$it").keys.sorted()) }
+    }
+
+    @Test
+    fun everyLanguageHasItsPluralForms() {
+        assertEquals("add the new language's plural forms to pluralForms", pluralForms.keys.sorted(), languages)
+        val wrong =
+            languages.flatMap { language ->
+                texts("values-$language").filter { (key, forms) ->
+                    val expected = if ("" in english[key].orEmpty()) setOf("") else pluralForms.getValue(language)
+                    forms.keys != expected
+                }.map { (key, forms) -> "$language $key: has ${forms.keys}" }
+            }
+        assertNone("give each plural exactly the forms its language uses", wrong)
+    }
+
+    @Test
+    fun placeholdersMatchTheEnglish() {
+        assertNone(
+            "use the English string's placeholders; only a form for exactly one number may leave its number out",
+            problems { language, key, form, text ->
+                val source = english[key].orEmpty()
+                val expected = placeholders(source[""] ?: source["other"].orEmpty())
+                val found = placeholders(text)
+                val numberLeftOut = form in formsForOneNumber[language].orEmpty() && found == expected.filterNot { it.endsWith("d") }.toSet()
+                if (found == expected || numberLeftOut) null else "$found, English $expected"
+            },
+        )
+    }
+
+    @Test
+    fun addressIsTheLanguagesOwn() {
+        assertNone(
+            "use the form of address the language's strings use",
+            problems { language, _, _, text -> wrongAddress[language]?.find(text)?.let { "\"${it.value.trim()}\" in \"$text\"" } },
+        )
+    }
+
+    @Test
+    fun germanIsLowerCaseWhereTheEnglishIs() {
+        assertNone(
+            "start the German in lower case, as the English does",
+            problems { language, key, form, text ->
+                val source = english[key].orEmpty().let { it[form] ?: it["other"] }.orEmpty()
+                val first = text.substringBefore(' ')
+                val name = source.contains(first.substringBefore('-').trimEnd(',', '.', ':')) || first.take(2).all { it.isUpperCase() }
+                if (language == "de" && source.substringBefore(' ').none { it.isUpperCase() } && first.take(1).any { it.isUpperCase() } && !name) text else null
+            },
+        )
+    }
+}

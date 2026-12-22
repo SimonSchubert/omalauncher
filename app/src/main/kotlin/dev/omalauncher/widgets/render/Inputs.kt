@@ -287,7 +287,7 @@ internal fun InputNode(
                 KeyboardActions(onAny = { submit() }),
             decorationBox = { inner ->
                 Box(Modifier.padding(vertical = 6.dp)) {
-                    if (field.text.isEmpty()) BasicText(placeholder, style = style, maxLines = lines, color = ColorProducer { Palette.muted })
+                    if (field.text.isEmpty()) BasicText(placeholder, style = style, maxLines = lines, color = ColorProducer { Palette.themeMuted })
                     inner()
                 }
             },

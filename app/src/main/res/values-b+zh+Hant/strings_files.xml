@@ -48,7 +48,7 @@
     <string name="editor_title">編輯器</string>
     <string name="editor_cant_read">無法讀取 %1$s：%2$s</string>
     <string name="editor_cant_save">無法儲存 %1$s：%2$s</string>
-    <string name="editor_not_found">未找到</string>
+    <string name="editor_not_found">找不到</string>
     <string name="editor_find_hint">在檔案中尋找</string>
     <string name="editor_title_unsaved">%1$s *</string>
     <string name="editor_previous_match">上一個相符項目</string>

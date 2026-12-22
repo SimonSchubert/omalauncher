@@ -147,8 +147,9 @@ class WidgetEngine(
     val faceMarket = Market(this, OwlKind.Face)
     val appMarket = Market(this, OwlKind.App)
     val panelMarket = Market(this, OwlKind.Panel)
+    val wallpaperMarket = Market(this, OwlKind.Wallpaper)
 
-    val markets get() = listOf(market, faceMarket, appMarket, panelMarket)
+    val markets get() = listOf(market, faceMarket, appMarket, panelMarket, wallpaperMarket)
 
     fun market(kind: OwlKind) = markets.firstOrNull { it.kind == kind } ?: market
 
@@ -200,6 +201,16 @@ class WidgetEngine(
 
     fun homeStarted() {
         started++
+        if (loaded) scope.launch { loadMissedEdits() }
+    }
+
+    private suspend fun loadMissedEdits() {
+        val known = specs.associate { it.file.name to it.stamp }
+        val onDisk = withContext(Dispatchers.IO) { widgetFiles().associate { it.name to it.lastModified() } }
+        if (onDisk == known) return
+        observer?.stopWatching()
+        observer?.startWatching()
+        changes.trySend(true)
     }
 
     fun homeStopped() {

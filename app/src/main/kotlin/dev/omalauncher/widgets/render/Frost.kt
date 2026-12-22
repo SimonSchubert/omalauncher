@@ -204,7 +204,7 @@ private class FrostNode(
         val pos = coords.positionInWindow()
         val screen = coords.findRootCoordinates().size
         val img = image
-        // As wallpaperCrop places the background, in floats.
+        // As placeWallpaper places the background.
         val bw = img.width.toFloat()
         val bh = img.height.toFloat()
         val scale = max(screen.width / bw, screen.height / bh)

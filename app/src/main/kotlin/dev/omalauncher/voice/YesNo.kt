@@ -50,9 +50,25 @@ internal object YesNo {
             "in orde|akkoord|klopt|absoluut|graag|top|mag|dat mag|geen probleem|geen punt|ga je gang|ga door|ga verder|ga maar|doe maar|doe het|doe het maar|" +
             "doe dat maar|doen|voer uit|voer het uit|uitvoeren|toestaan|sta toe|sta het toe|ik sta het toe|goedkeuren|keur goed|ik keur het goed|vooruit|kom maar op)"
 
+    private const val POLITE =
+        "(?:please|thanks|thank you|bitte|danke|por favor|gracias|s'il te plaît|s'il vous plaît|s’il te plaît|s’il vous plaît|merci|obrigado|obrigada|" +
+            "tolong|terima kasih|пожалуйста|спасибо|будь ласка|дякую|lütfen|teşekkürler|per favore|grazie|cảm ơn|من فضلك|لو سمحت|شكر$AN|لطفا|ممنون|" +
+            "proszę|dziękuję|dzięki|prosím|děkuji|díky|kérlek|kérem|köszönöm|köszi|te rog|vă rog|mulțumesc|mersi|alsjeblieft|alstublieft|dank je|dank u|bedankt|" +
+            "谢谢|謝謝|请|請)(?![\\p{L}\\p{N}])"
+
     internal val YES =
         Regex(
-            "^$EDGE(?:(?:yes|yeah|yep|sure|ok|okay|allow|allowed|approve|go ahead|do it|go|fine|alright|please do|" +
+            "^$EDGE(?:(?:(?:yes|yeah|yep|yup|sure|ok|okay|allow|allowed|allow it|approve|approved|approve it|go ahead|do it|do that|run it|go|go for it|go on|" +
+                "fine|that's fine|that’s fine|alright|all right|please do|of course|absolutely|definitely|certainly|sounds good|perfect|great|proceed|continue|" +
+                "you can|you may|no problem|" +
+                "mach das|mach es|mach|mach mal|mach ruhig|gerne|gern|natürlich|sicher|genau|passt|in ordnung|einverstanden|erlauben|erlaubt|kein problem|nur zu|" +
+                "hazlo|adelante|por supuesto|de acuerdo|está bien|permitir|permítelo|sin problema|dale|" +
+                "allez-y|fais-le|faites-le|autoriser|autorise|pas de problème|c'est bon|c’est bon|parfait|" +
+                "claro que sim|pode fazer|faça isso|faz isso|está bem|tudo bem|permitir|sem problema|com certeza|" +
+                "silakan|lanjutkan|lakukan|tentu|tentu saja|izinkan|baik|setuju|" +
+                "разреши|разрешаю|делай|сделай|продолжай|согласен|согласна|да да|без проблем|" +
+                "так, звісно|дозволяю|роби|зроби|продовжуй|згоден|згодна|" +
+                "yap|sorun değil|izin veriyorum|certo che sì|d'accordissimo|perfetto|fai pure|nessun problema|" +
                 "ja|klar|si|sí|vale|claro|oui|ouais|d'accord|d’accord|vas-y|vas y|bien sûr|sim|pode|ya|iya|boleh|oke|да|конечно|давай|хорошо|ладно|можно|" +
                 "звісно|гаразд|добре|можна|evet|tamam|tamamdır|olur|tabii|tabi|elbette|onayla|onaylıyorum|izin ver|devam et|sì|certo|certamente|va bene|d'accordo|d’accordo|vai pure|procedi|fallo|consenti|autorizza|" +
                 // Vietnamese; capitals listed where speech-to-text may start with one (no UNICODE_CASE).
@@ -88,7 +104,8 @@ internal object YesNo {
                 "|(?:$HUNGARIAN_YES(?:\\s+$HUNGARIAN_YES)*)(?=\\p{P}|$EDGE$)" +
                 "|(?:$ROMANIAN_YES(?:\\s+$ROMANIAN_YES)*)(?=\\p{P}|$EDGE$)" +
                 "|(?:$DUTCH_YES(?:\\s+$DUTCH_YES)*)(?=\\p{P}|$EDGE$)" +
-                "|是|好|可以|行|对|對(?!不)|允許|嗯|はい|ええ|うん|いいよ|どうぞ|お願い)",
+                "|是的|是|好的|好吧|好|可以的|可以|行|对的|对|對的|對(?!不)|允许|允許|同意|当然|當然|没问题|沒問題|继续|繼續|嗯|" +
+                "はい|ええ|うん|いいよ|どうぞ|お願いします|お願い|許可します|許可する|許可|やってください|やって|もちろん)$EDGE(?:$POLITE$EDGE)?){1,6}$",
             RegexOption.IGNORE_CASE,
         )
     internal val NO =

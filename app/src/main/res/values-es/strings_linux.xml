@@ -194,13 +194,13 @@
 
     <string name="link_title">conectar un dispositivo</string>
     <string name="link_ask">%1$s quiere conectarse a este dispositivo</string>
-    <string name="link_what">una vez conectado, puede listar, añadir, cambiar y quitar tus widgets y mantenerlos sincronizados, con sus valores, el tema y el fondo, por la red mientras linux funciona. nada más de este dispositivo.</string>
+    <string name="link_what">una vez conectado, puede listar, agregar, cambiar y quitar tus widgets y mantenerlos sincronizados, con sus valores, el tema y el fondo, por la red mientras linux funciona. nada más de este dispositivo.</string>
     <string name="link_compare">conéctalo solo si %1$s muestra este código:</string>
     <string name="link_confirm">conectar</string>
     <string name="link_done">conectado. %1$s encuentra este dispositivo en segundos si ambos están en la misma red.</string>
     <string name="link_close">cerrar</string>
     <string name="link_unreadable">no se puede leer este código. muestra uno nuevo: en omarchy, omalauncher en la barra, devices, connect a device.</string>
-    <string name="link_needs_linux">conectar un dispositivo necesita linux: instálalo en ajustes y vuelve a escanear el código.</string>
+    <string name="link_needs_linux">para conectar un dispositivo hace falta linux: instálalo en configuración y vuelve a escanear el código.</string>
     <string name="link_computers_title">dispositivos conectados</string>
     <string name="link_computers_none">ninguno · conecta uno desde omarchy</string>
     <string name="link_computers_listening">accesible en la red · puerto %1$d</string>
@@ -226,10 +226,10 @@
     </plurals>
     <string name="link_show_code">mostrar un código</string>
     <string name="link_code_making">creando el código…</string>
-    <string name="link_code_scan">escanéalo con la cámara del otro dispositivo; allí se pregunta. conéctalo solo si muestra:</string>
+    <string name="link_code_scan">escanéalo con la cámara del otro dispositivo; te pedirá confirmación allí. conéctalo solo si muestra:</string>
     <string name="link_code_waiting">esperando al dispositivo…</string>
     <string name="link_code_done">%1$s conectado.</string>
-    <string name="link_code_failed">ningún dispositivo conectado. inténtalo de nuevo: ambos necesitan linux y la misma red.</string>
+    <string name="link_code_failed">no se conectó ningún dispositivo. inténtalo de nuevo: ambos necesitan linux y la misma red.</string>
     <string name="link_device_asking">preguntando qué se sincroniza…</string>
     <string name="link_pause">pausar</string>
     <string name="link_resume">reanudar</string>

@@ -35,11 +35,11 @@
 
     <string name="permissions_title">權限</string>
     <string name="permissions_folders_title">手機資料夾</string>
-    <string name="permissions_folders_about">存放你的照片、下載和文件、供 linux 使用的資料夾：在「檔案」中，以及供 AI 代理和指令碼透過 omalauncher 使用</string>
+    <string name="permissions_folders_about">讓 linux 使用存放照片、下載和文件的手機資料夾：在「檔案」中可用，AI 代理和指令碼則透過 omalauncher 使用</string>
     <string name="permissions_folders_sdcard">linux 儲存在 %1$s/Download 或 %1$s/Documents 中的檔案，其他應用程式也能看到</string>
     <string name="permissions_folders_add">新增資料夾</string>
     <string name="permissions_folders_remove">移除</string>
-    <string name="permissions_folders_cant_keep">Android 不允許啟動器保留該資料夾</string>
+    <string name="permissions_folders_cant_keep">Android 不允許啟動器保留該資料夾的存取權</string>
     <string name="permissions_folders_no_picker">這部手機沒有資料夾選擇器</string>
     <string name="permissions_note">這裡開啟的權限，小工具和 AI 代理都可以使用。開關由 android 掌管：開啟時會要求授權，關閉時開啟 android 設定中的對應頁面</string>
     <string name="permissions_on">已開啟 · %1$s</string>
@@ -60,12 +60,12 @@
     <string name="permissions_phone">撥打電話</string>
     <string name="permissions_phone_uses">從電話應用程式發起的通話</string>
     <string name="permissions_kept_calls">儲存的通話</string>
-    <string name="permissions_kept_calls_uses">WhatsApp、Messenger，以及沒有通話記錄時手機本身的通話，來自其通知 · 僅在手機上 · 關閉即刪除</string>
+    <string name="permissions_kept_calls_uses">WhatsApp、Messenger 的通話，以及沒有通話記錄權限時手機本身的通話，來自其通知 · 僅在手機上 · 關閉即刪除</string>
     <string name="permissions_bluetooth">藍牙</string>
     <string name="permissions_bluetooth_uses">AirPods 的電量和設定 · AirPods 小工具 · AI 代理用 omalauncher airpods</string>
     <string name="permissions_notifications">通知</string>
     <string name="permissions_notifications_uses">linux 執行時的狀態、傳送通知的小工具</string>
-    <string name="permissions_notification_access">通知使用權</string>
+    <string name="permissions_notification_access">通知存取權</string>
     <string name="permissions_notification_access_uses">通知圓點，以及小工具用的正在播放內容和零打擾模式</string>
 
     <string name="settings_android">android 設定</string>
@@ -95,7 +95,7 @@
     <string name="settings_up_to_date">已是最新 · %1$s檢查</string>
     <string name="settings_store_unreachable">無法連線到商店</string>
     <string name="settings_updates_held">已修改，因此這裡不更新：%1$s · 在商店裡更新會覆蓋你的修改</string>
-    <string name="settings_more_lines">還有 %1$d 條</string>
+    <string name="settings_more_lines">還有 %1$d 項</string>
     <string name="settings_just_now">剛剛</string>
     <string name="settings_minutes_ago">%1$d 分鐘前</string>
     <string name="settings_hours_ago">%1$d 小時前</string>
@@ -103,8 +103,8 @@
     <string name="permissions_steps">體能活動</string>
     <string name="permissions_steps_uses">你今天的步數，來自計步器 · 步數小工具 · AI 代理用 omalauncher steps</string>
     <string name="permissions_screen_agent">螢幕鎖定與 AI 代理</string>
-    <string name="permissions_screen_agent_uses">無障礙服務 · 雙擊即可鎖定螢幕 · Linux 中的 AI 代理可讀取螢幕、截圖，並在你允許的應用程式中點按和輸入 · 語音氣泡會顯示在其他應用程式上方</string>
-    <string name="screen_agent_description">讓 Omalauncher 在你雙擊主畫面或小工具要求時鎖定螢幕。讓 Omalauncher 的 Linux 中的程式開發代理讀取螢幕、截圖，並在你允許後於應用程式中點按和輸入，並在對話期間將 Omalauncher 的語音氣泡顯示在其他應用程式上方。關閉後會忘記已允許的應用程式。</string>
+    <string name="permissions_screen_agent_uses">無障礙服務 · 輕觸兩下即可鎖定螢幕 · Linux 中的 AI 代理可讀取螢幕、截圖，並在你允許的應用程式中輕觸和輸入 · 語音氣泡會顯示在其他應用程式上方</string>
+    <string name="screen_agent_description">讓 Omalauncher 在你輕觸主畫面兩下或小工具要求時鎖定螢幕。讓 Omalauncher 的 Linux 中的程式開發代理讀取螢幕內容、截圖，並在你允許某個應用程式後在其中輕觸和輸入；對話期間還會在其他應用程式上方顯示 Omalauncher 的語音氣泡。關閉後會清除你允許過的應用程式。</string>
     <string name="backup_title">備份</string>
     <string name="backup_subtitle">匯出或匯入主畫面、小工具和外觀</string>
     <string name="backup_export">匯出</string>
@@ -123,7 +123,7 @@
     <string name="backup_imported">已匯入</string>
     <string name="backup_import_failed">匯入失敗。這裡的一切維持原狀。</string>
     <string name="backup_no_picker">此手機沒有檔案選擇器</string>
-    <string name="backup_export_about">將勾選的內容存成一個檔案。可在其他安裝（如 github 版）中匯入。</string>
+    <string name="backup_export_about">將勾選的內容存成一個檔案，可匯入到另一處安裝的 omalauncher（如 github 版）。</string>
     <string name="backup_contents">檔案內容：%1$s</string>
     <string name="backup_part_home">主畫面和小工具</string>
     <string name="backup_part_home_about">頁面、資料夾、小工具及其儲存的值</string>
@@ -141,12 +141,12 @@
     <string name="backup_password_again">再次輸入密碼</string>
     <string name="backup_password_new">選擇密碼</string>
     <string name="backup_password_about">它保護檔案中的密碼和金鑰。沒有它就無法匯入，也沒有人能找回它。</string>
-    <string name="backup_password_import">檔案中包含密碼和金鑰。輸入檔案的密碼，或留空以不匯入它們。</string>
+    <string name="backup_password_import">檔案中包含密碼和金鑰。請輸入檔案的密碼；如果留空，則不匯入它們。</string>
     <string name="backup_password_wrong">密碼錯誤</string>
     <string name="backup_password_short">至少 %1$d 個字元</string>
     <string name="backup_passwords_differ">兩次密碼不一致</string>
     <string name="backup_part_linux_apps">linux 應用程式</string>
     <string name="backup_part_linux_apps_about">你安裝過的應用程式清單。匯入後可在設定 › 套件中重新安裝。</string>
     <string name="backup_part_none">無</string>
-    <string name="settings_packages_missing">缺少 %1$d 個。點一下即可安裝</string>
+    <string name="settings_packages_missing">缺少 %1$d 個。輕觸即可安裝</string>
 </resources>

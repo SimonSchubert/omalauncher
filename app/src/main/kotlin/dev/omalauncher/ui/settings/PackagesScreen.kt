@@ -1,5 +1,7 @@
 package dev.omalauncher.ui.settings
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.ui.text.style.TextOverflow
 import dev.omalauncher.ui.LocalPanelScrollEnd
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -69,7 +71,7 @@ fun PackagesScreen(
     val showMissing = query.isBlank() && missing.isNotEmpty()
     val listState = rememberLazyListState()
     LaunchedEffect(showMissing) {
-        val belowInsertedCard = listState.firstVisibleItemIndex <= 1 && listState.firstVisibleItemScrollOffset == 0
+        val belowInsertedCard = listState.firstVisibleItemIndex <= 2 && listState.firstVisibleItemScrollOffset == 0
         if (showMissing && belowInsertedCard) listState.requestScrollToItem(0)
     }
 
@@ -92,7 +94,8 @@ fun PackagesScreen(
                 list.isEmpty() -> stringResource(R.string.packages_none)
                 else -> pluralStringResource(R.plurals.packages_results, list.size, list.size)
             }
-        BasicText(status, Modifier.padding(bottom = 6.dp), style = Mono.copy(color = Palette.muted))
+        val statusLine = @Composable { BasicText(status, style = Mono.copy(color = Palette.muted)) }
+        if (!showMissing) Box(Modifier.padding(bottom = 6.dp)) { statusLine() }
         LazyColumn(state = listState, contentPadding = LocalPanelScrollEnd.current, verticalArrangement = Arrangement.spacedBy(8.dp)) {
             if (showMissing) {
                 item(key = "missing") {
@@ -105,6 +108,7 @@ fun PackagesScreen(
                         onForget = { scope.launch { runtime.missingApps.forgetImported() } },
                     )
                 }
+                item(key = "status") { statusLine() }
             }
             // pacman lists a package in two repos (one the user added) twice.
             items(list, key = { "${it.repo}/${it.name}" }) { pkg ->
@@ -182,10 +186,11 @@ private fun PackageRow(
                         listOfNotNull(pkg.repo, pkg.version).joinToString(" "),
                         style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small),
                         maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
                     )
                 }
                 if (pkg.description.isNotEmpty()) {
-                    BasicText(pkg.description, style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small), maxLines = 2)
+                    BasicText(pkg.description, style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small), maxLines = 2, overflow = TextOverflow.Ellipsis)
                 }
             }
             val confirm = remember { FocusRequester() }

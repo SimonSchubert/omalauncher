@@ -73,7 +73,7 @@
     <string name="voice_do_tool_unknown">use a tool</string>
     <!-- Said aloud when the agent asks to do something; %2$s is one of the voice_do_ phrases. -->
     <string name="voice_say_wants">%1$s wants to %2$s. Allow it?</string>
-    <!-- Said aloud while the agent works quietly. -->
+    <!-- Said aloud when the agent's work failed. -->
     <string name="voice_say_failed">Sorry, that didn\'t work.</string>
     <!-- In place of the agent's name when there is none. -->
     <string name="voice_the_agent">the agent</string>
@@ -173,4 +173,6 @@
     <string name="voice_screen_on">the agent can see and use the screen</string>
     <string name="voice_screen_off">the agent can\'t see the screen</string>
     <string name="voice_screen_why">android lets an agent see the screen only through an accessibility service. turn on omalauncher\'s in the list that opens: the agent then reads the screen, and taps and types only in apps you allow. the same service locks the screen on double tap</string>
+    <!-- Under the steps while a message sent mid-task waits; %1$s is the agent, like Claude Code. -->
+    <string name="voice_message_waits">your message goes to %1$s when this is done</string>
 </resources>

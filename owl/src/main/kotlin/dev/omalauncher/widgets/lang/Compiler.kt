@@ -456,8 +456,8 @@ class Compiler private constructor(
         triggers: List<Trigger>,
     ): Program {
         since(PANEL_FILE, 0)
-        body.props.firstOrNull { it.name !in setOf("enter", "opacity", "keyboard", "fps") }?.let {
-            fail("a panel only takes enter (what the prompt bar says Enter does), opacity (how much it covers home), keyboard (whether the keyboard comes up as it opens) and fps (how often it animates); the launcher frames it, and gesture settings pick which swipe opens it", it.pos)
+        body.props.firstOrNull { it.name !in setOf("enter", "opacity", "keyboard", "bar", "fps") }?.let {
+            fail("a panel only takes enter (what the prompt bar says Enter does), opacity (how much it covers home), keyboard (whether the keyboard comes up as it opens), bar (how the prompt bar looks under it) and fps (how often it animates); the launcher frames it, and gesture settings pick which swipe opens it", it.pos)
         }
         body.handlers.firstOrNull { it.name != "onSubmit" && it.name != "onKey" }?.let {
             fail("handlers go on the nodes inside a panel; only onSubmit (Enter in the prompt bar) and onKey (its arrow and Tab keys) go at its top", it.pos)
@@ -485,6 +485,14 @@ class Compiler private constructor(
                 since(PANEL_KEYBOARD, it.pos)
                 ((it.value as? Expr.Lit)?.value as? Bool)?.v ?: fail("keyboard is true or false, not an expression", it.pos)
             } ?: true
+        val bar =
+            body.props.firstOrNull { it.name == "bar" }?.let {
+                since(PANEL_BAR, it.pos)
+                val look = it.value as? Expr.MapLit ?: fail("bar is a map, like {background: surface, color: foreground}", it.pos)
+                look.entries.firstOrNull { (key) -> key !in PANEL_BAR_KEYS }?.let { (key) -> fail("bar has no '$key'; it takes ${PANEL_BAR_KEYS.joinToString()}", it.pos) }
+                spanFonts(look, root)
+                ex(look, root)
+            }
         val fps = body.props.firstOrNull { it.name == "fps" }?.let(::frameRate)
         finish(level)
         return Program(
@@ -499,6 +507,7 @@ class Compiler private constructor(
             enter = enter,
             opacity = opacity,
             keyboard = keyboard,
+            bar = bar,
             fps = fps,
             triggers = triggers,
             commands = commands.toList(),
@@ -873,21 +882,21 @@ class Compiler private constructor(
             e is Expr.Member && (e.e as? Expr.Name)?.name == "android" -> {
                 if (e.name !in ANDROID) fail("unknown android source '${e.name}' (${ANDROID.joinToString()})", e.pos)
                 since("android.${e.name}", e.pos)
-                if (e.name == "notifications") commands += "read Android notifications (apps, titles and text)"
-                if (e.name == "apps") commands += "read installed Android apps (names, packages and icons)"
-                if (e.name == "recent" || e.name == "strip") commands += "read the recently opened apps"
-                if (e.name == "drawer") commands += "read the launcher's apps (names and icons)"
-                if (e.name == "speech") commands += "listen through the microphone after a tap, and read what you say"
-                if (e.name == "location") commands += "read the phone's approximate location, once you allow it"
-                if (e.name == "calendar") commands += "read events in the phone's calendars, once you allow it"
-                if (e.name == "calls") commands += CALLS_COMMAND
-                if (e.name == "sms") commands += SMS_COMMAND
-                if (e.name == "airpods") commands += AIRPODS_COMMAND
-                if (e.name == "motion") commands += "read how the phone is tilted while it shows"
-                if (e.name == "acceleration") commands += "read how the phone is moved and shaken while it shows"
-                if (e.name == "compass") commands += "read which way the phone points while it shows"
-                if (e.name == "steps") commands += "read how many steps you walked today, once you allow it"
-                if (e.name == "environment") commands += "read the phone's air pressure, light, temperature and humidity sensors while it shows"
+                if (e.name == "notifications") commands += PhoneAccess.Notifications.text
+                if (e.name == "apps") commands += PhoneAccess.Apps.text
+                if (e.name == "recent" || e.name == "strip") commands += PhoneAccess.Recent.text
+                if (e.name == "drawer") commands += PhoneAccess.Drawer.text
+                if (e.name == "speech") commands += PhoneAccess.Speech.text
+                if (e.name == "location") commands += PhoneAccess.Location.text
+                if (e.name == "calendar") commands += PhoneAccess.Calendar.text
+                if (e.name == "calls") commands += PhoneAccess.Calls.text
+                if (e.name == "sms") commands += PhoneAccess.Sms.text
+                if (e.name == "airpods") commands += PhoneAccess.AirPods.text
+                if (e.name == "motion") commands += PhoneAccess.Motion.text
+                if (e.name == "acceleration") commands += PhoneAccess.Acceleration.text
+                if (e.name == "compass") commands += PhoneAccess.Compass.text
+                if (e.name == "steps") commands += PhoneAccess.Steps.text
+                if (e.name == "environment") commands += PhoneAccess.Environment.text
                 Global.Source(d.name, "android.${e.name}", null, (every ?: 60.0).coerceAtLeast(1.0), false, 0)
             }
             else -> fail("a source is cmd(\"...\"), stream(\"...\"), http(\"...\"), file(\"...\"), clock, or android.${ANDROID.joinToString("/")}", e.pos)
@@ -1313,7 +1322,7 @@ class Compiler private constructor(
         scope: Scope,
         params: List<String> = HANDLER_PARAMS[h.name].orEmpty(),
     ): Action {
-        val inner = Scope(scope, params)
+        val inner = Scope(scope, params.map { if (it in POSITION && lookup(it, scope) is Ref.Local) "" else it })
         val outer = handlerName
         handlerName = h.name
         val run =
@@ -1399,14 +1408,14 @@ class Compiler private constructor(
                     if (call.args.size != 1 || call.named.isNotEmpty()) fail("shortcuts takes an app's key", call.pos)
                     since("shortcuts", call.pos)
                     val key = ex(call.args[0], scope)
-                    commands += "read an app's shortcuts (the actions its long-press menu offers)"
+                    commands += PhoneAccess.Shortcuts.text
                     val run: (Env) -> Unit = { env -> env.host.shortcutsInto(key(env).toString(), slot) }
                     run
                 } else if (call?.name == "paste") {
                     if (call.args.isNotEmpty() || call.named.isNotEmpty()) fail("paste takes no values: x = paste()", call.pos)
                     since("paste", call.pos)
                     if (handlerName !in PASTE_HANDLERS) fail("paste() reads the clipboard, so it works only in onTap or onLongPress, where you ask for it", call.pos)
-                    commands += "read the clipboard when you tap or long-press"
+                    commands += PhoneAccess.Clipboard.text
                     val run: (Env) -> Unit = { env -> env.host.pasteInto(slot) }
                     run
                 } else if (call?.name == "pickImage" || call?.name == "pickImages") {
@@ -1414,7 +1423,7 @@ class Compiler private constructor(
                     if (call.args.isNotEmpty() || call.named.isNotEmpty()) fail("${call.name} takes no values: ${s.name} = ${call.name}()", call.pos)
                     since(if (many) PICK_INTO_STATE else "pickImage", call.pos)
                     if (handlerName != "onTap") fail("${call.name}() opens Android's photo picker over the widget, so it works only in onTap", call.pos)
-                    commands += "show photos you pick on Android"
+                    commands += PhoneAccess.ShowPhotos.text
                     val run: (Env) -> Unit = { env -> env.host.pickImagesInto(slot, many) }
                     run
                 } else {
@@ -1450,9 +1459,9 @@ class Compiler private constructor(
                 }
                 if (call.name == "notification") {
                     when ((args[0].const as? Str)?.v) {
-                        "reply" -> commands += "reply to notifications as you: " + ((args[2].const as? Str)?.v ?: "text built from widget values")
-                        "action" -> commands += "press the buttons on notifications"
-                        null -> if (call.args.size == 3) commands += "press the buttons on notifications, or reply to them as you with text built from widget values"
+                        "reply" -> commands += PhoneAccess.NotificationReply.text + ((args[2].const as? Str)?.v ?: "text built from widget values")
+                        "action" -> commands += PhoneAccess.NotificationButtons.text
+                        null -> if (call.args.size == 3) commands += PhoneAccess.NotificationAny.text
                     }
                 }
                 if (call.name == "sound") webFile(call.args[0], scope, "sound")
@@ -1475,18 +1484,18 @@ class Compiler private constructor(
                     }
                     if (TriggerKind.entries.any { it.word == handlerName } && word != null && word !in SPEECH_ANYWHERE) fail("speech(\"$word\") works in onTap, not in a trigger; stop and cancel work anywhere", call.pos)
                 }
-                if (call.name == "airpods") commands += AIRPODS_COMMAND
+                if (call.name == "airpods") commands += PhoneAccess.AirPods.text
                 if (call.name == "calls" && (args[0].const as? Str)?.v.let { it == "call" || it == null }) {
                     if (handlerName == "onPress" || handlerName == "onRelease") fail("calls(\"call\", …) places a phone call over the widget before the finger lifts: put it in onTap", call.pos)
                     if (TriggerKind.entries.any { it.word == handlerName }) fail("calls(\"call\", …) places a phone call, so it works in onTap, not in a trigger", call.pos)
                     if (handlerName !in CALL_HANDLERS) fail("calls(\"call\", …) places a phone call, so it works only in onTap or onLongPress", call.pos)
-                    commands += "place phone calls when you tap"
+                    commands += PhoneAccess.PlaceCalls.text
                 }
                 if (call.name == "sms" && (args[0].const as? Str)?.v.let { it == "send" || it == null }) {
                     if (handlerName == "onPress" || handlerName == "onRelease") fail("sms(\"send\", …) sends a text over the widget before the finger lifts: put it in onTap", call.pos)
                     if (TriggerKind.entries.any { it.word == handlerName }) fail("sms(\"send\", …) sends a text as you, so it works in onTap or an Input's onSubmit, not in a trigger", call.pos)
                     if (handlerName !in SMS_HANDLERS) fail("sms(\"send\", …) sends a text as you, so it works only in onTap, onLongPress or an Input's onSubmit", call.pos)
-                    commands += SMS_SEND_COMMAND
+                    commands += PhoneAccess.SendSms.text
                 }
                 val callsWord = if (call.name == "calls") (args.getOrNull(0)?.const as? Str)?.v else null
                 if (call.name == "calls" && (callsWord == "delete" || callsWord == "undo")) {
@@ -1496,7 +1505,7 @@ class Compiler private constructor(
                         fail("calls(\"$callsWord\") ${if (callsWord == "delete") "deletes calls" else "brings deleted calls back"}, so it works only in a handler of a touch: onTap, onLongPress or onDragEnd", call.pos)
                     }
                 }
-                if (call.name == "calls" && (callsWord == "delete" || callsWord == null)) commands += "delete calls from the call log when you swipe or tap"
+                if (call.name == "calls" && (callsWord == "delete" || callsWord == null)) commands += PhoneAccess.DeleteCalls.text
                 if (call.name in ASKS && (args.getOrNull(0)?.const as? Str)?.v == "request") {
                     val ask = "${call.name}(\"request\")"
                     val granted = if (call.name == "volume") "x.output.granted" else "x.granted"
@@ -1509,8 +1518,8 @@ class Compiler private constructor(
                 if (call.name == "screen" || call.name == "close") screenAction = screenAction ?: call.pos
                 if (call.name == "screen") openScreen = openScreen ?: call.pos
                 if (call.name == "appAction" && (args[1].const as? Str)?.v == STORE_APP) since(STORE_ACTION, call.pos)
-                if (call.name == "appAction") commands += "act on an app from the drawer's menu: " + ((args[0].const as? Str)?.v ?: "any of its entries")
-                if (call.name == "ask") commands += (args[0].const as? Str)?.v?.let { "ask the agent: $it" } ?: "ask the agent something built from widget values"
+                if (call.name == "appAction") commands += PhoneAccess.AppAction.text + ((args[0].const as? Str)?.v ?: "any of its entries")
+                if (call.name == "ask") commands += (args[0].const as? Str)?.v?.let { PhoneAccess.AskAgent.text + it } ?: PhoneAccess.AskAgentBuilt.text
                 if (call.name in setOf("run", "terminal", "app")) {
                     listCommand(call.args[0], args[0], scope, "${call.name}(…)")
                     if (call.name == "run") guest = true

@@ -86,11 +86,11 @@
     <string name="prompt_agent">agente</string>
     <string name="prompt_manage_agents">"  gerenciar agentes…"</string>
 
-    <string name="prompt_speech_no_recognizer">não há reconhecimento de fala neste telefone</string>
-    <string name="prompt_speech_refused">o reconhecimento de fala do telefone não deixa outros apps usá-lo</string>
-    <string name="prompt_speech_failed">o reconhecimento de fala falhou (%1$d)</string>
-    <string name="prompt_speech_language">a fala não está disponível neste idioma</string>
-    <string name="prompt_speech_not_downloaded">a fala deste idioma não foi baixada neste telefone</string>
-    <string name="prompt_speech_mic_permission">é preciso a permissão do microfone</string>
-    <string name="prompt_speech_network">o reconhecimento de fala precisa de conexão com a rede</string>
+    <string name="prompt_speech_no_recognizer">não há reconhecimento de voz neste telefone</string>
+    <string name="prompt_speech_refused">o reconhecimento de voz do telefone não deixa outros apps usá-lo</string>
+    <string name="prompt_speech_failed">o reconhecimento de voz falhou (%1$d)</string>
+    <string name="prompt_speech_language">o reconhecimento de voz não está disponível neste idioma</string>
+    <string name="prompt_speech_not_downloaded">o reconhecimento de voz deste idioma não foi baixado neste telefone</string>
+    <string name="prompt_speech_mic_permission">precisa da permissão do microfone</string>
+    <string name="prompt_speech_network">o reconhecimento de voz precisa de conexão com a rede</string>
 </resources>

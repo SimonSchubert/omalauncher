@@ -39,15 +39,15 @@
     <string name="permissions_folders_title">carpetas del teléfono</string>
     <string name="permissions_folders_about">carpetas con tus fotos, descargas y documentos para linux: en Archivos, y para agentes y scripts mediante omalauncher</string>
     <string name="permissions_folders_sdcard">lo que linux guarda en %1$s/Download o %1$s/Documents también lo ven otras apps</string>
-    <string name="permissions_folders_add">añadir carpeta</string>
+    <string name="permissions_folders_add">agregar carpeta</string>
     <string name="permissions_folders_remove">quitar</string>
     <string name="permissions_folders_cant_keep">android no dejó que el launcher conservara esa carpeta</string>
     <string name="permissions_folders_no_picker">este teléfono no tiene selector de carpetas</string>
-    <string name="permissions_note">los widgets y los agentes pueden usar todo lo que esté activado aquí. android tiene los interruptores: activar lo pide, desactivar abre su configuración de android</string>
+    <string name="permissions_note">los widgets y los agentes pueden usar todo lo que esté activado aquí. los permisos se controlan en android: al activar uno, android te lo pide; al desactivarlo, se abre su configuración en android</string>
     <string name="permissions_on">activado · %1$s</string>
     <string name="permissions_off">desactivado · %1$s</string>
     <string name="permissions_mic">micrófono</string>
-    <string name="permissions_mic_uses">el micrófono de la barra de prompt, Voice, widgets que escuchan</string>
+    <string name="permissions_mic_uses">el micrófono de la barra de prompt, Voz, widgets que escuchan</string>
     <string name="permissions_location">ubicación</string>
     <string name="permissions_location_uses">aproximada · widgets como el clima, mientras están en pantalla · agentes con omalauncher location</string>
     <string name="permissions_calendar">calendario</string>
@@ -62,7 +62,7 @@
     <string name="permissions_phone">llamadas</string>
     <string name="permissions_phone_uses">llamadas que inicias desde una app de teléfono</string>
     <string name="permissions_kept_calls">llamadas guardadas</string>
-    <string name="permissions_kept_calls_uses">whatsapp, messenger y, sin el registro de llamadas, las del teléfono, desde sus notificaciones · solo en el teléfono · al desactivarlo se olvidan</string>
+    <string name="permissions_kept_calls_uses">whatsapp, messenger y, sin el historial de llamadas, las del teléfono, desde sus notificaciones · solo en el teléfono · al desactivarlo se olvidan</string>
     <string name="permissions_bluetooth">bluetooth</string>
     <string name="permissions_bluetooth_uses">las baterías y la configuración de tus AirPods · widgets de AirPods · agentes con omalauncher airpods</string>
     <string name="permissions_notifications">notificaciones</string>
@@ -77,7 +77,7 @@
     <string name="settings_hall_of_fame">salón de la fama</string>
     <string name="hall_of_fame_empty">todavía no hay publicaciones</string>
     <string name="hall_of_fame_offline">no se pudieron cargar las publicaciones de X</string>
-    <string name="hall_of_fame_intro">una lista seleccionada de pantallas de inicio y setups geniales de la comunidad. ¿quieres que salga el tuyo? etiqueta a %1$s en X.</string>
+    <string name="hall_of_fame_intro">una lista seleccionada de pantallas principales y setups geniales de la comunidad. ¿quieres que salga el tuyo? etiqueta a %1$s en X.</string>
 
     <string name="settings_system_updating">actualizando el sistema: %1$s…</string>
     <string name="settings_system_update_failed">una actualización del sistema no terminó</string>
@@ -148,7 +148,7 @@
     <string name="backup_password_short">al menos %1$d caracteres</string>
     <string name="backup_passwords_differ">las contraseñas no coinciden</string>
     <string name="backup_part_linux_apps">apps de linux</string>
-    <string name="backup_part_linux_apps_about">una lista de las que instalaste. ajustes › paquetes puede volver a instalarlas tras importar.</string>
+    <string name="backup_part_linux_apps_about">una lista de las que instalaste. configuración › paquetes puede volver a instalarlas tras importar.</string>
     <string name="backup_part_none">ninguna</string>
     <string name="settings_packages_missing">faltan %1$d. toca para instalarlos</string>
 </resources>

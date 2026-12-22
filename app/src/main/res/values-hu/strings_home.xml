@@ -11,12 +11,12 @@
     <string name="home_create_app">alkalmazás</string>
     <string name="home_create_panel">panel</string>
     <string name="home_face_invite_title">egy saját, teljes képernyős widget</string>
-    <string name="home_face_invite_text">Ezt az oldalt egy teljes képernyős widgettel töltheti meg: hírfolyammal, irányítópulttal, kezdőlappal, játékkal. Mondja el, mit szeretne, és %1$s itt elkészíti.</string>
-    <string name="home_face_invite_text_no_agent">Ezt az oldalt egy teljes képernyős widgettel töltheti meg: hírfolyammal, irányítópulttal, kezdőlappal, játékkal. Mondja el, mit szeretne, és egy ügynök itt elkészíti.</string>
+    <string name="home_face_invite_text">Ezt az oldalt egy teljes képernyős widgettel töltheted meg: hírfolyammal, irányítópulttal, kezdőlappal, játékkal. Mondd el, mit szeretnél, és %1$s itt elkészíti.</string>
+    <string name="home_face_invite_text_no_agent">Ezt az oldalt egy teljes képernyős widgettel töltheted meg: hírfolyammal, irányítópulttal, kezdőlappal, játékkal. Mondd el, mit szeretnél, és egy ügynök itt elkészíti.</string>
     <string name="home_widget_invite_title">hely a widgeteknek</string>
-    <string name="home_widget_invite_text">Ezen az oldalon még nincs semmi. Töltse meg widgetekkel: óra, időjárás, teendőlista, dolgozó ügynökök. Mondja el, mit szeretne, és %1$s elkészíti.</string>
-    <string name="home_widget_invite_text_no_agent">Ezen az oldalon még nincs semmi. Töltse meg widgetekkel: óra, időjárás, teendőlista, dolgozó ügynökök. Mondja el, mit szeretne, és egy ügynök elkészíti.</string>
-    <string name="home_drop_here">húzza ide</string>
+    <string name="home_widget_invite_text">Ezen az oldalon még nincs semmi. Töltsd meg widgetekkel: óra, időjárás, teendőlista, dolgozó ügynökök. Mondd el, mit szeretnél, és %1$s elkészíti.</string>
+    <string name="home_widget_invite_text_no_agent">Ezen az oldalon még nincs semmi. Töltsd meg widgetekkel: óra, időjárás, teendőlista, dolgozó ügynökök. Mondd el, mit szeretnél, és egy ügynök elkészíti.</string>
+    <string name="home_drop_here">húzd ide</string>
     <string name="home_drop_face_only">ide csak teljes képernyős widget kerülhet</string>
     <string name="home_lock_locked">képernyő lezárva</string>
     <string name="home_lock_unlock">feloldás</string>
@@ -46,7 +46,7 @@
     <string name="home_folder_named">%1$s mappa</string>
     <string name="home_app_has_notifications">%1$s, értesítései vannak</string>
     <string name="home_folder">mappa</string>
-    <string name="home_folder_tap_to_name">koppintson az elnevezéshez</string>
+    <string name="home_folder_tap_to_name">koppints az elnevezéshez</string>
     <string name="home_refresh">frissítés</string>
     <string name="home_refreshing">frissítés folyamatban</string>
     <string name="home_job_failed">nem sikerült:</string>

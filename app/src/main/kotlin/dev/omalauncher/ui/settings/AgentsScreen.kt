@@ -1,5 +1,11 @@
 package dev.omalauncher.ui.settings
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import dev.omalauncher.ui.LocalPanelScrollEnd
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -68,6 +74,8 @@ private fun AgentRow(
     onRemove: () -> Unit,
     onOpen: () -> Unit,
 ) {
+    var confirming by remember(installed) { mutableStateOf(false) }
+    val confirm = remember { FocusRequester() }
     Column(
         Modifier.card(10.dp),
     ) {
@@ -77,7 +85,11 @@ private fun AgentRow(
                     state is JobState.Working -> BasicText("${stringResource(state.action)}…", style = Mono.copy(color = Palette.accent))
                     installed -> {
                         BracketAction(stringResource(R.string.agents_open), Palette.green, Modifier.takesPassedKeys(), onOpen)
-                        BracketAction(stringResource(R.string.agents_remove), Palette.red, Modifier.passesKeys(), onRemove)
+                        if (confirming) {
+                            BracketAction(stringResource(R.string.packages_confirm), Palette.red, Modifier.focusRequester(confirm).passesKeys(), onRemove)
+                        } else {
+                            BracketAction(stringResource(R.string.agents_remove), Palette.red, Modifier.passesKeys(confirm)) { confirming = true }
+                        }
                     }
                     else -> BracketAction(stringResource(R.string.agents_install), Palette.accent, Modifier.takesPassedKeys().passesKeys(), onInstall)
                 }

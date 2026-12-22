@@ -1,0 +1,143 @@
+syscall: release the shadow of a pipe before a tracee splices it
+
+proot holds a read end of each new pipe for up to a second and probes it
+with F_GETPIPE_SZ and FIONREAD (pipe_shadow.c). Both take the lock of the
+pipe, and so does closing it. The kernel holds this lock while splice(2)
+waits for data from a terminal, which is how cat of coreutils 9.12 reads
+one: proot blocked in fcntl(2) until something was typed, and every other
+tracee with it. A foot window running cat stayed blank for good, since foot
+and cat share a proot and foot couldn't pass the typed text on.
+
+The shadow is now released when a tracee enters splice(2) on its pipe.
+
+diff --git a/src/syscall/enter.c b/src/syscall/enter.c
+index eac80f2..2bec34d 100644
+--- a/src/syscall/enter.c
++++ b/src/syscall/enter.c
+@@ -49,6 +49,7 @@
+ #include <sys/resource.h> /* RLIMIT_STACK, */
+ #include <sys/time.h>    /* struct timeval, for SO_RCVTIMEO */
+ #include "syscall/netlink_fds.h"
++#include "syscall/pipe_shadow.h"
+ 
+ /* ABI-stable rtnetlink constants we synthesise for the loopback reply.
+  * Defined locally so we needn't pull in <linux/if.h> / <linux/if_arp.h>,
+@@ -3935,6 +3936,13 @@ int translate_syscall_enter(Tracee *tracee)
+ 			}
+ 			break;
+ 		}
++	case PR_splice:
++		/* See pipe_shadow.c.  */
++		shadow_pipe_release(tracee->pid, (int) peek_reg(tracee, CURRENT, SYSARG_1));
++		shadow_pipe_release(tracee->pid, (int) peek_reg(tracee, CURRENT, SYSARG_3));
++		status = 0;
++		break;
++
+ 	case PR_close: {
+ 		int closed_fd = (int) peek_reg(tracee, CURRENT, SYSARG_1);
+ 
+diff --git a/src/syscall/pipe_shadow.c b/src/syscall/pipe_shadow.c
+index 20ece1c..aa77203 100644
+--- a/src/syscall/pipe_shadow.c
++++ b/src/syscall/pipe_shadow.c
+@@ -58,6 +58,12 @@
+  * readers hold their own.  The only risk of dropping one too early is
+  * losing the race again, hence the checks below rather than a plain
+  * timeout.
++ *
++ * Probing a shadow, and closing it, takes the lock of the pipe.  The
++ * kernel holds this lock while splice(2) waits for data from a
++ * terminal, as cat(1) of coreutils 9.12 does: proot, then every tracee,
++ * would be stuck until something is typed.  So the shadow of a pipe is
++ * released before a tracee splices into or out of it.
+  */
+ 
+ #include <stdio.h>    /* snprintf */
+@@ -70,6 +76,7 @@
+ #include <limits.h>   /* PIPE_BUF */
+ #include <time.h>     /* clock_gettime(2), CLOCK_MONOTONIC */
+ #include <sys/ioctl.h> /* ioctl(2), FIONREAD */
++#include <sys/stat.h>  /* stat(2), fstat(2), S_ISFIFO */
+ #include <sys/time.h>  /* setitimer(2), ITIMER_REAL */
+ #include <sys/types.h>
+ 
+@@ -212,6 +219,28 @@ void shadow_new_pipe(pid_t tracee_pid, int read_fd)
+ 	shadows_held++;
+ }
+ 
++void shadow_pipe_release(pid_t tracee_pid, int fd)
++{
++	char path[64];
++	struct stat pipe;
++	struct stat shadow;
++	int i;
++
++	if (shadows_held == 0)
++		return;
++
++	snprintf(path, sizeof(path), "/proc/%d/fd/%d", tracee_pid, fd);
++	if (stat(path, &pipe) < 0 || !S_ISFIFO(pipe.st_mode))
++		return;
++
++	for (i = 0; i < MAX_SHADOW_PIPES; i++) {
++		if (shadows[i].fd < 0 || fstat(shadows[i].fd, &shadow) < 0)
++			continue;
++		if (shadow.st_dev == pipe.st_dev && shadow.st_ino == pipe.st_ino)
++			release_shadow(i);
++	}
++}
++
+ void shadow_pipes_reap(void)
+ {
+ 	static struct timespec last_reap;
+diff --git a/src/syscall/pipe_shadow.h b/src/syscall/pipe_shadow.h
+index f2b21ed..0c23470 100644
+--- a/src/syscall/pipe_shadow.h
++++ b/src/syscall/pipe_shadow.h
+@@ -39,6 +39,14 @@
+  */
+ void shadow_new_pipe(pid_t tracee_pid, int read_fd);
+ 
++/**
++ * Close the shadow of the pipe @fd of @tracee_pid refers to, if any.
++ * Must be called before this tracee enters splice(2): the kernel holds
++ * the lock of the pipe while splice(2) waits for a terminal, and
++ * probing or closing a shadow then blocks proot, hence every tracee.
++ */
++void shadow_pipe_release(pid_t tracee_pid, int fd);
++
+ /**
+  * Close any shadow fd that has become useless — no writer is left
+  * (POLLHUP), the pipe is too full for a writer to make progress, or
+diff --git a/src/syscall/seccomp.c b/src/syscall/seccomp.c
+index 8b49f43..52c6fee 100644
+--- a/src/syscall/seccomp.c
++++ b/src/syscall/seccomp.c
+@@ -489,6 +489,7 @@ static FilteredSysnum proot_sysnums[] = {
+ 	{ PR_setrlimit,		0 },
+ 	{ PR_setxattr,		0 },
+ 	{ PR_socketcall,	FILTER_SYSEXIT },
++	{ PR_splice,		0 },
+ 	{ PR_stat,		0 },
+ 	{ PR_stat64,		0 },
+ 	{ PR_statfs,		FILTER_SYSEXIT },
+diff --git a/tests/test-5f0b7c1e.sh b/tests/test-5f0b7c1e.sh
+new file mode 100644
+index 0000000..95f7c88
+--- /dev/null
++++ b/tests/test-5f0b7c1e.sh
+@@ -0,0 +1,14 @@
++if [ -z "$(which timeout)" ] || [ -z "$(which script)" ] || [ -z "$(which cat)" ] || [ -z "$(which sleep)" ]; then
++    exit 125;
++fi
++
++# Regression test: a cat(1) that waits for a terminal must not freeze
++# the other tracees.  cat of coreutils 9.12 waits in splice(2), which
++# holds the lock of its pipe, and proot blocked on this lock when it
++# probed the shadow of this pipe (see pipe_shadow.c).
++
++TMP=$(mktemp)
++sleep 5 | timeout 4 script -qec "${PROOT} sh -c '(sleep 2; echo alive > ${TMP}) & cat'" /dev/null > /dev/null || true
++RESULT=$(cat ${TMP})
++rm -f ${TMP}
++[ "${RESULT}" = "alive" ]

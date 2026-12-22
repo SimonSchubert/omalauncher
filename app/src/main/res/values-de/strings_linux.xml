@@ -124,10 +124,10 @@
     <string name="linux_gpu_turn_off">ausschalten</string>
     <string name="linux_gpu_turn_on">einschalten</string>
     <string name="linux_cpu_pinning_title">schnelle systemaufrufe</string>
-    <string name="linux_cpu_pinning_on">an · hält linux auf einem schnellen cpu-kern · für ab jetzt gestartete programme</string>
+    <string name="linux_cpu_pinning_on">an · hält Linux auf einem schnellen CPU-kern · für ab jetzt gestartete programme</string>
     <string name="linux_cpu_pinning_off">aus · für ab jetzt gestartete programme</string>
     <string name="linux_session_title">sitzung</string>
-    <string name="linux_session_running">läuft · linux-apps, terminals und agenten funktionieren</string>
+    <string name="linux_session_running">läuft · Linux-apps, terminals und agenten funktionieren</string>
     <string name="linux_session_starting">startet…</string>
     <string name="linux_session_stopped">gestoppt · nichts läuft und nichts wird gelöscht · bleibt auch nach einem neustart gestoppt</string>
     <string name="linux_stop">stoppen</string>
@@ -197,7 +197,7 @@
     <string name="link_done">verbunden. %1$s findet dieses gerät in wenigen sekunden, solange beide im selben netzwerk sind.</string>
     <string name="link_close">schließen</string>
     <string name="link_unreadable">dieser code ist nicht lesbar. zeig einen neuen: in omarchy omalauncher in der leiste, devices, connect a device.</string>
-    <string name="link_needs_linux">ein gerät zu verbinden braucht linux: installier es in den einstellungen und scann den code dann noch mal.</string>
+    <string name="link_needs_linux">ein gerät zu verbinden braucht linux: installier es in den einstellungen und scann den code dann nochmal.</string>
     <string name="link_computers_title">verbundene geräte</string>
     <string name="link_computers_none">keine · verbinde eins von omarchy aus</string>
     <string name="link_computers_listening">im netzwerk erreichbar · port %1$d</string>
@@ -205,7 +205,7 @@
     <string name="link_unlink">trennen</string>
     <string name="link_computers_about">halte widgets, ihre werte, das theme und den hintergrund auf deinen geräten gleich. ein verbundenes gerät kann widgets, theme und hintergrund von diesem ändern, solange linux läuft. sonst nichts.</string>
     <string name="link_computers_how">gerät verbinden</string>
-    <string name="link_computers_how_body">ein anderes handy: zeig hier einen code und scann ihn mit der kamera des anderen handys. omarchy: klick in der leiste auf omalauncher, dann devices, dann connect a device, und scann diesen code mit der kamera dieses geräts. beide im selben netzwerk.</string>
+    <string name="link_computers_how_body">ein anderes smartphone: zeig hier einen code und scann ihn mit der kamera des anderen smartphones. omarchy: klick in der leiste auf omalauncher, dann devices, dann connect a device, und scann diesen code mit der kamera dieses geräts. beide im selben netzwerk.</string>
     <plurals name="link_computers_count">
         <item quantity="one">%1$d verbunden</item>
         <item quantity="other">%1$d verbunden</item>
@@ -221,10 +221,10 @@
     </plurals>
     <string name="link_show_code">code zeigen</string>
     <string name="link_code_making">code wird erstellt…</string>
-    <string name="link_code_scan">scann ihn mit der kamera des anderen geräts; dort wird gefragt. verbinde nur, wenn es zeigt:</string>
+    <string name="link_code_scan">scann ihn mit der kamera des anderen geräts; dort wird gefragt. verbinde nur, wenn es diesen code zeigt:</string>
     <string name="link_code_waiting">warte auf das gerät…</string>
     <string name="link_code_done">%1$s verbunden.</string>
-    <string name="link_code_failed">kein gerät verbunden. versuch es noch mal: beide brauchen linux und dasselbe netzwerk.</string>
+    <string name="link_code_failed">kein gerät verbunden. versuch\'s nochmal: beide brauchen linux und dasselbe netzwerk.</string>
     <string name="link_device_asking">frage, was abgeglichen wird…</string>
     <string name="link_pause">pausieren</string>
     <string name="link_resume">fortsetzen</string>
@@ -236,7 +236,7 @@
     <string name="linux_app_uninstall_failed">%1$s konnte nicht deinstalliert werden</string>
     <string name="licenses_use_digital_eye">animierter hintergrund von daniil43ru</string>
     <string name="licenses_use_jetbrains_mono">ziffern im hintergrund digital eye</string>
-    <string name="packages_missing">fehlen (%1$d)</string>
+    <string name="packages_missing">fehlend (%1$d)</string>
     <string name="packages_missing_about">aus deinem import oder von deinen widgets gebraucht.</string>
     <string name="packages_missing_forget">liste vergessen</string>
 </resources>

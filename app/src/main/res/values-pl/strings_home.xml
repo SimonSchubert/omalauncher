@@ -25,8 +25,8 @@
     <!-- An empty page of home's tiles. -->
     <string name="home_widget_invite_title">miejsce na widżety</string>
     <!-- %1$s is a coding agent's name, like "Claude Code". -->
-    <string name="home_widget_invite_text">Na tej stronie jeszcze nic nie ma. Wypełnij ją widżetami: zegarem, pogodą, listą zadań, twoimi agentami przy pracy. Powiedz, czego chcesz, a %1$s to zbuduje.</string>
-    <string name="home_widget_invite_text_no_agent">Na tej stronie jeszcze nic nie ma. Wypełnij ją widżetami: zegarem, pogodą, listą zadań, twoimi agentami przy pracy. Powiedz, czego chcesz, a agent to zbuduje.</string>
+    <string name="home_widget_invite_text">Na tej stronie jeszcze nic nie ma. Wypełnij ją widżetami: zegarem, pogodą, listą zadań, swoimi agentami przy pracy. Powiedz, czego chcesz, a %1$s to zbuduje.</string>
+    <string name="home_widget_invite_text_no_agent">Na tej stronie jeszcze nic nie ma. Wypełnij ją widżetami: zegarem, pogodą, listą zadań, swoimi agentami przy pracy. Powiedz, czego chcesz, a agent to zbuduje.</string>
 
     <!-- On an empty page while a tile is dragged. -->
     <string name="home_drop_here">upuść tutaj</string>
@@ -59,7 +59,7 @@
     <string name="home_fix_with_agent">napraw z agentem</string>
     <!-- A widget tile that runs Linux commands, before Linux is installed. -->
     <string name="home_widget_needs_linux">wymaga Linuksa</string>
-    <string name="home_widget_needs_linux_text">uruchamia polecenia w opcjonalnym Arch Linux</string>
+    <string name="home_widget_needs_linux_text">uruchamia polecenia w opcjonalnym Arch Linuksie</string>
     <string name="home_widget_linux_stopped">Linux jest zatrzymany</string>
     <string name="home_start_linux">uruchom</string>
 

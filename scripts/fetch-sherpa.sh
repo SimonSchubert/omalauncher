@@ -11,11 +11,11 @@ OUT="$ROOT/app/libs"
 
 # sherpa-onnx's release tag and the commit it points at; git checks the source against the commit hash.
 # Update them together with the onnxruntime version its build-android-arm64-v8a.sh names.
-SHERPA_TAG=v2.0.3
-SHERPA_COMMIT=38016c6e0622e90bf417c35e8b47e0eb805af417
+SHERPA_TAG=v2.0.4
+SHERPA_COMMIT=4d40f91e0ddedf4bc7937aee5a2ca5862785a745
 ORT_VERSION=1.28.2
 ORT_SHA=01518867f78241138b6aa25925802e843a4fa9085af8d303d49e35bbb52aff4d
-CMAKE_VERSION=3.22.1
+CMAKE_VERSION=3.31.5
 
 NDK_VERSION="$(sed -n 's/^NDK_VERSION=//p' "$ROOT/scripts/fetch-proot.sh")"
 SDK="${ANDROID_HOME:-$(sed -n 's/^sdk\.dir=//p' "$ROOT/local.properties" 2>/dev/null)}"

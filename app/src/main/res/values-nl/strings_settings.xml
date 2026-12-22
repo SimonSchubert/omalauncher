@@ -42,7 +42,7 @@
     <string name="permissions_folders_remove">weghalen</string>
     <string name="permissions_folders_cant_keep">android liet de launcher die map niet houden</string>
     <string name="permissions_folders_no_picker">deze telefoon heeft geen mappenkiezer</string>
-    <string name="permissions_note">widgets en agents kunnen alles gebruiken wat hier aanstaat. android beheert de schakelaars: aanzetten vraagt het, uitzetten opent de android-instellingen ervoor</string>
+    <string name="permissions_note">widgets en agents kunnen alles gebruiken wat hier aanstaat. android beheert de schakelaars: aanzetten vraagt om toestemming, uitzetten opent de android-instellingen ervoor</string>
     <string name="permissions_on">aan · %1$s</string>
     <string name="permissions_off">uit · %1$s</string>
     <string name="permissions_mic">microfoon</string>
@@ -72,7 +72,7 @@
     <string name="settings_android">android-instellingen</string>
     <string name="settings_android_subtitle">de systeeminstellingen van de telefoon</string>
     <string name="settings_licenses">licenties</string>
-    <string name="settings_licenses_subtitle">opensource-software in Omalauncher</string>
+    <string name="settings_licenses_subtitle">opensourcesoftware in Omalauncher</string>
     <string name="settings_hall_of_fame">hall of fame</string>
     <string name="hall_of_fame_empty">nog geen posts</string>
     <string name="hall_of_fame_offline">kan de posts van X niet laden</string>

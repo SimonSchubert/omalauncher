@@ -30,7 +30,7 @@
     <string name="settings_home_app">ecran de pornire prestabilit</string>
     <string name="settings_home_app_subtitle">folosește Omalauncher ca ecran de pornire</string>
     <string name="settings_local_network">rețea locală</string>
-    <string name="settings_local_network_subtitle">widgeturile și linux pot ajunge la imprimantă, home assistant, …</string>
+    <string name="settings_local_network_subtitle">lasă widgeturile și linux să ajungă la imprimantă, home assistant, …</string>
     <string name="settings_permissions">permisiuni</string>
     <string name="settings_permissions_subtitle">microfon, locație, fișiere, …</string>
     <string name="permissions_title">permisiuni</string>
@@ -102,7 +102,7 @@
     <string name="permissions_steps_uses">pașii tăi de azi, de la contorul de pași · widgeturi de pași · agenți cu omalauncher steps</string>
     <string name="permissions_screen_agent">blocarea ecranului și agenți</string>
     <string name="permissions_screen_agent_uses">un serviciu de accesibilitate · atingerea dublă blochează ecranul · agenții din linux citesc ecranul și fac capturi, și ating și scriu în aplicațiile permise de tine · balonul vocal apare peste alte aplicații</string>
-    <string name="screen_agent_description">Permite aplicației Omalauncher să blocheze ecranul când atingi de două ori ecranul de pornire sau când o cere un widget. Permite agenților de programare din Linuxul Omalauncher să citească ce e pe ecran și să facă capturi de ecran, să atingă și să scrie într-o aplicație după ce o permiți, și afișează balonul vocal Omalauncher peste alte aplicații în timpul unei conversații. Dezactivarea uită aplicațiile pe care le-ai permis.</string>
+    <string name="screen_agent_description">Permite aplicației Omalauncher să blocheze ecranul când atingi de două ori ecranul de pornire sau când o cere un widget. Permite agenților de programare din Linuxul Omalauncher să citească ce e pe ecran și să facă capturi de ecran, să atingă și să scrie într-o aplicație după ce o permiți, și afișează balonul vocal Omalauncher peste alte aplicații în timpul unei conversații. Dacă îl dezactivezi, lista aplicațiilor permise se șterge.</string>
     <string name="backup_title">copie de rezervă</string>
     <string name="backup_subtitle">exportă sau importă ecranul de pornire, widgeturile și stilul</string>
     <string name="backup_export">exportă</string>
@@ -117,7 +117,7 @@
     <string name="backup_not_an_export">fișierul nu e un export omalauncher sau e deteriorat</string>
     <string name="backup_newer">creat de omalauncher %1$s, mai nou decât acesta. actualizează mai întâi launcherul.</string>
     <string name="backup_confirm_title">imporți fișierul?</string>
-    <string name="backup_made">exportat: %1$s, de omalauncher %2$s</string>
+    <string name="backup_made">exportat pe %1$s de omalauncher %2$s</string>
     <string name="backup_imported">importat</string>
     <string name="backup_import_failed">importul nu a reușit. totul a rămas cum era.</string>
     <string name="backup_no_picker">telefonul nu are un selector de fișiere</string>

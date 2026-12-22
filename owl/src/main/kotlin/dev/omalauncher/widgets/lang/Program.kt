@@ -331,6 +331,7 @@ class Program(
     val enter: Ev? = null,
     val opacity: Ev? = null,
     val keyboard: Boolean = true,
+    val bar: Ev? = null,
     val onTap: Action? = null,
     val triggers: List<Trigger>,
     val commands: List<String>,

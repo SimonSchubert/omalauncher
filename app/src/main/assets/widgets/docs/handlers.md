@@ -39,7 +39,7 @@ after it in its block (and blocks inside them), and needs a name not used for a 
 |---|---|
 | `terminal("btop")` | opens the command in a terminal window; `terminal(cmd, "title")` |
 | `app("gtk3-demo")` | starts a graphical Linux app |
-| `run("cmd")` | runs in the background (on its own shell, never retried), then refreshes this widget. It's stopped after 30 s |
+| `run("cmd")` | runs in the background (on its own shell, never retried), then refreshes this widget. It's stopped after 30 s; a process it leaves in the background (`server &`) runs on |
 | `x = run("cmd")` | the same, and puts the command's output into the state `x` when it finishes |
 | `androidApp("org.pkg")` | opens an Android app by package name, or by an `android.apps` key to open that copy in a work profile or clone |
 | `open(r.key)` | opens an app from `android.recent` or an agent from `android.agents` by its `key` (an `android.apps` key works too), as tapping it in the drawer would, so it counts as opened. In a trigger it works only while the app or screen is open (owl 10) |
