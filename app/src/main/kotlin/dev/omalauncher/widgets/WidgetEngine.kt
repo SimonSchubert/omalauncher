@@ -200,6 +200,16 @@ class WidgetEngine(
 
     fun homeStarted() {
         started++
+        if (loaded) scope.launch { loadMissedEdits() }
+    }
+
+    private suspend fun loadMissedEdits() {
+        val known = specs.associate { it.file.name to it.stamp }
+        val onDisk = withContext(Dispatchers.IO) { widgetFiles().associate { it.name to it.lastModified() } }
+        if (onDisk == known) return
+        observer?.stopWatching()
+        observer?.startWatching()
+        changes.trySend(true)
     }
 
     fun homeStopped() {
