@@ -1322,7 +1322,7 @@ class Compiler private constructor(
         scope: Scope,
         params: List<String> = HANDLER_PARAMS[h.name].orEmpty(),
     ): Action {
-        val inner = Scope(scope, params)
+        val inner = Scope(scope, params.map { if (it in POSITION && lookup(it, scope) is Ref.Local) "" else it })
         val outer = handlerName
         handlerName = h.name
         val run =

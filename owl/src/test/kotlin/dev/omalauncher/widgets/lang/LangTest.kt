@@ -659,6 +659,26 @@ class LangTest {
         assertEquals("1:4", t.props["text"]!!(frame).toString())
     }
 
+    @Test fun aLoopsItemNamedXWinsOverWhereItWasTapped() {
+        val p =
+            Compiler.compile(
+                """
+                widget {
+                  state picked = ""
+                  state at = 0
+                  Row {
+                    for x, i in ["a", "b"] key x { Box { onTap: { picked = x; at = y } } }
+                  }
+                }
+                """.trimIndent(),
+            )
+        val loop = (p.root.single() as WNode.Element).children.single() as WNode.For
+        val host = TestHost(p.globals.size)
+        val env = Env.root(host).child(Str("b"), Num(1.0))
+        (loop.body.single() as WNode.Element).handlers["onTap"]!!.run(env, listOf(Num(7.0), Num(9.0)))
+        assertEquals(listOf(Str("b"), Num(9.0)), host.slots.toList())
+    }
+
     @Test fun componentsBindParameters() {
         val p =
             Compiler.compile(

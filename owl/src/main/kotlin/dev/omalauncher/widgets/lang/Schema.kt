@@ -257,6 +257,8 @@ internal val HANDLER_PARAMS =
         "onProgress" to listOf("value"),
     )
 
+internal val POSITION = setOf("x", "y")
+
 internal val HANDLER_KINDS =
     mapOf(
         "onChange" to setOf("Slider", "Input"),
