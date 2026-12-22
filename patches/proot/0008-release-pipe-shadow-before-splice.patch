@@ -137,7 +137,7 @@ index 0000000..95f7c88
 +# probed the shadow of this pipe (see pipe_shadow.c).
 +
 +TMP=$(mktemp)
-+sleep 5 | timeout 4 script -qec "${PROOT} sh -c '(sleep 2; echo alive > ${TMP}) & cat'" /dev/null > /dev/null
++sleep 5 | timeout 4 script -qec "${PROOT} sh -c '(sleep 2; echo alive > ${TMP}) & cat'" /dev/null > /dev/null || true
 +RESULT=$(cat ${TMP})
 +rm -f ${TMP}
 +[ "${RESULT}" = "alive" ]
