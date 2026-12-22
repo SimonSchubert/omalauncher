@@ -168,6 +168,7 @@ private fun TileButton(
 internal fun OwlAppWindow(
     spec: WidgetSpec,
     instance: WidgetInstance,
+    keys: @Composable () -> Unit = {},
 ) {
     val title = instance.program.screenTitle?.let { instance.eval(it, instance.root, "title").text() } ?: spec.name
     val up: (() -> Unit)? = if (instance.canGoUp()) { { instance.goUp() } } else null
@@ -179,6 +180,7 @@ internal fun OwlAppWindow(
     Column(Modifier.fillMaxSize().background(Palette.background).windowInsetsPadding(insets)) {
         if (title.isNotEmpty()) Box(Modifier.padding(horizontal = PanelPadding, vertical = 8.dp)) { BackTitle(title, up) }
         WidgetScreen(instance, Modifier.weight(1f).fillMaxWidth())
+        keys()
     }
     if (instance.program.edge) ScreenInset(instance)
     ScreenTop(instance, statusBar)
