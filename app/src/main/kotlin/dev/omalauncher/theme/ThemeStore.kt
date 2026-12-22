@@ -333,7 +333,7 @@ class ThemeStore(
             withContext(Dispatchers.IO) {
                 runCatching {
                     LauncherData.deleteTree(staging)
-                    unpackTarball(repo.tarball, staging, { installing = ThemeInstall.Running(name, it) }, maxMegabytes = 200) { path ->
+                    unpackTarball(repo.tarball, staging, { installing = ThemeInstall.Running(name, it) }, maxMegabytes = 1000, maxKeptMegabytes = 400) { path ->
                         val depth = path.count { it == '/' }
                         (depth == 0 || depth == 1 && path.startsWith("backgrounds/")) && path != "unlock.png"
                     }
