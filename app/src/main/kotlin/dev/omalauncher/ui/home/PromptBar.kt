@@ -31,6 +31,11 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -219,12 +224,12 @@ internal fun PromptBar(
         }
         state.promptRequest = null
     }
+    val drawerTypes = runtime.widgets.drawerPanel()?.let { runtime.widgets.panelInstance(it) }?.second?.program?.keyboard != false
     LaunchedEffect(panelShown) {
         // Focusing the field can raise the soft keyboard.
         if (panelShown && !speech.listening) {
             focus.requestFocus()
             if (drawerTypes) keyboard?.show() else keyboard?.hide()
-    val drawerTypes = runtime.widgets.drawerPanel()?.let { runtime.widgets.panelInstance(it) }?.second?.program?.keyboard != false
         } else if (!panelShown && focused) {
             focusManager.clearFocus()
             keyboard?.hide()
@@ -386,9 +391,18 @@ private fun MicButton(
     val hold by rememberUpdatedState(onHold)
     val release by rememberUpdatedState(onRelease)
     val cancel by rememberUpdatedState(onCancel)
+    val label = stringResource(if (listening) R.string.voice_stop else if (voice) R.string.activity_voice else R.string.permissions_mic)
     Box(
         Modifier
             .size(PromptBarHeight)
+            .semantics {
+                contentDescription = label
+                role = Role.Button
+                onClick {
+                    tap()
+                    true
+                }
+            }
             .background(if (listening) Palette.red else Color.Transparent)
             .keyActivated({ tap() }, null, ring = true)
             .pointerInput(Unit) {

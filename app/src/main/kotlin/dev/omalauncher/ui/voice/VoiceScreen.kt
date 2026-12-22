@@ -90,6 +90,8 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -428,7 +430,8 @@ fun VoiceScreen(
                             horizontalArrangement = Arrangement.spacedBy(4.dp),
                         ) {
                             if (canHear) {
-                                Box(Modifier.size(44.dp).clip(LauncherStyle.shape(22.dp)).clickable { switchTyping() }, contentAlignment = Alignment.Center) { MicIcon(Palette.accent) }
+                                val talkLabel = stringResource(R.string.permissions_mic)
+                                Box(Modifier.size(44.dp).clip(LauncherStyle.shape(22.dp)).clickable { switchTyping() }.semantics { contentDescription = talkLabel }, contentAlignment = Alignment.Center) { MicIcon(Palette.accent) }
                             }
                             AttachButton()
                             val style = Mono.copy(color = Palette.foreground, fontSize = TextSize.Item)
