@@ -215,4 +215,5 @@
     <string name="store_install_both">ikisini de yükle</string>
     <string name="store_install_all">tümünü yükle (%1$d)</string>
     <string name="store_panel_will_open">açılış: %1$s</string>
+    <string name="store_wallpaper_needs_android_13">burada yalnızca düz bir renk görünebilir: shader ile çizilen duvar kâğıtları Android 13 gerektirir</string>
 </resources>

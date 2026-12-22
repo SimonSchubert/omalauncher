@@ -209,4 +209,5 @@
     <string name="store_install_both">兩個都安裝</string>
     <string name="store_install_all">全部安裝（%1$d）</string>
     <string name="store_panel_will_open">透過%1$s開啟</string>
+    <string name="store_wallpaper_needs_android_13">在這支手機上可能只會顯示單一顏色：以著色器繪製的桌布需要 Android 13</string>
 </resources>

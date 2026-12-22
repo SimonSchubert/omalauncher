@@ -274,4 +274,5 @@
     <string name="store_install_both">نصب هر دو</string>
     <string name="store_install_all">نصب همه (%1$d)</string>
     <string name="store_panel_will_open">باز می‌شود با: %1$s</string>
+    <string name="store_wallpaper_needs_android_13">شاید اینجا فقط یک رنگ ساده دیده شود: پس‌زمینه‌هایی که با shader کشیده می‌شوند به Android 13 نیاز دارند</string>
 </resources>

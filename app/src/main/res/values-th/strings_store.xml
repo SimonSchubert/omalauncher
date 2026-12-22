@@ -193,4 +193,5 @@
     <string name="store_install_both">ติดตั้งทั้งคู่</string>
     <string name="store_install_all">ติดตั้งทั้งหมด (%1$d)</string>
     <string name="store_panel_will_open">เปิดด้วยการ%1$s</string>
+    <string name="store_wallpaper_needs_android_13">บนโทรศัพท์นี้อาจแสดงเป็นสีพื้นสีเดียว: วอลเปเปอร์ที่วาดด้วย shader ต้องใช้ Android 13</string>
 </resources>

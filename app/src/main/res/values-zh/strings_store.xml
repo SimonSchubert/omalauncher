@@ -209,4 +209,5 @@
     <string name="store_install_both">两个都安装</string>
     <string name="store_install_all">全部安装（%1$d）</string>
     <string name="store_panel_will_open">通过%1$s打开</string>
+    <string name="store_wallpaper_needs_android_13">在这部手机上可能只显示单一颜色：用着色器绘制的壁纸需要 Android 13</string>
 </resources>

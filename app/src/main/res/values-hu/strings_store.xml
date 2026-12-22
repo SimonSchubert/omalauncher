@@ -200,4 +200,5 @@
     <string name="store_install_both">mindkettő telepítése</string>
     <string name="store_install_all">összes telepítése (%1$d)</string>
     <string name="store_panel_will_open">ezzel nyílik meg: %1$s</string>
+    <string name="store_wallpaper_needs_android_13">itt lehet, hogy csak egyetlen szín látszik: a shaderrel rajzolt háttérképekhez Android 13 szükséges</string>
 </resources>

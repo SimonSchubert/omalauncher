@@ -209,4 +209,5 @@
     <string name="store_install_both">instal keduanya</string>
     <string name="store_install_all">instal semua (%1$d)</string>
     <string name="store_panel_will_open">terbuka dengan: %1$s</string>
+    <string name="store_wallpaper_needs_android_13">di sini mungkin hanya tampil sebagai satu warna: wallpaper yang digambar dengan shader perlu Android 13</string>
 </resources>

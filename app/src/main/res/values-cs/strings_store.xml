@@ -214,4 +214,5 @@
     <string name="store_install_both">nainstalovat obojí</string>
     <string name="store_install_all">nainstalovat vše (%1$d)</string>
     <string name="store_panel_will_open">otevírá se gestem: %1$s</string>
+    <string name="store_wallpaper_needs_android_13">tady se může zobrazit jen jako jedna barva: tapety kreslené shaderem vyžadují Android 13</string>
 </resources>

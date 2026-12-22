@@ -222,4 +222,5 @@
     <string name="store_install_both">installa entrambi</string>
     <string name="store_install_all">installa tutti (%1$d)</string>
     <string name="store_panel_will_open">si apre con: %1$s</string>
+    <string name="store_wallpaper_needs_android_13">qui potrebbe apparire come un solo colore: gli sfondi disegnati con uno shader richiedono Android 13</string>
 </resources>

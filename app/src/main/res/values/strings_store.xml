@@ -281,4 +281,6 @@
     <string name="store_install_both">install both</string>
     <string name="store_install_all">install all %1$d</string>
     <string name="store_panel_will_open">opens with %1$s</string>
+    <!-- On an animated wallpaper\'s store page, only on phones with Android 12 or older. A shader is a small program that draws on the graphics chip. -->
+    <string name="store_wallpaper_needs_android_13">may show as one plain color here: wallpapers drawn with a shader need Android 13</string>
 </resources>

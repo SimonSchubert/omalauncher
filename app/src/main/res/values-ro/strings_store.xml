@@ -207,4 +207,5 @@
     <string name="store_install_both">instalează ambele</string>
     <string name="store_install_all">instalează tot (%1$d)</string>
     <string name="store_panel_will_open">se deschide cu %1$s</string>
+    <string name="store_wallpaper_needs_android_13">aici poate apărea doar o singură culoare: imaginile de fundal desenate cu un shader au nevoie de Android 13</string>
 </resources>

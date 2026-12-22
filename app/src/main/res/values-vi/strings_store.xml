@@ -269,4 +269,5 @@
     <string name="store_install_both">cài đặt cả hai</string>
     <string name="store_install_all">cài đặt tất cả (%1$d)</string>
     <string name="store_panel_will_open">mở bằng: %1$s</string>
+    <string name="store_wallpaper_needs_android_13">ở đây có thể chỉ hiện một màu trơn: hình nền vẽ bằng shader cần Android 13</string>
 </resources>

@@ -302,4 +302,5 @@
     <string name="store_install_both">تثبيت الاثنين</string>
     <string name="store_install_all">تثبيت الكل (%1$d)</string>
     <string name="store_panel_will_open">تُفتح بـ: %1$s</string>
+    <string name="store_wallpaper_needs_android_13">قد تظهر هنا بلون واحد فقط: الخلفيات المرسومة باستخدام shader تحتاج إلى Android 13</string>
 </resources>

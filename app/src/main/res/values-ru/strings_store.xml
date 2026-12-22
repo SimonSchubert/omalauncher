@@ -229,4 +229,5 @@
     <string name="store_install_both">установить оба</string>
     <string name="store_install_all">установить все (%1$d)</string>
     <string name="store_panel_will_open">открывается: %1$s</string>
+    <string name="store_wallpaper_needs_android_13">здесь может быть виден только один цвет: обоям, которые рисует шейдер, нужен Android 13</string>
 </resources>
