@@ -59,6 +59,7 @@ class PhoneBridge(
     private val context: Context,
     private val proot: Proot,
     private val location: PhoneLocation,
+    private val visible: () -> Boolean,
     private val calendar: PhoneCalendar,
     private val steps: StepCounter,
     private val airpods: () -> AirPods,
@@ -138,18 +139,22 @@ class PhoneBridge(
     }
 
     private suspend fun location(): Answer {
+        if (!visible()) return Answer.Denied(NOT_IN_FRONT.format("location"))
         location.recheck()
         val v = location.updates().settle(LOCATION_MS) { !it.flag("granted") || it.flag("available") }
+        if (!visible()) return Answer.Denied(NOT_IN_FRONT.format("location"))
         return when {
             v == null || !v.flag("granted") -> Answer.Denied(NOT_ALLOWED.format("location"))
-            !v.flag("available") -> Answer.Error("no location yet; is location on, and the launcher in front?")
+            !v.flag("available") -> Answer.Error("no location yet; is location on?")
             else -> Answer.Ok(v.without("granted", "available"))
         }
     }
 
     private suspend fun calendar(days: String?): Answer {
         val n = if (days.isNullOrEmpty()) DAYS else days.toIntOrNull()?.takeIf { it in 1..MAX_DAYS } ?: return Answer.Usage("days: 1 to $MAX_DAYS")
+        if (!visible()) return Answer.Denied(NOT_IN_FRONT.format("calendar"))
         val events = calendar.read(n, MAX_EVENTS) ?: return Answer.Denied(NOT_ALLOWED.format("calendar"))
+        if (!visible()) return Answer.Denied(NOT_IN_FRONT.format("calendar"))
         return Answer.Ok(Lst(events))
     }
 
@@ -341,6 +346,7 @@ class PhoneBridge(
         val COMMANDS = listOf("location", "calendar", "airpods", "battery", "environment", "steps", "notify", "share", "folders", "ls", "get", "put", "pick", "devices", "screen", "version")
         const val NO_NOTIFICATIONS = "the launcher may not post notifications; turn them on in its settings (permissions), or the \"agents and scripts\" ones in Android's"
         const val NOT_ALLOWED = "the launcher isn't allowed the %s; a widget that shows it asks, or Android's settings for the app"
+        const val NOT_IN_FRONT = "no background %s: the launcher isn't on screen; bring it, or a terminal in it, to the front and ask again"
         const val LOCATION_MS = 10_000L
         const val AIRPODS_MS = 12_000L
         const val CONTROL_MS = 2_000L
