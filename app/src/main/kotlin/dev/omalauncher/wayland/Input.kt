@@ -95,6 +95,26 @@ class Input(
         return textInputsOf(surface.client).firstNotNullOfOrNull { it.cursor }
     }
 
+    /** The focused client's text input, when it has one on: it draws the phone IME's text at its own cursor. */
+    private fun textInput(): TextInput? {
+        val focus = keyboardFocus ?: return null
+        return textInputsOf(focus.client).firstOrNull { it.active }
+    }
+
+    /** The phone IME's composing text, as a pre-edit the client can draw while the word is still being typed. */
+    fun preedit(text: String) {
+        textInput()?.preedit(text.ifEmpty { null })
+    }
+
+    /**
+     * A character from the phone IME. A client that takes text input gets it whole, whatever the keymap can type; one
+     * that doesn't gets the same synthesized key as before.
+     */
+    fun insert(codePoint: Int) {
+        val input = textInput()
+        if (input != null) input.commit(String(Character.toChars(codePoint))) else typeCodePoint(codePoint)
+    }
+
     private fun pointersOf(client: Client) = client.all(PointerResource::class.java)
 
     fun setKeyboardFocus(surface: Surface?) {
@@ -123,6 +143,8 @@ class Input(
         code: Int,
         pressed: Boolean,
     ) {
+        // A key typed under a pre-edit would be drawn beneath it: the client drops it first.
+        if (pressed) textInput()?.preedit(null)
         if (pressed && !pressedKeys.add(code)) return
         if (!pressed && !pressedKeys.remove(code)) return
         val focus = keyboardFocus ?: return
