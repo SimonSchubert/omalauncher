@@ -43,6 +43,7 @@ import dev.omalauncher.widgets.lang.Source
 import dev.omalauncher.widgets.lang.textsLanguage
 import dev.omalauncher.widgets.market.Shared
 import dev.omalauncher.widgets.runtime.WidgetInstance
+import dev.omalauncher.widgets.runtime.seesPrivateSpace
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -854,6 +855,7 @@ class WidgetEngine(
                 waitsForLinux(spec) -> "it needs Linux, which isn't installed"
                 !missing[name].isNullOrEmpty() -> "it needs ${missing[name]!!.joinToString(" ")}; install with pacman -S --needed"
                 instance(spec) == null -> "it isn't running"
+                program.seesPrivateSpace && runtime.androidApps.privateSpace?.locked == false -> "it can show the private space's apps; lock the space to get one"
                 else -> null
             }
         if (skip != null) {

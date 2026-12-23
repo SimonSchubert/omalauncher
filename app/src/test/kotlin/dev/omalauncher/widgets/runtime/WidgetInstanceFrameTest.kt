@@ -4,6 +4,7 @@ import dev.omalauncher.linux.ShellResult
 import dev.omalauncher.widgets.render.EmbeddedBrowser
 import dev.omalauncher.widgets.render.EmbeddedTerminal
 import dev.omalauncher.widgets.lang.Compiler
+import dev.omalauncher.widgets.lang.Lst
 import dev.omalauncher.widgets.lang.Null
 import dev.omalauncher.widgets.lang.Num
 import dev.omalauncher.widgets.lang.Obj
@@ -72,6 +73,8 @@ class WidgetInstanceFrameTest {
         errors: MutableList<String>,
     ) = WidgetInstance(Compiler.compile(src), Nothing(), { errors += it })
 
+    private fun drawer(level: Int) = widget("panel \"drawer\" {\n meta { owl: $level }\n source d = android.drawer\n Text { text: len(d.apps) } }", ArrayList())
+
     @Test fun everyFrameMovesByTheTimeSinceTheLastFrame() {
         val errors = ArrayList<String>()
         val w = widget("widget {\n meta { owl: 21 }\n state x = 0\n every frame { x = x + 100 * dt }\n Text { text: x } }", errors)
@@ -128,6 +131,28 @@ class WidgetInstanceFrameTest {
         val media = Obj(mapOf("available" to bool(true), "playing" to bool(true), "title" to Str("a song"), "artist" to Str("a singer"), "app" to Str("a player")))
         assertEquals(Obj(mapOf("available" to bool(true), "playing" to bool(true))), onlyWhetherPlaying(media))
         assertEquals(Obj(emptyMap()), onlyWhetherPlaying(Null))
+    }
+
+    @Test fun anOlderWidgetSeesNoPrivateSpace() {
+        fun app(
+            name: String,
+            profile: Value,
+        ) = Obj(mapOf("name" to Str(name), "profile" to profile))
+        val apps = listOf(app("Clock", Null), app("Mail", Str("work")), app("Diary", Str("private")))
+        val drawer = Obj(mapOf("apps" to Lst(apps), "work" to Null, "private" to Obj(mapOf("locked" to bool(false)))))
+        val older = Obj(mapOf("apps" to Lst(apps.take(2)), "work" to Null))
+        assertEquals(older, withoutPrivateSpace(drawer))
+        assertEquals(Null, withoutPrivateSpace(Null))
+
+        val running = drawer(36).also { it.write(0, drawer) }
+        assertEquals(drawer, drawer(36).also { it.adopt(running) }.read(0))
+        assertEquals(older, drawer(35).also { it.adopt(running) }.read(0))
+    }
+
+    @Test fun onlyADrawerOfThatLevelSeesThePrivateSpace() {
+        assertTrue(drawer(36).program.seesPrivateSpace)
+        assertFalse(drawer(35).program.seesPrivateSpace)
+        assertFalse(widget("widget {\n meta { owl: 36 }\n source a = android.apps\n Text { text: len(a) } }", ArrayList()).program.seesPrivateSpace)
     }
 
     @Test fun aHeldClockLendsNoTime() {

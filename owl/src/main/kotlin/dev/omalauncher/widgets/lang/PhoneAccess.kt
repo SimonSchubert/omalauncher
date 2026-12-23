@@ -7,6 +7,7 @@ internal enum class PhoneAccess(
     Apps("read installed Android apps (names, packages and icons)"),
     Recent("read the recently opened apps"),
     Drawer("read the launcher's apps (names and icons)"),
+    PrivateApps("read the private space's apps while it's unlocked"),
     Speech("listen through the microphone after a tap, and read what you say"),
     Location("read the phone's approximate location, once you allow it"),
     Calendar("read events in the phone's calendars, once you allow it"),

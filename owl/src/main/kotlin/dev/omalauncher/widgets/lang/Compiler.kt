@@ -13,7 +13,7 @@ class Compiler private constructor(
 
         const val MAX_SCREEN_NODES = 1000
 
-        const val LEVEL = 35
+        const val LEVEL = 36
         private const val MAX_ASSET_BYTES = 2 shl 20
 
         private const val MAX_PAGE = 1000
@@ -279,6 +279,7 @@ class Compiler private constructor(
                 is Decl.Meta, is Decl.Requires, is Decl.Trigger -> {}
             }
         }
+        if (level >= PRIVATE_SPACE_LEVEL && PhoneAccess.Drawer.text in commands) commands += PhoneAccess.PrivateApps.text
         val triggers = body.decls.filterIsInstance<Decl.Trigger>().map(::trigger)
 
         val props = body.props.associateBy { it.name }

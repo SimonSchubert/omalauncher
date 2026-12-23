@@ -27,7 +27,7 @@ have loaded: open it to see whether text fits and the layout works, since you
 can't see the phone. It's the running tile, so to see another state, set it and check again:
 `owl-send <file> set <state> <value>` (docs/home.md), then `owl-check <file>`; set it back when
 you're done, since that's the tile on the user's home. Terminal and Browser tiles aren't previewed, and neither is a widget that needs Linux, or packages, that
-aren't installed: owl-check says why. Errors also
+aren't installed, or one that can list the private space's apps while that's unlocked: owl-check says why. Errors also
 go to `.errors/<file>.txt`, and the tile shows them.
 
 Widgets sit on a grid of roughly square cells, 6 columns by default (a phone
@@ -86,7 +86,7 @@ A file holds declarations, then the nodes it shows:
   while a is null. Lists have `map`, `filter`, `sortBy` and the rest. Colors are the theme's names (`accent`,
   `foreground`, `muted`, `red`, ...), so widgets follow theme changes.
 - `meta { owl: 12 }` says which version of the language the file needs. Declare the highest it uses; without it,
-  it's 1. This launcher has 35.
+  it's 1. This launcher has 36.
 - Text is written in the language of whoever uses the widget. One meant for the store keeps its text in
   `strings { en { ... } id { ... } }` and shows `str.name`, the phone's language's (owl 16, see Text in more
   languages in docs/declarations.md).
@@ -110,7 +110,7 @@ sources and states it reads (`load`, `cpu`) declared there.
 | docs/faces.md | faces: a whole home page |
 | docs/apps.md | apps in the app drawer, and their icons |
 | docs/browser.md | a web page in a tile: `Browser`, and `web` to steer it |
-| docs/panels.md | panels a swipe opens, the app drawer among them |
+| docs/panels.md | panels a swipe opens, the app drawer among them, and the private space |
 | docs/keybar.md | the terminal key bar over the keyboard |
 | docs/strip.md | the strip of recent apps above home's prompt bar |
 | docs/wallpapers.md | animated wallpapers for the lock screen and home |

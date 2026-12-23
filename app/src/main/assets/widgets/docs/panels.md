@@ -91,3 +91,43 @@ highlight (drawer.owl keeps a `pick`). Up and Down come only while what's typed 
 between its lines. Without `onKey`, the keys stay with the bar and do what they do in any text field. `open(...)` and `appAction(...)` leave the
 panel as opening an app from the drawer does, and `close()` slides it away. Besides `enter`, `opacity`, `keyboard`, `bar` and
 `fps`, a panel has no properties, title or icon; like an app's, its nodes are the screen's. Give a long list `lazy: true`.
+
+## Private space
+
+Android 15 and newer can keep apps in a private space, a profile behind its own lock. Android shows it only to the
+default home app, so the drawer has it once Omalauncher is that: on a private tab after the personal and work ones,
+with a lock on each app's icon. Screen readers say "Private WhatsApp", and search finds it by "whatsapp private" too.
+
+While the space is locked, its apps are listed nowhere: not on the tab, in search or in `android.drawer`. The tab then
+only offers to unlock it, which asks for its PIN or fingerprint. Unlocked, it lists the space's apps and shortcuts,
+with buttons to install apps into it, to open Android's settings for it (Android 16 and newer) and to lock it.
+
+The space can hide while it's locked. Then there's no private tab, and typing "private space" offers to unlock it and
+then finds its apps. Android 16 and newer have that in their private space settings; on Android 15 it's a switch on the
+unlocked tab.
+
+The space's apps never go on home, opening them isn't counted, so they never show among the recent apps, and
+`android.apps` leaves them out. A drawer of your own should keep them apart from the others too, with a way to lock
+the space. A file that declares less than `owl: 36` gets neither the apps nor `d.private`, so a drawer from before
+can't mix them in with the personal ones. `d.private` is `{locked, hidden, settings}`: `hidden` whether the space hides
+while it's locked, `settings` whether `privateSpace("settings")` has a screen to open.
+
+```owl
+panel "private" {
+  meta { owl: 36 }
+  source d = android.drawer
+  Column {
+    visible: d.private != null
+    Row {
+      Text { text: d.private.locked ? "private space locked" : "private space"; weight: 1 }
+      Text { text: d.private.locked ? "[unlock]" : "[lock]"; onTap: privateSpace("toggle") }
+    }
+    Grid {
+      columns: 5
+      for a in d.apps.filter(a => a.profile == "private") key a.key {
+        Column { align: center; onTap: open(a.key); Image { src: a.icon; size: 52; label: a.label }; Text { text: a.name; style: small } }
+      }
+    }
+  }
+}
+```

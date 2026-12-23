@@ -21,6 +21,8 @@ internal sealed interface AppHit {
 
     val hasDot: Boolean get() = false
 
+    val privateSpace: Boolean get() = false
+
     data class Linux(
         val app: LinuxApp,
         val removal: AppRemoval? = null,
@@ -35,7 +37,8 @@ internal sealed interface AppHit {
         override val key get() = "a:" + app.key
         override val label get() = app.label
         override val spoken get() = app.spoken
-        override val alias get() = if (app.profile != null) "${app.label} ${if (app.clone) "clone" else "work"}" else null
+        override val alias get() = profileKind?.let { "${app.label} $it" }
+        override val privateSpace get() = app.privateSpace
 
         override val hasDot get() = NotificationDots.has(app.component.packageName, app.profile)
 
@@ -55,7 +58,8 @@ internal sealed interface AppHit {
         override val key get() = "s:" + shortcut.key
         override val label get() = shortcut.label
         override val spoken get() = shortcut.spoken
-        override val alias get() = if (shortcut.profile != null) "${shortcut.label} ${if (shortcut.clone) "clone" else "work"}" else null
+        override val alias get() = profileKind?.let { "${shortcut.label} $it" }
+        override val privateSpace get() = shortcut.privateSpace
 
         override val hasDot get() = NotificationDots.has(shortcut.ref.packageName, shortcut.profile, shortcut.ref.id)
 
@@ -103,10 +107,22 @@ internal val AppHit.kind: String
 internal val AppHit.profileKind: String?
     get() =
         when (this) {
-            is AppHit.Android -> app.profile?.let { if (app.clone) "clone" else "work" }
-            is AppHit.Shortcut -> shortcut.profile?.let { if (shortcut.clone) "clone" else "work" }
+            is AppHit.Android -> profileWord(app.profile, app.clone, app.privateSpace)
+            is AppHit.Shortcut -> profileWord(shortcut.profile, shortcut.clone, shortcut.privateSpace)
             else -> null
         }
+
+internal fun profileWord(
+    profile: Long?,
+    clone: Boolean,
+    privateSpace: Boolean,
+): String? =
+    when {
+        profile == null -> null
+        clone -> "clone"
+        privateSpace -> "private"
+        else -> "work"
+    }
 
 internal fun AppHit.actionWords(voice: Boolean = true): List<String> =
     when (this) {
@@ -120,8 +136,8 @@ internal fun AppHit.actionWords(voice: Boolean = true): List<String> =
                 },
             )
         is AppHit.Owl -> listOfNotNull("pin", "edit", if (voice) "voice" else null, "share", "remove")
-        is AppHit.Android -> listOfNotNull("pin", "info", if (app.system) null else "uninstall")
-        is AppHit.Shortcut -> listOf("pin", "remove")
+        is AppHit.Android -> listOfNotNull(if (privateSpace) null else "pin", "info", if (app.system) null else "uninstall")
+        is AppHit.Shortcut -> listOfNotNull(if (privateSpace) null else "pin", "remove")
         is AppHit.Store -> listOf("pin")
     }
 
@@ -166,7 +182,7 @@ internal val AppHit.opensAnimated: Boolean
     get() = LauncherStyle.appAnimation && (this is AppHit.Android || this is AppHit.Shortcut)
 
 internal fun AppHit.open(runtime: Runtime) {
-    if (this !is AppHit.Store) runtime.usage.record(key)
+    if (this !is AppHit.Store && !privateSpace) runtime.usage.record(key)
     when (this) {
         is AppHit.Linux -> runtime.launch(app)
         is AppHit.Android -> runtime.androidApps.open(app)
@@ -193,7 +209,7 @@ internal fun appIconOf(
 internal fun familiarApps(
     runtime: Runtime,
     limit: Int,
-): List<AppHit> = (recentApps(runtime, limit) + allApps(runtime)).distinctBy { it.key }.take(limit)
+): List<AppHit> = (recentApps(runtime, limit) + allApps(runtime).filter { !it.privateSpace }).distinctBy { it.key }.take(limit)
 
 internal fun recentApps(
     runtime: Runtime,

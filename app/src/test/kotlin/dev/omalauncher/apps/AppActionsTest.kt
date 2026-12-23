@@ -1,5 +1,7 @@
 package dev.omalauncher.apps
 
+import android.content.ComponentName
+import android.os.UserHandle
 import dev.omalauncher.linux.AppRemoval
 import dev.omalauncher.linux.LinuxApp
 import dev.omalauncher.widgets.WidgetSpec
@@ -69,6 +71,26 @@ class AppActionsTest {
         assertEquals(listOf("pin", "remove"), entry.actionWords())
         entry.act("remove", handlers)
         assertEquals(listOf("btop", "btop"), uninstalled)
+    }
+
+    @Test fun aPrivateAppIsNeverPinned() {
+        val pinned = mutableListOf<String>()
+        val handlers = handlers(mutableListOf(), mutableListOf(), pinned)
+        val app = AndroidApp("Diary", ComponentName("org.diary", "Main"), UserHandle(null), profile = 11, privateSpace = true)
+        val shortcut = AndroidShortcut("New entry", ShortcutRef("org.diary", "new"), UserHandle(null), profile = 11, privateSpace = true)
+        assertEquals(listOf("info", "uninstall"), AppHit.Android(app).actionWords())
+        assertEquals(listOf("remove"), AppHit.Shortcut(shortcut).actionWords())
+        for (hit in listOf(AppHit.Android(app), AppHit.Shortcut(shortcut))) hit.act("pin", handlers)
+        assertEquals(emptyList<String>(), pinned)
+        assertEquals(listOf("pin", "info", "uninstall"), AppHit.Android(app.copy(privateSpace = false)).actionWords())
+    }
+
+    @Test fun anAppIsFoundByItsProfile() {
+        val app = AndroidApp("Mail", ComponentName("org.mail", "Main"), UserHandle(null))
+        val copies = listOf(app, app.copy(profile = 10), app.copy(profile = 11, clone = true), app.copy(profile = 12, privateSpace = true))
+        assertEquals(listOf(null, "Mail work", "Mail clone", "Mail private"), copies.map { AppHit.Android(it).alias })
+        assertEquals(listOf("Mail", "Work Mail", "Clone Mail", "Private Mail"), copies.map { it.spoken })
+        assertEquals(listOf(false, true, false, false), copies.map { it.work })
     }
 
     @Test fun voicePromptNamesTheWholePath() {
