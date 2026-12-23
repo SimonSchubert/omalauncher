@@ -32,7 +32,7 @@
 3 app/src/main/kotlin/dev/omalauncher/graphics/Images.kt
 1 app/src/main/kotlin/dev/omalauncher/graphics/PixelsNative.kt
 80 app/src/main/kotlin/dev/omalauncher/linux/Agents.kt
-8 app/src/main/kotlin/dev/omalauncher/linux/AudioBridge.kt
+7 app/src/main/kotlin/dev/omalauncher/linux/AudioBridge.kt
 2 app/src/main/kotlin/dev/omalauncher/linux/Aur.kt
 20 app/src/main/kotlin/dev/omalauncher/linux/Bootstrap.kt
 30 app/src/main/kotlin/dev/omalauncher/linux/ComputerLink.kt
