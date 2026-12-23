@@ -38,7 +38,8 @@ tiles = [
   profile when there's more than one (`"com.android.chrome/.Main@10"`),
   `"linux:<desktop id>"`, `"owl:<file>"` for an owl app, `"launcher:store"` for the app store, or `"shortcut:<id>"` for an app's shortcut pinned
   from its long-press menu (leave those as they are: only the launcher knows the id). Adding one pins it;
-  removing it takes it off home (it stays installed).
+  removing it takes it off home (it stays installed). The private space's apps can't go on home, which shows while
+  the space is locked too.
 - A widget file left out of the file stays where it is, and a new file goes by
   its `page:`, `order:` and `size:`. To take a widget off home, move its file to
   `.removed/`.

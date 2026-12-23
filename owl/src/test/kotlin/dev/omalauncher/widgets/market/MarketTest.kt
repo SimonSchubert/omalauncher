@@ -168,6 +168,11 @@ class MarketTest {
         assertTrue(risks("image GET https://x.test").isEmpty())
     }
 
+    @Test fun readingThePrivateSpaceIsFlagged() {
+        assertTrue(Review.risks(listOf("read the private space's apps while it's unlocked")).single().contains("private space"))
+        assertTrue(Review.risks(listOf("read the launcher's apps (names and icons)")).isEmpty())
+    }
+
     @Test fun urlsWithAFixedHostAreNotFlagged() {
         assertTrue(Review.risks(listOf("http GET https://a.b/c/${Compiler.VALUE}?d=${Compiler.NUMBER}")).isEmpty())
         assertTrue(Review.risks(listOf("http GET (a URL built from widget values)")).single().contains("send its data anywhere"))

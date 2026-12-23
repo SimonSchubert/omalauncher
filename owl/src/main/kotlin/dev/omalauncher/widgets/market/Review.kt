@@ -239,6 +239,7 @@ class Review(
                 Regex("""^read your text messages""") to "sees your text messages, login codes too; check nothing sends them elsewhere",
                 Regex("""^send text messages""") to "sends text messages as you, which can cost money; check which numbers it texts and what it says",
                 Regex("""^read the clipboard""") to "reads what you copied (passwords, codes) when you tap; check nothing sends it elsewhere",
+                Regex("""^read the private space's apps""") to "sees which apps are in the private space while it's unlocked; check nothing sends them elsewhere",
                 Regex("""^read and change the AirPods""") to "reads and changes the AirPods connected to the phone; check where it sends what it reads",
                 Regex("""^read Android notifications""") to "sees every notification on the phone; check nothing sends them anywhere",
                 Regex("""^reply to notifications as you""") to "sends messages as you through other apps; check when it replies and what it says",

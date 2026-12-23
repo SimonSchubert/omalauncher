@@ -7,6 +7,7 @@ import androidx.annotation.MainThread
 import androidx.annotation.WorkerThread
 import dev.omalauncher.upgrade.writeAtomically
 import dev.omalauncher.widgets.lang.MAX_FPS
+import dev.omalauncher.widgets.lang.PRIVATE_SPACE_LEVEL
 import dev.omalauncher.widgets.lang.PersistedValues
 import dev.omalauncher.widgets.lang.TriggerKind
 import kotlinx.coroutines.channels.Channel
@@ -737,7 +738,7 @@ class WidgetInstance(
                 val isSecret = (g as? Global.State)?.secret == true
                 if ((wasSecret || isSecret) && (wasSecret != isSecret || old.program.secretHosts[g.name] != program.secretHosts[g.name])) return@forEachIndexed
                 if (j < 0) return@forEachIndexed
-                val v = old.read(j)
+                val v = old.read(j).let { if (missesPrivateSpace(g)) withoutPrivateSpace(it) else it }
                 val closed = (g as? Global.Source)?.takeIf { it.kind == "ws" && it.status }?.let { (v as? Obj)?.let { o -> Obj(o.fields + ("open" to FALSE)) } }
                 write(i, closed ?: v)
             }
@@ -747,6 +748,8 @@ class WidgetInstance(
             if (o?.kind == t.kind) seen[i] = old.seen[i]
         }
     }
+
+    private fun missesPrivateSpace(g: Global) = g is Global.Source && g.kind == "android.drawer" && program.level < PRIVATE_SPACE_LEVEL
 
     fun loaded() = program.globals.indices.all { program.globals[it] !is Global.Source || read(it) != Null || paused[it] == true }
 
@@ -816,6 +819,7 @@ class WidgetInstance(
                                 g.kind == "android.speech" -> services.speechUpdates(this@WidgetInstance)
                                 g.kind == "android.motion" && program.kind == OwlKind.Wallpaper -> services.androidUpdates("motion")?.let(::unlessStill)
                                 g.kind == "android.media" && program.kind == OwlKind.Wallpaper -> services.androidUpdates("media")?.map(::onlyWhetherPlaying)?.distinctUntilChanged()
+                                missesPrivateSpace(g) -> services.androidUpdates("drawer")?.map(::withoutPrivateSpace)
                                 g.kind.startsWith("android.") -> services.androidUpdates(g.kind.removePrefix("android."))
                                 else -> null
                             }
@@ -1461,5 +1465,14 @@ class WidgetInstance(
 private fun httpFailure(r: ShellResult) = "${if (r.code > 0) "HTTP ${r.code}" else "request failed"}: ${r.err}"
 
 private fun commandFailure(r: ShellResult) = "exit ${r.code}: ${r.err.lines().take(3).joinToString(" / ")}"
+
+internal val Program.seesPrivateSpace: Boolean
+    get() = level >= PRIVATE_SPACE_LEVEL && globals.any { it is Global.Source && it.kind == "android.drawer" }
+
+internal fun withoutPrivateSpace(drawer: Value): Value {
+    val fields = (drawer as? Obj)?.fields ?: return drawer
+    val apps = (fields["apps"] as? Lst)?.items.orEmpty().filter { (it as? Obj)?.fields?.get("profile") != Str("private") }
+    return Obj(fields - "private" + ("apps" to Lst(apps)))
+}
 
 internal fun onlyWhetherPlaying(media: Value): Value = Obj((media as? Obj)?.fields.orEmpty().filterKeys { it == "available" || it == "playing" })

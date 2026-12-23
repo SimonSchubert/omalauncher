@@ -35,11 +35,11 @@ class PinShortcutActivity : ComponentActivity() {
                 .getPinItemRequest(intent)
                 ?.takeIf { it.requestType == LauncherApps.PinItemRequest.REQUEST_TYPE_SHORTCUT && it.isValid }
         val info = request?.shortcutInfo
-        if (request == null || info == null) {
+        val catalog = runtime.androidApps
+        if (request == null || info == null || catalog.isPrivate(info.userHandle)) {
             finish()
             return
         }
-        val catalog = runtime.androidApps
         setContent {
             KeyIndicated {
                 LauncherDirection {

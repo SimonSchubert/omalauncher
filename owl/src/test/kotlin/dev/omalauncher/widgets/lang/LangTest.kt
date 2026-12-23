@@ -1296,6 +1296,16 @@ class LangTest {
         assertTrue(compileError(voice.replace("owl: 26", "owl: 25")).contains("owl 26"))
     }
 
+    @Test fun privateSpaceIsNewerThanTheDrawer() {
+        val drawer = "widget {\n meta { owl: 36 }\n source d = android.drawer\n Text { text: d.private.locked; onTap: privateSpace(\"toggle\") } }"
+        assertEquals(listOf("read the launcher's apps (names and icons)", "read the private space's apps while it's unlocked"), Compiler.compile(drawer).commands)
+        val older = drawer.replace("owl: 36", "owl: 35").replace("privateSpace", "workApps")
+        assertEquals(listOf("read the launcher's apps (names and icons)"), Compiler.compile(older).commands)
+        assertTrue(compileError(drawer.replace("owl: 36", "owl: 35")).contains("needs owl 36"))
+        assertTrue(compileError(drawer.replace("toggle", "open")).contains("privateSpace takes lock, unlock, toggle"))
+        for (word in listOf("lock", "unlock", "settings", "install", "hide", "show")) Compiler.compile(drawer.replace("toggle", word))
+    }
+
     @Test fun theAppStoresMenuNeedsOwl32() {
         val pin = "widget {\n meta { owl: 32 }\n Text { text: 1; onTap: appAction(\"pin\", \"launcher:store\") } }"
         Compiler.compile(pin)

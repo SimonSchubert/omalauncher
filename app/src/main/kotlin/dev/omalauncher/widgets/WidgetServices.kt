@@ -89,6 +89,7 @@ import dev.omalauncher.apps.actionWords
 import dev.omalauncher.apps.linuxHits
 import dev.omalauncher.apps.kind
 import dev.omalauncher.apps.profileKind
+import dev.omalauncher.apps.profileWord
 import dev.omalauncher.theme.LauncherStyle
 import dev.omalauncher.SettingsPage
 import dev.omalauncher.apps.allApps
@@ -303,7 +304,7 @@ class WidgetServices(
     private fun profileKind(user: UserHandle): String? =
         if (user == Process.myUserHandle()) null else profileKind(context.getSystemService(UserManager::class.java).getSerialNumberForUser(user))
 
-    private fun profileKind(profile: Long?): String? = profile?.let { if (runtime.androidApps.cloned(it)) "clone" else "work" }
+    private fun profileKind(profile: Long?): String? = runtime.androidApps.let { profileWord(profile, it.cloned(profile), it.isPrivate(profile)) }
 
     private val appsByPackage by derivedStateOf { runtime.androidApps.apps.groupBy { it.component.packageName } }
 
@@ -314,7 +315,8 @@ class WidgetServices(
             when (pkg.substringAfter('@', "")) {
                 "work" -> copies.firstOrNull { it.work }
                 "clone" -> copies.firstOrNull { it.clone }
-                "" -> copies.firstOrNull { it.profile == null } ?: copies.first()
+                "private" -> copies.firstOrNull { it.privateSpace }
+                "" -> copies.firstOrNull { it.profile == null } ?: copies.firstOrNull { !it.privateSpace }
                 else -> null
             } ?: return null
         val key = androidAppKey(app.component, app.profile)
@@ -411,7 +413,7 @@ class WidgetServices(
             hardware +
                 mapOf(
                     "theme" to (runtime.themes.current?.title?.let(::Str) ?: Null),
-                    "apps" to Num(runtime.androidApps.apps.size.toDouble()),
+                    "apps" to Num(runtime.androidApps.apps.count { !it.privateSpace }.toDouble()),
                 ),
         )
     }
@@ -459,7 +461,7 @@ class WidgetServices(
 
     private fun apps(): Value =
         Lst(
-            runtime.androidApps.apps.take(Builtins.MAX_LIST).map { app ->
+            runtime.androidApps.apps.filter { !it.privateSpace }.take(Builtins.MAX_LIST).map { app ->
                 val kind = profileKind(app.profile)
                 val usage = "a:" + app.key
                 Obj(
@@ -562,12 +564,23 @@ class WidgetServices(
         val apps = runtime.androidApps
         val hits =
             runtime.widgets.apps().sortedBy { it.name.lowercase() }.map { AppHit.Owl(it) } + linuxHits(runtime) +
-                apps.shortcuts.filter { !it.work }.map { AppHit.Shortcut(it) } + apps.apps.filter { !it.work }.map { AppHit.Android(it) } +
-                apps.shortcuts.filter { it.work }.map { AppHit.Shortcut(it) } + apps.apps.filter { it.work }.map { AppHit.Android(it) }
+                apps.shortcuts.filter { !it.work && !it.privateSpace }.map { AppHit.Shortcut(it) } + apps.apps.filter { !it.work && !it.privateSpace }.map { AppHit.Android(it) } +
+                apps.shortcuts.filter { it.work }.map { AppHit.Shortcut(it) } + apps.apps.filter { it.work }.map { AppHit.Android(it) } +
+                apps.shortcuts.filter { it.privateSpace }.map { AppHit.Shortcut(it) } + apps.apps.filter { it.privateSpace }.map { AppHit.Android(it) }
         val voice = runtime.voice.canTalk
         val list = hits.take(Builtins.MAX_LIST).map { appValue(it, voice) }
         val work = if (apps.workProfiles.isEmpty()) Null else Obj(mapOf("paused" to bool(apps.workProfiles.any { apps.paused(it) })))
-        return Obj(mapOf("apps" to Lst(list), "linux" to Str(linuxWord(runtime.bootstrap.state.value)), "monochrome" to bool(LauncherStyle.monochromeIcons), "work" to work, "updates" to Num((runtime.updates.pending?.count ?: 0).toDouble())))
+        val space = apps.privateSpace?.let { Obj(mapOf("locked" to bool(it.locked), "hidden" to bool(it.hidden), "settings" to bool(apps.privateSettings))) } ?: Null
+        return Obj(
+            mapOf(
+                "apps" to Lst(list),
+                "linux" to Str(linuxWord(runtime.bootstrap.state.value)),
+                "monochrome" to bool(LauncherStyle.monochromeIcons),
+                "work" to work,
+                "private" to space,
+                "updates" to Num((runtime.updates.pending?.count ?: 0).toDouble()),
+            ),
+        )
     }
 
     /** Android sends no broadcast when the battery's current changes, and phones disagree on its units and sign. */
@@ -688,6 +701,7 @@ class WidgetServices(
             "ask" -> ask(arg, args.getOrNull(1).textOrNull())
             "appAction" -> args.getOrNull(1).textOrNull()?.let { appAction(arg, it) }
             "workApps" -> workApps(arg)
+            "privateSpace" -> privateSpace(arg)
         }
         scope.launch {
             delay(500)
@@ -935,7 +949,7 @@ class WidgetServices(
         val apps = runtime.androidApps
         val app = apps.apps.firstOrNull { it.key == arg } ?: apps.apps.firstOrNull { it.component.packageName == arg && it.profile == null }
         if (app != null) {
-            runtime.usage.record("a:" + app.key)
+            if (!app.privateSpace) runtime.usage.record("a:" + app.key)
             apps.open(app)
             return
         }
@@ -983,6 +997,20 @@ class WidgetServices(
                 else -> apps.workProfiles.none { apps.paused(it) }
             },
         )
+    }
+
+    private fun privateSpace(word: String) {
+        val apps = runtime.androidApps
+        val space = apps.privateSpace ?: return
+        when (word) {
+            "lock" -> apps.lockPrivate(true)
+            "unlock" -> apps.lockPrivate(false)
+            "toggle" -> apps.lockPrivate(!space.locked)
+            "settings" -> apps.openPrivateSettings()
+            "install" -> apps.installPrivate()
+            "hide" -> apps.hidePrivate(true)
+            "show" -> apps.hidePrivate(false)
+        }
     }
 
     private fun ask(

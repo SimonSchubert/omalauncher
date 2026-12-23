@@ -25,7 +25,7 @@
 9 app/src/main/kotlin/dev/omalauncher/Runtime.kt
 3 app/src/main/kotlin/dev/omalauncher/ShareInActivity.kt
 1 app/src/main/kotlin/dev/omalauncher/SpeakNowActivity.kt
-33 app/src/main/kotlin/dev/omalauncher/apps/AndroidApps.kt
+32 app/src/main/kotlin/dev/omalauncher/apps/AndroidApps.kt
 3 app/src/main/kotlin/dev/omalauncher/apps/AppHits.kt
 9 app/src/main/kotlin/dev/omalauncher/apps/IconPack.kt
 3 app/src/main/kotlin/dev/omalauncher/graphics/IconMask.kt

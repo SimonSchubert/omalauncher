@@ -352,11 +352,11 @@ class HomeStore(
 
     private fun newShortcut(key: String): Shortcut? =
         when {
-            key.startsWith(APP) -> runtime.androidApps.apps.firstOrNull { APP + it.key == key }?.let { Shortcut(key, 1, it.label, component = it.component, profile = it.profile) }
+            key.startsWith(APP) -> runtime.androidApps.apps.firstOrNull { APP + it.key == key && !it.privateSpace }?.let { Shortcut(key, 1, it.label, component = it.component, profile = it.profile) }
             key.startsWith(LINUX) -> runtime.linuxApps.apps.firstOrNull { LINUX + it.id == key }?.let { Shortcut(key, 1, it.name, linux = it) }
             key.startsWith(OWL) -> engine.specs.app(key.removePrefix(OWL))?.let { Shortcut(key, 1, it.name, owl = it.file.name) }
             key.startsWith(SHORTCUT) ->
-                runtime.androidApps.shortcuts.firstOrNull { SHORTCUT + it.key == key }?.let {
+                runtime.androidApps.shortcuts.firstOrNull { SHORTCUT + it.key == key && !it.privateSpace }?.let {
                     Shortcut(key, 1, it.label, profile = it.profile, androidShortcut = it.ref)
                 }
             key == STORE_APP -> Shortcut(key, 1, runtime.storeLabel)

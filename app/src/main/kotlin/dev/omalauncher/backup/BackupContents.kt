@@ -69,6 +69,7 @@ object BackupContents {
             "editor" to Prefs(keys = mapOf("wrap" to BackupPart.Settings), leftOut = setOf("recent")),
             "speech" to Prefs(BackupPart.Settings),
             "announcements" to Prefs(BackupPart.Settings),
+            "private_space" to Prefs(BackupPart.Settings),
         )
 
     val leftOutPrefs = setOf("app_usage", "github", "link", "calls", "steps", "screen_agent", "permissions_refused")
