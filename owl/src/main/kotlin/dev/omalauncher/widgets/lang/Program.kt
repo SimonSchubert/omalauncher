@@ -58,10 +58,17 @@ interface Host {
     fun report(message: String) {}
 }
 
+interface TurnLimit {
+    fun enter()
+
+    fun leave()
+}
+
 class Budget(
     private val limit: Int = 200_000,
     /** Each match gives up after half a second, but a map of them held the main thread past Android's five-second ANR. */
     private val regexNanos: Long = 1_000_000_000L,
+    private val turn: TurnLimit? = null,
 ) {
     private var steps = 0
     private val depthOnThread = ThreadLocal.withInitial { IntArray(1) }
@@ -69,6 +76,7 @@ class Budget(
 
     private fun start(): IntArray {
         val depth = depthOnThread.get()
+        if (depth[0] == 0) turn?.enter()
         if (depth[0]++ == 0) {
             steps = 0
             regexLeft = regexNanos
@@ -76,12 +84,16 @@ class Budget(
         return depth
     }
 
+    private fun end(depth: IntArray) {
+        if (--depth[0] == 0) turn?.leave()
+    }
+
     fun <T> run(block: () -> T): T {
         val depth = start()
         try {
             return block()
         } finally {
-            depth[0]--
+            end(depth)
         }
     }
 
@@ -93,7 +105,7 @@ class Budget(
         try {
             return ev(env)
         } finally {
-            depth[0]--
+            end(depth)
         }
     }
 
