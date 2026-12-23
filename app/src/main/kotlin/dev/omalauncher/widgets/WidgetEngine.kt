@@ -17,6 +17,7 @@ import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
+import dev.omalauncher.system.FolderWatches
 import dev.omalauncher.system.AppLanguage
 import dev.omalauncher.BuildConfig
 import dev.omalauncher.storage.LauncherData
@@ -207,10 +208,15 @@ class WidgetEngine(
         val known = specs.associate { it.file.name to it.stamp }
         val onDisk = withContext(Dispatchers.IO) { widgetFiles().associate { it.name to it.lastModified() } }
         if (onDisk == known) return
-        observer?.stopWatching()
-        observer?.startWatching()
+        watch?.close()
+        watch = watchWidgets()
         changes.trySend(true)
     }
+
+    private fun watchWidgets() =
+        FolderWatches.ofApp.watch(dir) { event, name ->
+            if (event != FileObserver.MODIFY && name != null && name.endsWith(".owl")) changes.trySend(true)
+        }
 
     fun homeStopped() {
         started = (started - 1).coerceAtLeast(0)
@@ -591,10 +597,9 @@ class WidgetEngine(
 
     private var language = textsLanguage()
 
-    @Suppress("unused") // Held so it isn't collected, which would stop the events.
-    private var observer: FileObserver? = null
+    private var watch: FolderWatches.Watch? = null
 
-    @Suppress("unused") // The same, for preview requests.
+    @Suppress("unused") // Held so it isn't collected, which would stop the events for preview requests.
     private var checkObserver: FileObserver? = null
 
     @Suppress("unused") // The same, for owl-send.
@@ -646,15 +651,7 @@ class WidgetEngine(
                         if (path != null && path.endsWith(".req")) scope.launch { receive(path.removeSuffix(".req")) }
                     }
                 }.also { it.startWatching() }
-            observer =
-                object : FileObserver(dir, CLOSE_WRITE or MOVED_TO or MOVED_FROM or DELETE or CREATE) {
-                    override fun onEvent(
-                        event: Int,
-                        path: String?,
-                    ) {
-                        if (path != null && path.endsWith(".owl")) changes.trySend(true)
-                    }
-                }.also { it.startWatching() }
+            watch = watchWidgets()
             launch {
                 snapshotFlow { loaded }.first { it }
                 snapshotFlow { runtime.style.style[Style.COLUMNS] }.collect { layout.regrid(it, itemsByPageOn(Screen.MAIN).values.toList()) }
