@@ -41,6 +41,8 @@ import dev.omalauncher.linux.OpenBridge
 import dev.omalauncher.linux.PhoneBridge
 import dev.omalauncher.linux.ScreenCommands
 import dev.omalauncher.system.ScreenApps
+import dev.omalauncher.system.PhoneGate
+import dev.omalauncher.system.StartedActivities
 import dev.omalauncher.linux.ComputerLink
 import dev.omalauncher.linux.DeviceSync
 import dev.omalauncher.linux.Pacman
@@ -121,6 +123,7 @@ import dev.omalauncher.theme.LauncherStyle
 
 class Runtime(
     private val context: Context,
+    private val activities: StartedActivities,
 ) {
     val proot = Proot(context)
     val wm = WindowManager()
@@ -177,7 +180,9 @@ class Runtime(
         })
     }
 
-    private val phoneBridge by lazy { PhoneBridge(context, proot, location, calendar, steps, { widgets.airpods }, { widgets.surroundings }, phoneFolders, { computerLink }, { deviceSync }, { screenCommands }, scope) }
+    private val phoneGate = PhoneGate(activities) { ScreenAgent.bubbleInUse }
+
+    private val phoneBridge by lazy { PhoneBridge(context, proot, location, phoneGate::open, calendar, steps, { widgets.airpods }, { widgets.surroundings }, phoneFolders, { computerLink }, { deviceSync }, { screenCommands }, scope) }
 
     /** Computers linked through the Omarchy plugin, over SSH to the guest. */
     val computerLink: ComputerLink by lazy { ComputerLink(context, proot, widgets, themes, scope, { deviceSync.devices.isNotEmpty() }).also { it.onPauseChanged = { deviceSync.pauseChanged() } } }
