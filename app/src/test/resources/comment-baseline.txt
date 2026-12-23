@@ -44,7 +44,7 @@
 9 app/src/main/kotlin/dev/omalauncher/linux/GuestShell.kt
 1 app/src/main/kotlin/dev/omalauncher/linux/Icons.kt
 15 app/src/main/kotlin/dev/omalauncher/linux/LauncherFont.kt
-3 app/src/main/kotlin/dev/omalauncher/linux/LinuxApps.kt
+2 app/src/main/kotlin/dev/omalauncher/linux/LinuxApps.kt
 7 app/src/main/kotlin/dev/omalauncher/linux/LinuxDns.kt
 11 app/src/main/kotlin/dev/omalauncher/linux/OpenBridge.kt
 5 app/src/main/kotlin/dev/omalauncher/linux/Pacman.kt
