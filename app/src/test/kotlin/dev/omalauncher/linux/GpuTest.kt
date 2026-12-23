@@ -95,6 +95,50 @@ class GpuTest {
         assertTrue(script.contains("tar -xJf '/usr/local/share/omalauncher/mesa-zink.tar.xz' -C / &&"))
     }
 
+    private fun probe(
+        kind: GpuKind,
+        vulkaninfo: String,
+    ): Pair<Int, String> {
+        val dir = Files.createTempDirectory("gpu-probe").toFile()
+        try {
+            mapOf("vulkaninfo" to vulkaninfo, "eglinfo" to "echo \"renderer: zink tiler=\$PANVK_KBASE_TILER_IR\"").forEach { (name, body) ->
+                File(dir, name).apply { writeText("#!/bin/sh\n$body\n") }.setExecutable(true)
+            }
+            val process =
+                ProcessBuilder("sh", "-c", GpuDrivers.probeScript(GpuDrivers.of(kind)))
+                    .redirectErrorStream(true)
+                    .apply { environment()["PATH"] = dir.path + ":" + environment()["PATH"] }
+                    .start()
+            val output = process.inputStream.bufferedReader().readText()
+            return process.waitFor() to output
+        } finally {
+            dir.deleteRecursively()
+        }
+    }
+
+    @Test fun aMaliDriverThatLoadsIsNotTriedAgain() {
+        val (code, output) = probe(GpuKind.MALI, "echo deviceName = Mali-G610; echo driverID = DRIVER_ID_MESA_PANVK")
+        assertEquals(0, code)
+        assertFalse(GpuDrivers.PASSED_ON_RETRY in output)
+        assertTrue(output, "zink tiler=\n" in output)
+    }
+
+    @Test fun aMaliDriverThatFailsIsTriedWithItsRetrySettings() {
+        val (code, output) = probe(GpuKind.MALI, "[ \"\$PANVK_KBASE_TILER_IR\" = 0 ] || exit 1; echo deviceName = Mali-G715; echo driverID = DRIVER_ID_MESA_PANVK")
+        assertEquals(0, code)
+        assertTrue(output, GpuDrivers.PASSED_ON_RETRY in output)
+        assertTrue(output, "zink tiler=0\n" in output)
+    }
+
+    @Test fun aDriverThatFailsBothWaysFailsTheCheck() {
+        for (kind in GpuKind.entries) {
+            val (code, output) = probe(kind, "exit 1")
+            assertEquals(1, code)
+            assertTrue(output, "driver did not load" in output)
+            assertFalse(GpuDrivers.PASSED_ON_RETRY in output)
+        }
+    }
+
     @Test fun turnipScriptPinsTheKgslPackageAndTheExtractedLibrary() {
         val driver = GpuDrivers.of(GpuKind.TURNIP)
         val script = GpuDrivers.installScript(driver)
