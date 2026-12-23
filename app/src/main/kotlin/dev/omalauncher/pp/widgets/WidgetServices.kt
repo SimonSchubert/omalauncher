@@ -1075,7 +1075,7 @@ class WidgetServices(
     /**
      * privateSpace("lock"), "unlock" or "toggle": the drawer's lock for the private space (unlocking asks for its PIN);
      * "settings" Android's private space settings (16 on), "install" the app store installing into it while it's
-     * unlocked, "hide" and "show" whether the drawer hides it while it's locked.
+     * unlocked, "hide" and "show" whether the drawer hides it while it's locked (before 16).
      */
     private fun privateSpace(word: String) {
         val apps = runtime.androidApps

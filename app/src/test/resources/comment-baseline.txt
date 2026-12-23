@@ -39,7 +39,7 @@
 1 app/src/main/kotlin/dev/omalauncher/pp/SpeakNowActivity.kt
 5 app/src/main/kotlin/dev/omalauncher/pp/SshKeyShareActivity.kt
 10 app/src/main/kotlin/dev/omalauncher/pp/TimesUpActivity.kt
-85 app/src/main/kotlin/dev/omalauncher/pp/apps/AndroidApps.kt
+81 app/src/main/kotlin/dev/omalauncher/pp/apps/AndroidApps.kt
 14 app/src/main/kotlin/dev/omalauncher/pp/apps/AppHits.kt
 45 app/src/main/kotlin/dev/omalauncher/pp/backup/ZipBackup.kt
 51 app/src/main/kotlin/dev/omalauncher/pp/focus/Focus.kt

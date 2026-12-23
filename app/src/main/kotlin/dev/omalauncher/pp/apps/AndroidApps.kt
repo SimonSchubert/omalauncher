@@ -172,9 +172,9 @@ fun pinnedIds(
 /**
  * The private space (Android 15 on), a profile Android shows only to the default home app holding
  * ACCESS_HIDDEN_PROFILES. [locked] while Android keeps it shut: then none of its apps are listed, so nothing finds
- * them, search included, as Android asks of launchers. [hidden] while the user chose to hide it as it locks, here or
- * in Android's private space settings (16 on): the drawer then shows no tab for it, and only typing "private" offers
- * to unlock it.
+ * them, search included, as Android asks of launchers. [hidden] while the user chose to hide it as it locks, here
+ * (Android 15) or in Android's private space settings (16 on): the drawer then shows no tab for it, and only typing
+ * "private" offers to unlock it.
  */
 data class PrivateSpace(
     /** As in [AndroidApp.profile]. */
@@ -182,6 +182,13 @@ data class PrivateSpace(
     val locked: Boolean,
     val hidden: Boolean,
 )
+
+/** Android lets a launcher read its own setting for this only from 16 on. */
+fun hidesWhileLocked(
+    sdk: Int,
+    own: Boolean,
+    android: Boolean?,
+) = if (sdk >= 36) android == true else own
 
 /**
  * The phone's launchable apps, loaded once per process and kept current through
@@ -254,7 +261,7 @@ class AndroidAppCatalog(
     private val launcherApps = context.getSystemService(LauncherApps::class.java)
     private val userManager = context.getSystemService(UserManager::class.java)
 
-    /** The launcher's own choice to hide the private space while it's locked, beside Android's. */
+    /** The launcher's own choice to hide the private space while it's locked, for Android 15, where it can't read Android's. */
     private val privatePrefs = context.getSharedPreferences("private_space", Context.MODE_PRIVATE)
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
 
@@ -543,7 +550,7 @@ class AndroidAppCatalog(
             .onFailure { Log.w(TAG, "cannot ${if (lock) "lock" else "unlock"} the private space", it) }
     }
 
-    /** Hides the private space while it's locked, or shows it then too; Android's own choice (16 on) hides it as well. */
+    /** Hides the private space while it's locked, or shows it then too; from Android 16 on its own setting decides instead. */
     fun hidePrivate(hide: Boolean) {
         privatePrefs.edit().putBoolean(HIDE_PRIVATE, hide).apply()
         reload()
@@ -767,14 +774,15 @@ class AndroidAppCatalog(
     private fun userType(user: UserHandle): String? =
         if (Build.VERSION.SDK_INT >= 35) runCatching { launcherApps.getLauncherUserInfo(user)?.userType }.getOrNull() else null
 
-    /**
-     * Whether the private space hides while it's locked: by the launcher's own choice, or Android's, which its
-     * settings offer from Android 16 on, and which other apps can only read from there.
-     */
-    private fun hiddenWhileLocked(user: UserHandle): Boolean =
-        privatePrefs.getBoolean(HIDE_PRIVATE, false) ||
-            Build.VERSION.SDK_INT >= 36 &&
-            runCatching { launcherApps.getLauncherUserInfo(user)?.userConfig?.getBoolean(LauncherUserInfo.PRIVATE_SPACE_ENTRYPOINT_HIDDEN) }.getOrNull() == true
+    private fun hiddenWhileLocked(user: UserHandle): Boolean {
+        val android =
+            if (Build.VERSION.SDK_INT >= 36) {
+                runCatching { launcherApps.getLauncherUserInfo(user)?.userConfig?.getBoolean(LauncherUserInfo.PRIVATE_SPACE_ENTRYPOINT_HIDDEN) }.getOrNull()
+            } else {
+                null
+            }
+        return hidesWhileLocked(Build.VERSION.SDK_INT, privatePrefs.getBoolean(HIDE_PRIVATE, false), android)
+    }
 
     /** PackageManager.getUserBadgedIcon leaves some work profiles unbadged. */
     private fun addBadge(
