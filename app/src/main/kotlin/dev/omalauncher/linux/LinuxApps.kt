@@ -24,15 +24,17 @@ fun loadLinuxApps(
     rootfs: File,
     applications: File,
 ): List<LinuxApp> {
-    val guestFs = GuestFs({ path -> File(rootfs, path.removePrefix("/")) })
+    val guestFs = GuestFs(hostOf = { path -> File(rootfs, path.removePrefix("/")) })
     val files =
         listOf(applications, File(rootfs, "usr/share/applications"))
             .flatMap { it.listFiles { f -> f.extension == "desktop" }.orEmpty().toList() }
             .distinctBy { it.name }
     val entries =
         files.mapNotNull { file ->
-            val guestPath = "/" + file.relativeTo(rootfs).invariantSeparatorsPath
-            runCatching { parseDesktopEntry(guestFs.host(guestPath), file.nameWithoutExtension) }.getOrNull()
+            runCatching {
+                val source = if (file.isFile) file else guestFs.host("/" + file.relativeTo(rootfs).invariantSeparatorsPath)
+                parseDesktopEntry(source, file.nameWithoutExtension)
+            }.getOrNull()
         }
     return withCliApps(entries, files.mapTo(HashSet()) { it.nameWithoutExtension }, rootfs)
         .distinctBy { it.name }

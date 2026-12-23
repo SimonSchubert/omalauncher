@@ -72,6 +72,16 @@ class CliAppsTest {
     }
 
     @Test
+    fun aHardLinkedDesktopEntryKeptByProotAsALinkToAHostPathIsLoaded() {
+        write("var/lib/proot/l2s/.l2s.example1", "[Desktop Entry]\nType=Application\nName=Example\nExec=example\n")
+        val link = File(rootfs, "usr/share/applications/example.desktop")
+        link.parentFile!!.mkdirs()
+        Files.createSymbolicLink(link.toPath(), File(rootfs, "var/lib/proot/l2s/.l2s.example1").absoluteFile.toPath())
+
+        assertEquals(listOf("example"), apps().map { it.id })
+    }
+
+    @Test
     fun theLaunchersEntryGoesWithItsProgram() {
         entry("root/.local/share/applications/btop.desktop", "btop")
         assertEquals(emptyList<LinuxApp>(), apps())
