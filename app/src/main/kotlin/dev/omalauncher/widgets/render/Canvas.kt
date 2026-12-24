@@ -129,7 +129,10 @@ private class Kept {
 
     /** saveLayer copies its paint. */
     val layerPaint by lazy { Paint() }
-    val vertexPaint by lazy { android.graphics.Paint().apply { isFilterBitmap = true } }
+    val vertexPaint by lazy { android.graphics.Paint().apply {
+        color = android.graphics.Color.WHITE
+        isFilterBitmap = true
+    } }
 }
 
 private val SKEW_PAST_SKIA_MASK_CACHE = Matrix().apply { values[Matrix.SkewX] = 1e-6f }

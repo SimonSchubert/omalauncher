@@ -62,8 +62,8 @@ object BackupContents {
                         ),
                     leftOut =
                         setOf(
-                            "setup_done", "linux_stopped", "home_role_asked", "gpu_wanted", "gpu_checked_build", "gpu_device",
-                            "strip_height_px", "strip_width_px", "pending_android_widget_id", "pending_android_widget_page",
+                            "setup_done", "linux_stopped", "home_role_asked", "gpu_wanted", "gpu_checked_build", "gpu_needs_retry_env",
+                            "gpu_device", "strip_height_px", "strip_width_px", "pending_android_widget_id", "pending_android_widget_page",
                             "pending_android_widget_provider", "pending_android_widget_screen",
                         ),
                 ),

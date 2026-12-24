@@ -296,14 +296,15 @@ class KeyboardSink(
             bridge.composing(value)
         }
 
-    private val flushComposing: () -> Unit = {
+    private fun typeComposing(): Boolean {
         val text = composing
-        if (text.isNotEmpty()) {
-            composing = ""
-            bridge.type(text)
-            imm().restartInput(this)
-        }
+        if (text.isEmpty()) return false
+        composing = ""
+        bridge.type(text)
+        return true
     }
+
+    private val flushComposing: () -> Unit = { if (typeComposing()) imm().restartInput(this) }
 
     override fun onAttachedToWindow() {
         super.onAttachedToWindow()
@@ -359,6 +360,8 @@ class KeyboardSink(
         // So Gboard's clipboard and screenshot suggestions can insert an image, see [KeyboardBridge.insertImage].
         outAttrs.contentMimeTypes = arrayOf("image/*")
         return object : BaseInputConnection(this, false) {
+            private var restartAfterEnter = false
+
             override fun setComposingText(
                 text: CharSequence,
                 newCursorPosition: Int,
@@ -428,7 +431,14 @@ class KeyboardSink(
                 if (event.action == KeyEvent.ACTION_MULTIPLE && event.keyCode == KeyEvent.KEYCODE_UNKNOWN) {
                     event.characters?.let(bridge::type)
                 } else {
+                    val enter = event.keyCode in enterKeys
+                    if (enter && event.action == KeyEvent.ACTION_DOWN && typeComposing()) restartAfterEnter = true
                     bridge.handle(event)
+                    // Android drops what the keyboard still sends on a connection from before a restart, the release too.
+                    if (enter && event.action == KeyEvent.ACTION_UP && restartAfterEnter) {
+                        restartAfterEnter = false
+                        imm().restartInput(this@KeyboardSink)
+                    }
                 }
                 return true
             }
@@ -504,5 +514,7 @@ private val impliedModifiers =
         Triple(KeyEvent.META_CTRL_ON, Keys.KEY_LEFTCTRL, Keys.KEY_RIGHTCTRL),
         Triple(KeyEvent.META_ALT_ON, Keys.KEY_LEFTALT, Keys.KEY_RIGHTALT),
     )
+
+private val enterKeys = setOf(KeyEvent.KEYCODE_ENTER, KeyEvent.KEYCODE_NUMPAD_ENTER)
 
 private val volumeKeys = setOf(KeyEvent.KEYCODE_VOLUME_UP, KeyEvent.KEYCODE_VOLUME_DOWN, KeyEvent.KEYCODE_VOLUME_MUTE)

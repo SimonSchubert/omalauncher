@@ -4,6 +4,23 @@ The most important changes in each release. The Play Store notes for a release
 are in `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt`.
 Dates are when the build was uploaded to Play.
 
+## 2.2.0 (versionCode 61) – 2026-12-22
+
+- The store has animated wallpapers for home and the lock screen: installing one asks which screen shows it (#586).
+- Store entries that go together, such as a face and its app drawer, install in one tap (#587).
+- The launcher comes in Romanian and Dutch, and every translation is reviewed against the English.
+- A panel can dress the prompt bar under it with its own colors, font and corners (`bar`, owl 35) (#588).
+- Voice runs a command only when the whole reply is a yes: "OK stop" used to approve it. "Always" covers only what the
+  agent said it would do, agents' questions show their choices, and Grok takes a follow-up while it works.
+- The keyboard opens for a terminal inside an app, with the row of extra keys (#537).
+- Themes over 200 MB install (#544). Text in the launcher stays readable in themes with a faint muted color.
+- Fix: a program waiting for typing froze everything else in its Linux window, such as `cat` in foot. A widget command
+  that leaves a process in the background held up the next ones, and a stream could lose its last lines. Widgets under
+  20 fps ran about 2.5 times as often on a 120 Hz screen (#526). Frosted glass had nothing to blur in the drawer and the
+  swipe-down panel (#591). Widget edits could stay out until the launcher restarted (#563). A loop's item named x or y
+  came out empty in `onTap` (#567). Long presses in a widget's popup counted as taps. Voice's settings didn't scroll, so
+  the last ones were cut off in longer languages.
+
 ## 2.1.0 (versionCode 60) – 2026-12-20
 
 - Home, widgets, style and settings can be exported to a file and imported in another install, such as when switching

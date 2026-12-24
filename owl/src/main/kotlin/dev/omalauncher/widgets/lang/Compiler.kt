@@ -1335,6 +1335,8 @@ class Compiler private constructor(
             val e = if (params.isEmpty()) env else env.child(*Array(params.size) { values.getOrElse(it) { Null } })
             try {
                 env.host.handle { env.host.budget.run { run(e) } }
+            } catch (_: WidgetStopped) {
+                return@Action
             } catch (x: RuntimeException) {
                 env.host.report("${h.name}: ${x.message ?: x}")
             } catch (x: StackOverflowError) {

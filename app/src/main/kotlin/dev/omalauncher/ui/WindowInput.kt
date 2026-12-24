@@ -1,6 +1,7 @@
 package dev.omalauncher.ui
 
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.pointer.PointerEvent
 import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.input.pointer.PointerInputScope
@@ -123,6 +124,12 @@ private suspend fun PointerInputScope.handlePointer(
     }
 }
 
+internal fun touchpadScroll(
+    latest: Offset,
+    batched: List<Offset>,
+    scale: Float,
+) = batched.fold(latest, Offset::plus) / scale
+
 private fun handleMouse(
     wm: WindowManager,
     window: XdgToplevel,
@@ -138,6 +145,20 @@ private fun handleMouse(
         PointerEventType.Scroll -> {
             val d = change.scrollDelta
             wm.scroll(d.x * WHEEL_STEP, d.y * WHEEL_STEP, AXIS_SOURCE_WHEEL, d.y.roundToInt())
+            return previousButtons
+        }
+        PointerEventType.PanStart -> {
+            wm.pointerMove(window.hitTest(change.position.x, change.position.y))
+            return previousButtons
+        }
+        PointerEventType.PanMove -> {
+            val scale = window.hitTest(change.position.x, change.position.y)?.scale ?: 1f
+            val d = touchpadScroll(change.panOffset, change.historical.map { it.panOffset }, scale)
+            wm.scroll(d.x, d.y, AXIS_SOURCE_FINGER)
+            return previousButtons
+        }
+        PointerEventType.PanEnd -> {
+            wm.scrollStop()
             return previousButtons
         }
         else -> Unit

@@ -7,22 +7,22 @@ c2913b8664d92172d1c0a9510be2fb85	fixed-in	57	#527 shader cost check off the main
 c91423bb6d2e9b964edae52add08f3da	fixed-in	53	#428 volume off the main thread
 9847d054ab140919a1591037ad646a26	fixed-in	58	#548 empty display shape on a Galaxy S22 Ultra
 a3db0ca53167690a5c5923ca0f05e38f	fixed-in	57	ANR in Path.op in screenRing (ScreenShape.kt:156); 6a6dd824 builds the outline from its bends and keeps it. Not confirmed on the device
-1019cf6f3f092a181c5e6ae20f73696c	not-app	56	abort in libhwui SkiaOpenGLPipeline::getFrame, Redmi 8 API 29, no app frame
+1019cf6f3f092a181c5e6ae20f73696c	not-app	58	abort in libhwui SkiaOpenGLPipeline::getFrame, Redmi 8 API 29, no app frame
 9f2dcee378bace3327d7f2f61b0ef78a	not-app	56	ANR in IWindowSession.relayout binder call, realme 11x, no app frame
 bc6d88313cbe52882affbaf21631c6df	not-app	56	ANR in libminikin line breaking, one report, not looked into further
 0ba258ba1ad8f8371f62389c1d6ffe9a	watching	56	SIGSEGV in vulkan.samsung.so, Samsung API 37 only, 7 users; driver crash, might be avoidable by not using Vulkan there
-df0e1dd19a31e299cb4668528c7c200b	not-app	57	input ANR (no focused window), nativePollOnce without a cause
-a6de15e9a91794d45b55e1a9282d0460	not-app	57	input ANR, nativePollOnce without a cause
+df0e1dd19a31e299cb4668528c7c200b	not-app	58	input ANR (no focused window), nativePollOnce without a cause
+a6de15e9a91794d45b55e1a9282d0460	not-app	58	input ANR, nativePollOnce without a cause
 0878a7e559b9b01cef700f5aa7b3d2a4	not-app	56	ANR in libGLES_mali shader compile
 d6f045ccd040889d1a975d071fe8a68a	not-app	56	ANR, root cause unknown, nativePollOnce
 5de039f748e8339f8f743a9120482980	unreviewed	43	CRASH java.lang.IllegalStateException / Unknown Source - p12.n, not reviewed
 7eed1be192b4c2a320968e14c6d5116e	watching	57	ClassNotFoundException instantiating an activity, Honor devices only, no class name in the report, 3 users
-c002f2cb2cedf2c772ad5e23d562bc0b	not-app	57	input ANR (no focused window), nativePollOnce without a cause, API 36 only
+c002f2cb2cedf2c772ad5e23d562bc0b	not-app	58	input ANR (no focused window), nativePollOnce without a cause, API 36 only
 01a59150b54ce65aa5014dba7cab1371	unreviewed	43	CRASH java.lang.IllegalStateException / dev.omalauncher.voice.ParakeetModel.on, not reviewed
 111c48c0fbd6312e31f26ff625c2eec1	fixed-in	54	#444 popup back gesture, same "not added to any dispatcher" crash, no reports after 53
 cffa7ef3e0bac23aa16c1b8711d2a0d1	unreviewed	43	CRASH java.lang.IllegalStateException / Unknown Source - p12.n, not reviewed
 7535a2398e259f1aad238ede7decc494	watching	57	LayoutNode should be attached to an owner while measuring a scrolling widget node (Render.kt scrolls), API 37 only; not reproduced, cause unknown
-b695c097f667e6ece8f99090504a56b0	unreviewed	52	ANR Input dispatching timed out / [libart.so] art::ConditionVariable::WaitHoldingLocks, not reviewed
+b695c097f667e6ece8f99090504a56b0	watching	54	ANR, main thread busy or slow at the moment of the report, no single cause: drawing a frame in the newest report
 bec133f4cf8cd83ae9e7386de3f0d1e2	unreviewed	54	ANR Input dispatching timed out / [libGLES_mali.so] cmpbe_v2_compile_multiple_shaders, not reviewed
 6819bd8bf69b039cf49f0f23d62e909a	fixed-in	54	#444 popup back gesture, same "not added to any dispatcher" crash, no reports after 53
 8c18035251599991b3a0b5e69cea9519	unreviewed	50	ANR Input dispatching timed out / [libart.so] art::DumpNativeStack, not reviewed
@@ -41,7 +41,7 @@ d65767e46c7f9a1f1e748cc3f4535465	unreviewed	42	ANR Input dispatching timed out /
 e767e3ffb3b9fd57efb7af5734d4193c	fixed-in	54	#444 popup back gesture, same "not added to any dispatcher" crash, no reports after 53
 0146a25e9675d7680d6753cfc733db3c	watching	57	OutOfMemoryError, the trace only shows where the allocation failed; Samsung Galaxy A52 on API 34; this model also ran out of memory building a 3D mesh (704f7ccc), so probably the mesh cache that kept replaced meshes alive, fixed in 60
 05919a387c20cec729e7be735a2fd758	unreviewed	40	ANR ANR triggered by slow operations in main thread / androidx.lifecycle.LifecycleDispatcher.<clinit>, not reviewed
-07a6ddf191067105f455ab1c8b8f7b2f	unreviewed	24	ANR Executing service dev.omalauncher/.LinuxService / Native method - android.os.MessageQueue.nativePollOnce, not reviewed
+07a6ddf191067105f455ab1c8b8f7b2f	watching	56	ANR executing LinuxService, main thread idle in nativePollOnce by then, 2 reports
 09d3dd5041cbb6722e6760835ad49fac	unreviewed	54	ANR Input dispatching timed out / Unknown Source - o6.m0, not reviewed
 0eb640ec857b91efe685026933977ed9	unreviewed	52	CRASH SIGSEGV / [libutils.so] android::RefBase::incStrong(void const*) const, not reviewed
 0f3be815f2f44b6cf249ee18cd8009cd	unreviewed	39	ANR Input dispatching timed out / [libc.so] __memcpy, not reviewed
@@ -53,7 +53,7 @@ e767e3ffb3b9fd57efb7af5734d4193c	fixed-in	54	#444 popup back gesture, same "not 
 1a9a6c539de8387f1e57ddaf34728603	unreviewed	53	ANR Input dispatching timed out / dev.omalauncher.ui.KeyboardSink.cjkKeyboard, not reviewed
 1b93ff18fabc3e35e479823ff65a03d2	watching	53	OutOfMemoryError, the trace only shows where the allocation failed; Google Pixel 9a on API 37; the mesh cache fixed in 60 is a possible cause, not confirmed
 1cd37ae632907800b244fc81026ed9c1	unreviewed	54	ANR Input dispatching timed out / android.view.accessibility.AccessibilityManager.removeHighContrastTextStateChangeListener, not reviewed
-2508e2ae81cbc84f2269339a2da9988e	unreviewed	52	ANR Root cause for this ANR is unknown / Native method - android.os.MessageQueue.nativePollOnce, not reviewed
+2508e2ae81cbc84f2269339a2da9988e	not-app	58	ANR, root cause unknown, nativePollOnce
 2dd6d38894c8404bbb3543a97ce2ba24	unreviewed	39	ANR Input dispatching timed out / R8$$SyntheticClass - dev.omalauncher.widgets.lang.Compiler$$ExternalSyntheticLambda18.a, not reviewed
 2f4d1ee8f498ae2c8fe0b06485ed3e32	unreviewed	53	ANR Input dispatching timed out / androidx.compose.ui.input.indirect.AndroidIndirectPointerEvent.j, not reviewed
 2fa3583a75e4f4ca39d991bcab627c33	unreviewed	49	ANR Input dispatching timed out / Canvas.kt - dev.omalauncher.widgets.render.Painter.draw, not reviewed
@@ -90,13 +90,13 @@ e767e3ffb3b9fd57efb7af5734d4193c	fixed-in	54	#444 popup back gesture, same "not 
 7d7825da3d038686d2993a8bac2f29ea	unreviewed	47	ANR Input dispatching timed out / Unknown Source - w7.a, not reviewed
 7f3fc8edf36c689703ddd53dbbfe9f47	unreviewed	50	ANR Input dispatching timed out / Native method - android.os.BinderProxy.transactNative, not reviewed
 81324263784e0a335311c28b645fcfcc	unreviewed	52	ANR Input dispatching timed out / Unknown Source - gr2.f, not reviewed
-82b27189b81f15fde177646c0758858b	unreviewed	48	ANR Input dispatching timed out / [libart.so] art::ConditionVariable::WaitHoldingLocks, not reviewed
+82b27189b81f15fde177646c0758858b	watching	56	ANR, main thread busy or slow at the moment of the report, no single cause: a binder call to the activity manager
 8b5d4a20e929d61235e20105f0ae568b	unreviewed	50	ANR Input dispatching timed out / [libart.so] art::gc::Heap::WaitForGcToCompleteLocked, not reviewed
 8b7a67edebc9aa1a04819756f7ac2286	unreviewed	53	CRASH ww / androidx.compose.runtime.ComposerKt.composeImmediateRuntimeError, not reviewed
 92a5ae35f851f81754985a08a68d5a00	unreviewed	52	CRASH SIGSEGV / [base.apk] b00.<init>, not reviewed
 94824aa26824654628bf6ffec99e068c	unreviewed	52	CRASH SIGSEGV / [libart.so] artQuickToInterpreterBridge, not reviewed
 94cc7e98574006ee5ebc4773b9a9111e	unreviewed	40	ANR Input dispatching timed out / Unknown Source - r5.c, not reviewed
-95c9239e308b25116e1df93c61bf6f44	unreviewed	46	ANR Input dispatching timed out (No focused window) / Native method - android.os.MessageQueue.nativePollOnce, not reviewed
+95c9239e308b25116e1df93c61bf6f44	not-app	58	input ANR (no focused window), nativePollOnce without a cause, API 37 only
 9972aa967107ec4d736ac008f8109c59	unreviewed	31	CRASH java.lang.RuntimeException / android.os.Parcel.readTypedArray, not reviewed
 99d770f83f96890ad5c96b87708cb316	unreviewed	49	ANR Input dispatching timed out / android.util.ArrayMap.indexOf, not reviewed
 9a30af0a0237e400388e8d8d8c1c3496	unreviewed	54	ANR ANR triggered by slow operations in main thread / unavailable - com.pairip.application.Application.<init>, not reviewed
@@ -104,7 +104,7 @@ e767e3ffb3b9fd57efb7af5734d4193c	fixed-in	54	#444 popup back gesture, same "not 
 9b18fe6cc91739eaefb4dbabd11dc6a4	unreviewed	40	ANR Input dispatching timed out / Unknown Source - kg1.t, not reviewed
 9b3d10ed93e987cf31fbb3bd16de155a	unreviewed	40	ANR Input dispatching timed out / Unknown Source - l1.f, not reviewed
 a2eb4f3ff69813e634ff1bd7f1ef3a91	unreviewed	40	ANR Input dispatching timed out (No focused window) / Unknown Source - kg1.t, not reviewed
-a3aca457306dd43ce56069301a4cc72e	unreviewed	45	ANR Executing service dev.omalauncher/.widgets.runtime.MediaListener / Native method - android.os.MessageQueue.nativePollOnce, not reviewed
+a3aca457306dd43ce56069301a4cc72e	watching	54	ANR executing MediaListener, main thread idle in nativePollOnce by then, 2 reports
 a5b6fd6a20ebd1b81e7a0276cac3be16	unreviewed	50	ANR Input dispatching timed out / com.mediatek.boostfwk.BoostModuleDispatcher.scenarioActionDispatcher, not reviewed
 a85df26cee9fe413b9c0be2da458f3ec	unreviewed	54	ANR Input dispatching timed out / androidx.compose.ui.node.LayoutNodeLayoutDelegate.onCoordinatesUsed, not reviewed
 ab865b3f85d1c786f3a366b3bc8f958d	unreviewed	54	ANR Input dispatching timed out / Unknown Source - ym0.c, not reviewed
@@ -163,3 +163,38 @@ dab9a06b9654bc21f9880302ee79791f	not-app	58	SIGABRT with only a worker thread wa
 e6dad16c8ba94ba448b8efef83be6bca	not-app	57	DeadSystemException: the system server had died; one Tecno POVA 7 on API 36
 de1457469895a09986260d83059aa953	not-app	57	DeadSystemException in Activity.onStop: the system server had died; one Tecno POVA 7 on API 36
 5f4ef3edb877d34267d491ffbe38f198	fixed-in	60	adding a terminal widget from the store while the widgets folder was missing (before the launcher's first start had created it, or after it was deleted); writing a widget creates the folder now
+c0b86404a14d895e0ea4c9b345b37258	fixed-in	62	home pressed again while a backup starts it: onNewIntent read the runtime of a plain Application; reproduced on a Pixel 10
+ed0da39028fac3b26f5a9d3081c9a8b0	not-app	58	CannotDeliverBroadcastException from the system, one Hotwav phone on API 33, no app frame
+02cf8538157782056bc49d6b12d43dd4	watching	58	SecurityException showing the animated wallpaper's Presentation: the server's acquireWakeLock checks the app for a permission, Galaxy S9+ on API 29, one report; the app doesn't declare WAKE_LOCK, not confirmed as the fix
+d4e8db6d53168f329a59fdb0770eab2e	watching	58	IllegalArgumentException in Compose's text selection (PlatformSelectionBehaviors) asking the TextClassifier with an invalid range, ZTE on API 35, one report, no app frame
+2719657bd658c22b32649ea3ffbdb85e	not-app	58	abort in libhwui on a lost Vulkan device, Pixel 6a API 37, no app frame
+608035cc58ed72d71ee7188f69bad08d	not-app	58	SIGSEGV in libGLES_mali.so under libhwui trimMemory, Redmi A5 API 35, no app frame
+143b19d31b96a6bbcc44ead539db2352	watching	58	SIGSEGV in the garbage collector, Motorola edge s pro API 33, no app frame; 7e43c13a is the same model on the same day, so maybe memory corrupted earlier
+7e43c13a002b63cb389b6a73dbc0a593	watching	58	SIGSEGV in ReferenceQueueDaemon (Cleaner), Motorola edge s pro API 33, no app frame; see 143b19d3
+29ebb8ac49207a72830a951a36ddbd02	watching	58	OutOfMemoryError, the trace only shows where the allocation failed; Samsung Galaxy A52 on API 34; this model also ran out of memory building a 3D mesh (704f7ccc), so probably the mesh cache that kept replaced meshes alive, fixed in 60
+70c46542514de4caf955fd4e7d07beb5	watching	58	OutOfMemoryError, the trace only shows where the allocation failed; Samsung Galaxy A52 on API 34; this model also ran out of memory building a 3D mesh (704f7ccc), so probably the mesh cache that kept replaced meshes alive, fixed in 60
+9742ab3524af8e19b2faa850131c67b8	watching	58	OutOfMemoryError, the trace only shows where the allocation failed; Samsung Galaxy A52 on API 34; this model also ran out of memory building a 3D mesh (704f7ccc), so probably the mesh cache that kept replaced meshes alive, fixed in 60
+d52c843f63fede96d1a0244cff9e7e18	watching	58	OutOfMemoryError, the trace only shows where the allocation failed; Samsung Galaxy A52 on API 34; this model also ran out of memory building a 3D mesh (704f7ccc), so probably the mesh cache that kept replaced meshes alive, fixed in 60
+96ae218e9fa288a627ee8df33f8bc050	watching	58	ANR on a Samsung Galaxy A52, API 34: main thread gone, threads waiting for the garbage collector; that model runs out of memory, see 29ebb8ac
+d85c6547956eef405e24f022525d4f56	not-app	58	ANR in the PowerVR shader compiler, main waits for the render thread, one Cloud_Mobile phone
+f40dd6f865bec29f1fbaee9843c1a59d	not-app	58	ANR in the PowerVR shader compiler, main waits for the render thread, Cloud_Mobile phone
+65a03b1f15f6d7b455a719e5fa5e6801	not-app	58	ANR in the Adreno driver, main waits for the render thread
+c94d646fdc339cffa46478b21c8e5eec	not-app	58	ANR waiting for the render thread to stop, Oppo A6x, no app frame
+c9da52556ddd0199d863ef9fa78ae302	not-app	58	ANR in MIUI's own code while pausing, no app frame
+a07df57a1eb2a5356ba078bc432a6a41	not-app	58	input ANR, nativePollOnce without a cause
+3da1ee0b51382159acadad6abcf1dd06	watching	58	ANR, main thread busy or slow at the moment of the report, no single cause: a binder call
+00160d41770fc5e93b33cd9a4e432eb2	watching	57	ANR, main thread busy or slow at the moment of the report, no single cause: opening a window
+8e783e6eb8a9871c487dc5578160f18b	watching	57	ANR, main thread busy or slow at the moment of the report, no single cause: activityPaused binder call, same model as 00160d41
+2b9017dfc7a5089411cbf37c324d0ccd	watching	58	ANR, main thread busy or slow at the moment of the report, no single cause: measuring text
+46bd821808805ea096a75446dd36c7f0	watching	58	ANR, main thread busy or slow at the moment of the report, no single cause: composing a widget list
+0580edf04b701e3cccc4337f68d597ce	watching	56	ANR, main thread busy or slow at the moment of the report, no single cause: evaluating a widget's text match
+60b9f65fac99be25e7ab463b1cd3396f	watching	57	ANR, main thread busy or slow at the moment of the report, no single cause: evaluating a widget expression
+d06a16b18e68f8c1331845e3b25803dc	watching	56	ANR, main thread busy or slow at the moment of the report, no single cause: composing a widget
+98430ee7dbb3e3933752c76fc828fdd5	fixed-in	57	ANR in the shader cost check, Tecno on version 56; #527 made that check fast in 57, same cause as c2913b86
+f419e7bf1036991d0e028b2d2b56b9d1	watching	56	ANR, main thread busy or slow at the moment of the report, no single cause: registerReceiver binder call
+829ca1f3da433d3cda5bb33f9692295c	watching	58	ANR, main thread busy or slow at the moment of the report, no single cause: a touch event
+a8b8df73fd898c7acee80ea1be0e45e3	not-app	57	ANR in MediaTek's power service while pausing
+5eb624108383485588d667f8f1f3d8c2	watching	54	ANR, main thread busy or slow at the moment of the report, no single cause: hiding the keyboard
+776e33dbe48691e46fa772042839445a	not-app	58	ANR, main thread busy or slow at the moment of the report, no single cause: Choreographer, no app frame
+1de48dbfdb19bc5b06fd9b2c1918e715	watching	58	ANR, main thread busy or slow at the moment of the report, no single cause: drawing text
+a1c81c4fd46851d09e443a8f4cb9352c	not-app	58	ANR, main thread busy or slow at the moment of the report, no single cause: scheduling a frame, no app frame

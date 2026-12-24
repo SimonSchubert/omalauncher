@@ -1,5 +1,12 @@
 package dev.omalauncher.widgets.render
 
+import androidx.compose.foundation.clickable
+import androidx.compose.ui.res.stringResource
+import dev.omalauncher.widgets.runtime.MainTurnLimit
+import dev.omalauncher.widgets.lang.OwlKind
+import dev.omalauncher.ui.TextSize
+import dev.omalauncher.ui.LauncherDirection
+import dev.omalauncher.R
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.runtime.CompositionLocalProvider
@@ -197,6 +204,7 @@ fun WidgetContent(
     insets: WindowInsets? = null,
 ) {
     val program = inst.program
+    if (inst.stopped) return StoppedWidget(inst, if (insets != null) modifier.windowInsetsPadding(insets) else modifier)
     SideEffect { inst.setTile(cells?.first, cells?.second, null, null) }
     ScreenRadius(inst)
     val density = LocalDensity.current.density
@@ -224,6 +232,24 @@ fun WidgetContent(
             CompositionLocalProvider(LocalLongPress provides program.isFace, LocalRipple provides program.isFace) {
                 Nodes(program.root, inst.root, inst, this)
             }
+        }
+    }
+}
+
+@Composable
+private fun StoppedWidget(
+    inst: WidgetInstance,
+    modifier: Modifier,
+) = LauncherDirection {
+    Column(modifier.verticalScroll(rememberScrollState()).padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        BasicText(inst.program.name, style = Mono.copy(color = Palette.red))
+        BasicText(MainTurnLimit.MESSAGE, style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small))
+        if (inst.program.kind != OwlKind.Wallpaper) {
+            BasicText(
+                stringResource(R.string.home_retry),
+                Modifier.frame(1.dp, Palette.accent, radius = 8.dp).clickable { inst.resume() }.padding(horizontal = 10.dp, vertical = 6.dp),
+                style = Mono.copy(color = Palette.accent),
+            )
         }
     }
 }
@@ -326,6 +352,7 @@ private fun ScreenNodes(
     keys: Boolean = false,
 ) {
     val nodes = inst.program.screen ?: return
+    if (inst.stopped) return StoppedWidget(inst, modifier)
     ScreenRadius(inst)
     if (inst.program.animated) FrameClock(inst, LocalScreenHidden.current)
     OwnDirection(inst.program.rtl && !keys) {
