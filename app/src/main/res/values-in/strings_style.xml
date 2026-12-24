@@ -148,10 +148,6 @@
     <string name="gestures_keybar_until_fixed">keybar terminal memakai bawaan sampai diperbaiki: %1$s</string>
     <string name="gestures_strip_until_fixed">bilah aplikasi memakai bawaan sampai diperbaiki: %1$s</string>
 
-    <string name="agents_title">agen coding</string>
-    <string name="agents_intro">Diinstal seperti di Omarchy, sebagian besar dengan mise. Login terbuka di browser; tempel kunci API lewat papan klip keyboard.</string>
-    <string name="agents_open">buka</string>
-    <string name="agents_remove">hapus</string>
     <string name="style_parallax">paralaks wallpaper</string>
     <string name="gestures_store">panel lain di toko</string>
     <string name="style_app_animation">animasi membuka aplikasi</string>

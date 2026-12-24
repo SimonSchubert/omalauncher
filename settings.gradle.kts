@@ -29,3 +29,4 @@ dependencyResolutionManagement {
 
 include(":app")
 include(":owl")
+include(":agent")

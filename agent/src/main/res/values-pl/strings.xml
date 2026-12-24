@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="agent_welcome">Rozmawiaj z agentem kodującym, takim jak Claude Code lub Codex. Działa w Linuksie na tym telefonie i używa twoich aplikacji, gdy na to pozwolisz.</string>
+    <string name="agent_start_hint">Linux pobiera około 1 GB, więc najlepiej przez Wi-Fi, i zajmuje 3 GB miejsca. Instaluje się w tle w 10 do 20 minut.</string>
+    <string name="agent_location_uses">przybliżona · agenci przez omaracle location</string>
+    <string name="agent_calendar_uses">twoje wydarzenia, tylko odczyt · agenci przez omaracle calendar</string>
+    <string name="agent_notifications_uses">linux, gdy działa, i wiadomości od agentów</string>
+    <string name="agent_screen">sterowanie ekranem</string>
+    <string name="agent_screen_uses">usługa ułatwień dostępu · agenci w linuksie czytają ekran, robią zrzuty oraz stukają i piszą w aplikacjach, na które pozwolisz · bańka głosu pojawia się nad innymi aplikacjami</string>
+    <string name="screen_agent_description">Pozwala agentom kodującym w Linuksie Omaracle czytać ekran, robić zrzuty oraz stukać i pisać w aplikacji, gdy na nią pozwolisz, i podczas rozmowy pokazuje bańkę głosu Omaracle nad innymi aplikacjami. Wyłączenie usuwa listę dozwolonych aplikacji.</string>
+    <string name="voice_home_bubble">bańka nad innymi aplikacjami</string>
+    <string name="voice_screen_why">android pozwala agentowi widzieć ekran tylko przez usługę ułatwień dostępu. włącz usługę omaracle na liście, która się otworzy: agent będzie wtedy czytać ekran, a stukać i pisać tylko w aplikacjach, na które pozwolisz</string>
+    <string name="linux_stage_packages">instalowanie narzędzi dla agentów</string>
+    <string name="linux_progress_background">Możesz to zamknąć; konfiguracja trwa dalej w tle.</string>
+    <string name="linux_stop_body">Zamyka aplikacje Linuksa, terminale i agentów kodujących oraz przerywa ich pracę. Nic nie zostaje usunięte.</string>
+    <string name="linux_remove_body">Usuwa aplikacje Linuksa, agentów kodujących, pakiety i wszystko w /root, np. Downloads.</string>
+    <string name="permissions_folders_about">foldery ze zdjęciami, pobranymi plikami i dokumentami dla linuksa: agenci i skrypty sięgają do nich przez omaracle</string>
+    <string name="permissions_folders_cant_keep">android nie pozwolił omaracle zachować tego folderu</string>
+</resources>

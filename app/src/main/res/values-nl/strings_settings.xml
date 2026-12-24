@@ -34,27 +34,14 @@
     <string name="settings_permissions">toestemmingen</string>
     <string name="settings_permissions_subtitle">microfoon, locatie, bestanden, …</string>
 
-    <string name="permissions_title">toestemmingen</string>
-    <string name="permissions_folders_title">telefoonmappen</string>
-    <string name="permissions_folders_about">mappen met je foto\'s, downloads en documenten voor linux: in Bestanden, en voor agents en scripts via omalauncher</string>
-    <string name="permissions_folders_sdcard">wat linux opslaat in %1$s/Download of %1$s/Documents, zien andere apps ook</string>
-    <string name="permissions_folders_add">map toevoegen</string>
-    <string name="permissions_folders_remove">weghalen</string>
-    <string name="permissions_folders_cant_keep">android liet de launcher die map niet houden</string>
-    <string name="permissions_folders_no_picker">deze telefoon heeft geen mappenkiezer</string>
     <string name="permissions_note">widgets en agents kunnen alles gebruiken wat hier aanstaat. android beheert de schakelaars: aanzetten vraagt om toestemming, uitzetten opent de android-instellingen ervoor</string>
-    <string name="permissions_on">aan · %1$s</string>
-    <string name="permissions_off">uit · %1$s</string>
     <string name="permissions_mic_uses">de microfoon van de invoerbalk, Spraak, widgets die luisteren</string>
-    <string name="permissions_location">locatie</string>
     <string name="permissions_location_uses">bij benadering · widgets zoals het weer, zolang ze op het scherm staan · agents met omalauncher location</string>
-    <string name="permissions_calendar">agenda</string>
     <string name="permissions_calendar_uses">je afspraken, alleen lezen · agendawidgets · agents met omalauncher calendar</string>
     <string name="permissions_call_log">gespreksgeschiedenis</string>
     <string name="permissions_call_log_uses">je gesprekken, en verwijderen wat je wegveegt · telefoon-apps</string>
     <string name="permissions_sms">sms-berichten</string>
     <string name="permissions_sms_uses">je sms\'jes, en versturen wat je schrijft · berichten-apps en -widgets</string>
-    <string name="permissions_restricted_settings">tik op ⋮ › beperkte instellingen toestaan en probeer het opnieuw</string>
     <string name="permissions_contacts">contacten</string>
     <string name="permissions_contacts_uses">namen en nummers, alleen lezen · telefoon-apps</string>
     <string name="permissions_phone">telefoongesprekken</string>
@@ -63,7 +50,6 @@
     <string name="permissions_kept_calls_uses">whatsapp, messenger en, zonder gespreksgeschiedenis, de gesprekken van de telefoon, uit hun meldingen · alleen op de telefoon · uit vergeet ze</string>
     <string name="permissions_bluetooth">bluetooth</string>
     <string name="permissions_bluetooth_uses">batterijen en instellingen van je AirPods · AirPods-widgets · agents met omalauncher airpods</string>
-    <string name="permissions_notifications">meldingen</string>
     <string name="permissions_notifications_uses">linux zolang het draait, widgets die je een melding sturen</string>
     <string name="permissions_notification_access">toegang tot meldingen</string>
     <string name="permissions_notification_access_uses">meldingsstipjes, wat er speelt en niet storen voor widgets</string>

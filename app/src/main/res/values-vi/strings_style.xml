@@ -184,11 +184,6 @@
     <string name="gestures_keybar_until_fixed">thanh phím terminal dùng bản mặc định cho đến khi sửa xong: %1$s</string>
     <string name="gestures_strip_until_fixed">dải ứng dụng dùng bản mặc định cho đến khi sửa xong: %1$s</string>
 
-    <!-- Settings › coding agents (ui/AgentsScreen.kt). -->
-    <string name="agents_title">tác nhân lập trình</string>
-    <string name="agents_intro">Được cài đặt theo cách của Omarchy, phần lớn bằng mise. Đăng nhập mở trong trình duyệt; dán khóa bằng bảng nhớ tạm của bàn phím.</string>
-    <string name="agents_open">mở</string>
-    <string name="agents_remove">gỡ</string>
     <string name="style_parallax">hiệu ứng thị sai hình nền</string>
     <string name="gestures_store">thêm bảng trong cửa hàng</string>
     <string name="style_app_animation">hiệu ứng mở ứng dụng</string>

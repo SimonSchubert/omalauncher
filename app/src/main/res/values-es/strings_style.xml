@@ -152,10 +152,6 @@
     <string name="gestures_keybar_until_fixed">la barra de teclas de la terminal es la original hasta que se arregle: %1$s</string>
     <string name="gestures_strip_until_fixed">la barra de apps es la original hasta que se arregle: %1$s</string>
 
-    <string name="agents_title">agentes de programación</string>
-    <string name="agents_intro">Se instalan como en Omarchy, la mayoría con mise. Los inicios de sesión se abren en tu navegador; pega las claves con el portapapeles del teclado.</string>
-    <string name="agents_open">abrir</string>
-    <string name="agents_remove">desinstalar</string>
     <string name="style_parallax">paralaje del fondo</string>
     <string name="gestures_store">más paneles en la tienda</string>
     <string name="style_app_animation">animación al abrir apps</string>

@@ -139,10 +139,6 @@
     <string name="gestures_until_fixed">%1$s จนกว่าจะแก้ไข: %2$s</string>
     <string name="gestures_keybar_until_fixed">แถบปุ่มเทอร์มินัลจะเป็นแบบเดิมจนกว่าจะแก้ไข: %1$s</string>
     <string name="gestures_strip_until_fixed">แถบแอปล่าสุดจะเป็นแบบเดิมจนกว่าจะแก้ไข: %1$s</string>
-    <string name="agents_title">เอเจนต์เขียนโค้ด</string>
-    <string name="agents_intro">ติดตั้งแบบเดียวกับ Omarchy ส่วนใหญ่ใช้ mise การเข้าสู่ระบบจะเปิดในเบราว์เซอร์ วางคีย์ได้ด้วยคลิปบอร์ดของแป้นพิมพ์</string>
-    <string name="agents_open">เปิด</string>
-    <string name="agents_remove">นำออก</string>
     <string name="style_parallax">พารัลแลกซ์ของวอลเปเปอร์</string>
     <string name="gestures_store">แผงเพิ่มเติมในร้าน</string>
     <string name="style_app_animation">ภาพเคลื่อนไหวเมื่อเปิดแอป</string>

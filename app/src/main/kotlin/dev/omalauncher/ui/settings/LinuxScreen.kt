@@ -6,7 +6,6 @@ import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -22,8 +21,6 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -69,7 +66,7 @@ fun LinuxScreen(
             when (val s = state) {
                 LinuxState.Checking -> BasicText(stringResource(R.string.settings_checking), style = Mono.copy(color = Palette.muted))
                 LinuxState.NotInstalled -> InstallOffer(runtime)
-                is LinuxState.Installing, is LinuxState.Failed -> LinuxProgress(s, runtime.bootstrap.chosenAgents, runtime::retryLinux, runtime::cancelLinux.takeIf { runtime.bootstrap.cancellable })
+                is LinuxState.Installing, is LinuxState.Failed -> LinuxProgress(s, runtime.bootstrap.chosenAgents, runtime::retryLinux, runtime::cancelLinux.takeIf { runtime.bootstrap.cancellable }, stringResource(R.string.linux_progress_background))
                 LinuxState.Installed -> Installed(runtime)
                 LinuxState.Removing -> BasicText(stringResource(R.string.linux_removing), style = Mono.copy(color = Palette.accent))
             }
@@ -117,7 +114,6 @@ private fun InstallOffer(runtime: Runtime) {
 private fun Installed(runtime: Runtime) {
     var size by remember { mutableStateOf<Long?>(null) }
     LaunchedEffect(Unit) { size = withContext(Dispatchers.IO) { diskUsage(runtime.proot.rootfs) } }
-    var confirm by remember { mutableStateOf(false) }
     Row(
         Modifier.card(),
         verticalAlignment = Alignment.CenterVertically,
@@ -131,7 +127,7 @@ private fun Installed(runtime: Runtime) {
         }
     }
     Spacer(Modifier.height(8.dp))
-    RunningRow(runtime)
+    RunningRow(runtime.linuxStopped, runtime.linuxRunning, runtime::startLinux, runtime::stopLinux)
     if (runtime.gpu.supported && !runtime.linuxStopped) {
         Spacer(Modifier.height(8.dp))
         GpuRow(runtime)
@@ -139,70 +135,7 @@ private fun Installed(runtime: Runtime) {
     Spacer(Modifier.height(8.dp))
     CpuPinningRow(runtime)
     Spacer(Modifier.height(16.dp))
-    val ask = remember { FocusRequester() }
-    val cancel = remember { FocusRequester() }
-    if (!confirm) {
-        BracketAction(stringResource(R.string.linux_remove), Palette.red, Modifier.focusRequester(ask).passesKeys(cancel)) { confirm = true }
-    } else {
-        Column(
-            Modifier.card(),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            BasicText(stringResource(R.string.linux_remove_ask), style = Mono.copy(color = Palette.red))
-            BasicText(
-                stringResource(R.string.linux_remove_body),
-                style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small),
-            )
-            Row {
-                BracketAction(stringResource(R.string.linux_remove_confirm), Palette.red, Modifier.passesKeys(), runtime::removeLinux)
-                BracketAction(stringResource(R.string.linux_cancel), Palette.muted, Modifier.focusRequester(cancel).passesKeys(ask)) { confirm = false }
-            }
-        }
-    }
-}
-
-@Composable
-private fun RunningRow(runtime: Runtime) {
-    val stopped = runtime.linuxStopped
-    val running = runtime.linuxRunning
-    var asked by remember { mutableStateOf(false) }
-    val confirm = asked && running && !stopped
-    Column(Modifier.card(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f)) {
-                BasicText(stringResource(R.string.linux_session_title), style = Mono.copy(fontSize = TextSize.Item))
-                val status =
-                    when {
-                        stopped -> R.string.linux_session_stopped
-                        running -> R.string.linux_session_running
-                        else -> R.string.linux_session_starting
-                    }
-                BasicText(
-                    stringResource(status),
-                    style = Mono.copy(color = if (running) Palette.green else Palette.muted, fontSize = TextSize.Small),
-                )
-            }
-            val passed = Modifier.takesPassedKeys().passesKeys()
-            when {
-                stopped -> BracketAction(stringResource(R.string.linux_start), Palette.accent, passed, runtime::startLinux)
-                running && !confirm -> BracketAction(stringResource(R.string.linux_stop), Palette.red, passed) { asked = true }
-            }
-        }
-        if (confirm) {
-            BasicText(stringResource(R.string.linux_stop_ask), style = Mono.copy(color = Palette.red))
-            BasicText(
-                stringResource(R.string.linux_stop_body),
-                style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small),
-            )
-            Row {
-                BracketAction(stringResource(R.string.linux_stop_confirm), Palette.red, Modifier.takesPassedKeys().passesKeys()) {
-                    asked = false
-                    runtime.stopLinux()
-                }
-                BracketAction(stringResource(R.string.linux_cancel), Palette.muted, Modifier.passesKeys()) { asked = false }
-            }
-        }
-    }
+    RemoveLinux(runtime::removeLinux)
 }
 
 @Composable

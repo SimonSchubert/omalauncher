@@ -5,6 +5,7 @@ import android.os.FileObserver
 import android.util.Log
 import androidx.annotation.AnyThread
 import dev.omalauncher.BuildConfig
+import dev.omalauncher.system.assetText
 import dev.omalauncher.widgets.lang.Str
 import dev.omalauncher.upgrade.Managed
 import dev.omalauncher.upgrade.Policy
@@ -20,6 +21,12 @@ import java.io.File
 
 private const val TAG = "phone"
 
+class GuestCommand(
+    val name: String,
+    val shims: Map<String, String> = emptyMap(),
+    val words: (String) -> String = { it },
+)
+
 /**
  * Only what the launcher was already allowed: nothing here asks for a permission; a widget's tap does that. A
  * request is a file in the runtime dir's phone/ (<id>.req, the command and its arguments, each ended by a NUL, so a
@@ -32,6 +39,7 @@ class PhoneBridge(
     private val proot: Proot,
     private val commands: Map<String, PhoneCommand>,
     private val unlisted: Set<String>,
+    private val guest: GuestCommand,
     private val scope: CoroutineScope,
 ) {
     private val inbox = File(proot.runtimeDir, "phone")
@@ -40,12 +48,8 @@ class PhoneBridge(
     fun managed(): List<Managed> {
         val bin = File(proot.rootfs, "usr/local/bin")
         return listOf(
-            Managed.asset(context, SCRIPT, File(bin, COMMAND), Policy.Owned, executable = true),
-            // Agents told about `phone` in 0.20, and AGENTS.md files edited since, still call it that.
-            Managed.text(File(bin, OLD_COMMAND), Policy.Owned, executable = true) {
-                "#!/bin/sh\n# omalauncher: phone was the name of omalauncher until 0.20\nexec $COMMAND \"$@\"\n"
-            },
-        )
+            Managed.text(File(bin, guest.name), Policy.Owned, executable = true) { guest.words(context.assetText(SCRIPT)) },
+        ) + guest.shims.map { (name, script) -> Managed.text(File(bin, name), Policy.Owned, executable = true) { script } }
     }
 
     @AnyThread
@@ -80,7 +84,7 @@ class PhoneBridge(
                 Log.w(TAG, "phone ${args[0]} failed", e)
                 PhoneAnswer.Error("${args[0]} failed: ${e.message}")
             }
-        val text = reply.text
+        val text = if (reply is PhoneAnswer.Ok || reply is PhoneAnswer.OkJson) reply.text else guest.words(reply.text)
         withContext(Dispatchers.IO) {
             if (File(inbox, "$id.ack").exists()) runCatching { writeAtomically(File(inbox, "$id.done"), (text + "\n").toByteArray()) }
         }
@@ -92,9 +96,7 @@ class PhoneBridge(
         )
 
     private companion object {
-        const val COMMAND = "omalauncher"
-        const val OLD_COMMAND = "phone"
-        const val SCRIPT = "$COMMAND.sh"
+        const val SCRIPT = "omalauncher.sh"
         const val VERSION = "version"
     }
 }

@@ -30,4 +30,24 @@
     <string name="gestures_lock_restricted">якщо android пише «налаштування з обмеженнями»: про додаток › ⋮ › дозволити налаштування з обмеженнями, потім увімкніть</string>
     <string name="agents_still_running">%1$s ще працює: закрийте його і спробуйте видалити знову</string>
     <string name="agents_install">встановити</string>
+    <string name="activity_settings">Налаштування</string>
+    <string name="permissions_folders_title">папки телефона</string>
+    <string name="permissions_folders_about">папки з вашими фото, завантаженнями й документами для linux: у Файлах, а для агентів і скриптів — через omalauncher</string>
+    <string name="permissions_folders_sdcard">те, що linux зберігає в %1$s/Download або %1$s/Documents, бачать і інші додатки</string>
+    <string name="permissions_folders_add">додати папку</string>
+    <string name="permissions_folders_remove">прибрати</string>
+    <string name="permissions_folders_cant_keep">android не дозволив лаунчеру зберегти доступ до цієї папки</string>
+    <string name="permissions_folders_no_picker">на цьому телефоні немає вікна вибору папки</string>
+    <string name="permissions_restricted_settings">торкніться ⋮ › дозволити налаштування з обмеженнями й спробуйте ще раз</string>
+    <string name="agents_title">ШІ-агенти</string>
+    <string name="agents_intro">Встановлюються як в Omarchy, більшість через mise. Вхід відкривається в браузері; ключі вставляйте з буфера обміну клавіатури.</string>
+    <string name="agents_open">відкрити</string>
+    <string name="agents_remove">видалити</string>
+    <string name="activity_terminal">Термінал</string>
+    <string name="permissions_title">дозволи</string>
+    <string name="permissions_on">увімк · %1$s</string>
+    <string name="permissions_off">вимк · %1$s</string>
+    <string name="permissions_location">місцезнаходження</string>
+    <string name="permissions_calendar">календар</string>
+    <string name="permissions_notifications">сповіщення</string>
 </resources>

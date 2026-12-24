@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Omaracle</string>
+    <!-- The first screen, under the name. -->
+    <string name="agent_welcome">Talk to a coding agent, such as Claude Code or Codex. It runs in Linux on this phone, and uses your apps when you let it.</string>
+    <!-- Under the button that installs Linux. -->
+    <string name="agent_start_hint">Linux downloads about 1 GB, so Wi-Fi is best, and takes 3 GB of space. It installs in the background in 10 to 20 minutes.</string>
+    <!-- What uses the permission, after permissions_on or permissions_off. -->
+    <string name="agent_location_uses">approximate · agents with omaracle location</string>
+    <string name="agent_calendar_uses">your events, read only · agents with omaracle calendar</string>
+    <string name="agent_notifications_uses">linux while it runs, and what agents tell you</string>
+    <string name="agent_screen">screen control</string>
+    <string name="agent_screen_uses">an accessibility service · agents in linux read the screen and take screenshots, and tap and type in apps you allow · the voice bubble shows over other apps</string>
+    <string name="screen_agent_description">Lets the coding agents in Omaracle\'s Linux read what\'s on the screen and take screenshots, and tap and type in an app once you allow it, and shows Omaracle\'s voice bubble over other apps during a conversation. Turning it off forgets the apps you allowed.</string>
+    <!-- These and the rest below replace texts of the shared code (core/) that speak of the launcher or its widgets. -->
+    <string name="voice_home_bubble">bubble over other apps</string>
+    <string name="voice_screen_why">android lets an agent see the screen only through an accessibility service. turn on omaracle\'s in the list that opens: the agent then reads the screen, and taps and types only in apps you allow</string>
+    <string name="linux_stage_packages">install the tools agents need</string>
+    <string name="linux_progress_background">You can leave this screen; setup keeps going in the background.</string>
+    <string name="linux_stop_body">Closes Linux apps, terminals and coding agents, and ends whatever they were doing. Nothing is deleted.</string>
+    <string name="linux_remove_body">Deletes Linux apps, coding agents, packages and everything in /root, like Downloads.</string>
+    <string name="permissions_folders_about">folders of your photos, downloads and documents for linux: agents and scripts reach them through omaracle</string>
+    <string name="permissions_folders_cant_keep">android didn\'t let omaracle keep that folder</string>
+</resources>

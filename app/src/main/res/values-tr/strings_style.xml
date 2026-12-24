@@ -150,10 +150,6 @@
     <string name="gestures_keybar_until_fixed">düzeltilene kadar varsayılan terminal tuş çubuğu kullanılıyor: %1$s</string>
     <string name="gestures_strip_until_fixed">düzeltilene kadar varsayılan son uygulamalar şeridi kullanılıyor: %1$s</string>
 
-    <string name="agents_title">kodlama ajanları</string>
-    <string name="agents_intro">Omarchy’nin yaptığı gibi yüklenir, çoğu mise ile. Girişler tarayıcında açılır; anahtarları klavyenin panosuyla yapıştır.</string>
-    <string name="agents_open">aç</string>
-    <string name="agents_remove">kaldır</string>
     <string name="style_parallax">duvar kâğıdı paralaksı</string>
     <string name="gestures_store">mağazada daha fazla panel</string>
     <string name="style_app_animation">uygulama açılış animasyonu</string>

@@ -150,10 +150,6 @@
     <string name="gestures_keybar_until_fixed">die terminal-tastenleiste ist die standardleiste, bis der fehler behoben ist: %1$s</string>
     <string name="gestures_strip_until_fixed">die app-leiste ist die standardleiste, bis der fehler behoben ist: %1$s</string>
 
-    <string name="agents_title">coding-agenten</string>
-    <string name="agents_intro">Installiert wie bei Omarchy, die meisten mit mise. Anmeldungen öffnen sich im Browser; füge Schlüssel über die Zwischenablage der Tastatur ein.</string>
-    <string name="agents_open">öffnen</string>
-    <string name="agents_remove">deinstallieren</string>
     <string name="style_parallax">hintergrund-parallaxe</string>
     <string name="gestures_store">mehr panels im store</string>
     <string name="style_app_animation">animation beim app-start</string>

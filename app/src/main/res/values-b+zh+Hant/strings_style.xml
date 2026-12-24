@@ -148,10 +148,6 @@
     <string name="gestures_keybar_until_fixed">修復之前，終端機按鍵列使用預設按鍵：%1$s</string>
     <string name="gestures_strip_until_fixed">修復之前，應用程式列使用預設版本：%1$s</string>
 
-    <string name="agents_title">程式開發代理</string>
-    <string name="agents_intro">安裝方式和 Omarchy 相同，大多數用 mise。登入會在瀏覽器中開啟；用鍵盤的剪貼簿貼上金鑰。</string>
-    <string name="agents_open">開啟</string>
-    <string name="agents_remove">移除</string>
     <string name="style_parallax">桌布視差</string>
     <string name="gestures_store">在商店中取得更多面板</string>
     <string name="style_app_animation">應用程式開啟動畫</string>

@@ -152,10 +152,6 @@
     <string name="gestures_keybar_until_fixed">la barre de touches du terminal est celle d’origine jusqu’à ce que ce soit corrigé : %1$s</string>
     <string name="gestures_strip_until_fixed">la barre d’applis récentes est celle d’origine jusqu’à ce que ce soit corrigé : %1$s</string>
 
-    <string name="agents_title">agents de code</string>
-    <string name="agents_intro">Installés comme le fait Omarchy, la plupart avec mise. Les connexions s’ouvrent dans ton navigateur ; colle les clés avec le presse-papiers du clavier.</string>
-    <string name="agents_open">ouvrir</string>
-    <string name="agents_remove">désinstaller</string>
     <string name="style_parallax">parallaxe du fond</string>
     <string name="gestures_store">plus de panneaux dans la boutique</string>
     <string name="style_app_animation">animation d’ouverture des applis</string>

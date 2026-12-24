@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="agent_welcome">Vorbește cu un agent de programare, precum Claude Code sau Codex. Rulează în Linux pe acest telefon și îți folosește aplicațiile când îi permiți.</string>
+    <string name="agent_start_hint">Linux descarcă circa 1 GB, deci cel mai bine e pe Wi-Fi, și ocupă 3 GB. Se instalează în fundal în 10–20 de minute.</string>
+    <string name="agent_location_uses">aproximativă · agenți cu omaracle location</string>
+    <string name="agent_calendar_uses">evenimentele tale, doar citire · agenți cu omaracle calendar</string>
+    <string name="agent_notifications_uses">linux cât timp rulează și mesajele agenților</string>
+    <string name="agent_screen">controlul ecranului</string>
+    <string name="agent_screen_uses">un serviciu de accesibilitate · agenții din linux citesc ecranul și fac capturi, și ating și scriu în aplicațiile permise de tine · balonul vocal apare peste alte aplicații</string>
+    <string name="screen_agent_description">Permite agenților de programare din Linuxul Omaracle să citească ce e pe ecran și să facă capturi de ecran, să atingă și să scrie într-o aplicație după ce o permiți, și afișează balonul vocal Omaracle peste alte aplicații în timpul unei conversații. Dacă îl dezactivezi, lista aplicațiilor permise se șterge.</string>
+    <string name="voice_home_bubble">balon peste alte aplicații</string>
+    <string name="voice_screen_why">android lasă un agent să vadă ecranul doar printr-un serviciu de accesibilitate. activează-l pe cel al omaracle în lista care se deschide: agentul citește atunci ecranul și atinge și scrie doar în aplicațiile permise de tine</string>
+    <string name="linux_stage_packages">instalează uneltele pentru agenți</string>
+    <string name="linux_progress_background">Poți închide ecranul acesta; configurarea continuă în fundal.</string>
+    <string name="linux_stop_body">Închide aplicațiile Linux, terminalele și agenții de programare și întrerupe orice făceau. Nu se șterge nimic.</string>
+    <string name="linux_remove_body">Șterge aplicațiile Linux, agenții de programare, pachetele și tot ce e în /root, cum ar fi Downloads.</string>
+    <string name="permissions_folders_about">dosare cu fotografii, descărcări și documente pentru linux: agenții și scripturile ajung la ele prin omaracle</string>
+    <string name="permissions_folders_cant_keep">android nu a lăsat omaracle să păstreze dosarul</string>
+</resources>

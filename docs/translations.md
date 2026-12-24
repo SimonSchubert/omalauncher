@@ -1,7 +1,7 @@
 # Translations
 
 How the launcher's text should read in each language. Read this before adding or
-changing anything in `app/src/main/res/values-*/` or `core/src/main/res/values-*/`. `TranslationsTest` checks what
+changing anything in `app/src/main/res/values-*/`, `core/src/main/res/values-*/` or `agent/src/main/res/values-*/`. `TranslationsTest` checks what
 a test can: missing strings, placeholders, plural forms, German case and the
 wrong form of address. Whether a sentence reads well is up to you.
 
@@ -16,7 +16,7 @@ wrong form of address. Whether a sentence reads well is up to you.
   names and acronyms (GPU, SMS) and what the language always capitalizes.
 - Linux is written as in the English string, `linux` or `Linux`. Korean always
   capitalizes it.
-- Keep as they are: names (Omalauncher, Omarchy, Arch, Claude Code, GitHub),
+- Keep as they are: names (Omalauncher, Omaracle, Omarchy, Arch, Claude Code, GitHub),
   commands, paths, file names and `owl`.
 - Keep every placeholder (`%1$s`). They may move. A plural form that stands for
   exactly one number may leave the number out. A form that also covers other

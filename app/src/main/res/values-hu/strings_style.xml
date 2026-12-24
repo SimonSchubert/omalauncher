@@ -141,10 +141,6 @@
     <string name="gestures_until_fixed">%1$s, amíg nincs kijavítva: %2$s</string>
     <string name="gestures_keybar_until_fixed">a terminál billentyűsávja a gyári, amíg nincs kijavítva: %1$s</string>
     <string name="gestures_strip_until_fixed">a legutóbbi alkalmazások sávja a gyári, amíg nincs kijavítva: %1$s</string>
-    <string name="agents_title">kódolóügynökök</string>
-    <string name="agents_intro">Úgy települnek, ahogy az Omarchyban, a legtöbb a mise segítségével. A bejelentkezések a böngészőben nyílnak meg; a kulcsokat a billentyűzet vágólapjáról illesztheted be.</string>
-    <string name="agents_open">megnyitás</string>
-    <string name="agents_remove">eltávolítás</string>
     <string name="style_parallax">háttérkép parallaxisa</string>
     <string name="gestures_store">további panelek az áruházban</string>
     <string name="style_app_animation">appnyitási animáció</string>

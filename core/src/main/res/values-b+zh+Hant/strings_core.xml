@@ -30,4 +30,24 @@
     <string name="gestures_lock_restricted">如果 android 提示這是受限制的設定：應用程式資訊 › ⋮ › 允許受限制的設定，然後再開啟</string>
     <string name="agents_still_running">%1$s 仍在執行：請先關閉，再移除一次</string>
     <string name="agents_install">安裝</string>
+    <string name="activity_settings">設定</string>
+    <string name="permissions_folders_title">手機資料夾</string>
+    <string name="permissions_folders_about">讓 linux 使用存放照片、下載和文件的手機資料夾：在「檔案」中可用，AI 代理和指令碼則透過 omalauncher 使用</string>
+    <string name="permissions_folders_sdcard">linux 儲存在 %1$s/Download 或 %1$s/Documents 中的檔案，其他應用程式也能看到</string>
+    <string name="permissions_folders_add">新增資料夾</string>
+    <string name="permissions_folders_remove">移除</string>
+    <string name="permissions_folders_cant_keep">Android 不允許啟動器保留該資料夾的存取權</string>
+    <string name="permissions_folders_no_picker">這部手機沒有資料夾選擇器</string>
+    <string name="permissions_restricted_settings">輕觸 ⋮ › 允許受限制的設定，然後重試</string>
+    <string name="agents_title">程式開發代理</string>
+    <string name="agents_intro">安裝方式和 Omarchy 相同，大多數用 mise。登入會在瀏覽器中開啟；用鍵盤的剪貼簿貼上金鑰。</string>
+    <string name="agents_open">開啟</string>
+    <string name="agents_remove">移除</string>
+    <string name="activity_terminal">終端機</string>
+    <string name="permissions_title">權限</string>
+    <string name="permissions_on">已開啟 · %1$s</string>
+    <string name="permissions_off">已關閉 · %1$s</string>
+    <string name="permissions_location">位置</string>
+    <string name="permissions_calendar">日曆</string>
+    <string name="permissions_notifications">通知</string>
 </resources>

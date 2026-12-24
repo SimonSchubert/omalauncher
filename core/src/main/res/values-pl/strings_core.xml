@@ -36,4 +36,27 @@
     <string name="gestures_lock_restricted">jeśli android mówi, że to ustawienie z ograniczonym dostępem: informacje o aplikacji › ⋮ › zezwól na ustawienia z ograniczonym dostępem, a potem ją włącz</string>
     <string name="agents_still_running">%1$s nadal działa: zamknij go, a potem usuń ponownie</string>
     <string name="agents_install">zainstaluj</string>
+    <string name="activity_settings">Ustawienia</string>
+    <!-- The phone folders Linux reaches (PhoneFoldersRow, on top of this screen); Files is the app's name. -->
+    <string name="permissions_folders_title">foldery telefonu</string>
+    <string name="permissions_folders_about">foldery ze zdjęciami, pobranymi plikami i dokumentami dla linuksa: w Plikach, a dla agentów i skryptów przez omalauncher</string>
+    <!-- After permissions_folders_about, on Android 11 and newer; %1$s: where Linux sees the phone's storage, /sdcard. -->
+    <string name="permissions_folders_sdcard">to, co linux zapisze w %1$s/Download lub %1$s/Documents, widzą też inne aplikacje</string>
+    <string name="permissions_folders_add">dodaj folder</string>
+    <string name="permissions_folders_remove">usuń</string>
+    <string name="permissions_folders_cant_keep">android nie pozwolił launcherowi zachować tego folderu</string>
+    <string name="permissions_folders_no_picker">ten telefon nie ma selektora folderów</string>
+    <string name="permissions_restricted_settings">dotknij ⋮ › zezwól na ustawienia z ograniczonym dostępem, potem spróbuj ponownie</string>
+    <!-- Settings › coding agents (ui/AgentsScreen.kt). -->
+    <string name="agents_title">agenci kodujący</string>
+    <string name="agents_intro">Instalowani tak jak w Omarchy, większość przez mise. Logowanie otwiera się w przeglądarce; klucze wklejaj ze schowka klawiatury.</string>
+    <string name="agents_open">otwórz</string>
+    <string name="agents_remove">usuń</string>
+    <string name="activity_terminal">Terminal</string>
+    <string name="permissions_title">uprawnienia</string>
+    <string name="permissions_on">wł. · %1$s</string>
+    <string name="permissions_off">wył. · %1$s</string>
+    <string name="permissions_location">lokalizacja</string>
+    <string name="permissions_calendar">kalendarz</string>
+    <string name="permissions_notifications">powiadomienia</string>
 </resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="agent_welcome">Claude Code나 Codex 같은 코딩 에이전트와 대화하세요. 에이전트는 이 휴대전화의 Linux에서 실행되며, 허용하면 앱도 사용합니다.</string>
+    <string name="agent_start_hint">Linux는 약 1 GB를 다운로드하므로 Wi-Fi를 권장하며, 3 GB의 공간을 차지합니다. 백그라운드에서 10~20분 동안 설치됩니다.</string>
+    <string name="agent_location_uses">대략적인 위치 · omaracle location을 사용하는 에이전트</string>
+    <string name="agent_calendar_uses">내 일정, 읽기 전용 · omaracle calendar를 사용하는 에이전트</string>
+    <string name="agent_notifications_uses">실행 중인 Linux, 에이전트가 보내는 알림</string>
+    <string name="agent_screen">화면 제어</string>
+    <string name="agent_screen_uses">접근성 서비스 · Linux의 에이전트가 화면을 읽고 스크린샷을 찍으며, 허용한 앱에서 탭하고 입력합니다 · 음성 버블이 다른 앱 위에 표시됩니다</string>
+    <string name="screen_agent_description">Omaracle Linux의 코딩 에이전트가 화면을 읽고 스크린샷을 찍으며, 허용한 앱에서 탭하고 입력할 수 있게 하고, 대화 중에는 Omaracle 음성 버블을 다른 앱 위에 표시합니다. 끄면 허용한 앱 목록이 지워집니다.</string>
+    <string name="voice_home_bubble">다른 앱 위 버블</string>
+    <string name="voice_screen_why">Android에서 에이전트가 화면을 보려면 접근성 서비스가 필요합니다. 열리는 목록에서 Omaracle의 서비스를 사용 설정하세요. 그러면 에이전트가 화면을 읽고, 허용한 앱에서만 탭하고 입력합니다</string>
+    <string name="linux_stage_packages">에이전트용 도구 설치</string>
+    <string name="linux_progress_background">이 화면을 닫아도 됩니다. 설정은 백그라운드에서 계속됩니다.</string>
+    <string name="linux_stop_body">Linux 앱, 터미널, 코딩 에이전트가 닫히고 진행 중이던 작업이 종료됩니다. 삭제되는 것은 없습니다.</string>
+    <string name="linux_remove_body">Linux 앱, 코딩 에이전트, 패키지, 그리고 Downloads 등 /root의 모든 항목이 삭제됩니다.</string>
+    <string name="permissions_folders_about">Linux에서 사용할 사진, 다운로드, 문서 폴더입니다. 에이전트와 스크립트는 omaracle 명령으로 사용합니다</string>
+    <string name="permissions_folders_cant_keep">Android에서 허용하지 않아 이 폴더를 추가하지 못했습니다</string>
+</resources>

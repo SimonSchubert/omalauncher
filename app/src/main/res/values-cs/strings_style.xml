@@ -145,10 +145,6 @@
     <string name="gestures_until_fixed">%1$s, dokud se to neopraví: %2$s</string>
     <string name="gestures_keybar_until_fixed">lišta kláves terminálu je původní, dokud se to neopraví: %1$s</string>
     <string name="gestures_strip_until_fixed">lišta nedávných aplikací je původní, dokud se to neopraví: %1$s</string>
-    <string name="agents_title">programovací agenti</string>
-    <string name="agents_intro">Instalují se stejně jako v Omarchy, většinou přes mise. Přihlášení se otevře v prohlížeči; klíče vložíte ze schránky klávesnice.</string>
-    <string name="agents_open">otevřít</string>
-    <string name="agents_remove">odebrat</string>
     <string name="style_parallax">paralaxa tapety</string>
     <string name="gestures_store">další panely v obchodě</string>
     <string name="style_app_animation">animace otevření aplikace</string>

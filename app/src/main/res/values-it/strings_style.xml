@@ -152,10 +152,6 @@
     <string name="gestures_keybar_until_fixed">la barra dei tasti del terminale resta quella originale finché non viene corretta: %1$s</string>
     <string name="gestures_strip_until_fixed">la barra app recenti resta quella originale finché non viene corretta: %1$s</string>
 
-    <string name="agents_title">agenti di programmazione</string>
-    <string name="agents_intro">Installati come fa Omarchy, quasi tutti con mise. Gli accessi si aprono nel browser; incolla le chiavi con gli appunti della tastiera.</string>
-    <string name="agents_open">apri</string>
-    <string name="agents_remove">rimuovi</string>
     <string name="style_parallax">parallasse sfondo</string>
     <string name="gestures_store">altri pannelli nello store</string>
     <string name="style_app_animation">animazione apertura app</string>

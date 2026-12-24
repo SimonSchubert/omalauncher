@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="agent_welcome">Beszélgess egy kódolóügynökkel, például a Claude Code-dal vagy a Codexszel. Linuxban fut ezen a telefonon, és ha engeded, használja az alkalmazásaidat.</string>
+    <string name="agent_start_hint">A Linux körülbelül 1 GB-ot tölt le, ezért a Wi-Fi a legjobb, és 3 GB helyet foglal. A háttérben települ 10–20 perc alatt.</string>
+    <string name="agent_location_uses">hozzávetőleges · ügynököknek az omaracle location paranccsal</string>
+    <string name="agent_calendar_uses">az események, csak olvasásra · ügynököknek az omaracle calendar paranccsal</string>
+    <string name="agent_notifications_uses">a linux, amíg fut, és az ügynökök üzenetei</string>
+    <string name="agent_screen">képernyő vezérlése</string>
+    <string name="agent_screen_uses">kisegítő szolgáltatás · a linuxos ügynökök olvassák a képernyőt, képernyőképet készítenek, és koppintanak, gépelnek az engedélyezett alkalmazásokban · a hang buboréka a többi alkalmazás fölött jelenik meg</string>
+    <string name="screen_agent_description">Az Omaracle Linuxában futó kódolóügynökök olvashatják a képernyőt, képernyőképet készíthetnek, és koppinthatnak, gépelhetnek egy alkalmazásban, miután engedélyezted, és beszélgetés közben az Omaracle hangbuboréka a többi alkalmazás fölött jelenik meg. Kikapcsoláskor elfelejti az engedélyezett alkalmazásokat.</string>
+    <string name="voice_home_bubble">buborék más alkalmazások fölött</string>
+    <string name="voice_screen_why">az android csak kisegítő szolgáltatáson keresztül engedi, hogy egy ügynök lássa a képernyőt. kapcsold be az omaracle szolgáltatását a megnyíló listában: az ügynök ezután olvassa a képernyőt, és csak az engedélyezett alkalmazásokban koppint és gépel</string>
+    <string name="linux_stage_packages">az ügynökök eszközeinek telepítése</string>
+    <string name="linux_progress_background">Ezt bezárhatod; a telepítés a háttérben folytatódik.</string>
+    <string name="linux_stop_body">Bezárja a linuxos alkalmazásokat, terminálokat és kódolóügynököket, és megszakítja, amit éppen csináltak. Semmi sem törlődik.</string>
+    <string name="linux_remove_body">Törli a linuxos alkalmazásokat, a kódolóügynököket, a csomagokat és mindent a /root mappából, például a letöltéseket.</string>
+    <string name="permissions_folders_about">fotókat, letöltéseket és dokumentumokat tartalmazó mappák a linux számára: az ügynökök és szkriptek az omaracle paranccsal érik el őket</string>
+    <string name="permissions_folders_cant_keep">az android nem engedte, hogy az omaracle megtartsa ezt a mappát</string>
+</resources>

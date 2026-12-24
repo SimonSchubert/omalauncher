@@ -141,10 +141,6 @@
     <string name="gestures_until_fixed">%1$s tot het is opgelost: %2$s</string>
     <string name="gestures_keybar_until_fixed">de terminal-toetsenbalk is de standaard tot het is opgelost: %1$s</string>
     <string name="gestures_strip_until_fixed">de app-balk is de standaard tot het is opgelost: %1$s</string>
-    <string name="agents_title">codeeragents</string>
-    <string name="agents_intro">Geïnstalleerd zoals Omarchy het doet, de meeste met mise. Inloggen gaat in je browser; plak sleutels via het klembord van het toetsenbord.</string>
-    <string name="agents_open">openen</string>
-    <string name="agents_remove">verwijderen</string>
     <string name="style_parallax">parallax van achtergrond</string>
     <string name="gestures_store">meer panelen in de winkel</string>
     <string name="style_app_animation">animatie bij openen van apps</string>

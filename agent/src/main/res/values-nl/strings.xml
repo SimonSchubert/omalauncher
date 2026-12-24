@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="agent_welcome">Praat met een codeeragent, zoals Claude Code of Codex. Die draait in Linux op deze telefoon en gebruikt je apps als je dat toestaat.</string>
+    <string name="agent_start_hint">Linux downloadt ongeveer 1 GB, dus wifi is het beste, en neemt 3 GB ruimte in. Het installeert op de achtergrond in 10 tot 20 minuten.</string>
+    <string name="agent_location_uses">bij benadering · agents met omaracle location</string>
+    <string name="agent_calendar_uses">je afspraken, alleen lezen · agents met omaracle calendar</string>
+    <string name="agent_notifications_uses">linux zolang het draait, en berichten van agents</string>
+    <string name="agent_screen">schermbediening</string>
+    <string name="agent_screen_uses">een toegankelijkheidsservice · agents in linux lezen het scherm, maken screenshots en tikken en typen in apps die je toestaat · de spraakbubbel verschijnt boven andere apps</string>
+    <string name="screen_agent_description">Laat de codeeragents in de Linux van Omaracle lezen wat er op het scherm staat en screenshots maken, en tikken en typen in een app zodra je die toestaat, en toont de spraakbubbel van Omaracle boven andere apps tijdens een gesprek. Als je dit uitzet, worden de apps die je hebt toegestaan vergeten.</string>
+    <string name="voice_home_bubble">bubbel boven andere apps</string>
+    <string name="voice_screen_why">android laat een agent het scherm alleen zien via een toegankelijkheidsservice. zet die van omaracle aan in de lijst die opent: de agent leest dan het scherm, en tikt en typt alleen in apps die je toestaat</string>
+    <string name="linux_stage_packages">de hulpmiddelen voor agents installeren</string>
+    <string name="linux_progress_background">Je kunt dit sluiten; de installatie gaat op de achtergrond door.</string>
+    <string name="linux_stop_body">Sluit Linux-apps, terminals en codeeragents en beëindigt waar ze mee bezig waren. Er wordt niets verwijderd.</string>
+    <string name="linux_remove_body">Verwijdert Linux-apps, codeeragents, pakketten en alles in /root, zoals Downloads.</string>
+    <string name="permissions_folders_about">mappen met je foto\'s, downloads en documenten voor linux: agents en scripts bereiken ze via omaracle</string>
+    <string name="permissions_folders_cant_keep">android liet omaracle die map niet houden</string>
+</resources>

@@ -107,7 +107,7 @@ private fun SettingsPage(
                 LinuxScreen(runtime, onDismiss = close)
             } else {
                 AgentsScreen(
-                    runtime,
+                    runtime.agents,
                     onDismiss = close,
                     onOpen = { agent ->
                         close()

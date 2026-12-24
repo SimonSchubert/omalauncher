@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="agent_welcome">تحدّث مع وكيل برمجة، مثل Claude Code أو Codex. يعمل في Linux على هذا الهاتف، ويستخدم تطبيقاتك عندما تسمح له.</string>
+    <string name="agent_start_hint">ينزّل Linux نحو 1 GB، فالأفضل استخدام Wi-Fi، ويشغل 3 GB من المساحة. يُثبَّت في الخلفية خلال 10 إلى 20 دقيقة.</string>
+    <string name="agent_location_uses">تقريبي · الوكلاء عبر omaracle location</string>
+    <string name="agent_calendar_uses">أحداثك، للقراءة فقط · الوكلاء عبر omaracle calendar</string>
+    <string name="agent_notifications_uses">نظام linux أثناء عمله، وما يخبرك به الوكلاء</string>
+    <string name="agent_screen">التحكم بالشاشة</string>
+    <string name="agent_screen_uses">خدمة إمكانية الوصول · يقرأ الوكلاء في linux الشاشة ويلتقطون صورا لها، وينقرون ويكتبون في التطبيقات التي تسمح بها · تظهر فقاعة الصوت فوق التطبيقات الأخرى</string>
+    <string name="screen_agent_description">تتيح لوكلاء البرمجة في نظام Linux داخل Omaracle قراءة ما على الشاشة والتقاط صور لها، والنقر والكتابة في أي تطبيق بعد أن تسمح به، وتُظهر فقاعة صوت Omaracle فوق التطبيقات الأخرى أثناء المحادثة. إيقافها يلغي السماح لكل التطبيقات التي سمحت بها.</string>
+    <string name="voice_home_bubble">فقاعة فوق التطبيقات الأخرى</string>
+    <string name="voice_screen_why">لا يسمح android للوكيل برؤية الشاشة إلا عبر خدمة إمكانية الوصول. فعّل خدمة omaracle في القائمة التي تُفتح: عندها يقرأ الوكيل الشاشة، وينقر ويكتب فقط في التطبيقات التي تسمح بها</string>
+    <string name="linux_stage_packages">تثبيت الأدوات التي يحتاجها الوكلاء</string>
+    <string name="linux_progress_background">يمكنك مغادرة هذه الشاشة؛ يستمر الإعداد في الخلفية.</string>
+    <string name="linux_stop_body">يغلق تطبيقات Linux والطرفيات ووكلاء البرمجة، وينهي ما كانت تفعله. لا يُحذف شيء.</string>
+    <string name="linux_remove_body">يحذف تطبيقات Linux ووكلاء البرمجة والحزم وكل ما في ⁨/root⁩، مثل Downloads.</string>
+    <string name="permissions_folders_about">مجلدات صورك وتنزيلاتك ومستنداتك التي يصل إليها linux: للوكلاء والنصوص البرمجية عبر omaracle</string>
+    <string name="permissions_folders_cant_keep">لم يسمح android لـ omaracle بالاحتفاظ بهذا المجلد</string>
+</resources>

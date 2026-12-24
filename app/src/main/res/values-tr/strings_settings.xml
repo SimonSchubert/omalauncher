@@ -34,27 +34,14 @@
     <string name="settings_permissions">izinler</string>
     <string name="settings_permissions_subtitle">mikrofon, konum, dosyalar, …</string>
 
-    <string name="permissions_title">izinler</string>
-    <string name="permissions_folders_title">telefon klasörleri</string>
-    <string name="permissions_folders_about">linux için fotoğraf, indirme ve belge klasörlerin: Dosyalar’da, ajanlar ve betikler için omalauncher üzerinden</string>
-    <string name="permissions_folders_sdcard">linux’un %1$s/Download ya da %1$s/Documents içine kaydettiklerini diğer uygulamalar da görür</string>
-    <string name="permissions_folders_add">klasör ekle</string>
-    <string name="permissions_folders_remove">kaldır</string>
-    <string name="permissions_folders_cant_keep">android, başlatıcının bu klasörü tutmasına izin vermedi</string>
-    <string name="permissions_folders_no_picker">bu telefonda klasör seçici yok</string>
     <string name="permissions_note">widget’lar ve ajanlar burada açık olan her şeyi kullanabilir. anahtarlar android’de: açmak izin ister, kapatmak android’in ilgili ayarlarını açar</string>
-    <string name="permissions_on">açık · %1$s</string>
-    <string name="permissions_off">kapalı · %1$s</string>
     <string name="permissions_mic_uses">giriş çubuğunun mikrofonu, Ses, dinleyen widget’lar</string>
-    <string name="permissions_location">konum</string>
     <string name="permissions_location_uses">yaklaşık · hava durumu gibi widget’lar, ekrandayken · omalauncher location ile ajanlar</string>
-    <string name="permissions_calendar">takvim</string>
     <string name="permissions_calendar_uses">etkinliklerin, salt okunur · takvim widget’ları · omalauncher calendar ile ajanlar</string>
     <string name="permissions_call_log">arama geçmişi</string>
     <string name="permissions_call_log_uses">aramaların ve kaydırdıklarını silmek · telefon uygulamaları</string>
     <string name="permissions_sms">SMS</string>
     <string name="permissions_sms_uses">SMS’lerin ve yazdıklarını göndermek · mesaj uygulamaları ve widget’ları</string>
-    <string name="permissions_restricted_settings">⋮ › kısıtlanmış ayarlara izin ver’e dokun, sonra tekrar dene</string>
     <string name="permissions_contacts">kişiler</string>
     <string name="permissions_contacts_uses">adlar ve numaralar, salt okunur · telefon uygulamaları</string>
     <string name="permissions_phone">telefon aramaları</string>
@@ -63,7 +50,6 @@
     <string name="permissions_kept_calls_uses">whatsapp, messenger ve arama geçmişi yoksa telefonun aramaları, bildirimlerinden · yalnızca telefonda · kapatmak onları siler</string>
     <string name="permissions_bluetooth">bluetooth</string>
     <string name="permissions_bluetooth_uses">AirPods pil durumu ve ayarları · AirPods widget’ları · omalauncher airpods ile ajanlar</string>
-    <string name="permissions_notifications">bildirimler</string>
     <string name="permissions_notifications_uses">çalışırken linux, sana bildirim gönderen widget’lar</string>
     <string name="permissions_notification_access">bildirim erişimi</string>
     <string name="permissions_notification_access_uses">widget’lar için bildirim noktaları, çalan içerik ve rahatsız etmeyin</string>

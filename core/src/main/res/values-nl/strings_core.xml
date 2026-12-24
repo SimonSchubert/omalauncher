@@ -30,4 +30,24 @@
     <string name="gestures_lock_restricted">als android zegt dat het een beperkte instelling is: app-info › ⋮ › beperkte instellingen toestaan, en zet hem dan aan</string>
     <string name="agents_still_running">%1$s draait nog: sluit het en verwijder het dan opnieuw</string>
     <string name="agents_install">installeren</string>
+    <string name="activity_settings">Instellingen</string>
+    <string name="permissions_folders_title">telefoonmappen</string>
+    <string name="permissions_folders_about">mappen met je foto\'s, downloads en documenten voor linux: in Bestanden, en voor agents en scripts via omalauncher</string>
+    <string name="permissions_folders_sdcard">wat linux opslaat in %1$s/Download of %1$s/Documents, zien andere apps ook</string>
+    <string name="permissions_folders_add">map toevoegen</string>
+    <string name="permissions_folders_remove">weghalen</string>
+    <string name="permissions_folders_cant_keep">android liet de launcher die map niet houden</string>
+    <string name="permissions_folders_no_picker">deze telefoon heeft geen mappenkiezer</string>
+    <string name="permissions_restricted_settings">tik op ⋮ › beperkte instellingen toestaan en probeer het opnieuw</string>
+    <string name="agents_title">codeeragents</string>
+    <string name="agents_intro">Geïnstalleerd zoals Omarchy het doet, de meeste met mise. Inloggen gaat in je browser; plak sleutels via het klembord van het toetsenbord.</string>
+    <string name="agents_open">openen</string>
+    <string name="agents_remove">verwijderen</string>
+    <string name="activity_terminal">Terminal</string>
+    <string name="permissions_title">toestemmingen</string>
+    <string name="permissions_on">aan · %1$s</string>
+    <string name="permissions_off">uit · %1$s</string>
+    <string name="permissions_location">locatie</string>
+    <string name="permissions_calendar">agenda</string>
+    <string name="permissions_notifications">meldingen</string>
 </resources>

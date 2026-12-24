@@ -34,6 +34,23 @@ import dev.omalauncher.theme.LauncherStyle
 
 enum class Latch { Off, Once, Locked }
 
+interface ImageSource {
+    fun launch()
+}
+
+interface WindowKeys {
+    val focused: Boolean
+
+    fun key(
+        code: Int,
+        pressed: Boolean,
+    )
+
+    fun typeCodePoint(cp: Int)
+
+    fun insertText(text: String)
+}
+
 class StickyModifier(
     val code: Int,
 ) {
@@ -41,7 +58,7 @@ class StickyModifier(
 }
 
 class KeyboardBridge(
-    private val wm: WindowManager,
+    private val windows: WindowKeys?,
     private val images: GuestImages,
 ) {
     var onShortcut: (Int) -> Boolean = { false }
@@ -71,7 +88,7 @@ class KeyboardBridge(
         // Back and a gamepad's buttons: B is Back once nothing takes it, the way out of a window or a terminal tile.
         if (event.keyCode in volumeKeys || event.keyCode == KeyEvent.KEYCODE_BACK || KeyEvent.isGamepadButton(event.keyCode)) return false
         val code = Keys.evdev(event) ?: event.scanCode.takeIf { it > 0 } ?: return false
-        if (wm.focused == null && target == null) return false
+        if (windows?.focused != true && target == null) return false
         if (!Keys.isModifier(code)) {
             holdImplied(event.metaState)
         } else if (event.action == KeyEvent.ACTION_DOWN) {
@@ -115,7 +132,7 @@ class KeyboardBridge(
         for (cp in text.codePoints().toArray()) {
             val mapped = if (cp <= 0xffff) KeyNames.forChar(cp.toChar()) else null
             if (mapped == null) {
-                if (!Character.isISOControl(cp)) target?.typeCodePoint(cp) ?: wm.server.postInput { typeCodePoint(cp) }
+                if (!Character.isISOControl(cp)) target?.typeCodePoint(cp) ?: windows?.typeCodePoint(cp)
                 continue
             }
             val (code, shift) = mapped
@@ -145,14 +162,14 @@ class KeyboardBridge(
             val text = paths.joinToString(" ")
             main.post {
                 target?.paste(text) ?: run {
-                    wm.server.insertText(text)
+                    windows?.insertText(text)
                     tap(Keys.KEY_INSERT, Keys.KEY_LEFTSHIFT)
                 }
             }
         }
     }
 
-    var imagePicker: ImagePicker? = null
+    var imagePicker: ImageSource? = null
 
     fun pickImages() {
         imagePicker?.launch()
@@ -238,7 +255,7 @@ class KeyboardBridge(
             down -= code
             implied -= code
         }
-        target?.key(code, pressed) ?: wm.server.postInput { key(code, pressed) }
+        target?.key(code, pressed) ?: windows?.key(code, pressed)
     }
 
     fun composing(text: CharSequence) {

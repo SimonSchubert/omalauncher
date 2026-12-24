@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="agent_welcome">Converse com um agente de programação, como o Claude Code ou o Codex. Ele roda no Linux neste celular e usa seus apps quando você permite.</string>
+    <string name="agent_start_hint">O Linux baixa cerca de 1 GB, então é melhor usar Wi-Fi, e ocupa 3 GB de espaço. A instalação leva de 10 a 20 minutos em segundo plano.</string>
+    <string name="agent_location_uses">aproximada · agentes com omaracle location</string>
+    <string name="agent_calendar_uses">seus eventos, só leitura · agentes com omaracle calendar</string>
+    <string name="agent_notifications_uses">o linux enquanto roda e os avisos dos agentes</string>
+    <string name="agent_screen">controle da tela</string>
+    <string name="agent_screen_uses">um serviço de acessibilidade · agentes no linux leem a tela, fazem capturas e tocam e digitam nos apps que você permitir · a bolha de voz aparece sobre outros apps</string>
+    <string name="screen_agent_description">Permite que os agentes de programação no Linux do Omaracle leiam a tela, façam capturas e toquem e digitem em um app depois que você permitir, e mostra a bolha de voz do Omaracle sobre outros apps durante uma conversa. Ao desativar, os apps permitidos são esquecidos.</string>
+    <string name="voice_home_bubble">bolha sobre outros apps</string>
+    <string name="voice_screen_why">o android só deixa um agente ver a tela por um serviço de acessibilidade. ative o do omaracle na lista que abrir: o agente então lê a tela, e toca e digita só nos apps que você permitir</string>
+    <string name="linux_stage_packages">instalar as ferramentas dos agentes</string>
+    <string name="linux_progress_background">Pode fechar isto; a instalação continua em segundo plano.</string>
+    <string name="linux_stop_body">Fecha os apps Linux, terminais e agentes de programação, e encerra o que estavam fazendo. Nada é excluído.</string>
+    <string name="linux_remove_body">Exclui os apps Linux, agentes de programação, pacotes e tudo em /root, como Downloads.</string>
+    <string name="permissions_folders_about">pastas com suas fotos, downloads e documentos para o linux: agentes e scripts acessam pelo omaracle</string>
+    <string name="permissions_folders_cant_keep">o android não deixou o omaracle manter essa pasta</string>
+</resources>

@@ -30,4 +30,24 @@
     <string name="gestures_lock_restricted">หาก android แจ้งว่าเป็นการตั้งค่าที่จำกัด: ข้อมูลแอป › ⋮ › อนุญาตการตั้งค่าที่จำกัด แล้วเปิดใช้</string>
     <string name="agents_still_running">%1$s ยังทำงานอยู่: ปิดก่อน แล้วนำออกอีกครั้ง</string>
     <string name="agents_install">ติดตั้ง</string>
+    <string name="activity_settings">การตั้งค่า</string>
+    <string name="permissions_folders_title">โฟลเดอร์ในโทรศัพท์</string>
+    <string name="permissions_folders_about">โฟลเดอร์รูปภาพ ดาวน์โหลด และเอกสารของคุณสำหรับ linux: ใช้ได้ในไฟล์ และเอเจนต์กับสคริปต์ใช้ได้ผ่าน omalauncher</string>
+    <string name="permissions_folders_sdcard">สิ่งที่ linux บันทึกใน %1$s/Download หรือ %1$s/Documents แอปอื่นจะเห็นด้วย</string>
+    <string name="permissions_folders_add">เพิ่มโฟลเดอร์</string>
+    <string name="permissions_folders_remove">นำออก</string>
+    <string name="permissions_folders_cant_keep">android ไม่ยอมให้ลอนเชอร์เก็บสิทธิ์เข้าถึงโฟลเดอร์นั้น</string>
+    <string name="permissions_folders_no_picker">โทรศัพท์เครื่องนี้ไม่มีตัวเลือกโฟลเดอร์</string>
+    <string name="permissions_restricted_settings">แตะ ⋮ › อนุญาตการตั้งค่าที่จำกัด แล้วลองอีกครั้ง</string>
+    <string name="agents_title">เอเจนต์เขียนโค้ด</string>
+    <string name="agents_intro">ติดตั้งแบบเดียวกับ Omarchy ส่วนใหญ่ใช้ mise การเข้าสู่ระบบจะเปิดในเบราว์เซอร์ วางคีย์ได้ด้วยคลิปบอร์ดของแป้นพิมพ์</string>
+    <string name="agents_open">เปิด</string>
+    <string name="agents_remove">นำออก</string>
+    <string name="activity_terminal">เทอร์มินัล</string>
+    <string name="permissions_title">สิทธิ์</string>
+    <string name="permissions_on">เปิด · %1$s</string>
+    <string name="permissions_off">ปิด · %1$s</string>
+    <string name="permissions_location">ตำแหน่ง</string>
+    <string name="permissions_calendar">ปฏิทิน</string>
+    <string name="permissions_notifications">การแจ้งเตือน</string>
 </resources>

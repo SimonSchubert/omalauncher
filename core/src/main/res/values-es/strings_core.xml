@@ -30,4 +30,24 @@
     <string name="gestures_lock_restricted">si android dice que es un ajuste restringido: info de la app › ⋮ › permitir ajustes restringidos, y luego actívalo</string>
     <string name="agents_still_running">%1$s sigue abierto: ciérralo y vuelve a desinstalarlo</string>
     <string name="agents_install">instalar</string>
+    <string name="activity_settings">Configuración</string>
+    <string name="permissions_folders_title">carpetas del teléfono</string>
+    <string name="permissions_folders_about">carpetas con tus fotos, descargas y documentos para linux: en Archivos, y para agentes y scripts mediante omalauncher</string>
+    <string name="permissions_folders_sdcard">lo que linux guarda en %1$s/Download o %1$s/Documents también lo ven otras apps</string>
+    <string name="permissions_folders_add">agregar carpeta</string>
+    <string name="permissions_folders_remove">quitar</string>
+    <string name="permissions_folders_cant_keep">android no dejó que el launcher conservara esa carpeta</string>
+    <string name="permissions_folders_no_picker">este teléfono no tiene selector de carpetas</string>
+    <string name="permissions_restricted_settings">toca ⋮ › permitir ajustes restringidos y vuelve a intentarlo</string>
+    <string name="agents_title">agentes de programación</string>
+    <string name="agents_intro">Se instalan como en Omarchy, la mayoría con mise. Los inicios de sesión se abren en tu navegador; pega las claves con el portapapeles del teclado.</string>
+    <string name="agents_open">abrir</string>
+    <string name="agents_remove">desinstalar</string>
+    <string name="activity_terminal">Terminal</string>
+    <string name="permissions_title">permisos</string>
+    <string name="permissions_on">activado · %1$s</string>
+    <string name="permissions_off">desactivado · %1$s</string>
+    <string name="permissions_location">ubicación</string>
+    <string name="permissions_calendar">calendario</string>
+    <string name="permissions_notifications">notificaciones</string>
 </resources>

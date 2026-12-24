@@ -491,7 +491,7 @@ fun VoiceScreen(
 
         viewing?.let { path -> ImageViewer(path, viewed) { viewing = null } }
         if (tuning) {
-            VoiceSettings(session, speaker) {
+            VoiceSettings(host) {
                 tuning = false
                 speaker.stop()
             }

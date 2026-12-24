@@ -30,4 +30,24 @@
     <string name="gestures_lock_restricted">si android dit que c’est un paramètre restreint : infos de l’appli › ⋮ › autoriser les paramètres restreints, puis active-le</string>
     <string name="agents_still_running">%1$s tourne encore : ferme-le, puis désinstalle-le à nouveau</string>
     <string name="agents_install">installer</string>
+    <string name="activity_settings">Paramètres</string>
+    <string name="permissions_folders_title">dossiers du téléphone</string>
+    <string name="permissions_folders_about">les dossiers de tes photos, téléchargements et documents pour linux : dans Fichiers, et pour les agents et scripts via omalauncher</string>
+    <string name="permissions_folders_sdcard">ce que linux enregistre dans %1$s/Download ou %1$s/Documents, les autres applis le voient aussi</string>
+    <string name="permissions_folders_add">ajouter un dossier</string>
+    <string name="permissions_folders_remove">retirer</string>
+    <string name="permissions_folders_cant_keep">android n’a pas laissé le launcher garder ce dossier</string>
+    <string name="permissions_folders_no_picker">ce téléphone n’a pas de sélecteur de dossier</string>
+    <string name="permissions_restricted_settings">touche ⋮ › autoriser les paramètres restreints, puis réessaie</string>
+    <string name="agents_title">agents de code</string>
+    <string name="agents_intro">Installés comme le fait Omarchy, la plupart avec mise. Les connexions s’ouvrent dans ton navigateur ; colle les clés avec le presse-papiers du clavier.</string>
+    <string name="agents_open">ouvrir</string>
+    <string name="agents_remove">désinstaller</string>
+    <string name="activity_terminal">Terminal</string>
+    <string name="permissions_title">autorisations</string>
+    <string name="permissions_on">activé · %1$s</string>
+    <string name="permissions_off">désactivé · %1$s</string>
+    <string name="permissions_location">position</string>
+    <string name="permissions_calendar">agenda</string>
+    <string name="permissions_notifications">notifications</string>
 </resources>

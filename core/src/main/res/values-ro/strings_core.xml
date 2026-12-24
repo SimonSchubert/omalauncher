@@ -30,4 +30,24 @@
     <string name="gestures_lock_restricted">dacă android spune că e o setare restricționată: informații despre aplicație › ⋮ › permite setările restricționate, apoi activeaz-o</string>
     <string name="agents_still_running">%1$s încă rulează: închide-l, apoi elimină-l din nou</string>
     <string name="agents_install">instalează</string>
+    <string name="activity_settings">Setări</string>
+    <string name="permissions_folders_title">dosare din telefon</string>
+    <string name="permissions_folders_about">dosare cu fotografii, descărcări și documente pentru linux: în Fișiere, iar pentru agenți și scripturi prin omalauncher</string>
+    <string name="permissions_folders_sdcard">ce salvează linux în %1$s/Download sau %1$s/Documents văd și celelalte aplicații</string>
+    <string name="permissions_folders_add">adaugă un dosar</string>
+    <string name="permissions_folders_remove">elimină</string>
+    <string name="permissions_folders_cant_keep">android nu a lăsat launcherul să păstreze dosarul</string>
+    <string name="permissions_folders_no_picker">telefonul nu are un selector de dosare</string>
+    <string name="permissions_restricted_settings">atinge ⋮ › permite setările restricționate, apoi încearcă din nou</string>
+    <string name="agents_title">agenți de programare</string>
+    <string name="agents_intro">Se instalează la fel ca în Omarchy, majoritatea cu mise. Conectările se deschid în browser; inserează cheile din clipboardul tastaturii.</string>
+    <string name="agents_open">deschide</string>
+    <string name="agents_remove">elimină</string>
+    <string name="activity_terminal">Terminal</string>
+    <string name="permissions_title">permisiuni</string>
+    <string name="permissions_on">activat · %1$s</string>
+    <string name="permissions_off">dezactivat · %1$s</string>
+    <string name="permissions_location">locație</string>
+    <string name="permissions_calendar">calendar</string>
+    <string name="permissions_notifications">notificări</string>
 </resources>

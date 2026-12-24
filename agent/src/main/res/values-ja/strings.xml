@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="agent_welcome">Claude Code や Codex などのコーディングエージェントと話せます。エージェントはこのスマートフォンの Linux で動き、許可するとアプリも操作します。</string>
+    <string name="agent_start_hint">Linux は約 1 GB をダウンロードするため Wi-Fi がおすすめです。空き容量は 3 GB 必要です。インストールはバックグラウンドで進み、10〜20 分ほどかかります。</string>
+    <string name="agent_location_uses">おおよその位置情報 · omaracle location を使うエージェント</string>
+    <string name="agent_calendar_uses">予定（読み取りのみ） · omaracle calendar を使うエージェント</string>
+    <string name="agent_notifications_uses">実行中の linux、エージェントからのお知らせ</string>
+    <string name="agent_screen">画面の操作</string>
+    <string name="agent_screen_uses">ユーザー補助サービス · Linux のエージェントが画面を読み取り、スクリーンショットを撮り、許可したアプリでタップや入力をします · 音声バブルがほかのアプリの上に表示されます</string>
+    <string name="screen_agent_description">Omaracle の Linux 内のコーディングエージェントが画面を読み取り、スクリーンショットを撮り、許可したアプリでタップや入力をできるようにし、会話中は Omaracle の音声バブルをほかのアプリの上に表示します。オフにすると、許可したアプリの一覧は消去されます。</string>
+    <string name="voice_home_bubble">ほかのアプリの上にバブル</string>
+    <string name="voice_screen_why">android ではエージェントが画面を見るにはユーザー補助サービスが必要です。開いた一覧で omaracle のサービスをオンにしてください。エージェントは画面を読み取り、許可したアプリでのみタップや入力をします。</string>
+    <string name="linux_stage_packages">エージェントに必要なツールをインストール</string>
+    <string name="linux_progress_background">この画面を閉じてもかまいません。セットアップはバックグラウンドで続きます。</string>
+    <string name="linux_stop_body">Linux アプリ、ターミナル、コーディングエージェントを閉じ、実行中の処理を終了します。何も削除されません。</string>
+    <string name="linux_remove_body">Linux アプリ、コーディングエージェント、パッケージのほか、Downloads など /root 内のすべてが削除されます。</string>
+    <string name="permissions_folders_about">写真、ダウンロード、ドキュメントなどのフォルダを linux で使えるようにします。エージェントやスクリプトからは omaracle コマンドで使えます</string>
+    <string name="permissions_folders_cant_keep">android の制限により、このフォルダは追加できませんでした</string>
+</resources>

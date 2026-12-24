@@ -36,4 +36,27 @@
     <string name="gestures_lock_restricted">اگر android گفت تنظیم محدودشده است: اطلاعات برنامه › ⋮ › اجازه دادن به تنظیمات محدودشده، سپس روشنش کنید</string>
     <string name="agents_still_running">⁨%1$s⁩ هنوز در حال اجراست: آن را ببندید و دوباره حذفش کنید</string>
     <string name="agents_install">نصب</string>
+    <string name="activity_settings">تنظیمات</string>
+    <!-- The phone folders Linux reaches (PhoneFoldersRow, on top of this screen); Files is the app's name. -->
+    <string name="permissions_folders_title">پوشه‌های تلفن</string>
+    <string name="permissions_folders_about">پوشه‌های عکس‌ها، بارگیری‌ها و سندهای شما برای linux: در «فایل‌ها»، و برای عامل‌ها و اسکریپت‌ها از راه omalauncher</string>
+    <!-- After permissions_folders_about, on Android 11 and newer; %1$s: where Linux sees the phone's storage, /sdcard. -->
+    <string name="permissions_folders_sdcard">هرچه linux در ⁨%1$s/Download⁩ یا ⁨%1$s/Documents⁩ ذخیره کند، برنامه‌های دیگر هم می‌بینند</string>
+    <string name="permissions_folders_add">افزودن پوشه</string>
+    <string name="permissions_folders_remove">برداشتن</string>
+    <string name="permissions_folders_cant_keep">لانچر نتوانست این پوشه را نگه دارد: android اجازه نداد</string>
+    <string name="permissions_folders_no_picker">این تلفن انتخابگر پوشه ندارد</string>
+    <string name="permissions_restricted_settings">روی ⋮ › «اجازه دادن به تنظیمات محدودشده» بزنید و دوباره تلاش کنید</string>
+    <!-- Settings › coding agents (ui/AgentsScreen.kt). -->
+    <string name="agents_title">عامل‌های برنامه‌نویسی</string>
+    <string name="agents_intro">به روش Omarchy نصب می‌شوند، بیشترشان با mise. ورود به حساب در مرورگرتان باز می‌شود؛ کلیدها را با بریده‌دان صفحه‌کلید جای‌گذاری کنید.</string>
+    <string name="agents_open">باز کردن</string>
+    <string name="agents_remove">حذف</string>
+    <string name="activity_terminal">ترمینال</string>
+    <string name="permissions_title">مجوزها</string>
+    <string name="permissions_on">روشن · ⁨%1$s⁩</string>
+    <string name="permissions_off">خاموش · ⁨%1$s⁩</string>
+    <string name="permissions_location">مکان</string>
+    <string name="permissions_calendar">تقویم</string>
+    <string name="permissions_notifications">اعلان‌ها</string>
 </resources>

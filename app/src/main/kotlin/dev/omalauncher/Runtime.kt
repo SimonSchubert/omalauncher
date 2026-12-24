@@ -1,5 +1,8 @@
 package dev.omalauncher
 
+import dev.omalauncher.linux.launcherBinds
+import dev.omalauncher.linux.LAUNCHER_COMMAND
+import dev.omalauncher.ui.WaylandKeys
 import androidx.annotation.MainThread
 import android.app.ActivityManager
 import android.content.ComponentCallbacks
@@ -126,11 +129,11 @@ import dev.omalauncher.theme.LauncherStyle
 class Runtime(
     private val context: Context,
 ) : VoiceHost {
-    val proot = Proot(context)
+    val proot = Proot(context, launcherBinds(context))
     val wm = WindowManager()
     val server = WaylandServer(proot.waylandSocket.path, wm).also { wm.server = it }
     private val guestImages = GuestImages(context, File(proot.tmpDir, "clipboard"), proot::guestPath)
-    val keyboard = KeyboardBridge(wm, guestImages)
+    val keyboard = KeyboardBridge(WaylandKeys(wm), guestImages)
     val terminals = TerminalTiles(this)
     val style = StyleStore(context)
     val terminalFont = TerminalFont(proot, style)
@@ -185,7 +188,7 @@ class Runtime(
 
     private val launcherCommands by lazy { LauncherCommands(steps, { widgets.airpods }, { widgets.surroundings }, { computerLink }, { deviceSync }) }
 
-    private val phoneBridge by lazy { PhoneBridge(context, proot, phoneCommands.all + launcherCommands.all, LauncherCommands.UNLISTED, scope) }
+    private val phoneBridge by lazy { PhoneBridge(context, proot, phoneCommands.all + launcherCommands.all, LauncherCommands.UNLISTED, LAUNCHER_COMMAND, scope) }
 
     /** Computers linked through the Omarchy plugin, over SSH to the guest. */
     val computerLink: ComputerLink by lazy { ComputerLink(context, proot, widgets, themes, scope, { deviceSync.devices.isNotEmpty() }).also { it.onPauseChanged = { deviceSync.pauseChanged() } } }

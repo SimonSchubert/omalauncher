@@ -30,4 +30,24 @@
     <string name="gestures_lock_restricted">pokud android hlásí omezené nastavení: informace o aplikaci › ⋮ › povolit omezená nastavení, pak ji zapněte</string>
     <string name="agents_still_running">%1$s stále běží: zavřete ho a odeberte znovu</string>
     <string name="agents_install">nainstalovat</string>
+    <string name="activity_settings">Nastavení</string>
+    <string name="permissions_folders_title">složky telefonu</string>
+    <string name="permissions_folders_about">složky s vašimi fotkami, staženými soubory a dokumenty pro linux: v Souborech a pro agenty a skripty přes omalauncher</string>
+    <string name="permissions_folders_sdcard">co linux uloží do %1$s/Download nebo %1$s/Documents, uvidí i ostatní aplikace</string>
+    <string name="permissions_folders_add">přidat složku</string>
+    <string name="permissions_folders_remove">odebrat</string>
+    <string name="permissions_folders_cant_keep">android nedovolil launcheru si tuto složku ponechat</string>
+    <string name="permissions_folders_no_picker">tento telefon nemá výběr složek</string>
+    <string name="permissions_restricted_settings">klepněte na ⋮ › povolit omezená nastavení a zkuste to znovu</string>
+    <string name="agents_title">programovací agenti</string>
+    <string name="agents_intro">Instalují se stejně jako v Omarchy, většinou přes mise. Přihlášení se otevře v prohlížeči; klíče vložíte ze schránky klávesnice.</string>
+    <string name="agents_open">otevřít</string>
+    <string name="agents_remove">odebrat</string>
+    <string name="activity_terminal">Terminál</string>
+    <string name="permissions_title">oprávnění</string>
+    <string name="permissions_on">zapnuto · %1$s</string>
+    <string name="permissions_off">vypnuto · %1$s</string>
+    <string name="permissions_location">poloha</string>
+    <string name="permissions_calendar">kalendář</string>
+    <string name="permissions_notifications">oznámení</string>
 </resources>

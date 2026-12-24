@@ -33,27 +33,14 @@
     <string name="settings_permissions">権限</string>
     <string name="settings_permissions_subtitle">マイク、位置情報、ファイルなど</string>
 
-    <string name="permissions_title">権限</string>
-    <string name="permissions_folders_title">スマートフォンのフォルダ</string>
-    <string name="permissions_folders_about">写真、ダウンロード、ドキュメントなどのフォルダを linux で使えるようにします。「ファイル」に表示され、エージェントやスクリプトからは omalauncher コマンドで使えます</string>
-    <string name="permissions_folders_sdcard">linux が %1$s/Download や %1$s/Documents に保存したものは、ほかのアプリからも見えます</string>
-    <string name="permissions_folders_add">フォルダを追加</string>
-    <string name="permissions_folders_remove">削除</string>
-    <string name="permissions_folders_cant_keep">android の制限により、このフォルダは追加できませんでした</string>
-    <string name="permissions_folders_no_picker">このスマートフォンにはフォルダ選択画面がありません</string>
     <string name="permissions_note">ここでオンになっているものは、ウィジェットとエージェントが利用できます。スイッチを管理しているのは android です。オンにすると許可を求める画面が出て、オフにすると android の設定が開きます</string>
-    <string name="permissions_on">オン · %1$s</string>
-    <string name="permissions_off">オフ · %1$s</string>
     <string name="permissions_mic_uses">プロンプトバーのマイク、Voice、音声を聞き取るウィジェット</string>
-    <string name="permissions_location">位置情報</string>
     <string name="permissions_location_uses">おおよその位置情報 · 天気などのウィジェット（表示中のみ） · omalauncher location を使うエージェント</string>
-    <string name="permissions_calendar">カレンダー</string>
     <string name="permissions_calendar_uses">予定（読み取りのみ） · カレンダーウィジェット · omalauncher calendar を使うエージェント</string>
     <string name="permissions_call_log">通話履歴</string>
     <string name="permissions_call_log_uses">通話（スワイプで削除も） · 電話アプリ</string>
     <string name="permissions_sms">SMS</string>
     <string name="permissions_sms_uses">SMS（書いたものの送信も） · メッセージアプリとウィジェット</string>
-    <string name="permissions_restricted_settings">⋮ › 制限付き設定を許可 をタップして、もう一度お試しください</string>
     <string name="permissions_contacts">連絡先</string>
     <string name="permissions_contacts_uses">名前と番号（読み取りのみ） · 電話アプリ</string>
     <string name="permissions_phone">電話の発信</string>
@@ -62,7 +49,6 @@
     <string name="permissions_kept_calls_uses">WhatsApp と Messenger の通話（通話履歴の権限がない場合は電話の通話も）を通知から保存 · スマートフォン内のみ · オフにすると消去</string>
     <string name="permissions_bluetooth">bluetooth</string>
     <string name="permissions_bluetooth_uses">AirPods のバッテリー残量と設定 · AirPods ウィジェット · omalauncher airpods を使うエージェント</string>
-    <string name="permissions_notifications">通知</string>
     <string name="permissions_notifications_uses">実行中の linux、通知を送るウィジェット</string>
     <string name="permissions_notification_access">通知へのアクセス</string>
     <string name="permissions_notification_access_uses">ウィジェット用の通知ドット、再生中の曲、サイレントモード</string>

@@ -39,30 +39,15 @@
     <string name="settings_permissions_subtitle">마이크, 위치, 파일 등</string>
 
     <!-- The permissions screen (ui/settings/PermissionsScreen.kt). Its rows reuse settings_local_network. -->
-    <string name="permissions_title">권한</string>
-    <!-- The phone folders Linux reaches (PhoneFoldersRow, on top of this screen); Files is the app's name. -->
-    <string name="permissions_folders_title">휴대전화 폴더</string>
-    <string name="permissions_folders_about">Linux에서 사용할 사진, 다운로드, 문서 폴더입니다. 파일 앱에 표시되며, 에이전트와 스크립트는 omalauncher 명령으로 사용합니다</string>
-    <!-- After permissions_folders_about, on Android 11 and newer; %1$s: where Linux sees the phone's storage, /sdcard. -->
-    <string name="permissions_folders_sdcard">Linux가 %1$s/Download 또는 %1$s/Documents에 저장한 파일은 다른 앱에서도 볼 수 있습니다</string>
-    <string name="permissions_folders_add">폴더 추가</string>
-    <string name="permissions_folders_remove">삭제</string>
-    <string name="permissions_folders_cant_keep">Android에서 허용하지 않아 이 폴더를 추가하지 못했습니다</string>
-    <string name="permissions_folders_no_picker">이 휴대전화에는 폴더 선택기가 없습니다</string>
     <string name="permissions_note">위젯과 에이전트는 여기에서 켜진 항목을 모두 사용할 수 있습니다. 스위치는 Android가 관리합니다. 켜면 권한을 요청하고, 끄면 해당 Android 설정이 열립니다</string>
     <!-- %1$s is what uses the permission, like "the prompt bar's mic". -->
-    <string name="permissions_on">사용 · %1$s</string>
-    <string name="permissions_off">사용 안함 · %1$s</string>
     <string name="permissions_mic_uses">프롬프트 바의 마이크, 음성 기능, 음성을 듣는 위젯</string>
-    <string name="permissions_location">위치</string>
     <string name="permissions_location_uses">대략적인 위치 · 화면에 표시된 날씨 등의 위젯 · omalauncher location을 사용하는 에이전트</string>
-    <string name="permissions_calendar">캘린더</string>
     <string name="permissions_calendar_uses">내 일정, 읽기 전용 · 캘린더 위젯 · omalauncher calendar를 사용하는 에이전트</string>
     <string name="permissions_call_log">통화 기록</string>
     <string name="permissions_call_log_uses">통화 내역 보기, 스와이프한 통화 삭제 · 전화 앱</string>
     <string name="permissions_sms">문자 메시지</string>
     <string name="permissions_sms_uses">내 문자 메시지 및 작성한 메시지 전송 · 메시지 앱과 위젯</string>
-    <string name="permissions_restricted_settings">⋮ › 제한된 설정 허용을 탭한 후 다시 시도하세요</string>
     <string name="permissions_contacts">연락처</string>
     <string name="permissions_contacts_uses">이름과 전화번호, 읽기 전용 · 전화 앱</string>
     <string name="permissions_phone">전화</string>
@@ -72,7 +57,6 @@
     <string name="permissions_kept_calls_uses">WhatsApp과 Messenger 통화, 그리고 통화 기록 권한이 없으면 휴대전화 통화도 알림에서 저장 · 휴대전화에만 저장 · 끄면 삭제됨</string>
     <string name="permissions_bluetooth">블루투스</string>
     <string name="permissions_bluetooth_uses">AirPods 배터리와 설정 · AirPods 위젯 · omalauncher airpods를 사용하는 에이전트</string>
-    <string name="permissions_notifications">알림</string>
     <string name="permissions_notifications_uses">실행 중인 Linux, 알림을 보내는 위젯</string>
     <string name="permissions_notification_access">알림 액세스</string>
     <string name="permissions_notification_access_uses">위젯용 알림 표시 점, 재생 중인 미디어, 방해 금지 모드</string>

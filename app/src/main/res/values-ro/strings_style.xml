@@ -143,10 +143,6 @@
     <string name="gestures_until_fixed">%1$s până la remediere: %2$s</string>
     <string name="gestures_keybar_until_fixed">bara de taste a terminalului e cea standard până la remediere: %1$s</string>
     <string name="gestures_strip_until_fixed">banda cu aplicații recente e cea standard până la remediere: %1$s</string>
-    <string name="agents_title">agenți de programare</string>
-    <string name="agents_intro">Se instalează la fel ca în Omarchy, majoritatea cu mise. Conectările se deschid în browser; inserează cheile din clipboardul tastaturii.</string>
-    <string name="agents_open">deschide</string>
-    <string name="agents_remove">elimină</string>
     <string name="style_parallax">paralaxă pentru fundal</string>
     <string name="gestures_store">mai multe panouri în magazin</string>
     <string name="style_app_animation">animație la deschidere</string>

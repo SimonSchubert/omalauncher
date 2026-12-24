@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="agent_welcome">Claude Code veya Codex gibi bir kodlama ajanıyla konuş. Bu telefondaki Linux’ta çalışır ve izin verdiğinde uygulamalarını kullanır.</string>
+    <string name="agent_start_hint">Linux yaklaşık 1 GB indirir (en iyisi Wi-Fi) ve 3 GB yer kaplar. Arka planda 10–20 dakikada yüklenir.</string>
+    <string name="agent_location_uses">yaklaşık · omaracle location ile ajanlar</string>
+    <string name="agent_calendar_uses">etkinliklerin, salt okunur · omaracle calendar ile ajanlar</string>
+    <string name="agent_notifications_uses">çalışırken linux ve ajanların mesajları</string>
+    <string name="agent_screen">ekran denetimi</string>
+    <string name="agent_screen_uses">bir erişilebilirlik hizmeti · linux’taki ajanlar ekranı okur, ekran görüntüsü alır, izin verdiğin uygulamalarda dokunur ve yazar · ses baloncuğu diğer uygulamaların üstünde görünür</string>
+    <string name="screen_agent_description">Omaracle’ın Linux’undaki kodlama ajanlarının ekranı okumasına, ekran görüntüsü almasına ve izin verdiğin bir uygulamada dokunup yazmasına izin verir; konuşma sırasında Omaracle’ın ses baloncuğunu diğer uygulamaların üstünde gösterir. Kapatınca izin verilen uygulamalar unutulur.</string>
+    <string name="voice_home_bubble">diğer uygulamaların üstünde baloncuk</string>
+    <string name="voice_screen_why">android, bir ajanın ekranı yalnızca bir erişilebilirlik hizmetiyle görmesine izin verir. açılan listede omaracle’ınkini aç: ajan ekranı okur, yalnızca izin verdiğin uygulamalarda dokunur ve yazar</string>
+    <string name="linux_stage_packages">ajanların araçlarını yükle</string>
+    <string name="linux_progress_background">Bunu kapatabilirsin; kurulum arka planda devam eder.</string>
+    <string name="linux_stop_body">Linux uygulamalarını, terminalleri ve kodlama ajanlarını kapatır, yaptıkları işi sonlandırır. Hiçbir şey silinmez.</string>
+    <string name="linux_remove_body">Linux uygulamalarını, kodlama ajanlarını, paketleri ve Downloads gibi /root içindeki her şeyi siler.</string>
+    <string name="permissions_folders_about">linux için fotoğraf, indirme ve belge klasörlerin: ajanlar ve betikler bunlara omaracle üzerinden erişir</string>
+    <string name="permissions_folders_cant_keep">android, omaracle’ın bu klasörü tutmasına izin vermedi</string>
+</resources>

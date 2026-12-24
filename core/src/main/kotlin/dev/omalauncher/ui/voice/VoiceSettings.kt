@@ -49,17 +49,18 @@ import dev.omalauncher.ui.ScreenAccessRow
 import dev.omalauncher.ui.TextSize
 import dev.omalauncher.voice.ModelFiles
 import dev.omalauncher.voice.ParakeetModel
-import dev.omalauncher.voice.Speaker
+import dev.omalauncher.voice.VoiceHost
 import dev.omalauncher.voice.SupertonicModel
 import dev.omalauncher.voice.VoiceSession
 import java.util.Locale
 
 @Composable
 internal fun VoiceSettings(
-    session: VoiceSession,
-    speaker: Speaker,
+    host: VoiceHost,
     onDismiss: () -> Unit,
 ) {
+    val session = host.voice
+    val speaker = host.speaker
     val context = LocalContext.current
     val configuration = LocalConfiguration.current
     val resources = LocalResources.current
@@ -201,6 +202,12 @@ internal fun VoiceSettings(
 
             if (!reads) {
                 BasicText(stringResource(R.string.voice_no_voice, AppLanguage.name(speaker.locale.language)), style = Mono.copy(color = Palette.red, fontSize = TextSize.Small))
+            }
+            host.openSettings?.let { open ->
+                BracketAction(stringResource(R.string.activity_settings).lowercase(), Palette.accent) {
+                    onDismiss()
+                    open()
+                }
             }
             BracketAction(stringResource(R.string.voice_tts_settings), Palette.accent) {
                 val settings = Intent("com.android.settings.TTS_SETTINGS").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)

@@ -4,12 +4,17 @@ import dev.omalauncher.Sources
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.junit.runners.Parameterized
 import org.w3c.dom.Element
 import java.io.File
 import javax.xml.parsers.DocumentBuilderFactory
 
-class TranslationsTest {
-    private val res = Sources.folders("res")
+@RunWith(Parameterized::class)
+class TranslationsTest(
+    @Suppress("unused") private val app: String,
+    private val res: List<File>,
+) {
     private val placeholder = Regex("""%(\d+\$)?[-#+ 0,(]*\d*(\.\d+)?[a-zA-Z]""")
     private val english = texts("values")
     private val languages =
@@ -134,5 +139,11 @@ class TranslationsTest {
                 if (language == "de" && source.substringBefore(' ').none { it.isUpperCase() } && first.take(1).any { it.isUpperCase() } && !name) text else null
             },
         )
+    }
+
+    companion object {
+        @JvmStatic
+        @Parameterized.Parameters(name = "{0}")
+        fun apps() = listOf(arrayOf("omalauncher", Sources.folders("res")), arrayOf("omaracle", listOf(File("../agent/src/main/res"))))
     }
 }

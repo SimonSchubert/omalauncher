@@ -30,4 +30,24 @@
     <string name="gestures_lock_restricted">se o android disser que é uma configuração restrita: informações do app › ⋮ › permitir configurações restritas, depois ative-o</string>
     <string name="agents_still_running">%1$s ainda está aberto: feche e remova de novo</string>
     <string name="agents_install">instalar</string>
+    <string name="activity_settings">Configurações</string>
+    <string name="permissions_folders_title">pastas do telefone</string>
+    <string name="permissions_folders_about">pastas com suas fotos, downloads e documentos para o linux: em Arquivos, e para agentes e scripts pelo omalauncher</string>
+    <string name="permissions_folders_sdcard">o que o linux salva em %1$s/Download ou %1$s/Documents, outros apps também veem</string>
+    <string name="permissions_folders_add">adicionar pasta</string>
+    <string name="permissions_folders_remove">remover</string>
+    <string name="permissions_folders_cant_keep">o android não deixou o launcher manter essa pasta</string>
+    <string name="permissions_folders_no_picker">este telefone não tem seletor de pastas</string>
+    <string name="permissions_restricted_settings">toque em ⋮ › permitir configurações restritas e tente de novo</string>
+    <string name="agents_title">agentes de programação</string>
+    <string name="agents_intro">Instalados como no Omarchy, a maioria com o mise. Os logins abrem no navegador; cole chaves com a área de transferência do teclado.</string>
+    <string name="agents_open">abrir</string>
+    <string name="agents_remove">remover</string>
+    <string name="activity_terminal">Terminal</string>
+    <string name="permissions_title">permissões</string>
+    <string name="permissions_on">ativada · %1$s</string>
+    <string name="permissions_off">desativada · %1$s</string>
+    <string name="permissions_location">localização</string>
+    <string name="permissions_calendar">agenda</string>
+    <string name="permissions_notifications">notificações</string>
 </resources>

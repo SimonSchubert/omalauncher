@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="agent_welcome">Habla con un agente de programación, como Claude Code o Codex. Funciona en Linux en este teléfono y usa tus apps cuando se lo permites.</string>
+    <string name="agent_start_hint">Linux descarga aproximadamente 1 GB, así que mejor por Wi-Fi, y ocupa 3 GB. Se instala en segundo plano en 10 a 20 minutos.</string>
+    <string name="agent_location_uses">aproximada · agentes con omaracle location</string>
+    <string name="agent_calendar_uses">tus eventos, solo lectura · agentes con omaracle calendar</string>
+    <string name="agent_notifications_uses">linux mientras se ejecuta y los avisos de los agentes</string>
+    <string name="agent_screen">control de la pantalla</string>
+    <string name="agent_screen_uses">un servicio de accesibilidad · los agentes en linux leen la pantalla, hacen capturas y tocan y escriben en las apps que permitas · la burbuja de voz aparece sobre otras apps</string>
+    <string name="screen_agent_description">Permite que los agentes de programación del Linux de Omaracle lean la pantalla, hagan capturas y toquen y escriban en una app cuando la permitas, y muestra la burbuja de voz de Omaracle sobre otras apps durante una conversación. Al desactivarlo se olvidan las apps permitidas.</string>
+    <string name="voice_home_bubble">burbuja sobre otras apps</string>
+    <string name="voice_screen_why">android solo deja que un agente vea la pantalla con un servicio de accesibilidad. activa el de omaracle en la lista que se abre: el agente lee la pantalla y toca y escribe solo en las apps que permitas</string>
+    <string name="linux_stage_packages">instalar las herramientas para los agentes</string>
+    <string name="linux_progress_background">Puedes salir de esta pantalla; la instalación sigue en segundo plano.</string>
+    <string name="linux_stop_body">Cierra las apps de Linux, las terminales y los agentes de programación, y termina lo que estaban haciendo. No se borra nada.</string>
+    <string name="linux_remove_body">Borra las apps de Linux, los agentes de programación, los paquetes y todo lo que hay en /root, como Downloads.</string>
+    <string name="permissions_folders_about">carpetas con tus fotos, descargas y documentos para linux: los agentes y scripts acceden a ellas mediante omaracle</string>
+    <string name="permissions_folders_cant_keep">android no dejó que omaracle conservara esa carpeta</string>
+</resources>

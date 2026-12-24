@@ -190,11 +190,6 @@
     <string name="gestures_keybar_until_fixed">pasek klawiszy terminala jest domyślny do czasu naprawy: %1$s</string>
     <string name="gestures_strip_until_fixed">pasek ostatnich aplikacji jest domyślny do czasu naprawy: %1$s</string>
 
-    <!-- Settings › coding agents (ui/AgentsScreen.kt). -->
-    <string name="agents_title">agenci kodujący</string>
-    <string name="agents_intro">Instalowani tak jak w Omarchy, większość przez mise. Logowanie otwiera się w przeglądarce; klucze wklejaj ze schowka klawiatury.</string>
-    <string name="agents_open">otwórz</string>
-    <string name="agents_remove">usuń</string>
     <string name="style_parallax">paralaksa tapety</string>
     <string name="gestures_store">więcej paneli w sklepie</string>
     <string name="style_app_animation">animacja otwierania aplikacji</string>

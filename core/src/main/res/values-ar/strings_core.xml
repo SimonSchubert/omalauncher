@@ -36,4 +36,27 @@
     <string name="gestures_lock_restricted">إذا قال android إنه إعداد مقيّد: معلومات التطبيق › ⋮ › السماح بالإعدادات المقيّدة، ثم فعّلها</string>
     <string name="agents_still_running">ما زال ⁨%1$s⁩ يعمل: أغلقه ثم أعد الحذف</string>
     <string name="agents_install">تثبيت</string>
+    <string name="activity_settings">الإعدادات</string>
+    <!-- The phone folders Linux reaches (PhoneFoldersRow, on top of this screen); Files is the app's name. -->
+    <string name="permissions_folders_title">مجلدات الهاتف</string>
+    <string name="permissions_folders_about">مجلدات صورك وتنزيلاتك ومستنداتك التي يصل إليها linux: في الملفات، وللوكلاء والنصوص البرمجية عبر omalauncher</string>
+    <!-- After permissions_folders_about, on Android 11 and newer; %1$s: where Linux sees the phone's storage, /sdcard. -->
+    <string name="permissions_folders_sdcard">ما يحفظه linux في ⁨%1$s/Download⁩ أو ⁨%1$s/Documents⁩ تراه التطبيقات الأخرى أيضا</string>
+    <string name="permissions_folders_add">إضافة مجلد</string>
+    <string name="permissions_folders_remove">إزالة</string>
+    <string name="permissions_folders_cant_keep">لم يسمح android للمشغّل بالاحتفاظ بهذا المجلد</string>
+    <string name="permissions_folders_no_picker">اختيار المجلدات غير متوفر على هذا الهاتف</string>
+    <string name="permissions_restricted_settings">انقر ⋮ › السماح بالإعدادات المقيّدة، ثم حاول مجددا</string>
+    <!-- Settings › coding agents (ui/AgentsScreen.kt). -->
+    <string name="agents_title">وكلاء البرمجة</string>
+    <string name="agents_intro">تُثبَّت بطريقة Omarchy، وأغلبها عبر mise. تسجيل الدخول يفتح في متصفحك؛ الصق المفاتيح من حافظة لوحة المفاتيح.</string>
+    <string name="agents_open">فتح</string>
+    <string name="agents_remove">حذف</string>
+    <string name="activity_terminal">الطرفية</string>
+    <string name="permissions_title">الأذونات</string>
+    <string name="permissions_on">مفعّل · ⁨%1$s⁩</string>
+    <string name="permissions_off">غير مفعّل · ⁨%1$s⁩</string>
+    <string name="permissions_location">الموقع</string>
+    <string name="permissions_calendar">التقويم</string>
+    <string name="permissions_notifications">الإشعارات</string>
 </resources>

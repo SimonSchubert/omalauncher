@@ -35,4 +35,27 @@
     <string name="gestures_lock_restricted">nếu android báo đây là chế độ cài đặt bị hạn chế: thông tin ứng dụng › ⋮ › cho phép chế độ cài đặt bị hạn chế, rồi bật nó</string>
     <string name="agents_still_running">%1$s vẫn đang chạy: đóng nó rồi gỡ lại</string>
     <string name="agents_install">cài đặt</string>
+    <string name="activity_settings">Cài đặt</string>
+    <!-- The phone folders Linux reaches (PhoneFoldersRow, on top of this screen); Files is the app's name. -->
+    <string name="permissions_folders_title">thư mục điện thoại</string>
+    <string name="permissions_folders_about">thư mục ảnh, tệp tải xuống và tài liệu cho linux: trong Tệp, và cho tác nhân và script qua omalauncher</string>
+    <!-- After permissions_folders_about, on Android 11 and newer; %1$s: where Linux sees the phone's storage, /sdcard. -->
+    <string name="permissions_folders_sdcard">những gì linux lưu trong %1$s/Download hoặc %1$s/Documents thì ứng dụng khác cũng thấy</string>
+    <string name="permissions_folders_add">thêm thư mục</string>
+    <string name="permissions_folders_remove">gỡ</string>
+    <string name="permissions_folders_cant_keep">android không cho launcher giữ thư mục đó</string>
+    <string name="permissions_folders_no_picker">điện thoại này không có trình chọn thư mục</string>
+    <string name="permissions_restricted_settings">chạm ⋮ › cho phép chế độ cài đặt bị hạn chế, rồi thử lại</string>
+    <!-- Settings › coding agents (ui/AgentsScreen.kt). -->
+    <string name="agents_title">tác nhân lập trình</string>
+    <string name="agents_intro">Được cài đặt theo cách của Omarchy, phần lớn bằng mise. Đăng nhập mở trong trình duyệt; dán khóa bằng bảng nhớ tạm của bàn phím.</string>
+    <string name="agents_open">mở</string>
+    <string name="agents_remove">gỡ</string>
+    <string name="activity_terminal">Terminal</string>
+    <string name="permissions_title">quyền</string>
+    <string name="permissions_on">bật · %1$s</string>
+    <string name="permissions_off">tắt · %1$s</string>
+    <string name="permissions_location">vị trí</string>
+    <string name="permissions_calendar">lịch</string>
+    <string name="permissions_notifications">thông báo</string>
 </resources>

@@ -148,10 +148,6 @@
     <string name="gestures_keybar_until_fixed">修正されるまで、ターミナルのキーバーは標準のものになります：%1$s</string>
     <string name="gestures_strip_until_fixed">修正されるまで、アプリのバーは標準のものになります：%1$s</string>
 
-    <string name="agents_title">コーディングエージェント</string>
-    <string name="agents_intro">Omarchy と同じ方法でインストールします（ほとんどは mise を使用）。ログイン画面はブラウザで開きます。API キーは、キーボードのクリップボードから貼り付けてください。</string>
-    <string name="agents_open">開く</string>
-    <string name="agents_remove">削除</string>
     <string name="style_parallax">壁紙の視差効果</string>
     <string name="gestures_store">ストアでパネルを探す</string>
     <string name="style_app_animation">アプリを開くときのアニメーション</string>

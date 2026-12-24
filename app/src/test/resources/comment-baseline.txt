@@ -24,7 +24,7 @@
 10 app/src/main/kotlin/dev/omalauncher/linux/DeviceSync.kt
 6 app/src/main/kotlin/dev/omalauncher/linux/Gpu.kt
 39 app/src/main/kotlin/dev/omalauncher/linux/GpuDrivers.kt
-1 app/src/main/kotlin/dev/omalauncher/linux/LauncherCommands.kt
+2 app/src/main/kotlin/dev/omalauncher/linux/LauncherCommands.kt
 15 app/src/main/kotlin/dev/omalauncher/linux/LauncherFont.kt
 2 app/src/main/kotlin/dev/omalauncher/linux/LauncherPackages.kt
 1 app/src/main/kotlin/dev/omalauncher/linux/LinuxApps.kt
@@ -43,9 +43,8 @@
 5 app/src/main/kotlin/dev/omalauncher/theme/ThemeColors.kt
 6 app/src/main/kotlin/dev/omalauncher/theme/ThemeRepo.kt
 25 app/src/main/kotlin/dev/omalauncher/theme/ThemeStore.kt
-10 app/src/main/kotlin/dev/omalauncher/ui/AskPermission.kt
+2 app/src/main/kotlin/dev/omalauncher/ui/AskPermission.kt
 3 app/src/main/kotlin/dev/omalauncher/ui/ExtraKeys.kt
-24 app/src/main/kotlin/dev/omalauncher/ui/Keyboard.kt
 1 app/src/main/kotlin/dev/omalauncher/ui/WindowInput.kt
 6 app/src/main/kotlin/dev/omalauncher/ui/WindowManager.kt
 1 app/src/main/kotlin/dev/omalauncher/ui/ZoomableImage.kt
@@ -184,7 +183,7 @@
 11 core/src/main/kotlin/dev/omalauncher/linux/OpenBridge.kt
 4 core/src/main/kotlin/dev/omalauncher/linux/Pacman.kt
 3 core/src/main/kotlin/dev/omalauncher/linux/PhoneAnswer.kt
-8 core/src/main/kotlin/dev/omalauncher/linux/PhoneBridge.kt
+7 core/src/main/kotlin/dev/omalauncher/linux/PhoneBridge.kt
 3 core/src/main/kotlin/dev/omalauncher/linux/PhoneCommands.kt
 14 core/src/main/kotlin/dev/omalauncher/linux/ProcShim.kt
 16 core/src/main/kotlin/dev/omalauncher/linux/ProcessTree.kt
@@ -209,6 +208,8 @@
 2 core/src/main/kotlin/dev/omalauncher/ui/FileDialogs.kt
 1 core/src/main/kotlin/dev/omalauncher/ui/Icons.kt
 17 core/src/main/kotlin/dev/omalauncher/ui/KeyFocus.kt
+24 core/src/main/kotlin/dev/omalauncher/ui/Keyboard.kt
+8 core/src/main/kotlin/dev/omalauncher/ui/RememberPermission.kt
 18 core/src/main/kotlin/dev/omalauncher/ui/Theme.kt
 14 core/src/main/kotlin/dev/omalauncher/ui/terminal/BoxDrawing.kt
 3 core/src/main/kotlin/dev/omalauncher/ui/terminal/GlyphAtlas.kt

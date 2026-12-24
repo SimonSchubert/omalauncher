@@ -189,11 +189,6 @@
     <string name="gestures_keybar_until_fixed">the terminal key bar is the stock one until it\'s fixed: %1$s</string>
     <string name="gestures_strip_until_fixed">the recent apps strip is the stock one until it\'s fixed: %1$s</string>
 
-    <!-- Settings › coding agents (ui/AgentsScreen.kt). -->
-    <string name="agents_title">coding agents</string>
-    <string name="agents_intro">Installed the way Omarchy does, most with mise. Logins open in your browser; paste keys with the keyboard\'s clipboard.</string>
-    <string name="agents_open">open</string>
-    <string name="agents_remove">remove</string>
     <string name="style_parallax">wallpaper parallax</string>
     <string name="gestures_store">more panels in the store</string>
     <string name="style_app_animation">app opening animation</string>

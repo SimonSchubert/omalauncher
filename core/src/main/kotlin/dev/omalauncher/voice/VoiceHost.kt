@@ -22,6 +22,8 @@ interface VoiceHost {
     val screenApps: ScreenApps
     val openableLinuxApps: List<LinuxApp>
 
+    val openSettings: (() -> Unit)? get() = null
+
     @get:MainThread
     val voiceInFront: Boolean
 

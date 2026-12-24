@@ -33,27 +33,14 @@
     <string name="settings_permissions">权限</string>
     <string name="settings_permissions_subtitle">麦克风、位置、文件…</string>
 
-    <string name="permissions_title">权限</string>
-    <string name="permissions_folders_title">手机文件夹</string>
-    <string name="permissions_folders_about">让 linux 使用存放照片、下载和文档的手机文件夹：在“文件”中可用，智能体和脚本则通过 omalauncher 使用</string>
-    <string name="permissions_folders_sdcard">linux 保存在 %1$s/Download 或 %1$s/Documents 中的文件，其他应用也能看到</string>
-    <string name="permissions_folders_add">添加文件夹</string>
-    <string name="permissions_folders_remove">移除</string>
-    <string name="permissions_folders_cant_keep">Android 不允许启动器保留对该文件夹的访问权限</string>
-    <string name="permissions_folders_no_picker">这部手机没有文件夹选择器</string>
     <string name="permissions_note">这里开启的权限，小组件和智能体都可以使用。开关由 android 掌管：开启时会请求授权，关闭时打开 android 设置中的对应页面</string>
-    <string name="permissions_on">已开启 · %1$s</string>
-    <string name="permissions_off">已关闭 · %1$s</string>
     <string name="permissions_mic_uses">输入栏的麦克风、语音、会聆听的小组件</string>
-    <string name="permissions_location">位置</string>
     <string name="permissions_location_uses">大致位置 · 天气等小组件，仅在显示时 · 智能体用 omalauncher location</string>
-    <string name="permissions_calendar">日历</string>
     <string name="permissions_calendar_uses">你的日程，只读 · 日历小组件 · 智能体用 omalauncher calendar</string>
     <string name="permissions_call_log">通话记录</string>
     <string name="permissions_call_log_uses">你的通话，以及删除你滑走的通话 · 电话应用</string>
     <string name="permissions_sms">短信</string>
     <string name="permissions_sms_uses">你的短信，以及发送你写的短信 · 短信应用和小组件</string>
-    <string name="permissions_restricted_settings">点按 ⋮ › 允许受限制的设置，然后重试</string>
     <string name="permissions_contacts">联系人</string>
     <string name="permissions_contacts_uses">姓名和号码，只读 · 电话应用</string>
     <string name="permissions_phone">拨打电话</string>
@@ -62,7 +49,6 @@
     <string name="permissions_kept_calls_uses">WhatsApp、Messenger 的通话，以及没有通话记录权限时手机本身的通话，来自其通知 · 仅在手机上 · 关闭即删除</string>
     <string name="permissions_bluetooth">蓝牙</string>
     <string name="permissions_bluetooth_uses">AirPods 的电量和设置 · AirPods 小组件 · 智能体用 omalauncher airpods</string>
-    <string name="permissions_notifications">通知</string>
     <string name="permissions_notifications_uses">linux 运行时的状态、发送通知的小组件</string>
     <string name="permissions_notification_access">通知使用权</string>
     <string name="permissions_notification_access_uses">通知圆点，以及小组件用的正在播放内容和勿扰模式</string>

@@ -30,4 +30,24 @@
     <string name="gestures_lock_restricted">ha az android szerint ez korlátozott beállítás: alkalmazásinfó › ⋮ › korlátozott beállítások engedélyezése, majd kapcsold be</string>
     <string name="agents_still_running">%1$s még fut: zárd be, majd távolítsd el újra</string>
     <string name="agents_install">telepítés</string>
+    <string name="activity_settings">Beállítások</string>
+    <string name="permissions_folders_title">a telefon mappái</string>
+    <string name="permissions_folders_about">fotókat, letöltéseket és dokumentumokat tartalmazó mappák a linux számára: a Fájlokban, az ügynököknek és szkripteknek pedig az omalauncher paranccsal</string>
+    <string name="permissions_folders_sdcard">amit a linux a %1$s/Download vagy a %1$s/Documents mappába ment, azt más alkalmazások is látják</string>
+    <string name="permissions_folders_add">mappa hozzáadása</string>
+    <string name="permissions_folders_remove">eltávolítás</string>
+    <string name="permissions_folders_cant_keep">az android nem engedte, hogy a launcher megtartsa ezt a mappát</string>
+    <string name="permissions_folders_no_picker">ezen a telefonon nincs mappaválasztó</string>
+    <string name="permissions_restricted_settings">koppints ide: ⋮ › korlátozott beállítások engedélyezése, majd próbáld újra</string>
+    <string name="agents_title">kódolóügynökök</string>
+    <string name="agents_intro">Úgy települnek, ahogy az Omarchyban, a legtöbb a mise segítségével. A bejelentkezések a böngészőben nyílnak meg; a kulcsokat a billentyűzet vágólapjáról illesztheted be.</string>
+    <string name="agents_open">megnyitás</string>
+    <string name="agents_remove">eltávolítás</string>
+    <string name="activity_terminal">Terminál</string>
+    <string name="permissions_title">engedélyek</string>
+    <string name="permissions_on">be · %1$s</string>
+    <string name="permissions_off">ki · %1$s</string>
+    <string name="permissions_location">hely</string>
+    <string name="permissions_calendar">naptár</string>
+    <string name="permissions_notifications">értesítések</string>
 </resources>

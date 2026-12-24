@@ -30,4 +30,24 @@
     <string name="gestures_lock_restricted">android が制限付き設定と表示した場合：アプリ情報 › ⋮ › 制限付き設定を許可、その後オンにしてください</string>
     <string name="agents_still_running">%1$s はまだ実行中です。閉じてから、もう一度削除してください</string>
     <string name="agents_install">インストール</string>
+    <string name="activity_settings">設定</string>
+    <string name="permissions_folders_title">スマートフォンのフォルダ</string>
+    <string name="permissions_folders_about">写真、ダウンロード、ドキュメントなどのフォルダを linux で使えるようにします。「ファイル」に表示され、エージェントやスクリプトからは omalauncher コマンドで使えます</string>
+    <string name="permissions_folders_sdcard">linux が %1$s/Download や %1$s/Documents に保存したものは、ほかのアプリからも見えます</string>
+    <string name="permissions_folders_add">フォルダを追加</string>
+    <string name="permissions_folders_remove">削除</string>
+    <string name="permissions_folders_cant_keep">android の制限により、このフォルダは追加できませんでした</string>
+    <string name="permissions_folders_no_picker">このスマートフォンにはフォルダ選択画面がありません</string>
+    <string name="permissions_restricted_settings">⋮ › 制限付き設定を許可 をタップして、もう一度お試しください</string>
+    <string name="agents_title">コーディングエージェント</string>
+    <string name="agents_intro">Omarchy と同じ方法でインストールします（ほとんどは mise を使用）。ログイン画面はブラウザで開きます。API キーは、キーボードのクリップボードから貼り付けてください。</string>
+    <string name="agents_open">開く</string>
+    <string name="agents_remove">削除</string>
+    <string name="activity_terminal">ターミナル</string>
+    <string name="permissions_title">権限</string>
+    <string name="permissions_on">オン · %1$s</string>
+    <string name="permissions_off">オフ · %1$s</string>
+    <string name="permissions_location">位置情報</string>
+    <string name="permissions_calendar">カレンダー</string>
+    <string name="permissions_notifications">通知</string>
 </resources>

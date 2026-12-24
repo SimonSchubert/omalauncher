@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="agent_welcome">Mluvte s programovacím agentem, třeba Claude Code nebo Codex. Běží v Linuxu v tomto telefonu a vaše aplikace používá, když mu to dovolíte.</string>
+    <string name="agent_start_hint">Linux stáhne asi 1 GB, takže je nejlepší Wi-Fi, a zabere 3 GB místa. Nainstaluje se na pozadí za 10 až 20 minut.</string>
+    <string name="agent_location_uses">přibližná · agenti přes omaracle location</string>
+    <string name="agent_calendar_uses">vaše události, jen ke čtení · agenti přes omaracle calendar</string>
+    <string name="agent_notifications_uses">linux, když běží, a zprávy od agentů</string>
+    <string name="agent_screen">ovládání obrazovky</string>
+    <string name="agent_screen_uses">služba přístupnosti · agenti v linuxu čtou obrazovku, pořizují její snímky a klepou a píšou v aplikacích, které povolíte · hlasová bublina se zobrazí nad ostatními aplikacemi</string>
+    <string name="screen_agent_description">Umožní programovacím agentům v Linuxu Omaracle číst obrazovku, pořizovat její snímky a klepat a psát v aplikaci, jakmile ji povolíte, a během konverzace zobrazuje hlasovou bublinu Omaracle nad ostatními aplikacemi. Vypnutím se povolené aplikace zapomenou.</string>
+    <string name="voice_home_bubble">bublina nad ostatními aplikacemi</string>
+    <string name="voice_screen_why">android dovolí agentovi vidět obrazovku jen přes službu přístupnosti. zapněte tu od omaracle v seznamu, který se otevře: agent pak čte obrazovku a klepe a píše jen v aplikacích, které povolíte</string>
+    <string name="linux_stage_packages">instalace nástrojů pro agenty</string>
+    <string name="linux_progress_background">Tuto obrazovku můžete opustit; instalace pokračuje na pozadí.</string>
+    <string name="linux_stop_body">Zavře linuxové aplikace, terminály a programovací agenty a ukončí vše, co právě dělají. Nic se nesmaže.</string>
+    <string name="linux_remove_body">Smaže linuxové aplikace, programovací agenty, balíčky a vše v /root, třeba Downloads.</string>
+    <string name="permissions_folders_about">složky s vašimi fotkami, staženými soubory a dokumenty pro linux: agenti a skripty se k nim dostanou přes omaracle</string>
+    <string name="permissions_folders_cant_keep">android nedovolil omaracle si tuto složku ponechat</string>
+</resources>

@@ -36,27 +36,14 @@
     <string name="settings_permissions">разрешения</string>
     <string name="settings_permissions_subtitle">микрофон, местоположение, файлы, …</string>
 
-    <string name="permissions_title">разрешения</string>
-    <string name="permissions_folders_title">папки телефона</string>
-    <string name="permissions_folders_about">папки с фото, загрузками и документами для linux: в Файлах, а для агентов и скриптов — через omalauncher</string>
-    <string name="permissions_folders_sdcard">то, что linux сохраняет в %1$s/Download или %1$s/Documents, видят и другие приложения</string>
-    <string name="permissions_folders_add">добавить папку</string>
-    <string name="permissions_folders_remove">убрать</string>
-    <string name="permissions_folders_cant_keep">android не дал лаунчеру сохранить доступ к этой папке</string>
-    <string name="permissions_folders_no_picker">на этом телефоне нет окна выбора папки</string>
     <string name="permissions_note">виджеты и агенты могут пользоваться всем, что здесь включено. переключателями управляет android: включение запрашивает разрешение, а выключение открывает настройки android</string>
-    <string name="permissions_on">вкл · %1$s</string>
-    <string name="permissions_off">выкл · %1$s</string>
     <string name="permissions_mic_uses">микрофон в строке ввода, Голос, виджеты, которые слушают</string>
-    <string name="permissions_location">местоположение</string>
     <string name="permissions_location_uses">приблизительное · виджеты вроде погоды, пока они на экране · агенты через omalauncher location</string>
-    <string name="permissions_calendar">календарь</string>
     <string name="permissions_calendar_uses">ваши события, только чтение · виджеты календаря · агенты через omalauncher calendar</string>
     <string name="permissions_call_log">журнал звонков</string>
     <string name="permissions_call_log_uses">ваши звонки и удаление смахнутых · приложения для звонков</string>
     <string name="permissions_sms">SMS</string>
     <string name="permissions_sms_uses">ваши SMS и отправка написанных · приложения и виджеты сообщений</string>
-    <string name="permissions_restricted_settings">нажмите ⋮ › разрешить доступ к настройкам и повторите</string>
     <string name="permissions_contacts">контакты</string>
     <string name="permissions_contacts_uses">имена и номера, только чтение · приложения для звонков</string>
     <string name="permissions_phone">звонки</string>
@@ -65,7 +52,6 @@
     <string name="permissions_kept_calls_uses">whatsapp, messenger, а без журнала звонков — и звонки телефона · берутся из уведомлений · только на телефоне · при выключении удаляются</string>
     <string name="permissions_bluetooth">bluetooth</string>
     <string name="permissions_bluetooth_uses">заряд и настройки ваших AirPods · виджеты AirPods · агенты через omalauncher airpods</string>
-    <string name="permissions_notifications">уведомления</string>
     <string name="permissions_notifications_uses">linux, пока он работает, и виджеты, которые присылают уведомления</string>
     <string name="permissions_notification_access">доступ к уведомлениям</string>
     <string name="permissions_notification_access_uses">значки уведомлений, что сейчас играет и режим «не беспокоить» для виджетов</string>

@@ -30,15 +30,12 @@ import dev.omalauncher.ScreenAgent
 import dev.omalauncher.Runtime
 import dev.omalauncher.system.declares
 import dev.omalauncher.system.hasPermission
-import dev.omalauncher.ui.ActionsRow
-import dev.omalauncher.ui.BracketAction
 import dev.omalauncher.ui.Mono
 import dev.omalauncher.ui.OverlayPanel
 import dev.omalauncher.theme.Palette
 import dev.omalauncher.ui.ReadingWidth
 import dev.omalauncher.ui.TextSize
 import dev.omalauncher.ui.appDetails
-import dev.omalauncher.ui.card
 import dev.omalauncher.ui.rememberAskPermission
 import dev.omalauncher.ui.rememberAskPermissions
 import dev.omalauncher.widgets.runtime.PhoneCalls
@@ -254,29 +251,4 @@ fun PermissionsScreen(
 @Composable
 private fun PermissionRow(row: Permission) {
     SwitchRow(stringResource(row.title), stringResource(if (row.granted) R.string.permissions_on else R.string.permissions_off, row.uses), row.granted, row.turnOn, row.turnOff)
-}
-
-@Composable
-internal fun SwitchRow(
-    title: String,
-    status: String,
-    on: Boolean,
-    turnOn: () -> Unit,
-    turnOff: () -> Unit,
-) {
-    ActionsRow(
-        Modifier.card(),
-        actions = {
-            if (on) {
-                BracketAction(stringResource(R.string.linux_gpu_turn_off), Palette.red, onClick = turnOff)
-            } else {
-                BracketAction(stringResource(R.string.linux_gpu_turn_on), Palette.accent, onClick = turnOn)
-            }
-        },
-    ) {
-        Column {
-            BasicText(title, style = Mono.copy(fontSize = TextSize.Item))
-            BasicText(status, style = Mono.copy(color = if (on) Palette.green else Palette.muted, fontSize = TextSize.Small))
-        }
-    }
 }
