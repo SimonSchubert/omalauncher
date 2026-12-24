@@ -146,12 +146,8 @@ internal val SINCE =
         listOf("pickImage", PICK_INTO_STATE).associateWith { 31 } +
         mapOf(STORE_ACTION to 32, WALLPAPER_FILE to 32) +
         listOf("android.acceleration", "android.environment", "android.compass", "android.steps", "steps", "android.motion.spin").associateWith { 33 } +
-<<<<<<< HEAD
-        mapOf("privateApps" to 34, "pixelIcons" to 34)
-=======
-        mapOf("pixelIcons" to 34) +
+        mapOf("privateApps" to 35, "pixelIcons" to 34) +
         mapOf(PANEL_BAR to 35)
->>>>>>> upstream/main
 
 const val STORE_APP = "launcher:store"
 
