@@ -748,6 +748,38 @@ widget "today" {
         "Last Quarter": "laatste kwartier", "Waning Crescent": "afnemende sikkel"
       }, phase, lower(phase)) + " · ${lit}% verlicht"
     }
+    sv {
+      title: "väder"; loading: "väder…"; offline: "väder offline"; city: "ort · tomt = auto"; here: "använd min plats"; source: "källa"
+      feels: "känns som"; humidity: "luftfuktighet"; rainToday: "regn i dag"; uv: "uv-index"; pressure: "lufttryck"
+      visibility: "sikt"; next24: "närmaste 24 timmarna"; now: "nu"; days: "3 dagar"; today: "i dag"
+      sunrise: "soluppgång"; sunset: "solnedgång"; moon: "måne"; kmh: "km/h"; yr: "öppna yr.no ↗"
+      monthYear: "LLLL yyyy"
+      sky: (code, desc) => get({
+        "113": "klart", "116": "halvklart", "119": "molnigt", "122": "mulet", "143": "dis",
+        "176": "regn på sina håll", "179": "snö på sina håll", "182": "snöblandat regn på sina håll", "185": "underkylt duggregn på sina håll",
+        "200": "åska på sina håll", "227": "snödrev", "230": "snöstorm", "248": "dimma", "260": "underkyld dimma",
+        "263": "lätt duggregn på sina håll", "266": "lätt duggregn", "281": "underkylt duggregn", "284": "kraftigt underkylt duggregn",
+        "293": "lätt regn på sina håll", "296": "lätt regn", "299": "tidvis måttligt regn", "302": "måttligt regn",
+        "305": "tidvis kraftigt regn", "308": "kraftigt regn", "311": "lätt underkylt regn", "314": "kraftigt underkylt regn",
+        "317": "lätt snöblandat regn", "320": "kraftigt snöblandat regn", "323": "lätt snöfall på sina håll", "326": "lätt snöfall",
+        "329": "måttligt snöfall på sina håll", "332": "måttligt snöfall", "335": "kraftigt snöfall på sina håll", "338": "kraftigt snöfall",
+        "350": "iskorn", "353": "lätta regnskurar", "356": "kraftiga regnskurar", "359": "skyfall",
+        "362": "lätta byar av snöblandat regn", "365": "kraftiga byar av snöblandat regn", "368": "lätta snöbyar",
+        "371": "kraftiga snöbyar", "374": "lätta byar av iskorn", "377": "kraftiga byar av iskorn",
+        "386": "lätt regn och åska", "389": "kraftigt regn och åska", "392": "lätt snöfall och åska",
+        "395": "kraftigt snöfall och åska"
+      }, code, lower(trim(desc)))
+      wind: dir => "vind " + get({
+        "E": "O", "ENE": "ONO", "NE": "NO", "NNE": "NNO", "ESE": "OSO", "SE": "SO", "SSE": "SSO",
+        "SSW": "SSV", "SW": "SV", "WSW": "VSV", "W": "V", "WNW": "VNV", "NW": "NV", "NNW": "NNV"
+      }, dir, dir)
+      uvLevel: uv => uv >= 8 ? "mycket högt" : uv >= 6 ? "högt" : uv >= 3 ? "måttligt" : "lågt"
+      phase: (phase, lit) => get({
+        "New Moon": "nymåne", "Waxing Crescent": "tilltagande skära", "First Quarter": "första kvarteret",
+        "Waxing Gibbous": "tilltagande måne", "Full Moon": "fullmåne", "Waning Gibbous": "avtagande måne",
+        "Last Quarter": "sista kvarteret", "Waning Crescent": "avtagande skära"
+      }, phase, lower(phase)) + " · ${lit}% belyst"
+    }
   }
 
   source now = clock every 1m

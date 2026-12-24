@@ -35,12 +35,12 @@ class TranslationsTest(
             "fr" to setOf("one", "many", "other"),
             "it" to setOf("one", "many", "other"),
             "pt" to setOf("one", "many", "other"),
-        ) + listOf("de", "fa", "hu", "nl", "tr").associateWith { setOf("one", "other") } +
+        ) + listOf("de", "fa", "hu", "nl", "sv", "tr").associateWith { setOf("one", "other") } +
             listOf("b+zh+Hant", "in", "ja", "ko", "th", "vi", "zh").associateWith { setOf("other") }
 
     private val formsForOneNumber =
         mapOf("ar" to setOf("zero", "one", "two")) +
-            listOf("cs", "de", "es", "hu", "it", "nl", "pl", "ro", "tr").associateWith { setOf("one") }
+            listOf("cs", "de", "es", "hu", "it", "nl", "pl", "ro", "sv", "tr").associateWith { setOf("one") }
 
     private val wrongAddress =
         mapOf(
@@ -51,6 +51,7 @@ class TranslationsTest(
             "in" to words("anda"),
             "ro" to words("dumneavoastră|dvs"),
             "ru" to words("ты|тебя|тебе|тобой|твой|твоя|твоё|твое|твои|твоих|твоим|твоими|твоей|твою|твоего"),
+            "sv" to words("ni|er|ert|era"),
             "th" to Regex("ครับ|ค่ะ"),
             "tr" to words("siz|sizi|size|sizin|sizden"),
             "uk" to words("ти|тебе|тобі|тобою|твій|твоя|твоє|твої|твоїх|твоїм|твоїми|твоєї|твою|твого"),

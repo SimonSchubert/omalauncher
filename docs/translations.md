@@ -48,6 +48,7 @@ wrong form of address. Whether a sentence reads well is up to you.
 | pt | Brazilian Portuguese | você |
 | ro | Romanian | informal: tu |
 | ru | Russian | formal: вы, lower case |
+| sv | Swedish | informal: du |
 | th | Thai | neutral and polite, คุณ where needed, no ครับ/ค่ะ |
 | tr | Turkish | informal: sen |
 | uk | Ukrainian | formal: ви, lower case |

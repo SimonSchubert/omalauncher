@@ -195,6 +195,14 @@ panel "app drawer" {
       open: "openen"; ask: "vragen"; askInstallLinux: "vraag een agent · installeer linux"; askInstallAgent: "vraag een agent · installeer er een"
       askAgent: (bin, text) => "vraag ${bin}: ${text}"
     }
+    sv {
+      personal: "privat"; work: "jobb"; apps: "appar"; linux: "linux"; shortcuts: "genvägar"; android: "android"
+      workApps: "jobbappar"; workPaused: "jobbappar pausade"; linuxApps: "linux-appar"; appStore: "appbutik"
+      pin: "lägg till på startskärmen"; info: "appinfo"; uninstall: "avinstallera"; remove: "ta bort"; edit: "redigera"; voice: "redigera med rösten"; share: "dela"
+      settings: "inställningar"; turnOn: "slå på"; pause: "pausa"; installing: "installerar…"; installLinux: "installera linux"
+      open: "öppna"; ask: "fråga"; askInstallLinux: "fråga en agent · installera linux"; askInstallAgent: "fråga en agent · installera en"
+      askAgent: (bin, text) => "fråga ${bin}: ${text}"
+    }
   }
   source d = android.drawer
   source ag = android.agents

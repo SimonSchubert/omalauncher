@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="agent_welcome">Prata med en kodagent, till exempel Claude Code eller Codex. Den körs i Linux på den här telefonen och använder dina appar när du tillåter det.</string>
+    <string name="agent_start_hint">Linux laddar ned ungefär 1 GB, så wifi är bäst, och tar 3 GB plats. Det installeras i bakgrunden på 10 till 20 minuter.</string>
+    <string name="agent_location_uses">ungefärlig · agenter med omaracle location</string>
+    <string name="agent_calendar_uses">dina händelser, bara läsning · agenter med omaracle calendar</string>
+    <string name="agent_notifications_uses">linux medan det körs, och det agenter berättar för dig</string>
+    <string name="agent_screen">skärmstyrning</string>
+    <string name="agent_screen_uses">en tillgänglighetstjänst · agenter i linux läser skärmen och tar skärmbilder, och trycker och skriver i appar du tillåter · röstbubblan visas över andra appar</string>
+    <string name="screen_agent_description">Låter kodagenterna i Omaracles Linux läsa det som syns på skärmen och ta skärmbilder, och trycka och skriva i en app när du har tillåtit den, och visar Omaracles röstbubbla över andra appar under ett samtal. Om du stänger av det glöms apparna du tillåtit.</string>
+    <string name="voice_home_bubble">bubbla över andra appar</string>
+    <string name="voice_screen_why">android låter bara en agent se skärmen genom en tillgänglighetstjänst. slå på omaracles i listan som öppnas: agenten läser då skärmen, och trycker och skriver bara i appar du tillåter</string>
+    <string name="linux_stage_packages">installera verktygen agenter behöver</string>
+    <string name="linux_progress_background">Du kan lämna den här skärmen; installationen fortsätter i bakgrunden.</string>
+    <string name="linux_stop_body">Stänger Linux-appar, terminaler och kodagenter, och avbryter det de höll på med. Inget raderas.</string>
+    <string name="linux_remove_body">Raderar Linux-appar, kodagenter, paket och allt i /root, som Downloads.</string>
+    <string name="permissions_folders_about">mappar med dina foton, nedladdningar och dokument för linux: agenter och skript når dem genom omaracle</string>
+    <string name="permissions_folders_cant_keep">android lät inte omaracle behålla mappen</string>
+    <string name="licenses_use_proot">kör Linux-systemet</string>
+</resources>
