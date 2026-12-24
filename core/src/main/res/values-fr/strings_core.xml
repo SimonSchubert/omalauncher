@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="activity_voice">Voix</string>
+    <string name="files_cancel">annuler</string>
+    <string name="prompt_speech_no_recognizer">pas de reconnaissance vocale sur ce téléphone</string>
+    <string name="prompt_speech_refused">la reconnaissance vocale du téléphone ne laisse pas les autres applis l’utiliser</string>
+    <string name="prompt_speech_failed">échec de la reconnaissance vocale (%1$d)</string>
+    <string name="prompt_speech_language">la saisie vocale n’est pas dispo dans cette langue</string>
+    <string name="prompt_speech_not_downloaded">la saisie vocale pour cette langue n’est pas téléchargée sur ce téléphone</string>
+    <string name="prompt_speech_mic_permission">autorisation du micro nécessaire</string>
+    <string name="prompt_speech_network">la reconnaissance vocale a besoin d’une connexion réseau</string>
+    <string name="home_retry">réessayer</string>
+    <string name="home_refresh">actualiser</string>
+    <string name="home_refreshing">actualisation</string>
+    <string name="home_job_failed">échec :</string>
+    <string name="home_job_whole_log">log complet</string>
+    <string name="home_job_less">moins</string>
+    <string name="home_job_copy">copier</string>
+    <string name="home_news_close">fermer</string>
+    <string name="home_clear_text">effacer</string>
+    <string name="home_back_to_voice">retour à la voix</string>
+    <string name="permissions_mic">micro</string>
+    <string name="style_corners_edge">carrés</string>
+    <string name="style_corners_soft">doux</string>
+    <string name="style_corners_round">ronds</string>
+    <string name="style_on">oui</string>
+    <string name="style_off">non</string>
+    <string name="gestures_lock_allow">activer</string>
+    <string name="gestures_lock_settings">paramètres</string>
+    <string name="gestures_lock_restricted">si android dit que c’est un paramètre restreint : infos de l’appli › ⋮ › autoriser les paramètres restreints, puis active-le</string>
+    <string name="agents_still_running">%1$s tourne encore : ferme-le, puis désinstalle-le à nouveau</string>
+    <string name="agents_install">installer</string>
+</resources>

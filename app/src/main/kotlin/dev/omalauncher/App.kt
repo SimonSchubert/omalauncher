@@ -18,6 +18,8 @@ class App :
 
     override val voiceHost get() = runtime
 
+    override val homeScreen get() = MainActivity::class.java
+
     override fun onCreate() {
         super.onCreate()
         if (BuildConfig.DEBUG) {

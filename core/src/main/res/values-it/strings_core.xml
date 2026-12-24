@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="activity_voice">Voce</string>
+    <string name="files_cancel">annulla</string>
+    <string name="prompt_speech_no_recognizer">nessun riconoscimento vocale su questo telefono</string>
+    <string name="prompt_speech_refused">il riconoscimento vocale del telefono non si lascia usare da altre app</string>
+    <string name="prompt_speech_failed">riconoscimento vocale non riuscito (%1$d)</string>
+    <string name="prompt_speech_language">il riconoscimento vocale non è disponibile in questa lingua</string>
+    <string name="prompt_speech_not_downloaded">il riconoscimento vocale per questa lingua non è scaricato su questo telefono</string>
+    <string name="prompt_speech_mic_permission">serve l’autorizzazione al microfono</string>
+    <string name="prompt_speech_network">il riconoscimento vocale ha bisogno di una connessione di rete</string>
+    <string name="home_retry">riprova</string>
+    <string name="home_refresh">aggiorna</string>
+    <string name="home_refreshing">aggiornamento in corso</string>
+    <string name="home_job_failed">errore:</string>
+    <string name="home_job_whole_log">log completo</string>
+    <string name="home_job_less">meno</string>
+    <string name="home_job_copy">copia</string>
+    <string name="home_news_close">chiudi</string>
+    <string name="home_clear_text">cancella</string>
+    <string name="home_back_to_voice">torna alla voce</string>
+    <string name="permissions_mic">microfono</string>
+    <string name="style_corners_edge">netti</string>
+    <string name="style_corners_soft">morbidi</string>
+    <string name="style_corners_round">tondi</string>
+    <string name="style_on">sì</string>
+    <string name="style_off">no</string>
+    <string name="gestures_lock_allow">attiva</string>
+    <string name="gestures_lock_settings">impostazioni</string>
+    <string name="gestures_lock_restricted">se android dice che è un’impostazione con limitazioni: info app › ⋮ › consenti impostazioni con limitazioni, poi attivalo</string>
+    <string name="agents_still_running">%1$s è ancora in esecuzione: chiudilo e poi riprova a rimuoverlo</string>
+    <string name="agents_install">installa</string>
+</resources>

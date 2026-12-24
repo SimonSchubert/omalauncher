@@ -20,7 +20,7 @@ import dev.omalauncher.ui.home.OwlAppWithTerminals
 import dev.omalauncher.ui.showStatusBar
 import dev.omalauncher.widgets.render.LocalInputFocus
 
-class OwlAppActivity : InstantActivity() {
+class OwlAppActivity : LauncherActivity() {
     private var name: String? = null
     private val asks = WidgetAsks(this)
     private val imagePicker = ImagePicker(this) { runtime }

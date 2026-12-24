@@ -46,7 +46,6 @@
     <string name="permissions_note">les widgets et les agents peuvent utiliser tout ce qui est activé ici. c’est android qui gère les interrupteurs : activer demande l’accès, désactiver ouvre les paramètres android correspondants</string>
     <string name="permissions_on">activé · %1$s</string>
     <string name="permissions_off">désactivé · %1$s</string>
-    <string name="permissions_mic">micro</string>
     <string name="permissions_mic_uses">le micro de la barre de saisie, Voix, les widgets qui écoutent</string>
     <string name="permissions_location">position</string>
     <string name="permissions_location_uses">approximative · widgets comme la météo, quand ils sont à l’écran · agents avec omalauncher location</string>

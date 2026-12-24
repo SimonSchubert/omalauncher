@@ -44,7 +44,6 @@
     <string name="permissions_note">widgeturile și agenții pot folosi tot ce e activat aici. comutatoarele sunt la android: activarea cere permisiunea, dezactivarea deschide setările android pentru ea</string>
     <string name="permissions_on">activat · %1$s</string>
     <string name="permissions_off">dezactivat · %1$s</string>
-    <string name="permissions_mic">microfon</string>
     <string name="permissions_mic_uses">microfonul din bara de comenzi, Voce, widgeturile care ascultă</string>
     <string name="permissions_location">locație</string>
     <string name="permissions_location_uses">aproximativă · widgeturi precum vremea, cât sunt pe ecran · agenți cu omalauncher location</string>

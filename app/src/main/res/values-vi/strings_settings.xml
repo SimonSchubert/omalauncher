@@ -53,7 +53,6 @@
     <!-- %1$s is what uses the permission, like "the prompt bar's mic". -->
     <string name="permissions_on">bật · %1$s</string>
     <string name="permissions_off">tắt · %1$s</string>
-    <string name="permissions_mic">micrô</string>
     <string name="permissions_mic_uses">micrô của thanh nhập, Giọng nói, tiện ích nghe âm thanh</string>
     <string name="permissions_location">vị trí</string>
     <string name="permissions_location_uses">gần đúng · tiện ích như thời tiết, khi đang hiện trên màn hình · tác nhân qua omalauncher location</string>

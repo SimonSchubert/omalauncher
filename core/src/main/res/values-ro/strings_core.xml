@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="activity_voice">Voce</string>
+    <string name="files_cancel">anulează</string>
+    <string name="prompt_speech_no_recognizer">telefonul nu are recunoaștere vocală</string>
+    <string name="prompt_speech_refused">recunoașterea vocală a telefonului nu poate fi folosită de alte aplicații</string>
+    <string name="prompt_speech_failed">recunoașterea vocală nu a reușit (%1$d)</string>
+    <string name="prompt_speech_language">recunoașterea vocală nu e disponibilă în limba asta</string>
+    <string name="prompt_speech_not_downloaded">recunoașterea vocală pentru limba asta nu e descărcată pe telefon</string>
+    <string name="prompt_speech_mic_permission">e nevoie de permisiunea pentru microfon</string>
+    <string name="prompt_speech_network">recunoașterea vocală are nevoie de o conexiune la rețea</string>
+    <string name="home_retry">reîncearcă</string>
+    <string name="home_refresh">actualizează</string>
+    <string name="home_refreshing">se actualizează</string>
+    <string name="home_job_failed">nu a reușit:</string>
+    <string name="home_job_whole_log">tot jurnalul</string>
+    <string name="home_job_less">mai puțin</string>
+    <string name="home_job_copy">copiază</string>
+    <string name="home_news_close">închide</string>
+    <string name="home_clear_text">șterge</string>
+    <string name="home_back_to_voice">înapoi la voce</string>
+    <string name="permissions_mic">microfon</string>
+    <string name="style_corners_edge">drepte</string>
+    <string name="style_corners_soft">line</string>
+    <string name="style_corners_round">rotunde</string>
+    <string name="style_on">da</string>
+    <string name="style_off">nu</string>
+    <string name="gestures_lock_allow">activează</string>
+    <string name="gestures_lock_settings">setări</string>
+    <string name="gestures_lock_restricted">dacă android spune că e o setare restricționată: informații despre aplicație › ⋮ › permite setările restricționate, apoi activeaz-o</string>
+    <string name="agents_still_running">%1$s încă rulează: închide-l, apoi elimină-l din nou</string>
+    <string name="agents_install">instalează</string>
+</resources>

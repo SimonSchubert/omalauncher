@@ -53,7 +53,6 @@
     <!-- %1$s is what uses the permission, like "the prompt bar's mic". -->
     <string name="permissions_on">사용 · %1$s</string>
     <string name="permissions_off">사용 안함 · %1$s</string>
-    <string name="permissions_mic">마이크</string>
     <string name="permissions_mic_uses">프롬프트 바의 마이크, 음성 기능, 음성을 듣는 위젯</string>
     <string name="permissions_location">위치</string>
     <string name="permissions_location_uses">대략적인 위치 · 화면에 표시된 날씨 등의 위젯 · omalauncher location을 사용하는 에이전트</string>

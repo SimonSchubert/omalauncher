@@ -45,7 +45,6 @@
     <string name="permissions_note">widgety a agenti mohou používat vše, co je tu zapnuté. přepínače spravuje android: zapnutí požádá o oprávnění, vypnutí otevře příslušné nastavení androidu</string>
     <string name="permissions_on">zapnuto · %1$s</string>
     <string name="permissions_off">vypnuto · %1$s</string>
-    <string name="permissions_mic">mikrofon</string>
     <string name="permissions_mic_uses">mikrofon v zadávacím řádku, Hlas, widgety, které poslouchají</string>
     <string name="permissions_location">poloha</string>
     <string name="permissions_location_uses">přibližná · widgety jako počasí, když jsou na obrazovce · agenti přes omalauncher location</string>

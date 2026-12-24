@@ -46,7 +46,6 @@
     <string name="permissions_note">los widgets y los agentes pueden usar todo lo que esté activado aquí. los permisos se controlan en android: al activar uno, android te lo pide; al desactivarlo, se abre su configuración en android</string>
     <string name="permissions_on">activado · %1$s</string>
     <string name="permissions_off">desactivado · %1$s</string>
-    <string name="permissions_mic">micrófono</string>
     <string name="permissions_mic_uses">el micrófono de la barra de prompt, Voz, widgets que escuchan</string>
     <string name="permissions_location">ubicación</string>
     <string name="permissions_location_uses">aproximada · widgets como el clima, mientras están en pantalla · agentes con omalauncher location</string>

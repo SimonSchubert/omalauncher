@@ -1,5 +1,6 @@
 package dev.omalauncher.linux
 
+import dev.omalauncher.Sources
 import dev.omalauncher.widgets.BuildLimits
 import dev.omalauncher.widgets.WidgetEngine
 import org.junit.After
@@ -13,7 +14,7 @@ import java.util.concurrent.TimeUnit
 import kotlin.io.path.createTempDirectory
 
 class OmalauncherScriptTest {
-    private val script = File("src/main/assets/omalauncher.sh")
+    private val script = Sources.file("assets/omalauncher.sh")
     private lateinit var dir: File
     private lateinit var inbox: File
 
@@ -218,7 +219,7 @@ class OmalauncherScriptTest {
 
     private fun commands(): Set<String> =
         listOf("PhoneCommands", "LauncherCommands").flatMapTo(mutableSetOf("version")) { name ->
-            val source = File("src/main/kotlin/dev/omalauncher/linux/$name.kt").readText()
+            val source = Sources.file("kotlin/dev/omalauncher/linux/$name.kt").readText()
             Regex("""^            "(\w+)" to \{""", RegexOption.MULTILINE).findAll(source).map { it.groupValues[1] }
         } - LauncherCommands.UNLISTED
 

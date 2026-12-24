@@ -7,7 +7,6 @@
     <string name="activity_terminal">เทอร์มินัล</string>
     <string name="activity_app">แอป</string>
     <string name="activity_files">ไฟล์</string>
-    <string name="activity_voice">Voice</string>
     <string name="activity_settings">การตั้งค่า</string>
     <string name="notification_listener">วิดเจ็ตของ Omalauncher</string>
 </resources>

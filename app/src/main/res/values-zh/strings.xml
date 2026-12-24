@@ -7,7 +7,6 @@
     <string name="activity_terminal">终端</string>
     <string name="activity_app">应用</string>
     <string name="activity_files">文件</string>
-    <string name="activity_voice">语音</string>
     <string name="activity_settings">设置</string>
     <string name="notification_listener">Omalauncher 小组件</string>
 </resources>

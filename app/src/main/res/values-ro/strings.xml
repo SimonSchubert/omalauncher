@@ -7,7 +7,6 @@
     <string name="activity_terminal">Terminal</string>
     <string name="activity_app">Aplicație</string>
     <string name="activity_files">Fișiere</string>
-    <string name="activity_voice">Voce</string>
     <string name="activity_settings">Setări</string>
     <string name="notification_listener">Widgeturi Omalauncher</string>
 </resources>

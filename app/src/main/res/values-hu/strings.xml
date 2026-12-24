@@ -7,7 +7,6 @@
     <string name="activity_terminal">Terminál</string>
     <string name="activity_app">Alkalmazás</string>
     <string name="activity_files">Fájlok</string>
-    <string name="activity_voice">Hang</string>
     <string name="activity_settings">Beállítások</string>
     <string name="notification_listener">Omalauncher-widgetek</string>
 </resources>

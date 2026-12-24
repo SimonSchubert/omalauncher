@@ -44,7 +44,6 @@
     <string name="permissions_note">这里开启的权限，小组件和智能体都可以使用。开关由 android 掌管：开启时会请求授权，关闭时打开 android 设置中的对应页面</string>
     <string name="permissions_on">已开启 · %1$s</string>
     <string name="permissions_off">已关闭 · %1$s</string>
-    <string name="permissions_mic">麦克风</string>
     <string name="permissions_mic_uses">输入栏的麦克风、语音、会聆听的小组件</string>
     <string name="permissions_location">位置</string>
     <string name="permissions_location_uses">大致位置 · 天气等小组件，仅在显示时 · 智能体用 omalauncher location</string>

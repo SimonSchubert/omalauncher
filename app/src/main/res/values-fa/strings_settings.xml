@@ -54,7 +54,6 @@
     <!-- %1$s is what uses the permission, like "the prompt bar's mic". -->
     <string name="permissions_on">روشن · ⁨%1$s⁩</string>
     <string name="permissions_off">خاموش · ⁨%1$s⁩</string>
-    <string name="permissions_mic">میکروفون</string>
     <string name="permissions_mic_uses">میکروفون نوار ورودی، «صدا»، ابزارک‌هایی که گوش می‌دهند</string>
     <string name="permissions_location">مکان</string>
     <string name="permissions_location_uses">تقریبی · ابزارک‌هایی مثل آب‌وهوا، تا وقتی روی صفحه‌اند · عامل‌ها با ⁨omalauncher location⁩</string>

@@ -44,7 +44,6 @@
     <string name="permissions_note">這裡開啟的權限，小工具和 AI 代理都可以使用。開關由 android 掌管：開啟時會要求授權，關閉時開啟 android 設定中的對應頁面</string>
     <string name="permissions_on">已開啟 · %1$s</string>
     <string name="permissions_off">已關閉 · %1$s</string>
-    <string name="permissions_mic">麥克風</string>
     <string name="permissions_mic_uses">輸入列的麥克風、語音、會聆聽的小工具</string>
     <string name="permissions_location">位置</string>
     <string name="permissions_location_uses">大致位置 · 天氣等小工具，僅在顯示時 · AI 代理用 omalauncher location</string>

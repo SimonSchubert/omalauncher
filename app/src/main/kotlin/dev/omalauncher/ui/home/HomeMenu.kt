@@ -30,6 +30,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.stringResource
+import dev.omalauncher.ui.voice.VoiceIcon
 import dev.omalauncher.R
 import dev.omalauncher.Runtime
 import dev.omalauncher.widgets.lang.OwlKind

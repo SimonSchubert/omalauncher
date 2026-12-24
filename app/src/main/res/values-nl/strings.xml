@@ -7,7 +7,6 @@
     <string name="activity_terminal">Terminal</string>
     <string name="activity_app">App</string>
     <string name="activity_files">Bestanden</string>
-    <string name="activity_voice">Spraak</string>
     <string name="activity_settings">Instellingen</string>
     <string name="notification_listener">Omalauncher-widgets</string>
 </resources>

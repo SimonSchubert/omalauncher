@@ -56,7 +56,6 @@
     <!-- %1$s is what uses the permission, like "the prompt bar's mic". -->
     <string name="permissions_on">wł. · %1$s</string>
     <string name="permissions_off">wył. · %1$s</string>
-    <string name="permissions_mic">mikrofon</string>
     <string name="permissions_mic_uses">mikrofon paska poleceń, Głos, widżety, które słuchają</string>
     <string name="permissions_location">lokalizacja</string>
     <string name="permissions_location_uses">przybliżona · widżety takie jak pogoda, gdy są na ekranie · agenci przez omalauncher location</string>

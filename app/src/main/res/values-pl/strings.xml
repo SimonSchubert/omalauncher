@@ -8,7 +8,6 @@
     <string name="activity_terminal">Terminal</string>
     <string name="activity_app">Aplikacja</string>
     <string name="activity_files">Pliki</string>
-    <string name="activity_voice">Głos</string>
     <string name="activity_settings">Ustawienia</string>
     <!-- In Android's notification access settings. -->
     <string name="notification_listener">Widżety Omalaunchera</string>

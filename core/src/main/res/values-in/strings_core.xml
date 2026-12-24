@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="activity_voice">Suara</string>
+    <string name="files_cancel">batal</string>
+    <string name="prompt_speech_no_recognizer">tidak ada pengenalan ucapan di ponsel ini</string>
+    <string name="prompt_speech_refused">pengenalan ucapan ponsel tidak mengizinkan aplikasi lain memakainya</string>
+    <string name="prompt_speech_failed">pengenalan ucapan gagal (%1$d)</string>
+    <string name="prompt_speech_language">pengenalan ucapan tidak tersedia untuk bahasa ini</string>
+    <string name="prompt_speech_not_downloaded">pengenalan ucapan untuk bahasa ini belum diunduh di ponsel ini</string>
+    <string name="prompt_speech_mic_permission">perlu izin mikrofon</string>
+    <string name="prompt_speech_network">pengenalan ucapan memerlukan koneksi jaringan</string>
+    <string name="home_retry">coba lagi</string>
+    <string name="home_refresh">muat ulang</string>
+    <string name="home_refreshing">memuat ulang</string>
+    <string name="home_job_failed">gagal:</string>
+    <string name="home_job_whole_log">log lengkap</string>
+    <string name="home_job_less">ringkas</string>
+    <string name="home_job_copy">salin</string>
+    <string name="home_news_close">tutup</string>
+    <string name="home_clear_text">hapus</string>
+    <string name="home_back_to_voice">kembali ke suara</string>
+    <string name="permissions_mic">mikrofon</string>
+    <string name="style_corners_edge">tajam</string>
+    <string name="style_corners_soft">lembut</string>
+    <string name="style_corners_round">bulat</string>
+    <string name="style_on">aktif</string>
+    <string name="style_off">nonaktif</string>
+    <string name="gestures_lock_allow">aktifkan</string>
+    <string name="gestures_lock_settings">setelan</string>
+    <string name="gestures_lock_restricted">jika android bilang ini setelan terbatas: info aplikasi › ⋮ › izinkan setelan terbatas, lalu aktifkan</string>
+    <string name="agents_still_running">%1$s masih berjalan: tutup dulu, lalu hapus lagi</string>
+    <string name="agents_install">instal</string>
+</resources>

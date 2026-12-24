@@ -45,7 +45,6 @@
     <string name="permissions_note">widget’lar ve ajanlar burada açık olan her şeyi kullanabilir. anahtarlar android’de: açmak izin ister, kapatmak android’in ilgili ayarlarını açar</string>
     <string name="permissions_on">açık · %1$s</string>
     <string name="permissions_off">kapalı · %1$s</string>
-    <string name="permissions_mic">mikrofon</string>
     <string name="permissions_mic_uses">giriş çubuğunun mikrofonu, Ses, dinleyen widget’lar</string>
     <string name="permissions_location">konum</string>
     <string name="permissions_location_uses">yaklaşık · hava durumu gibi widget’lar, ekrandayken · omalauncher location ile ajanlar</string>

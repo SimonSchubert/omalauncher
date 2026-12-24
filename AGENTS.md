@@ -76,6 +76,9 @@ These are what CI runs (`.github/workflows/ci.yml`), apart from
 - **No `inline` functions in owl that the app calls.** owl builds for JVM 17,
   the app for JVM 11, so an inline owl function fails the app build
   (`INLINE_FROM_HIGHER_PLATFORM`). Write a plain method instead.
+- **`core/` uses nothing from `app/`.** It's the code the launcher shares with
+  an app that has only the voice agent; `app` compiles it as its own source. See
+  ARCHITECTURE.md "Source layout".
 - **UI text goes in `res/values/strings_<area>.xml`**, with a translation in
   every `values-*` folder (ar, cs, de, es, fa, fr, hu, in, it, ja, ko, nl, pl, pt, ro, ru, th, tr, uk, vi, zh, and b+zh+Hant for Traditional Chinese). `HardcodedTextTest` fails on
   literal text in UI calls. Read [docs/translations.md](docs/translations.md)

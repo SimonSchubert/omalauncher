@@ -81,7 +81,7 @@ import dev.omalauncher.graphics.decodeSvgIcon
 import dev.omalauncher.ui.storeSvg
 import dev.omalauncher.upgrade.Provisioner
 import dev.omalauncher.wayland.AndroidClipboard
-import dev.omalauncher.wayland.GuestImages
+import dev.omalauncher.linux.GuestImages
 import dev.omalauncher.wayland.OutputInfo
 import dev.omalauncher.wayland.WaylandServer
 import dev.omalauncher.wayland.XdgToplevel

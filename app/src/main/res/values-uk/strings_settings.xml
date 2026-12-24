@@ -47,7 +47,6 @@
     <string name="permissions_note">віджети й агенти можуть користуватися всім, що тут увімкнено. перемикачами керує android: увімкнення запитує дозвіл, а вимкнення відкриває налаштування android</string>
     <string name="permissions_on">увімк · %1$s</string>
     <string name="permissions_off">вимк · %1$s</string>
-    <string name="permissions_mic">мікрофон</string>
     <string name="permissions_mic_uses">мікрофон у рядку введення, Голос, віджети, що слухають</string>
     <string name="permissions_location">місцезнаходження</string>
     <string name="permissions_location_uses">приблизне · віджети на кшталт погоди, поки вони на екрані · агенти через omalauncher location</string>

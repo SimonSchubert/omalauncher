@@ -45,7 +45,6 @@
     <string name="permissions_note">widgets en agents kunnen alles gebruiken wat hier aanstaat. android beheert de schakelaars: aanzetten vraagt om toestemming, uitzetten opent de android-instellingen ervoor</string>
     <string name="permissions_on">aan · %1$s</string>
     <string name="permissions_off">uit · %1$s</string>
-    <string name="permissions_mic">microfoon</string>
     <string name="permissions_mic_uses">de microfoon van de invoerbalk, Spraak, widgets die luisteren</string>
     <string name="permissions_location">locatie</string>
     <string name="permissions_location_uses">bij benadering · widgets zoals het weer, zolang ze op het scherm staan · agents met omalauncher location</string>

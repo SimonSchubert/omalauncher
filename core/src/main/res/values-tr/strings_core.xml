@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="activity_voice">Ses</string>
+    <string name="files_cancel">iptal</string>
+    <string name="prompt_speech_no_recognizer">bu telefonda konuşma tanıyıcı yok</string>
+    <string name="prompt_speech_refused">telefonun konuşma tanıyıcısı diğer uygulamaların onu kullanmasına izin vermiyor</string>
+    <string name="prompt_speech_failed">konuşma tanıma başarısız oldu (%1$d)</string>
+    <string name="prompt_speech_language">konuşma tanıma bu dilde kullanılamıyor</string>
+    <string name="prompt_speech_not_downloaded">bu dil için konuşma tanıma bu telefona indirilmemiş</string>
+    <string name="prompt_speech_mic_permission">mikrofon izni gerekli</string>
+    <string name="prompt_speech_network">konuşma tanıma için ağ bağlantısı gerekli</string>
+    <string name="home_retry">tekrar dene</string>
+    <string name="home_refresh">yenile</string>
+    <string name="home_refreshing">yenileniyor</string>
+    <string name="home_job_failed">başarısız:</string>
+    <string name="home_job_whole_log">tüm günlük</string>
+    <string name="home_job_less">daha az</string>
+    <string name="home_job_copy">kopyala</string>
+    <string name="home_news_close">kapat</string>
+    <string name="home_clear_text">temizle</string>
+    <string name="home_back_to_voice">sese dön</string>
+    <string name="permissions_mic">mikrofon</string>
+    <string name="style_corners_edge">keskin</string>
+    <string name="style_corners_soft">yumuşak</string>
+    <string name="style_corners_round">yuvarlak</string>
+    <string name="style_on">açık</string>
+    <string name="style_off">kapalı</string>
+    <string name="gestures_lock_allow">aç</string>
+    <string name="gestures_lock_settings">ayarlar</string>
+    <string name="gestures_lock_restricted">android bunun kısıtlanmış bir ayar olduğunu söylerse: uygulama bilgisi › ⋮ › kısıtlanmış ayarlara izin ver, sonra aç</string>
+    <string name="agents_still_running">%1$s hâlâ çalışıyor: kapat, sonra tekrar kaldır</string>
+    <string name="agents_install">yükle</string>
+</resources>

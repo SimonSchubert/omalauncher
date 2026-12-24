@@ -58,7 +58,6 @@
     <!-- %1$s is what uses the permission, like "the prompt bar's mic". -->
     <string name="permissions_on">مفعّل · ⁨%1$s⁩</string>
     <string name="permissions_off">غير مفعّل · ⁨%1$s⁩</string>
-    <string name="permissions_mic">الميكروفون</string>
     <string name="permissions_mic_uses">ميكروفون شريط الإدخال، الصوت، الأدوات التي تستمع</string>
     <string name="permissions_location">الموقع</string>
     <string name="permissions_location_uses">تقريبي · أدوات مثل الطقس، أثناء ظهورها على الشاشة · الوكلاء عبر omalauncher location</string>

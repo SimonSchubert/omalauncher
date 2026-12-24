@@ -8,7 +8,6 @@
     <string name="activity_terminal">터미널</string>
     <string name="activity_app">앱</string>
     <string name="activity_files">파일</string>
-    <string name="activity_voice">음성</string>
     <string name="activity_settings">설정</string>
     <!-- In Android's notification access settings. -->
     <string name="notification_listener">Omalauncher 위젯</string>

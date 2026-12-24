@@ -33,6 +33,13 @@ android {
 
     buildFeatures { buildConfig = true }
 
+    sourceSets.getByName("main") {
+        val sharedWithAgentApp = rootProject.file("core/src/main")
+        kotlin.directories.add("$sharedWithAgentApp/kotlin")
+        res.directories.add("$sharedWithAgentApp/res")
+        assets.directories.add("$sharedWithAgentApp/assets")
+    }
+
     dependenciesInfo {
         includeInApk = false
         includeInBundle = false
@@ -91,6 +98,7 @@ android {
 tasks.withType<Test>().configureEach {
     inputs.dir("src/main/assets/widgets")
     inputs.dir("src/main/cpp")
+    inputs.dir(rootProject.file("core/src"))
     inputs.dir("src/main/assets")
     inputs.dir(rootProject.file("owl/src"))
     inputs.dir(rootProject.file("scripts"))

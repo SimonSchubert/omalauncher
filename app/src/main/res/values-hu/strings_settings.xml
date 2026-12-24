@@ -43,7 +43,6 @@
     <string name="permissions_note">a widgetek és az ügynökök mindent használhatnak, ami itt be van kapcsolva. a kapcsolókat az android kezeli: a bekapcsolás engedélyt kér, a kikapcsolás megnyitja az android megfelelő beállítását</string>
     <string name="permissions_on">be · %1$s</string>
     <string name="permissions_off">ki · %1$s</string>
-    <string name="permissions_mic">mikrofon</string>
     <string name="permissions_mic_uses">a beviteli sáv mikrofonja, a Hang és a figyelő widgetek</string>
     <string name="permissions_location">hely</string>
     <string name="permissions_location_uses">hozzávetőleges · például az időjárás-widgetnek, amíg a képernyőn van · ügynököknek az omalauncher location paranccsal</string>

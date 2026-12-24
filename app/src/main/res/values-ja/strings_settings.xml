@@ -44,7 +44,6 @@
     <string name="permissions_note">ここでオンになっているものは、ウィジェットとエージェントが利用できます。スイッチを管理しているのは android です。オンにすると許可を求める画面が出て、オフにすると android の設定が開きます</string>
     <string name="permissions_on">オン · %1$s</string>
     <string name="permissions_off">オフ · %1$s</string>
-    <string name="permissions_mic">マイク</string>
     <string name="permissions_mic_uses">プロンプトバーのマイク、Voice、音声を聞き取るウィジェット</string>
     <string name="permissions_location">位置情報</string>
     <string name="permissions_location_uses">おおよその位置情報 · 天気などのウィジェット（表示中のみ） · omalauncher location を使うエージェント</string>

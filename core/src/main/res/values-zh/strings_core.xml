@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="activity_voice">语音</string>
+    <string name="files_cancel">取消</string>
+    <string name="prompt_speech_no_recognizer">这台手机上没有语音识别器</string>
+    <string name="prompt_speech_refused">手机的语音识别器不允许其他应用使用</string>
+    <string name="prompt_speech_failed">语音识别失败（%1$d）</string>
+    <string name="prompt_speech_language">这种语言无法使用语音输入</string>
+    <string name="prompt_speech_not_downloaded">这部手机还没有下载这种语言的语音输入</string>
+    <string name="prompt_speech_mic_permission">需要麦克风权限</string>
+    <string name="prompt_speech_network">语音识别需要网络连接</string>
+    <string name="home_retry">重试</string>
+    <string name="home_refresh">刷新</string>
+    <string name="home_refreshing">正在刷新</string>
+    <string name="home_job_failed">失败：</string>
+    <string name="home_job_whole_log">完整日志</string>
+    <string name="home_job_less">收起</string>
+    <string name="home_job_copy">复制</string>
+    <string name="home_news_close">关闭</string>
+    <string name="home_clear_text">清除</string>
+    <string name="home_back_to_voice">返回语音</string>
+    <string name="permissions_mic">麦克风</string>
+    <string name="style_corners_edge">直角</string>
+    <string name="style_corners_soft">微圆</string>
+    <string name="style_corners_round">圆润</string>
+    <string name="style_on">开</string>
+    <string name="style_off">关</string>
+    <string name="gestures_lock_allow">开启</string>
+    <string name="gestures_lock_settings">设置</string>
+    <string name="gestures_lock_restricted">如果 android 提示这是受限制的设置：应用信息 › ⋮ › 允许受限制的设置，然后再开启</string>
+    <string name="agents_still_running">%1$s 仍在运行：请先关闭，再移除一次</string>
+    <string name="agents_install">安装</string>
+</resources>

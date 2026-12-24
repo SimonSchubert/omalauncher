@@ -49,7 +49,6 @@
     <string name="permissions_note">widgets und agenten können alles nutzen, was hier an ist. die schalter hat android: einschalten fragt nach, ausschalten öffnet die android-einstellungen dazu</string>
     <string name="permissions_on">an · %1$s</string>
     <string name="permissions_off">aus · %1$s</string>
-    <string name="permissions_mic">mikrofon</string>
     <string name="permissions_mic_uses">das mikro in der eingabeleiste, Sprechen, widgets, die zuhören</string>
     <string name="permissions_location">standort</string>
     <string name="permissions_location_uses">ungefähr · widgets wie das wetter, solange sie zu sehen sind · agenten mit omalauncher location</string>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="activity_voice">Głos</string>
+    <string name="files_cancel">anuluj</string>
+    <!-- Speech input errors, in the prompt bar and to widgets. -->
+    <string name="prompt_speech_no_recognizer">brak rozpoznawania mowy na tym telefonie</string>
+    <string name="prompt_speech_refused">rozpoznawanie mowy w telefonie nie pozwala innym aplikacjom z niego korzystać</string>
+    <!-- %1$d is the recognizer's error code. -->
+    <string name="prompt_speech_failed">rozpoznawanie mowy nie powiodło się (%1$d)</string>
+    <string name="prompt_speech_language">mowa nie jest dostępna w tym języku</string>
+    <string name="prompt_speech_not_downloaded">mowa dla tego języka nie jest pobrana na ten telefon</string>
+    <string name="prompt_speech_mic_permission">wymagane uprawnienie do mikrofonu</string>
+    <string name="prompt_speech_network">rozpoznawanie mowy wymaga połączenia z siecią</string>
+    <string name="home_retry">ponów</string>
+    <!-- Screen reader labels of a list's refresh button. -->
+    <string name="home_refresh">odśwież</string>
+    <string name="home_refreshing">odświeżanie</string>
+    <!-- Above the last lines of a Linux job that failed. -->
+    <string name="home_job_failed">niepowodzenie:</string>
+    <!-- Under the last lines of a Linux job: opens all of it, closes it again, copies it. -->
+    <string name="home_job_whole_log">cały dziennik</string>
+    <string name="home_job_less">mniej</string>
+    <string name="home_job_copy">kopiuj</string>
+    <!-- A message from the developer, shown once over home. -->
+    <string name="home_news_close">zamknij</string>
+    <string name="home_clear_text">wyczyść</string>
+    <string name="home_back_to_voice">wróć do głosu</string>
+    <string name="permissions_mic">mikrofon</string>
+    <string name="style_corners_edge">ostre</string>
+    <string name="style_corners_soft">łagodne</string>
+    <string name="style_corners_round">okrągłe</string>
+    <string name="style_on">wł.</string>
+    <string name="style_off">wył.</string>
+    <string name="gestures_lock_allow">włącz</string>
+    <string name="gestures_lock_settings">ustawienia</string>
+    <string name="gestures_lock_restricted">jeśli android mówi, że to ustawienie z ograniczonym dostępem: informacje o aplikacji › ⋮ › zezwól na ustawienia z ograniczonym dostępem, a potem ją włącz</string>
+    <string name="agents_still_running">%1$s nadal działa: zamknij go, a potem usuń ponownie</string>
+    <string name="agents_install">zainstaluj</string>
+</resources>

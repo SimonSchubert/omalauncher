@@ -47,7 +47,6 @@
     <string name="permissions_note">виджеты и агенты могут пользоваться всем, что здесь включено. переключателями управляет android: включение запрашивает разрешение, а выключение открывает настройки android</string>
     <string name="permissions_on">вкл · %1$s</string>
     <string name="permissions_off">выкл · %1$s</string>
-    <string name="permissions_mic">микрофон</string>
     <string name="permissions_mic_uses">микрофон в строке ввода, Голос, виджеты, которые слушают</string>
     <string name="permissions_location">местоположение</string>
     <string name="permissions_location_uses">приблизительное · виджеты вроде погоды, пока они на экране · агенты через omalauncher location</string>

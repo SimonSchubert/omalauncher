@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bits of UI the launcher and the agent app share that belong to no other area. -->
+<resources>
+    <string name="activity_voice">Voice</string>
+    <string name="files_cancel">cancel</string>
+    <!-- Speech input errors, in the prompt bar and to widgets. -->
+    <string name="prompt_speech_no_recognizer">no speech recognizer on this phone</string>
+    <string name="prompt_speech_refused">the phone\'s speech recognizer doesn\'t let other apps use it</string>
+    <!-- %1$d is the recognizer's error code. -->
+    <string name="prompt_speech_failed">speech recognition failed (%1$d)</string>
+    <string name="prompt_speech_language">speech isn\'t available in this language</string>
+    <string name="prompt_speech_not_downloaded">speech for this language isn\'t downloaded on this phone</string>
+    <string name="prompt_speech_mic_permission">microphone permission needed</string>
+    <string name="prompt_speech_network">speech recognition needs a network connection</string>
+    <string name="home_retry">retry</string>
+    <!-- Screen reader labels of a list's refresh button. -->
+    <string name="home_refresh">refresh</string>
+    <string name="home_refreshing">refreshing</string>
+    <!-- Above the last lines of a Linux job that failed. -->
+    <string name="home_job_failed">failed:</string>
+    <!-- Under the last lines of a Linux job: opens all of it, closes it again, copies it. -->
+    <string name="home_job_whole_log">whole log</string>
+    <string name="home_job_less">less</string>
+    <string name="home_job_copy">copy</string>
+    <!-- A message from the developer, shown once over home. -->
+    <string name="home_news_close">close</string>
+    <string name="home_clear_text">clear</string>
+    <string name="home_back_to_voice">back to voice</string>
+    <string name="permissions_mic">microphone</string>
+    <string name="style_corners_edge">edge</string>
+    <string name="style_corners_soft">soft</string>
+    <string name="style_corners_round">round</string>
+    <string name="style_on">on</string>
+    <string name="style_off">off</string>
+    <string name="gestures_lock_allow">turn on</string>
+    <string name="gestures_lock_settings">settings</string>
+    <string name="gestures_lock_restricted">if android says it\'s a restricted setting: app info › ⋮ › allow restricted settings, then turn it on</string>
+    <string name="agents_still_running">%1$s is still running: close it, then remove it again</string>
+    <string name="agents_install">install</string>
+</resources>

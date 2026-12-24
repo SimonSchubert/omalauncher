@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="activity_voice">Sprechen</string>
+    <string name="files_cancel">abbrechen</string>
+    <string name="prompt_speech_no_recognizer">keine spracherkennung auf diesem smartphone</string>
+    <string name="prompt_speech_refused">die spracherkennung des smartphones lässt andere apps nicht ran</string>
+    <string name="prompt_speech_failed">spracherkennung hat nicht geklappt (%1$d)</string>
+    <string name="prompt_speech_language">spracheingabe gibt\'s in dieser sprache nicht</string>
+    <string name="prompt_speech_not_downloaded">spracheingabe für diese sprache ist auf diesem smartphone nicht geladen</string>
+    <string name="prompt_speech_mic_permission">mikrofon-berechtigung fehlt</string>
+    <string name="prompt_speech_network">spracherkennung braucht eine netzwerkverbindung</string>
+    <string name="home_retry">nochmal versuchen</string>
+    <string name="home_refresh">aktualisieren</string>
+    <string name="home_refreshing">wird aktualisiert</string>
+    <string name="home_job_failed">schiefgegangen:</string>
+    <string name="home_job_whole_log">ganzes log</string>
+    <string name="home_job_less">weniger</string>
+    <string name="home_job_copy">kopieren</string>
+    <string name="home_news_close">schließen</string>
+    <string name="home_clear_text">leeren</string>
+    <string name="home_back_to_voice">zurück zum sprechen</string>
+    <string name="permissions_mic">mikrofon</string>
+    <string name="style_corners_edge">eckig</string>
+    <string name="style_corners_soft">weich</string>
+    <string name="style_corners_round">rund</string>
+    <string name="style_on">an</string>
+    <string name="style_off">aus</string>
+    <string name="gestures_lock_allow">einschalten</string>
+    <string name="gestures_lock_settings">einstellungen</string>
+    <string name="gestures_lock_restricted">wenn android sagt, es sei eine eingeschränkte einstellung: app-info › ⋮ › eingeschränkte einstellungen zulassen, dann einschalten</string>
+    <string name="agents_still_running">%1$s läuft noch: schließ es und deinstalliere es dann nochmal</string>
+    <string name="agents_install">installieren</string>
+</resources>

@@ -26,7 +26,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat
 import dev.omalauncher.theme.Style
-import dev.omalauncher.wayland.GuestImages
+import dev.omalauncher.linux.GuestImages
 import dev.omalauncher.wayland.Keys
 import dev.omalauncher.widgets.lang.KeyNames
 import kotlin.concurrent.thread
@@ -38,19 +38,6 @@ class StickyModifier(
     val code: Int,
 ) {
     var latch by mutableStateOf(Latch.Off)
-}
-
-interface KeyTarget {
-    fun key(
-        code: Int,
-        pressed: Boolean,
-    )
-
-    fun typeCodePoint(cp: Int)
-
-    fun paste(text: String)
-
-    fun composing(text: CharSequence) = Unit
 }
 
 class KeyboardBridge(

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="activity_voice">Voz</string>
+    <string name="files_cancel">cancelar</string>
+    <string name="prompt_speech_no_recognizer">no hay reconocimiento de voz en este teléfono</string>
+    <string name="prompt_speech_refused">el reconocimiento de voz del teléfono no deja que otras apps lo usen</string>
+    <string name="prompt_speech_failed">falló el reconocimiento de voz (%1$d)</string>
+    <string name="prompt_speech_language">el reconocimiento de voz no está disponible en este idioma</string>
+    <string name="prompt_speech_not_downloaded">el reconocimiento de voz de este idioma no está descargado en este teléfono</string>
+    <string name="prompt_speech_mic_permission">se necesita permiso de micrófono</string>
+    <string name="prompt_speech_network">el reconocimiento de voz necesita conexión a internet</string>
+    <string name="home_retry">reintentar</string>
+    <string name="home_refresh">actualizar</string>
+    <string name="home_refreshing">actualizando</string>
+    <string name="home_job_failed">falló:</string>
+    <string name="home_job_whole_log">registro completo</string>
+    <string name="home_job_less">menos</string>
+    <string name="home_job_copy">copiar</string>
+    <string name="home_news_close">cerrar</string>
+    <string name="home_clear_text">borrar</string>
+    <string name="home_back_to_voice">volver a voz</string>
+    <string name="permissions_mic">micrófono</string>
+    <string name="style_corners_edge">rectas</string>
+    <string name="style_corners_soft">suaves</string>
+    <string name="style_corners_round">redondas</string>
+    <string name="style_on">sí</string>
+    <string name="style_off">no</string>
+    <string name="gestures_lock_allow">activar</string>
+    <string name="gestures_lock_settings">configuración</string>
+    <string name="gestures_lock_restricted">si android dice que es un ajuste restringido: info de la app › ⋮ › permitir ajustes restringidos, y luego actívalo</string>
+    <string name="agents_still_running">%1$s sigue abierto: ciérralo y vuelve a desinstalarlo</string>
+    <string name="agents_install">instalar</string>
+</resources>

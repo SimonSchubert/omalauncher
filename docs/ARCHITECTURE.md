@@ -22,9 +22,20 @@ never touches it: `files/omarchy` is `~/.local/share/omarchy` and
 
 ## Source layout
 
-Paths are under `app/src/main/kotlin/dev/omalauncher/` unless they start with
-a module folder; the OWL language is under
-`owl/src/main/kotlin/dev/omalauncher/widgets/`.
+Paths are under `app/src/main/kotlin/dev/omalauncher/` or
+`core/src/main/kotlin/dev/omalauncher/` unless they start with a module folder;
+the OWL language is under `owl/src/main/kotlin/dev/omalauncher/widgets/`.
+
+`core/` is what an app with only the voice agent needs too: Linux without
+windows, the coding agents, Voice, the screen agent, the built-in terminal, and
+the UI, theme and storage code under them, with their strings, assets and C. It
+isn't a Gradle module: `app` compiles the folder as its own source
+(`sourceSets` in `app/build.gradle.kts`), so packages, `R`, `BuildConfig` and
+`internal` work as if it were in `app/`. Code in `core/` uses nothing from
+`app/`; what differs between the apps comes in through `VoiceHost`,
+`HasVoiceHost`, `CorePackages` and `VoiceSetup`. Its C is built by
+`core/src/main/cpp/shared.cmake`, which the app's `CMakeLists.txt` includes. Its
+tests are in `app/src/test`, where `Sources` finds a file in either folder.
 
 - the package root: the `Application`, `Runtime` (the one object that holds
   the launcher's services and wires them together), and the activities and
@@ -44,9 +55,9 @@ a module folder; the OWL language is under
   on (`HostNative`) and are skipped without a compiler
 - `app/src/main/cpp/pixels.c`: frost's blur and icon masks (`graphics/PixelsNative`), with the Kotlin
   kept as the fallback (`PixelsNativeTest`)
-- `app/src/main/cpp/procstat.c`: `ProcShim`'s count of CPU time, with the
+- `core/src/main/cpp/procstat.c`: `ProcShim`'s count of CPU time, with the
   Kotlin kept as the fallback (`ProcStatNativeTest`)
-- `app/src/main/cpp/pty.c` and `vt.c`: the built-in terminal's pseudo-terminal and its screen,
+- `core/src/main/cpp/pty.c` and `vt.c`: the built-in terminal's pseudo-terminal and its screen,
   libghostty-vt (`scripts/fetch-ghostty-vt.sh`); without that library `noterminal.c` stands in and
   there is no built-in terminal
 - `app/src/main/cpp/aap.c`: the classic L2CAP socket `android.airpods` talks AAP on

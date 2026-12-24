@@ -54,7 +54,6 @@
     <!-- %1$s is what uses the permission, like "the prompt bar's mic". -->
     <string name="permissions_on">on · %1$s</string>
     <string name="permissions_off">off · %1$s</string>
-    <string name="permissions_mic">microphone</string>
     <string name="permissions_mic_uses">the prompt bar\'s mic, Voice, widgets that listen</string>
     <string name="permissions_location">location</string>
     <string name="permissions_location_uses">approximate · widgets like the weather, while on screen · agents with omalauncher location</string>

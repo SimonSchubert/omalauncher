@@ -44,7 +44,6 @@
     <string name="permissions_note">widget dan agen bisa memakai semua yang aktif di sini. tombolnya ada di android: aktifkan akan meminta izin, nonaktifkan membuka setelan android untuk izin itu</string>
     <string name="permissions_on">aktif · %1$s</string>
     <string name="permissions_off">nonaktif · %1$s</string>
-    <string name="permissions_mic">mikrofon</string>
     <string name="permissions_mic_uses">mikrofon di bilah prompt, Suara, widget yang mendengarkan</string>
     <string name="permissions_location">lokasi</string>
     <string name="permissions_location_uses">perkiraan · widget seperti cuaca, saat tampil di layar · agen dengan omalauncher location</string>

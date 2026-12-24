@@ -42,7 +42,6 @@
     <string name="permissions_note">วิดเจ็ตและเอเจนต์ใช้ทุกอย่างที่เปิดไว้ที่นี่ได้ android เป็นผู้ดูแลสวิตช์: เมื่อเปิดจะถามก่อน เมื่อปิดจะเปิดการตั้งค่าของ android</string>
     <string name="permissions_on">เปิด · %1$s</string>
     <string name="permissions_off">ปิด · %1$s</string>
-    <string name="permissions_mic">ไมโครโฟน</string>
     <string name="permissions_mic_uses">ไมค์ของแถบพรอมต์, Voice, วิดเจ็ตที่ฟังเสียง</string>
     <string name="permissions_location">ตำแหน่ง</string>
     <string name="permissions_location_uses">โดยประมาณ · วิดเจ็ตอย่างสภาพอากาศ ขณะแสดงบนหน้าจอ · เอเจนต์ที่ใช้ omalauncher location</string>

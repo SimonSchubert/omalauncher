@@ -8,7 +8,6 @@
     <string name="activity_terminal">Terminal</string>
     <string name="activity_app">Ứng dụng</string>
     <string name="activity_files">Tệp</string>
-    <string name="activity_voice">Giọng nói</string>
     <string name="activity_settings">Cài đặt</string>
     <!-- In Android's notification access settings. -->
     <string name="notification_listener">Tiện ích Omalauncher</string>

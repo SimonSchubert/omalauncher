@@ -7,7 +7,6 @@
     <string name="activity_terminal">Термінал</string>
     <string name="activity_app">Додаток</string>
     <string name="activity_files">Файли</string>
-    <string name="activity_voice">Голос</string>
     <string name="activity_settings">Налаштування</string>
     <string name="notification_listener">Віджети Omalauncher</string>
 </resources>

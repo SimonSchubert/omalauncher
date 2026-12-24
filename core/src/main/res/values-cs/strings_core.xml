@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="activity_voice">Hlas</string>
+    <string name="files_cancel">zrušit</string>
+    <string name="prompt_speech_no_recognizer">v tomto telefonu není rozpoznávání řeči</string>
+    <string name="prompt_speech_refused">rozpoznávání řeči v telefonu nesmějí používat jiné aplikace</string>
+    <string name="prompt_speech_failed">rozpoznávání řeči selhalo (%1$d)</string>
+    <string name="prompt_speech_language">řeč není v tomto jazyce dostupná</string>
+    <string name="prompt_speech_not_downloaded">řeč pro tento jazyk není v telefonu stažená</string>
+    <string name="prompt_speech_mic_permission">je potřeba oprávnění k mikrofonu</string>
+    <string name="prompt_speech_network">rozpoznávání řeči vyžaduje připojení k síti</string>
+    <string name="home_retry">zkusit znovu</string>
+    <string name="home_refresh">obnovit</string>
+    <string name="home_refreshing">obnovuje se</string>
+    <string name="home_job_failed">nezdařilo se:</string>
+    <string name="home_job_whole_log">celý protokol</string>
+    <string name="home_job_less">méně</string>
+    <string name="home_job_copy">kopírovat</string>
+    <string name="home_news_close">zavřít</string>
+    <string name="home_clear_text">vymazat</string>
+    <string name="home_back_to_voice">zpět k hlasu</string>
+    <string name="permissions_mic">mikrofon</string>
+    <string name="style_corners_edge">ostré</string>
+    <string name="style_corners_soft">jemné</string>
+    <string name="style_corners_round">kulaté</string>
+    <string name="style_on">zapnuto</string>
+    <string name="style_off">vypnuto</string>
+    <string name="gestures_lock_allow">zapnout</string>
+    <string name="gestures_lock_settings">nastavení</string>
+    <string name="gestures_lock_restricted">pokud android hlásí omezené nastavení: informace o aplikaci › ⋮ › povolit omezená nastavení, pak ji zapněte</string>
+    <string name="agents_still_running">%1$s stále běží: zavřete ho a odeberte znovu</string>
+    <string name="agents_install">nainstalovat</string>
+</resources>
