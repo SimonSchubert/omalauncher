@@ -172,11 +172,11 @@ a device with a release build before changing one.
   comes from Skia's pool of textures. Each draw of a `path` op keeps its own
   `Path`, built again only when its points change, so one that stays put keeps
   its cached mask.
-- **The store's list** (`StoreList`, `ui/store/StoreScreen.kt`) takes what's
+- **The store's list** (`StoreList`, `ui/store/StoreList.kt`) takes what's
   installed and what has updates from `derivedStateOf`. Asking
   `installedVersion` for each entry while composing checks files on disk with
   every key typed in the search.
-- **The store's grid** (`StoreFilter`, `ui/store/StoreScreen.kt`) prefetches
+- **The store's grid** (`StoreFilter`, `ui/store/StoreList.kt`) prefetches
   with `LazyGridPrefetchStrategy()`, not Compose's default cache window. The
   cache window composes the cards around the visible ones again inside the
   measure pass after each change to the filter: after a scroll, typing in the
