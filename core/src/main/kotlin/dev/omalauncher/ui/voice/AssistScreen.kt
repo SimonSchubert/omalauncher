@@ -79,6 +79,7 @@ fun AssistScreen(
 
     val talk = rememberTalk(session, speech)
     LaunchedEffect(opens) {
+        if (opens == 0) return@LaunchedEffect
         val found = withTimeoutOrNull(AGENT_MS) { while (!host.voiceReady || session.agent == null) delay(50) }
         if (found == null) onVoice() else if (!speech.listening) talk()
     }

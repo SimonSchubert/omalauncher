@@ -1,5 +1,6 @@
 package dev.omalauncher.widgets
 
+import dev.omalauncher.system.AssistantGrants
 import dev.omalauncher.system.clipboardText
 import dev.omalauncher.system.copyText
 import dev.omalauncher.system.registerNotExported
@@ -190,8 +191,10 @@ class WidgetServices(
     val surroundings = Surroundings(context)
     private val compass = Compass(context)
     val airpods = AirPods(context, scope)
-    val calls = PhoneCalls(context, media)
-    val sms = PhoneSms(context)
+    val grants = AssistantGrants.of(context).apply { sync() }
+    private val confirm = { runtime.openSettings(SettingsPage.Permissions) }
+    val calls = PhoneCalls(context, media, grants, confirm)
+    val sms = PhoneSms(context, grants, confirm)
     private val panels = SystemPanels(context)
 
     var launcherAction: ((String) -> Unit)? = null

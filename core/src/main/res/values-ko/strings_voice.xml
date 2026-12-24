@@ -176,5 +176,5 @@
     <string name="voice_assistant">휴대전화 어시스턴트</string>
     <string name="voice_assistant_on">전원 버튼을 길게 누르거나 아래쪽 모서리에서 스와이프하면 어떤 앱 위에서든 말할 수 있습니다</string>
     <string name="voice_assistant_off">디지털 어시스턴트 앱으로 %1$s 앱을 선택하세요. 그러면 전원 버튼을 길게 누르거나 아래쪽 모서리에서 스와이프해 어떤 앱 위에서든 말할 수 있습니다</string>
-    <string name="voice_assistant_texts">Android는 어시스턴트에 문자 메시지와 통화 기록 권한도 줍니다. 이를 사용하는 위젯은 묻지 않고 읽거나 문자를 보낼 수 있습니다</string>
+    <string name="voice_assistant_texts">Android는 어시스턴트에 문자 메시지와 통화 기록 권한도 줍니다. 허용하기 전까지 위젯은 이를 사용할 수 없습니다</string>
 </resources>

@@ -136,5 +136,5 @@
     <string name="voice_assistant">assistente do celular</string>
     <string name="voice_assistant_on">segure o botão liga/desliga ou deslize de um canto inferior para falar sobre qualquer app</string>
     <string name="voice_assistant_off">escolha %1$s como app de assistente digital. depois segure o botão liga/desliga ou deslize de um canto inferior para falar sobre qualquer app</string>
-    <string name="voice_assistant_texts">o android também dá ao assistente acesso aos seus sms e ao histórico de chamadas: os widgets que os usam podem ler e enviar sms sem perguntar antes</string>
+    <string name="voice_assistant_texts">o android também dá ao assistente acesso aos seus sms e ao histórico de chamadas. os widgets só podem usá-los quando você permitir</string>
 </resources>

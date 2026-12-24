@@ -136,5 +136,5 @@
     <string name="voice_assistant">assistente del telefono</string>
     <string name="voice_assistant_on">tieni premuto il tasto di accensione o scorri da un angolo in basso per parlare sopra qualsiasi app</string>
     <string name="voice_assistant_off">scegli %1$s come app assistente digitale. poi tieni premuto il tasto di accensione o scorri da un angolo in basso per parlare sopra qualsiasi app</string>
-    <string name="voice_assistant_texts">android dà al suo assistente anche l’accesso ai tuoi sms e al registro chiamate: i widget che li usano possono leggerli e inviare sms senza chiedere prima</string>
+    <string name="voice_assistant_texts">android dà al suo assistente anche l’accesso ai tuoi sms e al registro chiamate. i widget non possono comunque usarli finché non lo consenti</string>
 </resources>

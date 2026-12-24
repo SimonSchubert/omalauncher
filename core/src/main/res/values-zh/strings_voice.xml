@@ -134,5 +134,5 @@
     <string name="voice_assistant">手机助理</string>
     <string name="voice_assistant_on">按住电源键或从底部角落滑入，即可在任何应用上方说话</string>
     <string name="voice_assistant_off">将 %1$s 选为数字助理应用，然后按住电源键或从底部角落滑入，即可在任何应用上方说话</string>
-    <string name="voice_assistant_texts">android 还会让助理访问你的短信和通话记录：使用它们的小组件之后无需询问即可读取并发送短信</string>
+    <string name="voice_assistant_texts">android 还会让助理访问你的短信和通话记录。在你允许之前，小组件仍然无法使用它们</string>
 </resources>

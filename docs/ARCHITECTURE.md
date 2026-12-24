@@ -423,7 +423,8 @@ sends, with the voice orb over the current app (`ui/voice/AssistScreen.kt`).
 - An agent's screen command closes it first (`VoiceHost.voiceAside`).
 - Android grants its assistant READ_SMS, SEND_SMS and READ_CALL_LOG if the app
   declares them, as the foss launcher does, and takes them back with the role.
-  Voice's settings say so before the user picks it.
+  `AssistantGrants` keeps them from widgets until the user turns them on in the
+  permissions screen, as Android shows no dialog for what it gave already.
 
 ## The screen agent
 

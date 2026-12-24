@@ -137,5 +137,5 @@
     <string name="voice_assistant">asistent telefonu</string>
     <string name="voice_assistant_on">podržte vypínač nebo přejeďte z dolního rohu a mluvte nad jakoukoli aplikací</string>
     <string name="voice_assistant_off">vyberte %1$s jako digitálního asistenta. pak podržte vypínač nebo přejeďte z dolního rohu a mluvte nad jakoukoli aplikací</string>
-    <string name="voice_assistant_texts">android dá svému asistentovi i přístup k vašim zprávám a historii hovorů: widgety, které je používají, je pak mohou číst a posílat zprávy bez ptaní</string>
+    <string name="voice_assistant_texts">android dá svému asistentovi i přístup k vašim zprávám a historii hovorů. widgety je ale mohou používat, až když to povolíte</string>
 </resources>

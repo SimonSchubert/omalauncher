@@ -134,5 +134,5 @@
     <string name="voice_assistant">手機助理</string>
     <string name="voice_assistant_on">按住電源鍵或從底部角落滑入，即可在任何應用程式上方說話</string>
     <string name="voice_assistant_off">將 %1$s 選為數位助理應用程式，然後按住電源鍵或從底部角落滑入，即可在任何應用程式上方說話</string>
-    <string name="voice_assistant_texts">android 也會讓助理存取你的簡訊和通話記錄：使用它們的小工具之後不需詢問即可讀取並傳送簡訊</string>
+    <string name="voice_assistant_texts">android 也會讓助理存取你的簡訊和通話記錄。在你允許之前，小工具仍然無法使用它們</string>
 </resources>

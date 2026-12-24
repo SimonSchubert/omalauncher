@@ -136,5 +136,5 @@
     <string name="voice_assistant">asistentul telefonului</string>
     <string name="voice_assistant_on">ține apăsat butonul de pornire sau glisează dintr-un colț de jos pentru a vorbi peste orice aplicație</string>
     <string name="voice_assistant_off">alege %1$s ca aplicație de asistent digital. apoi ține apăsat butonul de pornire sau glisează dintr-un colț de jos pentru a vorbi peste orice aplicație</string>
-    <string name="voice_assistant_texts">android îi dă asistentului și acces la sms-urile și istoricul apelurilor: widgeturile care le folosesc le pot citi și pot trimite sms-uri fără să întrebe</string>
+    <string name="voice_assistant_texts">android îi dă asistentului și acces la sms-urile și istoricul apelurilor tale. widgeturile nu le pot folosi până nu permiți</string>
 </resources>

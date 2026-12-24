@@ -135,5 +135,5 @@
     <string name="voice_assistant">a telefon asszisztense</string>
     <string name="voice_assistant_on">tartsd nyomva a bekapcsológombot, vagy húzd be az ujjad egy alsó sarokból, és beszélj bármelyik alkalmazás fölött</string>
     <string name="voice_assistant_off">válaszd ezt digitális asszisztensnek: %1$s. utána tartsd nyomva a bekapcsológombot, vagy húzd be az ujjad egy alsó sarokból, és beszélj bármelyik alkalmazás fölött</string>
-    <string name="voice_assistant_texts">az android az asszisztensnek az sms-eidhez és a híváslistádhoz is hozzáférést ad: az ezeket használó widgetek kérdés nélkül olvashatják őket, és sms-t is küldhetnek</string>
+    <string name="voice_assistant_texts">az android az asszisztensnek az sms-eidhez és a híváslistádhoz is hozzáférést ad. a widgetek viszont csak akkor használhatják őket, ha engedélyezed</string>
 </resources>

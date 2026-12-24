@@ -1,5 +1,6 @@
 package dev.omalauncher
 
+import android.app.KeyguardManager
 import android.app.role.RoleManager
 import android.content.Context
 import android.content.Intent
@@ -38,7 +39,6 @@ class AssistActivity : InstantActivity() {
             earlier = voice.transcript.size
         }
         voice.type(false)
-        opens = 1
         setInstantContent {
             LaunchedEffect(host.voiceReady, shown) { talking(host.voiceReady && shown) }
             AssistScreen(host, opens, shown, earlier, onClose = ::finish, onVoice = ::openVoice) {
@@ -46,6 +46,7 @@ class AssistActivity : InstantActivity() {
                 finish()
             }
         }
+        listenUnlocked()
     }
 
     private fun openVoice() {
@@ -55,7 +56,28 @@ class AssistActivity : InstantActivity() {
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        opens++
+        listenUnlocked()
+    }
+
+    /** Android starts the assistant behind the lock screen, where it would listen unseen. */
+    private fun listenUnlocked() {
+        val keyguard = getSystemService(KeyguardManager::class.java)
+        if (!keyguard.isKeyguardLocked) {
+            opens++
+            return
+        }
+        keyguard.requestDismissKeyguard(
+            this,
+            object : KeyguardManager.KeyguardDismissCallback() {
+                override fun onDismissSucceeded() {
+                    opens++
+                }
+
+                override fun onDismissCancelled() = finish()
+
+                override fun onDismissError() = finish()
+            },
+        )
     }
 
     override fun onStart() {

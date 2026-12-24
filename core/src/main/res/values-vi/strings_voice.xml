@@ -170,5 +170,5 @@
     <string name="voice_assistant">trợ lý của điện thoại</string>
     <string name="voice_assistant_on">giữ nút nguồn hoặc vuốt từ góc dưới để nói trên mọi ứng dụng</string>
     <string name="voice_assistant_off">chọn %1$s làm ứng dụng trợ lý kỹ thuật số. sau đó giữ nút nguồn hoặc vuốt từ góc dưới để nói trên mọi ứng dụng</string>
-    <string name="voice_assistant_texts">android cũng cho trợ lý truy cập tin nhắn và nhật ký cuộc gọi của bạn: các widget dùng chúng có thể đọc và gửi tin nhắn mà không hỏi trước</string>
+    <string name="voice_assistant_texts">android cũng cho trợ lý truy cập tin nhắn và nhật ký cuộc gọi của bạn. widget vẫn chưa thể dùng chúng cho đến khi bạn cho phép</string>
 </resources>

@@ -135,5 +135,5 @@
     <string name="voice_assistant">telefonun asistanı</string>
     <string name="voice_assistant_on">herhangi bir uygulamanın üstünde konuşmak için güç düğmesini basılı tut veya alt köşeden kaydır</string>
     <string name="voice_assistant_off">dijital asistan uygulaması olarak %1$s seç. sonra herhangi bir uygulamanın üstünde konuşmak için güç düğmesini basılı tut veya alt köşeden kaydır</string>
-    <string name="voice_assistant_texts">android, asistanına mesajlarına ve arama geçmişine da erişim verir: bunları kullanan widget’lar sormadan okuyabilir ve mesaj gönderebilir</string>
+    <string name="voice_assistant_texts">android, asistanına mesajlarına ve arama geçmişine da erişim verir. widget’lar sen izin verene kadar bunları kullanamaz</string>
 </resources>

@@ -136,5 +136,5 @@
     <string name="voice_assistant">assistant du téléphone</string>
     <string name="voice_assistant_on">maintiens le bouton marche/arrêt ou balaie depuis un coin inférieur pour parler par-dessus n’importe quelle appli</string>
     <string name="voice_assistant_off">choisis %1$s comme appli d’assistant numérique. ensuite, maintiens le bouton marche/arrêt ou balaie depuis un coin inférieur pour parler par-dessus n’importe quelle appli</string>
-    <string name="voice_assistant_texts">android donne aussi à son assistant accès à tes sms et à ton journal d’appels : les widgets qui s’en servent peuvent alors les lire, et envoyer des sms, sans demander</string>
+    <string name="voice_assistant_texts">android donne aussi à son assistant accès à tes sms et à ton journal d’appels. les widgets ne peuvent pas s’en servir tant que tu ne l’autorises pas</string>
 </resources>

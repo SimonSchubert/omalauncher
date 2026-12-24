@@ -134,5 +134,5 @@
     <string name="voice_assistant">asisten ponsel</string>
     <string name="voice_assistant_on">tahan tombol daya atau geser dari sudut bawah untuk bicara di atas aplikasi apa pun</string>
     <string name="voice_assistant_off">pilih %1$s sebagai aplikasi asisten digital. lalu tahan tombol daya atau geser dari sudut bawah untuk bicara di atas aplikasi apa pun</string>
-    <string name="voice_assistant_texts">android juga memberi asistennya akses ke sms dan riwayat panggilanmu: widget yang memakainya bisa membacanya, dan mengirim sms, tanpa bertanya dulu</string>
+    <string name="voice_assistant_texts">android juga memberi asistennya akses ke sms dan riwayat panggilanmu. widget tetap tidak bisa memakainya sampai kamu mengizinkan</string>
 </resources>

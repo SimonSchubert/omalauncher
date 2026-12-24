@@ -134,5 +134,5 @@
     <string name="voice_assistant">スマートフォンのアシスタント</string>
     <string name="voice_assistant_on">電源ボタンの長押しか、画面下の角からのスワイプで、どのアプリの上でも話せます</string>
     <string name="voice_assistant_off">デジタル アシスタント アプリに %1$s を選んでください。電源ボタンの長押しか、画面下の角からのスワイプで、どのアプリの上でも話せます</string>
-    <string name="voice_assistant_texts">android はアシスタントに SMS と通話履歴へのアクセスも許可します。それらを使うウィジェットは、確認なしで読み取りや SMS の送信ができるようになります</string>
+    <string name="voice_assistant_texts">android はアシスタントに SMS と通話履歴へのアクセスも許可します。ウィジェットは、許可するまでそれらを使えません</string>
 </resources>
