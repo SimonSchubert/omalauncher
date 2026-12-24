@@ -10,6 +10,7 @@ import org.junit.Test
 class NotificationDotsTest {
     private val chat = DotKey("chat", null)
     private val workChat = DotKey("chat", 10L)
+    private val privateChat = DotKey("chat", 11L)
 
     @Test fun anAppHasADotWhileOneOfItsNotificationsIsThere() {
         val t = DotTable()
@@ -26,6 +27,14 @@ class NotificationDotsTest {
         val t = DotTable()
         t.post("a", workChat, true)
         assertEquals(setOf(workChat), t.dots())
+    }
+
+    @Test fun aPrivateSpaceCopyDotsApartFromThePersonalApp() {
+        val t = DotTable()
+        t.post("personal", chat, true)
+        t.post("private", privateChat, true)
+        t.remove("personal")
+        assertEquals(setOf(privateChat), t.dots())
     }
 
     @Test fun aConversationDotsTheAppAndThatShortcutOnly() {

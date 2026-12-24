@@ -180,6 +180,7 @@
     <string name="style_wallpaper_like_home">與主畫面相同</string>
     <string name="style_wallpaper_image">圖片</string>
     <string name="style_wallpaper_lock_use">在鎖定畫面上顯示</string>
+    <string name="style_private_apps">私密空間應用程式</string>
     <string name="style_launcher_icons">啟動器圖示</string>
     <string name="style_icons_smooth">平滑</string>
     <string name="style_icons_pixel">像素</string>

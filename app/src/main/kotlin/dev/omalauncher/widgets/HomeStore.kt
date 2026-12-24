@@ -1,10 +1,12 @@
 package dev.omalauncher.widgets
 
+import android.content.ComponentName
 import android.content.Context
 import androidx.annotation.MainThread
 import androidx.core.content.edit
 import dev.omalauncher.storage.LauncherData
 import dev.omalauncher.Runtime
+import dev.omalauncher.apps.ProfileKind
 import dev.omalauncher.widgets.lang.STORE_APP
 import dev.omalauncher.widgets.lang.sha256Hex
 import dev.omalauncher.theme.Toml
@@ -344,10 +346,22 @@ class HomeStore(
 
     private fun shortcutKey(name: String): String? {
         val n = name.trim()
-        if (PREFIXES.any { n.startsWith(it) }) return n
-        if ('/' in n) return APP + n
+        if (PREFIXES.any { n.startsWith(it) }) return if (n.startsWith(APP)) APP + kindKey(n.removePrefix(APP)) else n
+        if ('/' in n) return APP + kindKey(n)
         runtime.androidApps.apps.firstOrNull { it.profile == null && it.component.packageName == n }?.let { return APP + it.key }
         return shortcuts.items.firstOrNull { it.key.startsWith(APP) && it.profile == null && it.component?.packageName == n }?.key
+    }
+
+    private fun kindKey(name: String): String {
+        val kind = ProfileKind.entries.firstOrNull { name.endsWith("@${it.word}") } ?: return name
+        val owner = name.removeSuffix("@${kind.word}")
+        val component = ComponentName.unflattenFromString(owner)
+        val app =
+            runtime.androidApps.apps.firstOrNull {
+                it.profileKind == kind &&
+                    if (component != null) it.component == component else it.component.packageName == owner
+            }
+        return app?.key ?: name
     }
 
     private fun newShortcut(key: String): Shortcut? =

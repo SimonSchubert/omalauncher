@@ -175,6 +175,7 @@
     <string name="style_wallpaper_like_home">ca pe ecranul de pornire</string>
     <string name="style_wallpaper_image">imagine</string>
     <string name="style_wallpaper_lock_use">afișează pe ecranul de blocare</string>
+	<string name="style_private_apps">aplicații spațiu privat</string>
     <string name="style_launcher_icons">pictograme launcher</string>
     <string name="style_icons_smooth">netede</string>
     <string name="style_icons_pixel">pixelate</string>

@@ -711,6 +711,7 @@ private fun HomeTile(
                 onTap = open,
                 paused = runtime.androidApps.paused(item.profile),
                 clone = runtime.androidApps.cloned(item.profile),
+                privateSpace = runtime.androidApps.isPrivateSpace(item.profile),
                 dot = dot,
             )
         is Folder ->

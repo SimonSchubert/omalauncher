@@ -186,6 +186,7 @@
     <string name="style_wallpaper_like_home">как на главном</string>
     <string name="style_wallpaper_image">изображение</string>
     <string name="style_wallpaper_lock_use">показать на экране блокировки</string>
+    <string name="style_private_apps">приложения приватного пространства</string>
     <string name="style_launcher_icons">значки лаунчера</string>
     <string name="style_icons_smooth">гладкие</string>
     <string name="style_icons_pixel">пиксельные</string>

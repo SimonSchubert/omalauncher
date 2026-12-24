@@ -184,6 +184,7 @@
     <string name="style_wallpaper_like_home">igual que la principal</string>
     <string name="style_wallpaper_image">imagen</string>
     <string name="style_wallpaper_lock_use">mostrar en la pantalla de bloqueo</string>
+    <string name="style_private_apps">apps del espacio privado</string>
     <string name="style_launcher_icons">iconos del launcher</string>
     <string name="style_icons_smooth">suaves</string>
     <string name="style_icons_pixel">píxel</string>
