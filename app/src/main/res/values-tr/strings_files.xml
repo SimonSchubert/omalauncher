@@ -79,7 +79,7 @@
 
     <string name="prompt_listening">dinliyor…</string>
     <string name="prompt_hint_apps">bir uygulama aç…</string>
-    <string name="prompt_hint_ask">aç ya da %1$s ile konuş…</string>
+    <string name="prompt_hint_ask">uygulama aç ya da %1$s ile konuş…</string>
     <string name="prompt_enter_ask">⏎ sor</string>
     <string name="prompt_agent">ajan</string>
     <string name="prompt_manage_agents">"  ajanları yönet…"</string>

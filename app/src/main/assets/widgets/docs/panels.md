@@ -37,6 +37,22 @@ the bar brings it back. For a drawer that's more for scrolling, `keyboard: false
 (owl 15) leaves it down: tap the prompt bar to search, and a hardware keyboard types into it as before. It's `true` or
 `false` in the file, not an expression; a panel from the top has no bar, so there it changes nothing.
 
+The prompt bar follows the theme. A panel with a look of its own can dress it to match while it's open, with `bar` (owl 35):
+
+```owl
+panel "pastel" {
+  meta { owl: 35 }
+  let pixels = "https://raw.githubusercontent.com/google/fonts/main/ofl/jersey10/Jersey10-Regular.ttf"
+  bar: {background: #dccfe6, color: #35265e, muted: #5c4c84, accent: #5b4fc0, border: #4a3a72, bevel: [#ffffff, #9484b4], radius: 0, font: pixels, fontSize: 19}
+  Text { text: query; font: pixels }
+}
+```
+
+`color` is what's typed and the microphone, `muted` the hint, `accent` the agent's name, the cursor and what Enter does. `border` is
+its outline (`borderWidth` in dp, 1 unless given), `bevel` two colors for a raised edge inside it, the top and left one first (the
+other way round looks sunken), `radius` its corners in dp, `font` and `fontSize` as on a Text. What's left out stays the theme's. On
+home's pages, and while another panel is open, the bar keeps the theme's look.
+
 A panel that animates with `time` can say how many frames a second it needs with `fps:`, as a widget does (owl 19,
 see docs/declarations.md).
 
@@ -73,5 +89,5 @@ panel opened by swiping up has the bar: in one from the top, `query` stays "" an
 Shift+Tab go to `onKey` with `value` set to `up`, `down`, `tab` or `shift-tab`, so a panel can move its own
 highlight (drawer.owl keeps a `pick`). Up and Down come only while what's typed is one line; in more, they move
 between its lines. Without `onKey`, the keys stay with the bar and do what they do in any text field. `open(...)` and `appAction(...)` leave the
-panel as opening an app from the drawer does, and `close()` slides it away. Besides `enter`, `opacity`, `keyboard` and
+panel as opening an app from the drawer does, and `close()` slides it away. Besides `enter`, `opacity`, `keyboard`, `bar` and
 `fps`, a panel has no properties, title or icon; like an app's, its nodes are the screen's. Give a long list `lazy: true`.

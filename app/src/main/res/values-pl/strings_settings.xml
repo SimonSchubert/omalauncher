@@ -26,13 +26,13 @@
     <string name="settings_linux_installing">instalowanie · %1$s</string>
     <string name="settings_linux_failed">konfiguracja przerwana · ponów</string>
     <string name="settings_linux_removing">usuwanie…</string>
-    <string name="settings_linux_not_installed">nie zainstalowano · zainstaluj Arch Linux dla aplikacji terminalowych i agentów</string>
+    <string name="settings_linux_not_installed">niezainstalowany · zainstaluj Arch Linux, aby mieć aplikacje terminalowe i agentów</string>
     <string name="settings_agents">agenci kodujący</string>
     <string name="settings_agents_default">domyślny: %1$s</string>
     <string name="settings_agents_install">zainstaluj Claude Code, OpenCode, …</string>
     <string name="settings_needs_linux">wymaga linuksa</string>
     <string name="settings_packages">pakiety</string>
-    <string name="settings_packages_subtitle">instaluj aplikacje i narzędzia Linuksa przez pacman i AUR</string>
+    <string name="settings_packages_subtitle">instaluj aplikacje i narzędzia Linuksa przez pacmana i AUR</string>
     <!-- Shown while Omalauncher isn't the default home app; tapping asks Android to make it one. -->
     <string name="settings_home_app">domyślna aplikacja ekranu głównego</string>
     <string name="settings_home_app_subtitle">ustaw Omalauncher jako ekran główny</string>
@@ -51,7 +51,7 @@
     <string name="permissions_folders_add">dodaj folder</string>
     <string name="permissions_folders_remove">usuń</string>
     <string name="permissions_folders_cant_keep">android nie pozwolił launcherowi zachować tego folderu</string>
-    <string name="permissions_folders_no_picker">ten telefon nie ma wyboru folderów</string>
+    <string name="permissions_folders_no_picker">ten telefon nie ma selektora folderów</string>
     <string name="permissions_note">widżety i agenci mogą korzystać ze wszystkiego, co tu włączone. przełączniki należą do androida: włączenie pyta o zgodę, wyłączenie otwiera ustawienia androida</string>
     <!-- %1$s is what uses the permission, like "the prompt bar's mic". -->
     <string name="permissions_on">wł. · %1$s</string>
@@ -79,12 +79,12 @@
     <string name="permissions_notifications">powiadomienia</string>
     <string name="permissions_notifications_uses">linux, gdy działa, widżety, które cię powiadamiają</string>
     <string name="permissions_notification_access">dostęp do powiadomień</string>
-    <string name="permissions_notification_access_uses">kropki powiadomień, co jest odtwarzane i tryb nie przeszkadzać dla widżetów</string>
+    <string name="permissions_notification_access_uses">kropki powiadomień, odtwarzane multimedia i tryb nie przeszkadzać dla widżetów</string>
 
     <string name="settings_android">ustawienia androida</string>
     <string name="settings_android_subtitle">ustawienia systemowe telefonu</string>
     <string name="settings_licenses">licencje</string>
-    <string name="settings_licenses_subtitle">oprogramowanie open source w Omalauncher</string>
+    <string name="settings_licenses_subtitle">oprogramowanie open source w Omalauncherze</string>
     <string name="settings_hall_of_fame">galeria sław</string>
     <string name="hall_of_fame_empty">brak postów</string>
     <string name="hall_of_fame_offline">nie udało się wczytać postów z X</string>
@@ -114,7 +114,7 @@
     <!-- %1$s lists the edited widgets with their versions. -->
     <string name="settings_updates_held">edytowane, więc nie zaktualizowane tutaj: %1$s · aktualizacja w sklepie zastąpi twoje zmiany</string>
     <!-- Below a list cut short: how many lines are left out. -->
-    <string name="settings_more_lines" tools:ignore="PluralsCandidate">+%1$d więcej</string>
+    <string name="settings_more_lines" tools:ignore="PluralsCandidate">jeszcze %1$d</string>
     <string name="settings_just_now">przed chwilą</string>
     <string name="settings_minutes_ago">%1$d min temu</string>
     <string name="settings_hours_ago">%1$d godz. temu</string>
@@ -122,12 +122,12 @@
     <string name="permissions_steps">aktywność fizyczna</string>
     <string name="permissions_steps_uses">twoje dzisiejsze kroki z krokomierza · widżety kroków · agenci przez omalauncher steps</string>
     <string name="permissions_screen_agent">blokada ekranu i agenci</string>
-    <string name="permissions_screen_agent_uses">usługa ułatwień dostępu · podwójne stuknięcie blokuje ekran · agenci w linuksie czytają ekran, robią zrzuty oraz stukają i piszą w aplikacjach, na które pozwolisz · bańka głosu pojawia się nad innymi aplikacjami</string>
-    <string name="screen_agent_description">Pozwala Omalauncher zablokować ekran, gdy dwukrotnie dotkniesz ekranu głównego lub gdy poprosi o to widżet. Pozwala agentom programistycznym w Linuksie Omalaunchera czytać ekran, robić zrzuty oraz stukać i pisać w aplikacji, gdy na nią pozwolisz, i podczas rozmowy pokazuje bańkę głosu Omalaunchera nad innymi aplikacjami. Wyłączenie zapomina dozwolone aplikacje.</string>
+    <string name="permissions_screen_agent_uses">usługa ułatwień dostępu · dwukrotne dotknięcie blokuje ekran · agenci w linuksie czytają ekran, robią zrzuty oraz stukają i piszą w aplikacjach, na które pozwolisz · bańka głosu pojawia się nad innymi aplikacjami</string>
+    <string name="screen_agent_description">Pozwala Omalauncherowi zablokować ekran, gdy dwukrotnie dotkniesz ekranu głównego lub gdy poprosi o to widżet. Pozwala agentom kodującym w Linuksie Omalaunchera czytać ekran, robić zrzuty oraz stukać i pisać w aplikacji, gdy na nią pozwolisz, i podczas rozmowy pokazuje bańkę głosu Omalaunchera nad innymi aplikacjami. Wyłączenie usuwa listę dozwolonych aplikacji.</string>
     <string name="backup_title">kopia zapasowa</string>
     <string name="backup_subtitle">eksport lub import ekranu głównego, widżetów i stylu</string>
     <string name="backup_export">eksportuj</string>
-    <string name="backup_left_out">poza plikiem: linux i cała jego zawartość, połączone urządzenia oraz hasła i klucze zapisane w widżetach. odinstalowanie launchera je usuwa.</string>
+    <string name="backup_left_out">w pliku nie ma: linuksa i całej jego zawartości, połączonych urządzeń oraz haseł i kluczy zapisanych w widżetach. odinstalowanie launchera je usuwa.</string>
     <string name="backup_exporting">eksportowanie…</string>
     <string name="backup_exported">wyeksportowano</string>
     <string name="backup_export_failed">eksport nie powiódł się: %1$s</string>
@@ -152,7 +152,7 @@
     <string name="backup_part_settings_about">język, głos, edytor</string>
     <string name="backup_import_about">zastępuje to, co tu jest, zawartością pliku. twoje pozostałe widżety zostają. nie można tego cofnąć: aby zachować obecny stan, najpierw go wyeksportuj. launcher uruchomi się ponownie, a otwarte aplikacje linuksa się zamkną.</string>
     <string name="backup_imported_todo">jeśli to nowa instalacja, ustaw ponownie: uprawnienia, omalauncher jako ekran główny, foldery telefonu, animowaną tapetę, linuksa, połączone urządzenia, przypięte skróty oraz hasła i klucze w widżetach, jeśli ich nie zaimportowano.</string>
-    <string name="backup_left_out_with_keys">poza plikiem: linux i cała jego zawartość oraz połączone urządzenia. odinstalowanie launchera je usuwa.</string>
+    <string name="backup_left_out_with_keys">w pliku nie ma: linuksa i całej jego zawartości oraz połączonych urządzeń. odinstalowanie launchera je usuwa.</string>
     <string name="backup_part_keys">hasła i klucze</string>
     <string name="backup_part_keys_about">zapisane w widżetach, chronione wybranym przez ciebie hasłem</string>
     <string name="backup_replaced">te widżety są w obu miejscach. te z pliku, z zapisanymi wartościami, zastąpią twoje: %1$s</string>
@@ -167,5 +167,5 @@
     <string name="backup_part_linux_apps">aplikacje linuksa</string>
     <string name="backup_part_linux_apps_about">lista tych, które zainstalowano. ustawienia › pakiety mogą je ponownie zainstalować po imporcie.</string>
     <string name="backup_part_none">brak</string>
-    <string name="settings_packages_missing">brakuje: %1$d. stuknij, aby zainstalować</string>
+    <string name="settings_packages_missing">brakuje: %1$d. dotknij, aby zainstalować</string>
 </resources>

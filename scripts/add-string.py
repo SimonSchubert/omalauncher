@@ -29,7 +29,8 @@ def main():
     parser = argparse.ArgumentParser(
         description="Add one UI string to res/values*/strings_<area>.xml, English and every translation in one call.",
         epilog="Example: scripts/add-string.py files files_renamed en='renamed %1$s' de='%1$s umbenannt' fr=... "
-        "Write values as plain text: ' \" & < > are escaped for you, \\n stays a newline escape.",
+        "Write values as plain text: ' \" & < > are escaped for you, \\n stays a newline escape. "
+        "docs/translations.md says how each language addresses the user and where its terms are.",
     )
     parser.add_argument("area", help="the file's suffix: strings_<area>.xml (home, settings, linux, ...)")
     parser.add_argument("key")

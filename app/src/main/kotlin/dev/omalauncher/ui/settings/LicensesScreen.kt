@@ -74,9 +74,9 @@ private val COMPONENTS =
             "talloc",
             R.string.licenses_use_talloc,
             "lgpl-3.0",
-            "Copyright (C) Andrew Tridgell 2004, Stefan Metzmacher 2006. Built from 2.5.0, renamed to libtalloc.so. The LGPL adds to the GPL 3.0 below it.",
+            "Copyright (C) Andrew Tridgell 2004, Stefan Metzmacher 2006. Built from 2.6.0, renamed to libtalloc.so. The LGPL adds to the GPL 3.0 below it.",
             "https://talloc.samba.org",
-            source = "https://www.samba.org/ftp/talloc/talloc-2.5.0.tar.gz",
+            source = "https://www.samba.org/ftp/talloc/talloc-2.6.0.tar.gz",
         ),
         Component(
             "libandroid-shmem",

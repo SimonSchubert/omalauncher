@@ -117,7 +117,7 @@
 
     <!-- Speech input errors, in the prompt bar and to widgets. -->
     <string name="prompt_speech_no_recognizer">brak rozpoznawania mowy na tym telefonie</string>
-    <string name="prompt_speech_refused">rozpoznawanie mowy w telefonie nie pozwala na użycie przez inne aplikacje</string>
+    <string name="prompt_speech_refused">rozpoznawanie mowy w telefonie nie pozwala innym aplikacjom z niego korzystać</string>
     <!-- %1$d is the recognizer's error code. -->
     <string name="prompt_speech_failed">rozpoznawanie mowy nie powiodło się (%1$d)</string>
     <string name="prompt_speech_language">mowa nie jest dostępna w tym języku</string>

@@ -60,7 +60,7 @@ object BackupContents {
                             "language" to BackupPart.Settings,
                             "proot_cpu_pinning" to BackupPart.Settings,
                         ),
-                    leftOut = setOf("setup_done", "linux_stopped", "home_role_asked", "gpu_wanted", "gpu_checked_build", "gpu_device", "strip_height_px", "strip_width_px"),
+                    leftOut = setOf("setup_done", "linux_stopped", "home_role_asked", "gpu_wanted", "gpu_checked_build", "gpu_needs_retry_env", "gpu_device", "strip_height_px", "strip_width_px"),
                 ),
             "shortcuts" to Prefs(BackupPart.Home),
             "widget_grid" to Prefs(BackupPart.Home, leftOutPrefix = "portrait_rows_"),

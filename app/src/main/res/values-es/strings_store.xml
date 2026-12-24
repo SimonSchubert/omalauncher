@@ -44,7 +44,7 @@
     <string name="store_loading">cargando…</string>
     <string name="store_empty">aún no hay %1$s</string>
     <string name="store_no_new">sin novedades en %1$s</string>
-    <string name="store_none_installed">aún no instalaste %1$s desde la tienda</string>
+    <string name="store_none_installed">aún no tienes %1$s de la tienda</string>
     <string name="store_no_match">nada coincide con \"%1$s\"</string>
 
     <string name="store_update_available">actualización disponible</string>
@@ -63,7 +63,7 @@
     <string name="store_ai_rating">valoración IA</string>
     <string name="store_ai_rating_how">No son reseñas de personas. A cada modelo de IA de abajo se le mostró esto junto a otros de la tienda muchas veces, y en cada una eligió cuál se ve más pulido y cuál preferirías seguir usando. Esas elecciones ordenan toda la tienda, y las estrellas son el promedio de sus valoraciones.</string>
     <string name="store_ai_rating_close">cerrar</string>
-    <string name="store_ai_rating_by">ordenado por</string>
+    <string name="store_ai_rating_by">clasificado por</string>
     <string name="store_rating_claude">Claude</string>
     <string name="store_rating_grok">Grok</string>
     <string name="store_ai_stars">valoración IA: %1$s de 5 estrellas</string>
@@ -212,4 +212,16 @@
     <string name="store_kind_wallpapers">fondos animados</string>
     <string name="store_kind_wallpaper">fondo animado</string>
     <string name="store_pick_wallpaper">elige un fondo animado para ver qué lee</string>
+    <string name="store_wallpapers_title">tienda de fondos</string>
+    <string name="store_chip_wallpapers">fondos</string>
+    <string name="store_wallpaper_place_title">mostrar %1$s en</string>
+    <string name="store_wallpaper_both">pantalla principal + de bloqueo</string>
+    <string name="store_wallpaper_on">✓ se muestra en: %1$s</string>
+    <string name="store_wallpaper_pick">elegir pantalla</string>
+    <string name="store_added_wallpaper">✓ en la configuración del fondo</string>
+    <string name="store_goes_with">combina con</string>
+    <string name="store_install_both">instalar ambos</string>
+    <string name="store_install_all">instalar todo (%1$d)</string>
+    <string name="store_panel_will_open">se abre con: %1$s</string>
+    <string name="store_wallpaper_needs_android_13">aquí puede verse como un solo color: los fondos dibujados con un shader requieren Android 13</string>
 </resources>

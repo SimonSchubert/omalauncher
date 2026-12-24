@@ -23,7 +23,7 @@
     <string name="settings_linux_failed">встановлення зупинилося · ще раз</string>
     <string name="settings_linux_removing">видалення…</string>
     <string name="settings_linux_not_installed">не встановлено · встановіть Arch Linux для термінальних додатків і агентів</string>
-    <string name="settings_agents">агенти для коду</string>
+    <string name="settings_agents">ШІ-агенти</string>
     <string name="settings_agents_default">типовий: %1$s</string>
     <string name="settings_agents_install">встановити Claude Code, OpenCode, …</string>
     <string name="settings_needs_linux">потрібен linux</string>
@@ -32,7 +32,7 @@
     <string name="settings_home_app">типовий головний екран</string>
     <string name="settings_home_app_subtitle">зробіть Omalauncher своїм головним екраном</string>
     <string name="settings_local_network">локальна мережа</string>
-    <string name="settings_local_network_subtitle">віджети й linux бачать ваш принтер, home assistant, …</string>
+    <string name="settings_local_network_subtitle">доступ віджетів і linux до принтера, home assistant, …</string>
     <string name="settings_permissions">дозволи</string>
     <string name="settings_permissions_subtitle">мікрофон, місцезнаходження, файли, …</string>
 
@@ -48,22 +48,22 @@
     <string name="permissions_on">увімк · %1$s</string>
     <string name="permissions_off">вимк · %1$s</string>
     <string name="permissions_mic">мікрофон</string>
-    <string name="permissions_mic_uses">мікрофон у рядку запиту, Голос, віджети, що слухають</string>
+    <string name="permissions_mic_uses">мікрофон у рядку введення, Голос, віджети, що слухають</string>
     <string name="permissions_location">місцезнаходження</string>
     <string name="permissions_location_uses">приблизне · віджети на кшталт погоди, поки вони на екрані · агенти через omalauncher location</string>
     <string name="permissions_calendar">календар</string>
     <string name="permissions_calendar_uses">ваші події, лише читання · віджети календаря · агенти через omalauncher calendar</string>
     <string name="permissions_call_log">журнал дзвінків</string>
-    <string name="permissions_call_log_uses">ваші дзвінки та видалення змахнутих · застосунки-телефони</string>
+    <string name="permissions_call_log_uses">ваші дзвінки та видалення змахнутих · додатки для дзвінків</string>
     <string name="permissions_sms">SMS</string>
-    <string name="permissions_sms_uses">ваші SMS та надсилання написаних · застосунки й віджети повідомлень</string>
-    <string name="permissions_restricted_settings">торкніться ⋮ › дозволити обмежені налаштування й спробуйте ще раз</string>
+    <string name="permissions_sms_uses">ваші SMS та надсилання написаних · додатки й віджети повідомлень</string>
+    <string name="permissions_restricted_settings">торкніться ⋮ › дозволити налаштування з обмеженнями й спробуйте ще раз</string>
     <string name="permissions_contacts">контакти</string>
-    <string name="permissions_contacts_uses">імена й номери, лише читання · застосунки-телефони</string>
+    <string name="permissions_contacts_uses">імена й номери, лише читання · додатки для дзвінків</string>
     <string name="permissions_phone">дзвінки</string>
-    <string name="permissions_phone_uses">дзвінки, які ви починаєте із застосунку-телефона</string>
+    <string name="permissions_phone_uses">дзвінки, які ви починаєте з додатка для дзвінків</string>
     <string name="permissions_kept_calls">збережені дзвінки</string>
-    <string name="permissions_kept_calls_uses">whatsapp, messenger і без журналу дзвінків дзвінки телефона, з їхніх сповіщень · лише на телефоні · вимкнення їх видаляє</string>
+    <string name="permissions_kept_calls_uses">whatsapp, messenger, а без журналу дзвінків — і дзвінки телефона · беруться зі сповіщень · лише на телефоні · після вимкнення видаляються</string>
     <string name="permissions_bluetooth">bluetooth</string>
     <string name="permissions_bluetooth_uses">заряд і налаштування ваших AirPods · віджети AirPods · агенти через omalauncher airpods</string>
     <string name="permissions_notifications">сповіщення</string>
@@ -78,7 +78,7 @@
     <string name="settings_hall_of_fame">зала слави</string>
     <string name="hall_of_fame_empty">поки немає дописів</string>
     <string name="hall_of_fame_offline">не вдалося завантажити дописи з X</string>
-    <string name="hall_of_fame_intro">добірка домашніх екранів і крутих сетапів від спільноти. хочеш потрапити сюди? познач %1$s у X.</string>
+    <string name="hall_of_fame_intro">добірка домашніх екранів і крутих сетапів від спільноти. хочете потрапити сюди? позначте %1$s у X.</string>
 
     <string name="settings_system_updating">оновлення системи: %1$s…</string>
     <string name="settings_system_update_failed">оновлення системи не завершилося</string>
@@ -106,8 +106,8 @@
     <string name="permissions_steps">фізична активність</string>
     <string name="permissions_steps_uses">ваші кроки за сьогодні, з лічильника кроків · віджети кроків · агенти через omalauncher steps</string>
     <string name="permissions_screen_agent">блокування екрана й агенти</string>
-    <string name="permissions_screen_agent_uses">служба спеціальних можливостей · подвійне торкання блокує екран · агенти в linux читають екран, роблять знімки, торкаються й друкують у дозволених вами застосунках · бульбашка голосу з’являється поверх інших застосунків</string>
-    <string name="screen_agent_description">Дозволяє Omalauncher блокувати екран, коли ви двічі торкаєтеся головного екрана або про це просить віджет. Дає агентам-програмістам у Linux Omalauncher читати екран, робити знімки, торкатися й друкувати в застосунку, щойно ви його дозволите, і під час розмови показує бульбашку голосу Omalauncher поверх інших застосунків. Вимкнення забуває дозволені застосунки.</string>
+    <string name="permissions_screen_agent_uses">служба спеціальних можливостей · подвійний дотик блокує екран · агенти в linux читають екран, роблять знімки, торкаються й друкують у дозволених вами додатках · бульбашка голосу з\'являється поверх інших додатків</string>
+    <string name="screen_agent_description">Дозволяє Omalauncher блокувати екран, коли ви двічі торкаєтеся головного екрана або про це просить віджет. Дає ШІ-агентам у Linux Omalauncher читати екран, робити знімки, торкатися й друкувати у додатку, щойно ви його дозволите, і під час розмови показує бульбашку голосу Omalauncher поверх інших додатків. Вимкнення забуває дозволені додатки.</string>
     <string name="backup_title">резервна копія</string>
     <string name="backup_subtitle">експорт та імпорт головного екрана, віджетів і стилю</string>
     <string name="backup_export">експорт</string>
@@ -129,13 +129,13 @@
     <string name="backup_export_about">зберігає позначене в один файл. імпортуйте його в іншій інсталяції, наприклад з github.</string>
     <string name="backup_contents">у файлі: %1$s</string>
     <string name="backup_part_home">головний екран і віджети</string>
-    <string name="backup_part_home_about">сторінки, теки, віджети та їхні збережені значення</string>
+    <string name="backup_part_home_about">сторінки, папки, віджети та їхні збережені значення</string>
     <string name="backup_part_style">стиль</string>
-    <string name="backup_part_style_about">вигляд, жести, ваші теми й тла</string>
+    <string name="backup_part_style_about">вигляд, жести, ваші теми й фони</string>
     <string name="backup_part_settings">інші налаштування</string>
     <string name="backup_part_settings_about">мова, голос, редактор</string>
-    <string name="backup_import_about">замінює те, що тут є, вмістом файлу. інші ваші віджети залишаться. це не можна скасувати: щоб зберегти поточне, спершу експортуйте його. лаунчер перезапуститься, відкриті програми linux закриються.</string>
-    <string name="backup_imported_todo">якщо це нова інсталяція, налаштуйте знову: дозволи, omalauncher як головний екран, теки телефону, живі шпалери, linux, під\'єднані пристрої, закріплені ярлики, а також паролі й ключі у віджетах, якщо ви їх не імпортували.</string>
+    <string name="backup_import_about">замінює те, що тут є, вмістом файлу. інші ваші віджети залишаться. це не можна скасувати: щоб зберегти поточне, спершу експортуйте його. лаунчер перезапуститься, відкриті додатки linux закриються.</string>
+    <string name="backup_imported_todo">якщо це нова інсталяція, налаштуйте знову: дозволи, omalauncher як головний екран, папки телефона, живі шпалери, linux, під\'єднані пристрої, закріплені ярлики, а також паролі й ключі у віджетах, якщо ви їх не імпортували.</string>
     <string name="backup_left_out_with_keys">не входить у файл: linux і все в ньому, під\'єднані пристрої. видалення лаунчера стирає їх.</string>
     <string name="backup_part_keys">паролі й ключі</string>
     <string name="backup_part_keys_about">збережені у віджетах, під захистом пароля, який ви оберете</string>
@@ -148,8 +148,8 @@
     <string name="backup_password_wrong">неправильний пароль</string>
     <string name="backup_password_short">мінімум символів: %1$d</string>
     <string name="backup_passwords_differ">паролі не збігаються</string>
-    <string name="backup_part_linux_apps">програми linux</string>
-    <string name="backup_part_linux_apps_about">список установлених вами. після імпорту їх можна знову встановити в налаштування › пакунки.</string>
+    <string name="backup_part_linux_apps">додатки linux</string>
+    <string name="backup_part_linux_apps_about">список установлених вами. після імпорту їх можна знову встановити в налаштуваннях › пакети.</string>
     <string name="backup_part_none">немає</string>
     <string name="settings_packages_missing">бракує: %1$d. торкніться, щоб установити</string>
 </resources>

@@ -32,10 +32,10 @@
     <string name="linux_error_out_of_space">o telefone ficou sem espaço; o Linux precisa de cerca de %1$s livres; libere espaço e tente de novo</string>
     <string name="linux_error_http">o download falhou: HTTP %1$d</string>
     <string name="linux_error_cut_short">o download foi interrompido; tente de novo para continuar</string>
-    <string name="linux_error_move_download">não é possível mover o download para o lugar</string>
-    <string name="linux_error_cant_run">o Linux não consegue executar comandos aqui (saída %1$d)</string>
-    <string name="linux_error_kernel">o kernel deste telefone impede que programas Linux iniciem outros programas, então a instalação não pode continuar. ROMs personalizadas com kernel 4.14 precisam do commit 05b289263772 do kernel, a pedir ao mantenedor; veja a issue #105 no github</string>
-    <string name="linux_error_command">`%1$s` falhou (saída %2$d)</string>
+    <string name="linux_error_move_download">não é possível mover o download para o lugar certo</string>
+    <string name="linux_error_cant_run">o Linux não consegue executar comandos aqui (código de saída %1$d)</string>
+    <string name="linux_error_kernel">o kernel deste telefone impede que programas Linux iniciem outros programas, então a instalação não pode continuar. ROMs personalizadas com kernel 4.14 precisam que o mantenedor inclua o commit 05b289263772 do kernel; veja a issue #105 no github</string>
+    <string name="linux_error_command">`%1$s` falhou (código de saída %2$d)</string>
 
     <string name="linux_job_installing">instalando</string>
     <string name="linux_job_removing">removendo</string>
@@ -194,28 +194,28 @@
 
     <string name="link_title">conectar um dispositivo</string>
     <string name="link_ask">%1$s quer se conectar a este dispositivo</string>
-    <string name="link_what">depois de conectado, ele pode listar, adicionar, alterar e remover seus widgets e mantê-los sincronizados, com seus valores, o tema e o plano de fundo, pela rede enquanto o linux roda. nada além disso neste dispositivo.</string>
+    <string name="link_what">depois de conectado, ele pode listar, adicionar, alterar e remover seus widgets e mantê-los sincronizados, com seus valores, o tema e o fundo, pela rede enquanto o linux roda. nada além disso neste dispositivo.</string>
     <string name="link_compare">só conecte se %1$s mostrar este código:</string>
     <string name="link_confirm">conectar</string>
     <string name="link_done">conectado. %1$s encontra este dispositivo em segundos se os dois estiverem na mesma rede.</string>
     <string name="link_close">fechar</string>
     <string name="link_unreadable">não dá para ler este código. mostre um novo: no omarchy, omalauncher na barra, devices, connect a device.</string>
-    <string name="link_needs_linux">conectar um dispositivo precisa do linux: instale nas configurações e escaneie o código de novo.</string>
+    <string name="link_needs_linux">para conectar um dispositivo é preciso ter o linux: instale nas configurações e escaneie o código de novo.</string>
     <string name="link_computers_title">dispositivos conectados</string>
     <string name="link_computers_none">nenhum · conecte um pelo omarchy</string>
     <string name="link_computers_listening">acessível na rede · porta %1$d</string>
-    <string name="link_computers_waiting">ainda não acessível · o linux inicia</string>
+    <string name="link_computers_waiting">ainda não acessível · inicia com o linux</string>
     <string name="link_unlink">desconectar</string>
-    <string name="link_computers_about">mantenha iguais nos seus dispositivos os widgets, seus valores, o tema e o plano de fundo. um dispositivo conectado pode alterar widgets, tema e plano de fundo deste enquanto o linux roda. nada além disso.</string>
+    <string name="link_computers_about">mantenha iguais nos seus dispositivos os widgets, seus valores, o tema e o fundo. um dispositivo conectado pode alterar widgets, tema e fundo deste enquanto o linux roda. nada além disso.</string>
     <string name="link_computers_how">conectar um dispositivo</string>
-    <string name="link_computers_how_body">outro celular: mostre um código aqui e escaneie com a câmera daquele celular. omarchy: clique em omalauncher na barra, depois em devices e em connect a device, e escaneie esse código com a câmera deste dispositivo. os dois na mesma rede.</string>
+    <string name="link_computers_how_body">outro telefone: mostre um código aqui e escaneie com a câmera daquele telefone. omarchy: clique em omalauncher na barra, depois em devices e em connect a device, e escaneie esse código com a câmera deste dispositivo. os dois na mesma rede.</string>
     <plurals name="link_computers_count">
         <item quantity="one">%1$d conectado</item>
         <item quantity="many">%1$d conectados</item>
         <item quantity="other">%1$d conectados</item>
     </plurals>
     <string name="link_sync_theme">tema</string>
-    <string name="link_sync_background">plano de fundo</string>
+    <string name="link_sync_background">fundo</string>
     <string name="link_sync_on">sincronizar</string>
     <string name="link_sync_off">não</string>
     <string name="link_sync_widgets">widgets</string>
@@ -229,7 +229,7 @@
     <string name="link_code_scan">escaneie com a câmera do outro dispositivo; lá ele pergunta. só conecte se mostrar:</string>
     <string name="link_code_waiting">aguardando o dispositivo…</string>
     <string name="link_code_done">%1$s conectado.</string>
-    <string name="link_code_failed">nenhum dispositivo conectado. tente de novo: os dois precisam do linux e da mesma rede.</string>
+    <string name="link_code_failed">nenhum dispositivo se conectou. tente de novo: os dois precisam do linux e da mesma rede.</string>
     <string name="link_device_asking">perguntando o que sincroniza…</string>
     <string name="link_pause">pausar</string>
     <string name="link_resume">retomar</string>

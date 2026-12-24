@@ -18,7 +18,7 @@
     <string name="files_more">เพิ่มเติม</string>
     <string name="files_new_file">ไฟล์ใหม่</string>
     <string name="files_new_folder">โฟลเดอร์ใหม่</string>
-    <string name="files_hide_hidden">ซ่อนไฟล์ที่ซ่อนอยู่</string>
+    <string name="files_hide_hidden">ไม่แสดงไฟล์ที่ซ่อนอยู่</string>
     <string name="files_show_hidden">แสดงไฟล์ที่ซ่อนอยู่</string>
     <string name="files_open_terminal">เปิดเทอร์มินัลที่นี่</string>
     <string name="files_empty_folder">โฟลเดอร์ว่าง</string>
@@ -29,7 +29,7 @@
     <plurals name="files_delete_items">
         <item quantity="other">ลบ %1$d รายการไหม</item>
     </plurals>
-    <string name="files_delete_message">การดำเนินการนี้ยกเลิกไม่ได้</string>
+    <string name="files_delete_message">ลบแล้วกู้คืนไม่ได้</string>
     <string name="files_delete">ลบ</string>
     <plurals name="files_items">
         <item quantity="other">%1$d รายการ</item>

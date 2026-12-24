@@ -90,7 +90,6 @@
     <!-- A Linux window's name in Recents when it has no other. -->
     <string name="home_linux_window">Linux</string>
 
-    <!-- The drawer's long-press menu of an app. -->
     <!-- A message from the developer, shown once over home. -->
     <string name="home_news_close">close</string>
     <string name="home_news_off">don\'t show news again</string>

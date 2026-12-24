@@ -204,4 +204,16 @@
     <string name="store_kind_wallpapers">hareketli duvar kâğıtları</string>
     <string name="store_kind_wallpaper">hareketli duvar kâğıdı</string>
     <string name="store_pick_wallpaper">ne okuduğunu görmek için hareketli bir duvar kâğıdı seç</string>
+    <string name="store_wallpapers_title">duvar kâğıdı mağazası</string>
+    <string name="store_chip_wallpapers">duvar kâğıtları</string>
+    <string name="store_wallpaper_place_title">%1$s nerede gösterilsin?</string>
+    <string name="store_wallpaper_both">ana ekran + kilit ekranı</string>
+    <string name="store_wallpaper_on">✓ gösterildiği yer: %1$s</string>
+    <string name="store_wallpaper_pick">ekran seç</string>
+    <string name="store_added_wallpaper">✓ duvar kâğıdı ayarlarında</string>
+    <string name="store_goes_with">bununla uyumlu</string>
+    <string name="store_install_both">ikisini de yükle</string>
+    <string name="store_install_all">tümünü yükle (%1$d)</string>
+    <string name="store_panel_will_open">açılış: %1$s</string>
+    <string name="store_wallpaper_needs_android_13">burada yalnızca düz bir renk görünebilir: shader ile çizilen duvar kâğıtları Android 13 gerektirir</string>
 </resources>

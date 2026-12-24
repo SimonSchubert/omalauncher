@@ -50,7 +50,7 @@
     <string name="linux_error_move_download">다운로드한 파일을 옮길 수 없습니다</string>
     <!-- %1$d: the exit code. -->
     <string name="linux_error_cant_run">이 기기에서는 Linux가 명령을 실행할 수 없습니다(종료 코드 %1$d)</string>
-    <string name="linux_error_kernel">이 휴대전화의 커널은 Linux 프로그램이 다른 프로그램을 시작하지 못하게 막기 때문에 설정을 계속할 수 없습니다. 4.14 커널을 쓰는 커스텀 ROM은 유지관리자에게 커널 커밋 05b289263772가 필요합니다. GitHub 이슈 #105를 참고하세요</string>
+    <string name="linux_error_kernel">이 휴대전화의 커널은 Linux 프로그램이 다른 프로그램을 시작하지 못하게 막기 때문에 설정을 계속할 수 없습니다. 4.14 커널을 쓰는 커스텀 ROM은 유지관리자가 커널 커밋 05b289263772를 적용해야 합니다. GitHub 이슈 #105를 참고하세요</string>
     <!-- %1$s: the start of a shell command, %2$d: its exit code. -->
     <string name="linux_error_command">`%1$s` 실패(종료 코드 %2$d)</string>
 
@@ -244,7 +244,7 @@
     <string name="link_confirm">연결</string>
     <string name="link_done">연결되었습니다. 두 기기가 같은 네트워크에 있으면 %1$s에서 몇 초 안에 이 기기를 찾습니다.</string>
     <string name="link_close">닫기</string>
-    <string name="link_unreadable">이 코드를 읽을 수 없습니다. 새 코드를 표시하세요. Omarchy에서 바의 Omalauncher, 기기, 기기 연결을 차례로 선택하세요.</string>
+    <string name="link_unreadable">이 코드를 읽을 수 없습니다. 새 코드를 표시하세요. Omarchy에서 바의 Omalauncher, devices, connect a device를 차례로 선택하세요.</string>
     <string name="link_needs_linux">기기를 연결하려면 Linux가 필요합니다. 설정에서 설치한 후 코드를 다시 스캔하세요.</string>
     <string name="link_computers_title">연결된 기기</string>
     <string name="link_computers_none">없음 · Omarchy에서 연결하세요</string>
@@ -253,7 +253,7 @@
     <string name="link_unlink">연결 해제</string>
     <string name="link_computers_about">위젯과 그 값, 테마, 배경을 여러 기기에서 똑같이 유지합니다. 연결된 기기는 Linux가 실행되는 동안 이 기기의 위젯, 테마, 배경을 변경할 수 있습니다. 그 외에는 접근할 수 없습니다.</string>
     <string name="link_computers_how">기기 연결</string>
-    <string name="link_computers_how_body">다른 휴대전화: 여기에서 코드를 표시하고 그 휴대전화의 카메라로 스캔하세요. Omarchy: 바에서 Omalauncher를 클릭한 다음 기기, 기기 연결을 선택하고 이 기기의 카메라로 그 코드를 스캔하세요. 두 기기가 같은 네트워크에 있어야 합니다.</string>
+    <string name="link_computers_how_body">다른 휴대전화: 여기에서 코드를 표시하고 그 휴대전화의 카메라로 스캔하세요. Omarchy: 바에서 Omalauncher를 클릭한 다음 devices, connect a device를 선택하고 이 기기의 카메라로 그 코드를 스캔하세요. 두 기기가 같은 네트워크에 있어야 합니다.</string>
     <plurals name="link_computers_count">
         <item quantity="other">%1$d개 연결됨</item>
     </plurals>
@@ -274,15 +274,15 @@
     <string name="link_device_asking">동기화 항목을 확인하는 중…</string>
     <string name="link_pause">일시중지</string>
     <string name="link_resume">재개</string>
-    <string name="link_paused">일시중지됨. 재개할 때까지 어떤 기기도 이 기기에 접근하지 않으며, 이 기기도 다른 기기를 따르지 않습니다.</string>
+    <string name="link_paused">일시중지됨. 재개할 때까지 어떤 기기도 이 기기에 접근할 수 없으며, 이 기기도 다른 기기와 동기화하지 않습니다.</string>
     <string name="link_activity">활동</string>
     <string name="link_activity_none">아직 없음</string>
     <string name="linux_app_removes_package">%1$s 패키지와 이 패키지에만 필요했던 항목을 삭제합니다.</string>
     <string name="linux_app_deletes_file">%1$s 파일을 삭제합니다.</string>
     <string name="linux_app_uninstall_failed">%1$s을(를) 제거하지 못했습니다</string>
-    <string name="licenses_use_digital_eye">daniil43ru 제작 움직이는 배경화면</string>
+    <string name="licenses_use_digital_eye">daniil43ru가 만든 움직이는 배경화면</string>
     <string name="licenses_use_jetbrains_mono">digital eye 배경화면의 숫자</string>
-    <string name="packages_missing">없음 (%1$d)</string>
+    <string name="packages_missing">미설치(%1$d)</string>
     <string name="packages_missing_about">가져온 목록에 있거나 위젯에 필요한 패키지입니다.</string>
     <string name="packages_missing_forget">목록 지우기</string>
 </resources>

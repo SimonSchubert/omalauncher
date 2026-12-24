@@ -182,4 +182,16 @@
     <string name="store_kind_wallpapers">วอลเปเปอร์เคลื่อนไหว</string>
     <string name="store_kind_wallpaper">วอลเปเปอร์เคลื่อนไหว</string>
     <string name="store_pick_wallpaper">เลือกวอลเปเปอร์เคลื่อนไหวเพื่อดูว่าอ่านอะไรบ้าง</string>
+    <string name="store_wallpapers_title">ร้านวอลเปเปอร์</string>
+    <string name="store_chip_wallpapers">วอลเปเปอร์</string>
+    <string name="store_wallpaper_place_title">แสดง %1$s บน</string>
+    <string name="store_wallpaper_both">หน้าจอหลัก + หน้าจอล็อก</string>
+    <string name="store_wallpaper_on">✓ แสดงบน: %1$s</string>
+    <string name="store_wallpaper_pick">เลือกหน้าจอ</string>
+    <string name="store_added_wallpaper">✓ อยู่ในการตั้งค่าวอลเปเปอร์</string>
+    <string name="store_goes_with">เข้าชุดกับ</string>
+    <string name="store_install_both">ติดตั้งทั้งคู่</string>
+    <string name="store_install_all">ติดตั้งทั้งหมด (%1$d)</string>
+    <string name="store_panel_will_open">เปิดด้วยการ%1$s</string>
+    <string name="store_wallpaper_needs_android_13">บนโทรศัพท์นี้อาจแสดงเป็นสีพื้นสีเดียว: วอลเปเปอร์ที่วาดด้วย shader ต้องใช้ Android 13</string>
 </resources>

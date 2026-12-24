@@ -25,7 +25,7 @@
     </plurals>
     <string name="linux_log_retrying">%1$s; nový pokus (%2$d z %3$d)</string>
     <string name="linux_log_step_failed">%1$s: nezdařilo se: %2$s; zkuste to znovu v nastavení</string>
-    <string name="linux_log_agent_failed">%1$s se nenainstaloval; zkuste to znovu v nastavení › programovací agenti</string>
+    <string name="linux_log_agent_failed">%1$s se nepodařilo nainstalovat; zkuste to znovu v nastavení › programovací agenti</string>
     <string name="linux_error_no_space">málo místa: Linux potřebuje %1$s volného místa, telefon má %2$s; uvolněte místo a zkuste to znovu</string>
     <string name="linux_error_out_of_space">v telefonu došlo místo; Linux potřebuje asi %1$s volného místa; uvolněte místo a zkuste to znovu</string>
     <string name="linux_error_http">stahování selhalo: HTTP %1$d</string>
@@ -33,7 +33,7 @@
     <string name="linux_error_move_download">stažený soubor nejde přesunout na místo</string>
     <string name="linux_error_cant_run">Linux tu nemůže spouštět příkazy (kód %1$d)</string>
     <string name="linux_error_kernel">jádro tohoto telefonu brání linuxovým programům spouštět další programy, takže instalace nemůže pokračovat. vlastní ROM s jádrem 4.14 potřebují od svého správce commit jádra 05b289263772; viz issue #105 na githubu</string>
-    <string name="linux_error_command">`%1$s` selhal (kód %2$d)</string>
+    <string name="linux_error_command">příkaz `%1$s` selhal (kód %2$d)</string>
     <string name="linux_job_installing">instaluje se</string>
     <string name="linux_job_removing">odebírá se</string>
     <string name="linux_job_building">sestavuje se</string>
@@ -186,16 +186,16 @@
     <string name="link_confirm">připojit</string>
     <string name="link_done">připojeno. %1$s najde toto zařízení během několika sekund, když jsou obě ve stejné síti.</string>
     <string name="link_close">zavřít</string>
-    <string name="link_unreadable">tento kód nejde přečíst. zobrazte nový: v omarchy omalauncher na liště, zařízení, připojit zařízení.</string>
+    <string name="link_unreadable">tento kód nejde přečíst. zobrazte nový: v omarchy omalauncher na liště, devices, connect a device.</string>
     <string name="link_needs_linux">připojení zařízení vyžaduje linux: nainstalujte ho v nastavení a pak kód naskenujte znovu.</string>
     <string name="link_computers_title">připojená zařízení</string>
-    <string name="link_computers_none">žádná · připojte nějaké z omarchy</string>
+    <string name="link_computers_none">žádná · připojíte je z omarchy</string>
     <string name="link_computers_listening">dostupné v síti · port %1$d</string>
     <string name="link_computers_waiting">zatím nedostupné · spustí to linux</string>
     <string name="link_unlink">odpojit</string>
     <string name="link_computers_about">mějte na svých zařízeních stejné widgety, jejich hodnoty, motiv a pozadí. připojené zařízení může měnit widgety, motiv a pozadí tohoto zařízení, když běží linux. nic jiného.</string>
     <string name="link_computers_how">připojit zařízení</string>
-    <string name="link_computers_how_body">jiný telefon: zobrazte kód tady a naskenujte ho fotoaparátem druhého telefonu. omarchy: klikněte na omalauncher na liště, pak na zařízení a připojit zařízení a naskenujte ten kód fotoaparátem tohoto zařízení. obě musí být ve stejné síti.</string>
+    <string name="link_computers_how_body">jiný telefon: zobrazte kód tady a naskenujte ho fotoaparátem druhého telefonu. omarchy: klikněte na omalauncher na liště, pak na devices a connect a device a naskenujte ten kód fotoaparátem tohoto zařízení. obě musí být ve stejné síti.</string>
     <plurals name="link_computers_count">
         <item quantity="one">%1$d připojené</item>
         <item quantity="few">%1$d připojená</item>
@@ -231,6 +231,6 @@
     <string name="licenses_use_digital_eye">animovaná tapeta, autor: daniil43ru</string>
     <string name="licenses_use_jetbrains_mono">číslice v tapetě digital eye</string>
     <string name="packages_missing">chybějící (%1$d)</string>
-    <string name="packages_missing_about">z importu nebo je potřebují tvoje widgety.</string>
+    <string name="packages_missing_about">z importu nebo je potřebují vaše widgety.</string>
     <string name="packages_missing_forget">zapomenout seznam</string>
 </resources>

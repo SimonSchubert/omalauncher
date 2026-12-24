@@ -93,4 +93,6 @@ enum class SettingsPage {
     PanelStore,
 
     Backup,
+
+    WallpaperStore,
 }

@@ -266,4 +266,21 @@
     <string name="store_kind_wallpapers">animated wallpapers</string>
     <string name="store_kind_wallpaper">animated wallpaper</string>
     <string name="store_pick_wallpaper">pick an animated wallpaper to see what it reads</string>
+    <string name="store_wallpapers_title">wallpaper store</string>
+    <!-- A short button at the top of the store that opens its animated wallpapers, next to apps and panels. -->
+    <string name="store_chip_wallpapers">wallpapers</string>
+    <!-- %1$s is a wallpaper\'s name; below it are the buttons home screen and lock screen. -->
+    <string name="store_wallpaper_place_title">show %1$s on</string>
+    <string name="store_wallpaper_both">home + lock screen</string>
+    <!-- %1$s is where the wallpaper shows: home screen, lock screen, or both with a comma. -->
+    <string name="store_wallpaper_on">✓ shows on: %1$s</string>
+    <!-- Opens the choice between the home screen and the lock screen. -->
+    <string name="store_wallpaper_pick">pick a screen</string>
+    <string name="store_added_wallpaper">✓ in wallpaper settings</string>
+    <string name="store_goes_with">goes with</string>
+    <string name="store_install_both">install both</string>
+    <string name="store_install_all">install all %1$d</string>
+    <string name="store_panel_will_open">opens with %1$s</string>
+    <!-- On an animated wallpaper\'s store page, only on phones with Android 12 or older. A shader is a small program that draws on the graphics chip. -->
+    <string name="store_wallpaper_needs_android_13">may show as one plain color here: wallpapers drawn with a shader need Android 13</string>
 </resources>

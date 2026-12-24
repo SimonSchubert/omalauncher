@@ -716,6 +716,38 @@ widget "today" {
         "Last Quarter": "ultimul pătrar", "Waning Crescent": "semilună în descreștere"
       }, phase, lower(phase)) + " · luminată ${lit}%"
     }
+    nl {
+      title: "weer"; loading: "weer…"; offline: "weer offline"; city: "stad · leeg = auto"; here: "mijn locatie gebruiken"; source: "bron"
+      feels: "voelt als"; humidity: "luchtvochtigheid"; rainToday: "regen vandaag"; uv: "uv-index"; pressure: "luchtdruk"
+      visibility: "zicht"; next24: "komende 24 uur"; now: "nu"; days: "3 dagen"; today: "vandaag"
+      sunrise: "zonsopkomst"; sunset: "zonsondergang"; moon: "maan"; kmh: "km/u"; yr: "open yr.no ↗"
+      monthYear: "LLLL yyyy"
+      sky: (code, desc) => get({
+        "113": "helder", "116": "half bewolkt", "119": "bewolkt", "122": "zwaar bewolkt", "143": "nevel",
+        "176": "plaatselijk regen", "179": "plaatselijk sneeuw", "182": "plaatselijk natte sneeuw", "185": "plaatselijk ijzel",
+        "200": "plaatselijk onweer", "227": "stuifsneeuw", "230": "sneeuwstorm", "248": "mist", "260": "aanvriezende mist",
+        "263": "plaatselijk lichte motregen", "266": "lichte motregen", "281": "ijzel", "284": "zware ijzel",
+        "293": "plaatselijk lichte regen", "296": "lichte regen", "299": "af en toe matige regen", "302": "matige regen",
+        "305": "af en toe zware regen", "308": "zware regen", "311": "lichte aanvriezende regen", "314": "zware aanvriezende regen",
+        "317": "lichte natte sneeuw", "320": "zware natte sneeuw", "323": "plaatselijk lichte sneeuw", "326": "lichte sneeuw",
+        "329": "plaatselijk matige sneeuw", "332": "matige sneeuw", "335": "plaatselijk zware sneeuw", "338": "zware sneeuw",
+        "350": "ijskorrels", "353": "lichte buien", "356": "zware buien", "359": "stortregen",
+        "362": "lichte buien met natte sneeuw", "365": "zware buien met natte sneeuw", "368": "lichte sneeuwbuien",
+        "371": "zware sneeuwbuien", "374": "lichte buien met ijskorrels", "377": "zware buien met ijskorrels",
+        "386": "lichte regen met onweer", "389": "zware regen met onweer", "392": "lichte sneeuw met onweer",
+        "395": "zware sneeuw met onweer"
+      }, code, lower(trim(desc)))
+      wind: dir => "wind " + get({
+        "E": "O", "ENE": "ONO", "NE": "NO", "NNE": "NNO", "ESE": "OZO", "SE": "ZO", "SSE": "ZZO",
+        "S": "Z", "SSW": "ZZW", "SW": "ZW"
+      }, dir, dir)
+      uvLevel: uv => uv >= 8 ? "zeer hoog" : uv >= 6 ? "hoog" : uv >= 3 ? "matig" : "laag"
+      phase: (phase, lit) => get({
+        "New Moon": "nieuwe maan", "Waxing Crescent": "wassende sikkel", "First Quarter": "eerste kwartier",
+        "Waxing Gibbous": "wassende maan", "Full Moon": "volle maan", "Waning Gibbous": "afnemende maan",
+        "Last Quarter": "laatste kwartier", "Waning Crescent": "afnemende sikkel"
+      }, phase, lower(phase)) + " · ${lit}% verlicht"
+    }
   }
 
   source now = clock every 1m

@@ -21,7 +21,7 @@
         <item quantity="other">%d ไฟล์</item>
     </plurals>
     <string name="linux_log_retrying">%1$s; กำลังลองอีกครั้ง (%2$d จาก %3$d)</string>
-    <string name="linux_log_step_failed">%1$s ไม่สำเร็จ: %2$s; ลองอีกครั้งได้ในการตั้งค่า</string>
+    <string name="linux_log_step_failed">ขั้นตอน “%1$s” ไม่สำเร็จ: %2$s ลองอีกครั้งได้ในการตั้งค่า</string>
     <string name="linux_log_agent_failed">ติดตั้ง %1$s ไม่สำเร็จ ลองอีกครั้งในการตั้งค่า › เอเจนต์เขียนโค้ด</string>
     <string name="linux_error_no_space">พื้นที่ไม่พอ: Linux ต้องการพื้นที่ว่าง %1$s แต่โทรศัพท์เหลือ %2$s เพิ่มพื้นที่ว่างแล้วลองอีกครั้ง</string>
     <string name="linux_error_out_of_space">พื้นที่ในโทรศัพท์หมด Linux ต้องการพื้นที่ว่างประมาณ %1$s เพิ่มพื้นที่ว่างแล้วลองอีกครั้ง</string>
@@ -29,7 +29,7 @@
     <string name="linux_error_cut_short">การดาวน์โหลดขาดตอน ลองอีกครั้งเพื่อดาวน์โหลดต่อ</string>
     <string name="linux_error_move_download">ย้ายไฟล์ที่ดาวน์โหลดไปยังตำแหน่งที่ต้องการไม่ได้</string>
     <string name="linux_error_cant_run">Linux เรียกใช้คำสั่งบนเครื่องนี้ไม่ได้ (exit %1$d)</string>
-    <string name="linux_error_kernel">เคอร์เนลของโทรศัพท์เครื่องนี้ไม่ให้โปรแกรม Linux เริ่มโปรแกรมอื่น จึงตั้งค่าต่อไม่ได้ รอมดัดแปลงที่ใช้เคอร์เนล 4.14 ต้องให้ผู้ดูแลรอมใส่ kernel commit 05b289263772 ดู github issue #105</string>
+    <string name="linux_error_kernel">เคอร์เนลของโทรศัพท์เครื่องนี้ไม่ให้โปรแกรม Linux เริ่มโปรแกรมอื่น จึงติดตั้งต่อไม่ได้ รอมดัดแปลงที่ใช้เคอร์เนล 4.14 ต้องให้ผู้ดูแลรอมใส่ kernel commit 05b289263772 ดู github issue #105</string>
     <string name="linux_error_command">`%1$s` ไม่สำเร็จ (exit %2$d)</string>
     <string name="linux_job_installing">กำลังติดตั้ง</string>
     <string name="linux_job_removing">กำลังนำออก</string>
@@ -63,10 +63,10 @@
     <string name="linux_welcome_title">omarchy บนหน้าจอหลักของคุณ</string>
     <string name="linux_welcome_body">ธีมและวอลเปเปอร์ของ Omarchy แอป Android ของคุณ และวิดเจ็ตอยู่ด้วยกันบนหน้าจอหลัก ส่วน Arch Linux จะเพิ่มแอปเทอร์มินัลและเอเจนต์เขียนโค้ด ติดตั้งตอนนี้หรือภายหลังในการตั้งค่าก็ได้</string>
     <string name="linux_welcome_linux">linux</string>
-    <string name="linux_welcome_choice">ตั้งค่า Arch Linux ด้วย</string>
-    <string name="linux_welcome_choice_detail">เทอร์มินัล เอเจนต์ · โหลด ~1 GB ใช้ 3 GB</string>
+    <string name="linux_welcome_choice">ติดตั้ง Arch Linux ด้วย</string>
+    <string name="linux_welcome_choice_detail">แอปเทอร์มินัล เอเจนต์ pacman · ดาวน์โหลด ~1 GB พื้นที่ 3 GB</string>
     <string name="linux_welcome_start">เริ่ม</string>
-    <string name="linux_welcome_start_linux">เริ่มและตั้งค่า linux</string>
+    <string name="linux_welcome_start_linux">เริ่มและติดตั้ง linux</string>
     <string name="linux_welcome_start_hint">ดาวน์โหลดวอลเปเปอร์ของธีมตอนนี้ และดาวน์โหลดธีมอื่นๆ ของ Omarchy (ประมาณ 70 MB) ในเบื้องหลัง</string>
     <string name="linux_welcome_start_linux_hint">Linux ดาวน์โหลดประมาณ 1 GB จึงควรใช้ Wi-Fi และใช้พื้นที่ 3 GB ติดตั้งในเบื้องหลังประมาณ 10 ถึง 20 นาที ส่วนหน้าจอหลักพร้อมใช้ทันที</string>
     <string name="linux_welcome_getting">กำลังดาวน์โหลด %1$s</string>
@@ -78,11 +78,11 @@
     <string name="linux_agents_hint">เลือกตัวที่ต้องการติดตั้งพร้อม Linux เพิ่มหรือนำออกภายหลังได้ในการตั้งค่า</string>
     <string name="linux_theme_label">ธีม</string>
     <string name="linux_more_themes">ธีมเพิ่มเติม ›</string>
-    <string name="linux_progress_title">กำลังตั้งค่า linux</string>
-    <string name="linux_progress_stopped">การตั้งค่าหยุดลง</string>
+    <string name="linux_progress_title">กำลังติดตั้ง linux</string>
+    <string name="linux_progress_stopped">การติดตั้งหยุดลง</string>
     <string name="linux_try_again">ลองอีกครั้ง</string>
     <string name="linux_cancel_install">ยกเลิกการติดตั้ง</string>
-    <string name="linux_progress_background">ปิดหน้านี้แล้วใช้ลอนเชอร์ได้เลย การตั้งค่าจะทำงานต่อในเบื้องหลัง</string>
+    <string name="linux_progress_background">ปิดหน้านี้แล้วใช้ลอนเชอร์ได้เลย การติดตั้งจะทำงานต่อในเบื้องหลัง</string>
     <string name="linux_output">เอาต์พุต</string>
     <string name="linux_output_less">ย่อ</string>
     <string name="linux_output_more">เพิ่มเติม</string>
@@ -127,13 +127,13 @@
     <string name="linux_notify_channel">เอเจนต์และสคริปต์</string>
     <string name="linux_notification_installing">กำลังติดตั้ง Linux · %1$s</string>
     <string name="linux_notification_installing_percent">กำลังติดตั้ง Linux · %1$d%% · %2$s</string>
-    <string name="linux_notification_failed">การตั้งค่า Linux หยุดลง · เปิดการตั้งค่า › linux เพื่อลองอีกครั้ง</string>
+    <string name="linux_notification_failed">การติดตั้ง Linux หยุดลง · เปิดการตั้งค่า › linux เพื่อลองอีกครั้ง</string>
     <string name="linux_notification_removing">กำลังนำ Linux ออก</string>
     <string name="linux_notification_running">เซสชัน Linux กำลังทำงาน</string>
     <string name="share_in_saving">กำลังบันทึกไปยัง linux…</string>
     <string name="share_in_saved">บันทึกใน ~/Downloads แล้ว</string>
     <string name="share_in_failed">บันทึกไปยัง linux ไม่ได้</string>
-    <string name="share_in_no_linux">ยังไม่ได้ตั้งค่า linux</string>
+    <string name="share_in_no_linux">ยังไม่ได้ติดตั้ง linux</string>
     <string name="packages_title">แพ็กเกจ</string>
     <string name="packages_search">ค้นหาแพ็กเกจ</string>
     <string name="packages_intro">แพ็กเกจ Arch Linux ARM ผ่าน pacman และ AUR ผ่าน yay การติดตั้งจะอัปเดตระบบด้วย จึงอาจใช้เวลาสักครู่ แพ็กเกจ AUR มาจากผู้ใช้และบิลด์บนเครื่อง ตรวจสอบ PKGBUILD ที่ aur.archlinux.org ก่อน</string>
@@ -177,16 +177,16 @@
     <string name="link_confirm">เชื่อมต่อ</string>
     <string name="link_done">เชื่อมต่อแล้ว %1$s จะพบอุปกรณ์นี้ภายในไม่กี่วินาทีเมื่อทั้งคู่อยู่ในเครือข่ายเดียวกัน</string>
     <string name="link_close">ปิด</string>
-    <string name="link_unreadable">อ่านรหัสนี้ไม่ได้ แสดงรหัสใหม่: ใน omarchy ไปที่ omalauncher บนแถบ, devices, connect a device</string>
-    <string name="link_needs_linux">การเชื่อมต่ออุปกรณ์ต้องใช้ linux: ติดตั้งในการตั้งค่า แล้วสแกนรหัสอีกครั้ง</string>
+    <string name="link_unreadable">อ่านคิวอาร์โค้ดนี้ไม่ได้ ให้แสดงโค้ดใหม่: ใน omarchy คลิก omalauncher บนแถบ แล้วเลือก devices และ connect a device</string>
+    <string name="link_needs_linux">การเชื่อมต่ออุปกรณ์ต้องใช้ linux: ติดตั้งในการตั้งค่า แล้วสแกนคิวอาร์โค้ดอีกครั้ง</string>
     <string name="link_computers_title">อุปกรณ์ที่เชื่อมต่อ</string>
     <string name="link_computers_none">ไม่มี · เชื่อมต่อจาก omarchy</string>
     <string name="link_computers_listening">เข้าถึงได้ในเครือข่าย · พอร์ต %1$d</string>
-    <string name="link_computers_waiting">ยังเข้าถึงไม่ได้ · linux จะเริ่มให้</string>
+    <string name="link_computers_waiting">ยังเข้าถึงไม่ได้ · รอ linux เริ่มทำงาน</string>
     <string name="link_unlink">ยกเลิกการเชื่อมต่อ</string>
     <string name="link_computers_about">ให้วิดเจ็ต ค่าของวิดเจ็ต ธีม และพื้นหลังเหมือนกันในทุกอุปกรณ์ของคุณ อุปกรณ์ที่เชื่อมต่อเปลี่ยนวิดเจ็ต ธีม และพื้นหลังของเครื่องนี้ได้ขณะที่ linux ทำงาน แต่เปลี่ยนอย่างอื่นไม่ได้</string>
     <string name="link_computers_how">เชื่อมต่ออุปกรณ์</string>
-    <string name="link_computers_how_body">โทรศัพท์อีกเครื่อง: แสดงรหัสที่นี่แล้วสแกนด้วยกล้องของโทรศัพท์เครื่องนั้น omarchy: คลิก omalauncher บนแถบ ตามด้วย devices และ connect a device แล้วสแกนรหัสนั้นด้วยกล้องของเครื่องนี้ ทั้งสองเครื่องต้องอยู่ในเครือข่ายเดียวกัน</string>
+    <string name="link_computers_how_body">โทรศัพท์อีกเครื่อง: แสดงคิวอาร์โค้ดที่นี่แล้วสแกนด้วยกล้องของโทรศัพท์เครื่องนั้น omarchy: คลิก omalauncher บนแถบ ตามด้วย devices และ connect a device แล้วสแกนคิวอาร์โค้ดนั้นด้วยกล้องของเครื่องนี้ ทั้งสองเครื่องต้องอยู่ในเครือข่ายเดียวกัน</string>
     <plurals name="link_computers_count">
         <item quantity="other">เชื่อมต่ออยู่ %1$d เครื่อง</item>
     </plurals>
@@ -198,8 +198,8 @@
     <plurals name="link_sync_widgets_count">
         <item quantity="other">ซิงค์อยู่ %1$d รายการ</item>
     </plurals>
-    <string name="link_show_code">แสดงรหัส</string>
-    <string name="link_code_making">กำลังสร้างรหัส…</string>
+    <string name="link_show_code">แสดงคิวอาร์โค้ด</string>
+    <string name="link_code_making">กำลังสร้างคิวอาร์โค้ด…</string>
     <string name="link_code_scan">สแกนด้วยกล้องของอีกเครื่อง แล้วเครื่องนั้นจะถามคุณ เชื่อมต่อเฉพาะเมื่อแสดงรหัสนี้:</string>
     <string name="link_code_waiting">กำลังรออุปกรณ์…</string>
     <string name="link_code_done">เชื่อมต่อกับ %1$s แล้ว</string>
@@ -210,12 +210,12 @@
     <string name="link_paused">หยุดชั่วคราวอยู่ ไม่มีอุปกรณ์ใดเข้าถึงเครื่องนี้ และเครื่องนี้จะไม่ซิงค์ตามเครื่องใดจนกว่าคุณจะให้ทำต่อ</string>
     <string name="link_activity">กิจกรรม</string>
     <string name="link_activity_none">ยังไม่มี</string>
-    <string name="linux_app_removes_package">นำแพ็กเกจ %1$s และสิ่งที่มีเพียงแพ็กเกจนี้ต้องใช้ออก</string>
+    <string name="linux_app_removes_package">นำแพ็กเกจ %1$s ออก พร้อมสิ่งที่มีแต่แพ็กเกจนี้ใช้</string>
     <string name="linux_app_deletes_file">ลบ %1$s</string>
     <string name="linux_app_uninstall_failed">ถอนการติดตั้ง %1$s ไม่ได้</string>
     <string name="licenses_use_digital_eye">วอลเปเปอร์เคลื่อนไหวโดย daniil43ru</string>
     <string name="licenses_use_jetbrains_mono">ตัวเลขในวอลเปเปอร์ digital eye</string>
     <string name="packages_missing">ขาด (%1$d)</string>
     <string name="packages_missing_about">จากการนำเข้า หรือวิดเจ็ตของคุณต้องใช้</string>
-    <string name="packages_missing_forget">ลืมรายการ</string>
+    <string name="packages_missing_forget">ล้างรายการนี้</string>
 </resources>

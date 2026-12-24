@@ -1,5 +1,8 @@
 package dev.omalauncher.widgets.runtime
 
+import dev.omalauncher.widgets.lang.WidgetStopped
+import android.os.Looper
+import android.os.Handler
 import android.graphics.Bitmap
 import android.util.Log
 import androidx.annotation.CheckResult
@@ -217,7 +220,13 @@ class WidgetInstance(
     kept: Kept? = null,
     private val writer: CoroutineDispatcher = Dispatchers.IO,
 ) : Host {
-    override val budget = Budget()
+    private val stoppedNow = mutableStateOf(false)
+
+    val stopped: Boolean get() = stoppedNow.value
+
+    private val turnLimit = MainTurnLimit.of(onStop = ::stopForNow, onRefused = { stoppedNow.value })
+
+    override val budget = Budget(turn = turnLimit)
     val root = Env.root(this)
     private val frameTime = mutableDoubleStateOf(0.0)
     @Volatile var timeRead = true
@@ -356,7 +365,7 @@ class WidgetInstance(
             "accent" -> Palette.accent
             "foreground" -> Palette.foreground
             "background" -> Palette.background
-            "muted" -> Palette.muted
+            "muted" -> Palette.themeMuted
             "surface" -> Palette.surface
             "border" -> Palette.border
             "white" -> androidx.compose.ui.graphics.Color.White
@@ -687,6 +696,8 @@ class WidgetInstance(
     ): T? =
         try {
             f()
+        } catch (e: WidgetStopped) {
+            null
         } catch (e: WidgetError) {
             report("$where: ${e.message}")
             null
@@ -700,6 +711,18 @@ class WidgetInstance(
             report("$where: out of memory")
             null
         }
+
+    private fun stopForNow() {
+        report(MainTurnLimit.MESSAGE)
+        Handler(Looper.getMainLooper()).post { stoppedNow.value = turnLimit?.stopped == true }
+    }
+
+    @MainThread
+    fun resume() {
+        turnLimit?.resume()
+        retract(MainTurnLimit.MESSAGE)
+        stoppedNow.value = false
+    }
 
     override fun report(message: String) {
         val message = withoutSecrets(message)
@@ -1195,6 +1218,8 @@ class WidgetInstance(
     }
 
     fun enterHint(): String? = program.enter?.let { eval(it, root, "enter").text() }
+
+    fun barLook(): Obj? = program.bar?.let { eval(it, root, "bar") as? Obj }
 
     fun panelOpacity(): Float = program.opacity?.let { eval(it, root, "opacity").num()?.toFloat()?.coerceIn(0f, 1f) } ?: 0.97f
 

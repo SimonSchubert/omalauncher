@@ -86,7 +86,7 @@
     <string name="prompt_agent">agent</string>
     <string name="prompt_manage_agents">"  spravovat agenty…"</string>
     <string name="prompt_speech_no_recognizer">v tomto telefonu není rozpoznávání řeči</string>
-    <string name="prompt_speech_refused">rozpoznávání řeči v telefonu nedovoluje použití jinými aplikacemi</string>
+    <string name="prompt_speech_refused">rozpoznávání řeči v telefonu nesmějí používat jiné aplikace</string>
     <string name="prompt_speech_failed">rozpoznávání řeči selhalo (%1$d)</string>
     <string name="prompt_speech_language">řeč není v tomto jazyce dostupná</string>
     <string name="prompt_speech_not_downloaded">řeč pro tento jazyk není v telefonu stažená</string>

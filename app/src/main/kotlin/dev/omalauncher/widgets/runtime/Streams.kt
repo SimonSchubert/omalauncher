@@ -6,9 +6,12 @@ import dev.omalauncher.linux.shellQuote
 import dev.omalauncher.widgets.lang.WidgetError
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.channels.awaitClose
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.buffer
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.flowOn
@@ -64,18 +67,7 @@ class Streams(
     }
 
     private fun open(command: String): SharedFlow<String?> =
-        callbackFlow<String?> {
-            val process = proot.process("exec bash -c " + shellQuote(command)).start()
-            launch(Dispatchers.IO) {
-                try {
-                    process.inputStream.bufferedReader().useLines { lines -> lines.forEach { trySend(it) } }
-                    trySend(null)
-                } catch (e: IOException) {
-                }
-                close()
-            }
-            awaitClose { killTree(process) }
-        }.flowOn(Dispatchers.IO)
+        processLines { proot.process("exec bash -c " + shellQuote(command)).start() }
             .catch { }
             .shareIn(scope, SharingStarted.WhileSubscribed(LINGER, 0), replay = 1)
 
@@ -84,3 +76,19 @@ class Streams(
         private const val LINGER = 5000L
     }
 }
+
+private const val WAITING_LINES = 64
+
+internal fun processLines(start: () -> Process): Flow<String?> =
+    callbackFlow<String?> {
+        val process = start()
+        launch(Dispatchers.IO) {
+            try {
+                process.inputStream.bufferedReader().useLines { lines -> lines.forEach { trySend(it) } }
+                trySend(null)
+            } catch (e: IOException) {
+            }
+            close()
+        }
+        awaitClose { killTree(process) }
+    }.buffer(WAITING_LINES, BufferOverflow.DROP_OLDEST).flowOn(Dispatchers.IO)

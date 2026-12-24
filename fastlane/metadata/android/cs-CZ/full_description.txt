@@ -29,7 +29,7 @@ KLÁVESOVÉ ZKRATKY
 S hardwarovou klávesnicí: Super+T otevře terminál, Super+D zásuvku aplikací, Super+1 až 9 přepíná stránky a Super+W zavře okno.
 
 JAZYKY
-English, Bahasa Indonesia, Español, Português, Deutsch, 简体中文, 繁體中文, Русский, 日本語, Українська, Français, Türkçe, Italiano, Tiếng Việt, العربية, فارسی, 한국어, Čeština, Magyar, Polski, Română a ไทย.
+English, Bahasa Indonesia, Español, Português, Deutsch, 简体中文, 繁體中文, Русский, 日本語, Українська, Français, Türkçe, Italiano, Tiếng Việt, العربية, فارسی, 한국어, Čeština, Magyar, Nederlands, Polski, Română a ไทย.
 
 SOUKROMÍ
 Žádný účet, žádné reklamy, žádné sledování. Omalauncher se k internetu připojuje jen kvůli stahování motivů, widgetů, počasí a, pokud chcete, Linuxu a jeho balíčků.

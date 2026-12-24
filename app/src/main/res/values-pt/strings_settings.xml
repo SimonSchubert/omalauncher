@@ -47,7 +47,7 @@
     <string name="permissions_on">ativada · %1$s</string>
     <string name="permissions_off">desativada · %1$s</string>
     <string name="permissions_mic">microfone</string>
-    <string name="permissions_mic_uses">o microfone da barra de prompt, Voice, widgets que ouvem</string>
+    <string name="permissions_mic_uses">o microfone da barra de prompt, Voz, widgets que ouvem</string>
     <string name="permissions_location">localização</string>
     <string name="permissions_location_uses">aproximada · widgets como o clima, enquanto estão na tela · agentes com omalauncher location</string>
     <string name="permissions_calendar">agenda</string>
@@ -62,7 +62,7 @@
     <string name="permissions_phone">chamadas</string>
     <string name="permissions_phone_uses">chamadas que você inicia em um app de telefone</string>
     <string name="permissions_kept_calls">chamadas guardadas</string>
-    <string name="permissions_kept_calls_uses">whatsapp, messenger e, sem o registro de chamadas, as do telefone, a partir das notificações · só no telefone · desligar as esquece</string>
+    <string name="permissions_kept_calls_uses">whatsapp, messenger e, sem o histórico de chamadas, as do telefone, a partir das notificações · só no telefone · ao desativar, elas são esquecidas</string>
     <string name="permissions_bluetooth">bluetooth</string>
     <string name="permissions_bluetooth_uses">baterias e configurações dos AirPods · widgets de AirPods · agentes com omalauncher airpods</string>
     <string name="permissions_notifications">notificações</string>
@@ -106,7 +106,7 @@
     <string name="permissions_steps_uses">seus passos de hoje, do contador de passos · widgets de passos · agentes com omalauncher steps</string>
     <string name="permissions_screen_agent">bloqueio de tela e agentes</string>
     <string name="permissions_screen_agent_uses">um serviço de acessibilidade · tocar duas vezes bloqueia a tela · agentes no linux leem a tela, fazem capturas e tocam e digitam nos apps que você permitir · a bolha de voz aparece sobre outros apps</string>
-    <string name="screen_agent_description">Permite que o Omalauncher bloqueie a tela quando você toca duas vezes na tela inicial ou um widget pede. Permite que os agentes de programação no Linux do Omalauncher leiam a tela, façam capturas e toquem e digitem em um app depois que você permitir, e mostra a bolha de voz do Omalauncher sobre outros apps durante uma conversa. Desativar esquece os apps permitidos.</string>
+    <string name="screen_agent_description">Permite que o Omalauncher bloqueie a tela quando você toca duas vezes na tela inicial ou um widget pede. Permite que os agentes de programação no Linux do Omalauncher leiam a tela, façam capturas e toquem e digitem em um app depois que você permitir, e mostra a bolha de voz do Omalauncher sobre outros apps durante uma conversa. Ao desativar, os apps permitidos são esquecidos.</string>
     <string name="backup_title">backup</string>
     <string name="backup_subtitle">exportar ou importar início, widgets e estilo</string>
     <string name="backup_export">exportar</string>
@@ -131,7 +131,7 @@
     <string name="backup_part_home_about">páginas, pastas, widgets e seus valores salvos</string>
     <string name="backup_part_style">estilo</string>
     <string name="backup_part_style_about">aparência, gestos, seus temas e fundos</string>
-    <string name="backup_part_settings">outros ajustes</string>
+    <string name="backup_part_settings">outras configurações</string>
     <string name="backup_part_settings_about">idioma, voz, editor</string>
     <string name="backup_import_about">substitui o que está aqui pelo que está no arquivo. seus outros widgets ficam. não dá para desfazer: para manter o que você tem, exporte antes. o launcher reinicia e os apps linux abertos fecham.</string>
     <string name="backup_imported_todo">se for uma instalação nova, configure de novo: permissões, omalauncher como app de início, pastas do telefone, papel de parede animado, linux, dispositivos conectados, atalhos fixados e senhas e chaves em widgets, se você não as importou.</string>
@@ -148,7 +148,7 @@
     <string name="backup_password_short">pelo menos %1$d caracteres</string>
     <string name="backup_passwords_differ">as senhas não coincidem</string>
     <string name="backup_part_linux_apps">apps linux</string>
-    <string name="backup_part_linux_apps_about">uma lista dos que você instalou. ajustes › pacotes pode instalá-los de novo após importar.</string>
-    <string name="backup_part_none">nenhum</string>
+    <string name="backup_part_linux_apps_about">uma lista dos que você instalou. configurações › pacotes pode instalá-los de novo após importar.</string>
+    <string name="backup_part_none">nada</string>
     <string name="settings_packages_missing">%1$d faltando. toque para instalar</string>
 </resources>

@@ -5,6 +5,7 @@ import dev.omalauncher.widgets.lang.Compiler
 import dev.omalauncher.widgets.lang.OwlKind
 import dev.omalauncher.widgets.lang.Source
 import dev.omalauncher.widgets.market.Catalog
+import dev.omalauncher.widgets.market.Partner
 import dev.omalauncher.widgets.market.Review
 import java.io.File
 import java.time.Instant
@@ -18,13 +19,15 @@ private const val USAGE = """owl: the widget language checker
   owl review <repo> <path>... [--base <dir>]
                                        marketplace rules for widgets/<author>/<name>/widget.owl,
                                        faces/<author>/<name>/face.owl (and its page-2.owl, ...) and
-                                       apps/<author>/<name>/app.owl and panels/<author>/<name>/panel.owl,
+                                       apps/<author>/<name>/app.owl, panels/<author>/<name>/panel.owl and
+                                       wallpapers/<author>/<name>/wallpaper.owl,
                                        Markdown on stdout; --base holds the main-branch copies
   owl programs <file.owl>...           programs and packages, one "<kind> <name>" per line
-  owl index <repo> [--faces|--apps|--panels]
+  owl index <repo> [--faces|--apps|--panels|--wallpapers]
                                        write index.json for every reviewed widget in <repo>/widgets,
                                        or with --faces faces.json for <repo>/faces, with --apps apps.json for <repo>/apps,
-                                       with --panels panels.json for <repo>/panels
+                                       with --panels panels.json for <repo>/panels,
+                                       with --wallpapers wallpapers.json for <repo>/wallpapers
 """
 
 fun main(args: Array<String>) {
@@ -84,6 +87,7 @@ private fun review(args: List<String>): Int {
         if (r.page == 1 && File(file.parentFile, "preview.png").exists().not()) r.warnings += "no preview.png next to the ${r.kind.word}; the store shows a placeholder"
         if (r.page > 2 && !File(file.parentFile, "page-${r.page - 1}.owl").exists()) r.errors += "there's no page-${r.page - 1}.owl before it: pages are numbered from 2 without gaps"
         pageChange(repo, base, path, previous, r.text)?.let { r.errors += it }
+        File(file.parentFile, WITH).takeIf { r.page == 1 && it.exists() }?.let { r.errors += Catalog.withProblems(path.substringBeforeLast('/'), it.readText()) { c -> inStore(repo, c) } }
         println(r.markdown())
         if (r.errors.isNotEmpty()) failed++
     }
@@ -125,12 +129,13 @@ private fun programs(files: List<String>): Int {
     return 0
 }
 
-/** faces.json, apps.json and panels.json are catalogs of their own, which launchers from before them never read. */
+/** faces.json, apps.json, panels.json and wallpapers.json are catalogs of their own, which launchers from before them never read. */
 private fun index(args: List<String>): Int {
     val kind =
         when {
             "--apps" in args -> OwlKind.App
             "--panels" in args -> OwlKind.Panel
+            "--wallpapers" in args -> OwlKind.Wallpaper
             "--faces" in args -> OwlKind.Face
             else -> OwlKind.Widget
         }
@@ -141,7 +146,7 @@ private fun index(args: List<String>): Int {
         if (kind == OwlKind.App) File(repo, "widgets").listFiles().orEmpty().flatMap { a -> a.listFiles().orEmpty().map { "${a.name}/${it.name}" } }.toSet() else emptySet()
     // tools/rank.py's ratings, each kind among its own, one set per model in rankings/<model>/.
     // Claude's file is the published order and the elo/stars fields.
-    val rankFile = when (kind) { OwlKind.App -> "rank-apps.txt"; OwlKind.Face -> "rank-faces.txt"; OwlKind.Panel -> "rank-panels.txt"; else -> "rank.txt" }
+    val rankFile = when (kind) { OwlKind.App -> "rank-apps.txt"; OwlKind.Face -> "rank-faces.txt"; OwlKind.Panel -> "rank-panels.txt"; OwlKind.Wallpaper -> "rank-wallpapers.txt"; else -> "rank.txt" }
     val models = rankings(repo, rankFile)
     val elos = models[Catalog.DEFAULT_RANKING].orEmpty()
     val entries =
@@ -189,12 +194,23 @@ private fun index(args: List<String>): Int {
             val stars = Catalog.stars(all.mapNotNull { e -> elos[e.id]?.let { e.id to it } }.toMap())
             all.map { it.copy(elo = elos[it.id], stars = stars[it.id], ratings = Catalog.ratingsFor(it.id, models)) }
         }
+    val withTxt =
+        Partner.KINDS.flatMap { k -> File(repo, "${k.word}s").walkTopDown().maxDepth(3).filter { it.name == WITH } }
+            .associate { it.parentFile.relativeTo(repo).invariantSeparatorsPath to it.readText() }
+    val companions = Catalog.companions(withTxt) { inStore(repo, it) }
     val order = File(repo, "order.txt").takeIf { it.exists() }?.readText().orEmpty()
     val out = if (kind == OwlKind.Widget) "index.json" else "${kind.word}s.json"
-    File(repo, out).writeText(Catalog.write(Catalog.ordered(entries, order), Instant.now().toString(), "${kind.word}s"))
+    File(repo, out).writeText(Catalog.write(Catalog.ordered(entries.map { it.copy(goesWith = companions[Partner(kind, it.id)].orEmpty()) }, order), Instant.now().toString(), "${kind.word}s"))
     System.err.println("$out: ${entries.size} ${kind.word}s")
     return 0
 }
+
+private const val WITH = "with.txt"
+
+private fun inStore(
+    repo: File,
+    c: Partner,
+) = File(repo, "${c.folder}/${c.kind.word}.owl").exists()
 
 private val PAGE_FILE = Regex("""page-(\d{1,3})\.owl""")
 

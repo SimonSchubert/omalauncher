@@ -42,6 +42,7 @@ class VoiceActivity : InstantActivity() {
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
+        if (application !is App) return
         if (intent.backToSession) return
         opens++
         runtime.voice.openedAnew(about(intent))
