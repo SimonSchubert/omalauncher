@@ -49,8 +49,6 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.async
-import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
@@ -700,17 +698,12 @@ class WidgetEngine(
         val old = specs.associateBy { it.file.name }
         val running = instances.mapValues { it.value.program }
         val linuxNow = linux
+        stateFiles.settled()
         val compiled =
-            withContext(Dispatchers.IO) {
-                stateFiles.settled()
-                files
-                    .map { f ->
-                        async {
-                            val spec = old[f.name]?.takeIf { !relanguaged && it.stamp == f.lastModified() } ?: compile(f, old[f.name])
-                            val starts = spec.program?.takeIf { running[f.name] !== it && (linuxNow || !it.needsLinux) }
-                            spec to starts?.let { stateFiles.kept(it, services, f.name) }
-                        }
-                    }.awaitAll()
+            files.mapCompiling { f ->
+                val spec = old[f.name]?.takeIf { !relanguaged && it.stamp == f.lastModified() } ?: compile(f, old[f.name])
+                val starts = spec.program?.takeIf { running[f.name] !== it && (linuxNow || !it.needsLinux) }
+                spec to starts?.let { stateFiles.kept(it, services, f.name) }
             }
         val parsed = compiled.map { it.first }
         val kept = compiled.mapNotNull { (spec, k) -> k?.let { spec.file.name to it } }.toMap()
