@@ -100,10 +100,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.max as maxDp
 import androidx.compose.ui.unit.min as minDp
 import androidx.lifecycle.compose.LifecycleResumeEffect
+import dev.omalauncher.voice.VoiceHost
 import dev.omalauncher.R
-import dev.omalauncher.Runtime
 import dev.omalauncher.ScreenAgent
-import dev.omalauncher.SettingsPage
 import dev.omalauncher.linux.JobState
 import dev.omalauncher.linux.LinuxState
 import dev.omalauncher.theme.LauncherStyle
@@ -129,13 +128,13 @@ import kotlinx.coroutines.launch
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun VoiceScreen(
-    runtime: Runtime,
+    host: VoiceHost,
     opens: Int,
     shown: Boolean,
 ) {
     val context = LocalContext.current
-    val session = runtime.voice
-    val speaker = runtime.speaker
+    val session = host.voice
+    val speaker = host.speaker
     val speech = remember { Speech(context.applicationContext) { speaker.locale } }
     LifecycleResumeEffect(Unit) {
         Parakeet.keep(context, speaker.locale)
@@ -221,7 +220,7 @@ fun VoiceScreen(
     val bitmaps = remember(session) { HashMap<String, ImageBitmap>() }
     val viewed = remember(session) { HashMap<String, ImageBitmap>() }
     val installing = session.installing
-    val linux by runtime.bootstrap.state.collectAsState()
+    val linux by host.bootstrap.state.collectAsState()
     val ready = session.agent != null && installing == null && (canHear || typing)
     val yellow = Palette.named("yellow") ?: Palette.accent
     // The keyboard coming up mustn't turn a phone held upright into landscape.
@@ -269,7 +268,7 @@ fun VoiceScreen(
                             sublabel = { agent ->
                                 when {
                                     agent in installed -> null
-                                    runtime.agents.states[agent.bin] is JobState.Working -> installingNow
+                                    host.agents.states[agent.bin] is JobState.Working -> installingNow
                                     else -> install
                                 }
                             },
@@ -322,7 +321,7 @@ fun VoiceScreen(
                     runCatching { context.startActivity(settings) }.onFailure { context.startActivity(Intent(Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
                 }
             } else if (session.agent == null) {
-                Missing(Modifier.weight(1f).fillMaxWidth(), stringResource(R.string.voice_no_agent), stringResource(R.string.voice_agents)) { runtime.openSettings(SettingsPage.Agents) }
+                Missing(Modifier.weight(1f).fillMaxWidth(), stringResource(R.string.voice_no_agent), stringResource(R.string.voice_agents)) { host.pickAgents() }
             } else {
                 BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
                     val most = if (typing) 96f else 250f
@@ -376,7 +375,7 @@ fun VoiceScreen(
                         BracketAction(stringResource(R.string.voice_log_in), Palette.accent, Modifier.padding(start = 8.dp)) {
                             speech.cancel()
                             session.loggingIn()
-                            runtime.terminal(agent.command, agent.name, agent)
+                            host.logIn(agent)
                         }
                     }
 
