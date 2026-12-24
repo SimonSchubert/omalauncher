@@ -1,5 +1,6 @@
 package dev.omalauncher.ui.voice
 
+import android.Manifest
 import android.content.Intent
 import android.net.ConnectivityManager
 import android.provider.Settings
@@ -36,8 +37,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import dev.omalauncher.R
+import dev.omalauncher.AssistActivity
 import dev.omalauncher.ScreenAgent
 import dev.omalauncher.system.AppLanguage
+import dev.omalauncher.system.declares
 import dev.omalauncher.theme.LauncherStyle
 import dev.omalauncher.theme.Palette
 import dev.omalauncher.ui.BelowAnchorStart
@@ -143,6 +146,8 @@ internal fun VoiceSettings(
                 }
             }
 
+            Setting(stringResource(R.string.voice_assistant)) { AssistantRow() }
+
             if (ScreenAgent.declared(context)) {
                 Setting(stringResource(R.string.voice_screen)) {
                     ScreenAccessRow(stringResource(R.string.voice_screen_on), stringResource(R.string.voice_screen_off), stringResource(R.string.voice_screen_why))
@@ -214,6 +219,21 @@ internal fun VoiceSettings(
                 runCatching { context.startActivity(settings) }.onFailure { context.startActivity(Intent(Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
             }
         }
+    }
+}
+
+@Composable
+private fun AssistantRow() {
+    val context = LocalContext.current
+    var chosen by remember { mutableStateOf(AssistActivity.chosen(context)) }
+    LifecycleResumeEffect(Unit) {
+        chosen = AssistActivity.chosen(context)
+        onPauseOrDispose {}
+    }
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        BracketAction(stringResource(if (chosen) R.string.gestures_lock_settings else R.string.gestures_lock_allow), if (chosen) Palette.muted else Palette.accent) { AssistActivity.choose(context) }
+        if (chosen) Note(stringResource(R.string.voice_assistant_on), Palette.green) else Note(stringResource(R.string.voice_assistant_off, stringResource(R.string.app_name)), Palette.muted)
+        if (context.declares(Manifest.permission.READ_SMS)) Note(stringResource(R.string.voice_assistant_texts), Palette.named("yellow") ?: Palette.accent)
     }
 }
 

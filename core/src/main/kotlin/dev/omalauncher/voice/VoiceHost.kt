@@ -30,6 +30,11 @@ interface VoiceHost {
     @MainThread
     fun voiceAside(): Boolean
 
+    val voiceReady: Boolean get() = true
+
+    @MainThread
+    fun startForAssist(): Boolean
+
     fun openVoice()
 
     fun backToVoice()

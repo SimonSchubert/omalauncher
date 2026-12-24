@@ -500,7 +500,7 @@ fun VoiceScreen(
 }
 
 @Composable
-private fun VoiceStatus(
+internal fun VoiceStatus(
     session: VoiceSession,
     speech: Speech,
     speaker: Speaker,

@@ -844,9 +844,18 @@ class Runtime(
 
     override val openableLinuxApps get() = linuxApps.apps
 
-    override val voiceInFront get() = VoiceActivity.front != null
+    override val voiceInFront get() = VoiceActivity.front != null || AssistActivity.front != null
 
-    override fun voiceAside() = VoiceActivity.front?.backInstantly() != null
+    override fun voiceAside() = AssistActivity.aside() || VoiceActivity.front?.backInstantly() != null
+
+    override fun startForAssist(): Boolean {
+        if (!bootstrap.wanted || linuxStopped) {
+            openSettings(SettingsPage.Linux)
+            return false
+        }
+        start()
+        return true
+    }
 
     override fun pickAgents() = openSettings(SettingsPage.Agents)
 

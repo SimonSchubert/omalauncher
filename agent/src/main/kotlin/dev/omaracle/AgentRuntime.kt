@@ -7,6 +7,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.core.content.edit
+import dev.omalauncher.AssistActivity
 import dev.omalauncher.InstantActivity
 import dev.omalauncher.LinuxService
 import dev.omalauncher.ScreenAgent
@@ -281,9 +282,20 @@ class AgentRuntime(
 
     fun openSettings(page: SettingsPage) = InstantActivity.startInstantly(context, SettingsActivity.intent(context, page))
 
-    override val voiceInFront get() = MainActivity.front != null
+    override val voiceInFront get() = MainActivity.front != null || AssistActivity.front != null
 
-    override fun voiceAside() = MainActivity.front?.backInstantly() != null
+    override fun voiceAside() = AssistActivity.aside() || MainActivity.front?.backInstantly() != null
+
+    override val voiceReady get() = linuxRunning
+
+    override fun startForAssist(): Boolean {
+        if (!bootstrap.wanted || linuxStopped) {
+            openVoice()
+            return false
+        }
+        start()
+        return true
+    }
 
     override fun openVoice() = InstantActivity.startInstantly(context, Intent(context, MainActivity::class.java))
 

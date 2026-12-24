@@ -410,6 +410,21 @@ updater (see Updates), both builds run the same code:
 A flavor-specific class (`app/src/foss` and `app/src/play`) is only for code
 the other build can't ship, like Play's closed-source update library.
 
+## The phone's assistant
+
+Both apps can be Android's digital assistant app: `AssistActivity` (core)
+answers `ACTION_ASSIST`, which the power button or a swipe from a bottom corner
+sends, with the voice orb over the current app (`ui/voice/AssistScreen.kt`).
+
+- It's an activity, not a `VoiceInteractionService`: Android requires one of
+  those to bring a speech recognizer of its own.
+- `VoiceHost.startForAssist` starts what Voice needs, or opens the screen that
+  says what's missing.
+- An agent's screen command closes it first (`VoiceHost.voiceAside`).
+- Android grants its assistant READ_SMS, SEND_SMS and READ_CALL_LOG if the app
+  declares them, as the foss launcher does, and takes them back with the role.
+  Voice's settings say so before the user picks it.
+
 ## The screen agent
 
 `omalauncher screen` lets agents in Linux see the phone's screen and use it.
