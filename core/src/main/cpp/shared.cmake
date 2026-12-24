@@ -5,8 +5,8 @@ target_compile_options(procstat PRIVATE -O2 -Wall)
 # The built-in terminal (terminal/), see pty.c and vt.c: on libghostty-vt, which scripts/fetch-ghostty-vt.sh builds.
 # Without it libterminal is noterminal.c, which fails to load, and the app offers foot only. CMake runs again when
 # the script adds or replaces ghostty-vt/, which changes this folder.
-get_filename_component(GHOSTTY_VT ${CORE_CPP}/../../../../app/src/main/cpp/ghostty-vt ABSOLUTE)
-set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${GHOSTTY_VT}/..)
+set(GHOSTTY_VT ${CORE_CPP}/ghostty-vt)
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${CORE_CPP})
 if(EXISTS ${GHOSTTY_VT}/${ANDROID_ABI}/libghostty-vt.a)
   add_library(ghostty-vt STATIC IMPORTED)
   set_target_properties(ghostty-vt PROPERTIES IMPORTED_LOCATION ${GHOSTTY_VT}/${ANDROID_ABI}/libghostty-vt.a)

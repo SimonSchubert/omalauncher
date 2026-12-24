@@ -35,7 +35,7 @@ file.
 These are what CI runs (`.github/workflows/ci.yml`), apart from
 `fetch-proot.sh`: CI builds without proot. Run them before you call a change done.
 
-- `app/src/main/jniLibs/` (proot) and `local.properties` are gitignored. A new
+- `core/src/main/jniLibs/` (proot) and `local.properties` are gitignored. A new
   `git worktree` has neither: its APK installs, but every Linux command exits
   -1. Run `fetch-proot.sh` there, or copy both from the main checkout. The build stops when
   `patches/proot` or the script changed after the libraries were built.

@@ -1,4 +1,4 @@
-6 app/build.gradle.kts
+1 app/build.gradle.kts
 8 app/src/main/assets/omalauncher-link.sh
 111 app/src/main/assets/omalauncher-sync.sh
 5 app/src/main/assets/owl-check.sh

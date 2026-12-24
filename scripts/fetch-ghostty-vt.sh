@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Builds libghostty-vt, the terminal emulator the built-in terminal runs on (app/src/main/cpp/terminal.c), from
-# ghostty's source at a pinned release, with a pinned Zig. Leaves it in app/src/main/cpp/ghostty-vt (gitignored):
+# Builds libghostty-vt, the terminal emulator the built-in terminal runs on (core/src/main/cpp/vt.c), from
+# ghostty's source at a pinned release, with a pinned Zig. Leaves it in core/src/main/cpp/ghostty-vt (gitignored):
 # include/ (its C headers), arm64-v8a/libghostty-vt.a for the app and host/libghostty-vt.a for the JVM tests
 # (HostNative). Without it the app builds without the built-in terminal and its tests are skipped.
 # Needs the Android NDK (NDK_VERSION in scripts/fetch-proot.sh) and git. Zig is downloaded into build/zig;
@@ -9,7 +9,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-OUT="$ROOT/app/src/main/cpp/ghostty-vt"
+OUT="$ROOT/core/src/main/cpp/ghostty-vt"
 
 # libghostty-vt's release tag and the commit it points at; git checks the source against the commit hash.
 # Update both together; the C API is stable within 1.x (include/ghostty/vt.h).
@@ -28,7 +28,7 @@ case "$(uname -s)-$(uname -m)" in
   *) echo "no Zig $ZIG_VERSION pinned for $(uname -s)-$(uname -m)" >&2; exit 1 ;;
 esac
 
-# The app's minSdk (app/build.gradle.kts): the API level the library links against.
+# The app's minSdk (build-logic/src/main/kotlin/SharedAppPlugin.kt): the API level the library links against.
 API=29
 
 NDK_VERSION="$(sed -n 's/^NDK_VERSION=//p' "$ROOT/scripts/fetch-proot.sh")"
@@ -77,6 +77,6 @@ if [ "${HOST:-1}" != 0 ]; then
   cp "$WORK/host/lib/libghostty-vt.a" "$OUT/host/"
 fi
 cp "$SRC/LICENSE" "$OUT/LICENSE"
-# What it was built from, for app/build.gradle.kts to notice a newer script.
+# What it was built from, for build-logic/src/main/kotlin/SharedAppPlugin.kt to notice a newer script.
 shasum -a 256 "$0" | cut -d' ' -f1 > "$OUT/.source"
 echo "libghostty-vt $GHOSTTY_TAG in $OUT"

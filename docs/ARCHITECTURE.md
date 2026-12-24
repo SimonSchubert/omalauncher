@@ -31,7 +31,8 @@ the launcher. `core/` is what both need: Linux without
 windows, the coding agents, Voice, the screen agent, the built-in terminal, and
 the UI, theme and storage code under them, with their strings, assets and C. It
 isn't a Gradle module: `app` and `agent` each compile the folder as their own
-source (`sourceSets` in their `build.gradle.kts`), so packages, `R`, `BuildConfig` and
+source, which the build plugin both apply sets up (`build-logic/`, `SharedAppPlugin.kt`, with their
+SDK versions, signing, shared dependencies and the checks of the fetched native libraries), so packages, `R`, `BuildConfig` and
 `internal` work as if it were in either. That's why `agent`'s namespace is
 `dev.omalauncher` too; its own code is in the package `dev.omaracle`. Code in `core/` uses nothing from
 `app/`; what differs between the apps comes in through `VoiceHost`,
@@ -39,7 +40,8 @@ source (`sourceSets` in their `build.gradle.kts`), so packages, `R`, `BuildConfi
 Linux: `omalauncher` or `omaracle`, whose texts `ownWords` makes from the
 launcher's). A string in `agent/src/main/res` replaces the shared one of the same
 name. Its C is built by
-`core/src/main/cpp/shared.cmake`, which the app's `CMakeLists.txt` includes. Its
+`core/src/main/cpp/shared.cmake`, which the app's `CMakeLists.txt` includes. The libraries the `scripts/fetch-*.sh`
+scripts build are in `core/` too, gitignored. Its
 tests are in `app/src/test`, where `Sources` finds a file in either folder.
 
 - the package root: the `Application`, `Runtime` (the one object that holds
@@ -379,7 +381,7 @@ microphone itself, Silero VAD splits phrases and each is decoded whole, with
 the unfinished phrase decoded again for the live text. `ParakeetModel.kt`
 downloads its 670 MB (resumable, SHA-256 checked) into `noBackupFilesDir`.
 sherpa-onnx isn't on Maven: `scripts/fetch-sherpa.sh` builds its AAR from
-source into the gitignored `app/libs`, linked against onnxruntime's Android
+source into the gitignored `core/libs`, linked against onnxruntime's Android
 release. The model loads on a tap with the microphone
 already open, and stays loaded while Voice is in sight.
 

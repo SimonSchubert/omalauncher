@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # sherpa-onnx, the speech recognition library voice runs on (voice/Parakeet.kt), built from its source at a pinned
-# release into app/libs/sherpa-onnx.aar (gitignored), which app/build.gradle.kts adds. It links against the
+# release into core/libs/sherpa-onnx.aar (gitignored), which build-logic/src/main/kotlin/SharedAppPlugin.kt adds. It links against the
 # onnxruntime Android release sherpa-onnx's own build uses, downloaded here and checked by SHA-256.
 # Needs the Android NDK (NDK_VERSION in scripts/fetch-proot.sh), the SDK's cmake CMAKE_VERSION, git, unzip and,
 # for the library's own Gradle 8.6 build, JAVA_HOME at JDK 17 or 21.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-OUT="$ROOT/app/libs"
+OUT="$ROOT/core/libs"
 
 # sherpa-onnx's release tag and the commit it points at; git checks the source against the commit hash.
 # Update them together with the onnxruntime version its build-android-arm64-v8a.sh names.

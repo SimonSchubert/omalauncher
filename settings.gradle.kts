@@ -1,6 +1,7 @@
 rootProject.name = "Omalauncher"
 
 pluginManagement {
+    includeBuild("build-logic")
     repositories {
         google {
             mavenContent {
