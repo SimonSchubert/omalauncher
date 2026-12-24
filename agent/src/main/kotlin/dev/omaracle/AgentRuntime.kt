@@ -25,6 +25,8 @@ import dev.omalauncher.linux.PhoneCommands
 import dev.omalauncher.linux.Proot
 import dev.omalauncher.linux.ScreenCommands
 import dev.omalauncher.linux.SessionBus
+import dev.omalauncher.linux.SystemUpdates
+import dev.omalauncher.net.GitHubRelease
 import dev.omalauncher.storage.LauncherData
 import dev.omalauncher.storage.PhoneFolders
 import dev.omalauncher.system.ScreenApps
@@ -61,6 +63,10 @@ class AgentRuntime(
     override val agents = AgentStore(proot, text = { id, arg -> context.getString(id, arg) }, onChanged = ::syncGuest)
 
     private val pacman = Pacman(context, proot, AGENT_PACKAGES)
+
+    val updates = SystemUpdates(proot, pacman, agents)
+
+    val release = GitHubRelease(context, tagPrefix = "omaracle-v")
 
     private val audio = AudioBridge(proot)
     private val sessionBus = SessionBus(proot)
@@ -203,9 +209,26 @@ class AgentRuntime(
             audio.start()
             sessionBus.start()
             agents.load()
+            updates.load()
         }
         linuxRunning = true
-        scope.launch { bootstrap.runBacklog() }
+        scope.launch {
+            bootstrap.runBacklog()
+            updates.check()
+        }
+    }
+
+    fun retryUpdates() {
+        if (linuxRunning) scope.launch { bootstrap.runBacklog() }
+    }
+
+    fun checkUpdates() {
+        if (linuxRunning) scope.launch { updates.check(force = true) }
+        release.check(force = true)
+    }
+
+    fun updateSystem() {
+        if (linuxRunning) scope.launch { updates.updateAll() }
     }
 
     fun stopLinux() {
@@ -235,6 +258,7 @@ class AgentRuntime(
                 withContext(Dispatchers.IO) { proot.killAll() }
                 bootstrap.remove()
                 withContext(Dispatchers.IO) { agents.load() }
+                updates.forget()
                 setService(false)
                 saveStopped(false)
                 proot.stopped = false
@@ -269,6 +293,8 @@ class AgentRuntime(
 
     fun screenStarted() {
         if (screens++ == 0) proot.procShim.setActive(true)
+        release.check()
+        if (linuxRunning) scope.launch { updates.check() }
     }
 
     fun screenStopped() {
@@ -279,6 +305,8 @@ class AgentRuntime(
     override val openableLinuxApps get() = emptyList<LinuxApp>()
 
     override val openSettings: () -> Unit = { openSettings(SettingsPage.Main) }
+
+    override val updateWaiting get() = release.newer != null || (linuxRunning && (updates.pending?.count ?: 0) > 0)
 
     fun openSettings(page: SettingsPage) = InstantActivity.startInstantly(context, SettingsActivity.intent(context, page))
 

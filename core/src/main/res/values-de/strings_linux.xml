@@ -167,7 +167,7 @@
     <string name="packages_install">installieren</string>
 
     <string name="licenses_title">lizenzen</string>
-    <string name="licenses_header">Omalauncher %1$s · © 2026 Simon Schubert\n\nEnthalten ist die folgende Open-Source-Software.</string>
+    <string name="licenses_header">%1$s %2$s · © 2026 Simon Schubert\n\nEnthalten ist die folgende Open-Source-Software.</string>
     <string name="licenses_website">website</string>
     <string name="licenses_source">quellcode</string>
     <string name="licenses_use_proot">führt das optionale Linux-system aus</string>
@@ -239,4 +239,25 @@
     <string name="packages_missing">fehlend (%1$d)</string>
     <string name="packages_missing_about">aus deinem import oder von deinen widgets gebraucht.</string>
     <string name="packages_missing_forget">liste vergessen</string>
+
+    <!-- %1$s is what the running update does, like "upgrading packages". -->
+    <string name="settings_system_updating">systemupdate: %1$s…</string>
+    <string name="settings_system_update_failed">ein systemupdate ist nicht fertig geworden</string>
+    <string name="settings_retry">nochmal versuchen</string>
+    <string name="settings_system_updates">systemupdates</string>
+    <string name="settings_app_update_github">%1$s %2$s → %3$s auf GitHub</string>
+    <string name="settings_check">prüfen</string>
+    <string name="settings_update">aktualisieren</string>
+    <string name="settings_updating">wird aktualisiert…</string>
+    <string name="settings_checking">wird geprüft…</string>
+    <string name="settings_not_checked">noch nicht geprüft</string>
+    <!-- %1$s is how long ago, like "5m ago". -->
+    <string name="settings_up_to_date">aktuell · geprüft %1$s</string>
+    <!-- Below a list cut short: how many lines are left out. -->
+    <string name="settings_more_lines">+%1$d weitere</string>
+    <string name="settings_just_now">gerade eben</string>
+    <string name="settings_minutes_ago">vor %1$d min</string>
+    <string name="settings_hours_ago">vor %1$d std</string>
+    <string name="settings_days_ago">vor %1$d tg</string>
+    <string name="licenses_use_speech">führt die sprachmodelle aus</string>
 </resources>

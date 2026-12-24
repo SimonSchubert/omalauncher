@@ -16,4 +16,5 @@
     <string name="linux_remove_body">Linux 앱, 코딩 에이전트, 패키지, 그리고 Downloads 등 /root의 모든 항목이 삭제됩니다.</string>
     <string name="permissions_folders_about">Linux에서 사용할 사진, 다운로드, 문서 폴더입니다. 에이전트와 스크립트는 omaracle 명령으로 사용합니다</string>
     <string name="permissions_folders_cant_keep">Android에서 허용하지 않아 이 폴더를 추가하지 못했습니다</string>
+    <string name="licenses_use_proot">Linux 시스템 실행</string>
 </resources>

@@ -16,4 +16,5 @@
     <string name="linux_remove_body">ลบแอป Linux เอเจนต์เขียนโค้ด แพ็กเกจ และทุกอย่างใน /root เช่น Downloads</string>
     <string name="permissions_folders_about">โฟลเดอร์รูปภาพ ดาวน์โหลด และเอกสารของคุณสำหรับ linux: เอเจนต์กับสคริปต์ใช้ได้ผ่าน omaracle</string>
     <string name="permissions_folders_cant_keep">android ไม่ยอมให้ omaracle เก็บสิทธิ์เข้าถึงโฟลเดอร์นั้น</string>
+    <string name="licenses_use_proot">เรียกใช้ระบบ Linux</string>
 </resources>

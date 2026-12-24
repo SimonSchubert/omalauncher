@@ -16,4 +16,5 @@
     <string name="linux_remove_body">Usuwa aplikacje Linuksa, agentów kodujących, pakiety i wszystko w /root, np. Downloads.</string>
     <string name="permissions_folders_about">foldery ze zdjęciami, pobranymi plikami i dokumentami dla linuksa: agenci i skrypty sięgają do nich przez omaracle</string>
     <string name="permissions_folders_cant_keep">android nie pozwolił omaracle zachować tego folderu</string>
+    <string name="licenses_use_proot">uruchamia system Linux</string>
 </resources>

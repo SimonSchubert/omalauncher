@@ -16,4 +16,5 @@
     <string name="linux_remove_body">برنامه‌های Linux، عامل‌های برنامه‌نویسی، بسته‌ها و هر چه در ⁨/root⁩ هست، مثل Downloads، حذف می‌شود.</string>
     <string name="permissions_folders_about">پوشه‌های عکس‌ها، بارگیری‌ها و سندهای شما برای linux: عامل‌ها و اسکریپت‌ها از راه omaracle به آن‌ها می‌رسند</string>
     <string name="permissions_folders_cant_keep">\u200fomaracle نتوانست این پوشه را نگه دارد: android اجازه نداد</string>
+    <string name="licenses_use_proot">سیستم Linux را اجرا می‌کند</string>
 </resources>

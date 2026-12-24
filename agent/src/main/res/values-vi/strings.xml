@@ -16,4 +16,5 @@
     <string name="linux_remove_body">Xóa ứng dụng Linux, tác nhân lập trình, gói và mọi thứ trong /root, như Downloads.</string>
     <string name="permissions_folders_about">thư mục ảnh, tệp tải xuống và tài liệu cho linux: tác nhân và script truy cập qua omaracle</string>
     <string name="permissions_folders_cant_keep">android không cho omaracle giữ thư mục đó</string>
+    <string name="licenses_use_proot">chạy hệ thống Linux</string>
 </resources>

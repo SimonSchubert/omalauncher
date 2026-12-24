@@ -26,6 +26,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
@@ -50,6 +51,7 @@ import dev.omalauncher.ui.DialogFrame
 import dev.omalauncher.ui.Mono
 import dev.omalauncher.ui.ScreenAccessRow
 import dev.omalauncher.ui.TextSize
+import dev.omalauncher.ui.UpdateDot
 import dev.omalauncher.voice.ModelFiles
 import dev.omalauncher.voice.ParakeetModel
 import dev.omalauncher.voice.VoiceHost
@@ -209,9 +211,12 @@ internal fun VoiceSettings(
                 BasicText(stringResource(R.string.voice_no_voice, AppLanguage.name(speaker.locale.language)), style = Mono.copy(color = Palette.red, fontSize = TextSize.Small))
             }
             host.openSettings?.let { open ->
-                BracketAction(stringResource(R.string.activity_settings).lowercase(), Palette.accent) {
-                    onDismiss()
-                    open()
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    BracketAction(stringResource(R.string.activity_settings).lowercase(), Palette.accent) {
+                        onDismiss()
+                        open()
+                    }
+                    if (host.updateWaiting) UpdateDot()
                 }
             }
             BracketAction(stringResource(R.string.voice_tts_settings), Palette.accent) {

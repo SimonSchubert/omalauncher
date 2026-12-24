@@ -16,4 +16,5 @@
     <string name="linux_remove_body">Linux uygulamalarını, kodlama ajanlarını, paketleri ve Downloads gibi /root içindeki her şeyi siler.</string>
     <string name="permissions_folders_about">linux için fotoğraf, indirme ve belge klasörlerin: ajanlar ve betikler bunlara omaracle üzerinden erişir</string>
     <string name="permissions_folders_cant_keep">android, omaracle’ın bu klasörü tutmasına izin vermedi</string>
+    <string name="licenses_use_proot">Linux sistemini çalıştırır</string>
 </resources>

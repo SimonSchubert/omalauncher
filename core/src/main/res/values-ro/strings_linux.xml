@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="linux_stage_download">descarcă arch linux</string>
     <string name="linux_stage_extract">dezarhivează sistemul</string>
     <string name="linux_stage_configure">configurează pacman</string>
@@ -155,7 +155,7 @@
     <string name="packages_remove">elimină</string>
     <string name="packages_install">instalează</string>
     <string name="licenses_title">licențe</string>
-    <string name="licenses_header">Omalauncher %1$s · © 2026 Simon Schubert\n\nInclude software-ul open source de mai jos.</string>
+    <string name="licenses_header">%1$s %2$s · © 2026 Simon Schubert\n\nInclude software-ul open source de mai jos.</string>
     <string name="licenses_website">site</string>
     <string name="licenses_source">cod sursă</string>
     <string name="licenses_use_proot">rulează sistemul Linux opțional</string>
@@ -228,4 +228,22 @@
     <string name="packages_missing">lipsesc (%1$d)</string>
     <string name="packages_missing_about">din import sau necesare widgeturilor tale.</string>
     <string name="packages_missing_forget">uită lista</string>
+
+    <string name="settings_system_updating">se actualizează sistemul: %1$s…</string>
+    <string name="settings_system_update_failed">o actualizare de sistem nu s-a încheiat</string>
+    <string name="settings_retry">reîncearcă</string>
+    <string name="settings_system_updates">actualizări de sistem</string>
+    <string name="settings_app_update_github">%1$s %2$s → %3$s pe GitHub</string>
+    <string name="settings_check">verifică</string>
+    <string name="settings_update">actualizează</string>
+    <string name="settings_updating">se actualizează…</string>
+    <string name="settings_checking">se verifică…</string>
+    <string name="settings_not_checked">încă neverificat</string>
+    <string name="settings_up_to_date">la zi · verificat %1$s</string>
+    <string name="settings_more_lines" tools:ignore="PluralsCandidate">încă %1$d</string>
+    <string name="settings_just_now">chiar acum</string>
+    <string name="settings_minutes_ago">acum %1$d min</string>
+    <string name="settings_hours_ago">acum %1$d h</string>
+    <string name="settings_days_ago">acum %1$d z</string>
+    <string name="licenses_use_speech">rulează modelele de vorbire</string>
 </resources>

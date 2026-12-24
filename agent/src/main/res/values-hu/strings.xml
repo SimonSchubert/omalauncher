@@ -16,4 +16,5 @@
     <string name="linux_remove_body">Törli a linuxos alkalmazásokat, a kódolóügynököket, a csomagokat és mindent a /root mappából, például a letöltéseket.</string>
     <string name="permissions_folders_about">fotókat, letöltéseket és dokumentumokat tartalmazó mappák a linux számára: az ügynökök és szkriptek az omaracle paranccsal érik el őket</string>
     <string name="permissions_folders_cant_keep">az android nem engedte, hogy az omaracle megtartsa ezt a mappát</string>
+    <string name="licenses_use_proot">a Linux-rendszert futtatja</string>
 </resources>

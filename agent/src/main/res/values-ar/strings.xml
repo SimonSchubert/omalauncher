@@ -16,4 +16,5 @@
     <string name="linux_remove_body">يحذف تطبيقات Linux ووكلاء البرمجة والحزم وكل ما في ⁨/root⁩، مثل Downloads.</string>
     <string name="permissions_folders_about">مجلدات صورك وتنزيلاتك ومستنداتك التي يصل إليها linux: للوكلاء والنصوص البرمجية عبر omaracle</string>
     <string name="permissions_folders_cant_keep">لم يسمح android لـ omaracle بالاحتفاظ بهذا المجلد</string>
+    <string name="licenses_use_proot">يشغّل نظام Linux</string>
 </resources>

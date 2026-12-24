@@ -21,4 +21,5 @@
     <string name="linux_remove_body">Deletes Linux apps, coding agents, packages and everything in /root, like Downloads.</string>
     <string name="permissions_folders_about">folders of your photos, downloads and documents for linux: agents and scripts reach them through omaracle</string>
     <string name="permissions_folders_cant_keep">android didn\'t let omaracle keep that folder</string>
+    <string name="licenses_use_proot">runs the Linux system</string>
 </resources>

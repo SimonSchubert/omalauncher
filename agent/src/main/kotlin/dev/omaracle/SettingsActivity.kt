@@ -10,8 +10,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import dev.omalauncher.ui.LocalPanelBack
 import dev.omalauncher.ui.settings.AgentsScreen
+import dev.omalauncher.ui.settings.LicensesScreen
+import dev.omalauncher.ui.settings.SHARED_COMPONENTS
 
-enum class SettingsPage { Main, Agents }
+enum class SettingsPage { Main, Agents, Licenses }
 
 class SettingsActivity : AgentActivity() {
     private var page by mutableStateOf(SettingsPage.Main)
@@ -25,8 +27,9 @@ class SettingsActivity : AgentActivity() {
             BackHandler(onBack = back)
             CompositionLocalProvider(LocalPanelBack provides back) {
                 when (page) {
-                    SettingsPage.Main -> SettingsScreen(runtime, onDismiss = ::finish, onAgents = { page = SettingsPage.Agents })
+                    SettingsPage.Main -> SettingsScreen(runtime, onDismiss = ::finish, onOpen = { page = it })
                     SettingsPage.Agents -> AgentsScreen(runtime.agents, onDismiss = ::finish, onOpen = runtime::openTerminal)
+                    SettingsPage.Licenses -> LicensesScreen(SHARED_COMPONENTS, onDismiss = ::finish)
                 }
             }
         }

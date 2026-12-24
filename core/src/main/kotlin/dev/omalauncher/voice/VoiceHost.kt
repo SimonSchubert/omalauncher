@@ -24,6 +24,8 @@ interface VoiceHost {
 
     val openSettings: (() -> Unit)? get() = null
 
+    val updateWaiting: Boolean get() = false
+
     @get:MainThread
     val voiceInFront: Boolean
 

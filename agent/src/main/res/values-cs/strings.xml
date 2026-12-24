@@ -16,4 +16,5 @@
     <string name="linux_remove_body">Smaže linuxové aplikace, programovací agenty, balíčky a vše v /root, třeba Downloads.</string>
     <string name="permissions_folders_about">složky s vašimi fotkami, staženými soubory a dokumenty pro linux: agenti a skripty se k nim dostanou přes omaracle</string>
     <string name="permissions_folders_cant_keep">android nedovolil omaracle si tuto složku ponechat</string>
+    <string name="licenses_use_proot">spouští linuxový systém</string>
 </resources>

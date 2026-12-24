@@ -16,4 +16,5 @@
     <string name="linux_remove_body">Будут удалены Linux-приложения, ИИ-агенты, пакеты и всё в /root, например Downloads.</string>
     <string name="permissions_folders_about">папки с фото, загрузками и документами для linux: агенты и скрипты обращаются к ним через omaracle</string>
     <string name="permissions_folders_cant_keep">android не дал omaracle сохранить доступ к этой папке</string>
+    <string name="licenses_use_proot">запускает систему Linux</string>
 </resources>

@@ -16,4 +16,5 @@
     <string name="linux_remove_body">Șterge aplicațiile Linux, agenții de programare, pachetele și tot ce e în /root, cum ar fi Downloads.</string>
     <string name="permissions_folders_about">dosare cu fotografii, descărcări și documente pentru linux: agenții și scripturile ajung la ele prin omaracle</string>
     <string name="permissions_folders_cant_keep">android nu a lăsat omaracle să păstreze dosarul</string>
+    <string name="licenses_use_proot">rulează sistemul Linux</string>
 </resources>

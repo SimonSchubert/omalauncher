@@ -114,6 +114,7 @@ import dev.omalauncher.ui.Icons
 import dev.omalauncher.ui.JobLog
 import dev.omalauncher.ui.Mono
 import dev.omalauncher.ui.TextSize
+import dev.omalauncher.ui.UpdateDot
 import dev.omalauncher.voice.Parakeet
 import dev.omalauncher.voice.Speaker
 import dev.omalauncher.voice.Speech
@@ -291,10 +292,13 @@ fun VoiceScreen(
                     }
                 }
                 if (ready) {
-                    TopIcon(Icons.Gear, stringResource(R.string.voice_voice)) {
-                        // Listening while samples play would hear them.
-                        speech.cancel()
-                        tuning = true
+                    Box {
+                        TopIcon(Icons.Gear, stringResource(R.string.voice_voice)) {
+                            // Listening while samples play would hear them.
+                            speech.cancel()
+                            tuning = true
+                        }
+                        if (host.updateWaiting) UpdateDot(Modifier.align(Alignment.TopEnd).padding(8.dp))
                     }
                 }
             }

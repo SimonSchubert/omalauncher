@@ -164,7 +164,7 @@
     <string name="packages_install">instal</string>
 
     <string name="licenses_title">lisensi</string>
-    <string name="licenses_header">Omalauncher %1$s · © 2026 Simon Schubert\n\nAplikasi ini menyertakan perangkat lunak open source di bawah ini.</string>
+    <string name="licenses_header">%1$s %2$s · © 2026 Simon Schubert\n\nAplikasi ini menyertakan perangkat lunak open source di bawah ini.</string>
     <string name="licenses_website">situs web</string>
     <string name="licenses_source">kode sumber</string>
     <string name="licenses_use_proot">menjalankan sistem Linux opsional</string>
@@ -234,4 +234,22 @@
     <string name="packages_missing">belum terinstal (%1$d)</string>
     <string name="packages_missing_about">dari impormu, atau dibutuhkan widget kamu.</string>
     <string name="packages_missing_forget">lupakan daftar</string>
+
+    <string name="settings_system_updating">memperbarui sistem: %1$s…</string>
+    <string name="settings_system_update_failed">pembaruan sistem tidak selesai</string>
+    <string name="settings_retry">coba lagi</string>
+    <string name="settings_system_updates">pembaruan sistem</string>
+    <string name="settings_app_update_github">%1$s %2$s → %3$s di GitHub</string>
+    <string name="settings_check">periksa</string>
+    <string name="settings_update">perbarui</string>
+    <string name="settings_updating">memperbarui…</string>
+    <string name="settings_checking">memeriksa…</string>
+    <string name="settings_not_checked">belum diperiksa</string>
+    <string name="settings_up_to_date">terbaru · diperiksa %1$s</string>
+    <string name="settings_more_lines">+%1$d lagi</string>
+    <string name="settings_just_now">baru saja</string>
+    <string name="settings_minutes_ago">%1$d mnt lalu</string>
+    <string name="settings_hours_ago">%1$d jam lalu</string>
+    <string name="settings_days_ago">%1$d hr lalu</string>
+    <string name="licenses_use_speech">menjalankan model ucapan</string>
 </resources>

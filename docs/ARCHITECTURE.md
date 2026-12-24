@@ -310,7 +310,9 @@ build flavor asks Google Play when settings opens (`LauncherUpdates.kt` in
 F-Droid) has a twin of that class without Play's closed-source library: it
 asks GitHub's releases API instead (at most hourly) and "update" opens the
 release page. Installs made by an F-Droid client never ask; F-Droid updates
-them.
+them. Omaracle asks the same way (`net/GitHubRelease.kt` in `core/`): both apps'
+releases are in this repository, told apart by their tags, `v2.3.0` and
+`omaracle-v1.0.0`, and each app reads only its own.
 
 Pinned versions: `ThemeStore.OMARCHY_REF` (the Omarchy commit) with
 `ThemeStore.BACKGROUNDS_REF` (the omarchy-themes-backgrounds commit, where the

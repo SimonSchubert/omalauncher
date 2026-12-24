@@ -69,35 +69,15 @@
     <string name="hall_of_fame_offline">không tải được bài đăng từ X</string>
     <string name="hall_of_fame_intro">danh sách chọn lọc các màn hình chính và thiết lập thú vị từ cộng đồng. muốn màn hình của bạn có ở đây? hãy gắn thẻ %1$s trên X.</string>
 
-    <!-- %1$s is what the running update does, like "upgrading packages". -->
-    <string name="settings_system_updating">đang cập nhật hệ thống: %1$s…</string>
-    <string name="settings_system_update_failed">một bản cập nhật hệ thống chưa hoàn tất</string>
-    <string name="settings_retry">thử lại</string>
-    <string name="settings_system_updates">cập nhật hệ thống</string>
     <string name="settings_widget_updates">tiện ích</string>
     <!-- The updates box's section for a newer launcher, on Google Play (Play builds) or GitHub releases (GitHub builds). -->
     <string name="settings_launcher_updates">launcher</string>
     <string name="settings_launcher_update_available">đã có Omalauncher mới trên Google Play</string>
     <string name="settings_launcher_update_failed">Google Play không cập nhật được Omalauncher</string>
-    <!-- The running version and the newer one on GitHub releases (GitHub builds). -->
-    <string name="settings_launcher_update_github">Omalauncher %1$s → %2$s trên GitHub</string>
     <string name="settings_update_all">cập nhật tất cả</string>
-    <string name="settings_check">kiểm tra</string>
-    <string name="settings_update">cập nhật</string>
-    <string name="settings_updating">đang cập nhật…</string>
-    <string name="settings_checking">đang kiểm tra…</string>
-    <string name="settings_not_checked">chưa kiểm tra</string>
-    <!-- %1$s is how long ago, like "5m ago". -->
-    <string name="settings_up_to_date">mới nhất · đã kiểm tra %1$s</string>
     <string name="settings_store_unreachable">không kết nối được cửa hàng</string>
     <!-- %1$s lists the edited widgets with their versions. -->
     <string name="settings_updates_held">đã chỉnh sửa nên không cập nhật ở đây: %1$s · cập nhật trong cửa hàng sẽ thay thế thay đổi của bạn</string>
-    <!-- Below a list cut short: how many lines are left out. -->
-    <string name="settings_more_lines">+%1$d nữa</string>
-    <string name="settings_just_now">vừa xong</string>
-    <string name="settings_minutes_ago">%1$d phút trước</string>
-    <string name="settings_hours_ago">%1$d giờ trước</string>
-    <string name="settings_days_ago">%1$d ngày trước</string>
     <string name="permissions_steps">hoạt động thể chất</string>
     <string name="permissions_steps_uses">số bước hôm nay của bạn, từ bộ đếm bước · tiện ích bước chân · tác nhân qua omalauncher steps</string>
     <string name="permissions_screen_agent">khóa màn hình và tác nhân</string>

@@ -16,4 +16,5 @@
     <string name="linux_remove_body">Borra las apps de Linux, los agentes de programación, los paquetes y todo lo que hay en /root, como Downloads.</string>
     <string name="permissions_folders_about">carpetas con tus fotos, descargas y documentos para linux: los agentes y scripts acceden a ellas mediante omaracle</string>
     <string name="permissions_folders_cant_keep">android no dejó que omaracle conservara esa carpeta</string>
+    <string name="licenses_use_proot">ejecuta el sistema Linux</string>
 </resources>

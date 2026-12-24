@@ -163,7 +163,7 @@
     <string name="packages_install">安裝</string>
 
     <string name="licenses_title">開放原始碼授權</string>
-    <string name="licenses_header">Omalauncher %1$s · © 2026 Simon Schubert\n\n它包含以下開放原始碼軟體。</string>
+    <string name="licenses_header">%1$s %2$s · © 2026 Simon Schubert\n\n它包含以下開放原始碼軟體。</string>
     <string name="licenses_website">網站</string>
     <string name="licenses_source">原始碼</string>
     <string name="licenses_use_proot">執行選用的 Linux 系統</string>
@@ -233,4 +233,22 @@
     <string name="packages_missing">缺少（%1$d）</string>
     <string name="packages_missing_about">來自你匯入的檔案，或是你的小工具需要的。</string>
     <string name="packages_missing_forget">捨棄清單</string>
+
+    <string name="settings_system_updating">正在更新系統：%1$s…</string>
+    <string name="settings_system_update_failed">系統更新沒有完成</string>
+    <string name="settings_retry">重試</string>
+    <string name="settings_system_updates">系統更新</string>
+    <string name="settings_app_update_github">GitHub 上的 %1$s %2$s → %3$s</string>
+    <string name="settings_check">檢查</string>
+    <string name="settings_update">更新</string>
+    <string name="settings_updating">正在更新…</string>
+    <string name="settings_checking">正在檢查…</string>
+    <string name="settings_not_checked">尚未檢查</string>
+    <string name="settings_up_to_date">已是最新 · %1$s檢查</string>
+    <string name="settings_more_lines">還有 %1$d 項</string>
+    <string name="settings_just_now">剛剛</string>
+    <string name="settings_minutes_ago">%1$d 分鐘前</string>
+    <string name="settings_hours_ago">%1$d 小時前</string>
+    <string name="settings_days_ago">%1$d 天前</string>
+    <string name="licenses_use_speech">執行語音模型</string>
 </resources>

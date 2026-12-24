@@ -16,4 +16,5 @@
     <string name="linux_remove_body">Exclui os apps Linux, agentes de programação, pacotes e tudo em /root, como Downloads.</string>
     <string name="permissions_folders_about">pastas com suas fotos, downloads e documentos para o linux: agentes e scripts acessam pelo omaracle</string>
     <string name="permissions_folders_cant_keep">o android não deixou o omaracle manter essa pasta</string>
+    <string name="licenses_use_proot">executa o sistema Linux</string>
 </resources>

@@ -16,4 +16,5 @@
     <string name="linux_remove_body">會刪除 Linux 應用程式、程式開發代理、套件，以及 /root 中的所有內容，例如 Downloads。</string>
     <string name="permissions_folders_about">讓 linux 使用存放照片、下載和文件的手機資料夾：AI 代理和指令碼透過 omaracle 使用</string>
     <string name="permissions_folders_cant_keep">Android 不允許 omaracle 保留該資料夾的存取權</string>
+    <string name="licenses_use_proot">執行 Linux 系統</string>
 </resources>

@@ -9,23 +9,28 @@ import android.provider.Settings
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
+import dev.omalauncher.BuildConfig
 import dev.omalauncher.R
 import dev.omalauncher.ScreenAgent
+import dev.omalauncher.linux.JobState
 import dev.omalauncher.linux.LinuxState
 import dev.omalauncher.system.hasPermission
 import dev.omalauncher.theme.Palette
@@ -40,21 +45,26 @@ import dev.omalauncher.ui.appDetails
 import dev.omalauncher.ui.card
 import dev.omalauncher.ui.rememberAskPermission
 import dev.omalauncher.ui.settings.Label
+import dev.omalauncher.ui.settings.LinuxUpdatesRows
 import dev.omalauncher.ui.settings.PhoneFoldersRow
 import dev.omalauncher.ui.settings.RemoveLinux
 import dev.omalauncher.ui.settings.RunningRow
+import dev.omalauncher.ui.settings.SetupUpdates
 import dev.omalauncher.ui.settings.SwitchRow
+import dev.omalauncher.ui.settings.UpdateLines
 
 @Composable
 fun SettingsScreen(
     runtime: AgentRuntime,
     onDismiss: () -> Unit,
-    onAgents: () -> Unit,
+    onOpen: (SettingsPage) -> Unit,
 ) {
     val linux by runtime.bootstrap.state.collectAsState()
     OverlayPanel(stringResource(R.string.activity_settings).lowercase(), onDismiss, contentWidth = ReadingWidth, scrollsUnderBars = true) {
         Column(Modifier.verticalScroll(rememberScrollState()).padding(LocalPanelScrollEnd.current), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            OpenRow(stringResource(R.string.agents_title), onAgents)
+            if (runtime.linuxRunning) SetupUpdates(runtime.bootstrap, runtime::retryUpdates)
+            Updates(runtime)
+            OpenRow(stringResource(R.string.agents_title)) { onOpen(SettingsPage.Agents) }
             if (runtime.linuxRunning) OpenRow(stringResource(R.string.activity_terminal).lowercase()) { runtime.openTerminal() }
             Label(stringResource(R.string.permissions_title))
             Permissions(runtime)
@@ -67,7 +77,32 @@ fun SettingsScreen(
                     onDismiss()
                 }
             }
+            OpenRow(stringResource(R.string.licenses_title)) { onOpen(SettingsPage.Licenses) }
         }
+    }
+}
+
+@Composable
+private fun Updates(runtime: AgentRuntime) {
+    val linux = runtime.linuxRunning
+    val updates = runtime.updates
+    val release = runtime.release
+    LaunchedEffect(linux) { if (linux) updates.check() }
+    LaunchedEffect(Unit) { release.check() }
+    val newer = release.newer
+    if (!linux && newer == null) return
+    val busy = updates.job is JobState.Working || updates.checking || release.checking
+    val pending = linux && (updates.pending?.count ?: 0) > 0
+    Column(Modifier.card()) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            BasicText(stringResource(R.string.settings_system_updates), Modifier.weight(1f), style = Mono.copy(fontSize = TextSize.Item))
+            if (!busy && !pending && newer == null) BracketAction(stringResource(R.string.settings_check), Palette.muted, onClick = runtime::checkUpdates)
+        }
+        if (newer != null) {
+            val line = stringResource(R.string.settings_app_update_github, stringResource(R.string.app_name), BuildConfig.VERSION_NAME, newer)
+            UpdateLines(listOf(line), ready = !busy, release::open)
+        }
+        if (linux) LinuxUpdatesRows(updates, runtime::updateSystem)
     }
 }
 
