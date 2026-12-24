@@ -277,7 +277,7 @@ fun VoiceScreen(
                 if (ready && ScreenAgent.declared(context) && !ScreenAgent.on) {
                     Chip("○ " + stringResource(R.string.voice_screen), Palette.accent) { runCatching { context.startActivity(ScreenAgent.settings()) } }
                 }
-                if (ready) Chip((if (session.approveAll) "● " else "○ ") + stringResource(R.string.voice_allow_all), if (session.approveAll) yellow else Palette.muted) { session.approveEverything(!session.approveAll) }
+                if (ready) Chip((if (session.approveAll) "● " else "○ ") + stringResource(R.string.voice_allow_all), if (session.approveAll && !session.allowsAllUnlessTold) yellow else Palette.muted) { session.approveEverything(!session.approveAll) }
                 if (ready && !session.busy) {
                     if (session.transcript.isNotEmpty()) {
                         TopIcon(Icons.Plus, stringResource(R.string.voice_new)) {

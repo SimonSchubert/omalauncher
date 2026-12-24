@@ -27,6 +27,7 @@ import dev.omalauncher.system.ScreenApps
 import dev.omalauncher.system.registerNotExported
 import dev.omalauncher.ui.Overlay
 import dev.omalauncher.ui.voice.AnswerCard
+import dev.omalauncher.ui.voice.ApprovalCard
 import dev.omalauncher.ui.voice.FloatingBubble
 import dev.omalauncher.ui.voice.ScreenAskCard
 import dev.omalauncher.voice.VoiceSession
@@ -69,7 +70,7 @@ class ScreenAgent : AccessibilityService() {
 
                 override fun touched() = bubble.touched
 
-                override fun asking() = card != null
+                override fun asking() = card != null || (answer.shown && host?.voice?.approvals?.isNotEmpty() == true)
 
                 override fun linuxApps() = host?.openableLinuxApps.orEmpty()
 
@@ -120,11 +121,16 @@ class ScreenAgent : AccessibilityService() {
         val host = host ?: return
         val voice = host.voice
         scope.launch { snapshotFlow { bubbleWanted(host) }.collect { if (it) bubble.show() else bubble.hide() } }
-        scope.launch { snapshotFlow { awake && overApp && !host.voiceInFront && voice.unseen != null }.collect { if (it) showAnswer(host) else answer.hide() } }
+        scope.launch { snapshotFlow { awake && overApp && !host.voiceInFront && (voice.approvals.isNotEmpty() || voice.unseen != null) }.collect { if (it) showAnswer(host) else answer.hide() } }
     }
 
     private fun showAnswer(host: VoiceHost) =
         answer.show {
+            val waiting = host.voice.approvals.firstOrNull()
+            if (waiting != null) {
+                ApprovalCard(host.voice, waiting, host.voice.agent?.name.orEmpty())
+                return@show
+            }
             host.voice.unseen?.let { text ->
                 AnswerCard(text, onOpen = {
                     host.voice.seen()

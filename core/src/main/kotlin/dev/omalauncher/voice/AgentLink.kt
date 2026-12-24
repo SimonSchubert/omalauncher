@@ -137,6 +137,7 @@ class VoiceSetup(
     val prompt: String,
     /** OpenCode snapshots its folder with git before every turn, and all of home took minutes before its first word. */
     val smallFolder: String,
+    val allowsAll: Boolean = false,
 )
 
 fun voicePrompt(

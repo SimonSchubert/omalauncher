@@ -204,7 +204,9 @@ class VoiceSession(
 
     val messageWaits get() = turns > 1 && link?.foldsPrompts == false
 
-    var approveAll by mutableStateOf(false)
+    val allowsAllUnlessTold get() = setup.allowsAll
+
+    var approveAll by mutableStateOf(setup.allowsAll)
         private set
 
     var typing by mutableStateOf(false)
@@ -358,7 +360,7 @@ class VoiceSession(
         }
         if (agent == null) {
             val settings = readJson(settingsFile)
-            approveAll = settings?.optBoolean("approveAll") == true
+            approveAll = allowsAll(settings, setup.allowsAll)
             typing = settings?.optBoolean("typing") == true
             val pick = wanted?.takeIf { it in voiceAgents } ?: voiceAgents.firstOrNull { it.bin == settings?.optString("agent") } ?: voiceAgents.firstOrNull { it.bin == agents.default?.bin } ?: voiceAgents.firstOrNull()
             wanted = null
@@ -483,6 +485,7 @@ class VoiceSession(
     ) {
         val a = approvals.firstOrNull { it.id == id } ?: return
         approvals.remove(a)
+        seen()
         if (always && a.key != null) this.always += a.key
         val what = if (a.act.verb == Act.Verb.Run) a.act.what else a.label
         transcript += Entry("note", (if (allow) "✓ " else "✗ ") + what + if (always) " · " + str(R.string.voice_always) else "")
@@ -507,6 +510,7 @@ class VoiceSession(
     ) {
         val a = approvals.firstOrNull { it.id == id } ?: return
         approvals.remove(a)
+        seen()
         if (answer == null) {
             transcript += Entry("note", "✗ " + str(R.string.voice_skipped))
             saveTranscript()
@@ -1013,7 +1017,7 @@ class VoiceSession(
     private fun saveSettings() =
         writeFile(
             settingsFile,
-            json("agent" to agent?.bin, "approveAll" to approveAll, "typing" to typing, "language" to language, "voice" to voice, "rate" to rate.toDouble(), "sendAfter" to sendAfter, "homeBubble" to homeBubble).toString(),
+            json("agent" to agent?.bin, "approveAll" to approveAll, "asksFirst" to !approveAll, "typing" to typing, "language" to language, "voice" to voice, "rate" to rate.toDouble(), "sendAfter" to sendAfter, "homeBubble" to homeBubble).toString(),
         )
 
     private fun writeFile(
@@ -1143,5 +1147,15 @@ class VoiceSession(
                 .joinToString(" ")
     }
 }
+
+internal fun allowsAll(
+    settings: JSONObject?,
+    unlessTold: Boolean,
+): Boolean =
+    when {
+        settings?.has("asksFirst") == true -> !settings.optBoolean("asksFirst")
+        unlessTold -> true
+        else -> settings?.optBoolean("approveAll") == true
+    }
 
 internal fun answerTo(transcript: List<VoiceSession.Entry>): String? = transcript.takeLastWhile { !it.byUser }.lastOrNull { it.who == "agent" }?.text

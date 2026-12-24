@@ -24,6 +24,7 @@ val AGENT_VOICE =
     VoiceSetup(
         prompt = voicePrompt(itself = "Omaracle, the app you run in", command = COMMAND, misheard = "\"oh miracle\", \"oma oracle\""),
         smallFolder = "${Proot.GUEST_HOME}/$CONFIG_DIR",
+        allowsAll = true,
     )
 
 val AGENT_COMMAND = GuestCommand(COMMAND, words = ::ownWords)
