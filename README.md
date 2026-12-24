@@ -36,6 +36,16 @@ window opens as its own Android task, with its own card in Recents.
 Needs an arm64 phone with Android 10 or newer. Without Linux, the launcher still
 has the themes, wallpapers, Android apps and the widgets that don't run commands.
 
+## Omaracle: only the voice agent
+
+Omaracle is Omalauncher's voice agent as an app of its own, for any home screen:
+you talk to a coding agent that runs in Linux on the phone, also from a popup
+over other apps when it is the phone's assistant, and it uses your apps when you
+let it. It is on GitHub only: the APKs are under
+[releases](https://github.com/SimonSchubert/omalauncher/releases?q=omaracle&expanded=true),
+with tags like `omaracle-v1.0.0`. In Obtainium, add this repository and filter
+the release titles by `Omaracle`.
+
 ## Using it
 
 The bar: the one input at the bottom of the home screen opens apps and asks
@@ -161,6 +171,8 @@ In debug builds you can launch guest commands with
 ## Layout
 
 - `app/`: the Android app (Kotlin, Jetpack Compose, and the JNI bridge in `src/main/cpp`)
+- `agent/`: Omaracle, the app with only the voice agent
+- `core/`: the code both apps share
 - `owl/`: the widget language and the `owl` command line, plain Kotlin
 - `art/`: SVG masters for the app, agent and store icons
 - `store/`: Play listing sources (screenshot frames, privacy policy)

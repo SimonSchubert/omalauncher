@@ -1,0 +1,68 @@
+name: release Omaracle
+
+# Builds Omaracle's signed APK for a tag like omaracle-v1.0.0 and attaches it to a GitHub release. The launcher's
+# releases (release.yml) keep the "latest" badge.
+on:
+  push:
+    tags: ['omaracle-v*']
+
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check the tag matches the app version and has release notes
+        id: version
+        run: |
+          name=$(sed -n 's/^ *versionName = "\(.*\)"/\1/p' agent/build.gradle.kts)
+          if [ "$GITHUB_REF_NAME" != "omaracle-v$name" ]; then
+            echo "Tag $GITHUB_REF_NAME doesn't match versionName $name" >&2
+            exit 1
+          fi
+          notes=agent/release-notes/$name.md
+          if [ ! -f "$notes" ]; then
+            echo "$notes is missing" >&2
+            exit 1
+          fi
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          echo "notes=$notes" >> "$GITHUB_OUTPUT"
+
+      - uses: ./.github/actions/release-setup
+        with:
+          keystore-base64: ${{ secrets.KEYSTORE_BASE64 }}
+          keystore-password: ${{ secrets.KEYSTORE_PASSWORD }}
+          key-alias: ${{ secrets.KEY_ALIAS }}
+          key-password: ${{ secrets.KEY_PASSWORD }}
+
+      - name: Test and build
+        # The tests of the code both apps share are in :app.
+        run: ./gradlew :owl:test :app:testFossDebugUnitTest :agent:testDebugUnitTest :agent:assembleRelease
+
+      # sha256sum -c SHA256SUMS, or gh attestation verify <apk> -R SimonSchubert/omalauncher.
+      - name: Checksum
+        id: apk
+        run: |
+          apk="omaracle-${{ steps.version.outputs.name }}.apk"
+          mapping="mapping-omaracle-${{ steps.version.outputs.name }}.txt"
+          cp agent/build/outputs/apk/release/agent-release.apk "$apk"
+          cp agent/build/outputs/mapping/release/mapping.txt "$mapping"
+          sha256sum "$apk" > SHA256SUMS
+          echo "file=$apk" >> "$GITHUB_OUTPUT"
+          echo "mapping=$mapping" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: ${{ steps.apk.outputs.file }}
+
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "${{ steps.apk.outputs.file }}" SHA256SUMS "${{ steps.apk.outputs.mapping }}" \
+            --title "Omaracle ${{ steps.version.outputs.name }}" --notes-file "${{ steps.version.outputs.notes }}" --latest=false --verify-tag
