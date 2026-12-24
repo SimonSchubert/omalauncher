@@ -2,7 +2,7 @@ package dev.omalauncher.linux
 
 import dev.omalauncher.Sources
 import dev.omalauncher.widgets.BuildLimits
-import dev.omalauncher.widgets.WidgetEngine
+import dev.omalauncher.widgets.AgentGuide
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -212,7 +212,7 @@ class OmalauncherScriptTest {
 
     @Test fun guideNamesEveryCommand() {
         val listed = commands()
-        val guide = WidgetEngine.agentGuide(BuildLimits(readsTexts = true, readsCallLog = true, usesScreen = true))
+        val guide = AgentGuide.guide(BuildLimits(readsTexts = true, readsCallLog = true, usesScreen = true))
         val missing = listed.filter { cmd -> !Regex("""(omalauncher |`)$cmd\b""").containsMatchIn(guide) }
         assertTrue("not in the guide: $missing", missing.isEmpty())
     }

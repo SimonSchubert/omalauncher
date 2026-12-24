@@ -509,7 +509,7 @@ they cover, in `owl/src/test` or `app/src/test`.
   `assets/omalauncher.sh` (its usage text and the argument check in its last
   `case`), the answer in `linux/PhoneCommands.kt`, or in
   `linux/LauncherCommands.kt` when it needs widgets or linked devices (`all`
-  is what `omalauncher version` lists), the paragraph about it in the guest's AGENTS.md (`WidgetEngine.kt`) and the README.
+  is what `omalauncher version` lists), the paragraph about it in the guest's AGENTS.md (`widgets/AgentGuide.kt`) and the README.
   `OmalauncherScriptTest.commandsAgree` fails until the script, its usage and
   those two files list the same commands. Errors go back as `usage:`,
   `denied:` or `error:` answers, which the script turns into exit codes 2, 3
