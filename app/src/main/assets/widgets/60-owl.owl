@@ -138,6 +138,11 @@ widget "owl" {
       music: "musik"; minutes: n => "${n} min"; hours: n => "${n} h"
       day: d => "dag ${d}"; tiredShort: b => "trött · ${b}%"; tired: b => "trött · batteri ${b}%"; fed: t => "åt för ${t} sedan"
     }
+    el {
+      eggShort: "πάτα να εκκολαφθεί"; egg: "ένα αυγό · πάτα να εκκολαφθεί"; hungryShort: "πάτα για τάισμα"; hungry: "πεινάει · πάτα για τάισμα"
+      music: "μουσική"; minutes: n => "${n} λ."; hours: n => "${n} ώ."
+      day: d => "ημέρα ${d}"; tiredShort: b => "νύσταξε · ${b}%"; tired: b => "νύσταξε · μπαταρία ${b}%"; fed: t => "έφαγε πριν από ${t}"
+    }
   }
 
   source now = clock every 1s

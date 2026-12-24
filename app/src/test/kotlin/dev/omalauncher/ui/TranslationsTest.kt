@@ -35,17 +35,18 @@ class TranslationsTest(
             "fr" to setOf("one", "many", "other"),
             "it" to setOf("one", "many", "other"),
             "pt" to setOf("one", "many", "other"),
-        ) + listOf("de", "fa", "hu", "nl", "sv", "tr").associateWith { setOf("one", "other") } +
+        ) + listOf("de", "el", "fa", "hu", "nl", "sv", "tr").associateWith { setOf("one", "other") } +
             listOf("b+zh+Hant", "in", "ja", "ko", "th", "vi", "zh").associateWith { setOf("other") }
 
     private val formsForOneNumber =
         mapOf("ar" to setOf("zero", "one", "two")) +
-            listOf("cs", "de", "es", "hu", "it", "nl", "pl", "ro", "sv", "tr").associateWith { setOf("one") }
+            listOf("cs", "de", "el", "es", "hu", "it", "nl", "pl", "ro", "sv", "tr").associateWith { setOf("one") }
 
     private val wrongAddress =
         mapOf(
             "cs" to words("tě|tobě|tvůj|tvoje|tvou|tvé|tvá|tvých|tvým|tvými|jsi|chceš|můžeš|máš"),
             "de" to Regex("""\b(Ihnen|Ihr|Ihre|Ihrem|Ihren|Ihrer)\b|\p{L} Sie\b"""),
+            "el" to words("εσείς|εσάς|σας|είστε|έχετε|θέλετε|μπορείτε|πατήστε|επιλέξτε|δοκιμάστε|κάντε"),
             "fr" to words("vous|votre|vos"),
             "hu" to words("ön|önt|önnek|önnel|öné"),
             "in" to words("anda"),

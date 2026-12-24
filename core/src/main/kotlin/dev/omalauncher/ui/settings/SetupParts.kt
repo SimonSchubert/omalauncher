@@ -28,6 +28,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -47,6 +48,7 @@ import dev.omalauncher.ui.TextSize
 import dev.omalauncher.ui.frame
 import dev.omalauncher.ui.passesKeys
 import dev.omalauncher.ui.takesPassedKeys
+import java.util.Locale
 import kotlinx.coroutines.delay
 
 @Composable
@@ -265,9 +267,11 @@ internal fun LogTail(
     }
 }
 
+private fun headingLocale(locale: Locale): Locale = if (locale.language == "el") locale else Locale.ROOT
+
 @Composable
 internal fun Label(text: String) {
-    BasicText(text.uppercase(), style = Mono.copy(color = Palette.accent, fontSize = TextSize.Small, letterSpacing = 1.5.sp))
+    BasicText(text.uppercase(headingLocale(LocalConfiguration.current.locales[0])), style = Mono.copy(color = Palette.accent, fontSize = TextSize.Small, letterSpacing = 1.5.sp))
 }
 
 @Composable

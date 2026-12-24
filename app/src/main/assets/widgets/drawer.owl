@@ -203,6 +203,14 @@ panel "app drawer" {
       open: "öppna"; ask: "fråga"; askInstallLinux: "fråga en agent · installera linux"; askInstallAgent: "fråga en agent · installera en"
       askAgent: (bin, text) => "fråga ${bin}: ${text}"
     }
+    el {
+      personal: "προσωπικές"; work: "εργασία"; apps: "εφαρμογές"; linux: "linux"; shortcuts: "συντομεύσεις"; android: "android"
+      workApps: "εφαρμογές εργασίας"; workPaused: "εφαρμογές εργασίας σε παύση"; linuxApps: "εφαρμογές linux"; appStore: "κατάστημα εφαρμογών"
+      pin: "προσθήκη στην αρχική"; info: "πληροφορίες εφαρμογής"; uninstall: "απεγκατάσταση"; remove: "κατάργηση"; edit: "επεξεργασία"; voice: "επεξεργασία με φωνή"; share: "κοινοποίηση"
+      settings: "ρυθμίσεις"; turnOn: "ενεργοποίηση"; pause: "παύση"; installing: "εγκατάσταση…"; installLinux: "εγκατάσταση linux"
+      open: "άνοιγμα"; ask: "ερώτηση"; askInstallLinux: "ρώτα έναν πράκτορα · εγκατάσταση linux"; askInstallAgent: "ρώτα έναν πράκτορα · εγκατάστησε έναν"
+      askAgent: (bin, text) => "ρώτα ${bin}: ${text}"
+    }
   }
   source d = android.drawer
   source ag = android.agents

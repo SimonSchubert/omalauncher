@@ -453,6 +453,24 @@ widget "fetch" {
         "failing": "sviktar", "wireless": "trådlöst", "dock": "docka"
       }, w, w)
     }
+    el {
+      uptime: "σε λειτουργία"; packages: "πακέτα"; display: "οθόνη"; theme: "θέμα"; memory: "μνήμη"; disk: "δίσκος"
+      battery: "μπαταρία"; apps: "εφαρμογές"; byDefault: "προεπιλογή"; phone: "τηλέφωνο"; device: "συσκευή"; hardware: "υλικό"
+      network: "δίκτυο"; launcher: "launcher"; security: "ασφάλεια"; build: "έκδοση build"; locale: "γλώσσα"; cores: "πυρήνες"
+      storage: "χώρος"; speed: "ταχύτητα"; received: "λήψη"; sent: "αποστολή"; mobile: "κινητή"
+      level: "στάθμη"; temperature: "θερμοκρασία"; voltage: "τάση"; health: "κατάσταση"; cycles: "κύκλοι"
+      technology: "τεχνολογία"; version: "έκδοση"; explicit: "ρητά"; upgraded: "αναβάθμιση"; never: "ποτέ"
+      unknown: "άγνωστο"; installLinux: "εγκατάσταση linux"
+      notInstalled: "δεν είναι εγκατεστημένο. το arch linux arm προσθέτει τερματικό, πράκτορες και pacman στον launcher."
+      upTo: ghz => " · έως ${ghz} GHz"
+      androidApps: n => "${n} " + (n == 1 ? "εφαρμογή" : "εφαρμογές") + " android"
+      appCount: n => "${n} " + (n == 1 ? "εφαρμογή" : "εφαρμογές")
+      word: w => get({
+        "charging": "φορτίζει", "plugged in": "στο ρεύμα", "on battery": "με μπαταρία", "good": "καλή",
+        "overheating": "υπερθέρμανση", "dead": "νεκρή", "over voltage": "υπέρταση", "cold": "κρύα",
+        "failing": "φθαρμένη", "wireless": "ασύρματα", "dock": "βάση"
+      }, w, w)
+    }
   }
 
   // The phone, from Android: works without Linux.
