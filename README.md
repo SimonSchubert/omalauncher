@@ -146,8 +146,8 @@ itself, so Omarchy's Super+Space and Super+Enter can't be used.
 ## Building
 
 ```sh
-./scripts/fetch-proot.sh          # Termux's proot, built with patches/proot -> core/src/main/jniLibs (needs bsdtar, python3)
-JAVA_HOME=<JDK 17> ./scripts/fetch-sherpa.sh  # sherpa-onnx, voice's speech recognition -> core/libs (needs unzip)
+./scripts/fetch-proot.sh          # Termux's proot, built with patches/proot -> app/src/main/jniLibs (needs bsdtar, python3)
+JAVA_HOME=<JDK 17> ./scripts/fetch-sherpa.sh  # sherpa-onnx, voice's speech recognition -> app/libs (needs unzip)
 ./gradlew :app:installFossDebug
 # optional: skip the 830 MB download on the device
 adb push ArchLinuxARM-aarch64-latest.tar.gz /sdcard/Android/data/dev.omalauncher/files/
@@ -170,7 +170,6 @@ In debug builds you can launch guest commands with
 ## Layout
 
 - `app/`: the Android app (Kotlin, Jetpack Compose, and the JNI bridge in `src/main/cpp`)
-- `core/`: the code shared with [Omaracle](https://github.com/SimonSchubert/omaracle-android)
 - `owl/`: the widget language and the `owl` command line, plain Kotlin
 - `art/`: SVG masters for the app, agent and store icons
 - `store/`: Play listing sources (screenshot frames, privacy policy)

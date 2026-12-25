@@ -105,7 +105,6 @@ class Bootstrap(
     private val agents: AgentStore,
     private val pacman: Pacman,
     private val provisioner: Provisioner,
-    showsWindows: Boolean = true,
 ) {
     private val _state = MutableStateFlow<LinuxState>(LinuxState.Checking)
     val state = _state.asStateFlow()
@@ -134,7 +133,7 @@ class Bootstrap(
     private var step = ""
 
     private val steps =
-        listOfNotNull(
+        listOf(
             Step("rootfs", Stage.Download, R.string.linux_step_download, network = true) { installRootfs() },
             Step("etc-2", Stage.Configure, R.string.linux_step_configure, network = false) { configure() },
             Step("forks-1", Stage.Configure, R.string.linux_step_forks, network = false, isDone = { journal.setupComplete }) {
@@ -148,9 +147,9 @@ class Bootstrap(
             Step("no-kernel-1", Stage.Configure, R.string.linux_step_no_kernel, network = false) {
                 guest("pacman -Rdd --noconfirm linux-aarch64 \$(pacman -Qq | grep ^linux-firmware); true")
             },
-            Step(pacman.core.step, Stage.Packages, R.string.linux_step_packages, network = true) {
+            Step(CorePackages.STEP, Stage.Packages, R.string.linux_step_packages, network = true) {
                 try {
-                    guest(pacmanInstall(if (journal.ranAny("packages-")) pacman.withoutRemoved(pacman.core.packages) else pacman.core.packages, refresh = true))
+                    guest(pacmanInstall(if (journal.ranAny("packages-")) pacman.withoutRemoved(CorePackages.ALL) else CorePackages.ALL, refresh = true))
                 } catch (e: IllegalStateException) {
                     if (Mirrors.downloadFailed(log.toList())) {
                         Mirrors.rotate(proot.rootfs, log.toList())
@@ -160,11 +159,7 @@ class Bootstrap(
                 }
             },
             Step("opencode-npm-options-1", Stage.Configure, R.string.linux_step_configure, network = false) { dropOpenCodeNpmOptions() },
-            if (showsWindows) {
-                Step("keymap-1", Stage.Packages, R.string.linux_step_keymap, network = false, isDone = { proot.keymap.exists() }) { compileKeymap() }
-            } else {
-                null
-            },
+            Step("keymap-1", Stage.Packages, R.string.linux_step_keymap, network = false, isDone = { proot.keymap.exists() }) { compileKeymap() },
         )
 
     private fun Step.done() = isDone?.invoke() ?: (id in journal)

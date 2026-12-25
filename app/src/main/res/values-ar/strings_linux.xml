@@ -227,7 +227,7 @@
 
     <!-- Settings › licenses. -->
     <string name="licenses_title">التراخيص</string>
-    <!-- %1$s: the app (Omalauncher, Omaracle), %2$s: its version. -->
+    <!-- %1$s: the app, Omalauncher, %2$s: its version. -->
     <string name="licenses_header">%1$s ⁨%2$s⁩ · © 2026 Simon Schubert\n\nيتضمن البرمجيات المفتوحة المصدر التالية.</string>
     <string name="licenses_website">الموقع</string>
     <string name="licenses_source">الشيفرة المصدرية</string>
@@ -316,7 +316,7 @@
     <string name="settings_system_update_failed">لم يكتمل أحد تحديثات النظام</string>
     <string name="settings_retry">إعادة المحاولة</string>
     <string name="settings_system_updates">تحديثات النظام</string>
-    <!-- %1$s: the app (Omalauncher, Omaracle), %2$s: its version, %3$s: the newer one on GitHub. -->
+    <!-- %1$s: the app, Omalauncher, %2$s: its version, %3$s: the newer one on GitHub. -->
     <string name="settings_app_update_github">⁨%1$s %2$s → %3$s⁩ على GitHub</string>
     <string name="settings_check">تحقق</string>
     <string name="settings_update">تحديث</string>

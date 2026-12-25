@@ -31,7 +31,6 @@ internal fun packageName(dir: String) = dir.substringBeforeLast('-').substringBe
 class Pacman(
     private val context: Context,
     private val proot: Proot,
-    val core: CorePackages,
 ) {
     val lock = Mutex()
 
@@ -96,12 +95,12 @@ class Pacman(
     @WorkerThread
     private fun localNamesNow(): Set<String> = localDb.list().orEmpty().mapTo(HashSet(), ::packageName)
 
-    suspend fun withoutRemoved(packages: List<String>): List<String> = localNames().let { local -> packages.filter { it !in core.optional || it in local } }
+    suspend fun withoutRemoved(packages: List<String>): List<String> = localNames().let { local -> packages.filter { it !in CorePackages.OPTIONAL || it in local } }
 
     suspend fun installed(): List<Package> = withContext(Dispatchers.IO) { installedIn(localDb) }
 
     @WorkerThread
-    fun addedByUser(): List<String> = installedIn(localDb).map { it.name } - core.protected
+    fun addedByUser(): List<String> = installedIn(localDb).map { it.name } - CorePackages.PROTECTED
 
     @WorkerThread
     fun notInstalled(names: Collection<String>): List<String> {

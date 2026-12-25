@@ -1,6 +1,5 @@
 package dev.omalauncher.voice
 
-import dev.omalauncher.LAUNCHER_VOICE
 import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -13,7 +12,7 @@ class AgentRequestsTest {
     private val write: (String) -> Unit = { written += JSONObject(it) }
 
     private fun acp(): AcpLink {
-        val link = AcpLink(write, LAUNCHER_VOICE, "agent acp")
+        val link = AcpLink(write, "agent acp")
         link.open(null)
         link.read("""{"jsonrpc":"2.0","id":1,"result":{"protocolVersion":1}}""")
         link.read("""{"jsonrpc":"2.0","id":2,"result":{"sessionId":"s1"}}""")
@@ -90,7 +89,7 @@ class AgentRequestsTest {
     }
 
     @Test fun claudesInterruptedTurnIsStoppedNotFailed() {
-        val link = ClaudeLink(write, LAUNCHER_VOICE)
+        val link = ClaudeLink(write)
         link.prompt("first")
         link.cancel()
         val stop = written.last()
@@ -113,7 +112,7 @@ class AgentRequestsTest {
     }
 
     @Test fun codexStoppedBeforeItsTurnHasAnId() {
-        val link = CodexLink(write, LAUNCHER_VOICE)
+        val link = CodexLink(write)
         link.open(null)
         link.read("""{"id":1,"result":{}}""")
         link.read("""{"id":2,"result":{"thread":{"id":"t1"}}}""")
@@ -128,7 +127,7 @@ class AgentRequestsTest {
     }
 
     @Test fun piStoppedTurn() {
-        val link = PiLink(write, LAUNCHER_VOICE)
+        val link = PiLink(write)
         link.open(null)
         link.prompt("first")
         link.cancel()
@@ -200,7 +199,7 @@ class AgentRequestsTest {
     }
 
     @Test fun claudeAsksAQuestion() {
-        val link = ClaudeLink(write, LAUNCHER_VOICE)
+        val link = ClaudeLink(write)
         val ask = """{"type":"control_request","request_id":"r1","request":{"subtype":"can_use_tool","tool_name":"AskUserQuestion","input":{"questions":[{"question":"Which theme?","header":"Theme","options":[{"label":"Nord"},{"label":"Gruvbox"}],"multiSelect":false}]}}}"""
         assertEquals(listOf(LinkEvent.Question("r1", "Which theme?", listOf("Nord", "Gruvbox"))), link.read(ask))
         link.answerQuestion("r1", "the dark one")
@@ -214,7 +213,7 @@ class AgentRequestsTest {
     }
 
     @Test fun codexAsksAQuestion() {
-        val link = CodexLink(write, LAUNCHER_VOICE)
+        val link = CodexLink(write)
         fun ask(more: String = "") = link.read("""{"id":4,"method":"item/tool/requestUserInput","params":{"questions":[{"id":"theme","header":"Theme","question":"Which theme?","options":[{"label":"Nord","description":""}]$more}]}}""")
         assertEquals(listOf(LinkEvent.Question("u4", "Which theme?", listOf("Nord"))), ask())
         link.answerQuestion("u4", "nord")
@@ -239,12 +238,12 @@ class AgentRequestsTest {
         link.permission(9, """{"toolCallId":"c","kind":"edit"}""")
         assertEquals(listOf(LinkEvent.Withdrawn("p9"), LinkEvent.Done()), link.read("""{"jsonrpc":"2.0","id":3,"result":{"stopReason":"end_turn"}}"""))
 
-        val claude = ClaudeLink(write, LAUNCHER_VOICE)
+        val claude = ClaudeLink(write)
         claude.read("""{"type":"control_request","request_id":"r1","request":{"subtype":"can_use_tool","tool_name":"Bash","input":{"command":"ls"}}}""")
         assertEquals(listOf(LinkEvent.Withdrawn("r1")), claude.read("""{"type":"control_cancel_request","request_id":"r1"}"""))
         assertTrue(claude.read("""{"type":"control_cancel_request","request_id":"r1"}""").isEmpty())
 
-        val codex = CodexLink(write, LAUNCHER_VOICE)
+        val codex = CodexLink(write)
         codex.read("""{"id":0,"method":"item/commandExecution/requestApproval","params":{"itemId":"c","command":"rm x"}}""")
         assertEquals(listOf(LinkEvent.Withdrawn("c0")), codex.read("""{"method":"serverRequest/resolved","params":{"threadId":"t","requestId":0}}"""))
     }

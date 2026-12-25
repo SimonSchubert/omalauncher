@@ -10,7 +10,6 @@ import org.json.JSONObject
  */
 class ClaudeLink(
     write: (String) -> Unit,
-    private val setup: VoiceSetup,
 ) : AgentLink(write) {
     override val foldsPrompts = true
     override val instructed = true
@@ -22,7 +21,7 @@ class ClaudeLink(
 
     override fun command(resume: String?) =
         "exec claude -p --input-format stream-json --output-format stream-json --verbose --include-partial-messages " +
-            "--append-system-prompt ${shellQuote(setup.prompt)} --allowedTools Read,Glob,Grep,WebSearch,WebFetch " +
+            "--append-system-prompt ${shellQuote(VOICE_PROMPT)} --allowedTools Read,Glob,Grep,WebSearch,WebFetch " +
             "--permission-prompt-tool stdio" + (resume?.let { " --resume ${shellQuote(it)}" } ?: "")
 
     override fun open(resume: String?): List<LinkEvent> {

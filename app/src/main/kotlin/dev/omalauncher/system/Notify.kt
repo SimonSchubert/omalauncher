@@ -1,5 +1,6 @@
 package dev.omalauncher.system
 
+import dev.omalauncher.MainActivity
 import dev.omalauncher.R
 import android.app.Notification
 import android.app.NotificationChannel
@@ -7,7 +8,6 @@ import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
-import dev.omalauncher.voice.HasVoiceHost
 
 fun Context.postNotification(
     channel: String,
@@ -19,7 +19,7 @@ fun Context.postNotification(
     if (!nm.areNotificationsEnabled()) return false
     nm.createNotificationChannel(NotificationChannel(channel, channelName, NotificationManager.IMPORTANCE_DEFAULT))
     if (nm.getNotificationChannel(channel)?.importance == NotificationManager.IMPORTANCE_NONE) return false
-    val open = PendingIntent.getActivity(this, 0, Intent(this, (applicationContext as HasVoiceHost).homeScreen), PendingIntent.FLAG_IMMUTABLE)
+    val open = PendingIntent.getActivity(this, 0, Intent(this, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE)
     val n =
         Notification
             .Builder(this, channel)

@@ -1,7 +1,7 @@
 # Translations
 
 How the launcher's text should read in each language. Read this before adding or
-changing anything in `app/src/main/res/values-*/` or `core/src/main/res/values-*/`, or Omaracle's own texts in its repository. `TranslationsTest` checks what
+changing anything in `app/src/main/res/values-*/`. `TranslationsTest` checks what
 a test can: missing strings, placeholders, plural forms, German case and the
 wrong form of address. Whether a sentence reads well is up to you.
 

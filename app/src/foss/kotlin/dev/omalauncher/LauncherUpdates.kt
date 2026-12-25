@@ -8,7 +8,7 @@ import dev.omalauncher.net.GitHubRelease
 class LauncherUpdates(
     context: Context,
 ) {
-    private val release = GitHubRelease(context, repo = "SimonSchubert/omalauncher")
+    private val release = GitHubRelease(context)
 
     val available get() = release.newer != null
 

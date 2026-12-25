@@ -19,7 +19,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.ui.Modifier
 import androidx.core.graphics.drawable.toDrawable
 import androidx.core.view.doOnPreDraw
-import dev.omalauncher.voice.HasVoiceHost
 import dev.omalauncher.ui.KeyIndicated
 import dev.omalauncher.ui.LauncherDirection
 import dev.omalauncher.ui.keyPressed
@@ -52,7 +51,7 @@ abstract class InstantActivity : ComponentActivity() {
     /** While a backup or device transfer runs, Android gives the process a plain Application, and a Recents card can still start the screen in it. */
     final override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        if (application !is HasVoiceHost) {
+        if (application !is App) {
             finish()
             return
         }

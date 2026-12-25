@@ -254,7 +254,7 @@
     <string name="settings_system_update_failed">một bản cập nhật hệ thống chưa hoàn tất</string>
     <string name="settings_retry">thử lại</string>
     <string name="settings_system_updates">cập nhật hệ thống</string>
-    <!-- %1$s: the app (Omalauncher, Omaracle), %2$s: its version, %3$s: the newer one on GitHub. -->
+    <!-- %1$s: the app, Omalauncher, %2$s: its version, %3$s: the newer one on GitHub. -->
     <string name="settings_app_update_github">%1$s %2$s → %3$s trên GitHub</string>
     <string name="settings_check">kiểm tra</string>
     <string name="settings_update">cập nhật</string>

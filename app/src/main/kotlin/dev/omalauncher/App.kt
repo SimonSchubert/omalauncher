@@ -5,20 +5,13 @@ import android.content.Context
 import android.content.res.Configuration
 import android.content.res.Resources
 import android.os.StrictMode
-import dev.omalauncher.voice.HasVoiceHost
 import dev.omalauncher.backup.Backup
 import dev.omalauncher.system.AppLanguage
 import dev.omalauncher.widgets.lang.MeshKernels
 import dev.omalauncher.widgets.render.NativeMeshKernel
 
-class App :
-    Application(),
-    HasVoiceHost {
+class App : Application() {
     val runtime by lazy { Runtime(this) }
-
-    override val voiceHost get() = runtime
-
-    override val homeScreen get() = MainActivity::class.java
 
     override fun onCreate() {
         super.onCreate()

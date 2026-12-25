@@ -21,9 +21,9 @@ private const val TAG = "open"
 class OpenBridge(
     private val context: Context,
     private val proot: Proot,
-    private val onOpenFiles: ((String) -> Unit)?,
+    private val onOpenFiles: (String) -> Unit,
     private val onOpenVoice: () -> Unit,
-    private val onOpenTerminal: (() -> Unit)?,
+    private val onOpenTerminal: () -> Unit,
     private val onEdit: (String, String) -> Unit,
 ) {
     private val fifo = File(proot.runtimeDir, "open.fifo")
@@ -51,9 +51,9 @@ class OpenBridge(
 
     private fun open(target: String) {
         val url = target.trim()
-        if (url.startsWith(FILES_PREFIX)) return onOpenFiles?.invoke(url.removePrefix(FILES_PREFIX)) ?: Unit
+        if (url.startsWith(FILES_PREFIX)) return onOpenFiles(url.removePrefix(FILES_PREFIX))
         if (url == VOICE_PREFIX) return onOpenVoice()
-        if (url == TERMINAL_PREFIX) return onOpenTerminal?.invoke() ?: Unit
+        if (url == TERMINAL_PREFIX) return onOpenTerminal()
         // Written by the omarchy-edit shim: its reply FIFO (no spaces, made by mktemp) and the file.
         if (url.startsWith(EDIT_PREFIX)) {
             val (reply, path) = url.removePrefix(EDIT_PREFIX).split(' ', limit = 2).takeIf { it.size == 2 } ?: return
@@ -69,7 +69,7 @@ class OpenBridge(
     /** The shims; /usr/local/bin precedes /usr/bin, so xdg-open wins over xdg-utils if that's installed. */
     fun managed(): List<Managed> {
         val bin = File(proot.rootfs, "usr/local/bin")
-        return listOfNotNull(
+        return listOf(
             Managed.text(File(bin, "xdg-open"), Policy.Owned, executable = true) {
                 """
                 #!/bin/sh
@@ -94,7 +94,7 @@ class OpenBridge(
                 [ -d "${'$'}dir" ] || dir=${'$'}(dirname -- "${'$'}dir")
                 timeout 2 sh -c 'printf "%s\n" "${'$'}1" > $guestFifo' sh "$FILES_PREFIX${'$'}dir"
                 """.trimIndent() + "\n"
-            }.takeIf { onOpenFiles != null },
+            },
             Managed.text(File(bin, VOICE_COMMAND), Policy.Owned, executable = true) {
                 """
                 #!/bin/sh
@@ -108,7 +108,7 @@ class OpenBridge(
                 # omalauncher: opens a new window of the launcher's own terminal (see OpenBridge.kt)
                 timeout 2 sh -c 'printf "%s\n" "${'$'}1" > $guestFifo' sh "$TERMINAL_PREFIX"
                 """.trimIndent() + "\n"
-            }.takeIf { onOpenTerminal != null },
+            },
             Managed.text(File(bin, EDIT_COMMAND), Policy.Owned, executable = true) {
                 """
                 #!/bin/sh

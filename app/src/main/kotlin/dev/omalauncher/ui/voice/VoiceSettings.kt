@@ -26,7 +26,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
@@ -39,6 +38,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import dev.omalauncher.R
 import dev.omalauncher.AssistActivity
+import dev.omalauncher.Runtime
 import dev.omalauncher.ScreenAgent
 import dev.omalauncher.system.AppLanguage
 import dev.omalauncher.system.declares
@@ -51,17 +51,15 @@ import dev.omalauncher.ui.DialogFrame
 import dev.omalauncher.ui.Mono
 import dev.omalauncher.ui.ScreenAccessRow
 import dev.omalauncher.ui.TextSize
-import dev.omalauncher.ui.UpdateDot
 import dev.omalauncher.voice.ModelFiles
 import dev.omalauncher.voice.ParakeetModel
-import dev.omalauncher.voice.VoiceHost
 import dev.omalauncher.voice.SupertonicModel
 import dev.omalauncher.voice.VoiceSession
 import java.util.Locale
 
 @Composable
 internal fun VoiceSettings(
-    host: VoiceHost,
+    host: Runtime,
     onDismiss: () -> Unit,
 ) {
     val session = host.voice
@@ -209,15 +207,6 @@ internal fun VoiceSettings(
 
             if (!reads) {
                 BasicText(stringResource(R.string.voice_no_voice, AppLanguage.name(speaker.locale.language)), style = Mono.copy(color = Palette.red, fontSize = TextSize.Small))
-            }
-            host.openSettings?.let { open ->
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    BracketAction(stringResource(R.string.activity_settings).lowercase(), Palette.accent) {
-                        onDismiss()
-                        open()
-                    }
-                    if (host.updateWaiting) UpdateDot()
-                }
             }
             BracketAction(stringResource(R.string.voice_tts_settings), Palette.accent) {
                 val settings = Intent("com.android.settings.TTS_SETTINGS").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)

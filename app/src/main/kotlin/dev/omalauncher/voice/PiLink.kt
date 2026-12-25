@@ -6,13 +6,12 @@ import org.json.JSONObject
 
 /**
  * Pi over its RPC mode (`pi --mode rpc`): one JSON command a line in, the responses (by our id) and its session's
- * events out, with [VoiceSetup.prompt] appended to its system prompt. Pi never asks before a tool, so there's nothing to
+ * events out, with [VOICE_PROMPT] appended to its system prompt. Pi never asks before a tool, so there's nothing to
  * answer. It refuses a prompt while it's working, so a later one waits for agent_settled, the end of all a prompt
  * set off. Its session is the file it's kept in, which switch_session continues.
  */
 class PiLink(
     write: (String) -> Unit,
-    private val setup: VoiceSetup,
 ) : AgentLink(write) {
     override val instructed = true
 
@@ -26,7 +25,7 @@ class PiLink(
 
     private var error: String? = null
 
-    override fun command(resume: String?) = "exec pi --mode rpc --append-system-prompt ${shellQuote(setup.prompt)}"
+    override fun command(resume: String?) = "exec pi --mode rpc --append-system-prompt ${shellQuote(VOICE_PROMPT)}"
 
     override fun open(resume: String?): List<LinkEvent> {
         if (resume == null) return becomeReady()

@@ -212,7 +212,7 @@
 
     <!-- Settings › licenses. -->
     <string name="licenses_title">라이선스</string>
-    <!-- %1$s: the app (Omalauncher, Omaracle), %2$s: its version. -->
+    <!-- %1$s: the app, Omalauncher, %2$s: its version. -->
     <string name="licenses_header">%1$s %2$s · © 2026 Simon Schubert\n\n아래의 오픈소스 소프트웨어가 포함되어 있습니다.</string>
     <string name="licenses_website">웹사이트</string>
     <string name="licenses_source">소스 코드</string>
@@ -291,7 +291,7 @@
     <string name="settings_system_update_failed">시스템 업데이트가 완료되지 않았습니다</string>
     <string name="settings_retry">다시 시도</string>
     <string name="settings_system_updates">시스템 업데이트</string>
-    <!-- %1$s: the app (Omalauncher, Omaracle), %2$s: its version, %3$s: the newer one on GitHub. -->
+    <!-- %1$s: the app, Omalauncher, %2$s: its version, %3$s: the newer one on GitHub. -->
     <string name="settings_app_update_github">%1$s %2$s → GitHub의 %3$s</string>
     <string name="settings_check">확인</string>
     <string name="settings_update">업데이트</string>

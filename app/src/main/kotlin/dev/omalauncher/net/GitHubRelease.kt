@@ -17,7 +17,6 @@ import org.json.JSONArray
 /** An install an F-Droid client made never asks GitHub: F-Droid ships each release some days later and updates it itself. */
 class GitHubRelease(
     private val context: Context,
-    private val repo: String,
 ) {
     private val fromFdroid = installerOf(context) in FDROID_CLIENTS
     private val scope = MainScope()
@@ -37,7 +36,7 @@ class GitHubRelease(
         checking = true
         scope.launch {
             try {
-                val json = withContext(Dispatchers.IO) { String(httpGet("https://api.github.com/repos/$repo/releases?per_page=100")) }
+                val json = withContext(Dispatchers.IO) { String(httpGet("https://api.github.com/repos/SimonSchubert/omalauncher/releases?per_page=100")) }
                 val found = newerRelease(json, BuildConfig.VERSION_NAME)
                 page = found?.second
                 newer = found?.first

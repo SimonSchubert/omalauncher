@@ -30,7 +30,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.core.app.ActivityOptionsCompat
-import dev.omalauncher.voice.VoiceHost
+import dev.omalauncher.Runtime
 import dev.omalauncher.ui.Overlay
 import dev.omalauncher.voice.Speech
 import dev.omalauncher.voice.VoiceSession
@@ -39,7 +39,7 @@ import kotlin.math.roundToInt
 
 class FloatingBubble(
     private val context: Context,
-    private val host: () -> VoiceHost?,
+    private val host: () -> Runtime?,
 ) {
     private val main = Handler(Looper.getMainLooper())
     private val orb = Overlay(context, movable = true, onTouch = ::touch)
@@ -239,7 +239,7 @@ class FloatingBubble(
         }
 
     @Composable
-    private fun Bubble(h: VoiceHost) {
+    private fun Bubble(h: Runtime) {
         val speaker = h.speaker
         val speech = remember { Speech(context.applicationContext) { speaker.locale } }
         DisposableEffect(speech) { onDispose { speech.cancel() } }

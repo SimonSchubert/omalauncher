@@ -36,6 +36,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import dev.omalauncher.R
+import dev.omalauncher.Runtime
 import dev.omalauncher.theme.LauncherStyle
 import dev.omalauncher.theme.Palette
 import dev.omalauncher.ui.BracketAction
@@ -43,14 +44,13 @@ import dev.omalauncher.ui.Mono
 import dev.omalauncher.ui.TextSize
 import dev.omalauncher.voice.Parakeet
 import dev.omalauncher.voice.Speech
-import dev.omalauncher.voice.VoiceHost
 import dev.omalauncher.voice.answerTo
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withTimeoutOrNull
 
 @Composable
 fun AssistScreen(
-    host: VoiceHost,
+    host: Runtime,
     opens: Int,
     shown: Boolean,
     earlier: Int,
@@ -75,12 +75,12 @@ fun AssistScreen(
         onDispose { view.keepScreenOn = false }
     }
     LaunchedEffect(shown) { if (!shown) speech.cancel() }
-    LaunchedEffect(host.voiceReady, session.voiceAgents.map { it.bin }) { if (host.voiceReady) session.wake() }
+    LaunchedEffect(session.voiceAgents.map { it.bin }) { session.wake() }
 
     val talk = rememberTalk(session, speech)
     LaunchedEffect(opens) {
         if (opens == 0) return@LaunchedEffect
-        val found = withTimeoutOrNull(AGENT_MS) { while (!host.voiceReady || session.agent == null) delay(50) }
+        val found = withTimeoutOrNull(AGENT_MS) { while (session.agent == null) delay(50) }
         if (found == null) onVoice() else if (!speech.listening) talk()
     }
 
@@ -111,7 +111,7 @@ fun AssistScreen(
 
 @Composable
 private fun AssistCard(
-    host: VoiceHost,
+    host: Runtime,
     speech: Speech,
     earlier: Int,
     onMore: () -> Unit,

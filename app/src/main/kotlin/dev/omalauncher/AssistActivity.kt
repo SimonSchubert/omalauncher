@@ -13,12 +13,11 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import dev.omalauncher.ui.voice.AssistScreen
-import dev.omalauncher.voice.HasVoiceHost
 import dev.omalauncher.voice.Speech
 import dev.omalauncher.voice.VoiceSession
 
 class AssistActivity : InstantActivity() {
-    private val host get() = (application as HasVoiceHost).voiceHost
+    private val host get() = (application as App).runtime
 
     private var opens by mutableIntStateOf(0)
 
@@ -40,7 +39,7 @@ class AssistActivity : InstantActivity() {
         }
         voice.type(false)
         setInstantContent {
-            LaunchedEffect(host.voiceReady, shown) { talking(host.voiceReady && shown) }
+            LaunchedEffect(shown) { talking(shown) }
             AssistScreen(host, opens, shown, earlier, onClose = ::finish, onVoice = ::openVoice) {
                 host.backToVoice()
                 finish()

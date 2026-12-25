@@ -178,7 +178,7 @@
     <!-- Voice\'s settings: whether Android opens this app for its assistant gesture. -->
     <string name="voice_assistant">phone\'s assistant</string>
     <string name="voice_assistant_on">hold the power button or swipe in from a bottom corner to talk over any app</string>
-    <!-- %1$s is the app: Omalauncher or Omaracle. Digital assistant app is the name of the setting in Android. -->
+    <!-- %1$s is the app, Omalauncher. Digital assistant app is the name of the setting in Android. -->
     <string name="voice_assistant_off">pick %1$s as the digital assistant app. then hold the power button or swipe in from a bottom corner to talk over any app</string>
     <!-- Under voice_assistant_off and voice_assistant_on, in the build that can read texts. -->
     <string name="voice_assistant_texts">android also gives its assistant your texts and call log. widgets still can\'t use them until you allow it</string>

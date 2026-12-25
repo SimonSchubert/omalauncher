@@ -35,7 +35,7 @@ file.
 These are what CI runs (`.github/workflows/ci.yml`), apart from
 `fetch-proot.sh`: CI builds without proot. Run them before you call a change done.
 
-- `core/src/main/jniLibs/` (proot) and `local.properties` are gitignored. A new
+- `app/src/main/jniLibs/` (proot) and `local.properties` are gitignored. A new
   `git worktree` has neither: its APK installs, but every Linux command exits
   -1. Run `fetch-proot.sh` there, or copy both from the main checkout. The build stops when
   `patches/proot` or the script changed after the libraries were built.
@@ -76,11 +76,6 @@ These are what CI runs (`.github/workflows/ci.yml`), apart from
 - **No `inline` functions in owl that the app calls.** owl builds for JVM 17,
   the app for JVM 11, so an inline owl function fails the app build
   (`INLINE_FROM_HIGHER_PLATFORM`). Write a plain method instead.
-- **`core/` uses nothing from `app/`.** It's the code the launcher shares
-  with Omaracle ([omaracle-android](https://github.com/SimonSchubert/omaracle-android)), the app that has
-  only the voice agent. It pins a commit of this repository and compiles `core/` as its own source, so a
-  change there must work in both; `.github/workflows/omaracle.yml` builds it with main's `core/`. See
-  ARCHITECTURE.md "Source layout".
 - **UI text goes in `res/values/strings_<area>.xml`**, with a translation in
   every `values-*` folder (ar, cs, da, de, el, es, fa, fi, fr, hu, in, it, ja, ko, nl, pl, pt, ro, ru, sv, th, tr, uk, vi, zh, and b+zh+Hant for Traditional Chinese). `HardcodedTextTest` fails on
   literal text in UI calls. Read [docs/translations.md](docs/translations.md)

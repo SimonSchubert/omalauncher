@@ -64,8 +64,7 @@ It is installed into the Linux guest when GPU acceleration is turned on for an A
 talloc (LGPL-3.0) and libandroid-shmem (BSD-3-Clause) from source; they are not in this
 repository. `scripts/fetch-sherpa.sh` does the same for sherpa-onnx (Apache-2.0), with a prebuilt
 ONNX Runtime (MIT). The app lists every component it ships, with its license, under
-settings › licenses (`ui/settings/LicensesScreen.kt`, what only the launcher ships in
-`LauncherComponents.kt`, texts in `app/src/main/assets/licenses/`).
+settings › licenses (`ui/settings/LicensesScreen.kt`, texts in `app/src/main/assets/licenses/`).
 
 ## Google Play In-App Updates
 

@@ -11,7 +11,6 @@ import org.json.JSONObject
  */
 class AcpLink(
     write: (String) -> Unit,
-    private val setup: VoiceSetup,
     private val serve: String,
     private val cwd: String = Proot.GUEST_HOME,
     private val interjects: Boolean = false,
@@ -68,7 +67,7 @@ class AcpLink(
     }
 
     override fun startTurn(text: String) {
-        val said = if (primed) text else "(${setup.prompt})\n\n$text"
+        val said = if (primed) text else "(${VOICE_PROMPT})\n\n$text"
         primed = true
         toolCalls.clear()
         call("session/prompt", json("sessionId" to session, "prompt" to JSONArray().put(json("type" to "text", "text" to said)))) { result, error ->

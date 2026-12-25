@@ -18,8 +18,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
-import dev.omalauncher.voice.HasVoiceHost
-import dev.omalauncher.voice.VoiceHost
 import dev.omalauncher.linux.LinuxApp
 import dev.omalauncher.linux.ScreenControl
 import dev.omalauncher.system.ScreenAccess
@@ -39,7 +37,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 class ScreenAgent : AccessibilityService() {
-    private val host get() = (application as? HasVoiceHost)?.voiceHost
+    private val host get() = (application as? App)?.runtime
 
     private val bubble by lazy { FloatingBubble(this) { host } }
 
@@ -72,7 +70,7 @@ class ScreenAgent : AccessibilityService() {
 
                 override fun asking() = card != null || (answer.shown && host?.voice?.approvals?.isNotEmpty() == true)
 
-                override fun linuxApps() = host?.openableLinuxApps.orEmpty()
+                override fun linuxApps() = host?.linuxApps?.apps.orEmpty()
 
                 override fun launch(app: LinuxApp) {
                     host?.launch(app)
@@ -124,7 +122,7 @@ class ScreenAgent : AccessibilityService() {
         scope.launch { snapshotFlow { awake && overApp && !host.voiceInFront && (voice.approvals.isNotEmpty() || voice.unseen != null) }.collect { if (it) showAnswer(host) else answer.hide() } }
     }
 
-    private fun showAnswer(host: VoiceHost) =
+    private fun showAnswer(host: Runtime) =
         answer.show {
             val waiting = host.voice.approvals.firstOrNull()
             if (waiting != null) {
@@ -139,7 +137,7 @@ class ScreenAgent : AccessibilityService() {
             }
         }
 
-    private fun bubbleWanted(host: VoiceHost): Boolean =
+    private fun bubbleWanted(host: Runtime): Boolean =
         awake && overApp && !host.voiceInFront && host.voice.homeBubble && host.voice.phase != VoiceSession.Phase.Off
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {

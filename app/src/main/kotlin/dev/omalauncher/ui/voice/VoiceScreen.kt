@@ -100,8 +100,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.max as maxDp
 import androidx.compose.ui.unit.min as minDp
 import androidx.lifecycle.compose.LifecycleResumeEffect
-import dev.omalauncher.voice.VoiceHost
 import dev.omalauncher.R
+import dev.omalauncher.Runtime
 import dev.omalauncher.ScreenAgent
 import dev.omalauncher.linux.JobState
 import dev.omalauncher.linux.LinuxState
@@ -114,7 +114,6 @@ import dev.omalauncher.ui.Icons
 import dev.omalauncher.ui.JobLog
 import dev.omalauncher.ui.Mono
 import dev.omalauncher.ui.TextSize
-import dev.omalauncher.ui.UpdateDot
 import dev.omalauncher.voice.Parakeet
 import dev.omalauncher.voice.Speaker
 import dev.omalauncher.voice.Speech
@@ -127,7 +126,7 @@ import kotlinx.coroutines.launch
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun VoiceScreen(
-    host: VoiceHost,
+    host: Runtime,
     opens: Int,
     shown: Boolean,
 ) {
@@ -277,7 +276,7 @@ fun VoiceScreen(
                 if (ready && ScreenAgent.declared(context) && !ScreenAgent.on) {
                     Chip("○ " + stringResource(R.string.voice_screen), Palette.accent) { runCatching { context.startActivity(ScreenAgent.settings()) } }
                 }
-                if (ready) Chip((if (session.approveAll) "● " else "○ ") + stringResource(R.string.voice_allow_all), if (session.approveAll && !session.allowsAllUnlessTold) yellow else Palette.muted) { session.approveEverything(!session.approveAll) }
+                if (ready) Chip((if (session.approveAll) "● " else "○ ") + stringResource(R.string.voice_allow_all), if (session.approveAll) yellow else Palette.muted) { session.approveEverything(!session.approveAll) }
                 if (ready && !session.busy) {
                     if (session.transcript.isNotEmpty()) {
                         TopIcon(Icons.Plus, stringResource(R.string.voice_new)) {
@@ -298,7 +297,6 @@ fun VoiceScreen(
                             speech.cancel()
                             tuning = true
                         }
-                        if (host.updateWaiting) UpdateDot(Modifier.align(Alignment.TopEnd).padding(8.dp))
                     }
                 }
             }

@@ -215,7 +215,7 @@
 
     <!-- Settings › licenses. -->
     <string name="licenses_title">licenses</string>
-    <!-- %1$s: the app (Omalauncher, Omaracle), %2$s: its version. -->
+    <!-- %1$s: the app, Omalauncher, %2$s: its version. -->
     <string name="licenses_header">%1$s %2$s · © 2026 Simon Schubert\n\nIt includes the open source software below.</string>
     <string name="licenses_website">website</string>
     <string name="licenses_source">source code</string>
@@ -301,7 +301,7 @@
     <string name="settings_system_update_failed">a system update didn\'t finish</string>
     <string name="settings_retry">retry</string>
     <string name="settings_system_updates">system updates</string>
-    <!-- %1$s: the app (Omalauncher, Omaracle), %2$s: its version, %3$s: the newer one on GitHub. -->
+    <!-- %1$s: the app, Omalauncher, %2$s: its version, %3$s: the newer one on GitHub. -->
     <string name="settings_app_update_github">%1$s %2$s → %3$s on GitHub</string>
     <string name="settings_check">check</string>
     <string name="settings_update">update</string>

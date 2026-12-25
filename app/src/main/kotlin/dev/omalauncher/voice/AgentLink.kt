@@ -1,6 +1,8 @@
 package dev.omalauncher.voice
 
 import androidx.annotation.MainThread
+import dev.omalauncher.linux.Proot
+import dev.omalauncher.widgets.WidgetEngine
 import org.json.JSONObject
 
 sealed interface LinkEvent {
@@ -130,18 +132,10 @@ abstract class AgentLink(
     }
 }
 
-class VoiceSetup(
-    val prompt: String,
-    /** OpenCode snapshots its folder with git before every turn, and all of home took minutes before its first word. */
-    val smallFolder: String,
-    val allowsAll: Boolean = false,
-)
+/** OpenCode snapshots its folder with git before every turn, and all of home took minutes before its first word. */
+internal const val SMALL_FOLDER = "${Proot.GUEST_HOME}/${WidgetEngine.GUEST_DIR}"
 
-fun voicePrompt(
-    itself: String,
-    command: String,
-    misheard: String,
-) =
+internal const val VOICE_PROMPT =
     "You are talking with the user through a voice interface on their phone: what they say reaches you as " +
         "speech-to-text, which can mishear words, and your replies are read aloud by text-to-speech, so every word " +
         "takes their time. Talk like a person in a conversation: one to three short sentences, longer only when " +
@@ -150,31 +144,31 @@ fun voicePrompt(
         "blocks, tables, emoji or URLs; say numbers, paths and symbols the way you'd say them out loud. For a task " +
         "with tools, say once in a few words what you're going to do, then work without talking about each step, " +
         "and at the end say the outcome in a sentence or two, not everything you did. Names are what speech-to-text " +
-        "gets wrong most: $itself, and its command `$command` (`$command --help`), often come " +
-        "as $misheard or the like. Take what they most likely meant and go ahead; ask " +
+        "gets wrong most: the launcher you run in, and its command `omalauncher` (`omalauncher --help`), often come " +
+        "as \"all my launcher\", \"home alarm show\" or the like. Take what they most likely meant and go ahead; ask " +
         "only when it could be quite different things, rather than searching for words that were misheard. Before " +
-        "saying that you can't do something on the phone, check `$command --help`. When " +
+        "saying that you can't do something on the phone, check `omalauncher --help`. When " +
         "the user turns down something you asked to do, don't do it another way: say what you'd do instead or ask."
 
-val VOICE_LINKS: Map<String, (write: (String) -> Unit, setup: VoiceSetup) -> AgentLink> =
+val VOICE_LINKS: Map<String, (write: (String) -> Unit) -> AgentLink> =
     mapOf(
         "claude" to ::ClaudeLink,
-        "codex" to { w, setup -> CodexLink(w, setup) },
-        "grok" to { w, setup -> AcpLink(w, setup, "grok agent stdio", interjects = true) },
-        "opencode" to { w, setup -> AcpLink(w, setup, "opencode acp", setup.smallFolder) },
-        "copilot" to { w, setup -> AcpLink(w, setup, "copilot --acp") },
-        "kimi" to { w, setup -> AcpLink(w, setup, "kimi acp") },
-        "cursor-agent" to { w, setup -> AcpLink(w, setup, "cursor-agent acp") },
-        "omp" to { w, setup -> AcpLink(w, setup, "omp acp") },
-        "qwen" to { w, setup -> AcpLink(w, setup, "qwen --acp") },
-        "mcode" to { w, setup -> AcpLink(w, setup, "mcode acp") },
+        "codex" to { w -> CodexLink(w) },
+        "grok" to { w -> AcpLink(w, "grok agent stdio", interjects = true) },
+        "opencode" to { w -> AcpLink(w, "opencode acp", SMALL_FOLDER) },
+        "copilot" to { w -> AcpLink(w, "copilot --acp") },
+        "kimi" to { w -> AcpLink(w, "kimi acp") },
+        "cursor-agent" to { w -> AcpLink(w, "cursor-agent acp") },
+        "omp" to { w -> AcpLink(w, "omp acp") },
+        "qwen" to { w -> AcpLink(w, "qwen --acp") },
+        "mcode" to { w -> AcpLink(w, "mcode acp") },
         // Kiro can't load a session, so a conversation picked up later starts a new one.
-        "kiro-cli" to { w, setup -> AcpLink(w, setup, "kiro-cli acp") },
+        "kiro-cli" to { w -> AcpLink(w, "kiro-cli acp") },
         // Kilo is OpenCode underneath, with its snapshots.
-        "kilo" to { w, setup -> AcpLink(w, setup, "kilo acp", setup.smallFolder) },
-        "devin" to { w, setup -> AcpLink(w, setup, "devin acp") },
-        "commandcode" to { w, setup -> AcpLink(w, setup, "commandcode acp") },
-        "agy" to { w, setup -> AcpLink(w, setup, "agy acp") },
-        "hermes" to { w, setup -> AcpLink(w, setup, "hermes-acp") },
+        "kilo" to { w -> AcpLink(w, "kilo acp", SMALL_FOLDER) },
+        "devin" to { w -> AcpLink(w, "devin acp") },
+        "commandcode" to { w -> AcpLink(w, "commandcode acp") },
+        "agy" to { w -> AcpLink(w, "agy acp") },
+        "hermes" to { w -> AcpLink(w, "hermes-acp") },
         "pi" to ::PiLink,
     )

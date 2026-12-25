@@ -215,7 +215,7 @@
 
     <!-- Settings › licenses. -->
     <string name="licenses_title">پروانه‌ها</string>
-    <!-- %1$s: the app (Omalauncher, Omaracle), %2$s: its version. -->
+    <!-- %1$s: the app, Omalauncher, %2$s: its version. -->
     <string name="licenses_header">\u200f%1$s ⁨%2$s⁩ · © 2026 Simon Schubert\n\nاین برنامه نرم‌افزارهای متن‌باز زیر را در خود دارد.</string>
     <string name="licenses_website">وب‌سایت</string>
     <string name="licenses_source">کد منبع</string>
@@ -296,7 +296,7 @@
     <string name="settings_system_update_failed">یک به‌روزرسانی سیستم کامل نشد</string>
     <string name="settings_retry">تلاش دوباره</string>
     <string name="settings_system_updates">به‌روزرسانی‌های سیستم</string>
-    <!-- %1$s: the app (Omalauncher, Omaracle), %2$s: its version, %3$s: the newer one on GitHub. -->
+    <!-- %1$s: the app, Omalauncher, %2$s: its version, %3$s: the newer one on GitHub. -->
     <string name="settings_app_update_github">در GitHub: ⁨%1$s %2$s → %3$s⁩</string>
     <string name="settings_check">بررسی</string>
     <string name="settings_update">به‌روزرسانی</string>

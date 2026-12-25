@@ -1,7 +1,7 @@
 package dev.omalauncher
 
 import dev.omalauncher.linux.ComputerLink
-import dev.omalauncher.linux.LAUNCHER_PACKAGES
+import dev.omalauncher.linux.CorePackages
 import dev.omalauncher.system.AppLanguage
 import dev.omalauncher.widgets.lang.MAX_SCENE_TRIANGLES
 import org.junit.Assert.assertEquals
@@ -86,12 +86,12 @@ class SharedValuesTest {
 
     @Test
     fun changedPackagesGetANewStepId() {
-        val hash = MessageDigest.getInstance("SHA-256").digest(LAUNCHER_PACKAGES.packages.toSet().joinToString("\n").toByteArray()).joinToString("") { "%02x".format(it) }.take(16)
+        val hash = MessageDigest.getInstance("SHA-256").digest(CorePackages.ALL.toSet().joinToString("\n").toByteArray()).joinToString("") { "%02x".format(it) }.take(16)
         assertEquals(
-            "LAUNCHER_PACKAGES changed. Existing installs only get them through a new step id: rename the packages " +
+            "CorePackages changed. Existing installs only get them through a new step id: rename the packages " +
                 "step (its step, \"packages-N\") to the next number, then put the new id and this hash here.",
             PACKAGES_STEP,
-            LAUNCHER_PACKAGES.step to hash,
+            CorePackages.STEP to hash,
         )
     }
 
