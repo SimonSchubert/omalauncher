@@ -156,7 +156,7 @@ private fun PlaceCard(
     val store = runtime.themes
     val style = runtime.style.style
     val spec = (style.wallpaperOn(place) as? WallpaperPick.Animated)?.let { pick -> animated.firstOrNull { it.file.name == pick.file } }
-    val off = place == WallpaperPlace.Lock && place !in store.wallpaperShown
+    val off = (place == WallpaperPlace.Lock || spec != null) && place !in store.wallpaperShown
     val metrics = LocalResources.current.displayMetrics
     val ratio = minOf(metrics.widthPixels, metrics.heightPixels).toFloat() / maxOf(metrics.widthPixels, metrics.heightPixels)
     Column(Modifier.width(112.dp).clickable(onClick = onClick), horizontalAlignment = Alignment.CenterHorizontally) {
