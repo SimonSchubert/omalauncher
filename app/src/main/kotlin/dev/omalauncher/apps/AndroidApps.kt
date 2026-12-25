@@ -125,6 +125,15 @@ class AppLabels(
                 pm.getApplicationLabel(pm.getApplicationInfo(pkg, 0)).toString()
             }.getOrDefault(pkg)
         }
+
+    fun get(
+        pkg: String,
+        info: ApplicationInfo?,
+    ): String {
+        val known = this[pkg]
+        if (known != pkg || info?.packageName != pkg) return known
+        return runCatching { context.packageManager.getApplicationLabel(info).toString() }.getOrDefault(pkg).also { labels[pkg] = it }
+    }
 }
 
 fun shortcutLabel(info: ShortcutInfo) = (info.shortLabel ?: info.longLabel)?.toString()?.takeIf { it.isNotBlank() } ?: info.id
