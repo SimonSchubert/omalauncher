@@ -30,12 +30,12 @@ abstract class TranslationsCheck(
             "fr" to setOf("one", "many", "other"),
             "it" to setOf("one", "many", "other"),
             "pt" to setOf("one", "many", "other"),
-        ) + listOf("da", "de", "el", "fa", "hu", "nl", "sv", "tr").associateWith { setOf("one", "other") } +
+        ) + listOf("da", "de", "el", "fa", "fi", "hu", "nl", "sv", "tr").associateWith { setOf("one", "other") } +
             listOf("b+zh+Hant", "in", "ja", "ko", "th", "vi", "zh").associateWith { setOf("other") }
 
     private val formsForOneNumber =
         mapOf("ar" to setOf("zero", "one", "two")) +
-            listOf("cs", "da", "de", "el", "es", "hu", "it", "nl", "pl", "ro", "sv", "tr").associateWith { setOf("one") }
+            listOf("cs", "da", "de", "el", "es", "fi", "hu", "it", "nl", "pl", "ro", "sv", "tr").associateWith { setOf("one") }
 
     private val wrongAddress =
         mapOf(
@@ -43,6 +43,7 @@ abstract class TranslationsCheck(
             "da" to Regex("""(?<!\p{L})(Dem|Deres|[Jj]er|[Jj]eres)(?!\p{L})|\p{L} De(?!\p{L})"""),
             "de" to Regex("""\b(Ihnen|Ihr|Ihre|Ihrem|Ihren|Ihrer)\b|\p{L} Sie\b"""),
             "el" to words("εσείς|εσάς|σας|είστε|έχετε|θέλετε|μπορείτε|πατήστε|επιλέξτε|δοκιμάστε|κάντε"),
+            "fi" to words("te|teitä|teidän|teidät|teille|teiltä|teillä|teissä|teistä|olette|voitte|haluatte|valitkaa|napauttakaa|yrittäkää"),
             "fr" to words("vous|votre|vos"),
             "hu" to words("ön|önt|önnek|önnel|öné"),
             "in" to words("anda"),

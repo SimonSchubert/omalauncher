@@ -82,7 +82,7 @@ These are what CI runs (`.github/workflows/ci.yml`), apart from
   change there must work in both; `.github/workflows/omaracle.yml` builds it with main's `core/`. See
   ARCHITECTURE.md "Source layout".
 - **UI text goes in `res/values/strings_<area>.xml`**, with a translation in
-  every `values-*` folder (ar, cs, da, de, el, es, fa, fr, hu, in, it, ja, ko, nl, pl, pt, ro, ru, sv, th, tr, uk, vi, zh, and b+zh+Hant for Traditional Chinese). `HardcodedTextTest` fails on
+  every `values-*` folder (ar, cs, da, de, el, es, fa, fi, fr, hu, in, it, ja, ko, nl, pl, pt, ro, ru, sv, th, tr, uk, vi, zh, and b+zh+Hant for Traditional Chinese). `HardcodedTextTest` fails on
   literal text in UI calls. Read [docs/translations.md](docs/translations.md)
   before writing translations: it says how each language addresses the user and
   where its terms are. `TranslationsTest` checks what a test can.

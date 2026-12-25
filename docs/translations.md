@@ -39,6 +39,7 @@ wrong form of address. Whether a sentence reads well is up to you.
 | el | Greek | informal: εσύ, nouns for actions on labels; "widget" and "launcher" stay as they are |
 | es | Spanish | informal: tú, words understood in Spain and Latin America |
 | fa | Persian | polite: شما |
+| fi | Finnish | informal: sinä, mostly through verb endings; Voice is "Puhe", the launcher "käynnistin" |
 | fr | French | informal: tu |
 | hu | Hungarian | informal: te |
 | in | Indonesian | informal: kamu |

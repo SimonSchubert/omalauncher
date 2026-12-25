@@ -148,6 +148,11 @@ widget "owl" {
       music: "musik"; minutes: n => "${n} min."; hours: n => "${n} t."
       day: d => "dag ${d}"; tiredShort: b => "træt · ${b}%"; tired: b => "træt · batteri ${b}%"; fed: t => "spiste for ${t} siden"
     }
+    fi {
+      eggShort: "haudo napauttamalla"; egg: "muna · haudo napauttamalla"; hungryShort: "ruoki napauttamalla"; hungry: "nälkäinen · ruoki napauttamalla"
+      music: "musiikki"; minutes: n => "${n} min"; hours: n => "${n} t"
+      day: d => "päivä ${d}"; tiredShort: b => "väsynyt · ${b} %"; tired: b => "väsynyt · akku ${b} %"; fed: t => "söi ${t} sitten"
+    }
   }
 
   source now = clock every 1s

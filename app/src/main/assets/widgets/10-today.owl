@@ -844,6 +844,40 @@ widget "today" {
         "Last Quarter": "sidste kvarter", "Waning Crescent": "aftagende månesegl"
       }, phase, lower(phase)) + " · ${lit}% oplyst"
     }
+    fi {
+      title: "sää"; loading: "sää…"; offline: "sää offline"; city: "kaupunki · tyhjä = auto"; here: "käytä sijaintiani"; source: "lähde"
+      feels: "tuntuu kuin"; humidity: "kosteus"; rainToday: "sadetta tänään"; uv: "uv-indeksi"; pressure: "ilmanpaine"
+      visibility: "näkyvyys"; next24: "seuraavat 24 tuntia"; now: "nyt"; days: "3 päivää"; today: "tänään"
+      sunrise: "auringonnousu"; sunset: "auringonlasku"; moon: "kuu"; kmh: "km/h"; yr: "avaa yr.no ↗"
+      monthYear: "LLLL yyyy"
+      sky: (code, desc) => get({
+        "113": "selkeää", "116": "puolipilvistä", "119": "pilvistä", "122": "täysin pilvistä", "143": "utua",
+        "176": "paikoin sadetta", "179": "paikoin lumisadetta", "182": "paikoin räntää", "185": "paikoin jäätävää tihkua",
+        "200": "paikoin ukkosta", "227": "lumituiskua", "230": "lumimyrsky", "248": "sumua", "260": "jäätävää sumua",
+        "263": "paikoin tihkua", "266": "tihkua", "281": "jäätävää tihkua", "284": "voimakasta jäätävää tihkua",
+        "293": "paikoin heikkoa sadetta", "296": "heikkoa sadetta", "299": "ajoittain kohtalaista sadetta", "302": "kohtalaista sadetta",
+        "305": "ajoittain voimakasta sadetta", "308": "voimakasta sadetta", "311": "heikkoa jäätävää sadetta", "314": "voimakasta jäätävää sadetta",
+        "317": "heikkoa räntäsadetta", "320": "voimakasta räntäsadetta", "323": "paikoin heikkoa lumisadetta", "326": "heikkoa lumisadetta",
+        "329": "paikoin kohtalaista lumisadetta", "332": "kohtalaista lumisadetta", "335": "paikoin sakeaa lumisadetta", "338": "sakeaa lumisadetta",
+        "350": "jääjyväsiä", "353": "heikkoja sadekuuroja", "356": "voimakkaita sadekuuroja", "359": "rankkasadetta",
+        "362": "heikkoja räntäkuuroja", "365": "voimakkaita räntäkuuroja", "368": "heikkoja lumikuuroja",
+        "371": "sakeita lumikuuroja", "374": "heikkoja jääjyväskuuroja", "377": "voimakkaita jääjyväskuuroja",
+        "386": "heikkoa sadetta ja ukkosta", "389": "voimakasta sadetta ja ukkosta", "392": "heikkoa lumisadetta ja ukkosta",
+        "395": "sakeaa lumisadetta ja ukkosta"
+      }, code, lower(trim(desc)))
+      // Eight points: the sixteen's in-between ones go to the nearer of north, east, south and west.
+      wind: dir => get({
+        "N": "pohjois", "NNE": "pohjois", "NE": "koillis", "ENE": "itä", "E": "itä", "ESE": "itä",
+        "SE": "kaakkois", "SSE": "etelä", "S": "etelä", "SSW": "etelä", "SW": "lounais", "WSW": "länsi",
+        "W": "länsi", "WNW": "länsi", "NW": "luoteis", "NNW": "pohjois"
+      }, dir, "") + "tuuli"
+      uvLevel: uv => uv >= 8 ? "hyvin korkea" : uv >= 6 ? "korkea" : uv >= 3 ? "kohtalainen" : "matala"
+      phase: (phase, lit) => get({
+        "New Moon": "uusikuu", "Waxing Crescent": "kasvava sirppi", "First Quarter": "ensimmäinen neljännes",
+        "Waxing Gibbous": "kasvava kuu", "Full Moon": "täysikuu", "Waning Gibbous": "vähenevä kuu",
+        "Last Quarter": "viimeinen neljännes", "Waning Crescent": "vähenevä sirppi"
+      }, phase, lower(phase)) + " · valaistu ${lit} %"
+    }
   }
 
   source now = clock every 1m
@@ -1053,7 +1087,7 @@ widget "today" {
         gap: 6
         align: center
         Text { text: fmtTime(now, "d"); fontSize: 20; width: 28; maxLines: 1 }
-        Text { text: lower(fmtTime(now, "EEEE")); style: label; color: accent; weight: 1; maxLines: 1 }
+        Text { text: lower(fmtTime(now, "cccc")); style: label; color: accent; weight: 1; maxLines: 1 }
         if !narrow {
           Text { text: lower(fmtTime(now, "MMMM")); style: small; color: muted; width: 76; align: end; maxLines: 1 }
         }
@@ -1066,7 +1100,7 @@ widget "today" {
         Column {
           gap: 0
           weight: 1
-          Text { text: lower(fmtTime(now, "EEEE")); style: label; color: accent; maxLines: 1 }
+          Text { text: lower(fmtTime(now, "cccc")); style: label; color: accent; maxLines: 1 }
           Text { text: lower(fmtTime(now, str.monthYear)); style: small; color: muted; maxLines: 1 }
         }
       }

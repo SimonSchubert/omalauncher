@@ -489,6 +489,24 @@ widget "fetch" {
         "failing": "svigter", "wireless": "trådløst", "dock": "dock"
       }, w, w)
     }
+    fi {
+      uptime: "käynnissä"; packages: "paketit"; display: "näyttö"; theme: "teema"; memory: "muisti"; disk: "levy"
+      battery: "akku"; apps: "sovellukset"; byDefault: "oletus"; phone: "puhelin"; device: "laite"; hardware: "laitteisto"
+      network: "verkko"; launcher: "käynnistin"; security: "tietoturva"; build: "koontiversio"; locale: "kieli"; cores: "ytimet"
+      storage: "tallennustila"; speed: "nopeus"; received: "vastaanotettu"; sent: "lähetetty"; mobile: "mobiili"
+      level: "varaus"; temperature: "lämpötila"; voltage: "jännite"; health: "kunto"; cycles: "lataussyklit"
+      technology: "tekniikka"; version: "versio"; explicit: "itse asennetut"; upgraded: "päivitetty"; never: "ei koskaan"
+      unknown: "tuntematon"; installLinux: "asenna linux"
+      notInstalled: "ei asennettu. arch linux arm tuo käynnistimeen päätteen, agentit ja pacmanin."
+      upTo: ghz => " · enintään ${ghz} GHz"
+      androidApps: n => "${n} android-" + (n == 1 ? "sovellus" : "sovellusta")
+      appCount: n => "${n} " + (n == 1 ? "sovellus" : "sovellusta")
+      word: w => get({
+        "charging": "latautuu", "plugged in": "laturissa", "on battery": "akkuvirralla", "good": "hyvä",
+        "overheating": "ylikuumentunut", "dead": "loppuun kulunut", "over voltage": "ylijännite", "cold": "kylmä",
+        "failing": "viallinen", "wireless": "langaton", "dock": "telakka"
+      }, w, w)
+    }
   }
 
   // The phone, from Android: works without Linux.
