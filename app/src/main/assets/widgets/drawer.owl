@@ -227,6 +227,14 @@ panel "app drawer" {
       open: "avaa"; ask: "kysy"; askInstallLinux: "kysy agentilta · asenna linux"; askInstallAgent: "kysy agentilta · asenna agentti"
       askAgent: (bin, text) => "kysy agentilta ${bin}: ${text}"
     }
+    nb {
+      personal: "personlig"; work: "jobb"; apps: "apper"; linux: "linux"; shortcuts: "snarveier"; android: "android"
+      workApps: "jobbapper"; workPaused: "jobbapper på pause"; linuxApps: "linux-apper"; appStore: "appbutikk"
+      pin: "legg til på startskjermen"; info: "appinfo"; uninstall: "avinstaller"; remove: "fjern"; edit: "rediger"; voice: "rediger med stemmen"; share: "del"
+      settings: "innstillinger"; turnOn: "slå på"; pause: "sett på pause"; installing: "installerer…"; installLinux: "installer linux"
+      open: "åpne"; ask: "spør"; askInstallLinux: "spør en agent · installer linux"; askInstallAgent: "spør en agent · installer en"
+      askAgent: (bin, text) => "spør ${bin}: ${text}"
+    }
   }
   source d = android.drawer
   source ag = android.agents

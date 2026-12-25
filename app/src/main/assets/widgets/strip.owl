@@ -33,6 +33,7 @@ strip "recent apps" {
     el { pin: "προσθήκη στην αρχική"; info: "πληροφορίες εφαρμογής"; uninstall: "απεγκατάσταση"; remove: "κατάργηση"; edit: "επεξεργασία"; voice: "επεξεργασία με φωνή"; share: "κοινοποίηση" }
     da { pin: "føj til startskærmen"; info: "appinfo"; uninstall: "afinstaller"; remove: "fjern"; edit: "rediger"; voice: "rediger med stemmen"; share: "del" }
     fi { pin: "lisää aloitusnäytölle"; info: "sovelluksen tiedot"; uninstall: "poista asennus"; remove: "poista"; edit: "muokkaa"; voice: "muokkaa puhumalla"; share: "jaa" }
+    nb { pin: "legg til på startskjermen"; info: "appinfo"; uninstall: "avinstaller"; remove: "fjern"; edit: "rediger"; voice: "rediger med stemmen"; share: "del" }
   }
   // The recent apps, last opened first, and how home draws its apps: vertical beside the grid in landscape, monochrome
   // silhouettes, bare icons without a tile, and the tiles' outline color.

@@ -46,6 +46,7 @@ wrong form of address. Whether a sentence reads well is up to you.
 | it | Italian | informal: tu |
 | ja | Japanese | polite: です/ます in sentences, plain nouns on labels |
 | ko | Korean | polite: -세요 for requests, -습니다 for statements, plain nouns on labels |
+| nb | Norwegian (Bokmål) | informal: du; "widget" (widgeten, widgeter) and "launcher" stay as they are |
 | nl | Dutch | informal: je |
 | pl | Polish | informal: ty, avoiding gendered past forms |
 | pt | Brazilian Portuguese | você |

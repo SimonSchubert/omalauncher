@@ -29,12 +29,12 @@ class TranslationsTest {
             "fr" to setOf("one", "many", "other"),
             "it" to setOf("one", "many", "other"),
             "pt" to setOf("one", "many", "other"),
-        ) + listOf("da", "de", "el", "fa", "fi", "hu", "nl", "sv", "tr").associateWith { setOf("one", "other") } +
+        ) + listOf("da", "de", "el", "fa", "fi", "hu", "nb", "nl", "sv", "tr").associateWith { setOf("one", "other") } +
             listOf("b+zh+Hant", "in", "ja", "ko", "th", "vi", "zh").associateWith { setOf("other") }
 
     private val formsForOneNumber =
         mapOf("ar" to setOf("zero", "one", "two")) +
-            listOf("cs", "da", "de", "el", "es", "fi", "hu", "it", "nl", "pl", "ro", "sv", "tr").associateWith { setOf("one") }
+            listOf("cs", "da", "de", "el", "es", "fi", "hu", "it", "nb", "nl", "pl", "ro", "sv", "tr").associateWith { setOf("one") }
 
     private val wrongAddress =
         mapOf(
@@ -46,6 +46,7 @@ class TranslationsTest {
             "fr" to words("vous|votre|vos"),
             "hu" to words("ön|önt|önnek|önnel|öné"),
             "in" to words("anda"),
+            "nb" to Regex("""(?<!\p{L})(Dem|Deres|[Dd]ere)(?!\p{L})|\p{L} De(?!\p{L})"""),
             "ro" to words("dumneavoastră|dvs"),
             "ru" to words("ты|тебя|тебе|тобой|твой|твоя|твоё|твое|твои|твоих|твоим|твоими|твоей|твою|твоего"),
             "sv" to words("ni|er|ert|era"),
