@@ -403,15 +403,15 @@ the other build can't ship, like Play's closed-source update library.
 
 ## The phone's assistant
 
-Both apps can be Android's digital assistant app: `AssistActivity` (core)
+Omalauncher can be Android's digital assistant app: `AssistActivity`
 answers `ACTION_ASSIST`, which the power button or a swipe from a bottom corner
 sends, with the voice orb over the current app (`ui/voice/AssistScreen.kt`).
 
 - It's an activity, not a `VoiceInteractionService`: Android requires one of
   those to bring a speech recognizer of its own.
-- `VoiceHost.startForAssist` starts what Voice needs, or opens the screen that
+- `Runtime.startForAssist` starts what Voice needs, or opens the screen that
   says what's missing.
-- An agent's screen command closes it first (`VoiceHost.voiceAside`).
+- An agent's screen command closes it first (`Runtime.voiceAside`).
 - Android grants its assistant READ_SMS, SEND_SMS and READ_CALL_LOG if the app
   declares them, as the foss launcher does, and takes them back with the role.
   `AssistantGrants` keeps them from widgets until the user turns them on in the
