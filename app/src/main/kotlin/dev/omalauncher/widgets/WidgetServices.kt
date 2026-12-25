@@ -741,7 +741,7 @@ class WidgetServices(
         }
 
     private fun hitOf(key: String): AppHit? {
-        if (key == STORE_APP) return AppHit.Store(runtime.storeLabel)
+        if (key == STORE_APP) return AppHit.Store(runtime.looks.storeLabel)
         val apps = allApps(runtime)
         return apps.firstOrNull { it.key == key } ?: apps.firstOrNull { it.key == "a:$key" }
     }

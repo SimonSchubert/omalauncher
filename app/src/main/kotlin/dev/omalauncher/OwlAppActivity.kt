@@ -39,7 +39,7 @@ class OwlAppActivity : LauncherActivity() {
                     LaunchedEffect(Unit) { closeInstantly() }
                     return@setInstantContent
                 }
-            val icon = runtime.owlIcon(spec, mono = false)
+            val icon = runtime.looks.owlIcon(spec, mono = false)
             LaunchedEffect(spec.name, icon, Palette.accent) { describeTask(spec.name, icon?.asAndroidBitmap()) }
             val statusBar = inst.showsStatusBar()
             LaunchedEffect(statusBar) { showStatusBar(this@OwlAppActivity, statusBar) }

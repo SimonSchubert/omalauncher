@@ -156,10 +156,10 @@ internal fun AppHit.act(
 internal fun AppHit.icons(runtime: Runtime): Pair<ImageBitmap?, ImageBitmap?> =
     when (this) {
         is AppHit.Linux -> runtime.linuxApps.icon(app.id, mono = false) to runtime.linuxApps.icon(app.id, mono = true)
-        is AppHit.Owl -> runtime.owlIcon(spec, mono = false) to runtime.owlIcon(spec, mono = true)
+        is AppHit.Owl -> runtime.looks.owlIcon(spec, mono = false) to runtime.looks.owlIcon(spec, mono = true)
         is AppHit.Android -> runtime.androidApps.icons[app.key] to runtime.androidApps.masks[app.key]
         is AppHit.Shortcut -> runtime.androidApps.icons[shortcut.key] to runtime.androidApps.masks[shortcut.key]
-        is AppHit.Store -> runtime.storeIcon(mono = false) to runtime.storeIcon(mono = true)
+        is AppHit.Store -> runtime.looks.storeIcon(mono = false) to runtime.looks.storeIcon(mono = true)
     }
 
 internal val AppHit.opensAnimated: Boolean
@@ -185,7 +185,7 @@ internal fun appIconOf(
     return when (key.substringBefore(':')) {
         "a", "s" -> (if (mono) runtime.androidApps.masks else runtime.androidApps.icons)[id]
         "l" -> runtime.linuxApps.icon(id, mono)
-        "o" -> runtime.widgets.apps().firstOrNull { it.file.name == id }?.let { runtime.owlIcon(it, mono) }
+        "o" -> runtime.widgets.apps().firstOrNull { it.file.name == id }?.let { runtime.looks.owlIcon(it, mono) }
         else -> null
     }
 }

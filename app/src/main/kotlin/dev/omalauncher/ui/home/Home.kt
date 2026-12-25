@@ -662,8 +662,8 @@ private fun HomeTile(
     val dot by remember(item, runtime) {
         derivedStateOf {
             when (item) {
-                is Shortcut -> runtime.hasDot(item)
-                is Folder -> item.apps.any(runtime::hasDot)
+                is Shortcut -> runtime.looks.hasDot(item)
+                is Folder -> item.apps.any(runtime.looks::hasDot)
                 is WidgetItem -> false
             }
         }
@@ -704,8 +704,8 @@ private fun HomeTile(
         is Shortcut ->
             ShortcutTile(
                 shortcut = item,
-                label = runtime.shortcutLabel(item),
-                icon = runtime.shortcutIcon(item, LauncherStyle.monochromeIcons),
+                label = runtime.looks.label(item),
+                icon = runtime.looks.icon(item, LauncherStyle.monochromeIcons),
                 focused = highlighted,
                 modifier = tile,
                 onTap = open,
@@ -716,8 +716,8 @@ private fun HomeTile(
         is Folder ->
             FolderTile(
                 folder = item,
-                icons = item.apps.take(4).map { runtime.shortcutIcon(it, LauncherStyle.monochromeIcons) },
-                labels = item.apps.take(4).map { runtime.shortcutLabel(it) },
+                icons = item.apps.take(4).map { runtime.looks.icon(it, LauncherStyle.monochromeIcons) },
+                labels = item.apps.take(4).map { runtime.looks.label(it) },
                 focused = highlighted,
                 modifier = tile,
                 onTap = open,

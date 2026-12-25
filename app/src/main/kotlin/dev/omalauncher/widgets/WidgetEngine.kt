@@ -725,7 +725,7 @@ class WidgetEngine(
         }
         if (!complete) return
         if (!allLoaded) {
-            runtime.drawOwlIcons(parsed.filter { it.kind == OwlKind.App })
+            runtime.looks.drawOwlIcons(parsed.filter { it.kind == OwlKind.App })
             allLoaded = true
             home.loaded()
         }
