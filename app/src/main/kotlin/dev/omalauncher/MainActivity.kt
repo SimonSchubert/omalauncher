@@ -47,6 +47,7 @@ import dev.omalauncher.widgets.market.Share
 import dev.omalauncher.backup.Backup
 import dev.omalauncher.storage.LauncherData
 import dev.omalauncher.system.AppLanguage
+import dev.omalauncher.system.MetaKeys
 
 class MainActivity : ComponentActivity() {
     private val runtime get() = (application as App).runtime
@@ -192,6 +193,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onStart() {
         super.onStart()
+        MetaKeys.acquire(componentName)
         runtime.widgets.homeStarted()
         runtime.screenStarted()
         BrowserPages.started(true)
@@ -207,6 +209,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onStop() {
         super.onStop()
+        MetaKeys.release(componentName)
         away = true
         state.closeNow()
         runtime.usage.settle()
