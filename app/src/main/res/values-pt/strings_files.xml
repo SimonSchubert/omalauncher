@@ -45,7 +45,6 @@
     <string name="files_edit">editar</string>
     <string name="files_open_with">abrir com…</string>
     <string name="files_share">compartilhar</string>
-    <string name="files_cancel">cancelar</string>
     <string name="files_move_here">mover para cá</string>
     <string name="files_paste_here">colar aqui</string>
 
@@ -86,11 +85,8 @@
     <string name="prompt_agent">agente</string>
     <string name="prompt_manage_agents">"  gerenciar agentes…"</string>
 
-    <string name="prompt_speech_no_recognizer">não há reconhecimento de voz neste telefone</string>
-    <string name="prompt_speech_refused">o reconhecimento de voz do telefone não deixa outros apps usá-lo</string>
-    <string name="prompt_speech_failed">o reconhecimento de voz falhou (%1$d)</string>
-    <string name="prompt_speech_language">o reconhecimento de voz não está disponível neste idioma</string>
-    <string name="prompt_speech_not_downloaded">o reconhecimento de voz deste idioma não foi baixado neste telefone</string>
-    <string name="prompt_speech_mic_permission">precisa da permissão do microfone</string>
-    <string name="prompt_speech_network">o reconhecimento de voz precisa de conexão com a rede</string>
+    <string name="editor_changed">%1$s mudou</string>
+    <string name="editor_changed_message">Outro programa mudou este arquivo depois que você o abriu. Sobrescrever apaga essas alterações; recarregar descarta as suas.</string>
+    <string name="editor_overwrite">sobrescrever</string>
+    <string name="editor_reload">recarregar</string>
 </resources>

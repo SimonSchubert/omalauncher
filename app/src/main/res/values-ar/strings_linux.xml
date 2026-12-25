@@ -227,8 +227,8 @@
 
     <!-- Settings › licenses. -->
     <string name="licenses_title">التراخيص</string>
-    <!-- %1$s: the app's version. -->
-    <string name="licenses_header">Omalauncher ⁨%1$s⁩ · © 2026 Simon Schubert\n\nيتضمن البرمجيات المفتوحة المصدر التالية.</string>
+    <!-- %1$s: the app, Omalauncher, %2$s: its version. -->
+    <string name="licenses_header">%1$s ⁨%2$s⁩ · © 2026 Simon Schubert\n\nيتضمن البرمجيات المفتوحة المصدر التالية.</string>
     <string name="licenses_website">الموقع</string>
     <string name="licenses_source">الشيفرة المصدرية</string>
     <!-- What each open source component does in the app, after its license. -->
@@ -310,4 +310,26 @@
     <string name="packages_missing">ناقصة (%1$d)</string>
     <string name="packages_missing_about">من الاستيراد أو تحتاجها أدواتك.</string>
     <string name="packages_missing_forget">تجاهل القائمة</string>
+
+    <!-- %1$s is what the running update does, like "upgrading packages". -->
+    <string name="settings_system_updating">جارٍ تحديث النظام: ⁨%1$s⁩…</string>
+    <string name="settings_system_update_failed">لم يكتمل أحد تحديثات النظام</string>
+    <string name="settings_retry">إعادة المحاولة</string>
+    <string name="settings_system_updates">تحديثات النظام</string>
+    <!-- %1$s: the app, Omalauncher, %2$s: its version, %3$s: the newer one on GitHub. -->
+    <string name="settings_app_update_github">⁨%1$s %2$s → %3$s⁩ على GitHub</string>
+    <string name="settings_check">تحقق</string>
+    <string name="settings_update">تحديث</string>
+    <string name="settings_updating">جارٍ التحديث…</string>
+    <string name="settings_checking">جارٍ التحقق…</string>
+    <string name="settings_not_checked">لم يتم التحقق بعد</string>
+    <!-- %1$s is how long ago, like "5m ago". -->
+    <string name="settings_up_to_date">محدّث · آخر تحقق ⁨%1$s⁩</string>
+    <!-- Below a list cut short: how many lines are left out. -->
+    <string name="settings_more_lines">⁨+%1$d⁩ أخرى</string>
+    <string name="settings_just_now">الآن</string>
+    <string name="settings_minutes_ago">منذ %1$d د</string>
+    <string name="settings_hours_ago">منذ %1$d س</string>
+    <string name="settings_days_ago">منذ %1$d ي</string>
+    <string name="licenses_use_speech">يشغّل نماذج الكلام</string>
 </resources>

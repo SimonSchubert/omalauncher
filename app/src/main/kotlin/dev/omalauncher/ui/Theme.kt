@@ -4,9 +4,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.runtime.Composable
-import dev.omalauncher.widgets.render.frost
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
@@ -45,16 +43,6 @@ val EdgeGap: Dp get() = LauncherStyle.style[Style.GAPS_OUT].toFloat().dp
 val PanelGap: Dp get() = LauncherStyle.style[Style.SCREEN_GAPS_OUT].toFloat().dp
 
 val ReadingWidth = 640.dp
-
-val LocalTileOpacity = compositionLocalOf<Double?> { null }
-
-@Composable
-fun Modifier.tile(focused: Boolean = false): Modifier =
-    frost(if (LauncherStyle.style[Style.TILE_FROST]) Style.TILE_FROST_DP else 0.0) { 16f * LauncherStyle.cornerScale }.frame(
-        if (focused) LauncherStyle.focusWidth else LauncherStyle.borderWidth,
-        if (focused) LauncherStyle.focusBorder else LauncherStyle.tileBorder,
-        LocalTileOpacity.current?.let { Palette.background.copy(alpha = it.toFloat()) } ?: Palette.glass,
-    )
 
 /**
  * Where the launcher runs right to left, Compose would write all text right to left, and a file called .config would

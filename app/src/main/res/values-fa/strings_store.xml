@@ -215,13 +215,13 @@
     <string name="store_cancel">لغو</string>
     <string name="store_add">افزودن</string>
 
-    <!-- The community themes listed on omarchy.org/themes. -->
+    <!-- The community themes listed on themes.omarchy.org. -->
     <string name="store_theme_title">پوسته‌های کاربران</string>
     <plurals name="store_theme_search">
         <item quantity="one">جستجو در %1$d پوسته</item>
         <item quantity="other">جستجو در %1$d پوسته</item>
     </plurals>
-    <string name="store_theme_header">ساخته کاربران، فهرست‌شده در ⁨omarchy.org/themes⁩ · نصب از GitHub</string>
+    <string name="store_theme_header">ساخته کاربران، فهرست‌شده در ⁨themes.omarchy.org⁩ · نصب از GitHub</string>
     <string name="store_theme_sort">مرتب‌سازی</string>
     <string name="store_theme_sort_listed">ترتیب فهرست</string>
     <string name="store_theme_sort_newest">جدیدترین</string>
@@ -246,7 +246,7 @@
     <!-- %1$s is the theme's name, %2$d how many megabytes have downloaded. -->
     <string name="store_theme_installing">در حال نصب ⁨%1$s⁩… ⁨%2$d MB⁩</string>
     <!-- %1$s is why, an error message from the system. -->
-    <string name="store_theme_catalog_failed">⁨omarchy.org/themes⁩ بارگیری نشد: ⁨%1$s⁩</string>
+    <string name="store_theme_catalog_failed">⁨themes.omarchy.org⁩ بارگیری نشد: ⁨%1$s⁩</string>
     <string name="store_theme_page_changed">صفحه عوض شده و خوانده نمی‌شود</string>
     <!-- %1$s is what the user gave as the theme's repo. -->
     <string name="store_theme_not_github">مخزن GitHub نیست: ⁨%1$s⁩</string>

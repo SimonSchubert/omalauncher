@@ -36,16 +36,11 @@
     <string name="style_unfolded_pages">頁面</string>
     <string name="style_unfolded_columns">展開欄數</string>
     <string name="style_corners">圓角</string>
-    <string name="style_corners_edge">直角</string>
-    <string name="style_corners_soft">微圓</string>
-    <string name="style_corners_round">圓潤</string>
     <string name="style_gaps_in">內間距</string>
     <string name="style_gaps_out">外間距</string>
     <string name="style_border_width">邊框寬度</string>
     <string name="style_opacity">不透明度</string>
     <string name="style_frosted_glass">毛玻璃</string>
-    <string name="style_on">開</string>
-    <string name="style_off">關</string>
     <string name="style_status_bar">狀態列</string>
     <string name="style_bars_background">背景</string>
     <string name="style_font">字型</string>
@@ -141,12 +136,9 @@
     <string name="gestures_has_errors">%1$s（有錯誤）</string>
     <string name="gestures_missing">%1$s（遺失）</string>
     <string name="gestures_edit">編輯</string>
-    <string name="gestures_lock_allow">開啟</string>
-    <string name="gestures_lock_settings">設定</string>
     <string name="gestures_lock_on">螢幕鎖定服務已開啟</string>
     <string name="gestures_lock_off">螢幕鎖定服務已關閉</string>
     <string name="gestures_lock_why">android 只允許啟動器透過無障礙服務鎖定螢幕。omalauncher 的服務也讓 Linux 中的 AI 代理使用螢幕。請在開啟的清單中開啟它</string>
-    <string name="gestures_lock_restricted">如果 android 提示這是受限制的設定：應用程式資訊 › ⋮ › 允許受限制的設定，然後再開啟</string>
     <string name="gestures_hint">面板是 owl 檔案，應用程式抽屜也是其中之一：可以像小工具一樣編輯，也可以在主畫面選單裡讓 AI 代理新增一個。上滑未設定時，輕觸輸入列仍會開啟應用程式抽屜</string>
     <string name="gestures_stock_drawer">預設抽屜</string>
     <string name="gestures_drawer_shows">應用程式抽屜：%1$s</string>
@@ -156,12 +148,6 @@
     <string name="gestures_keybar_until_fixed">修復之前，終端機按鍵列使用預設按鍵：%1$s</string>
     <string name="gestures_strip_until_fixed">修復之前，應用程式列使用預設版本：%1$s</string>
 
-    <string name="agents_title">程式開發代理</string>
-    <string name="agents_intro">安裝方式和 Omarchy 相同，大多數用 mise。登入會在瀏覽器中開啟；用鍵盤的剪貼簿貼上金鑰。</string>
-    <string name="agents_open">開啟</string>
-    <string name="agents_remove">移除</string>
-    <string name="agents_still_running">%1$s 仍在執行：請先關閉，再移除一次</string>
-    <string name="agents_install">安裝</string>
     <string name="style_parallax">桌布視差</string>
     <string name="gestures_store">在商店中取得更多面板</string>
     <string name="style_app_animation">應用程式開啟動畫</string>

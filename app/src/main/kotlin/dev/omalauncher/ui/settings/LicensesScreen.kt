@@ -45,7 +45,7 @@ import dev.omalauncher.ui.keyScrolled
  * MIT and BSD need the copyright line, [notice], next to the text. For proot and talloc, [source] is the offer of
  * source their licenses ask for.
  */
-private class Component(
+class Component(
     val name: String,
     @StringRes val use: Int,
     val license: String,
@@ -60,7 +60,7 @@ private const val APACHE = "apache-2.0"
 // from their release sources (scripts/fetch-proot.sh); libproot.so and libtalloc.so are patched to need
 // libtalloc.so instead of libtalloc.so.2, so the notice says so. The source links name the versions
 // that script pins; change them together.
-private val COMPONENTS =
+internal val COMPONENTS =
     listOf(
         Component(
             "PRoot",
@@ -87,31 +87,6 @@ private val COMPONENTS =
             source = "https://github.com/termux/libandroid-shmem/tree/v0.7",
         ),
         Component(
-            "Mesa",
-            R.string.licenses_use_mesa,
-            "mit",
-            "Copyright (C) 1999-2007 Brian Paul and the Mesa contributors. Mesa 26.2.4 with omalauncher's " +
-                "zink patch. Most files are MIT; the rest are under the permissive licenses in Mesa's licenses/ directory.",
-            "https://mesa3d.org",
-            source = "https://github.com/SimonSchubert/omalauncher/tree/main/scripts/mesa",
-        ),
-        Component(
-            "wayland-protocols",
-            R.string.licenses_use_wayland,
-            "mit",
-            "Copyright © 2008-2013 Kristian Høgsberg\nCopyright © 2010-2013 Intel Corporation\n" +
-                "Copyright © 2013 Rafael Antognolli\nCopyright © 2013 Jasper St. Pierre\nCopyright © 2014 Jonas Ådahl\n" +
-                "Copyright © 2014 Jason Ekstrand\nCopyright © 2014-2015 Collabora, Ltd.\nCopyright © 2015 Red Hat Inc.",
-            "https://gitlab.freedesktop.org/wayland/wayland-protocols",
-        ),
-        Component(
-            "Omarchy",
-            R.string.licenses_use_omarchy,
-            "mit",
-            "Copyright (c) David Heinemeier Hansson",
-            "https://github.com/omacom/omarchy",
-        ),
-        Component(
             "libghostty-vt",
             R.string.licenses_use_ghostty,
             "mit",
@@ -130,6 +105,22 @@ private val COMPONENTS =
             "https://github.com/jacobsandlund/uucode",
         ),
         Component("Unicode data", R.string.licenses_use_ghostty_part, "unicode-3.0", "Copyright © 1991-2025 Unicode, Inc.", "https://www.unicode.org/license.txt"),
+        Component(
+            "sherpa-onnx",
+            R.string.licenses_use_speech,
+            APACHE,
+            "Copyright (c) 2022-2026 Xiaomi Corporation. Release 2.0.4.",
+            "https://k2-fsa.github.io/sherpa/onnx/",
+            source = "https://github.com/k2-fsa/sherpa-onnx/tree/v2.0.4",
+        ),
+        Component(
+            "ONNX Runtime",
+            R.string.licenses_use_speech,
+            "mit",
+            "Copyright (c) Microsoft Corporation. Release 1.28.2.",
+            "https://onnxruntime.ai",
+            source = "https://github.com/microsoft/onnxruntime/tree/v1.28.2",
+        ),
         Component("Nerd Fonts", R.string.licenses_use_nerd_fonts, "mit", "Copyright (c) 2014 Ryan L McIntyre", "https://www.nerdfonts.com"),
         Component(
             "Weather Icons",
@@ -144,20 +135,6 @@ private val COMPONENTS =
             APACHE,
             "Copyright (c) Pictogrammers",
             "https://pictogrammers.com/library/mdi/",
-        ),
-        Component(
-            "Digital eye",
-            R.string.licenses_use_digital_eye,
-            "mit",
-            "Copyright (c) 2026 daniil43ru",
-            "https://github.com/SimonSchubert/omarchy-widgets/tree/main/faces/daniil43ru/digital-eye",
-        ),
-        Component(
-            "JetBrains Mono",
-            R.string.licenses_use_jetbrains_mono,
-            "ofl-1.1",
-            "Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono). Licensed under the SIL Open Font License 1.1.",
-            "https://www.jetbrains.com/lp/mono/",
         ),
         Component(
             "Compose Multiplatform",
@@ -189,23 +166,65 @@ private val COMPONENTS =
             "https://commons.apache.org/proper/commons-compress/",
         ),
         Component("AndroidSVG", R.string.licenses_use_androidsvg, APACHE, "Copyright 2013 Paul LeBeau, Cave Rock Software Ltd.", "https://bigbadaboom.github.io/androidsvg/"),
-        Component("ZXing", R.string.licenses_use_zxing, APACHE, "Copyright 2007-2025 ZXing authors", "https://github.com/zxing/zxing"),
         Component("JSON-java", R.string.licenses_use_json, "public-domain", "Public Domain.", "https://github.com/stleary/JSON-java"),
+        Component(
+            "Mesa",
+            R.string.licenses_use_mesa,
+            "mit",
+            "Copyright (C) 1999-2007 Brian Paul and the Mesa contributors. Mesa 26.2.4 with omalauncher's " +
+                "zink patch. Most files are MIT; the rest are under the permissive licenses in Mesa's licenses/ directory.",
+            "https://mesa3d.org",
+            source = "https://github.com/SimonSchubert/omalauncher/tree/main/scripts/mesa",
+        ),
+        Component(
+            "wayland-protocols",
+            R.string.licenses_use_wayland,
+            "mit",
+            "Copyright © 2008-2013 Kristian Høgsberg\nCopyright © 2010-2013 Intel Corporation\n" +
+                "Copyright © 2013 Rafael Antognolli\nCopyright © 2013 Jasper St. Pierre\nCopyright © 2014 Jonas Ådahl\n" +
+                "Copyright © 2014 Jason Ekstrand\nCopyright © 2014-2015 Collabora, Ltd.\nCopyright © 2015 Red Hat Inc.",
+            "https://gitlab.freedesktop.org/wayland/wayland-protocols",
+        ),
+        Component(
+            "Omarchy",
+            R.string.licenses_use_omarchy,
+            "mit",
+            "Copyright (c) David Heinemeier Hansson",
+            "https://github.com/omacom/omarchy",
+        ),
+        Component(
+            "Digital eye",
+            R.string.licenses_use_digital_eye,
+            "mit",
+            "Copyright (c) 2026 daniil43ru",
+            "https://github.com/SimonSchubert/omarchy-widgets/tree/main/faces/daniil43ru/digital-eye",
+        ),
+        Component(
+            "JetBrains Mono",
+            R.string.licenses_use_jetbrains_mono,
+            "ofl-1.1",
+            "Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono). Licensed under the SIL Open Font License 1.1.",
+            "https://www.jetbrains.com/lp/mono/",
+        ),
+        Component("ZXing", R.string.licenses_use_zxing, APACHE, "Copyright 2007-2025 ZXing authors", "https://github.com/zxing/zxing"),
     )
 
 @Composable
-fun LicensesScreen(onDismiss: () -> Unit) {
+fun LicensesScreen(
+    components: List<Component>,
+    onDismiss: () -> Unit,
+) {
     var open by rememberSaveable { mutableStateOf<String?>(null) }
     OverlayPanel(stringResource(R.string.licenses_title), onDismiss, contentWidth = ReadingWidth, scrollsUnderBars = true) {
         LazyColumn(contentPadding = LocalPanelScrollEnd.current, verticalArrangement = Arrangement.spacedBy(8.dp)) {
             item {
                 BasicText(
-                    stringResource(R.string.licenses_header, BuildConfig.VERSION_NAME),
+                    stringResource(R.string.licenses_header, stringResource(R.string.app_name), BuildConfig.VERSION_NAME),
                     style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small),
                     modifier = Modifier.padding(horizontal = 4.dp, vertical = 4.dp),
                 )
             }
-            items(COMPONENTS, key = { it.name }) { c ->
+            items(components, key = { it.name }) { c ->
                 val expanded = open == c.name
                 Column(Modifier.card()) {
                     Row(Modifier.clickable { open = if (expanded) null else c.name }, verticalAlignment = Alignment.CenterVertically) {

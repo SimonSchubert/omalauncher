@@ -1,7 +1,7 @@
 package dev.omalauncher
 
-import dev.omalauncher.linux.CORE_PACKAGES
 import dev.omalauncher.linux.ComputerLink
+import dev.omalauncher.linux.CorePackages
 import dev.omalauncher.system.AppLanguage
 import dev.omalauncher.widgets.lang.MAX_SCENE_TRIANGLES
 import org.junit.Assert.assertEquals
@@ -77,20 +77,21 @@ class SharedValuesTest {
         val commit = shellValue("scripts/fetch-ghostty-vt.sh", "GHOSTTY_COMMIT")
         val tag = shellValue("scripts/fetch-ghostty-vt.sh", "GHOSTTY_TAG")
         val shmem = shellValue("scripts/fetch-proot.sh", "SHMEM")
-        for (pinned in listOf("ghostty/tree/$commit", "Release $tag.", "libandroid-shmem/tree/v$shmem")) {
+        val sherpa = shellValue("scripts/fetch-sherpa.sh", "SHERPA_TAG")
+        val onnx = shellValue("scripts/fetch-sherpa.sh", "ORT_VERSION")
+        for (pinned in listOf("ghostty/tree/$commit", "Release $tag.", "libandroid-shmem/tree/v$shmem", "sherpa-onnx/tree/$sherpa", "onnxruntime/tree/v$onnx")) {
             assertEquals("LicensesScreen.kt names what the fetch scripts pin: $pinned", true, licences.contains(pinned))
         }
     }
 
     @Test
     fun changedPackagesGetANewStepId() {
-        val id = Regex(""""(packages-\d+)"""").find(text("app/src/main/kotlin/dev/omalauncher/linux/Bootstrap.kt"))!!.groupValues[1]
-        val hash = MessageDigest.getInstance("SHA-256").digest(CORE_PACKAGES.joinToString("\n").toByteArray()).joinToString("") { "%02x".format(it) }.take(16)
+        val hash = MessageDigest.getInstance("SHA-256").digest(CorePackages.ALL.toSet().joinToString("\n").toByteArray()).joinToString("") { "%02x".format(it) }.take(16)
         assertEquals(
-            "Bootstrap's PACKAGES changed. Existing installs only get them through a new step id: rename the packages " +
-                "step (\"packages-N\" in Bootstrap.steps) to the next number, then put the new id and this hash here.",
+            "CorePackages changed. Existing installs only get them through a new step id: rename the packages " +
+                "step (its step, \"packages-N\") to the next number, then put the new id and this hash here.",
             PACKAGES_STEP,
-            id to hash,
+            CorePackages.STEP to hash,
         )
     }
 

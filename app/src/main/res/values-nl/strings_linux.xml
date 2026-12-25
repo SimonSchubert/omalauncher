@@ -152,7 +152,7 @@
     <string name="packages_remove">verwijderen</string>
     <string name="packages_install">installeren</string>
     <string name="licenses_title">licenties</string>
-    <string name="licenses_header">Omalauncher %1$s · © 2026 Simon Schubert\n\nDe app bevat de opensourcesoftware hieronder.</string>
+    <string name="licenses_header">%1$s %2$s · © 2026 Simon Schubert\n\nDe app bevat de opensourcesoftware hieronder.</string>
     <string name="licenses_website">website</string>
     <string name="licenses_source">broncode</string>
     <string name="licenses_use_proot">draait het optionele Linux-systeem</string>
@@ -223,4 +223,22 @@
     <string name="packages_missing">ontbrekend (%1$d)</string>
     <string name="packages_missing_about">uit je import, of nodig voor je widgets.</string>
     <string name="packages_missing_forget">de lijst vergeten</string>
+
+    <string name="settings_system_updating">systeem bijwerken: %1$s…</string>
+    <string name="settings_system_update_failed">een systeemupdate is niet afgerond</string>
+    <string name="settings_retry">opnieuw proberen</string>
+    <string name="settings_system_updates">systeemupdates</string>
+    <string name="settings_app_update_github">%1$s %2$s → %3$s op GitHub</string>
+    <string name="settings_check">controleren</string>
+    <string name="settings_update">updaten</string>
+    <string name="settings_updating">updaten…</string>
+    <string name="settings_checking">controleren…</string>
+    <string name="settings_not_checked">nog niet gecontroleerd</string>
+    <string name="settings_up_to_date">up-to-date · gecontroleerd %1$s</string>
+    <string name="settings_more_lines">+%1$d meer</string>
+    <string name="settings_just_now">zojuist</string>
+    <string name="settings_minutes_ago">%1$d min geleden</string>
+    <string name="settings_hours_ago">%1$d u geleden</string>
+    <string name="settings_days_ago">%1$d d geleden</string>
+    <string name="licenses_use_speech">draait de spraakmodellen</string>
 </resources>

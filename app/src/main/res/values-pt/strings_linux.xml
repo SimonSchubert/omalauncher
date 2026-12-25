@@ -170,7 +170,7 @@
     <string name="packages_install">instalar</string>
 
     <string name="licenses_title">licenças</string>
-    <string name="licenses_header">Omalauncher %1$s · © 2026 Simon Schubert\n\nInclui o software de código aberto abaixo.</string>
+    <string name="licenses_header">%1$s %2$s · © 2026 Simon Schubert\n\nInclui o software de código aberto abaixo.</string>
     <string name="licenses_website">site</string>
     <string name="licenses_source">código-fonte</string>
     <string name="licenses_use_proot">executa o sistema Linux opcional</string>
@@ -244,4 +244,22 @@
     <string name="packages_missing">faltando (%1$d)</string>
     <string name="packages_missing_about">da sua importação ou exigidos pelos seus widgets.</string>
     <string name="packages_missing_forget">esquecer a lista</string>
+
+    <string name="settings_system_updating">atualizando o sistema: %1$s…</string>
+    <string name="settings_system_update_failed">uma atualização do sistema não terminou</string>
+    <string name="settings_retry">tentar de novo</string>
+    <string name="settings_system_updates">atualizações do sistema</string>
+    <string name="settings_app_update_github">%1$s %2$s → %3$s no GitHub</string>
+    <string name="settings_check">verificar</string>
+    <string name="settings_update">atualizar</string>
+    <string name="settings_updating">atualizando…</string>
+    <string name="settings_checking">verificando…</string>
+    <string name="settings_not_checked">ainda não verificado</string>
+    <string name="settings_up_to_date">em dia · verificado %1$s</string>
+    <string name="settings_more_lines">+%1$d a mais</string>
+    <string name="settings_just_now">agora mesmo</string>
+    <string name="settings_minutes_ago">há %1$d min</string>
+    <string name="settings_hours_ago">há %1$d h</string>
+    <string name="settings_days_ago">há %1$d d</string>
+    <string name="licenses_use_speech">executa os modelos de voz</string>
 </resources>

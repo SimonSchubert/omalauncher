@@ -1,5 +1,6 @@
 package dev.omalauncher.widgets
 
+import dev.omalauncher.system.AssistantGrants
 import dev.omalauncher.system.clipboardText
 import dev.omalauncher.system.copyText
 import dev.omalauncher.system.registerNotExported
@@ -9,11 +10,6 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.app.ActivityManager
 import android.hardware.display.DisplayManager
-import android.media.AudioAttributes
-import android.media.AudioFocusRequest
-import android.media.AudioManager
-import android.media.MediaDataSource
-import android.media.MediaPlayer
 import android.os.BatteryManager
 import android.os.Build
 import android.os.Environment
@@ -45,22 +41,10 @@ import dev.omalauncher.linux.Proot
 import dev.omalauncher.linux.ShellPool
 import dev.omalauncher.linux.ShellResult
 import dev.omalauncher.widgets.runtime.SecretBox
-import kotlin.coroutines.resumeWithException
 import kotlin.coroutines.resume
-import kotlin.concurrent.thread
-import java.util.concurrent.atomic.AtomicReference
-import java.util.concurrent.atomic.AtomicInteger
-import java.util.concurrent.atomic.AtomicBoolean
-import kotlinx.coroutines.suspendCancellableCoroutine
-import dev.omalauncher.net.WebSocket
-import dev.omalauncher.net.LocalNetwork
-import dev.omalauncher.net.openHttp
 import dev.omalauncher.net.pin
 import dev.omalauncher.system.openUrl
-import dev.omalauncher.system.readUpTo
 import dev.omalauncher.widgets.lang.STORE_APP
-import dev.omalauncher.widgets.lang.sha256Hex
-import dev.omalauncher.upgrade.writeAtomically
 import dev.omalauncher.widgets.lang.Builtins
 import dev.omalauncher.widgets.lang.KeyNames
 import dev.omalauncher.widgets.lang.MAX_TEXT
@@ -70,7 +54,6 @@ import dev.omalauncher.widgets.lang.Num
 import dev.omalauncher.widgets.lang.Col
 import androidx.compose.ui.graphics.toArgb
 import dev.omalauncher.widgets.lang.Obj
-import dev.omalauncher.widgets.lang.Pins
 import dev.omalauncher.widgets.lang.Str
 import dev.omalauncher.widgets.lang.Value
 import dev.omalauncher.widgets.lang.WidgetError
@@ -135,27 +118,12 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.shareIn
 import kotlinx.coroutines.flow.transform
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.sync.Mutex
-import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import java.io.File
-import java.io.IOException
-import java.net.URL
 import java.util.concurrent.ConcurrentHashMap
-import javax.net.ssl.HttpsURLConnection
 import kotlin.math.abs
 import kotlin.math.roundToInt
 import dev.omalauncher.widgets.lang.textOrNull
-
-private const val MAX_HTTP_BYTES = 1 shl 20
-
-private const val MAX_WEBSOCKETS = 8
-
-internal const val HTTP_TOO_BIG = "the response is over 1 MB, more than a widget reads"
-
-private const val MAX_REDIRECTS = 5
-
-private val REDIRECTS = setOf(301, 302, 303, 307, 308)
 
 private const val DRAWER_EVERY_MS = 200L
 
@@ -163,10 +131,6 @@ private const val STRIP_APPS = 20
 
 private const val MAX_OFFERED = 64
 
-private const val MAX_FILE_BYTES = 8 shl 20
-private const val FILE_FRESH_MS = 24 * 3600_000L
-private const val FILE_RETRY_MS = 60_000L
-private const val FILE_CACHE_BYTES = 64L shl 20
 private const val NOTIFY_CHANNEL = "widgets"
 
 class WidgetServices(
@@ -191,9 +155,15 @@ class WidgetServices(
     val surroundings = Surroundings(context)
     private val compass = Compass(context)
     val airpods = AirPods(context, scope)
-    val calls = PhoneCalls(context, media)
-    val sms = PhoneSms(context)
+    val grants = AssistantGrants.of(context).apply { sync() }
+    private val confirm = { runtime.openSettings(SettingsPage.Permissions) }
+    val calls = PhoneCalls(context, media, grants, confirm)
+    val sms = PhoneSms(context, grants, confirm)
     private val panels = SystemPanels(context)
+    private val http = WidgetHttp(context)
+    private val sockets = WidgetSockets(context)
+    private val files = RemoteFiles(File(context.cacheDir, "owl-files"))
+    private val sounds = WidgetSounds(context, scope)
 
     var launcherAction: ((String) -> Unit)? = null
 
@@ -711,63 +681,7 @@ class WidgetServices(
         body: ByteArray?,
         method: String,
         pin: String?,
-    ): ShellResult =
-        withContext(Dispatchers.IO) {
-            if (!url.startsWith("https://") && !url.startsWith("http://")) return@withContext ShellResult("", "not an http(s) URL: $url", -1)
-            val pinned =
-                pin?.let {
-                    if (!url.startsWith("https://")) return@withContext ShellResult("", "pin: needs an https:// URL: $url", -1)
-                    Pins.normalize(it) ?: return@withContext ShellResult("", "pin: isn't a SHA-256 (64 hex digits): $it", -1)
-                }
-            try {
-                var target = URL(url)
-                var sendMethod = if (body != null) method else "GET"
-                var sendBody = body
-                // Followed here rather than by HttpURLConnection, which would take the widget's headers (an API key, a
-                // secret) along to whatever server a redirect names: they go only to the server the widget wrote out.
-                repeat(MAX_REDIRECTS + 1) {
-                    val connection = openHttp(target.toString(), timeoutSeconds * 1000, timeoutSeconds * 1000)
-                    try {
-                        connection.instanceFollowRedirects = false
-                        if (pinned != null) (connection as HttpsURLConnection).pin(pinned)
-                        connection.setRequestProperty("User-Agent", "omalauncher-widgets")
-                        if (origin(target) == origin(URL(url))) headers.forEach { (k, v) -> connection.setRequestProperty(k, v) }
-                        connection.requestMethod = sendMethod
-                        // A DELETE usually has no body, and some servers refuse one.
-                        if (sendBody != null && (sendMethod != "DELETE" || sendBody.isNotEmpty())) {
-                            connection.doOutput = true
-                            connection.setFixedLengthStreamingMode(sendBody.size)
-                            connection.outputStream.use { it.write(sendBody) }
-                        }
-                        val code = connection.responseCode
-                        val location = connection.getHeaderField("Location")
-                        if (code in REDIRECTS && location != null) {
-                            // The pin is for this one server; wherever else it points isn't known to be it.
-                            if (pinned != null) return@withContext ShellResult("", "a pinned request was redirected (to $location), not followed", -1)
-                            val next = redirect(code, target, URL(target, location), sendMethod, sendBody)
-                            target = next.url
-                            sendMethod = next.method
-                            sendBody = next.body
-                            return@repeat
-                        }
-                        val stream = if (code >= 400) connection.errorStream else connection.inputStream
-                        val bytes = stream?.use { it.readUpTo(MAX_HTTP_BYTES + 1) } ?: ByteArray(0)
-                        if (bytes.size > MAX_HTTP_BYTES) return@withContext ShellResult("", HTTP_TOO_BIG, -1)
-                        val text = String(bytes, Charsets.UTF_8)
-                        return@withContext if (code in 200..299) ShellResult(text.trimEnd(), "", code) else ShellResult(text.trimEnd(), connection.responseMessage.orEmpty(), code)
-                    } finally {
-                        connection.disconnect()
-                    }
-                }
-                ShellResult("", "too many redirects", -1)
-            } catch (e: IOException) {
-                ShellResult("", listOfNotNull(e.message ?: e.toString(), LocalNetwork.hint(context, url)).joinToString("; "), -1)
-            } catch (e: IllegalArgumentException) {
-                // A header Android won't send: an empty name, a line break or a control character in one.
-                ShellResult("", "a header can't be sent: ${e.message ?: e}", -1)
-            }
-        }
-
+    ): ShellResult = http.request(url, headers, timeoutSeconds, body, method, pin)
 
     override suspend fun webSocket(
         url: String,
@@ -776,161 +690,20 @@ class WidgetServices(
         opened: ((String) -> Boolean) -> Unit,
         onText: (String) -> Unit,
         onBinary: () -> Unit,
-    ) {
-        val pinned = pin?.let { Pins.normalize(it) ?: throw IOException("pin: isn't a SHA-256 (64 hex digits): $it") }
-        if (webSockets.incrementAndGet() > MAX_WEBSOCKETS) {
-            webSockets.decrementAndGet()
-            throw IOException("over $MAX_WEBSOCKETS WebSockets are open at once on the pages around this one")
-        }
-        try {
-            connectWebSocket(url, headers, pinned, opened, onText, onBinary)
-        } catch (e: IOException) {
-            throw withContext(Dispatchers.IO) { LocalNetwork.hint(context, url) }?.let { IOException("${e.message}; $it", e) } ?: e
-        } finally {
-            webSockets.decrementAndGet()
-        }
-    }
+    ) = sockets.run(url, headers, pin, opened, onText, onBinary)
 
-    private val webSockets = AtomicInteger()
-
-    private suspend fun connectWebSocket(
-        url: String,
-        headers: Map<String, String>,
-        pinned: String?,
-        opened: ((String) -> Boolean) -> Unit,
-        onText: (String) -> Unit,
-        onBinary: () -> Unit,
-    ) {
-        val socket = AtomicReference<WebSocket?>()
-        val gone = AtomicBoolean()
-        suspendCancellableCoroutine { cont ->
-            cont.invokeOnCancellation {
-                gone.set(true)
-                socket.get()?.close(1001)
-            }
-            thread(name = "owl-ws", isDaemon = true) {
-                try {
-                    val ws = WebSocket.connect(url, headers, pinned)
-                    socket.set(ws)
-                    if (gone.get()) return@thread ws.cancel()
-                    // Handlers send on the main thread; WebSocket writes on a thread of its own.
-                    opened(ws::send)
-                    val closed = ws.listen(onText) { onBinary() }
-                    // Going away (a server restarting) or no code is how a connection ends; anything else says why.
-                    if (closed.code !in setOf(1000, 1001, 1005)) {
-                        throw IOException("the server closed it with ${closed.code}" + closed.reason.ifEmpty { null }?.let { ": $it" }.orEmpty())
-                    }
-                    cont.resume(Unit)
-                } catch (e: Exception) {
-                    cont.resumeWithException(e as? IOException ?: IOException(e.message ?: e.toString(), e))
-                }
-            }
-        }
-    }
-
-    override fun seal(plain: ByteArray) = SecretBox.seal(plain)
-
-    override fun unseal(sealed: ByteArray) = SecretBox.unseal(sealed)
-
-    private val fileCache by lazy { File(context.cacheDir, "owl-files") }
-
-    private val fileLocks = ConcurrentHashMap<String, Mutex>()
-
-    private val fileFailed = ConcurrentHashMap<String, Long>()
-
-    override suspend fun remoteFile(url: String): File? {
-        if (!url.startsWith("https://")) return null
-        return fileLocks.getOrPut(url) { Mutex() }.withLock {
-            withContext(Dispatchers.IO) {
-                val file = File(fileCache, sha256Hex(url.toByteArray()))
-                val kept = file.takeIf { it.isFile }
-                if (kept != null && System.currentTimeMillis() - kept.lastModified() < FILE_FRESH_MS) return@withContext kept
-                val failed = fileFailed[url]
-                if (failed != null && SystemClock.elapsedRealtime() - failed < FILE_RETRY_MS) return@withContext kept
-                val bytes = runCatching { download(url) }.getOrNull()
-                if (bytes == null) {
-                    fileFailed[url] = SystemClock.elapsedRealtime()
-                    return@withContext kept
-                }
-                fileFailed.remove(url)
-                runCatching {
-                    writeAtomically(file, bytes)
-                    pruneFiles()
-                    file
-                }.getOrNull()
-            }
-        }
-    }
-
-    private fun download(url: String): ByteArray? {
-        val connection = openHttp(url, readTimeout = 20_000)
-        try {
-            connection.setRequestProperty("User-Agent", "omalauncher-widgets")
-            if (connection.responseCode !in 200..299) return null
-            return connection.inputStream.use { it.readUpTo(MAX_FILE_BYTES + 1) }.takeIf { it.size <= MAX_FILE_BYTES }
-        } finally {
-            connection.disconnect()
-        }
-    }
-
-    private fun pruneFiles() {
-        val files = fileCache.listFiles()?.filter { it.isFile }?.sortedBy { it.lastModified() } ?: return
-        var total = files.sumOf { it.length() }
-        for (f in files) {
-            if (total <= FILE_CACHE_BYTES) break
-            total -= f.length()
-            f.delete()
-        }
-    }
-
-    private val players = HashMap<Any, MediaPlayer>()
-
-    /** Spoken or played like media: it follows the media volume, and other audio ducks under it. */
-    private val soundAttributes by lazy {
-        AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build()
-    }
-    private val soundFocus by lazy {
-        AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK).setAudioAttributes(soundAttributes).build()
-    }
+    override suspend fun remoteFile(url: String): File? = files.get(url)
 
     override fun sound(
         owner: Any,
         file: File?,
         bytes: ByteArray?,
         failed: (String) -> Unit,
-    ) {
-        scope.launch(Dispatchers.Main) {
-            val audio = context.getSystemService(AudioManager::class.java)
-            fun release(p: MediaPlayer) {
-                if (players[owner] === p) players.remove(owner)
-                p.release()
-                if (players.isEmpty()) audio.abandonAudioFocusRequest(soundFocus)
-            }
-            players[owner]?.let(::release)
-            if (file == null && bytes == null) return@launch
-            val p = MediaPlayer()
-            try {
-                p.setAudioAttributes(soundAttributes)
-                if (file != null) p.setDataSource(file.path) else p.setDataSource(BytesSource(bytes!!))
-                p.setOnPreparedListener {
-                    if (players[owner] !== it) return@setOnPreparedListener
-                    audio.requestAudioFocus(soundFocus)
-                    it.start()
-                }
-                p.setOnCompletionListener(::release)
-                p.setOnErrorListener { mp, what, _ ->
-                    failed("not a sound Android can play (error $what)")
-                    release(mp)
-                    true
-                }
-                players[owner] = p
-                p.prepareAsync()
-            } catch (e: Exception) {
-                failed(e.message ?: e.toString())
-                release(p)
-            }
-        }
-    }
+    ) = sounds.play(owner, file, bytes, failed)
+
+    override fun seal(plain: ByteArray) = SecretBox.seal(plain)
+
+    override fun unseal(sealed: ByteArray) = SecretBox.unseal(sealed)
 
     private fun openAndroidApp(arg: String) {
         val apps = runtime.androidApps
@@ -969,7 +742,7 @@ class WidgetServices(
         }
 
     private fun hitOf(key: String): AppHit? {
-        if (key == STORE_APP) return AppHit.Store(runtime.storeLabel)
+        if (key == STORE_APP) return AppHit.Store(runtime.looks.storeLabel)
         val apps = allApps(runtime)
         return apps.firstOrNull { it.key == key } ?: apps.firstOrNull { it.key == "a:$key" }
     }
@@ -1035,48 +808,4 @@ class WidgetServices(
             Log.w("widgets", "notify: notifications are off for the launcher")
         }
     }
-}
-
-internal class Redirect(
-    val url: URL,
-    val method: String,
-    val body: ByteArray?,
-)
-
-/** A redirect that keeps these keeps the widget's headers. */
-internal fun origin(u: URL) = Triple(u.protocol, u.host.lowercase(), if (u.port == -1) u.defaultPort else u.port)
-
-/** As browsers do: 303 asks for a GET, as 301 and 302 do for a POST; the others send the same again. */
-internal fun redirect(
-    code: Int,
-    from: URL,
-    to: URL,
-    method: String,
-    body: ByteArray?,
-): Redirect {
-    if (to.protocol != "https" && to.protocol != "http") throw IOException("redirected to a URL that isn't http(s), not followed")
-    if (from.protocol == "https" && to.protocol == "http") throw IOException("redirected from https to http (${to.host}), not followed")
-    if (code == 303 || (code == 301 || code == 302) && method == "POST") return Redirect(to, "GET", null)
-    if (body != null && body.isNotEmpty() && origin(to) != origin(from)) throw IOException("redirected to another server (${to.host}), which would get the request's body: not followed")
-    return Redirect(to, method, body)
-}
-
-private class BytesSource(
-    private val bytes: ByteArray,
-) : MediaDataSource() {
-    override fun getSize() = bytes.size.toLong()
-
-    override fun readAt(
-        position: Long,
-        buffer: ByteArray,
-        offset: Int,
-        size: Int,
-    ): Int {
-        if (position >= bytes.size) return -1
-        val n = minOf(size, bytes.size - position.toInt())
-        System.arraycopy(bytes, position.toInt(), buffer, offset, n)
-        return n
-    }
-
-    override fun close() {}
 }

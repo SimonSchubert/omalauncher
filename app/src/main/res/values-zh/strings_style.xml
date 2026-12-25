@@ -36,16 +36,11 @@
     <string name="style_unfolded_pages">页面</string>
     <string name="style_unfolded_columns">展开列数</string>
     <string name="style_corners">圆角</string>
-    <string name="style_corners_edge">直角</string>
-    <string name="style_corners_soft">微圆</string>
-    <string name="style_corners_round">圆润</string>
     <string name="style_gaps_in">内间距</string>
     <string name="style_gaps_out">外间距</string>
     <string name="style_border_width">边框宽度</string>
     <string name="style_opacity">不透明度</string>
     <string name="style_frosted_glass">毛玻璃</string>
-    <string name="style_on">开</string>
-    <string name="style_off">关</string>
     <string name="style_status_bar">状态栏</string>
     <string name="style_bars_background">背景</string>
     <string name="style_font">字体</string>
@@ -141,12 +136,9 @@
     <string name="gestures_has_errors">%1$s（有错误）</string>
     <string name="gestures_missing">%1$s（缺失）</string>
     <string name="gestures_edit">编辑</string>
-    <string name="gestures_lock_allow">开启</string>
-    <string name="gestures_lock_settings">设置</string>
     <string name="gestures_lock_on">锁屏服务已开启</string>
     <string name="gestures_lock_off">锁屏服务已关闭</string>
     <string name="gestures_lock_why">android 只允许启动器通过无障碍服务锁定屏幕。omalauncher 的服务也让 Linux 中的智能体使用屏幕。请在打开的列表中开启它</string>
-    <string name="gestures_lock_restricted">如果 android 提示这是受限制的设置：应用信息 › ⋮ › 允许受限制的设置，然后再开启</string>
     <string name="gestures_hint">面板是 owl 文件，应用抽屉也是其中之一：可以像小组件一样编辑，也可以在主屏幕菜单里让智能体新建一个。上滑未设置时，点按输入栏仍会打开应用抽屉</string>
     <string name="gestures_stock_drawer">默认抽屉</string>
     <string name="gestures_drawer_shows">应用抽屉：%1$s</string>
@@ -156,12 +148,6 @@
     <string name="gestures_keybar_until_fixed">修复之前，终端按键栏使用默认按键：%1$s</string>
     <string name="gestures_strip_until_fixed">修复之前，应用栏使用默认版本：%1$s</string>
 
-    <string name="agents_title">编程智能体</string>
-    <string name="agents_intro">安装方式和 Omarchy 相同，大多数用 mise。登录会在浏览器中打开；用键盘的剪贴板粘贴密钥。</string>
-    <string name="agents_open">打开</string>
-    <string name="agents_remove">移除</string>
-    <string name="agents_still_running">%1$s 仍在运行：请先关闭，再移除一次</string>
-    <string name="agents_install">安装</string>
     <string name="style_parallax">壁纸视差</string>
     <string name="gestures_store">在商店中获取更多面板</string>
     <string name="style_app_animation">打开应用动画</string>

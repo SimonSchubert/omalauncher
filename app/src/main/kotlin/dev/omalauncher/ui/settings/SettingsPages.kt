@@ -107,7 +107,7 @@ private fun SettingsPage(
                 LinuxScreen(runtime, onDismiss = close)
             } else {
                 AgentsScreen(
-                    runtime,
+                    runtime.agents,
                     onDismiss = close,
                     onOpen = { agent ->
                         close()
@@ -122,7 +122,7 @@ private fun SettingsPage(
         SettingsPage.WallpaperStore -> StoreScreen(runtime.widgets, runtime.agents.installed, homePage, runtime.themes.picked, onDismiss = close, initialKind = OwlKind.Wallpaper, onOpenApp = runtime::openOwlApp, gestures = runtime.gestures, themes = runtime.themes)
         SettingsPage.Packages -> PackagesScreen(runtime, onDismiss = close)
         SettingsPage.Linux -> LinuxScreen(runtime, onDismiss = close)
-        SettingsPage.Licenses -> LicensesScreen(onDismiss = close)
+        SettingsPage.Licenses -> LicensesScreen(COMPONENTS, onDismiss = close)
         SettingsPage.Gestures -> {
             var sharing by remember { mutableStateOf<WidgetSpec?>(null) }
             GesturesScreen(runtime, onDismiss = close, onAgent = ::agent, onStore = { stack.push(SettingsPage.PanelStore) }, onShare = { sharing = it })

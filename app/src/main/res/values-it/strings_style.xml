@@ -36,16 +36,11 @@
     <string name="style_unfolded_pages">pagine</string>
     <string name="style_unfolded_columns">colonne (aperto)</string>
     <string name="style_corners">angoli</string>
-    <string name="style_corners_edge">netti</string>
-    <string name="style_corners_soft">morbidi</string>
-    <string name="style_corners_round">tondi</string>
     <string name="style_gaps_in">spazio interno</string>
     <string name="style_gaps_out">spazio esterno</string>
     <string name="style_border_width">bordo</string>
     <string name="style_opacity">opacità</string>
     <string name="style_frosted_glass">smerigliato</string>
-    <string name="style_on">sì</string>
-    <string name="style_off">no</string>
     <string name="style_status_bar">barra di stato</string>
     <string name="style_bars_background">sfondo</string>
     <string name="style_font">carattere</string>
@@ -145,12 +140,9 @@
     <string name="gestures_has_errors">%1$s (ha errori)</string>
     <string name="gestures_missing">%1$s (manca)</string>
     <string name="gestures_edit">modifica</string>
-    <string name="gestures_lock_allow">attiva</string>
-    <string name="gestures_lock_settings">impostazioni</string>
     <string name="gestures_lock_on">il blocco schermo è attivo</string>
     <string name="gestures_lock_off">il blocco schermo è disattivato</string>
     <string name="gestures_lock_why">android permette a un launcher di bloccare lo schermo solo con un servizio di accessibilità. quello di omalauncher permette anche agli agenti in linux di usare lo schermo. attivalo nell’elenco che si apre</string>
-    <string name="gestures_lock_restricted">se android dice che è un’impostazione con limitazioni: info app › ⋮ › consenti impostazioni con limitazioni, poi attivalo</string>
     <string name="gestures_hint">i pannelli sono file owl, elenco app compreso: modificali come i widget, o creane uno con il tuo agente dal menu della home. se lo scorrimento verso l’alto non apre niente, un tocco sulla barra apre comunque l’elenco app</string>
     <string name="gestures_stock_drawer">l’elenco app originale</string>
     <string name="gestures_drawer_shows">l’elenco app mostra: %1$s</string>
@@ -160,12 +152,6 @@
     <string name="gestures_keybar_until_fixed">la barra dei tasti del terminale resta quella originale finché non viene corretta: %1$s</string>
     <string name="gestures_strip_until_fixed">la barra app recenti resta quella originale finché non viene corretta: %1$s</string>
 
-    <string name="agents_title">agenti di programmazione</string>
-    <string name="agents_intro">Installati come fa Omarchy, quasi tutti con mise. Gli accessi si aprono nel browser; incolla le chiavi con gli appunti della tastiera.</string>
-    <string name="agents_open">apri</string>
-    <string name="agents_remove">rimuovi</string>
-    <string name="agents_still_running">%1$s è ancora in esecuzione: chiudilo e poi riprova a rimuoverlo</string>
-    <string name="agents_install">installa</string>
     <string name="style_parallax">parallasse sfondo</string>
     <string name="gestures_store">altri pannelli nello store</string>
     <string name="style_app_animation">animazione apertura app</string>

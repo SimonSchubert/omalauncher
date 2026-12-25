@@ -156,7 +156,7 @@
         <item quantity="one">zoeken in %1$d thema</item>
         <item quantity="other">zoeken in %1$d thema\'s</item>
     </plurals>
-    <string name="store_theme_header">gemaakt door de community, vermeld op omarchy.org/themes · geïnstalleerd vanaf GitHub</string>
+    <string name="store_theme_header">gemaakt door de community, vermeld op themes.omarchy.org · geïnstalleerd vanaf GitHub</string>
     <string name="store_theme_sort">sorteren</string>
     <string name="store_theme_sort_listed">zoals vermeld</string>
     <string name="store_theme_sort_newest">nieuwste</string>
@@ -174,7 +174,7 @@
     <string name="store_theme_install_message_replaces">Van %1$s. Linux krijgt de kleuren en achtergronden, niet de scripts of terminalconfiguraties.\n\nHet vervangt je %2$s.</string>
     <string name="store_theme_install_message_over">Van %1$s. Linux krijgt de kleuren en achtergronden, niet de scripts of terminalconfiguraties.\n\nHet komt over Omarchy\'s %2$s heen; weghalen brengt dat terug.</string>
     <string name="store_theme_installing">%1$s installeren… %2$d MB</string>
-    <string name="store_theme_catalog_failed">kan omarchy.org/themes niet laden: %1$s</string>
+    <string name="store_theme_catalog_failed">kan themes.omarchy.org niet laden: %1$s</string>
     <string name="store_theme_page_changed">de pagina is gewijzigd en niet meer leesbaar</string>
     <string name="store_theme_not_github">geen GitHub-repo: %1$s</string>
     <string name="store_theme_not_on_github">%1$s staat niet op GitHub</string>

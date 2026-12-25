@@ -131,4 +131,8 @@
     <string name="voice_screen_off">agen tidak bisa melihat layar</string>
     <string name="voice_screen_why">android hanya mengizinkan agen melihat layar lewat layanan aksesibilitas. aktifkan milik omalauncher di daftar yang terbuka: agen lalu membaca layar, dan mengetuk serta mengetik hanya di aplikasi yang kamu izinkan. layanan yang sama mengunci layar saat ketuk dua kali</string>
     <string name="voice_message_waits">pesanmu dikirim ke %1$s setelah ini selesai</string>
+    <string name="voice_assistant">asisten ponsel</string>
+    <string name="voice_assistant_on">tahan tombol daya atau geser dari sudut bawah untuk bicara di atas aplikasi apa pun</string>
+    <string name="voice_assistant_off">pilih %1$s sebagai aplikasi asisten digital. lalu tahan tombol daya atau geser dari sudut bawah untuk bicara di atas aplikasi apa pun</string>
+    <string name="voice_assistant_texts">android juga memberi asistennya akses ke sms dan riwayat panggilanmu. widget tetap tidak bisa memakainya sampai kamu mengizinkan</string>
 </resources>

@@ -3,7 +3,7 @@ strip "recent apps" {
   // to change: ask your agent to edit it, to pin apps, make the icons bigger or leave some apps out. .stock-strip.owl next
   // to it is this file as the launcher ships it, kept up to date: compare the two to see what changed in a newer
   // launcher. If this file is gone or doesn't compile, the stock strip shows instead.
-  meta { description: "The strip of recent apps above the prompt bar on home, with each app's long-press menu"; version: "1.4"; license: "MIT"; category: "system"; owl: 27 }
+  meta { description: "The strip of recent apps above the prompt bar on home, with each app's long-press menu"; version: "1.5"; license: "MIT"; category: "system"; owl: 27 }
   // The long-press menu's entries, by appAction's words, in the phone's language where it has a set.
   strings {
     en { pin: "add to home"; widgets: "widgets"; info: "app info"; uninstall: "uninstall"; remove: "remove"; edit: "edit"; voice: "edit by voice"; share: "share" }
@@ -29,6 +29,12 @@ strip "recent apps" {
     hu { pin: "kezdőképernyőre"; widgets: "widgetek"; info: "alkalmazásinfó"; uninstall: "eltávolítás"; remove: "eltávolítás"; edit: "szerkesztés"; voice: "szerkesztés hanggal"; share: "megosztás" }
     ro { pin: "adaugă pe ecranul de pornire"; widgets: "widgeturi"; info: "informații despre aplicație"; uninstall: "dezinstalează"; remove: "elimină"; edit: "editează"; voice: "editează cu vocea"; share: "trimite" }
     nl { pin: "toevoegen aan startscherm"; widgets: "widgets"; info: "app-info"; uninstall: "verwijderen"; remove: "weghalen"; edit: "bewerken"; voice: "bewerken met spraak"; share: "delen" }
+    sv { pin: "lägg till på startskärmen"; widgets: "widgetar"; info: "appinfo"; uninstall: "avinstallera"; remove: "ta bort"; edit: "redigera"; voice: "redigera med rösten"; share: "dela" }
+    el { pin: "προσθήκη στην αρχική"; widgets: "widget"; info: "πληροφορίες εφαρμογής"; uninstall: "απεγκατάσταση"; remove: "κατάργηση"; edit: "επεξεργασία"; voice: "επεξεργασία με φωνή"; share: "κοινοποίηση" }
+    da { pin: "føj til startskærmen"; widgets: "widgets"; info: "appinfo"; uninstall: "afinstaller"; remove: "fjern"; edit: "rediger"; voice: "rediger med stemmen"; share: "del" }
+    fi { pin: "lisää aloitusnäytölle"; widgets: "widgetit"; info: "sovelluksen tiedot"; uninstall: "poista asennus"; remove: "poista"; edit: "muokkaa"; voice: "muokkaa puhumalla"; share: "jaa" }
+    nb { pin: "legg til på startskjermen"; widgets: "widgeter"; info: "appinfo"; uninstall: "avinstaller"; remove: "fjern"; edit: "rediger"; voice: "rediger med stemmen"; share: "del" }
+    sk { pin: "pridať na plochu"; widgets: "widgety"; info: "informácie o aplikácii"; uninstall: "odinštalovať"; remove: "odstrániť"; edit: "upraviť"; voice: "upraviť hlasom"; share: "zdieľať" }
   }
   // The recent apps, last opened first, and how home draws its apps: vertical beside the grid in landscape, monochrome
   // silhouettes, bare icons without a tile, and the tiles' outline color.

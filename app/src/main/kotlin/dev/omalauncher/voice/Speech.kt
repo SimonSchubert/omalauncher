@@ -204,6 +204,12 @@ class Speech(
         }
     }
 
+    fun cancelKeepingWords(): String {
+        val words = if (listening) spokenWords() else ""
+        cancel()
+        return words
+    }
+
     fun cancel() {
         held = false
         onDone = null
@@ -387,9 +393,11 @@ class Speech(
         level = 0f
         val done = onDone
         onDone = null
-        // Whisper-based recognizers (Transcribro) hear silence as ". . . .": nothing said.
-        done?.invoke(text.trim().takeIf { it.any(Char::isLetterOrDigit) }.orEmpty())
+        done?.invoke(spokenWords())
     }
+
+    /** Whisper-based recognizers (Transcribro) hear silence as ". . . .": nothing said. */
+    private fun spokenWords() = text.trim().takeIf { it.any(Char::isLetterOrDigit) }.orEmpty()
 
     private fun join(
         a: String,

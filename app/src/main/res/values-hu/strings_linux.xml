@@ -152,7 +152,7 @@
     <string name="packages_remove">eltávolítás</string>
     <string name="packages_install">telepítés</string>
     <string name="licenses_title">licencek</string>
-    <string name="licenses_header">Omalauncher %1$s · © 2026 Simon Schubert\n\nAz alábbi nyílt forráskódú szoftvereket tartalmazza.</string>
+    <string name="licenses_header">%1$s %2$s · © 2026 Simon Schubert\n\nAz alábbi nyílt forráskódú szoftvereket tartalmazza.</string>
     <string name="licenses_website">webhely</string>
     <string name="licenses_source">forráskód</string>
     <string name="licenses_use_proot">az opcionális Linux-rendszert futtatja</string>
@@ -223,4 +223,22 @@
     <string name="packages_missing">hiányzik (%1$d)</string>
     <string name="packages_missing_about">az importodból, vagy a widgetjeidnek kell.</string>
     <string name="packages_missing_forget">lista elvetése</string>
+
+    <string name="settings_system_updating">a rendszer frissítése: %1$s…</string>
+    <string name="settings_system_update_failed">egy rendszerfrissítés nem fejeződött be</string>
+    <string name="settings_retry">újra</string>
+    <string name="settings_system_updates">rendszerfrissítések</string>
+    <string name="settings_app_update_github">%1$s %2$s → %3$s a GitHubon</string>
+    <string name="settings_check">ellenőrzés</string>
+    <string name="settings_update">frissítés</string>
+    <string name="settings_updating">frissítés…</string>
+    <string name="settings_checking">ellenőrzés…</string>
+    <string name="settings_not_checked">még nem volt ellenőrizve</string>
+    <string name="settings_up_to_date">naprakész · ellenőrizve: %1$s</string>
+    <string name="settings_more_lines">még %1$d</string>
+    <string name="settings_just_now">az imént</string>
+    <string name="settings_minutes_ago">%1$d perce</string>
+    <string name="settings_hours_ago">%1$d órája</string>
+    <string name="settings_days_ago">%1$d napja</string>
+    <string name="licenses_use_speech">a beszédmodelleket futtatja</string>
 </resources>

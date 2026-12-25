@@ -212,12 +212,12 @@
     <string name="store_cancel">취소</string>
     <string name="store_add">추가</string>
 
-    <!-- The community themes listed on omarchy.org/themes. -->
+    <!-- The community themes listed on themes.omarchy.org. -->
     <string name="store_theme_title">커뮤니티 테마</string>
     <plurals name="store_theme_search">
         <item quantity="other">테마 %1$d개 검색</item>
     </plurals>
-    <string name="store_theme_header">커뮤니티에서 만들고 omarchy.org/themes에 등록된 테마 · GitHub에서 설치</string>
+    <string name="store_theme_header">커뮤니티에서 만들고 themes.omarchy.org에 등록된 테마 · GitHub에서 설치</string>
     <!-- The sort chips; dates and stars come from GitHub. -->
     <string name="store_theme_sort">정렬</string>
     <string name="store_theme_sort_listed">등록순</string>
@@ -242,7 +242,7 @@
     <!-- %1$s is the theme's name, %2$d how many megabytes have downloaded. -->
     <string name="store_theme_installing">%1$s 설치 중… %2$d MB</string>
     <!-- %1$s is why, an error message from the system. -->
-    <string name="store_theme_catalog_failed">omarchy.org/themes를 로드할 수 없음: %1$s</string>
+    <string name="store_theme_catalog_failed">themes.omarchy.org를 로드할 수 없음: %1$s</string>
     <string name="store_theme_page_changed">페이지가 변경되어 읽을 수 없습니다</string>
     <!-- %1$s is what the user gave as the theme's repo. -->
     <string name="store_theme_not_github">GitHub 저장소가 아님: %1$s</string>

@@ -43,17 +43,12 @@
     <string name="style_unfolded_pages">trang</string>
     <string name="style_unfolded_columns">cột khi mở ra</string>
     <string name="style_corners">góc</string>
-    <string name="style_corners_edge">vuông</string>
-    <string name="style_corners_soft">bo nhẹ</string>
-    <string name="style_corners_round">bo tròn</string>
     <!-- Like Hyprland's gaps_in and gaps_out: space between tiles, and from them to the screen's edges. -->
     <string name="style_gaps_in">khe trong</string>
     <string name="style_gaps_out">khe ngoài</string>
     <string name="style_border_width">độ dày viền</string>
     <string name="style_opacity">độ đục</string>
     <string name="style_frosted_glass">kính mờ</string>
-    <string name="style_on">bật</string>
-    <string name="style_off">tắt</string>
     <string name="style_status_bar">thanh trạng thái</string>
     <!-- The band behind the system bars' icons. -->
     <string name="style_bars_background">nền</string>
@@ -173,12 +168,9 @@
     <!-- %1$s is the file name of a panel that is gone. -->
     <string name="gestures_missing">%1$s (không tìm thấy)</string>
     <string name="gestures_edit">chỉnh sửa</string>
-    <string name="gestures_lock_allow">bật</string>
-    <string name="gestures_lock_settings">cài đặt</string>
     <string name="gestures_lock_on">khóa màn hình đang bật</string>
     <string name="gestures_lock_off">khóa màn hình đang tắt</string>
     <string name="gestures_lock_why">android chỉ cho launcher khóa màn hình qua một dịch vụ hỗ trợ tiếp cận. dịch vụ của omalauncher cũng cho tác nhân trong linux dùng màn hình. hãy bật nó trong danh sách sẽ mở ra</string>
-    <string name="gestures_lock_restricted">nếu android báo đây là chế độ cài đặt bị hạn chế: thông tin ứng dụng › ⋮ › cho phép chế độ cài đặt bị hạn chế, rồi bật nó</string>
     <string name="gestures_hint">bảng là các tệp owl, kể cả danh sách ứng dụng: chỉnh sửa chúng như tiện ích, hoặc tạo bảng mới cùng tác nhân từ menu của màn hình chính. khi vuốt lên không mở gì, chạm vào thanh vẫn mở danh sách ứng dụng</string>
     <!-- Home's error banner, for a panel that doesn't compile. -->
     <string name="gestures_stock_drawer">danh sách ứng dụng mặc định</string>
@@ -192,13 +184,6 @@
     <string name="gestures_keybar_until_fixed">thanh phím terminal dùng bản mặc định cho đến khi sửa xong: %1$s</string>
     <string name="gestures_strip_until_fixed">dải ứng dụng dùng bản mặc định cho đến khi sửa xong: %1$s</string>
 
-    <!-- Settings › coding agents (ui/AgentsScreen.kt). -->
-    <string name="agents_title">tác nhân lập trình</string>
-    <string name="agents_intro">Được cài đặt theo cách của Omarchy, phần lớn bằng mise. Đăng nhập mở trong trình duyệt; dán khóa bằng bảng nhớ tạm của bàn phím.</string>
-    <string name="agents_open">mở</string>
-    <string name="agents_remove">gỡ</string>
-    <string name="agents_still_running">%1$s vẫn đang chạy: đóng nó rồi gỡ lại</string>
-    <string name="agents_install">cài đặt</string>
     <string name="style_parallax">hiệu ứng thị sai hình nền</string>
     <string name="gestures_store">thêm bảng trong cửa hàng</string>
     <string name="style_app_animation">hiệu ứng mở ứng dụng</string>

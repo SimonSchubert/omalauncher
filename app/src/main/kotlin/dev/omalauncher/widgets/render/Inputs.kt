@@ -77,7 +77,7 @@ internal fun SliderNode(
     val step = p.observe("step")?.num()?.takeIf { it > 0 }
     val live = p.observe("live")?.truthy == true
     val value = p.observe("value")?.num()
-    val color = p.color("color") { Palette.accent }
+    val color = p.color("color") { Palette.themeAccent }
     val track = p.color("track") { Palette.surface }
     val onChange = p.el.handlers["onChange"]
 
@@ -270,13 +270,13 @@ internal fun InputNode(
                     .drawBehind {
                         if (!underline) return@drawBehind
                         val w = 1.dp.toPx()
-                        drawRect(if (focused) Palette.accent else Palette.border, Offset(0f, size.height - w), Size(size.width, w))
+                        drawRect(if (focused) Palette.themeAccent else Palette.border, Offset(0f, size.height - w), Size(size.width, w))
                     },
             singleLine = !multiLine,
             maxLines = lines,
             onTextLayout = { layout = it },
             textStyle = style.copy(color = color()),
-            cursorBrush = SolidColor(Palette.accent),
+            cursorBrush = SolidColor(Palette.themeAccent),
             keyboardOptions =
                 KeyboardOptions(
                     keyboardType = if (password) KeyboardType.Password else KeyboardType.Unspecified,

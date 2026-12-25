@@ -79,7 +79,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 
-/** The community themes on omarchy.org/themes. */
+/** The community themes on themes.omarchy.org. */
 @Composable
 fun ThemeCatalogScreen(
     store: ThemeStore,
@@ -225,7 +225,7 @@ private fun ColumnScope.ThemePreview(
     var picked by remember(theme) { mutableStateOf<String?>(null) }
     val image by produceState<ImageBitmap?>(null, theme, picked) {
         value = null
-        val file = (picked?.let { store.catalog.wallpaper(theme, it) } ?: if (picked == null) store.catalog.image(theme) else null) ?: return@produceState
+        val file = (picked?.let { store.catalog.wallpaper(theme, it) } ?: if (picked == null) store.catalog.preview(theme) else null) ?: return@produceState
         value = withContext(Dispatchers.IO) { runCatching { decodeForScreen(file, context)?.asImageBitmap() }.getOrNull() }
     }
     BasicText(theme.title, style = Mono.copy(fontSize = TextSize.Title), maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -272,7 +272,7 @@ private fun PictureRow(
     onPick: (String?) -> Unit,
 ) {
     LazyRow(Modifier.fillMaxWidth().height(THUMB_HEIGHT), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        item(key = "screenshot") { Thumb(picked == null, theme.image, { store.catalog.image(theme) }) { onPick(null) } }
+        item(key = "screenshot") { Thumb(picked == null, theme.thumb, { store.catalog.thumb(theme) }) { onPick(null) } }
         items(wallpapers, key = { it }) { path -> Thumb(picked == path, "${theme.repo.label}/$path", { store.catalog.wallpaper(theme, path) }) { onPick(path) } }
     }
 }
@@ -337,9 +337,9 @@ private fun CatalogCard(
     status: Pair<String, Color>,
     onClick: () -> Unit,
 ) {
-    val image by produceState(Thumbnails.cached(theme.image, 400), theme.image) {
-        val file = store.catalog.image(theme) ?: return@produceState
-        value = withContext(Dispatchers.IO) { Thumbnails.load(theme.image, file, 400) }
+    val image by produceState(Thumbnails.cached(theme.thumb, 400), theme.thumb) {
+        val file = store.catalog.thumb(theme) ?: return@produceState
+        value = withContext(Dispatchers.IO) { Thumbnails.load(theme.thumb, file, 400) }
     }
     Column(
         Modifier

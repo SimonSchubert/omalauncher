@@ -43,17 +43,12 @@
     <string name="style_unfolded_pages">strony</string>
     <string name="style_unfolded_columns">kolumny po rozłożeniu</string>
     <string name="style_corners">narożniki</string>
-    <string name="style_corners_edge">ostre</string>
-    <string name="style_corners_soft">łagodne</string>
-    <string name="style_corners_round">okrągłe</string>
     <!-- Like Hyprland's gaps_in and gaps_out: space between tiles, and from them to the screen's edges. -->
     <string name="style_gaps_in">odstępy wewnętrzne</string>
     <string name="style_gaps_out">odstępy zewnętrzne</string>
     <string name="style_border_width">grubość ramki</string>
     <string name="style_opacity">nieprzezroczystość</string>
     <string name="style_frosted_glass">matowe szkło</string>
-    <string name="style_on">wł.</string>
-    <string name="style_off">wył.</string>
     <string name="style_status_bar">pasek stanu</string>
     <!-- The band behind the system bars' icons. -->
     <string name="style_bars_background">tło</string>
@@ -179,12 +174,9 @@
     <!-- %1$s is the file name of a panel that is gone. -->
     <string name="gestures_missing">%1$s (brak)</string>
     <string name="gestures_edit">edytuj</string>
-    <string name="gestures_lock_allow">włącz</string>
-    <string name="gestures_lock_settings">ustawienia</string>
     <string name="gestures_lock_on">blokada ekranu jest włączona</string>
     <string name="gestures_lock_off">blokada ekranu jest wyłączona</string>
     <string name="gestures_lock_why">android pozwala launcherowi blokować ekran tylko przez usługę ułatwień dostępu. usługa omalaunchera pozwala też agentom w linuksie używać ekranu. włącz ją na liście, która się otworzy</string>
-    <string name="gestures_lock_restricted">jeśli android mówi, że to ustawienie z ograniczonym dostępem: informacje o aplikacji › ⋮ › zezwól na ustawienia z ograniczonym dostępem, a potem ją włącz</string>
     <string name="gestures_hint">panele to pliki owl, w tym szuflada: edytuj je jak widżety albo utwórz nowy z agentem z menu ekranu głównego. gdy przesunięcie w górę nic nie robi, dotknięcie paska i tak otwiera szufladę</string>
     <!-- Home's error banner, for a panel that doesn't compile. -->
     <string name="gestures_stock_drawer">domyślna szuflada</string>
@@ -198,13 +190,6 @@
     <string name="gestures_keybar_until_fixed">pasek klawiszy terminala jest domyślny do czasu naprawy: %1$s</string>
     <string name="gestures_strip_until_fixed">pasek ostatnich aplikacji jest domyślny do czasu naprawy: %1$s</string>
 
-    <!-- Settings › coding agents (ui/AgentsScreen.kt). -->
-    <string name="agents_title">agenci kodujący</string>
-    <string name="agents_intro">Instalowani tak jak w Omarchy, większość przez mise. Logowanie otwiera się w przeglądarce; klucze wklejaj ze schowka klawiatury.</string>
-    <string name="agents_open">otwórz</string>
-    <string name="agents_remove">usuń</string>
-    <string name="agents_still_running">%1$s nadal działa: zamknij go, a potem usuń ponownie</string>
-    <string name="agents_install">zainstaluj</string>
     <string name="style_parallax">paralaksa tapety</string>
     <string name="gestures_store">więcej paneli w sklepie</string>
     <string name="style_app_animation">animacja otwierania aplikacji</string>

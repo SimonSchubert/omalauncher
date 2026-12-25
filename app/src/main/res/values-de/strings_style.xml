@@ -36,16 +36,11 @@
     <string name="style_unfolded_pages">seiten</string>
     <string name="style_unfolded_columns">spalten aufgeklappt</string>
     <string name="style_corners">ecken</string>
-    <string name="style_corners_edge">eckig</string>
-    <string name="style_corners_soft">weich</string>
-    <string name="style_corners_round">rund</string>
     <string name="style_gaps_in">gaps innen</string>
     <string name="style_gaps_out">gaps außen</string>
     <string name="style_border_width">rahmen</string>
     <string name="style_opacity">deckkraft</string>
     <string name="style_frosted_glass">milchglas</string>
-    <string name="style_on">an</string>
-    <string name="style_off">aus</string>
     <string name="style_status_bar">status</string>
     <string name="style_bars_background">hintergrund</string>
     <string name="style_font">schrift</string>
@@ -143,12 +138,9 @@
     <string name="gestures_has_errors">%1$s (hat fehler)</string>
     <string name="gestures_missing">%1$s (fehlt)</string>
     <string name="gestures_edit">bearbeiten</string>
-    <string name="gestures_lock_allow">einschalten</string>
-    <string name="gestures_lock_settings">einstellungen</string>
     <string name="gestures_lock_on">die bildschirmsperre ist an</string>
     <string name="gestures_lock_off">die bildschirmsperre ist aus</string>
     <string name="gestures_lock_why">android lässt einen launcher den bildschirm nur über eine bedienungshilfe sperren. die von omalauncher lässt auch agenten in linux den bildschirm nutzen. schalte sie in der liste ein, die sich öffnet</string>
-    <string name="gestures_lock_restricted">wenn android sagt, es sei eine eingeschränkte einstellung: app-info › ⋮ › eingeschränkte einstellungen zulassen, dann einschalten</string>
     <string name="gestures_hint">panels sind owl-dateien, die app-übersicht auch: bearbeite sie wie widgets oder lass deinen agenten eins bauen, übers menü des startbildschirms. ist nach oben wischen frei, öffnet ein tipp auf die leiste trotzdem die app-übersicht</string>
     <string name="gestures_stock_drawer">die standard-app-übersicht</string>
     <string name="gestures_drawer_shows">die app-übersicht zeigt %1$s</string>
@@ -158,12 +150,6 @@
     <string name="gestures_keybar_until_fixed">die terminal-tastenleiste ist die standardleiste, bis der fehler behoben ist: %1$s</string>
     <string name="gestures_strip_until_fixed">die app-leiste ist die standardleiste, bis der fehler behoben ist: %1$s</string>
 
-    <string name="agents_title">coding-agenten</string>
-    <string name="agents_intro">Installiert wie bei Omarchy, die meisten mit mise. Anmeldungen öffnen sich im Browser; füge Schlüssel über die Zwischenablage der Tastatur ein.</string>
-    <string name="agents_open">öffnen</string>
-    <string name="agents_remove">deinstallieren</string>
-    <string name="agents_still_running">%1$s läuft noch: schließ es und deinstalliere es dann nochmal</string>
-    <string name="agents_install">installieren</string>
     <string name="style_parallax">hintergrund-parallaxe</string>
     <string name="gestures_store">mehr panels im store</string>
     <string name="style_app_animation">animation beim app-start</string>

@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="store_widgets_title">widgetkauppa</string>
+    <string name="store_apps_title">sovelluskauppa</string>
+    <string name="store_featured">poimintoja</string>
+
+    <string name="store_kind_widgets">widgetit</string>
+    <string name="store_kind_faces">koko näytön widgetit</string>
+    <string name="store_kind_apps">sovellukset</string>
+    <string name="store_kind_panels">paneelit</string>
+    <string name="store_kind_keybars">näppäinrivit</string>
+    <string name="store_kind_widget">widget</string>
+    <string name="store_kind_face">koko näytön widget</string>
+    <string name="store_kind_app">sovellus</string>
+    <string name="store_kind_panel">paneeli</string>
+    <string name="store_kind_keybar">näppäinrivi</string>
+
+    <string name="store_pick_widget">valitse widget, niin näet, mitä se asentaa ja suorittaa</string>
+    <string name="store_pick_face">valitse koko näytön widget, niin näet, mitä se asentaa ja suorittaa</string>
+    <string name="store_pick_app">valitse sovellus, niin näet, mitä se asentaa ja suorittaa</string>
+    <string name="store_pick_panel">valitse paneeli, niin näet, mitä se asentaa ja suorittaa</string>
+    <string name="store_pick_keybar">valitse näppäinrivi, niin näet, mitä se asentaa ja suorittaa</string>
+    <string name="store_kind_strips">sovellusrivit</string>
+    <string name="store_kind_strip">sovellusrivi</string>
+    <string name="store_pick_strip">valitse sovellusrivi, niin näet, mitä se asentaa ja suorittaa</string>
+
+    <string name="store_search">hae · %2$s (%1$d)</string>
+    <string name="store_tab_all">kaikki</string>
+    <string name="store_tab_new">uudet</string>
+    <string name="store_tab_installed">asennetut</string>
+    <string name="store_category_other">muut</string>
+    <string name="store_tab">%1$s %2$d</string>
+    <string name="store_tab_updates">%1$s %2$d · %3$d↑</string>
+
+    <string name="store_builtin">valmiina</string>
+    <string name="store_terminal">pääte</string>
+    <string name="store_terminal_details">6x4 · komentotulkki</string>
+    <string name="store_agent_details">6x6 · suorittaa: %1$s</string>
+    <string name="store_on_home">✓ aloitusnäytöllä</string>
+    <string name="store_tap_to_add">lisää sivulle %1$d napauttamalla</string>
+
+    <string name="store_reviewed">tarkistetut %1$s · github.com/%2$s</string>
+    <string name="store_loading">ladataan…</string>
+    <string name="store_empty">%1$s: ei vielä yhtään</string>
+    <string name="store_no_new">%1$s: ei uusia</string>
+    <string name="store_none_installed">%1$s: kaupasta ei ole asennettu yhtään</string>
+    <string name="store_no_match">ei osumia haulle ”%1$s”</string>
+
+    <string name="store_update_available">päivitys saatavilla</string>
+    <string name="store_installed">✓ asennettu</string>
+    <string name="store_needs_newer">tarvitsee uudemman käynnistimen</string>
+    <string name="store_needs_linux">tarvitsee linuxin</string>
+    <string name="store_full_screen">koko näyttö</string>
+    <plurals name="store_pages">
+        <item quantity="one">%1$d sivu</item>
+        <item quantity="other">%1$d sivua</item>
+    </plurals>
+    <string name="store_badge_new">uusi</string>
+
+    <string name="store_needs_newer_detail">tarvitsee uudemman käynnistimen (owl %1$d); päivitä käynnistin, niin voit asentaa tämän</string>
+    <string name="store_ai_rating">tekoälyn arvio</string>
+    <string name="store_ai_rating_how">Nämä eivät ole ihmisten arvosteluja. Jokaiselle alla olevalle tekoälymallille näytettiin tätä monta kertaa muiden kaupan kohteiden rinnalla ja kysyttiin joka kerta, kumpi näyttää viimeistellymmältä ja kumpaa se mieluummin käyttäisi. Valinnoista syntyy koko kaupan järjestys, ja tähdet ovat mallien arvioiden keskiarvo.</string>
+    <string name="store_ai_rating_close">sulje</string>
+    <string name="store_ai_rating_by">arvioijat</string>
+    <string name="store_rating_claude">Claude</string>
+    <string name="store_rating_grok">Grok</string>
+    <string name="store_ai_stars">tekoälyn arvio: %1$s/5 tähteä</string>
+    <string name="store_may_have_changes">siinä voi olla omia muutoksiasi, ja päivitys korvaa ne</string>
+    <string name="store_you_changed">olet muuttanut tätä, ja päivitys korvaa muutoksesi</string>
+    <string name="store_update_anyway">päivitä silti %1$s → %2$s</string>
+    <string name="store_update">päivitä %1$s → %2$s</string>
+    <string name="store_open">avaa</string>
+    <plurals name="store_add_missing_pages">
+        <item quantity="one">lisää puuttuva sivu</item>
+        <item quantity="other">lisää %1$d puuttuvaa sivua</item>
+    </plurals>
+    <string name="store_add_to_page">lisää sivulle %1$d</string>
+    <string name="store_add_as_face">lisää koko näytön widgetinä</string>
+    <string name="store_install">asenna</string>
+    <string name="store_uninstall">poista asennus</string>
+    <string name="store_remove">poista</string>
+    <string name="store_uninstall_confirm">poistetaanko asennus: %1$s?</string>
+    <string name="store_remove_confirm">poistetaanko %1$s?</string>
+    <string name="store_remove_file">Sen tiedosto siirtyy widgetkansion alikansioon .removed/.</string>
+    <string name="store_remove_files">Sen tiedostot siirtyvät widgetkansion alikansioon .removed/.</string>
+    <string name="store_changed_since_approval">sen komennot tai paketit ovat muuttuneet hyväksymästäsi versiosta</string>
+
+    <string name="store_added_widget">✓ aloitusnäytölläsi</string>
+    <string name="store_added_face">✓ ensimmäisen sivusi vasemmalla puolella</string>
+    <string name="store_added_app">✓ sovellusvalikossasi</string>
+    <string name="store_added_panel">✓ eleiden asetuksissa</string>
+    <string name="store_added_keybar">✓ widgetkansiossasi</string>
+
+    <string name="store_needs_linux_app">tarvitsee Linuxin: suorittaa komentoja Archissa, joten se näkyy sovellusvalikossa, kun olet asentanut Linuxin asetuksista</string>
+    <string name="store_needs_linux_widget">tarvitsee Linuxin: suorittaa komentoja Archissa, joten sen paikalla on tyhjä laatta, kunnes asennat Linuxin asetuksista</string>
+
+    <string name="store_installs_packages">asentaa paketit: %1$s</string>
+    <string name="store_packages_none">ei mitään</string>
+    <string name="store_runs_no_commands">ei suorita komentoja</string>
+    <string name="store_runs_commands">suorittaa Archissa nämä komennot:</string>
+
+    <string name="store_installing">asennetaan…</string>
+    <string name="store_updating">päivitetään…</string>
+    <string name="store_adding_pages">lisätään sivuja…</string>
+    <string name="store_load_failed">kaupan lataaminen ei onnistunut: %1$s</string>
+    <string name="store_download_mismatch">lataus ei vastaa tarkistettua versiota; yritä myöhemmin uudelleen</string>
+    <string name="store_install_failed">asennus epäonnistui: %1$s</string>
+
+    <string name="store_shared_title">jaettu %1$s</string>
+    <string name="store_shared_fetching">haetaan osoitteesta %1$s…</string>
+    <string name="store_shared_unreadable">sitä ei voi lukea</string>
+    <string name="store_shared_not_widget">Tässä linkissä ei ole widgetiä: %1$s.</string>
+    <string name="store_shared_unnamed_app">sovellus</string>
+    <string name="store_shared_unnamed_widget">widget</string>
+    <string name="store_shared_info">jaettu sinulle%1$s · %2$.1f KB</string>
+    <string name="store_shared_warning">Lisää se vain, jos luotat lähettäjään. Se suorittaa alla olevat komennot Archissa sinuna, ja sillä on pääsy tiedostoihisi ja verkkoon.</string>
+    <string name="store_shared_needs_newer">tarvitsee uudemman käynnistimen (owl %1$d); päivitä käynnistin, niin voit lisätä tämän</string>
+    <string name="store_shared_replace">korvaa aiemmin jaettu %1$s</string>
+    <string name="store_add_to_drawer">lisää sovellusvalikkoon</string>
+    <string name="store_add_to_panels">lisää eleiden paneeleihin</string>
+    <string name="store_add_to_widgets_folder">lisää widgetkansioosi</string>
+    <string name="store_hide_file">piilota tiedosto</string>
+    <string name="store_show_file">näytä koko tiedosto</string>
+    <string name="store_review_with_agent">tarkista agentilla</string>
+
+    <string name="store_share_title">jaa %1$s</string>
+    <string name="store_check_secrets">etsi salaisuuksia agentilla</string>
+    <string name="store_share_unreadable">tiedostoa %1$s ei voi lukea</string>
+    <string name="store_share_too_big">%1$s on yli %2$d KB, enemmän kuin käynnistin ottaa vastaan</string>
+    <string name="store_uploading">lähetetään…</string>
+    <string name="store_share_get_code">hae QR-koodi</string>
+    <string name="store_something_wrong">jokin meni vikaan</string>
+    <plurals name="store_share_uploads">
+        <item quantity="one">lähetetään julkisena osoitteeseen %1$s %2$d päiväksi</item>
+        <item quantity="other">lähetetään julkisena osoitteeseen %1$s %2$d päiväksi</item>
+    </plurals>
+    <string name="store_share_send_link">Tai lähetä linkki: pysyvä, koko tiedosto on siinä.</string>
+    <string name="store_share_too_big_link">Liian iso lähetettäväksi linkkinä: jaa se QR-koodilla.</string>
+    <plurals name="store_share_pasted_permanent">
+        <item quantity="one">Linkki osoitteeseen %1$s, poistuu %2$d päivän päästä. Alla oleva linkki on pysyvä.</item>
+        <item quantity="other">Linkki osoitteeseen %1$s, poistuu %2$d päivän päästä. Alla oleva linkki on pysyvä.</item>
+    </plurals>
+    <plurals name="store_share_pasted">
+        <item quantity="one">Linkki osoitteeseen %1$s, poistuu %2$d päivän päästä.</item>
+        <item quantity="other">Linkki osoitteeseen %1$s, poistuu %2$d päivän päästä.</item>
+    </plurals>
+    <string name="store_share_permanent">Pysyvä: koko tiedosto on kuvassa.</string>
+    <string name="store_share_code">jaa QR-koodi</string>
+    <string name="store_share_link">jaa linkki</string>
+    <string name="store_copied">kopioitu</string>
+    <string name="store_copy_link">kopioi linkki</string>
+    <string name="store_share_subject">widget: %1$s</string>
+    <string name="store_share_code_clip">QR-koodi: %1$s</string>
+    <string name="store_share_chooser">Jaa %1$s</string>
+    <string name="store_in_store">kaupassa</string>
+    <string name="store_issue_info">Issue osoitteessa github.com/%1$s; tarkistuksen jälkeen kuka tahansa voi asentaa sen.</string>
+    <string name="store_pr_info">Tai agenttisi tekemä pull request, johon se voi lisätä myös esikatselun:</string>
+    <string name="store_create_pr">luo pull request agentilla</string>
+    <string name="store_open_issue">avaa GitHub-issue</string>
+    <string name="store_no_browser">ei selainta, joka avaisi osoitteen %1$s</string>
+    <string name="store_issue_uploads">lähetetään julkisena osoitteeseen %1$s tarkistettavaksi</string>
+    <string name="store_upload_failed">✗ lähetys ei onnistunut: %1$s</string>
+
+    <string name="store_pin_title">lisätäänkö aloitusnäytölle?</string>
+    <string name="store_pin_from">lähde: %1$s</string>
+    <string name="store_cancel">peruuta</string>
+    <string name="store_add">lisää</string>
+
+    <string name="store_theme_title">yhteisön teemat</string>
+    <plurals name="store_theme_search">
+        <item quantity="one">hae %1$d teemasta</item>
+        <item quantity="other">hae %1$d teemasta</item>
+    </plurals>
+    <string name="store_theme_header">yhteisön tekemiä, luettelo osoitteessa themes.omarchy.org · asennetaan GitHubista</string>
+    <string name="store_theme_sort">järjestys</string>
+    <string name="store_theme_sort_listed">luettelo</string>
+    <string name="store_theme_sort_newest">uusimmat</string>
+    <string name="store_theme_sort_rating">arvio</string>
+    <string name="store_theme_in_use">✓ käytössä</string>
+    <string name="store_theme_light">vaalea</string>
+    <string name="store_theme_dark">tumma</string>
+    <plurals name="store_theme_wallpapers">
+        <item quantity="one">%d taustakuva</item>
+        <item quantity="other">%d taustakuvaa</item>
+    </plurals>
+    <string name="store_theme_use">käytä</string>
+    <string name="store_theme_github">GitHub</string>
+    <string name="store_theme_install_message">Lähde: %1$s. Linux saa sen värit ja taustakuvat, ei sen skriptejä eikä pääteasetuksia.</string>
+    <string name="store_theme_install_message_replaces">Lähde: %1$s. Linux saa sen värit ja taustakuvat, ei sen skriptejä eikä pääteasetuksia.\n\nSe korvaa oman teemasi %2$s.</string>
+    <string name="store_theme_install_message_over">Lähde: %1$s. Linux saa sen värit ja taustakuvat, ei sen skriptejä eikä pääteasetuksia.\n\nSe tulee Omarchyn teeman %2$s tilalle; kun poistat sen, Omarchyn teema palaa.</string>
+    <string name="store_theme_installing">asennetaan %1$s… %2$d MB</string>
+    <string name="store_theme_catalog_failed">osoitteen themes.omarchy.org lataaminen ei onnistunut: %1$s</string>
+    <string name="store_theme_page_changed">sivu on muuttunut, eikä sitä voi lukea</string>
+    <string name="store_theme_not_github">ei ole GitHub-repo: %1$s</string>
+    <string name="store_theme_not_on_github">%1$s ei ole GitHubissa</string>
+    <string name="store_theme_no_colors">siinä ei ole tiedostoa colors.toml eikä alacritty.toml</string>
+    <string name="store_theme_cant_move">teemaa ei voi siirtää paikalleen</string>
+    <string name="store_panels_title">paneelikauppa</string>
+    <string name="store_panel_gesture_title">millä eleellä %1$s avataan?</string>
+    <string name="store_panel_instead">korvaa: %1$s</string>
+    <string name="store_panel_not_now">ei nyt</string>
+    <string name="store_panel_on">✓ avausele: %1$s</string>
+    <string name="store_panel_pick">valitse ele</string>
+    <string name="store_kind_wallpapers">animoidut taustakuvat</string>
+    <string name="store_kind_wallpaper">animoitu taustakuva</string>
+    <string name="store_pick_wallpaper">valitse animoitu taustakuva, niin näet, mitä se lukee</string>
+    <string name="store_wallpapers_title">taustakuvakauppa</string>
+    <string name="store_chip_wallpapers">taustakuvat</string>
+    <string name="store_wallpaper_place_title">missä %1$s näytetään?</string>
+    <string name="store_wallpaper_both">aloitus- ja lukitusnäyttö</string>
+    <string name="store_wallpaper_on">✓ näkyvissä: %1$s</string>
+    <string name="store_wallpaper_pick">valitse näyttö</string>
+    <string name="store_added_wallpaper">✓ taustakuva-asetuksissa</string>
+    <string name="store_goes_with">sopii yhteen</string>
+    <string name="store_install_both">asenna molemmat</string>
+    <string name="store_install_all">asenna kaikki %1$d</string>
+    <string name="store_panel_will_open">avausele: %1$s</string>
+    <string name="store_wallpaper_needs_android_13">voi näkyä tässä yhtenä tasaisena värinä: shaderilla piirretyt taustakuvat tarvitsevat Android 13:n</string>
+</resources>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Linux setup, updates and the session (linux/, ui/Setup.kt, ui/LinuxScreen.kt, LinuxService.kt), the packages
      screen (packages_), the licenses screen (licenses_), and the share activity (ShareInActivity). -->
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <!-- The phases of a fresh install, as the setup screen lists them. -->
     <string name="linux_stage_download">pobieranie arch linux</string>
     <string name="linux_stage_extract">rozpakowywanie systemu</string>
@@ -221,8 +221,8 @@
 
     <!-- Settings › licenses. -->
     <string name="licenses_title">licencje</string>
-    <!-- %1$s: the app's version. -->
-    <string name="licenses_header">Omalauncher %1$s · © 2026 Simon Schubert\n\nZawiera poniższe oprogramowanie open source.</string>
+    <!-- %1$s: the app, Omalauncher, %2$s: its version. -->
+    <string name="licenses_header">%1$s %2$s · © 2026 Simon Schubert\n\nZawiera poniższe oprogramowanie open source.</string>
     <string name="licenses_website">strona internetowa</string>
     <string name="licenses_source">kod źródłowy</string>
     <!-- What each open source component does in the app, after its license. -->
@@ -300,4 +300,26 @@
     <string name="packages_missing">brakujące (%1$d)</string>
     <string name="packages_missing_about">z importu albo potrzebne twoim widżetom.</string>
     <string name="packages_missing_forget">zapomnij listę</string>
+
+    <!-- %1$s is what the running update does, like "upgrading packages". -->
+    <string name="settings_system_updating">aktualizowanie systemu: %1$s…</string>
+    <string name="settings_system_update_failed">aktualizacja systemu nie została ukończona</string>
+    <string name="settings_retry">ponów</string>
+    <string name="settings_system_updates">aktualizacje systemu</string>
+    <!-- %1$s: the app, Omalauncher, %2$s: its version, %3$s: the newer one on GitHub. -->
+    <string name="settings_app_update_github">%1$s %2$s → %3$s na GitHubie</string>
+    <string name="settings_check">sprawdź</string>
+    <string name="settings_update">aktualizuj</string>
+    <string name="settings_updating">aktualizowanie…</string>
+    <string name="settings_checking">sprawdzanie…</string>
+    <string name="settings_not_checked">jeszcze nie sprawdzono</string>
+    <!-- %1$s is how long ago, like "5m ago". -->
+    <string name="settings_up_to_date">aktualne · sprawdzono %1$s</string>
+    <!-- Below a list cut short: how many lines are left out. -->
+    <string name="settings_more_lines" tools:ignore="PluralsCandidate">jeszcze %1$d</string>
+    <string name="settings_just_now">przed chwilą</string>
+    <string name="settings_minutes_ago">%1$d min temu</string>
+    <string name="settings_hours_ago">%1$d godz. temu</string>
+    <string name="settings_days_ago">%1$d d temu</string>
+    <string name="licenses_use_speech">uruchamia modele mowy</string>
 </resources>

@@ -36,16 +36,11 @@
     <string name="style_unfolded_pages">ページ</string>
     <string name="style_unfolded_columns">メインの列数</string>
     <string name="style_corners">角</string>
-    <string name="style_corners_edge">直角</string>
-    <string name="style_corners_soft">やや丸</string>
-    <string name="style_corners_round">丸</string>
     <string name="style_gaps_in">内側の余白</string>
     <string name="style_gaps_out">外側の余白</string>
     <string name="style_border_width">枠線の太さ</string>
     <string name="style_opacity">不透明度</string>
     <string name="style_frosted_glass">すりガラス</string>
-    <string name="style_on">オン</string>
-    <string name="style_off">オフ</string>
     <string name="style_status_bar">ステータスバー</string>
     <string name="style_bars_background">背景</string>
     <string name="style_font">フォント</string>
@@ -141,12 +136,9 @@
     <string name="gestures_has_errors">%1$s（エラーあり）</string>
     <string name="gestures_missing">%1$s（ファイルなし）</string>
     <string name="gestures_edit">編集</string>
-    <string name="gestures_lock_allow">オンにする</string>
-    <string name="gestures_lock_settings">設定</string>
     <string name="gestures_lock_on">画面ロックはオンです</string>
     <string name="gestures_lock_off">画面ロックはオフです</string>
     <string name="gestures_lock_why">android ではランチャーが画面をロックするにはユーザー補助サービスが必要です。omalauncher のサービスは Linux のエージェントによる画面操作にも使われます。開いた一覧でオンにしてください</string>
-    <string name="gestures_lock_restricted">android が制限付き設定と表示した場合：アプリ情報 › ⋮ › 制限付き設定を許可、その後オンにしてください</string>
     <string name="gestures_hint">パネルは owl ファイルで、ドロワーもそのひとつです。ウィジェットと同じように編集でき、ホームのメニューからエージェントで新しく作ることもできます。上スワイプが「なし」でも、バーをタップすればドロワーが開きます</string>
     <string name="gestures_stock_drawer">標準のドロワー</string>
     <string name="gestures_drawer_shows">ドロワーは「%1$s」になります</string>
@@ -156,12 +148,6 @@
     <string name="gestures_keybar_until_fixed">修正されるまで、ターミナルのキーバーは標準のものになります：%1$s</string>
     <string name="gestures_strip_until_fixed">修正されるまで、アプリのバーは標準のものになります：%1$s</string>
 
-    <string name="agents_title">コーディングエージェント</string>
-    <string name="agents_intro">Omarchy と同じ方法でインストールします（ほとんどは mise を使用）。ログイン画面はブラウザで開きます。API キーは、キーボードのクリップボードから貼り付けてください。</string>
-    <string name="agents_open">開く</string>
-    <string name="agents_remove">削除</string>
-    <string name="agents_still_running">%1$s はまだ実行中です。閉じてから、もう一度削除してください</string>
-    <string name="agents_install">インストール</string>
     <string name="style_parallax">壁紙の視差効果</string>
     <string name="gestures_store">ストアでパネルを探す</string>
     <string name="style_app_animation">アプリを開くときのアニメーション</string>

@@ -36,16 +36,11 @@
     <string name="style_unfolded_pages">halaman</string>
     <string name="style_unfolded_columns">kolom saat terbuka</string>
     <string name="style_corners">sudut</string>
-    <string name="style_corners_edge">tajam</string>
-    <string name="style_corners_soft">lembut</string>
-    <string name="style_corners_round">bulat</string>
     <string name="style_gaps_in">jarak dalam</string>
     <string name="style_gaps_out">jarak luar</string>
     <string name="style_border_width">tebal bingkai</string>
     <string name="style_opacity">opasitas</string>
     <string name="style_frosted_glass">kaca buram</string>
-    <string name="style_on">aktif</string>
-    <string name="style_off">nonaktif</string>
     <string name="style_status_bar">bilah status</string>
     <string name="style_bars_background">latar belakang</string>
     <string name="style_font">font</string>
@@ -141,12 +136,9 @@
     <string name="gestures_has_errors">%1$s (ada error)</string>
     <string name="gestures_missing">%1$s (hilang)</string>
     <string name="gestures_edit">edit</string>
-    <string name="gestures_lock_allow">aktifkan</string>
-    <string name="gestures_lock_settings">setelan</string>
     <string name="gestures_lock_on">kunci layar aktif</string>
     <string name="gestures_lock_off">kunci layar nonaktif</string>
     <string name="gestures_lock_why">android hanya mengizinkan launcher mengunci layar lewat layanan aksesibilitas. milik omalauncher juga membuat agen di linux bisa memakai layar. aktifkan di daftar yang terbuka</string>
-    <string name="gestures_lock_restricted">jika android bilang ini setelan terbatas: info aplikasi › ⋮ › izinkan setelan terbatas, lalu aktifkan</string>
     <string name="gestures_hint">panel adalah file owl, termasuk laci aplikasi: edit seperti widget, atau buat baru dengan agenmu dari menu layar utama. jika geser ke atas diatur ke tidak ada, mengetuk bilah tetap membuka laci aplikasi</string>
     <string name="gestures_stock_drawer">laci aplikasi bawaan</string>
     <string name="gestures_drawer_shows">laci aplikasi: %1$s</string>
@@ -156,12 +148,6 @@
     <string name="gestures_keybar_until_fixed">keybar terminal memakai bawaan sampai diperbaiki: %1$s</string>
     <string name="gestures_strip_until_fixed">bilah aplikasi memakai bawaan sampai diperbaiki: %1$s</string>
 
-    <string name="agents_title">agen coding</string>
-    <string name="agents_intro">Diinstal seperti di Omarchy, sebagian besar dengan mise. Login terbuka di browser; tempel kunci API lewat papan klip keyboard.</string>
-    <string name="agents_open">buka</string>
-    <string name="agents_remove">hapus</string>
-    <string name="agents_still_running">%1$s masih berjalan: tutup dulu, lalu hapus lagi</string>
-    <string name="agents_install">instal</string>
     <string name="style_parallax">paralaks wallpaper</string>
     <string name="gestures_store">panel lain di toko</string>
     <string name="style_app_animation">animasi membuka aplikasi</string>

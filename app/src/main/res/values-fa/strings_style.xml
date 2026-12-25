@@ -43,17 +43,12 @@
     <string name="style_unfolded_pages">صفحه‌ها</string>
     <string name="style_unfolded_columns">ستون‌های حالت باز</string>
     <string name="style_corners">گوشه‌ها</string>
-    <string name="style_corners_edge">تیز</string>
-    <string name="style_corners_soft">نرم</string>
-    <string name="style_corners_round">گرد</string>
     <!-- Like Hyprland's gaps_in and gaps_out: space between tiles, and from them to the screen's edges. -->
     <string name="style_gaps_in">فاصله درونی</string>
     <string name="style_gaps_out">فاصله بیرونی</string>
     <string name="style_border_width">پهنای حاشیه</string>
     <string name="style_opacity">ماتی</string>
     <string name="style_frosted_glass">شیشه مات</string>
-    <string name="style_on">روشن</string>
-    <string name="style_off">خاموش</string>
     <string name="style_status_bar">نوار وضعیت</string>
     <!-- The band behind the system bars' icons. -->
     <string name="style_bars_background">پس‌زمینه</string>
@@ -175,12 +170,9 @@
     <!-- %1$s is the file name of a panel that is gone. -->
     <string name="gestures_missing">⁨%1$s⁩ (نیست)</string>
     <string name="gestures_edit">ویرایش</string>
-    <string name="gestures_lock_allow">روشن کردن</string>
-    <string name="gestures_lock_settings">تنظیمات</string>
     <string name="gestures_lock_on">قفل صفحه روشن است</string>
     <string name="gestures_lock_off">قفل صفحه خاموش است</string>
     <string name="gestures_lock_why">\u200fandroid فقط از طریق سرویس دسترس‌پذیری به لانچر اجازه قفل صفحه می‌دهد. سرویس omalauncher به عامل‌های linux هم اجازه می‌دهد از صفحه استفاده کنند. آن را در فهرستی که باز می‌شود روشن کنید</string>
-    <string name="gestures_lock_restricted">اگر android گفت تنظیم محدودشده است: اطلاعات برنامه › ⋮ › اجازه دادن به تنظیمات محدودشده، سپس روشنش کنید</string>
     <string name="gestures_hint">پنل‌ها فایل owl هستند و کشو هم یکی از آن‌هاست: مثل ابزارک ویرایششان کنید، یا از منوی صفحه اصلی با عاملتان یکی بسازید. اگر برای تند کشیدن به بالا «هیچ‌چیز» انتخاب شود، ضربه زدن روی نوار همچنان کشو را باز می‌کند</string>
     <!-- Home's error banner, for a panel that doesn't compile. -->
     <string name="gestures_stock_drawer">کشوی پیش‌فرض</string>
@@ -194,13 +186,6 @@
     <string name="gestures_keybar_until_fixed">نوار کلید ترمینال تا وقتی درست شود همان پیش‌فرض است. خطا: ⁨%1$s⁩</string>
     <string name="gestures_strip_until_fixed">نوار برنامه‌ها تا وقتی درست شود همان پیش‌فرض است. خطا: ⁨%1$s⁩</string>
 
-    <!-- Settings › coding agents (ui/AgentsScreen.kt). -->
-    <string name="agents_title">عامل‌های برنامه‌نویسی</string>
-    <string name="agents_intro">به روش Omarchy نصب می‌شوند، بیشترشان با mise. ورود به حساب در مرورگرتان باز می‌شود؛ کلیدها را با بریده‌دان صفحه‌کلید جای‌گذاری کنید.</string>
-    <string name="agents_open">باز کردن</string>
-    <string name="agents_remove">حذف</string>
-    <string name="agents_still_running">⁨%1$s⁩ هنوز در حال اجراست: آن را ببندید و دوباره حذفش کنید</string>
-    <string name="agents_install">نصب</string>
     <string name="style_parallax">پارالاکس پس‌زمینه</string>
     <string name="gestures_store">پنل‌های بیشتر در فروشگاه</string>
     <string name="style_app_animation">انیمیشن باز شدن برنامه‌ها</string>

@@ -131,4 +131,8 @@
     <string name="voice_screen_off">智能体无法查看屏幕</string>
     <string name="voice_screen_why">android 只允许智能体通过无障碍服务查看屏幕。请在打开的列表中开启 omalauncher 的服务：之后智能体会读取屏幕，并只在你允许的应用中点按和输入。同一个服务也会在双击时锁屏</string>
     <string name="voice_message_waits">这项完成后，你的消息会发给 %1$s</string>
+    <string name="voice_assistant">手机助理</string>
+    <string name="voice_assistant_on">按住电源键或从底部角落滑入，即可在任何应用上方说话</string>
+    <string name="voice_assistant_off">将 %1$s 选为数字助理应用，然后按住电源键或从底部角落滑入，即可在任何应用上方说话</string>
+    <string name="voice_assistant_texts">android 还会让助理访问你的短信和通话记录。在你允许之前，小组件仍然无法使用它们</string>
 </resources>

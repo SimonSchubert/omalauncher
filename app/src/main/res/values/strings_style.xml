@@ -43,17 +43,12 @@
     <string name="style_unfolded_pages">pages</string>
     <string name="style_unfolded_columns">unfolded columns</string>
     <string name="style_corners">corners</string>
-    <string name="style_corners_edge">edge</string>
-    <string name="style_corners_soft">soft</string>
-    <string name="style_corners_round">round</string>
     <!-- Like Hyprland's gaps_in and gaps_out: space between tiles, and from them to the screen's edges. -->
     <string name="style_gaps_in">gaps in</string>
     <string name="style_gaps_out">gaps out</string>
     <string name="style_border_width">border width</string>
     <string name="style_opacity">opacity</string>
     <string name="style_frosted_glass">frosted glass</string>
-    <string name="style_on">on</string>
-    <string name="style_off">off</string>
     <string name="style_status_bar">status bar</string>
     <!-- The band behind the system bars' icons. -->
     <string name="style_bars_background">background</string>
@@ -178,12 +173,9 @@
     <!-- %1$s is the file name of a panel that is gone. -->
     <string name="gestures_missing">%1$s (missing)</string>
     <string name="gestures_edit">edit</string>
-    <string name="gestures_lock_allow">turn on</string>
-    <string name="gestures_lock_settings">settings</string>
     <string name="gestures_lock_on">the screen lock is on</string>
     <string name="gestures_lock_off">the screen lock is off</string>
     <string name="gestures_lock_why">android lets a launcher lock the screen only through an accessibility service. omalauncher\'s also lets agents in linux use the screen. turn it on in the list that opens</string>
-    <string name="gestures_lock_restricted">if android says it\'s a restricted setting: app info › ⋮ › allow restricted settings, then turn it on</string>
     <string name="gestures_hint">panels are owl files, the drawer among them: edit them like widgets, or create one with your agent from home\'s menu. with nothing on swipe up, tapping the bar still opens the drawer</string>
     <!-- Home's error banner, for a panel that doesn't compile. -->
     <string name="gestures_stock_drawer">the stock drawer</string>
@@ -197,13 +189,6 @@
     <string name="gestures_keybar_until_fixed">the terminal key bar is the stock one until it\'s fixed: %1$s</string>
     <string name="gestures_strip_until_fixed">the recent apps strip is the stock one until it\'s fixed: %1$s</string>
 
-    <!-- Settings › coding agents (ui/AgentsScreen.kt). -->
-    <string name="agents_title">coding agents</string>
-    <string name="agents_intro">Installed the way Omarchy does, most with mise. Logins open in your browser; paste keys with the keyboard\'s clipboard.</string>
-    <string name="agents_open">open</string>
-    <string name="agents_remove">remove</string>
-    <string name="agents_still_running">%1$s is still running: close it, then remove it again</string>
-    <string name="agents_install">install</string>
     <string name="style_parallax">wallpaper parallax</string>
     <string name="gestures_store">more panels in the store</string>
     <string name="style_app_animation">app opening animation</string>

@@ -43,17 +43,12 @@
     <string name="style_unfolded_pages">الصفحات</string>
     <string name="style_unfolded_columns">أعمدة عند الفتح</string>
     <string name="style_corners">الزوايا</string>
-    <string name="style_corners_edge">حادة</string>
-    <string name="style_corners_soft">ناعمة</string>
-    <string name="style_corners_round">دائرية</string>
     <!-- Like Hyprland's gaps_in and gaps_out: space between tiles, and from them to the screen's edges. -->
     <string name="style_gaps_in">فراغ داخلي</string>
     <string name="style_gaps_out">فراغ خارجي</string>
     <string name="style_border_width">عرض الإطار</string>
     <string name="style_opacity">العتامة</string>
     <string name="style_frosted_glass">زجاج مصنفر</string>
-    <string name="style_on">تشغيل</string>
-    <string name="style_off">إيقاف</string>
     <string name="style_status_bar">شريط الحالة</string>
     <!-- The band behind the system bars' icons. -->
     <string name="style_bars_background">الخلفية</string>
@@ -183,12 +178,9 @@
     <!-- %1$s is the file name of a panel that is gone. -->
     <string name="gestures_missing">⁨%1$s⁩ (غير موجود)</string>
     <string name="gestures_edit">تعديل</string>
-    <string name="gestures_lock_allow">تشغيل</string>
-    <string name="gestures_lock_settings">الإعدادات</string>
     <string name="gestures_lock_on">قفل الشاشة مفعّل</string>
     <string name="gestures_lock_off">قفل الشاشة متوقف</string>
     <string name="gestures_lock_why">لا يسمح android للمشغّل بقفل الشاشة إلا عبر خدمة إمكانية الوصول. خدمة omalauncher تتيح أيضا للوكلاء في linux استخدام الشاشة. فعّلها في القائمة التي تُفتح</string>
-    <string name="gestures_lock_restricted">إذا قال android إنه إعداد مقيّد: معلومات التطبيق › ⋮ › السماح بالإعدادات المقيّدة، ثم فعّلها</string>
     <string name="gestures_hint">اللوحات ملفات owl، ومنها الدرج: عدّلها كما تعدّل الأدوات، أو أنشئ لوحة عبر وكيلك من قائمة الشاشة الرئيسية. إذا لم يُعيَّن شيء للسحب للأعلى، يبقى النقر على شريط الإدخال يفتح الدرج</string>
     <!-- Home's error banner, for a panel that doesn't compile. -->
     <string name="gestures_stock_drawer">الدرج الأصلي</string>
@@ -202,13 +194,6 @@
     <string name="gestures_keybar_until_fixed">شريط مفاتيح الطرفية هو الأصلي إلى أن يُصلح الخطأ: ⁨%1$s⁩</string>
     <string name="gestures_strip_until_fixed">شريط التطبيقات الأخيرة هو الأصلي إلى أن يُصلح الخطأ: ⁨%1$s⁩</string>
 
-    <!-- Settings › coding agents (ui/AgentsScreen.kt). -->
-    <string name="agents_title">وكلاء البرمجة</string>
-    <string name="agents_intro">تُثبَّت بطريقة Omarchy، وأغلبها عبر mise. تسجيل الدخول يفتح في متصفحك؛ الصق المفاتيح من حافظة لوحة المفاتيح.</string>
-    <string name="agents_open">فتح</string>
-    <string name="agents_remove">حذف</string>
-    <string name="agents_still_running">ما زال ⁨%1$s⁩ يعمل: أغلقه ثم أعد الحذف</string>
-    <string name="agents_install">تثبيت</string>
     <string name="style_parallax">تأثير اختلاف المنظر للخلفية</string>
     <string name="gestures_store">المزيد من اللوحات في المتجر</string>
     <string name="style_app_animation">حركة فتح التطبيقات</string>

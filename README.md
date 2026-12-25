@@ -23,7 +23,7 @@ window opens as its own Android task, with its own card in Recents.
 
 - **Themes**: all 23 Omarchy themes, with their wallpapers, applied to the
   launcher and to the Linux apps, plus the community themes from
-  [omarchy.org/themes](https://omarchy.org/themes/), or your own in
+  [themes.omarchy.org](https://themes.omarchy.org/), or your own in
   `~/.config/omarchy/themes`
 - **Widgets** written in OWL, a small declarative language you can edit on the
   phone, plus a [widget store](https://github.com/SimonSchubert/omarchy-widgets)
@@ -35,6 +35,15 @@ window opens as its own Android task, with its own card in Recents.
 
 Needs an arm64 phone with Android 10 or newer. Without Linux, the launcher still
 has the themes, wallpapers, Android apps and the widgets that don't run commands.
+
+## Omaracle: only the voice agent
+
+Omaracle is Omalauncher's voice agent as an app of its own, for any home screen:
+you talk to a coding agent that runs in Linux on the phone, also from a popup
+over other apps when it is the phone's assistant, and it uses your apps when you
+let it. It has a repository of its own,
+[omaracle-android](https://github.com/SimonSchubert/omaracle-android), with its
+releases.
 
 ## Using it
 

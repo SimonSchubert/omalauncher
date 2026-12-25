@@ -163,7 +163,7 @@
     <string name="packages_install">インストール</string>
 
     <string name="licenses_title">ライセンス</string>
-    <string name="licenses_header">Omalauncher %1$s · © 2026 Simon Schubert\n\n以下のオープンソースソフトウェアが含まれています。</string>
+    <string name="licenses_header">%1$s %2$s · © 2026 Simon Schubert\n\n以下のオープンソースソフトウェアが含まれています。</string>
     <string name="licenses_website">ウェブサイト</string>
     <string name="licenses_source">ソースコード</string>
     <string name="licenses_use_proot">追加でインストールできる Linux システムを実行</string>
@@ -233,4 +233,22 @@
     <string name="packages_missing">未インストール（%1$d）</string>
     <string name="packages_missing_about">読み込んだバックアップにあるもの、またはウィジェットに必要なもの。</string>
     <string name="packages_missing_forget">リストを破棄</string>
+
+    <string name="settings_system_updating">システムを更新中：%1$s…</string>
+    <string name="settings_system_update_failed">システムアップデートが完了しませんでした</string>
+    <string name="settings_retry">再試行</string>
+    <string name="settings_system_updates">システムアップデート</string>
+    <string name="settings_app_update_github">%1$s %2$s → %3$s（GitHub）</string>
+    <string name="settings_check">確認</string>
+    <string name="settings_update">更新</string>
+    <string name="settings_updating">更新中…</string>
+    <string name="settings_checking">確認中…</string>
+    <string name="settings_not_checked">まだ確認していません</string>
+    <string name="settings_up_to_date">最新です · 確認：%1$s</string>
+    <string name="settings_more_lines">ほか %1$d 件</string>
+    <string name="settings_just_now">たった今</string>
+    <string name="settings_minutes_ago">%1$d 分前</string>
+    <string name="settings_hours_ago">%1$d 時間前</string>
+    <string name="settings_days_ago">%1$d 日前</string>
+    <string name="licenses_use_speech">音声モデルを実行</string>
 </resources>

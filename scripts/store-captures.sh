@@ -28,7 +28,7 @@ shift || true
 RAW="$HERE/../store/screenshots/raw"
 L10N="$HERE/../store/screenshots/l10n"
 RES="$HERE/../app/src/main/res"
-LANGS=(${LANGS:-en id es pt de zh ru ja uk tr it fr pl cs hu ro nl vi ko th zh-TW ar fa})
+LANGS=(${LANGS:-en id es pt de zh ru ja uk tr it fr pl cs hu ro nl sv el da fi nb sk vi ko th zh-TW ar fa})
 SHIMS=files/arch/root/.local/share/mise/shims
 PKG=dev.omalauncher
 BACKUP=cache/store-backup.tar

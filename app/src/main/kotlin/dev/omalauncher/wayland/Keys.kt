@@ -2,6 +2,12 @@ package dev.omalauncher.wayland
 
 import android.view.KeyEvent
 
+internal const val MOD_SHIFT = 1
+internal const val MOD_LOCK = 2
+internal const val MOD_CTRL = 4
+internal const val MOD_ALT = 8
+internal const val MOD_SUPER = 64
+
 object Keys {
     const val KEY_LEFTSHIFT = 42
     const val KEY_BACKSPACE = 14

@@ -29,7 +29,7 @@ SNELTOETSEN
 Met een hardwaretoetsenbord: Super+T opent een terminal, Super+D de app-lade, Super+1 t/m 9 wisselen van pagina en Super+W sluit een venster.
 
 TALEN
-English, Bahasa Indonesia, Español, Português, Deutsch, 简体中文, 繁體中文, Русский, 日本語, Українська, Français, Türkçe, Italiano, Tiếng Việt, العربية, فارسی, 한국어, Čeština, Magyar, Nederlands, Polski, Română en ไทย.
+English, Bahasa Indonesia, Español, Português, Deutsch, 简体中文, 繁體中文, Русский, 日本語, Українська, Français, Türkçe, Italiano, Tiếng Việt, العربية, فارسی, 한국어, Čeština, Magyar, Nederlands, Polski, Română, Svenska, Ελληνικά, Dansk, Suomi, Norsk, Slovenčina en ไทย.
 
 PRIVACY
 Geen account, geen advertenties, geen tracking. Omalauncher maakt alleen verbinding met internet om thema's, widgets, het weer en, als je dat wilt, Linux en de pakketten ervan te downloaden.

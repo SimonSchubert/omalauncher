@@ -26,7 +26,7 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v6
 
-      # The NDK app/build.gradle.kts pins; installed up front so AGP doesn't download it mid-build.
+      # The NDK scripts/fetch-proot.sh pins; installed up front so AGP doesn't download it mid-build.
       - name: Install the NDK
         run: |
           ndk=$(sed -n 's/^NDK_VERSION=//p' scripts/fetch-proot.sh)

@@ -166,7 +166,7 @@
     <plurals name="store_theme_search">
         <item quantity="other">cari %1$d tema</item>
     </plurals>
-    <string name="store_theme_header">dibuat oleh komunitas, terdaftar di omarchy.org/themes · diinstal dari GitHub</string>
+    <string name="store_theme_header">dibuat oleh komunitas, terdaftar di themes.omarchy.org · diinstal dari GitHub</string>
     <string name="store_theme_sort">urutkan</string>
     <string name="store_theme_sort_listed">sesuai daftar</string>
     <string name="store_theme_sort_newest">terbaru</string>
@@ -183,7 +183,7 @@
     <string name="store_theme_install_message_replaces">Dari %1$s. Linux mendapat warna dan wallpaper-nya, bukan skrip atau konfigurasi terminalnya.\n\nTema ini menggantikan %2$s milikmu.</string>
     <string name="store_theme_install_message_over">Dari %1$s. Linux mendapat warna dan wallpaper-nya, bukan skrip atau konfigurasi terminalnya.\n\nTema ini menimpa %2$s dari Omarchy; menghapus tema ini akan memulihkan %2$s.</string>
     <string name="store_theme_installing">menginstal %1$s… %2$d MB</string>
-    <string name="store_theme_catalog_failed">tidak dapat memuat omarchy.org/themes: %1$s</string>
+    <string name="store_theme_catalog_failed">tidak dapat memuat themes.omarchy.org: %1$s</string>
     <string name="store_theme_page_changed">halamannya berubah dan tidak dapat dibaca</string>
     <string name="store_theme_not_github">bukan repo GitHub: %1$s</string>
     <string name="store_theme_not_on_github">%1$s tidak ada di GitHub</string>

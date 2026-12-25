@@ -36,16 +36,11 @@
     <string name="style_unfolded_pages">sayfalar</string>
     <string name="style_unfolded_columns">açıkken sütunlar</string>
     <string name="style_corners">köşeler</string>
-    <string name="style_corners_edge">keskin</string>
-    <string name="style_corners_soft">yumuşak</string>
-    <string name="style_corners_round">yuvarlak</string>
     <string name="style_gaps_in">iç boşluk</string>
     <string name="style_gaps_out">dış boşluk</string>
     <string name="style_border_width">kenarlık</string>
     <string name="style_opacity">opaklık</string>
     <string name="style_frosted_glass">buzlu cam</string>
-    <string name="style_on">açık</string>
-    <string name="style_off">kapalı</string>
     <string name="style_status_bar">durum çubuğu</string>
     <string name="style_bars_background">arka plan</string>
     <string name="style_font">yazı tipi</string>
@@ -143,12 +138,9 @@
     <string name="gestures_has_errors">%1$s (hatalı)</string>
     <string name="gestures_missing">%1$s (eksik)</string>
     <string name="gestures_edit">düzenle</string>
-    <string name="gestures_lock_allow">aç</string>
-    <string name="gestures_lock_settings">ayarlar</string>
     <string name="gestures_lock_on">ekran kilidi açık</string>
     <string name="gestures_lock_off">ekran kilidi kapalı</string>
     <string name="gestures_lock_why">android, bir başlatıcının ekranı yalnızca bir erişilebilirlik hizmetiyle kilitlemesine izin verir. omalauncher’ınki linux’taki ajanların da ekranı kullanmasını sağlar. açılan listede onu aç</string>
-    <string name="gestures_lock_restricted">android bunun kısıtlanmış bir ayar olduğunu söylerse: uygulama bilgisi › ⋮ › kısıtlanmış ayarlara izin ver, sonra aç</string>
     <string name="gestures_hint">paneller owl dosyalarıdır, çekmece de bunlardan biri: onları widget’lar gibi düzenle ya da ana ekranın menüsünden ajanınla yeni bir tane oluştur. yukarı kaydırmaya hiçbir şey atanmadıysa çubuğa dokunmak yine de çekmeceyi açar</string>
     <string name="gestures_stock_drawer">varsayılan çekmece</string>
     <string name="gestures_drawer_shows">çekmecede görünen: %1$s</string>
@@ -158,12 +150,6 @@
     <string name="gestures_keybar_until_fixed">düzeltilene kadar varsayılan terminal tuş çubuğu kullanılıyor: %1$s</string>
     <string name="gestures_strip_until_fixed">düzeltilene kadar varsayılan son uygulamalar şeridi kullanılıyor: %1$s</string>
 
-    <string name="agents_title">kodlama ajanları</string>
-    <string name="agents_intro">Omarchy’nin yaptığı gibi yüklenir, çoğu mise ile. Girişler tarayıcında açılır; anahtarları klavyenin panosuyla yapıştır.</string>
-    <string name="agents_open">aç</string>
-    <string name="agents_remove">kaldır</string>
-    <string name="agents_still_running">%1$s hâlâ çalışıyor: kapat, sonra tekrar kaldır</string>
-    <string name="agents_install">yükle</string>
     <string name="style_parallax">duvar kâğıdı paralaksı</string>
     <string name="gestures_store">mağazada daha fazla panel</string>
     <string name="style_app_animation">uygulama açılış animasyonu</string>

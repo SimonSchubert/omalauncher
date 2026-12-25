@@ -165,7 +165,7 @@ class AppRemovals(
             ownPrograms(app.command).firstOrNull { File(rootfs, it).existsOrIsLink() }?.let { return AppRemoval.Program(File(rootfs, it), "/$it") }
         }
         val owner = owners[app.entryPath] ?: if (app.isCli) owners[app.programPath] else null
-        if (owner != null) return AppRemoval.Package(owner).takeIf { owner !in PROTECTED_PACKAGES }
+        if (owner != null) return AppRemoval.Package(owner).takeIf { owner !in CorePackages.PROTECTED }
         return File(applications, "${app.id}.desktop").takeIf { !app.isCli && it.existsOrIsLink() }?.let(AppRemoval::Entry)
     }
 

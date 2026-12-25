@@ -168,7 +168,7 @@
         <item quantity="many">hledat v %1$d motivu</item>
         <item quantity="other">hledat v %1$d motivech</item>
     </plurals>
-    <string name="store_theme_header">vytvořila komunita, seznam je na omarchy.org/themes · instalace z GitHubu</string>
+    <string name="store_theme_header">vytvořila komunita, seznam je na themes.omarchy.org · instalace z GitHubu</string>
     <string name="store_theme_sort">řadit</string>
     <string name="store_theme_sort_listed">dle seznamu</string>
     <string name="store_theme_sort_newest">nejnovější</string>
@@ -188,7 +188,7 @@
     <string name="store_theme_install_message_replaces">Z %1$s. Linux získá jeho barvy a tapety, ne skripty ani konfigurace terminálu.\n\nNahradí váš motiv %2$s.</string>
     <string name="store_theme_install_message_over">Z %1$s. Linux získá jeho barvy a tapety, ne skripty ani konfigurace terminálu.\n\nPřekryje motiv %2$s od Omarchy; odebráním se původní vrátí.</string>
     <string name="store_theme_installing">instaluje se %1$s… %2$d MB</string>
-    <string name="store_theme_catalog_failed">omarchy.org/themes se nepodařilo načíst: %1$s</string>
+    <string name="store_theme_catalog_failed">themes.omarchy.org se nepodařilo načíst: %1$s</string>
     <string name="store_theme_page_changed">stránka se změnila a nejde přečíst</string>
     <string name="store_theme_not_github">není to repozitář na GitHubu: %1$s</string>
     <string name="store_theme_not_on_github">%1$s není na GitHubu</string>
