@@ -68,4 +68,5 @@
     <string name="home_news_minutes">хв</string>
     <string name="home_news_seconds">с</string>
     <string name="home_create_wallpaper">шпалери</string>
+    <string name="home_removed">прибрано: %1$s</string>
 </resources>

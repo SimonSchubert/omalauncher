@@ -87,4 +87,6 @@
     <string name="home_news_minutes">min</string>
     <string name="home_news_seconds">sec</string>
     <string name="home_create_wallpaper">wallpaper</string>
+    <!-- Shown with \"undo\" after taking something off the home screen; %1$s is the name of an app, folder or widget. -->
+    <string name="home_removed">removed: %1$s</string>
 </resources>

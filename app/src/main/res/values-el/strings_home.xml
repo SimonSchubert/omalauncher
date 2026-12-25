@@ -54,4 +54,5 @@
     <string name="home_news_minutes">λεπ.</string>
     <string name="home_news_seconds">δευτ.</string>
     <string name="home_create_wallpaper">ταπετσαρία</string>
+    <string name="home_removed">καταργήθηκε: %1$s</string>
 </resources>

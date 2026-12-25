@@ -271,6 +271,7 @@ private fun DesktopScreen(
                     UpPanel(runtime, state, drawer, hidden, Modifier.placedWhile { panelShown }.then(slide).then(keys))
                 }
             }
+            if (!panelShown) RemovedBar(runtime, state, Modifier.align(Alignment.BottomCenter))
         }
         if (!railShown && (!runtime.terminals.typing || runtime.terminals.keyboardLeaving)) {
             Column(Modifier.graphicsLayer { if (!panelShown) translationX = state.barShift() * size.width }) {

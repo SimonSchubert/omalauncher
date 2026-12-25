@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
@@ -48,7 +49,7 @@ import dev.omalauncher.SettingsPage
 import dev.omalauncher.ui.settings.ThemeStrip
 
 @Composable
-internal fun EditBar(content: @Composable () -> Unit) {
+internal fun EditBar(content: @Composable RowScope.() -> Unit) {
     Row(
         Modifier
             .frame(2.dp, Palette.accent, Palette.background)

@@ -8,6 +8,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import android.app.WallpaperManager
 import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import kotlinx.coroutines.flow.Flow
@@ -154,7 +155,10 @@ fun HomeScreen(
     LaunchedEffect(showPage) {
         val page = showPage ?: return@LaunchedEffect
         try {
-            withTimeoutOrNull(2_000) { snapshotFlow { currentSlots.indexOfFirst { page in it } }.first { it >= 0 } }?.let { pager.scrollToPage(it) }
+            withTimeoutOrNull(2_000) { snapshotFlow { currentSlots.indexOfFirst { page in it } }.first { it >= 0 } } ?: return@LaunchedEffect
+            // Compose's pager follows its page's key once it's laid out: scrolled before that, it ends up a page off.
+            withFrameNanos {}
+            pager.scrollToPage(currentSlots.indexOfFirst { page in it }.coerceAtLeast(0))
         } finally {
             if (showPage == page) showPage = null
         }
@@ -197,6 +201,11 @@ fun HomeScreen(
                     }
             }
         }
+    }
+    LaunchedEffect(state.editing) { if (state.editing != null) engine.forgetRemoved() }
+    DisposableEffect(state) {
+        state.onRemovalUndone = { showPage = it }
+        onDispose { state.onRemovalUndone = {} }
     }
     var shownPer by remember { mutableIntStateOf(per) }
     LaunchedEffect(per) {
@@ -290,11 +299,7 @@ fun HomeScreen(
 
     fun remove(item: HomeItem) {
         state.editing = null
-        when (item) {
-            is WidgetItem -> engine.removeWidget(item.spec)
-            is Shortcut, is Folder -> engine.shortcuts.remove(item.key)
-        }
-        engine.layout.remove(item.key)
+        engine.removeFromHome(item)
     }
 
     fun edit(spec: WidgetSpec) {

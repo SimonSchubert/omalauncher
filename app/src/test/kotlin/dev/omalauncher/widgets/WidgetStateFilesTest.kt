@@ -36,7 +36,7 @@ class WidgetStateFilesTest {
 
     private val name = "pc.owl"
 
-    private val files by lazy { WidgetStateFiles(File(dir.root, "state"), File(dir.root, "picked"), CoroutineScope(SupervisorJob())) }
+    private val files by lazy { WidgetStateFiles(File(dir.root, "state"), File(dir.root, "picked"), File(dir.root, "aside"), CoroutineScope(SupervisorJob())) }
 
     private fun reloaded(errors: MutableList<String> = ArrayList()): WidgetInstance {
         val kept =
@@ -75,6 +75,35 @@ class WidgetStateFilesTest {
         assertFalse(files.saved(name).exists())
         assertFalse(files.sealed(name).exists())
         assertFalse(files.picked(name).exists())
+        assertEquals(Null, reloaded().value("token"))
+    }
+
+    @Test fun stateSetAsideComesBackAfterForgetting() {
+        val a = reloaded()
+        a.type("note", "milk")
+        a.type("token", "s3cr3t")
+        files.picked(name).apply { mkdirs() }.resolve("photo").writeText("x")
+        files.stop(a)
+        files.setAside(name)
+        files.forget(name)
+        runBlocking { files.settled() }
+        assertFalse(files.saved(name).exists())
+        assertFalse(files.sealed(name).exists())
+        files.takeBack(name)
+        val b = reloaded()
+        assertEquals(Str("milk"), b.value("note"))
+        assertEquals(Str("s3cr3t"), b.value("token"))
+        assertEquals("x", files.picked(name).resolve("photo").readText())
+        assertFalse(File(dir.root, "aside").exists())
+    }
+
+    @Test fun droppedStateIsGone() {
+        val a = reloaded()
+        a.type("token", "s3cr3t")
+        files.stop(a)
+        files.setAside(name)
+        files.dropAside()
+        files.takeBack(name)
         assertEquals(Null, reloaded().value("token"))
     }
 

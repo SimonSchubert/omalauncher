@@ -68,4 +68,5 @@
     <string name="home_news_minutes">мин</string>
     <string name="home_news_seconds">сек</string>
     <string name="home_create_wallpaper">обои</string>
+    <string name="home_removed">убрано: %1$s</string>
 </resources>

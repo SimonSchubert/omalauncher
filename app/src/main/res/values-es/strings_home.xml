@@ -67,4 +67,5 @@
     <string name="home_news_minutes">min</string>
     <string name="home_news_seconds">seg</string>
     <string name="home_create_wallpaper">fondo de pantalla</string>
+    <string name="home_removed">quitado: %1$s</string>
 </resources>

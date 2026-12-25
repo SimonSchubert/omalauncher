@@ -54,4 +54,5 @@
     <string name="home_news_minutes">min.</string>
     <string name="home_news_seconds">sek.</string>
     <string name="home_create_wallpaper">baggrund</string>
+    <string name="home_removed">fjernet: %1$s</string>
 </resources>

@@ -65,4 +65,5 @@
     <string name="home_news_minutes">min</string>
     <string name="home_news_seconds">s</string>
     <string name="home_create_wallpaper">taustakuva</string>
+    <string name="home_removed">poistettu: %1$s</string>
 </resources>
