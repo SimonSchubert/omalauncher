@@ -515,6 +515,7 @@ fun HomeScreen(
                     agent?.let { stringResource(R.string.home_widget_invite_text, it) } ?: stringResource(R.string.home_widget_invite_text_no_agent),
                     agent,
                     onBrowse = { state.show(SettingsPage.Store) },
+                    onAddAndroidWidget = state.onAddAndroidWidget,
                 ) {
                     if (linuxState == LinuxPhase.Installed) {
                         state.withAgent(runtime, "New widget") { newOwlCommand(it, OwlKind.Widget) }
@@ -572,6 +573,7 @@ private fun PageInvite(
     text: String,
     agent: String?,
     onBrowse: () -> Unit,
+    onAddAndroidWidget: (() -> Unit)? = null,
     onCreate: () -> Unit,
 ) {
     Box(Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
@@ -587,6 +589,9 @@ private fun PageInvite(
             Column(Modifier.offset(x = (-8).dp)) {
                 BracketAction(createWithLabel(agent), Palette.accent, onClick = onCreate)
                 BracketAction(stringResource(R.string.home_browse_store), Palette.accent, onClick = onBrowse)
+                if (onAddAndroidWidget != null) {
+                    BracketAction(stringResource(R.string.home_add_android_widget), Palette.accent, onClick = onAddAndroidWidget)
+                }
             }
         }
     }
