@@ -30,8 +30,8 @@ fun rememberAskPermissions(
     settings: Intent? = null,
     then: (Boolean) -> Unit = {},
 ): () -> Unit {
-    val activity = LocalActivity.current ?: return {}
-    val refusals = remember(permissions) { permissions.map { Refusals(activity, it) { settings ?: appDetails(activity) } } }
+    val activity = LocalActivity.current
+    val refusals = remember(permissions, activity) { activity?.let { a -> permissions.map { Refusals(a, it) { settings ?: appDetails(a) } } }.orEmpty() }
     val answered by rememberUpdatedState(then)
     val launcher =
         rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { results ->

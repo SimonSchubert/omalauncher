@@ -4,8 +4,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import android.Manifest
 import androidx.activity.compose.BackHandler
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -101,6 +99,7 @@ import dev.omalauncher.theme.Palette
 import dev.omalauncher.ui.Symbol
 import dev.omalauncher.ui.TextSize
 import dev.omalauncher.ui.keyActivated
+import dev.omalauncher.ui.rememberAskPermission
 import dev.omalauncher.SettingsPage
 import dev.omalauncher.voice.Speech
 import dev.omalauncher.apps.recentApps
@@ -183,17 +182,14 @@ internal fun PromptBar(
     }
 
     // A press that had to ask Android for the mic first can't still be held.
-    val permission =
-        rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-            if (granted) listen(hold = false)
-        }
+    val askMic = rememberAskPermission(Manifest.permission.RECORD_AUDIO) { granted -> if (granted) listen(hold = false) }
 
     fun talk(hold: Boolean) {
         if (!linux) return offerLinux()
         if (context.hasPermission(Manifest.permission.RECORD_AUDIO)) {
             listen(hold)
         } else {
-            permission.launch(Manifest.permission.RECORD_AUDIO)
+            askMic()
         }
     }
 
