@@ -273,7 +273,7 @@ private fun DesktopScreen(
             }
             if (!panelShown) RemovedBar(runtime, state, Modifier.align(Alignment.BottomCenter))
         }
-        if (!railShown && (!runtime.terminals.typing || runtime.terminals.keyboardLeaving)) {
+        if (!railShown && !state.namingFolder && (!runtime.terminals.typing || runtime.terminals.keyboardLeaving)) {
             Column(Modifier.graphicsLayer { if (!panelShown) translationX = state.barShift() * size.width }) {
                 CompositionLocalProvider(LocalBackdrop provides backdrop) {
                     // Compose's focus search doesn't go between the strip and home's tiles.

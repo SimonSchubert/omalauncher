@@ -328,6 +328,9 @@ fun HomeScreen(
         snapshotFlow { imeTarget.getBottom(density) == 0 && (terminals.keyboard?.wanted == true || terminals.field != null) }
             .collect { terminals.keyboardLeaving = it }
     }
+    LaunchedEffect(arrange) {
+        snapshotFlow { arrange.naming && imeTarget.getBottom(density) > 0 }.collect { state.namingFolder = it }
+    }
     var origin by remember { mutableStateOf(Offset.Zero) }
     val extraKeys = terminals.active != null && extraKeysWanted()
     val side = homeSide()
