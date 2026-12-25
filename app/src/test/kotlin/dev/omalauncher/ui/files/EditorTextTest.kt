@@ -1,5 +1,8 @@
 package dev.omalauncher.ui.files
 
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.async
+import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -11,6 +14,42 @@ import org.junit.rules.TemporaryFolder
 
 class EditorTextTest {
     @get:Rule val tmp = TemporaryFolder()
+
+    @Test fun editsDuringSavePreventClose() {
+        runBlocking {
+            val saving = EditorSave()
+            var text = "first"
+            val file = tmp.newFile()
+            val started = CompletableDeferred<Unit>()
+            val resume = CompletableDeferred<Unit>()
+            val canClose =
+                async {
+                    saving.save({ text }) { snapshot ->
+                        started.complete(Unit)
+                        resume.await()
+                        file.writeText(snapshot)
+                        true
+                    }
+                }
+            started.await()
+            text = "second"
+            assertFalse(saving.save({ text }) { error("overlapping write") })
+            resume.complete(Unit)
+            assertFalse(canClose.await())
+            assertEquals("first", file.readText())
+            assertTrue(saving.save({ text }) { file.writeText(it); true })
+            assertEquals("second", file.readText())
+        }
+    }
+
+    @Test fun failedSaveAllowsRetry() {
+        runBlocking {
+            val saving = EditorSave()
+            assertFalse(saving.save({ "draft" }) { false })
+            assertFalse(saving.busy)
+            assertTrue(saving.save({ "draft" }) { true })
+        }
+    }
 
     @Test fun missingFileIsEmpty() {
         assertEquals(EditorFile.Text("", crlf = false), readEditorFile(tmp.root.resolve("new.txt")))
