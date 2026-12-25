@@ -84,3 +84,22 @@ internal fun findMatch(
         }
     return hit.takeIf { it >= 0 }
 }
+
+internal class EditorSave {
+    var busy = false
+        private set
+
+    suspend fun save(
+        current: () -> CharSequence,
+        write: suspend (String) -> Boolean,
+    ): Boolean {
+        if (busy) return false
+        busy = true
+        try {
+            val snapshot = current().toString()
+            return write(snapshot) && current().contentEquals(snapshot)
+        } finally {
+            busy = false
+        }
+    }
+}

@@ -168,6 +168,7 @@ private fun EditorBody(
     val name = path.substringAfterLast('/')
 
     val state = remember { TextFieldState(file.text) }
+    val saving = remember { EditorSave() }
     var saved by remember { mutableStateOf(file.text) }
     val dirty by remember { derivedStateOf { !state.text.contentEquals(saved) } }
     val indent = remember { indentUnit(file.text) }
@@ -183,8 +184,7 @@ private fun EditorBody(
 
     fun toast(msg: String) = Toast.makeText(context, msg, Toast.LENGTH_SHORT).show()
 
-    suspend fun save(): Boolean {
-        val text = state.text.toString()
+    suspend fun write(text: String): Boolean {
         val error =
             withContext(Dispatchers.IO) {
                 runCatching {
@@ -202,7 +202,10 @@ private fun EditorBody(
         return true
     }
 
+    suspend fun save() = saving.save({ state.text }, ::write)
+
     fun close() {
+        if (saving.busy) return
         if (dirty) confirmClose = true else onExit()
     }
 
@@ -278,7 +281,7 @@ private fun EditorBody(
                                     stringResource(R.string.editor_show_in_files) to { runtime.openFiles(fs.parent(path)) },
                                     stringResource(R.string.editor_open_in_micro) to {
                                         scope.launch {
-                                            if (!dirty || save()) {
+                                            if (!saving.busy && (!dirty || save())) {
                                                 runtime.terminal("micro ${shellQuote(path)}", name)
                                                 onExit()
                                             }
