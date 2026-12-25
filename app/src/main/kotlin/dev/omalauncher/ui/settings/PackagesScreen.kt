@@ -76,7 +76,7 @@ fun PackagesScreen(
     }
 
     fun act(block: suspend () -> Boolean) {
-        scope.launch { if (block()) runtime.refreshApps() }
+        scope.launch { if (block()) runtime.packagesChanged() }
     }
 
     OverlayPanel(stringResource(R.string.packages_title), onDismiss, contentWidth = ReadingWidth, scrollsUnderBars = true) {

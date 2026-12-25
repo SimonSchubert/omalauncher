@@ -575,9 +575,13 @@ class Runtime(
     fun installMissing(apps: List<MissingApp>) {
         scope.launch {
             missingApps.install(apps)
-            widgets.recheckDependencies()
-            refreshApps()
+            packagesChanged()
         }
+    }
+
+    suspend fun packagesChanged() {
+        widgets.recheckDependencies()
+        refreshApps()
     }
 
     suspend fun refreshApps() {
@@ -596,7 +600,7 @@ class Runtime(
                     is AppRemoval.Program -> withContext(Dispatchers.IO) { removal.file.delete() }
                     is AppRemoval.Entry -> withContext(Dispatchers.IO) { removal.file.delete() }
                 }
-            refreshApps()
+            packagesChanged()
             if (!removed) {
                 Toast.makeText(context, context.getString(R.string.linux_app_uninstall_failed, app.name), Toast.LENGTH_LONG).show()
                 return@launch
