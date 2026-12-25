@@ -2,7 +2,7 @@ panel "app drawer" {
   // The app drawer: swiping up on home opens it, above the prompt bar. It's a panel like any other, so it's yours to
   // change: ask your agent to edit it, or pick another panel in settings › gestures. .stock-drawer.owl next to it is
   // this file as the launcher ships it, kept up to date: compare the two to see what changed in a newer launcher.
-  meta { description: "The launcher's app drawer, written in owl: your apps by kind, search as you type in the prompt bar, and each app's long-press menu"; version: "1.10"; license: "MIT"; category: "system"; owl: 34 }
+  meta { description: "The launcher's app drawer, written in owl: your apps by kind, search as you type in the prompt bar, the web or an agent for the rest, and each app's long-press menu"; version: "1.11"; license: "MIT"; category: "system"; owl: 34 }
   // The launcher's gear, as its settings buttons draw it; currentColor takes the accent.
   asset gear = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNMTkuMTQsMTIuOTRjMC4wNCwtMC4zIDAuMDYsLTAuNjEgMC4wNiwtMC45NGMwLC0wLjMyIC0wLjAyLC0wLjY0IC0wLjA3LC0wLjk0bDIuMDMsLTEuNThjMC4xOCwtMC4xNCAwLjIzLC0wLjQxIDAuMTIsLTAuNjFsLTEuOTIsLTMuMzJjLTAuMTIsLTAuMjIgLTAuMzcsLTAuMjkgLTAuNTksLTAuMjJsLTIuMzksMC45NmMtMC41LC0wLjM4IC0xLjAzLC0wLjcgLTEuNjIsLTAuOTRMMTQuNCwyLjgxYy0wLjA0LC0wLjI0IC0wLjI0LC0wLjQxIC0wLjQ4LC0wLjQxaC0zLjg0Yy0wLjI0LDAgLTAuNDMsMC4xNyAtMC40NywwLjQxTDkuMjUsNS4zNUM4LjY2LDUuNTkgOC4xMiw1LjkyIDcuNjMsNi4yOUw1LjI0LDUuMzNjLTAuMjIsLTAuMDggLTAuNDcsMCAtMC41OSwwLjIyTDIuNzQsOC44N0MyLjYyLDkuMDggMi42Niw5LjM0IDIuODYsOS40OGwyLjAzLDEuNThDNC44NCwxMS4zNiA0LjgsMTEuNjkgNC44LDEyczAuMDIsMC42NCAwLjA3LDAuOTRsLTIuMDMsMS41OGMtMC4xOCwwLjE0IC0wLjIzLDAuNDEgLTAuMTIsMC42MWwxLjkyLDMuMzJjMC4xMiwwLjIyIDAuMzcsMC4yOSAwLjU5LDAuMjJsMi4zOSwtMC45NmMwLjUsMC4zOCAxLjAzLDAuNyAxLjYyLDAuOTRsMC4zNiwyLjU0YzAuMDUsMC4yNCAwLjI0LDAuNDEgMC40OCwwLjQxaDMuODRjMC4yNCwwIDAuNDQsLTAuMTcgMC40NywtMC40MWwwLjM2LC0yLjU0YzAuNTksLTAuMjQgMS4xMywtMC41NiAxLjYyLC0wLjk0bDIuMzksMC45NmMwLjIyLDAuMDggMC40NywwIDAuNTksLTAuMjJsMS45MiwtMy4zMmMwLjEyLC0wLjIyIDAuMDcsLTAuNDcgLTAuMTIsLTAuNjFMMTkuMTQsMTIuOTR6TTEyLDE1LjZjLTEuOTgsMCAtMy42LC0xLjYyIC0zLjYsLTMuNnMxLjYyLC0zLjYgMy42LC0zLjZzMy42LDEuNjIgMy42LDMuNlMxMy45OCwxNS42IDEyLDE1LjZ6Ii8+PC9zdmc+"
   // A shopping bag with a sparkle cut out of it, the app store tile's icon; currentColor takes the tint.
@@ -17,6 +17,7 @@ panel "app drawer" {
       settings: "settings"; turnOn: "turn on"; pause: "pause"; installing: "installing…"; installLinux: "install linux"
       open: "open"; ask: "ask"; askInstallLinux: "ask an agent · install linux"; askInstallAgent: "ask an agent · install one"
       askAgent: (bin, text) => "ask ${bin}: ${text}"
+      agent: "agent"; web: "web"; searchWith: "search with"; openIn: "open in"; defaultBrowser: "default browser"; pickBrowser: "pick a browser"
     }
     id {
       personal: "pribadi"; work: "kerja"; apps: "aplikasi"; linux: "linux"; shortcuts: "pintasan"; android: "android"
@@ -25,6 +26,7 @@ panel "app drawer" {
       settings: "setelan"; turnOn: "aktifkan"; pause: "jeda"; installing: "menginstal…"; installLinux: "instal linux"
       open: "buka"; ask: "tanya"; askInstallLinux: "tanya agen · instal linux"; askInstallAgent: "tanya agen · instal satu"
       askAgent: (bin, text) => "tanya ${bin}: ${text}"
+      agent: "agen"; web: "web"; searchWith: "cari dengan"; openIn: "buka di"; defaultBrowser: "browser default"; pickBrowser: "pilih browser"
     }
     es {
       personal: "personal"; work: "trabajo"; apps: "apps"; linux: "linux"; shortcuts: "accesos directos"; android: "android"
@@ -33,6 +35,7 @@ panel "app drawer" {
       settings: "configuración"; turnOn: "activar"; pause: "pausar"; installing: "instalando…"; installLinux: "instalar linux"
       open: "abrir"; ask: "preguntar"; askInstallLinux: "preguntar a un agente · instalar linux"; askInstallAgent: "preguntar a un agente · instalar uno"
       askAgent: (bin, text) => "preguntar a ${bin}: ${text}"
+      agent: "agente"; web: "web"; searchWith: "buscar con"; openIn: "abrir en"; defaultBrowser: "navegador predeterminado"; pickBrowser: "elegir navegador"
     }
     pt {
       personal: "pessoal"; work: "trabalho"; apps: "apps"; linux: "linux"; shortcuts: "atalhos"; android: "android"
@@ -41,6 +44,7 @@ panel "app drawer" {
       settings: "configurações"; turnOn: "ativar"; pause: "pausar"; installing: "instalando…"; installLinux: "instalar linux"
       open: "abrir"; ask: "perguntar"; askInstallLinux: "perguntar a um agente · instalar linux"; askInstallAgent: "perguntar a um agente · instalar um"
       askAgent: (bin, text) => "perguntar ao ${bin}: ${text}"
+      agent: "agente"; web: "web"; searchWith: "pesquisar com"; openIn: "abrir no"; defaultBrowser: "navegador padrão"; pickBrowser: "escolher navegador"
     }
     de {
       personal: "persönlich"; work: "arbeit"; apps: "apps"; linux: "linux"; shortcuts: "verknüpfungen"; android: "android"
@@ -49,6 +53,7 @@ panel "app drawer" {
       settings: "einstellungen"; turnOn: "aktivieren"; pause: "pausieren"; installing: "wird installiert…"; installLinux: "linux installieren"
       open: "öffnen"; ask: "fragen"; askInstallLinux: "einen agenten fragen · linux installieren"; askInstallAgent: "einen agenten fragen · einen installieren"
       askAgent: (bin, text) => "${bin} fragen: ${text}"
+      agent: "agent"; web: "web"; searchWith: "suchen mit"; openIn: "öffnen in"; defaultBrowser: "standardbrowser"; pickBrowser: "browser auswählen"
     }
     zh {
       personal: "个人"; work: "工作"; apps: "应用"; linux: "linux"; shortcuts: "快捷方式"; android: "android"
@@ -57,6 +62,7 @@ panel "app drawer" {
       settings: "设置"; turnOn: "开启"; pause: "暂停"; installing: "正在安装…"; installLinux: "安装 linux"
       open: "打开"; ask: "提问"; askInstallLinux: "问智能体 · 安装 linux"; askInstallAgent: "问智能体 · 先装一个"
       askAgent: (bin, text) => "问 ${bin}：${text}"
+      agent: "智能体"; web: "网页"; searchWith: "搜索引擎"; openIn: "打开方式"; defaultBrowser: "默认浏览器"; pickBrowser: "选择浏览器"
     }
     zht {
       personal: "個人"; work: "工作"; apps: "應用程式"; linux: "linux"; shortcuts: "捷徑"; android: "android"
@@ -65,6 +71,7 @@ panel "app drawer" {
       settings: "設定"; turnOn: "開啟"; pause: "暫停"; installing: "正在安裝…"; installLinux: "安裝 linux"
       open: "開啟"; ask: "提問"; askInstallLinux: "問 AI 代理 · 安裝 linux"; askInstallAgent: "問 AI 代理 · 先裝一個"
       askAgent: (bin, text) => "問 ${bin}：${text}"
+      agent: "AI 代理"; web: "網路"; searchWith: "搜尋引擎"; openIn: "開啟方式"; defaultBrowser: "預設瀏覽器"; pickBrowser: "選擇瀏覽器"
     }
     ru {
       personal: "личные"; work: "рабочие"; apps: "приложения"; linux: "linux"; shortcuts: "ярлыки"; android: "android"
@@ -73,6 +80,7 @@ panel "app drawer" {
       settings: "настройки"; turnOn: "включить"; pause: "приостановить"; installing: "установка…"; installLinux: "установить linux"
       open: "открыть"; ask: "спросить"; askInstallLinux: "спросить агента · установить linux"; askInstallAgent: "спросить агента · установить агента"
       askAgent: (bin, text) => "спросить ${bin}: ${text}"
+      agent: "агент"; web: "веб"; searchWith: "искать в"; openIn: "открывать в"; defaultBrowser: "браузер по умолчанию"; pickBrowser: "выбрать браузер"
     }
     ja {
       personal: "個人用"; work: "仕事用"; apps: "アプリ"; linux: "linux"; shortcuts: "ショートカット"; android: "android"
@@ -81,6 +89,7 @@ panel "app drawer" {
       settings: "設定"; turnOn: "オンにする"; pause: "一時停止"; installing: "インストール中…"; installLinux: "linux をインストール"
       open: "開く"; ask: "聞く"; askInstallLinux: "エージェントに聞く · linux をインストール"; askInstallAgent: "エージェントに聞く · まずインストール"
       askAgent: (bin, text) => "${bin} に聞く：${text}"
+      agent: "エージェント"; web: "ウェブ"; searchWith: "検索エンジン"; openIn: "開く方法"; defaultBrowser: "デフォルトのブラウザ"; pickBrowser: "ブラウザを選択"
     }
     uk {
       personal: "особисті"; work: "робочі"; apps: "додатки"; linux: "linux"; shortcuts: "ярлики"; android: "android"
@@ -89,6 +98,7 @@ panel "app drawer" {
       settings: "налаштування"; turnOn: "увімкнути"; pause: "призупинити"; installing: "встановлення…"; installLinux: "встановити linux"
       open: "відкрити"; ask: "запитати"; askInstallLinux: "запитати агента · встановити linux"; askInstallAgent: "запитати агента · встановити агента"
       askAgent: (bin, text) => "запитати ${bin}: ${text}"
+      agent: "агент"; web: "веб"; searchWith: "шукати в"; openIn: "відкривати в"; defaultBrowser: "браузер за умовчанням"; pickBrowser: "вибрати браузер"
     }
     fr {
       personal: "perso"; work: "pro"; apps: "applis"; linux: "linux"; shortcuts: "raccourcis"; android: "android"
@@ -97,6 +107,7 @@ panel "app drawer" {
       settings: "paramètres"; turnOn: "activer"; pause: "mettre en pause"; installing: "installation…"; installLinux: "installer linux"
       open: "ouvrir"; ask: "demander"; askInstallLinux: "demander à un agent · installer linux"; askInstallAgent: "demander à un agent · en installer un"
       askAgent: (bin, text) => "demander à ${bin} : ${text}"
+      agent: "agent"; web: "web"; searchWith: "chercher avec"; openIn: "ouvrir dans"; defaultBrowser: "navigateur par défaut"; pickBrowser: "choisir un navigateur"
     }
     tr {
       personal: "kişisel"; work: "iş"; apps: "uygulamalar"; linux: "linux"; shortcuts: "kısayollar"; android: "android"
@@ -106,6 +117,7 @@ panel "app drawer" {
       open: "aç"; ask: "sor"; askInstallLinux: "bir ajana sor · linux’u yükle"; askInstallAgent: "bir ajana sor · önce ajan yükle"
       // Not "${bin}’a sor": the suffix follows the name's vowels.
       askAgent: (bin, text) => "${bin} ile sor: ${text}"
+      agent: "ajan"; web: "web"; searchWith: "arama motoru"; openIn: "şurada aç"; defaultBrowser: "varsayılan tarayıcı"; pickBrowser: "tarayıcı seç"
     }
     it {
       personal: "personali"; work: "lavoro"; apps: "app"; linux: "linux"; shortcuts: "scorciatoie"; android: "android"
@@ -114,6 +126,7 @@ panel "app drawer" {
       settings: "impostazioni"; turnOn: "attiva"; pause: "metti in pausa"; installing: "installazione…"; installLinux: "installa linux"
       open: "apri"; ask: "chiedi"; askInstallLinux: "chiedi a un agente · installa linux"; askInstallAgent: "chiedi a un agente · installane uno"
       askAgent: (bin, text) => "chiedi a ${bin}: ${text}"
+      agent: "agente"; web: "web"; searchWith: "cerca con"; openIn: "apri in"; defaultBrowser: "browser predefinito"; pickBrowser: "scegli un browser"
     }
     vi {
       personal: "cá nhân"; work: "công việc"; apps: "ứng dụng"; linux: "linux"; shortcuts: "lối tắt"; android: "android"
@@ -122,6 +135,7 @@ panel "app drawer" {
       settings: "cài đặt"; turnOn: "bật"; pause: "tạm dừng"; installing: "đang cài đặt…"; installLinux: "cài đặt linux"
       open: "mở"; ask: "hỏi"; askInstallLinux: "hỏi tác nhân · cài đặt linux"; askInstallAgent: "hỏi tác nhân · cài một tác nhân"
       askAgent: (bin, text) => "hỏi ${bin}: ${text}"
+      agent: "tác nhân"; web: "web"; searchWith: "tìm bằng"; openIn: "mở bằng"; defaultBrowser: "trình duyệt mặc định"; pickBrowser: "chọn trình duyệt"
     }
     ar {
       personal: "شخصي"; work: "العمل"; apps: "التطبيقات"; linux: "linux"; shortcuts: "الاختصارات"; android: "android"
@@ -130,6 +144,7 @@ panel "app drawer" {
       settings: "الإعدادات"; turnOn: "تفعيل"; pause: "إيقاف مؤقت"; installing: "جارٍ التثبيت…"; installLinux: "تثبيت linux"
       open: "فتح"; ask: "اسأل"; askInstallLinux: "اسأل وكيلا · ثبّت linux"; askInstallAgent: "اسأل وكيلا · ثبّت واحدا"
       askAgent: (bin, text) => "اسأل ${bin}: ${text}"
+      agent: "وكيل"; web: "الويب"; searchWith: "البحث باستخدام"; openIn: "الفتح في"; defaultBrowser: "المتصفح الافتراضي"; pickBrowser: "اختيار متصفح"
     }
     fa {
       personal: "شخصی"; work: "کاری"; apps: "برنامه‌ها"; linux: "linux"; shortcuts: "میان‌برها"; android: "android"
@@ -138,6 +153,7 @@ panel "app drawer" {
       settings: "تنظیمات"; turnOn: "روشن کردن"; pause: "مکث"; installing: "در حال نصب…"; installLinux: "نصب linux"
       open: "باز کردن"; ask: "پرسیدن"; askInstallLinux: "از عامل بپرسید · نصب linux"; askInstallAgent: "از عامل بپرسید · نصب یک عامل"
       askAgent: (bin, text) => "از ${bin} بپرسید: ${text}"
+      agent: "عامل"; web: "وب"; searchWith: "جستجو با"; openIn: "باز کردن در"; defaultBrowser: "مرورگر پیش‌فرض"; pickBrowser: "انتخاب مرورگر"
     }
     ko {
       personal: "개인"; work: "업무"; apps: "앱"; linux: "linux"; shortcuts: "바로가기"; android: "android"
@@ -146,6 +162,7 @@ panel "app drawer" {
       settings: "설정"; turnOn: "사용"; pause: "일시중지"; installing: "설치 중…"; installLinux: "linux 설치"
       open: "열기"; ask: "묻기"; askInstallLinux: "에이전트에게 묻기 · linux 설치"; askInstallAgent: "에이전트에게 묻기 · 에이전트 설치"
       askAgent: (bin, text) => "${bin}에게 묻기: ${text}"
+      agent: "에이전트"; web: "웹"; searchWith: "검색 엔진"; openIn: "여는 방법"; defaultBrowser: "기본 브라우저"; pickBrowser: "브라우저 선택"
     }
     pl {
       personal: "osobiste"; work: "służbowe"; apps: "aplikacje"; linux: "linux"; shortcuts: "skróty"; android: "android"
@@ -154,6 +171,7 @@ panel "app drawer" {
       settings: "ustawienia"; turnOn: "włącz"; pause: "wstrzymaj"; installing: "instalowanie…"; installLinux: "zainstaluj linux"
       open: "otwórz"; ask: "zapytaj"; askInstallLinux: "zapytaj agenta · zainstaluj linux"; askInstallAgent: "zapytaj agenta · zainstaluj go"
       askAgent: (bin, text) => "zapytaj ${bin}: ${text}"
+      agent: "agent"; web: "sieć"; searchWith: "szukaj w"; openIn: "otwieraj w"; defaultBrowser: "domyślna przeglądarka"; pickBrowser: "wybierz przeglądarkę"
     }
     th {
       personal: "ส่วนตัว"; work: "งาน"; apps: "แอป"; linux: "linux"; shortcuts: "ทางลัด"; android: "android"
@@ -162,6 +180,7 @@ panel "app drawer" {
       settings: "การตั้งค่า"; turnOn: "เปิด"; pause: "หยุดชั่วคราว"; installing: "กำลังติดตั้ง…"; installLinux: "ติดตั้ง linux"
       open: "เปิด"; ask: "ถาม"; askInstallLinux: "ถามเอเจนต์ · ติดตั้ง linux"; askInstallAgent: "ถามเอเจนต์ · ติดตั้งเอเจนต์ก่อน"
       askAgent: (bin, text) => "ถาม ${bin}: ${text}"
+      agent: "เอเจนต์"; web: "เว็บ"; searchWith: "ค้นหาด้วย"; openIn: "เปิดใน"; defaultBrowser: "เบราว์เซอร์เริ่มต้น"; pickBrowser: "เลือกเบราว์เซอร์"
     }
     cs {
       personal: "osobní"; work: "pracovní"; apps: "aplikace"; linux: "linux"; shortcuts: "zkratky"; android: "android"
@@ -170,6 +189,7 @@ panel "app drawer" {
       settings: "nastavení"; turnOn: "zapnout"; pause: "pozastavit"; installing: "instaluje se…"; installLinux: "nainstalovat linux"
       open: "otevřít"; ask: "zeptat se"; askInstallLinux: "zeptat se agenta · nainstalovat linux"; askInstallAgent: "zeptat se agenta · nainstalovat ho"
       askAgent: (bin, text) => "zeptat se ${bin}: ${text}"
+      agent: "agent"; web: "web"; searchWith: "hledat pomocí"; openIn: "otevřít v"; defaultBrowser: "výchozí prohlížeč"; pickBrowser: "vybrat prohlížeč"
     }
     hu {
       personal: "személyes"; work: "munkahelyi"; apps: "appok"; linux: "linux"; shortcuts: "parancsikonok"; android: "android"
@@ -178,6 +198,7 @@ panel "app drawer" {
       settings: "beállítások"; turnOn: "bekapcsolás"; pause: "szüneteltetés"; installing: "telepítés…"; installLinux: "a linux telepítése"
       open: "megnyitás"; ask: "kérdezés"; askInstallLinux: "ügynök kérdezése · a linux telepítése"; askInstallAgent: "ügynök kérdezése · telepítsen egyet"
       askAgent: (bin, text) => "${bin} kérdezése: ${text}"
+      agent: "ügynök"; web: "web"; searchWith: "keresőmotor"; openIn: "megnyitás itt"; defaultBrowser: "alapértelmezett böngésző"; pickBrowser: "böngésző kiválasztása"
     }
     ro {
       personal: "personal"; work: "serviciu"; apps: "aplicații"; linux: "linux"; shortcuts: "comenzi rapide"; android: "android"
@@ -186,6 +207,7 @@ panel "app drawer" {
       settings: "setări"; turnOn: "activează"; pause: "întrerupe"; installing: "se instalează…"; installLinux: "instalează linux"
       open: "deschide"; ask: "întreabă"; askInstallLinux: "întreabă un agent · instalează linux"; askInstallAgent: "întreabă un agent · instalează unul"
       askAgent: (bin, text) => "întreabă ${bin}: ${text}"
+      agent: "agent"; web: "web"; searchWith: "caută cu"; openIn: "deschide în"; defaultBrowser: "browserul implicit"; pickBrowser: "alege un browser"
     }
     nl {
       personal: "privé"; work: "werk"; apps: "apps"; linux: "linux"; shortcuts: "snelkoppelingen"; android: "android"
@@ -194,6 +216,7 @@ panel "app drawer" {
       settings: "instellingen"; turnOn: "aanzetten"; pause: "onderbreken"; installing: "installeren…"; installLinux: "linux installeren"
       open: "openen"; ask: "vragen"; askInstallLinux: "vraag een agent · installeer linux"; askInstallAgent: "vraag een agent · installeer er een"
       askAgent: (bin, text) => "vraag ${bin}: ${text}"
+      agent: "agent"; web: "web"; searchWith: "zoeken met"; openIn: "openen in"; defaultBrowser: "standaardbrowser"; pickBrowser: "browser kiezen"
     }
     sv {
       personal: "privat"; work: "jobb"; apps: "appar"; linux: "linux"; shortcuts: "genvägar"; android: "android"
@@ -202,6 +225,7 @@ panel "app drawer" {
       settings: "inställningar"; turnOn: "slå på"; pause: "pausa"; installing: "installerar…"; installLinux: "installera linux"
       open: "öppna"; ask: "fråga"; askInstallLinux: "fråga en agent · installera linux"; askInstallAgent: "fråga en agent · installera en"
       askAgent: (bin, text) => "fråga ${bin}: ${text}"
+      agent: "agent"; web: "webb"; searchWith: "sök med"; openIn: "öppna i"; defaultBrowser: "standardwebbläsare"; pickBrowser: "välj webbläsare"
     }
     el {
       personal: "προσωπικές"; work: "εργασία"; apps: "εφαρμογές"; linux: "linux"; shortcuts: "συντομεύσεις"; android: "android"
@@ -210,6 +234,7 @@ panel "app drawer" {
       settings: "ρυθμίσεις"; turnOn: "ενεργοποίηση"; pause: "παύση"; installing: "εγκατάσταση…"; installLinux: "εγκατάσταση linux"
       open: "άνοιγμα"; ask: "ερώτηση"; askInstallLinux: "ρώτα έναν πράκτορα · εγκατάσταση linux"; askInstallAgent: "ρώτα έναν πράκτορα · εγκατάστησε έναν"
       askAgent: (bin, text) => "ρώτα ${bin}: ${text}"
+      agent: "πράκτορας"; web: "ιστός"; searchWith: "αναζήτηση με"; openIn: "άνοιγμα σε"; defaultBrowser: "προεπιλεγμένος περιηγητής"; pickBrowser: "επιλογή περιηγητή"
     }
     da {
       personal: "personligt"; work: "arbejde"; apps: "apps"; linux: "linux"; shortcuts: "genveje"; android: "android"
@@ -218,6 +243,7 @@ panel "app drawer" {
       settings: "indstillinger"; turnOn: "slå til"; pause: "sæt på pause"; installing: "installerer…"; installLinux: "installer linux"
       open: "åbn"; ask: "spørg"; askInstallLinux: "spørg en agent · installer linux"; askInstallAgent: "spørg en agent · installer en"
       askAgent: (bin, text) => "spørg ${bin}: ${text}"
+      agent: "agent"; web: "nettet"; searchWith: "søg med"; openIn: "åbn i"; defaultBrowser: "standardbrowser"; pickBrowser: "vælg browser"
     }
     fi {
       personal: "omat"; work: "työ"; apps: "sovellukset"; linux: "linux"; shortcuts: "pikakuvakkeet"; android: "android"
@@ -226,6 +252,7 @@ panel "app drawer" {
       settings: "asetukset"; turnOn: "laita päälle"; pause: "keskeytä"; installing: "asennetaan…"; installLinux: "asenna linux"
       open: "avaa"; ask: "kysy"; askInstallLinux: "kysy agentilta · asenna linux"; askInstallAgent: "kysy agentilta · asenna agentti"
       askAgent: (bin, text) => "kysy agentilta ${bin}: ${text}"
+      agent: "agentti"; web: "verkko"; searchWith: "hakukone"; openIn: "avaa selaimessa"; defaultBrowser: "oletusselain"; pickBrowser: "valitse selain"
     }
     nb {
       personal: "personlig"; work: "jobb"; apps: "apper"; linux: "linux"; shortcuts: "snarveier"; android: "android"
@@ -234,6 +261,7 @@ panel "app drawer" {
       settings: "innstillinger"; turnOn: "slå på"; pause: "sett på pause"; installing: "installerer…"; installLinux: "installer linux"
       open: "åpne"; ask: "spør"; askInstallLinux: "spør en agent · installer linux"; askInstallAgent: "spør en agent · installer en"
       askAgent: (bin, text) => "spør ${bin}: ${text}"
+      agent: "agent"; web: "nettet"; searchWith: "søk med"; openIn: "åpne i"; defaultBrowser: "standardnettleser"; pickBrowser: "velg nettleser"
     }
     sk {
       personal: "osobné"; work: "pracovné"; apps: "aplikácie"; linux: "linux"; shortcuts: "skratky"; android: "android"
@@ -242,6 +270,7 @@ panel "app drawer" {
       settings: "nastavenia"; turnOn: "zapnúť"; pause: "pozastaviť"; installing: "inštaluje sa…"; installLinux: "nainštalovať linux"
       open: "otvoriť"; ask: "opýtať sa"; askInstallLinux: "opýtať sa agenta · nainštalovať linux"; askInstallAgent: "opýtať sa agenta · nainštalovať ho"
       askAgent: (bin, text) => "opýtať sa ${bin}: ${text}"
+      agent: "agent"; web: "web"; searchWith: "hľadať cez"; openIn: "otvoriť v"; defaultBrowser: "predvolený prehliadač"; pickBrowser: "vybrať prehliadač"
     }
   }
   source d = android.drawer
@@ -253,6 +282,12 @@ panel "app drawer" {
   state tab = "personal"
   // The result picked with the arrow or Tab keys, -1 for the ask row; null follows the ranking.
   state pick = null
+  // What the row above the bar does with what's typed: ask the agent, or search the web with this engine, in the
+  // default browser or in one picked from Android's share sheet.
+  state web = false persist
+  state engine = "duckduckgo" persist
+  state direct = false persist
+  state webMenu = false
 
   // As the launcher's drawer fits them: a column for every 76 dp.
   let cols = max(1, floor(((screenWidth ?? 400) - 24) / 76))
@@ -283,6 +318,16 @@ panel "app drawer" {
   // What Enter acts on: a result by its place in hits, or -1 for the ask row.
   let chosen = pick ?? (opens ? 0 : -1)
   let agent = ag.default
+  // The search engines on offer: add your own with the address its searches start with.
+  let engines = [
+      {name: "duckduckgo", search: "https://duckduckgo.com/?q="},
+      {name: "google", search: "https://www.google.com/search?q="},
+      {name: "brave search", search: "https://search.brave.com/search?q="},
+      {name: "bing", search: "https://www.bing.com/search?q="},
+      {name: "startpage", search: "https://www.startpage.com/sp/search?query="}
+    ]
+  let searchEngine = engines.find(e => e.name == engine) ?? engines[0]
+  let searchUrl = searchEngine.search + enc(typed)
   // With a keyboard: Up and Tab move the pick away from the bar, Down and Shift+Tab back; the ask row sits lowest.
   onKey: {
     if searching {
@@ -291,17 +336,19 @@ panel "app drawer" {
   }
 
   // Typing starts the pick over, at the best match.
-  on typed { pick = null }
+  on typed { pick = null; webMenu = false }
 
   // How much the drawer covers home: near-opaque, as home's widgets showing through make the icons hard to read.
   opacity: 0.97
   // keyboard: false (with owl: 15 in meta) leaves the keyboard down as the drawer opens, until the bar is tapped.
-  enter: searching ? (chosen >= 0 ? "▸ " + str.open : "⏎ " + str.ask) : ""
+  enter: searching ? (chosen >= 0 ? "▸ " + str.open : "⏎ " + (web ? str.web : str.ask)) : ""
   // An empty bar's Enter does nothing, as on home.
   onSubmit: {
     if searching {
       if chosen >= 0 {
         open(hits[chosen].key)
+      } else if web {
+        if direct { url(searchUrl) } else { share(searchUrl) }
       } else if !linux {
         launcher("linux")
       } else {
@@ -423,6 +470,20 @@ panel "app drawer" {
     }
   }
 
+  // A choice in the web search's menu.
+  component Choice(name, on) {
+    Row {
+      fill: width
+      align: center
+      gap: 10
+      padding: [12, 10]
+      radius: 12 * corners
+      background: on ? surface : transparent
+      Text { text: name; fontSize: 15; weight: 1; maxLines: 1; color: on ? foreground : muted }
+      Text { text: "•"; visible: on; color: accent }
+    }
+  }
+
   Column {
     gap: 0
     padding: [12, 0]
@@ -497,7 +558,7 @@ panel "app drawer" {
         }
       }
     }
-    // The one line above the bar that sends what's typed to the agent; outlined when that's what Enter does.
+    // The one line above the bar that sends what's typed to the agent or the web; outlined when that's what Enter does.
     Row {
       visible: searching
       fill: width
@@ -507,7 +568,9 @@ panel "app drawer" {
       borderColor: accent
       radius: 16 * corners
       onTap: {
-        if !linux {
+        if web {
+          if direct { url(searchUrl) } else { share(searchUrl) }
+        } else if !linux {
           launcher("linux")
         } else if agent == null {
           launcher("agents")
@@ -517,10 +580,43 @@ panel "app drawer" {
       }
       if pixelIcons { Image { src: "pixel:enter"; size: 18; tint: chosen == -1 ? accent : muted } } else { Text { text: "⏎"; color: chosen == -1 ? accent : muted } }
       Text {
-        text: !linux ? str.askInstallLinux : agent == null ? str.askInstallAgent : str.askAgent(agent.bin, typed)
+        text: web ? searchEngine.name + ": " + typed : !linux ? str.askInstallLinux : agent == null ? str.askInstallAgent : str.askAgent(agent.bin, typed)
         color: chosen == -1 ? foreground : muted
         maxLines: 1
         weight: 1
+      }
+      // What this row can do. Tapping one also picks the row, so Enter does it.
+      for m in [{name: str.agent, web: false}, {name: str.web, web: true}] {
+        Text {
+          text: web == m.web ? m.name : "[" + m.name + "]"
+          color: web == m.web ? foreground : accent
+          background: web == m.web ? surface : transparent
+          radius: 14 * corners
+          padding: [10, 8]
+          maxLines: 1
+          onTap: { haptic(); web = m.web; pick = -1 }
+        }
+      }
+      Row {
+        visible: web
+        padding: [10, 8]
+        onTap: { haptic(); webMenu = true }
+        Text { text: "≡"; color: accent }
+        Popup {
+          visible: webMenu
+          position: above
+          onDismiss: webMenu = false
+          width: 240
+          gap: 0
+          Text { text: str.searchWith; color: muted; padding: [12, 12, 12, 4] }
+          for e in engines key e.name {
+            Box { fill: width; onTap: engine = e.name; Choice { name: e.name; on: searchEngine.name == e.name } }
+          }
+          Spacer { height: 1; fill: width; background: border }
+          Text { text: str.openIn; color: muted; padding: [12, 12, 12, 4] }
+          Box { fill: width; onTap: direct = true; Choice { name: str.defaultBrowser; on: direct } }
+          Box { fill: width; onTap: direct = false; Choice { name: str.pickBrowser; on: !direct } }
+        }
       }
     }
   }
