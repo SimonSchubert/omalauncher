@@ -162,7 +162,7 @@
 51 app/src/main/kotlin/dev/omalauncher/voice/Speech.kt
 3 app/src/main/kotlin/dev/omalauncher/voice/Steps.kt
 3 app/src/main/kotlin/dev/omalauncher/voice/SupertonicModel.kt
-27 app/src/main/kotlin/dev/omalauncher/voice/VoiceSession.kt
+26 app/src/main/kotlin/dev/omalauncher/voice/VoiceSession.kt
 27 app/src/main/kotlin/dev/omalauncher/voice/YesNo.kt
 5 app/src/main/kotlin/dev/omalauncher/wayland/BufferDamage.kt
 11 app/src/main/kotlin/dev/omalauncher/wayland/Client.kt
