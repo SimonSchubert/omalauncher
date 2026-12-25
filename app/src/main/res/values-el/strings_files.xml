@@ -80,4 +80,8 @@
     <string name="prompt_enter_ask">⏎ ερώτηση</string>
     <string name="prompt_agent">πράκτορας</string>
     <string name="prompt_manage_agents">"  διαχείριση πρακτόρων…"</string>
+    <string name="editor_changed">άλλαξε: %1$s</string>
+    <string name="editor_changed_message">Κάτι άλλο άλλαξε το αρχείο αφού το άνοιξες. Με την αντικατάσταση χάνονται εκείνες οι αλλαγές, με την επαναφόρτωση οι δικές σου.</string>
+    <string name="editor_overwrite">αντικατάσταση</string>
+    <string name="editor_reload">επαναφόρτωση</string>
 </resources>

@@ -80,4 +80,8 @@
     <string name="prompt_enter_ask">⏎ kérdezés</string>
     <string name="prompt_agent">ügynök</string>
     <string name="prompt_manage_agents">"  ügynökök kezelése…"</string>
+    <string name="editor_changed">megváltozott: %1$s</string>
+    <string name="editor_changed_message">Valami más módosította a fájlt, miután megnyitottad. Felülíráskor azok a módosítások vesznek el, újratöltéskor a tieid.</string>
+    <string name="editor_overwrite">felülírás</string>
+    <string name="editor_reload">újratöltés</string>
 </resources>

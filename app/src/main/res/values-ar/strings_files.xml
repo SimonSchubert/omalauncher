@@ -118,4 +118,8 @@
     <!-- The leading spaces line it up with the agents above it. -->
     <string name="prompt_manage_agents">"  إدارة الوكلاء…"</string>
 
+    <string name="editor_changed">تغيّر ⁨%1$s⁩</string>
+    <string name="editor_changed_message">غيّر برنامج آخر هذا الملف بعد فتحه. الكتابة فوقه تمحو تلك التغييرات، وإعادة تحميله تتجاهل تغييراتك.</string>
+    <string name="editor_overwrite">الكتابة فوقه</string>
+    <string name="editor_reload">إعادة تحميل</string>
 </resources>

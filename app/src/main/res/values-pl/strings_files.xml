@@ -114,4 +114,8 @@
     <!-- The leading spaces line it up with the agents above it. -->
     <string name="prompt_manage_agents">"  zarządzaj agentami…"</string>
 
+    <string name="editor_changed">zmieniono plik %1$s</string>
+    <string name="editor_changed_message">Inny program zmienił ten plik po jego otwarciu. Nadpisanie usunie tamte zmiany, a ponowne wczytanie – twoje.</string>
+    <string name="editor_overwrite">nadpisz</string>
+    <string name="editor_reload">wczytaj ponownie</string>
 </resources>

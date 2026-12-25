@@ -81,4 +81,8 @@
     <string name="prompt_agent">AI 代理</string>
     <string name="prompt_manage_agents">"  管理 AI 代理…"</string>
 
+    <string name="editor_changed">%1$s 已有變更</string>
+    <string name="editor_changed_message">你開啟這個檔案後，它被其他程式改過。覆寫會失去那些變更，重新載入則會放棄你的變更。</string>
+    <string name="editor_overwrite">覆寫</string>
+    <string name="editor_reload">重新載入</string>
 </resources>

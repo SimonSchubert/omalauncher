@@ -87,4 +87,8 @@
     <string name="prompt_agent">агент</string>
     <string name="prompt_manage_agents">"  керування агентами…"</string>
 
+    <string name="editor_changed">файл %1$s змінився</string>
+    <string name="editor_changed_message">Інша програма змінила цей файл після того, як ви його відкрили. Якщо перезаписати, зникнуть її зміни, якщо завантажити знову — ваші.</string>
+    <string name="editor_overwrite">перезаписати</string>
+    <string name="editor_reload">завантажити знову</string>
 </resources>
