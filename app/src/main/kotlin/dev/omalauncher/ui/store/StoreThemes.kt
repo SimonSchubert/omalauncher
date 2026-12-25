@@ -1,4 +1,4 @@
-package dev.omalauncher.ui.settings
+package dev.omalauncher.ui.store
 
 import dev.omalauncher.ui.LocalPanelScrollEnd
 import android.text.format.Formatter
@@ -8,6 +8,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -18,13 +19,13 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
+import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
-import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
@@ -55,7 +56,6 @@ import dev.omalauncher.theme.CatalogTheme
 import dev.omalauncher.theme.OmarchyTheme
 import dev.omalauncher.theme.ThemeCatalog
 import dev.omalauncher.theme.ThemeDirs
-import dev.omalauncher.theme.ThemeError
 import dev.omalauncher.theme.ThemeInstall
 import dev.omalauncher.theme.ThemeSort
 import dev.omalauncher.theme.ThemeStore
@@ -66,6 +66,8 @@ import dev.omalauncher.ui.LocalPanelBack
 import dev.omalauncher.ui.Mono
 import dev.omalauncher.ui.OverlayPanel
 import dev.omalauncher.theme.Palette
+import dev.omalauncher.ui.PanelGap
+import dev.omalauncher.ui.PanelPadding
 import dev.omalauncher.ui.RefreshButton
 import dev.omalauncher.ui.TextSize
 import dev.omalauncher.ui.ZoomableImage
@@ -74,27 +76,31 @@ import dev.omalauncher.graphics.Thumbnails
 import dev.omalauncher.ui.frame
 import dev.omalauncher.theme.hexColor
 import dev.omalauncher.ui.home.SearchField
+import dev.omalauncher.ui.settings.InstallStatus
+import dev.omalauncher.ui.settings.RescanThemes
+import dev.omalauncher.ui.settings.text
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 
-/** The community themes on themes.omarchy.org. */
+internal class ThemeFilter {
+    var query by mutableStateOf("")
+    var sort by mutableStateOf(ThemeSort.LISTED)
+    val grid = LazyGridState()
+}
+
 @Composable
-fun ThemeCatalogScreen(
+internal fun ThemeShelf(
     store: ThemeStore,
+    filter: ThemeFilter,
+    scope: CoroutineScope,
+    switch: @Composable () -> Unit,
     onDismiss: () -> Unit,
 ) {
     val catalog = store.catalog
-    val scope = rememberCoroutineScope()
-    val context = LocalContext.current
-    val keyboard = LocalSoftwareKeyboardController.current
-    var query by remember { mutableStateOf("") }
-    var sort by remember { mutableStateOf(ThemeSort.LISTED) }
-    var viewing by remember { mutableStateOf<CatalogTheme?>(null) }
-    val grid = rememberLazyGridState()
-    BackHandler(onBack = onDismiss)
-    BackHandler(enabled = viewing != null) { viewing = null }
+    var open by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(catalog) { catalog.refresh() }
     RescanThemes(store)
     val installedFrom by produceState(emptyMap<String, String>(), store.themes) {
@@ -103,71 +109,115 @@ fun ThemeCatalogScreen(
                 store.themes.mapNotNull { t -> ThemeDirs.sourceOf(t)?.let { it.label.lowercase() to t.name } }.toMap()
             }
     }
-    OverlayPanel(
-        stringResource(R.string.store_theme_title),
-        onDismiss,
-        onBack = if (viewing != null) ({ viewing = null }) else LocalPanelBack.current,
-        scrollsUnderBars = viewing == null,
-        actions = {
-            if (viewing == null) RefreshButton(catalog.loading) { scope.launch { catalog.refresh() } }
-        },
-    ) {
-        viewing?.let { theme ->
-            val installedAs = installedFrom[theme.repo.label.lowercase()]
-            ThemePreview(
-                store,
-                theme,
-                catalogStatus(store, theme, installedAs),
-                installed = installedAs?.let { n -> store.themes.firstOrNull { it.name == n } },
-                onInstall = {
-                    store.clearInstallError()
-                    scope.launch { store.install(theme.repo.url) }
-                },
-            )
-            return@OverlayPanel
-        }
-        val q = query.trim().lowercase()
-        val matched = catalog.entries.filter { q.isEmpty() || q in it.title.lowercase() || q in it.repo.label.lowercase() }
-        val shown = sortThemes(matched, sort)
-        SearchField(query, { query = it }, onGo = { keyboard?.hide() }, placeholder = pluralStringResource(R.plurals.store_theme_search, catalog.entries.size, catalog.entries.size))
-        Spacer(Modifier.height(8.dp))
-        LazyVerticalGrid(
-            columns = GridCells.Adaptive(150.dp),
-            modifier = Modifier.fillMaxSize(),
-            state = grid,
-            contentPadding = LocalPanelScrollEnd.current,
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+    val q = filter.query.trim().lowercase()
+    val matched = catalog.entries.filter { q.isEmpty() || q in it.title.lowercase() || q in it.repo.label.lowercase() }
+    val shown = sortThemes(matched, filter.sort)
+    val detail = open?.let { key -> catalog.entries.firstOrNull { it.key == key } }
+    val back = { open = null }
+    BoxWithConstraints {
+        val wide = maxWidth - (PanelGap + PanelPadding) * 2 >= WideStore
+        val alone = detail != null && !wide
+        OverlayPanel(
+            stringResource(R.string.store_theme_title),
+            onDismiss,
+            onBack = if (alone) back else LocalPanelBack.current,
+            scrollsUnderBars = !alone,
+            actions = {
+                if (!alone) RefreshButton(catalog.loading) { scope.launch { catalog.refresh() } }
+            },
         ) {
-            item(key = "header", span = { GridItemSpan(maxLineSpan) }) {
-                Column {
-                    BasicText(
-                        stringResource(R.string.store_theme_header),
-                        Modifier.clickable { context.openUrl(ThemeCatalog.PAGE) },
-                        style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small),
-                    )
-                    BasicText(stringResource(R.string.store_theme_sort), style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small))
-                    LazyRow(Modifier.fillMaxWidth().padding(vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        items(ThemeSort.entries.toList(), key = { it.name }) { option ->
-                            SortChip(option.label(), option == sort) { sort = option }
-                        }
-                    }
-                    InstallStatus(store)
-                    when {
-                        catalog.loading && catalog.entries.isEmpty() -> BasicText(stringResource(R.string.store_loading), style = Mono.copy(color = Palette.muted))
-                        catalog.error != null && catalog.entries.isEmpty() -> BasicText(catalog.error?.let { stringResource(R.string.store_theme_catalog_failed, it.text()) }.orEmpty(), style = Mono.copy(color = Palette.red))
-                        catalog.entries.isNotEmpty() && shown.isEmpty() -> BasicText(stringResource(R.string.store_no_match, query.trim()), style = Mono.copy(color = Palette.muted))
+            BoxWithConstraints {
+                val paneWidth = storePaneWidth(maxWidth)
+                val picked = if (wide) detail ?: shown.firstOrNull() else detail
+                val preview = @Composable { theme: CatalogTheme, modifier: Modifier ->
+                    val installedAs = installedFrom[theme.key]
+                    Column(modifier) {
+                        ThemePreview(
+                            store,
+                            theme,
+                            catalogStatus(store, theme, installedAs),
+                            installed = installedAs?.let { n -> store.themes.firstOrNull { it.name == n } },
+                            onInstall = {
+                                open = theme.key
+                                store.clearInstallError()
+                                scope.launch { store.install(theme.repo.url) }
+                            },
+                        )
                     }
                 }
+                val list = @Composable { modifier: Modifier ->
+                    Column(modifier) {
+                        switch()
+                        ThemeList(store, filter, shown, installedFrom, selected = if (wide) picked?.key else null) { open = it.key }
+                    }
+                }
+                when {
+                    wide ->
+                        Row {
+                            list(Modifier.weight(1f))
+                            Box(Modifier.padding(horizontal = 12.dp).width(1.dp).fillMaxHeight().background(Palette.border))
+                            val pane = Modifier.width(paneWidth).fillMaxHeight().padding(LocalPanelScrollEnd.current)
+                            if (picked != null) preview(picked, pane) else Box(pane)
+                        }
+                    detail != null -> {
+                        BackHandler(onBack = back)
+                        preview(detail, Modifier)
+                    }
+                    else -> list(Modifier)
+                }
             }
-            items(shown, key = { it.repo.label.lowercase() }) { theme ->
-                val installedAs = installedFrom[theme.repo.label.lowercase()]
-                CatalogCard(
-                    store,
-                    theme,
-                    status = catalogStatus(store, theme, installedAs),
-                ) { viewing = theme }
+        }
+    }
+}
+
+private val CatalogTheme.key get() = repo.label.lowercase()
+
+@Composable
+private fun ThemeList(
+    store: ThemeStore,
+    filter: ThemeFilter,
+    shown: List<CatalogTheme>,
+    installedFrom: Map<String, String>,
+    selected: String?,
+    onOpen: (CatalogTheme) -> Unit,
+) {
+    val catalog = store.catalog
+    val context = LocalContext.current
+    val keyboard = LocalSoftwareKeyboardController.current
+    val total = catalog.entries.size
+    SearchField(filter.query, { filter.query = it }, onGo = { keyboard?.hide() }, placeholder = pluralStringResource(R.plurals.store_theme_search, total, total))
+    Spacer(Modifier.height(8.dp))
+    LazyVerticalGrid(
+        columns = GridCells.Adaptive(150.dp),
+        modifier = Modifier.fillMaxSize(),
+        state = filter.grid,
+        contentPadding = LocalPanelScrollEnd.current,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        item(key = "header", span = { GridItemSpan(maxLineSpan) }) {
+            Column {
+                BasicText(
+                    stringResource(R.string.store_theme_header),
+                    Modifier.clickable { context.openUrl(ThemeCatalog.PAGE) },
+                    style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small),
+                )
+                BasicText(stringResource(R.string.store_theme_sort), style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small))
+                LazyRow(Modifier.fillMaxWidth().padding(vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    items(ThemeSort.entries.toList(), key = { it.name }) { option ->
+                        SortChip(option.label(), option == filter.sort) { filter.sort = option }
+                    }
+                }
+                InstallStatus(store)
+                when {
+                    catalog.loading && catalog.entries.isEmpty() -> BasicText(stringResource(R.string.store_loading), style = Mono.copy(color = Palette.muted))
+                    catalog.error != null && catalog.entries.isEmpty() -> BasicText(catalog.error?.let { stringResource(R.string.store_theme_catalog_failed, it.text()) }.orEmpty(), style = Mono.copy(color = Palette.red))
+                    catalog.entries.isNotEmpty() && shown.isEmpty() -> BasicText(stringResource(R.string.store_no_match, filter.query.trim()), style = Mono.copy(color = Palette.muted))
+                }
             }
+        }
+        items(shown, key = { it.key }) { theme ->
+            CatalogCard(store, theme, catalogStatus(store, theme, installedFrom[theme.key]), selected = theme.key == selected) { onOpen(theme) }
         }
     }
 }
@@ -335,6 +385,7 @@ private fun CatalogCard(
     store: ThemeStore,
     theme: CatalogTheme,
     status: Pair<String, Color>,
+    selected: Boolean,
     onClick: () -> Unit,
 ) {
     val image by produceState(Thumbnails.cached(theme.thumb, 400), theme.thumb) {
@@ -344,7 +395,7 @@ private fun CatalogCard(
     Column(
         Modifier
             .fillMaxWidth()
-            .frame(1.dp, Palette.border, radius = 12.dp)
+            .frame(1.dp, if (selected) Palette.accent else Palette.border, radius = 12.dp)
             .clickable(onClick = onClick)
             .padding(6.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp),
@@ -362,21 +413,4 @@ private fun CatalogCard(
         BasicText(theme.title, style = Mono.copy(fontSize = TextSize.Body), maxLines = 1, overflow = TextOverflow.Ellipsis)
         BasicText(status.first, style = Mono.copy(color = status.second, fontSize = TextSize.Small), maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
-}
-
-@Composable
-internal fun InstallStatus(store: ThemeStore) {
-    when (val state = store.installing) {
-        is ThemeInstall.Running -> BasicText(stringResource(R.string.store_theme_installing, state.name, state.megabytes), style = Mono.copy(color = Palette.accent))
-        is ThemeInstall.Failed -> BasicText(stringResource(R.string.store_install_failed, state.error.text()), Modifier.clickable { store.clearInstallError() }, style = Mono.copy(color = Palette.red))
-        ThemeInstall.Idle -> {}
-    }
-}
-
-@Composable
-private fun ThemeError.text() = reason?.let { if (detail.isEmpty()) stringResource(it) else stringResource(it, detail) } ?: detail
-
-@Composable
-internal fun RescanThemes(store: ThemeStore) {
-    LaunchedEffect(store) { if (store.loaded) store.rescan() }
 }

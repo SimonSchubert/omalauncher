@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- The store of widgets (full-screen ones too) and apps (ui/StoreScreen.kt), sharing a widget (ui/ShareWidgetScreen.kt), a widget shared
      with you (ui/SharedWidgetScreen.kt), adding an app's shortcut (ui/PinShortcutDialog.kt) and the community themes
-     (ui/ThemeCatalogScreen.kt). -->
+     (ui/store/StoreThemes.kt). -->
 <resources>
     <!-- The store's two titles, the widgets' and the apps'; a button in the header switches between them. -->
     <string name="store_widgets_title">widget store</string>
@@ -283,4 +283,6 @@
     <string name="store_panel_will_open">opens with %1$s</string>
     <!-- On an animated wallpaper\'s store page, only on phones with Android 12 or older. A shader is a small program that draws on the graphics chip. -->
     <string name="store_wallpaper_needs_android_13">may show as one plain color here: wallpapers drawn with a shader need Android 13</string>
+    <!-- A short button at the top of the store that opens the community themes, next to widgets, apps, panels and wallpapers. -->
+    <string name="store_chip_themes">themes</string>
 </resources>

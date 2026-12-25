@@ -128,11 +128,11 @@
 3 app/src/main/kotlin/dev/omalauncher/ui/settings/Setup.kt
 2 app/src/main/kotlin/dev/omalauncher/ui/settings/StyleScreen.kt
 1 app/src/main/kotlin/dev/omalauncher/ui/settings/StyleTerminal.kt
-2 app/src/main/kotlin/dev/omalauncher/ui/settings/ThemeCatalogScreen.kt
 13 app/src/main/kotlin/dev/omalauncher/ui/store/ShareWidgetScreen.kt
 1 app/src/main/kotlin/dev/omalauncher/ui/store/SharedWidgetScreen.kt
 4 app/src/main/kotlin/dev/omalauncher/ui/store/StoreList.kt
 3 app/src/main/kotlin/dev/omalauncher/ui/store/StoreRating.kt
+1 app/src/main/kotlin/dev/omalauncher/ui/store/StoreThemes.kt
 14 app/src/main/kotlin/dev/omalauncher/ui/terminal/BoxDrawing.kt
 3 app/src/main/kotlin/dev/omalauncher/ui/terminal/GlyphAtlas.kt
 9 app/src/main/kotlin/dev/omalauncher/ui/terminal/NativeTerminalView.kt

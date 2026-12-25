@@ -201,4 +201,5 @@
     <string name="store_install_all">εγκατάσταση όλων (%1$d)</string>
     <string name="store_panel_will_open">ανοίγει με %1$s</string>
     <string name="store_wallpaper_needs_android_13">εδώ ίσως φαίνεται σαν ένα απλό χρώμα: οι ταπετσαρίες που σχεδιάζονται με shader χρειάζονται Android 13</string>
+    <string name="store_chip_themes">θέματα</string>
 </resources>

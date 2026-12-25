@@ -215,4 +215,5 @@
     <string name="store_install_all">nainštalovať všetko (%1$d)</string>
     <string name="store_panel_will_open">otvára sa gestom: %1$s</string>
     <string name="store_wallpaper_needs_android_13">tu sa môže zobraziť iba ako jedna farba: tapety kreslené shaderom vyžadujú Android 13</string>
+    <string name="store_chip_themes">motívy</string>
 </resources>

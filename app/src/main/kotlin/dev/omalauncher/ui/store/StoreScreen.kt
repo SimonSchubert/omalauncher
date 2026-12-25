@@ -2,6 +2,7 @@ package dev.omalauncher.ui.store
 
 import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -17,6 +18,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -27,12 +29,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import dev.omalauncher.R
 import dev.omalauncher.linux.Agent
 import dev.omalauncher.widgets.StoreMessage
 import dev.omalauncher.widgets.WidgetEngine
 import dev.omalauncher.widgets.lang.OwlKind
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import dev.omalauncher.ui.ImageViewer
 import dev.omalauncher.ui.LocalPanelBack
@@ -49,36 +53,84 @@ import dev.omalauncher.ui.bleed
 import dev.omalauncher.ui.home.Gestures
 import dev.omalauncher.ui.settings.rememberWallpaperChooser
 
+enum class StoreTab(
+    internal val kind: OwlKind?,
+    @StringRes internal val chip: Int,
+) {
+    Widgets(OwlKind.Widget, R.string.store_kind_widgets),
+    Apps(OwlKind.App, R.string.store_kind_apps),
+    Panels(OwlKind.Panel, R.string.store_kind_panels),
+    Wallpapers(OwlKind.Wallpaper, R.string.store_chip_wallpapers),
+    Themes(null, R.string.store_chip_themes),
+}
+
+internal val WideStore = 720.dp
+
+internal fun storePaneWidth(width: Dp) = (width * 0.42f).coerceIn(340.dp, 520.dp)
+
 @Composable
 fun StoreScreen(
     engine: WidgetEngine,
     agents: List<Agent>,
     page: Int,
-    theme: String?,
+    themes: ThemeStore,
+    gestures: Gestures,
     onDismiss: () -> Unit,
-    initialKind: OwlKind = OwlKind.Widget,
-    onOpenApp: (String) -> Unit = {},
-    gestures: Gestures? = null,
-    themes: ThemeStore? = null,
+    onOpenApp: (String) -> Unit,
+    initialTab: StoreTab = StoreTab.Widgets,
+    fullScreen: Boolean = false,
 ) {
-    var kind by remember { mutableStateOf(if (initialKind == OwlKind.Face) OwlKind.Widget else initialKind) }
+    var tab by remember { mutableStateOf(initialTab) }
+    val scope = rememberCoroutineScope()
+    val chooser = rememberWallpaperChooser(themes)
+    val placings = remember { mutableStateOf<List<Placing>>(emptyList()) }
+    var placing by placings
+    val filters =
+        remember {
+            OwlKind.entries.associateWith { StoreFilter() }.also { if (fullScreen) it.getValue(OwlKind.Widget).tab = FULL_SCREEN }
+        }
+    val themeFilter = remember { ThemeFilter() }
+    val switchScroll = rememberScrollState(if (initialTab == StoreTab.Themes) Int.MAX_VALUE else 0)
+    val switch = @Composable { StoreSwitch(tab, switchScroll) { tab = it } }
+    when (val kind = tab.kind) {
+        null -> ThemeShelf(themes, themeFilter, scope, switch, onDismiss)
+        else -> key(kind) { WidgetShelf(engine, agents, page, kind, filters.getValue(kind), themes, gestures, scope, placings, switch, onDismiss, onOpenApp) }
+    }
+    placing.firstOrNull()?.let { p ->
+        val next = { placing = placing.drop(1) }
+        when {
+            p.kind == OwlKind.Panel -> PanelGestureDialog(engine, gestures, p.name, p.file, next)
+            p.kind == OwlKind.Wallpaper -> WallpaperPlaceDialog(engine, themes, chooser, p.name, p.file, next)
+        }
+    }
+}
+
+@Composable
+private fun WidgetShelf(
+    engine: WidgetEngine,
+    agents: List<Agent>,
+    page: Int,
+    kind: OwlKind,
+    filter: StoreFilter,
+    themes: ThemeStore,
+    gestures: Gestures,
+    scope: CoroutineScope,
+    placings: MutableState<List<Placing>>,
+    switch: @Composable () -> Unit,
+    onDismiss: () -> Unit,
+    onOpenApp: (String) -> Unit,
+) {
+    val theme = themes.picked
     val market = engine.market(kind)
     val faces = engine.faceMarket.takeIf { kind == OwlKind.Widget }
     val shelves = listOfNotNull(market, faces)
     val marketRatings = remember(market.entries) { StoreRating.byEntry(market.entries) }
     val faceRatings = remember(faces?.entries) { faces?.let { StoreRating.byEntry(it.entries) }.orEmpty() }
     val ratingsOf = { l: Listed -> (if (l.market === faces) faceRatings else marketRatings)[l.e.id].orEmpty() }
-    val scope = rememberCoroutineScope()
-    val chooser = themes?.let { rememberWallpaperChooser(it) }
     var open by remember { mutableStateOf<Pair<OwlKind, String>?>(null) }
     var message by remember { mutableStateOf<StoreMessage?>(null) }
     var viewing by remember { mutableStateOf<Viewed?>(null) }
-    var placing by remember { mutableStateOf<List<Placing>>(emptyList()) }
-    val filters =
-        remember {
-            OwlKind.entries.associateWith { StoreFilter() }.also { if (initialKind == OwlKind.Face) it.getValue(OwlKind.Widget).tab = FULL_SCREEN }
-        }
-    val filter = filters.getValue(kind)
+    var placing by placings
     val shelf = remember(market, faces, filter) { Shelf(market, faces, filter) }
     LaunchedEffect(kind) { for (m in shelves) launch { m.refresh() } }
     val detail = open?.let { (k, id) -> shelves.firstOrNull { it.kind == k }?.let { m -> m.entries.firstOrNull { it.id == id }?.let { Listed(m, it) } } }
@@ -87,7 +139,7 @@ fun StoreScreen(
         message = null
     }
     BoxWithConstraints {
-        val wide = maxWidth - (PanelGap + PanelPadding) * 2 >= 720.dp
+        val wide = maxWidth - (PanelGap + PanelPadding) * 2 >= WideStore
         val alone = detail?.takeIf { !wide }
         OverlayPanel(
             alone?.e?.name ?: stringResource(storeTitle(kind)),
@@ -101,7 +153,7 @@ fun StoreScreen(
             },
         ) {
             BoxWithConstraints {
-                val paneWidth = (maxWidth * 0.42f).coerceIn(340.dp, 520.dp)
+                val paneWidth = storePaneWidth(maxWidth)
                 val picked = if (wide) detail ?: shelf.first else detail
                 val select = { l: Listed ->
                     open = l.market.kind to l.e.id
@@ -116,7 +168,7 @@ fun StoreScreen(
                     suspend fun installCompanion(c: Listed): StoreMessage? {
                         c.market.install(c.e, page)?.let { return it }
                         val file = c.market.installedVersion(c.e)?.file ?: return null
-                        if (gestures != null && c.isDrawer) gestures.swipeUp = file else if (c.market.kind in PLACED) placing += Placing(c.market.kind, c.e.name, file)
+                        if (c.isDrawer) gestures.swipeUp = file else if (c.market.kind in PLACED) placing += Placing(c.market.kind, c.e.name, file)
                         return null
                     }
                     Detail(
@@ -134,7 +186,7 @@ fun StoreScreen(
                         onPlace = { market.installedVersion(e)?.let { placing = listOf(Placing(market.kind, e.name, it.file)) } },
                         companions = companions,
                         skipped = skipped,
-                        drawerOpens = gestures?.let { swipeUpText(engine, it) },
+                        drawerOpens = swipeUpText(engine, gestures),
                         onSkip = { c -> skipped = if (c.key in skipped) skipped - c.key else skipped + c.key },
                         onInstallCompanion = { c ->
                             pick()
@@ -162,18 +214,14 @@ fun StoreScreen(
                             message = null
                             val file = market.installedVersion(e)?.file
                             market.remove(e)
-                            if (market.kind == OwlKind.Panel && file != null) gestures?.forget(file)
-                            if (market.kind == OwlKind.Wallpaper && file != null) themes?.forgetWallpaper(file)
+                            if (market.kind == OwlKind.Panel && file != null) gestures.forget(file)
+                            if (market.kind == OwlKind.Wallpaper && file != null) themes.forgetWallpaper(file)
                         },
                     )
                 }
                 val list = @Composable { modifier: Modifier ->
                     Column(modifier) {
-                        StoreSwitch(kind) {
-                            kind = it
-                            open = null
-                            message = null
-                        }
+                        switch()
                         StoreList(engine, market, faces, agents, page, theme, filter, shelf, ratingsOf, if (wide) picked?.key else null, Modifier.weight(1f), select, onDismiss, onOpenApp)
                     }
                 }
@@ -204,13 +252,6 @@ fun StoreScreen(
             val whole by produceState(it.image, it) { it.whole?.invoke()?.let { b -> value = b } }
             ImageViewer(whole, title = null) { viewing = null }
         }
-        placing.firstOrNull()?.let { p ->
-            val next = { placing = placing.drop(1) }
-            when {
-                p.kind == OwlKind.Panel && gestures != null -> PanelGestureDialog(engine, gestures, p.name, p.file, next)
-                p.kind == OwlKind.Wallpaper && themes != null && chooser != null -> WallpaperPlaceDialog(engine, themes, chooser, p.name, p.file, next)
-            }
-        }
     }
 }
 
@@ -223,19 +264,18 @@ private fun storeTitle(kind: OwlKind) =
         else -> R.string.store_widgets_title
     }
 
-private val SHELVES = listOf(OwlKind.Widget, OwlKind.App, OwlKind.Panel, OwlKind.Wallpaper)
-
 @Composable
 private fun StoreSwitch(
-    kind: OwlKind,
-    onSwitch: (OwlKind) -> Unit,
+    tab: StoreTab,
+    scroll: ScrollState,
+    onSwitch: (StoreTab) -> Unit,
 ) {
     Row(
-        Modifier.bleed(PanelPadding).horizontalScroll(rememberScrollState()).padding(horizontal = PanelPadding).padding(bottom = 8.dp),
+        Modifier.bleed(PanelPadding).horizontalScroll(scroll).padding(horizontal = PanelPadding).padding(bottom = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        for (shelf in SHELVES) {
-            Chip(stringResource(if (shelf == OwlKind.Wallpaper) R.string.store_chip_wallpapers else kindPlural(shelf)), selected = shelf == kind) { if (shelf != kind) onSwitch(shelf) }
+        for (t in StoreTab.entries) {
+            Chip(stringResource(t.chip), selected = t == tab) { onSwitch(t) }
         }
     }
 }
