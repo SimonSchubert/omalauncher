@@ -357,8 +357,8 @@ class KeyboardSink(
     override fun onCreateInputConnection(outAttrs: EditorInfo): InputConnection {
         cjk = cjkKeyboard()
         // Like Termux: no suggestions or autocorrect, raw keys where the IME allows. Gboard
-        // drops pinyin and the like in such a field, so those get plain text, autocorrect and all, as does the
-        // terminal.keyboard-suggestions setting.
+        // drops pinyin and the like in such a field, so those get a web page's text field, as does the
+        // terminal.keyboard-suggestions setting: keyboards suggest words there but correct none unasked.
         outAttrs.inputType = terminalInputType(cjk || LauncherStyle.style[Style.TERMINAL_SUGGESTIONS])
         outAttrs.imeOptions = EditorInfo.IME_FLAG_NO_FULLSCREEN or EditorInfo.IME_FLAG_NO_EXTRACT_UI
         // So Gboard's clipboard and screenshot suggestions can insert an image, see [KeyboardBridge.insertImage].
@@ -482,10 +482,10 @@ class KeyboardSink(
     }
 }
 
-/** The terminal input's type: plain text, or a password field that hides suggestions and takes raw keys. */
+/** The terminal input's type: a web page's text field, or a password field that hides suggestions and takes raw keys. */
 internal fun terminalInputType(plain: Boolean) =
     if (plain) {
-        InputType.TYPE_CLASS_TEXT
+        InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_WEB_EDIT_TEXT
     } else {
         InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
     }

@@ -16,7 +16,7 @@ class TerminalInputTypeTest {
         assertEquals(expected, terminalInputType(false))
     }
 
-    @Test fun plainInputIsJustText() {
-        assertEquals(InputType.TYPE_CLASS_TEXT, terminalInputType(true))
+    @Test fun plainInputSuggestsWithoutCorrecting() {
+        assertEquals(InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_WEB_EDIT_TEXT, terminalInputType(true))
     }
 }
