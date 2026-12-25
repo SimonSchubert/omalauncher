@@ -77,7 +77,7 @@ These are what CI runs (`.github/workflows/ci.yml`), apart from
   the app for JVM 11, so an inline owl function fails the app build
   (`INLINE_FROM_HIGHER_PLATFORM`). Write a plain method instead.
 - **UI text goes in `res/values/strings_<area>.xml`**, with a translation in
-  every `values-*` folder (ar, cs, da, de, el, es, fa, fi, fr, hu, in, it, ja, ko, nb, nl, pl, pt, ro, ru, sv, th, tr, uk, vi, zh, and b+zh+Hant for Traditional Chinese). `HardcodedTextTest` fails on
+  every `values-*` folder (ar, cs, da, de, el, es, fa, fi, fr, hu, in, it, ja, ko, nb, nl, pl, pt, ro, ru, sk, sv, th, tr, uk, vi, zh, and b+zh+Hant for Traditional Chinese). `HardcodedTextTest` fails on
   literal text in UI calls. Read [docs/translations.md](docs/translations.md)
   before writing translations: it says how each language addresses the user and
   where its terms are. `TranslationsTest` checks what a test can.

@@ -910,6 +910,38 @@ widget "today" {
         "Last Quarter": "siste kvarter", "Waning Crescent": "minkende månesigd"
       }, phase, lower(phase)) + " · ${lit} % belyst"
     }
+    sk {
+      title: "počasie"; loading: "počasie…"; offline: "počasie offline"; city: "mesto · prázdne = auto"; here: "použiť moju polohu"; source: "zdroj"
+      feels: "pocitovo"; humidity: "vlhkosť"; rainToday: "zrážky dnes"; uv: "uv index"; pressure: "tlak"
+      visibility: "viditeľnosť"; next24: "ďalších 24 hodín"; now: "teraz"; days: "3 dni"; today: "dnes"
+      sunrise: "východ slnka"; sunset: "západ slnka"; moon: "mesiac"; kmh: "km/h"; yr: "otvoriť yr.no ↗"
+      monthYear: "LLLL yyyy"
+      sky: (code, desc) => get({
+        "113": "jasno", "116": "polojasno", "119": "oblačno", "122": "zamračené", "143": "opar",
+        "176": "miestami dážď", "179": "miestami sneh", "182": "miestami dážď so snehom", "185": "miestami mrznúce mrholenie",
+        "200": "miestami búrky", "227": "zvírený sneh", "230": "snehová víchrica", "248": "hmla", "260": "mrznúca hmla",
+        "263": "miestami slabé mrholenie", "266": "slabé mrholenie", "281": "mrznúce mrholenie", "284": "silné mrznúce mrholenie",
+        "293": "miestami slabý dážď", "296": "slabý dážď", "299": "chvíľami mierny dážď", "302": "mierny dážď",
+        "305": "chvíľami silný dážď", "308": "silný dážď", "311": "slabý mrznúci dážď", "314": "silný mrznúci dážď",
+        "317": "slabý dážď so snehom", "320": "silný dážď so snehom", "323": "miestami slabé sneženie", "326": "slabé sneženie",
+        "329": "miestami mierne sneženie", "332": "mierne sneženie", "335": "miestami silné sneženie", "338": "silné sneženie",
+        "350": "zmrznutý dážď", "353": "slabé prehánky", "356": "silné prehánky", "359": "prívalový dážď",
+        "362": "slabé prehánky dažďa so snehom", "365": "silné prehánky dažďa so snehom", "368": "slabé snehové prehánky",
+        "371": "silné snehové prehánky", "374": "slabé prehánky zmrznutého dažďa", "377": "silné prehánky zmrznutého dažďa",
+        "386": "slabý dážď s búrkou", "389": "silný dážď s búrkou", "392": "slabé sneženie s búrkou",
+        "395": "silné sneženie s búrkou"
+      }, code, lower(trim(desc)))
+      wind: dir => "vietor " + get({
+        "N": "S", "NNE": "SSV", "NE": "SV", "ENE": "VSV", "E": "V", "ESE": "VJV", "SE": "JV", "SSE": "JJV",
+        "S": "J", "SSW": "JJZ", "SW": "JZ", "WSW": "ZJZ", "W": "Z", "WNW": "ZSZ", "NW": "SZ", "NNW": "SSZ"
+      }, dir, dir)
+      uvLevel: uv => uv >= 8 ? "veľmi vysoký" : uv >= 6 ? "vysoký" : uv >= 3 ? "stredný" : "nízky"
+      phase: (phase, lit) => get({
+        "New Moon": "nov", "Waxing Crescent": "dorastajúci kosáčik", "First Quarter": "prvá štvrť",
+        "Waxing Gibbous": "dorastajúci mesiac", "Full Moon": "spln", "Waning Gibbous": "ubúdajúci mesiac",
+        "Last Quarter": "posledná štvrť", "Waning Crescent": "ubúdajúci kosáčik"
+      }, phase, lower(phase)) + " · osvetlené ${lit} %"
+    }
   }
 
   source now = clock every 1m

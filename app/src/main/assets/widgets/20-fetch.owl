@@ -525,6 +525,24 @@ widget "fetch" {
         "failing": "svikter", "wireless": "trådløst", "dock": "dokk"
       }, w, w)
     }
+    sk {
+      uptime: "čas behu"; packages: "balíky"; display: "displej"; theme: "motív"; memory: "pamäť"; disk: "disk"
+      battery: "batéria"; apps: "aplikácie"; byDefault: "predvolené"; phone: "telefón"; device: "zariadenie"; hardware: "hardvér"
+      network: "sieť"; launcher: "launcher"; security: "zabezpečenie"; build: "zostavenie"; locale: "jazyk"; cores: "jadrá"
+      storage: "úložisko"; speed: "rýchlosť"; received: "prijaté"; sent: "odoslané"; mobile: "mobilné dáta"
+      level: "úroveň"; temperature: "teplota"; voltage: "napätie"; health: "stav"; cycles: "nabíjacie cykly"
+      technology: "technológia"; version: "verzia"; explicit: "ručne nainštalované"; upgraded: "posledná aktualizácia"; never: "nikdy"
+      unknown: "neznáme"; installLinux: "nainštalovať linux"
+      notInstalled: "nenainštalované. arch linux arm pridá do launchera terminál, agentov a pacman."
+      upTo: ghz => " · až ${ghz} GHz"
+      androidApps: n => "${n} " + (n == 1 ? "aplikácia" : n >= 2 && n <= 4 ? "aplikácie" : "aplikácií") + " pre android"
+      appCount: n => "${n} " + (n == 1 ? "aplikácia" : n >= 2 && n <= 4 ? "aplikácie" : "aplikácií")
+      word: w => get({
+        "charging": "nabíja sa", "plugged in": "pripojené", "on battery": "na batérii", "good": "dobrý",
+        "overheating": "prehriatie", "dead": "nefunkčná", "over voltage": "prepätie", "cold": "podchladenie",
+        "failing": "porucha", "wireless": "bezdrôtovo", "dock": "dok"
+      }, w, w)
+    }
   }
 
   // The phone, from Android: works without Linux.
