@@ -156,7 +156,7 @@
         <item quantity="one">αναζήτηση σε %1$d θέμα</item>
         <item quantity="other">αναζήτηση σε %1$d θέματα</item>
     </plurals>
-    <string name="store_theme_header">φτιαγμένα από την κοινότητα, από τη λίστα του omarchy.org/themes · εγκατάσταση από το GitHub</string>
+    <string name="store_theme_header">φτιαγμένα από την κοινότητα, από τη λίστα του themes.omarchy.org · εγκατάσταση από το GitHub</string>
     <string name="store_theme_sort">ταξινόμηση</string>
     <string name="store_theme_sort_listed">σειρά λίστας</string>
     <string name="store_theme_sort_newest">νεότερα</string>
@@ -174,7 +174,7 @@
     <string name="store_theme_install_message_replaces">Από %1$s. Το Linux παίρνει τα χρώματα και τις ταπετσαρίες του, όχι τα σενάρια ή τις ρυθμίσεις τερματικού του.\n\nΑντικαθιστά το δικό σου %2$s.</string>
     <string name="store_theme_install_message_over">Από %1$s. Το Linux παίρνει τα χρώματα και τις ταπετσαρίες του, όχι τα σενάρια ή τις ρυθμίσεις τερματικού του.\n\nΜπαίνει πάνω από το %2$s του Omarchy. Αν το καταργήσεις, εκείνο επιστρέφει.</string>
     <string name="store_theme_installing">εγκατάσταση %1$s… %2$d MB</string>
-    <string name="store_theme_catalog_failed">το omarchy.org/themes δεν φορτώθηκε: %1$s</string>
+    <string name="store_theme_catalog_failed">το themes.omarchy.org δεν φορτώθηκε: %1$s</string>
     <string name="store_theme_page_changed">η σελίδα άλλαξε και δεν διαβάζεται</string>
     <string name="store_theme_not_github">δεν είναι αποθετήριο GitHub: %1$s</string>
     <string name="store_theme_not_on_github">το %1$s δεν υπάρχει στο GitHub</string>

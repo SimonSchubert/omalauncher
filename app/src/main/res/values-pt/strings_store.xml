@@ -178,7 +178,7 @@
         <item quantity="many">pesquisar %1$d temas</item>
         <item quantity="other">pesquisar %1$d temas</item>
     </plurals>
-    <string name="store_theme_header">feitos pela comunidade, listados em omarchy.org/themes · instalados do GitHub</string>
+    <string name="store_theme_header">feitos pela comunidade, listados em themes.omarchy.org · instalados do GitHub</string>
     <string name="store_theme_sort">ordenar</string>
     <string name="store_theme_sort_listed">como listados</string>
     <string name="store_theme_sort_newest">mais recentes</string>
@@ -197,7 +197,7 @@
     <string name="store_theme_install_message_replaces">De %1$s. O Linux recebe as cores e os papéis de parede, não os scripts nem as configurações de terminal.\n\nEle substitui o seu %2$s.</string>
     <string name="store_theme_install_message_over">De %1$s. O Linux recebe as cores e os papéis de parede, não os scripts nem as configurações de terminal.\n\nEle fica por cima do %2$s do Omarchy; se você o remover, o original volta.</string>
     <string name="store_theme_installing">instalando %1$s… %2$d MB</string>
-    <string name="store_theme_catalog_failed">não foi possível carregar omarchy.org/themes: %1$s</string>
+    <string name="store_theme_catalog_failed">não foi possível carregar themes.omarchy.org: %1$s</string>
     <string name="store_theme_page_changed">a página mudou e não pode ser lida</string>
     <string name="store_theme_not_github">não é um repositório do GitHub: %1$s</string>
     <string name="store_theme_not_on_github">%1$s não está no GitHub</string>

@@ -227,7 +227,7 @@
     <string name="store_cancel">anuluj</string>
     <string name="store_add">dodaj</string>
 
-    <!-- The community themes listed on omarchy.org/themes. -->
+    <!-- The community themes listed on themes.omarchy.org. -->
     <string name="store_theme_title">motywy społeczności</string>
     <plurals name="store_theme_search">
         <item quantity="one">przeszukaj %1$d motyw</item>
@@ -235,7 +235,7 @@
         <item quantity="many">przeszukaj %1$d motywów</item>
         <item quantity="other">przeszukaj %1$d motywu</item>
     </plurals>
-    <string name="store_theme_header">tworzone przez społeczność, z listy na omarchy.org/themes · instalowane z GitHuba</string>
+    <string name="store_theme_header">tworzone przez społeczność, z listy na themes.omarchy.org · instalowane z GitHuba</string>
     <!-- The sort chips; dates and stars come from GitHub. -->
     <string name="store_theme_sort">sortuj</string>
     <string name="store_theme_sort_listed">kolejność listy</string>
@@ -263,7 +263,7 @@
     <!-- %1$s is the theme's name, %2$d how many megabytes have downloaded. -->
     <string name="store_theme_installing">instalowanie %1$s… %2$d MB</string>
     <!-- %1$s is why, an error message from the system. -->
-    <string name="store_theme_catalog_failed">nie udało się wczytać omarchy.org/themes: %1$s</string>
+    <string name="store_theme_catalog_failed">nie udało się wczytać themes.omarchy.org: %1$s</string>
     <string name="store_theme_page_changed">strona się zmieniła i nie da się jej odczytać</string>
     <!-- %1$s is what the user gave as the theme's repo. -->
     <string name="store_theme_not_github">to nie jest repozytorium GitHub: %1$s</string>

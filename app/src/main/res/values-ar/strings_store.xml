@@ -235,7 +235,7 @@
     <string name="store_cancel">إلغاء</string>
     <string name="store_add">إضافة</string>
 
-    <!-- The community themes listed on omarchy.org/themes. -->
+    <!-- The community themes listed on themes.omarchy.org. -->
     <string name="store_theme_title">سمات المجتمع</string>
     <plurals name="store_theme_search">
         <item quantity="zero">بحث: السمات (%1$d)</item>
@@ -245,7 +245,7 @@
         <item quantity="many">بحث: السمات (%1$d)</item>
         <item quantity="other">بحث: السمات (%1$d)</item>
     </plurals>
-    <string name="store_theme_header">من صنع المجتمع، مدرجة على omarchy.org/themes · التثبيت من GitHub</string>
+    <string name="store_theme_header">من صنع المجتمع، مدرجة على themes.omarchy.org · التثبيت من GitHub</string>
     <string name="store_theme_sort">ترتيب</string>
     <string name="store_theme_sort_listed">كما في القائمة</string>
     <string name="store_theme_sort_newest">الأحدث</string>
@@ -274,7 +274,7 @@
     <!-- %1$s is the theme's name, %2$d how many megabytes have downloaded. -->
     <string name="store_theme_installing">جارٍ تثبيت ⁨%1$s⁩… ⁨%2$d MB⁩</string>
     <!-- %1$s is why, an error message from the system. -->
-    <string name="store_theme_catalog_failed">تعذر تحميل omarchy.org/themes: ⁨%1$s⁩</string>
+    <string name="store_theme_catalog_failed">تعذر تحميل themes.omarchy.org: ⁨%1$s⁩</string>
     <string name="store_theme_page_changed">تغيرت الصفحة وتعذرت قراءتها</string>
     <!-- %1$s is what the user gave as the theme's repo. -->
     <string name="store_theme_not_github">ليس مستودع GitHub: ⁨%1$s⁩</string>

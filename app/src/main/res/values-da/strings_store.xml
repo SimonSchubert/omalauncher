@@ -156,7 +156,7 @@
         <item quantity="one">søg i %1$d tema</item>
         <item quantity="other">søg i %1$d temaer</item>
     </plurals>
-    <string name="store_theme_header">lavet af brugere, vist på omarchy.org/themes · installeres fra GitHub</string>
+    <string name="store_theme_header">lavet af brugere, vist på themes.omarchy.org · installeres fra GitHub</string>
     <string name="store_theme_sort">sortér</string>
     <string name="store_theme_sort_listed">listens orden</string>
     <string name="store_theme_sort_newest">nyeste</string>
@@ -174,7 +174,7 @@
     <string name="store_theme_install_message_replaces">Fra %1$s. Linux får temaets farver og baggrunde, men ikke dets scripts eller terminalkonfigurationer.\n\nDet erstatter dit %2$s.</string>
     <string name="store_theme_install_message_over">Fra %1$s. Linux får temaets farver og baggrunde, men ikke dets scripts eller terminalkonfigurationer.\n\nDet lægges over Omarchys %2$s; fjerner du det, kommer Omarchys tilbage.</string>
     <string name="store_theme_installing">installerer %1$s… %2$d MB</string>
-    <string name="store_theme_catalog_failed">kunne ikke indlæse omarchy.org/themes: %1$s</string>
+    <string name="store_theme_catalog_failed">kunne ikke indlæse themes.omarchy.org: %1$s</string>
     <string name="store_theme_page_changed">siden er ændret og kan ikke læses</string>
     <string name="store_theme_not_github">ikke et GitHub-repo: %1$s</string>
     <string name="store_theme_not_on_github">%1$s findes ikke på GitHub</string>

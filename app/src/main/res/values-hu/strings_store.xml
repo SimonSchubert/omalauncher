@@ -156,7 +156,7 @@
         <item quantity="one">keresés %1$d téma között</item>
         <item quantity="other">keresés %1$d téma között</item>
     </plurals>
-    <string name="store_theme_header">a közösség készítette, az omarchy.org/themes listájáról · telepítés a GitHubról</string>
+    <string name="store_theme_header">a közösség készítette, a themes.omarchy.org listájáról · telepítés a GitHubról</string>
     <string name="store_theme_sort">rendezés</string>
     <string name="store_theme_sort_listed">lista szerint</string>
     <string name="store_theme_sort_newest">legújabb</string>
@@ -174,7 +174,7 @@
     <string name="store_theme_install_message_replaces">Innen: %1$s. A Linux a színeit és a háttérképeit kapja meg, a szkriptjeit és a terminálbeállításait nem.\n\nLecseréli a saját témádat: %2$s.</string>
     <string name="store_theme_install_message_over">Innen: %1$s. A Linux a színeit és a háttérképeit kapja meg, a szkriptjeit és a terminálbeállításait nem.\n\nAz Omarchy azonos nevű témája helyére kerül: %2$s; ha eltávolítod, az eredeti visszatér.</string>
     <string name="store_theme_installing">telepítés: %1$s… %2$d MB</string>
-    <string name="store_theme_catalog_failed">nem sikerült betölteni az omarchy.org/themes oldalt: %1$s</string>
+    <string name="store_theme_catalog_failed">nem sikerült betölteni a themes.omarchy.org oldalt: %1$s</string>
     <string name="store_theme_page_changed">az oldal megváltozott, és nem olvasható</string>
     <string name="store_theme_not_github">nem GitHub-tárhely: %1$s</string>
     <string name="store_theme_not_on_github">nincs a GitHubon: %1$s</string>

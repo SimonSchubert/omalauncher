@@ -171,7 +171,7 @@
         <item quantity="one">%1$d tema içinde ara</item>
         <item quantity="other">%1$d tema içinde ara</item>
     </plurals>
-    <string name="store_theme_header">topluluk yapımı, omarchy.org/themes üzerinde listeli · GitHub’dan yüklenir</string>
+    <string name="store_theme_header">topluluk yapımı, themes.omarchy.org üzerinde listeli · GitHub’dan yüklenir</string>
     <string name="store_theme_sort">sırala</string>
     <string name="store_theme_sort_listed">liste sırası</string>
     <string name="store_theme_sort_newest">en yeni</string>
@@ -189,7 +189,7 @@
     <string name="store_theme_install_message_replaces">Kaynak: %1$s. Linux’a renkleri ve duvar kâğıtları gelir; betikleri ve terminal yapılandırmaları gelmez.\n\nSenin %2$s temanın yerine geçer.</string>
     <string name="store_theme_install_message_over">Kaynak: %1$s. Linux’a renkleri ve duvar kâğıtları gelir; betikleri ve terminal yapılandırmaları gelmez.\n\nOmarchy’nin %2$s temasının üzerine gelir; kaldırınca o geri gelir.</string>
     <string name="store_theme_installing">yükleniyor: %1$s… %2$d MB</string>
-    <string name="store_theme_catalog_failed">omarchy.org/themes yüklenemedi: %1$s</string>
+    <string name="store_theme_catalog_failed">themes.omarchy.org yüklenemedi: %1$s</string>
     <string name="store_theme_page_changed">sayfa değişti ve okunamıyor</string>
     <string name="store_theme_not_github">GitHub deposu değil: %1$s</string>
     <string name="store_theme_not_on_github">GitHub’da değil: %1$s</string>

@@ -166,7 +166,7 @@
     <plurals name="store_theme_search">
         <item quantity="other">搜尋 %1$d 個主題</item>
     </plurals>
-    <string name="store_theme_header">由社群製作，列於 omarchy.org/themes · 從 GitHub 安裝</string>
+    <string name="store_theme_header">由社群製作，列於 themes.omarchy.org · 從 GitHub 安裝</string>
     <string name="store_theme_sort">排序</string>
     <string name="store_theme_sort_listed">預設順序</string>
     <string name="store_theme_sort_newest">最新</string>
@@ -183,7 +183,7 @@
     <string name="store_theme_install_message_replaces">來自 %1$s。Linux 會獲得它的顏色和桌布，但不包括它的指令碼和終端機設定。\n\n它會取代你的 %2$s。</string>
     <string name="store_theme_install_message_over">來自 %1$s。Linux 會獲得它的顏色和桌布，但不包括它的指令碼和終端機設定。\n\n它會覆蓋 Omarchy 的 %2$s；移除它即可還原。</string>
     <string name="store_theme_installing">正在安裝 %1$s… %2$d MB</string>
-    <string name="store_theme_catalog_failed">無法載入 omarchy.org/themes：%1$s</string>
+    <string name="store_theme_catalog_failed">無法載入 themes.omarchy.org：%1$s</string>
     <string name="store_theme_page_changed">頁面已改變，無法讀取</string>
     <string name="store_theme_not_github">不是 GitHub 儲存庫：%1$s</string>
     <string name="store_theme_not_on_github">%1$s 不在 GitHub 上</string>

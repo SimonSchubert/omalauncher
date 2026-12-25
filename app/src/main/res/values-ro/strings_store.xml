@@ -162,7 +162,7 @@
         <item quantity="few">caută în %1$d teme</item>
         <item quantity="other">caută în %1$d de teme</item>
     </plurals>
-    <string name="store_theme_header">create de comunitate, listate pe omarchy.org/themes · instalate de pe GitHub</string>
+    <string name="store_theme_header">create de comunitate, listate pe themes.omarchy.org · instalate de pe GitHub</string>
     <string name="store_theme_sort">sortează</string>
     <string name="store_theme_sort_listed">ca în listă</string>
     <string name="store_theme_sort_newest">cele mai noi</string>
@@ -181,7 +181,7 @@
     <string name="store_theme_install_message_replaces">De pe %1$s. Linux primește culorile și imaginile ei de fundal, nu și scripturile sau configurațiile de terminal.\n\nÎnlocuiește tema ta %2$s.</string>
     <string name="store_theme_install_message_over">De pe %1$s. Linux primește culorile și imaginile ei de fundal, nu și scripturile sau configurațiile de terminal.\n\nIa locul temei %2$s din Omarchy; dacă o elimini, aceea revine.</string>
     <string name="store_theme_installing">se instalează %1$s… %2$d MB</string>
-    <string name="store_theme_catalog_failed">omarchy.org/themes nu s-a putut încărca: %1$s</string>
+    <string name="store_theme_catalog_failed">themes.omarchy.org nu s-a putut încărca: %1$s</string>
     <string name="store_theme_page_changed">pagina s-a schimbat și nu poate fi citită</string>
     <string name="store_theme_not_github">nu e un depozit GitHub: %1$s</string>
     <string name="store_theme_not_on_github">%1$s nu există pe GitHub</string>

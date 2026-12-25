@@ -217,13 +217,13 @@
     <string name="store_cancel">cancel</string>
     <string name="store_add">add</string>
 
-    <!-- The community themes listed on omarchy.org/themes. -->
+    <!-- The community themes listed on themes.omarchy.org. -->
     <string name="store_theme_title">community themes</string>
     <plurals name="store_theme_search">
         <item quantity="one">search %1$d theme</item>
         <item quantity="other">search %1$d themes</item>
     </plurals>
-    <string name="store_theme_header">made by the community, listed on omarchy.org/themes · installed from GitHub</string>
+    <string name="store_theme_header">made by the community, listed on themes.omarchy.org · installed from GitHub</string>
     <!-- The sort chips; dates and stars come from GitHub. -->
     <string name="store_theme_sort">sort</string>
     <string name="store_theme_sort_listed">listed</string>
@@ -249,7 +249,7 @@
     <!-- %1$s is the theme's name, %2$d how many megabytes have downloaded. -->
     <string name="store_theme_installing">installing %1$s… %2$d MB</string>
     <!-- %1$s is why, an error message from the system. -->
-    <string name="store_theme_catalog_failed">couldn\'t load omarchy.org/themes: %1$s</string>
+    <string name="store_theme_catalog_failed">couldn\'t load themes.omarchy.org: %1$s</string>
     <string name="store_theme_page_changed">the page changed and can\'t be read</string>
     <!-- %1$s is what the user gave as the theme's repo. -->
     <string name="store_theme_not_github">not a GitHub repo: %1$s</string>

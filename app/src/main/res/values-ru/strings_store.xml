@@ -183,7 +183,7 @@
         <item quantity="many">поиск среди %1$d тем</item>
         <item quantity="other">поиск среди %1$d тем</item>
     </plurals>
-    <string name="store_theme_header">созданы сообществом, список на omarchy.org/themes · устанавливаются с GitHub</string>
+    <string name="store_theme_header">созданы сообществом, список на themes.omarchy.org · устанавливаются с GitHub</string>
     <string name="store_theme_sort">сортировка</string>
     <string name="store_theme_sort_listed">как в списке</string>
     <string name="store_theme_sort_newest">новые</string>
@@ -203,7 +203,7 @@
     <string name="store_theme_install_message_replaces">Из %1$s. Linux получит цвета и обои темы, но не скрипты и не настройки терминала.\n\nОна заменит вашу тему %2$s.</string>
     <string name="store_theme_install_message_over">Из %1$s. Linux получит цвета и обои темы, но не скрипты и не настройки терминала.\n\nОна заменит тему Omarchy %2$s; если удалить новую, тема Omarchy вернётся.</string>
     <string name="store_theme_installing">установка %1$s… %2$d МБ</string>
-    <string name="store_theme_catalog_failed">не удалось загрузить omarchy.org/themes: %1$s</string>
+    <string name="store_theme_catalog_failed">не удалось загрузить themes.omarchy.org: %1$s</string>
     <string name="store_theme_page_changed">страница изменилась, и её не удаётся прочитать</string>
     <string name="store_theme_not_github">это не репозиторий GitHub: %1$s</string>
     <string name="store_theme_not_on_github">%1$s нет на GitHub</string>

@@ -150,7 +150,7 @@
     <plurals name="store_theme_search">
         <item quantity="other">ค้นหาธีม %1$d รายการ</item>
     </plurals>
-    <string name="store_theme_header">สร้างโดยชุมชน อยู่ในรายการของ omarchy.org/themes · ติดตั้งจาก GitHub</string>
+    <string name="store_theme_header">สร้างโดยชุมชน อยู่ในรายการของ themes.omarchy.org · ติดตั้งจาก GitHub</string>
     <string name="store_theme_sort">จัดเรียง</string>
     <string name="store_theme_sort_listed">ตามรายการ</string>
     <string name="store_theme_sort_newest">ใหม่สุด</string>
@@ -167,7 +167,7 @@
     <string name="store_theme_install_message_replaces">จาก %1$s โดย Linux จะได้สีและวอลเปเปอร์ แต่ไม่ได้สคริปต์หรือการกำหนดค่าเทอร์มินัล\n\nธีมนี้จะแทนที่ %2$s ของคุณ</string>
     <string name="store_theme_install_message_over">จาก %1$s โดย Linux จะได้สีและวอลเปเปอร์ แต่ไม่ได้สคริปต์หรือการกำหนดค่าเทอร์มินัล\n\nธีมนี้จะใช้แทน %2$s ของ Omarchy หากนำออก ธีมเดิมจะกลับมา</string>
     <string name="store_theme_installing">กำลังติดตั้ง %1$s… %2$d MB</string>
-    <string name="store_theme_catalog_failed">โหลด omarchy.org/themes ไม่ได้: %1$s</string>
+    <string name="store_theme_catalog_failed">โหลด themes.omarchy.org ไม่ได้: %1$s</string>
     <string name="store_theme_page_changed">หน้าเว็บเปลี่ยนไปและอ่านไม่ได้</string>
     <string name="store_theme_not_github">ไม่ใช่ที่เก็บ GitHub: %1$s</string>
     <string name="store_theme_not_on_github">ไม่มี %1$s บน GitHub</string>

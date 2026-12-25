@@ -212,12 +212,12 @@
     <string name="store_cancel">hủy</string>
     <string name="store_add">thêm</string>
 
-    <!-- The community themes listed on omarchy.org/themes. -->
+    <!-- The community themes listed on themes.omarchy.org. -->
     <string name="store_theme_title">chủ đề cộng đồng</string>
     <plurals name="store_theme_search">
         <item quantity="other">tìm trong %1$d chủ đề</item>
     </plurals>
-    <string name="store_theme_header">do cộng đồng tạo, có trên omarchy.org/themes · cài đặt từ GitHub</string>
+    <string name="store_theme_header">do cộng đồng tạo, có trên themes.omarchy.org · cài đặt từ GitHub</string>
     <string name="store_theme_sort">sắp xếp</string>
     <string name="store_theme_sort_listed">theo danh sách</string>
     <string name="store_theme_sort_newest">mới nhất</string>
@@ -241,7 +241,7 @@
     <!-- %1$s is the theme's name, %2$d how many megabytes have downloaded. -->
     <string name="store_theme_installing">đang cài đặt %1$s… %2$d MB</string>
     <!-- %1$s is why, an error message from the system. -->
-    <string name="store_theme_catalog_failed">không tải được omarchy.org/themes: %1$s</string>
+    <string name="store_theme_catalog_failed">không tải được themes.omarchy.org: %1$s</string>
     <string name="store_theme_page_changed">trang đã thay đổi và không đọc được</string>
     <!-- %1$s is what the user gave as the theme's repo. -->
     <string name="store_theme_not_github">không phải repo GitHub: %1$s</string>

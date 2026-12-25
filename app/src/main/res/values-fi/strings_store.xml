@@ -171,7 +171,7 @@
         <item quantity="one">hae %1$d teemasta</item>
         <item quantity="other">hae %1$d teemasta</item>
     </plurals>
-    <string name="store_theme_header">yhteisön tekemiä, luettelo osoitteessa omarchy.org/themes · asennetaan GitHubista</string>
+    <string name="store_theme_header">yhteisön tekemiä, luettelo osoitteessa themes.omarchy.org · asennetaan GitHubista</string>
     <string name="store_theme_sort">järjestys</string>
     <string name="store_theme_sort_listed">luettelo</string>
     <string name="store_theme_sort_newest">uusimmat</string>
@@ -189,7 +189,7 @@
     <string name="store_theme_install_message_replaces">Lähde: %1$s. Linux saa sen värit ja taustakuvat, ei sen skriptejä eikä pääteasetuksia.\n\nSe korvaa oman teemasi %2$s.</string>
     <string name="store_theme_install_message_over">Lähde: %1$s. Linux saa sen värit ja taustakuvat, ei sen skriptejä eikä pääteasetuksia.\n\nSe tulee Omarchyn teeman %2$s tilalle; kun poistat sen, Omarchyn teema palaa.</string>
     <string name="store_theme_installing">asennetaan %1$s… %2$d MB</string>
-    <string name="store_theme_catalog_failed">osoitteen omarchy.org/themes lataaminen ei onnistunut: %1$s</string>
+    <string name="store_theme_catalog_failed">osoitteen themes.omarchy.org lataaminen ei onnistunut: %1$s</string>
     <string name="store_theme_page_changed">sivu on muuttunut, eikä sitä voi lukea</string>
     <string name="store_theme_not_github">ei ole GitHub-repo: %1$s</string>
     <string name="store_theme_not_on_github">%1$s ei ole GitHubissa</string>
