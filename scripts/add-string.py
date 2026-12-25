@@ -5,8 +5,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-FOLDERS = [ROOT / "app/src/main/res", ROOT / "core/src/main/res"]
-RES = FOLDERS[0]
+RES = ROOT / "app/src/main/res"
 PLACEHOLDER = re.compile(r"%(\d+\$)?[-#+ 0,(]*\d*(\.\d+)?[a-zA-Z%]")
 
 
@@ -56,17 +55,15 @@ def main():
     if unknown:
         problems.append("no values folder for: " + " ".join(unknown))
 
-    res = next((folder for folder in FOLDERS if (folder / f"values/strings_{args.area}.xml").exists()), RES)
-    files = {lang: res / ("values" if lang == "en" else f"values-{lang}") / f"strings_{args.area}.xml" for lang in wanted}
+    files = {lang: RES / ("values" if lang == "en" else f"values-{lang}") / f"strings_{args.area}.xml" for lang in wanted}
     if not files["en"].exists():
-        areas = sorted(p.stem.removeprefix("strings_") for folder in FOLDERS for p in (folder / "values").glob("strings_*.xml"))
+        areas = sorted(p.stem.removeprefix("strings_") for p in (RES / "values").glob("strings_*.xml"))
         problems.append(f"no strings_{args.area}.xml; areas: {' '.join(areas)}")
     else:
         for lang in wanted:
-            for folder in FOLDERS:
-                for path in sorted((folder / ("values" if lang == "en" else f"values-{lang}")).glob("strings*.xml")):
-                    if f'name="{args.key}"' in path.read_text(encoding="utf-8"):
-                        problems.append(f"{args.key} is already in {path.relative_to(ROOT)}")
+            for path in sorted((RES / ("values" if lang == "en" else f"values-{lang}")).glob("strings*.xml")):
+                if f'name="{args.key}"' in path.read_text(encoding="utf-8"):
+                    problems.append(f"{args.key} is already in {path.relative_to(ROOT)}")
 
     english = values.get("en", "")
     for lang, text in values.items():

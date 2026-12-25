@@ -1,5 +1,5 @@
 name: release setup
-description: JDK, the native libraries built fresh, and the signing key, for a release build of either app
+description: JDK, the native libraries built fresh, and the signing key, for a release build
 
 inputs:
   keystore-base64:
@@ -25,21 +25,21 @@ runs:
       shell: bash
       run: |
         sudo apt-get update -q && sudo apt-get install -yq libarchive-tools
-        ndk=$(sed -n 's/^NDK_VERSION=//p' "$GITHUB_ACTION_PATH/../../../scripts/fetch-proot.sh")
+        ndk=$(sed -n 's/^NDK_VERSION=//p' "scripts/fetch-proot.sh")
         [ -d "$ANDROID_HOME/ndk/$ndk" ] || yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;$ndk" >/dev/null
-        "$GITHUB_ACTION_PATH/../../../scripts/fetch-proot.sh"
+        "scripts/fetch-proot.sh"
 
     # libghostty-vt, omaterminal's engine: in the APK and in the tests, as in CI. Built fresh, without CI's cache.
     - name: Build libghostty-vt
       shell: bash
-      run: '"$GITHUB_ACTION_PATH/../../../scripts/fetch-ghostty-vt.sh"'
+      run: scripts/fetch-ghostty-vt.sh
 
     - name: Build sherpa-onnx
       shell: bash
       run: |
-        cmake=$(sed -n 's/^CMAKE_VERSION=//p' "$GITHUB_ACTION_PATH/../../../scripts/fetch-sherpa.sh")
+        cmake=$(sed -n 's/^CMAKE_VERSION=//p' "scripts/fetch-sherpa.sh")
         [ -d "$ANDROID_HOME/cmake/$cmake" ] || yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "cmake;$cmake" >/dev/null
-        JAVA_HOME=$JAVA_HOME_17_X64 "$GITHUB_ACTION_PATH/../../../scripts/fetch-sherpa.sh"
+        JAVA_HOME=$JAVA_HOME_17_X64 "scripts/fetch-sherpa.sh"
 
     # The upload key, so the APK has the fingerprint assetlinks.json already lists.
     - name: Write the signing key

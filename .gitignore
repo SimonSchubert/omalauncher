@@ -7,11 +7,11 @@ local.properties
 .cxx/
 .kotlin/
 # fetched by scripts/fetch-proot.sh
-core/src/main/jniLibs/
+app/src/main/jniLibs/
 # built by scripts/fetch-ghostty-vt.sh
-core/src/main/cpp/ghostty-vt/
+app/src/main/cpp/ghostty-vt/
 # built by scripts/fetch-sherpa.sh
-core/libs/
+app/libs/
 # fastlane
 fastlane/play-store-key.json
 fastlane/report.xml

@@ -65,7 +65,7 @@ talloc (LGPL-3.0) and libandroid-shmem (BSD-3-Clause) from source; they are not 
 repository. `scripts/fetch-sherpa.sh` does the same for sherpa-onnx (Apache-2.0), with a prebuilt
 ONNX Runtime (MIT). The app lists every component it ships, with its license, under
 settings › licenses (`ui/settings/LicensesScreen.kt`, what only the launcher ships in
-`LauncherComponents.kt`, texts in `core/src/main/assets/licenses/`).
+`LauncherComponents.kt`, texts in `app/src/main/assets/licenses/`).
 
 ## Google Play In-App Updates
 

@@ -11,7 +11,6 @@ class UiImportTest {
         val found =
             listOf("main", "foss", "play", "debug")
                 .map { File("src/$it/kotlin/dev/omalauncher") }
-                .plus(File("../core/src/main/kotlin/dev/omalauncher"))
                 .filter { it.isDirectory }
                 .flatMap { base ->
                     base.walk().filter { it.isFile && it.extension == "kt" }.flatMap { file ->

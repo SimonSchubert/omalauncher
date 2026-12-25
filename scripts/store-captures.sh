@@ -155,7 +155,7 @@ put() {
 str() {
   local dir=values
   case $L in en) ;; id) dir=values-in ;; zh-TW) dir=values-b+zh+Hant ;; *) dir=values-$L ;; esac
-  grep -h "name=\"$1\"" "$RES/$dir"/strings_*.xml "$HERE/../core/src/main/res/$dir"/strings_*.xml | head -1 | sed -E 's/.*">(.*)<\/string>.*/\1/; s/\\(.)/\1/g'
+  grep -h "name=\"$1\"" "$RES/$dir"/strings_*.xml | head -1 | sed -E 's/.*">(.*)<\/string>.*/\1/; s/\\(.)/\1/g'
 }
 
 language() {

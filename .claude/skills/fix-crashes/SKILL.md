@@ -97,8 +97,8 @@ the conditions it needs (one vendor, one API level, a locale, a first start).
 Work in a worktree detached at `origin/main`
 (`git worktree add --detach <dir> origin/main` after `git fetch origin`), so
 the main checkout stays as it is. A new worktree needs the fetched files the build reads: run the
-`fetch-*.sh` scripts, or copy the main checkout's `core/src/main/jniLibs/`,
-`core/libs/`, `core/src/main/cpp/ghostty-vt/` and `local.properties` (AGENTS.md).
+`fetch-*.sh` scripts, or copy the main checkout's `app/src/main/jniLibs/`,
+`app/libs/`, `app/src/main/cpp/ghostty-vt/` and `local.properties` (AGENTS.md).
 
 Reproduce it in this order, and stop at the first that works:
 

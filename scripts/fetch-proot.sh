@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Builds proot from Termux's source with our patches (patches/proot), and talloc and libandroid-shmem
-# from their release sources the way Termux builds them, placing them in core/src/main/jniLibs/arm64-v8a
+# from their release sources the way Termux builds them, placing them in app/src/main/jniLibs/arm64-v8a
 # as lib*.so so Android extracts them into nativeLibraryDir, the only place an app targeting API 29+ may
 # exec from. Also builds the fast lane library (patches/proot/fastpath), which the app copies into the guest.
 # Needs the Android NDK (NDK_VERSION below, in the SDK at ANDROID_HOME or local.properties), bsdtar and
@@ -10,7 +10,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-OUT="${OUT:-$ROOT/core/src/main/jniLibs/arm64-v8a}"
+OUT="${OUT:-$ROOT/app/src/main/jniLibs/arm64-v8a}"
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 
@@ -21,7 +21,7 @@ PROOT=5.1.107.105
 TALLOC=2.6.0
 SHMEM=0.7
 # The NDK Termux builds proot with (its clang version string), and one GitHub's Ubuntu runners have.
-# build-logic/src/main/kotlin/SharedAppPlugin.kt builds the apps' C with it too, and CI installs it from here.
+# app/build.gradle.kts builds the apps' C with it too, and CI installs it from here.
 NDK_VERSION=30.0.16248370
 
 fetch() {
@@ -146,7 +146,7 @@ cp "$DEPS/lib/libtalloc.so" "$DEPS/lib/libandroid-shmem.so" "$OUT/"
 # on a runtime symlink.
 perl -pi -e 's/libtalloc\.so\.2\0/libtalloc.so\0\0\0/g' "$OUT/libproot.so" "$OUT/libtalloc.so"
 chmod 755 "$OUT"/*.so
-# What these libraries were built from: build-logic/src/main/kotlin/SharedAppPlugin.kt hashes the same files the same way and
+# What these libraries were built from: app/build.gradle.kts hashes the same files the same way and
 # stops the build when they have changed since. Not for another source tree.
 if [ -z "${PROOT_SRC:-}" ]; then
   (cd "$ROOT" && { echo scripts/fetch-proot.sh; find patches/proot -type f -not -name '.*' | LC_ALL=C sort; } |

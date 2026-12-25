@@ -47,9 +47,9 @@ class SharedValuesTest {
 
     @Test
     fun vtNumbersItsInfoAndResultsAsTheKotlin() {
-        val c = text("core/src/main/cpp/vt.c")
+        val c = text("app/src/main/cpp/vt.c")
         val kotlin =
-            Regex("""const val ((?:INFO|RESULT)_[A-Z_]+) = (\d+)""").findAll(text("core/src/main/kotlin/dev/omalauncher/terminal/Vt.kt"))
+            Regex("""const val ((?:INFO|RESULT)_[A-Z_]+) = (\d+)""").findAll(text("app/src/main/kotlin/dev/omalauncher/terminal/Vt.kt"))
                 .associate { it.groupValues[1] to it.groupValues[2].toInt() }
         for (prefix in listOf("INFO_", "RESULT_")) {
             val names = Regex("""enum \{\s*(${prefix}[^}]*)\}""").find(c)!!.groupValues[1].split(',').map { it.trim() }.filter { it.isNotEmpty() }
@@ -73,7 +73,7 @@ class SharedValuesTest {
 
     @Test
     fun licencesNameThePinnedVersions() {
-        val licences = text("core/src/main/kotlin/dev/omalauncher/ui/settings/LicensesScreen.kt")
+        val licences = text("app/src/main/kotlin/dev/omalauncher/ui/settings/LicensesScreen.kt")
         val commit = shellValue("scripts/fetch-ghostty-vt.sh", "GHOSTTY_COMMIT")
         val tag = shellValue("scripts/fetch-ghostty-vt.sh", "GHOSTTY_TAG")
         val shmem = shellValue("scripts/fetch-proot.sh", "SHMEM")
