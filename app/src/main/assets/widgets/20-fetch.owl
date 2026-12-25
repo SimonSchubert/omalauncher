@@ -471,6 +471,24 @@ widget "fetch" {
         "failing": "φθαρμένη", "wireless": "ασύρματα", "dock": "βάση"
       }, w, w)
     }
+    da {
+      uptime: "oppetid"; packages: "pakker"; display: "skærm"; theme: "tema"; memory: "ram"; disk: "disk"
+      battery: "batteri"; apps: "apps"; byDefault: "standard"; phone: "telefon"; device: "enhed"; hardware: "hardware"
+      network: "netværk"; launcher: "launcher"; security: "sikkerhed"; build: "build"; locale: "sprog"; cores: "kerner"
+      storage: "lagerplads"; speed: "hastighed"; received: "modtaget"; sent: "sendt"; mobile: "mobil"
+      level: "niveau"; temperature: "temperatur"; voltage: "spænding"; health: "tilstand"; cycles: "ladecyklusser"
+      technology: "teknologi"; version: "version"; explicit: "manuelt"; upgraded: "opgraderet"; never: "aldrig"
+      unknown: "ukendt"; installLinux: "installer linux"
+      notInstalled: "ikke installeret. arch linux arm giver launcheren en terminal, agenter og pacman."
+      upTo: ghz => " · op til ${ghz} GHz"
+      androidApps: n => "${n} android-" + (n == 1 ? "app" : "apps")
+      appCount: n => "${n} " + (n == 1 ? "app" : "apps")
+      word: w => get({
+        "charging": "oplader", "plugged in": "tilsluttet", "on battery": "på batteri", "good": "god",
+        "overheating": "overophedet", "dead": "dødt", "over voltage": "overspænding", "cold": "koldt",
+        "failing": "svigter", "wireless": "trådløst", "dock": "dock"
+      }, w, w)
+    }
   }
 
   // The phone, from Android: works without Linux.

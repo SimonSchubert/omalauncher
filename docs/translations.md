@@ -34,6 +34,7 @@ wrong form of address. Whether a sentence reads well is up to you.
 | ar | Arabic | neutral: verbal nouns for actions, masculine singular where a command is needed |
 | b+zh+Hant | Traditional Chinese | 你, Taiwanese terms |
 | cs | Czech | formal: vy, lower case |
+| da | Danish | informal: du |
 | de | German | informal: du, all lower case wherever the English is |
 | el | Greek | informal: εσύ, nouns for actions on labels; "widget" and "launcher" stay as they are |
 | es | Spanish | informal: tú, words understood in Spain and Latin America |

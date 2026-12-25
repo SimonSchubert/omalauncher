@@ -41,6 +41,7 @@ keybar "terminal key bar" {
     nl { copy: "kopiëren"; paste: "plakken"; photos: "foto's" }
     sv { copy: "kopiera"; paste: "klistra in"; photos: "foton" }
     el { copy: "αντιγραφή"; paste: "επικόλληση"; photos: "φωτογραφίες" }
+    da { copy: "kopiér"; paste: "indsæt"; photos: "billeder" }
   }
   source kb = android.modifiers
   // The key under the finger, drawn pressed.
