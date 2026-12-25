@@ -4,6 +4,49 @@ The most important changes in each release. From 1.0.0 on they're OmaLauncher++'
 dated when they were released on GitHub. The ones before are Omalauncher's, dated
 when they were uploaded to Play.
 
+## 2.10.0-beta.1 (versionCode 51) – 2026-12-25
+
+A pre-release with Omalauncher 2.2.0 and 2.3.0 merged in.
+
+- OmaLauncher++'s own text comes in Romanian, Dutch, Swedish, Greek, Danish, Finnish, Norwegian and
+  Slovak too, with the launcher. Hungarian and Indonesian now address you informally everywhere, as
+  the rest of the launcher does.
+- Undo after removing something from home covers Android widgets too.
+- The store keeps its official tab, next to Omalauncher's animated wallpapers and entries that go
+  together.
+- Linux's shut down switch, the gestures and the app icon settings stay OmaLauncher++'s. The
+  assistant opens settings › linux when Linux is shut down.
+- proot carries Omalauncher's newest pipe fix and OmaLauncher++'s, which keeps Linux from freezing
+  when Claude starts an MCP server.
+- Fix: the private space stayed hidden after an update to Android 16 or newer when the drawer's old
+  "hide while locked" switch had been left on. Only Android's own setting counts there now.
+
+### From Omalauncher 2.1.0 to 2.3.0
+
+- OmaLauncher++ can be the phone's assistant: hold the power button or swipe in from a corner, and
+  the voice orb pops up over any app, already listening. It unlocks the phone first, and the texts
+  and call log Android gives its assistant stay off for widgets until you allow them.
+- Removing an app, folder or widget from home can be undone for a few seconds, with its place and
+  its saved data.
+- The store has animated wallpapers for home and the lock screen, and entries that go together, such
+  as a face and its app drawer, install in one tap.
+- A panel can dress the prompt bar under it with its own colors, font and corners (`bar`, owl 35).
+- Voice runs a command only when the whole reply is a yes: "OK stop" used to approve it. "Always"
+  covers only what the agent said it would do, and agents' questions show their choices.
+- The editor keeps unsaved text when Android closes it, and asks before saving over a file that
+  something else changed.
+- A widget that works for over two seconds in one update is stopped, with a retry on its tile,
+  instead of freezing the launcher. Many large widgets no longer run it out of memory at start.
+- GPU acceleration works on phones with a Mali-G715, such as the Pixel 8 and 9.
+- Two-finger scrolling on a touchpad scrolls Linux windows and terminals. The keyboard opens for a
+  terminal inside an app, with the row of extra keys.
+- Text, the accent, red and green stay readable in themes where they are too faint, and themes over
+  200 MB install.
+- Fix: a program waiting for typing froze everything else in its Linux window, a widget command that
+  leaves a process in the background held up the next ones, widgets under 20 fps ran too often on a
+  120 Hz screen, sound from Linux stuttered on some phones, edits from Linux to style.toml could take
+  30 seconds to show, and pressing Home or opening Voice again during a backup crashed the launcher.
+
 ## 2.9.1 (versionCode 50) – 2026-12-20
 
 Each home page can have its own background, an image or an animated wallpaper, and Linux no longer
