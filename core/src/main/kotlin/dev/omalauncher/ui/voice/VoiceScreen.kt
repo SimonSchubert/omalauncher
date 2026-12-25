@@ -52,6 +52,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.clearText
 import androidx.compose.foundation.text.input.rememberTextFieldState
+import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -124,6 +125,18 @@ import kotlin.math.min
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
+internal fun typingDraft(
+    draft: CharSequence,
+    listening: Boolean,
+    speech: String,
+): String? {
+    if (!listening) return null
+    val heard = speech.trim()
+    if (heard.none(Char::isLetterOrDigit)) return null
+    val space = if (draft.isEmpty() || draft.last().isWhitespace()) "" else " "
+    return "$draft$space$heard"
+}
+
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun VoiceScreen(
@@ -195,7 +208,9 @@ fun VoiceScreen(
 
     fun switchTyping() {
         if (!typing) {
+            val text = typingDraft(draft.text, speech.listening, speech.text)
             speech.cancel()
+            if (text != null) draft.setTextAndPlaceCursorAtEnd(text)
             session.type(true)
         } else {
             session.type(false)
