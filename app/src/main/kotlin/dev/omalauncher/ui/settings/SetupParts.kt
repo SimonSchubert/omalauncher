@@ -292,4 +292,4 @@ internal fun Appear(
     ) { content() }
 }
 
-internal val Subtle get() = Palette.foreground.copy(alpha = 0.6f)
+internal val Subtle get() = Palette.subtle
