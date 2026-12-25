@@ -46,6 +46,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import dev.omalauncher.system.registerNotExported
+import java.time.LocalDate
 
 data class AndroidApp(
     val label: String,
@@ -226,7 +227,8 @@ class AndroidAppCatalog(
     private var packRead: String? = null
     private var started = false
 
-    private val drawnWith = HashMap<String, String?>()
+    private val drawnIcons = DrawnIcons()
+    private var dayRead: LocalDate? = null
 
     private class Landed(
         val icon: ImageBitmap,
@@ -287,6 +289,13 @@ class AndroidAppCatalog(
                 }
             }
         context.registerNotExported(changed) { reload() }
+        val clock =
+            IntentFilter().apply {
+                addAction(Intent.ACTION_DATE_CHANGED)
+                addAction(Intent.ACTION_TIME_CHANGED)
+                addAction(Intent.ACTION_TIMEZONE_CHANGED)
+            }
+        context.registerNotExported(clock) { if (LocalDate.now() != dayRead) reload() }
         reload()
     }
 
@@ -483,10 +492,12 @@ class AndroidAppCatalog(
                     masks.keys.removeAll { it.startsWith("$evict/") }
                 }
                 val wanted = iconPack
+                val day = LocalDate.now()
+                dayRead = day
                 if (wanted != packRead || (wanted != null && evict == wanted)) {
                     pack = wanted?.let { withContext(Dispatchers.IO) { IconPack.load(context, it) } }
                     packRead = wanted
-                    drawnWith.clear()
+                    drawnIcons.clear()
                 }
                 val iconPack = pack
                 val dpi = context.resources.displayMetrics.densityDpi
@@ -495,6 +506,7 @@ class AndroidAppCatalog(
                 var works = emptySet<Long>()
                 var canList = false
                 var made = emptyList<Pair<ShortcutInfo?, AndroidShortcut>>()
+                var calendars = emptySet<String>()
                 val listed = shortcuts.toList()
                 // The system can fail a call partway: a label's lookup threw BadParcelableException on a Galaxy A15
                 // when its process died or binder ran out of buffer.
@@ -509,6 +521,7 @@ class AndroidAppCatalog(
                             // The system lists the profiles it lets a launcher see, ours included.
                             val profiles = listOf(me) + runCatching { launcherApps.profiles }.getOrDefault(emptyList()).filter { it != me }
                             canList = canListShortcuts()
+                            calendars = calendarPackages()
                             profiles
                                 .flatMap { user ->
                                     val profile = if (user == me) null else userManager.getSerialNumberForUser(user)
@@ -547,11 +560,12 @@ class AndroidAppCatalog(
                 val present = (list.map { it.key } + pinned.map { it.key }).toHashSet()
                 icons.keys.retainAll(present)
                 masks.keys.retainAll(present)
-                drawnWith.keys.retainAll(present)
+                drawnIcons.keepOnly(present)
                 val first = iconsFirst()
                 for ((info, app) in infos.sortedBy { it.second.key !in first }) {
-                    if (app.key !in icons || drawnWith[app.key] != wanted || app.key !in drawnWith) {
-                        loadIcon(app.key, app.profile, app.clone, now = app.key in first, drawn = { drawnWith[app.key] = wanted }) { iconPack?.drawable(app.component, dpi) ?: info.getIcon(0) }
+                    val look = DrawnIcons.Look(wanted, day.takeIf { app.component.packageName in calendars })
+                    if (app.key !in icons || drawnIcons.outdated(app.key, look)) {
+                        loadIcon(app.key, app.profile, app.clone, now = app.key in first, drawn = { drawnIcons.drew(app.key, look) }) { iconPack?.drawable(app.component, dpi) ?: info.getIcon(0) }
                     }
                 }
                 // Apps change a shortcut's icon without an update.
@@ -560,6 +574,13 @@ class AndroidAppCatalog(
                 }
             }
     }
+
+    @WorkerThread
+    private fun calendarPackages(): Set<String> =
+        runCatching { context.packageManager.queryIntentActivities(Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_APP_CALENDAR), 0) }
+            .onFailure { Log.w(TAG, "cannot list calendar apps", it) }
+            .getOrDefault(emptyList())
+            .mapTo(HashSet()) { it.activityInfo.packageName }
 
     private fun reloadShortcuts(
         packageName: String,
