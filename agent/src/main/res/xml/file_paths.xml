@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<paths>
-    <files-path name="guest" path="arch/" />
-    <files-path name="tmp" path="tmp/" />
-    <files-path name="xdg" path="xdg/" />
-    <external-path name="phone" path="." />
-    <cache-path name="share" path="share/" />
-</paths>

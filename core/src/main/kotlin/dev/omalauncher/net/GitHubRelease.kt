@@ -17,7 +17,7 @@ import org.json.JSONArray
 /** An install an F-Droid client made never asks GitHub: F-Droid ships each release some days later and updates it itself. */
 class GitHubRelease(
     private val context: Context,
-    private val tagPrefix: String,
+    private val repo: String,
 ) {
     private val fromFdroid = installerOf(context) in FDROID_CLIENTS
     private val scope = MainScope()
@@ -37,8 +37,8 @@ class GitHubRelease(
         checking = true
         scope.launch {
             try {
-                val json = withContext(Dispatchers.IO) { String(httpGet(RELEASES)) }
-                val found = newerRelease(json, tagPrefix, BuildConfig.VERSION_NAME)
+                val json = withContext(Dispatchers.IO) { String(httpGet("https://api.github.com/repos/$repo/releases?per_page=100")) }
+                val found = newerRelease(json, BuildConfig.VERSION_NAME)
                 page = found?.second
                 newer = found?.first
                 checkedAt = System.currentTimeMillis()
@@ -57,17 +57,15 @@ class GitHubRelease(
 
     internal companion object {
         const val TAG = "GitHubRelease"
-        const val RELEASES = "https://api.github.com/repos/SimonSchubert/omalauncher/releases?per_page=100"
         const val CHECK_EVERY = 60 * 60_000L
 
         val FDROID_CLIENTS = setOf("org.fdroid.fdroid", "org.fdroid.basic", "com.looker.droidify", "com.machiav3lli.fdroid")
 
         private val VERSION = Regex("""\d+(?:\.\d+)*""")
 
-        /** GitHub releases also hold drafts, pre-releases and other tags, like mesa-zink-…; Omalauncher's are like v1.5.0, Omaracle's like omaracle-v1.0.0. */
+        /** GitHub releases also hold drafts, pre-releases and other tags, like mesa-zink-…; the apps' are like v1.5.0. */
         fun newerRelease(
             json: String,
-            tagPrefix: String,
             current: String,
         ): Pair<String, String>? {
             val releases = JSONArray(json)
@@ -76,8 +74,8 @@ class GitHubRelease(
                     val r = releases.getJSONObject(i)
                     if (r.optBoolean("draft") || r.optBoolean("prerelease")) return@mapNotNull null
                     val tag = r.optString("tag_name")
-                    val version = tag.removePrefix(tagPrefix)
-                    if (!tag.startsWith(tagPrefix) || !VERSION.matches(version)) return@mapNotNull null
+                    val version = tag.removePrefix("v")
+                    if (!tag.startsWith("v") || !VERSION.matches(version)) return@mapNotNull null
                     version to r.optString("html_url")
                 }
             return versions.filter { compareVersions(it.first, current) > 0 }.maxWithOrNull { a, b -> compareVersions(a.first, b.first) }

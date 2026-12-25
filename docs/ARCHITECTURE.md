@@ -26,23 +26,25 @@ Paths are under `app/src/main/kotlin/dev/omalauncher/` or
 `core/src/main/kotlin/dev/omalauncher/` unless they start with a module folder;
 the OWL language is under `owl/src/main/kotlin/dev/omalauncher/widgets/`.
 
-`agent/` is Omaracle (`dev.omaracle`), the app with only the voice agent, without
-the launcher. `core/` is what both need: Linux without
+Omaracle (`dev.omaracle`) is the app with only the voice agent, without the launcher. It's in
+[omaracle-android](https://github.com/SimonSchubert/omaracle-android), which has this repository as a
+submodule at a pinned commit. `core/` is what both need: Linux without
 windows, the coding agents, Voice, the screen agent, the built-in terminal, and
 the UI, theme and storage code under them, with their strings, assets and C. It
-isn't a Gradle module: `app` and `agent` each compile the folder as their own
+isn't a Gradle module: both apps compile the folder as their own
 source, which the build plugin both apply sets up (`build-logic/`, `SharedAppPlugin.kt`, with their
 SDK versions, signing, shared dependencies and the checks of the fetched native libraries), so packages, `R`, `BuildConfig` and
-`internal` work as if it were in either. That's why `agent`'s namespace is
+`internal` work as if it were in either. That's why Omaracle's namespace is
 `dev.omalauncher` too; its own code is in the package `dev.omaracle`. Code in `core/` uses nothing from
 `app/`; what differs between the apps comes in through `VoiceHost`,
 `HasVoiceHost`, `CorePackages`, `VoiceSetup` and `GuestCommand` (the command in
 Linux: `omalauncher` or `omaracle`, whose texts `ownWords` makes from the
-launcher's). A string in `agent/src/main/res` replaces the shared one of the same
+launcher's). A string in Omaracle's own `res` replaces the shared one of the same
 name. Its C is built by
 `core/src/main/cpp/shared.cmake`, which the app's `CMakeLists.txt` includes. The libraries the `scripts/fetch-*.sh`
 scripts build are in `core/` too, gitignored. Its
-tests are in `app/src/test`, where `Sources` finds a file in either folder.
+tests are in `app/src/test`, where `Sources` finds a file in either folder; the checks both apps run on
+their own texts are in `core/src/test`.
 
 - the package root: the `Application`, `Runtime` (the one object that holds
   the launcher's services and wires them together), and the activities and
@@ -312,9 +314,8 @@ build flavor asks Google Play when settings opens (`LauncherUpdates.kt` in
 F-Droid) has a twin of that class without Play's closed-source library: it
 asks GitHub's releases API instead (at most hourly) and "update" opens the
 release page. Installs made by an F-Droid client never ask; F-Droid updates
-them. Omaracle asks the same way (`net/GitHubRelease.kt` in `core/`): both apps'
-releases are in this repository, told apart by their tags, `v2.3.0` and
-`omaracle-v1.0.0`, and each app reads only its own.
+them. Omaracle asks the same way (`net/GitHubRelease.kt` in `core/`), about
+the releases of its own repository.
 
 Pinned versions: `ThemeStore.OMARCHY_REF` (the Omarchy commit) with
 `ThemeStore.BACKGROUNDS_REF` (the omarchy-themes-backgrounds commit, where the

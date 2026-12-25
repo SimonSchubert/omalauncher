@@ -41,10 +41,9 @@ has the themes, wallpapers, Android apps and the widgets that don't run commands
 Omaracle is Omalauncher's voice agent as an app of its own, for any home screen:
 you talk to a coding agent that runs in Linux on the phone, also from a popup
 over other apps when it is the phone's assistant, and it uses your apps when you
-let it. It is on GitHub only: the APKs are under
-[releases](https://github.com/SimonSchubert/omalauncher/releases?q=omaracle&expanded=true),
-with tags like `omaracle-v1.0.0`. In Obtainium, add this repository and filter
-the release titles by `Omaracle`.
+let it. It has a repository of its own,
+[omaracle-android](https://github.com/SimonSchubert/omaracle-android), with its
+releases.
 
 ## Using it
 
@@ -154,7 +153,7 @@ JAVA_HOME=<JDK 17> ./scripts/fetch-sherpa.sh  # sherpa-onnx, voice's speech reco
 adb push ArchLinuxARM-aarch64-latest.tar.gz /sdcard/Android/data/dev.omalauncher/files/
 ```
 
-Tests: `./gradlew :owl:test :app:testFossDebugUnitTest :agent:testDebugUnitTest`. `./gradlew :owl:owlJar`
+Tests: `./gradlew :owl:test :app:testFossDebugUnitTest`. `./gradlew :owl:owlJar`
 builds `owl/build/cli/owl.jar`, the checker the widget store's CI runs.
 
 In debug builds you can launch guest commands with
@@ -171,8 +170,7 @@ In debug builds you can launch guest commands with
 ## Layout
 
 - `app/`: the Android app (Kotlin, Jetpack Compose, and the JNI bridge in `src/main/cpp`)
-- `agent/`: Omaracle, the app with only the voice agent
-- `core/`: the code both apps share
+- `core/`: the code shared with [Omaracle](https://github.com/SimonSchubert/omaracle-android)
 - `owl/`: the widget language and the `owl` command line, plain Kotlin
 - `art/`: SVG masters for the app, agent and store icons
 - `store/`: Play listing sources (screenshot frames, privacy policy)

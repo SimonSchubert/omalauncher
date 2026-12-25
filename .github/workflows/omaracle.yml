@@ -1,0 +1,37 @@
+name: omaracle
+
+# Builds Omaracle (github.com/SimonSchubert/omaracle-android) with this commit's core/ instead of the one it pins, so a
+# change that breaks it shows here before the pin moves.
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: omaracle-${{ github.ref }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: SimonSchubert/omaracle-android
+
+      - uses: actions/checkout@v7
+        with:
+          path: omalauncher
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 25
+
+      - uses: gradle/actions/setup-gradle@v6
+
+      - uses: ./omalauncher/.github/actions/sherpa
+
+      - name: Test and build
+        run: ./gradlew :app:testDebugUnitTest :app:assembleDebug

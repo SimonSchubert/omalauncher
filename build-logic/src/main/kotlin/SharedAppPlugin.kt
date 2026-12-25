@@ -19,11 +19,11 @@ private val releaseBuild = Regex("pre\\w*ReleaseBuild")
 
 class SharedAppPlugin : Plugin<Project> {
     override fun apply(project: Project) {
-        val core = project.rootProject.file("core")
+        val core = File(project.sharedRoot, "core")
         val sherpa = File(core, "libs/sherpa-onnx.aar")
         project.configureAndroid(core)
         project.extensions.configure<ComposeCompilerGradlePluginExtension> {
-            stabilityConfigurationFiles.add(project.rootProject.layout.projectDirectory.file("core/compose-stability.conf"))
+            stabilityConfigurationFiles.add(project.layout.projectDirectory.file("$core/compose-stability.conf"))
         }
         project.addDependencies(sherpa)
         project.checkProot(File(core, "src/main/jniLibs/arm64-v8a"))
@@ -32,11 +32,14 @@ class SharedAppPlugin : Plugin<Project> {
     }
 }
 
+private val Project.sharedRoot: File
+    get() = gradle.includedBuild("build-logic").projectDir.parentFile
+
 private fun Project.configureAndroid(core: File) {
     val uploadKey =
         rootProject.file("keystore.properties").takeIf { it.exists() }
             ?.let { f -> Properties().apply { f.inputStream().use(::load) } }
-    val prootNdk = shellValue(rootProject.file(PROOT_SCRIPT), "NDK_VERSION")
+    val prootNdk = shellValue(File(sharedRoot, PROOT_SCRIPT), "NDK_VERSION")
 
     extensions.configure<ApplicationExtension> {
         namespace = "dev.omalauncher"
@@ -59,6 +62,8 @@ private fun Project.configureAndroid(core: File) {
             jniLibs.directories.clear()
             jniLibs.directories.add("$core/src/main/jniLibs")
         }
+
+        sourceSets.getByName("test") { kotlin.directories.add("$core/src/test/kotlin") }
 
         dependenciesInfo {
             includeInApk = false
@@ -131,10 +136,10 @@ private fun Project.checkProot(libs: File) {
         doFirst { check(proot.exists()) { "$proot is missing; run $PROOT_SCRIPT" } }
     }
     tasks.matching { it.name.matches(anyBuild) }.configureEach {
-        val root = rootProject.projectDir
+        val root = sharedRoot
         val sources =
-            listOf(rootProject.file(PROOT_SCRIPT)) +
-                rootProject.fileTree("patches/proot").files.filter { !it.name.startsWith(".") }.sortedBy { it.relativeTo(root).invariantSeparatorsPath }
+            listOf(File(sharedRoot, PROOT_SCRIPT)) +
+                fileTree(File(root, "patches/proot")).files.filter { !it.name.startsWith(".") }.sortedBy { it.relativeTo(root).invariantSeparatorsPath }
         inputs.files(sources)
         doFirst {
             if (!proot.exists()) return@doFirst
@@ -146,7 +151,7 @@ private fun Project.checkProot(libs: File) {
 }
 
 private fun Project.checkGhostty(vt: File) {
-    val script = rootProject.file(GHOSTTY_SCRIPT)
+    val script = File(sharedRoot, GHOSTTY_SCRIPT)
     tasks.matching { it.name.matches(anyBuild) }.configureEach {
         inputs.file(script)
         doFirst {
@@ -157,7 +162,7 @@ private fun Project.checkGhostty(vt: File) {
 }
 
 private fun Project.checkSherpa(aar: File) {
-    val script = rootProject.file(SHERPA_SCRIPT)
+    val script = File(sharedRoot, SHERPA_SCRIPT)
     tasks.matching { it.name.matches(anyBuild) }.configureEach {
         inputs.file(script)
         doFirst {

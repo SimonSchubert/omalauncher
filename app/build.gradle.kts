@@ -40,7 +40,6 @@ tasks.withType<Test>().configureEach {
     inputs.dir("src/main/assets/widgets")
     inputs.dir("src/main/cpp")
     inputs.dir(rootProject.file("core/src"))
-    inputs.dir(rootProject.file("agent/src"))
     inputs.dir("src/main/assets")
     inputs.dir(rootProject.file("owl/src"))
     inputs.dir(rootProject.file("scripts"))

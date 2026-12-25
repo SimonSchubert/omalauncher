@@ -59,21 +59,6 @@ Bump `versionCode` for every upload and add its changelog. When releasing, add t
 release's most important changes, from the commits since the last one, to
 `CHANGELOG.md` under "Unreleased", and retitle that section with the version.
 
-## Omaracle
-
-Omaracle (`agent/`) is released on GitHub only, on its own schedule and with its own version:
-
-1. Bump `versionCode` and `versionName` in `agent/build.gradle.kts`.
-2. Write `agent/release-notes/<versionName>.md`; it is the text of the GitHub release.
-3. `git tag omaracle-v<versionName> && git push origin omaracle-v<versionName>`
-
-The tag starts `.github/workflows/release-omaracle.yml`, which tests, builds and signs with the same
-key as the launcher's and attaches `omaracle-<versionName>.apk`, `SHA256SUMS` and
-`mapping-omaracle-<versionName>.txt`. The launcher's release keeps the "latest" badge. Never give an
-Omaracle release a tag that starts with `v` and a digit: installed launchers would offer it as their update.
-
-Install the published APK on a phone with Play Protect on, as above; its verdict is separate from the launcher's.
-
 ## Store assets
 
 - `art/`: the SVG masters. `scripts/make-icons.sh` renders the app and agent

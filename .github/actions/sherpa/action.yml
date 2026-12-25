@@ -1,0 +1,34 @@
+name: sherpa-onnx
+description: The NDK and sherpa-onnx, which both apps need to compile, kept until fetch-sherpa.sh changes
+
+runs:
+  using: composite
+  steps:
+    - id: paths
+      shell: bash
+      run: |
+        root=$(cd "$GITHUB_ACTION_PATH/../../.." && pwd)
+        echo "root=$root" >> "$GITHUB_OUTPUT"
+        echo "libs=$(realpath --relative-to="$GITHUB_WORKSPACE" "$root/core/libs")" >> "$GITHUB_OUTPUT"
+        echo "script=$(sha256sum "$root/scripts/fetch-sherpa.sh" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+
+    - name: Install the NDK
+      shell: bash
+      run: |
+        ndk=$(sed -n 's/^NDK_VERSION=//p' "${{ steps.paths.outputs.root }}/scripts/fetch-proot.sh")
+        [ -d "$ANDROID_HOME/ndk/$ndk" ] || yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;$ndk" >/dev/null
+
+    - uses: actions/cache@v6
+      id: sherpa
+      with:
+        path: ${{ steps.paths.outputs.libs }}
+        key: sherpa-onnx-${{ runner.os }}-${{ steps.paths.outputs.script }}
+
+    - name: Build sherpa-onnx
+      if: steps.sherpa.outputs.cache-hit != 'true'
+      shell: bash
+      run: |
+        root="${{ steps.paths.outputs.root }}"
+        cmake=$(sed -n 's/^CMAKE_VERSION=//p' "$root/scripts/fetch-sherpa.sh")
+        [ -d "$ANDROID_HOME/cmake/$cmake" ] || yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "cmake;$cmake" >/dev/null
+        JAVA_HOME=$JAVA_HOME_17_X64 "$root/scripts/fetch-sherpa.sh"

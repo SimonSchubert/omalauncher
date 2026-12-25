@@ -27,8 +27,8 @@ file.
 ./scripts/fetch-proot.sh      # once per checkout, and again when the build asks; needs bsdtar and python3
 ./scripts/fetch-ghostty-vt.sh # the built-in terminal's engine, the same way; without it its tests skip
 ./scripts/fetch-sherpa.sh     # voice's sherpa-onnx; the app doesn't compile without it. JAVA_HOME at JDK 17
-./gradlew :owl:test :app:testFossDebugUnitTest :agent:testDebugUnitTest :owl:owlJar
-./gradlew :app:assembleFossDebug :app:lintFossDebug :app:lintPlayDebug :agent:assembleDebug :agent:lintDebug
+./gradlew :owl:test :app:testFossDebugUnitTest :owl:owlJar
+./gradlew :app:assembleFossDebug :app:lintFossDebug :app:lintPlayDebug
 ./scripts/sanitize-c.sh       # the C's tests again with ASan and UBSan; needs gcc
 ```
 
@@ -76,9 +76,10 @@ These are what CI runs (`.github/workflows/ci.yml`), apart from
 - **No `inline` functions in owl that the app calls.** owl builds for JVM 17,
   the app for JVM 11, so an inline owl function fails the app build
   (`INLINE_FROM_HIGHER_PLATFORM`). Write a plain method instead.
-- **`core/` uses nothing from `app/` or `agent/`.** It's the code the launcher shares
-  with Omaracle (`agent/`), the app that has only the voice agent; both compile it as
-  their own source, so a change there must work in both. See
+- **`core/` uses nothing from `app/`.** It's the code the launcher shares
+  with Omaracle ([omaracle-android](https://github.com/SimonSchubert/omaracle-android)), the app that has
+  only the voice agent. It pins a commit of this repository and compiles `core/` as its own source, so a
+  change there must work in both; `.github/workflows/omaracle.yml` builds it with main's `core/`. See
   ARCHITECTURE.md "Source layout".
 - **UI text goes in `res/values/strings_<area>.xml`**, with a translation in
   every `values-*` folder (ar, cs, de, el, es, fa, fr, hu, in, it, ja, ko, nl, pl, pt, ro, ru, sv, th, tr, uk, vi, zh, and b+zh+Hant for Traditional Chinese). `HardcodedTextTest` fails on

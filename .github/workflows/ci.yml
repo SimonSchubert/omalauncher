@@ -59,7 +59,7 @@ jobs:
           JAVA_HOME=$JAVA_HOME_17_X64 scripts/fetch-sherpa.sh
 
       - name: Test
-        run: ./gradlew :owl:test :app:testFossDebugUnitTest :agent:testDebugUnitTest :owl:owlJar
+        run: ./gradlew :owl:test :app:testFossDebugUnitTest :owl:owlJar
 
       # The tests of the app's C again, built with AddressSanitizer and UndefinedBehaviorSanitizer (some seconds).
       - name: Test the C with sanitizers
@@ -68,7 +68,7 @@ jobs:
       # Builds without proot (scripts/fetch-proot.sh), which is enough to compile wlbridge and run lint.
       # The play build adds Play's in-app updates and their dependencies; linting it too catches what they break.
       - name: Build and lint
-        run: ./gradlew :app:assembleFossDebug :app:lintFossDebug :app:lintPlayDebug :agent:assembleDebug :agent:lintDebug
+        run: ./gradlew :app:assembleFossDebug :app:lintFossDebug :app:lintPlayDebug
 
       # The log shows only which test failed; its report has the message and the stack trace.
       - name: Upload test reports
