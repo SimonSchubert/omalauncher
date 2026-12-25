@@ -40,7 +40,6 @@
     <string name="ssh_key_hint">บรรทัดละหนึ่งคีย์ เหมือนในไฟล์ .pub: ssh-ed25519 AAAA… you@computer</string>
     <string name="ssh_add">เพิ่ม</string>
     <plurals name="ssh_keys_added">
-        <item quantity="one">เพิ่มแล้ว %d คีย์</item>
         <item quantity="other">เพิ่มแล้ว %d คีย์</item>
     </plurals>
     <string name="ssh_key_there">มีคีย์นั้นอยู่แล้ว</string>

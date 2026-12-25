@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="style_page_backgrounds">pozadia stránok</string>
+    <string name="style_page_backgrounds_fade">prelínať</string>
+    <string name="style_page_backgrounds_slide">posúvať</string>
+    <string name="page_background_title">pozadie stránky</string>
+    <string name="page_background_like_all">ako všetky stránky</string>
+    <string name="pages_background">pozadie</string>
+</resources>

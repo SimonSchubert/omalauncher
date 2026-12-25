@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="style_page_backgrounds">sidebakgrunner</string>
+    <string name="style_page_backgrounds_fade">ton over</string>
+    <string name="style_page_backgrounds_slide">skyv</string>
+    <string name="page_background_title">sidebakgrunn</string>
+    <string name="page_background_like_all">som alle sider</string>
+    <string name="pages_background">bakgrunn</string>
+</resources>

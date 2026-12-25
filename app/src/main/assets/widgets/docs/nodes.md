@@ -37,7 +37,8 @@ Every node also takes:
   (without `radius`, bordered elements follow the launcher's corner style: 0 for edge, 4 for soft, 8 for round;
   anything else matches it with `radius: 8 * corners`)
 - `opacity`, `rotation` (degrees), `scale`, `offset: [x, y]` (dp), `visible`
-- handlers: `onTap` (with `x`, `y`) and `onDrag` (with `dx`, `dy`, `x`, `y`). Since owl 13, `drag: horizontal` (or
+- handlers: `onTap` (with `x`, `y`) and `onDrag` (with `dx`, `dy`, `x`, `y`). An `x` or `y` of your own around the node,
+  like a loop's `for x in …`, wins over the handler's. Since owl 13, `drag: horizontal` (or
   `vertical`) has `onDrag` take only moves along it, so a list it's in still scrolls the other way, and `onDragEnd` runs as
   the finger lets go, with `vx` and `vy`, how fast it was moving in dp a second: a row that follows the finger with
   `offset: [dragX, 0]` can go when it's let go far out or flicked (see `controls.owl`); `onPress` as the finger goes down, before
@@ -54,7 +55,7 @@ Every node also takes:
   moved from there, `first(fingers)`, and a second finger can be on a button at the same time (see `examples/sunset-heist`).
   A node with `onTouch` keeps the moves, so nothing around it scrolls with them. In faces, apps, panels, key bars, the strip and a widget's `screen { }`,
   `onLongPress` (with `x`, `y`, owl 10); on a tile, long-press belongs to the home screen, which uses it
-  to move and resize tiles. A long press on a node that has `onTap` but no `onLongPress` goes to the nearest node around it
+  to move and resize tiles. A tile's `Popup` is over home, so a component shown in one gets its own long presses. A long press on a node that has `onTap` but no `onLongPress` goes to the nearest node around it
   that has one, with `x` and `y` in that node. A node with `onTap` or `onLongPress` ripples from where it's pressed, within its `radius`, in apps, panels, faces and screens; on a widget's tile and in a key bar it stays still.
   `ripple: false` (owl 14) leaves one still anywhere, for a node that shows its press itself; it needs `onTap` or `onLongPress`, so a node with only `onPress` takes no `ripple`.
   `onSwipe` (with `value`, owl 14) runs once a sideways swipe lifts, `left` for one from right to

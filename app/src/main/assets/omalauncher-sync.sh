@@ -164,12 +164,12 @@ local_theme_source() {
 }
 
 in_theme_catalog() {
-  local page=$PHONE/theme-catalog.html repo
-  if [[ ! -s $page ]] || (($(date +%s) - $(file_mtime "$page") > 86400)); then
-    curl -fsSL --max-time 20 --max-filesize 8388608 -o "$page.tmp" https://omarchy.org/themes/ 2>/dev/null && mv "$page.tmp" "$page" || rm -f "$page.tmp"
+  local list=$PHONE/theme-catalog.json repo
+  if [[ ! -s $list ]] || (($(date +%s) - $(file_mtime "$list") > 86400)); then
+    curl -fsSL --max-time 20 --max-filesize 8388608 -o "$list.tmp" https://cdn.themes.omarchy.org/v1/catalog.min.json 2>/dev/null && mv "$list.tmp" "$list" || rm -f "$list.tmp"
   fi
-  repo=$(sed -E 's|^https://github.com/||; s|/$||; s|\.git$||' <<<"$1" | tr 'A-Z' 'a-z')
-  grep -oiE 'href="https://github\.com/[^"]+"' "$page" 2>/dev/null | sed -E 's|^href="https://github.com/||I; s|"$||; s|/$||; s|\.git$||' | tr 'A-Z' 'a-z' | grep -xF -- "$repo" >/dev/null
+  repo=$(sed -E 's|/$||; s|\.git$||' <<<"$1" | tr 'A-Z' 'a-z')
+  jq -e --arg repo "$repo" 'any(.themes[]; .repo | ascii_downcase | sub("/$"; "") | sub("\\.git$"; "") == $repo)' "$list" >/dev/null 2>&1
 }
 
 # A theme this device doesn't have, from the GitHub repo $2. A phone installs it

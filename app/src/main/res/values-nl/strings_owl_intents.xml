@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="owl_intents_setting">waarden van andere apps</string>
+    <string name="owl_intents_setting_off">uit: geen app kan bepalen wat widgets tonen</string>
+    <string name="owl_intents_setting_on">aan: tasker en andere apps kunnen waarden instellen in widgets die ze aannemen</string>
+    <string name="owl_intents_allow">toestaan</string>
+    <string name="owl_intents_deny">uit</string>
+</resources>

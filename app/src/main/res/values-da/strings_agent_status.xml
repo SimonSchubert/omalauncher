@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="agent_status_channel">Kodeagenter</string>
+    <string name="agent_status_channel_description">Hvad hver kodeagent i en terminal laver: færdig, venter på dig eller beder om tilladelse</string>
+    <string name="agent_status_title">%1$s · %2$s</string>
+    <string name="agent_status_line">%1$s · %2$s</string>
+    <string name="agent_status_running">Arbejder</string>
+    <string name="agent_status_input">Venter på dig</string>
+    <string name="agent_status_permission">Beder om tilladelse</string>
+    <string name="agent_status_permission_terminal">Beder om tilladelse i terminalen</string>
+    <string name="agent_status_done">Færdig</string>
+    <string name="agent_status_allow">Tillad</string>
+    <string name="agent_status_deny">Afvis</string>
+    <string name="agent_status_setting">notifikationer</string>
+    <string name="agent_status_setting_description">Hver session i en terminal får en notifikation, der siger, når den er færdig eller venter på dig; beder den om tilladelse, kan du svare dér. Dine notifikationsindstillinger bestemmer, hvordan de lyder.</string>
+    <string name="agent_status_on">til</string>
+    <string name="agent_status_off">fra</string>
+</resources>

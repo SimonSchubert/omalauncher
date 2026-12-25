@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="agent_status_channel">Agenți de programare</string>
+    <string name="agent_status_channel_description">Ce face fiecare agent de programare dintr-un terminal: a terminat, te așteaptă sau cere permisiunea</string>
+    <string name="agent_status_title">%1$s · %2$s</string>
+    <string name="agent_status_line">%1$s · %2$s</string>
+    <string name="agent_status_running">Lucrează</string>
+    <string name="agent_status_input">Te așteaptă</string>
+    <string name="agent_status_permission">Cere permisiunea</string>
+    <string name="agent_status_permission_terminal">Cere permisiunea în terminal</string>
+    <string name="agent_status_done">Gata</string>
+    <string name="agent_status_allow">Permite</string>
+    <string name="agent_status_deny">Refuză</string>
+    <string name="agent_status_setting">notificări</string>
+    <string name="agent_status_setting_description">Fiecare sesiune dintr-un terminal primește o notificare care spune când a terminat sau când te așteaptă; la o cerere de permisiune poți răspunde direct acolo. Sunetul lor îl alegi din setările de notificări.</string>
+    <string name="agent_status_on">activate</string>
+    <string name="agent_status_off">dezactivate</string>
+</resources>

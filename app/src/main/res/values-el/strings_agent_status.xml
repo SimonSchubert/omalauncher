@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="agent_status_channel">Πράκτορες κώδικα</string>
+    <string name="agent_status_channel_description">Τι κάνει κάθε πράκτορας κώδικα σε τερματικό: τελείωσε, σε περιμένει ή ζητά άδεια</string>
+    <string name="agent_status_title">%1$s · %2$s</string>
+    <string name="agent_status_line">%1$s · %2$s</string>
+    <string name="agent_status_running">Δουλεύει</string>
+    <string name="agent_status_input">Σε περιμένει</string>
+    <string name="agent_status_permission">Ζητά άδεια</string>
+    <string name="agent_status_permission_terminal">Ζητά άδεια στο τερματικό</string>
+    <string name="agent_status_done">Τελείωσε</string>
+    <string name="agent_status_allow">Να επιτρέπεται</string>
+    <string name="agent_status_deny">Απόρριψη</string>
+    <string name="agent_status_setting">ειδοποιήσεις</string>
+    <string name="agent_status_setting_description">Κάθε συνεδρία σε τερματικό έχει μια ειδοποίηση που λέει πότε τελείωσε ή πότε σε περιμένει. Αν ζητά άδεια, μπορείς να απαντήσεις από εκεί. Τον ήχο τους τον ορίζουν οι ρυθμίσεις ειδοποιήσεων.</string>
+    <string name="agent_status_on">ενεργές</string>
+    <string name="agent_status_off">ανενεργές</string>
+</resources>

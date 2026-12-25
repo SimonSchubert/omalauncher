@@ -48,6 +48,8 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -161,7 +163,8 @@ fun PanelFrame(
             actions()
             if (onClose != null) {
                 val focus = closeFocus?.let { Modifier.focusRequester(it) } ?: Modifier
-                Symbol(Glyph.Close, Palette.red, focus.clickable(onClick = onClose).padding(8.dp), TextSize.Title)
+                val label = stringResource(R.string.home_news_close)
+                Symbol(Glyph.Close, Palette.red, focus.clickable(onClick = onClose).semantics { contentDescription = label }.padding(8.dp), TextSize.Title)
             }
         }
         Spacer(Modifier.height(8.dp))
@@ -236,7 +239,10 @@ fun PanelIcon(
 }
 
 @Composable
-fun ClearTextButton(onClear: () -> Unit) {
+fun ClearTextButton(
+    color: Color = Palette.muted,
+    onClear: () -> Unit,
+) {
     Box(
         Modifier
             .layout { measurable, constraints ->
@@ -246,7 +252,7 @@ fun ClearTextButton(onClear: () -> Unit) {
             .clickable(onClick = onClear)
             .padding(6.dp),
     ) {
-        Image(Icons.Close, stringResource(R.string.home_clear_text), Modifier.size(20.dp), colorFilter = ColorFilter.tint(Palette.muted))
+        Image(Icons.Close, stringResource(R.string.home_clear_text), Modifier.size(20.dp), colorFilter = ColorFilter.tint(color))
     }
 }
 

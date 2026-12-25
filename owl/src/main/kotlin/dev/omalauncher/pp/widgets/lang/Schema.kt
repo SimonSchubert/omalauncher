@@ -163,7 +163,8 @@ internal val SINCE =
         listOf("pickImage", PICK_INTO_STATE).associateWith { 31 } +
         mapOf(STORE_ACTION to 32, WALLPAPER_FILE to 32) +
         listOf("android.acceleration", "android.environment", "android.compass", "steps", "android.motion.spin").associateWith { 33 } +
-        mapOf("pixelIcons" to 34)
+        mapOf("pixelIcons" to 34) +
+        mapOf(PANEL_BAR to 35)
 
 const val STORE_APP = "launcher:store"
 
@@ -213,6 +214,10 @@ internal const val PANEL_FILE = "panel \"…\" { }"
 internal const val PANEL_OPACITY = "panel opacity"
 
 internal const val PANEL_KEYBOARD = "panel keyboard"
+
+internal const val PANEL_BAR = "panel bar"
+
+internal val PANEL_BAR_KEYS = setOf("background", "color", "muted", "accent", "border", "borderWidth", "bevel", "radius", "font", "fontSize")
 
 internal const val KEYBAR_FILE = "keybar \"…\" { }"
 
@@ -278,6 +283,8 @@ internal val HANDLER_PARAMS =
         "onProgress" to listOf("value"),
     )
 
+internal val POSITION = setOf("x", "y")
+
 internal val HANDLER_KINDS =
     mapOf(
         "onChange" to setOf("Slider", "Input"),
@@ -322,20 +329,6 @@ internal val CALL_HANDLERS = setOf("onTap", "onLongPress")
 internal val SMS_HANDLERS = setOf("onTap", "onLongPress", "onSubmit")
 
 internal val DELETE_HANDLERS = setOf("onTap", "onLongPress", "onDragEnd")
-
-internal const val CALLS_COMMAND = "read the phone's calls and contacts, once you allow it"
-
-internal const val SMS_COMMAND = "read your text messages, once you allow it"
-
-internal const val SMS_SEND_COMMAND = "send text messages when you tap"
-
-internal const val AIRPODS_COMMAND = "read and change the AirPods connected to the phone over Bluetooth, once you allow it"
-
-/** What the store's review lists for a widget that reads the SSH server, from the source. */
-internal const val SSH_READ = "read the launcher's SSH server: whether it's on, its port, the phone's addresses and the keys that may log in"
-
-/** What the store's review lists for a widget that switches the SSH server with ssh(...). */
-internal const val SSH_SWITCH = "turn the launcher's SSH server into Linux on and off"
 
 /** ssh(...)'s words that open the server, which only a tap may: off works anywhere. */
 val SSH_OPENS = setOf("on", "toggle")

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="snapshots_title">στιγμιότυπα</string>
+    <string name="snapshots_row_none">κανένα ακόμα · αναίρεσε μια ενημέρωση που χάλασε κάτι</string>
+    <plurals name="snapshots_row">
+        <item quantity="one">%d στιγμιότυπο για επαναφορά</item>
+        <item quantity="other">%d στιγμιότυπα για επαναφορά</item>
+    </plurals>
+    <string name="snapshots_body">Ένα στιγμιότυπο κρατά το σύστημα Linux όπως είναι: τα πακέτα του και ό,τι υπάρχει στα /etc, /usr, /var και /opt. Η επαναφορά του αναιρεί μια ενημέρωση που χάλασε κάτι. Τα /root και /home, τα δικά σου αρχεία, μένουν όπως είναι, εκτός αν επιλέξεις αλλιώς. Τα στιγμιότυπα μοιράζονται ό,τι δεν άλλαξε μεταξύ τους, οπότε ένα μετά από ενημέρωση πιάνει μόνο τον χώρο όσων άλλαξε εκείνη.</string>
+    <string name="snapshots_storage">%1$s ελεύθερα · τα στιγμιότυπα πιάνουν %2$s</string>
+    <string name="snapshots_take">στιγμιότυπο τώρα</string>
+    <string name="snapshots_low_space">ο χώρος είναι λίγος: το στιγμιότυπο πριν από ενημέρωση παραλείπεται όταν δεν χωρά</string>
+    <string name="snapshots_list">στιγμιότυπα</string>
+    <string name="snapshots_none">κανένα ακόμα</string>
+    <string name="snapshots_options">επιλογές</string>
+    <string name="snapshots_option_before_update">πριν από ενημερώσεις</string>
+    <string name="snapshots_option_on">στιγμιότυπο</string>
+    <string name="snapshots_option_off">κανένα</string>
+    <string name="snapshots_option_keep">διατήρηση</string>
+    <string name="snapshots_option_keep_hint">τα νεότερα. το επόμενο στιγμιότυπο διαγράφει τα παλιότερα</string>
+    <string name="snapshots_option_home">/root, /home</string>
+    <string name="snapshots_option_home_in">στα στιγμιότυπα</string>
+    <string name="snapshots_option_home_out">εκτός</string>
+    <string name="snapshots_reason_update">πριν από ενημέρωση</string>
+    <string name="snapshots_reason_manual">με το χέρι</string>
+    <string name="snapshots_details">%1$s · %2$s μόνο δικά του · σύστημα %3$s</string>
+    <string name="snapshots_restore">επαναφορά</string>
+    <string name="snapshots_delete">διαγραφή</string>
+    <string name="snapshots_restore_ask">επαναφορά του Linux σε αυτό το στιγμιότυπο;</string>
+    <string name="snapshots_restore_body">Το Linux τερματίζεται, γυρίζει όπως ήταν τότε και ξεκινά ξανά: γυρίζουν πίσω και όσα πακέτα εγκαταστάθηκαν ή ενημερώθηκαν από τότε. Τα /root και /home μένουν όπως είναι.</string>
+    <string name="snapshots_restore_body_home">Το Linux τερματίζεται, γυρίζει όπως ήταν τότε και ξεκινά ξανά: γυρίζουν πίσω και όσα πακέτα εγκαταστάθηκαν ή ενημερώθηκαν από τότε, όπως και τα /root και /home. Όσα αρχεία άλλαξαν εκεί από τότε χάνονται.</string>
+    <string name="snapshots_restore_home">/root, /home</string>
+    <string name="snapshots_restore_home_keep">διατήρηση</string>
+    <string name="snapshots_restore_home_back">επαναφορά</string>
+    <string name="snapshots_delete_ask">διαγραφή αυτού του στιγμιοτύπου;</string>
+    <string name="snapshots_job_taking">δημιουργία στιγμιοτύπου</string>
+    <string name="snapshots_job_restoring">επαναφορά στιγμιοτύπου</string>
+    <string name="snapshots_step_scanning">ανάγνωση του συστήματος…</string>
+    <string name="snapshots_step_storing">αποθηκεύτηκαν %1$s από %2$s</string>
+    <string name="snapshots_step_saving">αποθήκευση…</string>
+    <string name="snapshots_step_unpacking">%1$d από %2$d αρχεία</string>
+    <string name="snapshots_step_swapping">τοποθέτηση στη θέση του…</string>
+    <string name="snapshots_no_room">χωρίς στιγμιότυπο: χρειάζεται %1$s ελεύθερα και υπάρχουν %2$s</string>
+    <string name="snapshots_no_room_restore">δεν φτάνει ο χώρος για επαναφορά: χρειάζεται %1$s ελεύθερα και υπάρχουν %2$s</string>
+    <string name="snapshots_ran_out">ο χώρος λιγόστεψε, γι’ αυτό το στιγμιότυπο σταμάτησε</string>
+    <string name="snapshots_gone">αυτό το στιγμιότυπο δεν υπάρχει πια</string>
+    <string name="snapshots_damaged">ένα αρχείο του στιγμιοτύπου έχει καταστραφεί (%1$s). δεν άλλαξε τίποτα</string>
+</resources>

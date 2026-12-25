@@ -26,7 +26,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat.AccessibilityActionCompat
 import dev.omalauncher.pp.theme.Style
-import dev.omalauncher.pp.wayland.GuestImages
+import dev.omalauncher.pp.linux.GuestImages
 import dev.omalauncher.pp.wayland.Keys
 import dev.omalauncher.pp.widgets.lang.KeyNames
 import kotlin.concurrent.thread
@@ -34,13 +34,13 @@ import dev.omalauncher.pp.theme.LauncherStyle
 
 enum class Latch { Off, Once, Locked }
 
-class StickyModifier(
-    val code: Int,
-) {
-    var latch by mutableStateOf(Latch.Off)
+interface ImageSource {
+    fun launch()
 }
 
-interface KeyTarget {
+interface WindowKeys {
+    val focused: Boolean
+
     fun key(
         code: Int,
         pressed: Boolean,
@@ -48,13 +48,17 @@ interface KeyTarget {
 
     fun typeCodePoint(cp: Int)
 
-    fun paste(text: String)
+    fun insertText(text: String)
+}
 
-    fun composing(text: CharSequence) = Unit
+class StickyModifier(
+    val code: Int,
+) {
+    var latch by mutableStateOf(Latch.Off)
 }
 
 class KeyboardBridge(
-    private val wm: WindowManager,
+    private val windows: WindowKeys?,
     private val images: GuestImages,
 ) {
     var onShortcut: (Int) -> Boolean = { false }
@@ -84,7 +88,7 @@ class KeyboardBridge(
         // Back and a gamepad's buttons: B is Back once nothing takes it, the way out of a window or a terminal tile.
         if (event.keyCode in volumeKeys || event.keyCode == KeyEvent.KEYCODE_BACK || KeyEvent.isGamepadButton(event.keyCode)) return false
         val code = Keys.evdev(event) ?: event.scanCode.takeIf { it > 0 } ?: return false
-        if (wm.focused == null && target == null) return false
+        if (windows?.focused != true && target == null) return false
         if (!Keys.isModifier(code)) {
             holdImplied(event.metaState)
         } else if (event.action == KeyEvent.ACTION_DOWN) {
@@ -128,7 +132,7 @@ class KeyboardBridge(
         for (cp in text.codePoints().toArray()) {
             val mapped = if (cp <= 0xffff) KeyNames.forChar(cp.toChar()) else null
             if (mapped == null) {
-                if (!Character.isISOControl(cp)) target?.typeCodePoint(cp) ?: wm.server.postInput { typeCodePoint(cp) }
+                if (!Character.isISOControl(cp)) target?.typeCodePoint(cp) ?: windows?.typeCodePoint(cp)
                 continue
             }
             val (code, shift) = mapped
@@ -158,14 +162,14 @@ class KeyboardBridge(
             val text = paths.joinToString(" ")
             main.post {
                 target?.paste(text) ?: run {
-                    wm.server.insertText(text)
+                    windows?.insertText(text)
                     tap(Keys.KEY_INSERT, Keys.KEY_LEFTSHIFT)
                 }
             }
         }
     }
 
-    var imagePicker: ImagePicker? = null
+    var imagePicker: ImageSource? = null
 
     fun pickImages() {
         imagePicker?.launch()
@@ -251,7 +255,7 @@ class KeyboardBridge(
             down -= code
             implied -= code
         }
-        target?.key(code, pressed) ?: wm.server.postInput { key(code, pressed) }
+        target?.key(code, pressed) ?: windows?.key(code, pressed)
     }
 
     fun composing(text: CharSequence) {
@@ -296,14 +300,15 @@ class KeyboardSink(
             bridge.composing(value)
         }
 
-    private val flushComposing: () -> Unit = {
+    private fun typeComposing(): Boolean {
         val text = composing
-        if (text.isNotEmpty()) {
-            composing = ""
-            bridge.type(text)
-            imm().restartInput(this)
-        }
+        if (text.isEmpty()) return false
+        composing = ""
+        bridge.type(text)
+        return true
     }
+
+    private val flushComposing: () -> Unit = { if (typeComposing()) imm().restartInput(this) }
 
     override fun onAttachedToWindow() {
         super.onAttachedToWindow()
@@ -359,6 +364,8 @@ class KeyboardSink(
         // So Gboard's clipboard and screenshot suggestions can insert an image, see [KeyboardBridge.insertImage].
         outAttrs.contentMimeTypes = arrayOf("image/*")
         return object : BaseInputConnection(this, false) {
+            private var restartAfterEnter = false
+
             override fun setComposingText(
                 text: CharSequence,
                 newCursorPosition: Int,
@@ -428,7 +435,14 @@ class KeyboardSink(
                 if (event.action == KeyEvent.ACTION_MULTIPLE && event.keyCode == KeyEvent.KEYCODE_UNKNOWN) {
                     event.characters?.let(bridge::type)
                 } else {
+                    val enter = event.keyCode in enterKeys
+                    if (enter && event.action == KeyEvent.ACTION_DOWN && typeComposing()) restartAfterEnter = true
                     bridge.handle(event)
+                    // Android drops what the keyboard still sends on a connection from before a restart, the release too.
+                    if (enter && event.action == KeyEvent.ACTION_UP && restartAfterEnter) {
+                        restartAfterEnter = false
+                        imm().restartInput(this@KeyboardSink)
+                    }
                 }
                 return true
             }
@@ -504,5 +518,7 @@ private val impliedModifiers =
         Triple(KeyEvent.META_CTRL_ON, Keys.KEY_LEFTCTRL, Keys.KEY_RIGHTCTRL),
         Triple(KeyEvent.META_ALT_ON, Keys.KEY_LEFTALT, Keys.KEY_RIGHTALT),
     )
+
+private val enterKeys = setOf(KeyEvent.KEYCODE_ENTER, KeyEvent.KEYCODE_NUMPAD_ENTER)
 
 private val volumeKeys = setOf(KeyEvent.KEYCODE_VOLUME_UP, KeyEvent.KEYCODE_VOLUME_DOWN, KeyEvent.KEYCODE_VOLUME_MUTE)

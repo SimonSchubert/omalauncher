@@ -44,32 +44,16 @@
     <string name="settings_permissions_subtitle">الميكروفون، الموقع، الملفات، …</string>
 
     <!-- The permissions screen (ui/settings/PermissionsScreen.kt). Its rows reuse settings_local_network. -->
-    <string name="permissions_title">الأذونات</string>
-    <!-- The phone folders Linux reaches (PhoneFoldersRow, on top of this screen); Files is the app's name. -->
-    <string name="permissions_folders_title">مجلدات الهاتف</string>
-    <string name="permissions_folders_about">مجلدات صورك وتنزيلاتك ومستنداتك التي يصل إليها linux: في الملفات، وللوكلاء والنصوص البرمجية عبر omalauncher</string>
-    <!-- After permissions_folders_about, on Android 11 and newer; %1$s: where Linux sees the phone's storage, /sdcard. -->
-    <string name="permissions_folders_sdcard">ما يحفظه linux في ⁨%1$s/Download⁩ أو ⁨%1$s/Documents⁩ تراه التطبيقات الأخرى أيضا</string>
-    <string name="permissions_folders_add">إضافة مجلد</string>
-    <string name="permissions_folders_remove">إزالة</string>
-    <string name="permissions_folders_cant_keep">لم يسمح android للمشغّل بالاحتفاظ بهذا المجلد</string>
-    <string name="permissions_folders_no_picker">اختيار المجلدات غير متوفر على هذا الهاتف</string>
     <string name="permissions_note">يمكن للأدوات والوكلاء استخدام كل ما هو مفعّل هنا. المفاتيح بيد android: التفعيل يطلب الإذن، والإيقاف يفتح إعدادات android الخاصة به</string>
     <!-- %1$s is what uses the permission, like "the prompt bar's mic". -->
-    <string name="permissions_on">مفعّل · ⁨%1$s⁩</string>
-    <string name="permissions_off">غير مفعّل · ⁨%1$s⁩</string>
-    <string name="permissions_mic">الميكروفون</string>
     <string name="permissions_mic_uses">ميكروفون شريط الإدخال، الصوت، الأدوات التي تستمع</string>
-    <string name="permissions_location">الموقع</string>
     <string name="permissions_location_uses">تقريبي · أدوات مثل الطقس، أثناء ظهورها على الشاشة · الوكلاء عبر omalauncher location</string>
-    <string name="permissions_calendar">التقويم</string>
     <string name="permissions_calendar_uses">أحداثك، للقراءة فقط · أدوات التقويم · الوكلاء عبر omalauncher calendar</string>
     <string name="permissions_call_log">سجل المكالمات</string>
     <string name="permissions_call_log_uses">مكالماتك، وحذف ما تسحبه جانبا · تطبيقات الهاتف</string>
     <string name="permissions_sms">الرسائل النصية</string>
     <string name="permissions_sms_uses">رسائلك النصية، وإرسال ما تكتبه · تطبيقات وأدوات الرسائل</string>
     <string name="screen_lock_description">تتيح لـ Omalauncher قفل الشاشة عند النقر المزدوج على الشاشة الرئيسية أو عندما تطلب أداة ذلك. لا تتلقى أي أحداث ولا تقرأ شيئًا من الشاشة.</string>
-    <string name="permissions_restricted_settings">اضغط ⋮ › السماح بالإعدادات المقيّدة، ثم حاول مجددًا</string>
     <string name="permissions_contacts">جهات الاتصال</string>
     <string name="permissions_contacts_uses">الأسماء والأرقام، للقراءة فقط · تطبيقات الهاتف</string>
     <string name="permissions_phone">المكالمات الهاتفية</string>
@@ -78,7 +62,6 @@
     <string name="permissions_kept_calls_uses">واتساب وماسنجر، ومكالمات الهاتف عند غياب سجل المكالمات، من إشعاراتها · على الهاتف فقط · إيقافها يحذفها</string>
     <string name="permissions_bluetooth">بلوتوث</string>
     <string name="permissions_bluetooth_uses">بطاريات AirPods وإعداداتها · أدوات AirPods · الوكلاء عبر omalauncher airpods</string>
-    <string name="permissions_notifications">الإشعارات</string>
     <string name="permissions_notifications_uses">نظام linux أثناء عمله، والأدوات التي ترسل إليك إشعارات</string>
     <string name="permissions_notification_access">الوصول إلى الإشعارات</string>
     <string name="permissions_notification_access_uses">نقاط الإشعارات، ما يتم تشغيله الآن، ووضع عدم الإزعاج للأدوات</string>
@@ -86,65 +69,45 @@
     <string name="settings_android">إعدادات android</string>
     <string name="settings_android_subtitle">إعدادات نظام الهاتف</string>
     <string name="settings_licenses">التراخيص</string>
-    <string name="settings_licenses_subtitle">البرامج مفتوحة المصدر في Omalauncher</string>
+    <string name="settings_licenses_subtitle">البرمجيات المفتوحة المصدر في Omalauncher</string>
     <string name="settings_hall_of_fame">قاعة المشاهير</string>
     <string name="hall_of_fame_empty">لا توجد منشورات بعد</string>
     <string name="hall_of_fame_offline">تعذّر تحميل المنشورات من X</string>
-    <string name="hall_of_fame_intro">قائمة مختارة من الشاشات الرئيسية والإعدادات الرائعة من المجتمع. تريد أن تظهر شاشتك هنا؟ أشر إلى %1$s على X.</string>
+    <string name="hall_of_fame_intro">قائمة مختارة من الشاشات الرئيسية والتخصيصات الرائعة من المجتمع. تريد أن تظهر شاشتك هنا؟ أشر إلى ⁨%1$s⁩ على X.</string>
 
-    <!-- %1$s is what the running update does, like "upgrading packages". -->
-    <string name="settings_system_updating">جارٍ تحديث النظام: ⁨%1$s⁩…</string>
-    <string name="settings_system_update_failed">لم يكتمل أحد تحديثات النظام</string>
-    <string name="settings_retry">إعادة المحاولة</string>
-    <string name="settings_system_updates">تحديثات النظام</string>
     <string name="settings_widget_updates">الأدوات</string>
     <!-- The updates box's section for a newer launcher, on Google Play (Play builds) or GitHub releases (GitHub builds). -->
     <string name="settings_launcher_updates">المشغّل</string>
     <string name="settings_launcher_update_available">يتوفر إصدار جديد من Omalauncher على Google Play</string>
     <string name="settings_launcher_update_failed">تعذر على Google Play تحديث Omalauncher</string>
-    <!-- The running version and the newer one on GitHub releases (GitHub builds). -->
-    <string name="settings_launcher_update_github">⁨Omalauncher %1$s → %2$s⁩ على GitHub</string>
     <string name="settings_update_all">تحديث الكل</string>
-    <string name="settings_check">تحقق</string>
-    <string name="settings_update">تحديث</string>
-    <string name="settings_updating">جارٍ التحديث…</string>
-    <string name="settings_checking">جارٍ التحقق…</string>
-    <string name="settings_not_checked">لم يتم التحقق بعد</string>
-    <!-- %1$s is how long ago, like "5m ago". -->
-    <string name="settings_up_to_date">محدّث · آخر تحقق ⁨%1$s⁩</string>
     <string name="settings_store_unreachable">تعذر الوصول إلى المتجر</string>
     <!-- %1$s lists the edited widgets with their versions. -->
     <string name="settings_updates_held">معدّلة، لذلك لا يتم تحديثها هنا: ⁨%1$s⁩ · تحديث إحداها من المتجر يستبدل تعديلاتك</string>
-    <!-- Below a list cut short: how many lines are left out. -->
-    <string name="settings_more_lines">⁨+%1$d⁩ أخرى</string>
-    <string name="settings_just_now">الآن</string>
-    <string name="settings_minutes_ago">منذ %1$d د</string>
-    <string name="settings_hours_ago">منذ %1$d س</string>
-    <string name="settings_days_ago">منذ %1$d ي</string>
     <string name="permissions_steps">النشاط البدني</string>
     <string name="permissions_steps_uses">خطواتك اليوم من عدّاد الخطوات · أدوات الخطوات · الوكلاء عبر omalauncher steps</string>
     <string name="permissions_screen_agent">قفل الشاشة والوكلاء</string>
-    <string name="permissions_screen_agent_uses">خدمة إمكانية وصول · النقر المزدوج يقفل الشاشة · يقرأ الوكلاء في لينكس الشاشة ويلتقطون صورًا لها، وينقرون ويكتبون في التطبيقات التي تسمح بها · تظهر فقاعة الصوت فوق التطبيقات الأخرى</string>
-    <string name="screen_agent_description">تتيح لـ Omalauncher قفل الشاشة عند النقر المزدوج على الشاشة الرئيسية أو عندما تطلب أداة ذلك. يتيح لوكلاء البرمجة في لينكس Omalauncher قراءة ما على الشاشة والتقاط صور لها، والنقر والكتابة في تطبيق بعد أن تسمح به، ويُظهر فقاعة صوت Omalauncher فوق التطبيقات الأخرى أثناء المحادثة. إيقافه ينسى التطبيقات المسموح بها.</string>
-    <string name="backup_title">نسخة احتياطية</string>
+    <string name="permissions_screen_agent_uses">خدمة إمكانية الوصول · النقر المزدوج يقفل الشاشة · يقرأ الوكلاء في linux الشاشة ويلتقطون صورا لها، وينقرون ويكتبون في التطبيقات التي تسمح بها · تظهر فقاعة الصوت فوق التطبيقات الأخرى</string>
+    <string name="screen_agent_description">تتيح لـ Omalauncher قفل الشاشة عند النقر المزدوج على الشاشة الرئيسية أو عندما تطلب أداة ذلك. وتتيح لوكلاء البرمجة في نظام Linux داخل Omalauncher قراءة ما على الشاشة والتقاط صور لها، والنقر والكتابة في أي تطبيق بعد أن تسمح به، وتُظهر فقاعة صوت Omalauncher فوق التطبيقات الأخرى أثناء المحادثة. إيقافها يلغي السماح لكل التطبيقات التي سمحت بها.</string>
+    <string name="backup_title">النسخ الاحتياطي</string>
     <string name="backup_subtitle">تصدير أو استيراد الشاشة الرئيسية والأدوات والمظهر</string>
     <string name="backup_export">تصدير</string>
-    <string name="backup_left_out">ليس في الملف: لينكس وكل ما فيه، والأجهزة المتصلة، وكلمات المرور والمفاتيح المحفوظة في الأدوات. إلغاء تثبيت اللانشر يحذفها.</string>
+    <string name="backup_left_out">ليس في الملف: linux وكل ما فيه، والأجهزة المتصلة، وكلمات المرور والمفاتيح المحفوظة في الأدوات. إلغاء تثبيت المشغّل يحذفها.</string>
     <string name="backup_exporting">جارٍ التصدير…</string>
     <string name="backup_exported">تم التصدير</string>
-    <string name="backup_export_failed">فشل التصدير: %1$s</string>
+    <string name="backup_export_failed">فشل التصدير: ⁨%1$s⁩</string>
     <string name="backup_import">استيراد</string>
     <string name="backup_reading">جارٍ قراءة الملف…</string>
     <string name="backup_restarting">جارٍ إعادة التشغيل…</string>
-    <string name="backup_cant_read">تعذرت قراءة الملف: %1$s</string>
-    <string name="backup_not_an_export">هذا الملف ليس تصديرًا من omalauncher أو أنه تالف</string>
-    <string name="backup_newer">أُنشئ بواسطة omalauncher %1$s وهو أحدث من هذا. حدّث هذا اللانشر أولًا.</string>
+    <string name="backup_cant_read">تعذرت قراءة الملف: ⁨%1$s⁩</string>
+    <string name="backup_not_an_export">هذا الملف لم يُصدَّر من omalauncher أو أنه تالف</string>
+    <string name="backup_newer">أُنشئ في omalauncher ⁨%1$s⁩، وهو أحدث من الإصدار الحالي. حدّث هذا المشغّل أولا.</string>
     <string name="backup_confirm_title">استيراد هذا الملف؟</string>
-    <string name="backup_made">صُدّر في %1$s بواسطة omalauncher %2$s</string>
+    <string name="backup_made">صُدّر في ⁨%1$s⁩ بواسطة omalauncher ⁨%2$s⁩</string>
     <string name="backup_imported">تم الاستيراد</string>
     <string name="backup_import_failed">فشل الاستيراد. بقي كل شيء هنا كما كان.</string>
     <string name="backup_no_picker">لا يوجد منتقي ملفات في هذا الهاتف</string>
-    <string name="backup_export_about">يحفظ ما تحدده في ملف واحد. استورده في تثبيت آخر، مثل نسخة github.</string>
+    <string name="backup_export_about">يحفظ ما تحدده في ملف واحد. استورده في نسخة مثبتة أخرى، مثل نسخة github.</string>
     <string name="backup_contents">في الملف: %1$s</string>
     <string name="backup_part_home">الشاشة الرئيسية والأدوات</string>
     <string name="backup_part_home_about">الصفحات والمجلدات والأدوات وقيمها المحفوظة</string>
@@ -152,22 +115,22 @@
     <string name="backup_part_style_about">الشكل والإيماءات وسماتك وخلفياتك</string>
     <string name="backup_part_settings">إعدادات أخرى</string>
     <string name="backup_part_settings_about">اللغة والصوت والمحرر</string>
-    <string name="backup_import_about">يستبدل ما هنا بما في الملف. تبقى أدواتك الأخرى. لا يمكن التراجع عن ذلك: للاحتفاظ بما لديك صدّره أولًا. يُعاد تشغيل اللانشر وتُغلق تطبيقات لينكس المفتوحة.</string>
-    <string name="backup_imported_todo">إن كان هذا تثبيتًا جديدًا فأعد إعداد: الأذونات، وomalauncher كتطبيق الشاشة الرئيسية، ومجلدات الهاتف، والخلفية الحية، ولينكس، والأجهزة المتصلة، والاختصارات المثبتة، وكلمات المرور والمفاتيح في الأدوات إن لم تستوردها.</string>
-    <string name="backup_left_out_with_keys">ليس في الملف: لينكس وكل ما فيه، والأجهزة المتصلة. إلغاء تثبيت اللانشر يحذفها.</string>
+    <string name="backup_import_about">يستبدل ما هنا بما في الملف. تبقى أدواتك الأخرى. لا يمكن التراجع عن ذلك: للاحتفاظ بما لديك صدّره أولا. يُعاد تشغيل المشغّل وتُغلق تطبيقات linux المفتوحة.</string>
+    <string name="backup_imported_todo">إن كان هذا تثبيتا جديدا فأعد إعداد: الأذونات، و omalauncher كتطبيق الشاشة الرئيسية، ومجلدات الهاتف، والخلفية الحية، و linux، والأجهزة المتصلة، واختصارات التطبيقات على الشاشة الرئيسية، وكلمات المرور والمفاتيح في الأدوات إن لم تستوردها.</string>
+    <string name="backup_left_out_with_keys">ليس في الملف: linux وكل ما فيه، والأجهزة المتصلة. إلغاء تثبيت المشغّل يحذفها.</string>
     <string name="backup_part_keys">كلمات المرور والمفاتيح</string>
     <string name="backup_part_keys_about">المحفوظة في الأدوات، محمية بكلمة مرور تختارها</string>
-    <string name="backup_replaced">هذه الأدوات موجودة في المكانين. ما في الملف يحل محل ما لديك مع قيمه المحفوظة: %1$s</string>
+    <string name="backup_replaced">هذه الأدوات موجودة في المكانين. ما في الملف يحل محل ما لديك مع قيمه المحفوظة: ⁨%1$s⁩</string>
     <string name="backup_password">كلمة المرور</string>
     <string name="backup_password_again">أعد كتابة كلمة المرور</string>
     <string name="backup_password_new">اختر كلمة مرور</string>
     <string name="backup_password_about">تحمي كلمات المرور والمفاتيح في الملف. بدونها لا يمكن استيرادها، ولا أحد يستطيع استعادتها.</string>
-    <string name="backup_password_import">يحتوي الملف على كلمات مرور ومفاتيح. أدخل كلمة مروره، أو اترك الحقل فارغًا للاستيراد بدونها.</string>
+    <string name="backup_password_import">يحتوي الملف على كلمات مرور ومفاتيح. أدخل كلمة مروره، أو اترك الحقل فارغا للاستيراد بدونها.</string>
     <string name="backup_password_wrong">كلمة المرور خاطئة</string>
     <string name="backup_password_short">الحد الأدنى لعدد الأحرف: %1$d</string>
     <string name="backup_passwords_differ">كلمتا المرور غير متطابقتين</string>
-    <string name="backup_part_linux_apps">تطبيقات لينكس</string>
+    <string name="backup_part_linux_apps">تطبيقات linux</string>
     <string name="backup_part_linux_apps_about">قائمة بما ثبّتّه. يمكن تثبيتها من جديد بعد الاستيراد من الإعدادات › الحزم.</string>
     <string name="backup_part_none">لا يوجد</string>
-    <string name="settings_packages_missing">ينقص %1$d. اضغط لتثبيتها</string>
+    <string name="settings_packages_missing">حزم ناقصة: %1$d. انقر لتثبيتها</string>
 </resources>

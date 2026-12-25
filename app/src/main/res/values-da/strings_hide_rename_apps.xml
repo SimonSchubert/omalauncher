@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_tweaks_rename">omdøb</string>
+    <string name="app_tweaks_hide">skjul</string>
+    <string name="app_tweaks_unhide">vis igen</string>
+    <string name="app_tweaks_settings">skjulte apps</string>
+    <plurals name="app_tweaks_settings_subtitle">
+        <item quantity="one">%1$d skjult · skjul og omdøb apps</item>
+        <item quantity="other">%1$d skjulte · skjul og omdøb apps</item>
+    </plurals>
+    <string name="app_tweaks_settings_none">skjul og omdøb apps</string>
+    <string name="app_tweaks_title">skjulte apps</string>
+    <string name="app_tweaks_search">søg efter apps</string>
+    <string name="app_tweaks_intro">Skjulte apps vises ikke i appskuffen, blandt de seneste apps eller i linjens søgning; en, der ligger på startskærmen, bliver dér. En omdøbt app bruger sit nye navn overalt. Agenter kan ændre begge dele i ~/.config/omalauncher/apps/apps.toml.</string>
+    <string name="app_tweaks_find_hidden">find skjulte med hele navnet</string>
+    <string name="app_tweaks_on">til</string>
+    <string name="app_tweaks_off">fra</string>
+    <string name="app_tweaks_hidden_section">skjulte</string>
+    <string name="app_tweaks_shown_section">synlige</string>
+    <string name="app_tweaks_show">vis</string>
+    <string name="app_tweaks_none">ingen apps matcher</string>
+    <string name="app_tweaks_own_name">hed %1$s</string>
+    <string name="app_tweaks_kind_linux">linux</string>
+    <string name="app_tweaks_kind_owl">owl-app</string>
+    <string name="app_tweaks_kind_shortcut">genvej</string>
+    <string name="app_tweaks_kind_work">arbejde</string>
+    <string name="app_tweaks_kind_clone">klon</string>
+    <string name="app_tweaks_rename_title">omdøb %1$s</string>
+    <string name="app_tweaks_rename_hint">bruges overalt: på startskærmen, i appskuffen, blandt seneste apps og i søgningen</string>
+    <string name="app_tweaks_rename_confirm">omdøb</string>
+    <string name="app_tweaks_rename_reset">appens eget navn</string>
+</resources>

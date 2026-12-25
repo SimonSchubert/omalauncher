@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="snapshots_title">snapshots</string>
+    <string name="snapshots_row_none">inga än · återställ efter en uppdatering som förstörde något</string>
+    <plurals name="snapshots_row">
+        <item quantity="one">%d snapshot att återställa till</item>
+        <item quantity="other">%d snapshots att återställa till</item>
+    </plurals>
+    <string name="snapshots_body">En snapshot bevarar Linux-systemet som det är: paketen och allt i /etc, /usr, /var och /opt. Om du återställer en ångras en uppdatering som förstörde något. /root och /home, dina egna filer, lämnas som de är om du inte väljer något annat. Snapshots delar det som inte har ändrats mellan dem, så en som tas efter en uppdatering tar bara plats för det som ändrades.</string>
+    <string name="snapshots_storage">%1$s ledigt · snapshots använder %2$s</string>
+    <string name="snapshots_take">ta snapshot nu</string>
+    <string name="snapshots_low_space">det är ont om lagring: snapshoten före en uppdatering hoppas över när den inte får plats</string>
+    <string name="snapshots_list">snapshots</string>
+    <string name="snapshots_none">inga än</string>
+    <string name="snapshots_options">alternativ</string>
+    <string name="snapshots_option_before_update">före uppdateringar</string>
+    <string name="snapshots_option_on">ta snapshot</string>
+    <string name="snapshots_option_off">ta ingen</string>
+    <string name="snapshots_option_keep">behåll</string>
+    <string name="snapshots_option_keep_hint">de nyaste; nästa snapshot raderar äldre</string>
+    <string name="snapshots_option_home">/root, /home</string>
+    <string name="snapshots_option_home_in">tas med</string>
+    <string name="snapshots_option_home_out">utelämnas</string>
+    <string name="snapshots_reason_update">före en uppdatering</string>
+    <string name="snapshots_reason_manual">tagen manuellt</string>
+    <string name="snapshots_details">%1$s · %2$s egna data · system på %3$s</string>
+    <string name="snapshots_restore">återställ</string>
+    <string name="snapshots_delete">radera</string>
+    <string name="snapshots_restore_ask">återställa Linux till den här snapshoten?</string>
+    <string name="snapshots_restore_body">Linux stängs av, återgår till hur det var då och startar igen: paket som har installerats eller uppdaterats sedan dess återställs också. /root och /home lämnas som de är.</string>
+    <string name="snapshots_restore_body_home">Linux stängs av, återgår till hur det var då och startar igen: paket som har installerats eller uppdaterats sedan dess återställs också, och även /root och /home. Ändringar i filer där sedan dess går förlorade.</string>
+    <string name="snapshots_restore_home">/root, /home</string>
+    <string name="snapshots_restore_home_keep">behåll</string>
+    <string name="snapshots_restore_home_back">återställ</string>
+    <string name="snapshots_delete_ask">radera den här snapshoten?</string>
+    <string name="snapshots_job_taking">tar en snapshot</string>
+    <string name="snapshots_job_restoring">återställer en snapshot</string>
+    <string name="snapshots_step_scanning">läser systemet…</string>
+    <string name="snapshots_step_storing">%1$s av %2$s lagrat</string>
+    <string name="snapshots_step_saving">sparar…</string>
+    <string name="snapshots_step_unpacking">%1$d av %2$d filer</string>
+    <string name="snapshots_step_swapping">lägger det på plats…</string>
+    <string name="snapshots_no_room">ingen snapshot: den behöver %1$s ledigt, och %2$s finns</string>
+    <string name="snapshots_no_room_restore">för lite lagring för att återställa: det behövs %1$s ledigt, och %2$s finns</string>
+    <string name="snapshots_ran_out">lagringen höll på att ta slut, så snapshoten avbröts</string>
+    <string name="snapshots_gone">den här snapshoten är borta</string>
+    <string name="snapshots_damaged">en snapshotfil är skadad (%1$s); inget ändrades</string>
+</resources>

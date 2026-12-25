@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="owl_data_allow_location">ca să arate unde ești, permite locația la permisiuni</string>
+    <string name="owl_data_allow_steps">ca să îți numere pașii, permite activitatea fizică la permisiuni</string>
+</resources>

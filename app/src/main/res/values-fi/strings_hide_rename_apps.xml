@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_tweaks_rename">nimeä uudelleen</string>
+    <string name="app_tweaks_hide">piilota</string>
+    <string name="app_tweaks_unhide">tuo näkyviin</string>
+    <string name="app_tweaks_settings">piilotetut sovellukset</string>
+    <plurals name="app_tweaks_settings_subtitle">
+        <item quantity="one">%1$d piilossa · piilota ja nimeä sovelluksia</item>
+        <item quantity="other">%1$d piilossa · piilota ja nimeä sovelluksia</item>
+    </plurals>
+    <string name="app_tweaks_settings_none">piilota ja nimeä sovelluksia</string>
+    <string name="app_tweaks_title">piilotetut sovellukset</string>
+    <string name="app_tweaks_search">hae sovelluksia</string>
+    <string name="app_tweaks_intro">Piilotetut sovellukset eivät näy sovellusvalikossa, viimeisimmissä sovelluksissa eivätkä palkin haussa; aloitusnäytöllä oleva pysyy siellä. Uudelleen nimetyllä sovelluksella on uusi nimi kaikkialla. Agentit voivat muuttaa molempia tiedostossa ~/.config/omalauncher/apps/apps.toml.</string>
+    <string name="app_tweaks_find_hidden">löydä piilotetut koko nimellä</string>
+    <string name="app_tweaks_on">päällä</string>
+    <string name="app_tweaks_off">pois</string>
+    <string name="app_tweaks_hidden_section">piilossa</string>
+    <string name="app_tweaks_shown_section">näkyvissä</string>
+    <string name="app_tweaks_show">näytä</string>
+    <string name="app_tweaks_none">ei sopivia sovelluksia</string>
+    <string name="app_tweaks_own_name">alun perin %1$s</string>
+    <string name="app_tweaks_kind_linux">linux</string>
+    <string name="app_tweaks_kind_owl">owl-sovellus</string>
+    <string name="app_tweaks_kind_shortcut">pikakuvake</string>
+    <string name="app_tweaks_kind_work">työ</string>
+    <string name="app_tweaks_kind_clone">klooni</string>
+    <string name="app_tweaks_rename_title">uusi nimi: %1$s</string>
+    <string name="app_tweaks_rename_hint">käytössä kaikkialla: aloitusnäytöllä, sovellusvalikossa, viimeisimmissä sovelluksissa ja haussa</string>
+    <string name="app_tweaks_rename_confirm">nimeä</string>
+    <string name="app_tweaks_rename_reset">oma nimi</string>
+</resources>

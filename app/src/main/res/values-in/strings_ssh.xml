@@ -31,14 +31,14 @@
     <string name="ssh_local_network">Android menjauhkan launcher dari jaringan lokal, jadi perangkat lain tidak bisa menjangkaunya.</string>
     <string name="ssh_allow">izinkan</string>
     <string name="ssh_keys">kunci</string>
-    <string name="ssh_keys_none">Belum ada kunci: tambahkan kunci publik komputer Anda (~/.ssh/id_ed25519.pub; ssh-keygen -t ed25519 membuatnya).</string>
+    <string name="ssh_keys_none">Belum ada kunci: tambahkan kunci publik komputer kamu (~/.ssh/id_ed25519.pub; ssh-keygen -t ed25519 membuatnya).</string>
     <string name="ssh_paste_key">tempel kunci</string>
     <string name="ssh_key_file">dari file</string>
     <string name="ssh_keys_share_hint">Atau bagikan file .pub atau teks kunci ke OmaLauncher++.</string>
     <string name="ssh_remove">hapus</string>
     <string name="ssh_remove_confirm">hapus kunci ini</string>
     <string name="ssh_key_title">tambah kunci publik</string>
-    <string name="ssh_key_hint">Satu per baris, seperti di file .pub: ssh-ed25519 AAAA… anda@komputer</string>
+    <string name="ssh_key_hint">Satu per baris, seperti di file .pub: ssh-ed25519 AAAA… kamu@komputer</string>
     <string name="ssh_add">tambah</string>
     <plurals name="ssh_keys_added">
         <item quantity="other">%d kunci ditambahkan</item>
@@ -50,7 +50,7 @@
     <string name="ssh_password">masuk dengan kata sandi</string>
     <string name="ssh_password_off">nonaktif · hanya kunci</string>
     <string name="ssh_password_on">aktif · kurang aman</string>
-    <string name="ssh_password_warning">Kurang aman daripada kunci: siapa pun di jaringan bisa mencoba kata sandi. Gunakan yang panjang, dan hanya di jaringan yang Anda percaya.</string>
+    <string name="ssh_password_warning">Kurang aman daripada kunci: siapa pun di jaringan bisa mencoba kata sandi. Gunakan yang panjang, dan hanya di jaringan yang kamu percaya.</string>
     <string name="ssh_password_allow">izinkan</string>
     <string name="ssh_password_title">kata sandi root</string>
     <string name="ssh_password_hint">Minimal %1$d karakter. Root bisa masuk lewat ssh dengannya.</string>

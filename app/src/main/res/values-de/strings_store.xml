@@ -58,9 +58,9 @@
     <string name="store_official">offizielle %1$s, die mit OmaLauncher++ kommen, aus der App installiert</string>
     <string name="store_loading">lädt…</string>
     <!-- %1$s is what they are, like "widgets". -->
-    <string name="store_empty">noch keine %1$s</string>
-    <string name="store_no_new">keine neuen %1$s</string>
-    <string name="store_none_installed">keine %1$s aus dem store installiert</string>
+    <string name="store_empty">%1$s: noch keine</string>
+    <string name="store_no_new">%1$s: nichts neues</string>
+    <string name="store_none_installed">%1$s: keine aus dem store installiert</string>
     <!-- %1$s is what was searched for. -->
     <string name="store_no_match">keine treffer für „%1$s“</string>
 
@@ -216,13 +216,13 @@
     <string name="store_cancel">abbrechen</string>
     <string name="store_add">hinzufügen</string>
 
-    <!-- The community themes listed on omarchy.org/themes. -->
+    <!-- The community themes listed on themes.omarchy.org. -->
     <string name="store_theme_title">community-themes</string>
     <plurals name="store_theme_search">
         <item quantity="one">%1$d theme durchsuchen</item>
         <item quantity="other">%1$d themes durchsuchen</item>
     </plurals>
-    <string name="store_theme_header">von der community, gelistet auf omarchy.org/themes · installiert von GitHub</string>
+    <string name="store_theme_header">von der community, gelistet auf themes.omarchy.org · installiert von GitHub</string>
     <string name="store_theme_sort">sortieren</string>
     <string name="store_theme_sort_listed">wie gelistet</string>
     <string name="store_theme_sort_newest">neueste</string>
@@ -245,7 +245,7 @@
     <!-- %1$s is the theme's name, %2$d how many megabytes have downloaded. -->
     <string name="store_theme_installing">installiert %1$s… %2$d MB</string>
     <!-- %1$s is why, an error message from the system. -->
-    <string name="store_theme_catalog_failed">konnte omarchy.org/themes nicht laden: %1$s</string>
+    <string name="store_theme_catalog_failed">konnte themes.omarchy.org nicht laden: %1$s</string>
     <string name="store_theme_page_changed">die seite hat sich geändert, lesen klappt nicht mehr</string>
     <!-- %1$s is what the user gave as the theme's repo. -->
     <string name="store_theme_not_github">kein GitHub-repo: %1$s</string>
@@ -262,4 +262,16 @@
     <string name="store_kind_wallpapers">animierte hintergründe</string>
     <string name="store_kind_wallpaper">animierter hintergrund</string>
     <string name="store_pick_wallpaper">tipp einen animierten hintergrund an und sieh, was er liest</string>
+    <string name="store_wallpapers_title">hintergrund-store</string>
+    <string name="store_chip_wallpapers">hintergründe</string>
+    <string name="store_wallpaper_place_title">%1$s anzeigen auf</string>
+    <string name="store_wallpaper_both">start- + sperrbildschirm</string>
+    <string name="store_wallpaper_on">✓ zu sehen auf: %1$s</string>
+    <string name="store_wallpaper_pick">bildschirm wählen</string>
+    <string name="store_added_wallpaper">✓ in den hintergrund-einstellungen</string>
+    <string name="store_goes_with">passt zu</string>
+    <string name="store_install_both">beide installieren</string>
+    <string name="store_install_all">alle %1$d installieren</string>
+    <string name="store_panel_will_open">öffnet mit: %1$s</string>
+    <string name="store_wallpaper_needs_android_13">zeigt hier vielleicht nur eine einzige farbe: mit shadern gezeichnete hintergründe brauchen Android 13</string>
 </resources>

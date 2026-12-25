@@ -2,10 +2,10 @@
 <resources>
     <string name="jobs_open">feladatok</string>
     <string name="jobs_title">ütemezett feladatok</string>
-    <string name="jobs_intro">A kódolóügynökök maguktól, ütemezés szerint válaszolnak ezekre a promptokra, úgy, hogy senki sincs ott, aki a kérdéseikre felelne. A feladatok a ~/.config/omalauncher/jobs/jobs.toml fájlban vannak, amit az ügynökök is szerkeszthetnek: kérjen meg egyet, hogy adjon hozzá egy feladatot.</string>
+    <string name="jobs_intro">A kódolóügynökök maguktól, ütemezés szerint válaszolnak ezekre a promptokra, úgy, hogy senki sincs ott, aki a kérdéseikre felelne. A feladatok a ~/.config/omalauncher/jobs/jobs.toml fájlban vannak, amit az ügynökök is szerkeszthetnek: kérj meg egyet, hogy adj hozzá egy feladatot.</string>
     <string name="jobs_new">új</string>
     <string name="jobs_empty">Még nincsenek feladatok.</string>
-    <string name="jobs_linux_off">A Linux le van állítva: az esedékes feladatok várnak, amíg újra el nem indítja a beállítások › linux alatt.</string>
+    <string name="jobs_linux_off">A Linux le van állítva: az esedékes feladatok várnak, amíg újra el nem indítod a beállítások › linux alatt.</string>
     <string name="jobs_no_linux">A feladatok kódolóügynököket futtatnak a Linuxban, ami nincs telepítve.</string>
     <string name="jobs_exact">Amíg a telefon alszik, a feladatok néhány percet késhetnek, hacsak a launcher nem állíthat be pontos ébresztéseket.</string>
     <string name="jobs_notifications">Az értesítések ki vannak kapcsolva: a feladatok nem tudnak szólni, ha végeztek.</string>
@@ -14,7 +14,7 @@
     <string name="jobs_stop">leállítás</string>
     <string name="jobs_edit">szerkesztés</string>
     <string name="jobs_delete">törlés</string>
-    <string name="jobs_delete_title">Törli: %1$s?</string>
+    <string name="jobs_delete_title">Törlöd: %1$s?</string>
     <string name="jobs_delete_message">A feladat és az eredményei törlődnek.</string>
     <string name="jobs_default_agent">alapértelmezett ügynök</string>
     <string name="jobs_default_agent_named">alapértelmezett (%1$s)</string>
@@ -33,7 +33,7 @@
     <string name="jobs_result_failed">✗ sikertelen %1$s, %2$s után (kilépési kód %3$s)</string>
     <string name="jobs_result_timeout">✗ kifutott az időből %1$s, %2$s után</string>
     <string name="jobs_result_stopped">■ leállítva %1$s, %2$s után</string>
-    <string name="jobs_output">koppintson a teljes kimenetért</string>
+    <string name="jobs_output">koppints a teljes kimenetért</string>
     <string name="jobs_output_less">kevesebb</string>
     <string name="jobs_new_title">új feladat</string>
     <string name="jobs_edit_title">feladat szerkesztése</string>
@@ -60,12 +60,12 @@
     <string name="jobs_permissions_safe_hint">Amire az ügynök rákérdezne, azt elutasítja, ahol erre van módja. Az OpenCode és a Pi semmire sem kérdez rá, így ők így is, úgy is bármit megtehetnek.</string>
     <string name="jobs_permissions_full_hint">Minden engedélykérés kimarad: az ügynök bármilyen parancsot futtathat, és bármelyik fájlt módosíthatja vagy törölheti a Linuxban, a feladat minden futásakor, úgy, hogy senki sem figyeli.</string>
     <string name="jobs_command_hint">Ügynök helyett: egy shell-parancs, a prompttal a $JOB_PROMPT változóban.</string>
-    <string name="jobs_not_headless">%1$s nem fut terminál nélkül: adjon a feladatnak egy parancsot.</string>
+    <string name="jobs_not_headless">%1$s nem fut terminál nélkül: adj a feladatnak egy parancsot.</string>
     <string name="jobs_save">mentés</string>
     <string name="jobs_cancel">mégse</string>
-    <string name="jobs_error_name">Adjon neki nevet.</string>
-    <string name="jobs_error_prompt">Írjon egy promptot vagy egy parancsot.</string>
-    <string name="jobs_error_timeout">Az időkorlátot így írja: 30m vagy 2h, legfeljebb 24h.</string>
+    <string name="jobs_error_name">Adj neki nevet.</string>
+    <string name="jobs_error_prompt">Írj egy promptot vagy egy parancsot.</string>
+    <string name="jobs_error_timeout">Az időkorlátot így írd: 30m vagy 2h, legfeljebb 24h.</string>
     <string name="jobs_channel">Ütemezett feladatok</string>
     <string name="jobs_notify_ok">%1$s kész</string>
     <string name="jobs_notify_failed">%1$s sikertelen</string>
@@ -79,5 +79,5 @@
     <string name="jobs_error_prompt_file">Nem olvasható a promptfájl: %1$s.</string>
     <string name="jobs_error_no_agent">Nincs telepítve kódolóügynök.</string>
     <string name="jobs_error_agent_missing">%1$s nincs telepítve.</string>
-    <string name="jobs_error_not_headless">%1$s nem fut terminál nélkül; adjon inkább egy parancsot a feladatnak (a jobs.toml melletti README.md leírja, hogyan).</string>
+    <string name="jobs_error_not_headless">%1$s nem fut terminál nélkül; adj inkább egy parancsot a feladatnak (a jobs.toml melletti README.md leírja, hogyan).</string>
 </resources>

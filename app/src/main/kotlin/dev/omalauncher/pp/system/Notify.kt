@@ -1,5 +1,6 @@
 package dev.omalauncher.pp.system
 
+import dev.omalauncher.pp.MainActivity
 import dev.omalauncher.pp.R
 import android.app.Notification
 import android.app.NotificationChannel
@@ -7,7 +8,6 @@ import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
-import dev.omalauncher.pp.MainActivity
 
 fun Context.postNotification(
     channel: String,

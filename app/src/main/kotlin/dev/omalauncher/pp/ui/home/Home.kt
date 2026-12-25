@@ -9,7 +9,9 @@ import android.app.WallpaperManager
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.LocalActivity
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
@@ -164,7 +166,10 @@ fun HomeScreen(
     LaunchedEffect(showPage) {
         val page = showPage ?: return@LaunchedEffect
         try {
-            withTimeoutOrNull(2_000) { snapshotFlow { currentSlots.indexOfFirst { page in it } }.first { it >= 0 } }?.let { pager.scrollToPage(it) }
+            withTimeoutOrNull(2_000) { snapshotFlow { currentSlots.indexOfFirst { page in it } }.first { it >= 0 } } ?: return@LaunchedEffect
+            // Compose's pager follows its page's key once it's laid out: scrolled before that, it ends up a page off.
+            withFrameNanos {}
+            pager.scrollToPage(currentSlots.indexOfFirst { page in it }.coerceAtLeast(0))
         } finally {
             if (showPage == page) showPage = null
         }
@@ -210,6 +215,11 @@ fun HomeScreen(
                     }
             }
         }
+    }
+    LaunchedEffect(state.editing) { if (state.editing != null) engine.forgetRemoved() }
+    DisposableEffect(state) {
+        state.onRemovalUndone = { showPage = it }
+        onDispose { state.onRemovalUndone = {} }
     }
     var shownPer by remember { mutableIntStateOf(per) }
     LaunchedEffect(per) {
@@ -304,12 +314,7 @@ fun HomeScreen(
 
     fun remove(item: HomeItem) {
         state.editing = null
-        when (item) {
-            is WidgetItem -> engine.removeWidget(item.spec)
-            is Shortcut, is Folder -> engine.shortcuts.remove(item.key)
-            is AndroidWidget -> engine.androidWidgets.remove(item.key)
-        }
-        engine.layout.remove(item.key)
+        engine.removeFromHome(item)
     }
 
     fun edit(spec: WidgetSpec) {
@@ -353,8 +358,13 @@ fun HomeScreen(
                 awaitEachGesture { terminals.pressAt(origin + awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial).position) }
             },
     ) {
+        var ownKeyboard by remember { mutableStateOf<KeyboardSink?>(null) }
+        LifecycleResumeEffect(ownKeyboard) {
+            terminals.keyboard = ownKeyboard
+            onPauseOrDispose {}
+        }
         AndroidView(
-            factory = { KeyboardSink(it, runtime.keyboard).also { sink -> terminals.keyboard = sink } },
+            factory = { KeyboardSink(it, runtime.keyboard).also { sink -> ownKeyboard = sink } },
             onRelease = { if (terminals.keyboard === it) terminals.keyboard = null },
             modifier = Modifier.size(1.dp),
         )
@@ -706,8 +716,8 @@ private fun HomeTile(
     val dot by remember(item, runtime) {
         derivedStateOf {
             when (item) {
-                is Shortcut -> runtime.hasDot(item)
-                is Folder -> item.apps.any(runtime::hasDot)
+                is Shortcut -> runtime.looks.hasDot(item)
+                is Folder -> item.apps.any(runtime.looks::hasDot)
                 is WidgetItem, is AndroidWidget -> false
             }
         }
@@ -724,7 +734,7 @@ private fun HomeTile(
                 spec = item.spec,
                 instance = engine.instance(item.spec),
                 cells = (if (item.isFace) engine.layout.grid else engine.layout.cell(item.key)?.let { it.w to it.h })?.let { (w, h) -> if (turned) h to w else w to h },
-                focused = highlighted || (typing && !item.isFace),
+                focused = if (typing && item.isFace) selected else highlighted || typing,
                 keyboard = if (typing && item.isFace) terminals.cut else 0f,
                 look = engine.home.look(item.key),
                 modifier =
@@ -749,8 +759,8 @@ private fun HomeTile(
         is Shortcut ->
             ShortcutTile(
                 shortcut = item,
-                label = runtime.shortcutLabel(item),
-                icon = runtime.shortcutIcon(item, LauncherStyle.monochromeIcons),
+                label = runtime.looks.label(item),
+                icon = runtime.looks.icon(item, LauncherStyle.monochromeIcons),
                 focused = highlighted,
                 modifier = tile,
                 onTap = open,
@@ -762,8 +772,8 @@ private fun HomeTile(
         is Folder ->
             FolderTile(
                 folder = item,
-                icons = item.apps.take(4).map { runtime.shortcutIcon(it, LauncherStyle.monochromeIcons) },
-                labels = item.apps.take(4).map { runtime.shortcutLabel(it) },
+                icons = item.apps.take(4).map { runtime.looks.icon(it, LauncherStyle.monochromeIcons) },
+                labels = item.apps.take(4).map { runtime.looks.label(it) },
                 focused = highlighted,
                 modifier = tile,
                 onTap = open,

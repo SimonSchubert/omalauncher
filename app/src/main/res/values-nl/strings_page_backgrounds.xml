@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="style_page_backgrounds">pagina-achtergronden</string>
+    <string name="style_page_backgrounds_fade">vervagen</string>
+    <string name="style_page_backgrounds_slide">schuiven</string>
+    <string name="page_background_title">pagina-achtergrond</string>
+    <string name="page_background_like_all">zoals alle pagina\'s</string>
+    <string name="pages_background">achtergrond</string>
+</resources>

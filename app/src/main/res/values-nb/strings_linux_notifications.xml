@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="linux_notifications_channel">Linux-apper</string>
+    <string name="linux_notifications_channel_urgent">Linux-apper: haster</string>
+    <string name="linux_notifications_channel_quiet">Linux-apper: lav prioritet</string>
+    <string name="linux_step_dbus">Installerer D-Bus</string>
+</resources>

@@ -30,15 +30,12 @@ import dev.omalauncher.pp.ScreenAgent
 import dev.omalauncher.pp.Runtime
 import dev.omalauncher.pp.system.declares
 import dev.omalauncher.pp.system.hasPermission
-import dev.omalauncher.pp.ui.ActionsRow
-import dev.omalauncher.pp.ui.BracketAction
 import dev.omalauncher.pp.ui.Mono
 import dev.omalauncher.pp.ui.OverlayPanel
 import dev.omalauncher.pp.theme.Palette
 import dev.omalauncher.pp.ui.ReadingWidth
 import dev.omalauncher.pp.ui.TextSize
 import dev.omalauncher.pp.ui.appDetails
-import dev.omalauncher.pp.ui.card
 import dev.omalauncher.pp.ui.rememberAskPermission
 import dev.omalauncher.pp.ui.rememberAskPermissions
 import dev.omalauncher.pp.widgets.runtime.PhoneCalls
@@ -59,6 +56,7 @@ fun PermissionsScreen(
     onDismiss: () -> Unit,
 ) {
     val context = LocalContext.current
+    val grants = runtime.widgets.grants
     var tick by remember { mutableIntStateOf(0) }
     val changed = {
         tick++
@@ -96,6 +94,17 @@ fun PermissionsScreen(
     @SuppressLint("InlinedApi")
     val askNotifications = rememberAskPermission(Manifest.permission.POST_NOTIFICATIONS, notificationSettings, answered)
     val askLocalNetwork = rememberAskPermission(LocalNetwork.PERMISSION, then = answered)
+
+    fun turnOn(
+        ask: () -> Unit,
+        vararg permissions: String,
+    ) {
+        if (permissions.none(grants::unconfirmed)) return ask()
+        grants.agree(*permissions)
+        changed()
+    }
+
+    fun turnOff(vararg permissions: String) = if (grants.withdraw(*permissions)) changed() else appDetails()
 
     OverlayPanel(stringResource(R.string.permissions_title), onDismiss, contentWidth = ReadingWidth, scrollsUnderBars = true) {
         tick
@@ -139,9 +148,9 @@ fun PermissionsScreen(
                     Permission(
                         R.string.permissions_call_log,
                         stringResource(R.string.permissions_call_log_uses),
-                        context.hasPermission(Manifest.permission.READ_CALL_LOG),
-                        askCallLog,
-                        appDetails,
+                        grants.allows(Manifest.permission.READ_CALL_LOG),
+                        turnOn = { turnOn(askCallLog, Manifest.permission.READ_CALL_LOG) },
+                        turnOff = { turnOff(Manifest.permission.READ_CALL_LOG) },
                     )
                 } else {
                     null
@@ -150,9 +159,9 @@ fun PermissionsScreen(
                     Permission(
                         R.string.permissions_sms,
                         stringResource(R.string.permissions_sms_uses),
-                        context.hasPermission(Manifest.permission.READ_SMS) && context.hasPermission(Manifest.permission.SEND_SMS),
-                        askSms,
-                        appDetails,
+                        grants.allows(Manifest.permission.READ_SMS) && grants.allows(Manifest.permission.SEND_SMS),
+                        turnOn = { turnOn(askSms, Manifest.permission.READ_SMS, Manifest.permission.SEND_SMS) },
+                        turnOff = { turnOff(Manifest.permission.READ_SMS, Manifest.permission.SEND_SMS) },
                     )
                 } else {
                     null
@@ -254,29 +263,4 @@ fun PermissionsScreen(
 @Composable
 private fun PermissionRow(row: Permission) {
     SwitchRow(stringResource(row.title), stringResource(if (row.granted) R.string.permissions_on else R.string.permissions_off, row.uses), row.granted, row.turnOn, row.turnOff)
-}
-
-@Composable
-internal fun SwitchRow(
-    title: String,
-    status: String,
-    on: Boolean,
-    turnOn: () -> Unit,
-    turnOff: () -> Unit,
-) {
-    ActionsRow(
-        Modifier.card(),
-        actions = {
-            if (on) {
-                BracketAction(stringResource(R.string.linux_gpu_turn_off), Palette.red, onClick = turnOff)
-            } else {
-                BracketAction(stringResource(R.string.linux_gpu_turn_on), Palette.accent, onClick = turnOn)
-            }
-        },
-    ) {
-        Column {
-            BasicText(title, style = Mono.copy(fontSize = TextSize.Item))
-            BasicText(status, style = Mono.copy(color = if (on) Palette.green else Palette.muted, fontSize = TextSize.Small))
-        }
-    }
 }

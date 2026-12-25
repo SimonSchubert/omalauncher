@@ -91,7 +91,7 @@ on any crash or ANR.
 missing `jniLibs` ships a broken Linux. On the updated install, open the
 terminal and run `claude -p hi` (or have the user do it). It must answer
 within seconds. A frozen terminal means proot is hanging on a pipe: check
-that `patches/proot/0008-*` was applied (merge-upstream skill, step 5.1, has
+that `patches/proot/0009-*` was applied (merge-upstream skill, step 5.1, has
 a test for it).
 
 ## 4. Publish

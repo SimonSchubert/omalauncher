@@ -16,7 +16,7 @@
     <string name="focus_edit">edit</string>
     <string name="focus_delete">hapus</string>
     <string name="focus_delete_title">hapus %1$s?</string>
-    <string name="focus_delete_message">Profil dihapus, beserta aplikasi dan jadwalnya. Aplikasi Anda tetap seperti semula.</string>
+    <string name="focus_delete_message">Profil dihapus, beserta aplikasi dan jadwalnya. Aplikasi kamu tetap seperti semula.</string>
     <string name="focus_until_off">sampai dinonaktifkan</string>
     <string name="focus_for">selama %1$s</string>
     <string name="focus_status_off">nonaktif</string>
@@ -63,7 +63,7 @@
     <string name="focus_action_timer">timer aplikasi</string>
 
     <string name="focus_outside">di luar launcher</string>
-    <string name="focus_guard_explain">Timer dan mode fokus menghentikan aplikasi yang dibuka dari OmaLauncher++. Untuk menghentikannya di mana pun dibuka, dari notifikasi, aplikasi lain, atau Terbaru, aktifkan OmaLauncher++ focus di setelan aksesibilitas Android. Fitur ini hanya membaca aplikasi mana yang ada di depan, tidak pernah isi layar atau yang Anda ketik, dan tidak pernah menghentikan Setelan, aplikasi telepon, atau keyboard. Android mungkin meminta Anda mengizinkan setelan terbatas di info aplikasi launcher terlebih dahulu, seperti untuk aplikasi yang bukan dari toko. Nonaktif kecuali Anda mengaktifkannya.</string>
+    <string name="focus_guard_explain">Timer dan mode fokus menghentikan aplikasi yang dibuka dari OmaLauncher++. Untuk menghentikannya di mana pun dibuka, dari notifikasi, aplikasi lain, atau Terbaru, aktifkan OmaLauncher++ focus di setelan aksesibilitas Android. Fitur ini hanya membaca aplikasi mana yang ada di depan, tidak pernah isi layar atau yang kamu ketik, dan tidak pernah menghentikan Setelan, aplikasi telepon, atau keyboard. Android mungkin meminta kamu mengizinkan setelan terbatas di info aplikasi launcher terlebih dahulu, seperti untuk aplikasi yang bukan dari toko. Nonaktif kecuali kamu mengaktifkannya.</string>
     <string name="focus_guard_on">aktif</string>
     <string name="focus_guard_off">nonaktif</string>
     <string name="focus_guard_open">setelan aksesibilitas</string>
@@ -71,7 +71,7 @@
 
     <string name="focus_guard_label">OmaLauncher++ focus</string>
     <string name="focus_guard_summary">Mode fokus dan timer aplikasi untuk aplikasi yang dibuka di luar launcher</string>
-    <string name="focus_guard_description">Memungkinkan mode fokus dan timer aplikasi OmaLauncher++ menghentikan aplikasi yang dibuka di luar launcher: dari notifikasi, aplikasi lain, atau Terbaru. Hanya membaca aplikasi mana yang ada di depan, tidak pernah isi layar atau yang Anda ketik, dan tidak ada yang keluar dari ponsel. Setelan, aplikasi telepon, dan keyboard tidak pernah dihentikan.</string>
+    <string name="focus_guard_description">Memungkinkan mode fokus dan timer aplikasi OmaLauncher++ menghentikan aplikasi yang dibuka di luar launcher: dari notifikasi, aplikasi lain, atau Terbaru. Hanya membaca aplikasi mana yang ada di depan, tidak pernah isi layar atau yang kamu ketik, dan tidak ada yang keluar dari ponsel. Setelan, aplikasi telepon, dan keyboard tidak pernah dihentikan.</string>
 
     <string name="focus_times_up_title">waktu habis</string>
     <string name="focus_times_up_message">%1$s: %2$s hari ini, dari %3$s per hari</string>

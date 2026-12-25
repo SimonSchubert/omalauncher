@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Renders every widget, face, app and panel in the widget store in every bundled Omarchy theme, for the
+# Renders every widget, face, app, panel and animated wallpaper in the widget store in every bundled Omarchy theme, for the
 # store's per-theme previews: widgets/<author>/<name>/previews/<theme>.webp (apps/... for an app, whose picture is its view
-# at the phone's size, faces/... for a face, the whole page, panels/... for a panel, open over the theme's background),
+# at the phone's size, faces/... for a face, the whole page, panels/... for a panel, open over the theme's background, wallpapers/... for a wallpaper),
 # plus preview.png in the default theme for launchers that don't know about themes.
 #
 # An app with a screens.txt beside it is drawn on several screens: one line per screen, the
@@ -19,7 +19,7 @@
 # store-previews-demo.sh. The launcher renders each tile off screen
 # (WidgetEngine.previewThemes) and takes every theme's colors while it does.
 #
-#   scripts/store-previews.sh [store repo, default ../omarchy-widgets] [widget, face, app or panel name, or author/name...]
+#   scripts/store-previews.sh [store repo, default ../omarchy-widgets] [widget, face, app, panel or wallpaper name, or author/name...]
 set -euo pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -263,12 +263,12 @@ dirs=()
 if [ $# -gt 0 ]; then
   for n in "$@"; do
     case $n in
-      */*) dirs+=("$(dirname "$(ls "$STORE"/widgets/"$n"/widget.owl "$STORE"/faces/"$n"/face.owl "$STORE"/apps/"$n"/app.owl "$STORE"/panels/"$n"/panel.owl 2>/dev/null | head -1)")") ;;
-      *) dirs+=("$(dirname "$(ls "$STORE"/widgets/*/"$n"/widget.owl "$STORE"/faces/*/"$n"/face.owl "$STORE"/apps/*/"$n"/app.owl "$STORE"/panels/*/"$n"/panel.owl 2>/dev/null | head -1)")") ;;
+      */*) dirs+=("$(dirname "$(ls "$STORE"/widgets/"$n"/widget.owl "$STORE"/faces/"$n"/face.owl "$STORE"/apps/"$n"/app.owl "$STORE"/panels/"$n"/panel.owl "$STORE"/wallpapers/"$n"/wallpaper.owl 2>/dev/null | head -1)")") ;;
+      *) dirs+=("$(dirname "$(ls "$STORE"/widgets/*/"$n"/widget.owl "$STORE"/faces/*/"$n"/face.owl "$STORE"/apps/*/"$n"/app.owl "$STORE"/panels/*/"$n"/panel.owl "$STORE"/wallpapers/*/"$n"/wallpaper.owl 2>/dev/null | head -1)")") ;;
     esac
   done
 else
-  for f in "$STORE"/widgets/*/*/widget.owl "$STORE"/faces/*/*/face.owl "$STORE"/apps/*/*/app.owl "$STORE"/panels/*/*/panel.owl; do [ -f "$f" ] && dirs+=("$(dirname "$f")"); done
+  for f in "$STORE"/widgets/*/*/widget.owl "$STORE"/faces/*/*/face.owl "$STORE"/apps/*/*/app.owl "$STORE"/panels/*/*/panel.owl "$STORE"/wallpapers/*/*/wallpaper.owl; do [ -f "$f" ] && dirs+=("$(dirname "$f")"); done
 fi
 
 for dir in "${dirs[@]}"; do
@@ -277,6 +277,7 @@ for dir in "${dirs[@]}"; do
   if [ -f "$dir/app.owl" ]; then owl=$dir/app.owl; resize=(-resize 540 0)
   elif [ -f "$dir/face.owl" ]; then owl=$dir/face.owl; resize=(-resize 540 0)
   elif [ -f "$dir/panel.owl" ]; then owl=$dir/panel.owl; resize=(-resize 540 0)
+  elif [ -f "$dir/wallpaper.owl" ]; then owl=$dir/wallpaper.owl; resize=(-resize 540 0)
   else owl=$dir/widget.owl; resize=(); fi
   hash=$(shasum -a 256 "$owl" | cut -d' ' -f1)
   echo "$(basename "$dir")"

@@ -50,11 +50,14 @@ that language has, not English's `one` and `other`. Copy them from a
 
 | quantities | languages |
 |---|---|
-| `other` | Japanese, Chinese (`zh`), Korean, Vietnamese, Indonesian |
-| `one`, `other` | English, German, Turkish, Hungarian, Persian, Thai, Traditional Chinese |
+| `other` | Japanese, Chinese (`zh` and Traditional), Korean, Vietnamese, Indonesian, Thai |
+| `one`, `other` | English, German, Dutch, Danish, Swedish, Norwegian, Finnish, Greek, Turkish, Hungarian, Persian |
 | `one`, `many`, `other` | Spanish, French, Italian, Portuguese |
-| `one`, `few`, `many`, `other` | Russian, Ukrainian, Polish, Czech |
+| `one`, `few`, `other` | Romanian |
+| `one`, `few`, `many`, `other` | Russian, Ukrainian, Polish, Czech, Slovak |
 | `zero`, `one`, `two`, `few`, `many`, `other` | Arabic |
+
+`TranslationsTest` checks them.
 
 Every item keeps the English placeholder (`%d`). Code reads it with
 `pluralStringResource(R.plurals.<key>, count, count)`, or `getQuantityString`
@@ -63,20 +66,18 @@ outside Compose.
 ## What stays English
 
 Agent prompts, owl compiler errors, log lines, the guest's AGENTS.md
-(`WidgetEngine.kt`), `omalauncher` command output, and the stock `.owl` files'
+(`AgentGuide.kt`), `omalauncher` command output, and the stock `.owl` files'
 code (only their `strings { }` sets are translated). Agents and scripts read
 these, not users.
 
 ## Tone
 
-Match the strings that language already has. What they use now:
+Read [docs/translations.md](../../../docs/translations.md): it is upstream's,
+and says for every language how it addresses the user (Hungarian is informal
+since the merge of 2.3.0) and which words it uses for what.
+`TranslationsTest` catches some wrong forms of address, not all.
 
-| "you" | languages |
-|---|---|
-| informal | German (du, lower case wherever English is), French (tu), Spanish (tú), Italian (tu), Polish, Turkish |
-| formal | Czech (vy), Hungarian (Ön), Russian (вы), Ukrainian (ви) |
-
-For a language not in the table, read its `strings_settings.xml` first and
+For a language it leaves out, read its `strings_settings.xml` first and
 keep to it. Use the words that language's Android uses for its own settings
 (notification shade, accessibility, Do Not Disturb), since users look for
 those. Keep proper names and commands as they are: OmaLauncher++, Omarchy,

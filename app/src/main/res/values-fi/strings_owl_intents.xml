@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="owl_intents_setting">arvot muista sovelluksista</string>
+    <string name="owl_intents_setting_off">pois: mikään sovellus ei voi asettaa, mitä widgetit näyttävät</string>
+    <string name="owl_intents_setting_on">päällä: tasker ja muut sovellukset voivat asettaa arvoja widgeteihin, jotka ottavat niitä vastaan</string>
+    <string name="owl_intents_allow">salli</string>
+    <string name="owl_intents_deny">pois</string>
+</resources>

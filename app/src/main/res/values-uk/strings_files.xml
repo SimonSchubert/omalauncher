@@ -47,7 +47,6 @@
     <string name="files_edit">змінити</string>
     <string name="files_open_with">відкрити в…</string>
     <string name="files_share">поділитися</string>
-    <string name="files_cancel">скасувати</string>
     <string name="files_move_here">перемістити сюди</string>
     <string name="files_paste_here">вставити сюди</string>
 
@@ -88,11 +87,8 @@
     <string name="prompt_agent">агент</string>
     <string name="prompt_manage_agents">"  керування агентами…"</string>
 
-    <string name="prompt_speech_no_recognizer">на цьому телефоні немає розпізнавання мовлення</string>
-    <string name="prompt_speech_refused">розпізнавання мовлення на цьому телефоні закрите для інших додатків</string>
-    <string name="prompt_speech_failed">помилка розпізнавання мовлення (%1$d)</string>
-    <string name="prompt_speech_language">розпізнавання мовлення недоступне для цієї мови</string>
-    <string name="prompt_speech_not_downloaded">розпізнавання мовлення для цієї мови не завантажено на телефон</string>
-    <string name="prompt_speech_mic_permission">потрібен дозвіл на доступ до мікрофона</string>
-    <string name="prompt_speech_network">для розпізнавання мовлення потрібен інтернет</string>
+    <string name="editor_changed">файл %1$s змінився</string>
+    <string name="editor_changed_message">Інша програма змінила цей файл після того, як ви його відкрили. Якщо перезаписати, зникнуть її зміни, якщо завантажити знову — ваші.</string>
+    <string name="editor_overwrite">перезаписати</string>
+    <string name="editor_reload">завантажити знову</string>
 </resources>

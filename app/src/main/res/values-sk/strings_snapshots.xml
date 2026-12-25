@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="snapshots_title">snímky systému</string>
+    <string name="snapshots_row_none">zatiaľ žiadne · vráťte späť aktualizáciu, ktorá niečo pokazila</string>
+    <plurals name="snapshots_row">
+        <item quantity="one">%d snímka, ku ktorej sa dá vrátiť</item>
+        <item quantity="few">%d snímky, ku ktorým sa dá vrátiť</item>
+        <item quantity="many">%d snímky, ku ktorým sa dá vrátiť</item>
+        <item quantity="other">%d snímok, ku ktorým sa dá vrátiť</item>
+    </plurals>
+    <string name="snapshots_body">Snímka uchová linuxový systém taký, aký je: jeho balíky a všetko v /etc, /usr, /var a /opt. Obnovením snímky vrátite späť aktualizáciu, ktorá niečo pokazila. Vaše vlastné súbory v /root a /home zostanú, ako sú, ak nezvolíte inak. Snímky zdieľajú všetko, čo sa medzi nimi nezmenilo, takže snímka po aktualizácii zaberie iba toľko miesta, koľko sa zmenilo.</string>
+    <string name="snapshots_storage">voľné: %1$s · snímky zaberajú %2$s</string>
+    <string name="snapshots_take">vytvoriť snímku</string>
+    <string name="snapshots_low_space">dochádza miesto: ak naň nezostane dosť, snímka pred aktualizáciou sa vynechá</string>
+    <string name="snapshots_list">snímky</string>
+    <string name="snapshots_none">zatiaľ žiadne</string>
+    <string name="snapshots_options">možnosti</string>
+    <string name="snapshots_option_before_update">pred aktualizáciami</string>
+    <string name="snapshots_option_on">vytvoriť snímku</string>
+    <string name="snapshots_option_off">nevytvárať</string>
+    <string name="snapshots_option_keep">ponechať</string>
+    <string name="snapshots_option_keep_hint">najnovšie; ďalšia snímka vymaže staršie</string>
+    <string name="snapshots_option_home">/root, /home</string>
+    <string name="snapshots_option_home_in">v snímkach</string>
+    <string name="snapshots_option_home_out">vynechané</string>
+    <string name="snapshots_reason_update">pred aktualizáciou</string>
+    <string name="snapshots_reason_manual">vytvorená ručne</string>
+    <string name="snapshots_details">%1$s · vlastné dáta %2$s · systém %3$s</string>
+    <string name="snapshots_restore">obnoviť</string>
+    <string name="snapshots_delete">vymazať</string>
+    <string name="snapshots_restore_ask">vrátiť Linux k tejto snímke?</string>
+    <string name="snapshots_restore_body">Linux sa vypne, vráti sa do vtedajšieho stavu a znova sa spustí: vrátia sa aj balíky, ktoré ste odvtedy nainštalovali alebo aktualizovali. /root a /home zostanú, ako sú.</string>
+    <string name="snapshots_restore_body_home">Linux sa vypne, vráti sa do vtedajšieho stavu a znova sa spustí: vrátia sa aj balíky, ktoré ste odvtedy nainštalovali alebo aktualizovali, a rovnako /root a /home. Zmeny súborov, ktoré tam odvtedy pribudli, sa stratia.</string>
+    <string name="snapshots_restore_home">/root, /home</string>
+    <string name="snapshots_restore_home_keep">ponechať</string>
+    <string name="snapshots_restore_home_back">vrátiť späť</string>
+    <string name="snapshots_delete_ask">vymazať túto snímku?</string>
+    <string name="snapshots_job_taking">vytvára sa snímka</string>
+    <string name="snapshots_job_restoring">obnovuje sa snímka</string>
+    <string name="snapshots_step_scanning">číta sa systém…</string>
+    <string name="snapshots_step_storing">uložené: %1$s z %2$s</string>
+    <string name="snapshots_step_saving">ukladá sa…</string>
+    <string name="snapshots_step_unpacking">súbory: %1$d z %2$d</string>
+    <string name="snapshots_step_swapping">presúva sa na miesto…</string>
+    <string name="snapshots_no_room">snímka sa nevytvorila: potrebuje %1$s voľného miesta, k dispozícii je %2$s</string>
+    <string name="snapshots_no_room_restore">na obnovenie nie je dosť miesta: potrebuje %1$s voľného miesta, k dispozícii je %2$s</string>
+    <string name="snapshots_ran_out">dochádzalo miesto, preto sa vytváranie snímky zastavilo</string>
+    <string name="snapshots_gone">táto snímka už neexistuje</string>
+    <string name="snapshots_damaged">súbor snímky je poškodený (%1$s); nič sa nezmenilo</string>
+</resources>

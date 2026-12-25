@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="snapshots_title">øyeblikksbilder</string>
+    <string name="snapshots_row_none">ingen ennå · rull tilbake en oppdatering som ødela noe</string>
+    <plurals name="snapshots_row">
+        <item quantity="one">%d øyeblikksbilde å rulle tilbake til</item>
+        <item quantity="other">%d øyeblikksbilder å rulle tilbake til</item>
+    </plurals>
+    <string name="snapshots_body">Et øyeblikksbilde bevarer Linux-systemet slik det er: pakkene og alt i /etc, /usr, /var og /opt. Gjenoppretter du et, rulles en oppdatering som ødela noe, tilbake. /root og /home, dine egne filer, blir som de er med mindre du velger noe annet. Øyeblikksbilder deler det som ikke er endret mellom dem, så et som tas etter en oppdatering, tar bare plassen til det som ble endret.</string>
+    <string name="snapshots_storage">%1$s ledig · øyeblikksbilder bruker %2$s</string>
+    <string name="snapshots_take">ta et nå</string>
+    <string name="snapshots_low_space">lite lagringsplass: øyeblikksbildet før en oppdatering hoppes over når det ikke er plass til det</string>
+    <string name="snapshots_list">øyeblikksbilder</string>
+    <string name="snapshots_none">ingen ennå</string>
+    <string name="snapshots_options">alternativer</string>
+    <string name="snapshots_option_before_update">før oppdateringer</string>
+    <string name="snapshots_option_on">ta et</string>
+    <string name="snapshots_option_off">ikke ta</string>
+    <string name="snapshots_option_keep">behold</string>
+    <string name="snapshots_option_keep_hint">de nyeste; det neste øyeblikksbildet sletter eldre</string>
+    <string name="snapshots_option_home">/root, /home</string>
+    <string name="snapshots_option_home_in">tas med</string>
+    <string name="snapshots_option_home_out">utelates</string>
+    <string name="snapshots_reason_update">før en oppdatering</string>
+    <string name="snapshots_reason_manual">tatt manuelt</string>
+    <string name="snapshots_details">%1$s · %2$s eget · %3$s system</string>
+    <string name="snapshots_restore">gjenopprett</string>
+    <string name="snapshots_delete">slett</string>
+    <string name="snapshots_restore_ask">rulle Linux tilbake til dette øyeblikksbildet?</string>
+    <string name="snapshots_restore_body">Linux slås av, går tilbake til slik det var da, og starter igjen: pakker som er installert eller oppdatert siden, går også tilbake. /root og /home blir som de er.</string>
+    <string name="snapshots_restore_body_home">Linux slås av, går tilbake til slik det var da, og starter igjen: pakker som er installert eller oppdatert siden, går også tilbake, og det gjør /root og /home også. Filer som er endret der siden, går tapt.</string>
+    <string name="snapshots_restore_home">/root, /home</string>
+    <string name="snapshots_restore_home_keep">behold</string>
+    <string name="snapshots_restore_home_back">rull tilbake</string>
+    <string name="snapshots_delete_ask">slette dette øyeblikksbildet?</string>
+    <string name="snapshots_job_taking">tar et øyeblikksbilde</string>
+    <string name="snapshots_job_restoring">gjenoppretter et øyeblikksbilde</string>
+    <string name="snapshots_step_scanning">leser systemet…</string>
+    <string name="snapshots_step_storing">%1$s av %2$s lagret</string>
+    <string name="snapshots_step_saving">lagrer…</string>
+    <string name="snapshots_step_unpacking">%1$d av %2$d filer</string>
+    <string name="snapshots_step_swapping">setter det på plass…</string>
+    <string name="snapshots_no_room">ikke noe øyeblikksbilde: det trenger %1$s ledig, og %2$s er ledig</string>
+    <string name="snapshots_no_room_restore">ikke nok plass til å gjenopprette: det trengs %1$s ledig, og %2$s er ledig</string>
+    <string name="snapshots_ran_out">det ble lite lagringsplass, så øyeblikksbildet ble stoppet</string>
+    <string name="snapshots_gone">dette øyeblikksbildet er borte</string>
+    <string name="snapshots_damaged">en fil i øyeblikksbildet er skadet (%1$s); ingenting ble endret</string>
+</resources>

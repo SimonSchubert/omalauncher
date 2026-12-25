@@ -3,7 +3,6 @@
     <string name="focus_title">專注</string>
     <string name="focus_subtitle_on">已開啟：%1$s</string>
     <plurals name="focus_timers_count">
-        <item quantity="one">%1$d 個應用程式計時器</item>
         <item quantity="other">%1$d 個應用程式計時器</item>
     </plurals>
     <string name="focus_profiles">專注模式</string>
@@ -24,11 +23,9 @@
     <string name="focus_status_until">開啟至 %1$s</string>
     <string name="focus_status_scheduled">依排程開啟至 %1$s</string>
     <plurals name="focus_allows_apps">
-        <item quantity="one">放行 %1$d 個應用程式</item>
         <item quantity="other">放行 %1$d 個應用程式</item>
     </plurals>
     <plurals name="focus_blocks_apps">
-        <item quantity="one">隱藏 %1$d 個應用程式</item>
         <item quantity="other">隱藏 %1$d 個應用程式</item>
     </plurals>
     <string name="focus_rename">重新命名</string>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="qs_tiles_linux">Linux</string>
+    <string name="qs_tiles_terminal">Terminál</string>
+    <string name="qs_tiles_ask">Opýtať sa agenta</string>
+    <string name="qs_tiles_not_installed">nenainštalovaný</string>
+    <string name="qs_tiles_installing">inštaluje sa…</string>
+    <string name="qs_tiles_failed">inštalácia zlyhala</string>
+    <string name="qs_tiles_removing">odstraňuje sa…</string>
+    <string name="qs_tiles_off">vypnutý</string>
+    <string name="qs_tiles_starting">spúšťa sa…</string>
+    <string name="qs_tiles_running">beží</string>
+    <string name="qs_tiles_stopping">vypína sa…</string>
+    <string name="qs_tiles_starts_linux">spustí Linux</string>
+    <string name="qs_tiles_needs_linux">nainštalovať Linux</string>
+    <string name="qs_tiles_starting_linux">Spúšťa sa Linux…</string>
+    <string name="qs_tiles_shut_down_title">vypnúť linux?</string>
+    <string name="qs_tiles_shut_down_body">Zavrie linuxové aplikácie a terminály a zastaví agentov, ktorí v nich pracujú; súbory a balíky zostanú. Zostane vypnutý aj po reštarte, kým ho znova nespustíte.</string>
+    <string name="qs_tiles_title">dlaždice rýchlych nastavení</string>
+    <string name="qs_tiles_subtitle">linux, terminál a opýtať sa agenta v rýchlych nastaveniach androidu</string>
+    <string name="qs_tiles_linux_about">Ukazuje, či Linux beží. Klepnutím ho spustíte alebo vypnete; dlhým podržaním otvoríte nastavenia › linux.</string>
+    <string name="qs_tiles_terminal_about">Otvorí terminál a ak je Linux vypnutý, najprv ho spustí.</string>
+    <string name="qs_tiles_ask_about">Otvorí plochu s lištou pripravenou na prompt pre vášho agenta.</string>
+    <string name="qs_tiles_add">pridať</string>
+    <string name="qs_tiles_added">pridané do rýchlych nastavení</string>
+    <string name="qs_tiles_already_added">už je v rýchlych nastaveniach</string>
+    <string name="qs_tiles_add_failed">android ju nepridal; pridajte ju v režime úprav na paneli upozornení</string>
+    <string name="qs_tiles_ask_opens">opýtať sa agenta otvorí</string>
+    <string name="qs_tiles_ask_type">klávesnicu</string>
+    <string name="qs_tiles_ask_voice">hlas</string>
+    <string name="qs_tiles_ask_no_mic">mikrofón nie je povolený, preto sa otvorí klávesnica</string>
+    <string name="qs_tiles_hint">Alebo stiahnite panel upozornení úplne nadol, klepnite na ceruzku a presuňte dlaždice dnu.</string>
+</resources>

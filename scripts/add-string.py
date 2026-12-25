@@ -4,7 +4,8 @@ import re
 import sys
 from pathlib import Path
 
-RES = Path(__file__).resolve().parent.parent / "app/src/main/res"
+ROOT = Path(__file__).resolve().parent.parent
+RES = ROOT / "app/src/main/res"
 PLACEHOLDER = re.compile(r"%(\d+\$)?[-#+ 0,(]*\d*(\.\d+)?[a-zA-Z%]")
 
 
@@ -29,7 +30,8 @@ def main():
     parser = argparse.ArgumentParser(
         description="Add one UI string to res/values*/strings_<area>.xml, English and every translation in one call.",
         epilog="Example: scripts/add-string.py files files_renamed en='renamed %1$s' de='%1$s umbenannt' fr=... "
-        "Write values as plain text: ' \" & < > are escaped for you, \\n stays a newline escape.",
+        "Write values as plain text: ' \" & < > are escaped for you, \\n stays a newline escape. "
+        "docs/translations.md says how each language addresses the user and where its terms are.",
     )
     parser.add_argument("area", help="the file's suffix: strings_<area>.xml (home, settings, linux, ...)")
     parser.add_argument("key")
@@ -58,9 +60,10 @@ def main():
         areas = sorted(p.stem.removeprefix("strings_") for p in (RES / "values").glob("strings_*.xml"))
         problems.append(f"no strings_{args.area}.xml; areas: {' '.join(areas)}")
     else:
-        for lang, path in files.items():
-            if path.exists() and f'name="{args.key}"' in path.read_text(encoding="utf-8"):
-                problems.append(f"{args.key} is already in {path.relative_to(RES)}")
+        for lang in wanted:
+            for path in sorted((RES / ("values" if lang == "en" else f"values-{lang}")).glob("strings*.xml")):
+                if f'name="{args.key}"' in path.read_text(encoding="utf-8"):
+                    problems.append(f"{args.key} is already in {path.relative_to(ROOT)}")
 
     english = values.get("en", "")
     for lang, text in values.items():

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="style_page_backgrounds">sivujen taustat</string>
+    <string name="style_page_backgrounds_fade">häivytys</string>
+    <string name="style_page_backgrounds_slide">liuku</string>
+    <string name="page_background_title">sivun tausta</string>
+    <string name="page_background_like_all">kuten kaikki sivut</string>
+    <string name="pages_background">tausta</string>
+</resources>

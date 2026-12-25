@@ -20,8 +20,8 @@
     <string name="fork_linux_shut_down">matikan</string>
     <string name="fork_linux_off">mati</string>
     <string name="fork_linux_status">%1$s · %2$s</string>
-    <string name="fork_linux_off_body">Aplikasi Linux, widget terminal, dan agen menunggu sampai Anda memulainya.</string>
-    <string name="fork_linux_shut_down_body">Menutup aplikasi dan terminal Linux serta menghentikan agen yang bekerja di dalamnya; file dan paket tetap ada. Linux tetap mati, juga setelah dimulai ulang, sampai Anda memulainya di sini.</string>
+    <string name="fork_linux_off_body">Aplikasi Linux, widget terminal, dan agen menunggu sampai kamu memulainya.</string>
+    <string name="fork_linux_shut_down_body">Menutup aplikasi dan terminal Linux serta menghentikan agen yang bekerja di dalamnya; file dan paket tetap ada. Linux tetap mati, juga setelah dimulai ulang, sampai kamu memulainya di sini.</string>
     <string name="fork_gestures_shade">panel notifikasi</string>
     <string name="fork_style_icons">ikon aplikasi</string>
     <string name="fork_style_icon_pack">paket ikon</string>

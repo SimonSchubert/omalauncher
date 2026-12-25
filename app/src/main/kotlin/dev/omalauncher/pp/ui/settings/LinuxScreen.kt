@@ -22,8 +22,6 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -75,7 +73,7 @@ fun LinuxScreen(
             when (val s = state) {
                 LinuxState.Checking -> BasicText(stringResource(R.string.settings_checking), style = Mono.copy(color = Palette.muted))
                 LinuxState.NotInstalled -> InstallOffer(runtime)
-                is LinuxState.Installing, is LinuxState.Failed -> LinuxProgress(s, runtime.bootstrap.chosenAgents, runtime::retryLinux, runtime::cancelLinux.takeIf { runtime.bootstrap.cancellable })
+                is LinuxState.Installing, is LinuxState.Failed -> LinuxProgress(s, runtime.bootstrap.chosenAgents, runtime::retryLinux, runtime::cancelLinux.takeIf { runtime.bootstrap.cancellable }, stringResource(R.string.linux_progress_background))
                 LinuxState.Installed -> Installed(runtime, running = true, onSsh = onSsh, onSnapshots = onSnapshots)
                 LinuxState.Off -> Installed(runtime, running = false, onSnapshots = onSnapshots)
                 LinuxState.Removing -> BasicText(stringResource(R.string.linux_removing), style = Mono.copy(color = Palette.accent))
@@ -130,7 +128,6 @@ private fun Installed(
 ) {
     var size by remember { mutableStateOf<Long?>(null) }
     LaunchedEffect(Unit) { size = withContext(Dispatchers.IO) { diskUsage(runtime.proot.rootfs) } }
-    var confirm by remember { mutableStateOf(false) }
     PowerCard(runtime, running, size)
     if (!running) {
         Spacer(Modifier.height(16.dp))
@@ -151,26 +148,7 @@ private fun Installed(
     Spacer(Modifier.height(8.dp))
     CpuPinningRow(runtime)
     Spacer(Modifier.height(16.dp))
-    val ask = remember { FocusRequester() }
-    val cancel = remember { FocusRequester() }
-    if (!confirm) {
-        BracketAction(stringResource(R.string.linux_remove), Palette.red, Modifier.focusRequester(ask).passesKeys(cancel)) { confirm = true }
-    } else {
-        Column(
-            Modifier.card(),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            BasicText(stringResource(R.string.linux_remove_ask), style = Mono.copy(color = Palette.red))
-            BasicText(
-                stringResource(R.string.linux_remove_body),
-                style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small),
-            )
-            Row {
-                BracketAction(stringResource(R.string.linux_remove_confirm), Palette.red, Modifier.passesKeys(), runtime::removeLinux)
-                BracketAction(stringResource(R.string.linux_cancel), Palette.muted, Modifier.focusRequester(cancel).passesKeys(ask)) { confirm = false }
-            }
-        }
-    }
+    RemoveLinux(runtime::removeLinux)
 }
 
 /**

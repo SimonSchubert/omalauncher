@@ -21,13 +21,13 @@
     <string name="fork_linux_shut_down">leállítás</string>
     <string name="fork_linux_off">leállítva</string>
     <string name="fork_linux_status">%1$s · %2$s</string>
-    <string name="fork_linux_off_body">A Linux-appok, a terminálwidgetek és az ügynökök várnak, amíg el nem indítja.</string>
-    <string name="fork_linux_shut_down_body">Bezárja a Linux-appokat és a terminálokat, és leállítja a bennük dolgozó ügynököket; a fájlok és a csomagok maradnak. Kikapcsolva marad, újraindítás után is, amíg itt el nem indítja.</string>
+    <string name="fork_linux_off_body">A Linux-appok, a terminálwidgetek és az ügynökök várnak, amíg el nem indítod.</string>
+    <string name="fork_linux_shut_down_body">Bezárja a Linux-appokat és a terminálokat, és leállítja a bennük dolgozó ügynököket; a fájlok és a csomagok maradnak. Kikapcsolva marad, újraindítás után is, amíg itt el nem indítod.</string>
     <string name="fork_gestures_shade">értesítési panel</string>
     <string name="fork_style_icons">app-ikonok</string>
     <string name="fork_style_icon_pack">ikoncsomag</string>
     <string name="fork_style_icon_pack_none">minden app saját</string>
-    <string name="fork_style_icon_pack_hint">nincs telepített ikoncsomag: töltsön le egyet az áruházból, aztán válassza ki itt</string>
+    <string name="fork_style_icon_pack_hint">nincs telepített ikoncsomag: tölts le egyet az áruházból, aztán válaszd ki itt</string>
     <string name="fork_style_icon_size">méret</string>
     <string name="fork_style_icon_small">kicsi</string>
     <string name="fork_style_icon_normal">normál</string>
@@ -46,11 +46,11 @@
     <string name="fork_style_home_labels">nevek a kezdőképernyőn</string>
     <string name="fork_style_drawer_labels">nevek az appfiókban</string>
     <string name="fork_style_icons_monochrome">a monokróm ikonok be vannak kapcsolva: a csomag, a forma, a szürkeárnyalat és a színezés csak színes ikonoknál látszik</string>
-    <string name="fork_backup_import_title">importálja ezt a biztonsági mentést?</string>
-    <string name="fork_backup_import_message">A kezdőképernyő, a stílus, a widgetjei, számlapjai és owl-appjai, valamint a témái a mentésből származókra cserélődnek, és a launcher újraindul: a Linux-appok és a terminálok bezáródnak. Egy másik telefonról származó Android-widgetek csempeként térnek vissza, amelyekre koppintva újra hozzáadhatja őket, a widgetek titkait pedig újra meg kell adnia. Maga a Linux nincs benne a mentésben.</string>
+    <string name="fork_backup_import_title">importálod ezt a biztonsági mentést?</string>
+    <string name="fork_backup_import_message">A kezdőképernyő, a stílus, a widgetjeid, számlapjaid és owl-appjaid, valamint a témáid a mentésből származókra cserélődnek, és a launcher újraindul: a Linux-appok és a terminálok bezáródnak. Egy másik telefonról származó Android-widgetek csempeként térnek vissza, amelyekre koppintva újra hozzáadhatod őket, a widgetek titkait pedig újra meg kell adnod. Maga a Linux nincs benne a mentésben.</string>
     <string name="fork_backup_import_confirm">importálás</string>
     <string name="fork_backup_not_a_backup">ez a fájl nem OmaLauncher++ biztonsági mentés</string>
-    <string name="fork_backup_newer">ez a mentés egy újabb OmaLauncher++-ból van: előbb frissítse ezt</string>
+    <string name="fork_backup_newer">ez a mentés egy újabb OmaLauncher++-ból van: előbb frissítsd ezt</string>
     <string name="fork_backup_import_failed">nem sikerült importálni a mentést: %1$s</string>
-    <string name="fork_app_widget_restore">koppintson az újbóli hozzáadáshoz</string>
+    <string name="fork_app_widget_restore">koppints az újbóli hozzáadáshoz</string>
 </resources>

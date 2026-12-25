@@ -34,7 +34,7 @@
     <string name="store_agent_details">6x6 · spouští %1$s</string>
     <string name="store_on_home">✓ na ploše</string>
     <string name="store_tap_to_add">klepnutím přidáte na stránku %1$d</string>
-    <string name="store_reviewed">%1$s po kontrole, z github.com/%2$s</string>
+    <string name="store_reviewed">zkontrolované %1$s z github.com/%2$s</string>
     <string name="store_loading">načítá se…</string>
     <string name="store_empty">%1$s: zatím nic</string>
     <string name="store_no_new">%1$s: nic nového</string>
@@ -154,7 +154,7 @@
     <string name="store_pr_info">Nebo pull request od vašeho agenta, který může přidat i náhled:</string>
     <string name="store_create_pr">vytvořit pull request s agentem</string>
     <string name="store_open_issue">otevřít issue na GitHubu</string>
-    <string name="store_no_browser">%1$s nemá co otevřít, chybí prohlížeč</string>
+    <string name="store_no_browser">chybí prohlížeč, který by otevřel %1$s</string>
     <string name="store_issue_uploads">nahraje se veřejně na %1$s ke kontrole</string>
     <string name="store_upload_failed">✗ nahrání se nezdařilo: %1$s</string>
     <string name="store_pin_title">přidat na plochu?</string>
@@ -168,7 +168,7 @@
         <item quantity="many">hledat v %1$d motivu</item>
         <item quantity="other">hledat v %1$d motivech</item>
     </plurals>
-    <string name="store_theme_header">vytvořila komunita, seznam je na omarchy.org/themes · instalace z GitHubu</string>
+    <string name="store_theme_header">vytvořila komunita, seznam je na themes.omarchy.org · instalace z GitHubu</string>
     <string name="store_theme_sort">řadit</string>
     <string name="store_theme_sort_listed">dle seznamu</string>
     <string name="store_theme_sort_newest">nejnovější</string>
@@ -188,7 +188,7 @@
     <string name="store_theme_install_message_replaces">Z %1$s. Linux získá jeho barvy a tapety, ne skripty ani konfigurace terminálu.\n\nNahradí váš motiv %2$s.</string>
     <string name="store_theme_install_message_over">Z %1$s. Linux získá jeho barvy a tapety, ne skripty ani konfigurace terminálu.\n\nPřekryje motiv %2$s od Omarchy; odebráním se původní vrátí.</string>
     <string name="store_theme_installing">instaluje se %1$s… %2$d MB</string>
-    <string name="store_theme_catalog_failed">omarchy.org/themes se nepodařilo načíst: %1$s</string>
+    <string name="store_theme_catalog_failed">themes.omarchy.org se nepodařilo načíst: %1$s</string>
     <string name="store_theme_page_changed">stránka se změnila a nejde přečíst</string>
     <string name="store_theme_not_github">není to repozitář na GitHubu: %1$s</string>
     <string name="store_theme_not_on_github">%1$s není na GitHubu</string>
@@ -203,6 +203,18 @@
     <string name="store_kind_wallpapers">animované tapety</string>
     <string name="store_kind_wallpaper">animovaná tapeta</string>
     <string name="store_pick_wallpaper">vyberte animovanou tapetu a uvidíte, co čte</string>
+    <string name="store_wallpapers_title">obchod s tapetami</string>
+    <string name="store_chip_wallpapers">tapety</string>
+    <string name="store_wallpaper_place_title">kde zobrazit %1$s</string>
+    <string name="store_wallpaper_both">plocha + obrazovka uzamčení</string>
+    <string name="store_wallpaper_on">✓ zobrazuje se na: %1$s</string>
+    <string name="store_wallpaper_pick">vyberte obrazovku</string>
+    <string name="store_added_wallpaper">✓ v nastavení tapety</string>
+    <string name="store_goes_with">patří k tomu</string>
+    <string name="store_install_both">nainstalovat obojí</string>
+    <string name="store_install_all">nainstalovat vše (%1$d)</string>
+    <string name="store_panel_will_open">otevírá se gestem: %1$s</string>
+    <string name="store_wallpaper_needs_android_13">tady se může zobrazit jen jako jedna barva: tapety kreslené shaderem vyžadují Android 13</string>
     <string name="store_tab_official">oficiální</string>
     <string name="store_official">oficiální %1$s, které jsou součástí OmaLauncher++, instalované z aplikace</string>
 </resources>

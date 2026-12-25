@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_tweaks_rename">naam wijzigen</string>
+    <string name="app_tweaks_hide">verbergen</string>
+    <string name="app_tweaks_unhide">niet meer verbergen</string>
+    <string name="app_tweaks_settings">verborgen apps</string>
+    <plurals name="app_tweaks_settings_subtitle">
+        <item quantity="one">%1$d verborgen · apps verbergen en hun naam wijzigen</item>
+        <item quantity="other">%1$d verborgen · apps verbergen en hun naam wijzigen</item>
+    </plurals>
+    <string name="app_tweaks_settings_none">apps verbergen en hun naam wijzigen</string>
+    <string name="app_tweaks_title">verborgen apps</string>
+    <string name="app_tweaks_search">apps zoeken</string>
+    <string name="app_tweaks_intro">Verborgen apps zie je niet in de app-lade, bij de recente apps of bij het zoeken in de balk; staat er een op het startscherm, dan blijft die daar. Een app met een nieuwe naam heet overal zo. Agents kunnen beide wijzigen in ~/.config/omalauncher/apps/apps.toml.</string>
+    <string name="app_tweaks_find_hidden">verborgen vinden op volledige naam</string>
+    <string name="app_tweaks_on">aan</string>
+    <string name="app_tweaks_off">uit</string>
+    <string name="app_tweaks_hidden_section">verborgen</string>
+    <string name="app_tweaks_shown_section">zichtbaar</string>
+    <string name="app_tweaks_show">tonen</string>
+    <string name="app_tweaks_none">geen apps gevonden</string>
+    <string name="app_tweaks_own_name">was %1$s</string>
+    <string name="app_tweaks_kind_linux">linux</string>
+    <string name="app_tweaks_kind_owl">owl-app</string>
+    <string name="app_tweaks_kind_shortcut">snelkoppeling</string>
+    <string name="app_tweaks_kind_work">werk</string>
+    <string name="app_tweaks_kind_clone">kloon</string>
+    <string name="app_tweaks_rename_title">naam van %1$s wijzigen</string>
+    <string name="app_tweaks_rename_hint">overal gebruikt: startscherm, app-lade, recente apps en zoeken</string>
+    <string name="app_tweaks_rename_confirm">wijzigen</string>
+    <string name="app_tweaks_rename_reset">eigen naam</string>
+</resources>

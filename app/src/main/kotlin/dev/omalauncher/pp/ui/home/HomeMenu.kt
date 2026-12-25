@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
@@ -32,6 +33,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.stringResource
+import dev.omalauncher.pp.ui.voice.VoiceIcon
 import dev.omalauncher.pp.R
 import dev.omalauncher.pp.Runtime
 import dev.omalauncher.pp.linux.LinuxState
@@ -51,7 +53,7 @@ import dev.omalauncher.pp.ui.settings.ThemeStrip
 import dev.omalauncher.pp.ui.WidgetPick
 
 @Composable
-internal fun EditBar(content: @Composable () -> Unit) {
+internal fun EditBar(content: @Composable RowScope.() -> Unit) {
     Row(
         Modifier
             .frame(2.dp, Palette.accent, Palette.background)

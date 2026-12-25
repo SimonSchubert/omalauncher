@@ -7,7 +7,7 @@
     <item quantity="other">%1$d app-időzítő</item>
     </plurals>
     <string name="focus_profiles">fókuszmód</string>
-    <string name="focus_profiles_hint">Amíg egy profil be van kapcsolva, az általa kihagyott appok el vannak rejtve az appfiókból, a keresésből, a legutóbbi appok közül és a kezdőképernyőről. A sávba is beírhatja: focus és egy profil neve, vagy focus off; a focus work 25m 25 percre kapcsolja be.</string>
+    <string name="focus_profiles_hint">Amíg egy profil be van kapcsolva, az általa kihagyott appok el vannak rejtve az appfiókból, a keresésből, a legutóbbi appok közül és a kezdőképernyőről. A sávba is beírhatod: focus és egy profil neve, vagy focus off; a focus work 25m 25 percre kapcsold be.</string>
     <string name="focus_new_profile">új profil</string>
     <string name="focus_create">létrehozás</string>
     <string name="focus_name_taken">egy másik profilnak már ez a neve, vagy a sáv saját szava (off)</string>
@@ -15,8 +15,8 @@
     <string name="focus_turn_off">kikapcsolás</string>
     <string name="focus_edit">szerkesztés</string>
     <string name="focus_delete">törlés</string>
-    <string name="focus_delete_title">törli: %1$s?</string>
-    <string name="focus_delete_message">A profil törlődik az appjaival és az ütemezésével együtt. Az appjai maradnak, ahogy vannak.</string>
+    <string name="focus_delete_title">törlöd: %1$s?</string>
+    <string name="focus_delete_message">A profil törlődik az appjaival és az ütemezésével együtt. Az appjaid maradnak, ahogy vannak.</string>
     <string name="focus_until_off">kikapcsolásig</string>
     <string name="focus_for">%1$s időre</string>
     <string name="focus_status_off">ki</string>
@@ -44,16 +44,16 @@
     <string name="focus_schedule_weekly">hetente</string>
     <string name="focus_schedule_from">ettől</string>
     <string name="focus_schedule_to">eddig</string>
-    <string name="focus_schedule_no_days">Válassza ki, mely napokon kapcsoljon be.</string>
+    <string name="focus_schedule_no_days">Válaszd ki, mely napokon kapcsoljon be.</string>
     <string name="focus_apps">appok</string>
     <string name="focus_search_apps">app keresése</string>
     <string name="focus_kind_linux">linux</string>
     <string name="focus_kind_owl">owl</string>
     <string name="focus_kind_shortcut">parancsikon</string>
     <string name="focus_timers">app-időzítők</string>
-    <string name="focus_timers_hint">Napi korlát Android-appenként. Ha elfogy, az app launcherből megnyitva előbb egy „lejárt az idő” képernyőt mutat. Egy app időzítőjét hosszú nyomással is eléri.</string>
+    <string name="focus_timers_hint">Napi korlát Android-appenként. Ha elfogy, az app launcherből megnyitva előbb egy „lejárt az idő” képernyőt mutat. Egy app időzítőjét hosszú nyomással is eléred.</string>
     <string name="focus_add_timer">időzítő hozzáadása</string>
-    <string name="focus_pick_app">válasszon egy appot</string>
+    <string name="focus_pick_app">válassz egy appot</string>
     <string name="focus_limit_title">napi %1$s</string>
     <string name="focus_no_limit">nincs korlát</string>
     <string name="focus_remove">eltávolítás</string>
@@ -62,14 +62,14 @@
     <string name="focus_allow">engedélyezés</string>
     <string name="focus_action_timer">app-időzítő</string>
     <string name="focus_outside">a launcheren kívül</string>
-    <string name="focus_guard_explain">Az időzítők és a fókuszmód az OmaLauncher++-ból megnyitott appokat állítják meg. Hogy bárhonnan megnyitva megálljanak, értesítésből, másik appból vagy a legutóbbiak közül, kapcsolja be az OmaLauncher++ focus szolgáltatást az Android kisegítő lehetőségeiben. Csak azt olvassa, melyik app kerül előtérbe, sosem azt, mi van a képernyőn vagy mit gépel, és a Beállításokat, a telefon appot és a billentyűzetet sosem állítja meg. Az Android előbb kérheti, hogy engedélyezze a korlátozott beállításokat a launcher alkalmazásinformációiban, ahogy a nem áruházból származó appoknál. Ki van kapcsolva, amíg be nem kapcsolja.</string>
+    <string name="focus_guard_explain">Az időzítők és a fókuszmód az OmaLauncher++-ból megnyitott appokat állítják meg. Hogy bárhonnan megnyitva megálljanak, értesítésből, másik appból vagy a legutóbbiak közül, kapcsold be az OmaLauncher++ focus szolgáltatást az Android kisegítő lehetőségeiben. Csak azt olvassa, melyik app kerül előtérbe, sosem azt, mi van a képernyőn vagy mit gépelsz, és a Beállításokat, a telefon appot és a billentyűzetet sosem állítja meg. Az Android előbb kérheti, hogy engedélyezd a korlátozott beállításokat a launcher alkalmazásinformációiban, ahogy a nem áruházból származó appoknál. Ki van kapcsolva, amíg be nem kapcsolod.</string>
     <string name="focus_guard_on">be</string>
     <string name="focus_guard_off">ki</string>
     <string name="focus_guard_open">kisegítő lehetőségek</string>
     <string name="focus_file_hint">Az ügynökök mindezt a ~/.config/omalauncher/focus/focus.toml fájlban szerkeszthetik.</string>
     <string name="focus_guard_label">OmaLauncher++ focus</string>
     <string name="focus_guard_summary">Fókuszmód és app-időzítők a launcheren kívül megnyitott appokhoz</string>
-    <string name="focus_guard_description">Lehetővé teszi, hogy az OmaLauncher++ fókuszmódja és app-időzítői megállítsák a launcheren kívül megnyitott appokat: értesítésből, másik appból vagy a legutóbbiak közül. Csak azt olvassa, melyik app kerül előtérbe, sosem azt, mi van a képernyőn vagy mit gépel, és semmi sem hagyja el a telefont. A Beállításokat, a telefon appot és a billentyűzetet sosem állítja meg.</string>
+    <string name="focus_guard_description">Lehetővé teszi, hogy az OmaLauncher++ fókuszmódja és app-időzítői megállítsák a launcheren kívül megnyitott appokat: értesítésből, másik appból vagy a legutóbbiak közül. Csak azt olvassa, melyik app kerül előtérbe, sosem azt, mi van a képernyőn vagy mit gépelsz, és semmi sem hagyja el a telefont. A Beállításokat, a telefon appot és a billentyűzetet sosem állítja meg.</string>
     <string name="focus_times_up_title">lejárt az idő</string>
     <string name="focus_times_up_message">%1$s: ma %2$s, napi keret: %3$s</string>
     <string name="focus_times_up_hint">a „megnyitás mégis” a nap hátralévő részére békén hagyja</string>

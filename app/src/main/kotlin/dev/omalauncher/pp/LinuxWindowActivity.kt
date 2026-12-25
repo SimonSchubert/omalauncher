@@ -2,10 +2,6 @@ package dev.omalauncher.pp
 
 import android.annotation.SuppressLint
 import android.content.Context
-import android.graphics.Bitmap
-import android.graphics.Canvas
-import android.graphics.Paint
-import android.graphics.Typeface
 import android.os.Bundle
 import android.util.Log
 import android.view.KeyEvent
@@ -13,20 +9,14 @@ import android.view.SurfaceHolder
 import android.view.SurfaceView
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.imeAnimationTarget
-import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBarsPadding
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -37,14 +27,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
-import androidx.core.graphics.createBitmap
+import dev.omalauncher.pp.ui.KeyboardButton
+import dev.omalauncher.pp.ui.ownKeyboardHeight
 import dev.omalauncher.pp.ui.ExtraKeys
 import dev.omalauncher.pp.ui.ImagePicker
 import dev.omalauncher.pp.ui.KeyboardSink
@@ -53,7 +43,6 @@ import dev.omalauncher.pp.theme.LauncherStyle
 import dev.omalauncher.pp.ui.LeftToRight
 import dev.omalauncher.pp.ui.Mono
 import dev.omalauncher.pp.theme.Palette
-import dev.omalauncher.pp.ui.Mark
 import dev.omalauncher.pp.ui.linuxWindowInput
 import dev.omalauncher.pp.ui.terminal.AsciiArt
 import dev.omalauncher.pp.ui.terminal.LaunchSplash
@@ -65,7 +54,7 @@ import dev.omalauncher.pp.wayland.XdgToplevel
 import dev.omalauncher.pp.ui.WidgetAsks
 import kotlinx.coroutines.flow.first
 
-class LinuxWindowActivity : InstantActivity() {
+class LinuxWindowActivity : LauncherActivity() {
     private var window: XdgToplevel? = null
     private val imagePicker = ImagePicker(this) { runtime }
     private val asks = WidgetAsks(this)
@@ -266,44 +255,6 @@ class LinuxWindowActivity : InstantActivity() {
     }
 }
 
-/** Android gives a window opened over a shown keyboard that keyboard's insets until it has hidden it. */
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-private fun ownKeyboardHeight(sink: KeyboardSink?): Int {
-    val density = LocalDensity.current
-    val height = WindowInsets.imeAnimationTarget.getBottom(density) - WindowInsets.navigationBars.getBottom(density)
-    return if (sink?.wanted == true) height.coerceAtLeast(0) else 0
-}
-
-/** Recents shows the manifest label, but it does use the task icon. */
-internal fun taskIcon(
-    name: String,
-    background: Int,
-    accent: Int,
-): Bitmap {
-    val size = 192
-    val bmp = createBitmap(size, size)
-    val canvas = Canvas(bmp)
-    canvas.drawColor(background)
-    val words = name.split(Regex("[^A-Za-z0-9]+")).filter { it.isNotEmpty() }
-    val initials =
-        when {
-            words.size >= 2 -> "${words[0][0]}${words[1][0]}".uppercase()
-            words.isNotEmpty() -> words[0].take(2).replaceFirstChar(Char::uppercase)
-            else -> "◆"
-        }
-    val paint =
-        Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = accent
-            textSize = size * 0.42f
-            typeface = Typeface.create(Typeface.MONOSPACE, Typeface.BOLD)
-            textAlign = Paint.Align.CENTER
-        }
-    val y = size / 2f - (paint.descent() + paint.ascent()) / 2
-    canvas.drawText(initials, size / 2f, y, paint)
-    return bmp
-}
-
 @Composable
 private fun AppWindow(
     runtime: Runtime,
@@ -346,25 +297,6 @@ private fun AppWindow(
             // Only over a docked keyboard: a hardware keyboard's toolbar takes no height.
             if (keyboard > 0) ExtraKeys(runtime, Modifier.background(Palette.background))
         }
-    }
-}
-
-/** Android gives a focused button the key that comes before the window has the keyboard, like the Enter that opened it. */
-@Composable
-private fun KeyboardButton(
-    modifier: Modifier,
-    onClick: () -> Unit,
-) {
-    Box(
-        modifier
-            .padding(12.dp)
-            .size(40.dp)
-            .background(Palette.overlay, CircleShape)
-            .focusProperties { canFocus = false }
-            .clickable(onClick = onClick),
-        contentAlignment = Alignment.Center,
-    ) {
-        Mark("⌨", "keyboard", Palette.foreground)
     }
 }
 

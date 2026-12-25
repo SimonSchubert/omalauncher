@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_tweaks_rename">byt namn</string>
+    <string name="app_tweaks_hide">dölj</string>
+    <string name="app_tweaks_unhide">sluta dölja</string>
+    <string name="app_tweaks_settings">dolda appar</string>
+    <plurals name="app_tweaks_settings_subtitle">
+        <item quantity="one">%1$d dold · dölj och byt namn på appar</item>
+        <item quantity="other">%1$d dolda · dölj och byt namn på appar</item>
+    </plurals>
+    <string name="app_tweaks_settings_none">dölj och byt namn på appar</string>
+    <string name="app_tweaks_title">dolda appar</string>
+    <string name="app_tweaks_search">sök appar</string>
+    <string name="app_tweaks_intro">Dolda appar syns inte i applådan, bland senaste appar eller i fältets sökning; en som ligger på startskärmen blir kvar där. En app som fått nytt namn heter så överallt. Agenter kan ändra båda i ~/.config/omalauncher/apps/apps.toml.</string>
+    <string name="app_tweaks_find_hidden">hitta dolda med hela namnet</string>
+    <string name="app_tweaks_on">på</string>
+    <string name="app_tweaks_off">av</string>
+    <string name="app_tweaks_hidden_section">dolda</string>
+    <string name="app_tweaks_shown_section">synliga</string>
+    <string name="app_tweaks_show">visa</string>
+    <string name="app_tweaks_none">inga appar matchar</string>
+    <string name="app_tweaks_own_name">hette %1$s</string>
+    <string name="app_tweaks_kind_linux">linux</string>
+    <string name="app_tweaks_kind_owl">owl-app</string>
+    <string name="app_tweaks_kind_shortcut">genväg</string>
+    <string name="app_tweaks_kind_work">jobb</string>
+    <string name="app_tweaks_kind_clone">klon</string>
+    <string name="app_tweaks_rename_title">byt namn på %1$s</string>
+    <string name="app_tweaks_rename_hint">används överallt: på startskärmen, i applådan, bland senaste appar och i sökningen</string>
+    <string name="app_tweaks_rename_confirm">byt namn</string>
+    <string name="app_tweaks_rename_reset">appens eget namn</string>
+</resources>

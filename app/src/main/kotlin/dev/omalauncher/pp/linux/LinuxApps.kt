@@ -2,21 +2,6 @@ package dev.omalauncher.pp.linux
 
 import java.io.File
 
-data class LinuxApp(
-    val name: String,
-    val exec: String,
-    val terminal: Boolean,
-    /** Desktop file id (foot.desktop -> "foot"); GUI apps usually use it as their Wayland app_id. */
-    val id: String,
-    val wmClass: String?,
-    val icon: String? = null,
-)
-
-fun LinuxApp.matches(appId: String): Boolean {
-    val id = appId.lowercase()
-    return this.id.lowercase() == id || wmClass?.lowercase() == id || this.id.substringAfterLast('.').lowercase() == id
-}
-
 private val FIELD_CODE = Regex("%[fFuUdDnNickvm]")
 
 /** A user entry replaces the system one with the same file name (XDG), so a NoDisplay=true file in ~/.local/share/applications hides a package's entry. */
@@ -24,19 +9,27 @@ fun loadLinuxApps(
     rootfs: File,
     applications: File,
 ): List<LinuxApp> {
+    val guestFs = GuestFs(hostOf = { path -> File(rootfs, path.removePrefix("/")) })
     val files =
         listOf(applications, File(rootfs, "usr/share/applications"))
             .flatMap { it.listFiles { f -> f.extension == "desktop" }.orEmpty().toList() }
             .distinctBy { it.name }
     val entries =
-        // An entry may be a link to an absolute guest path (AUR packages link from /opt), which the host can't open.
-        files.mapNotNull { runCatching { parseDesktopEntry(it) }.getOrNull() }
+        files.mapNotNull { file ->
+            runCatching {
+                val source = if (file.isFile) file else guestFs.host("/" + file.relativeTo(rootfs).invariantSeparatorsPath)
+                parseDesktopEntry(source, file.nameWithoutExtension)
+            }.getOrNull()
+        }
     return withCliApps(entries, files.mapTo(HashSet()) { it.nameWithoutExtension }, rootfs)
         .distinctBy { it.name }
         .sortedBy { it.name.lowercase() }
 }
 
-private fun parseDesktopEntry(file: File): LinuxApp? {
+private fun parseDesktopEntry(
+    file: File,
+    id: String,
+): LinuxApp? {
     var inEntry = false
     val fields = mutableMapOf<String, String>()
     file.forEachLine { raw ->
@@ -52,7 +45,7 @@ private fun parseDesktopEntry(file: File): LinuxApp? {
     if (fields["NoDisplay"] == "true" || fields["Hidden"] == "true") return null
     val name = fields["Name"] ?: return null
     val exec = fields["Exec"]?.replace(FIELD_CODE, "")?.trim() ?: return null
-    return LinuxApp(name, exec, fields["Terminal"] == "true", file.nameWithoutExtension, fields["StartupWMClass"], fields["Icon"])
+    return LinuxApp(name, exec, fields["Terminal"] == "true", id, fields["StartupWMClass"], fields["Icon"])
 }
 
 private val ICON_SIZES = listOf("256x256", "192x192", "128x128", "96x96", "72x72", "64x64", "48x48")

@@ -18,7 +18,7 @@
     <string name="files_more">เพิ่มเติม</string>
     <string name="files_new_file">ไฟล์ใหม่</string>
     <string name="files_new_folder">โฟลเดอร์ใหม่</string>
-    <string name="files_hide_hidden">ซ่อนไฟล์ที่ซ่อนอยู่</string>
+    <string name="files_hide_hidden">ไม่แสดงไฟล์ที่ซ่อนอยู่</string>
     <string name="files_show_hidden">แสดงไฟล์ที่ซ่อนอยู่</string>
     <string name="files_open_terminal">เปิดเทอร์มินัลที่นี่</string>
     <string name="files_empty_folder">โฟลเดอร์ว่าง</string>
@@ -29,7 +29,7 @@
     <plurals name="files_delete_items">
         <item quantity="other">ลบ %1$d รายการไหม</item>
     </plurals>
-    <string name="files_delete_message">การดำเนินการนี้ยกเลิกไม่ได้</string>
+    <string name="files_delete_message">ลบแล้วกู้คืนไม่ได้</string>
     <string name="files_delete">ลบ</string>
     <plurals name="files_items">
         <item quantity="other">%1$d รายการ</item>
@@ -41,7 +41,6 @@
     <string name="files_edit">แก้ไข</string>
     <string name="files_open_with">เปิดด้วย…</string>
     <string name="files_share">แชร์</string>
-    <string name="files_cancel">ยกเลิก</string>
     <string name="files_move_here">ย้ายมาที่นี่</string>
     <string name="files_paste_here">วางที่นี่</string>
     <string name="editor_title">ตัวแก้ไข</string>
@@ -79,11 +78,8 @@
     <string name="prompt_enter_ask">⏎ ถาม</string>
     <string name="prompt_agent">เอเจนต์</string>
     <string name="prompt_manage_agents">"  จัดการเอเจนต์…"</string>
-    <string name="prompt_speech_no_recognizer">โทรศัพท์เครื่องนี้ไม่มีระบบจดจำคำพูด</string>
-    <string name="prompt_speech_refused">ระบบจดจำคำพูดของโทรศัพท์ไม่ยอมให้แอปอื่นใช้งาน</string>
-    <string name="prompt_speech_failed">จดจำคำพูดไม่สำเร็จ (%1$d)</string>
-    <string name="prompt_speech_language">การจดจำคำพูดใช้กับภาษานี้ไม่ได้</string>
-    <string name="prompt_speech_not_downloaded">ยังไม่ได้ดาวน์โหลดการจดจำคำพูดของภาษานี้ในโทรศัพท์เครื่องนี้</string>
-    <string name="prompt_speech_mic_permission">ต้องได้รับสิทธิ์ใช้ไมโครโฟน</string>
-    <string name="prompt_speech_network">การจดจำคำพูดต้องเชื่อมต่อเครือข่าย</string>
+    <string name="editor_changed">%1$s มีการเปลี่ยนแปลง</string>
+    <string name="editor_changed_message">มีโปรแกรมอื่นแก้ไขไฟล์นี้หลังจากที่คุณเปิด การเขียนทับจะทำให้การแก้ไขนั้นหายไป ส่วนการโหลดใหม่จะทิ้งการแก้ไขของคุณ</string>
+    <string name="editor_overwrite">เขียนทับ</string>
+    <string name="editor_reload">โหลดใหม่</string>
 </resources>

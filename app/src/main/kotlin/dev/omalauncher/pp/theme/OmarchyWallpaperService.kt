@@ -11,7 +11,7 @@ import android.content.IntentFilter
 import android.graphics.Bitmap
 import android.graphics.Color
 import android.graphics.Paint
-import android.graphics.Rect
+import android.graphics.RectF
 import android.hardware.display.DisplayManager
 import android.hardware.display.VirtualDisplay
 import android.os.Build
@@ -40,7 +40,7 @@ import androidx.core.graphics.toColorInt
 import dev.omalauncher.pp.App
 import dev.omalauncher.pp.graphics.decodeForScreen
 import dev.omalauncher.pp.graphics.drawWallpaper
-import dev.omalauncher.pp.graphics.wallpaperCrop
+import dev.omalauncher.pp.graphics.placeWallpaper
 import dev.omalauncher.pp.system.onMainThread
 import dev.omalauncher.pp.widgets.render.OffscreenOwner
 import dev.omalauncher.pp.widgets.WidgetEngine
@@ -286,8 +286,8 @@ class OmarchyWallpaperService : WallpaperService() {
             try {
                 canvas.drawColor(themeColor(colors, "background", Color.BLACK))
                 pictures[place]?.image?.let { bmp ->
-                    val src = wallpaperCrop(bmp.width, bmp.height, canvas.width, canvas.height, offset)
-                    canvas.drawBitmap(bmp, src, Rect(0, 0, canvas.width, canvas.height), paint)
+                    val at = placeWallpaper(bmp.width, bmp.height, canvas.width, canvas.height, offset)
+                    canvas.drawBitmap(bmp, null, RectF(at.x, at.y, at.x + bmp.width * at.scale, at.y + bmp.height * at.scale), paint)
                 }
             } finally {
                 surface.unlockCanvasAndPost(canvas)

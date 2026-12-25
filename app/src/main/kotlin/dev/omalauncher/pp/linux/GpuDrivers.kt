@@ -47,6 +47,7 @@ internal data class GpuDriver(
         "LIBGL_DRIVERS_PATH=/usr/local/omalauncher-mesa/lib/dri",
         "__EGL_VENDOR_LIBRARY_FILENAMES=/usr/local/share/glvnd/egl_vendor.d/50_mesa.json",
     ),
+    val retryEnv: List<String> = emptyList(),
 ) {
     val env: List<String> =
         listOf(
@@ -61,21 +62,6 @@ internal data class GpuDriver(
             is DriverPayload.ArchPackage -> payload.librarySha256
         }
 }
-
-/** Mesa's CPU Vulkan driver, from Arch's vulkan-swrast. */
-internal const val LAVAPIPE_ICD = "/usr/share/vulkan/icd.d/lvp_icd.json"
-
-/**
- * Software rendering. VK_ICD_FILENAMES and VK_DRIVER_FILES name only lavapipe,
- * so the loader does not scan the default ICD directories and cannot pick up a
- * GPU driver that was left behind, while Vulkan apps still run on the CPU when
- * vulkan-swrast is installed.
- */
-internal val SOFTWARE_ENV = listOf(
-    "LIBGL_ALWAYS_SOFTWARE=1",
-    "VK_ICD_FILENAMES=$LAVAPIPE_ICD",
-    "VK_DRIVER_FILES=$LAVAPIPE_ICD",
-)
 
 internal fun gpuKind(
     hasMali: Boolean,
@@ -101,6 +87,8 @@ internal fun turnipSupports(model: String?): Boolean {
 }
 
 internal object GpuDrivers {
+    const val PASSED_ON_RETRY = "Vulkan: the driver loaded with its retry settings"
+
     private val basePackages = listOf("mesa", "vulkan-icd-loader", "vulkan-tools", "mesa-utils")
 
     /** Removed on the way out. A previous install wrote Mali's manifest on pacman's path. */
@@ -153,6 +141,7 @@ internal object GpuDrivers {
         driverPath = "/usr/local/lib64/libvulkan_panfrost.so",
         icdPath = "/usr/local/share/vulkan/icd.d/panfrost_icd.aarch64.json",
         apiVersion = "1.4.363",
+        retryEnv = listOf("PANVK_KBASE_TILER_IR=0"),
     )
 
     private val turnip = GpuDriver(
@@ -214,17 +203,18 @@ internal object GpuDrivers {
     fun probeScript(driver: GpuDriver): String {
         // The guest still has SOFTWARE_ENV here. The loader prefers VK_DRIVER_FILES
         // over VK_ICD_FILENAMES, so both have to name this ICD or the check sees no driver.
-        val exports = driver.env.joinToString(" ") { entry ->
-            val key = entry.substringBefore("=")
-            val value = entry.substringAfter("=")
-            "export $key=${shellQuote(value)};"
-        }
+        val exports = exports(driver.env)
+        val load = "{ vk=\$(timeout 60 vulkaninfo --summary 2>&1); echo \"\$vk\" | grep -E 'deviceName|driverID';" +
+            " echo \"\$vk\" | grep -q ${shellQuote(driver.probeId)}; }"
+        val retry = if (driver.retryEnv.isEmpty()) "" else " || { ${exports(driver.retryEnv)} $load && echo ${shellQuote(PASSED_ON_RETRY)}; }"
         val failure = shellQuote("Vulkan: the ${driver.label} driver did not load")
         return "{ unset LIBGL_ALWAYS_SOFTWARE VK_ICD_FILENAMES VK_DRIVER_FILES; " + exports +
-            " vk=\$(timeout 60 vulkaninfo --summary 2>&1); echo \"\$vk\" | grep -E 'deviceName|driverID';" +
-            " { echo \"\$vk\" | grep -q ${shellQuote(driver.probeId)} || { echo \"\$vk\" | tail -n 8; echo $failure; false; }; } &&" +
+            " { $load$retry || { echo \"\$vk\" | tail -n 8; echo $failure; false; }; } &&" +
             " { timeout 60 eglinfo -B -p surfaceless 2>/dev/null | grep 'renderer: zink' || { echo 'OpenGL: zink did not start on the GPU'; false; }; }; }"
     }
+
+    private fun exports(env: List<String>) =
+        env.joinToString(" ") { entry -> "export ${entry.substringBefore("=")}=${shellQuote(entry.substringAfter("="))};" }
 
     fun manifestScript(driver: GpuDriver): String =
         "{ echo '${driver.librarySha256}  ${driver.driverPath}' | sha256sum -c - && " + writeManifest(driver) + "; }"

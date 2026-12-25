@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widgets_no_app_opens">mikään sovellus ei avaa linkkiä %1$s</string>
+    <string name="widgets_copied">kopioitu</string>
+    <string name="widgets_notify_channel">Widgetit</string>
+</resources>

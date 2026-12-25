@@ -27,6 +27,46 @@ widget "screen time" {
       until: t => "até ${t}"; noProfiles: "nenhum perfil ainda"; setUp: "configurar"; needsAccess: "o tempo de tela precisa do acesso ao uso"
       allow: "permitir"; left: t => "faltam ${t}"; up: "tempo esgotado"; nothing: "nada usado hoje"
     }
+    ro {
+      today: "azi"; opens: n => n == 1 ? "1 deschidere" : n == 0 || n % 100 >= 1 && n % 100 <= 19 ? "${n} deschideri" : "${n} de deschideri"; focus: "concentrare"; off: "dezactivată"; on: name => "concentrare: ${name}"
+      until: t => "până la ${t}"; noProfiles: "încă niciun profil"; setUp: "configurează"; needsAccess: "timpul de utilizare are nevoie de acces la datele de utilizare"
+      allow: "permite"; left: t => "mai ai ${t}"; up: "timpul a expirat"; nothing: "nimic folosit încă azi"
+    }
+    nl {
+      today: "vandaag"; opens: n => n == 1 ? "1 keer geopend" : "${n} keer geopend"; focus: "focus"; off: "uit"; on: name => "focus: ${name}"
+      until: t => "tot ${t}"; noProfiles: "nog geen profielen"; setUp: "instellen"; needsAccess: "schermtijd heeft toegang tot gebruiksgegevens nodig"
+      allow: "toestaan"; left: t => "nog ${t}"; up: "de tijd is om"; nothing: "vandaag nog niets gebruikt"
+    }
+    sv {
+      today: "i dag"; opens: n => n == 1 ? "1 öppning" : "${n} öppningar"; focus: "fokus"; off: "stäng av"; on: name => "fokus: ${name}"
+      until: t => "till ${t}"; noProfiles: "inga profiler än"; setUp: "ställ in"; needsAccess: "skärmtid kräver åtkomst till användningsdata"
+      allow: "tillåt"; left: t => "${t} kvar"; up: "tiden är slut"; nothing: "inget använt än i dag"
+    }
+    el {
+      today: "σήμερα"; opens: n => n == 1 ? "1 άνοιγμα" : "${n} ανοίγματα"; focus: "εστίαση"; off: "ανενεργή"; on: name => "εστίαση: ${name}"
+      until: t => "έως ${t}"; noProfiles: "κανένα προφίλ ακόμα"; setUp: "ρύθμιση"; needsAccess: "ο χρόνος χρήσης χρειάζεται πρόσβαση στα δεδομένα χρήσης"
+      allow: "να επιτρέπεται"; left: t => "απομένουν ${t}"; up: "τέλος χρόνου"; nothing: "καμία χρήση ακόμα σήμερα"
+    }
+    da {
+      today: "i dag"; opens: n => n == 1 ? "1 åbning" : "${n} åbninger"; focus: "fokus"; off: "slå fra"; on: name => "fokus: ${name}"
+      until: t => "indtil ${t}"; noProfiles: "ingen profiler endnu"; setUp: "konfigurer"; needsAccess: "skærmtid kræver adgang til brugsdata"
+      allow: "tillad"; left: t => "${t} tilbage"; up: "tiden er gået"; nothing: "intet brugt endnu i dag"
+    }
+    fi {
+      today: "tänään"; opens: n => n == 1 ? "1 avaus" : "${n} avausta"; focus: "keskittyminen"; off: "laita pois"; on: name => "keskittyminen: ${name}"
+      until: t => "${t} asti"; noProfiles: "ei vielä profiileja"; setUp: "määritä"; needsAccess: "ruutuaika tarvitsee pääsyn käyttötietoihin"
+      allow: "salli"; left: t => "${t} jäljellä"; up: "aika loppui"; nothing: "tänään ei ole vielä käytetty mitään"
+    }
+    nb {
+      today: "i dag"; opens: n => n == 1 ? "1 åpning" : "${n} åpninger"; focus: "fokus"; off: "av"; on: name => "fokus: ${name}"
+      until: t => "til ${t}"; noProfiles: "ingen profiler ennå"; setUp: "sett opp"; needsAccess: "skjermtid krever tilgang til bruksdata"
+      allow: "tillat"; left: t => "${t} igjen"; up: "tiden er ute"; nothing: "ingenting brukt ennå i dag"
+    }
+    sk {
+      today: "dnes"; opens: n => n == 1 ? "1 otvorenie" : n > 1 && n < 5 ? "${n} otvorenia" : "${n} otvorení"; focus: "sústredenie"; off: "vypnúť"; on: name => "sústredenie: ${name}"
+      until: t => "do ${t}"; noProfiles: "zatiaľ žiadne profily"; setUp: "nastaviť"; needsAccess: "čas na obrazovke vyžaduje prístup k údajom o používaní"
+      allow: "povoliť"; left: t => "zostáva ${t}"; up: "čas vypršal"; nothing: "dnes sa zatiaľ nič nepoužívalo"
+    }
   }
 
   // Both come from Android, so the widget works without Linux. The launcher reads usage again every minute.

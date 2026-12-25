@@ -136,7 +136,7 @@ class ThemeDirs(
         /** Written by the launcher into a theme it installed, with the URL it came from. */
         const val SOURCE_MARKER = ".omalauncher-source"
 
-        /** Written by the launcher into a theme it installed from the catalog: the theme's screenshot on omarchy.org. */
+        /** Written by the launcher into a theme it installed from the catalog: the theme's screenshot on themes.omarchy.org. */
         const val CATALOG_PREVIEW = ".omalauncher-preview"
 
         /**

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="style_page_backgrounds">sidebaggrunde</string>
+    <string name="style_page_backgrounds_fade">fade</string>
+    <string name="style_page_backgrounds_slide">glid</string>
+    <string name="page_background_title">sidens baggrund</string>
+    <string name="page_background_like_all">som alle sider</string>
+    <string name="pages_background">baggrund</string>
+</resources>

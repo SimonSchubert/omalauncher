@@ -18,7 +18,7 @@
     <string name="style_icons">아이콘</string>
     <string name="style_monochrome">단색</string>
     <string name="style_colored">컬러</string>
-    <string name="style_home_apps">홈 앱</string>
+    <string name="style_home_apps">홈 화면 앱</string>
     <string name="style_boxed">상자형</string>
     <string name="style_icon_only">아이콘만</string>
     <string name="style_recent_apps">최근 앱</string>
@@ -41,17 +41,12 @@
     <string name="style_unfolded_pages">페이지</string>
     <string name="style_unfolded_columns">펼친 화면 열</string>
     <string name="style_corners">모서리</string>
-    <string name="style_corners_edge">각진</string>
-    <string name="style_corners_soft">부드러운</string>
-    <string name="style_corners_round">둥근</string>
     <!-- Like Hyprland's gaps_in and gaps_out: space between tiles, and from them to the screen's edges. -->
     <string name="style_gaps_in">안쪽 간격</string>
     <string name="style_gaps_out">바깥쪽 간격</string>
     <string name="style_border_width">테두리 두께</string>
     <string name="style_opacity">불투명도</string>
     <string name="style_frosted_glass">반투명 유리</string>
-    <string name="style_on">사용</string>
-    <string name="style_off">사용 안함</string>
     <string name="style_status_bar">상태 표시줄</string>
     <!-- The band behind the system bars' icons. -->
     <string name="style_bars_background">배경</string>
@@ -109,8 +104,8 @@
     <string name="style_remove_theme_title">%1$s 테마를 삭제하시겠습니까?</string>
     <string name="style_remove_theme_builtin">변경한 내용은 삭제되고 Omarchy의 기본 버전은 유지됩니다.</string>
     <string name="style_remove_deleted">휴대전화와 Linux에서 모두 삭제됩니다.</string>
-    <string name="style_themes_downloading">Omarchy의 다른 테마를 github.com/omacom/omarchy에서 다운로드하는 중입니다(약 70MB).</string>
-    <string name="style_themes_not_installed">Omarchy 테마가 아직 설치되지 않았습니다. github.com/omacom/omarchy에서 다운로드합니다(약 70MB).</string>
+    <string name="style_themes_downloading">Omarchy의 다른 테마를 github.com/omacom/omarchy에서 다운로드하는 중입니다(약 70 MB).</string>
+    <string name="style_themes_not_installed">Omarchy 테마가 아직 설치되지 않았습니다. github.com/omacom/omarchy에서 다운로드합니다(약 70 MB).</string>
     <string name="style_downloading">다운로드 중… %1$d MB</string>
     <!-- %1$s is the error. -->
     <string name="style_failed">실패: %1$s</string>
@@ -127,7 +122,7 @@
     <string name="style_keyboard_suggestions_hint">추천 단어, 글라이드 입력, 음성 입력 사용 가능. 텍스트는 단어 단위로 터미널에 전달됩니다 · 다음에 키보드를 열 때부터 적용</string>
     <string name="style_keyboard_button">키보드 버튼</string>
     <string name="style_keyboard_button_hint">터미널과 Linux 앱 모서리의 ⌨ · 버튼이 없으면 커서가 있는 줄을 탭하여 키보드를 엽니다</string>
-    <string name="style_terminal_opens_in">열 위치</string>
+    <string name="style_terminal_opens_in">사용할 터미널</string>
     <string name="style_terminal_built_in_hint">omaterminal: Omalauncher 자체 터미널로, 다른 앱처럼 휴대전화 키보드를 사용합니다 · 지금부터 여는 터미널에 적용</string>
     <!-- %1$s is the terminal's font size in points, like "10.5"; %2$d how many characters fit across the phone in portrait. -->
     <plurals name="style_terminal_size">
@@ -170,17 +165,14 @@
     <!-- %1$s is the file name of a panel that is gone. -->
     <string name="gestures_missing">%1$s(없음)</string>
     <string name="gestures_edit">수정</string>
-    <string name="gestures_lock_allow">사용</string>
-    <string name="gestures_lock_settings">설정</string>
-    <string name="gestures_lock_on">화면 잠금이 사용 중입니다</string>
-    <string name="gestures_lock_off">화면 잠금이 사용 중지되었습니다</string>
-    <string name="gestures_lock_why">Android에서 런처가 화면을 잠그려면 접근성 서비스가 필요합니다. Omalauncher의 서비스는 linux의 에이전트가 화면을 사용하는 데에도 쓰입니다. 열리는 목록에서 사용 설정하세요</string>
-    <string name="gestures_lock_restricted">Android에서 제한된 설정이라고 표시되면 앱 정보 › ⋮ › 제한된 설정 허용을 선택한 후 사용 설정하세요</string>
+    <string name="gestures_lock_on">화면 잠금이 켜져 있습니다</string>
+    <string name="gestures_lock_off">화면 잠금이 꺼져 있습니다</string>
+    <string name="gestures_lock_why">Android에서 런처가 화면을 잠그려면 접근성 서비스가 필요합니다. Omalauncher의 서비스는 Linux의 에이전트가 화면을 사용하는 데에도 쓰입니다. 열리는 목록에서 사용 설정하세요</string>
     <string name="gestures_hint">패널은 owl 파일이며 앱 서랍도 그중 하나입니다. 위젯처럼 수정하거나, 홈 메뉴에서 에이전트로 새로 만들 수 있습니다. 위로 스와이프가 \'없음\'이어도 바를 탭하면 앱 서랍이 열립니다</string>
     <!-- Home's error banner, for a panel that doesn't compile. -->
     <string name="gestures_stock_drawer">기본 앱 서랍</string>
     <!-- %1$s is a panel's name, "the stock drawer" or "nothing". -->
-    <string name="gestures_drawer_shows">앱 서랍에 %1$s 표시</string>
+    <string name="gestures_drawer_shows">앱 서랍: %1$s</string>
     <string name="gestures_swipe_down_nothing">아래로 스와이프해도 아무것도 열리지 않음</string>
     <!-- %1$s is what happens meanwhile, like "the drawer shows the stock drawer"; %2$s the widget language's error, in English. -->
     <string name="gestures_until_fixed">수정될 때까지 %1$s: %2$s</string>
@@ -188,13 +180,6 @@
     <string name="gestures_keybar_until_fixed">수정될 때까지 기본 터미널 키 바가 사용됩니다: %1$s</string>
     <string name="gestures_strip_until_fixed">수정될 때까지 기본 최근 앱 바가 사용됩니다: %1$s</string>
 
-    <!-- Settings › coding agents (ui/AgentsScreen.kt). -->
-    <string name="agents_title">코딩 에이전트</string>
-    <string name="agents_intro">Omarchy와 같은 방식으로 설치되며, 대부분 mise를 사용합니다. 로그인은 브라우저에서 열립니다. 키는 키보드의 클립보드로 붙여넣으세요.</string>
-    <string name="agents_open">열기</string>
-    <string name="agents_remove">제거</string>
-    <string name="agents_still_running">%1$s이(가) 아직 실행 중입니다. 종료한 후 다시 제거하세요</string>
-    <string name="agents_install">설치</string>
     <string name="style_parallax">배경화면 시차 효과</string>
     <string name="gestures_store">스토어에서 패널 더 보기</string>
     <string name="style_app_animation">앱 열기 애니메이션</string>
@@ -203,7 +188,7 @@
     <string name="style_terminal_splash">시작 애니메이션</string>
     <string name="style_page_turn">페이지 넘기기</string>
     <string name="style_page_turn_flat">평면</string>
-    <string name="style_page_turn_curl">넘김</string>
+    <string name="style_page_turn_curl">말림</string>
     <string name="style_screens_frame">테두리</string>
     <string name="style_screens_wrap">전체 화면</string>
     <string name="style_screens_inset">여백</string>
@@ -216,4 +201,5 @@
     <string name="style_launcher_icons">런처 아이콘</string>
     <string name="style_icons_smooth">부드럽게</string>
     <string name="style_icons_pixel">픽셀</string>
+    <string name="style_wallpaper_store">스토어에서 더 보기</string>
 </resources>

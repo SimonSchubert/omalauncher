@@ -188,6 +188,14 @@ class ThemeStore(
 
     fun lockLikeHome() = style.update { it.with(Style.LOCK_WALLPAPER, null) }
 
+    fun wallpaperOn(place: WallpaperPlace): WallpaperPick = style.style.wallpaperOn(place)
+
+    val lockFollowsHome get() = style.style.lockFollowsHome
+
+    fun placesShowing(file: String): List<WallpaperPlace> = WallpaperPlace.entries.filter { it in wallpaperShown && wallpaperOn(it) == WallpaperPick.Animated(file) }
+
+    fun forgetWallpaper(file: String) = style.update { it.withoutWallpaper(file) }
+
     val lastAnimated: String? get() = prefs.getString(LAST_ANIMATED, null)
 
     val backdrop: File? get() = background.takeUnless { liveWallpaperActive && style.style.wallpaperOn(WallpaperPlace.Home) is WallpaperPick.Animated }
@@ -331,7 +339,7 @@ class ThemeStore(
             withContext(Dispatchers.IO) {
                 runCatching {
                     LauncherData.deleteTree(staging)
-                    unpackTarball(repo.tarball, staging, { installing = ThemeInstall.Running(name, it) }, maxMegabytes = 200) { path ->
+                    unpackTarball(repo.tarball, staging, { installing = ThemeInstall.Running(name, it) }, maxMegabytes = 1000, maxKeptMegabytes = 400) { path ->
                         val depth = path.count { it == '/' }
                         (depth == 0 || depth == 1 && path.startsWith("backgrounds/")) && path != "unlock.png"
                     }
@@ -339,7 +347,7 @@ class ThemeStore(
                     File(staging, ThemeDirs.SOURCE_MARKER).writeText(repo.url + "\n")
                     val target = File(dirs.user, name)
                     val screenshot =
-                        catalog.entryFor(repo)?.let { catalog.image(it) }
+                        catalog.entryFor(repo)?.let { catalog.preview(it) }
                             ?: File(target, ThemeDirs.CATALOG_PREVIEW).takeIf { it.isFile }
                     runCatching { screenshot?.copyTo(File(staging, ThemeDirs.CATALOG_PREVIEW), overwrite = true) }
                         .onFailure { Log.w(TAG, "no catalog preview for $name", it) }

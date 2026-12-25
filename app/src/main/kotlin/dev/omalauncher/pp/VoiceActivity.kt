@@ -13,7 +13,7 @@ import dev.omalauncher.pp.SettingsPage
 import dev.omalauncher.pp.voice.VoiceSession
 import dev.omalauncher.pp.widgets.editByVoicePrompt
 
-class VoiceActivity : InstantActivity() {
+class VoiceActivity : LauncherActivity() {
     private var opens by mutableIntStateOf(0)
 
     private var shown by mutableStateOf(false)
@@ -43,6 +43,7 @@ class VoiceActivity : InstantActivity() {
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
+        if (application !is App) return
         if (intent.backToSession) return
         opens++
         runtime.voice.openedAnew(about(intent))

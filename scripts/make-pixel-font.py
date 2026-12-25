@@ -5,7 +5,7 @@ from pathlib import Path
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib import TTFont
 
-APP = Path(__file__).resolve().parent.parent / "app/src/main"
+MAIN = Path(__file__).resolve().parent.parent / "app/src/main"
 GLYPHS = {
     0xE30D: "sun", 0xE32B: "moon", 0xE302: "partly-day", 0xE32E: "partly-night", 0xE33D: "cloudy",
     0xE313: "fog-day", 0xE346: "fog-night", 0xE308: "showers-day", 0xE333: "showers-night",
@@ -54,8 +54,8 @@ def main():
     argparse.ArgumentParser(
         description="Make nerd_symbols_pixel.ttf: nerd_symbols.ttf with the glyphs of assets/pixel-icons.txt drawn over its own. Needs fontTools."
     ).parse_args()
-    icons = read_icons((APP / "assets/pixel-icons.txt").read_text())
-    font = TTFont(APP / "res/font/nerd_symbols.ttf")
+    icons = read_icons((MAIN / "assets/pixel-icons.txt").read_text())
+    font = TTFont(MAIN / "res/font/nerd_symbols.ttf")
     glyf, hmtx, cmap = font["glyf"], font["hmtx"], font.getBestCmap()
     sun = glyf[cmap[0xE30D]]
     middle = (sun.yMax + sun.yMin) / 2
@@ -75,7 +75,7 @@ def main():
     for record in font["name"].names:
         if record.nameID in (1, 4, 6, 16):
             record.string = "SymbolsPixel" if record.nameID == 6 else "Symbols Pixel"
-    font.save(APP / "res/font/nerd_symbols_pixel.ttf")
+    font.save(MAIN / "res/font/nerd_symbols_pixel.ttf")
 
 
 if __name__ == "__main__":

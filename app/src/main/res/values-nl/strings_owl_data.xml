@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="owl_data_allow_location">sta locatie toe onder rechten om te tonen waar je bent</string>
+    <string name="owl_data_allow_steps">sta fysieke activiteit toe onder rechten om je stappen te tellen</string>
+</resources>

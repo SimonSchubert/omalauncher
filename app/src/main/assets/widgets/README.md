@@ -28,7 +28,8 @@ can't see the phone. It's the running tile, so to see another state, set it and 
 `owl-send <file> set <state> <value>` (docs/home.md), then `owl-check <file>`; set it back when
 you're done, since that's the tile on the user's home. Terminal and Browser tiles aren't previewed, and neither is a widget that needs Linux, or packages, that
 aren't installed: owl-check says why. Errors also
-go to `.errors/<file>.txt`, and the tile shows them.
+go to `.errors/<file>.txt`, and the tile shows them. A widget whose own work holds the launcher for over 2 seconds in one
+update is stopped, and its tile says so until the user taps retry or the file is saved again: work out less per update.
 
 Widgets sit on a grid of roughly square cells, 6 columns by default (a phone
 has about 12 rows), bordered like Omarchy windows and colored by the current
@@ -89,7 +90,7 @@ A file holds declarations, then the nodes it shows:
   while a is null. Lists have `map`, `filter`, `sortBy` and the rest. Colors are the theme's names (`accent`,
   `foreground`, `muted`, `red`, ...), so widgets follow theme changes.
 - `meta { owl: 12 }` says which version of the language the file needs. Declare the highest it uses; without it,
-  it's 1. This launcher has 34.
+  it's 1. This launcher has 35.
 - Text is written in the language of whoever uses the widget. One meant for the store keeps its text in
   `strings { en { ... } id { ... } }` and shows `str.name`, the phone's language's (owl 16, see Text in more
   languages in docs/declarations.md).

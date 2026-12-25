@@ -22,6 +22,38 @@ widget "steps" {
       title: "passos"; goal: "meta"; noSensor: "este celular não tem contador de passos"
       ask: "Permita a atividade física para o launcher contar seus passos. Toque para permitir."
     }
+    ro {
+      title: "pași"; goal: "obiectiv"; noSensor: "telefonul nu are contor de pași"
+      ask: "Permite activitatea fizică pentru ca launcherul să îți numere pașii. Atinge pentru a permite."
+    }
+    nl {
+      title: "stappen"; goal: "doel"; noSensor: "deze telefoon heeft geen stappenteller"
+      ask: "Sta fysieke activiteit toe zodat de launcher je stappen kan tellen. Tik om toe te staan."
+    }
+    sv {
+      title: "steg"; goal: "mål"; noSensor: "telefonen har ingen stegräknare"
+      ask: "Tillåt fysisk aktivitet så att launchern kan räkna dina steg. Tryck för att tillåta."
+    }
+    el {
+      title: "βήματα"; goal: "στόχος"; noSensor: "αυτό το τηλέφωνο δεν έχει μετρητή βημάτων"
+      ask: "Επίτρεψε τη σωματική δραστηριότητα για να μετρά ο launcher τα βήματά σου. Πάτα για να την επιτρέψεις."
+    }
+    da {
+      title: "skridt"; goal: "mål"; noSensor: "telefonen har ingen skridttæller"
+      ask: "Tillad fysisk aktivitet, så launcheren kan tælle dine skridt. Tryk for at tillade."
+    }
+    fi {
+      title: "askeleet"; goal: "tavoite"; noSensor: "tässä puhelimessa ei ole askelmittaria"
+      ask: "Salli fyysinen aktiivisuus, niin käynnistin voi laskea askeleesi. Salli napauttamalla."
+    }
+    nb {
+      title: "skritt"; goal: "mål"; noSensor: "telefonen har ingen skritteller"
+      ask: "Tillat fysisk aktivitet, så launcheren kan telle skrittene dine. Trykk for å tillate."
+    }
+    sk {
+      title: "kroky"; goal: "cieľ"; noSensor: "tento telefón nemá krokomer"
+      ask: "Povoľte fyzickú aktivitu, aby launcher mohol počítať vaše kroky. Povolíte ju klepnutím."
+    }
   }
 
   // {available, sensor, today, days}: available stays false until the user allows physical activity, from the tap below.

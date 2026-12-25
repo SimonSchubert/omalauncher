@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="snapshots_title">snapshots</string>
+    <string name="snapshots_row_none">ingen endnu · rul en opdatering tilbage, der ødelagde noget</string>
+    <plurals name="snapshots_row">
+        <item quantity="one">%d snapshot at rulle tilbage til</item>
+        <item quantity="other">%d snapshots at rulle tilbage til</item>
+    </plurals>
+    <string name="snapshots_body">Et snapshot bevarer Linux-systemet, som det er: pakkerne og alt i /etc, /usr, /var og /opt. Når du gendanner et, rulles en opdatering, der ødelagde noget, tilbage. /root og /home, dine egne filer, forbliver, som de er, medmindre du vælger andet. Snapshots deler det, der ikke er ændret mellem dem, så et efter en opdatering fylder kun det, opdateringen ændrede.</string>
+    <string name="snapshots_storage">%1$s ledig · snapshots bruger %2$s</string>
+    <string name="snapshots_take">tag snapshot nu</string>
+    <string name="snapshots_low_space">der er ikke meget lagerplads: et snapshot før en opdatering springes over, når der ikke er plads til det</string>
+    <string name="snapshots_list">snapshots</string>
+    <string name="snapshots_none">ingen endnu</string>
+    <string name="snapshots_options">valgmuligheder</string>
+    <string name="snapshots_option_before_update">før opdateringer</string>
+    <string name="snapshots_option_on">tag snapshot</string>
+    <string name="snapshots_option_off">tag ikke</string>
+    <string name="snapshots_option_keep">behold</string>
+    <string name="snapshots_option_keep_hint">de nyeste; det næste snapshot sletter ældre</string>
+    <string name="snapshots_option_home">/root, /home</string>
+    <string name="snapshots_option_home_in">tages med</string>
+    <string name="snapshots_option_home_out">udelades</string>
+    <string name="snapshots_reason_update">før en opdatering</string>
+    <string name="snapshots_reason_manual">taget manuelt</string>
+    <string name="snapshots_details">%1$s · %2$s egne data · system på %3$s</string>
+    <string name="snapshots_restore">gendan</string>
+    <string name="snapshots_delete">slet</string>
+    <string name="snapshots_restore_ask">rul Linux tilbage til dette snapshot?</string>
+    <string name="snapshots_restore_body">Linux lukker ned, vender tilbage til, hvordan det var dengang, og starter igen: pakker, der er installeret eller opdateret siden, rulles også tilbage. /root og /home forbliver, som de er.</string>
+    <string name="snapshots_restore_body_home">Linux lukker ned, vender tilbage til, hvordan det var dengang, og starter igen: pakker, der er installeret eller opdateret siden, rulles også tilbage, og det samme gør /root og /home. Ændringer i filer dér siden da går tabt.</string>
+    <string name="snapshots_restore_home">/root, /home</string>
+    <string name="snapshots_restore_home_keep">behold</string>
+    <string name="snapshots_restore_home_back">rul tilbage</string>
+    <string name="snapshots_delete_ask">slet dette snapshot?</string>
+    <string name="snapshots_job_taking">tager et snapshot</string>
+    <string name="snapshots_job_restoring">gendanner et snapshot</string>
+    <string name="snapshots_step_scanning">læser systemet…</string>
+    <string name="snapshots_step_storing">%1$s af %2$s gemt</string>
+    <string name="snapshots_step_saving">gemmer…</string>
+    <string name="snapshots_step_unpacking">%1$d af %2$d filer</string>
+    <string name="snapshots_step_swapping">lægger det på plads…</string>
+    <string name="snapshots_no_room">intet snapshot: det kræver %1$s ledig, og der er %2$s</string>
+    <string name="snapshots_no_room_restore">ikke nok lagerplads til at gendanne: det kræver %1$s ledig, og der er %2$s</string>
+    <string name="snapshots_ran_out">lagerpladsen var ved at slippe op, så snapshottet blev stoppet</string>
+    <string name="snapshots_gone">dette snapshot er væk</string>
+    <string name="snapshots_damaged">en snapshotfil er beskadiget (%1$s); intet blev ændret</string>
+</resources>

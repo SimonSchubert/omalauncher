@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="style_page_backgrounds">φόντα σελίδων</string>
+    <string name="style_page_backgrounds_fade">σβήσιμο</string>
+    <string name="style_page_backgrounds_slide">ολίσθηση</string>
+    <string name="page_background_title">φόντο σελίδας</string>
+    <string name="page_background_like_all">όπως όλες οι σελίδες</string>
+    <string name="pages_background">φόντο</string>
+</resources>

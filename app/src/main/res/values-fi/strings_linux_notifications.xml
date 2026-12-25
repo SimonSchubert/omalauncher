@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="linux_notifications_channel">Linux-sovellukset</string>
+    <string name="linux_notifications_channel_urgent">Linux-sovellukset: kiireelliset</string>
+    <string name="linux_notifications_channel_quiet">Linux-sovellukset: vähemmän tärkeät</string>
+    <string name="linux_step_dbus">D-Busin asennus</string>
+</resources>

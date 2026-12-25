@@ -2,7 +2,7 @@
 
 Part of the widget docs: README.md, one folder up, comes first, and paths here are from the widgets folder.
 
-`meta { owl: N }` is the language version a file needs; this launcher has 34, and without `meta` it's 1. Declare
+`meta { owl: N }` is the language version a file needs; this launcher has 35, and without `meta` it's 1. Declare
 the highest level of what the file uses: using something from a later level than the file declares is an error,
 and a launcher older than the level says "update the launcher" instead of failing on what it doesn't know. Declaring
 higher than the file needs only shuts out older launchers: a store widget at the lowest level that works reaches the most phones.
@@ -53,3 +53,4 @@ higher than the file needs only shuts out older launchers: a store widget at the
 - **32**: a `zht` set in `strings`, shown on a phone in Traditional Chinese, where launchers before it show the `zh` set; a file with one can declare a lower level; `appAction("pin", "launcher:store")`, the app store put on home; `wallpaper "…" { }` files
 - **33**: `android.acceleration`, `android.environment`, `android.compass` and `steps("request")`, and `spin` in `android.motion`; Omalauncher's `android.steps`, which OmaLauncher++ has from 17, and from 33 gives `available` as Omalauncher does (see android.steps in docs/android.md)
 - **34**: `pixelIcons`, whether the launcher draws its icons in pixels, and `Image { src: "pixel:gear" }`, its pixel icons
+- **35**: a panel's `bar`, how the prompt bar under it looks

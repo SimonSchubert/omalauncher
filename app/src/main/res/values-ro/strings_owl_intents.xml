@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="owl_intents_setting">valori din alte aplicații</string>
+    <string name="owl_intents_setting_off">dezactivat: nicio aplicație nu poate stabili ce arată widgeturile</string>
+    <string name="owl_intents_setting_on">activat: tasker și alte aplicații pot seta valori în widgeturile care le acceptă</string>
+    <string name="owl_intents_allow">permite</string>
+    <string name="owl_intents_deny">dezactivat</string>
+</resources>

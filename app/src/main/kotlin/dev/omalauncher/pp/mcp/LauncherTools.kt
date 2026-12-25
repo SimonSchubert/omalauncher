@@ -325,8 +325,8 @@ class LauncherTools(
                                                 look.opacity?.let { put("opacity", it) }
                                                 if (!look.border) put("border", false)
                                             }
-                                        is Shortcut -> JSONObject().put("app", item.key).put("name", runtime.shortcutLabel(item))
-                                        is Folder -> JSONObject().put("folder", item.name.orEmpty()).put("apps", JSONArray(item.apps.map { runtime.shortcutLabel(it) }))
+                                        is Shortcut -> JSONObject().put("app", item.key).put("name", runtime.looks.label(item))
+                                        is Folder -> JSONObject().put("folder", item.name.orEmpty()).put("apps", JSONArray(item.apps.map { runtime.looks.label(it) }))
                                         is AndroidWidget -> JSONObject().put("android", item.provider.flattenToShortString()).put("id", item.id).put("name", item.label)
                                     }
                                 engine.layout.cell(item.key)?.let { c -> tile.put("x", c.x).put("y", c.y).put("w", c.w).put("h", c.h) }

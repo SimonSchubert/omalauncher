@@ -1,0 +1,37 @@
+Omalauncher on näppäimistöystävällinen aloitusnäyttö, joka tuo Omarchyn ulkoasun Androidiin ja voi pyörittää täyttä Arch Linux ARM -järjestelmää puhelimen sovellusten rinnalla.
+
+TEEMAT
+Valitse 23 Omarchy-teemasta: Tokyo Night, Catppuccin, Gruvbox, Nord, Rose Pine, Kanagawa, Everforest ja muita. Jokainen teema värittää koko käynnistimen ja tuo mukanaan omat taustakuvansa, joita voit käyttää myös liikkuvana taustakuvana.
+
+ALOITUSNÄYTTÖ, WIDGETIT JA FACET
+• Sivuja, joilla widgetit ja kiinnitetyt sovellukset ovat ruudukossa
+• Valmiit widgetit päivämäärälle, säälle ja järjestelmällesi
+• Facet: kokonainen sivu yhtenä piirroksena, kuten mangasivu, pääte tai Bauhaus-juliste
+• Kauppa, jossa on widgetejä, faceja, pieniä sovelluksia ja pelejä, kirjoitettu pienellä avoimella kielellä, jota voit itse muokata
+• Sovellusvalikko, jossa on haku kaikille Android-sovelluksillesi
+
+ARCH LINUX (VALINNAINEN)
+Käynnistin toimii ilmankin. Jos haluat sen, Omalauncher lataa Arch Linux ARMin ja pyörittää sitä prootilla, ilman roottia.
+• Linux-sovellukset avautuvat omiin ikkunoihinsa, ja jokaisella on oma korttinsa viimeisimmissä sovelluksissa
+• Omalauncher on Wayland-kompositori, joten graafiset sovellukset kuten foot toimivat
+• Hae ja asenna paketteja Arch Linux ARMista ja AURista
+• Päätewidgetit, jotka suorittavat komentoja aloitusnäytölläsi
+• Tiedostot, tiedostonhallinta Linuxin kotikansiolle ja valitsemillesi puhelimen kansioille: kopioi, siirrä, nimeä uudelleen, poista, avaa ja jaa tiedostoja
+• Teemasi on käytössä myös Linux-sovelluksissa
+
+KOODAUSAGENTIT
+Kun Linux on asennettu, aloitusnäytön alareunan kehoterivi lähettää kehotteen koodausagentille, kuten Claude Code, Codex, Copilot, Grok tai opencode, joka avautuu päätteeseen. Agentti voi myös tehdä sinulle widgetin.
+
+PUHE
+Napauta puhepainiketta ja puhu koodausagentillesi. Se vastaa ääneen, näyttää, mitä se tekee, ja kysyy ennen kuin suorittaa komennon tai muuttaa tiedostoa. Kirjoitatko mieluummin? Vaihda kirjoittamiseen ja lue vastaukset. Puheen tunnistaa Android tai, jos lataat sen, puhelimessasi oleva malli, joten Linuxiin päätyy vain teksti.
+
+PIKANÄPPÄIMET
+Fyysisellä näppäimistöllä: Super+T avaa päätteen, Super+D sovellusvalikon, Super+1–9 vaihtaa sivua ja Super+W sulkee ikkunan.
+
+KIELET
+English, Bahasa Indonesia, Español, Português, Deutsch, 简体中文, 繁體中文, Русский, 日本語, Українська, Français, Türkçe, Italiano, Tiếng Việt, العربية, فارسی, 한국어, Čeština, Magyar, Nederlands, Polski, Română, Svenska, Ελληνικά, Dansk, Suomi, Norsk, Slovenčina ja ไทย.
+
+YKSITYISYYS
+Ei tiliä, ei mainoksia, ei seurantaa. Omalauncher on yhteydessä internetiin vain ladatakseen teemoja, widgetejä, säätiedot ja, jos niin valitset, Linuxin ja sen paketit.
+
+Omalauncher on itsenäinen projekti, eikä sillä ole yhteyttä Omarchyyn tai Arch Linuxiin.

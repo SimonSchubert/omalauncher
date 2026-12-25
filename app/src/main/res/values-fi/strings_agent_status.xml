@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="agent_status_channel">Koodausagentit</string>
+    <string name="agent_status_channel_description">Mitä kukin päätteessä oleva koodausagentti tekee: valmis, odottaa sinua tai pyytää lupaa</string>
+    <string name="agent_status_title">%1$s · %2$s</string>
+    <string name="agent_status_line">%1$s · %2$s</string>
+    <string name="agent_status_running">Työskentelee</string>
+    <string name="agent_status_input">Odottaa sinua</string>
+    <string name="agent_status_permission">Pyytää lupaa</string>
+    <string name="agent_status_permission_terminal">Pyytää lupaa päätteessä</string>
+    <string name="agent_status_done">Valmis</string>
+    <string name="agent_status_allow">Salli</string>
+    <string name="agent_status_deny">Estä</string>
+    <string name="agent_status_setting">ilmoitukset</string>
+    <string name="agent_status_setting_description">Jokainen päätteen istunto saa ilmoituksen, joka kertoo, milloin se on valmis tai odottaa sinua; lupapyyntöön voit vastata suoraan siinä. Ilmoitusasetuksesi määräävät, miltä ne kuulostavat.</string>
+    <string name="agent_status_on">päällä</string>
+    <string name="agent_status_off">pois</string>
+</resources>

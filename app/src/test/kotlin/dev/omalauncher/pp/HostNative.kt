@@ -15,7 +15,7 @@ object HostNative {
     ) {
         val key = (sources.toList() + extra).joinToString(",")
         if (key in loaded) return
-        val files = sources.map { File("src/main/cpp/$it") }
+        val files = sources.map { Sources.file("cpp/$it") }
         files.forEach { assumeTrue("run from the app module: $it", it.isFile) }
         val include = File(System.getProperty("java.home"), "include")
         val platform = include.listFiles { f -> f.isDirectory && File(f, "jni_md.h").isFile }?.firstOrNull()

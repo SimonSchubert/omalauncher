@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="owl_intents_setting">hodnoty z iných aplikácií</string>
+    <string name="owl_intents_setting_off">vypnuté: žiadna aplikácia nemôže nastaviť, čo widgety zobrazujú</string>
+    <string name="owl_intents_setting_on">zapnuté: tasker a iné aplikácie môžu nastavovať hodnoty vo widgetoch, ktoré ich prijímajú</string>
+    <string name="owl_intents_allow">povoliť</string>
+    <string name="owl_intents_deny">vypnúť</string>
+</resources>

@@ -17,7 +17,6 @@ private const val MAX_BACKOFF_MS = 60_000L
 /**
  * Plays guest audio: PulseAudio in the guest renders into a FIFO in the shared
  * runtime dir (module-pipe-sink) and we copy that stream into an AudioTrack.
- * Blocking AudioTrack writes pace the pipe, and so PulseAudio's clock.
  */
 class AudioBridge(
     private val proot: Proot,
@@ -28,7 +27,7 @@ class AudioBridge(
     private val config =
         """
         load-module module-native-protocol-unix auth-anonymous=1 socket=$runtimeDir/pulse/native
-        load-module module-pipe-sink file=$runtimeDir/${fifo.name} format=s16le rate=$RATE channels=2 sink_name=android sink_properties=device.description=Android
+        load-module module-pipe-sink file=$runtimeDir/${fifo.name} format=s16le rate=$RATE channels=2 sink_name=android sink_properties=device.description=Android use_system_clock_for_timing=1
         load-module module-suspend-on-idle timeout=1
         set-default-sink android
         """.trimIndent() + "\n"

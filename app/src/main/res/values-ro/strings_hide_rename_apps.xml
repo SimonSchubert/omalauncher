@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_tweaks_rename">redenumește</string>
+    <string name="app_tweaks_hide">ascunde</string>
+    <string name="app_tweaks_unhide">nu mai ascunde</string>
+    <string name="app_tweaks_settings">aplicații ascunse</string>
+    <plurals name="app_tweaks_settings_subtitle">
+        <item quantity="one">%1$d ascunsă · ascunde și redenumește aplicații</item>
+        <item quantity="few">%1$d ascunse · ascunde și redenumește aplicații</item>
+        <item quantity="other">%1$d ascunse · ascunde și redenumește aplicații</item>
+    </plurals>
+    <string name="app_tweaks_settings_none">ascunde și redenumește aplicații</string>
+    <string name="app_tweaks_title">aplicații ascunse</string>
+    <string name="app_tweaks_search">caută aplicații</string>
+    <string name="app_tweaks_intro">Aplicațiile ascunse nu apar în sertar, în aplicațiile recente și în căutarea din bară; cele de pe ecranul de pornire rămân acolo. O aplicație redenumită își poartă noul nume peste tot. Agenții pot schimba ambele în ~/.config/omalauncher/apps/apps.toml.</string>
+    <string name="app_tweaks_find_hidden">găsește-le pe cele ascunse după numele complet</string>
+    <string name="app_tweaks_on">activat</string>
+    <string name="app_tweaks_off">dezactivat</string>
+    <string name="app_tweaks_hidden_section">ascunse</string>
+    <string name="app_tweaks_shown_section">vizibile</string>
+    <string name="app_tweaks_show">arată</string>
+    <string name="app_tweaks_none">nicio aplicație găsită</string>
+    <string name="app_tweaks_own_name">înainte: %1$s</string>
+    <string name="app_tweaks_kind_linux">linux</string>
+    <string name="app_tweaks_kind_owl">aplicație owl</string>
+    <string name="app_tweaks_kind_shortcut">comandă rapidă</string>
+    <string name="app_tweaks_kind_work">serviciu</string>
+    <string name="app_tweaks_kind_clone">clonă</string>
+    <string name="app_tweaks_rename_title">redenumește %1$s</string>
+    <string name="app_tweaks_rename_hint">folosit peste tot: pe ecranul de pornire, în sertar, în aplicațiile recente și în căutare</string>
+    <string name="app_tweaks_rename_confirm">redenumește</string>
+    <string name="app_tweaks_rename_reset">numele original</string>
+</resources>

@@ -41,7 +41,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.unit.dp
@@ -73,6 +72,7 @@ import dev.omalauncher.pp.theme.LauncherStyle
 import dev.omalauncher.pp.ui.Mono
 import dev.omalauncher.pp.theme.Palette
 import dev.omalauncher.pp.ui.TextSize
+import dev.omalauncher.pp.ui.UpdateDot
 import dev.omalauncher.pp.linux.AppRemoval
 import dev.omalauncher.pp.ui.leavesUpDown
 import dev.omalauncher.pp.theme.iconScale
@@ -246,14 +246,6 @@ internal fun SettingsButton(
         contentAlignment = Alignment.Center,
     ) {
         Image(Icons.Gear, stringResource(R.string.home_settings), Modifier.size(22.dp), colorFilter = ColorFilter.tint(Palette.accent))
-        if ((runtime.updates.pending?.count ?: 0) > 0) {
-            Box(
-                Modifier
-                    .align(Alignment.TopEnd)
-                    .padding(8.dp)
-                    .size(8.dp)
-                    .background(Palette.red, CircleShape),
-            )
-        }
+        if ((runtime.updates.pending?.count ?: 0) > 0) UpdateDot(Modifier.align(Alignment.TopEnd).padding(8.dp))
     }
 }

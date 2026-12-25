@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="snapshots_title">snapshots</string>
+    <string name="snapshots_row_none">nog geen · draai een update terug die iets kapotmaakte</string>
+    <plurals name="snapshots_row">
+        <item quantity="one">%d snapshot om naar terug te gaan</item>
+        <item quantity="other">%d snapshots om naar terug te gaan</item>
+    </plurals>
+    <string name="snapshots_body">Een snapshot bewaart het Linux-systeem zoals het is: de pakketten en alles in /etc, /usr, /var en /opt. Zet je er een terug, dan draai je een update terug die iets kapotmaakte. /root en /home, je eigen bestanden, blijven zoals ze zijn, tenzij je anders kiest. Snapshots delen wat er tussen hen niet is veranderd, dus een snapshot na een update neemt alleen de ruimte in van wat die wijzigde.</string>
+    <string name="snapshots_storage">%1$s vrij · snapshots gebruiken %2$s</string>
+    <string name="snapshots_take">nu een snapshot maken</string>
+    <string name="snapshots_low_space">weinig opslagruimte: een snapshot voor een update wordt overgeslagen als er geen plek voor is</string>
+    <string name="snapshots_list">snapshots</string>
+    <string name="snapshots_none">nog geen</string>
+    <string name="snapshots_options">opties</string>
+    <string name="snapshots_option_before_update">voor updates</string>
+    <string name="snapshots_option_on">snapshot</string>
+    <string name="snapshots_option_off">geen</string>
+    <string name="snapshots_option_keep">bewaren</string>
+    <string name="snapshots_option_keep_hint">de nieuwste; de volgende snapshot verwijdert oudere</string>
+    <string name="snapshots_option_home">/root, /home</string>
+    <string name="snapshots_option_home_in">in snapshots</string>
+    <string name="snapshots_option_home_out">weggelaten</string>
+    <string name="snapshots_reason_update">voor een update</string>
+    <string name="snapshots_reason_manual">handmatig gemaakt</string>
+    <string name="snapshots_details">%1$s · %2$s eigen · %3$s systeem</string>
+    <string name="snapshots_restore">terugzetten</string>
+    <string name="snapshots_delete">verwijderen</string>
+    <string name="snapshots_restore_ask">Linux terugzetten naar deze snapshot?</string>
+    <string name="snapshots_restore_body">Linux sluit af, gaat terug naar hoe het toen was en start weer: pakketten die sindsdien zijn geïnstalleerd of geüpdatet, gaan ook terug. /root en /home blijven zoals ze zijn.</string>
+    <string name="snapshots_restore_body_home">Linux sluit af, gaat terug naar hoe het toen was en start weer: pakketten die sindsdien zijn geïnstalleerd of geüpdatet, gaan ook terug, net als /root en /home. Bestanden die daar sindsdien zijn gewijzigd, ben je kwijt.</string>
+    <string name="snapshots_restore_home">/root, /home</string>
+    <string name="snapshots_restore_home_keep">behouden</string>
+    <string name="snapshots_restore_home_back">terugzetten</string>
+    <string name="snapshots_delete_ask">deze snapshot verwijderen?</string>
+    <string name="snapshots_job_taking">snapshot maken</string>
+    <string name="snapshots_job_restoring">snapshot terugzetten</string>
+    <string name="snapshots_step_scanning">systeem lezen…</string>
+    <string name="snapshots_step_storing">%1$s van %2$s opgeslagen</string>
+    <string name="snapshots_step_saving">opslaan…</string>
+    <string name="snapshots_step_unpacking">%1$d van %2$d bestanden</string>
+    <string name="snapshots_step_swapping">op zijn plek zetten…</string>
+    <string name="snapshots_no_room">geen snapshot: er is %1$s vrije ruimte nodig, en er is %2$s vrij</string>
+    <string name="snapshots_no_room_restore">niet genoeg opslagruimte om terug te zetten: er is %1$s nodig, en er is %2$s vrij</string>
+    <string name="snapshots_ran_out">de opslagruimte raakte op, dus de snapshot is gestopt</string>
+    <string name="snapshots_gone">deze snapshot is weg</string>
+    <string name="snapshots_damaged">een snapshotbestand is beschadigd (%1$s); er is niets gewijzigd</string>
+</resources>

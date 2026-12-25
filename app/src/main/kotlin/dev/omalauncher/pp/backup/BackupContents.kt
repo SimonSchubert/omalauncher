@@ -61,7 +61,7 @@ object BackupContents {
                             "language" to BackupPart.Settings,
                             "proot_cpu_pinning" to BackupPart.Settings,
                         ),
-                    leftOut = setOf("setup_done", "linux_stopped", "home_role_asked", "gpu_wanted", "gpu_checked_build", "gpu_device", "strip_height_px", "strip_width_px", "gpu_driver_sha256", "widget_values_from_apps"),
+                    leftOut = setOf("setup_done", "linux_stopped", "home_role_asked", "gpu_wanted", "gpu_checked_build", "gpu_needs_retry_env", "gpu_device", "strip_height_px", "strip_width_px", "gpu_driver_sha256", "widget_values_from_apps"),
                 ),
             "shortcuts" to Prefs(BackupPart.Home),
             "widget_grid" to Prefs(BackupPart.Home, leftOutPrefix = "portrait_rows_"),
@@ -73,7 +73,7 @@ object BackupContents {
             "private_space" to Prefs(BackupPart.Settings),
         )
 
-    val leftOutPrefs = setOf("app_usage", "github", "link", "calls", "steps", "screen_agent", "permissions_refused", "app_widgets", "focus", "jobs")
+    val leftOutPrefs = setOf("app_usage", "github", "link", "calls", "steps", "screen_agent", "assistant", "permissions_refused", "app_widgets", "focus", "jobs")
 
     fun savesFile(path: String): Boolean {
         if (BackupPart.entries.any { path in it.singleFiles }) return true

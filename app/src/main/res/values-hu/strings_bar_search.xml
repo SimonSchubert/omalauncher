@@ -3,7 +3,7 @@
     <string name="settings_search">keresés</string>
     <string name="settings_search_subtitle">mit talál a sáv az appokon kívül</string>
     <string name="bar_search_title">keresés</string>
-    <string name="bar_search_intro">Az appokon kívül a sáv már gépelés közben megtalálja ezeket, az appok alatt, vagy elsőként, ha egyértelmű, hogy azt keresi. Az Enter a körülrajzoltat választja; a Tab és a nyilak léptetnek.</string>
+    <string name="bar_search_intro">Az appokon kívül a sáv már gépelés közben megtalálja ezeket, az appok alatt, vagy elsőként, ha egyértelmű, hogy azt keresed. Az Enter a körülrajzoltat választja; a Tab és a nyilak léptetnek.</string>
     <string name="bar_search_kinds">találatok</string>
     <string name="bar_search_calculator">számológép</string>
     <string name="bar_search_settings">android-beállítások</string>
@@ -13,7 +13,7 @@
     <string name="bar_search_packages">csomagok</string>
     <string name="bar_search_web">webes keresés</string>
     <string name="bar_search_engine">keresőmotor</string>
-    <string name="bar_search_contacts_denied">Az Android megtagadta a névjegyek engedélyét: engedélyezze a launcher alkalmazásinformációiban.</string>
+    <string name="bar_search_contacts_denied">Az Android megtagadta a névjegyek engedélyét: engedélyezd a launcher alkalmazásinformációiban.</string>
     <string name="bar_search_contacts_allow">engedélyezés</string>
     <string name="bar_search_needs_linux">Linux kell hozzá</string>
     <string name="bar_search_engine_hint" formatted="false">Bármilyen más: search.engine a style.toml-ban, egy URL, benne %s ott, ahová a szavak kerülnek.</string>

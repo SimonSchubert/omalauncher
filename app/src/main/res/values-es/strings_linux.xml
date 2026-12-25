@@ -170,7 +170,7 @@
     <string name="packages_install">instalar</string>
 
     <string name="licenses_title">licencias</string>
-    <string name="licenses_header">OmaLauncher++ %1$s · basado en Omalauncher, © 2026 Simon Schubert\n\nIncluye el software de código abierto que aparece abajo.</string>
+    <string name="licenses_header">%1$s %2$s · basado en Omalauncher, © 2026 Simon Schubert\n\nIncluye el software de código abierto que aparece abajo.</string>
     <string name="licenses_website">sitio web</string>
     <string name="licenses_source">código fuente</string>
     <string name="licenses_use_proot">ejecuta el sistema Linux opcional</string>
@@ -194,13 +194,13 @@
 
     <string name="link_title">conectar un dispositivo</string>
     <string name="link_ask">%1$s quiere conectarse a este dispositivo</string>
-    <string name="link_what">una vez conectado, puede listar, añadir, cambiar y quitar tus widgets y mantenerlos sincronizados, con sus valores, el tema y el fondo, por la red mientras linux funciona. nada más de este dispositivo.</string>
+    <string name="link_what">una vez conectado, puede listar, agregar, cambiar y quitar tus widgets y mantenerlos sincronizados, con sus valores, el tema y el fondo, por la red mientras linux funciona. nada más de este dispositivo.</string>
     <string name="link_compare">conéctalo solo si %1$s muestra este código:</string>
     <string name="link_confirm">conectar</string>
     <string name="link_done">conectado. %1$s encuentra este dispositivo en segundos si ambos están en la misma red.</string>
     <string name="link_close">cerrar</string>
     <string name="link_unreadable">no se puede leer este código. muestra uno nuevo: en omarchy, omalauncher en la barra, devices, connect a device.</string>
-    <string name="link_needs_linux">conectar un dispositivo necesita linux: instálalo en ajustes y vuelve a escanear el código.</string>
+    <string name="link_needs_linux">para conectar un dispositivo hace falta linux: instálalo en configuración y vuelve a escanear el código.</string>
     <string name="link_computers_title">dispositivos conectados</string>
     <string name="link_computers_none">ninguno · conecta uno desde omarchy</string>
     <string name="link_computers_listening">accesible en la red · puerto %1$d</string>
@@ -226,10 +226,10 @@
     </plurals>
     <string name="link_show_code">mostrar un código</string>
     <string name="link_code_making">creando el código…</string>
-    <string name="link_code_scan">escanéalo con la cámara del otro dispositivo; allí se pregunta. conéctalo solo si muestra:</string>
+    <string name="link_code_scan">escanéalo con la cámara del otro dispositivo; te pedirá confirmación allí. conéctalo solo si muestra:</string>
     <string name="link_code_waiting">esperando al dispositivo…</string>
     <string name="link_code_done">%1$s conectado.</string>
-    <string name="link_code_failed">ningún dispositivo conectado. inténtalo de nuevo: ambos necesitan linux y la misma red.</string>
+    <string name="link_code_failed">no se conectó ningún dispositivo. inténtalo de nuevo: ambos necesitan linux y la misma red.</string>
     <string name="link_device_asking">preguntando qué se sincroniza…</string>
     <string name="link_pause">pausar</string>
     <string name="link_resume">reanudar</string>
@@ -244,4 +244,22 @@
     <string name="packages_missing">faltan (%1$d)</string>
     <string name="packages_missing_about">de tu importación o que tus widgets necesitan.</string>
     <string name="packages_missing_forget">olvidar la lista</string>
+
+    <string name="settings_system_updating">actualizando el sistema: %1$s…</string>
+    <string name="settings_system_update_failed">una actualización del sistema no terminó</string>
+    <string name="settings_retry">reintentar</string>
+    <string name="settings_system_updates">actualizaciones del sistema</string>
+    <string name="settings_app_update_github">%1$s %2$s → %3$s en GitHub</string>
+    <string name="settings_check">comprobar</string>
+    <string name="settings_update">actualizar</string>
+    <string name="settings_updating">actualizando…</string>
+    <string name="settings_checking">comprobando…</string>
+    <string name="settings_not_checked">aún sin comprobar</string>
+    <string name="settings_up_to_date">al día · comprobado %1$s</string>
+    <string name="settings_more_lines">+%1$d más</string>
+    <string name="settings_just_now">ahora mismo</string>
+    <string name="settings_minutes_ago">hace %1$d min</string>
+    <string name="settings_hours_ago">hace %1$d h</string>
+    <string name="settings_days_ago">hace %1$d d</string>
+    <string name="licenses_use_speech">ejecuta los modelos de voz</string>
 </resources>

@@ -135,7 +135,7 @@ one:
 - **README.md**: one bullet under "What OmaLauncher++ adds", in the voice of
   the bullets already there.
 - **Agents in Linux**: if coding agents on the phone should know it, add it to
-  the guest's AGENTS.md (`widgets/WidgetEngine.kt`, its OmaLauncher++ section).
+  the guest's AGENTS.md (`widgets/AgentGuide.kt`, its OmaLauncher++ section).
   If they should change it, add a tool in `mcp/LauncherTools.kt` with a check
   in `mcp/LauncherChecks.kt`. An `omalauncher` command follows the recipe in
   ARCHITECTURE.md.

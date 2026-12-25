@@ -65,7 +65,6 @@
     <string name="files_edit">تعديل</string>
     <string name="files_open_with">فتح باستخدام…</string>
     <string name="files_share">مشاركة</string>
-    <string name="files_cancel">إلغاء</string>
     <string name="files_move_here">نقل إلى هنا</string>
     <string name="files_paste_here">لصق هنا</string>
 
@@ -119,13 +118,8 @@
     <!-- The leading spaces line it up with the agents above it. -->
     <string name="prompt_manage_agents">"  إدارة الوكلاء…"</string>
 
-    <!-- Speech input errors, in the prompt bar and to widgets. -->
-    <string name="prompt_speech_no_recognizer">لا توجد خدمة للتعرف على الكلام في هذا الهاتف</string>
-    <string name="prompt_speech_refused">خدمة التعرف على الكلام في الهاتف لا تسمح للتطبيقات الأخرى باستخدامها</string>
-    <!-- %1$d is the recognizer's error code. -->
-    <string name="prompt_speech_failed">فشل التعرف على الكلام (%1$d)</string>
-    <string name="prompt_speech_language">التعرف على الكلام غير متاح بهذه اللغة</string>
-    <string name="prompt_speech_not_downloaded">بيانات الكلام لهذه اللغة غير منزّلة على هذا الهاتف</string>
-    <string name="prompt_speech_mic_permission">مطلوب إذن الميكروفون</string>
-    <string name="prompt_speech_network">التعرف على الكلام يتطلب اتصالا بالشبكة</string>
+    <string name="editor_changed">تغيّر ⁨%1$s⁩</string>
+    <string name="editor_changed_message">غيّر برنامج آخر هذا الملف بعد فتحه. الكتابة فوقه تمحو تلك التغييرات، وإعادة تحميله تتجاهل تغييراتك.</string>
+    <string name="editor_overwrite">الكتابة فوقه</string>
+    <string name="editor_reload">إعادة تحميل</string>
 </resources>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_tweaks_rename">gi nytt navn</string>
+    <string name="app_tweaks_hide">skjul</string>
+    <string name="app_tweaks_unhide">slutt å skjule</string>
+    <string name="app_tweaks_settings">skjulte apper</string>
+    <plurals name="app_tweaks_settings_subtitle">
+        <item quantity="one">%1$d skjult · skjul apper og gi dem nye navn</item>
+        <item quantity="other">%1$d skjult · skjul apper og gi dem nye navn</item>
+    </plurals>
+    <string name="app_tweaks_settings_none">skjul apper og gi dem nye navn</string>
+    <string name="app_tweaks_title">skjulte apper</string>
+    <string name="app_tweaks_search">søk etter apper</string>
+    <string name="app_tweaks_intro">Skjulte apper vises ikke i appskuffen, blant nylige apper eller i søket i linjen; ligger en på startskjermen, blir den der. En app med nytt navn heter det overalt. Agenter kan endre begge deler i ~/.config/omalauncher/apps/apps.toml.</string>
+    <string name="app_tweaks_find_hidden">finn skjulte med fullt navn</string>
+    <string name="app_tweaks_on">på</string>
+    <string name="app_tweaks_off">av</string>
+    <string name="app_tweaks_hidden_section">skjult</string>
+    <string name="app_tweaks_shown_section">vises</string>
+    <string name="app_tweaks_show">vis</string>
+    <string name="app_tweaks_none">ingen apper passer</string>
+    <string name="app_tweaks_own_name">het %1$s</string>
+    <string name="app_tweaks_kind_linux">linux</string>
+    <string name="app_tweaks_kind_owl">owl-app</string>
+    <string name="app_tweaks_kind_shortcut">snarvei</string>
+    <string name="app_tweaks_kind_work">jobb</string>
+    <string name="app_tweaks_kind_clone">klone</string>
+    <string name="app_tweaks_rename_title">gi %1$s nytt navn</string>
+    <string name="app_tweaks_rename_hint">brukes overalt: startskjermen, appskuffen, nylige apper og søk</string>
+    <string name="app_tweaks_rename_confirm">gi nytt navn</string>
+    <string name="app_tweaks_rename_reset">eget navn</string>
+</resources>

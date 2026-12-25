@@ -173,7 +173,7 @@ too. A script's `PKG=dev.omalauncher` is a revert: it must say
 The `join` lists files where the fork's own name or repo now shows less often
 than on `main`: upstream's change put its own back. Look at each one. The
 updater (`LauncherUpdates.kt` in `app/src/foss`), the licenses screen's source
-links, the web user agent and the guest's AGENTS.md (`WidgetEngine.kt`) must
+links, the web user agent and the guest's AGENTS.md (`AgentGuide.kt`) must
 point at OmaLauncher++. The store, the hall of fame and the GitHub stars
 point at upstream's on purpose.
 
@@ -201,24 +201,24 @@ In this order, each with `--continue` so you see every failure at once:
    `git diff --stat main HEAD -- scripts/fetch-*.sh patches/ gradle/ app/src/main/cpp/CMakeLists.txt`.
    Rerun every fetch script that changed.
 
-   `patches/proot/0008-pipe-shadow-never-wait-for-a-pipe-lock.patch` is the
+   `patches/proot/0009-pipe-shadow-never-wait-for-a-pipe-lock.patch` is the
    fork's; the other proot patches are upstream's. Without it Linux freezes
    (terminal, ssh, Voice) as soon as Claude starts an MCP server, and the fork
    registers one for every Claude session. When upstream changes
    `patches/proot` or `PROOT=` in `fetch-proot.sh`:
-   - `fetch-proot.sh` stops if 0008 no longer applies. Port it to the new
+   - `fetch-proot.sh` stops if 0009 no longer applies. Port it to the new
      `src/syscall/pipe_shadow.c`: the reaper may only `poll()` a shadow, never
      `fcntl`, `ioctl` or `close` it on proot's own thread.
-   - Patches apply in name order. If upstream adds one numbered 0008 or later,
+   - Patches apply in name order. If upstream adds one numbered 0009 or later,
      rename ours to come after it.
-   - Drop 0008 only when upstream's proot already does the above.
+   - Drop 0009 only when upstream's proot already does the above.
    - Check it on a phone. The patch carries a test that hangs on a proot
      without the fix. It runs as adb's shell user, so it needs no debug build
      and doesn't touch the app's data:
      ```sh
      NDK=$(sed -n 's/^sdk\.dir=//p' local.properties)/ndk/$(sed -n 's/^NDK_VERSION=//p' scripts/fetch-proot.sh)
      S=$(mktemp -d); R=$PWD
-     (cd $S && git apply --include='tests/test-5b1ce0d4.c' $R/patches/proot/0008-*.patch)
+     (cd $S && git apply --include='tests/test-5b1ce0d4.c' $R/patches/proot/0009-*.patch)
      "$(ls $NDK/toolchains/llvm/prebuilt/*/bin/aarch64-linux-android29-clang)" -O2 -static \
        -o $S/proot-pipe-test $S/tests/test-5b1ce0d4.c
      adb shell mkdir -p /data/local/tmp/pt/tmp
@@ -252,6 +252,9 @@ In this order, each with `--continue` so you see every failure at once:
      in upstream's new languages.
    - `AppActionsTest`, `LangTest`: expectations that list every action or
      builtin get both sides' entries.
+   - `TranslationsTest`: upstream's docs/translations.md may change how a
+     language addresses the user or which plural forms it has. The fork's
+     strings follow, in every sentence and not only the words the test knows.
    - `CommentPolicyTest`: rerun with `UPDATE_COMMENT_BASELINE=1`, then check
      that the total went down and that every file whose count rose only moved.
 4. **Build and lint.** `./gradlew :app:assembleFossDebug :app:lintFossDebug :app:lintPlayDebug`.

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="snapshots_title">instantanee</string>
+    <string name="snapshots_row_none">încă niciunul · anulează o actualizare care a stricat ceva</string>
+    <plurals name="snapshots_row">
+        <item quantity="one">%d instantaneu la care poți reveni</item>
+        <item quantity="few">%d instantanee la care poți reveni</item>
+        <item quantity="other">%d de instantanee la care poți reveni</item>
+    </plurals>
+    <string name="snapshots_body">Un instantaneu păstrează sistemul Linux așa cum e: pachetele lui și tot ce e în /etc, /usr, /var și /opt. Restaurarea lui anulează o actualizare care a stricat ceva. /root și /home, fișierele tale, rămân cum sunt dacă nu alegi altfel. Instantaneele împart ce nu s-a schimbat între ele, așa că unul făcut după o actualizare ocupă doar cât a schimbat ea.</string>
+    <string name="snapshots_storage">%1$s liberi · instantaneele ocupă %2$s</string>
+    <string name="snapshots_take">fă un instantaneu</string>
+    <string name="snapshots_low_space">spațiu puțin: instantaneul dinaintea unei actualizări e sărit când nu are loc</string>
+    <string name="snapshots_list">instantanee</string>
+    <string name="snapshots_none">încă niciunul</string>
+    <string name="snapshots_options">opțiuni</string>
+    <string name="snapshots_option_before_update">înainte de actualizări</string>
+    <string name="snapshots_option_on">instantaneu</string>
+    <string name="snapshots_option_off">niciunul</string>
+    <string name="snapshots_option_keep">păstrează</string>
+    <string name="snapshots_option_keep_hint">cele mai noi; următorul instantaneu le șterge pe cele mai vechi</string>
+    <string name="snapshots_option_home">/root, /home</string>
+    <string name="snapshots_option_home_in">în instantanee</string>
+    <string name="snapshots_option_home_out">omise</string>
+    <string name="snapshots_reason_update">înainte de o actualizare</string>
+    <string name="snapshots_reason_manual">făcut manual</string>
+    <string name="snapshots_details">%1$s · %2$s doar ale lui · sistem de %3$s</string>
+    <string name="snapshots_restore">restaurează</string>
+    <string name="snapshots_delete">șterge</string>
+    <string name="snapshots_restore_ask">readuci Linux la acest instantaneu?</string>
+    <string name="snapshots_restore_body">Linux se oprește, revine la cum era atunci și repornește: revin și pachetele instalate sau actualizate între timp. /root și /home rămân cum sunt.</string>
+    <string name="snapshots_restore_body_home">Linux se oprește, revine la cum era atunci și repornește: revin și pachetele instalate sau actualizate între timp, la fel și /root și /home. Fișierele modificate acolo de atunci se pierd.</string>
+    <string name="snapshots_restore_home">/root, /home</string>
+    <string name="snapshots_restore_home_keep">păstrează</string>
+    <string name="snapshots_restore_home_back">readu</string>
+    <string name="snapshots_delete_ask">ștergi instantaneul?</string>
+    <string name="snapshots_job_taking">se face un instantaneu</string>
+    <string name="snapshots_job_restoring">se restaurează un instantaneu</string>
+    <string name="snapshots_step_scanning">se citește sistemul…</string>
+    <string name="snapshots_step_storing">%1$s din %2$s stocați</string>
+    <string name="snapshots_step_saving">se salvează…</string>
+    <string name="snapshots_step_unpacking">fișiere: %1$d din %2$d</string>
+    <string name="snapshots_step_swapping">se pune la locul lui…</string>
+    <string name="snapshots_no_room">fără instantaneu: are nevoie de %1$s liberi, dar sunt %2$s</string>
+    <string name="snapshots_no_room_restore">spațiu insuficient pentru restaurare: e nevoie de %1$s liberi, dar sunt %2$s</string>
+    <string name="snapshots_ran_out">spațiul era pe terminate, așa că instantaneul s-a oprit</string>
+    <string name="snapshots_gone">instantaneul nu mai există</string>
+    <string name="snapshots_damaged">un fișier al instantaneului e deteriorat (%1$s); nu s-a schimbat nimic</string>
+</resources>

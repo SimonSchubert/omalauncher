@@ -43,8 +43,6 @@ abstract class InstantActivity : ComponentActivity() {
     private var leaving = false
     private var background: Drawable? = null
 
-    protected val runtime get() = (application as App).runtime
-
     override fun attachBaseContext(newBase: Context) {
         super.attachBaseContext(newBase)
         AppLanguage.applyTo(this)

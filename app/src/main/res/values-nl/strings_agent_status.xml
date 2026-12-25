@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="agent_status_channel">Codeeragents</string>
+    <string name="agent_status_channel_description">Wat elke codeeragent in een terminal doet: klaar, wacht op je of vraagt toestemming</string>
+    <string name="agent_status_title">%1$s · %2$s</string>
+    <string name="agent_status_line">%1$s · %2$s</string>
+    <string name="agent_status_running">Bezig</string>
+    <string name="agent_status_input">Wacht op je</string>
+    <string name="agent_status_permission">Vraagt toestemming</string>
+    <string name="agent_status_permission_terminal">Vraagt toestemming in de terminal</string>
+    <string name="agent_status_done">Klaar</string>
+    <string name="agent_status_allow">Toestaan</string>
+    <string name="agent_status_deny">Weigeren</string>
+    <string name="agent_status_setting">meldingen</string>
+    <string name="agent_status_setting_description">Elke sessie in een terminal krijgt een melding die zegt wanneer die klaar is of op je wacht; een vraag om toestemming kun je daar beantwoorden. Je meldingsinstellingen bepalen het geluid.</string>
+    <string name="agent_status_on">aan</string>
+    <string name="agent_status_off">uit</string>
+</resources>

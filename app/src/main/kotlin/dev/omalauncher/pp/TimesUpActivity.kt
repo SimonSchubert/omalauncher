@@ -25,7 +25,6 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import dev.omalauncher.pp.InstantActivity
 import dev.omalauncher.pp.R
 import dev.omalauncher.pp.ui.BracketAction
 import dev.omalauncher.pp.ui.Mono
@@ -41,7 +40,7 @@ import dev.omalauncher.pp.apps.open
  * timer's), [ open anyway ] and [ close ]. Opened by the launcher instead of the app, or by [FocusGuard] over an app
  * opened elsewhere; its own task, out of Recents, gone once left.
  */
-class TimesUpActivity : InstantActivity() {
+class TimesUpActivity : LauncherActivity() {
     override fun create(savedInstanceState: Bundle?) {
         val focus = runtime.focus
         // Started again after the process went: the launch it stood for is gone too.

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="qs_tiles_linux">Linux</string>
+    <string name="qs_tiles_terminal">Terminal</string>
+    <string name="qs_tiles_ask">Spør agent</string>
+    <string name="qs_tiles_not_installed">ikke installert</string>
+    <string name="qs_tiles_installing">installerer…</string>
+    <string name="qs_tiles_failed">installasjonen mislyktes</string>
+    <string name="qs_tiles_removing">fjerner…</string>
+    <string name="qs_tiles_off">av</string>
+    <string name="qs_tiles_starting">starter…</string>
+    <string name="qs_tiles_running">kjører</string>
+    <string name="qs_tiles_stopping">slår av…</string>
+    <string name="qs_tiles_starts_linux">starter Linux</string>
+    <string name="qs_tiles_needs_linux">installer Linux</string>
+    <string name="qs_tiles_starting_linux">Starter Linux…</string>
+    <string name="qs_tiles_shut_down_title">slå av linux?</string>
+    <string name="qs_tiles_shut_down_body">Lukker Linux-apper og terminaler og stopper agenter som jobber i dem; filer og pakker blir værende. Det forblir av, også etter en omstart, til du starter det igjen.</string>
+    <string name="qs_tiles_title">hurtiginnstillinger</string>
+    <string name="qs_tiles_subtitle">linux, terminal og spør agent i hurtiginnstillingene til android</string>
+    <string name="qs_tiles_linux_about">Viser om Linux kjører. Et trykk starter det eller slår det av; et langt trykk åpner innstillinger › linux.</string>
+    <string name="qs_tiles_terminal_about">Åpner en terminal, og starter Linux først hvis det er av.</string>
+    <string name="qs_tiles_ask_about">Åpner startskjermen med linjen klar for en ledetekst til agenten din.</string>
+    <string name="qs_tiles_add">legg til</string>
+    <string name="qs_tiles_added">lagt til i hurtiginnstillingene</string>
+    <string name="qs_tiles_already_added">allerede i hurtiginnstillingene</string>
+    <string name="qs_tiles_add_failed">android la den ikke til; legg den til ved å redigere hurtiginnstillingene</string>
+    <string name="qs_tiles_ask_opens">spør agent åpner</string>
+    <string name="qs_tiles_ask_type">tastatur</string>
+    <string name="qs_tiles_ask_voice">stemme</string>
+    <string name="qs_tiles_ask_no_mic">mikrofonen er ikke tillatt, så den åpner tastaturet</string>
+    <string name="qs_tiles_hint">Eller dra varselpanelet helt ned, trykk på blyanten og dra inn brikkene.</string>
+</resources>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="qs_tiles_linux">Linux</string>
+    <string name="qs_tiles_terminal">Terminal</string>
+    <string name="qs_tiles_ask">Fråga agent</string>
+    <string name="qs_tiles_not_installed">inte installerat</string>
+    <string name="qs_tiles_installing">installerar…</string>
+    <string name="qs_tiles_failed">installationen misslyckades</string>
+    <string name="qs_tiles_removing">tar bort…</string>
+    <string name="qs_tiles_off">av</string>
+    <string name="qs_tiles_starting">startar…</string>
+    <string name="qs_tiles_running">körs</string>
+    <string name="qs_tiles_stopping">stängs av…</string>
+    <string name="qs_tiles_starts_linux">startar Linux</string>
+    <string name="qs_tiles_needs_linux">installera Linux</string>
+    <string name="qs_tiles_starting_linux">Startar Linux…</string>
+    <string name="qs_tiles_shut_down_title">stänga av linux?</string>
+    <string name="qs_tiles_shut_down_body">Stänger Linux-appar och terminaler och stoppar agenter som arbetar i dem; filer och paket blir kvar. Det förblir avstängt, även efter en omstart, tills du startar det igen.</string>
+    <string name="qs_tiles_title">rutor i snabbinställningarna</string>
+    <string name="qs_tiles_subtitle">linux, terminal och fråga agent i androids snabbinställningar</string>
+    <string name="qs_tiles_linux_about">Visar om Linux körs. Ett tryck startar det eller stänger av det; ett långt tryck öppnar inställningar › linux.</string>
+    <string name="qs_tiles_terminal_about">Öppnar en terminal, och startar Linux först om det är av.</string>
+    <string name="qs_tiles_ask_about">Öppnar startskärmen med fältet redo för en prompt till din agent.</string>
+    <string name="qs_tiles_add">lägg till</string>
+    <string name="qs_tiles_added">tillagd i snabbinställningarna</string>
+    <string name="qs_tiles_already_added">finns redan i snabbinställningarna</string>
+    <string name="qs_tiles_add_failed">android lade inte till den; lägg till den i panelens redigeringsläge</string>
+    <string name="qs_tiles_ask_opens">fråga agent öppnar</string>
+    <string name="qs_tiles_ask_type">tangentbord</string>
+    <string name="qs_tiles_ask_voice">röst</string>
+    <string name="qs_tiles_ask_no_mic">mikrofonen är inte tillåten, så tangentbordet öppnas</string>
+    <string name="qs_tiles_hint">Eller dra ned panelen helt, tryck på pennan och dra in rutorna.</string>
+</resources>

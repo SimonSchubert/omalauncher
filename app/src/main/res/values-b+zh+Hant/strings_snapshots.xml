@@ -3,7 +3,6 @@
     <string name="snapshots_title">快照</string>
     <string name="snapshots_row_none">尚無 · 還原造成問題的更新</string>
     <plurals name="snapshots_row">
-        <item quantity="one">%d 個可還原的快照</item>
         <item quantity="other">%d 個可還原的快照</item>
     </plurals>
     <string name="snapshots_body">快照會將 Linux 系統保存為目前的狀態：它的套件以及 /etc、/usr、/var 和 /opt 中的所有內容。還原快照可以復原造成問題的更新。/root 和 /home（你自己的檔案）會維持原樣，除非你另行選擇。快照之間會共用未變更的內容，所以更新後建立的快照只佔用它所變更部分的空間。</string>

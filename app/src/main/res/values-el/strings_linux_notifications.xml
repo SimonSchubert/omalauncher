@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="linux_notifications_channel">Εφαρμογές Linux</string>
+    <string name="linux_notifications_channel_urgent">Εφαρμογές Linux: επείγουσες</string>
+    <string name="linux_notifications_channel_quiet">Εφαρμογές Linux: χαμηλή προτεραιότητα</string>
+    <string name="linux_step_dbus">Εγκατάσταση του D-Bus</string>
+</resources>

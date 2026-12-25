@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="owl_data_allow_location">για να δείχνει πού είσαι, επίτρεψε την τοποθεσία στις άδειες</string>
+    <string name="owl_data_allow_steps">για να μετρά τα βήματά σου, επίτρεψε τη σωματική δραστηριότητα στις άδειες</string>
+</resources>

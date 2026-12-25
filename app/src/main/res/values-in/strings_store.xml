@@ -61,7 +61,7 @@
 
     <string name="store_needs_newer_detail">perlu launcher yang lebih baru (owl %1$d); perbarui launcher untuk menginstalnya</string>
     <string name="store_ai_rating">rating AI</string>
-    <string name="store_ai_rating_how">Bukan ulasan dari orang. Setiap model AI di bawah ditunjukkan ini berdampingan dengan yang lain dari toko berkali-kali, dan setiap kali memilih mana yang tampak lebih rapi dan mana yang lebih ingin kamu pakai terus. Pilihan itu mengurutkan seluruh toko, dan bintangnya adalah rata-rata nilai mereka.</string>
+    <string name="store_ai_rating_how">Bukan ulasan dari orang. Setiap model AI di bawah berkali-kali melihat yang ini berdampingan dengan yang lain dari toko, dan setiap kali memilih mana yang tampak lebih rapi dan mana yang lebih ingin kamu pakai terus. Pilihan itu menentukan peringkat seluruh toko, dan bintangnya adalah rata-rata nilai mereka.</string>
     <string name="store_ai_rating_close">tutup</string>
     <string name="store_ai_rating_by">diurutkan oleh</string>
     <string name="store_rating_claude">Claude</string>
@@ -168,7 +168,7 @@
     <plurals name="store_theme_search">
         <item quantity="other">cari %1$d tema</item>
     </plurals>
-    <string name="store_theme_header">dibuat oleh komunitas, terdaftar di omarchy.org/themes · diinstal dari GitHub</string>
+    <string name="store_theme_header">dibuat oleh komunitas, terdaftar di themes.omarchy.org · diinstal dari GitHub</string>
     <string name="store_theme_sort">urutkan</string>
     <string name="store_theme_sort_listed">sesuai daftar</string>
     <string name="store_theme_sort_newest">terbaru</string>
@@ -185,7 +185,7 @@
     <string name="store_theme_install_message_replaces">Dari %1$s. Linux mendapat warna dan wallpaper-nya, bukan skrip atau konfigurasi terminalnya.\n\nTema ini menggantikan %2$s milikmu.</string>
     <string name="store_theme_install_message_over">Dari %1$s. Linux mendapat warna dan wallpaper-nya, bukan skrip atau konfigurasi terminalnya.\n\nTema ini menimpa %2$s dari Omarchy; menghapus tema ini akan memulihkan %2$s.</string>
     <string name="store_theme_installing">menginstal %1$s… %2$d MB</string>
-    <string name="store_theme_catalog_failed">tidak dapat memuat omarchy.org/themes: %1$s</string>
+    <string name="store_theme_catalog_failed">tidak dapat memuat themes.omarchy.org: %1$s</string>
     <string name="store_theme_page_changed">halamannya berubah dan tidak dapat dibaca</string>
     <string name="store_theme_not_github">bukan repo GitHub: %1$s</string>
     <string name="store_theme_not_on_github">%1$s tidak ada di GitHub</string>
@@ -200,4 +200,16 @@
     <string name="store_kind_wallpapers">wallpaper animasi</string>
     <string name="store_kind_wallpaper">wallpaper animasi</string>
     <string name="store_pick_wallpaper">pilih wallpaper animasi untuk melihat apa yang dibacanya</string>
+    <string name="store_wallpapers_title">toko wallpaper</string>
+    <string name="store_chip_wallpapers">wallpaper</string>
+    <string name="store_wallpaper_place_title">tampilkan %1$s di</string>
+    <string name="store_wallpaper_both">layar utama + layar kunci</string>
+    <string name="store_wallpaper_on">✓ tampil di: %1$s</string>
+    <string name="store_wallpaper_pick">pilih layar</string>
+    <string name="store_added_wallpaper">✓ di setelan wallpaper</string>
+    <string name="store_goes_with">serasi dengan</string>
+    <string name="store_install_both">instal keduanya</string>
+    <string name="store_install_all">instal semua (%1$d)</string>
+    <string name="store_panel_will_open">terbuka dengan: %1$s</string>
+    <string name="store_wallpaper_needs_android_13">di sini mungkin hanya tampil sebagai satu warna: wallpaper yang digambar dengan shader perlu Android 13</string>
 </resources>

@@ -51,6 +51,7 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.clearText
+import androidx.compose.foundation.text.input.placeCursorAtEnd
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -90,6 +91,8 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -101,7 +104,6 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import dev.omalauncher.pp.R
 import dev.omalauncher.pp.Runtime
 import dev.omalauncher.pp.ScreenAgent
-import dev.omalauncher.pp.SettingsPage
 import dev.omalauncher.pp.linux.JobState
 import dev.omalauncher.pp.linux.LinuxState
 import dev.omalauncher.pp.theme.LauncherStyle
@@ -113,8 +115,6 @@ import dev.omalauncher.pp.ui.Icons
 import dev.omalauncher.pp.ui.JobLog
 import dev.omalauncher.pp.ui.Mono
 import dev.omalauncher.pp.ui.TextSize
-import dev.omalauncher.pp.ui.home.MicIcon
-import dev.omalauncher.pp.ui.home.VoiceIcon
 import dev.omalauncher.pp.voice.Parakeet
 import dev.omalauncher.pp.voice.Speaker
 import dev.omalauncher.pp.voice.Speech
@@ -127,13 +127,13 @@ import kotlinx.coroutines.launch
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun VoiceScreen(
-    runtime: Runtime,
+    host: Runtime,
     opens: Int,
     shown: Boolean,
 ) {
     val context = LocalContext.current
-    val session = runtime.voice
-    val speaker = runtime.speaker
+    val session = host.voice
+    val speaker = host.speaker
     val speech = remember { Speech(context.applicationContext) { speaker.locale } }
     LifecycleResumeEffect(Unit) {
         Parakeet.keep(context, speaker.locale)
@@ -195,7 +195,14 @@ fun VoiceScreen(
 
     fun switchTyping() {
         if (!typing) {
-            speech.cancel()
+            val words = speech.cancelKeepingWords()
+            if (words.isNotEmpty()) {
+                draft.edit {
+                    if (length > 0) append(" ")
+                    append(words)
+                    placeCursorAtEnd()
+                }
+            }
             session.type(true)
         } else {
             session.type(false)
@@ -219,7 +226,7 @@ fun VoiceScreen(
     val bitmaps = remember(session) { HashMap<String, ImageBitmap>() }
     val viewed = remember(session) { HashMap<String, ImageBitmap>() }
     val installing = session.installing
-    val linux by runtime.bootstrap.state.collectAsState()
+    val linux by host.bootstrap.state.collectAsState()
     val ready = session.agent != null && installing == null && (canHear || typing)
     val yellow = Palette.named("yellow") ?: Palette.accent
     // The keyboard coming up mustn't turn a phone held upright into landscape.
@@ -267,7 +274,7 @@ fun VoiceScreen(
                             sublabel = { agent ->
                                 when {
                                     agent in installed -> null
-                                    runtime.agents.states[agent.bin] is JobState.Working -> installingNow
+                                    host.agents.states[agent.bin] is JobState.Working -> installingNow
                                     else -> install
                                 }
                             },
@@ -292,10 +299,12 @@ fun VoiceScreen(
                     }
                 }
                 if (ready) {
-                    TopIcon(Icons.Gear, stringResource(R.string.voice_voice)) {
-                        // Listening while samples play would hear them.
-                        speech.cancel()
-                        tuning = true
+                    Box {
+                        TopIcon(Icons.Gear, stringResource(R.string.voice_voice)) {
+                            // Listening while samples play would hear them.
+                            speech.cancel()
+                            tuning = true
+                        }
                     }
                 }
             }
@@ -320,7 +329,7 @@ fun VoiceScreen(
                     runCatching { context.startActivity(settings) }.onFailure { context.startActivity(Intent(Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
                 }
             } else if (session.agent == null) {
-                Missing(Modifier.weight(1f).fillMaxWidth(), stringResource(R.string.voice_no_agent), stringResource(R.string.voice_agents)) { runtime.openSettings(SettingsPage.Agents) }
+                Missing(Modifier.weight(1f).fillMaxWidth(), stringResource(R.string.voice_no_agent), stringResource(R.string.voice_agents)) { host.pickAgents() }
             } else {
                 BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
                     val most = if (typing) 96f else 250f
@@ -365,7 +374,7 @@ fun VoiceScreen(
 
             if (ready) {
                 Column(Modifier.fillMaxWidth().onSizeChanged { bottomHeight = it.height }) {
-                    if (session.busy && session.approvals.isEmpty()) StepsStrip(session, showSteps, yellow) { showSteps = !showSteps }
+                    if (session.busy && session.approvals.isEmpty()) StepsStrip(session, agentName, showSteps, yellow) { showSteps = !showSteps }
                     val trouble = session.notice ?: speech.error
                     val silent = if (!typing) speaker.problem else null
                     (trouble ?: silent)?.let { BasicText(it, Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp), style = Mono.copy(color = if (trouble != null) Palette.red else Palette.muted, fontSize = TextSize.Small)) }
@@ -374,7 +383,7 @@ fun VoiceScreen(
                         BracketAction(stringResource(R.string.voice_log_in), Palette.accent, Modifier.padding(start = 8.dp)) {
                             speech.cancel()
                             session.loggingIn()
-                            runtime.terminal(agent.command, agent.name, agent)
+                            host.logIn(agent)
                         }
                     }
 
@@ -428,7 +437,8 @@ fun VoiceScreen(
                             horizontalArrangement = Arrangement.spacedBy(4.dp),
                         ) {
                             if (canHear) {
-                                Box(Modifier.size(44.dp).clip(LauncherStyle.shape(22.dp)).clickable { switchTyping() }, contentAlignment = Alignment.Center) { MicIcon(Palette.accent) }
+                                val talkLabel = stringResource(R.string.permissions_mic)
+                                Box(Modifier.size(44.dp).clip(LauncherStyle.shape(22.dp)).clickable { switchTyping() }.semantics { contentDescription = talkLabel }, contentAlignment = Alignment.Center) { MicIcon(Palette.accent) }
                             }
                             AttachButton()
                             val style = Mono.copy(color = Palette.foreground, fontSize = TextSize.Item)
@@ -491,7 +501,7 @@ fun VoiceScreen(
 
         viewing?.let { path -> ImageViewer(path, viewed) { viewing = null } }
         if (tuning) {
-            VoiceSettings(session, speaker) {
+            VoiceSettings(host) {
                 tuning = false
                 speaker.stop()
             }
@@ -500,7 +510,7 @@ fun VoiceScreen(
 }
 
 @Composable
-private fun VoiceStatus(
+internal fun VoiceStatus(
     session: VoiceSession,
     speech: Speech,
     speaker: Speaker,
@@ -532,6 +542,7 @@ private fun VoiceStatus(
 @Composable
 private fun StepsStrip(
     session: VoiceSession,
+    agentName: String,
     showSteps: Boolean,
     yellow: Color,
     onToggle: () -> Unit,
@@ -546,6 +557,7 @@ private fun StepsStrip(
             BasicText(steps.lastOrNull()?.trim() ?: stringResource(R.string.voice_thinking), Modifier.weight(1f), style = Mono.copy(color = Palette.foreground, fontSize = TextSize.Small), maxLines = 1, overflow = TextOverflow.Ellipsis)
             if (steps.size > 1) BasicText(pluralStringResource(R.plurals.voice_steps, steps.size, steps.size), style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small))
         }
+        if (session.messageWaits) BasicText(stringResource(R.string.voice_message_waits, agentName), style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small))
     }
 }
 

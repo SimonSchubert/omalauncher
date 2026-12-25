@@ -21,7 +21,7 @@
     <string name="gesture_linux_title">parancs ehhez: %1$s</string>
     <string name="gesture_linux_hint">saját ablak nélkül fut a Linuxban; az általa indított GUI-app a szokásos módon nyílik meg</string>
     <string name="gesture_terminal_title">terminálparancs ehhez: %1$s</string>
-    <string name="gesture_terminal_hint">saját terminálban nyílik meg, ami bezárul, amikor a parancs véget ér: fűzze hozzá a ; exec bash részt, hogy nyitva maradjon</string>
+    <string name="gesture_terminal_hint">saját terminálban nyílik meg, ami bezárul, amikor a parancs véget ér: fűzd hozzá a ; exec bash részt, hogy nyitva maradj</string>
     <string name="gesture_agent_title">prompt ehhez: %1$s</string>
     <string name="gesture_agent_hint">az alapértelmezett kódolóügynöknek megy, ahogy a sáv küldi</string>
     <string name="gesture_save">mentés</string>
@@ -33,18 +33,18 @@
     <string name="gesture_hint_more">a dupla koppintás üres helyen működik; a kétujjas húzás és a csippentés bárhol a kezdőképernyő oldalain. a style.toml ugyanezt fogadja a [gestures] alatt, az ügynököknek is: a defaults.toml minden műveletet felsorol</string>
     <string name="gesture_panel_missing">%1$s nem futó panel</string>
     <string name="gesture_app_missing">%1$s nincs telepítve</string>
-    <string name="gesture_needs_accessibility">ehhez kapcsolja be a kisegítő szolgáltatást</string>
+    <string name="gesture_needs_accessibility">ehhez kapcsold be a kisegítő szolgáltatást</string>
     <string name="gesture_accessibility_off">a képernyő lezárásához és a legutóbbi appokhoz a kisegítő szolgáltatás kell, ami ki van kapcsolva</string>
     <string name="gesture_accessibility_turn_on">bekapcsolás</string>
     <string name="gesture_accessibility_title">kisegítő szolgáltatás</string>
     <string name="gesture_accessibility_on">● be: a képernyő lezárása és a legutóbbi appok működnek</string>
     <string name="gesture_accessibility_is_off">○ ki</string>
-    <string name="gesture_accessibility_what">Az Android csak kisegítő szolgáltatáson keresztül engedi, hogy egy app lezárja a képernyőt vagy megmutassa a legutóbbi appokat. Az OmaLauncher++-nak van egy, ami pontosan ezt teszi: amikor képernyőzárra vagy a legutóbbi appokra állított kézmozdulatot tesz, megkéri erre az Androidot, ahogy a bekapcsológomb vagy az áttekintés gomb tenné.</string>
-    <string name="gesture_accessibility_not">Semmilyen eseményt nem kér az Androidtól, és nem tudja olvasni, mi van a képernyőn vagy mit gépel. Az Android figyelmeztetni fog, hogy a kisegítő szolgáltatások láthatják és vezérelhetik a képernyőjét: ez az, amit egy szolgáltatás kérhetne, nem az, amit ez tesz. Kikapcsolva marad, amíg be nem kapcsolja, és ott bármikor kikapcsolhatja.</string>
-    <string name="gesture_accessibility_steps">A bekapcsoláshoz nyissa meg a kisegítő lehetőségeket, keresse meg az OmaLauncher++ gestures elemet a telepített appok között, és kapcsolja be. Ha az Android azt mondja, hogy korlátozott beállítás, nyissa meg az alkalmazásinformációkat, koppintson a ⋮ ikonra, engedélyezze a korlátozott beállításokat, és próbálja újra.</string>
+    <string name="gesture_accessibility_what">Az Android csak kisegítő szolgáltatáson keresztül engedi, hogy egy app lezárja a képernyőt vagy megmutassa a legutóbbi appokat. Az OmaLauncher++-nak van egy, ami pontosan ezt teszi: amikor képernyőzárra vagy a legutóbbi appokra állított kézmozdulatot teszel, megkéri erre az Androidot, ahogy a bekapcsológomb vagy az áttekintés gomb tenné.</string>
+    <string name="gesture_accessibility_not">Semmilyen eseményt nem kér az Androidtól, és nem tudja olvasni, mi van a képernyőn vagy mit gépelsz. Az Android figyelmeztetni fog, hogy a kisegítő szolgáltatások láthatják és vezérelhetik a képernyődet: ez az, amit egy szolgáltatás kérhetne, nem az, amit ez tesz. Kikapcsolva marad, amíg be nem kapcsolod, és ott bármikor kikapcsolhatod.</string>
+    <string name="gesture_accessibility_steps">A bekapcsoláshoz nyisd meg a kisegítő lehetőségeket, keresd meg az OmaLauncher++ gestures elemet a telepített appok között, és kapcsold be. Ha az Android azt mondja, hogy korlátozott beállítás, nyisd meg az alkalmazásinformációkat, koppints a ⋮ ikonra, engedélyezd a korlátozott beállításokat, és próbáld újra.</string>
     <string name="gesture_accessibility_open">kisegítő lehetőségek megnyitása</string>
     <string name="gesture_accessibility_app_info">alkalmazásinfó</string>
     <string name="gesture_accessibility_done">kész</string>
     <string name="gesture_accessibility_label">OmaLauncher++ gestures</string>
-    <string name="gesture_accessibility_description">Lehetővé teszi, hogy a kezdőképernyő kézmozdulatai lezárják a képernyőt és megmutassák a legutóbbi appokat, semmi mást. Semmit sem olvas a képernyőn, és semmit sem lát abból, amit gépel.</string>
+    <string name="gesture_accessibility_description">Lehetővé teszi, hogy a kezdőképernyő kézmozdulatai lezárják a képernyőt és megmutassák a legutóbbi appokat, semmi mást. Semmit sem olvas a képernyőn, és semmit sem lát abból, amit gépelsz.</string>
 </resources>

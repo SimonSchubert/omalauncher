@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="owl_intents_setting">värden från andra appar</string>
+    <string name="owl_intents_setting_off">av: ingen app kan ställa in vad widgetar visar</string>
+    <string name="owl_intents_setting_on">på: tasker och andra appar kan ange värden i widgetar som tar emot dem</string>
+    <string name="owl_intents_allow">tillåt</string>
+    <string name="owl_intents_deny">av</string>
+</resources>

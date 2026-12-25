@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="owl_data_allow_location">för att visa var du är, tillåt plats under behörigheter</string>
+    <string name="owl_data_allow_steps">för att räkna dina steg, tillåt fysisk aktivitet under behörigheter</string>
+</resources>

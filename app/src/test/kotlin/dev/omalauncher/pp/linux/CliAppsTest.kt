@@ -6,6 +6,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
 import java.io.File
+import java.nio.file.Files
 
 class CliAppsTest {
     @get:Rule val dir = TemporaryFolder()
@@ -56,6 +57,28 @@ class CliAppsTest {
         pkg("mc", "usr/bin/mc")
         entry("root/.local/share/applications/files.desktop", "mc -b")
         assertEquals(listOf("files", "htop"), apps().map { it.id })
+    }
+
+    @Test
+    fun anAbsoluteGuestSymlinkToADesktopEntryIsLoadedWithItsDesktopFileId() {
+        write("usr/lib/omalauncher-test.desktop", "[Desktop Entry]\nType=Application\nName=Example\nExec=example\n")
+        val link = File(rootfs, "usr/share/applications/example.desktop")
+        link.parentFile!!.mkdirs()
+        Files.createSymbolicLink(link.toPath(), File("/usr/lib/omalauncher-test.desktop").toPath())
+
+        val app = apps().single()
+        assertEquals("Example", app.name)
+        assertEquals("example", app.id)
+    }
+
+    @Test
+    fun aHardLinkedDesktopEntryKeptByProotAsALinkToAHostPathIsLoaded() {
+        write("var/lib/proot/l2s/.l2s.example1", "[Desktop Entry]\nType=Application\nName=Example\nExec=example\n")
+        val link = File(rootfs, "usr/share/applications/example.desktop")
+        link.parentFile!!.mkdirs()
+        Files.createSymbolicLink(link.toPath(), File(rootfs, "var/lib/proot/l2s/.l2s.example1").absoluteFile.toPath())
+
+        assertEquals(listOf("example"), apps().map { it.id })
     }
 
     @Test

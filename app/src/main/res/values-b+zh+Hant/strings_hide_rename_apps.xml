@@ -5,7 +5,6 @@
     <string name="app_tweaks_unhide">取消隱藏</string>
     <string name="app_tweaks_settings">隱藏的應用程式</string>
     <plurals name="app_tweaks_settings_subtitle">
-        <item quantity="one">已隱藏 %1$d 個 · 隱藏及重新命名應用程式</item>
         <item quantity="other">已隱藏 %1$d 個 · 隱藏及重新命名應用程式</item>
     </plurals>
     <string name="app_tweaks_settings_none">隱藏及重新命名應用程式</string>

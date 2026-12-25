@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_tweaks_rename">μετονομασία</string>
+    <string name="app_tweaks_hide">απόκρυψη</string>
+    <string name="app_tweaks_unhide">επανεμφάνιση</string>
+    <string name="app_tweaks_settings">κρυφές εφαρμογές</string>
+    <plurals name="app_tweaks_settings_subtitle">
+        <item quantity="one">%1$d κρυφή · απόκρυψη και μετονομασία εφαρμογών</item>
+        <item quantity="other">%1$d κρυφές · απόκρυψη και μετονομασία εφαρμογών</item>
+    </plurals>
+    <string name="app_tweaks_settings_none">απόκρυψη και μετονομασία εφαρμογών</string>
+    <string name="app_tweaks_title">κρυφές εφαρμογές</string>
+    <string name="app_tweaks_search">αναζήτηση εφαρμογών</string>
+    <string name="app_tweaks_intro">Οι κρυφές εφαρμογές δεν φαίνονται στο συρτάρι, στις πρόσφατες εφαρμογές και στην αναζήτηση της γραμμής. Όποια είναι στην αρχική μένει εκεί. Μια εφαρμογή με νέο όνομα το έχει παντού. Οι πράκτορες μπορούν να αλλάξουν και τα δύο στο ~/.config/omalauncher/apps/apps.toml.</string>
+    <string name="app_tweaks_find_hidden">εύρεση κρυφών με το πλήρες όνομα</string>
+    <string name="app_tweaks_on">ενεργή</string>
+    <string name="app_tweaks_off">ανενεργή</string>
+    <string name="app_tweaks_hidden_section">κρυφές</string>
+    <string name="app_tweaks_shown_section">ορατές</string>
+    <string name="app_tweaks_show">εμφάνιση</string>
+    <string name="app_tweaks_none">δεν ταιριάζει καμία εφαρμογή</string>
+    <string name="app_tweaks_own_name">πριν: %1$s</string>
+    <string name="app_tweaks_kind_linux">linux</string>
+    <string name="app_tweaks_kind_owl">εφαρμογή owl</string>
+    <string name="app_tweaks_kind_shortcut">συντόμευση</string>
+    <string name="app_tweaks_kind_work">εργασία</string>
+    <string name="app_tweaks_kind_clone">κλώνος</string>
+    <string name="app_tweaks_rename_title">μετονομασία: %1$s</string>
+    <string name="app_tweaks_rename_hint">ισχύει παντού: στην αρχική, στο συρτάρι, στις πρόσφατες εφαρμογές και στην αναζήτηση</string>
+    <string name="app_tweaks_rename_confirm">μετονομασία</string>
+    <string name="app_tweaks_rename_reset">αρχικό όνομα</string>
+</resources>

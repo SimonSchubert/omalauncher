@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="owl_intents_setting">τιμές από άλλες εφαρμογές</string>
+    <string name="owl_intents_setting_off">ανενεργό: καμία εφαρμογή δεν μπορεί να ορίσει τι δείχνουν τα widget</string>
+    <string name="owl_intents_setting_on">ενεργό: το tasker και άλλες εφαρμογές μπορούν να ορίζουν τιμές σε widget που τις δέχονται</string>
+    <string name="owl_intents_allow">να επιτρέπεται</string>
+    <string name="owl_intents_deny">ανενεργό</string>
+</resources>

@@ -40,7 +40,6 @@
     <string name="ssh_key_hint">每行一個，格式同 .pub 檔案：ssh-ed25519 AAAA… you@computer</string>
     <string name="ssh_add">新增</string>
     <plurals name="ssh_keys_added">
-        <item quantity="one">已新增 %d 個金鑰</item>
         <item quantity="other">已新增 %d 個金鑰</item>
     </plurals>
     <string name="ssh_key_there">這個金鑰已經存在</string>

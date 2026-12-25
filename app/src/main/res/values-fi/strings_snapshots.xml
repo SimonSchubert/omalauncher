@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="snapshots_title">tilannevedokset</string>
+    <string name="snapshots_row_none">ei vielä yhtään · peru päivitys, joka rikkoi jotain</string>
+    <plurals name="snapshots_row">
+        <item quantity="one">%d tilannevedos, johon voi palata</item>
+        <item quantity="other">%d tilannevedosta, joihin voi palata</item>
+    </plurals>
+    <string name="snapshots_body">Tilannevedos säilyttää Linux-järjestelmän sellaisena kuin se on: paketit ja kaiken kansioissa /etc, /usr, /var ja /opt. Palauttamalla sen perut päivityksen, joka rikkoi jotain. Omat tiedostosi kansioissa /root ja /home pysyvät ennallaan, ellet valitse toisin. Tilannevedokset jakavat sen, mikä ei ole muuttunut, joten päivityksen jälkeen otettu vie tilaa vain muutosten verran.</string>
+    <string name="snapshots_storage">%1$s vapaana · tilannevedokset vievät %2$s</string>
+    <string name="snapshots_take">ota tilannevedos nyt</string>
+    <string name="snapshots_low_space">tila on vähissä: päivitystä edeltävä tilannevedos jätetään ottamatta, jos sille ei ole tilaa</string>
+    <string name="snapshots_list">tilannevedokset</string>
+    <string name="snapshots_none">ei vielä yhtään</string>
+    <string name="snapshots_options">valinnat</string>
+    <string name="snapshots_option_before_update">ennen päivityksiä</string>
+    <string name="snapshots_option_on">ota vedos</string>
+    <string name="snapshots_option_off">älä ota</string>
+    <string name="snapshots_option_keep">säilytä</string>
+    <string name="snapshots_option_keep_hint">uusimmat; seuraava tilannevedos poistaa vanhemmat</string>
+    <string name="snapshots_option_home">/root, /home</string>
+    <string name="snapshots_option_home_in">mukana</string>
+    <string name="snapshots_option_home_out">ei mukana</string>
+    <string name="snapshots_reason_update">ennen päivitystä</string>
+    <string name="snapshots_reason_manual">otettu käsin</string>
+    <string name="snapshots_details">%1$s · omaa %2$s · järjestelmä %3$s</string>
+    <string name="snapshots_restore">palauta</string>
+    <string name="snapshots_delete">poista</string>
+    <string name="snapshots_restore_ask">palautetaanko Linux tähän tilannevedokseen?</string>
+    <string name="snapshots_restore_body">Linux sammuu, palaa silloiseen tilaansa ja käynnistyy uudelleen: myös sen jälkeen asennetut tai päivitetyt paketit palautuvat. /root ja /home pysyvät ennallaan.</string>
+    <string name="snapshots_restore_body_home">Linux sammuu, palaa silloiseen tilaansa ja käynnistyy uudelleen: myös sen jälkeen asennetut tai päivitetyt paketit palautuvat, samoin /root ja /home. Niissä sen jälkeen tehdyt tiedostomuutokset menetetään.</string>
+    <string name="snapshots_restore_home">/root, /home</string>
+    <string name="snapshots_restore_home_keep">säilytä</string>
+    <string name="snapshots_restore_home_back">palauta</string>
+    <string name="snapshots_delete_ask">poistetaanko tämä tilannevedos?</string>
+    <string name="snapshots_job_taking">otetaan tilannevedosta</string>
+    <string name="snapshots_job_restoring">palautetaan tilannevedosta</string>
+    <string name="snapshots_step_scanning">luetaan järjestelmää…</string>
+    <string name="snapshots_step_storing">tallennettu %1$s / %2$s</string>
+    <string name="snapshots_step_saving">tallennetaan…</string>
+    <string name="snapshots_step_unpacking">tiedostoja %1$d / %2$d</string>
+    <string name="snapshots_step_swapping">siirretään paikalleen…</string>
+    <string name="snapshots_no_room">ei tilannevedosta: se tarvitsee %1$s vapaata tilaa, vapaana on %2$s</string>
+    <string name="snapshots_no_room_restore">tila ei riitä palautukseen: se tarvitsee %1$s vapaata tilaa, vapaana on %2$s</string>
+    <string name="snapshots_ran_out">tila kävi vähiin, joten tilannevedos keskeytyi</string>
+    <string name="snapshots_gone">tätä tilannevedosta ei enää ole</string>
+    <string name="snapshots_damaged">tilannevedoksen tiedosto on vioittunut (%1$s); mitään ei muutettu</string>
+</resources>

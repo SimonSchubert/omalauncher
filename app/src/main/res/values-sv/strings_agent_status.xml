@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="agent_status_channel">Kodagenter</string>
+    <string name="agent_status_channel_description">Vad varje kodagent i en terminal gör: klar, väntar på dig eller ber om tillåtelse</string>
+    <string name="agent_status_title">%1$s · %2$s</string>
+    <string name="agent_status_line">%1$s · %2$s</string>
+    <string name="agent_status_running">Arbetar</string>
+    <string name="agent_status_input">Väntar på dig</string>
+    <string name="agent_status_permission">Ber om tillåtelse</string>
+    <string name="agent_status_permission_terminal">Ber om tillåtelse i terminalen</string>
+    <string name="agent_status_done">Klar</string>
+    <string name="agent_status_allow">Tillåt</string>
+    <string name="agent_status_deny">Neka</string>
+    <string name="agent_status_setting">aviseringar</string>
+    <string name="agent_status_setting_description">Varje session i en terminal får en avisering som säger när den är klar eller väntar på dig; ber den om tillåtelse kan du svara där. Dina aviseringsinställningar avgör hur de låter.</string>
+    <string name="agent_status_on">på</string>
+    <string name="agent_status_off">av</string>
+</resources>

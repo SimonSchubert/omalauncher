@@ -4,7 +4,7 @@
     <string name="settings_search">pencarian</string>
     <string name="settings_search_subtitle">yang ditemukan bilah selain aplikasi</string>
     <string name="bar_search_title">pencarian</string>
-    <string name="bar_search_intro">Selain aplikasi, bilah menemukan ini saat Anda mengetik, di bawah aplikasi atau paling atas jika jelas itu yang dimaksud. Enter memilih yang bergaris; Tab dan tombol panah berpindah.</string>
+    <string name="bar_search_intro">Selain aplikasi, bilah menemukan ini saat kamu mengetik, di bawah aplikasi atau paling atas jika jelas itu yang dimaksud. Enter memilih yang bergaris; Tab dan tombol panah berpindah.</string>
     <string name="bar_search_kinds">hasil</string>
     <string name="bar_search_calculator">kalkulator</string>
     <string name="bar_search_settings">setelan android</string>

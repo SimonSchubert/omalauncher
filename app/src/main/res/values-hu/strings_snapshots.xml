@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="snapshots_title">pillanatképek</string>
-    <string name="snapshots_row_none">még nincs · visszavonhat egy frissítést, ami elrontott valamit</string>
+    <string name="snapshots_row_none">még nincs · visszavonhatsz egy frissítést, ami elrontott valamit</string>
     <plurals name="snapshots_row">
-    <item quantity="one">%d pillanatkép, amire visszaállhat</item>
-    <item quantity="other">%d pillanatkép, amire visszaállhat</item>
+    <item quantity="one">%d pillanatkép, amire visszaállhatsz</item>
+    <item quantity="other">%d pillanatkép, amire visszaállhatsz</item>
     </plurals>
-    <string name="snapshots_body">A pillanatkép megőrzi a Linux-rendszert úgy, ahogy van: a csomagjait és mindent az /etc, /usr, /var és /opt mappában. Egy visszaállítása visszavon egy frissítést, ami elrontott valamit. A /root és a /home, a saját fájljai, változatlanok maradnak, hacsak másképp nem dönt. A pillanatképek megosztják egymással azt, ami nem változott közöttük, így egy frissítés utáni csak annyi helyet foglal, amennyit a frissítés megváltoztatott.</string>
+    <string name="snapshots_body">A pillanatkép megőrzi a Linux-rendszert úgy, ahogy van: a csomagjait és mindent az /etc, /usr, /var és /opt mappában. Egy visszaállítása visszavon egy frissítést, ami elrontott valamit. A /root és a /home, a saját fájljaid, változatlanok maradnak, hacsak másképp nem döntesz. A pillanatképek megosztják egymással azt, ami nem változott közöttük, így egy frissítés utáni csak annyi helyet foglal, amennyit a frissítés megváltoztatott.</string>
     <string name="snapshots_storage">%1$s szabad · a pillanatképek %2$s helyet foglalnak</string>
     <string name="snapshots_take">pillanatkép most</string>
     <string name="snapshots_low_space">kevés a tárhely: a frissítés előtti pillanatkép kimarad, ha nincs hely neki</string>
@@ -26,13 +26,13 @@
     <string name="snapshots_details">%1$s · %2$s saját · %3$s rendszer</string>
     <string name="snapshots_restore">visszaállítás</string>
     <string name="snapshots_delete">törlés</string>
-    <string name="snapshots_restore_ask">visszaállítja a Linuxot erre a pillanatképre?</string>
+    <string name="snapshots_restore_ask">visszaállítod a Linuxot erre a pillanatképre?</string>
     <string name="snapshots_restore_body">A Linux leáll, visszaáll az akkori állapotára, és újraindul: az azóta telepített vagy frissített csomagok is visszaállnak. A /root és a /home változatlan marad.</string>
     <string name="snapshots_restore_body_home">A Linux leáll, visszaáll az akkori állapotára, és újraindul: az azóta telepített vagy frissített csomagok is visszaállnak, és a /root és a /home is. Az ott azóta módosított fájlok elvesznek.</string>
     <string name="snapshots_restore_home">/root, /home</string>
     <string name="snapshots_restore_home_keep">megtartás</string>
     <string name="snapshots_restore_home_back">visszaállítás</string>
-    <string name="snapshots_delete_ask">törli ezt a pillanatképet?</string>
+    <string name="snapshots_delete_ask">törlöd ezt a pillanatképet?</string>
     <string name="snapshots_job_taking">pillanatkép készítése</string>
     <string name="snapshots_job_restoring">pillanatkép visszaállítása</string>
     <string name="snapshots_step_scanning">a rendszer beolvasása…</string>

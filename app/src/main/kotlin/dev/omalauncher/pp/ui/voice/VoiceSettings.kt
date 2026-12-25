@@ -1,5 +1,6 @@
 package dev.omalauncher.pp.ui.voice
 
+import android.Manifest
 import android.content.Intent
 import android.net.ConnectivityManager
 import android.provider.Settings
@@ -14,7 +15,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -34,8 +37,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import dev.omalauncher.pp.R
+import dev.omalauncher.pp.AssistActivity
+import dev.omalauncher.pp.Runtime
 import dev.omalauncher.pp.ScreenAgent
 import dev.omalauncher.pp.system.AppLanguage
+import dev.omalauncher.pp.system.declares
 import dev.omalauncher.pp.theme.LauncherStyle
 import dev.omalauncher.pp.theme.Palette
 import dev.omalauncher.pp.ui.BelowAnchorStart
@@ -47,17 +53,17 @@ import dev.omalauncher.pp.ui.ScreenAccessRow
 import dev.omalauncher.pp.ui.TextSize
 import dev.omalauncher.pp.voice.ModelFiles
 import dev.omalauncher.pp.voice.ParakeetModel
-import dev.omalauncher.pp.voice.Speaker
 import dev.omalauncher.pp.voice.SupertonicModel
 import dev.omalauncher.pp.voice.VoiceSession
 import java.util.Locale
 
 @Composable
 internal fun VoiceSettings(
-    session: VoiceSession,
-    speaker: Speaker,
+    host: Runtime,
     onDismiss: () -> Unit,
 ) {
+    val session = host.voice
+    val speaker = host.speaker
     val context = LocalContext.current
     val configuration = LocalConfiguration.current
     val resources = LocalResources.current
@@ -104,105 +110,124 @@ internal fun VoiceSettings(
     DialogFrame(onDismiss) {
         BasicText(stringResource(R.string.voice_voice), style = Mono.copy(color = Palette.accent, fontSize = TextSize.Title))
 
-        var pickLanguage by remember { mutableStateOf(false) }
-        Setting(stringResource(R.string.voice_language)) {
-            Box {
-                Pick(if (language == null) stringResource(R.string.voice_language_launcher, AppLanguage.name(launcher.language)) else AppLanguage.name(language)) { pickLanguage = true }
-                if (pickLanguage) {
-                    ChoicePopup(
-                        options = listOf<String?>(null) + languages,
-                        selected = language,
-                        position = BelowAnchorStart,
-                        onDismiss = { pickLanguage = false },
-                        onPick = { use(language = it, voice = null) },
-                        label = { it?.let(AppLanguage::name) ?: resources.getString(R.string.voice_language_launcher, AppLanguage.name(launcher.language)) },
-                    )
-                }
-            }
-        }
-
-        Recognition(speaker.locale)
-
-        Setting(stringResource(R.string.voice_send_after)) {
-            Row {
-                for (ms in VoiceSession.SEND_AFTER) {
-                    val label = if (ms == 0L) stringResource(R.string.voice_send_after_off) else stringResource(R.string.voice_seconds, (ms / 1000).toInt())
-                    Chip(label, if (ms == session.sendAfter) Palette.accent else Palette.muted) { session.useSendAfter(ms) }
-                }
-            }
-        }
-
-        Setting(stringResource(R.string.voice_home_bubble)) {
-            Row {
-                Chip(stringResource(R.string.style_on), if (session.homeBubble) Palette.accent else Palette.muted) { session.showHomeBubble(true) }
-                Chip(stringResource(R.string.style_off), if (session.homeBubble) Palette.muted else Palette.accent) { session.showHomeBubble(false) }
-            }
-        }
-
-        if (ScreenAgent.declared(context)) {
-            Setting(stringResource(R.string.voice_screen)) {
-                ScreenAccessRow(stringResource(R.string.voice_screen_on), stringResource(R.string.voice_screen_off), stringResource(R.string.voice_screen_why))
-            }
-        }
-
-        Reading(shown)
-
-        if (bySupertonic) {
-            SupertonicVoice(session.voice) { use(voice = it) }
-        } else if (voices.isNotEmpty()) {
-            var pickVoice by remember { mutableStateOf(false) }
-            // The engine's names (de-de-x-deb-local) say nothing to most. A voice and its online twin
-            // (de-de-x-deb-network) share the number.
-            val labels =
-                remember(voices) {
-                    val numbers = HashMap<String, Int>()
-                    val count = HashMap<String, Int>()
-                    voices.associate { v ->
-                        val region = v.locale.getDisplayCountry(launcher).ifEmpty { AppLanguage.name(v.locale.language) }
-                        val twin = region + "|" + v.name.substringAfter("-x-", v.name).substringBeforeLast('-')
-                        val n = numbers.getOrPut(twin) { (count[region] ?: 0).plus(1).also { count[region] = it } }
-                        v.name to (if (v.isNetworkConnectionRequired) "$region $n · ${resources.getString(R.string.voice_online)}" else "$region $n")
-                    }
-                }
-            val current = voices.firstOrNull { it.name == session.voice }
-            // A stand-in like Google's "de-DE-language" is left out of the engine's list.
-            val chosen by produceState<String?>(null, voices, current, session.language) {
-                value = if (current != null) null else speaker.current()?.let { v -> labels[v.name] ?: v.locale.getDisplayCountry(launcher).ifEmpty { null } }
-            }
-            val default = chosen?.let { stringResource(R.string.voice_default_named, it) } ?: stringResource(R.string.voice_default)
-            Setting(stringResource(R.string.voice_voice)) {
+        Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            var pickLanguage by remember { mutableStateOf(false) }
+            Setting(stringResource(R.string.voice_language)) {
                 Box {
-                    Pick(current?.let { labels[it.name] } ?: default) { pickVoice = true }
-                    if (pickVoice) {
+                    Pick(if (language == null) stringResource(R.string.voice_language_launcher, AppLanguage.name(launcher.language)) else AppLanguage.name(language)) { pickLanguage = true }
+                    if (pickLanguage) {
                         ChoicePopup(
-                            options = listOf<android.speech.tts.Voice?>(null) + voices,
-                            selected = current,
+                            options = listOf<String?>(null) + languages,
+                            selected = language,
                             position = BelowAnchorStart,
-                            onDismiss = { pickVoice = false },
-                            onPick = { use(voice = it?.name) },
-                            label = { v -> v?.let { labels[it.name] } ?: default },
-                            sublabel = { v -> v?.name.orEmpty() },
+                            onDismiss = { pickLanguage = false },
+                            onPick = { use(language = it, voice = null) },
+                            label = { it?.let(AppLanguage::name) ?: resources.getString(R.string.voice_language_launcher, AppLanguage.name(launcher.language)) },
                         )
                     }
                 }
             }
-        }
 
-        Setting(stringResource(R.string.voice_speed)) {
-            Row {
-                for (r in RATES) {
-                    Chip("${r.toString().removeSuffix(".0")}×", if (r == session.rate) Palette.accent else Palette.muted) { use(rate = r) }
+            Recognition(speaker.locale)
+
+            Setting(stringResource(R.string.voice_send_after)) {
+                Row {
+                    for (ms in VoiceSession.SEND_AFTER) {
+                        val label = if (ms == 0L) stringResource(R.string.voice_send_after_off) else stringResource(R.string.voice_seconds, (ms / 1000).toInt())
+                        Chip(label, if (ms == session.sendAfter) Palette.accent else Palette.muted) { session.useSendAfter(ms) }
+                    }
                 }
             }
-        }
 
-        if (!reads) {
-            BasicText(stringResource(R.string.voice_no_voice, AppLanguage.name(speaker.locale.language)), style = Mono.copy(color = Palette.red, fontSize = TextSize.Small))
+            Setting(stringResource(R.string.voice_home_bubble)) {
+                Row {
+                    Chip(stringResource(R.string.style_on), if (session.homeBubble) Palette.accent else Palette.muted) { session.showHomeBubble(true) }
+                    Chip(stringResource(R.string.style_off), if (session.homeBubble) Palette.muted else Palette.accent) { session.showHomeBubble(false) }
+                }
+            }
+
+            Setting(stringResource(R.string.voice_assistant)) { AssistantRow() }
+
+            if (ScreenAgent.declared(context)) {
+                Setting(stringResource(R.string.voice_screen)) {
+                    ScreenAccessRow(stringResource(R.string.voice_screen_on), stringResource(R.string.voice_screen_off), stringResource(R.string.voice_screen_why))
+                }
+            }
+
+            Reading(shown)
+
+            if (bySupertonic) {
+                SupertonicVoice(session.voice) { use(voice = it) }
+            } else if (voices.isNotEmpty()) {
+                var pickVoice by remember { mutableStateOf(false) }
+                // The engine's names (de-de-x-deb-local) say nothing to most. A voice and its online twin
+                // (de-de-x-deb-network) share the number.
+                val labels =
+                    remember(voices) {
+                        val numbers = HashMap<String, Int>()
+                        val count = HashMap<String, Int>()
+                        voices.associate { v ->
+                            val region = v.locale.getDisplayCountry(launcher).ifEmpty { AppLanguage.name(v.locale.language) }
+                            val twin = region + "|" + v.name.substringAfter("-x-", v.name).substringBeforeLast('-')
+                            val n = numbers.getOrPut(twin) { (count[region] ?: 0).plus(1).also { count[region] = it } }
+                            v.name to (if (v.isNetworkConnectionRequired) "$region $n · ${resources.getString(R.string.voice_online)}" else "$region $n")
+                        }
+                    }
+                val current = voices.firstOrNull { it.name == session.voice }
+                // A stand-in like Google's "de-DE-language" is left out of the engine's list.
+                val chosen by produceState<String?>(null, voices, current, session.language) {
+                    value = if (current != null) null else speaker.current()?.let { v -> labels[v.name] ?: v.locale.getDisplayCountry(launcher).ifEmpty { null } }
+                }
+                val default = chosen?.let { stringResource(R.string.voice_default_named, it) } ?: stringResource(R.string.voice_default)
+                Setting(stringResource(R.string.voice_voice)) {
+                    Box {
+                        Pick(current?.let { labels[it.name] } ?: default) { pickVoice = true }
+                        if (pickVoice) {
+                            ChoicePopup(
+                                options = listOf<android.speech.tts.Voice?>(null) + voices,
+                                selected = current,
+                                position = BelowAnchorStart,
+                                onDismiss = { pickVoice = false },
+                                onPick = { use(voice = it?.name) },
+                                label = { v -> v?.let { labels[it.name] } ?: default },
+                                sublabel = { v -> v?.name.orEmpty() },
+                            )
+                        }
+                    }
+                }
+            }
+
+            Setting(stringResource(R.string.voice_speed)) {
+                Row {
+                    for (r in RATES) {
+                        Chip("${r.toString().removeSuffix(".0")}×", if (r == session.rate) Palette.accent else Palette.muted) { use(rate = r) }
+                    }
+                }
+            }
+
+            if (!reads) {
+                BasicText(stringResource(R.string.voice_no_voice, AppLanguage.name(speaker.locale.language)), style = Mono.copy(color = Palette.red, fontSize = TextSize.Small))
+            }
+            BracketAction(stringResource(R.string.voice_tts_settings), Palette.accent) {
+                val settings = Intent("com.android.settings.TTS_SETTINGS").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                runCatching { context.startActivity(settings) }.onFailure { context.startActivity(Intent(Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+            }
         }
-        BracketAction(stringResource(R.string.voice_tts_settings), Palette.accent) {
-            val settings = Intent("com.android.settings.TTS_SETTINGS").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            runCatching { context.startActivity(settings) }.onFailure { context.startActivity(Intent(Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
-        }
+    }
+}
+
+@Composable
+private fun AssistantRow() {
+    val context = LocalContext.current
+    var chosen by remember { mutableStateOf(AssistActivity.chosen(context)) }
+    LifecycleResumeEffect(Unit) {
+        chosen = AssistActivity.chosen(context)
+        onPauseOrDispose {}
+    }
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        BracketAction(stringResource(if (chosen) R.string.gestures_lock_settings else R.string.gestures_lock_allow), if (chosen) Palette.muted else Palette.accent) { AssistActivity.choose(context) }
+        if (chosen) Note(stringResource(R.string.voice_assistant_on), Palette.green) else Note(stringResource(R.string.voice_assistant_off, stringResource(R.string.app_name)), Palette.muted)
+        if (context.declares(Manifest.permission.READ_SMS)) Note(stringResource(R.string.voice_assistant_texts), Palette.named("yellow") ?: Palette.accent)
     }
 }
 

@@ -2,7 +2,7 @@ panel "app drawer" {
   // The app drawer: swiping up on home opens it, above the prompt bar. It's a panel like any other, so it's yours to
   // change: ask your agent to edit it, or pick another panel in settings › gestures. .stock-drawer.owl next to it is
   // this file as the launcher ships it, kept up to date: compare the two to see what changed in a newer launcher.
-  meta { description: "The launcher's app drawer, written in owl: your apps by kind, search as you type in the prompt bar, and each app's long-press menu"; version: "1.10"; license: "MIT"; category: "system"; owl: 34 }
+  meta { description: "The launcher's app drawer, written in owl: your apps by kind, search as you type in the prompt bar, and each app's long-press menu"; version: "1.11"; license: "MIT"; category: "system"; owl: 34 }
   // The launcher's gear, as its settings buttons draw it; currentColor takes the accent.
   asset gear = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNMTkuMTQsMTIuOTRjMC4wNCwtMC4zIDAuMDYsLTAuNjEgMC4wNiwtMC45NGMwLC0wLjMyIC0wLjAyLC0wLjY0IC0wLjA3LC0wLjk0bDIuMDMsLTEuNThjMC4xOCwtMC4xNCAwLjIzLC0wLjQxIDAuMTIsLTAuNjFsLTEuOTIsLTMuMzJjLTAuMTIsLTAuMjIgLTAuMzcsLTAuMjkgLTAuNTksLTAuMjJsLTIuMzksMC45NmMtMC41LC0wLjM4IC0xLjAzLC0wLjcgLTEuNjIsLTAuOTRMMTQuNCwyLjgxYy0wLjA0LC0wLjI0IC0wLjI0LC0wLjQxIC0wLjQ4LC0wLjQxaC0zLjg0Yy0wLjI0LDAgLTAuNDMsMC4xNyAtMC40NywwLjQxTDkuMjUsNS4zNUM4LjY2LDUuNTkgOC4xMiw1LjkyIDcuNjMsNi4yOUw1LjI0LDUuMzNjLTAuMjIsLTAuMDggLTAuNDcsMCAtMC41OSwwLjIyTDIuNzQsOC44N0MyLjYyLDkuMDggMi42Niw5LjM0IDIuODYsOS40OGwyLjAzLDEuNThDNC44NCwxMS4zNiA0LjgsMTEuNjkgNC44LDEyczAuMDIsMC42NCAwLjA3LDAuOTRsLTIuMDMsMS41OGMtMC4xOCwwLjE0IC0wLjIzLDAuNDEgLTAuMTIsMC42MWwxLjkyLDMuMzJjMC4xMiwwLjIyIDAuMzcsMC4yOSAwLjU5LDAuMjJsMi4zOSwtMC45NmMwLjUsMC4zOCAxLjAzLDAuNyAxLjYyLDAuOTRsMC4zNiwyLjU0YzAuMDUsMC4yNCAwLjI0LDAuNDEgMC40OCwwLjQxaDMuODRjMC4yNCwwIDAuNDQsLTAuMTcgMC40NywtMC40MWwwLjM2LC0yLjU0YzAuNTksLTAuMjQgMS4xMywtMC41NiAxLjYyLC0wLjk0bDIuMzksMC45NmMwLjIyLDAuMDggMC40NywwIDAuNTksLTAuMjJsMS45MiwtMy4zMmMwLjEyLC0wLjIyIDAuMDcsLTAuNDcgLTAuMTIsLTAuNjFMMTkuMTQsMTIuOTR6TTEyLDE1LjZjLTEuOTgsMCAtMy42LC0xLjYyIC0zLjYsLTMuNnMxLjYyLC0zLjYgMy42LC0zLjZzMy42LDEuNjIgMy42LDMuNlMxMy45OCwxNS42IDEyLDE1LjZ6Ii8+PC9zdmc+"
   // A shopping bag with a sparkle cut out of it, the app store tile's icon; currentColor takes the tint.
@@ -346,6 +346,134 @@ panel "app drawer" {
       groupFiles: "fájlok"; groupPackages: "csomagok"; groupWeb: "web"
       rename: "átnevezés"; hide: "elrejtés"; unhide: "megjelenítés"
       timer: "app-időzítő"
+    }
+    ro {
+      personal: "personal"; work: "serviciu"; apps: "aplicații"; linux: "linux"; shortcuts: "comenzi rapide"; android: "android"
+      workApps: "aplicații pentru lucru"; workPaused: "aplicații pentru lucru întrerupte"; linuxApps: "aplicații linux"; appStore: "magazin"
+      pin: "adaugă pe ecranul de pornire"; info: "informații despre aplicație"; uninstall: "dezinstalează"; remove: "elimină"; edit: "editează"; voice: "editează cu vocea"; share: "trimite"
+      settings: "setări"; turnOn: "activează"; pause: "întrerupe"; installing: "se instalează…"; installLinux: "instalează linux"
+      open: "deschide"; ask: "întreabă"; askInstallLinux: "întreabă un agent · instalează linux"; askInstallAgent: "întreabă un agent · instalează unul"
+      askAgent: (bin, text) => "întreabă ${bin}: ${text}"
+      private: "privat"; privateApps: "aplicații private"; privateLocked: "spațiu privat blocat"; privateSpace: "spațiu privat"
+      widgets: "widgeturi"; install: "instalează"; lock: "blochează"; unlock: "deblochează"; unlockPrivate: "deblochează spațiul privat"; hideWhileLocked: "ascunde cât e blocat"
+      shownOn: "activat"; shownOff: "dezactivat"; startLinux: "pornește linux"
+      copy: "copiază"; call: "apelează"; message: "mesaj"; search: "caută"; webFor: (text) => "caută pe web: ${text}"
+      groupCalc: "calculator"; groupSettings: "setări android"; groupShortcuts: "comenzi rapide din aplicații"; groupContacts: "persoane de contact"
+      groupFiles: "fișiere"; groupPackages: "pachete"; groupWeb: "web"
+      rename: "redenumește"; hide: "ascunde"; unhide: "nu mai ascunde"
+      timer: "temporizator"
+    }
+    nl {
+      personal: "privé"; work: "werk"; apps: "apps"; linux: "linux"; shortcuts: "snelkoppelingen"; android: "android"
+      workApps: "werk-apps"; workPaused: "werk-apps onderbroken"; linuxApps: "linux-apps"; appStore: "winkel"
+      pin: "toevoegen aan startscherm"; info: "app-info"; uninstall: "verwijderen"; remove: "weghalen"; edit: "bewerken"; voice: "bewerken met spraak"; share: "delen"
+      settings: "instellingen"; turnOn: "aanzetten"; pause: "onderbreken"; installing: "installeren…"; installLinux: "linux installeren"
+      open: "openen"; ask: "vragen"; askInstallLinux: "vraag een agent · installeer linux"; askInstallAgent: "vraag een agent · installeer er een"
+      askAgent: (bin, text) => "vraag ${bin}: ${text}"
+      private: "privégedeelte"; privateApps: "apps in privégedeelte"; privateLocked: "privégedeelte vergrendeld"; privateSpace: "privégedeelte"
+      widgets: "widgets"; install: "installeren"; lock: "vergrendelen"; unlock: "ontgrendelen"; unlockPrivate: "privégedeelte ontgrendelen"; hideWhileLocked: "verbergen indien vergrendeld"
+      shownOn: "aan"; shownOff: "uit"; startLinux: "linux starten"
+      copy: "kopiëren"; call: "bellen"; message: "bericht sturen"; search: "zoeken"; webFor: (text) => "zoek op het web naar ${text}"
+      groupCalc: "rekenmachine"; groupSettings: "android-instellingen"; groupShortcuts: "app-snelkoppelingen"; groupContacts: "contacten"
+      groupFiles: "bestanden"; groupPackages: "pakketten"; groupWeb: "web"
+      rename: "naam wijzigen"; hide: "verbergen"; unhide: "niet meer verbergen"
+      timer: "app-timer"
+    }
+    sv {
+      personal: "privat"; work: "jobb"; apps: "appar"; linux: "linux"; shortcuts: "genvägar"; android: "android"
+      workApps: "jobbappar"; workPaused: "jobbappar pausade"; linuxApps: "linux-appar"; appStore: "appbutik"
+      pin: "lägg till på startskärmen"; info: "appinfo"; uninstall: "avinstallera"; remove: "ta bort"; edit: "redigera"; voice: "redigera med rösten"; share: "dela"
+      settings: "inställningar"; turnOn: "slå på"; pause: "pausa"; installing: "installerar…"; installLinux: "installera linux"
+      open: "öppna"; ask: "fråga"; askInstallLinux: "fråga en agent · installera linux"; askInstallAgent: "fråga en agent · installera en"
+      askAgent: (bin, text) => "fråga ${bin}: ${text}"
+      private: "privat utrymme"; privateApps: "privata appar"; privateLocked: "privat utrymme låst"; privateSpace: "privat utrymme"
+      widgets: "widgetar"; install: "installera"; lock: "lås"; unlock: "lås upp"; unlockPrivate: "lås upp privat utrymme"; hideWhileLocked: "dölj när det är låst"
+      shownOn: "på"; shownOff: "av"; startLinux: "starta linux"
+      copy: "kopiera"; call: "ring"; message: "meddelande"; search: "sök"; webFor: (text) => "sök på webben: ${text}"
+      groupCalc: "kalkylator"; groupSettings: "androids inställningar"; groupShortcuts: "appgenvägar"; groupContacts: "kontakter"
+      groupFiles: "filer"; groupPackages: "paket"; groupWeb: "webb"
+      rename: "byt namn"; hide: "dölj"; unhide: "sluta dölja"
+      timer: "apptimer"
+    }
+    el {
+      personal: "προσωπικές"; work: "εργασία"; apps: "εφαρμογές"; linux: "linux"; shortcuts: "συντομεύσεις"; android: "android"
+      workApps: "εφαρμογές εργασίας"; workPaused: "εφαρμογές εργασίας σε παύση"; linuxApps: "εφαρμογές linux"; appStore: "κατάστημα εφαρμογών"
+      pin: "προσθήκη στην αρχική"; info: "πληροφορίες εφαρμογής"; uninstall: "απεγκατάσταση"; remove: "κατάργηση"; edit: "επεξεργασία"; voice: "επεξεργασία με φωνή"; share: "κοινοποίηση"
+      settings: "ρυθμίσεις"; turnOn: "ενεργοποίηση"; pause: "παύση"; installing: "εγκατάσταση…"; installLinux: "εγκατάσταση linux"
+      open: "άνοιγμα"; ask: "ερώτηση"; askInstallLinux: "ρώτα έναν πράκτορα · εγκατάσταση linux"; askInstallAgent: "ρώτα έναν πράκτορα · εγκατάστησε έναν"
+      askAgent: (bin, text) => "ρώτα ${bin}: ${text}"
+      private: "ιδιωτικές"; privateApps: "ιδιωτικές εφαρμογές"; privateLocked: "ο ιδιωτικός χώρος είναι κλειδωμένος"; privateSpace: "ιδιωτικός χώρος"
+      widgets: "widget"; install: "εγκατάσταση"; lock: "κλείδωμα"; unlock: "ξεκλείδωμα"; unlockPrivate: "ξεκλείδωμα ιδιωτικού χώρου"; hideWhileLocked: "απόκρυψη όσο είναι κλειδωμένος"
+      shownOn: "ενεργή"; shownOff: "ανενεργή"; startLinux: "έναρξη linux"
+      copy: "αντιγραφή"; call: "κλήση"; message: "μήνυμα"; search: "αναζήτηση"; webFor: (text) => "αναζήτηση στον ιστό: ${text}"
+      groupCalc: "αριθμομηχανή"; groupSettings: "ρυθμίσεις android"; groupShortcuts: "συντομεύσεις εφαρμογών"; groupContacts: "επαφές"
+      groupFiles: "αρχεία"; groupPackages: "πακέτα"; groupWeb: "ιστός"
+      rename: "μετονομασία"; hide: "απόκρυψη"; unhide: "επανεμφάνιση"
+      timer: "χρονόμετρο εφαρμογής"
+    }
+    da {
+      personal: "personligt"; work: "arbejde"; apps: "apps"; linux: "linux"; shortcuts: "genveje"; android: "android"
+      workApps: "arbejdsapps"; workPaused: "arbejdsapps på pause"; linuxApps: "linux-apps"; appStore: "appbutik"
+      pin: "føj til startskærmen"; info: "appinfo"; uninstall: "afinstaller"; remove: "fjern"; edit: "rediger"; voice: "rediger med stemmen"; share: "del"
+      settings: "indstillinger"; turnOn: "slå til"; pause: "sæt på pause"; installing: "installerer…"; installLinux: "installer linux"
+      open: "åbn"; ask: "spørg"; askInstallLinux: "spørg en agent · installer linux"; askInstallAgent: "spørg en agent · installer en"
+      askAgent: (bin, text) => "spørg ${bin}: ${text}"
+      private: "privat"; privateApps: "private apps"; privateLocked: "privat område låst"; privateSpace: "privat område"
+      widgets: "widgets"; install: "installer"; lock: "lås"; unlock: "lås op"; unlockPrivate: "lås privat område op"; hideWhileLocked: "skjul, når det er låst"
+      shownOn: "til"; shownOff: "fra"; startLinux: "start linux"
+      copy: "kopiér"; call: "ring op"; message: "besked"; search: "søg"; webFor: (text) => "søg på nettet: ${text}"
+      groupCalc: "lommeregner"; groupSettings: "androids indstillinger"; groupShortcuts: "appgenveje"; groupContacts: "kontakter"
+      groupFiles: "filer"; groupPackages: "pakker"; groupWeb: "web"
+      rename: "omdøb"; hide: "skjul"; unhide: "vis igen"
+      timer: "apptimer"
+    }
+    fi {
+      personal: "omat"; work: "työ"; apps: "sovellukset"; linux: "linux"; shortcuts: "pikakuvakkeet"; android: "android"
+      workApps: "työsovellukset"; workPaused: "työsovellukset keskeytetty"; linuxApps: "linux-sovellukset"; appStore: "sovelluskauppa"
+      pin: "lisää aloitusnäytölle"; info: "sovelluksen tiedot"; uninstall: "poista asennus"; remove: "poista"; edit: "muokkaa"; voice: "muokkaa puhumalla"; share: "jaa"
+      settings: "asetukset"; turnOn: "laita päälle"; pause: "keskeytä"; installing: "asennetaan…"; installLinux: "asenna linux"
+      open: "avaa"; ask: "kysy"; askInstallLinux: "kysy agentilta · asenna linux"; askInstallAgent: "kysy agentilta · asenna agentti"
+      askAgent: (bin, text) => "kysy agentilta ${bin}: ${text}"
+      private: "yksityinen"; privateApps: "yksityiset sovellukset"; privateLocked: "yksityinen tila lukittu"; privateSpace: "yksityinen tila"
+      widgets: "widgetit"; install: "asenna"; lock: "lukitse"; unlock: "avaa lukitus"; unlockPrivate: "avaa yksityinen tila"; hideWhileLocked: "piilota lukittuna"
+      shownOn: "päällä"; shownOff: "pois"; startLinux: "käynnistä linux"
+      copy: "kopioi"; call: "soita"; message: "viesti"; search: "hae"; webFor: (text) => "hae verkosta: ${text}"
+      groupCalc: "laskin"; groupSettings: "androidin asetukset"; groupShortcuts: "sovellusten pikakuvakkeet"; groupContacts: "yhteystiedot"
+      groupFiles: "tiedostot"; groupPackages: "paketit"; groupWeb: "verkko"
+      rename: "nimeä uudelleen"; hide: "piilota"; unhide: "tuo näkyviin"
+      timer: "sovellusajastin"
+    }
+    nb {
+      personal: "personlig"; work: "jobb"; apps: "apper"; linux: "linux"; shortcuts: "snarveier"; android: "android"
+      workApps: "jobbapper"; workPaused: "jobbapper på pause"; linuxApps: "linux-apper"; appStore: "appbutikk"
+      pin: "legg til på startskjermen"; info: "appinfo"; uninstall: "avinstaller"; remove: "fjern"; edit: "rediger"; voice: "rediger med stemmen"; share: "del"
+      settings: "innstillinger"; turnOn: "slå på"; pause: "sett på pause"; installing: "installerer…"; installLinux: "installer linux"
+      open: "åpne"; ask: "spør"; askInstallLinux: "spør en agent · installer linux"; askInstallAgent: "spør en agent · installer en"
+      askAgent: (bin, text) => "spør ${bin}: ${text}"
+      private: "privat"; privateApps: "private apper"; privateLocked: "privat område er låst"; privateSpace: "privat område"
+      widgets: "widgeter"; install: "installer"; lock: "lås"; unlock: "lås opp"; unlockPrivate: "lås opp privat område"; hideWhileLocked: "skjul når det er låst"
+      shownOn: "på"; shownOff: "av"; startLinux: "start linux"
+      copy: "kopier"; call: "ring"; message: "send melding"; search: "søk"; webFor: (text) => "søk på nettet etter ${text}"
+      groupCalc: "kalkulator"; groupSettings: "android-innstillinger"; groupShortcuts: "appsnarveier"; groupContacts: "kontakter"
+      groupFiles: "filer"; groupPackages: "pakker"; groupWeb: "nett"
+      rename: "gi nytt navn"; hide: "skjul"; unhide: "slutt å skjule"
+      timer: "apptidtaker"
+    }
+    sk {
+      personal: "osobné"; work: "pracovné"; apps: "aplikácie"; linux: "linux"; shortcuts: "skratky"; android: "android"
+      workApps: "pracovné aplikácie"; workPaused: "pracovné aplikácie sú pozastavené"; linuxApps: "linuxové aplikácie"; appStore: "obchod"
+      pin: "pridať na plochu"; info: "informácie o aplikácii"; uninstall: "odinštalovať"; remove: "odstrániť"; edit: "upraviť"; voice: "upraviť hlasom"; share: "zdieľať"
+      settings: "nastavenia"; turnOn: "zapnúť"; pause: "pozastaviť"; installing: "inštaluje sa…"; installLinux: "nainštalovať linux"
+      open: "otvoriť"; ask: "opýtať sa"; askInstallLinux: "opýtať sa agenta · nainštalovať linux"; askInstallAgent: "opýtať sa agenta · nainštalovať ho"
+      askAgent: (bin, text) => "opýtať sa ${bin}: ${text}"
+      private: "súkromné"; privateApps: "súkromné aplikácie"; privateLocked: "súkromný priestor je uzamknutý"; privateSpace: "súkromný priestor"
+      widgets: "widgety"; install: "nainštalovať"; lock: "uzamknúť"; unlock: "odomknúť"; unlockPrivate: "odomknúť súkromný priestor"; hideWhileLocked: "skryť, keď je uzamknutý"
+      shownOn: "zapnuté"; shownOff: "vypnuté"; startLinux: "spustiť linux"
+      copy: "kopírovať"; call: "zavolať"; message: "správa"; search: "hľadať"; webFor: (text) => "hľadať na webe: ${text}"
+      groupCalc: "kalkulačka"; groupSettings: "nastavenia androidu"; groupShortcuts: "skratky aplikácií"; groupContacts: "kontakty"
+      groupFiles: "súbory"; groupPackages: "balíky"; groupWeb: "web"
+      rename: "premenovať"; hide: "skryť"; unhide: "zrušiť skrytie"
+      timer: "časovač aplikácie"
     }
   }
   source d = android.drawer

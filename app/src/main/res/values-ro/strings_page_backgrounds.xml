@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="style_page_backgrounds">fundalurile paginilor</string>
+    <string name="style_page_backgrounds_fade">estompare</string>
+    <string name="style_page_backgrounds_slide">glisare</string>
+    <string name="page_background_title">fundalul paginii</string>
+    <string name="page_background_like_all">ca la toate paginile</string>
+    <string name="pages_background">fundal</string>
+</resources>

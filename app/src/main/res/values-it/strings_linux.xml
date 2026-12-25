@@ -169,7 +169,7 @@
     <string name="packages_install">installa</string>
 
     <string name="licenses_title">licenze</string>
-    <string name="licenses_header">Omalauncher %1$s · © 2026 Simon Schubert\n\nInclude il software open source qui sotto.</string>
+    <string name="licenses_header">%1$s %2$s · © 2026 Simon Schubert\n\nInclude il software open source qui sotto.</string>
     <string name="licenses_website">sito web</string>
     <string name="licenses_source">codice sorgente</string>
     <string name="licenses_use_proot">esegue il sistema Linux facoltativo</string>
@@ -193,7 +193,7 @@
 
     <string name="link_title">collega un dispositivo</string>
     <string name="link_ask">%1$s vuole collegarsi a questo dispositivo</string>
-    <string name="link_what">una volta collegato, può elencare, aggiungere, modificare e rimuovere i tuoi widget e tenerli sincronizzati, con i loro valori, il tema e lo sfondo, tramite la rete mentre linux è attivo. nient\'altro su questo dispositivo.</string>
+    <string name="link_what">una volta collegato, può elencare, aggiungere, modificare e rimuovere i tuoi widget e tenerli sincronizzati, con i loro valori, il tema e lo sfondo, tramite la rete mentre linux è attivo. nient’altro su questo dispositivo.</string>
     <string name="link_compare">collegalo solo se %1$s mostra questo codice:</string>
     <string name="link_confirm">collega</string>
     <string name="link_done">collegato. %1$s trova questo dispositivo in pochi secondi se sono sulla stessa rete.</string>
@@ -205,7 +205,7 @@
     <string name="link_computers_listening">raggiungibile in rete · porta %1$d</string>
     <string name="link_computers_waiting">non ancora raggiungibile · lo avvia linux</string>
     <string name="link_unlink">scollega</string>
-    <string name="link_computers_about">tieni uguali sui tuoi dispositivi i widget, i loro valori, il tema e lo sfondo. un dispositivo collegato può cambiare widget, tema e sfondo di questo mentre linux è attivo. nient\'altro.</string>
+    <string name="link_computers_about">tieni uguali sui tuoi dispositivi i widget, i loro valori, il tema e lo sfondo. un dispositivo collegato può cambiare widget, tema e sfondo di questo mentre linux è attivo. nient’altro.</string>
     <string name="link_computers_how">collega un dispositivo</string>
     <string name="link_computers_how_body">un altro telefono: mostra qui un codice e scansionalo con la fotocamera di quel telefono. omarchy: fai clic su omalauncher nella barra, poi devices, poi connect a device, e scansiona quel codice con la fotocamera di questo dispositivo. entrambi sulla stessa rete.</string>
     <plurals name="link_computers_count">
@@ -225,7 +225,7 @@
     </plurals>
     <string name="link_show_code">mostra un codice</string>
     <string name="link_code_making">creo il codice…</string>
-    <string name="link_code_scan">scansionalo con la fotocamera dell\'altro dispositivo; lì viene chiesto. collega solo se mostra:</string>
+    <string name="link_code_scan">scansionalo con la fotocamera dell’altro dispositivo; la richiesta compare lì. collega solo se mostra:</string>
     <string name="link_code_waiting">in attesa del dispositivo…</string>
     <string name="link_code_done">%1$s collegato.</string>
     <string name="link_code_failed">nessun dispositivo collegato. riprova: entrambi devono avere linux e la stessa rete.</string>
@@ -242,5 +242,23 @@
     <string name="licenses_use_jetbrains_mono">cifre dello sfondo digital eye</string>
     <string name="packages_missing">mancanti (%1$d)</string>
     <string name="packages_missing_about">dalla tua importazione o richiesti dai tuoi widget.</string>
-    <string name="packages_missing_forget">dimentica l\'elenco</string>
+    <string name="packages_missing_forget">dimentica l’elenco</string>
+
+    <string name="settings_system_updating">aggiornamento del sistema: %1$s…</string>
+    <string name="settings_system_update_failed">un aggiornamento del sistema non è stato completato</string>
+    <string name="settings_retry">riprova</string>
+    <string name="settings_system_updates">aggiornamenti di sistema</string>
+    <string name="settings_app_update_github">%1$s %2$s → %3$s su GitHub</string>
+    <string name="settings_check">controlla</string>
+    <string name="settings_update">aggiorna</string>
+    <string name="settings_updating">aggiornamento…</string>
+    <string name="settings_checking">controllo…</string>
+    <string name="settings_not_checked">non ancora controllato</string>
+    <string name="settings_up_to_date">aggiornato · controllato %1$s</string>
+    <string name="settings_more_lines">+%1$d altri</string>
+    <string name="settings_just_now">proprio ora</string>
+    <string name="settings_minutes_ago">%1$d min fa</string>
+    <string name="settings_hours_ago">%1$d h fa</string>
+    <string name="settings_days_ago">%1$d g fa</string>
+    <string name="licenses_use_speech">esegue i modelli vocali</string>
 </resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="linux_notifications_channel">Linux-appar</string>
+    <string name="linux_notifications_channel_urgent">Linux-appar: brådskande</string>
+    <string name="linux_notifications_channel_quiet">Linux-appar: låg prioritet</string>
+    <string name="linux_step_dbus">Installerar D-Bus</string>
+</resources>

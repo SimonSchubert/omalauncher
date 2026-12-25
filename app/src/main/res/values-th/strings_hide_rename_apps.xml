@@ -5,7 +5,6 @@
     <string name="app_tweaks_unhide">เลิกซ่อน</string>
     <string name="app_tweaks_settings">แอปที่ซ่อน</string>
     <plurals name="app_tweaks_settings_subtitle">
-        <item quantity="one">ซ่อนอยู่ %1$d · ซ่อนและเปลี่ยนชื่อแอป</item>
         <item quantity="other">ซ่อนอยู่ %1$d · ซ่อนและเปลี่ยนชื่อแอป</item>
     </plurals>
     <string name="app_tweaks_settings_none">ซ่อนและเปลี่ยนชื่อแอป</string>

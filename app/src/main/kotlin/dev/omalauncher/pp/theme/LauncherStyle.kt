@@ -26,12 +26,26 @@ fun hexColor(hex: String?): Color? {
     }
 }
 
-private fun contrast(
+internal fun contrast(
     a: Color,
     b: Color,
 ): Float {
     val (light, dark) = listOf(a.luminance(), b.luminance()).sortedDescending()
     return (light + 0.05f) / (dark + 0.05f)
+}
+
+private const val READABLE_CONTRAST = 4.5f
+
+private const val MOST_TOWARD_TEXT = 0.6f
+
+internal fun readable(
+    color: Color,
+    on: Color,
+    text: Color,
+): Color {
+    var toward = 0f
+    while (toward < MOST_TOWARD_TEXT && contrast(lerp(color, text, toward), on) < READABLE_CONTRAST) toward += 0.05f
+    return lerp(color, text, toward.coerceAtMost(MOST_TOWARD_TEXT))
 }
 
 @Immutable
@@ -50,15 +64,18 @@ class ThemePalette(
     val surface = color("lighter_background", 0xFF24283B)
     val overlay = background.copy(alpha = 0.9f)
     val foreground = color("foreground", 0xFFC0CAF5)
-    val muted =
+    val themeMuted =
         color("dark_foreground", 0xFF565F89).let { m ->
             // Omarchy's White theme: its dark_foreground is its lighter_background too.
             if (contrast(m, surface) < 1.2f) lerp(foreground, background, 0.5f) else m
         }
-    val accent = color("accent", 0xFF7AA2F7)
+    val muted = readable(themeMuted, surface, foreground)
+    val subtle = readable(lerp(background, foreground, 0.6f), surface, foreground)
+    val themeAccent = color("accent", 0xFF7AA2F7)
+    val accent = readable(themeAccent, surface, foreground)
     val border = color("muted", 0xFF414868)
-    val red = color("red", 0xFFF7768E)
-    val green = color("green", 0xFF9ECE6A)
+    val red = readable(color("red", 0xFFF7768E), surface, foreground)
+    val green = readable(color("green", 0xFF9ECE6A), surface, foreground)
 }
 
 /** The defaults above match Tokyo Night. */
@@ -82,6 +99,9 @@ object Palette {
     val overlay get() = current.overlay
     val foreground get() = current.foreground
     val muted get() = current.muted
+    val themeMuted get() = current.themeMuted
+    val subtle get() = current.subtle
+    val themeAccent get() = current.themeAccent
     val accent get() = current.accent
     val border get() = current.border
     val red get() = current.red
