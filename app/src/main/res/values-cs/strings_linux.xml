@@ -158,7 +158,7 @@
     <string name="packages_remove">odebrat</string>
     <string name="packages_install">nainstalovat</string>
     <string name="licenses_title">licence</string>
-    <string name="licenses_header">Omalauncher %1$s · © 2026 Simon Schubert\n\nObsahuje níže uvedený open source software.</string>
+    <string name="licenses_header">%1$s %2$s · © 2026 Simon Schubert\n\nObsahuje níže uvedený open source software.</string>
     <string name="licenses_website">web</string>
     <string name="licenses_source">zdrojový kód</string>
     <string name="licenses_use_proot">spouští volitelný linuxový systém</string>
@@ -233,4 +233,22 @@
     <string name="packages_missing">chybějící (%1$d)</string>
     <string name="packages_missing_about">z importu nebo je potřebují vaše widgety.</string>
     <string name="packages_missing_forget">zapomenout seznam</string>
+
+    <string name="settings_system_updating">aktualizace systému: %1$s…</string>
+    <string name="settings_system_update_failed">aktualizace systému se nedokončila</string>
+    <string name="settings_retry">zkusit znovu</string>
+    <string name="settings_system_updates">aktualizace systému</string>
+    <string name="settings_app_update_github">%1$s %2$s → %3$s na GitHubu</string>
+    <string name="settings_check">zkontrolovat</string>
+    <string name="settings_update">aktualizovat</string>
+    <string name="settings_updating">aktualizuje se…</string>
+    <string name="settings_checking">kontroluje se…</string>
+    <string name="settings_not_checked">zatím nezkontrolováno</string>
+    <string name="settings_up_to_date">aktuální · zkontrolováno %1$s</string>
+    <string name="settings_more_lines">ještě %1$d</string>
+    <string name="settings_just_now">právě teď</string>
+    <string name="settings_minutes_ago">před %1$d min</string>
+    <string name="settings_hours_ago">před %1$d h</string>
+    <string name="settings_days_ago">před %1$d d</string>
+    <string name="licenses_use_speech">spouští řečové modely</string>
 </resources>

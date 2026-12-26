@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_edit">redigera</string>
+    <string name="home_edit_by_voice">redigera med rösten</string>
+    <string name="home_share">dela</string>
+    <string name="home_remove">ta bort</string>
+    <string name="home_create_with">skapa med %1$s</string>
+    <string name="home_create_with_an_agent">skapa med en agent</string>
+    <string name="home_browse_store">bläddra i butiken</string>
+    <string name="home_create_widget">widget</string>
+    <string name="home_create_app">app</string>
+    <string name="home_create_panel">panel</string>
+    <string name="home_face_invite_title">en egen helskärmswidget</string>
+    <string name="home_face_invite_text">Den här sidan är din att fylla med en helskärmswidget: ett flöde, en översikt, en startsida, ett spel. Säg vad du vill ha så bygger %1$s det här.</string>
+    <string name="home_face_invite_text_no_agent">Den här sidan är din att fylla med en helskärmswidget: ett flöde, en översikt, en startsida, ett spel. Säg vad du vill ha så bygger en agent det här.</string>
+    <string name="home_widget_invite_title">plats för widgetar</string>
+    <string name="home_widget_invite_text">Inget på den här sidan än. Fyll den med widgetar: en klocka, vädret, en att göra-lista, dina agenter i arbete. Säg vad du vill ha så bygger %1$s det.</string>
+    <string name="home_widget_invite_text_no_agent">Inget på den här sidan än. Fyll den med widgetar: en klocka, vädret, en att göra-lista, dina agenter i arbete. Säg vad du vill ha så bygger en agent det.</string>
+    <string name="home_drop_here">släpp här</string>
+    <string name="home_drop_face_only">här får bara en helskärmswidget plats</string>
+    <string name="home_lock_locked">skärmen är låst</string>
+    <string name="home_lock_unlock">lås upp</string>
+    <plurals name="home_file_problems">
+        <item quantity="one">%1$s: %2$d problem</item>
+        <item quantity="other">%1$s: %2$d problem</item>
+    </plurals>
+    <plurals name="home_file_problems_more">
+        <item quantity="one">%1$d till i errors.txt · tryck för att dölja</item>
+        <item quantity="other">%1$d till i errors.txt · tryck för att dölja</item>
+    </plurals>
+    <string name="home_file_problems_hide">tryck för att dölja</string>
+    <string name="home_widget_needs">behöver %1$s</string>
+    <string name="home_installing">installerar…</string>
+    <string name="home_install">installera</string>
+    <string name="home_fix_with_agent">fixa med agent</string>
+    <string name="home_widget_needs_linux">behöver Linux</string>
+    <string name="home_widget_needs_linux_text">kör kommandon i Arch Linux, som är valfritt</string>
+    <string name="home_widget_linux_stopped">Linux är stoppat</string>
+    <string name="home_start_linux">starta</string>
+    <string name="home_terminal_starting">startar…</string>
+    <string name="home_terminal_exited">avslutad · tryck för att starta om</string>
+    <string name="home_prompt_hint_agent">öppna en app eller fråga %1$s</string>
+    <string name="home_prompt_hint">öppna en app</string>
+    <string name="home_prompt_hint_short">appar</string>
+    <string name="home_folder_named">mappen %1$s</string>
+    <string name="home_app_has_notifications">%1$s, har aviseringar</string>
+    <string name="home_folder">mapp</string>
+    <string name="home_folder_tap_to_name">tryck för att namnge</string>
+    <string name="home_settings">inställningar</string>
+    <string name="home_linux_window">Linux</string>
+    <string name="home_news_off">visa inte nyheter igen</string>
+    <string name="home_news_days">dagar</string>
+    <string name="home_news_hours">timmar</string>
+    <string name="home_news_minutes">min</string>
+    <string name="home_news_seconds">sek</string>
+    <string name="home_create_wallpaper">bakgrund</string>
+    <string name="home_removed">borttaget: %1$s</string>
+</resources>

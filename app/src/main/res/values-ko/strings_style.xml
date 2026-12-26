@@ -43,17 +43,12 @@
     <string name="style_unfolded_pages">페이지</string>
     <string name="style_unfolded_columns">펼친 화면 열</string>
     <string name="style_corners">모서리</string>
-    <string name="style_corners_edge">각진</string>
-    <string name="style_corners_soft">부드러운</string>
-    <string name="style_corners_round">둥근</string>
     <!-- Like Hyprland's gaps_in and gaps_out: space between tiles, and from them to the screen's edges. -->
     <string name="style_gaps_in">안쪽 간격</string>
     <string name="style_gaps_out">바깥쪽 간격</string>
     <string name="style_border_width">테두리 두께</string>
     <string name="style_opacity">불투명도</string>
     <string name="style_frosted_glass">반투명 유리</string>
-    <string name="style_on">사용</string>
-    <string name="style_off">사용 안함</string>
     <string name="style_status_bar">상태 표시줄</string>
     <!-- The band behind the system bars' icons. -->
     <string name="style_bars_background">배경</string>
@@ -173,12 +168,9 @@
     <!-- %1$s is the file name of a panel that is gone. -->
     <string name="gestures_missing">%1$s(없음)</string>
     <string name="gestures_edit">수정</string>
-    <string name="gestures_lock_allow">사용</string>
-    <string name="gestures_lock_settings">설정</string>
     <string name="gestures_lock_on">화면 잠금이 켜져 있습니다</string>
     <string name="gestures_lock_off">화면 잠금이 꺼져 있습니다</string>
     <string name="gestures_lock_why">Android에서 런처가 화면을 잠그려면 접근성 서비스가 필요합니다. Omalauncher의 서비스는 Linux의 에이전트가 화면을 사용하는 데에도 쓰입니다. 열리는 목록에서 사용 설정하세요</string>
-    <string name="gestures_lock_restricted">Android에서 제한된 설정이라고 표시되면 앱 정보 › ⋮ › 제한된 설정 허용을 선택한 후 사용 설정하세요</string>
     <string name="gestures_hint">패널은 owl 파일이며 앱 서랍도 그중 하나입니다. 위젯처럼 수정하거나, 홈 메뉴에서 에이전트로 새로 만들 수 있습니다. 위로 스와이프가 \'없음\'이어도 바를 탭하면 앱 서랍이 열립니다</string>
     <!-- Home's error banner, for a panel that doesn't compile. -->
     <string name="gestures_stock_drawer">기본 앱 서랍</string>
@@ -192,13 +184,6 @@
     <string name="gestures_keybar_until_fixed">수정될 때까지 기본 터미널 키 바가 사용됩니다: %1$s</string>
     <string name="gestures_strip_until_fixed">수정될 때까지 기본 최근 앱 바가 사용됩니다: %1$s</string>
 
-    <!-- Settings › coding agents (ui/AgentsScreen.kt). -->
-    <string name="agents_title">코딩 에이전트</string>
-    <string name="agents_intro">Omarchy와 같은 방식으로 설치되며, 대부분 mise를 사용합니다. 로그인은 브라우저에서 열립니다. API 키는 키보드의 클립보드로 붙여넣으세요.</string>
-    <string name="agents_open">열기</string>
-    <string name="agents_remove">삭제</string>
-    <string name="agents_still_running">%1$s이(가) 아직 실행 중입니다. 종료한 후 다시 삭제하세요</string>
-    <string name="agents_install">설치</string>
     <string name="style_parallax">배경화면 시차 효과</string>
     <string name="gestures_store">스토어에서 패널 더 보기</string>
     <string name="style_app_animation">앱 열기 애니메이션</string>

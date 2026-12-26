@@ -53,20 +53,8 @@ private fun Throwable.outOfSpace() =
 
 private fun gigabytes(bytes: Long) = "%.1f GB".format(bytes / 1e9)
 
-private val PACKAGES =
-    listOf(
-        "foot", "ttf-dejavu", "btop", "fastfetch", "ttf-jetbrains-mono", "ttf-nerd-fonts-symbols-mono",
-        "neovim", "starship", "eza", "bat", "fd", "ripgrep", "fzf", "zoxide", "tmux", "gum", "jq", "tealdeer",
-        "man-db", "less", "dua-cli", "inxi", "whois", "git", "bash-completion", "pulseaudio", "pulseaudio-alsa", "micro",
-        // What scripts and the Arch wiki take for granted: `hostname`, and `sudo -u` to run a service as its own user
-        // (`su postgres` says the account expired, as Arch locks system accounts).
-        "inetutils", "sudo",
-    )
-
 /** Firmware and kernel modules are useless under proot; pacman never unpacks them. */
 private const val NO_EXTRACT = "NoExtract = usr/lib/firmware/* usr/lib/modules/*"
-
-val CORE_PACKAGES = PACKAGES.toSet()
 
 enum class Stage(
     @StringRes val label: Int,
@@ -159,9 +147,9 @@ class Bootstrap(
             Step("no-kernel-1", Stage.Configure, R.string.linux_step_no_kernel, network = false) {
                 guest("pacman -Rdd --noconfirm linux-aarch64 \$(pacman -Qq | grep ^linux-firmware); true")
             },
-            Step("packages-2", Stage.Packages, R.string.linux_step_packages, network = true) {
+            Step(CorePackages.STEP, Stage.Packages, R.string.linux_step_packages, network = true) {
                 try {
-                    guest(pacmanInstall(if (journal.ranAny("packages-")) pacman.withoutRemoved(PACKAGES) else PACKAGES, refresh = true))
+                    guest(pacmanInstall(if (journal.ranAny("packages-")) pacman.withoutRemoved(CorePackages.ALL) else CorePackages.ALL, refresh = true))
                 } catch (e: IllegalStateException) {
                     if (Mirrors.downloadFailed(log.toList())) {
                         Mirrors.rotate(proot.rootfs, log.toList())

@@ -36,16 +36,11 @@
     <string name="style_unfolded_pages">страницы</string>
     <string name="style_unfolded_columns">столбцы основного экрана</string>
     <string name="style_corners">углы</string>
-    <string name="style_corners_edge">прямые</string>
-    <string name="style_corners_soft">мягкие</string>
-    <string name="style_corners_round">скруглённые</string>
     <string name="style_gaps_in">отступы внутри</string>
     <string name="style_gaps_out">отступы снаружи</string>
     <string name="style_border_width">толщина рамки</string>
     <string name="style_opacity">непрозрачность</string>
     <string name="style_frosted_glass">матовое стекло</string>
-    <string name="style_on">вкл</string>
-    <string name="style_off">выкл</string>
     <string name="style_status_bar">строка состояния</string>
     <string name="style_bars_background">фон</string>
     <string name="style_font">шрифт</string>
@@ -147,12 +142,9 @@
     <string name="gestures_has_errors">%1$s (с ошибками)</string>
     <string name="gestures_missing">%1$s (нет файла)</string>
     <string name="gestures_edit">изменить</string>
-    <string name="gestures_lock_allow">включить</string>
-    <string name="gestures_lock_settings">настройки</string>
     <string name="gestures_lock_on">блокировка экрана включена</string>
     <string name="gestures_lock_off">блокировка экрана выключена</string>
     <string name="gestures_lock_why">android разрешает лаунчеру блокировать экран только через службу специальных возможностей. служба omalauncher также позволяет агентам в linux пользоваться экраном. включите её в открывшемся списке</string>
-    <string name="gestures_lock_restricted">если android пишет «настройки с ограниченным доступом»: о приложении › ⋮ › разрешить доступ к настройкам, затем включите</string>
     <string name="gestures_hint">панели — это owl-файлы, и список приложений тоже: меняйте их как виджеты или создайте новую через агента в меню главного экрана. если на свайп вверх ничего не назначено, нажатие на строку ввода всё равно открывает список приложений</string>
     <string name="gestures_stock_drawer">стандартный список приложений</string>
     <string name="gestures_drawer_shows">список приложений → %1$s</string>
@@ -162,12 +154,6 @@
     <string name="gestures_keybar_until_fixed">панель клавиш терминала будет стандартной, пока ошибка не исправлена: %1$s</string>
     <string name="gestures_strip_until_fixed">панель приложений будет стандартной, пока ошибка не исправлена: %1$s</string>
 
-    <string name="agents_title">ИИ-агенты</string>
-    <string name="agents_intro">Устанавливаются как в Omarchy, большинство через mise. Вход открывается в браузере; ключи вставляйте из буфера обмена клавиатуры.</string>
-    <string name="agents_open">открыть</string>
-    <string name="agents_remove">удалить</string>
-    <string name="agents_still_running">%1$s ещё работает: закройте его и попробуйте удалить снова</string>
-    <string name="agents_install">установить</string>
     <string name="style_parallax">параллакс обоев</string>
     <string name="gestures_store">больше панелей в магазине</string>
     <string name="style_app_animation">анимация открытия приложений</string>

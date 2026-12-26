@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bits of UI that belong to no other area. -->
+<resources>
+    <string name="activity_voice">Voice</string>
+    <string name="files_cancel">cancel</string>
+    <!-- Speech input errors, in the prompt bar and to widgets. -->
+    <string name="prompt_speech_no_recognizer">no speech recognizer on this phone</string>
+    <string name="prompt_speech_refused">the phone\'s speech recognizer doesn\'t let other apps use it</string>
+    <!-- %1$d is the recognizer's error code. -->
+    <string name="prompt_speech_failed">speech recognition failed (%1$d)</string>
+    <string name="prompt_speech_language">speech isn\'t available in this language</string>
+    <string name="prompt_speech_not_downloaded">speech for this language isn\'t downloaded on this phone</string>
+    <string name="prompt_speech_mic_permission">microphone permission needed</string>
+    <string name="prompt_speech_network">speech recognition needs a network connection</string>
+    <string name="home_retry">retry</string>
+    <!-- Screen reader labels of a list's refresh button. -->
+    <string name="home_refresh">refresh</string>
+    <string name="home_refreshing">refreshing</string>
+    <!-- Above the last lines of a Linux job that failed. -->
+    <string name="home_job_failed">failed:</string>
+    <!-- Under the last lines of a Linux job: opens all of it, closes it again, copies it. -->
+    <string name="home_job_whole_log">whole log</string>
+    <string name="home_job_less">less</string>
+    <string name="home_job_copy">copy</string>
+    <!-- A message from the developer, shown once over home. -->
+    <string name="home_news_close">close</string>
+    <string name="home_clear_text">clear</string>
+    <string name="home_back_to_voice">back to voice</string>
+    <string name="permissions_mic">microphone</string>
+    <string name="style_corners_edge">edge</string>
+    <string name="style_corners_soft">soft</string>
+    <string name="style_corners_round">round</string>
+    <string name="style_on">on</string>
+    <string name="style_off">off</string>
+    <string name="gestures_lock_allow">turn on</string>
+    <string name="gestures_lock_settings">settings</string>
+    <string name="gestures_lock_restricted">if android says it\'s a restricted setting: app info › ⋮ › allow restricted settings, then turn it on</string>
+    <string name="agents_still_running">%1$s is still running: close it, then remove it again</string>
+    <string name="agents_install">install</string>
+    <string name="activity_settings">Settings</string>
+    <!-- The phone folders Linux reaches (PhoneFoldersRow, on top of this screen); Files is the app's name. -->
+    <string name="permissions_folders_title">phone folders</string>
+    <string name="permissions_folders_about">folders of your photos, downloads and documents for linux: in Files, and for agents and scripts through omalauncher</string>
+    <!-- After permissions_folders_about, on Android 11 and newer; %1$s: where Linux sees the phone's storage, /sdcard. -->
+    <string name="permissions_folders_sdcard">what linux saves in %1$s/Download or %1$s/Documents, other apps see too</string>
+    <string name="permissions_folders_add">add folder</string>
+    <string name="permissions_folders_remove">remove</string>
+    <string name="permissions_folders_cant_keep">android didn\'t let the launcher keep that folder</string>
+    <string name="permissions_folders_no_picker">this phone has no folder picker</string>
+    <string name="permissions_restricted_settings">tap ⋮ › allow restricted settings, then try again</string>
+    <!-- Settings › coding agents (ui/AgentsScreen.kt). -->
+    <string name="agents_title">coding agents</string>
+    <string name="agents_intro">Installed the way Omarchy does, most with mise. Logins open in your browser; paste keys with the keyboard\'s clipboard.</string>
+    <string name="agents_open">open</string>
+    <string name="agents_remove">remove</string>
+    <string name="activity_terminal">Terminal</string>
+    <!-- The permissions screen (ui/settings/PermissionsScreen.kt). Its rows reuse settings_local_network. -->
+    <string name="permissions_title">permissions</string>
+    <!-- %1$s is what uses the permission, like "the prompt bar's mic". -->
+    <string name="permissions_on">on · %1$s</string>
+    <string name="permissions_off">off · %1$s</string>
+    <string name="permissions_location">location</string>
+    <string name="permissions_calendar">calendar</string>
+    <string name="permissions_notifications">notifications</string>
+</resources>

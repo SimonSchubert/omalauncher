@@ -29,6 +29,12 @@ strip "recent apps" {
     hu { pin: "kezdőképernyőre"; info: "alkalmazásinfó"; uninstall: "eltávolítás"; remove: "eltávolítás"; edit: "szerkesztés"; voice: "szerkesztés hanggal"; share: "megosztás" }
     ro { pin: "adaugă pe ecranul de pornire"; info: "informații despre aplicație"; uninstall: "dezinstalează"; remove: "elimină"; edit: "editează"; voice: "editează cu vocea"; share: "trimite" }
     nl { pin: "toevoegen aan startscherm"; info: "app-info"; uninstall: "verwijderen"; remove: "weghalen"; edit: "bewerken"; voice: "bewerken met spraak"; share: "delen" }
+    sv { pin: "lägg till på startskärmen"; info: "appinfo"; uninstall: "avinstallera"; remove: "ta bort"; edit: "redigera"; voice: "redigera med rösten"; share: "dela" }
+    el { pin: "προσθήκη στην αρχική"; info: "πληροφορίες εφαρμογής"; uninstall: "απεγκατάσταση"; remove: "κατάργηση"; edit: "επεξεργασία"; voice: "επεξεργασία με φωνή"; share: "κοινοποίηση" }
+    da { pin: "føj til startskærmen"; info: "appinfo"; uninstall: "afinstaller"; remove: "fjern"; edit: "rediger"; voice: "rediger med stemmen"; share: "del" }
+    fi { pin: "lisää aloitusnäytölle"; info: "sovelluksen tiedot"; uninstall: "poista asennus"; remove: "poista"; edit: "muokkaa"; voice: "muokkaa puhumalla"; share: "jaa" }
+    nb { pin: "legg til på startskjermen"; info: "appinfo"; uninstall: "avinstaller"; remove: "fjern"; edit: "rediger"; voice: "rediger med stemmen"; share: "del" }
+    sk { pin: "pridať na plochu"; info: "informácie o aplikácii"; uninstall: "odinštalovať"; remove: "odstrániť"; edit: "upraviť"; voice: "upraviť hlasom"; share: "zdieľať" }
   }
   // The recent apps, last opened first, and how home draws its apps: vertical beside the grid in landscape, monochrome
   // silhouettes, bare icons without a tile, and the tiles' outline color.

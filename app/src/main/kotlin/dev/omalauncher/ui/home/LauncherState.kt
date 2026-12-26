@@ -32,6 +32,8 @@ class LauncherState {
 
     var shared by mutableStateOf<String?>(null)
 
+    var namingFolder by mutableStateOf(false)
+
     var homeMenuOpen by mutableStateOf(false)
 
     val homeCovered: Boolean
@@ -75,6 +77,7 @@ class LauncherState {
     var requestedPage by mutableStateOf<Int?>(null)
 
     var onHomeAgain: () -> Unit = {}
+    var onRemovalUndone: (page: Int) -> Unit = {}
 
     /** Compose animations need a composition's frame clock. */
     private var composeScope: CoroutineScope? = null

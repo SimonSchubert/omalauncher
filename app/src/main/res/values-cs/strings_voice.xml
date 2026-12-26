@@ -134,4 +134,8 @@
     <string name="voice_screen_off">agent obrazovku nevidí</string>
     <string name="voice_screen_why">android dovolí agentovi vidět obrazovku jen přes službu přístupnosti. zapněte tu od omalauncheru v seznamu, který se otevře: agent pak čte obrazovku a klepe a píše jen v aplikacích, které povolíte. stejná služba zamyká obrazovku dvojitým klepnutím</string>
     <string name="voice_message_waits">vaše zpráva pro %1$s se odešle, až tohle skončí</string>
+    <string name="voice_assistant">asistent telefonu</string>
+    <string name="voice_assistant_on">podržte vypínač nebo přejeďte z dolního rohu a mluvte nad jakoukoli aplikací</string>
+    <string name="voice_assistant_off">vyberte %1$s jako digitálního asistenta. pak podržte vypínač nebo přejeďte z dolního rohu a mluvte nad jakoukoli aplikací</string>
+    <string name="voice_assistant_texts">android dá svému asistentovi i přístup k vašim zprávám a historii hovorů. widgety je ale mohou používat, až když to povolíte</string>
 </resources>

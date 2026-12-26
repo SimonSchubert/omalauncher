@@ -36,16 +36,11 @@
     <string name="style_unfolded_pages">páginas</string>
     <string name="style_unfolded_columns">colunas (desdobrado)</string>
     <string name="style_corners">cantos</string>
-    <string name="style_corners_edge">retos</string>
-    <string name="style_corners_soft">suaves</string>
-    <string name="style_corners_round">redondos</string>
     <string name="style_gaps_in">gaps internos</string>
     <string name="style_gaps_out">gaps externos</string>
     <string name="style_border_width">largura da borda</string>
     <string name="style_opacity">opacidade</string>
     <string name="style_frosted_glass">vidro fosco</string>
-    <string name="style_on">ativado</string>
-    <string name="style_off">desativado</string>
     <string name="style_status_bar">barra de status</string>
     <string name="style_bars_background">fundo</string>
     <string name="style_font">fonte</string>
@@ -145,12 +140,9 @@
     <string name="gestures_has_errors">%1$s (tem erros)</string>
     <string name="gestures_missing">%1$s (ausente)</string>
     <string name="gestures_edit">editar</string>
-    <string name="gestures_lock_allow">ativar</string>
-    <string name="gestures_lock_settings">configurações</string>
     <string name="gestures_lock_on">o bloqueio de tela está ativado</string>
     <string name="gestures_lock_off">o bloqueio de tela está desativado</string>
     <string name="gestures_lock_why">o android só deixa um launcher bloquear a tela por um serviço de acessibilidade. o do omalauncher também deixa os agentes no linux usarem a tela. ative-o na lista que abrir</string>
-    <string name="gestures_lock_restricted">se o android disser que é uma configuração restrita: informações do app › ⋮ › permitir configurações restritas, depois ative-o</string>
     <string name="gestures_hint">os painéis são arquivos owl, a gaveta entre eles: edite-os como widgets, ou crie um com seu agente pelo menu do início. sem nada em deslizar para cima, tocar na barra ainda abre a gaveta</string>
     <string name="gestures_stock_drawer">a gaveta original</string>
     <string name="gestures_drawer_shows">gaveta de apps: %1$s</string>
@@ -160,12 +152,6 @@
     <string name="gestures_keybar_until_fixed">a barra de teclas do terminal é a original até ser corrigida: %1$s</string>
     <string name="gestures_strip_until_fixed">a barra de apps é a original até ser corrigida: %1$s</string>
 
-    <string name="agents_title">agentes de programação</string>
-    <string name="agents_intro">Instalados como no Omarchy, a maioria com o mise. Os logins abrem no navegador; cole chaves com a área de transferência do teclado.</string>
-    <string name="agents_open">abrir</string>
-    <string name="agents_remove">remover</string>
-    <string name="agents_still_running">%1$s ainda está aberto: feche e remova de novo</string>
-    <string name="agents_install">instalar</string>
     <string name="style_parallax">paralaxe do fundo</string>
     <string name="gestures_store">mais painéis na loja</string>
     <string name="style_app_animation">animação ao abrir apps</string>

@@ -17,6 +17,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.core.net.toUri
 import dev.omalauncher.apps.AppLabels
+import dev.omalauncher.system.AssistantGrants
 import dev.omalauncher.system.changeObserver
 import dev.omalauncher.system.declares
 import dev.omalauncher.system.hasPermission
@@ -51,6 +52,8 @@ import kotlinx.coroutines.withContext
 class PhoneCalls(
     private val context: Context,
     private val media: Media,
+    private val grants: AssistantGrants,
+    private val confirm: () -> Unit,
 ) {
     var ask: ((permission: String, granted: (Boolean) -> Unit) -> Unit)? = null
 
@@ -68,7 +71,7 @@ class PhoneCalls(
 
     private val labels = AppLabels(context)
 
-    private fun check(permission: String) = context.hasPermission(permission)
+    private fun check(permission: String) = grants.allows(permission)
 
     fun recheck() {
         log = check(Manifest.permission.READ_CALL_LOG)
@@ -80,6 +83,7 @@ class PhoneCalls(
     fun request() {
         VoipCalls.record(context)
         recheck()
+        if (grants.unconfirmed(Manifest.permission.READ_CALL_LOG)) return confirm()
         val log = Manifest.permission.READ_CALL_LOG.takeIf { context.declares(Manifest.permission.READ_CALL_LOG) }
         val missing = listOfNotNull(log, Manifest.permission.READ_CONTACTS, Manifest.permission.CALL_PHONE).filterNot(::check)
         val ask = ask
@@ -87,7 +91,8 @@ class PhoneCalls(
 
         fun next(i: Int) {
             if (i == missing.size) return accessThen()
-            ask(missing[i]) {
+            ask(missing[i]) { granted ->
+                if (granted) grants.agree(missing[i])
                 recheck()
                 next(i + 1)
             }
@@ -435,7 +440,7 @@ class PhoneCalls(
     }
 
     companion object {
-        fun callLogReadable(context: Context): Boolean = context.declares(Manifest.permission.READ_CALL_LOG) && context.hasPermission(Manifest.permission.READ_CALL_LOG)
+        fun callLogReadable(context: Context): Boolean = context.declares(Manifest.permission.READ_CALL_LOG) && AssistantGrants.of(context).allows(Manifest.permission.READ_CALL_LOG)
 
         const val MAX_CALLS = 500
         const val MAX_CONTACTS = 5000

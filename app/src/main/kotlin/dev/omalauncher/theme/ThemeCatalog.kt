@@ -6,6 +6,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import dev.omalauncher.R
 import dev.omalauncher.net.httpGet
+import dev.omalauncher.storage.LauncherData
 import dev.omalauncher.upgrade.writeAtomically
 import dev.omalauncher.widgets.Market
 import dev.omalauncher.widgets.lang.sha256Hex
@@ -37,8 +38,9 @@ internal fun sortThemes(
 class CatalogTheme(
     val title: String,
     val repo: ThemeRepo,
-    /** omarchy.org's screenshots are 1200x675. */
-    val image: String,
+    /** The marketplace's screenshots: [thumb] is 480 px wide, [preview] 1200. */
+    val thumb: String,
+    val preview: String,
     val created: Long? = null,
     val stars: Long? = null,
     val wallpapers: List<String>? = null,
@@ -55,7 +57,7 @@ class CatalogDetails(
 }
 
 /**
- * omarchy.org/themes, from the widget store's themes.json: its CI reads the page and asks GitHub for each repo's
+ * themes.omarchy.org, from the widget store's themes.json: its CI reads the marketplace's catalog and asks GitHub for each repo's
  * stars, creation date and files every few hours.
  */
 class ThemeCatalog(
@@ -69,7 +71,7 @@ class ThemeCatalog(
         private set
 
     private val cached get() = File(cacheDir, "theme-catalog.json")
-    private val images get() = File(cacheDir, "theme-catalog")
+    private val images get() = File(cacheDir, "theme-previews")
 
     suspend fun refresh() {
         if (loading) return
@@ -85,6 +87,7 @@ class ThemeCatalog(
                 writeAtomically(cached, json.toByteArray())
                 // Launchers before themes.json kept their own copy of omarchy.org/themes.
                 File(cacheDir, "theme-catalog.html").delete()
+                LauncherData.deleteTree(File(cacheDir, "theme-catalog"))
             }
         } catch (e: Exception) {
             Log.w(TAG, "refresh failed", e)
@@ -121,15 +124,20 @@ class ThemeCatalog(
             }.onFailure { Log.w(TAG, "no wallpaper $path for ${theme.title}", it) }.getOrNull()
         }
 
-    suspend fun image(theme: CatalogTheme): File? =
+    suspend fun thumb(theme: CatalogTheme): File? = screenshot(theme, theme.thumb)
+
+    suspend fun preview(theme: CatalogTheme): File? = screenshot(theme, theme.preview)
+
+    private suspend fun screenshot(
+        theme: CatalogTheme,
+        url: String,
+    ): File? =
         withContext(Dispatchers.IO) {
             runCatching {
-                val name = theme.image.substringAfterLast('/')
-                check(SAFE_FILE.matches(name)) { "odd image name $name" }
-                val file = File(images, name)
-                if (!file.isFile) writeAtomically(file, httpGet(theme.image))
+                val file = File(images, checkNotNull(screenshotFile(url)) { "odd screenshot $url" })
+                if (!file.isFile) writeAtomically(file, httpGet(url))
                 file
-            }.onFailure { Log.w(TAG, "no image for ${theme.title}", it) }.getOrNull()
+            }.onFailure { Log.w(TAG, "no screenshot for ${theme.title}", it) }.getOrNull()
         }
 
     private val details = HashMap<String, CatalogDetails>()
@@ -152,11 +160,19 @@ class ThemeCatalog(
         }
 
     companion object {
-        const val PAGE = "https://omarchy.org/themes/"
+        const val PAGE = "https://themes.omarchy.org/"
         private const val CATALOG = Market.BASE + "themes.json"
-        private const val SITE = "https://omarchy.org"
-        private val SAFE_FILE = Regex("^[A-Za-z0-9_-][A-Za-z0-9._-]*$")
+        private const val PREVIEWS = "https://cdn.themes.omarchy.org/v1/previews/"
+        private val SCREENSHOT = Regex("^[A-Za-z0-9_-][A-Za-z0-9._-]*/[0-9a-f]+/[0-9]+\\.webp$")
         private val COLORS_FILES = setOf("colors.toml", "alacritty.toml")
+
+        /** The cache's file name for a screenshot on the marketplace's CDN: theme, commit and width. Null for any other address. */
+        fun screenshotFile(url: String): String? =
+            url
+                .takeIf { it.startsWith(PREVIEWS) }
+                ?.removePrefix(PREVIEWS)
+                ?.takeIf { SCREENSHOT.matches(it) }
+                ?.replace('/', '-')
 
         /** themes.json, written by the widget store's tools/themes.py. */
         fun parse(json: String): List<CatalogTheme> {
@@ -168,8 +184,8 @@ class ThemeCatalog(
 
         private fun entry(o: JSONObject): CatalogTheme? {
             val repo = ThemeRepo.parse(o.getString("repo")) ?: return null
-            // Only omarchy.org's own screenshots.
-            val image = o.getString("image").takeIf { it.startsWith("$SITE/") } ?: return null
+            val thumb = o.getString("thumb").takeIf { screenshotFile(it) != null } ?: return null
+            val preview = o.getString("preview").takeIf { screenshotFile(it) != null } ?: return null
             // "bytes" says its files were read; without it, its wallpapers and colors file are unknown.
             val read = o.has("bytes")
             val wallpapers =
@@ -177,7 +193,8 @@ class ThemeCatalog(
             return CatalogTheme(
                 title = o.getString("title").trim(),
                 repo = repo,
-                image = image,
+                thumb = thumb,
+                preview = preview,
                 created = o.optString("created").takeIf { it.isNotEmpty() }?.let { runCatching { Instant.parse(it).toEpochMilli() }.getOrNull() },
                 stars = if (o.has("stars")) o.getLong("stars") else null,
                 wallpapers = if (read) wallpapers.orEmpty() else null,

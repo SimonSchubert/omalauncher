@@ -249,7 +249,7 @@ class ComputerLink(
     internal suspend fun devices(
         args: List<String>,
         following: DeviceSync,
-    ): PhoneBridge.Answer {
+    ): PhoneAnswer {
         fun find(word: String): Pair<Computer?, DeviceSync.Device?>? {
             val w = word.lowercase()
             computers.firstOrNull { it.id == word || it.id.startsWith(w) && w.length >= 4 || it.name.lowercase() == w }?.let { return it to null }
@@ -280,21 +280,21 @@ class ComputerLink(
                             ),
                         )
                     }
-                return PhoneBridge.Answer.Ok(Lst(here + there))
+                return PhoneAnswer.Ok(Lst(here + there))
             }
             "sync" -> {
-                val (computer, device) = find(args.getOrNull(1).orEmpty()) ?: return PhoneBridge.Answer.Error("no connected device '${args.getOrNull(1).orEmpty()}'; `omalauncher devices` lists them")
+                val (computer, device) = find(args.getOrNull(1).orEmpty()) ?: return PhoneAnswer.Error("no connected device '${args.getOrNull(1).orEmpty()}'; `omalauncher devices` lists them")
                 val widget = args.getOrNull(2) == "widget"
                 val name = if (widget) args.getOrNull(3).orEmpty().let { if (it.endsWith(".owl")) it else "$it.owl" } else ""
                 val on =
                     when (args.getOrNull(if (widget) 4 else 3)) {
                         "on" -> true
                         "off" -> false
-                        else -> return PhoneBridge.Answer.Usage("devices sync <device> theme|background on|off, or widget <name> on|off")
+                        else -> return PhoneAnswer.Usage("devices sync <device> theme|background on|off, or widget <name> on|off")
                     }
                 if (widget && !validName(name)) return badName(name)
                 val what = args.getOrNull(2)
-                if (!widget && what != "theme" && what != "background") return PhoneBridge.Answer.Usage("devices sync <device> theme|background on|off, or widget <name> on|off")
+                if (!widget && what != "theme" && what != "background") return PhoneAnswer.Usage("devices sync <device> theme|background on|off, or widget <name> on|off")
                 if (computer != null) {
                     when {
                         widget -> setSyncWidget(computer.id, name, on)
@@ -307,10 +307,10 @@ class ComputerLink(
                 return devices(emptyList(), following)
             }
             "disconnect" -> {
-                val (computer, device) = find(args.getOrNull(1).orEmpty()) ?: return PhoneBridge.Answer.Error("no connected device '${args.getOrNull(1).orEmpty()}'; `omalauncher devices` lists them")
+                val (computer, device) = find(args.getOrNull(1).orEmpty()) ?: return PhoneAnswer.Error("no connected device '${args.getOrNull(1).orEmpty()}'; `omalauncher devices` lists them")
                 computer?.let { unlink(it.id) }
                 device?.let { following.disconnect(it.id) }
-                return PhoneBridge.Answer.Ok(null)
+                return PhoneAnswer.Ok(null)
             }
             "connect" -> {
                 if (paused) return pausedAnswer()
@@ -320,9 +320,9 @@ class ComputerLink(
                         .putExtra("page", "Computers")
                         .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK),
                 )
-                return PhoneBridge.Answer.Ok(null)
+                return PhoneAnswer.Ok(null)
             }
-            else -> return PhoneBridge.Answer.Usage("devices [sync <device> …|disconnect <device>|connect]")
+            else -> return PhoneAnswer.Usage("devices [sync <device> …|disconnect <device>|connect]")
         }
     }
 
@@ -330,31 +330,31 @@ class ComputerLink(
     internal suspend fun handle(
         args: List<String>,
         following: DeviceSync,
-    ): PhoneBridge.Answer {
+    ): PhoneAnswer {
         if (paused) return pausedAnswer()
         val answer = request(args, following)
-        if (answer is PhoneBridge.Answer.Denied && args.getOrNull(0) != "watch") {
+        if (answer is PhoneAnswer.Denied && args.getOrNull(0) != "watch") {
             computers.firstOrNull { it.id == args.getOrNull(1) }?.let { note(it.name, "refused: ${args.getOrNull(0).orEmpty()}") }
         }
         return answer
     }
 
-    private fun pausedAnswer() = PhoneBridge.Answer.Denied("connected devices are paused on this device; its user resumes them in the settings, connected devices")
+    private fun pausedAnswer() = PhoneAnswer.Denied("connected devices are paused on this device; its user resumes them in the settings, connected devices")
 
     private suspend fun request(
         args: List<String>,
         following: DeviceSync,
-    ): PhoneBridge.Answer {
+    ): PhoneAnswer {
         val verb = args.getOrNull(0).orEmpty()
         val id = args.getOrNull(1)
         val from = followedId(id)
-        if (from != null && verb !in SELF_VERBS) return PhoneBridge.Answer.Usage("link: '$verb' isn't for self")
+        if (from != null && verb !in SELF_VERBS) return PhoneAnswer.Usage("link: '$verb' isn't for self")
         val computer =
             if (from != null) {
                 val name = following.devices.firstOrNull { it.id == from }?.name ?: "a device this one follows"
                 Computer(SELF, name, "", 0, null, syncTheme = true, syncBackground = true, widgets = withContext(Dispatchers.IO) { widgetsDir.list().orEmpty().filter(::validName) })
             } else {
-                computers.firstOrNull { it.id == id } ?: return PhoneBridge.Answer.Denied("this device isn't connected to it (anymore); connect it again")
+                computers.firstOrNull { it.id == id } ?: return PhoneAnswer.Denied("this device isn't connected to it (anymore); connect it again")
             }
         val rest = args.drop(2)
         return when (verb) {
@@ -363,13 +363,13 @@ class ComputerLink(
             "get" -> withContext(Dispatchers.IO) { get(computer.name, rest.getOrNull(0).orEmpty()) }
             "put" -> withContext(Dispatchers.IO) { put(computer.name, rest.getOrNull(0).orEmpty(), rest.getOrNull(1).orEmpty()) }
             "remove" -> withContext(Dispatchers.IO) { remove(computer.name, rest.getOrNull(0).orEmpty()) }
-            "themes" -> PhoneBridge.Answer.Ok(Lst(themes.choices.map { Obj(mapOf("name" to Str(it.name), "current" to bool(it.name == themes.picked))) }))
+            "themes" -> PhoneAnswer.Ok(Lst(themes.choices.map { Obj(mapOf("name" to Str(it.name), "current" to bool(it.name == themes.picked))) }))
             "theme" -> if (!computer.syncTheme) themeSyncOff() else theme(computer.name, rest.getOrNull(0).orEmpty(), rest.getOrNull(1))
             "watch" ->
                 if (!computer.syncTheme && !computer.syncBackground) {
                     themeSyncOff()
                 } else {
-                    PhoneBridge.Answer.Ok(Obj(mapOf("theme" to bool(computer.syncTheme), "background" to bool(computer.syncBackground))))
+                    PhoneAnswer.Ok(Obj(mapOf("theme" to bool(computer.syncTheme), "background" to bool(computer.syncBackground))))
                 }
             "sync" -> sync(computer, rest)
             "synced" -> withContext(Dispatchers.IO) { synced(computer) }
@@ -377,23 +377,23 @@ class ComputerLink(
                 when (rest.getOrNull(0)) {
                     "get" -> withContext(Dispatchers.IO) { stateGet(computer, rest.getOrNull(1).orEmpty()) }
                     "put" -> statePut(computer, rest.getOrNull(1).orEmpty(), rest.getOrNull(2).orEmpty())
-                    else -> PhoneBridge.Answer.Usage("state: get <name> | put <name>")
+                    else -> PhoneAnswer.Usage("state: get <name> | put <name>")
                 }
             "background" -> if (!computer.syncBackground) backgroundSyncOff() else background(computer.name, rest.getOrNull(0).orEmpty(), rest.getOrNull(1).orEmpty())
             "bgput" -> withContext(Dispatchers.IO) { bgput(computer, rest.getOrNull(0).orEmpty(), rest.getOrNull(1).orEmpty(), rest.getOrNull(2).orEmpty()) }
             "bgget" -> if (!computer.syncBackground) backgroundSyncOff() else withContext(Dispatchers.IO) { bgget(computer.name, rest.getOrNull(0).orEmpty()) }
-            else -> PhoneBridge.Answer.Usage("link: unknown request '$verb'")
+            else -> PhoneAnswer.Usage("link: unknown request '$verb'")
         }
     }
 
-    private suspend fun hello(computer: Computer): PhoneBridge.Answer {
-        val hostKey = withContext(Dispatchers.IO) { hostKey() } ?: return PhoneBridge.Answer.Error("no host key yet")
+    private suspend fun hello(computer: Computer): PhoneAnswer {
+        val hostKey = withContext(Dispatchers.IO) { hostKey() } ?: return PhoneAnswer.Error("no host key yet")
         // Only while the code could still be scanned: the device that showed it has given up on it by then.
         val proof = computer.secret?.takeIf { inviteOpen(computer.added, System.currentTimeMillis()) }?.let { proof(it, hostKey) }
         // Once: the computer has checked the phone and keeps its host key from now on. Too late, the secret goes too.
         if (computer.secret != null) save(computers.map { if (it.id == computer.id) it.copy(secret = null) else it })
         if (proof != null) note(computer.name, "connected")
-        return PhoneBridge.Answer.Ok(
+        return PhoneAnswer.Ok(
             Obj(
                 mapOf(
                     "phone" to Str(phoneName()),
@@ -405,9 +405,9 @@ class ComputerLink(
         )
     }
 
-    private fun widgets(): PhoneBridge.Answer {
+    private fun widgets(): PhoneAnswer {
         val files = widgetsDir.listFiles { f -> f.isFile && validName(f.name) }.orEmpty().sortedBy { it.name }
-        return PhoneBridge.Answer.Ok(
+        return PhoneAnswer.Ok(
             Lst(
                 files.map {
                     Obj(
@@ -426,31 +426,31 @@ class ComputerLink(
     private fun get(
         who: String,
         name: String,
-    ): PhoneBridge.Answer {
+    ): PhoneAnswer {
         if (!validName(name)) return badName(name)
         val f = File(widgetsDir, name)
-        if (!f.isFile) return PhoneBridge.Answer.Error("no widget $name there")
+        if (!f.isFile) return PhoneAnswer.Error("no widget $name there")
         note(who, "read $name")
-        return PhoneBridge.Answer.Ok(Obj(mapOf("name" to Str(name), "text" to Str(f.readText()))))
+        return PhoneAnswer.Ok(Obj(mapOf("name" to Str(name), "text" to Str(f.readText()))))
     }
 
     private fun put(
         who: String,
         name: String,
         path: String,
-    ): PhoneBridge.Answer {
-        val sent = proot.guestFile(path)?.takeIf { it.isFile && path.startsWith("/tmp/") } ?: return PhoneBridge.Answer.Usage("put: no file $path")
+    ): PhoneAnswer {
+        val sent = proot.guestFile(path)?.takeIf { it.isFile && path.startsWith("/tmp/") } ?: return PhoneAnswer.Usage("put: no file $path")
         try {
             if (!validName(name)) return badName(name)
-            if (sent.length() > MAX_BYTES) return PhoneBridge.Answer.Usage("put: a widget is at most ${MAX_BYTES / 1024} KB")
+            if (sent.length() > MAX_BYTES) return PhoneAnswer.Usage("put: a widget is at most ${MAX_BYTES / 1024} KB")
             val bytes = sent.readBytes()
-            if (!isText(bytes)) return PhoneBridge.Answer.Usage("put: $name isn't UTF-8 text")
+            if (!isText(bytes)) return PhoneAnswer.Usage("put: $name isn't UTF-8 text")
             val target = File(widgetsDir, name)
             val created = !target.exists()
             widgetsDir.mkdirs()
             writeAtomically(target, bytes)
             note(who, (if (created) "added " else "changed ") + name)
-            return PhoneBridge.Answer.Ok(Obj(mapOf("name" to Str(name), "sha256" to Str(sha256Hex(bytes)), "created" to bool(created))))
+            return PhoneAnswer.Ok(Obj(mapOf("name" to Str(name), "sha256" to Str(sha256Hex(bytes)), "created" to bool(created))))
         } finally {
             sent.delete()
         }
@@ -459,47 +459,47 @@ class ComputerLink(
     private fun remove(
         who: String,
         name: String,
-    ): PhoneBridge.Answer {
+    ): PhoneAnswer {
         if (!validName(name)) return badName(name)
         val f = File(widgetsDir, name)
-        if (!f.isFile) return PhoneBridge.Answer.Error("no widget $name there")
+        if (!f.isFile) return PhoneAnswer.Error("no widget $name there")
         f.delete()
         note(who, "removed $name")
-        return PhoneBridge.Answer.Ok(null)
+        return PhoneAnswer.Ok(null)
     }
 
     private suspend fun theme(
         who: String,
         name: String,
         source: String?,
-    ): PhoneBridge.Answer {
-        if (name == themes.picked) return PhoneBridge.Answer.Ok(null)
+    ): PhoneAnswer {
+        if (name == themes.picked) return PhoneAnswer.Ok(null)
         val repo = source?.trim()?.takeIf { SOURCE.matches(it) }?.let(ThemeRepo::parse)?.takeIf { it.themeName == name }
         if (themes.choices.none { it.name == name } && repo != null) {
             note(who, "installed theme $name from ${repo.url}")
             themes.install(repo.url)
-            return if (themes.picked == name) PhoneBridge.Answer.Ok(null) else PhoneBridge.Answer.Error("couldn't install theme '$name' from ${repo.url}")
+            return if (themes.picked == name) PhoneAnswer.Ok(null) else PhoneAnswer.Error("couldn't install theme '$name' from ${repo.url}")
         }
-        val theme = themes.choices.firstOrNull { it.name == name } ?: return PhoneBridge.Answer.Error("no theme '$name' there; `themes` lists them")
+        val theme = themes.choices.firstOrNull { it.name == name } ?: return PhoneAnswer.Error("no theme '$name' there; `themes` lists them")
         themes.pick(theme)
         note(who, "switched the theme to $name")
         scope.launch { if (themes.complete) themes.applyPicked() else themes.fetchPicked() }
-        return PhoneBridge.Answer.Ok(null)
+        return PhoneAnswer.Ok(null)
     }
 
     private suspend fun background(
         who: String,
         theme: String,
         name: String,
-    ): PhoneBridge.Answer {
-        if (!validImage(name)) return PhoneBridge.Answer.Usage("background: '$name' isn't an image's file name")
+    ): PhoneAnswer {
+        if (!validImage(name)) return PhoneAnswer.Usage("background: '$name' isn't an image's file name")
         val current = themes.current
-        if (current == null || current.name != theme || themes.picked != theme) return PhoneBridge.Answer.Ok(null)
-        if (themes.background?.name == name) return PhoneBridge.Answer.Ok(null)
-        val file = withContext(Dispatchers.IO) { current.backgroundNamed(name) } ?: return PhoneBridge.Answer.Error("missing: no background $name for $theme")
+        if (current == null || current.name != theme || themes.picked != theme) return PhoneAnswer.Ok(null)
+        if (themes.background?.name == name) return PhoneAnswer.Ok(null)
+        val file = withContext(Dispatchers.IO) { current.backgroundNamed(name) } ?: return PhoneAnswer.Error("missing: no background $name for $theme")
         themes.setBackground(file)
         note(who, "set the background to $name")
-        return PhoneBridge.Answer.Ok(null)
+        return PhoneAnswer.Ok(null)
     }
 
     private suspend fun bgput(
@@ -507,16 +507,16 @@ class ComputerLink(
         theme: String,
         name: String,
         path: String,
-    ): PhoneBridge.Answer {
-        val sent = proot.guestFile(path)?.takeIf { it.isFile && path.startsWith("/tmp/") } ?: return PhoneBridge.Answer.Usage("bgput: no file $path")
+    ): PhoneAnswer {
+        val sent = proot.guestFile(path)?.takeIf { it.isFile && path.startsWith("/tmp/") } ?: return PhoneAnswer.Usage("bgput: no file $path")
         try {
             if (!computer.syncBackground) return backgroundSyncOff()
-            if (!validImage(name)) return PhoneBridge.Answer.Usage("bgput: '$name' isn't an image's file name")
-            if (!THEME_NAME.matches(theme)) return PhoneBridge.Answer.Usage("bgput: '$theme' isn't a theme's name")
-            if (sent.length() > MAX_IMAGE_BYTES) return PhoneBridge.Answer.Usage("bgput: an image is at most ${MAX_IMAGE_BYTES shr 20} MB")
+            if (!validImage(name)) return PhoneAnswer.Usage("bgput: '$name' isn't an image's file name")
+            if (!THEME_NAME.matches(theme)) return PhoneAnswer.Usage("bgput: '$theme' isn't a theme's name")
+            if (sent.length() > MAX_IMAGE_BYTES) return PhoneAnswer.Usage("bgput: an image is at most ${MAX_IMAGE_BYTES shr 20} MB")
             val opts = android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds = true }
             android.graphics.BitmapFactory.decodeFile(sent.path, opts)
-            if (opts.outWidth <= 0 || opts.outHeight <= 0) return PhoneBridge.Answer.Usage("bgput: $name isn't an image it can show")
+            if (opts.outWidth <= 0 || opts.outHeight <= 0) return PhoneAnswer.Usage("bgput: $name isn't an image it can show")
             val dir = File(dev.omalauncher.storage.LauncherData.userBackgroundsDir(context), theme)
             dir.mkdirs()
             writeAtomically(File(dir, name), sent.readBytes())
@@ -530,21 +530,21 @@ class ComputerLink(
     private fun bgget(
         who: String,
         name: String,
-    ): PhoneBridge.Answer {
-        if (!validImage(name)) return PhoneBridge.Answer.Usage("bgget: '$name' isn't an image's file name")
-        val file = themes.current?.backgrounds()?.firstOrNull { it.name == name } ?: return PhoneBridge.Answer.Error("no background $name")
-        if (file.length() > MAX_IMAGE_BYTES) return PhoneBridge.Answer.Error("$name is over ${MAX_IMAGE_BYTES shr 20} MB")
+    ): PhoneAnswer {
+        if (!validImage(name)) return PhoneAnswer.Usage("bgget: '$name' isn't an image's file name")
+        val file = themes.current?.backgrounds()?.firstOrNull { it.name == name } ?: return PhoneAnswer.Error("no background $name")
+        if (file.length() > MAX_IMAGE_BYTES) return PhoneAnswer.Error("$name is over ${MAX_IMAGE_BYTES shr 20} MB")
         val out = File(proot.tmpDir, "omalauncher-bg-${randomHex(6)}")
         file.copyTo(out)
         note(who, "read the background $name")
-        return PhoneBridge.Answer.Ok(Obj(mapOf("path" to Str("/tmp/" + out.name))))
+        return PhoneAnswer.Ok(Obj(mapOf("path" to Str("/tmp/" + out.name))))
     }
 
     private fun sync(
         computer: Computer,
         args: List<String>,
-    ): PhoneBridge.Answer {
-        val usage = PhoneBridge.Answer.Usage("sync: theme|background on|off, or widget <name> on|off")
+    ): PhoneAnswer {
+        val usage = PhoneAnswer.Usage("sync: theme|background on|off, or widget <name> on|off")
         if (args.isNotEmpty()) {
             val widget = args[0] == "widget"
             val on =
@@ -562,14 +562,14 @@ class ComputerLink(
             note(computer.name, "set sync: ${args.joinToString(" ")}")
         }
         val now = computers.firstOrNull { it.id == computer.id } ?: computer
-        return PhoneBridge.Answer.Ok(
+        return PhoneAnswer.Ok(
             Obj(mapOf("theme" to bool(now.syncTheme), "background" to bool(now.syncBackground), "widgets" to Lst(now.widgets.map(::Str)))),
         )
     }
 
     /** The widgets synced with [computer]: {name, sha256 ("" without a file), modified, savedAt (0 without values)}. */
-    private fun synced(computer: Computer): PhoneBridge.Answer =
-        PhoneBridge.Answer.Ok(
+    private fun synced(computer: Computer): PhoneAnswer =
+        PhoneAnswer.Ok(
             Lst(
                 computer.widgets.map { n ->
                     val f = File(widgetsDir, n)
@@ -592,52 +592,52 @@ class ComputerLink(
     private fun stateGet(
         computer: Computer,
         name: String,
-    ): PhoneBridge.Answer {
+    ): PhoneAnswer {
         if (name !in computer.widgets) return notSynced(name)
         val saved = runCatching { Json.parse(engine.persistedFile(name).readText()) as Obj }.getOrNull()
-        return PhoneBridge.Answer.Ok(Obj(mapOf("savedAt" to (saved?.fields?.get("savedAt") ?: Num(0.0)), "values" to (saved?.fields?.get("values") ?: Obj(emptyMap())))))
+        return PhoneAnswer.Ok(Obj(mapOf("savedAt" to (saved?.fields?.get("savedAt") ?: Num(0.0)), "values" to (saved?.fields?.get("values") ?: Obj(emptyMap())))))
     }
 
     private suspend fun statePut(
         computer: Computer,
         name: String,
         path: String,
-    ): PhoneBridge.Answer {
-        val sent = proot.guestFile(path)?.takeIf { it.isFile && path.startsWith("/tmp/") } ?: return PhoneBridge.Answer.Usage("state put: no file $path")
+    ): PhoneAnswer {
+        val sent = proot.guestFile(path)?.takeIf { it.isFile && path.startsWith("/tmp/") } ?: return PhoneAnswer.Usage("state put: no file $path")
         val text =
             try {
                 if (name !in computer.widgets) return notSynced(name)
-                if (sent.length() > MAX_BYTES) return PhoneBridge.Answer.Usage("state put: at most ${MAX_BYTES / 1024} KB")
+                if (sent.length() > MAX_BYTES) return PhoneAnswer.Usage("state put: at most ${MAX_BYTES / 1024} KB")
                 withContext(Dispatchers.IO) { sent.readText() }
             } finally {
                 withContext(Dispatchers.IO) { sent.delete() }
             }
-        val put = runCatching { Json.parse(text) as Obj }.getOrNull() ?: return PhoneBridge.Answer.Usage("state put: {savedAt, values} as JSON")
-        val values = put.fields["values"] as? Obj ?: return PhoneBridge.Answer.Usage("state put: no values")
+        val put = runCatching { Json.parse(text) as Obj }.getOrNull() ?: return PhoneAnswer.Usage("state put: {savedAt, values} as JSON")
+        val values = put.fields["values"] as? Obj ?: return PhoneAnswer.Usage("state put: no values")
         // Never later than now: a time ahead of this phone's clock would win over every save made here until then.
-        val at = ((put.fields["savedAt"] as? Num)?.v ?: return PhoneBridge.Answer.Usage("state put: no savedAt")).coerceAtMost(System.currentTimeMillis() / 1000.0)
+        val at = ((put.fields["savedAt"] as? Num)?.v ?: return PhoneAnswer.Usage("state put: no savedAt")).coerceAtMost(System.currentTimeMillis() / 1000.0)
         val file = engine.persistedFile(name)
         val kept = withContext(Dispatchers.IO) { runCatching { Json.parse(file.readText()) as Obj }.getOrNull() }
         val keptAt = (kept?.fields?.get("savedAt") as? Num)?.v ?: 0.0
         // The same values are no change (each side writing back what it took would go on forever); older ones lose.
-        if (kept?.fields?.get("values") == values || at <= keptAt) return PhoneBridge.Answer.Ok(Obj(mapOf("taken" to bool(false))))
-        val out = "{\"v\":1,\"savedAt\":${at.toLong()},\"values\":" + (Json.write(values) ?: return PhoneBridge.Answer.Usage("state put: values")) + "}"
+        if (kept?.fields?.get("values") == values || at <= keptAt) return PhoneAnswer.Ok(Obj(mapOf("taken" to bool(false))))
+        val out = "{\"v\":1,\"savedAt\":${at.toLong()},\"values\":" + (Json.write(values) ?: return PhoneAnswer.Usage("state put: values")) + "}"
         withContext(Dispatchers.IO) {
             file.parentFile?.mkdirs()
             writeAtomically(file, out.toByteArray())
         }
         engine.reloadPersisted(name)
         note(computer.name, "changed the values of $name")
-        return PhoneBridge.Answer.Ok(Obj(mapOf("taken" to bool(true))))
+        return PhoneAnswer.Ok(Obj(mapOf("taken" to bool(true))))
     }
 
-    private fun notSynced(name: String) = PhoneBridge.Answer.Denied("$name isn't synced with this device")
+    private fun notSynced(name: String) = PhoneAnswer.Denied("$name isn't synced with this device")
 
-    private fun backgroundSyncOff() = PhoneBridge.Answer.Denied("background sync is off for this device; turn it on in the settings there, connected devices")
+    private fun backgroundSyncOff() = PhoneAnswer.Denied("background sync is off for this device; turn it on in the settings there, connected devices")
 
-    private fun themeSyncOff() = PhoneBridge.Answer.Denied("theme sync is off for this device; turn it on in the settings there, connected devices")
+    private fun themeSyncOff() = PhoneAnswer.Denied("theme sync is off for this device; turn it on in the settings there, connected devices")
 
-    private fun badName(name: String) = PhoneBridge.Answer.Usage("'$name' isn't a widget's file name (name.owl: letters, digits, . _ -)")
+    private fun badName(name: String) = PhoneAnswer.Usage("'$name' isn't a widget's file name (name.owl: letters, digits, . _ -)")
 
     private var process: Process? = null
     private var supervisor: Thread? = null

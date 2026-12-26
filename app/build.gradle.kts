@@ -7,36 +7,31 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
-val uploadKey = rootProject.file("keystore.properties").takeIf { it.exists() }
-    ?.let { f -> Properties().apply { f.inputStream().use(::load) } }
-
-// The NDK proot is built with (scripts/fetch-proot.sh); wlbridge uses the same one.
-val prootNdk = rootProject.file("scripts/fetch-proot.sh").readLines().first { it.startsWith("NDK_VERSION=") }.substringAfter('=')
-
+val prootScript = rootProject.file("scripts/fetch-proot.sh")
+val ghosttyScript = rootProject.file("scripts/fetch-ghostty-vt.sh")
+val sherpaScript = rootProject.file("scripts/fetch-sherpa.sh")
 val sherpaAar = file("libs/sherpa-onnx.aar")
+val uploadKey =
+    rootProject.file("keystore.properties").takeIf { it.exists() }
+        ?.let { f -> Properties().apply { f.inputStream().use(::load) } }
 
 android {
     namespace = "dev.omalauncher"
     compileSdk {
         version = release(37) { minorApiLevel = 2 }
     }
-    ndkVersion = prootNdk
+    ndkVersion = shellValue(prootScript, "NDK_VERSION")
 
     defaultConfig {
         applicationId = "dev.omalauncher"
+        versionCode = 62
+        versionName = "2.3.0"
         minSdk = 29
         targetSdk = 37
-        versionCode = 61
-        versionName = "2.2.0"
         ndk { abiFilters += "arm64-v8a" }
     }
 
     buildFeatures { buildConfig = true }
-
-    dependenciesInfo {
-        includeInApk = false
-        includeInBundle = false
-    }
 
     // Play's in-app updates library is closed source; F-Droid builds the foss flavor, without it.
     flavorDimensions += "store"
@@ -52,9 +47,14 @@ android {
         cmake { path = file("src/main/cpp/CMakeLists.txt") }
     }
 
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
+    }
+
     packaging {
         jniLibs {
-            // Extract .so files to nativeLibraryDir: proot is exec'd from there.
+            // Android extracts libraries to nativeLibraryDir only this way, and proot is exec'd from there.
             useLegacyPackaging = true
             keepDebugSymbols += listOf("**/libproot.so", "**/libproot-loader.so")
         }
@@ -63,7 +63,7 @@ android {
     // Play's language splits would carry only the phone's language; settings can pick another (AppLanguage).
     bundle { language { enableSplit = false } }
 
-    // android.util.Log and friends are no-ops in JVM tests instead of throwing.
+    // Android's Log and friends are no-ops in JVM tests instead of throwing.
     testOptions { unitTests.isReturnDefaultValues = true }
 
     signingConfigs {
@@ -78,20 +78,21 @@ android {
     }
 
     buildTypes {
-        // en-XA and ar-XB: text that stays plain English or left-to-right there isn't in res/ yet.
-        debug { isPseudoLocalesEnabled = true }
         release {
             isMinifyEnabled = true
-            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-sherpa.pro", "proguard-reproducible.pro")
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             signingConfig = signingConfigs.getByName(if (uploadKey != null) "release" else "debug")
         }
+        // en-XA and ar-XB: text that stays plain English or left-to-right there isn't in res/ yet.
+        debug { isPseudoLocalesEnabled = true }
     }
 }
 
+composeCompiler { stabilityConfigurationFiles.add(layout.projectDirectory.file("compose-stability.conf")) }
+
 tasks.withType<Test>().configureEach {
-    inputs.dir("src/main/assets/widgets")
-    inputs.dir("src/main/cpp")
-    inputs.dir("src/main/assets")
+    inputs.dir("src/main")
+    inputs.dir("src/foss")
     inputs.dir(rootProject.file("owl/src"))
     inputs.dir(rootProject.file("scripts"))
     inputs.dir(rootProject.file("patches"))
@@ -99,51 +100,53 @@ tasks.withType<Test>().configureEach {
     inputs.files(rootProject.fileTree("store") { include("**/*.py") })
 }
 
-tasks.matching { it.name.matches(Regex("pre\\w*ReleaseBuild")) }.configureEach {
-    val proot = file("src/main/jniLibs/arm64-v8a/libproot.so")
-    doFirst { check(proot.exists()) { "$proot is missing; run scripts/fetch-proot.sh" } }
-}
-
-// Gitignored libraries don't follow a pull. CI lints a debug build without any.
 tasks.matching { it.name.matches(Regex("pre\\w*(Debug|Release)Build")) }.configureEach {
-    val libs = file("src/main/jniLibs/arm64-v8a")
+    val release = name.endsWith("ReleaseBuild")
     val root = rootProject.projectDir
-    val sources = listOf(rootProject.file("scripts/fetch-proot.sh")) +
-        rootProject.fileTree("patches/proot").files.filter { !it.name.startsWith(".") }.sortedBy { it.relativeTo(root).invariantSeparatorsPath }
-    inputs.files(sources)
-    doFirst {
-        if (!File(libs, "libproot.so").exists()) return@doFirst
-        val digest = MessageDigest.getInstance("SHA-256")
-        sources.forEach { digest.update(it.readBytes()) }
-        val now = digest.digest().joinToString("") { "%02x".format(it) }
-        val built = File(libs, ".source").takeIf { it.isFile }?.readText()?.trim()
-        check(built == now) { "$libs was built from an older patches/proot or scripts/fetch-proot.sh; run scripts/fetch-proot.sh" }
-        val pinned = sources.first().readLines().first { it.startsWith("PROOT=") }.substringAfter('=')
-        val binary = File(libs, "libproot.so").readBytes().toString(Charsets.ISO_8859_1)
-        check("\u0000$pinned\u0000" in binary) { "$libs/libproot.so is not proot $pinned; run scripts/fetch-proot.sh" }
-    }
-}
-
-tasks.matching { it.name.matches(Regex("pre\\w*(Debug|Release)Build")) }.configureEach {
-    val vt = file("src/main/cpp/ghostty-vt")
-    val script = rootProject.file("scripts/fetch-ghostty-vt.sh")
-    inputs.file(script)
-    doFirst {
-        val built = File(vt, ".source").takeIf { it.isFile }?.readText()?.trim() ?: return@doFirst
-        val now = MessageDigest.getInstance("SHA-256").digest(script.readBytes()).joinToString("") { "%02x".format(it) }
-        check(built == now) { "$vt was built by an older scripts/fetch-ghostty-vt.sh; run it again" }
-    }
-}
-
-tasks.matching { it.name.matches(Regex("pre\\w*(Debug|Release)Build")) }.configureEach {
-    val script = rootProject.file("scripts/fetch-sherpa.sh")
+    val libs = file("src/main/jniLibs/arm64-v8a")
+    val ghostty = file("src/main/cpp/ghostty-vt")
     val aar = sherpaAar
-    val source = File(aar.path + ".source")
-    inputs.file(script)
-    doFirst {
+    val scripts = listOf(prootScript, ghosttyScript, sherpaScript)
+    val prootSources =
+        listOf(prootScript) + fileTree(rootProject.file("patches/proot")).files.filter { !it.name.startsWith(".") }.sortedBy { it.relativeTo(root).invariantSeparatorsPath }
+    inputs.files(scripts + prootSources)
+    doFirst { NativeLibraries.check(release, libs, prootSources, ghostty, scripts[1], aar, scripts[2]) }
+}
+
+fun shellValue(
+    script: File,
+    name: String,
+) = script.readLines().first { it.startsWith("$name=") }.substringAfter('=')
+
+object NativeLibraries {
+    fun check(
+        release: Boolean,
+        libs: File,
+        prootSources: List<File>,
+        ghostty: File,
+        ghosttyScript: File,
+        aar: File,
+        sherpaScript: File,
+    ) {
+        val proot = File(libs, "libproot.so")
+        check(proot.exists() || !release) { "$proot is missing; run scripts/fetch-proot.sh" }
+        if (proot.exists()) {
+            check(stamp(File(libs, ".source")) == sha256(prootSources)) { "$libs was built from an older patches/proot or script; run scripts/fetch-proot.sh" }
+            val pinned = prootSources.first().readLines().first { it.startsWith("PROOT=") }.substringAfter('=')
+            check("\u0000$pinned\u0000" in proot.readBytes().toString(Charsets.ISO_8859_1)) { "$proot is not proot $pinned; run scripts/fetch-proot.sh" }
+        }
+        val built = stamp(File(ghostty, ".source"))
+        check(built == null || built == sha256(listOf(ghosttyScript))) { "$ghostty was built by an older script; run scripts/fetch-ghostty-vt.sh" }
         check(aar.isFile) { "$aar is missing; run scripts/fetch-sherpa.sh" }
-        val now = MessageDigest.getInstance("SHA-256").digest(script.readBytes()).joinToString("") { "%02x".format(it) }
-        check(source.takeIf { it.isFile }?.readText()?.trim() == now) { "$aar was built by an older scripts/fetch-sherpa.sh; run it again" }
+        check(stamp(File(aar.path + ".source")) == sha256(listOf(sherpaScript))) { "$aar was built by an older script; run scripts/fetch-sherpa.sh" }
+    }
+
+    private fun stamp(file: File) = file.takeIf { it.isFile }?.readText()?.trim()
+
+    private fun sha256(files: List<File>): String {
+        val digest = MessageDigest.getInstance("SHA-256")
+        files.forEach { digest.update(it.readBytes()) }
+        return digest.digest().joinToString("") { "%02x".format(it) }
     }
 }
 
@@ -190,11 +193,8 @@ androidComponents {
     }
 }
 
-composeCompiler {
-    stabilityConfigurationFiles.add(rootProject.layout.projectDirectory.file("app/compose-stability.conf"))
-}
-
 dependencies {
+    implementation(project(":owl"))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.navigationevent)
     implementation(libs.compose.runtime)
@@ -202,13 +202,13 @@ dependencies {
     implementation(libs.compose.ui)
     implementation(libs.commons.compress)
     implementation(libs.androidsvg)
-    implementation(libs.zxing.core)
-    implementation(project(":owl"))
     implementation(files(sherpaAar))
+    implementation(libs.zxing.core)
     "playImplementation"(libs.play.app.update)
     // Play's library brings fragment 1.0.0, too old for registerForActivityResult.
     "playImplementation"(libs.androidx.fragment)
+
     testImplementation(libs.junit)
-    // android.jar only has stubs of org.json.
+    // Android's android.jar only has stubs of org.json.
     testImplementation(libs.org.json)
 }

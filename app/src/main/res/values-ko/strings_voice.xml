@@ -173,4 +173,8 @@
     <string name="voice_screen_off">에이전트가 화면을 볼 수 없습니다</string>
     <string name="voice_screen_why">Android에서 에이전트가 화면을 보려면 접근성 서비스가 필요합니다. 열리는 목록에서 Omalauncher의 서비스를 사용 설정하세요. 그러면 에이전트가 화면을 읽고, 허용한 앱에서만 탭하고 입력합니다. 두 번 탭하면 같은 서비스가 화면을 잠급니다</string>
     <string name="voice_message_waits">이 작업이 끝나면 메시지가 %1$s에게 전달됩니다</string>
+    <string name="voice_assistant">휴대전화 어시스턴트</string>
+    <string name="voice_assistant_on">전원 버튼을 길게 누르거나 아래쪽 모서리에서 스와이프하면 어떤 앱 위에서든 말할 수 있습니다</string>
+    <string name="voice_assistant_off">디지털 어시스턴트 앱으로 %1$s 앱을 선택하세요. 그러면 전원 버튼을 길게 누르거나 아래쪽 모서리에서 스와이프해 어떤 앱 위에서든 말할 수 있습니다</string>
+    <string name="voice_assistant_texts">Android는 어시스턴트에 문자 메시지와 통화 기록 권한도 줍니다. 허용하기 전까지 위젯은 이를 사용할 수 없습니다</string>
 </resources>

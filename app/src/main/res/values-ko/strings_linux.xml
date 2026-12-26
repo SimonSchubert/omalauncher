@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Linux setup, updates and the session (linux/, ui/Setup.kt, ui/LinuxScreen.kt, LinuxService.kt), the packages
      screen (packages_), the licenses screen (licenses_), and the share activity (ShareInActivity). -->
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <!-- The phases of a fresh install, as the setup screen lists them. -->
     <string name="linux_stage_download">Arch Linux 다운로드</string>
     <string name="linux_stage_extract">시스템 압축 해제</string>
@@ -212,8 +212,8 @@
 
     <!-- Settings › licenses. -->
     <string name="licenses_title">라이선스</string>
-    <!-- %1$s: the app's version. -->
-    <string name="licenses_header">Omalauncher %1$s · © 2026 Simon Schubert\n\n아래의 오픈소스 소프트웨어가 포함되어 있습니다.</string>
+    <!-- %1$s: the app, Omalauncher, %2$s: its version. -->
+    <string name="licenses_header">%1$s %2$s · © 2026 Simon Schubert\n\n아래의 오픈소스 소프트웨어가 포함되어 있습니다.</string>
     <string name="licenses_website">웹사이트</string>
     <string name="licenses_source">소스 코드</string>
     <!-- What each open source component does in the app, after its license. -->
@@ -285,4 +285,26 @@
     <string name="packages_missing">미설치(%1$d)</string>
     <string name="packages_missing_about">가져온 목록에 있거나 위젯에 필요한 패키지입니다.</string>
     <string name="packages_missing_forget">목록 지우기</string>
+
+    <!-- %1$s is what the running update does, like "upgrading packages". -->
+    <string name="settings_system_updating">시스템 업데이트 중: %1$s…</string>
+    <string name="settings_system_update_failed">시스템 업데이트가 완료되지 않았습니다</string>
+    <string name="settings_retry">다시 시도</string>
+    <string name="settings_system_updates">시스템 업데이트</string>
+    <!-- %1$s: the app, Omalauncher, %2$s: its version, %3$s: the newer one on GitHub. -->
+    <string name="settings_app_update_github">%1$s %2$s → GitHub의 %3$s</string>
+    <string name="settings_check">확인</string>
+    <string name="settings_update">업데이트</string>
+    <string name="settings_updating">업데이트 중…</string>
+    <string name="settings_checking">확인 중…</string>
+    <string name="settings_not_checked">아직 확인하지 않음</string>
+    <!-- %1$s is how long ago, like "5m ago". -->
+    <string name="settings_up_to_date">최신 상태 · %1$s 확인함</string>
+    <!-- Below a list cut short: how many lines are left out. -->
+    <string name="settings_more_lines" tools:ignore="PluralsCandidate">외 %1$d줄</string>
+    <string name="settings_just_now">방금</string>
+    <string name="settings_minutes_ago">%1$d분 전</string>
+    <string name="settings_hours_ago">%1$d시간 전</string>
+    <string name="settings_days_ago">%1$d일 전</string>
+    <string name="licenses_use_speech">음성 모델 실행</string>
 </resources>

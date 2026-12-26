@@ -215,8 +215,8 @@
 
     <!-- Settings › licenses. -->
     <string name="licenses_title">پروانه‌ها</string>
-    <!-- %1$s: the app's version. -->
-    <string name="licenses_header">\u200fOmalauncher ⁨%1$s⁩ · © 2026 Simon Schubert\n\nاین برنامه نرم‌افزارهای متن‌باز زیر را در خود دارد.</string>
+    <!-- %1$s: the app, Omalauncher, %2$s: its version. -->
+    <string name="licenses_header">\u200f%1$s ⁨%2$s⁩ · © 2026 Simon Schubert\n\nاین برنامه نرم‌افزارهای متن‌باز زیر را در خود دارد.</string>
     <string name="licenses_website">وب‌سایت</string>
     <string name="licenses_source">کد منبع</string>
     <!-- What each open source component does in the app, after its license. -->
@@ -290,4 +290,26 @@
     <string name="packages_missing">نصب‌نشده (%1$d)</string>
     <string name="packages_missing_about">از درون‌ریزی شما یا مورد نیاز ابزارک‌هایتان.</string>
     <string name="packages_missing_forget">فراموش کردن فهرست</string>
+
+    <!-- %1$s is what the running update does, like "upgrading packages". -->
+    <string name="settings_system_updating">به‌روزرسانی سیستم: ⁨%1$s⁩…</string>
+    <string name="settings_system_update_failed">یک به‌روزرسانی سیستم کامل نشد</string>
+    <string name="settings_retry">تلاش دوباره</string>
+    <string name="settings_system_updates">به‌روزرسانی‌های سیستم</string>
+    <!-- %1$s: the app, Omalauncher, %2$s: its version, %3$s: the newer one on GitHub. -->
+    <string name="settings_app_update_github">در GitHub: ⁨%1$s %2$s → %3$s⁩</string>
+    <string name="settings_check">بررسی</string>
+    <string name="settings_update">به‌روزرسانی</string>
+    <string name="settings_updating">در حال به‌روزرسانی…</string>
+    <string name="settings_checking">در حال بررسی…</string>
+    <string name="settings_not_checked">هنوز بررسی نشده</string>
+    <!-- %1$s is how long ago, like "5m ago". -->
+    <string name="settings_up_to_date">به‌روز است · آخرین بررسی: %1$s</string>
+    <!-- Below a list cut short: how many lines are left out. -->
+    <string name="settings_more_lines">%1$d مورد دیگر</string>
+    <string name="settings_just_now">همین حالا</string>
+    <string name="settings_minutes_ago">%1$d دقیقه پیش</string>
+    <string name="settings_hours_ago">%1$d ساعت پیش</string>
+    <string name="settings_days_ago">%1$d روز پیش</string>
+    <string name="licenses_use_speech">مدل‌های گفتار را اجرا می‌کند</string>
 </resources>

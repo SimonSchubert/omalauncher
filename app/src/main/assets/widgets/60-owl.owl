@@ -133,6 +133,36 @@ widget "owl" {
       music: "muziek"; minutes: n => "${n} min"; hours: n => "${n} u"
       day: d => "dag ${d}"; tiredShort: b => "moe · ${b}%"; tired: b => "moe · batterij ${b}%"; fed: t => "${t} geleden gegeten"
     }
+    sv {
+      eggShort: "tryck för att kläcka"; egg: "ett ägg · tryck för att kläcka"; hungryShort: "tryck för att mata"; hungry: "hungrig · tryck för att mata"
+      music: "musik"; minutes: n => "${n} min"; hours: n => "${n} h"
+      day: d => "dag ${d}"; tiredShort: b => "trött · ${b}%"; tired: b => "trött · batteri ${b}%"; fed: t => "åt för ${t} sedan"
+    }
+    el {
+      eggShort: "πάτα να εκκολαφθεί"; egg: "ένα αυγό · πάτα να εκκολαφθεί"; hungryShort: "πάτα για τάισμα"; hungry: "πεινάει · πάτα για τάισμα"
+      music: "μουσική"; minutes: n => "${n} λ."; hours: n => "${n} ώ."
+      day: d => "ημέρα ${d}"; tiredShort: b => "νύσταξε · ${b}%"; tired: b => "νύσταξε · μπαταρία ${b}%"; fed: t => "έφαγε πριν από ${t}"
+    }
+    da {
+      eggShort: "tryk for at udruge"; egg: "et æg · tryk for at udruge"; hungryShort: "tryk for at fodre"; hungry: "sulten · tryk for at fodre"
+      music: "musik"; minutes: n => "${n} min."; hours: n => "${n} t."
+      day: d => "dag ${d}"; tiredShort: b => "træt · ${b}%"; tired: b => "træt · batteri ${b}%"; fed: t => "spiste for ${t} siden"
+    }
+    fi {
+      eggShort: "haudo napauttamalla"; egg: "muna · haudo napauttamalla"; hungryShort: "ruoki napauttamalla"; hungry: "nälkäinen · ruoki napauttamalla"
+      music: "musiikki"; minutes: n => "${n} min"; hours: n => "${n} t"
+      day: d => "päivä ${d}"; tiredShort: b => "väsynyt · ${b} %"; tired: b => "väsynyt · akku ${b} %"; fed: t => "söi ${t} sitten"
+    }
+    nb {
+      eggShort: "trykk for å klekke"; egg: "et egg · trykk for å klekke"; hungryShort: "trykk for å mate"; hungry: "sulten · trykk for å mate"
+      music: "musikk"; minutes: n => "${n} min"; hours: n => "${n} t"
+      day: d => "dag ${d}"; tiredShort: b => "trøtt · ${b} %"; tired: b => "trøtt · batteri ${b} %"; fed: t => "spiste for ${t} siden"
+    }
+    sk {
+      eggShort: "ťuknite na vajce"; egg: "vajce · klepnutím sa vyliahne"; hungryShort: "klepnutím kŕmite"; hungry: "je hladná · klepnutím nakŕmite"
+      music: "hudba"; minutes: n => "${n} min"; hours: n => "${n} h"
+      day: d => "deň ${d}"; tiredShort: b => "unavená · ${b} %"; tired: b => "unavená · batéria ${b} %"; fed: t => "kŕmená pred ${t}"
+    }
   }
 
   source now = clock every 1s

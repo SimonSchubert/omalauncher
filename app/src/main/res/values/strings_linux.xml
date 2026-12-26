@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Linux setup, updates and the session (linux/, ui/Setup.kt, ui/LinuxScreen.kt, LinuxService.kt), the packages
      screen (packages_), the licenses screen (licenses_), and the share activity (ShareInActivity). -->
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <!-- The phases of a fresh install, as the setup screen lists them. -->
     <string name="linux_stage_download">download arch linux</string>
     <string name="linux_stage_extract">unpack the system</string>
@@ -215,8 +215,8 @@
 
     <!-- Settings › licenses. -->
     <string name="licenses_title">licenses</string>
-    <!-- %1$s: the app's version. -->
-    <string name="licenses_header">Omalauncher %1$s · © 2026 Simon Schubert\n\nIt includes the open source software below.</string>
+    <!-- %1$s: the app, Omalauncher, %2$s: its version. -->
+    <string name="licenses_header">%1$s %2$s · © 2026 Simon Schubert\n\nIt includes the open source software below.</string>
     <string name="licenses_website">website</string>
     <string name="licenses_source">source code</string>
     <!-- What each open source component does in the app, after its license. -->
@@ -295,4 +295,26 @@
     <string name="packages_missing">missing (%1$d)</string>
     <string name="packages_missing_about">from your import, or needed by your widgets.</string>
     <string name="packages_missing_forget">forget the list</string>
+
+    <!-- %1$s is what the running update does, like "upgrading packages". -->
+    <string name="settings_system_updating">updating the system: %1$s…</string>
+    <string name="settings_system_update_failed">a system update didn\'t finish</string>
+    <string name="settings_retry">retry</string>
+    <string name="settings_system_updates">system updates</string>
+    <!-- %1$s: the app, Omalauncher, %2$s: its version, %3$s: the newer one on GitHub. -->
+    <string name="settings_app_update_github">%1$s %2$s → %3$s on GitHub</string>
+    <string name="settings_check">check</string>
+    <string name="settings_update">update</string>
+    <string name="settings_updating">updating…</string>
+    <string name="settings_checking">checking…</string>
+    <string name="settings_not_checked">not checked yet</string>
+    <!-- %1$s is how long ago, like "5m ago". -->
+    <string name="settings_up_to_date">up to date · checked %1$s</string>
+    <!-- Below a list cut short: how many lines are left out. -->
+    <string name="settings_more_lines" tools:ignore="PluralsCandidate">+%1$d more</string>
+    <string name="settings_just_now">just now</string>
+    <string name="settings_minutes_ago">%1$dm ago</string>
+    <string name="settings_hours_ago">%1$dh ago</string>
+    <string name="settings_days_ago">%1$dd ago</string>
+    <string name="licenses_use_speech">runs the speech models</string>
 </resources>

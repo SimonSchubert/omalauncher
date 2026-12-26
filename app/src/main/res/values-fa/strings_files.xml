@@ -58,7 +58,6 @@
     <string name="files_edit">ویرایش</string>
     <string name="files_open_with">باز کردن با…</string>
     <string name="files_share">هم‌رسانی</string>
-    <string name="files_cancel">لغو</string>
     <string name="files_move_here">انتقال به اینجا</string>
     <string name="files_paste_here">جای‌گذاری در اینجا</string>
 
@@ -112,13 +111,8 @@
     <!-- The leading spaces line it up with the agents above it. -->
     <string name="prompt_manage_agents">"  مدیریت عامل‌ها…"</string>
 
-    <!-- Speech input errors, in the prompt bar and to widgets. -->
-    <string name="prompt_speech_no_recognizer">این تلفن تشخیص گفتار ندارد</string>
-    <string name="prompt_speech_refused">تشخیص گفتار تلفن به برنامه‌های دیگر اجازه استفاده نمی‌دهد</string>
-    <!-- %1$d is the recognizer's error code. -->
-    <string name="prompt_speech_failed">تشخیص گفتار ناموفق بود (%1$d)</string>
-    <string name="prompt_speech_language">گفتار در این زبان در دسترس نیست</string>
-    <string name="prompt_speech_not_downloaded">گفتار این زبان روی این تلفن بارگیری نشده</string>
-    <string name="prompt_speech_mic_permission">مجوز میکروفون لازم است</string>
-    <string name="prompt_speech_network">تشخیص گفتار به اتصال شبکه نیاز دارد</string>
+    <string name="editor_changed">⁨%1$s⁩ تغییر کرده است</string>
+    <string name="editor_changed_message">پس از باز کردن این فایل، برنامهٔ دیگری آن را تغییر داده است. با بازنویسی، آن تغییرها از بین می‌روند و با بارگذاری دوباره، تغییرهای شما.</string>
+    <string name="editor_overwrite">بازنویسی</string>
+    <string name="editor_reload">بارگذاری دوباره</string>
 </resources>

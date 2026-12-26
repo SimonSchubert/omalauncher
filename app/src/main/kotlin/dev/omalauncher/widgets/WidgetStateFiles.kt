@@ -14,6 +14,7 @@ import java.io.File
 class WidgetStateFiles(
     private val stateDir: File,
     private val pickedDir: File,
+    private val asideDir: File,
     private val scope: CoroutineScope,
 ) {
     val writer = Dispatchers.IO.limitedParallelism(1)
@@ -47,4 +48,33 @@ class WidgetStateFiles(
             picked(name).deleteRecursively()
         }
     }
+
+    @MainThread
+    fun setAside(name: String) {
+        scope.launch(writer) {
+            asideDir.deleteRecursively()
+            asideDir.mkdirs()
+            for ((file, aside) in places(name)) if (file.exists()) file.renameTo(aside)
+        }
+    }
+
+    @MainThread
+    fun takeBack(name: String) {
+        scope.launch(writer) {
+            for ((file, aside) in places(name)) if (aside.exists() && !file.exists()) aside.renameTo(file)
+            asideDir.deleteRecursively()
+        }
+    }
+
+    @MainThread
+    fun dropAside() {
+        scope.launch(writer) { asideDir.deleteRecursively() }
+    }
+
+    private fun places(name: String) =
+        listOf(
+            saved(name) to File(asideDir, "saved"),
+            sealed(name) to File(asideDir, "sealed"),
+            picked(name) to File(asideDir, "picked"),
+        )
 }

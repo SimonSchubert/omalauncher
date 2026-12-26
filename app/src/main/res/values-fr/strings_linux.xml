@@ -169,7 +169,7 @@
     <string name="packages_install">installer</string>
 
     <string name="licenses_title">licences</string>
-    <string name="licenses_header">Omalauncher %1$s · © 2026 Simon Schubert\n\nIl inclut les logiciels open source ci-dessous.</string>
+    <string name="licenses_header">%1$s %2$s · © 2026 Simon Schubert\n\nIl inclut les logiciels open source ci-dessous.</string>
     <string name="licenses_website">site web</string>
     <string name="licenses_source">code source</string>
     <string name="licenses_use_proot">fait tourner le système Linux optionnel</string>
@@ -243,4 +243,22 @@
     <string name="packages_missing">manquants (%1$d)</string>
     <string name="packages_missing_about">de ton import, ou nécessaires à tes widgets.</string>
     <string name="packages_missing_forget">oublier la liste</string>
+
+    <string name="settings_system_updating">mise à jour du système : %1$s…</string>
+    <string name="settings_system_update_failed">une mise à jour du système n’a pas abouti</string>
+    <string name="settings_retry">réessayer</string>
+    <string name="settings_system_updates">mises à jour système</string>
+    <string name="settings_app_update_github">%1$s %2$s → %3$s sur GitHub</string>
+    <string name="settings_check">vérifier</string>
+    <string name="settings_update">mettre à jour</string>
+    <string name="settings_updating">mise à jour…</string>
+    <string name="settings_checking">vérification…</string>
+    <string name="settings_not_checked">pas encore vérifié</string>
+    <string name="settings_up_to_date">à jour · vérifié %1$s</string>
+    <string name="settings_more_lines">+%1$d de plus</string>
+    <string name="settings_just_now">à l’instant</string>
+    <string name="settings_minutes_ago">il y a %1$d min</string>
+    <string name="settings_hours_ago">il y a %1$d h</string>
+    <string name="settings_days_ago">il y a %1$d j</string>
+    <string name="licenses_use_speech">fait tourner les modèles vocaux</string>
 </resources>

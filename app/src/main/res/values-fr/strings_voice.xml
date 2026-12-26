@@ -133,4 +133,8 @@
     <string name="voice_screen_off">l’agent ne voit pas l’écran</string>
     <string name="voice_screen_why">android ne laisse un agent voir l’écran que via un service d’accessibilité. active celui d’omalauncher dans la liste qui s’ouvre : l’agent lit alors l’écran, et touche et écrit seulement dans les applis que tu autorises. le même service verrouille l’écran au double appui</string>
     <string name="voice_message_waits">ton message sera transmis à %1$s une fois ceci terminé</string>
+    <string name="voice_assistant">assistant du téléphone</string>
+    <string name="voice_assistant_on">maintiens le bouton marche/arrêt ou balaie depuis un coin inférieur pour parler par-dessus n’importe quelle appli</string>
+    <string name="voice_assistant_off">choisis %1$s comme appli d’assistant numérique. ensuite, maintiens le bouton marche/arrêt ou balaie depuis un coin inférieur pour parler par-dessus n’importe quelle appli</string>
+    <string name="voice_assistant_texts">android donne aussi à son assistant accès à tes sms et à ton journal d’appels. les widgets ne peuvent pas s’en servir tant que tu ne l’autorises pas</string>
 </resources>

@@ -1,6 +1,5 @@
 package dev.omalauncher.linux
 
-import dev.omalauncher.linux.PhoneBridge.Answer
 import dev.omalauncher.widgets.lang.Num
 import dev.omalauncher.widgets.lang.Obj
 import dev.omalauncher.widgets.lang.Str
@@ -22,24 +21,24 @@ class ScreenCommands(
 
     private val late get() = now() > deadline
 
-    internal suspend fun run(args: List<String>): Answer {
+    internal suspend fun run(args: List<String>): PhoneAnswer {
         val arrived = now()
         return oneAtATime.withLock {
             deadline = arrived + BUDGET_MS
-            if (late) Answer.Error(LATE) else runAlone(args)
+            if (late) PhoneAnswer.Error(LATE) else runAlone(args)
         }
     }
 
-    private suspend fun runAlone(args: List<String>): Answer {
+    private suspend fun runAlone(args: List<String>): PhoneAnswer {
         val word = args.firstOrNull()?.takeIf { it.isNotEmpty() } ?: "dump"
-        if (word !in WORDS) return Answer.Usage("screen: one of ${WORDS.joinToString(", ")}")
-        if (!declared) return Answer.Error(NOT_HERE)
-        val c = control() ?: return Answer.Denied(OFF)
-        if (c.locked()) return Answer.Error(LOCKED)
+        if (word !in WORDS) return PhoneAnswer.Usage("screen: one of ${WORDS.joinToString(", ")}")
+        if (!declared) return PhoneAnswer.Error(NOT_HERE)
+        val c = control() ?: return PhoneAnswer.Denied(OFF)
+        if (c.locked()) return PhoneAnswer.Error(LOCKED)
         c.aside()
         val rest = args.drop(1)
         return when (word) {
-            "dump" -> if (rest.isNotEmpty()) Answer.Usage("screen dump: no arguments") else dump(c)
+            "dump" -> if (rest.isNotEmpty()) PhoneAnswer.Usage("screen dump: no arguments") else dump(c)
             "shot" -> shot(c, rest)
             "open" -> open(c, rest)
             "tap" -> press(c, rest, "tap", { c.tap(it) }) { x, y -> c.tap(x, y) }
@@ -54,31 +53,31 @@ class ScreenCommands(
             "zoom" -> zoom(c, rest)
             "set" -> set(c, rest)
             else -> global(rest) { c.go(ScreenPlace.entries.first { it.word == word }) }
-        }.also { if (word in ACTS && it is Answer.Ok) c.settle() }
+        }.also { if (word in ACTS && it is PhoneAnswer.Ok) c.settle() }
     }
 
-    private suspend fun dump(c: ScreenControl): Answer {
-        val view = c.read() ?: return Answer.Error(unread(c))
-        return if (view.nodes.isEmpty()) Answer.Error("${view.app.label} $BLANK") else Answer.OkJson(view.json())
+    private suspend fun dump(c: ScreenControl): PhoneAnswer {
+        val view = c.read() ?: return PhoneAnswer.Error(unread(c))
+        return if (view.nodes.isEmpty()) PhoneAnswer.Error("${view.app.label} $BLANK") else PhoneAnswer.OkJson(view.json())
     }
 
     private suspend fun shot(
         c: ScreenControl,
         rest: List<String>,
-    ): Answer {
-        if (rest.size > 1) return Answer.Usage("screen shot [file]")
+    ): PhoneAnswer {
+        if (rest.size > 1) return PhoneAnswer.Usage("screen shot [file]")
         val path = rest.firstOrNull()?.takeIf { it.isNotEmpty() } ?: "/tmp/screen-${now()}.png"
-        val picture = c.shot() ?: return Answer.Error("Android gave no screenshot (Android 11 or later takes them)")
-        val written = save(path, picture.png) ?: return Answer.Error("screen shot: can't write $path")
-        return Answer.Ok(Obj(mapOf("path" to Str(written), "width" to Num(picture.width.toDouble()), "height" to Num(picture.height.toDouble()))))
+        val picture = c.shot() ?: return PhoneAnswer.Error("Android gave no screenshot (Android 11 or later takes them)")
+        val written = save(path, picture.png) ?: return PhoneAnswer.Error("screen shot: can't write $path")
+        return PhoneAnswer.Ok(Obj(mapOf("path" to Str(written), "width" to Num(picture.width.toDouble()), "height" to Num(picture.height.toDouble()))))
     }
 
     private suspend fun open(
         c: ScreenControl,
         rest: List<String>,
-    ): Answer {
-        val target = rest.singleOrNull()?.trim()?.takeIf { it.isNotEmpty() } ?: return Answer.Usage(OPEN_USAGE)
-        return c.open(target)?.let { Answer.Error(it) } ?: Answer.Ok(null)
+    ): PhoneAnswer {
+        val target = rest.singleOrNull()?.trim()?.takeIf { it.isNotEmpty() } ?: return PhoneAnswer.Usage(OPEN_USAGE)
+        return c.open(target)?.let { PhoneAnswer.Error(it) } ?: PhoneAnswer.Ok(null)
     }
 
     private suspend fun press(
@@ -87,15 +86,15 @@ class ScreenCommands(
         word: String,
         onNode: suspend (Int) -> Boolean,
         onPoint: suspend (Int, Int) -> Boolean,
-    ): Answer {
+    ): PhoneAnswer {
         val usage = "screen $word <id> | <x> <y> | <text> | text <text>: a node's id from the last dump, a point in pixels, or the text on it (text 7 for a button that says 7: a number alone is an id)"
-        val first = rest.firstOrNull() ?: return Answer.Usage(usage)
+        val first = rest.firstOrNull() ?: return PhoneAnswer.Usage(usage)
         val labelled = rest.size == 2 && first == "text"
         if (rest.size == 2 && !labelled) {
-            val (x, y) = rest.map { it.whole() ?: return Answer.Usage(usage) }
+            val (x, y) = rest.map { it.whole() ?: return PhoneAnswer.Usage(usage) }
             return act(c, { c.appAt(x, y) }, c.hidden()?.let(::withheld) ?: "nothing at $x,$y", sameScreen = true) { onPoint(x, y) }
         }
-        if (rest.size > 2) return Answer.Usage(usage)
+        if (rest.size > 2) return PhoneAnswer.Usage(usage)
         return onNamed(c, rest.last(), labelled, word, usage, onNode)
     }
 
@@ -108,14 +107,14 @@ class ScreenCommands(
         action: suspend (Int) -> Boolean,
         refused: String? = null,
         among: (ScreenNode) -> Boolean = { true },
-    ): Answer {
-        if (named.isBlank()) return Answer.Usage(usage)
+    ): PhoneAnswer {
+        if (named.isBlank()) return PhoneAnswer.Usage(usage)
         val id =
-            named.takeUnless { labelled }?.toIntOrNull()?.let { it.takeIf { n -> n >= 0 } ?: return Answer.Usage(usage) }
-                ?: when (val found = find(c.read() ?: return Answer.Error(unread(c)), named, clickable = true, among)) {
+            named.takeUnless { labelled }?.toIntOrNull()?.let { it.takeIf { n -> n >= 0 } ?: return PhoneAnswer.Usage(usage) }
+                ?: when (val found = find(c.read() ?: return PhoneAnswer.Error(unread(c)), named, clickable = true, among)) {
                     is Found.One -> found.id
-                    is Found.Many -> return Answer.Error("several nodes say \"$named\": ${found.list}; $word one by its id")
-                    Found.None -> return Answer.Error("nothing on the screen says \"$named\"")
+                    is Found.Many -> return PhoneAnswer.Error("several nodes say \"$named\": ${found.list}; $word one by its id")
+                    Found.None -> return PhoneAnswer.Error("nothing on the screen says \"$named\"")
                 }
         return act(c, { c.nodeApp(id) }, STALE, refused) { action(id) }
     }
@@ -123,43 +122,43 @@ class ScreenCommands(
     private suspend fun set(
         c: ScreenControl,
         rest: List<String>,
-    ): Answer {
+    ): PhoneAnswer {
         val value = rest.getOrNull(1)?.toFloatOrNull()?.takeIf { it.isFinite() }
-        if (rest.size != 2 || value == null) return Answer.Usage(SET_USAGE)
+        if (rest.size != 2 || value == null) return PhoneAnswer.Usage(SET_USAGE)
         return onNamed(c, rest[0], labelled = false, "set", SET_USAGE, { c.set(it, value) }, "that's no slider that can be set; a node with a range is", among = { it.range != null })
     }
 
     private suspend fun zoom(
         c: ScreenControl,
         rest: List<String>,
-    ): Answer {
+    ): PhoneAnswer {
         val into =
             when (rest.firstOrNull()) {
                 "in" -> true
                 "out" -> false
-                else -> return Answer.Usage(ZOOM_USAGE)
+                else -> return PhoneAnswer.Usage(ZOOM_USAGE)
             }
-        if (rest.size != 1 && rest.size != 3) return Answer.Usage(ZOOM_USAGE)
-        val at = rest.drop(1).map { it.whole() ?: return Answer.Usage(ZOOM_USAGE) }
-        val (x, y) = at.ifEmpty { (c.read() ?: return Answer.Error(unread(c))).let { listOf(it.width / 2, it.height / 2) } }
+        if (rest.size != 1 && rest.size != 3) return PhoneAnswer.Usage(ZOOM_USAGE)
+        val at = rest.drop(1).map { it.whole() ?: return PhoneAnswer.Usage(ZOOM_USAGE) }
+        val (x, y) = at.ifEmpty { (c.read() ?: return PhoneAnswer.Error(unread(c))).let { listOf(it.width / 2, it.height / 2) } }
         return act(c, { c.appAt(x, y) }, "nothing at $x,$y", sameScreen = true) { c.zoom(into, x, y) }
     }
 
     private suspend fun wait(
         c: ScreenControl,
         rest: List<String>,
-    ): Answer {
-        if (rest.size !in 1..2 || rest[0].isBlank()) return Answer.Usage(WAIT_USAGE)
-        val seconds = rest.getOrNull(1)?.let { it.toIntOrNull()?.takeIf { s -> s in 1..WAIT_MAX_S } ?: return Answer.Usage(WAIT_USAGE) } ?: WAIT_S
+    ): PhoneAnswer {
+        if (rest.size !in 1..2 || rest[0].isBlank()) return PhoneAnswer.Usage(WAIT_USAGE)
+        val seconds = rest.getOrNull(1)?.let { it.toIntOrNull()?.takeIf { s -> s in 1..WAIT_MAX_S } ?: return PhoneAnswer.Usage(WAIT_USAGE) } ?: WAIT_S
         val until = minOf(now() + seconds * 1000L, deadline)
         while (true) {
-            if (c.locked()) return Answer.Error(LOCKED)
+            if (c.locked()) return PhoneAnswer.Error(LOCKED)
             val view = c.read()
             if (view != null) {
                 val id = find(view, rest[0], clickable = false).at
-                if (id != null) return Answer.Ok(view.line(id))
+                if (id != null) return PhoneAnswer.Ok(view.line(id))
             }
-            if (now() >= until) return Answer.Error(c.hidden()?.takeIf { view == null }?.let(::withheld) ?: "nothing said \"${rest[0]}\" within $seconds s")
+            if (now() >= until) return PhoneAnswer.Error(c.hidden()?.takeIf { view == null }?.let(::withheld) ?: "nothing said \"${rest[0]}\" within $seconds s")
             sleep(WAIT_STEP_MS)
         }
     }
@@ -211,11 +210,11 @@ class ScreenCommands(
     private suspend fun scroll(
         c: ScreenControl,
         rest: List<String>,
-    ): Answer {
+    ): PhoneAnswer {
         if (rest.firstOrNull() == "to") return scrollTo(c, rest.drop(1))
-        val way = ScrollWay.entries.firstOrNull { it.word == rest.firstOrNull() } ?: return Answer.Usage(SCROLL_USAGE)
-        if (rest.size > 2) return Answer.Usage(SCROLL_USAGE)
-        val id = rest.getOrNull(1)?.let { it.whole() ?: return Answer.Usage(SCROLL_USAGE) }
+        val way = ScrollWay.entries.firstOrNull { it.word == rest.firstOrNull() } ?: return PhoneAnswer.Usage(SCROLL_USAGE)
+        if (rest.size > 2) return PhoneAnswer.Usage(SCROLL_USAGE)
+        val id = rest.getOrNull(1)?.let { it.whole() ?: return PhoneAnswer.Usage(SCROLL_USAGE) }
         val missing = if (id == null) "nothing on the screen scrolls" else "node $id doesn't scroll, nor anything around it; ${STALE.substringAfter("; ")}"
         return act(c, { c.scrollApp(id) }, missing, "it doesn't scroll further ${way.word}") { c.scroll(id, way) }
     }
@@ -223,18 +222,18 @@ class ScreenCommands(
     private suspend fun scrollTo(
         c: ScreenControl,
         rest: List<String>,
-    ): Answer {
-        val text = rest.singleOrNull()?.takeIf { it.isNotBlank() } ?: return Answer.Usage(SCROLL_USAGE)
-        fun found(view: ScreenView) = find(view, text, clickable = false).at?.let { Answer.Ok(view.line(it)) }
-        found(c.read() ?: return Answer.Error(unread(c)))?.let { return it }
+    ): PhoneAnswer {
+        val text = rest.singleOrNull()?.takeIf { it.isNotBlank() } ?: return PhoneAnswer.Usage(SCROLL_USAGE)
+        fun found(view: ScreenView) = find(view, text, clickable = false).at?.let { PhoneAnswer.Ok(view.line(it)) }
+        found(c.read() ?: return PhoneAnswer.Error(unread(c)))?.let { return it }
         var reveal = ScreenReveal.NotListed
         val asked =
             act(c, { c.scrollApp(null) }, "nothing on the screen scrolls") {
                 reveal = c.reveal(text)
                 true
             }
-        if (asked !is Answer.Ok) return asked
-        if (reveal == ScreenReveal.NotOnThePage) return Answer.Error("nothing on the page says \"$text\"; a section that's folded up may")
+        if (asked !is PhoneAnswer.Ok) return asked
+        if (reveal == ScreenReveal.NotOnThePage) return PhoneAnswer.Error("nothing on the page says \"$text\"; a section that's folded up may")
         if (reveal == ScreenReveal.Shown) {
             c.settle()
             c.read()?.let(::found)?.let { return it }
@@ -243,30 +242,30 @@ class ScreenCommands(
         for (way in listOf(ScrollWay.Down, ScrollWay.Up)) {
             var unchanged = 0
             for (turn in 1..SCROLLS_MAX) {
-                if (c.locked()) return Answer.Error(LOCKED)
-                val view = c.read() ?: return Answer.Error(unread(c))
+                if (c.locked()) return PhoneAnswer.Error(LOCKED)
+                val view = c.read() ?: return PhoneAnswer.Error(unread(c))
                 found(view)?.let { return it }
-                if (late) return Answer.Error("nothing says \"$text\" so far, and it took too long; run it again to go on from here")
+                if (late) return PhoneAnswer.Error("nothing says \"$text\" so far, and it took too long; run it again to go on from here")
                 val moved = scroll(c, listOf(way.word))
-                if (moved is Answer.Denied) return moved
+                if (moved is PhoneAnswer.Denied) return moved
                 c.settle()
                 unchanged = if (c.read()?.nodes == view.nodes) unchanged + 1 else 0
-                if (moved !is Answer.Ok || unchanged == UNCHANGED_MAX) break
+                if (moved !is PhoneAnswer.Ok || unchanged == UNCHANGED_MAX) break
                 if (turn == SCROLLS_MAX) whole = false
             }
         }
-        if (c.locked()) return Answer.Error(LOCKED)
-        return Answer.Error("nothing says \"$text\"" + if (whole) ", from the list's top to its end" else " within $SCROLLS_MAX scrolls, and the list goes on; its app may have a search")
+        if (c.locked()) return PhoneAnswer.Error(LOCKED)
+        return PhoneAnswer.Error("nothing says \"$text\"" + if (whole) ", from the list's top to its end" else " within $SCROLLS_MAX scrolls, and the list goes on; its app may have a search")
     }
 
     private suspend fun swipe(
         c: ScreenControl,
         rest: List<String>,
-    ): Answer {
-        if (rest.size !in 4..5) return Answer.Usage(SWIPE_USAGE)
-        val n = rest.map { it.whole() ?: return Answer.Usage(SWIPE_USAGE) }
+    ): PhoneAnswer {
+        if (rest.size !in 4..5) return PhoneAnswer.Usage(SWIPE_USAGE)
+        val n = rest.map { it.whole() ?: return PhoneAnswer.Usage(SWIPE_USAGE) }
         val ms = n.getOrNull(4)?.toLong() ?: SWIPE_MS
-        if (ms !in SWIPE_MIN_MS..SWIPE_MAX_MS) return Answer.Usage("screen swipe: the time is $SWIPE_MIN_MS to $SWIPE_MAX_MS ms")
+        if (ms !in SWIPE_MIN_MS..SWIPE_MAX_MS) return PhoneAnswer.Usage("screen swipe: the time is $SWIPE_MIN_MS to $SWIPE_MAX_MS ms")
         return act(c, { c.appAt(n[0], n[1]) }, "nothing at ${n[0]},${n[1]}", sameScreen = true) { c.swipe(n[0] to n[1], n[2] to n[3], ms) }
     }
 
@@ -275,23 +274,23 @@ class ScreenCommands(
         rest: List<String>,
         word: String,
         action: (String) -> Boolean,
-    ): Answer {
+    ): PhoneAnswer {
         val usage = "screen $word [<id|label>] <text>: the text in quotes when it has spaces, into the field with the focus or the one named"
-        val text = rest.lastOrNull()?.takeIf { rest.size <= 2 } ?: return Answer.Usage(usage)
+        val text = rest.lastOrNull()?.takeIf { rest.size <= 2 } ?: return PhoneAnswer.Usage(usage)
         if (rest.size == 2) {
             val id = rest[0].toIntOrNull()
-            if (id != null && c.nodeApp(id) != null && !c.field(id)) return Answer.Error("node $id is no text field, so nothing was typed; put a text with spaces in quotes")
+            if (id != null && c.nodeApp(id) != null && !c.field(id)) return PhoneAnswer.Error("node $id is no text field, so nothing was typed; put a text with spaces in quotes")
             var field = -1
             val tapped =
                 onNamed(c, rest[0], labelled = false, word, usage, {
                     field = it
                     c.focused(it) || c.tap(it)
                 }, among = { it.edit })
-            if (tapped !is Answer.Ok) return tapped
+            if (tapped !is PhoneAnswer.Ok) return tapped
             c.settle()
             var tries = 0
             while (!c.focused(field) && tries++ < FOCUS_TRIES) sleep(FOCUS_STEP_MS)
-            if (!c.focused(field)) return Answer.Error("${rest[0]} didn't take the focus, so nothing was typed; is it a text field?")
+            if (!c.focused(field)) return PhoneAnswer.Error("${rest[0]} didn't take the focus, so nothing was typed; is it a text field?")
         }
         return act(c, { c.inputApp() }, NO_FIELD, NOT_TYPED, sameScreen = true) { action(text) }
     }
@@ -299,9 +298,9 @@ class ScreenCommands(
     private suspend fun key(
         c: ScreenControl,
         rest: List<String>,
-    ): Answer {
-        val key = ScreenKey.entries.firstOrNull { it.word == rest.firstOrNull() } ?: return Answer.Usage(KEY_USAGE)
-        if (rest.size > 1) return Answer.Usage(KEY_USAGE)
+    ): PhoneAnswer {
+        val key = ScreenKey.entries.firstOrNull { it.word == rest.firstOrNull() } ?: return PhoneAnswer.Usage(KEY_USAGE)
+        if (rest.size > 1) return PhoneAnswer.Usage(KEY_USAGE)
         var unsupported = false
         val answer =
             act(c, { c.inputApp() }, NO_FIELD, sameScreen = true) {
@@ -310,7 +309,7 @@ class ScreenCommands(
                 sent == true
             }
         val needs = if (key == ScreenKey.Enter) 11 else 13
-        return if (unsupported) Answer.Error("Android $needs or later sends ${key.word}; this phone is older") else answer
+        return if (unsupported) PhoneAnswer.Error("Android $needs or later sends ${key.word}; this phone is older") else answer
     }
 
     private suspend fun act(
@@ -320,28 +319,28 @@ class ScreenCommands(
         refused: String? = null,
         sameScreen: Boolean = false,
         action: suspend () -> Boolean,
-    ): Answer {
-        val app = target() ?: return Answer.Error(missing)
+    ): PhoneAnswer {
+        val app = target() ?: return PhoneAnswer.Error(missing)
         val compare = sameScreen && !consent.granted(app)
         val before = if (compare) c.read() else null
         when (consent.ask(app)) {
             ScreenAnswer.Yes -> Unit
-            ScreenAnswer.No -> return Answer.Denied("the user was asked and said no to you using ${app.label}")
-            ScreenAnswer.Unanswered -> return Answer.Denied("the user was asked whether you may use ${app.label} and didn't answer in time; the next try asks again")
-            ScreenAnswer.NotAsked -> return Answer.Denied(OFF)
+            ScreenAnswer.No -> return PhoneAnswer.Denied("the user was asked and said no to you using ${app.label}")
+            ScreenAnswer.Unanswered -> return PhoneAnswer.Denied("the user was asked whether you may use ${app.label} and didn't answer in time; the next try asks again")
+            ScreenAnswer.NotAsked -> return PhoneAnswer.Denied(OFF)
         }
-        if (c.locked()) return Answer.Error(LOCKED)
-        if (late) return Answer.Error(LATE)
-        if (compare && c.read() != before || target()?.pkg != app.pkg) return Answer.Error(MOVED)
-        return if (action()) Answer.Ok(null) else Answer.Error(refused ?: "${app.label} didn't take it")
+        if (c.locked()) return PhoneAnswer.Error(LOCKED)
+        if (late) return PhoneAnswer.Error(LATE)
+        if (compare && c.read() != before || target()?.pkg != app.pkg) return PhoneAnswer.Error(MOVED)
+        return if (action()) PhoneAnswer.Ok(null) else PhoneAnswer.Error(refused ?: "${app.label} didn't take it")
     }
 
     private fun global(
         rest: List<String>,
         action: () -> Boolean,
-    ): Answer {
-        if (rest.isNotEmpty()) return Answer.Usage("screen: too many arguments")
-        return if (action()) Answer.Ok(null) else Answer.Error("Android didn't take it")
+    ): PhoneAnswer {
+        if (rest.isNotEmpty()) return PhoneAnswer.Usage("screen: too many arguments")
+        return if (action()) PhoneAnswer.Ok(null) else PhoneAnswer.Error("Android didn't take it")
     }
 
     companion object {

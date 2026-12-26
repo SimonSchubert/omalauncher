@@ -178,7 +178,7 @@
 
     <!-- Settings › licenses. -->
     <string name="licenses_title">giấy phép</string>
-    <string name="licenses_header">Omalauncher %1$s · © 2026 Simon Schubert\n\nỨng dụng có sử dụng phần mềm mã nguồn mở dưới đây.</string>
+    <string name="licenses_header">%1$s %2$s · © 2026 Simon Schubert\n\nỨng dụng có sử dụng phần mềm mã nguồn mở dưới đây.</string>
     <string name="licenses_website">trang web</string>
     <string name="licenses_source">mã nguồn</string>
     <string name="licenses_use_proot">chạy hệ thống Linux không bắt buộc</string>
@@ -248,4 +248,26 @@
     <string name="packages_missing">còn thiếu (%1$d)</string>
     <string name="packages_missing_about">từ lần nhập của bạn, hoặc tiện ích của bạn cần.</string>
     <string name="packages_missing_forget">bỏ danh sách</string>
+
+    <!-- %1$s is what the running update does, like "upgrading packages". -->
+    <string name="settings_system_updating">đang cập nhật hệ thống: %1$s…</string>
+    <string name="settings_system_update_failed">một bản cập nhật hệ thống chưa hoàn tất</string>
+    <string name="settings_retry">thử lại</string>
+    <string name="settings_system_updates">cập nhật hệ thống</string>
+    <!-- %1$s: the app, Omalauncher, %2$s: its version, %3$s: the newer one on GitHub. -->
+    <string name="settings_app_update_github">%1$s %2$s → %3$s trên GitHub</string>
+    <string name="settings_check">kiểm tra</string>
+    <string name="settings_update">cập nhật</string>
+    <string name="settings_updating">đang cập nhật…</string>
+    <string name="settings_checking">đang kiểm tra…</string>
+    <string name="settings_not_checked">chưa kiểm tra</string>
+    <!-- %1$s is how long ago, like "5m ago". -->
+    <string name="settings_up_to_date">mới nhất · đã kiểm tra %1$s</string>
+    <!-- Below a list cut short: how many lines are left out. -->
+    <string name="settings_more_lines">+%1$d nữa</string>
+    <string name="settings_just_now">vừa xong</string>
+    <string name="settings_minutes_ago">%1$d phút trước</string>
+    <string name="settings_hours_ago">%1$d giờ trước</string>
+    <string name="settings_days_ago">%1$d ngày trước</string>
+    <string name="licenses_use_speech">chạy các mô hình giọng nói</string>
 </resources>

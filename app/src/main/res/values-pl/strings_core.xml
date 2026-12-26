@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="activity_voice">Głos</string>
+    <string name="files_cancel">anuluj</string>
+    <!-- Speech input errors, in the prompt bar and to widgets. -->
+    <string name="prompt_speech_no_recognizer">brak rozpoznawania mowy na tym telefonie</string>
+    <string name="prompt_speech_refused">rozpoznawanie mowy w telefonie nie pozwala innym aplikacjom z niego korzystać</string>
+    <!-- %1$d is the recognizer's error code. -->
+    <string name="prompt_speech_failed">rozpoznawanie mowy nie powiodło się (%1$d)</string>
+    <string name="prompt_speech_language">mowa nie jest dostępna w tym języku</string>
+    <string name="prompt_speech_not_downloaded">mowa dla tego języka nie jest pobrana na ten telefon</string>
+    <string name="prompt_speech_mic_permission">wymagane uprawnienie do mikrofonu</string>
+    <string name="prompt_speech_network">rozpoznawanie mowy wymaga połączenia z siecią</string>
+    <string name="home_retry">ponów</string>
+    <!-- Screen reader labels of a list's refresh button. -->
+    <string name="home_refresh">odśwież</string>
+    <string name="home_refreshing">odświeżanie</string>
+    <!-- Above the last lines of a Linux job that failed. -->
+    <string name="home_job_failed">niepowodzenie:</string>
+    <!-- Under the last lines of a Linux job: opens all of it, closes it again, copies it. -->
+    <string name="home_job_whole_log">cały dziennik</string>
+    <string name="home_job_less">mniej</string>
+    <string name="home_job_copy">kopiuj</string>
+    <!-- A message from the developer, shown once over home. -->
+    <string name="home_news_close">zamknij</string>
+    <string name="home_clear_text">wyczyść</string>
+    <string name="home_back_to_voice">wróć do głosu</string>
+    <string name="permissions_mic">mikrofon</string>
+    <string name="style_corners_edge">ostre</string>
+    <string name="style_corners_soft">łagodne</string>
+    <string name="style_corners_round">okrągłe</string>
+    <string name="style_on">wł.</string>
+    <string name="style_off">wył.</string>
+    <string name="gestures_lock_allow">włącz</string>
+    <string name="gestures_lock_settings">ustawienia</string>
+    <string name="gestures_lock_restricted">jeśli android mówi, że to ustawienie z ograniczonym dostępem: informacje o aplikacji › ⋮ › zezwól na ustawienia z ograniczonym dostępem, a potem ją włącz</string>
+    <string name="agents_still_running">%1$s nadal działa: zamknij go, a potem usuń ponownie</string>
+    <string name="agents_install">zainstaluj</string>
+    <string name="activity_settings">Ustawienia</string>
+    <!-- The phone folders Linux reaches (PhoneFoldersRow, on top of this screen); Files is the app's name. -->
+    <string name="permissions_folders_title">foldery telefonu</string>
+    <string name="permissions_folders_about">foldery ze zdjęciami, pobranymi plikami i dokumentami dla linuksa: w Plikach, a dla agentów i skryptów przez omalauncher</string>
+    <!-- After permissions_folders_about, on Android 11 and newer; %1$s: where Linux sees the phone's storage, /sdcard. -->
+    <string name="permissions_folders_sdcard">to, co linux zapisze w %1$s/Download lub %1$s/Documents, widzą też inne aplikacje</string>
+    <string name="permissions_folders_add">dodaj folder</string>
+    <string name="permissions_folders_remove">usuń</string>
+    <string name="permissions_folders_cant_keep">android nie pozwolił launcherowi zachować tego folderu</string>
+    <string name="permissions_folders_no_picker">ten telefon nie ma selektora folderów</string>
+    <string name="permissions_restricted_settings">dotknij ⋮ › zezwól na ustawienia z ograniczonym dostępem, potem spróbuj ponownie</string>
+    <!-- Settings › coding agents (ui/AgentsScreen.kt). -->
+    <string name="agents_title">agenci kodujący</string>
+    <string name="agents_intro">Instalowani tak jak w Omarchy, większość przez mise. Logowanie otwiera się w przeglądarce; klucze wklejaj ze schowka klawiatury.</string>
+    <string name="agents_open">otwórz</string>
+    <string name="agents_remove">usuń</string>
+    <string name="activity_terminal">Terminal</string>
+    <string name="permissions_title">uprawnienia</string>
+    <string name="permissions_on">wł. · %1$s</string>
+    <string name="permissions_off">wył. · %1$s</string>
+    <string name="permissions_location">lokalizacja</string>
+    <string name="permissions_calendar">kalendarz</string>
+    <string name="permissions_notifications">powiadomienia</string>
+</resources>

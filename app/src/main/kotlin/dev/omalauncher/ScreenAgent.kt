@@ -25,6 +25,7 @@ import dev.omalauncher.system.ScreenApps
 import dev.omalauncher.system.registerNotExported
 import dev.omalauncher.ui.Overlay
 import dev.omalauncher.ui.voice.AnswerCard
+import dev.omalauncher.ui.voice.ApprovalCard
 import dev.omalauncher.ui.voice.FloatingBubble
 import dev.omalauncher.ui.voice.ScreenAskCard
 import dev.omalauncher.voice.VoiceSession
@@ -36,9 +37,9 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 class ScreenAgent : AccessibilityService() {
-    private val runtime get() = (application as? App)?.runtime
+    private val host get() = (application as? App)?.runtime
 
-    private val bubble by lazy { FloatingBubble(this) { runtime } }
+    private val bubble by lazy { FloatingBubble(this) { host } }
 
     private val answer by lazy { Overlay(this, Gravity.BOTTOM, wide = true) }
 
@@ -51,7 +52,7 @@ class ScreenAgent : AccessibilityService() {
             this,
             object : ScreenAccess.Ours {
                 override suspend fun aside() {
-                    val moved = withContext(Dispatchers.Main) { VoiceActivity.front?.backInstantly() != null }
+                    val moved = withContext(Dispatchers.Main) { host?.voiceAside() == true }
                     if (moved) delay(ASIDE_MS)
                 }
 
@@ -67,12 +68,12 @@ class ScreenAgent : AccessibilityService() {
 
                 override fun touched() = bubble.touched
 
-                override fun asking() = card != null
+                override fun asking() = card != null || (answer.shown && host?.voice?.approvals?.isNotEmpty() == true)
 
-                override fun linuxApps() = runtime?.linuxApps?.apps.orEmpty()
+                override fun linuxApps() = host?.linuxApps?.apps.orEmpty()
 
                 override fun launch(app: LinuxApp) {
-                    runtime?.launch(app)
+                    host?.launch(app)
                 }
             },
         )
@@ -115,23 +116,29 @@ class ScreenAgent : AccessibilityService() {
                 awake = !off && !access.locked()
                 if (off) cardFor?.reply?.complete(ScreenApps.Reply.None)
             }
-        val voice = runtime?.voice ?: return
-        scope.launch { snapshotFlow { bubbleWanted(voice) }.collect { if (it) bubble.show() else bubble.hide() } }
-        scope.launch { snapshotFlow { awake && overApp && VoiceActivity.front == null && voice.unseen != null }.collect { if (it) showAnswer(voice) else answer.hide() } }
+        val host = host ?: return
+        val voice = host.voice
+        scope.launch { snapshotFlow { bubbleWanted(host) }.collect { if (it) bubble.show() else bubble.hide() } }
+        scope.launch { snapshotFlow { awake && overApp && !host.voiceInFront && (voice.approvals.isNotEmpty() || voice.unseen != null) }.collect { if (it) showAnswer(host) else answer.hide() } }
     }
 
-    private fun showAnswer(voice: VoiceSession) =
+    private fun showAnswer(host: Runtime) =
         answer.show {
-            voice.unseen?.let { text ->
+            val waiting = host.voice.approvals.firstOrNull()
+            if (waiting != null) {
+                ApprovalCard(host.voice, waiting, host.voice.agent?.name.orEmpty())
+                return@show
+            }
+            host.voice.unseen?.let { text ->
                 AnswerCard(text, onOpen = {
-                    voice.seen()
-                    runtime?.backToVoice()
-                }, onClose = voice::seen)
+                    host.voice.seen()
+                    host.backToVoice()
+                }, onClose = host.voice::seen)
             }
         }
 
-    private fun bubbleWanted(voice: VoiceSession): Boolean =
-        awake && overApp && VoiceActivity.front == null && voice.homeBubble && voice.phase != VoiceSession.Phase.Off
+    private fun bubbleWanted(host: Runtime): Boolean =
+        awake && overApp && !host.voiceInFront && host.voice.homeBubble && host.voice.phase != VoiceSession.Phase.Off
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
         access.changed()
@@ -152,7 +159,7 @@ class ScreenAgent : AccessibilityService() {
 
     @MainThread
     override fun onUnbind(intent: Intent?): Boolean {
-        runtime?.screenApps?.forget()
+        host?.screenApps?.forget()
         gone()
         return super.onUnbind(intent)
     }

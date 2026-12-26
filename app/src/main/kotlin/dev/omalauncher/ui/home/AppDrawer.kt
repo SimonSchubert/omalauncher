@@ -41,7 +41,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.unit.dp
@@ -73,6 +72,7 @@ import dev.omalauncher.theme.LauncherStyle
 import dev.omalauncher.ui.Mono
 import dev.omalauncher.theme.Palette
 import dev.omalauncher.ui.TextSize
+import dev.omalauncher.ui.UpdateDot
 import dev.omalauncher.linux.AppRemoval
 import dev.omalauncher.ui.leavesUpDown
 
@@ -221,10 +221,10 @@ internal fun AppHit.act(
 internal fun AppHit.icons(runtime: Runtime): Pair<ImageBitmap?, ImageBitmap?> =
     when (this) {
         is AppHit.Linux -> runtime.linuxApps.icons[app.id] to runtime.linuxApps.masks[app.id]
-        is AppHit.Owl -> runtime.owlIcon(spec, mono = false) to runtime.owlIcon(spec, mono = true)
+		is AppHit.Owl -> runtime.looks.owlIcon(spec, mono = false) to runtime.looks.owlIcon(spec, mono = true)
         is AppHit.Android -> runtime.androidApps.icons[app.key] to runtime.androidApps.masks[app.key]
         is AppHit.Shortcut -> runtime.androidApps.icons[shortcut.key] to runtime.androidApps.masks[shortcut.key]
-        is AppHit.Store -> runtime.storeIcon(mono = false) to runtime.storeIcon(mono = true)
+		is AppHit.Store -> runtime.looks.storeIcon(mono = false) to runtime.looks.storeIcon(mono = true)
     }
 
 internal val AppHit.opensAnimated: Boolean
@@ -250,7 +250,7 @@ internal fun appIconOf(
     return when (key.substringBefore(':')) {
         "a", "s" -> (if (mono) runtime.androidApps.masks else runtime.androidApps.icons)[id]
         "l" -> (if (mono) runtime.linuxApps.masks else runtime.linuxApps.icons)[id]
-        "o" -> runtime.widgets.apps().firstOrNull { it.file.name == id }?.let { runtime.owlIcon(it, mono) }
+		"o" -> runtime.widgets.apps().firstOrNull { it.file.name == id }?.let { runtime.looks.owlIcon(it, mono) }
         else -> null
     }
 }
@@ -457,14 +457,6 @@ internal fun SettingsButton(
         contentAlignment = Alignment.Center,
     ) {
         Image(Icons.Gear, stringResource(R.string.home_settings), Modifier.size(22.dp), colorFilter = ColorFilter.tint(Palette.accent))
-        if ((runtime.updates.pending?.count ?: 0) > 0) {
-            Box(
-                Modifier
-                    .align(Alignment.TopEnd)
-                    .padding(8.dp)
-                    .size(8.dp)
-                    .background(Palette.red, CircleShape),
-            )
-        }
+        if ((runtime.updates.pending?.count ?: 0) > 0) UpdateDot(Modifier.align(Alignment.TopEnd).padding(8.dp))
     }
 }

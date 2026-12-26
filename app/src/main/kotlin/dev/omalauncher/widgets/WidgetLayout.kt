@@ -312,6 +312,34 @@ class WidgetLayout(
         save()
     }
 
+    class Places(
+        val keys: Set<String>,
+        val cells: Map<Screen, Map<String, Cell>>,
+        val pages: Map<Screen, Map<String, Int>>,
+    )
+
+    fun places(keys: Set<String>) =
+        Places(
+            keys,
+            cellsOf.mapValues { (_, cells) -> cells.filterKeys { it in keys } },
+            pagesOf.mapValues { (_, pages) -> pages.filterKeys { it in keys } },
+        )
+
+    fun putBack(places: Places) {
+        for (screen in Screen.entries) {
+            val cells = cellsOf.getValue(screen)
+            val pages = pagesOf.getValue(screen)
+            for (key in places.keys) {
+                cells.remove(key)
+                pages.remove(key)
+            }
+            cells.putAll(places.cells.getValue(screen))
+            pages.putAll(places.pages.getValue(screen))
+        }
+        pageStamp++
+        save()
+    }
+
     @Volatile var geometry: Triple<Float, Float, Int>? = null
 
     @Volatile var pageSize: Pair<Int, Int>? = null

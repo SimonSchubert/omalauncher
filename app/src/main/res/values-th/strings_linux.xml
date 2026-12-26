@@ -149,7 +149,7 @@
     <string name="packages_remove">นำออก</string>
     <string name="packages_install">ติดตั้ง</string>
     <string name="licenses_title">ใบอนุญาต</string>
-    <string name="licenses_header">Omalauncher %1$s · © 2026 Simon Schubert\n\nมีซอฟต์แวร์โอเพนซอร์สด้านล่างนี้รวมอยู่ด้วย</string>
+    <string name="licenses_header">%1$s %2$s · © 2026 Simon Schubert\n\nมีซอฟต์แวร์โอเพนซอร์สด้านล่างนี้รวมอยู่ด้วย</string>
     <string name="licenses_website">เว็บไซต์</string>
     <string name="licenses_source">ซอร์สโค้ด</string>
     <string name="licenses_use_proot">เรียกใช้ระบบ Linux ซึ่งเป็นส่วนเสริม</string>
@@ -218,4 +218,22 @@
     <string name="packages_missing">ขาด (%1$d)</string>
     <string name="packages_missing_about">จากการนำเข้า หรือวิดเจ็ตของคุณต้องใช้</string>
     <string name="packages_missing_forget">ล้างรายการนี้</string>
+
+    <string name="settings_system_updating">กำลังอัปเดตระบบ: %1$s…</string>
+    <string name="settings_system_update_failed">การอัปเดตระบบไม่เสร็จสมบูรณ์</string>
+    <string name="settings_retry">ลองอีกครั้ง</string>
+    <string name="settings_system_updates">การอัปเดตระบบ</string>
+    <string name="settings_app_update_github">%1$s %2$s → %3$s บน GitHub</string>
+    <string name="settings_check">ตรวจสอบ</string>
+    <string name="settings_update">อัปเดต</string>
+    <string name="settings_updating">กำลังอัปเดต…</string>
+    <string name="settings_checking">กำลังตรวจสอบ…</string>
+    <string name="settings_not_checked">ยังไม่ได้ตรวจสอบ</string>
+    <string name="settings_up_to_date">เป็นเวอร์ชันล่าสุด · ตรวจสอบ%1$s</string>
+    <string name="settings_more_lines">อีก %1$d รายการ</string>
+    <string name="settings_just_now">เมื่อสักครู่</string>
+    <string name="settings_minutes_ago">เมื่อ %1$d นาทีที่แล้ว</string>
+    <string name="settings_hours_ago">เมื่อ %1$d ชม. ที่แล้ว</string>
+    <string name="settings_days_ago">เมื่อ %1$d วันที่แล้ว</string>
+    <string name="licenses_use_speech">เรียกใช้โมเดลเสียงพูด</string>
 </resources>

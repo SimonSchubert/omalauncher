@@ -37,7 +37,6 @@
     <string name="home_widget_needs">%1$s gerekiyor</string>
     <string name="home_installing">yükleniyor…</string>
     <string name="home_install">yükle</string>
-    <string name="home_retry">tekrar dene</string>
     <string name="home_fix_with_agent">ajanla düzelt</string>
     <string name="home_widget_needs_linux">Linux gerekiyor</string>
     <string name="home_widget_needs_linux_text">isteğe bağlı Arch Linux’ta komut çalıştırır</string>
@@ -56,22 +55,14 @@
     <string name="home_folder">klasör</string>
     <string name="home_folder_tap_to_name">ad vermek için dokun</string>
 
-    <string name="home_refresh">yenile</string>
-    <string name="home_refreshing">yenileniyor</string>
-    <string name="home_job_failed">başarısız:</string>
-    <string name="home_job_whole_log">tüm günlük</string>
-    <string name="home_job_less">daha az</string>
-    <string name="home_job_copy">kopyala</string>
     <string name="home_settings">ayarlar</string>
 
     <string name="home_linux_window">Linux</string>
-    <string name="home_news_close">kapat</string>
     <string name="home_news_off">haberleri bir daha gösterme</string>
     <string name="home_news_days">gün</string>
     <string name="home_news_hours">saat</string>
     <string name="home_news_minutes">dk</string>
     <string name="home_news_seconds">sn</string>
-    <string name="home_clear_text">temizle</string>
     <string name="home_create_wallpaper">duvar kâğıdı</string>
-    <string name="home_back_to_voice">sese dön</string>
+    <string name="home_removed">kaldırıldı: %1$s</string>
 </resources>

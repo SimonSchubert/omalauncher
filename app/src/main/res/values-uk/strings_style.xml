@@ -36,16 +36,11 @@
     <string name="style_unfolded_pages">сторінки</string>
     <string name="style_unfolded_columns">стовпці основного екрана</string>
     <string name="style_corners">кути</string>
-    <string name="style_corners_edge">прямі</string>
-    <string name="style_corners_soft">м\'які</string>
-    <string name="style_corners_round">заокруглені</string>
     <string name="style_gaps_in">відступи всередині</string>
     <string name="style_gaps_out">відступи зовні</string>
     <string name="style_border_width">товщина рамки</string>
     <string name="style_opacity">непрозорість</string>
     <string name="style_frosted_glass">матове скло</string>
-    <string name="style_on">увімк</string>
-    <string name="style_off">вимк</string>
     <string name="style_status_bar">рядок стану</string>
     <string name="style_bars_background">фон</string>
     <string name="style_font">шрифт</string>
@@ -147,12 +142,9 @@
     <string name="gestures_has_errors">%1$s (з помилками)</string>
     <string name="gestures_missing">%1$s (немає файлу)</string>
     <string name="gestures_edit">змінити</string>
-    <string name="gestures_lock_allow">увімкнути</string>
-    <string name="gestures_lock_settings">налаштування</string>
     <string name="gestures_lock_on">блокування екрана увімкнено</string>
     <string name="gestures_lock_off">блокування екрана вимкнено</string>
     <string name="gestures_lock_why">android дозволяє лаунчеру блокувати екран лише через службу спеціальних можливостей. служба omalauncher також дає агентам у linux користуватися екраном. увімкніть її у списку, що відкриється</string>
-    <string name="gestures_lock_restricted">якщо android пише «налаштування з обмеженнями»: про додаток › ⋮ › дозволити налаштування з обмеженнями, потім увімкніть</string>
     <string name="gestures_hint">панелі — це owl-файли, і список додатків теж: змінюйте їх як віджети або створіть нову через агента в меню головного екрана. якщо на свайп угору нічого не призначено, натискання на рядок введення все одно відкриває список додатків</string>
     <string name="gestures_stock_drawer">стандартний список додатків</string>
     <string name="gestures_drawer_shows">список додатків → %1$s</string>
@@ -162,12 +154,6 @@
     <string name="gestures_keybar_until_fixed">панель клавіш терміналу буде стандартною, доки помилку не виправлено: %1$s</string>
     <string name="gestures_strip_until_fixed">панель додатків буде стандартною, доки помилку не виправлено: %1$s</string>
 
-    <string name="agents_title">ШІ-агенти</string>
-    <string name="agents_intro">Встановлюються як в Omarchy, більшість через mise. Вхід відкривається в браузері; ключі вставляйте з буфера обміну клавіатури.</string>
-    <string name="agents_open">відкрити</string>
-    <string name="agents_remove">видалити</string>
-    <string name="agents_still_running">%1$s ще працює: закрийте його і спробуйте видалити знову</string>
-    <string name="agents_install">встановити</string>
     <string name="style_parallax">паралакс шпалер</string>
     <string name="gestures_store">більше панелей у магазині</string>
     <string name="style_app_animation">анімація відкриття додатків</string>

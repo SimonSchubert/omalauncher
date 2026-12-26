@@ -132,4 +132,8 @@
     <string name="voice_screen_off">der agent sieht den bildschirm nicht</string>
     <string name="voice_screen_why">android lässt einen agenten den bildschirm nur über eine bedienungshilfe sehen. schalte die von omalauncher in der liste ein, die sich öffnet: dann liest der agent den bildschirm und tippt und schreibt nur in apps, die du erlaubst. dieselbe bedienungshilfe sperrt den bildschirm beim doppeltippen</string>
     <string name="voice_message_waits">deine nachricht geht an %1$s, sobald das hier fertig ist</string>
+    <string name="voice_assistant">assistent des smartphones</string>
+    <string name="voice_assistant_on">halte die ein/aus-taste gedrückt oder wische aus einer unteren ecke, um über jeder app zu sprechen</string>
+    <string name="voice_assistant_off">wähle %1$s als app für den digitalen assistenten. halte dann die ein/aus-taste gedrückt oder wische aus einer unteren ecke, um über jeder app zu sprechen</string>
+    <string name="voice_assistant_texts">android gibt dem assistenten auch zugriff auf deine sms und anrufliste. widgets können sie trotzdem erst nutzen, wenn du es erlaubst</string>
 </resources>

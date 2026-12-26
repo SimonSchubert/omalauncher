@@ -34,7 +34,6 @@
     <string name="home_widget_needs">are nevoie de %1$s</string>
     <string name="home_installing">se instalează…</string>
     <string name="home_install">instalează</string>
-    <string name="home_retry">reîncearcă</string>
     <string name="home_fix_with_agent">repară cu un agent</string>
     <string name="home_widget_needs_linux">are nevoie de Linux</string>
     <string name="home_widget_needs_linux_text">rulează comenzi în Arch Linux, care e opțional</string>
@@ -49,21 +48,13 @@
     <string name="home_app_has_notifications">%1$s, are notificări</string>
     <string name="home_folder">dosar</string>
     <string name="home_folder_tap_to_name">atinge pentru a-i da un nume</string>
-    <string name="home_refresh">actualizează</string>
-    <string name="home_refreshing">se actualizează</string>
-    <string name="home_job_failed">nu a reușit:</string>
-    <string name="home_job_whole_log">tot jurnalul</string>
-    <string name="home_job_less">mai puțin</string>
-    <string name="home_job_copy">copiază</string>
     <string name="home_settings">setări</string>
     <string name="home_linux_window">Linux</string>
-    <string name="home_news_close">închide</string>
     <string name="home_news_off">nu mai afișa noutăți</string>
     <string name="home_news_days">zile</string>
     <string name="home_news_hours">ore</string>
     <string name="home_news_minutes">min</string>
     <string name="home_news_seconds">sec</string>
-    <string name="home_clear_text">șterge</string>
     <string name="home_create_wallpaper">imagine de fundal</string>
-    <string name="home_back_to_voice">înapoi la voce</string>
+    <string name="home_removed">eliminat: %1$s</string>
 </resources>

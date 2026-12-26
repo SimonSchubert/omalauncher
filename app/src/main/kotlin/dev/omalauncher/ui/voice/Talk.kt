@@ -1,13 +1,12 @@
 package dev.omalauncher.ui.voice
 
 import android.Manifest
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import dev.omalauncher.system.hasPermission
+import dev.omalauncher.ui.rememberAskPermission
 import dev.omalauncher.voice.Speech
 import dev.omalauncher.voice.VoiceSession
 
@@ -27,7 +26,7 @@ internal fun rememberTalk(
         speech.start(hold = true, quietStop = after, waitStop = QUIET_STOP_MS) { heard -> if (heard.isNotBlank()) session.ask(heard) }
     }
 
-    val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted -> if (granted) listen() }
+    val askMic = rememberAskPermission(Manifest.permission.RECORD_AUDIO) { granted -> if (granted) listen() }
     return {
         haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
         if (speech.listening) {
@@ -35,7 +34,7 @@ internal fun rememberTalk(
         } else if (context.hasPermission(Manifest.permission.RECORD_AUDIO)) {
             listen()
         } else {
-            permission.launch(Manifest.permission.RECORD_AUDIO)
+            askMic()
         }
     }
 }

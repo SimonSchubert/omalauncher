@@ -7,7 +7,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import dev.omalauncher.ui.files.FilesScreen
 
-class FilesActivity : InstantActivity() {
+class FilesActivity : LauncherActivity() {
     private var startPath by mutableStateOf(DEFAULT_PATH)
 
     override fun create(savedInstanceState: Bundle?) {

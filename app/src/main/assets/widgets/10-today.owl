@@ -748,6 +748,200 @@ widget "today" {
         "Last Quarter": "laatste kwartier", "Waning Crescent": "afnemende sikkel"
       }, phase, lower(phase)) + " · ${lit}% verlicht"
     }
+    sv {
+      title: "väder"; loading: "väder…"; offline: "väder offline"; city: "ort · tomt = auto"; here: "använd min plats"; source: "källa"
+      feels: "känns som"; humidity: "luftfuktighet"; rainToday: "regn i dag"; uv: "uv-index"; pressure: "lufttryck"
+      visibility: "sikt"; next24: "närmaste 24 timmarna"; now: "nu"; days: "3 dagar"; today: "i dag"
+      sunrise: "soluppgång"; sunset: "solnedgång"; moon: "måne"; kmh: "km/h"; yr: "öppna yr.no ↗"
+      monthYear: "LLLL yyyy"
+      sky: (code, desc) => get({
+        "113": "klart", "116": "halvklart", "119": "molnigt", "122": "mulet", "143": "dis",
+        "176": "regn på sina håll", "179": "snö på sina håll", "182": "snöblandat regn på sina håll", "185": "underkylt duggregn på sina håll",
+        "200": "åska på sina håll", "227": "snödrev", "230": "snöstorm", "248": "dimma", "260": "underkyld dimma",
+        "263": "lätt duggregn på sina håll", "266": "lätt duggregn", "281": "underkylt duggregn", "284": "kraftigt underkylt duggregn",
+        "293": "lätt regn på sina håll", "296": "lätt regn", "299": "tidvis måttligt regn", "302": "måttligt regn",
+        "305": "tidvis kraftigt regn", "308": "kraftigt regn", "311": "lätt underkylt regn", "314": "kraftigt underkylt regn",
+        "317": "lätt snöblandat regn", "320": "kraftigt snöblandat regn", "323": "lätt snöfall på sina håll", "326": "lätt snöfall",
+        "329": "måttligt snöfall på sina håll", "332": "måttligt snöfall", "335": "kraftigt snöfall på sina håll", "338": "kraftigt snöfall",
+        "350": "iskorn", "353": "lätta regnskurar", "356": "kraftiga regnskurar", "359": "skyfall",
+        "362": "lätta byar av snöblandat regn", "365": "kraftiga byar av snöblandat regn", "368": "lätta snöbyar",
+        "371": "kraftiga snöbyar", "374": "lätta byar av iskorn", "377": "kraftiga byar av iskorn",
+        "386": "lätt regn och åska", "389": "kraftigt regn och åska", "392": "lätt snöfall och åska",
+        "395": "kraftigt snöfall och åska"
+      }, code, lower(trim(desc)))
+      wind: dir => "vind " + get({
+        "E": "O", "ENE": "ONO", "NE": "NO", "NNE": "NNO", "ESE": "OSO", "SE": "SO", "SSE": "SSO",
+        "SSW": "SSV", "SW": "SV", "WSW": "VSV", "W": "V", "WNW": "VNV", "NW": "NV", "NNW": "NNV"
+      }, dir, dir)
+      uvLevel: uv => uv >= 8 ? "mycket högt" : uv >= 6 ? "högt" : uv >= 3 ? "måttligt" : "lågt"
+      phase: (phase, lit) => get({
+        "New Moon": "nymåne", "Waxing Crescent": "tilltagande skära", "First Quarter": "första kvarteret",
+        "Waxing Gibbous": "tilltagande måne", "Full Moon": "fullmåne", "Waning Gibbous": "avtagande måne",
+        "Last Quarter": "sista kvarteret", "Waning Crescent": "avtagande skära"
+      }, phase, lower(phase)) + " · ${lit}% belyst"
+    }
+    el {
+      title: "καιρός"; loading: "καιρός…"; offline: "καιρός εκτός σύνδεσης"; city: "πόλη · κενό = αυτόματα"; here: "χρήση της τοποθεσίας μου"; source: "πηγή"
+      feels: "αίσθηση"; humidity: "υγρασία"; rainToday: "βροχή σήμερα"; uv: "δείκτης uv"; pressure: "πίεση"
+      visibility: "ορατότητα"; next24: "επόμενες 24 ώρες"; now: "τώρα"; days: "3 ημέρες"; today: "σήμερα"
+      sunrise: "ανατολή"; sunset: "δύση"; moon: "σελήνη"; kmh: "χλμ/ώ"; yr: "άνοιγμα yr.no ↗"
+      monthYear: "LLLL yyyy"
+      sky: (code, desc) => get({
+        "113": "αίθριος", "116": "αραιή συννεφιά", "119": "συννεφιά", "122": "πυκνή συννεφιά", "143": "καταχνιά",
+        "176": "κατά τόπους βροχή", "179": "κατά τόπους χιόνι", "182": "κατά τόπους χιονόνερο", "185": "κατά τόπους παγωμένο ψιλόβροχο",
+        "200": "κατά τόπους καταιγίδες", "227": "χιόνι με άνεμο", "230": "χιονοθύελλα", "248": "ομίχλη", "260": "παγωμένη ομίχλη",
+        "263": "κατά τόπους ασθενές ψιλόβροχο", "266": "ασθενές ψιλόβροχο", "281": "παγωμένο ψιλόβροχο", "284": "έντονο παγωμένο ψιλόβροχο",
+        "293": "κατά τόπους ασθενής βροχή", "296": "ασθενής βροχή", "299": "κατά διαστήματα μέτρια βροχή", "302": "μέτρια βροχή",
+        "305": "κατά διαστήματα ισχυρή βροχή", "308": "ισχυρή βροχή", "311": "ασθενής παγωμένη βροχή", "314": "ισχυρή παγωμένη βροχή",
+        "317": "ασθενές χιονόνερο", "320": "ισχυρό χιονόνερο", "323": "κατά τόπους ασθενές χιόνι", "326": "ασθενές χιόνι",
+        "329": "κατά τόπους μέτριο χιόνι", "332": "μέτριο χιόνι", "335": "κατά τόπους πυκνό χιόνι", "338": "πυκνό χιόνι",
+        "350": "κόκκοι πάγου", "353": "ασθενείς μπόρες", "356": "ισχυρές μπόρες", "359": "καταρρακτώδης βροχή",
+        "362": "ασθενείς μπόρες με χιονόνερο", "365": "ισχυρές μπόρες με χιονόνερο", "368": "ασθενείς χιονοπτώσεις",
+        "371": "ισχυρές χιονοπτώσεις", "374": "ασθενείς μπόρες με κόκκους πάγου", "377": "ισχυρές μπόρες με κόκκους πάγου",
+        "386": "ασθενής βροχή με κεραυνούς", "389": "ισχυρή βροχή με κεραυνούς", "392": "ασθενές χιόνι με κεραυνούς",
+        "395": "πυκνό χιόνι με κεραυνούς"
+      }, code, lower(trim(desc)))
+      wind: dir => "άνεμος " + get({
+        "N": "Β", "NNE": "ΒΒΑ", "NE": "ΒΑ", "ENE": "ΑΒΑ", "E": "Α", "ESE": "ΑΝΑ", "SE": "ΝΑ", "SSE": "ΝΝΑ",
+        "S": "Ν", "SSW": "ΝΝΔ", "SW": "ΝΔ", "WSW": "ΔΝΔ", "W": "Δ", "WNW": "ΔΒΔ", "NW": "ΒΔ", "NNW": "ΒΒΔ"
+      }, dir, dir)
+      uvLevel: uv => uv >= 8 ? "πολύ υψηλός" : uv >= 6 ? "υψηλός" : uv >= 3 ? "μέτριος" : "χαμηλός"
+      phase: (phase, lit) => get({
+        "New Moon": "νέα σελήνη", "Waxing Crescent": "αύξων μηνίσκος", "First Quarter": "πρώτο τέταρτο",
+        "Waxing Gibbous": "αύξων αμφίκυρτος", "Full Moon": "πανσέληνος", "Waning Gibbous": "φθίνων αμφίκυρτος",
+        "Last Quarter": "τελευταίο τέταρτο", "Waning Crescent": "φθίνων μηνίσκος"
+      }, phase, lower(phase)) + " · φωτισμός ${lit}%"
+    }
+    da {
+      title: "vejr"; loading: "vejr…"; offline: "vejr offline"; city: "by · tom = auto"; here: "brug min placering"; source: "kilde"
+      feels: "føles som"; humidity: "luftfugtighed"; rainToday: "regn i dag"; uv: "uv-indeks"; pressure: "lufttryk"
+      visibility: "sigtbarhed"; next24: "næste 24 timer"; now: "nu"; days: "3 dage"; today: "i dag"
+      sunrise: "solopgang"; sunset: "solnedgang"; moon: "måne"; kmh: "km/t"; yr: "åbn yr.no ↗"
+      monthYear: "LLLL yyyy"
+      sky: (code, desc) => get({
+        "113": "klart", "116": "delvis skyet", "119": "skyet", "122": "overskyet", "143": "dis",
+        "176": "regn nogle steder", "179": "sne nogle steder", "182": "slud nogle steder", "185": "isslag nogle steder",
+        "200": "torden nogle steder", "227": "snefygning", "230": "snestorm", "248": "tåge", "260": "frysende tåge",
+        "263": "let støvregn nogle steder", "266": "let støvregn", "281": "frysende støvregn", "284": "kraftig frysende støvregn",
+        "293": "let regn nogle steder", "296": "let regn", "299": "moderat regn til tider", "302": "moderat regn",
+        "305": "kraftig regn til tider", "308": "kraftig regn", "311": "let frysende regn", "314": "kraftig frysende regn",
+        "317": "let slud", "320": "kraftig slud", "323": "let sne nogle steder", "326": "let sne",
+        "329": "moderat sne nogle steder", "332": "moderat sne", "335": "kraftig sne nogle steder", "338": "kraftig sne",
+        "350": "iskorn", "353": "lette regnbyger", "356": "kraftige regnbyger", "359": "skybrud",
+        "362": "lette sludbyger", "365": "kraftige sludbyger", "368": "lette snebyger",
+        "371": "kraftige snebyger", "374": "lette byger af iskorn", "377": "kraftige byger af iskorn",
+        "386": "let regn og torden", "389": "kraftig regn og torden", "392": "let sne og torden",
+        "395": "kraftig sne og torden"
+      }, code, lower(trim(desc)))
+      wind: dir => "vind " + get({
+        "E": "Ø", "ENE": "ØNØ", "NE": "NØ", "NNE": "NNØ", "ESE": "ØSØ", "SE": "SØ", "SSE": "SSØ",
+        "SSW": "SSV", "SW": "SV", "WSW": "VSV", "W": "V", "WNW": "VNV", "NW": "NV", "NNW": "NNV"
+      }, dir, dir)
+      uvLevel: uv => uv >= 8 ? "meget højt" : uv >= 6 ? "højt" : uv >= 3 ? "moderat" : "lavt"
+      phase: (phase, lit) => get({
+        "New Moon": "nymåne", "Waxing Crescent": "tiltagende månesegl", "First Quarter": "første kvarter",
+        "Waxing Gibbous": "tiltagende måne", "Full Moon": "fuldmåne", "Waning Gibbous": "aftagende måne",
+        "Last Quarter": "sidste kvarter", "Waning Crescent": "aftagende månesegl"
+      }, phase, lower(phase)) + " · ${lit}% oplyst"
+    }
+    fi {
+      title: "sää"; loading: "sää…"; offline: "sää offline"; city: "kaupunki · tyhjä = auto"; here: "käytä sijaintiani"; source: "lähde"
+      feels: "tuntuu kuin"; humidity: "kosteus"; rainToday: "sadetta tänään"; uv: "uv-indeksi"; pressure: "ilmanpaine"
+      visibility: "näkyvyys"; next24: "seuraavat 24 tuntia"; now: "nyt"; days: "3 päivää"; today: "tänään"
+      sunrise: "auringonnousu"; sunset: "auringonlasku"; moon: "kuu"; kmh: "km/h"; yr: "avaa yr.no ↗"
+      monthYear: "LLLL yyyy"
+      sky: (code, desc) => get({
+        "113": "selkeää", "116": "puolipilvistä", "119": "pilvistä", "122": "täysin pilvistä", "143": "utua",
+        "176": "paikoin sadetta", "179": "paikoin lumisadetta", "182": "paikoin räntää", "185": "paikoin jäätävää tihkua",
+        "200": "paikoin ukkosta", "227": "lumituiskua", "230": "lumimyrsky", "248": "sumua", "260": "jäätävää sumua",
+        "263": "paikoin tihkua", "266": "tihkua", "281": "jäätävää tihkua", "284": "voimakasta jäätävää tihkua",
+        "293": "paikoin heikkoa sadetta", "296": "heikkoa sadetta", "299": "ajoittain kohtalaista sadetta", "302": "kohtalaista sadetta",
+        "305": "ajoittain voimakasta sadetta", "308": "voimakasta sadetta", "311": "heikkoa jäätävää sadetta", "314": "voimakasta jäätävää sadetta",
+        "317": "heikkoa räntäsadetta", "320": "voimakasta räntäsadetta", "323": "paikoin heikkoa lumisadetta", "326": "heikkoa lumisadetta",
+        "329": "paikoin kohtalaista lumisadetta", "332": "kohtalaista lumisadetta", "335": "paikoin sakeaa lumisadetta", "338": "sakeaa lumisadetta",
+        "350": "jääjyväsiä", "353": "heikkoja sadekuuroja", "356": "voimakkaita sadekuuroja", "359": "rankkasadetta",
+        "362": "heikkoja räntäkuuroja", "365": "voimakkaita räntäkuuroja", "368": "heikkoja lumikuuroja",
+        "371": "sakeita lumikuuroja", "374": "heikkoja jääjyväskuuroja", "377": "voimakkaita jääjyväskuuroja",
+        "386": "heikkoa sadetta ja ukkosta", "389": "voimakasta sadetta ja ukkosta", "392": "heikkoa lumisadetta ja ukkosta",
+        "395": "sakeaa lumisadetta ja ukkosta"
+      }, code, lower(trim(desc)))
+      // Eight points: the sixteen's in-between ones go to the nearer of north, east, south and west.
+      wind: dir => get({
+        "N": "pohjois", "NNE": "pohjois", "NE": "koillis", "ENE": "itä", "E": "itä", "ESE": "itä",
+        "SE": "kaakkois", "SSE": "etelä", "S": "etelä", "SSW": "etelä", "SW": "lounais", "WSW": "länsi",
+        "W": "länsi", "WNW": "länsi", "NW": "luoteis", "NNW": "pohjois"
+      }, dir, "") + "tuuli"
+      uvLevel: uv => uv >= 8 ? "hyvin korkea" : uv >= 6 ? "korkea" : uv >= 3 ? "kohtalainen" : "matala"
+      phase: (phase, lit) => get({
+        "New Moon": "uusikuu", "Waxing Crescent": "kasvava sirppi", "First Quarter": "ensimmäinen neljännes",
+        "Waxing Gibbous": "kasvava kuu", "Full Moon": "täysikuu", "Waning Gibbous": "vähenevä kuu",
+        "Last Quarter": "viimeinen neljännes", "Waning Crescent": "vähenevä sirppi"
+      }, phase, lower(phase)) + " · valaistu ${lit} %"
+    }
+    nb {
+      title: "vær"; loading: "vær…"; offline: "vær uten nett"; city: "sted · tomt = auto"; here: "bruk posisjonen min"; source: "kilde"
+      feels: "føles som"; humidity: "luftfuktighet"; rainToday: "regn i dag"; uv: "uv-indeks"; pressure: "lufttrykk"
+      visibility: "sikt"; next24: "neste 24 timer"; now: "nå"; days: "3 dager"; today: "i dag"
+      sunrise: "soloppgang"; sunset: "solnedgang"; moon: "måne"; kmh: "km/t"; yr: "åpne yr.no ↗"
+      monthYear: "LLLL yyyy"
+      sky: (code, desc) => get({
+        "113": "klart", "116": "delvis skyet", "119": "skyet", "122": "overskyet", "143": "dis",
+        "176": "regn noen steder", "179": "snø noen steder", "182": "sludd noen steder", "185": "underkjølt yr noen steder",
+        "200": "torden noen steder", "227": "snøfokk", "230": "snøstorm", "248": "tåke", "260": "underkjølt tåke",
+        "263": "lett yr noen steder", "266": "lett yr", "281": "underkjølt yr", "284": "kraftig underkjølt yr",
+        "293": "lett regn noen steder", "296": "lett regn", "299": "moderat regn til tider", "302": "moderat regn",
+        "305": "kraftig regn til tider", "308": "kraftig regn", "311": "lett underkjølt regn", "314": "kraftig underkjølt regn",
+        "317": "lett sludd", "320": "kraftig sludd", "323": "lett snø noen steder", "326": "lett snø",
+        "329": "moderat snø noen steder", "332": "moderat snø", "335": "kraftig snø noen steder", "338": "kraftig snø",
+        "350": "iskorn", "353": "lette regnbyger", "356": "kraftige regnbyger", "359": "styrtregn",
+        "362": "lette sluddbyger", "365": "kraftige sluddbyger", "368": "lette snøbyger",
+        "371": "kraftige snøbyger", "374": "lette byger av iskorn", "377": "kraftige byger av iskorn",
+        "386": "lett regn og torden", "389": "kraftig regn og torden", "392": "lett snø og torden",
+        "395": "kraftig snø og torden"
+      }, code, lower(trim(desc)))
+      wind: dir => "vind " + get({
+        "E": "Ø", "ENE": "ØNØ", "NE": "NØ", "NNE": "NNØ", "ESE": "ØSØ", "SE": "SØ", "SSE": "SSØ",
+        "SSW": "SSV", "SW": "SV", "WSW": "VSV", "W": "V", "WNW": "VNV", "NW": "NV", "NNW": "NNV"
+      }, dir, dir)
+      uvLevel: uv => uv >= 8 ? "svært høy" : uv >= 6 ? "høy" : uv >= 3 ? "moderat" : "lav"
+      phase: (phase, lit) => get({
+        "New Moon": "nymåne", "Waxing Crescent": "voksende månesigd", "First Quarter": "første kvarter",
+        "Waxing Gibbous": "voksende måne", "Full Moon": "fullmåne", "Waning Gibbous": "minkende måne",
+        "Last Quarter": "siste kvarter", "Waning Crescent": "minkende månesigd"
+      }, phase, lower(phase)) + " · ${lit} % belyst"
+    }
+    sk {
+      title: "počasie"; loading: "počasie…"; offline: "počasie offline"; city: "mesto · prázdne = auto"; here: "použiť moju polohu"; source: "zdroj"
+      feels: "pocitovo"; humidity: "vlhkosť"; rainToday: "zrážky dnes"; uv: "uv index"; pressure: "tlak"
+      visibility: "viditeľnosť"; next24: "ďalších 24 hodín"; now: "teraz"; days: "3 dni"; today: "dnes"
+      sunrise: "východ slnka"; sunset: "západ slnka"; moon: "mesiac"; kmh: "km/h"; yr: "otvoriť yr.no ↗"
+      monthYear: "LLLL yyyy"
+      sky: (code, desc) => get({
+        "113": "jasno", "116": "polojasno", "119": "oblačno", "122": "zamračené", "143": "opar",
+        "176": "miestami dážď", "179": "miestami sneh", "182": "miestami dážď so snehom", "185": "miestami mrznúce mrholenie",
+        "200": "miestami búrky", "227": "zvírený sneh", "230": "snehová víchrica", "248": "hmla", "260": "mrznúca hmla",
+        "263": "miestami slabé mrholenie", "266": "slabé mrholenie", "281": "mrznúce mrholenie", "284": "silné mrznúce mrholenie",
+        "293": "miestami slabý dážď", "296": "slabý dážď", "299": "chvíľami mierny dážď", "302": "mierny dážď",
+        "305": "chvíľami silný dážď", "308": "silný dážď", "311": "slabý mrznúci dážď", "314": "silný mrznúci dážď",
+        "317": "slabý dážď so snehom", "320": "silný dážď so snehom", "323": "miestami slabé sneženie", "326": "slabé sneženie",
+        "329": "miestami mierne sneženie", "332": "mierne sneženie", "335": "miestami silné sneženie", "338": "silné sneženie",
+        "350": "zmrznutý dážď", "353": "slabé prehánky", "356": "silné prehánky", "359": "prívalový dážď",
+        "362": "slabé prehánky dažďa so snehom", "365": "silné prehánky dažďa so snehom", "368": "slabé snehové prehánky",
+        "371": "silné snehové prehánky", "374": "slabé prehánky zmrznutého dažďa", "377": "silné prehánky zmrznutého dažďa",
+        "386": "slabý dážď s búrkou", "389": "silný dážď s búrkou", "392": "slabé sneženie s búrkou",
+        "395": "silné sneženie s búrkou"
+      }, code, lower(trim(desc)))
+      wind: dir => "vietor " + get({
+        "N": "S", "NNE": "SSV", "NE": "SV", "ENE": "VSV", "E": "V", "ESE": "VJV", "SE": "JV", "SSE": "JJV",
+        "S": "J", "SSW": "JJZ", "SW": "JZ", "WSW": "ZJZ", "W": "Z", "WNW": "ZSZ", "NW": "SZ", "NNW": "SSZ"
+      }, dir, dir)
+      uvLevel: uv => uv >= 8 ? "veľmi vysoký" : uv >= 6 ? "vysoký" : uv >= 3 ? "stredný" : "nízky"
+      phase: (phase, lit) => get({
+        "New Moon": "nov", "Waxing Crescent": "dorastajúci kosáčik", "First Quarter": "prvá štvrť",
+        "Waxing Gibbous": "dorastajúci mesiac", "Full Moon": "spln", "Waning Gibbous": "ubúdajúci mesiac",
+        "Last Quarter": "posledná štvrť", "Waning Crescent": "ubúdajúci kosáčik"
+      }, phase, lower(phase)) + " · osvetlené ${lit} %"
+    }
   }
 
   source now = clock every 1m
@@ -957,7 +1151,7 @@ widget "today" {
         gap: 6
         align: center
         Text { text: fmtTime(now, "d"); fontSize: 20; width: 28; maxLines: 1 }
-        Text { text: lower(fmtTime(now, "EEEE")); style: label; color: accent; weight: 1; maxLines: 1 }
+        Text { text: lower(fmtTime(now, "cccc")); style: label; color: accent; weight: 1; maxLines: 1 }
         if !narrow {
           Text { text: lower(fmtTime(now, "MMMM")); style: small; color: muted; width: 76; align: end; maxLines: 1 }
         }
@@ -970,7 +1164,7 @@ widget "today" {
         Column {
           gap: 0
           weight: 1
-          Text { text: lower(fmtTime(now, "EEEE")); style: label; color: accent; maxLines: 1 }
+          Text { text: lower(fmtTime(now, "cccc")); style: label; color: accent; maxLines: 1 }
           Text { text: lower(fmtTime(now, str.monthYear)); style: small; color: muted; maxLines: 1 }
         }
       }
