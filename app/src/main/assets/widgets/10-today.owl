@@ -942,6 +942,39 @@ widget "today" {
         "Last Quarter": "posledná štvrť", "Waning Crescent": "ubúdajúci kosáčik"
       }, phase, lower(phase)) + " · osvetlené ${lit} %"
     }
+    ca {
+      title: "temps"; loading: "temps…"; offline: "temps sense connexió"; city: "ciutat · buit = auto"; here: "usa la meva ubicació"; source: "font"
+      feels: "sensació"; humidity: "humitat"; rainToday: "pluja avui"; uv: "índex uv"; pressure: "pressió"
+      visibility: "visibilitat"; next24: "properes 24 hores"; now: "ara"; days: "3 dies"; today: "avui"
+      sunrise: "sortida del sol"; sunset: "posta de sol"; moon: "lluna"; kmh: "km/h"; yr: "obre yr.no ↗"
+      monthYear: "LLLL yyyy"
+      sky: (code, desc) => get({
+        "113": "serè", "116": "parcialment ennuvolat", "119": "ennuvolat", "122": "cobert", "143": "boirina",
+        "176": "pluja dispersa", "179": "neu dispersa", "182": "aiguaneu dispersa", "185": "plugim glaçat dispers",
+        "200": "tempestes disperses", "227": "torb", "230": "torb intens", "248": "boira", "260": "boira gebradora",
+        "263": "plugim feble dispers", "266": "plugim feble", "281": "plugim glaçat", "284": "plugim glaçat intens",
+        "293": "pluja feble dispersa", "296": "pluja feble", "299": "pluja moderada a estones", "302": "pluja moderada",
+        "305": "pluja forta a estones", "308": "pluja forta", "311": "pluja glaçada feble", "314": "pluja glaçada forta",
+        "317": "aiguaneu feble", "320": "aiguaneu forta", "323": "nevada feble dispersa", "326": "nevada feble",
+        "329": "nevada moderada dispersa", "332": "nevada moderada", "335": "nevada forta dispersa", "338": "nevada forta",
+        "350": "calabruix fi", "353": "ruixats febles", "356": "ruixats forts", "359": "xàfecs torrencials",
+        "362": "ruixats febles d'aiguaneu", "365": "ruixats forts d'aiguaneu", "368": "ruixats febles de neu",
+        "371": "ruixats forts de neu", "374": "ruixats febles de calabruix", "377": "ruixats forts de calabruix",
+        "386": "pluja feble amb trons", "389": "pluja forta amb trons", "392": "neu feble amb trons",
+        "395": "neu forta amb trons"
+      }, code, lower(trim(desc)))
+      wind: dir => "vent " + get({
+        "N": "del nord", "NNE": "del nord", "NE": "del nord-est", "ENE": "de l'est", "E": "de l'est", "ESE": "de l'est",
+        "SE": "del sud-est", "SSE": "del sud", "S": "del sud", "SSW": "del sud", "SW": "del sud-oest", "WSW": "de l'oest",
+        "W": "de l'oest", "WNW": "de l'oest", "NW": "del nord-oest", "NNW": "del nord"
+      }, dir, lower(dir))
+      uvLevel: uv => uv >= 8 ? "molt alt" : uv >= 6 ? "alt" : uv >= 3 ? "moderat" : "baix"
+      phase: (phase, lit) => get({
+        "New Moon": "lluna nova", "Waxing Crescent": "lluna creixent", "First Quarter": "quart creixent",
+        "Waxing Gibbous": "gibosa creixent", "Full Moon": "lluna plena", "Waning Gibbous": "gibosa minvant",
+        "Last Quarter": "quart minvant", "Waning Crescent": "lluna minvant"
+      }, phase, lower(phase)) + " · ${lit}% il·luminada"
+    }
   }
 
   source now = clock every 1m

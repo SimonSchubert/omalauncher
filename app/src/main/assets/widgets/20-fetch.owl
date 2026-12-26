@@ -543,6 +543,24 @@ widget "fetch" {
         "failing": "porucha", "wireless": "bezdrôtovo", "dock": "dok"
       }, w, w)
     }
+    ca {
+      uptime: "uptime"; packages: "paquets"; display: "pantalla"; theme: "tema"; memory: "memòria"; disk: "disc"
+      battery: "bateria"; apps: "apps"; byDefault: "per defecte"; phone: "telèfon"; device: "dispositiu"; hardware: "maquinari"
+      network: "xarxa"; launcher: "launcher"; security: "seguretat"; build: "compilació"; locale: "idioma"; cores: "nuclis"
+      storage: "emmagatzematge"; speed: "velocitat"; received: "rebut"; sent: "enviat"; mobile: "mòbil"
+      level: "nivell"; temperature: "temperatura"; voltage: "voltatge"; health: "salut"; cycles: "cicles"
+      technology: "tecnologia"; version: "versió"; explicit: "explícits"; upgraded: "actualitzat"; never: "mai"
+      unknown: "desconegut"; installLinux: "instal·la linux"
+      notInstalled: "no instal·lat. arch linux arm afegeix un terminal, agents i pacman al launcher."
+      upTo: ghz => " · fins a ${ghz} GHz"
+      androidApps: n => "${n} " + (n == 1 ? "aplicació" : "aplicacions") + " d'android"
+      appCount: n => "${n} " + (n == 1 ? "aplicació" : "aplicacions")
+      word: w => get({
+        "charging": "carregant", "plugged in": "endollat", "on battery": "amb bateria", "good": "bona",
+        "overheating": "sobreescalfada", "dead": "inservible", "over voltage": "sobretensió", "cold": "freda",
+        "failing": "falla", "wireless": "sense fil", "dock": "base"
+      }, w, w)
+    }
   }
 
   // The phone, from Android: works without Linux.

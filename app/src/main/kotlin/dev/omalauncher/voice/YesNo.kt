@@ -39,6 +39,12 @@ internal object YesNo {
             "súhlasím|povoliť|povoľ|povoľte|povoľ to|povoľte to|povoľujem|môžeš|môžete|môže byť|v poriadku|nie je problém|žiadny problém|Žiadny problém|" +
             "urob to|urobte to|sprav to|spravte to|vykonaj to|vykonajte to|spusti to|spustite to|pokračuj|pokračujte|do toho|poďme na to)"
 
+    private const val CATALAN_YES =
+        "(?:sí|sí sí|i tant|i tant que sí|és clar|És clar|és clar que sí|És clar que sí|esclar|esclar que sí|clar|clar que sí|d'acord|d’acord|hi estic d'acord|hi estic d’acord|" +
+            "molt bé|està bé|em sembla bé|perfecte|correcte|segur|per descomptat|naturalment|cap problema|no hi ha cap problema|no hi ha problema|" +
+            "permet|permet-ho|ho permeto|t'ho permeto|t’ho permeto|autoritza|autoritza-ho|ho autoritzo|aprova|aprova-ho|ho aprovo|accepta|accepto|" +
+            "pots|pots fer-ho|fes-ho|fes ho|executa-ho|executa ho|endavant|tira endavant|continua|som-hi|som hi)"
+
     private const val HUNGARIAN_YES =
         "(?:igen|persze(?!,? hogy n)|hát persze(?!,? hogy n)|jó|jól van|jó lesz|rendben|rendben van|oké|okés|oksa|naná|hogyne|természetesen|biztosan|nyugodtan|" +
             "egyetértek|engedélyezés|engedélyezem|engedélyezd|engedélyezze|engedem|megengedem|mehet|csináld|csinálja|csináld meg|csinálja meg|" +
@@ -105,7 +111,7 @@ internal object YesNo {
     private const val POLITE =
         "(?:please|thanks|thank you|bitte|danke|por favor|gracias|s'il te plaît|s'il vous plaît|s’il te plaît|s’il vous plaît|merci|obrigado|obrigada|" +
             "tolong|terima kasih|пожалуйста|спасибо|будь ласка|дякую|lütfen|teşekkürler|per favore|grazie|cảm ơn|من فضلك|لو سمحت|شكر$AN|لطفا|ممنون|" +
-            "proszę|dziękuję|dzięki|prosím|děkuji|díky|ďakujem|Ďakujem|vďaka|kérlek|kérem|köszönöm|köszi|te rog|vă rog|mulțumesc|mersi|alsjeblieft|alstublieft|dank je|dank u|bedankt|tack|tack så mycket|snälla|tak|mange tak|tusind tak|kiitos|kiitti|kiitoksia|ole kiltti|takk|takk skal du ha|tusen takk|mange takk|vær så snill|er du snill|" +
+            "proszę|dziękuję|dzięki|prosím|děkuji|díky|ďakujem|Ďakujem|vďaka|si us plau|sisplau|gràcies|moltes gràcies|kérlek|kérem|köszönöm|köszi|te rog|vă rog|mulțumesc|mersi|alsjeblieft|alstublieft|dank je|dank u|bedankt|tack|tack så mycket|snälla|tak|mange tak|tusind tak|kiitos|kiitti|kiitoksia|ole kiltti|takk|takk skal du ha|tusen takk|mange takk|vær så snill|er du snill|" +
             "ευχαριστώ|σε ευχαριστώ|ευχαριστω|σε ευχαριστω|παρακαλώ|σε παρακαλώ|παρακαλω|σε παρακαλω|" +
             "谢谢|謝謝|请|請)(?![\\p{L}\\p{N}])"
 
@@ -155,6 +161,7 @@ internal object YesNo {
                 "|(?:(?:$THAI_OK|(?:อนุญาต|อนุมัติ|ยืนยัน|เห็นด้วย|แน่นอน|ทำต่อ|ทำ|ไปต่อ|ดำเนินการต่อ|ดำเนินการ|ลุย|จัดไป|เอา|ดี|ไม่มีปัญหา|ครับ|ค่ะ|อืม|อือ|เออ)$THAI_POLITE)$EDGE)+$" +
                 "|(?:$CZECH_YES(?:\\s+$CZECH_YES)*)(?=\\p{P}|$EDGE$)" +
                 "|(?:$SLOVAK_YES(?:\\s+$SLOVAK_YES)*)(?=\\p{P}|$EDGE$)" +
+                "|(?:$CATALAN_YES(?:\\s+$CATALAN_YES)*)(?=\\p{P}|$EDGE$|\\s+$POLITE)" +
                 "|(?:$HUNGARIAN_YES(?:\\s+$HUNGARIAN_YES)*)(?=\\p{P}|$EDGE$)" +
                 "|(?:$ROMANIAN_YES(?:\\s+$ROMANIAN_YES)*)(?=\\p{P}|$EDGE$)" +
                 "|(?:$DUTCH_YES(?:\\s+$DUTCH_YES)*)(?=\\p{P}|$EDGE$)" +
@@ -200,6 +207,9 @@ internal object YesNo {
                 "nie$EDGE(?:ďakujem|vďaka)|nechcem|to nechcem|nerob|nerobte|nerob to|nerobte to|nepovoliť|nepovoľ|nepovoľte|nepovoľuj|nepovoľujte|nepovoľujem|" +
                 "nesúhlasím|zamietnuť|zamietam|odmietnuť|odmietam|zrušiť|prestaň|prestaňte|zastaviť|nechaj to|nechajte to|nechaj tak|nechajte tak|nechaj to tak|nechajte to tak|" +
                 "radšej nie|určite nie|rozhodne nie|samozrejme že nie|teraz nie|v žiadnom prípade|nie je potrebné|nie je to potrebné|netreba|to netreba|nikdy|zabudni na to|zabudnite na to|" +
+                "no$EDGE(?:gràcies|moltes gràcies)|no no|no ho facis|no ho fes|no ho executis|no ho permetis|no permetis|no ho permeto|no ho autoritzo|no vull|no ho vull|no cal|no fa falta|" +
+                "no hi estic d'acord|no hi estic d’acord|millor no|ara no|encara no|és clar que no|És clar que no|esclar que no|clar que no|segur que no|de cap manera|ni parlar-ne|ni pensar-hi|mai|" +
+                "denega|denega-ho|ho denego|rebutja|rebutja-ho|ho rebutjo|cancel·la|cancel·la-ho|atura|atura't|atura’t|atura-ho|deixa-ho|deixa-ho estar|deixa-ho córrer|oblida-ho|oblida't-en|oblida’t-en|no importa|" +
                 "nem|nem nem|nem$EDGE(?:köszönöm|köszi|kösz)|köszönöm,? nem|nem kell|nem szükséges|nem szeretném|nem akarom|nem engedem|nem engedélyezem|nem értek egyet|" +
                 "ne engedd|ne engedje|ne engedélyezd|ne engedélyezze|ne csináld|ne csinálja|ne csináld ezt|ne csinálja ezt|ne tedd|ne tegye|ne folytasd|ne folytassa|" +
                 "elutasítás|elutasítom|utasítsd el|utasítsa el|mégse|mégsem|hagyd|hagyja|hagyd abba|hagyja abba|állj|Állj|állj le|Állj le|álljon le|Álljon le|megállj|" +
@@ -240,13 +250,13 @@ internal object YesNo {
 
     internal val ALWAYS =
         Regex(
-            "^$EDGE(?:(?:yes|yeah|yep|sure|ok|okay|ja|si|sí|sì|certo|oui|sim|ya|iya|да|так|da|evet|tamam|có|Có|vâng|ừ|Ừ|được|Được|نعم|[أا]جل|[أاإ]يو[هةا]|موافق|تمام|طيب|[أا]وكي|بله|[آا]ره|باشه|حتم$AN|البته|او$K$Y|네|예|응|좋아|그래|tak|dobrze|jasne|ano|jo|jasně|dobře|áno|Áno|jasné|dobre|samozrejme|v poriadku|igen|persze|jó|rendben|oké|bine|sigur|desigur|de acord|în regulă|În regulă|jazeker|oké|okee|goed|is goed|prima|zeker|akkoord|japp|jajamän|javisst|visst|absolut|självklart|okej|jep|jeps|selvfølgelig|naturligvis|helt sikkert|fint|jepp|japp|javisst|jada|joda|okei|greit|selvsagt|absolutt|kyllä|joo|juu|jees|okei|selvä|hyvä|toki|totta kai|tottakai|tietysti|tietenkin|$GREEK_YES|$THAI_OK)$EDGE|(?:是|好|對|はい)$EDGE)?" +
-                "(?:allow always|always|immer|siempre|toujours|sempre|selalu|всегда|завжди|总是|始终|一直|永远|總是|始終|永遠|一律|いつも|常に|ずっと|her zaman|hep|daima|consenti sempre|luôn luôn|luôn cho phép|cho phép luôn|luôn|" +
+            "^$EDGE(?:(?:yes|yeah|yep|sure|ok|okay|ja|si|sí|sì|certo|oui|sim|ya|iya|да|так|da|evet|tamam|có|Có|vâng|ừ|Ừ|được|Được|نعم|[أا]جل|[أاإ]يو[هةا]|موافق|تمام|طيب|[أا]وكي|بله|[آا]ره|باشه|حتم$AN|البته|او$K$Y|네|예|응|좋아|그래|tak|dobrze|jasne|ano|jo|jasně|dobře|áno|Áno|jasné|dobre|samozrejme|v poriadku|d'acord|d’acord|és clar|És clar|esclar|i tant|endavant|molt bé|perfecte|igen|persze|jó|rendben|oké|bine|sigur|desigur|de acord|în regulă|În regulă|jazeker|oké|okee|goed|is goed|prima|zeker|akkoord|japp|jajamän|javisst|visst|absolut|självklart|okej|jep|jeps|selvfølgelig|naturligvis|helt sikkert|fint|jepp|japp|javisst|jada|joda|okei|greit|selvsagt|absolutt|kyllä|joo|juu|jees|okei|selvä|hyvä|toki|totta kai|tottakai|tietysti|tietenkin|$GREEK_YES|$THAI_OK)$EDGE|(?:是|好|對|はい)$EDGE)?" +
+                "(?:allow always|always|permet sempre|permet-ho sempre|sempre permès|cada vegada|cada cop|immer|siempre|toujours|sempre|selalu|всегда|завжди|总是|始终|一直|永远|總是|始終|永遠|一律|いつも|常に|ずっと|her zaman|hep|daima|consenti sempre|luôn luôn|luôn cho phép|cho phép luôn|luôn|" +
                 // Arabic: دائما with ئ or ي, and "allow always" in the orders it is said.
                 "(?:(?:[أاإ]سمح|[أاإ]سمح به|[أاإ]سمح بذلك|السماح|سماح)$EDGE)?دا[ئي]م$AN|سماح دائم|دوم$AN|على الدوام|في كل مر[ةه]|كل مر[ةه]|" +
                 // Persian: همیشه, the card's word, and "allow always" in the orders it is said. دائما is in the Arabic.
                 "(?:(?:اجازه بده|اجازه|مجاز)$EDGE)?(?:برا$Y )?هم${Y}شه|اجازه هم${Y}شگ$Y|هم${Y}شگ$Y|همواره|هر بار|هر دفعه|دا\\u06CCم$AN|항상|늘|언제나|매번|계속(?= 허용)|(?:(?:zezwalaj|zezwól|pozwalaj|pozwól)$EDGE)?zawsze|za każdym razem|(?:(?:povolit|povol|povoluj|povolovat)$EDGE)?(?:vždycky|vždy|pokaždé)|(?:(?:povoliť|povoľ|povoľte|povoľuj|povoľovať)$EDGE)?(?:vždy|navždy|zakaždým)|(?:(?:engedélyezés|engedélyezd|engedélyezze|engedélyezem)$EDGE)?(?:mindig|mindenkor|minden alkalommal|mindannyiszor)|(?:(?:permite|permit|permite asta)$EDGE)?(?:întotdeauna|Întotdeauna|mereu|totdeauna|de fiecare dată)|(?:(?:toestaan|sta|sta het)$EDGE)?(?:altijd|elke keer|iedere keer|telkens)|(?:(?:tillåt|tillåt det|godkänn)$EDGE)?(?:alltid|varje gång|jämt)|(?:(?:tillad|tillad det|godkend)$EDGE)?(?:altid|hver gang)|(?:(?:tillat|tillat det|godkjenn)$EDGE)?(?:alltid|hver gang|bestandig)|(?:(?:salli|salli se|hyväksy)$EDGE)?(?:aina|joka kerta|joka kerran)|(?:$GREEK_ALLOW$EDGE)?$GREEK_ALWAYS|(?:อนุญาต$EDGE)?(?:ทุกครั้ง|เสมอ|ตลอดเวลา|ตลอดไป|ตลอด)$THAI_POLITE)" +
-                "(?:$EDGE(?:allow it|allow|erlauben|autoriser|izin ver|consenti|autorizza|cho phép|[أاإ]سمح|[أاإ]سمح به|[أاإ]سمح بذلك|السماح|سماح|مسموح|اجازه بده|اجازه م$Y${ZW}ده?م|اجازه|مجاز|مجازه|مجاز است|مجاز باشه|مجاز باشد|허용|허용해|허용해 줘|허용해줘|허용해 주세요|허용해주세요|허용해요|허용합니다|허용할게|zezwalaj|zezwól|zezwalam|pozwalaj|pozwól|povolit|povol|povoluj|povolovat|povoliť|povoľ|povoľte|povoľuj|povoľovať|engedélyezés|engedélyezd|engedélyezze|engedélyezem|engedélyezheted|engedélyezheti|engedd|engedje|permite|permit|permite asta|toestaan|toe|sta toe|sta het toe|tillåt|tillåt det|godkänn|tillad|tillad det|godkend|tillat|tillat det|tillatt|godkjenn|salli|salli se|sallittu|hyväksy|$GREEK_ALLOW|อนุญาต$THAI_POLITE|允许|允許|許可))?$EDGE$",
+                "(?:$EDGE(?:allow it|allow|erlauben|autoriser|izin ver|consenti|autorizza|cho phép|[أاإ]سمح|[أاإ]سمح به|[أاإ]سمح بذلك|السماح|سماح|مسموح|اجازه بده|اجازه م$Y${ZW}ده?م|اجازه|مجاز|مجازه|مجاز است|مجاز باشه|مجاز باشد|허용|허용해|허용해 줘|허용해줘|허용해 주세요|허용해주세요|허용해요|허용합니다|허용할게|zezwalaj|zezwól|zezwalam|pozwalaj|pozwól|povolit|povol|povoluj|povolovat|povoliť|povoľ|povoľte|povoľuj|povoľovať|permet|permet-ho|ho permeto|engedélyezés|engedélyezd|engedélyezze|engedélyezem|engedélyezheted|engedélyezheti|engedd|engedje|permite|permit|permite asta|toestaan|toe|sta toe|sta het toe|tillåt|tillåt det|godkänn|tillad|tillad det|godkend|tillat|tillat det|tillatt|godkjenn|salli|salli se|sallittu|hyväksy|$GREEK_ALLOW|อนุญาต$THAI_POLITE|允许|允許|許可))?$EDGE$",
             RegexOption.IGNORE_CASE,
         )
 }
