@@ -4,6 +4,12 @@ The most important changes in each release. From 1.0.0 on they're OmaLauncher++'
 dated when they were released on GitHub. The ones before are Omalauncher's, dated
 when they were uploaded to Play.
 
+## 2.10.0 (versionCode 52) – 2026-12-26
+
+OmaLauncher++ can be the phone's assistant, removing something from home can be undone, and the
+launcher comes in eight more languages, with Omalauncher 2.2.0 and 2.3.0 merged in: everything from
+2.10.0-beta.1 below. The same build as 2.10.0-beta.1 apart from its version.
+
 ## 2.10.0-beta.1 (versionCode 51) – 2026-12-25
 
 A pre-release with Omalauncher 2.2.0 and 2.3.0 merged in.
