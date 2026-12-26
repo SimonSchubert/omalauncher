@@ -260,4 +260,5 @@
     <string name="settings_hours_ago">vor %1$d std</string>
     <string name="settings_days_ago">vor %1$d tg</string>
     <string name="licenses_use_speech">führt die sprachmodelle aus</string>
+    <string name="linux_agent_vibe">Coding-Agent von Mistral AI</string>
 </resources>

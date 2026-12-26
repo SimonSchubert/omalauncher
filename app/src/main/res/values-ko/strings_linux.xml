@@ -307,4 +307,5 @@
     <string name="settings_hours_ago">%1$d시간 전</string>
     <string name="settings_days_ago">%1$d일 전</string>
     <string name="licenses_use_speech">음성 모델 실행</string>
+    <string name="linux_agent_vibe">Mistral AI의 코딩 에이전트</string>
 </resources>

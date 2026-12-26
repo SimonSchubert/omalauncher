@@ -251,4 +251,5 @@
     <string name="settings_hours_ago">%1$d 時間前</string>
     <string name="settings_days_ago">%1$d 日前</string>
     <string name="licenses_use_speech">音声モデルを実行</string>
+    <string name="linux_agent_vibe">Mistral AI のエージェント</string>
 </resources>

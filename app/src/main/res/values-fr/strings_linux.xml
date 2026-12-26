@@ -261,4 +261,5 @@
     <string name="settings_hours_ago">il y a %1$d h</string>
     <string name="settings_days_ago">il y a %1$d j</string>
     <string name="licenses_use_speech">fait tourner les modèles vocaux</string>
+    <string name="linux_agent_vibe">L’agent de code de Mistral AI</string>
 </resources>

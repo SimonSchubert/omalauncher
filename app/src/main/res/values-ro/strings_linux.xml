@@ -62,6 +62,7 @@
     <string name="linux_agent_devin">Agentul de programare de la Cognition</string>
     <string name="linux_agent_amp">Agent de programare de la ampcode.com</string>
     <string name="linux_agent_commandcode">Agent de programare de la commandcode.ai</string>
+    <string name="linux_agent_vibe">Agentul de programare de la Mistral AI</string>
     <string name="linux_welcome_title">omarchy pe ecranul tău de pornire</string>
     <string name="linux_welcome_body">Temele și imaginile de fundal Omarchy, aplicațiile tale Android și widgeturi pe ecranul de pornire. Arch Linux adaugă aplicații de terminal și agenți de programare, acum sau mai târziu din setări.</string>
     <string name="linux_welcome_linux">linux</string>
