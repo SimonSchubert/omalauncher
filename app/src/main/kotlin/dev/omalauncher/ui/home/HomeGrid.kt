@@ -23,6 +23,7 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.zIndex
 import dev.omalauncher.widgets.Cell
+import dev.omalauncher.widgets.clampResize
 import dev.omalauncher.widgets.isFacePage
 import dev.omalauncher.widgets.Folder
 import dev.omalauncher.widgets.Shortcut
@@ -84,6 +85,9 @@ import dev.omalauncher.theme.LauncherStyle
 import dev.omalauncher.ui.Mono
 import dev.omalauncher.theme.Palette
 import dev.omalauncher.ui.frame
+
+internal fun physicalGridCellAxes(cellW: Float, cellH: Float, turned: Boolean): Pair<Float, Float> =
+    if (turned) cellH to cellW else cellW to cellH
 
 @Immutable
 private class Grid(
@@ -150,7 +154,7 @@ private class Grid(
         cell: Float,
     ) = ((px - start + gap / 2f) / cell).roundToInt()
 
-    fun edges(e: Edges) = if (turned) Edges(left = e.top, top = e.left, right = e.bottom, bottom = e.right) else e
+    fun edges(e: Edges) = mapGridEdges(e, turned)
 
     fun side(p: Offset) = (p.x / width).toInt().coerceIn(0, per - 1)
 
@@ -191,7 +195,7 @@ internal data class GridPad(
 
 internal fun IntRect.has(p: Offset) = p.x >= left && p.x < right && p.y >= top && p.y < bottom
 
-private data class Edges(
+internal data class Edges(
     val left: Boolean,
     val top: Boolean,
     val right: Boolean,
@@ -200,8 +204,19 @@ private data class Edges(
     val any get() = left || top || right || bottom
 }
 
+internal fun mapGridEdges(edges: Edges, turned: Boolean) =
+    if (turned) Edges(left = edges.top, top = edges.left, right = edges.bottom, bottom = edges.right) else edges
+
+internal fun filterResizeEdges(raw: Edges, resizeMode: Int): Edges {
+    val allowed = dev.omalauncher.widgets.allowedResizeEdges(
+        dev.omalauncher.widgets.ResizeEdges(raw.left, raw.right, raw.top, raw.bottom),
+        resizeMode,
+    )
+    return Edges(allowed.left, allowed.top, allowed.right, allowed.bottom)
+}
+
 /** Android's back gesture claims the outermost strip of the screen's side edges. */
-private fun edgesAt(
+internal fun edgesAt(
     rect: IntRect,
     p: Offset,
     grab: Int,
@@ -214,7 +229,7 @@ private fun edgesAt(
     return Edges(
         left = inY && p.x > rect.left - grab && p.x < rect.left + gx,
         top = inX && p.y > rect.top - grab && p.y < rect.top + gy,
-        right = inY && p.x < rect.right + grab && p.x > rect.right - gx,
+        right = inY && p.x <= rect.right + grab && p.x > rect.right - gx,
         bottom = inX && p.y < rect.bottom + grab && p.y > rect.bottom - gy,
     )
 }
@@ -349,7 +364,18 @@ internal fun HomeGrid(
         val window = LocalWindowInfo.current.containerSize
         val windowSize = "${minOf(window.width, window.height)}x${maxOf(window.width, window.height)}"
         val used by remember(slots, itemsOn, layout) {
-            derivedStateOf { slots.flatten().flatMap(itemsOn).maxOfOrNull { item -> layout.cell(item.key)?.let { if (item.resizable) it.bottom else it.y + 1 } ?: 0 } ?: 0 }
+            derivedStateOf {
+                slots.flatten().flatMap(itemsOn).maxOfOrNull { item ->
+                    val placedBottom = layout.cell(item.key)?.let { if (item.resizable) it.bottom else it.y + 1 } ?: 0
+                    val providerMinBottom =
+                        if (item is dev.omalauncher.widgets.AndroidWidgetItem && item.providerSizeReady && item.providerSizeFits) {
+                            item.minSize.second
+                        } else {
+                            0
+                        }
+                    maxOf(placedBottom, providerMinBottom)
+                } ?: 0
+            }
         }
         val cols = layout.columns
         val grid =
@@ -362,7 +388,16 @@ internal fun HomeGrid(
             }
         if (!turned) SideEffect { layout.setPortraitRows(windowSize, grid.rows) }
         SideEffect {
-            layout.geometry = Triple(grid.cellW, grid.cellH, gap)
+            val (physicalCellWidth, physicalCellHeight) = physicalGridCellAxes(grid.cellW, grid.cellH, turned)
+            val geometry = dev.omalauncher.widgets.WidgetGridGeometry(
+                cellWidthPx = physicalCellWidth,
+                cellHeightPx = physicalCellHeight,
+                gapPx = gap,
+                availableWidthPx = grid.width - grid.pad.left - grid.pad.right,
+                availableHeightPx = grid.height - grid.pad.top - grid.pad.bottom,
+                columns = layout.columns, rows = grid.rows, screen = layout.screen, turned = turned,
+            )
+            if (layout.geometry != geometry) layout.geometry = geometry
             layout.pageSize = wide.width to wide.height
             layout.turned = turned
         }
@@ -646,19 +681,23 @@ internal fun HomeGrid(
                             arrange.holding = true
                             try {
                                 val rect = g.rect(item, cell)
-                                val edges = if (item.resizable) g.edges(edgesAt(rect, selAt, grab, sideGrab)) else Edges(false, false, false, false)
+                                val physicalEdges = if (item.resizable) edgesAt(rect, selAt, grab, sideGrab) else Edges(false, false, false, false)
+                                val edges = g.edges(if (item is dev.omalauncher.widgets.AndroidWidgetItem) filterResizeEdges(physicalEdges, item.resizeMode) else physicalEdges)
                                 when {
                                     edges.any -> {
                                         val others = placed.filter { it.first.key != item.key }.map { it.second }
                                         trackUntilUp(down.id) { position ->
-                                            val minW = item.minSize.first.coerceAtMost(g.cols)
-                                            val minH = item.minSize.second
+                                            val resizeMinimum = if (item is dev.omalauncher.widgets.AndroidWidgetItem) 1 to 1 else item.minSize
+                                            val minW = resizeMinimum.first.coerceAtMost(g.cols)
+                                            val minH = resizeMinimum.second
                                             val p = g.local(position, selSide)
-                                            val x0 = if (edges.left) g.colLine(p).coerceAtMost(cell.right - minW) else cell.x
-                                            val x1 = if (edges.right) g.colLine(p).coerceAtLeast(cell.x + minW) else cell.right
-                                            val y0 = if (edges.top) g.rowLine(p).coerceAtMost(cell.bottom - minH) else cell.y
-                                            val y1 = if (edges.bottom) g.rowLine(p).coerceAtLeast(cell.y + minH) else cell.bottom
-                                            val next = Cell(x0, y0, x1 - x0, y1 - y0)
+                                            val resizeHorizontal = edges.left || edges.right
+                                            val resizeVertical = edges.top || edges.bottom
+                                            val x0 = if (resizeHorizontal && edges.left) g.colLine(p).coerceAtMost(cell.right - minW) else cell.x
+                                            val x1 = if (resizeHorizontal && edges.right) g.colLine(p).coerceAtLeast(cell.x + minW) else cell.right
+                                            val y0 = if (resizeVertical && edges.top) g.rowLine(p).coerceAtMost(cell.bottom - minH) else cell.y
+                                            val y1 = if (resizeVertical && edges.bottom) g.rowLine(p).coerceAtLeast(cell.y + minH) else cell.bottom
+                                            val next = clampResize(cell, Cell(x0, y0, x1 - x0, y1 - y0), resizeMinimum, item.maxSize, g.cols, g.rows)
                                             if (others.none { it.overlaps(next) }) layout.set(item.key, next)
                                         }
                                         layout.save()
@@ -856,7 +895,9 @@ private fun TiledPage(
 ) {
     val density = LocalDensity.current
     val carried = arrange.carry?.item?.key
-    val unplaced = items.filter { layout.cell(it.key) == null }.map { it.key }
+    val unplaced = items.filter { item ->
+        layout.cell(item.key) == null && (item !is dev.omalauncher.widgets.AndroidWidgetItem || item.providerSizeReady)
+    }.map { it.key }
     LaunchedEffect(items.map { it.key }, unplaced, grid.cols, grid.rows) {
         layout.place(items, grid.cols, grid.rows).forEach(onNoRoom)
     }

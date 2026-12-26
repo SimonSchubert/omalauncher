@@ -3,38 +3,38 @@ strip "recent apps" {
   // to change: ask your agent to edit it, to pin apps, make the icons bigger or leave some apps out. .stock-strip.owl next
   // to it is this file as the launcher ships it, kept up to date: compare the two to see what changed in a newer
   // launcher. If this file is gone or doesn't compile, the stock strip shows instead.
-  meta { description: "The strip of recent apps above the prompt bar on home, with each app's long-press menu"; version: "1.3"; license: "MIT"; category: "system"; owl: 27 }
+  meta { description: "The strip of recent apps above the prompt bar on home, with each app's long-press menu"; version: "1.5"; license: "MIT"; category: "system"; owl: 27 }
   // The long-press menu's entries, by appAction's words, in the phone's language where it has a set.
   strings {
-    en { pin: "add to home"; info: "app info"; uninstall: "uninstall"; remove: "remove"; edit: "edit"; voice: "edit by voice"; share: "share" }
-    id { pin: "tambah ke layar utama"; info: "info aplikasi"; uninstall: "uninstal"; remove: "hapus"; edit: "edit"; voice: "edit dengan suara"; share: "bagikan" }
-    es { pin: "agregar a inicio"; info: "info de la app"; uninstall: "desinstalar"; remove: "quitar"; edit: "editar"; voice: "editar por voz"; share: "compartir" }
-    pt { pin: "adicionar à tela inicial"; info: "informações do app"; uninstall: "desinstalar"; remove: "remover"; edit: "editar"; voice: "editar por voz"; share: "compartilhar" }
-    de { pin: "zum startbildschirm hinzufügen"; info: "app-info"; uninstall: "deinstallieren"; remove: "entfernen"; edit: "bearbeiten"; voice: "per sprache bearbeiten"; share: "teilen" }
-    zh { pin: "添加到主屏幕"; info: "应用信息"; uninstall: "卸载"; remove: "移除"; edit: "编辑"; voice: "语音编辑"; share: "分享" }
-    zht { pin: "加到主畫面"; info: "應用程式資訊"; uninstall: "解除安裝"; remove: "移除"; edit: "編輯"; voice: "語音編輯"; share: "分享" }
-    ru { pin: "добавить на главный экран"; info: "о приложении"; uninstall: "удалить"; remove: "убрать"; edit: "изменить"; voice: "изменить голосом"; share: "поделиться" }
-    ja { pin: "ホームに追加"; info: "アプリ情報"; uninstall: "アンインストール"; remove: "削除"; edit: "編集"; voice: "音声で編集"; share: "共有" }
-    uk { pin: "додати на головний екран"; info: "про додаток"; uninstall: "видалити"; remove: "прибрати"; edit: "змінити"; voice: "змінити голосом"; share: "поділитися" }
-    fr { pin: "ajouter à l’accueil"; info: "infos sur l’appli"; uninstall: "désinstaller"; remove: "retirer"; edit: "modifier"; voice: "modifier à la voix"; share: "partager" }
-    tr { pin: "ana ekrana ekle"; info: "uygulama bilgileri"; uninstall: "yüklemeyi kaldır"; remove: "kaldır"; edit: "düzenle"; voice: "sesle düzenle"; share: "paylaş" }
-    it { pin: "aggiungi alla schermata home"; info: "informazioni app"; uninstall: "disinstalla"; remove: "rimuovi"; edit: "modifica"; voice: "modifica con la voce"; share: "condividi" }
-    vi { pin: "thêm vào màn hình chính"; info: "thông tin ứng dụng"; uninstall: "gỡ cài đặt"; remove: "gỡ"; edit: "chỉnh sửa"; voice: "chỉnh sửa bằng giọng nói"; share: "chia sẻ" }
-    ar { pin: "إضافة إلى الشاشة الرئيسية"; info: "معلومات التطبيق"; uninstall: "إلغاء التثبيت"; remove: "إزالة"; edit: "تعديل"; voice: "تعديل بالصوت"; share: "مشاركة" }
-    fa { pin: "افزودن به صفحه اصلی"; info: "اطلاعات برنامه"; uninstall: "حذف نصب"; remove: "برداشتن"; edit: "ویرایش"; voice: "ویرایش با صدا"; share: "هم‌رسانی" }
-    ko { pin: "홈 화면에 추가"; info: "앱 정보"; uninstall: "제거"; remove: "삭제"; edit: "수정"; voice: "음성으로 수정"; share: "공유" }
-    pl { pin: "dodaj do ekranu głównego"; info: "informacje o aplikacji"; uninstall: "odinstaluj"; remove: "usuń"; edit: "edytuj"; voice: "edytuj głosem"; share: "udostępnij" }
-    th { pin: "เพิ่มลงในหน้าจอหลัก"; info: "ข้อมูลแอป"; uninstall: "ถอนการติดตั้ง"; remove: "นำออก"; edit: "แก้ไข"; voice: "แก้ไขด้วยเสียง"; share: "แชร์" }
-    cs { pin: "přidat na plochu"; info: "informace o aplikaci"; uninstall: "odinstalovat"; remove: "odebrat"; edit: "upravit"; voice: "upravit hlasem"; share: "sdílet" }
-    hu { pin: "kezdőképernyőre"; info: "alkalmazásinfó"; uninstall: "eltávolítás"; remove: "eltávolítás"; edit: "szerkesztés"; voice: "szerkesztés hanggal"; share: "megosztás" }
-    ro { pin: "adaugă pe ecranul de pornire"; info: "informații despre aplicație"; uninstall: "dezinstalează"; remove: "elimină"; edit: "editează"; voice: "editează cu vocea"; share: "trimite" }
-    nl { pin: "toevoegen aan startscherm"; info: "app-info"; uninstall: "verwijderen"; remove: "weghalen"; edit: "bewerken"; voice: "bewerken met spraak"; share: "delen" }
-    sv { pin: "lägg till på startskärmen"; info: "appinfo"; uninstall: "avinstallera"; remove: "ta bort"; edit: "redigera"; voice: "redigera med rösten"; share: "dela" }
-    el { pin: "προσθήκη στην αρχική"; info: "πληροφορίες εφαρμογής"; uninstall: "απεγκατάσταση"; remove: "κατάργηση"; edit: "επεξεργασία"; voice: "επεξεργασία με φωνή"; share: "κοινοποίηση" }
-    da { pin: "føj til startskærmen"; info: "appinfo"; uninstall: "afinstaller"; remove: "fjern"; edit: "rediger"; voice: "rediger med stemmen"; share: "del" }
-    fi { pin: "lisää aloitusnäytölle"; info: "sovelluksen tiedot"; uninstall: "poista asennus"; remove: "poista"; edit: "muokkaa"; voice: "muokkaa puhumalla"; share: "jaa" }
-    nb { pin: "legg til på startskjermen"; info: "appinfo"; uninstall: "avinstaller"; remove: "fjern"; edit: "rediger"; voice: "rediger med stemmen"; share: "del" }
-    sk { pin: "pridať na plochu"; info: "informácie o aplikácii"; uninstall: "odinštalovať"; remove: "odstrániť"; edit: "upraviť"; voice: "upraviť hlasom"; share: "zdieľať" }
+    en { pin: "add to home"; widgets: "widgets"; info: "app info"; uninstall: "uninstall"; remove: "remove"; edit: "edit"; voice: "edit by voice"; share: "share" }
+    id { pin: "tambah ke layar utama"; widgets: "widget"; info: "info aplikasi"; uninstall: "uninstal"; remove: "hapus"; edit: "edit"; voice: "edit dengan suara"; share: "bagikan" }
+    es { pin: "agregar a inicio"; widgets: "widgets"; info: "info de la app"; uninstall: "desinstalar"; remove: "quitar"; edit: "editar"; voice: "editar por voz"; share: "compartir" }
+    pt { pin: "adicionar à tela inicial"; widgets: "widgets"; info: "informações do app"; uninstall: "desinstalar"; remove: "remover"; edit: "editar"; voice: "editar por voz"; share: "compartilhar" }
+    de { pin: "zum startbildschirm hinzufügen"; widgets: "widgets"; info: "app-info"; uninstall: "deinstallieren"; remove: "entfernen"; edit: "bearbeiten"; voice: "per sprache bearbeiten"; share: "teilen" }
+    zh { pin: "添加到主屏幕"; widgets: "小部件"; info: "应用信息"; uninstall: "卸载"; remove: "移除"; edit: "编辑"; voice: "语音编辑"; share: "分享" }
+    zht { pin: "加到主畫面"; widgets: "小工具"; info: "應用程式資訊"; uninstall: "解除安裝"; remove: "移除"; edit: "編輯"; voice: "語音編輯"; share: "分享" }
+    ru { pin: "добавить на главный экран"; widgets: "виджеты"; info: "о приложении"; uninstall: "удалить"; remove: "убрать"; edit: "изменить"; voice: "изменить голосом"; share: "поделиться" }
+    ja { pin: "ホームに追加"; widgets: "ウィジェット"; info: "アプリ情報"; uninstall: "アンインストール"; remove: "削除"; edit: "編集"; voice: "音声で編集"; share: "共有" }
+    uk { pin: "додати на головний екран"; widgets: "віджети"; info: "про додаток"; uninstall: "видалити"; remove: "прибрати"; edit: "змінити"; voice: "змінити голосом"; share: "поділитися" }
+    fr { pin: "ajouter à l’accueil"; widgets: "widgets"; info: "infos sur l’appli"; uninstall: "désinstaller"; remove: "retirer"; edit: "modifier"; voice: "modifier à la voix"; share: "partager" }
+    tr { pin: "ana ekrana ekle"; widgets: "widget’lar"; info: "uygulama bilgileri"; uninstall: "yüklemeyi kaldır"; remove: "kaldır"; edit: "düzenle"; voice: "sesle düzenle"; share: "paylaş" }
+    it { pin: "aggiungi alla schermata home"; widgets: "widget"; info: "informazioni app"; uninstall: "disinstalla"; remove: "rimuovi"; edit: "modifica"; voice: "modifica con la voce"; share: "condividi" }
+    vi { pin: "thêm vào màn hình chính"; widgets: "tiện ích"; info: "thông tin ứng dụng"; uninstall: "gỡ cài đặt"; remove: "gỡ"; edit: "chỉnh sửa"; voice: "chỉnh sửa bằng giọng nói"; share: "chia sẻ" }
+    ar { pin: "إضافة إلى الشاشة الرئيسية"; widgets: "أدوات"; info: "معلومات التطبيق"; uninstall: "إلغاء التثبيت"; remove: "إزالة"; edit: "تعديل"; voice: "تعديل بالصوت"; share: "مشاركة" }
+    fa { pin: "افزودن به صفحه اصلی"; widgets: "ابزارک‌ها"; info: "اطلاعات برنامه"; uninstall: "حذف نصب"; remove: "برداشتن"; edit: "ویرایش"; voice: "ویرایش با صدا"; share: "هم‌رسانی" }
+    ko { pin: "홈 화면에 추가"; widgets: "위젯"; info: "앱 정보"; uninstall: "제거"; remove: "삭제"; edit: "수정"; voice: "음성으로 수정"; share: "공유" }
+    pl { pin: "dodaj do ekranu głównego"; widgets: "widżety"; info: "informacje o aplikacji"; uninstall: "odinstaluj"; remove: "usuń"; edit: "edytuj"; voice: "edytuj głosem"; share: "udostępnij" }
+    th { pin: "เพิ่มลงในหน้าจอหลัก"; widgets: "วิดเจ็ต"; info: "ข้อมูลแอป"; uninstall: "ถอนการติดตั้ง"; remove: "นำออก"; edit: "แก้ไข"; voice: "แก้ไขด้วยเสียง"; share: "แชร์" }
+    cs { pin: "přidat na plochu"; widgets: "widgety"; info: "informace o aplikaci"; uninstall: "odinstalovat"; remove: "odebrat"; edit: "upravit"; voice: "upravit hlasem"; share: "sdílet" }
+    hu { pin: "kezdőképernyőre"; widgets: "widgetek"; info: "alkalmazásinfó"; uninstall: "eltávolítás"; remove: "eltávolítás"; edit: "szerkesztés"; voice: "szerkesztés hanggal"; share: "megosztás" }
+    ro { pin: "adaugă pe ecranul de pornire"; widgets: "widgeturi"; info: "informații despre aplicație"; uninstall: "dezinstalează"; remove: "elimină"; edit: "editează"; voice: "editează cu vocea"; share: "trimite" }
+    nl { pin: "toevoegen aan startscherm"; widgets: "widgets"; info: "app-info"; uninstall: "verwijderen"; remove: "weghalen"; edit: "bewerken"; voice: "bewerken met spraak"; share: "delen" }
+    sv { pin: "lägg till på startskärmen"; widgets: "widgetar"; info: "appinfo"; uninstall: "avinstallera"; remove: "ta bort"; edit: "redigera"; voice: "redigera med rösten"; share: "dela" }
+    el { pin: "προσθήκη στην αρχική"; widgets: "widget"; info: "πληροφορίες εφαρμογής"; uninstall: "απεγκατάσταση"; remove: "κατάργηση"; edit: "επεξεργασία"; voice: "επεξεργασία με φωνή"; share: "κοινοποίηση" }
+    da { pin: "føj til startskærmen"; widgets: "widgets"; info: "appinfo"; uninstall: "afinstaller"; remove: "fjern"; edit: "rediger"; voice: "rediger med stemmen"; share: "del" }
+    fi { pin: "lisää aloitusnäytölle"; widgets: "widgetit"; info: "sovelluksen tiedot"; uninstall: "poista asennus"; remove: "poista"; edit: "muokkaa"; voice: "muokkaa puhumalla"; share: "jaa" }
+    nb { pin: "legg til på startskjermen"; widgets: "widgeter"; info: "appinfo"; uninstall: "avinstaller"; remove: "fjern"; edit: "rediger"; voice: "rediger med stemmen"; share: "del" }
+    sk { pin: "pridať na plochu"; widgets: "widgety"; info: "informácie o aplikácii"; uninstall: "odinštalovať"; remove: "odstrániť"; edit: "upraviť"; voice: "upraviť hlasom"; share: "zdieľať" }
   }
   // The recent apps, last opened first, and how home draws its apps: vertical beside the grid in landscape, monochrome
   // silhouettes, bare icons without a tile, and the tiles' outline color.

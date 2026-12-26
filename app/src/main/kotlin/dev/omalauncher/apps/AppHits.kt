@@ -87,6 +87,8 @@ internal class AppHandlers(
     val voice: (WidgetSpec) -> Unit,
     val share: (WidgetSpec) -> Unit,
     val removeOwl: (WidgetSpec) -> Unit,
+    val widgets: (String, Long?) -> Unit,
+    val hasWidgets: (String, Long?) -> Boolean,
 )
 
 /** What `android.drawer` and `android.recent` call its kind. */
@@ -108,7 +110,16 @@ internal val AppHit.profileKind: String?
             else -> null
         }
 
-internal fun AppHit.actionWords(voice: Boolean = true): List<String> =
+internal fun AppHit.hasWidgets(available: (String, Long?) -> Boolean): Boolean = when (this) {
+    is AppHit.Android -> available(app.component.packageName, app.profile)
+    is AppHit.Shortcut -> available(shortcut.ref.packageName, shortcut.profile)
+    else -> false
+}
+
+internal fun androidAppActionWords(system: Boolean, widgets: Boolean): List<String> =
+    listOfNotNull("pin", if (widgets) "widgets" else null, "info", if (system) null else "uninstall")
+
+internal fun AppHit.actionWords(voice: Boolean = true, widgets: Boolean = false): List<String> =
     when (this) {
         is AppHit.Linux ->
             listOfNotNull(
@@ -120,8 +131,8 @@ internal fun AppHit.actionWords(voice: Boolean = true): List<String> =
                 },
             )
         is AppHit.Owl -> listOfNotNull("pin", "edit", if (voice) "voice" else null, "share", "remove")
-        is AppHit.Android -> listOfNotNull("pin", "info", if (app.system) null else "uninstall")
-        is AppHit.Shortcut -> listOf("pin", "remove")
+        is AppHit.Android -> androidAppActionWords(app.system, widgets)
+        is AppHit.Shortcut -> listOfNotNull("pin", "remove", if (widgets) "widgets" else null)
         is AppHit.Store -> listOf("pin")
     }
 
@@ -130,7 +141,7 @@ internal fun AppHit.act(
     word: String,
     handlers: AppHandlers,
 ) {
-    if (word !in actionWords()) return
+    if (word !in actionWords(widgets = word == "widgets" && hasWidgets(handlers.hasWidgets))) return
     when (word) {
         "pin" -> handlers.pin(this)
         "info" -> (this as? AppHit.Android)?.let { handlers.info(it.app) }
@@ -150,8 +161,22 @@ internal fun AppHit.act(
         "edit" -> (this as? AppHit.Owl)?.let { handlers.edit(it.spec) }
         "voice" -> (this as? AppHit.Owl)?.let { handlers.voice(it.spec) }
         "share" -> (this as? AppHit.Owl)?.let { handlers.share(it.spec) }
+        "widgets" -> when (this) {
+            is AppHit.Android -> requestWidgetPicker(app.component.packageName, app.profile, handlers.widgets)
+            is AppHit.Shortcut -> requestWidgetPicker(shortcut.ref.packageName, shortcut.profile, handlers.widgets)
+            else -> {}
+        }
     }
 }
+
+internal fun requestWidgetPicker(
+    packageName: String,
+    profile: Long?,
+    handler: (String, Long?) -> Unit,
+) = handler(packageName, profile)
+
+internal fun widgetPickerPackage(packageName: String, selectedPackage: String?, launcherPackage: String): Boolean =
+    packageName != launcherPackage && (selectedPackage == null || packageName == selectedPackage)
 
 internal fun AppHit.icons(runtime: Runtime): Pair<ImageBitmap?, ImageBitmap?> =
     when (this) {

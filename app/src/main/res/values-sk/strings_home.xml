@@ -59,4 +59,10 @@
     <string name="home_news_seconds">s</string>
     <string name="home_create_wallpaper">tapeta</string>
     <string name="home_removed">odstránené: %1$s</string>
+    <string name="home_add_android_widget">pridať widget Android</string>
+    <string name="home_configure">nastaviť</string>
+    <string name="home_widget_unavailable">tento widget nie je dostupný</string>
+    <string name="home_widget_doesnt_fit">widget sa nezmestí do mriežky</string>
+    <string name="home_widget_sizing">upravuje sa veľkosť widgetu…</string>
+    <string name="home_widgets">widgety</string>
 </resources>

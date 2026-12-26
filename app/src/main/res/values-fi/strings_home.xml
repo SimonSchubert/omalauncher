@@ -66,4 +66,10 @@
     <string name="home_news_seconds">s</string>
     <string name="home_create_wallpaper">taustakuva</string>
     <string name="home_removed">poistettu: %1$s</string>
+    <string name="home_add_android_widget">lisää Android-widget</string>
+    <string name="home_configure">määritä</string>
+    <string name="home_widget_unavailable">widget ei ole käytettävissä</string>
+    <string name="home_widget_doesnt_fit">widget ei mahdu ruudukkoon</string>
+    <string name="home_widget_sizing">sovitetaan widgetin kokoa…</string>
+    <string name="home_widgets">widgetit</string>
 </resources>

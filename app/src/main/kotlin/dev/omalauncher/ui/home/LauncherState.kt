@@ -1,5 +1,6 @@
 package dev.omalauncher.ui.home
 
+import android.appwidget.AppWidgetProviderInfo
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.runtime.setValue
@@ -24,6 +25,16 @@ class LauncherState {
 
     var onSettings: (SettingsPage, Int) -> Unit = { _, _ -> }
 
+    var onAddAndroidWidget: () -> Unit = {}
+
+    var onAddAndroidWidgetsForApp: (String, Long?) -> Unit = { _, _ -> }
+
+    var androidWidgetProviders by mutableStateOf<List<AppWidgetProviderInfo>?>(null)
+
+    var onSelectAndroidWidget: (AppWidgetProviderInfo) -> Unit = {}
+
+    var onConfigureAndroidWidget: (Int) -> Unit = {}
+
     fun show(page: SettingsPage = SettingsPage.Settings) = onSettings(page, currentPage)
 
     var uninstalling by mutableStateOf<Pair<dev.omalauncher.linux.LinuxApp, dev.omalauncher.linux.AppRemoval>?>(null)
@@ -41,6 +52,7 @@ class LauncherState {
 
     fun closeScreens() {
         homeMenuOpen = false
+        androidWidgetProviders = null
         shared = null
         sharing = null
     }

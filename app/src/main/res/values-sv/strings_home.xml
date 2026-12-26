@@ -55,4 +55,10 @@
     <string name="home_news_seconds">sek</string>
     <string name="home_create_wallpaper">bakgrund</string>
     <string name="home_removed">borttaget: %1$s</string>
+    <string name="home_add_android_widget">lägg till Android-widget</string>
+    <string name="home_configure">konfigurera</string>
+    <string name="home_widget_unavailable">widgeten är inte tillgänglig</string>
+    <string name="home_widget_doesnt_fit">widgeten får inte plats i rutnätet</string>
+    <string name="home_widget_sizing">anpassar widgetens storlek…</string>
+    <string name="home_widgets">widgetar</string>
 </resources>

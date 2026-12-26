@@ -87,4 +87,10 @@
     <string name="home_news_seconds">giây</string>
     <string name="home_create_wallpaper">hình nền</string>
     <string name="home_removed">đã gỡ: %1$s</string>
+    <string name="home_add_android_widget">thêm tiện ích Android</string>
+    <string name="home_configure">cấu hình</string>
+    <string name="home_widget_unavailable">tiện ích này không khả dụng</string>
+    <string name="home_widget_doesnt_fit">Widget không vừa lưới này</string>
+    <string name="home_widget_sizing">Đang điều chỉnh kích thước tiện ích…</string>
+    <string name="home_widgets">tiện ích</string>
 </resources>

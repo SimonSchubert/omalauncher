@@ -55,4 +55,10 @@
     <string name="home_news_seconds">sec</string>
     <string name="home_create_wallpaper">achtergrond</string>
     <string name="home_removed">weggehaald: %1$s</string>
+    <string name="home_add_android_widget">Android-widget toevoegen</string>
+    <string name="home_configure">configureren</string>
+    <string name="home_widget_unavailable">deze widget is niet beschikbaar</string>
+    <string name="home_widget_doesnt_fit">de widget past niet in dit raster</string>
+    <string name="home_widget_sizing">widgetgrootte aanpassen…</string>
+    <string name="home_widgets">widgets</string>
 </resources>

@@ -68,4 +68,10 @@
     <string name="home_news_seconds">seg</string>
     <string name="home_create_wallpaper">papel de parede</string>
     <string name="home_removed">removido: %1$s</string>
+    <string name="home_add_android_widget">adicionar widget Android</string>
+    <string name="home_configure">configurar</string>
+    <string name="home_widget_unavailable">este widget não está disponível</string>
+    <string name="home_widget_doesnt_fit">O widget não cabe nesta grade</string>
+    <string name="home_widget_sizing">Ajustando o tamanho do widget…</string>
+    <string name="home_widgets">widgets</string>
 </resources>
