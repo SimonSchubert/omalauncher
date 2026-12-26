@@ -975,6 +975,38 @@ widget "today" {
         "Last Quarter": "quart minvant", "Waning Crescent": "lluna minvant"
       }, phase, lower(phase)) + " · ${lit}% il·luminada"
     }
+    hr {
+      title: "vrijeme"; loading: "vrijeme…"; offline: "vrijeme nedostupno"; city: "grad · prazno = auto"; here: "koristi moju lokaciju"; source: "izvor"
+      feels: "osjet"; humidity: "vlažnost"; rainToday: "kiša danas"; uv: "uv indeks"; pressure: "tlak"
+      visibility: "vidljivost"; next24: "sljedeća 24 sata"; now: "sada"; days: "3 dana"; today: "danas"
+      sunrise: "izlazak"; sunset: "zalazak"; moon: "mjesec"; kmh: "km/h"; yr: "otvori yr.no ↗"
+      monthYear: "LLLL yyyy"
+      sky: (code, desc) => get({
+        "113": "vedro", "116": "djelomično oblačno", "119": "oblačno", "122": "potpuno oblačno", "143": "sumaglica",
+        "176": "mjestimice kiša", "179": "mjestimice snijeg", "182": "mjestimice susnježica", "185": "mjestimice ledena rosulja",
+        "200": "mjestimice grmljavina", "227": "vijavica", "230": "mećava", "248": "magla", "260": "ledena magla",
+        "263": "mjestimice slaba rosulja", "266": "slaba rosulja", "281": "ledena rosulja", "284": "jaka ledena rosulja",
+        "293": "mjestimice slaba kiša", "296": "slaba kiša", "299": "povremeno umjerena kiša", "302": "umjerena kiša",
+        "305": "povremeno jaka kiša", "308": "jaka kiša", "311": "slaba ledena kiša", "314": "jaka ledena kiša",
+        "317": "slaba susnježica", "320": "jaka susnježica", "323": "mjestimice slab snijeg", "326": "slab snijeg",
+        "329": "mjestimice umjeren snijeg", "332": "umjeren snijeg", "335": "mjestimice jak snijeg", "338": "jak snijeg",
+        "350": "ledena zrna", "353": "slabi pljuskovi", "356": "jaki pljuskovi", "359": "prolom oblaka",
+        "362": "slabi pljuskovi susnježice", "365": "jaki pljuskovi susnježice", "368": "slabi snježni pljuskovi",
+        "371": "jaki snježni pljuskovi", "374": "slabi pljuskovi ledenih zrna", "377": "jaki pljuskovi ledenih zrna",
+        "386": "slaba kiša s grmljavinom", "389": "jaka kiša s grmljavinom", "392": "slab snijeg s grmljavinom",
+        "395": "jak snijeg s grmljavinom"
+      }, code, lower(trim(desc)))
+      wind: dir => "vjetar " + get({
+        "N": "S", "NNE": "SSI", "NE": "SI", "ENE": "ISI", "E": "I", "ESE": "IJI", "SE": "JI", "SSE": "JJI",
+        "S": "J", "SSW": "JJZ", "SW": "JZ", "WSW": "ZJZ", "W": "Z", "WNW": "ZSZ", "NW": "SZ", "NNW": "SSZ"
+      }, dir, dir)
+      uvLevel: uv => uv >= 8 ? "vrlo visok" : uv >= 6 ? "visok" : uv >= 3 ? "umjeren" : "nizak"
+      phase: (phase, lit) => get({
+        "New Moon": "mladi mjesec", "Waxing Crescent": "rastući srp", "First Quarter": "prva četvrt",
+        "Waxing Gibbous": "rastući mjesec", "Full Moon": "puni mjesec", "Waning Gibbous": "padajući mjesec",
+        "Last Quarter": "posljednja četvrt", "Waning Crescent": "padajući srp"
+      }, phase, lower(phase)) + " · osvijetljeno ${lit} %"
+    }
   }
 
   source now = clock every 1m

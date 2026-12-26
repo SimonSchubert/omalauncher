@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_edit">uredi</string>
+    <string name="home_edit_by_voice">uredi glasom</string>
+    <string name="home_share">podijeli</string>
+    <string name="home_remove">ukloni</string>
+    <string name="home_create_with">izradi uz %1$s</string>
+    <string name="home_create_with_an_agent">izradi uz agenta</string>
+    <string name="home_browse_store">pregledaj trgovinu</string>
+    <string name="home_create_widget">widget</string>
+    <string name="home_create_app">aplikacija</string>
+    <string name="home_create_panel">panel</string>
+    <string name="home_face_invite_title">vaš vlastiti widget preko cijelog zaslona</string>
+    <string name="home_face_invite_text">Ovu stranicu možete ispuniti widgetom preko cijelog zaslona: vijestima, nadzornom pločom, početnom stranicom ili igrom. Recite što želite, a %1$s to izrađuje ovdje.</string>
+    <string name="home_face_invite_text_no_agent">Ovu stranicu možete ispuniti widgetom preko cijelog zaslona: vijestima, nadzornom pločom, početnom stranicom ili igrom. Recite što želite, a agent to izrađuje ovdje.</string>
+    <string name="home_widget_invite_title">mjesto za widgete</string>
+    <string name="home_widget_invite_text">Na ovoj stranici još nema ničega. Ispunite je widgetima: satom, vremenskom prognozom, popisom zadataka ili pregledom agenata na poslu. Recite što želite, a %1$s to izrađuje.</string>
+    <string name="home_widget_invite_text_no_agent">Na ovoj stranici još nema ničega. Ispunite je widgetima: satom, vremenskom prognozom, popisom zadataka ili pregledom agenata na poslu. Recite što želite, a agent to izrađuje.</string>
+    <string name="home_drop_here">ispustite ovdje</string>
+    <string name="home_drop_face_only">ovamo ide samo widget preko cijelog zaslona</string>
+    <string name="home_lock_locked">zaslon je zaključan</string>
+    <string name="home_lock_unlock">otključaj</string>
+    <plurals name="home_file_problems">
+        <item quantity="one">%1$s: %2$d problem</item>
+        <item quantity="few">%1$s: %2$d problema</item>
+        <item quantity="other">%1$s: %2$d problema</item>
+    </plurals>
+    <plurals name="home_file_problems_more">
+        <item quantity="one">još %1$d u errors.txt · dodirnite da sakrijete</item>
+        <item quantity="few">još %1$d u errors.txt · dodirnite da sakrijete</item>
+        <item quantity="other">još %1$d u errors.txt · dodirnite da sakrijete</item>
+    </plurals>
+    <string name="home_file_problems_hide">dodirnite da sakrijete</string>
+    <string name="home_widget_needs">potrebno: %1$s</string>
+    <string name="home_installing">instaliranje…</string>
+    <string name="home_install">instaliraj</string>
+    <string name="home_fix_with_agent">popravi uz agenta</string>
+    <string name="home_widget_needs_linux">potreban je Linux</string>
+    <string name="home_widget_needs_linux_text">pokreće naredbe u neobaveznom Arch Linuxu</string>
+    <string name="home_widget_linux_stopped">Linux je zaustavljen</string>
+    <string name="home_start_linux">pokreni</string>
+    <string name="home_terminal_starting">pokretanje…</string>
+    <string name="home_terminal_exited">završeno · dodirnite za ponovno pokretanje</string>
+    <string name="home_prompt_hint_agent">aplikacija ili pitanje za %1$s</string>
+    <string name="home_prompt_hint">otvorite aplikaciju</string>
+    <string name="home_prompt_hint_short">aplikacije</string>
+    <string name="home_folder_named">mapa %1$s</string>
+    <string name="home_app_has_notifications">%1$s, ima obavijesti</string>
+    <string name="home_folder">mapa</string>
+    <string name="home_folder_tap_to_name">dodirnite za naziv</string>
+    <string name="home_settings">postavke</string>
+    <string name="home_linux_window">Linux</string>
+    <string name="home_news_off">ne prikazuj više novosti</string>
+    <string name="home_news_days">dana</string>
+    <string name="home_news_hours">sati</string>
+    <string name="home_news_minutes">min</string>
+    <string name="home_news_seconds">s</string>
+    <string name="home_create_wallpaper">pozadina</string>
+    <string name="home_removed">uklonjeno: %1$s</string>
+</resources>

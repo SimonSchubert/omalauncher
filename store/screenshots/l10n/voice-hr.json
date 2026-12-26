@@ -1,0 +1,1 @@
+[{"who": "you", "text": "Napravi mi widget koji pokazuje kad mi kreće sljedeći vlak."}, {"who": "agent", "text": "Gotovo, na početnom je zaslonu: sljedeća tri vlaka s vaše stanice, ažurirano svake minute."}, {"who": "you", "text": "Super. Može li pocrvenjeti kad moram trčati?"}, {"who": "agent", "text": "Naravno. Kad do polaska ostane manje od pet minuta, vrijeme pocrveni."}]

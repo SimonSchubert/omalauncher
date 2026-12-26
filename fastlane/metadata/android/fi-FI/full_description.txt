@@ -29,7 +29,7 @@ PIKANÄPPÄIMET
 Fyysisellä näppäimistöllä: Super+T avaa päätteen, Super+D sovellusvalikon, Super+1–9 vaihtaa sivua ja Super+W sulkee ikkunan.
 
 KIELET
-English, Bahasa Indonesia, Español, Português, Deutsch, 简体中文, 繁體中文, Русский, 日本語, Українська, Français, Türkçe, Italiano, Tiếng Việt, العربية, فارسی, 한국어, Čeština, Magyar, Nederlands, Polski, Română, Svenska, Ελληνικά, Dansk, Suomi, Norsk, Slovenčina ja ไทย.
+English, Bahasa Indonesia, Español, Português, Deutsch, 简体中文, 繁體中文, Русский, 日本語, Українська, Français, Türkçe, Italiano, Tiếng Việt, العربية, فارسی, 한국어, Čeština, Magyar, Nederlands, Polski, Română, Svenska, Ελληνικά, Dansk, Suomi, Norsk, Slovenčina, Hrvatski ja ไทย.
 
 YKSITYISYYS
 Ei tiliä, ei mainoksia, ei seurantaa. Omalauncher on yhteydessä internetiin vain ladatakseen teemoja, widgetejä, säätiedot ja, jos niin valitset, Linuxin ja sen paketit.

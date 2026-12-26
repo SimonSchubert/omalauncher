@@ -29,7 +29,7 @@ HURTIGTASTER
 Med et fysisk tastatur: Super+T åpner en terminal, Super+D appskuffen, Super+1 til 9 bytter side, og Super+W lukker et vindu.
 
 SPRÅK
-English, Bahasa Indonesia, Español, Português, Deutsch, 简体中文, 繁體中文, Русский, 日本語, Українська, Français, Türkçe, Italiano, Tiếng Việt, العربية, فارسی, 한국어, Čeština, Magyar, Nederlands, Polski, Română, Svenska, Ελληνικά, Dansk, Suomi, Norsk, Slovenčina og ไทย.
+English, Bahasa Indonesia, Español, Português, Deutsch, 简体中文, 繁體中文, Русский, 日本語, Українська, Français, Türkçe, Italiano, Tiếng Việt, العربية, فارسی, 한국어, Čeština, Magyar, Nederlands, Polski, Română, Svenska, Ελληνικά, Dansk, Suomi, Norsk, Slovenčina, Hrvatski og ไทย.
 
 PERSONVERN
 Ingen konto, ingen reklame, ingen sporing. Omalauncher kobler seg bare til internett for å laste ned temaer, widgeter, vær og, hvis du velger det, Linux og pakkene der.

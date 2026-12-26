@@ -29,7 +29,7 @@ ARCH LINUX（可選）
 使用實體鍵盤時：Super+T 開啟終端機，Super+D 開啟應用程式抽屜，Super+1 到 9 切換頁面，Super+W 關閉視窗。
 
 語言
-English、Bahasa Indonesia、Español、Português、Deutsch、简体中文、繁體中文、Русский、日本語、Українська、Français、Türkçe、Italiano、Tiếng Việt、العربية、فارسی、한국어、Čeština、Magyar、Nederlands、Polski、Română、Svenska、Ελληνικά、Dansk、Suomi、Norsk、Slovenčina 和 ไทย。
+English、Bahasa Indonesia、Español、Português、Deutsch、简体中文、繁體中文、Русский、日本語、Українська、Français、Türkçe、Italiano、Tiếng Việt、العربية、فارسی、한국어、Čeština、Magyar、Nederlands、Polski、Română、Svenska、Ελληνικά、Dansk、Suomi、Norsk、Slovenčina, Hrvatski 和 ไทย。
 
 隱私
 無需帳號，沒有廣告，沒有追蹤。Omalauncher 只在下載主題、小工具、天氣，以及（如果你選擇安裝）Linux 及其套件時連線。

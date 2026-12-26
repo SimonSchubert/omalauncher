@@ -168,6 +168,11 @@ widget "owl" {
       music: "música"; minutes: n => "${n} min"; hours: n => "${n} h"
       day: d => "dia ${d}"; tiredShort: b => "té son · ${b}%"; tired: b => "té son · bateria ${b}%"; fed: t => "ha menjat fa ${t}"
     }
+    hr {
+      eggShort: "dodirnite jaje"; egg: "jaje · dodirnite ga"; hungryShort: "nahranite je"; hungry: "gladna · dodirnite je"
+      music: "glazba"; minutes: n => "${n} min"; hours: n => "${n} h"
+      day: d => "dan ${d}"; tiredShort: b => "umorna · ${b} %"; tired: b => "umorna · baterija ${b} %"; fed: t => "jela prije ${t}"
+    }
   }
 
   source now = clock every 1s

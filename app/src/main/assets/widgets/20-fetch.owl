@@ -561,6 +561,24 @@ widget "fetch" {
         "failing": "falla", "wireless": "sense fil", "dock": "base"
       }, w, w)
     }
+    hr {
+      uptime: "u radu"; packages: "paketi"; display: "zaslon"; theme: "tema"; memory: "memorija"; disk: "disk"
+      battery: "baterija"; apps: "aplikacije"; byDefault: "zadano"; phone: "telefon"; device: "uređaj"; hardware: "hardver"
+      network: "mreža"; launcher: "pokretač"; security: "sigurnost"; build: "verzija sustava"; locale: "jezik"; cores: "jezgre"
+      storage: "pohrana"; speed: "brzina"; received: "primljeno"; sent: "poslano"; mobile: "mobilni podaci"
+      level: "razina"; temperature: "temperatura"; voltage: "napon"; health: "stanje"; cycles: "ciklusi punjenja"
+      technology: "tehnologija"; version: "verzija"; explicit: "ručno instalirano"; upgraded: "zadnje ažuriranje"; never: "nikad"
+      unknown: "nepoznato"; installLinux: "instaliraj linux"
+      notInstalled: "nije instaliran. arch linux arm dodaje pokretaču terminal, agente i pacman."
+      upTo: ghz => " · do ${ghz} GHz"
+      androidApps: n => "${n} android " + (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? "aplikacije" : "aplikacija")
+      appCount: n => "${n} " + (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? "aplikacije" : "aplikacija")
+      word: w => get({
+        "charging": "puni se", "plugged in": "priključeno", "on battery": "na bateriji", "good": "dobro",
+        "overheating": "pregrijavanje", "dead": "neispravna", "over voltage": "prenapon", "cold": "prehladna",
+        "failing": "kvar", "wireless": "bežično", "dock": "dok"
+      }, w, w)
+    }
   }
 
   // The phone, from Android: works without Linux.

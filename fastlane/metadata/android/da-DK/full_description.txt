@@ -29,7 +29,7 @@ TASTATURGENVEJE
 Med et fysisk tastatur: Super+T åbner en terminal, Super+D appskuffen, Super+1 til 9 skifter side, og Super+W lukker et vindue.
 
 SPROG
-English, Bahasa Indonesia, Español, Português, Deutsch, 简体中文, 繁體中文, Русский, 日本語, Українська, Français, Türkçe, Italiano, Tiếng Việt, العربية, فارسی, 한국어, Čeština, Magyar, Nederlands, Polski, Română, Svenska, Ελληνικά, Dansk, Suomi, Norsk, Slovenčina og ไทย.
+English, Bahasa Indonesia, Español, Português, Deutsch, 简体中文, 繁體中文, Русский, 日本語, Українська, Français, Türkçe, Italiano, Tiếng Việt, العربية, فارسی, 한국어, Čeština, Magyar, Nederlands, Polski, Română, Svenska, Ελληνικά, Dansk, Suomi, Norsk, Slovenčina, Hrvatski og ไทย.
 
 PRIVATLIV
 Ingen konto, ingen reklamer, ingen sporing. Omalauncher opretter kun forbindelse til internettet for at downloade temaer, widgets, vejr og, hvis du vælger det, Linux og dets pakker.

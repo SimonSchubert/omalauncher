@@ -29,7 +29,7 @@ BILLENTYŰPARANCSOK
 Hardveres billentyűzettel: a Super+T terminált nyit, a Super+D az alkalmazásfiókot, a Super+1–9 az oldalak között vált, a Super+W pedig bezár egy ablakot.
 
 NYELVEK
-English, Bahasa Indonesia, Español, Português, Deutsch, 简体中文, 繁體中文, Русский, 日本語, Українська, Français, Türkçe, Italiano, Tiếng Việt, العربية, فارسی, 한국어, Čeština, Magyar, Nederlands, Polski, Română, Svenska, Ελληνικά, Dansk, Suomi, Norsk, Slovenčina és ไทย.
+English, Bahasa Indonesia, Español, Português, Deutsch, 简体中文, 繁體中文, Русский, 日本語, Українська, Français, Türkçe, Italiano, Tiếng Việt, العربية, فارسی, 한국어, Čeština, Magyar, Nederlands, Polski, Română, Svenska, Ελληνικά, Dansk, Suomi, Norsk, Slovenčina, Hrvatski és ไทย.
 
 ADATVÉDELEM
 Nincs fiók, nincs reklám, nincs követés. Az Omalauncher csak azért csatlakozik az internethez, hogy témákat, widgeteket, időjárást és, ha Ön úgy dönt, Linuxot és csomagjait töltse le.

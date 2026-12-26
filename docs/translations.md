@@ -42,6 +42,7 @@ wrong form of address. Whether a sentence reads well is up to you.
 | fa | Persian | polite: شما |
 | fi | Finnish | informal: sinä, mostly through verb endings; Voice is "Puhe", the launcher "käynnistin" |
 | fr | French | informal: tu |
+| hr | Croatian | formal: vi, lower case; buttons are short singular imperatives (dopusti, ukloni), as in Android; the launcher is "pokretač", "widget" is declined (widgeti, widgeta) |
 | hu | Hungarian | informal: te |
 | in | Indonesian | informal: kamu |
 | it | Italian | informal: tu |
