@@ -33,6 +33,7 @@ wrong form of address. Whether a sentence reads well is up to you.
 |---|---|---|
 | ar | Arabic | neutral: verbal nouns for actions, masculine singular where a command is needed |
 | b+zh+Hant | Traditional Chinese | 你, Taiwanese terms |
+| ca | Catalan | informal: tu, commands on labels (instal·la, treu); Voice is "Veu", "widget" and "launcher" stay as they are |
 | cs | Czech | formal: vy, lower case |
 | da | Danish | informal: du |
 | de | German | informal: du, all lower case wherever the English is |

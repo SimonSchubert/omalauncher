@@ -163,6 +163,11 @@ widget "owl" {
       music: "hudba"; minutes: n => "${n} min"; hours: n => "${n} h"
       day: d => "deň ${d}"; tiredShort: b => "unavená · ${b} %"; tired: b => "unavená · batéria ${b} %"; fed: t => "kŕmená pred ${t}"
     }
+    ca {
+      eggShort: "toca i naixerà"; egg: "un ou · toca perquè neixi"; hungryShort: "dona-li menjar"; hungry: "té gana · toca per donar-li menjar"
+      music: "música"; minutes: n => "${n} min"; hours: n => "${n} h"
+      day: d => "dia ${d}"; tiredShort: b => "té son · ${b}%"; tired: b => "té son · bateria ${b}%"; fed: t => "ha menjat fa ${t}"
+    }
   }
 
   source now = clock every 1s

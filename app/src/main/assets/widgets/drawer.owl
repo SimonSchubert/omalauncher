@@ -243,6 +243,14 @@ panel "app drawer" {
       open: "otvoriť"; ask: "opýtať sa"; askInstallLinux: "opýtať sa agenta · nainštalovať linux"; askInstallAgent: "opýtať sa agenta · nainštalovať ho"
       askAgent: (bin, text) => "opýtať sa ${bin}: ${text}"
     }
+    ca {
+      personal: "personal"; work: "feina"; apps: "aplicacions"; linux: "linux"; shortcuts: "dreceres"; android: "android"
+      workApps: "aplicacions de feina"; workPaused: "aplicacions de feina en pausa"; linuxApps: "aplicacions de linux"; appStore: "botiga"
+      pin: "afegeix a l'inici"; info: "informació de l'aplicació"; uninstall: "desinstal·la"; remove: "treu"; edit: "edita"; voice: "edita per veu"; share: "comparteix"
+      settings: "configuració"; turnOn: "activa"; pause: "pausa"; installing: "instal·lant…"; installLinux: "instal·la linux"
+      open: "obre"; ask: "pregunta"; askInstallLinux: "pregunta a un agent · instal·la linux"; askInstallAgent: "pregunta a un agent · instal·la'n un"
+      askAgent: (bin, text) => "pregunta a ${bin}: ${text}"
+    }
   }
   source d = android.drawer
   source ag = android.agents

@@ -2,6 +2,7 @@
 <resources>
     <string name="voice_listening">escoltant</string>
     <string name="voice_listening_working">escoltant · encara treballa</string>
+    <string name="voice_listening_preparing">preparant-se · ja pots parlar</string>
     <string name="voice_starting">iniciant</string>
     <string name="voice_needs_ok">necessita el teu OK · %1$s</string>
     <string name="voice_working">treballant · %1$s</string>
@@ -19,18 +20,20 @@
     <string name="voice_thinking">pensant</string>
     <plurals name="voice_steps">
         <item quantity="one">%1$d pas</item>
+        <item quantity="many">%1$d passos</item>
         <item quantity="other">%1$d passos</item>
     </plurals>
     <string name="voice_message">missatge a %1$s</string>
     <string name="voice_answer_hint">sí, no, o què fer en lloc d\'això</string>
     <string name="voice_send">envia</string>
+    <string name="voice_erase">esborra el que has dit</string>
     <string name="voice_stop">atura</string>
     <string name="voice_wants">%1$s vol %2$s</string>
     <string name="voice_allow">permet</string>
     <string name="voice_always">sempre</string>
     <string name="voice_deny">denega</string>
     <string name="voice_or_type">o escriu sí, no, o què fer en lloc d\'això</string>
-    <string name="voice_or_say">o toca l\'orbe i digues sí, no, o què fer en lloc d\'això</string>
+    <string name="voice_or_say">o toca l\'orb i digues sí, no, o què fer en lloc d\'això</string>
     <string name="voice_tap_close">toca per tancar</string>
     <string name="voice_step_run">executant: %1$s</string>
     <string name="voice_step_read">llegint %1$s</string>
@@ -67,6 +70,7 @@
     <string name="voice_nothing_to_say">%1$s ha respost sense res a dir</string>
     <string name="voice_no_answer">%1$s encara no ha respost; potser se n\'ha esgotat la quota o no has iniciat sessió</string>
     <string name="voice_quiet">%1$s fa dos minuts que no diu res; atura\'l si s\'ha encallat</string>
+    <string name="voice_offline">sense internet: %1$s no pot respondre fins que el telèfon sigui en línia</string>
     <string name="voice_failed">ha fallat</string>
     <string name="voice_retrying">tornant a provar: %1$s</string>
     <string name="voice_voice">veu</string>
@@ -79,9 +83,6 @@
     <string name="voice_tts_settings">configuració de text a veu</string>
     <string name="voice_no_voice">Encara no hi ha cap veu per a %1$s en aquest telèfon: obtén-ne una a la configuració de text a veu.</string>
     <string name="voice_sample">Així sonaran les respostes.</string>
-    <string name="voice_listening_preparing">preparant-se · ja pots parlar</string>
-    <string name="voice_erase">esborra el que has dit</string>
-    <string name="voice_offline">sense internet: %1$s no pot respondre fins que el telèfon sigui en línia</string>
     <string name="voice_recognition">reconeixement de veu</string>
     <string name="voice_recognition_phone">el del telèfon</string>
     <string name="voice_recognition_parakeet">Parakeet, en aquest telèfon</string>
@@ -121,4 +122,19 @@
     <string name="voice_attach_paste">enganxa</string>
     <string name="voice_attach_failed">no s\'ha pogut adjuntar aquesta imatge</string>
     <string name="voice_detach">treu</string>
+    <string name="screen_ask_title">vols deixar que un agent usi %1$s?</string>
+    <string name="screen_ask_detail">hi vol tocar i escriure. permet dura 10 minuts; sempre, fins que ho desactivis a la configuració</string>
+    <string name="screen_ask_no">no</string>
+    <string name="screen_ask_allow">permet</string>
+    <string name="screen_ask_always">sempre</string>
+    <string name="voice_home_bubble">bombolla a l\'inici</string>
+    <string name="voice_screen">pantalla</string>
+    <string name="voice_screen_on">l\'agent pot veure i usar la pantalla</string>
+    <string name="voice_screen_off">l\'agent no pot veure la pantalla</string>
+    <string name="voice_screen_why">android només deixa que un agent vegi la pantalla amb un servei d\'accessibilitat. activa el d\'omalauncher a la llista que s\'obre: llavors l\'agent llegeix la pantalla, i només toca i escriu a les aplicacions que permets. el mateix servei bloqueja la pantalla amb un doble toc</string>
+    <string name="voice_message_waits">el teu missatge arribarà a %1$s quan això acabi</string>
+    <string name="voice_assistant">assistent del telèfon</string>
+    <string name="voice_assistant_on">mantén premut el botó d\'engegada o llisca des d\'una cantonada inferior per parlar sobre qualsevol aplicació</string>
+    <string name="voice_assistant_off">tria %1$s com a aplicació d\'assistent digital. després mantén premut el botó d\'engegada o llisca des d\'una cantonada inferior per parlar sobre qualsevol aplicació</string>
+    <string name="voice_assistant_texts">android també dona al seu assistent els teus SMS i l\'historial de trucades. els widgets continuen sense poder-los usar fins que ho permetis</string>
 </resources>

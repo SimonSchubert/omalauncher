@@ -13,13 +13,13 @@
     <string name="linux_step_no_kernel">Eliminant els paquets del nucli</string>
     <string name="linux_step_packages">Instal·lant paquets</string>
     <string name="linux_step_keymap">Compilant el mapa de teclat</string>
-    <string name="linux_step_cliamp">Instal·lant cliamp</string>
     <string name="linux_step_agent">Instal·lant %1$s</string>
     <string name="linux_step_downloaded">%1$d de %2$d MB</string>
     <string name="linux_step_downloaded_unknown">%1$d MB</string>
     <string name="linux_step_extract_start">Iniciant</string>
     <plurals name="linux_step_extracted">
         <item quantity="one">%d fitxer</item>
+        <item quantity="many">%d fitxers</item>
         <item quantity="other">%d fitxers</item>
     </plurals>
     <string name="linux_log_retrying">%1$s; tornant a provar (%2$d de %3$d)</string>
@@ -31,10 +31,8 @@
     <string name="linux_error_cut_short">la descàrrega s\'ha interromput; torna a provar-ho per continuar-la</string>
     <string name="linux_error_move_download">no es pot moure la descàrrega al seu lloc</string>
     <string name="linux_error_cant_run">Linux no pot executar ordres aquí (sortida %1$d)</string>
-    <string name="linux_error_kernel">el nucli d\'aquest telèfon impedeix que els programes de Linux iniciïn altres programes, així que la instal·lació no pot continuar. Les ROM personalitzades amb un nucli 4.14 necessiten el commit 05b289263772 del nucli del seu mantenidor; vegeu la incidència #105 de GitHub</string>
+    <string name="linux_error_kernel">el nucli d\'aquest telèfon impedeix que els programes de Linux iniciïn altres programes, així que la instal·lació no pot continuar. les ROM personalitzades amb un nucli 4.14 necessiten el commit 05b289263772 del nucli del seu mantenidor; consulta la incidència #105 de github</string>
     <string name="linux_error_command">ha fallat `%1$s` (sortida %2$d)</string>
-    <string name="linux_error_cliamp_mismatch">la descàrrega de cliamp no coincideix amb %1$s</string>
-    <string name="linux_error_cant_replace">no es pot substituir %1$s</string>
     <string name="linux_job_installing">instal·lant</string>
     <string name="linux_job_removing">eliminant</string>
     <string name="linux_job_building">compilant</string>
@@ -42,7 +40,7 @@
     <string name="linux_job_waiting">esperant</string>
     <string name="linux_job_checking">comprovant</string>
     <string name="linux_job_working">%1$s…</string>
-    <string name="linux_updates_unreachable">no s\'han pogut connectar els servidors</string>
+    <string name="linux_updates_unreachable">no s\'ha pogut connectar amb els servidors</string>
     <string name="linux_agent_claude">l\'agent de programació d\'Anthropic</string>
     <string name="linux_agent_opencode">Agent de codi obert, amb qualsevol proveïdor de models</string>
     <string name="linux_agent_codex">l\'agent de programació d\'OpenAI</string>
@@ -52,6 +50,7 @@
     <string name="linux_agent_cursor">l\'agent de Cursor per al terminal</string>
     <string name="linux_agent_antigravity">l\'agent de programació Gemini de Google</string>
     <string name="linux_agent_pi">Agent de programació mínim i extensible</string>
+    <string name="linux_agent_hermes">agent de Nous Research, uns 2,5 GB</string>
     <string name="linux_agent_omp">Pi amb eines i complements integrats</string>
     <string name="linux_agent_ori">l\'agent de programació d\'OpenRouter</string>
     <string name="linux_agent_muse">l\'agent de programació de Meta</string>
@@ -96,6 +95,7 @@
     <string name="linux_install">instal·la linux</string>
     <plurals name="linux_install_with_agents">
         <item quantity="one">instal·la linux i %d agent</item>
+        <item quantity="many">instal·la linux i %d agents</item>
         <item quantity="other">instal·la linux i %d agents</item>
     </plurals>
     <string name="linux_arch">arch linux</string>
@@ -118,6 +118,15 @@
     <string name="linux_cpu_pinning_title">crides al sistema ràpides</string>
     <string name="linux_cpu_pinning_on">activat · manté Linux en un nucli de CPU ràpid · per als programes iniciats a partir d\'ara</string>
     <string name="linux_cpu_pinning_off">desactivat · per als programes iniciats a partir d\'ara</string>
+    <string name="linux_session_title">sessió</string>
+    <string name="linux_session_running">en marxa · les aplicacions, terminals i agents de Linux funcionen</string>
+    <string name="linux_session_starting">iniciant…</string>
+    <string name="linux_session_stopped">aturat · no s\'executa res i no s\'esborra res · continua aturat després de reiniciar</string>
+    <string name="linux_stop">atura</string>
+    <string name="linux_start">inicia</string>
+    <string name="linux_stop_ask">vols aturar Linux?</string>
+    <string name="linux_stop_body">Tanca les aplicacions, terminals i agents de programació de Linux, i acaba el que estiguin fent. No s\'esborra res. Els widgets i les aplicacions que necessiten Linux esperaran fins que el tornis a iniciar aquí.</string>
+    <string name="linux_stop_confirm">atura</string>
     <string name="linux_notification_channel">Sessió de Linux</string>
     <string name="linux_notify_channel">Agents i scripts</string>
     <string name="linux_notification_installing">Instal·lant Linux · %1$s</string>
@@ -125,6 +134,10 @@
     <string name="linux_notification_failed">La configuració de Linux s\'ha aturat · obre configuració › linux per tornar-ho a provar</string>
     <string name="linux_notification_removing">Eliminant Linux</string>
     <string name="linux_notification_running">Sessió de Linux en marxa</string>
+    <string name="share_in_saving">desant a Linux…</string>
+    <string name="share_in_saved">desat a ~/Downloads</string>
+    <string name="share_in_failed">no s\'ha pogut desar a Linux</string>
+    <string name="share_in_no_linux">Linux encara no està configurat</string>
     <string name="packages_title">paquets</string>
     <string name="packages_search">cerca paquets</string>
     <string name="packages_intro">Paquets d\'Arch Linux ARM via pacman, i l\'AUR via yay. Instal·lar també actualitza el sistema, així que pot trigar una estona. Els paquets de l\'AUR els envien usuaris i es compilen al dispositiu: revisa primer el seu PKGBUILD a aur.archlinux.org.</string>
@@ -134,6 +147,7 @@
     <string name="packages_none">cap paquet coincideix</string>
     <plurals name="packages_results">
         <item quantity="one">%d resultat</item>
+        <item quantity="many">%d resultats</item>
         <item quantity="other">%d resultats</item>
     </plurals>
     <string name="packages_required">obligatori</string>
@@ -141,7 +155,7 @@
     <string name="packages_remove">elimina</string>
     <string name="packages_install">instal·la</string>
     <string name="licenses_title">llicències</string>
-    <string name="licenses_header">Omalauncher %1$s · © 2026 Simon Schubert\n\nInclou el programari de codi obert següent.</string>
+    <string name="licenses_header">%1$s %2$s · © 2026 Simon Schubert\n\nInclou el programari de codi obert següent.</string>
     <string name="licenses_website">web</string>
     <string name="licenses_source">codi font</string>
     <string name="licenses_use_proot">executa el sistema Linux opcional</string>
@@ -160,20 +174,8 @@
     <string name="licenses_use_androidsvg">dibuixa icones SVG</string>
     <string name="licenses_use_zxing">dibuixa els codis QR amb què es comparteixen els widgets</string>
     <string name="licenses_use_json">llegeix i escriu JSON</string>
-    <string name="linux_agent_hermes">agent de Nous Research, uns 2,5 GB</string>
-    <string name="linux_session_title">sessió</string>
-    <string name="linux_session_running">en marxa · les aplicacions, terminals i agents de Linux funcionen</string>
-    <string name="linux_session_starting">iniciant…</string>
-    <string name="linux_session_stopped">aturat · no s\'executa res i no s\'esborra res · continua aturat després de reiniciar</string>
-    <string name="linux_stop">atura</string>
-    <string name="linux_start">inicia</string>
-    <string name="linux_stop_ask">vols aturar Linux?</string>
-    <string name="linux_stop_body">Tanca les aplicacions, terminals i agents de programació de Linux, i acaba el que estiguin fent. No s\'esborra res. Els widgets i les aplicacions que necessiten Linux esperaran fins que el tornis a iniciar aquí.</string>
-    <string name="linux_stop_confirm">atura</string>
-    <string name="share_in_saving">desant a Linux…</string>
-    <string name="share_in_saved">desat a ~/Downloads</string>
-    <string name="share_in_failed">no s\'ha pogut desar a Linux</string>
-    <string name="share_in_no_linux">Linux encara no està configurat</string>
+    <string name="licenses_use_ghostty">el motor d\'omaterminal</string>
+    <string name="licenses_use_ghostty_part">part del motor d\'omaterminal</string>
     <string name="link_title">connecta un dispositiu</string>
     <string name="link_ask">%1$s vol connectar-se a aquest dispositiu</string>
     <string name="link_what">un cop connectat, pot llistar, afegir, canviar i treure els teus widgets, i mantenir-los sincronitzats amb els seus valors, el tema i el fons, per la xarxa mentre Linux està en marxa. Res més en aquest dispositiu.</string>
@@ -193,6 +195,7 @@
     <string name="link_computers_how_body">un altre mòbil: mostra aquí un codi i escaneja\'l amb la càmera d\'aquell mòbil. Omarchy: fes clic a omalauncher a la barra, després a dispositius, després a connecta un dispositiu, i escaneja aquest codi amb la càmera d\'aquest dispositiu. Tots dos a la mateixa xarxa.</string>
     <plurals name="link_computers_count">
         <item quantity="one">%1$d connectat</item>
+        <item quantity="many">%1$d connectats</item>
         <item quantity="other">%1$d connectats</item>
     </plurals>
     <string name="link_sync_theme">tema</string>
@@ -202,13 +205,14 @@
     <string name="link_sync_widgets">widgets</string>
     <plurals name="link_sync_widgets_count">
         <item quantity="one">%1$d sincronitzat</item>
+        <item quantity="many">%1$d sincronitzats</item>
         <item quantity="other">%1$d sincronitzats</item>
     </plurals>
     <string name="link_show_code">mostra un codi</string>
     <string name="link_code_making">fent el codi…</string>
     <string name="link_code_scan">escaneja\'l amb la càmera de l\'altre dispositiu; hi preguntarà. Connecta només si mostra:</string>
     <string name="link_code_waiting">esperant el dispositiu…</string>
-    <string name="link_code_done">connectat %1$s.</string>
+    <string name="link_code_done">connectat: %1$s.</string>
     <string name="link_code_failed">cap dispositiu connectat. Torna-ho a provar: tots dos han de tenir Linux i la mateixa xarxa.</string>
     <string name="link_device_asking">preguntant-li què es sincronitza…</string>
     <string name="link_pause">pausa</string>
@@ -216,4 +220,29 @@
     <string name="link_paused">en pausa. Cap dispositiu arriba a aquest i no en segueix cap fins que el reprenguis.</string>
     <string name="link_activity">activitat</string>
     <string name="link_activity_none">res encara</string>
+    <string name="linux_app_removes_package">Elimina el paquet %1$s i tot el que només necessitava ell.</string>
+    <string name="linux_app_deletes_file">Elimina %1$s.</string>
+    <string name="linux_app_uninstall_failed">no s\'ha pogut desinstal·lar %1$s</string>
+    <string name="licenses_use_digital_eye">fons de pantalla animat de daniil43ru</string>
+    <string name="licenses_use_jetbrains_mono">xifres del fons de pantalla digital eye</string>
+    <string name="packages_missing">en falten (%1$d)</string>
+    <string name="packages_missing_about">de la teva importació, o necessaris per als teus widgets.</string>
+    <string name="packages_missing_forget">oblida la llista</string>
+    <string name="settings_system_updating">actualitzant el sistema: %1$s…</string>
+    <string name="settings_system_update_failed">una actualització del sistema no ha acabat</string>
+    <string name="settings_retry">torna-ho a provar</string>
+    <string name="settings_system_updates">actualitzacions del sistema</string>
+    <string name="settings_app_update_github">%1$s %2$s → %3$s a GitHub</string>
+    <string name="settings_check">comprova</string>
+    <string name="settings_update">actualitza</string>
+    <string name="settings_updating">actualitzant…</string>
+    <string name="settings_checking">comprovant…</string>
+    <string name="settings_not_checked">encara no s\'ha comprovat</string>
+    <string name="settings_up_to_date">al dia · comprovat %1$s</string>
+    <string name="settings_more_lines">+%1$d més</string>
+    <string name="settings_just_now">ara mateix</string>
+    <string name="settings_minutes_ago">fa %1$dm</string>
+    <string name="settings_hours_ago">fa %1$dh</string>
+    <string name="settings_days_ago">fa %1$dd</string>
+    <string name="licenses_use_speech">executa els models de veu</string>
 </resources>

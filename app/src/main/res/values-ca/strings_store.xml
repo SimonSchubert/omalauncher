@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="store_widgets_title">botiga de widgets</string>
+    <string name="store_apps_title">botiga d\'aplicacions</string>
+    <string name="store_featured">destacats</string>
     <string name="store_kind_widgets">widgets</string>
     <string name="store_kind_faces">widgets de pantalla completa</string>
     <string name="store_kind_apps">aplicacions</string>
@@ -15,9 +18,12 @@
     <string name="store_pick_app">tria una aplicació per veure què instal·la i què executa</string>
     <string name="store_pick_panel">tria un panell per veure què instal·la i què executa</string>
     <string name="store_pick_keybar">tria una barra de tecles per veure què instal·la i què executa</string>
-    <string name="store_search">cerca %1$d %2$s</string>
-    <string name="store_tab_all">tots</string>
-    <string name="store_tab_new">nous</string>
+    <string name="store_kind_strips">barres</string>
+    <string name="store_kind_strip">barra</string>
+    <string name="store_pick_strip">tria una barra per veure què instal·la i què executa</string>
+    <string name="store_search">cerca entre %1$d %2$s</string>
+    <string name="store_tab_all">tot</string>
+    <string name="store_tab_new">novetats</string>
     <string name="store_tab_installed">instal·lats</string>
     <string name="store_category_other">altres</string>
     <string name="store_tab">%1$s %2$d</string>
@@ -30,9 +36,9 @@
     <string name="store_tap_to_add">toca per afegir-ho a la pàgina %1$d</string>
     <string name="store_reviewed">revisat %1$s des de github.com/%2$s</string>
     <string name="store_loading">carregant…</string>
-    <string name="store_empty">encara no hi ha cap %1$s</string>
-    <string name="store_no_new">no hi ha cap %1$s nou</string>
-    <string name="store_none_installed">no hi ha cap %1$s instal·lat des de la botiga</string>
+    <string name="store_empty">encara no hi ha %1$s</string>
+    <string name="store_no_new">sense novetats: %1$s</string>
+    <string name="store_none_installed">encara no tens %1$s de la botiga</string>
     <string name="store_no_match">no hi ha cap coincidència per a \"%1$s\"</string>
     <string name="store_update_available">actualització disponible</string>
     <string name="store_installed">✓ instal·lat</string>
@@ -41,10 +47,18 @@
     <string name="store_full_screen">pantalla completa</string>
     <plurals name="store_pages">
         <item quantity="one">%1$d pàgina</item>
+        <item quantity="many">%1$d pàgines</item>
         <item quantity="other">%1$d pàgines</item>
     </plurals>
     <string name="store_badge_new">nou</string>
     <string name="store_needs_newer_detail">necessita un launcher més nou (owl %1$d); actualitza el launcher per instal·lar-lo</string>
+    <string name="store_ai_rating">valoració de la IA</string>
+    <string name="store_ai_rating_how">No són ressenyes de persones. A cada model d\'IA de sota se li ha mostrat això al costat d\'altres de la botiga, moltes vegades, i cada vegada se li ha preguntat quin es veu més polit i quin preferiries continuar usant. Aquestes tries ordenen tota la botiga, i les estrelles són la mitjana de les seves valoracions.</string>
+    <string name="store_ai_rating_close">tanca</string>
+    <string name="store_ai_rating_by">valorat per</string>
+    <string name="store_rating_claude">Claude</string>
+    <string name="store_rating_grok">Grok</string>
+    <string name="store_ai_stars">valoració de la IA: %1$s de 5 estrelles</string>
     <string name="store_may_have_changes">pot tenir els teus canvis, i actualitzar-lo els substitueix</string>
     <string name="store_you_changed">l\'has canviat, i actualitzar-lo substitueix els teus canvis</string>
     <string name="store_update_anyway">actualitza igualment %1$s → %2$s</string>
@@ -52,6 +66,7 @@
     <string name="store_open">obre</string>
     <plurals name="store_add_missing_pages">
         <item quantity="one">afegeix la pàgina que li falta</item>
+        <item quantity="many">afegeix les %1$d pàgines que li falten</item>
         <item quantity="other">afegeix les %1$d pàgines que li falten</item>
     </plurals>
     <string name="store_add_to_page">afegeix a la pàgina %1$d</string>
@@ -81,7 +96,7 @@
     <string name="store_load_failed">no s\'ha pogut carregar la botiga: %1$s</string>
     <string name="store_download_mismatch">la descàrrega no coincideix amb la versió revisada; torna-ho a provar més tard</string>
     <string name="store_install_failed">la instal·lació ha fallat: %1$s</string>
-    <string name="store_shared_title">%1$s compartit</string>
+    <string name="store_shared_title">compartit: %1$s</string>
     <string name="store_shared_fetching">s\'està descarregant de %1$s…</string>
     <string name="store_shared_unreadable">no es pot llegir</string>
     <string name="store_shared_not_widget">Aquest enllaç no conté un widget: %1$s.</string>
@@ -90,7 +105,7 @@
     <string name="store_shared_info">compartit amb tu%1$s · %2$.1f KB</string>
     <string name="store_shared_warning">Afegeix-lo només si confies en qui te l\'ha enviat. Executa les ordres de sota a Arch com a tu, amb els teus fitxers i la xarxa.</string>
     <string name="store_shared_needs_newer">necessita un launcher més nou (owl %1$d); actualitza el launcher per afegir-lo</string>
-    <string name="store_shared_replace">substitueix el %1$s compartit abans</string>
+    <string name="store_shared_replace">substitueix %1$s, compartit abans</string>
     <string name="store_add_to_drawer">afegeix al calaix d\'aplicacions</string>
     <string name="store_add_to_panels">afegeix als panells de gestos</string>
     <string name="store_add_to_widgets_folder">afegeix a la carpeta de widgets</string>
@@ -104,12 +119,24 @@
     <string name="store_uploading">pujant…</string>
     <string name="store_share_get_code">obté el codi QR</string>
     <string name="store_something_wrong">alguna cosa ha anat malament</string>
-    <string name="store_share_uploads">el puja, públic, a %1$s durant %2$d dies</string>
-    <string name="store_share_send_link">O envia l\'enllaç: permanent, tot el widget hi és.</string>
+    <plurals name="store_share_uploads">
+        <item quantity="one">el puja, públic, a %1$s durant %2$d dia</item>
+        <item quantity="many">el puja, públic, a %1$s durant %2$d dies</item>
+        <item quantity="other">el puja, públic, a %1$s durant %2$d dies</item>
+    </plurals>
+    <string name="store_share_send_link">O envia l\'enllaç: permanent, tot el fitxer hi és.</string>
     <string name="store_share_too_big_link">Massa gran per enviar com a enllaç: el codi QR és la manera de compartir-lo.</string>
-    <string name="store_share_pasted_permanent">Enllaços a %1$s, que caducaran en %2$d dies. L\'enllaç de sota és permanent.</string>
-    <string name="store_share_pasted">Enllaços a %1$s, que caducaran en %2$d dies.</string>
-    <string name="store_share_permanent">Permanent: tot el widget és dins de la imatge.</string>
+    <plurals name="store_share_pasted_permanent">
+        <item quantity="one">Enllaça a %1$s, caduca en %2$d dia. L\'enllaç de sota és permanent.</item>
+        <item quantity="many">Enllaça a %1$s, caduca en %2$d dies. L\'enllaç de sota és permanent.</item>
+        <item quantity="other">Enllaça a %1$s, caduca en %2$d dies. L\'enllaç de sota és permanent.</item>
+    </plurals>
+    <plurals name="store_share_pasted">
+        <item quantity="one">Enllaça a %1$s, caduca en %2$d dia.</item>
+        <item quantity="many">Enllaça a %1$s, caduca en %2$d dies.</item>
+        <item quantity="other">Enllaça a %1$s, caduca en %2$d dies.</item>
+    </plurals>
+    <string name="store_share_permanent">Permanent: tot el fitxer és dins de la imatge.</string>
     <string name="store_share_code">comparteix el codi QR</string>
     <string name="store_share_link">comparteix l\'enllaç</string>
     <string name="store_copied">copiat</string>
@@ -130,31 +157,56 @@
     <string name="store_cancel">cancel·la</string>
     <string name="store_add">afegeix</string>
     <string name="store_theme_title">temes de la comunitat</string>
-    <string name="store_theme_search">cerca %1$d temes</string>
-    <string name="store_theme_header">fets per la comunitat, publicats a omarchy.org/themes · instal·lats des de GitHub</string>
+    <plurals name="store_theme_search">
+        <item quantity="one">cerca entre %1$d tema</item>
+        <item quantity="many">cerca entre %1$d temes</item>
+        <item quantity="other">cerca entre %1$d temes</item>
+    </plurals>
+    <string name="store_theme_header">fets per la comunitat, publicats a themes.omarchy.org · instal·lats des de GitHub</string>
+    <string name="store_theme_sort">ordena</string>
+    <string name="store_theme_sort_listed">com a la llista</string>
+    <string name="store_theme_sort_newest">més nous</string>
+    <string name="store_theme_sort_rating">valoració</string>
     <string name="store_theme_in_use">✓ en ús</string>
+    <string name="store_theme_light">clar</string>
+    <string name="store_theme_dark">fosc</string>
+    <plurals name="store_theme_wallpapers">
+        <item quantity="one">%d fons de pantalla</item>
+        <item quantity="many">%d fons de pantalla</item>
+        <item quantity="other">%d fons de pantalla</item>
+    </plurals>
+    <string name="store_theme_use">usa</string>
+    <string name="store_theme_github">GitHub</string>
     <string name="store_theme_install_message">De %1$s. Linux rep els seus colors i fons de pantalla, no els seus scripts ni la configuració del terminal.</string>
     <string name="store_theme_install_message_replaces">De %1$s. Linux rep els seus colors i fons de pantalla, no els seus scripts ni la configuració del terminal.\n\nSubstitueix el teu %2$s.</string>
     <string name="store_theme_install_message_over">De %1$s. Linux rep els seus colors i fons de pantalla, no els seus scripts ni la configuració del terminal.\n\nSobreescriu el %2$s d\'Omarchy; en treure\'l, es recupera.</string>
     <string name="store_theme_installing">instal·lant %1$s… %2$d MB</string>
-    <string name="store_theme_catalog_failed">no s\'ha pogut carregar omarchy.org/themes: %1$s</string>
+    <string name="store_theme_catalog_failed">no s\'ha pogut carregar themes.omarchy.org: %1$s</string>
     <string name="store_theme_page_changed">la pàgina ha canviat i no es pot llegir</string>
     <string name="store_theme_not_github">no és un repositori de GitHub: %1$s</string>
     <string name="store_theme_not_on_github">%1$s no és a GitHub</string>
     <string name="store_theme_no_colors">no té colors.toml ni alacritty.toml</string>
     <string name="store_theme_cant_move">no es pot moure el tema al seu lloc</string>
-    <string name="store_widgets_title">botiga de widgets</string>
-    <string name="store_apps_title">botiga d\'aplicacions</string>
-    <string name="store_featured">destacats</string>
-    <string name="store_kind_strips">barres</string>
-    <string name="store_kind_strip">barra</string>
-    <string name="store_pick_strip">tria una barra per veure què instal·la i què executa</string>
-    <string name="store_theme_light">clar</string>
-    <string name="store_theme_dark">fosc</string>
-    <plurals name="store_theme_wallpapers">
-        <item quantity="one">%d fons de pantalla</item>
-        <item quantity="other">%d fons de pantalla</item>
-    </plurals>
-    <string name="store_theme_use">usa</string>
-    <string name="store_theme_github">GitHub</string>
+    <string name="store_panels_title">botiga de panells</string>
+    <string name="store_panel_gesture_title">obre %1$s amb</string>
+    <string name="store_panel_instead">en lloc de %1$s</string>
+    <string name="store_panel_not_now">ara no</string>
+    <string name="store_panel_on">✓ s\'obre amb: %1$s</string>
+    <string name="store_panel_pick">tria un gest</string>
+    <string name="store_kind_wallpapers">fons de pantalla animats</string>
+    <string name="store_kind_wallpaper">fons de pantalla animat</string>
+    <string name="store_pick_wallpaper">tria un fons de pantalla animat per veure què llegeix</string>
+    <string name="store_wallpapers_title">botiga de fons de pantalla</string>
+    <string name="store_chip_wallpapers">fons</string>
+    <string name="store_wallpaper_place_title">mostra %1$s a</string>
+    <string name="store_wallpaper_both">pantalla d\'inici i de bloqueig</string>
+    <string name="store_wallpaper_on">✓ es mostra a: %1$s</string>
+    <string name="store_wallpaper_pick">tria una pantalla</string>
+    <string name="store_added_wallpaper">✓ a la configuració del fons</string>
+    <string name="store_goes_with">combina amb</string>
+    <string name="store_install_both">instal·la\'ls tots dos</string>
+    <string name="store_install_all">instal·la-ho tot (%1$d)</string>
+    <string name="store_panel_will_open">s\'obre amb: %1$s</string>
+    <string name="store_wallpaper_needs_android_13">aquí es pot veure d\'un sol color: els fons de pantalla dibuixats amb un shader necessiten Android 13</string>
+    <string name="store_chip_themes">temes</string>
 </resources>

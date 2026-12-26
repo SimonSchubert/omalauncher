@@ -26,6 +26,7 @@ class TranslationsTest {
             "sk" to setOf("one", "few", "many", "other"),
             "uk" to setOf("one", "few", "many", "other"),
             "ro" to setOf("one", "few", "other"),
+            "ca" to setOf("one", "many", "other"),
             "es" to setOf("one", "many", "other"),
             "fr" to setOf("one", "many", "other"),
             "it" to setOf("one", "many", "other"),
@@ -35,10 +36,11 @@ class TranslationsTest {
 
     private val formsForOneNumber =
         mapOf("ar" to setOf("zero", "one", "two")) +
-            listOf("cs", "da", "de", "el", "es", "fi", "hu", "it", "nb", "nl", "pl", "ro", "sk", "sv", "tr").associateWith { setOf("one") }
+            listOf("ca", "cs", "da", "de", "el", "es", "fi", "hu", "it", "nb", "nl", "pl", "ro", "sk", "sv", "tr").associateWith { setOf("one") }
 
     private val wrongAddress =
         mapOf(
+            "ca" to words("vostè|vostès|vegeu|voleu|podeu|teniu|toqueu|trieu|premeu"),
             "cs" to words("tě|tobě|tvůj|tvoje|tvou|tvé|tvá|tvých|tvým|tvými|jsi|chceš|můžeš|máš"),
             "da" to Regex("""(?<!\p{L})(Dem|Deres|[Jj]er|[Jj]eres)(?!\p{L})|\p{L} De(?!\p{L})"""),
             "de" to Regex("""\b(Ihnen|Ihr|Ihre|Ihrem|Ihren|Ihrer)\b|\p{L} Sie\b"""),
