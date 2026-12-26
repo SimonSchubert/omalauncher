@@ -172,4 +172,8 @@
     <string name="style_icons_smooth">sileä</string>
     <string name="style_icons_pixel">pikseli</string>
     <string name="style_wallpaper_store">lisää kaupassa</string>
+    <string name="style_notification_dot">ilmoituspiste</string>
+    <string name="style_notification_circle">ympyrä</string>
+    <string name="style_notification_square">neliö</string>
+    <string name="style_notification_size">pisteen koko</string>
 </resources>

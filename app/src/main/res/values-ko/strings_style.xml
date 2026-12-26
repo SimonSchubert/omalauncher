@@ -206,4 +206,8 @@
     <string name="style_icons_smooth">부드럽게</string>
     <string name="style_icons_pixel">픽셀</string>
     <string name="style_wallpaper_store">스토어에서 더 보기</string>
+    <string name="style_notification_dot">알림 점</string>
+    <string name="style_notification_circle">원</string>
+    <string name="style_notification_square">사각형</string>
+    <string name="style_notification_size">점 크기</string>
 </resources>

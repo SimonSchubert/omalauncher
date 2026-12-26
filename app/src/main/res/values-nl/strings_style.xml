@@ -163,4 +163,8 @@
     <string name="style_icons_smooth">glad</string>
     <string name="style_icons_pixel">pixel</string>
     <string name="style_wallpaper_store">meer in de winkel</string>
+    <string name="style_notification_dot">meldingsstip</string>
+    <string name="style_notification_circle">cirkel</string>
+    <string name="style_notification_square">vierkant</string>
+    <string name="style_notification_size">stipgrootte</string>
 </resources>

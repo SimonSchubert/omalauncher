@@ -65,6 +65,8 @@ fun StyleScreen(
             item { IconPackOption(style) }
             item { ChoiceOption(R.string.style_launcher_icons, listOf(R.string.style_icons_smooth to Style.SMOOTH_ICONS, R.string.style_icons_pixel to Style.PIXEL_ICONS), Style.ICON_STYLE, style) }
             item { Flag(R.string.style_home_apps, R.string.style_boxed, R.string.style_icon_only, style, Style.APP_TILES) }
+            item { ChoiceOption(R.string.style_notification_dot, listOf(R.string.style_notification_circle to "circle", R.string.style_notification_square to "square"), Style.NOTIFICATION_SHAPE, style) }
+            item { NumberOption(R.string.style_notification_size, listOf(R.string.style_text_smaller to 0.75, R.string.style_text_default to 1.0, R.string.style_text_larger to 1.25), Style.NOTIFICATION_SIZE, style) }
             item { Flag(R.string.style_recent_apps, R.string.style_shown, R.string.style_hidden, style, Style.RECENT_APPS) }
             if (style.style[Style.RECENT_APPS]) item { BarFileOption(runtime, onAgent, STRIP_TEXTS) }
             item { Flag(R.string.style_empty_page_left, R.string.style_shown, R.string.style_hidden, style, Style.EMPTY_PAGE_LEFT) }

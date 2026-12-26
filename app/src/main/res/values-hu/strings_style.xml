@@ -163,4 +163,8 @@
     <string name="style_icons_smooth">sima</string>
     <string name="style_icons_pixel">pixeles</string>
     <string name="style_wallpaper_store">továbbiak az áruházban</string>
+    <string name="style_notification_dot">értesítési pötty</string>
+    <string name="style_notification_circle">kör</string>
+    <string name="style_notification_square">négyzet</string>
+    <string name="style_notification_size">pötty mérete</string>
 </resources>

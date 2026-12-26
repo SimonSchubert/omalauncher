@@ -217,4 +217,8 @@
     <string name="style_icons_pixel">pixel</string>
     <!-- Below the animated wallpapers: opens the store, which has more of them. -->
     <string name="style_wallpaper_store">more in the store</string>
+    <string name="style_notification_dot">alert dot</string>
+    <string name="style_notification_circle">circle</string>
+    <string name="style_notification_square">square</string>
+    <string name="style_notification_size">dot size</string>
 </resources>

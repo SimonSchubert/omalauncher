@@ -7,6 +7,17 @@ import org.junit.Assert.fail
 import org.junit.Test
 
 class StyleTest {
+    @Test fun theNotificationMarkTakesAShapeAColorAndASize() {
+        assertEquals("circle", Style()[Style.NOTIFICATION_SHAPE])
+        assertEquals(1.0, Style()[Style.NOTIFICATION_SIZE], 0.0)
+        val square = StyleFile.decode(mapOf("home.notification-shape" to "square", "home.notification-color" to "#8c8c8c", "home.notification-size" to 0.75))
+        assertEquals(emptyList<String>(), square.problems)
+        assertEquals("square", square.style[Style.NOTIFICATION_SHAPE])
+        assertEquals("#8c8c8c", square.style[Style.NOTIFICATION_COLOR])
+        assertEquals(0.75, square.style[Style.NOTIFICATION_SIZE], 0.0)
+        assertEquals(1, StyleFile.decode(mapOf("home.notification-shape" to "star")).problems.size)
+    }
+
     @Test fun parsesSectionsAndValues() {
         val t =
             Toml.parse(

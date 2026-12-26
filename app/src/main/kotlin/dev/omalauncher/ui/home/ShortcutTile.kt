@@ -21,6 +21,7 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.Shadow
@@ -102,14 +103,23 @@ fun ShortcutTile(
 @Composable
 internal fun Modifier.notificationDot(show: Boolean): Modifier {
     if (!show) return this
-    val fill = Palette.accent
+    val fill = LauncherStyle.notificationColor
     val ring = Palette.background
+    val square = LauncherStyle.squareNotifications
+    val scale = LauncherStyle.notificationSize
     return drawWithContent {
         drawContent()
-        val radius = size.width * 0.114f
-        val center = Offset(size.width * 0.85f, size.width * 0.15f)
-        drawCircle(ring, radius * 1.25f, center)
-        drawCircle(fill, radius, center)
+        val radius = size.width * 0.114f * scale
+        val outer = radius * 1.25f
+        val inset = size.width * 0.0075f + outer
+        val center = Offset(size.width - inset, inset)
+        if (square) {
+            drawRect(ring, center - Offset(outer, outer), Size(outer * 2, outer * 2))
+            drawRect(fill, center - Offset(radius, radius), Size(radius * 2, radius * 2))
+        } else {
+            drawCircle(ring, outer, center)
+            drawCircle(fill, radius, center)
+        }
     }
 }
 

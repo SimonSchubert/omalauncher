@@ -165,4 +165,8 @@
     <string name="style_icons_smooth">netede</string>
     <string name="style_icons_pixel">pixelate</string>
     <string name="style_wallpaper_store">mai multe în magazin</string>
+    <string name="style_notification_dot">punct de notificare</string>
+    <string name="style_notification_circle">cerc</string>
+    <string name="style_notification_square">pătrat</string>
+    <string name="style_notification_size">mărimea punctului</string>
 </resources>

@@ -174,4 +174,8 @@
     <string name="style_icons_smooth">lisses</string>
     <string name="style_icons_pixel">pixel</string>
     <string name="style_wallpaper_store">plus dans la boutique</string>
+    <string name="style_notification_dot">pastille de notif</string>
+    <string name="style_notification_circle">cercle</string>
+    <string name="style_notification_square">carré</string>
+    <string name="style_notification_size">taille de la pastille</string>
 </resources>

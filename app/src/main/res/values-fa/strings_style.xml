@@ -208,4 +208,8 @@
     <string name="style_icons_smooth">صاف</string>
     <string name="style_icons_pixel">پیکسلی</string>
     <string name="style_wallpaper_store">موارد بیشتر در فروشگاه</string>
+    <string name="style_notification_dot">نشان اعلان</string>
+    <string name="style_notification_circle">دایره</string>
+    <string name="style_notification_square">مربع</string>
+    <string name="style_notification_size">اندازه نشان</string>
 </resources>

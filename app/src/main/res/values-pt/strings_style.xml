@@ -174,4 +174,8 @@
     <string name="style_icons_smooth">suaves</string>
     <string name="style_icons_pixel">pixel</string>
     <string name="style_wallpaper_store">mais na loja</string>
+    <string name="style_notification_dot">marca de notificação</string>
+    <string name="style_notification_circle">círculo</string>
+    <string name="style_notification_square">quadrado</string>
+    <string name="style_notification_size">tamanho da marca</string>
 </resources>
