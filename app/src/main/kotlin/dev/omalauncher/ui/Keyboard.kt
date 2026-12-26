@@ -49,6 +49,8 @@ interface WindowKeys {
     fun typeCodePoint(cp: Int)
 
     fun insertText(text: String)
+
+    fun composing(text: String)
 }
 
 class StickyModifier(
@@ -259,7 +261,7 @@ class KeyboardBridge(
     }
 
     fun composing(text: CharSequence) {
-        target?.composing(text)
+        target?.composing(text) ?: windows?.composing(text.toString())
     }
 }
 
@@ -293,7 +295,7 @@ class KeyboardSink(
             }
         }
 
-    /** A window can't show what the IME is still composing (pinyin before a candidate is picked); the IME's candidate bar does. */
+    /** What the IME is still composing, such as kana before a candidate is picked. Linux windows without text-input can't show it. */
     private var composing: CharSequence = ""
         set(value) {
             field = value
