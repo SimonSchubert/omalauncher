@@ -1,5 +1,6 @@
 package dev.omalauncher.ui.files
 
+import dev.omalauncher.widgets.lang.sha256Hex
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -13,7 +14,7 @@ class EditorTextTest {
     @get:Rule val tmp = TemporaryFolder()
 
     @Test fun missingFileIsEmpty() {
-        assertEquals(EditorFile.Text("", crlf = false), readEditorFile(tmp.root.resolve("new.txt")))
+        assertEquals(EditorFile.Text("", crlf = false, version = sha256Hex(ByteArray(0))), readEditorFile(tmp.root.resolve("new.txt")))
     }
 
     @Test fun crlfComesBackOnSave() {
@@ -33,7 +34,6 @@ class EditorTextTest {
         assertEquals("\t", indentUnit("a {\n\tb\n}"))
         assertEquals("    ", indentUnit("a:\n    b:\n        c"))
         assertEquals("  ", indentUnit("no indent here"))
-        // A blank line of spaces says nothing about the indent.
         assertEquals("    ", indentUnit("a\n  \n    b"))
     }
 

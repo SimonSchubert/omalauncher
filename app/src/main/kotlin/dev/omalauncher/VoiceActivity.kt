@@ -3,54 +3,51 @@ package dev.omalauncher
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import androidx.annotation.MainThread
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import dev.omalauncher.ui.settings.SettingsPage
 import dev.omalauncher.ui.voice.VoiceScreen
 import dev.omalauncher.voice.VoiceSession
 import dev.omalauncher.widgets.editByVoicePrompt
 
-/** The voice screen, a spoken conversation with a coding agent: its own task and Recents card, opened from the AI bar's mic. */
-class VoiceActivity : InstantActivity() {
-    /** Each time it's opened, not when it comes back from Recents: opening it is asking to talk. */
+class VoiceActivity : LauncherActivity() {
     private var opens by mutableIntStateOf(0)
 
-    /** In sight. Leaving only sends the task to the back, so this, not the screen's composition, says it's closed. */
     private var shown by mutableStateOf(false)
 
     override fun create(savedInstanceState: Bundle?) {
-        // The agents run in Linux; without it there's no one to talk to.
         if (!runtime.bootstrap.wanted) {
             finishAndRemoveTask()
             return
         }
-        // Stopped in settings: it's started there.
         if (runtime.linuxStopped) {
             runtime.openSettings(SettingsPage.Linux)
             finishAndRemoveTask()
             return
         }
-        // Brought back in a new process (after an update, or after Android ended it), Voice comes up before home,
-        // which starts the rest; without that the agents are never looked for, and it says none is installed.
+        // Android can bring this back in a new process before home, which starts the rest.
         runtime.start()
-        opens = 1
-        // Recreated, or brought back from Recents with the intent it was first opened with: that edit was asked for then.
-        val again = savedInstanceState != null || intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0
-        runtime.voice.openedAnew(if (again) null else about(intent))
+        if (!intent.backToSession) {
+            opens = 1
+            // Android brings it back from Recents with the intent it was first opened with.
+            val again = savedInstanceState != null || intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0
+            runtime.voice.openedAnew(if (again) null else about(intent))
+        }
         setInstantContent {
-            VoiceScreen(runtime, opens = opens, shown = shown, onExit = ::backInstantly)
+            VoiceScreen(runtime, opens = opens, shown = shown)
         }
     }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
+        if (application !is App) return
+        if (intent.backToSession) return
         opens++
         runtime.voice.openedAnew(about(intent))
     }
 
-    /** The owl file [intent] asks to change, as Voice tells the agent; null for none, or one that's gone. */
     private fun about(intent: Intent): VoiceSession.About? {
         val name = intent.getStringExtra(EXTRA_EDIT) ?: return null
         val spec = runtime.widgets.specs.firstOrNull { it.file.name == name } ?: return null
@@ -59,12 +56,14 @@ class VoiceActivity : InstantActivity() {
 
     override fun onStart() {
         super.onStart()
+        front = this
         if (isFinishing || shown) return
         shown = true
         runtime.voice.opened()
     }
 
     override fun onStop() {
+        if (front === this) front = null
         if (shown) {
             shown = false
             runtime.voice.closed()
@@ -72,11 +71,19 @@ class VoiceActivity : InstantActivity() {
         super.onStop()
     }
 
+    private val Intent.backToSession get() = getBooleanExtra(EXTRA_BACK, false)
+
     companion object {
-        /** The file name of an owl file to change: Voice tells the agent about it with the first thing said. */
         private const val EXTRA_EDIT = "edit"
 
-        /** Opens Voice to change the owl file [name]. */
+        private const val EXTRA_BACK = "back"
+
+        var front by mutableStateOf<VoiceActivity?>(null)
+            @MainThread get
+            private set
+
+        fun back(context: Context): Intent = Intent(context, VoiceActivity::class.java).putExtra(EXTRA_BACK, true)
+
         fun edit(
             context: Context,
             name: String,

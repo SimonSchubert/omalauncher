@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Linux setup, updates and the session (linux/, ui/Setup.kt, ui/LinuxScreen.kt, LinuxService.kt), the packages
      screen (packages_), the licenses screen (licenses_), and the share activity (ShareInActivity). -->
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <!-- The phases of a fresh install, as the setup screen lists them. -->
     <string name="linux_stage_download">download arch linux</string>
     <string name="linux_stage_extract">unpack the system</string>
@@ -20,8 +20,6 @@
     <string name="linux_step_no_kernel">Removing kernel packages</string>
     <string name="linux_step_packages">Installing packages</string>
     <string name="linux_step_keymap">Compiling keymap</string>
-    <!-- cliamp is a music player's name. -->
-    <string name="linux_step_cliamp">Installing cliamp</string>
     <!-- %1$s: a coding agent's name. -->
     <string name="linux_step_agent">Installing %1$s</string>
     <!-- Download progress in megabytes: %1$d done of %2$d. -->
@@ -38,7 +36,7 @@
 
     <!-- Lines setup adds to the output it shows. %1$s: the error (technical, English). %2$d of %3$d: the attempt. -->
     <string name="linux_log_retrying">%1$s; trying again (%2$d of %3$d)</string>
-    <!-- %1$s: the step (Installing cliamp), %2$s: the error (technical, English). -->
+    <!-- %1$s: the step (Installing packages), %2$s: the error (technical, English). -->
     <string name="linux_log_step_failed">%1$s failed: %2$s; retry in settings</string>
     <!-- %1$s: a coding agent's name. -->
     <string name="linux_log_agent_failed">%1$s didn\'t install; try again in settings › coding agents</string>
@@ -56,10 +54,6 @@
     <string name="linux_error_kernel">this phone\'s kernel stops Linux programs from starting other programs, so setup can\'t go on. custom ROMs with a 4.14 kernel need kernel commit 05b289263772 from their maintainer; see github issue #105</string>
     <!-- %1$s: the start of a shell command, %2$d: its exit code. -->
     <string name="linux_error_command">`%1$s` failed (exit %2$d)</string>
-    <!-- %1$s: the version expected, like v2.3.0. -->
-    <string name="linux_error_cliamp_mismatch">cliamp download doesn\'t match %1$s</string>
-    <!-- %1$s: a file path. -->
-    <string name="linux_error_cant_replace">can\'t replace %1$s</string>
 
     <!-- What a job in the guest is doing, shown as "installing…" on its row. -->
     <string name="linux_job_installing">installing</string>
@@ -209,7 +203,7 @@
     <string name="packages_none">no packages match</string>
     <!-- Search results. English keeps "1 results" as the app always showed it. -->
     <plurals name="packages_results">
-        <item quantity="one">%d results</item>
+        <item quantity="one">%d result</item>
         <item quantity="other">%d results</item>
     </plurals>
     <!-- In place of remove, for packages the launcher needs. -->
@@ -221,8 +215,8 @@
 
     <!-- Settings › licenses. -->
     <string name="licenses_title">licenses</string>
-    <!-- %1$s: the app's version. -->
-    <string name="licenses_header">Omalauncher %1$s · © 2026 Simon Schubert\n\nIt includes the open source software below.</string>
+    <!-- %1$s: the app, Omalauncher, %2$s: its version. -->
+    <string name="licenses_header">%1$s %2$s · © 2026 Simon Schubert\n\nIt includes the open source software below.</string>
     <string name="licenses_website">website</string>
     <string name="licenses_source">source code</string>
     <!-- What each open source component does in the app, after its license. -->
@@ -242,6 +236,8 @@
     <string name="licenses_use_androidsvg">draws SVG icons</string>
     <string name="licenses_use_zxing">draws the QR codes widgets are shared with</string>
     <string name="licenses_use_json">reads and writes JSON</string>
+    <string name="licenses_use_ghostty">omaterminal’s engine</string>
+    <string name="licenses_use_ghostty_part">part of omaterminal’s engine</string>
 
     <!-- Linking a computer (ui/settings/LinkComputer.kt, linux/ComputerLink.kt). -->
     <string name="link_title">connect a device</string>
@@ -251,6 +247,7 @@
     <string name="link_confirm">connect</string>
     <string name="link_done">connected. %1$s finds this device within seconds while both are on the same network.</string>
     <string name="link_close">close</string>
+    <!-- "devices" and "connect a device" are buttons of the Omarchy plugin, which is only in English: keep them. Also in link_computers_how_body. -->
     <string name="link_unreadable">this code can\'t be read. show a new one: in omarchy, omalauncher in the bar, devices, connect a device.</string>
     <string name="link_needs_linux">connecting a device needs linux: install it in settings, then scan the code again.</string>
     <string name="link_computers_title">connected devices</string>
@@ -286,4 +283,38 @@
     <string name="link_paused">paused. no device reaches this one and it follows none until you resume.</string>
     <string name="link_activity">activity</string>
     <string name="link_activity_none">nothing yet</string>
+    <!-- %1$s: a pacman package name, like btop. -->
+    <string name="linux_app_removes_package">Removes the package %1$s and whatever only it needed.</string>
+    <!-- %1$s: a path in Linux, like /usr/local/bin/cliamp. -->
+    <string name="linux_app_deletes_file">Deletes %1$s.</string>
+    <!-- A toast. %1$s: the app, like btop. -->
+    <string name="linux_app_uninstall_failed">couldn\'t uninstall %1$s</string>
+    <!-- Settings, licenses: what Digital eye is. daniil43ru is its author\'s name. -->
+    <string name="licenses_use_digital_eye">animated wallpaper by daniil43ru</string>
+    <string name="licenses_use_jetbrains_mono">digits in the digital eye wallpaper</string>
+    <string name="packages_missing">missing (%1$d)</string>
+    <string name="packages_missing_about">from your import, or needed by your widgets.</string>
+    <string name="packages_missing_forget">forget the list</string>
+
+    <!-- %1$s is what the running update does, like "upgrading packages". -->
+    <string name="settings_system_updating">updating the system: %1$s…</string>
+    <string name="settings_system_update_failed">a system update didn\'t finish</string>
+    <string name="settings_retry">retry</string>
+    <string name="settings_system_updates">system updates</string>
+    <!-- %1$s: the app, Omalauncher, %2$s: its version, %3$s: the newer one on GitHub. -->
+    <string name="settings_app_update_github">%1$s %2$s → %3$s on GitHub</string>
+    <string name="settings_check">check</string>
+    <string name="settings_update">update</string>
+    <string name="settings_updating">updating…</string>
+    <string name="settings_checking">checking…</string>
+    <string name="settings_not_checked">not checked yet</string>
+    <!-- %1$s is how long ago, like "5m ago". -->
+    <string name="settings_up_to_date">up to date · checked %1$s</string>
+    <!-- Below a list cut short: how many lines are left out. -->
+    <string name="settings_more_lines" tools:ignore="PluralsCandidate">+%1$d more</string>
+    <string name="settings_just_now">just now</string>
+    <string name="settings_minutes_ago">%1$dm ago</string>
+    <string name="settings_hours_ago">%1$dh ago</string>
+    <string name="settings_days_ago">%1$dd ago</string>
+    <string name="licenses_use_speech">runs the speech models</string>
 </resources>

@@ -4,7 +4,252 @@ The most important changes in each release. The Play Store notes for a release
 are in `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt`.
 Dates are when the build was uploaded to Play.
 
-## Unreleased
+## 2.3.0 (versionCode 62) – 2026-12-25
+
+- Omalauncher can be the phone's assistant: hold the power button or swipe in from a corner, and the voice orb pops up
+  over any app, already listening. It unlocks the phone first, and the texts and call log Android gives its assistant
+  stay off for widgets until you allow them.
+- Removing an app, folder or widget from home can be undone for a few seconds, with its place and its saved data.
+- The editor keeps unsaved text when Android closes it, and asks before saving over a file that something else changed.
+- The launcher comes in Swedish, Greek, Danish, Finnish, Norwegian and Slovak.
+- A widget that works for over two seconds in one update is stopped, with a retry on its tile, instead of freezing the
+  launcher until Android closes it (#532). Many large widgets no longer run it out of memory at start.
+- GPU acceleration works on phones with a Mali-G715, such as the Pixel 8 and 9 (#510).
+- Two-finger scrolling on a touchpad scrolls Linux windows and terminals (#423).
+- The launcher's accent, red and green stay readable in themes where they are too faint; widgets keep the theme's own.
+- Fix: community themes had no pictures since their site moved. Sound from Linux stuttered on some phones (#395). Enter
+  ran an empty line with keyboards that hold on to the word, such as Yandex (#308). Edits from Linux to style.toml could
+  take 30 seconds to show (#499). Switching Voice to typing threw away what it had heard (#606). The microphone buttons
+  did nothing once Android stopped asking for the permission. Hard-linked files looked empty in the editor and Files,
+  and Linux apps with a linked desktop entry were missing from the drawer. Media widgets could keep the last track's
+  cover (#553), 3D models without a texture were black on some phones (#445), and app names on one home page didn't
+  agree on showing (#343). Pressing Home or opening Voice again during a backup crashed the launcher.
+
+## 2.2.0 (versionCode 61) – 2026-12-22
+
+- The store has animated wallpapers for home and the lock screen: installing one asks which screen shows it (#586).
+- Store entries that go together, such as a face and its app drawer, install in one tap (#587).
+- The launcher comes in Romanian and Dutch, and every translation is reviewed against the English.
+- A panel can dress the prompt bar under it with its own colors, font and corners (`bar`, owl 35) (#588).
+- Voice runs a command only when the whole reply is a yes: "OK stop" used to approve it. "Always" covers only what the
+  agent said it would do, agents' questions show their choices, and Grok takes a follow-up while it works.
+- The keyboard opens for a terminal inside an app, with the row of extra keys (#537).
+- Themes over 200 MB install (#544). Text in the launcher stays readable in themes with a faint muted color.
+- Fix: a program waiting for typing froze everything else in its Linux window, such as `cat` in foot. A widget command
+  that leaves a process in the background held up the next ones, and a stream could lose its last lines. Widgets under
+  20 fps ran about 2.5 times as often on a 120 Hz screen (#526). Frosted glass had nothing to blur in the drawer and the
+  swipe-down panel (#591). Widget edits could stay out until the launcher restarted (#563). A loop's item named x or y
+  came out empty in `onTap` (#567). Long presses in a widget's popup counted as taps. Voice's settings didn't scroll, so
+  the last ones were cut off in longer languages.
+
+## 2.1.0 (versionCode 60) – 2026-12-20
+
+- Home, widgets, style and settings can be exported to a file and imported in another install, such as when switching
+  from Google Play to GitHub: settings › backup. Your other widgets stay, and passwords and keys saved in widgets can
+  come along, locked with a password (#57).
+- An export can list the Linux apps you installed, and settings › packages installs everything that's missing at once,
+  after an import or when widgets need it.
+- The prompt bar's agent menu shows each agent's icon.
+- A long press in a face, app or panel goes to the nearest node with `onLongPress`, also from a child with only
+  `onTap`, instead of opening the home menu.
+- Fix: adding a widget crashed the launcher when the widgets folder was missing. A widget that keeps rebuilding a
+  colored 3D model filled the memory until the launcher crashed. Themes and wallpapers stayed missing after a failed
+  download until the next start.
+
+## 2.0.0 (versionCode 59) – 2026-12-18
+
+- Only in the version from GitHub and F-Droid, once its accessibility service is turned on: agents in Linux can see
+  and use the phone's screen with `omalauncher screen`, asking before they tap or type in an app, and the voice bubble
+  floats over other apps (#569).
+- Agents know what they can do on the phone, such as using its screen where the launcher can, and say so when asked.
+- The launcher's icons can be drawn in pixels (`icons.style = "pixel"`, or settings › style › launcher icons), and
+  widgets can follow with `pixelIcons` and `"pixel:gear"` (owl 34).
+- The voice orb is drawn as dithered pixel art, and turns into a green ring while it listens.
+- The terminal's key bar has a shift key, for Shift+Tab and Shift+Enter.
+- A new example widget, trail, shows a walk in pixel art.
+- Play: steps aren't counted for now; `android.steps` reads available false.
+- Fix: downloading Parakeet, the offline speech model, could never finish (#561). App search stayed empty when Android
+  listed no apps as the launcher started (#565). The animated wallpaper crashed on Galaxy Z Folds and some Vivo
+  phones. The screen outline was drawn too small on phones that report a wrong screen shape (#573).
+
+## 1.22.0 (versionCode 58) – 2026-12-16
+
+- Widgets read the phone's sensors (owl 33): which way it points (`android.compass`), the steps walked today
+  (`android.steps`, once allowed), the barometer, light, temperature and humidity (`android.environment`), and how it's
+  moved, shaken and turned (`android.acceleration`, `on a.shakes`, spin in `android.motion`). Agents in Linux read
+  the same with `omalauncher environment` and `omalauncher steps`, and get compass, pedometer, shake-dice and
+  barometer examples (#516, #481, #392).
+- Smoother: home, its menu, settings › style, the widget store's search, files, voice and the editor no longer do
+  their disk and layout work on the main thread, and animated widgets draw their text and moving paths with less
+  work each frame.
+- Linux apps on a 90 Hz screen run at 60 fps instead of 45.
+- The first terminal after a launcher start no longer waits for fontconfig, and a burst of program output no longer
+  holds up typing.
+- Fix: the launcher crashed at start on a Galaxy S22 Ultra; a 3D widget that runs out of memory shows an error
+  instead of taking the launcher down.
+
+## 1.21.0 (versionCode 57) – 2026-12-15
+
+- Animated wallpapers for home and the lock screen: four come with the launcher (northern lights, pixel mountains, a
+  jellyfish and daniil43ru's digital eye), settings › style › wallpaper gives each screen an image or an animated one,
+  and agents can write more (`wallpaper "name" { }`, owl 32). They hold still with battery saver on.
+- The launcher comes in Traditional Chinese, Thai, Czech and Hungarian, with their own store listings.
+- Linux apps can be uninstalled from the drawer with a long press. Popular terminal apps are in the drawer as soon as
+  they're installed, with icons drawn in ASCII, and omaterminal is there too.
+- The app store can go on home like any other app (launcher:store, owl 32).
+- Terminals open faster: the launch animation ends as soon as the app has something to show.
+- Settings and the stores open without a stutter when their frame fills the screen.
+- Typing in home's terminal with the phone on its side shows the line being typed.
+- Fix: a widget with a long Shader froze the launcher as it opened (#527), and one whose Shader crashes the graphics
+  driver no longer takes the launcher down at every start; scrolling through the installed packages could crash
+  (#528); opening voice settings could freeze (#529).
+- Linux: setup no longer downloads cliamp; phones that have it keep it. The built-in terminal runs on
+  libghostty-vt 1.1.0.
+
+## 1.20.0 (versionCode 56) – 2026-12-12
+
+- Home's pages can turn like paper: style › home screen › page turn › curl bends the sheet over as you swipe
+  (home.page-turn, flat by default) (#505, #518).
+- The launcher comes in Korean and Polish, with their own store listings.
+- Full-screen panels can fill the whole screen, their frame running along its rounded corners (style › screens ›
+  frame, screens.wrap).
+- Widgets: animated GIFs and WebPs play (#504), photo = pickImage() shows photos picked on the phone, and
+  radius: screen follows the screen's corners (owl 31). photo-panels is a new example face.
+- The built-in terminal has a third launch animation, a warp-speed starfield, and style › terminal picks which ones
+  play (terminal.splash).
+- Swiping between home's pages and the app drawer's first opening are smoother.
+- The store takes widgets, faces and apps up to 1.5 MB instead of 1 MB, and so does the computer link's put.
+- Pressing Home while typing on home hides the keyboard (#470), and so does scrolling the app drawer (#485).
+- Fix: a widget could stay on "too much work in one update" until its file changed (#482); a Grid in a Row that
+  scrolls sideways crashed the launcher; OpenCode couldn't update on installs that got it from npm.
+- Linux: proot 5.1.107.105, with about 1.7x faster tar.
+
+## 1.19.0 (versionCode 55) – 2026-12-08
+
+- New terminal windows open in omaterminal, the launcher's own terminal, on new and existing installs;
+  style › terminal (terminal.built-in = false in style.toml) goes back to foot.
+- While an app starts in the built-in terminal, a spinning ASCII torus or ripples fill the screen in the theme's
+  colours and morph into the app's first screen. Typing, or 30 seconds with nothing on screen, ends it.
+- Fix: an animation started from a tap while a widget idled at fps: 0 started up to a second late and jumped to
+  its end (#452); a long press on a widget's text field opened the home menu (#454).
+- Linux: proot's fast lane only skips tracing for its own syscalls (#349).
+
+## 1.18.0 (versionCode 54) – 2026-12-08
+
+- The store has a panel section, with a drawer category for app drawers: installing a panel asks which gesture
+  opens it (swipe up, swipe down or double tap), and removing it puts that gesture back. Panels can be shared
+  from settings › gestures with the same link and QR code as widgets.
+- Android apps can open with an animation, in style › home screen (home.app-animation, off by default) (#420),
+  and the wallpaper's parallax can be turned off (home.parallax) (#433).
+- Owl widgets see each app's icon colour in android.drawer and android.strip (color, hue, light), and a lazy
+  Column scrolls to an item with scroll: n.
+- Search fields in the store, the theme catalog, Linux packages and the home bar have a clear button.
+- Voice keeps the screen on while it listens, speaks or the agent works, and its text can be selected and copied.
+- Pulling down in the hall of fame reloads it.
+- Fix: swiping back while a menu was open could crash the launcher; a widget idling at fps: 0 froze for up to a
+  second when it started moving again; the weather widget's month was in the wrong case in Russian and Ukrainian.
+
+## 1.17.0 (versionCode 53) – 2026-12-05
+
+- A double tap on home can lock the screen or open a panel, set in settings › gestures, and widgets can lock
+  it with launcher("lock") (owl 30). Locking uses an accessibility service that sees no events and reads
+  nothing, in the launcher from GitHub and F-Droid only (#247, #419).
+- The store shows widgets', apps' and faces' names and descriptions in the launcher's language where the
+  store translates them (Chinese, German, Indonesian, Portuguese, Russian, Spanish and Turkish), and its
+  English catalog otherwise.
+- Omarchy 4.6: themes and configs come from v4.6.0, with the themes' new wallpapers.
+- Linux setup recovers when pacman's database sync fails on a broken signature file (GPGME error: No data).
+- Fix: punctuation typed from a physical keyboard with a non-US layout came out wrong in the terminal (#418).
+- Fix: a widget's text field could crash the launcher when its lines changed while out of view (#437), and a
+  widget showing the volume could make the launcher stop responding on a busy phone (#428).
+
+## 1.16.0 (versionCode 52) – 2026-12-03
+
+- Settings end with chips for @simonschubert on X, the GitHub repo with its star count, and a hall of
+  fame of community home screens and setups as X posts. Its list comes from GitHub, so new posts show
+  up without an app update.
+- GPU acceleration works again on Mali GPUs like the Mali-G57: PanVK moves to Mesa 26.3.1 (#404).
+- Linux setup orders Arch Linux ARM's mirrors by the phone's country and region, and a failed pacman
+  download retries on another mirror (#400, #374, #382).
+- Turning on text messages also allows sending them (#383), and on Android 15+ every install that
+  didn't come from a store gets the hint to allow restricted settings (#377).
+- The home screen shows its widgets sooner after the launcher restarts.
+- Fix: the built-in terminal and SVG icons could come back blank from Recents (#403, #412).
+- Fix: a widget with a complex SVG could make the launcher stop responding, and a long press on a
+  widget right after a restart opened the home menu instead of selecting it.
+
+## 1.15.0 (versionCode 51) – 2026-12-01
+
+- Widgets can read the phone's text messages by conversation and send a text on a tap (android.sms,
+  sms(...), owl 29, examples/messages.owl), in the launcher from GitHub and F-Droid. The launcher from
+  Google Play, which Play doesn't let read texts, opens the messaging app with the text filled in, and
+  agents there are told so before they build a messages app or a call history.
+- A phone app (examples/phone.owl) lists calls by day, the phone's own with WhatsApp's and
+  Messenger's, searches contacts and has a keypad; a long press on its number pastes a copied one
+  (android.calls, calls(...), paste(), owl 29). The Play build keeps the phone's calls from its call
+  notifications, since Play allows the call log only to the phone app (#321, #366).
+- The launcher can be built by F-Droid: talloc, libandroid-shmem and sherpa-onnx are built from
+  source, and a release builds to the same bytes on any machine.
+- The app store has a "new" tab, a widget's store page shows its screen beside its tile, and an
+  Input takes a font like a Text (owl 29, #367).
+- Fix: a widget showing the phone's modes or location could make the launcher stop responding on a
+  busy phone.
+
+## 1.14.0 (versionCode 50) – 2026-11-29
+
+- The today widget can take its weather from Open-Meteo instead of wttr.in, for when wttr is down or
+  off for a place: a source row on its screen picks one (SimonSchubert/omarchy-widgets#620).
+- The store shows each widget's and app's AI rating as stars, the average of every model that ranked
+  it (Claude's and Grok's); tapping them shows each model's own.
+- Agents in Linux get the launcher's guide from ~/.config/omalauncher/AGENTS.md, which stays up to
+  date even after ~/AGENTS.md is edited, and Codex, OpenCode and Qwen Code find it from any project.
+  The widget docs on the phone match the launcher again.
+- Fix: the launcher crashed with "LayoutNode should be attached to an owner" when a face took away a
+  Browser tile that was tapped.
+
+## 1.13.0 (versionCode 49) – 2026-11-28
+
+- Chromium and VS Code open from their icons in Linux, and an app whose command only starts it and
+  exits keeps its window. Linux has a D-Bus session bus and a machine id, and comes with hostname
+  and sudo.
+- Linux runs on proot 5.1.107.102: cp -al of a folder with symlinks works, and Claude Code keeps
+  cross-session messaging without a warning.
+- The community themes store sorts by newest and stars as soon as the list shows (#358).
+- The ⌨ button in the corner of terminals and Linux apps can be hidden (style › terminal).
+- A Canvas draws 4000 calls per frame and a widget shows 64 images at once (owl 28).
+- A release's log no longer holds dictated text, agent output, a Linux app's command line and
+  output, or the full URLs opened from Linux (#355).
+- Fix: checking widgets crashed Android 17 after some 700 previews; the built-in terminal didn't
+  start programs on Android 10 to 12; a shared widget with a megabyte-long faulty line could run
+  the launcher out of memory; the today widget showed -0° just below freezing; fastfetch printed
+  "command not found" and an OS age of 20785 days.
+
+## 1.12.0 (versionCode 48) – 2026-11-26
+
+- The launcher comes in Arabic and Persian, its first right-to-left languages: its screens, menus
+  and the stock widgets run right to left (owl 27), with home's pages, Linux windows and code left
+  to right as before.
+- omaterminal, the launcher's own terminal, can open terminals instead of foot (style › terminal):
+  typing goes through the phone's keyboard as in any app, and it uses about half the CPU.
+- A Linux window that keeps changing, such as an agent at work, takes about half the CPU to draw;
+  frosted widgets, monochrome icons, 3D scenes and btop/top in Linux cost less, worked out in C.
+- Fix: home could freeze building the drawer or the recent apps strip with a voice agent installed;
+  a widget's http source didn't fetch again when its headers changed.
+
+## 1.11.0 (versionCode 47) – 2026-11-25
+
+- Voice reads replies aloud with Supertonic, natural voices that run on the phone itself: a 145 MB
+  download under reading aloud in the voice settings, ten voices, 31 languages, offline.
+- Voice takes pictures and the clipboard: the paperclip adds a photo or what's copied, and the
+  keyboard's pictures and pasted ones go in while typing, with the next message, said or typed.
+- A Galaxy Z Fold8's inner screen shows two pages (#281).
+- Linux setup no longer stops at pacman-key with "needs to be run as root" on phones whose kernel
+  clears ptrace event messages, such as crDroid 4.14 (#179).
+- Less battery: connected devices share one SSH connection and wait for changes, and Linux's /proc
+  stand-ins are scanned only while something reads them.
+- Fix: a text field on a home tile or full-screen widget could raise the keyboard again after it
+  closed (#237); top in Linux showed 0.0% CPU; a widget that compiled a moment after a failed save
+  stayed invisible.
 
 ## 1.10.0 (versionCode 46) – 2026-11-22
 

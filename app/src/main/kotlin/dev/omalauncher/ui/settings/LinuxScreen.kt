@@ -1,11 +1,11 @@
 package dev.omalauncher.ui.settings
 
+import dev.omalauncher.ui.LocalPanelScrollEnd
 import android.Manifest
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -21,8 +21,6 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -50,30 +48,25 @@ import dev.omalauncher.ui.BracketAction
 import dev.omalauncher.ui.JobLog
 import dev.omalauncher.ui.Mono
 import dev.omalauncher.ui.OverlayPanel
-import dev.omalauncher.ui.Palette
+import dev.omalauncher.theme.Palette
 import dev.omalauncher.ui.ReadingWidth
 import dev.omalauncher.ui.TextSize
 import dev.omalauncher.ui.card
 import dev.omalauncher.ui.passesKeys
 import dev.omalauncher.ui.takesPassedKeys
 
-/**
- * Everything about the optional Linux system in one place: what it adds and
- * an install button, the install's progress, or, once installed, its size
- * and a way to remove it. Every feature that needs Linux opens this.
- */
 @Composable
 fun LinuxScreen(
     runtime: Runtime,
     onDismiss: () -> Unit,
 ) {
     val state by runtime.bootstrap.state.collectAsState()
-    OverlayPanel(stringResource(R.string.linux_title), onDismiss, contentWidth = ReadingWidth) {
-        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 4.dp)) {
+    OverlayPanel(stringResource(R.string.linux_title), onDismiss, contentWidth = ReadingWidth, scrollsUnderBars = true) {
+        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(LocalPanelScrollEnd.current).padding(horizontal = 4.dp)) {
             when (val s = state) {
                 LinuxState.Checking -> BasicText(stringResource(R.string.settings_checking), style = Mono.copy(color = Palette.muted))
                 LinuxState.NotInstalled -> InstallOffer(runtime)
-                is LinuxState.Installing, is LinuxState.Failed -> LinuxProgress(s, runtime.bootstrap.chosenAgents, runtime::retryLinux, runtime::cancelLinux.takeIf { runtime.bootstrap.cancellable })
+                is LinuxState.Installing, is LinuxState.Failed -> LinuxProgress(s, runtime.bootstrap.chosenAgents, runtime::retryLinux, runtime::cancelLinux.takeIf { runtime.bootstrap.cancellable }, stringResource(R.string.linux_progress_background))
                 LinuxState.Installed -> Installed(runtime)
                 LinuxState.Removing -> BasicText(stringResource(R.string.linux_removing), style = Mono.copy(color = Palette.accent))
             }
@@ -82,10 +75,8 @@ fun LinuxScreen(
 }
 
 /**
- * Starts the Linux install and asks (Android 13+) to post notifications: the foreground
- * service's notification shows the install's progress and that Linux is running.
- * The install doesn't wait for the answer, which may never come back: on the welcome
- * screen, becoming the home app moves home to a new task, away from the dialog.
+ * Android 13+ asks to post notifications. Its answer may never come back: on the welcome screen, becoming the home app
+ * moves home to a new task, away from the dialog.
  */
 @Composable
 fun rememberLinuxInstall(runtime: Runtime): (List<String>) -> Unit {
@@ -112,7 +103,6 @@ private fun InstallOffer(runtime: Runtime) {
         style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small),
     )
     Spacer(Modifier.height(16.dp))
-    // Above the agent list, so it's in reach without scrolling.
     PrimaryButton(if (picked.isEmpty()) stringResource(R.string.linux_install) else pluralStringResource(R.plurals.linux_install_with_agents, picked.size, picked.size), Modifier.takesPassedKeys().passesKeys()) {
         install(picked)
     }
@@ -124,7 +114,6 @@ private fun InstallOffer(runtime: Runtime) {
 private fun Installed(runtime: Runtime) {
     var size by remember { mutableStateOf<Long?>(null) }
     LaunchedEffect(Unit) { size = withContext(Dispatchers.IO) { diskUsage(runtime.proot.rootfs) } }
-    var confirm by remember { mutableStateOf(false) }
     Row(
         Modifier.card(),
         verticalAlignment = Alignment.CenterVertically,
@@ -138,8 +127,7 @@ private fun Installed(runtime: Runtime) {
         }
     }
     Spacer(Modifier.height(8.dp))
-    RunningRow(runtime)
-    // Its job runs in Linux; stopped, its buttons would do nothing.
+    RunningRow(runtime.linuxStopped, runtime.linuxRunning, runtime::startLinux, runtime::stopLinux)
     if (runtime.gpu.supported && !runtime.linuxStopped) {
         Spacer(Modifier.height(8.dp))
         GpuRow(runtime)
@@ -147,79 +135,9 @@ private fun Installed(runtime: Runtime) {
     Spacer(Modifier.height(8.dp))
     CpuPinningRow(runtime)
     Spacer(Modifier.height(16.dp))
-    // Keys go between remove linux and its cancel as they swap, and wait out the removal for the install it ends with.
-    val ask = remember { FocusRequester() }
-    val cancel = remember { FocusRequester() }
-    if (!confirm) {
-        BracketAction(stringResource(R.string.linux_remove), Palette.red, Modifier.focusRequester(ask).passesKeys(cancel)) { confirm = true }
-    } else {
-        Column(
-            Modifier.card(),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            BasicText(stringResource(R.string.linux_remove_ask), style = Mono.copy(color = Palette.red))
-            BasicText(
-                stringResource(R.string.linux_remove_body),
-                style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small),
-            )
-            Row {
-                BracketAction(stringResource(R.string.linux_remove_confirm), Palette.red, Modifier.passesKeys(), runtime::removeLinux)
-                BracketAction(stringResource(R.string.linux_cancel), Palette.muted, Modifier.focusRequester(cancel).passesKeys(ask)) { confirm = false }
-            }
-        }
-    }
+    RemoveLinux(runtime::removeLinux)
 }
 
-/**
- * Whether Linux runs, with a way to stop it (after asking: it ends everything running in it) and to start it again.
- * Stopping deletes nothing; see [Runtime.stopLinux].
- */
-@Composable
-private fun RunningRow(runtime: Runtime) {
-    val stopped = runtime.linuxStopped
-    val running = runtime.linuxRunning
-    var asked by remember { mutableStateOf(false) }
-    // Only while there's something to stop; it's asked anew next time.
-    val confirm = asked && running && !stopped
-    Column(Modifier.card(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f)) {
-                BasicText(stringResource(R.string.linux_session_title), style = Mono.copy(fontSize = TextSize.Item))
-                val status =
-                    when {
-                        stopped -> R.string.linux_session_stopped
-                        running -> R.string.linux_session_running
-                        else -> R.string.linux_session_starting
-                    }
-                BasicText(
-                    stringResource(status),
-                    style = Mono.copy(color = if (running) Palette.green else Palette.muted, fontSize = TextSize.Small),
-                )
-            }
-            val passed = Modifier.takesPassedKeys().passesKeys()
-            when {
-                stopped -> BracketAction(stringResource(R.string.linux_start), Palette.accent, passed, runtime::startLinux)
-                running && !confirm -> BracketAction(stringResource(R.string.linux_stop), Palette.red, passed) { asked = true }
-            }
-        }
-        if (confirm) {
-            BasicText(stringResource(R.string.linux_stop_ask), style = Mono.copy(color = Palette.red))
-            BasicText(
-                stringResource(R.string.linux_stop_body),
-                style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small),
-            )
-            Row {
-                BracketAction(stringResource(R.string.linux_stop_confirm), Palette.red, Modifier.takesPassedKeys().passesKeys()) {
-                    asked = false
-                    runtime.stopLinux()
-                }
-                BracketAction(stringResource(R.string.linux_cancel), Palette.muted, Modifier.passesKeys()) { asked = false }
-            }
-        }
-    }
-}
-
-/** Opt-in GPU acceleration for Linux apps; see [dev.omalauncher.linux.Gpu]. */
 @Composable
 private fun GpuRow(runtime: Runtime) {
     val gpu = runtime.gpu
@@ -242,7 +160,6 @@ private fun GpuRow(runtime: Runtime) {
                     style = Mono.copy(color = if (gpu.active) Palette.green else Palette.muted, fontSize = TextSize.Small),
                 )
             }
-            // Keys on one wait out its job, for the one it ends with.
             val passed = Modifier.takesPassedKeys().passesKeys()
             when {
                 state is JobState.Working -> {}
@@ -257,7 +174,6 @@ private fun GpuRow(runtime: Runtime) {
     }
 }
 
-/** The switch for proot's CPU pinning; see [dev.omalauncher.linux.Proot.cpuPinning]. */
 @Composable
 private fun CpuPinningRow(runtime: Runtime) {
     val proot = runtime.proot
@@ -279,7 +195,7 @@ private fun CpuPinningRow(runtime: Runtime) {
     }
 }
 
-/** Bytes in [dir], without following symlinks (the rootfs is full of absolute guest links). */
+/** The rootfs is full of absolute guest links. */
 private fun diskUsage(dir: File): Long {
     var total = 0L
     runCatching {

@@ -41,9 +41,30 @@ class OmarchyReleaseTest {
 
     @Test fun bundledListIsForThePinnedCommit() {
         val files = ReleaseFiles.parse(File("src/main/assets/${ThemeStore.RELEASE_FILES}").readText())
-        assertEquals(ThemeStore.OMARCHY_REF, files.ref)
+        assertEquals(ThemeStore.RELEASE, files.ref)
         assertTrue(files.files.any { it.path.endsWith("/colors.toml") })
         assertFalse(files.files.any { it.path.startsWith("/") || ".." in it.path })
+    }
+
+    @Test fun bundledListHasEveryThemesBackgrounds() {
+        val paths = ReleaseFiles.parse(File("src/main/assets/${ThemeStore.RELEASE_FILES}").readText()).files.map { it.path }
+        val themes = paths.mapNotNull { Regex("^themes/([^/]+)/colors.toml$").find(it)?.groupValues?.get(1) }
+        assertTrue(themes.size > 10)
+        themes.forEach { name -> assertTrue(name, paths.any { it.startsWith("themes/$name/backgrounds/") }) }
+        assertFalse(paths.any { it.endsWith("/hardware") })
+        File("src/main/assets/theme-backgrounds.txt").readLines().filter { it.isNotBlank() }.forEach { line ->
+            val (name, file) = line.split(' ', limit = 2)
+            assertTrue(line, "themes/$name/backgrounds/$file" in paths)
+        }
+    }
+
+    @Test fun fetchesBackgroundsFromTheirOwnRepo() {
+        assertEquals(
+            "https://raw.githubusercontent.com/omacom/omarchy-themes-backgrounds/${ThemeStore.BACKGROUNDS_REF}/nord/0-city-view.webp",
+            rawUrl("themes/nord/backgrounds/0-city-view.webp"),
+        )
+        assertEquals("https://raw.githubusercontent.com/omacom/omarchy/${ThemeStore.OMARCHY_REF}/themes/nord/colors.toml", rawUrl("themes/nord/colors.toml"))
+        assertEquals("https://raw.githubusercontent.com/omacom/omarchy/${ThemeStore.OMARCHY_REF}/config/btop/btop.conf", rawUrl("config/btop/btop.conf"))
     }
 
     @Test fun downloadsEveryFileAndMarksTheRelease() {

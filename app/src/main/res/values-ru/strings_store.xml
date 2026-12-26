@@ -60,6 +60,13 @@
     <string name="store_badge_new">новинка</string>
 
     <string name="store_needs_newer_detail">нужна более новая версия лаунчера (owl %1$d); обновите лаунчер, чтобы установить</string>
+    <string name="store_ai_rating">оценка ИИ</string>
+    <string name="store_ai_rating_how">Это не отзывы людей. Каждая модель ИИ ниже много раз видела это рядом с другими из магазина и каждый раз выбирала, что выглядит аккуратнее и чем она скорее пользовалась бы дальше. Эти выборы ранжируют весь магазин, а звёзды — среднее их оценок.</string>
+    <string name="store_ai_rating_close">закрыть</string>
+    <string name="store_ai_rating_by">рейтинг от</string>
+    <string name="store_rating_claude">Claude</string>
+    <string name="store_rating_grok">Grok</string>
+    <string name="store_ai_stars">оценка ИИ: %1$s из 5 звёзд</string>
     <string name="store_may_have_changes">возможно, здесь есть ваши правки, и обновление их заменит</string>
     <string name="store_you_changed">здесь есть ваши правки, и обновление их заменит</string>
     <string name="store_update_anyway">всё равно обновить %1$s → %2$s</string>
@@ -127,12 +134,27 @@
     <string name="store_uploading">отправка…</string>
     <string name="store_share_get_code">получить QR-код</string>
     <string name="store_something_wrong">что-то пошло не так</string>
-    <string name="store_share_uploads">публикует его в открытом доступе на %1$s (хранится %2$d дн.)</string>
-    <string name="store_share_send_link">Или отправьте ссылку: она постоянная, весь виджет в ней.</string>
+    <plurals name="store_share_uploads">
+        <item quantity="one">публикует его в открытом доступе на %1$s (хранится %2$d день)</item>
+        <item quantity="few">публикует его в открытом доступе на %1$s (хранится %2$d дня)</item>
+        <item quantity="many">публикует его в открытом доступе на %1$s (хранится %2$d дней)</item>
+        <item quantity="other">публикует его в открытом доступе на %1$s (хранится %2$d дня)</item>
+    </plurals>
+    <string name="store_share_send_link">Или отправьте ссылку: она постоянная, весь файл в ней.</string>
     <string name="store_share_too_big_link">Слишком большой для ссылки: поделиться можно через QR-код.</string>
-    <string name="store_share_pasted_permanent">Ссылка на %1$s, перестанет работать через %2$d дн. Ссылка ниже — постоянная.</string>
-    <string name="store_share_pasted">Ссылка на %1$s, перестанет работать через %2$d дн.</string>
-    <string name="store_share_permanent">Бессрочно: весь виджет закодирован в изображении.</string>
+    <plurals name="store_share_pasted_permanent">
+        <item quantity="one">Ссылка на %1$s, перестанет работать через %2$d день. Ссылка ниже — постоянная.</item>
+        <item quantity="few">Ссылка на %1$s, перестанет работать через %2$d дня. Ссылка ниже — постоянная.</item>
+        <item quantity="many">Ссылка на %1$s, перестанет работать через %2$d дней. Ссылка ниже — постоянная.</item>
+        <item quantity="other">Ссылка на %1$s, перестанет работать через %2$d дня. Ссылка ниже — постоянная.</item>
+    </plurals>
+    <plurals name="store_share_pasted">
+        <item quantity="one">Ссылка на %1$s, перестанет работать через %2$d день.</item>
+        <item quantity="few">Ссылка на %1$s, перестанет работать через %2$d дня.</item>
+        <item quantity="many">Ссылка на %1$s, перестанет работать через %2$d дней.</item>
+        <item quantity="other">Ссылка на %1$s, перестанет работать через %2$d дня.</item>
+    </plurals>
+    <string name="store_share_permanent">Бессрочно: весь файл закодирован в изображении.</string>
     <string name="store_share_code">поделиться QR-кодом</string>
     <string name="store_share_link">поделиться ссылкой</string>
     <string name="store_copied">скопировано</string>
@@ -155,8 +177,17 @@
     <string name="store_add">добавить</string>
 
     <string name="store_theme_title">темы сообщества</string>
-    <string name="store_theme_search">поиск: темы (%1$d)</string>
-    <string name="store_theme_header">созданы сообществом, список на omarchy.org/themes · устанавливаются с GitHub</string>
+    <plurals name="store_theme_search">
+        <item quantity="one">поиск среди %1$d темы</item>
+        <item quantity="few">поиск среди %1$d тем</item>
+        <item quantity="many">поиск среди %1$d тем</item>
+        <item quantity="other">поиск среди %1$d тем</item>
+    </plurals>
+    <string name="store_theme_header">созданы сообществом, список на themes.omarchy.org · устанавливаются с GitHub</string>
+    <string name="store_theme_sort">сортировка</string>
+    <string name="store_theme_sort_listed">как в списке</string>
+    <string name="store_theme_sort_newest">новые</string>
+    <string name="store_theme_sort_rating">рейтинг</string>
     <string name="store_theme_in_use">✓ используется</string>
     <string name="store_theme_light">светлая</string>
     <string name="store_theme_dark">тёмная</string>
@@ -172,10 +203,32 @@
     <string name="store_theme_install_message_replaces">Из %1$s. Linux получит цвета и обои темы, но не скрипты и не настройки терминала.\n\nОна заменит вашу тему %2$s.</string>
     <string name="store_theme_install_message_over">Из %1$s. Linux получит цвета и обои темы, но не скрипты и не настройки терминала.\n\nОна заменит тему Omarchy %2$s; если удалить новую, тема Omarchy вернётся.</string>
     <string name="store_theme_installing">установка %1$s… %2$d МБ</string>
-    <string name="store_theme_catalog_failed">не удалось загрузить omarchy.org/themes: %1$s</string>
+    <string name="store_theme_catalog_failed">не удалось загрузить themes.omarchy.org: %1$s</string>
     <string name="store_theme_page_changed">страница изменилась, и её не удаётся прочитать</string>
     <string name="store_theme_not_github">это не репозиторий GitHub: %1$s</string>
     <string name="store_theme_not_on_github">%1$s нет на GitHub</string>
     <string name="store_theme_no_colors">в ней нет colors.toml или alacritty.toml</string>
     <string name="store_theme_cant_move">не удаётся переместить тему на место</string>
+    <string name="store_panels_title">магазин панелей</string>
+    <string name="store_panel_gesture_title">открывать %1$s жестом</string>
+    <string name="store_panel_instead">вместо: %1$s</string>
+    <string name="store_panel_not_now">не сейчас</string>
+    <string name="store_panel_on">✓ открывается: %1$s</string>
+    <string name="store_panel_pick">выбрать жест</string>
+    <string name="store_kind_wallpapers">анимированные обои</string>
+    <string name="store_kind_wallpaper">анимированные обои</string>
+    <string name="store_pick_wallpaper">выберите анимированные обои, чтобы увидеть, что они считывают</string>
+    <string name="store_wallpapers_title">магазин обоев</string>
+    <string name="store_chip_wallpapers">обои</string>
+    <string name="store_wallpaper_place_title">где показывать %1$s</string>
+    <string name="store_wallpaper_both">главный экран + экран блокировки</string>
+    <string name="store_wallpaper_on">✓ показываются: %1$s</string>
+    <string name="store_wallpaper_pick">выбрать экран</string>
+    <string name="store_added_wallpaper">✓ в настройках обоев</string>
+    <string name="store_goes_with">сочетается с</string>
+    <string name="store_install_both">установить оба</string>
+    <string name="store_install_all">установить все (%1$d)</string>
+    <string name="store_panel_will_open">открывается: %1$s</string>
+    <string name="store_wallpaper_needs_android_13">здесь может быть виден только один цвет: обоям, которые рисует шейдер, нужен Android 13</string>
+    <string name="store_chip_themes">темы</string>
 </resources>

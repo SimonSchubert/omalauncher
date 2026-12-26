@@ -6,9 +6,12 @@ import dev.omalauncher.linux.shellQuote
 import dev.omalauncher.widgets.lang.WidgetError
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.channels.awaitClose
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.buffer
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.flowOn
@@ -18,16 +21,10 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.io.IOException
 
-/**
- * Long-running guest commands (`source x = stream("playerctl -F ...")`), one
- * process per distinct command however many widgets listen, stopped a few
- * seconds after the last listener goes.
- */
 class Streams(
     private val proot: Proot,
     private val scope: CoroutineScope,
 ) {
-    /** [flow] carries lines, then null when the command exits. */
     private class Entry(
         val flow: SharedFlow<String?>,
         var listeners: Int = 0,
@@ -37,7 +34,7 @@ class Streams(
 
     suspend fun collect(
         command: String,
-        onLine: (String) -> Unit,
+        onLine: suspend (String) -> Unit,
     ) {
         val entry =
             synchronized(entries) {
@@ -49,7 +46,6 @@ class Streams(
         synchronized(entries) { entry.listeners++ }
         var ended = false
         try {
-            // Returning tells the widget the command exited, so it restarts it after a pause.
             entry.flow
                 .takeWhile { line ->
                     ended = line == null
@@ -59,10 +55,8 @@ class Streams(
             synchronized(entries) {
                 entry.listeners--
                 if (ended) {
-                    // The next listener must start a new process, not replay this one's end.
                     if (entries[command] === entry) entries.remove(command)
                 } else if (entry.listeners == 0) {
-                    // The process lingers a few seconds for a quick return (swiping between pages); keep its entry as long.
                     scope.launch {
                         delay(LINGER)
                         synchronized(entries) { if (entry.listeners == 0 && entries[command] === entry) entries.remove(command) }
@@ -73,21 +67,7 @@ class Streams(
     }
 
     private fun open(command: String): SharedFlow<String?> =
-        callbackFlow<String?> {
-            val process = proot.process("exec bash -c " + shellQuote(command)).start()
-            launch(Dispatchers.IO) {
-                try {
-                    process.inputStream.bufferedReader().useLines { lines -> lines.forEach { trySend(it) } }
-                    trySend(null)
-                } catch (e: IOException) {
-                    // Stopping destroys the process mid-read: that's the normal way a stream ends.
-                }
-                close()
-            }
-            // Killing the process closes its output, which ends the reader.
-            awaitClose { killTree(process) }
-        }.flowOn(Dispatchers.IO)
-            // The sharing coroutine lives in the engine's scope; if it failed, the app would crash.
+        processLines { proot.process("exec bash -c " + shellQuote(command)).start() }
             .catch { }
             .shareIn(scope, SharingStarted.WhileSubscribed(LINGER, 0), replay = 1)
 
@@ -96,3 +76,19 @@ class Streams(
         private const val LINGER = 5000L
     }
 }
+
+private const val WAITING_LINES = 64
+
+internal fun processLines(start: () -> Process): Flow<String?> =
+    callbackFlow<String?> {
+        val process = start()
+        launch(Dispatchers.IO) {
+            try {
+                process.inputStream.bufferedReader().useLines { lines -> lines.forEach { trySend(it) } }
+                trySend(null)
+            } catch (e: IOException) {
+            }
+            close()
+        }
+        awaitClose { killTree(process) }
+    }.buffer(WAITING_LINES, BufferOverflow.DROP_OLDEST).flowOn(Dispatchers.IO)

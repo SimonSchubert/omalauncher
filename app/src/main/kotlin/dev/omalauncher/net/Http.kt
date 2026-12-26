@@ -14,7 +14,6 @@ import javax.net.ssl.SSLContext
 import javax.net.ssl.SSLSocketFactory
 import javax.net.ssl.X509TrustManager
 
-/** A connection to [url] with timeouts, not yet connected. The caller disconnects it. */
 fun openHttp(
     url: String,
     connectTimeout: Int = 15_000,
@@ -37,10 +36,9 @@ fun HttpsURLConnection.pin(pin: String) {
     hostnameVerifier = HostnameVerifier { _, _ -> true }
 }
 
-/** One factory per pin: the same one each time lets Android reuse a pinned connection. */
+/** Android reuses a pinned connection only with the same factory. */
 private val pinnedFactories = ConcurrentHashMap<String, SSLSocketFactory>()
 
-/** Sockets that trust only the certificate [pin] names, as [pin] describes; they check no host names. */
 fun pinnedSocketFactory(pin: String): SSLSocketFactory = pinnedFactories.getOrPut(pin) { pinnedFactory(pin) }
 
 private fun pinnedFactory(pin: String): SSLSocketFactory {
@@ -64,7 +62,6 @@ private fun pinnedFactory(pin: String): SSLSocketFactory {
     return SSLContext.getInstance("TLS").apply { init(null, arrayOf(trust), SecureRandom()) }.socketFactory
 }
 
-/** GETs [url] whole, bypassing any cache. Anything but a 200 is an [IOException]. Blocking. */
 fun httpGet(
     url: String,
     connectTimeout: Int = 10_000,

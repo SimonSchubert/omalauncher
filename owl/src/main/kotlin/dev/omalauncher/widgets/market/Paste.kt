@@ -8,19 +8,14 @@ import java.net.URLEncoder
 import java.nio.ByteBuffer
 import java.nio.charset.CharacterCodingException
 
-/**
- * A widget too big for one QR code, as plain text on dpaste.com (around since 2006, no account needed),
- * so the code only has to hold `…/w#dpaste.<id>`. Anyone with the link can read it, and it's gone after
- * [DAYS] days. dpaste asks clients to name themselves in the User-Agent and stay under a request a second.
- */
+/** dpaste.com asks clients to name themselves in the User-Agent and stay under a request a second. */
 object Paste {
     const val HOST = "dpaste.com"
     const val DAYS = 7
 
-    /** For a store submission ([Submit]), which waits for a review; the most dpaste allows. */
+    /** The most dpaste allows. */
     const val STORE_DAYS = 365
 
-    /** Uploads [text] and returns its id. Throws [ShareError]. Blocking. */
     fun upload(
         text: String,
         userAgent: String,
@@ -34,7 +29,7 @@ object Paste {
             c.setRequestProperty("Content-Type", "application/x-www-form-urlencoded")
             c.outputStream.use { it.write(body) }
             if (c.responseCode != HttpURLConnection.HTTP_CREATED) throw ShareError("$HOST said ${c.responseCode}")
-            // The body is the new paste's URL: https://dpaste.com/<id>
+            // dpaste answers with the new paste's URL: https://dpaste.com/<id>
             val url = c.inputStream.use { it.readBytes() }.toString(Charsets.UTF_8).trim()
             return url.substringAfterLast('/').takeIf { ID.matches(it) } ?: throw ShareError("$HOST sent something unexpected")
         } catch (e: IOException) {
@@ -44,7 +39,6 @@ object Paste {
         }
     }
 
-    /** The widget behind [id]. Throws [ShareError], also for more than [Review.MAX_BYTES]. Blocking. */
     fun download(
         id: String,
         userAgent: String,

@@ -14,7 +14,6 @@
     <string name="linux_step_no_kernel">Kernel-Pakete werden entfernt</string>
     <string name="linux_step_packages">Pakete werden installiert</string>
     <string name="linux_step_keymap">Tastaturbelegung wird kompiliert</string>
-    <string name="linux_step_cliamp">cliamp wird installiert</string>
     <string name="linux_step_agent">%1$s wird installiert</string>
     <string name="linux_step_downloaded">%1$d von %2$d MB</string>
     <string name="linux_step_downloaded_unknown">%1$d MB</string>
@@ -36,8 +35,6 @@
     <string name="linux_error_cant_run">Linux kann hier keine befehle ausführen (exit %1$d)</string>
     <string name="linux_error_kernel">der kernel dieses smartphones lässt Linux-programme keine anderen programme starten, deshalb geht\'s mit der einrichtung nicht weiter. custom ROMs mit 4.14-kernel brauchen von ihrem maintainer den kernel-commit 05b289263772; siehe github issue #105</string>
     <string name="linux_error_command">`%1$s` ist schiefgegangen (exit %2$d)</string>
-    <string name="linux_error_cliamp_mismatch">cliamp-download passt nicht zu %1$s</string>
-    <string name="linux_error_cant_replace">kann %1$s nicht ersetzen</string>
 
     <string name="linux_job_installing">wird installiert</string>
     <string name="linux_job_removing">wird entfernt</string>
@@ -127,10 +124,10 @@
     <string name="linux_gpu_turn_off">ausschalten</string>
     <string name="linux_gpu_turn_on">einschalten</string>
     <string name="linux_cpu_pinning_title">schnelle systemaufrufe</string>
-    <string name="linux_cpu_pinning_on">an · hält linux auf einem schnellen cpu-kern · für ab jetzt gestartete programme</string>
+    <string name="linux_cpu_pinning_on">an · hält Linux auf einem schnellen CPU-kern · für ab jetzt gestartete programme</string>
     <string name="linux_cpu_pinning_off">aus · für ab jetzt gestartete programme</string>
     <string name="linux_session_title">sitzung</string>
-    <string name="linux_session_running">läuft · linux-apps, terminals und agenten funktionieren</string>
+    <string name="linux_session_running">läuft · Linux-apps, terminals und agenten funktionieren</string>
     <string name="linux_session_starting">startet…</string>
     <string name="linux_session_stopped">gestoppt · nichts läuft und nichts wird gelöscht · bleibt auch nach einem neustart gestoppt</string>
     <string name="linux_stop">stoppen</string>
@@ -170,7 +167,7 @@
     <string name="packages_install">installieren</string>
 
     <string name="licenses_title">lizenzen</string>
-    <string name="licenses_header">Omalauncher %1$s · © 2026 Simon Schubert\n\nEnthalten ist die folgende Open-Source-Software.</string>
+    <string name="licenses_header">%1$s %2$s · © 2026 Simon Schubert\n\nEnthalten ist die folgende Open-Source-Software.</string>
     <string name="licenses_website">website</string>
     <string name="licenses_source">quellcode</string>
     <string name="licenses_use_proot">führt das optionale Linux-system aus</string>
@@ -189,6 +186,8 @@
     <string name="licenses_use_androidsvg">zeichnet SVG-icons</string>
     <string name="licenses_use_zxing">zeichnet die QR-codes, mit denen widgets geteilt werden</string>
     <string name="licenses_use_json">liest und schreibt JSON</string>
+    <string name="licenses_use_ghostty">engine von omaterminal</string>
+    <string name="licenses_use_ghostty_part">teil der engine von omaterminal</string>
 
     <string name="link_title">gerät verbinden</string>
     <string name="link_ask">%1$s möchte sich mit diesem gerät verbinden</string>
@@ -198,7 +197,7 @@
     <string name="link_done">verbunden. %1$s findet dieses gerät in wenigen sekunden, solange beide im selben netzwerk sind.</string>
     <string name="link_close">schließen</string>
     <string name="link_unreadable">dieser code ist nicht lesbar. zeig einen neuen: in omarchy omalauncher in der leiste, devices, connect a device.</string>
-    <string name="link_needs_linux">ein gerät zu verbinden braucht linux: installier es in den einstellungen und scann den code dann noch mal.</string>
+    <string name="link_needs_linux">ein gerät zu verbinden braucht linux: installier es in den einstellungen und scann den code dann nochmal.</string>
     <string name="link_computers_title">verbundene geräte</string>
     <string name="link_computers_none">keine · verbinde eins von omarchy aus</string>
     <string name="link_computers_listening">im netzwerk erreichbar · port %1$d</string>
@@ -206,7 +205,7 @@
     <string name="link_unlink">trennen</string>
     <string name="link_computers_about">halte widgets, ihre werte, das theme und den hintergrund auf deinen geräten gleich. ein verbundenes gerät kann widgets, theme und hintergrund von diesem ändern, solange linux läuft. sonst nichts.</string>
     <string name="link_computers_how">gerät verbinden</string>
-    <string name="link_computers_how_body">ein anderes handy: zeig hier einen code und scann ihn mit der kamera des anderen handys. omarchy: klick in der leiste auf omalauncher, dann devices, dann connect a device, und scann diesen code mit der kamera dieses geräts. beide im selben netzwerk.</string>
+    <string name="link_computers_how_body">ein anderes smartphone: zeig hier einen code und scann ihn mit der kamera des anderen smartphones. omarchy: klick in der leiste auf omalauncher, dann devices, dann connect a device, und scann diesen code mit der kamera dieses geräts. beide im selben netzwerk.</string>
     <plurals name="link_computers_count">
         <item quantity="one">%1$d verbunden</item>
         <item quantity="other">%1$d verbunden</item>
@@ -222,14 +221,43 @@
     </plurals>
     <string name="link_show_code">code zeigen</string>
     <string name="link_code_making">code wird erstellt…</string>
-    <string name="link_code_scan">scann ihn mit der kamera des anderen geräts; dort wird gefragt. verbinde nur, wenn es zeigt:</string>
+    <string name="link_code_scan">scann ihn mit der kamera des anderen geräts; dort wird gefragt. verbinde nur, wenn es diesen code zeigt:</string>
     <string name="link_code_waiting">warte auf das gerät…</string>
     <string name="link_code_done">%1$s verbunden.</string>
-    <string name="link_code_failed">kein gerät verbunden. versuch es noch mal: beide brauchen linux und dasselbe netzwerk.</string>
+    <string name="link_code_failed">kein gerät verbunden. versuch\'s nochmal: beide brauchen linux und dasselbe netzwerk.</string>
     <string name="link_device_asking">frage, was abgeglichen wird…</string>
     <string name="link_pause">pausieren</string>
     <string name="link_resume">fortsetzen</string>
     <string name="link_paused">pausiert. kein gerät erreicht dieses und es folgt keinem, bis du fortsetzt.</string>
     <string name="link_activity">aktivität</string>
     <string name="link_activity_none">noch nichts</string>
+    <string name="linux_app_removes_package">Entfernt das Paket %1$s und alles, was nur dafür nötig war.</string>
+    <string name="linux_app_deletes_file">Löscht %1$s.</string>
+    <string name="linux_app_uninstall_failed">%1$s konnte nicht deinstalliert werden</string>
+    <string name="licenses_use_digital_eye">animierter hintergrund von daniil43ru</string>
+    <string name="licenses_use_jetbrains_mono">ziffern im hintergrund digital eye</string>
+    <string name="packages_missing">fehlend (%1$d)</string>
+    <string name="packages_missing_about">aus deinem import oder von deinen widgets gebraucht.</string>
+    <string name="packages_missing_forget">liste vergessen</string>
+
+    <!-- %1$s is what the running update does, like "upgrading packages". -->
+    <string name="settings_system_updating">systemupdate: %1$s…</string>
+    <string name="settings_system_update_failed">ein systemupdate ist nicht fertig geworden</string>
+    <string name="settings_retry">nochmal versuchen</string>
+    <string name="settings_system_updates">systemupdates</string>
+    <string name="settings_app_update_github">%1$s %2$s → %3$s auf GitHub</string>
+    <string name="settings_check">prüfen</string>
+    <string name="settings_update">aktualisieren</string>
+    <string name="settings_updating">wird aktualisiert…</string>
+    <string name="settings_checking">wird geprüft…</string>
+    <string name="settings_not_checked">noch nicht geprüft</string>
+    <!-- %1$s is how long ago, like "5m ago". -->
+    <string name="settings_up_to_date">aktuell · geprüft %1$s</string>
+    <!-- Below a list cut short: how many lines are left out. -->
+    <string name="settings_more_lines">+%1$d weitere</string>
+    <string name="settings_just_now">gerade eben</string>
+    <string name="settings_minutes_ago">vor %1$d min</string>
+    <string name="settings_hours_ago">vor %1$d std</string>
+    <string name="settings_days_ago">vor %1$d tg</string>
+    <string name="licenses_use_speech">führt die sprachmodelle aus</string>
 </resources>

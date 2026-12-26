@@ -1,5 +1,12 @@
 package dev.omalauncher.widgets.render
 
+import androidx.compose.foundation.clickable
+import androidx.compose.ui.res.stringResource
+import dev.omalauncher.widgets.runtime.MainTurnLimit
+import dev.omalauncher.widgets.lang.OwlKind
+import dev.omalauncher.ui.TextSize
+import dev.omalauncher.ui.LauncherDirection
+import dev.omalauncher.R
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.runtime.CompositionLocalProvider
@@ -23,7 +30,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.absoluteOffset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -60,6 +67,17 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
+import androidx.compose.ui.graphics.nativeCanvas
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
+import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.compose.runtime.referentialEqualityPolicy
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -70,6 +88,7 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -79,19 +98,26 @@ import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ColorProducer
 import androidx.compose.ui.graphics.ImageBitmapConfig
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.addOutline
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import dev.omalauncher.widgets.runtime.PicturePainter
 import dev.omalauncher.widgets.runtime.WidgetImage
+import dev.omalauncher.widgets.runtime.drawAnimated
 import androidx.compose.ui.input.pointer.PointerInputChange
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChanged
 import androidx.compose.ui.input.pointer.util.VelocityTracker
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.layout
+import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.modifier.modifierLocalConsumer
+import androidx.compose.ui.modifier.modifierLocalOf
+import androidx.compose.ui.modifier.modifierLocalProvider
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
@@ -99,6 +125,8 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.focus.onFocusChanged
 import dev.omalauncher.ui.activateKeys
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
@@ -108,6 +136,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.IntOffset
@@ -120,15 +149,17 @@ import androidx.compose.ui.window.PopupProperties
 import androidx.compose.ui.unit.IntRect
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
+import dev.omalauncher.graphics.PixelPainter
+import dev.omalauncher.ui.CornerMaskOverlap
+import dev.omalauncher.ui.LocalScreenShape
+import dev.omalauncher.ui.screenRing
 import dev.omalauncher.ui.Mono
 import dev.omalauncher.ui.NerdSymbols
-import dev.omalauncher.ui.LauncherStyle
-import dev.omalauncher.ui.Palette
+import dev.omalauncher.theme.LauncherStyle
+import dev.omalauncher.theme.Palette
 import dev.omalauncher.ui.frame
 import dev.omalauncher.ui.holdsKeys
 import dev.omalauncher.ui.keyActivated
-import dev.omalauncher.ui.home.TerminalView
-import dev.omalauncher.ui.BrowserView
 import dev.omalauncher.widgets.lang.Action
 import dev.omalauncher.widgets.lang.Builtins
 import dev.omalauncher.widgets.lang.Env
@@ -154,78 +185,102 @@ import kotlin.math.max
 import kotlin.math.min
 import dev.omalauncher.widgets.lang.textOrNull
 
-/** Whether the home screen is hidden (drawer, full-screen panel); animated widgets stop ticking while it is. */
 val LocalHomeCovered = staticCompositionLocalOf<() -> Boolean> { { false } }
 
-/** Whether a widget screen kept composed is out of sight (see [WidgetScreen]). */
 private val LocalScreenHidden = staticCompositionLocalOf<() -> Boolean> { { false } }
 
-/** Whether an Input's `focus` may take focus: only on a screen the user opened, never on a tile or in a preview. */
 val LocalInputFocus = staticCompositionLocalOf { false }
 
-/**
- * Told when a Popup opens: in the drawer's place, the prompt bar lets go of the keyboard for good then. A menu's window
- * takes focus, which hides the keyboard; without this it would come back as the menu closes, only to go again as the
- * drawer does.
- */
+/** A menu's window takes focus, which hides the keyboard. */
 val LocalMenuOpened = staticCompositionLocalOf<() -> Unit> { {} }
 
-/** On home's tiles: an Input there that takes the keyboard tells these, so its tile lifts above it like a terminal's. */
 val LocalHomeTiles = staticCompositionLocalOf<TerminalTiles?> { null }
 
-/** The widget's content inside its tile: padding, optional background, and the node tree. */
 @Composable
 fun WidgetContent(
     inst: WidgetInstance,
     modifier: Modifier = Modifier,
-    /** The tile's size in grid cells, for `cols` and `rows`. */
     cells: Pair<Int, Int>? = null,
-    /** What the nodes keep clear of, inside the background: a face's, the camera cutout. */
     insets: WindowInsets? = null,
 ) {
     val program = inst.program
+    if (inst.stopped) return StoppedWidget(inst, if (insets != null) modifier.windowInsetsPadding(insets) else modifier)
     SideEffect { inst.setTile(cells?.first, cells?.second, null, null) }
+    ScreenRadius(inst)
     val density = LocalDensity.current.density
     if (program.animated) FrameClock(inst, LocalHomeCovered.current)
     val bg = program.background
-    Column(
-        modifier
-            .onSizeChanged { inst.setTile(null, null, (it.width / density).toDouble(), (it.height / density).toDouble()) }
-            .then(
-                if (bg != null) {
-                    Modifier.drawBehind {
-                        when (val v = inst.eval(bg, inst.root, "background")) {
-                            is Gradient -> if (program.level >= 10) drawRect(backgroundBrush(v, size, inst))
-                            else -> Builtins.argb(v, inst)?.let { drawRect(Color(it)) }
+    OwnDirection(program.rtl) {
+        Column(
+            modifier
+                .onSizeChanged { inst.setTile(null, null, (it.width / density).toDouble(), (it.height / density).toDouble()) }
+                .then(
+                    if (bg != null) {
+                        Modifier.drawBehind {
+                            when (val v = inst.eval(bg, inst.root, "background")) {
+                                is Gradient -> if (program.level >= 10) drawRect(backgroundBrush(v, size, inst))
+                                else -> Builtins.argb(v, inst)?.let { drawRect(Color(it)) }
+                            }
                         }
-                    }
-                } else {
-                    Modifier
-                },
-            )
-            .then(if (insets != null) Modifier.windowInsetsPadding(insets) else Modifier)
-            .padding(inset(program.padding)),
-    ) {
-        CompositionLocalProvider(LocalLongPress provides program.isFace, LocalRipple provides program.isFace) {
-            Nodes(program.root, inst.root, inst, this)
+                    } else {
+                        Modifier
+                    },
+                )
+                .then(if (insets != null) Modifier.windowInsetsPadding(insets) else Modifier)
+                .padding(inset(program.padding)),
+        ) {
+            CompositionLocalProvider(LocalLongPress provides program.isFace, LocalRipple provides program.isFace) {
+                Nodes(program.root, inst.root, inst, this)
+            }
         }
     }
 }
 
-/** Whether nodes here take long presses: in screens, apps and faces, not on a tile, where the home screen has them. */
+@Composable
+private fun StoppedWidget(
+    inst: WidgetInstance,
+    modifier: Modifier,
+) = LauncherDirection {
+    Column(modifier.verticalScroll(rememberScrollState()).padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        BasicText(inst.program.name, style = Mono.copy(color = Palette.red))
+        BasicText(MainTurnLimit.MESSAGE, style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small))
+        if (inst.program.kind != OwlKind.Wallpaper) {
+            BasicText(
+                stringResource(R.string.home_retry),
+                Modifier.frame(1.dp, Palette.accent, radius = 8.dp).clickable { inst.resume() }.padding(horizontal = 10.dp, vertical = 6.dp),
+                style = Mono.copy(color = Palette.accent),
+            )
+        }
+    }
+}
+
+@Composable
+fun WallpaperContent(inst: WidgetInstance) {
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        inst.setScreen(maxWidth.value.toDouble(), maxHeight.value.toDouble())
+        WidgetContent(inst, Modifier.fillMaxSize())
+    }
+}
+
+@Composable
+private fun ScreenRadius(inst: WidgetInstance) {
+    val dp = with(LocalDensity.current) { LocalScreenShape.current.radius.toDp().value.toDouble() }
+    SideEffect { inst.setScreenRadius(dp) }
+}
+
+@Composable
+private fun OwnDirection(
+    rtl: Boolean,
+    content: @Composable () -> Unit,
+) = CompositionLocalProvider(LocalLayoutDirection provides if (rtl) LayoutDirection.Rtl else LayoutDirection.Ltr, content = content)
+
 val LocalLongPress = staticCompositionLocalOf { false }
 
-/** Whether nodes that take taps ripple: in screens, apps, panels and faces, not on a widget's tile or in a key bar. */
 private val LocalRipple = staticCompositionLocalOf { false }
 
-/** Whether the Column around these nodes is as wide as its content, so its Texts are as wide as their text (see [columnHugs]). */
 private val LocalHug = staticCompositionLocalOf { false }
 
-/**
- * Since owl 11 a Column in a Row or Flow without `width`, `weight` or `fill` is as wide as its content: its Texts are
- * as wide as their text, as they are in the Row, and so is a Column like it inside. Before, its first Text took all
- * the width the Row had left, and a row of icon-over-label cells showed only the first.
- */
+/** Since owl 11; before, a Column's first Text took all the width the Row had left. */
 internal fun columnHugs(
     level: Int,
     sized: Boolean,
@@ -233,12 +288,7 @@ internal fun columnHugs(
     inHuggingColumn: Boolean,
 ) = level >= 11 && !sized && (inRow || inHuggingColumn)
 
-/**
- * Where a node's onLongPress says it took a long press, so the home screen around a face knows not to open its menu
- * for the same one; see [dev.omalauncher.ui.home.HomeGrid].
- */
 class LongPressClaim {
-    /** When the last long press was taken, in uptime milliseconds. */
     @Volatile var at = 0L
         private set
 
@@ -249,29 +299,43 @@ class LongPressClaim {
 
 val LocalLongPressClaim = staticCompositionLocalOf<LongPressClaim?> { null }
 
-/** Widget text, 13sp as widgets were made for, whatever size the launcher's own text is. */
-internal val WidgetMono get() = Mono.copy(fontSize = 13.sp)
+private class LongPressTarget(
+    val run: (Offset) -> Unit,
+) {
+    var coordinates: LayoutCoordinates? = null
 
-/** The widget's screen { } block, filling [modifier]; `screenWidth` and `screenHeight` follow its size. */
+    fun runFrom(
+        child: LayoutCoordinates?,
+        at: Offset,
+    ) {
+        val own = coordinates?.takeIf { it.isAttached } ?: return
+        if (child?.isAttached == true) run(own.localPositionOf(child, at))
+    }
+}
+
+private class PlacedAt {
+    var coordinates: LayoutCoordinates? = null
+}
+
+private val ParentLongPress = modifierLocalOf<LongPressTarget?> { null }
+
+internal val WidgetMono get() = Mono.copy(fontSize = WIDGET_TEXT_SIZE, textAlign = TextAlign.Unspecified)
+
+private val WIDGET_TEXT_SIZE = 13.sp
+
 @Composable
 fun WidgetScreen(
     inst: WidgetInstance,
     modifier: Modifier = Modifier,
-    /** Kept while out of sight, as the closed drawer is: its frame clock stops, and its lists go back to their start. */
     hidden: () -> Boolean = { false },
 ) = CompositionLocalProvider(LocalScreenHidden provides hidden) { ScreenNodes(inst, modifier, Modifier.fillMaxSize(), ripple = true) }
 
-/** Extra keys (`keybar "…" { }`): their nodes over the soft keyboard, as wide as there's room for and as tall as they are. */
 @Composable
 fun WidgetKeybar(
     inst: WidgetInstance,
     modifier: Modifier = Modifier,
-) = ScreenNodes(inst, modifier, Modifier.fillMaxWidth(), ripple = false)
+) = ScreenNodes(inst, modifier, Modifier.fillMaxWidth(), ripple = false, keys = true)
 
-/**
- * The strip above home's prompt bar (`strip "…" { }`, owl 24): its nodes, as wide as home and as tall as they are, or
- * [vertical], stood up beside the grid in landscape, as tall as home and as wide as they are.
- */
 @Composable
 fun WidgetStrip(
     inst: WidgetInstance,
@@ -285,54 +349,58 @@ private fun ScreenNodes(
     modifier: Modifier,
     column: Modifier,
     ripple: Boolean,
+    keys: Boolean = false,
 ) {
     val nodes = inst.program.screen ?: return
+    if (inst.stopped) return StoppedWidget(inst, modifier)
+    ScreenRadius(inst)
     if (inst.program.animated) FrameClock(inst, LocalScreenHidden.current)
-    BoxWithConstraints(modifier) {
-        // Set before the nodes compose, so the first frame already has the size instead of null.
-        inst.setScreen(maxWidth.value.toDouble(), maxHeight.value.toDouble())
-        Column(column) {
-            CompositionLocalProvider(LocalLongPress provides true, LocalRipple provides ripple) {
-                Nodes(nodes, inst.root, inst, this)
+    OwnDirection(inst.program.rtl && !keys) {
+        BoxWithConstraints(modifier) {
+            inst.setScreen(maxWidth.value.toDouble(), maxHeight.value.toDouble())
+            Column(column) {
+                CompositionLocalProvider(LocalLongPress provides true, LocalRipple provides ripple) {
+                    Nodes(nodes, inst.root, inst, this)
+                }
             }
         }
     }
 }
 
-/**
- * A frame clock for widgets that read `time`, only while they're on screen ([covered] is false)
- * and something still reads it: a `time` under an `if` that's false, like a backdrop drawn only
- * while music plays, stops it after a few frames, and the next read starts it again. At most
- * [MAX_FPS] frames a second, whatever the screen's rate (on a 120 Hz screen, twice it costs twice the battery for
- * motion that looks the same), or fewer as the widget's `fps:` asks.
- */
+/** On a 120 Hz screen, twice [MAX_FPS] costs twice the battery for motion that looks the same. */
 @Composable
 private fun FrameClock(
     inst: WidgetInstance,
     covered: () -> Boolean,
 ) {
     LaunchedEffect(inst, covered) {
-        val start = withFrameNanos { it }
+        var rate = inst.frameRate()
+        launch { snapshotFlow { inst.frameRate() }.collect { rate = it } }
+        var start = withFrameNanos { it }
+        inst.startClock(start)
         var frame = 0L
         var unread = 0
-        // When the next tick is due. A frame up to a quarter of a tick early takes it, so a 60 Hz screen ticks on each
-        // frame, 90 Hz on two in three and 120 Hz on every other one.
-        var due = start
+        val pacer = TickPacer(start)
         var last = start
         while (true) {
             if (covered()) snapshotFlow { covered() }.first { !it }
-            // An `every frame` widget moves things each frame, whether or not anything reads `time`.
             if (unread >= 3 && !inst.runsEachFrame) {
-                inst.awaitTimeRead(start)
+                inst.awaitTimeRead()
                 unread = 0
             }
-            // As often as the widget's fps: asks for now, at most MAX_FPS.
-            val tick = (1e9 / inst.frameRate()).toLong()
+            if (rate == 0.0) {
+                inst.holdClock()
+                snapshotFlow { inst.standsStill }.first { !it }
+                rate = inst.frameRate()
+                val now = withFrameNanos { it }
+                start += now - last
+                pacer.restart(now)
+                last = now
+                inst.startClock(start)
+            }
+            val tick = (1e9 / rate).toLong()
             withFrameNanos { now ->
-                if (now < due - tick / 4) return@withFrameNanos
-                // Behind by more than a tick (covered, or a long frame): the next one is a tick from now.
-                due = if (now - due > tick) now + tick else due + tick
-                // Widgets that draw slowly get half the frame rate instead of stalling the home screen.
+                if (!pacer.ticks(now, tick)) return@withFrameNanos
                 if (inst.slow && frame++ % 2 != 0L) return@withFrameNanos
                 unread = if (inst.timeRead) 0 else unread + 1
                 inst.timeRead = false
@@ -373,8 +441,6 @@ private fun Node(
             items.forEachIndexed { i, v ->
                 val k: Any = node.key?.let { inst.eval(it, env.child(v, Num(i.toDouble())), "for key") } ?: i
                 key(k) {
-                    // The row's frame stays the same as its item changes or it moves: only what
-                    // reads the changed parts recomposes, instead of the row being built anew.
                     val item = rememberUpdatedState(v)
                     val index = rememberUpdatedState(i)
                     val child = remember(env) { env.childLazy(arrayOf<() -> Value>({ item.value }, { Num(index.value.toDouble()) })) }
@@ -393,7 +459,6 @@ private fun Node(
             Nodes(node.children, frame, inst, parent)
         }
         is WNode.Use -> {
-            // Parameters are evaluated in the caller, lazily, so they stay reactive.
             val inner =
                 remember(node, env) {
                     val where = "${node.component} parameter"
@@ -407,22 +472,20 @@ private fun Node(
                 Box(common(p, parent)) { Nodes(node.body, inner, inst, this) }
             }
         }
-        is WNode.Draw -> {} // only inside Canvas, which draws them itself
+        is WNode.Draw -> {}
     }
 }
 
 private val SIZING = setOf("width", "height", "size", "fill", "weight")
 
-/** Lengths past this, in dp, are clamped: in a scrolling Column a bigger one can't be represented and fails the layout. */
+/** Compose can't represent a bigger one in a scrolling Column, and fails the layout. */
 private const val MAX_DP = 4000.0
 
-/** A finger still this long, in ms, before it lifts lets go at rest: onDragEnd's vx and vy are 0. */
 private const val STOPPED_MS = 40L
 
-/** A padding in dp: Compose throws on a negative or NaN one. */
+/** Compose throws on a negative or NaN padding. */
 private fun inset(n: Double) = (if (n >= 0) n.coerceAtMost(MAX_DP) else 0.0).dp
 
-/** What a lazy Column or Grid lists: a node as it is, or a `for` directly inside, an item for each of its elements. */
 private sealed interface Slice {
     class One(
         val node: WNode,
@@ -435,11 +498,7 @@ private sealed interface Slice {
     ) : Slice
 }
 
-/**
- * Keys for the `for` at [at] in a lazy list, from what its `key` gives each element: two the same would crash the
- * list, so the later ones get a number on top until they're unique. "$at:" keeps them apart from other slices' keys,
- * and from the plain "$at" of a node listed as it is.
- */
+/** Two keys the same crash a lazy list. */
 internal fun lazyKeys(
     at: Int,
     bases: List<String>,
@@ -454,10 +513,6 @@ internal fun lazyKeys(
     }
 }
 
-/**
- * A `for` inside a lazy Column or Grid: its elements, and a key for each that's unique in the list, as lazy lists need.
- * Both come from one derived state, so they always agree, and the keys are worked out again only when what they read changes.
- */
 @Composable
 private fun forSlice(
     node: WNode.For,
@@ -476,7 +531,6 @@ private fun forSlice(
     return slice
 }
 
-/** One element of a `for` in a lazy Column or Grid; a body of several nodes stacks them in a Column. */
 @Composable
 private fun ForItem(
     node: WNode.For,
@@ -491,31 +545,28 @@ private fun ForItem(
     if (node.body.size == 1) Node(node.body[0], child, inst, null) else Column { Nodes(node.body, child, inst, this) }
 }
 
-/**
- * A Column or Grid with `lazy: true`: it scrolls, and builds only what's in view, so hundreds of rows open as fast as a few.
- * With no height to fill, inside a scrolling Column, a lazy list can't be measured; there it builds everything, as without lazy.
- */
+/** Compose can't measure a lazy list with no height to fill, as inside a scrolling Column. */
 @Composable
 private fun LazyNodes(
     nodes: List<WNode>,
     env: Env,
     inst: WidgetInstance,
     modifier: Modifier,
-    /** A Grid's; null for a Column. */
     columns: Int?,
-    /** A Column's `justify`; null spaces them by [gap] from the start: the top, or the bottom with [reverse]. */
     justify: Arrangement.Vertical?,
     alignment: Alignment.Horizontal,
     gap: androidx.compose.ui.unit.Dp,
-    /** `reverse`: listed from the end, its first item at the bottom, as search results sit above a bar. */
     reverse: Boolean,
+    scrollToItem: Int? = null,
 ) {
     val arrangement = justify ?: Arrangement.spacedBy(gap, if (reverse) Alignment.Bottom else Alignment.Top)
     val slices = nodes.mapIndexed { at, n -> if (n is WNode.For) forSlice(n, at, env, inst) else Slice.One(n) }
     val listState = rememberLazyListState()
     val gridState = rememberLazyGridState()
-    // A screen kept while hidden opens at the start of its lists again, as one composed anew does.
     val hidden = LocalScreenHidden.current
+    LaunchedEffect(scrollToItem) {
+        if (scrollToItem != null && scrollToItem >= 0) listState.animateScrollToItem(scrollToItem)
+    }
     LaunchedEffect(hidden) {
         snapshotFlow { hidden() }.collect {
             if (it) {
@@ -524,9 +575,7 @@ private fun LazyNodes(
             }
         }
     }
-    // Listed from the end, it goes back there when its items change: new search results start at the bar, where the best one is.
     if (reverse) {
-        // The slices' own key lists: the same lists while nothing changed, so comparing them is cheap.
         val keys = slices.map { (it as? Slice.Many)?.keys }
         LaunchedEffect(keys) {
             listState.scrollToItem(0)
@@ -538,6 +587,8 @@ private fun LazyNodes(
             !constraints.hasBoundedHeight && columns == null ->
                 Column(verticalArrangement = arrangement, horizontalAlignment = alignment) { Nodes(nodes, env, inst, this) }
             !constraints.hasBoundedHeight -> Grid(Modifier, columns!!, gap) { Nodes(nodes, env, inst, null) }
+            columns != null && !constraints.hasBoundedWidth ->
+                Grid(Modifier.scrolls(rememberScrollState()), columns, gap) { Nodes(nodes, env, inst, null) }
             columns == null ->
                 LazyColumn(state = listState, verticalArrangement = arrangement, horizontalAlignment = alignment, reverseLayout = reverse) {
                     slices.forEachIndexed { at, slice ->
@@ -570,10 +621,8 @@ private fun Element(
 ) {
     val p = remember(el, env) { Props(el, env, inst) }
     if (p.has("visible") && p.observe("visible")?.truthy == false) return
-    // A Popup's size and weight are its menu's, in a window of its own: the layout it's in doesn't hold it.
     val mod = common(p, if (el.kind == "Popup") null else parent)
     val sized = SIZING.any { p.has(it) }
-    // A list pulled down past its top runs it (owl 17); only Columns and Grids that scroll have one.
     val pull = el.handlers["onPull"]?.let { pullToRefresh(it, env, inst) } ?: Modifier
     when (el.kind) {
         "Column" -> {
@@ -586,7 +635,10 @@ private fun Element(
                     else -> Alignment.Start
                 }
             if (p.observe("lazy")?.truthy == true) {
-                LazyNodes(el.children, env, inst, mod.then(pull), null, arrangement.takeIf { p.has("justify") }, alignment, gap, p.observe("reverse")?.truthy == true)
+                LazyNodes(
+                    el.children, env, inst, mod.then(pull), null, arrangement.takeIf { p.has("justify") }, alignment, gap, p.observe("reverse")?.truthy == true,
+                    (p.observe("scroll") as? Num)?.v?.takeIf { it.isFinite() }?.toInt(),
+                )
             } else {
                 val hug = columnHugs(inst.program.level, sized, parent is RowScope, parent is ColumnScope && LocalHug.current)
                 HoldingPopups(el, mod, env, inst) { m, children ->
@@ -613,7 +665,6 @@ private fun Element(
                         Nodes(children, env, inst, this)
                     }
                 } else {
-                    // Sideways, as wide as its nodes, when it scrolls (owl 24): the strip's apps, more than fit.
                     val scroll = if (p.observe("scroll")?.truthy == true) Modifier.scrolls(rememberScrollState(), sideways = true) else Modifier
                     Row(m.then(scroll), horizontalArrangement = arr, verticalAlignment = vertical) { Nodes(children, env, inst, this) }
                 }
@@ -623,7 +674,6 @@ private fun Element(
         "Popup" -> PopupNode(el, p, mod, env, inst)
         "Grid" -> {
             val columns = (p.observe("columns")?.num() ?: 2.0).toInt().coerceIn(1, 12)
-            // A negative gap widened each cell instead, past what Compose can measure, which took home down.
             val gap = inset(p.observe("gap")?.num() ?: 6.0)
             if (p.observe("lazy")?.truthy == true) {
                 LazyNodes(el.children, env, inst, mod.then(pull), columns, null, Alignment.Start, gap, p.observe("reverse")?.truthy == true)
@@ -631,10 +681,9 @@ private fun Element(
                 Grid(mod, columns, gap) { Nodes(el.children, env, inst, null) }
             }
         }
-        // Since owl 10 a Text in a Row or Flow is as wide as its text; before, it took the whole width unless sized.
         "Text" -> TextNode(p, mod, parent is RowScope && inst.program.level >= 10 || parent is ColumnScope && LocalHug.current)
         "Button" -> {
-            val color = p.color("color") { Palette.accent }
+            val color = p.color("color") { Palette.themeAccent }
             val radius = p.float("radius", 8f * LauncherStyle.cornerScale)
             Box(
                 mod
@@ -651,7 +700,7 @@ private fun Element(
         "Progress" -> {
             val value = p.float("value", 0f)
             val max = p.float("max", 100f)
-            val color = p.color("color") { Palette.accent }
+            val color = p.color("color") { Palette.themeAccent }
             val track = p.color("track") { Palette.surface }
             Spacer(
                 mod.then(if (sized) Modifier else Modifier.fillMaxWidth().height(8.dp)).drawBehind {
@@ -667,7 +716,7 @@ private fun Element(
             val thickness = p.float("thickness", 6f)
             val start = p.float("start", 0f)
             val sweep = p.float("sweep", 360f)
-            val color = p.color("color") { Palette.accent }
+            val color = p.color("color") { Palette.themeAccent }
             val track = p.color("track") { Palette.surface }
             Spacer(
                 mod.then(if (sized) Modifier else Modifier.size(64.dp)).drawBehind {
@@ -682,14 +731,13 @@ private fun Element(
             )
         }
         "Sparkline" -> {
-            val color = p.color("color") { Palette.accent }
+            val color = p.color("color") { Palette.themeAccent }
             val thickness = p.float("thickness", 2f)
             Spacer(
                 mod.then(if (sized) Modifier else Modifier.fillMaxWidth().height(48.dp)).drawBehind {
                     val points = Builtins.iterable(p.now("values") ?: return@drawBehind).mapNotNull { it.num()?.toFloat() }
                     if (points.size < 2) return@drawBehind
                     val lo = p.now("min")?.num()?.toFloat() ?: 0f
-                    // Auto-scaled lines get headroom so the peak isn't glued to the top edge.
                     val hi = p.now("max")?.num()?.toFloat() ?: (lo + (points.max() - lo) * 1.15f).coerceAtLeast(lo + 1f)
                     val path = Path()
                     points.forEachIndexed { i, v ->
@@ -713,17 +761,13 @@ private fun Element(
             )
         }
         "Image" -> {
-            // A src still loading is no image yet, not one named "null".
             val src = p.observe("src").textOrNull().orEmpty()
-            // Images on show are kept before others when there are more than a widget keeps.
             DisposableEffect(inst, src) {
                 inst.imageShown(src, true)
                 onDispose { inst.imageShown(src, false) }
             }
             val image =
                 if (src.startsWith("media:")) {
-                    // Album art isn't a file to watch: look again whenever a source (the media one) updates,
-                    // but recompose only when the art itself changed, not on every tick of every source.
                     remember(src) {
                         derivedStateOf(referentialEqualityPolicy()) {
                             inst.updates.intValue
@@ -742,13 +786,20 @@ private fun Element(
             when (image) {
                 is WidgetImage.Raster -> {
                     val bitmap = image.bitmap
-                    // An alpha-only image (an app icon's silhouette, with monochrome icons) needs a color to show.
                     val tint = p.observe("tint")?.let { p.color(it) } ?: Palette.foreground.takeIf { bitmap.config == ImageBitmapConfig.Alpha8 }
                     Image(bitmap, p.observe("label")?.toString(), mod, contentScale = scale, colorFilter = tint?.let { ColorFilter.tint(it) })
                 }
+                is WidgetImage.Pixels -> {
+                    val tint = p.observe("tint")?.let { p.color(it) } ?: Palette.foreground
+                    Image(remember(image.art) { PixelPainter(image.art) }, p.observe("label")?.toString(), mod, contentScale = scale, colorFilter = ColorFilter.tint(tint))
+                }
                 is WidgetImage.Vector -> {
                     val tint = p.observe("tint")?.let { p.color(it) }
-                    Image(remember(image) { PicturePainter(image.picture) }, p.observe("label")?.toString(), mod, contentScale = scale, colorFilter = tint?.let { ColorFilter.tint(it) })
+                    Image(remember(image) { PicturePainter(image) }, p.observe("label")?.toString(), mod, contentScale = scale, colorFilter = tint?.let { ColorFilter.tint(it) })
+                }
+                is WidgetImage.Animated -> {
+                    val tint = p.observe("tint")?.let { p.color(it) }
+                    AnimatedWidgetImage(image, p.observe("label")?.toString(), mod, scale, tint)
                 }
                 null -> {}
             }
@@ -769,7 +820,6 @@ private fun Element(
         "Terminal" -> {
             val command = p.observe("command")
             val fontSize = p.observe("fontSize")?.num()
-            // A command built from a value still loading waits for it, rather than starting a shell and restarting.
             if (command != Null) {
                 val term = remember(el, command, fontSize) { inst.terminal(el, command?.toString(), fontSize) }
                 TerminalView(term, mod.then(if (sized) Modifier else Modifier.fillMaxSize()))
@@ -779,9 +829,8 @@ private fun Element(
             val url = p.observe("url")?.takeIf { it != Null }?.toString()
             // Script off unless the node asks: it's what makes a page able to do anything on its own.
             val js = p.observe("js")?.truthy == true
-            // A NaN or negative zoom would throw as the page's text size is worked out; 1 is the page's own.
+            // A NaN or negative zoom throws as the page's text size is worked out.
             val zoom = p.observe("zoom")?.num()?.takeIf { it.isFinite() && it > 0 } ?: 1.0
-            // A URL built from a value still loading waits for it, rather than loading about:blank first.
             if (url != null) {
                 val page = remember(el, url, js, zoom) { inst.browser(el, url, js, zoom) }
                 BrowserView(
@@ -835,11 +884,7 @@ private fun boxAlign(a: String?) =
         else -> Alignment.TopStart
     }
 
-/**
- * A Column's `scroll: true`, or a Row's, [sideways]. Inside something that already scrolls the same way it has no limit
- * to its height (a Row: its width), and Compose throws on a scroll measured so, which took home down (Play, 1.4.0).
- * There it's as tall as its rows (as wide as its nodes) and what it's in scrolls, as a `lazy:` one does.
- */
+/** Compose throws on a scroll measured with no limit, as inside something that already scrolls the same way (Play, 1.4.0). */
 private fun Modifier.scrolls(
     state: ScrollState,
     sideways: Boolean = false,
@@ -857,8 +902,26 @@ private fun Modifier.scrolls(
         layout(placeable.width, placeable.height) { placeable.place(0, 0) }
     }.then(if (sideways) Modifier.horizontalScroll(state) else Modifier.verticalScroll(state))
 
-/** Taller than any Column and wider than any Row gets, and small enough to fit a Constraints next to any screen's other side. */
+/** Small enough to fit a Constraints next to any screen's other side. */
 private const val UNBOUNDED_PX = 1 shl 17
+
+internal fun gridCell(
+    maxWidth: Int,
+    windowWidth: Int,
+    columns: Int,
+    gap: Int,
+): Int {
+    val room = if (maxWidth != Constraints.Infinity) maxWidth else windowWidth.takeIf { it > 0 } ?: UNBOUNDED_PX
+    return ((room.coerceAtMost(UNBOUNDED_PX) - gap * (columns - 1)) / columns).coerceAtLeast(0)
+}
+
+internal fun gridWidth(
+    minWidth: Int,
+    maxWidth: Int,
+    columns: Int,
+    gap: Int,
+    cell: Int,
+): Int = if (maxWidth == Constraints.Infinity) (cell * columns + gap * (columns - 1)).coerceAtMost(UNBOUNDED_PX).coerceAtLeast(minWidth) else maxWidth
 
 private fun padding(v: Value?): PaddingValues? {
     val n = v?.num()
@@ -871,18 +934,12 @@ private fun padding(v: Value?): PaddingValues? {
     }
 }
 
-/**
- * Modifiers every node takes. Sizes are read in composition; offset in
- * placement; opacity, rotation, scale, background and border in drawing, so
- * changing them never recomposes.
- */
 @Composable
 private fun common(
     p: Props,
     parent: Any?,
 ): Modifier {
     var m: Modifier = Modifier
-    // While the node's own onDrag has the finger: an animated offset follows it rather than easing after it.
     val held = remember { mutableStateOf(false) }
     p.observe("weight")?.num()?.toFloat()?.takeIf { it > 0f }?.let { w ->
         m =
@@ -903,18 +960,20 @@ private fun common(
     if (p.has("offset")) {
         val offset = p.offset(held)
         m =
-            m.offset {
+            m.absoluteOffset {
                 val o = offset()
                 IntOffset((o.x * density).toInt(), (o.y * density).toInt())
             }
     }
+    val followsScreen = p.has("radius") && p.followsScreen()
+    val screenShape = LocalScreenShape.current
     val hasLayer = p.has("opacity") || p.has("rotation") || p.has("scale") || p.has("clip")
     if (hasLayer) {
         val opacity = p.float("opacity", 1f)
         val rotation = p.float("rotation", 0f)
         val scale = p.float("scale", 1f)
         val clip = p.observe("clip")?.truthy == true
-        // A shape with a negative or NaN corner throws when it's laid out, which took home down (Play, 0.13.0).
+        // A shape with a negative or NaN corner throws when it's laid out (Play, 0.13.0).
         val radius = p.observe("radius")?.num()?.takeIf { it > 0 }?.coerceAtMost(MAX_DP) ?: 0.0
         m =
             m.graphicsLayer {
@@ -926,34 +985,54 @@ private fun common(
                 }
                 if (clip) {
                     this.clip = true
-                    shape = RoundedCornerShape(radius.dp)
+                    shape = if (followsScreen) screenShape else RoundedCornerShape(radius.dp)
                 }
             }
     }
-    // Under the background, which tints it.
     if (p.has("frost")) m = m.frost(p, p.float("radius", if (p.has("border")) 8f * LauncherStyle.cornerScale else 0f))
     if (p.has("background") || p.has("border")) {
         val bg = p.color("background") { Color.Transparent }
         val borderColor = p.color("borderColor") { Palette.border }
         val border = p.float("border", 0f)
-        // Bordered elements (buttons, frames) follow the launcher's corner style unless they set a radius.
         val radius = p.float("radius", if (p.has("border")) 8f * LauncherStyle.cornerScale else 0f)
-        // Since owl 10 a background can be a gradient. Read at draw time in place of the color, once; an
-        // animated background stays a color, which is what animates.
         val gradients = p.inst.program.level >= 10 && p.has("background") && "background" !in p.el.animations
         m =
-            m.drawBehind {
-                val r = CornerRadius(radius().dp.toPx())
-                if (gradients) {
-                    when (val v = p.now("background")) {
-                        is Gradient -> drawRoundRect(backgroundBrush(v, size, p.inst), cornerRadius = r)
-                        else -> p.color(v)?.let { drawRoundRect(it, cornerRadius = r) }
+            if (followsScreen) {
+                m.drawWithCache {
+                    val outline = Path().apply { addOutline(screenShape.createOutline(size, layoutDirection, this@drawWithCache)) }
+                    var ringWidth = 0f
+                    var ring: Path? = null
+                    onDrawBehind {
+                        if (gradients) {
+                            when (val v = p.now("background")) {
+                                is Gradient -> drawPath(outline, backgroundBrush(v, size, p.inst))
+                                else -> p.color(v)?.let { drawPath(outline, it) }
+                            }
+                        } else {
+                            drawPath(outline, bg())
+                        }
+                        val w = border().dp.toPx()
+                        if (w != ringWidth) {
+                            ringWidth = w
+                            ring = screenRing(size, w, CornerMaskOverlap.toPx(), screenShape, this)
+                        }
+                        ring?.let { drawPath(it, borderColor()) }
                     }
-                } else {
-                    drawRoundRect(bg(), cornerRadius = r)
                 }
-                val w = border().dp.toPx()
-                if (w > 0f) drawRoundRect(borderColor(), Offset(w / 2, w / 2), Size(size.width - w, size.height - w), r, style = Stroke(w))
+            } else {
+                m.drawBehind {
+                    val r = CornerRadius(radius().dp.toPx())
+                    if (gradients) {
+                        when (val v = p.now("background")) {
+                            is Gradient -> drawRoundRect(backgroundBrush(v, size, p.inst), cornerRadius = r)
+                            else -> p.color(v)?.let { drawRoundRect(it, cornerRadius = r) }
+                        }
+                    } else {
+                        drawRoundRect(bg(), cornerRadius = r)
+                    }
+                    val w = border().dp.toPx()
+                    if (w > 0f) drawRoundRect(borderColor(), Offset(w / 2, w / 2), Size(size.width - w, size.height - w), r, style = Stroke(w))
+                }
             }
     }
     m = m.then(handlers(p, held))
@@ -974,42 +1053,50 @@ private fun handlers(
         a: Action,
         vararg v: Float,
     ) = a.run(p.env, v.map { Num((it / density).toDouble()) })
-    // One detector for both, so a long press isn't also a tap. Not on a tile, where long-press is the home screen's.
     val tap = el.handlers["onTap"]
     val long = el.handlers["onLongPress"]?.takeIf { LocalLongPress.current }
     val haptics = LocalHapticFeedback.current
     val claim = LocalLongPressClaim.current
     if (tap != null || long != null) {
-        // A ripple where it's pressed, except on a widget's tile and in a key bar, and on a node with `ripple: false` (owl
-        // 14) that shows its press itself.
+        var parentTarget by remember { mutableStateOf<LongPressTarget?>(null) }
+        val placed = remember { PlacedAt() }
+        val hold: ((Offset) -> Unit)? =
+            if (long != null) {
+                { o -> fire(long, o.x, o.y) }
+            } else {
+                parentTarget?.let { target -> { o -> target.runFrom(placed.coordinates, o) } }
+            }
+        if (long != null) {
+            val target = remember(el, p.env, density) { LongPressTarget { o -> fire(long, o.x, o.y) } }
+            m = m.modifierLocalProvider(ParentLongPress) { target }.onPlaced { target.coordinates = it }
+        } else {
+            m = m.modifierLocalConsumer { parentTarget = ParentLongPress.current }.onPlaced { placed.coordinates = it }
+        }
         val presses = remember { MutableInteractionSource() }
         val ripple = LocalRipple.current && p.observe("ripple")?.truthy != false
         if (ripple) m = m.ripple(presses, p.float("radius", if (el.kind == "Button" || p.has("border")) 8f * LauncherStyle.cornerScale else 0f))
         m =
-            m.pointerInput(el, p.env, long != null, ripple) {
+            m.pointerInput(el, p.env, long != null, parentTarget, ripple) {
                 detectTapGestures(
                     onPress = { o -> if (ripple) press(presses, o) },
                     onLongPress =
-                        long?.let { a ->
+                        hold?.let { run ->
                             { o ->
                                 claim?.claim()
                                 haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-                                fire(a, o.x, o.y)
+                                run(o)
                             }
                         },
                     onTap = tap?.let { a -> { o -> fire(a, o.x, o.y) } },
                 )
-            }.then(keyFocus(p, tap, long) { a, x, y -> fire(a, x, y) })
+            }.then(keyFocus(p, tap, hold) { a, x, y -> fire(a, x, y) })
     }
     el.handlers["onDrag"]?.let { a ->
         val end = el.handlers["onDragEnd"]
-        // drag: horizontal or vertical takes only moves along it, so the list around the node still scrolls the other way (owl 13).
         val axis = p.now("drag")?.toString()
         m =
             m.pointerInput(el, p.env, axis) {
                 val velocity = VelocityTracker()
-                // Where the drag has got to, from its moves: the node may move with the finger (offset: [dragX, 0]),
-                // so the finger's place on it says nothing about its speed.
                 var travelled = Offset.Zero
                 var lastMove = 0L
                 val start: (Offset) -> Unit = {
@@ -1028,12 +1115,9 @@ private fun handlers(
                     velocity.addPosition(change.uptimeMillis, travelled)
                     fire(a, dx, dy, change.position.x, change.position.y)
                 }
-                // A cancelled drag (the node went, another gesture took over) ends at rest, so nothing reads it as a flick.
                 fun ended(cancelled: Boolean) {
-                    // First, so what onDragEnd moves the node to animates there.
                     held.value = false
-                    // A finger that stopped before it lifted lets go at rest, not at the speed it last moved: the tracker only
-                    // sees moves.
+                    // The velocity tracker only sees moves: a finger that stopped before it lifted would keep its last speed.
                     val still = SystemClock.uptimeMillis() - lastMove > STOPPED_MS
                     val v = if (cancelled || still) Velocity.Zero else velocity.calculateVelocity()
                     end?.let { fire(it, v.x, v.y) }
@@ -1045,7 +1129,6 @@ private fun handlers(
                 }
             }
     }
-    // Every finger at once, for a game's two thumbs (owl 22): the list of those down, on each change.
     el.handlers["onTouch"]?.let { a ->
         m =
             m.pointerInput(el, p.env) {
@@ -1063,27 +1146,21 @@ private fun handlers(
                                     continue
                                 }
                                 val start = starts.getOrPut(c.id.value) { c.position }
-                                // Its moves are the game's: nothing around it scrolls or swipes with them.
                                 if (c.positionChanged()) c.consume()
                                 touches += Obj(mapOf("id" to Num(c.id.value.toDouble()), "x" to dp(c.position.x), "y" to dp(c.position.y), "startX" to dp(start.x), "startY" to dp(start.y)))
                             }
-                            // A mouse moving over it with no button down changes nothing.
                             if (touches.isEmpty() && !had) continue
                             a.run(p.env, listOf(Lst(touches)))
                         }
                     }
                 } finally {
-                    // Gone while fingers were down: none are, any more.
                     if (starts.isNotEmpty()) a.run(p.env, listOf(Lst(emptyList())))
                 }
             }
     }
-    // As the finger goes down, not up: a key acts at once, and with `repeats` again while held, as a keyboard's
-    // keys do (owl 12). Touches aren't consumed, so onTap and onLongPress on the same node still see them.
     val press = el.handlers["onPress"]
     val release = el.handlers["onRelease"]
     if (press != null || release != null) {
-        // Keys press one with nothing to tap, like the terminal key bar's keys or a game's D-pad.
         if (tap == null && long == null) m = m.then(keyPressed(p, press, release))
         m =
             m.pointerInput(el, p.env) {
@@ -1105,8 +1182,6 @@ private fun handlers(
                                     }
                                 }
                             }
-                        // Also when the node goes while it's held (the keyboard closes, the screen turns): a key's
-                        // pressed look kept in state would otherwise stay on until the next touch.
                         try {
                             waitForUpOrCancellation()
                         } finally {
@@ -1120,10 +1195,6 @@ private fun handlers(
     return m
 }
 
-/**
- * Tells [presses] of a press at [at] and its end. A touch that turns into a scroll within [PRESS_DELAY_MS] shows
- * nothing, so a list doesn't flash under the finger; a tap quicker than that still shows the whole press.
- */
 private suspend fun PressGestureScope.press(
     presses: MutableInteractionSource,
     at: Offset,
@@ -1138,11 +1209,6 @@ private suspend fun PressGestureScope.press(
 
 private const val PRESS_DELAY_MS = 64L
 
-/**
- * A node with onPress or onRelease and nothing to tap: keys reach it as one that takes taps ([keyFocus]), and Enter
- * presses it at its middle as it goes down, again as it repeats where it `repeats`, and lets it go as it lifts, or as
- * keys move off it while it's held.
- */
 @Composable
 private fun keyPressed(
     p: Props,
@@ -1182,15 +1248,11 @@ private fun keyPressed(
         }.then(keyFocus(p, null, null) { _, _, _ -> })
 }
 
-/**
- * Lets a keyboard or a gamepad reach a node that takes taps (see [keyActivated]), ringed in the accent color while it
- * has focus. A key taps it at its middle.
- */
 @Composable
 private fun keyFocus(
     p: Props,
     tap: Action?,
-    long: Action?,
+    hold: ((Offset) -> Unit)?,
     fire: (Action, Float, Float) -> Unit,
 ): Modifier {
     val haptics = LocalHapticFeedback.current
@@ -1203,11 +1265,11 @@ private fun keyFocus(
         .keyActivated(
             onTap = tap?.let { { at(it) } },
             onLongPress =
-                long?.let {
+                hold?.let { run ->
                     {
                         claim?.claim()
                         haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-                        at(it)
+                        run(Offset(bounds.value.width / 2f, bounds.value.height / 2f))
                     }
                 },
             ring = true,
@@ -1215,10 +1277,6 @@ private fun keyFocus(
         )
 }
 
-/**
- * A gradient behind a node or a face. Its points are fractions of the size, 0 to 1 across and down, and a
- * radial one's radius a fraction of the longer side, so it fits whatever size the node turns out to be.
- */
 internal fun backgroundBrush(
     g: Gradient,
     size: Size,
@@ -1233,7 +1291,6 @@ internal fun backgroundBrush(
     }
 }
 
-/** A Text's `spans`: each piece text, or a map of its text and how it differs from the rest (owl 10). Canvas text takes them too. */
 internal fun spans(
     v: Value,
     inst: WidgetInstance,
@@ -1258,13 +1315,8 @@ internal fun spans(
         }
     }
 
-/** A span's text as written: the spaces at its ends are what part it from the next, unlike a command's trailing newline. */
 private fun Value.spanText() = if (this is Str) v else text()
 
-/**
- * A `font`: one of the words, or a font file of the widget's own (an asset, a file or a URL, owl 10), which
- * shows the launcher's font until it has loaded. Null is the launcher's font.
- */
 internal fun fontFamily(
     v: Value?,
     inst: WidgetInstance,
@@ -1277,69 +1329,56 @@ internal fun fontFamily(
         else -> if (inst.program.level >= 10) inst.font(name) ?: LauncherStyle.font else LauncherStyle.font
     }
 
-/** A font weight, 100 (thin) to 900 (black); the font shows the nearest one it has. */
 internal fun weight(v: Value?) = v?.num()?.takeIf { it.isFinite() }?.let { FontWeight(it.toInt().coerceIn(1, 1000)) }
 
-/** A size or spacing in sp, within bounds: a NaN one (sqrt of a negative, "NaN" from a command) throws as text is laid out. */
+/** Compose throws on a NaN size or spacing as text is laid out. */
 internal fun textUnit(v: Value?) = v?.num()?.takeIf { it.isFinite() }?.coerceIn(-1000.0, 1000.0)?.sp
 
 @Composable
 private fun TextNode(
     p: Props,
     mod: Modifier,
-    /** As wide as its text, in a Row or Flow, unless it's sized. */
     hug: Boolean,
 ) {
     val style = p.observe("style")?.toString()
-    val base =
+    val size =
         when (style) {
-            "huge" -> WidgetMono.copy(fontSize = 44.sp)
-            "title" -> WidgetMono.copy(fontSize = 20.sp)
-            "small", "label" -> WidgetMono.copy(fontSize = 11.sp)
-            else -> WidgetMono
+            "huge" -> 44.sp
+            "title" -> 20.sp
+            "small", "label" -> 11.sp
+            else -> WIDGET_TEXT_SIZE
         }
-    val defaultColor: () -> Color = if (style == "muted" || style == "label") ({ Palette.muted }) else ({ Palette.foreground })
+    val defaultColor: () -> Color = if (style == "muted" || style == "label") ({ Palette.themeMuted }) else ({ Palette.foreground })
     val color = p.color("color", defaultColor)
+    val rtl = p.inst.program.rtl
     val textStyle =
         TextStyle(
             fontFamily = fontFamily(p.observe("font"), p.inst),
-            fontSize = textUnit(p.observe("fontSize")) ?: base.fontSize,
+            fontSize = textUnit(p.observe("fontSize")) ?: size,
             fontWeight = weight(p.observe("fontWeight")) ?: if (p.observe("bold")?.truthy == true) FontWeight.Bold else null,
             letterSpacing = textUnit(p.observe("letterSpacing")) ?: androidx.compose.ui.unit.TextUnit.Unspecified,
             fontStyle = if (p.observe("italic")?.truthy == true) FontStyle.Italic else null,
             textAlign =
                 when (p.observe("align")?.toString()) {
                     "center" -> TextAlign.Center
-                    "end" -> TextAlign.End
-                    else -> TextAlign.Start
+                    "end" -> if (rtl) TextAlign.Left else TextAlign.End
+                    else -> if (rtl) TextAlign.Right else TextAlign.Start
                 },
+            textDirection = if (rtl) TextDirection.Content else TextDirection.Unspecified,
         )
     val pieces = p.observe("spans")
-    // Big text stays on one line in narrow tiles instead of breaking mid-word.
     val maxLines = p.observe("maxLines")?.num()?.toInt()?.coerceAtLeast(1) ?: if (style == "huge" || style == "title") 1 else Int.MAX_VALUE
     BasicText(
         if (pieces != null) spans(pieces, p.inst) else AnnotatedString(p.observe("text")?.text().orEmpty()),
         if (p.has("width") || p.has("weight") || p.has("fill") || hug) mod else mod.fillMaxWidth(),
         style = textStyle,
         maxLines = maxLines,
-        // As tall as that many lines at any font size, where a height in dp would cut the last off with larger text.
         minLines = p.observe("minLines")?.num()?.toInt()?.coerceIn(1, maxLines) ?: 1,
         overflow = TextOverflow.Ellipsis,
         color = ColorProducer { color() },
     )
 }
 
-/**
- * A Popup (owl 10): its children in a window over everything, the tile, the bar and other tiles, below the
- * node that holds it or above with `position: above`, kept on screen. Framed like the launcher's own menus
- * unless it has a background or border. A tap outside or Back runs onDismiss, which the compiler requires.
- */
-/**
- * A Row, Column or Flow with a Popup among its children. A Popup takes no room, but these would put their gap before
- * it all the same: the moment one opened, the node holding it grew by a gap, and what's beside it moved. So its
- * Popups are held beside the others, in a Box the node's size, and open next to the same bounds. [content] lays out
- * the rest, with the modifier to use.
- */
 @Composable
 private fun HoldingPopups(
     el: WNode.Element,
@@ -1381,15 +1420,19 @@ private fun PopupNode(
                 "end" -> Alignment.End
                 else -> Alignment.Start
             }
-        Column(
-            (if (framed) mod else Modifier.frame(2.dp, Palette.accent, Palette.background).then(mod).then(if (p.has("padding")) Modifier else Modifier.padding(4.dp))).holdsKeys(),
-            verticalArrangement = Arrangement.spacedBy(gap),
-            horizontalAlignment = align,
-        ) { Nodes(el.children, env, inst, this) }
+        // Android lays out a popup's window left to right whatever the widget runs.
+        OwnDirection(inst.program.rtl) {
+            CompositionLocalProvider(LocalLongPress provides true) {
+                Column(
+                    (if (framed) mod else Modifier.frame(2.dp, Palette.themeAccent, Palette.background).then(mod).then(if (p.has("padding")) Modifier else Modifier.padding(4.dp))).holdsKeys(),
+                    verticalArrangement = Arrangement.spacedBy(gap),
+                    horizontalAlignment = align,
+                ) { Nodes(el.children, env, inst, this) }
+            }
+        }
     }
 }
 
-/** Below its anchor, or [above] it, at its start; on the other side when there's no room, and never off screen. */
 private class NextToAnchor(
     val above: Boolean,
 ) : PopupPositionProvider {
@@ -1404,13 +1447,71 @@ private class NextToAnchor(
         val down = anchorBounds.bottom
         val y = if (above) (if (up >= 0 || down + h > windowSize.height) up else down) else (if (down + h <= windowSize.height || up < 0) down else up)
         return IntOffset(
-            anchorBounds.left.coerceAtMost(windowSize.width - popupContentSize.width).coerceAtLeast(0),
+            (if (layoutDirection == LayoutDirection.Ltr) anchorBounds.left else anchorBounds.right - popupContentSize.width).coerceAtMost(windowSize.width - popupContentSize.width).coerceAtLeast(0),
             y.coerceAtMost(windowSize.height - h).coerceAtLeast(0),
         )
     }
 }
 
-/** Fixed-column grid: children fill cells left to right. */
+@Composable
+internal fun rememberSeen(): MutableState<Boolean> = remember { mutableStateOf(false) }
+
+internal fun Modifier.tracksSeen(seen: MutableState<Boolean>) = onGloballyPositioned { seen.value = it.boundsInWindow().let { b -> b.width > 0f && b.height > 0f } }
+
+@Composable
+internal fun playsWhile(seen: Boolean): Boolean {
+    var started by remember { mutableStateOf(false) }
+    LifecycleStartEffect(Unit) {
+        started = true
+        onStopOrDispose { started = false }
+    }
+    val homeCovered = LocalHomeCovered.current
+    val covered by remember(homeCovered) { derivedStateOf { homeCovered() } }
+    return seen && started && !covered
+}
+
+@Composable
+private fun AnimatedWidgetImage(
+    image: WidgetImage.Animated,
+    label: String?,
+    modifier: Modifier,
+    contentScale: ContentScale,
+    tint: Color?,
+) {
+    val seen = rememberSeen()
+    val playing = playsWhile(seen.value)
+    DisposableEffect(image, playing) {
+        if (playing) image.setPlaying(true)
+        onDispose { if (playing) image.setPlaying(false) }
+    }
+
+    val filter = remember(tint) { tint?.let { android.graphics.PorterDuffColorFilter(it.toArgb(), android.graphics.PorterDuff.Mode.SRC_IN) } }
+    val semantic =
+        if (label != null) {
+            Modifier.semantics {
+                contentDescription = label
+                role = Role.Image
+            }
+        } else {
+            Modifier
+        }
+
+    Spacer(
+        modifier
+            .then(semantic)
+            .clipToBounds()
+            .tracksSeen(seen)
+            .drawBehind {
+                val srcSize = Size(image.width.toFloat(), image.height.toFloat())
+                if (srcSize.width <= 0f || srcSize.height <= 0f || size.width <= 0f || size.height <= 0f) return@drawBehind
+                val factor = contentScale.computeScaleFactor(srcSize, size)
+                val w = srcSize.width * factor.scaleX
+                val h = srcSize.height * factor.scaleY
+                drawIntoCanvas { drawAnimated(it.nativeCanvas, image, (size.width - w) / 2f, (size.height - h) / 2f, w, h, filter) }
+            },
+    )
+}
+
 @Composable
 private fun Grid(
     modifier: Modifier,
@@ -1418,17 +1519,19 @@ private fun Grid(
     gap: androidx.compose.ui.unit.Dp,
     content: @Composable () -> Unit,
 ) {
+    val windowWidth = LocalWindowInfo.current.containerSize.width
     Layout(content, modifier) { measurables, constraints ->
         val g = gap.roundToPx()
-        val cell = ((constraints.maxWidth - g * (columns - 1)) / columns).coerceAtLeast(0)
-        val placeables = measurables.map { it.measure(Constraints(0, cell, 0, Constraints.Infinity)) }
+        val cell = gridCell(constraints.maxWidth, windowWidth, columns, g)
+        val placeables = measurables.map { it.measure(Constraints.fitPrioritizingWidth(0, cell, 0, Constraints.Infinity)) }
+        val width = gridWidth(constraints.minWidth, constraints.maxWidth, columns, g, cell)
         val rows = placeables.chunked(columns)
         val heights = rows.map { r -> r.maxOf { it.height } }
         val height = (heights.sum() + g * (rows.size - 1).coerceAtLeast(0)).coerceIn(constraints.minHeight, constraints.maxHeight)
-        layout(constraints.maxWidth, height) {
+        layout(width, height) {
             var y = 0
             rows.forEachIndexed { ri, r ->
-                r.forEachIndexed { ci, pl -> pl.place(ci * (cell + g), y) }
+                r.forEachIndexed { ci, pl -> pl.placeRelative(ci * (cell + g), y) }
                 y += heights[ri] + g
             }
         }

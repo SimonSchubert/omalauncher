@@ -9,7 +9,6 @@
     <string name="style_system_bars">barre di sistema</string>
     <string name="style_launcher_widgets">launcher &amp; widget</string>
     <string name="style_theme">tema</string>
-    <string name="style_background">sfondo</string>
     <string name="style_terminal">terminale</string>
 
     <string name="style_icons">icone</string>
@@ -37,16 +36,11 @@
     <string name="style_unfolded_pages">pagine</string>
     <string name="style_unfolded_columns">colonne (aperto)</string>
     <string name="style_corners">angoli</string>
-    <string name="style_corners_edge">netti</string>
-    <string name="style_corners_soft">morbidi</string>
-    <string name="style_corners_round">tondi</string>
     <string name="style_gaps_in">spazio interno</string>
     <string name="style_gaps_out">spazio esterno</string>
     <string name="style_border_width">bordo</string>
     <string name="style_opacity">opacità</string>
     <string name="style_frosted_glass">smerigliato</string>
-    <string name="style_on">sì</string>
-    <string name="style_off">no</string>
     <string name="style_status_bar">barra di stato</string>
     <string name="style_bars_background">sfondo</string>
     <string name="style_font">carattere</string>
@@ -101,13 +95,16 @@
     <string name="style_download_themes">scarica i temi</string>
 
     <string name="style_add_image">+ immagine</string>
-    <string name="style_wallpaper_active">✓ lo sfondo android e i colori di sistema seguono il tema (i colori di sistema si aggiornano dopo che lo schermo si spegne)</string>
     <string name="style_wallpaper_use">usa come sfondo android + colori di sistema</string>
     <string name="style_remove_background_title">rimuovere lo sfondo?</string>
 
     <string name="style_terminal_hint">terminali aperti da adesso in poi · altri caratteri con pacman, come ttf-cascadia-code</string>
     <string name="style_keyboard_suggestions">parole suggerite</string>
     <string name="style_keyboard_suggestions_hint">suggerimenti, digitazione gestuale e dettatura; il testo arriva al terminale una parola alla volta · dalla prossima apertura della tastiera</string>
+    <string name="style_keyboard_button">pulsante tastiera</string>
+    <string name="style_keyboard_button_hint">il ⌨ nell’angolo dei terminali e delle app Linux · senza, tocca la riga del cursore per aprire la tastiera</string>
+    <string name="style_terminal_opens_in">si apre in</string>
+    <string name="style_terminal_built_in_hint">omaterminal: il terminale di Omalauncher, con la tastiera del telefono come in ogni app · terminali aperti da adesso in poi</string>
     <plurals name="style_terminal_size">
         <item quantity="one">%1$s pt · %2$d colonna in verticale</item>
         <item quantity="many">%1$s pt · %2$d colonne in verticale</item>
@@ -137,22 +134,44 @@
     <string name="gestures_title">gesti</string>
     <string name="gestures_swipe_up">scorri verso l’alto</string>
     <string name="gestures_swipe_down">scorri verso il basso</string>
+    <string name="gestures_double_tap">doppio tocco</string>
+    <string name="gestures_lock">blocca schermo</string>
     <string name="gestures_nothing">niente</string>
     <string name="gestures_has_errors">%1$s (ha errori)</string>
     <string name="gestures_missing">%1$s (manca)</string>
     <string name="gestures_edit">modifica</string>
+    <string name="gestures_lock_on">il blocco schermo è attivo</string>
+    <string name="gestures_lock_off">il blocco schermo è disattivato</string>
+    <string name="gestures_lock_why">android permette a un launcher di bloccare lo schermo solo con un servizio di accessibilità. quello di omalauncher permette anche agli agenti in linux di usare lo schermo. attivalo nell’elenco che si apre</string>
     <string name="gestures_hint">i pannelli sono file owl, elenco app compreso: modificali come i widget, o creane uno con il tuo agente dal menu della home. se lo scorrimento verso l’alto non apre niente, un tocco sulla barra apre comunque l’elenco app</string>
     <string name="gestures_stock_drawer">l’elenco app originale</string>
     <string name="gestures_drawer_shows">l’elenco app mostra: %1$s</string>
     <string name="gestures_swipe_down_nothing">scorrere verso il basso non apre niente</string>
+    <string name="gestures_double_tap_nothing">il doppio tocco non fa nulla</string>
     <string name="gestures_until_fixed">%1$s finché non viene corretto: %2$s</string>
     <string name="gestures_keybar_until_fixed">la barra dei tasti del terminale resta quella originale finché non viene corretta: %1$s</string>
     <string name="gestures_strip_until_fixed">la barra app recenti resta quella originale finché non viene corretta: %1$s</string>
 
-    <string name="agents_title">agenti di programmazione</string>
-    <string name="agents_intro">Installati come fa Omarchy, quasi tutti con mise. Gli accessi si aprono nel browser; incolla le chiavi con gli appunti della tastiera.</string>
-    <string name="agents_open">apri</string>
-    <string name="agents_remove">rimuovi</string>
-    <string name="agents_still_running">%1$s è ancora in esecuzione: chiudilo e poi riprova a rimuoverlo</string>
-    <string name="agents_install">installa</string>
+    <string name="style_parallax">parallasse sfondo</string>
+    <string name="gestures_store">altri pannelli nello store</string>
+    <string name="style_app_animation">animazione apertura app</string>
+    <string name="gestures_share">condividi</string>
+    <string name="gestures_app_drawer">elenco app</string>
+    <string name="style_terminal_splash">animazione di avvio</string>
+    <string name="style_page_turn">cambio pagina</string>
+    <string name="style_page_turn_flat">piatto</string>
+    <string name="style_page_turn_curl">curvo</string>
+    <string name="style_screens_frame">cornice</string>
+    <string name="style_screens_wrap">schermo intero</string>
+    <string name="style_screens_inset">con margine</string>
+    <string name="style_wallpaper_animated">animato</string>
+    <string name="style_wallpaper">sfondo</string>
+    <string name="style_wallpaper_lock">schermata di blocco</string>
+    <string name="style_wallpaper_like_home">come la home</string>
+    <string name="style_wallpaper_image">immagine</string>
+    <string name="style_wallpaper_lock_use">mostra nella schermata di blocco</string>
+    <string name="style_launcher_icons">icone del launcher</string>
+    <string name="style_icons_smooth">lisce</string>
+    <string name="style_icons_pixel">pixel</string>
+    <string name="style_wallpaper_store">altri nello store</string>
 </resources>

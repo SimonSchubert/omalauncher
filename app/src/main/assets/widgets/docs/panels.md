@@ -4,15 +4,22 @@ Part of the widget docs: README.md, one folder up, comes first, and paths here a
 
 A panel is a file of its own that a swipe on home opens: swiping up opens the app drawer, above the prompt bar;
 swiping down brings one from the top. The app drawer is a panel too, `drawer.owl`: edit it to change the drawer, or
-read it to see how a whole drawer is put together. The launcher ships one more, `controls.owl`, for swiping down: the
+read it to see how a whole drawer is put together. The launcher ships one more, `controls.owl`, for swiping down (off until it's picked): the
 phone's switches, the volume, what's playing, the next alarm and the notifications. Which panel each swipe opens
 is picked in settings › gestures, or in style.toml as the panel's file name (see `defaults.toml`):
 
 ```toml
 [gestures]
 swipe-up = "my-drawer.owl"     # drawer.owl by default; "none" leaves the swipe to tapping the bar
-swipe-down = "controls.owl"    # "none" nothing
+swipe-down = "controls.owl"    # "none" by default: nothing until one is picked
+double-tap = "voice.owl"       # "none" by default; "lock" locks the screen (GitHub and F-Droid builds)
 ```
+
+The store has a section of panels too (settings › gestures › more panels in the store): installing one asks which
+gesture opens it. A store panel is `market-panel-<author>-<name>.owl`; docs/sharing.md says how to submit one.
+An app drawer goes in the store with `category: "drawer"` in its `meta`.
+
+A double tap counts where no tile takes the taps: empty space, or a face whose touch handlers don't take them.
 
 The drawer is the panel picked for swiping up, else `drawer.owl`, else `.stock-drawer.owl`: the drawer as this
 launcher ships it, which it keeps that way. So a drawer that's removed or stops compiling never locks anyone out of
@@ -25,9 +32,26 @@ through, to 1, solid; without one 0.97, so home barely shows (owl 13). `drawer.o
 a panel's outer node without a `background` of its own, or it covers home whatever `opacity` is; a background on the
 boxes inside it is fine.
 
-Opening the drawer brings up the keyboard, so search is ready. For a drawer that's more for scrolling, `keyboard: false`
+Opening the drawer brings up the keyboard, so search is ready; scrolling its list puts the keyboard away, and a tap on
+the bar brings it back. For a drawer that's more for scrolling, `keyboard: false`
 (owl 15) leaves it down: tap the prompt bar to search, and a hardware keyboard types into it as before. It's `true` or
 `false` in the file, not an expression; a panel from the top has no bar, so there it changes nothing.
+
+The prompt bar follows the theme. A panel with a look of its own can dress it to match while it's open, with `bar` (owl 35):
+
+```owl
+panel "pastel" {
+  meta { owl: 35 }
+  let pixels = "https://raw.githubusercontent.com/google/fonts/main/ofl/jersey10/Jersey10-Regular.ttf"
+  bar: {background: #dccfe6, color: #35265e, muted: #5c4c84, accent: #5b4fc0, border: #4a3a72, bevel: [#ffffff, #9484b4], radius: 0, font: pixels, fontSize: 19}
+  Text { text: query; font: pixels }
+}
+```
+
+`color` is what's typed and the microphone, `muted` the hint, `accent` the agent's name, the cursor and what Enter does. `border` is
+its outline (`borderWidth` in dp, 1 unless given), `bevel` two colors for a raised edge inside it, the top and left one first (the
+other way round looks sunken), `radius` its corners in dp, `font` and `fontSize` as on a Text. What's left out stays the theme's. On
+home's pages, and while another panel is open, the bar keeps the theme's look.
 
 A panel that animates with `time` can say how many frames a second it needs with `fps:`, as a widget does (owl 19,
 see docs/declarations.md).
@@ -65,5 +89,5 @@ panel opened by swiping up has the bar: in one from the top, `query` stays "" an
 Shift+Tab go to `onKey` with `value` set to `up`, `down`, `tab` or `shift-tab`, so a panel can move its own
 highlight (drawer.owl keeps a `pick`). Up and Down come only while what's typed is one line; in more, they move
 between its lines. Without `onKey`, the keys stay with the bar and do what they do in any text field. `open(...)` and `appAction(...)` leave the
-panel as opening an app from the drawer does, and `close()` slides it away. Besides `enter` and
-`opacity`, a panel has no properties, title or icon; like an app's, its nodes are the screen's. Give a long list `lazy: true`.
+panel as opening an app from the drawer does, and `close()` slides it away. Besides `enter`, `opacity`, `keyboard`, `bar` and
+`fps`, a panel has no properties, title or icon; like an app's, its nodes are the screen's. Give a long list `lazy: true`.

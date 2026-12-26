@@ -9,7 +9,6 @@
     <string name="style_system_bars">системные панели</string>
     <string name="style_launcher_widgets">лаунчер и виджеты</string>
     <string name="style_theme">тема</string>
-    <string name="style_background">фон</string>
     <string name="style_terminal">терминал</string>
 
     <string name="style_icons">значки</string>
@@ -37,16 +36,11 @@
     <string name="style_unfolded_pages">страницы</string>
     <string name="style_unfolded_columns">столбцы основного экрана</string>
     <string name="style_corners">углы</string>
-    <string name="style_corners_edge">прямые</string>
-    <string name="style_corners_soft">мягкие</string>
-    <string name="style_corners_round">скруглённые</string>
     <string name="style_gaps_in">отступы внутри</string>
     <string name="style_gaps_out">отступы снаружи</string>
     <string name="style_border_width">толщина рамки</string>
-    <string name="style_opacity">плотность</string>
+    <string name="style_opacity">непрозрачность</string>
     <string name="style_frosted_glass">матовое стекло</string>
-    <string name="style_on">вкл</string>
-    <string name="style_off">выкл</string>
     <string name="style_status_bar">строка состояния</string>
     <string name="style_bars_background">фон</string>
     <string name="style_font">шрифт</string>
@@ -101,13 +95,16 @@
     <string name="style_download_themes">скачать темы</string>
 
     <string name="style_add_image">+ изображение</string>
-    <string name="style_wallpaper_active">✓ обои android и системные цвета подстраиваются под тему (системные цвета обновятся, когда экран выключится)</string>
     <string name="style_wallpaper_use">установить как обои android + системные цвета</string>
     <string name="style_remove_background_title">удалить фон?</string>
 
     <string name="style_terminal_hint">для терминалов, открытых после этого · другие шрифты через pacman, например ttf-cascadia-code</string>
     <string name="style_keyboard_suggestions">подсказки клавиатуры</string>
     <string name="style_keyboard_suggestions_hint">подсказки, непрерывный ввод и диктовка; текст попадает в терминал по одному слову · со следующего открытия клавиатуры</string>
+    <string name="style_keyboard_button">кнопка клавиатуры</string>
+    <string name="style_keyboard_button_hint">⌨ в углу терминалов и приложений Linux · без неё клавиатуру открывает касание строки с курсором</string>
+    <string name="style_terminal_opens_in">открывать в</string>
+    <string name="style_terminal_built_in_hint">omaterminal: собственный терминал Omalauncher, с клавиатурой телефона, как в любом приложении · для терминалов, открытых после этого</string>
     <plurals name="style_terminal_size">
         <item quantity="one">%1$s пт · %2$d столбец в книжной ориентации</item>
         <item quantity="few">%1$s пт · %2$d столбца в книжной ориентации</item>
@@ -139,22 +136,44 @@
     <string name="gestures_title">жесты</string>
     <string name="gestures_swipe_up">свайп вверх</string>
     <string name="gestures_swipe_down">свайп вниз</string>
+    <string name="gestures_double_tap">двойное касание</string>
+    <string name="gestures_lock">заблокировать экран</string>
     <string name="gestures_nothing">ничего</string>
     <string name="gestures_has_errors">%1$s (с ошибками)</string>
     <string name="gestures_missing">%1$s (нет файла)</string>
     <string name="gestures_edit">изменить</string>
+    <string name="gestures_lock_on">блокировка экрана включена</string>
+    <string name="gestures_lock_off">блокировка экрана выключена</string>
+    <string name="gestures_lock_why">android разрешает лаунчеру блокировать экран только через службу специальных возможностей. служба omalauncher также позволяет агентам в linux пользоваться экраном. включите её в открывшемся списке</string>
     <string name="gestures_hint">панели — это owl-файлы, и список приложений тоже: меняйте их как виджеты или создайте новую через агента в меню главного экрана. если на свайп вверх ничего не назначено, нажатие на строку ввода всё равно открывает список приложений</string>
     <string name="gestures_stock_drawer">стандартный список приложений</string>
     <string name="gestures_drawer_shows">список приложений → %1$s</string>
     <string name="gestures_swipe_down_nothing">свайп вниз ничего не открывает</string>
+    <string name="gestures_double_tap_nothing">двойное касание ничего не делает</string>
     <string name="gestures_until_fixed">%1$s, пока ошибка не исправлена: %2$s</string>
     <string name="gestures_keybar_until_fixed">панель клавиш терминала будет стандартной, пока ошибка не исправлена: %1$s</string>
     <string name="gestures_strip_until_fixed">панель приложений будет стандартной, пока ошибка не исправлена: %1$s</string>
 
-    <string name="agents_title">ИИ-агенты</string>
-    <string name="agents_intro">Устанавливаются как в Omarchy, большинство через mise. Вход открывается в браузере; ключи вставляйте из буфера обмена клавиатуры.</string>
-    <string name="agents_open">открыть</string>
-    <string name="agents_remove">удалить</string>
-    <string name="agents_still_running">%1$s ещё работает: закройте его и попробуйте удалить снова</string>
-    <string name="agents_install">установить</string>
+    <string name="style_parallax">параллакс обоев</string>
+    <string name="gestures_store">больше панелей в магазине</string>
+    <string name="style_app_animation">анимация открытия приложений</string>
+    <string name="gestures_share">поделиться</string>
+    <string name="gestures_app_drawer">список приложений</string>
+    <string name="style_terminal_splash">анимация запуска</string>
+    <string name="style_page_turn">перелистывание</string>
+    <string name="style_page_turn_flat">обычное</string>
+    <string name="style_page_turn_curl">изгиб</string>
+    <string name="style_screens_frame">рамка</string>
+    <string name="style_screens_wrap">весь экран</string>
+    <string name="style_screens_inset">с отступом</string>
+    <string name="style_wallpaper_animated">анимация</string>
+    <string name="style_wallpaper">обои</string>
+    <string name="style_wallpaper_lock">экран блокировки</string>
+    <string name="style_wallpaper_like_home">как на главном</string>
+    <string name="style_wallpaper_image">изображение</string>
+    <string name="style_wallpaper_lock_use">показать на экране блокировки</string>
+    <string name="style_launcher_icons">значки лаунчера</string>
+    <string name="style_icons_smooth">гладкие</string>
+    <string name="style_icons_pixel">пиксельные</string>
+    <string name="style_wallpaper_store">больше в магазине</string>
 </resources>

@@ -1,0 +1,37 @@
+Omalauncher er en tastaturvennlig startskjerm som gir Android utseendet til Omarchy og kan kjøre et komplett Arch Linux ARM-system ved siden av appene på telefonen.
+
+TEMAER
+Velg mellom 23 Omarchy-temaer: Tokyo Night, Catppuccin, Gruvbox, Nord, Rose Pine, Kanagawa, Everforest og flere. Hvert tema farger hele launcheren og har sine egne bakgrunner, som du også kan bruke som levende bakgrunn.
+
+STARTSKJERM, WIDGETER OG FACES
+• Sider med widgeter og festede apper i et rutenett
+• Innebygde widgeter for datoen, været og systemet ditt
+• Faces: en hel side tegnet i ett stykke, som en mangaside, en terminal eller en Bauhaus-plakat
+• En butikk med widgeter, faces, små apper og spill, skrevet i et lite åpent språk du kan redigere selv
+• En appskuff med søk i alle Android-appene dine
+
+ARCH LINUX (VALGFRITT)
+Launcheren fungerer uten. Hvis du vil ha det, laster Omalauncher ned Arch Linux ARM og kjører det med proot, uten root.
+• Linux-apper åpnes i egne vinduer, hvert med sitt eget kort blant de nylige appene
+• Omalauncher er Wayland-compositoren, så grafiske apper som foot virker
+• Søk etter og installer pakker fra Arch Linux ARM og AUR
+• Terminalwidgeter som kjører kommandoer på startskjermen din
+• Filer, en filbehandler for hjemmemappen i Linux og telefonmappene du velger: kopier, flytt, gi nytt navn, slett, åpne og del filer
+• Temaet ditt brukes også i Linux-apper
+
+KODEAGENTER
+Når Linux er installert, sender ledetekstlinjen nederst på startskjermen en ledetekst til en kodeagent som Claude Code, Codex, Copilot, Grok eller opencode, som åpnes i en terminal. En agent kan også lage en widget til deg.
+
+STEMME
+Trykk på stemmeknappen og snakk med kodeagenten din. Den svarer høyt, viser hva den gjør, og spør før den kjører en kommando eller endrer en fil. Vil du heller skrive? Bytt til å skrive, og les svarene. Talen gjenkjennes av Android eller, hvis du laster den ned, av en modell på telefonen, så bare teksten når Linux.
+
+HURTIGTASTER
+Med et fysisk tastatur: Super+T åpner en terminal, Super+D appskuffen, Super+1 til 9 bytter side, og Super+W lukker et vindu.
+
+SPRÅK
+English, Bahasa Indonesia, Español, Português, Deutsch, 简体中文, 繁體中文, Русский, 日本語, Українська, Français, Türkçe, Italiano, Tiếng Việt, العربية, فارسی, 한국어, Čeština, Magyar, Nederlands, Polski, Română, Svenska, Ελληνικά, Dansk, Suomi, Norsk, Slovenčina og ไทย.
+
+PERSONVERN
+Ingen konto, ingen reklame, ingen sporing. Omalauncher kobler seg bare til internett for å laste ned temaer, widgeter, vær og, hvis du velger det, Linux og pakkene der.
+
+Omalauncher er et uavhengig prosjekt og har ingen tilknytning til Omarchy eller Arch Linux.

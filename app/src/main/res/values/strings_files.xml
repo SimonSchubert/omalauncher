@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Files (ui/FilesScreen.kt, FilesChrome.kt, FileDialogs.kt), the editor (ui/EditorScreen.kt) and the prompt bar
      with its speech input (ui/PromptBar.kt, ui/Speech.kt). -->
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <!-- A file operation failed without saying why. -->
     <string name="files_failed">failed</string>
     <!-- %1$s is a file name. -->
@@ -13,7 +13,7 @@
     <!-- %1$s is a file name, %2$s why it can't be opened. -->
     <string name="files_cant_open">can\'t open %1$s: %2$s</string>
     <!-- The title while files are selected. -->
-    <string name="files_selected">%1$d selected</string>
+    <string name="files_selected" tools:ignore="PluralsCandidate">%1$d selected</string>
     <string name="files_filter_hint">filter this folder</string>
     <!-- The home folder, /root: the title there and a quick jump. -->
     <string name="files_home">home</string>
@@ -59,7 +59,6 @@
     <string name="files_edit">edit</string>
     <string name="files_open_with">open with…</string>
     <string name="files_share">share</string>
-    <string name="files_cancel">cancel</string>
     <string name="files_move_here">move here</string>
     <string name="files_paste_here">paste here</string>
 
@@ -113,13 +112,9 @@
     <!-- The leading spaces line it up with the agents above it. -->
     <string name="prompt_manage_agents">"  manage agents…"</string>
 
-    <!-- Speech input errors, in the prompt bar and to widgets. -->
-    <string name="prompt_speech_no_recognizer">no speech recognizer on this phone</string>
-    <string name="prompt_speech_refused">the phone\'s speech recognizer doesn\'t let other apps use it</string>
-    <!-- %1$d is the recognizer's error code. -->
-    <string name="prompt_speech_failed">speech recognition failed (%1$d)</string>
-    <string name="prompt_speech_language">speech isn\'t available in this language</string>
-    <string name="prompt_speech_not_downloaded">speech for this language isn\'t downloaded on this phone</string>
-    <string name="prompt_speech_mic_permission">microphone permission needed</string>
-    <string name="prompt_speech_network">speech recognition needs a network connection</string>
+    <!-- Asked when saving; %1$s is a file name. Another program, such as an agent, changed the file. -->
+    <string name="editor_changed">%1$s has changed</string>
+    <string name="editor_changed_message">Something else changed this file after you opened it. Overwriting it loses those changes, reloading it drops yours.</string>
+    <string name="editor_overwrite">overwrite</string>
+    <string name="editor_reload">reload</string>
 </resources>

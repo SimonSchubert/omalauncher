@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="activity_voice">Giọng nói</string>
+    <string name="files_cancel">hủy</string>
+    <!-- Speech input errors, in the prompt bar and to widgets. -->
+    <string name="prompt_speech_no_recognizer">điện thoại không có trình nhận dạng giọng nói</string>
+    <string name="prompt_speech_refused">trình nhận dạng giọng nói của điện thoại không cho ứng dụng khác sử dụng</string>
+    <string name="prompt_speech_failed">lỗi nhận dạng giọng nói (%1$d)</string>
+    <string name="prompt_speech_language">không hỗ trợ giọng nói cho ngôn ngữ này</string>
+    <string name="prompt_speech_not_downloaded">chưa tải xuống gói giọng nói cho ngôn ngữ này trên điện thoại</string>
+    <string name="prompt_speech_mic_permission">cần quyền dùng micrô</string>
+    <string name="prompt_speech_network">nhận dạng giọng nói cần kết nối mạng</string>
+    <string name="home_retry">thử lại</string>
+    <!-- Screen reader labels of a list's refresh button. -->
+    <string name="home_refresh">làm mới</string>
+    <string name="home_refreshing">đang làm mới</string>
+    <!-- Above the last lines of a Linux job that failed. -->
+    <string name="home_job_failed">lỗi:</string>
+    <!-- Under the last lines of a Linux job: opens all of it, closes it again, copies it. -->
+    <string name="home_job_whole_log">toàn bộ nhật ký</string>
+    <string name="home_job_less">thu gọn</string>
+    <string name="home_job_copy">sao chép</string>
+    <!-- A message from the developer, shown once over home. -->
+    <string name="home_news_close">đóng</string>
+    <string name="home_clear_text">xóa</string>
+    <string name="home_back_to_voice">quay lại giọng nói</string>
+    <string name="permissions_mic">micrô</string>
+    <string name="style_corners_edge">vuông</string>
+    <string name="style_corners_soft">bo nhẹ</string>
+    <string name="style_corners_round">bo tròn</string>
+    <string name="style_on">bật</string>
+    <string name="style_off">tắt</string>
+    <string name="gestures_lock_allow">bật</string>
+    <string name="gestures_lock_settings">cài đặt</string>
+    <string name="gestures_lock_restricted">nếu android báo đây là chế độ cài đặt bị hạn chế: thông tin ứng dụng › ⋮ › cho phép chế độ cài đặt bị hạn chế, rồi bật nó</string>
+    <string name="agents_still_running">%1$s vẫn đang chạy: đóng nó rồi gỡ lại</string>
+    <string name="agents_install">cài đặt</string>
+    <string name="activity_settings">Cài đặt</string>
+    <!-- The phone folders Linux reaches (PhoneFoldersRow, on top of this screen); Files is the app's name. -->
+    <string name="permissions_folders_title">thư mục điện thoại</string>
+    <string name="permissions_folders_about">thư mục ảnh, tệp tải xuống và tài liệu cho linux: trong Tệp, và cho tác nhân và script qua omalauncher</string>
+    <!-- After permissions_folders_about, on Android 11 and newer; %1$s: where Linux sees the phone's storage, /sdcard. -->
+    <string name="permissions_folders_sdcard">những gì linux lưu trong %1$s/Download hoặc %1$s/Documents thì ứng dụng khác cũng thấy</string>
+    <string name="permissions_folders_add">thêm thư mục</string>
+    <string name="permissions_folders_remove">gỡ</string>
+    <string name="permissions_folders_cant_keep">android không cho launcher giữ thư mục đó</string>
+    <string name="permissions_folders_no_picker">điện thoại này không có trình chọn thư mục</string>
+    <string name="permissions_restricted_settings">chạm ⋮ › cho phép chế độ cài đặt bị hạn chế, rồi thử lại</string>
+    <!-- Settings › coding agents (ui/AgentsScreen.kt). -->
+    <string name="agents_title">tác nhân lập trình</string>
+    <string name="agents_intro">Được cài đặt theo cách của Omarchy, phần lớn bằng mise. Đăng nhập mở trong trình duyệt; dán khóa bằng bảng nhớ tạm của bàn phím.</string>
+    <string name="agents_open">mở</string>
+    <string name="agents_remove">gỡ</string>
+    <string name="activity_terminal">Terminal</string>
+    <string name="permissions_title">quyền</string>
+    <string name="permissions_on">bật · %1$s</string>
+    <string name="permissions_off">tắt · %1$s</string>
+    <string name="permissions_location">vị trí</string>
+    <string name="permissions_calendar">lịch</string>
+    <string name="permissions_notifications">thông báo</string>
+</resources>

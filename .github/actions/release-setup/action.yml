@@ -1,0 +1,63 @@
+name: release setup
+description: JDK, the native libraries built fresh, and the signing key, for a release build
+
+inputs:
+  keystore-base64:
+    required: true
+  keystore-password:
+    required: true
+  key-alias:
+    required: true
+  key-password:
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-java@v6
+      with:
+        distribution: temurin
+        java-version: 25
+
+    - uses: gradle/actions/setup-gradle@v6
+
+    - name: Fetch proot
+      shell: bash
+      run: |
+        sudo apt-get update -q && sudo apt-get install -yq libarchive-tools
+        ndk=$(sed -n 's/^NDK_VERSION=//p' "scripts/fetch-proot.sh")
+        [ -d "$ANDROID_HOME/ndk/$ndk" ] || yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;$ndk" >/dev/null
+        "scripts/fetch-proot.sh"
+
+    # libghostty-vt, omaterminal's engine: in the APK and in the tests, as in CI. Built fresh, without CI's cache.
+    - name: Build libghostty-vt
+      shell: bash
+      run: scripts/fetch-ghostty-vt.sh
+
+    - name: Build sherpa-onnx
+      shell: bash
+      run: |
+        cmake=$(sed -n 's/^CMAKE_VERSION=//p' "scripts/fetch-sherpa.sh")
+        [ -d "$ANDROID_HOME/cmake/$cmake" ] || yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "cmake;$cmake" >/dev/null
+        JAVA_HOME=$JAVA_HOME_17_X64 "scripts/fetch-sherpa.sh"
+
+    # The upload key, so the APK has the fingerprint assetlinks.json already lists.
+    - name: Write the signing key
+      shell: bash
+      env:
+        KEYSTORE_BASE64: ${{ inputs.keystore-base64 }}
+        KEYSTORE_PASSWORD: ${{ inputs.keystore-password }}
+        KEY_ALIAS: ${{ inputs.key-alias }}
+        KEY_PASSWORD: ${{ inputs.key-password }}
+      run: |
+        if [ -z "$KEYSTORE_BASE64" ]; then
+          echo "The KEYSTORE_* secrets aren't set; the APK would be debug-signed" >&2
+          exit 1
+        fi
+        echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/upload.jks"
+        cat > keystore.properties <<EOF
+        storeFile=$RUNNER_TEMP/upload.jks
+        storePassword=$KEYSTORE_PASSWORD
+        keyAlias=$KEY_ALIAS
+        keyPassword=$KEY_PASSWORD
+        EOF

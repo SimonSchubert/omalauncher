@@ -25,7 +25,7 @@
     <string name="store_pick_strip">scegli una barra app recenti per vedere cosa installa ed esegue</string>
 
     <string name="store_search">cerca tra %1$d %2$s</string>
-    <string name="store_tab_all">tutti</string>
+    <string name="store_tab_all">tutto</string>
     <string name="store_tab_new">novità</string>
     <string name="store_tab_installed">installati</string>
     <string name="store_category_other">altro</string>
@@ -59,6 +59,13 @@
     <string name="store_badge_new">nuovo</string>
 
     <string name="store_needs_newer_detail">richiede un launcher più recente (owl %1$d); aggiorna il launcher per l’installazione</string>
+    <string name="store_ai_rating">valutazione IA</string>
+    <string name="store_ai_rating_how">Non sono recensioni di persone. Ogni modello di IA qui sotto lo ha visto accanto ad altri dello store molte volte e ogni volta ha scelto quale sembra più curato e quale preferiresti continuare a usare. Queste scelte ordinano tutto lo store, e le stelle sono la media dei loro voti.</string>
+    <string name="store_ai_rating_close">chiudi</string>
+    <string name="store_ai_rating_by">ordinato da</string>
+    <string name="store_rating_claude">Claude</string>
+    <string name="store_rating_grok">Grok</string>
+    <string name="store_ai_stars">valutazione IA: %1$s stelle su 5</string>
     <string name="store_may_have_changes">potrebbe contenere le tue modifiche, e l’aggiornamento le sostituisce</string>
     <string name="store_you_changed">hai fatto delle modifiche, e l’aggiornamento le sostituisce</string>
     <string name="store_update_anyway">aggiorna comunque %1$s → %2$s</string>
@@ -107,8 +114,8 @@
     <string name="store_shared_not_widget">Questo link non contiene un widget: %1$s.</string>
     <string name="store_shared_unnamed_app">un’app</string>
     <string name="store_shared_unnamed_widget">un widget</string>
-    <string name="store_shared_info">in condivisione%1$s · %2$.1f KB</string>
-    <string name="store_shared_warning">Aggiungi solo se ti fidi di chi te l’ha mandato. Esegue i comandi qui sotto in Arch come te, con i tuoi file e la rete.</string>
+    <string name="store_shared_info">in condivisione con te%1$s · %2$.1f KB</string>
+    <string name="store_shared_warning">Aggiungi solo se ti fidi di chi te l’ha mandato. Esegue i comandi qui sotto in Arch a tuo nome, con accesso ai tuoi file e alla rete.</string>
     <string name="store_shared_needs_newer">richiede un launcher più recente (owl %1$d); aggiorna il launcher prima di aggiungere</string>
     <string name="store_shared_replace">sostituisci la versione di %1$s condivisa prima</string>
     <string name="store_add_to_drawer">aggiungi all’elenco app</string>
@@ -125,12 +132,24 @@
     <string name="store_uploading">caricamento…</string>
     <string name="store_share_get_code">crea codice QR</string>
     <string name="store_something_wrong">qualcosa è andato storto</string>
-    <string name="store_share_uploads">caricamento pubblico su %1$s per %2$d giorni</string>
-    <string name="store_share_send_link">Oppure manda il link: è permanente, contiene tutto il widget.</string>
+    <plurals name="store_share_uploads">
+        <item quantity="one">caricamento pubblico su %1$s per %2$d giorno</item>
+        <item quantity="many">caricamento pubblico su %1$s per %2$d giorni</item>
+        <item quantity="other">caricamento pubblico su %1$s per %2$d giorni</item>
+    </plurals>
+    <string name="store_share_send_link">Oppure manda il link: è permanente, contiene tutto il file.</string>
     <string name="store_share_too_big_link">Troppo grande per un link: condividilo con il codice QR.</string>
-    <string name="store_share_pasted_permanent">Rimanda a %1$s, sparisce tra %2$d giorni. Il link qui sotto è permanente.</string>
-    <string name="store_share_pasted">Rimanda a %1$s, sparisce tra %2$d giorni.</string>
-    <string name="store_share_permanent">Permanente: tutto il widget è nell’immagine.</string>
+    <plurals name="store_share_pasted_permanent">
+        <item quantity="one">Rimanda a %1$s, sparisce tra %2$d giorno. Il link qui sotto è permanente.</item>
+        <item quantity="many">Rimanda a %1$s, sparisce tra %2$d giorni. Il link qui sotto è permanente.</item>
+        <item quantity="other">Rimanda a %1$s, sparisce tra %2$d giorni. Il link qui sotto è permanente.</item>
+    </plurals>
+    <plurals name="store_share_pasted">
+        <item quantity="one">Rimanda a %1$s, sparisce tra %2$d giorno.</item>
+        <item quantity="many">Rimanda a %1$s, sparisce tra %2$d giorni.</item>
+        <item quantity="other">Rimanda a %1$s, sparisce tra %2$d giorni.</item>
+    </plurals>
+    <string name="store_share_permanent">Permanente: tutto il file è nell’immagine.</string>
     <string name="store_share_code">condividi codice QR</string>
     <string name="store_share_link">condividi link</string>
     <string name="store_copied">copiato</string>
@@ -153,8 +172,16 @@
     <string name="store_add">aggiungi</string>
 
     <string name="store_theme_title">temi della community</string>
-    <string name="store_theme_search">cerca tra %1$d temi</string>
-    <string name="store_theme_header">creati dalla community, elencati su omarchy.org/themes · installati da GitHub</string>
+    <plurals name="store_theme_search">
+        <item quantity="one">cerca in %1$d tema</item>
+        <item quantity="many">cerca tra %1$d temi</item>
+        <item quantity="other">cerca tra %1$d temi</item>
+    </plurals>
+    <string name="store_theme_header">creati dalla community, elencati su themes.omarchy.org · installati da GitHub</string>
+    <string name="store_theme_sort">ordina</string>
+    <string name="store_theme_sort_listed">ordine del sito</string>
+    <string name="store_theme_sort_newest">più recenti</string>
+    <string name="store_theme_sort_rating">valutazione</string>
     <string name="store_theme_in_use">✓ in uso</string>
     <string name="store_theme_light">chiaro</string>
     <string name="store_theme_dark">scuro</string>
@@ -169,10 +196,32 @@
     <string name="store_theme_install_message_replaces">Da %1$s. Linux riceve i suoi colori e sfondi, non i suoi script né le configurazioni del terminale.\n\nSostituisce il tuo tema %2$s.</string>
     <string name="store_theme_install_message_over">Da %1$s. Linux riceve i suoi colori e sfondi, non i suoi script né le configurazioni del terminale.\n\nPrende il posto del tema %2$s di Omarchy; se lo rimuovi, torna quello.</string>
     <string name="store_theme_installing">installazione di %1$s… %2$d MB</string>
-    <string name="store_theme_catalog_failed">impossibile caricare omarchy.org/themes: %1$s</string>
+    <string name="store_theme_catalog_failed">impossibile caricare themes.omarchy.org: %1$s</string>
     <string name="store_theme_page_changed">la pagina è cambiata e non si riesce a leggere</string>
     <string name="store_theme_not_github">non è un repo GitHub: %1$s</string>
     <string name="store_theme_not_on_github">%1$s non è su GitHub</string>
     <string name="store_theme_no_colors">non ha colors.toml né alacritty.toml</string>
     <string name="store_theme_cant_move">impossibile spostare il tema al suo posto</string>
+    <string name="store_panels_title">store dei pannelli</string>
+    <string name="store_panel_gesture_title">apri %1$s con</string>
+    <string name="store_panel_instead">al posto di %1$s</string>
+    <string name="store_panel_not_now">non ora</string>
+    <string name="store_panel_on">✓ si apre con: %1$s</string>
+    <string name="store_panel_pick">scegli un gesto</string>
+    <string name="store_kind_wallpapers">sfondi animati</string>
+    <string name="store_kind_wallpaper">sfondo animato</string>
+    <string name="store_pick_wallpaper">scegli uno sfondo animato per vedere cosa legge</string>
+    <string name="store_wallpapers_title">store degli sfondi</string>
+    <string name="store_chip_wallpapers">sfondi</string>
+    <string name="store_wallpaper_place_title">mostra %1$s su</string>
+    <string name="store_wallpaper_both">schermata home + di blocco</string>
+    <string name="store_wallpaper_on">✓ visibile su: %1$s</string>
+    <string name="store_wallpaper_pick">scegli una schermata</string>
+    <string name="store_added_wallpaper">✓ nelle impostazioni dello sfondo</string>
+    <string name="store_goes_with">si abbina a</string>
+    <string name="store_install_both">installa entrambi</string>
+    <string name="store_install_all">installa tutti (%1$d)</string>
+    <string name="store_panel_will_open">si apre con: %1$s</string>
+    <string name="store_wallpaper_needs_android_13">qui potrebbe apparire come un solo colore: gli sfondi disegnati con uno shader richiedono Android 13</string>
+    <string name="store_chip_themes">temi</string>
 </resources>

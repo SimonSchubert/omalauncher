@@ -3,12 +3,13 @@ package dev.omalauncher.wayland
 import android.os.Handler
 import android.os.HandlerThread
 import android.view.Choreographer
+import android.view.Display
+import androidx.annotation.AnyThread
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.locks.ReentrantLock
 import kotlin.concurrent.withLock
 import kotlin.math.roundToInt
 
-/** A surface as placed in its window, in window pixels. [store] is null while it has no content. */
 data class Layer(
     val surface: Surface,
     val store: PixelStore?,
@@ -16,26 +17,19 @@ data class Layer(
     val y: Int,
     val width: Int,
     val height: Int,
-    /** Window pixels per logical pixel: the output scale, less when the window is shrunk to fit (see [fitScale]). */
     val scale: Float,
     val inPopup: Boolean,
 )
 
-/** Hit-test result: a surface and a point in its local logical coordinates. */
 data class SurfaceHit(
     val surface: Surface,
     val x: Float,
     val y: Float,
     val inPopup: Boolean = false,
-    /** Window pixels per logical pixel where the surface is drawn, to turn finger movement into the surface's units. */
     val scale: Float = 1f,
 )
 
-/**
- * How much a window of [w] x [h] window pixels is shrunk to show whole in a [viewW] x [viewH] view: 1 when it
- * fits. Apps are told the view's size, but some can't get that small (a minimum size wider than a phone, a big
- * dialog); they're drawn smaller instead of running off the screen.
- */
+/** Some Linux apps can't get as small as a phone screen: a minimum size wider than a phone, a big dialog. */
 internal fun fitScale(
     w: Int,
     h: Int,
@@ -43,34 +37,70 @@ internal fun fitScale(
     viewH: Int,
 ): Float = if (w <= 0 || h <= 0 || viewW <= 0 || viewH <= 0) 1f else minOf(1f, viewW.toFloat() / w, viewH.toFloat() / h)
 
-/**
- * Draws one Linux window (its surface tree and popups) into the Android
- * surface of its activity's SurfaceView. It runs on its own thread, paced by
- * vsync: each frame snapshots the scene under the server lock (no pixels
- * move under it), redraws only what changed, posts, and then tells the
- * clients the frame is done, so they draw at most once per display frame,
- * 60 times a second at most, and not at all while the window is hidden.
- */
+private fun whole(
+    rect: IntArray,
+    out: IntArray,
+): Int {
+    rect.copyInto(out, 0, 0, 4)
+    return 1
+}
+
+internal fun uncovered(
+    rect: IntArray,
+    left: Int,
+    top: Int,
+    right: Int,
+    bottom: Int,
+    out: IntArray,
+): Int {
+    val (l, t, r, b) = rect
+    val cl = maxOf(left, l)
+    val ct = maxOf(top, t)
+    val cr = minOf(right, r)
+    val cb = minOf(bottom, b)
+    if (cl >= cr || ct >= cb) return whole(rect, out)
+    var n = put(out, 0, l, t, r, ct)
+    n = put(out, n, l, ct, cl, cb)
+    n = put(out, n, cr, ct, r, cb)
+    return put(out, n, l, cb, r, b)
+}
+
+private fun put(
+    out: IntArray,
+    n: Int,
+    x0: Int,
+    y0: Int,
+    x1: Int,
+    y1: Int,
+): Int {
+    if (x0 >= x1 || y0 >= y1) return n
+    out[n * 4] = x0
+    out[n * 4 + 1] = y0
+    out[n * 4 + 2] = x1
+    out[n * 4 + 3] = y1
+    return n + 1
+}
+
 class WindowRenderer(
     private val server: WaylandServer,
     private val window: XdgToplevel,
-    /** Keeps the window's alpha, for a view that isn't opaque to show what's behind it; else it's filled with [background]. */
     private val translucent: Boolean = false,
+    private val display: () -> Display? = { null },
 ) {
-    private var lastFrame = 0L
+    private val pacer = FramePacer(LINUX_APP_FPS)
+    private var vsyncPeriod = 1_000_000_000L / 60
+    private var periodRead = Long.MIN_VALUE / 2
 
     private val thread = HandlerThread("wl-render").apply { start() }
     private val handler = Handler(thread.looper)
     private var choreographer: Choreographer? = null
     private val frameRequested = AtomicBoolean(false)
 
-    /** Guards [native]: a frame and the view's surface going away never overlap. */
     private val lock = ReentrantLock()
     private var native = 0L
     private var width = 0
     private var height = 0
 
-    /** Filled where no surface covers the window, as 0xAARRGGBB. */
     @Volatile
     var background = 0xFF1A1B26.toInt()
         set(value) {
@@ -80,7 +110,6 @@ class WindowRenderer(
             requestFrame()
         }
 
-    /** How much of the view, from its top, the window shows in (the rest is under the keyboard); 0 for all of it. */
     @Volatile
     var visibleHeight = 0
 
@@ -89,14 +118,15 @@ class WindowRenderer(
     @Volatile
     private var redrawAll = true
     private val dirty = IntArray(4)
+    private val fills = IntArray(16)
+
+    private var buffers = BufferDamage()
     private val callback = Choreographer.FrameCallback(::frame)
 
-    /** What's on screen, bottom to top; read by hit testing on the main thread. */
     @Volatile
     var scene: List<Layer> = emptyList()
         private set
 
-    /** Draws into [surface] of [w] x [h] pixels from now on (the view's surface was created or resized). */
     fun attach(
         surface: android.view.Surface,
         w: Int,
@@ -107,12 +137,13 @@ class WindowRenderer(
             native = Native.windowCreate(surface, w, h, translucent)
             width = w
             height = h
+            buffers = BufferDamage()
             redrawAll = true
         }
         requestFrame()
     }
 
-    /** Stops drawing; returns once no frame uses the view's surface any more, as SurfaceHolder requires. */
+    /** SurfaceHolder requires that no frame uses the surface once this returns. */
     fun detach() =
         lock.withLock {
             if (native != 0L) Native.windowRelease(native)
@@ -124,7 +155,7 @@ class WindowRenderer(
         thread.quitSafely()
     }
 
-    /** Draws a frame at the next vsync; cheap to call from any thread, as often as needed. */
+    @AnyThread
     fun requestFrame() {
         if (!frameRequested.compareAndSet(false, true)) return
         handler.post {
@@ -134,29 +165,28 @@ class WindowRenderer(
     }
 
     private fun frame(nanos: Long) {
-        // Too soon after the last: the next vsync, still requested, and the clients wait for it too.
-        if (nanos - lastFrame < MIN_INTERVAL) {
+        if (nanos - periodRead > 1_000_000_000L) {
+            periodRead = nanos
+            display()?.refreshRate?.takeIf { it >= 1f }?.let { vsyncPeriod = (1_000_000_000L / it).toLong() }
+        }
+        if (!pacer.draws(nanos, vsyncPeriod)) {
             choreographer?.postFrameCallback(callback)
             return
         }
-        lastFrame = nanos
         frameRequested.set(false)
         lock.withLock {
             if (native == 0L) return
             val layers = synchronized(server) { buildScene() }
-            // A failed lock leaves the damage it took undrawn: draw everything next time.
             redrawAll = collectDirty(layers) && !draw(layers)
             drawn = layers
             scene = layers
         }
-        // After posting: the clients' next frames are drawn against what's now on screen.
         synchronized(server) {
             val time = (nanos / 1_000_000).toInt()
             for (l in scene) l.surface.flushFrames(time)
         }
     }
 
-    /** Sets [dirty] to what needs drawing; false if nothing does. Every store's damage is taken either way. */
     private fun collectDirty(layers: List<Layer>): Boolean {
         var l = Int.MAX_VALUE
         var t = Int.MAX_VALUE
@@ -165,7 +195,6 @@ class WindowRenderer(
         for (layer in layers) {
             val store = layer.store ?: continue
             val d = synchronized(store) { store.takeDamage() } ?: continue
-            // Buffer pixels to window pixels; round outwards.
             val sx = layer.width.toFloat() / store.width
             val sy = layer.height.toFloat() / store.height
             l = minOf(l, layer.x + (d[0] * sx).toInt())
@@ -173,7 +202,6 @@ class WindowRenderer(
             r = maxOf(r, layer.x + kotlin.math.ceil(d[2] * sx).toInt())
             b = maxOf(b, layer.y + kotlin.math.ceil(d[3] * sy).toInt())
         }
-        // Anything moved, appeared or went away: redraw it all rather than track old positions.
         if (redrawAll || layers != drawn) {
             l = 0
             t = 0
@@ -188,18 +216,29 @@ class WindowRenderer(
     }
 
     private fun draw(layers: List<Layer>): Boolean {
-        if (!Native.windowBegin(native, dirty, background)) return false
+        val buffer = Native.windowBegin(native)
+        if (buffer == 0L) return false
+        buffers.repaint(buffer, Native.windowCanary(native), dirty, width, height)
+        var cleared = false
         for (layer in layers) {
             val store = layer.store ?: continue
             synchronized(store) {
-                if (store.ptr != 0L) Native.windowBlit(native, store.ptr, layer.x, layer.y, layer.width, layer.height, store.opaque)
+                val live = store.ptr != 0L
+                if (!cleared) {
+                    val covers = live && (store.opaque || Native.storeOpaque(store.ptr))
+                    val n = if (covers) uncovered(dirty, layer.x, layer.y, layer.x + layer.width, layer.y + layer.height, fills) else whole(dirty, fills)
+                    Native.windowClear(native, dirty, fills, n, background)
+                    cleared = true
+                }
+                if (live) Native.windowBlit(native, store.ptr, layer.x, layer.y, layer.width, layer.height, store.opaque)
             }
         }
+        if (!cleared) Native.windowClear(native, dirty, fills, whole(dirty, fills), background)
+        buffers.drawn(buffer, Native.windowCanary(native))
         Native.windowEnd(native)
         return true
     }
 
-    /** The window's surfaces bottom to top, then its popups; call with the server locked. */
     private fun buildScene(): List<Layer> {
         val g = window.xdg.effectiveGeometry
         val output = server.output.scale
@@ -224,8 +263,6 @@ class WindowRenderer(
         inPopup: Boolean,
     ) {
         for (sub in surface.children) if (sub.below) addTree(layers, sub.surface, x + sub.x * scale, y + sub.y * scale, scale, inPopup)
-        // Buffer pixels to window pixels: 1:1 when the client renders at our scale. The size of the pixels drawn: a
-        // commit of a new size (a window resizing) has them only once they're copied, and till then the old ones would stretch.
         val store = surface.store
         val w = ((store?.width ?: surface.bufferWidth) * scale / surface.bufferScale).roundToInt()
         val h = ((store?.height ?: surface.bufferHeight) * scale / surface.bufferScale).roundToInt()
@@ -233,7 +270,6 @@ class WindowRenderer(
         for (sub in surface.children) if (!sub.below) addTree(layers, sub.surface, x + sub.x * scale, y + sub.y * scale, scale, inPopup)
     }
 
-    /** Window-pixel position of [xdg]'s window geometry; popups slide back on screen instead of a full constraint solver. */
     private fun geometryOrigin(
         xdg: XdgSurface,
         scale: Float,
@@ -241,7 +277,6 @@ class WindowRenderer(
     ): Pair<Float, Float>? {
         if (xdg.toplevel === window) return 0f to 0f
         val popup = xdg.popup ?: return null
-        // Parents that loop (a client bug) would recurse forever.
         if (depth >= MAX_NESTING) return null
         val parent = geometryOrigin(popup.parent ?: return null, scale, depth + 1) ?: return null
         val p = popup.position
@@ -250,10 +285,8 @@ class WindowRenderer(
         return x to y
     }
 
-    /** The bottom of the part of the view the window shows in: above the keyboard, if it's up. */
     private fun visibleBottom() = visibleHeight.takeIf { it in 1..height } ?: height
 
-    /** The surface under window pixel ([x], [y]) as last drawn: popups first, then the window, whose base surface takes what's left. */
     fun hitTest(
         x: Float,
         y: Float,
@@ -270,15 +303,10 @@ class WindowRenderer(
         return SurfaceHit(base.surface, (x - base.x) / base.scale, (y - base.y) / base.scale, scale = base.scale)
     }
 
-    /** Whether this window has a popup open; a tap elsewhere closes it. */
     val hasPopups get() = scene.any { it.inPopup }
 
     private companion object {
-        /**
-         * At most 60 frames a second, whatever the screen's rate: Linux apps draw in software under proot, and on a
-         * 120 Hz screen following it took twice the CPU and battery. The least time between frames, less a quarter so
-         * a frame a little early still takes its vsync.
-         */
-        const val MIN_INTERVAL = 1_000_000_000L / 60 * 3 / 4
+        /** Linux apps draw in software under proot: following a 120 Hz screen took twice the CPU and battery. */
+        const val LINUX_APP_FPS = 60
     }
 }

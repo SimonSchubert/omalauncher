@@ -15,16 +15,9 @@ jobs:
   apk:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: 25
-
-      - uses: gradle/actions/setup-gradle@v4
-
-      - name: Check the tag matches the app version
+      - name: Check the tag matches the app version and has Play notes
         id: version
         run: |
           name=$(sed -n 's/^ *versionName = "\(.*\)"/\1/p' app/build.gradle.kts)
@@ -33,35 +26,20 @@ jobs:
             echo "Tag $GITHUB_REF_NAME doesn't match versionName $name" >&2
             exit 1
           fi
-          echo "name=$name" >> "$GITHUB_OUTPUT"
-          echo "code=$code" >> "$GITHUB_OUTPUT"
-
-      - name: Fetch proot
-        run: |
-          sudo apt-get update -q && sudo apt-get install -yq libarchive-tools
-          ndk=$(sed -n 's/^NDK_VERSION=//p' scripts/fetch-proot.sh)
-          [ -d "$ANDROID_HOME/ndk/$ndk" ] || yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;$ndk" >/dev/null
-          scripts/fetch-proot.sh
-
-      # The upload key, so the APK has the fingerprint assetlinks.json already lists.
-      - name: Write the signing key
-        env:
-          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
-          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        run: |
-          if [ -z "$KEYSTORE_BASE64" ]; then
-            echo "The KEYSTORE_* secrets aren't set; the APK would be debug-signed" >&2
+          notes=fastlane/metadata/android/en-US/changelogs/$code.txt
+          if [ ! -f "$notes" ]; then
+            echo "$notes is missing" >&2
             exit 1
           fi
-          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/upload.jks"
-          cat > keystore.properties <<EOF
-          storeFile=$RUNNER_TEMP/upload.jks
-          storePassword=$KEYSTORE_PASSWORD
-          keyAlias=$KEY_ALIAS
-          keyPassword=$KEY_PASSWORD
-          EOF
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          echo "notes=$notes" >> "$GITHUB_OUTPUT"
+
+      - uses: ./.github/actions/release-setup
+        with:
+          keystore-base64: ${{ secrets.KEYSTORE_BASE64 }}
+          keystore-password: ${{ secrets.KEYSTORE_PASSWORD }}
+          key-alias: ${{ secrets.KEY_ALIAS }}
+          key-password: ${{ secrets.KEY_PASSWORD }}
 
       - name: Test and build
         # The play AAB too, only for its R8 mapping: fastlane uploads one built locally, which maps the same.
@@ -81,7 +59,7 @@ jobs:
           cp app/build/outputs/mapping/fossRelease/mapping.txt "mapping-${{ steps.version.outputs.name }}.txt"
           cp app/build/outputs/mapping/playRelease/mapping.txt "mapping-play-${{ steps.version.outputs.name }}.txt"
 
-      - uses: actions/attest-build-provenance@v2
+      - uses: actions/attest-build-provenance@v4
         with:
           subject-path: ${{ steps.apk.outputs.file }}
 
@@ -90,9 +68,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           apk="${{ steps.apk.outputs.file }}"
-          notes=fastlane/metadata/android/en-US/changelogs/${{ steps.version.outputs.code }}.txt
-          if [ ! -f "$notes" ]; then
-            echo "$notes is missing" >&2
-            exit 1
-          fi
+          notes="${{ steps.version.outputs.notes }}"
           gh release create "$GITHUB_REF_NAME" "$apk" SHA256SUMS "mapping-${{ steps.version.outputs.name }}.txt" "mapping-play-${{ steps.version.outputs.name }}.txt" --title "$GITHUB_REF_NAME" --notes-file "$notes" --verify-tag

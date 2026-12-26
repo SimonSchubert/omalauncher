@@ -1,12 +1,16 @@
 package dev.omalauncher.ui
 
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.PathParser
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.unit.dp
+import dev.omalauncher.theme.LauncherStyle
 
-/** A 24dp Material glyph (Apache 2.0), filled white so it can be tinted where it's drawn. */
+/** Material glyphs, Apache 2.0. */
 private fun icon(
     name: String,
     path: String,
@@ -16,8 +20,7 @@ private fun icon(
         .addPath(PathParser().parsePathString(path).toNodes(), fill = SolidColor(Color.White))
         .build()
 
-/** The glyphs the launcher and Files use; tint with ColorFilter.tint. */
-object Icons {
+private object SmoothIcons {
     val Gear by lazy {
         icon(
             "gear",
@@ -55,6 +58,19 @@ object Icons {
         icon(
             "attach",
             "M16.5,6v11.5c0,2.21 -1.79,4 -4,4s-4,-1.79 -4,-4V5c0,-1.38 1.12,-2.5 2.5,-2.5s2.5,1.12 2.5,2.5v10.5c0,0.55 -0.45,1 -1,1s-1,-0.45 -1,-1V6H10v9.5c0,1.38 1.12,2.5 2.5,2.5s2.5,-1.12 2.5,-2.5V5c0,-2.21 -1.79,-4 -4,-4S7,2.79 7,5v12.5c0,3.04 2.46,5.5 5.5,5.5s5.5,-2.46 5.5,-5.5V6h-1.5z",
+        )
+    }
+    val X by lazy { icon("x", "M18.901,1.153h3.68l-8.04,9.19L24,22.846h-7.406l-5.8,-7.584l-6.638,7.584H0.474l8.6,-9.83L0,1.154h7.594l5.243,6.932zM17.61,20.644h2.039L6.486,3.24H4.298z") }
+    val GitHub by lazy {
+        icon(
+            "github",
+            "M12,0.297c-6.63,0 -12,5.373 -12,12c0,5.303 3.438,9.8 8.205,11.385c0.6,0.113 0.82,-0.258 0.82,-0.577c0,-0.285 -0.01,-1.04 " +
+                "-0.015,-2.04c-3.338,0.724 -4.042,-1.61 -4.042,-1.61C4.422,18.07 3.633,17.7 3.633,17.7c-1.087,-0.744 0.084,-0.729 0.084,-0.729" +
+                "c1.205,0.084 1.838,1.236 1.838,1.236c1.07,1.835 2.809,1.305 3.495,0.998c0.108,-0.776 0.417,-1.305 0.76,-1.605" +
+                "c-2.665,-0.3 -5.466,-1.332 -5.466,-5.93c0,-1.31 0.465,-2.38 1.235,-3.22c-0.135,-0.303 -0.54,-1.523 0.105,-3.176" +
+                "c0,0 1.005,-0.322 3.3,1.23c0.96,-0.267 1.98,-0.399 3,-0.405c1.02,0.006 2.04,0.138 3,0.405c2.28,-1.552 3.285,-1.23 3.285,-1.23" +
+                "c0.645,1.653 0.24,2.873 0.12,3.176c0.765,0.84 1.23,1.91 1.23,3.22c0,4.61 -2.805,5.625 -5.475,5.92c0.42,0.36 0.81,1.096 0.81,2.22" +
+                "c0,1.606 -0.015,2.896 -0.015,3.286c0,0.315 0.21,0.69 0.825,0.57C20.565,22.092 24,17.592 24,12.297c0,-6.627 -5.373,-12 -12,-12z",
         )
     }
     val Plus by lazy { icon("plus", "M19,13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z") }
@@ -97,6 +113,61 @@ object Icons {
         )
     }
 
-    /** Points up; rotate it for the other arrow keys. */
     val Chevron by lazy { icon("chevron", "M7.41,15.41L12,10.83l4.59,4.58L18,14l-6,-6 -6,6z") }
+}
+
+@Composable
+private fun painter(
+    smooth: ImageVector,
+    pixel: String,
+): Painter = if (LauncherStyle.pixelIcons) rememberPixelPainter(pixel) else rememberVectorPainter(smooth)
+
+object Icons {
+    val Gear: Painter
+        @Composable get() = painter(SmoothIcons.Gear, "gear")
+
+    val Folder: Painter
+        @Composable get() = painter(SmoothIcons.Folder, "folder")
+
+    val File: Painter
+        @Composable get() = painter(SmoothIcons.File, "file")
+
+    val TextFile: Painter
+        @Composable get() = painter(SmoothIcons.TextFile, "text")
+
+    val Image: Painter
+        @Composable get() = painter(SmoothIcons.Image, "image")
+
+    val Attach: Painter
+        @Composable get() = painter(SmoothIcons.Attach, "attach")
+
+    val X: Painter
+        @Composable get() = painter(SmoothIcons.X, "x")
+
+    val GitHub: Painter
+        @Composable get() = painter(SmoothIcons.GitHub, "github")
+
+    val Plus: Painter
+        @Composable get() = painter(SmoothIcons.Plus, "plus")
+
+    val Close: Painter
+        @Composable get() = painter(SmoothIcons.Close, "close")
+
+    val Refresh: Painter
+        @Composable get() = painter(SmoothIcons.Refresh, "refresh")
+
+    val More: Painter
+        @Composable get() = painter(SmoothIcons.More, "more")
+
+    val Search: Painter
+        @Composable get() = painter(SmoothIcons.Search, "search")
+
+    val Undo: Painter
+        @Composable get() = painter(SmoothIcons.Undo, "undo")
+
+    val Redo: Painter
+        @Composable get() = painter(SmoothIcons.Redo, "redo")
+
+    val Chevron: Painter
+        @Composable get() = painter(SmoothIcons.Chevron, "up")
 }

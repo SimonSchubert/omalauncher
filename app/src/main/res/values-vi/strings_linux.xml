@@ -18,7 +18,6 @@
     <string name="linux_step_no_kernel">Đang xóa gói kernel</string>
     <string name="linux_step_packages">Đang cài đặt gói</string>
     <string name="linux_step_keymap">Đang biên dịch keymap</string>
-    <string name="linux_step_cliamp">Đang cài đặt cliamp</string>
     <string name="linux_step_agent">Đang cài đặt %1$s</string>
     <string name="linux_step_downloaded">%1$d trên %2$d MB</string>
     <string name="linux_step_downloaded_unknown">%1$d MB</string>
@@ -41,8 +40,6 @@
     <string name="linux_error_cant_run">Linux không chạy được lệnh ở đây (mã thoát %1$d)</string>
     <string name="linux_error_kernel">kernel của điện thoại này không cho chương trình Linux khởi chạy chương trình khác, nên không thể tiếp tục cài đặt. ROM tùy chỉnh dùng kernel 4.14 cần commit kernel 05b289263772 từ người bảo trì ROM; xem github issue #105</string>
     <string name="linux_error_command">`%1$s` bị lỗi (mã thoát %2$d)</string>
-    <string name="linux_error_cliamp_mismatch">bản tải xuống cliamp không khớp với %1$s</string>
-    <string name="linux_error_cant_replace">không thay thế được %1$s</string>
 
     <!-- What a job in the guest is doing, shown as "installing…" on its row. -->
     <string name="linux_job_installing">đang cài đặt</string>
@@ -53,7 +50,7 @@
     <string name="linux_job_checking">đang kiểm tra</string>
     <string name="linux_job_working">%1$s…</string>
 
-    <string name="linux_updates_unreachable">không kết nối được tới mirrors</string>
+    <string name="linux_updates_unreachable">không kết nối được tới các mirror</string>
 
     <!-- One line under each coding agent's name in the agent lists. -->
     <string name="linux_agent_claude">Tác nhân lập trình của Anthropic</string>
@@ -181,7 +178,7 @@
 
     <!-- Settings › licenses. -->
     <string name="licenses_title">giấy phép</string>
-    <string name="licenses_header">Omalauncher %1$s · © 2026 Simon Schubert\n\nỨng dụng có sử dụng phần mềm mã nguồn mở dưới đây.</string>
+    <string name="licenses_header">%1$s %2$s · © 2026 Simon Schubert\n\nỨng dụng có sử dụng phần mềm mã nguồn mở dưới đây.</string>
     <string name="licenses_website">trang web</string>
     <string name="licenses_source">mã nguồn</string>
     <string name="licenses_use_proot">chạy hệ thống Linux không bắt buộc</string>
@@ -200,6 +197,8 @@
     <string name="licenses_use_androidsvg">vẽ biểu tượng SVG</string>
     <string name="licenses_use_zxing">vẽ mã QR dùng để chia sẻ tiện ích</string>
     <string name="licenses_use_json">đọc và ghi JSON</string>
+    <string name="licenses_use_ghostty">lõi của omaterminal</string>
+    <string name="licenses_use_ghostty_part">một phần lõi của omaterminal</string>
 
     <string name="link_title">kết nối thiết bị</string>
     <string name="link_ask">%1$s muốn kết nối với thiết bị này</string>
@@ -213,7 +212,7 @@
     <string name="link_computers_title">thiết bị đã kết nối</string>
     <string name="link_computers_none">chưa có · kết nối từ omarchy</string>
     <string name="link_computers_listening">truy cập được qua mạng · cổng %1$d</string>
-    <string name="link_computers_waiting">chưa truy cập được · linux sẽ khởi động</string>
+    <string name="link_computers_waiting">chưa truy cập được · linux sẽ khởi chạy tính năng này</string>
     <string name="link_unlink">ngắt kết nối</string>
     <string name="link_computers_about">giữ tiện ích, giá trị của chúng, chủ đề và hình nền giống nhau trên các thiết bị của bạn. thiết bị đã kết nối có thể đổi tiện ích, chủ đề và hình nền của thiết bị này khi linux đang chạy. không gì khác.</string>
     <string name="link_computers_how">kết nối thiết bị</string>
@@ -231,7 +230,7 @@
     </plurals>
     <string name="link_show_code">hiện mã</string>
     <string name="link_code_making">đang tạo mã…</string>
-    <string name="link_code_scan">quét bằng camera của thiết bị kia; bên đó sẽ hỏi. chỉ kết nối nếu nó hiện:</string>
+    <string name="link_code_scan">quét bằng camera của thiết bị kia; bên đó sẽ hỏi. chỉ kết nối nếu nó hiện mã này:</string>
     <string name="link_code_waiting">đang chờ thiết bị…</string>
     <string name="link_code_done">đã kết nối %1$s.</string>
     <string name="link_code_failed">chưa có thiết bị nào kết nối. thử lại: cả hai cần linux và cùng một mạng.</string>
@@ -241,4 +240,34 @@
     <string name="link_paused">đang tạm dừng. không thiết bị nào truy cập được thiết bị này và nó không theo thiết bị nào cho đến khi bạn tiếp tục.</string>
     <string name="link_activity">hoạt động</string>
     <string name="link_activity_none">chưa có gì</string>
+    <string name="linux_app_removes_package">Xóa gói %1$s và những gì chỉ gói này cần.</string>
+    <string name="linux_app_deletes_file">Xóa %1$s.</string>
+    <string name="linux_app_uninstall_failed">không gỡ cài đặt được %1$s</string>
+    <string name="licenses_use_digital_eye">hình nền động của daniil43ru</string>
+    <string name="licenses_use_jetbrains_mono">chữ số trong hình nền digital eye</string>
+    <string name="packages_missing">còn thiếu (%1$d)</string>
+    <string name="packages_missing_about">từ lần nhập của bạn, hoặc tiện ích của bạn cần.</string>
+    <string name="packages_missing_forget">bỏ danh sách</string>
+
+    <!-- %1$s is what the running update does, like "upgrading packages". -->
+    <string name="settings_system_updating">đang cập nhật hệ thống: %1$s…</string>
+    <string name="settings_system_update_failed">một bản cập nhật hệ thống chưa hoàn tất</string>
+    <string name="settings_retry">thử lại</string>
+    <string name="settings_system_updates">cập nhật hệ thống</string>
+    <!-- %1$s: the app, Omalauncher, %2$s: its version, %3$s: the newer one on GitHub. -->
+    <string name="settings_app_update_github">%1$s %2$s → %3$s trên GitHub</string>
+    <string name="settings_check">kiểm tra</string>
+    <string name="settings_update">cập nhật</string>
+    <string name="settings_updating">đang cập nhật…</string>
+    <string name="settings_checking">đang kiểm tra…</string>
+    <string name="settings_not_checked">chưa kiểm tra</string>
+    <!-- %1$s is how long ago, like "5m ago". -->
+    <string name="settings_up_to_date">mới nhất · đã kiểm tra %1$s</string>
+    <!-- Below a list cut short: how many lines are left out. -->
+    <string name="settings_more_lines">+%1$d nữa</string>
+    <string name="settings_just_now">vừa xong</string>
+    <string name="settings_minutes_ago">%1$d phút trước</string>
+    <string name="settings_hours_ago">%1$d giờ trước</string>
+    <string name="settings_days_ago">%1$d ngày trước</string>
+    <string name="licenses_use_speech">chạy các mô hình giọng nói</string>
 </resources>

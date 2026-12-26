@@ -2,6 +2,17 @@ package dev.omalauncher.ui
 
 import android.content.ClipData
 import android.content.ClipboardManager
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.exclude
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -37,6 +48,8 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -46,20 +59,24 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
-import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.layout
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
@@ -75,12 +92,9 @@ import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupPositionProvider
 import androidx.compose.ui.window.PopupProperties
 import dev.omalauncher.linux.JobState
+import dev.omalauncher.theme.LauncherStyle
+import dev.omalauncher.theme.Palette
 
-/**
- * A full-screen framed panel with a title, optional [actions] and a close button: themes, agents, the store.
- * With a [contentWidth], a wide screen centers the content at that width; the frame and title still span the panel.
- * With [onBack], or a [LocalPanelBack] around it, the title is a [BackTitle] in place of the close mark.
- */
 @Composable
 fun OverlayPanel(
     title: String,
@@ -88,6 +102,7 @@ fun OverlayPanel(
     actions: @Composable RowScope.() -> Unit = {},
     contentWidth: Dp = Dp.Unspecified,
     onBack: (() -> Unit)? = LocalPanelBack.current,
+    scrollsUnderBars: Boolean = false,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val close = remember { FocusRequester() }
@@ -95,21 +110,18 @@ fun OverlayPanel(
         Modifier
             .fillMaxSize()
             .background(Palette.overlay)
-            // A tap on the scrim closes the panel; keys move between what's in it, not to the scrim.
             .focusProperties { canFocus = false }
             .clickable(onClick = onDismiss)
-            .safeDrawingPadding()
-            .padding(PanelGap),
+            .panelInsets(),
     ) {
         PanelFrame(
             onClose = onDismiss.takeIf { onBack == null },
-            // Taps inside the panel don't reach the scrim behind it.
             modifier = Modifier.pointerInput(Unit) { detectTapGestures { } }.holdsKeys(start = close),
             closeFocus = close,
+            scrollsUnderBars = scrollsUnderBars,
             title = { BackTitle(title, onBack) },
             actions = {
                 actions()
-                // Without the ✕, one unseen and no wide keeps the header its usual height, so the title stays where it was.
                 if (onBack != null) {
                     Symbol(
                         Glyph.Close,
@@ -125,50 +137,52 @@ fun OverlayPanel(
     }
 }
 
-/** [OverlayPanel]'s frame without the scrim, for a screen of its own (Files): [title] fills the header up to the [actions] and close mark. */
 @Composable
 fun PanelFrame(
-    /** The ✕; null for a window Android closes (Back, Recents), like an owl app's. */
     onClose: (() -> Unit)?,
     modifier: Modifier = Modifier,
-    /** Gives keys the ✕, where a panel's keys start. */
     closeFocus: FocusRequester? = null,
     title: @Composable () -> Unit,
     actions: @Composable RowScope.() -> Unit = {},
     contentWidth: Dp = Dp.Unspecified,
+    scrollsUnderBars: Boolean = false,
     content: @Composable ColumnScope.() -> Unit,
 ) {
+    val wrap = LauncherStyle.panelsWrapScreen
+    val underBars = wrap && scrollsUnderBars
+    val barsBelowKeyboard = WindowInsets.navigationBars.exclude(WindowInsets.ime).only(WindowInsetsSides.Bottom)
+    val scrollEnd = PaddingValues(bottom = barsBelowKeyboard.asPaddingValues().calculateBottomPadding() + PanelPadding)
     Column(
         modifier
             .fillMaxSize()
-            .frame(LauncherStyle.panelBorderWidth, Palette.accent, Palette.background, radius = 20.dp)
-            .padding(PanelPadding),
+            .panelOutline(if (underBars) WindowInsets.safeDrawing.exclude(barsBelowKeyboard) else WindowInsets.safeDrawing)
+            .padding(start = PanelPadding, end = PanelPadding, top = if (wrap) 0.dp else PanelPadding, bottom = if (underBars) 0.dp else PanelPadding),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.weight(1f)) { title() }
             actions()
             if (onClose != null) {
                 val focus = closeFocus?.let { Modifier.focusRequester(it) } ?: Modifier
-                Symbol(Glyph.Close, Palette.red, focus.clickable(onClick = onClose).padding(8.dp), TextSize.Title)
+                val label = stringResource(R.string.home_news_close)
+                Symbol(Glyph.Close, Palette.red, focus.clickable(onClick = onClose).semantics { contentDescription = label }.padding(8.dp), TextSize.Title)
             }
         }
         Spacer(Modifier.height(8.dp))
-        if (contentWidth == Dp.Unspecified) {
-            content()
-        } else {
-            Column(Modifier.weight(1f).widthIn(max = contentWidth).fillMaxWidth().align(Alignment.CenterHorizontally), content = content)
+        CompositionLocalProvider(LocalPanelScrollEnd provides if (underBars) scrollEnd else PaddingValues()) {
+            if (contentWidth == Dp.Unspecified) {
+                content()
+            } else {
+                Column(Modifier.weight(1f).widthIn(max = contentWidth).fillMaxWidth().align(Alignment.CenterHorizontally), content = content)
+            }
         }
     }
 }
 
-/** A panel's title, in the accent color. */
+val LocalPanelScrollEnd = compositionLocalOf { PaddingValues() }
+
 @Composable
 fun PanelTitle(text: String) = BasicText(text, style = Mono.copy(color = Palette.accent, fontSize = TextSize.Title), maxLines = 1, overflow = TextOverflow.Ellipsis)
 
-/**
- * A search field in a panel's title, focused when it shows, with [hint] while it's empty. [autoCorrect] null leaves
- * correction to the keyboard.
- */
 @Composable
 fun PanelSearchField(
     value: String,
@@ -197,10 +211,8 @@ fun PanelSearchField(
     )
 }
 
-/** The way back to the screen under an [OverlayPanel], for one opened from another (a settings page from settings); null for one on its own. */
 val LocalPanelBack = compositionLocalOf<(() -> Unit)?> { null }
 
-/** A [PanelTitle] that, with [onBack], has a back chevron before it; the chevron and the title both go back. */
 @Composable
 fun BackTitle(
     text: String,
@@ -214,12 +226,10 @@ fun BackTitle(
     }
 }
 
-/** An [OverlayPanel] action drawn with one of [Icons]: muted, the size of [RefreshButton]. */
 @Composable
 fun PanelIcon(
-    icon: ImageVector,
+    icon: Painter,
     description: String,
-    /** Degrees, to point [Icons.Chevron] another way. */
     rotation: Float = 0f,
     onClick: () -> Unit,
 ) {
@@ -228,7 +238,24 @@ fun PanelIcon(
     }
 }
 
-/** An [OverlayPanel] action that reloads a list; it spins in the accent color while [loading], and taps then do nothing. */
+@Composable
+fun ClearTextButton(
+    color: Color = Palette.muted,
+    onClear: () -> Unit,
+) {
+    Box(
+        Modifier
+            .layout { measurable, constraints ->
+                val p = measurable.measure(constraints.copy(minHeight = 0))
+                layout(p.width, 0) { p.placeRelative(0, -p.height / 2) }
+            }.clip(CircleShape)
+            .clickable(onClick = onClear)
+            .padding(6.dp),
+    ) {
+        Image(Icons.Close, stringResource(R.string.home_clear_text), Modifier.size(20.dp), colorFilter = ColorFilter.tint(color))
+    }
+}
+
 @Composable
 fun RefreshButton(
     loading: Boolean,
@@ -247,10 +274,8 @@ fun RefreshButton(
     }
 }
 
-/** [OverlayPanel]'s padding inside its frame; rows that scroll sideways [bleed] through it to the frame. */
 val PanelPadding = 12.dp
 
-/** Widens the element by [gutter] on both sides, drawing over its parent's padding. */
 fun Modifier.bleed(gutter: Dp) =
     layout { measurable, constraints ->
         val extra = gutter.roundToPx() * 2
@@ -258,7 +283,6 @@ fun Modifier.bleed(gutter: Dp) =
         layout(placeable.width - extra, placeable.height) { placeable.place(-extra / 2, 0) }
     }
 
-/** A settings card: full width, the surface color in the corner style, [padding] inside; tappable with [onClick]. */
 fun Modifier.card(
     padding: Dp = 14.dp,
     onClick: (() -> Unit)? = null,
@@ -270,23 +294,22 @@ fun Modifier.card(
         .padding(padding)
 
 /**
- * Commands or a widget's source, small, scrolling sideways rather than wrapping. Keys read through it every way.
- * Lines are cut at [MAX_CODE_LINE]: each is measured whole, and Compose can't lay out one wider than about 16M px,
- * which a 1 MB widget's one-line data string can be.
+ * Compose can't lay out a line wider than about 16M px, which a 1 MB widget's one-line data string can be: lines are
+ * cut at [MAX_CODE_LINE].
  */
 @Composable
 fun CodeBlock(text: String) =
-    BasicText(remember(text) { text.cutLongLines() }, Modifier.fillMaxWidth().background(Palette.surface).horizontalScroll(rememberScrollState()).keyScrolled().padding(6.dp), style = Mono.copy(fontSize = TextSize.Small))
+    LeftToRight {
+        BasicText(remember(text) { text.cutLongLines() }, Modifier.fillMaxWidth().background(Palette.surface).horizontalScroll(rememberScrollState()).keyScrolled().padding(6.dp), style = MonoLtr.copy(fontSize = TextSize.Small))
+    }
 
 private const val MAX_CODE_LINE = 10_000
 
 private fun String.cutLongLines(): String =
     if (lineSequence().none { it.length > MAX_CODE_LINE }) this else lineSequence().joinToString("\n") { if (it.length > MAX_CODE_LINE) it.take(MAX_CODE_LINE) + "…" else it }
 
-/** Just under the anchor, lined up with its start, and kept on screen. */
 val BelowAnchorStart: PopupPositionProvider = BelowAnchor(end = false)
 
-/** Just under the anchor, lined up with its end, and kept on screen. */
 val BelowAnchorEnd: PopupPositionProvider = BelowAnchor(end = true)
 
 private class BelowAnchor(
@@ -298,16 +321,12 @@ private class BelowAnchor(
         layoutDirection: LayoutDirection,
         popupContentSize: IntSize,
     ) = IntOffset(
-        (if (end) anchorBounds.right - popupContentSize.width else anchorBounds.left)
+        (if (end == (layoutDirection == LayoutDirection.Ltr)) anchorBounds.right - popupContentSize.width else anchorBounds.left)
             .coerceIn(0, (windowSize.width - popupContentSize.width).coerceAtLeast(0)),
         (anchorBounds.bottom + 8).coerceAtMost((windowSize.height - popupContentSize.height).coerceAtLeast(0)),
     )
 }
 
-/**
- * A framed popup list at [position] with [selected] marked; picking one closes it first.
- * [sublabel] adds a muted second line, and [footer] goes under the options.
- */
 @Composable
 fun <T> ChoicePopup(
     options: List<T>,
@@ -318,61 +337,97 @@ fun <T> ChoicePopup(
     label: (T) -> String,
     minWidth: Dp = 180.dp,
     sublabel: ((T) -> String?)? = null,
+    icon: ((T) -> ImageBitmap?)? = null,
     footer: @Composable ColumnScope.() -> Unit = {},
 ) {
     Popup(popupPositionProvider = position, onDismissRequest = onDismiss, properties = PopupProperties(focusable = true)) {
-        // Keys start on the one picked now; a list longer than the screen scrolls to follow them.
-        val selectedFocus = remember { FocusRequester() }
-        Column(
-            Modifier
-                .width(IntrinsicSize.Max)
-                .widthIn(min = minWidth)
-                .frame(2.dp, Palette.accent, Palette.background)
-                .holdsKeys(start = selectedFocus.takeIf { selected in options })
-                .verticalScroll(rememberScrollState())
-                .padding(4.dp),
-        ) {
-            for (option in options) {
-                val current = option == selected
-                Row(
-                    Modifier
-                        .fillMaxWidth()
-                        .then(if (current) Modifier.focusRequester(selectedFocus) else Modifier)
-                        .clickable {
-                            onDismiss()
-                            onPick(option)
-                        }.padding(horizontal = 10.dp, vertical = 10.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    BasicText(if (current) "● " else "  ", style = Mono.copy(color = Palette.accent))
-                    Column(Modifier.weight(1f)) {
-                        BasicText(label(option), style = Mono.copy(color = if (current) Palette.accent else Palette.foreground))
-                        sublabel?.invoke(option)?.let { BasicText(it, style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small)) }
+        // A popup or dialog is a window of its own, and without supportsRtl Android lays every window out left to right.
+        LauncherDirection {
+            val selectedFocus = remember { FocusRequester() }
+            Column(
+                Modifier
+                    .width(IntrinsicSize.Max)
+                    .widthIn(min = minWidth)
+                    .frame(2.dp, Palette.accent, Palette.background)
+                    .holdsKeys(start = selectedFocus.takeIf { selected in options })
+                    .verticalScroll(rememberScrollState())
+                    .padding(4.dp),
+            ) {
+                for (option in options) {
+                    val current = option == selected
+                    Row(
+                        Modifier
+                            .fillMaxWidth()
+                            .then(if (current) Modifier.focusRequester(selectedFocus) else Modifier)
+                            .clickable {
+                                onDismiss()
+                                onPick(option)
+                            }.padding(horizontal = 10.dp, vertical = 10.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        BasicText(if (current) "● " else "  ", style = Mono.copy(color = Palette.accent))
+                        if (icon != null) {
+                            Box(Modifier.padding(end = 10.dp).size(24.dp)) {
+                                icon(option)?.let {
+                                    Image(it, null, Modifier.size(24.dp), colorFilter = if (LauncherStyle.monochromeIcons) ColorFilter.tint(Palette.accent) else null)
+                                }
+                            }
+                        }
+                        Column(Modifier.weight(1f)) {
+                            BasicText(label(option), style = Mono.copy(color = if (current) Palette.accent else Palette.foreground))
+                            sublabel?.invoke(option)?.let { BasicText(it, style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small)) }
+                        }
                     }
                 }
+                footer()
             }
-            footer()
         }
     }
 }
 
-/** A muted heading over a group of rows: settings sections, the app drawer's letters. */
 @Composable
 fun SectionLabel(
     text: String,
     modifier: Modifier = Modifier,
 ) = BasicText(text, modifier.padding(top = 12.dp, bottom = 4.dp), style = Mono.copy(color = Palette.muted))
 
-/** A [Glyph] from the launcher's Nerd Font subset, sized like text. */
 @Composable
 fun Symbol(
     glyph: String,
     color: Color,
     modifier: Modifier = Modifier,
     fontSize: TextUnit = TextSize.Body,
-) = BasicText(glyph, modifier, style = Mono.copy(color = color, fontSize = fontSize, fontFamily = NerdSymbols))
+) {
+    val turned = glyph == Glyph.ChevronRight && LocalLayoutDirection.current == LayoutDirection.Rtl
+    val shown = if (turned) modifier.scale(scaleX = -1f, scaleY = 1f) else modifier
+    val pixel = Glyph.PIXEL[glyph]
+    if (LauncherStyle.pixelIcons && pixel != null) return PixelMark(pixel, color, shown, fontSize)
+    BasicText(glyph, shown, style = Mono.copy(color = color, fontSize = fontSize, fontFamily = NerdSymbols))
+}
 
-/** A terminal-style `[ label ]` button. */
+@Composable
+private fun PixelMark(
+    pixel: String,
+    color: Color,
+    modifier: Modifier,
+    fontSize: TextUnit,
+) {
+    val side = with(LocalDensity.current) { fontSize.toDp() } * 1.2f
+    Image(rememberPixelPainter(pixel), null, modifier.size(side), colorFilter = ColorFilter.tint(color))
+}
+
+@Composable
+fun Mark(
+    text: String,
+    pixel: String,
+    color: Color,
+    modifier: Modifier = Modifier,
+    fontSize: TextUnit = TextSize.Body,
+) {
+    if (LauncherStyle.pixelIcons) return PixelMark(pixel, color, modifier, fontSize)
+    BasicText(text, modifier, style = Mono.copy(color = color, fontSize = fontSize))
+}
+
 @Composable
 fun BracketAction(
     label: String,
@@ -385,10 +440,6 @@ fun BracketAction(
     }
 }
 
-/**
- * [content] with [actions] at its end, or under it once beside it would leave [content] narrower than its longest
- * word: at a large Android font size, buttons beside a name squeeze it to a letter a line.
- */
 @Composable
 fun ActionsRow(
     modifier: Modifier = Modifier,
@@ -406,23 +457,22 @@ fun ActionsRow(
             val placed = text.measure(Constraints.fixedWidth(width - buttons.width))
             val height = maxOf(placed.height, buttons.height)
             layout(width, height) {
-                placed.place(0, (height - placed.height) / 2)
-                buttons.place(width - buttons.width, (height - buttons.height) / 2)
+                placed.placeRelative(0, (height - placed.height) / 2)
+                buttons.placeRelative(width - buttons.width, (height - buttons.height) / 2)
             }
         } else {
             val placed = text.measure(Constraints.fixedWidth(width))
             layout(width, placed.height + buttons.height) {
-                placed.place(0, 0)
-                buttons.place(width - buttons.width, placed.height)
+                placed.placeRelative(0, 0)
+                buttons.placeRelative(width - buttons.width, placed.height)
             }
         }
     }
 }
 
-/** A line of a failed job that says what went wrong: pacman's and mise's errors, mise's ✗, a shell's "not found". */
+/** pacman's and mise's errors, mise's ✗, a shell's "not found". */
 private val ERROR_LINE = Regex("""(?i)\berror\b|✗|\bfailed\b|not found|no space left|permission denied""")
 
-/** The last lines a guest job printed, red once it failed; nothing while idle. */
 @Composable
 fun JobLog(
     state: JobState,
@@ -440,19 +490,15 @@ fun JobLog(
     val toggle = stringResource(if (expanded) R.string.home_job_less else R.string.home_job_whole_log)
     Column(Modifier.fillMaxWidth().clickable(onClickLabel = toggle) { expanded = !expanded }) {
         if (expanded) {
-            // The whole tail, wrapped, to read or copy into a bug report. Red only where something went wrong,
-            // not the whole of a failed job's log.
             val muted = style.copy(color = Palette.muted)
             log.forEachIndexed { i, line ->
                 val failure = state is JobState.Failed && (i == 0 || ERROR_LINE.containsMatchIn(line))
                 BasicText(line, style = if (failure) style else muted)
             }
         } else {
-            // A failure's reason is usually at the end of the line: let it wrap.
             for (line in log.takeLast(4)) BasicText(line, style = style, maxLines = if (state is JobState.Failed) 3 else 1, overflow = TextOverflow.Ellipsis)
         }
     }
-    // A button, not one more line of the log.
     if (!expanded && (log.size > 4 || state is JobState.Failed)) BracketAction(toggle, Palette.accent) { expanded = true }
     if (expanded) {
         val context = LocalContext.current
@@ -465,14 +511,12 @@ fun JobLog(
     }
 }
 
-/** The items of a popup menu, framed like home's edit bar and menu; picking one closes the menu first. */
 @Composable
 fun MenuItems(
     items: List<Pair<String, () -> Unit>>,
     onDismiss: () -> Unit,
     minWidth: Dp,
     itemPadding: Dp,
-    /** Above the items, inside the frame: an app's shortcuts ([ShortcutRows]). */
     top: @Composable ColumnScope.() -> Unit = {},
 ) {
     Column(
@@ -496,4 +540,13 @@ fun MenuItems(
             )
         }
     }
+}
+
+fun Modifier.panelInsets(): Modifier = if (LauncherStyle.panelsWrapScreen) this else safeDrawingPadding().padding(PanelGap)
+
+@Composable
+private fun Modifier.panelOutline(keepClearOf: WindowInsets): Modifier {
+    if (!LauncherStyle.panelsWrapScreen) return frame(LauncherStyle.panelBorderWidth, Palette.accent, Palette.background, radius = 20.dp)
+    val screen = LocalScreenShape.current
+    return background(Palette.background, screen).screenBorder(LauncherStyle.panelBorderWidth, Palette.accent, screen).windowInsetsPadding(keepClearOf)
 }

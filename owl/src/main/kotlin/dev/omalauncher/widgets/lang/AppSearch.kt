@@ -2,10 +2,7 @@ package dev.omalauncher.widgets.lang
 
 import java.text.Normalizer
 
-/*
- * Ranking for the bar, and for owl's rank() and strongMatch(): what's typed is either an app to open or a prompt for an agent.
- * Tiers are 100 apart so a usage boost (under 100) reorders within a tier, never across.
- */
+// Tiers are 100 apart so a usage boost (under 100) reorders within a tier, never across.
 
 private const val EXACT = 600
 private const val PREFIX = 500
@@ -17,17 +14,12 @@ private const val SUBSEQUENCE = 100
 /** Combining marks left behind by NFD, so "Café" and "cafe" compare equal. */
 private val MARKS = Regex("\\p{M}+")
 
-/** Lowercase with accents stripped; lowercased first, so a mark lowercasing adds (İ's dot) goes too, and folding twice changes nothing. */
+/** Unicode: İ lowercases to i plus a combining dot, so lowercasing comes before stripping marks. */
 fun foldAccents(s: String): String {
-    // Most names are ASCII, which NFD leaves as is: skip the normalizing, which ran for every app on every keystroke.
     if (s.all { it < '\u0080' }) return s.lowercase()
     return MARKS.replace(Normalizer.normalize(s.lowercase(), Normalizer.Form.NFD), "")
 }
 
-/**
- * The words of a string that's folded already: its runs of letters and numbers. A scan rather than a regex split, which
- * ran for nearly every app on every keystroke.
- */
 private fun split(folded: String): List<String> {
     val words = ArrayList<String>(4)
     var start = -1
@@ -46,7 +38,6 @@ private fun split(folded: String): List<String> {
     return words
 }
 
-/** A letter or a number, as `\p{L}` and `\p{N}` are. */
 private fun isWordChar(c: Int) =
     Character.isLetter(c) ||
         when (Character.getType(c).toByte()) {
@@ -56,7 +47,6 @@ private fun isWordChar(c: Int) =
 
 private fun words(s: String) = split(foldAccents(s))
 
-/** A query folded once, to score many names with. */
 private class Query(
     raw: String,
 ) {
@@ -64,13 +54,11 @@ private class Query(
     val words = split(text)
 }
 
-/** How well app [name] matches [query]: 0 for no match, higher is better. */
 fun matchScore(
     name: String,
     query: String,
 ): Int = score(foldAccents(name), Query(query))
 
-/** [matchScore] for a name [n] that's folded already. */
 private fun score(
     n: String,
     query: Query,
@@ -90,7 +78,6 @@ private fun score(
     }
 }
 
-/** Whether the first letters of [nameWords] start with [q]. */
 private fun initialsStart(
     nameWords: List<String>,
     q: String,
@@ -109,19 +96,11 @@ private fun isSubsequence(
     return i == needle.length
 }
 
-/**
- * Whether Enter should open the top app rather than ask the agent: a short query
- * (two words at most, one line) that names the app well. Sentences go to the agent.
- */
 fun isStrongMatch(
     score: Int,
     query: String,
 ) = score >= INITIALS && '\n' !in query && words(query).size <= 2
 
-/**
- * [items] that match [query], best first; [boost] (0–99, e.g. from recent use) breaks ties within a tier.
- * An [alias] matches too, scored on its own, so it adds matches without demoting what [name] matches.
- */
 fun <T> rankMatches(
     items: List<T>,
     query: String,
@@ -131,7 +110,6 @@ fun <T> rankMatches(
 ): List<Pair<T, Int>> {
     val q = Query(query)
     if (q.text.isEmpty()) return emptyList()
-    // Each item's name is read and folded once, not again for every comparison the sort makes.
     val hits = ArrayList<Ranked<T>>()
     for (item in items) {
         val n = name(item)
@@ -146,7 +124,6 @@ fun <T> rankMatches(
 private class Ranked<T>(
     val item: T,
     val score: Int,
-    /** The score with the boost: what orders them. */
     val order: Int,
     val length: Int,
     val folded: String,

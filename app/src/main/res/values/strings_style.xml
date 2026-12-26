@@ -12,7 +12,6 @@
     <!-- The font of the launcher and its widgets. -->
     <string name="style_launcher_widgets">launcher &amp; widgets</string>
     <string name="style_theme">theme</string>
-    <string name="style_background">background</string>
     <string name="style_terminal">terminal</string>
 
     <!-- Option names and their choices, in a narrow column beside the choices. -->
@@ -44,17 +43,12 @@
     <string name="style_unfolded_pages">pages</string>
     <string name="style_unfolded_columns">unfolded columns</string>
     <string name="style_corners">corners</string>
-    <string name="style_corners_edge">edge</string>
-    <string name="style_corners_soft">soft</string>
-    <string name="style_corners_round">round</string>
     <!-- Like Hyprland's gaps_in and gaps_out: space between tiles, and from them to the screen's edges. -->
     <string name="style_gaps_in">gaps in</string>
     <string name="style_gaps_out">gaps out</string>
     <string name="style_border_width">border width</string>
     <string name="style_opacity">opacity</string>
     <string name="style_frosted_glass">frosted glass</string>
-    <string name="style_on">on</string>
-    <string name="style_off">off</string>
     <string name="style_status_bar">status bar</string>
     <!-- The band behind the system bars' icons. -->
     <string name="style_bars_background">background</string>
@@ -122,13 +116,19 @@
 
     <!-- Backgrounds. -->
     <string name="style_add_image">+ image</string>
-    <string name="style_wallpaper_active">✓ android wallpaper &amp; system colors follow the theme (system colors update after the screen turns off)</string>
     <string name="style_wallpaper_use">use as android wallpaper + system colors</string>
     <string name="style_remove_background_title">remove background?</string>
 
     <string name="style_terminal_hint">terminals opened from now on · more with pacman, like ttf-cascadia-code</string>
     <string name="style_keyboard_suggestions">keyboard suggestions</string>
     <string name="style_keyboard_suggestions_hint">suggestions, glide typing and dictation; text reaches the terminal a word at a time · from the next time the keyboard opens</string>
+    <string name="style_keyboard_button">keyboard button</string>
+    <string name="style_keyboard_button_hint">the ⌨ in the corner of terminals and Linux apps · without it, tap the cursor’s line to open the keyboard</string>
+    <!-- The terminal foot, a program's name. -->
+    <string name="style_terminal_foot" translatable="false">foot</string>
+    <string name="style_terminal_opens_in">opens in</string>
+    <string name="style_terminal_omaterminal" translatable="false">omaterminal</string>
+    <string name="style_terminal_built_in_hint">omaterminal: Omalauncher’s own terminal, with the phone’s keyboard as in any app · for terminals opened from now on</string>
     <!-- %1$s is the terminal's font size in points, like "10.5"; %2$d how many characters fit across the phone in portrait. -->
     <plurals name="style_terminal_size">
         <item quantity="one">%1$s pt · %2$d column in portrait</item>
@@ -164,6 +164,8 @@
     <string name="gestures_title">gestures</string>
     <string name="gestures_swipe_up">swipe up</string>
     <string name="gestures_swipe_down">swipe down</string>
+    <string name="gestures_double_tap">double tap</string>
+    <string name="gestures_lock">lock screen</string>
     <!-- What a swipe opens when it opens no panel. -->
     <string name="gestures_nothing">nothing</string>
     <!-- %1$s is a panel's name. -->
@@ -171,23 +173,48 @@
     <!-- %1$s is the file name of a panel that is gone. -->
     <string name="gestures_missing">%1$s (missing)</string>
     <string name="gestures_edit">edit</string>
+    <string name="gestures_lock_on">the screen lock is on</string>
+    <string name="gestures_lock_off">the screen lock is off</string>
+    <string name="gestures_lock_why">android lets a launcher lock the screen only through an accessibility service. omalauncher\'s also lets agents in linux use the screen. turn it on in the list that opens</string>
     <string name="gestures_hint">panels are owl files, the drawer among them: edit them like widgets, or create one with your agent from home\'s menu. with nothing on swipe up, tapping the bar still opens the drawer</string>
     <!-- Home's error banner, for a panel that doesn't compile. -->
     <string name="gestures_stock_drawer">the stock drawer</string>
     <!-- %1$s is a panel's name, "the stock drawer" or "nothing". -->
     <string name="gestures_drawer_shows">the drawer shows %1$s</string>
     <string name="gestures_swipe_down_nothing">swiping down opens nothing</string>
+    <string name="gestures_double_tap_nothing">double tap does nothing</string>
     <!-- %1$s is what happens meanwhile, like "the drawer shows the stock drawer"; %2$s the widget language's error, in English. -->
     <string name="gestures_until_fixed">%1$s until it\'s fixed: %2$s</string>
     <!-- %1$s is the widget language's error, in English. -->
     <string name="gestures_keybar_until_fixed">the terminal key bar is the stock one until it\'s fixed: %1$s</string>
     <string name="gestures_strip_until_fixed">the recent apps strip is the stock one until it\'s fixed: %1$s</string>
 
-    <!-- Settings › coding agents (ui/AgentsScreen.kt). -->
-    <string name="agents_title">coding agents</string>
-    <string name="agents_intro">Installed the way Omarchy does, most with mise. Logins open in your browser; paste keys with the keyboard\'s clipboard.</string>
-    <string name="agents_open">open</string>
-    <string name="agents_remove">remove</string>
-    <string name="agents_still_running">%1$s is still running: close it, then remove it again</string>
-    <string name="agents_install">install</string>
+    <string name="style_parallax">wallpaper parallax</string>
+    <string name="gestures_store">more panels in the store</string>
+    <string name="style_app_animation">app opening animation</string>
+    <string name="gestures_share">share</string>
+    <string name="gestures_app_drawer">app drawer</string>
+    <string name="style_terminal_splash">launch animation</string>
+    <string name="style_page_turn">page turn</string>
+    <string name="style_page_turn_flat">flat</string>
+    <string name="style_page_turn_curl">curl</string>
+    <string name="style_screens_frame">frame</string>
+    <!-- The frame of full-screen panels (settings, style, the stores): along the screen's edges, or set in from them. -->
+    <string name="style_screens_wrap">full wrap</string>
+    <string name="style_screens_inset">inset</string>
+    <!-- Style menu: the wallpaper moves; a choice next to image. -->
+    <string name="style_wallpaper_animated">animated</string>
+    <string name="style_wallpaper">wallpaper</string>
+    <string name="style_wallpaper_lock">lock screen</string>
+    <!-- Style menu: the lock screen shows the wallpaper home has; one of three choices next to image and animated. -->
+    <string name="style_wallpaper_like_home">same as home</string>
+    <string name="style_wallpaper_image">image</string>
+    <!-- Opens Android\'s wallpaper picker, where the user confirms it. -->
+    <string name="style_wallpaper_lock_use">show on the lock screen</string>
+    <!-- The look of the launcher\'s own icons, beside its choices smooth and pixel. -->
+    <string name="style_launcher_icons">launcher icons</string>
+    <string name="style_icons_smooth">smooth</string>
+    <string name="style_icons_pixel">pixel</string>
+    <!-- Below the animated wallpapers: opens the store, which has more of them. -->
+    <string name="style_wallpaper_store">more in the store</string>
 </resources>

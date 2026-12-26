@@ -6,6 +6,7 @@ import android.app.PendingIntent
 import android.app.RemoteInput
 import android.content.Context
 import android.content.Intent
+import android.content.pm.ApplicationInfo
 import android.os.Bundle
 import android.os.Build
 import android.os.UserHandle
@@ -26,23 +27,15 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
 import dev.omalauncher.widgets.lang.textOrNull
 
-/**
- * The phone's notifications, for `source n = android.notifications`, and `notification(...)` to open, dismiss or
- * clear them, press their buttons or reply to them. Read through [MediaListener], so they need the same notification
- * access as media widgets. Nothing is kept: each update reads what's in the shade now.
- */
 class Notifications(
     private val context: Context,
     private val media: Media,
-    /** "work" or "clone" for a profile beside the launcher's own, null for its own. */
     private val profile: (UserHandle) -> String?,
 ) {
-    /** Where [value] runs: reading the shade is a binder call with every notification's extras; one at a time, for [labels]. */
     private val worker = Dispatchers.Default.limitedParallelism(1)
 
     private val labels = AppLabels(context)
 
-    /** What a widget lists: not ongoing ones (music, downloads, the launcher's own service) or group headers. */
     private fun shown(): List<StatusBarNotification> {
         val listener = MediaListener.connected ?: return emptyList()
         val all = runCatching { listener.activeNotifications }.getOrNull().orEmpty()
@@ -60,6 +53,10 @@ class Notifications(
         name: String,
     ) = runCatching { sbn.notification.extras.getCharSequence(name) }.getOrNull()?.toString()?.takeIf { it.isNotBlank() }
 
+    @Suppress("DEPRECATION")
+    private fun sender(sbn: StatusBarNotification) =
+        runCatching { sbn.notification.extras.getParcelable<ApplicationInfo>(EXTRA_APP_INFO) }.getOrNull()
+
     fun value(): Value {
         val available = media.granted && MediaListener.connected != null
         val shown = if (available) shown() else emptyList()
@@ -69,9 +66,8 @@ class Notifications(
                 Obj(
                     mapOf(
                         "key" to Str(sbn.key),
-                        "app" to Str(labels[sbn.packageName]),
+                        "app" to Str(labels.get(sbn.packageName, sender(sbn))),
                         "package" to Str(sbn.packageName),
-                        // From a work profile or a cloned app; icon is the app's icon from that profile, badge included.
                         "profile" to (kind?.let(::Str) ?: Null),
                         "icon" to Str("app:" + sbn.packageName + (kind?.let { "@$it" } ?: "")),
                         "title" to Str(title(sbn).orEmpty()),
@@ -85,24 +81,14 @@ class Notifications(
         return Obj(mapOf("available" to bool(available), "count" to Num(shown.size.toDouble()), "items" to Lst(items)))
     }
 
-    /** The buttons under a notification in the shade, in order: notification("action", key, i) presses the i-th. */
     private fun actions(sbn: StatusBarNotification): List<Notification.Action> = sbn.notification.actions.orEmpty().toList()
 
-    /** Whether the button takes typed text, as Reply does: notification("reply", ...) answers through it. */
     private fun replies(a: Notification.Action) = a.remoteInputs.orEmpty().any { it.allowFreeFormInput }
 
     private fun action(a: Notification.Action) = Obj(mapOf("title" to Str(a.title?.toString().orEmpty()), "reply" to bool(replies(a))))
 
-    /** Emits whenever a notification is posted or removed, or access is granted or revoked. */
     fun updates(): Flow<Value> = MediaListener.changes.map { withContext(worker) { value() } }.distinctUntilChanged()
 
-    /**
-     * "open" runs the notification's tap action and "dismiss" clears it; "clear" clears every one that can be, as the
-     * shade's Clear all does. "action" presses the [arg]-th of its buttons, and "reply" sends [arg] as typed text through
-     * the one that takes it. "snooze" hides it for [arg] seconds, after which Android shows it again; "snoozeAll" every
-     * one that can be cleared, for [key] seconds. "unsnooze" brings a snoozed one back now, "unsnoozeAll" every one,
-     * the shade's snoozes too. Without access, opens the setting that grants it.
-     */
     fun control(
         command: String,
         key: String?,
@@ -111,7 +97,6 @@ class Notifications(
         val listener = MediaListener.connected
         if (!media.granted || listener == null) return media.openAccessSettings()
         if (command == "clear") return listener.cancelAllNotifications()
-        // Every one that can be cleared, for "mute 1h": each comes back when its time is up. The seconds come in key's place.
         if (command == "snoozeAll") {
             val ms = snoozeMs(key?.toDoubleOrNull()) ?: return
             for (sbn in shown()) if (sbn.isClearable) runCatching { listener.snoozeNotification(sbn.key, ms) }
@@ -130,7 +115,7 @@ class Notifications(
             "snooze" -> snoozeMs(arg?.num())?.let { if (sbn.isClearable) runCatching { listener.snoozeNotification(sbn.key, it) } }
             "action" -> {
                 val action = arg?.num()?.toInt()?.let { actions(sbn).getOrNull(it) } ?: return
-                // Pressed bare, a reply button would send the app no text: that's "reply".
+                // A reply button pressed bare sends the app no text.
                 if (!replies(action)) send(action.actionIntent)
             }
             "reply" -> {
@@ -146,19 +131,17 @@ class Notifications(
         }
     }
 
-    /** How long an unsnoozed notification stays away: the shortest snooze that still reliably ends. */
+    /** Android's shortest snooze that still reliably ends. */
     private val UNSNOOZE_MS = 1000L
 
-    /** A snooze of [seconds], from a minute to a week; null for none. */
     private fun snoozeMs(seconds: Double?) = seconds?.takeIf { it > 0 }?.coerceIn(60.0, 7 * 24 * 3600.0)?.let { (it * 1000).toLong() }
 
-    /** Sends one of a notification's intents from the launcher, in front; false if the app had cancelled it. */
     private fun send(
         intent: PendingIntent?,
         fill: Intent? = null,
     ): Boolean {
         intent ?: return false
-        // The launcher is in front, so it may start the app; since Android 14 it has to say so.
+        // Since Android 14 the sender has to say that it may start the app.
         val options =
             if (Build.VERSION.SDK_INT >= 34) {
                 @Suppress("DEPRECATION")
@@ -178,5 +161,6 @@ class Notifications(
 
     companion object {
         private const val MAX_ITEMS = 50
+        private const val EXTRA_APP_INFO = "android.appInfo"
     }
 }

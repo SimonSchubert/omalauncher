@@ -1,0 +1,105 @@
+wallpaper "aurora" {
+  // Northern lights in the theme's colors: three curtains that fold and flicker slowly, and shift against each other as
+  // you tilt the phone. They're faint by day and strong at night, and reach higher while the phone charges. While
+  // music plays they ripple, with waves of light running through. With battery saver on they hold still.
+  meta { owl: 32; description: "Northern lights in your theme's colors that are faint by day and strong at night"; version: "1.0.0"; license: "MIT" }
+
+  source modes = android.modes
+  source now = clock every 1m
+  source tilt = android.motion
+  source bat = android.battery
+  source music = android.media
+
+  background: background
+  fps: modes.saver ? 0 : 20
+
+  // The hour with its minutes, 18.5 at half past six in the evening. Put a fixed number here to see another time.
+  let hour = num(fmtTime(now, "H"), 12) + num(fmtTime(now, "m"), 0) / 60
+
+  // 1 by day, 0 at night, changing slowly from 6 to 8:30 and from 18:30 to 22.
+  let day = hour < 12 ? clamp((hour - 6) / 2.5, 0, 1) : clamp((22 - hour) / 3.5, 0, 1)
+
+  state lean = 0
+  state charge = 0
+  state dance = 0
+  // how far they've rippled on top of their calm pace
+  state extra = 0
+  every frame {
+    lean = lean + ((tilt.x ?? 0) - lean) * min(1, dt * 3)
+    charge = charge + ((bat.charging ? 1 : 0) - charge) * min(1, dt * 1.5)
+    dance = dance + ((music.playing ? 1 : 0) - dance) * min(1, dt * 1.2)
+    extra = extra + dance * dt * 1.6
+  }
+
+  Shader {
+    fill: true
+    fallback: background
+    uniforms: { base: background, a: accent, b: magenta, c: cyan, lean: lean, day: day, charge: charge, dance: dance, extra: extra }
+    code: """
+      uniform half4 base;
+      uniform half4 a;
+      uniform half4 b;
+      uniform half4 c;
+      uniform float lean;
+      uniform float day;
+      uniform float charge;
+      uniform float dance;
+      uniform float extra;
+
+      const int CURTAINS = 3;
+
+      float rnd(float n) {
+        n = fract(n * 0.1031);
+        n *= n + 33.33;
+        n *= n + n;
+        return fract(n);
+      }
+
+      float bumps(float x) {
+        float i = floor(x);
+        float f = fract(x);
+        return mix(rnd(i), rnd(i + 1.0), f * f * (3.0 - 2.0 * f));
+      }
+
+      half4 main(float2 p) {
+        float2 uv = p / size;
+        float x = (uv.x - 0.5) * min(size.x / size.y / 0.45, 3.0);
+        float dim = dot(base.rgb, half3(0.3, 0.59, 0.11));
+        // darker toward the top on a dark theme, so the light stands out
+        float3 col = base.rgb * mix(1.0, mix(0.62, 1.0, smoothstep(0.0, 0.9, uv.y)), step(dim, 0.5));
+
+        float strength = mix(1.0, 0.50, day) * (1.0 + 0.30 * charge);
+
+        // from the far curtain to the near one
+        for (int i = 0; i < CURTAINS; i++) {
+          float n = float(i);
+          float t = (time + extra) * (0.60 + 0.15 * n) + n * 37.0;
+          float s = x * (1.35 - 0.25 * n) + lean * (0.06 + 0.07 * n) + n * 4.7;
+          // it hangs in folds: the light leans with them, and gathers where they turn
+          float up = 0.45 + 0.115 * n - uv.y;
+          float wave = 0.30 * sin(s * 1.7 + t * 0.10) + 0.13 * sin(s * 4.1 - t * 0.14 + 1.3 * sin(t * 0.05));
+          float along = s + wave * 0.8 + up * 0.30 * sin(s * 2.3 + t * 0.07);
+          float high = up + 0.16 * wave + 0.030 * sin(along * 7.0 + t * 0.21) + 0.010 * sin(along * 19.0 - t * 0.33);
+
+          if (high > -0.035) {
+            float rays = 0.55 * bumps(along * 15.0 + t * 0.22 + 300.0) + 0.45 * bumps(along * 41.0 - t * 0.31 + 700.0);
+            float reach = 0.10 + 0.20 * bumps(along * 3.4 + t * 0.09 + 500.0) + 0.07 * rays + 0.10 * charge;
+            float glow = smoothstep(-0.035, 0.030, high) * exp(-max(high, 0.0) / reach);
+            float lit = smoothstep(0.15, 0.75, bumps(along * 1.9 - t * 0.06 + 900.0 + n * 50.0));
+            float light = glow * (0.30 + 0.85 * rays * rays + 0.25 * rays) * (0.30 + 0.70 * lit) * (1.0 + 0.55 * dance * sin(along * 5.0 - extra * 1.5 + n * 2.1));
+
+            float far = clamp(high / (reach * 2.2), 0.0, 1.0);
+            float3 tint = mix(mix(c.rgb, a.rgb, smoothstep(0.0, 0.40, far)), b.rgb, smoothstep(0.30, 1.0, far));
+            // mixed, not added: on a light theme, adding would burn out to white
+            col = mix(col, tint, clamp(light * strength * (0.62 + 0.14 * n), 0.0, 0.88));
+          }
+          // the air around it
+          col = mix(col, a.rgb, 0.07 * exp(-high * high * 26.0));
+        }
+        // a grain too fine to see, so the soft parts don't show in bands
+        col += (fract(sin(dot(floor(p), float2(12.9898, 78.233))) * 43758.5453) - 0.5) / 160.0;
+        return half4(clamp(col, 0.0, 1.0), 1.0);
+      }
+    """
+  }
+}

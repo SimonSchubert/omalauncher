@@ -56,9 +56,9 @@
     <string name="store_reviewed">geprüfte %1$s von github.com/%2$s</string>
     <string name="store_loading">lädt…</string>
     <!-- %1$s is what they are, like "widgets". -->
-    <string name="store_empty">noch keine %1$s</string>
-    <string name="store_no_new">keine neuen %1$s</string>
-    <string name="store_none_installed">keine %1$s aus dem store installiert</string>
+    <string name="store_empty">%1$s: noch keine</string>
+    <string name="store_no_new">%1$s: nichts neues</string>
+    <string name="store_none_installed">%1$s: keine aus dem store installiert</string>
     <!-- %1$s is what was searched for. -->
     <string name="store_no_match">keine treffer für „%1$s“</string>
 
@@ -78,6 +78,13 @@
 
     <!-- An entry's page. %1$d is the version of the widget language it needs. -->
     <string name="store_needs_newer_detail">braucht einen neueren launcher (owl %1$d); aktualisier den launcher, dann klappt\'s</string>
+    <string name="store_ai_rating">KI-wertung</string>
+    <string name="store_ai_rating_how">Keine bewertungen von menschen. Jedes KI-modell unten hat das hier viele male neben anderen aus dem store gesehen und jedes mal gesagt, was polierter aussieht und was du eher behalten würdest. Daraus entsteht eine rangliste über den ganzen store, und die sterne sind der durchschnitt ihrer bewertungen.</string>
+    <string name="store_ai_rating_close">schließen</string>
+    <string name="store_ai_rating_by">bewertet von</string>
+    <string name="store_rating_claude">Claude</string>
+    <string name="store_rating_grok">Grok</string>
+    <string name="store_ai_stars">KI-wertung: %1$s von 5 sternen</string>
     <string name="store_may_have_changes">hat vielleicht deine änderungen drin; aktualisieren ersetzt sie</string>
     <string name="store_you_changed">von dir geändert; aktualisieren ersetzt deine änderungen</string>
     <!-- %1$s is the installed version, %2$s the new one. -->
@@ -161,13 +168,22 @@
     <string name="store_share_get_code">QR-code erstellen</string>
     <string name="store_something_wrong">da ist was schiefgegangen</string>
     <!-- %1$s is the site, like "dpaste.com"; %2$d how many days it keeps it. -->
-    <string name="store_share_uploads">lädt es öffentlich für %2$d tage auf %1$s hoch</string>
-    <string name="store_share_send_link">Oder sende den Link: dauerhaft, das ganze Widget steckt darin.</string>
+    <plurals name="store_share_uploads">
+        <item quantity="one">lädt es öffentlich für %2$d tag auf %1$s hoch</item>
+        <item quantity="other">lädt es öffentlich für %2$d tage auf %1$s hoch</item>
+    </plurals>
+    <string name="store_share_send_link">Oder sende den Link: dauerhaft, die ganze Datei steckt darin.</string>
     <string name="store_share_too_big_link">Zu groß für einen Link: Teile es über den QR-Code.</string>
     <!-- %1$s is the site, like "dpaste.com"; %2$d how many days it keeps it. -->
-    <string name="store_share_pasted_permanent">Verweist auf %1$s, dort in %2$d Tagen gelöscht. Der Link unten ist dauerhaft.</string>
-    <string name="store_share_pasted">Verweist auf %1$s, dort in %2$d Tagen gelöscht.</string>
-    <string name="store_share_permanent">Dauerhaft: Das ganze Widget steckt im Bild.</string>
+    <plurals name="store_share_pasted_permanent">
+        <item quantity="one">Verweist auf %1$s, dort in %2$d Tag gelöscht. Der Link unten ist dauerhaft.</item>
+        <item quantity="other">Verweist auf %1$s, dort in %2$d Tagen gelöscht. Der Link unten ist dauerhaft.</item>
+    </plurals>
+    <plurals name="store_share_pasted">
+        <item quantity="one">Verweist auf %1$s, dort in %2$d Tag gelöscht.</item>
+        <item quantity="other">Verweist auf %1$s, dort in %2$d Tagen gelöscht.</item>
+    </plurals>
+    <string name="store_share_permanent">Dauerhaft: Die ganze Datei steckt im Bild.</string>
     <string name="store_share_code">QR-code teilen</string>
     <string name="store_share_link">link teilen</string>
     <string name="store_copied">kopiert</string>
@@ -198,10 +214,17 @@
     <string name="store_cancel">abbrechen</string>
     <string name="store_add">hinzufügen</string>
 
-    <!-- The community themes listed on omarchy.org/themes. -->
+    <!-- The community themes listed on themes.omarchy.org. -->
     <string name="store_theme_title">community-themes</string>
-    <string name="store_theme_search">%1$d themes durchsuchen</string>
-    <string name="store_theme_header">von der community, gelistet auf omarchy.org/themes · installiert von GitHub</string>
+    <plurals name="store_theme_search">
+        <item quantity="one">%1$d theme durchsuchen</item>
+        <item quantity="other">%1$d themes durchsuchen</item>
+    </plurals>
+    <string name="store_theme_header">von der community, gelistet auf themes.omarchy.org · installiert von GitHub</string>
+    <string name="store_theme_sort">sortieren</string>
+    <string name="store_theme_sort_listed">wie gelistet</string>
+    <string name="store_theme_sort_newest">neueste</string>
+    <string name="store_theme_sort_rating">bewertung</string>
     <string name="store_theme_in_use">✓ aktiv</string>
     <string name="store_theme_light">hell</string>
     <string name="store_theme_dark">dunkel</string>
@@ -220,7 +243,7 @@
     <!-- %1$s is the theme's name, %2$d how many megabytes have downloaded. -->
     <string name="store_theme_installing">installiert %1$s… %2$d MB</string>
     <!-- %1$s is why, an error message from the system. -->
-    <string name="store_theme_catalog_failed">konnte omarchy.org/themes nicht laden: %1$s</string>
+    <string name="store_theme_catalog_failed">konnte themes.omarchy.org nicht laden: %1$s</string>
     <string name="store_theme_page_changed">die seite hat sich geändert, lesen klappt nicht mehr</string>
     <!-- %1$s is what the user gave as the theme's repo. -->
     <string name="store_theme_not_github">kein GitHub-repo: %1$s</string>
@@ -228,4 +251,26 @@
     <string name="store_theme_not_on_github">%1$s ist nicht auf GitHub</string>
     <string name="store_theme_no_colors">hat keine colors.toml oder alacritty.toml</string>
     <string name="store_theme_cant_move">kann das theme nicht an seinen platz schieben</string>
+    <string name="store_panels_title">panel-store</string>
+    <string name="store_panel_gesture_title">%1$s öffnen mit</string>
+    <string name="store_panel_instead">statt %1$s</string>
+    <string name="store_panel_not_now">später</string>
+    <string name="store_panel_on">✓ öffnet mit: %1$s</string>
+    <string name="store_panel_pick">geste wählen</string>
+    <string name="store_kind_wallpapers">animierte hintergründe</string>
+    <string name="store_kind_wallpaper">animierter hintergrund</string>
+    <string name="store_pick_wallpaper">tipp einen animierten hintergrund an und sieh, was er liest</string>
+    <string name="store_wallpapers_title">hintergrund-store</string>
+    <string name="store_chip_wallpapers">hintergründe</string>
+    <string name="store_wallpaper_place_title">%1$s anzeigen auf</string>
+    <string name="store_wallpaper_both">start- + sperrbildschirm</string>
+    <string name="store_wallpaper_on">✓ zu sehen auf: %1$s</string>
+    <string name="store_wallpaper_pick">bildschirm wählen</string>
+    <string name="store_added_wallpaper">✓ in den hintergrund-einstellungen</string>
+    <string name="store_goes_with">passt zu</string>
+    <string name="store_install_both">beide installieren</string>
+    <string name="store_install_all">alle %1$d installieren</string>
+    <string name="store_panel_will_open">öffnet mit: %1$s</string>
+    <string name="store_wallpaper_needs_android_13">zeigt hier vielleicht nur eine einzige farbe: mit shadern gezeichnete hintergründe brauchen Android 13</string>
+    <string name="store_chip_themes">themes</string>
 </resources>

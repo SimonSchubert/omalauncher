@@ -1,8 +1,8 @@
 package dev.omalauncher.widgets.runtime
 
 import dev.omalauncher.linux.ShellResult
-import dev.omalauncher.ui.EmbeddedBrowser
-import dev.omalauncher.ui.home.EmbeddedTerminal
+import dev.omalauncher.widgets.render.EmbeddedBrowser
+import dev.omalauncher.widgets.render.EmbeddedTerminal
 import dev.omalauncher.widgets.lang.Compiler
 import dev.omalauncher.widgets.lang.Program
 import dev.omalauncher.widgets.lang.Value
@@ -14,7 +14,6 @@ import org.junit.Test
 import java.io.File
 
 class WidgetInstanceBrowserTest {
-    /** A widget's services with only the pages real; a widget with no sources never asks for the rest. */
     private class Pages : Services {
         val made = ArrayList<EmbeddedBrowser>()
 
@@ -45,10 +44,10 @@ class WidgetInstanceBrowserTest {
 
         override suspend fun stream(
             command: String,
-            onLine: (String) -> Unit,
+            onLine: suspend (String) -> Unit,
         ) = error("no stream")
 
-        override fun android(name: String): Value = error("no android")
+        override suspend fun android(name: String): Value = error("no android")
 
         override fun act(
             name: String,
@@ -106,7 +105,6 @@ class WidgetInstanceBrowserTest {
 
         val first = w.browser(a, "https://a.example", false, 1.0)
         w.browser(b, "https://b.example", false, 1.0)
-        // a's url changed: its own page ends and a new one takes its place, so nothing else gives way.
         assertNotSame(first, w.browser(a, "https://a2.example", false, 1.0))
         assertTrue(errors.isEmpty())
     }
@@ -117,7 +115,7 @@ class WidgetInstanceBrowserTest {
         val a = Any()
 
         val page = w.browser(a, "https://a.example", false, 1.0)
-        w.stop()
+        w.stop().invoke()
         assertNotSame(page, w.browser(a, "https://a.example", false, 1.0))
         assertTrue(errors.isEmpty())
     }

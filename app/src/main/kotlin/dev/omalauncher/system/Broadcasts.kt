@@ -8,7 +8,6 @@ import android.database.ContentObserver
 import android.os.Build
 import android.os.Handler
 
-/** Registers [onReceive] for the system's broadcasts matching [filter], not other apps'; unregister what it returns. */
 fun Context.registerNotExported(
     filter: IntentFilter,
     onReceive: (Intent) -> Unit,
@@ -24,7 +23,6 @@ fun Context.registerNotExported(
     return receiver
 }
 
-/** A content observer that calls [changed] on [handler]'s thread for every change it's told of; register it with a content resolver. */
 fun changeObserver(
     handler: Handler,
     changed: () -> Unit,

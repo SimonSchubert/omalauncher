@@ -1,5 +1,6 @@
 package dev.omalauncher.ui.store
 
+import dev.omalauncher.ui.LocalPanelScrollEnd
 import android.content.ClipData
 import android.content.Context
 import android.content.Intent
@@ -39,9 +40,11 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
+import androidx.core.graphics.createBitmap
 import com.google.zxing.BarcodeFormat
 import com.google.zxing.EncodeHintType
 import com.google.zxing.common.BitMatrix
@@ -66,25 +69,17 @@ import kotlinx.coroutines.withContext
 import java.io.File
 import dev.omalauncher.ui.BracketAction
 import dev.omalauncher.ui.CodeBlock
-import dev.omalauncher.ui.LauncherStyle
+import dev.omalauncher.theme.LauncherStyle
 import dev.omalauncher.ui.Mono
 import dev.omalauncher.ui.OverlayPanel
-import dev.omalauncher.ui.Palette
+import dev.omalauncher.theme.Palette
 import dev.omalauncher.ui.ReadingWidth
 import dev.omalauncher.ui.TextSize
 import dev.omalauncher.ui.passesKeys
 
 /**
- * Shares a widget, the two ways there are:
- *
- * - as a QR code and a link (widgets/market/Share.kt): another phone scans the code and its launcher
- *   shows what the widget runs before adding it; Omarchy's Widgets app takes the same link. The whole
- *   file is in the link, after the `#`, so nothing is uploaded anywhere.
- * - to the widget store, for everyone: as an issue from the browser (widgets/market/Submit.kt),
- *   or [onPublish] hands it to the default agent, which opens a pull request and can add previews too.
- *   Null for a widget that isn't the user's own (from the store, or shared with them).
- *
- * [onCheck] has the default agent look for keys, tokens and anything personal in it first.
+ * Omarchy's Widgets app takes the same link (widgets/market/Share.kt). The whole file is in the link, after the `#`,
+ * so nothing is uploaded anywhere.
  */
 @Composable
 fun ShareWidgetScreen(
@@ -98,28 +93,23 @@ fun ShareWidgetScreen(
     val scope = rememberCoroutineScope()
     val file = spec.file
     val name = spec.name
-    // Reading, minifying, compressing and encoding take a moment on a big widget: off the main thread.
     val prepared by produceState<Prepared?>(null, file) { value = withContext(Dispatchers.Default) { prepare(file) } }
-    // Too big for one code: uploaded on request, the code holds a short link to it.
     var pasted by remember(file) { mutableStateOf<BitMatrix?>(null) }
     var uploading by remember(file) { mutableStateOf(false) }
     var uploadError by remember(file) { mutableStateOf<String?>(null) }
     var copied by remember(file) { mutableStateOf(false) }
     var showSource by remember(file) { mutableStateOf(false) }
 
-    // Keys on get QR code go on to share it, which takes its place once it's uploaded.
     val shareCode = remember { FocusRequester() }
-    OverlayPanel(stringResource(R.string.store_share_title, name), onDismiss, contentWidth = ReadingWidth) {
+    OverlayPanel(stringResource(R.string.store_share_title, name), onDismiss, contentWidth = ReadingWidth, scrollsUnderBars = true) {
         val prepared = prepared ?: return@OverlayPanel
         val text = prepared.text
         val link = prepared.link
         val code = pasted ?: prepared.code
-        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            // What goes out, first: keys or anything personal in it go along. Like the screen that receives it.
+        Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(LocalPanelScrollEnd.current), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             if (text != null) {
                 FlowRow {
                     BracketAction(stringResource(if (showSource) R.string.store_hide_file else R.string.store_show_file), Palette.accent) { showSource = !showSource }
-                    // The agent's check comes with your own look, not in place of it.
                     if (showSource) BracketAction(stringResource(R.string.store_check_secrets), Palette.accent, onClick = onCheck)
                 }
                 if (showSource) {
@@ -136,7 +126,6 @@ fun ShareWidgetScreen(
                             // Black on white whatever the theme: what cameras read best.
                             QrCode(code, square)
                         } else {
-                            // Where the code goes once it's uploaded: a stand-in, faded, under the one thing to do.
                             Box(square, contentAlignment = Alignment.Center) {
                                 QrCode(prepared.placeholder!!, Modifier.fillMaxSize().alpha(0.12f), dark = Palette.foreground, light = Color.Transparent)
                                 Column(
@@ -160,7 +149,7 @@ fun ShareWidgetScreen(
                                             uploading = false
                                         }
                                     }
-                                    BasicText(stringResource(R.string.store_share_uploads, Paste.HOST, Paste.DAYS), style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small))
+                                    BasicText(pluralStringResource(R.plurals.store_share_uploads, Paste.DAYS, Paste.HOST, Paste.DAYS), style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small))
                                     uploadError?.let { BasicText("✗ $it", style = Mono.copy(color = Palette.red, fontSize = TextSize.Small)) }
                                 }
                             }
@@ -171,8 +160,8 @@ fun ShareWidgetScreen(
                         when {
                             code == null && sendable -> stringResource(R.string.store_share_send_link)
                             code == null -> stringResource(R.string.store_share_too_big_link)
-                            pasted != null && sendable -> stringResource(R.string.store_share_pasted_permanent, Paste.HOST, Paste.DAYS)
-                            pasted != null -> stringResource(R.string.store_share_pasted, Paste.HOST, Paste.DAYS)
+                            pasted != null && sendable -> pluralStringResource(R.plurals.store_share_pasted_permanent, Paste.DAYS, Paste.HOST, Paste.DAYS)
+                            pasted != null -> pluralStringResource(R.plurals.store_share_pasted, Paste.DAYS, Paste.HOST, Paste.DAYS)
                             else -> stringResource(R.string.store_share_permanent)
                         },
                         style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small),
@@ -227,34 +216,24 @@ fun ShareWidgetScreen(
 
 /**
  * The longest whole-widget link the share sheet and the clipboard get: both go through a binder transaction, which
- * fails past about 1 MB (two bytes a character), and a widget near [Review.MAX_BYTES] makes a link of ~400K.
+ * fails past about 1 MB (two bytes a character), and a widget near [Review.MAX_BYTES] makes a link of ~600K.
  */
 private const val MAX_SENT_LINK = 100_000
 
-/** What the share screen shows, worked out off the main thread; nulls past the first that can't be had. */
 private class Prepared(
     val text: String?,
     val link: String?,
-    /** The code holding the whole widget, when it fits in one. */
     val code: BitMatrix?,
-    /** When it doesn't: a stand-in the size a pasted link's code comes out at, for what will replace it. */
     val placeholder: BitMatrix?,
 )
 
 private fun prepare(file: File): Prepared {
-    // Without page and order: where it sits on this home screen isn't part of the widget.
     val text = runCatching { Share.prepare(file.readText()) }.getOrNull() ?: return Prepared(null, null, null, null)
     if (text.toByteArray(Charsets.UTF_8).size > Review.MAX_BYTES) return Prepared(text, null, null, null)
-    // Without comments or indentation, the smallest it gets; the launcher it's shared with lays it out again.
     val link = Share.link(Share.minify(text))
     return if (Share.fits(link)) Prepared(text, link, qrCode(link), null) else Prepared(text, link, null, qrCode(Share.pasteLink("XXXXXXXXX")))
 }
 
-/**
- * The store from the browser, for someone without an agent or a GitHub username at hand: the file goes to
- * [Paste] (with its comments, for whoever reviews it) and GitHub's new-issue page opens linking to it.
- * Points out first what the store's review would turn down.
- */
 @Composable
 private fun StoreIssue(
     spec: WidgetSpec,
@@ -263,8 +242,6 @@ private fun StoreIssue(
     val context = LocalContext.current
     val resources = LocalResources.current
     val scope = rememberCoroutineScope()
-    // The folder is the maintainer's to pick; only the rest of the review applies. Under the kind's own folder, or a face
-    // or an app is turned down for being one.
     val review by produceState<Review?>(null, text) {
         val kind = spec.kind.word
         value = withContext(Dispatchers.Default) { Review("${kind}s/you/${Submit.slug(spec.name)}/$kind.owl", text) }
@@ -292,17 +269,16 @@ private fun StoreIssue(
     error?.let { BasicText(stringResource(R.string.store_upload_failed, it), style = Mono.copy(color = Palette.red, fontSize = TextSize.Small)) }
 }
 
-/** How the launcher names itself to [Paste]'s host, which asks clients to. */
+/** [Paste]'s host asks clients to name themselves. */
 internal fun userAgent() = "Omalauncher/${BuildConfig.VERSION_NAME} (Android; +https://play.google.com/store/apps/details?id=dev.omalauncher)"
 
-/** [code] as a PNG in the cache, 8 pixels a module, for other apps to read through the FileProvider. */
 private fun qrImage(
     context: Context,
     code: BitMatrix,
     slug: String,
 ): Uri {
     val scale = 8
-    val bitmap = Bitmap.createBitmap(code.width * scale, code.height * scale, Bitmap.Config.ARGB_8888)
+    val bitmap = createBitmap(code.width * scale, code.height * scale)
     val pixels = IntArray(bitmap.width * bitmap.height)
     for (y in 0 until bitmap.height) {
         for (x in 0 until bitmap.width) {
@@ -317,7 +293,7 @@ private fun qrImage(
     return FileProvider.getUriForFile(context, context.packageName + ".files", file)
 }
 
-/** [link] as a QR code at error correction L, the setting [Share.MAX_LINK] is measured for, with a 2-module margin. */
+/** [Share.MAX_LINK] is measured for error correction L and a 2-module margin. */
 internal fun qrCode(link: String): BitMatrix =
     QRCodeWriter().encode(
         link,

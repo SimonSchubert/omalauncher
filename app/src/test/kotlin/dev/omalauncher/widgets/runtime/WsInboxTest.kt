@@ -25,7 +25,6 @@ class WsInboxTest {
         assertEquals(listOf("b", "c") to 1, taken(inbox))
     }
 
-    /** Big messages: few of them fit, whatever the count allows. */
     @Test fun dropsTheOldestPastTheSize() {
         val inbox = WsInbox<String>(max = 256, maxSize = 100)
         listOf("a", "b", "c", "d").forEach { inbox.put(it, 40) }

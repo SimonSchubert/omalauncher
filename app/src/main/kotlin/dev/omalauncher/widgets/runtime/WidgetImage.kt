@@ -1,8 +1,16 @@
 package dev.omalauncher.widgets.runtime
 
 import android.graphics.Canvas
+import android.graphics.ImageDecoder
 import android.graphics.Paint
 import android.graphics.Picture
+import android.graphics.RenderNode
+import android.graphics.drawable.AnimatedImageDrawable
+import android.graphics.drawable.Drawable
+import android.os.Handler
+import android.os.Looper
+import androidx.annotation.MainThread
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ImageBitmap
@@ -12,28 +20,182 @@ import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.painter.Painter
 import com.caverock.androidsvg.SVG
+import dev.omalauncher.graphics.PixelArt
+import java.io.File
+import java.nio.ByteBuffer
 import kotlin.math.ceil
+import kotlin.math.max
+import kotlin.math.min
+import kotlin.math.roundToInt
+import kotlin.math.sqrt
 
-/** What an `Image` src or `image(...)` decodes to. */
 sealed interface WidgetImage {
-    /** Pixels: a PNG, JPEG or WebP, an app icon or album art. */
     data class Raster(val bitmap: ImageBitmap) : WidgetImage
 
-    /** An SVG, kept as drawing commands: sharp at any size, and a few KB however large it's drawn. */
-    class Vector(val picture: Picture) : WidgetImage
+    data class Pixels(val art: PixelArt) : WidgetImage
+
+    class Vector(val picture: Picture) : WidgetImage {
+        private val recorded by lazy { RenderNode("svg").apply { setPosition(0, 0, picture.width, picture.height) } }
+
+        val node: RenderNode
+            get() =
+                recorded.apply {
+                    if (!hasDisplayList()) {
+                        try {
+                            beginRecording(picture.width, picture.height).drawPicture(picture)
+                        } finally {
+                            endRecording()
+                        }
+                    }
+                }
+    }
+
+    class Animated(
+        val drawable: AnimatedImageDrawable,
+        val width: Int,
+        val height: Int,
+    ) : WidgetImage {
+        val frame = mutableIntStateOf(0)
+        private var playing = 0
+        private val handler = Handler(Looper.getMainLooper())
+        private val callback =
+            object : Drawable.Callback {
+                override fun invalidateDrawable(who: Drawable) {
+                    handler.post { frame.intValue++ }
+                }
+
+                override fun scheduleDrawable(
+                    who: Drawable,
+                    what: Runnable,
+                    `when`: Long,
+                ) {
+                    handler.postAtTime(what, who, `when`)
+                }
+
+                override fun unscheduleDrawable(
+                    who: Drawable,
+                    what: Runnable,
+                ) {
+                    handler.removeCallbacks(what, who)
+                }
+            }
+
+        init {
+            drawable.setBounds(0, 0, width, height)
+            drawable.callback = callback
+        }
+
+        @MainThread
+        fun setPlaying(active: Boolean) {
+            if (active) {
+                playing++
+                if (playing == 1) drawable.start()
+            } else if (playing > 0) {
+                playing--
+                if (playing == 0) drawable.stop()
+            }
+        }
+
+        @MainThread
+        fun stopAll() {
+            playing = 0
+            drawable.stop()
+        }
+    }
 }
 
-/** Whether [bytes] are an SVG: XML starts with '<' (after a BOM or blank space), which no PNG, JPEG or WebP does. */
+fun isMaybeAnimated(bytes: ByteArray): Boolean =
+    bytes.startsWith("GIF87a") || bytes.startsWith("GIF89a") || (bytes.startsWith("RIFF") && bytes.startsWith("WEBP", at = 8))
+
+private fun ByteArray.startsWith(
+    ascii: String,
+    at: Int = 0,
+): Boolean = size >= at + ascii.length && ascii.indices.all { this[at + it] == ascii[it].code.toByte() }
+
+fun scaledTargetSize(
+    width: Int,
+    height: Int,
+    maxSide: Int,
+    maxBytes: Long,
+): Pair<Int, Int>? {
+    if (width <= 0 || height <= 0 || maxSide <= 0 || maxBytes < 4L) return null
+    val longest = max(width, height).toDouble()
+    var scale = min(1.0, maxSide.toDouble() / longest)
+    val maxPixels = maxBytes / 4L
+    val scaledPixels = width * scale * height * scale
+    if (scaledPixels > maxPixels) {
+        scale *= sqrt(maxPixels.toDouble() / scaledPixels)
+    }
+    val w = max(1, (width * scale).roundToInt())
+    val h = max(1, (height * scale).roundToInt())
+    if (w.toLong() * h * 4L > maxBytes) return null
+    return w to h
+}
+
+fun decodeAnimated(
+    file: File,
+    maxSide: Int,
+    maxBytes: Long,
+): WidgetImage.Animated? = decodeAnimated(ImageDecoder.createSource(file), maxSide, maxBytes)
+
+fun decodeAnimated(
+    bytes: ByteArray,
+    maxSide: Int,
+    maxBytes: Long,
+): WidgetImage.Animated? = decodeAnimated(ImageDecoder.createSource(ByteBuffer.wrap(bytes)), maxSide, maxBytes)
+
+private class NotAnimated : Exception(null, null, false, false)
+
+private fun decodeAnimated(
+    source: ImageDecoder.Source,
+    maxSide: Int,
+    maxBytes: Long,
+): WidgetImage.Animated? =
+    try {
+        var tw = 0
+        var th = 0
+        val drawable =
+            ImageDecoder.decodeDrawable(source) { decoder, info, _ ->
+                if (!info.isAnimated) throw NotAnimated()
+                val (w, h) = scaledTargetSize(info.size.width, info.size.height, maxSide, maxBytes) ?: throw NotAnimated()
+                tw = w
+                th = h
+                decoder.setTargetSize(w, h)
+            }
+        (drawable as? AnimatedImageDrawable)?.let {
+            it.repeatCount = AnimatedImageDrawable.REPEAT_INFINITE
+            WidgetImage.Animated(it, tw, th)
+        }
+    } catch (_: Throwable) {
+        null
+    }
+
+fun drawAnimated(
+    canvas: Canvas,
+    image: WidgetImage.Animated,
+    x: Float,
+    y: Float,
+    w: Float,
+    h: Float,
+    filter: android.graphics.ColorFilter? = null,
+) {
+    image.frame.intValue
+    if (image.width <= 0 || image.height <= 0 || w <= 0f || h <= 0f) return
+    val save = canvas.save()
+    canvas.translate(x, y)
+    canvas.scale(w / image.width, h / image.height)
+    if (filter != null) canvas.saveLayer(0f, 0f, image.width.toFloat(), image.height.toFloat(), Paint().apply { colorFilter = filter })
+    image.drawable.draw(canvas)
+    canvas.restoreToCount(save)
+}
+
+/** XML starts with '<' (after a BOM or blank space), which no PNG, JPEG or WebP does. */
 fun isSvg(bytes: ByteArray): Boolean {
     var i = if (bytes.size >= 3 && bytes[0] == 0xEF.toByte() && bytes[1] == 0xBB.toByte() && bytes[2] == 0xBF.toByte()) 3 else 0
     while (i < bytes.size && bytes[i].toInt().toChar().isWhitespace()) i++
     return i < bytes.size && bytes[i] == '<'.code.toByte()
 }
 
-/**
- * An SVG as a [Picture] with the viewBox's proportions, scaled so its longer side is [SVG_SIDE]; it's drawn
- * scaled to wherever it goes. A viewBox comes from width/height when the file has none; with neither, null.
- */
 fun decodeSvg(bytes: ByteArray): Picture? =
     runCatching {
         val svg = SVG.getFromInputStream(bytes.inputStream())
@@ -47,10 +209,9 @@ fun decodeSvg(bytes: ByteArray): Picture? =
         svg.renderToPicture(ceil(box.width() * scale).toInt(), ceil(box.height() * scale).toInt())
     }.getOrNull()
 
-/** Draws [picture] stretched into the rectangle at [x], [y], [w] by [h], colored through [filter] if there is one. */
 fun drawPicture(
     canvas: Canvas,
-    picture: Picture,
+    image: WidgetImage.Vector,
     x: Float,
     y: Float,
     w: Float,
@@ -58,6 +219,7 @@ fun drawPicture(
     filter: android.graphics.ColorFilter? = null,
     alpha: Float = 1f,
 ) {
+    val picture = image.picture
     if (picture.width <= 0 || picture.height <= 0 || w <= 0 || h <= 0) return
     val save =
         if (filter != null || alpha < 1f) {
@@ -67,12 +229,13 @@ fun drawPicture(
         }
     canvas.translate(x, y)
     canvas.scale(w / picture.width, h / picture.height)
-    canvas.drawPicture(picture)
+    if (canvas.isHardwareAccelerated) canvas.drawRenderNode(image.node) else canvas.drawPicture(picture)
     canvas.restoreToCount(save)
 }
 
-/** A [WidgetImage.Vector] for Compose's Image, which scales it by `contentScale` like a bitmap. */
-class PicturePainter(private val picture: Picture) : Painter() {
+class PicturePainter(private val image: WidgetImage.Vector) : Painter() {
+    private val picture = image.picture
+
     private var filter: ColorFilter? = null
     private var alpha = 1f
 
@@ -89,9 +252,8 @@ class PicturePainter(private val picture: Picture) : Painter() {
     }
 
     override fun DrawScope.onDraw() {
-        drawIntoCanvas { drawPicture(it.nativeCanvas, picture, 0f, 0f, size.width, size.height, filter?.asAndroidColorFilter(), alpha) }
+        drawIntoCanvas { drawPicture(it.nativeCanvas, image, 0f, 0f, size.width, size.height, filter?.asAndroidColorFilter(), alpha) }
     }
 }
 
-/** The longer side of an SVG's [Picture]; only proportions matter, as it's drawn scaled. */
 private const val SVG_SIDE = 1000f

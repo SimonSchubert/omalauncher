@@ -25,7 +25,6 @@ fun killTree(process: Process) {
         // processes went to init, out of the tree, and spin untraced until the phone restarts (#317).
         killUntracedGuests()
     }
-    // Closes the pipes too.
     process.destroy()
 }
 
@@ -42,7 +41,6 @@ private fun killUntracedGuests() {
     }
 }
 
-/** Whether a process with this /proc exe link and status is a guest process (run by proot's loader) without a tracer. */
 internal fun untracedGuest(
     exe: String?,
     status: String?,
@@ -63,7 +61,6 @@ private fun pidOf(process: Process): Int? = Regex("""pid=(\d+)""").find(process.
 internal fun statFields(proc: File): List<String>? =
     runCatching { File(proc, "stat").readText() }.getOrNull()?.substringAfterLast(')')?.trim()?.split(' ')
 
-/** Every process under [root], from /proc's parent links; our own are the only ones we can read. */
 private fun descendants(root: Int): List<Int> {
     val children = HashMap<Int, MutableList<Int>>()
     for (dir in File("/proc").listFiles().orEmpty()) {

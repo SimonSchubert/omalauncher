@@ -4,15 +4,12 @@ import android.content.Context
 import android.net.Uri
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import dev.omalauncher.storage.showingStorage
 import kotlinx.coroutines.CompletableDeferred
 
-/**
- * Android's file picker for `omalauncher pick`: any file on the phone, Download's included, which no folder grant
- * reaches. Its own task, out of Recents; shows nothing itself, and hands what was picked (nothing, if backed out of)
- * to [picked].
- */
+/** Android's file picker reaches any file, Download's included, which no folder grant does. */
 class PickActivity : ComponentActivity() {
     private val pick =
         registerForActivityResult(
@@ -27,12 +24,30 @@ class PickActivity : ComponentActivity() {
             finish()
         }
 
+    private val photo =
+        registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+            answer(listOfNotNull(uri))
+            finish()
+        }
+
+    private val photos =
+        registerForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(MAX_PHOTOS)) { uris ->
+            answer(uris)
+            finish()
+        }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        // Brought back after the process was gone: nothing's waiting for the files.
         if (savedInstanceState != null && waiting == null) return finish()
         if (savedInstanceState == null) {
-            runCatching { pick.launch(arrayOf("*/*")) }.onFailure {
+            val images = PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
+            runCatching {
+                when (intent.getStringExtra(EXTRA_PHOTOS)) {
+                    PHOTO -> photo.launch(images)
+                    PHOTOS -> photos.launch(images)
+                    else -> pick.launch(arrayOf("*/*"))
+                }
+            }.onFailure {
                 answer(emptyList())
                 finish()
             }
@@ -45,9 +60,13 @@ class PickActivity : ComponentActivity() {
     }
 
     companion object {
+        const val EXTRA_PHOTOS = "photos"
+        const val PHOTO = "one"
+        const val PHOTOS = "many"
+        const val MAX_PHOTOS = 20
+
         @Volatile private var waiting: CompletableDeferred<List<Uri>>? = null
 
-        /** What the picker gives the request that opened it; a later one takes its place, the earlier gets nothing. */
         fun picked(): CompletableDeferred<List<Uri>> = CompletableDeferred<List<Uri>>().also { waiting?.complete(emptyList()); waiting = it }
 
         private fun answer(uris: List<Uri>) {

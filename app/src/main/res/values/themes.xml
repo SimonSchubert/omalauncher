@@ -10,6 +10,8 @@
         <item name="android:windowBackground">#FF1A1B26</item>
     </style>
 
+    <style name="Theme.Omalauncher.LinuxWindow" parent="Theme.Omalauncher.Window" />
+
     <!-- Only a dialog shows, over the app that opened it. -->
     <style name="Theme.Omalauncher.Dialog" parent="android:Theme.Material.NoActionBar">
         <item name="android:windowBackground">@android:color/transparent</item>

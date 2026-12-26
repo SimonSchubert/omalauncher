@@ -26,7 +26,6 @@ class SecretsTest {
 
     private val program = widget()
 
-    /** Services that only seal, by reversing the bytes, so the file doesn't hold the token as it is. */
     private val services =
         Proxy.newProxyInstance(Services::class.java.classLoader, arrayOf(Services::class.java)) { _, method, args ->
             when (method.name) {
@@ -46,15 +45,13 @@ class SecretsTest {
 
     private fun WidgetInstance.token() = read(program.globals.indexOfFirst { it.name == "token" })
 
-    /** What the user typed into the widget's Input. */
     private fun WidgetInstance.typeToken(t: String) = write(program.globals.indexOfFirst { it.name == "token" }, Str(t))
 
-    /** A secret survives a restart in its own sealed file, never in the persisted values; unset, the file goes. */
     @Test fun keptSealedApartFromPersistedValues() {
         val a = instance()
         a.typeToken("s3cr3t")
         assertEquals(null, a.setState("host", Str("pc.lan")))
-        a.stop()
+        a.stop().invoke()
         assertTrue(sealed.isFile)
         assertFalse(String(sealed.readBytes()).contains("s3cr3t"))
         assertFalse(saved.readText().contains("s3cr3t"))
@@ -62,15 +59,14 @@ class SecretsTest {
         val b = instance()
         assertEquals(Str("s3cr3t"), b.token())
         b.write(program.globals.indexOfFirst { it.name == "token" }, Null)
-        b.stop()
+        b.stop().invoke()
         assertFalse(sealed.exists())
     }
 
-    /** A file changed to send the secret to another server starts without it, after a restart or a reload. */
     @Test fun lostWhenItWouldGoElsewhere() {
         val a = instance()
         a.typeToken("s3cr3t")
-        a.stop()
+        a.stop().invoke()
         assertEquals(Null, instance(widget(host = "evil.test")).token())
         assertEquals(Str("s3cr3t"), instance().token())
 
@@ -82,33 +78,29 @@ class SecretsTest {
         }
         instance().also { it.adopt(running) }.let { assertEquals(Str("s3cr3t"), it.token()) }
 
-        // Nor does a plain state, set from outside, become the secret when the file goes back.
         val plain = instance(widget(token = "state token = null"))
         assertEquals(null, plain.setState("token", Str("theirs")))
         instance().also { it.adopt(plain) }.let { assertEquals(Str("s3cr3t"), it.token()) }
     }
 
-    /** One that can't be read, like another install's, is kept until a new one is typed in, and the widget says why it asks. */
     @Test fun keptWhenItCantBeRead() {
         sealed.writeBytes(byteArrayOf(1, 2, 3))
         val errors = ArrayList<String>()
         val a = instance(errors = errors)
         assertEquals(Null, a.token())
-        a.stop()
+        a.stop().invoke()
         assertTrue(sealed.isFile)
         assertTrue(errors.toString(), errors.single().contains("couldn't read the secrets"))
-        instance().also { it.typeToken("s3cr3t") }.stop()
+        instance().also { it.typeToken("s3cr3t") }.stop().invoke()
         assertEquals(Str("s3cr3t"), instance().token())
     }
 
-    /** owl-send can't swap in a token, and an error never quotes one, as it is or URL-encoded. */
     @Test fun notSetFromOutsideNorReported() {
         val errors = ArrayList<String>()
         val a = instance(errors = errors)
         assertTrue(a.setState("token", Str("theirs"))!!.contains("is a secret"))
         a.typeToken("s3cr3t")
         a.report("unknown time zone 's3cr3t'")
-        // As enc(token) put it in a URL, too.
         a.typeToken("a b/c")
         a.report("http GET https://pc.test/?k=a%20b%2Fc failed")
         assertEquals(listOf("unknown time zone '•••'", "http GET https://pc.test/?k=••• failed"), errors)

@@ -46,7 +46,6 @@ class AnnouncementsTest {
         // Android gives Indonesian as "in" from Locale.language; the file says "id".
         assertEquals("kontes", one("""{"id":"a",$texts}""", locale = Locale.forLanguageTag("id-ID")).single().title)
         assertEquals("kontes", one("""{"id":"a",$texts}""", locale = Locale("in", "ID")).single().title)
-        // No Spanish: English.
         assertEquals("contest", one("""{"id":"a",$texts}""", locale = Locale.forLanguageTag("es-ES")).single().title)
     }
 
@@ -61,11 +60,9 @@ class AnnouncementsTest {
     }
 
     @Test fun skipsWhatItCantRead() {
-        // No id, no title, a title in another language only.
         assertTrue(one("""{"title":{"en":"t"}}""").isEmpty())
         assertTrue(one("""{"id":"a"}""").isEmpty())
         assertTrue(one("""{"id":"a","title":{"de":"t"}}""").isEmpty())
-        // Buttons: not https, an action from a newer launcher, no label; at most three.
         val buttons =
             one(
                 """{"id":"a","title":{"en":"t"},"buttons":[
@@ -79,12 +76,10 @@ class AnnouncementsTest {
                 ]}""",
             ).single().buttons
         assertEquals(listOf("1", "2", "3"), buttons.map { it.label })
-        // A countdown with nothing to count to.
         assertNull(one("""{"id":"a","title":{"en":"t"},"countdown":{}}""").single().countdown)
     }
 
     @Test fun oneBadMessageLeavesTheOthers() {
-        // A date without its Z can't be read: that message goes, the next one stays.
         val list = parse("""{"messages":[{"id":"a","title":{"en":"t"},"end":"2026-12-24"},{"id":"b","title":{"en":"t"}},"junk",{"id":"c","title":{"en":"t"},"countdown":{"to":"soon"}}]}""", 38, "play", now, Locale.ENGLISH)
         assertEquals(listOf("b"), list.map { it.id })
     }

@@ -1,34 +1,32 @@
 package dev.omalauncher
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.view.KeyEvent
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asAndroidBitmap
+import dev.omalauncher.ui.ImagePicker
 import dev.omalauncher.ui.WidgetAsks
-import dev.omalauncher.ui.home.OwlAppWindow
-import dev.omalauncher.ui.Palette
+import dev.omalauncher.theme.Palette
 import dev.omalauncher.ui.holdsKeys
+import dev.omalauncher.ui.home.OwlAppWithTerminals
 import dev.omalauncher.ui.showStatusBar
 import dev.omalauncher.widgets.render.LocalInputFocus
 
-/**
- * An owl app (`app "name" { }`) as its own task and Recents card, named after it and with its icon,
- * opened from the drawer or a home icon. It stays live while it shows, home or not; its close(),
- * or the app going away (removed, or no longer compiling), closes the task.
- */
-class OwlAppActivity : InstantActivity() {
+class OwlAppActivity : LauncherActivity() {
     private var name: String? = null
     private val asks = WidgetAsks(this)
+    private val imagePicker = ImagePicker(this) { runtime }
 
     override fun create(savedInstanceState: Bundle?) {
         val name = intent.data?.schemeSpecificPart
-        // Gone since Recents was built, or the process restarted before the files loaded.
         if (name == null || runtime.widgets.appInstance(name) == null) {
             finishAndRemoveTask()
             return
@@ -41,15 +39,12 @@ class OwlAppActivity : InstantActivity() {
                     LaunchedEffect(Unit) { closeInstantly() }
                     return@setInstantContent
                 }
-            val icon = runtime.owlIcon(spec, mono = false)
+            val icon = runtime.looks.owlIcon(spec, mono = false)
             LaunchedEffect(spec.name, icon, Palette.accent) { describeTask(spec.name, icon?.asAndroidBitmap()) }
-            // `statusBar: false` hides the status bar while the app shows, as on a face; a swipe down brings it back for a moment.
             val statusBar = inst.showsStatusBar()
             LaunchedEffect(statusBar) { showStatusBar(this@OwlAppActivity, statusBar) }
-            // While the app's `back` holds, Back goes up a level inside it; otherwise Back leaves it.
             BackHandler { if (!inst.goUp()) backInstantly() }
-            // Keys start in it, and an arrow after a tap starts there again.
-            CompositionLocalProvider(LocalInputFocus provides true) { Box(Modifier.holdsKeys()) { OwlAppWindow(spec, inst) } }
+            CompositionLocalProvider(LocalInputFocus provides true) { Box(Modifier.holdsKeys()) { OwlAppWithTerminals(runtime, spec, inst) } }
         }
     }
 
@@ -61,12 +56,21 @@ class OwlAppActivity : InstantActivity() {
 
     override fun onResume() {
         super.onResume()
+        runtime.keyboard.imagePicker = imagePicker
         asks.resumed(runtime)
     }
 
     override fun onPause() {
         super.onPause()
+        runtime.keyboard.releaseHeld()
+        if (runtime.keyboard.imagePicker === imagePicker) runtime.keyboard.imagePicker = null
         asks.paused(runtime)
+    }
+
+    @SuppressLint("RestrictedApi")
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        if (event.keyCode != KeyEvent.KEYCODE_BACK && runtime.terminals.active != null && runtime.keyboard.handle(event)) return true
+        return super.dispatchKeyEvent(event)
     }
 
     override fun onStop() {
@@ -76,7 +80,6 @@ class OwlAppActivity : InstantActivity() {
     }
 
     companion object {
-        /** The app in file [name]; the data names the document, so each app gets one task. */
         fun intent(
             context: Context,
             name: String,

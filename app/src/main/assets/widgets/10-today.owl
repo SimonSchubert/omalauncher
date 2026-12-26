@@ -3,13 +3,13 @@ widget "today" {
   order: 1
   size: 3x3
   minSize: 2x2
-  meta { description: "The date and the weather where you are: a city you type, or the phone's location once you allow it, or else by IP. Tap it for the next 24 hours, three days, wind, UV, sun and moon. Tap °C or °F to switch"; version: "1.8"; license: "MIT"; category: "world"; owl: 18 }
+  meta { description: "The date and the weather where you are: a city you type, or the phone's location once you allow it, or else by IP. Tap it for the next 24 hours, three days, wind, UV, sun and moon. Tap °C or °F to switch, and wttr.in or Open-Meteo to pick the source"; version: "1.14"; license: "MIT"; category: "world"; owl: 34 }
 
   // What it says, in the phone's language where it has a set. wttr names the sky and the moon in English, and
   // its own Indonesian misses newer conditions, so other languages name them from wttr's codes.
   strings {
     en {
-      title: "weather"; loading: "weather…"; offline: "weather offline"; city: "city · empty = auto"; here: "use my location"
+      title: "weather"; loading: "weather…"; offline: "weather offline"; city: "city · empty = auto"; here: "use my location"; source: "source"
       feels: "feels"; humidity: "humidity"; rainToday: "rain today"; uv: "uv index"; pressure: "pressure"
       visibility: "visibility"; next24: "next 24 hours"; now: "now"; days: "3 days"; today: "today"
       sunrise: "sunrise"; sunset: "sunset"; moon: "moon"; kmh: "km/h"; yr: "open yr.no ↗"
@@ -21,10 +21,11 @@ widget "today" {
       phase: (phase, lit) => "${lower(phase)} · ${lit}% lit"
     }
     id {
-      title: "cuaca"; loading: "cuaca…"; offline: "cuaca offline"; city: "kota · kosong = otomatis"; here: "pakai lokasi saya"
+      title: "cuaca"; loading: "cuaca…"; offline: "cuaca offline"; city: "kota · kosong = otomatis"; here: "pakai lokasi saya"; source: "sumber"
       feels: "terasa"; humidity: "kelembapan"; rainToday: "hujan hari ini"; uv: "indeks uv"; pressure: "tekanan"
       visibility: "jarak pandang"; next24: "24 jam ke depan"; now: "kini"; days: "3 hari"; today: "hari ini"
       sunrise: "terbit"; sunset: "terbenam"; moon: "bulan"; kmh: "km/jam"; yr: "buka yr.no ↗"
+      monthYear: "MMMM yyyy"
       sky: (code, desc) => get({
         "113": "cerah", "116": "cerah berawan", "119": "berawan", "122": "mendung", "143": "kabut tipis",
         "176": "hujan lokal", "179": "salju lokal", "182": "hujan salju lokal", "185": "gerimis beku lokal",
@@ -54,10 +55,11 @@ widget "today" {
       }, phase, lower(phase)) + " · ${lit}% terang"
     }
     es {
-      title: "clima"; loading: "clima…"; offline: "clima sin conexión"; city: "ciudad · vacío = auto"; here: "usar mi ubicación"
+      title: "clima"; loading: "clima…"; offline: "clima sin conexión"; city: "ciudad · vacío = auto"; here: "usar mi ubicación"; source: "fuente"
       feels: "sensación"; humidity: "humedad"; rainToday: "lluvia hoy"; uv: "índice uv"; pressure: "presión"
       visibility: "visibilidad"; next24: "próximas 24 horas"; now: "ahora"; days: "3 días"; today: "hoy"
       sunrise: "amanecer"; sunset: "atardecer"; moon: "luna"; kmh: "km/h"; yr: "abrir yr.no ↗"
+      monthYear: "MMMM yyyy"
       sky: (code, desc) => get({
         "113": "despejado", "116": "parcialmente nublado", "119": "nublado", "122": "cubierto", "143": "neblina",
         "176": "lluvia dispersa", "179": "nieve dispersa", "182": "aguanieve dispersa", "185": "llovizna helada dispersa",
@@ -87,10 +89,11 @@ widget "today" {
       }, phase, lower(phase)) + " · ${lit}% iluminada"
     }
     pt {
-      title: "clima"; loading: "clima…"; offline: "clima offline"; city: "cidade · vazio = auto"; here: "usar minha localização"
+      title: "clima"; loading: "clima…"; offline: "clima offline"; city: "cidade · vazio = auto"; here: "usar minha localização"; source: "fonte"
       feels: "sensação"; humidity: "umidade"; rainToday: "chuva hoje"; uv: "índice uv"; pressure: "pressão"
       visibility: "visibilidade"; next24: "próximas 24 horas"; now: "agora"; days: "3 dias"; today: "hoje"
       sunrise: "nascer do sol"; sunset: "pôr do sol"; moon: "lua"; kmh: "km/h"; yr: "abrir yr.no ↗"
+      monthYear: "MMMM yyyy"
       sky: (code, desc) => get({
         "113": "céu limpo", "116": "parcialmente nublado", "119": "nublado", "122": "encoberto", "143": "névoa",
         "176": "chuva isolada", "179": "neve isolada", "182": "chuva com neve isolada", "185": "garoa congelante isolada",
@@ -120,10 +123,11 @@ widget "today" {
       }, phase, lower(phase)) + " · ${lit}% iluminada"
     }
     de {
-      title: "wetter"; loading: "wetter…"; offline: "wetter offline"; city: "stadt · leer = auto"; here: "meinen standort nutzen"
+      title: "wetter"; loading: "wetter…"; offline: "wetter offline"; city: "stadt · leer = auto"; here: "meinen standort nutzen"; source: "quelle"
       feels: "gefühlt"; humidity: "luftfeuchte"; rainToday: "regen heute"; uv: "uv-index"; pressure: "luftdruck"
       visibility: "sichtweite"; next24: "nächste 24 stunden"; now: "jetzt"; days: "3 tage"; today: "heute"
       sunrise: "aufgang"; sunset: "untergang"; moon: "mond"; kmh: "km/h"; yr: "yr.no öffnen ↗"
+      monthYear: "MMMM yyyy"
       sky: (code, desc) => get({
         "113": "klar", "116": "teils bewölkt", "119": "bewölkt", "122": "bedeckt", "143": "dunst",
         "176": "örtlich regen", "179": "örtlich schnee", "182": "örtlich schneeregen", "185": "örtlich gefrierender niesel",
@@ -153,10 +157,11 @@ widget "today" {
       }, phase, lower(phase)) + " · ${lit}% beleuchtet"
     }
     zh {
-      title: "天气"; loading: "天气…"; offline: "获取不到天气"; city: "城市 · 留空 = 自动"; here: "使用我的位置"
+      title: "天气"; loading: "天气…"; offline: "获取不到天气"; city: "城市 · 留空 = 自动"; here: "使用我的位置"; source: "来源"
       feels: "体感"; humidity: "湿度"; rainToday: "今日降水"; uv: "紫外线指数"; pressure: "气压"
       visibility: "能见度"; next24: "未来 24 小时"; now: "现在"; days: "未来 3 天"; today: "今天"
       sunrise: "日出"; sunset: "日落"; moon: "月亮"; kmh: "km/h"; yr: "打开 yr.no ↗"
+      monthYear: "MMMM yyyy"
       sky: (code, desc) => get({
         "113": "晴", "116": "局部多云", "119": "多云", "122": "阴", "143": "薄雾",
         "176": "局部有雨", "179": "局部有雪", "182": "局部雨夹雪", "185": "局部冻毛毛雨",
@@ -185,11 +190,45 @@ widget "today" {
         "Last Quarter": "下弦月", "Waning Crescent": "残月"
       }, phase, lower(phase)) + " · 照亮 ${lit}%"
     }
+    zht {
+      title: "天氣"; loading: "天氣…"; offline: "無法取得天氣"; city: "城市 · 留空 = 自動"; here: "使用我的位置"; source: "來源"
+      feels: "體感"; humidity: "濕度"; rainToday: "今日降雨"; uv: "紫外線指數"; pressure: "氣壓"
+      visibility: "能見度"; next24: "未來 24 小時"; now: "現在"; days: "未來 3 天"; today: "今天"
+      sunrise: "日出"; sunset: "日落"; moon: "月亮"; kmh: "km/h"; yr: "開啟 yr.no ↗"
+      monthYear: "MMMM yyyy"
+      sky: (code, desc) => get({
+        "113": "晴", "116": "局部多雲", "119": "多雲", "122": "陰", "143": "薄霧",
+        "176": "局部有雨", "179": "局部有雪", "182": "局部雨夾雪", "185": "局部凍毛毛雨",
+        "200": "雷雨", "227": "吹雪", "230": "暴風雪", "248": "霧", "260": "凍霧",
+        "263": "局部毛毛雨", "266": "毛毛雨", "281": "凍毛毛雨", "284": "強凍毛毛雨",
+        "293": "局部小雨", "296": "小雨", "299": "間歇中雨", "302": "中雨",
+        "305": "間歇大雨", "308": "大雨", "311": "小凍雨", "314": "大凍雨",
+        "317": "小雨夾雪", "320": "大雨夾雪", "323": "局部小雪", "326": "小雪",
+        "329": "局部中雪", "332": "中雪", "335": "局部大雪", "338": "大雪",
+        "350": "冰珠", "353": "小陣雨", "356": "大陣雨", "359": "暴雨",
+        "362": "小陣雨夾雪", "365": "大陣雨夾雪", "368": "小陣雪",
+        "371": "大陣雪", "374": "小陣冰珠", "377": "大陣冰珠",
+        "386": "雷陣雨", "389": "強雷陣雨", "392": "小雷陣雪",
+        "395": "大雷陣雪"
+      }, code, lower(trim(desc)))
+      wind: dir => get({
+        "N": "北風", "NNE": "北風", "NE": "東北風", "ENE": "東風", "E": "東風", "ESE": "東風",
+        "SE": "東南風", "SSE": "南風", "S": "南風", "SSW": "南風", "SW": "西南風", "WSW": "西風",
+        "W": "西風", "WNW": "西風", "NW": "西北風", "NNW": "北風"
+      }, dir, "風向 ${dir}")
+      uvLevel: uv => uv >= 8 ? "很強" : uv >= 6 ? "強" : uv >= 3 ? "中等" : "弱"
+      phase: (phase, lit) => get({
+        "New Moon": "新月", "Waxing Crescent": "蛾眉月", "First Quarter": "上弦月",
+        "Waxing Gibbous": "盈凸月", "Full Moon": "滿月", "Waning Gibbous": "虧凸月",
+        "Last Quarter": "下弦月", "Waning Crescent": "殘月"
+      }, phase, lower(phase)) + " · 亮面 ${lit}%"
+    }
     ru {
-      title: "погода"; loading: "погода…"; offline: "погода офлайн"; city: "город · пусто = авто"; here: "моё местоположение"
+      title: "погода"; loading: "погода…"; offline: "погода офлайн"; city: "город · пусто = авто"; here: "моё местоположение"; source: "источник"
       feels: "по ощущению"; humidity: "влажность"; rainToday: "осадки сегодня"; uv: "уф-индекс"; pressure: "давление"
       visibility: "видимость"; next24: "ближайшие 24 часа"; now: "сейчас"; days: "3 дня"; today: "сегодня"
       sunrise: "восход"; sunset: "закат"; moon: "луна"; kmh: "км/ч"; yr: "открыть yr.no ↗"
+      monthYear: "LLLL yyyy"
       sky: (code, desc) => get({
         "113": "ясно", "116": "переменная облачность", "119": "облачно", "122": "пасмурно", "143": "дымка",
         "176": "местами дождь", "179": "местами снег", "182": "местами мокрый снег", "185": "местами ледяная морось",
@@ -219,7 +258,7 @@ widget "today" {
       }, phase, lower(phase)) + " · освещено ${lit}%"
     }
     ja {
-      title: "天気"; loading: "天気…"; offline: "天気を取得できません"; city: "都市 · 空欄 = 自動"; here: "現在地を使う"
+      title: "天気"; loading: "天気…"; offline: "天気を取得できません"; city: "都市 · 空欄 = 自動"; here: "現在地を使う"; source: "情報源"
       feels: "体感"; humidity: "湿度"; rainToday: "今日の降水"; uv: "UV 指数"; pressure: "気圧"
       visibility: "視程"; next24: "今後 24 時間"; now: "現在"; days: "3 日間"; today: "今日"
       sunrise: "日の出"; sunset: "日の入り"; moon: "月"; kmh: "km/h"; yr: "yr.no を開く ↗"
@@ -254,10 +293,11 @@ widget "today" {
       }, phase, lower(phase)) + " · 輝面率 ${lit}%"
     }
     uk {
-      title: "погода"; loading: "погода…"; offline: "погода офлайн"; city: "місто · порожньо = авто"; here: "моє місцезнаходження"
+      title: "погода"; loading: "погода…"; offline: "погода офлайн"; city: "місто · порожньо = авто"; here: "моє місцезнаходження"; source: "джерело"
       feels: "відчувається як"; humidity: "вологість"; rainToday: "опади сьогодні"; uv: "уф-індекс"; pressure: "тиск"
       visibility: "видимість"; next24: "найближчі 24 години"; now: "зараз"; days: "3 дні"; today: "сьогодні"
       sunrise: "схід"; sunset: "захід"; moon: "місяць"; kmh: "км/год"; yr: "відкрити yr.no ↗"
+      monthYear: "LLLL yyyy"
       sky: (code, desc) => get({
         "113": "ясно", "116": "мінлива хмарність", "119": "хмарно", "122": "похмуро", "143": "серпанок",
         "176": "місцями дощ", "179": "місцями сніг", "182": "місцями мокрий сніг", "185": "місцями крижана мряка",
@@ -287,10 +327,11 @@ widget "today" {
       }, phase, lower(phase)) + " · освітлено ${lit}%"
     }
     fr {
-      title: "météo"; loading: "météo…"; offline: "météo hors ligne"; city: "ville · vide = auto"; here: "utiliser ma position"
+      title: "météo"; loading: "météo…"; offline: "météo hors ligne"; city: "ville · vide = auto"; here: "utiliser ma position"; source: "source"
       feels: "ressenti"; humidity: "humidité"; rainToday: "pluie aujourd’hui"; uv: "indice uv"; pressure: "pression"
       visibility: "visibilité"; next24: "prochaines 24 heures"; now: "maint."; days: "3 jours"; today: "auj."
       sunrise: "lever"; sunset: "coucher"; moon: "lune"; kmh: "km/h"; yr: "ouvrir yr.no ↗"
+      monthYear: "MMMM yyyy"
       sky: (code, desc) => get({
         "113": "dégagé", "116": "partiellement nuageux", "119": "nuageux", "122": "couvert", "143": "brume",
         "176": "pluie éparse", "179": "neige éparse", "182": "neige fondue éparse", "185": "bruine verglaçante éparse",
@@ -320,10 +361,11 @@ widget "today" {
       }, phase, lower(phase)) + " · éclairée à ${lit} %"
     }
     tr {
-      title: "hava durumu"; loading: "hava durumu…"; offline: "hava durumu çevrimdışı"; city: "şehir · boş = otomatik"; here: "konumumu kullan"
+      title: "hava durumu"; loading: "hava durumu…"; offline: "hava durumu çevrimdışı"; city: "şehir · boş = otomatik"; here: "konumumu kullan"; source: "kaynak"
       feels: "hissedilen"; humidity: "nem"; rainToday: "bugün yağış"; uv: "uv indeksi"; pressure: "basınç"
       visibility: "görüş"; next24: "önümüzdeki 24 saat"; now: "şimdi"; days: "3 gün"; today: "bugün"
       sunrise: "gün doğumu"; sunset: "gün batımı"; moon: "ay"; kmh: "km/sa"; yr: "yr.no’yu aç ↗"
+      monthYear: "MMMM yyyy"
       sky: (code, desc) => get({
         "113": "açık", "116": "parçalı bulutlu", "119": "bulutlu", "122": "kapalı", "143": "pus",
         "176": "yer yer yağmur", "179": "yer yer kar", "182": "yer yer sulu kar", "185": "yer yer donan çisenti",
@@ -354,10 +396,11 @@ widget "today" {
       }, phase, lower(phase)) + " · %${lit} aydınlık"
     }
     it {
-      title: "meteo"; loading: "meteo…"; offline: "meteo offline"; city: "città · vuoto = auto"; here: "usa la mia posizione"
+      title: "meteo"; loading: "meteo…"; offline: "meteo offline"; city: "città · vuoto = auto"; here: "usa la mia posizione"; source: "fonte"
       feels: "percepita"; humidity: "umidità"; rainToday: "pioggia oggi"; uv: "indice uv"; pressure: "pressione"
       visibility: "visibilità"; next24: "prossime 24 ore"; now: "ora"; days: "3 giorni"; today: "oggi"
       sunrise: "alba"; sunset: "tramonto"; moon: "luna"; kmh: "km/h"; yr: "apri yr.no ↗"
+      monthYear: "MMMM yyyy"
       sky: (code, desc) => get({
         "113": "sereno", "116": "parzialmente nuvoloso", "119": "nuvoloso", "122": "coperto", "143": "foschia",
         "176": "pioggia sparsa", "179": "neve sparsa", "182": "nevischio sparso", "185": "pioviggine gelata sparsa",
@@ -387,10 +430,11 @@ widget "today" {
       }, phase, lower(phase)) + " · illuminata al ${lit}%"
     }
     vi {
-      title: "thời tiết"; loading: "thời tiết…"; offline: "thời tiết ngoại tuyến"; city: "thành phố · trống = tự động"; here: "dùng vị trí của tôi"
+      title: "thời tiết"; loading: "thời tiết…"; offline: "thời tiết ngoại tuyến"; city: "thành phố · trống = tự động"; here: "dùng vị trí của tôi"; source: "nguồn"
       feels: "cảm giác"; humidity: "độ ẩm"; rainToday: "mưa hôm nay"; uv: "chỉ số uv"; pressure: "áp suất"
       visibility: "tầm nhìn"; next24: "24 giờ tới"; now: "bây giờ"; days: "3 ngày"; today: "hôm nay"
       sunrise: "bình minh"; sunset: "hoàng hôn"; moon: "mặt trăng"; kmh: "km/h"; yr: "mở yr.no ↗"
+      monthYear: "MMMM yyyy"
       sky: (code, desc) => get({
         "113": "quang đãng", "116": "ít mây", "119": "nhiều mây", "122": "u ám", "143": "sương mù nhẹ",
         "176": "mưa rải rác", "179": "tuyết rải rác", "182": "mưa tuyết rải rác", "185": "mưa phùn băng giá rải rác",
@@ -419,6 +463,485 @@ widget "today" {
         "Last Quarter": "hạ huyền", "Waning Crescent": "lưỡi liềm cuối tháng"
       }, phase, lower(phase)) + " · sáng ${lit}%"
     }
+    ar {
+      title: "الطقس"; loading: "الطقس…"; offline: "الطقس غير متصل"; city: "المدينة · فارغ = تلقائي"; here: "استخدام موقعي"; source: "المصدر"
+      feels: "المحسوسة"; humidity: "الرطوبة"; rainToday: "أمطار اليوم"; uv: "مؤشر uv"; pressure: "الضغط"
+      visibility: "الرؤية"; next24: "الساعات الـ 24 القادمة"; now: "الآن"; days: "3 أيام"; today: "اليوم"
+      sunrise: "الشروق"; sunset: "الغروب"; moon: "القمر"; kmh: "كم/س"; yr: "فتح yr.no ↗"
+      monthYear: "MMMM yyyy"
+      sky: (code, desc) => get({
+        "113": "صافٍ", "116": "غائم جزئيا", "119": "غائم", "122": "غائم كليا", "143": "ضباب خفيف",
+        "176": "مطر متفرق", "179": "ثلج متفرق", "182": "مطر ثلجي متفرق", "185": "رذاذ متجمد متفرق",
+        "200": "عواصف رعدية", "227": "ثلوج متطايرة", "230": "عاصفة ثلجية", "248": "ضباب", "260": "ضباب متجمد",
+        "263": "رذاذ خفيف متفرق", "266": "رذاذ خفيف", "281": "رذاذ متجمد", "284": "رذاذ متجمد غزير",
+        "293": "مطر خفيف متفرق", "296": "مطر خفيف", "299": "مطر معتدل أحيانا", "302": "مطر معتدل",
+        "305": "مطر غزير أحيانا", "308": "مطر غزير", "311": "مطر متجمد خفيف", "314": "مطر متجمد غزير",
+        "317": "مطر ثلجي خفيف", "320": "مطر ثلجي غزير", "323": "ثلج خفيف متفرق", "326": "ثلج خفيف",
+        "329": "ثلج معتدل متفرق", "332": "ثلج معتدل", "335": "ثلج كثيف متفرق", "338": "ثلج كثيف",
+        "350": "كريات جليدية", "353": "زخات مطر خفيفة", "356": "زخات مطر غزيرة", "359": "زخات مطر شديدة",
+        "362": "زخات مطر ثلجي خفيفة", "365": "زخات مطر ثلجي غزيرة", "368": "زخات ثلج خفيفة",
+        "371": "زخات ثلج كثيفة", "374": "زخات كريات جليدية خفيفة", "377": "زخات كريات جليدية غزيرة",
+        "386": "مطر خفيف مع رعد", "389": "مطر غزير مع رعد", "392": "ثلج خفيف مع رعد",
+        "395": "ثلج كثيف مع رعد"
+      }, code, lower(trim(desc)))
+      // Where the wind comes from, in eight points: the sixteen's in-between ones go to the nearer of the four.
+      wind: dir => "رياح " + get({
+        "N": "شمالية", "NNE": "شمالية", "NE": "شمالية شرقية", "ENE": "شرقية", "E": "شرقية", "ESE": "شرقية",
+        "SE": "جنوبية شرقية", "SSE": "جنوبية", "S": "جنوبية", "SSW": "جنوبية", "SW": "جنوبية غربية", "WSW": "غربية",
+        "W": "غربية", "WNW": "غربية", "NW": "شمالية غربية", "NNW": "شمالية"
+      }, dir, lower(dir))
+      uvLevel: uv => uv >= 8 ? "مرتفع جدا" : uv >= 6 ? "مرتفع" : uv >= 3 ? "متوسط" : "منخفض"
+      phase: (phase, lit) => get({
+        "New Moon": "محاق", "Waxing Crescent": "هلال متزايد", "First Quarter": "تربيع أول",
+        "Waxing Gibbous": "أحدب متزايد", "Full Moon": "بدر", "Waning Gibbous": "أحدب متناقص",
+        "Last Quarter": "تربيع أخير", "Waning Crescent": "هلال متناقص"
+      }, phase, lower(phase)) + " · الإضاءة ${lit}%"
+    }
+    fa {
+      title: "آب‌وهوا"; loading: "آب‌وهوا…"; offline: "آب‌وهوا آفلاین"; city: "شهر · خالی = خودکار"; here: "استفاده از مکان من"; source: "منبع"
+      feels: "حسی"; humidity: "رطوبت"; rainToday: "باران امروز"; uv: "شاخص uv"; pressure: "فشار"
+      visibility: "دید"; next24: "24 ساعت آینده"; now: "الان"; days: "3 روز"; today: "امروز"
+      sunrise: "طلوع"; sunset: "غروب"; moon: "ماه"; kmh: "km/h"; yr: "باز کردن yr.no ↗"
+      monthYear: "MMMM yyyy"
+      sky: (code, desc) => get({
+        "113": "صاف", "116": "نیمه‌ابری", "119": "ابری", "122": "تمام‌ابری", "143": "مه رقیق",
+        "176": "باران پراکنده", "179": "برف پراکنده", "182": "برف و باران پراکنده", "185": "نم‌نم یخ‌زن پراکنده",
+        "200": "رعدوبرق", "227": "برف و باد", "230": "کولاک", "248": "مه", "260": "مه یخ‌زن",
+        "263": "نم‌نم باران پراکنده", "266": "نم‌نم باران", "281": "نم‌نم یخ‌زن", "284": "نم‌نم یخ‌زن شدید",
+        "293": "باران سبک پراکنده", "296": "باران سبک", "299": "گاهی باران متوسط", "302": "باران متوسط",
+        "305": "گاهی باران شدید", "308": "باران شدید", "311": "باران یخ‌زن سبک", "314": "باران یخ‌زن شدید",
+        "317": "برف و باران سبک", "320": "برف و باران شدید", "323": "برف سبک پراکنده", "326": "برف سبک",
+        "329": "برف متوسط پراکنده", "332": "برف متوسط", "335": "برف سنگین پراکنده", "338": "برف سنگین",
+        "350": "دانه‌های یخ", "353": "رگبار سبک", "356": "رگبار شدید", "359": "رگبار سیل‌آسا",
+        "362": "رگبار سبک برف و باران", "365": "رگبار شدید برف و باران", "368": "رگبار سبک برف",
+        "371": "رگبار سنگین برف", "374": "رگبار سبک دانه‌های یخ", "377": "رگبار شدید دانه‌های یخ",
+        "386": "باران سبک با رعدوبرق", "389": "باران شدید با رعدوبرق", "392": "برف سبک با رعدوبرق",
+        "395": "برف سنگین با رعدوبرق"
+      }, code, lower(trim(desc)))
+      // Where the wind comes from, in eight points: the sixteen's in-between ones go to the nearer of the four.
+      wind: dir => "باد " + get({
+        "N": "شمالی", "NNE": "شمالی", "NE": "شمال شرقی", "ENE": "شرقی", "E": "شرقی", "ESE": "شرقی",
+        "SE": "جنوب شرقی", "SSE": "جنوبی", "S": "جنوبی", "SSW": "جنوبی", "SW": "جنوب غربی", "WSW": "غربی",
+        "W": "غربی", "WNW": "غربی", "NW": "شمال غربی", "NNW": "شمالی"
+      }, dir, lower(dir))
+      uvLevel: uv => uv >= 8 ? "بسیار زیاد" : uv >= 6 ? "زیاد" : uv >= 3 ? "متوسط" : "کم"
+      phase: (phase, lit) => get({
+        "New Moon": "ماه نو", "Waxing Crescent": "هلال فزاینده", "First Quarter": "تربیع اول",
+        "Waxing Gibbous": "کوژ فزاینده", "Full Moon": "ماه کامل", "Waning Gibbous": "کوژ کاهنده",
+        "Last Quarter": "تربیع آخر", "Waning Crescent": "هلال کاهنده"
+      }, phase, lower(phase)) + " · ${lit}% روشن"
+    }
+    ko {
+      title: "날씨"; loading: "날씨…"; offline: "날씨 오프라인"; city: "도시 · 비우면 자동"; here: "내 위치 사용"; source: "출처"
+      feels: "체감"; humidity: "습도"; rainToday: "오늘 강수"; uv: "자외선 지수"; pressure: "기압"
+      visibility: "가시거리"; next24: "앞으로 24시간"; now: "지금"; days: "3일"; today: "오늘"
+      sunrise: "일출"; sunset: "일몰"; moon: "달"; kmh: "km/h"; yr: "yr.no 열기 ↗"
+      monthYear: "yyyy년 M월"
+      // The words Korean forecasts use: 약한, 강한 and 매우 강한 for how hard it falls, 소나기 for showers.
+      sky: (code, desc) => get({
+        "113": "맑음", "116": "구름 조금", "119": "구름 많음", "122": "흐림", "143": "옅은 안개",
+        "176": "곳에 따라 비", "179": "곳에 따라 눈", "182": "곳에 따라 진눈깨비", "185": "곳에 따라 어는 이슬비",
+        "200": "곳에 따라 뇌우", "227": "날리는 눈", "230": "눈보라", "248": "안개", "260": "어는 안개",
+        "263": "곳에 따라 약한 이슬비", "266": "약한 이슬비", "281": "어는 이슬비", "284": "강한 어는 이슬비",
+        "293": "곳에 따라 약한 비", "296": "약한 비", "299": "때때로 비", "302": "비",
+        "305": "때때로 강한 비", "308": "강한 비", "311": "약한 어는 비", "314": "강한 어는 비",
+        "317": "약한 진눈깨비", "320": "강한 진눈깨비", "323": "곳에 따라 약한 눈", "326": "약한 눈",
+        "329": "곳에 따라 눈", "332": "눈", "335": "곳에 따라 많은 눈", "338": "많은 눈",
+        "350": "얼음싸라기", "353": "약한 소나기", "356": "강한 소나기", "359": "매우 강한 소나기",
+        "362": "약한 진눈깨비 소나기", "365": "강한 진눈깨비 소나기", "368": "약한 눈 소나기",
+        "371": "강한 눈 소나기", "374": "약한 얼음싸라기", "377": "강한 얼음싸라기",
+        "386": "천둥을 동반한 약한 비", "389": "천둥을 동반한 강한 비", "392": "천둥을 동반한 약한 눈",
+        "395": "천둥을 동반한 강한 눈"
+      }, code, lower(trim(desc)))
+      // The sixteen points, as Korean forecasts name them.
+      wind: dir => get({
+        "N": "북풍", "NNE": "북북동풍", "NE": "북동풍", "ENE": "동북동풍", "E": "동풍", "ESE": "동남동풍",
+        "SE": "남동풍", "SSE": "남남동풍", "S": "남풍", "SSW": "남남서풍", "SW": "남서풍", "WSW": "서남서풍",
+        "W": "서풍", "WNW": "서북서풍", "NW": "북서풍", "NNW": "북북서풍"
+      }, dir, "풍향 ${dir}")
+      uvLevel: uv => uv >= 8 ? "매우 높음" : uv >= 6 ? "높음" : uv >= 3 ? "보통" : "낮음"
+      phase: (phase, lit) => get({
+        "New Moon": "삭", "Waxing Crescent": "초승달", "First Quarter": "상현달",
+        "Waxing Gibbous": "차오르는 달", "Full Moon": "보름달", "Waning Gibbous": "기우는 달",
+        "Last Quarter": "하현달", "Waning Crescent": "그믐달"
+      }, phase, lower(phase)) + " · 밝기 ${lit}%"
+    }
+    pl {
+      title: "pogoda"; loading: "pogoda…"; offline: "pogoda offline"; city: "miasto · puste = auto"; here: "użyj mojej lokalizacji"; source: "źródło"
+      feels: "odczuwalna"; humidity: "wilgotność"; rainToday: "opady dziś"; uv: "indeks uv"; pressure: "ciśnienie"
+      visibility: "widoczność"; next24: "najbliższe 24 godziny"; now: "teraz"; days: "3 dni"; today: "dziś"
+      sunrise: "wschód słońca"; sunset: "zachód słońca"; moon: "księżyc"; kmh: "km/h"; yr: "otwórz yr.no ↗"
+      monthYear: "LLLL yyyy"
+      sky: (code, desc) => get({
+        "113": "bezchmurnie", "116": "częściowe zachmurzenie", "119": "pochmurno", "122": "całkowite zachmurzenie", "143": "zamglenie",
+        "176": "miejscami deszcz", "179": "miejscami śnieg", "182": "miejscami deszcz ze śniegiem", "185": "miejscami marznąca mżawka",
+        "200": "miejscami burze", "227": "zawieja śnieżna", "230": "zamieć śnieżna", "248": "mgła", "260": "marznąca mgła",
+        "263": "miejscami słaba mżawka", "266": "słaba mżawka", "281": "marznąca mżawka", "284": "silna marznąca mżawka",
+        "293": "miejscami słaby deszcz", "296": "słaby deszcz", "299": "okresami umiarkowany deszcz", "302": "umiarkowany deszcz",
+        "305": "okresami silny deszcz", "308": "silny deszcz", "311": "słaby marznący deszcz", "314": "silny marznący deszcz",
+        "317": "słaby deszcz ze śniegiem", "320": "silny deszcz ze śniegiem", "323": "miejscami słaby śnieg", "326": "słaby śnieg",
+        "329": "miejscami umiarkowany śnieg", "332": "umiarkowany śnieg", "335": "miejscami silny śnieg", "338": "silny śnieg",
+        "350": "krupa lodowa", "353": "słaby przelotny deszcz", "356": "silny przelotny deszcz", "359": "ulewa",
+        "362": "słaby przelotny deszcz ze śniegiem", "365": "silny przelotny deszcz ze śniegiem", "368": "słaby przelotny śnieg",
+        "371": "silny przelotny śnieg", "374": "słaba krupa lodowa", "377": "silna krupa lodowa",
+        "386": "słaby deszcz z burzą", "389": "silny deszcz z burzą", "392": "słaby śnieg z burzą",
+        "395": "silny śnieg z burzą"
+      }, code, lower(trim(desc)))
+      wind: dir => "wiatr ${dir}"
+      uvLevel: uv => uv >= 8 ? "bardzo wysoki" : uv >= 6 ? "wysoki" : uv >= 3 ? "umiarkowany" : "niski"
+      phase: (phase, lit) => get({
+        "New Moon": "nów", "Waxing Crescent": "przybywający sierp", "First Quarter": "pierwsza kwadra",
+        "Waxing Gibbous": "przybywający księżyc", "Full Moon": "pełnia", "Waning Gibbous": "ubywający księżyc",
+        "Last Quarter": "ostatnia kwadra", "Waning Crescent": "ubywający sierp"
+      }, phase, lower(phase)) + " · oświetlenie ${lit}%"
+    }
+    th {
+      title: "สภาพอากาศ"; loading: "สภาพอากาศ…"; offline: "สภาพอากาศออฟไลน์"; city: "เมือง · เว้นว่าง = อัตโนมัติ"; here: "ใช้ตำแหน่งของฉัน"; source: "แหล่งข้อมูล"
+      feels: "รู้สึกเหมือน"; humidity: "ความชื้น"; rainToday: "ฝนวันนี้"; uv: "ดัชนี uv"; pressure: "ความกดอากาศ"
+      visibility: "ทัศนวิสัย"; next24: "24 ชั่วโมงข้างหน้า"; now: "ตอนนี้"; days: "3 วัน"; today: "วันนี้"
+      sunrise: "ดวงอาทิตย์ขึ้น"; sunset: "ดวงอาทิตย์ตก"; moon: "ดวงจันทร์"; kmh: "กม./ชม."; yr: "เปิด yr.no ↗"
+      monthYear: "LLLL yyyy"
+      sky: (code, desc) => get({
+        "113": "ท้องฟ้าแจ่มใส", "116": "มีเมฆบางส่วน", "119": "มีเมฆมาก", "122": "เมฆครึ้ม", "143": "หมอกบาง",
+        "176": "ฝนตกบางแห่ง", "179": "หิมะตกบางแห่ง", "182": "ฝนปนหิมะบางแห่ง", "185": "ฝนละอองเยือกแข็งบางแห่ง",
+        "200": "ฝนฟ้าคะนองบางแห่ง", "227": "หิมะปลิว", "230": "พายุหิมะ", "248": "หมอก", "260": "หมอกเยือกแข็ง",
+        "263": "ฝนละอองเบาบางบางแห่ง", "266": "ฝนละอองเบาบาง", "281": "ฝนละอองเยือกแข็ง", "284": "ฝนละอองเยือกแข็งหนัก",
+        "293": "ฝนเล็กน้อยบางแห่ง", "296": "ฝนเล็กน้อย", "299": "ฝนปานกลางเป็นช่วงๆ", "302": "ฝนปานกลาง",
+        "305": "ฝนตกหนักเป็นช่วงๆ", "308": "ฝนตกหนัก", "311": "ฝนเยือกแข็งเล็กน้อย", "314": "ฝนเยือกแข็งหนัก",
+        "317": "ฝนปนหิมะเล็กน้อย", "320": "ฝนปนหิมะหนัก", "323": "หิมะเล็กน้อยบางแห่ง", "326": "หิมะเล็กน้อย",
+        "329": "หิมะปานกลางบางแห่ง", "332": "หิมะปานกลาง", "335": "หิมะตกหนักบางแห่ง", "338": "หิมะตกหนัก",
+        "350": "เม็ดน้ำแข็ง", "353": "ฝนซู่เล็กน้อย", "356": "ฝนซู่หนัก", "359": "ฝนตกหนักมาก",
+        "362": "ฝนซู่ปนหิมะเล็กน้อย", "365": "ฝนซู่ปนหิมะหนัก", "368": "หิมะซู่เล็กน้อย",
+        "371": "หิมะซู่หนัก", "374": "เม็ดน้ำแข็งเล็กน้อย", "377": "เม็ดน้ำแข็งหนัก",
+        "386": "ฝนฟ้าคะนองเล็กน้อย", "389": "ฝนฟ้าคะนองหนัก", "392": "หิมะเล็กน้อยและฟ้าคะนอง",
+        "395": "หิมะตกหนักและฟ้าคะนอง"
+      }, code, lower(trim(desc)))
+      wind: dir => "ลม ${dir}"
+      uvLevel: uv => uv >= 8 ? "สูงมาก" : uv >= 6 ? "สูง" : uv >= 3 ? "ปานกลาง" : "ต่ำ"
+      phase: (phase, lit) => get({
+        "New Moon": "จันทร์ดับ", "Waxing Crescent": "จันทร์เสี้ยวข้างขึ้น", "First Quarter": "จันทร์ครึ่งดวงข้างขึ้น",
+        "Waxing Gibbous": "จันทร์ค่อนดวงข้างขึ้น", "Full Moon": "จันทร์เต็มดวง", "Waning Gibbous": "จันทร์ค่อนดวงข้างแรม",
+        "Last Quarter": "จันทร์ครึ่งดวงข้างแรม", "Waning Crescent": "จันทร์เสี้ยวข้างแรม"
+      }, phase, lower(phase)) + " · สว่าง ${lit}%"
+    }
+    cs {
+      title: "počasí"; loading: "počasí…"; offline: "počasí offline"; city: "město · prázdné = auto"; here: "použít moji polohu"; source: "zdroj"
+      feels: "pocitově"; humidity: "vlhkost"; rainToday: "srážky dnes"; uv: "uv index"; pressure: "tlak"
+      visibility: "viditelnost"; next24: "příštích 24 hodin"; now: "teď"; days: "3 dny"; today: "dnes"
+      sunrise: "východ slunce"; sunset: "západ slunce"; moon: "měsíc"; kmh: "km/h"; yr: "otevřít yr.no ↗"
+      monthYear: "LLLL yyyy"
+      sky: (code, desc) => get({
+        "113": "jasno", "116": "polojasno", "119": "oblačno", "122": "zataženo", "143": "opar",
+        "176": "místy déšť", "179": "místy sníh", "182": "místy déšť se sněhem", "185": "místy mrznoucí mrholení",
+        "200": "místy bouřky", "227": "zvířený sníh", "230": "sněhová vánice", "248": "mlha", "260": "mrznoucí mlha",
+        "263": "místy slabé mrholení", "266": "slabé mrholení", "281": "mrznoucí mrholení", "284": "silné mrznoucí mrholení",
+        "293": "místy slabý déšť", "296": "slabý déšť", "299": "chvílemi mírný déšť", "302": "mírný déšť",
+        "305": "chvílemi silný déšť", "308": "silný déšť", "311": "slabý mrznoucí déšť", "314": "silný mrznoucí déšť",
+        "317": "slabý déšť se sněhem", "320": "silný déšť se sněhem", "323": "místy slabé sněžení", "326": "slabé sněžení",
+        "329": "místy mírné sněžení", "332": "mírné sněžení", "335": "místy silné sněžení", "338": "silné sněžení",
+        "350": "zmrzlý déšť", "353": "slabé přeháňky", "356": "silné přeháňky", "359": "přívalový déšť",
+        "362": "slabé přeháňky deště se sněhem", "365": "silné přeháňky deště se sněhem", "368": "slabé sněhové přeháňky",
+        "371": "silné sněhové přeháňky", "374": "slabé přeháňky zmrzlého deště", "377": "silné přeháňky zmrzlého deště",
+        "386": "slabý déšť s bouřkou", "389": "silný déšť s bouřkou", "392": "slabé sněžení s bouřkou",
+        "395": "silné sněžení s bouřkou"
+      }, code, lower(trim(desc)))
+      wind: dir => "vítr ${dir}"
+      uvLevel: uv => uv >= 8 ? "velmi vysoký" : uv >= 6 ? "vysoký" : uv >= 3 ? "střední" : "nízký"
+      phase: (phase, lit) => get({
+        "New Moon": "nov", "Waxing Crescent": "dorůstající srpek", "First Quarter": "první čtvrť",
+        "Waxing Gibbous": "dorůstající měsíc", "Full Moon": "úplněk", "Waning Gibbous": "couvající měsíc",
+        "Last Quarter": "poslední čtvrť", "Waning Crescent": "couvající srpek"
+      }, phase, lower(phase)) + " · osvětleno ${lit} %"
+    }
+    hu {
+      title: "időjárás"; loading: "időjárás…"; offline: "időjárás offline"; city: "város · üres = auto"; here: "saját helyem használata"; source: "forrás"
+      feels: "hőérzet"; humidity: "páratartalom"; rainToday: "mai csapadék"; uv: "uv-index"; pressure: "légnyomás"
+      visibility: "látótávolság"; next24: "következő 24 óra"; now: "most"; days: "3 nap"; today: "ma"
+      sunrise: "napkelte"; sunset: "napnyugta"; moon: "hold"; kmh: "km/h"; yr: "yr.no megnyitása ↗"
+      monthYear: "yyyy. MMMM"
+      sky: (code, desc) => get({
+        "113": "derült", "116": "részben felhős", "119": "felhős", "122": "borult", "143": "párás",
+        "176": "helyenként eső", "179": "helyenként havazás", "182": "helyenként havas eső", "185": "helyenként ónos szitálás",
+        "200": "helyenként zivatar", "227": "hófúvás", "230": "hóvihar", "248": "köd", "260": "zúzmarás köd",
+        "263": "helyenként gyenge szitálás", "266": "gyenge szitálás", "281": "ónos szitálás", "284": "erős ónos szitálás",
+        "293": "helyenként gyenge eső", "296": "gyenge eső", "299": "időnként mérsékelt eső", "302": "mérsékelt eső",
+        "305": "időnként erős eső", "308": "erős eső", "311": "gyenge ónos eső", "314": "erős ónos eső",
+        "317": "gyenge havas eső", "320": "erős havas eső", "323": "helyenként gyenge havazás", "326": "gyenge havazás",
+        "329": "helyenként mérsékelt havazás", "332": "mérsékelt havazás", "335": "helyenként erős havazás", "338": "erős havazás",
+        "350": "fagyott eső", "353": "gyenge zápor", "356": "erős zápor", "359": "felhőszakadás",
+        "362": "gyenge havas eső zápor", "365": "erős havas eső zápor", "368": "gyenge hózápor",
+        "371": "erős hózápor", "374": "gyenge fagyott eső zápor", "377": "erős fagyott eső zápor",
+        "386": "gyenge eső zivatarral", "389": "erős eső zivatarral", "392": "gyenge havazás zivatarral",
+        "395": "erős havazás zivatarral"
+      }, code, lower(trim(desc)))
+      wind: dir => "szél: " + get({
+        "N": "É", "NNE": "ÉÉK", "NE": "ÉK", "ENE": "KÉK", "E": "K", "ESE": "KDK", "SE": "DK", "SSE": "DDK",
+        "S": "D", "SSW": "DDNy", "SW": "DNy", "WSW": "NyDNy", "W": "Ny", "WNW": "NyÉNy", "NW": "ÉNy", "NNW": "ÉÉNy"
+      }, dir, dir)
+      uvLevel: uv => uv >= 8 ? "nagyon magas" : uv >= 6 ? "magas" : uv >= 3 ? "mérsékelt" : "alacsony"
+      phase: (phase, lit) => get({
+        "New Moon": "újhold", "Waxing Crescent": "növekvő holdsarló", "First Quarter": "első negyed",
+        "Waxing Gibbous": "növekvő hold", "Full Moon": "telihold", "Waning Gibbous": "fogyó hold",
+        "Last Quarter": "utolsó negyed", "Waning Crescent": "fogyó holdsarló"
+      }, phase, lower(phase)) + " · ${lit}% megvilágítva"
+    }
+    ro {
+      title: "vremea"; loading: "vremea…"; offline: "vremea offline"; city: "oraș · gol = auto"; here: "folosește locația mea"; source: "sursă"
+      feels: "se simte ca"; humidity: "umiditate"; rainToday: "ploaie azi"; uv: "indice uv"; pressure: "presiune"
+      visibility: "vizibilitate"; next24: "următoarele 24 de ore"; now: "acum"; days: "3 zile"; today: "azi"
+      sunrise: "răsărit"; sunset: "apus"; moon: "luna"; kmh: "km/h"; yr: "deschide yr.no ↗"
+      monthYear: "LLLL yyyy"
+      sky: (code, desc) => get({
+        "113": "senin", "116": "parțial noros", "119": "noros", "122": "cer acoperit", "143": "aer cețos",
+        "176": "ploaie pe alocuri", "179": "ninsoare pe alocuri", "182": "lapoviță pe alocuri", "185": "burniță înghețată pe alocuri",
+        "200": "furtuni pe alocuri", "227": "zăpadă viscolită", "230": "viscol", "248": "ceață", "260": "ceață înghețată",
+        "263": "burniță slabă pe alocuri", "266": "burniță slabă", "281": "burniță înghețată", "284": "burniță înghețată puternică",
+        "293": "ploaie slabă pe alocuri", "296": "ploaie slabă", "299": "ploaie moderată uneori", "302": "ploaie moderată",
+        "305": "ploaie puternică uneori", "308": "ploaie puternică", "311": "ploaie înghețată slabă", "314": "ploaie înghețată puternică",
+        "317": "lapoviță slabă", "320": "lapoviță puternică", "323": "ninsoare slabă pe alocuri", "326": "ninsoare slabă",
+        "329": "ninsoare moderată pe alocuri", "332": "ninsoare moderată", "335": "ninsoare puternică pe alocuri", "338": "ninsoare puternică",
+        "350": "granule de gheață", "353": "averse slabe", "356": "averse puternice", "359": "ploaie torențială",
+        "362": "averse slabe de lapoviță", "365": "averse puternice de lapoviță", "368": "averse slabe de ninsoare",
+        "371": "averse puternice de ninsoare", "374": "averse slabe de granule de gheață", "377": "averse puternice de granule de gheață",
+        "386": "ploaie slabă cu tunete", "389": "ploaie puternică cu tunete", "392": "ninsoare slabă cu tunete",
+        "395": "ninsoare puternică cu tunete"
+      }, code, lower(trim(desc)))
+      wind: dir => "vânt " + get({
+        "SSW": "SSV", "SW": "SV", "WSW": "VSV", "W": "V", "WNW": "VNV", "NW": "NV", "NNW": "NNV"
+      }, dir, dir)
+      uvLevel: uv => uv >= 8 ? "foarte ridicat" : uv >= 6 ? "ridicat" : uv >= 3 ? "moderat" : "scăzut"
+      phase: (phase, lit) => get({
+        "New Moon": "lună nouă", "Waxing Crescent": "semilună în creștere", "First Quarter": "primul pătrar",
+        "Waxing Gibbous": "lună în creștere", "Full Moon": "lună plină", "Waning Gibbous": "lună în descreștere",
+        "Last Quarter": "ultimul pătrar", "Waning Crescent": "semilună în descreștere"
+      }, phase, lower(phase)) + " · luminată ${lit}%"
+    }
+    nl {
+      title: "weer"; loading: "weer…"; offline: "weer offline"; city: "stad · leeg = auto"; here: "mijn locatie gebruiken"; source: "bron"
+      feels: "voelt als"; humidity: "luchtvochtigheid"; rainToday: "regen vandaag"; uv: "uv-index"; pressure: "luchtdruk"
+      visibility: "zicht"; next24: "komende 24 uur"; now: "nu"; days: "3 dagen"; today: "vandaag"
+      sunrise: "zonsopkomst"; sunset: "zonsondergang"; moon: "maan"; kmh: "km/u"; yr: "open yr.no ↗"
+      monthYear: "LLLL yyyy"
+      sky: (code, desc) => get({
+        "113": "helder", "116": "half bewolkt", "119": "bewolkt", "122": "zwaar bewolkt", "143": "nevel",
+        "176": "plaatselijk regen", "179": "plaatselijk sneeuw", "182": "plaatselijk natte sneeuw", "185": "plaatselijk ijzel",
+        "200": "plaatselijk onweer", "227": "stuifsneeuw", "230": "sneeuwstorm", "248": "mist", "260": "aanvriezende mist",
+        "263": "plaatselijk lichte motregen", "266": "lichte motregen", "281": "ijzel", "284": "zware ijzel",
+        "293": "plaatselijk lichte regen", "296": "lichte regen", "299": "af en toe matige regen", "302": "matige regen",
+        "305": "af en toe zware regen", "308": "zware regen", "311": "lichte aanvriezende regen", "314": "zware aanvriezende regen",
+        "317": "lichte natte sneeuw", "320": "zware natte sneeuw", "323": "plaatselijk lichte sneeuw", "326": "lichte sneeuw",
+        "329": "plaatselijk matige sneeuw", "332": "matige sneeuw", "335": "plaatselijk zware sneeuw", "338": "zware sneeuw",
+        "350": "ijskorrels", "353": "lichte buien", "356": "zware buien", "359": "stortregen",
+        "362": "lichte buien met natte sneeuw", "365": "zware buien met natte sneeuw", "368": "lichte sneeuwbuien",
+        "371": "zware sneeuwbuien", "374": "lichte buien met ijskorrels", "377": "zware buien met ijskorrels",
+        "386": "lichte regen met onweer", "389": "zware regen met onweer", "392": "lichte sneeuw met onweer",
+        "395": "zware sneeuw met onweer"
+      }, code, lower(trim(desc)))
+      wind: dir => "wind " + get({
+        "E": "O", "ENE": "ONO", "NE": "NO", "NNE": "NNO", "ESE": "OZO", "SE": "ZO", "SSE": "ZZO",
+        "S": "Z", "SSW": "ZZW", "SW": "ZW"
+      }, dir, dir)
+      uvLevel: uv => uv >= 8 ? "zeer hoog" : uv >= 6 ? "hoog" : uv >= 3 ? "matig" : "laag"
+      phase: (phase, lit) => get({
+        "New Moon": "nieuwe maan", "Waxing Crescent": "wassende sikkel", "First Quarter": "eerste kwartier",
+        "Waxing Gibbous": "wassende maan", "Full Moon": "volle maan", "Waning Gibbous": "afnemende maan",
+        "Last Quarter": "laatste kwartier", "Waning Crescent": "afnemende sikkel"
+      }, phase, lower(phase)) + " · ${lit}% verlicht"
+    }
+    sv {
+      title: "väder"; loading: "väder…"; offline: "väder offline"; city: "ort · tomt = auto"; here: "använd min plats"; source: "källa"
+      feels: "känns som"; humidity: "luftfuktighet"; rainToday: "regn i dag"; uv: "uv-index"; pressure: "lufttryck"
+      visibility: "sikt"; next24: "närmaste 24 timmarna"; now: "nu"; days: "3 dagar"; today: "i dag"
+      sunrise: "soluppgång"; sunset: "solnedgång"; moon: "måne"; kmh: "km/h"; yr: "öppna yr.no ↗"
+      monthYear: "LLLL yyyy"
+      sky: (code, desc) => get({
+        "113": "klart", "116": "halvklart", "119": "molnigt", "122": "mulet", "143": "dis",
+        "176": "regn på sina håll", "179": "snö på sina håll", "182": "snöblandat regn på sina håll", "185": "underkylt duggregn på sina håll",
+        "200": "åska på sina håll", "227": "snödrev", "230": "snöstorm", "248": "dimma", "260": "underkyld dimma",
+        "263": "lätt duggregn på sina håll", "266": "lätt duggregn", "281": "underkylt duggregn", "284": "kraftigt underkylt duggregn",
+        "293": "lätt regn på sina håll", "296": "lätt regn", "299": "tidvis måttligt regn", "302": "måttligt regn",
+        "305": "tidvis kraftigt regn", "308": "kraftigt regn", "311": "lätt underkylt regn", "314": "kraftigt underkylt regn",
+        "317": "lätt snöblandat regn", "320": "kraftigt snöblandat regn", "323": "lätt snöfall på sina håll", "326": "lätt snöfall",
+        "329": "måttligt snöfall på sina håll", "332": "måttligt snöfall", "335": "kraftigt snöfall på sina håll", "338": "kraftigt snöfall",
+        "350": "iskorn", "353": "lätta regnskurar", "356": "kraftiga regnskurar", "359": "skyfall",
+        "362": "lätta byar av snöblandat regn", "365": "kraftiga byar av snöblandat regn", "368": "lätta snöbyar",
+        "371": "kraftiga snöbyar", "374": "lätta byar av iskorn", "377": "kraftiga byar av iskorn",
+        "386": "lätt regn och åska", "389": "kraftigt regn och åska", "392": "lätt snöfall och åska",
+        "395": "kraftigt snöfall och åska"
+      }, code, lower(trim(desc)))
+      wind: dir => "vind " + get({
+        "E": "O", "ENE": "ONO", "NE": "NO", "NNE": "NNO", "ESE": "OSO", "SE": "SO", "SSE": "SSO",
+        "SSW": "SSV", "SW": "SV", "WSW": "VSV", "W": "V", "WNW": "VNV", "NW": "NV", "NNW": "NNV"
+      }, dir, dir)
+      uvLevel: uv => uv >= 8 ? "mycket högt" : uv >= 6 ? "högt" : uv >= 3 ? "måttligt" : "lågt"
+      phase: (phase, lit) => get({
+        "New Moon": "nymåne", "Waxing Crescent": "tilltagande skära", "First Quarter": "första kvarteret",
+        "Waxing Gibbous": "tilltagande måne", "Full Moon": "fullmåne", "Waning Gibbous": "avtagande måne",
+        "Last Quarter": "sista kvarteret", "Waning Crescent": "avtagande skära"
+      }, phase, lower(phase)) + " · ${lit}% belyst"
+    }
+    el {
+      title: "καιρός"; loading: "καιρός…"; offline: "καιρός εκτός σύνδεσης"; city: "πόλη · κενό = αυτόματα"; here: "χρήση της τοποθεσίας μου"; source: "πηγή"
+      feels: "αίσθηση"; humidity: "υγρασία"; rainToday: "βροχή σήμερα"; uv: "δείκτης uv"; pressure: "πίεση"
+      visibility: "ορατότητα"; next24: "επόμενες 24 ώρες"; now: "τώρα"; days: "3 ημέρες"; today: "σήμερα"
+      sunrise: "ανατολή"; sunset: "δύση"; moon: "σελήνη"; kmh: "χλμ/ώ"; yr: "άνοιγμα yr.no ↗"
+      monthYear: "LLLL yyyy"
+      sky: (code, desc) => get({
+        "113": "αίθριος", "116": "αραιή συννεφιά", "119": "συννεφιά", "122": "πυκνή συννεφιά", "143": "καταχνιά",
+        "176": "κατά τόπους βροχή", "179": "κατά τόπους χιόνι", "182": "κατά τόπους χιονόνερο", "185": "κατά τόπους παγωμένο ψιλόβροχο",
+        "200": "κατά τόπους καταιγίδες", "227": "χιόνι με άνεμο", "230": "χιονοθύελλα", "248": "ομίχλη", "260": "παγωμένη ομίχλη",
+        "263": "κατά τόπους ασθενές ψιλόβροχο", "266": "ασθενές ψιλόβροχο", "281": "παγωμένο ψιλόβροχο", "284": "έντονο παγωμένο ψιλόβροχο",
+        "293": "κατά τόπους ασθενής βροχή", "296": "ασθενής βροχή", "299": "κατά διαστήματα μέτρια βροχή", "302": "μέτρια βροχή",
+        "305": "κατά διαστήματα ισχυρή βροχή", "308": "ισχυρή βροχή", "311": "ασθενής παγωμένη βροχή", "314": "ισχυρή παγωμένη βροχή",
+        "317": "ασθενές χιονόνερο", "320": "ισχυρό χιονόνερο", "323": "κατά τόπους ασθενές χιόνι", "326": "ασθενές χιόνι",
+        "329": "κατά τόπους μέτριο χιόνι", "332": "μέτριο χιόνι", "335": "κατά τόπους πυκνό χιόνι", "338": "πυκνό χιόνι",
+        "350": "κόκκοι πάγου", "353": "ασθενείς μπόρες", "356": "ισχυρές μπόρες", "359": "καταρρακτώδης βροχή",
+        "362": "ασθενείς μπόρες με χιονόνερο", "365": "ισχυρές μπόρες με χιονόνερο", "368": "ασθενείς χιονοπτώσεις",
+        "371": "ισχυρές χιονοπτώσεις", "374": "ασθενείς μπόρες με κόκκους πάγου", "377": "ισχυρές μπόρες με κόκκους πάγου",
+        "386": "ασθενής βροχή με κεραυνούς", "389": "ισχυρή βροχή με κεραυνούς", "392": "ασθενές χιόνι με κεραυνούς",
+        "395": "πυκνό χιόνι με κεραυνούς"
+      }, code, lower(trim(desc)))
+      wind: dir => "άνεμος " + get({
+        "N": "Β", "NNE": "ΒΒΑ", "NE": "ΒΑ", "ENE": "ΑΒΑ", "E": "Α", "ESE": "ΑΝΑ", "SE": "ΝΑ", "SSE": "ΝΝΑ",
+        "S": "Ν", "SSW": "ΝΝΔ", "SW": "ΝΔ", "WSW": "ΔΝΔ", "W": "Δ", "WNW": "ΔΒΔ", "NW": "ΒΔ", "NNW": "ΒΒΔ"
+      }, dir, dir)
+      uvLevel: uv => uv >= 8 ? "πολύ υψηλός" : uv >= 6 ? "υψηλός" : uv >= 3 ? "μέτριος" : "χαμηλός"
+      phase: (phase, lit) => get({
+        "New Moon": "νέα σελήνη", "Waxing Crescent": "αύξων μηνίσκος", "First Quarter": "πρώτο τέταρτο",
+        "Waxing Gibbous": "αύξων αμφίκυρτος", "Full Moon": "πανσέληνος", "Waning Gibbous": "φθίνων αμφίκυρτος",
+        "Last Quarter": "τελευταίο τέταρτο", "Waning Crescent": "φθίνων μηνίσκος"
+      }, phase, lower(phase)) + " · φωτισμός ${lit}%"
+    }
+    da {
+      title: "vejr"; loading: "vejr…"; offline: "vejr offline"; city: "by · tom = auto"; here: "brug min placering"; source: "kilde"
+      feels: "føles som"; humidity: "luftfugtighed"; rainToday: "regn i dag"; uv: "uv-indeks"; pressure: "lufttryk"
+      visibility: "sigtbarhed"; next24: "næste 24 timer"; now: "nu"; days: "3 dage"; today: "i dag"
+      sunrise: "solopgang"; sunset: "solnedgang"; moon: "måne"; kmh: "km/t"; yr: "åbn yr.no ↗"
+      monthYear: "LLLL yyyy"
+      sky: (code, desc) => get({
+        "113": "klart", "116": "delvis skyet", "119": "skyet", "122": "overskyet", "143": "dis",
+        "176": "regn nogle steder", "179": "sne nogle steder", "182": "slud nogle steder", "185": "isslag nogle steder",
+        "200": "torden nogle steder", "227": "snefygning", "230": "snestorm", "248": "tåge", "260": "frysende tåge",
+        "263": "let støvregn nogle steder", "266": "let støvregn", "281": "frysende støvregn", "284": "kraftig frysende støvregn",
+        "293": "let regn nogle steder", "296": "let regn", "299": "moderat regn til tider", "302": "moderat regn",
+        "305": "kraftig regn til tider", "308": "kraftig regn", "311": "let frysende regn", "314": "kraftig frysende regn",
+        "317": "let slud", "320": "kraftig slud", "323": "let sne nogle steder", "326": "let sne",
+        "329": "moderat sne nogle steder", "332": "moderat sne", "335": "kraftig sne nogle steder", "338": "kraftig sne",
+        "350": "iskorn", "353": "lette regnbyger", "356": "kraftige regnbyger", "359": "skybrud",
+        "362": "lette sludbyger", "365": "kraftige sludbyger", "368": "lette snebyger",
+        "371": "kraftige snebyger", "374": "lette byger af iskorn", "377": "kraftige byger af iskorn",
+        "386": "let regn og torden", "389": "kraftig regn og torden", "392": "let sne og torden",
+        "395": "kraftig sne og torden"
+      }, code, lower(trim(desc)))
+      wind: dir => "vind " + get({
+        "E": "Ø", "ENE": "ØNØ", "NE": "NØ", "NNE": "NNØ", "ESE": "ØSØ", "SE": "SØ", "SSE": "SSØ",
+        "SSW": "SSV", "SW": "SV", "WSW": "VSV", "W": "V", "WNW": "VNV", "NW": "NV", "NNW": "NNV"
+      }, dir, dir)
+      uvLevel: uv => uv >= 8 ? "meget højt" : uv >= 6 ? "højt" : uv >= 3 ? "moderat" : "lavt"
+      phase: (phase, lit) => get({
+        "New Moon": "nymåne", "Waxing Crescent": "tiltagende månesegl", "First Quarter": "første kvarter",
+        "Waxing Gibbous": "tiltagende måne", "Full Moon": "fuldmåne", "Waning Gibbous": "aftagende måne",
+        "Last Quarter": "sidste kvarter", "Waning Crescent": "aftagende månesegl"
+      }, phase, lower(phase)) + " · ${lit}% oplyst"
+    }
+    fi {
+      title: "sää"; loading: "sää…"; offline: "sää offline"; city: "kaupunki · tyhjä = auto"; here: "käytä sijaintiani"; source: "lähde"
+      feels: "tuntuu kuin"; humidity: "kosteus"; rainToday: "sadetta tänään"; uv: "uv-indeksi"; pressure: "ilmanpaine"
+      visibility: "näkyvyys"; next24: "seuraavat 24 tuntia"; now: "nyt"; days: "3 päivää"; today: "tänään"
+      sunrise: "auringonnousu"; sunset: "auringonlasku"; moon: "kuu"; kmh: "km/h"; yr: "avaa yr.no ↗"
+      monthYear: "LLLL yyyy"
+      sky: (code, desc) => get({
+        "113": "selkeää", "116": "puolipilvistä", "119": "pilvistä", "122": "täysin pilvistä", "143": "utua",
+        "176": "paikoin sadetta", "179": "paikoin lumisadetta", "182": "paikoin räntää", "185": "paikoin jäätävää tihkua",
+        "200": "paikoin ukkosta", "227": "lumituiskua", "230": "lumimyrsky", "248": "sumua", "260": "jäätävää sumua",
+        "263": "paikoin tihkua", "266": "tihkua", "281": "jäätävää tihkua", "284": "voimakasta jäätävää tihkua",
+        "293": "paikoin heikkoa sadetta", "296": "heikkoa sadetta", "299": "ajoittain kohtalaista sadetta", "302": "kohtalaista sadetta",
+        "305": "ajoittain voimakasta sadetta", "308": "voimakasta sadetta", "311": "heikkoa jäätävää sadetta", "314": "voimakasta jäätävää sadetta",
+        "317": "heikkoa räntäsadetta", "320": "voimakasta räntäsadetta", "323": "paikoin heikkoa lumisadetta", "326": "heikkoa lumisadetta",
+        "329": "paikoin kohtalaista lumisadetta", "332": "kohtalaista lumisadetta", "335": "paikoin sakeaa lumisadetta", "338": "sakeaa lumisadetta",
+        "350": "jääjyväsiä", "353": "heikkoja sadekuuroja", "356": "voimakkaita sadekuuroja", "359": "rankkasadetta",
+        "362": "heikkoja räntäkuuroja", "365": "voimakkaita räntäkuuroja", "368": "heikkoja lumikuuroja",
+        "371": "sakeita lumikuuroja", "374": "heikkoja jääjyväskuuroja", "377": "voimakkaita jääjyväskuuroja",
+        "386": "heikkoa sadetta ja ukkosta", "389": "voimakasta sadetta ja ukkosta", "392": "heikkoa lumisadetta ja ukkosta",
+        "395": "sakeaa lumisadetta ja ukkosta"
+      }, code, lower(trim(desc)))
+      // Eight points: the sixteen's in-between ones go to the nearer of north, east, south and west.
+      wind: dir => get({
+        "N": "pohjois", "NNE": "pohjois", "NE": "koillis", "ENE": "itä", "E": "itä", "ESE": "itä",
+        "SE": "kaakkois", "SSE": "etelä", "S": "etelä", "SSW": "etelä", "SW": "lounais", "WSW": "länsi",
+        "W": "länsi", "WNW": "länsi", "NW": "luoteis", "NNW": "pohjois"
+      }, dir, "") + "tuuli"
+      uvLevel: uv => uv >= 8 ? "hyvin korkea" : uv >= 6 ? "korkea" : uv >= 3 ? "kohtalainen" : "matala"
+      phase: (phase, lit) => get({
+        "New Moon": "uusikuu", "Waxing Crescent": "kasvava sirppi", "First Quarter": "ensimmäinen neljännes",
+        "Waxing Gibbous": "kasvava kuu", "Full Moon": "täysikuu", "Waning Gibbous": "vähenevä kuu",
+        "Last Quarter": "viimeinen neljännes", "Waning Crescent": "vähenevä sirppi"
+      }, phase, lower(phase)) + " · valaistu ${lit} %"
+    }
+    nb {
+      title: "vær"; loading: "vær…"; offline: "vær uten nett"; city: "sted · tomt = auto"; here: "bruk posisjonen min"; source: "kilde"
+      feels: "føles som"; humidity: "luftfuktighet"; rainToday: "regn i dag"; uv: "uv-indeks"; pressure: "lufttrykk"
+      visibility: "sikt"; next24: "neste 24 timer"; now: "nå"; days: "3 dager"; today: "i dag"
+      sunrise: "soloppgang"; sunset: "solnedgang"; moon: "måne"; kmh: "km/t"; yr: "åpne yr.no ↗"
+      monthYear: "LLLL yyyy"
+      sky: (code, desc) => get({
+        "113": "klart", "116": "delvis skyet", "119": "skyet", "122": "overskyet", "143": "dis",
+        "176": "regn noen steder", "179": "snø noen steder", "182": "sludd noen steder", "185": "underkjølt yr noen steder",
+        "200": "torden noen steder", "227": "snøfokk", "230": "snøstorm", "248": "tåke", "260": "underkjølt tåke",
+        "263": "lett yr noen steder", "266": "lett yr", "281": "underkjølt yr", "284": "kraftig underkjølt yr",
+        "293": "lett regn noen steder", "296": "lett regn", "299": "moderat regn til tider", "302": "moderat regn",
+        "305": "kraftig regn til tider", "308": "kraftig regn", "311": "lett underkjølt regn", "314": "kraftig underkjølt regn",
+        "317": "lett sludd", "320": "kraftig sludd", "323": "lett snø noen steder", "326": "lett snø",
+        "329": "moderat snø noen steder", "332": "moderat snø", "335": "kraftig snø noen steder", "338": "kraftig snø",
+        "350": "iskorn", "353": "lette regnbyger", "356": "kraftige regnbyger", "359": "styrtregn",
+        "362": "lette sluddbyger", "365": "kraftige sluddbyger", "368": "lette snøbyger",
+        "371": "kraftige snøbyger", "374": "lette byger av iskorn", "377": "kraftige byger av iskorn",
+        "386": "lett regn og torden", "389": "kraftig regn og torden", "392": "lett snø og torden",
+        "395": "kraftig snø og torden"
+      }, code, lower(trim(desc)))
+      wind: dir => "vind " + get({
+        "E": "Ø", "ENE": "ØNØ", "NE": "NØ", "NNE": "NNØ", "ESE": "ØSØ", "SE": "SØ", "SSE": "SSØ",
+        "SSW": "SSV", "SW": "SV", "WSW": "VSV", "W": "V", "WNW": "VNV", "NW": "NV", "NNW": "NNV"
+      }, dir, dir)
+      uvLevel: uv => uv >= 8 ? "svært høy" : uv >= 6 ? "høy" : uv >= 3 ? "moderat" : "lav"
+      phase: (phase, lit) => get({
+        "New Moon": "nymåne", "Waxing Crescent": "voksende månesigd", "First Quarter": "første kvarter",
+        "Waxing Gibbous": "voksende måne", "Full Moon": "fullmåne", "Waning Gibbous": "minkende måne",
+        "Last Quarter": "siste kvarter", "Waning Crescent": "minkende månesigd"
+      }, phase, lower(phase)) + " · ${lit} % belyst"
+    }
+    sk {
+      title: "počasie"; loading: "počasie…"; offline: "počasie offline"; city: "mesto · prázdne = auto"; here: "použiť moju polohu"; source: "zdroj"
+      feels: "pocitovo"; humidity: "vlhkosť"; rainToday: "zrážky dnes"; uv: "uv index"; pressure: "tlak"
+      visibility: "viditeľnosť"; next24: "ďalších 24 hodín"; now: "teraz"; days: "3 dni"; today: "dnes"
+      sunrise: "východ slnka"; sunset: "západ slnka"; moon: "mesiac"; kmh: "km/h"; yr: "otvoriť yr.no ↗"
+      monthYear: "LLLL yyyy"
+      sky: (code, desc) => get({
+        "113": "jasno", "116": "polojasno", "119": "oblačno", "122": "zamračené", "143": "opar",
+        "176": "miestami dážď", "179": "miestami sneh", "182": "miestami dážď so snehom", "185": "miestami mrznúce mrholenie",
+        "200": "miestami búrky", "227": "zvírený sneh", "230": "snehová víchrica", "248": "hmla", "260": "mrznúca hmla",
+        "263": "miestami slabé mrholenie", "266": "slabé mrholenie", "281": "mrznúce mrholenie", "284": "silné mrznúce mrholenie",
+        "293": "miestami slabý dážď", "296": "slabý dážď", "299": "chvíľami mierny dážď", "302": "mierny dážď",
+        "305": "chvíľami silný dážď", "308": "silný dážď", "311": "slabý mrznúci dážď", "314": "silný mrznúci dážď",
+        "317": "slabý dážď so snehom", "320": "silný dážď so snehom", "323": "miestami slabé sneženie", "326": "slabé sneženie",
+        "329": "miestami mierne sneženie", "332": "mierne sneženie", "335": "miestami silné sneženie", "338": "silné sneženie",
+        "350": "zmrznutý dážď", "353": "slabé prehánky", "356": "silné prehánky", "359": "prívalový dážď",
+        "362": "slabé prehánky dažďa so snehom", "365": "silné prehánky dažďa so snehom", "368": "slabé snehové prehánky",
+        "371": "silné snehové prehánky", "374": "slabé prehánky zmrznutého dažďa", "377": "silné prehánky zmrznutého dažďa",
+        "386": "slabý dážď s búrkou", "389": "silný dážď s búrkou", "392": "slabé sneženie s búrkou",
+        "395": "silné sneženie s búrkou"
+      }, code, lower(trim(desc)))
+      wind: dir => "vietor " + get({
+        "N": "S", "NNE": "SSV", "NE": "SV", "ENE": "VSV", "E": "V", "ESE": "VJV", "SE": "JV", "SSE": "JJV",
+        "S": "J", "SSW": "JJZ", "SW": "JZ", "WSW": "ZJZ", "W": "Z", "WNW": "ZSZ", "NW": "SZ", "NNW": "SSZ"
+      }, dir, dir)
+      uvLevel: uv => uv >= 8 ? "veľmi vysoký" : uv >= 6 ? "vysoký" : uv >= 3 ? "stredný" : "nízky"
+      phase: (phase, lit) => get({
+        "New Moon": "nov", "Waxing Crescent": "dorastajúci kosáčik", "First Quarter": "prvá štvrť",
+        "Waxing Gibbous": "dorastajúci mesiac", "Full Moon": "spln", "Waning Gibbous": "ubúdajúci mesiac",
+        "Last Quarter": "posledná štvrť", "Waning Crescent": "ubúdajúci kosáčik"
+      }, phase, lower(phase)) + " · osvetlené ${lit} %"
+    }
   }
 
   source now = clock every 1m
@@ -431,45 +954,157 @@ widget "today" {
   state city = "" persist
   // Blank follows the country. A tap on the degree letter stores C or F.
   state unitChoice = "" persist
-  // The city, percent-encoded so "/", "?", "&" or "#" in it can't break the URL.
-  let q = city.replace("%", "%25").replace("+", "%2B").replace("/", "%2F").replace("?", "%3F").replace("#", "%23").replace("&", "%26").replace("'", "%27").replace(" ", "+")
   // The phone's place, once a tap on the screen's "use my location" has allowed it.
   source here = android.location
-  // A typed city wins; without one, the phone's place, to two decimals (about the kilometre a coarse fix knows), else
-  // "" for wttr's guess from the IP. Null while the source starts, so it doesn't fetch the IP's weather first.
-  let at = city != "" ? q : here == null ? null : here.available ? "${fixed(here.lat, 2)},${fixed(here.lon, 2)}" : ""
+  // Where the weather comes from: wttr.in, or Open-Meteo (free and without a key too) for when wttr is down or its
+  // forecast is off for a place. Picked on the screen; every number on show is the picked one's.
+  state feed = "wttr" persist
+  let om = feed == "open-meteo"
+  // Only the IP says where: no city typed and no place from the phone. wttr reads that off the request; Open-Meteo
+  // can't, so then wttr still answers, for where that is.
+  let byIp = city == "" && here != null && !here.available
+  // A typed city wins, through enc() so "/", "?", "&" or "#" in it can't break the URL; without one, the phone's place,
+  // to two decimals (about the kilometre a coarse fix knows), else no place, for wttr's guess from the IP. Null while
+  // the source starts, so it doesn't fetch the IP's weather first, and while Open-Meteo has all it needs.
   // One request. Icons and °F countries match omarchy's weather panel.
-  source wx = http(at == null ? null : "https://wttr.in/${at}?format=j1") every 30m timeout 10s json
-  let cur = wx.current_condition[0]
-  let day = wx.weather[0]
-  let area = wx.nearest_area[0]
-  let autoImperial = contains(["united states", "united states of america", "liberia", "myanmar", "burma"], lower(trim(area.country[0].value)))
+  source wx = http(
+    om && !byIp ? null
+    : city != "" ? "https://wttr.in/${enc(city)}?format=j1"
+    : here == null ? null
+    : here.available ? "https://wttr.in/${fixed(here.lat, 2)},${fixed(here.lon, 2)}?format=j1"
+    : "https://wttr.in/?format=j1"
+  ) every 30m timeout 10s json
+  // A paused source keeps its last answer, so wttr's is read only while it's the one asked.
+  let cur = om ? null : wx.current_condition[0]
+  let day = om ? null : wx.weather[0]
+  let area = om && !byIp ? null : wx.nearest_area[0]
+
+  // Open-Meteo wants coordinates: a typed city's from its own search (by the name before a comma, all it knows),
+  // else the phone's place, as coarse as wttr gets it, else where wttr put the IP.
+  source found = http(om && city != "" ? "https://geocoding-api.open-meteo.com/v1/search?name=${enc(trim(split(city, ",")[0]))}&count=1&language=${enc(lang())}&format=json" : null) every 24h timeout 10s json
+  let hit = found.results[0]
+  let spot = !om ? null
+    : city != "" ? (hit == null ? null : {lat: hit.latitude, lon: hit.longitude, name: hit.name, country: hit.country})
+    : here == null ? null
+    : here.available ? {lat: here.lat, lon: here.lon}
+    : area == null ? null
+    : {lat: num(area.latitude), lon: num(area.longitude), name: area.areaName[0].value, country: area.country[0].value}
+  // Now, the hours and three days in one request, in the place's own time.
+  source meteo = http(spot == null ? null : "https://api.open-meteo.com/v1/forecast?latitude=${fixed(spot.lat, 2)}&longitude=${fixed(spot.lon, 2)}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,pressure_msl,wind_speed_10m,wind_direction_10m,is_day,visibility,uv_index&hourly=temperature_2m,precipitation_probability,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,precipitation_probability_max,precipitation_sum,moon_phase&timezone=auto&forecast_days=3") every 30m timeout 10s json
+  let oc = spot == null ? null : meteo.current
+  let od = spot == null ? null : meteo.daily
+  let oh = spot == null ? null : meteo.hourly
+  let ready = om ? oc != null : cur != null
+  // Still to come, or failed: a source with no answer yet is null.
+  let waiting = (om ? meteo : wx) == null
+
+  // °F where the place uses it: wttr names the country, Open-Meteo the time zone.
+  let zone = meteo.timezone ?? ""
+  let autoImperial = om
+    ? contains(["America/New_York", "America/Chicago", "America/Denver", "America/Los_Angeles", "America/Phoenix", "America/Anchorage",
+        "America/Detroit", "America/Boise", "America/Juneau", "America/Sitka", "America/Nome", "America/Adak", "America/Menominee",
+        "America/Metlakatla", "America/Yakutat", "Pacific/Honolulu", "Africa/Monrovia", "Asia/Yangon"], zone)
+      || startsWith(zone, "America/Indiana/") || startsWith(zone, "America/Kentucky/") || startsWith(zone, "America/North_Dakota/")
+    : contains(["united states", "united states of america", "liberia", "myanmar", "burma"], lower(trim(area.country[0].value)))
   let imperial = unitChoice == "F" ? true : unitChoice == "C" ? false : autoImperial
   let unit = imperial ? "F" : "C"
-  let night = contains(cur.weatherIconUrl[0].value, "_night")
+  // Open-Meteo answers in °C, km/h, mm, hPa and metres: round(c * perC + zeroC) is the temperature on show.
+  let perC = imperial ? 1.8 : 1
+  let zeroC = imperial ? 32 : 0
+  // Its WMO codes as wttr's, which weatherIcon() and the languages' skies know, and in English for en.
+  let wmoCode = {
+    "0": "113", "1": "116", "2": "116", "3": "122", "45": "248", "48": "260", "51": "266", "53": "266", "55": "266",
+    "56": "281", "57": "284", "61": "296", "63": "302", "65": "308", "66": "311", "67": "314", "71": "326", "73": "332",
+    "75": "338", "77": "326", "80": "353", "81": "356", "82": "359", "85": "368", "86": "371", "95": "389", "96": "389", "99": "389"
+  }
+  let wmoText = {
+    "0": "clear", "1": "mainly clear", "2": "partly cloudy", "3": "overcast", "45": "fog", "48": "freezing fog",
+    "51": "light drizzle", "53": "drizzle", "55": "heavy drizzle", "56": "freezing drizzle", "57": "heavy freezing drizzle",
+    "61": "light rain", "63": "moderate rain", "65": "heavy rain", "66": "light freezing rain", "67": "heavy freezing rain",
+    "71": "light snow", "73": "moderate snow", "75": "heavy snow", "77": "snow grains", "80": "light rain shower",
+    "81": "rain shower", "82": "torrential rain shower", "85": "light snow showers", "86": "heavy snow showers",
+    "95": "thunderstorm", "96": "thunderstorm with hail", "99": "thunderstorm with hail"
+  }
+
+  // What the tile and the screen show, from the picked source.
+  let code = om ? get(wmoCode, str(int(oc.weather_code)), "122") : cur.weatherCode
+  let night = om ? oc.is_day == 0 : contains(cur.weatherIconUrl[0].value, "_night")
+  let tempNow = om ? round(oc.temperature_2m * perC + zeroC) : num(get(cur, "temp_" + unit))
+  let feels = om ? round(oc.apparent_temperature * perC + zeroC) : num(get(cur, "FeelsLike" + unit))
+  let desc = str.sky(code, om ? get(wmoText, str(int(oc.weather_code)), "overcast") : cur.weatherDesc[0].value)
+  let placeName = om ? spot.name : area.areaName[0].value
+  let country = om ? spot.country : area.country[0].value
+  let lat = om ? fixed(spot.lat, 2) : area.latitude
+  let lon = om ? fixed(spot.lon, 2) : area.longitude
   // Clear or partly cloudy gets a warm sun or a cool moon; everything else stays neutral.
-  let sky = contains(["113", "116"], cur.weatherCode) ? (night ? blue : yellow) : foreground
-  // wttr gives "07:16 AM"; show 24-hour time.
-  let sun = [day.astronomy[0].sunrise, day.astronomy[0].sunset]
-    .map(s => match(s ?? "", "(\\d+):(\\d+) (AM|PM)"))
-    .map(m => m == null ? "" : pad(int(num(m[0]) % 12 + (m[2] == "PM" ? 12 : 0)), 2, "0") + ":" + m[1])
+  let sky = contains(["113", "116"], code) ? (night ? blue : yellow) : foreground
+  // wttr gives "07:16 AM"; show 24-hour time. Open-Meteo gives "2026-11-28T07:49".
+  let sun = om ? [od.sunrise[0], od.sunset[0]].map(s => sub(s ?? "", 11, 16))
+    : [day.astronomy[0].sunrise, day.astronomy[0].sunset]
+      .map(s => match(s ?? "", "(\\d+):(\\d+) (AM|PM)"))
+      .map(m => m == null ? "" : pad(int(num(m[0]) % 12 + (m[2] == "PM" ? 12 : 0)), 2, "0") + ":" + m[1])
   let sunHours = sun.map(s => num(sub(s, 0, 2)))
-  let hourNow = num(fmtTime(now, "H"))
-  // The next 24 hours in wttr's 3-hour steps, from today's and tomorrow's forecasts.
-  let steps = flatten(range(2).map(i => (wx.weather[i].hourly ?? []).map(h => {
-    hr: i * 24 + num(h.time) / 100,
-    t: num(get(h, "temp" + unit)),
-    rain: num(h.chanceofrain),
-    code: h.weatherCode
-  }))).filter(s => s.hr > hourNow - 3).take(8)
+  // Open-Meteo says what time it is at the place ("2026-11-28T14:30"), so a far city's hours start at its own now.
+  let hourNow = om ? num(sub(oc.time ?? "", 11, 13), 0) : num(fmtTime(now, "H"))
+  // The next 24 hours in 3-hour steps: wttr's own, from today's and tomorrow's forecasts, or every third of
+  // Open-Meteo's hours, which count from today's midnight.
+  let steps = om
+    ? range(hourNow - hourNow % 3, len(oh.time ?? []), 3).take(8).map(i => ({
+        hr: i,
+        t: round(oh.temperature_2m[i] * perC + zeroC),
+        rain: num(oh.precipitation_probability[i], 0),
+        code: get(wmoCode, str(int(oh.weather_code[i])), "122")
+      }))
+    : flatten(range(2).map(i => (wx.weather[i].hourly ?? []).map(h => {
+        hr: i * 24 + num(h.time) / 100,
+        t: num(get(h, "temp" + unit)),
+        rain: num(h.chanceofrain),
+        code: h.weatherCode
+      }))).filter(s => s.hr > hourNow - 3).take(8)
+  // Three days in one shape; wttr's icon is its noon reading.
+  let days = om
+    ? range(len(od.time ?? [])).map(i => ({
+        date: od.time[i],
+        lo: round(od.temperature_2m_min[i] * perC + zeroC),
+        hi: round(od.temperature_2m_max[i] * perC + zeroC),
+        code: get(wmoCode, str(int(od.weather_code[i])), "122"),
+        rain: num(od.precipitation_probability_max[i], 0)
+      }))
+    : (wx.weather ?? []).map(d => ({
+        date: d.date,
+        lo: num(get(d, "mintemp" + unit)),
+        hi: num(get(d, "maxtemp" + unit)),
+        code: d.hourly[4].weatherCode,
+        rain: max(d.hourly.map(h => num(h.chanceofrain)))
+      }))
   // The three days' range, so their bars share one scale.
-  let lowest = min((wx.weather ?? []).map(d => num(get(d, "mintemp" + unit))))
-  let highest = max((wx.weather ?? []).map(d => num(get(d, "maxtemp" + unit))))
+  let lowest = min(days.map(d => d.lo))
+  let highest = max(days.map(d => d.hi))
   let moonIcons = {
     "New Moon": "", "Waxing Crescent": "", "First Quarter": "", "Waxing Gibbous": "",
     "Full Moon": "", "Waning Gibbous": "", "Last Quarter": "", "Waning Crescent": ""
   }
-  let uv = num(cur.uvIndex)
+  // Open-Meteo gives the moon's age as a part of its cycle, 0 new and 0.5 full; wttr names the phase.
+  let age = num(od.moon_phase[0], 0)
+  let moonPhase = !om ? day.astronomy[0].moon_phase
+    : age < 0.03 || age > 0.97 ? "New Moon" : age < 0.22 ? "Waxing Crescent" : age < 0.28 ? "First Quarter"
+    : age < 0.47 ? "Waxing Gibbous" : age < 0.53 ? "Full Moon" : age < 0.72 ? "Waning Gibbous"
+    : age < 0.78 ? "Last Quarter" : "Waning Crescent"
+  let moonLit = om ? round((1 - cos(rad(age * 360))) / 2 * 100) : day.astronomy[0].moon_illumination
+  let uv = om ? round(num(oc.uv_index)) : num(cur.uvIndex)
+  let windDir = om
+    ? get(["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"], int((num(oc.wind_direction_10m, 0) + 11.25) / 22.5) % 16)
+    : cur.winddir16Point
+  let windSpeed = om ? (imperial ? "${round(oc.wind_speed_10m / 1.609)} mph" : "${round(oc.wind_speed_10m)} ${str.kmh}")
+    : imperial ? "${cur.windspeedMiles} mph" : "${cur.windspeedKmph} ${str.kmh}"
+  let humidity = om ? oc.relative_humidity_2m : cur.humidity
+  // Today's chance of rain and how much: Open-Meteo's is the day's sum, wttr's what's falling now.
+  let rainToday = om ? "${days[0].rain}% · ${imperial ? fixed(num(od.precipitation_sum[0], 0) / 25.4, 2) + " in" : fixed(num(od.precipitation_sum[0], 0), 1) + " mm"}"
+    : "${days[0].rain}% · ${imperial ? cur.precipInches + " in" : cur.precipMM + " mm"}"
+  let pressure = om ? (imperial ? "${round(oc.pressure_msl * 0.02953)} inHg" : "${round(oc.pressure_msl)} hPa")
+    : imperial ? "${cur.pressureInches} inHg" : "${cur.pressure} hPa"
+  let visibility = om ? (imperial ? "${round(oc.visibility / 1609)} mi" : "${round(oc.visibility / 1000)} km")
+    : imperial ? "${cur.visibilityMiles} mi" : "${cur.visibility} km"
 
   onTap: screen()
 
@@ -494,6 +1129,19 @@ widget "today" {
     }
   }
 
+  component Feed(id, label) {
+    Text {
+      text: label
+      style: small
+      maxLines: 1
+      padding: [10, 5]
+      border: 1
+      borderColor: feed == id ? accent : alpha(muted, 0.3)
+      color: feed == id ? accent : muted
+      onTap: feed = id
+    }
+  }
+
   Column {
     gap: 0
     // A short tile (a 3x3 on the landscape home screen) gets the date on one line, so the forecast row still fits,
@@ -503,7 +1151,7 @@ widget "today" {
         gap: 6
         align: center
         Text { text: fmtTime(now, "d"); fontSize: 20; width: 28; maxLines: 1 }
-        Text { text: lower(fmtTime(now, "EEEE")); style: label; color: accent; weight: 1; maxLines: 1 }
+        Text { text: lower(fmtTime(now, "cccc")); style: label; color: accent; weight: 1; maxLines: 1 }
         if !narrow {
           Text { text: lower(fmtTime(now, "MMMM")); style: small; color: muted; width: 76; align: end; maxLines: 1 }
         }
@@ -516,7 +1164,7 @@ widget "today" {
         Column {
           gap: 0
           weight: 1
-          Text { text: lower(fmtTime(now, "EEEE")); style: label; color: accent; maxLines: 1 }
+          Text { text: lower(fmtTime(now, "cccc")); style: label; color: accent; maxLines: 1 }
           Text { text: lower(fmtTime(now, str.monthYear)); style: small; color: muted; maxLines: 1 }
         }
       }
@@ -524,22 +1172,23 @@ widget "today" {
     Spacer { weight: 1 }
     Spacer { height: 1; fill: width; background: alpha(muted, 0.25) }
     Spacer { height: 8 }
-    if cur != null {
+    if ready {
       Row {
         gap: 6
         align: bottom
-        Text { text: weatherIcon(cur.weatherCode, night); font: icon; fontSize: 32; color: sky; width: 26; padding: [0, 0, 0, 3] }
-        Text { text: "${get(cur, "temp_" + unit)}°"; fontSize: 28; color: cyan; width: 68; maxLines: 1 }
+        Text { text: weatherIcon(code, night); font: icon; fontSize: 32; color: sky; width: 26; padding: [0, 0, 0, 3] }
+        Text { text: "${tempNow}°"; fontSize: 28; color: cyan; width: 68; maxLines: 1 }
         if !narrow {
           Column {
             gap: 0
             weight: 1
-            Text { text: str.sky(cur.weatherCode, cur.weatherDesc[0].value); style: small; align: end; maxLines: 1 }
-            Text { text: "↑${get(day, "maxtemp" + unit)}° ↓${get(day, "mintemp" + unit)}°"; style: small; color: muted; align: end; maxLines: 1; padding: [0, 0, 0, 5] }
+            Text { text: desc; style: small; align: end; maxLines: 1 }
+            Text { text: "↑${days[0].hi}° ↓${days[0].lo}°"; style: small; color: muted; align: end; maxLines: 1; padding: [0, 0, 0, 5] }
           }
         }
       }
-      Text { text: "${str.feels} ${get(cur, "FeelsLike" + unit)}° · ${lower(area.areaName[0].value)}"; style: small; color: muted; maxLines: 1 }
+      // The phone's place has no name with Open-Meteo.
+      Text { text: "${str.feels} ${feels}°${placeName == null ? "" : " · " + lower(placeName)}"; style: small; color: muted; maxLines: 1 }
       if !low {
         Spacer { weight: 1 }
         Spacer { height: 1; fill: width; background: alpha(muted, 0.25) }
@@ -549,14 +1198,14 @@ widget "today" {
         Row {
           gap: 4
           align: center
-          for d, i in drop(wx.weather, 1) key d.date {
+          for d, i in drop(days, 1) key d.date {
             Column {
               gap: 0
               weight: 1
               align: center
               Text { text: lower(fmtTime(parseTime(d.date), "EEE")); style: label; color: muted; align: center }
-              Text { text: weatherIcon(d.hourly[4].weatherCode, false); font: icon; fontSize: 18; align: center }
-              Text { text: "${get(d, "maxtemp" + unit)}° ${get(d, "mintemp" + unit)}°"; style: small; align: center; maxLines: 1 }
+              Text { text: weatherIcon(d.code, false); font: icon; fontSize: 18; align: center }
+              Text { text: "${d.hi}° ${d.lo}°"; style: small; align: center; maxLines: 1 }
             }
           }
           if !narrow {
@@ -580,7 +1229,7 @@ widget "today" {
         }
       }
     } else {
-      Text { text: wx == null ? str.loading : str.offline; style: small; color: muted }
+      Text { text: waiting ? str.loading : str.offline; style: small; color: muted }
     }
   }
 
@@ -595,8 +1244,17 @@ widget "today" {
     if here != null && !here.granted {
       Text { text: str.here; style: body; color: accent; maxLines: 1; padding: [0, 6]; onTap: location("request") }
     }
-    if cur == null {
-      Text { text: wx == null ? str.loading : str.offline; style: body; color: muted }
+    // Above the weather, so the other source is a tap away when this one is offline.
+    Row {
+      gap: 8
+      align: center
+      padding: [0, 4]
+      Text { text: str.source; style: label; color: muted }
+      Feed { id: "wttr"; label: "wttr.in" }
+      Feed { id: "open-meteo"; label: "open-meteo" }
+    }
+    if !ready {
+      Text { text: waiting ? str.loading : str.offline; style: body; color: muted }
     } else {
       Column {
         scroll: true
@@ -606,22 +1264,22 @@ widget "today" {
         Row {
           gap: 16
           align: center
-          Text { text: weatherIcon(cur.weatherCode, night); font: icon; fontSize: 64; color: sky; width: 80; align: center }
+          Text { text: weatherIcon(code, night); font: icon; fontSize: 64; color: sky; width: 80; align: center }
           Column {
             gap: 0
             weight: 1
             Text {
-              text: "${get(cur, "temp_" + unit)}°${unit}"
+              text: "${tempNow}°${unit}"
               fontSize: 44
               color: cyan
               maxLines: 1
               onTap: unitChoice = unit == "C" ? "F" : "C"
             }
-            Text { text: str.sky(cur.weatherCode, cur.weatherDesc[0].value); style: body; maxLines: 2 }
+            Text { text: desc; style: body; maxLines: 2 }
           }
         }
         Text {
-          text: "${str.feels} ${get(cur, "FeelsLike" + unit)}° · ↑${get(day, "maxtemp" + unit)}° ↓${get(day, "mintemp" + unit)}° · ${lower(area.areaName[0].value)}, ${lower(area.country[0].value)}"
+          text: "${str.feels} ${feels}° · ↑${days[0].hi}° ↓${days[0].lo}°${placeName == null ? "" : " · " + lower(placeName) + ", " + lower(country)}"
           style: small
           color: muted
         }
@@ -629,12 +1287,12 @@ widget "today" {
         Grid {
           columns: 2
           gap: 8
-          Stat { glyph: ""; label: str.wind(cur.winddir16Point); value: imperial ? "${cur.windspeedMiles} mph" : "${cur.windspeedKmph} ${str.kmh}"; tint: cyan }
-          Stat { glyph: ""; label: str.humidity; value: "${cur.humidity}%"; tint: blue }
-          Stat { glyph: ""; label: str.rainToday; value: "${max(day.hourly.map(h => num(h.chanceofrain)))}% · ${imperial ? cur.precipInches + " in" : cur.precipMM + " mm"}"; tint: blue }
+          Stat { glyph: ""; label: str.wind(windDir); value: windSpeed; tint: cyan }
+          Stat { glyph: ""; label: str.humidity; value: "${humidity}%"; tint: blue }
+          Stat { glyph: ""; label: str.rainToday; value: rainToday; tint: blue }
           Stat { glyph: ""; label: str.uv; value: "${uv} ${str.uvLevel(uv)}"; tint: uv >= 6 ? red : uv >= 3 ? yellow : green }
-          Stat { glyph: ""; label: str.pressure; value: imperial ? "${cur.pressureInches} inHg" : "${cur.pressure} hPa" }
-          Stat { glyph: ""; label: str.visibility; value: imperial ? "${cur.visibilityMiles} mi" : "${cur.visibility} km" }
+          Stat { glyph: ""; label: str.pressure; value: pressure }
+          Stat { glyph: pixelIcons ? "󰈈" : ""; label: str.visibility; value: visibility }
         }
         Rule { }
         // The next 24 hours: time, icon and rain chance per step, with the temperature curve under them.
@@ -675,15 +1333,15 @@ widget "today" {
         Rule { }
         // Three days: icon, rain chance and the day's low to high on a shared scale.
         Text { text: str.days; style: label; color: accent }
-        for d, i in wx.weather key d.date {
-          let lo = num(get(d, "mintemp" + unit))
-          let hi = num(get(d, "maxtemp" + unit))
+        for d, i in days key d.date {
+          let lo = d.lo
+          let hi = d.hi
           Row {
             gap: 8
             align: center
             Text { text: d.date == fmtTime(now, "yyyy-MM-dd") ? str.today : lower(fmtTime(parseTime(d.date), "EEE")); style: body; width: 64; maxLines: 1 }
-            Text { text: weatherIcon(d.hourly[4].weatherCode, false); font: icon; fontSize: 20; width: 26; align: center }
-            Text { text: "${max(d.hourly.map(h => num(h.chanceofrain)))}%"; style: small; color: blue; width: 40; align: end; maxLines: 1 }
+            Text { text: weatherIcon(d.code, false); font: icon; fontSize: 20; width: 26; align: center }
+            Text { text: "${d.rain}%"; style: small; color: blue; width: 40; align: end; maxLines: 1 }
             Text { text: "${lo}°"; style: small; color: muted; width: 36; align: end; maxLines: 1 }
             Canvas {
               height: 6
@@ -705,15 +1363,15 @@ widget "today" {
           Stat { glyph: ""; label: str.sunset; value: sun[1]; tint: orange; weight: 1 }
         }
         Stat {
-          glyph: get(moonIcons, day.astronomy[0].moon_phase, "")
+          glyph: get(moonIcons, moonPhase, "")
           label: str.moon
-          value: str.phase(day.astronomy[0].moon_phase, day.astronomy[0].moon_illumination)
+          value: str.phase(moonPhase, moonLit)
           tint: foreground
         }
-        // yr.no (Norwegian Meteorological Institute): ad-free and worldwide, opened at wttr's coordinates.
+        // yr.no (Norwegian Meteorological Institute): ad-free and worldwide, opened at the weather's coordinates.
         Row {
           justify: end
-          Button { text: str.yr; color: muted; onTap: url("https://www.yr.no/en/forecast/daily-table/${area.latitude},${area.longitude}") }
+          Button { text: str.yr; color: muted; onTap: url("https://www.yr.no/en/forecast/daily-table/${lat},${lon}") }
         }
       }
     }

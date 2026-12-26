@@ -10,10 +10,7 @@ import java.io.File
 import java.util.concurrent.TimeUnit
 import kotlin.io.path.createTempDirectory
 
-/**
- * omalauncher-link.sh, what a linked computer's key is forced to: which requests it passes to `omalauncher link`
- * (a stand-in here that prints its arguments and the file put hands over), and what it refuses.
- */
+/** omalauncher-link.sh, what a linked computer's key is forced to. */
 class LinkScriptTest {
     private val script = File("src/main/assets/omalauncher-link.sh")
     private lateinit var dir: File
@@ -88,20 +85,17 @@ class LinkScriptTest {
             assertTrue(r.out, !r.out.startsWith("link|"))
         }
         assertEquals(2, run("hello", id = "").code)
-        // Words aren't globbed or run: they reach the launcher as they are, which checks names.
         assertEquals("link|get|abc123|*|", run("get *").out)
         assertEquals("link|get|abc123|\$(id)|", run("get \$(id)").out)
     }
 
     @Test fun watchAnswersOnceThemeOrBackgroundIsntTheOneSeen() {
-        // The launcher allows the theme, not the background: the background stays out of the answer and the key.
         fake.writeText("#!/bin/sh\necho '{\"theme\":true,\"background\":false}'\n")
         val theme = File(dir, "theme").apply { writeText("tokyo-night\n\n1-launch.jpg\n") }
         assertEquals(
             "{\"theme\":\"tokyo-night\",\"source\":\"\",\"background\":\"\",\"key\":\"tokyo-night//\",\"syncTheme\":true}\n",
             run("watch ristretto//", theme = theme).out,
         )
-        // Both allowed: a new background alone is a change.
         fake.writeText("#!/bin/sh\necho '{\"theme\":true,\"background\":true}'\n")
         Thread {
             Thread.sleep(1_000)
@@ -111,7 +105,6 @@ class LinkScriptTest {
             "{\"theme\":\"redshift\",\"source\":\"https://github.com/TheFifeDawg/omarchy-redshift-theme\",\"background\":\"2-orbit.jpg\",\"key\":\"redshift/2-orbit.jpg/\",\"syncTheme\":true}\n",
             run("watch tokyo-night/1-launch.jpg/", theme = theme).out,
         )
-        // What the launcher wouldn't write isn't passed on.
         theme.writeText("redshift\nhttps://evil.example/x\"}\na\"b.jpg\n")
         assertEquals(
             "{\"theme\":\"redshift\",\"source\":\"\",\"background\":\"\",\"key\":\"redshift//\",\"syncTheme\":true}\n",
@@ -126,7 +119,6 @@ class LinkScriptTest {
         assertEquals(0, r.code)
         assertEquals("\u0001\u0002\u0003", r.out)
         assertTrue(!img.exists())
-        // A path anywhere else isn't read.
         fake.writeText("#!/bin/sh\necho '{\"path\":\"/etc/passwd\"}'\n")
         assertEquals(1, run("bgget 2-orbit.jpg").code)
     }
@@ -145,7 +137,6 @@ class LinkScriptTest {
     }
 
     @Test fun watchAnswersWhenWhatDevicesMayFollowChanged() {
-        // Nothing to tell, but a device was unlinked or its sync switched: answered, so it's asked (and allowed) again.
         fake.writeText("#!/bin/sh\necho '{\"theme\":true,\"background\":false}'\n")
         val theme = File(dir, "theme").apply { writeText("x\n\n\n\nlinks1\n") }
         Thread {

@@ -2,11 +2,10 @@ package dev.omalauncher.theme
 
 /**
  * A theme's git repo, as omarchy-theme-install takes it. We have no git, so
- * we fetch GitHub's tarball of it instead; every theme on omarchy.org/themes
+ * we fetch GitHub's tarball of it instead; every theme on themes.omarchy.org
  * is on GitHub.
  */
 class ThemeRepo private constructor(
-    /** What the user gave us, kept in the theme to update it from. */
     val url: String,
     val owner: String,
     val repo: String,
@@ -16,16 +15,11 @@ class ThemeRepo private constructor(
 
     val tarball get() = "https://codeload.github.com/$owner/$repo/tar.gz/HEAD"
 
-    /** github.com/owner/repo, for showing where a theme came from. */
     val label get() = "github.com/$owner/$repo"
 
     companion object {
         private val PART = Regex("^[A-Za-z0-9_.-]+$")
 
-        /**
-         * https://github.com/o/r, with or without .git, a trailing slash or
-         * the scheme, or git@github.com:o/r.git. Null for anything else.
-         */
         fun parse(input: String): ThemeRepo? {
             val url = input.trim()
             val path =

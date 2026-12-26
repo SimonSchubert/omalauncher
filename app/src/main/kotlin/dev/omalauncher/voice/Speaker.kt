@@ -9,52 +9,48 @@ import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import android.speech.tts.Voice
 import android.util.Log
+import androidx.annotation.MainThread
+import androidx.annotation.WorkerThread
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import dev.omalauncher.system.AppLanguage
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.util.Locale
 
-/**
- * Android's own text-to-speech: the voice screen's replies, in the language, voice and speed picked there ([use]), by
- * default the launcher's language. Not the engine's own default, which follows the phone's: with the launcher in German
- * on an English phone, the user talks German, the agent answers in German, and an English voice would read it.
- * Sentences queue up and play one after another; [stop] stops what's playing and drops the rest. Started
- * on first use. Main thread.
- */
+/** Android's text-to-speech engine's default language follows the phone's, not the launcher's. */
+@MainThread
 class Speaker(
     private val context: Context,
 ) {
+    private val engineThread = Dispatchers.IO.limitedParallelism(1)
+    private val engineCalls = CoroutineScope(SupervisorJob() + engineThread)
+
     private var tts: TextToSpeech? = null
 
-    /** Started: it can say which languages and voices it has. */
     var ready by mutableStateOf(false)
         private set
 
-    /** A language tag ("de", "en-GB"), null for the launcher's; see [use]. */
     private var language: String? = null
 
-    /** A voice's name, used while it's one for [language]; null for the engine's choice. */
     private var voice: String? = null
     private var rate = 1f
 
-    /** Counts the words read aloud, going up as the engine reaches each one; engines that don't say leave it be. */
+    /** Engines that don't report each word leave it be. */
     var words by mutableIntStateOf(0)
         private set
 
-    /** Whether it's saying something, or has something queued. */
     var speaking by mutableStateOf(false)
         private set
 
-    /**
-     * Why replies aren't heard, for the screen to say: no text-to-speech engine on the phone, or the engine
-     * failing to read (often no voice installed for the language). Null once it reads again.
-     */
     var problem by mutableStateOf<String?>(null)
         private set
 
-    /** Supertonic, when it's downloaded and picked in the voice settings: it reads the languages it knows. */
     private val supertonic =
         SherpaVoice(
             context,
@@ -63,48 +59,36 @@ class Speaker(
             failed = { main.post { problem = CANT_READ } },
         )
 
-    /** The language [locale] is read in by Supertonic ("de"), null when the engine reads it. */
     private fun supertonicLanguage(locale: Locale = this.locale) = AppLanguage.short(locale.language).takeIf { SupertonicModel.used(context, it) }
 
-    /** Whether replies in [language] are read by Supertonic, not the engine. */
     fun supertonic(language: String) = SupertonicModel.used(context, AppLanguage.short(language))
 
-    /** Starts the engine ahead of the first reply: sooner speech, and [problem] known before anything's said. */
     fun warmUp() {
         if (supertonicLanguage() != null) supertonic.warmUp()
         followPick()
         start()
     }
 
-    /** The phone's text-to-speech pick when the engine started, to notice it being changed. */
     private var startedWith: String? = null
 
-    /** Engines started, so a dropped one's late start-up can be told apart. */
     private var starts = 0
 
     private fun picked() = runCatching { Settings.Secure.getString(context.contentResolver, Settings.Secure.TTS_DEFAULT_SYNTH) }.getOrNull()
 
-    /**
-     * Drops the engine when another one has been picked in the phone's settings since it started: a TextToSpeech stays
-     * with the engine it bound, so without this the old one went on reading until the launcher restarted. Not while
-     * it's reading; the next [start] binds the new one.
-     */
+    /** An Android TextToSpeech stays with the engine it bound, even after another one is picked in the phone's settings. */
     private fun followPick() {
         val engine = tts ?: return
         if (speaking || picked() == startedWith) return
         Log.i(TAG, "text-to-speech engine changed to ${picked()}")
-        engine.shutdown()
+        engineCalls.launch { engine.shutdown() }
         tts = null
         ready = false
-        applied = null
         problem = null
     }
 
-    /** What was asked before the engine was ready, said once it is. */
     private val waiting = ArrayDeque<String>()
     private var next = 0
 
-    /** Utterances handed to the engine and not finished yet. */
     private var queued = 0
     private val main = Handler(Looper.getMainLooper())
 
@@ -130,7 +114,7 @@ class Speaker(
         waiting.clear()
         queued = 0
         speaking = false
-        tts?.stop()
+        tts?.let { engine -> engineCalls.launch { engine.stop() } }
         supertonic.stop()
     }
 
@@ -142,14 +126,12 @@ class Speaker(
         var failed = false
         val engine =
             TextToSpeech(context.applicationContext) { status ->
-                // One dropped by [followPick] before it was up: the current one is another.
                 if (started != starts) return@TextToSpeech
                 if (status != TextToSpeech.SUCCESS) {
                     Log.w(TAG, "text-to-speech failed to start: $status")
                     failed = true
                     tts = null
                     waiting.clear()
-                    // Not when Supertonic reads it: then nothing's missing, and what it's reading goes on.
                     if (supertonicLanguage() == null) {
                         problem = NO_ENGINE
                         speaking = false
@@ -194,7 +176,6 @@ class Speaker(
                     },
                 )
                 ready = true
-                applied = null
                 problem = null
                 while (waiting.isNotEmpty()) say(waiting.removeFirst())
             }
@@ -206,7 +187,6 @@ class Speaker(
         if (queued == 0 && waiting.isEmpty()) speaking = false
     }
 
-    /** Reads in [language] (null for the launcher's), with [voice] when it's one of that language's, at [rate] (1 normal). */
     fun use(
         language: String?,
         voice: String?,
@@ -217,50 +197,57 @@ class Speaker(
         this.rate = rate
     }
 
-    /** The language replies are read in. */
     val locale: Locale get() = language?.let(Locale::forLanguageTag)?.let { Locale(AppLanguage.short(it.language), it.country) } ?: Locale.getDefault()
 
-    /** The languages it can read, one each (not each region), as tags: the engine's (none before it's [ready]) and Supertonic's. */
-    fun languages(): List<String> {
-        val engine = runCatching { tts?.availableLanguages?.map { AppLanguage.short(it.language) } }.getOrNull().orEmpty()
-        // As Android names them ("in" for Indonesian, not Supertonic's "id"), or the list shows one twice.
-        val own = if (SupertonicModel.files.used(context)) SupertonicModel.LANGUAGES.map { Locale(it).language } else emptyList()
-        return (engine + own).distinct()
-    }
-
-    /**
-     * [language]'s voices: installed first, then by region; none before it's [ready]. Not Google's "en-US-language"
-     * ones, which stand for the engine's default for the language.
-     */
-    fun voices(language: String): List<Voice> =
-        runCatching { tts?.voices?.filter { AppLanguage.short(it.locale.language) == AppLanguage.short(language) && !it.name.endsWith("-language") } }
-            .getOrNull()
-            .orEmpty()
-            .sortedWith(compareBy({ TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED in it.features }, { it.isNetworkConnectionRequired }, { it.locale.toLanguageTag() }, { it.name }))
-
-    /**
-     * The voice the engine reads in now, for the voice screen's default to say which one it is: with none picked,
-     * what it chose for [locale]. Null before it's [ready] or when it won't say.
-     */
-    fun current(): Voice? =
-        tts?.takeIf { ready }?.let { engine ->
-            runCatching {
-                apply()
-                engine.voice
-            }.getOrNull()
+    suspend fun languages(): List<String> =
+        ask { engine ->
+            val spoken = runCatching { engine?.availableLanguages?.map { AppLanguage.short(it.language) } }.getOrNull().orEmpty()
+            // As Android names them ("in" for Indonesian, not Supertonic's "id"), or the list shows one twice.
+            val own = if (SupertonicModel.files.used(context)) SupertonicModel.LANGUAGES.map { Locale(it).language } else emptyList()
+            (spoken + own).distinct()
         }
 
-    /** Whether it has a voice for [locale]; true until it's [ready], as it can't say. */
-    fun reads(locale: Locale) = supertonicLanguage(locale) != null || tts?.takeIf { ready }?.let { runCatching { it.isLanguageAvailable(locale) >= TextToSpeech.LANG_AVAILABLE }.getOrDefault(true) } ?: true
+    /** Google's "en-US-language" voices stand for the engine's default for the language. */
+    suspend fun voices(language: String): List<Voice> =
+        ask { engine ->
+            runCatching { engine?.voices?.filter { AppLanguage.short(it.locale.language) == AppLanguage.short(language) && !it.name.endsWith("-language") } }
+                .getOrNull()
+                .orEmpty()
+                .sortedWith(compareBy({ TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED in it.features }, { it.isNetworkConnectionRequired }, { it.locale.toLanguageTag() }, { it.name }))
+        }
 
-    /** What the engine was last set to, set again when the settings or the launcher's language change. */
-    private var applied: Triple<Locale, String?, Float>? = null
+    suspend fun current(): Voice? {
+        val want = wanted()
+        return ask { engine ->
+            runCatching {
+                engine?.let { apply(it, want) }
+                engine?.voice
+            }.getOrNull()
+        }
+    }
 
-    private fun apply() {
-        val engine = tts ?: return
-        val want = Triple(locale, voice, rate)
-        if (want == applied) return
-        applied = want
+    suspend fun reads(locale: Locale): Boolean =
+        ask { engine ->
+            supertonicLanguage(locale) != null || engine == null || runCatching { engine.isLanguageAvailable(locale) >= TextToSpeech.LANG_AVAILABLE }.getOrDefault(true)
+        }
+
+    private suspend fun <T> ask(question: (TextToSpeech?) -> T): T {
+        val engine = tts?.takeIf { ready }
+        return withContext(engineThread) { question(engine) }
+    }
+
+    private fun wanted() = Triple(locale, voice, rate)
+
+    private var applied: Pair<TextToSpeech, Triple<Locale, String?, Float>>? = null
+
+    @WorkerThread
+    private fun apply(
+        engine: TextToSpeech,
+        want: Triple<Locale, String?, Float>,
+    ) {
+        if (engine to want == applied) return
+        applied = engine to want
+        val (locale, voice, rate) = want
         engine.setSpeechRate(rate)
         val picked = voice?.let { name -> runCatching { engine.voices?.firstOrNull { it.name == name && it.locale.language == locale.language } }.getOrNull() }
         if (picked != null) {
@@ -271,12 +258,19 @@ class Speaker(
     }
 
     private fun say(text: String) {
-        apply()
+        val engine = tts
+        val want = wanted()
+        val id = "s${next++}"
         queued++
-        // Refused (the engine went away): no progress callback comes for it, so it's done now.
-        if (tts?.speak(text, TextToSpeech.QUEUE_ADD, null, "s${next++}") != TextToSpeech.SUCCESS) {
-            problem = CANT_READ
-            finished()
+        engineCalls.launch {
+            if (engine != null) apply(engine, want)
+            // Refused (the engine went away): no progress callback comes for it, so it's done now.
+            if (engine?.speak(text, TextToSpeech.QUEUE_ADD, null, id) != TextToSpeech.SUCCESS) {
+                main.post {
+                    problem = CANT_READ
+                    finished()
+                }
+            }
         }
     }
 

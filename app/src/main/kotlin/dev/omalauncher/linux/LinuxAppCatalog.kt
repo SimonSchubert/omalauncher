@@ -8,82 +8,112 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
+import dev.omalauncher.graphics.PixelIcons
 import dev.omalauncher.linux.LinuxApp
 import dev.omalauncher.linux.Proot
 import dev.omalauncher.linux.loadLinuxApps
-import dev.omalauncher.linux.resolveLinuxIcon
-import dev.omalauncher.ui.bitmapMask
-import dev.omalauncher.ui.decodeIcon
+import dev.omalauncher.graphics.bitmapMask
+import dev.omalauncher.graphics.decodeIcon
+import dev.omalauncher.graphics.pixelTile
+import dev.omalauncher.theme.LauncherStyle
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import java.io.File
 
-/** The guest's apps from their .desktop entries, with their icons; the Linux side of [AndroidAppCatalog]. */
 class LinuxAppCatalog(
     private val context: Context,
     private val proot: Proot,
 ) {
     val apps = mutableStateListOf<LinuxApp>()
 
-    /** Icons of [apps] by desktop id; apps without a PNG icon have no entry. */
     val icons = mutableStateMapOf<String, ImageBitmap>()
 
-    /** Silhouettes of [icons] for the monochrome icon style. */
     val masks = mutableStateMapOf<String, ImageBitmap>()
 
-    /** The Icon= each of [icons] was loaded from, to notice an entry changing it. */
-    private val iconNames = HashMap<String, String>()
+    private val pixelTiles = mutableStateMapOf<String, Pair<ImageBitmap, ImageBitmap>>()
 
-    /** Whether [apps] has been read once, or there's no Linux to read them from; like [AndroidAppCatalog.listed]. */
+    fun icon(
+        id: String,
+        mono: Boolean,
+    ): ImageBitmap? {
+        pixelTiles[id]?.takeIf { LauncherStyle.pixelIcons }?.let { (icon, mask) -> return if (mono) mask else icon }
+        return if (mono) masks[id] else icons[id]
+    }
+
+    var removals by mutableStateOf(emptyMap<String, AppRemoval>())
+        private set
+
+    private val appRemovals = AppRemovals(proot.rootfs, proot.applications)
+
+    private val iconFiles = HashMap<String, File>()
+
     var listed by mutableStateOf(false)
 
-    /** One rescan at a time: at start one runs before Linux is up and another once it is, and both would draw the same icons. */
     private val refreshing = Mutex()
 
-    /** Rescans .desktop entries; the list only changes (and recomposes) when entries do. */
     suspend fun refresh() = refreshing.withLock { rescan() }
 
     private suspend fun rescan() {
-        val loaded = withContext(Dispatchers.IO) { loadLinuxApps(proot) }
+        val (loaded, removable) =
+            withContext(Dispatchers.IO) {
+                val found = loadLinuxApps(proot.rootfs, proot.applications)
+                found to appRemovals.of(found)
+            }
+        removals = removable
         if (loaded != apps.toList()) {
             apps.clear()
             apps += loaded
         }
         listed = true
         val ids = loaded.mapTo(HashSet()) { it.id }
-        // An entry can change its Icon= under the same id: on a fresh install, pacman's micro.desktop
-        // shows up before the launcher's Editor entry replaces it.
-        for (app in loaded) {
-            if (iconNames[app.id].let { it != null && it != app.icon }) {
-                icons -= app.id
-                masks -= app.id
-                iconNames -= app.id
-            }
+        val files = withContext(Dispatchers.IO) { loaded.mapNotNull { app -> iconFile(proot.rootfs, app)?.let { app.id to it } }.toMap() }
+        for (id in iconFiles.filter { (id, file) -> files[id] != file }.keys) {
+            icons -= id
+            masks -= id
+            iconFiles -= id
         }
         icons.keys.retainAll(ids)
         masks.keys.retainAll(ids)
-        iconNames.keys.retainAll(ids)
-        val missing = loaded.filter { it.icon != null && it.id !in icons }
-        if (missing.isEmpty()) return
         val size = (52 * context.resources.displayMetrics.density).toInt()
-        // Each one as it's ready, rather than all once the last is: the recent strip shows as soon as the list is read.
-        for (app in missing) {
-            val decoded =
+        pixelTiles.keys.retainAll(ids)
+        for (app in loaded) {
+            val name = PIXEL_TILES[app.icon] ?: continue
+            if (app.id !in pixelTiles) pixelTiles[app.id] = withContext(Dispatchers.IO) { pixelTile(name, size) }
+        }
+        for ((id, file) in files) {
+            if (id in icons) continue
+            val (icon, mask) =
                 withContext(Dispatchers.IO) {
-                    resolveLinuxIcon(proot.rootfs, app.icon!!)?.let { decodeIcon(it, size) }?.let { it.asImageBitmap() to bitmapMask(it).asImageBitmap() }
+                    decodeIcon(file, size)?.let { it.asImageBitmap() to bitmapMask(it).asImageBitmap() }
                 } ?: continue
-            icons[app.id] = decoded.first
-            masks[app.id] = decoded.second
-            iconNames[app.id] = app.icon!!
+            icons[id] = icon
+            masks[id] = mask
+            iconFiles[id] = file
         }
     }
 
-    /** Linux was removed. */
+    private fun pixelTile(
+        name: String,
+        size: Int,
+    ): Pair<ImageBitmap, ImageBitmap> {
+        val tile = pixelTile(requireNotNull(PixelIcons.named(context, name)) { "pixel-icons.txt has no $name" }, size, TILE_PLATE, TILE_COLORS)
+        return tile.asImageBitmap() to bitmapMask(tile).asImageBitmap()
+    }
+
     fun clear() {
+        pixelTiles.clear()
         apps.clear()
+        removals = emptyMap()
         icons.clear()
         masks.clear()
-        iconNames.clear()
+        iconFiles.clear()
     }
 }
+
+private val PIXEL_TILES = listOf("files", "editor", "voice", "omaterminal").associate { bundledIcon(it) to "app-$it" }
+
+private const val TILE_PLATE = 0xFF1A1B26.toInt()
+
+private val TILE_COLORS = mapOf('m' to 0xFF7AA2F7.toInt(), 'k' to 0xFFBB9AF7.toInt())

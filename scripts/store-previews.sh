@@ -1,13 +1,16 @@
 #!/usr/bin/env bash
-# Renders every widget and app in the widget store in every bundled Omarchy theme, for the
-# store's per-theme previews: widgets/<author>/<name>/previews/<theme>.webp (apps/... for an
-# app, whose picture is its view at the phone's size, faces/... for a face, the whole page), plus preview.png in the default theme
-# for launchers that don't know about themes.
+# Renders every widget, face, app, panel and animated wallpaper in the widget store in every bundled Omarchy theme, for the
+# store's per-theme previews: widgets/<author>/<name>/previews/<theme>.webp (apps/... for an app, whose picture is its view
+# at the phone's size, faces/... for a face, the whole page, panels/... for a panel, open over the theme's background, wallpapers/... for a wallpaper),
+# plus preview.png in the default theme for launchers that don't know about themes.
 #
 # An app with a screens.txt beside it is drawn on several screens: one line per screen, the
 # states to set first (`view = "watch"; openId = ""`), each starting from the screen before;
 # `wait = 60` there pauses first, for an API that allows only so many calls a minute.
 # The first is its preview as above; the rest go to apps/<author>/<name>/screens/<n>/<theme>.webp.
+# A widget can have one too: its first line is the tile, and from a line with `screen = true` on
+# (until `screen = false`) it draws the widget's screen { } at the phone's size instead, a settings
+# view or a forecast, into widgets/<author>/<name>/screens/<n>/<theme>.webp.
 # A face's other pages (page-2.owl, ...) go the same way, to faces/<author>/<name>/screens/<n>/<theme>.webp.
 #
 # Needs a debug build on an emulator (adb root) with Linux installed, so widgets
@@ -16,7 +19,7 @@
 # store-previews-demo.sh. The launcher renders each tile off screen
 # (WidgetEngine.previewThemes) and takes every theme's colors while it does.
 #
-#   scripts/store-previews.sh [store repo, default ../omarchy-widgets] [widget, face or app name, or author/name...]
+#   scripts/store-previews.sh [store repo, default ../omarchy-widgets] [widget, face, app, panel or wallpaper name, or author/name...]
 set -euo pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
@@ -39,7 +42,23 @@ put() {
   adb shell "cp /data/local/tmp/store-preview.owl $APP/.$2 && chown $owner $APP/.$2 && chmod 600 $APP/.$2 && chcon $label $APP/.$2 && mv $APP/.$2 $APP/$2"
 }
 
-# Polls a condition on the device for up to $1 seconds.
+TIMED_OUT=1
+LAUNCHER_SKIPPED=2
+
+wait_themes_or_skip() {
+  local secs=$1 file=$2 hash=$3 why
+  for _ in $(seq "$secs"); do
+    adb shell "test -f $APP/.preview/themes/$file.done" >/dev/null 2>&1 && return 0
+    why=$(adb shell "grep -oE 'preview-skipped $hash (it needs Linux.*|it isn.t running)' $APP/.check/$file.txt" 2>/dev/null | head -1 | cut -d' ' -f3-)
+    if [ -n "$why" ]; then
+      echo "  skipped: $why" >&2
+      return $LAUNCHER_SKIPPED
+    fi
+    sleep 1
+  done
+  return $TIMED_OUT
+}
+
 wait_for() {
   local secs=$1
   shift
@@ -75,6 +94,10 @@ while True:
 PY
 }
 
+png_size() {
+  python3 -c 'import struct, sys; print(*struct.unpack(">II", open(sys.argv[1], "rb").read(24)[16:24]))' "$1"
+}
+
 # A WebP at quality 80, or lower until it's within the store's 100 KB: busy pictures (halftones, photos) don't fit at 80.
 webp() {
   local src=$1 out=$2 q
@@ -86,8 +109,12 @@ webp() {
   echo "  $(basename "$out") is over 100 KB even at quality 40" >&2
 }
 
-# Runs store-previews-demo.sh in the guest (through the debug build's exec intent) and waits for it.
+LINUX=0
+adb shell "test -d /data/data/dev.omalauncher/files/arch/usr/bin" && LINUX=1
+[ "$LINUX" = 1 ] || echo "no Linux on this device: entries that run commands are skipped (draw a demo copy of them)" >&2
+
 demo() {
+  [ "$LINUX" = 1 ] || return 0
   printf 'bash ~/.config/omalauncher/widgets/.demo.sh %s; touch ~/.config/omalauncher/widgets/.demo.done\n' "$1" > "$WORK/run.sh"
   put "$HERE/store-previews-demo.sh" .demo.sh
   put "$WORK/run.sh" .demo-run.sh
@@ -105,7 +132,6 @@ seed() {
     google-calendar) json='{"cals":[{"name":"Personal","url":"https://calendar.google.com/calendar/ical/demo-personal/basic.ics","color":0,"on":true},{"name":"Work","url":"https://calendar.google.com/calendar/ical/demo-work/basic.ics","color":2,"on":true}],"days":14}' ;;
     gestures) json='{"apps":["com.android.chrome","com.google.android.youtube","com.google.android.apps.maps","com.android.camera2","com.google.android.apps.messaging","com.google.android.dialer","com.google.android.apps.photos","com.google.android.calendar"],"labels":["Chrome","YouTube","Maps","Camera","Messages","Phone","Photos","Calendar"],"migrated":true}' ;;
     bookmarks) json='{"nextId":4,"links":[{"id":"b3","title":"Omarchy","url":"https://omarchy.org","tag":"linux","auto":true,"desc":"Beautiful, modern and opinionated Linux.","img":""},{"id":"b2","title":"Hacker News","url":"https://news.ycombinator.com","tag":"news","auto":true,"desc":"","img":""},{"id":"b1","title":"Arch Wiki","url":"https://wiki.archlinux.org","tag":"linux","auto":true,"desc":"","img":""},{"id":"b0","title":"Sourdough recipe","url":"https://www.theperfectloaf.com","tag":"cooking","auto":false,"desc":"","img":""}]}' ;;
-    # Due in a few minutes and later today, and one already done.
     reminders)
       local now; now=$(date +%s)
       json=$(printf '{"nextId":5,"delay":1800,"items":[{"id":4,"t":"Take the laundry out","at":%s,"fired":false},{"id":3,"t":"Call the dentist","at":%s,"fired":false},{"id":2,"t":"Water the plants","at":%s,"fired":false},{"id":1,"t":"Pay rent","at":%s,"fired":true}]}' $((now + 1500)) $((now + 7800)) $((now + 30600)) $((now - 3600))) ;;
@@ -123,9 +149,7 @@ seed() {
     lastfm) json='{"username":"demo","apiKey":"demo"}' ;;
     # A public landmark's postcode (the Empire State Building), so the passes show.
     iss) json='{"country":"US","zip":"10118"}' ;;
-    # A few days into practice: a streak, a level and two sessions done.
     yoga) json=$(printf '{"done":[1,3],"streak":4,"lastDay":"%s","xp":250,"pace":1,"voice":true}' "$(date +%F)") ;;
-    # Mail kept from earlier notifications, the newest a few minutes old, one with an attachment.
     outlook)
       local now; now=$(date +%s)
       json=$(printf '{"kept":[{"key":"demo-6","sender":"Jonas Weber","subject":"Re: Q4 planning deck","body":"Looks good to me. I left two comments on the budget slide, can we go over them tomorrow morning?","time":%s,"clip":false},{"key":"demo-5","sender":"Lena Fischer","subject":"Flat viewing on Saturday","body":"The landlord confirmed 11:00. I will bring the documents, see you at the door.","time":%s,"clip":false},{"key":"demo-4","sender":"Marco Rossi","subject":"Invoice October","body":"Hi, please find the invoice for October attached. Payment terms as usual.","time":%s,"clip":true},{"key":"demo-3","sender":"IT Service Desk","subject":"Your password expires in 5 days","body":"Change it any time from the self-service portal to keep access to your mailbox.","time":%s,"clip":false},{"key":"demo-2","sender":"Sarah Klein","subject":"Lunch on Friday?","body":"There is a new ramen place near the office, want to try it?","time":%s,"clip":false},{"key":"demo-1","sender":"Berlin Tech Meetup","subject":"November meetup: talks and pizza","body":"Three short talks on Rust, home automation and open data. Doors open at 18:30.","time":%s,"clip":false}]}' $((now - 240)) $((now - 1620)) $((now - 6300)) $((now - 11000)) $((now - 19800)) $((now - 93600))) ;;
@@ -139,7 +163,6 @@ seed() {
     radio) json='{"cc":"DE","ccName":"Germany","station":{"id":"9f899cb2-8dd7-11e8-aa66-52543be04c81","name":"Radioeins","url":"http://d131.rndfnk.com/ard/rbb/radioeins/live/mp3/128/stream.mp3","tags":"","kbps":128,"cc":"DE"}}' ;;
     # A photo already set; the demo script downloads it.
     photo) json='{"activePhoto":"~/.cache/omalauncher-photos/downloads/photo_demo.jpg"}' ;;
-    # A week in, with daily goals: today part way to all three, with its taps there to undo.
     vice-tracker)
       json=$(python3 -c '
 import datetime, json, sys
@@ -162,21 +185,16 @@ print(json.dumps({"days": days, "entries": [{"date": today.isoformat(), "v": v, 
     nostr-inbox)
       local now; now=$(date +%s)
       json=$(printf '{"who":"009ce97e22b376c406740f9b842f780ca2e92c2093a5f11d12f43f6150d8e6a1","seen":%s,"alerts":true,"notifiedAt":%s}' $((now - 86400)) "$now") ;;
-    # A stop in Berlin's Mitte with trams and buses every few minutes, any line, four minutes away.
     next-bus) json='{"stopId":"de-VBB_de:11000:900100503::2","stopName":"Berlin, Invalidenpark","route":"","dir":"","walk":4}' ;;
-    # A game under way: three spades, two hearts and a diamond up, runs on most columns.
     solitaire) json='{"stock":[7,4,51,23,11,49,34],"waste":[32,22,8,31],"found":[3,2,1,0],"tab":[[25,50,36,9],[45,46],[18,33,37,10],[21,48,12,19,5],[16,39,3,27,35],[17,28,40,41,38,47,20,6],[24,42,44,15,29,43,30]],"down":[0,1,2,3,4,5,6],"hist":[],"moves":23,"wins":2,"counted":false,"draw3":false}' ;;
-    # Three space agencies' public accounts; the posts are live from FxTwitter.
     xfeed) json='{"users":["NASA","esa","Space_Station"]}' ;;
     # A city under the NWS's radars: the emulator's own location is outside them.
     nws-radar) json='{"city":"Oklahoma City"}' ;;
     # A preset city: its default ("auto") would show the host's own location from its IP.
     islamic) json='{"city":"Makkah","method":"4"}' ;;
-    # Most of a day measured, with a few lost pings, so the day's figures show.
     network) json=$(printf '{"todayKey":"%s","todaySamples":5140,"todayFails":6,"todaySum":107800}' "$(adb shell date +%F | tr -d '\r')") ;;
     # A public profile with a long streak, so Duo shows a streak instead of asking for a username.
     duolingo) json='{"user":"luis"}' ;;
-    # Three weeks logged, the last two confirmed and a bit over the average, and 3 of 25 holidays taken, so the track and the graph show.
     timesheet) json=$(python3 - <<'PY'
 import json, time, datetime as dt
 today = dt.date.today()
@@ -210,9 +228,8 @@ PY
   adb shell "cp /data/local/tmp/store-preview-state.json $STATE/$2.json && chown $owner $STATE/$2.json && chmod 600 $STATE/$2.json && chcon $(adb shell ls -Zd $STATE | cut -d' ' -f1) $STATE/$2.json"
 }
 
-# Draws a face's page [n] from $1 into $2/screens/<n>/<theme>.webp, as its own face under the name $3.
 draw_page() {
-  local page=$1 dir=$2 pname=$3 n hash
+  local page=$1 dir=$2 pname=$3 n hash rc
   n=$(basename "$page" .owl)
   n=${n#page-}
   hash=$(shasum -a 256 "$page" | cut -d' ' -f1)
@@ -225,8 +242,9 @@ draw_page() {
   fi
   adb push "$WORK/empty.txt" /data/local/tmp/store-preview-screens.txt >/dev/null
   adb shell "cp /data/local/tmp/store-preview-screens.txt $APP/.check/$pname.themes"
-  if ! wait_for 120 "test -f $APP/.preview/themes/$pname.done"; then
-    echo "  page $n: no previews in time; skipped" >&2
+  rc=0; wait_themes_or_skip 120 "$pname" "$hash" || rc=$?
+  if [ "$rc" != 0 ]; then
+    [ "$rc" = "$LAUNCHER_SKIPPED" ] || echo "  page $n: no previews in time; skipped" >&2
     adb shell "rm -f $APP/$pname"
     return 1
   fi
@@ -243,15 +261,14 @@ trap 'demo off; rm -rf "$WORK"' EXIT
 
 dirs=()
 if [ $# -gt 0 ]; then
-  # A name, or author/name when two authors share it.
   for n in "$@"; do
     case $n in
-      */*) dirs+=("$(dirname "$(ls "$STORE"/widgets/"$n"/widget.owl "$STORE"/faces/"$n"/face.owl "$STORE"/apps/"$n"/app.owl 2>/dev/null | head -1)")") ;;
-      *) dirs+=("$(dirname "$(ls "$STORE"/widgets/*/"$n"/widget.owl "$STORE"/faces/*/"$n"/face.owl "$STORE"/apps/*/"$n"/app.owl 2>/dev/null | head -1)")") ;;
+      */*) dirs+=("$(dirname "$(ls "$STORE"/widgets/"$n"/widget.owl "$STORE"/faces/"$n"/face.owl "$STORE"/apps/"$n"/app.owl "$STORE"/panels/"$n"/panel.owl "$STORE"/wallpapers/"$n"/wallpaper.owl 2>/dev/null | head -1)")") ;;
+      *) dirs+=("$(dirname "$(ls "$STORE"/widgets/*/"$n"/widget.owl "$STORE"/faces/*/"$n"/face.owl "$STORE"/apps/*/"$n"/app.owl "$STORE"/panels/*/"$n"/panel.owl "$STORE"/wallpapers/*/"$n"/wallpaper.owl 2>/dev/null | head -1)")") ;;
     esac
   done
 else
-  for f in "$STORE"/widgets/*/*/widget.owl "$STORE"/faces/*/*/face.owl "$STORE"/apps/*/*/app.owl; do [ -f "$f" ] && dirs+=("$(dirname "$f")"); done
+  for f in "$STORE"/widgets/*/*/widget.owl "$STORE"/faces/*/*/face.owl "$STORE"/apps/*/*/app.owl "$STORE"/panels/*/*/panel.owl "$STORE"/wallpapers/*/*/wallpaper.owl; do [ -f "$f" ] && dirs+=("$(dirname "$f")"); done
 fi
 
 for dir in "${dirs[@]}"; do
@@ -259,6 +276,8 @@ for dir in "${dirs[@]}"; do
   # A phone-sized app view or face goes in at half size, to stay under the store's 100 KB a theme.
   if [ -f "$dir/app.owl" ]; then owl=$dir/app.owl; resize=(-resize 540 0)
   elif [ -f "$dir/face.owl" ]; then owl=$dir/face.owl; resize=(-resize 540 0)
+  elif [ -f "$dir/panel.owl" ]; then owl=$dir/panel.owl; resize=(-resize 540 0)
+  elif [ -f "$dir/wallpaper.owl" ]; then owl=$dir/wallpaper.owl; resize=(-resize 540 0)
   else owl=$dir/widget.owl; resize=(); fi
   hash=$(shasum -a 256 "$owl" | cut -d' ' -f1)
   echo "$(basename "$dir")"
@@ -269,15 +288,15 @@ for dir in "${dirs[@]}"; do
     echo "  didn't compile in time; skipped" >&2
     continue
   fi
-  # The screens to draw, if any; each takes a few seconds per theme.
   if [ -f "$dir/screens.txt" ]; then cp "$dir/screens.txt" "$WORK/screens.txt"; else : > "$WORK/screens.txt"; fi
   screens=$(awk '{ sub(/#.*/, "") } /[^[:space:]]/ { n++ } END { print n + 0 }' "$WORK/screens.txt")
   adb push "$WORK/screens.txt" /data/local/tmp/store-preview-screens.txt >/dev/null
   # The launcher reads it once it's written and closed, then deletes it.
   adb shell "cp /data/local/tmp/store-preview-screens.txt $APP/.check/$name.themes"
   waits=$(awk '{ sub(/#.*/, "") } match($0, /wait *= *[0-9]+/) { w = substr($0, RSTART, RLENGTH); sub(/[^0-9]+/, "", w); s += w } END { print s + 0 }' "$WORK/screens.txt")
-  if ! wait_for $((120 + 60 * screens + waits)) "test -f $APP/.preview/themes/$name.done"; then
-    echo "  no previews in time; skipped" >&2
+  rc=0; wait_themes_or_skip $((120 + 60 * screens + waits)) "$name" "$hash" || rc=$?
+  if [ "$rc" != 0 ]; then
+    [ "$rc" = "$LAUNCHER_SKIPPED" ] || echo "  no previews in time; skipped" >&2
     adb shell "rm -f $APP/$name"
     continue
   fi
@@ -289,11 +308,13 @@ for dir in "${dirs[@]}"; do
     for ((n = 2; n <= screens; n++)); do
       mkdir -p "$dir/screens/$n"
       adb exec-out cat "$APP/.preview/themes/$theme/$name.$n.png" > "$WORK/png/$theme.$n.png"
-      webp "$WORK/png/$theme.$n.png" "$dir/screens/$n/$theme.webp" ${resize[@]+"${resize[@]}"}
+      # A widget's screen is the phone's size, not the tile's: at half size, as an app's view is.
+      shot=(${resize[@]+"${resize[@]}"})
+      [ ${#shot[@]} -eq 0 ] && [ "$(png_size "$WORK/png/$theme.$n.png")" != "$(png_size "$WORK/png/$theme.png")" ] && shot=(-resize 540 0)
+      webp "$WORK/png/$theme.$n.png" "$dir/screens/$n/$theme.webp" ${shot[@]+"${shot[@]}"}
     done
   done
   small_png "$WORK/png/$DEFAULT_THEME.png" "$dir/preview.png"
-  # A face's other pages, one at a time: all in this run, since it cleared screens/ above.
   adb shell "rm -f $APP/$name"
   : > "$WORK/empty.txt"
   pages=1

@@ -48,11 +48,9 @@ class StyleTest {
         val text = Toml.write(t)
         assertEquals(t, Toml.parse(text))
         assertTrue(text, "gaps-in = 6\n" in text)
-        // A section's keys stay together, though they weren't in the map.
         assertEquals(1, Regex("\\[home]").findAll(text).count())
     }
 
-    /** What the launcher writes, it must read back: anything else would lose the whole file. */
     @Test fun writesControlCharactersReadably() {
         val t = linkedMapOf<String, Any>("terminal.font" to "a\rb\u0001c\td\ne\\f\u007f")
         assertEquals(t, Toml.parse(Toml.write(t)))
@@ -92,6 +90,66 @@ class StyleTest {
         assertEquals(ColorSpec.NONE, decoded.style[Style.NAVIGATION_BAR.border])
     }
 
+    @Test fun appsOpenWithoutAnimationUnlessAsked() {
+        assertFalse(Style()[Style.APP_ANIMATION])
+        val decoded = StyleFile.decode(mapOf("home.app-animation" to true))
+        assertEquals(emptyList<String>(), decoded.problems)
+        assertTrue(decoded.style[Style.APP_ANIMATION])
+        val kept = StyleFile.decode(mapOf("home.app-animation" to "yes"), decoded.style)
+        assertEquals(1, kept.problems.size)
+        assertTrue(kept.style[Style.APP_ANIMATION])
+    }
+
+    @Test fun terminalIsBuiltInUnlessFootPicked() {
+        assertTrue(Style()[Style.TERMINAL_BUILT_IN])
+        val decoded = StyleFile.decode(mapOf("terminal.built-in" to false))
+        assertEquals(emptyList<String>(), decoded.problems)
+        assertFalse(decoded.style[Style.TERMINAL_BUILT_IN])
+        assertEquals(mapOf("terminal.built-in" to false), StyleFile.encode(emptyMap(), decoded.style).filterKeys { it != "version" })
+        assertEquals(1, StyleFile.decode(mapOf("terminal.built-in" to "yes")).problems.size)
+    }
+
+    @Test fun splashPlaysEveryAnimationUntilSomeArePicked() {
+        assertEquals(Style.TERMINAL_SPLASH.options, Style()[Style.TERMINAL_SPLASH])
+        val picked = StyleFile.decode(mapOf("terminal.splash" to listOf("ripples")))
+        assertEquals(emptyList<String>(), picked.problems)
+        assertEquals(listOf("ripples"), picked.style[Style.TERMINAL_SPLASH])
+        assertEquals(mapOf("terminal.splash" to listOf("ripples")), StyleFile.encode(emptyMap(), picked.style).filterKeys { it != "version" })
+        val none = StyleFile.decode(mapOf("terminal.splash" to emptyList<Any>()))
+        assertEquals(emptyList<String>(), none.problems)
+        assertEquals(emptyList<String>(), none.style[Style.TERMINAL_SPLASH])
+        val ordered = StyleFile.decode(mapOf("terminal.splash" to listOf("Ripples", "torus")))
+        assertEquals(listOf("torus", "ripples"), ordered.style[Style.TERMINAL_SPLASH])
+        val unknown = StyleFile.decode(mapOf("terminal.splash" to listOf("torus", "fireworks")), picked.style)
+        assertEquals(1, unknown.problems.size)
+        assertEquals(listOf("ripples"), unknown.style[Style.TERMINAL_SPLASH])
+        assertEquals(1, StyleFile.decode(mapOf("terminal.splash" to "torus")).problems.size)
+    }
+
+    @Test fun doubleTapDoesNothingUntilPicked() {
+        assertEquals("none", Style()[Style.DOUBLE_TAP])
+        for (choice in listOf("lock", "voice.owl")) {
+            val decoded = StyleFile.decode(mapOf("gestures.double-tap" to choice))
+            assertEquals(emptyList<String>(), decoded.problems)
+            assertEquals(choice, decoded.style[Style.DOUBLE_TAP])
+        }
+    }
+
+    @Test fun keyboardButtonShowsUnlessHidden() {
+        assertTrue(Style()[Style.KEYBOARD_BUTTON])
+        val decoded = StyleFile.decode(mapOf("window.keyboard-button" to false))
+        assertEquals(emptyList<String>(), decoded.problems)
+        assertFalse(decoded.style[Style.KEYBOARD_BUTTON])
+    }
+
+    @Test fun iconsStaySmoothUntilPixelIsPicked() {
+        assertEquals("smooth", Style()[Style.ICON_STYLE])
+        assertEquals("pixel", StyleFile.decode(mapOf("icons.style" to "pixel")).style[Style.ICON_STYLE])
+        val unknown = StyleFile.decode(mapOf("icons.style" to "round"))
+        assertEquals("smooth", unknown.style[Style.ICON_STYLE])
+        assertEquals(1, unknown.problems.size)
+    }
+
     @Test fun eachBarHasItsOwnBorderWidth() {
         val decoded = StyleFile.decode(mapOf("status-bar.border-width" to 0.0, "navigation-bar.border-width" to 9.0))
         assertEquals(0.0, decoded.style[Style.STATUS_BAR.borderWidth], 0.0)
@@ -107,7 +165,6 @@ class StyleTest {
         assertEquals("#ff0000", decoded.style[Style.TILE_BORDER_FOCUSED])
         assertEquals(0.0, decoded.style[Style.TILE_BORDER_WIDTH], 0.0)
         assertEquals(emptyList<String>(), decoded.problems)
-        // No borders is a width of 0, not a color.
         assertEquals(2, StyleFile.decode(mapOf("widgets.border" to "none", "widgets.border-focused" to "none")).problems.size)
     }
 
@@ -132,10 +189,8 @@ class StyleTest {
         assertEquals(0.6, decoded.style[Style.TILE_OPACITY], 0.0)
         assertEquals(true, decoded.style[Style.TILE_FROST])
         assertEquals(emptyList<String>(), decoded.problems)
-        // A whole number is a number too: solid.
         assertEquals(1.0, StyleFile.decode(Toml.parse("[widgets]\nopacity = 1\n")).style[Style.TILE_OPACITY], 0.0)
         assertEquals("version = 1\n\n[widgets]\nopacity = 0.6\nfrost = true\n", Toml.write(StyleFile.encode(t, decoded.style), ""))
-        // Bad values keep the previous ones; the bars' bands keep their own opacity.
         val previous = Style().with(Style.TILE_OPACITY, 0.7)
         val bad = StyleFile.decode(mapOf("widgets.opacity" to 1.5, "widgets.frost" to "yes"), previous)
         assertEquals(0.7, bad.style[Style.TILE_OPACITY], 0.0)
@@ -180,7 +235,6 @@ class StyleTest {
         }
     }
 
-    /** Every version but the current one needs a step to the next. */
     @Test fun aMigrationPerVersion() {
         assertEquals(StyleFile.VERSION - 1, StyleFile.MIGRATIONS.size)
     }

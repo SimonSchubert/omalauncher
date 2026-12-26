@@ -1,14 +1,14 @@
-// Lets android.airpods (AirPods.kt) make the socket AirPods speak AAP on: a classic L2CAP one, which Android has no
-// public API for, and whose BluetoothSocket constructor an app's reflection is denied from Android 9 on. JNI_OnLoad
-// runs on Runtime.nativeLoad's frame, which the hidden API check counts as the platform's own, so from here
-// VMRuntime.setHiddenApiExemptions goes through. It opens BluetoothSocket's hidden members to this process, and no others.
+// Android has no public API for a classic L2CAP socket, which AirPods speak AAP on, and denies an app's reflection of
+// BluetoothSocket's constructor from Android 9 on. JNI_OnLoad runs on Runtime.nativeLoad's frame, which the hidden API
+// check counts as the platform's own, so from here VMRuntime.setHiddenApiExemptions goes through. It opens
+// BluetoothSocket's hidden members to this process, and no others.
 #include <jni.h>
 #include <android/log.h>
 
 #define TAG "aap"
 #define EXEMPT "Landroid/bluetooth/BluetoothSocket;"
 
-// Whether the last call threw; clears it, as JNI may not be called with an exception pending.
+// JNI may not be called with an exception pending.
 static int thrown(JNIEnv *env) {
     if (!(*env)->ExceptionCheck(env)) return 0;
     (*env)->ExceptionClear(env);
@@ -37,7 +37,6 @@ static int exempt(JNIEnv *env) {
 JNIEXPORT jint JNI_OnLoad(JavaVM *vm, void *reserved) {
     JNIEnv *env;
     if ((*vm)->GetEnv(vm, (void **) &env, JNI_VERSION_1_6) != JNI_OK) return JNI_ERR;
-    // Without it the constructor stays hidden, which AirPods.kt finds out for itself.
     if (!exempt(env)) __android_log_print(ANDROID_LOG_WARN, TAG, "no hidden API exemption for " EXEMPT);
     return JNI_VERSION_1_6;
 }

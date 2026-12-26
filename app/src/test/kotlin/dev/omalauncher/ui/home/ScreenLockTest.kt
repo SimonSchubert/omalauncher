@@ -12,11 +12,10 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
-import dev.omalauncher.ui.EmbeddedBrowser
+import dev.omalauncher.widgets.render.EmbeddedBrowser
+import dev.omalauncher.widgets.render.EmbeddedTerminal
 
-/** A widget's `lock:`, and the holds the home screen keeps from it. */
 class ScreenLockTest {
-    /** A widget's services with nothing behind them; one that only runs actions never asks for the rest. */
     private class NoServices : Services {
         override suspend fun cmd(
             command: String,
@@ -39,10 +38,10 @@ class ScreenLockTest {
 
         override suspend fun stream(
             command: String,
-            onLine: (String) -> Unit,
+            onLine: suspend (String) -> Unit,
         ) = error("no stream")
 
-        override fun android(name: String): Value = error("no android")
+        override suspend fun android(name: String): Value = error("no android")
 
         override fun act(
             name: String,
@@ -66,7 +65,6 @@ class ScreenLockTest {
         ): EmbeddedBrowser = error("no browser")
     }
 
-    /** A widget whose `lock:` says [lock], with a `playing` state to hold it by. */
     private fun widget(lock: String) =
         WidgetInstance(
             Compiler.compile("widget {\n meta { owl: 18 }\n state playing = false\n lock: $lock\n Button { text: \"x\"; onTap: playing = !playing }\n}"),
@@ -74,7 +72,6 @@ class ScreenLockTest {
             { error(it) },
         )
 
-    /** Taps the widget's one button, which turns `playing` over. */
     private fun WidgetInstance.toggle() = (program.root.single() as dev.omalauncher.widgets.lang.WNode.Element).handlers["onTap"]!!.run(root, emptyList())
 
     @Test fun aWidgetHoldsItWhileItsLockSaysSo() {
@@ -84,7 +81,6 @@ class ScreenLockTest {
         assertTrue(w.holdsHome())
         w.toggle()
         assertFalse(w.holdsHome())
-        // An expression like any other: a game holds the screen while it runs and not while it's paused.
         val v = widget("playing && 1 > 0")
         v.toggle()
         assertTrue(v.holdsHome())
@@ -115,10 +111,8 @@ class ScreenLockTest {
         holds.widgets(showing, showing)
         holds.unlockAll()
         assertFalse(holds.locked)
-        // Its lock still says true: the person let go of it, so it stays let go.
         holds.widgets(showing, showing)
         assertFalse(holds.locked)
-        // Turned false and back, as the next game starts: it holds again.
         holds.widgets(showing, emptySet())
         holds.widgets(showing, showing)
         assertTrue(holds.locked)
@@ -130,7 +124,6 @@ class ScreenLockTest {
         val showing = setOf(game)
         holds.widgets(showing, showing)
         holds.unlockAll()
-        // Out of sight, its lock isn't seen false: still let go when its page shows again, while the game still runs.
         holds.widgets(emptySet(), emptySet())
         holds.widgets(showing, showing)
         assertFalse(holds.locked)

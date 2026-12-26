@@ -2,6 +2,7 @@ package dev.omalauncher.ui.home
 
 import dev.omalauncher.R
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Arrangement
@@ -23,36 +24,34 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import dev.omalauncher.theme.LauncherStyle
 import dev.omalauncher.ui.BracketAction
 import dev.omalauncher.ui.EdgeGap
 import dev.omalauncher.ui.Mono
-import dev.omalauncher.ui.Palette
+import dev.omalauncher.theme.Palette
 import dev.omalauncher.ui.TextSize
 import dev.omalauncher.ui.frame
+import dev.omalauncher.ui.rememberPixelPainter
 import dev.omalauncher.ui.tile
 
 /**
- * What home shows while a widget holds the screen still: the launcher's accent around the screen's edge, with its
- * corners, and at the top a lock, the words, and the way out.
- *
- * Drawn here, over the pages, so a widget that covers its tile can't cover the way out. Only the button takes a tap;
- * the border and the words take none, so a finger passing over the chip doesn't unlock what it was using.
+ * Drawn over the pages, so a widget that covers its tile can't cover the way out. Only the button takes a tap, so a
+ * finger passing over the chip doesn't unlock what it was using.
  */
 @Composable
 fun LockCue(
     onUnlock: () -> Unit,
     modifier: Modifier = Modifier,
-    /** A face fills the whole page: the border lies over its art at [OnFaceBorder], rather than framing it. */
     face: Boolean = false,
 ) {
     Box(modifier.fillMaxSize()) {
-        // Nothing to tap: the widget under it keeps every touch that isn't the button's.
         Box(
             Modifier
                 .fillMaxSize()
@@ -75,17 +74,11 @@ fun LockCue(
     }
 }
 
-/** The cue's outline and its lock: 2 dp, like the focused tile's border. */
 private val CueBorder = 2.dp
 
-/** How much of the accent the border keeps over a face's art. */
 private const val OnFaceBorder = 0.6f
 
-/**
- * The prompt bar and the recent strip while a widget holds the screen still: drawn, and opening nothing. Only their
- * press is taken, so a finger can still scroll the strip, and it's taken before it reaches them: the bar's own tap
- * targets never see it.
- */
+/** A press is taken before it reaches the bar or the strip: the bar's own tap targets never see it, and a finger can still scroll the strip. */
 internal fun Modifier.lockedTaps(locked: Boolean): Modifier =
     if (!locked) {
         this
@@ -95,13 +88,13 @@ internal fun Modifier.lockedTaps(locked: Boolean): Modifier =
         }
     }
 
-/** A lock drawn on a 24-unit grid, like the launcher's other icons: the symbols font has none. */
+/** The symbols font has no lock. */
 @Composable
 private fun LockIcon(color: Color) {
+    if (LauncherStyle.pixelIcons) return Image(rememberPixelPainter("lock"), null, Modifier.size(16.dp), colorFilter = ColorFilter.tint(color))
     Canvas(Modifier.size(14.dp)) {
         val u = size.width / 24f
         val stroke = Stroke(2f * u, cap = StrokeCap.Round)
-        // The shackle: the top half of a circle standing on the body.
         drawArc(
             color,
             startAngle = 180f,

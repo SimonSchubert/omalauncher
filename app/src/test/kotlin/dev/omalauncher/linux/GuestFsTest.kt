@@ -15,10 +15,8 @@ class GuestFsTest {
 
     private val root by lazy { dir.newFolder("arch") }
 
-    /** Bound over /tmp, like Proot's binds. */
     private val tmp by lazy { dir.newFolder("tmp") }
 
-    /** The launcher's own files, beside the rootfs, as widget-state is. */
     private val own by lazy { dir.newFolder("widget-state").also { File(it, "x.owl.json").writeText("{\"token\":\"t\"}") } }
 
     private fun hostOf(path: String) = if (path == "/tmp" || path.startsWith("/tmp/")) File(tmp, path.removePrefix("/tmp")) else File(root, path.removePrefix("/"))
@@ -26,7 +24,7 @@ class GuestFsTest {
     private val fs by lazy {
         own
         val visible = listOf(root, tmp).map { it.canonicalFile }
-        GuestFs(::hostOf) { real -> visible.any { real.startsWith(it) } }
+        GuestFs(::hostOf, { canonicalGuestPath(it, listOf("/tmp" to tmp.canonicalFile, "" to root.canonicalFile)) }) { real -> visible.any { real.startsWith(it) } }
     }
 
     private fun file(
@@ -48,7 +46,52 @@ class GuestFsTest {
 
     private fun read(path: String) = runCatching { fs.host(path).readText() }.getOrNull()
 
-    /** Whatever the guest can read, a widget can: any folder, links absolute or relative, and binds. */
+    private fun hardLinked(
+        path: String,
+        text: String,
+    ): File {
+        val real = file("/var/lib/proot/l2s/.l2s.a0001.0002", text)
+        link("/var/lib/proot/l2s/.l2s.a0001", real.path)
+        link(path, File(root, "var/lib/proot/l2s/.l2s.a0001").path)
+        return real
+    }
+
+    @Test fun aHardLinkedFileIsReadAndWrittenInPlace() {
+        val real = hardLinked("/root/notes.txt", "notes")
+        link("/root/alias.txt", "notes.txt")
+        assertEquals("notes", read("/root/notes.txt"))
+        assertEquals("notes", read("/root/alias.txt"))
+        fs.host("/root/notes.txt").writeText("edited")
+        assertEquals("edited", real.readText())
+        assertTrue(Files.isSymbolicLink(File(root, "root/notes.txt").toPath()))
+    }
+
+    @Test fun aHardLinkIsFollowedByAnotherNameOfTheAppsFolder() {
+        file("/var/lib/proot/l2s/.l2s.b0001", "notes")
+        val alias = File(dir.root, "data").also { Files.createSymbolicLink(it.toPath(), root.toPath()) }
+        link("/root/notes.txt", File(alias, "var/lib/proot/l2s/.l2s.b0001").path)
+        assertEquals("notes", read("/root/notes.txt"))
+    }
+
+    @Test fun aHardLinkedFileIsListedWithItsSize() {
+        hardLinked("/root/notes.txt", "notes")
+        assertEquals(5L, fs.list("/root", showHidden = false).single().size)
+    }
+
+    @Test fun aLinkNamedLikeAHardLinkDoesNotLeaveTheGuest() {
+        File(own, ".l2s.x").writeText("secret")
+        link("/root/a", File(own, ".l2s.x").path)
+        link("/root/b", File(root, "../widget-state/.l2s.x").path)
+        assertEquals(null, read("/root/a"))
+        assertEquals(null, read("/root/b"))
+    }
+
+    @Test fun anotherLinkToAnAndroidPathStaysInsideTheGuest() {
+        file("/etc/hosts", "hosts")
+        link("/root/c", File(root, "etc/hosts").path)
+        assertEquals(null, read("/root/c"))
+    }
+
     @Test fun readsWhatTheGuestSees() {
         file("/usr/share/backgrounds/a.png", "png")
         file("/root/notes.txt", "notes")
@@ -64,7 +107,6 @@ class GuestFsTest {
         assertEquals("notes", read("/root/../root/./notes.txt"))
     }
 
-    /** `..` stops at /, and a link out of the rootfs lands back inside it, as in the guest. */
     @Test fun neverLeavesTheGuest() {
         assertEquals(null, read("/../widget-state/x.owl.json"))
         assertEquals(null, read("/../../../widget-state/x.owl.json"))
@@ -72,23 +114,19 @@ class GuestFsTest {
         assertEquals(null, read("/root/esc/x.owl.json"))
         link("/root/abs", own.path)
         assertEquals(null, read("/root/abs/x.owl.json"))
-        // A path Android would follow itself (here a bind gone wrong, or a link swapped in after resolving) fails.
         val leaky = GuestFs({ File(own, "x.owl.json") }) { real -> real.startsWith(root.canonicalFile) }
         assertTrue(runCatching { leaky.host("/x") }.exceptionOrNull() is IOException)
     }
 
-    /** A loop fails, rather than handing the link to Android to follow. */
     @Test fun loopsFail() {
         link("/a", "/b")
         link("/b", "/a")
         assertTrue(runCatching { fs.host("/a/x") }.exceptionOrNull() is IOException)
-        // A listing shows such a link as broken rather than failing.
         val a = fs.list("/", showHidden = true).single { it.name == "a" }
         assertTrue(a.isLink)
         assertFalse(a.isDir)
     }
 
-    /** Acting on a link itself (deleting it) works even when it points out of the guest. */
     @Test fun linksThemselvesStayUsable() {
         link("/root/abs", own.path)
         fs.delete("/root/abs")

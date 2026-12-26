@@ -20,7 +20,6 @@ class AapTest {
 
     private fun Value.at(vararg path: String): Value = path.fold(this) { v, k -> (v as Obj).fields[k] ?: error("no $k in $v") }
 
-    /** AirPods 4 with noise cancellation, as one says itself: its name and model, then its settings. */
     private val airpods4 =
         arrayOf(
             // 1d00, a few bytes, then "AirPods", "A3055", "Apple Inc.", a serial, the firmware, ...
@@ -46,7 +45,6 @@ class AapTest {
     }
 
     @Test fun aDisconnectedComponentIsLeftOut() {
-        // The case has been away a while (status 4): it's gone rather than at its last level.
         val s = read("04 00 04 00 04 00 03 04 01 50 02 01 02 01 52 02 01 08 01 00 04 01")
         assertEquals(setOf(Aap.LEFT, Aap.RIGHT), s.batteries.keys)
         assertEquals(Aap.LEFT, s.primary)
@@ -54,14 +52,12 @@ class AapTest {
     }
 
     @Test fun earDetectionNamesThePrimaryBudFirst() {
-        // Left is primary: the ear report's first byte is the left bud's.
         val s = read("04 00 04 00 04 00 02 04 01 50 02 01 02 01 52 02 01", "04 00 04 00 06 00 00 02")
         val v = s.value(true, true, null)
         assertEquals(TRUE, v.at("left", "inEar"))
         assertEquals(FALSE, v.at("left", "inCase"))
         assertEquals(FALSE, v.at("right", "inEar"))
         assertEquals(TRUE, v.at("right", "inCase"))
-        // Right becomes primary when it's listed first: the same report now reads the other way round.
         val w = s.read(Aap.hex("0400040004000202015202010401500201")).value(true, true, null)
         assertEquals(TRUE, w.at("right", "inEar"))
         assertEquals(TRUE, w.at("left", "inCase"))
@@ -81,7 +77,6 @@ class AapTest {
         assertEquals(TRUE, v.at("connected"))
         assertEquals(TRUE, v.at("granted"))
         assertEquals(TRUE, v.at("supported"))
-        // Without a name from Android, the one the AirPods gave.
         assertEquals(Str("AirPods"), read(*airpods4).value(true, true, null).at("name"))
     }
 
@@ -107,7 +102,6 @@ class AapTest {
         assertEquals(FALSE, v.at("conversation"))
         assertEquals(Null, v.at("oneBud"))
         assertEquals(Null, v.at("model"))
-        // Nothing reported: no modes, nothing to set.
         assertEquals(emptyList<String>(), read().modes)
     }
 
@@ -156,7 +150,6 @@ class AapTest {
     }
 
     @Test fun aSettingSentReadsAsTheAnswerItGetsNone() {
-        // They answer a new listening mode, not the other settings: AirPods.kt reads what it sent as their answer.
         val s = read(*airpods4)
         assertEquals(FALSE, s.read(Aap.control(Aap.CONVERSATION, 2)).value(true, true, null).at("conversation"))
         assertEquals(TRUE, s.read(Aap.control(Aap.ONE_BUD, 1)).value(true, true, null).at("oneBud"))
@@ -168,10 +161,8 @@ class AapTest {
         assertArrayEquals(Aap.hex("0400040009000d040000 00".replace(" ", "")), Aap.control(Aap.MODE, 4))
         assertTrue(Aap.isHandshakeAck(Aap.hex("01000400000000")))
         assertFalse(Aap.isHandshakeAck(Aap.hex("040004000400")))
-        // Short, cut off or unknown packets change nothing.
         val s = read(*airpods4)
         for (p in listOf("", "0400", "040004000400", "04000400040002020164", "040004000600", "0400040009000d", "040004004b00020001", "040004001d00ffff", "12340000")) assertEquals(p, s, s.read(Aap.hex(p)))
-        // A battery report cut short keeps the batteries there were.
         val b = read("04 00 04 00 04 00 02 04 01 50 02 01 02 01 52 02 01")
         assertEquals(b, b.read(Aap.hex("04000400040002040150020102")))
     }

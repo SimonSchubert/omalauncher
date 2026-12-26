@@ -1,6 +1,7 @@
 package dev.omalauncher.linux
 
 import android.util.Log
+import androidx.annotation.MainThread
 import androidx.annotation.StringRes
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableDoubleStateOf
@@ -19,54 +20,38 @@ import kotlin.math.floor
 import kotlin.math.roundToInt
 
 /**
- * The font foot draws text in. foot.ini includes [PATH] rather than fixing
- * one, so every foot (opened from the launcher or from a shell) gets the
- * user's [family], at a size that follows the screen's density and Android's
- * font size, as the launcher's own text does, in the user's [text] size: more
- * columns or bigger letters. foot reads it as it starts; one already open
- * catches up on the size when it's shown again, with its own zoom keys
- * ([catchUp]), but keeps its family. Main thread.
+ * foot reads foot.ini's include of [PATH] as it starts: one already open catches up on the size when it's shown
+ * again, with its own zoom keys ([catchUp]), but keeps its family.
  */
+@MainThread
 class TerminalFont(
     private val proot: Proot,
-    /** Where [family] and [em] are saved; Runtime calls [write] when they change. */
     private val style: StyleStore,
 ) {
     val family get() = style.style[Style.TERMINAL_FONT]
 
-    /** The text size: an em in dp, before Android's font size; [TerminalText] has the Style menu's. */
     val em get() = style.style[Style.TERMINAL_TEXT].toFloat()
 
-    /** The guest's monospace families, [family] among them; just it until [refreshFamilies]. */
     var families by mutableStateOf(listOf(family))
         private set
 
-    /** The point size new terminals open at. */
     var size by mutableDoubleStateOf(DEFAULT_SIZE)
         private set
 
-    /** foot's wl_output scale, from the last [update]. */
     private var scale = 1
 
     private var density = 0f
     private var fontScale = 1f
 
-    /** The screen's width in pixels, from the last [update]. */
     private var widthPx = 0
 
-    /** App ids of terminals opened at a size of their own (btop), which the text size doesn't change. */
     private val ownSize = HashSet<String>()
 
-    /** The size each open terminal that follows the text size is at; see [catchUp]. */
     private val shown = WeakHashMap<XdgToplevel, Double>()
 
-    /** What the file holds; null until written, as a write can fail before Linux is unpacked. */
     private var written: String? = null
 
-    /**
-     * Android's display metrics and font size; [scale] is the integer
-     * wl_output scale foot multiplies point sizes by.
-     */
+    /** [scale] is the integer wl_output scale foot multiplies point sizes by. */
     fun update(
         density: Float,
         fontScale: Float,
@@ -80,7 +65,6 @@ class TerminalFont(
         write()
     }
 
-    /** Lists the guest's monospace fonts into [families], as omarchy-font-list does; one installed with pacman shows up here. */
     suspend fun refreshFamilies() {
         val found =
             withContext(Dispatchers.IO) {
@@ -92,18 +76,12 @@ class TerminalFont(
         families = (found + family).sorted()
     }
 
-    /**
-     * foot's `-o` option for [command]'s terminal [appId], or empty for foot.ini's
-     * font. btop, opened as an app, gets the size its full layout's 80 columns
-     * need where the usual size leaves fewer (a phone in portrait); it's glanced
-     * at more than read, and keeps that size whatever the text size does.
-     */
     fun optionFor(
         appId: String,
         command: String?,
     ): String {
-        val fit = if (command == "btop") fitting(BTOP_COLUMNS, widthPx, scale, size) else size
-        if (fit >= size) {
+        val fit = sizeOf(command)
+        if (fit == null) {
             ownSize -= appId
             return ""
         }
@@ -111,18 +89,17 @@ class TerminalFont(
         return " -o " + shellQuote("main.font=$family:size=${format(fit)}")
     }
 
-    /** Whether [appId]'s terminal was opened at a size of its own by [optionFor]. */
+    fun sizeOf(command: String?): Double? {
+        val fit = if (command == "btop") fitting(BTOP_COLUMNS, widthPx, scale, size) else size
+        return fit.takeIf { it < size }
+    }
+
     fun hasOwnSize(appId: String) = appId in ownSize
 
-    /** A terminal that takes its size from foot.ini opened, at the current [size]. */
     fun track(window: XdgToplevel) {
         shown[window] = size
     }
 
-    /**
-     * A tracked terminal is shown again: the steps of foot's zoom keys that
-     * catch it up on a text size changed meanwhile, counted as taken.
-     */
     fun catchUp(window: XdgToplevel): Int {
         val at = shown[window] ?: return 0
         val steps = ((size - at) / STEP).roundToInt()
@@ -130,19 +107,14 @@ class TerminalFont(
         return steps
     }
 
-    /** The columns a terminal [widthPx] wide gets at [size]. */
     fun columns(widthPx: Int) = columns(widthPx, scale, size)
 
-    /** The pixels an em takes in new terminals: [size] at foot's scale. */
-    val emPx get() = (size * PX_PER_PT * scale).toFloat()
+    val emPx get() = emPx(size)
 
-    /** foot.ini's pad in pixels, on each side. */
+    fun emPx(points: Double) = (points * PX_PER_PT * scale).toFloat()
+
     val padPx get() = PAD * scale
 
-    /**
-     * Writes foot-font.ini if it changed or is gone: Linux removed and
-     * installed again in the same process starts without it.
-     */
     fun write() {
         if (density == 0f) return
         size = pointSize(density, fontScale, scale, em)
@@ -160,7 +132,6 @@ class TerminalFont(
     }
 
     companion object {
-        /** foot.ini's include; the launcher owns this file and rewrites it. */
         const val PATH = "~/.local/state/omalauncher/foot-font.ini"
 
         /** omarchy-font-list's: one family per monospace font file. */
@@ -175,10 +146,8 @@ class TerminalFont(
         /** JetBrains Mono's advance, in ems. */
         private const val ADVANCE = 0.6f
 
-        /** foot.ini's pad, in logical pixels on each side. */
         private const val PAD = 8
 
-        /** What btop's full layout needs. */
         private const val BTOP_COLUMNS = 80
 
         private const val DEFAULT_SIZE = 8.0
@@ -209,7 +178,6 @@ class TerminalFont(
             return (widthPx - 2 * PAD * scale) / cell
         }
 
-        /** The largest point size, at most [size], at which [columns] fit across [widthPx] at [scale]. */
         fun fitting(
             columns: Int,
             widthPx: Int,
@@ -217,12 +185,10 @@ class TerminalFont(
             size: Double,
         ): Double {
             val cellPerPt = ADVANCE * PX_PER_PT * scale
-            // One column spare, for foot rounding each cell to whole pixels.
             val fit = (widthPx - 2 * PAD * scale) / (cellPerPt * (columns + 1)).toDouble()
             return minOf(size, floor(fit * 2.0) / 2).coerceAtLeast(MIN_SIZE)
         }
 
-        /** Not emoji or icon-only fonts (Symbols Nerd Font, which foot falls back to for glyphs). */
         fun isTextFont(family: String) = family.isNotEmpty() && !Regex("emoji|signwriting|omarchy|symbols", RegexOption.IGNORE_CASE).containsMatchIn(family)
 
         fun format(size: Double): String = String.format(Locale.ROOT, "%.1f", size)
@@ -231,22 +197,18 @@ class TerminalFont(
     }
 }
 
-/** The Style menu's terminal text sizes, as an em in dp at Android's default font size. */
 enum class TerminalText(
-    /** What launchers before style.toml saved. */
     val id: String,
     @StringRes val label: Int,
     val em: Float,
 ) {
     Smaller("smaller", R.string.style_text_smaller, 10f),
 
-    /** The launcher's 12sp minimum: ~55 columns on a phone in portrait. */
     Default("default", R.string.style_text_default, 12f),
     Larger("larger", R.string.style_text_larger, 14f),
     ;
 
     companion object {
-        /** From what launchers before style.toml saved. */
         fun of(id: String?) = entries.firstOrNull { it.id == id } ?: Default
     }
 }

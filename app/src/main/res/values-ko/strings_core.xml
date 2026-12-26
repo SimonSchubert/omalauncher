@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="activity_voice">음성</string>
+    <string name="files_cancel">취소</string>
+    <!-- Speech input errors, in the prompt bar and to widgets. -->
+    <string name="prompt_speech_no_recognizer">이 휴대전화에 음성 인식기가 없습니다</string>
+    <string name="prompt_speech_refused">휴대전화의 음성 인식기를 다른 앱에서 사용할 수 없습니다</string>
+    <!-- %1$d is the recognizer's error code. -->
+    <string name="prompt_speech_failed">음성 인식 실패(%1$d)</string>
+    <string name="prompt_speech_language">이 언어에서는 음성 인식을 사용할 수 없습니다</string>
+    <string name="prompt_speech_not_downloaded">이 언어의 음성 인식이 휴대전화에 다운로드되지 않았습니다</string>
+    <string name="prompt_speech_mic_permission">마이크 권한이 필요합니다</string>
+    <string name="prompt_speech_network">음성 인식에는 네트워크 연결이 필요합니다</string>
+    <string name="home_retry">다시 시도</string>
+    <!-- Screen reader labels of a list's refresh button. -->
+    <string name="home_refresh">새로고침</string>
+    <string name="home_refreshing">새로고침 중</string>
+    <!-- Above the last lines of a Linux job that failed. -->
+    <string name="home_job_failed">실패:</string>
+    <!-- Under the last lines of a Linux job: opens all of it, closes it again, copies it. -->
+    <string name="home_job_whole_log">전체 로그</string>
+    <string name="home_job_less">접기</string>
+    <string name="home_job_copy">복사</string>
+    <!-- A message from the developer, shown once over home. -->
+    <string name="home_news_close">닫기</string>
+    <string name="home_clear_text">지우기</string>
+    <string name="home_back_to_voice">음성으로 돌아가기</string>
+    <string name="permissions_mic">마이크</string>
+    <string name="style_corners_edge">각진</string>
+    <string name="style_corners_soft">부드러운</string>
+    <string name="style_corners_round">둥근</string>
+    <string name="style_on">사용</string>
+    <string name="style_off">사용 안함</string>
+    <string name="gestures_lock_allow">사용</string>
+    <string name="gestures_lock_settings">설정</string>
+    <string name="gestures_lock_restricted">Android에서 제한된 설정이라고 표시되면 앱 정보 › ⋮ › 제한된 설정 허용을 선택한 후 사용 설정하세요</string>
+    <string name="agents_still_running">%1$s이(가) 아직 실행 중입니다. 종료한 후 다시 삭제하세요</string>
+    <string name="agents_install">설치</string>
+    <string name="activity_settings">설정</string>
+    <!-- The phone folders Linux reaches (PhoneFoldersRow, on top of this screen); Files is the app's name. -->
+    <string name="permissions_folders_title">휴대전화 폴더</string>
+    <string name="permissions_folders_about">Linux에서 사용할 사진, 다운로드, 문서 폴더입니다. 파일 앱에 표시되며, 에이전트와 스크립트는 omalauncher 명령으로 사용합니다</string>
+    <!-- After permissions_folders_about, on Android 11 and newer; %1$s: where Linux sees the phone's storage, /sdcard. -->
+    <string name="permissions_folders_sdcard">Linux가 %1$s/Download 또는 %1$s/Documents에 저장한 파일은 다른 앱에서도 볼 수 있습니다</string>
+    <string name="permissions_folders_add">폴더 추가</string>
+    <string name="permissions_folders_remove">삭제</string>
+    <string name="permissions_folders_cant_keep">Android에서 허용하지 않아 이 폴더를 추가하지 못했습니다</string>
+    <string name="permissions_folders_no_picker">이 휴대전화에는 폴더 선택기가 없습니다</string>
+    <string name="permissions_restricted_settings">⋮ › 제한된 설정 허용을 탭한 후 다시 시도하세요</string>
+    <!-- Settings › coding agents (ui/AgentsScreen.kt). -->
+    <string name="agents_title">코딩 에이전트</string>
+    <string name="agents_intro">Omarchy와 같은 방식으로 설치되며, 대부분 mise를 사용합니다. 로그인은 브라우저에서 열립니다. API 키는 키보드의 클립보드로 붙여넣으세요.</string>
+    <string name="agents_open">열기</string>
+    <string name="agents_remove">삭제</string>
+    <string name="activity_terminal">터미널</string>
+    <string name="permissions_title">권한</string>
+    <string name="permissions_on">사용 · %1$s</string>
+    <string name="permissions_off">사용 안함 · %1$s</string>
+    <string name="permissions_location">위치</string>
+    <string name="permissions_calendar">캘린더</string>
+    <string name="permissions_notifications">알림</string>
+</resources>

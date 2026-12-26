@@ -1,0 +1,1 @@
+[{"who": "you", "text": "Udělej mi widget, který ukáže, kdy mi jede další vlak."}, {"who": "agent", "text": "Hotovo, je na ploše: tři nejbližší vlaky z vaší zastávky, aktualizované každou minutu."}, {"who": "you", "text": "Pěkné. Může zčervenat, když musím běžet?"}, {"who": "agent", "text": "Jistě. Když do odjezdu zbývá méně než pět minut, čas zčervená."}]

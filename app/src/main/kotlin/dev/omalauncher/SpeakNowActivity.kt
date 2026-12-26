@@ -8,10 +8,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.result.contract.ActivityResultContracts
 import dev.omalauncher.voice.Speech
 
-/**
- * Opens the phone's own "speak now" screen for [Speech], when its speech app has no recognizer other apps can use
- * (FUTO Voice Input), and hands what it heard back. Its own task, out of Recents, shows nothing itself.
- */
+/** Some speech apps (FUTO Voice Input) have no recognizer other apps can use, only their own "speak now" screen. */
 class SpeakNowActivity : ComponentActivity() {
     private val speakNow =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
@@ -26,7 +23,6 @@ class SpeakNowActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        // Brought back after the process was gone: nothing's waiting for the words.
         if (savedInstanceState != null) return
         val ask =
             Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)

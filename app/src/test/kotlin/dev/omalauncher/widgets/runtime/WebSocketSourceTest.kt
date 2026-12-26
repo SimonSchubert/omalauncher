@@ -25,7 +25,6 @@ class WebSocketSourceTest {
 
     private fun instance() = WidgetInstance(program, services, {}, File(dir.root, "ws.owl.json"), File(dir.root, "ws.owl.secret"))
 
-    /** A reload connects anew: the source starts closed, with its last message, so `when feed.open` greets again. */
     @Test fun reloadStartsClosed() {
         val running = instance()
         running.write(0, Obj(mapOf("out" to Str("hi"), "open" to TRUE, "err" to Str(""))))

@@ -20,4 +20,11 @@
     <exclude domain="file" path="updates.json" />
     <exclude domain="file" path="omarchy" />
     <exclude domain="file" path=".omarchy.download" />
+    <exclude domain="file" path="backup" />
+    <!-- Calls kept for android.calls stay on the phone (store/omalauncher.txt), and keeping them starts only on it. -->
+    <exclude domain="file" path="voip-calls.json" />
+    <exclude domain="sharedpref" path="calls.xml" />
+    <!-- Android's step counter counts from this phone's start, so the day's first count means nothing on another. -->
+    <exclude domain="sharedpref" path="steps.xml" />
+    <exclude domain="sharedpref" path="assistant.xml" />
 </full-backup-content>

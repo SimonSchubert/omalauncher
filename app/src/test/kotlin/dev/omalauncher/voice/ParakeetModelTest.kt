@@ -10,15 +10,13 @@ import java.util.Locale
 class ParakeetModelTest {
     @Test
     fun speaksTheLauncherLanguagesItKnows() {
-        // The launcher's languages Parakeet knows, whatever the region: the phone's recognizer for the rest.
         for (tag in listOf("en-US", "en-DE", "de-DE", "de-AT", "es-ES", "pt-BR", "ru-RU", "uk-UA")) assertTrue(tag, ParakeetModel.speaks(Locale.forLanguageTag(tag)))
         for (tag in listOf("ja-JP", "zh-CN", "in-ID", "id-ID")) assertFalse(tag, ParakeetModel.speaks(Locale.forLanguageTag(tag)))
     }
 
     @Test
     fun theFirstReadOfThePickCanBeInAReadOnlySnapshot() {
-        // The drawer asks whether Voice can hear the user inside a snapshotFlow, maybe before anything else has: 1.9.0
-        // wrote the saved pick into a state there, and the launcher crashed at each start.
+        // The drawer asks whether Voice can hear the user inside a snapshotFlow, whose snapshot is read-only.
         val snapshot = Snapshot.takeSnapshot()
         try {
             assertTrue(snapshot.enter { ParakeetModel.files.onState { true }.value })
