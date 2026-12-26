@@ -176,7 +176,7 @@ class Style(
                 "The empty page after home's last, for new tiles; false shows it only while a tile is carried, to drop it on.",
             )
         val PARALLAX = Setting.Flag("home.parallax", true, "The wallpaper slides a little as home's pages are swiped, the Android wallpaper too; false holds it still, centered.")
-        val PAGE_TURN = Setting.Choice("home.page-turn", "flat", listOf("flat", "curl"), "How home's pages turn when swiped: \"flat\" slides them across, \"curl\" bends the sheet over a spine.")
+        val PAGE_TURN = Setting.Choice("home.page-turn", "flat", listOf("flat", "curl", "cube", "depth", "cards"), "How home's pages turn when swiped: \"flat\" slides them across, \"curl\" bends the sheet over a spine, \"cube\" turns them as faces of a cube, \"depth\" uncovers the next page from behind, \"cards\" deals them like cards.")
         val HOME_PAGE = Setting.Count("home.home-page", 1, -99..99, "The page home opens on and Home returns to: 1 is the first page of tiles, 0 the face left of it, -1 the one left of that. A number with no page of its own takes the first page after it, or the last page when it is past them all.")
         val COLUMNS = Setting.Count("home.columns", 6, 4..9, "Columns of home's grid. Fewer make bigger cells, and apps show their names under their icons once a cell is tall enough.")
         val FORCE_SINGLE_PAGE =
