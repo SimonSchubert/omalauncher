@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.res.Resources
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.icu.util.ULocale
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
@@ -362,7 +363,7 @@ class Speech(
                 listOf(support.onlineLanguages, support.installedOnDeviceLanguages, support.supportedOnDeviceLanguages)
             }
         pools.flatten().firstOrNull { it.equals(tag, ignoreCase = true) }?.let { return it }
-        val home = "${locale.language}-${locale.language}"
+        val home = mainRegion()
         for (pool in pools) {
             val same = pool.filter { it.substringBefore('-').equals(locale.language, ignoreCase = true) }
             same
@@ -378,8 +379,11 @@ class Speech(
     }
 
     private fun mainRegion(): String {
-        val l = wanted().language
-        return if (l == "en") "en-US" else "$l-${l.uppercase(Locale.ROOT)}"
+        val locale = ULocale.addLikelySubtags(ULocale.forLanguageTag(wanted().toLanguageTag()))
+        val l = locale.language
+        if (l == "pt") return "pt-PT"
+        val region = ULocale.addLikelySubtags(ULocale("${l}_${locale.script}")).country
+        return "$l-${region.ifEmpty { l.uppercase(Locale.ROOT) }}"
     }
 
     private fun finish() {
