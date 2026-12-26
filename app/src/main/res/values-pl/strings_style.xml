@@ -212,4 +212,9 @@
     <string name="style_icons_smooth">gładkie</string>
     <string name="style_icons_pixel">pikselowe</string>
     <string name="style_wallpaper_store">więcej w sklepie</string>
+    <string name="gestures_quick_settings">szybkie ustawienia</string>
+    <string name="gestures_swipe_down_left">przesunięcie w dół, lewa połowa</string>
+    <string name="gestures_swipe_down_right">przesunięcie w dół, prawa połowa</string>
+    <string name="gestures_same">jak przesunięcie w dół</string>
+    <string name="gestures_app">aplikacja…</string>
 </resources>

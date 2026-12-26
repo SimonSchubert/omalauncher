@@ -206,4 +206,9 @@
     <string name="style_icons_smooth">mịn</string>
     <string name="style_icons_pixel">pixel</string>
     <string name="style_wallpaper_store">xem thêm trong cửa hàng</string>
+    <string name="gestures_quick_settings">cài đặt nhanh</string>
+    <string name="gestures_swipe_down_left">vuốt xuống, nửa trái</string>
+    <string name="gestures_swipe_down_right">vuốt xuống, nửa phải</string>
+    <string name="gestures_same">giống vuốt xuống</string>
+    <string name="gestures_app">một ứng dụng…</string>
 </resources>

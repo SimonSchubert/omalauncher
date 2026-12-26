@@ -99,6 +99,7 @@ import kotlinx.coroutines.withContext
 import java.io.File
 import java.util.concurrent.ConcurrentHashMap
 import kotlin.concurrent.thread
+import dev.omalauncher.apps.appOf
 import dev.omalauncher.apps.AndroidAppCatalog
 import dev.omalauncher.apps.AppUsage
 import dev.omalauncher.linux.LinuxAppCatalog
@@ -118,7 +119,7 @@ class Runtime(
     val style = StyleStore(context)
     val terminalFont = TerminalFont(proot, style)
     val launcherFont = LauncherFont(proot, style, context.resources).also { it.restore() }
-    val gestures = Gestures(context, style)
+    val gestures = Gestures(context, style) { appOf(this, it)?.spoken }
     val linuxApps = LinuxAppCatalog(context, proot)
     val androidApps = AndroidAppCatalog(context)
     val usage = AppUsage(context)

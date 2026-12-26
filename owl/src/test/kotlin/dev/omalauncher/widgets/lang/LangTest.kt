@@ -1309,6 +1309,14 @@ class LangTest {
         Compiler.compile("widget {\n meta { owl: 15 }\n Text { text: 1; onTap: launcher(\"page:2\") } }")
     }
 
+    @Test fun openingAndroidsShadeNeedsOwl36() {
+        for (shade in listOf("notifications", "quick-settings")) {
+            val widget = "widget {\n meta { owl: 36 }\n Text { text: 1; onTap: launcher(\"$shade\") } }"
+            Compiler.compile(widget)
+            assertTrue(compileError(widget.replace("owl: 36", "owl: 35")).contains("owl 36"))
+        }
+    }
+
     @Test fun chunkMakesRows() {
         val owl = "meta { owl: 11 }"
         assertEquals("[[1, 2], [3, 4], [5]]", text("chunk([1, 2, 3, 4, 5], 2)", owl))

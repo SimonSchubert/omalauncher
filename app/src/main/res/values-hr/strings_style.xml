@@ -165,4 +165,9 @@
     <string name="style_icons_smooth">glatke</string>
     <string name="style_icons_pixel">pikselne</string>
     <string name="style_wallpaper_store">više u trgovini</string>
+    <string name="gestures_quick_settings">brze postavke</string>
+    <string name="gestures_swipe_down_left">povlačenje prema dolje, lijeva polovica</string>
+    <string name="gestures_swipe_down_right">povlačenje prema dolje, desna polovica</string>
+    <string name="gestures_same">isto kao povlačenje prema dolje</string>
+    <string name="gestures_app">aplikacija…</string>
 </resources>

@@ -163,4 +163,9 @@
     <string name="style_icons_smooth">sima</string>
     <string name="style_icons_pixel">pixeles</string>
     <string name="style_wallpaper_store">továbbiak az áruházban</string>
+    <string name="gestures_quick_settings">gyorsbeállítások</string>
+    <string name="gestures_swipe_down_left">csúsztatás lefelé, bal fél</string>
+    <string name="gestures_swipe_down_right">csúsztatás lefelé, jobb fél</string>
+    <string name="gestures_same">mint a csúsztatás lefelé</string>
+    <string name="gestures_app">egy alkalmazás…</string>
 </resources>

@@ -231,7 +231,10 @@ class ScreenAgent : AccessibilityService() {
         }
 
         @MainThread
-        fun lock(): Boolean = connected?.performGlobalAction(GLOBAL_ACTION_LOCK_SCREEN) == true
+        fun lock(): Boolean = perform(GLOBAL_ACTION_LOCK_SCREEN)
+
+        @MainThread
+        internal fun perform(globalAction: Int): Boolean = connected?.performGlobalAction(globalAction) == true
 
         fun settings(): Intent = Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
 

@@ -126,7 +126,7 @@ click, drag scrolls; apps with touch support (foot, GTK) get real touch.
 | --- | --- | --- |
 | Super+D | home | the app drawer |
 | Super+T | home | a terminal |
-| Super+Down | home | the swipe-down panel |
+| Super+Down | home | what swiping down opens |
 | Super+1..9 | home | home pages |
 | Super+W | Linux window | close it |
 | Super+Esc, gamepad B | Linux window, terminal tile | leave it without closing it, since Esc itself is theirs (the gamepad's buttons stay the launcher's) |

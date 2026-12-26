@@ -206,4 +206,9 @@
     <string name="style_icons_smooth">부드럽게</string>
     <string name="style_icons_pixel">픽셀</string>
     <string name="style_wallpaper_store">스토어에서 더 보기</string>
+    <string name="gestures_quick_settings">빠른 설정</string>
+    <string name="gestures_swipe_down_left">아래로 스와이프, 왼쪽 절반</string>
+    <string name="gestures_swipe_down_right">아래로 스와이프, 오른쪽 절반</string>
+    <string name="gestures_same">아래로 스와이프와 같음</string>
+    <string name="gestures_app">앱…</string>
 </resources>

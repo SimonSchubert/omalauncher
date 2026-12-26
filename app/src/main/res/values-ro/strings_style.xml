@@ -165,4 +165,9 @@
     <string name="style_icons_smooth">netede</string>
     <string name="style_icons_pixel">pixelate</string>
     <string name="style_wallpaper_store">mai multe în magazin</string>
+    <string name="gestures_quick_settings">setări rapide</string>
+    <string name="gestures_swipe_down_left">glisare în jos, jumătatea stângă</string>
+    <string name="gestures_swipe_down_right">glisare în jos, jumătatea dreaptă</string>
+    <string name="gestures_same">ca la glisare în jos</string>
+    <string name="gestures_app">o aplicație…</string>
 </resources>

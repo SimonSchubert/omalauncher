@@ -174,4 +174,9 @@
     <string name="style_icons_smooth">suaves</string>
     <string name="style_icons_pixel">pixel</string>
     <string name="style_wallpaper_store">mais na loja</string>
+    <string name="gestures_quick_settings">configurações rápidas</string>
+    <string name="gestures_swipe_down_left">deslizar para baixo, metade esquerda</string>
+    <string name="gestures_swipe_down_right">deslizar para baixo, metade direita</string>
+    <string name="gestures_same">igual a deslizar para baixo</string>
+    <string name="gestures_app">um app…</string>
 </resources>

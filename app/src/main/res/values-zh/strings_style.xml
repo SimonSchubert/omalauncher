@@ -170,4 +170,9 @@
     <string name="style_icons_smooth">平滑</string>
     <string name="style_icons_pixel">像素</string>
     <string name="style_wallpaper_store">在商店中获取更多</string>
+    <string name="gestures_quick_settings">快捷设置</string>
+    <string name="gestures_swipe_down_left">下滑（左半边）</string>
+    <string name="gestures_swipe_down_right">下滑（右半边）</string>
+    <string name="gestures_same">与下滑相同</string>
+    <string name="gestures_app">应用…</string>
 </resources>

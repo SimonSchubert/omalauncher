@@ -170,4 +170,9 @@
     <string name="style_icons_smooth">halus</string>
     <string name="style_icons_pixel">piksel</string>
     <string name="style_wallpaper_store">lainnya di toko</string>
+    <string name="gestures_quick_settings">setelan cepat</string>
+    <string name="gestures_swipe_down_left">geser ke bawah, sisi kiri</string>
+    <string name="gestures_swipe_down_right">geser ke bawah, sisi kanan</string>
+    <string name="gestures_same">sama dengan geser ke bawah</string>
+    <string name="gestures_app">aplikasi…</string>
 </resources>

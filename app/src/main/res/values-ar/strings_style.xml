@@ -216,4 +216,9 @@
     <string name="style_icons_smooth">ناعمة</string>
     <string name="style_icons_pixel">بكسل</string>
     <string name="style_wallpaper_store">المزيد في المتجر</string>
+    <string name="gestures_quick_settings">الإعدادات السريعة</string>
+    <string name="gestures_swipe_down_left">السحب للأسفل، النصف الأيسر</string>
+    <string name="gestures_swipe_down_right">السحب للأسفل، النصف الأيمن</string>
+    <string name="gestures_same">مثل السحب للأسفل</string>
+    <string name="gestures_app">تطبيق…</string>
 </resources>
