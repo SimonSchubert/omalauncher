@@ -13,4 +13,6 @@ class WaylandKeys(
     override fun typeCodePoint(cp: Int) = wm.server.postInput { typeCodePoint(cp) }
 
     override fun insertText(text: String) = wm.server.insertText(text)
+
+    override fun composing(text: String) = wm.server.postInput { compose(text) }
 }
