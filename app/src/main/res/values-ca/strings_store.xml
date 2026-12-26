@@ -34,7 +34,7 @@
     <string name="store_agent_details">6x6 · executa %1$s</string>
     <string name="store_on_home">✓ a l\'inici</string>
     <string name="store_tap_to_add">toca per afegir-ho a la pàgina %1$d</string>
-    <string name="store_reviewed">revisat %1$s des de github.com/%2$s</string>
+    <string name="store_reviewed">%1$s amb revisió prèvia, de github.com/%2$s</string>
     <string name="store_loading">carregant…</string>
     <string name="store_empty">encara no hi ha %1$s</string>
     <string name="store_no_new">sense novetats: %1$s</string>
@@ -120,9 +120,9 @@
     <string name="store_share_get_code">obté el codi QR</string>
     <string name="store_something_wrong">alguna cosa ha anat malament</string>
     <plurals name="store_share_uploads">
-        <item quantity="one">el puja, públic, a %1$s durant %2$d dia</item>
-        <item quantity="many">el puja, públic, a %1$s durant %2$d dies</item>
-        <item quantity="other">el puja, públic, a %1$s durant %2$d dies</item>
+        <item quantity="one">el puja públicament a %1$s durant %2$d dia</item>
+        <item quantity="many">el puja públicament a %1$s durant %2$d dies</item>
+        <item quantity="other">el puja públicament a %1$s durant %2$d dies</item>
     </plurals>
     <string name="store_share_send_link">O envia l\'enllaç: permanent, tot el fitxer hi és.</string>
     <string name="store_share_too_big_link">Massa gran per enviar com a enllaç: el codi QR és la manera de compartir-lo.</string>
@@ -145,14 +145,14 @@
     <string name="store_share_code_clip">codi QR de %1$s</string>
     <string name="store_share_chooser">Comparteix %1$s</string>
     <string name="store_in_store">a la botiga</string>
-    <string name="store_issue_info">Una incidència a github.com/%1$s; un cop revisada, qualsevol la pot instal·lar.</string>
+    <string name="store_issue_info">Una incidència a github.com/%1$s; un cop revisat, qualsevol ho pot instal·lar.</string>
     <string name="store_pr_info">O una sol·licitud de canvi des del teu agent, que també pot afegir una vista prèvia:</string>
     <string name="store_create_pr">crea una sol·licitud de canvi amb un agent</string>
-    <string name="store_open_issue">obre la incidència a GitHub</string>
+    <string name="store_open_issue">obre una incidència a GitHub</string>
     <string name="store_no_browser">no hi ha cap navegador per obrir %1$s</string>
-    <string name="store_issue_uploads">el puja, públic, a %1$s per a la revisió</string>
+    <string name="store_issue_uploads">el puja públicament a %1$s per a la revisió</string>
     <string name="store_upload_failed">✗ no s\'ha pogut pujar: %1$s</string>
-    <string name="store_pin_title">afegir a la pantalla d\'inici?</string>
+    <string name="store_pin_title">vols afegir-ho a la pantalla d\'inici?</string>
     <string name="store_pin_from">de %1$s</string>
     <string name="store_cancel">cancel·la</string>
     <string name="store_add">afegeix</string>
@@ -193,9 +193,9 @@
     <string name="store_panel_not_now">ara no</string>
     <string name="store_panel_on">✓ s\'obre amb: %1$s</string>
     <string name="store_panel_pick">tria un gest</string>
-    <string name="store_kind_wallpapers">fons de pantalla animats</string>
-    <string name="store_kind_wallpaper">fons de pantalla animat</string>
-    <string name="store_pick_wallpaper">tria un fons de pantalla animat per veure què llegeix</string>
+    <string name="store_kind_wallpapers">fons animats</string>
+    <string name="store_kind_wallpaper">fons animat</string>
+    <string name="store_pick_wallpaper">tria un fons animat per veure què llegeix</string>
     <string name="store_wallpapers_title">botiga de fons de pantalla</string>
     <string name="store_chip_wallpapers">fons</string>
     <string name="store_wallpaper_place_title">mostra %1$s a</string>

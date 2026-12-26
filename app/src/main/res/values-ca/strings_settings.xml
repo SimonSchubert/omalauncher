@@ -33,7 +33,7 @@
     <string name="settings_local_network_subtitle">deixa que els widgets i linux arribin a la teva impressora, home assistant, …</string>
     <string name="settings_permissions">permisos</string>
     <string name="settings_permissions_subtitle">micròfon, ubicació, fitxers, …</string>
-    <string name="permissions_note">els widgets i els agents poden usar tot el que hi ha aquí. android controla els interruptors: activar-los demana permís, desactivar-los obre la configuració d\'android per a l\'aplicació</string>
+    <string name="permissions_note">els widgets i els agents poden usar tot el que estigui activat aquí. android controla els interruptors: activar-los demana permís, desactivar-los obre la configuració d\'android corresponent</string>
     <string name="permissions_mic_uses">el micròfon de la barra de comandes, Veu, widgets que escolten</string>
     <string name="permissions_location_uses">aproximada · widgets com el temps, mentre són a la pantalla · agents amb omalauncher location</string>
     <string name="permissions_calendar_uses">els teus esdeveniments, només lectura · widgets de calendari · agents amb omalauncher calendar</string>
@@ -51,11 +51,11 @@
     <string name="permissions_bluetooth_uses">les bateries i la configuració dels teus AirPods · widgets d\'AirPods · agents amb omalauncher airpods</string>
     <string name="permissions_notifications_uses">linux mentre s\'executa, widgets que et notifiquen</string>
     <string name="permissions_notification_access">accés a les notificacions</string>
-    <string name="permissions_notification_access_uses">punts de notificació, què sona i no molestar per a widgets</string>
+    <string name="permissions_notification_access_uses">punts de notificació, què sona i el mode no molestis per a widgets</string>
     <string name="settings_android">configuració d\'android</string>
     <string name="settings_android_subtitle">la configuració del sistema del telèfon</string>
     <string name="settings_licenses">llicències</string>
-    <string name="settings_licenses_subtitle">programari de codi obert d\'Omalauncher</string>
+    <string name="settings_licenses_subtitle">programari de codi obert a Omalauncher</string>
     <string name="settings_hall_of_fame">saló de la fama</string>
     <string name="hall_of_fame_empty">encara no hi ha publicacions</string>
     <string name="hall_of_fame_offline">no s\'han pogut carregar les publicacions d\'X</string>
@@ -114,6 +114,6 @@
     <string name="backup_passwords_differ">les contrasenyes no coincideixen</string>
     <string name="backup_part_linux_apps">aplicacions de linux</string>
     <string name="backup_part_linux_apps_about">una llista de les que has instal·lat. configuració › paquets les pot tornar a instal·lar després d\'una importació.</string>
-    <string name="backup_part_none">res</string>
+    <string name="backup_part_none">cap</string>
     <string name="settings_packages_missing">en falten %1$d. toca per instal·lar-los</string>
 </resources>

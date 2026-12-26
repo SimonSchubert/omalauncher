@@ -62,16 +62,16 @@
     <string name="style_keybar_edit">edita amb un agent</string>
     <string name="style_keybar_back_to_stock">torna a l\'original</string>
     <string name="style_keybar_gone">%1$s ha desaparegut, així que es mostren les tecles originals</string>
-    <string name="style_keybar_restore_title">tornar a les tecles originals?</string>
-    <string name="style_keybar_restore_message">El teu keybar.owl se substitueix pel que envia aquest launcher.</string>
+    <string name="style_keybar_restore_title">vols tornar a les tecles originals?</string>
+    <string name="style_keybar_restore_message">El teu keybar.owl se substitueix pel que porta aquest launcher.</string>
     <string name="style_strip">barra</string>
     <string name="style_strip_removed">eliminada</string>
     <string name="style_strip_stock">original</string>
     <string name="style_strip_edited">editada</string>
     <string name="style_strip_back_to_stock">torna a l\'original</string>
     <string name="style_strip_gone">%1$s ha desaparegut, així que es mostra la barra original</string>
-    <string name="style_strip_restore_title">tornar a la barra original?</string>
-    <string name="style_strip_restore_message">El teu strip.owl se substitueix pel que envia aquest launcher.</string>
+    <string name="style_strip_restore_title">vols tornar a la barra original?</string>
+    <string name="style_strip_restore_message">El teu strip.owl se substitueix pel que porta aquest launcher.</string>
     <string name="style_replace">substitueix</string>
     <string name="style_browse">explora</string>
     <string name="style_install">instal·la</string>
@@ -90,14 +90,14 @@
     <string name="style_retry">torna-ho a provar</string>
     <string name="style_download_themes">descarrega els temes</string>
     <string name="style_add_image">+ imatge</string>
-    <string name="style_wallpaper_use">usa com a fons d\'android + colors del sistema</string>
-    <string name="style_remove_background_title">treure el fons?</string>
+    <string name="style_wallpaper_use">usa com a fons de pantalla d\'android + colors del sistema</string>
+    <string name="style_remove_background_title">vols treure el fons?</string>
     <string name="style_terminal_hint">terminals oberts a partir d\'ara · més amb pacman, com ttf-cascadia-code</string>
     <string name="style_keyboard_suggestions">suggeriments del teclat</string>
-    <string name="style_keyboard_suggestions_hint">suggeriments, escriptura lliscant i dictat; el text arriba al terminal una paraula cada vegada · a partir de la següent vegada que s\'obri el teclat</string>
+    <string name="style_keyboard_suggestions_hint">suggeriments, escriptura lliscant i dictat; el text arriba al terminal paraula per paraula · a partir de la propera vegada que s\'obri el teclat</string>
     <string name="style_keyboard_button">botó del teclat</string>
     <string name="style_keyboard_button_hint">el ⌨ a la cantonada dels terminals i les aplicacions de Linux · sense ell, toca la línia del cursor per obrir el teclat</string>
-    <string name="style_terminal_opens_in">s\'obre a</string>
+    <string name="style_terminal_opens_in">s\'obre amb</string>
     <string name="style_terminal_built_in_hint">omaterminal: el terminal propi d\'Omalauncher, amb el teclat del telèfon com a qualsevol aplicació · per als terminals oberts a partir d\'ara</string>
     <plurals name="style_terminal_size">
         <item quantity="one">%1$s pt · %2$d columna en vertical</item>
@@ -105,7 +105,7 @@
         <item quantity="other">%1$s pt · %2$d columnes en vertical</item>
     </plurals>
     <string name="pages_title">pàgines</string>
-    <string name="pages_intro">Les pàgines d\'inici, d\'esquerra a dreta. Arrossega una per ≡ per moure-la, o amb tecles agafa ≡ amb Enter i mou-la amb les fletxes. L\'inici s\'obre a la primera amb mosaics; els widgets de pantalla completa que hi ha abans queden a l\'esquerra.</string>
+    <string name="pages_intro">Les pàgines d\'inici, d\'esquerra a dreta. Arrossega\'n una per ≡ per moure-la, o amb el teclat agafa ≡ amb Enter i mou-la amb les fletxes. L\'inici s\'obre a la primera amb mosaics; els widgets de pantalla completa que hi ha abans queden a l\'esquerra.</string>
     <string name="pages_loading">carregant…</string>
     <string name="pages_remove_named">vols treure %1$s?</string>
     <string name="pages_remove_page">vols treure aquesta pàgina?</string>
@@ -135,7 +135,7 @@
     <string name="gestures_lock_on">el bloqueig de pantalla està activat</string>
     <string name="gestures_lock_off">el bloqueig de pantalla està desactivat</string>
     <string name="gestures_lock_why">android només deixa que un launcher bloquegi la pantalla amb un servei d\'accessibilitat. el d\'omalauncher també deixa que els agents a linux usin la pantalla. activa\'l a la llista que s\'obre</string>
-    <string name="gestures_hint">els panells són fitxers owl, i el calaix n\'és un: edita\'ls com els widgets, o crea\'n un amb el teu agent des del menú de l\'inici. Sense res en lliscar amunt, tocar la barra encara obre el calaix</string>
+    <string name="gestures_hint">els panells són fitxers owl, i el calaix n\'és un: edita\'ls com els widgets, o crea\'n un amb el teu agent des del menú de l\'inici. sense res en lliscar amunt, tocar la barra encara obre el calaix</string>
     <string name="gestures_stock_drawer">el calaix original</string>
     <string name="gestures_drawer_shows">el calaix mostra %1$s</string>
     <string name="gestures_swipe_down_nothing">lliscar avall no obre res</string>

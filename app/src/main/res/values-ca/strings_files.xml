@@ -20,7 +20,7 @@
     <string name="files_new_folder">carpeta nova</string>
     <string name="files_hide_hidden">amaga els fitxers ocults</string>
     <string name="files_show_hidden">mostra els fitxers ocults</string>
-    <string name="files_open_terminal">obre el terminal aquí</string>
+    <string name="files_open_terminal">obre un terminal aquí</string>
     <string name="files_empty_folder">carpeta buida</string>
     <string name="files_no_matches">no hi ha cap coincidència</string>
     <string name="files_create">crea</string>

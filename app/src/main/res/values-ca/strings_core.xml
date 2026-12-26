@@ -5,8 +5,8 @@
     <string name="prompt_speech_no_recognizer">aquest telèfon no té reconeixement de veu</string>
     <string name="prompt_speech_refused">el reconeixement de veu del telèfon no deixa que altres aplicacions l\'usin</string>
     <string name="prompt_speech_failed">el reconeixement de veu ha fallat (%1$d)</string>
-    <string name="prompt_speech_language">la veu no està disponible en aquest idioma</string>
-    <string name="prompt_speech_not_downloaded">la veu d\'aquest idioma no està descarregada en aquest telèfon</string>
+    <string name="prompt_speech_language">el reconeixement de veu no està disponible en aquest idioma</string>
+    <string name="prompt_speech_not_downloaded">el reconeixement de veu d\'aquest idioma no està descarregat en aquest telèfon</string>
     <string name="prompt_speech_mic_permission">cal permís per al micròfon</string>
     <string name="prompt_speech_network">el reconeixement de veu necessita connexió a internet</string>
     <string name="home_retry">torna-ho a provar</string>
@@ -18,7 +18,7 @@
     <string name="home_job_copy">copia</string>
     <string name="home_news_close">tanca</string>
     <string name="home_clear_text">esborra</string>
-    <string name="home_back_to_voice">torna a la veu</string>
+    <string name="home_back_to_voice">torna a Veu</string>
     <string name="permissions_mic">micròfon</string>
     <string name="style_corners_edge">rectes</string>
     <string name="style_corners_soft">suaus</string>
@@ -27,7 +27,7 @@
     <string name="style_off">desactivat</string>
     <string name="gestures_lock_allow">activa</string>
     <string name="gestures_lock_settings">configuració</string>
-    <string name="gestures_lock_restricted">si android diu que és una opció restringida: informació de l\'aplicació › ⋮ › permet la configuració restringida, i després activa-ho</string>
+    <string name="gestures_lock_restricted">si android diu que és una configuració restringida: informació de l\'aplicació › ⋮ › permet la configuració restringida, i després activa-ho</string>
     <string name="agents_still_running">%1$s encara s\'executa: tanca\'l i després treu-lo de nou</string>
     <string name="agents_install">instal·la</string>
     <string name="activity_settings">Configuració</string>
@@ -40,7 +40,7 @@
     <string name="permissions_folders_no_picker">aquest telèfon no té selector de carpetes</string>
     <string name="permissions_restricted_settings">toca ⋮ › permet la configuració restringida, i torna-ho a provar</string>
     <string name="agents_title">agents de programació</string>
-    <string name="agents_intro">Instal·lats amb mise, com a Omarchy. Els inicis de sessió s\'obren al navegador; enganxa les claus amb el portapapers del teclat.</string>
+    <string name="agents_intro">Instal·lats com ho fa Omarchy, la majoria amb mise. Els inicis de sessió s\'obren al navegador; enganxa les claus amb el porta-retalls del teclat.</string>
     <string name="agents_open">obre</string>
     <string name="agents_remove">treu</string>
     <string name="activity_terminal">Terminal</string>
