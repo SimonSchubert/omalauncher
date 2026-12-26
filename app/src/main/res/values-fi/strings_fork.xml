@@ -53,4 +53,6 @@
     <string name="fork_app_widget_restore">lisää uudelleen napauttamalla</string>
     <string name="fork_settings_older_backup">vanhempi varmuuskopio</string>
     <string name="fork_settings_older_backup_subtitle">tuo zip OmaLauncher++ 2.8:sta tai vanhemmasta</string>
+    <string name="fork_style_drawer_icons">valikon kuvakkeet</string>
+    <string name="fork_style_drawer_icons_home">kuten aloitus</string>
 </resources>

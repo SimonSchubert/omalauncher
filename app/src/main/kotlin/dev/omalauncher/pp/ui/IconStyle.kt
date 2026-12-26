@@ -30,6 +30,7 @@ import dev.omalauncher.pp.theme.ForkStyle
 import dev.omalauncher.pp.theme.Style
 import dev.omalauncher.pp.theme.StyleStore
 import dev.omalauncher.pp.theme.TintSetting
+import dev.omalauncher.pp.theme.monochromeDrawerIcons
 import dev.omalauncher.pp.ui.settings.Flag
 import dev.omalauncher.pp.ui.settings.Heading
 import dev.omalauncher.pp.ui.settings.NumberOption
@@ -72,7 +73,14 @@ internal fun IconOptions(
     if (style.style[ForkStyle.ICON_TINT] != ColorSpec.NONE) TintOption(R.string.fork_style_tint_bottom, ForkStyle.ICON_TINT_BOTTOM, style)
     Flag(R.string.fork_style_home_labels, R.string.style_shown, R.string.style_hidden, style, ForkStyle.HOME_LABELS)
     Flag(R.string.fork_style_drawer_labels, R.string.style_shown, R.string.style_hidden, style, ForkStyle.DRAWER_LABELS)
-    if (style.style[Style.MONOCHROME_ICONS]) OptionHint(stringResource(R.string.fork_style_icons_monochrome))
+    if (style.style[Style.MONOCHROME_ICONS] && monochromeDrawerIcons(style.style)) OptionHint(stringResource(R.string.fork_style_icons_monochrome))
+}
+
+@Composable
+internal fun DrawerIconsOption(style: StyleStore) {
+    val choices = ForkStyle.ICON_DRAWER.options
+    val labels = listOf(R.string.fork_style_drawer_icons_home, R.string.style_colored, R.string.style_monochrome).map { stringResource(it) }
+    StyleOption(R.string.fork_style_drawer_icons, labels, choices.indexOf(style.style[ForkStyle.ICON_DRAWER])) { i -> style.update { it.with(ForkStyle.ICON_DRAWER, choices[i]) } }
 }
 
 /** The icon packs on the phone, listed as it opens; the picked one shows, and tapping it lists the others under it. */

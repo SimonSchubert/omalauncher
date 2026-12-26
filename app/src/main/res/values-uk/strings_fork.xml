@@ -53,4 +53,6 @@
     <string name="fork_app_widget_restore">торкніться, щоб додати знову</string>
     <string name="fork_settings_older_backup">старіша резервна копія</string>
     <string name="fork_settings_older_backup_subtitle">імпорт zip з OmaLauncher++ 2.8 або старішого</string>
+    <string name="fork_style_drawer_icons">значки в списку додатків</string>
+    <string name="fork_style_drawer_icons_home">як на головному</string>
 </resources>

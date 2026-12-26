@@ -54,4 +54,6 @@
     <string name="fork_app_widget_restore">yeniden eklemek için dokun</string>
     <string name="fork_settings_older_backup">eski yedek</string>
     <string name="fork_settings_older_backup_subtitle">OmaLauncher++ 2.8 veya öncesinden bir zip içe aktar</string>
+    <string name="fork_style_drawer_icons">çekmece simgeleri</string>
+    <string name="fork_style_drawer_icons_home">ana ekran gibi</string>
 </resources>

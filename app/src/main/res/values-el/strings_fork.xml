@@ -53,4 +53,6 @@
     <string name="fork_app_widget_restore">πάτα για να το προσθέσεις ξανά</string>
     <string name="fork_settings_older_backup">παλιότερο αντίγραφο ασφαλείας</string>
     <string name="fork_settings_older_backup_subtitle">εισαγωγή zip από το OmaLauncher++ 2.8 ή παλιότερο</string>
+    <string name="fork_style_drawer_icons">εικονίδια στο συρτάρι</string>
+    <string name="fork_style_drawer_icons_home">όπως στην αρχική</string>
 </resources>

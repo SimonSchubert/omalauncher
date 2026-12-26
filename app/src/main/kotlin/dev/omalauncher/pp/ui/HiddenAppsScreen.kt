@@ -38,6 +38,7 @@ import dev.omalauncher.pp.apps.initials
 import dev.omalauncher.pp.apps.profileKind
 import dev.omalauncher.pp.ui.settings.StyleOption
 import dev.omalauncher.pp.theme.LauncherStyle
+import dev.omalauncher.pp.theme.monochromeDrawerIcons
 import dev.omalauncher.pp.theme.Palette
 
 /**
@@ -116,7 +117,7 @@ private fun AppTweakRow(
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             val (icon, mask) = hit.icons(runtime)
-            val mono = LauncherStyle.monochromeIcons
+            val mono = LauncherStyle.monochromeDrawerIcons
             Box(Modifier.size(36.dp), contentAlignment = Alignment.Center) {
                 val picture = if (mono) mask else icon
                 if (picture != null) {

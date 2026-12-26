@@ -28,6 +28,7 @@ import dev.omalauncher.pp.theme.Corners
 import dev.omalauncher.pp.ui.Mono
 import dev.omalauncher.pp.ui.OverlayPanel
 import dev.omalauncher.pp.theme.Palette
+import dev.omalauncher.pp.ui.DrawerIconsOption
 import dev.omalauncher.pp.ui.IconOptions
 import dev.omalauncher.pp.ui.TextDialog
 import dev.omalauncher.pp.ui.TextSize
@@ -64,6 +65,7 @@ fun StyleScreen(
             store.current?.let { theme -> item { WallpaperSection(runtime, theme, onAgent, onStore = onWallpapers) } }
             item { Heading(R.string.style_home_screen) }
             item { Flag(R.string.style_icons, R.string.style_monochrome, R.string.style_colored, style, Style.MONOCHROME_ICONS) }
+            item { DrawerIconsOption(style) }
             item { ChoiceOption(R.string.style_launcher_icons, listOf(R.string.style_icons_smooth to Style.SMOOTH_ICONS, R.string.style_icons_pixel to Style.PIXEL_ICONS), Style.ICON_STYLE, style) }
             item { Flag(R.string.style_home_apps, R.string.style_boxed, R.string.style_icon_only, style, Style.APP_TILES) }
             item { Flag(R.string.style_recent_apps, R.string.style_shown, R.string.style_hidden, style, Style.RECENT_APPS) }

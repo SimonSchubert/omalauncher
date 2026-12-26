@@ -54,4 +54,6 @@
     <string name="fork_app_widget_restore">点按重新添加</string>
     <string name="fork_settings_older_backup">旧版备份</string>
     <string name="fork_settings_older_backup_subtitle">导入 OmaLauncher++ 2.8 或更早版本的 zip</string>
+    <string name="fork_style_drawer_icons">抽屉图标</string>
+    <string name="fork_style_drawer_icons_home">与主屏幕相同</string>
 </resources>

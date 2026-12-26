@@ -53,4 +53,6 @@
     <string name="fork_app_widget_restore">tryck för att lägga till den igen</string>
     <string name="fork_settings_older_backup">äldre säkerhetskopia</string>
     <string name="fork_settings_older_backup_subtitle">importera en zip från OmaLauncher++ 2.8 eller tidigare</string>
+    <string name="fork_style_drawer_icons">ikoner i applådan</string>
+    <string name="fork_style_drawer_icons_home">som startskärmen</string>
 </resources>

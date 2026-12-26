@@ -53,4 +53,6 @@
     <string name="fork_backup_newer">這份備份來自較新版本的 OmaLauncher++：請先更新這個啟動器</string>
     <string name="fork_backup_import_failed">無法匯入備份：%1$s</string>
     <string name="fork_app_widget_restore">輕觸即可重新新增</string>
+    <string name="fork_style_drawer_icons">應用程式匣圖示</string>
+    <string name="fork_style_drawer_icons_home">與主畫面相同</string>
 </resources>

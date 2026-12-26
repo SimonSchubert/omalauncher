@@ -58,4 +58,6 @@
     <string name="fork_app_widget_restore">タップしてもう一度追加</string>
     <string name="fork_settings_older_backup">以前のバックアップ</string>
     <string name="fork_settings_older_backup_subtitle">OmaLauncher++ 2.8 以前の zip をインポート</string>
+    <string name="fork_style_drawer_icons">ドロワーのアイコン</string>
+    <string name="fork_style_drawer_icons_home">ホームと同じ</string>
 </resources>

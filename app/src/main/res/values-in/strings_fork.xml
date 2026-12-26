@@ -54,4 +54,6 @@
     <string name="fork_app_widget_restore">ketuk untuk menambahkannya lagi</string>
     <string name="fork_settings_older_backup">cadangan lama</string>
     <string name="fork_settings_older_backup_subtitle">impor zip dari OmaLauncher++ 2.8 atau lebih lama</string>
+    <string name="fork_style_drawer_icons">ikon laci aplikasi</string>
+    <string name="fork_style_drawer_icons_home">ikut layar utama</string>
 </resources>

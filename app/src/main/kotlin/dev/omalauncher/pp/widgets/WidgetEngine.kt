@@ -111,6 +111,7 @@ class WidgetEngine(
     private val scope =
         CoroutineScope(SupervisorJob() + Dispatchers.Main + CoroutineExceptionHandler { _, e -> Log.e("widgets", "a widget's job failed", e) })
     private val services = WidgetServices(context, proot, runtime, scope)
+    private val panelServices = PanelServices(services)
     private val checks = WidgetChecks(dir, scope)
     private val previews = WidgetPreviews(context, runtime, this, checks)
     private val dependencies = WidgetDependencies(proot, runtime, this, services, checks, scope)
@@ -767,7 +768,7 @@ class WidgetEngine(
             val inst =
                 WidgetInstance(
                     program,
-                    services,
+                    if (program.kind == OwlKind.Panel) panelServices else services,
                     { message -> checks.error(spec.file, message, append = true) },
                     stateFiles.saved(name),
                     stateFiles.sealed(name),

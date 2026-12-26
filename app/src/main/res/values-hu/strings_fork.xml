@@ -53,4 +53,6 @@
     <string name="fork_backup_newer">ez a mentés egy újabb OmaLauncher++-ból van: előbb frissítsd ezt</string>
     <string name="fork_backup_import_failed">nem sikerült importálni a mentést: %1$s</string>
     <string name="fork_app_widget_restore">koppints az újbóli hozzáadáshoz</string>
+    <string name="fork_style_drawer_icons">ikonok az appfiókban</string>
+    <string name="fork_style_drawer_icons_home">mint a kezdőképernyőn</string>
 </resources>

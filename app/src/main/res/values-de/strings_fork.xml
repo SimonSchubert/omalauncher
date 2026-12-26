@@ -54,4 +54,6 @@
     <string name="fork_app_widget_restore">tippen, um es neu hinzuzufügen</string>
     <string name="fork_settings_older_backup">ältere sicherung</string>
     <string name="fork_settings_older_backup_subtitle">eine zip aus OmaLauncher++ 2.8 oder früher importieren</string>
+    <string name="fork_style_drawer_icons">symbole übersicht</string>
+    <string name="fork_style_drawer_icons_home">wie auf start</string>
 </resources>

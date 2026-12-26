@@ -106,7 +106,6 @@ import dev.omalauncher.pp.widgets.runtime.PickedImages
 import dev.omalauncher.pp.widgets.runtime.import
 import dev.omalauncher.pp.PickActivity
 import dev.omalauncher.pp.graphics.PixelIcons
-import dev.omalauncher.pp.widgets.runtime.Services
 import dev.omalauncher.pp.widgets.runtime.Sim
 import dev.omalauncher.pp.widgets.runtime.SshSource
 import dev.omalauncher.pp.widgets.runtime.Steps
@@ -157,7 +156,7 @@ class WidgetServices(
     private val proot: Proot,
     private val runtime: Runtime,
     private val scope: CoroutineScope,
-) : Services {
+) : IconServices {
     val shells = ShellPool(proot, 3)
 
     private val actionShell = GuestShell(proot)
@@ -328,7 +327,12 @@ class WidgetServices(
 
     private val appsByPackage by derivedStateOf { runtime.androidApps.apps.groupBy { it.component.packageName } }
 
-    override fun appIcon(pkg: String): ImageBitmap? {
+    override fun appIcon(pkg: String) = appIcon(pkg, LauncherStyle.monochromeIcons)
+
+    override fun appIcon(
+        pkg: String,
+        mono: Boolean,
+    ): ImageBitmap? {
         val apps = runtime.androidApps
         val copies = appsByPackage[pkg.substringBefore('@')] ?: return null
         val app =
@@ -340,11 +344,15 @@ class WidgetServices(
                 else -> null
             } ?: return null
         val key = androidAppKey(app.component, app.profile)
-        return if (LauncherStyle.monochromeIcons) apps.masks[key] else apps.icons[key]
+        return if (mono) apps.masks[key] else apps.icons[key]
     }
 
-    override fun launcherIcon(key: String) =
-        offered[key]?.let { (_, s) -> if (LauncherStyle.monochromeIcons) s.mask else s.icon } ?: appIconOf(runtime, key, LauncherStyle.monochromeIcons)
+    override fun launcherIcon(key: String) = launcherIcon(key, LauncherStyle.monochromeIcons)
+
+    override fun launcherIcon(
+        key: String,
+        mono: Boolean,
+    ) = offered[key]?.let { (_, s) -> if (mono) s.mask else s.icon } ?: appIconOf(runtime, key, mono)
 
     override fun pixelIcon(name: String) = PixelIcons.named(context, name)
 

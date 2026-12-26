@@ -53,4 +53,6 @@
     <string name="fork_app_widget_restore">klepnutím ho znova pridáte</string>
     <string name="fork_settings_older_backup">staršia záloha</string>
     <string name="fork_settings_older_backup_subtitle">importovať zip z OmaLauncher++ 2.8 alebo staršieho</string>
+    <string name="fork_style_drawer_icons">ikony v zásuvke</string>
+    <string name="fork_style_drawer_icons_home">ako na ploche</string>
 </resources>

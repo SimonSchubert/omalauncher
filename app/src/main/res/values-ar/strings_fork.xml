@@ -54,4 +54,6 @@
     <string name="fork_app_widget_restore">انقر لإضافتها من جديد</string>
     <string name="fork_settings_older_backup">نسخة احتياطية أقدم</string>
     <string name="fork_settings_older_backup_subtitle">استيراد ملف zip من OmaLauncher++ 2.8 أو أقدم</string>
+    <string name="fork_style_drawer_icons">أيقونات الدرج</string>
+    <string name="fork_style_drawer_icons_home">كما في الرئيسية</string>
 </resources>

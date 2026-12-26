@@ -53,4 +53,6 @@
     <string name="fork_backup_newer">ข้อมูลสำรองนั้นมาจาก OmaLauncher++ เวอร์ชันใหม่กว่า: อัปเดตเวอร์ชันนี้ก่อน</string>
     <string name="fork_backup_import_failed">นำเข้าข้อมูลสำรองไม่ได้: %1$s</string>
     <string name="fork_app_widget_restore">แตะเพื่อเพิ่มอีกครั้ง</string>
+    <string name="fork_style_drawer_icons">ไอคอนในลิ้นชักแอป</string>
+    <string name="fork_style_drawer_icons_home">เหมือนหน้าจอหลัก</string>
 </resources>

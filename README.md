@@ -62,7 +62,8 @@ has the themes, wallpapers, Android apps and the widgets that don't run commands
 - **App icons without limits** (style › app icons, `[icons]` in `style.toml`):
   icon packs made for Nova, ADW, Apex, GO and the like, plus size, circle or
   squircle shape, the logo without its backdrop, grayscale, a tint from the
-  theme or a gradient, and labels on or off for home and the drawer
+  theme or a gradient, labels on or off for home and the drawer, and
+  silhouettes on home with colored icons in the drawer, or the other way round
 - **Swipe down** can pull down Android's notification shade (settings ›
   gestures › swipe down)
 - **Shut down Linux** in settings › linux: it ends every guest process and the

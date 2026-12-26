@@ -53,4 +53,6 @@
     <string name="fork_app_widget_restore">tik om opnieuw toe te voegen</string>
     <string name="fork_settings_older_backup">oudere back-up</string>
     <string name="fork_settings_older_backup_subtitle">een zip van OmaLauncher++ 2.8 of ouder importeren</string>
+    <string name="fork_style_drawer_icons">iconen in app-lade</string>
+    <string name="fork_style_drawer_icons_home">zoals op start</string>
 </resources>

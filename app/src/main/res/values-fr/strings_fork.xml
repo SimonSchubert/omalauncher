@@ -53,4 +53,6 @@
     <string name="fork_app_widget_restore">touche pour l’ajouter à nouveau</string>
     <string name="fork_settings_older_backup">ancienne sauvegarde</string>
     <string name="fork_settings_older_backup_subtitle">importer un zip d’OmaLauncher++ 2.8 ou antérieur</string>
+    <string name="fork_style_drawer_icons">icônes du tiroir</string>
+    <string name="fork_style_drawer_icons_home">comme l’accueil</string>
 </resources>

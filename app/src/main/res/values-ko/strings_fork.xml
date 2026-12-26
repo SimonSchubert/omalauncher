@@ -54,4 +54,6 @@
     <string name="fork_app_widget_restore">탭해서 다시 추가</string>
     <string name="fork_settings_older_backup">이전 백업</string>
     <string name="fork_settings_older_backup_subtitle">OmaLauncher++ 2.8 이하의 zip 가져오기</string>
+    <string name="fork_style_drawer_icons">앱 서랍 아이콘</string>
+    <string name="fork_style_drawer_icons_home">홈과 동일</string>
 </resources>

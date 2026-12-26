@@ -10,9 +10,20 @@ object ForkStyle {
     const val SHAPE_CIRCLE = "circle"
     const val SHAPE_SQUIRCLE = "squircle"
 
+    const val DRAWER_AS_HOME = "home"
+    const val DRAWER_COLORED = "colored"
+    const val DRAWER_MONOCHROME = "monochrome"
+
     const val FADE = "fade"
     const val SLIDE = "slide"
 
+    val ICON_DRAWER =
+        ChoiceSetting(
+            "icons.drawer",
+            DRAWER_AS_HOME,
+            listOf(DRAWER_AS_HOME, DRAWER_COLORED, DRAWER_MONOCHROME),
+            "The app icons in the drawer and other panels: \"home\" draws them as icons.monochrome says for home, \"colored\" in their own colors, \"monochrome\" as silhouettes in the accent color.",
+        )
     val ICON_PACK =
         Setting.Name(
             "icons.pack",
@@ -49,7 +60,7 @@ object ForkStyle {
             "How a home page's own background (layout.toml's background) changes to the next page's while swiping: \"fade\" crossfades them, \"slide\" moves each image with its page. Pages showing the same image don't change either way.",
         )
 
-    val ICONS: List<Setting<*>> = listOf(ICON_PACK, ICON_SIZE, ICON_SHAPE, ICON_BACKDROP, ICON_GRAYSCALE, ICON_TINT, ICON_TINT_BOTTOM, HOME_LABELS, DRAWER_LABELS)
+    val ICONS: List<Setting<*>> = listOf(ICON_DRAWER, ICON_PACK, ICON_SIZE, ICON_SHAPE, ICON_BACKDROP, ICON_GRAYSCALE, ICON_TINT, ICON_TINT_BOTTOM, HOME_LABELS, DRAWER_LABELS)
 }
 
 /** One of [options], as text. */
@@ -80,6 +91,15 @@ class TintSetting(
 
 /** How big app icons draw (style.toml's icons.size), as a multiple of each place's own size. */
 val LauncherStyle.iconScale get() = style[ForkStyle.ICON_SIZE].toFloat()
+
+fun monochromeDrawerIcons(style: Style): Boolean =
+    when (style[ForkStyle.ICON_DRAWER]) {
+        ForkStyle.DRAWER_COLORED -> false
+        ForkStyle.DRAWER_MONOCHROME -> true
+        else -> style[Style.MONOCHROME_ICONS]
+    }
+
+val LauncherStyle.monochromeDrawerIcons get() = monochromeDrawerIcons(style)
 
 /** App names under their icons on home, where a cell is tall enough. */
 val LauncherStyle.homeLabels get() = style[ForkStyle.HOME_LABELS]

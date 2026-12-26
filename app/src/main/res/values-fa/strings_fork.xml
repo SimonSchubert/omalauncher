@@ -54,4 +54,6 @@
     <string name="fork_app_widget_restore">برای افزودن دوباره ضربه بزنید</string>
     <string name="fork_settings_older_backup">پشتیبان قدیمی‌تر</string>
     <string name="fork_settings_older_backup_subtitle">وارد کردن فایل zip از OmaLauncher++ 2.8 یا قدیمی‌تر</string>
+    <string name="fork_style_drawer_icons">نمادهای کشو</string>
+    <string name="fork_style_drawer_icons_home">مانند صفحه اصلی</string>
 </resources>

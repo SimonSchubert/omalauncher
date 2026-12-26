@@ -53,4 +53,6 @@
     <string name="fork_app_widget_restore">atinge pentru a-l adăuga din nou</string>
     <string name="fork_settings_older_backup">copie de rezervă mai veche</string>
     <string name="fork_settings_older_backup_subtitle">importă un zip din OmaLauncher++ 2.8 sau mai vechi</string>
+    <string name="fork_style_drawer_icons">pictograme în sertar</string>
+    <string name="fork_style_drawer_icons_home">ca pe ecran</string>
 </resources>

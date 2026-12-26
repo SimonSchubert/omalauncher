@@ -53,4 +53,6 @@
     <string name="fork_backup_newer">tato záloha je z novějšího OmaLauncher++: nejdřív aktualizujte tento</string>
     <string name="fork_backup_import_failed">zálohu se nepodařilo importovat: %1$s</string>
     <string name="fork_app_widget_restore">klepnutím ho znovu přidáte</string>
+    <string name="fork_style_drawer_icons">ikony v seznamu aplikací</string>
+    <string name="fork_style_drawer_icons_home">jako na ploše</string>
 </resources>

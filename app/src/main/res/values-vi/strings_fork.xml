@@ -54,4 +54,6 @@
     <string name="fork_app_widget_restore">chạm để thêm lại</string>
     <string name="fork_settings_older_backup">bản sao lưu cũ</string>
     <string name="fork_settings_older_backup_subtitle">nhập tệp zip từ OmaLauncher++ 2.8 trở về trước</string>
+    <string name="fork_style_drawer_icons">biểu tượng danh sách ứng dụng</string>
+    <string name="fork_style_drawer_icons_home">như màn hình chính</string>
 </resources>
