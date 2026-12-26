@@ -67,6 +67,7 @@ import java.io.File
 
 private enum class WallpaperKind {
     LikeHome,
+    System,
     Image,
     Animated,
 }
@@ -96,11 +97,12 @@ internal fun WallpaperSection(
             PlaceCard(runtime, p, animated, selected = p == place) { place = p }
         }
     }
-    val kinds = listOfNotNull(WallpaperKind.LikeHome.takeIf { place == WallpaperPlace.Lock }, WallpaperKind.Image, WallpaperKind.Animated.takeIf { animated.isNotEmpty() })
+    val kinds = listOfNotNull(WallpaperKind.LikeHome.takeIf { place == WallpaperPlace.Lock }, WallpaperKind.Image, WallpaperKind.Animated.takeIf { animated.isNotEmpty() }, WallpaperKind.System)
     val kind =
         when {
             place == WallpaperPlace.Lock && style.lockFollowsHome -> WallpaperKind.LikeHome
             pick is WallpaperPick.Animated -> WallpaperKind.Animated
+            pick is WallpaperPick.System -> WallpaperKind.System
             else -> WallpaperKind.Image
         }
     val labels =
@@ -108,6 +110,7 @@ internal fun WallpaperSection(
             stringResource(
                 when (it) {
                     WallpaperKind.LikeHome -> R.string.style_wallpaper_like_home
+                    WallpaperKind.System -> R.string.style_wallpaper_system
                     WallpaperKind.Image -> R.string.style_wallpaper_image
                     WallpaperKind.Animated -> R.string.style_wallpaper_animated
                 },
@@ -120,6 +123,7 @@ internal fun WallpaperSection(
                     store.lockLikeHome()
                     if (!shown) askAndroid()
                 }
+                WallpaperKind.System -> if (kind != WallpaperKind.System) choose(WallpaperPick.System)
                 WallpaperKind.Image -> if (kind != WallpaperKind.Image) choose(WallpaperPick.Image())
                 WallpaperKind.Animated ->
                     if (kind != WallpaperKind.Animated) choose(WallpaperPick.Animated((animated.firstOrNull { it.file.name == store.lastAnimated } ?: animated.first()).file.name))
@@ -128,10 +132,11 @@ internal fun WallpaperSection(
     }
     when (kind) {
         WallpaperKind.LikeHome -> Unit
+        WallpaperKind.System -> BracketAction(stringResource(R.string.style_wallpaper_system_use), Palette.accent, onClick = chooser::askSystem)
         WallpaperKind.Image -> ImageStrip(runtime, theme, place) { choose(WallpaperPick.Image(it.name)) }
         WallpaperKind.Animated -> AnimatedStrip(runtime, animated, (pick as WallpaperPick.Animated).file) { choose(WallpaperPick.Animated(it.file.name)) }
     }
-    if (!shown) {
+    if (!shown && kind != WallpaperKind.System) {
         BracketAction(stringResource(if (place == WallpaperPlace.Home) R.string.style_wallpaper_use else R.string.style_wallpaper_lock_use), Palette.accent, onClick = ::askAndroid)
     }
     if (kind == WallpaperKind.Animated || animated.isEmpty()) {
@@ -179,6 +184,7 @@ private fun PlaceCard(
             when {
                 off -> stringResource(R.string.style_off)
                 spec != null -> "▶ ${spec.name}"
+                style.wallpaperOn(place) is WallpaperPick.System -> stringResource(R.string.style_wallpaper_system)
                 else -> stringResource(R.string.style_wallpaper_image)
             },
             style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small, textAlign = TextAlign.Center),

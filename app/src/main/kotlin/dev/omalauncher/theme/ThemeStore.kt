@@ -136,9 +136,10 @@ class ThemeStore(
         val theme = themes.firstOrNull { it.name == picked } ?: return false
         val backgrounds = theme.backgrounds()
         val bgName = style.style[Style.BACKGROUND]
-        val bg = bgName?.let(theme::backgroundNamed)
-        if (bgName != null && bg == null) style.report("background: \"$bgName\" isn't one of ${theme.name}'s backgrounds; showing its first")
-        val target = bg ?: backgrounds.firstOrNull()
+        val system = bgName == SYSTEM_BACKGROUND
+        val bg = if (system) null else bgName?.let(theme::backgroundNamed)
+        if (bgName != null && !system && bg == null) style.report("background: \"$bgName\" isn't one of ${theme.name}'s backgrounds; showing its first")
+        val target = if (system) null else bg ?: backgrounds.firstOrNull()
         when {
             theme.name != current?.name || theme.colors != current?.colors -> show(theme, target)
             target != background -> showBackground(target)
@@ -155,11 +156,24 @@ class ThemeStore(
     var wallpaperShown by mutableStateOf(emptySet<WallpaperPlace>())
         private set
 
+    var externalLiveWallpaper by mutableStateOf(false)
+        private set
+
     val liveWallpaperActive get() = WallpaperPlace.Home in wallpaperShown
 
+    /** Home shows Android's own wallpaper: picked as system, or another app's live wallpaper is active. */
+    val systemWallpaperShown get() = style.style[Style.BACKGROUND] == SYSTEM_BACKGROUND || externalLiveWallpaper
+
     suspend fun refreshLiveWallpaper() {
-        wallpaperShown = withContext(Dispatchers.IO) { WallpaperPlace.shown(context) }
-        if (!liveWallpaperActive && wallpaper == null) wallpaper = decodeWallpaper(background)
+        val (shown, external) = withContext(Dispatchers.IO) { WallpaperPlace.shown(context) to WallpaperPlace.externalLive(context) }
+        wallpaperShown = shown
+        externalLiveWallpaper = external
+        wallpaper =
+            when {
+                systemWallpaperShown -> null
+                !liveWallpaperActive && wallpaper == null -> decodeWallpaper(background)
+                else -> wallpaper
+            }
     }
 
     private suspend fun decodeWallpaper(file: File?) = file?.let { withContext(Dispatchers.IO) { decodeForScreen(it, context)?.asImageBitmap() } }
@@ -171,12 +185,16 @@ class ThemeStore(
             .putExtra(WallpaperManager.EXTRA_LIVE_WALLPAPER_COMPONENT, ComponentName(context, OmarchyWallpaperService::class.java))
     }
 
+    /** Android's own wallpaper chooser: static wallpapers or another app's live wallpaper. */
+    fun systemWallpaperIntent(): Intent = Intent(Intent.ACTION_SET_WALLPAPER)
+
     suspend fun setWallpaper(
         place: WallpaperPlace,
         pick: WallpaperPick,
     ) {
         if (pick is WallpaperPick.Animated) prefs.edit { putString(LAST_ANIMATED, pick.file) }
         style.update { it.withWallpaper(place, pick) }
+        if (place == WallpaperPlace.Home && pick is WallpaperPick.System) showBackground(null)
         if (place == WallpaperPlace.Home && pick is WallpaperPick.Image) pick.name?.let { current?.backgroundNamed(it) }?.let { showBackground(it) }
     }
 
@@ -192,7 +210,7 @@ class ThemeStore(
 
     val lastAnimated: String? get() = prefs.getString(LAST_ANIMATED, null)
 
-    val backdrop: File? get() = background.takeUnless { liveWallpaperActive && style.style.wallpaperOn(WallpaperPlace.Home) is WallpaperPick.Animated }
+    val backdrop: File? get() = background.takeUnless { systemWallpaperShown || liveWallpaperActive && style.style.wallpaperOn(WallpaperPlace.Home) is WallpaperPick.Animated }
 
     fun imageOn(place: WallpaperPlace): File? = (style.style.wallpaperOn(place) as? WallpaperPick.Image)?.name?.let { current?.backgroundNamed(it) } ?: background
 
@@ -218,12 +236,14 @@ class ThemeStore(
             withContext(Dispatchers.IO) { guest.render(theme) }
             prefs.edit { putString(RENDERED_BY, appStamp(context)) }
         }
-        val bg = style.style[Style.BACKGROUND]?.let(theme::backgroundNamed) ?: theme.backgrounds().firstOrNull()
+        val bg =
+            if (style.style[Style.BACKGROUND] == SYSTEM_BACKGROUND) null
+            else style.style[Style.BACKGROUND]?.let(theme::backgroundNamed) ?: theme.backgrounds().firstOrNull()
         val stale = wallpaper != null && bg != background
         background = bg
         if (bg != null && isLinux()) withContext(Dispatchers.IO) { runCatching { guest.linkBackground(bg) } }
         refreshLiveWallpaper()
-        if (stale && !liveWallpaperActive) wallpaper = decodeWallpaper(bg)
+        if (stale && !liveWallpaperActive) wallpaper = if (systemWallpaperShown) null else decodeWallpaper(bg)
     }
 
     suspend fun reload() {
@@ -430,7 +450,7 @@ class ThemeStore(
 
     private suspend fun showBackground(file: File?) {
         background = file
-        wallpaper = if (liveWallpaperActive) null else decodeWallpaper(file)
+        wallpaper = if (liveWallpaperActive || systemWallpaperShown) null else decodeWallpaper(file)
         if (file != null && isLinux()) withContext(Dispatchers.IO) { guest.linkBackground(file) }
         changeListeners.forEach { it() }
     }
@@ -539,12 +559,15 @@ class ThemeStore(
             // Unset is the default theme: first run leaves the one it showed unsaved.
             val name = saved[Style.THEME] ?: DEFAULT_THEME
             val theme = runCatching { themeDirs(context).load(name) }.getOrNull()
-            val bg = theme?.let { saved[Style.BACKGROUND]?.let(it::backgroundNamed) ?: it.backgrounds().firstOrNull() }
+            val bg =
+                if (saved[Style.BACKGROUND] == SYSTEM_BACKGROUND) null
+                else theme?.let { saved[Style.BACKGROUND]?.let(it::backgroundNamed) ?: it.backgrounds().firstOrNull() }
             return SavedWallpaper(
                 theme?.colors.orEmpty(),
                 places.associateWith { place ->
                     when (val pick = saved.wallpaperOn(place)) {
                         is WallpaperPick.Animated -> WallpaperSource(bg, pick.file)
+                        is WallpaperPick.System -> WallpaperSource(null, null)
                         is WallpaperPick.Image -> WallpaperSource(pick.name?.let { theme?.backgroundNamed(it) } ?: bg, null)
                     }
                 },

@@ -140,6 +140,7 @@ internal fun WallpaperPlaceDialog(
         val now =
             when (val pick = themes.wallpaperOn(place)) {
                 is WallpaperPick.Animated -> engine.wallpapers().firstOrNull { it.file.name == pick.file }?.name ?: pick.file.removeSuffix(".owl")
+                is WallpaperPick.System -> stringResource(R.string.style_wallpaper_system)
                 is WallpaperPick.Image -> stringResource(R.string.style_wallpaper_image)
             }
         PlaceChoice(stringResource(if (both) R.string.store_wallpaper_both else placeName(place)), place in here, now.takeIf { place in shown }) {

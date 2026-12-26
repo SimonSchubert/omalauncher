@@ -29,6 +29,14 @@ internal class WallpaperChooser(
         }
     }
 
+    fun askSystem() {
+        try {
+            context.startActivity(store.systemWallpaperIntent())
+        } catch (e: ActivityNotFoundException) {
+            Log.w("wallpaper", "this phone has no wallpaper chooser", e)
+        }
+    }
+
     fun choose(
         place: WallpaperPlace,
         next: WallpaperPick,
