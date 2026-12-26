@@ -89,4 +89,9 @@
     <string name="editor_changed_message">Otro programa cambió este archivo después de que lo abrieras. Si lo sobrescribes, se pierden esos cambios; si lo recargas, se pierden los tuyos.</string>
     <string name="editor_overwrite">sobrescribir</string>
     <string name="editor_reload">recargar</string>
+    <string name="files_sort">ordenar por</string>
+    <string name="files_sort_name">nombre</string>
+    <string name="files_sort_kind">tipo</string>
+    <string name="files_sort_modified">fecha de modificación</string>
+    <string name="files_sort_size">tamaño</string>
 </resources>

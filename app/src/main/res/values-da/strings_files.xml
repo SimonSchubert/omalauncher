@@ -84,4 +84,9 @@
     <string name="editor_changed_message">Noget andet har ændret filen, efter du åbnede den. Overskriver du den, forsvinder de ændringer. Genindlæser du den, forsvinder dine.</string>
     <string name="editor_overwrite">overskriv</string>
     <string name="editor_reload">genindlæs</string>
+    <string name="files_sort">sortér efter</string>
+    <string name="files_sort_name">navn</string>
+    <string name="files_sort_kind">type</string>
+    <string name="files_sort_modified">ændringsdato</string>
+    <string name="files_sort_size">størrelse</string>
 </resources>

@@ -84,4 +84,9 @@
     <string name="editor_changed_message">Valami más módosította a fájlt, miután megnyitottad. Felülíráskor azok a módosítások vesznek el, újratöltéskor a tieid.</string>
     <string name="editor_overwrite">felülírás</string>
     <string name="editor_reload">újratöltés</string>
+    <string name="files_sort">rendezés</string>
+    <string name="files_sort_name">név</string>
+    <string name="files_sort_kind">típus</string>
+    <string name="files_sort_modified">módosítás dátuma</string>
+    <string name="files_sort_size">méret</string>
 </resources>
