@@ -172,4 +172,9 @@
     <string name="style_icons_smooth">sileä</string>
     <string name="style_icons_pixel">pikseli</string>
     <string name="style_wallpaper_store">lisää kaupassa</string>
+    <string name="gestures_quick_settings">pika-asetukset</string>
+    <string name="gestures_swipe_down_left">pyyhkäisy alas, vasen puoli</string>
+    <string name="gestures_swipe_down_right">pyyhkäisy alas, oikea puoli</string>
+    <string name="gestures_same">sama kuin pyyhkäisy alas</string>
+    <string name="gestures_app">sovellus…</string>
 </resources>

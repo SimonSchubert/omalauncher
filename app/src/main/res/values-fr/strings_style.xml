@@ -174,4 +174,9 @@
     <string name="style_icons_smooth">lisses</string>
     <string name="style_icons_pixel">pixel</string>
     <string name="style_wallpaper_store">plus dans la boutique</string>
+    <string name="gestures_quick_settings">réglages rapides</string>
+    <string name="gestures_swipe_down_left">balayer vers le bas, moitié gauche</string>
+    <string name="gestures_swipe_down_right">balayer vers le bas, moitié droite</string>
+    <string name="gestures_same">comme balayer vers le bas</string>
+    <string name="gestures_app">une appli…</string>
 </resources>

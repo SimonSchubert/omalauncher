@@ -39,6 +39,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import dev.omalauncher.R
 import dev.omalauncher.apps.IconPack
@@ -133,7 +135,8 @@ internal fun DropdownOption(
     }
 }
 
-private val LabelWidth = 104.dp
+private val LabelWidth: Dp
+    @Composable get() = 104.dp * (with(LocalDensity.current) { TextSize.Body.toDp() } / TextSize.Body.value.dp).coerceAtLeast(1f)
 
 @Composable
 internal fun OptionLabel(

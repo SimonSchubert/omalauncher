@@ -543,6 +543,60 @@ widget "fetch" {
         "failing": "porucha", "wireless": "bezdrôtovo", "dock": "dok"
       }, w, w)
     }
+    ca {
+      uptime: "uptime"; packages: "paquets"; display: "pantalla"; theme: "tema"; memory: "memòria"; disk: "disc"
+      battery: "bateria"; apps: "apps"; byDefault: "per defecte"; phone: "telèfon"; device: "dispositiu"; hardware: "maquinari"
+      network: "xarxa"; launcher: "launcher"; security: "seguretat"; build: "compilació"; locale: "idioma"; cores: "nuclis"
+      storage: "emmagatzematge"; speed: "velocitat"; received: "rebut"; sent: "enviat"; mobile: "mòbil"
+      level: "nivell"; temperature: "temperatura"; voltage: "voltatge"; health: "salut"; cycles: "cicles"
+      technology: "tecnologia"; version: "versió"; explicit: "explícits"; upgraded: "actualitzat"; never: "mai"
+      unknown: "desconegut"; installLinux: "instal·la linux"
+      notInstalled: "no instal·lat. arch linux arm afegeix un terminal, agents i pacman al launcher."
+      upTo: ghz => " · fins a ${ghz} GHz"
+      androidApps: n => "${n} " + (n == 1 ? "aplicació" : "aplicacions") + " d'android"
+      appCount: n => "${n} " + (n == 1 ? "aplicació" : "aplicacions")
+      word: w => get({
+        "charging": "carregant", "plugged in": "endollat", "on battery": "amb bateria", "good": "bona",
+        "overheating": "sobreescalfada", "dead": "inservible", "over voltage": "sobretensió", "cold": "freda",
+        "failing": "falla", "wireless": "sense fil", "dock": "base"
+      }, w, w)
+    }
+    hr {
+      uptime: "u radu"; packages: "paketi"; display: "zaslon"; theme: "tema"; memory: "memorija"; disk: "disk"
+      battery: "baterija"; apps: "aplikacije"; byDefault: "zadano"; phone: "telefon"; device: "uređaj"; hardware: "hardver"
+      network: "mreža"; launcher: "pokretač"; security: "sigurnost"; build: "verzija sustava"; locale: "jezik"; cores: "jezgre"
+      storage: "pohrana"; speed: "brzina"; received: "primljeno"; sent: "poslano"; mobile: "mobilni podaci"
+      level: "razina"; temperature: "temperatura"; voltage: "napon"; health: "stanje"; cycles: "ciklusi punjenja"
+      technology: "tehnologija"; version: "verzija"; explicit: "ručno instalirano"; upgraded: "zadnje ažuriranje"; never: "nikad"
+      unknown: "nepoznato"; installLinux: "instaliraj linux"
+      notInstalled: "nije instaliran. arch linux arm dodaje pokretaču terminal, agente i pacman."
+      upTo: ghz => " · do ${ghz} GHz"
+      androidApps: n => "${n} android " + (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? "aplikacije" : "aplikacija")
+      appCount: n => "${n} " + (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? "aplikacije" : "aplikacija")
+      word: w => get({
+        "charging": "puni se", "plugged in": "priključeno", "on battery": "na bateriji", "good": "dobro",
+        "overheating": "pregrijavanje", "dead": "neispravna", "over voltage": "prenapon", "cold": "prehladna",
+        "failing": "kvar", "wireless": "bežično", "dock": "dok"
+      }, w, w)
+    }
+    bg {
+      uptime: "работи"; packages: "пакети"; display: "екран"; theme: "тема"; memory: "памет"; disk: "диск"
+      battery: "батерия"; apps: "прил."; byDefault: "по подразбиране"; phone: "телефон"; device: "устройство"; hardware: "хардуер"
+      network: "мрежа"; launcher: "лаунчер"; security: "защита"; build: "компилация"; locale: "език"; cores: "ядра"
+      storage: "хранилище"; speed: "скорост"; received: "получени"; sent: "изпратени"; mobile: "мобилни данни"
+      level: "заряд"; temperature: "температура"; voltage: "напрежение"; health: "състояние"; cycles: "цикли на зареждане"
+      technology: "технология"; version: "версия"; explicit: "инсталирани ръчно"; upgraded: "последно обновяване"; never: "никога"
+      unknown: "неизвестно"; installLinux: "инсталиране на linux"
+      notInstalled: "не е инсталиран. arch linux arm добавя към лаунчера терминал, агенти и pacman."
+      upTo: ghz => " · до ${ghz} GHz"
+      androidApps: n => "${n} android " + (n == 1 ? "приложение" : "приложения")
+      appCount: n => "${n} " + (n == 1 ? "приложение" : "приложения")
+      word: w => get({
+        "charging": "зарежда се", "plugged in": "включена в мрежата", "on battery": "на батерия", "good": "добро",
+        "overheating": "прегряване", "dead": "неизправна", "over voltage": "свръхнапрежение", "cold": "твърде студена",
+        "failing": "повреда", "wireless": "безжично", "dock": "докинг станция"
+      }, w, w)
+    }
   }
 
   // The phone, from Android: works without Linux.

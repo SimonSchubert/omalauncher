@@ -167,4 +167,9 @@
     <string name="style_icons_smooth">hladké</string>
     <string name="style_icons_pixel">pixelové</string>
     <string name="style_wallpaper_store">ďalšie v obchode</string>
+    <string name="gestures_quick_settings">rýchle nastavenia</string>
+    <string name="gestures_swipe_down_left">potiahnutie nadol, ľavá polovica</string>
+    <string name="gestures_swipe_down_right">potiahnutie nadol, pravá polovica</string>
+    <string name="gestures_same">rovnako ako potiahnutie nadol</string>
+    <string name="gestures_app">aplikácia…</string>
 </resources>

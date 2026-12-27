@@ -13,7 +13,7 @@ class Compiler private constructor(
 
         const val MAX_SCREEN_NODES = 1000
 
-        const val LEVEL = 35
+        const val LEVEL = 36
         private const val MAX_ASSET_BYTES = 2 shl 20
 
         private const val MAX_PAGE = 1000

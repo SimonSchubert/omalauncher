@@ -99,6 +99,7 @@ import kotlinx.coroutines.withContext
 import java.io.File
 import java.util.concurrent.ConcurrentHashMap
 import kotlin.concurrent.thread
+import dev.omalauncher.apps.appOf
 import dev.omalauncher.apps.AndroidAppCatalog
 import dev.omalauncher.apps.AppUsage
 import dev.omalauncher.linux.LinuxAppCatalog
@@ -118,7 +119,7 @@ class Runtime(
     val style = StyleStore(context)
     val terminalFont = TerminalFont(proot, style)
     val launcherFont = LauncherFont(proot, style, context.resources).also { it.restore() }
-    val gestures = Gestures(context, style)
+    val gestures = Gestures(context, style) { appOf(this, it)?.spoken }
     val linuxApps = LinuxAppCatalog(context, proot)
     val androidApps = AndroidAppCatalog(context)
     val usage = AppUsage(context)
@@ -575,9 +576,13 @@ class Runtime(
     fun installMissing(apps: List<MissingApp>) {
         scope.launch {
             missingApps.install(apps)
-            widgets.recheckDependencies()
-            refreshApps()
+            packagesChanged()
         }
+    }
+
+    suspend fun packagesChanged() {
+        widgets.recheckDependencies()
+        refreshApps()
     }
 
     suspend fun refreshApps() {
@@ -596,7 +601,7 @@ class Runtime(
                     is AppRemoval.Program -> withContext(Dispatchers.IO) { removal.file.delete() }
                     is AppRemoval.Entry -> withContext(Dispatchers.IO) { removal.file.delete() }
                 }
-            refreshApps()
+            packagesChanged()
             if (!removed) {
                 Toast.makeText(context, context.getString(R.string.linux_app_uninstall_failed, app.name), Toast.LENGTH_LONG).show()
                 return@launch

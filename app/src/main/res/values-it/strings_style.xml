@@ -174,4 +174,9 @@
     <string name="style_icons_smooth">lisce</string>
     <string name="style_icons_pixel">pixel</string>
     <string name="style_wallpaper_store">altri nello store</string>
+    <string name="gestures_quick_settings">impostazioni rapide</string>
+    <string name="gestures_swipe_down_left">scorri verso il basso, metà sinistra</string>
+    <string name="gestures_swipe_down_right">scorri verso il basso, metà destra</string>
+    <string name="gestures_same">come scorri verso il basso</string>
+    <string name="gestures_app">un\'app…</string>
 </resources>

@@ -22,6 +22,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -41,6 +42,8 @@ import dev.omalauncher.theme.OmarchyTheme
 import dev.omalauncher.theme.Palette
 import dev.omalauncher.theme.ThemeDirs
 import dev.omalauncher.theme.ThemeDownload
+import dev.omalauncher.theme.ThemeError
+import dev.omalauncher.theme.ThemeInstall
 import dev.omalauncher.theme.ThemeStore
 import dev.omalauncher.theme.hexColor
 import dev.omalauncher.ui.BracketAction
@@ -189,6 +192,23 @@ internal fun FileImage(
         value = withContext(Dispatchers.IO) { Thumbnails.load(file.path, file, 480) }
     }
     image?.let { Image(it, null, modifier, contentScale = ContentScale.Crop) }
+}
+
+@Composable
+internal fun InstallStatus(store: ThemeStore) {
+    when (val state = store.installing) {
+        is ThemeInstall.Running -> BasicText(stringResource(R.string.store_theme_installing, state.name, state.megabytes), style = Mono.copy(color = Palette.accent))
+        is ThemeInstall.Failed -> BasicText(stringResource(R.string.store_install_failed, state.error.text()), Modifier.clickable { store.clearInstallError() }, style = Mono.copy(color = Palette.red))
+        ThemeInstall.Idle -> {}
+    }
+}
+
+@Composable
+internal fun ThemeError.text() = reason?.let { if (detail.isEmpty()) stringResource(it) else stringResource(it, detail) } ?: detail
+
+@Composable
+internal fun RescanThemes(store: ThemeStore) {
+    LaunchedEffect(store) { if (store.loaded) store.rescan() }
 }
 
 private fun String?.toColor(): Color = hexColor(this) ?: Color.Gray

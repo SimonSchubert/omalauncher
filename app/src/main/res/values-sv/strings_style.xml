@@ -163,4 +163,9 @@
     <string name="style_icons_smooth">mjuka</string>
     <string name="style_icons_pixel">pixliga</string>
     <string name="style_wallpaper_store">fler i butiken</string>
+    <string name="gestures_quick_settings">snabbinställningar</string>
+    <string name="gestures_swipe_down_left">svep nedåt, vänster halva</string>
+    <string name="gestures_swipe_down_right">svep nedåt, höger halva</string>
+    <string name="gestures_same">samma som svep nedåt</string>
+    <string name="gestures_app">en app…</string>
 </resources>

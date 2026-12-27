@@ -208,4 +208,9 @@
     <string name="style_icons_smooth">صاف</string>
     <string name="style_icons_pixel">پیکسلی</string>
     <string name="style_wallpaper_store">موارد بیشتر در فروشگاه</string>
+    <string name="gestures_quick_settings">تنظیمات سریع</string>
+    <string name="gestures_swipe_down_left">تند کشیدن به پایین، نیمهٔ چپ</string>
+    <string name="gestures_swipe_down_right">تند کشیدن به پایین، نیمهٔ راست</string>
+    <string name="gestures_same">مثل تند کشیدن به پایین</string>
+    <string name="gestures_app">یک برنامه…</string>
 </resources>

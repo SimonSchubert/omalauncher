@@ -167,4 +167,9 @@
     <string name="style_icons_smooth">hladké</string>
     <string name="style_icons_pixel">pixelové</string>
     <string name="style_wallpaper_store">další v obchodě</string>
+    <string name="gestures_quick_settings">rychlé nastavení</string>
+    <string name="gestures_swipe_down_left">přejetí dolů, levá půlka</string>
+    <string name="gestures_swipe_down_right">přejetí dolů, pravá půlka</string>
+    <string name="gestures_same">stejně jako přejetí dolů</string>
+    <string name="gestures_app">aplikace…</string>
 </resources>

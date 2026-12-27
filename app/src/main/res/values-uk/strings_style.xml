@@ -176,4 +176,9 @@
     <string name="style_icons_smooth">гладкі</string>
     <string name="style_icons_pixel">піксельні</string>
     <string name="style_wallpaper_store">більше в магазині</string>
+    <string name="gestures_quick_settings">швидкі налаштування</string>
+    <string name="gestures_swipe_down_left">свайп униз, ліва половина</string>
+    <string name="gestures_swipe_down_right">свайп униз, права половина</string>
+    <string name="gestures_same">як свайп униз</string>
+    <string name="gestures_app">додаток…</string>
 </resources>

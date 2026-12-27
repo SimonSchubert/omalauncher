@@ -2,7 +2,7 @@ panel "app drawer" {
   // The app drawer: swiping up on home opens it, above the prompt bar. It's a panel like any other, so it's yours to
   // change: ask your agent to edit it, or pick another panel in settings › gestures. .stock-drawer.owl next to it is
   // this file as the launcher ships it, kept up to date: compare the two to see what changed in a newer launcher.
-  meta { description: "The launcher's app drawer, written in owl: your apps by kind, search as you type in the prompt bar, and each app's long-press menu"; version: "1.12"; license: "MIT"; category: "system"; owl: 34 }
+  meta { description: "The launcher's app drawer, written in owl: your apps by kind, search as you type in the prompt bar, and each app's long-press menu"; version: "1.13"; license: "MIT"; category: "system"; owl: 34 }
   // The launcher's gear, as its settings buttons draw it; currentColor takes the accent.
   asset gear = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNMTkuMTQsMTIuOTRjMC4wNCwtMC4zIDAuMDYsLTAuNjEgMC4wNiwtMC45NGMwLC0wLjMyIC0wLjAyLC0wLjY0IC0wLjA3LC0wLjk0bDIuMDMsLTEuNThjMC4xOCwtMC4xNCAwLjIzLC0wLjQxIDAuMTIsLTAuNjFsLTEuOTIsLTMuMzJjLTAuMTIsLTAuMjIgLTAuMzcsLTAuMjkgLTAuNTksLTAuMjJsLTIuMzksMC45NmMtMC41LC0wLjM4IC0xLjAzLC0wLjcgLTEuNjIsLTAuOTRMMTQuNCwyLjgxYy0wLjA0LC0wLjI0IC0wLjI0LC0wLjQxIC0wLjQ4LC0wLjQxaC0zLjg0Yy0wLjI0LDAgLTAuNDMsMC4xNyAtMC40NywwLjQxTDkuMjUsNS4zNUM4LjY2LDUuNTkgOC4xMiw1LjkyIDcuNjMsNi4yOUw1LjI0LDUuMzNjLTAuMjIsLTAuMDggLTAuNDcsMCAtMC41OSwwLjIyTDIuNzQsOC44N0MyLjYyLDkuMDggMi42Niw5LjM0IDIuODYsOS40OGwyLjAzLDEuNThDNC44NCwxMS4zNiA0LjgsMTEuNjkgNC44LDEyczAuMDIsMC42NCAwLjA3LDAuOTRsLTIuMDMsMS41OGMtMC4xOCwwLjE0IC0wLjIzLDAuNDEgLTAuMTIsMC42MWwxLjkyLDMuMzJjMC4xMiwwLjIyIDAuMzcsMC4yOSAwLjU5LDAuMjJsMi4zOSwtMC45NmMwLjUsMC4zOCAxLjAzLDAuNyAxLjYyLDAuOTRsMC4zNiwyLjU0YzAuMDUsMC4yNCAwLjI0LDAuNDEgMC40OCwwLjQxaDMuODRjMC4yNCwwIDAuNDQsLTAuMTcgMC40NywtMC40MWwwLjM2LC0yLjU0YzAuNTksLTAuMjQgMS4xMywtMC41NiAxLjYyLC0wLjk0bDIuMzksMC45NmMwLjIyLDAuMDggMC40NywwIDAuNTksLTAuMjJsMS45MiwtMy4zMmMwLjEyLC0wLjIyIDAuMDcsLTAuNDcgLTAuMTIsLTAuNjFMMTkuMTQsMTIuOTR6TTEyLDE1LjZjLTEuOTgsMCAtMy42LC0xLjYyIC0zLjYsLTMuNnMxLjYyLC0zLjYgMy42LC0zLjZzMy42LDEuNjIgMy42LDMuNlMxMy45OCwxNS42IDEyLDE1LjZ6Ii8+PC9zdmc+"
   // A shopping bag with a sparkle cut out of it, the app store tile's icon; currentColor takes the tint.
@@ -242,6 +242,30 @@ panel "app drawer" {
       settings: "nastavenia"; turnOn: "zapnúť"; pause: "pozastaviť"; installing: "inštaluje sa…"; installLinux: "nainštalovať linux"
       open: "otvoriť"; ask: "opýtať sa"; askInstallLinux: "opýtať sa agenta · nainštalovať linux"; askInstallAgent: "opýtať sa agenta · nainštalovať ho"
       askAgent: (bin, text) => "opýtať sa ${bin}: ${text}"
+    }
+    ca {
+      personal: "personal"; work: "feina"; apps: "aplicacions"; linux: "linux"; shortcuts: "dreceres"; android: "android"
+      workApps: "aplicacions de feina"; workPaused: "aplicacions de feina en pausa"; linuxApps: "aplicacions de linux"; appStore: "botiga"
+      pin: "afegeix a l'inici"; widgets: "ginys"; info: "informació de l'aplicació"; uninstall: "desinstal·la"; remove: "treu"; edit: "edita"; voice: "edita per veu"; share: "comparteix"
+      settings: "configuració"; turnOn: "activa"; pause: "pausa"; installing: "instal·lant…"; installLinux: "instal·la linux"
+      open: "obre"; ask: "pregunta"; askInstallLinux: "pregunta a un agent · instal·la linux"; askInstallAgent: "pregunta a un agent · instal·la'n un"
+      askAgent: (bin, text) => "pregunta a ${bin}: ${text}"
+    }
+    hr {
+      personal: "osobno"; work: "posao"; apps: "aplikacije"; linux: "linux"; shortcuts: "prečaci"; android: "android"
+      workApps: "poslovne aplikacije"; workPaused: "poslovne aplikacije su pauzirane"; linuxApps: "linux aplikacije"; appStore: "trgovina"
+      pin: "dodaj na početni"; widgets: "widgeti"; info: "o aplikaciji"; uninstall: "deinstaliraj"; remove: "ukloni"; edit: "uredi"; voice: "uredi glasom"; share: "podijeli"
+      settings: "postavke"; turnOn: "uključi"; pause: "pauziraj"; installing: "instaliranje…"; installLinux: "instaliraj linux"
+      open: "otvori"; ask: "pitaj"; askInstallLinux: "pitaj agenta · instaliraj linux"; askInstallAgent: "pitaj agenta · instaliraj ga"
+      askAgent: (bin, text) => "pitaj ${bin}: ${text}"
+    }
+    bg {
+      personal: "лични"; work: "служебни"; apps: "приложения"; linux: "linux"; shortcuts: "преки пътища"; android: "android"
+      workApps: "служебни приложения"; workPaused: "служебните приложения са на пауза"; linuxApps: "приложения на linux"; appStore: "магазин"
+      pin: "към началния екран"; widgets: "джаджи"; info: "за приложението"; uninstall: "деинсталиране"; remove: "премахване"; edit: "редактиране"; voice: "редактиране с глас"; share: "споделяне"
+      settings: "настройки"; turnOn: "включване"; pause: "пауза"; installing: "инсталиране…"; installLinux: "инсталиране на linux"
+      open: "отваряне"; ask: "питане"; askInstallLinux: "питане на агент · инсталиране на linux"; askInstallAgent: "питане на агент · инсталиране на агент"
+      askAgent: (bin, text) => "питане на ${bin}: ${text}"
     }
   }
   source d = android.drawer

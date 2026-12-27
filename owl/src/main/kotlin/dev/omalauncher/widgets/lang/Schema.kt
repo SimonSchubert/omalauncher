@@ -147,7 +147,8 @@ internal val SINCE =
         mapOf(STORE_ACTION to 32, WALLPAPER_FILE to 32) +
         listOf("android.acceleration", "android.environment", "android.compass", "android.steps", "steps", "android.motion.spin").associateWith { 33 } +
         mapOf("pixelIcons" to 34) +
-        mapOf(PANEL_BAR to 35, "appAction(\"widgets\")" to 35)
+        mapOf(PANEL_BAR to 35) +
+        listOf("launcher(\"notifications\")", "launcher(\"quick-settings\")", "appAction(\"widgets\")").associateWith { 36 }
 
 const val STORE_APP = "launcher:store"
 

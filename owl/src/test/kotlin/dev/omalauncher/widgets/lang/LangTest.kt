@@ -1302,10 +1302,10 @@ class LangTest {
         assertTrue(compileError(pin.replace("owl: 32", "owl: 31")).contains("owl 32"))
     }
 
-    @Test fun appWidgetPickerActionNeedsOwl35() {
-        val picker = "widget {\n meta { owl: 35 }\n Text { text: 1; onTap: appAction(\"widgets\", \"a:app\") } }"
+    @Test fun appWidgetPickerActionNeedsOwl36() {
+        val picker = "widget {\n meta { owl: 36 }\n Text { text: 1; onTap: appAction(\"widgets\", \"a:app\") } }"
         Compiler.compile(picker)
-        assertTrue(compileError(picker.replace("owl: 35", "owl: 34")).contains("owl 35"))
+        assertTrue(compileError(picker.replace("owl: 36", "owl: 35")).contains("owl 36"))
     }
 
     @Test fun lockingTheScreenNeedsOwl30() {
@@ -1313,6 +1313,14 @@ class LangTest {
         Compiler.compile(lock)
         assertTrue(compileError(lock.replace("owl: 30", "owl: 29")).contains("owl 30"))
         Compiler.compile("widget {\n meta { owl: 15 }\n Text { text: 1; onTap: launcher(\"page:2\") } }")
+    }
+
+    @Test fun openingAndroidsShadeNeedsOwl36() {
+        for (shade in listOf("notifications", "quick-settings")) {
+            val widget = "widget {\n meta { owl: 36 }\n Text { text: 1; onTap: launcher(\"$shade\") } }"
+            Compiler.compile(widget)
+            assertTrue(compileError(widget.replace("owl: 36", "owl: 35")).contains("owl 36"))
+        }
     }
 
     @Test fun chunkMakesRows() {

@@ -134,11 +134,33 @@ fun FilesScreen(
         selected.clear()
     }
 
+    var naming by remember { mutableStateOf(false) }
+
     fun operate(block: () -> Unit) {
         scope.launch {
             val error = withContext(Dispatchers.IO) { runCatching(block).exceptionOrNull() }
             if (error != null) toast(error.message ?: resources.getString(R.string.files_failed))
             selected.clear()
+            reload++
+        }
+    }
+
+    fun <T> nameIt(
+        block: () -> T,
+        done: (T) -> Unit = {},
+    ) {
+        if (naming) return
+        naming = true
+        val asked = dialog
+        scope.launch {
+            val result = withContext(Dispatchers.IO) { runCatching(block) }
+            naming = false
+            result.onFailure { toast(it.message ?: resources.getString(R.string.files_failed)) }
+            result.onSuccess {
+                if (dialog === asked) dialog = null
+                selected.clear()
+                done(it)
+            }
             reload++
         }
     }
@@ -362,23 +384,15 @@ fun FilesScreen(
         null -> {}
         FileDialog.NewFile ->
             TextDialog(stringResource(R.string.files_new_file), "", stringResource(R.string.files_create), onDismiss = { dialog = null }) { name ->
-                dialog = null
-                scope.launch {
-                    val created = withContext(Dispatchers.IO) { runCatching { fs.createFile(path, name) } }
-                    created.exceptionOrNull()?.let { toast(it.message ?: resources.getString(R.string.files_failed)) }
-                    reload++
-                    created.getOrNull()?.takeIf { !fs.isPhone(it) }?.let { runtime.edit(it) }
-                }
+                nameIt({ fs.createFile(path, name) }) { made -> if (!fs.isPhone(made)) runtime.edit(made) }
             }
         FileDialog.NewFolder ->
             TextDialog(stringResource(R.string.files_new_folder), "", stringResource(R.string.files_create), onDismiss = { dialog = null }) { name ->
-                dialog = null
-                operate { fs.mkdir(path, name) }
+                nameIt({ fs.mkdir(path, name) })
             }
         is FileDialog.Rename ->
             TextDialog(stringResource(R.string.files_rename), d.entry.name, stringResource(R.string.files_rename), onDismiss = { dialog = null }) { name ->
-                dialog = null
-                operate { fs.rename(d.entry.path, name) }
+                nameIt({ fs.rename(d.entry.path, name) })
             }
         is FileDialog.Delete -> {
             val title =

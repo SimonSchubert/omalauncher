@@ -172,4 +172,9 @@
     <string name="style_icons_smooth">pürüzsüz</string>
     <string name="style_icons_pixel">piksel</string>
     <string name="style_wallpaper_store">mağazada daha fazlası</string>
+    <string name="gestures_quick_settings">hızlı ayarlar</string>
+    <string name="gestures_swipe_down_left">aşağı kaydır, sol yarı</string>
+    <string name="gestures_swipe_down_right">aşağı kaydır, sağ yarı</string>
+    <string name="gestures_same">aşağı kaydır ile aynı</string>
+    <string name="gestures_app">bir uygulama…</string>
 </resources>

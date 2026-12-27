@@ -201,4 +201,5 @@
     <string name="store_install_all">installer alle %1$d</string>
     <string name="store_panel_will_open">åbnes med %1$s</string>
     <string name="store_wallpaper_needs_android_13">vises måske som én ensfarvet flade her: baggrunde, der tegnes med en shader, kræver Android 13</string>
+    <string name="store_chip_themes">temaer</string>
 </resources>

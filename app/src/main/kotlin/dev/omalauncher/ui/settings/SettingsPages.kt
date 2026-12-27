@@ -1,7 +1,6 @@
 package dev.omalauncher.ui.settings
 
 import dev.omalauncher.SettingsPage
-import dev.omalauncher.widgets.lang.OwlKind
 import dev.omalauncher.widgets.checkSecretsCommand
 import dev.omalauncher.widgets.publishWidgetCommand
 import dev.omalauncher.widgets.WidgetSpec
@@ -27,6 +26,7 @@ import dev.omalauncher.ui.home.GesturesScreen
 import dev.omalauncher.ui.home.PagesScreen
 import dev.omalauncher.ui.store.ShareWidgetScreen
 import dev.omalauncher.ui.store.StoreScreen
+import dev.omalauncher.ui.store.StoreTab
 
 fun SnapshotStateList<SettingsPage>.push(page: SettingsPage) {
     val at = indexOf(page)
@@ -101,7 +101,7 @@ private fun SettingsPage(
             PagesScreen(runtime, onDismiss = close, onAgent = ::agent, onShare = { sharing = it })
             sharing?.let { spec -> ShareOwl(runtime, spec, ::agent) { sharing = null } }
         }
-        SettingsPage.Themes -> ThemeCatalogScreen(runtime.themes, onDismiss = close)
+        SettingsPage.Themes -> Store(runtime, homePage, close, StoreTab.Themes)
         SettingsPage.Agents ->
             if (!linuxInstalled) {
                 LinuxScreen(runtime, onDismiss = close)
@@ -115,11 +115,11 @@ private fun SettingsPage(
                     },
                 )
             }
-        SettingsPage.Store -> StoreScreen(runtime.widgets, runtime.agents.installed, homePage, runtime.themes.picked, onDismiss = close, onOpenApp = runtime::openOwlApp, gestures = runtime.gestures, themes = runtime.themes)
-        SettingsPage.FaceStore -> StoreScreen(runtime.widgets, runtime.agents.installed, homePage, runtime.themes.picked, onDismiss = close, initialKind = OwlKind.Face, onOpenApp = runtime::openOwlApp, gestures = runtime.gestures, themes = runtime.themes)
-        SettingsPage.AppStore -> StoreScreen(runtime.widgets, runtime.agents.installed, homePage, runtime.themes.picked, onDismiss = close, initialKind = OwlKind.App, onOpenApp = runtime::openOwlApp, gestures = runtime.gestures, themes = runtime.themes)
-        SettingsPage.PanelStore -> StoreScreen(runtime.widgets, runtime.agents.installed, homePage, runtime.themes.picked, onDismiss = close, initialKind = OwlKind.Panel, onOpenApp = runtime::openOwlApp, gestures = runtime.gestures, themes = runtime.themes)
-        SettingsPage.WallpaperStore -> StoreScreen(runtime.widgets, runtime.agents.installed, homePage, runtime.themes.picked, onDismiss = close, initialKind = OwlKind.Wallpaper, onOpenApp = runtime::openOwlApp, gestures = runtime.gestures, themes = runtime.themes)
+        SettingsPage.Store -> Store(runtime, homePage, close)
+        SettingsPage.FaceStore -> Store(runtime, homePage, close, fullScreen = true)
+        SettingsPage.AppStore -> Store(runtime, homePage, close, StoreTab.Apps)
+        SettingsPage.PanelStore -> Store(runtime, homePage, close, StoreTab.Panels)
+        SettingsPage.WallpaperStore -> Store(runtime, homePage, close, StoreTab.Wallpapers)
         SettingsPage.Packages -> PackagesScreen(runtime, onDismiss = close)
         SettingsPage.Linux -> LinuxScreen(runtime, onDismiss = close)
         SettingsPage.Licenses -> LicensesScreen(COMPONENTS, onDismiss = close)
@@ -134,6 +134,25 @@ private fun SettingsPage(
         SettingsPage.HallOfFame -> HallOfFameScreen(runtime.hallOfFame, onDismiss = close)
     }
 }
+
+@Composable
+private fun Store(
+    runtime: Runtime,
+    homePage: Int,
+    onDismiss: () -> Unit,
+    tab: StoreTab = StoreTab.Widgets,
+    fullScreen: Boolean = false,
+) = StoreScreen(
+    runtime.widgets,
+    runtime.agents.installed,
+    homePage,
+    runtime.themes,
+    runtime.gestures,
+    onDismiss = onDismiss,
+    onOpenApp = runtime::openOwlApp,
+    initialTab = tab,
+    fullScreen = fullScreen,
+)
 
 @Composable
 private fun ShareOwl(

@@ -163,4 +163,9 @@
     <string name="style_icons_smooth">ομαλά</string>
     <string name="style_icons_pixel">pixel</string>
     <string name="style_wallpaper_store">περισσότερες στο κατάστημα</string>
+    <string name="gestures_quick_settings">γρήγορες ρυθμίσεις</string>
+    <string name="gestures_swipe_down_left">σύρσιμο προς τα κάτω, αριστερό μισό</string>
+    <string name="gestures_swipe_down_right">σύρσιμο προς τα κάτω, δεξί μισό</string>
+    <string name="gestures_same">όπως το σύρσιμο προς τα κάτω</string>
+    <string name="gestures_app">μια εφαρμογή…</string>
 </resources>

@@ -942,6 +942,103 @@ widget "today" {
         "Last Quarter": "posledná štvrť", "Waning Crescent": "ubúdajúci kosáčik"
       }, phase, lower(phase)) + " · osvetlené ${lit} %"
     }
+    ca {
+      title: "temps"; loading: "temps…"; offline: "temps sense connexió"; city: "ciutat · buit = auto"; here: "usa la meva ubicació"; source: "font"
+      feels: "sensació"; humidity: "humitat"; rainToday: "pluja avui"; uv: "índex uv"; pressure: "pressió"
+      visibility: "visibilitat"; next24: "properes 24 hores"; now: "ara"; days: "3 dies"; today: "avui"
+      sunrise: "sortida del sol"; sunset: "posta de sol"; moon: "lluna"; kmh: "km/h"; yr: "obre yr.no ↗"
+      monthYear: "LLLL yyyy"
+      sky: (code, desc) => get({
+        "113": "serè", "116": "parcialment ennuvolat", "119": "ennuvolat", "122": "cobert", "143": "boirina",
+        "176": "pluja dispersa", "179": "neu dispersa", "182": "aiguaneu dispersa", "185": "plugim glaçat dispers",
+        "200": "tempestes disperses", "227": "torb", "230": "torb intens", "248": "boira", "260": "boira gebradora",
+        "263": "plugim feble dispers", "266": "plugim feble", "281": "plugim glaçat", "284": "plugim glaçat intens",
+        "293": "pluja feble dispersa", "296": "pluja feble", "299": "pluja moderada a estones", "302": "pluja moderada",
+        "305": "pluja forta a estones", "308": "pluja forta", "311": "pluja glaçada feble", "314": "pluja glaçada forta",
+        "317": "aiguaneu feble", "320": "aiguaneu forta", "323": "nevada feble dispersa", "326": "nevada feble",
+        "329": "nevada moderada dispersa", "332": "nevada moderada", "335": "nevada forta dispersa", "338": "nevada forta",
+        "350": "calabruix fi", "353": "ruixats febles", "356": "ruixats forts", "359": "xàfecs torrencials",
+        "362": "ruixats febles d'aiguaneu", "365": "ruixats forts d'aiguaneu", "368": "ruixats febles de neu",
+        "371": "ruixats forts de neu", "374": "ruixats febles de calabruix", "377": "ruixats forts de calabruix",
+        "386": "pluja feble amb trons", "389": "pluja forta amb trons", "392": "neu feble amb trons",
+        "395": "neu forta amb trons"
+      }, code, lower(trim(desc)))
+      wind: dir => "vent " + get({
+        "N": "del nord", "NNE": "del nord", "NE": "del nord-est", "ENE": "de l'est", "E": "de l'est", "ESE": "de l'est",
+        "SE": "del sud-est", "SSE": "del sud", "S": "del sud", "SSW": "del sud", "SW": "del sud-oest", "WSW": "de l'oest",
+        "W": "de l'oest", "WNW": "de l'oest", "NW": "del nord-oest", "NNW": "del nord"
+      }, dir, lower(dir))
+      uvLevel: uv => uv >= 8 ? "molt alt" : uv >= 6 ? "alt" : uv >= 3 ? "moderat" : "baix"
+      phase: (phase, lit) => get({
+        "New Moon": "lluna nova", "Waxing Crescent": "lluna creixent", "First Quarter": "quart creixent",
+        "Waxing Gibbous": "gibosa creixent", "Full Moon": "lluna plena", "Waning Gibbous": "gibosa minvant",
+        "Last Quarter": "quart minvant", "Waning Crescent": "lluna minvant"
+      }, phase, lower(phase)) + " · ${lit}% il·luminada"
+    }
+    hr {
+      title: "vrijeme"; loading: "vrijeme…"; offline: "vrijeme nedostupno"; city: "grad · prazno = auto"; here: "koristi moju lokaciju"; source: "izvor"
+      feels: "osjet"; humidity: "vlažnost"; rainToday: "kiša danas"; uv: "uv indeks"; pressure: "tlak"
+      visibility: "vidljivost"; next24: "sljedeća 24 sata"; now: "sada"; days: "3 dana"; today: "danas"
+      sunrise: "izlazak"; sunset: "zalazak"; moon: "mjesec"; kmh: "km/h"; yr: "otvori yr.no ↗"
+      monthYear: "LLLL yyyy"
+      sky: (code, desc) => get({
+        "113": "vedro", "116": "djelomično oblačno", "119": "oblačno", "122": "potpuno oblačno", "143": "sumaglica",
+        "176": "mjestimice kiša", "179": "mjestimice snijeg", "182": "mjestimice susnježica", "185": "mjestimice ledena rosulja",
+        "200": "mjestimice grmljavina", "227": "vijavica", "230": "mećava", "248": "magla", "260": "ledena magla",
+        "263": "mjestimice slaba rosulja", "266": "slaba rosulja", "281": "ledena rosulja", "284": "jaka ledena rosulja",
+        "293": "mjestimice slaba kiša", "296": "slaba kiša", "299": "povremeno umjerena kiša", "302": "umjerena kiša",
+        "305": "povremeno jaka kiša", "308": "jaka kiša", "311": "slaba ledena kiša", "314": "jaka ledena kiša",
+        "317": "slaba susnježica", "320": "jaka susnježica", "323": "mjestimice slab snijeg", "326": "slab snijeg",
+        "329": "mjestimice umjeren snijeg", "332": "umjeren snijeg", "335": "mjestimice jak snijeg", "338": "jak snijeg",
+        "350": "ledena zrna", "353": "slabi pljuskovi", "356": "jaki pljuskovi", "359": "prolom oblaka",
+        "362": "slabi pljuskovi susnježice", "365": "jaki pljuskovi susnježice", "368": "slabi snježni pljuskovi",
+        "371": "jaki snježni pljuskovi", "374": "slabi pljuskovi ledenih zrna", "377": "jaki pljuskovi ledenih zrna",
+        "386": "slaba kiša s grmljavinom", "389": "jaka kiša s grmljavinom", "392": "slab snijeg s grmljavinom",
+        "395": "jak snijeg s grmljavinom"
+      }, code, lower(trim(desc)))
+      wind: dir => "vjetar " + get({
+        "N": "S", "NNE": "SSI", "NE": "SI", "ENE": "ISI", "E": "I", "ESE": "IJI", "SE": "JI", "SSE": "JJI",
+        "S": "J", "SSW": "JJZ", "SW": "JZ", "WSW": "ZJZ", "W": "Z", "WNW": "ZSZ", "NW": "SZ", "NNW": "SSZ"
+      }, dir, dir)
+      uvLevel: uv => uv >= 8 ? "vrlo visok" : uv >= 6 ? "visok" : uv >= 3 ? "umjeren" : "nizak"
+      phase: (phase, lit) => get({
+        "New Moon": "mladi mjesec", "Waxing Crescent": "rastući srp", "First Quarter": "prva četvrt",
+        "Waxing Gibbous": "rastući mjesec", "Full Moon": "puni mjesec", "Waning Gibbous": "padajući mjesec",
+        "Last Quarter": "posljednja četvrt", "Waning Crescent": "padajući srp"
+      }, phase, lower(phase)) + " · osvijetljeno ${lit} %"
+    }
+    bg {
+      title: "времето"; loading: "времето…"; offline: "времето не е достъпно"; city: "град · празно = авто"; here: "моето местоположение"; source: "източник"
+      feels: "усеща се"; humidity: "влажност"; rainToday: "дъжд днес"; uv: "uv индекс"; pressure: "налягане"
+      visibility: "видимост"; next24: "следващите 24 часа"; now: "сега"; days: "3 дни"; today: "днес"
+      sunrise: "изгрев"; sunset: "залез"; moon: "луна"; kmh: "км/ч"; yr: "отваряне на yr.no ↗"
+      monthYear: "LLLL yyyy"
+      sky: (code, desc) => get({
+        "113": "ясно", "116": "разкъсана облачност", "119": "облачно", "122": "мрачно", "143": "лека мъгла",
+        "176": "на места дъжд", "179": "на места сняг", "182": "на места суграшица", "185": "на места леден ръмеж",
+        "200": "на места гръмотевици", "227": "навяване на сняг", "230": "виелица", "248": "мъгла", "260": "ледена мъгла",
+        "263": "на места слаб ръмеж", "266": "слаб ръмеж", "281": "леден ръмеж", "284": "силен леден ръмеж",
+        "293": "на места слаб дъжд", "296": "слаб дъжд", "299": "на моменти умерен дъжд", "302": "умерен дъжд",
+        "305": "на моменти силен дъжд", "308": "силен дъжд", "311": "слаб леден дъжд", "314": "силен леден дъжд",
+        "317": "слаба суграшица", "320": "силна суграшица", "323": "на места слаб сняг", "326": "слаб сняг",
+        "329": "на места умерен сняг", "332": "умерен сняг", "335": "на места силен сняг", "338": "силен сняг",
+        "350": "ледени зърна", "353": "слаб преваляващ дъжд", "356": "силен преваляващ дъжд", "359": "проливен дъжд",
+        "362": "слаба преваляваща суграшица", "365": "силна преваляваща суграшица", "368": "слаб преваляващ сняг",
+        "371": "силен преваляващ сняг", "374": "слаби превалявания от ледени зърна", "377": "силни превалявания от ледени зърна",
+        "386": "слаб дъжд с гръмотевици", "389": "силен дъжд с гръмотевици", "392": "слаб сняг с гръмотевици",
+        "395": "силен сняг с гръмотевици"
+      }, code, lower(trim(desc)))
+      wind: dir => "вятър " + get({
+        "N": "С", "NNE": "ССИ", "NE": "СИ", "ENE": "ИСИ", "E": "И", "ESE": "ИЮИ", "SE": "ЮИ", "SSE": "ЮЮИ",
+        "S": "Ю", "SSW": "ЮЮЗ", "SW": "ЮЗ", "WSW": "ЗЮЗ", "W": "З", "WNW": "ЗСЗ", "NW": "СЗ", "NNW": "ССЗ"
+      }, dir, dir)
+      uvLevel: uv => uv >= 8 ? "много висок" : uv >= 6 ? "висок" : uv >= 3 ? "умерен" : "нисък"
+      phase: (phase, lit) => get({
+        "New Moon": "новолуние", "Waxing Crescent": "нарастващ сърп", "First Quarter": "първа четвърт",
+        "Waxing Gibbous": "нарастваща луна", "Full Moon": "пълнолуние", "Waning Gibbous": "намаляваща луна",
+        "Last Quarter": "последна четвърт", "Waning Crescent": "намаляващ сърп"
+      }, phase, lower(phase)) + " · осветена ${lit}%"
+    }
   }
 
   source now = clock every 1m

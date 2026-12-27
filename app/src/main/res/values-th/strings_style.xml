@@ -161,4 +161,9 @@
     <string name="style_icons_smooth">เรียบ</string>
     <string name="style_icons_pixel">พิกเซล</string>
     <string name="style_wallpaper_store">เพิ่มเติมในร้าน</string>
+    <string name="gestures_quick_settings">การตั้งค่าด่วน</string>
+    <string name="gestures_swipe_down_left">ปัดลง ครึ่งซ้าย</string>
+    <string name="gestures_swipe_down_right">ปัดลง ครึ่งขวา</string>
+    <string name="gestures_same">เหมือนปัดลง</string>
+    <string name="gestures_app">แอป…</string>
 </resources>

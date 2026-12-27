@@ -33,6 +33,8 @@ wrong form of address. Whether a sentence reads well is up to you.
 |---|---|---|
 | ar | Arabic | neutral: verbal nouns for actions, masculine singular where a command is needed |
 | b+zh+Hant | Traditional Chinese | 你, Taiwanese terms |
+| bg | Bulgarian | formal: вие, lower case, nouns for actions on labels (инсталиране, премахване); Voice is "Глас", the launcher "лаунчер", the app drawer "списък с приложения" |
+| ca | Catalan | informal: tu, commands on labels (instal·la, treu); Voice is "Veu", "widget" and "launcher" stay as they are |
 | cs | Czech | formal: vy, lower case |
 | da | Danish | informal: du |
 | de | German | informal: du, all lower case wherever the English is |
@@ -41,6 +43,7 @@ wrong form of address. Whether a sentence reads well is up to you.
 | fa | Persian | polite: شما |
 | fi | Finnish | informal: sinä, mostly through verb endings; Voice is "Puhe", the launcher "käynnistin" |
 | fr | French | informal: tu |
+| hr | Croatian | formal: vi, lower case; buttons are short singular imperatives (dopusti, ukloni), as in Android; the launcher is "pokretač", "widget" is declined (widgeti, widgeta) |
 | hu | Hungarian | informal: te |
 | in | Indonesian | informal: kamu |
 | it | Italian | informal: tu |

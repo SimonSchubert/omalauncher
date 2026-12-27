@@ -43,6 +43,8 @@ class LauncherState {
 
     var shared by mutableStateOf<String?>(null)
 
+    var namingFolder by mutableStateOf(false)
+
     var homeMenuOpen by mutableStateOf(false)
 
     val homeCovered: Boolean

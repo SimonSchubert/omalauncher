@@ -163,6 +163,21 @@ widget "owl" {
       music: "hudba"; minutes: n => "${n} min"; hours: n => "${n} h"
       day: d => "deň ${d}"; tiredShort: b => "unavená · ${b} %"; tired: b => "unavená · batéria ${b} %"; fed: t => "kŕmená pred ${t}"
     }
+    ca {
+      eggShort: "toca i naixerà"; egg: "un ou · toca perquè neixi"; hungryShort: "dona-li menjar"; hungry: "té gana · toca per donar-li menjar"
+      music: "música"; minutes: n => "${n} min"; hours: n => "${n} h"
+      day: d => "dia ${d}"; tiredShort: b => "té son · ${b}%"; tired: b => "té son · bateria ${b}%"; fed: t => "ha menjat fa ${t}"
+    }
+    hr {
+      eggShort: "dodirnite jaje"; egg: "jaje · dodirnite ga"; hungryShort: "nahranite je"; hungry: "gladna · dodirnite je"
+      music: "glazba"; minutes: n => "${n} min"; hours: n => "${n} h"
+      day: d => "dan ${d}"; tiredShort: b => "umorna · ${b} %"; tired: b => "umorna · baterija ${b} %"; fed: t => "jela prije ${t}"
+    }
+    bg {
+      eggShort: "докоснете яйцето"; egg: "яйце · докоснете го"; hungryShort: "нахранете я"; hungry: "гладна · докоснете я"
+      music: "музика"; minutes: n => "${n} мин"; hours: n => "${n} ч"
+      day: d => "ден ${d}"; tiredShort: b => "уморена · ${b}%"; tired: b => "уморена · батерия ${b}%"; fed: t => "хранена преди ${t}"
+    }
   }
 
   source now = clock every 1s

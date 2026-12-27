@@ -280,18 +280,22 @@ class Style(
                 "drawer.owl",
                 "The app drawer, which swiping up opens: a panel's file name in ~/.config/omalauncher/widgets, by default drawer.owl; \"none\" leaves only tapping the bar to open drawer.owl. One that's gone or doesn't compile falls back to drawer.owl, then to .stock-drawer.owl, the drawer as it ships.",
             )
-        val SWIPE_DOWN =
+        private const val GESTURE_ACTIONS =
+            "\"none\" nothing, a panel's file name in ~/.config/omalauncher/widgets (\"my-panel.owl\") that panel, \"notifications\" or \"quick-settings\" Android's own, \"lock\" locks the screen (the launcher from GitHub and F-Droid, once its accessibility service is on in settings › gestures), and an app's key, as widgets get it from android.drawer (\"a:com.android.settings/.Settings\"), opens the app; a panel or app that's gone, or a panel that doesn't compile, does nothing."
+        val SWIPE_DOWN = Setting.Text("gestures.swipe-down", "none", "What swiping down on home opens: $GESTURE_ACTIONS")
+        val SWIPE_DOWN_LEFT =
             Setting.Text(
-                "gestures.swipe-down",
-                "none",
-                "What swiping down on home opens: \"none\" nothing, or a panel's file name in ~/.config/omalauncher/widgets (\"my-panel.owl\"); one that's gone or doesn't compile opens nothing.",
+                "gestures.swipe-down-left",
+                "same",
+                "What a swipe down that starts on the left half of the screen opens instead: \"same\" what swipe-down does, or anything swipe-down takes.",
             )
-        val DOUBLE_TAP =
+        val SWIPE_DOWN_RIGHT =
             Setting.Text(
-                "gestures.double-tap",
-                "none",
-                "What a double tap on home does where no tile or face takes the taps: \"none\" nothing, \"lock\" locks the screen (the launcher from GitHub and F-Droid, once its accessibility service is on in settings › gestures), or a panel's file name in ~/.config/omalauncher/widgets (\"my-panel.owl\") opens it; one that's gone or doesn't compile does nothing.",
+                "gestures.swipe-down-right",
+                "same",
+                "What a swipe down that starts on the right half of the screen opens instead: \"same\" what swipe-down does, or anything swipe-down takes.",
             )
+        val DOUBLE_TAP = Setting.Text("gestures.double-tap", "none", "What a double tap on home does where no tile or face takes the taps: $GESTURE_ACTIONS")
     }
 
     @Immutable
@@ -328,7 +332,7 @@ object StyleFile {
         with(Style) {
             listOf(THEME, BACKGROUND, WALLPAPER, LOCK_WALLPAPER, FONT, APP_TILES, RECENT_APPS, APP_ANIMATION, EMPTY_PAGE_LEFT, EMPTY_PAGE_RIGHT, PARALLAX, PAGE_TURN, HOME_PAGE, COLUMNS, FORCE_SINGLE_PAGE, COVER_SCREEN, UNFOLDED_LAYOUT, UNFOLDED_COLUMNS, GAPS_IN, GAPS_OUT, TILE_OPACITY, TILE_FROST, TILE_BORDER_WIDTH, TILE_BORDER, TILE_BORDER_FOCUSED) +
                 listOf(SCREEN_GAPS_OUT, SCREEN_BORDER_WIDTH, SCREEN_WRAP, KEYBAR_GAPS_OUT, KEYBAR_BORDER_WIDTH, MONOCHROME_ICONS, ICON_PACK, ICON_STYLE, CORNER_SCALE) +
-                listOf(STATUS_BAR_SHOWN) + STATUS_BAR.all + NAVIGATION_BAR.all + listOf(TERMINAL_BUILT_IN, TERMINAL_FONT, TERMINAL_TEXT, TERMINAL_SUGGESTIONS, TERMINAL_SPLASH, KEYBOARD_BUTTON, SWIPE_UP, SWIPE_DOWN, DOUBLE_TAP)
+                listOf(STATUS_BAR_SHOWN) + STATUS_BAR.all + NAVIGATION_BAR.all + listOf(TERMINAL_BUILT_IN, TERMINAL_FONT, TERMINAL_TEXT, TERMINAL_SUGGESTIONS, TERMINAL_SPLASH, KEYBOARD_BUTTON, SWIPE_UP, SWIPE_DOWN, SWIPE_DOWN_LEFT, SWIPE_DOWN_RIGHT, DOUBLE_TAP)
         }
 
     private val byKey = ALL.associateBy { it.key }
