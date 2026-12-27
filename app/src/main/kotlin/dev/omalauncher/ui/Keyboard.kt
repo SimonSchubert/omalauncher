@@ -89,6 +89,14 @@ class KeyboardBridge(
         if (event.keyCode in volumeKeys || event.keyCode == KeyEvent.KEYCODE_BACK || KeyEvent.isGamepadButton(event.keyCode)) return false
         val code = Keys.evdev(event) ?: event.scanCode.takeIf { it > 0 } ?: return false
         if (windows?.focused != true && target == null) return false
+        if (code == Keys.KEY_RIGHTALT) {
+            altGr(event)
+            return true
+        }
+        if (event.action == KeyEvent.ACTION_DOWN && !Keys.isModifier(code)) {
+            altGrAlone = false
+            if (typeAsLaidOut(event, code)) return true
+        }
         if (!Keys.isModifier(code)) {
             holdImplied(event.metaState)
         } else if (event.action == KeyEvent.ACTION_DOWN) {
@@ -97,6 +105,42 @@ class KeyboardBridge(
         forward(event, code)
         if (event.action == KeyEvent.ACTION_UP) liftImplied()
         return true
+    }
+
+    private val layout = KeyboardLayout()
+    private var altGrAlone = false
+
+    private fun altGr(event: KeyEvent) {
+        if (event.action == KeyEvent.ACTION_DOWN) {
+            if (event.repeatCount == 0) altGrAlone = true
+        } else if (altGrAlone) {
+            altGrAlone = false
+            key(Keys.KEY_RIGHTALT, true)
+            key(Keys.KEY_RIGHTALT, false)
+        }
+    }
+
+    private fun typeAsLaidOut(
+        event: KeyEvent,
+        code: Int,
+    ): Boolean {
+        if (event.keyCode in numpadKeys || isShortcut(event) || latched()) {
+            layout.reset()
+            return false
+        }
+        val char = event.unicodeChar
+        if (event.repeatCount > 0 && KeyboardLayout.isAccent(char)) return true
+        when (val typed = layout.read(code, char, event.isShiftPressed)) {
+            KeyboardLayout.Typed.AsUsKey -> return false
+            KeyboardLayout.Typed.AwaitsLetter -> Unit
+            is KeyboardLayout.Typed.Text -> type(typed.text)
+        }
+        return true
+    }
+
+    private fun isShortcut(event: KeyEvent): Boolean {
+        val altGr = event.metaState and KeyEvent.META_ALT_RIGHT_ON != 0 && event.metaState and KeyEvent.META_ALT_LEFT_ON == 0
+        return event.isCtrlPressed || event.isMetaPressed || event.isAltPressed && !altGr
     }
 
     private fun forward(
@@ -241,7 +285,11 @@ class KeyboardBridge(
 
     private fun liftImplied() = implied.toList().forEach { key(it, false) }
 
-    fun releaseHeld() = down.toList().forEach { key(it, false) }
+    fun releaseHeld() {
+        altGrAlone = false
+        layout.reset()
+        down.toList().forEach { key(it, false) }
+    }
 
     private val down = mutableSetOf<Int>()
 
@@ -520,5 +568,7 @@ private val impliedModifiers =
     )
 
 private val enterKeys = setOf(KeyEvent.KEYCODE_ENTER, KeyEvent.KEYCODE_NUMPAD_ENTER)
+
+private val numpadKeys = KeyEvent.KEYCODE_NUMPAD_0..KeyEvent.KEYCODE_NUMPAD_RIGHT_PAREN
 
 private val volumeKeys = setOf(KeyEvent.KEYCODE_VOLUME_UP, KeyEvent.KEYCODE_VOLUME_DOWN, KeyEvent.KEYCODE_VOLUME_MUTE)
