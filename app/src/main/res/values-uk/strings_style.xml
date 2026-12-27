@@ -5,7 +5,7 @@
     <string name="style_home_screen">головний екран</string>
     <string name="style_widgets">віджети</string>
     <string name="style_screens">екрани</string>
-    <string name="style_keybar">панель клавіш терміналу</string>
+    <string name="style_keybar">панель клавіш термінала</string>
     <string name="style_system_bars">системні панелі</string>
     <string name="style_launcher_widgets">лаунчер і віджети</string>
     <string name="style_theme">тема</string>
@@ -36,8 +36,8 @@
     <string name="style_unfolded_pages">сторінки</string>
     <string name="style_unfolded_columns">стовпці основного екрана</string>
     <string name="style_corners">кути</string>
-    <string name="style_gaps_in">відступи всередині</string>
-    <string name="style_gaps_out">відступи зовні</string>
+    <string name="style_gaps_in">проміжки</string>
+    <string name="style_gaps_out">відступи від країв</string>
     <string name="style_border_width">товщина рамки</string>
     <string name="style_opacity">непрозорість</string>
     <string name="style_frosted_glass">матове скло</string>
@@ -52,7 +52,7 @@
     <string name="style_preview">прев\'ю</string>
     <string name="style_preview_app">додаток</string>
     <string name="style_reset">скинути</string>
-    <string name="style_differ_step">у style.toml вони різні; будь-який крок задасть усім одне значення</string>
+    <string name="style_differ_step">у style.toml вони різні; будь-яка зміна тут задасть усім одне значення</string>
     <string name="style_differ">різні</string>
     <string name="style_custom">своє: %1$s, зі style.toml</string>
     <string name="style_more_settings">більше налаштувань, як-от кольори рамок і панелей: %1$s</string>
@@ -98,13 +98,13 @@
     <string name="style_wallpaper_use">встановити як шпалери android + системні кольори</string>
     <string name="style_remove_background_title">видалити фон?</string>
 
-    <string name="style_terminal_hint">для терміналів, відкритих відтепер · інші шрифти через pacman, як-от ttf-cascadia-code</string>
+    <string name="style_terminal_hint">для терміналів, відкритих після цього · інші шрифти через pacman, як-от ttf-cascadia-code</string>
     <string name="style_keyboard_suggestions">підказки клавіатури</string>
     <string name="style_keyboard_suggestions_hint">підказки, безперервне введення і диктування; текст потрапляє в термінал по одному слову · з наступного відкриття клавіатури</string>
     <string name="style_keyboard_button">кнопка клавіатури</string>
     <string name="style_keyboard_button_hint">⌨ у кутку терміналів і додатків Linux · без неї клавіатуру відкриває дотик до рядка з курсором</string>
     <string name="style_terminal_opens_in">відкривати в</string>
-    <string name="style_terminal_built_in_hint">omaterminal: власний термінал Omalauncher, з клавіатурою телефона, як у будь-якому додатку · для терміналів, відкритих відтепер</string>
+    <string name="style_terminal_built_in_hint">omaterminal: власний термінал Omalauncher, з клавіатурою телефона, як у будь-якому додатку · для терміналів, відкритих після цього</string>
     <plurals name="style_terminal_size">
         <item quantity="one">%1$s пт · %2$d стовпець у книжковій орієнтації</item>
         <item quantity="few">%1$s пт · %2$d стовпці у книжковій орієнтації</item>
@@ -147,11 +147,11 @@
     <string name="gestures_lock_why">android дозволяє лаунчеру блокувати екран лише через службу спеціальних можливостей. служба omalauncher також дає агентам у linux користуватися екраном. увімкніть її у списку, що відкриється</string>
     <string name="gestures_hint">панелі — це owl-файли, і список додатків теж: змінюйте їх як віджети або створіть нову через агента в меню головного екрана. якщо на свайп угору нічого не призначено, натискання на рядок введення все одно відкриває список додатків</string>
     <string name="gestures_stock_drawer">стандартний список додатків</string>
-    <string name="gestures_drawer_shows">список додатків → %1$s</string>
+    <string name="gestures_drawer_shows">список додатків: %1$s</string>
     <string name="gestures_swipe_down_nothing">свайп униз нічого не відкриває</string>
     <string name="gestures_double_tap_nothing">подвійний дотик нічого не робить</string>
     <string name="gestures_until_fixed">%1$s, доки помилку не виправлено: %2$s</string>
-    <string name="gestures_keybar_until_fixed">панель клавіш терміналу буде стандартною, доки помилку не виправлено: %1$s</string>
+    <string name="gestures_keybar_until_fixed">панель клавіш термінала буде стандартною, доки помилку не виправлено: %1$s</string>
     <string name="gestures_strip_until_fixed">панель додатків буде стандартною, доки помилку не виправлено: %1$s</string>
 
     <string name="style_parallax">паралакс шпалер</string>
