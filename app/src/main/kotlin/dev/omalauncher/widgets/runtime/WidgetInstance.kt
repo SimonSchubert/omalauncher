@@ -255,6 +255,7 @@ class WidgetInstance(
     val updates = mutableIntStateOf(0)
     private val jobs = ArrayList<Job>()
     private val reported = HashSet<String>()
+    private val fileJsonErrors = mutableStateMapOf<Int, String>()
 
     private val tileSize = mutableStateOf(listOf<Double?>(null, null, null, null), structuralEqualityPolicy())
 
@@ -771,7 +772,10 @@ class WidgetInstance(
         }
     }
 
-    fun loaded() = program.globals.indices.all { program.globals[it] !is Global.Source || read(it) != Null || paused[it] == true }
+    fun loaded() =
+        program.globals.indices.all {
+            program.globals[it] !is Global.Source || read(it) != Null || paused[it] == true || it in fileJsonErrors
+        }
 
     private val paused = mutableStateMapOf<Int, Boolean>()
 
@@ -872,11 +876,33 @@ class WidgetInstance(
                             "file" ->
                                 untilPaused(active, g) {
                                     snapshotFlow { eval(g.arg!!, root, g.name) }.collectLatest { path ->
-                                        if (path != Null) {
+                                        if (path == Null) {
+                                            fileJsonErrors.remove(slot)?.let(::retract)
+                                        } else {
                                             services.fileUpdates(path.toString())
-                                                .map { text -> valueOf(g, text) }
+                                                .map { text ->
+                                                    if (!g.json) {
+                                                        Result.success<Value>(Str(text))
+                                                    } else if (text.isBlank()) {
+                                                        Result.success<Value>(Str(""))
+                                                    } else {
+                                                        runCatching { Json.parse(text) }
+                                                    }
+                                                }
                                                 .flowOn(Dispatchers.Default)
-                                                .collect { set(slot, g, it) }
+                                                .collect { result ->
+                                                    val error = result.exceptionOrNull()
+                                                    if (error != null) {
+                                                        val message = "${g.name}: ${error.message ?: "invalid JSON"}"
+                                                        val old = fileJsonErrors[slot]
+                                                        if (old != null && old != message) retract(old)
+                                                        fileJsonErrors[slot] = message
+                                                        report(message)
+                                                    } else {
+                                                        fileJsonErrors.remove(slot)?.let(::retract)
+                                                        set(slot, g, result.getOrThrow())
+                                                    }
+                                                }
                                         }
                                     }
                                 }

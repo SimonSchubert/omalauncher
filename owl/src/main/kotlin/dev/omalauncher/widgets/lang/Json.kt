@@ -70,7 +70,18 @@ object Json {
         var i = 0
         var depth = 0
 
-        fun fail(msg: String): Nothing = throw WidgetError("json: $msg at $i")
+        fun fail(msg: String): Nothing {
+            val at = i.coerceAtMost(s.length)
+            var line = 1
+            var start = 0
+            for (k in 0 until at) {
+                if (s[k] == '\n') {
+                    line++
+                    start = k + 1
+                }
+            }
+            throw WidgetError("invalid JSON at line $line:${at - start + 1}: $msg")
+        }
 
         fun skip() {
             while (i < s.length && s[i].isWhitespace()) i++

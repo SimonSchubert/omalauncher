@@ -10,7 +10,7 @@ Part of the widget docs: README.md, one folder up, comes first, and paths here a
 | `source x = stream("...")` | a long-running command; every line it prints becomes the new value. Add `json` for JSON lines. At most 4 different streams run at once |
 | `source x = http("https://...") every 10m` | an HTTP GET from Android, no curl or shell needed. Takes `json`, `timeout` and `status` like cmd (with `status`, `code` is the HTTP status and `ok` means 2xx), and optionally headers: `http(url, {Accept: "application/json"})`, and `pin:` for a server with a certificate of its own (owl 17, see Sending). A response over 1 MB fails (`the response is over 1 MB`), and the interval is 5 s or more. Prefer it over `cmd("curl ...")`. A URL can hold values, through `enc()` (see Values in URLs); it's fetched again as soon as it or the headers change (an answer that comes after they changed is dropped, so another account's data never shows), and a `null` URL pauses the source, keeping its last value: `http(tab == "news" ? "https://..." : null)` fetches only while that tab shows. A failed fetch (offline, an error status, a rate limit) is tried again after 30 s |
 | `source x = ws("wss://...")` | a WebSocket from Android (owl 17): every message the server sends becomes the new value. Takes `json`, headers and `pin:` like `http`, and `status` for `{out, open, err}`: the last message, whether it's connected, and why it last failed. Connected while its page shows, again when its URL changes, and again after it drops; a `null` URL keeps it closed. `send(x, message)` talks back, and `on x each { }` runs for every message. See WebSockets in docs/handlers.md |
-| `source x = file("~/.cache/x.json")` | a file in this system, read again whenever it changes (no polling, no shell). Add `json` to parse it. A missing file reads as `""`; at most 1 MB is read. Prefer it over `cmd("cat ...") every 5s` (owl 4) |
+| `source x = file("~/.cache/x.json")` | a file in this system, read again whenever it changes (no polling, no shell). Add `json` to parse it: when the file is not valid JSON, its last good value stays (or `null` at first) and the line is reported in `.errors/`; a missing file reads as `""`. At most 1 MB is read. Prefer it over `cmd("cat ...") every 5s` (owl 4) |
 | `source now = clock every 1s` | Unix time in seconds, with no shell involved. Use `fmtTime(now, "HH:mm")`. Every second without `every`, and at most every 0.1 s |
 | `source bat = android.battery` | the phone's own data, from Android: the battery, what's playing, notifications, volume, the next alarm, modes, apps, the drawer, coding agents. See docs/android.md |
 | `state x = 0` | a value that handlers can change. Add `persist` to keep it across restarts: `state endsAt = 0 persist` |
@@ -37,9 +37,10 @@ time, so a slow one doesn't hold up other widgets.
 
 stderr never mixes into the output, so a warning can't break `json`. A
 timeout, or a non-zero exit that printed to stderr, goes to `.errors/`. A quiet
-non-zero exit (grep finding nothing) doesn't. To handle failures in the widget,
-add `status`: then `x.out` is the output (parsed with `json`), `x.err` is stderr,
-`x.code` is the exit code (124 means it timed out), and `x.ok` is `code == 0`.
+non-zero exit (grep finding nothing) doesn't. A `file(...) json` source with
+invalid JSON goes there too and keeps its last good value. To handle failures
+in the widget, add `status`: then `x.out` is the output (parsed with `json`),
+`x.err` is stderr, `x.code` is the exit code (124 means it timed out), and `x.ok` is `code == 0`.
 
 ```owl
 source w = cmd("curl -sf wttr.in/?format=j1") every 30m json timeout 20s status
