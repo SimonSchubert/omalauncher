@@ -579,6 +579,24 @@ widget "fetch" {
         "failing": "kvar", "wireless": "bežično", "dock": "dok"
       }, w, w)
     }
+    bg {
+      uptime: "работи"; packages: "пакети"; display: "екран"; theme: "тема"; memory: "памет"; disk: "диск"
+      battery: "батерия"; apps: "прил."; byDefault: "по подразбиране"; phone: "телефон"; device: "устройство"; hardware: "хардуер"
+      network: "мрежа"; launcher: "лаунчер"; security: "защита"; build: "компилация"; locale: "език"; cores: "ядра"
+      storage: "хранилище"; speed: "скорост"; received: "получени"; sent: "изпратени"; mobile: "мобилни данни"
+      level: "заряд"; temperature: "температура"; voltage: "напрежение"; health: "състояние"; cycles: "цикли на зареждане"
+      technology: "технология"; version: "версия"; explicit: "инсталирани ръчно"; upgraded: "последно обновяване"; never: "никога"
+      unknown: "неизвестно"; installLinux: "инсталиране на linux"
+      notInstalled: "не е инсталиран. arch linux arm добавя към лаунчера терминал, агенти и pacman."
+      upTo: ghz => " · до ${ghz} GHz"
+      androidApps: n => "${n} android " + (n == 1 ? "приложение" : "приложения")
+      appCount: n => "${n} " + (n == 1 ? "приложение" : "приложения")
+      word: w => get({
+        "charging": "зарежда се", "plugged in": "включена в мрежата", "on battery": "на батерия", "good": "добро",
+        "overheating": "прегряване", "dead": "неизправна", "over voltage": "свръхнапрежение", "cold": "твърде студена",
+        "failing": "повреда", "wireless": "безжично", "dock": "докинг станция"
+      }, w, w)
+    }
   }
 
   // The phone, from Android: works without Linux.

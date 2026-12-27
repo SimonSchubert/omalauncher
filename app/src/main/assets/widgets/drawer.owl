@@ -259,6 +259,14 @@ panel "app drawer" {
       open: "otvori"; ask: "pitaj"; askInstallLinux: "pitaj agenta · instaliraj linux"; askInstallAgent: "pitaj agenta · instaliraj ga"
       askAgent: (bin, text) => "pitaj ${bin}: ${text}"
     }
+    bg {
+      personal: "лични"; work: "служебни"; apps: "приложения"; linux: "linux"; shortcuts: "преки пътища"; android: "android"
+      workApps: "служебни приложения"; workPaused: "служебните приложения са на пауза"; linuxApps: "приложения на linux"; appStore: "магазин"
+      pin: "към началния екран"; info: "за приложението"; uninstall: "деинсталиране"; remove: "премахване"; edit: "редактиране"; voice: "редактиране с глас"; share: "споделяне"
+      settings: "настройки"; turnOn: "включване"; pause: "пауза"; installing: "инсталиране…"; installLinux: "инсталиране на linux"
+      open: "отваряне"; ask: "питане"; askInstallLinux: "питане на агент · инсталиране на linux"; askInstallAgent: "питане на агент · инсталиране на агент"
+      askAgent: (bin, text) => "питане на ${bin}: ${text}"
+    }
   }
   source d = android.drawer
   source ag = android.agents
