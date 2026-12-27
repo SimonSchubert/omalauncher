@@ -36,8 +36,8 @@
     <string name="style_unfolded_pages">страницы</string>
     <string name="style_unfolded_columns">столбцы основного экрана</string>
     <string name="style_corners">углы</string>
-    <string name="style_gaps_in">отступы внутри</string>
-    <string name="style_gaps_out">отступы снаружи</string>
+    <string name="style_gaps_in">промежутки</string>
+    <string name="style_gaps_out">отступы по краям</string>
     <string name="style_border_width">толщина рамки</string>
     <string name="style_opacity">непрозрачность</string>
     <string name="style_frosted_glass">матовое стекло</string>
@@ -52,7 +52,7 @@
     <string name="style_preview">превью</string>
     <string name="style_preview_app">приложение</string>
     <string name="style_reset">сбросить</string>
-    <string name="style_differ_step">в style.toml они разные; любой шаг выставит всем одно значение</string>
+    <string name="style_differ_step">в style.toml они разные; любое изменение здесь задаст всем одно значение</string>
     <string name="style_differ">разные</string>
     <string name="style_custom">своё: %1$s, из style.toml</string>
     <string name="style_more_settings">больше настроек, например цвета рамок и панелей: %1$s</string>
@@ -147,7 +147,7 @@
     <string name="gestures_lock_why">android разрешает лаунчеру блокировать экран только через службу специальных возможностей. служба omalauncher также позволяет агентам в linux пользоваться экраном. включите её в открывшемся списке</string>
     <string name="gestures_hint">панели — это owl-файлы, и список приложений тоже: меняйте их как виджеты или создайте новую через агента в меню главного экрана. если на свайп вверх ничего не назначено, нажатие на строку ввода всё равно открывает список приложений</string>
     <string name="gestures_stock_drawer">стандартный список приложений</string>
-    <string name="gestures_drawer_shows">список приложений → %1$s</string>
+    <string name="gestures_drawer_shows">список приложений: %1$s</string>
     <string name="gestures_swipe_down_nothing">свайп вниз ничего не открывает</string>
     <string name="gestures_double_tap_nothing">двойное касание ничего не делает</string>
     <string name="gestures_until_fixed">%1$s, пока ошибка не исправлена: %2$s</string>

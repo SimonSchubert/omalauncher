@@ -61,7 +61,7 @@
 
     <string name="store_needs_newer_detail">нужна более новая версия лаунчера (owl %1$d); обновите лаунчер, чтобы установить</string>
     <string name="store_ai_rating">оценка ИИ</string>
-    <string name="store_ai_rating_how">Это не отзывы людей. Каждая модель ИИ ниже много раз видела это рядом с другими из магазина и каждый раз выбирала, что выглядит аккуратнее и чем она скорее пользовалась бы дальше. Эти выборы ранжируют весь магазин, а звёзды — среднее их оценок.</string>
+    <string name="store_ai_rating_how">Это не отзывы людей. Каждой модели ИИ из списка ниже много раз показывали это рядом с другими вариантами из магазина и каждый раз спрашивали, что выглядит аккуратнее и чем хотелось бы пользоваться дальше. По этим ответам составлен рейтинг всего магазина, а звёзды — средняя оценка моделей.</string>
     <string name="store_ai_rating_close">закрыть</string>
     <string name="store_ai_rating_by">рейтинг от</string>
     <string name="store_rating_claude">Claude</string>
@@ -87,7 +87,7 @@
     <string name="store_remove_confirm">убрать %1$s?</string>
     <string name="store_remove_file">Файл переместится в .removed/ в папке виджетов.</string>
     <string name="store_remove_files">Файлы переместятся в .removed/ в папке виджетов.</string>
-    <string name="store_changed_since_approval">команды или пакеты изменились с версии, которую вы одобрили</string>
+    <string name="store_changed_since_approval">команды или пакеты изменились по сравнению с версией, которую вы одобрили</string>
 
     <string name="store_added_widget">✓ на главном экране</string>
     <string name="store_added_face">✓ слева от первой страницы</string>
@@ -107,7 +107,7 @@
     <string name="store_updating">обновление…</string>
     <string name="store_adding_pages">добавление страниц…</string>
     <string name="store_load_failed">не удалось загрузить магазин: %1$s</string>
-    <string name="store_download_mismatch">загрузка не совпадает с проверенной версией; попробуйте позже</string>
+    <string name="store_download_mismatch">загруженный файл не совпадает с проверенной версией; попробуйте позже</string>
     <string name="store_install_failed">ошибка установки: %1$s</string>
 
     <string name="store_shared_title">вам прислали: %1$s</string>
@@ -143,16 +143,16 @@
     <string name="store_share_send_link">Или отправьте ссылку: она постоянная, весь файл в ней.</string>
     <string name="store_share_too_big_link">Слишком большой для ссылки: поделиться можно через QR-код.</string>
     <plurals name="store_share_pasted_permanent">
-        <item quantity="one">Ссылка на %1$s, перестанет работать через %2$d день. Ссылка ниже — постоянная.</item>
-        <item quantity="few">Ссылка на %1$s, перестанет работать через %2$d дня. Ссылка ниже — постоянная.</item>
-        <item quantity="many">Ссылка на %1$s, перестанет работать через %2$d дней. Ссылка ниже — постоянная.</item>
-        <item quantity="other">Ссылка на %1$s, перестанет работать через %2$d дня. Ссылка ниже — постоянная.</item>
+        <item quantity="one">Ведёт на %1$s и перестанет работать через %2$d день. Ссылка ниже — постоянная.</item>
+        <item quantity="few">Ведёт на %1$s и перестанет работать через %2$d дня. Ссылка ниже — постоянная.</item>
+        <item quantity="many">Ведёт на %1$s и перестанет работать через %2$d дней. Ссылка ниже — постоянная.</item>
+        <item quantity="other">Ведёт на %1$s и перестанет работать через %2$d дня. Ссылка ниже — постоянная.</item>
     </plurals>
     <plurals name="store_share_pasted">
-        <item quantity="one">Ссылка на %1$s, перестанет работать через %2$d день.</item>
-        <item quantity="few">Ссылка на %1$s, перестанет работать через %2$d дня.</item>
-        <item quantity="many">Ссылка на %1$s, перестанет работать через %2$d дней.</item>
-        <item quantity="other">Ссылка на %1$s, перестанет работать через %2$d дня.</item>
+        <item quantity="one">Ведёт на %1$s и перестанет работать через %2$d день.</item>
+        <item quantity="few">Ведёт на %1$s и перестанет работать через %2$d дня.</item>
+        <item quantity="many">Ведёт на %1$s и перестанет работать через %2$d дней.</item>
+        <item quantity="other">Ведёт на %1$s и перестанет работать через %2$d дня.</item>
     </plurals>
     <string name="store_share_permanent">Бессрочно: весь файл закодирован в изображении.</string>
     <string name="store_share_code">поделиться QR-кодом</string>
@@ -213,11 +213,11 @@
     <string name="store_panel_gesture_title">открывать %1$s жестом</string>
     <string name="store_panel_instead">вместо: %1$s</string>
     <string name="store_panel_not_now">не сейчас</string>
-    <string name="store_panel_on">✓ открывается: %1$s</string>
+    <string name="store_panel_on">✓ жест: %1$s</string>
     <string name="store_panel_pick">выбрать жест</string>
     <string name="store_kind_wallpapers">анимированные обои</string>
     <string name="store_kind_wallpaper">анимированные обои</string>
-    <string name="store_pick_wallpaper">выберите анимированные обои, чтобы увидеть, что они считывают</string>
+    <string name="store_pick_wallpaper">выберите анимированные обои, чтобы увидеть, какие данные они используют</string>
     <string name="store_wallpapers_title">магазин обоев</string>
     <string name="store_chip_wallpapers">обои</string>
     <string name="store_wallpaper_place_title">где показывать %1$s</string>
@@ -228,7 +228,7 @@
     <string name="store_goes_with">сочетается с</string>
     <string name="store_install_both">установить оба</string>
     <string name="store_install_all">установить все (%1$d)</string>
-    <string name="store_panel_will_open">открывается: %1$s</string>
+    <string name="store_panel_will_open">жест: %1$s</string>
     <string name="store_wallpaper_needs_android_13">здесь может быть виден только один цвет: обоям, которые рисует шейдер, нужен Android 13</string>
     <string name="store_chip_themes">темы</string>
 </resources>
