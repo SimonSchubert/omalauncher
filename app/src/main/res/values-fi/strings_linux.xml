@@ -257,4 +257,5 @@
     <string name="settings_days_ago">%1$d pv sitten</string>
     <string name="licenses_use_speech">pyörittää puhemalleja</string>
     <string name="linux_error_not_verified">ei voi varmistaa, että lataus on peräisin Arch Linux ARMilta, joten sitä ei purettu</string>
+    <string name="linux_agent_vibe">Mistral AI:n koodausagentti</string>
 </resources>

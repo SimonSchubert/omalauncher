@@ -241,4 +241,5 @@
     <string name="settings_days_ago">for %1$d d siden</string>
     <string name="licenses_use_speech">kjører talemodellene</string>
     <string name="linux_error_not_verified">kan ikke bekrefte at nedlastingen kommer fra Arch Linux ARM, så den ble ikke pakket ut</string>
+    <string name="linux_agent_vibe">Mistral AIs kodeagent</string>
 </resources>
