@@ -322,4 +322,5 @@
     <string name="settings_hours_ago">%1$d godz. temu</string>
     <string name="settings_days_ago">%1$d d temu</string>
     <string name="licenses_use_speech">uruchamia modele mowy</string>
+    <string name="linux_error_not_verified">nie można potwierdzić, że pobrany plik pochodzi od Arch Linux ARM, więc nie został rozpakowany</string>
 </resources>

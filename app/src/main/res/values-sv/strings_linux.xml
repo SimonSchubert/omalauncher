@@ -240,4 +240,5 @@
     <string name="settings_hours_ago">för %1$d h sedan</string>
     <string name="settings_days_ago">för %1$d d sedan</string>
     <string name="licenses_use_speech">kör talmodellerna</string>
+    <string name="linux_error_not_verified">kan inte bekräfta att nedladdningen kommer från Arch Linux ARM, så den packades inte upp</string>
 </resources>

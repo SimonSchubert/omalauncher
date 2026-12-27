@@ -267,4 +267,5 @@
     <string name="settings_hours_ago">%1$d ч назад</string>
     <string name="settings_days_ago">%1$d дн. назад</string>
     <string name="licenses_use_speech">запускает речевые модели</string>
+    <string name="linux_error_not_verified">не удаётся подтвердить, что загруженный файл получен от Arch Linux ARM, поэтому он не распакован</string>
 </resources>

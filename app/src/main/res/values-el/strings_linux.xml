@@ -240,4 +240,5 @@
     <string name="settings_hours_ago">πριν από %1$d ώ.</string>
     <string name="settings_days_ago">πριν από %1$d ημ.</string>
     <string name="licenses_use_speech">εκτελεί τα μοντέλα ομιλίας</string>
+    <string name="linux_error_not_verified">δεν επιβεβαιώνεται ότι η λήψη προέρχεται από το Arch Linux ARM, γι\' αυτό δεν αποσυμπιέστηκε</string>
 </resources>

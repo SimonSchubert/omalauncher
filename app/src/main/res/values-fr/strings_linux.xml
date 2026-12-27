@@ -261,4 +261,5 @@
     <string name="settings_hours_ago">il y a %1$d h</string>
     <string name="settings_days_ago">il y a %1$d j</string>
     <string name="licenses_use_speech">fait tourner les modèles vocaux</string>
+    <string name="linux_error_not_verified">impossible de confirmer que le téléchargement vient d’Arch Linux ARM, il n’a donc pas été décompressé</string>
 </resources>

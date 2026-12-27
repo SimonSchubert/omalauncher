@@ -317,4 +317,5 @@
     <string name="settings_hours_ago">%1$dh ago</string>
     <string name="settings_days_ago">%1$dd ago</string>
     <string name="licenses_use_speech">runs the speech models</string>
+    <string name="linux_error_not_verified">can\'t confirm that the download comes from Arch Linux ARM, so it wasn\'t unpacked</string>
 </resources>

@@ -262,4 +262,5 @@
     <string name="settings_hours_ago">há %1$d h</string>
     <string name="settings_days_ago">há %1$d d</string>
     <string name="licenses_use_speech">executa os modelos de voz</string>
+    <string name="linux_error_not_verified">não é possível confirmar que o download vem do Arch Linux ARM, então ele não foi descompactado</string>
 </resources>

@@ -245,4 +245,5 @@
     <string name="settings_hours_ago">fa %1$d h</string>
     <string name="settings_days_ago">fa %1$d d</string>
     <string name="licenses_use_speech">executa els models de veu</string>
+    <string name="linux_error_not_verified">no es pot confirmar que la descàrrega vingui d\'Arch Linux ARM i per això no s\'ha descomprimit</string>
 </resources>

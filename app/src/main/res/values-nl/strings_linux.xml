@@ -241,4 +241,5 @@
     <string name="settings_hours_ago">%1$d u geleden</string>
     <string name="settings_days_ago">%1$d d geleden</string>
     <string name="licenses_use_speech">draait de spraakmodellen</string>
+    <string name="linux_error_not_verified">kan niet bevestigen dat de download van Arch Linux ARM komt, dus die is niet uitgepakt</string>
 </resources>
