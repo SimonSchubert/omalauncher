@@ -1,5 +1,5 @@
 app "phone" {
-  meta { owl: 29; description: "Your calls in one list, the phone's and WhatsApp's or Messenger's alike, grouped by day; your contacts, searched by name or number; and a keypad, where holding the number pastes one copied. A tap on the handset calls back, and a call swiped away is deleted. Nothing is read until you tap allow"; version: "1.0"; license: "MIT"; category: "productivity" }
+  meta { owl: 34; description: "Your calls in one list, the phone's and WhatsApp's or Messenger's alike, grouped by day; your contacts, searched by name or number; and a keypad, where holding the number pastes one copied. A tap on the handset calls back, and a call swiped away is deleted. Nothing is read until you tap allow"; version: "1.1"; license: "MIT"; category: "productivity" }
   title: "phone"
   // The tab bar runs along the bottom, above the navigation bar.
   edge: true
@@ -31,6 +31,20 @@ app "phone" {
   asset icContacts = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNMTYgMTFjMS42NiAwIDIuOTktMS4zNCAyLjk5LTNTMTcuNjYgNSAxNiA1Yy0xLjY2IDAtMyAxLjM0LTMgM3MxLjM0IDMgMyAzem0tOCAwYzEuNjYgMCAyLjk5LTEuMzQgMi45OS0zUzkuNjYgNSA4IDVDNi4zNCA1IDUgNi4zNCA1IDhzMS4zNCAzIDMgM3ptMCAyYy0yLjMzIDAtNyAxLjE3LTcgMy41VjE5aDE0di0yLjVjMC0yLjMzLTQuNjctMy41LTctMy41em04IDBjLS4yOSAwLS42Mi4wMi0uOTcuMDUgMS4xNi44NCAxLjk3IDEuOTcgMS45NyAzLjQ1VjE5aDZ2LTIuNWMwLTIuMzMtNC42Ny0zLjUtNy0zLjV6Ii8+PC9zdmc+"
   asset icDelete = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNNiAxOWMwIDEuMS45IDIgMiAyaDhjMS4xIDAgMi0uOSAyLTJWN0g2djEyek0xOSA0aC0zLjVsLTEtMWgtNWwtMSAxSDV2MmgxNFY0eiIvPjwvc3ZnPg=="
   asset icOpen = base64"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZmlsbD0iY3VycmVudENvbG9yIiBkPSJNMTkgMTlINVY1aDdWM0g1Yy0xLjExIDAtMiAuOS0yIDJ2MTRjMCAxLjEuODkgMiAyIDJoMTRjMS4xIDAgMi0uOSAyLTJ2LTdoLTJ2N3pNMTQgM3YyaDMuNTlsLTkuODMgOS44MyAxLjQxIDEuNDFMMTkgNi40MVYxMGgyVjNoLTd6Ii8+PC9zdmc+"
+  let icCallNow = pixelIcons ? "pixel:call" : icCall
+  let icOutNow = pixelIcons ? "pixel:call-out" : icOut
+  let icInNow = pixelIcons ? "pixel:call-in" : icIn
+  let icMissedNow = pixelIcons ? "pixel:call-missed" : icMissed
+  let icBackNow = pixelIcons ? "pixel:backspace" : icBack
+  let icMessageNow = pixelIcons ? "pixel:message" : icMessage
+  let icPersonNow = pixelIcons ? "pixel:person" : icPerson
+  let icAddNow = pixelIcons ? "pixel:add-person" : icAdd
+  let icVideoNow = pixelIcons ? "pixel:video" : icVideo
+  let icRecentsNow = pixelIcons ? "pixel:recents" : icRecents
+  let icPadNow = pixelIcons ? "pixel:pad" : icPad
+  let icContactsNow = pixelIcons ? "pixel:contacts" : icContacts
+  let icDeleteNow = pixelIcons ? "pixel:delete" : icDelete
+  let icOpenNow = pixelIcons ? "pixel:open" : icOpen
 
   // The call log, other apps' calls kept from their notifications, and the contacts; nothing until a tap allows it.
   source c = android.calls
@@ -111,7 +125,7 @@ app "phone" {
       } else if initial != "" && !contains("+0123456789(*#", initial) {
         Text { text: initial; color: accent; align: center; fill: width; maxLines: 1 }
       } else {
-        Icon { src: icPerson; tint: accent; s: 22 }
+        Icon { src: icPersonNow; tint: accent; s: 22 }
       }
     }
   }
@@ -131,7 +145,7 @@ app "phone" {
 
   // A key that calls [target] (a number, or a call or contact entry): busy for a moment once tapped, and deaf to a
   // second tap meanwhile, so a double tap places one call.
-  component CallKey(target, id, s = 44, solid = false, src = icCall, tint = green) {
+  component CallKey(target, id, s = 44, solid = false, src = icCallNow, tint = green) {
     let busy = dialing && callId == id
     // The circle as drawn, in a bigger box to hit.
     Box {
@@ -285,7 +299,7 @@ app "phone" {
               Spacer { weight: 1 }
               if past { Text { text: "delete"; style: small; color: background; maxLines: 1 } }
             }
-            Icon { src: icDelete; tint: past ? background : red; s: 20 }
+            Icon { src: icDeleteNow; tint: past ? background : red; s: 20 }
             if dragX > 0 && past { Text { text: "delete"; style: small; color: background; maxLines: 1 } }
           }
         }
@@ -329,7 +343,7 @@ app "phone" {
             Row {
               gap: 4
               align: center
-              Icon { src: isMissed ? icMissed : (e.direction == "out" ? icOut : icIn); tint: isMissed ? red : (e.direction == "out" ? green : blue); s: 14 }
+              Icon { src: isMissed ? icMissedNow : (e.direction == "out" ? icOutNow : icInNow); tint: isMissed ? red : (e.direction == "out" ? green : blue); s: 14 }
               Text { text: join(parts.filter(p => p != null), " · "); style: small; color: muted; maxLines: 1; weight: 1 }
             }
           }
@@ -337,7 +351,7 @@ app "phone" {
           if actionable {
             // Green calls: on the phone, or for WhatsApp in WhatsApp. A call in another app it can't start just opens
             // that app, in accent.
-            CallKey { target: e; id: e.id; src: e.callable ? (e.voip && e.video ? icVideo : icCall) : icOpen; tint: e.callable ? green : accent }
+            CallKey { target: e; id: e.id; src: e.callable ? (e.voip && e.video ? icVideoNow : icCallNow) : icOpenNow; tint: e.callable ? green : accent }
           }
         }
       }
@@ -349,9 +363,9 @@ app "phone" {
           background: alpha(muted, 0.08)
           // No call here: the handset above calls, and a second tap landing here shouldn't call again.
           // WhatsApp's chat with the person; the key above calls them there.
-          if e.voip && e.callable { Box { weight: 1; onTap: calls("open", e); Act { src: icMessage; word: "chat" } } }
-          if e.number != "" && !e.voip { Box { weight: 1; onTap: url("sms:" + enc(e.dial)); Act { src: icMessage; word: "message" } } }
-          Box { weight: 1; onTap: calls("contact", e); Act { src: e.contact != "" ? icPerson : icAdd; word: e.contact != "" ? "contact" : "add contact" } }
+          if e.voip && e.callable { Box { weight: 1; onTap: calls("open", e); Act { src: icMessageNow; word: "chat" } } }
+          if e.number != "" && !e.voip { Box { weight: 1; onTap: url("sms:" + enc(e.dial)); Act { src: icMessageNow; word: "message" } } }
+          Box { weight: 1; onTap: calls("contact", e); Act { src: e.contact != "" ? icPersonNow : icAddNow; word: e.contact != "" ? "contact" : "add contact" } }
         }
       }
     }
@@ -386,7 +400,7 @@ app "phone" {
         // One number is called at once; with several, the handset shows them to pick from.
         if len(p.numbers) > 1 {
           // Not green: green calls at once, this one shows the numbers.
-          Box { width: 56; height: 52; align: center; onTap: open = toggle; Round { src: icCall; tint: accent } }
+          Box { width: 56; height: 52; align: center; onTap: open = toggle; Round { src: icCallNow; tint: accent } }
         } else {
           CallKey { target: p.dial[0]; id: id }
         }
@@ -405,7 +419,7 @@ app "phone" {
               align: center
               padding: [66, 0, len(p.numbers) > 1 ? 6 : 12, 0]
               Text { text: n; weight: 1; maxLines: 1 }
-              Box { size: 44; align: center; radius: 22; onTap: url("sms:" + enc(p.dial[j])); Icon { src: icMessage; tint: foreground; s: 20 } }
+              Box { size: 44; align: center; radius: 22; onTap: url("sms:" + enc(p.dial[j])); Icon { src: icMessageNow; tint: foreground; s: 20 } }
               // One number is called from the handset above already.
               if len(p.numbers) > 1 { CallKey { target: p.dial[j]; id: "${id}:${j}" } }
             }
@@ -477,7 +491,7 @@ app "phone" {
                 align: center
                 padding: [12, 0, 12, 0]
                 background: alpha(yellow, 0.1)
-                Icon { src: icOpen; tint: yellow; s: 18 }
+                Icon { src: icOpenNow; tint: yellow; s: 18 }
                 Text { text: c.log ? "whatsapp & messenger calls aren't kept" : "new calls need notification access"; style: small; color: yellow; weight: 1; maxLines: 2 }
                 Box {
                   width: 72
@@ -602,7 +616,7 @@ app "phone" {
           align: center
           // Messages the number typed; only once there is one.
           if digits != "" && !contains(digits, "*") && !contains(digits, "#") {
-            Box { size: 56; radius: 28; align: center; onTap: url("sms:" + enc(digits)); Icon { src: icMessage; tint: muted; s: 24 } }
+            Box { size: 56; radius: 28; align: center; onTap: url("sms:" + enc(digits)); Icon { src: icMessageNow; tint: muted; s: 24 } }
           }
         }
         Box {
@@ -628,7 +642,7 @@ app "phone" {
                   digits = ""
                 }
               }
-              Round { src: icCall; tint: (dialing && callId == "keypad") || tick - filledAt < 2 ? muted : green; s: 64; solid: true }
+              Round { src: icCallNow; tint: (dialing && callId == "keypad") || tick - filledAt < 2 ? muted : green; s: 64; solid: true }
             }
           }
         }
@@ -643,7 +657,7 @@ app "phone" {
               align: center
               onTap: { haptic("light"); digits = sub(digits, 0, len(digits) - 1) }
               onLongPress: digits = ""
-              Icon { src: icBack; tint: muted; s: 24 }
+              Icon { src: icBackNow; tint: muted; s: 24 }
             }
           }
         }
@@ -661,7 +675,7 @@ app "phone" {
         align: center
         padding: [12, 0, 6, 0]
         background: alpha(muted, 0.12)
-        Box { width: 40; align: center; Icon { src: icDelete; tint: muted; s: 18 } }
+        Box { width: 40; align: center; Icon { src: icDeleteNow; tint: muted; s: 18 } }
         Text { text: c.deleting == 1 ? "call deleted" : "${c.deleting} calls deleted"; style: small; weight: 1; maxLines: 1 }
         Box {
           width: 72
@@ -677,9 +691,9 @@ app "phone" {
       fill: width
       gap: 0
       padding: [8, 0, 8, screenInset]
-      Tab { id: "recents"; src: icRecents; word: "recents" }
-      Tab { id: "contacts"; src: icContacts; word: "contacts" }
-      Tab { id: "keypad"; src: icPad; word: "keypad" }
+      Tab { id: "recents"; src: icRecentsNow; word: "recents" }
+      Tab { id: "contacts"; src: icContactsNow; word: "contacts" }
+      Tab { id: "keypad"; src: icPadNow; word: "keypad" }
     }
   }
 }

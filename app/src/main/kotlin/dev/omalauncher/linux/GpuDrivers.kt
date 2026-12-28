@@ -47,6 +47,7 @@ internal data class GpuDriver(
         "LIBGL_DRIVERS_PATH=/usr/local/omalauncher-mesa/lib/dri",
         "__EGL_VENDOR_LIBRARY_FILENAMES=/usr/local/share/glvnd/egl_vendor.d/50_mesa.json",
     ),
+    val retryEnv: List<String> = emptyList(),
 ) {
     val env: List<String> =
         listOf(
@@ -61,21 +62,6 @@ internal data class GpuDriver(
             is DriverPayload.ArchPackage -> payload.librarySha256
         }
 }
-
-/** Mesa's CPU Vulkan driver, from Arch's vulkan-swrast. */
-internal const val LAVAPIPE_ICD = "/usr/share/vulkan/icd.d/lvp_icd.json"
-
-/**
- * Software rendering. VK_ICD_FILENAMES and VK_DRIVER_FILES name only lavapipe,
- * so the loader does not scan the default ICD directories and cannot pick up a
- * GPU driver that was left behind, while Vulkan apps still run on the CPU when
- * vulkan-swrast is installed.
- */
-internal val SOFTWARE_ENV = listOf(
-    "LIBGL_ALWAYS_SOFTWARE=1",
-    "VK_ICD_FILENAMES=$LAVAPIPE_ICD",
-    "VK_DRIVER_FILES=$LAVAPIPE_ICD",
-)
 
 internal fun gpuKind(
     hasMali: Boolean,
@@ -101,6 +87,8 @@ internal fun turnipSupports(model: String?): Boolean {
 }
 
 internal object GpuDrivers {
+    const val PASSED_ON_RETRY = "Vulkan: the driver loaded with its retry settings"
+
     private val basePackages = listOf("mesa", "vulkan-icd-loader", "vulkan-tools", "mesa-utils")
 
     /** Removed on the way out. A previous install wrote Mali's manifest on pacman's path. */
@@ -124,16 +112,16 @@ internal object GpuDrivers {
     }
 
     /**
-     * Patched Mesa 26.2.4 (scripts/mesa/0001-egl-wayland-keep-zink-on-shm.patch and 0002-zink-acquire-swapchain-resolve-before-use.patch).
+     * Patched Mesa 26.2.8 (scripts/mesa/0001-egl-wayland-keep-zink-on-shm.patch and 0002-zink-acquire-swapchain-resolve-before-use.patch).
      * The tar is staged into the guest from the APK before [installScript] runs.
      * Not on the default linker path, so software mode keeps Arch's Mesa.
      */
     const val MESA_ZINK_BUNDLE = "/usr/local/share/omalauncher/mesa-zink.tar.xz"
     const val MESA_ZINK_LIB = "/usr/local/omalauncher-mesa/lib/libEGL_mesa.so"
     const val MESA_EGL_JSON = "/usr/local/share/glvnd/egl_vendor.d/50_mesa.json"
-    const val MESA_ZINK_TAR_SHA256 = "2f9a58343997e972bd2c82bb78c6a30fbbda342ac3e0df4ad148732ced541f93"
+    const val MESA_ZINK_TAR_SHA256 = "a30dd5304facc98efb6e82d273bc920b8dd0040b9bbd7f5bb86f20ca2a8ea439"
     /** libEGL_mesa.so after extract. sha256sum follows the symlink. */
-    const val MESA_ZINK_LIB_SHA256 = "bf9ea007f4babd55c86cfe87e8fd7b0cfa47e78fc34aa89b72fa60c7b84837e9"
+    const val MESA_ZINK_LIB_SHA256 = "be785869a16e728d03d6f1d19ac7d7079c35705009f3b50c725407ca3d694d4a"
     /**
      * The archive's sha256, written after a good extract. Zink lives in
      * libgallium, so a rebuilt bundle can keep the same libEGL; this changes anyway.
@@ -153,6 +141,7 @@ internal object GpuDrivers {
         driverPath = "/usr/local/lib64/libvulkan_panfrost.so",
         icdPath = "/usr/local/share/vulkan/icd.d/panfrost_icd.aarch64.json",
         apiVersion = "1.4.363",
+        retryEnv = listOf("PANVK_KBASE_TILER_IR=0"),
     )
 
     private val turnip = GpuDriver(
@@ -189,6 +178,7 @@ internal object GpuDrivers {
         val tarOk = "echo '$MESA_ZINK_TAR_SHA256  $MESA_ZINK_BUNDLE' | sha256sum -c -"
         val libOk = "echo '$MESA_ZINK_LIB_SHA256  $MESA_ZINK_LIB' | sha256sum -c -"
         val stamp = shellQuote(MESA_ZINK_STAMP)
+        val prefix = shellQuote(MESA_ZINK_STAMP.substringBeforeLast('/'))
         // Refuse a member that leaves the prefix or walks up. Then extract.
         // Arch's tar is GNU tar. It has no --no-absolute-names (that flag is
         // bsdtar) and exits 64 before unpacking. GNU tar already strips a
@@ -199,7 +189,7 @@ internal object GpuDrivers {
                 "! grep -Ev '^usr/local/omalauncher-mesa/' $list && " +
                 "! grep -E '(^/|\\.\\.)' $list"
         val unpack =
-            "$tarOk && $members && tar -xJf $bundle -C / && $libOk && rm -f $list && " +
+            "$tarOk && $members && rm -rf $prefix && tar -xJf $bundle -C / && $libOk && rm -f $list && " +
                 "echo '$MESA_ZINK_TAR_SHA256' > $stamp"
         return "{ grep -qx '$MESA_ZINK_TAR_SHA256' $stamp 2>/dev/null || { $unpack; }; } && rm -f $list && " +
             "mkdir -p ${shellQuote(MESA_EGL_JSON.substringBeforeLast('/'))} && " +
@@ -209,17 +199,18 @@ internal object GpuDrivers {
     fun probeScript(driver: GpuDriver): String {
         // The guest still has SOFTWARE_ENV here. The loader prefers VK_DRIVER_FILES
         // over VK_ICD_FILENAMES, so both have to name this ICD or the check sees no driver.
-        val exports = driver.env.joinToString(" ") { entry ->
-            val key = entry.substringBefore("=")
-            val value = entry.substringAfter("=")
-            "export $key=${shellQuote(value)};"
-        }
+        val exports = exports(driver.env)
+        val load = "{ vk=\$(timeout 60 vulkaninfo --summary 2>/dev/null); echo \"\$vk\" | grep -E 'deviceName|driverID';" +
+            " echo \"\$vk\" | grep -q ${shellQuote(driver.probeId)}; }"
+        val retry = if (driver.retryEnv.isEmpty()) "" else " || { ${exports(driver.retryEnv)} $load && echo ${shellQuote(PASSED_ON_RETRY)}; }"
         val failure = shellQuote("Vulkan: the ${driver.label} driver did not load")
         return "{ unset LIBGL_ALWAYS_SOFTWARE VK_ICD_FILENAMES VK_DRIVER_FILES; " + exports +
-            " vk=\$(timeout 60 vulkaninfo --summary 2>/dev/null); echo \"\$vk\" | grep -E 'deviceName|driverID';" +
-            " { echo \"\$vk\" | grep -q ${shellQuote(driver.probeId)} || { echo $failure; false; }; } &&" +
+            " { $load$retry || { echo $failure; false; }; } &&" +
             " { timeout 60 eglinfo -B -p surfaceless 2>/dev/null | grep 'renderer: zink' || { echo 'OpenGL: zink did not start on the GPU'; false; }; }; }"
     }
+
+    private fun exports(env: List<String>) =
+        env.joinToString(" ") { entry -> "export ${entry.substringBefore("=")}=${shellQuote(entry.substringAfter("="))};" }
 
     fun manifestScript(driver: GpuDriver): String =
         "{ echo '${driver.librarySha256}  ${driver.driverPath}' | sha256sum -c - && " + writeManifest(driver) + "; }"

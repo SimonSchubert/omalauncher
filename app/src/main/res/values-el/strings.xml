@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Omalauncher</string>
+    <string name="wallpaper_label">Omarchy</string>
+    <string name="wallpaper_description">Το φόντο του τρέχοντος θέματος Omarchy. Τα χρώματα του συστήματος ακολουθούν το θέμα.</string>
+    <string name="activity_linux">Linux</string>
+    <string name="activity_app">Εφαρμογή</string>
+    <string name="activity_files">Αρχεία</string>
+    <string name="notification_listener">Widget του Omalauncher</string>
+</resources>

@@ -1,20 +1,47 @@
 ---
 name: fix-crashes
-description: Check the Play build's crashes and ANRs in Android vitals, pick the most important one that isn't fixed yet, reproduce it, fix it with a test, verify it, and push the fix as a pull request. Use when asked to check crashes, Play vitals, Play Console or Crashlytics (the app has no Crashlytics: vitals is where its crashes are), or to fix a crash users hit.
+description: Check the Play build's crashes and ANRs in Android vitals, pick the most important one that isn't fixed yet, reproduce it, fix it with a test, verify it, and push the fix to main. Use when asked to check crashes, Play vitals, Play Console or Crashlytics (the app has no Crashlytics: vitals is where its crashes are), or to fix a crash users hit.
 argument-hint: "[issue id or Play Console crash URL, default: the top open one]"
 ---
 
 # Fix a crash from Play vitals
 
-One run fixes one crash cluster ("issue") and ends with a pull request for the
-fix, once it is verified. Read AGENTS.md first: its rules apply to the fix.
+One run fixes one crash cluster ("issue") and ends with the fix pushed to
+main, once it is verified. No branch or pull request: the maintainer wants
+crash fixes on main. Read AGENTS.md first: its rules apply to the fix.
 
 ## 1. Fetch
 
 ```sh
-scripts/play-crashes.sh issues 30          # one JSON line per issue, most reports first
+scripts/play-crashes.sh todo 30            # only the issues that are new or back, most reports first
+scripts/play-crashes.sh issues 30          # every issue, each with its triage, status and note
 scripts/play-crashes.sh reports <id> 5     # the newest reports: device, API, versionCode, git revision, trace
 ```
+
+`docs/crashes.tsv` records every issue already looked at, one tab-separated
+row each: `id`, `status`, `version`, `note`. An issue is `new` without a row,
+and `back` when it has reports from a version newer than its row covers (for
+`fixed-in`, from that version on). Statuses:
+
+- `fixed-in`: the fix ships in `version` (the versionCode of that release);
+- `pr`: an older pull request is still open, named in the note; `version` is
+  the newest versionCode it was checked against;
+- `not-app`: no change in the app can avoid it (driver, system, no cause);
+- `watching`: maybe fixable, not worth it yet; the note says why;
+- `declined`: a fix was turned down or reverted;
+- `unreviewed`: seen only in old versions and never looked into.
+
+Keep it up to date in every run, including runs that only check:
+
+- each issue you look at gets a row, or its row updated, with the newest
+  versionCode you checked and a short note of what you found (no Play Console
+  URLs: the repository is public);
+- a fix sets its row to `fixed-in` with the next release's versionCode (the
+  top `Release` commit's plus one), in the fix's own commit;
+- when a `pr` row's pull request is merged, it becomes `fixed-in` with the
+  versionCode of the first release that contains it
+  (`git tag --contains <merge commit>`, then that tag's versionCode);
+- commit a change to the file alone on main and push it, as the fix is.
 
 If `$ARGUMENTS` names an issue (an id, or a Play Console URL ending in
 `/crashes/<id>/details`), work on that one and skip to step 3.
@@ -30,12 +57,9 @@ and tell them.
 Map a versionCode to a release with `git log --oneline --grep "versionCode <N>)"`.
 The newest release is the top `Release` commit.
 
-Skip an issue when:
+Look at the `new` and `back` issues only. Skip one when:
 
-- a branch or pull request for it exists, open or closed (a closed one was
-  turned down: report it, don't redo it). Run `git fetch origin` first, then
-  `git branch -a --list '*crash/<first 8 of id>*'` and
-  `gh pr list --state all --search 'head:crash/<first 8 of id>'`;
+- its row says `pr` or `declined` (report it, don't redo it);
 - its `lastVersionCode` is older than the newest release with reports, and the
   code in its trace is gone or already guarded at `HEAD` (check, don't assume);
 - the trace has no frame from `dev.omalauncher` or from code the app calls
@@ -70,8 +94,9 @@ the conditions it needs (one vendor, one API level, a locale, a first start).
 
 ## 4. Reproduce
 
-Work in a worktree on a new branch `crash/<first 8 of id>-<short-slug>`, from
-`origin/main`. A new worktree needs the fetched files the build reads: run the
+Work in a worktree detached at `origin/main`
+(`git worktree add --detach <dir> origin/main` after `git fetch origin`), so
+the main checkout stays as it is. A new worktree needs the fetched files the build reads: run the
 `fetch-*.sh` scripts, or copy the main checkout's `app/src/main/jniLibs/`,
 `app/libs/`, `app/src/main/cpp/ghostty-vt/` and `local.properties` (AGENTS.md).
 
@@ -108,7 +133,7 @@ notice in the report.
 Check that the reproduction now passes. On Cuttlefish, repeat what crashed
 it, more than once.
 
-## 6. Verify, commit and open a pull request
+## 6. Verify, commit and push to main
 
 Run the checks from AGENTS.md "Build and test". All of them must pass:
 
@@ -119,37 +144,24 @@ Run the checks from AGENTS.md "Build and test". All of them must pass:
 
 Add `./scripts/sanitize-c.sh` if you changed C.
 
-Commit on the branch with one subject line, written like `git log`: what
-users no longer hit, and why. Stage files by name.
+Commit in the worktree with one subject line, written like `git log`: what
+users no longer hit, and why. Stage files by name, `docs/crashes.tsv` with its
+row set to `fixed-in` among them. No Claude attribution (global instructions).
 
-Push and open the pull request when every check passed. If a check fails and
-you can't fix it, stop with the commit and tell the user why.
+Push only when every check passed. If a check fails and you can't fix it,
+don't push: stop with the commit and tell the user why.
 
 ```sh
-git push -u origin crash/<first 8 of id>-<short-slug>
-gh pr create --base main --title "<the commit subject>" --body-file <file>
+git fetch origin
+git rebase origin/main
+git push origin HEAD:main
 ```
 
-Open it ready for review, never as a draft, even when the crash wasn't
-reproduced.
+If the rebase brought in changes to files the fix touches, or the push is
+rejected because main moved, rebase again and run the checks again before
+pushing. Never force-push main.
 
-Write the body for a person skimming it, in short plain sentences, following
-`.github/pull_request_template.md`:
-
-- what users no longer hit, and why, in a sentence or two;
-- the Play issue: its id, reports, users and versions (not the Play Console
-  URL: the repository is public and the link is the maintainer's console);
-- the cause, with `file:line`;
-- how it was verified: the test that failed before and passes now, or the
-  Cuttlefish steps. When it wasn't reproduced, say so in its own line near the
-  top ("Not reproduced: ..."), with what was tried and what the fix rests on,
-  and say whether there is a regression test;
-- the template's checklist, with only the true boxes ticked; the device box
-  names the Cuttlefish image or says it wasn't tried on one.
-
-No Claude attribution (global instructions).
-
-Don't merge it. Remove the worktree only if the user asks; the branch stays.
+Remove the worktree only if the user asks.
 
 ## 7. Report
 
@@ -158,7 +170,8 @@ Tell the user:
 - the issue: its id, Play Console URL, reports and users, and the versions it appears in;
 - the cause, in a sentence or two, with `file:line`;
 - how you reproduced it (test, Cuttlefish steps, or not reproduced);
-- the fix, the test, and the pull request's URL (or, if it wasn't opened, the
-  branch and why);
+- the fix, the test, and the commit on main (or, if it wasn't pushed, the
+  worktree's commit and why); say plainly if it wasn't reproduced;
 - the issues you skipped as not fixable in the app;
-- the next issue in line.
+- the next issue in line;
+- the rows you added or changed in `docs/crashes.tsv`.

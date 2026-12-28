@@ -11,11 +11,11 @@ OUT="$ROOT/app/libs"
 
 # sherpa-onnx's release tag and the commit it points at; git checks the source against the commit hash.
 # Update them together with the onnxruntime version its build-android-arm64-v8a.sh names.
-SHERPA_TAG=v2.0.3
-SHERPA_COMMIT=38016c6e0622e90bf417c35e8b47e0eb805af417
+SHERPA_TAG=v2.0.4
+SHERPA_COMMIT=4d40f91e0ddedf4bc7937aee5a2ca5862785a745
 ORT_VERSION=1.28.2
 ORT_SHA=01518867f78241138b6aa25925802e843a4fa9085af8d303d49e35bbb52aff4d
-CMAKE_VERSION=3.22.1
+CMAKE_VERSION=3.31.5
 
 NDK_VERSION="$(sed -n 's/^NDK_VERSION=//p' "$ROOT/scripts/fetch-proot.sh")"
 SDK="${ANDROID_HOME:-$(sed -n 's/^sdk\.dir=//p' "$ROOT/local.properties" 2>/dev/null)}"
@@ -50,7 +50,9 @@ BUILD_SCRIPT="$SRC/build-android-arm64-v8a.sh"
 MAP="-ffile-prefix-map=$WORK=/build -ffile-prefix-map=$NDK=/ndk"
 grep -q '^cmake -DCMAKE_TOOLCHAIN_FILE=' "$BUILD_SCRIPT" ||
   { echo "$BUILD_SCRIPT no longer starts its cmake line with -DCMAKE_TOOLCHAIN_FILE; pass $MAP to it another way" >&2; exit 1; }
-sed -i "s|^cmake -DCMAKE_TOOLCHAIN_FILE=|cmake -DCMAKE_C_FLAGS=\"$MAP\" -DCMAKE_CXX_FLAGS=\"$MAP\" -DCMAKE_TOOLCHAIN_FILE=|" "$BUILD_SCRIPT"
+sed "s|^cmake -DCMAKE_TOOLCHAIN_FILE=|cmake -DCMAKE_C_FLAGS=\"$MAP\" -DCMAKE_CXX_FLAGS=\"$MAP\" -DCMAKE_TOOLCHAIN_FILE=|" "$BUILD_SCRIPT" >"$BUILD_SCRIPT.tmp"
+cat "$BUILD_SCRIPT.tmp" >"$BUILD_SCRIPT"
+rm "$BUILD_SCRIPT.tmp"
 (cd "$SRC" &&
   ANDROID_NDK="$NDK" SHERPA_ONNX_ONNXRUNTIME_ROOT="$WORK/onnxruntime" \
     SHERPA_ONNX_ENABLE_JNI=ON SHERPA_ONNX_ENABLE_C_API=OFF ./build-android-arm64-v8a.sh) >"$WORK/build.log" 2>&1 ||

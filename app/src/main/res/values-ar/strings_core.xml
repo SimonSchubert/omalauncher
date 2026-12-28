@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="activity_voice">الصوت</string>
+    <string name="files_cancel">إلغاء</string>
+    <!-- Speech input errors, in the prompt bar and to widgets. -->
+    <string name="prompt_speech_no_recognizer">لا توجد خدمة للتعرف على الكلام في هذا الهاتف</string>
+    <string name="prompt_speech_refused">خدمة التعرف على الكلام في الهاتف لا تسمح للتطبيقات الأخرى باستخدامها</string>
+    <!-- %1$d is the recognizer's error code. -->
+    <string name="prompt_speech_failed">فشل التعرف على الكلام (%1$d)</string>
+    <string name="prompt_speech_language">التعرف على الكلام غير متاح بهذه اللغة</string>
+    <string name="prompt_speech_not_downloaded">بيانات الكلام لهذه اللغة غير منزّلة على هذا الهاتف</string>
+    <string name="prompt_speech_mic_permission">مطلوب إذن الميكروفون</string>
+    <string name="prompt_speech_network">التعرف على الكلام يتطلب اتصالا بالشبكة</string>
+    <string name="home_retry">إعادة المحاولة</string>
+    <!-- Screen reader labels of a list's refresh button. -->
+    <string name="home_refresh">تحديث</string>
+    <string name="home_refreshing">جارٍ التحديث</string>
+    <!-- Above the last lines of a Linux job that failed. -->
+    <string name="home_job_failed">فشل:</string>
+    <!-- Under the last lines of a Linux job: opens all of it, closes it again, copies it. -->
+    <string name="home_job_whole_log">السجل الكامل</string>
+    <string name="home_job_less">أقل</string>
+    <string name="home_job_copy">نسخ</string>
+    <!-- A message from the developer, shown once over home. -->
+    <string name="home_news_close">إغلاق</string>
+    <string name="home_clear_text">مسح</string>
+    <string name="home_back_to_voice">العودة إلى الصوت</string>
+    <string name="permissions_mic">الميكروفون</string>
+    <string name="style_corners_edge">حادة</string>
+    <string name="style_corners_soft">ناعمة</string>
+    <string name="style_corners_round">دائرية</string>
+    <string name="style_on">تشغيل</string>
+    <string name="style_off">إيقاف</string>
+    <string name="gestures_lock_allow">تشغيل</string>
+    <string name="gestures_lock_settings">الإعدادات</string>
+    <string name="gestures_lock_restricted">إذا قال android إنه إعداد مقيّد: معلومات التطبيق › ⋮ › السماح بالإعدادات المقيّدة، ثم فعّلها</string>
+    <string name="agents_still_running">ما زال ⁨%1$s⁩ يعمل: أغلقه ثم أعد الحذف</string>
+    <string name="agents_install">تثبيت</string>
+    <string name="activity_settings">الإعدادات</string>
+    <!-- The phone folders Linux reaches (PhoneFoldersRow, on top of this screen); Files is the app's name. -->
+    <string name="permissions_folders_title">مجلدات الهاتف</string>
+    <string name="permissions_folders_about">مجلدات صورك وتنزيلاتك ومستنداتك التي يصل إليها linux: في الملفات، وللوكلاء والنصوص البرمجية عبر omalauncher</string>
+    <!-- After permissions_folders_about, on Android 11 and newer; %1$s: where Linux sees the phone's storage, /sdcard. -->
+    <string name="permissions_folders_sdcard">ما يحفظه linux في ⁨%1$s/Download⁩ أو ⁨%1$s/Documents⁩ تراه التطبيقات الأخرى أيضا</string>
+    <string name="permissions_folders_add">إضافة مجلد</string>
+    <string name="permissions_folders_remove">إزالة</string>
+    <string name="permissions_folders_cant_keep">لم يسمح android للمشغّل بالاحتفاظ بهذا المجلد</string>
+    <string name="permissions_folders_no_picker">اختيار المجلدات غير متوفر على هذا الهاتف</string>
+    <string name="permissions_restricted_settings">انقر ⋮ › السماح بالإعدادات المقيّدة، ثم حاول مجددا</string>
+    <!-- Settings › coding agents (ui/AgentsScreen.kt). -->
+    <string name="agents_title">وكلاء البرمجة</string>
+    <string name="agents_intro">تُثبَّت بطريقة Omarchy، وأغلبها عبر mise. تسجيل الدخول يفتح في متصفحك؛ الصق المفاتيح من حافظة لوحة المفاتيح.</string>
+    <string name="agents_open">فتح</string>
+    <string name="agents_remove">حذف</string>
+    <string name="activity_terminal">الطرفية</string>
+    <string name="permissions_title">الأذونات</string>
+    <string name="permissions_on">مفعّل · ⁨%1$s⁩</string>
+    <string name="permissions_off">غير مفعّل · ⁨%1$s⁩</string>
+    <string name="permissions_location">الموقع</string>
+    <string name="permissions_calendar">التقويم</string>
+    <string name="permissions_notifications">الإشعارات</string>
+</resources>

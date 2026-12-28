@@ -3,7 +3,7 @@ package dev.omalauncher.ui.home
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
-import dev.omalauncher.widgets.WidgetEngine
+import dev.omalauncher.widgets.WidgetDependencies
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -41,11 +41,13 @@ import dev.omalauncher.widgets.render.WidgetScreen
 import androidx.compose.foundation.layout.fillMaxWidth
 import dev.omalauncher.widgets.runtime.WidgetInstance
 import dev.omalauncher.ui.BackTitle
-import dev.omalauncher.ui.LauncherStyle
+import dev.omalauncher.theme.LauncherStyle
 import dev.omalauncher.ui.LauncherDirection
+import dev.omalauncher.ui.LocalScreenShape
+import dev.omalauncher.ui.screenBorder
 import dev.omalauncher.ui.Mono
 import dev.omalauncher.ui.OverlayPanel
-import dev.omalauncher.ui.Palette
+import dev.omalauncher.theme.Palette
 import dev.omalauncher.ui.PanelPadding
 import dev.omalauncher.ui.TextSize
 import dev.omalauncher.ui.frame
@@ -60,7 +62,7 @@ internal fun WidgetTile(
     modifier: Modifier,
     onTap: () -> Unit,
     needs: List<String>,
-    install: WidgetEngine.Install?,
+    install: WidgetDependencies.Install?,
     onInstall: () -> Unit,
     onFix: (String) -> Unit,
     waitsForLinux: LinuxPhase? = null,
@@ -73,7 +75,7 @@ internal fun WidgetTile(
             .then(
                 when {
                     !bare -> Modifier.tile(focused)
-                    focused -> Modifier.frame(LauncherStyle.focusWidth, LauncherStyle.focusBorder)
+                    focused -> Modifier.screenBorder(LauncherStyle.focusWidth, LauncherStyle.focusBorder, LocalScreenShape.current)
                     else -> Modifier
                 },
             ).pointerInput(spec) { detectTapGestures(onTap = { onTap() }) },
@@ -88,8 +90,8 @@ internal fun WidgetTile(
                 BasicText(spec.name, style = Mono.copy(color = Palette.muted))
                 BasicText(stringResource(R.string.home_widget_needs, needs.joinToString(", ")), style = Mono)
                 when (install) {
-                    WidgetEngine.Install.Running -> BasicText(stringResource(R.string.home_installing), style = Mono.copy(color = Palette.accent))
-                    is WidgetEngine.Install.Failed -> {
+                    WidgetDependencies.Install.Running -> BasicText(stringResource(R.string.home_installing), style = Mono.copy(color = Palette.accent))
+                    is WidgetDependencies.Install.Failed -> {
                         BasicText(install.log.lines().lastOrNull { it.isNotBlank() }.orEmpty(), style = Mono.copy(color = Palette.red, fontSize = TextSize.Small), maxLines = 2)
                         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                             TileButton(stringResource(R.string.home_retry), Palette.accent, onInstall)
@@ -166,6 +168,7 @@ private fun TileButton(
 internal fun OwlAppWindow(
     spec: WidgetSpec,
     instance: WidgetInstance,
+    keys: @Composable () -> Unit = {},
 ) {
     val title = instance.program.screenTitle?.let { instance.eval(it, instance.root, "title").text() } ?: spec.name
     val up: (() -> Unit)? = if (instance.canGoUp()) { { instance.goUp() } } else null
@@ -177,6 +180,7 @@ internal fun OwlAppWindow(
     Column(Modifier.fillMaxSize().background(Palette.background).windowInsetsPadding(insets)) {
         if (title.isNotEmpty()) Box(Modifier.padding(horizontal = PanelPadding, vertical = 8.dp)) { BackTitle(title, up) }
         WidgetScreen(instance, Modifier.weight(1f).fillMaxWidth())
+        keys()
     }
     if (instance.program.edge) ScreenInset(instance)
     ScreenTop(instance, statusBar)

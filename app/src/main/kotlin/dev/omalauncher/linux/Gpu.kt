@@ -114,7 +114,7 @@ class Gpu(
 
     private fun activate(driver: GpuDriver) {
         active = true
-        proot.graphicsEnv = driver.env
+        proot.graphicsEnv = if (prefs.getBoolean(NEEDS_RETRY_ENV, false)) driver.env + driver.retryEnv else driver.env
     }
 
     private fun conceal(driver: GpuDriver) {
@@ -145,7 +145,10 @@ class Gpu(
         Log.i(TAG, "${context.getString(action)}: ${if (ok) "ok, $name" else "failed"}")
         if (ok) {
             device = name
-            prefs.edit { putString(CHECKED_BUILD, build).putString(DEVICE, name) }
+            prefs.edit {
+                putString(CHECKED_BUILD, build).putString(DEVICE, name)
+                if (name != null) putBoolean(NEEDS_RETRY_ENV, tail.toList().any { GpuDrivers.PASSED_ON_RETRY in it })
+            }
         }
         return ok
     }
@@ -155,6 +158,7 @@ class Gpu(
         private const val WANTED = "gpu_wanted"
         private const val CHECKED_BUILD = "gpu_checked_build"
         private const val DEVICE = "gpu_device"
+        private const val NEEDS_RETRY_ENV = "gpu_needs_retry_env"
 
         private val DEVICE_NAME = Regex("""deviceName\s*=\s*(.+)""")
     }

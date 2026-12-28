@@ -1,13 +1,18 @@
 package dev.omalauncher.widgets.runtime
 
 import dev.omalauncher.linux.ShellResult
-import dev.omalauncher.ui.EmbeddedBrowser
-import dev.omalauncher.ui.home.EmbeddedTerminal
+import dev.omalauncher.widgets.render.EmbeddedBrowser
+import dev.omalauncher.widgets.render.EmbeddedTerminal
 import dev.omalauncher.widgets.lang.Compiler
+import dev.omalauncher.widgets.lang.Null
 import dev.omalauncher.widgets.lang.Num
+import dev.omalauncher.widgets.lang.Obj
+import dev.omalauncher.widgets.lang.Str
 import dev.omalauncher.widgets.lang.Value
+import dev.omalauncher.widgets.lang.bool
 import kotlinx.coroutines.flow.Flow
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
@@ -41,10 +46,10 @@ class WidgetInstanceFrameTest {
 
         override suspend fun stream(
             command: String,
-            onLine: (String) -> Unit,
+            onLine: suspend (String) -> Unit,
         ) = error("no stream")
 
-        override fun android(name: String): Value = error("no android")
+        override suspend fun android(name: String): Value = error("no android")
 
         override fun act(
             name: String,
@@ -91,5 +96,56 @@ class WidgetInstanceFrameTest {
         assertTrue(!w.runsEachFrame)
         w.frame(0.016)
         assertEquals(0.0, (w.read(0) as Num).v, 0.0)
+    }
+
+    @Test fun aTapBetweenSlowFramesReadsTheClockNotTheLastFrame() {
+        val errors = ArrayList<String>()
+        val w = widget("widget {\n meta { owl: 21 }\n state startT = 0\n onTap: { startT = time }\n Text { text: startT } }", errors)
+        w.startClock(System.nanoTime() - 5_000_000_000L)
+        w.time = 1.0
+        w.program.onTap!!.run(w.root, emptyList())
+        val tapped = (w.read(0) as Num).v
+        assertTrue("tap read $tapped", tapped >= 5.0)
+        w.time = 4.0
+        assertTrue(w.time() >= tapped)
+        assertTrue(errors.isEmpty())
+    }
+
+    @Test fun onlyAWallpaperStandsStillAtNoFrames() {
+        val body = "state saver = false\n fps: saver ? 0 : 20\n Text { text: time } }"
+        val wallpaper = widget("wallpaper \"w\" {\n meta { owl: 32 }\n $body", ArrayList())
+        val tile = widget("widget {\n meta { owl: 32 }\n $body", ArrayList())
+        assertEquals(20.0, wallpaper.frameRate(), 0.0)
+        assertFalse(wallpaper.standsStill)
+        wallpaper.write(0, bool(true))
+        tile.write(0, bool(true))
+        assertTrue(wallpaper.standsStill)
+        assertEquals(1.0, tile.frameRate(), 0.0)
+        assertFalse(tile.standsStill)
+    }
+
+    @Test fun aWallpaperLearnsOnlyWhetherMusicPlays() {
+        val media = Obj(mapOf("available" to bool(true), "playing" to bool(true), "title" to Str("a song"), "artist" to Str("a singer"), "app" to Str("a player")))
+        assertEquals(Obj(mapOf("available" to bool(true), "playing" to bool(true))), onlyWhetherPlaying(media))
+        assertEquals(Obj(emptyMap()), onlyWhetherPlaying(Null))
+    }
+
+    @Test fun aHeldClockLendsNoTime() {
+        val w = widget("widget {\n meta { owl: 21 }\n state t = 0\n onTap: { t = time }\n Text { text: t } }", ArrayList())
+        w.startClock(System.nanoTime() - 5_000_000_000L)
+        w.time = 1.0
+        w.holdClock()
+        w.program.onTap!!.run(w.root, emptyList())
+        assertEquals(1.0, (w.read(0) as Num).v, 0.0)
+    }
+
+    @Test fun everyFrameReadsTheFramesTime() {
+        val errors = ArrayList<String>()
+        val w = widget("widget {\n meta { owl: 21 }\n state t = 0\n every frame { t = time }\n Text { text: t } }", errors)
+        w.startClock(System.nanoTime() - 5_000_000_000L)
+        w.time = 1.0
+        w.frame(1.0 / 60)
+        assertEquals(1.0, (w.read(0) as Num).v, 0.0)
+        assertTrue(errors.isEmpty())
     }
 }

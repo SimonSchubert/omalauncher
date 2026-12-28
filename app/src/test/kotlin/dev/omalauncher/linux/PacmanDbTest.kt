@@ -53,4 +53,24 @@ class PacmanDbTest {
     fun noDatabaseYet() {
         assertEquals(emptyList<String>(), Pacman.dropUnfinished(File(dir.root, "missing")))
     }
+
+    private fun desc(
+        name: String,
+        version: String,
+        installed: Long,
+        reason: Int? = null,
+    ) {
+        val fields = listOf("NAME" to name, "VERSION" to version, "DESC" to "about $name", "INSTALLDATE" to "$installed") + listOfNotNull(reason?.let { "REASON" to "$it" })
+        File(entry("$name-$version"), "desc").writeText(fields.joinToString("\n") { (k, v) -> "%$k%\n$v\n" })
+    }
+
+    @Test
+    fun aPackageWithTwoEntriesIsListedOnceInItsNewestVersion() {
+        desc("whois", "5.6.6-1", installed = 200)
+        desc("whois", "5.6.5-1", installed = 100)
+        desc("btop", "1.4.8-1", installed = 100)
+        desc("zlib", "1.3-1", installed = 100, reason = 1)
+
+        assertEquals(listOf("btop 1.4.8-1", "whois 5.6.6-1"), Pacman.installedIn(local).map { "${it.name} ${it.version}" })
+    }
 }

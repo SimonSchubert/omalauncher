@@ -51,17 +51,8 @@ class GuestShell(
     ): ShellResult {
         ensureStarted()
         val marker = "__omarchy_done_${counter++}__"
-        val quoted = shellQuote(command)
-        // stdin is this shell's command pipe, so commands get /dev/null instead of eating the next command.
-        // stderr goes to a file and follows the exit code, so it never mixes into the output.
-        // stdout stops at MAX_OUT bytes, as stderr does at 8 KB: a widget's `cat` of a huge log ran the launcher out of
-        // memory. A command still writing then fails on the closed pipe (SIGPIPE's 141, or a write error); one under it keeps its exit code.
         stdin!!.apply {
-            write(
-                "timeout $timeoutSeconds bash -c $quoted </dev/null 2>\"\$__err\" | head -c $MAX_OUT; " +
-                    "printf '\\n%s %d\\n' $marker \"\${PIPESTATUS[0]}\"; " +
-                    "head -c 8192 \"\$__err\"; printf '\\n%s\\n' $marker\n",
-            )
+            write(guestScript(command, timeoutSeconds, marker))
             flush()
         }
         val out = StringBuilder()
@@ -92,7 +83,7 @@ class GuestShell(
         stdin = p.outputStream.bufferedWriter()
         stdout = p.inputStream.bufferedReader()
         stdin!!.apply {
-            write("__err=/tmp/.guest-shell-err-\$\$\n")
+            write("__err=/tmp/.guest-shell-err-\$\$ __out=/tmp/.guest-shell-out-\$\$\n")
             flush()
         }
     }
@@ -103,7 +94,25 @@ class GuestShell(
     }
 }
 
-private const val MAX_OUT = 4 shl 20
+private const val MAX_OUT_KB = 4096
+
+private const val BACKGROUND_WAIT_S = 1
+
+/**
+ * bash: a process [command] leaves in the background keeps the pipe to cat open, so only [BACKGROUND_WAIT_S] is waited for
+ * its end. head and dd would hold back or cut off small writes. Files such a process still writes to are replaced.
+ */
+internal fun guestScript(
+    command: String,
+    timeoutSeconds: Int,
+    marker: String,
+): String =
+    "exec 3< <({ { timeout $timeoutSeconds bash -c ${shellQuote(command)} </dev/null 2>\"\$__err\" 4>&-; printf '%d\\n' \"\$?\" >&4; } | " +
+        "(trap '' XFSZ; ulimit -f $MAX_OUT_KB; exec cat >\"\$__out\"); } 4>&1 2>/dev/null); " +
+        "read -r __code <&3; read -t $BACKGROUND_WAIT_S -r _ <&3; __left=\$?; exec 3<&-; " +
+        "cat \"\$__out\"; printf '\\n%s %d\\n' $marker \"\${__code:--1}\"; " +
+        "head -c 8192 \"\$__err\"; printf '\\n%s\\n' $marker; " +
+        "[ \$__left -gt 128 ] && rm -f \"\$__out\" \"\$__err\"\n"
 
 class ShellPool(
     proot: Proot,

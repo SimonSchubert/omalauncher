@@ -29,7 +29,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
-import dev.omalauncher.ui.PixelsNative
+import dev.omalauncher.graphics.PixelsNative
 import dev.omalauncher.widgets.lang.num
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
@@ -204,7 +204,7 @@ private class FrostNode(
         val pos = coords.positionInWindow()
         val screen = coords.findRootCoordinates().size
         val img = image
-        // As wallpaperCrop places the background, in floats.
+        // As placeWallpaper places the background.
         val bw = img.width.toFloat()
         val bh = img.height.toFloat()
         val scale = max(screen.width / bw, screen.height / bh)

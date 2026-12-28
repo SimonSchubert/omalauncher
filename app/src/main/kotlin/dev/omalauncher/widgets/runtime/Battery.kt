@@ -13,8 +13,9 @@ import dev.omalauncher.widgets.lang.Value
 import dev.omalauncher.widgets.lang.bool
 
 /** Android hides the battery from the guest (/sys/class/power_supply). */
-fun battery(context: Context): Value {
-    val intent = context.registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
+fun battery(context: Context): Value = battery(context.registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED)))
+
+fun battery(intent: Intent?): Value {
     val level = intent?.getIntExtra(BatteryManager.EXTRA_LEVEL, -1) ?: -1
     // Some builds report no scale (0); dividing by it would throw inside the battery receiver.
     val scale = (intent?.getIntExtra(BatteryManager.EXTRA_SCALE, 100) ?: 100).takeIf { it > 0 } ?: 100

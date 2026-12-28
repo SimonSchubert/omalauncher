@@ -17,11 +17,11 @@ trap 'rm -rf "$WORK"' EXIT
 # Pinned, so a build ships exactly the versions whose source the licenses screen links to
 # (ui/LicensesScreen.kt): update a version, its SHA256 and the source links there together.
 # The SHA256s are the ones termux-packages pins in packages/<name>/build.sh.
-PROOT=5.1.107.102
-TALLOC=2.5.0
+PROOT=5.1.107.106
+TALLOC=2.6.0
 SHMEM=0.7
 # The NDK Termux builds proot with (its clang version string), and one GitHub's Ubuntu runners have.
-# app/build.gradle.kts builds wlbridge with it too, and CI installs it from here.
+# app/build.gradle.kts builds the apps' C with it too, and CI installs it from here.
 NDK_VERSION=30.0.16248370
 
 fetch() {
@@ -33,7 +33,7 @@ fetch() {
 }
 
 fetch talloc "https://www.samba.org/ftp/talloc/talloc-$TALLOC.tar.gz" \
-  912afa237510ae542a7733998eb18a12bcda35ab6729c8e2ddb43e8d0ebab007
+  26e4cfaaf37ef924b453079fcc08ef5deb612caf6579b11fe29ebedd6f60d93d
 fetch libandroid-shmem "https://github.com/termux/libandroid-shmem/archive/refs/tags/v$SHMEM.tar.gz" \
   1e5ff8459bc0a8c229dd8a94b27d119987e09ef3414331c2b5ebfff20b98e867
 
@@ -42,7 +42,7 @@ if [ -n "${PROOT_SRC:-}" ]; then
   mkdir -p "$SRC" && (cd "$PROOT_SRC" && tar cf - --exclude .git .) | (cd "$SRC" && tar xf -)
 else
   fetch proot "https://github.com/termux/proot/archive/v$PROOT.zip" \
-    30d12a6e2cc4147123756ff58edea262d3083bbc238c12d0ab9b39e3d1c40852
+    e2c0731f03a8b8812217dd51a08e3cb88586ce96d461d1fd2789050509403cda
   for p in "$ROOT"/patches/proot/*.patch; do
     echo "applying $(basename "$p")"
     patch -d "$SRC" -p1 --quiet < "$p"

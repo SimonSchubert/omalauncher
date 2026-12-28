@@ -45,6 +45,7 @@ import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.util.concurrent.atomic.AtomicBoolean
 
 /** Android requires notification access before an app may see other apps' media sessions. */
 class MediaListener : NotificationListenerService() {
@@ -125,6 +126,7 @@ class Media(
 
     private var artTrack: List<Any?>? = null
     private var artSerial = 0
+    private val metadataChanged = AtomicBoolean()
 
     fun art(src: String): Bitmap? = art?.takeIf { it.first == src }?.second
 
@@ -167,7 +169,8 @@ class Media(
                 val track = listOf(MediaMetadata.METADATA_KEY_MEDIA_ID, MediaMetadata.METADATA_KEY_TITLE, MediaMetadata.METADATA_KEY_ARTIST, MediaMetadata.METADATA_KEY_ALBUM).map { m.getString(it) }
                 listOf(c.packageName, track, b.width, b.height)
             }
-        if (artKey != artTrack) {
+        val newPixels = metadataChanged.getAndSet(false) && bitmap != null && art?.second?.sameAs(bitmap) == false
+        if (artKey != artTrack || newPixels) {
             artTrack = artKey
             art = bitmap?.let { "media:art:${++artSerial}" to it }
         }
@@ -203,6 +206,7 @@ class Media(
                     }
 
                     override fun onMetadataChanged(metadata: MediaMetadata?) {
+                        metadataChanged.set(true)
                         trySend(Unit)
                     }
 

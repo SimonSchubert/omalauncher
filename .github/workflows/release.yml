@@ -17,13 +17,6 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: actions/setup-java@v6
-        with:
-          distribution: temurin
-          java-version: 25
-
-      - uses: gradle/actions/setup-gradle@v6
-
       - name: Check the tag matches the app version and has Play notes
         id: version
         run: |
@@ -41,42 +34,12 @@ jobs:
           echo "name=$name" >> "$GITHUB_OUTPUT"
           echo "notes=$notes" >> "$GITHUB_OUTPUT"
 
-      - name: Fetch proot
-        run: |
-          sudo apt-get update -q && sudo apt-get install -yq libarchive-tools
-          ndk=$(sed -n 's/^NDK_VERSION=//p' scripts/fetch-proot.sh)
-          [ -d "$ANDROID_HOME/ndk/$ndk" ] || yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;$ndk" >/dev/null
-          scripts/fetch-proot.sh
-
-      # libghostty-vt, omaterminal's engine: in the APK and in the tests, as in CI. Built fresh, without CI's cache.
-      - name: Build libghostty-vt
-        run: scripts/fetch-ghostty-vt.sh
-
-      - name: Build sherpa-onnx
-        run: |
-          cmake=$(sed -n 's/^CMAKE_VERSION=//p' scripts/fetch-sherpa.sh)
-          [ -d "$ANDROID_HOME/cmake/$cmake" ] || yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "cmake;$cmake" >/dev/null
-          JAVA_HOME=$JAVA_HOME_17_X64 scripts/fetch-sherpa.sh
-
-      # The upload key, so the APK has the fingerprint assetlinks.json already lists.
-      - name: Write the signing key
-        env:
-          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
-          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-        run: |
-          if [ -z "$KEYSTORE_BASE64" ]; then
-            echo "The KEYSTORE_* secrets aren't set; the APK would be debug-signed" >&2
-            exit 1
-          fi
-          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/upload.jks"
-          cat > keystore.properties <<EOF
-          storeFile=$RUNNER_TEMP/upload.jks
-          storePassword=$KEYSTORE_PASSWORD
-          keyAlias=$KEY_ALIAS
-          keyPassword=$KEY_PASSWORD
-          EOF
+      - uses: ./.github/actions/release-setup
+        with:
+          keystore-base64: ${{ secrets.KEYSTORE_BASE64 }}
+          keystore-password: ${{ secrets.KEYSTORE_PASSWORD }}
+          key-alias: ${{ secrets.KEY_ALIAS }}
+          key-password: ${{ secrets.KEY_PASSWORD }}
 
       - name: Test and build
         # The play AAB too, only for its R8 mapping: fastlane uploads one built locally, which maps the same.

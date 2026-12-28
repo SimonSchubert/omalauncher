@@ -24,6 +24,7 @@ data class GuestEntry(
  */
 class GuestFs(
     private val hostOf: (String) -> File,
+    private val guestOf: (File) -> String? = { null },
     private val inside: (File) -> Boolean = { true },
 ) {
     fun normalize(path: String): String {
@@ -64,7 +65,8 @@ class GuestFs(
             if (follow && Files.isSymbolicLink(host)) {
                 // Like the kernel's ELOOP: left unfollowed, Android would follow the link itself, out of the rootfs.
                 if (++hops > 40) throw IOException("too many levels of symbolic links: $path")
-                val target = Files.readSymbolicLink(host).toString()
+                val link = Files.readSymbolicLink(host).toString()
+                val target = prootHardLink(link) ?: link
                 if (target.startsWith("/")) current = ""
                 target.split('/').filter { it.isNotEmpty() && it != "." }.asReversed().forEach(pending::addFirst)
             } else {
@@ -73,6 +75,8 @@ class GuestFs(
         }
         return current.ifEmpty { "/" }
     }
+
+    private fun prootHardLink(target: String): String? = File(target).takeIf { it.isAbsolute && it.name.startsWith(PROOT_HARD_LINK) }?.let(guestOf)
 
     /**
      * The Android file for a guest path, symlinks resolved in the guest. It's never one the guest
@@ -207,6 +211,19 @@ class GuestFs(
     private fun checkName(name: String) {
         if (name.isBlank() || '/' in name || name == "." || name == "..") throw IOException("invalid name")
     }
+
+    private companion object {
+        const val PROOT_HARD_LINK = ".l2s."
+    }
+}
+
+fun canonicalGuestPath(
+    host: File,
+    canonicalMounts: List<Pair<String, File>>,
+): String? {
+    val real = File(host.parentFile?.canonicalFile ?: return null, host.name)
+    val (guest, dir) = canonicalMounts.firstOrNull { (_, dir) -> real.startsWith(dir) } ?: return null
+    return guest + "/" + real.relativeTo(dir).path
 }
 
 fun copyName(

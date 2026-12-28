@@ -10,6 +10,7 @@ import androidx.compose.runtime.mutableStateListOf
 import dev.omalauncher.linux.LinuxApp
 import dev.omalauncher.upgrade.Versioned
 import dev.omalauncher.upgrade.mapObjects
+import dev.omalauncher.widgets.lang.STORE_APP
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -49,6 +50,8 @@ data class Shortcut(
     override val size get() = 1 to 1
     override val minSize get() = 1 to 1
     override val resizable get() = false
+
+    val isStore get() = key == STORE_APP
 }
 
 data class Folder(
@@ -67,6 +70,17 @@ data class FolderEntry(
     val page: Int,
     val name: String? = null,
 )
+
+internal fun <T> putBack(
+    before: List<T>,
+    now: List<T>,
+    keys: Set<String>,
+    keyOf: (T) -> String,
+): List<T> {
+    val current = now.associateBy(keyOf)
+    val known = before.mapTo(HashSet(), keyOf)
+    return before.mapNotNull { if (keyOf(it) in keys) it else current[keyOf(it)] } + now.filter { keyOf(it) !in known }
+}
 
 /** Folders are saved apart from the apps, so a launcher that predates them still reads its apps (each back on the grid on its own). */
 class Shortcuts(
@@ -211,6 +225,13 @@ class Shortcuts(
         page: Int,
     ) = add(Shortcut("linux:" + app.id, page, app.name, linux = app))
 
+    fun removeLinux(id: String) {
+        val key = "linux:$id"
+        if (items.none { it.key == key }) return
+        layout.remove(key)
+        remove(key)
+    }
+
     fun addAndroidShortcut(
         shortcut: AndroidShortcut,
         page: Int,
@@ -220,6 +241,11 @@ class Shortcuts(
         spec: WidgetSpec,
         page: Int,
     ) = add(Shortcut(keyOf(spec), page, spec.name, owl = spec.file.name))
+
+    fun addStore(
+        label: String,
+        page: Int,
+    ) = add(Shortcut(STORE_APP, page, label))
 
     fun removeOwl(spec: WidgetSpec) {
         val key = keyOf(spec)
@@ -303,6 +329,28 @@ class Shortcuts(
         }
         items.removeAll { it.key == key }
         tidy()
+        save()
+    }
+
+    class Kept(
+        val keys: Set<String>,
+        val items: List<Shortcut>,
+        val folders: List<FolderEntry>,
+    )
+
+    fun keep(key: String): Kept {
+        val folder = items.firstOrNull { it.key == key }?.folder ?: key
+        val keys = items.filter { it.folder == folder }.mapTo(hashSetOf(key, folder)) { it.key }
+        return Kept(keys, items.toList(), folderEntries.toList())
+    }
+
+    fun putBack(kept: Kept) {
+        val apps = putBack(kept.items, items, kept.keys) { it.key }
+        val folders = putBack(kept.folders, folderEntries, kept.keys) { it.key }
+        items.clear()
+        items += apps
+        folderEntries.clear()
+        folderEntries += folders
         save()
     }
 

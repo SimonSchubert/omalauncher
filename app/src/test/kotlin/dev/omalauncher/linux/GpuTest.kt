@@ -95,6 +95,50 @@ class GpuTest {
         assertTrue(script.contains("tar -xJf '/usr/local/share/omalauncher/mesa-zink.tar.xz' -C / &&"))
     }
 
+    private fun probe(
+        kind: GpuKind,
+        vulkaninfo: String,
+    ): Pair<Int, String> {
+        val dir = Files.createTempDirectory("gpu-probe").toFile()
+        try {
+            mapOf("vulkaninfo" to vulkaninfo, "eglinfo" to "echo \"renderer: zink tiler=\$PANVK_KBASE_TILER_IR\"").forEach { (name, body) ->
+                File(dir, name).apply { writeText("#!/bin/sh\n$body\n") }.setExecutable(true)
+            }
+            val process =
+                ProcessBuilder("sh", "-c", GpuDrivers.probeScript(GpuDrivers.of(kind)))
+                    .redirectErrorStream(true)
+                    .apply { environment()["PATH"] = dir.path + ":" + environment()["PATH"] }
+                    .start()
+            val output = process.inputStream.bufferedReader().readText()
+            return process.waitFor() to output
+        } finally {
+            dir.deleteRecursively()
+        }
+    }
+
+    @Test fun aMaliDriverThatLoadsIsNotTriedAgain() {
+        val (code, output) = probe(GpuKind.MALI, "echo deviceName = Mali-G610; echo driverID = DRIVER_ID_MESA_PANVK")
+        assertEquals(0, code)
+        assertFalse(GpuDrivers.PASSED_ON_RETRY in output)
+        assertTrue(output, "zink tiler=\n" in output)
+    }
+
+    @Test fun aMaliDriverThatFailsIsTriedWithItsRetrySettings() {
+        val (code, output) = probe(GpuKind.MALI, "[ \"\$PANVK_KBASE_TILER_IR\" = 0 ] || exit 1; echo deviceName = Mali-G715; echo driverID = DRIVER_ID_MESA_PANVK")
+        assertEquals(0, code)
+        assertTrue(output, GpuDrivers.PASSED_ON_RETRY in output)
+        assertTrue(output, "zink tiler=0\n" in output)
+    }
+
+    @Test fun aDriverThatFailsBothWaysFailsTheCheck() {
+        for (kind in GpuKind.entries) {
+            val (code, output) = probe(kind, "exit 1")
+            assertEquals(1, code)
+            assertTrue(output, "driver did not load" in output)
+            assertFalse(GpuDrivers.PASSED_ON_RETRY in output)
+        }
+    }
+
     @Test fun turnipScriptPinsTheKgslPackageAndTheExtractedLibrary() {
         val driver = GpuDrivers.of(GpuKind.TURNIP)
         val script = GpuDrivers.installScript(driver)
@@ -121,13 +165,14 @@ class GpuTest {
         assertTrue(probe.contains("export LIBGL_DRIVERS_PATH='/usr/local/omalauncher-mesa/lib/dri';"))
         assertTrue(probe.contains("export __EGL_VENDOR_LIBRARY_FILENAMES='/usr/local/share/glvnd/egl_vendor.d/50_mesa.json';"))
         val extractAt = script.indexOf("tar -xJf '/usr/local/share/omalauncher/mesa-zink.tar.xz' -C / &&")
-        val tarHashAt = script.indexOf("2f9a58343997e972bd2c82bb78c6a30fbbda342ac3e0df4ad148732ced541f93")
+        val tarHashAt = script.indexOf("a30dd5304facc98efb6e82d273bc920b8dd0040b9bbd7f5bb86f20ca2a8ea439")
         assertTrue(tarHashAt >= 0 && extractAt > tarHashAt)
+        assertTrue(script.indexOf("rm -rf '/usr/local/omalauncher-mesa' && tar -xJf") > tarHashAt)
         assertFalse(script.contains("--absolute-names"))
         assertTrue(script.contains("! grep -Ev '^usr/local/omalauncher-mesa/'"))
         assertTrue(script.contains("/usr/local/omalauncher-mesa/lib/libEGL_mesa.so"))
-        assertTrue(script.contains("bf9ea007f4babd55c86cfe87e8fd7b0cfa47e78fc34aa89b72fa60c7b84837e9"))
-        assertTrue(script.contains("{ grep -qx '2f9a58343997e972bd2c82bb78c6a30fbbda342ac3e0df4ad148732ced541f93' '/usr/local/omalauncher-mesa/bundle.sha256'"))
+        assertTrue(script.contains("be785869a16e728d03d6f1d19ac7d7079c35705009f3b50c725407ca3d694d4a"))
+        assertTrue(script.contains("{ grep -qx 'a30dd5304facc98efb6e82d273bc920b8dd0040b9bbd7f5bb86f20ca2a8ea439' '/usr/local/omalauncher-mesa/bundle.sha256'"))
         assertTrue(script.indexOf("> '/usr/local/omalauncher-mesa/bundle.sha256'") > extractAt)
         assertEquals("Adreno", driver.label)
     }

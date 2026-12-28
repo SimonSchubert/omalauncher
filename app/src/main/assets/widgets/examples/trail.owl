@@ -1,0 +1,329 @@
+widget "trail" {
+  size: 6x4
+  minSize: 4x3
+  fps: 20
+
+  meta { owl: 33; description: "A pixel-art walk in one tile: your steps against a daily goal, the metres climbed and descended from the barometer, and a live trace of how the phone moves. Mark waypoints along the way; tap for the full view."; version: "2.2"; license: "MIT"; category: "system" }
+
+  // The phone's sensors, read while the tile or its screen shows. Only the steps need permission.
+  source s = android.steps
+  source e = android.environment
+  source a = android.acceleration
+  source c = android.compass
+  source now = clock every 1m
+
+  state goal = 8000 persist
+  state day = "" persist
+  state climb = 0 persist
+  state descent = 0 persist
+  state ref = null persist
+  state refT = 0 persist
+  state smooth = null
+  state alts = [] persist
+  state marks = [] persist
+
+  state trace = []
+  state tick = 0
+  state peak = 0
+
+  let names = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"]
+  let goals = [4000, 6000, 8000, 10000, 12000, 15000]
+  let km = s.today * 0.75 / 1000
+  let alt = e == null ? null : e.altitude
+  let heading = c != null && c.available ? c.heading : null
+  let altVals = alts.map(p => p.alt)
+  let today = now == null ? null : fmtTime(now, "yyyy-MM-dd")
+
+  // A new day starts the climb and the altitude line again; waypoints stay until cleared.
+  on today first {
+    if value != null && value != day {
+      day = value
+      climb = 0
+      descent = 0
+      alts = []
+      ref = null
+    }
+  }
+
+  // Climb follows the altitude smoothed over about ten seconds, as moving the phone briskly sways the pressure it
+  // reads, and counts changes of 3 m or more, so the barometer's jitter doesn't add up. After a gap of two hours or
+  // more the weather has moved the pressure as much as a hill would, so it starts again from where it is.
+  on e first {
+    if value != null && value.altitude != null && now != null {
+      smooth = smooth == null || now - refT > 60 ? value.altitude : smooth + (value.altitude - smooth) * 0.1
+      let h = smooth
+      if ref == null || now - refT > 7200 {
+        ref = h
+      } else if h - ref >= 3 {
+        climb = climb + h - ref
+        ref = h
+      } else if ref - h >= 3 {
+        descent = descent + ref - h
+        ref = h
+      }
+      refT = now
+      if len(alts) == 0 || now - alts[len(alts) - 1].t >= 300 {
+        alts = (alts + [{t: now, alt: h}]).filter(p => now - p.t < 86400)
+      }
+    }
+  }
+
+  // The motion trace: x, y and z twenty times a second, the last four seconds of them.
+  every frame {
+    tick = tick + dt
+    if tick >= 0.05 {
+      tick = 0
+      trace = (trace + [[a.x ?? 0, a.y ?? 0, a.z ?? 0]]).drop(max(0, len(trace) - 79))
+    }
+    peak = max(a.force ?? 0, peak - dt * 4)
+  }
+
+  // One art pixel in dp on the tile, so its pieces share a grid.
+  let P = max(2, floor(min(tileWidth ?? 300, tileHeight ?? 200) / 62))
+  let climbText = "↑${round(climb)}M ↓${round(descent)}M"
+  let FONT = {"A": ["aaa", "a.a", "aaa", "a.a", "a.a"], "B": ["aa.", "a.a", "aaa", "a.a", "aaa"], "C": ["aaa", "a..", "a..", "a..", "aaa"], "D": ["aa.", "a.a", "a.a", "a.a", "aa."], "E": ["aaa", "a..", "aa.", "a..", "aaa"], "F": ["aaa", "a..", "aa.", "a..", "a.."], "G": ["aaa", "a..", "a.a", "a.a", "aaa"], "H": ["a.a", "a.a", "aaa", "a.a", "a.a"], "I": ["aaa", ".a.", ".a.", ".a.", "aaa"], "J": ["..a", "..a", "..a", "a.a", ".a."], "K": ["a..a", "a.a.", "aa..", "a.a.", "a..a"], "L": ["a..", "a..", "a..", "a..", "aaa"], "M": ["a...a", "aa.aa", "a.a.a", "a...a", "a...a"], "N": ["a..a", "aa.a", "a.aa", "a..a", "a..a"], "O": ["aaa", "a.a", "a.a", "a.a", "aaa"], "P": ["aaa", "a.a", "aaa", "a..", "a.."], "Q": ["aaa", "a.a", "a.a", "aaa", "..a"], "R": ["aaa", "a.a", "aa.", "a.a", "a.a"], "S": ["aaa", "a..", "aaa", "..a", "aaa"], "T": ["aaa", ".a.", ".a.", ".a.", ".a."], "U": ["a.a", "a.a", "a.a", "a.a", "aaa"], "V": ["a.a", "a.a", "a.a", "a.a", ".a."], "W": ["a...a", "a...a", "a.a.a", "aa.aa", "a...a"], "X": ["a.a", "a.a", ".a.", "a.a", "a.a"], "Y": ["a.a", "a.a", ".a.", ".a.", ".a."], "Z": ["aaa", "..a", ".a.", "a..", "aaa"], "0": ["aaa", "a.a", "a.a", "a.a", "aaa"], "1": [".a.", "aa.", ".a.", ".a.", "aaa"], "2": ["aaa", "..a", "aaa", "a..", "aaa"], "3": ["aaa", "..a", "aaa", "..a", "aaa"], "4": ["a.a", "a.a", "aaa", "..a", "..a"], "5": ["aaa", "a..", "aaa", "..a", "aaa"], "6": ["aaa", "a..", "aaa", "a.a", "aaa"], "7": ["aaa", "..a", "..a", "..a", "..a"], "8": ["aaa", "a.a", "aaa", "a.a", "aaa"], "9": ["aaa", "a.a", "aaa", "..a", "aaa"], "-": ["...", "...", "aaa", "...", "..."], "+": ["...", ".a.", "aaa", ".a.", "..."], ".": ["...", "...", "...", "...", ".a."], ":": ["...", ".a.", "...", ".a.", "..."], "/": ["..a", "..a", ".a.", "a..", "a.."], "%": ["a.a", "..a", ".a.", "a..", "a.a"], " ": ["..", "..", "..", "..", ".."], "?": ["aa.", "..a", ".a.", "...", ".a."], "↑": [".a.", "aaa", ".a.", ".a.", ".a."], "↓": [".a.", ".a.", ".a.", "aaa", ".a."], "⚑": ["aaa", "aaa", "a..", "a..", "a.."], ",": ["...", "...", "...", ".a.", "a.."]}
+
+  onTap: screen()
+
+  component Pix(txt, px = 3, z = 1, c = foreground) {
+    let gs = range(len(txt)).map(i => get(FONT, sub(txt, i, i + 1), get(FONT, upper(sub(txt, i, i + 1)), FONT["?"])))
+    let xs = range(len(gs)).map(i => sum(take(gs, i).map(g => len(g[0]) + 1)))
+    Canvas {
+      width: max(1, len(gs) == 0 ? 1 : xs[len(gs) - 1] + len(gs[len(gs) - 1][0])) * px * z
+      height: 5 * px * z
+      for i in range(len(gs)) {
+        sprite(gs[i], xs[i] * px * z, 0, px * z, palette: {a: c})
+      }
+    }
+  }
+
+  component StepRing(px = 3) {
+    Canvas {
+      let gw = floor(width / px)
+      let gh = floor(height / px)
+      let ox = floor((width - gw * px) / 2)
+      let oy = floor((height - gh * px) / 2)
+      let C = floor(gw / 2)
+      let Cy = floor(gh / 2)
+      let R = min(C, Cy) - 2
+      let done = clamp(s.today / goal, 0, 1) * 360
+      let lap = clamp(s.today / goal - 1, 0, 1) * 360
+      let ring = range(R * 7).map(i => i * 360 / (R * 7)).map(a => [round(C + R * sin(rad(a))), round(Cy - R * cos(rad(a))), a])
+      let inner = range((R - 3) * 7).map(i => i * 360 / ((R - 3) * 7)).filter(a => a < lap).map(a => [round(C + (R - 3) * sin(rad(a))), round(Cy - (R - 3) * cos(rad(a)))])
+      let num = s.granted ? "${s.today}" : "ALLOW"
+      let z = (len(num) * 4 - 1) * 2 <= R * 2 - 6 ? 2 : 1
+      let lines = [
+        {t: num, y: Cy - 4 - 2 * z, z: z, c: s.granted ? foreground : red},
+        {t: "${round(km * 10) / 10}KM", y: Cy + 5, z: 1, c: muted}
+      ]
+      for q in ring {
+        rect(ox + q[0] * px, oy + q[1] * px, px, px, fill: q[2] < done ? (s.today >= goal ? green : foreground) : border)
+      }
+      for q in inner {
+        rect(ox + q[0] * px, oy + q[1] * px, px, px, fill: green)
+      }
+      for k in range(3) {
+        rect(ox + round(C + (R - k) * sin(rad(done))) * px, oy + round(Cy - (R - k) * cos(rad(done))) * px, px, px, fill: red)
+      }
+      for l in lines {
+        let gs = range(len(l.t)).map(i => get(FONT, sub(l.t, i, i + 1), get(FONT, upper(sub(l.t, i, i + 1)), FONT["?"])))
+        let xs = range(len(gs)).map(i => sum(take(gs, i).map(g => len(g[0]) + 1)))
+        let tw = len(gs) == 0 ? 0 : xs[len(gs) - 1] + len(gs[len(gs) - 1][0])
+        for i in range(len(gs)) {
+          sprite(gs[i], ox + (C - floor(tw * l.z / 2) + xs[i] * l.z) * px, oy + l.y * px, px * l.z, palette: {a: l.c})
+        }
+      }
+    }
+  }
+
+  component Trace(px = 3) {
+    Canvas {
+      let gw = floor(width / px)
+      let gh = floor(height / px)
+      let mid = floor(gh / 2)
+      let n = len(trace)
+      for j in range(gw) {
+        if j % 2 == 0 {
+          rect(j * px, mid * px, px, px, fill: border)
+        }
+      }
+      if n > 1 {
+        for j in range(gw) {
+          let v = trace[floor(j * (n - 1) / max(gw - 1, 1))]
+          for k in range(3) {
+            rect(j * px, (mid - round(clamp(v[2 - k] / 12, -1, 1) * (mid - 1))) * px, px, px, fill: [muted, foreground, red][k])
+          }
+        }
+      }
+    }
+  }
+
+  component AltLine(px = 3) {
+    Canvas {
+      let gw = floor(width / px)
+      let gh = floor(height / px)
+      let lo = min(altVals)
+      let hi = max(altVals)
+      if len(altVals) > 1 {
+        for j in range(gw) {
+          let v = altVals[floor(j * (len(altVals) - 1) / max(gw - 1, 1))]
+          let y = gh - 1 - round((v - lo) / max(hi - lo, 4) * (gh - 1))
+          rect(j * px, y * px, px, px, fill: foreground)
+          for k in range(gh - 1 - y) {
+            if (j + k) % 2 == 0 {
+              rect(j * px, (y + 1 + k) * px, px, px, fill: border)
+            }
+          }
+        }
+      }
+    }
+  }
+
+  component Stat(label, value, px = 3, tint = foreground) {
+    Column {
+      gap: px * 2
+      Pix { txt: label; px: px; c: muted }
+      Pix { txt: value; px: px; z: 2; c: tint }
+    }
+  }
+
+  Row {
+    gap: P * 3
+    fill: true
+    if !s.available {
+      Column { weight: 1; justify: center; align: center; Pix { txt: "NO STEPS"; px: P; c: muted } }
+    } else {
+      StepRing { px: P; weight: 1; fill: height }
+    }
+    Column {
+      weight: 1
+      gap: P * 3
+      justify: center
+      if alt != null {
+        Pix { txt: climbText; px: P; c: foreground }
+        if len(altVals) > 1 {
+          AltLine { px: P; height: P * 6; fill: width }
+        }
+      }
+      Trace { px: P; weight: 1; fill: width }
+      Row {
+        Pix { txt: "${len(marks)}⚑"; px: P; c: muted }
+        Spacer { weight: 1 }
+        Box {
+          padding: P * 2
+          onTap: { marks = take([{t: now, h: heading, alt: alt, steps: s.today}] + marks, 30); haptic() }
+          Pix { txt: "+FLAG"; px: P; c: red }
+        }
+      }
+    }
+  }
+
+  screen {
+    title: "trail"
+    Column {
+      scroll: true
+      gap: 18
+
+      if !s.available {
+        Text { text: "This phone has no step counter."; color: muted }
+      } else if !s.granted {
+        Column {
+          gap: 6
+          Text { text: "Allow step counting to see your steps against a daily goal. They stay on the phone."; color: muted }
+          Button { text: "allow step counting"; onTap: steps("request") }
+        }
+      } else {
+        Column {
+          gap: 8
+          StepRing { px: 4; height: 240; fill: width }
+          Row {
+            gap: 6
+            justify: center
+            fill: width
+            for g in goals {
+              Text { text: g == goal ? "[${g / 1000}k]" : " ${g / 1000}k "; color: g == goal ? red : muted; onTap: goal = g }
+            }
+          }
+          if s.since != null && fmtTime(s.since, "HH:mm") != "00:00" {
+            Text { text: "counting since ${fmtTime(s.since, "HH:mm")}"; style: small; color: muted; align: center }
+          }
+        }
+      }
+
+      if alt != null {
+        Column {
+          gap: 8
+          Pix { txt: "CLIMB"; px: 3; c: muted }
+          Grid {
+            columns: 3
+            gap: 12
+            Stat { label: "UP"; value: "${round(climb)}M"; tint: red }
+            Stat { label: "DOWN"; value: "${round(descent)}M"; tint: muted }
+            Stat { label: "ALT"; value: "${round(alt)}M" }
+          }
+          if len(altVals) > 1 {
+            Text { text: "today, ${round(min(altVals))} to ${round(max(altVals))} m"; style: small; color: muted }
+            AltLine { px: 3; height: 72; fill: width }
+          }
+          Text { text: "restart climb"; style: small; color: accent; onTap: { climb = 0; descent = 0; ref = null; alts = [] } }
+        }
+      }
+
+      Column {
+        gap: 8
+        Pix { txt: "MOTION  X Y Z"; px: 3; c: muted }
+        Trace { px: 4; height: 140; fill: width }
+        Grid {
+          columns: 4
+          gap: 8
+          Stat { label: "X"; value: "${round((a.x ?? 0) * 10) / 10}"; tint: red }
+          Stat { label: "Y"; value: "${round((a.y ?? 0) * 10) / 10}" }
+          Stat { label: "Z"; value: "${round((a.z ?? 0) * 10) / 10}"; tint: muted }
+          Stat { label: "PEAK"; value: "${round(peak)}"; tint: peak > 10 ? red : foreground }
+        }
+      }
+
+      Column {
+        gap: 8
+        Row {
+          gap: 8
+          Pix { txt: "WAYPOINTS"; px: 3; c: muted }
+          Spacer { weight: 1 }
+          if len(marks) > 0 {
+            Text { text: "clear"; style: small; color: red; onTap: marks = [] }
+          }
+          Text {
+            text: "+ mark"
+            style: small
+            color: red
+            onTap: { marks = take([{t: now, h: heading, alt: alt, steps: s.today}] + marks, 30); haptic() }
+          }
+        }
+        if len(marks) == 0 {
+          Text { text: "Mark a spot to keep the time, the altitude, your steps and the way you faced. Tap one to remove it."; color: muted }
+        }
+        for mk in marks key mk.t {
+          let turn = mk.h == null || heading == null ? null : ((mk.h - heading + 540) % 360) - 180
+          Row {
+            gap: 10
+            onTap: marks = marks.filter(k => k.t != mk.t)
+            Text { text: mk.t == null ? "…" : fmtTime(mk.t, "HH:mm"); fontWeight: 600; width: 48 }
+            Column {
+              weight: 1
+              gap: 0
+              Text {
+                text: join([mk.alt != null && alt != null ? "${round(mk.alt)} m, ${alt >= mk.alt ? "+" : ""}${round(alt - mk.alt)} m since" : null, s.granted ? "${fmtNum(max(0, s.today - mk.steps))} steps ago" : null].filter(x => x != null), " · ")
+                maxLines: 1
+              }
+              if turn != null {
+                Text { text: abs(turn) < 10 ? "facing the way you faced" : turn > 0 ? "turn ${round(turn)}° right to face its way" : "turn ${round(-turn)}° left to face its way"; style: small; color: abs(turn) < 10 ? green : muted }
+              }
+            }
+          }
+        }
+      }
+
+      Button { text: "close"; onTap: close() }
+    }
+  }
+}

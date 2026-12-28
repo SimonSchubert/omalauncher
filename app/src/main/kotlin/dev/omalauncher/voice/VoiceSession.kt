@@ -24,12 +24,11 @@ import dev.omalauncher.linux.AgentStore
 import dev.omalauncher.linux.JobState
 import dev.omalauncher.linux.Proot
 import dev.omalauncher.linux.killTree
-import dev.omalauncher.wayland.GuestImages
+import dev.omalauncher.linux.GuestImages
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
 import java.lang.ref.Reference
@@ -45,13 +44,15 @@ class VoiceSession(
     enum class Phase { Off, Starting, Idle, Thinking, Working, Approval }
 
     /**
-     * A line of the conversation: [who] is "you", "agent", "note", "image" (one the agent read: [text] is a file in
-     * [dir], a bar, then its guest path) or "you-image" (one the user attached: [text] is its file, a bar, its guest path).
+     * A line of the conversation: [who] is "you", "agent", "note", "image" (one the agent read) or "you-image" (one the
+     * user attached). An image's [text] is its file, a bar, then its guest path.
      */
     data class Entry(
         val who: String,
         val text: String,
-    )
+    ) {
+        val byUser get() = who == "you" || who == "you-image"
+    }
 
     data class Approval(
         val id: String,
@@ -59,8 +60,9 @@ class VoiceSession(
         val label: String,
         val said: String,
         val detail: String,
-        val key: String,
+        val key: String?,
         val choices: List<String>? = null,
+        val yesNo: Boolean = false,
     )
 
     data class About(
@@ -171,7 +173,7 @@ class VoiceSession(
 
     fun detach(a: Attachment) {
         attached.remove(a)
-        if (a is Attachment.Picture) files.execute { a.file.delete() }
+        if (a is Attachment.Picture) store.afterWrites { a.file.delete() }
     }
 
     var reply by mutableStateOf("")
@@ -198,11 +200,24 @@ class VoiceSession(
         private set
     val busy get() = turns > 0
 
+    val messageWaits get() = turns > 1 && link?.foldsPrompts == false
+
     var approveAll by mutableStateOf(false)
         private set
 
     var typing by mutableStateOf(false)
         private set
+
+    var unseen by mutableStateOf<String?>(null)
+        private set
+
+    fun seen() {
+        unseen = null
+    }
+
+    private fun tell(text: String?) {
+        if (typing && screens == 0) unseen = text
+    }
 
     private var toldTyping = false
 
@@ -245,40 +260,39 @@ class VoiceSession(
     /** A write to a full pipe blocks. */
     private val writer = Executors.newSingleThreadExecutor { Thread(it, "voice-write").apply { isDaemon = true } }
 
-    private val files = Executors.newSingleThreadExecutor { Thread(it, "voice-files").apply { isDaemon = true } }
-
-    val dir get() = File(context.filesDir, "voice")
+    private val store = VoiceStore(File(context.filesDir, "voice"))
 
     /** Not in /tmp, which is emptied as the launcher starts. */
     private fun trace(
         way: Char,
         line: String,
-    ) = files.execute {
+    ) = store.afterWrites {
         runCatching {
             val log = File(proot.home, ".cache/omalauncher/voice-agent.log").apply { parentFile?.mkdirs() }
             if (log.length() > 1_000_000) log.writeText(log.readText().takeLast(500_000))
             log.appendText("${System.currentTimeMillis() % 100_000_000} $way ${line.take(4000)}\n")
         }
     }
-    private val settingsFile get() = File(dir, "settings.json")
 
     /**
      * Compose: the first to ask for the session can be the drawer's snapshotFlow, whose snapshot is read-only, and a
      * write there throws: the states below start with these settings instead of being written in init.
      */
-    private val saved = readJson(settingsFile)
+    private val saved = store.settings()
 
-    // Saved in three letters ("deu") before Speaker named the engine's languages in two.
-    var language by mutableStateOf(saved?.optString("language")?.ifEmpty { null }?.let(AppLanguage::short))
+    var language by mutableStateOf(saved.language)
         private set
 
-    var voice by mutableStateOf(saved?.optString("voice")?.ifEmpty { null })
+    var voice by mutableStateOf(saved.voice)
         private set
 
-    var rate by mutableFloatStateOf(saved?.optDouble("rate", DEFAULT_RATE.toDouble())?.toFloat()?.takeIf { it in 0.5f..2f } ?: DEFAULT_RATE)
+    var rate by mutableFloatStateOf(saved.rate)
         private set
 
-    var sendAfter by mutableLongStateOf(saved?.optLong("sendAfter", DEFAULT_SEND_AFTER)?.takeIf { it in SEND_AFTER } ?: DEFAULT_SEND_AFTER)
+    var sendAfter by mutableLongStateOf(saved.sendAfter)
+        private set
+
+    var homeBubble by mutableStateOf(saved.homeBubble)
         private set
 
     init {
@@ -302,16 +316,19 @@ class VoiceSession(
         saveSettings()
     }
 
-    private fun transcriptFile(bin: String) = File(dir, "transcript-$bin.json")
+    fun end() {
+        seen()
+        stopAgent()
+    }
 
-    private fun sessionFile(bin: String) = File(dir, "session-$bin.json")
-
-    private fun previousTranscriptFile(bin: String) = File(dir, "previous-transcript-$bin.json")
-
-    private fun previousSessionFile(bin: String) = File(dir, "previous-session-$bin.json")
+    fun showHomeBubble(on: Boolean) {
+        homeBubble = on
+        saveSettings()
+    }
 
     fun opened() {
         screens++
+        seen()
         main.removeCallbacks(idleStop)
         wake()
     }
@@ -326,10 +343,10 @@ class VoiceSession(
             }
         }
         if (agent == null) {
-            val settings = readJson(settingsFile)
-            approveAll = settings?.optBoolean("approveAll") == true
-            typing = settings?.optBoolean("typing") == true
-            val pick = wanted?.takeIf { it in voiceAgents } ?: voiceAgents.firstOrNull { it.bin == settings?.optString("agent") } ?: voiceAgents.firstOrNull { it.bin == agents.default?.bin } ?: voiceAgents.firstOrNull()
+            val settings = store.settings()
+            approveAll = settings.approveAll
+            typing = settings.typing
+            val pick = wanted?.takeIf { it in voiceAgents } ?: voiceAgents.firstOrNull { it.bin == settings.agent } ?: voiceAgents.firstOrNull { it.bin == agents.default?.bin } ?: voiceAgents.firstOrNull()
             wanted = null
             pick?.let { load(it, anyAge = anew) }
         }
@@ -350,6 +367,7 @@ class VoiceSession(
         val said = text.trim()
         if (said.isEmpty() && (attached.isEmpty() || approvals.isNotEmpty())) return
         if (agent == null) return
+        seen()
         notice = null
         hushed = false
         val kept = reply.isNotBlank()
@@ -360,9 +378,9 @@ class VoiceSession(
             saveTranscript()
             when {
                 a.choices != null -> reply(a.id, said)
-                ALWAYS.containsMatchIn(said) -> answer(a.id, true, always = true)
-                YES.containsMatchIn(said) -> answer(a.id, true)
-                NO.matches(said) -> answer(a.id, false)
+                YesNo.ALWAYS.containsMatchIn(said) -> answer(a.id, true, always = a.key != null)
+                YesNo.YES.containsMatchIn(said) -> answer(a.id, true)
+                YesNo.NO.matches(said) -> answer(a.id, false)
                 else -> answer(a.id, false, instead = said)
             }
             return
@@ -435,8 +453,8 @@ class VoiceSession(
 
     fun stop() {
         speaker.stop()
-        for (a in approvals.toList()) if (a.choices != null) reply(a.id, null) else answer(a.id, false)
         if (turns > 0) link?.cancel()
+        for (a in approvals.toList()) if (a.choices != null) reply(a.id, null) else answer(a.id, false)
         turns = 0
         endReply()
         phase = if (process?.isAlive == true) Phase.Idle else Phase.Off
@@ -451,20 +469,23 @@ class VoiceSession(
     ) {
         val a = approvals.firstOrNull { it.id == id } ?: return
         approvals.remove(a)
-        if (always) this.always += a.key
+        seen()
+        if (always && a.key != null) this.always += a.key
         val what = if (a.act.verb == Act.Verb.Run) a.act.what else a.label
         transcript += Entry("note", (if (allow) "✓ " else "✗ ") + what + if (always) " · " + str(R.string.voice_always) else "")
         saveTranscript()
         val took = link?.answer(id, allow, always, instead) ?: true
         // ACP can't take what to do instead with the refusal.
-        if (!took && instead != null) {
-            turns++
-            lastEvent = System.currentTimeMillis()
-            link?.prompt(withNote(instead))
-        }
+        if (!took && instead != null) sendNext(instead)
         for (other in approvals.toList()) if (other.choices == null && (approveAll || Steps.covered(other.key, this.always))) answer(other.id, true)
         settle()
         approvals.firstOrNull()?.let(::announce)
+    }
+
+    private fun sendNext(said: String) {
+        turns++
+        lastEvent = System.currentTimeMillis()
+        link?.prompt(withNote(said))
     }
 
     fun reply(
@@ -473,13 +494,22 @@ class VoiceSession(
     ) {
         val a = approvals.firstOrNull { it.id == id } ?: return
         approvals.remove(a)
+        seen()
         if (answer == null) {
             transcript += Entry("note", "✗ " + str(R.string.voice_skipped))
             saveTranscript()
         }
-        link?.answerQuestion(id, answer)
+        val words =
+            when {
+                !a.yesNo -> answer
+                answer == str(R.string.voice_allow) -> "yes"
+                answer == str(R.string.voice_deny) -> "no"
+                else -> answer
+            }
+        val next = link?.let { it.answerQuestion(id, words) ?: emptyList<LinkEvent>().also { if (answer != null) sendNext(answer) } }.orEmpty()
         settle()
         approvals.firstOrNull()?.let(::announce)
+        events(next)
     }
 
     fun approveEverything(on: Boolean) {
@@ -530,10 +560,8 @@ class VoiceSession(
     fun resume() {
         val a = agent ?: return
         if (busy || !canResume) return
-        runCatching { files.submit {}.get() }
-        val last = readJson(previousSessionFile(a.bin))?.optString("id")?.ifEmpty { null }
-        val lines = readLines(previousTranscriptFile(a.bin))
-        if (last == null) {
+        val previous = store.previous(a.bin)
+        if (previous == null) {
             canResume = false
             return
         }
@@ -544,15 +572,12 @@ class VoiceSession(
         if (keep != null) {
             keepPrevious(a, keep, transcript.toList())
         } else {
-            files.execute {
-                previousSessionFile(a.bin).delete()
-                previousTranscriptFile(a.bin).delete()
-            }
+            store.dropPrevious(a.bin)
             canResume = false
         }
         transcript.clear()
-        transcript += lines
-        session = last
+        transcript += previous.transcript
+        session = previous.id
         notice = null
         saveTranscript()
         saveSession()
@@ -570,7 +595,7 @@ class VoiceSession(
         transcript.clear()
         aboutNoted = false
         saveTranscript()
-        files.execute { sessionFile(a.bin).delete() }
+        store.dropSession(a.bin)
         session = null
         notice = null
     }
@@ -580,8 +605,7 @@ class VoiceSession(
         id: String,
         lines: List<Entry>,
     ) {
-        writeLines(previousTranscriptFile(a.bin), lines)
-        writeFile(previousSessionFile(a.bin), json("id" to id, "at" to System.currentTimeMillis()).toString())
+        store.savePrevious(a.bin, VoiceStore.Previous(id, lines))
         canResume = true
     }
 
@@ -594,20 +618,20 @@ class VoiceSession(
         always.clear()
         notice = null
         transcript.clear()
-        canResume = previousSessionFile(to.bin).isFile
-        val last = readJson(sessionFile(to.bin))
-        val fresh = last != null && (anyAge || System.currentTimeMillis() - last.optLong("at") < RESUME_MS)
-        session = if (fresh) last!!.optString("id").ifEmpty { null } else null
+        canResume = store.hasPrevious(to.bin)
+        val last = store.session(to.bin)
+        val fresh = last != null && (anyAge || System.currentTimeMillis() - last.at < RESUME_MS)
+        session = if (fresh) last.id else null
         if (fresh) {
-            transcript += readLines(transcriptFile(to.bin))
-            if (last!!.optBoolean("busy")) transcript += Entry("note", str(R.string.voice_note_task_stopped))
+            transcript += store.transcript(to.bin)
+            if (last.busy) transcript += Entry("note", str(R.string.voice_note_task_stopped))
         }
     }
 
     private fun start() {
         val a = agent ?: return
         var to: Process? = null
-        val l = VOICE_LINKS.getValue(a.bin).invoke { line -> to?.let { p -> writer.execute { write(p, line) } } }
+        val l = VOICE_LINKS.getValue(a.bin)({ line -> to?.let { p -> writer.execute { write(p, line) } } })
         link = l
         toldTyping = false
         sent = 0
@@ -628,9 +652,10 @@ class VoiceSession(
             runCatching {
                 p.inputStream.bufferedReader().forEachLine { line ->
                     trace('<', line)
+                    val ev = AgentLink.parse(line) ?: return@forEachLine
                     main.post {
                         if (process === p) {
-                            runCatching { events(read(l, line)) }.onFailure { Log.w(TAG, "couldn't handle the agent's line", it) }
+                            runCatching { events(read(l, ev)) }.onFailure { Log.w(TAG, "couldn't handle the agent's line", it) }
                         }
                     }
                 }
@@ -652,9 +677,9 @@ class VoiceSession(
 
     private fun read(
         l: AgentLink,
-        line: String,
+        ev: JSONObject,
     ): List<LinkEvent> =
-        runCatching { l.read(line) }.getOrElse {
+        runCatching { l.read(ev) }.getOrElse {
             Log.w(TAG, "couldn't read the agent's line", it)
             emptyList()
         }
@@ -675,11 +700,16 @@ class VoiceSession(
         process = null
         if (turns > 0) saveSession(busy = true)
         speaker.stop()
+        dropWork()
+        phase = Phase.Off
+        store.afterWrites { killTree(p) }
+    }
+
+    private fun dropWork() {
+        if (approvals.isNotEmpty()) seen()
         approvals.clear()
         turns = 0
         endReply()
-        phase = Phase.Off
-        files.execute { killTree(p) }
     }
 
     private val idleStop = Runnable { if (screens == 0 && !busy && approvals.isEmpty()) stopAgent() }
@@ -697,11 +727,9 @@ class VoiceSession(
         // The agent's output can quote the conversation: release logs get only its length.
         Log.i(TAG, "${agent?.bin} exited $code" + if (BuildConfig.DEBUG) ": ${said.takeLast(300)}" else ", ${said.length} chars of output")
         val wasBusy = busy
-        turns = 0
-        approvals.clear()
-        endReply()
+        dropWork()
         if (session != null && Regex("no conversation|not found|invalid session").containsMatchIn(said)) {
-            agent?.let { sessionFile(it.bin).delete() }
+            agent?.let { store.dropSession(it.bin) }
             session = null
             transcript += Entry("note", str(R.string.voice_note_cant_continue))
             saveTranscript()
@@ -714,6 +742,10 @@ class VoiceSession(
         } else {
             phase = Phase.Off
             if (wasBusy || screens > 0) notice = str(R.string.voice_stopped, name, complaints.lastOrNull().orEmpty().take(200))
+            if (wasBusy) {
+                tell(notice)
+                say(spoken(R.string.voice_say_failed))
+            }
         }
     }
 
@@ -779,13 +811,25 @@ class VoiceSession(
                     keptEarly = true
                     transcript += Entry("agent", e.question)
                     saveTranscript()
-                    approvals += Approval(e.id, Act(Act.Verb.Tool), e.question, e.question, "", "", e.choices)
+                    val choices = if (e.yesNo) listOf(str(R.string.voice_allow), str(R.string.voice_deny)) else e.choices
+                    approvals += Approval(e.id, Act(Act.Verb.Tool), e.question, e.question, "", null, choices, e.yesNo)
                     if (approvals.size == 1) {
                         phase = Phase.Approval
                         announce(approvals.first())
                     }
                 }
+                is LinkEvent.Withdrawn -> {
+                    val first = approvals.firstOrNull()
+                    if (approvals.removeAll { it.id == e.id }) {
+                        settle()
+                        approvals.firstOrNull()?.takeIf { it != first }?.let(::announce)
+                    }
+                }
                 is LinkEvent.Done -> {
+                    if (e.stopped && busy) {
+                        saveSession()
+                        continue
+                    }
                     // Claude ends a failed --resume with an error result.
                     val prompted = turns > 0
                     turns = (turns - 1).coerceAtLeast(0)
@@ -804,13 +848,18 @@ class VoiceSession(
                     }
                     if (turns == 0) {
                         settle()
+                        tell(notice ?: answerTo(transcript))
                         scheduleIdleStop()
                     }
                 }
+                LinkEvent.Folded -> turns = (turns - 1).coerceAtLeast(0)
                 is LinkEvent.Retrying -> notice = str(R.string.voice_retrying, e.error)
                 is LinkEvent.Failed -> {
+                    val wasBusy = busy
                     stopAgent()
                     notice = "$name: " + e.message.ifEmpty { str(R.string.voice_failed) }
+                    tell(notice)
+                    if (wasBusy) say(spoken(R.string.voice_say_failed))
                     return
                 }
             }
@@ -822,6 +871,7 @@ class VoiceSession(
     }
 
     private fun announce(a: Approval) {
+        tell(if (a.choices == null) str(R.string.voice_wants, name, said(a.act)) else a.label)
         if (a.choices == null) return say(spoken(R.string.voice_say_wants, name, said(a.act, aloud = true)))
         say(a.label)
         if (a.choices.isNotEmpty()) say(spoken(R.string.voice_say_choices, a.choices.joinToString(", ")))
@@ -885,10 +935,7 @@ class VoiceSession(
     private fun keepImage(guestPath: String) {
         val source = proot.guestFile(guestPath)?.takeIf { it.isFile } ?: return
         endReply()
-        val images = File(dir, "images").apply { mkdirs() }
-        images.listFiles()?.sortedBy { it.name }?.dropLast(29)?.forEach { it.delete() }
-        val copy = File(images, "${System.nanoTime()}.${source.extension.lowercase()}")
-        runCatching { source.copyTo(copy) }.onFailure { return }
+        val copy = store.keepImage(source) ?: return
         transcript.lastOrNull()?.takeIf { it.who == "image" && it.text.substringAfterLast('|') == guestPath }?.let {
             File(it.text.substringBefore('|')).delete()
             transcript.removeAt(transcript.lastIndex)
@@ -933,42 +980,16 @@ class VoiceSession(
 
     private fun saveTranscript() {
         val a = agent ?: return
-        writeLines(transcriptFile(a.bin), transcript)
+        store.saveTranscript(a.bin, transcript)
     }
 
     private fun saveSession(busy: Boolean = this.busy) {
         val a = agent ?: return
         val id = session ?: return
-        writeFile(sessionFile(a.bin), json("id" to id, "at" to System.currentTimeMillis(), "busy" to busy).toString())
+        store.saveSession(a.bin, id, busy)
     }
 
-    private fun saveSettings() =
-        writeFile(
-            settingsFile,
-            json("agent" to agent?.bin, "approveAll" to approveAll, "typing" to typing, "language" to language, "voice" to voice, "rate" to rate.toDouble(), "sendAfter" to sendAfter).toString(),
-        )
-
-    private fun writeFile(
-        file: File,
-        text: String,
-    ) = files.execute {
-        runCatching {
-            file.parentFile?.mkdirs()
-            val tmp = File(file.path + ".tmp")
-            tmp.writeText(text)
-            tmp.renameTo(file)
-        }
-    }
-
-    private fun readJson(file: File) = runCatching { JSONObject(file.readText()) }.getOrNull()
-
-    private fun writeLines(
-        file: File,
-        lines: List<Entry>,
-    ) = writeFile(file, JSONArray(lines.takeLast(200).map { json("who" to it.who, "text" to it.text) }).toString())
-
-    private fun readLines(file: File) =
-        runCatching { JSONArray(file.readText()).objects().map { Entry(it.optString("who"), it.optString("text")) } }.getOrNull().orEmpty()
+    private fun saveSettings() = store.save(VoiceStore.Settings(agent?.bin, approveAll, typing, language, voice, rate, sendAfter, homeBubble))
 
     companion object {
         private const val TAG = "voice"
@@ -1043,7 +1064,7 @@ class VoiceSession(
             return lines.joinToString("\n\n")
         }
 
-        internal fun said(lines: List<Entry>) = lines.any { it.who == "you" || it.who == "you-image" }
+        internal fun said(lines: List<Entry>) = lines.any { it.byUser }
 
         private const val MAX_PICTURES = 30
 
@@ -1063,94 +1084,6 @@ class VoiceSession(
                 "aloud now. You may say a little more, but keep it plain text without markdown."
         private const val TALKING_NOTE = "The user is talking again: your replies are read aloud. Keep them short and spoken, as before."
         private val SENTENCE = Regex("[.!?:;](\\s|$)|\\n")
-        /*
-         * Yes and no to a question, in the screen's languages, as speech-to-text writes them. Not \W or \b: Android's
-         * ICU counts CJK as word characters and the JVM doesn't, and Chinese has no word breaks to find anyway.
-         */
-        private const val EDGE = "[\\s\\p{P}]*"
-
-        /** How an Arabic word in -an ends, as speech-to-text writes it: a bare alef, or with the tanween before or after it. */
-        private const val AN = "(?:ا\\u064B?|\\u064Bا)"
-
-        /** Persian ی and ک, or the Arabic letters speech-to-text may write for them. */
-        private const val Y = "[یي]"
-        private const val K = "[کك]"
-
-        /** Inside a Persian compound (نمی‌خوام): a half-space, a space or nothing. */
-        private const val ZW = "[\\u200C ]?"
-
-        /** تأیید as it's spelled: تأیید, تایید, تائید. */
-        private const val TAYID = "ت[أا][یيئ]${Y}د"
-
-        /**
-         * After an Arabic yes that is also the first word of Persian sentences: not when a Persian sentence goes on,
-         * told by a letter only Persian has before any punctuation ("تمام فایل‌ها…" is all files, "موافق نیستم" I don't agree).
-         */
-        private const val NOT_PERSIAN = "(?!\\s+[^\\p{P}]*[پچژگکی\\u200C])"
-        internal val YES =
-            Regex(
-                "^$EDGE(?:(?:yes|yeah|yep|sure|ok|okay|allow|allowed|approve|go ahead|do it|go|fine|alright|please do|" +
-                    "ja|klar|si|sí|vale|claro|oui|ouais|d'accord|d’accord|vas-y|vas y|bien sûr|sim|pode|ya|iya|boleh|oke|да|конечно|давай|хорошо|ладно|можно|" +
-                    "звісно|гаразд|добре|можна|evet|tamam|tamamdır|olur|tabii|tabi|elbette|onayla|onaylıyorum|izin ver|devam et|sì|certo|certamente|va bene|d'accordo|d’accordo|vai pure|procedi|fallo|consenti|autorizza|" +
-                    // Vietnamese; capitals listed where speech-to-text may start with one (no UNICODE_CASE).
-                    "vâng|ừ|Ừ|ừm|Ừm|dạ được|đồng ý|Đồng ý|cho phép|làm đi|tiếp tục|được rồi|Được rồi|chắc chắn rồi)(?![\\p{L}\\p{N}])" +
-                    // Vietnamese yes, but only alone: "có thể…" (can …) and "được…" start other sentences.
-                    "|(?:có|Có|được|Được|dạ|Dạ)(?=$EDGE$)" +
-                    // Arabic, with the spellings speech-to-text gives a hamza (أ ا إ). The letter check after it keeps
-                    // "نعمل…" (we work …) and "تماما…" from counting as نعم and تمام.
-                    "|(?:نعم|[أاإ]يو[هةا]|موافق$NOT_PERSIAN|[أا]وافق|تمام$NOT_PERSIAN|حسن$AN|طيب|ماشي|[أا]كيد|بالت[أا]كيد|طبع$AN|بالطبع|تفضل|[أاإ]سمح|سماح|السماح|مسموح|" +
-                    "[أا]وكي|[أا]وكيه|[أا]وك|[اإ]فعلها|[اإ]فعل ذلك|[اإ]فعل هذا|نفذ ذلك|نفذه|نفذها|لا ب[أا]س|لا مانع|لا مشكل[ةه])(?![\\p{L}\\p{N}])" +
-                    // Arabic yes, but only alone: "أجل المهمة" (postpone the task), "ممكن…" (could you …), "تابع…" and
-                    // "افعل…" start other sentences.
-                    "|(?:[أا]جل|ممكن|جيد|صح|صحيح|تابع|[أا]كمل|كمل|[اإ]ستمر|[اإ]فعل|نفذ|[إاأ]ي|[إا]يه|[آأا]ه|يلا|هيا)(?=$EDGE$)" +
-                    // Persian, with ی / ي, ک / ك and the half-space as speech-to-text writes them.
-                    "|(?:بله|بل$Y|[آا]ره|[آا]ر$Y|باشه|باشد|حتم$AN|او$K$Y|او$K${Y}ه|ا$K$Y|قبوله|قبول دارم|قبول م$Y$ZW${K}نم|موافقم|" +
-                    "$TAYID م$Y$ZW${K}نم|$TAYID شد|$TAYID${K}ن|$TAYID ${K}ن|اجازه بده|اجازه م$Y${ZW}ده?م|اجازه دادم|مجازه|مجاز است|" +
-                    "انجام بده|انجامش بده|اجرا ${K}ن|اجراش ${K}ن|ادامه بده|شروع ${K}ن|بزن بر${Y}م|بفرما|بفرما[یيئ]${Y}د|" +
-                    "درسته|خوبه|عال${Y}ه|حله|مش${K}ل$Y ن${Y}ست|اش${K}ال$Y ندار[هد]|ع${Y}ب$Y ندار[هد]|مانع$Y ندار[هد]|چرا ${K}ه نه)(?![\\p{L}\\p{N}])" +
-                    // Persian yes, but only alone: the "not" comes after these ("اجازه نده" don't allow, "قبول نمی‌کنم",
-                    // "تایید نکن"), "البته که نه" is of course not, and "برو به…" (go to …) starts another sentence.
-                    "|(?:اجازه|مجاز|قبول|$TAYID|البته|انجام|ادامه|اجرا|درست|خوب|عال$Y|برو|ب${K}ن)(?=$EDGE$)" +
-                    // Ukrainian yes, but only alone: a Russian sentence often starts with it ("so, …").
-                    "|так(?=$EDGE$)" +
-                    "|是|好|可以|行|对|嗯|はい|ええ|うん|いいよ|どうぞ|お願い)",
-                RegexOption.IGNORE_CASE,
-            )
-        internal val NO =
-            Regex(
-                "^$EDGE(?:no|nope|deny|don't|do not|stop|cancel|never mind|nevermind|nein|non|não|nao|tidak|jangan|" +
-                    "non merci|annule|arrête|laisse tomber|pas question|" +
-                    // Turkish İ has no lower case match without UNICODE_CASE, so both are listed.
-                    "no grazie|annulla|lascia perdere|lascia stare|non farlo|fermati|assolutamente no|" +
-                    "hayır|hayır teşekkürler|yok|olmaz|istemiyorum|İstemiyorum|gerek yok|iptal|iptal et|İptal|İptal et|dur|vazgeç|boş ver|yapma|" +
-                    "không|không cần|không được|không, cảm ơn|thôi|thôi khỏi|khỏi|hủy|hủy bỏ|đừng|Đừng|đừng làm|Đừng làm|dừng lại|bỏ qua|" +
-                    "nggak|gak|enggak|нет|не надо|не нужно|стоп|отмена|ні|не треба|скасуй|" +
-                    // Arabic, with the spellings speech-to-text gives a hamza (أ ا إ), ة / ه and ى / ي.
-                    "لا|ل[أا]ء?|كلا|لا،? شكر$AN|[إاأ]لغاء|[أا]لغ[يه]?|[أا]لغها|توقف|قف|وقف|[أا]وقف|[أا]وقفه|[أا]وقفها|كف[ىي]|كفاي[ةه]|" +
-                    "لا تفعل|لا تفعل ذلك|لا تفعل هذا|لا تفعلها|لا تنفذ|لا تنفذه|لا تنفذها|لا تسمح|لا [أا]ريد|لا [أا]وافق|غير موافق|[أا]رفض|رفض|مرفوض|ممنوع|" +
-                    "لا داعي|لا يهم|[اإ]نس[ىي]?|[اإ]نس[ىي]? ال[أا]مر|دعك من ذلك|دعك من هذا|خلاص|بلاش|" +
-                    // Persian, with ی / ي, ک / ك and the half-space as speech-to-text writes them. توقف is in the Arabic.
-                    "نه|نه نه|نه[،,]? ممنون|نه[،,]? مرس$Y|نه[،,]? متش${K}رم|نخ${Y}ر|نه خ${Y}ر|لغو|لغو ${K}ن|لغوش ${K}ن|${K}نسل|${K}نسل ${K}ن|${K}نسلش ${K}ن|" +
-                    "متوقف ${K}ن|متوقفش ${K}ن|متوقف شو|وا${Y}سا|وا${Y}ستا|ا${Y}ست|ب[ایي]?${Y}ست|بس ${K}ن|بسه|بس است|${K}اف${Y}ه|${K}اف$Y است|" +
-                    "ن${K}ن|ا${Y}ن ${K}ار رو ن${K}ن|ا${Y}ن ${K}ار را ن${K}ن|انجام نده|انجامش نده|اجرا ن${K}ن|اجراش ن${K}ن|ادامه نده|اجازه نده|اجازه نم$Y${ZW}ده?م|اجازه ن${Y}ست|مجاز ن${Y}ست|" +
-                    "نم$Y${ZW}خواه?م|لازم ن${Y}ست|ن${Y}از$Y? ن${Y}ست|موافق ن${Y}ستم|مخالفم|قبول ن${Y}ست|قبول ن${K}ن|قبول نم$Y$ZW${K}نم|$TAYID ن${K}ن|$TAYID نم$Y$ZW${K}نم|" +
-                    "رد|رد ${K}ن|ردش ${K}ن|رد م$Y$ZW${K}نم|ب$Y${ZW}خ${Y}ال|ب$Y${ZW}خ${Y}الش|ب$Y${ZW}خ${Y}ال شو|ب$Y${ZW}خ${Y}الش شو|ولش|ولش ${K}ن|مهم ن${Y}ست|فراموشش ${K}ن|فراموش ${K}ن|" +
-                    "ه${Y}چ$Y|اصل$AN|ابد$AN|هرگز|به ه${Y}چ وجه|" +
-                    "不要|不用|不行|不|别|算了|いいえ|いや|だめ|ダメ|やめて|キャンセル)$EDGE$",
-                RegexOption.IGNORE_CASE,
-            )
-
-        internal val ALWAYS =
-            Regex(
-                "^$EDGE(?:(?:yes|yeah|yep|sure|ok|okay|ja|si|sí|sì|certo|oui|sim|ya|iya|да|так|evet|tamam|có|Có|vâng|ừ|Ừ|được|Được|نعم|[أا]جل|[أاإ]يو[هةا]|موافق|تمام|طيب|[أا]وكي|بله|[آا]ره|باشه|حتم$AN|البته|او$K$Y)$EDGE|(?:是|好|はい)$EDGE)?" +
-                    "(?:allow always|always|immer|siempre|toujours|sempre|selalu|всегда|завжди|总是|始终|一直|永远|いつも|常に|ずっと|her zaman|hep|daima|consenti sempre|luôn luôn|luôn cho phép|cho phép luôn|luôn|" +
-                    // Arabic: دائما with ئ or ي, and "allow always" in the orders it is said.
-                    "(?:(?:[أاإ]سمح|[أاإ]سمح به|[أاإ]سمح بذلك|السماح|سماح)$EDGE)?دا[ئي]م$AN|سماح دائم|دوم$AN|على الدوام|في كل مر[ةه]|كل مر[ةه]|" +
-                    // Persian: همیشه, the card's word, and "allow always" in the orders it is said. دائما is in the Arabic.
-                    "(?:(?:اجازه بده|اجازه|مجاز)$EDGE)?(?:برا$Y )?هم${Y}شه|اجازه هم${Y}شگ$Y|هم${Y}شگ$Y|همواره|هر بار|هر دفعه|دا\\u06CCم$AN)" +
-                    "(?:$EDGE(?:allow it|allow|erlauben|autoriser|izin ver|consenti|autorizza|cho phép|[أاإ]سمح|[أاإ]سمح به|[أاإ]سمح بذلك|السماح|سماح|مسموح|اجازه بده|اجازه م$Y${ZW}ده?م|اجازه|مجاز|مجازه|مجاز است|مجاز باشه|مجاز باشد|允许|許可))?$EDGE$",
-                RegexOption.IGNORE_CASE,
-            )
 
         fun spokenText(s: String): String =
             s
@@ -1163,3 +1096,5 @@ class VoiceSession(
                 .joinToString(" ")
     }
 }
+
+internal fun answerTo(transcript: List<VoiceSession.Entry>): String? = transcript.takeLastWhile { !it.byUser }.lastOrNull { it.who == "agent" }?.text

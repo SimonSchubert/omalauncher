@@ -1,0 +1,121 @@
+wallpaper "horizon" {
+  // A pixel-art mountain range that keeps the time of day: the sun crosses the sky from 6 to 18, the moon and the
+  // stars take the night, and the ridges shift against each other as you tilt the phone.
+  meta { owl: 32; description: "Pixel mountains that follow the time of day, with sun, moon and stars"; version: "1.0.0"; license: "MIT" }
+
+  source modes = android.modes
+  source tilt = android.motion
+  source now = clock every 1m
+
+  background: background
+  fps: modes.saver ? 0 : 12
+
+  // The hour with its minutes, 18.5 at half past six in the evening. Put a fixed number here to see another time.
+  let hour = num(fmtTime(now, "H"), 12) + num(fmtTime(now, "m"), 0) / 60
+
+  state lean = 0
+  every frame { lean = lean + ((tilt.x ?? 0) - lean) * min(1, dt * 3) }
+
+  Shader {
+    fill: true
+    fallback: background
+    uniforms: { base: background, tint: accent, cold: blue, warm: orange, lit: foreground, hour: hour, lean: lean }
+    code: """
+      uniform half4 base;
+      uniform half4 tint;
+      uniform half4 cold;
+      uniform half4 warm;
+      uniform half4 lit;
+      uniform float hour;
+      uniform float lean;
+
+      float rnd(float n) {
+        n = fract(n * 0.1031);
+        n *= n + 33.33;
+        n *= n + n;
+        return fract(n);
+      }
+
+      float bumps(float x) {
+        float i = floor(x);
+        float f = fract(x);
+        return mix(rnd(i), rnd(i + 1.0), f * f * (3.0 - 2.0 * f));
+      }
+
+      float ridge(float x, float seed) {
+        float peak = 1.0 - abs(2.0 * bumps(x * 3.0 + seed) - 1.0);
+        float crag = 1.0 - abs(2.0 * bumps(x * 8.0 + seed * 1.7) - 1.0);
+        return peak * 0.62 + crag * 0.26 + bumps(x * 24.0 + seed * 2.3) * 0.12;
+      }
+
+      half4 main(float2 p) {
+        float cell = max(floor(size.x / 180.0), 1.0);
+        float2 grid = floor(p / cell);
+        float2 uv = (grid + 0.5) * cell / size;
+        float wide = size.x / size.y;
+
+        // 1 at noon, 0 at sunrise and sunset, -1 at midnight
+        float up = sin((hour - 6.0) / 12.0 * 3.14159);
+        float light = smoothstep(-0.2, 0.5, up);
+        float dusk = exp(-up * up * 12.0);
+
+        // a light theme's background gets dark at night too, and its moon and stars stay bright
+        float bright = dot(base.rgb, half3(0.3, 0.59, 0.11));
+        float3 ground = mix(base.rgb * min(1.0, 0.11 / max(bright, 0.01)), base.rgb, light);
+        float3 pale = bright > 0.5 ? base.rgb : lit.rgb;
+
+        float3 top = mix(ground * 0.6, mix(ground, cold.rgb, 0.35), light);
+        float3 low = mix(mix(ground, cold.rgb, 0.22), mix(ground, cold.rgb, 0.62), light);
+        low = mix(low, warm.rgb, dusk * 0.6);
+        // in steps, as pixel art has them
+        float3 col = mix(top, low, floor(smoothstep(0.05, 0.72, uv.y) * 12.0) / 12.0);
+
+        // stars, each twinkling at its own pace
+        float star = rnd(grid.x + grid.y * 193.0);
+        if (star > 0.9965 && uv.y < 0.7) {
+          float twinkle = 0.55 + 0.45 * sin(time * (0.8 + 2.5 * rnd(star * 9000.0)) + star * 9000.0);
+          col = mix(col, pale, (1.0 - light) * (1.0 - 0.8 * dusk) * twinkle);
+        }
+
+        // a shooting star every 14 seconds, somewhere else each time
+        float turn = floor(time / 14.0);
+        float flight = fract(time / 14.0) * 14.0;
+        if (flight < 1.2 && light < 0.2) {
+          float2 from = float2(0.15 + 0.6 * rnd(turn + 5.0), 0.06 + 0.2 * rnd(turn + 31.0));
+          float2 way = normalize(float2(1.0, 0.45));
+          float2 rel = (uv - from) * float2(wide, 1.0);
+          float run = dot(rel, way);
+          float head = flight * 0.28;
+          float tail = smoothstep(head - 0.11, head, run) * step(run, head);
+          float thin = smoothstep(0.004, 0.0, abs(rel.y * way.x - rel.x * way.y));
+          col = mix(col, pale, tail * thin * (1.0 - flight / 1.2));
+        }
+
+        // the sun by day, the moon by night, each on its own arc
+        bool day = up >= 0.0;
+        float along = day ? (hour - 6.0) / 12.0 : mod(hour - 18.0, 24.0) / 12.0;
+        float2 at = float2(mix(0.08, 0.92, along), 0.68 - 0.27 * sin(along * 3.14159));
+        float2 off = (uv - at) * float2(wide, 1.0);
+        float away = length(off);
+        float3 disc = day ? mix(warm.rgb, pale, 0.35) : pale;
+        col += disc * 0.22 * exp(-away * 11.0);
+        bool moonShade = !day && length(off - float2(0.018, -0.010)) < 0.034;
+        if (away < 0.042 && !moonShade) col = disc;
+
+        // ridges from far to near, with mist drifting between them
+        for (int i = 0; i < 4; i++) {
+          float n = float(i);
+          float x = uv.x * wide + lean * (0.015 + 0.03 * n) + n * 3.1;
+          float edge = 0.74 + n * 0.075 - ridge(x * (1.0 - n * 0.12), 11.0 + n * 17.0) * (0.24 - n * 0.035);
+          if (uv.y > edge) {
+            float3 rock = mix(mix(ground, low, 0.55), ground * 0.45, n / 3.0);
+            rock = mix(rock, tint.rgb, 0.10 * (1.0 - n / 3.0));
+            float mist = bumps(uv.x * 4.0 + time * (0.12 + 0.06 * n) + n * 9.0) * smoothstep(0.0, 0.11, uv.y - edge);
+            col = mix(rock, low, floor(mist * 10.0) / 10.0 * 0.45 * (1.0 - n / 4.0));
+          }
+        }
+        return half4(col, 1.0);
+      }
+    """
+  }
+}

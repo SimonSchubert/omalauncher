@@ -13,7 +13,7 @@ class Compiler private constructor(
 
         const val MAX_SCREEN_NODES = 1000
 
-        const val LEVEL = 30
+        const val LEVEL = 36
         private const val MAX_ASSET_BYTES = 2 shl 20
 
         private const val MAX_PAGE = 1000
@@ -22,7 +22,7 @@ class Compiler private constructor(
 
         fun compile(
             src: String,
-            language: String = phoneLanguage(),
+            language: String = textsLanguage(),
         ): Program =
             try {
                 Compiler(Parser.parse(src), src, language).program()
@@ -213,6 +213,8 @@ class Compiler private constructor(
 
     private var needs: Triple<Int, String, Int>? = null
 
+    private var watched: String? = null
+
     private fun since(
         feature: String,
         pos: Int,
@@ -234,6 +236,7 @@ class Compiler private constructor(
         val level = levelField?.let { constant(it.value, "meta values").num()?.toInt() ?: fail("owl: takes a number, like owl: 1", it.pos) } ?: 1
         if (level > LEVEL) fail("this widget needs owl $level; the launcher supports up to $LEVEL, so update the launcher", levelField!!.pos)
         if (body.animations.isNotEmpty()) fail("animate belongs inside a node", body.animations[0].pos)
+        if (ast.kind == OwlKind.Wallpaper) checkWallpaper(body)
         if (ast.kind == OwlKind.Widget || isFace) {
             for (h in body.handlers) if (h.name != "onTap") fail("a ${ast.kind.word} only takes onTap at the top level", h.pos)
         }
@@ -284,6 +287,7 @@ class Compiler private constructor(
         if (ast.kind == OwlKind.App) return app(body, meta, level, requires, globals.map { it!! }, triggers)
         if (ast.kind == OwlKind.Panel) return panel(body, meta, level, requires, globals.map { it!! }, triggers)
         if (ast.kind == OwlKind.Keybar || ast.kind == OwlKind.Strip) return bar(body, meta, level, requires, globals.map { it!! }, triggers)
+        if (ast.kind == OwlKind.Wallpaper) return wallpaper(body, meta, level, globals.map { it!! }, triggers)
         val allowed = if (isFace) FACE_PROPS else WIDGET_PROPS
         for (p in body.props) {
             if (p.name !in allowed) fail("unknown ${ast.kind.word} property '${p.name}' (${allowed.joinToString()})", p.pos)
@@ -452,8 +456,8 @@ class Compiler private constructor(
         triggers: List<Trigger>,
     ): Program {
         since(PANEL_FILE, 0)
-        body.props.firstOrNull { it.name !in setOf("enter", "opacity", "keyboard", "fps") }?.let {
-            fail("a panel only takes enter (what the prompt bar says Enter does), opacity (how much it covers home), keyboard (whether the keyboard comes up as it opens) and fps (how often it animates); the launcher frames it, and gesture settings pick which swipe opens it", it.pos)
+        body.props.firstOrNull { it.name !in setOf("enter", "opacity", "keyboard", "bar", "fps") }?.let {
+            fail("a panel only takes enter (what the prompt bar says Enter does), opacity (how much it covers home), keyboard (whether the keyboard comes up as it opens), bar (how the prompt bar looks under it) and fps (how often it animates); the launcher frames it, and gesture settings pick which swipe opens it", it.pos)
         }
         body.handlers.firstOrNull { it.name != "onSubmit" && it.name != "onKey" }?.let {
             fail("handlers go on the nodes inside a panel; only onSubmit (Enter in the prompt bar) and onKey (its arrow and Tab keys) go at its top", it.pos)
@@ -481,6 +485,14 @@ class Compiler private constructor(
                 since(PANEL_KEYBOARD, it.pos)
                 ((it.value as? Expr.Lit)?.value as? Bool)?.v ?: fail("keyboard is true or false, not an expression", it.pos)
             } ?: true
+        val bar =
+            body.props.firstOrNull { it.name == "bar" }?.let {
+                since(PANEL_BAR, it.pos)
+                val look = it.value as? Expr.MapLit ?: fail("bar is a map, like {background: surface, color: foreground}", it.pos)
+                look.entries.firstOrNull { (key) -> key !in PANEL_BAR_KEYS }?.let { (key) -> fail("bar has no '$key'; it takes ${PANEL_BAR_KEYS.joinToString()}", it.pos) }
+                spanFonts(look, root)
+                ex(look, root)
+            }
         val fps = body.props.firstOrNull { it.name == "fps" }?.let(::frameRate)
         finish(level)
         return Program(
@@ -495,6 +507,7 @@ class Compiler private constructor(
             enter = enter,
             opacity = opacity,
             keyboard = keyboard,
+            bar = bar,
             fps = fps,
             triggers = triggers,
             commands = commands.toList(),
@@ -553,6 +566,46 @@ class Compiler private constructor(
             programs = scripts.flatMap(ShellWords::programs).toSortedSet(),
             animated = animated,
             terminal = terminal,
+            shaders = shaders,
+            nodeCount = nodes,
+            kind = ast.kind,
+        )
+    }
+
+    private fun wallpaper(
+        body: Body,
+        meta: Map<String, Value>,
+        level: Int,
+        globals: List<Global>,
+        triggers: List<Trigger>,
+    ): Program {
+        since(WALLPAPER_FILE, 0)
+        nodes = 0
+        maxNodes = MAX_SCREEN_NODES
+        val tree = items(body.items, root, Children.UI)
+        if (tree.isEmpty()) fail("a wallpaper needs at least one node, like Shader { fill: true; code: ... }", 0)
+        val props = body.props.associateBy { it.name }
+        val background = props["background"]?.let { ex(it.value, root) }
+        val padding = props["padding"]?.let { constant(it.value, "padding").num() } ?: 0.0
+        val fps = props["fps"]?.let(::frameRate)
+        finish(level)
+        return Program(
+            name = ast.name ?: ast.kind.word,
+            meta = meta,
+            level = level,
+            rtl = level >= RTL_LEVEL && textsRtl,
+            padding = padding,
+            background = background,
+            fps = fps,
+            globals = globals,
+            root = tree,
+            triggers = triggers,
+            commands = commands.toList(),
+            warnings = warnings.toList(),
+            requires = emptyMap(),
+            needsLinux = false,
+            programs = emptySet(),
+            animated = animated,
             shaders = shaders,
             nodeCount = nodes,
             kind = ast.kind,
@@ -687,6 +740,7 @@ class Compiler private constructor(
         val start = whole ?: constantStart(e, s)
         if (start.startsWith("http://")) fail("${what}s load over https only", e.pos)
         if (!start.startsWith("https://")) return
+        if (ast.kind == OwlKind.Wallpaper) fail("a wallpaper loads nothing from the web: keep the $what in the file, as asset name = base64\"...\"", e.pos)
         if (what == "image") since(WEB_IMAGE, e.pos)
         commands += "$what GET " + (whole ?: "$start…")
     }
@@ -828,17 +882,21 @@ class Compiler private constructor(
             e is Expr.Member && (e.e as? Expr.Name)?.name == "android" -> {
                 if (e.name !in ANDROID) fail("unknown android source '${e.name}' (${ANDROID.joinToString()})", e.pos)
                 since("android.${e.name}", e.pos)
-                if (e.name == "notifications") commands += "read Android notifications (apps, titles and text)"
-                if (e.name == "apps") commands += "read installed Android apps (names, packages and icons)"
-                if (e.name == "recent" || e.name == "strip") commands += "read the recently opened apps"
-                if (e.name == "drawer") commands += "read the launcher's apps (names and icons)"
-                if (e.name == "speech") commands += "listen through the microphone after a tap, and read what you say"
-                if (e.name == "location") commands += "read the phone's approximate location, once you allow it"
-                if (e.name == "calendar") commands += "read events in the phone's calendars, once you allow it"
-                if (e.name == "calls") commands += CALLS_COMMAND
-                if (e.name == "sms") commands += SMS_COMMAND
-                if (e.name == "airpods") commands += AIRPODS_COMMAND
-                if (e.name == "motion") commands += "read how the phone is tilted while it shows"
+                if (e.name == "notifications") commands += PhoneAccess.Notifications.text
+                if (e.name == "apps") commands += PhoneAccess.Apps.text
+                if (e.name == "recent" || e.name == "strip") commands += PhoneAccess.Recent.text
+                if (e.name == "drawer") commands += PhoneAccess.Drawer.text
+                if (e.name == "speech") commands += PhoneAccess.Speech.text
+                if (e.name == "location") commands += PhoneAccess.Location.text
+                if (e.name == "calendar") commands += PhoneAccess.Calendar.text
+                if (e.name == "calls") commands += PhoneAccess.Calls.text
+                if (e.name == "sms") commands += PhoneAccess.Sms.text
+                if (e.name == "airpods") commands += PhoneAccess.AirPods.text
+                if (e.name == "motion") commands += PhoneAccess.Motion.text
+                if (e.name == "acceleration") commands += PhoneAccess.Acceleration.text
+                if (e.name == "compass") commands += PhoneAccess.Compass.text
+                if (e.name == "steps") commands += PhoneAccess.Steps.text
+                if (e.name == "environment") commands += PhoneAccess.Environment.text
                 Global.Source(d.name, "android.${e.name}", null, (every ?: 60.0).coerceAtLeast(1.0), false, 0)
             }
             else -> fail("a source is cmd(\"...\"), stream(\"...\"), http(\"...\"), file(\"...\"), clock, or android.${ANDROID.joinToString("/")}", e.pos)
@@ -884,7 +942,8 @@ class Compiler private constructor(
                 warnings += "${Source(src).lineCol(d.pos).let { "${it.first}:${it.second}" }}: $lang has no ${missing.joinToString()}, so those show in English"
             }
         }
-        val mine = d.sets.firstOrNull { it.first == language }?.second.orEmpty().associateBy { it.name }
+        val set = d.sets.firstOrNull { it.first == language } ?: d.sets.firstOrNull { language == TRADITIONAL_CHINESE && it.first == "zh" }
+        val mine = set?.second.orEmpty().associateBy { it.name }
         val chosen = en.associate { it.name to (mine[it.name] ?: it).value }
         texts = chosen
         textsRtl = language in RTL_LANGUAGES && d.sets.any { it.first == language }
@@ -954,7 +1013,29 @@ class Compiler private constructor(
                 null
             }
         val dictation = d.kind == "on" && (d.expr as? Expr.Member)?.let { m -> m.name == "final" && (m.e as? Expr.Name)?.name in speechSources } == true
-        return Trigger(TriggerKind.of(d.kind), expr, handler(Handler(d.kind, d.stmts, d.pos), root, TRIGGER_PARAMS[d.kind].orEmpty()), d.pos, d.first, dictation, each)
+        watched = if (d.kind == "on") androidSource(d.expr, root) else null
+        val action =
+            try {
+                handler(Handler(d.kind, d.stmts, d.pos), root, TRIGGER_PARAMS[d.kind].orEmpty())
+            } finally {
+                watched = null
+            }
+        return Trigger(TriggerKind.of(d.kind), expr, action, d.pos, d.first, dictation, each)
+    }
+
+    private fun androidSource(
+        e: Expr,
+        s: Scope,
+    ): String? {
+        val name = (e as? Expr.Name)?.name ?: return null
+        var scope: Scope? = s
+        while (scope != null) {
+            val here = scope
+            if (name in here.names.subList(0, here.visible)) return watched.takeIf { here.parent === root && here.names.take(2) == TRIGGER_PARAMS["on"] }
+            scope = here.parent
+        }
+        val source = ast.body.decls.firstOrNull { it is Decl.Source && it.name == name } as Decl.Source? ?: return null
+        return (source.expr as? Expr.Member)?.takeIf { (it.e as? Expr.Name)?.name == "android" }?.let { "android.${it.name}" }
     }
 
     private val speechSources by lazy { androidSources("speech") }
@@ -1232,7 +1313,7 @@ class Compiler private constructor(
     private fun prop(
         p: Prop,
         scope: Scope,
-    ): Ev = enumOrNull(p.name, p.value) ?: ex(p.value, scope)
+    ): Ev = enumOrNull(p.name, p.value)?.also { if (p.name == "radius") since(RADIUS_SCREEN, p.pos) } ?: ex(p.value, scope)
 
     private var handlerName: String? = null
 
@@ -1241,7 +1322,7 @@ class Compiler private constructor(
         scope: Scope,
         params: List<String> = HANDLER_PARAMS[h.name].orEmpty(),
     ): Action {
-        val inner = Scope(scope, params)
+        val inner = Scope(scope, params.map { if (it in POSITION && lookup(it, scope) is Ref.Local) "" else it })
         val outer = handlerName
         handlerName = h.name
         val run =
@@ -1253,7 +1334,9 @@ class Compiler private constructor(
         return Action(params) { env, values ->
             val e = if (params.isEmpty()) env else env.child(*Array(params.size) { values.getOrElse(it) { Null } })
             try {
-                env.host.budget.run { run(e) }
+                env.host.handle { env.host.budget.run { run(e) } }
+            } catch (_: WidgetStopped) {
+                return@Action
             } catch (x: RuntimeException) {
                 env.host.report("${h.name}: ${x.message ?: x}")
             } catch (x: StackOverflowError) {
@@ -1327,15 +1410,23 @@ class Compiler private constructor(
                     if (call.args.size != 1 || call.named.isNotEmpty()) fail("shortcuts takes an app's key", call.pos)
                     since("shortcuts", call.pos)
                     val key = ex(call.args[0], scope)
-                    commands += "read an app's shortcuts (the actions its long-press menu offers)"
+                    commands += PhoneAccess.Shortcuts.text
                     val run: (Env) -> Unit = { env -> env.host.shortcutsInto(key(env).toString(), slot) }
                     run
                 } else if (call?.name == "paste") {
                     if (call.args.isNotEmpty() || call.named.isNotEmpty()) fail("paste takes no values: x = paste()", call.pos)
                     since("paste", call.pos)
                     if (handlerName !in PASTE_HANDLERS) fail("paste() reads the clipboard, so it works only in onTap or onLongPress, where you ask for it", call.pos)
-                    commands += "read the clipboard when you tap or long-press"
+                    commands += PhoneAccess.Clipboard.text
                     val run: (Env) -> Unit = { env -> env.host.pasteInto(slot) }
+                    run
+                } else if (call?.name == "pickImage" || call?.name == "pickImages") {
+                    val many = call.name == "pickImages"
+                    if (call.args.isNotEmpty() || call.named.isNotEmpty()) fail("${call.name} takes no values: ${s.name} = ${call.name}()", call.pos)
+                    since(if (many) PICK_INTO_STATE else "pickImage", call.pos)
+                    if (handlerName != "onTap") fail("${call.name}() opens Android's photo picker over the widget, so it works only in onTap", call.pos)
+                    commands += PhoneAccess.ShowPhotos.text
+                    val run: (Env) -> Unit = { env -> env.host.pickImagesInto(slot, many) }
                     run
                 } else {
                     val v = ex(s.value, scope)
@@ -1348,6 +1439,7 @@ class Compiler private constructor(
                 if (call.name == "post") return post(call, scope, null)
                 if (call.name == "send") return send(call, scope)
                 if (call.name == "paste") fail("paste() puts the clipboard's text into a state: pasted = paste()", call.pos)
+                if (call.name == "pickImage") fail("pickImage() puts the photo picked into a state, once it's picked: photo = pickImage()", call.pos)
                 if (call.name == "shortcuts") fail("shortcuts(...) puts an app's shortcuts into a state, when they've loaded: menuShortcuts = shortcuts(a.key)", call.pos)
                 val arity = Builtins.actions[call.name] ?: fail("'${call.name}' isn't an action (${Builtins.actions.keys.joinToString()})", call.pos)
                 if (call.args.size !in arity) fail("${call.name} takes ${arity.first}-${arity.last} values", call.pos)
@@ -1369,9 +1461,9 @@ class Compiler private constructor(
                 }
                 if (call.name == "notification") {
                     when ((args[0].const as? Str)?.v) {
-                        "reply" -> commands += "reply to notifications as you: " + ((args[2].const as? Str)?.v ?: "text built from widget values")
-                        "action" -> commands += "press the buttons on notifications"
-                        null -> if (call.args.size == 3) commands += "press the buttons on notifications, or reply to them as you with text built from widget values"
+                        "reply" -> commands += PhoneAccess.NotificationReply.text + ((args[2].const as? Str)?.v ?: "text built from widget values")
+                        "action" -> commands += PhoneAccess.NotificationButtons.text
+                        null -> if (call.args.size == 3) commands += PhoneAccess.NotificationAny.text
                     }
                 }
                 if (call.name == "sound") webFile(call.args[0], scope, "sound")
@@ -1394,18 +1486,18 @@ class Compiler private constructor(
                     }
                     if (TriggerKind.entries.any { it.word == handlerName } && word != null && word !in SPEECH_ANYWHERE) fail("speech(\"$word\") works in onTap, not in a trigger; stop and cancel work anywhere", call.pos)
                 }
-                if (call.name == "airpods") commands += AIRPODS_COMMAND
+                if (call.name == "airpods") commands += PhoneAccess.AirPods.text
                 if (call.name == "calls" && (args[0].const as? Str)?.v.let { it == "call" || it == null }) {
                     if (handlerName == "onPress" || handlerName == "onRelease") fail("calls(\"call\", …) places a phone call over the widget before the finger lifts: put it in onTap", call.pos)
                     if (TriggerKind.entries.any { it.word == handlerName }) fail("calls(\"call\", …) places a phone call, so it works in onTap, not in a trigger", call.pos)
                     if (handlerName !in CALL_HANDLERS) fail("calls(\"call\", …) places a phone call, so it works only in onTap or onLongPress", call.pos)
-                    commands += "place phone calls when you tap"
+                    commands += PhoneAccess.PlaceCalls.text
                 }
                 if (call.name == "sms" && (args[0].const as? Str)?.v.let { it == "send" || it == null }) {
                     if (handlerName == "onPress" || handlerName == "onRelease") fail("sms(\"send\", …) sends a text over the widget before the finger lifts: put it in onTap", call.pos)
                     if (TriggerKind.entries.any { it.word == handlerName }) fail("sms(\"send\", …) sends a text as you, so it works in onTap or an Input's onSubmit, not in a trigger", call.pos)
                     if (handlerName !in SMS_HANDLERS) fail("sms(\"send\", …) sends a text as you, so it works only in onTap, onLongPress or an Input's onSubmit", call.pos)
-                    commands += SMS_SEND_COMMAND
+                    commands += PhoneAccess.SendSms.text
                 }
                 val callsWord = if (call.name == "calls") (args.getOrNull(0)?.const as? Str)?.v else null
                 if (call.name == "calls" && (callsWord == "delete" || callsWord == "undo")) {
@@ -1415,7 +1507,7 @@ class Compiler private constructor(
                         fail("calls(\"$callsWord\") ${if (callsWord == "delete") "deletes calls" else "brings deleted calls back"}, so it works only in a handler of a touch: onTap, onLongPress or onDragEnd", call.pos)
                     }
                 }
-                if (call.name == "calls" && (callsWord == "delete" || callsWord == null)) commands += "delete calls from the call log when you swipe or tap"
+                if (call.name == "calls" && (callsWord == "delete" || callsWord == null)) commands += PhoneAccess.DeleteCalls.text
                 if (call.name in ASKS && (args.getOrNull(0)?.const as? Str)?.v == "request") {
                     val ask = "${call.name}(\"request\")"
                     val granted = if (call.name == "volume") "x.output.granted" else "x.granted"
@@ -1427,8 +1519,9 @@ class Compiler private constructor(
                 if (call.name == "latch") (args.getOrNull(1)?.const as? Str)?.v?.let { if (it !in KeyNames.hows) fail("latch's second value is ${KeyNames.hows.joinToString()}", call.args[1].pos) }
                 if (call.name == "screen" || call.name == "close") screenAction = screenAction ?: call.pos
                 if (call.name == "screen") openScreen = openScreen ?: call.pos
-                if (call.name == "appAction") commands += "act on an app from the drawer's menu: " + ((args[0].const as? Str)?.v ?: "any of its entries")
-                if (call.name == "ask") commands += (args[0].const as? Str)?.v?.let { "ask the agent: $it" } ?: "ask the agent something built from widget values"
+                if (call.name == "appAction" && (args[1].const as? Str)?.v == STORE_APP) since(STORE_ACTION, call.pos)
+                if (call.name == "appAction") commands += PhoneAccess.AppAction.text + ((args[0].const as? Str)?.v ?: "any of its entries")
+                if (call.name == "ask") commands += (args[0].const as? Str)?.v?.let { PhoneAccess.AskAgent.text + it } ?: PhoneAccess.AskAgentBuilt.text
                 if (call.name in setOf("run", "terminal", "app")) {
                     listCommand(call.args[0], args[0], scope, "${call.name}(…)")
                     if (call.name == "run") guest = true
@@ -1711,6 +1804,7 @@ class Compiler private constructor(
                     val n = (text(e.name, e.pos) as Expr.Lambda).params.size
                     fail("str.${e.name} takes $n value${if (n == 1) "" else "s"}: str.${e.name}(…)", e.pos)
                 }
+                androidSource(e.e, s)?.let { since("$it.${e.name}", e.pos) }
                 val o = ex(e.e, s)
                 fold(listOf(o)) { env -> Builtins.member(o(env), e.name) }
             }
@@ -1846,6 +1940,7 @@ class Compiler private constructor(
     ): Ev {
         if (e.args.isNotEmpty() && isTexts(e.args[0], s) && (e.name in texts!! || e.name !in Builtins.all)) return textCall(e, s)
         if (e.name == "paste") fail("paste() puts the clipboard's text into a state, in onTap or onLongPress: pasted = paste()", e.pos)
+        if (e.name == "pickImage") fail("pickImage() puts the photo picked into a state, in onTap: photo = pickImage()", e.pos)
         if (e.name == "speech") fail("speech(...) is an action and gives nothing back: tap with onTap: speech(\"toggle\"), and read what's heard from source said = android.speech", e.pos)
         if (e.name in Builtins.actions) fail("${e.name}(...) is an action; use it in a handler like onTap", e.pos)
         if (e.name in setOf("history", "prev")) fail("${e.name}(...) keeps samples over time, so it only works as: let x = ${e.name}(...)", e.pos)
@@ -1873,7 +1968,7 @@ class Compiler private constructor(
         if (e.args.size < b.min || e.args.size > b.max) {
             fail("${e.name} takes ${if (b.min == b.max) "${b.min}" else "${b.min}-${b.max}"} arguments, not ${e.args.size}", e.pos)
         }
-        if (e.name == "lang") return Ev.of(Str(language))
+        if (e.name == "lang") return Ev.of(Str(if (language == TRADITIONAL_CHINESE) "zh" else language))
         val urlSecret = (e.args.singleOrNull() as? Expr.Name)?.takeIf { e.name == "enc" && inUrl && isSecret(it, s) }
         val args = if (urlSecret != null) listOf(withSecrets { ex(urlSecret, s) }) else e.args.map { ex(it, s) }
         val impl = b.impl

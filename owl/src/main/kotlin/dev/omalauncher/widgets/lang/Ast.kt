@@ -253,6 +253,7 @@ enum class OwlKind(
     Panel("panel"),
     Keybar("keybar"),
     Strip("strip"),
+    Wallpaper("wallpaper"),
     ;
 
     companion object {

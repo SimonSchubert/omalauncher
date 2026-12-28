@@ -15,6 +15,7 @@ import kotlin.concurrent.thread
 
 class Proot(
     private val context: Context,
+    private val dataBinds: List<Pair<String, File>>,
 ) {
     private val nativeDir = File(context.applicationInfo.nativeLibraryDir)
     val filesDir: File = context.filesDir
@@ -63,16 +64,6 @@ class Proot(
      */
     private val linkStore = File(rootfs, "var/lib/proot/l2s")
 
-    private val dataBinds =
-        listOf(
-            "$GUEST_HOME/.local/share/omarchy" to LauncherData.omarchyDir(context),
-            "$GUEST_HOME/.config/omalauncher/widgets" to LauncherData.widgetsDir(context),
-            "$GUEST_HOME/.config/omalauncher/style" to LauncherData.styleDir(context),
-            "$GUEST_HOME/.config/omalauncher/home" to LauncherData.homeDir(context),
-            "$GUEST_HOME/.config/omarchy/themes" to LauncherData.userThemesDir(context),
-            "$GUEST_HOME/.config/omarchy/backgrounds" to LauncherData.userBackgroundsDir(context),
-        )
-
     /**
      * Android's Chinese, Japanese and Korean font, which the guest has none of (Arch's is ~300 MB).
      * Absent on some devices; the guest then goes without, as before.
@@ -94,13 +85,15 @@ class Proot(
         return File(rootfs, guestPath.removePrefix("/"))
     }
 
-    private val visible by lazy { (listOf(rootfs) + binds.map { it.second }).map { it.canonicalFile } }
+    private val canonicalMounts by lazy { (binds + ("" to rootfs)).map { (guest, host) -> guest to host.canonicalFile } }
+
+    private val visible by lazy { canonicalMounts.map { it.second } }
 
     fun guestVisible(real: File) = visible.any { real.startsWith(it) }
 
     private val storageMount get() = File(rootfs, PhoneStorage.GUEST.removePrefix("/"))
 
-    val guestFs by lazy { GuestFs(::hostFile, ::guestVisible) }
+    val guestFs by lazy { GuestFs(::hostFile, { canonicalGuestPath(it, canonicalMounts) }, ::guestVisible) }
 
     /**
      * Where a guest path that Linux or a widget names is on the Android side, as the guest sees it:

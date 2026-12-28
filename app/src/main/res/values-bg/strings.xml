@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Omalauncher</string>
+    <string name="wallpaper_label">Omarchy</string>
+    <string name="wallpaper_description">Фонът на текущата тема на Omarchy. Системните цветове следват темата.</string>
+    <string name="activity_linux">Linux</string>
+    <string name="activity_app">Приложение</string>
+    <string name="activity_files">Файлове</string>
+    <string name="notification_listener">Уиджети на Omalauncher</string>
+</resources>

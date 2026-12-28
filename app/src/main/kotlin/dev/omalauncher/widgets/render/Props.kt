@@ -23,6 +23,8 @@ import dev.omalauncher.widgets.lang.Builtins
 import dev.omalauncher.widgets.lang.Env
 import dev.omalauncher.widgets.lang.Lst
 import dev.omalauncher.widgets.lang.Obj
+import dev.omalauncher.widgets.lang.SCREEN_RADIUS
+import dev.omalauncher.widgets.lang.Str
 import dev.omalauncher.widgets.lang.Value
 import dev.omalauncher.widgets.lang.WNode
 import dev.omalauncher.widgets.lang.num
@@ -46,6 +48,14 @@ internal class Props(
 
     fun color(v: Value?): Color? = v?.let { Builtins.argb(it, inst) }?.let(::Color)
 
+    private fun isScreen(
+        name: String,
+        v: Value?,
+    ) = name == "radius" && v == Str(SCREEN_RADIUS)
+
+    @Composable
+    fun followsScreen() = isScreen("radius", observe("radius"))
+
     @Composable
     fun observe(name: String): Value? {
         val ev = el.props[name] ?: return null
@@ -62,6 +72,7 @@ internal class Props(
         default: Float,
     ): () -> Float {
         val ev = el.props[name]
+        if (ev?.const != null && isScreen(name, ev.const)) return { inst.screenRadiusDp.toFloat() }
         if (ev?.const != null || ev == null) {
             val f = ev?.const?.num()?.toFloat() ?: default
             return constants.getOrPut(name to f) { { f } }
@@ -70,7 +81,10 @@ internal class Props(
             remember(ev, env) {
                 val where = where(name)
                 // Compose's animation towards NaN or infinity throws.
-                val read: () -> Float = { inst.eval(ev, env, where).num()?.toFloat()?.takeIf { it.isFinite() } ?: default }
+                val read: () -> Float = {
+                    val v = inst.eval(ev, env, where)
+                    if (isScreen(name, v)) inst.screenRadiusDp.toFloat() else v.num()?.toFloat()?.takeIf { it.isFinite() } ?: default
+                }
                 read
             }
         val spec = el.animations[name] ?: return read

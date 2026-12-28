@@ -41,7 +41,6 @@
     <string name="files_edit">編集</string>
     <string name="files_open_with">アプリで開く…</string>
     <string name="files_share">共有</string>
-    <string name="files_cancel">キャンセル</string>
     <string name="files_move_here">ここに移動</string>
     <string name="files_paste_here">ここに貼り付け</string>
 
@@ -82,11 +81,8 @@
     <string name="prompt_agent">エージェント</string>
     <string name="prompt_manage_agents">"  エージェントを管理…"</string>
 
-    <string name="prompt_speech_no_recognizer">このスマートフォンには音声認識がありません</string>
-    <string name="prompt_speech_refused">このスマートフォンの音声認識は、ほかのアプリからの利用を許可していません</string>
-    <string name="prompt_speech_failed">音声認識に失敗しました（%1$d）</string>
-    <string name="prompt_speech_language">この言語では音声入力を利用できません</string>
-    <string name="prompt_speech_not_downloaded">この言語の音声データが、このスマートフォンにダウンロードされていません</string>
-    <string name="prompt_speech_mic_permission">マイクの権限が必要です</string>
-    <string name="prompt_speech_network">音声認識にはネットワーク接続が必要です</string>
+    <string name="editor_changed">%1$s が変更されています</string>
+    <string name="editor_changed_message">開いた後に、このファイルはほかのプログラムによって変更されました。上書きするとその変更が、再読み込みするとあなたの変更が失われます。</string>
+    <string name="editor_overwrite">上書き</string>
+    <string name="editor_reload">再読み込み</string>
 </resources>

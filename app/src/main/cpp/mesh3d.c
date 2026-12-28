@@ -469,14 +469,11 @@ JNIEXPORT jobjectArray JNICALL FN(bsp)(JNIEnv *env, jclass cls, jfloatArray jpoi
             src[i] = INTS(pool.src)[f];
         }
         jobjectArray r = (*env)->NewObjectArray(env, 5, object, NULL);
-        jobject parts[5] = {
-            r ? newFloats(env, FLOATS(planes), planes.n) : NULL,
-            r ? newInts(env, INTS(nodes), nodes.n) : NULL,
-            r ? newFloats(env, cut, 9 * m) : NULL,
-            r && cutUv ? newFloats(env, cutUv, 6 * m) : NULL,
-            r ? newInts(env, src, m) : NULL,
-        };
-        if (r && parts[0] && parts[1] && parts[2] && (!cutUv || parts[3]) && parts[4]) {
+        jobject parts[5] = {0};
+        int made = r && (parts[0] = newFloats(env, FLOATS(planes), planes.n)) && (parts[1] = newInts(env, INTS(nodes), nodes.n)) &&
+                   (parts[2] = newFloats(env, cut, 9 * m)) && (!cutUv || (parts[3] = newFloats(env, cutUv, 6 * m))) &&
+                   (parts[4] = newInts(env, src, m));
+        if (made) {
             for (int i = 0; i < 5; i++) (*env)->SetObjectArrayElement(env, r, i, parts[i]);
             result = r;
         }
@@ -653,11 +650,12 @@ JNIEXPORT jobjectArray JNICALL FN(scanObj)(JNIEnv *env, jclass cls, jstring jtex
     jclass string = (*env)->FindClass(env, "java/lang/String");
     if (!object || !string) goto done;
     int faces = o.faceTex.n;
-    jbooleanArray faceTex = (*env)->NewBooleanArray(env, faces);
-    jbooleanArray smooth = (*env)->NewBooleanArray(env, 1);
     int names = o.materials.n / 2;
-    jobjectArray materials = (*env)->NewObjectArray(env, names, string, NULL);
-    if (!faceTex || !smooth || !materials) goto done;
+    jbooleanArray faceTex = NULL, smooth = NULL;
+    jobjectArray materials = NULL;
+    if (!(faceTex = (*env)->NewBooleanArray(env, faces)) || !(smooth = (*env)->NewBooleanArray(env, 1)) ||
+        !(materials = (*env)->NewObjectArray(env, names, string, NULL)))
+        goto done;
     jboolean *flags = (jboolean *)o.faceTex.a;
     for (int f = 0; f < faces; f++) flags[f] = INTS(o.faceTex)[f] ? JNI_TRUE : JNI_FALSE;
     if (faces) (*env)->SetBooleanArrayRegion(env, faceTex, 0, faces, flags);
@@ -669,19 +667,12 @@ JNIEXPORT jobjectArray JNICALL FN(scanObj)(JNIEnv *env, jclass cls, jstring jtex
         (*env)->SetObjectArrayElement(env, materials, m, name);
         (*env)->DeleteLocalRef(env, name);
     }
-    jobject parts[9] = {
-        newFloats(env, FLOATS(o.points), o.points.n),
-        newFloats(env, FLOATS(o.vt), o.vt.n),
-        newInts(env, INTS(o.faceStart), o.faceStart.n),
-        newInts(env, INTS(o.corners), o.corners.n),
-        newInts(env, INTS(o.cornerTex), o.cornerTex.n),
-        faceTex,
-        newInts(env, INTS(o.faceMaterial), o.faceMaterial.n),
-        materials,
-        smooth,
-    };
-    for (int k = 0; k < 9; k++)
-        if (!parts[k]) goto done;
+    jobject parts[9] = {[5] = faceTex, [7] = materials, [8] = smooth};
+    if (!(parts[0] = newFloats(env, FLOATS(o.points), o.points.n)) || !(parts[1] = newFloats(env, FLOATS(o.vt), o.vt.n)) ||
+        !(parts[2] = newInts(env, INTS(o.faceStart), o.faceStart.n)) || !(parts[3] = newInts(env, INTS(o.corners), o.corners.n)) ||
+        !(parts[4] = newInts(env, INTS(o.cornerTex), o.cornerTex.n)) ||
+        !(parts[6] = newInts(env, INTS(o.faceMaterial), o.faceMaterial.n)))
+        goto done;
     jobjectArray r = (*env)->NewObjectArray(env, 9, object, NULL);
     if (!r) goto done;
     for (int k = 0; k < 9; k++) (*env)->SetObjectArrayElement(env, r, k, parts[k]);

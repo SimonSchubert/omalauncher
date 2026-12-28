@@ -55,6 +55,7 @@ internal val ENUMS =
         "cap" to setOf("round", "butt", "square"),
         "position" to setOf("above", "below"),
         "drag" to setOf("horizontal", "vertical"),
+        "radius" to setOf(SCREEN_RADIUS),
     )
 
 internal val TEXT_STYLE = setOf("font", "fontWeight", "italic", "letterSpacing")
@@ -140,7 +141,18 @@ internal val SINCE =
         listOf("android.calls", "calls").associateWith { 29 } +
         mapOf("paste" to 29) +
         listOf("android.sms", "sms").associateWith { 29 } +
-        mapOf("launcher(\"lock\")" to 30)
+        mapOf("launcher(\"lock\")" to 30) +
+        listOf("screenRadius", RADIUS_SCREEN).associateWith { 31 } +
+        listOf("pickImage", PICK_INTO_STATE).associateWith { 31 } +
+        mapOf(STORE_ACTION to 32, WALLPAPER_FILE to 32) +
+        listOf("android.acceleration", "android.environment", "android.compass", "android.steps", "steps", "android.motion.spin").associateWith { 33 } +
+        mapOf("pixelIcons" to 34) +
+        mapOf(PANEL_BAR to 35) +
+        listOf("launcher(\"notifications\")", "launcher(\"quick-settings\")").associateWith { 36 }
+
+const val STORE_APP = "launcher:store"
+
+internal const val STORE_ACTION = "appAction(…, \"$STORE_APP\")"
 
 internal const val RTL_LEVEL = 27
 
@@ -180,9 +192,15 @@ internal const val PANEL_OPACITY = "panel opacity"
 
 internal const val PANEL_KEYBOARD = "panel keyboard"
 
+internal const val PANEL_BAR = "panel bar"
+
+internal val PANEL_BAR_KEYS = setOf("background", "color", "muted", "accent", "border", "borderWidth", "bevel", "radius", "font", "fontSize")
+
 internal const val KEYBAR_FILE = "keybar \"…\" { }"
 
 internal const val STRIP_FILE = "strip \"…\" { }"
+
+internal const val WALLPAPER_FILE = "wallpaper \"…\" { }"
 
 internal const val QUERY = "query"
 
@@ -197,6 +215,8 @@ const val MAX_FPS = 60
 internal const val HOME_LOCK = "lock"
 
 internal const val FACE_EDGE = "a face's edge"
+const val SCREEN_RADIUS = "screen"
+internal const val RADIUS_SCREEN = "radius: screen"
 
 internal const val FONT_FILE = "a font of its own"
 
@@ -238,6 +258,8 @@ internal val HANDLER_PARAMS =
         "onProgress" to listOf("value"),
     )
 
+internal val POSITION = setOf("x", "y")
+
 internal val HANDLER_KINDS =
     mapOf(
         "onChange" to setOf("Slider", "Input"),
@@ -255,9 +277,9 @@ internal val TRIGGER_PARAMS = mapOf("on" to listOf("value", "old"))
 val SPEECH_ANYWHERE = setOf("stop", "cancel")
 
 /** Asked for only from a tap, never a press or a trigger: the compiler and WidgetInstance both check. */
-val ASKS = setOf("location", "calendar", "airpods", "volume", "calls", "sms")
+val ASKS = setOf("location", "calendar", "airpods", "volume", "calls", "sms", "steps")
 
-internal val ANDROID = setOf("battery", "device", "media", "notifications", "volume", "system", "network", "power", "sim", "alarm", "modes", "apps", "agents", "recent", "drawer", "modifiers", "speech", "location", "airpods", "calendar", "motion", "strip", "calls", "sms")
+internal val ANDROID = setOf("battery", "device", "media", "notifications", "volume", "system", "network", "power", "sim", "alarm", "modes", "apps", "agents", "recent", "drawer", "modifiers", "speech", "location", "airpods", "calendar", "motion", "strip", "calls", "sms", "acceleration", "environment", "compass", "steps")
 
 internal class Words(
     val words: Set<String>,
@@ -268,19 +290,13 @@ internal class Words(
 
 internal val PASTE_HANDLERS = setOf("onTap", "onLongPress")
 
+internal const val PICK_INTO_STATE = "x = pickImages()"
+
 internal val CALL_HANDLERS = setOf("onTap", "onLongPress")
 
 internal val SMS_HANDLERS = setOf("onTap", "onLongPress", "onSubmit")
 
 internal val DELETE_HANDLERS = setOf("onTap", "onLongPress", "onDragEnd")
-
-internal const val CALLS_COMMAND = "read the phone's calls and contacts, once you allow it"
-
-internal const val SMS_COMMAND = "read your text messages, once you allow it"
-
-internal const val SMS_SEND_COMMAND = "send text messages when you tap"
-
-internal const val AIRPODS_COMMAND = "read and change the AirPods connected to the phone over Bluetooth, once you allow it"
 
 internal val AIRPODS_MODES = setOf("off", "anc", "transparency", "adaptive")
 
@@ -332,6 +348,7 @@ internal val ACTION_WORDS =
         "speech" to setOf("start", "stop", "toggle", "cancel").let { Words(it, "speech takes ${it.joinToString()}; what's heard is in source x = android.speech") },
         "latch" to KeyNames.latches.toSet().let { Words(it, "latch takes ${it.joinToString()}, and optionally once, locked or off") },
         "location" to setOf("request").let { Words(it, "location takes request; where the phone is is in source x = android.location") },
+        "steps" to setOf("request").let { Words(it, "steps takes request; the steps are in source x = android.steps") },
         "calendar" to
             Words(
                 setOf("request", "open"),
@@ -375,7 +392,7 @@ internal val ACTION_WORDS =
             ),
     )
 
-internal val TILE = setOf("cols", "rows", "tileWidth", "tileHeight", "screenWidth", "screenHeight", "screenInset", "screenTop", "screenLeft", "screenRight", "corners", "gapsIn", "gapsOut", "borderWidth", "tileOpacity", "tileFrost")
+internal val TILE = setOf("cols", "rows", "tileWidth", "tileHeight", "screenWidth", "screenHeight", "screenInset", "screenTop", "screenLeft", "screenRight", "screenRadius", "corners", "gapsIn", "gapsOut", "borderWidth", "tileOpacity", "tileFrost", "pixelIcons")
 
 internal val NUMBERS = setOf("int", "round", "floor", "ceil", "abs", "fixed", "len", "count", "sum", "min", "max", "clamp")
 

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Omalauncher</string>
+    <string name="wallpaper_label">Omarchy</string>
+    <string name="wallpaper_description">Käytössä olevan Omarchy-teeman tausta. Järjestelmän värit seuraavat teemaa.</string>
+    <string name="activity_linux">Linux</string>
+    <string name="activity_app">Sovellus</string>
+    <string name="activity_files">Tiedostot</string>
+    <string name="notification_listener">Omalauncherin widgetit</string>
+</resources>

@@ -45,16 +45,21 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.stringResource
+import dev.omalauncher.ui.voice.VoiceIcon
+import dev.omalauncher.ui.voice.MicIcon
 import dev.omalauncher.system.AppLanguage
 import dev.omalauncher.R
 import dev.omalauncher.Runtime
 import dev.omalauncher.ui.EdgeGap
 import dev.omalauncher.ui.HomeGap
-import dev.omalauncher.ui.LauncherStyle
+import dev.omalauncher.theme.LauncherStyle
 import dev.omalauncher.ui.Mono
-import dev.omalauncher.ui.Palette
+import dev.omalauncher.theme.Palette
 import dev.omalauncher.ui.TextSize
 import dev.omalauncher.ui.tile
+import dev.omalauncher.apps.AppHandlers
+import dev.omalauncher.apps.recentApps
+import dev.omalauncher.ui.Mark
 
 enum class HomeSide { Left, Right }
 
@@ -283,7 +288,7 @@ private fun PromptRail(
             val hint = if (AppLanguage.rightToLeft) "" else hints.firstOrNull { it.length <= room }.orEmpty()
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Box(Modifier.height(line), contentAlignment = Alignment.Center) {
-                    BasicText("❯", Modifier.rotate(90f), style = style.copy(color = Palette.accent))
+                    Mark("❯", "right", Palette.accent, Modifier.rotate(90f), style.fontSize)
                 }
                 for (c in hint) {
                     Box(Modifier.height(if (c == ' ') line / 2 else line), contentAlignment = Alignment.Center) {

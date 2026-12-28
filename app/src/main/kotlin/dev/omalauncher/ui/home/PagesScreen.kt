@@ -1,5 +1,6 @@
 package dev.omalauncher.ui.home
 
+import dev.omalauncher.ui.LocalPanelScrollEnd
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -52,6 +53,8 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import dev.omalauncher.R
 import dev.omalauncher.Runtime
+import dev.omalauncher.theme.LauncherStyle
+import dev.omalauncher.widgets.Folder
 import dev.omalauncher.widgets.HomeItem
 import dev.omalauncher.widgets.WidgetItem
 import dev.omalauncher.widgets.WidgetSpec
@@ -60,7 +63,8 @@ import dev.omalauncher.ui.BracketAction
 import dev.omalauncher.ui.ConfirmDialog
 import dev.omalauncher.ui.Mono
 import dev.omalauncher.ui.OverlayPanel
-import dev.omalauncher.ui.Palette
+import dev.omalauncher.theme.Palette
+import dev.omalauncher.ui.Mark
 import dev.omalauncher.ui.ReadingWidth
 import dev.omalauncher.ui.TextSize
 import dev.omalauncher.ui.activateKeys
@@ -93,7 +97,7 @@ internal fun PagesScreen(
         engine.pages.getOrNull(i)?.let { handles[it]?.requestFocus() }
         follow = null
     }
-    OverlayPanel(stringResource(R.string.pages_title), onDismiss, contentWidth = ReadingWidth) {
+    OverlayPanel(stringResource(R.string.pages_title), onDismiss, contentWidth = ReadingWidth, scrollsUnderBars = true) {
         BasicText(
             stringResource(R.string.pages_intro),
             style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small),
@@ -105,7 +109,7 @@ internal fun PagesScreen(
             BasicText(stringResource(R.string.pages_loading), style = Mono.copy(color = Palette.muted))
             return@OverlayPanel
         }
-        Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(RowGap)) {
+        Column(Modifier.verticalScroll(rememberScrollState()).padding(LocalPanelScrollEnd.current), verticalArrangement = Arrangement.spacedBy(RowGap)) {
             for (page in if (dragged == null) pages else order) {
                 key(page) {
                     val handleFocus = remember { FocusRequester() }
@@ -115,7 +119,7 @@ internal fun PagesScreen(
                     }
                     val lifted = dragged == page || grabbed != null && grabbed == pages.indexOf(page)
                     PageRow(
-                        page = page,
+                        isHome = page == homePageIn(pages, LauncherStyle.homePage),
                         items = engine.itemsOn(page),
                         owner = engine.layout.owner(engine.itemsOn(page)) as? WidgetItem,
                         lifted = lifted,
@@ -218,7 +222,7 @@ private val RowGap = 8.dp
 @Composable
 private fun pageContents(items: List<HomeItem>): String {
     val widgets = items.filterIsInstance<WidgetItem>().map { it.spec.name }
-    val apps = items.size - widgets.size
+    val apps = items.sumOf { if (it is Folder) it.apps.size else if (it is WidgetItem) 0 else 1 }
     val appCount = if (apps > 0) pluralStringResource(R.plurals.pages_apps, apps, apps) else null
     return (widgets + listOfNotNull(appCount)).joinToString(", ").ifEmpty { stringResource(R.string.pages_empty) }
 }
@@ -226,7 +230,7 @@ private fun pageContents(items: List<HomeItem>): String {
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun PageRow(
-    page: Int,
+    isHome: Boolean,
     items: List<HomeItem>,
     owner: WidgetItem?,
     lifted: Boolean,
@@ -244,7 +248,7 @@ private fun PageRow(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(handle.width(56.dp).fillMaxHeight(), contentAlignment = Alignment.Center) {
-            BasicText("≡", style = Mono.copy(color = if (lifted) Palette.accent else Palette.muted, fontSize = 34.sp))
+            Mark("≡", "handle", if (lifted) Palette.accent else Palette.muted, fontSize = if (LauncherStyle.pixelIcons) 18.sp else 34.sp)
         }
         Spacer(Modifier.width(4.dp))
         Column(Modifier.weight(1f).padding(vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -254,8 +258,8 @@ private fun PageRow(
                 BasicText(
                     when {
                         spec?.error != null -> stringResource(R.string.pages_doesnt_compile)
+                        isHome -> stringResource(R.string.pages_home)
                         spec != null -> stringResource(R.string.pages_face)
-                        page == 1 -> stringResource(R.string.pages_home)
                         else -> ""
                     },
                     style = Mono.copy(color = if (spec?.error != null) Palette.red else Palette.muted, fontSize = TextSize.Small),

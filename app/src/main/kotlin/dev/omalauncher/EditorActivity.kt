@@ -10,12 +10,12 @@ import android.system.Os
 import android.system.OsConstants
 import androidx.compose.ui.graphics.toArgb
 import dev.omalauncher.linux.shellQuote
-import dev.omalauncher.ui.Palette
+import dev.omalauncher.theme.Palette
 import dev.omalauncher.ui.files.EditorHome
 import dev.omalauncher.ui.files.EditorScreen
 
 /** `omarchy-edit` waits on its reply FIFO until the file closes, which is what makes `git commit` wait for the message. */
-class EditorActivity : InstantActivity() {
+class EditorActivity : LauncherActivity() {
     private val waiting = mutableListOf<String>()
 
     override fun create(savedInstanceState: Bundle?) {

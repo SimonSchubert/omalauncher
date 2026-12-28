@@ -23,6 +23,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -42,14 +43,16 @@ import dev.omalauncher.ui.LauncherDirection
 import dev.omalauncher.storage.PhoneStorage
 import dev.omalauncher.R
 import dev.omalauncher.linux.GuestEntry
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import dev.omalauncher.ui.BracketAction
 import dev.omalauncher.ui.Glyph
 import dev.omalauncher.ui.Icons
-import dev.omalauncher.ui.LauncherStyle
+import dev.omalauncher.theme.LauncherStyle
 import dev.omalauncher.ui.MenuItems
 import dev.omalauncher.ui.LeftToRight
 import dev.omalauncher.ui.Mono
-import dev.omalauncher.ui.Palette
+import dev.omalauncher.theme.Palette
 import dev.omalauncher.ui.PanelPadding
 import dev.omalauncher.ui.Symbol
 import dev.omalauncher.ui.TextSize
@@ -58,6 +61,7 @@ import dev.omalauncher.ui.card
 import dev.omalauncher.ui.frame
 import dev.omalauncher.ui.holdsKeys
 import dev.omalauncher.ui.menuLongPresses
+import dev.omalauncher.storage.extension
 
 @Composable
 internal fun Breadcrumbs(
@@ -98,16 +102,19 @@ internal fun Places(
     exists: (String) -> Boolean,
     onNavigate: (String) -> Unit,
 ) {
-    val linux =
-        remember(path) {
-            listOf(
-                R.string.files_home to "/root",
-                R.string.files_place_config to "/root/.config",
-                R.string.files_place_downloads to "/root/Downloads",
-                R.string.files_place_sdcard to PhoneStorage.GUEST,
-                R.string.files_place_system to "/",
-            )
-                .filter { exists(it.second) }
+    val linux by
+        produceState(emptyList<Pair<Int, String>>(), path) {
+            value =
+                withContext(Dispatchers.IO) {
+                    listOf(
+                        R.string.files_home to "/root",
+                        R.string.files_place_config to "/root/.config",
+                        R.string.files_place_downloads to "/root/Downloads",
+                        R.string.files_place_sdcard to PhoneStorage.GUEST,
+                        R.string.files_place_system to "/",
+                    )
+                        .filter { exists(it.second) }
+                }
         }
     val places =
         linux.map { (label, target) -> stringResource(label) to target } +
@@ -123,6 +130,7 @@ internal fun Places(
 @Composable
 internal fun FileRow(
     entry: GuestEntry,
+    dates: FileDates,
     selected: Boolean,
     onClick: () -> Unit,
     onLongClick: () -> Unit,
@@ -164,7 +172,7 @@ internal fun FileRow(
                 if (entry.isDir) {
                     entry.children?.let { pluralStringResource(R.plurals.files_items, it, it) } ?: stringResource(R.string.files_folder)
                 } else {
-                    Formatter.formatShortFileSize(context, entry.size) + " · " + formatDate(context, entry.modified)
+                    Formatter.formatShortFileSize(context, entry.size) + " · " + dates.format(entry.modified)
                 }
             BasicText(detail, style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small), maxLines = 1)
         }

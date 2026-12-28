@@ -149,9 +149,13 @@ fun Value?.textOrNull(): String? = this?.takeIf { it != Null }?.toString()
 
 fun Value?.textFields(): Map<String, String> = (this as? Obj)?.fields.orEmpty().mapValues { it.value.toString() }
 
-class WidgetError(
+open class WidgetError(
     message: String,
 ) : RuntimeException(message)
+
+class WidgetStopped(
+    message: String,
+) : WidgetError(message)
 
 /** #rrggbbaa is CSS order. */
 fun parseHex(hex: String): Int? {

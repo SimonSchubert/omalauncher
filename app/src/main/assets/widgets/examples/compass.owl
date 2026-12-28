@@ -1,0 +1,52 @@
+widget "compass" {
+  size: 3x3
+  minSize: 2x2
+
+  meta { owl: 33; description: "A compass: the dial turns as you turn, with the heading in degrees. It asks you to wave the phone in a figure 8 when its magnetometer needs it."; version: "1.0"; license: "MIT"; category: "system" }
+
+  // Which way the phone points, read on the phone while the tile shows. No permission.
+  source c = android.compass
+
+  let names = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"]
+
+  // Null until the sensors first report, a moment after the tile shows.
+  if c == null {
+    Text { text: "finding north…"; style: small }
+  } else if !c.available {
+    Text { text: "this phone has no compass"; style: small }
+  } else {
+    Column {
+      fill: true
+      gap: 4
+      Canvas {
+        weight: 1
+        fill: width
+        let cx = width / 2
+        let cy = height / 2
+        let r = min(width, height) / 2 - 4
+
+        circle(cx, cy, r, stroke: border, width: 2)
+        // The dial turns the other way from the phone, so north stays north.
+        rotate(-c.heading, cx, cy) {
+          for i in range(36) {
+            rotate(i * 10, cx, cy) {
+              line(cx, cy - r + 3, cx, cy - r + (i % 9 == 0 ? 12 : 7), stroke: i % 9 == 0 ? foreground : muted, width: i % 9 == 0 ? 2 : 1, cap: round)
+            }
+          }
+          for i in range(4) {
+            rotate(i * 90, cx, cy) {
+              text(names[i * 2], cx, cy - r + 22, size: 12, bold: true, color: i == 0 ? red : foreground, align: center)
+            }
+          }
+        }
+        // The way the top of the phone (or, held upright, its back) points.
+        line(cx, cy, cx, cy - r * 0.55, stroke: accent, width: 3, cap: round)
+        circle(cx, cy, 4, fill: accent)
+      }
+      Text { text: "${round(c.heading)}° ${names[round(c.heading / 45) % 8]}"; style: title; align: center }
+      if c.accuracy == "low" || c.accuracy == "unreliable" {
+        Text { text: "wave it in a figure 8"; style: small; maxLines: 1; align: center }
+      }
+    }
+  }
+}
