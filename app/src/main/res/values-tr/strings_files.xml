@@ -87,4 +87,9 @@
     <string name="editor_changed_message">Bu dosyayı açtıktan sonra başka bir şey onu değiştirdi. Üzerine yazarsan o değişiklikler, yeniden yüklersen seninkiler kaybolur.</string>
     <string name="editor_overwrite">üzerine yaz</string>
     <string name="editor_reload">yeniden yükle</string>
+    <string name="files_sort">sıralama ölçütü</string>
+    <string name="files_sort_name">ad</string>
+    <string name="files_sort_kind">tür</string>
+    <string name="files_sort_modified">değiştirilme tarihi</string>
+    <string name="files_sort_size">boyut</string>
 </resources>

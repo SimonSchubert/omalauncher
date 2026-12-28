@@ -87,4 +87,9 @@
     <string name="editor_changed_message">Etwas anderes hat die Datei geändert, nachdem du sie geöffnet hast. Beim Überschreiben gehen diese Änderungen verloren, beim Neuladen deine.</string>
     <string name="editor_overwrite">überschreiben</string>
     <string name="editor_reload">neu laden</string>
+    <string name="files_sort">sortieren nach</string>
+    <string name="files_sort_name">name</string>
+    <string name="files_sort_kind">art</string>
+    <string name="files_sort_modified">änderungsdatum</string>
+    <string name="files_sort_size">größe</string>
 </resources>

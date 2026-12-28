@@ -88,4 +88,9 @@
     <string name="editor_changed_message">Súbor po otvorení zmenilo niečo iné. Prepísaním o tieto zmeny prídete, opätovným načítaním zahodíte svoje.</string>
     <string name="editor_overwrite">prepísať</string>
     <string name="editor_reload">načítať znova</string>
+    <string name="files_sort">zoradiť podľa</string>
+    <string name="files_sort_name">názov</string>
+    <string name="files_sort_kind">druh</string>
+    <string name="files_sort_modified">dátum úpravy</string>
+    <string name="files_sort_size">veľkosť</string>
 </resources>

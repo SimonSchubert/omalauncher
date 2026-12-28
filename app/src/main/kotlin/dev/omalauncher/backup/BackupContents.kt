@@ -67,6 +67,7 @@ object BackupContents {
             "themes" to Prefs(BackupPart.Style, leftOut = setOf("rendered_by"), cleared = setOf("rendered_by")),
             "modes" to Prefs(BackupPart.Settings),
             "editor" to Prefs(keys = mapOf("wrap" to BackupPart.Settings), leftOut = setOf("recent")),
+            "files" to Prefs(BackupPart.Settings),
             "speech" to Prefs(BackupPart.Settings),
             "announcements" to Prefs(BackupPart.Settings),
         )

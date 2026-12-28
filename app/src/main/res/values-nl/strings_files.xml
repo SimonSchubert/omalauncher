@@ -87,4 +87,9 @@
     <string name="editor_changed_message">Iets anders heeft dit bestand gewijzigd nadat je het opende. Met overschrijven gaan die wijzigingen verloren, met opnieuw laden de jouwe.</string>
     <string name="editor_overwrite">overschrijven</string>
     <string name="editor_reload">opnieuw laden</string>
+    <string name="files_sort">sorteren op</string>
+    <string name="files_sort_name">naam</string>
+    <string name="files_sort_kind">soort</string>
+    <string name="files_sort_modified">wijzigingsdatum</string>
+    <string name="files_sort_size">grootte</string>
 </resources>

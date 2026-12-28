@@ -86,4 +86,9 @@
     <string name="editor_changed_message">Altceva a modificat fișierul după ce l-ai deschis. Dacă îl suprascrii, se pierd acele modificări; dacă îl reîncarci, se pierd ale tale.</string>
     <string name="editor_overwrite">suprascrie</string>
     <string name="editor_reload">reîncarcă</string>
+    <string name="files_sort">sortează după</string>
+    <string name="files_sort_name">nume</string>
+    <string name="files_sort_kind">tip</string>
+    <string name="files_sort_modified">data modificării</string>
+    <string name="files_sort_size">dimensiune</string>
 </resources>

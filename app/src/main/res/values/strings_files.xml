@@ -117,4 +117,11 @@
     <string name="editor_changed_message">Something else changed this file after you opened it. Overwriting it loses those changes, reloading it drops yours.</string>
     <string name="editor_overwrite">overwrite</string>
     <string name="editor_reload">reload</string>
+    <!-- Opens the list of orders below; picking the current one again reverses it. -->
+    <string name="files_sort">sort by</string>
+    <string name="files_sort_name">name</string>
+    <!-- The kind of file, by its extension. -->
+    <string name="files_sort_kind">kind</string>
+    <string name="files_sort_modified">date modified</string>
+    <string name="files_sort_size">size</string>
 </resources>

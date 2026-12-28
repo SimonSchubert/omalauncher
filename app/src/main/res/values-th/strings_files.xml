@@ -82,4 +82,9 @@
     <string name="editor_changed_message">มีโปรแกรมอื่นแก้ไขไฟล์นี้หลังจากที่คุณเปิด การเขียนทับจะทำให้การแก้ไขนั้นหายไป ส่วนการโหลดใหม่จะทิ้งการแก้ไขของคุณ</string>
     <string name="editor_overwrite">เขียนทับ</string>
     <string name="editor_reload">โหลดใหม่</string>
+    <string name="files_sort">จัดเรียงตาม</string>
+    <string name="files_sort_name">ชื่อ</string>
+    <string name="files_sort_kind">ชนิด</string>
+    <string name="files_sort_modified">วันที่แก้ไข</string>
+    <string name="files_sort_size">ขนาด</string>
 </resources>

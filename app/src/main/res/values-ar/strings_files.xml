@@ -122,4 +122,9 @@
     <string name="editor_changed_message">غيّر برنامج آخر هذا الملف بعد فتحه. الكتابة فوقه تمحو تلك التغييرات، وإعادة تحميله تتجاهل تغييراتك.</string>
     <string name="editor_overwrite">الكتابة فوقه</string>
     <string name="editor_reload">إعادة تحميل</string>
+    <string name="files_sort">ترتيب حسب</string>
+    <string name="files_sort_name">الاسم</string>
+    <string name="files_sort_kind">النوع</string>
+    <string name="files_sort_modified">تاريخ التعديل</string>
+    <string name="files_sort_size">الحجم</string>
 </resources>

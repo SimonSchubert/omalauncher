@@ -85,4 +85,9 @@
     <string name="editor_changed_message">你打开这个文件后，它被其他程序改过。覆盖会丢失那些更改，重新加载则会放弃你的更改。</string>
     <string name="editor_overwrite">覆盖</string>
     <string name="editor_reload">重新加载</string>
+    <string name="files_sort">排序方式</string>
+    <string name="files_sort_name">名称</string>
+    <string name="files_sort_kind">类型</string>
+    <string name="files_sort_modified">修改日期</string>
+    <string name="files_sort_size">大小</string>
 </resources>

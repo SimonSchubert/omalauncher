@@ -112,4 +112,9 @@
     <string name="editor_changed_message">파일을 연 뒤에 다른 프로그램이 이 파일을 변경했습니다. 덮어쓰면 그 변경사항이, 다시 불러오면 내 변경사항이 사라집니다.</string>
     <string name="editor_overwrite">덮어쓰기</string>
     <string name="editor_reload">다시 불러오기</string>
+    <string name="files_sort">정렬 기준</string>
+    <string name="files_sort_name">이름</string>
+    <string name="files_sort_kind">종류</string>
+    <string name="files_sort_modified">수정일</string>
+    <string name="files_sort_size">크기</string>
 </resources>

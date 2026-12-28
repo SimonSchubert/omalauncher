@@ -118,4 +118,9 @@
     <string name="editor_changed_message">Inny program zmienił ten plik po jego otwarciu. Nadpisanie usunie tamte zmiany, a ponowne wczytanie – twoje.</string>
     <string name="editor_overwrite">nadpisz</string>
     <string name="editor_reload">wczytaj ponownie</string>
+    <string name="files_sort">sortuj według</string>
+    <string name="files_sort_name">nazwa</string>
+    <string name="files_sort_kind">rodzaj</string>
+    <string name="files_sort_modified">data modyfikacji</string>
+    <string name="files_sort_size">rozmiar</string>
 </resources>
