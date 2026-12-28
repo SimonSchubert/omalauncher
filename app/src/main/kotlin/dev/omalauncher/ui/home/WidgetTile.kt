@@ -3,7 +3,7 @@ package dev.omalauncher.ui.home
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
-import dev.omalauncher.widgets.WidgetEngine
+import dev.omalauncher.widgets.WidgetDependencies
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -62,7 +62,7 @@ internal fun WidgetTile(
     modifier: Modifier,
     onTap: () -> Unit,
     needs: List<String>,
-    install: WidgetEngine.Install?,
+    install: WidgetDependencies.Install?,
     onInstall: () -> Unit,
     onFix: (String) -> Unit,
     waitsForLinux: LinuxPhase? = null,
@@ -90,8 +90,8 @@ internal fun WidgetTile(
                 BasicText(spec.name, style = Mono.copy(color = Palette.muted))
                 BasicText(stringResource(R.string.home_widget_needs, needs.joinToString(", ")), style = Mono)
                 when (install) {
-                    WidgetEngine.Install.Running -> BasicText(stringResource(R.string.home_installing), style = Mono.copy(color = Palette.accent))
-                    is WidgetEngine.Install.Failed -> {
+                    WidgetDependencies.Install.Running -> BasicText(stringResource(R.string.home_installing), style = Mono.copy(color = Palette.accent))
+                    is WidgetDependencies.Install.Failed -> {
                         BasicText(install.log.lines().lastOrNull { it.isNotBlank() }.orEmpty(), style = Mono.copy(color = Palette.red, fontSize = TextSize.Small), maxLines = 2)
                         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                             TileButton(stringResource(R.string.home_retry), Palette.accent, onInstall)

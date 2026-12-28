@@ -133,4 +133,8 @@
     <string name="voice_screen_off">l’agente non vede lo schermo</string>
     <string name="voice_screen_why">android permette a un agente di vedere lo schermo solo con un servizio di accessibilità. attiva quello di omalauncher nell’elenco che si apre: l’agente legge lo schermo, e tocca e scrive solo nelle app che consenti. lo stesso servizio blocca lo schermo con il doppio tocco</string>
     <string name="voice_message_waits">il tuo messaggio arriverà a %1$s quando avrà finito</string>
+    <string name="voice_assistant">assistente del telefono</string>
+    <string name="voice_assistant_on">tieni premuto il tasto di accensione o scorri da un angolo in basso per parlare sopra qualsiasi app</string>
+    <string name="voice_assistant_off">scegli %1$s come app assistente digitale. poi tieni premuto il tasto di accensione o scorri da un angolo in basso per parlare sopra qualsiasi app</string>
+    <string name="voice_assistant_texts">android dà al suo assistente anche l’accesso ai tuoi sms e al registro chiamate. i widget non possono comunque usarli finché non lo consenti</string>
 </resources>

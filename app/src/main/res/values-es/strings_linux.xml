@@ -131,7 +131,7 @@
     <string name="linux_session_title">sesión</string>
     <string name="linux_session_running">en marcha · las apps de Linux, las terminales y los agentes funcionan</string>
     <string name="linux_session_starting">iniciando…</string>
-    <string name="linux_session_stopped">detenido · no se ejecuta ni se borra nada · sigue detenido tras reiniciar</string>
+    <string name="linux_session_stopped">detenida · no se ejecuta ni se borra nada · sigue detenida tras reiniciar</string>
     <string name="linux_stop">detener</string>
     <string name="linux_start">iniciar</string>
     <string name="linux_stop_ask">¿detener linux?</string>
@@ -170,7 +170,7 @@
     <string name="packages_install">instalar</string>
 
     <string name="licenses_title">licencias</string>
-    <string name="licenses_header">Omalauncher %1$s · © 2026 Simon Schubert\n\nIncluye el software de código abierto que aparece abajo.</string>
+    <string name="licenses_header">%1$s %2$s · © 2026 Simon Schubert\n\nIncluye el software de código abierto que aparece abajo.</string>
     <string name="licenses_website">sitio web</string>
     <string name="licenses_source">código fuente</string>
     <string name="licenses_use_proot">ejecuta el sistema Linux opcional</string>
@@ -194,7 +194,7 @@
 
     <string name="link_title">conectar un dispositivo</string>
     <string name="link_ask">%1$s quiere conectarse a este dispositivo</string>
-    <string name="link_what">una vez conectado, puede listar, agregar, cambiar y quitar tus widgets y mantenerlos sincronizados, con sus valores, el tema y el fondo, por la red mientras linux funciona. nada más de este dispositivo.</string>
+    <string name="link_what">una vez conectado, puede listar, agregar, cambiar y quitar tus widgets y mantenerlos sincronizados, con sus valores, el tema y el fondo, por la red mientras linux funciona. no tiene acceso a nada más en este dispositivo.</string>
     <string name="link_compare">conéctalo solo si %1$s muestra este código:</string>
     <string name="link_confirm">conectar</string>
     <string name="link_done">conectado. %1$s encuentra este dispositivo en segundos si ambos están en la misma red.</string>
@@ -244,4 +244,23 @@
     <string name="packages_missing">faltan (%1$d)</string>
     <string name="packages_missing_about">de tu importación o que tus widgets necesitan.</string>
     <string name="packages_missing_forget">olvidar la lista</string>
+
+    <string name="settings_system_updating">actualizando el sistema: %1$s…</string>
+    <string name="settings_system_update_failed">una actualización del sistema no terminó</string>
+    <string name="settings_retry">reintentar</string>
+    <string name="settings_system_updates">actualizaciones del sistema</string>
+    <string name="settings_app_update_github">%1$s %2$s → %3$s en GitHub</string>
+    <string name="settings_check">comprobar</string>
+    <string name="settings_update">actualizar</string>
+    <string name="settings_updating">actualizando…</string>
+    <string name="settings_checking">comprobando…</string>
+    <string name="settings_not_checked">aún sin comprobar</string>
+    <string name="settings_up_to_date">al día · comprobado %1$s</string>
+    <string name="settings_more_lines">+%1$d más</string>
+    <string name="settings_just_now">ahora mismo</string>
+    <string name="settings_minutes_ago">hace %1$d min</string>
+    <string name="settings_hours_ago">hace %1$d h</string>
+    <string name="settings_days_ago">hace %1$d d</string>
+    <string name="licenses_use_speech">ejecuta los modelos de voz</string>
+    <string name="linux_error_not_verified">no se puede confirmar que la descarga venga de Arch Linux ARM, así que no se descomprimió</string>
 </resources>

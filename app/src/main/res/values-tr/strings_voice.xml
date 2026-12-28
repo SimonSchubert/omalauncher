@@ -132,4 +132,8 @@
     <string name="voice_screen_off">ajan ekranı göremez</string>
     <string name="voice_screen_why">android, bir ajanın ekranı yalnızca bir erişilebilirlik hizmetiyle görmesine izin verir. açılan listede omalauncher’ınkini aç: ajan ekranı okur, yalnızca izin verdiğin uygulamalarda dokunur ve yazar. aynı hizmet çift dokunmayla ekranı kilitler</string>
     <string name="voice_message_waits">bu bitince %1$s mesajını alacak</string>
+    <string name="voice_assistant">telefonun asistanı</string>
+    <string name="voice_assistant_on">herhangi bir uygulamanın üstünde konuşmak için güç düğmesini basılı tut veya alt köşeden kaydır</string>
+    <string name="voice_assistant_off">dijital asistan uygulaması olarak %1$s seç. sonra herhangi bir uygulamanın üstünde konuşmak için güç düğmesini basılı tut veya alt köşeden kaydır</string>
+    <string name="voice_assistant_texts">android, asistanına mesajlarına ve arama geçmişine da erişim verir. widget’lar sen izin verene kadar bunları kullanamaz</string>
 </resources>

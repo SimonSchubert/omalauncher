@@ -246,6 +246,11 @@ internal class Arrange {
 
     var holding by mutableStateOf(false)
 
+    fun backInPlace(
+        from: Int,
+        cell: Cell,
+    ) = page == from && swapWith == null && preview == cell
+
     fun drop() {
         carry = null
         preview = null
@@ -412,6 +417,7 @@ internal fun HomeGrid(
                         var aim = -1
                         var aimSince = 0L
                         var outSince = 0L
+                        var reordered = false
                         while (true) {
                             val waiting = atEdgeSince > 0 || aimSince > 0 || outSince > 0
                             val event = withTimeoutOrNull(if (waiting) 50L else Long.MAX_VALUE) { awaitPointerEvent(PointerEventPass.Initial) }
@@ -439,6 +445,7 @@ internal fun HomeGrid(
                                         to != aim || aimSince == 0L -> aimSince = now
                                         now - aimSince > REORDER_MS -> {
                                             onReorder(item as Shortcut, apps.filter { it.key != item.key }.getOrNull(to)?.key)
+                                            reordered = true
                                             aimSince = 0L
                                         }
                                     }
@@ -501,6 +508,7 @@ internal fun HomeGrid(
                         val target = arrange.swapWith?.let { key -> itemsOn(page).firstOrNull { it.key == key } }
                         val drop = arrange.preview
                         val grouping = arrange.grouping
+                        val stayed = if (inFolder) sorting != null && aimSince == 0L && !reordered else arrange.backInPlace(from, cell)
                         arrange.drop()
                         when {
                             target != null && grouping && moved -> onGroup(item as Shortcut, target)
@@ -519,7 +527,7 @@ internal fun HomeGrid(
                             }
                         }
                         layout.save()
-                        return moved
+                        return moved && !stayed
                     }
 
                     suspend fun AwaitPointerEventScope.awaitLongPress(

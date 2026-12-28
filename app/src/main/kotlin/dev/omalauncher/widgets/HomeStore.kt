@@ -359,7 +359,7 @@ class HomeStore(
                 runtime.androidApps.shortcuts.firstOrNull { SHORTCUT + it.key == key }?.let {
                     Shortcut(key, 1, it.label, profile = it.profile, androidShortcut = it.ref)
                 }
-            key == STORE_APP -> Shortcut(key, 1, runtime.storeLabel)
+            key == STORE_APP -> Shortcut(key, 1, runtime.looks.storeLabel)
             else -> null
         }
 

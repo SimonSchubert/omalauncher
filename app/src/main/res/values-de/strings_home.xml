@@ -13,11 +13,11 @@
     <string name="home_create_panel">panel</string>
 
     <string name="home_face_invite_title">ein eigenes vollbild-widget</string>
-    <string name="home_face_invite_text">Diese Seite füllst du mit einem Vollbild-Widget: einem Feed, einem Dashboard, einer Startseite, einem Spiel. Sag, was du willst, und %1$s baut es hier.</string>
-    <string name="home_face_invite_text_no_agent">Diese Seite füllst du mit einem Vollbild-Widget: einem Feed, einem Dashboard, einer Startseite, einem Spiel. Sag, was du willst, und ein Agent baut es hier.</string>
+    <string name="home_face_invite_text">Diese Seite gehört dir: Füll sie mit einem Vollbild-Widget: einem Feed, einem Dashboard, einer Startseite, einem Spiel. Sag, was du willst, und %1$s baut es hier.</string>
+    <string name="home_face_invite_text_no_agent">Diese Seite gehört dir: Füll sie mit einem Vollbild-Widget: einem Feed, einem Dashboard, einer Startseite, einem Spiel. Sag, was du willst, und ein Agent baut es hier.</string>
     <string name="home_widget_invite_title">platz für widgets</string>
-    <string name="home_widget_invite_text">Noch nichts auf dieser Seite. Füll sie mit Widgets: eine Uhr, das Wetter, eine Todo-Liste, deine Agenten bei der Arbeit. Sag, was du willst, und %1$s baut es.</string>
-    <string name="home_widget_invite_text_no_agent">Noch nichts auf dieser Seite. Füll sie mit Widgets: eine Uhr, das Wetter, eine Todo-Liste, deine Agenten bei der Arbeit. Sag, was du willst, und ein Agent baut es.</string>
+    <string name="home_widget_invite_text">Noch nichts auf dieser Seite. Füll sie mit Widgets: einer Uhr, dem Wetter, einer To-do-Liste, deinen Agenten bei der Arbeit. Sag, was du willst, und %1$s baut es.</string>
+    <string name="home_widget_invite_text_no_agent">Noch nichts auf dieser Seite. Füll sie mit Widgets: einer Uhr, dem Wetter, einer To-do-Liste, deinen Agenten bei der Arbeit. Sag, was du willst, und ein Agent baut es.</string>
 
     <string name="home_drop_here">hier ablegen</string>
     <string name="home_drop_face_only">hierhin passt nur ein vollbild-widget</string>
@@ -38,7 +38,6 @@
     <string name="home_widget_needs">braucht %1$s</string>
     <string name="home_installing">wird installiert…</string>
     <string name="home_install">installieren</string>
-    <string name="home_retry">nochmal versuchen</string>
     <string name="home_fix_with_agent">mit agent beheben</string>
     <string name="home_widget_needs_linux">braucht Linux</string>
     <string name="home_widget_needs_linux_text">führt befehle im optionalen Arch Linux aus</string>
@@ -57,22 +56,14 @@
     <string name="home_folder">ordner</string>
     <string name="home_folder_tap_to_name">zum benennen tippen</string>
 
-    <string name="home_refresh">aktualisieren</string>
-    <string name="home_refreshing">wird aktualisiert</string>
-    <string name="home_job_failed">schiefgegangen:</string>
-    <string name="home_job_whole_log">ganzes log</string>
-    <string name="home_job_less">weniger</string>
-    <string name="home_job_copy">kopieren</string>
     <string name="home_settings">einstellungen</string>
 
     <string name="home_linux_window">Linux</string>
-    <string name="home_news_close">schließen</string>
     <string name="home_news_off">keine neuigkeiten mehr zeigen</string>
     <string name="home_news_days">tage</string>
     <string name="home_news_hours">std</string>
     <string name="home_news_minutes">min</string>
     <string name="home_news_seconds">sek</string>
-    <string name="home_clear_text">leeren</string>
     <string name="home_create_wallpaper">hintergrund</string>
-    <string name="home_back_to_voice">zurück zum sprechen</string>
+    <string name="home_removed">entfernt: %1$s</string>
 </resources>

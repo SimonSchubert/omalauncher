@@ -12,7 +12,7 @@ import dev.omalauncher.ui.voice.VoiceScreen
 import dev.omalauncher.voice.VoiceSession
 import dev.omalauncher.widgets.editByVoicePrompt
 
-class VoiceActivity : InstantActivity() {
+class VoiceActivity : LauncherActivity() {
     private var opens by mutableIntStateOf(0)
 
     private var shown by mutableStateOf(false)

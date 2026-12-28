@@ -131,4 +131,8 @@
     <string name="voice_screen_off">AI 代理無法查看螢幕</string>
     <string name="voice_screen_why">android 只允許 AI 代理透過無障礙服務查看螢幕。請在開啟的清單中開啟 omalauncher 的服務：之後 AI 代理會讀取螢幕，並只在你允許的應用程式中輕觸和輸入。同一個服務也會在輕觸兩下時鎖定螢幕</string>
     <string name="voice_message_waits">這項完成後，你的訊息會傳給 %1$s</string>
+    <string name="voice_assistant">手機助理</string>
+    <string name="voice_assistant_on">按住電源鍵或從底部角落滑入，即可在任何應用程式上方說話</string>
+    <string name="voice_assistant_off">將 %1$s 選為數位助理應用程式，然後按住電源鍵或從底部角落滑入，即可在任何應用程式上方說話</string>
+    <string name="voice_assistant_texts">android 也會讓助理存取你的簡訊和通話記錄。在你允許之前，小工具仍然無法使用它們</string>
 </resources>

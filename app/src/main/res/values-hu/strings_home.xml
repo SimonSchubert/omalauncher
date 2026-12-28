@@ -32,7 +32,6 @@
     <string name="home_widget_needs">szükséges: %1$s</string>
     <string name="home_installing">telepítés…</string>
     <string name="home_install">telepítés</string>
-    <string name="home_retry">újra</string>
     <string name="home_fix_with_agent">javítás ügynökkel</string>
     <string name="home_widget_needs_linux">Linux szükséges</string>
     <string name="home_widget_needs_linux_text">parancsokat futtat az opcionális Arch Linuxban</string>
@@ -47,21 +46,13 @@
     <string name="home_app_has_notifications">%1$s, értesítései vannak</string>
     <string name="home_folder">mappa</string>
     <string name="home_folder_tap_to_name">koppints az elnevezéshez</string>
-    <string name="home_refresh">frissítés</string>
-    <string name="home_refreshing">frissítés folyamatban</string>
-    <string name="home_job_failed">nem sikerült:</string>
-    <string name="home_job_whole_log">teljes napló</string>
-    <string name="home_job_less">kevesebb</string>
-    <string name="home_job_copy">másolás</string>
     <string name="home_settings">beállítások</string>
     <string name="home_linux_window">Linux</string>
-    <string name="home_news_close">bezárás</string>
     <string name="home_news_off">ne jelenjenek meg több hírek</string>
     <string name="home_news_days">nap</string>
     <string name="home_news_hours">óra</string>
     <string name="home_news_minutes">perc</string>
     <string name="home_news_seconds">mp</string>
-    <string name="home_clear_text">törlés</string>
     <string name="home_create_wallpaper">háttérkép</string>
-    <string name="home_back_to_voice">vissza a hanghoz</string>
+    <string name="home_removed">eltávolítva: %1$s</string>
 </resources>

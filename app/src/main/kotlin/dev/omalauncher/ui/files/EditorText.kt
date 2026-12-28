@@ -1,5 +1,6 @@
 package dev.omalauncher.ui.files
 
+import dev.omalauncher.widgets.lang.sha256Hex
 import java.io.File
 import java.nio.ByteBuffer
 import java.nio.charset.CharacterCodingException
@@ -13,6 +14,7 @@ internal sealed interface EditorFile {
     data class Text(
         val text: String,
         val crlf: Boolean,
+        val version: String,
     ) : EditorFile
 
     data object TooBig : EditorFile
@@ -21,7 +23,7 @@ internal sealed interface EditorFile {
 }
 
 internal fun readEditorFile(file: File): EditorFile {
-    if (!file.exists()) return EditorFile.Text("", crlf = false)
+    if (!file.exists()) return EditorFile.Text("", crlf = false, version = sha256Hex(ByteArray(0)))
     if (file.length() > EDITOR_MAX_BYTES) return EditorFile.TooBig
     val bytes = file.readBytes()
     if (bytes.any { it == 0.toByte() }) return EditorFile.Binary
@@ -37,7 +39,7 @@ internal fun readEditorFile(file: File): EditorFile {
             return EditorFile.Binary
         }
     val crlf = "\r\n" in text
-    return EditorFile.Text(if (crlf) text.replace("\r\n", "\n") else text, crlf)
+    return EditorFile.Text(if (crlf) text.replace("\r\n", "\n") else text, crlf, sha256Hex(bytes))
 }
 
 internal fun encodeEditorText(
@@ -56,6 +58,8 @@ internal fun indentUnit(text: String): String {
 }
 
 internal val GIT_MESSAGES = setOf("COMMIT_EDITMSG", "TAG_EDITMSG", "MERGE_MSG", "SQUASH_MSG", "EDIT_DESCRIPTION")
+
+internal fun isTransient(path: String) = path.startsWith("/tmp/") || path.substringAfterLast('/') in GIT_MESSAGES
 
 internal fun isProse(name: String) = name in GIT_MESSAGES || extension(name) in setOf("md", "txt")
 

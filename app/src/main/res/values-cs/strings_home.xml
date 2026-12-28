@@ -36,7 +36,6 @@
     <string name="home_widget_needs">vyžaduje: %1$s</string>
     <string name="home_installing">instaluje se…</string>
     <string name="home_install">nainstalovat</string>
-    <string name="home_retry">zkusit znovu</string>
     <string name="home_fix_with_agent">opravit s agentem</string>
     <string name="home_widget_needs_linux">vyžaduje Linux</string>
     <string name="home_widget_needs_linux_text">spouští příkazy ve volitelném Arch Linuxu</string>
@@ -51,21 +50,13 @@
     <string name="home_app_has_notifications">%1$s, má oznámení</string>
     <string name="home_folder">složka</string>
     <string name="home_folder_tap_to_name">klepnutím pojmenujete</string>
-    <string name="home_refresh">obnovit</string>
-    <string name="home_refreshing">obnovuje se</string>
-    <string name="home_job_failed">nezdařilo se:</string>
-    <string name="home_job_whole_log">celý protokol</string>
-    <string name="home_job_less">méně</string>
-    <string name="home_job_copy">kopírovat</string>
     <string name="home_settings">nastavení</string>
     <string name="home_linux_window">Linux</string>
-    <string name="home_news_close">zavřít</string>
     <string name="home_news_off">novinky už nezobrazovat</string>
     <string name="home_news_days">dny</string>
     <string name="home_news_hours">hod.</string>
     <string name="home_news_minutes">min</string>
     <string name="home_news_seconds">s</string>
-    <string name="home_clear_text">vymazat</string>
     <string name="home_create_wallpaper">tapeta</string>
-    <string name="home_back_to_voice">zpět k hlasu</string>
+    <string name="home_removed">odebráno: %1$s</string>
 </resources>

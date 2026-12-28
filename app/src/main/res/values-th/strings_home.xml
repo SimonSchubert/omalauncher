@@ -30,7 +30,6 @@
     <string name="home_widget_needs">ต้องใช้ %1$s</string>
     <string name="home_installing">กำลังติดตั้ง…</string>
     <string name="home_install">ติดตั้ง</string>
-    <string name="home_retry">ลองอีกครั้ง</string>
     <string name="home_fix_with_agent">แก้ด้วยเอเจนต์</string>
     <string name="home_widget_needs_linux">ต้องใช้ Linux</string>
     <string name="home_widget_needs_linux_text">เรียกใช้คำสั่งใน Arch Linux ซึ่งเป็นส่วนเสริม</string>
@@ -45,21 +44,13 @@
     <string name="home_app_has_notifications">%1$s มีการแจ้งเตือน</string>
     <string name="home_folder">โฟลเดอร์</string>
     <string name="home_folder_tap_to_name">แตะเพื่อตั้งชื่อ</string>
-    <string name="home_refresh">รีเฟรช</string>
-    <string name="home_refreshing">กำลังรีเฟรช</string>
-    <string name="home_job_failed">ไม่สำเร็จ:</string>
-    <string name="home_job_whole_log">แสดงบันทึกทั้งหมด</string>
-    <string name="home_job_less">ย่อ</string>
-    <string name="home_job_copy">คัดลอก</string>
     <string name="home_settings">การตั้งค่า</string>
     <string name="home_linux_window">Linux</string>
-    <string name="home_news_close">ปิด</string>
     <string name="home_news_off">ไม่ต้องแสดงข่าวอีก</string>
     <string name="home_news_days">วัน</string>
     <string name="home_news_hours">ชม.</string>
     <string name="home_news_minutes">นาที</string>
     <string name="home_news_seconds">วินาที</string>
-    <string name="home_clear_text">ล้าง</string>
     <string name="home_create_wallpaper">วอลเปเปอร์</string>
-    <string name="home_back_to_voice">กลับไปที่ Voice</string>
+    <string name="home_removed">นำออกแล้ว: %1$s</string>
 </resources>

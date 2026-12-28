@@ -951,9 +951,8 @@ class NativeTerminalView(
             2 -> vt.moveSelection(start = false, col = colAt(x - handleRadius), row = row)
             3 -> {
                 val a = anchor ?: return
-                val col = colAt(x)
-                val before = row < a[1] || row == a[1] && col < a[0]
-                if (before) vt.select(a[2], a[3], col, row) else vt.select(a[0], a[1], col, row)
+                val s = wordDragged(a, colAt(x), row)
+                vt.select(s[0], s[1], s[2], s[3])
             }
         }
         refreshSelection()
@@ -1011,5 +1010,19 @@ class NativeTerminalView(
         const val MAX_EM_PX = 200f
 
         val URL = Regex("""(?:https?|file)://[^\s<>"'`]+""")
+    }
+}
+
+internal fun wordDragged(
+    word: IntArray,
+    col: Int,
+    row: Int,
+): IntArray {
+    val before = row < word[1] || row == word[1] && col < word[0]
+    val after = row > word[3] || row == word[3] && col > word[2]
+    return when {
+        before -> intArrayOf(word[2], word[3], col, row)
+        after -> intArrayOf(word[0], word[1], col, row)
+        else -> word
     }
 }

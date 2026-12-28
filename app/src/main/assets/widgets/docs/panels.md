@@ -15,6 +15,11 @@ swipe-down = "controls.owl"    # "none" by default: nothing until one is picked
 double-tap = "voice.owl"       # "none" by default; "lock" locks the screen (GitHub and F-Droid builds)
 ```
 
+Swiping down and the double tap also take `"notifications"` and `"quick-settings"`, Android's own, `"lock"`, and an
+app's `key` from `android.drawer` (`"a:com.android.settings/.Settings"`), which opens the app. `swipe-down-left` and
+`swipe-down-right` give a swipe that starts on that half of the screen something of its own; both are `"same"`, what
+`swipe-down` does, by default.
+
 The store has a section of panels too (settings › gestures › more panels in the store): installing one asks which
 gesture opens it. A store panel is `market-panel-<author>-<name>.owl`; docs/sharing.md says how to submit one.
 An app drawer goes in the store with `category: "drawer"` in its `meta`.

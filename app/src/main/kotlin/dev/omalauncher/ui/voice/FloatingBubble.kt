@@ -39,7 +39,7 @@ import kotlin.math.roundToInt
 
 class FloatingBubble(
     private val context: Context,
-    private val runtime: () -> Runtime?,
+    private val host: () -> Runtime?,
 ) {
     private val main = Handler(Looper.getMainLooper())
     private val orb = Overlay(context, movable = true, onTouch = ::touch)
@@ -79,10 +79,10 @@ class FloatingBubble(
     @MainThread
     fun show() {
         if (orb.shown) return
-        val rt = runtime() ?: return
+        val h = host() ?: return
         bin.show { Bin() }
         bin.visible(false)
-        orb.show { Bubble(rt) }
+        orb.show { Bubble(h) }
         snap(animate = false)
     }
 
@@ -158,8 +158,8 @@ class FloatingBubble(
     }
 
     private fun open() {
-        val rt = runtime() ?: return
-        if (rt.voice.phase == VoiceSession.Phase.Off) rt.openVoice() else rt.backToVoice()
+        val h = host() ?: return
+        if (h.voice.phase == VoiceSession.Phase.Off) h.openVoice() else h.backToVoice()
     }
 
     private fun touch(e: MotionEvent): Boolean {
@@ -202,7 +202,7 @@ class FloatingBubble(
                     val drop = overBin
                     overBin = false
                     bin.visible(false)
-                    if (drop) runtime()?.voice?.end()
+                    if (drop) host()?.voice?.end()
                     val room = room()
                     right = room.onRight(x.toFloat())
                     down = room.down(y.toFloat())
@@ -221,8 +221,8 @@ class FloatingBubble(
     }
 
     private fun tap() {
-        val rt = runtime() ?: return
-        if (rt.voice.phase == VoiceSession.Phase.Off || rt.voice.typing) open() else talk?.invoke()
+        val h = host() ?: return
+        if (h.voice.phase == VoiceSession.Phase.Off || h.voice.typing) open() else talk?.invoke()
     }
 
     private val noResults =
@@ -239,14 +239,14 @@ class FloatingBubble(
         }
 
     @Composable
-    private fun Bubble(rt: Runtime) {
-        val speaker = rt.speaker
+    private fun Bubble(h: Runtime) {
+        val speaker = h.speaker
         val speech = remember { Speech(context.applicationContext) { speaker.locale } }
         DisposableEffect(speech) { onDispose { speech.cancel() } }
         CompositionLocalProvider(LocalActivityResultRegistryOwner provides noResults) {
-            val t = rememberTalk(rt.voice, speech)
+            val t = rememberTalk(h.voice, speech)
             SideEffect { talk = t }
-            BubbleOrb(rt.voice, speech, speaker, pressed)
+            BubbleOrb(h.voice, speech, speaker, pressed)
         }
     }
 

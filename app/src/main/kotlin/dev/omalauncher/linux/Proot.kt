@@ -15,6 +15,7 @@ import kotlin.concurrent.thread
 
 class Proot(
     private val context: Context,
+    private val dataBinds: List<Pair<String, File>>,
 ) {
     private val nativeDir = File(context.applicationInfo.nativeLibraryDir)
     val filesDir: File = context.filesDir
@@ -62,16 +63,6 @@ class Proot(
      * (patches/proot/0004). Inside the rootfs, so they are on its filesystem and go when it does.
      */
     private val linkStore = File(rootfs, "var/lib/proot/l2s")
-
-    private val dataBinds =
-        listOf(
-            "$GUEST_HOME/.local/share/omarchy" to LauncherData.omarchyDir(context),
-            "$GUEST_HOME/.config/omalauncher/widgets" to LauncherData.widgetsDir(context),
-            "$GUEST_HOME/.config/omalauncher/style" to LauncherData.styleDir(context),
-            "$GUEST_HOME/.config/omalauncher/home" to LauncherData.homeDir(context),
-            "$GUEST_HOME/.config/omarchy/themes" to LauncherData.userThemesDir(context),
-            "$GUEST_HOME/.config/omarchy/backgrounds" to LauncherData.userBackgroundsDir(context),
-        )
 
     /**
      * Android's Chinese, Japanese and Korean font, which the guest has none of (Arch's is ~300 MB).

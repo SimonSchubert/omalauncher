@@ -49,7 +49,6 @@
     <string name="home_widget_needs">cần %1$s</string>
     <string name="home_installing">đang cài đặt…</string>
     <string name="home_install">cài đặt</string>
-    <string name="home_retry">thử lại</string>
     <string name="home_fix_with_agent">sửa bằng tác nhân</string>
     <!-- A widget tile that runs Linux commands, before Linux is installed. -->
     <string name="home_widget_needs_linux">cần Linux</string>
@@ -73,15 +72,6 @@
     <!-- An open folder's name while it has none. -->
     <string name="home_folder_tap_to_name">chạm để đặt tên</string>
 
-    <!-- Screen reader labels of a list's refresh button. -->
-    <string name="home_refresh">làm mới</string>
-    <string name="home_refreshing">đang làm mới</string>
-    <!-- Above the last lines of a Linux job that failed. -->
-    <string name="home_job_failed">lỗi:</string>
-    <!-- Under the last lines of a Linux job: opens all of it, closes it again, copies it. -->
-    <string name="home_job_whole_log">toàn bộ nhật ký</string>
-    <string name="home_job_less">thu gọn</string>
-    <string name="home_job_copy">sao chép</string>
     <!-- Screen reader label of the gear that opens settings. -->
     <string name="home_settings">cài đặt</string>
 
@@ -89,15 +79,12 @@
     <string name="home_linux_window">Linux</string>
 
     <!-- The drawer's long-press menu of an app. -->
-    <!-- A message from the developer, shown once over home. -->
-    <string name="home_news_close">đóng</string>
     <string name="home_news_off">không hiện tin tức nữa</string>
     <!-- Under the numbers of a message's countdown. -->
     <string name="home_news_days">ngày</string>
     <string name="home_news_hours">giờ</string>
     <string name="home_news_minutes">phút</string>
     <string name="home_news_seconds">giây</string>
-    <string name="home_clear_text">xóa</string>
     <string name="home_create_wallpaper">hình nền</string>
-    <string name="home_back_to_voice">quay lại giọng nói</string>
+    <string name="home_removed">đã gỡ: %1$s</string>
 </resources>

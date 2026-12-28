@@ -362,7 +362,7 @@ class WidgetInstance(
 
     override fun theme(name: String): Int? =
         when (name) {
-            "accent" -> Palette.accent
+            "accent" -> Palette.themeAccent
             "foreground" -> Palette.foreground
             "background" -> Palette.background
             "muted" -> Palette.themeMuted

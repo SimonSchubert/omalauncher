@@ -1,7 +1,8 @@
 package dev.omalauncher.linux
 
+import dev.omalauncher.Sources
 import dev.omalauncher.widgets.BuildLimits
-import dev.omalauncher.widgets.WidgetEngine
+import dev.omalauncher.widgets.AgentGuide
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -13,7 +14,7 @@ import java.util.concurrent.TimeUnit
 import kotlin.io.path.createTempDirectory
 
 class OmalauncherScriptTest {
-    private val script = File("src/main/assets/omalauncher.sh")
+    private val script = Sources.file("assets/omalauncher.sh")
     private lateinit var dir: File
     private lateinit var inbox: File
 
@@ -200,25 +201,27 @@ class OmalauncherScriptTest {
     }
 
     @Test fun commandsAgree() {
-        val bridge = File("src/main/kotlin/dev/omalauncher/linux/PhoneBridge.kt").readText()
-        val listed = Regex("""val COMMANDS = listOf\((.*?)\)""").find(bridge)!!.groupValues[1].let { l -> Regex("\"(\\w+)\"").findAll(l).map { it.groupValues[1] }.toSet() }
-        val answered = Regex("""^\s+"(\w+)" -> """, RegexOption.MULTILINE).findAll(bridge.substringAfter("when (args[0])").substringBefore("else ->")).map { it.groupValues[1] }.toSet()
+        val listed = commands()
         val text = script.readText()
         val cases = text.substring(text.lastIndexOf("\ncase \$1 in\n")).substringBefore("\nesac")
         val cased = Regex("""^  ([\w |]+)\)""", RegexOption.MULTILINE).findAll(cases).flatMap { it.groupValues[1].split('|').map(String::trim) }.toSet()
         val usage = Regex("""omalauncher (\w+)""").findAll(text.substringAfter("<<USAGE").substringBefore("\nUSAGE")).map { it.groupValues[1] }.toSet()
-        assertEquals("answered by PhoneBridge", listed, answered - "link")
         assertEquals("taken by the script", listed, cased - "*" - "link")
         assertEquals("in the usage", listed, usage)
     }
 
     @Test fun guideNamesEveryCommand() {
-        val bridge = File("src/main/kotlin/dev/omalauncher/linux/PhoneBridge.kt").readText()
-        val listed = Regex("""val COMMANDS = listOf\((.*?)\)""").find(bridge)!!.groupValues[1].let { l -> Regex("\"(\\w+)\"").findAll(l).map { it.groupValues[1] }.toList() }
-        val guide = WidgetEngine.agentGuide(BuildLimits(readsTexts = true, readsCallLog = true, usesScreen = true))
+        val listed = commands()
+        val guide = AgentGuide.guide(BuildLimits(readsTexts = true, readsCallLog = true, usesScreen = true))
         val missing = listed.filter { cmd -> !Regex("""(omalauncher |`)$cmd\b""").containsMatchIn(guide) }
         assertTrue("not in the guide: $missing", missing.isEmpty())
     }
+
+    private fun commands(): Set<String> =
+        listOf("PhoneCommands", "LauncherCommands").flatMapTo(mutableSetOf("version")) { name ->
+            val source = Sources.file("kotlin/dev/omalauncher/linux/$name.kt").readText()
+            Regex("""^            "(\w+)" to \{""", RegexOption.MULTILINE).findAll(source).map { it.groupValues[1] }
+        } - LauncherCommands.UNLISTED
 
     private companion object {
         val BASH =

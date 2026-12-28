@@ -131,4 +131,8 @@
     <string name="voice_screen_off">エージェントは画面を見られません</string>
     <string name="voice_screen_why">android ではエージェントが画面を見るにはユーザー補助サービスが必要です。開いた一覧で omalauncher のサービスをオンにしてください。エージェントは画面を読み取り、許可したアプリでのみタップや入力をします。同じサービスがダブルタップで画面をロックします</string>
     <string name="voice_message_waits">これが終わると、メッセージが %1$s に届きます</string>
+    <string name="voice_assistant">スマートフォンのアシスタント</string>
+    <string name="voice_assistant_on">電源ボタンの長押しか、画面下の角からのスワイプで、どのアプリの上でも話せます</string>
+    <string name="voice_assistant_off">デジタル アシスタント アプリに %1$s を選んでください。電源ボタンの長押しか、画面下の角からのスワイプで、どのアプリの上でも話せます</string>
+    <string name="voice_assistant_texts">android はアシスタントに SMS と通話履歴へのアクセスも許可します。ウィジェットは、許可するまでそれらを使えません</string>
 </resources>

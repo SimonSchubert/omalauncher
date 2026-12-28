@@ -32,7 +32,6 @@
     <string name="home_widget_needs">heeft %1$s nodig</string>
     <string name="home_installing">installeren…</string>
     <string name="home_install">installeren</string>
-    <string name="home_retry">opnieuw proberen</string>
     <string name="home_fix_with_agent">oplossen met agent</string>
     <string name="home_widget_needs_linux">heeft Linux nodig</string>
     <string name="home_widget_needs_linux_text">voert opdrachten uit in het optionele Arch Linux</string>
@@ -47,21 +46,13 @@
     <string name="home_app_has_notifications">%1$s, heeft meldingen</string>
     <string name="home_folder">map</string>
     <string name="home_folder_tap_to_name">tik om een naam te geven</string>
-    <string name="home_refresh">vernieuwen</string>
-    <string name="home_refreshing">wordt vernieuwd</string>
-    <string name="home_job_failed">mislukt:</string>
-    <string name="home_job_whole_log">hele log</string>
-    <string name="home_job_less">minder</string>
-    <string name="home_job_copy">kopiëren</string>
     <string name="home_settings">instellingen</string>
     <string name="home_linux_window">Linux</string>
-    <string name="home_news_close">sluiten</string>
     <string name="home_news_off">geen nieuws meer tonen</string>
     <string name="home_news_days">dagen</string>
     <string name="home_news_hours">uur</string>
     <string name="home_news_minutes">min</string>
     <string name="home_news_seconds">sec</string>
-    <string name="home_clear_text">wissen</string>
     <string name="home_create_wallpaper">achtergrond</string>
-    <string name="home_back_to_voice">terug naar spraak</string>
+    <string name="home_removed">weggehaald: %1$s</string>
 </resources>

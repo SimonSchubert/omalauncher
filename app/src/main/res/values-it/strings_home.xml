@@ -39,7 +39,6 @@
     <string name="home_widget_needs">richiede %1$s</string>
     <string name="home_installing">installazione…</string>
     <string name="home_install">installa</string>
-    <string name="home_retry">riprova</string>
     <string name="home_fix_with_agent">correggi con l’agente</string>
     <string name="home_widget_needs_linux">richiede Linux</string>
     <string name="home_widget_needs_linux_text">esegue comandi in Arch Linux (facoltativo)</string>
@@ -58,22 +57,14 @@
     <string name="home_folder">cartella</string>
     <string name="home_folder_tap_to_name">tocca per dare un nome</string>
 
-    <string name="home_refresh">aggiorna</string>
-    <string name="home_refreshing">aggiornamento in corso</string>
-    <string name="home_job_failed">errore:</string>
-    <string name="home_job_whole_log">log completo</string>
-    <string name="home_job_less">meno</string>
-    <string name="home_job_copy">copia</string>
     <string name="home_settings">impostazioni</string>
 
     <string name="home_linux_window">Linux</string>
-    <string name="home_news_close">chiudi</string>
     <string name="home_news_off">non mostrare più le notizie</string>
     <string name="home_news_days">giorni</string>
     <string name="home_news_hours">ore</string>
     <string name="home_news_minutes">min</string>
     <string name="home_news_seconds">sec</string>
-    <string name="home_clear_text">cancella</string>
     <string name="home_create_wallpaper">sfondo</string>
-    <string name="home_back_to_voice">torna alla voce</string>
+    <string name="home_removed">rimosso: %1$s</string>
 </resources>

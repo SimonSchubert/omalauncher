@@ -156,10 +156,10 @@ internal fun AppHit.act(
 internal fun AppHit.icons(runtime: Runtime): Pair<ImageBitmap?, ImageBitmap?> =
     when (this) {
         is AppHit.Linux -> runtime.linuxApps.icon(app.id, mono = false) to runtime.linuxApps.icon(app.id, mono = true)
-        is AppHit.Owl -> runtime.owlIcon(spec, mono = false) to runtime.owlIcon(spec, mono = true)
+        is AppHit.Owl -> runtime.looks.owlIcon(spec, mono = false) to runtime.looks.owlIcon(spec, mono = true)
         is AppHit.Android -> runtime.androidApps.icons[app.key] to runtime.androidApps.masks[app.key]
         is AppHit.Shortcut -> runtime.androidApps.icons[shortcut.key] to runtime.androidApps.masks[shortcut.key]
-        is AppHit.Store -> runtime.storeIcon(mono = false) to runtime.storeIcon(mono = true)
+        is AppHit.Store -> runtime.looks.storeIcon(mono = false) to runtime.looks.storeIcon(mono = true)
     }
 
 internal val AppHit.opensAnimated: Boolean
@@ -185,7 +185,7 @@ internal fun appIconOf(
     return when (key.substringBefore(':')) {
         "a", "s" -> (if (mono) runtime.androidApps.masks else runtime.androidApps.icons)[id]
         "l" -> runtime.linuxApps.icon(id, mono)
-        "o" -> runtime.widgets.apps().firstOrNull { it.file.name == id }?.let { runtime.owlIcon(it, mono) }
+        "o" -> runtime.widgets.apps().firstOrNull { it.file.name == id }?.let { runtime.looks.owlIcon(it, mono) }
         else -> null
     }
 }
@@ -199,21 +199,27 @@ internal fun recentApps(
     runtime: Runtime,
     limit: Int,
 ): List<AppHit> {
-    val android = runtime.androidApps
     val owl by lazy { runtime.widgets.apps() }
     return runtime.usage.recent
         .asSequence()
-        .mapNotNull { key ->
-            val id = key.substringAfter(':')
-            when (key.substringBefore(':')) {
-                "a" -> android.byKey[id]?.let(AppHit::Android)
-                "s" -> android.shortcuts.lastOrNull { it.key == id }?.let(AppHit::Shortcut)
-                "l" -> runtime.linuxApps.apps.lastOrNull { it.id == id }?.let { AppHit.Linux(it, runtime.linuxApps.removals[id]) }
-                "o" -> owl.lastOrNull { it.file.name == id }?.let(AppHit::Owl)
-                else -> null
-            }
-        }.take(limit)
+        .mapNotNull { key -> appOf(runtime, key) { owl } }
+        .take(limit)
         .toList()
+}
+
+internal fun appOf(
+    runtime: Runtime,
+    key: String,
+    owl: () -> List<WidgetSpec> = runtime.widgets::apps,
+): AppHit? {
+    val id = key.substringAfter(':')
+    return when (key.substringBefore(':', "")) {
+        "a" -> runtime.androidApps.byKey[id]?.let(AppHit::Android)
+        "s" -> runtime.androidApps.shortcuts.lastOrNull { it.key == id }?.let(AppHit::Shortcut)
+        "l" -> runtime.linuxApps.apps.lastOrNull { it.id == id }?.let { AppHit.Linux(it, runtime.linuxApps.removals[id]) }
+        "o" -> owl().lastOrNull { it.file.name == id }?.let(AppHit::Owl)
+        else -> null
+    }
 }
 
 internal class ShortcutMenu(

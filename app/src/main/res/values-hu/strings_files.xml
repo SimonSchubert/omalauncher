@@ -43,7 +43,6 @@
     <string name="files_edit">szerkesztés</string>
     <string name="files_open_with">megnyitás ezzel…</string>
     <string name="files_share">megosztás</string>
-    <string name="files_cancel">mégse</string>
     <string name="files_move_here">áthelyezés ide</string>
     <string name="files_paste_here">beillesztés ide</string>
     <string name="editor_title">Szerkesztő</string>
@@ -81,11 +80,8 @@
     <string name="prompt_enter_ask">⏎ kérdezés</string>
     <string name="prompt_agent">ügynök</string>
     <string name="prompt_manage_agents">"  ügynökök kezelése…"</string>
-    <string name="prompt_speech_no_recognizer">nincs beszédfelismerő ezen a telefonon</string>
-    <string name="prompt_speech_refused">a telefon beszédfelismerőjét más alkalmazások nem használhatják</string>
-    <string name="prompt_speech_failed">a beszédfelismerés nem sikerült (%1$d)</string>
-    <string name="prompt_speech_language">a beszédfelismerés ezen a nyelven nem érhető el</string>
-    <string name="prompt_speech_not_downloaded">ennek a nyelvnek a beszédfelismerése nincs letöltve erre a telefonra</string>
-    <string name="prompt_speech_mic_permission">mikrofonengedély szükséges</string>
-    <string name="prompt_speech_network">a beszédfelismeréshez hálózati kapcsolat szükséges</string>
+    <string name="editor_changed">megváltozott: %1$s</string>
+    <string name="editor_changed_message">Valami más módosította a fájlt, miután megnyitottad. Felülíráskor azok a módosítások vesznek el, újratöltéskor a tieid.</string>
+    <string name="editor_overwrite">felülírás</string>
+    <string name="editor_reload">újratöltés</string>
 </resources>

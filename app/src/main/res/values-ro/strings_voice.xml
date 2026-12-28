@@ -133,4 +133,8 @@
     <string name="voice_screen_off">agentul nu poate vedea ecranul</string>
     <string name="voice_screen_why">android lasă un agent să vadă ecranul doar printr-un serviciu de accesibilitate. activează-l pe cel al omalauncher în lista care se deschide: agentul citește atunci ecranul și atinge și scrie doar în aplicațiile permise de tine. același serviciu blochează ecranul la atingere dublă</string>
     <string name="voice_message_waits">mesajul tău ajunge la %1$s când se termină asta</string>
+    <string name="voice_assistant">asistentul telefonului</string>
+    <string name="voice_assistant_on">ține apăsat butonul de pornire sau glisează dintr-un colț de jos pentru a vorbi peste orice aplicație</string>
+    <string name="voice_assistant_off">alege %1$s ca aplicație de asistent digital. apoi ține apăsat butonul de pornire sau glisează dintr-un colț de jos pentru a vorbi peste orice aplicație</string>
+    <string name="voice_assistant_texts">android îi dă asistentului și acces la sms-urile și istoricul apelurilor tale. widgeturile nu le pot folosi până nu permiți</string>
 </resources>

@@ -132,4 +132,8 @@
     <string name="voice_screen_off">az ügynök nem látja a képernyőt</string>
     <string name="voice_screen_why">az android csak kisegítő szolgáltatáson keresztül engedi, hogy egy ügynök lássa a képernyőt. kapcsold be az omalauncherét a megnyíló listában: az ügynök ezután olvassa a képernyőt, és csak az engedélyezett alkalmazásokban koppint és gépel. ugyanez a szolgáltatás dupla koppintásra lezárja a képernyőt</string>
     <string name="voice_message_waits">%1$s megkapja az üzenetedet, amint ez kész</string>
+    <string name="voice_assistant">a telefon asszisztense</string>
+    <string name="voice_assistant_on">tartsd nyomva a bekapcsológombot, vagy húzd be az ujjad egy alsó sarokból, és beszélj bármelyik alkalmazás fölött</string>
+    <string name="voice_assistant_off">válaszd ezt digitális asszisztensnek: %1$s. utána tartsd nyomva a bekapcsológombot, vagy húzd be az ujjad egy alsó sarokból, és beszélj bármelyik alkalmazás fölött</string>
+    <string name="voice_assistant_texts">az android az asszisztensnek az sms-eidhez és a híváslistádhoz is hozzáférést ad. a widgetek viszont csak akkor használhatják őket, ha engedélyezed</string>
 </resources>

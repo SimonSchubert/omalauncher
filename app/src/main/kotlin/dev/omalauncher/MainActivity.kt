@@ -35,7 +35,7 @@ import dev.omalauncher.ui.keyPressed
 import dev.omalauncher.ui.keysFocused
 import dev.omalauncher.ui.keysStartAgain
 import dev.omalauncher.ui.movesFocus
-import dev.omalauncher.ui.home.panelOf
+import dev.omalauncher.ui.home.gestureAction
 import dev.omalauncher.theme.LauncherStyle
 import dev.omalauncher.ui.SystemBarsEffect
 import dev.omalauncher.ui.applySystemBars
@@ -225,7 +225,7 @@ class MainActivity : ComponentActivity() {
                 if (state.pulled != null) {
                     state.closePull()
                 } else {
-                    state.openPull(runtime.panelOf(runtime.gestures.swipeDown) ?: return false)
+                    (runtime.gestureAction(runtime.gestures.swipeDown, state) ?: return false)()
                 }
             KeyEvent.KEYCODE_A -> state.promptRequest = PromptRequest.Type
             in KeyEvent.KEYCODE_1..KeyEvent.KEYCODE_9 -> state.requestedPage = keyCode - KeyEvent.KEYCODE_0

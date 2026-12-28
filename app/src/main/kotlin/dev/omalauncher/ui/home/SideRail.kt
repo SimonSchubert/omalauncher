@@ -45,6 +45,8 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.stringResource
+import dev.omalauncher.ui.voice.VoiceIcon
+import dev.omalauncher.ui.voice.MicIcon
 import dev.omalauncher.system.AppLanguage
 import dev.omalauncher.R
 import dev.omalauncher.Runtime

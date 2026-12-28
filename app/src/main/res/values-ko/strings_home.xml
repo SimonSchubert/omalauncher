@@ -49,7 +49,6 @@
     <string name="home_widget_needs">%1$s 필요</string>
     <string name="home_installing">설치 중…</string>
     <string name="home_install">설치</string>
-    <string name="home_retry">다시 시도</string>
     <string name="home_fix_with_agent">에이전트로 해결</string>
     <!-- A widget tile that runs Linux commands, before Linux is installed. -->
     <string name="home_widget_needs_linux">Linux 필요</string>
@@ -73,15 +72,6 @@
     <!-- An open folder's name while it has none. -->
     <string name="home_folder_tap_to_name">탭하여 이름 지정</string>
 
-    <!-- Screen reader labels of a list's refresh button. -->
-    <string name="home_refresh">새로고침</string>
-    <string name="home_refreshing">새로고침 중</string>
-    <!-- Above the last lines of a Linux job that failed. -->
-    <string name="home_job_failed">실패:</string>
-    <!-- Under the last lines of a Linux job: opens all of it, closes it again, copies it. -->
-    <string name="home_job_whole_log">전체 로그</string>
-    <string name="home_job_less">접기</string>
-    <string name="home_job_copy">복사</string>
     <!-- Screen reader label of the gear that opens settings. -->
     <string name="home_settings">설정</string>
 
@@ -89,15 +79,12 @@
     <string name="home_linux_window">Linux</string>
 
     <!-- The drawer's long-press menu of an app. -->
-    <!-- A message from the developer, shown once over home. -->
-    <string name="home_news_close">닫기</string>
     <string name="home_news_off">소식 다시 표시 안 함</string>
     <!-- Under the numbers of a message's countdown. -->
     <string name="home_news_days">일</string>
     <string name="home_news_hours">시간</string>
     <string name="home_news_minutes">분</string>
     <string name="home_news_seconds">초</string>
-    <string name="home_clear_text">지우기</string>
     <string name="home_create_wallpaper">배경화면</string>
-    <string name="home_back_to_voice">음성으로 돌아가기</string>
+    <string name="home_removed">삭제됨: %1$s</string>
 </resources>

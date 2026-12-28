@@ -34,12 +34,12 @@ widget "owl" {
       day: d => "día ${d}"; tiredShort: b => "cansado · ${b}%"; tired: b => "cansado · batería ${b}%"; fed: t => "comió hace ${t}"
     }
     pt {
-      eggShort: "toque e eclode"; egg: "um ovo · toque e ele eclode"; hungryShort: "dar comida"; hungry: "com fome · dar comida"
+      eggShort: "toque e nasce"; egg: "um ovo · toque e nasce"; hungryShort: "dar comida"; hungry: "com fome · dar comida"
       music: "música"; minutes: n => "${n}m"; hours: n => "${n}h"
       day: d => "dia ${d}"; tiredShort: b => "cansada · ${b}%"; tired: b => "cansada · bateria ${b}%"; fed: t => "comeu há ${t}"
     }
     de {
-      eggShort: "ausbrüten"; egg: "ein ei · tippen zum schlüpfen"; hungryShort: "füttern"; hungry: "hungrig · tippen zum füttern"
+      eggShort: "ausbrüten"; egg: "ein ei · tippen zum ausbrüten"; hungryShort: "füttern"; hungry: "hungrig · tippen zum füttern"
       music: "musik"; minutes: n => "${n}m"; hours: n => "${n}h"
       day: d => "tag ${d}"; tiredShort: b => "müde · ${b}%"; tired: b => "müde · akku ${b}%"; fed: t => "gefüttert vor ${t}"
     }
@@ -54,7 +54,7 @@ widget "owl" {
       day: d => "第 ${d} 天"; tiredShort: b => "累了 · ${b}%"; tired: b => "累了 · 電量 ${b}%"; fed: t => "${t}前餵過"
     }
     ru {
-      eggShort: "яйцо · нажмите"; egg: "яйцо · нажмите, и сова вылупится"; hungryShort: "покормить"; hungry: "голодная · нажмите, чтобы покормить"
+      eggShort: "яйцо · нажмите"; egg: "яйцо · нажмите, и сова вылупится"; hungryShort: "покормить"; hungry: "голодна · нажмите, чтобы покормить"
       music: "музыка"; minutes: n => "${n} мин"; hours: n => "${n} ч"
       day: d => "день ${d}"; tiredShort: b => "устала · ${b}%"; tired: b => "устала · заряд ${b}%"; fed: t => "покормлена ${t} назад"
     }
@@ -132,6 +132,56 @@ widget "owl" {
       eggShort: "tik om uit te broeden"; egg: "een ei · tik om uit te broeden"; hungryShort: "tik om te voeren"; hungry: "honger · tik om te voeren"
       music: "muziek"; minutes: n => "${n} min"; hours: n => "${n} u"
       day: d => "dag ${d}"; tiredShort: b => "moe · ${b}%"; tired: b => "moe · batterij ${b}%"; fed: t => "${t} geleden gegeten"
+    }
+    sv {
+      eggShort: "tryck för att kläcka"; egg: "ett ägg · tryck för att kläcka"; hungryShort: "tryck för att mata"; hungry: "hungrig · tryck för att mata"
+      music: "musik"; minutes: n => "${n} min"; hours: n => "${n} h"
+      day: d => "dag ${d}"; tiredShort: b => "trött · ${b}%"; tired: b => "trött · batteri ${b}%"; fed: t => "åt för ${t} sedan"
+    }
+    el {
+      eggShort: "πάτα να εκκολαφθεί"; egg: "ένα αυγό · πάτα να εκκολαφθεί"; hungryShort: "πάτα για τάισμα"; hungry: "πεινάει · πάτα για τάισμα"
+      music: "μουσική"; minutes: n => "${n} λ."; hours: n => "${n} ώ."
+      day: d => "ημέρα ${d}"; tiredShort: b => "νύσταξε · ${b}%"; tired: b => "νύσταξε · μπαταρία ${b}%"; fed: t => "έφαγε πριν από ${t}"
+    }
+    da {
+      eggShort: "tryk for at udruge"; egg: "et æg · tryk for at udruge"; hungryShort: "tryk for at fodre"; hungry: "sulten · tryk for at fodre"
+      music: "musik"; minutes: n => "${n} min."; hours: n => "${n} t."
+      day: d => "dag ${d}"; tiredShort: b => "træt · ${b}%"; tired: b => "træt · batteri ${b}%"; fed: t => "spiste for ${t} siden"
+    }
+    fi {
+      eggShort: "haudo napauttamalla"; egg: "muna · haudo napauttamalla"; hungryShort: "ruoki napauttamalla"; hungry: "nälkäinen · ruoki napauttamalla"
+      music: "musiikki"; minutes: n => "${n} min"; hours: n => "${n} t"
+      day: d => "päivä ${d}"; tiredShort: b => "väsynyt · ${b} %"; tired: b => "väsynyt · akku ${b} %"; fed: t => "söi ${t} sitten"
+    }
+    nb {
+      eggShort: "trykk for å klekke"; egg: "et egg · trykk for å klekke"; hungryShort: "trykk for å mate"; hungry: "sulten · trykk for å mate"
+      music: "musikk"; minutes: n => "${n} min"; hours: n => "${n} t"
+      day: d => "dag ${d}"; tiredShort: b => "trøtt · ${b} %"; tired: b => "trøtt · batteri ${b} %"; fed: t => "spiste for ${t} siden"
+    }
+    sk {
+      eggShort: "ťuknite na vajce"; egg: "vajce · klepnutím sa vyliahne"; hungryShort: "klepnutím kŕmite"; hungry: "je hladná · klepnutím nakŕmite"
+      music: "hudba"; minutes: n => "${n} min"; hours: n => "${n} h"
+      day: d => "deň ${d}"; tiredShort: b => "unavená · ${b} %"; tired: b => "unavená · batéria ${b} %"; fed: t => "kŕmená pred ${t}"
+    }
+    ca {
+      eggShort: "toca i naixerà"; egg: "un ou · toca perquè neixi"; hungryShort: "dona-li menjar"; hungry: "té gana · toca per donar-li menjar"
+      music: "música"; minutes: n => "${n} min"; hours: n => "${n} h"
+      day: d => "dia ${d}"; tiredShort: b => "té son · ${b}%"; tired: b => "té son · bateria ${b}%"; fed: t => "ha menjat fa ${t}"
+    }
+    hr {
+      eggShort: "dodirnite jaje"; egg: "jaje · dodirnite ga"; hungryShort: "nahranite je"; hungry: "gladna · dodirnite je"
+      music: "glazba"; minutes: n => "${n} min"; hours: n => "${n} h"
+      day: d => "dan ${d}"; tiredShort: b => "umorna · ${b} %"; tired: b => "umorna · baterija ${b} %"; fed: t => "jela prije ${t}"
+    }
+    bg {
+      eggShort: "докоснете яйцето"; egg: "яйце · докоснете го"; hungryShort: "нахранете я"; hungry: "гладна · докоснете я"
+      music: "музика"; minutes: n => "${n} мин"; hours: n => "${n} ч"
+      day: d => "ден ${d}"; tiredShort: b => "уморена · ${b}%"; tired: b => "уморена · батерия ${b}%"; fed: t => "хранена преди ${t}"
+    }
+    sl {
+      eggShort: "dotik jajca"; egg: "jajce · dotaknite se ga"; hungryShort: "nahranite jo"; hungry: "lačna · dotaknite se je"
+      music: "glasba"; minutes: n => "${n} min"; hours: n => "${n} h"
+      day: d => "dan ${d}"; tiredShort: b => "utrujena · ${b} %"; tired: b => "utrujena · baterija ${b} %"; fed: t => "jedla pred ${t}"
     }
   }
 

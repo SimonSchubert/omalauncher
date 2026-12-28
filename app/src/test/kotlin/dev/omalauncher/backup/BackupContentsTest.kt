@@ -1,5 +1,6 @@
 package dev.omalauncher.backup
 
+import dev.omalauncher.Sources
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -7,7 +8,7 @@ import org.junit.Test
 import java.io.File
 
 class BackupContentsTest {
-    private val sources = File("src/main/kotlin/dev/omalauncher").walk().filter { it.extension == "kt" && it.parentFile?.name != "backup" }.map { it.readText() }.toList()
+    private val sources = Sources.kotlin().filter { it.parentFile?.name != "backup" }.map { it.readText() }.toList()
 
     private fun constants(text: String) = Regex("""const val (\w+) = "([^"]*)"""").findAll(text).associate { it.groupValues[1] to it.groupValues[2] }
 

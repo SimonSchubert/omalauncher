@@ -47,7 +47,6 @@
     <string name="files_edit">upravit</string>
     <string name="files_open_with">otevřít v…</string>
     <string name="files_share">sdílet</string>
-    <string name="files_cancel">zrušit</string>
     <string name="files_move_here">přesunout sem</string>
     <string name="files_paste_here">vložit sem</string>
     <string name="editor_title">Editor</string>
@@ -85,11 +84,8 @@
     <string name="prompt_enter_ask">⏎ zeptat se</string>
     <string name="prompt_agent">agent</string>
     <string name="prompt_manage_agents">"  spravovat agenty…"</string>
-    <string name="prompt_speech_no_recognizer">v tomto telefonu není rozpoznávání řeči</string>
-    <string name="prompt_speech_refused">rozpoznávání řeči v telefonu nesmějí používat jiné aplikace</string>
-    <string name="prompt_speech_failed">rozpoznávání řeči selhalo (%1$d)</string>
-    <string name="prompt_speech_language">řeč není v tomto jazyce dostupná</string>
-    <string name="prompt_speech_not_downloaded">řeč pro tento jazyk není v telefonu stažená</string>
-    <string name="prompt_speech_mic_permission">je potřeba oprávnění k mikrofonu</string>
-    <string name="prompt_speech_network">rozpoznávání řeči vyžaduje připojení k síti</string>
+    <string name="editor_changed">změněno jinde: %1$s</string>
+    <string name="editor_changed_message">Soubor po otevření změnilo něco jiného. Přepsáním o tyto změny přijdete, opětovným načtením zahodíte své.</string>
+    <string name="editor_overwrite">přepsat</string>
+    <string name="editor_reload">načíst znovu</string>
 </resources>

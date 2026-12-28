@@ -161,7 +161,7 @@ a14c1dca1b8b052fcd6f7e776d50c160	fixed-in	59	Vivo runs the wallpaper's engine on
 938b6f90d2e0c681d9634fd5c20f737f	not-app	58	NullPointerException in Android handleBindApplication, before any app code runs; one Redmi Note 13 on API 35
 dab9a06b9654bc21f9880302ee79791f	not-app	58	SIGABRT with only a worker thread waiting in an ART suspend check, no cause in the trace; one Pixel 10 Pro on API 37
 e6dad16c8ba94ba448b8efef83be6bca	not-app	57	DeadSystemException: the system server had died; one Tecno POVA 7 on API 36
-de1457469895a09986260d83059aa953	not-app	57	DeadSystemException in Activity.onStop: the system server had died; one Tecno POVA 7 on API 36
+de1457469895a09986260d83059aa953	not-app	58	DeadSystemException in Activity.onStop: the system server had died; one Tecno POVA 7 on API 36
 5f4ef3edb877d34267d491ffbe38f198	fixed-in	60	adding a terminal widget from the store while the widgets folder was missing (before the launcher's first start had created it, or after it was deleted); writing a widget creates the folder now
 c0b86404a14d895e0ea4c9b345b37258	fixed-in	62	home pressed again while a backup starts it: onNewIntent read the runtime of a plain Application; reproduced on a Pixel 10
 ed0da39028fac3b26f5a9d3081c9a8b0	not-app	58	CannotDeliverBroadcastException from the system, one Hotwav phone on API 33, no app frame
@@ -198,3 +198,21 @@ a8b8df73fd898c7acee80ea1be0e45e3	not-app	57	ANR in MediaTek's power service whil
 776e33dbe48691e46fa772042839445a	not-app	58	ANR, main thread busy or slow at the moment of the report, no single cause: Choreographer, no app frame
 1de48dbfdb19bc5b06fd9b2c1918e715	watching	58	ANR, main thread busy or slow at the moment of the report, no single cause: drawing text
 a1c81c4fd46851d09e443a8f4cb9352c	not-app	58	ANR, main thread busy or slow at the moment of the report, no single cause: scheduling a frame, no app frame
+1c122d30963e41f0d391edf8e519ef62	fixed-in	62	OutOfMemoryError at start on a Xiaomi 13T, API 36: every widget compiled at the same time, 22 in 8c97ae6c's dump, each with its tokens, syntax tree and mesh lists in memory; now two at a time
+26c8cf1238c4a082c4832fc6b3f3ca1f	fixed-in	62	OutOfMemoryError at start on a Xiaomi 13T, API 36: every widget compiled at the same time, 22 in 8c97ae6c's dump, each with its tokens, syntax tree and mesh lists in memory; now two at a time
+29a84f325aa207811f992fb0f0f891f2	fixed-in	62	OutOfMemoryError at start on a Xiaomi 13T, API 36: every widget compiled at the same time, 22 in 8c97ae6c's dump, each with its tokens, syntax tree and mesh lists in memory; now two at a time
+5c0020b04ce0d685cd059cd0c5bd97ac	fixed-in	62	OutOfMemoryError at start on a Xiaomi 13T, API 36: every widget compiled at the same time, 22 in 8c97ae6c's dump, each with its tokens, syntax tree and mesh lists in memory; now two at a time
+9a78655132b1b984cfa51290940f6a75	fixed-in	62	OutOfMemoryError at start on a Xiaomi 13T, API 36: every widget compiled at the same time, 22 in 8c97ae6c's dump, each with its tokens, syntax tree and mesh lists in memory; now two at a time
+a690a40fd82ed7685882905e98a2480b	fixed-in	62	OutOfMemoryError at start on a Xiaomi 13T, API 36: every widget compiled at the same time, 22 in 8c97ae6c's dump, each with its tokens, syntax tree and mesh lists in memory; now two at a time
+b4bf65ce7d865fae6c855b0690bd5a0a	fixed-in	62	OutOfMemoryError at start on a Xiaomi 13T, API 36: every widget compiled at the same time, 22 in 8c97ae6c's dump, each with its tokens, syntax tree and mesh lists in memory; now two at a time
+f74709eea191aab69d9dad5806483b61	fixed-in	62	OutOfMemoryError at start on a Xiaomi 13T, API 36: every widget compiled at the same time, 22 in 8c97ae6c's dump, each with its tokens, syntax tree and mesh lists in memory; now two at a time
+8c97ae6c0e25edbd643122f80112b344	fixed-in	62	ANR waiting for the garbage collector on a Xiaomi 13T, API 36: 22 and 21 widgets compiling at the same time in a full heap; now two at a time
+3344a3487b585b26ad883c30db0f4477	watching	58	OutOfMemoryError, the trace only shows where the allocation failed; Samsung Galaxy A52 on API 34; this model also ran out of memory building a 3D mesh (704f7ccc), so probably the mesh cache that kept replaced meshes alive, fixed in 60
+bee6e68e4253056759b242bdd2753101	watching	58	OutOfMemoryError, the trace only shows where the allocation failed; Samsung Galaxy A52 on API 34; this model also ran out of memory building a 3D mesh (704f7ccc), so probably the mesh cache that kept replaced meshes alive, fixed in 60
+d57535e20a850a9e9e86864ee8c4c42a	watching	58	OutOfMemoryError, the trace only shows where the allocation failed; Samsung Galaxy A52 on API 34; this model also ran out of memory building a 3D mesh (704f7ccc), so probably the mesh cache that kept replaced meshes alive, fixed in 60
+e735408501c49e3978f7d18f5d670f61	watching	58	OutOfMemoryError, the trace only shows where the allocation failed; Samsung Galaxy A52 on API 34; this model also ran out of memory building a 3D mesh (704f7ccc), so probably the mesh cache that kept replaced meshes alive, fixed in 60
+0fbbca05c1789741d7dc86bdff831c9d	watching	58	abort because a binder call ended in an exception the trace does not name; Samsung Galaxy A52 on API 34, which runs out of memory (29ebb8ac), so probably that
+a5d57b89c73aeb44b8f25d65c46bc6c6	watching	58	ANR while Android waits for SharedPreferences to reach the disk before a service command ends, slow fsync, AT&T SN333A on API 35
+a888eccdce167bfb9c5798b7472f6d1d	watching	58	ANR parsing a sprite while drawing a widget's Canvas, FOXXD HTH C67 on API 34; the two-second limit on widget work (#532), first in 62, may cover it, not confirmed
+b6590cd874d886a03238d5398cdf96c6	not-app	58	ANR while libGLES_mali.so compiles shaders, W87 on API 36
+e40f9730c266f024c57f36163fbfefb7	not-app	58	ANR while libGLES_mali.so frees memory as a window's renderer stops, Xiaomi 17T on API 36

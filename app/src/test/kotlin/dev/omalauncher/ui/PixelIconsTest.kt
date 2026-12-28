@@ -1,5 +1,6 @@
 package dev.omalauncher.ui
 
+import dev.omalauncher.Sources
 import dev.omalauncher.graphics.PixelIcons
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -7,14 +8,14 @@ import org.junit.Test
 import java.io.File
 
 class PixelIconsTest {
-    private val icons = PixelIcons.parse(File("src/main/assets/pixel-icons.txt").readText())
+    private val icons = PixelIcons.parse(Sources.file("assets/pixel-icons.txt").readText())
 
     @Test fun everyIconIsSquare() {
         for ((name, art) in icons) assertTrue(name, art.cells in setOf(20, 40) && art.rows.all { it.length == art.cells })
     }
 
     @Test fun everyIconTheAppNamesExists() {
-        val sources = File("src/main/kotlin").walk().filter { it.extension == "kt" }.map { it.readText() }
+        val sources = Sources.kotlin().map { it.readText() }
         val named = Regex("""rememberPixelPainter\("([a-z-]+)"\)|Mark\("[^"]*", "([a-z-]+)"|SmoothIcons\.\w+, "([a-z-]+)"""")
         val used = sources.flatMap { named.findAll(it) }.map { m -> m.groupValues.drop(1).first { it.isNotEmpty() } }.toSet() + Glyph.PIXEL.values
         assertTrue(used.size > 20)

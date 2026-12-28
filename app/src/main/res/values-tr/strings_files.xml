@@ -43,7 +43,6 @@
     <string name="files_edit">düzenle</string>
     <string name="files_open_with">şununla aç…</string>
     <string name="files_share">paylaş</string>
-    <string name="files_cancel">iptal</string>
     <string name="files_move_here">buraya taşı</string>
     <string name="files_paste_here">buraya yapıştır</string>
 
@@ -84,11 +83,8 @@
     <string name="prompt_agent">ajan</string>
     <string name="prompt_manage_agents">"  ajanları yönet…"</string>
 
-    <string name="prompt_speech_no_recognizer">bu telefonda konuşma tanıyıcı yok</string>
-    <string name="prompt_speech_refused">telefonun konuşma tanıyıcısı diğer uygulamaların onu kullanmasına izin vermiyor</string>
-    <string name="prompt_speech_failed">konuşma tanıma başarısız oldu (%1$d)</string>
-    <string name="prompt_speech_language">konuşma tanıma bu dilde kullanılamıyor</string>
-    <string name="prompt_speech_not_downloaded">bu dil için konuşma tanıma bu telefona indirilmemiş</string>
-    <string name="prompt_speech_mic_permission">mikrofon izni gerekli</string>
-    <string name="prompt_speech_network">konuşma tanıma için ağ bağlantısı gerekli</string>
+    <string name="editor_changed">%1$s değişti</string>
+    <string name="editor_changed_message">Bu dosyayı açtıktan sonra başka bir şey onu değiştirdi. Üzerine yazarsan o değişiklikler, yeniden yüklersen seninkiler kaybolur.</string>
+    <string name="editor_overwrite">üzerine yaz</string>
+    <string name="editor_reload">yeniden yükle</string>
 </resources>

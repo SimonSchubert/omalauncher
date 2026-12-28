@@ -167,4 +167,8 @@
     <string name="voice_screen_off">tác nhân không xem được màn hình</string>
     <string name="voice_screen_why">android chỉ cho tác nhân xem màn hình qua một dịch vụ hỗ trợ tiếp cận. hãy bật dịch vụ của omalauncher trong danh sách sẽ mở ra: tác nhân sẽ đọc màn hình, và chỉ chạm, gõ trong các ứng dụng bạn cho phép. dịch vụ đó cũng khóa màn hình khi chạm hai lần</string>
     <string name="voice_message_waits">tin nhắn của bạn sẽ đến %1$s khi việc này xong</string>
+    <string name="voice_assistant">trợ lý của điện thoại</string>
+    <string name="voice_assistant_on">giữ nút nguồn hoặc vuốt từ góc dưới để nói trên mọi ứng dụng</string>
+    <string name="voice_assistant_off">chọn %1$s làm ứng dụng trợ lý kỹ thuật số. sau đó giữ nút nguồn hoặc vuốt từ góc dưới để nói trên mọi ứng dụng</string>
+    <string name="voice_assistant_texts">android cũng cho trợ lý truy cập tin nhắn và nhật ký cuộc gọi của bạn. widget vẫn chưa thể dùng chúng cho đến khi bạn cho phép</string>
 </resources>

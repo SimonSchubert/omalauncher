@@ -341,7 +341,7 @@ class ThemeStore(
                     File(staging, ThemeDirs.SOURCE_MARKER).writeText(repo.url + "\n")
                     val target = File(dirs.user, name)
                     val screenshot =
-                        catalog.entryFor(repo)?.let { catalog.image(it) }
+                        catalog.entryFor(repo)?.let { catalog.preview(it) }
                             ?: File(target, ThemeDirs.CATALOG_PREVIEW).takeIf { it.isFile }
                     runCatching { screenshot?.copyTo(File(staging, ThemeDirs.CATALOG_PREVIEW), overwrite = true) }
                         .onFailure { Log.w(TAG, "no catalog preview for $name", it) }

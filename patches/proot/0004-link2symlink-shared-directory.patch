@@ -27,10 +27,10 @@ through their intermediate, and only the last 4 digits of a suffix are
 read.
 
 diff --git a/src/extension/link2symlink/link2symlink.c b/src/extension/link2symlink/link2symlink.c
-index 256dfee..b97c339 100644
+index d2cf5c1..fb2cf49 100644
 --- a/src/extension/link2symlink/link2symlink.c
 +++ b/src/extension/link2symlink/link2symlink.c
-@@ -1296,7 +1296,9 @@ static int move_and_symlink_path(Tracee *tracee, Reg sysarg, Reg link_target_sys
+@@ -1299,7 +1299,9 @@ static int move_and_symlink_path(Tracee *tracee, Reg sysarg, Reg link_target_sys
  	int status;
  	int link_count;
  	int first_link = 1;
@@ -41,7 +41,7 @@ index 256dfee..b97c339 100644
  
  	/* Note: this path was already canonicalized.  */
  	size = read_string(tracee, original, peek_reg(tracee, CURRENT, sysarg), PATH_MAX);
-@@ -1421,19 +1423,30 @@ static int move_and_symlink_path(Tracee *tracee, Reg sysarg, Reg link_target_sys
+@@ -1424,19 +1426,30 @@ static int move_and_symlink_path(Tracee *tracee, Reg sysarg, Reg link_target_sys
  		 * moved, then left without any name when the intermediate
  		 * could not be created.  The final file a broken chain left
  		 * behind is not replaced either, and nothing is moved when

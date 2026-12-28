@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds libghostty-vt, the terminal emulator the built-in terminal runs on (app/src/main/cpp/terminal.c), from
+# Builds libghostty-vt, the terminal emulator the built-in terminal runs on (app/src/main/cpp/vt.c), from
 # ghostty's source at a pinned release, with a pinned Zig. Leaves it in app/src/main/cpp/ghostty-vt (gitignored):
 # include/ (its C headers), arm64-v8a/libghostty-vt.a for the app and host/libghostty-vt.a for the JVM tests
 # (HostNative). Without it the app builds without the built-in terminal and its tests are skipped.

@@ -25,7 +25,7 @@ class BuildLimitsTest {
     }
 
     @Test fun playGuideSaysWhatItCantRead() {
-        val guide = WidgetEngine.agentGuide(play)
+        val guide = AgentGuide.guide(play)
         assertTrue(guide.contains("can't read text messages or the call log"))
         assertTrue(guide.contains(BuildLimits.NO_TEXTS))
         assertTrue(guide.contains(BuildLimits.NO_CALL_LOG))
@@ -34,17 +34,17 @@ class BuildLimitsTest {
     }
 
     @Test fun githubGuideTellsAboutTheScreenOnly() {
-        val guide = WidgetEngine.agentGuide(github)
+        val guide = AgentGuide.guide(github)
         assertTrue(guide.endsWith(BuildLimits.SCREEN))
         assertTrue(!guide.contains("Google Play"))
     }
 
     @Test fun agentsReadWhatTheyCanDoBeforeAnythingElse() {
-        for (text in listOf(WidgetEngine.agentPointer(github), WidgetEngine.agentGuide(github).substringBefore("\n## This Linux"))) {
+        for (text in listOf(AgentGuide.pointer(github), AgentGuide.guide(github).substringBefore("\n## This Linux"))) {
             assertTrue(text, text.contains("see and control the phone's screen"))
             assertTrue(text, text.contains("accessibility service"))
         }
-        for (text in listOf(WidgetEngine.agentPointer(play), WidgetEngine.agentGuide(play))) {
+        for (text in listOf(AgentGuide.pointer(play), AgentGuide.guide(play))) {
             assertTrue(text, text.contains("## What you can do here"))
             assertTrue(text, !text.contains("accessibility") && !text.contains("control the phone's screen"))
         }

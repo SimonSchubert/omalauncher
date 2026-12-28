@@ -55,7 +55,6 @@
     <string name="files_edit">수정</string>
     <string name="files_open_with">다음으로 열기…</string>
     <string name="files_share">공유</string>
-    <string name="files_cancel">취소</string>
     <string name="files_move_here">여기로 이동</string>
     <string name="files_paste_here">여기에 붙여넣기</string>
 
@@ -109,13 +108,8 @@
     <!-- The leading spaces line it up with the agents above it. -->
     <string name="prompt_manage_agents">"  에이전트 관리…"</string>
 
-    <!-- Speech input errors, in the prompt bar and to widgets. -->
-    <string name="prompt_speech_no_recognizer">이 휴대전화에 음성 인식기가 없습니다</string>
-    <string name="prompt_speech_refused">휴대전화의 음성 인식기를 다른 앱에서 사용할 수 없습니다</string>
-    <!-- %1$d is the recognizer's error code. -->
-    <string name="prompt_speech_failed">음성 인식 실패(%1$d)</string>
-    <string name="prompt_speech_language">이 언어에서는 음성 인식을 사용할 수 없습니다</string>
-    <string name="prompt_speech_not_downloaded">이 언어의 음성 인식이 휴대전화에 다운로드되지 않았습니다</string>
-    <string name="prompt_speech_mic_permission">마이크 권한이 필요합니다</string>
-    <string name="prompt_speech_network">음성 인식에는 네트워크 연결이 필요합니다</string>
+    <string name="editor_changed">%1$s: 변경됨</string>
+    <string name="editor_changed_message">파일을 연 뒤에 다른 프로그램이 이 파일을 변경했습니다. 덮어쓰면 그 변경사항이, 다시 불러오면 내 변경사항이 사라집니다.</string>
+    <string name="editor_overwrite">덮어쓰기</string>
+    <string name="editor_reload">다시 불러오기</string>
 </resources>

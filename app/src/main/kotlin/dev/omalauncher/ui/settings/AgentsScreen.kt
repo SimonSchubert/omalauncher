@@ -19,9 +19,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import dev.omalauncher.R
-import dev.omalauncher.Runtime
 import dev.omalauncher.linux.AGENTS
 import dev.omalauncher.linux.Agent
+import dev.omalauncher.linux.AgentStore
 import dev.omalauncher.linux.JobState
 import kotlinx.coroutines.launch
 import dev.omalauncher.ui.ActionsRow
@@ -38,11 +38,10 @@ import dev.omalauncher.ui.takesPassedKeys
 
 @Composable
 fun AgentsScreen(
-    runtime: Runtime,
+    store: AgentStore,
     onDismiss: () -> Unit,
     onOpen: (Agent) -> Unit,
 ) {
-    val store = runtime.agents
     val scope = rememberCoroutineScope()
     OverlayPanel(stringResource(R.string.agents_title), onDismiss, contentWidth = ReadingWidth, scrollsUnderBars = true) {
         BasicText(

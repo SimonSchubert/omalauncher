@@ -25,11 +25,6 @@ data class Package(
     val installed: Boolean,
 )
 
-private val OPTIONAL_PACKAGES = setOf("btop")
-
-/** `-Rns base` would take pacman and bash with it; pacman refuses to remove what something else requires. */
-val PROTECTED_PACKAGES = CORE_PACKAGES - OPTIONAL_PACKAGES + setOf("base", "archlinuxarm-keyring")
-
 /** The local database names a package's directory `name-pkgver-pkgrel`, where neither version part may contain a dash. */
 internal fun packageName(dir: String) = dir.substringBeforeLast('-').substringBeforeLast('-')
 
@@ -100,12 +95,12 @@ class Pacman(
     @WorkerThread
     private fun localNamesNow(): Set<String> = localDb.list().orEmpty().mapTo(HashSet(), ::packageName)
 
-    suspend fun withoutRemoved(packages: List<String>): List<String> = localNames().let { local -> packages.filter { it !in OPTIONAL_PACKAGES || it in local } }
+    suspend fun withoutRemoved(packages: List<String>): List<String> = localNames().let { local -> packages.filter { it !in CorePackages.OPTIONAL || it in local } }
 
     suspend fun installed(): List<Package> = withContext(Dispatchers.IO) { installedIn(localDb) }
 
     @WorkerThread
-    fun addedByUser(): List<String> = installedIn(localDb).map { it.name } - PROTECTED_PACKAGES
+    fun addedByUser(): List<String> = installedIn(localDb).map { it.name } - CorePackages.PROTECTED
 
     @WorkerThread
     fun notInstalled(names: Collection<String>): List<String> {

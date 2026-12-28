@@ -71,6 +71,17 @@ data class FolderEntry(
     val name: String? = null,
 )
 
+internal fun <T> putBack(
+    before: List<T>,
+    now: List<T>,
+    keys: Set<String>,
+    keyOf: (T) -> String,
+): List<T> {
+    val current = now.associateBy(keyOf)
+    val known = before.mapTo(HashSet(), keyOf)
+    return before.mapNotNull { if (keyOf(it) in keys) it else current[keyOf(it)] } + now.filter { keyOf(it) !in known }
+}
+
 /** Folders are saved apart from the apps, so a launcher that predates them still reads its apps (each back on the grid on its own). */
 class Shortcuts(
     context: Context,
@@ -318,6 +329,28 @@ class Shortcuts(
         }
         items.removeAll { it.key == key }
         tidy()
+        save()
+    }
+
+    class Kept(
+        val keys: Set<String>,
+        val items: List<Shortcut>,
+        val folders: List<FolderEntry>,
+    )
+
+    fun keep(key: String): Kept {
+        val folder = items.firstOrNull { it.key == key }?.folder ?: key
+        val keys = items.filter { it.folder == folder }.mapTo(hashSetOf(key, folder)) { it.key }
+        return Kept(keys, items.toList(), folderEntries.toList())
+    }
+
+    fun putBack(kept: Kept) {
+        val apps = putBack(kept.items, items, kept.keys) { it.key }
+        val folders = putBack(kept.folders, folderEntries, kept.keys) { it.key }
+        items.clear()
+        items += apps
+        folderEntries.clear()
+        folderEntries += folders
         save()
     }
 

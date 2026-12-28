@@ -35,7 +35,6 @@
     <string name="home_widget_needs">%1$s が必要</string>
     <string name="home_installing">インストール中…</string>
     <string name="home_install">インストール</string>
-    <string name="home_retry">再試行</string>
     <string name="home_fix_with_agent">エージェントで修正</string>
     <string name="home_widget_needs_linux">Linux が必要</string>
     <string name="home_widget_needs_linux_text">追加インストールする Arch Linux でコマンドを実行します</string>
@@ -54,22 +53,14 @@
     <string name="home_folder">フォルダ</string>
     <string name="home_folder_tap_to_name">タップして名前を付ける</string>
 
-    <string name="home_refresh">再読み込み</string>
-    <string name="home_refreshing">再読み込み中</string>
-    <string name="home_job_failed">失敗：</string>
-    <string name="home_job_whole_log">ログ全体</string>
-    <string name="home_job_less">折りたたむ</string>
-    <string name="home_job_copy">コピー</string>
     <string name="home_settings">設定</string>
 
     <string name="home_linux_window">Linux</string>
-    <string name="home_news_close">閉じる</string>
     <string name="home_news_off">今後お知らせを表示しない</string>
     <string name="home_news_days">日</string>
     <string name="home_news_hours">時間</string>
     <string name="home_news_minutes">分</string>
     <string name="home_news_seconds">秒</string>
-    <string name="home_clear_text">クリア</string>
     <string name="home_create_wallpaper">壁紙</string>
-    <string name="home_back_to_voice">Voice に戻る</string>
+    <string name="home_removed">削除しました: %1$s</string>
 </resources>

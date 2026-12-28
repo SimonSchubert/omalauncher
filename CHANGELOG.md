@@ -4,6 +4,27 @@ The most important changes in each release. The Play Store notes for a release
 are in `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt`.
 Dates are when the build was uploaded to Play.
 
+## 2.3.0 (versionCode 62) – 2026-12-25
+
+- Omalauncher can be the phone's assistant: hold the power button or swipe in from a corner, and the voice orb pops up
+  over any app, already listening. It unlocks the phone first, and the texts and call log Android gives its assistant
+  stay off for widgets until you allow them.
+- Removing an app, folder or widget from home can be undone for a few seconds, with its place and its saved data.
+- The editor keeps unsaved text when Android closes it, and asks before saving over a file that something else changed.
+- The launcher comes in Swedish, Greek, Danish, Finnish, Norwegian and Slovak.
+- A widget that works for over two seconds in one update is stopped, with a retry on its tile, instead of freezing the
+  launcher until Android closes it (#532). Many large widgets no longer run it out of memory at start.
+- GPU acceleration works on phones with a Mali-G715, such as the Pixel 8 and 9 (#510).
+- Two-finger scrolling on a touchpad scrolls Linux windows and terminals (#423).
+- The launcher's accent, red and green stay readable in themes where they are too faint; widgets keep the theme's own.
+- Fix: community themes had no pictures since their site moved. Sound from Linux stuttered on some phones (#395). Enter
+  ran an empty line with keyboards that hold on to the word, such as Yandex (#308). Edits from Linux to style.toml could
+  take 30 seconds to show (#499). Switching Voice to typing threw away what it had heard (#606). The microphone buttons
+  did nothing once Android stopped asking for the permission. Hard-linked files looked empty in the editor and Files,
+  and Linux apps with a linked desktop entry were missing from the drawer. Media widgets could keep the last track's
+  cover (#553), 3D models without a texture were black on some phones (#445), and app names on one home page didn't
+  agree on showing (#343). Pressing Home or opening Voice again during a backup crashed the launcher.
+
 ## 2.2.0 (versionCode 61) – 2026-12-22
 
 - The store has animated wallpapers for home and the lock screen: installing one asks which screen shows it (#586).

@@ -55,7 +55,7 @@
     <string name="linux_agent_crush">Agente da Charm para o terminal</string>
     <string name="linux_agent_cursor">Agente do Cursor para o terminal</string>
     <string name="linux_agent_antigravity">Agente de programação Gemini do Google</string>
-    <string name="linux_agent_pi">Agente de programação mínimo e extensível</string>
+    <string name="linux_agent_pi">Agente de programação minimalista e extensível</string>
     <string name="linux_agent_hermes">Agente da Nous Research, cerca de 2,5 GB</string>
     <string name="linux_agent_omp">Pi com ferramentas e plugins incluídos</string>
     <string name="linux_agent_ori">Agente de programação da OpenRouter</string>
@@ -78,11 +78,11 @@
     <string name="linux_welcome_start_linux">começar e configurar o linux</string>
     <string name="linux_welcome_start_hint">Baixa agora o papel de parede do tema e os outros temas do Omarchy (cerca de 70 MB) em segundo plano.</string>
     <string name="linux_welcome_start_linux_hint">O Linux baixa cerca de 1 GB, então é melhor usar Wi-Fi, e ocupa 3 GB de espaço. A instalação leva de 10 a 20 minutos em segundo plano; a tela inicial fica pronta na hora.</string>
-    <string name="linux_welcome_getting">obtendo %1$s</string>
+    <string name="linux_welcome_getting">baixando o tema %1$s</string>
     <string name="linux_welcome_theme_failed">o tema não foi baixado</string>
     <string name="linux_welcome_wallpaper">baixar o papel de parede</string>
     <string name="linux_welcome_skip">continuar sem papéis de parede</string>
-    <string name="linux_welcome_skip_hint">As cores do tema são aplicadas mesmo assim. O launcher tenta de novo mais tarde, ou baixe-os em configurações › estilo.</string>
+    <string name="linux_welcome_skip_hint">As cores do tema são aplicadas mesmo assim. O launcher tenta de novo mais tarde, ou você pode baixar os papéis de parede em configurações › estilo.</string>
 
     <string name="linux_agents_label">agentes de programação</string>
     <string name="linux_agents_hint">Escolha os que quiser instalar com o Linux. Dá para adicionar ou remover depois nas configurações.</string>
@@ -93,7 +93,7 @@
     <string name="linux_progress_stopped">a instalação parou</string>
     <string name="linux_try_again">tentar de novo</string>
     <string name="linux_cancel_install">cancelar instalação</string>
-    <string name="linux_progress_background">Pode fechar isto e usar o launcher; a instalação continua em segundo plano.</string>
+    <string name="linux_progress_background">Você pode fechar esta tela e usar o launcher; a instalação continua em segundo plano.</string>
     <string name="linux_output">saída</string>
     <string name="linux_output_less">menos</string>
     <string name="linux_output_more">mais</string>
@@ -113,14 +113,14 @@
     <string name="linux_measuring">medindo…</string>
     <string name="linux_remove">remover linux</string>
     <string name="linux_remove_ask">remover o linux?</string>
-    <string name="linux_remove_body">Exclui os apps Linux, agentes de programação, pacotes e tudo em /root, como Downloads. Temas, papéis de parede, widgets e a tela inicial ficam.</string>
+    <string name="linux_remove_body">Exclui os apps Linux, os agentes de programação, os pacotes e tudo em /root, como Downloads. Temas, papéis de parede, widgets e a tela inicial são mantidos.</string>
     <string name="linux_remove_confirm">remover</string>
     <string name="linux_cancel">cancelar</string>
     <string name="linux_gpu_title">aceleração por gpu</string>
     <string name="linux_gpu_on">ativada · %1$s · para apps abertos a partir de agora</string>
     <string name="linux_gpu_off_failed">desativada: a GPU falhou na verificação após uma atualização do sistema</string>
     <string name="linux_gpu_waiting">ativada · aguardando a verificação</string>
-    <string name="linux_gpu_failed">a GPU falhou na verificação; os apps continuam em software</string>
+    <string name="linux_gpu_failed">a GPU falhou na verificação; os apps continuam com renderização por software</string>
     <string name="linux_gpu_offer">experimental · %1$s · apps e jogos OpenGL e Vulkan mais rápidos; os apps de terminal não mudam</string>
     <string name="linux_retry">tentar de novo</string>
     <string name="linux_gpu_turn_off">desativar</string>
@@ -131,11 +131,11 @@
     <string name="linux_session_title">sessão</string>
     <string name="linux_session_running">em execução · apps Linux, terminais e agentes funcionam</string>
     <string name="linux_session_starting">iniciando…</string>
-    <string name="linux_session_stopped">parado · nada roda e nada é excluído · continua parado depois de reiniciar</string>
+    <string name="linux_session_stopped">parada · nada roda e nada é excluído · continua parada depois de reiniciar</string>
     <string name="linux_stop">parar</string>
     <string name="linux_start">iniciar</string>
     <string name="linux_stop_ask">parar o linux?</string>
-    <string name="linux_stop_body">Fecha os apps Linux, terminais e agentes de programação, e encerra o que estavam fazendo. Nada é excluído. Widgets e apps que precisam do Linux esperam até você iniciá-lo aqui de novo.</string>
+    <string name="linux_stop_body">Fecha os apps Linux, os terminais e os agentes de programação, e encerra o que estavam fazendo. Nada é excluído. Widgets e apps que precisam do Linux esperam até você iniciá-lo aqui de novo.</string>
     <string name="linux_stop_confirm">parar</string>
 
     <string name="linux_notification_channel">Sessão Linux</string>
@@ -154,23 +154,23 @@
 
     <string name="packages_title">pacotes</string>
     <string name="packages_search">pesquisar pacotes</string>
-    <string name="packages_intro">Pacotes do Arch Linux ARM pelo pacman, e o AUR pelo yay. Instalar também atualiza o sistema, então pode demorar. Os pacotes do AUR são enviados por usuários e compilados no aparelho: confira o PKGBUILD deles em aur.archlinux.org antes.</string>
+    <string name="packages_intro">Pacotes do Arch Linux ARM pelo pacman, e do AUR pelo yay. Instalar também atualiza o sistema, então pode demorar. Os pacotes do AUR são enviados por usuários e compilados no dispositivo: antes de instalar, confira o PKGBUILD em aur.archlinux.org.</string>
     <string name="packages_loading">carregando…</string>
     <string name="packages_searching">pesquisando…</string>
     <string name="packages_installed">instalados (%1$d)</string>
-    <string name="packages_none">nenhum pacote corresponde</string>
+    <string name="packages_none">nenhum pacote encontrado</string>
     <plurals name="packages_results">
         <item quantity="one">%d resultado</item>
         <item quantity="many">%d resultados</item>
         <item quantity="other">%d resultados</item>
     </plurals>
-    <string name="packages_required">necessário</string>
+    <string name="packages_required">obrigatório</string>
     <string name="packages_confirm">confirmar</string>
     <string name="packages_remove">remover</string>
     <string name="packages_install">instalar</string>
 
     <string name="licenses_title">licenças</string>
-    <string name="licenses_header">Omalauncher %1$s · © 2026 Simon Schubert\n\nInclui o software de código aberto abaixo.</string>
+    <string name="licenses_header">%1$s %2$s · © 2026 Simon Schubert\n\nInclui o software de código aberto abaixo.</string>
     <string name="licenses_website">site</string>
     <string name="licenses_source">código-fonte</string>
     <string name="licenses_use_proot">executa o sistema Linux opcional</string>
@@ -187,26 +187,26 @@
     <string name="licenses_use_kotlin">runtime da linguagem</string>
     <string name="licenses_use_commons_compress">descompacta os downloads</string>
     <string name="licenses_use_androidsvg">desenha ícones SVG</string>
-    <string name="licenses_use_zxing">desenha os QR codes com que os widgets são compartilhados</string>
+    <string name="licenses_use_zxing">desenha os QR codes para compartilhar widgets</string>
     <string name="licenses_use_json">lê e escreve JSON</string>
     <string name="licenses_use_ghostty">motor do omaterminal</string>
     <string name="licenses_use_ghostty_part">parte do motor do omaterminal</string>
 
     <string name="link_title">conectar um dispositivo</string>
     <string name="link_ask">%1$s quer se conectar a este dispositivo</string>
-    <string name="link_what">depois de conectado, ele pode listar, adicionar, alterar e remover seus widgets e mantê-los sincronizados, com seus valores, o tema e o fundo, pela rede enquanto o linux roda. nada além disso neste dispositivo.</string>
+    <string name="link_what">depois de conectado, ele pode listar, adicionar, alterar e remover seus widgets e manter sincronizados os widgets, os valores deles, o tema e o fundo, pela rede, enquanto o linux está em execução. ele não tem acesso a mais nada neste dispositivo.</string>
     <string name="link_compare">só conecte se %1$s mostrar este código:</string>
     <string name="link_confirm">conectar</string>
     <string name="link_done">conectado. %1$s encontra este dispositivo em segundos se os dois estiverem na mesma rede.</string>
     <string name="link_close">fechar</string>
-    <string name="link_unreadable">não dá para ler este código. mostre um novo: no omarchy, omalauncher na barra, devices, connect a device.</string>
+    <string name="link_unreadable">não dá para ler este código. mostre um novo: no omarchy, clique em omalauncher na barra, depois em devices e em connect a device.</string>
     <string name="link_needs_linux">para conectar um dispositivo é preciso ter o linux: instale nas configurações e escaneie o código de novo.</string>
     <string name="link_computers_title">dispositivos conectados</string>
     <string name="link_computers_none">nenhum · conecte um pelo omarchy</string>
     <string name="link_computers_listening">acessível na rede · porta %1$d</string>
-    <string name="link_computers_waiting">ainda não acessível · inicia com o linux</string>
+    <string name="link_computers_waiting">ainda não está acessível · inicia com o linux</string>
     <string name="link_unlink">desconectar</string>
-    <string name="link_computers_about">mantenha iguais nos seus dispositivos os widgets, seus valores, o tema e o fundo. um dispositivo conectado pode alterar widgets, tema e fundo deste enquanto o linux roda. nada além disso.</string>
+    <string name="link_computers_about">mantenha os widgets, os valores deles, o tema e o fundo iguais em todos os seus dispositivos. um dispositivo conectado pode alterar os widgets, o tema e o fundo deste enquanto o linux está em execução, e nada além disso.</string>
     <string name="link_computers_how">conectar um dispositivo</string>
     <string name="link_computers_how_body">outro telefone: mostre um código aqui e escaneie com a câmera daquele telefone. omarchy: clique em omalauncher na barra, depois em devices e em connect a device, e escaneie esse código com a câmera deste dispositivo. os dois na mesma rede.</string>
     <plurals name="link_computers_count">
@@ -226,17 +226,17 @@
     </plurals>
     <string name="link_show_code">mostrar um código</string>
     <string name="link_code_making">criando o código…</string>
-    <string name="link_code_scan">escaneie com a câmera do outro dispositivo; lá ele pergunta. só conecte se mostrar:</string>
+    <string name="link_code_scan">escaneie com a câmera do outro dispositivo e confirme nele. só conecte se ele mostrar:</string>
     <string name="link_code_waiting">aguardando o dispositivo…</string>
     <string name="link_code_done">%1$s conectado.</string>
     <string name="link_code_failed">nenhum dispositivo se conectou. tente de novo: os dois precisam do linux e da mesma rede.</string>
-    <string name="link_device_asking">perguntando o que sincroniza…</string>
+    <string name="link_device_asking">verificando o que sincronizar…</string>
     <string name="link_pause">pausar</string>
     <string name="link_resume">retomar</string>
-    <string name="link_paused">em pausa. nenhum dispositivo alcança este e este não segue nenhum até você retomar.</string>
+    <string name="link_paused">em pausa. os outros dispositivos não acessam este, e ele não sincroniza com nenhum até você retomar.</string>
     <string name="link_activity">atividade</string>
     <string name="link_activity_none">nada ainda</string>
-    <string name="linux_app_removes_package">Remove o pacote %1$s e o que só ele precisava.</string>
+    <string name="linux_app_removes_package">Remove o pacote %1$s e tudo o que só ele usava.</string>
     <string name="linux_app_deletes_file">Exclui %1$s.</string>
     <string name="linux_app_uninstall_failed">não foi possível desinstalar %1$s</string>
     <string name="licenses_use_digital_eye">papel de parede animado de daniil43ru</string>
@@ -244,4 +244,23 @@
     <string name="packages_missing">faltando (%1$d)</string>
     <string name="packages_missing_about">da sua importação ou exigidos pelos seus widgets.</string>
     <string name="packages_missing_forget">esquecer a lista</string>
+
+    <string name="settings_system_updating">atualizando o sistema: %1$s…</string>
+    <string name="settings_system_update_failed">uma atualização do sistema não terminou</string>
+    <string name="settings_retry">tentar de novo</string>
+    <string name="settings_system_updates">atualizações do sistema</string>
+    <string name="settings_app_update_github">%1$s %2$s → %3$s no GitHub</string>
+    <string name="settings_check">verificar</string>
+    <string name="settings_update">atualizar</string>
+    <string name="settings_updating">atualizando…</string>
+    <string name="settings_checking">verificando…</string>
+    <string name="settings_not_checked">ainda não verificado</string>
+    <string name="settings_up_to_date">em dia · verificado %1$s</string>
+    <string name="settings_more_lines">e mais %1$d</string>
+    <string name="settings_just_now">agora mesmo</string>
+    <string name="settings_minutes_ago">há %1$d min</string>
+    <string name="settings_hours_ago">há %1$d h</string>
+    <string name="settings_days_ago">há %1$d d</string>
+    <string name="licenses_use_speech">executa os modelos de voz</string>
+    <string name="linux_error_not_verified">não é possível confirmar que o download vem do Arch Linux ARM, então ele não foi descompactado</string>
 </resources>

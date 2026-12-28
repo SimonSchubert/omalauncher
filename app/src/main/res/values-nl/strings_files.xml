@@ -43,7 +43,6 @@
     <string name="files_edit">bewerken</string>
     <string name="files_open_with">openen met…</string>
     <string name="files_share">delen</string>
-    <string name="files_cancel">annuleren</string>
     <string name="files_move_here">hierheen verplaatsen</string>
     <string name="files_paste_here">hier plakken</string>
 
@@ -84,11 +83,8 @@
     <string name="prompt_agent">agent</string>
     <string name="prompt_manage_agents">"  agents beheren…"</string>
 
-    <string name="prompt_speech_no_recognizer">geen spraakherkenning op deze telefoon</string>
-    <string name="prompt_speech_refused">de spraakherkenning van de telefoon laat andere apps er niet bij</string>
-    <string name="prompt_speech_failed">spraakherkenning mislukt (%1$d)</string>
-    <string name="prompt_speech_language">spraak is niet beschikbaar in deze taal</string>
-    <string name="prompt_speech_not_downloaded">spraak voor deze taal is niet gedownload op deze telefoon</string>
-    <string name="prompt_speech_mic_permission">microfoontoestemming nodig</string>
-    <string name="prompt_speech_network">spraakherkenning heeft een netwerkverbinding nodig</string>
+    <string name="editor_changed">%1$s is gewijzigd</string>
+    <string name="editor_changed_message">Iets anders heeft dit bestand gewijzigd nadat je het opende. Met overschrijven gaan die wijzigingen verloren, met opnieuw laden de jouwe.</string>
+    <string name="editor_overwrite">overschrijven</string>
+    <string name="editor_reload">opnieuw laden</string>
 </resources>

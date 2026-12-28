@@ -55,7 +55,6 @@
     <string name="home_widget_needs">wymaga: %1$s</string>
     <string name="home_installing">instalowanie…</string>
     <string name="home_install">zainstaluj</string>
-    <string name="home_retry">ponów</string>
     <string name="home_fix_with_agent">napraw z agentem</string>
     <!-- A widget tile that runs Linux commands, before Linux is installed. -->
     <string name="home_widget_needs_linux">wymaga Linuksa</string>
@@ -79,15 +78,6 @@
     <!-- An open folder's name while it has none. -->
     <string name="home_folder_tap_to_name">dotknij, aby nazwać</string>
 
-    <!-- Screen reader labels of a list's refresh button. -->
-    <string name="home_refresh">odśwież</string>
-    <string name="home_refreshing">odświeżanie</string>
-    <!-- Above the last lines of a Linux job that failed. -->
-    <string name="home_job_failed">niepowodzenie:</string>
-    <!-- Under the last lines of a Linux job: opens all of it, closes it again, copies it. -->
-    <string name="home_job_whole_log">cały dziennik</string>
-    <string name="home_job_less">mniej</string>
-    <string name="home_job_copy">kopiuj</string>
     <!-- Screen reader label of the gear that opens settings. -->
     <string name="home_settings">ustawienia</string>
 
@@ -95,15 +85,12 @@
     <string name="home_linux_window">Linux</string>
 
     <!-- The drawer's long-press menu of an app. -->
-    <!-- A message from the developer, shown once over home. -->
-    <string name="home_news_close">zamknij</string>
     <string name="home_news_off">nie pokazuj więcej wiadomości</string>
     <!-- Under the numbers of a message's countdown. -->
     <string name="home_news_days">dni</string>
     <string name="home_news_hours">godz.</string>
     <string name="home_news_minutes">min</string>
     <string name="home_news_seconds">sek.</string>
-    <string name="home_clear_text">wyczyść</string>
     <string name="home_create_wallpaper">tapeta</string>
-    <string name="home_back_to_voice">wróć do głosu</string>
+    <string name="home_removed">usunięto: %1$s</string>
 </resources>
