@@ -24,7 +24,7 @@ class GuestFsTest {
     private val fs by lazy {
         own
         val visible = listOf(root, tmp).map { it.canonicalFile }
-        GuestFs(::hostOf) { real -> visible.any { real.startsWith(it) } }
+        GuestFs(::hostOf, { canonicalGuestPath(it, listOf("/tmp" to tmp.canonicalFile, "" to root.canonicalFile)) }) { real -> visible.any { real.startsWith(it) } }
     }
 
     private fun file(
@@ -45,6 +45,52 @@ class GuestFsTest {
     }
 
     private fun read(path: String) = runCatching { fs.host(path).readText() }.getOrNull()
+
+    private fun hardLinked(
+        path: String,
+        text: String,
+    ): File {
+        val real = file("/var/lib/proot/l2s/.l2s.a0001.0002", text)
+        link("/var/lib/proot/l2s/.l2s.a0001", real.path)
+        link(path, File(root, "var/lib/proot/l2s/.l2s.a0001").path)
+        return real
+    }
+
+    @Test fun aHardLinkedFileIsReadAndWrittenInPlace() {
+        val real = hardLinked("/root/notes.txt", "notes")
+        link("/root/alias.txt", "notes.txt")
+        assertEquals("notes", read("/root/notes.txt"))
+        assertEquals("notes", read("/root/alias.txt"))
+        fs.host("/root/notes.txt").writeText("edited")
+        assertEquals("edited", real.readText())
+        assertTrue(Files.isSymbolicLink(File(root, "root/notes.txt").toPath()))
+    }
+
+    @Test fun aHardLinkIsFollowedByAnotherNameOfTheAppsFolder() {
+        file("/var/lib/proot/l2s/.l2s.b0001", "notes")
+        val alias = File(dir.root, "data").also { Files.createSymbolicLink(it.toPath(), root.toPath()) }
+        link("/root/notes.txt", File(alias, "var/lib/proot/l2s/.l2s.b0001").path)
+        assertEquals("notes", read("/root/notes.txt"))
+    }
+
+    @Test fun aHardLinkedFileIsListedWithItsSize() {
+        hardLinked("/root/notes.txt", "notes")
+        assertEquals(5L, fs.list("/root", showHidden = false).single().size)
+    }
+
+    @Test fun aLinkNamedLikeAHardLinkDoesNotLeaveTheGuest() {
+        File(own, ".l2s.x").writeText("secret")
+        link("/root/a", File(own, ".l2s.x").path)
+        link("/root/b", File(root, "../widget-state/.l2s.x").path)
+        assertEquals(null, read("/root/a"))
+        assertEquals(null, read("/root/b"))
+    }
+
+    @Test fun anotherLinkToAnAndroidPathStaysInsideTheGuest() {
+        file("/etc/hosts", "hosts")
+        link("/root/c", File(root, "etc/hosts").path)
+        assertEquals(null, read("/root/c"))
+    }
 
     @Test fun readsWhatTheGuestSees() {
         file("/usr/share/backgrounds/a.png", "png")

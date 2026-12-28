@@ -1,6 +1,6 @@
 package dev.omalauncher.widgets.runtime
 
-import android.os.FileObserver
+import dev.omalauncher.system.FolderWatches
 import dev.omalauncher.system.readUpTo
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
@@ -23,28 +23,15 @@ fun watchFile(file: File): Flow<String> = watchFile { file }
 fun watchFile(locate: () -> File?): Flow<String> =
     callbackFlow {
         val changed = Channel<Unit>(Channel.CONFLATED)
-        var observer: FileObserver? = null
+        var watch: FolderWatches.Watch? = null
         var watched: File? = null
 
         fun watch(file: File?) {
-            if (observer != null && watched == file && file?.parentFile?.isDirectory == true) return
-            observer?.stopWatching()
-            observer = null
-            watched = null
-            val dir = file?.parentFile ?: return
-            if (!dir.isDirectory) return
-            val name = file.name
-            val mask = FileObserver.CLOSE_WRITE or FileObserver.MODIFY or FileObserver.MOVED_TO or FileObserver.MOVED_FROM or FileObserver.CREATE or FileObserver.DELETE
-            observer =
-                object : FileObserver(dir, mask) {
-                    override fun onEvent(
-                        event: Int,
-                        path: String?,
-                    ) {
-                        if (path == name) changed.trySend(Unit)
-                    }
-                }.also { it.startWatching() }
+            val folder = file?.parentFile
+            if (watched == file && folder != null && watch?.covers(folder) == true) return
+            watch?.close()
             watched = file
+            watch = folder?.let { FolderWatches.ofApp.watch(it) { event, name -> if (name == file.name || event and FolderWatches.GONE != 0) changed.trySend(Unit) } }
         }
 
         val loop =
@@ -59,13 +46,13 @@ fun watchFile(locate: () -> File?): Flow<String> =
                         stamp = now
                         send(file?.let(::read).orEmpty())
                     }
-                    force = withTimeoutOrNull(if (observer != null) 30_000L else 5_000L) { changed.receive() } != null
+                    force = withTimeoutOrNull(if (watch != null) 30_000L else 5_000L) { changed.receive() } != null
                     if (force) delay(100)
                 }
             }
         awaitClose {
             loop.cancel()
-            observer?.stopWatching()
+            watch?.close()
         }
     }.flowOn(Dispatchers.IO).distinctUntilChanged()
 

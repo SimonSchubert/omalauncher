@@ -1,5 +1,6 @@
 package dev.omalauncher.ui.settings
 
+import dev.omalauncher.ui.LocalPanelScrollEnd
 import android.view.WindowManager
 import java.text.DateFormat
 import java.util.Date
@@ -42,7 +43,7 @@ import dev.omalauncher.net.LocalNetwork
 import dev.omalauncher.ui.BracketAction
 import dev.omalauncher.ui.Mono
 import dev.omalauncher.ui.OverlayPanel
-import dev.omalauncher.ui.Palette
+import dev.omalauncher.theme.Palette
 import dev.omalauncher.ui.ReadingWidth
 import dev.omalauncher.ui.TextSize
 import dev.omalauncher.ui.card
@@ -103,8 +104,8 @@ fun LinkedComputersScreen(
     val link = runtime.computerLink
     val computers = link.computers
     val phase = linuxPhase(runtime)
-    OverlayPanel(stringResource(R.string.link_computers_title), onDismiss, contentWidth = ReadingWidth) {
-        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    OverlayPanel(stringResource(R.string.link_computers_title), onDismiss, contentWidth = ReadingWidth, scrollsUnderBars = true) {
+        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(LocalPanelScrollEnd.current), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             BasicText(stringResource(R.string.link_computers_about), style = Mono.copy(color = Palette.muted, fontSize = TextSize.Body))
             if (phase == LinuxPhase.Absent) {
                 BasicText(stringResource(R.string.link_needs_linux), style = Mono.copy(color = Palette.red, fontSize = TextSize.Body))

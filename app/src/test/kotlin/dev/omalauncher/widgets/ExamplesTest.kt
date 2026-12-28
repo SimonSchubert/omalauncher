@@ -38,6 +38,11 @@ class ExamplesTest {
         for (f in examples) assertEquals(f.name, emptyList<String>(), compile(f.name, f.readText()).warnings)
     }
 
+    @Test fun wallpapersAreNamedAsSuch() {
+        val named = examples.filter { it.name.startsWith("wallpaper-") }
+        assertEquals(examples.filter { OwlKind.of(it.readText()) == OwlKind.Wallpaper }, named)
+    }
+
     @Test fun phoneKeypadPastesANumber() {
         val src = File("src/main/assets/widgets/examples/phone.owl").readText()
         val start = src.indexOf("onLongPress: {\n          clip = paste()")

@@ -1,0 +1,77 @@
+face "photo panels" {
+  // A comic page of your own photos: tap a panel to pick a photo or a GIF for it, long-press one to empty it.
+
+  meta { owl: 31; description: "A comic page of your own photos and GIFs: tap a panel to pick one for it, long-press to empty it"; version: "1.0"; license: "MIT"; category: "fun" }
+
+  statusBar: false
+
+  // One photo per panel, kept across restarts. Each value comes from pickImage(): keep it in a persist state.
+  state photos = [null, null, null, null, null, null] persist
+  // pickImage() fills its state once the picker closes, so remember which panel the tap was for.
+  state at = 0
+  state picked = null
+
+  on picked first { photos = set(photos, at, value) }
+
+  background: "#101010"
+  padding: [10, 14]
+
+  component Panel(i, w = 1, tilt = 0) {
+    Box {
+      weight: w
+      fill: true
+      rotation: tilt
+      clip: true
+      border: 3
+      borderColor: "#f2eee3"
+      background: "#1b1b1b"
+      radius: 3
+      padding: 3
+      align: center
+      onTap: { at = i; picked = pickImage() }
+      onLongPress: photos = set(photos, i, null)
+      if photos[i] != null {
+        Image { src: photos[i]; fit: cover; fill: true }
+      } else {
+        Column {
+          fill: width
+          align: center
+          gap: 2
+          Text { text: "+"; style: huge; color: "#f2eee3"; align: center }
+          Text { text: "tap for a photo"; style: small; color: "#8a867c"; align: center }
+        }
+      }
+    }
+  }
+
+  Column {
+    fill: true
+    gap: 12
+    Row {
+      weight: 3
+      fill: width
+      Panel { i: 0; tilt: -1 }
+    }
+    Row {
+      weight: 4
+      fill: width
+      gap: 12
+      Panel { i: 1; w: 3; tilt: 1.5 }
+      Panel { i: 2; w: 2; tilt: -1 }
+    }
+    Row {
+      weight: 5
+      fill: width
+      gap: 12
+      Panel { i: 3; w: 2; tilt: 1 }
+      Column {
+        weight: 3
+        fill: height
+        gap: 12
+        Panel { i: 4; tilt: -1.5 }
+        Panel { i: 5; w: 2; tilt: 0.5 }
+      }
+    }
+    Spacer { height: screenInset }
+  }
+}

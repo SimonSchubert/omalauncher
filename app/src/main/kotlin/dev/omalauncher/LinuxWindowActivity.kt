@@ -2,10 +2,6 @@ package dev.omalauncher
 
 import android.annotation.SuppressLint
 import android.content.Context
-import android.graphics.Bitmap
-import android.graphics.Canvas
-import android.graphics.Paint
-import android.graphics.Typeface
 import android.os.Bundle
 import android.util.Log
 import android.view.KeyEvent
@@ -13,20 +9,14 @@ import android.view.SurfaceHolder
 import android.view.SurfaceView
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.imeAnimationTarget
-import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBarsPadding
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -37,24 +27,26 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
-import androidx.core.graphics.createBitmap
+import dev.omalauncher.ui.KeyboardButton
+import dev.omalauncher.ui.ownKeyboardHeight
 import dev.omalauncher.ui.ExtraKeys
 import dev.omalauncher.ui.ImagePicker
 import dev.omalauncher.ui.KeyboardSink
 import dev.omalauncher.theme.Style
-import dev.omalauncher.ui.LauncherStyle
+import dev.omalauncher.theme.LauncherStyle
 import dev.omalauncher.ui.LeftToRight
 import dev.omalauncher.ui.WidgetAsks
 import dev.omalauncher.ui.Mono
-import dev.omalauncher.ui.Palette
+import dev.omalauncher.theme.Palette
 import dev.omalauncher.ui.linuxWindowInput
+import dev.omalauncher.ui.terminal.AsciiArt
+import dev.omalauncher.ui.terminal.LaunchSplash
 import dev.omalauncher.ui.terminal.NativeTerminalView
 import dev.omalauncher.ui.terminal.TerminalColors
 import dev.omalauncher.ui.terminal.TerminalWindows
@@ -62,7 +54,7 @@ import dev.omalauncher.wayland.WindowRenderer
 import dev.omalauncher.wayland.XdgToplevel
 import kotlinx.coroutines.flow.first
 
-class LinuxWindowActivity : InstantActivity() {
+class LinuxWindowActivity : LauncherActivity() {
     private var window: XdgToplevel? = null
     private val imagePicker = ImagePicker(this) { runtime }
     private val asks = WidgetAsks(this)
@@ -74,6 +66,7 @@ class LinuxWindowActivity : InstantActivity() {
     private val closeWhenEnded = { closeInstantly() }
 
     override fun create(savedInstanceState: Bundle?) {
+        openOverPrevious { runtime.linuxWindowShown.tryEmit(Unit) }
         if (intent.data?.host == TerminalWindows.HOST) return createTerminal()
         val window = runtime.wm.windowByHandle(intent.data?.lastPathSegment)
         if (window == null) {
@@ -127,12 +120,19 @@ class LinuxWindowActivity : InstantActivity() {
         }
     }
 
-    @OptIn(ExperimentalLayoutApi::class)
     @Composable
     private fun TerminalWindow(terminal: TerminalWindows.Window) {
         var sink by remember { mutableStateOf<KeyboardSink?>(null) }
+        val splash =
+            remember {
+                if (terminal.session != null) return@remember null
+                val picked = LauncherStyle.style[Style.TERMINAL_SPLASH]
+                AsciiArt.ALL.filter { it.name in picked }.randomOrNull()
+            }
+        var ready by remember { mutableStateOf(false) }
+        var typed by remember { mutableStateOf(false) }
         val density = LocalDensity.current
-        val keyboard = (WindowInsets.imeAnimationTarget.getBottom(density) - WindowInsets.navigationBars.getBottom(density)).coerceAtLeast(0)
+        val keyboard = ownKeyboardHeight(sink)
         Box(Modifier.fillMaxSize().background(Palette.background).systemBarsPadding()) {
             AndroidView(factory = { KeyboardSink(it, runtime.keyboard).also { v -> sink = v } }, modifier = Modifier.size(1.dp))
             Column(Modifier.fillMaxSize().padding(bottom = with(density) { keyboard.toDp() })) {
@@ -146,6 +146,8 @@ class LinuxWindowActivity : InstantActivity() {
                                 v.padPx = font.padPx
                                 v.colors = TerminalColors.from(runtime.themes.current?.colors.orEmpty())
                                 v.onTap = { sink?.takeUnless { it.showing }?.show() }
+                                v.onFirstContent = { ready = true }
+                                v.onInput = { typed = true }
                                 v.onGrid = { _, _, _, _ -> startTerminal(v) }
                                 terminal.session?.let { v.session = it }
                                 if (hasWindowFocus()) takeKeyboard()
@@ -153,6 +155,7 @@ class LinuxWindowActivity : InstantActivity() {
                         },
                         modifier = Modifier.fillMaxSize(),
                     )
+                    if (splash != null) LaunchSplash(terminal.name, ready, typed, splash, Modifier.background(Palette.background))
                     if (LauncherStyle.style[Style.KEYBOARD_BUTTON]) KeyboardButton(Modifier.align(Alignment.BottomEnd)) { sink?.toggle() }
                 }
                 if (keyboard > 0) ExtraKeys(runtime, Modifier.background(Palette.background))
@@ -251,36 +254,6 @@ class LinuxWindowActivity : InstantActivity() {
     }
 }
 
-/** Recents shows the manifest label, but it does use the task icon. */
-internal fun taskIcon(
-    name: String,
-    background: Int,
-    accent: Int,
-): Bitmap {
-    val size = 192
-    val bmp = createBitmap(size, size)
-    val canvas = Canvas(bmp)
-    canvas.drawColor(background)
-    val words = name.split(Regex("[^A-Za-z0-9]+")).filter { it.isNotEmpty() }
-    val initials =
-        when {
-            words.size >= 2 -> "${words[0][0]}${words[1][0]}".uppercase()
-            words.isNotEmpty() -> words[0].take(2).replaceFirstChar(Char::uppercase)
-            else -> "◆"
-        }
-    val paint =
-        Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = accent
-            textSize = size * 0.42f
-            typeface = Typeface.create(Typeface.MONOSPACE, Typeface.BOLD)
-            textAlign = Paint.Align.CENTER
-        }
-    val y = size / 2f - (paint.descent() + paint.ascent()) / 2
-    canvas.drawText(initials, size / 2f, y, paint)
-    return bmp
-}
-
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun AppWindow(
     runtime: Runtime,
@@ -290,7 +263,7 @@ private fun AppWindow(
     var surfaceView by remember { mutableStateOf<WindowSurfaceView?>(null) }
     val background = Palette.background.toArgb()
     val density = LocalDensity.current
-    val keyboard = (WindowInsets.imeAnimationTarget.getBottom(density) - WindowInsets.navigationBars.getBottom(density)).coerceAtLeast(0)
+    val keyboard = ownKeyboardHeight(sink)
     Box(
         Modifier
             .fillMaxSize()
@@ -326,32 +299,13 @@ private fun AppWindow(
     }
 }
 
-/** Android gives a focused button the key that comes before the window has the keyboard, like the Enter that opened it. */
-@Composable
-private fun KeyboardButton(
-    modifier: Modifier,
-    onClick: () -> Unit,
-) {
-    Box(
-        modifier
-            .padding(12.dp)
-            .size(40.dp)
-            .background(Palette.overlay, CircleShape)
-            .focusProperties { canFocus = false }
-            .clickable(onClick = onClick),
-        contentAlignment = Alignment.Center,
-    ) {
-        BasicText("⌨", style = Mono.copy(color = Palette.foreground))
-    }
-}
-
 private class WindowSurfaceView(
     context: Context,
     private val runtime: Runtime,
     private val window: XdgToplevel,
 ) : SurfaceView(context),
     SurfaceHolder.Callback {
-    private val renderer = WindowRenderer(runtime.server, window)
+    private val renderer = WindowRenderer(runtime.server, window, display = ::getDisplay)
 
     var background by renderer::background
 

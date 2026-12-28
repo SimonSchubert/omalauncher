@@ -40,7 +40,8 @@ class Review(
         // Both name the author and the name as groups 2 and 3; a page's number is PAGE's group 4.
         val m = PATH.matchEntire(path) ?: PAGE.matchEntire(path)
         if (m == null) {
-            errors += "widgets go at widgets/<author>/<name>/widget.owl, faces at faces/<author>/<name>/face.owl and apps at apps/<author>/<name>/app.owl, " +
+            errors += "widgets go at widgets/<author>/<name>/widget.owl, faces at faces/<author>/<name>/face.owl, apps at apps/<author>/<name>/app.owl, " +
+                "panels at panels/<author>/<name>/panel.owl and animated wallpapers at wallpapers/<author>/<name>/wallpaper.owl, " +
                 "in lowercase letters, digits and dashes (got $path); a face's other pages go beside it as page-2.owl, page-3.owl, …"
         } else {
             author = m.groupValues[2]
@@ -155,8 +156,8 @@ class Review(
     }
 
     companion object {
-        const val MAX_BYTES = 1024 * 1024
-        val PATH = Regex("""(widget|face|app)s/([a-z0-9][a-z0-9-]{0,38})/([a-z0-9][a-z0-9-]{0,38})/\1\.owl""")
+        const val MAX_BYTES = 1536 * 1024
+        val PATH = Regex("""(widget|face|app|panel|wallpaper)s/([a-z0-9][a-z0-9-]{0,38})/([a-z0-9][a-z0-9-]{0,38})/\1\.owl""")
         const val PAGES_LEVEL = 14
 
         val PAGE = Regex("""(face)s/([a-z0-9][a-z0-9-]{0,38})/([a-z0-9][a-z0-9-]{0,38})/page-([2-9]|[1-9][0-9])\.owl""")
@@ -230,6 +231,7 @@ class Review(
                 // Linux sees the phone's storage there (PhoneStorage).
                 Regex("""(^|[\s"'=:(])(/sdcard|/storage/emulated)(/|\b)""") to "reaches the phone's own files (photos, downloads); check nothing sends them elsewhere",
                 Regex("""^read the phone's approximate location""") to "knows roughly where the phone is; check where it sends that",
+                Regex("""^read how many steps you walked""") to "knows how much you walk each day; check where it sends that",
                 Regex("""^read events in the phone's calendars""") to "sees calendar event titles, times and locations; check nothing sends them elsewhere",
                 Regex("""^read the phone's calls and contacts""") to "sees who you called and were called by, and your contacts; check nothing sends them elsewhere",
                 Regex("""^place phone calls""") to "places phone calls as you; check which numbers it calls and when",

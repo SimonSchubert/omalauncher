@@ -35,6 +35,18 @@ class VtTest {
         assertEquals("hello\nworld", vt.text())
     }
 
+    @Test fun blankUntilSomethingShows() {
+        assertTrue(screen().blank)
+        write("\u001b[?1049h\u001b[2J\u001b[H   ")
+        assertTrue(screen().blank)
+        write("\u001b[48;5;4m ")
+        assertFalse(screen().blank)
+        write("\u001b[0m\u001b[2J")
+        assertTrue(screen().blank)
+        write("\u001b[5;3H>")
+        assertFalse(screen().blank)
+    }
+
     @Test fun cursorMoves() {
         write("\u001b[3;5Hx\u001b[1;2Hy")
         val s = screen()
@@ -157,6 +169,12 @@ class VtTest {
         assertEquals(":", key(VtKey.SEMICOLON, Vt.SHIFT, ":", ';'.code, consumed = Vt.SHIFT))
         write("\u001b[<u")
         assertEquals("\u001b", key(VtKey.ESCAPE))
+    }
+
+    @Test fun cellsGiveTheTextOnTheScreen() {
+        write("hello  \r\n\r\n日本 x")
+        assertTrue(vt.cells(cells))
+        assertEquals("hello\n\n日本 x", cells.text())
     }
 
     @Test fun closedTerminalAnswersNothing() {
@@ -440,6 +458,31 @@ class VtTest {
         assertEquals(Vt.EVENTS, vt.write("x".encodeToByteArray()))
         vt.events()
         assertEquals(0, vt.write("x".encodeToByteArray()))
+    }
+
+    @Test fun aLongWriteSplitInsideCharactersAndSequencesReadsWhole() {
+        val bytes = ByteArray(64 * 1024)
+        fun put(
+            at: Int,
+            s: String,
+        ) = s.encodeToByteArray().copyInto(bytes, at)
+        val k = 8 * 1024
+        put(k - 1, "é")
+        put(2 * k - 1, "é")
+        put(3 * k - 2, "\u001b[31mR")
+        put(4 * k - 2, "\u001b[31mR")
+        put(5 * k - 2, "\u001b[6n")
+        put(6 * k - 2, "\u001b[6n")
+        put(7 * k - 1, "日")
+        put(bytes.size - 1, "Z")
+        assertEquals(Vt.REPLIES, vt.write(bytes))
+        val s = screen()
+        assertEquals("ééRR日Z", s.row(0))
+        assertEquals(0xe9, s.codepoints[1])
+        assertEquals(0x65e5, s.codepoints[4])
+        assertEquals(s.fg[2], s.fg[4])
+        assertNotEquals(s.fg[0], s.fg[2])
+        assertEquals("\u001b[1;5R\u001b[1;5R", vt.replies()?.decodeToString())
     }
 
     companion object {

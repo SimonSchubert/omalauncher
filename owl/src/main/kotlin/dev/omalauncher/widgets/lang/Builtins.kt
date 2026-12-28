@@ -83,7 +83,7 @@ object Builtins {
 
     val constants = mapOf("pi" to Num(PI), "transparent" to Col(null, 0))
 
-    val actions = mapOf("terminal" to 1..2, "app" to 1..1, "run" to 1..1, "post" to 1..3, "url" to 1..1, "launcher" to 1..1, "refresh" to 0..1, "media" to 1..2, "androidApp" to 1..1, "copy" to 1..1, "notify" to 1..2, "volume" to 1..2, "notification" to 1..3, "screen" to 0..0, "close" to 0..0, "torch" to 1..1, "dnd" to 1..1, "share" to 1..1, "haptic" to 0..1, "sound" to 1..1, "open" to 1..1, "ask" to 1..2, "appAction" to 2..2, "workApps" to 1..1, "shortcuts" to 1..1, "send" to 2..2, "pressKey" to 1..1, "typeText" to 1..1, "latch" to 1..2, "settings" to 1..1, "pickImages" to 0..0, "speech" to 1..1, "web" to 1..1, "location" to 1..1, "airpods" to 1..2, "calendar" to 1..2, "calls" to 1..2, "paste" to 0..0, "sms" to 1..3)
+    val actions = mapOf("terminal" to 1..2, "app" to 1..1, "run" to 1..1, "post" to 1..3, "url" to 1..1, "launcher" to 1..1, "refresh" to 0..1, "media" to 1..2, "androidApp" to 1..1, "copy" to 1..1, "notify" to 1..2, "volume" to 1..2, "notification" to 1..3, "screen" to 0..0, "close" to 0..0, "torch" to 1..1, "dnd" to 1..1, "share" to 1..1, "haptic" to 0..1, "sound" to 1..1, "open" to 1..1, "ask" to 1..2, "appAction" to 2..2, "workApps" to 1..1, "shortcuts" to 1..1, "send" to 2..2, "pressKey" to 1..1, "typeText" to 1..1, "latch" to 1..2, "settings" to 1..1, "pickImages" to 0..0, "pickImage" to 0..0, "speech" to 1..1, "web" to 1..1, "location" to 1..1, "steps" to 1..1, "airpods" to 1..2, "calendar" to 1..2, "calls" to 1..2, "paste" to 0..0, "sms" to 1..3)
 
     private fun lst(items: List<Value>) = Lst(capped(items))
 
@@ -931,3 +931,12 @@ fun urlEncode(s: String): String = URLEncoder.encode(s, "UTF-8").replace("+", "%
 
 /** Java's older code for Indonesian, in, is id here. */
 fun phoneLanguage(): String = Locale.getDefault().toLanguageTag().substringBefore('-').lowercase()
+
+internal const val TRADITIONAL_CHINESE = "zht"
+
+private val TRADITIONAL_CHINESE_REGIONS = setOf("TW", "HK", "MO")
+
+fun textsLanguage(locale: Locale = Locale.getDefault()): String {
+    val traditional = locale.language == "zh" && (locale.script == "Hant" || locale.script == "" && locale.country in TRADITIONAL_CHINESE_REGIONS)
+    return if (traditional) TRADITIONAL_CHINESE else phoneLanguage()
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Terminal apps without an icon: a terminal window drawn in ASCII -->
+  <rect width="256" height="256" rx="56" fill="#15151C"/>
+  <g fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke="#7A88B8" d="M35.0 65.0h18M44.0 56.0v18M64.0 65.0h16M92.0 65.0h16M120.0 65.0h16M148.0 65.0h16M176.0 65.0h16M203.0 65.0h18M212.0 56.0v18M44.0 93.0v28M212.0 93.0v28M44.0 135.0v28M212.0 135.0v28M35.0 191.0h18M44.0 182.0v18M64.0 191.0h16M92.0 191.0h16M120.0 191.0h16M148.0 191.0h16M176.0 191.0h16M203.0 191.0h18M212.0 182.0v18"/>
+    <path stroke="#9ECE6A" d="M92.0 97.0l16 10l-16 10M119.0 119.0h18"/>
+  </g>
+</svg>

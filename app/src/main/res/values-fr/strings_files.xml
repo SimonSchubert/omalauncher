@@ -45,7 +45,6 @@
     <string name="files_edit">modifier</string>
     <string name="files_open_with">ouvrir avec…</string>
     <string name="files_share">partager</string>
-    <string name="files_cancel">annuler</string>
     <string name="files_move_here">déplacer ici</string>
     <string name="files_paste_here">coller ici</string>
 
@@ -86,11 +85,8 @@
     <string name="prompt_agent">agent</string>
     <string name="prompt_manage_agents">"  gérer les agents…"</string>
 
-    <string name="prompt_speech_no_recognizer">pas de reconnaissance vocale sur ce téléphone</string>
-    <string name="prompt_speech_refused">la reconnaissance vocale du téléphone ne laisse pas les autres applis l’utiliser</string>
-    <string name="prompt_speech_failed">échec de la reconnaissance vocale (%1$d)</string>
-    <string name="prompt_speech_language">la saisie vocale n’est pas dispo dans cette langue</string>
-    <string name="prompt_speech_not_downloaded">la saisie vocale pour cette langue n’est pas téléchargée sur ce téléphone</string>
-    <string name="prompt_speech_mic_permission">autorisation du micro nécessaire</string>
-    <string name="prompt_speech_network">la reconnaissance vocale a besoin d’une connexion réseau</string>
+    <string name="editor_changed">%1$s a changé</string>
+    <string name="editor_changed_message">Autre chose a modifié ce fichier depuis que tu l\'as ouvert. L\'écraser efface ces modifications, le recharger efface les tiennes.</string>
+    <string name="editor_overwrite">écraser</string>
+    <string name="editor_reload">recharger</string>
 </resources>

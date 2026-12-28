@@ -1,5 +1,7 @@
 package dev.omalauncher.widgets.lang
 
+import java.util.regex.Pattern
+
 /**
  * A heavy AGSL shader hangs the GPU and takes the launcher (or the phone's graphics) down every time its page shows.
  * AGSL bounds each loop only on its own (under 100,000 turns), so three loops inside each other pass it. AGSL loops
@@ -236,10 +238,13 @@ object ShaderCost {
         b: Long,
     ) = if (a != 0L && b > LIMIT / a) LIMIT else minOf(LIMIT, a * b)
 
-    private val TOKEN = Regex("""[A-Za-z_][A-Za-z0-9_]*|\d+\.?\d*(?:[eE][-+]?\d+)?[fF]?|\.\d+(?:[eE][-+]?\d+)?[fF]?|\+\+|--|[-+*/<>=!]=|&&|\|\||\S""")
+    private val TOKEN = Pattern.compile("""[A-Za-z_][A-Za-z0-9_]*|\d+\.?\d*(?:[eE][-+]?\d+)?[fF]?|\.\d+(?:[eE][-+]?\d+)?[fF]?|\+\+|--|[-+*/<>=!]=|&&|\|\||\S""")
 
     private fun tokens(code: String): List<String> {
         val bare = code.replace(Regex("""//[^\n]*|/\*[\s\S]*?\*/"""), " ")
-        return TOKEN.findAll(bare).map { it.value }.toList()
+        val matcher = TOKEN.matcher(bare)
+        val out = ArrayList<String>()
+        while (matcher.find()) out += matcher.group()
+        return out
     }
 }

@@ -18,7 +18,7 @@ class MotionTest {
     @Test fun flatFaceUpIsLevel() {
         val m = tilt(0.0, 0.0, 9.81)
         assertEquals(TRUE, m["available"])
-        assertEquals(mapOf("x" to 0.0, "y" to 0.0, "z" to 1.0, "roll" to 0.0, "pitch" to 0.0), m - "available")
+        assertEquals(mapOf("x" to 0.0, "y" to 0.0, "z" to 1.0, "roll" to 0.0, "pitch" to 0.0, "spin" to 0.0), m - "available")
     }
 
     @Test fun uprightLeansTheBottomEdgeDown() {
@@ -39,5 +39,15 @@ class MotionTest {
         assertEquals(1.0, tilt(1.0, 0.0, 0.0, Surface.ROTATION_90)["y"])
         assertEquals(1.0, tilt(-1.0, 0.0, 0.0, Surface.ROTATION_270)["y"])
         assertEquals(-1.0, tilt(0.0, 1.0, 0.0, Surface.ROTATION_180)["y"])
+    }
+
+    @Test fun spinIsTheTurnBetweenReadingsPerSecond() {
+        val spin = Motion.Spin()
+        fun around(deg: Double) = Math.toRadians(deg / 2).let { floatArrayOf(0f, 0f, Math.sin(it).toFloat(), Math.cos(it).toFloat()) }
+        assertEquals(0.0, spin.add(0, around(0.0)), 0.0)
+        var rate = 0.0
+        for (i in 1..40) rate = spin.add(i * 20_000_000L, around(i * 2.0))
+        assertEquals(100.0, rate, 1.0)
+        assertEquals(0.0, spin.add(41 * 20_000_000L + 1_000_000_000L, around(0.0)), 0.0)
     }
 }

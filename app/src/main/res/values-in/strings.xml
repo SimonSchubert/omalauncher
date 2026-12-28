@@ -4,10 +4,7 @@
     <string name="wallpaper_label">Omarchy</string>
     <string name="wallpaper_description">Latar belakang tema Omarchy saat ini. Warna sistem mengikuti tema.</string>
     <string name="activity_linux">Linux</string>
-    <string name="activity_terminal">Terminal</string>
     <string name="activity_app">Aplikasi</string>
     <string name="activity_files">File</string>
-    <string name="activity_voice">Suara</string>
-    <string name="activity_settings">Setelan</string>
     <string name="notification_listener">Widget Omalauncher</string>
 </resources>

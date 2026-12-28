@@ -6,6 +6,7 @@ import android.app.PendingIntent
 import android.app.RemoteInput
 import android.content.Context
 import android.content.Intent
+import android.content.pm.ApplicationInfo
 import android.os.Bundle
 import android.os.Build
 import android.os.UserHandle
@@ -52,6 +53,10 @@ class Notifications(
         name: String,
     ) = runCatching { sbn.notification.extras.getCharSequence(name) }.getOrNull()?.toString()?.takeIf { it.isNotBlank() }
 
+    @Suppress("DEPRECATION")
+    private fun sender(sbn: StatusBarNotification) =
+        runCatching { sbn.notification.extras.getParcelable<ApplicationInfo>(EXTRA_APP_INFO) }.getOrNull()
+
     fun value(): Value {
         val available = media.granted && MediaListener.connected != null
         val shown = if (available) shown() else emptyList()
@@ -61,7 +66,7 @@ class Notifications(
                 Obj(
                     mapOf(
                         "key" to Str(sbn.key),
-                        "app" to Str(labels[sbn.packageName]),
+                        "app" to Str(labels.get(sbn.packageName, sender(sbn))),
                         "package" to Str(sbn.packageName),
                         "profile" to (kind?.let(::Str) ?: Null),
                         "icon" to Str("app:" + sbn.packageName + (kind?.let { "@$it" } ?: "")),
@@ -156,5 +161,6 @@ class Notifications(
 
     companion object {
         private const val MAX_ITEMS = 50
+        private const val EXTRA_APP_INFO = "android.appInfo"
     }
 }

@@ -45,6 +45,16 @@ retraces Play crashes (the workflow builds the play AAB for it; the same commit
 gives the same mapping as the one fastlane uploaded). A trace's `r8-map-id`
 matches the `# pg_map_id` at the top of the right one.
 
+Once the workflow has published the release, install its APK over an existing install with
+`adb install -r` on a phone with Play Protect on, and do it before announcing the release.
+Play Protect blocked the GitHub APKs of 1.2.0, 1.3.0 and 1.7.0 as "Harmful app blocked", while
+the releases around them passed. Its verdict comes from Google's servers, so only installing
+the exact file shows it. If it is blocked, upload the APK to VirusTotal (the appeal asks for
+its SHA-256 there) and file it at
+<https://support.google.com/googleplay/android-developer/contact/protectappeals>, one APK per
+appeal. On VirusTotal only DrWeb flags those APKs, as `Tool.Linux.Proot.1`: say that proot is
+what the app bundles to run Linux without root.
+
 Bump `versionCode` for every upload and add its changelog. When releasing, add the
 release's most important changes, from the commits since the last one, to
 `CHANGELOG.md` under "Unreleased", and retitle that section with the version.

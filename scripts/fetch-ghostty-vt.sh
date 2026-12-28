@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds libghostty-vt, the terminal emulator the built-in terminal runs on (app/src/main/cpp/terminal.c), from
+# Builds libghostty-vt, the terminal emulator the built-in terminal runs on (app/src/main/cpp/vt.c), from
 # ghostty's source at a pinned release, with a pinned Zig. Leaves it in app/src/main/cpp/ghostty-vt (gitignored):
 # include/ (its C headers), arm64-v8a/libghostty-vt.a for the app and host/libghostty-vt.a for the JVM tests
 # (HostNative). Without it the app builds without the built-in terminal and its tests are skipped.
@@ -14,8 +14,8 @@ OUT="$ROOT/app/src/main/cpp/ghostty-vt"
 # libghostty-vt's release tag and the commit it points at; git checks the source against the commit hash.
 # Update both together; the C API is stable within 1.x (include/ghostty/vt.h).
 # LicensesScreen.kt names this release and commit: change them together.
-GHOSTTY_TAG=vt-1.0.2
-GHOSTTY_COMMIT=573c4a21e02311ae87844af26b6a7a179f82858e
+GHOSTTY_TAG=vt-1.1.0
+GHOSTTY_COMMIT=58deb5fb92503433c9da25047f9e7932b0ef1a2c
 
 # ghostty's build.zig.zon names the Zig it needs (minimum_zig_version). SHA-256s from
 # https://ziglang.org/download/index.json.

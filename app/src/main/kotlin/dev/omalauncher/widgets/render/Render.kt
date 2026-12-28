@@ -1,5 +1,12 @@
 package dev.omalauncher.widgets.render
 
+import androidx.compose.foundation.clickable
+import androidx.compose.ui.res.stringResource
+import dev.omalauncher.widgets.runtime.MainTurnLimit
+import dev.omalauncher.widgets.lang.OwlKind
+import dev.omalauncher.ui.TextSize
+import dev.omalauncher.ui.LauncherDirection
+import dev.omalauncher.R
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.runtime.CompositionLocalProvider
@@ -60,6 +67,17 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
+import androidx.compose.ui.graphics.nativeCanvas
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
+import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.compose.runtime.referentialEqualityPolicy
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -70,6 +88,7 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -79,19 +98,26 @@ import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ColorProducer
 import androidx.compose.ui.graphics.ImageBitmapConfig
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.addOutline
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import dev.omalauncher.widgets.runtime.PicturePainter
 import dev.omalauncher.widgets.runtime.WidgetImage
+import dev.omalauncher.widgets.runtime.drawAnimated
 import androidx.compose.ui.input.pointer.PointerInputChange
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChanged
 import androidx.compose.ui.input.pointer.util.VelocityTracker
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.layout
+import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.modifier.modifierLocalConsumer
+import androidx.compose.ui.modifier.modifierLocalOf
+import androidx.compose.ui.modifier.modifierLocalProvider
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
@@ -99,6 +125,7 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.focus.onFocusChanged
 import dev.omalauncher.ui.activateKeys
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
@@ -122,15 +149,17 @@ import androidx.compose.ui.window.PopupProperties
 import androidx.compose.ui.unit.IntRect
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
+import dev.omalauncher.graphics.PixelPainter
+import dev.omalauncher.ui.CornerMaskOverlap
+import dev.omalauncher.ui.LocalScreenShape
+import dev.omalauncher.ui.screenRing
 import dev.omalauncher.ui.Mono
 import dev.omalauncher.ui.NerdSymbols
-import dev.omalauncher.ui.LauncherStyle
-import dev.omalauncher.ui.Palette
+import dev.omalauncher.theme.LauncherStyle
+import dev.omalauncher.theme.Palette
 import dev.omalauncher.ui.frame
 import dev.omalauncher.ui.holdsKeys
 import dev.omalauncher.ui.keyActivated
-import dev.omalauncher.ui.home.TerminalView
-import dev.omalauncher.ui.BrowserView
 import dev.omalauncher.widgets.lang.Action
 import dev.omalauncher.widgets.lang.Builtins
 import dev.omalauncher.widgets.lang.Env
@@ -175,7 +204,9 @@ fun WidgetContent(
     insets: WindowInsets? = null,
 ) {
     val program = inst.program
+    if (inst.stopped) return StoppedWidget(inst, if (insets != null) modifier.windowInsetsPadding(insets) else modifier)
     SideEffect { inst.setTile(cells?.first, cells?.second, null, null) }
+    ScreenRadius(inst)
     val density = LocalDensity.current.density
     if (program.animated) FrameClock(inst, LocalHomeCovered.current)
     val bg = program.background
@@ -203,6 +234,38 @@ fun WidgetContent(
             }
         }
     }
+}
+
+@Composable
+private fun StoppedWidget(
+    inst: WidgetInstance,
+    modifier: Modifier,
+) = LauncherDirection {
+    Column(modifier.verticalScroll(rememberScrollState()).padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        BasicText(inst.program.name, style = Mono.copy(color = Palette.red))
+        BasicText(MainTurnLimit.MESSAGE, style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small))
+        if (inst.program.kind != OwlKind.Wallpaper) {
+            BasicText(
+                stringResource(R.string.home_retry),
+                Modifier.frame(1.dp, Palette.accent, radius = 8.dp).clickable { inst.resume() }.padding(horizontal = 10.dp, vertical = 6.dp),
+                style = Mono.copy(color = Palette.accent),
+            )
+        }
+    }
+}
+
+@Composable
+fun WallpaperContent(inst: WidgetInstance) {
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        inst.setScreen(maxWidth.value.toDouble(), maxHeight.value.toDouble())
+        WidgetContent(inst, Modifier.fillMaxSize())
+    }
+}
+
+@Composable
+private fun ScreenRadius(inst: WidgetInstance) {
+    val dp = with(LocalDensity.current) { LocalScreenShape.current.radius.toDp().value.toDouble() }
+    SideEffect { inst.setScreenRadius(dp) }
 }
 
 @Composable
@@ -235,6 +298,26 @@ class LongPressClaim {
 }
 
 val LocalLongPressClaim = staticCompositionLocalOf<LongPressClaim?> { null }
+
+private class LongPressTarget(
+    val run: (Offset) -> Unit,
+) {
+    var coordinates: LayoutCoordinates? = null
+
+    fun runFrom(
+        child: LayoutCoordinates?,
+        at: Offset,
+    ) {
+        val own = coordinates?.takeIf { it.isAttached } ?: return
+        if (child?.isAttached == true) run(own.localPositionOf(child, at))
+    }
+}
+
+private class PlacedAt {
+    var coordinates: LayoutCoordinates? = null
+}
+
+private val ParentLongPress = modifierLocalOf<LongPressTarget?> { null }
 
 internal val WidgetMono get() = Mono.copy(fontSize = WIDGET_TEXT_SIZE, textAlign = TextAlign.Unspecified)
 
@@ -269,6 +352,8 @@ private fun ScreenNodes(
     keys: Boolean = false,
 ) {
     val nodes = inst.program.screen ?: return
+    if (inst.stopped) return StoppedWidget(inst, modifier)
+    ScreenRadius(inst)
     if (inst.program.animated) FrameClock(inst, LocalScreenHidden.current)
     OwnDirection(inst.program.rtl && !keys) {
         BoxWithConstraints(modifier) {
@@ -289,21 +374,33 @@ private fun FrameClock(
     covered: () -> Boolean,
 ) {
     LaunchedEffect(inst, covered) {
-        val start = withFrameNanos { it }
+        var rate = inst.frameRate()
+        launch { snapshotFlow { inst.frameRate() }.collect { rate = it } }
+        var start = withFrameNanos { it }
+        inst.startClock(start)
         var frame = 0L
         var unread = 0
-        var due = start
+        val pacer = TickPacer(start)
         var last = start
         while (true) {
             if (covered()) snapshotFlow { covered() }.first { !it }
             if (unread >= 3 && !inst.runsEachFrame) {
-                inst.awaitTimeRead(start)
+                inst.awaitTimeRead()
                 unread = 0
             }
-            val tick = (1e9 / inst.frameRate()).toLong()
+            if (rate == 0.0) {
+                inst.holdClock()
+                snapshotFlow { inst.standsStill }.first { !it }
+                rate = inst.frameRate()
+                val now = withFrameNanos { it }
+                start += now - last
+                pacer.restart(now)
+                last = now
+                inst.startClock(start)
+            }
+            val tick = (1e9 / rate).toLong()
             withFrameNanos { now ->
-                if (now < due - tick / 4) return@withFrameNanos
-                due = if (now - due > tick) now + tick else due + tick
+                if (!pacer.ticks(now, tick)) return@withFrameNanos
                 if (inst.slow && frame++ % 2 != 0L) return@withFrameNanos
                 unread = if (inst.timeRead) 0 else unread + 1
                 inst.timeRead = false
@@ -460,12 +557,16 @@ private fun LazyNodes(
     alignment: Alignment.Horizontal,
     gap: androidx.compose.ui.unit.Dp,
     reverse: Boolean,
+    scrollToItem: Int? = null,
 ) {
     val arrangement = justify ?: Arrangement.spacedBy(gap, if (reverse) Alignment.Bottom else Alignment.Top)
     val slices = nodes.mapIndexed { at, n -> if (n is WNode.For) forSlice(n, at, env, inst) else Slice.One(n) }
     val listState = rememberLazyListState()
     val gridState = rememberLazyGridState()
     val hidden = LocalScreenHidden.current
+    LaunchedEffect(scrollToItem) {
+        if (scrollToItem != null && scrollToItem >= 0) listState.animateScrollToItem(scrollToItem)
+    }
     LaunchedEffect(hidden) {
         snapshotFlow { hidden() }.collect {
             if (it) {
@@ -486,6 +587,8 @@ private fun LazyNodes(
             !constraints.hasBoundedHeight && columns == null ->
                 Column(verticalArrangement = arrangement, horizontalAlignment = alignment) { Nodes(nodes, env, inst, this) }
             !constraints.hasBoundedHeight -> Grid(Modifier, columns!!, gap) { Nodes(nodes, env, inst, null) }
+            columns != null && !constraints.hasBoundedWidth ->
+                Grid(Modifier.scrolls(rememberScrollState()), columns, gap) { Nodes(nodes, env, inst, null) }
             columns == null ->
                 LazyColumn(state = listState, verticalArrangement = arrangement, horizontalAlignment = alignment, reverseLayout = reverse) {
                     slices.forEachIndexed { at, slice ->
@@ -532,7 +635,10 @@ private fun Element(
                     else -> Alignment.Start
                 }
             if (p.observe("lazy")?.truthy == true) {
-                LazyNodes(el.children, env, inst, mod.then(pull), null, arrangement.takeIf { p.has("justify") }, alignment, gap, p.observe("reverse")?.truthy == true)
+                LazyNodes(
+                    el.children, env, inst, mod.then(pull), null, arrangement.takeIf { p.has("justify") }, alignment, gap, p.observe("reverse")?.truthy == true,
+                    (p.observe("scroll") as? Num)?.v?.takeIf { it.isFinite() }?.toInt(),
+                )
             } else {
                 val hug = columnHugs(inst.program.level, sized, parent is RowScope, parent is ColumnScope && LocalHug.current)
                 HoldingPopups(el, mod, env, inst) { m, children ->
@@ -577,7 +683,7 @@ private fun Element(
         }
         "Text" -> TextNode(p, mod, parent is RowScope && inst.program.level >= 10 || parent is ColumnScope && LocalHug.current)
         "Button" -> {
-            val color = p.color("color") { Palette.accent }
+            val color = p.color("color") { Palette.themeAccent }
             val radius = p.float("radius", 8f * LauncherStyle.cornerScale)
             Box(
                 mod
@@ -594,7 +700,7 @@ private fun Element(
         "Progress" -> {
             val value = p.float("value", 0f)
             val max = p.float("max", 100f)
-            val color = p.color("color") { Palette.accent }
+            val color = p.color("color") { Palette.themeAccent }
             val track = p.color("track") { Palette.surface }
             Spacer(
                 mod.then(if (sized) Modifier else Modifier.fillMaxWidth().height(8.dp)).drawBehind {
@@ -610,7 +716,7 @@ private fun Element(
             val thickness = p.float("thickness", 6f)
             val start = p.float("start", 0f)
             val sweep = p.float("sweep", 360f)
-            val color = p.color("color") { Palette.accent }
+            val color = p.color("color") { Palette.themeAccent }
             val track = p.color("track") { Palette.surface }
             Spacer(
                 mod.then(if (sized) Modifier else Modifier.size(64.dp)).drawBehind {
@@ -625,7 +731,7 @@ private fun Element(
             )
         }
         "Sparkline" -> {
-            val color = p.color("color") { Palette.accent }
+            val color = p.color("color") { Palette.themeAccent }
             val thickness = p.float("thickness", 2f)
             Spacer(
                 mod.then(if (sized) Modifier else Modifier.fillMaxWidth().height(48.dp)).drawBehind {
@@ -683,9 +789,17 @@ private fun Element(
                     val tint = p.observe("tint")?.let { p.color(it) } ?: Palette.foreground.takeIf { bitmap.config == ImageBitmapConfig.Alpha8 }
                     Image(bitmap, p.observe("label")?.toString(), mod, contentScale = scale, colorFilter = tint?.let { ColorFilter.tint(it) })
                 }
+                is WidgetImage.Pixels -> {
+                    val tint = p.observe("tint")?.let { p.color(it) } ?: Palette.foreground
+                    Image(remember(image.art) { PixelPainter(image.art) }, p.observe("label")?.toString(), mod, contentScale = scale, colorFilter = ColorFilter.tint(tint))
+                }
                 is WidgetImage.Vector -> {
                     val tint = p.observe("tint")?.let { p.color(it) }
                     Image(remember(image) { PicturePainter(image) }, p.observe("label")?.toString(), mod, contentScale = scale, colorFilter = tint?.let { ColorFilter.tint(it) })
+                }
+                is WidgetImage.Animated -> {
+                    val tint = p.observe("tint")?.let { p.color(it) }
+                    AnimatedWidgetImage(image, p.observe("label")?.toString(), mod, scale, tint)
                 }
                 null -> {}
             }
@@ -791,6 +905,24 @@ private fun Modifier.scrolls(
 /** Small enough to fit a Constraints next to any screen's other side. */
 private const val UNBOUNDED_PX = 1 shl 17
 
+internal fun gridCell(
+    maxWidth: Int,
+    windowWidth: Int,
+    columns: Int,
+    gap: Int,
+): Int {
+    val room = if (maxWidth != Constraints.Infinity) maxWidth else windowWidth.takeIf { it > 0 } ?: UNBOUNDED_PX
+    return ((room.coerceAtMost(UNBOUNDED_PX) - gap * (columns - 1)) / columns).coerceAtLeast(0)
+}
+
+internal fun gridWidth(
+    minWidth: Int,
+    maxWidth: Int,
+    columns: Int,
+    gap: Int,
+    cell: Int,
+): Int = if (maxWidth == Constraints.Infinity) (cell * columns + gap * (columns - 1)).coerceAtMost(UNBOUNDED_PX).coerceAtLeast(minWidth) else maxWidth
+
 private fun padding(v: Value?): PaddingValues? {
     val n = v?.num()
     if (n != null) return PaddingValues(inset(n))
@@ -833,6 +965,8 @@ private fun common(
                 IntOffset((o.x * density).toInt(), (o.y * density).toInt())
             }
     }
+    val followsScreen = p.has("radius") && p.followsScreen()
+    val screenShape = LocalScreenShape.current
     val hasLayer = p.has("opacity") || p.has("rotation") || p.has("scale") || p.has("clip")
     if (hasLayer) {
         val opacity = p.float("opacity", 1f)
@@ -851,7 +985,7 @@ private fun common(
                 }
                 if (clip) {
                     this.clip = true
-                    shape = RoundedCornerShape(radius.dp)
+                    shape = if (followsScreen) screenShape else RoundedCornerShape(radius.dp)
                 }
             }
     }
@@ -863,18 +997,42 @@ private fun common(
         val radius = p.float("radius", if (p.has("border")) 8f * LauncherStyle.cornerScale else 0f)
         val gradients = p.inst.program.level >= 10 && p.has("background") && "background" !in p.el.animations
         m =
-            m.drawBehind {
-                val r = CornerRadius(radius().dp.toPx())
-                if (gradients) {
-                    when (val v = p.now("background")) {
-                        is Gradient -> drawRoundRect(backgroundBrush(v, size, p.inst), cornerRadius = r)
-                        else -> p.color(v)?.let { drawRoundRect(it, cornerRadius = r) }
+            if (followsScreen) {
+                m.drawWithCache {
+                    val outline = Path().apply { addOutline(screenShape.createOutline(size, layoutDirection, this@drawWithCache)) }
+                    var ringWidth = 0f
+                    var ring: Path? = null
+                    onDrawBehind {
+                        if (gradients) {
+                            when (val v = p.now("background")) {
+                                is Gradient -> drawPath(outline, backgroundBrush(v, size, p.inst))
+                                else -> p.color(v)?.let { drawPath(outline, it) }
+                            }
+                        } else {
+                            drawPath(outline, bg())
+                        }
+                        val w = border().dp.toPx()
+                        if (w != ringWidth) {
+                            ringWidth = w
+                            ring = screenRing(size, w, CornerMaskOverlap.toPx(), screenShape, this)
+                        }
+                        ring?.let { drawPath(it, borderColor()) }
                     }
-                } else {
-                    drawRoundRect(bg(), cornerRadius = r)
                 }
-                val w = border().dp.toPx()
-                if (w > 0f) drawRoundRect(borderColor(), Offset(w / 2, w / 2), Size(size.width - w, size.height - w), r, style = Stroke(w))
+            } else {
+                m.drawBehind {
+                    val r = CornerRadius(radius().dp.toPx())
+                    if (gradients) {
+                        when (val v = p.now("background")) {
+                            is Gradient -> drawRoundRect(backgroundBrush(v, size, p.inst), cornerRadius = r)
+                            else -> p.color(v)?.let { drawRoundRect(it, cornerRadius = r) }
+                        }
+                    } else {
+                        drawRoundRect(bg(), cornerRadius = r)
+                    }
+                    val w = border().dp.toPx()
+                    if (w > 0f) drawRoundRect(borderColor(), Offset(w / 2, w / 2), Size(size.width - w, size.height - w), r, style = Stroke(w))
+                }
             }
     }
     m = m.then(handlers(p, held))
@@ -900,24 +1058,38 @@ private fun handlers(
     val haptics = LocalHapticFeedback.current
     val claim = LocalLongPressClaim.current
     if (tap != null || long != null) {
+        var parentTarget by remember { mutableStateOf<LongPressTarget?>(null) }
+        val placed = remember { PlacedAt() }
+        val hold: ((Offset) -> Unit)? =
+            if (long != null) {
+                { o -> fire(long, o.x, o.y) }
+            } else {
+                parentTarget?.let { target -> { o -> target.runFrom(placed.coordinates, o) } }
+            }
+        if (long != null) {
+            val target = remember(el, p.env, density) { LongPressTarget { o -> fire(long, o.x, o.y) } }
+            m = m.modifierLocalProvider(ParentLongPress) { target }.onPlaced { target.coordinates = it }
+        } else {
+            m = m.modifierLocalConsumer { parentTarget = ParentLongPress.current }.onPlaced { placed.coordinates = it }
+        }
         val presses = remember { MutableInteractionSource() }
         val ripple = LocalRipple.current && p.observe("ripple")?.truthy != false
         if (ripple) m = m.ripple(presses, p.float("radius", if (el.kind == "Button" || p.has("border")) 8f * LauncherStyle.cornerScale else 0f))
         m =
-            m.pointerInput(el, p.env, long != null, ripple) {
+            m.pointerInput(el, p.env, long != null, parentTarget, ripple) {
                 detectTapGestures(
                     onPress = { o -> if (ripple) press(presses, o) },
                     onLongPress =
-                        long?.let { a ->
+                        hold?.let { run ->
                             { o ->
                                 claim?.claim()
                                 haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-                                fire(a, o.x, o.y)
+                                run(o)
                             }
                         },
                     onTap = tap?.let { a -> { o -> fire(a, o.x, o.y) } },
                 )
-            }.then(keyFocus(p, tap, long) { a, x, y -> fire(a, x, y) })
+            }.then(keyFocus(p, tap, hold) { a, x, y -> fire(a, x, y) })
     }
     el.handlers["onDrag"]?.let { a ->
         val end = el.handlers["onDragEnd"]
@@ -1080,7 +1252,7 @@ private fun keyPressed(
 private fun keyFocus(
     p: Props,
     tap: Action?,
-    long: Action?,
+    hold: ((Offset) -> Unit)?,
     fire: (Action, Float, Float) -> Unit,
 ): Modifier {
     val haptics = LocalHapticFeedback.current
@@ -1093,11 +1265,11 @@ private fun keyFocus(
         .keyActivated(
             onTap = tap?.let { { at(it) } },
             onLongPress =
-                long?.let {
+                hold?.let { run ->
                     {
                         claim?.claim()
                         haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-                        at(it)
+                        run(Offset(bounds.value.width / 2f, bounds.value.height / 2f))
                     }
                 },
             ring = true,
@@ -1176,7 +1348,7 @@ private fun TextNode(
             "small", "label" -> 11.sp
             else -> WIDGET_TEXT_SIZE
         }
-    val defaultColor: () -> Color = if (style == "muted" || style == "label") ({ Palette.muted }) else ({ Palette.foreground })
+    val defaultColor: () -> Color = if (style == "muted" || style == "label") ({ Palette.themeMuted }) else ({ Palette.foreground })
     val color = p.color("color", defaultColor)
     val rtl = p.inst.program.rtl
     val textStyle =
@@ -1250,11 +1422,13 @@ private fun PopupNode(
             }
         // Android lays out a popup's window left to right whatever the widget runs.
         OwnDirection(inst.program.rtl) {
-            Column(
-                (if (framed) mod else Modifier.frame(2.dp, Palette.accent, Palette.background).then(mod).then(if (p.has("padding")) Modifier else Modifier.padding(4.dp))).holdsKeys(),
-                verticalArrangement = Arrangement.spacedBy(gap),
-                horizontalAlignment = align,
-            ) { Nodes(el.children, env, inst, this) }
+            CompositionLocalProvider(LocalLongPress provides true) {
+                Column(
+                    (if (framed) mod else Modifier.frame(2.dp, Palette.themeAccent, Palette.background).then(mod).then(if (p.has("padding")) Modifier else Modifier.padding(4.dp))).holdsKeys(),
+                    verticalArrangement = Arrangement.spacedBy(gap),
+                    horizontalAlignment = align,
+                ) { Nodes(el.children, env, inst, this) }
+            }
         }
     }
 }
@@ -1280,20 +1454,81 @@ private class NextToAnchor(
 }
 
 @Composable
+internal fun rememberSeen(): MutableState<Boolean> = remember { mutableStateOf(false) }
+
+internal fun Modifier.tracksSeen(seen: MutableState<Boolean>) = onGloballyPositioned { seen.value = it.boundsInWindow().let { b -> b.width > 0f && b.height > 0f } }
+
+@Composable
+internal fun playsWhile(seen: Boolean): Boolean {
+    var started by remember { mutableStateOf(false) }
+    LifecycleStartEffect(Unit) {
+        started = true
+        onStopOrDispose { started = false }
+    }
+    val homeCovered = LocalHomeCovered.current
+    val covered by remember(homeCovered) { derivedStateOf { homeCovered() } }
+    return seen && started && !covered
+}
+
+@Composable
+private fun AnimatedWidgetImage(
+    image: WidgetImage.Animated,
+    label: String?,
+    modifier: Modifier,
+    contentScale: ContentScale,
+    tint: Color?,
+) {
+    val seen = rememberSeen()
+    val playing = playsWhile(seen.value)
+    DisposableEffect(image, playing) {
+        if (playing) image.setPlaying(true)
+        onDispose { if (playing) image.setPlaying(false) }
+    }
+
+    val filter = remember(tint) { tint?.let { android.graphics.PorterDuffColorFilter(it.toArgb(), android.graphics.PorterDuff.Mode.SRC_IN) } }
+    val semantic =
+        if (label != null) {
+            Modifier.semantics {
+                contentDescription = label
+                role = Role.Image
+            }
+        } else {
+            Modifier
+        }
+
+    Spacer(
+        modifier
+            .then(semantic)
+            .clipToBounds()
+            .tracksSeen(seen)
+            .drawBehind {
+                val srcSize = Size(image.width.toFloat(), image.height.toFloat())
+                if (srcSize.width <= 0f || srcSize.height <= 0f || size.width <= 0f || size.height <= 0f) return@drawBehind
+                val factor = contentScale.computeScaleFactor(srcSize, size)
+                val w = srcSize.width * factor.scaleX
+                val h = srcSize.height * factor.scaleY
+                drawIntoCanvas { drawAnimated(it.nativeCanvas, image, (size.width - w) / 2f, (size.height - h) / 2f, w, h, filter) }
+            },
+    )
+}
+
+@Composable
 private fun Grid(
     modifier: Modifier,
     columns: Int,
     gap: androidx.compose.ui.unit.Dp,
     content: @Composable () -> Unit,
 ) {
+    val windowWidth = LocalWindowInfo.current.containerSize.width
     Layout(content, modifier) { measurables, constraints ->
         val g = gap.roundToPx()
-        val cell = ((constraints.maxWidth - g * (columns - 1)) / columns).coerceAtLeast(0)
-        val placeables = measurables.map { it.measure(Constraints(0, cell, 0, Constraints.Infinity)) }
+        val cell = gridCell(constraints.maxWidth, windowWidth, columns, g)
+        val placeables = measurables.map { it.measure(Constraints.fitPrioritizingWidth(0, cell, 0, Constraints.Infinity)) }
+        val width = gridWidth(constraints.minWidth, constraints.maxWidth, columns, g, cell)
         val rows = placeables.chunked(columns)
         val heights = rows.map { r -> r.maxOf { it.height } }
         val height = (heights.sum() + g * (rows.size - 1).coerceAtLeast(0)).coerceIn(constraints.minHeight, constraints.maxHeight)
-        layout(constraints.maxWidth, height) {
+        layout(width, height) {
             var y = 0
             rows.forEachIndexed { ri, r ->
                 r.forEachIndexed { ci, pl -> pl.placeRelative(ci * (cell + g), y) }

@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include <stdlib.h>
 
-#define FN(name) Java_dev_omalauncher_ui_PixelsNative_##name
+#define FN(name) Java_dev_omalauncher_graphics_PixelsNative_##name
 
 static int clamp(int i, int len) { return i < 0 ? 0 : i >= len ? len - 1 : i; }
 

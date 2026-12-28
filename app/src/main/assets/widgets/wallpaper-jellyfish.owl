@@ -1,0 +1,316 @@
+wallpaper "jellyfish" {
+  // A big glassy jellyfish hanging in the deep sea, with smaller ones far behind it, in the theme's colors. It leans a
+  // little as you tilt the phone. By day light falls in from above; from half past six in the evening it fades, and by
+  // ten only what glows is left. While the phone charges, sparks climb its tentacles and it glows brighter. While
+  // music plays it dances. With battery saver on it holds still.
+  meta { owl: 32; description: "A glowing jellyfish in a deep sea that gets darker at night"; version: "1.0.0"; license: "MIT" }
+
+  source modes = android.modes
+  source now = clock every 1m
+  source tilt = android.motion
+  source bat = android.battery
+  source music = android.media
+
+  background: mix(background, black, 0.7)
+  fps: modes.saver ? 0 : 20
+
+  // The hour with its minutes, 18.5 at half past six in the evening. Put a fixed number here to see another time.
+  let hour = num(fmtTime(now, "H"), 12) + num(fmtTime(now, "m"), 0) / 60
+
+  // 1 by day, 0 at night, changing slowly from 6 to 8:30 and from 18:30 to 22.
+  let day = hour < 12 ? clamp((hour - 6) / 2.5, 0, 1) : clamp((22 - hour) / 3.5, 0, 1)
+
+  state lean = 0
+  state charge = 0
+  state dance = 0
+  // the beats it has made on top of its calm ones
+  state extra = 0
+  every frame {
+    lean = lean + ((tilt.x ?? 0) - lean) * min(1, dt * 2)
+    charge = charge + ((bat.charging ? 1 : 0) - charge) * min(1, dt * 1.5)
+    dance = dance + ((music.playing ? 1 : 0) - dance) * min(1, dt * 1.2)
+    extra = extra + dance * dt * 0.32
+  }
+
+  Shader {
+    fill: true
+    fallback: mix(background, black, 0.7)
+    uniforms: { base: background, a: accent, b: magenta, c: cyan, deep: blue, day: day, lean: lean, charge: charge, dance: dance, extra: extra }
+    code: """
+      uniform half4 base;
+      uniform half4 a;
+      uniform half4 b;
+      uniform half4 c;
+      uniform half4 deep;
+      uniform float day;
+      uniform float lean;
+      uniform float charge;
+      uniform float dance;
+      uniform float extra;
+
+      const int TENTACLES = 14;
+      const int ARMS = 4;
+      const int FAR = 5;
+
+      float rnd(float n) {
+        n = fract(n * 0.1031);
+        n *= n + 33.33;
+        n *= n + n;
+        return fract(n);
+      }
+
+      // A beat of the bell: it closes fast and opens slowly, once for every whole number of t.
+      float squeeze(float t) {
+        float f = fract(t);
+        return smoothstep(0.0, 0.24, f) * (1.0 - smoothstep(0.20, 1.0, f));
+      }
+
+      // The big one at q, where its bell is about 1 wide to each side, its rim is at y = 0 and it hangs to y = 4.5.
+      // px is the size of a pixel there. It answers the light it gives off, and in the fourth how much it covers.
+      float4 jelly(float2 q, float beat, float px) {
+        float shut = squeeze(beat);
+        float wide = 1.0 - 0.15 * shut;
+        float tall = 0.84 + 0.12 * shut;
+        // the rim is a circle seen a little from above, so it's an ellipse this high
+        float rim = 0.19 - 0.04 * shut;
+        float turn = time * 0.07;
+        float3 pale = mix(c.rgb, float3(1.0), 0.55);
+        float3 light = float3(0.0);
+        float cover = 0.0;
+
+        // tentacles from all around the rim; a beat runs down them
+        if (q.y > -rim) {
+          float drawn = 0.95 * (1.0 - 0.16 * squeeze(beat - q.y * 0.11));
+          float2 round = float2(cos(turn), sin(turn));
+          for (int k = 0; k < TENTACLES; k++) {
+            float n = float(k);
+            // the next one's place on the rim, 1/14 of the way round
+            round = float2(round.x * 0.90097 - round.y * 0.43388, round.x * 0.43388 + round.y * 0.90097);
+            float r1 = fract(n * 0.618 + 0.13);
+            float r2 = fract(n * 0.379 + 0.41);
+            float down = q.y - rim * round.y;
+            float len = 2.5 + 1.9 * r1;
+            float near = q.x - round.x * drawn * (1.0 - 0.30 * down / len);
+            // most are too far from here to matter
+            if (down > 0.0 && down < len && abs(near) < 0.72) {
+              float along = down / len;
+              float grown = down / (down + 1.5);
+              float sway = (0.28 + 0.26 * r2) * (1.0 + 0.25 * dance);
+              float p = down * 1.25 - time * 0.75 + round.x * 1.1 + 1.6 * r1;
+              float slope = sway * 1.25 * cos(p) * grown;
+              float off = abs(near - (sway * sin(p) + 0.05 * sin(down * 3.4 - time * 1.5 + n * 2.3)) * grown) / sqrt(1.0 + slope * slope);
+              if (off < 0.25) {
+                float thin = mix(0.013, 0.004, along);
+                float fade = (1.0 - along) * (1.0 - along * 0.5) * (0.55 + 0.45 * round.y);
+                float thread = smoothstep(thin + px, 0.0, off);
+                // a spark of light that slides down each
+                float at = down - fract(time * 0.09 + r2) * (len + 1.0);
+                float spark = max(1.0 - at * at * 5.0, 0.0);
+                spark *= spark;
+                // and while charging, two that climb to the bell
+                float climb = fract((down / (len + 1.0) + time * 0.22 + r1) * 2.0) - 0.5;
+                climb = max(1.0 - climb * climb * 60.0, 0.0);
+                spark = min(spark + charge * climb * climb, 1.0);
+                float halo = 1.0 - off * 4.0;
+                float3 tint = mix(mix(c.rgb, a.rgb, along), pale, 0.25 + 0.5 * spark);
+                light += tint * fade * (thread * (0.75 + 0.9 * spark) + halo * halo * halo * (0.10 + 0.30 * spark));
+              }
+            }
+          }
+        }
+
+        // frilled arms from the middle, see-through like gauze
+        float hang = q.y + 0.28;
+        if (hang > 0.0 && hang < 3.4) {
+          for (int k = 0; k < ARMS; k++) {
+            float n = float(k);
+            float round = n * 1.5708 + 0.6 + turn * 1.6;
+            float len = 2.3 + 0.9 * rnd(n + 7.0);
+            float along = hang / len;
+            if (along < 1.0) {
+              float x = cos(round) * (0.13 + 0.10 * hang) * (1.0 - 0.10 * squeeze(beat - hang * 0.12));
+              x += 0.20 * (1.0 - exp(-hang * 0.5)) * sin(hang * 1.5 - time * 0.7 + n * 0.8);
+              float side = q.x - x;
+              if (abs(side) > 0.27) continue;
+              float frill = sin(hang * 10.0 - time * 1.1 + n * 2.1 + sign(side) * 1.3) + 0.5 * sin(hang * 23.0 + time * 0.8 + n);
+              float w = 0.19 * pow(1.0 - along, 0.75) * (0.55 + 0.45 * smoothstep(0.0, 0.6, hang)) * (1.0 + 0.24 * frill);
+              float u = abs(side) / max(w, 0.001);
+              if (u < 1.0) {
+                float edge = smoothstep(1.0, 1.0 - min(1.5 * px / max(w, 0.001) + 0.08, 0.9), u);
+                float fold = 0.5 + 0.5 * sin(side * 34.0 + 2.2 * sin(hang * 8.0 + n * 1.7 - time * 0.6) + n);
+                float lace = smoothstep(0.55, 0.95, u);
+                float shown = edge * (1.0 - along) * (0.65 + 0.35 * sin(round)) * smoothstep(0.0, 0.45, hang);
+                float3 tint = mix(b.rgb, a.rgb, along * 0.7);
+                light += (tint * (0.14 + 0.34 * fold * fold) + mix(tint, float3(1.0), 0.35) * lace * 0.42) * shown;
+                cover = max(cover, shown * 0.45);
+              }
+            }
+          }
+        }
+
+        // the bell
+        float over = q.x / wide;
+        if (abs(over) < 1.0 && q.y > -1.1 && q.y < 0.4) {
+          // where this spot is on the dome's near side: round it, and from 0 at the top to 1 at the rim
+          float ring = 1.0;
+          float high = 0.0;
+          for (int k = 0; k < 3; k++) {
+            high = clamp((rim * sqrt(max(ring * ring - over * over, 0.0)) - q.y) / tall, 0.0, 1.0);
+            ring = mix(ring, sqrt(1.0 - high * high), 0.8);
+          }
+          float round = asin(clamp(over / max(ring, 0.02), -1.0, 1.0)) + turn;
+          float curve = sqrt(max(1.0 - over * over, 0.0));
+          float lap = 0.5 + 0.5 * cos((asin(over) + turn) * 16.0);
+          float top = -tall * pow(1.0 - pow(abs(over), 2.2), 0.46);
+          float hem = rim * curve + 0.055 * sqrt(lap) * smoothstep(0.0, 0.5, curve);
+          float inside = smoothstep(top - px, top + px, q.y) * smoothstep(hem + px, hem - px, q.y);
+
+          // glass: clear in the middle, brighter where you look along it
+          float edge = length(float2(over, q.y < 0.0 ? q.y / tall : 0.0));
+          float glass = 0.10 + 0.22 * edge * edge + 0.75 * pow(edge, 9.0);
+          float3 skin = mix(a.rgb, c.rgb, smoothstep(0.1, 1.0, ring));
+          float3 bell = skin * glass;
+
+          // fine lines from the top to the rim
+          float line = pow(0.5 + 0.5 * cos(round * 32.0), 10.0) * smoothstep(0.25, 0.9, ring) * 0.20;
+          line += pow(0.5 + 0.5 * cos(round * 16.0), 24.0) * smoothstep(0.10, 0.5, ring) * 0.26;
+          bell += mix(skin, pale, 0.4) * line * (0.4 + 0.6 * curve);
+
+          // the far side of the rim, seen through it
+          float back = q.y + rim * curve;
+          bell += skin * exp(-back * back * 900.0) * 0.22;
+
+          // the hollow under the dome, with a warmer light in it
+          float2 in2 = float2(over / 0.74, (q.y + 0.06) / (q.y < -0.06 ? tall * 0.72 : 0.17));
+          float hollow = length(in2);
+          bell += mix(b.rgb, a.rgb, 0.35) * smoothstep(1.0, 0.75, hollow) * (0.16 + 0.16 * hollow * hollow);
+          bell += mix(b.rgb, a.rgb, 0.35) * exp(-pow((hollow - 0.95) * 14.0, 2.0)) * 0.16;
+
+          // its heart, where the arms meet: a soft light in folds
+          float2 d = float2(over, q.y + 0.30 * tall) / float2(0.40, 0.36);
+          float r = length(d);
+          float petal = 0.5 + 0.5 * cos(atan(d.x, -d.y) * 7.0 + 1.6 * sin(r * 5.0 - time * 0.4) + turn * 6.0);
+          bell += mix(b.rgb, float3(1.0), 0.22) * (exp(-r * r * 2.2) * 0.42 + petal * petal * smoothstep(1.15, 0.5, r) * smoothstep(0.05, 0.5, r) * 0.15) * (0.8 + 0.5 * shut + 0.5 * charge);
+
+          // the hem: a bright seam, and a bead in every notch
+          float seam = q.y - rim * curve + 0.035;
+          bell += pale * exp(-seam * seam * 1500.0) * 0.42 * (0.35 + 0.65 * curve);
+          float bead = pow(0.5 + 0.5 * cos((asin(over) + turn) * 16.0 + 3.1416), 12.0);
+          bell += pale * bead * exp(-seam * seam * 1800.0) * 0.8;
+          float lip = hem - q.y;
+          bell += skin * smoothstep(0.035, 0.0, lip) * 0.45;
+
+          // light from above catches on the top left
+          float2 h = (float2(over, q.y / tall) - float2(-0.36, -0.66)) * float2(0.85, 0.53);
+          h = float2(h.x * 0.85 - h.y * 0.53, 0.0) + float2(0.0, (over + 0.36) * 0.60 + (q.y / tall + 0.66) * 1.0);
+          bell += pale * exp(-h.x * h.x * 16.0 - h.y * h.y * 90.0) * 0.30;
+
+          light = mix(light, light * 0.55, inside) + bell * inside * (0.88 + 0.30 * shut);
+          cover = max(cover, inside * (0.35 + 0.30 * edge));
+        }
+        return float4(light, cover);
+      }
+
+      // One far behind, out of focus: just a soft dome with a few trails.
+      float far(float2 q, float beat, float soft) {
+        float shut = squeeze(beat);
+        float2 d = float2(q.x / (1.0 - 0.16 * shut), q.y / (q.y < 0.0 ? 0.82 + 0.12 * shut : 0.30));
+        float r = length(d);
+        float dome = smoothstep(1.0 + soft, 1.0 - soft, r) * (0.35 + 0.65 * smoothstep(0.2, 1.0, r));
+        float down = q.y - 0.1;
+        float trail = 0.0;
+        if (down > 0.0) {
+          float x = q.x - 0.22 * (1.0 - exp(-down * 0.6)) * sin(down * 1.5 - beat * 2.0);
+          float w = 0.82 * (1.0 - 0.12 * down);
+          x = x / max(w, 0.1) + 0.10 * sin(down * 2.6 + x * 5.0 - beat * 3.0);
+          trail = (0.5 + 0.5 * cos(x * 12.0)) * smoothstep(1.0 + soft, 1.0 - soft, abs(x));
+          trail *= exp(-down * (0.9 + 0.5 * sin(x * 7.0 + 1.0))) * smoothstep(0.0, 0.3, down) * 0.55;
+        }
+        return dome + trail + 0.28 * exp(-dot(q, q) * 0.55);
+      }
+
+      half4 main(float2 p) {
+        float2 uv = p / size;
+        float unit = min(size.x, size.y * 0.62);
+        float2 at = (p - float2(size.x * 0.5, 0.0)) / unit;
+        float height = size.y / unit;
+        float reach = size.x / unit * 0.5;
+        float sun = smoothstep(0.0, 1.0, day);
+
+        // the water: the theme's background, made dark where the theme is a light one
+        float bright = dot(base.rgb, half3(0.3, 0.59, 0.11));
+        float3 dark = base.rgb * min(1.0, 0.10 / max(bright, 0.01));
+        float3 sea = mix(deep.rgb, c.rgb, 0.35);
+        float3 top = mix(mix(dark * 0.6, sea, 0.10), mix(dark, sea, 0.40), sun);
+        float3 low = mix(dark * 0.25, mix(dark * 0.45, b.rgb, 0.035), sun);
+        float3 col = mix(top, low, smoothstep(-0.05, 0.95, uv.y + 0.05 * sin(uv.x * 3.0 + time * 0.07)));
+
+        // light falling in from above, only by day
+        if (sun > 0.0 && uv.y < 0.80) {
+          float fan = at.x / (at.y + 0.9) + lean * 0.05;
+          float rays = (0.5 + 0.5 * sin(fan * 13.0 + time * 0.13)) * (0.5 + 0.5 * sin(fan * 29.0 - time * 0.10 + 1.0));
+          rays += 0.5 * (0.5 + 0.5 * sin(fan * 47.0 + time * 0.17)) * (0.5 + 0.5 * sin(fan * 7.0 - time * 0.06));
+          col += sea * rays * 0.20 * sun * smoothstep(0.80, 0.0, uv.y);
+        }
+
+        // the far ones rise slowly, each on its own way
+        for (int i = 0; i < FAR; i++) {
+          float n = float(i);
+          float near = fract(n * 0.755 + 0.18);
+          float r = mix(0.028, 0.085, near * near);
+          float beat = time * mix(0.42, 0.34, near) + n * 0.37;
+          float trip = time * mix(0.005, 0.009, near) + n * 0.618 + 0.12;
+          float lane = fract(n * 0.382 + 0.08 + floor(trip) * 0.27);
+          float2 spot = float2((lane - 0.5) * 1.8 * reach + 0.04 * sin(time * 0.11 + n * 1.9) + lean * 0.03, mix(height + 0.1, -0.3, fract(trip)));
+          float2 q = (at - spot) / r;
+          if (abs(q.x) < 3.5 && q.y > -3.5 && q.y < 4.5) {
+            float3 tint = mod(n, 2.0) < 0.5 ? mix(c.rgb, a.rgb, 0.4) : mix(b.rgb, a.rgb, 0.3);
+            col += tint * far(q, beat, mix(0.34, 0.16, near)) * mix(0.16, 0.30, near) * smoothstep(4.5, 2.5, length(q));
+          }
+        }
+
+        // the big one wanders around the middle, rising a little with every beat
+        float beat = time * 0.30 + extra;
+        float r = 0.235;
+        float f = fract(beat);
+        float lift = 0.035 * (smoothstep(0.05, 0.50, f) - f);
+        float2 home = float2(0.10 * sin(time * 0.083) * min(reach * 2.0, 1.6) + lean * 0.07 + 0.045 * dance * sin(beat * 3.14159 - 0.5), height * 0.455 + 0.06 * sin(time * 0.061 + 1.0) - lift);
+        float2 q = (at - home) / r;
+        float away = length(q - float2(0.0, 0.1));
+        // it lights the water around it
+        float breath = 0.8 + 0.35 * squeeze(beat - 0.06) + 0.45 * charge;
+        col += mix(a.rgb, b.rgb, 0.35) * (0.22 * exp(-away * away * 0.5) + 0.11 * exp(-away * 0.60)) * breath;
+        if (abs(q.x) < 1.9 && q.y > -1.3 && q.y < 4.8) {
+          float tip = 0.13 * sin(time * 0.083 + 1.2) + lean * 0.10 + 0.20 * dance * sin(beat * 3.14159);
+          // the trail bends back to hang straight down
+          float bend = tip * exp(-max(q.y, 0.0) * 0.35);
+          q = float2(q.x * cos(bend) + q.y * sin(bend), q.y * cos(bend) - q.x * sin(bend));
+          float4 j = jelly(q, beat, 1.0 / (unit * r));
+          col = col * (1.0 - j.w) + j.rgb;
+        }
+
+        // specks adrift in three depths, the nearest large and blurred
+        for (int i = 0; i < 3; i++) {
+          float n = float(i);
+          float2 g = (at + float2(lean * 0.03 * (n + 1.0), 0.0)) * (15.0 - 5.0 * n) + float2(0.4 * sin(time * 0.10 + n * 2.0) + n * 7.0, -time * (0.07 + 0.03 * n));
+          float2 cell = floor(g);
+          float pick = rnd(cell.x * 7.0 + mod(cell.y, 512.0) * 131.0 + n * 57.0 + 900.0);
+          if (pick > 0.70) {
+            float2 spot = float2(0.25 + 0.5 * fract(pick * 911.0), 0.25 + 0.5 * fract(pick * 577.0));
+            float twinkle = 0.55 + 0.45 * sin(time * (0.4 + pick * 0.5) + pick * 90.0);
+            float size2 = (0.030 + 0.035 * n) * (0.6 + 0.8 * fract(pick * 333.0));
+            float speck = smoothstep(size2, size2 * (0.2 - 0.1 * n), length(fract(g) - spot));
+            col += mix(mix(sea, a.rgb, 0.5), float3(1.0), 0.35) * speck * twinkle * (0.50 - 0.21 * n);
+          }
+        }
+
+        // bright spots keep their color instead of burning out
+        col = 1.0 - exp(-col * 1.2);
+        col = max(mix(float3(dot(col, float3(0.3, 0.59, 0.11))), col, 1.28), 0.0);
+        // a grain too fine to see, so the dark doesn't show in bands
+        col += (fract(sin(dot(floor(p), float2(12.9898, 78.233))) * 43758.5453) - 0.5) / 160.0;
+        return half4(clamp(col, 0.0, 1.0), 1.0);
+      }
+    """
+  }
+}

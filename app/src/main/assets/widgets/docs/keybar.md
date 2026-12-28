@@ -3,7 +3,7 @@
 Part of the widget docs: README.md, one folder up, comes first, and paths here are from the widgets folder.
 
 While you type in a terminal, on home or in a Linux app's window, a key bar sits over the soft keyboard: esc,
-tab, ctrl, alt, the arrows and the rest a phone keyboard lacks. It's the file `keybar.owl`, a `keybar "…" { }` file, and
+tab, ctrl, alt, shift, the arrows and the rest a phone keyboard lacks. It's the file `keybar.owl`, a `keybar "…" { }` file, and
 it's yours to change: different keys, more rows, a key that types a command. `.stock-keybar.owl` is the bar as this
 launcher ships it, which it keeps that way; it shows while `keybar.owl` is gone or doesn't compile (home's banner says
 so), and comparing the two shows what changed in a newer launcher. The keys only show over a docked keyboard: a
@@ -46,7 +46,7 @@ as `onTap` does, and `repeats: true` keeps an arrow going while it's held. `pres
 `android.modifiers`.
 `pickImages()` (owl 15) is the stock bar's photos key: Android's photo picker, whose photos paste into the window as
 paths an agent attaches. It goes in `onTap`, not `onPress`: the picker would cover the bar before the finger lifts.
-`latch` is how the stock bar's ctrl and alt work: a tap holds one for the next key, from the bar or the keyboard, a
+`latch` is how the stock bar's ctrl, alt and shift work: a tap holds one for the next key, from the bar or the keyboard, a
 long press until it's tapped again, and `android.modifiers` tells the key how to look meanwhile. Closing the keyboard
 lets every latch go. `owl-check keybar.owl` draws the bar at the bottom of a phone's screen.
 

@@ -128,6 +128,12 @@ class TerminalKeyboardTest {
         assertEquals("\u0016", chord(Keys.KEY_LEFTCTRL, 47))
     }
 
+    @Test fun keyBarCopyAndPaste() {
+        assertEquals(TerminalKeyboard.Action.Copy, combo("ctrl+insert"))
+        assertEquals(TerminalKeyboard.Action.Paste, combo("shift+insert"))
+        assertEquals("\u001b[2~", combo("insert"))
+    }
+
     @Test fun releasesSendNothing() {
         assertEquals(null, keys.key(vt, 30, false))
         assertEquals(0, keys.mods)

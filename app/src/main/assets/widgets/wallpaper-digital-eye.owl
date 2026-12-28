@@ -1,0 +1,190 @@
+wallpaper "digital eye" {
+  // One big eye drawn in digits, in white, red and black, inside a falling digital rain with drifting red patches.
+  // It blinks and glances around on its own. By daniil43ru, from their face of the same name in the store:
+  // github.com/SimonSchubert/omarchy-widgets/tree/main/faces/daniil43ru/digital-eye. Keep this credit in copies.
+
+  meta { owl: 32; description: "A big eye made of digits in a digital rain: it blinks and looks around"; version: "1.0.0"; author: "daniil43ru"; license: "MIT" }
+
+  // the glyphs: 0-9 A B E Z S G, rendered from JetBrains Mono ExtraBold (SIL OFL 1.1, JetBrains), white on black, 16 cells of 40x64
+  asset atlas = base64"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"
+
+  source modes = android.modes
+
+  background: #000000
+  fps: modes.saver ? 0 : 20
+
+  let W = screenWidth ?? 412
+  let H = screenHeight ?? 900
+  // where the eye is, as fractions of the screen (the shader uses the same)
+  let EX = 0.5
+  let EY = W > H ? 0.4 : 0.46
+  state t = 0
+  state lookX = 0
+  state lookY = 0
+  state tx = 0
+  state ty = 0
+  state nextWander = 2
+  state blinkAt = -10
+  state nextBlink = 3
+  state dil = 0
+  state wide = 0
+
+  every frame {
+    t = t + dt
+    if t > nextWander {
+      // glance somewhere new, now and then back to you
+      tx = random() < 0.3 ? 0 : (random() - 0.5) * 2
+      ty = random() < 0.3 ? 0 : (random() - 0.5) * 1.6
+      nextWander = t + 1 + random() * 3
+      wide = random() < 0.25 ? 1 : 0
+    }
+    let k = min(1, dt * 10)
+    lookX = lookX + (tx - lookX) * k
+    lookY = lookY + (ty - lookY) * k
+    dil = dil + (wide - dil) * min(1, dt * 4)
+    if t > nextBlink {
+      blinkAt = t
+      nextBlink = t + (random() < 0.2 ? 0.4 : 2.5 + random() * 4)
+    }
+  }
+
+  let open = clamp(abs(t - blinkAt - 0.09) / 0.09, 0, 1)
+
+  Box {
+    fill: true
+
+    Shader {
+      fill: true
+      fallback: #000000
+      uniforms: { font: atlas, look: [lookX, lookY], open: open, dil: dil, redc: #e3122a, eyeAt: [EX, EY] }
+      code: """
+        uniform shader font;
+        uniform float2 look;
+        uniform float open;
+        uniform float dil;
+        uniform half4 redc;
+        uniform float2 eyeAt;
+
+        float h21(float2 c) { return fract(sin(dot(c, float2(127.1, 311.7))) * 43758.5453); }
+        float vnoise(float2 x) {
+          float2 i = floor(x); float2 f = fract(x); f = f * f * (3.0 - 2.0 * f);
+          float a = h21(i); float b = h21(i + float2(1.0, 0.0));
+          float c = h21(i + float2(0.0, 1.0)); float d = h21(i + float2(1.0, 1.0));
+          return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+        }
+        float fbm(float2 x) {
+          float v = 0.0; float a = 0.5;
+          for (int i = 0; i < 4; i++) { v += a * vnoise(x); x = x * 2.03 + 17.0; a *= 0.5; }
+          return v;
+        }
+
+        // one glyph of the atlas in a cell, changing now and then
+        float glyph(float2 cell, float2 lu, float rate) {
+          float k = floor(time * rate * (0.2 + h21(cell + 3.1)) + h21(cell) * 10.0);
+          float gi = floor(h21(cell + k * 1.37) * 16.0);
+          float2 g = (lu - 0.5) * float2(1.12, 1.06) + 0.5;
+          if (g.x < 0.0 || g.x > 1.0 || g.y < 0.0 || g.y > 1.0) { return 0.0; }
+          return font.eval(float2((gi + g.x) / 16.0, g.y)).r;
+        }
+
+        // the eye at q (eye widths from its middle): brightness, how red, how much the eye decides here
+        float3 eye(float2 q) {
+          float x2 = q.x * q.x;
+          float w = max(0.0, 1.0 - x2);
+          float yU = -0.56 * pow(w, 0.75) * open;
+          float yL = 0.40 * pow(w, 1.1) * open;
+          float fold = -0.72 * pow(w, 0.6) - 0.06;
+          float near = 1.0 - smoothstep(0.95, 1.35, length(q * float2(0.85, 1.3)));
+          float b; float red = 0.0;
+          if (x2 < 1.0 && q.y > yU && q.y < yL) {
+            // the white, shaded under the upper lid and toward the corners
+            b = 0.98 * (0.45 + 0.55 * smoothstep(yU, yU + 0.22, q.y)) * (1.0 - 0.55 * x2 * x2);
+            float2 c = float2(look.x * 0.42, look.y * 0.12 + 0.02);
+            float r = length(q - c);
+            float ri = 0.36;
+            float rp = 0.13 + 0.06 * dil;
+            if (r < ri) {
+              float ang = atan(q.y - c.y, q.x - c.x);
+              float streak = 0.55 + 0.45 * sin(ang * 23.0 + 2.0 * sin(ang * 7.0));
+              float ring = smoothstep(ri, ri * 0.78, r);
+              b = (0.3 + 0.6 * streak) * mix(0.35, 1.0, ring) * (0.55 + 0.45 * smoothstep(yU, yU + 0.2, q.y));
+              red = 1.0;
+              if (r < rp) { b = 0.03; red = 0.0; }
+            }
+            if (length((q - c - float2(0.11, -0.12)) * float2(1.0, 0.8)) < 0.095) { b = 1.0; red = 0.0; }
+            // the rim of the eye: lash line on top, a thinner one below
+            b *= smoothstep(yU, yU + 0.05, q.y) * smoothstep(yL, yL - 0.03, q.y);
+          } else if (q.y <= yU && x2 < 1.2) {
+            // upper lid, the fold and the skin up to the brow
+            float lid = smoothstep(yU - 0.02, yU - 0.06, q.y);
+            float crease = 1.0 - 0.8 * exp(-pow((q.y - fold) / 0.035, 2.0));
+            b = (0.09 + 0.25 * lid * smoothstep(fold - 0.3, fold, q.y) + 0.12 * exp(-pow((q.y - fold + 0.12) / 0.08, 2.0)) * w) * crease;
+            // upper lashes: strands from the lid's edge, longest in the middle, curling outward toward the corners
+            float du = yU - q.y;
+            float lenU = 0.30 * sqrt(w) + 0.03;
+            if (du < lenU && x2 < 0.92) {
+              float s = q.x + q.x * 1.6 * du + sign(q.x) * 2.5 * du * du;
+              if (fract(s * 13.0) < 0.5) { b = max(b, 1.0 - 0.6 * du / lenU); }
+            }
+          } else {
+            // the lower lid, a bright edge, then shadow
+            float edgeL = exp(-pow((q.y - yL - 0.06) / 0.04, 2.0));
+            b = 0.08 + 0.3 * edgeL * w + 0.05 * smoothstep(0.9, 0.3, abs(q.y - 0.55));
+            // lower lashes, short and sparse
+            float dl = q.y - yL;
+            float lenL = 0.12 * sqrt(w);
+            if (dl > 0.015 && dl < lenL + 0.015 && x2 < 0.8) {
+              float s2 = q.x + q.x * 1.2 * dl;
+              if (fract(s2 * 16.0) < 0.4) { b = max(b, 0.7 * (1.0 - 0.5 * dl / (lenL + 0.015))); }
+            }
+          }
+          return float3(b, red, near);
+        }
+
+        half4 main(float2 p) {
+          float2 E = eyeAt * size;
+          float EW = min(size.x, size.y) * 0.47;
+          float n = fbm(p / size.x * 2.4 + float2(0.0, -time * 0.04));
+          float redbg = smoothstep(0.56, 0.66, n);
+
+          // the fine grid of small digits, the eye drawn in it
+          float cw = min(size.x, size.y) / 66.0; float2 cs = float2(cw, cw * 1.45);
+          float2 cell = floor(p / cs);
+          float2 lu = fract(p / cs);
+          float2 cc = (cell + 0.5) * cs;
+          float3 e = eye((cc - E) / EW);
+          float colh = h21(float2(cell.x, 7.0));
+          float rows = size.y / cs.y;
+          float head = fract(time * (0.04 + 0.07 * colh) + colh * 3.0) * (rows + 40.0) - 20.0;
+          float dy = head - cell.y;
+          float trail = dy >= 0.0 ? exp(-dy / (5.0 + 12.0 * colh)) : 0.0;
+          float bg = 0.06 + 0.6 * trail + 0.1 * h21(cell + 9.0);
+          float b = mix(bg, e.x, e.z);
+          float r = mix(redbg, e.y, e.z);
+          float g1 = glyph(cell, lu, 0.7);
+          float3 col = mix(float3(0.9), redc.rgb, r) * b * g1;
+          col += mix(float3(0.9), redc.rgb, r) * e.z * smoothstep(0.45, 1.0, b) * 0.22;
+
+          // big digits behind, away from the eye
+          float2 cs2 = cs * 3.0;
+          float2 cell2 = floor(p / cs2);
+          float2 lu2 = fract(p / cs2);
+          float c2h = h21(float2(cell2.x, 3.0));
+          float rows2 = size.y / cs2.y;
+          float head2 = fract(time * (0.05 + 0.06 * c2h) + c2h * 5.0) * (rows2 + 16.0) - 8.0;
+          float d2 = head2 - cell2.y;
+          float tr2 = d2 >= 0.0 ? exp(-d2 / (3.0 + 5.0 * c2h)) : 0.0;
+          float far = 1.0 - e.z;
+          float b2 = (0.08 + 0.55 * tr2) * far * step(0.35, h21(cell2 + 1.7));
+          float r2 = smoothstep(0.54, 0.64, fbm(cell2 * cs2 / size.x * 2.4 + float2(0.0, -time * 0.04)));
+          float g2 = glyph(cell2 + 100.0, lu2, 0.4);
+          float3 col2 = mix(float3(0.75), redc.rgb, r2) * b2 * g2;
+
+          // a glow of the head of each fine column
+          col += mix(float3(1.0), redc.rgb, r) * far * smoothstep(0.85, 1.0, trail) * 0.35 * g1;
+          return half4(max(col, col2 * (1.0 - 0.7 * g1)), 1.0);
+        }
+      """
+    }
+  }
+}

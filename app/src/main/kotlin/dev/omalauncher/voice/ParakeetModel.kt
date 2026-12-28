@@ -5,7 +5,7 @@ import dev.omalauncher.voice.ModelFiles.Part
 import java.util.Locale
 
 internal object ParakeetModel {
-    private const val HF = "https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/resolve/main"
+    private const val HF = "https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/resolve/ed5d745623472f97cfc2e6c2916ee248798fc5a8"
     const val MODEL = "parakeet-tdt-0.6b-v3-int8"
     const val VAD = "silero_vad.onnx"
 

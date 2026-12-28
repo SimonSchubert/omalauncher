@@ -10,7 +10,7 @@ private const val DEPENDENCIES =
     "Declare every package the file's commands need in requires { pacman: [...] } and install them with pacman -S --needed."
 
 private const val CHECK =
-    "After saving, run owl-check <file>: it prints the errors and the path of a PNG with live data (a widget's tile and its screen, if it has one; an app's view); look at it to check the layout."
+    "After saving, run owl-check <file>: it prints the errors and the path of a PNG with live data (a widget's tile and its screen, if it has one; an app's view; a wallpaper at two moments); look at it to check the layout."
 
 private fun agentCommand(
     agentBin: String,
@@ -33,6 +33,10 @@ private fun OwlKind.what() =
         OwlKind.Strip ->
             "the app strip (strip \"name\" { }: the strip of recent apps above the prompt bar on my home screen, as docs/strip.md " +
                 "says). The launcher shows ${WidgetEngine.STRIP}, so change that file rather than making a new one"
+        OwlKind.Wallpaper ->
+            "an animated wallpaper (wallpaper \"name\" { }: it fills the screen behind Android's lock screen or my home screen and can't be touched, " +
+                "as docs/wallpapers.md says). Once it works, ask me whether it's for home, the lock screen or both, and pick it by setting " +
+                "wallpaper (home) or lock-wallpaper (the lock screen) to its file name in ~/${StyleStore.GUEST_DIR}/${StyleStore.FILE}. If owl-check says Android doesn't show it there yet, tell me where to turn it on"
     }
 
 fun newOwlCommand(
@@ -73,6 +77,7 @@ private fun OwlKind.noun() =
         OwlKind.Panel -> "panel"
         OwlKind.Keybar -> "terminal key bar"
         OwlKind.Strip -> "app strip"
+        OwlKind.Wallpaper -> "animated wallpaper"
     }
 
 fun editByVoicePrompt(spec: WidgetSpec): String {
@@ -102,6 +107,7 @@ fun publishWidgetCommand(
             OwlKind.Panel -> "panel" to "the panel as panels/<my GitHub username in lowercase>/<a short name>/panel.owl, with the screen picture owl-check points to next to it as preview.png"
             OwlKind.Keybar -> "terminal key bar" to "the keys as keybars/<my GitHub username in lowercase>/<a short name>/keybar.owl, with the screen picture owl-check points to next to it as preview.png"
             OwlKind.Strip -> "app strip" to "the strip as strips/<my GitHub username in lowercase>/<a short name>/strip.owl, with the screen picture owl-check points to next to it as preview.png"
+            OwlKind.Wallpaper -> "animated wallpaper" to "the wallpaper as wallpapers/<my GitHub username in lowercase>/<a short name>/wallpaper.owl, with the screen picture owl-check points to next to it as preview.png"
         }
     val prompt =
         "Publish my $what $file to the store at https://github.com/${Market.REPO}. " +

@@ -13,6 +13,8 @@ interface Host {
     /** Seconds since the widget started animating; only drawing code should read this. */
     fun time(): Double
 
+    fun handle(statements: () -> Unit) = statements()
+
     fun tile(name: String): Value = Null
 
     fun act(
@@ -31,6 +33,11 @@ interface Host {
     ) {}
 
     fun pasteInto(slot: Int) {}
+
+    fun pickImagesInto(
+        slot: Int,
+        many: Boolean,
+    ) {}
 
     fun post(
         url: String,
@@ -51,28 +58,42 @@ interface Host {
     fun report(message: String) {}
 }
 
+interface TurnLimit {
+    fun enter()
+
+    fun leave()
+}
+
 class Budget(
     private val limit: Int = 200_000,
     /** Each match gives up after half a second, but a map of them held the main thread past Android's five-second ANR. */
     private val regexNanos: Long = 1_000_000_000L,
+    private val turn: TurnLimit? = null,
 ) {
     private var steps = 0
-    private var depth = 0
+    private val depthOnThread = ThreadLocal.withInitial { IntArray(1) }
     private var regexLeft = 0L
 
-    private fun start() {
-        if (depth++ == 0) {
+    private fun start(): IntArray {
+        val depth = depthOnThread.get()
+        if (depth[0] == 0) turn?.enter()
+        if (depth[0]++ == 0) {
             steps = 0
             regexLeft = regexNanos
         }
+        return depth
+    }
+
+    private fun end(depth: IntArray) {
+        if (--depth[0] == 0) turn?.leave()
     }
 
     fun <T> run(block: () -> T): T {
-        start()
+        val depth = start()
         try {
             return block()
         } finally {
-            depth--
+            end(depth)
         }
     }
 
@@ -80,18 +101,18 @@ class Budget(
         ev: Ev,
         env: Env,
     ): Value {
-        start()
+        val depth = start()
         try {
             return ev(env)
         } finally {
-            depth--
+            end(depth)
         }
     }
 
-    fun regexLeft(): Long = if (depth == 0) Long.MAX_VALUE else regexLeft
+    fun regexLeft(): Long = if (depthOnThread.get()[0] == 0) Long.MAX_VALUE else regexLeft
 
     fun regexSpent(nanos: Long) {
-        if (depth > 0) regexLeft -= nanos
+        if (depthOnThread.get()[0] > 0) regexLeft -= nanos
     }
 
     fun tick(n: Int = 1) {
@@ -322,6 +343,7 @@ class Program(
     val enter: Ev? = null,
     val opacity: Ev? = null,
     val keyboard: Boolean = true,
+    val bar: Ev? = null,
     val onTap: Action? = null,
     val triggers: List<Trigger>,
     val commands: List<String>,

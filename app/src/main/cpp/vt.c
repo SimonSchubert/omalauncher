@@ -6,6 +6,7 @@
 #include <ghostty/vt.h>
 
 #define FN(name) Java_dev_omalauncher_terminal_VtNative_##name
+#define WRITE_SLICE (16 * 1024)
 
 typedef struct {
     pthread_mutex_t lock;
@@ -170,8 +171,15 @@ JNIEXPORT jint JNICALL FN(write)(JNIEnv *env, jclass cls, jlong h, jbyteArray jb
     Vt *v = vt(h);
     jbyte *buf = (*env)->GetByteArrayElements(env, jbuf, NULL);
     if (!buf) return 0;
+    size_t total = len > 0 ? (size_t)len : 0;
+    for (size_t done = 0; done < total;) {
+        size_t n = total - done < WRITE_SLICE ? total - done : WRITE_SLICE;
+        pthread_mutex_lock(&v->lock);
+        ghostty_terminal_vt_write(v->term, (const uint8_t *)buf + done, n);
+        pthread_mutex_unlock(&v->lock);
+        done += n;
+    }
     pthread_mutex_lock(&v->lock);
-    ghostty_terminal_vt_write(v->term, (const uint8_t *)buf, (size_t)len);
     jint left = (v->reply_len ? 1 : 0) | (v->bells || v->clipboard || v->notify_title || v->notify_body ? 2 : 0);
     pthread_mutex_unlock(&v->lock);
     (*env)->ReleaseByteArrayElements(env, jbuf, buf, JNI_ABORT);

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Reproduce the OpenGL bundle: Mesa 26.2.4 plus
+# Reproduce the OpenGL bundle: Mesa 26.2.8 plus
 # 0001-egl-wayland-keep-zink-on-shm.patch and
 # 0002-zink-acquire-swapchain-resolve-before-use.patch, built for aarch64 under qemu-user.
 #
@@ -17,8 +17,8 @@ ROOT="$CACHE/root"
 PATCH="$(cd "$(dirname "$0")" && pwd)/0001-egl-wayland-keep-zink-on-shm.patch"
 PATCH_ZINK="$(cd "$(dirname "$0")" && pwd)/0002-zink-acquire-swapchain-resolve-before-use.patch"
 
-MESA_URL="https://gitlab.freedesktop.org/mesa/mesa/-/archive/mesa-26.2.4/mesa-mesa-26.2.4.tar.gz"
-MESA_SHA256="89d4c3bf09fac8968f4198d00a6328e5e0df02f18d4b17b8eedc6b1a5773ae6b"
+MESA_URL="https://gitlab.freedesktop.org/mesa/mesa/-/archive/mesa-26.2.8/mesa-mesa-26.2.8.tar.gz"
+MESA_SHA256="46ad893050f265945214ecc92d996c8ee2c48e1c5f197d25ca8c1209721eb528"
 UBUNTU_URL="https://cdimage.ubuntu.com/ubuntu-base/releases/24.04/release/ubuntu-base-24.04.5-base-arm64.tar.gz"
 UBUNTU_SHA256="a91d5a93010193712d346d761372b7c9db6dfcf093893161c64ca107f05914f2"
 WAYLAND_URL="https://gitlab.freedesktop.org/wayland/wayland/-/archive/1.24.0/wayland-1.24.0.tar.gz"
@@ -41,12 +41,12 @@ fetch() {
 
 if [ -z "${MESA_SRC:-}" ]; then
   fetch "$MESA_URL" "$CACHE/mesa-src.tar.gz" "$MESA_SHA256"
-  if [ ! -f "$CACHE/mesa-src/mesa-mesa-26.2.4/meson.build" ]; then
+  if [ ! -f "$CACHE/mesa-src/mesa-mesa-26.2.8/meson.build" ]; then
     rm -rf "$CACHE/mesa-src"
     mkdir -p "$CACHE/mesa-src"
     tar -C "$CACHE/mesa-src" -xzf "$CACHE/mesa-src.tar.gz"
   fi
-  MESA_SRC="$CACHE/mesa-src/mesa-mesa-26.2.4"
+  MESA_SRC="$CACHE/mesa-src/mesa-mesa-26.2.8"
 fi
 if [ ! -f "$MESA_SRC/meson.build" ]; then
   echo "mesa source missing at $MESA_SRC" >&2

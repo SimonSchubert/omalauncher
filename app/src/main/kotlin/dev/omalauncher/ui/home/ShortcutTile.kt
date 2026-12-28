@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.foundation.background
@@ -27,6 +28,7 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.min
@@ -35,12 +37,13 @@ import androidx.compose.ui.res.stringResource
 import dev.omalauncher.R
 import dev.omalauncher.apps.spokenLabel
 import dev.omalauncher.widgets.Shortcut
-import dev.omalauncher.ui.LauncherStyle
+import dev.omalauncher.theme.LauncherStyle
 import dev.omalauncher.ui.Mono
-import dev.omalauncher.ui.Palette
+import dev.omalauncher.theme.Palette
 import dev.omalauncher.ui.TextSize
 import dev.omalauncher.ui.frame
 import dev.omalauncher.ui.tile
+import dev.omalauncher.apps.initials
 
 @Composable
 fun ShortcutTile(
@@ -63,7 +66,7 @@ fun ShortcutTile(
             .alpha(if (paused) PausedAlpha else 1f)
             .tileFrame(focused)
             .pointerInput(shortcut.key) { detectTapGestures(onTap = { onTap() }) }
-            .padding(4.dp),
+            .padding(TilePad),
     ) {
         val showLabel = showsLabel()
         val iconSize = tileIconSize(showLabel)
@@ -110,7 +113,23 @@ internal fun Modifier.notificationDot(show: Boolean): Modifier {
     }
 }
 
-internal fun BoxWithConstraintsScope.showsLabel() = maxHeight > 64.dp
+internal val TilePad = 4.dp
+
+internal val LocalTileRow = staticCompositionLocalOf<Dp?> { null }
+
+internal fun tileRow(
+    cellH: Float,
+    gap: Int,
+    density: Density,
+) = with(density) { (cellH - gap).toDp() } - TilePad * 2
+
+@Composable
+internal fun BoxWithConstraintsScope.showsLabel() = showsLabel(maxHeight, LocalTileRow.current)
+
+internal fun showsLabel(
+    height: Dp,
+    row: Dp?,
+) = (if (row != null && height <= row * 1.5f) row else height) > 64.dp
 
 internal fun BoxWithConstraintsScope.tileIconSize(
     label: Boolean,
@@ -149,13 +168,3 @@ internal fun IconBadge(
     content: @Composable BoxScope.() -> Unit,
 ) = Box(Modifier.size(size).clip(LauncherStyle.shape(size / 2)).background(fill), contentAlignment = Alignment.Center, content = content)
 
-private val NON_ALNUM = Regex("[^A-Za-z0-9]+")
-
-internal fun initials(name: String): String {
-    val words = name.split(NON_ALNUM).filter { it.isNotEmpty() }
-    return when {
-        words.size >= 2 -> "${words[0][0]}${words[1][0]}".uppercase()
-        words.isNotEmpty() -> words[0].take(2).replaceFirstChar(Char::uppercase)
-        else -> "?"
-    }
-}

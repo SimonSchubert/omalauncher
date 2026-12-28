@@ -65,8 +65,9 @@ face "morning" {
   screen, both halves, so `tileWidth` can be more than `tileHeight`. Lay it out for that too: the examples
   take `let wide = (tileWidth ?? 0) > (tileHeight ?? 1)` and put two columns side by side when it is. The
   same goes for a tablet and for landscape.
-- **On the phone.** Long presses are the face's own (`onLongPress`); one that no node takes opens the home
-  menu, as on empty space between tiles. Faces are edited, shared, moved and removed in settings › pages, which lists home's pages left to right, faces and pages of tiles: drag one by its handle to move it. Swiping up opens the app drawer and sideways turns the page, so
+- **On the phone.** Long presses are the face's own (`onLongPress`); one that neither the node under the finger nor
+  one around it takes opens the home menu, as on empty space between tiles. A node is only as big as what's in it: for
+  a long press anywhere, put `onLongPress` on one with `fill: true`. Faces are edited, shared, moved and removed in settings › pages, which lists home's pages left to right, faces and pages of tiles: drag one by its handle to move it. Swiping up opens the app drawer and sideways turns the page, so
   a `scroll: true` Column scrolls up and down, and a face has nothing to swipe sideways.
 
 owl-check's preview of a face is the face at the phone's size, as home last laid it out. `examples/00-start.owl`

@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -32,6 +31,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.foundation.focusGroup
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.pluralStringResource
@@ -45,6 +45,7 @@ import dev.omalauncher.Runtime
 import dev.omalauncher.linux.GuestEntry
 import dev.omalauncher.linux.shellQuote
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -53,9 +54,9 @@ import dev.omalauncher.ui.ConfirmDialog
 import dev.omalauncher.ui.Icons
 import dev.omalauncher.ui.ImageViewer
 import dev.omalauncher.ui.Mono
-import dev.omalauncher.ui.Palette
+import dev.omalauncher.theme.Palette
 import dev.omalauncher.ui.PanelFrame
-import dev.omalauncher.ui.PanelGap
+import dev.omalauncher.ui.panelInsets
 import dev.omalauncher.ui.PanelIcon
 import dev.omalauncher.ui.PanelSearchField
 import dev.omalauncher.ui.PanelTitle
@@ -65,6 +66,7 @@ import dev.omalauncher.ui.holdsKeys
 import dev.omalauncher.ui.passesKeys
 import dev.omalauncher.ui.settings.rememberAddPhoneFolder
 import dev.omalauncher.ui.takesPassedKeys
+import dev.omalauncher.storage.mimeOf
 
 @Composable
 fun FilesScreen(
@@ -92,12 +94,14 @@ fun FilesScreen(
     var viewing by remember { mutableStateOf<File?>(null) }
     var dialog by remember { mutableStateOf<FileDialog?>(null) }
     var menuOpen by remember { mutableStateOf(false) }
+    var opening by remember { mutableStateOf<Job?>(null) }
+    val dates = remember(context, LocalConfiguration.current) { FileDates(context) }
     val atPhoneFolders = path == FilesFs.PHONE + "/"
 
     val entries by produceState<List<GuestEntry>?>(null, path, showHidden, reload, runtime.phoneFolders.changes) {
         value = withContext(Dispatchers.IO) { runCatching { fs.list(path, showHidden) }.getOrDefault(emptyList()) }
     }
-    val shown = entries?.filter { e -> query.isNullOrBlank() || query!!.lowercase() in e.name.lowercase() }
+    val shown = remember(entries, query) { entries?.filter { e -> query.isNullOrBlank() || query!!.lowercase() in e.name.lowercase() } }
     val listState = rememberLazyListState()
     LaunchedEffect(path) { listState.scrollToItem(0) }
     var landing by remember { mutableStateOf<String?>(null) }
@@ -130,11 +134,33 @@ fun FilesScreen(
         selected.clear()
     }
 
+    var naming by remember { mutableStateOf(false) }
+
     fun operate(block: () -> Unit) {
         scope.launch {
             val error = withContext(Dispatchers.IO) { runCatching(block).exceptionOrNull() }
             if (error != null) toast(error.message ?: resources.getString(R.string.files_failed))
             selected.clear()
+            reload++
+        }
+    }
+
+    fun <T> nameIt(
+        block: () -> T,
+        done: (T) -> Unit = {},
+    ) {
+        if (naming) return
+        naming = true
+        val asked = dialog
+        scope.launch {
+            val result = withContext(Dispatchers.IO) { runCatching(block) }
+            naming = false
+            result.onFailure { toast(it.message ?: resources.getString(R.string.files_failed)) }
+            result.onSuccess {
+                if (dialog === asked) dialog = null
+                selected.clear()
+                done(it)
+            }
             reload++
         }
     }
@@ -168,31 +194,35 @@ fun FilesScreen(
     fun edit(entry: GuestEntry) = runtime.edit(entry.path)
 
     /** Null for a link out of Linux, like one into /proc, which Linux sees and Files doesn't. */
-    fun hostFile(entry: GuestEntry): File? =
+    suspend fun hostFile(entry: GuestEntry): File? =
         try {
-            fs.host(entry.path).also { if (!it.exists()) throw IOException(resources.getString(R.string.files_leads_to_nothing)) }
+            withContext(Dispatchers.IO) { fs.host(entry.path).also { if (!it.exists()) throw IOException(resources.getString(R.string.files_leads_to_nothing)) } }
         } catch (e: IOException) {
             toast(resources.getString(R.string.files_cant_open, entry.name, e.message))
             null
         }
 
     fun handOver(entry: GuestEntry, share: Boolean) {
-        if (!fs.isPhone(entry.path)) return hostFile(entry)?.let { openWithAndroid(it, share) } ?: Unit
         scope.launch {
+            if (!fs.isPhone(entry.path)) return@launch hostFile(entry)?.let { openWithAndroid(it, share) } ?: Unit
             val uri = withContext(Dispatchers.IO) { runCatching { fs.uri(entry.path) }.getOrNull() }
             if (uri == null) toast(resources.getString(R.string.files_cant_hand_over, entry.name)) else openUri(uri, entry.name, share)
         }
     }
 
     fun open(entry: GuestEntry) {
-        if (entry.isDir) return navigate(fs.resolve(entry.path))
-        if (fs.isPhone(entry.path)) return handOver(entry, share = false)
-        val file = hostFile(entry) ?: return
-        when {
-            isImage(entry.name) -> viewing = file
-            isText(entry.name, file) -> edit(entry)
-            else -> openWithAndroid(file)
-        }
+        if (fs.isPhone(entry.path)) return if (entry.isDir) navigate(fs.resolve(entry.path)) else handOver(entry, share = false)
+        if (opening?.isActive == true) return
+        opening =
+            scope.launch {
+                if (entry.isDir) return@launch navigate(withContext(Dispatchers.IO) { fs.resolve(entry.path) })
+                val file = hostFile(entry) ?: return@launch
+                when {
+                    isImage(entry.name) -> viewing = file
+                    withContext(Dispatchers.IO) { isText(entry.name, file) } -> edit(entry)
+                    else -> openWithAndroid(file)
+                }
+            }
     }
 
     BackHandler {
@@ -209,7 +239,7 @@ fun FilesScreen(
         }
     }
 
-    Box(Modifier.fillMaxSize().background(Palette.background).safeDrawingPadding().padding(PanelGap)) {
+    Box(Modifier.fillMaxSize().background(Palette.background).panelInsets()) {
         val q = query
         val close = remember { FocusRequester() }
         PanelFrame(
@@ -285,6 +315,7 @@ fun FilesScreen(
                                 FileRow(
                                     modifier = (if (i == landAt) Modifier.focusRequester(land).takesPassedKeys() else Modifier).passesKeys(land, rows),
                                     entry = entry,
+                                    dates = dates,
                                     selected = entry.path in selected,
                                     onClick = {
                                         if (selected.isEmpty()) {
@@ -353,23 +384,15 @@ fun FilesScreen(
         null -> {}
         FileDialog.NewFile ->
             TextDialog(stringResource(R.string.files_new_file), "", stringResource(R.string.files_create), onDismiss = { dialog = null }) { name ->
-                dialog = null
-                scope.launch {
-                    val created = withContext(Dispatchers.IO) { runCatching { fs.createFile(path, name) } }
-                    created.exceptionOrNull()?.let { toast(it.message ?: resources.getString(R.string.files_failed)) }
-                    reload++
-                    created.getOrNull()?.takeIf { !fs.isPhone(it) }?.let { runtime.edit(it) }
-                }
+                nameIt({ fs.createFile(path, name) }) { made -> if (!fs.isPhone(made)) runtime.edit(made) }
             }
         FileDialog.NewFolder ->
             TextDialog(stringResource(R.string.files_new_folder), "", stringResource(R.string.files_create), onDismiss = { dialog = null }) { name ->
-                dialog = null
-                operate { fs.mkdir(path, name) }
+                nameIt({ fs.mkdir(path, name) })
             }
         is FileDialog.Rename ->
             TextDialog(stringResource(R.string.files_rename), d.entry.name, stringResource(R.string.files_rename), onDismiss = { dialog = null }) { name ->
-                dialog = null
-                operate { fs.rename(d.entry.path, name) }
+                nameIt({ fs.rename(d.entry.path, name) })
             }
         is FileDialog.Delete -> {
             val title =

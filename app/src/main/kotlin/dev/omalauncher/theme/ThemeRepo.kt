@@ -2,7 +2,7 @@ package dev.omalauncher.theme
 
 /**
  * A theme's git repo, as omarchy-theme-install takes it. We have no git, so
- * we fetch GitHub's tarball of it instead; every theme on omarchy.org/themes
+ * we fetch GitHub's tarball of it instead; every theme on themes.omarchy.org
  * is on GitHub.
  */
 class ThemeRepo private constructor(
