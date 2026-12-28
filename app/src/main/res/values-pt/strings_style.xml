@@ -52,8 +52,8 @@
     <string name="style_preview">prévia</string>
     <string name="style_preview_app">app</string>
     <string name="style_reset">redefinir</string>
-    <string name="style_differ_step">diferem em style.toml; um passo iguala todos</string>
-    <string name="style_differ">diferem</string>
+    <string name="style_differ_step">os valores são diferentes em style.toml; ao mudar aqui, todos ficam iguais</string>
+    <string name="style_differ">valores diferentes</string>
     <string name="style_custom">personalizado: %1$s, de style.toml</string>
     <string name="style_more_settings">mais configurações, como cores de borda e de barra: %1$s</string>
 
@@ -85,7 +85,7 @@
     <string name="style_update">atualizar</string>
     <string name="style_remove">remover</string>
     <string name="style_remove_theme_title">remover %1$s?</string>
-    <string name="style_remove_theme_builtin">Suas alterações nele somem; a versão do Omarchy fica.</string>
+    <string name="style_remove_theme_builtin">Suas alterações nele são perdidas; a versão do Omarchy continua.</string>
     <string name="style_remove_deleted">Ele é excluído do telefone e do Linux.</string>
     <string name="style_themes_downloading">Os outros temas do Omarchy estão sendo baixados de github.com/omacom/omarchy (~70 MB).</string>
     <string name="style_themes_not_installed">Os temas do Omarchy ainda não estão instalados. Eles são baixados de github.com/omacom/omarchy (~70 MB).</string>
@@ -98,9 +98,9 @@
     <string name="style_wallpaper_use">usar como papel de parede do android + cores do sistema</string>
     <string name="style_remove_background_title">remover o fundo?</string>
 
-    <string name="style_terminal_hint">terminais abertos a partir de agora · mais com o pacman, como ttf-cascadia-code</string>
+    <string name="style_terminal_hint">terminais abertos a partir de agora · instale mais com o pacman, como ttf-cascadia-code</string>
     <string name="style_keyboard_suggestions">sugestões do teclado</string>
-    <string name="style_keyboard_suggestions_hint">sugestões, digitação por deslizar e ditado; o texto chega ao terminal palavra por palavra · a partir da próxima vez que o teclado abrir</string>
+    <string name="style_keyboard_suggestions_hint">sugestões, digitação por deslizamento e ditado; o texto chega ao terminal palavra por palavra · a partir da próxima vez que o teclado abrir</string>
     <string name="style_keyboard_button">botão do teclado</string>
     <string name="style_keyboard_button_hint">o ⌨ no canto dos terminais e apps Linux · sem ele, toque na linha do cursor para abrir o teclado</string>
     <string name="style_terminal_opens_in">abre no</string>
@@ -112,7 +112,7 @@
     </plurals>
 
     <string name="pages_title">páginas</string>
-    <string name="pages_intro">As páginas do início, da esquerda para a direita. Arraste uma por ≡ para movê-la, ou pelo teclado pegue o ≡ com Enter e mova com as setas. O início abre na primeira com widgets ou apps; os widgets de tela cheia antes dela ficam à sua esquerda.</string>
+    <string name="pages_intro">As páginas do início, da esquerda para a direita. Arraste uma por ≡ para movê-la ou, com o teclado, pegue o ≡ com Enter e mova com as setas. O início abre na primeira com widgets ou apps; os widgets de tela cheia que vêm antes ficam à esquerda dela.</string>
     <string name="pages_loading">carregando…</string>
     <string name="pages_remove_named">remover %1$s?</string>
     <string name="pages_remove_page">remover esta página?</string>
@@ -143,14 +143,14 @@
     <string name="gestures_lock_on">o bloqueio de tela está ativado</string>
     <string name="gestures_lock_off">o bloqueio de tela está desativado</string>
     <string name="gestures_lock_why">o android só deixa um launcher bloquear a tela por um serviço de acessibilidade. o do omalauncher também deixa os agentes no linux usarem a tela. ative-o na lista que abrir</string>
-    <string name="gestures_hint">os painéis são arquivos owl, a gaveta entre eles: edite-os como widgets, ou crie um com seu agente pelo menu do início. sem nada em deslizar para cima, tocar na barra ainda abre a gaveta</string>
+    <string name="gestures_hint">os painéis são arquivos owl, inclusive a gaveta de apps: edite-os como widgets, ou crie um com seu agente pelo menu do início. mesmo com \"nada\" em deslizar para cima, tocar na barra abre a gaveta</string>
     <string name="gestures_stock_drawer">a gaveta original</string>
-    <string name="gestures_drawer_shows">gaveta de apps: %1$s</string>
+    <string name="gestures_drawer_shows">a gaveta de apps mostra: %1$s</string>
     <string name="gestures_swipe_down_nothing">deslizar para baixo não abre nada</string>
     <string name="gestures_double_tap_nothing">o toque duplo não faz nada</string>
-    <string name="gestures_until_fixed">%1$s até ser corrigido: %2$s</string>
-    <string name="gestures_keybar_until_fixed">a barra de teclas do terminal é a original até ser corrigida: %1$s</string>
-    <string name="gestures_strip_until_fixed">a barra de apps é a original até ser corrigida: %1$s</string>
+    <string name="gestures_until_fixed">%1$s, até o erro ser corrigido: %2$s</string>
+    <string name="gestures_keybar_until_fixed">a barra de teclas do terminal é a original até o erro ser corrigido: %1$s</string>
+    <string name="gestures_strip_until_fixed">a barra de apps é a original até o erro ser corrigido: %1$s</string>
 
     <string name="style_parallax">paralaxe do fundo</string>
     <string name="gestures_store">mais painéis na loja</string>
