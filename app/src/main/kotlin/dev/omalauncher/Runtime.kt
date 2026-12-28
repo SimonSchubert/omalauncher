@@ -337,7 +337,7 @@ class Runtime(
     fun start() {
         if (started) return
         started = true
-        if (ScreenAgent.declared(context) && !ScreenAgent.enabled(context)) screenApps.forget()
+        if (ScreenAgent.declared(context)) screenApps.forgetUnless(ScreenAgent.enabled(context))
         scope.launch {
             withContext(Dispatchers.IO) {
                 launcherFiles.sync()
