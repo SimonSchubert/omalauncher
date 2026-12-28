@@ -29,6 +29,7 @@ class PhoneCommands(
     private val context: Context,
     private val proot: Proot,
     private val location: PhoneLocation,
+    private val visible: () -> Boolean,
     private val calendar: PhoneCalendar,
     private val folders: PhoneFolders,
     private val screen: () -> ScreenCommands,
@@ -49,18 +50,22 @@ class PhoneCommands(
         )
 
     private suspend fun location(): PhoneAnswer {
+        if (!visible()) return PhoneAnswer.Denied(NOT_IN_FRONT.format("location"))
         location.recheck()
         val v = location.updates().settle(LOCATION_MS) { !it.flag("granted") || it.flag("available") }
+        if (!visible()) return PhoneAnswer.Denied(NOT_IN_FRONT.format("location"))
         return when {
             v == null || !v.flag("granted") -> PhoneAnswer.Denied(NOT_ALLOWED.format("location"))
-            !v.flag("available") -> PhoneAnswer.Error("no location yet; is location on, and the launcher in front?")
+            !v.flag("available") -> PhoneAnswer.Error("no location yet; is location on?")
             else -> PhoneAnswer.Ok(v.without("granted", "available"))
         }
     }
 
     private suspend fun calendar(days: String?): PhoneAnswer {
         val n = if (days.isNullOrEmpty()) DAYS else days.toIntOrNull()?.takeIf { it in 1..MAX_DAYS } ?: return PhoneAnswer.Usage("days: 1 to $MAX_DAYS")
+        if (!visible()) return PhoneAnswer.Denied(NOT_IN_FRONT.format("calendar"))
         val events = calendar.read(n, MAX_EVENTS) ?: return PhoneAnswer.Denied(NOT_ALLOWED.format("calendar"))
+        if (!visible()) return PhoneAnswer.Denied(NOT_IN_FRONT.format("calendar"))
         return PhoneAnswer.Ok(Lst(events))
     }
 
@@ -183,6 +188,7 @@ class PhoneCommands(
 
     private companion object {
         const val NO_NOTIFICATIONS = "the launcher may not post notifications; turn them on in its settings (permissions), or the \"agents and scripts\" ones in Android's"
+        const val NOT_IN_FRONT = "no background %s: the launcher isn't on screen; bring it, or a terminal in it, to the front and ask again, or ask through the voice bubble"
         const val LOCATION_MS = 10_000L
 
         /** Under the script's 2 minutes, so a picker left open says nothing was picked. */

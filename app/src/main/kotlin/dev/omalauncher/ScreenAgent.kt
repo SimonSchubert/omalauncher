@@ -84,6 +84,8 @@ class ScreenAgent : AccessibilityService() {
 
     private var awake by mutableStateOf(true)
 
+    @Volatile private var bubbleUsed = false
+
     private val main = Handler(Looper.getMainLooper())
 
     private val scope = MainScope()
@@ -119,6 +121,7 @@ class ScreenAgent : AccessibilityService() {
         val host = host ?: return
         val voice = host.voice
         scope.launch { snapshotFlow { bubbleWanted(host) }.collect { if (it) bubble.show() else bubble.hide() } }
+        scope.launch { snapshotFlow { bubbleWanted(host) && voice.busy }.collect { bubbleUsed = it } }
         scope.launch { snapshotFlow { awake && overApp && !host.voiceInFront && (voice.approvals.isNotEmpty() || voice.unseen != null) }.collect { if (it) showAnswer(host) else answer.hide() } }
     }
 
@@ -176,6 +179,7 @@ class ScreenAgent : AccessibilityService() {
         scope.cancel()
         main.removeCallbacks(lookAgain)
         main.removeCallbacks(noApp)
+        bubbleUsed = false
         bubble.destroy()
         answer.destroy()
         cardFor?.reply?.complete(ScreenApps.Reply.None)
@@ -207,6 +211,8 @@ class ScreenAgent : AccessibilityService() {
         val on: Boolean get() = connected != null
 
         val control: ScreenControl? get() = connected?.access
+
+        val bubbleInUse: Boolean get() = connected?.bubbleUsed == true
 
         fun declared(context: Context): Boolean =
             declaredHere ?: runCatching { context.packageManager.getServiceInfo(ComponentName(context, ScreenAgent::class.java), 0) }.isSuccess.also { declaredHere = it }
