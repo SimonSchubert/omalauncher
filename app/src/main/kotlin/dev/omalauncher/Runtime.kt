@@ -675,16 +675,20 @@ class Runtime(
         // app_id org.quickshell; their window title is their name.
         wm.appWindows
             .firstOrNull { (it.appId.isNotEmpty() && app.matches(it.appId)) || it.title.equals(app.name, ignoreCase = true) }
-            ?.let { if (bringToFront(it)) return }
+            ?.let { if (showAgain(it)) return }
         launchApp(app.exec)
     }
 
-    private fun bringToFront(window: XdgToplevel): Boolean {
+    private fun showAgain(window: XdgToplevel): Boolean {
         val handle = wm.handleOf(window) ?: return false
         val task =
             context.getSystemService(ActivityManager::class.java).appTasks.firstOrNull {
                 runCatching { it.taskInfo?.baseIntent?.data?.lastPathSegment }.getOrNull() == handle
-            } ?: return false
+            }
+        if (task == null) {
+            wm.openAppWindow(handle)
+            return true
+        }
         return runCatching { task.moveToFront() }.isSuccess
     }
 
