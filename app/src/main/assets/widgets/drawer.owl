@@ -87,8 +87,8 @@ panel "app drawer" {
       workApps: "робочі додатки"; workPaused: "робочі додатки призупинено"; linuxApps: "додатки linux"; appStore: "магазин додатків"
       pin: "додати на головний екран"; info: "про додаток"; uninstall: "видалити"; remove: "прибрати"; edit: "змінити"; voice: "змінити голосом"; share: "поділитися"
       settings: "налаштування"; turnOn: "увімкнути"; pause: "призупинити"; installing: "встановлення…"; installLinux: "встановити linux"
-      open: "відкрити"; ask: "запитати"; askInstallLinux: "запитати агента · встановити linux"; askInstallAgent: "запитати агента · встановити агента"
-      askAgent: (bin, text) => "запитати ${bin}: ${text}"
+      open: "відкрити"; ask: "спитати"; askInstallLinux: "спитати агента · встановити linux"; askInstallAgent: "спитати агента · встановити агента"
+      askAgent: (bin, text) => "спитати ${bin}: ${text}"
     }
     fr {
       personal: "perso"; work: "pro"; apps: "applis"; linux: "linux"; shortcuts: "raccourcis"; android: "android"

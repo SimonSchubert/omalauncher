@@ -54,7 +54,7 @@
     <string name="permissions_bluetooth_uses">заряд і налаштування ваших AirPods · віджети AirPods · агенти через omalauncher airpods</string>
     <string name="permissions_notifications_uses">linux, поки він працює, віджети, що надсилають сповіщення</string>
     <string name="permissions_notification_access">доступ до сповіщень</string>
-    <string name="permissions_notification_access_uses">значки сповіщень, що грає, і режим «не турбувати» для віджетів</string>
+    <string name="permissions_notification_access_uses">значки сповіщень, дані про відтворення й режим «не турбувати» для віджетів</string>
 
     <string name="settings_android">налаштування android</string>
     <string name="settings_android_subtitle">системні налаштування телефона</string>
@@ -107,11 +107,11 @@
     <string name="backup_imported_todo">якщо це нова інсталяція, налаштуйте знову: дозволи, omalauncher як типовий головний екран, папки телефона, живі шпалери, linux, під\'єднані пристрої, закріплені ярлики, а також паролі й ключі у віджетах, якщо ви їх не імпортували.</string>
     <string name="backup_left_out_with_keys">у файл не входять: linux і все в ньому, а також під\'єднані пристрої. видалення лаунчера стирає їх.</string>
     <string name="backup_part_keys">паролі й ключі</string>
-    <string name="backup_part_keys_about">збережені у віджетах, під захистом пароля, який ви оберете</string>
+    <string name="backup_part_keys_about">збережені у віджетах, під захистом пароля, який ви придумаєте</string>
     <string name="backup_replaced">ці віджети є і тут, і у файлі. версії з файлу разом зі збереженими значеннями замінять ваші: %1$s</string>
     <string name="backup_password">пароль</string>
     <string name="backup_password_again">повторіть пароль</string>
-    <string name="backup_password_new">оберіть пароль</string>
+    <string name="backup_password_new">придумайте пароль</string>
     <string name="backup_password_about">він захищає паролі й ключі у файлі. без нього їх не імпортувати, і відновити його ніхто не зможе.</string>
     <string name="backup_password_import">у файлі є паролі й ключі. введіть його пароль або залиште поле порожнім, щоб імпортувати без них.</string>
     <string name="backup_password_wrong">неправильний пароль</string>

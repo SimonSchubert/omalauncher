@@ -188,7 +188,7 @@ widget "fetch" {
       word: w => get({
         "charging": "заряджається", "plugged in": "підключено", "on battery": "розряджається", "good": "добрий",
         "overheating": "перегрів", "dead": "несправність", "over voltage": "перенапруга", "cold": "переохолодження",
-        "failing": "знос", "wireless": "бездротова", "dock": "док-станція"
+        "failing": "збій", "wireless": "бездротова", "dock": "док-станція"
       }, w, w)
     }
     fr {

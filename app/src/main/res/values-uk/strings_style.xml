@@ -88,7 +88,7 @@
     <string name="style_remove_theme_builtin">Ваші зміни в ній зникнуть, версія Omarchy залишиться.</string>
     <string name="style_remove_deleted">Її буде видалено з телефона і з Linux.</string>
     <string name="style_themes_downloading">Інші теми Omarchy завантажуються з github.com/omacom/omarchy (~70 МБ).</string>
-    <string name="style_themes_not_installed">Теми Omarchy ще не встановлено. Їх завантажують з github.com/omacom/omarchy (~70 МБ).</string>
+    <string name="style_themes_not_installed">Теми Omarchy ще не встановлено. Їх можна завантажити з github.com/omacom/omarchy (~70 МБ).</string>
     <string name="style_downloading">завантаження… %1$d МБ</string>
     <string name="style_failed">помилка: %1$s</string>
     <string name="style_retry">ще раз</string>

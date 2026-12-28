@@ -130,7 +130,7 @@
     <string name="store_share_title">поділитися: %1$s</string>
     <string name="store_check_secrets">перевірити на секрети з агентом</string>
     <string name="store_share_unreadable">не вдається прочитати %1$s</string>
-    <string name="store_share_too_big">%1$s більший за %2$d КБ — більше, ніж приймає лаунчер</string>
+    <string name="store_share_too_big">%1$s: понад %2$d КБ, а це більше, ніж приймає лаунчер</string>
     <string name="store_uploading">вивантаження…</string>
     <string name="store_share_get_code">отримати QR-код</string>
     <string name="store_something_wrong">щось пішло не так</string>

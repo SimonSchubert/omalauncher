@@ -11,8 +11,8 @@
     <string name="voice_allow_all">дозволяти все</string>
     <string name="voice_new">нова</string>
     <string name="voice_resume">продовжити</string>
-    <string name="voice_no_speech">Для Голосу потрібне розпізнавання мовлення, а на цьому телефоні його немає. Встановіть його, наприклад «Розпізнавання й синтез мовлення» від Google, і виберіть у налаштуваннях голосового введення Android. Або пишіть текстом.</string>
-    <string name="voice_input_settings">голосове введення</string>
+    <string name="voice_no_speech">Для Голосу потрібне розпізнавання мовлення, а на цьому телефоні його немає. Встановіть його, наприклад «Розпізнавання й синтез мовлення» від Google, і виберіть у налаштуваннях голосового вводу Android. Або пишіть текстом.</string>
+    <string name="voice_input_settings">голосовий ввід</string>
     <string name="voice_type">ввести текст</string>
     <string name="voice_no_agent">Голос спілкується з ШІ-агентом у Linux. Встановіть агента, щоб із ним поговорити.</string>
     <string name="voice_agents">агенти</string>
@@ -134,8 +134,8 @@
     <string name="voice_screen_off">агент не бачить екрана</string>
     <string name="voice_screen_why">android дозволяє агенту бачити екран лише через службу спеціальних можливостей. увімкніть службу omalauncher у списку, що відкриється: агент читатиме екран, а торкатиметься й друкуватиме лише в дозволених вами додатках. ця ж служба блокує екран подвійним дотиком</string>
     <string name="voice_message_waits">%1$s отримає ваше повідомлення, коли завершить</string>
-    <string name="voice_assistant">асистент телефона</string>
+    <string name="voice_assistant">помічник телефона</string>
     <string name="voice_assistant_on">утримуйте кнопку живлення або проведіть від нижнього кута до центру, щоб поговорити з агентом у будь-якому додатку</string>
-    <string name="voice_assistant_off">виберіть %1$s як цифрового асистента. потім утримуйте кнопку живлення або проведіть від нижнього кута до центру, щоб поговорити з агентом у будь-якому додатку</string>
-    <string name="voice_assistant_texts">android також дає асистенту доступ до ваших sms і журналу дзвінків. віджети не зможуть їх використовувати, доки ви не дозволите</string>
+    <string name="voice_assistant_off">виберіть %1$s як цифрового помічника. потім утримуйте кнопку живлення або проведіть від нижнього кута до центру, щоб поговорити з агентом у будь-якому додатку</string>
+    <string name="voice_assistant_texts">android також дає помічнику доступ до ваших SMS і журналу дзвінків. віджети не зможуть їх використовувати, доки ви не дозволите</string>
 </resources>
