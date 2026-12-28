@@ -39,7 +39,7 @@ widget "owl" {
       day: d => "dia ${d}"; tiredShort: b => "cansada · ${b}%"; tired: b => "cansada · bateria ${b}%"; fed: t => "comeu há ${t}"
     }
     de {
-      eggShort: "ausbrüten"; egg: "ein ei · tippen zum schlüpfen"; hungryShort: "füttern"; hungry: "hungrig · tippen zum füttern"
+      eggShort: "ausbrüten"; egg: "ein ei · tippen zum ausbrüten"; hungryShort: "füttern"; hungry: "hungrig · tippen zum füttern"
       music: "musik"; minutes: n => "${n}m"; hours: n => "${n}h"
       day: d => "tag ${d}"; tiredShort: b => "müde · ${b}%"; tired: b => "müde · akku ${b}%"; fed: t => "gefüttert vor ${t}"
     }
@@ -54,7 +54,7 @@ widget "owl" {
       day: d => "第 ${d} 天"; tiredShort: b => "累了 · ${b}%"; tired: b => "累了 · 電量 ${b}%"; fed: t => "${t}前餵過"
     }
     ru {
-      eggShort: "яйцо · нажмите"; egg: "яйцо · нажмите, и сова вылупится"; hungryShort: "покормить"; hungry: "голодная · нажмите, чтобы покормить"
+      eggShort: "яйцо · нажмите"; egg: "яйцо · нажмите, и сова вылупится"; hungryShort: "покормить"; hungry: "голодна · нажмите, чтобы покормить"
       music: "музыка"; minutes: n => "${n} мин"; hours: n => "${n} ч"
       day: d => "день ${d}"; tiredShort: b => "устала · ${b}%"; tired: b => "устала · заряд ${b}%"; fed: t => "покормлена ${t} назад"
     }
@@ -177,6 +177,11 @@ widget "owl" {
       eggShort: "докоснете яйцето"; egg: "яйце · докоснете го"; hungryShort: "нахранете я"; hungry: "гладна · докоснете я"
       music: "музика"; minutes: n => "${n} мин"; hours: n => "${n} ч"
       day: d => "ден ${d}"; tiredShort: b => "уморена · ${b}%"; tired: b => "уморена · батерия ${b}%"; fed: t => "хранена преди ${t}"
+    }
+    sl {
+      eggShort: "dotik jajca"; egg: "jajce · dotaknite se ga"; hungryShort: "nahranite jo"; hungry: "lačna · dotaknite se je"
+      music: "glasba"; minutes: n => "${n} min"; hours: n => "${n} h"
+      day: d => "dan ${d}"; tiredShort: b => "utrujena · ${b} %"; tired: b => "utrujena · baterija ${b} %"; fed: t => "jedla pred ${t}"
     }
   }
 

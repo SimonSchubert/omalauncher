@@ -241,4 +241,5 @@
     <string name="settings_hours_ago">%1$d órája</string>
     <string name="settings_days_ago">%1$d napja</string>
     <string name="licenses_use_speech">a beszédmodelleket futtatja</string>
+    <string name="linux_error_not_verified">nem lehet megerősíteni, hogy a letöltés az Arch Linux ARM-tól származik, ezért nem lett kicsomagolva</string>
 </resources>

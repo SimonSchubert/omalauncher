@@ -240,4 +240,5 @@
     <string name="settings_hours_ago">преди %1$d ч</string>
     <string name="settings_days_ago">преди %1$d д</string>
     <string name="licenses_use_speech">изпълнява моделите за реч</string>
+    <string name="linux_error_not_verified">не може да се потвърди, че изтегленото идва от Arch Linux ARM, затова не беше разархивирано</string>
 </resources>

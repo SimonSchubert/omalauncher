@@ -29,7 +29,7 @@ ARCH LINUX (ПО ИЗБОР)
 С физическа клавиатура: Super+T отваря терминал, Super+D – списъка с приложения, Super+1 до 9 сменят страниците, а Super+W затваря прозорец.
 
 ЕЗИЦИ
-English, Bahasa Indonesia, Español, Português, Deutsch, 简体中文, 繁體中文, Русский, 日本語, Українська, Français, Türkçe, Italiano, Tiếng Việt, العربية, فارسی, 한국어, Čeština, Magyar, Nederlands, Polski, Română, Svenska, Ελληνικά, Dansk, Suomi, Norsk, Slovenčina, Hrvatski, Български и ไทย.
+English, Bahasa Indonesia, Español, Português, Deutsch, 简体中文, 繁體中文, Русский, 日本語, Українська, Français, Türkçe, Italiano, Tiếng Việt, العربية, فارسی, 한국어, Čeština, Magyar, Nederlands, Polski, Română, Svenska, Ελληνικά, Dansk, Suomi, Norsk, Slovenčina, Hrvatski, Български, Slovenščina и ไทย.
 
 ПОВЕРИТЕЛНОСТ
 Без профил, без реклами, без проследяване. Omalauncher се свързва с интернет само за да изтегля теми, уиджети, прогнозата за времето и, ако решите, Linux и неговите пакети.

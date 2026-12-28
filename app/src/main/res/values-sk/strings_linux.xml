@@ -251,4 +251,5 @@
     <string name="settings_hours_ago">pred %1$d h</string>
     <string name="settings_days_ago">pred %1$d d</string>
     <string name="licenses_use_speech">spúšťa rečové modely</string>
+    <string name="linux_error_not_verified">nedá sa overiť, že stiahnutý súbor pochádza od Arch Linux ARM, preto sa nerozbalil</string>
 </resources>

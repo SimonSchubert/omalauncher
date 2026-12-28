@@ -312,4 +312,5 @@
     <string name="settings_hours_ago">%1$d ساعت پیش</string>
     <string name="settings_days_ago">%1$d روز پیش</string>
     <string name="licenses_use_speech">مدل‌های گفتار را اجرا می‌کند</string>
+    <string name="linux_error_not_verified">نمی‌توان تأیید کرد که فایل بارگیری‌شده از ⁨Arch Linux ARM⁩ آمده است، برای همین باز نشد</string>
 </resources>

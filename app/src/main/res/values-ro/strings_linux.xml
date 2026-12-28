@@ -246,4 +246,5 @@
     <string name="settings_hours_ago">acum %1$d h</string>
     <string name="settings_days_ago">acum %1$d z</string>
     <string name="licenses_use_speech">rulează modelele de vorbire</string>
+    <string name="linux_error_not_verified">nu se poate confirma că descărcarea vine de la Arch Linux ARM, așa că nu a fost dezarhivată</string>
 </resources>

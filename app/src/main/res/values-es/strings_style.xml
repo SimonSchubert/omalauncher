@@ -52,7 +52,7 @@
     <string name="style_preview">vista previa</string>
     <string name="style_preview_app">app</string>
     <string name="style_reset">restablecer</string>
-    <string name="style_differ_step">difieren en style.toml; un paso los iguala a todos</string>
+    <string name="style_differ_step">difieren en style.toml; al cambiarlo se igualan todos</string>
     <string name="style_differ">difieren</string>
     <string name="style_custom">personalizado: %1$s, de style.toml</string>
     <string name="style_more_settings">más opciones, como los colores de bordes y barras: %1$s</string>
@@ -143,7 +143,7 @@
     <string name="gestures_lock_on">el bloqueo de pantalla está activado</string>
     <string name="gestures_lock_off">el bloqueo de pantalla está desactivado</string>
     <string name="gestures_lock_why">android solo deja que un launcher bloquee la pantalla con un servicio de accesibilidad. el de omalauncher también deja que los agentes en linux usen la pantalla. actívalo en la lista que se abre</string>
-    <string name="gestures_hint">los paneles son archivos owl, el cajón de apps entre ellos: edítalos como widgets, o crea uno con tu agente desde el menú de inicio. sin nada al deslizar hacia arriba, tocar la barra sigue abriendo el cajón</string>
+    <string name="gestures_hint">los paneles son archivos owl, incluido el cajón de apps: edítalos como widgets, o crea uno con tu agente desde el menú de inicio. sin nada al deslizar hacia arriba, tocar la barra sigue abriendo el cajón</string>
     <string name="gestures_stock_drawer">el cajón original</string>
     <string name="gestures_drawer_shows">cajón de apps: %1$s</string>
     <string name="gestures_swipe_down_nothing">deslizar hacia abajo no abre nada</string>

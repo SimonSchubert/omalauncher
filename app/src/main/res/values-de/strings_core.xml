@@ -28,7 +28,7 @@
     <string name="gestures_lock_allow">einschalten</string>
     <string name="gestures_lock_settings">einstellungen</string>
     <string name="gestures_lock_restricted">wenn android sagt, es sei eine eingeschränkte einstellung: app-info › ⋮ › eingeschränkte einstellungen zulassen, dann einschalten</string>
-    <string name="agents_still_running">%1$s läuft noch: schließ es und deinstalliere es dann nochmal</string>
+    <string name="agents_still_running">%1$s läuft noch: schließ es und deinstallier es dann nochmal</string>
     <string name="agents_install">installieren</string>
     <string name="activity_settings">Einstellungen</string>
     <string name="permissions_folders_title">smartphone-ordner</string>
@@ -38,9 +38,9 @@
     <string name="permissions_folders_remove">entfernen</string>
     <string name="permissions_folders_cant_keep">android hat dem launcher den ordner nicht überlassen</string>
     <string name="permissions_folders_no_picker">dieses smartphone hat keine ordnerauswahl</string>
-    <string name="permissions_restricted_settings">tippe auf ⋮ › eingeschränkte einstellungen zulassen, dann nochmal</string>
+    <string name="permissions_restricted_settings">tipp auf ⋮ › eingeschränkte einstellungen zulassen, dann nochmal</string>
     <string name="agents_title">coding-agenten</string>
-    <string name="agents_intro">Installiert wie bei Omarchy, die meisten mit mise. Anmeldungen öffnen sich im Browser; füge Schlüssel über die Zwischenablage der Tastatur ein.</string>
+    <string name="agents_intro">Installiert wie bei Omarchy, die meisten mit mise. Anmeldungen öffnen sich im Browser; füg Schlüssel über die Zwischenablage der Tastatur ein.</string>
     <string name="agents_open">öffnen</string>
     <string name="agents_remove">deinstallieren</string>
     <string name="activity_terminal">Terminal</string>

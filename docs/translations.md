@@ -56,6 +56,7 @@ wrong form of address. Whether a sentence reads well is up to you.
 | ro | Romanian | informal: tu |
 | ru | Russian | formal: вы, lower case |
 | sk | Slovak | formal: vy, lower case; "widget" and "launcher" are declined (widgety, launchera) |
+| sl | Slovenian | formal: vi, lower case; buttons are short singular imperatives (dovoli, odstrani), as in Android; plurals have a dual; a widget is "pripomoček", the launcher "zaganjalnik", the app drawer "predal z aplikacijami", Voice is "Glas" |
 | sv | Swedish | informal: du |
 | th | Thai | neutral and polite, คุณ where needed, no ครับ/ค่ะ |
 | tr | Turkish | informal: sen |

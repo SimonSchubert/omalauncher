@@ -240,4 +240,5 @@
     <string name="settings_hours_ago">for %1$d t. siden</string>
     <string name="settings_days_ago">for %1$d d. siden</string>
     <string name="licenses_use_speech">kører talemodellerne</string>
+    <string name="linux_error_not_verified">kan ikke bekræfte, at downloaden kommer fra Arch Linux ARM, så den blev ikke pakket ud</string>
 </resources>

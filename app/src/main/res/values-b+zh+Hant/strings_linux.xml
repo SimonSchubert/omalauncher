@@ -251,4 +251,5 @@
     <string name="settings_hours_ago">%1$d 小時前</string>
     <string name="settings_days_ago">%1$d 天前</string>
     <string name="licenses_use_speech">執行語音模型</string>
+    <string name="linux_error_not_verified">無法確認下載的檔案來自 Arch Linux ARM，因此沒有解壓縮</string>
 </resources>

@@ -252,4 +252,5 @@
     <string name="settings_hours_ago">%1$d jam lalu</string>
     <string name="settings_days_ago">%1$d hr lalu</string>
     <string name="licenses_use_speech">menjalankan model ucapan</string>
+    <string name="linux_error_not_verified">tidak dapat memastikan unduhan berasal dari Arch Linux ARM, jadi tidak diekstrak</string>
 </resources>

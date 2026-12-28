@@ -48,6 +48,7 @@ keybar "terminal key bar" {
     ca { copy: "copia"; paste: "enganxa"; photos: "fotos" }
     hr { copy: "kopiraj"; paste: "zalijepi"; photos: "fotografije" }
     bg { copy: "копиране"; paste: "поставяне"; photos: "снимки" }
+    sl { copy: "kopiraj"; paste: "prilepi"; photos: "fotografije" }
   }
   source kb = android.modifiers
   // The key under the finger, drawn pressed.

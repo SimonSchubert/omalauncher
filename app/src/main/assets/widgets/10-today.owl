@@ -1039,6 +1039,38 @@ widget "today" {
         "Last Quarter": "последна четвърт", "Waning Crescent": "намаляващ сърп"
       }, phase, lower(phase)) + " · осветена ${lit}%"
     }
+    sl {
+      title: "vreme"; loading: "vreme…"; offline: "vreme ni na voljo"; city: "mesto · prazno = samodejno"; here: "uporabi mojo lokacijo"; source: "vir"
+      feels: "občutek"; humidity: "vlažnost"; rainToday: "dež danes"; uv: "uv indeks"; pressure: "tlak"
+      visibility: "vidljivost"; next24: "naslednjih 24 ur"; now: "zdaj"; days: "3 dni"; today: "danes"
+      sunrise: "vzhod"; sunset: "zahod"; moon: "luna"; kmh: "km/h"; yr: "odpri yr.no ↗"
+      monthYear: "LLLL yyyy"
+      sky: (code, desc) => get({
+        "113": "jasno", "116": "delno oblačno", "119": "oblačno", "122": "pretežno oblačno", "143": "meglice",
+        "176": "ponekod dež", "179": "ponekod sneg", "182": "ponekod dež s snegom", "185": "ponekod leden pršec",
+        "200": "ponekod nevihte", "227": "snežni zameti", "230": "snežni metež", "248": "megla", "260": "ledena megla",
+        "263": "ponekod rahel pršec", "266": "rahel pršec", "281": "leden pršec", "284": "močan leden pršec",
+        "293": "ponekod rahel dež", "296": "rahel dež", "299": "občasno zmeren dež", "302": "zmeren dež",
+        "305": "občasno močan dež", "308": "močan dež", "311": "rahel leden dež", "314": "močan leden dež",
+        "317": "rahel dež s snegom", "320": "močan dež s snegom", "323": "ponekod rahlo sneženje", "326": "rahlo sneženje",
+        "329": "ponekod zmerno sneženje", "332": "zmerno sneženje", "335": "ponekod močno sneženje", "338": "močno sneženje",
+        "350": "ledena zrna", "353": "rahle plohe", "356": "močne plohe", "359": "naliv",
+        "362": "rahle plohe dežja s snegom", "365": "močne plohe dežja s snegom", "368": "rahle snežne plohe",
+        "371": "močne snežne plohe", "374": "rahle plohe ledenih zrn", "377": "močne plohe ledenih zrn",
+        "386": "rahel dež z grmenjem", "389": "močan dež z grmenjem", "392": "rahlo sneženje z grmenjem",
+        "395": "močno sneženje z grmenjem"
+      }, code, lower(trim(desc)))
+      wind: dir => "veter " + get({
+        "N": "S", "NNE": "SSV", "NE": "SV", "ENE": "VSV", "E": "V", "ESE": "VJV", "SE": "JV", "SSE": "JJV",
+        "S": "J", "SSW": "JJZ", "SW": "JZ", "WSW": "ZJZ", "W": "Z", "WNW": "ZSZ", "NW": "SZ", "NNW": "SSZ"
+      }, dir, dir)
+      uvLevel: uv => uv >= 8 ? "zelo visok" : uv >= 6 ? "visok" : uv >= 3 ? "zmeren" : "nizek"
+      phase: (phase, lit) => get({
+        "New Moon": "mlaj", "Waxing Crescent": "rastoči srp", "First Quarter": "prvi krajec",
+        "Waxing Gibbous": "rastoča luna", "Full Moon": "polna luna", "Waning Gibbous": "pojemajoča luna",
+        "Last Quarter": "zadnji krajec", "Waning Crescent": "pojemajoči srp"
+      }, phase, lower(phase)) + " · osvetljeno ${lit} %"
+    }
   }
 
   source now = clock every 1m

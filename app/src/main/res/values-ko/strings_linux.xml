@@ -307,4 +307,5 @@
     <string name="settings_hours_ago">%1$d시간 전</string>
     <string name="settings_days_ago">%1$d일 전</string>
     <string name="licenses_use_speech">음성 모델 실행</string>
+    <string name="linux_error_not_verified">다운로드한 파일이 Arch Linux ARM에서 온 것인지 확인할 수 없어 압축을 풀지 않았습니다</string>
 </resources>

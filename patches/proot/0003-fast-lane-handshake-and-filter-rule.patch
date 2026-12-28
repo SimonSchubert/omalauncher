@@ -21,10 +21,10 @@ mode restored there.
 PROOT_FASTPATH=off turns all of it off, and so does the f2fs workaround.
 
 diff --git a/src/GNUmakefile b/src/GNUmakefile
-index 751312b..68adb9b 100644
+index 62cb6eb..1969cc5 100644
 --- a/src/GNUmakefile
 +++ b/src/GNUmakefile
-@@ -56,6 +56,7 @@ OBJECTS += \
+@@ -57,6 +57,7 @@ OBJECTS += \
  	tracee/reg.o		\
  	tracee/event.o		\
  	tracee/affinity.o	\
@@ -33,7 +33,7 @@ index 751312b..68adb9b 100644
  	tracee/statx.o		\
  	ptrace/ptrace.o		\
 diff --git a/src/extension/fake_id0/fake_id0.c b/src/extension/fake_id0/fake_id0.c
-index e138414..f8a391c 100644
+index 89d58d0..240b242 100644
 --- a/src/extension/fake_id0/fake_id0.c
 +++ b/src/extension/fake_id0/fake_id0.c
 @@ -38,6 +38,7 @@
@@ -113,21 +113,21 @@ index b8eabdf..c7d523b 100644
  
  #endif /* F2FS_BUG_H */
 diff --git a/src/syscall/enter.c b/src/syscall/enter.c
-index c46b6bc..eac80f2 100644
+index 6f9fcf9..5f9c064 100644
 --- a/src/syscall/enter.c
 +++ b/src/syscall/enter.c
-@@ -72,6 +72,7 @@
- #include "syscall/heap.h"
+@@ -75,6 +75,7 @@
  #include "extension/extension.h"
  #include "execve/execve.h"
+ #include "execve/auxv.h"
 +#include "tracee/fastpath.h"
  #include "tracee/tracee.h"
  #include "tracee/reg.h"
  #include "tracee/mem.h"
-@@ -3768,6 +3769,18 @@ int translate_syscall_enter(Tracee *tracee)
- 		break;
+@@ -3971,6 +3972,18 @@ int translate_syscall_enter(Tracee *tracee)
+ 		/* The filter reports only the operations handled here and
+ 		 * by the extensions, see "args_filters".  */
  
- 	case PR_prctl:
 +		/* The preloaded fast lane library asks for the rootfs and
 +		 * the bindings, see tracee/fastpath.h.  */
 +		if (peek_reg(tracee, CURRENT, SYSARG_1) == PR_PROOT_FASTPATH) {
@@ -143,7 +143,7 @@ index c46b6bc..eac80f2 100644
  		/* Prevent tracees from setting dumpable flag.
  		 * (Otherwise it could break tracee memory access)  */
  		if (peek_reg(tracee, CURRENT, SYSARG_1) == PR_SET_DUMPABLE) {
-@@ -3951,6 +3964,9 @@ int translate_syscall_enter(Tracee *tracee)
+@@ -4180,6 +4193,9 @@ int translate_syscall_enter(Tracee *tracee)
  
  
  end:
@@ -154,7 +154,7 @@ index c46b6bc..eac80f2 100644
  	if (status2 < 0)
  		status = status2;
 diff --git a/src/syscall/exit.c b/src/syscall/exit.c
-index 4d94040..cfef313 100644
+index f81d498..d03c778 100644
 --- a/src/syscall/exit.c
 +++ b/src/syscall/exit.c
 @@ -42,6 +42,7 @@
@@ -165,7 +165,7 @@ index 4d94040..cfef313 100644
  #include "tracee/reg.h"
  #include "tracee/mem.h"
  #include "tracee/abi.h"
-@@ -980,4 +981,6 @@ end:
+@@ -999,4 +1000,6 @@ end:
  	status = notify_extensions(tracee, SYSCALL_EXIT_END, 0, 0);
  	if (status < 0)
  		poke_reg(tracee, SYSARG_RESULT, (word_t) status);
@@ -173,10 +173,10 @@ index 4d94040..cfef313 100644
 +	fastpath_syscall(tracee, true);
  }
 diff --git a/src/syscall/seccomp.c b/src/syscall/seccomp.c
-index 5cb3848..8b49f43 100644
+index aa3c161..9356ab4 100644
 --- a/src/syscall/seccomp.c
 +++ b/src/syscall/seccomp.c
-@@ -41,6 +41,7 @@
+@@ -45,6 +45,7 @@
  
  #include "syscall/seccomp.h"
  #include "tracee/tracee.h"
@@ -184,8 +184,25 @@ index 5cb3848..8b49f43 100644
  #include "syscall/syscall.h"
  #include "syscall/sysnum.h"
  #include "extension/extension.h"
-@@ -89,13 +90,43 @@ static int add_statements(struct sock_fprog *program, size_t nb_statements,
- 	return 0;
+@@ -146,7 +147,7 @@ static const ArgsFilter args_filters[] = {
+ 	{
+ 		.sysnum = PR_prctl,
+ 		.value_arg = 0,
+-		.nb_values = 6,
++		.nb_values = 7,
+ 		.values = {
+ 			PR_SET_DUMPABLE,
+ 			PR_SET_KEEPCAPS, /* fake_id0 */
+@@ -154,6 +155,7 @@ static const ArgsFilter args_filters[] = {
+ 			PR_SET_NO_NEW_PRIVS,
+ 			PR_GET_NO_NEW_PRIVS,
+ 			PR_GET_AUXV,
++			PR_PROOT_FASTPATH,
+ 		},
+ 		.pointer_arg = NO_POINTER,
+ 	},
+@@ -217,23 +219,61 @@ static const ArgsFilter *get_args_filter(const FilteredSysnum *filtered_sysnum)
+ 	return NULL;
  }
  
 +/* The calls fastpath.c makes with fast(), from the fixed address.  */
@@ -205,9 +222,15 @@ index 5cb3848..8b49f43 100644
 +	PR_getuid,
 +};
 +
++/**
++ * Tell whether the fast lane may make this @syscall of @abi untraced.
++ */
 +static bool is_fastpath_syscall(Abi abi, word_t syscall)
 +{
 +	size_t i;
++
++	if (!fastpath_enabled())
++		return false;
 +
 +	for (i = 0; i < sizeof(fastpath_syscalls) / sizeof(fastpath_syscalls[0]); i++)
 +		if (syscall == detranslate_sysnum(abi, fastpath_syscalls[i]))
@@ -216,98 +239,96 @@ index 5cb3848..8b49f43 100644
 +	return false;
 +}
 +
+ /* Number of statements add_trace_syscall() needs.  */
+ #define LENGTH_TRACE_SYSCALL 2
+ #define LENGTH_CHECK_VALUES(nb_values) ((nb_values) + 2)
+ #define LENGTH_CHECK_POINTER 5
+-#define MAX_LENGTH_TRACE_SYSCALL (LENGTH_TRACE_SYSCALL + LENGTH_CHECK_POINTER	\
++#define LENGTH_CHECK_FASTPATH 5
++#define MAX_LENGTH_TRACE_SYSCALL (LENGTH_TRACE_SYSCALL + LENGTH_CHECK_FASTPATH + LENGTH_CHECK_POINTER	\
+ 	+ LENGTH_CHECK_VALUES(sizeof(args_filters[0].values) / sizeof(args_filters[0].values[0])))
+ 
  /**
-  * Append to @program->filter the statements required to notify PRoot
-- * about the given @syscall made by a tracee, with the given @flag.
-- * This function returns -errno if an error occurred, otherwise 0.
-+ * about the given @syscall made by a tracee under @abi, with the given
-+ * @flag.  This function returns -errno if an error occurred, otherwise 0.
+  * Return the number of statements add_trace_syscall() appends for a
+- * syscall with this @args_filter, if any.
++ * syscall with this @args_filter, if any, and that the fast lane may
++ * make if @is_fastpath is true.
   */
--static int add_trace_syscall(struct sock_fprog *program, word_t syscall, int flag)
-+static int add_trace_syscall(struct sock_fprog *program, Abi abi, word_t syscall, int flag)
+-static size_t get_trace_syscall_length(const ArgsFilter *args_filter)
++static size_t get_trace_syscall_length(const ArgsFilter *args_filter, bool is_fastpath)
+ {
+-	if (args_filter == NULL)
+-		return LENGTH_TRACE_SYSCALL;
++	const size_t length = LENGTH_TRACE_SYSCALL + (is_fastpath ? LENGTH_CHECK_FASTPATH : 0);
+ 
+-	return LENGTH_TRACE_SYSCALL + LENGTH_CHECK_VALUES(args_filter->nb_values)
++	if (args_filter == NULL)
++		return length;
++
++	return length + LENGTH_CHECK_VALUES(args_filter->nb_values)
+ 		+ (args_filter->pointer_arg != NO_POINTER ? LENGTH_CHECK_POINTER : 0);
+ }
+ 
+@@ -251,14 +291,21 @@ static size_t get_trace_syscall_length(const ArgsFilter *args_filter)
+  * Append to @program->filter the statements required to notify PRoot
+  * about the given @syscall made by a tracee, with the given @flag.  If
+  * there is an @args_filter, the calls it doesn't select are allowed
+- * without notification.  This function returns -errno if an error
+- * occurred, otherwise 0.
++ * without notification.  So are the ones made from the fast lane's one
++ * syscall instruction if @is_fastpath is true: the preloaded library has
++ * translated their paths already (tracee/fastpath.h).  Only these
++ * syscalls look at the instruction pointer, so the kernel can still tell
++ * that the ones PRoot doesn't trace are always allowed, and skip the
++ * filter for them.  This function returns -errno if an error occurred,
++ * otherwise 0.
+  */
+ static int add_trace_syscall(struct sock_fprog *program, word_t syscall, int flag,
+-			const ArgsFilter *args_filter)
++			const ArgsFilter *args_filter, bool is_fastpath)
  {
 +	/* The instruction pointer is a 64-bit little-endian field.  */
 +	const size_t ip_offset = offsetof(struct seccomp_data, instruction_pointer);
- 	int status;
+ 	struct sock_filter statements[MAX_LENGTH_TRACE_SYSCALL];
+-	const size_t length = get_trace_syscall_length(args_filter);
++	const size_t length = get_trace_syscall_length(args_filter, is_fastpath);
+ 	size_t n = 0;
+ 	size_t i;
  
- 	/* Sanity check.  */
-@@ -112,15 +143,51 @@ static int add_trace_syscall(struct sock_fprog *program, word_t syscall, int fla
- 		BPF_STMT(BPF_RET + BPF_K, SECCOMP_RET_TRACE + flag)
- 	};
+@@ -272,6 +319,16 @@ static int add_trace_syscall(struct sock_fprog *program, word_t syscall, int fla
+ 	 * the following statements if not equal.  */
+ 	ADD(BPF_JUMP(BPF_JMP + BPF_JEQ + BPF_K, syscall, 0, length - 1));
  
-+	/* The same, but let the syscall pass untraced when it is made
-+	 * from the fast lane's one syscall instruction: the preloaded
-+	 * library has translated its paths already (tracee/fastpath.h).
-+	 * Only syscalls PRoot traces look at the instruction pointer, so
-+	 * the kernel can still tell that all the others are always
-+	 * allowed, and skip the filter for them.  */
-+	#define LENGTH_FASTPATH_SYSCALL 7
-+	struct sock_filter fastpath_statements[LENGTH_FASTPATH_SYSCALL] = {
-+		BPF_JUMP(BPF_JMP + BPF_JEQ + BPF_K, syscall, 0, 6),
-+		BPF_STMT(BPF_LD + BPF_W + BPF_ABS, ip_offset),
-+		BPF_JUMP(BPF_JMP + BPF_JEQ + BPF_K, (uint32_t) FASTPATH_SYSCALL_IP, 0, 3),
-+		BPF_STMT(BPF_LD + BPF_W + BPF_ABS, ip_offset + 4),
-+		BPF_JUMP(BPF_JMP + BPF_JEQ + BPF_K, (uint32_t) (FASTPATH_SYSCALL_IP >> 32), 0, 1),
-+		BPF_STMT(BPF_RET + BPF_K, SECCOMP_RET_ALLOW),
-+		BPF_STMT(BPF_RET + BPF_K, SECCOMP_RET_TRACE + flag)
-+	};
++	if (is_fastpath) {
++		/* Skip the "allow" below if a half of the instruction
++		 * pointer isn't the expected one.  */
++		ADD(BPF_STMT(BPF_LD + BPF_W + BPF_ABS, ip_offset));
++		ADD(BPF_JUMP(BPF_JMP + BPF_JEQ + BPF_K, (uint32_t) FASTPATH_SYSCALL_IP, 0, 3));
++		ADD(BPF_STMT(BPF_LD + BPF_W + BPF_ABS, ip_offset + 4));
++		ADD(BPF_JUMP(BPF_JMP + BPF_JEQ + BPF_K, (uint32_t) (FASTPATH_SYSCALL_IP >> 32), 0, 1));
++		ADD(BPF_STMT(BPF_RET + BPF_K, SECCOMP_RET_ALLOW));
++	}
 +
-+	/* The same length, as LENGTH_TRACED needs, always traced.  */
-+	struct sock_filter fastpath_traced_statements[LENGTH_FASTPATH_SYSCALL] = {
-+		BPF_JUMP(BPF_JMP + BPF_JEQ + BPF_K, syscall, 0, 6),
-+		BPF_STMT(BPF_RET + BPF_K, SECCOMP_RET_TRACE + flag),
-+		BPF_STMT(BPF_RET + BPF_K, SECCOMP_RET_TRACE + flag),
-+		BPF_STMT(BPF_RET + BPF_K, SECCOMP_RET_TRACE + flag),
-+		BPF_STMT(BPF_RET + BPF_K, SECCOMP_RET_TRACE + flag),
-+		BPF_STMT(BPF_RET + BPF_K, SECCOMP_RET_TRACE + flag),
-+		BPF_STMT(BPF_RET + BPF_K, SECCOMP_RET_TRACE + flag)
-+	};
-+
- 	DEBUG_FILTER("FILTER:     trace if syscall == %ld\n", syscall);
+ 	if (args_filter != NULL) {
+ 		/* Skip the "allow" below if the argument has one of
+ 		 * the expected values.  */
+@@ -460,7 +517,8 @@ static int set_seccomp_filters(const FilteredSysnum *sysnums)
+ 			for (k = 0; sysnums[k].value != PR_void; k++) {
+ 				syscall = detranslate_sysnum(seccomp_archs[i].abis[j], sysnums[k].value);
+ 				if (syscall != SYSCALL_AVOIDER)
+-					trace_length += get_trace_syscall_length(get_args_filter(&sysnums[k]));
++					trace_length += get_trace_syscall_length(get_args_filter(&sysnums[k]),
++							is_fastpath_syscall(seccomp_archs[i].abis[j], syscall));
+ 			}
+ 		}
  
--	status = add_statements(program, LENGTH_TRACE_SYSCALL, statements);
-+	if (fastpath_enabled() && is_fastpath_syscall(abi, syscall))
-+		status = add_statements(program, LENGTH_FASTPATH_SYSCALL, fastpath_statements);
-+	else if (fastpath_enabled())
-+		status = add_statements(program, LENGTH_FASTPATH_SYSCALL, fastpath_traced_statements);
-+	else
-+		status = add_statements(program, LENGTH_TRACE_SYSCALL, statements);
- 	if (status < 0)
- 		return status;
- 
- 	return 0;
- }
- 
-+/* Statements per traced syscall, see add_trace_syscall().  */
-+#define LENGTH_TRACED (fastpath_enabled() ? LENGTH_FASTPATH_SYSCALL : LENGTH_TRACE_SYSCALL)
-+
- /**
-  * Append to @program->filter the statements that allow anything (if
-  * unfiltered).  Note that @nb_traced_syscalls is used to make a
-@@ -144,7 +211,7 @@ static int end_arch_section(struct sock_fprog *program, size_t nb_traced_syscall
- 
- 	/* Sanity check, see start_arch_section().  */
- 	if (   talloc_array_length(program->filter) - program->len
--	    != LENGTH_END_SECTION + nb_traced_syscalls * LENGTH_TRACE_SYSCALL)
-+	    != LENGTH_END_SECTION + nb_traced_syscalls * LENGTH_TRACED)
- 		return -ERANGE;
- 
- 	return 0;
-@@ -161,7 +228,7 @@ static int start_arch_section(struct sock_fprog *program, uint32_t arch, size_t
- 	const size_t arch_offset    = offsetof(struct seccomp_data, arch);
- 	const size_t syscall_offset = offsetof(struct seccomp_data, nr);
- 	const size_t section_length = LENGTH_END_SECTION +
--					nb_traced_syscalls * LENGTH_TRACE_SYSCALL;
-+					nb_traced_syscalls * LENGTH_TRACED;
- 	int status;
- 
- 	/* Sanity checks.  */
-@@ -292,7 +359,7 @@ static int set_seccomp_filters(const FilteredSysnum *sysnums)
- 					continue;
- 
+@@ -479,7 +537,8 @@ static int set_seccomp_filters(const FilteredSysnum *sysnums)
  				/* Filter: trace if handled syscall */
--				status = add_trace_syscall(&program, syscall, sysnums[k].flags);
-+				status = add_trace_syscall(&program, seccomp_archs[i].abis[j], syscall, sysnums[k].flags);
+ 				status = add_trace_syscall(&program, syscall,
+ 							sysnums[k].flags & ~FILTER_BY_ARGS,
+-							get_args_filter(&sysnums[k]));
++							get_args_filter(&sysnums[k]),
++							is_fastpath_syscall(seccomp_archs[i].abis[j], syscall));
  				if (status < 0)
  					goto end;
  			}
@@ -791,18 +812,18 @@ index 0000000..5554d26
 +
 +#endif /* TRACEE_FASTPATH_H */
 diff --git a/src/tracee/tracee.c b/src/tracee/tracee.c
-index 643ad56..4608ed9 100644
+index 842a060..af5c40e 100644
 --- a/src/tracee/tracee.c
 +++ b/src/tracee/tracee.c
-@@ -37,6 +37,7 @@
- #include <inttypes.h>   /* PRI*, */
+@@ -42,6 +42,7 @@
  
+ #include "build.h"         /* HAVE_PROCESS_VM, */
  #include "tracee/tracee.h"
 +#include "tracee/fastpath.h"
  #include "tracee/reg.h"
  #include "tracee/mem.h"
  #include "path/binding.h"
-@@ -902,6 +903,10 @@ static int attach_child(Tracee *parent, word_t clone_flags, pid_t pid)
+@@ -1329,6 +1330,10 @@ static int attach_child(Tracee *parent, word_t clone_flags, pid_t pid)
  		child->fs = talloc_reference(child, parent->fs);
  	}
  	else {

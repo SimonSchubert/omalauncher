@@ -79,7 +79,7 @@
     <!-- An entry's page. %1$d is the version of the widget language it needs. -->
     <string name="store_needs_newer_detail">braucht einen neueren launcher (owl %1$d); aktualisier den launcher, dann klappt\'s</string>
     <string name="store_ai_rating">KI-wertung</string>
-    <string name="store_ai_rating_how">Keine bewertungen von menschen. Jedes KI-modell unten hat das hier viele male neben anderen aus dem store gesehen und jedes mal gesagt, was polierter aussieht und was du eher behalten würdest. Daraus entsteht eine rangliste über den ganzen store, und die sterne sind der durchschnitt ihrer bewertungen.</string>
+    <string name="store_ai_rating_how">Keine Bewertungen von Menschen. Jedes KI-Modell unten hat das hier viele Male neben anderen aus dem Store gesehen und jedes Mal gesagt, was schicker aussieht und was du eher behalten würdest. Daraus entsteht eine Rangliste über den ganzen Store, und die Sterne sind der Durchschnitt ihrer Bewertungen.</string>
     <string name="store_ai_rating_close">schließen</string>
     <string name="store_ai_rating_by">bewertet von</string>
     <string name="store_rating_claude">Claude</string>
@@ -145,7 +145,7 @@
     <string name="store_shared_unnamed_widget">ein widget</string>
     <!-- %1$s is its version and size when it says them, like " · v1.2 · 4x2", or nothing; %2$.1f its size in kilobytes. -->
     <string name="store_shared_info">mit dir geteilt%1$s · %2$.1f KB</string>
-    <string name="store_shared_warning">Füg es nur hinzu, wenn du dem Absender vertraust. Es führt die Befehle unten als du in Arch aus und kommt an deine Dateien und ins Netz.</string>
+    <string name="store_shared_warning">Füg es nur hinzu, wenn du dem Absender vertraust. Es führt die Befehle unten mit deinen Rechten in Arch aus und kommt an deine Dateien und ins Netz.</string>
     <!-- %1$d is the version of the widget language it needs. -->
     <string name="store_shared_needs_newer">braucht einen neueren launcher (owl %1$d); aktualisier den launcher, dann klappt\'s</string>
     <!-- %1$s is its name. -->
@@ -159,7 +159,7 @@
 
     <!-- Sharing a widget. %1$s is its name. -->
     <string name="store_share_title">%1$s teilen</string>
-    <string name="store_check_secrets">mit agent auf secrets prüfen</string>
+    <string name="store_check_secrets">mit agent auf zugangsdaten prüfen</string>
     <!-- %1$s is a file name. -->
     <string name="store_share_unreadable">%1$s nicht lesbar</string>
     <!-- %1$s is a file name, %2$d the most a launcher takes. -->
@@ -241,7 +241,7 @@
     <!-- %2$s is the name of Omarchy's theme of the same name. -->
     <string name="store_theme_install_message_over">Von %1$s. Linux bekommt die Farben und Hintergründe, aber nicht die Skripte oder Terminal-Configs.\n\nEs überdeckt Omarchys %2$s; entfernst du es, ist das wieder da.</string>
     <!-- %1$s is the theme's name, %2$d how many megabytes have downloaded. -->
-    <string name="store_theme_installing">installiert %1$s… %2$d MB</string>
+    <string name="store_theme_installing">%1$s wird installiert… %2$d MB</string>
     <!-- %1$s is why, an error message from the system. -->
     <string name="store_theme_catalog_failed">konnte themes.omarchy.org nicht laden: %1$s</string>
     <string name="store_theme_page_changed">die seite hat sich geändert, lesen klappt nicht mehr</string>
