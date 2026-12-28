@@ -37,6 +37,7 @@ import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.LifecycleStartEffect
 import android.net.Uri
 import androidx.core.content.FileProvider
 import dev.omalauncher.storage.PhoneFolders
@@ -100,6 +101,10 @@ fun FilesScreen(
 
     val entries by produceState<List<GuestEntry>?>(null, path, showHidden, reload, runtime.phoneFolders.changes) {
         value = withContext(Dispatchers.IO) { runCatching { fs.list(path, showHidden) }.getOrDefault(emptyList()) }
+    }
+    LifecycleStartEffect(Unit) {
+        reload++
+        onStopOrDispose {}
     }
     val shown = remember(entries, query) { entries?.filter { e -> query.isNullOrBlank() || query!!.lowercase() in e.name.lowercase() } }
     val listState = rememberLazyListState()
