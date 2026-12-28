@@ -82,7 +82,11 @@ class SystemUpdates(
         lastAttempt = now
         checking = true
         try {
-            val result = withContext(Dispatchers.IO) { runCheck() }
+            val result =
+                withContext(Dispatchers.IO) {
+                    val first = runCheck()
+                    if (first.error != null && pacman.lock.withLock { runCatching { proot.repairPacman() }.getOrDefault(false) }) runCheck() else first
+                }
             pending = result
             if (result.error == null) withContext(Dispatchers.IO) { save(result) }
         } finally {

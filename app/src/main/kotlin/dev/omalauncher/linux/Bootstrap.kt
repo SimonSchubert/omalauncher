@@ -151,7 +151,8 @@ class Bootstrap(
             },
             Step(CorePackages.STEP, Stage.Packages, R.string.linux_step_packages, network = true) {
                 try {
-                    guest(pacmanInstall(if (journal.ranAny("packages-")) pacman.withoutRemoved(CorePackages.ALL) else CorePackages.ALL, refresh = true))
+                    val packages = if (journal.ranAny("packages-")) pacman.withoutRemoved(CorePackages.ALL) else CorePackages.ALL
+                    proot.withPacman({ if (log.add(it)) report(stage, step) }) { guest(pacmanInstall(packages, refresh = true)) }
                 } catch (e: IllegalStateException) {
                     if (Mirrors.downloadFailed(log.toList())) {
                         Mirrors.rotate(proot.rootfs, log.toList())
