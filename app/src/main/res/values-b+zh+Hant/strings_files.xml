@@ -7,7 +7,7 @@
     <string name="files_cant_open">無法開啟 %1$s：%2$s</string>
     <string name="files_selected">已選擇 %1$d 項</string>
     <string name="files_filter_hint">篩選此資料夾</string>
-    <string name="files_home">主目錄</string>
+    <string name="files_home">家目錄</string>
     <string name="files_place_config">設定檔</string>
     <string name="files_place_downloads">下載</string>
     <string name="files_place_phone_folders">手機資料夾</string>

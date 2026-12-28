@@ -82,8 +82,8 @@
     <string name="store_added_app">✓ in je app-lade</string>
     <string name="store_added_panel">✓ in de gebareninstellingen</string>
     <string name="store_added_keybar">✓ in je widgetmap</string>
-    <string name="store_needs_linux_app">Linux nodig: dit voert opdrachten uit in Arch, dus het verschijnt in de app-lade zodra je Linux installeert in instellingen</string>
-    <string name="store_needs_linux_widget">Linux nodig: dit voert opdrachten uit in Arch, dus het wacht als placeholder tot je Linux installeert in instellingen</string>
+    <string name="store_needs_linux_app">Linux nodig: dit voert opdrachten uit in Arch, dus het verschijnt in de app-lade zodra je Linux installeert in de instellingen</string>
+    <string name="store_needs_linux_widget">Linux nodig: dit voert opdrachten uit in Arch, dus het wacht als placeholder tot je Linux installeert in de instellingen</string>
     <string name="store_installs_packages">installeert pakketten: %1$s</string>
     <string name="store_packages_none">geen</string>
     <string name="store_runs_no_commands">voert geen opdrachten uit</string>
@@ -158,7 +158,7 @@
     </plurals>
     <string name="store_theme_header">gemaakt door de community, vermeld op themes.omarchy.org · geïnstalleerd vanaf GitHub</string>
     <string name="store_theme_sort">sorteren</string>
-    <string name="store_theme_sort_listed">zoals vermeld</string>
+    <string name="store_theme_sort_listed">sitevolgorde</string>
     <string name="store_theme_sort_newest">nieuwste</string>
     <string name="store_theme_sort_rating">beoordeling</string>
     <string name="store_theme_in_use">✓ in gebruik</string>
@@ -172,7 +172,7 @@
     <string name="store_theme_github">GitHub</string>
     <string name="store_theme_install_message">Van %1$s. Linux krijgt de kleuren en achtergronden, niet de scripts of terminalconfiguraties.</string>
     <string name="store_theme_install_message_replaces">Van %1$s. Linux krijgt de kleuren en achtergronden, niet de scripts of terminalconfiguraties.\n\nHet vervangt je %2$s.</string>
-    <string name="store_theme_install_message_over">Van %1$s. Linux krijgt de kleuren en achtergronden, niet de scripts of terminalconfiguraties.\n\nHet komt over Omarchy\'s %2$s heen; weghalen brengt dat terug.</string>
+    <string name="store_theme_install_message_over">Van %1$s. Linux krijgt de kleuren en achtergronden, niet de scripts of terminalconfiguraties.\n\nHet komt in de plaats van %2$s van Omarchy; als je het weghaalt, komt dat weer terug.</string>
     <string name="store_theme_installing">%1$s installeren… %2$d MB</string>
     <string name="store_theme_catalog_failed">kan themes.omarchy.org niet laden: %1$s</string>
     <string name="store_theme_page_changed">de pagina is gewijzigd en niet meer leesbaar</string>
@@ -188,7 +188,7 @@
     <string name="store_panel_pick">kies een gebaar</string>
     <string name="store_kind_wallpapers">bewegende achtergronden</string>
     <string name="store_kind_wallpaper">bewegende achtergrond</string>
-    <string name="store_pick_wallpaper">kies een bewegende achtergrond om te zien wat die leest</string>
+    <string name="store_pick_wallpaper">kies een bewegende achtergrond om te zien wat die uitleest</string>
     <string name="store_wallpapers_title">achtergrondenwinkel</string>
     <string name="store_chip_wallpapers">achtergronden</string>
     <string name="store_wallpaper_place_title">%1$s tonen op</string>
@@ -200,6 +200,6 @@
     <string name="store_install_both">beide installeren</string>
     <string name="store_install_all">alle %1$d installeren</string>
     <string name="store_panel_will_open">opent met %1$s</string>
-    <string name="store_wallpaper_needs_android_13">is hier misschien maar één effen kleur: achtergronden die met een shader zijn getekend hebben Android 13 nodig</string>
+    <string name="store_wallpaper_needs_android_13">toont hier misschien maar één effen kleur: achtergronden die met een shader worden getekend, hebben Android 13 nodig</string>
     <string name="store_chip_themes">thema\'s</string>
 </resources>

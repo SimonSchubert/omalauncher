@@ -47,7 +47,7 @@
     <string name="permissions_title">engedélyek</string>
     <string name="permissions_on">be · %1$s</string>
     <string name="permissions_off">ki · %1$s</string>
-    <string name="permissions_location">hely</string>
+    <string name="permissions_location">helyadatok</string>
     <string name="permissions_calendar">naptár</string>
     <string name="permissions_notifications">értesítések</string>
 </resources>

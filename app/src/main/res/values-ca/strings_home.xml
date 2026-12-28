@@ -11,8 +11,8 @@
     <string name="home_create_app">aplicació</string>
     <string name="home_create_panel">panell</string>
     <string name="home_face_invite_title">el teu propi widget de pantalla completa</string>
-    <string name="home_face_invite_text">Aquesta pàgina és teva per omplir-la amb un widget de pantalla completa: un canal, un tauler, una pàgina d\'inici, un joc. Digues què vols i %1$s ho construeix aquí.</string>
-    <string name="home_face_invite_text_no_agent">Aquesta pàgina és teva per omplir-la amb un widget de pantalla completa: un canal, un tauler, una pàgina d\'inici, un joc. Digues què vols i un agent ho construeix aquí.</string>
+    <string name="home_face_invite_text">Omple aquesta pàgina amb un widget de pantalla completa al teu gust: un canal de notícies, un tauler de control, una pàgina d\'inici, un joc. Digues què vols i %1$s ho construeix aquí.</string>
+    <string name="home_face_invite_text_no_agent">Omple aquesta pàgina amb un widget de pantalla completa al teu gust: un canal de notícies, un tauler de control, una pàgina d\'inici, un joc. Digues què vols i un agent ho construeix aquí.</string>
     <string name="home_widget_invite_title">espai per a widgets</string>
     <string name="home_widget_invite_text">Encara no hi ha res en aquesta pàgina. Omple-la amb widgets: un rellotge, el temps, una llista de tasques, els teus agents treballant. Digues què vols i %1$s ho construeix.</string>
     <string name="home_widget_invite_text_no_agent">Encara no hi ha res en aquesta pàgina. Omple-la amb widgets: un rellotge, el temps, una llista de tasques, els teus agents treballant. Digues què vols i un agent ho construeix.</string>

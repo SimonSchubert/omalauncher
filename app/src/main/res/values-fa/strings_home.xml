@@ -51,7 +51,7 @@
     <string name="home_widget_needs">نیاز به ⁨%1$s⁩</string>
     <string name="home_installing">در حال نصب…</string>
     <string name="home_install">نصب</string>
-    <string name="home_fix_with_agent">رفع با عامل</string>
+    <string name="home_fix_with_agent">رفع مشکل با عامل</string>
     <!-- A widget tile that runs Linux commands, before Linux is installed. -->
     <string name="home_widget_needs_linux">نیاز به Linux</string>
     <string name="home_widget_needs_linux_text">در Arch Linux اختیاری فرمان اجرا می‌کند</string>

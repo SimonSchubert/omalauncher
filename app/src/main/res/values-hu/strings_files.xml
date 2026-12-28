@@ -4,7 +4,7 @@
     <string name="files_cant_hand_over">nem adható át más alkalmazásnak: %1$s</string>
     <string name="files_no_app">nincs alkalmazás, amely megnyitná: %1$s</string>
     <string name="files_leads_to_nothing">nem vezet sehová</string>
-    <string name="files_cant_open">nem nyitható meg: %1$s: %2$s</string>
+    <string name="files_cant_open">nem nyitható meg: %1$s (%2$s)</string>
     <string name="files_selected">%1$d kijelölve</string>
     <string name="files_filter_hint">szűrés ebben a mappában</string>
     <string name="files_home">saját mappa</string>
@@ -46,8 +46,8 @@
     <string name="files_move_here">áthelyezés ide</string>
     <string name="files_paste_here">beillesztés ide</string>
     <string name="editor_title">Szerkesztő</string>
-    <string name="editor_cant_read">nem olvasható: %1$s: %2$s</string>
-    <string name="editor_cant_save">nem menthető: %1$s: %2$s</string>
+    <string name="editor_cant_read">nem olvasható: %1$s (%2$s)</string>
+    <string name="editor_cant_save">nem menthető: %1$s (%2$s)</string>
     <string name="editor_not_found">nem található</string>
     <string name="editor_find_hint">keresés a fájlban</string>
     <string name="editor_title_unsaved">%1$s *</string>
@@ -76,7 +76,7 @@
     <string name="editor_new_file_hint">egy útvonal a Linuxban</string>
     <string name="prompt_listening">figyelek…</string>
     <string name="prompt_hint_apps">alkalmazás megnyitása…</string>
-    <string name="prompt_hint_ask">nyiss meg egy appot, vagy kérdezz: %1$s…</string>
+    <string name="prompt_hint_ask">app megnyitása vagy %1$s kérdezése…</string>
     <string name="prompt_enter_ask">⏎ kérdezés</string>
     <string name="prompt_agent">ügynök</string>
     <string name="prompt_manage_agents">"  ügynökök kezelése…"</string>

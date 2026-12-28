@@ -21,7 +21,7 @@
     <string name="home_back_to_voice">înapoi la voce</string>
     <string name="permissions_mic">microfon</string>
     <string name="style_corners_edge">drepte</string>
-    <string name="style_corners_soft">line</string>
+    <string name="style_corners_soft">moi</string>
     <string name="style_corners_round">rotunde</string>
     <string name="style_on">da</string>
     <string name="style_off">nu</string>
@@ -33,7 +33,7 @@
     <string name="activity_settings">Setări</string>
     <string name="permissions_folders_title">dosare din telefon</string>
     <string name="permissions_folders_about">dosare cu fotografii, descărcări și documente pentru linux: în Fișiere, iar pentru agenți și scripturi prin omalauncher</string>
-    <string name="permissions_folders_sdcard">ce salvează linux în %1$s/Download sau %1$s/Documents văd și celelalte aplicații</string>
+    <string name="permissions_folders_sdcard">ce salvează linux în %1$s/Download sau %1$s/Documents e vizibil și pentru alte aplicații</string>
     <string name="permissions_folders_add">adaugă un dosar</string>
     <string name="permissions_folders_remove">elimină</string>
     <string name="permissions_folders_cant_keep">android nu a lăsat launcherul să păstreze dosarul</string>

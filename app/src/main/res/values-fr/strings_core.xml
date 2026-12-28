@@ -27,7 +27,7 @@
     <string name="style_off">non</string>
     <string name="gestures_lock_allow">activer</string>
     <string name="gestures_lock_settings">paramètres</string>
-    <string name="gestures_lock_restricted">si android dit que c’est un paramètre restreint : infos de l’appli › ⋮ › autoriser les paramètres restreints, puis active-le</string>
+    <string name="gestures_lock_restricted">si android dit que c’est un paramètre restreint : infos sur l’appli › ⋮ › autoriser les paramètres restreints, puis active-le</string>
     <string name="agents_still_running">%1$s tourne encore : ferme-le, puis désinstalle-le à nouveau</string>
     <string name="agents_install">installer</string>
     <string name="activity_settings">Paramètres</string>

@@ -58,7 +58,7 @@
 
     <string name="store_needs_newer_detail">新しいバージョンのランチャーが必要です（owl %1$d）。インストールするには、ランチャーを更新してください</string>
     <string name="store_ai_rating">AI 評価</string>
-    <string name="store_ai_rating_how">人によるレビューではありません。下の各 AI モデルがストアのほかの項目と並べて何度も比較し、そのたびにどちらが洗練されて見えるか、どちらを使い続けたいかを選びました。その結果でストア全体を順位付けし、星はそれぞれの評価の平均です。</string>
+    <string name="store_ai_rating_how">人によるレビューではありません。下の各 AI モデルがストアのほかの項目と並べて何度も比較し、そのたびにどちらが洗練されて見えるか、どちらを使い続けたいかを選びました。その結果をもとにストア全体を順位付けしています。星は各モデルの評価の平均です。</string>
     <string name="store_ai_rating_close">閉じる</string>
     <string name="store_ai_rating_by">順位付けしたモデル</string>
     <string name="store_rating_claude">Claude</string>
@@ -111,7 +111,7 @@
     <string name="store_shared_unnamed_app">アプリ</string>
     <string name="store_shared_unnamed_widget">ウィジェット</string>
     <string name="store_shared_info">共有されました%1$s · %2$.1f KB</string>
-    <string name="store_shared_warning">送り主を信頼できる場合にだけ追加してください。以下のコマンドが Arch 内であなたの権限で実行され、あなたのファイルとネットワークにアクセスできます。</string>
+    <string name="store_shared_warning">送り主を信頼できる場合にだけ追加してください。以下のコマンドは Arch 内で自分と同じ権限で実行され、自分のファイルとネットワークにアクセスできます。</string>
     <string name="store_shared_needs_newer">新しいバージョンのランチャーが必要です（owl %1$d）。追加するには、ランチャーを更新してください</string>
     <string name="store_shared_replace">以前共有された %1$s を置き換える</string>
     <string name="store_add_to_drawer">アプリドロワーに追加</string>

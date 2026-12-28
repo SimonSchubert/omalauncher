@@ -76,7 +76,7 @@
     <string name="editor_recent">recente</string>
     <string name="editor_recent_empty">Fișierele pe care le editezi apar aici.</string>
     <string name="editor_new_file_hint">o cale în Linux</string>
-    <string name="prompt_listening">ascultă…</string>
+    <string name="prompt_listening">te ascult…</string>
     <string name="prompt_hint_apps">deschide o aplicație…</string>
     <string name="prompt_hint_ask">aplicații sau întreabă %1$s…</string>
     <string name="prompt_enter_ask">⏎ întreabă</string>

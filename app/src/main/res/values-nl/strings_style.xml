@@ -14,7 +14,7 @@
     <string name="style_colored">gekleurd</string>
     <string name="style_icon_pack">iconenpakket</string>
     <string name="style_icon_pack_none">geen</string>
-    <string name="style_home_apps">apps op start</string>
+    <string name="style_home_apps">apps op startscherm</string>
     <string name="style_boxed">omkaderd</string>
     <string name="style_icon_only">alleen icoon</string>
     <string name="style_recent_apps">recente apps</string>
@@ -34,8 +34,8 @@
     <string name="style_unfolded_pages">pagina\'s</string>
     <string name="style_unfolded_columns">kolommen opengevouwen</string>
     <string name="style_corners">hoeken</string>
-    <string name="style_gaps_in">gaps binnen</string>
-    <string name="style_gaps_out">gaps buiten</string>
+    <string name="style_gaps_in">tussen widgets</string>
+    <string name="style_gaps_out">schermmarge</string>
     <string name="style_border_width">randbreedte</string>
     <string name="style_opacity">dekking</string>
     <string name="style_frosted_glass">matglas</string>
@@ -104,7 +104,7 @@
         <item quantity="other">%1$s pt · %2$d kolommen staand</item>
     </plurals>
     <string name="pages_title">pagina\'s</string>
-    <string name="pages_intro">De pagina\'s van je startscherm, van links naar rechts. Sleep er een aan ≡ om hem te verplaatsen, of gebruik toetsen: pak ≡ op met Enter en verplaats hem met de pijltjes. Het startscherm opent op de eerste met tegels; schermvullende widgets daarvoor staan links ervan.</string>
+    <string name="pages_intro">De pagina\'s van je startscherm, van links naar rechts. Sleep er een aan ≡ om hem te verplaatsen, of pak ≡ op met Enter en verplaats hem met de pijltjes. Het startscherm opent op de eerste pagina met tegels; schermvullende widgets ervoor staan links daarvan.</string>
     <string name="pages_loading">laden…</string>
     <string name="pages_remove_named">%1$s weghalen?</string>
     <string name="pages_remove_page">deze pagina weghalen?</string>
@@ -139,8 +139,8 @@
     <string name="gestures_swipe_down_nothing">omlaag swipen opent niets</string>
     <string name="gestures_double_tap_nothing">dubbeltikken doet niets</string>
     <string name="gestures_until_fixed">%1$s tot het is opgelost: %2$s</string>
-    <string name="gestures_keybar_until_fixed">de terminal-toetsenbalk is de standaard tot het is opgelost: %1$s</string>
-    <string name="gestures_strip_until_fixed">de app-balk is de standaard tot het is opgelost: %1$s</string>
+    <string name="gestures_keybar_until_fixed">je ziet de standaard-toetsenbalk in de terminal tot het is opgelost: %1$s</string>
+    <string name="gestures_strip_until_fixed">je ziet de standaard-app-balk tot het is opgelost: %1$s</string>
     <string name="style_parallax">parallax van achtergrond</string>
     <string name="gestures_store">meer panelen in de winkel</string>
     <string name="style_app_animation">animatie bij openen van apps</string>

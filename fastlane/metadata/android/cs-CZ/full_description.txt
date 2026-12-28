@@ -1,13 +1,13 @@
-Omalauncher je domovská obrazovka přátelská ke klávesnici, která přináší vzhled Omarchy na Android a vedle aplikací v telefonu umí spustit plnohodnotný systém Arch Linux ARM.
+Omalauncher je launcher, který se dobře ovládá i z klávesnice. Přináší na Android vzhled Omarchy a vedle aplikací v telefonu umí spustit plnohodnotný systém Arch Linux ARM.
 
 MOTIVY
 Vyberte si z 23 motivů Omarchy: Tokyo Night, Catppuccin, Gruvbox, Nord, Rose Pine, Kanagawa, Everforest a další. Každý motiv obarví celý launcher a má vlastní tapety, které můžete použít i jako živou tapetu.
 
-PLOCHA, WIDGETY A OBRAZOVKY
+PLOCHA A WIDGETY
 • Stránky s widgety a připnutými aplikacemi v mřížce
 • Vestavěné widgety s datem, počasím a informacemi o systému
-• Obrazovky: celá stránka nakreslená jako jeden celek, třeba stránka mangy, terminál nebo plakát ve stylu Bauhausu
-• Obchod s widgety, obrazovkami, malými aplikacemi a hrami, napsanými v malém otevřeném jazyce, který můžete sami upravovat
+• Celoobrazovkové widgety: celá stránka nakreslená jako jeden celek, třeba stránka mangy, terminál nebo plakát ve stylu Bauhausu
+• Obchod s widgety, malými aplikacemi a hrami, které jsou napsané v malém otevřeném jazyce a můžete je sami upravovat
 • Zásuvka aplikací s vyhledáváním ve všech aplikacích pro Android
 
 ARCH LINUX (VOLITELNÝ)
@@ -20,7 +20,7 @@ Launcher funguje i bez něj. Pokud ho chcete, Omalauncher stáhne Arch Linux ARM
 • Váš motiv se použije i na linuxové aplikace
 
 PROGRAMOVACÍ AGENTI
-S nainstalovaným Linuxem pošle příkazový řádek v dolní části plochy zadání programovacímu agentovi, jako je Claude Code, Codex, Copilot, Grok nebo opencode, který se otevře v terminálu. Agent vám také může vytvořit widget.
+S nainstalovaným Linuxem můžete ze zadávacího řádku v dolní části plochy poslat úkol programovacímu agentovi, jako je Claude Code, Codex, Copilot, Grok nebo opencode, který se otevře v terminálu. Agent vám také může vytvořit widget.
 
 HLAS
 Klepněte na tlačítko hlasu a mluvte se svým programovacím agentem. Odpovídá nahlas, ukazuje, co dělá, a než spustí příkaz nebo změní soubor, zeptá se. Raději píšete? Přepněte na psaní a odpovědi si čtěte. Řeč rozpoznává Android, nebo pokud si ho stáhnete, model ve vašem telefonu, takže se do Linuxu dostane jen text.

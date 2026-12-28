@@ -39,7 +39,7 @@
     <string name="store_on_home">✓ ana ekranda</string>
     <string name="store_tap_to_add">%1$d. sayfaya ekle</string>
 
-    <string name="store_reviewed">github.com/%2$s kaynağından incelenmiş %1$s</string>
+    <string name="store_reviewed">incelenmiş %1$s · github.com/%2$s</string>
     <string name="store_loading">yükleniyor…</string>
     <string name="store_empty">%1$s: henüz yok</string>
     <string name="store_no_new">%1$s: yeni bir şey yok</string>
@@ -61,7 +61,7 @@
     <string name="store_ai_rating">yapay zekâ puanı</string>
     <string name="store_ai_rating_how">Bunlar kişilerin yorumları değil. Aşağıdaki her yapay zekâ modeli bunu mağazadaki diğerlerinin yanında defalarca gördü ve her seferinde hangisinin daha özenli göründüğünü ve hangisini kullanmaya devam etmeyi tercih edeceğini seçti. Bu seçimler tüm mağazayı sıralar, yıldızlar da puanlarının ortalamasıdır.</string>
     <string name="store_ai_rating_close">kapat</string>
-    <string name="store_ai_rating_by">sıralayan</string>
+    <string name="store_ai_rating_by">sıralayan modeller</string>
     <string name="store_rating_claude">Claude</string>
     <string name="store_rating_grok">Grok</string>
     <string name="store_ai_stars">yapay zekâ puanı: 5 üzerinden %1$s yıldız</string>
@@ -135,7 +135,7 @@
         <item quantity="other">herkese açık olarak %2$d günlüğüne %1$s sitesine gönderir</item>
     </plurals>
     <string name="store_share_send_link">Ya da bağlantıyı gönder: kalıcıdır, dosyanın tamamı içindedir.</string>
-    <string name="store_share_too_big_link">Bağlantı olarak göndermek için çok büyük: paylaşmanın yolu QR kodu.</string>
+    <string name="store_share_too_big_link">Bağlantı olarak gönderilemeyecek kadar büyük: QR koduyla paylaş.</string>
     <plurals name="store_share_pasted_permanent">
         <item quantity="one">Bağlantı %1$s sitesine gider, %2$d gün sonra silinir. Aşağıdaki bağlantı kalıcıdır.</item>
         <item quantity="other">Bağlantı %1$s sitesine gider, %2$d gün sonra silinir. Aşağıdaki bağlantı kalıcıdır.</item>
@@ -154,9 +154,9 @@
     <string name="store_share_chooser">Paylaş: %1$s</string>
     <string name="store_in_store">mağazada</string>
     <string name="store_issue_info">github.com/%1$s üzerinde bir issue; incelendikten sonra herkes yükleyebilir.</string>
-    <string name="store_pr_info">Ya da ajanından bir pull request; o bir önizleme de ekleyebilir:</string>
+    <string name="store_pr_info">Ya da ajanın bir pull request açsın; önizleme de ekleyebilir:</string>
     <string name="store_create_pr">ajanla pull request oluştur</string>
-    <string name="store_open_issue">GitHub issue aç</string>
+    <string name="store_open_issue">GitHub’da issue aç</string>
     <string name="store_no_browser">açacak tarayıcı yok: %1$s</string>
     <string name="store_issue_uploads">inceleme için herkese açık olarak %1$s sitesine gönderir</string>
     <string name="store_upload_failed">✗ gönderilemedi: %1$s</string>
@@ -171,7 +171,7 @@
         <item quantity="one">%1$d tema içinde ara</item>
         <item quantity="other">%1$d tema içinde ara</item>
     </plurals>
-    <string name="store_theme_header">topluluk yapımı, themes.omarchy.org üzerinde listeli · GitHub’dan yüklenir</string>
+    <string name="store_theme_header">topluluğun yaptığı, themes.omarchy.org’da listelenen temalar · GitHub’dan yüklenir</string>
     <string name="store_theme_sort">sırala</string>
     <string name="store_theme_sort_listed">liste sırası</string>
     <string name="store_theme_sort_newest">en yeni</string>
@@ -187,7 +187,7 @@
     <string name="store_theme_github">GitHub</string>
     <string name="store_theme_install_message">Kaynak: %1$s. Linux’a renkleri ve duvar kâğıtları gelir; betikleri ve terminal yapılandırmaları gelmez.</string>
     <string name="store_theme_install_message_replaces">Kaynak: %1$s. Linux’a renkleri ve duvar kâğıtları gelir; betikleri ve terminal yapılandırmaları gelmez.\n\nSenin %2$s temanın yerine geçer.</string>
-    <string name="store_theme_install_message_over">Kaynak: %1$s. Linux’a renkleri ve duvar kâğıtları gelir; betikleri ve terminal yapılandırmaları gelmez.\n\nOmarchy’nin %2$s temasının üzerine gelir; kaldırınca o geri gelir.</string>
+    <string name="store_theme_install_message_over">Kaynak: %1$s. Linux’a renkleri ve duvar kâğıtları gelir; betikleri ve terminal yapılandırmaları gelmez.\n\nOmarchy’nin %2$s temasının yerine geçer; bunu kaldırınca o geri gelir.</string>
     <string name="store_theme_installing">yükleniyor: %1$s… %2$d MB</string>
     <string name="store_theme_catalog_failed">themes.omarchy.org yüklenemedi: %1$s</string>
     <string name="store_theme_page_changed">sayfa değişti ve okunamıyor</string>
@@ -199,7 +199,7 @@
     <string name="store_panel_gesture_title">%1$s şununla açılsın</string>
     <string name="store_panel_instead">%1$s yerine</string>
     <string name="store_panel_not_now">şimdi değil</string>
-    <string name="store_panel_on">✓ açılış: %1$s</string>
+    <string name="store_panel_on">✓ şununla açılır: %1$s</string>
     <string name="store_panel_pick">hareket seç</string>
     <string name="store_kind_wallpapers">hareketli duvar kâğıtları</string>
     <string name="store_kind_wallpaper">hareketli duvar kâğıdı</string>
@@ -211,10 +211,10 @@
     <string name="store_wallpaper_on">✓ gösterildiği yer: %1$s</string>
     <string name="store_wallpaper_pick">ekran seç</string>
     <string name="store_added_wallpaper">✓ duvar kâğıdı ayarlarında</string>
-    <string name="store_goes_with">bununla uyumlu</string>
+    <string name="store_goes_with">birlikte kullanılır</string>
     <string name="store_install_both">ikisini de yükle</string>
     <string name="store_install_all">tümünü yükle (%1$d)</string>
-    <string name="store_panel_will_open">açılış: %1$s</string>
+    <string name="store_panel_will_open">şununla açılır: %1$s</string>
     <string name="store_wallpaper_needs_android_13">burada yalnızca düz bir renk görünebilir: shader ile çizilen duvar kâğıtları Android 13 gerektirir</string>
     <string name="store_chip_themes">temalar</string>
 </resources>

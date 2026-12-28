@@ -55,7 +55,7 @@
     <string name="editor_find">ค้นหา</string>
     <string name="editor_no_wrap">ไม่ตัดบรรทัด</string>
     <string name="editor_wrap">ตัดบรรทัด</string>
-    <string name="editor_show_in_files">แสดงในไฟล์</string>
+    <string name="editor_show_in_files">แสดงในแอปไฟล์</string>
     <string name="editor_open_in_micro">เปิดใน micro</string>
     <string name="editor_save_confirm">บันทึก %1$s ไหม</string>
     <string name="editor_save_confirm_message">มีการเปลี่ยนแปลงที่ยังไม่ได้บันทึก</string>

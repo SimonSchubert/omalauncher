@@ -12,7 +12,7 @@ STARTSCHERM, WIDGETS EN FACES
 
 ARCH LINUX (OPTIONEEL)
 De launcher werkt ook zonder. Als je het wilt, downloadt Omalauncher Arch Linux ARM en draait het met proot, zonder root.
-• Linux-apps openen in hun eigen vensters, elk met een eigen kaart in Recent
+• Linux-apps openen in hun eigen vensters, elk met een eigen kaart bij de recente apps
 • Omalauncher is de Wayland-compositor, dus grafische apps zoals foot werken
 • Zoek en installeer pakketten uit Arch Linux ARM en de AUR
 • Terminalwidgets die opdrachten uitvoeren op je startscherm

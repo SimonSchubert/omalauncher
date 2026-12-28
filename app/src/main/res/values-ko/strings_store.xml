@@ -116,7 +116,7 @@
     <string name="store_added_keybar">✓ 위젯 폴더에 추가됨</string>
 
     <string name="store_needs_linux_app">Linux 필요: Arch에서 명령을 실행하므로 설정에서 Linux를 설치하면 앱 서랍에 표시됩니다</string>
-    <string name="store_needs_linux_widget">Linux 필요: Arch에서 명령을 실행하므로 설정에서 Linux를 설치할 때까지 자리표시자로 대기합니다</string>
+    <string name="store_needs_linux_widget">Linux 필요: Arch에서 명령을 실행하므로 설정에서 Linux를 설치할 때까지 자리만 표시됩니다</string>
 
     <!-- %1$s lists them by package manager, like "pacman: jq, curl; aur: yay". -->
     <string name="store_installs_packages">설치할 패키지: %1$s</string>
@@ -129,13 +129,13 @@
     <string name="store_updating">업데이트 중…</string>
     <string name="store_adding_pages">페이지 추가 중…</string>
     <!-- %1$s is why, an error message from the system. -->
-    <string name="store_load_failed">스토어를 로드할 수 없음: %1$s</string>
+    <string name="store_load_failed">스토어를 불러올 수 없음: %1$s</string>
     <string name="store_download_mismatch">다운로드한 파일이 검토된 버전과 일치하지 않습니다. 나중에 다시 시도하세요</string>
     <!-- %1$s is why, an error message. -->
     <string name="store_install_failed">설치 실패: %1$s</string>
 
     <!-- A widget someone shared with you. %1$s is what it is, like "widget". -->
-    <string name="store_shared_title">공유된 %1$s</string>
+    <string name="store_shared_title">공유받은 %1$s</string>
     <!-- %1$s is the site it's on, like "dpaste.com". -->
     <string name="store_shared_fetching">%1$s에서 가져오는 중…</string>
     <string name="store_shared_unreadable">읽을 수 없습니다</string>
@@ -150,9 +150,9 @@
     <!-- %1$d is the version of the widget language it needs. -->
     <string name="store_shared_needs_newer">최신 런처가 필요합니다(owl %1$d). 추가하려면 런처를 업데이트하세요</string>
     <!-- %1$s is its name. -->
-    <string name="store_shared_replace">이전에 공유된 %1$s 대체</string>
+    <string name="store_shared_replace">이전에 공유받은 %1$s 대체</string>
     <string name="store_add_to_drawer">앱 서랍에 추가</string>
-    <string name="store_add_to_panels">동작 패널에 추가</string>
+    <string name="store_add_to_panels">동작 설정에 추가</string>
     <string name="store_add_to_widgets_folder">위젯 폴더에 추가</string>
     <string name="store_hide_file">파일 숨기기</string>
     <string name="store_show_file">전체 파일 보기</string>
@@ -172,16 +172,16 @@
     <plurals name="store_share_uploads">
         <item quantity="other">%1$s에 %2$d일 동안 공개로 업로드합니다</item>
     </plurals>
-    <string name="store_share_send_link">또는 링크를 보내세요. 링크는 영구적이며 파일 전체가 담겨 있습니다.</string>
+    <string name="store_share_send_link">또는 링크를 보내세요. 링크는 만료되지 않으며 파일 전체가 담겨 있습니다.</string>
     <string name="store_share_too_big_link">너무 커서 링크로 보낼 수 없습니다. QR 코드로 공유하세요.</string>
     <!-- %1$s is the site, like "dpaste.com"; %2$d how many days it keeps it. -->
     <plurals name="store_share_pasted_permanent">
-        <item quantity="other">%1$s 링크이며 %2$d일 후 사라집니다. 아래 링크는 영구적입니다.</item>
+        <item quantity="other">%1$s 링크이며 %2$d일 후 만료됩니다. 아래 링크는 만료되지 않습니다.</item>
     </plurals>
     <plurals name="store_share_pasted">
-        <item quantity="other">%1$s 링크이며 %2$d일 후 사라집니다.</item>
+        <item quantity="other">%1$s 링크이며 %2$d일 후 만료됩니다.</item>
     </plurals>
-    <string name="store_share_permanent">영구적: 이미지에 파일 전체가 담겨 있습니다.</string>
+    <string name="store_share_permanent">만료되지 않음: 이미지에 파일 전체가 담겨 있습니다.</string>
     <string name="store_share_code">QR 코드 공유</string>
     <string name="store_share_link">링크 공유</string>
     <string name="store_copied">복사됨</string>
@@ -242,19 +242,19 @@
     <!-- %1$s is the theme's name, %2$d how many megabytes have downloaded. -->
     <string name="store_theme_installing">%1$s 설치 중… %2$d MB</string>
     <!-- %1$s is why, an error message from the system. -->
-    <string name="store_theme_catalog_failed">themes.omarchy.org를 로드할 수 없음: %1$s</string>
+    <string name="store_theme_catalog_failed">themes.omarchy.org를 불러올 수 없음: %1$s</string>
     <string name="store_theme_page_changed">페이지가 변경되어 읽을 수 없습니다</string>
     <!-- %1$s is what the user gave as the theme's repo. -->
     <string name="store_theme_not_github">GitHub 저장소가 아님: %1$s</string>
     <!-- %1$s is the repo, like "github.com/owner/repo". -->
     <string name="store_theme_not_on_github">%1$s은(는) GitHub에 없습니다</string>
     <string name="store_theme_no_colors">colors.toml이나 alacritty.toml이 없습니다</string>
-    <string name="store_theme_cant_move">테마를 제자리로 옮길 수 없습니다</string>
+    <string name="store_theme_cant_move">테마 파일을 옮길 수 없습니다</string>
     <string name="store_panels_title">패널 스토어</string>
     <string name="store_panel_gesture_title">%1$s 열기 동작</string>
     <string name="store_panel_instead">%1$s 대신</string>
     <string name="store_panel_not_now">나중에</string>
-    <string name="store_panel_on">✓ %1$s(으)로 열림</string>
+    <string name="store_panel_on">✓ 여는 동작: %1$s</string>
     <string name="store_panel_pick">동작 선택</string>
     <string name="store_kind_wallpapers">움직이는 배경화면</string>
     <string name="store_kind_wallpaper">움직이는 배경화면</string>
@@ -269,7 +269,7 @@
     <string name="store_goes_with">함께 쓰면 좋은 것</string>
     <string name="store_install_both">둘 다 설치</string>
     <string name="store_install_all">%1$d개 모두 설치</string>
-    <string name="store_panel_will_open">%1$s(으)로 열림</string>
+    <string name="store_panel_will_open">여는 동작: %1$s</string>
     <string name="store_wallpaper_needs_android_13">이 휴대전화에서는 단색으로만 보일 수 있습니다. 셰이더로 그리는 배경화면에는 Android 13이 필요합니다</string>
     <string name="store_chip_themes">테마</string>
 </resources>

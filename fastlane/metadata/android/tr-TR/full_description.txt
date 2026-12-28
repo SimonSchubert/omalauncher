@@ -16,7 +16,7 @@ Başlatıcı onsuz da çalışır. İstersen Omalauncher, Arch Linux ARM’ı in
 • Wayland bileşikleştiricisi Omalauncher’ın kendisi, bu yüzden foot gibi grafik uygulamalar çalışır
 • Arch Linux ARM ve AUR’dan paket ara ve yükle
 • Ana ekranında komut çalıştıran terminal widget’ları
-• Dosyalar: Linux ana klasörü ve seçtiğin telefon klasörleri için bir dosya yöneticisi; dosyaları kopyala, taşı, yeniden adlandır, sil, aç ve paylaş
+• Dosyalar: Linux ana dizini ve seçtiğin telefon klasörleri için bir dosya yöneticisi; dosyaları kopyala, taşı, yeniden adlandır, sil, aç ve paylaş
 • Temanı Linux uygulamaları da kullanır
 
 KODLAMA AJANLARI

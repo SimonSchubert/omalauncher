@@ -2,7 +2,7 @@
 <resources>
     <string name="activity_voice">Voice</string>
     <string name="files_cancel">キャンセル</string>
-    <string name="prompt_speech_no_recognizer">このスマートフォンには音声認識がありません</string>
+    <string name="prompt_speech_no_recognizer">このスマートフォンには音声認識機能がありません</string>
     <string name="prompt_speech_refused">このスマートフォンの音声認識は、ほかのアプリからの利用を許可していません</string>
     <string name="prompt_speech_failed">音声認識に失敗しました（%1$d）</string>
     <string name="prompt_speech_language">この言語では音声入力を利用できません</string>
@@ -27,7 +27,7 @@
     <string name="style_off">オフ</string>
     <string name="gestures_lock_allow">オンにする</string>
     <string name="gestures_lock_settings">設定</string>
-    <string name="gestures_lock_restricted">android が制限付き設定と表示した場合：アプリ情報 › ⋮ › 制限付き設定を許可、その後オンにしてください</string>
+    <string name="gestures_lock_restricted">「制限付き設定」と表示された場合は、アプリ情報 › ⋮ › 制限付き設定を許可 を選んでから、オンにしてください</string>
     <string name="agents_still_running">%1$s はまだ実行中です。閉じてから、もう一度削除してください</string>
     <string name="agents_install">インストール</string>
     <string name="activity_settings">設定</string>

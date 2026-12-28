@@ -36,8 +36,8 @@
     <string name="style_unfolded_pages">sayfalar</string>
     <string name="style_unfolded_columns">açıkken sütunlar</string>
     <string name="style_corners">köşeler</string>
-    <string name="style_gaps_in">iç boşluk</string>
-    <string name="style_gaps_out">dış boşluk</string>
+    <string name="style_gaps_in">widget aralığı</string>
+    <string name="style_gaps_out">kenar boşluğu</string>
     <string name="style_border_width">kenarlık</string>
     <string name="style_opacity">opaklık</string>
     <string name="style_frosted_glass">buzlu cam</string>
@@ -52,7 +52,7 @@
     <string name="style_preview">önizleme</string>
     <string name="style_preview_app">uygulama</string>
     <string name="style_reset">sıfırla</string>
-    <string name="style_differ_step">style.toml’da farklılar; bir adım hepsini ayarlar</string>
+    <string name="style_differ_step">style.toml’da farklılar; burada değiştirirsen hepsi aynı olur</string>
     <string name="style_differ">farklılar</string>
     <string name="style_custom">özel: %1$s, style.toml’dan</string>
     <string name="style_more_settings">kenarlık ve çubuk renkleri gibi daha fazla ayar: %1$s</string>
@@ -136,7 +136,7 @@
     <string name="gestures_lock">ekranı kilitle</string>
     <string name="gestures_nothing">hiçbiri</string>
     <string name="gestures_has_errors">%1$s (hatalı)</string>
-    <string name="gestures_missing">%1$s (eksik)</string>
+    <string name="gestures_missing">%1$s (bulunamadı)</string>
     <string name="gestures_edit">düzenle</string>
     <string name="gestures_lock_on">ekran kilidi açık</string>
     <string name="gestures_lock_off">ekran kilidi kapalı</string>
@@ -145,8 +145,8 @@
     <string name="gestures_stock_drawer">varsayılan çekmece</string>
     <string name="gestures_drawer_shows">çekmecede görünen: %1$s</string>
     <string name="gestures_swipe_down_nothing">aşağı kaydırma hiçbir şey açmıyor</string>
-    <string name="gestures_double_tap_nothing">çift dokunma hiçbir şey yapmaz</string>
-    <string name="gestures_until_fixed">düzeltilene kadar %1$s: %2$s</string>
+    <string name="gestures_double_tap_nothing">çift dokunma hiçbir şey yapmıyor</string>
+    <string name="gestures_until_fixed">düzeltilene kadar %1$s · %2$s</string>
     <string name="gestures_keybar_until_fixed">düzeltilene kadar varsayılan terminal tuş çubuğu kullanılıyor: %1$s</string>
     <string name="gestures_strip_until_fixed">düzeltilene kadar varsayılan son uygulamalar şeridi kullanılıyor: %1$s</string>
 

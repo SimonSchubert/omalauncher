@@ -114,7 +114,7 @@
     <!-- Speech recognition in the voice settings: the phone's recognizer, or Parakeet, downloaded on request. -->
     <string name="voice_recognition">التعرف على الكلام</string>
     <!-- Which recognizer listens: the phone's own (usually Google's), as opposed to Parakeet. -->
-    <string name="voice_recognition_phone">خدمة الهاتف</string>
+    <string name="voice_recognition_phone">المدمج في الهاتف</string>
     <string name="voice_recognition_parakeet">⁨Parakeet⁩، على هذا الهاتف</string>
     <string name="voice_parakeet_about">يتعرف Parakeet على الكلام على هذا الهاتف نفسه: بلا إنترنت، وبلا صفير، وفي 25 لغة أوروبية. حجم التنزيل ⁨%1$s⁩.</string>
     <string name="voice_parakeet_download">تنزيل</string>
@@ -128,7 +128,7 @@
     <string name="voice_parakeet_space">المساحة لا تكفي: يلزم ⁨%1$s⁩ إضافية</string>
     <string name="voice_parakeet_damaged">تلف التنزيل؛ أعد المحاولة</string>
     <!-- %1$s is a language name, like Japanese. -->
-    <string name="voice_parakeet_language">لا يعرف Parakeet اللغة ⁨%1$s⁩: تستمع خدمة الهاتف بدلا منه.</string>
+    <string name="voice_parakeet_language">لا يعرف Parakeet اللغة ⁨%1$s⁩: يُستخدم التعرف المدمج في الهاتف بدلا منه.</string>
     <!-- Reading aloud in the voice settings: the phone's text-to-speech, or Supertonic, downloaded on request. -->
     <string name="voice_reading">القراءة الصوتية</string>
     <string name="voice_reading_phone">تحويل النص إلى كلام في الهاتف</string>
@@ -172,14 +172,14 @@
     <string name="screen_ask_no">لا</string>
     <string name="screen_ask_allow">سماح</string>
     <string name="screen_ask_always">دائما</string>
-    <string name="voice_home_bubble">فقاعة على الشاشة الرئيسية</string>
+    <string name="voice_home_bubble">زر عائم على الشاشة الرئيسية</string>
     <string name="voice_screen">الشاشة</string>
     <string name="voice_screen_on">يستطيع الوكيل رؤية الشاشة واستخدامها</string>
     <string name="voice_screen_off">لا يستطيع الوكيل رؤية الشاشة</string>
-    <string name="voice_screen_why">لا يسمح android للوكيل برؤية الشاشة إلا عبر خدمة إمكانية الوصول. فعّل خدمة omalauncher في القائمة التي تُفتح: عندها يقرأ الوكيل الشاشة، وينقر ويكتب فقط في التطبيقات التي تسمح بها. الخدمة نفسها تقفل الشاشة عند النقر المزدوج</string>
+    <string name="voice_screen_why">لا يسمح android للوكيل برؤية الشاشة إلا عبر خدمة تسهيل الاستخدام. فعّل خدمة omalauncher في القائمة التي تُفتح: عندها يقرأ الوكيل الشاشة، وينقر ويكتب فقط في التطبيقات التي تسمح بها. الخدمة نفسها تقفل الشاشة عند النقر المزدوج</string>
     <string name="voice_message_waits">ستصل رسالتك إلى ⁨%1$s⁩ عند الانتهاء من هذه المهمة</string>
     <string name="voice_assistant">مساعد الهاتف</string>
-    <string name="voice_assistant_on">اضغط مطولًا على زر التشغيل أو اسحب من زاوية سفلية للتحدث فوق أي تطبيق</string>
-    <string name="voice_assistant_off">اختر ⁨%1$s⁩ تطبيقًا للمساعد الرقمي، ثم اضغط مطولًا على زر التشغيل أو اسحب من زاوية سفلية للتحدث فوق أي تطبيق</string>
-    <string name="voice_assistant_texts">يمنح android المساعد أيضًا الوصول إلى رسائلك وسجل المكالمات. لكن لا تستطيع الأدوات استخدامها حتى تسمح بذلك</string>
+    <string name="voice_assistant_on">اضغط مطولا على زر التشغيل أو اسحب من زاوية سفلية للتحدث من أي تطبيق</string>
+    <string name="voice_assistant_off">اختر ⁨%1$s⁩ تطبيقا للمساعد الرقمي، ثم اضغط مطولا على زر التشغيل أو اسحب من زاوية سفلية للتحدث من أي تطبيق</string>
+    <string name="voice_assistant_texts">يمنح android المساعد أيضا الوصول إلى رسائلك وسجل المكالمات. لكن لا تستطيع الأدوات استخدامها حتى تسمح بذلك</string>
 </resources>

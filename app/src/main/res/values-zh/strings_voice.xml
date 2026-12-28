@@ -6,12 +6,12 @@
     <string name="voice_starting">正在启动</string>
     <string name="voice_needs_ok">需要你确认 · %1$s</string>
     <string name="voice_working">工作中 · %1$s</string>
-    <string name="voice_tap_over">点按以打断</string>
+    <string name="voice_tap_over">点按打断</string>
     <string name="voice_tap">点按说话</string>
     <string name="voice_allow_all">全部允许</string>
     <string name="voice_new">新对话</string>
     <string name="voice_resume">继续上次</string>
-    <string name="voice_no_speech">“语音”需要语音识别，但这部手机没有。请安装一个，例如 Google 的语音识别和合成，并在 Android 的语音输入设置中选择它。或者改为打字。</string>
+    <string name="voice_no_speech">“语音”需要语音识别，但这部手机没有。请安装一个，例如 Google 的语音识别和合成，并在 Android 的语音输入设置中选择它。也可以直接打字。</string>
     <string name="voice_input_settings">语音输入</string>
     <string name="voice_type">打字</string>
     <string name="voice_no_agent">“语音”可与 Linux 中的编程智能体对话。安装一个即可开始。</string>
@@ -22,7 +22,7 @@
         <item quantity="other">%1$d 步</item>
     </plurals>
     <string name="voice_message">发消息给 %1$s</string>
-    <string name="voice_answer_hint">是、不，或者改做什么</string>
+    <string name="voice_answer_hint">是、不，或直接说明该怎么做</string>
     <string name="voice_send">发送</string>
     <string name="voice_erase">清除刚才说的话</string>
     <string name="voice_stop">停止</string>
@@ -30,8 +30,8 @@
     <string name="voice_allow">允许</string>
     <string name="voice_always">始终允许</string>
     <string name="voice_deny">拒绝</string>
-    <string name="voice_or_type">或输入“是”“不”，或者改做什么</string>
-    <string name="voice_or_say">或点按圆圈，说“是”“不”，或者改做什么</string>
+    <string name="voice_or_type">或输入“是”“不”，或直接说明该怎么做</string>
+    <string name="voice_or_say">或点按圆圈，说“是”“不”，或直接说明该怎么做</string>
     <string name="voice_tap_close">点按关闭</string>
     <string name="voice_step_run">运行：%1$s</string>
     <string name="voice_step_read">读取 %1$s</string>
@@ -65,7 +65,7 @@
     <string name="voice_cant_start">无法启动 %1$s：%2$s</string>
     <string name="voice_restarted">%1$s 停止了，已重新启动；请再问一次</string>
     <string name="voice_stopped">%1$s 停止了：%2$s</string>
-    <string name="voice_nothing_to_say">%1$s 回答了，但什么也没说</string>
+    <string name="voice_nothing_to_say">%1$s 的回答是空的</string>
     <string name="voice_no_answer">%1$s 还没有回答；可能额度用完了，或者没有登录</string>
     <string name="voice_quiet">%1$s 已经两分钟没动静了；如果卡住了就停止它</string>
     <string name="voice_offline">没有网络：手机联网之前 %1$s 无法回答</string>
@@ -82,8 +82,8 @@
     <string name="voice_no_voice">这部手机还没有%1$s的语音：请在文字转语音设置中下载一个。</string>
     <string name="voice_sample">回复听起来会是这样。</string>
     <string name="voice_recognition">语音识别</string>
-    <string name="voice_recognition_phone">手机自带的</string>
-    <string name="voice_recognition_parakeet">Parakeet，在这部手机上</string>
+    <string name="voice_recognition_phone">手机自带</string>
+    <string name="voice_recognition_parakeet">Parakeet，本机运行</string>
     <string name="voice_parakeet_about">Parakeet 直接在这部手机上识别语音：离线运行，没有提示音，支持 25 种欧洲语言。需要下载 %1$s。</string>
     <string name="voice_parakeet_download">下载</string>
     <string name="voice_parakeet_mobile_data">你正在使用移动数据</string>
@@ -97,7 +97,7 @@
     <string name="voice_parakeet_language">Parakeet 不支持%1$s：改用手机自带的语音识别。</string>
     <string name="voice_reading">朗读</string>
     <string name="voice_reading_phone">手机自带的文字转语音</string>
-    <string name="voice_reading_supertonic">Supertonic，在这部手机上</string>
+    <string name="voice_reading_supertonic">Supertonic，本机运行</string>
     <string name="voice_supertonic_about">Supertonic 直接在这部手机上朗读回复：离线运行，声音自然，支持 31 种语言。需要下载 %1$s。</string>
     <string name="voice_supertonic_delete">删除 Supertonic · %1$s</string>
     <string name="voice_supertonic_language">Supertonic 不支持%1$s：改用手机自带的文字转语音朗读。</string>
@@ -125,14 +125,14 @@
     <string name="screen_ask_no">不允许</string>
     <string name="screen_ask_allow">允许</string>
     <string name="screen_ask_always">始终允许</string>
-    <string name="voice_home_bubble">主屏幕气泡</string>
+    <string name="voice_home_bubble">主屏幕悬浮球</string>
     <string name="voice_screen">屏幕</string>
-    <string name="voice_screen_on">智能体可以查看和使用屏幕</string>
+    <string name="voice_screen_on">智能体可以查看和操作屏幕</string>
     <string name="voice_screen_off">智能体无法查看屏幕</string>
     <string name="voice_screen_why">android 只允许智能体通过无障碍服务查看屏幕。请在打开的列表中开启 omalauncher 的服务：之后智能体会读取屏幕，并只在你允许的应用中点按和输入。同一个服务也会在双击时锁屏</string>
     <string name="voice_message_waits">这项完成后，你的消息会发给 %1$s</string>
     <string name="voice_assistant">手机助理</string>
-    <string name="voice_assistant_on">按住电源键或从底部角落滑入，即可在任何应用上方说话</string>
-    <string name="voice_assistant_off">将 %1$s 选为数字助理应用，然后按住电源键或从底部角落滑入，即可在任何应用上方说话</string>
+    <string name="voice_assistant_on">按住电源键或从屏幕底角向内滑动，即可在任何应用中对话</string>
+    <string name="voice_assistant_off">将 %1$s 选为数字助理应用，然后按住电源键或从屏幕底角向内滑动，即可在任何应用中对话</string>
     <string name="voice_assistant_texts">android 还会让助理访问你的短信和通话记录。在你允许之前，小组件仍然无法使用它们</string>
 </resources>

@@ -28,7 +28,7 @@
     <string name="gestures_lock_allow">activa</string>
     <string name="gestures_lock_settings">configuració</string>
     <string name="gestures_lock_restricted">si android diu que és una configuració restringida: informació de l\'aplicació › ⋮ › permet la configuració restringida, i després activa-ho</string>
-    <string name="agents_still_running">%1$s encara s\'executa: tanca\'l i després treu-lo de nou</string>
+    <string name="agents_still_running">%1$s encara s\'executa: tanca\'l i després torna\'l a treure</string>
     <string name="agents_install">instal·la</string>
     <string name="activity_settings">Configuració</string>
     <string name="permissions_folders_title">carpetes del telèfon</string>
@@ -36,7 +36,7 @@
     <string name="permissions_folders_sdcard">el que linux desa a %1$s/Download o %1$s/Documents també ho veuen altres aplicacions</string>
     <string name="permissions_folders_add">afegeix una carpeta</string>
     <string name="permissions_folders_remove">treu</string>
-    <string name="permissions_folders_cant_keep">android no ha deixat que el launcher mantingui aquesta carpeta</string>
+    <string name="permissions_folders_cant_keep">android no ha deixat que el launcher conservi l\'accés a aquesta carpeta</string>
     <string name="permissions_folders_no_picker">aquest telèfon no té selector de carpetes</string>
     <string name="permissions_restricted_settings">toca ⋮ › permet la configuració restringida, i torna-ho a provar</string>
     <string name="agents_title">agents de programació</string>

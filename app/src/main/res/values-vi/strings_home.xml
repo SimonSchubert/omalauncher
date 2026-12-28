@@ -41,7 +41,7 @@
     </plurals>
     <!-- %1$d problems more than the banner shows; errors.txt is a file name. -->
     <plurals name="home_file_problems_more">
-        <item quantity="other">thêm %1$d lỗi trong errors.txt · chạm để ẩn</item>
+        <item quantity="other">còn %1$d lỗi trong errors.txt · chạm để ẩn</item>
     </plurals>
     <string name="home_file_problems_hide">chạm để ẩn</string>
 

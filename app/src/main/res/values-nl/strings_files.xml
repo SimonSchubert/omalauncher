@@ -7,7 +7,7 @@
     <string name="files_cant_open">kan %1$s niet openen: %2$s</string>
     <string name="files_selected">%1$d geselecteerd</string>
     <string name="files_filter_hint">deze map filteren</string>
-    <string name="files_home">persoonlijk</string>
+    <string name="files_home">thuismap</string>
     <string name="files_place_config">config</string>
     <string name="files_place_downloads">downloads</string>
     <string name="files_place_phone_folders">telefoonmappen</string>

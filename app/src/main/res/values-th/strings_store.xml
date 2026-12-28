@@ -51,7 +51,7 @@
     <string name="store_badge_new">ใหม่</string>
     <string name="store_needs_newer_detail">ต้องใช้ลอนเชอร์เวอร์ชันใหม่กว่า (owl %1$d) อัปเดตลอนเชอร์เพื่อติดตั้ง</string>
     <string name="store_ai_rating">คะแนนจาก AI</string>
-    <string name="store_ai_rating_how">ไม่ใช่รีวิวจากผู้ใช้ โมเดล AI แต่ละตัวด้านล่างได้ดูรายการนี้เทียบกับรายการอื่นในร้านหลายครั้ง และถูกถามทุกครั้งว่าอันไหนดูประณีตกว่า และอันไหนที่คุณน่าจะอยากใช้ต่อมากกว่า ผลการเลือกเหล่านั้นใช้จัดอันดับทั้งร้าน และดาวคือค่าเฉลี่ยของคะแนนจากทุกโมเดล</string>
+    <string name="store_ai_rating_how">ไม่ใช่รีวิวจากผู้ใช้ โมเดล AI แต่ละตัวด้านล่างได้ดูรายการนี้เทียบกับรายการอื่นในร้านหลายครั้ง และถูกถามทุกครั้งว่าอันไหนดูประณีตกว่า และอันไหนน่าใช้ต่อมากกว่า ผลการเลือกเหล่านั้นใช้จัดอันดับทั้งร้าน และดาวคือค่าเฉลี่ยของคะแนนจากทุกโมเดล</string>
     <string name="store_ai_rating_close">ปิด</string>
     <string name="store_ai_rating_by">จัดอันดับโดย</string>
     <string name="store_rating_claude">Claude</string>
@@ -169,7 +169,7 @@
     <string name="store_theme_installing">กำลังติดตั้ง %1$s… %2$d MB</string>
     <string name="store_theme_catalog_failed">โหลด themes.omarchy.org ไม่ได้: %1$s</string>
     <string name="store_theme_page_changed">หน้าเว็บเปลี่ยนไปและอ่านไม่ได้</string>
-    <string name="store_theme_not_github">ไม่ใช่ที่เก็บ GitHub: %1$s</string>
+    <string name="store_theme_not_github">ไม่ใช่ repo ของ GitHub: %1$s</string>
     <string name="store_theme_not_on_github">ไม่มี %1$s บน GitHub</string>
     <string name="store_theme_no_colors">ไม่มี colors.toml หรือ alacritty.toml</string>
     <string name="store_theme_cant_move">ย้ายธีมไปยังตำแหน่งที่ต้องการไม่ได้</string>
@@ -181,7 +181,7 @@
     <string name="store_panel_pick">เลือกท่าทางสัมผัส</string>
     <string name="store_kind_wallpapers">วอลเปเปอร์เคลื่อนไหว</string>
     <string name="store_kind_wallpaper">วอลเปเปอร์เคลื่อนไหว</string>
-    <string name="store_pick_wallpaper">เลือกวอลเปเปอร์เคลื่อนไหวเพื่อดูว่าอ่านอะไรบ้าง</string>
+    <string name="store_pick_wallpaper">เลือกวอลเปเปอร์เคลื่อนไหวเพื่อดูว่าอ่านข้อมูลอะไรบ้าง</string>
     <string name="store_wallpapers_title">ร้านวอลเปเปอร์</string>
     <string name="store_chip_wallpapers">วอลเปเปอร์</string>
     <string name="store_wallpaper_place_title">แสดง %1$s บน</string>

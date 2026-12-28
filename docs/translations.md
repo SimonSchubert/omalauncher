@@ -31,38 +31,38 @@ wrong form of address. Whether a sentence reads well is up to you.
 
 | Folder | Language | Address |
 |---|---|---|
-| ar | Arabic | neutral: verbal nouns for actions, masculine singular where a command is needed |
-| b+zh+Hant | Traditional Chinese | 你, Taiwanese terms |
+| ar | Arabic | neutral: verbal nouns for actions, masculine singular where a command is needed; no tanween or optional vowel marks (أيضا, لاحقا); accessibility is "تسهيل الاستخدام" and restricted settings "الإعدادات المحظورة", as in Android; the voice bubble is "زر الصوت العائم" |
+| b+zh+Hant | Traditional Chinese | 你, Taiwanese terms: 家目錄 for the home folder, 這支手機 for this phone; the voice bubble is "浮動按鈕"; a space between Chinese and Latin text |
 | bg | Bulgarian | formal: вие, lower case, nouns for actions on labels (инсталиране, премахване); Voice is "Глас", the launcher "лаунчер", the app drawer "списък с приложения" |
-| ca | Catalan | informal: tu, commands on labels (instal·la, treu); Voice is "Veu", "widget" and "launcher" stay as they are |
-| cs | Czech | formal: vy, lower case |
+| ca | Catalan | informal: tu, commands on labels (instal·la, treu), infinitives for the install's stages; Voice is "Veu", the strip "tira d'aplicacions", the voice bubble "bombolla", as Android calls bubbles; "widget" and "launcher" stay as they are |
+| cs | Czech | formal: vy, lower case; infinitives for actions on labels (nainstalovat, odebrat); "widget" and "launcher" are declined (widgety, launcheru); Voice is "Hlas", the voice bubble "plovoucí tlačítko", the prompt bar "zadávací řádek" |
 | da | Danish | informal: du |
 | de | German | informal: du, all lower case wherever the English is |
 | el | Greek | informal: εσύ, nouns for actions on labels; "widget" and "launcher" stay as they are |
 | es | Spanish | informal: tú, words understood in Spain and Latin America |
-| fa | Persian | polite: شما |
+| fa | Persian | polite: شما; the voice bubble is "حبابک", as Android calls bubbles; loading is "بار کردن", downloading "بارگیری", uploading "بارگذاری"; no hamza on a final ه (برنامه, not برنامهٔ) |
 | fi | Finnish | informal: sinä, mostly through verb endings; Voice is "Puhe", the launcher "käynnistin" |
-| fr | French | informal: tu |
+| fr | French | informal: tu; Voice is "Voix" and its bubble "bulle", "widget" and "launcher" stay as they are; "touche" in instructions; never "plus de" for "more", it also reads as "no more"; a no-break space before : ; ? ! » and after « |
 | hr | Croatian | formal: vi, lower case; buttons are short singular imperatives (dopusti, ukloni), as in Android; the launcher is "pokretač", "widget" is declined (widgeti, widgeta) |
-| hu | Hungarian | informal: te |
+| hu | Hungarian | informal: te, also in the store listing and the `.owl` sets; nouns for actions on labels (telepítés, eltávolítás); Voice is "Hang", its bubble "lebegő gomb", the prompt bar "beviteli sáv", a GitHub repo "repó"; "widget" and "launcher" take endings (widgetek, launchert) |
 | in | Indonesian | informal: kamu, -mu on nouns (widget-mu, jawabanmu); "tidak bisa", not "tidak dapat"; the voice bubble is "balon", as Android calls bubbles; "text-to-speech" and "login" stay as in Android |
-| it | Italian | informal: tu |
-| ja | Japanese | polite: です/ます in sentences, plain nouns on labels |
-| ko | Korean | polite: -세요 for requests, -습니다 for statements, plain nouns on labels |
+| it | Italian | informal: tu, commands on buttons (installa, rimuovi), nouns for work in progress (installazione di…); Voice is "Voce", without an article; the voice bubble is "bolla", as Android calls bubbles; "widget" and "launcher" stay as they are; no article or "al" right before a number or date (al 80% is wrong) |
+| ja | Japanese | polite: です/ます in sentences, plain nouns on labels; no あなた (自分 where needed); Voice stays "Voice", its bubble is "Voice のバブル", as Android calls bubbles |
+| ko | Korean | polite: -세요 for requests, -습니다 for statements, plain nouns on labels; setting up Linux is "설치" ("설정" is settings), the voice bubble is "플로팅 버튼"; "사용 안 함" with spaces |
 | nb | Norwegian (Bokmål) | informal: du; "widget" (widgeten, widgeter) and "launcher" stay as they are |
-| nl | Dutch | informal: je |
-| pl | Polish | informal: ty, avoiding gendered past forms |
+| nl | Dutch | informal: je; a coding agent is "hij"; permissions are "rechten", as in Android; the voice bubble is "zwevende spraakknop"; "widget" and "launcher" stay as they are |
+| pl | Polish | informal: ty, avoiding gendered past forms; Voice is "Głos", the voice bubble is "dymek", as Android calls bubbles; "linux" and "launcher" are declined (linuksa, launchera) |
 | pt | Brazilian Portuguese | você |
-| ro | Romanian | informal: tu |
+| ro | Romanian | informal: tu; buttons are short imperatives (instalează, elimină), what is happening is impersonal (se instalează, se citește); Voice is "Voce", the voice bubble "buton flotant" |
 | ru | Russian | formal: вы, lower case |
 | sk | Slovak | formal: vy, lower case; "widget" and "launcher" are declined (widgety, launchera) |
 | sl | Slovenian | formal: vi, lower case; buttons are short singular imperatives (dovoli, odstrani), as in Android; plurals have a dual; a widget is "pripomoček", the launcher "zaganjalnik", the app drawer "predal z aplikacijami", Voice is "Glas" |
 | sv | Swedish | informal: du |
-| th | Thai | neutral and polite, คุณ where needed, no ครับ/ค่ะ |
-| tr | Turkish | informal: sen |
+| th | Thai | neutral and polite, คุณ where needed, no ครับ/ค่ะ; Voice stays "Voice", its bubble is "บับเบิล Voice"; Files inside a sentence is "แอปไฟล์" |
+| tr | Turkish | informal: sen; Voice is "Ses", the voice bubble "ses baloncuğu", as Android calls bubbles; the launcher is "başlatıcı", "widget" takes its endings after an apostrophe (widget’lar); no case endings on placeholders: add a noun (%1$s ajanına) |
 | uk | Ukrainian | formal: ви, lower case |
-| vi | Vietnamese | bạn |
-| zh | Simplified Chinese | 你 |
+| vi | Vietnamese | bạn; a widget is "tiện ích", "launcher" stays; removing is "gỡ", only Linux itself and files are "xóa"; "more" is "khác" or "xem thêm", never a bare "thêm" (add); the voice bubble is "bong bóng", as Android calls bubbles |
+| zh | Simplified Chinese | 你, mainland terms; the voice bubble is "悬浮球", a coding agent "编程智能体", a full-screen widget "全屏小组件" |
 
 ## Terms
 
