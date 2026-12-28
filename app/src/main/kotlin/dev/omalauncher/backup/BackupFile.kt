@@ -9,6 +9,7 @@ import org.apache.commons.compress.archivers.tar.TarArchiveInputStream
 import org.apache.commons.compress.archivers.tar.TarArchiveOutputStream
 import org.json.JSONArray
 import org.json.JSONObject
+import java.io.EOFException
 import java.io.File
 import java.io.FileInputStream
 import java.io.FileNotFoundException
@@ -18,6 +19,7 @@ import java.io.OutputStream
 import java.nio.file.Files
 import java.util.zip.GZIPInputStream
 import java.util.zip.GZIPOutputStream
+import java.util.zip.ZipException
 
 typealias SavedPrefs = Map<String, Map<String, Any>>
 
@@ -103,6 +105,19 @@ object BackupFile {
 
     @WorkerThread
     fun unpack(
+        input: InputStream,
+        target: File,
+        versionCode: Int,
+    ): BackupInfo =
+        try {
+            unpackWhole(input, target, versionCode)
+        } catch (e: EOFException) {
+            throw NotABackup(e)
+        } catch (e: ZipException) {
+            throw NotABackup(e)
+        }
+
+    private fun unpackWhole(
         input: InputStream,
         target: File,
         versionCode: Int,

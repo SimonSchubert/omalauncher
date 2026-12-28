@@ -278,7 +278,7 @@ class BackupTest {
         assertThrows(NotABackup::class.java) { BackupFile.unpack(ByteArray(0).inputStream(), out, 60) }
         val whole = export()
         for (size in listOf(whole.size / 2, whole.size - 4)) {
-            assertThrows(IOException::class.java) { BackupFile.unpack(whole.copyOf(size).inputStream(), tmp.newFolder(), 60) }
+            assertThrows(NotABackup::class.java) { BackupFile.unpack(whole.copyOf(size).inputStream(), tmp.newFolder(), 60) }
         }
     }
 
