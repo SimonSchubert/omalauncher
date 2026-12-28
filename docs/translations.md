@@ -42,7 +42,7 @@ wrong form of address. Whether a sentence reads well is up to you.
 | es | Spanish | informal: tú, words understood in Spain and Latin America |
 | fa | Persian | polite: شما; the voice bubble is "حبابک", as Android calls bubbles; loading is "بار کردن", downloading "بارگیری", uploading "بارگذاری"; no hamza on a final ه (برنامه, not برنامهٔ) |
 | fi | Finnish | informal: sinä, mostly through verb endings; Voice is "Puhe", the launcher "käynnistin" |
-| fr | French | informal: tu |
+| fr | French | informal: tu; Voice is "Voix" and its bubble "bulle", "widget" and "launcher" stay as they are; "touche" in instructions; never "plus de" for "more", it also reads as "no more"; a no-break space before : ; ? ! » and after « |
 | hr | Croatian | formal: vi, lower case; buttons are short singular imperatives (dopusti, ukloni), as in Android; the launcher is "pokretač", "widget" is declined (widgeti, widgeta) |
 | hu | Hungarian | informal: te, also in the store listing and the `.owl` sets; nouns for actions on labels (telepítés, eltávolítás); Voice is "Hang", its bubble "lebegő gomb", the prompt bar "beviteli sáv", a GitHub repo "repó"; "widget" and "launcher" take endings (widgetek, launchert) |
 | in | Indonesian | informal: kamu, -mu on nouns (widget-mu, jawabanmu); "tidak bisa", not "tidak dapat"; the voice bubble is "balon", as Android calls bubbles; "text-to-speech" and "login" stay as in Android |

@@ -15,8 +15,8 @@
     <string name="linux_step_packages">Installation des paquets</string>
     <string name="linux_step_keymap">Compilation de la disposition du clavier</string>
     <string name="linux_step_agent">Installation de %1$s</string>
-    <string name="linux_step_downloaded">%1$d sur %2$d Mo</string>
-    <string name="linux_step_downloaded_unknown">%1$d Mo</string>
+    <string name="linux_step_downloaded">%1$d sur %2$d Mo</string>
+    <string name="linux_step_downloaded_unknown">%1$d Mo</string>
     <string name="linux_step_extract_start">Démarrage</string>
     <plurals name="linux_step_extracted">
         <item quantity="one">%d fichier</item>
@@ -32,9 +32,9 @@
     <string name="linux_error_out_of_space">le téléphone n’a plus de place ; Linux a besoin d’environ %1$s libres ; libère de la place, puis réessaie</string>
     <string name="linux_error_http">échec du téléchargement : HTTP %1$d</string>
     <string name="linux_error_cut_short">le téléchargement s’est interrompu ; réessaie pour le reprendre</string>
-    <string name="linux_error_move_download">impossible de mettre le téléchargement en place</string>
+    <string name="linux_error_move_download">impossible de déplacer le fichier téléchargé</string>
     <string name="linux_error_cant_run">Linux ne peut pas lancer de commandes ici (exit %1$d)</string>
-    <string name="linux_error_kernel">le noyau de ce téléphone empêche les programmes Linux d’en lancer d’autres, l’installation ne peut donc pas continuer. les ROM custom avec un noyau 4.14 ont besoin du commit 05b289263772 de la part de leur mainteneur ; voir l’issue github #105</string>
+    <string name="linux_error_kernel">le noyau de ce téléphone empêche les programmes Linux d’en lancer d’autres, l’installation ne peut donc pas continuer. pour une ROM custom avec un noyau 4.14, c’est à son mainteneur d’y intégrer le commit 05b289263772 ; voir l’issue github #105</string>
     <string name="linux_error_command">`%1$s` a échoué (exit %2$d)</string>
 
     <string name="linux_job_installing">installation</string>
@@ -56,7 +56,7 @@
     <string name="linux_agent_cursor">L’agent de Cursor pour le terminal</string>
     <string name="linux_agent_antigravity">L’agent de code Gemini de Google</string>
     <string name="linux_agent_pi">Agent de code minimal et extensible</string>
-    <string name="linux_agent_hermes">L’agent de Nous Research, environ 2,5 Go</string>
+    <string name="linux_agent_hermes">L’agent de Nous Research, environ 2,5 Go</string>
     <string name="linux_agent_omp">Pi avec outils et plugins intégrés</string>
     <string name="linux_agent_ori">L’agent de code d’OpenRouter</string>
     <string name="linux_agent_muse">L’agent de code de Meta</string>
@@ -73,27 +73,27 @@
     <string name="linux_welcome_body">Les thèmes et fonds d’écran d’Omarchy, tes applis Android et des widgets pour l’écran d’accueil. Arch Linux ajoute des applis de terminal et des agents de code, maintenant ou plus tard dans les paramètres.</string>
     <string name="linux_welcome_linux">linux</string>
     <string name="linux_welcome_choice">installer aussi Arch Linux</string>
-    <string name="linux_welcome_choice_detail">applis de terminal, agents, pacman · ~1 Go à télécharger, 3 Go d’espace</string>
+    <string name="linux_welcome_choice_detail">applis de terminal, agents, pacman · ~1 Go à télécharger, 3 Go d’espace</string>
     <string name="linux_welcome_start">commencer</string>
     <string name="linux_welcome_start_linux">commencer et installer linux</string>
-    <string name="linux_welcome_start_hint">Télécharge le fond d’écran du thème maintenant, et les autres thèmes d’Omarchy (environ 70 Mo) en arrière-plan.</string>
-    <string name="linux_welcome_start_linux_hint">Linux télécharge environ 1 Go, donc le Wi-Fi est conseillé, et prend 3 Go d’espace. Il s’installe en arrière-plan en 10 à 20 minutes ; l’écran d’accueil est prêt tout de suite.</string>
+    <string name="linux_welcome_start_hint">Le fond d’écran du thème se télécharge maintenant, les autres thèmes d’Omarchy (environ 70 Mo) en arrière-plan.</string>
+    <string name="linux_welcome_start_linux_hint">Linux télécharge environ 1 Go, donc le Wi-Fi est conseillé, et prend 3 Go d’espace. Il s’installe en arrière-plan en 10 à 20 minutes ; l’écran d’accueil est prêt tout de suite.</string>
     <string name="linux_welcome_getting">téléchargement de %1$s</string>
     <string name="linux_welcome_theme_failed">le thème ne s’est pas téléchargé</string>
     <string name="linux_welcome_wallpaper">télécharger son fond d’écran</string>
     <string name="linux_welcome_skip">continuer sans fonds d’écran</string>
-    <string name="linux_welcome_skip_hint">Les couleurs du thème s’appliquent quand même. Le launcher réessaiera plus tard, ou télécharge-les dans paramètres › style.</string>
+    <string name="linux_welcome_skip_hint">Les couleurs du thème s’appliquent quand même. Le launcher réessaiera plus tard ; tu peux aussi les télécharger dans paramètres › style.</string>
 
     <string name="linux_agents_label">agents de code</string>
     <string name="linux_agents_hint">Choisis ceux à installer avec Linux. Tu pourras en ajouter ou en retirer plus tard dans les paramètres.</string>
     <string name="linux_theme_label">thème</string>
-    <string name="linux_more_themes">plus de thèmes ›</string>
+    <string name="linux_more_themes">autres thèmes ›</string>
 
     <string name="linux_progress_title">installation de linux</string>
     <string name="linux_progress_stopped">installation arrêtée</string>
     <string name="linux_try_again">réessayer</string>
     <string name="linux_cancel_install">annuler l’installation</string>
-    <string name="linux_progress_background">Tu peux fermer ceci et utiliser le launcher ; l’installation continue en arrière-plan.</string>
+    <string name="linux_progress_background">Tu peux fermer cet écran et utiliser le launcher ; l’installation continue en arrière-plan.</string>
     <string name="linux_output">sortie</string>
     <string name="linux_output_less">moins</string>
     <string name="linux_output_more">plus</string>
@@ -101,7 +101,7 @@
     <string name="linux_title">linux</string>
     <string name="linux_removing">suppression de linux…</string>
     <string name="linux_offer_title">arch linux, en option</string>
-    <string name="linux_offer_body">Applis Linux, widgets de terminal, agents de code, pacman et Fichiers. Environ 1 Go à télécharger et 3 Go d’espace ; s’installe en arrière-plan.</string>
+    <string name="linux_offer_body">Applis Linux, widgets de terminal, agents de code, pacman et Fichiers. Environ 1 Go à télécharger et 3 Go d’espace ; s’installe en arrière-plan.</string>
     <string name="linux_install">installer linux</string>
     <plurals name="linux_install_with_agents">
         <item quantity="one">installer linux et %d agent</item>
@@ -113,14 +113,14 @@
     <string name="linux_measuring">calcul…</string>
     <string name="linux_remove">supprimer linux</string>
     <string name="linux_remove_ask">supprimer linux ?</string>
-    <string name="linux_remove_body">Supprime les applis Linux, les agents de code, les paquets et tout ce qui est dans /root, comme Downloads. Les thèmes, fonds d’écran, widgets et ton écran d’accueil restent.</string>
+    <string name="linux_remove_body">Les applis Linux, les agents de code, les paquets et tout ce qui est dans /root, comme Downloads, seront supprimés. Tes thèmes, fonds d’écran, widgets et ton écran d’accueil restent.</string>
     <string name="linux_remove_confirm">supprimer</string>
     <string name="linux_cancel">annuler</string>
     <string name="linux_gpu_title">accélération gpu</string>
     <string name="linux_gpu_on">activée · %1$s · pour les applis ouvertes à partir de maintenant</string>
-    <string name="linux_gpu_off_failed">désactivée : le GPU a échoué à sa vérification après une mise à jour du système</string>
+    <string name="linux_gpu_off_failed">désactivée : le GPU n’a pas passé la vérification après une mise à jour du système</string>
     <string name="linux_gpu_waiting">activée · en attente de vérification</string>
-    <string name="linux_gpu_failed">le GPU a échoué à sa vérification ; les applis restent en rendu logiciel</string>
+    <string name="linux_gpu_failed">le GPU n’a pas passé la vérification ; les applis restent en rendu logiciel</string>
     <string name="linux_gpu_offer">expérimental · %1$s · applis et jeux OpenGL et Vulkan plus rapides ; les applis de terminal ne changent pas</string>
     <string name="linux_retry">réessayer</string>
     <string name="linux_gpu_turn_off">désactiver</string>
@@ -135,7 +135,7 @@
     <string name="linux_stop">arrêter</string>
     <string name="linux_start">démarrer</string>
     <string name="linux_stop_ask">arrêter linux ?</string>
-    <string name="linux_stop_body">Ferme les applis Linux, les terminaux et les agents de code, et met fin à ce qu’ils faisaient. Rien n’est supprimé. Les widgets et applis qui ont besoin de Linux attendent que tu le redémarres ici.</string>
+    <string name="linux_stop_body">Les applis Linux, les terminaux et les agents de code se ferment, et ce qu’ils faisaient s’interrompt. Rien n’est supprimé. Les widgets et applis qui ont besoin de Linux attendent que tu le redémarres ici.</string>
     <string name="linux_stop_confirm">arrêter</string>
 
     <string name="linux_notification_channel">Session Linux</string>
@@ -194,12 +194,12 @@
     <string name="link_title">connecter un appareil</string>
     <string name="link_ask">%1$s veut se connecter à cet appareil</string>
     <string name="link_what">une fois connecté, il peut lister, ajouter, modifier et supprimer tes widgets et les garder synchronisés, avec leurs valeurs, le thème et le fond d’écran, via le réseau tant que linux tourne. rien d’autre sur cet appareil.</string>
-    <string name="link_compare">connecte-le seulement si %1$s affiche ce code :</string>
+    <string name="link_compare">connecte-le seulement si %1$s affiche ce code :</string>
     <string name="link_confirm">connecter</string>
     <string name="link_done">connecté. %1$s trouve cet appareil en quelques secondes s’ils sont sur le même réseau.</string>
     <string name="link_close">fermer</string>
-    <string name="link_unreadable">ce code est illisible. affiches-en un nouveau : dans omarchy, omalauncher dans la barre, devices, connect a device.</string>
-    <string name="link_needs_linux">connecter un appareil nécessite linux : installe-le dans les paramètres, puis scanne à nouveau le code.</string>
+    <string name="link_unreadable">ce code est illisible. affiches-en un nouveau : dans omarchy, omalauncher dans la barre, devices, connect a device.</string>
+    <string name="link_needs_linux">connecter un appareil nécessite linux : installe-le dans les paramètres, puis scanne à nouveau le code.</string>
     <string name="link_computers_title">appareils connectés</string>
     <string name="link_computers_none">aucun · connectes-en un depuis omarchy</string>
     <string name="link_computers_listening">joignable sur le réseau · port %1$d</string>
@@ -207,7 +207,7 @@
     <string name="link_unlink">déconnecter</string>
     <string name="link_computers_about">garde les widgets, leurs valeurs, le thème et le fond d’écran identiques sur tes appareils. un appareil connecté peut modifier les widgets, le thème et le fond d’écran de celui-ci tant que linux tourne. rien d’autre.</string>
     <string name="link_computers_how">connecter un appareil</string>
-    <string name="link_computers_how_body">un autre téléphone : affiche un code ici et scanne-le avec l’appareil photo de l’autre téléphone. omarchy : clique sur omalauncher dans la barre, puis devices, puis connect a device, et scanne ce code avec l’appareil photo de cet appareil. tous deux sur le même réseau.</string>
+    <string name="link_computers_how_body">un autre téléphone : affiche un code ici et scanne-le avec l’appareil photo de l’autre téléphone. omarchy : clique sur omalauncher dans la barre, puis devices, puis connect a device, et scanne ce code avec cet appareil. les deux doivent être sur le même réseau.</string>
     <plurals name="link_computers_count">
         <item quantity="one">%1$d connecté</item>
         <item quantity="many">%1$d connectés</item>
@@ -225,23 +225,23 @@
     </plurals>
     <string name="link_show_code">afficher un code</string>
     <string name="link_code_making">création du code…</string>
-    <string name="link_code_scan">scanne-le avec l’appareil photo de l’autre appareil ; la demande s’affiche là-bas. connecte seulement s’il affiche :</string>
+    <string name="link_code_scan">scanne-le avec l’appareil photo de l’autre appareil, qui te demandera confirmation. connecte seulement s’il affiche :</string>
     <string name="link_code_waiting">en attente de l’appareil…</string>
-    <string name="link_code_done">%1$s connecté.</string>
-    <string name="link_code_failed">aucun appareil connecté. réessaie : les deux ont besoin de linux et du même réseau.</string>
+    <string name="link_code_done">appareil connecté : %1$s.</string>
+    <string name="link_code_failed">aucun appareil connecté. réessaie : les deux ont besoin de linux et du même réseau.</string>
     <string name="link_device_asking">vérification de ce qui est synchronisé…</string>
     <string name="link_pause">pause</string>
     <string name="link_resume">reprendre</string>
-    <string name="link_paused">en pause. aucun appareil n’atteint celui-ci et il n’en suit aucun tant que tu ne reprends pas.</string>
+    <string name="link_paused">en pause. cet appareil ne se synchronise avec aucun autre tant que tu ne reprends pas.</string>
     <string name="link_activity">activité</string>
     <string name="link_activity_none">rien pour l’instant</string>
-    <string name="linux_app_removes_package">Supprime le paquet %1$s et ce dont lui seul avait besoin.</string>
-    <string name="linux_app_deletes_file">Supprime %1$s.</string>
+    <string name="linux_app_removes_package">Le paquet %1$s et ce dont lui seul avait besoin seront supprimés.</string>
+    <string name="linux_app_deletes_file">%1$s sera supprimé.</string>
     <string name="linux_app_uninstall_failed">impossible de désinstaller %1$s</string>
     <string name="licenses_use_digital_eye">fond d’écran animé de daniil43ru</string>
     <string name="licenses_use_jetbrains_mono">chiffres du fond d’écran digital eye</string>
     <string name="packages_missing">manquants (%1$d)</string>
-    <string name="packages_missing_about">de ton import, ou nécessaires à tes widgets.</string>
+    <string name="packages_missing_about">venant de ton import, ou nécessaires à tes widgets.</string>
     <string name="packages_missing_forget">oublier la liste</string>
 
     <string name="settings_system_updating">mise à jour du système : %1$s…</string>
@@ -255,11 +255,11 @@
     <string name="settings_checking">vérification…</string>
     <string name="settings_not_checked">pas encore vérifié</string>
     <string name="settings_up_to_date">à jour · vérifié %1$s</string>
-    <string name="settings_more_lines">+%1$d de plus</string>
+    <string name="settings_more_lines">%1$d de plus</string>
     <string name="settings_just_now">à l’instant</string>
-    <string name="settings_minutes_ago">il y a %1$d min</string>
-    <string name="settings_hours_ago">il y a %1$d h</string>
-    <string name="settings_days_ago">il y a %1$d j</string>
+    <string name="settings_minutes_ago">il y a %1$d min</string>
+    <string name="settings_hours_ago">il y a %1$d h</string>
+    <string name="settings_days_ago">il y a %1$d j</string>
     <string name="licenses_use_speech">fait tourner les modèles vocaux</string>
     <string name="linux_error_not_verified">impossible de confirmer que le téléchargement vient d’Arch Linux ARM, il n’a donc pas été décompressé</string>
 </resources>
