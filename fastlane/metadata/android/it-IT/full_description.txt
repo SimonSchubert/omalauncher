@@ -7,7 +7,7 @@ SCHERMATA HOME, WIDGET E WIDGET A SCHERMO INTERO
 • Pagine di widget e app fissate su una griglia
 • Widget integrati per la data, il meteo e il tuo sistema
 • Widget a schermo intero: una pagina intera disegnata come un unico pezzo, come una pagina manga, un terminale o un poster Bauhaus
-• Uno store con widget, widget a schermo intero, piccole app e giochi, scritti in un piccolo linguaggio aperto che puoi modificare tu stesso
+• Uno store con widget, widget a schermo intero, piccole app e giochi, scritti in un piccolo linguaggio aperto che puoi modificare anche tu
 • Un elenco app con ricerca per tutte le tue app Android
 
 ARCH LINUX (FACOLTATIVO)

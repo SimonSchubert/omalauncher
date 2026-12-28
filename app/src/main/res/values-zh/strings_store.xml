@@ -59,7 +59,7 @@
 
     <string name="store_needs_newer_detail">需要新版启动器（owl %1$d）；更新启动器后即可安装</string>
     <string name="store_ai_rating">AI 评分</string>
-    <string name="store_ai_rating_how">这不是用户评价。下面每个 AI 模型都多次将它与商店中的其他项目并排比较，每次选出哪个看起来更精致、你更愿意继续使用哪个。整个商店的排名由这些选择得出，星级是各模型评分的平均值。</string>
+    <string name="store_ai_rating_how">这不是用户评价。下面每个 AI 模型都多次将它与商店中的其他项目并排比较，每次选出看起来更精致的一个，以及更愿意长期使用的一个。整个商店的排名由这些选择得出，星级是各模型评分的平均值。</string>
     <string name="store_ai_rating_close">关闭</string>
     <string name="store_ai_rating_by">评分模型</string>
     <string name="store_rating_claude">Claude</string>
@@ -166,7 +166,7 @@
     <plurals name="store_theme_search">
         <item quantity="other">搜索 %1$d 个主题</item>
     </plurals>
-    <string name="store_theme_header">由社区制作，列于 themes.omarchy.org · 从 GitHub 安装</string>
+    <string name="store_theme_header">由社区制作，收录于 themes.omarchy.org · 从 GitHub 安装</string>
     <string name="store_theme_sort">排序</string>
     <string name="store_theme_sort_listed">默认顺序</string>
     <string name="store_theme_sort_newest">最新</string>
@@ -179,12 +179,12 @@
     </plurals>
     <string name="store_theme_use">使用</string>
     <string name="store_theme_github">GitHub</string>
-    <string name="store_theme_install_message">来自 %1$s。Linux 会获得它的颜色和壁纸，但不包括它的脚本和终端配置。</string>
-    <string name="store_theme_install_message_replaces">来自 %1$s。Linux 会获得它的颜色和壁纸，但不包括它的脚本和终端配置。\n\n它会替换你的 %2$s。</string>
-    <string name="store_theme_install_message_over">来自 %1$s。Linux 会获得它的颜色和壁纸，但不包括它的脚本和终端配置。\n\n它会覆盖 Omarchy 的 %2$s；移除它即可恢复原样。</string>
+    <string name="store_theme_install_message">来自 %1$s。Linux 会采用它的颜色和壁纸，但不采用它的脚本和终端配置。</string>
+    <string name="store_theme_install_message_replaces">来自 %1$s。Linux 会采用它的颜色和壁纸，但不采用它的脚本和终端配置。\n\n它会替换你的 %2$s。</string>
+    <string name="store_theme_install_message_over">来自 %1$s。Linux 会采用它的颜色和壁纸，但不采用它的脚本和终端配置。\n\n它会覆盖 Omarchy 的 %2$s；移除它即可恢复原样。</string>
     <string name="store_theme_installing">正在安装 %1$s… %2$d MB</string>
     <string name="store_theme_catalog_failed">无法加载 themes.omarchy.org：%1$s</string>
-    <string name="store_theme_page_changed">页面已改变，无法读取</string>
+    <string name="store_theme_page_changed">网页已改版，无法读取</string>
     <string name="store_theme_not_github">不是 GitHub 仓库：%1$s</string>
     <string name="store_theme_not_on_github">%1$s 不在 GitHub 上</string>
     <string name="store_theme_no_colors">它没有 colors.toml 或 alacritty.toml</string>
@@ -197,7 +197,7 @@
     <string name="store_panel_pick">选择手势</string>
     <string name="store_kind_wallpapers">动态壁纸</string>
     <string name="store_kind_wallpaper">动态壁纸</string>
-    <string name="store_pick_wallpaper">选一个动态壁纸，看看它会读取什么</string>
+    <string name="store_pick_wallpaper">选一张动态壁纸，看看它会读取什么</string>
     <string name="store_wallpapers_title">壁纸商店</string>
     <string name="store_chip_wallpapers">壁纸</string>
     <string name="store_wallpaper_place_title">在哪里显示 %1$s</string>

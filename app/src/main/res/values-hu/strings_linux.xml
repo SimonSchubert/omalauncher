@@ -69,12 +69,12 @@
     <string name="linux_welcome_start">kezdés</string>
     <string name="linux_welcome_start_linux">kezdés és a linux telepítése</string>
     <string name="linux_welcome_start_hint">Most letölti a téma háttérképét, a háttérben pedig az Omarchy többi témáját (körülbelül 70 MB).</string>
-    <string name="linux_welcome_start_linux_hint">A Linux körülbelül 1 GB-ot tölt le, ezért a Wi-Fi a legjobb, és 3 GB helyet foglal. A háttérben települ 10–20 perc alatt; a kezdőképernyő azonnal használható.</string>
+    <string name="linux_welcome_start_linux_hint">A Linux körülbelül 1 GB-ot tölt le, ezért Wi-Fi ajánlott, és 3 GB helyet foglal. A háttérben települ 10–20 perc alatt; a kezdőképernyő azonnal használható.</string>
     <string name="linux_welcome_getting">letöltés: %1$s</string>
     <string name="linux_welcome_theme_failed">a témát nem sikerült letölteni</string>
     <string name="linux_welcome_wallpaper">a háttérkép letöltése</string>
     <string name="linux_welcome_skip">folytatás háttérképek nélkül</string>
-    <string name="linux_welcome_skip_hint">A téma színei így is érvényesek. A launcher később újra próbálkozik, de itt is letöltheted őket: beállítások › megjelenés.</string>
+    <string name="linux_welcome_skip_hint">A téma színei így is megjelennek. A launcher később újra próbálkozik, de a háttérképeket itt is letöltheted: beállítások › megjelenés.</string>
     <string name="linux_agents_label">kódolóügynökök</string>
     <string name="linux_agents_hint">Válaszd ki, melyek települjenek a Linuxszal együtt. Később a beállításokban bármikor hozzáadhatsz vagy eltávolíthatsz ügynököket.</string>
     <string name="linux_theme_label">téma</string>
@@ -233,7 +233,7 @@
     <string name="settings_update">frissítés</string>
     <string name="settings_updating">frissítés…</string>
     <string name="settings_checking">ellenőrzés…</string>
-    <string name="settings_not_checked">még nem volt ellenőrizve</string>
+    <string name="settings_not_checked">még nem volt ellenőrzés</string>
     <string name="settings_up_to_date">naprakész · ellenőrizve: %1$s</string>
     <string name="settings_more_lines">még %1$d</string>
     <string name="settings_just_now">az imént</string>
@@ -241,5 +241,5 @@
     <string name="settings_hours_ago">%1$d órája</string>
     <string name="settings_days_ago">%1$d napja</string>
     <string name="licenses_use_speech">a beszédmodelleket futtatja</string>
-    <string name="linux_error_not_verified">nem lehet megerősíteni, hogy a letöltés az Arch Linux ARM-tól származik, ezért nem lett kicsomagolva</string>
+    <string name="linux_error_not_verified">nem lehet megerősíteni, hogy a letöltés az Arch Linux ARM-től származik, ezért nem lett kicsomagolva</string>
 </resources>

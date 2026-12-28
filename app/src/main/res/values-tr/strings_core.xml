@@ -27,8 +27,8 @@
     <string name="style_off">kapalı</string>
     <string name="gestures_lock_allow">aç</string>
     <string name="gestures_lock_settings">ayarlar</string>
-    <string name="gestures_lock_restricted">android bunun kısıtlanmış bir ayar olduğunu söylerse: uygulama bilgisi › ⋮ › kısıtlanmış ayarlara izin ver, sonra aç</string>
-    <string name="agents_still_running">%1$s hâlâ çalışıyor: kapat, sonra tekrar kaldır</string>
+    <string name="gestures_lock_restricted">android bunun kısıtlanmış bir ayar olduğunu söylerse: uygulama bilgileri › ⋮ › kısıtlanmış ayarlara izin ver, sonra aç</string>
+    <string name="agents_still_running">%1$s hâlâ çalışıyor: önce kapat, sonra yeniden kaldırmayı dene</string>
     <string name="agents_install">yükle</string>
     <string name="activity_settings">Ayarlar</string>
     <string name="permissions_folders_title">telefon klasörleri</string>
@@ -36,11 +36,11 @@
     <string name="permissions_folders_sdcard">linux’un %1$s/Download ya da %1$s/Documents içine kaydettiklerini diğer uygulamalar da görür</string>
     <string name="permissions_folders_add">klasör ekle</string>
     <string name="permissions_folders_remove">kaldır</string>
-    <string name="permissions_folders_cant_keep">android, başlatıcının bu klasörü tutmasına izin vermedi</string>
+    <string name="permissions_folders_cant_keep">android, başlatıcıya bu klasör için kalıcı erişim vermedi</string>
     <string name="permissions_folders_no_picker">bu telefonda klasör seçici yok</string>
     <string name="permissions_restricted_settings">⋮ › kısıtlanmış ayarlara izin ver’e dokun, sonra tekrar dene</string>
     <string name="agents_title">kodlama ajanları</string>
-    <string name="agents_intro">Omarchy’nin yaptığı gibi yüklenir, çoğu mise ile. Girişler tarayıcında açılır; anahtarları klavyenin panosuyla yapıştır.</string>
+    <string name="agents_intro">Omarchy’nin yaptığı gibi yüklenir, çoğu mise ile. Giriş sayfaları tarayıcında açılır; anahtarları klavyenin panosuyla yapıştır.</string>
     <string name="agents_open">aç</string>
     <string name="agents_remove">kaldır</string>
     <string name="activity_terminal">Terminal</string>

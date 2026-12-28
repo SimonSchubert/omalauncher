@@ -17,7 +17,7 @@
     <string name="home_widget_invite_text">Încă nu e nimic pe pagina asta. Umple-o cu widgeturi: un ceas, vremea, o listă de sarcini, agenții tăi la lucru. Spune ce vrei, iar %1$s construiește widgetul.</string>
     <string name="home_widget_invite_text_no_agent">Încă nu e nimic pe pagina asta. Umple-o cu widgeturi: un ceas, vremea, o listă de sarcini, agenții tăi la lucru. Spune ce vrei, iar un agent construiește widgetul.</string>
     <string name="home_drop_here">plasează aici</string>
-    <string name="home_drop_face_only">aici încape doar un widget pe tot ecranul</string>
+    <string name="home_drop_face_only">aici poate sta doar un widget pe tot ecranul</string>
     <string name="home_lock_locked">ecran blocat</string>
     <string name="home_lock_unlock">deblochează</string>
     <plurals name="home_file_problems">
@@ -39,7 +39,7 @@
     <string name="home_widget_needs_linux_text">rulează comenzi în Arch Linux, care e opțional</string>
     <string name="home_widget_linux_stopped">Linux e oprit</string>
     <string name="home_start_linux">pornește</string>
-    <string name="home_terminal_starting">pornește…</string>
+    <string name="home_terminal_starting">se pornește…</string>
     <string name="home_terminal_exited">s-a închis · atinge pentru a reporni</string>
     <string name="home_prompt_hint_agent">aplicații sau întreabă %1$s</string>
     <string name="home_prompt_hint">deschide o aplicație</string>

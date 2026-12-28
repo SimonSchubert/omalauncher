@@ -111,7 +111,7 @@
     <string name="linux_measuring">ölçülüyor…</string>
     <string name="linux_remove">linux’u kaldır</string>
     <string name="linux_remove_ask">linux kaldırılsın mı?</string>
-    <string name="linux_remove_body">Linux uygulamalarını, kodlama ajanlarını, paketleri ve Downloads gibi /root içindeki her şeyi siler. Temalar, duvar kâğıtları, widget’lar ve ana ekranın kalır.</string>
+    <string name="linux_remove_body">Linux uygulamalarını, kodlama ajanlarını, paketleri ve Downloads dahil /root içindeki her şeyi siler. Temalar, duvar kâğıtları, widget’lar ve ana ekranın kalır.</string>
     <string name="linux_remove_confirm">kaldır</string>
     <string name="linux_cancel">iptal</string>
     <string name="linux_gpu_title">gpu hızlandırma</string>
@@ -129,7 +129,7 @@
     <string name="linux_session_title">oturum</string>
     <string name="linux_session_running">çalışıyor · Linux uygulamaları, terminaller ve ajanlar çalışır</string>
     <string name="linux_session_starting">başlatılıyor…</string>
-    <string name="linux_session_stopped">durduruldu · hiçbir şey çalışmaz, hiçbir şey silinmez · yeniden başlatmadan sonra da durdurulmuş kalır</string>
+    <string name="linux_session_stopped">durduruldu · hiçbir şey çalışmaz, hiçbir şey silinmez · telefon yeniden başlasa da durdurulmuş kalır</string>
     <string name="linux_stop">durdur</string>
     <string name="linux_start">başlat</string>
     <string name="linux_stop_ask">linux durdurulsun mu?</string>
@@ -174,14 +174,14 @@
     <string name="licenses_use_shmem">PRoot için paylaşılan bellek</string>
     <string name="licenses_use_mesa">isteğe bağlı Linux sisteminde Adreno GPU’larda OpenGL</string>
     <string name="licenses_use_wayland">Mesa ile gelen protokol dosyaları</string>
-    <string name="licenses_use_omarchy">ilk açılış için gelen tema renkleri</string>
+    <string name="licenses_use_omarchy">ilk açılış için hazır gelen tema renkleri</string>
     <string name="licenses_use_nerd_fonts">sembol yazı tipi</string>
     <string name="licenses_use_weather_icons">sembol yazı tipindeki hava durumu simgeleri</string>
     <string name="licenses_use_mdi">sembol yazı tipindeki simgeler</string>
     <string name="licenses_use_compose">kullanıcı arayüzü</string>
     <string name="licenses_use_jetpack">activity, Compose ve diğer AndroidX kütüphaneleri</string>
     <string name="licenses_use_kotlin">dil çalışma zamanı</string>
-    <string name="licenses_use_commons_compress">indirilenleri açar</string>
+    <string name="licenses_use_commons_compress">indirilenleri ayıklar</string>
     <string name="licenses_use_androidsvg">SVG simgeleri çizer</string>
     <string name="licenses_use_zxing">widget paylaşımında kullanılan QR kodlarını çizer</string>
     <string name="licenses_use_json">JSON okur ve yazar</string>
@@ -196,11 +196,11 @@
     <string name="link_done">bağlandı. ikisi aynı ağdaysa %1$s bu cihazı birkaç saniyede bulur.</string>
     <string name="link_close">kapat</string>
     <string name="link_unreadable">bu kod okunamıyor. yeni bir kod göster: omarchy’de çubuktaki omalauncher, devices, connect a device.</string>
-    <string name="link_needs_linux">cihaz bağlamak için linux gerekir: ayarlardan kur, sonra kodu yeniden tara.</string>
+    <string name="link_needs_linux">cihaz bağlamak için linux gerekir: ayarlardan yükle, sonra kodu yeniden tara.</string>
     <string name="link_computers_title">bağlı cihazlar</string>
     <string name="link_computers_none">yok · omarchy’den bağla</string>
     <string name="link_computers_listening">ağda erişilebilir · port %1$d</string>
-    <string name="link_computers_waiting">henüz erişilemiyor · linux başlatır</string>
+    <string name="link_computers_waiting">henüz erişilemiyor · linux çalışınca başlar</string>
     <string name="link_unlink">bağlantıyı kes</string>
     <string name="link_computers_about">widget’ları, değerlerini, temayı ve duvar kâğıdını cihazlarında aynı tut. bağlı bir cihaz linux çalışırken bu cihazın widget’larını, temasını ve duvar kâğıdını değiştirebilir. başka hiçbir şeye erişemez.</string>
     <string name="link_computers_how">cihaz bağla</string>
@@ -220,14 +220,14 @@
     </plurals>
     <string name="link_show_code">kod göster</string>
     <string name="link_code_making">kod oluşturuluyor…</string>
-    <string name="link_code_scan">diğer cihazın kamerasıyla tara; orada sorulur. yalnızca şunu gösteriyorsa bağla:</string>
+    <string name="link_code_scan">diğer cihazın kamerasıyla tara; onay orada istenir. yalnızca şunu gösteriyorsa bağla:</string>
     <string name="link_code_waiting">cihaz bekleniyor…</string>
     <string name="link_code_done">%1$s bağlandı.</string>
-    <string name="link_code_failed">hiçbir cihaz bağlanmadı. tekrar dene: ikisi de linux’a ve aynı ağa ihtiyaç duyar.</string>
+    <string name="link_code_failed">hiçbir cihaz bağlanmadı. tekrar dene: ikisinde de linux olmalı ve ikisi aynı ağda olmalı.</string>
     <string name="link_device_asking">neyin eşitlendiği soruluyor…</string>
     <string name="link_pause">duraklat</string>
     <string name="link_resume">sürdür</string>
-    <string name="link_paused">duraklatıldı. sen sürdürene kadar hiçbir cihaz buna ulaşamaz ve bu cihaz hiçbirini izlemez.</string>
+    <string name="link_paused">duraklatıldı. sen sürdürene kadar hiçbir cihaz buna ulaşamaz, bu cihaz da hiçbiriyle eşitlenmez.</string>
     <string name="link_activity">etkinlik</string>
     <string name="link_activity_none">henüz yok</string>
     <string name="linux_app_removes_package">%1$s paketini ve yalnızca onun gerektirdiklerini kaldırır.</string>
@@ -255,6 +255,6 @@
     <string name="settings_minutes_ago">%1$d dk önce</string>
     <string name="settings_hours_ago">%1$d sa önce</string>
     <string name="settings_days_ago">%1$d gün önce</string>
-    <string name="licenses_use_speech">ses modellerini çalıştırır</string>
-    <string name="linux_error_not_verified">indirilen dosyanın Arch Linux ARM\'dan geldiği doğrulanamıyor, bu yüzden açılmadı</string>
+    <string name="licenses_use_speech">konuşma modellerini çalıştırır</string>
+    <string name="linux_error_not_verified">indirilen dosyanın Arch Linux ARM’dan geldiği doğrulanamıyor, bu yüzden ayıklanmadı</string>
 </resources>

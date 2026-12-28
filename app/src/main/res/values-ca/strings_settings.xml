@@ -14,7 +14,7 @@
     <string name="settings_language">idioma</string>
     <string name="settings_language_phone">idioma del telèfon</string>
     <string name="settings_linux">linux</string>
-    <string name="settings_linux_installed">instal·lat · treu</string>
+    <string name="settings_linux_installed">instal·lat · elimina</string>
     <string name="settings_linux_stopped">instal·lat · aturat</string>
     <string name="settings_linux_installing_percent">instal·lant %1$d%% · %2$s</string>
     <string name="settings_linux_installing">instal·lant · %1$s</string>
@@ -30,11 +30,11 @@
     <string name="settings_home_app">aplicació d\'inici predeterminada</string>
     <string name="settings_home_app_subtitle">fes d\'Omalauncher la teva pantalla d\'inici</string>
     <string name="settings_local_network">xarxa local</string>
-    <string name="settings_local_network_subtitle">deixa que els widgets i linux arribin a la teva impressora, home assistant, …</string>
+    <string name="settings_local_network_subtitle">deixa que els widgets i linux es connectin a la teva impressora, a home assistant, …</string>
     <string name="settings_permissions">permisos</string>
     <string name="settings_permissions_subtitle">micròfon, ubicació, fitxers, …</string>
     <string name="permissions_note">els widgets i els agents poden usar tot el que estigui activat aquí. android controla els interruptors: activar-los demana permís, desactivar-los obre la configuració d\'android corresponent</string>
-    <string name="permissions_mic_uses">el micròfon de la barra de comandes, Veu, widgets que escolten</string>
+    <string name="permissions_mic_uses">el micròfon de la barra d\'entrada, Veu, widgets que escolten</string>
     <string name="permissions_location_uses">aproximada · widgets com el temps, mentre són a la pantalla · agents amb omalauncher location</string>
     <string name="permissions_calendar_uses">els teus esdeveniments, només lectura · widgets de calendari · agents amb omalauncher calendar</string>
     <string name="permissions_call_log">historial de trucades</string>
@@ -49,7 +49,7 @@
     <string name="permissions_kept_calls_uses">whatsapp, messenger i, sense l\'historial de trucades, les del telèfon, a partir de les seves notificacions · només en aquest telèfon · en desactivar-ho s\'obliden</string>
     <string name="permissions_bluetooth">bluetooth</string>
     <string name="permissions_bluetooth_uses">les bateries i la configuració dels teus AirPods · widgets d\'AirPods · agents amb omalauncher airpods</string>
-    <string name="permissions_notifications_uses">linux mentre s\'executa, widgets que et notifiquen</string>
+    <string name="permissions_notifications_uses">linux mentre s\'executa, widgets que t\'envien notificacions</string>
     <string name="permissions_notification_access">accés a les notificacions</string>
     <string name="permissions_notification_access_uses">punts de notificació, què sona i el mode no molestis per a widgets</string>
     <string name="settings_android">configuració d\'android</string>
@@ -62,7 +62,7 @@
     <string name="hall_of_fame_intro">una selecció de pantalles d\'inici i configuracions genials de la comunitat. hi vols la teva? etiqueta %1$s a X.</string>
     <string name="settings_widget_updates">widgets</string>
     <string name="settings_launcher_updates">launcher</string>
-    <string name="settings_launcher_update_available">hi ha un Omalauncher nou a Google Play</string>
+    <string name="settings_launcher_update_available">hi ha una versió nova d\'Omalauncher a Google Play</string>
     <string name="settings_launcher_update_failed">Google Play no ha pogut actualitzar Omalauncher</string>
     <string name="settings_update_all">actualitza-ho tot</string>
     <string name="settings_store_unreachable">no s\'ha pogut connectar amb la botiga</string>
@@ -71,7 +71,7 @@
     <string name="permissions_steps_uses">els teus passos d\'avui, del comptador de passos · widgets de passos · agents amb omalauncher steps</string>
     <string name="permissions_screen_agent">bloqueig de pantalla i agents</string>
     <string name="permissions_screen_agent_uses">un servei d\'accessibilitat · un doble toc bloqueja la pantalla · els agents a linux llegeixen la pantalla i fan captures, i toquen i escriuen a les aplicacions que permets · la bombolla de veu es mostra sobre altres aplicacions</string>
-    <string name="screen_agent_description">Permet que Omalauncher bloquegi la pantalla quan toques dues vegades l\'inici o quan un widget ho demana. Permet que els agents de programació del Linux d\'Omalauncher llegeixin el que hi ha a la pantalla i facin captures, i que toquin i escriguin en una aplicació quan la permets, i mostra la bombolla de veu d\'Omalauncher sobre altres aplicacions durant una conversa. En desactivar-ho s\'obliden les aplicacions que has permès.</string>
+    <string name="screen_agent_description">Permet que Omalauncher bloquegi la pantalla quan toques dues vegades l\'inici o quan un widget ho demana. Permet que els agents de programació del Linux d\'Omalauncher llegeixin el que hi ha a la pantalla i facin captures, i que toquin i escriguin en una aplicació un cop l\'has permesa, i mostra la bombolla de veu d\'Omalauncher sobre altres aplicacions durant una conversa. En desactivar-ho s\'obliden les aplicacions que has permès.</string>
     <string name="backup_title">còpia de seguretat</string>
     <string name="backup_subtitle">exporta o importa l\'inici, els widgets i l\'estil</string>
     <string name="backup_export">exporta</string>
@@ -86,7 +86,7 @@
     <string name="backup_not_an_export">aquest fitxer no és una exportació d\'omalauncher, o està malmès</string>
     <string name="backup_newer">fet amb omalauncher %1$s, que és més nou que aquest. actualitza primer aquest launcher.</string>
     <string name="backup_confirm_title">vols importar aquest fitxer?</string>
-    <string name="backup_made">exportat %1$s amb omalauncher %2$s</string>
+    <string name="backup_made">exportat el %1$s amb omalauncher %2$s</string>
     <string name="backup_imported">importat</string>
     <string name="backup_import_failed">la importació ha fallat. tot continua com estava.</string>
     <string name="backup_no_picker">aquest telèfon no té selector de fitxers</string>
@@ -100,7 +100,7 @@
     <string name="backup_part_settings_about">idioma, veu, editor</string>
     <string name="backup_import_about">substitueix el que hi ha aquí pel que hi ha al fitxer. els teus altres widgets es mantenen. això no es pot desfer: per conservar el que tens, exporta-ho primer. el launcher es reinicia, i les aplicacions de linux obertes es tanquen.</string>
     <string name="backup_imported_todo">si és una instal·lació nova, torna a configurar: els permisos, omalauncher com a aplicació d\'inici, les carpetes del telèfon, el fons de pantalla animat, linux, els dispositius connectats, les dreceres d\'aplicacions fixades, i les contrasenyes i claus dels widgets si no les has importat.</string>
-    <string name="backup_left_out_with_keys">no són al fitxer: linux i tot el que conté, ni els dispositius connectats. en desinstal·lar el launcher s\'eliminen.</string>
+    <string name="backup_left_out_with_keys">no són al fitxer: linux i tot el que conté, i els dispositius connectats. en desinstal·lar el launcher s\'eliminen.</string>
     <string name="backup_part_keys">contrasenyes i claus</string>
     <string name="backup_part_keys_about">les desades als widgets, protegides amb una contrasenya que triïs</string>
     <string name="backup_replaced">aquests widgets són a tots dos llocs. els del fitxer, amb els seus valors desats, substitueixen els teus: %1$s</string>

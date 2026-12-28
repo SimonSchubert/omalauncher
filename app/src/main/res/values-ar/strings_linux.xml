@@ -23,9 +23,9 @@
     <!-- %1$s: a coding agent's name. -->
     <string name="linux_step_agent">تثبيت ⁨%1$s⁩</string>
     <!-- Download progress in megabytes: %1$d done of %2$d. -->
-    <string name="linux_step_downloaded">%1$d من %2$d MB</string>
+    <string name="linux_step_downloaded">%1$d من ⁨%2$d MB⁩</string>
     <!-- Download progress in megabytes when the total isn't known. -->
-    <string name="linux_step_downloaded_unknown">%1$d MB</string>
+    <string name="linux_step_downloaded_unknown">⁨%1$d MB⁩</string>
     <!-- Unpacking the system has just begun. -->
     <string name="linux_step_extract_start">البدء</string>
     <!-- Unpacking progress: how many files are unpacked so far. -->
@@ -85,7 +85,7 @@
     <string name="linux_agent_cursor">وكيل للطرفية من Cursor</string>
     <string name="linux_agent_antigravity">وكيل البرمجة Gemini من Google</string>
     <string name="linux_agent_pi">وكيل برمجة بسيط قابل للتوسيع</string>
-    <string name="linux_agent_hermes">وكيل من Nous Research، نحو 2.5 GB</string>
+    <string name="linux_agent_hermes">وكيل من Nous Research، نحو ⁨2.5 GB⁩</string>
     <string name="linux_agent_omp">وكيل Pi مع أدوات مساعدة وإضافات مدمجة</string>
     <string name="linux_agent_ori">وكيل البرمجة من OpenRouter</string>
     <string name="linux_agent_muse">وكيل البرمجة من Meta</string>
@@ -104,11 +104,11 @@
     <!-- A section heading, shown in capitals. -->
     <string name="linux_welcome_linux">linux</string>
     <string name="linux_welcome_choice">إعداد Arch Linux أيضا</string>
-    <string name="linux_welcome_choice_detail">تطبيقات الطرفية، الوكلاء، pacman · تنزيل نحو 1 GB، ومساحة 3 GB</string>
+    <string name="linux_welcome_choice_detail">تطبيقات الطرفية، الوكلاء، pacman · تنزيل نحو ⁨1 GB⁩، ومساحة ⁨3 GB⁩</string>
     <string name="linux_welcome_start">بدء</string>
     <string name="linux_welcome_start_linux">بدء وإعداد linux</string>
-    <string name="linux_welcome_start_hint">تُنزَّل خلفية السمة الآن، وباقي سمات Omarchy (نحو 70 MB) في الخلفية.</string>
-    <string name="linux_welcome_start_linux_hint">ينزّل Linux نحو 1 GB، فالأفضل استخدام Wi-Fi، ويشغل 3 GB من المساحة. يُثبَّت في الخلفية خلال 10 إلى 20 دقيقة، والشاشة الرئيسية جاهزة فورا.</string>
+    <string name="linux_welcome_start_hint">تُنزَّل خلفية السمة الآن، وباقي سمات Omarchy (نحو ⁨70 MB⁩) في الخلفية.</string>
+    <string name="linux_welcome_start_linux_hint">ينزّل Linux نحو ⁨1 GB⁩، فالأفضل استخدام Wi-Fi، ويشغل ⁨3 GB⁩ من المساحة. يُثبَّت في الخلفية خلال 10 إلى 20 دقيقة، والشاشة الرئيسية جاهزة فورا.</string>
     <!-- %1$s: the theme's name, lowercased. -->
     <string name="linux_welcome_getting">جارٍ تنزيل ⁨%1$s⁩</string>
     <string name="linux_welcome_theme_failed">تعذر تنزيل السمة</string>
@@ -139,7 +139,7 @@
     <string name="linux_title">linux</string>
     <string name="linux_removing">جارٍ حذف linux…</string>
     <string name="linux_offer_title">اختياري: arch linux</string>
-    <string name="linux_offer_body">تطبيقات Linux وأدوات الطرفية ووكلاء البرمجة و pacman والملفات. نحو 1 GB للتنزيل و 3 GB من المساحة؛ يُثبَّت في الخلفية.</string>
+    <string name="linux_offer_body">تطبيقات Linux وأدوات الطرفية ووكلاء البرمجة و pacman والملفات. نحو ⁨1 GB⁩ للتنزيل و ⁨3 GB⁩ من المساحة؛ يُثبَّت في الخلفية.</string>
     <string name="linux_install">تثبيت linux</string>
     <plurals name="linux_install_with_agents">
         <item quantity="zero">تثبيت linux بلا وكلاء</item>

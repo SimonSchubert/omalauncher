@@ -87,8 +87,8 @@
     <string name="store_rating_claude">Claude</string>
     <string name="store_rating_grok">Grok</string>
     <string name="store_ai_stars">điểm AI: %1$s trên 5 sao</string>
-    <string name="store_may_have_changes">có thể có thay đổi của bạn, và cập nhật sẽ thay thế chúng</string>
-    <string name="store_you_changed">bạn đã chỉnh sửa nó, và cập nhật sẽ thay thế thay đổi của bạn</string>
+    <string name="store_may_have_changes">có thể có thay đổi của bạn, và cập nhật sẽ ghi đè chúng</string>
+    <string name="store_you_changed">bạn đã chỉnh sửa nó, và cập nhật sẽ ghi đè thay đổi của bạn</string>
     <!-- %1$s is the installed version, %2$s the new one. -->
     <string name="store_update_anyway">vẫn cập nhật %1$s → %2$s</string>
     <string name="store_update">cập nhật %1$s → %2$s</string>
@@ -150,7 +150,7 @@
     <!-- %1$d is the version of the widget language it needs. -->
     <string name="store_shared_needs_newer">cần launcher mới hơn (owl %1$d); cập nhật launcher để thêm</string>
     <!-- %1$s is its name. -->
-    <string name="store_shared_replace">thay thế %1$s đã chia sẻ trước đó</string>
+    <string name="store_shared_replace">thay thế %1$s được chia sẻ trước đó</string>
     <string name="store_add_to_drawer">thêm vào danh sách ứng dụng</string>
     <string name="store_add_to_panels">thêm vào bảng cử chỉ</string>
     <string name="store_add_to_widgets_folder">thêm vào thư mục tiện ích</string>
@@ -164,7 +164,7 @@
     <!-- %1$s is a file name. -->
     <string name="store_share_unreadable">không đọc được %1$s</string>
     <!-- %1$s is a file name, %2$d the most a launcher takes. -->
-    <string name="store_share_too_big">%1$s vượt quá %2$d KB, nhiều hơn mức launcher nhận</string>
+    <string name="store_share_too_big">%1$s lớn hơn %2$d KB, vượt mức launcher nhận được</string>
     <string name="store_uploading">đang tải lên…</string>
     <string name="store_share_get_code">lấy mã QR</string>
     <string name="store_something_wrong">đã xảy ra lỗi</string>

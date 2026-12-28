@@ -44,8 +44,8 @@
     <string name="linux_agent_codex">เอเจนต์เขียนโค้ดของ OpenAI</string>
     <string name="linux_agent_grok">เอเจนต์เขียนโค้ดของ xAI</string>
     <string name="linux_agent_copilot">เอเจนต์เขียนโค้ดของ GitHub</string>
-    <string name="linux_agent_crush">เอเจนต์สำหรับเทอร์มินัลของ Charm</string>
-    <string name="linux_agent_cursor">เอเจนต์สำหรับเทอร์มินัลของ Cursor</string>
+    <string name="linux_agent_crush">เอเจนต์ของ Charm สำหรับเทอร์มินัล</string>
+    <string name="linux_agent_cursor">เอเจนต์ของ Cursor สำหรับเทอร์มินัล</string>
     <string name="linux_agent_antigravity">เอเจนต์เขียนโค้ด Gemini ของ Google</string>
     <string name="linux_agent_pi">เอเจนต์เขียนโค้ดแบบเรียบง่ายที่ต่อขยายได้</string>
     <string name="linux_agent_hermes">เอเจนต์ของ Nous Research ประมาณ 2.5 GB</string>
@@ -89,7 +89,7 @@
     <string name="linux_title">linux</string>
     <string name="linux_removing">กำลังนำ linux ออก…</string>
     <string name="linux_offer_title">arch linux (ไม่บังคับ)</string>
-    <string name="linux_offer_body">แอป Linux วิดเจ็ตเทอร์มินัล เอเจนต์เขียนโค้ด pacman และไฟล์ ดาวน์โหลดประมาณ 1 GB และใช้พื้นที่ 3 GB โดยติดตั้งในเบื้องหลัง</string>
+    <string name="linux_offer_body">แอป Linux วิดเจ็ตเทอร์มินัล เอเจนต์เขียนโค้ด pacman และแอปไฟล์ ดาวน์โหลดประมาณ 1 GB และใช้พื้นที่ 3 GB โดยติดตั้งในเบื้องหลัง</string>
     <string name="linux_install">ติดตั้ง linux</string>
     <plurals name="linux_install_with_agents">
         <item quantity="other">ติดตั้ง linux และเอเจนต์ %d ตัว</item>
@@ -204,10 +204,10 @@
     <string name="link_code_waiting">กำลังรออุปกรณ์…</string>
     <string name="link_code_done">เชื่อมต่อกับ %1$s แล้ว</string>
     <string name="link_code_failed">ไม่มีอุปกรณ์เชื่อมต่อ ลองอีกครั้ง: ทั้งสองเครื่องต้องมี linux และอยู่ในเครือข่ายเดียวกัน</string>
-    <string name="link_device_asking">กำลังถามว่าจะซิงค์อะไร…</string>
+    <string name="link_device_asking">กำลังถามอุปกรณ์ว่าซิงค์อะไรบ้าง…</string>
     <string name="link_pause">หยุดชั่วคราว</string>
     <string name="link_resume">ทำต่อ</string>
-    <string name="link_paused">หยุดชั่วคราวอยู่ ไม่มีอุปกรณ์ใดเข้าถึงเครื่องนี้ และเครื่องนี้จะไม่ซิงค์ตามเครื่องใดจนกว่าคุณจะให้ทำต่อ</string>
+    <string name="link_paused">หยุดชั่วคราวอยู่ ไม่มีอุปกรณ์ใดเข้าถึงเครื่องนี้ และเครื่องนี้จะไม่ซิงค์ตามเครื่องใดจนกว่าคุณจะแตะ “ทำต่อ”</string>
     <string name="link_activity">กิจกรรม</string>
     <string name="link_activity_none">ยังไม่มี</string>
     <string name="linux_app_removes_package">นำแพ็กเกจ %1$s ออก พร้อมสิ่งที่มีแต่แพ็กเกจนี้ใช้</string>

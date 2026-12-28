@@ -22,7 +22,7 @@
     <string name="files_show_hidden">zobrazit skryté soubory</string>
     <string name="files_open_terminal">otevřít terminál zde</string>
     <string name="files_empty_folder">prázdná složka</string>
-    <string name="files_no_matches">nic neodpovídá</string>
+    <string name="files_no_matches">nic nenalezeno</string>
     <string name="files_create">vytvořit</string>
     <string name="files_rename">přejmenovat</string>
     <string name="files_delete_one">smazat %1$s?</string>
@@ -66,10 +66,10 @@
     <string name="editor_save_confirm">uložit %1$s?</string>
     <string name="editor_save_confirm_message">Máte neuložené změny.</string>
     <string name="editor_discard">zahodit</string>
-    <string name="editor_key_left">vlevo</string>
+    <string name="editor_key_left">doleva</string>
     <string name="editor_key_up">nahoru</string>
     <string name="editor_key_down">dolů</string>
-    <string name="editor_key_right">vpravo</string>
+    <string name="editor_key_right">doprava</string>
     <string name="editor_key_undo">zpět</string>
     <string name="editor_key_redo">znovu</string>
     <string name="editor_home_title">editor</string>

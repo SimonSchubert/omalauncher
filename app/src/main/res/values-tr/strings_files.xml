@@ -6,7 +6,7 @@
     <string name="files_leads_to_nothing">hedefi yok</string>
     <string name="files_cant_open">%1$s açılamıyor: %2$s</string>
     <string name="files_selected">%1$d seçili</string>
-    <string name="files_filter_hint">bu klasörde filtrele</string>
+    <string name="files_filter_hint">bu klasörü filtrele</string>
     <string name="files_home">ana dizin</string>
     <string name="files_place_config">config</string>
     <string name="files_place_downloads">indirilenler</string>
@@ -58,7 +58,7 @@
     <string name="editor_find">bul</string>
     <string name="editor_no_wrap">satır kaydırmayı kapat</string>
     <string name="editor_wrap">satır kaydırmayı aç</string>
-    <string name="editor_show_in_files">dosyalarda göster</string>
+    <string name="editor_show_in_files">dosyalar’da göster</string>
     <string name="editor_open_in_micro">micro ile aç</string>
     <string name="editor_save_confirm">%1$s kaydedilsin mi?</string>
     <string name="editor_save_confirm_message">Henüz kaydedilmemiş değişikliklerin var.</string>
@@ -74,7 +74,7 @@
     <string name="editor_browse">göz at</string>
     <string name="editor_recent">son kullanılanlar</string>
     <string name="editor_recent_empty">Düzenlediğin dosyalar burada görünür.</string>
-    <string name="editor_new_file_hint">Linux’ta bir yol</string>
+    <string name="editor_new_file_hint">Linux’ta bir dosya yolu</string>
 
     <string name="prompt_listening">dinliyor…</string>
     <string name="prompt_hint_apps">bir uygulama aç…</string>

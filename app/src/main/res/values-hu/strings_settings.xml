@@ -31,7 +31,7 @@
     <string name="settings_local_network">helyi hálózat</string>
     <string name="settings_local_network_subtitle">a widgetek és a linux elérhetik a nyomtatót, a home assistantot, …</string>
     <string name="settings_permissions">engedélyek</string>
-    <string name="settings_permissions_subtitle">mikrofon, hely, fájlok, …</string>
+    <string name="settings_permissions_subtitle">mikrofon, helyadatok, fájlok, …</string>
     <string name="permissions_note">a widgetek és az ügynökök mindent használhatnak, ami itt be van kapcsolva. a kapcsolókat az android kezeli: a bekapcsolás engedélyt kér, a kikapcsolás megnyitja az android megfelelő beállítását</string>
     <string name="permissions_mic_uses">a beviteli sáv mikrofonja, a Hang és a figyelő widgetek</string>
     <string name="permissions_location_uses">hozzávetőleges · például az időjárás-widgetnek, amíg a képernyőn van · ügynököknek az omalauncher location paranccsal</string>
@@ -45,7 +45,7 @@
     <string name="permissions_phone">telefonhívások</string>
     <string name="permissions_phone_uses">a telefonalkalmazásból indított hívásaid</string>
     <string name="permissions_kept_calls">megőrzött hívások</string>
-    <string name="permissions_kept_calls_uses">a whatsapp, a messenger és híváslista nélkül a telefon hívásai, az értesítéseikből · csak a telefonon · kikapcsoláskor törlődnek</string>
+    <string name="permissions_kept_calls_uses">az értesítésekből: a whatsapp, a messenger és, ha a híváslista ki van kapcsolva, a telefon hívásai · csak a telefonon · kikapcsoláskor törlődnek</string>
     <string name="permissions_bluetooth">bluetooth</string>
     <string name="permissions_bluetooth_uses">az AirPods töltöttsége és beállításai · AirPods-widgetek · ügynököknek az omalauncher airpods paranccsal</string>
     <string name="permissions_notifications_uses">a linux, amíg fut, és az értesítést küldő widgetek</string>
@@ -69,8 +69,8 @@
     <string name="permissions_steps">testmozgás</string>
     <string name="permissions_steps_uses">a mai lépéseid a lépésszámlálóból · lépésszámláló-widgetek · ügynököknek az omalauncher steps paranccsal</string>
     <string name="permissions_screen_agent">képernyőzár és ügynökök</string>
-    <string name="permissions_screen_agent_uses">kisegítő szolgáltatás · dupla koppintás lezárja a képernyőt · a linuxos ügynökök olvassák a képernyőt, képernyőképet készítenek, és koppintanak, gépelnek az engedélyezett alkalmazásokban · a hang buboréka a többi alkalmazás fölött jelenik meg</string>
-    <string name="screen_agent_description">Lehetővé teszi, hogy az Omalauncher lezárja a képernyőt, ha duplán koppintasz a kezdőképernyőre, vagy ha egy widget kéri. Az Omalauncher Linuxában futó kódolóügynökök olvashatják a képernyőt, képernyőképet készíthetnek, és koppinthatnak, gépelhetnek egy alkalmazásban, miután engedélyezted, és beszélgetés közben az Omalauncher hangbuboréka a többi alkalmazás fölött jelenik meg. Kikapcsoláskor elfelejti az engedélyezett alkalmazásokat.</string>
+    <string name="permissions_screen_agent_uses">kisegítő szolgáltatás · dupla koppintás lezárja a képernyőt · a linuxos ügynökök olvassák a képernyőt, képernyőképet készítenek, és koppintanak, gépelnek az engedélyezett alkalmazásokban · a Hang lebegő gombja a többi alkalmazás fölött jelenik meg</string>
+    <string name="screen_agent_description">Lehetővé teszi, hogy az Omalauncher lezárja a képernyőt, ha duplán koppintasz a kezdőképernyőre, vagy ha egy widget kéri. Az Omalauncher Linuxában futó kódolóügynökök olvashatják a képernyőt, képernyőképet készíthetnek, és koppinthatnak, gépelhetnek egy alkalmazásban, miután engedélyezted, és beszélgetés közben a Hang lebegő gombja a többi alkalmazás fölött jelenik meg. Kikapcsoláskor elfelejti az engedélyezett alkalmazásokat.</string>
     <string name="backup_title">biztonsági mentés</string>
     <string name="backup_subtitle">kezdőképernyő, widgetek és megjelenés exportja vagy importja</string>
     <string name="backup_export">exportálás</string>

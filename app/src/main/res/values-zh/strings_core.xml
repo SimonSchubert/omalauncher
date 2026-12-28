@@ -2,8 +2,8 @@
 <resources>
     <string name="activity_voice">语音</string>
     <string name="files_cancel">取消</string>
-    <string name="prompt_speech_no_recognizer">这台手机上没有语音识别器</string>
-    <string name="prompt_speech_refused">手机的语音识别器不允许其他应用使用</string>
+    <string name="prompt_speech_no_recognizer">这部手机上没有语音识别服务</string>
+    <string name="prompt_speech_refused">手机的语音识别服务不允许其他应用使用</string>
     <string name="prompt_speech_failed">语音识别失败（%1$d）</string>
     <string name="prompt_speech_language">这种语言无法使用语音输入</string>
     <string name="prompt_speech_not_downloaded">这部手机还没有下载这种语言的语音输入</string>
@@ -36,7 +36,7 @@
     <string name="permissions_folders_sdcard">linux 保存在 %1$s/Download 或 %1$s/Documents 中的文件，其他应用也能看到</string>
     <string name="permissions_folders_add">添加文件夹</string>
     <string name="permissions_folders_remove">移除</string>
-    <string name="permissions_folders_cant_keep">Android 不允许启动器保留对该文件夹的访问权限</string>
+    <string name="permissions_folders_cant_keep">android 不允许启动器保留对该文件夹的访问权限</string>
     <string name="permissions_folders_no_picker">这部手机没有文件夹选择器</string>
     <string name="permissions_restricted_settings">点按 ⋮ › 允许受限制的设置，然后重试</string>
     <string name="agents_title">编程智能体</string>

@@ -93,8 +93,8 @@
     <string name="store_may_have_changes">może zawierać twoje zmiany, a aktualizacja je zastąpi</string>
     <string name="store_you_changed">zawiera twoje zmiany, a aktualizacja je zastąpi</string>
     <!-- %1$s is the installed version, %2$s the new one. -->
-    <string name="store_update_anyway">zaktualizuj mimo to %1$s → %2$s</string>
-    <string name="store_update">zaktualizuj %1$s → %2$s</string>
+    <string name="store_update_anyway">aktualizuj mimo to %1$s → %2$s</string>
+    <string name="store_update">aktualizuj %1$s → %2$s</string>
     <string name="store_open">otwórz</string>
     <plurals name="store_add_missing_pages">
         <item quantity="one">dodaj brakującą stronę</item>
@@ -284,7 +284,7 @@
     <string name="store_chip_wallpapers">tapety</string>
     <string name="store_wallpaper_place_title">gdzie pokazać %1$s</string>
     <string name="store_wallpaper_both">ekran główny + ekran blokady</string>
-    <string name="store_wallpaper_on">✓ widoczna na: %1$s</string>
+    <string name="store_wallpaper_on">✓ widoczna: %1$s</string>
     <string name="store_wallpaper_pick">wybierz ekran</string>
     <string name="store_added_wallpaper">✓ w ustawieniach tapety</string>
     <string name="store_goes_with">pasuje do</string>

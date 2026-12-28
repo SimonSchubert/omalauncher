@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="linux_stage_download">scarica arch linux</string>
-    <string name="linux_stage_extract">estrai il sistema</string>
-    <string name="linux_stage_configure">configura pacman</string>
-    <string name="linux_stage_packages">installa le app di omarchy</string>
-    <string name="linux_stage_agents">installa gli agenti di programmazione</string>
-    <string name="linux_stage_agents_named">installa %1$s</string>
+    <string name="linux_stage_download">download di arch linux</string>
+    <string name="linux_stage_extract">estrazione del sistema</string>
+    <string name="linux_stage_configure">configurazione di pacman</string>
+    <string name="linux_stage_packages">installazione delle app di omarchy</string>
+    <string name="linux_stage_agents">installazione degli agenti di programmazione</string>
+    <string name="linux_stage_agents_named">installazione di %1$s</string>
 
     <string name="linux_step_download">Download di Arch Linux ARM</string>
     <string name="linux_step_configure">Configurazione del sistema</string>
@@ -32,7 +32,7 @@
     <string name="linux_error_out_of_space">il telefono ha esaurito lo spazio; Linux ha bisogno di circa %1$s liberi; libera un po’ di spazio, poi riprova</string>
     <string name="linux_error_http">download non riuscito: HTTP %1$d</string>
     <string name="linux_error_cut_short">il download si è interrotto; riprova per continuarlo</string>
-    <string name="linux_error_move_download">impossibile spostare il download al suo posto</string>
+    <string name="linux_error_move_download">impossibile spostare il download nella cartella di destinazione</string>
     <string name="linux_error_cant_run">Linux non riesce a eseguire comandi qui (exit %1$d)</string>
     <string name="linux_error_kernel">il kernel di questo telefono impedisce ai programmi Linux di avviare altri programmi, quindi l’installazione non può continuare. le ROM custom con kernel 4.14 hanno bisogno del commit 05b289263772 dal loro maintainer; vedi la issue github #105</string>
     <string name="linux_error_command">`%1$s` non riuscito (exit %2$d)</string>
@@ -101,7 +101,7 @@
     <string name="linux_title">linux</string>
     <string name="linux_removing">rimozione di linux…</string>
     <string name="linux_offer_title">arch linux, facoltativo</string>
-    <string name="linux_offer_body">App Linux, widget del terminale, agenti di programmazione, pacman e File. Circa 1 GB da scaricare e 3 GB di spazio; si installa in background.</string>
+    <string name="linux_offer_body">App Linux, widget terminale, agenti di programmazione, pacman e File. Circa 1 GB da scaricare e 3 GB di spazio; si installa in background.</string>
     <string name="linux_install">installa linux</string>
     <plurals name="linux_install_with_agents">
         <item quantity="one">installa linux e %d agente</item>
@@ -131,7 +131,7 @@
     <string name="linux_session_title">sessione</string>
     <string name="linux_session_running">in esecuzione · app Linux, terminali e agenti funzionano</string>
     <string name="linux_session_starting">avvio…</string>
-    <string name="linux_session_stopped">ferma · non gira niente e non si elimina niente · resta ferma dopo un riavvio</string>
+    <string name="linux_session_stopped">ferma · non gira niente, ma non viene eliminato niente · resta ferma dopo un riavvio</string>
     <string name="linux_stop">ferma</string>
     <string name="linux_start">avvia</string>
     <string name="linux_stop_ask">fermare linux?</string>
@@ -203,7 +203,7 @@
     <string name="link_computers_title">dispositivi collegati</string>
     <string name="link_computers_none">nessuno · collegane uno da omarchy</string>
     <string name="link_computers_listening">raggiungibile in rete · porta %1$d</string>
-    <string name="link_computers_waiting">non ancora raggiungibile · lo avvia linux</string>
+    <string name="link_computers_waiting">non ancora raggiungibile · si attiva con linux</string>
     <string name="link_unlink">scollega</string>
     <string name="link_computers_about">tieni uguali sui tuoi dispositivi i widget, i loro valori, il tema e lo sfondo. un dispositivo collegato può cambiare widget, tema e sfondo di questo mentre linux è attivo. nient’altro.</string>
     <string name="link_computers_how">collega un dispositivo</string>
@@ -232,17 +232,17 @@
     <string name="link_device_asking">chiedo cosa si sincronizza…</string>
     <string name="link_pause">pausa</string>
     <string name="link_resume">riprendi</string>
-    <string name="link_paused">in pausa. nessun dispositivo raggiunge questo e questo non ne segue nessuno finché non riprendi.</string>
+    <string name="link_paused">in pausa. finché non riprendi, questo dispositivo non è raggiungibile dagli altri e non ne segue nessuno.</string>
     <string name="link_activity">attività</string>
     <string name="link_activity_none">ancora niente</string>
-    <string name="linux_app_removes_package">Rimuove il pacchetto %1$s e ciò che serviva solo a lui.</string>
+    <string name="linux_app_removes_package">Rimuove il pacchetto %1$s e ciò che serviva solo a quello.</string>
     <string name="linux_app_deletes_file">Elimina %1$s.</string>
     <string name="linux_app_uninstall_failed">impossibile disinstallare %1$s</string>
     <string name="licenses_use_digital_eye">sfondo animato di daniil43ru</string>
     <string name="licenses_use_jetbrains_mono">cifre dello sfondo digital eye</string>
     <string name="packages_missing">mancanti (%1$d)</string>
     <string name="packages_missing_about">dalla tua importazione o richiesti dai tuoi widget.</string>
-    <string name="packages_missing_forget">dimentica l’elenco</string>
+    <string name="packages_missing_forget">cancella l’elenco</string>
 
     <string name="settings_system_updating">aggiornamento del sistema: %1$s…</string>
     <string name="settings_system_update_failed">un aggiornamento del sistema non è stato completato</string>

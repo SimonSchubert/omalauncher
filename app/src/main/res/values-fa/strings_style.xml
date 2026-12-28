@@ -44,8 +44,8 @@
     <string name="style_unfolded_columns">ستون‌های حالت باز</string>
     <string name="style_corners">گوشه‌ها</string>
     <!-- Like Hyprland's gaps_in and gaps_out: space between tiles, and from them to the screen's edges. -->
-    <string name="style_gaps_in">فاصله درونی</string>
-    <string name="style_gaps_out">فاصله بیرونی</string>
+    <string name="style_gaps_in">فاصله ابزارک‌ها</string>
+    <string name="style_gaps_out">فاصله از لبه‌ها</string>
     <string name="style_border_width">پهنای حاشیه</string>
     <string name="style_opacity">ماتی</string>
     <string name="style_frosted_glass">شیشه مات</string>
@@ -83,7 +83,7 @@
     <string name="style_keybar_gone">⁨%1$s⁩ نیست، پس کلیدهای پیش‌فرض نشان داده می‌شوند</string>
     <string name="style_keybar_restore_title">بازگشت به کلیدهای پیش‌فرض؟</string>
     <string name="style_keybar_restore_message">فایل keybar.owl شما با نسخه‌ای که همراه این لانچر است جایگزین می‌شود.</string>
-    <string name="style_strip">نوار</string>
+    <string name="style_strip">نوار برنامه‌ها</string>
     <string name="style_strip_removed">حذف‌شده</string>
     <string name="style_strip_stock">پیش‌فرض</string>
     <string name="style_strip_edited">ویرایش‌شده</string>
@@ -125,7 +125,7 @@
     <string name="style_keyboard_button">دکمه صفحه‌کلید</string>
     <string name="style_keyboard_button_hint">دکمه ⌨ در گوشه ترمینال‌ها و برنامه‌های Linux · بدون آن، برای باز کردن صفحه‌کلید روی سطر مکان‌نما ضربه بزنید</string>
     <string name="style_terminal_opens_in">باز شدن در</string>
-    <string name="style_terminal_built_in_hint">\u200fomaterminal: ترمینال خود Omalauncher، با صفحه‌کلید تلفن مثل هر برنامه‌ای · برای ترمینال‌هایی که از این پس باز می‌شوند</string>
+    <string name="style_terminal_built_in_hint">\u200fomaterminal: ترمینال خود Omalauncher، با صفحه‌کلید تلفن، مثل هر برنامه دیگر · برای ترمینال‌هایی که از این پس باز می‌شوند</string>
     <!-- %1$s is the terminal's font size in points, like "10.5"; %2$d how many characters fit across the phone in portrait. -->
     <plurals name="style_terminal_size">
         <item quantity="one">⁨%1$s pt⁩ · %2$d ستون در حالت عمودی</item>
@@ -135,7 +135,7 @@
     <!-- Settings › pages (ui/PagesScreen.kt). -->
     <string name="pages_title">صفحه‌ها</string>
     <string name="pages_intro">صفحه‌های صفحه اصلی، از چپ به راست. برای جابه‌جا کردن، صفحه را با ≡ بکشید، یا با کلیدها ≡ را با Enter بردارید و با کلیدهای جهت‌نما جابه‌جایش کنید. صفحه اصلی روی اولین صفحه‌ای که کاشی دارد باز می‌شود؛ ابزارک‌های تمام‌صفحه پیش از آن، سمت چپش می‌نشینند.</string>
-    <string name="pages_loading">در حال بارگیری…</string>
+    <string name="pages_loading">در حال بار کردن…</string>
     <!-- %1$s is a full-screen widget's name. -->
     <string name="pages_remove_named">⁨%1$s⁩ برداشته شود؟</string>
     <string name="pages_remove_page">این صفحه برداشته شود؟</string>
@@ -196,8 +196,8 @@
     <string name="style_page_turn_flat">تخت</string>
     <string name="style_page_turn_curl">خمیده</string>
     <string name="style_screens_frame">قاب</string>
-    <string name="style_screens_wrap">تمام‌صفحه</string>
-    <string name="style_screens_inset">با حاشیه</string>
+    <string name="style_screens_wrap">لبه تا لبه</string>
+    <string name="style_screens_inset">با فاصله از لبه</string>
     <string name="style_wallpaper_animated">متحرک</string>
     <string name="style_wallpaper">پس‌زمینه</string>
     <string name="style_wallpaper_lock">صفحه قفل</string>
@@ -209,8 +209,8 @@
     <string name="style_icons_pixel">پیکسلی</string>
     <string name="style_wallpaper_store">موارد بیشتر در فروشگاه</string>
     <string name="gestures_quick_settings">تنظیمات سریع</string>
-    <string name="gestures_swipe_down_left">تند کشیدن به پایین، نیمهٔ چپ</string>
-    <string name="gestures_swipe_down_right">تند کشیدن به پایین، نیمهٔ راست</string>
+    <string name="gestures_swipe_down_left">تند کشیدن به پایین، نیمه چپ</string>
+    <string name="gestures_swipe_down_right">تند کشیدن به پایین، نیمه راست</string>
     <string name="gestures_same">مثل تند کشیدن به پایین</string>
     <string name="gestures_app">یک برنامه…</string>
 </resources>

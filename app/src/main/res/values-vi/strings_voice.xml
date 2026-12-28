@@ -17,10 +17,10 @@
     <string name="voice_new">mới</string>
     <!-- Brings back the last conversation. -->
     <string name="voice_resume">tiếp tục</string>
-    <string name="voice_no_speech">Giọng nói cần tính năng nhận dạng giọng nói, nhưng điện thoại này không có. Hãy cài một ứng dụng, như Dịch vụ nhận dạng và tổng hợp giọng nói của Google, rồi chọn nó trong cài đặt nhập liệu bằng giọng nói của Android. Hoặc nhập bằng bàn phím.</string>
+    <string name="voice_no_speech">Giọng nói cần tính năng nhận dạng giọng nói, nhưng điện thoại này không có. Hãy cài một ứng dụng, như Nhận dạng và tổng hợp lời nói của Google, rồi chọn nó trong cài đặt nhập bằng giọng nói của Android. Hoặc nhập bằng bàn phím.</string>
     <string name="voice_input_settings">nhập bằng giọng nói</string>
     <!-- Switches from talking to typing. -->
-    <string name="voice_type">nhập</string>
+    <string name="voice_type">gõ phím</string>
     <string name="voice_no_agent">Giọng nói trò chuyện với một tác nhân lập trình trong Linux. Cài một tác nhân để bắt đầu nói.</string>
     <string name="voice_agents">tác nhân</string>
     <string name="voice_log_in">đăng nhập</string>
@@ -30,7 +30,7 @@
     </plurals>
     <!-- The text field's hint; %1$s is the agent, like Claude Code. -->
     <string name="voice_message">nhắn cho %1$s</string>
-    <string name="voice_answer_hint">có, không, hoặc nên làm gì thay vào đó</string>
+    <string name="voice_answer_hint">có, không hoặc yêu cầu khác</string>
     <string name="voice_send">gửi</string>
     <string name="voice_erase">xóa những gì đã nói</string>
     <string name="voice_stop">dừng</string>
@@ -39,8 +39,8 @@
     <string name="voice_allow">cho phép</string>
     <string name="voice_always">luôn cho phép</string>
     <string name="voice_deny">từ chối</string>
-    <string name="voice_or_type">hoặc nhập có, không, hoặc nên làm gì thay vào đó</string>
-    <string name="voice_or_say">hoặc chạm vào vòng tròn và nói có, không, hoặc nên làm gì thay vào đó</string>
+    <string name="voice_or_type">hoặc nhập có, không hoặc yêu cầu khác</string>
+    <string name="voice_or_say">hoặc chạm vào vòng tròn và nói có, không hoặc yêu cầu khác</string>
     <!-- Under a picture shown whole. -->
     <string name="voice_tap_close">chạm để đóng</string>
     <!-- Steps of a task, shown as they happen. %1$s is a command's description or the command. -->
@@ -85,7 +85,7 @@
     <string name="voice_restarted">%1$s đã dừng và được khởi động lại; hãy hỏi lại</string>
     <!-- %2$s is what the agent printed last, in its own words. -->
     <string name="voice_stopped">%1$s đã dừng: %2$s</string>
-    <string name="voice_nothing_to_say">%1$s trả lời nhưng không có gì để nói</string>
+    <string name="voice_nothing_to_say">%1$s đã kết thúc mà không trả lời gì</string>
     <string name="voice_no_answer">%1$s chưa trả lời; có thể đã hết hạn mức hoặc chưa đăng nhập</string>
     <string name="voice_quiet">%1$s đã im lặng hai phút; dừng nó nếu bị kẹt</string>
     <string name="voice_offline">không có internet: %1$s không trả lời được cho đến khi điện thoại có mạng</string>
@@ -119,13 +119,13 @@
     <string name="voice_parakeet_checking">đang kiểm tra bản tải xuống…</string>
     <string name="voice_parakeet_cancel">hủy</string>
     <string name="voice_parakeet_delete">xóa Parakeet · %1$s</string>
-    <string name="voice_parakeet_failed">tải xuống đã dừng: %1$s</string>
+    <string name="voice_parakeet_failed">đã dừng tải xuống: %1$s</string>
     <string name="voice_parakeet_space">không đủ dung lượng: cần thêm %1$s</string>
     <string name="voice_parakeet_damaged">bản tải xuống bị hỏng; thử lại</string>
     <!-- %1$s is a language name, like Japanese. -->
     <string name="voice_parakeet_language">Parakeet không hỗ trợ %1$s: trình nhận dạng của điện thoại sẽ nghe thay.</string>
     <string name="voice_reading">đọc to</string>
-    <string name="voice_reading_phone">chuyển văn bản thành giọng nói của điện thoại</string>
+    <string name="voice_reading_phone">trình chuyển văn bản thành giọng nói của điện thoại</string>
     <string name="voice_reading_supertonic">Supertonic, trên điện thoại này</string>
     <string name="voice_supertonic_about">Supertonic đọc to câu trả lời ngay trên điện thoại này: không cần mạng, giọng đọc tự nhiên, với 31 ngôn ngữ. Dung lượng tải xuống %1$s.</string>
     <string name="voice_supertonic_delete">xóa Supertonic · %1$s</string>
@@ -157,7 +157,7 @@
     <string name="voice_attach_failed">không đính kèm được ảnh đó</string>
     <string name="voice_detach">bỏ</string>
     <string name="screen_ask_title">cho một tác nhân dùng %1$s?</string>
-    <string name="screen_ask_detail">nó muốn chạm và gõ ở đó. \"cho phép\" có hiệu lực 10 phút, \"luôn luôn\" có hiệu lực đến khi bạn tắt trong cài đặt</string>
+    <string name="screen_ask_detail">tác nhân muốn chạm và gõ trong ứng dụng này. \"cho phép\" có hiệu lực 10 phút, \"luôn luôn\" có hiệu lực đến khi bạn tắt trong cài đặt</string>
     <string name="screen_ask_no">không</string>
     <string name="screen_ask_allow">cho phép</string>
     <string name="screen_ask_always">luôn luôn</string>
@@ -166,9 +166,9 @@
     <string name="voice_screen_on">tác nhân có thể xem và dùng màn hình</string>
     <string name="voice_screen_off">tác nhân không xem được màn hình</string>
     <string name="voice_screen_why">android chỉ cho tác nhân xem màn hình qua một dịch vụ hỗ trợ tiếp cận. hãy bật dịch vụ của omalauncher trong danh sách sẽ mở ra: tác nhân sẽ đọc màn hình, và chỉ chạm, gõ trong các ứng dụng bạn cho phép. dịch vụ đó cũng khóa màn hình khi chạm hai lần</string>
-    <string name="voice_message_waits">tin nhắn của bạn sẽ đến %1$s khi việc này xong</string>
+    <string name="voice_message_waits">tin nhắn của bạn sẽ được gửi cho %1$s khi xong việc này</string>
     <string name="voice_assistant">trợ lý của điện thoại</string>
-    <string name="voice_assistant_on">giữ nút nguồn hoặc vuốt từ góc dưới để nói trên mọi ứng dụng</string>
-    <string name="voice_assistant_off">chọn %1$s làm ứng dụng trợ lý kỹ thuật số. sau đó giữ nút nguồn hoặc vuốt từ góc dưới để nói trên mọi ứng dụng</string>
-    <string name="voice_assistant_texts">android cũng cho trợ lý truy cập tin nhắn và nhật ký cuộc gọi của bạn. widget vẫn chưa thể dùng chúng cho đến khi bạn cho phép</string>
+    <string name="voice_assistant_on">giữ nút nguồn hoặc vuốt vào từ một góc dưới để nói chuyện khi đang ở bất kỳ ứng dụng nào</string>
+    <string name="voice_assistant_off">chọn %1$s làm ứng dụng trợ lý kỹ thuật số. sau đó giữ nút nguồn hoặc vuốt vào từ một góc dưới để nói chuyện khi đang ở bất kỳ ứng dụng nào</string>
+    <string name="voice_assistant_texts">android cũng cho trợ lý truy cập tin nhắn và nhật ký cuộc gọi của bạn. tiện ích vẫn không dùng được chúng cho đến khi bạn cho phép</string>
 </resources>

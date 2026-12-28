@@ -168,7 +168,7 @@
 
     <!-- Sharing a widget. %1$s is its name. -->
     <string name="store_share_title">مشاركة ⁨%1$s⁩</string>
-    <string name="store_check_secrets">البحث عن أسرار عبر الوكيل</string>
+    <string name="store_check_secrets">البحث عن بيانات سرية عبر الوكيل</string>
     <!-- %1$s is a file name. -->
     <string name="store_share_unreadable">تعذرت قراءة ⁨%1$s⁩</string>
     <!-- %1$s is a file name, %2$d the most a launcher takes. -->

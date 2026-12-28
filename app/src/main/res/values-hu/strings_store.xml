@@ -121,17 +121,17 @@
         <item quantity="one">nyilvánosan feltölti ide: %1$s, %2$d napra</item>
         <item quantity="other">nyilvánosan feltölti ide: %1$s, %2$d napra</item>
     </plurals>
-    <string name="store_share_send_link">Vagy küldd el a linket: végleges, a teljes fájl benne van.</string>
+    <string name="store_share_send_link">Vagy küldd el a linket: nem jár le, a teljes fájl benne van.</string>
     <string name="store_share_too_big_link">Túl nagy ahhoz, hogy linkként elküldhető legyen: a QR-kóddal osztható meg.</string>
     <plurals name="store_share_pasted_permanent">
-        <item quantity="one">Ide mutat: %1$s, %2$d nap múlva eltűnik. Az alábbi link végleges.</item>
-        <item quantity="other">Ide mutat: %1$s, %2$d nap múlva eltűnik. Az alábbi link végleges.</item>
+        <item quantity="one">Ide mutat: %1$s, %2$d nap múlva eltűnik. Az alábbi link nem jár le.</item>
+        <item quantity="other">Ide mutat: %1$s, %2$d nap múlva eltűnik. Az alábbi link nem jár le.</item>
     </plurals>
     <plurals name="store_share_pasted">
         <item quantity="one">Ide mutat: %1$s, %2$d nap múlva eltűnik.</item>
         <item quantity="other">Ide mutat: %1$s, %2$d nap múlva eltűnik.</item>
     </plurals>
-    <string name="store_share_permanent">Végleges: a teljes fájl a képben van.</string>
+    <string name="store_share_permanent">Nem jár le: a teljes fájl a képben van.</string>
     <string name="store_share_code">QR-kód megosztása</string>
     <string name="store_share_link">link megosztása</string>
     <string name="store_copied">másolva</string>
@@ -176,7 +176,7 @@
     <string name="store_theme_installing">telepítés: %1$s… %2$d MB</string>
     <string name="store_theme_catalog_failed">nem sikerült betölteni a themes.omarchy.org oldalt: %1$s</string>
     <string name="store_theme_page_changed">az oldal megváltozott, és nem olvasható</string>
-    <string name="store_theme_not_github">nem GitHub-tárhely: %1$s</string>
+    <string name="store_theme_not_github">nem GitHub-repó: %1$s</string>
     <string name="store_theme_not_on_github">nincs a GitHubon: %1$s</string>
     <string name="store_theme_no_colors">nincs benne colors.toml vagy alacritty.toml</string>
     <string name="store_theme_cant_move">a témát nem lehet a helyére tenni</string>
