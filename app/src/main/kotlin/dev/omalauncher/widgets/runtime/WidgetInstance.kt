@@ -745,6 +745,9 @@ class WidgetInstance(
 
     fun image(src: String): WidgetImage? = images.image(src)
 
+    @MainThread
+    fun imagesDecoded() = images.decoded()
+
     fun imageShown(
         src: String,
         on: Boolean,

@@ -62,6 +62,7 @@ import dev.omalauncher.widgets.WidgetSpec
 import dev.omalauncher.widgets.editWidgetCommand
 import dev.omalauncher.widgets.lang.OwlKind
 import dev.omalauncher.widgets.newOwlCommand
+import dev.omalauncher.widgets.render.LiveWallpaper
 import kotlinx.coroutines.launch
 import java.io.File
 
@@ -163,7 +164,7 @@ private fun PlaceCard(
         Box(Modifier.fillMaxWidth().aspectRatio(ratio.coerceAtLeast(0.45f)).frame(if (selected) 3.dp else 1.dp, if (selected) Palette.accent else Palette.border.copy(alpha = 0.4f), Palette.background, radius = 16.dp)) {
             Box(Modifier.fillMaxSize().alpha(if (off) 0.35f else 1f)) {
                 if (spec != null) {
-                    Still(runtime, spec, Modifier.fillMaxSize())
+                    LiveWallpaper(runtime.widgets, spec.program.takeIf { selected }, Modifier.fillMaxSize()) { Still(runtime, spec, Modifier.fillMaxSize()) }
                 } else {
                     store.imageOn(place)?.let { FileImage(it, Modifier.fillMaxSize()) }
                 }

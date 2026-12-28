@@ -33,6 +33,7 @@ import dev.omalauncher.widgets.lang.CompileError
 import dev.omalauncher.widgets.lang.Compiler
 import dev.omalauncher.widgets.lang.Json
 import dev.omalauncher.widgets.lang.OwlKind
+import dev.omalauncher.widgets.lang.Obj
 import dev.omalauncher.widgets.lang.Program
 import dev.omalauncher.widgets.lang.Source
 import dev.omalauncher.widgets.lang.textsLanguage
@@ -46,8 +47,10 @@ import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -594,6 +597,14 @@ class WidgetEngine(
         inst.start(scope, shown)
         return Wallpaper(file.name, stamp, inst)
     }
+
+    val batterySaver: Flow<Boolean> = services.androidUpdates("modes")!!.map { (it as Obj).fields.getValue("saver").truthy }.distinctUntilChanged()
+
+    @MainThread
+    fun playWallpaper(
+        program: Program,
+        shown: () -> Boolean,
+    ): WidgetInstance = WidgetInstance(program, services, { Log.w("widgets", "the preview of ${program.name}: $it") }, linux = { linux }).also { it.start(scope, shown) }
 
     fun tap(spec: WidgetSpec) {
         val inst = instance(spec) ?: return

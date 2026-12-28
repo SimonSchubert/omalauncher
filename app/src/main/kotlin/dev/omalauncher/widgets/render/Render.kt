@@ -382,22 +382,28 @@ private fun FrameClock(
         var unread = 0
         val pacer = TickPacer(start)
         var last = start
+
+        suspend fun holdUntil(moving: suspend () -> Unit) {
+            inst.holdClock()
+            moving()
+            rate = inst.frameRate()
+            val now = withFrameNanos { it }
+            start += now - last
+            pacer.restart(now)
+            last = now
+            inst.startClock(start)
+        }
+
+        val uncovered: suspend () -> Unit = { snapshotFlow { covered() }.first { !it } }
         while (true) {
-            if (covered()) snapshotFlow { covered() }.first { !it }
+            if (covered()) {
+                if (inst.program.kind == OwlKind.Wallpaper) holdUntil(uncovered) else uncovered()
+            }
             if (unread >= 3 && !inst.runsEachFrame) {
                 inst.awaitTimeRead()
                 unread = 0
             }
-            if (rate == 0.0) {
-                inst.holdClock()
-                snapshotFlow { inst.standsStill }.first { !it }
-                rate = inst.frameRate()
-                val now = withFrameNanos { it }
-                start += now - last
-                pacer.restart(now)
-                last = now
-                inst.startClock(start)
-            }
+            if (rate == 0.0) holdUntil { snapshotFlow { inst.standsStill }.first { !it } }
             val tick = (1e9 / rate).toLong()
             withFrameNanos { now ->
                 if (!pacer.ticks(now, tick)) return@withFrameNanos
