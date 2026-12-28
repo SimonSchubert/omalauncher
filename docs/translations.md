@@ -45,7 +45,7 @@ wrong form of address. Whether a sentence reads well is up to you.
 | fr | French | informal: tu |
 | hr | Croatian | formal: vi, lower case; buttons are short singular imperatives (dopusti, ukloni), as in Android; the launcher is "pokretač", "widget" is declined (widgeti, widgeta) |
 | hu | Hungarian | informal: te |
-| in | Indonesian | informal: kamu |
+| in | Indonesian | informal: kamu, -mu on nouns (widget-mu, jawabanmu); "tidak bisa", not "tidak dapat"; the voice bubble is "balon", as Android calls bubbles; "text-to-speech" and "login" stay as in Android |
 | it | Italian | informal: tu |
 | ja | Japanese | polite: です/ます in sentences, plain nouns on labels |
 | ko | Korean | polite: -세요 for requests, -습니다 for statements, plain nouns on labels |

@@ -28,15 +28,15 @@ widget "today" {
       monthYear: "MMMM yyyy"
       sky: (code, desc) => get({
         "113": "cerah", "116": "cerah berawan", "119": "berawan", "122": "mendung", "143": "kabut tipis",
-        "176": "hujan lokal", "179": "salju lokal", "182": "hujan salju lokal", "185": "gerimis beku lokal",
+        "176": "hujan lokal", "179": "salju lokal", "182": "hujan bersalju lokal", "185": "gerimis beku lokal",
         "200": "badai petir", "227": "salju tertiup angin", "230": "badai salju", "248": "kabut", "260": "kabut beku",
         "263": "gerimis ringan lokal", "266": "gerimis ringan", "281": "gerimis beku", "284": "gerimis beku lebat",
         "293": "hujan ringan lokal", "296": "hujan ringan", "299": "kadang hujan sedang", "302": "hujan sedang",
         "305": "kadang hujan lebat", "308": "hujan lebat", "311": "hujan beku ringan", "314": "hujan beku lebat",
-        "317": "hujan salju ringan", "320": "hujan salju lebat", "323": "salju ringan lokal", "326": "salju ringan",
+        "317": "hujan ringan bersalju", "320": "hujan lebat bersalju", "323": "salju ringan lokal", "326": "salju ringan",
         "329": "salju sedang lokal", "332": "salju sedang", "335": "salju lebat lokal", "338": "salju lebat",
         "350": "butiran es", "353": "hujan ringan sesaat", "356": "hujan lebat sesaat", "359": "hujan deras",
-        "362": "hujan salju ringan sesaat", "365": "hujan salju lebat sesaat", "368": "salju ringan sesaat",
+        "362": "hujan ringan bersalju sesaat", "365": "hujan lebat bersalju sesaat", "368": "salju ringan sesaat",
         "371": "salju lebat sesaat", "374": "butiran es ringan", "377": "butiran es lebat",
         "386": "hujan ringan berpetir", "389": "hujan lebat berpetir", "392": "salju ringan berpetir",
         "395": "salju lebat berpetir"
