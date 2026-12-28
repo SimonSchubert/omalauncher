@@ -10,7 +10,7 @@ a3db0ca53167690a5c5923ca0f05e38f	fixed-in	57	ANR in Path.op in screenRing (Scree
 1019cf6f3f092a181c5e6ae20f73696c	not-app	58	abort in libhwui SkiaOpenGLPipeline::getFrame, Redmi 8 API 29, no app frame
 9f2dcee378bace3327d7f2f61b0ef78a	not-app	56	ANR in IWindowSession.relayout binder call, realme 11x, no app frame
 bc6d88313cbe52882affbaf21631c6df	not-app	56	ANR in libminikin line breaking, one report, not looked into further
-0ba258ba1ad8f8371f62389c1d6ffe9a	watching	58	SIGSEGV in vulkan.samsung.so while the system's renderer (libhwui) creates a pipeline, no app frame, Samsung API 37 only, 10 users; needs a Samsung on API 37 to find what is drawn
+0ba258ba1ad8f8371f62389c1d6ffe9a	watching	58	SIGSEGV in vulkan.samsung.so as the system's renderer compiles a pipeline, Samsung Xclipse GPUs on API 37 only, 10 users; most likely a widget's Shader. Up to 12 crashes a day on one phone model before ShaderGuard (5767943d, first in 57), one since: the first crash that turns the shader off. Look again if one phone model reports several a day
 df0e1dd19a31e299cb4668528c7c200b	not-app	58	input ANR (no focused window), nativePollOnce without a cause
 a6de15e9a91794d45b55e1a9282d0460	not-app	58	input ANR, nativePollOnce without a cause
 0878a7e559b9b01cef700f5aa7b3d2a4	not-app	56	ANR in libGLES_mali shader compile
