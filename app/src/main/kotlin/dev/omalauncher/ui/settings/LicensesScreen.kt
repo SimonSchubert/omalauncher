@@ -171,7 +171,7 @@ internal val COMPONENTS =
             "Mesa",
             R.string.licenses_use_mesa,
             "mit",
-            "Copyright (C) 1999-2007 Brian Paul and the Mesa contributors. Mesa 26.2.4 with omalauncher's " +
+            "Copyright (C) 1999-2007 Brian Paul and the Mesa contributors. Mesa 26.2.8 with omalauncher's " +
                 "zink patch. Most files are MIT; the rest are under the permissive licenses in Mesa's licenses/ directory.",
             "https://mesa3d.org",
             source = "https://github.com/SimonSchubert/omalauncher/tree/main/scripts/mesa",
