@@ -115,4 +115,10 @@ class PhoneFoldersTest {
         assertEquals("noext (copy)", FilesFs.freeName(listOf("noext"), "noext"))
         assertEquals(".hidden (copy)", FilesFs.freeName(listOf(".hidden"), ".hidden"))
     }
+
+    @Test fun aNumberedNameIsNeverOneAnotherFolderHas() {
+        val taken = LinkedHashSet<String>()
+        for (name in listOf("Trips", "Trips", "Trips 2", "Trips")) taken += numbered(name, taken)
+        assertEquals(listOf("Trips", "Trips 2", "Trips 2 2", "Trips 3"), taken.toList())
+    }
 }

@@ -171,7 +171,7 @@ fun ShareWidgetScreen(
                         if (code != null) {
                             BracketAction(stringResource(R.string.store_share_code), Palette.accent, Modifier.focusRequester(shareCode)) {
                                 scope.launch {
-                                    val uri = withContext(Dispatchers.IO) { qrImage(context, code, Submit.slug(name)) }
+                                    val uri = context.orToast({ resources.getString(R.string.files_cant_hand_over, name) }) { withContext(Dispatchers.IO) { qrImage(context, code, Submit.slug(name)) } } ?: return@launch
                                     val send =
                                         Intent(Intent.ACTION_SEND)
                                             .setType("image/png")
@@ -180,7 +180,7 @@ fun ShareWidgetScreen(
                                             .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                                     // The chooser's preview reads the image through the clip.
                                     send.clipData = ClipData.newRawUri(resources.getString(R.string.store_share_code_clip, name), uri)
-                                    context.startActivity(Intent.createChooser(send, resources.getString(R.string.store_share_chooser, name)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                                    runCatching { context.startActivity(Intent.createChooser(send, resources.getString(R.string.store_share_chooser, name)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
                                 }
                             }
                         }

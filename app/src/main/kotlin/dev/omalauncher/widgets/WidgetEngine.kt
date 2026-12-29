@@ -435,7 +435,7 @@ class WidgetEngine(
             write(name, context.assets.open("widgets/$TERMINAL_ASSET").use { it.readBytes() })
         }
 
-    fun sharedWidgetIsSame(shared: Shared): Boolean? = File(dir, shared.fileName).takeIf { it.exists() }?.let { it.readText() == shared.text }
+    fun sharedWidgetIsSame(shared: Shared): Boolean? = File(dir, shared.fileName).takeIf { it.exists() }?.let { runCatching { it.readText() == shared.text }.getOrDefault(false) }
 
     suspend fun addSharedWidget(
         shared: Shared,

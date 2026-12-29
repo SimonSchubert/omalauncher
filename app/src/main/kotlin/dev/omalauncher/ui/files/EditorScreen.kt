@@ -196,7 +196,8 @@ private fun EditorBody(
     var crlf by remember { mutableStateOf(file.crlf) }
     val dirty by remember { derivedStateOf { !state.text.contentEquals(saved) } }
     val indent = remember { indentUnit(file.text) }
-    var wrap by remember { mutableStateOf(prefs.wrap) }
+    val canUnwrap = remember { fitsUnwrapped(state.text.toString()) }
+    var wrap by remember { mutableStateOf(prefs.wrap || !canUnwrap) }
     var layout by remember { mutableStateOf<TextLayoutResult?>(null) }
     val scroll = rememberScrollState()
     val editorFocus = remember { FocusRequester() }
@@ -349,11 +350,11 @@ private fun EditorBody(
                         PanelIcon(Icons.More, stringResource(R.string.files_more)) { menuOpen = true }
                         if (menuOpen) {
                             MenuPopup(
-                                listOf(
-                                    stringResource(if (wrap) R.string.editor_no_wrap else R.string.editor_wrap) to {
+                                listOfNotNull(
+                                    (stringResource(if (wrap) R.string.editor_no_wrap else R.string.editor_wrap) to {
                                         wrap = !wrap
                                         prefs.wrap = wrap
-                                    },
+                                    }).takeIf { canUnwrap },
                                     stringResource(R.string.editor_show_in_files) to { runtime.openFiles(fs.parent(path)) },
                                     stringResource(R.string.editor_open_in_micro) to {
                                         fun openInMicro() {

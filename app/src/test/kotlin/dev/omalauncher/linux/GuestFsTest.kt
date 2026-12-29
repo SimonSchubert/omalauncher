@@ -149,4 +149,9 @@ class GuestFsTest {
         assertEquals(FileFault.CantCreate to "dir", fault { fs.mkdir("/root", "dir") })
         assertEquals(FileFault.IntoItself to "", fault { fs.paste(listOf("/root/dir"), "/root/dir", move = true) })
     }
+
+    @Test fun aFolderLinkedToItselfIsNoFolder() {
+        link("/root/Downloads", "/root/Downloads")
+        assertFalse(fs.isDir("/root/Downloads"))
+    }
 }

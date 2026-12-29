@@ -48,6 +48,7 @@ class Compass(
                 object : SensorEventListener {
                     override fun onSensorChanged(event: SensorEvent) {
                         val v = event.values
+                        if (!v.startsFinite(if (event.sensor.type == Sensor.TYPE_MAGNETIC_FIELD) 3 else 4)) return
                         if (event.sensor.type == Sensor.TYPE_MAGNETIC_FIELD) {
                             field = sqrt((v[0] * v[0] + v[1] * v[1] + v[2] * v[2]).toDouble())
                             accuracy = event.accuracy

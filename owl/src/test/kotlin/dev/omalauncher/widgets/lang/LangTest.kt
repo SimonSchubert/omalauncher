@@ -968,9 +968,9 @@ class LangTest {
         for (expr in listOf(
             "len(reduce(range(n), (s, i) => s + s, \"a\"))",
             "len(reduce(range(n), (s, i) => \"\${s}\${s}\", \"a\"))",
-            "len(toJson(reduce(range(n), (s, i) => [s, s], [1])))",
-            "len(str(reduce(range(n), (s, i) => [s, s], [1])))",
-            "len(join(reduce(range(n), (s, i) => [s + s], [\"a\"]), \",\"))",
+            "len(toJson(reduce(range(21), (s, i) => [s, s], [1])))",
+            "len(str(reduce(range(21), (s, i) => [s, s], [1])))",
+            "len(join(reduce(range(21), (s, i) => [s + s], [\"a\"]), \",\"))",
         )) {
             try {
                 text(expr, "meta { owl: 9 }\nstate n = 30")
@@ -2681,5 +2681,37 @@ class LangTest {
         assertEquals(Str("https://a.test/next"), host.slots[0])
         assertTrue(browserError("Browser { url: \"https://a.test/\"; onTap: web(\"sideways\") }").contains("web takes back, forward, reload, stop"))
         assertTrue(browserError("Browser { url: \"https://a.test/\"; onTap: web(\"back\", 2) }").contains("web takes 1-1 values"))
+    }
+
+
+    @Test fun aValueNestedTooDeepOrTooWideIsAnError() {
+        assertTrue(widgetError("reduce(range(1000), (a, i) => [[[a]]], 0)").contains("nested more than"))
+        assertTrue(widgetError("reduce(range(60), (a, i) => [a, a], 0)").contains("a list holding more than"))
+        assertEquals("1000", text("len(reduce(range(1000), (a, i) => a + [[i]], []))", owl9))
+    }
+
+    @Test fun aGradientsPointsAreNumbers() {
+        assertTrue(compileError("widget {\n meta { owl: 10 }\n Box { background: linear(sqrt(-1), 0, 1, 1, [red, blue]) }\n}").contains("a gradient's points must be numbers"))
+    }
+
+    @Test fun componentsCountEachTimeTheyAreUsed() {
+        fun doubling(levels: Int) =
+            "widget {\n component C0() { Text { text: \"x\" } }\n" +
+                (1..levels).joinToString("") { " component C$it() { C${it - 1} { }\n C${it - 1} { } }\n" } +
+                " Column { C$levels { } }\n}"
+        assertTrue(compileError(doubling(40)).contains("more than ${Compiler.MAX_PLACED} nodes"))
+        Compiler.compile(doubling(10))
+    }
+
+    @Test fun textsThatCallEachOtherEndlesslyDontCompile() {
+        val texts = (0..30).joinToString("; ") { if (it == 30) "a30: x => x" else "a$it: x => str.a${it + 1}(x) + str.a${it + 1}(x)" }
+        assertTrue(compileError("widget {\n meta { owl: ${Compiler.LEVEL} }\n strings { en { $texts } }\n Text { text: str.a0(\"x\") }\n}").contains("call each other too many times"))
+    }
+
+    @Test fun aFilesKindIsItsFirstWord() {
+        assertEquals(OwlKind.Face, OwlKind.of("// a face\n/* widget { */ \n\tface \"x\" { }"))
+        assertEquals(OwlKind.App, OwlKind.of("app{"))
+        assertEquals(OwlKind.Panel, OwlKind.of("// x\n".repeat(100_000) + "panel { }"))
+        for (src in listOf("", "// only", "/* open", "faces { }", "{")) assertEquals(src, OwlKind.Widget, OwlKind.of(src))
     }
 }

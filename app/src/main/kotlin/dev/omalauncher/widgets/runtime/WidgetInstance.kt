@@ -1220,7 +1220,7 @@ class WidgetInstance(
         return true
     }
 
-    fun enterHint(): String? = program.enter?.let { eval(it, root, "enter").text() }
+    fun enterHint(): String? = program.enter?.let { guarded("enter") { eval(it, root, "enter").text() } }
 
     fun barLook(): Obj? = program.bar?.let { eval(it, root, "bar") as? Obj }
 

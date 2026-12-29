@@ -107,7 +107,7 @@ class PhoneFolders(
 
     @WorkerThread
     fun folders(): List<Folder> {
-        val seen = HashMap<String, Int>()
+        val taken = HashSet<String>()
         return resolver.persistedUriPermissions
             .filter { it.isReadPermission && it.isWritePermission && DocumentsContract.isTreeUri(it.uri) }
             .sortedBy { it.persistedTime }
@@ -115,9 +115,7 @@ class PhoneFolders(
                 val tree = grant.uri
                 val id = DocumentsContract.getTreeDocumentId(tree)
                 val root = runCatching { doc(tree, id, "") }.getOrNull() ?: return@mapNotNull null
-                val n = (seen[root.name] ?: 0) + 1
-                seen[root.name] = n
-                val name = if (n == 1) root.name else "${root.name} $n"
+                val name = numbered(root.name, taken).also { taken += it }
                 Folder(name, tree, root.copyAs(name), storagePathOf(tree.authority, id))
             }
     }
@@ -311,3 +309,8 @@ class PhoneFolders(
         }
     }
 }
+
+internal fun numbered(
+    name: String,
+    taken: Set<String>,
+): String = if (name !in taken) name else generateSequence(2) { it + 1 }.map { "$name $it" }.first { it !in taken }

@@ -64,6 +64,21 @@ data class Col(
 data class Lst(
     val items: List<Value>,
 ) : Value {
+    internal val depth: Int
+    internal val size: Long
+
+    init {
+        var d = 0
+        var n = 1L
+        for (v in items) {
+            d = maxOf(d, depthOf(v))
+            n += sizeOf(v)
+        }
+        depth = d + 1
+        size = n
+        checkNesting(depth, size)
+    }
+
     override val truthy get() = items.isNotEmpty()
 
     override fun toString() = StringBuilder().also { appendText(this, it) }.toString()
@@ -72,6 +87,21 @@ data class Lst(
 data class Obj(
     val fields: Map<String, Value>,
 ) : Value {
+    internal val depth: Int
+    internal val size: Long
+
+    init {
+        var d = 0
+        var n = 1L
+        for (v in fields.values) {
+            d = maxOf(d, depthOf(v))
+            n += sizeOf(v)
+        }
+        depth = d + 1
+        size = n
+        checkNesting(depth, size)
+    }
+
     override val truthy get() = fields.isNotEmpty()
 
     override fun toString() = StringBuilder().also { appendText(this, it) }.toString()
@@ -79,6 +109,32 @@ data class Obj(
 
 /** Doubling a text or a list of lists in a reduce takes a few steps of the budget and gigabytes of memory: an OutOfMemoryError would take the launcher down. */
 const val MAX_TEXT = 4 shl 20
+
+const val MAX_NESTING = 2000
+
+const val MAX_VALUES = 10_000_000L
+
+private fun depthOf(v: Value) =
+    when (v) {
+        is Lst -> v.depth
+        is Obj -> v.depth
+        else -> 0
+    }
+
+private fun sizeOf(v: Value) =
+    when (v) {
+        is Lst -> v.size
+        is Obj -> v.size
+        else -> 1L
+    }
+
+private fun checkNesting(
+    depth: Int,
+    size: Long,
+) {
+    if (depth > MAX_NESTING) throw WidgetError("lists nested more than $MAX_NESTING deep")
+    if (size > MAX_VALUES) throw WidgetError("a list holding more than ${MAX_VALUES / 1_000_000}M values")
+}
 
 fun checkText(length: Int) {
     if (length > MAX_TEXT) throw WidgetError("text over ${MAX_TEXT shr 20}M characters")

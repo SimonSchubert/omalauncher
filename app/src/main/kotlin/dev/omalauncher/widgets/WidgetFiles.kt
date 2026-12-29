@@ -1,6 +1,7 @@
 package dev.omalauncher.widgets
 
 import androidx.annotation.WorkerThread
+import dev.omalauncher.upgrade.writeAtomically
 import java.io.File
 
 @WorkerThread
@@ -10,5 +11,5 @@ internal fun writeWidget(
     bytes: ByteArray,
 ) {
     dir.mkdirs()
-    File(dir, name).writeBytes(bytes)
+    writeAtomically(File(dir, name), bytes)
 }

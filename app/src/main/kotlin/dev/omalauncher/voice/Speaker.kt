@@ -83,7 +83,7 @@ class Speaker(
         val engine = tts ?: return
         if (speaking || picked() == startedWith) return
         Log.i(TAG, "text-to-speech engine changed to ${picked()}")
-        engineCalls.launch { engine.shutdown() }
+        engineCalls.launch { calling { engine.shutdown() } }
         tts = null
         ready = false
         problem = null
@@ -117,7 +117,7 @@ class Speaker(
         waiting.clear()
         queued = 0
         speaking = false
-        tts?.let { engine -> engineCalls.launch { engine.stop() } }
+        tts?.let { engine -> engineCalls.launch { calling { engine.stop() } } }
         supertonic.stop()
     }
 
@@ -260,15 +260,30 @@ class Speaker(
         }
     }
 
+    @WorkerThread
+    private fun <T> calling(engine: () -> T): T? =
+        try {
+            engine()
+        } catch (e: RuntimeException) {
+            Log.w(TAG, "the text-to-speech engine failed", e)
+            null
+        }
+
     private fun say(text: String) {
         val engine = tts
         val want = wanted()
         val id = "s${next++}"
         queued++
         engineCalls.launch {
-            if (engine != null) apply(engine, want)
             // Refused (the engine went away): no progress callback comes for it, so it's done now.
-            if (engine?.speak(text, TextToSpeech.QUEUE_ADD, null, id) != TextToSpeech.SUCCESS) {
+            val spoken =
+                engine?.let {
+                    calling {
+                        apply(it, want)
+                        it.speak(text, TextToSpeech.QUEUE_ADD, null, id)
+                    }
+                }
+            if (spoken != TextToSpeech.SUCCESS) {
                 main.post {
                     problem = R.string.voice_cant_read_aloud
                     finished()

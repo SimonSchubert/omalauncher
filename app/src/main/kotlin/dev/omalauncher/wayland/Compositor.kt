@@ -443,12 +443,18 @@ class SubcompositorResource(
                 val surface = client.get<Surface>(args.obj()) ?: return
                 val parent = client.get<Surface>(args.obj()) ?: return
                 if (surface === parent || surface.isAncestorOf(parent)) return client.postError(id, 0, "subsurface would be its own ancestor")
+                if (surface.role is Subsurface) return client.postError(id, 0, "the surface is a subsurface already")
+                if (parent.depth() + 1 + surface.height() > MAX_NESTING) return client.postError(id, 0, "subsurfaces nested too deep")
                 client.register(Subsurface(client, newId, surface, parent))
             }
         }
     }
 
     private fun Surface.isAncestorOf(other: Surface): Boolean = children.any { it.surface === other || it.surface.isAncestorOf(other) }
+
+    private fun Surface.depth(): Int = generateSequence(this) { (it.role as? Subsurface)?.parent }.take(MAX_NESTING + 2).count() - 1
+
+    private fun Surface.height(): Int = children.maxOfOrNull { it.surface.height() + 1 } ?: 0
 }
 
 class Subsurface(

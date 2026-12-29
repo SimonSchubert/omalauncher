@@ -221,7 +221,7 @@ fun FilesScreen(
         if (opening?.isActive == true) return
         opening =
             scope.launch {
-                if (entry.isDir) return@launch navigate(withContext(Dispatchers.IO) { fs.resolve(entry.path) })
+                if (entry.isDir) return@launch navigate(withContext(Dispatchers.IO) { runCatching { fs.resolve(entry.path) }.getOrDefault(entry.path) })
                 val file = hostFile(entry) ?: return@launch
                 when {
                     isImage(entry.name) -> viewing = file
@@ -315,9 +315,10 @@ fun FilesScreen(
                             style = Mono.copy(color = Palette.muted),
                         )
                     else -> {
+                        val rowKeys = remember(shown) { uniqueKeys(shown.map { it.path }) }
                         val landAt = shown.indexOfFirst { it.path == landing }.coerceAtLeast(0)
                         LazyColumn(Modifier.focusRequester(rows).focusGroup(), state = listState, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            itemsIndexed(shown, key = { _, e -> e.path }) { i, entry ->
+                            itemsIndexed(shown, key = { i, _ -> rowKeys[i] }) { i, entry ->
                                 FileRow(
                                     modifier = (if (i == landAt) Modifier.focusRequester(land).takesPassedKeys() else Modifier).passesKeys(land, rows),
                                     entry = entry,

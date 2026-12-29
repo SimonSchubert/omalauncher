@@ -45,6 +45,7 @@ class Acceleration(
                 object : SensorEventListener {
                     override fun onSensorChanged(event: SensorEvent) {
                         val v = event.values
+                        if (!v.startsFinite(3)) return
                         var x = v[0].toDouble()
                         var y = v[1].toDouble()
                         var z = v[2].toDouble()

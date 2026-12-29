@@ -199,9 +199,11 @@ object BackupFile {
             val files = JSONObject(text)
             BackupContents.prefs.filterKeys(files::has).mapValues { (name, saved) ->
                 val file = files.getJSONObject(name)
-                file.keys().asSequence().filter { saved.partOf(it) in parts }.associateWith { decodeValue(file.getJSONObject(it)) }
+                file.keys().asSequence().filter { saved.partOf(it) in parts }.associateWith { key -> decodeValue(file.getJSONObject(key)).also { saved.checkType(key, it) } }
             }
         } catch (e: Exception) {
+            throw NotABackup(e)
+        } catch (e: StackOverflowError) {
             throw NotABackup(e)
         }
 

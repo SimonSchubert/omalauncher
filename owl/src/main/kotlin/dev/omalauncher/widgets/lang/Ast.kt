@@ -257,8 +257,22 @@ enum class OwlKind(
     ;
 
     companion object {
-        private val FIRST_WORD = Regex("""^(?:\s+|//[^\n]*|/\*[\s\S]*?\*/)*([A-Za-z_]\w*)""")
+        fun of(src: String): OwlKind {
+            var i = 0
+            while (i < src.length) {
+                i =
+                    when {
+                        src[i].isWhitespace() -> i + 1
+                        src.startsWith("//", i) -> src.indexOf('\n', i)
+                        src.startsWith("/*", i) -> src.indexOf("*/", i + 2).let { if (it < 0) it else it + 2 }
+                        else -> break
+                    }
+                if (i < 0) return Widget
+            }
+            val word = src.substring(i, (i until src.length).firstOrNull { src[it] !in WORD } ?: src.length)
+            return entries.firstOrNull { it.word == word } ?: Widget
+        }
 
-        fun of(src: String): OwlKind = FIRST_WORD.find(src)?.groupValues?.get(1)?.let { w -> entries.firstOrNull { it.word == w } } ?: Widget
+        private val WORD = ('a'..'z').toSet() + ('A'..'Z') + ('0'..'9') + '_'
     }
 }

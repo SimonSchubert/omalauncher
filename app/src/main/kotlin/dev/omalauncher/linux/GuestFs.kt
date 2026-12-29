@@ -94,7 +94,7 @@ class GuestFs(
         return file
     }
 
-    fun isDir(path: String) = host(path).isDirectory
+    fun isDir(path: String) = runCatching { host(path).isDirectory }.getOrDefault(false)
 
     fun list(
         dir: String,

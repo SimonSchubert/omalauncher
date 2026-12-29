@@ -10,6 +10,8 @@ class Compiler private constructor(
 ) {
     companion object {
         const val MAX_NODES = 500
+        const val MAX_PLACED = 20_000
+        private const val MAX_TEXT_CALLS = 10_000
 
         const val MAX_SCREEN_NODES = 1000
 
@@ -63,6 +65,7 @@ class Compiler private constructor(
         val params: List<String>,
         val defaults: List<Ev?>,
         val body: List<WNode>,
+        val nodes: Int,
     )
 
     private val root = Scope(null, emptyList())
@@ -193,6 +196,8 @@ class Compiler private constructor(
 
     private var repeated = 0
     private var nodes = 0
+    private var placed = 0
+    private var textCalls = 0
     private var maxNodes = MAX_NODES
 
     private var inScreen: Boolean? = null
@@ -964,6 +969,7 @@ class Compiler private constructor(
         e: Expr.Call,
         s: Scope,
     ): Ev {
+        if (++textCalls > MAX_TEXT_CALLS) fail("str.${e.name}: the texts in strings call each other too many times", e.pos)
         val f = text(e.name, e.pos) as? Expr.Lambda ?: fail("str.${e.name} is text; it takes no values: str.${e.name}", e.pos)
         val args = e.args.drop(1).map { ex(it, s) }
         val n = f.params.size
@@ -1053,10 +1059,13 @@ class Compiler private constructor(
         val scope = Scope(root, d.params.map { it.first })
         val defaults = d.params.map { (_, def) -> def?.let { ex(it, root) } }
         repeated++
+        val before = placed
         try {
-            return Component(d.params.map { it.first }, defaults, items(body.items, scope, Children.UI))
+            val tree = items(body.items, scope, Children.UI)
+            return Component(d.params.map { it.first }, defaults, tree, placed - before)
         } finally {
             repeated--
+            placed = before
         }
     }
 
@@ -1171,6 +1180,7 @@ class Compiler private constructor(
     ): WNode {
         if (++nodes > maxNodes) fail("more than $maxNodes nodes; ${if (maxNodes == MAX_NODES) "widgets" else "screens and faces"} should stay small", n.pos)
         if (n.type == "screen") fail("screen { } goes at the top of the widget, next to its nodes", n.pos)
+        place(1, n.pos)
         val body = n.body
         body.decls.firstOrNull()?.let { fail("declarations belong at the top of the widget", it.pos) }
         components[n.type]?.let { return use(n, it, scope) }
@@ -1272,11 +1282,20 @@ class Compiler private constructor(
         return WNode.Element(n.type, props, handlers, animations, children, n.pos)
     }
 
+    private fun place(
+        count: Int,
+        pos: Int,
+    ) {
+        placed += count
+        if (placed > MAX_PLACED) fail("more than $MAX_PLACED nodes with those inside components counted each time one is used", pos)
+    }
+
     private fun use(
         n: Item.Node,
         c: Component,
         scope: Scope,
     ): WNode {
+        place(c.nodes, n.pos)
         val body = n.body
         if (body.items.isNotEmpty()) fail("${n.type} takes no child nodes", body.items[0].pos)
         if (body.handlers.isNotEmpty() || body.animations.isNotEmpty()) fail("put handlers and animate inside the component, or wrap it: Box { onTap: …; ${n.type} { … } }", n.pos)

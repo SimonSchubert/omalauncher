@@ -52,6 +52,7 @@ class Motion(
                 object : SensorEventListener {
                     override fun onSensorChanged(event: SensorEvent) {
                         val v = event.values
+                        if (!v.startsFinite(if (event.sensor.type == Sensor.TYPE_GAME_ROTATION_VECTOR) 4 else 3)) return
                         val rotation = display?.rotation ?: Surface.ROTATION_0
                         if (event.sensor.type == Sensor.TYPE_GAME_ROTATION_VECTOR) {
                             // The matrix's last row is "up" in the phone's own axes.

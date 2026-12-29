@@ -286,4 +286,42 @@ class BackupTest {
         val prefs = mapOf("modes" to mapOf("s" to "a", "b" to true, "i" to 1, "l" to 2L, "f" to 0.5f, "set" to setOf("x")))
         assertEquals(prefs, BackupFile.decodePrefs(BackupFile.encodePrefs(prefs), all))
     }
+
+    @Test fun refusesAPreferenceItsReaderWouldFailOn() {
+        val wrong =
+            mapOf(
+                "launcher" to mapOf("language" to 1),
+                "shortcuts" to mapOf("items" to true),
+                "widget_grid" to mapOf("layout" to 2L),
+                "themes" to mapOf("mono_icons" to "yes"),
+                "modes" to mapOf("torch" to "high"),
+                "announcements" to mapOf("dismissed" to "x"),
+            )
+        for (prefs in wrong) assertThrows(prefs.key, NotABackup::class.java) { BackupFile.decodePrefs(BackupFile.encodePrefs(mapOf(prefs.toPair())), all) }
+        val right = mapOf("launcher" to mapOf("language" to "de", "proot_cpu_pinning" to false), "modes" to mapOf("torch" to 2), "announcements" to mapOf("dismissed" to setOf("x")))
+        assertEquals(right, BackupFile.decodePrefs(BackupFile.encodePrefs(right), all))
+    }
+
+    @Test fun anErrorWhileImportingRollsBackToo() {
+        unpacked().commit()
+        val overflowing =
+            object : PrefsAccess by newPrefs {
+                var fails = true
+
+                override fun change(
+                    name: String,
+                    remove: Set<String>,
+                    put: Map<String, Any>,
+                ) {
+                    if (fails) {
+                        fails = false
+                        throw StackOverflowError()
+                    }
+                    newPrefs.change(name, remove, put)
+                }
+            }
+        assertEquals(SwapOutcome.Failed, BackupSwap(new, overflowing).apply())
+        assertNew()
+        assertFalse(swap().pending())
+    }
 }

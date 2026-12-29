@@ -2,6 +2,7 @@ package dev.omalauncher.wayland
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -41,7 +42,7 @@ class KeymapTest {
 
     @Test fun bindsACharacterToASlotPastKeyMax() {
         val keymap = Keymap(base, dir)
-        val (code, changed) = keymap.slotFor('æ'.code)
+        val (code, changed) = keymap.slotFor('æ'.code)!!
         assertEquals(0x300, code)
         assertTrue(changed)
         val text = keymap.text()
@@ -82,5 +83,18 @@ class KeymapTest {
         val keymap = Keymap(base, dir)
         for (c in "æøå") keymap.slotFor(c.code)
         assertEquals(setOf("keymap-3.xkb"), dir.list()!!.toSet())
+    }
+
+    @Test fun aKeymapThatCannotBeWrittenLeavesTheSlotsAsTheyWere() {
+        val keymap = Keymap(base, dir)
+        repeat(32) { keymap.slotFor(0x4E00 + it) }
+        dir.deleteRecursively()
+        assertNull(keymap.slotFor('æ'.code))
+        dir.mkdirs()
+        val (code, changed) = keymap.slotFor('æ'.code)!!
+        assertTrue(changed)
+        val text = keymap.text()
+        assertEquals(32, Regex("key <OW\\d+>").findAll(text).map { it.value }.toSet().size)
+        assertTrue(text.contains("key <OW${code - 0x300}> { [ U00E6 ] };"))
     }
 }

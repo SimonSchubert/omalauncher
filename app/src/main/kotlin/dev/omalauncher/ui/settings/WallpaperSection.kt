@@ -58,6 +58,7 @@ import dev.omalauncher.ui.PanelPadding
 import dev.omalauncher.ui.TextSize
 import dev.omalauncher.ui.bleed
 import dev.omalauncher.ui.frame
+import dev.omalauncher.ui.pick
 import dev.omalauncher.widgets.WidgetSpec
 import dev.omalauncher.widgets.editWidgetCommand
 import dev.omalauncher.widgets.lang.OwlKind
@@ -223,6 +224,7 @@ private fun ImageStrip(
     val images = remember(theme, store.background, changed) { theme.backgrounds() }
     val picked = store.imageOn(place)
     var removing by remember { mutableStateOf<File?>(null) }
+    val context = LocalContext.current
     val pickImage = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         if (uri != null) {
             scope.launch {
@@ -252,7 +254,7 @@ private fun ImageStrip(
                     .width(120.dp)
                     .aspectRatio(16f / 10f)
                     .frame(2.dp, Palette.border, Palette.surface, radius = 12.dp)
-                    .clickable { pickImage.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
+                    .clickable { pickImage.pick(context, PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
                 contentAlignment = Alignment.Center,
             ) {
                 BasicText("[ ${stringResource(R.string.style_add_image)} ]", style = Mono.copy(color = Palette.accent))

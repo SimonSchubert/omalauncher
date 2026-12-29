@@ -59,4 +59,20 @@ class EditorTextTest {
         assertTrue(isProse("notes.md"))
         assertFalse(isProse("hyprland.conf"))
     }
+
+    @Test fun aFileOfTooManyLinesIsLeftToMicro() {
+        assertEquals(EditorFile.TooBig, readEditorFile(tmp.newFile("lines").apply { writeText("\n".repeat(EDITOR_MAX_LINES)) }))
+        assertTrue(readEditorFile(tmp.newFile("fewer").apply { writeText("\n".repeat(EDITOR_MAX_LINES - 1)) }) is EditorFile.Text)
+    }
+
+    @Test fun aVeryLongLineStaysWrapped() {
+        assertTrue(fitsUnwrapped("a\n" + "b".repeat(EDITOR_MAX_UNWRAPPED)))
+        assertFalse(fitsUnwrapped("a\n" + "b".repeat(EDITOR_MAX_UNWRAPPED + 1)))
+    }
+
+    @Test fun rowsOfTheSamePathGetKeysOfTheirOwn() {
+        val keys = uniqueKeys(listOf("/a", "/b", "/a", "/a"))
+        assertEquals(listOf("/a", "/b"), keys.take(2))
+        assertEquals(4, keys.toSet().size)
+    }
 }

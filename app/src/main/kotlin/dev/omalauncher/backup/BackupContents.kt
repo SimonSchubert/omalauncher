@@ -1,6 +1,7 @@
 package dev.omalauncher.backup
 
 import dev.omalauncher.linux.LinuxAppList
+import kotlin.reflect.KClass
 
 enum class BackupPart(
     val id: String,
@@ -40,8 +41,17 @@ object BackupContents {
         val leftOut: Set<String> = emptySet(),
         private val leftOutPrefix: String? = null,
         private val cleared: Set<String> = emptySet(),
+        private val types: Map<String, KClass<*>> = emptyMap(),
     ) {
         fun partOf(key: String): BackupPart? = keys[key] ?: part?.takeUnless { key in leftOut || (leftOutPrefix != null && key.startsWith(leftOutPrefix)) }
+
+        fun checkType(
+            key: String,
+            value: Any,
+        ) {
+            val type = types[key] ?: return
+            require(type.isInstance(value)) { "$key is a ${value.javaClass.simpleName}, not a ${type.simpleName}" }
+        }
 
         fun clearedWith(parts: Set<BackupPart>) = if (part in parts) cleared else emptySet()
     }
@@ -61,14 +71,32 @@ object BackupContents {
                             "proot_cpu_pinning" to BackupPart.Settings,
                         ),
                     leftOut = setOf("setup_done", "linux_stopped", "home_role_asked", "gpu_wanted", "gpu_checked_build", "gpu_needs_retry_env", "gpu_device", "strip_height_px", "strip_width_px"),
+                    types =
+                        mapOf(
+                            "home_layout_written" to String::class,
+                            "gesture_swipe_up" to String::class,
+                            "gestures_in_style" to Boolean::class,
+                            "terminal_font" to String::class,
+                            "terminal_text" to String::class,
+                            "language" to String::class,
+                            "proot_cpu_pinning" to Boolean::class,
+                        ),
                 ),
-            "shortcuts" to Prefs(BackupPart.Home),
-            "widget_grid" to Prefs(BackupPart.Home, leftOutPrefix = "portrait_rows_"),
-            "themes" to Prefs(BackupPart.Style, leftOut = setOf("rendered_by"), cleared = setOf("rendered_by")),
-            "modes" to Prefs(BackupPart.Settings),
-            "editor" to Prefs(keys = mapOf("wrap" to BackupPart.Settings), leftOut = setOf("recent")),
-            "speech" to Prefs(BackupPart.Settings),
-            "announcements" to Prefs(BackupPart.Settings),
+            "shortcuts" to Prefs(BackupPart.Home, types = mapOf("items" to String::class, "folders" to String::class)),
+            "widget_grid" to Prefs(BackupPart.Home, leftOutPrefix = "portrait_rows_", types = mapOf("layout" to String::class)),
+            "themes" to
+                Prefs(
+                    BackupPart.Style,
+                    leftOut = setOf("rendered_by"),
+                    cleared = setOf("rendered_by"),
+                    types =
+                        listOf("theme", "background", "corners", "last_animated").associateWith { String::class } +
+                            listOf("mono_icons", "bare_app_icons", "recent_apps", "framed_system_bars").associateWith { Boolean::class },
+                ),
+            "modes" to Prefs(BackupPart.Settings, types = mapOf("dnd" to String::class, "torch" to Int::class)),
+            "editor" to Prefs(keys = mapOf("wrap" to BackupPart.Settings), leftOut = setOf("recent"), types = mapOf("wrap" to Boolean::class)),
+            "speech" to Prefs(BackupPart.Settings, types = mapOf("parakeet" to Boolean::class, "supertonic" to Boolean::class)),
+            "announcements" to Prefs(BackupPart.Settings, types = mapOf("off" to Boolean::class, "dismissed" to Set::class)),
         )
 
     val leftOutPrefs = setOf("app_usage", "github", "link", "calls", "steps", "screen_agent", "assistant", "permissions_refused")

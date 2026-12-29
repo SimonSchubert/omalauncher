@@ -133,4 +133,16 @@ class TomlTest {
             }
         }
     }
+
+    @Test fun refusesEndlessNesting() {
+        for (text in listOf("a = " + "[".repeat(100_000), "a = " + "{ b = ".repeat(100_000))) {
+            try {
+                Toml.parse(text)
+                fail("parsed")
+            } catch (e: Toml.Error) {
+                assertEquals("line 1: nested more than ${Toml.MAX_DEPTH} deep", e.message)
+            }
+        }
+        assertEquals(20, Toml.parse("a = " + "[".repeat(20) + "]".repeat(20)).toString().count { it == '[' })
+    }
 }
