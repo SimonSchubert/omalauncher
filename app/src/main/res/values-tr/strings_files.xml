@@ -87,4 +87,14 @@
     <string name="editor_changed_message">Bu dosyayı açtıktan sonra başka bir şey onu değiştirdi. Üzerine yazarsan o değişiklikler, yeniden yüklersen seninkiler kaybolur.</string>
     <string name="editor_overwrite">üzerine yaz</string>
     <string name="editor_reload">yeniden yükle</string>
+    <string name="files_exists">%1$s zaten var</string>
+    <string name="files_invalid_name">geçersiz ad</string>
+    <string name="files_into_itself">bir klasör kendi içine konamaz</string>
+    <string name="files_phone_folder_itself">telefon klasörünün kendisi ayarlardan (izinler) eklenir ve kaldırılır</string>
+    <string name="files_phone_folder_needed">ayarlardan (izinler) telefon klasörü ekle; dosyalar onların içine konur</string>
+    <string name="files_cant_create">%1$s oluşturulamıyor</string>
+    <string name="files_cant_delete">%1$s silinemiyor</string>
+    <string name="files_outside_linux">Linux’un dışına çıkıyor</string>
+    <string name="files_gone">%1$s artık orada değil</string>
+    <string name="files_not_copyable">%1$s bir dosya ya da klasör değil</string>
 </resources>

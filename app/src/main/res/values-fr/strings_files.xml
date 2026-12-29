@@ -89,4 +89,14 @@
     <string name="editor_changed_message">Un autre programme a modifié ce fichier depuis que tu l’as ouvert. L’écraser efface ses modifications, le recharger efface les tiennes.</string>
     <string name="editor_overwrite">écraser</string>
     <string name="editor_reload">recharger</string>
+    <string name="files_exists">%1$s existe déjà</string>
+    <string name="files_invalid_name">nom non valide</string>
+    <string name="files_into_itself">impossible de mettre un dossier dans lui-même</string>
+    <string name="files_phone_folder_itself">le dossier du téléphone lui-même s’ajoute et se retire dans les paramètres (autorisations)</string>
+    <string name="files_phone_folder_needed">ajoute des dossiers du téléphone dans les paramètres (autorisations) ; les fichiers vont dedans</string>
+    <string name="files_cant_create">impossible de créer %1$s</string>
+    <string name="files_cant_delete">impossible de supprimer %1$s</string>
+    <string name="files_outside_linux">il mène hors de Linux</string>
+    <string name="files_gone">%1$s n’est plus là</string>
+    <string name="files_not_copyable">%1$s n’est ni un fichier ni un dossier</string>
 </resources>

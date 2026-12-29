@@ -1,5 +1,7 @@
 package dev.omalauncher.linux
 
+import dev.omalauncher.storage.FileFailure
+import dev.omalauncher.storage.FileFault
 import java.io.File
 import java.io.IOException
 import java.nio.file.FileAlreadyExistsException
@@ -88,7 +90,7 @@ class GuestFs(
     ): File {
         val file = hostOf(resolve(path, followLast))
         val real = (if (followLast) file else file.parentFile)?.canonicalFile
-        if (real != null && !inside(real)) throw IOException("outside Linux: $path")
+        if (real != null && !inside(real)) throw FileFailure(FileFault.OutsideLinux, path)
         return file
     }
 
@@ -126,7 +128,7 @@ class GuestFs(
     ): String {
         checkName(name)
         val path = child(dir, name)
-        if (!host(path, followLast = false).mkdir()) throw IOException("cannot create $name")
+        if (!host(path, followLast = false).mkdir()) throw FileFailure(FileFault.CantCreate, name)
         return path
     }
 
@@ -139,7 +141,7 @@ class GuestFs(
         try {
             Files.createFile(host(path, followLast = false).toPath())
         } catch (e: FileAlreadyExistsException) {
-            throw IOException("$name already exists")
+            throw FileFailure(FileFault.Exists, name)
         }
         return path
     }
@@ -151,7 +153,7 @@ class GuestFs(
         checkName(name)
         val target = child(parent(path) ?: "/", name)
         val dest = host(target, followLast = false)
-        if (Files.exists(dest.toPath(), LinkOption.NOFOLLOW_LINKS)) throw IOException("$name already exists")
+        if (Files.exists(dest.toPath(), LinkOption.NOFOLLOW_LINKS)) throw FileFailure(FileFault.Exists, name)
         Files.move(host(path, followLast = false).toPath(), dest.toPath())
         return target
     }
@@ -173,7 +175,7 @@ class GuestFs(
         for (path in paths) {
             val src = host(path, followLast = false)
             val srcResolved = resolve(path, followLast = false)
-            if (destDir == srcResolved || destDir.startsWith("$srcResolved/")) throw IOException("can't put a folder inside itself")
+            if (destDir == srcResolved || destDir.startsWith("$srcResolved/")) throw FileFailure(FileFault.IntoItself)
             val name = freeName(destDir, src.name)
             val dest = host(child(destDir, name), followLast = false)
             if (move) {
@@ -209,7 +211,7 @@ class GuestFs(
     }
 
     private fun checkName(name: String) {
-        if (name.isBlank() || '/' in name || name == "." || name == "..") throw IOException("invalid name")
+        if (name.isBlank() || '/' in name || name == "." || name == "..") throw FileFailure(FileFault.InvalidName)
     }
 
     private companion object {

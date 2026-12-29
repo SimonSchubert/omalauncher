@@ -272,4 +272,13 @@
     <string name="store_panel_will_open">여는 동작: %1$s</string>
     <string name="store_wallpaper_needs_android_13">이 휴대전화에서는 단색으로만 보일 수 있습니다. 셰이더로 그리는 배경화면에는 Android 13이 필요합니다</string>
     <string name="store_chip_themes">테마</string>
+    <string name="store_shared_not_link">위젯 링크가 아닙니다</string>
+    <string name="store_shared_damaged">링크가 손상되었습니다</string>
+    <string name="store_shared_cut_short">링크가 잘렸습니다</string>
+    <string name="store_shared_too_big">위젯이 %1$d KB를 넘습니다</string>
+    <string name="store_shared_not_text">위젯이 텍스트가 아닙니다</string>
+    <string name="store_share_host_status">%1$s 응답: %2$d</string>
+    <string name="store_share_host_unexpected">%1$s에서 예상치 못한 응답을 보냈습니다</string>
+    <string name="store_share_host_unreachable">%1$s에 연결할 수 없습니다</string>
+    <string name="store_share_host_gone">만료되었거나 %1$s에서 삭제되었습니다</string>
 </resources>

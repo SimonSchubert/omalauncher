@@ -209,4 +209,13 @@
     <string name="store_panel_will_open">otvara se: %1$s</string>
     <string name="store_wallpaper_needs_android_13">ovdje se možda prikaže kao jednobojna površina: pozadine crtane shaderom trebaju Android 13</string>
     <string name="store_chip_themes">teme</string>
+    <string name="store_shared_not_link">nije poveznica na widget</string>
+    <string name="store_shared_damaged">poveznica je oštećena</string>
+    <string name="store_shared_cut_short">poveznica nije cijela</string>
+    <string name="store_shared_too_big">widget je veći od %1$d KB</string>
+    <string name="store_shared_not_text">widget nije tekst</string>
+    <string name="store_share_host_status">odgovor s %1$s: %2$d</string>
+    <string name="store_share_host_unexpected">s %1$s je stiglo nešto neočekivano</string>
+    <string name="store_share_host_unreachable">nije moguće doći do %1$s</string>
+    <string name="store_share_host_gone">isteklo je ili je izbrisano s %1$s</string>
 </resources>

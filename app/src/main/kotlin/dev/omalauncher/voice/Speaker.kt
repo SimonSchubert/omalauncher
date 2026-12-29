@@ -10,11 +10,13 @@ import android.speech.tts.UtteranceProgressListener
 import android.speech.tts.Voice
 import android.util.Log
 import androidx.annotation.MainThread
+import androidx.annotation.StringRes
 import androidx.annotation.WorkerThread
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import dev.omalauncher.R
 import dev.omalauncher.system.AppLanguage
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -48,7 +50,8 @@ class Speaker(
     var speaking by mutableStateOf(false)
         private set
 
-    var problem by mutableStateOf<String?>(null)
+    @get:StringRes
+    var problem by mutableStateOf<Int?>(null)
         private set
 
     private val supertonic =
@@ -56,7 +59,7 @@ class Speaker(
             context,
             chunk = { main.post { if (speaking) words++ } },
             done = { main.post(::finished) },
-            failed = { main.post { problem = CANT_READ } },
+            failed = { main.post { problem = R.string.voice_cant_read_aloud } },
         )
 
     private fun supertonicLanguage(locale: Locale = this.locale) = AppLanguage.short(locale.language).takeIf { SupertonicModel.used(context, it) }
@@ -133,7 +136,7 @@ class Speaker(
                     tts = null
                     waiting.clear()
                     if (supertonicLanguage() == null) {
-                        problem = NO_ENGINE
+                        problem = R.string.voice_no_tts
                         speaking = false
                     }
                     return@TextToSpeech
@@ -165,7 +168,7 @@ class Speaker(
                         @Deprecated("Deprecated in Java")
                         override fun onError(id: String?) =
                             main.post {
-                                problem = CANT_READ
+                                problem = R.string.voice_cant_read_aloud
                                 finished()
                             }.let {}
 
@@ -267,7 +270,7 @@ class Speaker(
             // Refused (the engine went away): no progress callback comes for it, so it's done now.
             if (engine?.speak(text, TextToSpeech.QUEUE_ADD, null, id) != TextToSpeech.SUCCESS) {
                 main.post {
-                    problem = CANT_READ
+                    problem = R.string.voice_cant_read_aloud
                     finished()
                 }
             }
@@ -276,7 +279,5 @@ class Speaker(
 
     private companion object {
         const val TAG = "speaker"
-        const val NO_ENGINE = "no text-to-speech on this phone: replies aren't read aloud"
-        const val CANT_READ = "text-to-speech couldn't read the reply; is a voice for its language installed?"
     }
 }

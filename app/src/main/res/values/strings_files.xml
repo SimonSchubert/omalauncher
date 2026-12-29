@@ -117,4 +117,23 @@
     <string name="editor_changed_message">Something else changed this file after you opened it. Overwriting it loses those changes, reloading it drops yours.</string>
     <string name="editor_overwrite">overwrite</string>
     <string name="editor_reload">reload</string>
+    <!-- A file operation failed: %1$s is the name that is taken. -->
+    <string name="files_exists">%1$s already exists</string>
+    <!-- The name typed for a file or folder is empty or has a slash. -->
+    <string name="files_invalid_name">invalid name</string>
+    <string name="files_into_itself">can\'t put a folder inside itself</string>
+    <!-- Renaming, moving or deleting a granted phone folder in Files. \"settings (permissions)\" is the settings page. -->
+    <string name="files_phone_folder_itself">a phone folder itself is added and removed in settings (permissions)</string>
+    <!-- Putting a file in the list of phone folders, not in one of them. -->
+    <string name="files_phone_folder_needed">add phone folders in settings (permissions); files go in them</string>
+    <!-- %1$s is a file or folder name. -->
+    <string name="files_cant_create">can\'t create %1$s</string>
+    <!-- %1$s is a file or folder name. -->
+    <string name="files_cant_delete">can\'t delete %1$s</string>
+    <!-- Why a link can\'t be opened: its target is outside Linux. Also shown as %2$s of files_cant_open. -->
+    <string name="files_outside_linux">it leads out of Linux</string>
+    <!-- %1$s is the path of a file or folder that was deleted meanwhile. -->
+    <string name="files_gone">%1$s isn\'t there anymore</string>
+    <!-- %1$s is a name, of a broken link or a socket. -->
+    <string name="files_not_copyable">%1$s isn\'t a file or folder</string>
 </resources>

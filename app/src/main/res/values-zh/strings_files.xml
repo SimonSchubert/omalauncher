@@ -85,4 +85,14 @@
     <string name="editor_changed_message">你打开这个文件后，它被其他程序改过。覆盖会丢失那些更改，重新加载则会放弃你的更改。</string>
     <string name="editor_overwrite">覆盖</string>
     <string name="editor_reload">重新加载</string>
+    <string name="files_exists">%1$s 已存在</string>
+    <string name="files_invalid_name">名称无效</string>
+    <string name="files_into_itself">不能把文件夹放进它自己里面</string>
+    <string name="files_phone_folder_itself">手机文件夹本身要在设置（权限）中添加和移除</string>
+    <string name="files_phone_folder_needed">请在设置（权限）中添加手机文件夹，文件要放在里面</string>
+    <string name="files_cant_create">无法创建 %1$s</string>
+    <string name="files_cant_delete">无法删除 %1$s</string>
+    <string name="files_outside_linux">它指向 Linux 之外</string>
+    <string name="files_gone">%1$s 已经不在了</string>
+    <string name="files_not_copyable">%1$s 不是文件或文件夹</string>
 </resources>

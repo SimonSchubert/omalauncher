@@ -136,4 +136,6 @@
     <string name="voice_assistant_on">halt die ein/aus-taste gedrückt oder wisch aus einer unteren ecke, um aus jeder app heraus zu sprechen</string>
     <string name="voice_assistant_off">wähl %1$s als app für den digitalen assistenten. halt dann die ein/aus-taste gedrückt oder wisch aus einer unteren ecke, um aus jeder app heraus zu sprechen</string>
     <string name="voice_assistant_texts">android gibt dem assistenten auch zugriff auf deine sms und anrufliste. widgets können sie trotzdem erst nutzen, wenn du es erlaubst</string>
+    <string name="voice_no_tts">keine sprachausgabe auf diesem smartphone: antworten werden nicht vorgelesen</string>
+    <string name="voice_cant_read_aloud">die antwort konnte nicht vorgelesen werden; ist eine stimme für ihre sprache installiert?</string>
 </resources>

@@ -136,4 +136,6 @@
     <string name="voice_assistant_on">pidä virtapainiketta painettuna tai pyyhkäise alakulmasta, niin voit puhua minkä tahansa sovelluksen päällä</string>
     <string name="voice_assistant_off">valitse %1$s digitaaliseksi avustajasovellukseksi. pidä sitten virtapainiketta painettuna tai pyyhkäise alakulmasta, niin voit puhua minkä tahansa sovelluksen päällä</string>
     <string name="voice_assistant_texts">android antaa avustajalleen myös tekstiviestisi ja puheluhistoriasi. widgetit eivät silti voi käyttää niitä, ennen kuin sallit sen</string>
+    <string name="voice_no_tts">tässä puhelimessa ei ole puhesynteesiä: vastauksia ei lueta ääneen</string>
+    <string name="voice_cant_read_aloud">vastausta ei voitu lukea ääneen; onko sen kielelle asennettu ääni?</string>
 </resources>

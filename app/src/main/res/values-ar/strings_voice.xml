@@ -182,4 +182,6 @@
     <string name="voice_assistant_on">اضغط مطولا على زر التشغيل أو اسحب من زاوية سفلية للتحدث من أي تطبيق</string>
     <string name="voice_assistant_off">اختر ⁨%1$s⁩ تطبيقا للمساعد الرقمي، ثم اضغط مطولا على زر التشغيل أو اسحب من زاوية سفلية للتحدث من أي تطبيق</string>
     <string name="voice_assistant_texts">يمنح android المساعد أيضا الوصول إلى رسائلك وسجل المكالمات. لكن لا تستطيع الأدوات استخدامها حتى تسمح بذلك</string>
+    <string name="voice_no_tts">لا توجد خدمة لتحويل النص إلى كلام في هذا الهاتف: لا تُقرأ الردود بصوت مسموع</string>
+    <string name="voice_cant_read_aloud">تعذرت قراءة الرد بصوت مسموع؛ هل يوجد صوت مثبت للغته؟</string>
 </resources>

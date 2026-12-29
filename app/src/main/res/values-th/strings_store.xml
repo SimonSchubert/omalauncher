@@ -195,4 +195,13 @@
     <string name="store_panel_will_open">เปิดด้วยการ%1$s</string>
     <string name="store_wallpaper_needs_android_13">บนโทรศัพท์นี้อาจแสดงเป็นสีพื้นสีเดียว: วอลเปเปอร์ที่วาดด้วย shader ต้องใช้ Android 13</string>
     <string name="store_chip_themes">ธีม</string>
+    <string name="store_shared_not_link">ไม่ใช่ลิงก์วิดเจ็ต</string>
+    <string name="store_shared_damaged">ลิงก์เสียหาย</string>
+    <string name="store_shared_cut_short">ลิงก์ไม่ครบ</string>
+    <string name="store_shared_too_big">วิดเจ็ตใหญ่เกิน %1$d KB</string>
+    <string name="store_shared_not_text">วิดเจ็ตไม่ใช่ข้อความ</string>
+    <string name="store_share_host_status">%1$s ตอบว่า %2$d</string>
+    <string name="store_share_host_unexpected">%1$s ส่งสิ่งที่ไม่คาดคิดมา</string>
+    <string name="store_share_host_unreachable">เชื่อมต่อ %1$s ไม่ได้</string>
+    <string name="store_share_host_gone">หมดอายุหรือถูกลบจาก %1$s แล้ว</string>
 </resources>

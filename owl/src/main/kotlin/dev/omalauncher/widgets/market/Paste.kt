@@ -28,12 +28,12 @@ object Paste {
             c.doOutput = true
             c.setRequestProperty("Content-Type", "application/x-www-form-urlencoded")
             c.outputStream.use { it.write(body) }
-            if (c.responseCode != HttpURLConnection.HTTP_CREATED) throw ShareError("$HOST said ${c.responseCode}")
+            if (c.responseCode != HttpURLConnection.HTTP_CREATED) throw ShareError(ShareFault.HostStatus, HOST, c.responseCode)
             // dpaste answers with the new paste's URL: https://dpaste.com/<id>
             val url = c.inputStream.use { it.readBytes() }.toString(Charsets.UTF_8).trim()
-            return url.substringAfterLast('/').takeIf { ID.matches(it) } ?: throw ShareError("$HOST sent something unexpected")
+            return url.substringAfterLast('/').takeIf { ID.matches(it) } ?: throw ShareError(ShareFault.HostUnexpected, HOST)
         } catch (e: IOException) {
-            throw ShareError("can't reach $HOST")
+            throw ShareError(ShareFault.HostUnreachable, HOST)
         } finally {
             c.disconnect()
         }
@@ -48,8 +48,8 @@ object Paste {
         try {
             when (c.responseCode) {
                 HttpURLConnection.HTTP_OK -> {}
-                HttpURLConnection.HTTP_NOT_FOUND, HttpURLConnection.HTTP_GONE -> throw ShareError("it expired or was deleted from $HOST")
-                else -> throw ShareError("$HOST said ${c.responseCode}")
+                HttpURLConnection.HTTP_NOT_FOUND, HttpURLConnection.HTTP_GONE -> throw ShareError(ShareFault.HostGone, HOST)
+                else -> throw ShareError(ShareFault.HostStatus, HOST, c.responseCode)
             }
             val out = ByteArrayOutputStream()
             c.inputStream.use { input ->
@@ -58,16 +58,16 @@ object Paste {
                     val n = input.read(buf)
                     if (n < 0) break
                     out.write(buf, 0, n)
-                    if (out.size() > Review.MAX_BYTES) throw ShareError("the widget is over ${Review.MAX_BYTES / 1024} KB")
+                    if (out.size() > Review.MAX_BYTES) throw ShareError(ShareFault.TooBig, Review.MAX_BYTES / 1024)
                 }
             }
             return try {
                 Charsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(out.toByteArray())).toString()
             } catch (e: CharacterCodingException) {
-                throw ShareError("the widget isn't text")
+                throw ShareError(ShareFault.NotText)
             }
         } catch (e: IOException) {
-            throw ShareError("can't reach $HOST")
+            throw ShareError(ShareFault.HostUnreachable, HOST)
         } finally {
             c.disconnect()
         }

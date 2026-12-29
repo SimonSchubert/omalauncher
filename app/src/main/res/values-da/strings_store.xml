@@ -202,4 +202,13 @@
     <string name="store_panel_will_open">åbnes med %1$s</string>
     <string name="store_wallpaper_needs_android_13">vises måske som én ensfarvet flade her: baggrunde, der tegnes med en shader, kræver Android 13</string>
     <string name="store_chip_themes">temaer</string>
+    <string name="store_shared_not_link">det er ikke et widgetlink</string>
+    <string name="store_shared_damaged">linket er beskadiget</string>
+    <string name="store_shared_cut_short">linket er ikke helt</string>
+    <string name="store_shared_too_big">widgetten er over %1$d KB</string>
+    <string name="store_shared_not_text">widgetten er ikke tekst</string>
+    <string name="store_share_host_status">%1$s svarede %2$d</string>
+    <string name="store_share_host_unexpected">%1$s sendte noget uventet</string>
+    <string name="store_share_host_unreachable">kan ikke få forbindelse til %1$s</string>
+    <string name="store_share_host_gone">den er udløbet eller slettet fra %1$s</string>
 </resources>

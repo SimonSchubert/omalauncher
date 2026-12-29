@@ -202,4 +202,13 @@
     <string name="store_panel_will_open">öppnas med %1$s</string>
     <string name="store_wallpaper_needs_android_13">kan visas som en enda färg här: bakgrunder som ritas med en shader behöver Android 13</string>
     <string name="store_chip_themes">teman</string>
+    <string name="store_shared_not_link">det är ingen widgetlänk</string>
+    <string name="store_shared_damaged">länken är skadad</string>
+    <string name="store_shared_cut_short">länken är avklippt</string>
+    <string name="store_shared_too_big">widgeten är över %1$d KB</string>
+    <string name="store_shared_not_text">widgeten är inte text</string>
+    <string name="store_share_host_status">%1$s svarade %2$d</string>
+    <string name="store_share_host_unexpected">%1$s skickade något oväntat</string>
+    <string name="store_share_host_unreachable">kan inte nå %1$s</string>
+    <string name="store_share_host_gone">den har gått ut eller raderats från %1$s</string>
 </resources>

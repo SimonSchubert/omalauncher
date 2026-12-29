@@ -1,6 +1,8 @@
 package dev.omalauncher.ui.files
 
 import android.net.Uri
+import dev.omalauncher.storage.FileFailure
+import dev.omalauncher.storage.FileFault
 import dev.omalauncher.storage.PhoneFolders
 import dev.omalauncher.storage.PhoneStorage
 import dev.omalauncher.linux.GuestEntry
@@ -61,16 +63,16 @@ internal class FilesFs(
         name: String,
     ): String {
         if (!isPhone(path)) return guest.rename(path, name)
-        if (isPhoneFolder(path)) throw IOException(NOT_THE_FOLDER)
+        if (isPhoneFolder(path)) throw FileFailure(FileFault.PhoneFolderItself)
         val doc = doc(path)
         val dir = doc.path.substringBeforeLast('/')
-        if (name != doc.name && phone.child(doc(PHONE + "/" + dir), name) != null) throw IOException("$name already exists")
+        if (name != doc.name && phone.child(doc(PHONE + "/" + dir), name) != null) throw FileFailure(FileFault.Exists, name)
         return changing { phonePath(phone.rename(doc, name)) }
     }
 
     fun delete(path: String) {
         if (!isPhone(path)) return guest.delete(path)
-        if (isPhoneFolder(path)) throw IOException(NOT_THE_FOLDER)
+        if (isPhoneFolder(path)) throw FileFailure(FileFault.PhoneFolderItself)
         changing { phone.delete(doc(path)) }
     }
 
@@ -89,10 +91,10 @@ internal class FilesFs(
         move: Boolean,
     ) {
         for (path in paths) {
-            if (move && isPhoneFolder(path)) throw IOException(NOT_THE_FOLDER)
+            if (move && isPhoneFolder(path)) throw FileFailure(FileFault.PhoneFolderItself)
             val from = normalize(resolve(path))
             val to = normalize(resolve(dir))
-            if (to == from || to.startsWith("$from/")) throw IOException("can't put a folder inside itself")
+            if (to == from || to.startsWith("$from/")) throw FileFailure(FileFault.IntoItself)
             if (move && to == normalize(parentOf(from))) continue
             when {
                 isPhone(path) && isPhone(dir) -> {
@@ -138,7 +140,7 @@ internal class FilesFs(
         val at = inPhone(path)
         known.get(at, phone.changes)?.let { return it }
         val version = known.version(phone.changes)
-        return (phone.find(at) ?: throw IOException("no $at")).also { known.keep(version, at, it) }
+        return (phone.find(at) ?: throw FileFailure(FileFault.Gone, at)).also { known.keep(version, at, it) }
     }
 
     private fun <T> changing(block: () -> T): T =
@@ -149,7 +151,7 @@ internal class FilesFs(
         }
 
     private fun writable(dir: String): PhoneFolders.Doc {
-        if (inPhone(dir).isEmpty()) throw IOException(NOT_HERE)
+        if (inPhone(dir).isEmpty()) throw FileFailure(FileFault.PhoneFolderNeeded)
         return doc(dir).also { if (!it.isDir) throw IOException("${it.name} isn't a folder") }
     }
 
@@ -157,8 +159,6 @@ internal class FilesFs(
 
     companion object {
         const val PHONE = "phone:"
-        private const val NOT_THE_FOLDER = "a phone folder itself is added and removed in settings (permissions)"
-        private const val NOT_HERE = "add phone folders in settings (permissions); files go in them"
 
         /** /sdcard has only Linux's own files; a folder the user granted has everyone's. */
         fun viaGrant(

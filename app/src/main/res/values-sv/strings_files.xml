@@ -84,4 +84,14 @@
     <string name="editor_changed_message">Något annat har ändrat filen sedan du öppnade den. Skriver du över den försvinner de ändringarna, laddar du om den försvinner dina.</string>
     <string name="editor_overwrite">skriv över</string>
     <string name="editor_reload">ladda om</string>
+    <string name="files_exists">%1$s finns redan</string>
+    <string name="files_invalid_name">ogiltigt namn</string>
+    <string name="files_into_itself">en mapp kan inte läggas i sig själv</string>
+    <string name="files_phone_folder_itself">själva telefonmappen läggs till och tas bort i inställningar (behörigheter)</string>
+    <string name="files_phone_folder_needed">lägg till telefonmappar i inställningar (behörigheter); filerna hamnar i dem</string>
+    <string name="files_cant_create">kan inte skapa %1$s</string>
+    <string name="files_cant_delete">kan inte radera %1$s</string>
+    <string name="files_outside_linux">den leder ut ur Linux</string>
+    <string name="files_gone">%1$s finns inte kvar</string>
+    <string name="files_not_copyable">%1$s är varken en fil eller en mapp</string>
 </resources>

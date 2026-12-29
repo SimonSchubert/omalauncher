@@ -135,4 +135,6 @@
     <string name="voice_assistant_on">按住电源键或从屏幕底角向内滑动，即可在任何应用中对话</string>
     <string name="voice_assistant_off">将 %1$s 选为数字助理应用，然后按住电源键或从屏幕底角向内滑动，即可在任何应用中对话</string>
     <string name="voice_assistant_texts">android 还会让助理访问你的短信和通话记录。在你允许之前，小组件仍然无法使用它们</string>
+    <string name="voice_no_tts">这部手机没有文字转语音功能：不会朗读回复</string>
+    <string name="voice_cant_read_aloud">无法朗读回复；是否已安装对应语言的语音？</string>
 </resources>

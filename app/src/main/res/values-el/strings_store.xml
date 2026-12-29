@@ -202,4 +202,13 @@
     <string name="store_panel_will_open">ανοίγει με %1$s</string>
     <string name="store_wallpaper_needs_android_13">εδώ ίσως φαίνεται σαν ένα απλό χρώμα: οι ταπετσαρίες που σχεδιάζονται με shader χρειάζονται Android 13</string>
     <string name="store_chip_themes">θέματα</string>
+    <string name="store_shared_not_link">δεν είναι σύνδεσμος widget</string>
+    <string name="store_shared_damaged">ο σύνδεσμος είναι κατεστραμμένος</string>
+    <string name="store_shared_cut_short">ο σύνδεσμος είναι κομμένος</string>
+    <string name="store_shared_too_big">το widget ξεπερνά τα %1$d KB</string>
+    <string name="store_shared_not_text">το widget δεν είναι κείμενο</string>
+    <string name="store_share_host_status">απάντηση από %1$s: %2$d</string>
+    <string name="store_share_host_unexpected">ήρθε κάτι απρόσμενο από %1$s</string>
+    <string name="store_share_host_unreachable">δεν υπάρχει σύνδεση με %1$s</string>
+    <string name="store_share_host_gone">έληξε ή διαγράφηκε από %1$s</string>
 </resources>

@@ -271,4 +271,13 @@
     <string name="store_panel_will_open">mở bằng: %1$s</string>
     <string name="store_wallpaper_needs_android_13">ở đây có thể chỉ hiện một màu trơn: hình nền vẽ bằng shader cần Android 13</string>
     <string name="store_chip_themes">chủ đề</string>
+    <string name="store_shared_not_link">không phải liên kết tiện ích</string>
+    <string name="store_shared_damaged">liên kết bị hỏng</string>
+    <string name="store_shared_cut_short">liên kết bị cắt cụt</string>
+    <string name="store_shared_too_big">tiện ích lớn hơn %1$d KB</string>
+    <string name="store_shared_not_text">tiện ích không phải là văn bản</string>
+    <string name="store_share_host_status">%1$s trả lời %2$d</string>
+    <string name="store_share_host_unexpected">%1$s gửi nội dung không mong đợi</string>
+    <string name="store_share_host_unreachable">không kết nối được với %1$s</string>
+    <string name="store_share_host_gone">đã hết hạn hoặc bị xóa khỏi %1$s</string>
 </resources>

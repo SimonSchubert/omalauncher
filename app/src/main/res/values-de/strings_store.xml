@@ -273,4 +273,13 @@
     <string name="store_panel_will_open">öffnet mit: %1$s</string>
     <string name="store_wallpaper_needs_android_13">zeigt hier vielleicht nur eine einzige farbe: mit shadern gezeichnete hintergründe brauchen Android 13</string>
     <string name="store_chip_themes">themes</string>
+    <string name="store_shared_not_link">kein widget-link</string>
+    <string name="store_shared_damaged">der link ist beschädigt</string>
+    <string name="store_shared_cut_short">der link ist unvollständig</string>
+    <string name="store_shared_too_big">das widget ist größer als %1$d KB</string>
+    <string name="store_shared_not_text">das widget ist kein text</string>
+    <string name="store_share_host_status">%1$s hat mit %2$d geantwortet</string>
+    <string name="store_share_host_unexpected">%1$s hat etwas unerwartetes geschickt</string>
+    <string name="store_share_host_unreachable">%1$s ist nicht erreichbar</string>
+    <string name="store_share_host_gone">abgelaufen oder von %1$s gelöscht</string>
 </resources>

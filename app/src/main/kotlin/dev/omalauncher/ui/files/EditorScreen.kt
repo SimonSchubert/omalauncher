@@ -1,5 +1,6 @@
 package dev.omalauncher.ui.files
 
+import dev.omalauncher.storage.fileError
 import dev.omalauncher.widgets.lang.sha256Hex
 import android.content.Context
 import android.util.Log
@@ -157,7 +158,7 @@ fun EditorScreen(
         null ->
             loaded?.exceptionOrNull()?.let { error ->
                 LaunchedEffect(error) {
-                    Toast.makeText(context, resources.getString(R.string.editor_cant_read, path.substringAfterLast('/'), error.message), Toast.LENGTH_LONG).show()
+                    Toast.makeText(context, resources.getString(R.string.editor_cant_read, path.substringAfterLast('/'), resources.fileError(error)), Toast.LENGTH_LONG).show()
                     onExit()
                 }
             }
@@ -232,7 +233,7 @@ private fun EditorBody(
                         true
                     }
                 }
-            written.onFailure { toast(resources.getString(R.string.editor_cant_save, name, it.message)) }
+            written.onFailure { toast(resources.getString(R.string.editor_cant_save, name, resources.fileError(it))) }
             when (written.getOrNull()) {
                 true -> {
                     version = sha256Hex(bytes)
@@ -248,7 +249,7 @@ private fun EditorBody(
     fun reload() {
         scope.launch {
             val read = withContext(Dispatchers.IO) { runCatching { readEditorFile(fs.host(path)) } }
-            read.onFailure { toast(resources.getString(R.string.editor_cant_read, name, it.message)) }
+            read.onFailure { toast(resources.getString(R.string.editor_cant_read, name, resources.fileError(it))) }
             when (val now = read.getOrNull()) {
                 is EditorFile.Text -> {
                     crlf = now.crlf

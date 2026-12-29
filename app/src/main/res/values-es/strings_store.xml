@@ -225,4 +225,13 @@
     <string name="store_panel_will_open">se abre con: %1$s</string>
     <string name="store_wallpaper_needs_android_13">aquí puede verse como un solo color: los fondos dibujados con un shader requieren Android 13</string>
     <string name="store_chip_themes">temas</string>
+    <string name="store_shared_not_link">no es un enlace de widget</string>
+    <string name="store_shared_damaged">el enlace está dañado</string>
+    <string name="store_shared_cut_short">el enlace está cortado</string>
+    <string name="store_shared_too_big">el widget pasa de %1$d KB</string>
+    <string name="store_shared_not_text">el widget no es texto</string>
+    <string name="store_share_host_status">%1$s respondió %2$d</string>
+    <string name="store_share_host_unexpected">%1$s envió algo inesperado</string>
+    <string name="store_share_host_unreachable">no se puede conectar con %1$s</string>
+    <string name="store_share_host_gone">venció o se eliminó de %1$s</string>
 </resources>

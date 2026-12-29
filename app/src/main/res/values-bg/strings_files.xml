@@ -84,4 +84,14 @@
     <string name="editor_changed_message">Нещо друго промени този файл, след като го отворихте. Ако го презапишете, онези промени се губят; ако го презаредите, се губят вашите.</string>
     <string name="editor_overwrite">презаписване</string>
     <string name="editor_reload">презареждане</string>
+    <string name="files_exists">%1$s вече съществува</string>
+    <string name="files_invalid_name">невалидно име</string>
+    <string name="files_into_itself">папка не може да се постави в самата себе си</string>
+    <string name="files_phone_folder_itself">самата папка от телефона се добавя и премахва от настройките (разрешения)</string>
+    <string name="files_phone_folder_needed">добавете папки от телефона от настройките (разрешения); файловете се слагат в тях</string>
+    <string name="files_cant_create">не може да се създаде %1$s</string>
+    <string name="files_cant_delete">не може да се изтрие %1$s</string>
+    <string name="files_outside_linux">връзката води извън Linux</string>
+    <string name="files_gone">%1$s вече не е там</string>
+    <string name="files_not_copyable">%1$s не е файл или папка</string>
 </resources>

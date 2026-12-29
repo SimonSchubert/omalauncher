@@ -87,4 +87,14 @@
     <string name="editor_changed_message">Iets anders heeft dit bestand gewijzigd nadat je het opende. Met overschrijven gaan die wijzigingen verloren, met opnieuw laden de jouwe.</string>
     <string name="editor_overwrite">overschrijven</string>
     <string name="editor_reload">opnieuw laden</string>
+    <string name="files_exists">%1$s bestaat al</string>
+    <string name="files_invalid_name">ongeldige naam</string>
+    <string name="files_into_itself">een map kan niet in zichzelf</string>
+    <string name="files_phone_folder_itself">de telefoonmap zelf voeg je toe en verwijder je in instellingen (rechten)</string>
+    <string name="files_phone_folder_needed">voeg telefoonmappen toe in instellingen (rechten); bestanden komen daarin</string>
+    <string name="files_cant_create">kan %1$s niet maken</string>
+    <string name="files_cant_delete">kan %1$s niet verwijderen</string>
+    <string name="files_outside_linux">het doel ligt buiten Linux</string>
+    <string name="files_gone">%1$s is er niet meer</string>
+    <string name="files_not_copyable">%1$s is geen bestand of map</string>
 </resources>

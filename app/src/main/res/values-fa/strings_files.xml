@@ -115,4 +115,14 @@
     <string name="editor_changed_message">پس از باز کردن این فایل، برنامه دیگری آن را تغییر داده است. با بازنویسی، آن تغییرها از بین می‌روند و با بارگذاری دوباره، تغییرهای شما.</string>
     <string name="editor_overwrite">بازنویسی</string>
     <string name="editor_reload">بارگذاری دوباره</string>
+    <string name="files_exists">⁨%1$s⁩ از قبل وجود دارد</string>
+    <string name="files_invalid_name">نام نامعتبر است</string>
+    <string name="files_into_itself">نمی‌توان پوشه‌ای را درون خودش گذاشت</string>
+    <string name="files_phone_folder_itself">خود پوشهٔ تلفن از تنظیمات (مجوزها) اضافه و حذف می‌شود</string>
+    <string name="files_phone_folder_needed">پوشه‌های تلفن را از تنظیمات (مجوزها) اضافه کنید؛ فایل‌ها درون آن‌ها می‌روند</string>
+    <string name="files_cant_create">⁨%1$s⁩ ساخته نشد</string>
+    <string name="files_cant_delete">⁨%1$s⁩ حذف نشد</string>
+    <string name="files_outside_linux">به بیرون از Linux می‌رسد</string>
+    <string name="files_gone">⁨%1$s⁩ دیگر آنجا نیست</string>
+    <string name="files_not_copyable">⁨%1$s⁩ نه فایل است نه پوشه</string>
 </resources>

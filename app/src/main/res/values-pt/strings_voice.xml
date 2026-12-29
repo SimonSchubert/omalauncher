@@ -137,4 +137,6 @@
     <string name="voice_assistant_on">segure o botão liga/desliga ou deslize de um canto inferior para falar de dentro de qualquer app</string>
     <string name="voice_assistant_off">escolha %1$s como app assistente digital. depois segure o botão liga/desliga ou deslize de um canto inferior para falar de dentro de qualquer app</string>
     <string name="voice_assistant_texts">o android também dá ao assistente acesso aos seus SMS e ao histórico de chamadas. os widgets só podem usá-los quando você permitir</string>
+    <string name="voice_no_tts">este telefone não tem conversão de texto em voz: as respostas não são lidas em voz alta</string>
+    <string name="voice_cant_read_aloud">não foi possível ler a resposta em voz alta; há uma voz instalada para o idioma dela?</string>
 </resources>

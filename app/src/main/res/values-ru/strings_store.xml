@@ -231,4 +231,13 @@
     <string name="store_panel_will_open">жест: %1$s</string>
     <string name="store_wallpaper_needs_android_13">здесь может быть виден только один цвет: обоям, которые рисует шейдер, нужен Android 13</string>
     <string name="store_chip_themes">темы</string>
+    <string name="store_shared_not_link">это не ссылка на виджет</string>
+    <string name="store_shared_damaged">ссылка повреждена</string>
+    <string name="store_shared_cut_short">ссылка обрезана</string>
+    <string name="store_shared_too_big">виджет больше %1$d KB</string>
+    <string name="store_shared_not_text">виджет не является текстом</string>
+    <string name="store_share_host_status">ответ от %1$s: %2$d</string>
+    <string name="store_share_host_unexpected">от %1$s пришло что-то неожиданное</string>
+    <string name="store_share_host_unreachable">не удаётся связаться с %1$s</string>
+    <string name="store_share_host_gone">срок истёк или виджет удалён с %1$s</string>
 </resources>

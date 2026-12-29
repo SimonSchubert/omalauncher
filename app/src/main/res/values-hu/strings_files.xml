@@ -84,4 +84,14 @@
     <string name="editor_changed_message">Valami más módosította a fájlt, miután megnyitottad. Felülíráskor azok a módosítások vesznek el, újratöltéskor a tieid.</string>
     <string name="editor_overwrite">felülírás</string>
     <string name="editor_reload">újratöltés</string>
+    <string name="files_exists">már létezik: %1$s</string>
+    <string name="files_invalid_name">érvénytelen név</string>
+    <string name="files_into_itself">egy mappa nem tehető saját magába</string>
+    <string name="files_phone_folder_itself">maga a telefonos mappa a beállításokban (engedélyek) adható hozzá és távolítható el</string>
+    <string name="files_phone_folder_needed">adj hozzá telefonos mappákat a beállításokban (engedélyek); a fájlok azokba kerülnek</string>
+    <string name="files_cant_create">nem hozható létre: %1$s</string>
+    <string name="files_cant_delete">nem törölhető: %1$s</string>
+    <string name="files_outside_linux">a Linuxon kívülre vezet</string>
+    <string name="files_gone">már nincs ott: %1$s</string>
+    <string name="files_not_copyable">nem fájl és nem mappa: %1$s</string>
 </resources>

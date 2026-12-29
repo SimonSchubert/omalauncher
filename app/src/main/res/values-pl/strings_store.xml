@@ -293,4 +293,13 @@
     <string name="store_panel_will_open">otwiera się gestem: %1$s</string>
     <string name="store_wallpaper_needs_android_13">tutaj może być widoczny tylko jeden kolor: tapety rysowane shaderem wymagają Androida 13</string>
     <string name="store_chip_themes">motywy</string>
+    <string name="store_shared_not_link">to nie jest link do widżetu</string>
+    <string name="store_shared_damaged">link jest uszkodzony</string>
+    <string name="store_shared_cut_short">link jest ucięty</string>
+    <string name="store_shared_too_big">widżet ma ponad %1$d KB</string>
+    <string name="store_shared_not_text">widżet nie jest tekstem</string>
+    <string name="store_share_host_status">odpowiedź z %1$s: %2$d</string>
+    <string name="store_share_host_unexpected">z %1$s przyszło coś nieoczekiwanego</string>
+    <string name="store_share_host_unreachable">nie można połączyć się z %1$s</string>
+    <string name="store_share_host_gone">link wygasł lub treść usunięto z %1$s</string>
 </resources>

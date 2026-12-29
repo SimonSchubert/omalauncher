@@ -145,7 +145,7 @@ fun ShareWidgetScreen(
                                                 val id = withContext(Dispatchers.IO) { Paste.upload(Share.minify(text), userAgent()) }
                                                 withContext(Dispatchers.Default) { qrCode(Share.pasteLink(id)) }
                                             }.onSuccess { pasted = it }
-                                                .onFailure { uploadError = (it as? ShareError)?.message ?: resources.getString(R.string.store_something_wrong) }
+                                                .onFailure { uploadError = (it as? ShareError)?.text(resources) ?: resources.getString(R.string.store_something_wrong) }
                                             uploading = false
                                         }
                                     }
@@ -261,7 +261,7 @@ private fun StoreIssue(
                 .onSuccess { id ->
                     val url = Submit.issueUrl(Market.REPO, spec.name, Catalog.metaText(spec.program?.meta?.get("description")).orEmpty(), id, spec.kind)
                     if (!context.openUrl(url)) error = resources.getString(R.string.store_no_browser, url)
-                }.onFailure { error = (it as? ShareError)?.message ?: resources.getString(R.string.store_something_wrong) }
+                }.onFailure { error = (it as? ShareError)?.text(resources) ?: resources.getString(R.string.store_something_wrong) }
             uploading = false
         }
     }

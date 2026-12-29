@@ -137,4 +137,6 @@
     <string name="voice_assistant_on">mantén premut el botó d\'engegada o llisca des d\'una cantonada inferior per parlar sobre qualsevol aplicació</string>
     <string name="voice_assistant_off">tria %1$s com a aplicació d\'assistent digital. després mantén premut el botó d\'engegada o llisca des d\'una cantonada inferior per parlar sobre qualsevol aplicació</string>
     <string name="voice_assistant_texts">android també dona al seu assistent accés als teus SMS i a l\'historial de trucades. els widgets continuen sense poder-los usar fins que ho permetis</string>
+    <string name="voice_no_tts">aquest telèfon no té text a parla: les respostes no es llegeixen en veu alta</string>
+    <string name="voice_cant_read_aloud">no s\'ha pogut llegir la resposta en veu alta; hi ha una veu instal·lada per al seu idioma?</string>
 </resources>

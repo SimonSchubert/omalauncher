@@ -85,4 +85,14 @@
     <string name="editor_changed_message">このファイルは、開いた後にほかのプログラムによって変更されました。上書きするとその変更が、再読み込みすると自分の変更が失われます。</string>
     <string name="editor_overwrite">上書き</string>
     <string name="editor_reload">再読み込み</string>
+    <string name="files_exists">%1$s はすでにあります</string>
+    <string name="files_invalid_name">無効な名前です</string>
+    <string name="files_into_itself">フォルダをそのフォルダ自体の中には入れられません</string>
+    <string name="files_phone_folder_itself">スマートフォンのフォルダ自体の追加と削除は、設定（権限）で行います</string>
+    <string name="files_phone_folder_needed">設定（権限）でスマートフォンのフォルダを追加してください。ファイルはその中に入れます</string>
+    <string name="files_cant_create">%1$s を作成できません</string>
+    <string name="files_cant_delete">%1$s を削除できません</string>
+    <string name="files_outside_linux">リンク先が Linux の外にあります</string>
+    <string name="files_gone">%1$s はもうありません</string>
+    <string name="files_not_copyable">%1$s はファイルでもフォルダでもありません</string>
 </resources>

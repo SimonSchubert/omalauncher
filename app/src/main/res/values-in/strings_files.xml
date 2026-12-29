@@ -85,4 +85,14 @@
     <string name="editor_changed_message">Ada program lain yang mengubah file ini setelah kamu membukanya. Jika ditimpa, perubahan itu hilang; jika dimuat ulang, perubahanmu yang hilang.</string>
     <string name="editor_overwrite">timpa</string>
     <string name="editor_reload">muat ulang</string>
+    <string name="files_exists">%1$s sudah ada</string>
+    <string name="files_invalid_name">nama tidak valid</string>
+    <string name="files_into_itself">folder tidak bisa dimasukkan ke dalam dirinya sendiri</string>
+    <string name="files_phone_folder_itself">folder ponsel itu sendiri ditambahkan dan dihapus di setelan (izin)</string>
+    <string name="files_phone_folder_needed">tambahkan folder ponsel di setelan (izin); file ditaruh di dalamnya</string>
+    <string name="files_cant_create">tidak bisa membuat %1$s</string>
+    <string name="files_cant_delete">tidak bisa menghapus %1$s</string>
+    <string name="files_outside_linux">tujuannya di luar Linux</string>
+    <string name="files_gone">%1$s sudah tidak ada</string>
+    <string name="files_not_copyable">%1$s bukan file atau folder</string>
 </resources>

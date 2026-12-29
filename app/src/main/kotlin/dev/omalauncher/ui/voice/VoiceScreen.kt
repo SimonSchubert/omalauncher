@@ -378,7 +378,7 @@ fun VoiceScreen(
                 Column(Modifier.fillMaxWidth().onSizeChanged { bottomHeight = it.height }) {
                     if (session.busy && session.approvals.isEmpty()) StepsStrip(session, agentName, showSteps, yellow) { showSteps = !showSteps }
                     val trouble = session.notice ?: speech.error
-                    val silent = if (!typing) speaker.problem else null
+                    val silent = if (!typing) speaker.problem?.let { stringResource(it) } else null
                     (trouble ?: silent)?.let { BasicText(it, Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp), style = Mono.copy(color = if (trouble != null) Palette.red else Palette.muted, fontSize = TextSize.Small)) }
                     val agent = session.agent
                     if (agent != null && session.notice != null && session.needsLogin) {

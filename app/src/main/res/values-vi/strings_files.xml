@@ -90,4 +90,14 @@
     <string name="editor_changed_message">Một chương trình khác đã thay đổi tệp này sau khi bạn mở. Ghi đè sẽ làm mất những thay đổi đó, tải lại sẽ bỏ thay đổi của bạn.</string>
     <string name="editor_overwrite">ghi đè</string>
     <string name="editor_reload">tải lại</string>
+    <string name="files_exists">%1$s đã tồn tại</string>
+    <string name="files_invalid_name">tên không hợp lệ</string>
+    <string name="files_into_itself">không thể đặt thư mục vào trong chính nó</string>
+    <string name="files_phone_folder_itself">bản thân thư mục điện thoại được thêm và gỡ trong cài đặt (quyền)</string>
+    <string name="files_phone_folder_needed">thêm thư mục điện thoại trong cài đặt (quyền); tệp nằm trong các thư mục đó</string>
+    <string name="files_cant_create">không tạo được %1$s</string>
+    <string name="files_cant_delete">không xóa được %1$s</string>
+    <string name="files_outside_linux">liên kết dẫn ra ngoài Linux</string>
+    <string name="files_gone">%1$s không còn ở đó</string>
+    <string name="files_not_copyable">%1$s không phải là tệp hay thư mục</string>
 </resources>

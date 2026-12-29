@@ -216,4 +216,13 @@
     <string name="store_panel_will_open">poteza: %1$s</string>
     <string name="store_wallpaper_needs_android_13">tukaj bo morda prikazana le ena barva: ozadja, narisana s senčilnikom, potrebujejo Android 13</string>
     <string name="store_chip_themes">teme</string>
+    <string name="store_shared_not_link">to ni povezava do pripomočka</string>
+    <string name="store_shared_damaged">povezava je poškodovana</string>
+    <string name="store_shared_cut_short">povezava ni cela</string>
+    <string name="store_shared_too_big">pripomoček presega %1$d KB</string>
+    <string name="store_shared_not_text">pripomoček ni besedilo</string>
+    <string name="store_share_host_status">odgovor z %1$s: %2$d</string>
+    <string name="store_share_host_unexpected">z %1$s je prišlo nekaj nepričakovanega</string>
+    <string name="store_share_host_unreachable">ni povezave z %1$s</string>
+    <string name="store_share_host_gone">poteklo je ali pa je izbrisano z %1$s</string>
 </resources>

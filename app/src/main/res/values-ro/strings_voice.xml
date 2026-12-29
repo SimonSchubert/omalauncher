@@ -137,4 +137,6 @@
     <string name="voice_assistant_on">ține apăsat butonul de pornire sau glisează dintr-un colț de jos pentru a vorbi peste orice aplicație</string>
     <string name="voice_assistant_off">alege %1$s ca aplicație de asistent digital. apoi ține apăsat butonul de pornire sau glisează dintr-un colț de jos pentru a vorbi peste orice aplicație</string>
     <string name="voice_assistant_texts">android îi dă asistentului acces și la mesajele tale text și la istoricul apelurilor. widgeturile nu le pot folosi până nu permiți</string>
+    <string name="voice_no_tts">telefonul nu are sinteză vocală: răspunsurile nu sunt citite cu voce tare</string>
+    <string name="voice_cant_read_aloud">răspunsul nu a putut fi citit cu voce tare; este instalată o voce pentru limba lui?</string>
 </resources>

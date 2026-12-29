@@ -209,4 +209,13 @@
     <string name="store_panel_will_open">s\'obre amb: %1$s</string>
     <string name="store_wallpaper_needs_android_13">aquí potser es veu d\'un sol color: els fons de pantalla dibuixats amb un shader necessiten Android 13</string>
     <string name="store_chip_themes">temes</string>
+    <string name="store_shared_not_link">no és un enllaç de widget</string>
+    <string name="store_shared_damaged">l\'enllaç està malmès</string>
+    <string name="store_shared_cut_short">l\'enllaç està tallat</string>
+    <string name="store_shared_too_big">el widget passa de %1$d KB</string>
+    <string name="store_shared_not_text">el widget no és text</string>
+    <string name="store_share_host_status">%1$s ha respost %2$d</string>
+    <string name="store_share_host_unexpected">%1$s ha enviat una cosa inesperada</string>
+    <string name="store_share_host_unreachable">no es pot connectar amb %1$s</string>
+    <string name="store_share_host_gone">ha caducat o s\'ha eliminat de %1$s</string>
 </resources>

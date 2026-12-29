@@ -137,4 +137,6 @@
     <string name="voice_assistant_on">držite tipku za uključivanje ili povucite iz donjeg kuta za razgovor iznad bilo koje aplikacije</string>
     <string name="voice_assistant_off">odaberite %1$s kao aplikaciju digitalnog asistenta. zatim držite tipku za uključivanje ili povucite iz donjeg kuta za razgovor iznad bilo koje aplikacije</string>
     <string name="voice_assistant_texts">android svojem asistentu daje i vaše SMS poruke i povijest poziva. widgeti ih i dalje ne mogu koristiti dok to ne dopustite</string>
+    <string name="voice_no_tts">na ovom telefonu nema pretvaranja teksta u govor: odgovori se ne čitaju naglas</string>
+    <string name="voice_cant_read_aloud">odgovor nije bilo moguće pročitati naglas; je li instaliran glas za njegov jezik?</string>
 </resources>

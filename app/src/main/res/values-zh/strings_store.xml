@@ -211,4 +211,13 @@
     <string name="store_panel_will_open">通过%1$s打开</string>
     <string name="store_wallpaper_needs_android_13">在这部手机上可能只显示单一颜色：用着色器绘制的壁纸需要 Android 13</string>
     <string name="store_chip_themes">主题</string>
+    <string name="store_shared_not_link">不是小组件链接</string>
+    <string name="store_shared_damaged">链接已损坏</string>
+    <string name="store_shared_cut_short">链接不完整</string>
+    <string name="store_shared_too_big">小组件超过 %1$d KB</string>
+    <string name="store_shared_not_text">小组件不是文本</string>
+    <string name="store_share_host_status">%1$s 返回了 %2$d</string>
+    <string name="store_share_host_unexpected">%1$s 返回了意外的内容</string>
+    <string name="store_share_host_unreachable">无法连接 %1$s</string>
+    <string name="store_share_host_gone">已过期或已从 %1$s 删除</string>
 </resources>

@@ -135,4 +135,6 @@
     <string name="voice_assistant_on">tahan tombol daya atau geser dari sudut bawah untuk bicara di atas aplikasi apa pun</string>
     <string name="voice_assistant_off">pilih %1$s sebagai aplikasi asisten digital. lalu tahan tombol daya atau geser dari sudut bawah untuk bicara di atas aplikasi apa pun</string>
     <string name="voice_assistant_texts">android juga memberi asistennya akses ke SMS dan riwayat panggilanmu. widget tetap tidak bisa memakainya sampai kamu mengizinkan</string>
+    <string name="voice_no_tts">tidak ada text-to-speech di ponsel ini: jawaban tidak dibacakan</string>
+    <string name="voice_cant_read_aloud">jawabannya tidak bisa dibacakan; apa suara untuk bahasanya sudah terinstal?</string>
 </resources>

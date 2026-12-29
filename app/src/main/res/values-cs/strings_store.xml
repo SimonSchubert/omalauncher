@@ -216,4 +216,13 @@
     <string name="store_panel_will_open">otevírá se gestem: %1$s</string>
     <string name="store_wallpaper_needs_android_13">tady se může zobrazit jen jako jedna barva: tapety kreslené shaderem vyžadují Android 13</string>
     <string name="store_chip_themes">motivy</string>
+    <string name="store_shared_not_link">není to odkaz na widget</string>
+    <string name="store_shared_damaged">odkaz je poškozený</string>
+    <string name="store_shared_cut_short">odkaz není celý</string>
+    <string name="store_shared_too_big">widget má víc než %1$d KB</string>
+    <string name="store_shared_not_text">widget není text</string>
+    <string name="store_share_host_status">odpověď z %1$s: %2$d</string>
+    <string name="store_share_host_unexpected">z %1$s přišlo něco nečekaného</string>
+    <string name="store_share_host_unreachable">k %1$s se nejde připojit</string>
+    <string name="store_share_host_gone">vypršela platnost nebo to bylo z %1$s smazáno</string>
 </resources>

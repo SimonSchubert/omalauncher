@@ -209,4 +209,13 @@
     <string name="store_panel_will_open">se deschide cu %1$s</string>
     <string name="store_wallpaper_needs_android_13">aici poate apărea doar o singură culoare: imaginile de fundal desenate cu un shader au nevoie de Android 13</string>
     <string name="store_chip_themes">teme</string>
+    <string name="store_shared_not_link">nu este un link de widget</string>
+    <string name="store_shared_damaged">linkul este deteriorat</string>
+    <string name="store_shared_cut_short">linkul este incomplet</string>
+    <string name="store_shared_too_big">widgetul depășește %1$d KB</string>
+    <string name="store_shared_not_text">widgetul nu este text</string>
+    <string name="store_share_host_status">%1$s a răspuns %2$d</string>
+    <string name="store_share_host_unexpected">%1$s a trimis ceva neașteptat</string>
+    <string name="store_share_host_unreachable">nu se poate face conexiunea la %1$s</string>
+    <string name="store_share_host_gone">a expirat sau a fost șters de pe %1$s</string>
 </resources>

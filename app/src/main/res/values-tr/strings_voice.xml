@@ -136,4 +136,6 @@
     <string name="voice_assistant_on">herhangi bir uygulamadayken konuşmak için güç düğmesini basılı tut veya alt köşeden kaydır</string>
     <string name="voice_assistant_off">dijital asistan uygulaması olarak %1$s seç. sonra herhangi bir uygulamadayken konuşmak için güç düğmesini basılı tut veya alt köşeden kaydır</string>
     <string name="voice_assistant_texts">android, asistan uygulamasına mesajlarını ve arama geçmişini de açar. widget’lar sen izin verene kadar bunları yine de kullanamaz</string>
+    <string name="voice_no_tts">bu telefonda metin okuma yok: yanıtlar sesli okunmuyor</string>
+    <string name="voice_cant_read_aloud">yanıt sesli okunamadı; dili için bir ses yüklü mü?</string>
 </resources>

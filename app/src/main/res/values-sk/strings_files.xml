@@ -88,4 +88,14 @@
     <string name="editor_changed_message">Súbor po otvorení zmenilo niečo iné. Prepísaním o tieto zmeny prídete, opätovným načítaním zahodíte svoje.</string>
     <string name="editor_overwrite">prepísať</string>
     <string name="editor_reload">načítať znova</string>
+    <string name="files_exists">%1$s už existuje</string>
+    <string name="files_invalid_name">neplatný názov</string>
+    <string name="files_into_itself">priečinok sa nedá vložiť do seba samého</string>
+    <string name="files_phone_folder_itself">samotný priečinok telefónu sa pridáva a odstraňuje v nastaveniach (povolenia)</string>
+    <string name="files_phone_folder_needed">priečinky telefónu pridáte v nastaveniach (povolenia); súbory patria do nich</string>
+    <string name="files_cant_create">nedá sa vytvoriť %1$s</string>
+    <string name="files_cant_delete">nedá sa vymazať %1$s</string>
+    <string name="files_outside_linux">odkaz vedie mimo Linuxu</string>
+    <string name="files_gone">%1$s tam už nie je</string>
+    <string name="files_not_copyable">%1$s nie je súbor ani priečinok</string>
 </resources>

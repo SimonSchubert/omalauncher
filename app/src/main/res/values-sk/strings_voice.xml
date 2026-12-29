@@ -138,4 +138,6 @@
     <string name="voice_assistant_on">podržte vypínač alebo potiahnite z dolného rohu a hovorte nad ľubovoľnou aplikáciou</string>
     <string name="voice_assistant_off">vyberte %1$s ako digitálneho asistenta. potom podržte vypínač alebo potiahnite z dolného rohu a hovorte nad ľubovoľnou aplikáciou</string>
     <string name="voice_assistant_texts">android dá svojmu asistentovi aj prístup k vašim správam a histórii hovorov. widgety ich však môžu používať, až keď to povolíte</string>
+    <string name="voice_no_tts">v tomto telefóne nie je prevod textu na reč: odpovede sa nečítajú nahlas</string>
+    <string name="voice_cant_read_aloud">odpoveď sa nepodarilo prečítať nahlas; je nainštalovaný hlas pre jej jazyk?</string>
 </resources>

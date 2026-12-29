@@ -138,4 +138,6 @@
     <string name="voice_assistant_on">pridržite gumb za vklop ali povlecite iz spodnjega kota, da govorite nad katero koli aplikacijo</string>
     <string name="voice_assistant_off">izberite %1$s kot aplikacijo digitalnega pomočnika. nato pridržite gumb za vklop ali povlecite iz spodnjega kota, da govorite nad katero koli aplikacijo</string>
     <string name="voice_assistant_texts">android svojemu pomočniku omogoči tudi dostop do sporočil SMS in dnevnika klicev. pripomočki jih še vedno ne morejo uporabljati, dokler tega ne dovolite</string>
+    <string name="voice_no_tts">v tem telefonu ni pretvorbe besedila v govor: odgovori se ne berejo na glas</string>
+    <string name="voice_cant_read_aloud">odgovora ni bilo mogoče prebrati na glas; je nameščen glas za njegov jezik?</string>
 </resources>

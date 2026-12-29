@@ -136,4 +136,6 @@
     <string name="voice_assistant_on">houd de aan/uit-knop ingedrukt of swipe vanuit een hoek onderaan om vanuit elke app te praten</string>
     <string name="voice_assistant_off">kies %1$s als app voor digitale assistent. houd daarna de aan/uit-knop ingedrukt of swipe vanuit een hoek onderaan om vanuit elke app te praten</string>
     <string name="voice_assistant_texts">android geeft de assistent ook toegang tot je sms’jes en gespreksgeschiedenis. widgets kunnen ze pas gebruiken als je het toestaat</string>
+    <string name="voice_no_tts">geen tekst-naar-spraak op deze telefoon: antwoorden worden niet voorgelezen</string>
+    <string name="voice_cant_read_aloud">het antwoord kon niet worden voorgelezen; is er een stem voor de taal geïnstalleerd?</string>
 </resources>

@@ -135,4 +135,6 @@
     <string name="voice_assistant_on">電源ボタンを長押しするか、画面の下隅からスワイプすると、どのアプリの使用中でも話せます</string>
     <string name="voice_assistant_off">デジタル アシスタント アプリに %1$s を選んでください。電源ボタンを長押しするか、画面の下隅からスワイプすると、どのアプリの使用中でも話せるようになります</string>
     <string name="voice_assistant_texts">android はアシスタントに SMS と通話履歴へのアクセスも許可します。ウィジェットは、許可するまでそれらを使えません</string>
+    <string name="voice_no_tts">このスマートフォンにはテキスト読み上げ機能がないため、返答は読み上げられません</string>
+    <string name="voice_cant_read_aloud">返答を読み上げられませんでした。その言語の音声はインストールされていますか？</string>
 </resources>

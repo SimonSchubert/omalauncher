@@ -136,4 +136,6 @@
     <string name="voice_assistant_on">tartsd nyomva a bekapcsológombot, vagy húzd be az ujjad egy alsó sarokból, és bármelyik alkalmazás használata közben beszélhetsz</string>
     <string name="voice_assistant_off">válaszd ezt digitális asszisztensnek: %1$s. utána tartsd nyomva a bekapcsológombot, vagy húzd be az ujjad egy alsó sarokból, és bármelyik alkalmazás használata közben beszélhetsz</string>
     <string name="voice_assistant_texts">az android az asszisztensnek az sms-eidhez és a híváslistádhoz is hozzáférést ad. a widgetek viszont csak akkor használhatják őket, ha engedélyezed</string>
+    <string name="voice_no_tts">ezen a telefonon nincs szövegfelolvasó: a válaszokat nem olvassa fel semmi</string>
+    <string name="voice_cant_read_aloud">a választ nem sikerült felolvasni; van telepített hang a nyelvéhez?</string>
 </resources>

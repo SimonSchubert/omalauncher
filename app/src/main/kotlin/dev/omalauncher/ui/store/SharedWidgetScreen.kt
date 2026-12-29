@@ -1,5 +1,6 @@
 package dev.omalauncher.ui.store
 
+import androidx.compose.ui.platform.LocalResources
 import dev.omalauncher.ui.LocalPanelScrollEnd
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -71,7 +72,7 @@ fun SharedWidgetScreen(
         }
         val shared = result.getOrNull()
         if (shared == null) {
-            val why = (result.exceptionOrNull() as? ShareError)?.message ?: stringResource(R.string.store_shared_unreadable)
+            val why = (result.exceptionOrNull() as? ShareError)?.text(LocalResources.current) ?: stringResource(R.string.store_shared_unreadable)
             BasicText(stringResource(R.string.store_shared_not_widget, why), style = Mono.copy(color = Palette.red, fontSize = TextSize.Body))
             return@OverlayPanel
         }
