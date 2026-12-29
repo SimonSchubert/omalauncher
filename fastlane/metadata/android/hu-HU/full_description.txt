@@ -8,7 +8,7 @@ KEZDŐKÉPERNYŐ ÉS WIDGETEK
 • Beépített widgetek a dátumhoz, az időjáráshoz és a rendszeredhez
 • Teljes képernyős widgetek: egy egész oldal egyetlen rajzként, például mangaoldal, terminál vagy Bauhaus-plakát
 • Áruház kisebb és teljes képernyős widgetekkel, kis alkalmazásokkal és játékokkal, amelyek egy kis, nyílt nyelven készültek, és te is szerkesztheted őket
-• Alkalmazásfiók, amely az összes androidos alkalmazásodban keres
+• Alkalmazásfiók keresővel az összes androidos alkalmazásodhoz
 
 ARCH LINUX (OPCIONÁLIS)
 A launcher enélkül is működik. Ha szeretnéd, az Omalauncher letölti az Arch Linux ARM-et, és a proot segítségével, root nélkül futtatja.
@@ -32,6 +32,6 @@ NYELVEK
 English, Bahasa Indonesia, Español, Português, Deutsch, 简体中文, 繁體中文, Русский, 日本語, Українська, Français, Türkçe, Italiano, Tiếng Việt, العربية, فارسی, 한국어, Čeština, Magyar, Nederlands, Polski, Română, Svenska, Ελληνικά, Dansk, Suomi, Norsk, Slovenčina, Català, Hrvatski, Български, Slovenščina és ไทย.
 
 ADATVÉDELEM
-Nincs fiók, nincs reklám, nincs követés. Az Omalauncher csak azért csatlakozik az internethez, hogy témákat, widgeteket, időjárást és, ha úgy döntesz, Linuxot és csomagjait töltse le.
+Nincs fiók, nincs reklám, nincs követés. Az Omalauncher csak azért csatlakozik az internethez, hogy témákat, widgeteket, időjárási adatokat és, ha úgy döntesz, Linuxot és csomagokat töltsön le.
 
 Az Omalauncher független projekt, nem áll kapcsolatban sem az Omarchyval, sem az Arch Linuxszal.

@@ -39,7 +39,7 @@
     <string name="voice_step_write">skriver %1$s</string>
     <string name="voice_step_edit">redigerer %1$s</string>
     <string name="voice_step_delete">sletter %1$s</string>
-    <string name="voice_step_search">søger %1$s</string>
+    <string name="voice_step_search">søger efter %1$s</string>
     <string name="voice_step_web">søger på nettet: %1$s</string>
     <string name="voice_step_subtask">delopgave: %1$s</string>
     <string name="voice_step_plan">planlægger</string>
@@ -130,11 +130,11 @@
     <string name="voice_screen">skærm</string>
     <string name="voice_screen_on">agenten kan se og bruge skærmen</string>
     <string name="voice_screen_off">agenten kan ikke se skærmen</string>
-    <string name="voice_screen_why">android lader kun en agent se skærmen gennem en hjælpefunktionstjeneste. slå omalaunchers til på listen, der åbner: så læser agenten skærmen, og trykker og skriver kun i apps, du tillader. den samme tjeneste låser skærmen ved dobbelttryk</string>
+    <string name="voice_screen_why">i android kan en agent kun se skærmen gennem en hjælpefunktionstjeneste. slå omalaunchers tjeneste til på listen, der åbner: så læser agenten skærmen og trykker og skriver kun i apps, du tillader. den samme tjeneste låser skærmen ved dobbelttryk</string>
     <string name="voice_message_waits">din besked går til %1$s, når det her er færdigt</string>
     <string name="voice_assistant">telefonens assistent</string>
-    <string name="voice_assistant_on">hold afbryderknappen nede, eller stryg ind fra et af de nederste hjørner for at tale oven på enhver app</string>
-    <string name="voice_assistant_off">vælg %1$s som digital assistentapp. hold så afbryderknappen nede, eller stryg ind fra et af de nederste hjørner for at tale oven på enhver app</string>
+    <string name="voice_assistant_on">hold afbryderknappen nede, eller stryg ind fra et af de nederste hjørner for at tale, uanset hvilken app der er åben</string>
+    <string name="voice_assistant_off">vælg %1$s som digital assistentapp. hold så afbryderknappen nede, eller stryg ind fra et af de nederste hjørner for at tale, uanset hvilken app der er åben</string>
     <string name="voice_assistant_texts">android giver også sin assistent dine sms\'er og din opkaldshistorik. widgets kan stadig ikke bruge dem, før du tillader det</string>
     <string name="voice_no_tts">telefonen har ikke tekst til tale: svarene læses ikke højt</string>
     <string name="voice_cant_read_aloud">svaret kunne ikke læses højt; er der installeret en stemme til sproget?</string>

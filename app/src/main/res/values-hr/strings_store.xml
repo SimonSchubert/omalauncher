@@ -53,7 +53,7 @@
     <string name="store_badge_new">novo</string>
     <string name="store_needs_newer_detail">potreban je noviji pokretač (owl %1$d); ažurirajte pokretač da biste ovo instalirali</string>
     <string name="store_ai_rating">AI ocjena</string>
-    <string name="store_ai_rating_how">Ovo nisu recenzije ljudi. Svakom AI modelu u nastavku ovo je mnogo puta prikazano usporedno s drugim sadržajem iz trgovine, uz pitanje što izgleda dotjeranije i što biste radije nastavili koristiti. Ti odabiri rangiraju cijelu trgovinu, a zvjezdice su prosjek njihovih ocjena.</string>
+    <string name="store_ai_rating_how">Ovo nisu recenzije ljudi. Svakom AI modelu u nastavku ovo je mnogo puta prikazano usporedno s drugim sadržajem iz trgovine, uz pitanje što izgleda dotjeranije i što bi radije nastavio koristiti. Ti odabiri rangiraju cijelu trgovinu, a zvjezdice su prosjek njihovih ocjena.</string>
     <string name="store_ai_rating_close">zatvori</string>
     <string name="store_ai_rating_by">rangirali</string>
     <string name="store_rating_claude">Claude</string>
@@ -146,7 +146,7 @@
     <string name="store_share_chooser">Podijeli %1$s</string>
     <string name="store_in_store">u trgovini</string>
     <string name="store_issue_info">Issue na github.com/%1$s; nakon pregleda svatko ga može instalirati.</string>
-    <string name="store_pr_info">Ili pull request vašeg agenta, koji može dodati i pregled:</string>
+    <string name="store_pr_info">Ili pull request vašeg agenta, koji može dodati i sliku za trgovinu:</string>
     <string name="store_create_pr">izradi pull request uz agenta</string>
     <string name="store_open_issue">otvori issue na GitHubu</string>
     <string name="store_no_browser">nema preglednika koji bi otvorio %1$s</string>
@@ -207,7 +207,7 @@
     <string name="store_install_both">instaliraj oboje</string>
     <string name="store_install_all">instaliraj sve (%1$d)</string>
     <string name="store_panel_will_open">otvara se: %1$s</string>
-    <string name="store_wallpaper_needs_android_13">ovdje se možda prikaže kao jednobojna površina: pozadine crtane shaderom trebaju Android 13</string>
+    <string name="store_wallpaper_needs_android_13">ovdje će se možda prikazati kao jednobojna površina: pozadine crtane shaderom trebaju Android 13</string>
     <string name="store_chip_themes">teme</string>
     <string name="store_shared_not_link">nije poveznica na widget</string>
     <string name="store_shared_damaged">poveznica je oštećena</string>

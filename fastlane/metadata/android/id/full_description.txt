@@ -3,7 +3,7 @@ Omalauncher adalah layar utama yang ramah keyboard, membawa tampilan Omarchy ke 
 TEMA
 Pilih dari 23 tema Omarchy: Tokyo Night, Catppuccin, Gruvbox, Nord, Rose Pine, Kanagawa, Everforest, dan lainnya. Setiap tema mewarnai seluruh launcher dan punya wallpaper sendiri, yang juga bisa kamu pakai sebagai wallpaper animasi.
 
-LAYAR UTAMA, WIDGET DAN FACE
+LAYAR UTAMA, WIDGET, DAN FACE
 • Halaman berisi widget dan aplikasi yang disematkan di dalam grid
 • Widget bawaan untuk tanggal, cuaca, dan sistemmu
 • Face: satu halaman penuh yang digambar sebagai satu kesatuan, seperti halaman manga, terminal, atau poster Bauhaus

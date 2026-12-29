@@ -40,7 +40,7 @@
     <string name="linux_job_building">正在建置</string>
     <string name="linux_job_updating">正在更新</string>
     <string name="linux_job_waiting">正在等待</string>
-    <string name="linux_job_checking">正在檢測</string>
+    <string name="linux_job_checking">正在檢查</string>
     <string name="linux_job_working">%1$s…</string>
 
     <string name="linux_updates_unreachable">無法連線到鏡像站</string>
@@ -99,7 +99,7 @@
     <string name="linux_title">linux</string>
     <string name="linux_removing">正在移除 linux…</string>
     <string name="linux_offer_title">arch linux（選用）</string>
-    <string name="linux_offer_body">Linux 應用程式、終端機小工具、程式開發代理、pacman 和檔案。下載約 1 GB，佔用 3 GB 空間；在背景安裝。</string>
+    <string name="linux_offer_body">Linux 應用程式、終端機小工具、程式開發代理、pacman 和「檔案」。下載約 1 GB，佔用 3 GB 空間；在背景安裝。</string>
     <string name="linux_install">安裝 linux</string>
     <plurals name="linux_install_with_agents">
         <item quantity="other">安裝 linux 和 %d 個 AI 代理</item>

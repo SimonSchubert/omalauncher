@@ -7,7 +7,7 @@ STARTSKJERM, WIDGETER OG FACES
 • Sider med widgeter og festede apper i et rutenett
 • Innebygde widgeter for datoen, været og systemet ditt
 • Faces: en hel side tegnet i ett stykke, som en mangaside, en terminal eller en Bauhaus-plakat
-• En butikk med widgeter, faces, små apper og spill, skrevet i et lite åpent språk du kan redigere selv
+• En butikk med widgeter, faces, små apper og spill, skrevet i et lite, åpent språk, så du kan redigere dem selv
 • En appskuff med søk i alle Android-appene dine
 
 ARCH LINUX (VALGFRITT)
@@ -23,7 +23,7 @@ KODEAGENTER
 Når Linux er installert, sender ledetekstlinjen nederst på startskjermen en ledetekst til en kodeagent som Claude Code, Codex, Copilot, Grok eller opencode, som åpnes i en terminal. En agent kan også lage en widget til deg.
 
 STEMME
-Trykk på stemmeknappen og snakk med kodeagenten din. Den svarer høyt, viser hva den gjør, og spør før den kjører en kommando eller endrer en fil. Vil du heller skrive? Bytt til å skrive, og les svarene. Talen gjenkjennes av Android eller, hvis du laster den ned, av en modell på telefonen, så bare teksten når Linux.
+Trykk på stemmeknappen og snakk med kodeagenten din. Den svarer høyt, viser hva den gjør, og spør før den kjører en kommando eller endrer en fil. Vil du heller skrive? Bytt til å skrive, og les svarene. Talen gjenkjennes av Android eller, hvis du laster den ned, av en modell på telefonen, så bare teksten sendes til Linux.
 
 HURTIGTASTER
 Med et fysisk tastatur: Super+T åpner en terminal, Super+D appskuffen, Super+1 til 9 bytter side, og Super+W lukker et vindu.

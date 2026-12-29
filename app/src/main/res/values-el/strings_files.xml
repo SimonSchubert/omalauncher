@@ -45,7 +45,7 @@
     <string name="files_share">κοινοποίηση</string>
     <string name="files_move_here">μετακίνηση εδώ</string>
     <string name="files_paste_here">επικόλληση εδώ</string>
-    <string name="editor_title">Επεξεργασία</string>
+    <string name="editor_title">Πρόγραμμα επεξεργασίας</string>
     <string name="editor_cant_read">το %1$s δεν διαβάζεται: %2$s</string>
     <string name="editor_cant_save">το %1$s δεν αποθηκεύεται: %2$s</string>
     <string name="editor_not_found">δεν βρέθηκε</string>

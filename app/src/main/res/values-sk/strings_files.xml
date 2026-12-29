@@ -22,7 +22,7 @@
     <string name="files_show_hidden">zobraziť skryté súbory</string>
     <string name="files_open_terminal">otvoriť terminál tu</string>
     <string name="files_empty_folder">prázdny priečinok</string>
-    <string name="files_no_matches">nič sa nezhoduje</string>
+    <string name="files_no_matches">nič sa nenašlo</string>
     <string name="files_create">vytvoriť</string>
     <string name="files_rename">premenovať</string>
     <string name="files_delete_one">vymazať %1$s?</string>

@@ -60,7 +60,7 @@
     <string name="permissions_kept_calls_uses">whatsapp, messenger, a bez dostępu do historii połączeń także zwykłe rozmowy, z ich powiadomień · tylko na telefonie · wyłączenie je usuwa</string>
     <string name="permissions_bluetooth">bluetooth</string>
     <string name="permissions_bluetooth_uses">baterie i ustawienia twoich AirPods · widżety AirPods · agenci przez omalauncher airpods</string>
-    <string name="permissions_notifications_uses">linux, gdy działa, widżety, które cię powiadamiają</string>
+    <string name="permissions_notifications_uses">linux, gdy działa, i widżety, które cię powiadamiają</string>
     <string name="permissions_notification_access">dostęp do powiadomień</string>
     <string name="permissions_notification_access_uses">kropki powiadomień, odtwarzane multimedia i tryb nie przeszkadzać dla widżetów</string>
 

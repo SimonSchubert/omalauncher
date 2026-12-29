@@ -118,7 +118,7 @@
         <item quantity="other">%1$d aplikacija</item>
     </plurals>
     <string name="pages_empty">prazna</string>
-    <string name="pages_doesnt_compile">ne može se prevesti</string>
+    <string name="pages_doesnt_compile">ima pogreške</string>
     <string name="pages_face">cijeli zaslon</string>
     <string name="pages_home">početna</string>
     <string name="pages_edit">uredi</string>
@@ -148,7 +148,7 @@
     <string name="style_app_animation">animacija otvaranja aplikacije</string>
     <string name="gestures_share">podijeli</string>
     <string name="gestures_app_drawer">ladica aplikacija</string>
-    <string name="style_terminal_splash">početna animacija</string>
+    <string name="style_terminal_splash">animacija pokretanja</string>
     <string name="style_page_turn">listanje stranica</string>
     <string name="style_page_turn_flat">ravno</string>
     <string name="style_page_turn_curl">savijeno</string>

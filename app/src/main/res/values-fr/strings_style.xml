@@ -52,8 +52,8 @@
     <string name="style_preview">aperçu</string>
     <string name="style_preview_app">appli</string>
     <string name="style_reset">réinitialiser</string>
-    <string name="style_differ_step">valeurs différentes dans style.toml ; un changement ici leur donne à tous la même</string>
-    <string name="style_differ">différents</string>
+    <string name="style_differ_step">valeurs différentes dans style.toml ; un changement ici les rend toutes identiques</string>
+    <string name="style_differ">valeurs différentes</string>
     <string name="style_custom">personnalisé : %1$s, depuis style.toml</string>
     <string name="style_more_settings">d’autres réglages, comme les couleurs de bordure et de barre : %1$s</string>
 

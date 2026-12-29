@@ -59,7 +59,7 @@
     <string name="voice_say_failed">抱歉，没成功。</string>
     <string name="voice_the_agent">智能体</string>
     <string name="voice_note_allow_all">允许 %1$s 请求的一切</string>
-    <string name="voice_note_ask_again">每次操作前重新询问</string>
+    <string name="voice_note_ask_again">恢复为每次操作前先询问</string>
     <string name="voice_note_task_stopped">上一个任务被中断了；说“继续”即可接着做</string>
     <string name="voice_note_cant_continue">无法继续上一次对话；这是一个新对话</string>
     <string name="voice_cant_start">无法启动 %1$s：%2$s</string>

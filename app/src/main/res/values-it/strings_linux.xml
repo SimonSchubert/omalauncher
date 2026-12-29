@@ -82,7 +82,7 @@
     <string name="linux_welcome_theme_failed">il tema non è stato scaricato</string>
     <string name="linux_welcome_wallpaper">scarica il suo sfondo</string>
     <string name="linux_welcome_skip">continua senza sfondi</string>
-    <string name="linux_welcome_skip_hint">I colori del tema vengono applicati comunque. Il launcher riprova più tardi, oppure scaricali in impostazioni › stile.</string>
+    <string name="linux_welcome_skip_hint">I colori del tema vengono applicati comunque. Il launcher riprova più tardi, oppure scarica gli sfondi in impostazioni › stile.</string>
 
     <string name="linux_agents_label">agenti di programmazione</string>
     <string name="linux_agents_hint">Scegli quelli da installare con Linux. Puoi aggiungerli o rimuoverli più tardi nelle impostazioni.</string>
@@ -126,7 +126,7 @@
     <string name="linux_gpu_turn_off">disattiva</string>
     <string name="linux_gpu_turn_on">attiva</string>
     <string name="linux_cpu_pinning_title">chiamate di sistema veloci</string>
-    <string name="linux_cpu_pinning_on">attive · tiene Linux su un core veloce della CPU · per i programmi avviati da ora in poi</string>
+    <string name="linux_cpu_pinning_on">attive · tengono Linux su un core veloce della CPU · per i programmi avviati da ora in poi</string>
     <string name="linux_cpu_pinning_off">disattivate · per i programmi avviati da ora in poi</string>
     <string name="linux_session_title">sessione</string>
     <string name="linux_session_running">in esecuzione · app Linux, terminali e agenti funzionano</string>
@@ -224,12 +224,12 @@
         <item quantity="other">%1$d sincronizzati</item>
     </plurals>
     <string name="link_show_code">mostra un codice</string>
-    <string name="link_code_making">creo il codice…</string>
+    <string name="link_code_making">creazione del codice…</string>
     <string name="link_code_scan">scansionalo con la fotocamera dell’altro dispositivo; la richiesta compare lì. collega solo se mostra:</string>
     <string name="link_code_waiting">in attesa del dispositivo…</string>
     <string name="link_code_done">%1$s collegato.</string>
     <string name="link_code_failed">nessun dispositivo collegato. riprova: entrambi devono avere linux e la stessa rete.</string>
-    <string name="link_device_asking">chiedo cosa si sincronizza…</string>
+    <string name="link_device_asking">verifica della sincronizzazione…</string>
     <string name="link_pause">pausa</string>
     <string name="link_resume">riprendi</string>
     <string name="link_paused">in pausa. finché non riprendi, questo dispositivo non è raggiungibile dagli altri e non ne segue nessuno.</string>

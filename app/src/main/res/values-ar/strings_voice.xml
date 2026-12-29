@@ -14,7 +14,7 @@
     <!-- A toggle: every question the agent asks is answered yes. -->
     <string name="voice_allow_all">السماح بالكل</string>
     <!-- Starts a new conversation; the last one can be resumed. -->
-    <string name="voice_new">جديدة</string>
+    <string name="voice_new">محادثة جديدة</string>
     <!-- Brings back the last conversation. -->
     <string name="voice_resume">استئناف</string>
     <string name="voice_no_speech">يحتاج «الصوت» إلى خدمة للتعرف على الكلام، ولا توجد واحدة على هذا الهاتف. ثبّت خدمة مثل Speech Recognition &amp; Synthesis من Google، واخترها في إعدادات الإدخال الصوتي في Android. أو اكتب بدلا من ذلك.</string>
@@ -126,7 +126,7 @@
     <string name="voice_parakeet_delete">حذف Parakeet · ⁨%1$s⁩</string>
     <string name="voice_parakeet_failed">توقف التنزيل: ⁨%1$s⁩</string>
     <string name="voice_parakeet_space">المساحة لا تكفي: يلزم ⁨%1$s⁩ إضافية</string>
-    <string name="voice_parakeet_damaged">تلف التنزيل؛ أعد المحاولة</string>
+    <string name="voice_parakeet_damaged">التنزيل تالف؛ أعد المحاولة</string>
     <!-- %1$s is a language name, like Japanese. -->
     <string name="voice_parakeet_language">لا يعرف Parakeet اللغة ⁨%1$s⁩: يُستخدم التعرف المدمج في الهاتف بدلا منه.</string>
     <!-- Reading aloud in the voice settings: the phone's text-to-speech, or Supertonic, downloaded on request. -->

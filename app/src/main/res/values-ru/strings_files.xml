@@ -93,7 +93,7 @@
     <string name="editor_reload">загрузить снова</string>
     <string name="files_exists">%1$s уже существует</string>
     <string name="files_invalid_name">недопустимое имя</string>
-    <string name="files_into_itself">нельзя поместить папку в неё саму</string>
+    <string name="files_into_itself">нельзя поместить папку в саму себя</string>
     <string name="files_phone_folder_itself">сама папка телефона добавляется и удаляется в настройках (разрешения)</string>
     <string name="files_phone_folder_needed">добавьте папки телефона в настройках (разрешения); файлы кладутся в них</string>
     <string name="files_cant_create">не удаётся создать %1$s</string>

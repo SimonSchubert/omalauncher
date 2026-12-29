@@ -22,7 +22,7 @@
         <item quantity="other">%d filer</item>
     </plurals>
     <string name="linux_log_retrying">%1$s; prøver igen (%2$d af %3$d)</string>
-    <string name="linux_log_step_failed">%1$s mislykkedes: %2$s; prøv igen i indstillinger</string>
+    <string name="linux_log_step_failed">Trinnet \"%1$s\" mislykkedes: %2$s; prøv igen i indstillinger</string>
     <string name="linux_log_agent_failed">%1$s blev ikke installeret; prøv igen i indstillinger › kodeagenter</string>
     <string name="linux_error_no_space">ikke nok plads: Linux kræver %1$s ledig, og telefonen har %2$s; frigør noget plads, og prøv igen</string>
     <string name="linux_error_out_of_space">telefonen løb tør for plads; Linux kræver cirka %1$s ledig; frigør noget plads, og prøv igen</string>
@@ -69,12 +69,12 @@
     <string name="linux_welcome_start">start</string>
     <string name="linux_welcome_start_linux">start og installer linux</string>
     <string name="linux_welcome_start_hint">Downloader temaets baggrund nu og Omarchys andre temaer (cirka 70 MB) i baggrunden.</string>
-    <string name="linux_welcome_start_linux_hint">Linux downloader cirka 1 GB, så wi-fi er bedst, og fylder 3 GB. Det installeres i baggrunden på 10 til 20 minutter; startskærmen er klar med det samme.</string>
+    <string name="linux_welcome_start_linux_hint">Linux downloader cirka 1 GB, så Wi-Fi er bedst, og fylder 3 GB. Det installeres i baggrunden på 10 til 20 minutter; startskærmen er klar med det samme.</string>
     <string name="linux_welcome_getting">henter %1$s</string>
     <string name="linux_welcome_theme_failed">temaet blev ikke downloadet</string>
     <string name="linux_welcome_wallpaper">download temaets baggrund</string>
     <string name="linux_welcome_skip">fortsæt uden baggrunde</string>
-    <string name="linux_welcome_skip_hint">Temaets farver bruges alligevel. Launcheren prøver igen senere, eller du kan downloade dem i indstillinger › stil.</string>
+    <string name="linux_welcome_skip_hint">Temaets farver bruges alligevel. Launcheren prøver igen senere, eller du kan downloade baggrundene i indstillinger › stil.</string>
     <string name="linux_agents_label">kodeagenter</string>
     <string name="linux_agents_hint">Vælg dem, der skal installeres sammen med Linux. Du kan tilføje eller fjerne dem senere i indstillingerne.</string>
     <string name="linux_theme_label">tema</string>
@@ -212,7 +212,7 @@
     <string name="link_device_asking">spørger enheden, hvad der synkroniseres…</string>
     <string name="link_pause">pause</string>
     <string name="link_resume">genoptag</string>
-    <string name="link_paused">på pause. ingen enhed når denne, og den følger ingen, før du genoptager.</string>
+    <string name="link_paused">på pause. ingen enhed kan nå denne, og den følger ingen, før du genoptager.</string>
     <string name="link_activity">aktivitet</string>
     <string name="link_activity_none">intet endnu</string>
     <string name="linux_app_removes_package">Fjerner pakken %1$s og det, som kun den havde brug for.</string>

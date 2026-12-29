@@ -118,7 +118,7 @@
     <string name="linux_remove_body">Будут удалены Linux-приложения, ИИ-агенты, пакеты и всё в /root, например Downloads. Темы, обои, виджеты и главный экран останутся.</string>
     <string name="linux_remove_confirm">удалить</string>
     <string name="linux_cancel">отмена</string>
-    <string name="linux_gpu_title">ускорение gpu</string>
+    <string name="linux_gpu_title">gpu-ускорение</string>
     <string name="linux_gpu_on">вкл · %1$s · для приложений, открытых после включения</string>
     <string name="linux_gpu_off_failed">выкл: GPU не прошёл проверку после обновления системы</string>
     <string name="linux_gpu_waiting">вкл · ждёт проверки</string>
@@ -152,7 +152,7 @@
     <string name="share_in_saving">сохранение в linux…</string>
     <string name="share_in_saved">сохранено в ~/Downloads</string>
     <string name="share_in_failed">не удалось сохранить в linux</string>
-    <string name="share_in_no_linux">linux ещё не настроен</string>
+    <string name="share_in_no_linux">linux ещё не установлен</string>
 
     <string name="packages_title">пакеты</string>
     <string name="packages_search">поиск пакетов</string>

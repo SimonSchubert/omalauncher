@@ -31,10 +31,10 @@
     <string name="style_cover_screen">внешний экран</string>
     <string name="style_cover_upright">вертикально</string>
     <string name="style_cover_turned">горизонтально</string>
-    <string name="style_unfolded">основной экран</string>
+    <string name="style_unfolded">внутренний экран</string>
     <string name="style_unfolded_own">свой главный экран</string>
     <string name="style_unfolded_pages">страницы</string>
-    <string name="style_unfolded_columns">столбцы основного экрана</string>
+    <string name="style_unfolded_columns">столбцы внутреннего экрана</string>
     <string name="style_corners">углы</string>
     <string name="style_gaps_in">промежутки</string>
     <string name="style_gaps_out">отступы по краям</string>
@@ -86,7 +86,7 @@
     <string name="style_remove">удалить</string>
     <string name="style_remove_theme_title">удалить %1$s?</string>
     <string name="style_remove_theme_builtin">Ваши изменения в ней пропадут, версия Omarchy останется.</string>
-    <string name="style_remove_deleted">Она будет удалена с телефона и из Linux.</string>
+    <string name="style_remove_deleted">Будет удалено с телефона и из Linux.</string>
     <string name="style_themes_downloading">Остальные темы Omarchy скачиваются с github.com/omacom/omarchy (~70 МБ).</string>
     <string name="style_themes_not_installed">Темы Omarchy ещё не установлены. Они скачиваются с github.com/omacom/omarchy (~70 МБ).</string>
     <string name="style_downloading">загрузка… %1$d МБ</string>
@@ -140,7 +140,7 @@
     <string name="gestures_lock">заблокировать экран</string>
     <string name="gestures_nothing">ничего</string>
     <string name="gestures_has_errors">%1$s (с ошибками)</string>
-    <string name="gestures_missing">%1$s (нет файла)</string>
+    <string name="gestures_missing">%1$s (не найдено)</string>
     <string name="gestures_edit">изменить</string>
     <string name="gestures_lock_on">блокировка экрана включена</string>
     <string name="gestures_lock_off">блокировка экрана выключена</string>

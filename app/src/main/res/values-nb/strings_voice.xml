@@ -39,7 +39,7 @@
     <string name="voice_step_write">skriver %1$s</string>
     <string name="voice_step_edit">redigerer %1$s</string>
     <string name="voice_step_delete">sletter %1$s</string>
-    <string name="voice_step_search">søker %1$s</string>
+    <string name="voice_step_search">søker etter %1$s</string>
     <string name="voice_step_web">søker på nettet: %1$s</string>
     <string name="voice_step_subtask">deloppgave: %1$s</string>
     <string name="voice_step_plan">planlegger</string>
@@ -133,8 +133,8 @@
     <string name="voice_screen_why">android lar en agent se skjermen bare gjennom en tilgjengelighetstjeneste. slå på den til omalauncher i listen som åpnes: da leser agenten skjermen, og trykker og skriver bare i apper du tillater. den samme tjenesten låser skjermen ved dobbelttrykk</string>
     <string name="voice_message_waits">meldingen din går til %1$s når dette er ferdig</string>
     <string name="voice_assistant">assistenten på telefonen</string>
-    <string name="voice_assistant_on">hold inne av/på-knappen, eller sveip inn fra et av de nederste hjørnene for å snakke over alle apper</string>
-    <string name="voice_assistant_off">velg %1$s som digital assistentapp. hold deretter inne av/på-knappen, eller sveip inn fra et av de nederste hjørnene for å snakke over alle apper</string>
+    <string name="voice_assistant_on">hold inne av/på-knappen eller sveip inn fra et av de nederste hjørnene for å snakke uansett hvilken app som er åpen</string>
+    <string name="voice_assistant_off">velg %1$s som digital assistentapp. hold deretter inne av/på-knappen eller sveip inn fra et av de nederste hjørnene for å snakke uansett hvilken app som er åpen</string>
     <string name="voice_assistant_texts">android gir også assistenten sin sms-ene og anropsloggen din. widgeter kan fortsatt ikke bruke dem før du tillater det</string>
     <string name="voice_no_tts">telefonen har ikke tekst-til-tale: svarene leses ikke høyt</string>
     <string name="voice_cant_read_aloud">svaret kunne ikke leses høyt; er det installert en stemme for språket?</string>

@@ -73,7 +73,7 @@
     <string name="style_strip_restore_title">връщане на стандартната лента?</string>
     <string name="style_strip_restore_message">Вашият strip.owl ще бъде заменен с този, който идва с лаунчера.</string>
     <string name="style_replace">замяна</string>
-    <string name="style_browse">преглед</string>
+    <string name="style_browse">разглеждане</string>
     <string name="style_install">инсталиране</string>
     <string name="style_install_theme">инсталиране на тема</string>
     <string name="style_install_hint">Хранилището на темата в GitHub. Замества инсталирана тема със същото име.</string>

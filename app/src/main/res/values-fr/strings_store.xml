@@ -60,7 +60,7 @@
 
     <string name="store_needs_newer_detail">nécessite un launcher plus récent (owl %1$d) ; mets à jour le launcher pour l’installer</string>
     <string name="store_ai_rating">note IA</string>
-    <string name="store_ai_rating_how">Ces notes ne viennent pas d’utilisateurs. Chaque modèle d’IA ci-dessous a comparé cet élément à d’autres de la boutique, côte à côte et de nombreuses fois, en disant à chaque fois lequel semble le plus soigné et lequel tu préférerais garder. Ces choix classent toute la boutique, et les étoiles sont la moyenne de leurs notes.</string>
+    <string name="store_ai_rating_how">Ces notes ne viennent pas d’utilisateurs. Chaque modèle d’IA ci-dessous a comparé cet élément à d’autres de la boutique, côte à côte et de nombreuses fois, en disant à chaque fois lequel semble le plus soigné et lequel il préférerait garder. Ces choix classent toute la boutique, et les étoiles sont la moyenne de leurs notes.</string>
     <string name="store_ai_rating_close">fermer</string>
     <string name="store_ai_rating_by">classé par</string>
     <string name="store_rating_claude">Claude</string>
@@ -225,9 +225,9 @@
     <string name="store_wallpaper_needs_android_13">peut n’afficher ici qu’une couleur unie : les fonds d’écran dessinés avec un shader nécessitent Android 13</string>
     <string name="store_chip_themes">thèmes</string>
     <string name="store_shared_not_link">ce n’est pas un lien de widget</string>
-    <string name="store_shared_damaged">le lien est abîmé</string>
+    <string name="store_shared_damaged">le lien est endommagé</string>
     <string name="store_shared_cut_short">le lien est coupé</string>
-    <string name="store_shared_too_big">le widget dépasse %1$d KB</string>
+    <string name="store_shared_too_big">le widget dépasse %1$d Ko</string>
     <string name="store_shared_not_text">le widget n’est pas du texte</string>
     <string name="store_share_host_status">%1$s a répondu %2$d</string>
     <string name="store_share_host_unexpected">%1$s a envoyé quelque chose d’inattendu</string>

@@ -74,7 +74,7 @@
     <string name="linux_welcome_theme_failed">het thema is niet gedownload</string>
     <string name="linux_welcome_wallpaper">de achtergrond downloaden</string>
     <string name="linux_welcome_skip">doorgaan zonder achtergronden</string>
-    <string name="linux_welcome_skip_hint">De kleuren van het thema worden toch toegepast. De launcher probeert het later opnieuw, of download ze in instellingen › stijl.</string>
+    <string name="linux_welcome_skip_hint">De kleuren van het thema worden toch toegepast. De launcher probeert het later opnieuw, of download de achtergronden in instellingen › stijl.</string>
     <string name="linux_agents_label">codeeragents</string>
     <string name="linux_agents_hint">Kies er een of meer om samen met Linux te installeren. Je kunt ze later toevoegen of verwijderen in de instellingen.</string>
     <string name="linux_theme_label">thema</string>
@@ -185,7 +185,7 @@
     <string name="link_computers_title">verbonden apparaten</string>
     <string name="link_computers_none">geen · verbind er een vanuit omarchy</string>
     <string name="link_computers_listening">bereikbaar op het netwerk · poort %1$d</string>
-    <string name="link_computers_waiting">nog niet bereikbaar · linux start het</string>
+    <string name="link_computers_waiting">nog niet bereikbaar · pas als linux draait</string>
     <string name="link_unlink">verbinding verbreken</string>
     <string name="link_computers_about">houd widgets, hun waarden, het thema en de achtergrond gelijk op je apparaten. een verbonden apparaat kan de widgets, het thema en de achtergrond van dit apparaat wijzigen zolang linux draait. verder kan het nergens bij.</string>
     <string name="link_computers_how">een apparaat verbinden</string>

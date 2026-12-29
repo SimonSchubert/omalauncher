@@ -41,7 +41,7 @@
     <string name="voice_step_write">zapisuje %1$s</string>
     <string name="voice_step_edit">upravuje %1$s</string>
     <string name="voice_step_delete">maže %1$s</string>
-    <string name="voice_step_search">prehľadáva %1$s</string>
+    <string name="voice_step_search">hľadá: %1$s</string>
     <string name="voice_step_web">hľadá na webe: %1$s</string>
     <string name="voice_step_subtask">čiastková úloha: %1$s</string>
     <string name="voice_step_plan">plánuje</string>
@@ -135,8 +135,8 @@
     <string name="voice_screen_why">android dovolí agentovi vidieť obrazovku iba cez službu dostupnosti. zapnite tú od omalaunchera v zozname, ktorý sa otvorí: agent potom číta obrazovku a klepe a píše iba v aplikáciách, ktoré povolíte. tá istá služba uzamyká obrazovku dvojitým klepnutím</string>
     <string name="voice_message_waits">vaša správa pre %1$s sa odošle, keď toto skončí</string>
     <string name="voice_assistant">asistent telefónu</string>
-    <string name="voice_assistant_on">podržte vypínač alebo potiahnite z dolného rohu a hovorte nad ľubovoľnou aplikáciou</string>
-    <string name="voice_assistant_off">vyberte %1$s ako digitálneho asistenta. potom podržte vypínač alebo potiahnite z dolného rohu a hovorte nad ľubovoľnou aplikáciou</string>
+    <string name="voice_assistant_on">podržte vypínač alebo potiahnite z dolného rohu a hovorte v ktorejkoľvek aplikácii</string>
+    <string name="voice_assistant_off">vyberte %1$s ako digitálneho asistenta. potom podržte vypínač alebo potiahnite z dolného rohu a hovorte v ktorejkoľvek aplikácii</string>
     <string name="voice_assistant_texts">android dá svojmu asistentovi aj prístup k vašim správam a histórii hovorov. widgety ich však môžu používať, až keď to povolíte</string>
     <string name="voice_no_tts">v tomto telefóne nie je prevod textu na reč: odpovede sa nečítajú nahlas</string>
     <string name="voice_cant_read_aloud">odpoveď sa nepodarilo prečítať nahlas; je nainštalovaný hlas pre jej jazyk?</string>

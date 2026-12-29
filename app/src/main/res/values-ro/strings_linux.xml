@@ -75,7 +75,7 @@
     <string name="linux_welcome_theme_failed">tema nu s-a descărcat</string>
     <string name="linux_welcome_wallpaper">descarcă imaginea ei de fundal</string>
     <string name="linux_welcome_skip">continuă fără imagini de fundal</string>
-    <string name="linux_welcome_skip_hint">Culorile temei se aplică oricum. Launcherul încearcă din nou mai târziu sau le poți descărca din setări › stil.</string>
+    <string name="linux_welcome_skip_hint">Culorile temei se aplică oricum. Launcherul încearcă din nou mai târziu sau poți descărca imaginile de fundal din setări › stil.</string>
     <string name="linux_agents_label">agenți de programare</string>
     <string name="linux_agents_hint">Alege agenții pe care vrei să-i instalezi odată cu Linux. Poți adăuga sau elimina agenți mai târziu din setări.</string>
     <string name="linux_theme_label">temă</string>
@@ -217,13 +217,13 @@
     <string name="link_device_asking">se verifică ce se sincronizează…</string>
     <string name="link_pause">întrerupe</string>
     <string name="link_resume">reia</string>
-    <string name="link_paused">întrerupt. dispozitivul acesta nu mai comunică cu niciun altul până nu reiei.</string>
+    <string name="link_paused">întrerupt. dispozitivul acesta nu mai comunică cu niciun altul până nu reiei conexiunea.</string>
     <string name="link_activity">activitate</string>
     <string name="link_activity_none">încă nimic</string>
     <string name="linux_app_removes_package">Elimină pachetul %1$s și tot ce îi trebuia doar lui.</string>
     <string name="linux_app_deletes_file">Șterge %1$s.</string>
     <string name="linux_app_uninstall_failed">nu s-a putut dezinstala %1$s</string>
-    <string name="licenses_use_digital_eye">imagine de fundal animată de daniil43ru</string>
+    <string name="licenses_use_digital_eye">imagine de fundal animată, creată de daniil43ru</string>
     <string name="licenses_use_jetbrains_mono">cifrele din imaginea de fundal digital eye</string>
     <string name="packages_missing">lipsesc (%1$d)</string>
     <string name="packages_missing_about">din import sau necesare widgeturilor tale.</string>

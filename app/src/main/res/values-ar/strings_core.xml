@@ -46,10 +46,10 @@
     <string name="permissions_folders_remove">إزالة</string>
     <string name="permissions_folders_cant_keep">لم يسمح android للمشغّل بالاحتفاظ بهذا المجلد</string>
     <string name="permissions_folders_no_picker">اختيار المجلدات غير متوفر على هذا الهاتف</string>
-    <string name="permissions_restricted_settings">انقر ⋮ › السماح بالإعدادات المحظورة، ثم حاول مجددا</string>
+    <string name="permissions_restricted_settings">انقر على ⋮ › السماح بالإعدادات المحظورة، ثم حاول مجددا</string>
     <!-- Settings › coding agents (ui/AgentsScreen.kt). -->
     <string name="agents_title">وكلاء البرمجة</string>
-    <string name="agents_intro">تُثبَّت بطريقة Omarchy، وأغلبها عبر mise. تسجيل الدخول يفتح في متصفحك؛ الصق المفاتيح من حافظة لوحة المفاتيح.</string>
+    <string name="agents_intro">تُثبَّت بطريقة Omarchy، وأغلبها عبر mise. تسجيل الدخول يفتح في متصفحك؛ الصق مفاتيح API من حافظة لوحة المفاتيح.</string>
     <string name="agents_open">فتح</string>
     <string name="agents_remove">حذف</string>
     <string name="activity_terminal">الطرفية</string>

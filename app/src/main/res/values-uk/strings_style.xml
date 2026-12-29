@@ -86,7 +86,7 @@
     <string name="style_remove">видалити</string>
     <string name="style_remove_theme_title">видалити %1$s?</string>
     <string name="style_remove_theme_builtin">Ваші зміни в ній зникнуть, версія Omarchy залишиться.</string>
-    <string name="style_remove_deleted">Її буде видалено з телефона і з Linux.</string>
+    <string name="style_remove_deleted">Буде видалено з телефона і з Linux.</string>
     <string name="style_themes_downloading">Інші теми Omarchy завантажуються з github.com/omacom/omarchy (~70 МБ).</string>
     <string name="style_themes_not_installed">Теми Omarchy ще не встановлено. Їх можна завантажити з github.com/omacom/omarchy (~70 МБ).</string>
     <string name="style_downloading">завантаження… %1$d МБ</string>
@@ -140,7 +140,7 @@
     <string name="gestures_lock">заблокувати екран</string>
     <string name="gestures_nothing">нічого</string>
     <string name="gestures_has_errors">%1$s (з помилками)</string>
-    <string name="gestures_missing">%1$s (немає файлу)</string>
+    <string name="gestures_missing">%1$s (не знайдено)</string>
     <string name="gestures_edit">змінити</string>
     <string name="gestures_lock_on">блокування екрана увімкнено</string>
     <string name="gestures_lock_off">блокування екрана вимкнено</string>

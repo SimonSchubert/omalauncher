@@ -56,7 +56,7 @@
     <string name="editor_find">查找</string>
     <string name="editor_no_wrap">不自动换行</string>
     <string name="editor_wrap">自动换行</string>
-    <string name="editor_show_in_files">在文件中显示</string>
+    <string name="editor_show_in_files">在“文件”中显示</string>
     <string name="editor_open_in_micro">在 micro 中打开</string>
     <string name="editor_save_confirm">保存 %1$s？</string>
     <string name="editor_save_confirm_message">你有尚未保存的更改。</string>

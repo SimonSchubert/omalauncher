@@ -46,7 +46,7 @@
     <string name="store_none_installed">ストアからインストールした%1$sはありません</string>
     <string name="store_no_match">「%1$s」に一致するものはありません</string>
 
-    <string name="store_update_available">アップデートあり</string>
+    <string name="store_update_available">更新あり</string>
     <string name="store_installed">✓ インストール済み</string>
     <string name="store_needs_newer">ランチャーの更新が必要</string>
     <string name="store_needs_linux">linux が必要</string>
@@ -169,7 +169,7 @@
     <string name="store_theme_sort">並べ替え</string>
     <string name="store_theme_sort_listed">掲載順</string>
     <string name="store_theme_sort_newest">新しい順</string>
-    <string name="store_theme_sort_rating">評価</string>
+    <string name="store_theme_sort_rating">評価順</string>
     <string name="store_theme_in_use">✓ 使用中</string>
     <string name="store_theme_light">ライト</string>
     <string name="store_theme_dark">ダーク</string>
@@ -179,7 +179,7 @@
     <string name="store_theme_use">使う</string>
     <string name="store_theme_github">GitHub</string>
     <string name="store_theme_install_message">提供元：%1$s。Linux に適用されるのは色と壁紙だけで、スクリプトやターミナルの設定は適用されません。</string>
-    <string name="store_theme_install_message_replaces">提供元：%1$s。Linux に適用されるのは色と壁紙だけで、スクリプトやターミナルの設定は適用されません。\n\n現在の %2$s は置き換えられます。</string>
+    <string name="store_theme_install_message_replaces">提供元：%1$s。Linux に適用されるのは色と壁紙だけで、スクリプトやターミナルの設定は適用されません。\n\n自分のテーマ「%2$s」は置き換えられます。</string>
     <string name="store_theme_install_message_over">提供元：%1$s。Linux に適用されるのは色と壁紙だけで、スクリプトやターミナルの設定は適用されません。\n\nOmarchy の %2$s の代わりに使われます。削除すると Omarchy 版に戻ります。</string>
     <string name="store_theme_installing">%1$s をインストール中… %2$d MB</string>
     <string name="store_theme_catalog_failed">themes.omarchy.org を読み込めませんでした：%1$s</string>

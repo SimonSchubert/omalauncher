@@ -108,7 +108,7 @@
     <string name="pages_remove_named">นำ %1$s ออกไหม</string>
     <string name="pages_remove_page">นำหน้านี้ออกไหม</string>
     <string name="pages_remove_face_message">ไฟล์จะย้ายไปที่ .removed/ ในโฟลเดอร์วิดเจ็ต</string>
-    <string name="pages_remove_tiles_message">%1$s วิดเจ็ตจะย้ายไปที่ .removed/ ในโฟลเดอร์วิดเจ็ต ส่วนแอปจะหายไปจากหน้าจอหลักแต่ยังติดตั้งอยู่</string>
+    <string name="pages_remove_tiles_message">%1$s · วิดเจ็ตจะย้ายไปที่ .removed/ ในโฟลเดอร์วิดเจ็ต ส่วนแอปจะหายไปจากหน้าจอหลักแต่ยังติดตั้งอยู่</string>
     <string name="pages_remove">นำออก</string>
     <plurals name="pages_apps">
         <item quantity="other">แอป %1$d รายการ</item>

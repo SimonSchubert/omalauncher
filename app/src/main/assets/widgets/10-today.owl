@@ -418,9 +418,9 @@ widget "today" {
       }, code, lower(trim(desc)))
       // The sixteen points as Italian forecasts abbreviate them: west is O (ovest).
       wind: dir => get({
-        "N": "vento n", "NNE": "vento nne", "NE": "vento ne", "ENE": "vento ene", "E": "vento e", "ESE": "vento ese",
-        "SE": "vento se", "SSE": "vento sse", "S": "vento s", "SSW": "vento sso", "SW": "vento so", "WSW": "vento oso",
-        "W": "vento o", "WNW": "vento ono", "NW": "vento no", "NNW": "vento nno"
+        "N": "vento N", "NNE": "vento NNE", "NE": "vento NE", "ENE": "vento ENE", "E": "vento E", "ESE": "vento ESE",
+        "SE": "vento SE", "SSE": "vento SSE", "S": "vento S", "SSW": "vento SSO", "SW": "vento SO", "WSW": "vento OSO",
+        "W": "vento O", "WNW": "vento ONO", "NW": "vento NO", "NNW": "vento NNO"
       }, dir, "vento ${lower(dir)}")
       uvLevel: uv => uv >= 8 ? "molto alto" : uv >= 6 ? "alto" : uv >= 3 ? "moderato" : "basso"
       phase: (phase, lit) => get({
@@ -431,7 +431,7 @@ widget "today" {
     }
     vi {
       title: "thời tiết"; loading: "thời tiết…"; offline: "thời tiết ngoại tuyến"; city: "thành phố · trống = tự động"; here: "dùng vị trí của tôi"; source: "nguồn"
-      feels: "cảm giác"; humidity: "độ ẩm"; rainToday: "mưa hôm nay"; uv: "chỉ số uv"; pressure: "áp suất"
+      feels: "cảm giác như"; humidity: "độ ẩm"; rainToday: "mưa hôm nay"; uv: "chỉ số uv"; pressure: "áp suất"
       visibility: "tầm nhìn"; next24: "24 giờ tới"; now: "bây giờ"; days: "3 ngày"; today: "hôm nay"
       sunrise: "bình minh"; sunset: "hoàng hôn"; moon: "mặt trăng"; kmh: "km/h"; yr: "mở yr.no ↗"
       monthYear: "MMMM, yyyy"
@@ -464,7 +464,7 @@ widget "today" {
       }, phase, lower(phase)) + " · sáng ${lit}%"
     }
     ar {
-      title: "الطقس"; loading: "الطقس…"; offline: "الطقس غير متصل"; city: "المدينة · فارغ = تلقائي"; here: "استخدام موقعي"; source: "المصدر"
+      title: "الطقس"; loading: "الطقس…"; offline: "الطقس غير متاح"; city: "المدينة · فارغ = تلقائي"; here: "استخدام موقعي"; source: "المصدر"
       feels: "المحسوسة"; humidity: "الرطوبة"; rainToday: "أمطار اليوم"; uv: "مؤشر uv"; pressure: "الضغط"
       visibility: "الرؤية"; next24: "الساعات الـ 24 القادمة"; now: "الآن"; days: "3 أيام"; today: "اليوم"
       sunrise: "الشروق"; sunset: "الغروب"; moon: "القمر"; kmh: "كم/س"; yr: "فتح yr.no ↗"
@@ -605,14 +605,14 @@ widget "today" {
         "113": "ท้องฟ้าแจ่มใส", "116": "มีเมฆบางส่วน", "119": "มีเมฆมาก", "122": "เมฆครึ้ม", "143": "หมอกบาง",
         "176": "ฝนตกบางแห่ง", "179": "หิมะตกบางแห่ง", "182": "ฝนปนหิมะบางแห่ง", "185": "ฝนละอองเยือกแข็งบางแห่ง",
         "200": "ฝนฟ้าคะนองบางแห่ง", "227": "หิมะปลิว", "230": "พายุหิมะ", "248": "หมอก", "260": "หมอกเยือกแข็ง",
-        "263": "ฝนละอองเบาบางบางแห่ง", "266": "ฝนละอองเบาบาง", "281": "ฝนละอองเยือกแข็ง", "284": "ฝนละอองเยือกแข็งหนัก",
+        "263": "ฝนละอองเล็กน้อยบางแห่ง", "266": "ฝนละอองเล็กน้อย", "281": "ฝนละอองเยือกแข็ง", "284": "ฝนละอองเยือกแข็งหนัก",
         "293": "ฝนเล็กน้อยบางแห่ง", "296": "ฝนเล็กน้อย", "299": "ฝนปานกลางเป็นช่วงๆ", "302": "ฝนปานกลาง",
         "305": "ฝนตกหนักเป็นช่วงๆ", "308": "ฝนตกหนัก", "311": "ฝนเยือกแข็งเล็กน้อย", "314": "ฝนเยือกแข็งหนัก",
         "317": "ฝนปนหิมะเล็กน้อย", "320": "ฝนปนหิมะหนัก", "323": "หิมะเล็กน้อยบางแห่ง", "326": "หิมะเล็กน้อย",
         "329": "หิมะปานกลางบางแห่ง", "332": "หิมะปานกลาง", "335": "หิมะตกหนักบางแห่ง", "338": "หิมะตกหนัก",
         "350": "เม็ดน้ำแข็ง", "353": "ฝนซู่เล็กน้อย", "356": "ฝนซู่หนัก", "359": "ฝนตกหนักมาก",
-        "362": "ฝนซู่ปนหิมะเล็กน้อย", "365": "ฝนซู่ปนหิมะหนัก", "368": "หิมะซู่เล็กน้อย",
-        "371": "หิมะซู่หนัก", "374": "เม็ดน้ำแข็งเล็กน้อย", "377": "เม็ดน้ำแข็งหนัก",
+        "362": "ฝนซู่ปนหิมะเล็กน้อย", "365": "ฝนซู่ปนหิมะหนัก", "368": "หิมะตกเล็กน้อยช่วงสั้นๆ",
+        "371": "หิมะตกหนักช่วงสั้นๆ", "374": "เม็ดน้ำแข็งเล็กน้อย", "377": "เม็ดน้ำแข็งหนัก",
         "386": "ฝนฟ้าคะนองเล็กน้อย", "389": "ฝนฟ้าคะนองหนัก", "392": "หิมะเล็กน้อยและฟ้าคะนอง",
         "395": "หิมะตกหนักและฟ้าคะนอง"
       }, code, lower(trim(desc)))
@@ -724,7 +724,7 @@ widget "today" {
       }, phase, lower(phase)) + " · luminată ${lit}%"
     }
     nl {
-      title: "weer"; loading: "weer…"; offline: "weer offline"; city: "stad · leeg = auto"; here: "mijn locatie gebruiken"; source: "bron"
+      title: "weer"; loading: "weer…"; offline: "weerbericht offline"; city: "stad · leeg = auto"; here: "mijn locatie gebruiken"; source: "bron"
       feels: "voelt als"; humidity: "luchtvochtigheid"; rainToday: "regen vandaag"; uv: "uv-index"; pressure: "luchtdruk"
       visibility: "zicht"; next24: "komende 24 uur"; now: "nu"; days: "3 dagen"; today: "vandaag"
       sunrise: "zonsopkomst"; sunset: "zonsondergang"; moon: "maan"; kmh: "km/u"; yr: "yr.no openen ↗"
@@ -820,7 +820,7 @@ widget "today" {
       }, phase, lower(phase)) + " · φωτισμός ${lit}%"
     }
     da {
-      title: "vejr"; loading: "vejr…"; offline: "vejr offline"; city: "by · tom = auto"; here: "brug min placering"; source: "kilde"
+      title: "vejr"; loading: "vejr…"; offline: "vejr offline"; city: "by · tom = auto"; here: "brug min lokation"; source: "kilde"
       feels: "føles som"; humidity: "luftfugtighed"; rainToday: "regn i dag"; uv: "uv-indeks"; pressure: "lufttryk"
       visibility: "sigtbarhed"; next24: "næste 24 timer"; now: "nu"; days: "3 dage"; today: "i dag"
       sunrise: "solopgang"; sunset: "solnedgang"; moon: "måne"; kmh: "km/t"; yr: "åbn yr.no ↗"
@@ -828,10 +828,10 @@ widget "today" {
       sky: (code, desc) => get({
         "113": "klart", "116": "delvis skyet", "119": "skyet", "122": "overskyet", "143": "dis",
         "176": "regn nogle steder", "179": "sne nogle steder", "182": "slud nogle steder", "185": "isslag nogle steder",
-        "200": "torden nogle steder", "227": "snefygning", "230": "snestorm", "248": "tåge", "260": "frysende tåge",
-        "263": "let støvregn nogle steder", "266": "let støvregn", "281": "frysende støvregn", "284": "kraftig frysende støvregn",
+        "200": "torden nogle steder", "227": "snefygning", "230": "snestorm", "248": "tåge", "260": "rimtåge",
+        "263": "let støvregn nogle steder", "266": "let støvregn", "281": "underafkølet støvregn", "284": "kraftig underafkølet støvregn",
         "293": "let regn nogle steder", "296": "let regn", "299": "moderat regn til tider", "302": "moderat regn",
-        "305": "kraftig regn til tider", "308": "kraftig regn", "311": "let frysende regn", "314": "kraftig frysende regn",
+        "305": "kraftig regn til tider", "308": "kraftig regn", "311": "let underafkølet regn", "314": "kraftig underafkølet regn",
         "317": "let slud", "320": "kraftig slud", "323": "let sne nogle steder", "326": "let sne",
         "329": "moderat sne nogle steder", "332": "moderat sne", "335": "kraftig sne nogle steder", "338": "kraftig sne",
         "350": "iskorn", "353": "lette regnbyger", "356": "kraftige regnbyger", "359": "skybrud",
@@ -1048,12 +1048,12 @@ widget "today" {
     }
     sl {
       title: "vreme"; loading: "vreme…"; offline: "vreme ni na voljo"; city: "mesto · prazno = samodejno"; here: "uporabi mojo lokacijo"; source: "vir"
-      feels: "občutek"; humidity: "vlažnost"; rainToday: "dež danes"; uv: "uv indeks"; pressure: "tlak"
+      feels: "občutek"; humidity: "vlažnost"; rainToday: "dež danes"; uv: "uv-indeks"; pressure: "tlak"
       visibility: "vidljivost"; next24: "naslednjih 24 ur"; now: "zdaj"; days: "3 dni"; today: "danes"
       sunrise: "vzhod"; sunset: "zahod"; moon: "luna"; kmh: "km/h"; yr: "odpri yr.no ↗"
       monthYear: "LLLL yyyy"
       sky: (code, desc) => get({
-        "113": "jasno", "116": "delno oblačno", "119": "oblačno", "122": "pretežno oblačno", "143": "meglice",
+        "113": "jasno", "116": "delno oblačno", "119": "pretežno oblačno", "122": "oblačno", "143": "meglice",
         "176": "ponekod dež", "179": "ponekod sneg", "182": "ponekod dež s snegom", "185": "ponekod leden pršec",
         "200": "ponekod nevihte", "227": "snežni zameti", "230": "snežni metež", "248": "megla", "260": "ledena megla",
         "263": "ponekod rahel pršec", "266": "rahel pršec", "281": "leden pršec", "284": "močan leden pršec",

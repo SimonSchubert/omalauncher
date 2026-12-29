@@ -114,7 +114,7 @@
     <string name="store_shared_info">分享给你%1$s · %2$.1f KB</string>
     <string name="store_shared_warning">只有信任发送者时才添加它。它会以你的身份在 Arch 中运行下面的命令，可以访问你的文件和网络。</string>
     <string name="store_shared_needs_newer">需要新版启动器（owl %1$d）；更新启动器后即可添加</string>
-    <string name="store_shared_replace">替换之前分享的 %1$s</string>
+    <string name="store_shared_replace">替换之前收到的 %1$s</string>
     <string name="store_add_to_drawer">添加到应用抽屉</string>
     <string name="store_add_to_panels">添加到手势面板</string>
     <string name="store_add_to_widgets_folder">添加到你的小组件文件夹</string>

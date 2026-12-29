@@ -97,6 +97,6 @@
     <string name="files_cant_create">impossibile creare %1$s</string>
     <string name="files_cant_delete">impossibile eliminare %1$s</string>
     <string name="files_outside_linux">porta fuori da Linux</string>
-    <string name="files_gone">%1$s non c\'è più</string>
+    <string name="files_gone">%1$s non c’è più</string>
     <string name="files_not_copyable">%1$s non è né un file né una cartella</string>
 </resources>

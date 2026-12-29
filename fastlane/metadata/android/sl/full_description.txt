@@ -20,7 +20,7 @@ Zaganjalnik deluje tudi brez njega. Če ga želite, Omalauncher prenese Arch Lin
 • Vaša tema se uporabi tudi v aplikacijah za Linux
 
 AGENTI ZA PROGRAMIRANJE
-Ko je Linux nameščen, vrstica za pozive na dnu začetnega zaslona pošlje poziv agentu za programiranje, kot so Claude Code, Codex, Copilot, Grok ali opencode, ki se odpre v terminalu. Agent vam lahko izdela tudi pripomoček.
+Ko je Linux nameščen, vrstica za pozive na dnu začetnega zaslona pošlje poziv agentu za programiranje, kot je Claude Code, Codex, Copilot, Grok ali opencode, ki se odpre v terminalu. Agent vam lahko izdela tudi pripomoček.
 
 GLAS
 Dotaknite se gumba za glas in se pogovarjajte s svojim agentom za programiranje. Odgovarja na glas, pokaže, kaj počne, in vpraša, preden zažene ukaz ali spremeni datoteko. Raje tipkate? Preklopite na tipkanje in odgovore preberite. Govor prepozna Android ali, če ga prenesete, model v vašem telefonu, zato do Linuxa pride samo besedilo.

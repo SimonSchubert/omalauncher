@@ -59,7 +59,7 @@
 
     <string name="store_needs_newer_detail">需要新版啟動器（owl %1$d）；更新啟動器後即可安裝</string>
     <string name="store_ai_rating">AI 評分</string>
-    <string name="store_ai_rating_how">這不是使用者評價。下面每個 AI 模型都多次將它與商店中的其他項目並排比較，每次選出哪個看起來更精緻、你更願意繼續使用哪個。整個商店的排名由這些選擇得出，星級是各模型評分的平均值。</string>
+    <string name="store_ai_rating_how">這不是使用者評價。下面每個 AI 模型都多次將它與商店中的其他項目並排比較，每次選出哪個看起來更精緻、自己更願意繼續使用哪個。整個商店的排名由這些選擇得出，星級是各模型評分的平均值。</string>
     <string name="store_ai_rating_close">關閉</string>
     <string name="store_ai_rating_by">評分模型</string>
     <string name="store_rating_claude">Claude</string>

@@ -114,7 +114,7 @@
     <string name="linux_welcome_theme_failed">تعذر تنزيل السمة</string>
     <string name="linux_welcome_wallpaper">تنزيل خلفيتها</string>
     <string name="linux_welcome_skip">المتابعة بلا خلفيات</string>
-    <string name="linux_welcome_skip_hint">ألوان السمة تُطبَّق في كل الأحوال. يعيد المشغّل المحاولة لاحقا، أو نزّلها من الإعدادات › المظهر.</string>
+    <string name="linux_welcome_skip_hint">ألوان السمة تُطبَّق في كل الأحوال. يعيد المشغّل المحاولة لاحقا، أو نزّل الخلفيات من الإعدادات › المظهر.</string>
 
     <!-- A section heading, shown in capitals. -->
     <string name="linux_agents_label">وكلاء البرمجة</string>
@@ -259,7 +259,7 @@
     <string name="link_confirm">اتصال</string>
     <string name="link_done">تم الاتصال. يجد ⁨%1$s⁩ هذا الجهاز خلال ثوان ما دام الاثنان على الشبكة نفسها.</string>
     <string name="link_close">إغلاق</string>
-    <string name="link_unreadable">تعذرت قراءة هذا الرمز. اعرض رمزا جديدا: في omarchy انقر omalauncher في الشريط، ثم devices، ثم connect a device.</string>
+    <string name="link_unreadable">تعذرت قراءة هذا الرمز. اعرض رمزا جديدا: في omarchy انقر على omalauncher في الشريط، ثم devices، ثم connect a device.</string>
     <string name="link_needs_linux">توصيل جهاز يحتاج إلى linux: ثبّته من الإعدادات ثم امسح الرمز مجددا.</string>
     <string name="link_computers_title">الأجهزة المتصلة</string>
     <string name="link_computers_none">لا أجهزة · وصّل جهازا من omarchy</string>
@@ -268,7 +268,7 @@
     <string name="link_unlink">قطع الاتصال</string>
     <string name="link_computers_about">أبقِ الأدوات وقيمها والسمة والخلفية متطابقة على أجهزتك. الجهاز المتصل يستطيع تغيير أدوات هذا الجهاز وسمته وخلفيته ما دام linux يعمل. ولا شيء غير ذلك.</string>
     <string name="link_computers_how">توصيل جهاز</string>
-    <string name="link_computers_how_body">هاتف آخر: اعرض رمزا هنا وامسحه بكاميرا ذلك الهاتف. omarchy: انقر omalauncher في الشريط، ثم devices، ثم connect a device، وامسح ذلك الرمز بكاميرا هذا الجهاز. الاثنان على الشبكة نفسها.</string>
+    <string name="link_computers_how_body">هاتف آخر: اعرض رمزا هنا وامسحه بكاميرا ذلك الهاتف. omarchy: انقر على omalauncher في الشريط، ثم devices، ثم connect a device، وامسح ذلك الرمز بكاميرا هذا الجهاز. الاثنان على الشبكة نفسها.</string>
     <plurals name="link_computers_count">
         <item quantity="zero">لا أجهزة متصلة</item>
         <item quantity="one">جهاز واحد متصل</item>

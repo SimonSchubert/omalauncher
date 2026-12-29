@@ -187,7 +187,7 @@
 
     <string name="link_title">デバイスを接続</string>
     <string name="link_ask">%1$s がこのデバイスへの接続を求めています</string>
-    <string name="link_what">接続すると、linux の実行中にネットワーク経由でウィジェットの一覧・追加・変更・削除と、ウィジェットとその値、テーマ、背景の同期ができます。このデバイスのそれ以外のものには触れません。</string>
+    <string name="link_what">接続した相手は、linux の実行中にネットワーク経由で、このデバイスのウィジェットの一覧表示・追加・変更・削除と、ウィジェットとその値、テーマ、背景の同期ができます。このデバイスのそれ以外のものには触れません。</string>
     <string name="link_compare">%1$s にこのコードが表示されている場合だけ接続してください：</string>
     <string name="link_confirm">接続</string>
     <string name="link_done">接続しました。同じネットワークにいれば %1$s が数秒でこのデバイスを見つけます。</string>

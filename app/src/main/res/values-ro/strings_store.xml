@@ -53,7 +53,7 @@
     <string name="store_badge_new">nou</string>
     <string name="store_needs_newer_detail">are nevoie de un launcher mai nou (owl %1$d); actualizează launcherul înainte de instalare</string>
     <string name="store_ai_rating">evaluare AI</string>
-    <string name="store_ai_rating_how">Nu sunt recenzii de la oameni. Fiecărui model AI de mai jos i s-a arătat acesta alături de altele din magazin, de multe ori, și a fost întrebat de fiecare dată care arată mai finisat și pe care ar prefera să-l folosească în continuare. Alegerile lor ordonează tot magazinul, iar stelele sunt media evaluărilor.</string>
+    <string name="store_ai_rating_how">Nu sunt recenzii de la oameni. Fiecare model AI de mai jos a văzut de multe ori elementul acesta alături de altele din magazin și a fost întrebat de fiecare dată care arată mai finisat și pe care ar prefera să-l folosească în continuare. Alegerile lor ordonează tot magazinul, iar stelele sunt media evaluărilor.</string>
     <string name="store_ai_rating_close">închide</string>
     <string name="store_ai_rating_by">evaluat de</string>
     <string name="store_rating_claude">Claude</string>

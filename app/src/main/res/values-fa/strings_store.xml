@@ -279,7 +279,7 @@
     <string name="store_shared_not_link">پیوند ابزارک نیست</string>
     <string name="store_shared_damaged">پیوند خراب است</string>
     <string name="store_shared_cut_short">پیوند ناقص است</string>
-    <string name="store_shared_too_big">ابزارک بیشتر از %1$d KB است</string>
+    <string name="store_shared_too_big">ابزارک بیشتر از ⁨%1$d KB⁩ است</string>
     <string name="store_shared_not_text">ابزارک متن نیست</string>
     <string name="store_share_host_status">پاسخ ⁨%1$s⁩: %2$d</string>
     <string name="store_share_host_unexpected">⁨%1$s⁩ چیزی غیرمنتظره فرستاد</string>

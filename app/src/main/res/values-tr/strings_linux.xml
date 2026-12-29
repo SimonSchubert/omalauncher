@@ -69,7 +69,7 @@
     <string name="linux_agent_commandcode">commandcode.ai’dan kodlama ajanı</string>
 
     <string name="linux_welcome_title">ana ekranında omarchy</string>
-    <string name="linux_welcome_body">Omarchy’nin temaları ve duvar kâğıtları, Android uygulamaların ve ana ekran widget’ları. Arch Linux terminal uygulamaları ve kodlama ajanları ekler; şimdi ya da daha sonra ayarlardan.</string>
+    <string name="linux_welcome_body">Omarchy’nin temaları ve duvar kâğıtları, Android uygulamaların ve ana ekran widget’ları. Arch Linux ise terminal uygulamaları ve kodlama ajanları ekler; şimdi ya da daha sonra ayarlardan kurabilirsin.</string>
     <string name="linux_welcome_linux">linux</string>
     <string name="linux_welcome_choice">Arch Linux’u da kur</string>
     <string name="linux_welcome_choice_detail">terminal uygulamaları, ajanlar, pacman · ~1 GB indirme, 3 GB alan</string>

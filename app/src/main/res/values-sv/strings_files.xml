@@ -5,7 +5,7 @@
     <string name="files_no_app">ingen app kan öppna %1$s</string>
     <string name="files_leads_to_nothing">den leder ingenstans</string>
     <string name="files_cant_open">kan inte öppna %1$s: %2$s</string>
-    <string name="files_selected">%1$d valda</string>
+    <string name="files_selected">%1$d har markerats</string>
     <string name="files_filter_hint">filtrera mappen</string>
     <string name="files_home">hem</string>
     <string name="files_place_config">konfig</string>

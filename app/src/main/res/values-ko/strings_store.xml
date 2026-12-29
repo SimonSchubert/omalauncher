@@ -73,7 +73,7 @@
     <string name="store_full_screen">전체 화면</string>
     <!-- A face's page count, after its category: "clock · 3 pages". -->
     <plurals name="store_pages">
-        <item quantity="other">%1$d페이지</item>
+        <item quantity="other">페이지 %1$d개</item>
     </plurals>
     <!-- Beside the name of one added to the store in the last few days. -->
     <string name="store_badge_new">NEW</string>

@@ -140,7 +140,7 @@
     <string name="store_share_code_clip">QR-kode til %1$s</string>
     <string name="store_share_chooser">Del %1$s</string>
     <string name="store_in_store">i butikken</string>
-    <string name="store_issue_info">Et issue på github.com/%1$s; når det er gennemgået, kan alle installere.</string>
+    <string name="store_issue_info">Et issue på github.com/%1$s; når det er gennemgået, kan alle installere den.</string>
     <string name="store_pr_info">Eller en pull request fra din agent, som også kan tilføje et eksempelbillede:</string>
     <string name="store_create_pr">opret pull request med agent</string>
     <string name="store_open_issue">åbn GitHub-issue</string>
@@ -204,7 +204,7 @@
     <string name="store_chip_themes">temaer</string>
     <string name="store_shared_not_link">det er ikke et widgetlink</string>
     <string name="store_shared_damaged">linket er beskadiget</string>
-    <string name="store_shared_cut_short">linket er ikke helt</string>
+    <string name="store_shared_cut_short">linket er ufuldstændigt</string>
     <string name="store_shared_too_big">widgetten er over %1$d KB</string>
     <string name="store_shared_not_text">widgetten er ikke tekst</string>
     <string name="store_share_host_status">%1$s svarede %2$d</string>

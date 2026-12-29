@@ -8,7 +8,7 @@
     <string name="linux_stage_agents_named">ติดตั้ง %1$s</string>
     <string name="linux_step_download">กำลังดาวน์โหลด Arch Linux ARM</string>
     <string name="linux_step_configure">กำลังกำหนดค่าระบบ</string>
-    <string name="linux_step_forks">กำลังตรวจสอบว่าโปรแกรมเริ่มทำงานได้</string>
+    <string name="linux_step_forks">กำลังตรวจสอบว่าโปรแกรมเริ่มทำงานได้หรือไม่</string>
     <string name="linux_step_keyring">กำลังเตรียมพวงกุญแจของ pacman</string>
     <string name="linux_step_no_kernel">กำลังนำแพ็กเกจเคอร์เนลออก</string>
     <string name="linux_step_packages">กำลังติดตั้งแพ็กเกจ</string>
@@ -216,7 +216,7 @@
     <string name="licenses_use_digital_eye">วอลเปเปอร์เคลื่อนไหวโดย daniil43ru</string>
     <string name="licenses_use_jetbrains_mono">ตัวเลขในวอลเปเปอร์ digital eye</string>
     <string name="packages_missing">ขาด (%1$d)</string>
-    <string name="packages_missing_about">จากการนำเข้า หรือวิดเจ็ตของคุณต้องใช้</string>
+    <string name="packages_missing_about">มาจากการนำเข้า หรือจำเป็นสำหรับวิดเจ็ตของคุณ</string>
     <string name="packages_missing_forget">ล้างรายการนี้</string>
 
     <string name="settings_system_updating">กำลังอัปเดตระบบ: %1$s…</string>

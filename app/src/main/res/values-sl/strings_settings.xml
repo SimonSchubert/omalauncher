@@ -71,8 +71,8 @@
     <string name="permissions_steps">telesna dejavnost</string>
     <string name="permissions_steps_uses">vaši današnji koraki iz števca korakov · pripomočki za korake · agenti z ukazom omalauncher steps</string>
     <string name="permissions_screen_agent">zaklepanje zaslona in agenti</string>
-    <string name="permissions_screen_agent_uses">storitev za dostopnost · dvojni dotik zaklene zaslon · agenti v linuxu berejo zaslon in delajo posnetke zaslona ter se dotikajo in tipkajo v aplikacijah, ki jih dovolite · glasovni oblaček je prikazan nad drugimi aplikacijami</string>
-    <string name="screen_agent_description">Omalauncherju omogoča, da zaklene zaslon, ko se dvakrat dotaknete začetnega zaslona ali to zahteva pripomoček. Agentom za programiranje v Linuxu Omalauncherja omogoča, da berejo vsebino zaslona in delajo posnetke zaslona ter se dotikajo in tipkajo v aplikaciji, ko to dovolite, med pogovorom pa nad drugimi aplikacijami prikaže Omalauncherjev glasovni oblaček. Ob izklopu se dovoljene aplikacije pozabijo.</string>
+    <string name="permissions_screen_agent_uses">storitev za dostopnost · dvojni dotik zaklene zaslon · agenti v linuxu berejo zaslon, delajo njegove posnetke ter se ga dotikajo in tipkajo v aplikacijah, ki jih dovolite · glasovni oblaček je prikazan nad drugimi aplikacijami</string>
+    <string name="screen_agent_description">Omalauncherju omogoča, da zaklene zaslon, ko se dvakrat dotaknete začetnega zaslona ali to zahteva pripomoček. Agentom za programiranje v Linuxu Omalauncherja omogoča, da berejo vsebino zaslona, delajo njegove posnetke ter se ga dotikajo in tipkajo v aplikaciji, ko to dovolite, med pogovorom pa nad drugimi aplikacijami prikaže Omalauncherjev glasovni oblaček. Ob izklopu se dovoljene aplikacije pozabijo.</string>
     <string name="backup_title">varnostna kopija</string>
     <string name="backup_subtitle">izvozite ali uvozite začetni zaslon, pripomočke in slog</string>
     <string name="backup_export">izvozi</string>
@@ -114,7 +114,7 @@
     <string name="backup_password_short">najmanjše število znakov: %1$d</string>
     <string name="backup_passwords_differ">gesli se ne ujemata</string>
     <string name="backup_part_linux_apps">aplikacije za linux</string>
-    <string name="backup_part_linux_apps_about">seznam tistih, ki ste jih namestili. po uvozu jih lahko znova namestite v nastavitve › paketi.</string>
+    <string name="backup_part_linux_apps_about">seznam tistih, ki ste jih namestili. po uvozu jih lahko znova namestite v nastavitvah › paketi.</string>
     <string name="backup_part_none">nič</string>
     <string name="settings_packages_missing">manjka: %1$d. dotaknite se za namestitev</string>
 </resources>

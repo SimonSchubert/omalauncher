@@ -138,8 +138,8 @@
     <string name="gestures_has_errors">%1$s (hatalı)</string>
     <string name="gestures_missing">%1$s (bulunamadı)</string>
     <string name="gestures_edit">düzenle</string>
-    <string name="gestures_lock_on">ekran kilidi açık</string>
-    <string name="gestures_lock_off">ekran kilidi kapalı</string>
+    <string name="gestures_lock_on">ekran kilitleme açık</string>
+    <string name="gestures_lock_off">ekran kilitleme kapalı</string>
     <string name="gestures_lock_why">android, bir başlatıcının ekranı yalnızca bir erişilebilirlik hizmetiyle kilitlemesine izin verir. omalauncher’ınki linux’taki ajanların da ekranı kullanmasını sağlar. açılan listede onu aç</string>
     <string name="gestures_hint">paneller owl dosyalarıdır, çekmece de bunlardan biri: onları widget’lar gibi düzenle ya da ana ekranın menüsünden ajanınla yeni bir tane oluştur. yukarı kaydırmaya hiçbir şey atanmadıysa çubuğa dokunmak yine de çekmeceyi açar</string>
     <string name="gestures_stock_drawer">varsayılan çekmece</string>

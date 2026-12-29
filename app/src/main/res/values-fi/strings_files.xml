@@ -63,10 +63,10 @@
     <string name="editor_save_confirm">tallennetaanko %1$s?</string>
     <string name="editor_save_confirm_message">Sinulla on tallentamattomia muutoksia.</string>
     <string name="editor_discard">hylkää</string>
-    <string name="editor_key_left">vasen</string>
+    <string name="editor_key_left">vasemmalle</string>
     <string name="editor_key_up">ylös</string>
     <string name="editor_key_down">alas</string>
-    <string name="editor_key_right">oikea</string>
+    <string name="editor_key_right">oikealle</string>
     <string name="editor_key_undo">kumoa</string>
     <string name="editor_key_redo">tee uudelleen</string>
     <string name="editor_home_title">editori</string>
@@ -89,7 +89,7 @@
     <string name="files_exists">%1$s on jo olemassa</string>
     <string name="files_invalid_name">nimi ei kelpaa</string>
     <string name="files_into_itself">kansiota ei voi laittaa itsensä sisään</string>
-    <string name="files_phone_folder_itself">itse puhelimen kansio lisätään ja poistetaan asetuksissa (luvat)</string>
+    <string name="files_phone_folder_itself">puhelimen kansio itse lisätään ja poistetaan asetuksissa (luvat)</string>
     <string name="files_phone_folder_needed">lisää puhelimen kansioita asetuksissa (luvat); tiedostot menevät niihin</string>
     <string name="files_cant_create">luominen ei onnistu: %1$s</string>
     <string name="files_cant_delete">poistaminen ei onnistu: %1$s</string>

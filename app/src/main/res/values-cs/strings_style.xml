@@ -84,7 +84,7 @@
     <string name="style_remove_theme_builtin">Vaše změny zmizí, verze od Omarchy zůstane.</string>
     <string name="style_remove_deleted">Smaže se z telefonu i z Linuxu.</string>
     <string name="style_themes_downloading">Další motivy Omarchy se stahují z github.com/omacom/omarchy (~70 MB).</string>
-    <string name="style_themes_not_installed">Motivy Omarchy ještě nejsou nainstalované. Stahují se z github.com/omacom/omarchy (~70 MB).</string>
+    <string name="style_themes_not_installed">Motivy Omarchy ještě nejsou nainstalované. Stáhnou se z github.com/omacom/omarchy (~70 MB).</string>
     <string name="style_downloading">stahuje se… %1$d MB</string>
     <string name="style_failed">nezdařilo se: %1$s</string>
     <string name="style_retry">zkusit znovu</string>

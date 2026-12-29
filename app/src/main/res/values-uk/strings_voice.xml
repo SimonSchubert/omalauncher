@@ -107,7 +107,7 @@
     <string name="voice_female">жіночий %1$d</string>
     <string name="voice_male">чоловічий %1$d</string>
     <string name="voice_send_after">надсилати після паузи</string>
-    <string name="voice_send_after_off">ні</string>
+    <string name="voice_send_after_off">вимк</string>
     <string name="voice_seconds">%1$d с</string>
     <string name="voice_needs_answer">чекає відповіді · %1$s</string>
     <string name="voice_your_answer">ваша відповідь</string>
@@ -117,13 +117,13 @@
     <string name="voice_or_type_answer">або напишіть свою відповідь</string>
     <string name="voice_or_say_answer">або торкніться кулі й скажіть свою відповідь</string>
     <string name="voice_say_choices">Варіанти: %1$s.</string>
-    <string name="voice_note_edit">зміна %1$s · скажіть, що змінити</string>
+    <string name="voice_note_edit">редагування: %1$s · скажіть, що змінити</string>
     <string name="voice_attach">прикріпити зображення або вміст буфера обміну</string>
     <string name="voice_attach_picture">зображення</string>
     <string name="voice_attach_paste">вставити</string>
     <string name="voice_attach_failed">не вдалося прикріпити зображення</string>
     <string name="voice_detach">прибрати</string>
-    <string name="screen_ask_title">дозволити агенту користуватися %1$s?</string>
+    <string name="screen_ask_title">дозволити агенту користуватися додатком %1$s?</string>
     <string name="screen_ask_detail">він хоче торкатися й друкувати там. «дозволити» діє 10 хвилин, «завжди» — доки не вимкнете в налаштуваннях</string>
     <string name="screen_ask_no">ні</string>
     <string name="screen_ask_allow">дозволити</string>

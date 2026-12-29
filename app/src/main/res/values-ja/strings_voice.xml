@@ -66,7 +66,7 @@
     <string name="voice_restarted">%1$s が停止したため、再起動しました。もう一度話しかけてください</string>
     <string name="voice_stopped">%1$s が停止しました：%2$s</string>
     <string name="voice_nothing_to_say">%1$s は何も返答せずに完了しました</string>
-    <string name="voice_no_answer">%1$s からまだ返答がありません。利用枠を使い切ったか、サインインしていない可能性があります</string>
+    <string name="voice_no_answer">%1$s からまだ返答がありません。利用枠を使い切ったか、ログインしていない可能性があります</string>
     <string name="voice_quiet">%1$s が 2 分間応答していません。止まっているようなら停止してください</string>
     <string name="voice_offline">インターネットに接続されていません。スマートフォンがオンラインになるまで %1$s は応答できません</string>
     <string name="voice_failed">失敗しました</string>
@@ -98,7 +98,7 @@
     <string name="voice_reading">読み上げ</string>
     <string name="voice_reading_phone">スマートフォンのテキスト読み上げ</string>
     <string name="voice_reading_supertonic">Supertonic（このスマートフォンで動作）</string>
-    <string name="voice_supertonic_about">Supertonic はこのスマートフォン上で返答を読み上げます。オフラインで動作し、自然な音声で、31 言語に対応しています。ダウンロードサイズは %1$s です。</string>
+    <string name="voice_supertonic_about">Supertonic はこのスマートフォン上で、返答を自然な音声で読み上げます。オフラインで動作し、31 言語に対応しています。ダウンロードサイズは %1$s です。</string>
     <string name="voice_supertonic_delete">Supertonic を削除 · %1$s</string>
     <string name="voice_supertonic_language">Supertonic は%1$sに対応していません。代わりにスマートフォンのテキスト読み上げを使います。</string>
     <string name="voice_female">女性 %1$d</string>

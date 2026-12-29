@@ -89,7 +89,7 @@
     <string name="files_exists">%1$s ja existeix</string>
     <string name="files_invalid_name">el nom no és vàlid</string>
     <string name="files_into_itself">no es pot posar una carpeta dins d\'ella mateixa</string>
-    <string name="files_phone_folder_itself">la carpeta del telèfon s\'afegeix i es treu a la configuració (permisos)</string>
+    <string name="files_phone_folder_itself">les carpetes del telèfon s\'afegeixen i es treuen a la configuració (permisos)</string>
     <string name="files_phone_folder_needed">afegeix carpetes del telèfon a la configuració (permisos); els fitxers hi van a dins</string>
     <string name="files_cant_create">no es pot crear %1$s</string>
     <string name="files_cant_delete">no es pot eliminar %1$s</string>

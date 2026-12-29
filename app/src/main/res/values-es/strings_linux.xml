@@ -55,7 +55,7 @@
     <string name="linux_agent_crush">El agente de Charm para la terminal</string>
     <string name="linux_agent_cursor">El agente de Cursor para la terminal</string>
     <string name="linux_agent_antigravity">El agente de programación Gemini de Google</string>
-    <string name="linux_agent_pi">Agente de programación mínimo y extensible</string>
+    <string name="linux_agent_pi">Agente de programación minimalista y extensible</string>
     <string name="linux_agent_hermes">El agente de Nous Research, unos 2,5 GB</string>
     <string name="linux_agent_omp">Pi con herramientas y plugins incluidos</string>
     <string name="linux_agent_ori">El agente de programación de OpenRouter</string>
@@ -82,7 +82,7 @@
     <string name="linux_welcome_theme_failed">el tema no se descargó</string>
     <string name="linux_welcome_wallpaper">descargar su fondo</string>
     <string name="linux_welcome_skip">continuar sin fondos</string>
-    <string name="linux_welcome_skip_hint">Los colores del tema se aplican de todos modos. El launcher lo vuelve a intentar más tarde, o descárgalos en configuración › estilo.</string>
+    <string name="linux_welcome_skip_hint">Los colores del tema se aplican de todos modos. El launcher lo vuelve a intentar más tarde, o descarga los fondos en configuración › estilo.</string>
 
     <string name="linux_agents_label">agentes de programación</string>
     <string name="linux_agents_hint">Elige los que quieras instalar con Linux. Puedes agregarlos o quitarlos más tarde en configuración.</string>
@@ -118,9 +118,9 @@
     <string name="linux_cancel">cancelar</string>
     <string name="linux_gpu_title">aceleración por gpu</string>
     <string name="linux_gpu_on">activada · %1$s · para las apps que abras a partir de ahora</string>
-    <string name="linux_gpu_off_failed">desactivada: la GPU falló su comprobación tras una actualización del sistema</string>
+    <string name="linux_gpu_off_failed">desactivada: la GPU no superó la comprobación tras una actualización del sistema</string>
     <string name="linux_gpu_waiting">activada · esperando su comprobación</string>
-    <string name="linux_gpu_failed">la GPU falló su comprobación; las apps siguen renderizando por software</string>
+    <string name="linux_gpu_failed">la GPU no superó la comprobación; las apps siguen renderizando por software</string>
     <string name="linux_gpu_offer">experimental · %1$s · apps y juegos OpenGL y Vulkan más rápidos; las apps de terminal no cambian</string>
     <string name="linux_retry">reintentar</string>
     <string name="linux_gpu_turn_off">desactivar</string>
@@ -242,7 +242,7 @@
     <string name="licenses_use_digital_eye">fondo animado de daniil43ru</string>
     <string name="licenses_use_jetbrains_mono">dígitos del fondo digital eye</string>
     <string name="packages_missing">faltan (%1$d)</string>
-    <string name="packages_missing_about">de tu importación o que tus widgets necesitan.</string>
+    <string name="packages_missing_about">vienen de tu importación o los necesitan tus widgets.</string>
     <string name="packages_missing_forget">olvidar la lista</string>
 
     <string name="settings_system_updating">actualizando el sistema: %1$s…</string>

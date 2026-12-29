@@ -20,7 +20,7 @@ De launcher werkt ook zonder. Als je het wilt, downloadt Omalauncher Arch Linux 
 • Je thema wordt ook op de Linux-apps toegepast
 
 CODEERAGENTS
-Met Linux geïnstalleerd stuurt de invoerbalk onderaan het startscherm een prompt naar een codeeragent zoals Claude Code, Codex, Copilot, Grok of opencode, die in een terminal opent. Een agent kan ook een widget voor je maken.
+Als Linux is geïnstalleerd, stuurt de invoerbalk onderaan het startscherm een prompt naar een codeeragent zoals Claude Code, Codex, Copilot, Grok of opencode, die in een terminal opent. Een agent kan ook een widget voor je maken.
 
 SPRAAK
 Tik op de spraakknop en praat met je codeeragent. Hij antwoordt hardop, laat zien wat hij doet en vraagt het eerst voordat hij een opdracht uitvoert of een bestand wijzigt. Liever typen? Schakel over naar typen en lees de antwoorden. Spraak wordt herkend door Android of, als je het downloadt, door een model op je telefoon, zodat alleen de tekst Linux bereikt.

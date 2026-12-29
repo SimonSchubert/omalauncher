@@ -259,7 +259,7 @@
     <!-- %2$s is the name of the user's own theme it replaces. -->
     <string name="store_theme_install_message_replaces">Z %1$s. Linux dostaje jego kolory i tapety, ale nie skrypty ani konfiguracje terminala.\n\nZastępuje twój motyw %2$s.</string>
     <!-- %2$s is the name of Omarchy's theme of the same name. -->
-    <string name="store_theme_install_message_over">Z %1$s. Linux dostaje jego kolory i tapety, ale nie skrypty ani konfiguracje terminala.\n\nZastępuje motyw %2$s z Omarchy; usunięcie go przywraca tamten.</string>
+    <string name="store_theme_install_message_over">Z %1$s. Linux dostaje jego kolory i tapety, ale nie skrypty ani konfiguracje terminala.\n\nZastępuje motyw %2$s z Omarchy; gdy usuniesz nowy motyw, tamten wróci.</string>
     <!-- %1$s is the theme's name, %2$d how many megabytes have downloaded. -->
     <string name="store_theme_installing">instalowanie %1$s… %2$d MB</string>
     <!-- %1$s is why, an error message from the system. -->

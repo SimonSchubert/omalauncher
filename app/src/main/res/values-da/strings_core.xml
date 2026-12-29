@@ -28,7 +28,7 @@
     <string name="gestures_lock_allow">slå til</string>
     <string name="gestures_lock_settings">indstillinger</string>
     <string name="gestures_lock_restricted">hvis android siger, at det er en begrænset indstilling: appinfo › ⋮ › tillad begrænsede indstillinger, og slå den derefter til</string>
-    <string name="agents_still_running">%1$s kører stadig: luk, og fjern så igen</string>
+    <string name="agents_still_running">%1$s kører stadig: luk agenten, og fjern den så igen</string>
     <string name="agents_install">installer</string>
     <string name="activity_settings">Indstillinger</string>
     <string name="permissions_folders_title">telefonmapper</string>
@@ -47,7 +47,7 @@
     <string name="permissions_title">tilladelser</string>
     <string name="permissions_on">til · %1$s</string>
     <string name="permissions_off">fra · %1$s</string>
-    <string name="permissions_location">placering</string>
+    <string name="permissions_location">lokation</string>
     <string name="permissions_calendar">kalender</string>
     <string name="permissions_notifications">notifikationer</string>
 </resources>

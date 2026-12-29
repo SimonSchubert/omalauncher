@@ -8,7 +8,7 @@
     <string name="linux_stage_agents_named">εγκατάσταση: %1$s</string>
     <string name="linux_step_download">Λήψη του Arch Linux ARM</string>
     <string name="linux_step_configure">Διαμόρφωση του συστήματος</string>
-    <string name="linux_step_forks">Έλεγχος ότι ξεκινούν προγράμματα</string>
+    <string name="linux_step_forks">Έλεγχος εκκίνησης προγραμμάτων</string>
     <string name="linux_step_keyring">Προετοιμασία της κλειδοθήκης του pacman</string>
     <string name="linux_step_no_kernel">Κατάργηση πακέτων πυρήνα</string>
     <string name="linux_step_packages">Εγκατάσταση πακέτων</string>
@@ -108,7 +108,7 @@
     <string name="linux_gpu_on">ενεργή · %1$s · για εφαρμογές που ανοίγεις από εδώ και πέρα</string>
     <string name="linux_gpu_off_failed">ανενεργή: η GPU απέτυχε στον έλεγχο μετά από ενημέρωση συστήματος</string>
     <string name="linux_gpu_waiting">ενεργή · αναμονή για τον έλεγχο</string>
-    <string name="linux_gpu_failed">η GPU απέτυχε στον έλεγχο. οι εφαρμογές μένουν στο λογισμικό</string>
+    <string name="linux_gpu_failed">η GPU απέτυχε στον έλεγχο. οι εφαρμογές συνεχίζουν χωρίς GPU</string>
     <string name="linux_gpu_offer">πειραματική · %1$s · πιο γρήγορες εφαρμογές και παιχνίδια OpenGL και Vulkan. οι εφαρμογές τερματικού δεν αλλάζουν</string>
     <string name="linux_retry">νέα προσπάθεια</string>
     <string name="linux_gpu_turn_off">απενεργοποίηση</string>
@@ -212,7 +212,7 @@
     <string name="link_device_asking">ερώτηση τι συγχρονίζεται…</string>
     <string name="link_pause">παύση</string>
     <string name="link_resume">συνέχεια</string>
-    <string name="link_paused">σε παύση. καμία συσκευή δεν φτάνει αυτή εδώ, και αυτή δεν ακολουθεί καμία μέχρι να πατήσεις συνέχεια.</string>
+    <string name="link_paused">σε παύση. καμία συσκευή δεν συνδέεται με αυτή εδώ, και αυτή δεν ακολουθεί καμία μέχρι να πατήσεις συνέχεια.</string>
     <string name="link_activity">δραστηριότητα</string>
     <string name="link_activity_none">τίποτα ακόμα</string>
     <string name="linux_app_removes_package">Καταργεί το πακέτο %1$s και ό,τι χρειαζόταν μόνο αυτό.</string>
@@ -222,7 +222,7 @@
     <string name="licenses_use_jetbrains_mono">ψηφία στην ταπετσαρία digital eye</string>
     <string name="packages_missing">λείπουν (%1$d)</string>
     <string name="packages_missing_about">από την εισαγωγή σου ή απαραίτητα για τα widget σου.</string>
-    <string name="packages_missing_forget">να ξεχαστεί η λίστα</string>
+    <string name="packages_missing_forget">διαγραφή λίστας</string>
     <string name="settings_system_updating">ενημέρωση συστήματος: %1$s…</string>
     <string name="settings_system_update_failed">μια ενημέρωση συστήματος δεν ολοκληρώθηκε</string>
     <string name="settings_retry">νέα προσπάθεια</string>

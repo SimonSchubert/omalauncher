@@ -35,7 +35,7 @@ widget "fetch" {
       appCount: n => "${n} aplikasi"
       // android.battery's status, health and plug.
       word: w => get({
-        "charging": "mengisi", "plugged in": "tercolok", "on battery": "tanpa cas", "good": "baik",
+        "charging": "mengisi", "plugged in": "tercolok", "on battery": "pakai baterai", "good": "baik",
         "overheating": "kepanasan", "dead": "tidak berfungsi", "over voltage": "tegangan berlebih", "cold": "dingin",
         "failing": "bermasalah", "wireless": "nirkabel", "dock": "dok"
       }, w, w)
@@ -54,7 +54,7 @@ widget "fetch" {
       appCount: n => "${n} apps"
       // android.battery's status, health and plug.
       word: w => get({
-        "charging": "cargando", "plugged in": "conectado", "on battery": "desconectado", "good": "buena",
+        "charging": "cargando", "plugged in": "conectado", "on battery": "usando batería", "good": "buena",
         "overheating": "sobrecalentada", "dead": "inservible", "over voltage": "sobrevoltaje", "cold": "fría",
         "failing": "fallando", "wireless": "inalámbrica", "dock": "base"
       }, w, w)
@@ -102,7 +102,7 @@ widget "fetch" {
       battery: "电池"; apps: "应用"; byDefault: "默认"; phone: "手机"; device: "设备"; hardware: "硬件"
       network: "网络"; launcher: "启动器"; security: "安全补丁"; build: "版本号"; locale: "语言"; cores: "核心"
       storage: "存储"; speed: "网速"; received: "接收"; sent: "发送"; mobile: "移动数据"
-      level: "电量"; temperature: "温度"; voltage: "电压"; health: "健康度"; cycles: "循环次数"
+      level: "电量"; temperature: "温度"; voltage: "电压"; health: "健康状况"; cycles: "循环次数"
       technology: "类型"; version: "版本"; explicit: "手动安装"; upgraded: "上次升级"; never: "从未"
       unknown: "未知"; installLinux: "安装 linux"
       notInstalled: "未安装。arch linux arm 为启动器带来终端、智能体和 pacman。"
@@ -121,7 +121,7 @@ widget "fetch" {
       battery: "電池"; apps: "應用程式"; byDefault: "預設"; phone: "手機"; device: "裝置"; hardware: "硬體"
       network: "網路"; launcher: "啟動器"; security: "安全性更新"; build: "版本號碼"; locale: "語言"; cores: "核心"
       storage: "儲存空間"; speed: "網路速度"; received: "接收"; sent: "傳送"; mobile: "行動數據"
-      level: "電量"; temperature: "溫度"; voltage: "電壓"; health: "健康度"; cycles: "循環次數"
+      level: "電量"; temperature: "溫度"; voltage: "電壓"; health: "健康狀況"; cycles: "循環次數"
       technology: "類型"; version: "版本"; explicit: "手動安裝"; upgraded: "上次升級"; never: "從未"
       unknown: "未知"; installLinux: "安裝 linux"
       notInstalled: "未安裝。arch linux arm 為啟動器帶來終端機、AI 代理和 pacman。"
@@ -495,7 +495,7 @@ widget "fetch" {
       network: "verkko"; launcher: "käynnistin"; security: "tietoturva"; build: "koontiversio"; locale: "kieli"; cores: "ytimet"
       storage: "tallennustila"; speed: "nopeus"; received: "vastaanotettu"; sent: "lähetetty"; mobile: "mobiili"
       level: "varaus"; temperature: "lämpötila"; voltage: "jännite"; health: "kunto"; cycles: "lataussyklit"
-      technology: "tekniikka"; version: "versio"; explicit: "itse asennetut"; upgraded: "päivitetty"; never: "ei koskaan"
+      technology: "tekniikka"; version: "versio"; explicit: "itse asennettua"; upgraded: "päivitetty"; never: "ei koskaan"
       unknown: "tuntematon"; installLinux: "asenna linux"
       notInstalled: "ei asennettu. arch linux arm tuo käynnistimeen päätteen, agentit ja pacmanin."
       upTo: ghz => " · enintään ${ghz} GHz"
@@ -575,7 +575,7 @@ widget "fetch" {
       appCount: n => "${n} " + (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? "aplikacije" : "aplikacija")
       word: w => get({
         "charging": "puni se", "plugged in": "priključeno", "on battery": "na bateriji", "good": "dobro",
-        "overheating": "pregrijavanje", "dead": "neispravna", "over voltage": "prenapon", "cold": "prehladna",
+        "overheating": "pregrijavanje", "dead": "neispravno", "over voltage": "prenapon", "cold": "prehladno",
         "failing": "kvar", "wireless": "bežično", "dock": "dok"
       }, w, w)
     }
@@ -607,7 +607,7 @@ widget "fetch" {
       unknown: "neznano"; installLinux: "namesti linux"
       notInstalled: "ni nameščen. arch linux arm zaganjalniku doda terminal, agente in pacman."
       upTo: ghz => " · do ${ghz} GHz"
-      androidApps: n => "${n} android " + (n % 100 == 1 ? "aplikacija" : n % 100 == 2 ? "aplikaciji" : n % 100 == 3 || n % 100 == 4 ? "aplikacije" : "aplikacij")
+      androidApps: n => "${n} " + (n % 100 == 1 ? "aplikacija" : n % 100 == 2 ? "aplikaciji" : n % 100 == 3 || n % 100 == 4 ? "aplikacije" : "aplikacij") + " za android"
       appCount: n => "${n} " + (n % 100 == 1 ? "aplikacija" : n % 100 == 2 ? "aplikaciji" : n % 100 == 3 || n % 100 == 4 ? "aplikacije" : "aplikacij")
       word: w => get({
         "charging": "se polni", "plugged in": "priključeno", "on battery": "na bateriji", "good": "dobro",

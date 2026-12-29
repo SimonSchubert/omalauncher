@@ -171,6 +171,6 @@
     <string name="voice_assistant_on">giữ nút nguồn hoặc vuốt vào từ một góc dưới để nói chuyện khi đang ở bất kỳ ứng dụng nào</string>
     <string name="voice_assistant_off">chọn %1$s làm ứng dụng trợ lý kỹ thuật số. sau đó giữ nút nguồn hoặc vuốt vào từ một góc dưới để nói chuyện khi đang ở bất kỳ ứng dụng nào</string>
     <string name="voice_assistant_texts">android cũng cho trợ lý truy cập tin nhắn và nhật ký cuộc gọi của bạn. tiện ích vẫn không dùng được chúng cho đến khi bạn cho phép</string>
-    <string name="voice_no_tts">điện thoại này không có chuyển văn bản thành giọng nói: câu trả lời không được đọc to</string>
+    <string name="voice_no_tts">điện thoại này không có trình chuyển văn bản thành giọng nói: câu trả lời không được đọc to</string>
     <string name="voice_cant_read_aloud">không đọc to được câu trả lời; đã cài giọng đọc cho ngôn ngữ đó chưa?</string>
 </resources>

@@ -7,7 +7,7 @@ PLOCHA A WIDGETY
 • Stránky s widgety a připnutými aplikacemi v mřížce
 • Vestavěné widgety s datem, počasím a informacemi o systému
 • Celoobrazovkové widgety: celá stránka nakreslená jako jeden celek, třeba stránka mangy, terminál nebo plakát ve stylu Bauhausu
-• Obchod s widgety, malými aplikacemi a hrami, které jsou napsané v malém otevřeném jazyce a můžete je sami upravovat
+• Obchod s běžnými i celoobrazovkovými widgety, malými aplikacemi a hrami, které jsou napsané v malém otevřeném jazyce a můžete je sami upravovat
 • Zásuvka aplikací s vyhledáváním ve všech aplikacích pro Android
 
 ARCH LINUX (VOLITELNÝ)
@@ -23,7 +23,7 @@ PROGRAMOVACÍ AGENTI
 S nainstalovaným Linuxem můžete ze zadávacího řádku v dolní části plochy poslat úkol programovacímu agentovi, jako je Claude Code, Codex, Copilot, Grok nebo opencode, který se otevře v terminálu. Agent vám také může vytvořit widget.
 
 HLAS
-Klepněte na tlačítko hlasu a mluvte se svým programovacím agentem. Odpovídá nahlas, ukazuje, co dělá, a než spustí příkaz nebo změní soubor, zeptá se. Raději píšete? Přepněte na psaní a odpovědi si čtěte. Řeč rozpoznává Android, nebo pokud si ho stáhnete, model ve vašem telefonu, takže se do Linuxu dostane jen text.
+Klepněte na tlačítko hlasu a mluvte se svým programovacím agentem. Odpovídá nahlas, ukazuje, co dělá, a než spustí příkaz nebo změní soubor, zeptá se. Raději píšete? Přepněte na psaní a odpovědi si čtěte. Řeč rozpoznává Android nebo, pokud si ho stáhnete, model ve vašem telefonu, takže se do Linuxu dostane jen text.
 
 KLÁVESOVÉ ZKRATKY
 S hardwarovou klávesnicí: Super+T otevře terminál, Super+D zásuvku aplikací, Super+1 až 9 přepíná stránky a Super+W zavře okno.

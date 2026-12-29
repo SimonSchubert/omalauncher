@@ -61,7 +61,7 @@
 
     <string name="store_needs_newer_detail">requiere un launcher más nuevo (owl %1$d); actualiza el launcher para instalarlo</string>
     <string name="store_ai_rating">valoración por IA</string>
-    <string name="store_ai_rating_how">No son reseñas de personas. A cada modelo de IA de abajo se le mostró esto junto a otros de la tienda muchas veces, y en cada una eligió cuál se ve más pulido y cuál preferirías seguir usando. Esas elecciones ordenan toda la tienda, y las estrellas son el promedio de sus valoraciones.</string>
+    <string name="store_ai_rating_how">No son reseñas de personas. A cada modelo de IA de abajo se le mostró esto junto a otros de la tienda muchas veces, y en cada una eligió cuál se ve más pulido y cuál preferiría seguir usando. Esas elecciones ordenan toda la tienda, y las estrellas son el promedio de sus valoraciones.</string>
     <string name="store_ai_rating_close">cerrar</string>
     <string name="store_ai_rating_by">clasificado por</string>
     <string name="store_rating_claude">Claude</string>

@@ -169,7 +169,7 @@ panel "app drawer" {
       pin: "přidat na plochu"; info: "informace o aplikaci"; uninstall: "odinstalovat"; remove: "odebrat"; edit: "upravit"; voice: "upravit hlasem"; share: "sdílet"
       settings: "nastavení"; turnOn: "zapnout"; pause: "pozastavit"; installing: "instaluje se…"; installLinux: "nainstalovat linux"
       open: "otevřít"; ask: "zeptat se"; askInstallLinux: "zeptat se agenta · nainstalovat linux"; askInstallAgent: "zeptat se agenta · nainstalovat ho"
-      askAgent: (bin, text) => "zeptat se ${bin}: ${text}"
+      askAgent: (bin, text) => "dotaz pro ${bin}: ${text}"
     }
     hu {
       personal: "személyes"; work: "munkahelyi"; apps: "appok"; linux: "linux"; shortcuts: "parancsikonok"; android: "android"
@@ -264,13 +264,13 @@ panel "app drawer" {
       workApps: "служебни приложения"; workPaused: "служебните приложения са на пауза"; linuxApps: "приложения на linux"; appStore: "магазин"
       pin: "към началния екран"; info: "за приложението"; uninstall: "деинсталиране"; remove: "премахване"; edit: "редактиране"; voice: "редактиране с глас"; share: "споделяне"
       settings: "настройки"; turnOn: "включване"; pause: "пауза"; installing: "инсталиране…"; installLinux: "инсталиране на linux"
-      open: "отваряне"; ask: "питане"; askInstallLinux: "питане на агент · инсталиране на linux"; askInstallAgent: "питане на агент · инсталиране на агент"
-      askAgent: (bin, text) => "питане на ${bin}: ${text}"
+      open: "отваряне"; ask: "питане"; askInstallLinux: "въпрос към агент · инсталиране на linux"; askInstallAgent: "въпрос към агент · инсталиране на агент"
+      askAgent: (bin, text) => "въпрос към ${bin}: ${text}"
     }
     sl {
       personal: "osebno"; work: "služba"; apps: "aplikacije"; linux: "linux"; shortcuts: "bližnjice"; android: "android"
-      workApps: "službene aplikacije"; workPaused: "službene aplikacije so začasno ustavljene"; linuxApps: "aplikacije za linux"; appStore: "trgovina"
-      pin: "dodaj na začetni zaslon"; info: "o aplikaciji"; uninstall: "odmesti"; remove: "odstrani"; edit: "uredi"; voice: "uredi z glasom"; share: "deli"
+      workApps: "delovne aplikacije"; workPaused: "delovne aplikacije so začasno ustavljene"; linuxApps: "aplikacije za linux"; appStore: "trgovina"
+      pin: "dodaj na začetni zaslon"; info: "podatki o aplikaciji"; uninstall: "odmesti"; remove: "odstrani"; edit: "uredi"; voice: "uredi z glasom"; share: "deli"
       settings: "nastavitve"; turnOn: "vklopi"; pause: "začasno ustavi"; installing: "nameščanje…"; installLinux: "namesti linux"
       open: "odpri"; ask: "vprašaj"; askInstallLinux: "vprašaj agenta · namesti linux"; askInstallAgent: "vprašaj agenta · namesti ga"
       askAgent: (bin, text) => "vprašaj ${bin}: ${text}"

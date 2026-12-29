@@ -224,5 +224,5 @@
     <string name="store_share_host_status">odpověď z %1$s: %2$d</string>
     <string name="store_share_host_unexpected">z %1$s přišlo něco nečekaného</string>
     <string name="store_share_host_unreachable">k %1$s se nejde připojit</string>
-    <string name="store_share_host_gone">vypršela platnost nebo to bylo z %1$s smazáno</string>
+    <string name="store_share_host_gone">platnost vypršela nebo byl obsah z %1$s smazán</string>
 </resources>

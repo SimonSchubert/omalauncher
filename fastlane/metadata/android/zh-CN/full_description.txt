@@ -1,4 +1,4 @@
-Omalauncher 是一款适合键盘操作的启动器，把 Omarchy 的外观带到 Android 上，还能在手机应用旁边运行完整的 Arch Linux ARM 系统。
+Omalauncher 是一款适合键盘操作的启动器，把 Omarchy 的外观带到 Android 上，还能在使用手机应用的同时运行完整的 Arch Linux ARM 系统。
 
 主题
 从 23 款 Omarchy 主题中挑选：Tokyo Night、Catppuccin、Gruvbox、Nord、Rose Pine、Kanagawa、Everforest 等。每款主题都会给整个启动器换上配色，并自带壁纸，也可以设为动态壁纸。

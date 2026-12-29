@@ -69,8 +69,8 @@
     <string name="style_strip_stock">standaard</string>
     <string name="style_strip_edited">bewerkt</string>
     <string name="style_strip_back_to_stock">terug naar standaard</string>
-    <string name="style_strip_gone">%1$s is weg, dus de standaard-app-balk wordt getoond</string>
-    <string name="style_strip_restore_title">terug naar de standaard-app-balk?</string>
+    <string name="style_strip_gone">%1$s is weg, dus de standaardbalk wordt getoond</string>
+    <string name="style_strip_restore_title">terug naar de standaardbalk?</string>
     <string name="style_strip_restore_message">Je strip.owl wordt vervangen door die van deze launcher.</string>
     <string name="style_replace">vervangen</string>
     <string name="style_browse">bladeren</string>
@@ -140,7 +140,7 @@
     <string name="gestures_double_tap_nothing">dubbeltikken doet niets</string>
     <string name="gestures_until_fixed">%1$s tot het is opgelost: %2$s</string>
     <string name="gestures_keybar_until_fixed">je ziet de standaard-toetsenbalk in de terminal tot het is opgelost: %1$s</string>
-    <string name="gestures_strip_until_fixed">je ziet de standaard-app-balk tot het is opgelost: %1$s</string>
+    <string name="gestures_strip_until_fixed">je ziet de standaardversie van de app-balk tot het is opgelost: %1$s</string>
     <string name="style_parallax">parallax van achtergrond</string>
     <string name="gestures_store">meer panelen in de winkel</string>
     <string name="style_app_animation">animatie bij openen van apps</string>

@@ -73,17 +73,17 @@
     <string name="linux_welcome_title">omarchy на головному екрані</string>
     <string name="linux_welcome_body">Теми й шпалери Omarchy, ваші Android-додатки та віджети на головному екрані. Arch Linux додасть термінальні додатки та ШІ-агентів — зараз або пізніше в налаштуваннях.</string>
     <string name="linux_welcome_linux">linux</string>
-    <string name="linux_welcome_choice">також налаштувати Arch Linux</string>
+    <string name="linux_welcome_choice">також встановити Arch Linux</string>
     <string name="linux_welcome_choice_detail">термінальні додатки, агенти, pacman · ~1 ГБ завантаження, 3 ГБ місця</string>
     <string name="linux_welcome_start">почати</string>
-    <string name="linux_welcome_start_linux">почати й налаштувати linux</string>
+    <string name="linux_welcome_start_linux">почати й встановити linux</string>
     <string name="linux_welcome_start_hint">Шпалери теми завантажаться одразу, а інші теми Omarchy (близько 70 МБ) — у фоні.</string>
     <string name="linux_welcome_start_linux_hint">Linux завантажує близько 1 ГБ, тож краще через Wi-Fi, і займає 3 ГБ місця. Він встановлюється у фоні за 10–20 хвилин; головний екран готовий одразу.</string>
     <string name="linux_welcome_getting">завантаження теми %1$s</string>
     <string name="linux_welcome_theme_failed">тема не завантажилася</string>
     <string name="linux_welcome_wallpaper">завантажити її шпалери</string>
     <string name="linux_welcome_skip">продовжити без шпалер</string>
-    <string name="linux_welcome_skip_hint">Кольори теми однаково застосуються. Лаунчер спробує ще раз пізніше, або завантажте їх у налаштуваннях › стиль.</string>
+    <string name="linux_welcome_skip_hint">Кольори теми однаково застосуються. Лаунчер спробує ще раз пізніше, або завантажте шпалери в налаштуваннях › стиль.</string>
 
     <string name="linux_agents_label">ШІ-агенти</string>
     <string name="linux_agents_hint">Виберіть будь-які, щоб встановити разом із Linux. Додати чи видалити їх можна пізніше в налаштуваннях.</string>
@@ -192,7 +192,7 @@
     <string name="share_in_saving">збереження в linux…</string>
     <string name="share_in_saved">збережено в ~/Downloads</string>
     <string name="share_in_failed">не вдалося зберегти в linux</string>
-    <string name="share_in_no_linux">linux ще не налаштовано</string>
+    <string name="share_in_no_linux">linux ще не встановлено</string>
 
     <string name="link_title">під\'єднати пристрій</string>
     <string name="link_ask">%1$s хоче під\'єднатися до цього пристрою</string>

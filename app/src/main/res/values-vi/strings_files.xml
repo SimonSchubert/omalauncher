@@ -72,7 +72,7 @@
     <string name="editor_key_undo">hoàn tác</string>
     <string name="editor_key_redo">làm lại</string>
     <string name="editor_home_title">trình chỉnh sửa</string>
-    <string name="editor_new">mới</string>
+    <string name="editor_new">tạo</string>
     <string name="editor_browse">duyệt tệp</string>
     <string name="editor_recent">gần đây</string>
     <string name="editor_recent_empty">Tệp bạn chỉnh sửa sẽ hiện ở đây.</string>

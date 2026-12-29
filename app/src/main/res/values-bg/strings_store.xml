@@ -205,7 +205,7 @@
     <string name="store_shared_not_link">не е връзка към уиджет</string>
     <string name="store_shared_damaged">връзката е повредена</string>
     <string name="store_shared_cut_short">връзката е непълна</string>
-    <string name="store_shared_too_big">уиджетът е над %1$d KB</string>
+    <string name="store_shared_too_big">уиджетът е над %1$d КБ</string>
     <string name="store_shared_not_text">уиджетът не е текст</string>
     <string name="store_share_host_status">%1$s отговори с %2$d</string>
     <string name="store_share_host_unexpected">%1$s изпрати нещо неочаквано</string>

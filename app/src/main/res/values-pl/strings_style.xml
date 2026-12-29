@@ -73,12 +73,12 @@
 
     <!-- The terminal key bar's file, keybar.owl. -->
     <string name="style_keys">klawisze</string>
-    <string name="style_keybar_removed">usunięty</string>
-    <string name="style_keybar_errors">ma błędy</string>
-    <string name="style_keybar_stock">domyślny</string>
-    <string name="style_keybar_edited">zmieniony</string>
+    <string name="style_keybar_removed">usunięte</string>
+    <string name="style_keybar_errors">z błędami</string>
+    <string name="style_keybar_stock">domyślne</string>
+    <string name="style_keybar_edited">zmienione</string>
     <string name="style_keybar_edit">edytuj z agentem</string>
-    <string name="style_keybar_back_to_stock">przywróć domyślny</string>
+    <string name="style_keybar_back_to_stock">przywróć domyślne</string>
     <!-- %1$s is the file name, keybar.owl. -->
     <string name="style_keybar_gone">brak pliku %1$s, więc widać domyślne klawisze</string>
     <string name="style_keybar_restore_title">przywrócić domyślne klawisze?</string>

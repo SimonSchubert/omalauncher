@@ -87,7 +87,7 @@
     <string name="store_added_panel">✓ v nastavitvah potez</string>
     <string name="store_added_keybar">✓ v mapi s pripomočki</string>
     <string name="store_needs_linux_app">potrebuje Linux: ukaze izvaja v Archu, zato se v predalu z aplikacijami prikaže, ko v nastavitvah namestite Linux</string>
-    <string name="store_needs_linux_widget">potrebuje Linux: ukaze izvaja v Archu, zato čaka kot ograda, dokler v nastavitvah ne namestite Linuxa</string>
+    <string name="store_needs_linux_widget">potrebuje Linux: ukaze izvaja v Archu, zato je na njegovem mestu le obvestilo, dokler v nastavitvah ne namestite Linuxa</string>
     <string name="store_installs_packages">namesti pakete: %1$s</string>
     <string name="store_packages_none">nobenega</string>
     <string name="store_runs_no_commands">ne izvaja ukazov</string>

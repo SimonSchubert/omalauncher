@@ -175,7 +175,7 @@
     <string name="store_theme_cant_move">ย้ายธีมไปยังตำแหน่งที่ต้องการไม่ได้</string>
     <string name="store_panels_title">ร้านแผง</string>
     <string name="store_panel_gesture_title">เปิด %1$s ด้วย</string>
-    <string name="store_panel_instead">แทน %1$s</string>
+    <string name="store_panel_instead">แทนที่: %1$s</string>
     <string name="store_panel_not_now">ไว้ทีหลัง</string>
     <string name="store_panel_on">✓ เปิดด้วยการ%1$s</string>
     <string name="store_panel_pick">เลือกท่าทางสัมผัส</string>

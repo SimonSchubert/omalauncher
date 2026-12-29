@@ -19,7 +19,7 @@
     <string name="style_icon_only">bara ikon</string>
     <string name="style_recent_apps">senaste appar</string>
     <string name="style_shown">visas</string>
-    <string name="style_hidden">dolt</string>
+    <string name="style_hidden">döljs</string>
     <string name="style_empty_page_left">tom sida till vänster</string>
     <string name="style_empty_page_right">tom sida till höger</string>
     <string name="style_columns">kolumner</string>
@@ -50,8 +50,8 @@
     <string name="style_preview">förhandsvisning</string>
     <string name="style_preview_app">app</string>
     <string name="style_reset">återställ</string>
-    <string name="style_differ_step">de skiljer sig i style.toml; ett steg ställer in alla</string>
-    <string name="style_differ">de skiljer sig</string>
+    <string name="style_differ_step">de skiljer sig åt i style.toml; ett steg ställer in alla</string>
+    <string name="style_differ">de skiljer sig åt</string>
     <string name="style_custom">eget: %1$s, från style.toml</string>
     <string name="style_more_settings">fler inställningar, som färger på kanter och fält: %1$s</string>
     <string name="style_keys">tangenter</string>
@@ -132,8 +132,8 @@
     <string name="gestures_edit">redigera</string>
     <string name="gestures_lock_on">skärmlåset är på</string>
     <string name="gestures_lock_off">skärmlåset är av</string>
-    <string name="gestures_lock_why">android låter bara en launcher låsa skärmen genom en tillgänglighetstjänst. omalaunchers låter också agenter i linux använda skärmen. slå på den i listan som öppnas</string>
-    <string name="gestures_hint">paneler är owl-filer, även applådan: redigera dem som widgetar, eller skapa en med din agent från startskärmens meny. när svep uppåt inte öppnar något öppnas applådan ändå om du trycker på raden</string>
+    <string name="gestures_lock_why">i android kan en launcher bara låsa skärmen genom en tillgänglighetstjänst. omalaunchers tjänst låter också agenter i linux använda skärmen. slå på den i listan som öppnas</string>
+    <string name="gestures_hint">paneler är owl-filer, även applådan: redigera dem som widgetar, eller skapa en med din agent från startskärmens meny. när svep uppåt inte öppnar något öppnas applådan ändå om du trycker på promptraden</string>
     <string name="gestures_stock_drawer">originalapplådan</string>
     <string name="gestures_drawer_shows">applådan visar %1$s</string>
     <string name="gestures_swipe_down_nothing">svep nedåt öppnar inget</string>

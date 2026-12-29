@@ -33,7 +33,7 @@
     <string name="settings_permissions">engedélyek</string>
     <string name="settings_permissions_subtitle">mikrofon, helyadatok, fájlok, …</string>
     <string name="permissions_note">a widgetek és az ügynökök mindent használhatnak, ami itt be van kapcsolva. a kapcsolókat az android kezeli: a bekapcsolás engedélyt kér, a kikapcsolás megnyitja az android megfelelő beállítását</string>
-    <string name="permissions_mic_uses">a beviteli sáv mikrofonja, a Hang és a figyelő widgetek</string>
+    <string name="permissions_mic_uses">a beviteli sáv mikrofonja, a Hang és a mikrofont használó widgetek</string>
     <string name="permissions_location_uses">hozzávetőleges · például az időjárás-widgetnek, amíg a képernyőn van · ügynököknek az omalauncher location paranccsal</string>
     <string name="permissions_calendar_uses">az események, csak olvasásra · naptárwidgetek · ügynököknek az omalauncher calendar paranccsal</string>
     <string name="permissions_call_log">híváslista</string>
@@ -98,7 +98,7 @@
     <string name="backup_part_settings">egyéb beállítások</string>
     <string name="backup_part_settings_about">nyelv, hang, szerkesztő</string>
     <string name="backup_import_about">az ittenieket a fájl tartalmára cseréli. a többi widgeted megmarad. nem vonható vissza: amit meg akarsz tartani, előbb exportáld. a launcher újraindul, a nyitott linuxos alkalmazások bezárulnak.</string>
-    <string name="backup_imported_todo">ha ez új telepítés, állítsd be újra: engedélyek, omalauncher mint kezdőalkalmazás, a telefon mappái, élő háttérkép, linux, csatlakoztatott eszközök, kitűzött parancsikonok, valamint a widgetek jelszavai és kulcsai, ha nem importáltad őket.</string>
+    <string name="backup_imported_todo">ha ez új telepítés, állítsd be újra: engedélyek, omalauncher mint kezdőalkalmazás, telefonos mappák, élő háttérkép, linux, csatlakoztatott eszközök, kitűzött parancsikonok, valamint a widgetek jelszavai és kulcsai, ha nem importáltad őket.</string>
     <string name="backup_left_out_with_keys">nincs a fájlban: a linux és minden benne, valamint a csatlakoztatott eszközök. a launcher eltávolítása törli őket.</string>
     <string name="backup_part_keys">jelszavak és kulcsok</string>
     <string name="backup_part_keys_about">a widgetekben mentettek, egy általad választott jelszóval védve</string>
@@ -106,13 +106,13 @@
     <string name="backup_password">jelszó</string>
     <string name="backup_password_again">jelszó újra</string>
     <string name="backup_password_new">válassz jelszót</string>
-    <string name="backup_password_about">ez védi a fájlban lévő jelszavakat és kulcsokat. nélküle nem importálhatók, és senki sem tudja visszaállítani.</string>
+    <string name="backup_password_about">ez védi a fájlban lévő jelszavakat és kulcsokat. nélküle nem importálhatók, és ha elfelejted, senki sem tudja visszaállítani.</string>
     <string name="backup_password_import">a fájl jelszavakat és kulcsokat tartalmaz. írd be a jelszavát, vagy hagyd üresen, ha nélkülük importálnál.</string>
     <string name="backup_password_wrong">hibás jelszó</string>
     <string name="backup_password_short">legalább %1$d karakter</string>
     <string name="backup_passwords_differ">a jelszavak nem egyeznek</string>
     <string name="backup_part_linux_apps">linuxos alkalmazások</string>
-    <string name="backup_part_linux_apps_about">az általad telepítettek listája. importálás után a beállítások › csomagok újra telepítheti őket.</string>
+    <string name="backup_part_linux_apps_about">az általad telepítettek listája. importálás után a beállítások › csomagok alatt újratelepítheted őket.</string>
     <string name="backup_part_none">nincs</string>
     <string name="settings_packages_missing">%1$d hiányzik. koppints a telepítéshez</string>
 </resources>

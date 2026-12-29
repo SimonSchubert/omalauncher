@@ -10,7 +10,7 @@
     <string name="files_home">saját mappa</string>
     <string name="files_place_config">konfiguráció</string>
     <string name="files_place_downloads">letöltések</string>
-    <string name="files_place_phone_folders">a telefon mappái</string>
+    <string name="files_place_phone_folders">telefonos mappák</string>
     <string name="files_add_phone_folder">telefonos mappa hozzáadása</string>
     <string name="files_no_phone_folders">még nincsenek telefonos mappák: a menüből adhatsz hozzá</string>
     <string name="files_place_system">rendszer</string>
@@ -57,7 +57,7 @@
     <string name="editor_find">keresés</string>
     <string name="editor_no_wrap">sortörés kikapcsolása</string>
     <string name="editor_wrap">sortörés bekapcsolása</string>
-    <string name="editor_show_in_files">megjelenítés a fájlok között</string>
+    <string name="editor_show_in_files">megjelenítés a Fájlokban</string>
     <string name="editor_open_in_micro">megnyitás a micróban</string>
     <string name="editor_save_confirm">mented ezt: %1$s?</string>
     <string name="editor_save_confirm_message">Vannak még nem mentett módosításaid.</string>

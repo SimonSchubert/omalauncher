@@ -38,7 +38,7 @@
     <string name="permissions_location_uses">aproximativă · widgeturi precum vremea, cât sunt pe ecran · agenți cu omalauncher location</string>
     <string name="permissions_calendar_uses">evenimentele tale, doar citire · widgeturi de calendar · agenți cu omalauncher calendar</string>
     <string name="permissions_call_log">istoricul apelurilor</string>
-    <string name="permissions_call_log_uses">apelurile tale și ștergerea celor pe care le glisezi · aplicații de telefon</string>
+    <string name="permissions_call_log_uses">apelurile tale și ștergerea celor pe care le elimini prin glisare · aplicații de telefon</string>
     <string name="permissions_sms">mesaje text</string>
     <string name="permissions_sms_uses">mesajele tale și trimiterea celor pe care le scrii · aplicații și widgeturi de mesagerie</string>
     <string name="permissions_contacts">agendă</string>
@@ -100,7 +100,7 @@
     <string name="backup_part_settings_about">limbă, voce, editor</string>
     <string name="backup_import_about">înlocuiește ce e aici cu ce e în fișier. celelalte widgeturi ale tale rămân. acțiunea nu poate fi anulată: ca să păstrezi ce ai, exportă mai întâi. launcherul repornește, iar aplicațiile linux deschise se închid.</string>
     <string name="backup_imported_todo">dacă e o instalare nouă, configurează din nou: permisiunile, omalauncher ca ecran de pornire, dosarele din telefon, imaginea de fundal animată, linux, dispozitivele conectate, comenzile rapide fixate ale aplicațiilor și, dacă nu le-ai importat, parolele și cheile din widgeturi.</string>
-    <string name="backup_left_out_with_keys">nu sunt în fișier: linux și tot ce conține și dispozitivele conectate. dezinstalarea launcherului le șterge.</string>
+    <string name="backup_left_out_with_keys">nu sunt în fișier: linux cu tot ce conține și dispozitivele conectate. dezinstalarea launcherului le șterge.</string>
     <string name="backup_part_keys">parole și chei</string>
     <string name="backup_part_keys_about">cele salvate în widgeturi, protejate cu o parolă aleasă de tine</string>
     <string name="backup_replaced">widgeturile acestea sunt în ambele locuri. cele din fișier, cu valorile lor salvate, le înlocuiesc pe ale tale: %1$s</string>

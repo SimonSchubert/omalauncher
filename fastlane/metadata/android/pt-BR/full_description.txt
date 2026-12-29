@@ -1,4 +1,4 @@
-Omalauncher é uma tela inicial feita para o teclado que traz o visual do Omarchy para o Android e pode rodar um sistema Arch Linux ARM completo junto com os seus apps.
+O Omalauncher é uma tela inicial fácil de usar com o teclado, que traz o visual do Omarchy para o Android e pode rodar um sistema Arch Linux ARM completo junto com os seus apps.
 
 TEMAS
 Escolha entre 23 temas do Omarchy: Tokyo Night, Catppuccin, Gruvbox, Nord, Rose Pine, Kanagawa, Everforest e outros. Cada tema colore o launcher inteiro e vem com papéis de parede próprios, que também dá para usar como papel de parede animado.

@@ -1,14 +1,14 @@
-Omalauncher je domovská obrazovka priateľská ku klávesnici, ktorá prináša vzhľad Omarchy na Android a popri aplikáciách v telefóne dokáže spustiť plnohodnotný systém Arch Linux ARM.
+Omalauncher je launcher, ktorý sa dobre ovláda aj z klávesnice. Prináša na Android vzhľad Omarchy a popri aplikáciách v telefóne dokáže spustiť plnohodnotný systém Arch Linux ARM.
 
 MOTÍVY
 Vyberte si z 23 motívov Omarchy: Tokyo Night, Catppuccin, Gruvbox, Nord, Rose Pine, Kanagawa, Everforest a ďalšie. Každý motív zafarbí celý launcher a má vlastné tapety, ktoré môžete použiť aj ako živú tapetu.
 
-PLOCHA, WIDGETY A OBRAZOVKY
+PLOCHA A WIDGETY
 • Stránky s widgetmi a pripnutými aplikáciami v mriežke
 • Vstavané widgety s dátumom, počasím a informáciami o systéme
-• Obrazovky: celá stránka nakreslená ako jeden celok, napríklad strana mangy, terminál alebo plagát v štýle Bauhausu
-• Obchod s widgetmi, obrazovkami, malými aplikáciami a hrami, napísanými v malom otvorenom jazyku, ktorý môžete sami upravovať
-• Zásuvka aplikácií s vyhľadávaním vo všetkých aplikáciách pre Android
+• Celoobrazovkové widgety: celá stránka nakreslená ako jeden celok, napríklad strana mangy, terminál alebo plagát v štýle Bauhausu
+• Obchod s widgetmi (aj celoobrazovkovými), malými aplikáciami a hrami, ktoré sú napísané v malom otvorenom jazyku a môžete si ich sami upraviť
+• Zásuvka so všetkými vašimi aplikáciami pre Android a s vyhľadávaním
 
 ARCH LINUX (VOLITEĽNÝ)
 Launcher funguje aj bez neho. Ak ho chcete, Omalauncher stiahne Arch Linux ARM a spustí ho cez proot, bez rootu.
@@ -20,7 +20,7 @@ Launcher funguje aj bez neho. Ak ho chcete, Omalauncher stiahne Arch Linux ARM a
 • Váš motív sa použije aj na linuxové aplikácie
 
 PROGRAMOVACÍ AGENTI
-S nainštalovaným Linuxom pošle riadok v dolnej časti plochy zadanie programovaciemu agentovi, ako je Claude Code, Codex, Copilot, Grok alebo opencode, ktorý sa otvorí v termináli. Agent vám môže vytvoriť aj widget.
+S nainštalovaným Linuxom pošlete z riadka na zadávanie v dolnej časti plochy úlohu programovaciemu agentovi, ako je Claude Code, Codex, Copilot, Grok alebo opencode, ktorý sa otvorí v termináli. Agent vám môže vytvoriť aj widget.
 
 HLAS
 Klepnite na tlačidlo hlasu a hovorte so svojím programovacím agentom. Odpovedá nahlas, ukazuje, čo robí, a skôr než spustí príkaz alebo zmení súbor, opýta sa. Radšej píšete? Prepnite na písanie a odpovede si čítajte. Reč rozpoznáva Android alebo, ak si ho stiahnete, model vo vašom telefóne, takže sa do Linuxu dostane iba text.

@@ -31,8 +31,8 @@
     <string name="settings_local_network">lokalt netværk</string>
     <string name="settings_local_network_subtitle">lad widgets og linux nå din printer, home assistant, …</string>
     <string name="settings_permissions">tilladelser</string>
-    <string name="settings_permissions_subtitle">mikrofon, placering, filer, …</string>
-    <string name="permissions_note">widgets og agenter kan bruge alt, der er slået til her. android styrer kontakterne: slå til spørger dig, slå fra åbner androids indstillinger for det</string>
+    <string name="settings_permissions_subtitle">mikrofon, lokation, filer, …</string>
+    <string name="permissions_note">widgets og agenter kan bruge alt, der er slået til her. android styrer kontakterne: når du slår noget til, bliver du spurgt, og når du slår det fra, åbnes androids indstillinger for det</string>
     <string name="permissions_mic_uses">promptlinjens mikrofon, Stemme, widgets, der lytter</string>
     <string name="permissions_location_uses">omtrentlig · widgets som vejret, mens de vises · agenter med omalauncher location</string>
     <string name="permissions_calendar_uses">dine begivenheder, kun læsning · kalenderwidgets · agenter med omalauncher calendar</string>
@@ -45,7 +45,7 @@
     <string name="permissions_phone">telefonopkald</string>
     <string name="permissions_phone_uses">opkald, du starter fra en telefonapp</string>
     <string name="permissions_kept_calls">gemte opkald</string>
-    <string name="permissions_kept_calls_uses">opkald fra whatsapp, messenger og, uden opkaldshistorikken, telefonen, taget fra deres notifikationer · kun på telefonen · fra glemmer dem</string>
+    <string name="permissions_kept_calls_uses">opkald fra whatsapp, messenger og, uden opkaldshistorikken, telefonen, taget fra deres notifikationer · kun på telefonen · slår du det fra, glemmes de</string>
     <string name="permissions_bluetooth">bluetooth</string>
     <string name="permissions_bluetooth_uses">dine AirPods\' batterier og indstillinger · AirPods-widgets · agenter med omalauncher airpods</string>
     <string name="permissions_notifications_uses">linux, mens det kører, widgets, der giver dig besked</string>

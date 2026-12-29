@@ -66,8 +66,8 @@
     <string name="editor_save_confirm_message">Há alterações que ainda não foram salvas.</string>
     <string name="editor_discard">descartar</string>
     <string name="editor_key_left">esquerda</string>
-    <string name="editor_key_up">cima</string>
-    <string name="editor_key_down">baixo</string>
+    <string name="editor_key_up">para cima</string>
+    <string name="editor_key_down">para baixo</string>
     <string name="editor_key_right">direita</string>
     <string name="editor_key_undo">desfazer</string>
     <string name="editor_key_redo">refazer</string>

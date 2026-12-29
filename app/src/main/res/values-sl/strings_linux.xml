@@ -25,7 +25,7 @@
     </plurals>
     <string name="linux_log_retrying">%1$s; vnovičen poskus (%2$d od %3$d)</string>
     <string name="linux_log_step_failed">%1$s: ni uspelo: %2$s; poskusite znova v nastavitvah</string>
-    <string name="linux_log_agent_failed">%1$s: namestitev ni uspela; poskusite znova v nastavitve › agenti za programiranje</string>
+    <string name="linux_log_agent_failed">%1$s: namestitev ni uspela; poskusite znova v nastavitvah › agenti za programiranje</string>
     <string name="linux_error_no_space">premalo prostora: Linux potrebuje %1$s prostora, v telefonu ga je %2$s; sprostite ga nekaj in poskusite znova</string>
     <string name="linux_error_out_of_space">v telefonu je zmanjkalo prostora; Linux potrebuje približno %1$s; sprostite ga nekaj in poskusite znova</string>
     <string name="linux_error_http">prenos ni uspel: HTTP %1$d</string>
@@ -76,7 +76,7 @@
     <string name="linux_welcome_theme_failed">prenos teme ni uspel</string>
     <string name="linux_welcome_wallpaper">prenesi ozadje teme</string>
     <string name="linux_welcome_skip">nadaljuj brez ozadij</string>
-    <string name="linux_welcome_skip_hint">Barve teme se vseeno uporabijo. Zaganjalnik pozneje poskusi znova, lahko pa jih prenesete v nastavitve › slog.</string>
+    <string name="linux_welcome_skip_hint">Barve teme se vseeno uporabijo. Zaganjalnik pozneje znova poskusi prenesti ozadja, lahko pa jih prenesete sami v nastavitvah › slog.</string>
     <string name="linux_agents_label">agenti za programiranje</string>
     <string name="linux_agents_hint">Izberite, katere želite namestiti z Linuxom. Pozneje jih lahko dodate ali odstranite v nastavitvah.</string>
     <string name="linux_theme_label">tema</string>

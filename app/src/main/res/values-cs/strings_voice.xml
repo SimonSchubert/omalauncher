@@ -9,7 +9,7 @@
     <string name="voice_tap_over">klepnutím skočíte do řeči</string>
     <string name="voice_tap">klepněte a mluvte</string>
     <string name="voice_allow_all">povolit vše</string>
-    <string name="voice_new">nová</string>
+    <string name="voice_new">nová konverzace</string>
     <string name="voice_resume">pokračovat</string>
     <string name="voice_no_speech">Hlas potřebuje rozpoznávání řeči a tento telefon žádné nemá. Nainstalujte si ho, třeba Rozpoznávání a syntézu řeči od Googlu, a vyberte ho v nastavení hlasového vstupu Androidu. Nebo pište.</string>
     <string name="voice_input_settings">hlasový vstup</string>
@@ -136,7 +136,7 @@
     <string name="voice_message_waits">vaše zpráva pro %1$s se odešle, až tohle skončí</string>
     <string name="voice_assistant">asistent telefonu</string>
     <string name="voice_assistant_on">podržte vypínač nebo přejeďte z dolního rohu a můžete mluvit v jakékoli aplikaci</string>
-    <string name="voice_assistant_off">vyberte %1$s jako digitálního asistenta. pak podržte vypínač nebo přejeďte z dolního rohu a můžete mluvit v jakékoli aplikaci</string>
+    <string name="voice_assistant_off">vyberte %1$s jako aplikaci digitálního asistenta. pak podržte vypínač nebo přejeďte z dolního rohu a můžete mluvit v jakékoli aplikaci</string>
     <string name="voice_assistant_texts">android dá svému asistentovi i přístup k vašim zprávám a historii hovorů. widgety je ale mohou používat, až když to povolíte</string>
     <string name="voice_no_tts">v tomto telefonu není převod textu na řeč: odpovědi se nečtou nahlas</string>
     <string name="voice_cant_read_aloud">odpověď se nepodařilo přečíst nahlas; je nainstalovaný hlas pro její jazyk?</string>

@@ -75,7 +75,7 @@
     <string name="linux_welcome_theme_failed">no s\'ha descarregat el tema</string>
     <string name="linux_welcome_wallpaper">descarrega\'n el fons de pantalla</string>
     <string name="linux_welcome_skip">continua sense fons de pantalla</string>
-    <string name="linux_welcome_skip_hint">Els colors del tema s\'apliquen igualment. El launcher ho tornarà a provar més tard, o els pots descarregar a configuració › estil.</string>
+    <string name="linux_welcome_skip_hint">Els colors del tema s\'apliquen igualment. El launcher ho tornarà a provar més tard, o pots descarregar els fons a configuració › estil.</string>
     <string name="linux_agents_label">agents de programació</string>
     <string name="linux_agents_hint">Tria els que vulguis instal·lar amb Linux. Més endavant en pots afegir o treure a la configuració.</string>
     <string name="linux_theme_label">tema</string>

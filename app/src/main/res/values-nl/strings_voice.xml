@@ -126,7 +126,7 @@
     <string name="screen_ask_no">nee</string>
     <string name="screen_ask_allow">toestaan</string>
     <string name="screen_ask_always">altijd</string>
-    <string name="voice_home_bubble">zwevende knop op startscherm</string>
+    <string name="voice_home_bubble">zwevende spraakknop op startscherm</string>
     <string name="voice_screen">scherm</string>
     <string name="voice_screen_on">de agent kan het scherm zien en gebruiken</string>
     <string name="voice_screen_off">de agent kan het scherm niet zien</string>
@@ -135,7 +135,7 @@
     <string name="voice_assistant">assistent van de telefoon</string>
     <string name="voice_assistant_on">houd de aan/uit-knop ingedrukt of swipe vanuit een hoek onderaan om vanuit elke app te praten</string>
     <string name="voice_assistant_off">kies %1$s als app voor digitale assistent. houd daarna de aan/uit-knop ingedrukt of swipe vanuit een hoek onderaan om vanuit elke app te praten</string>
-    <string name="voice_assistant_texts">android geeft de assistent ook toegang tot je sms’jes en gespreksgeschiedenis. widgets kunnen ze pas gebruiken als je het toestaat</string>
+    <string name="voice_assistant_texts">android geeft de assistent ook toegang tot je sms\'jes en gespreksgeschiedenis. widgets kunnen ze pas gebruiken als je het toestaat</string>
     <string name="voice_no_tts">geen tekst-naar-spraak op deze telefoon: antwoorden worden niet voorgelezen</string>
     <string name="voice_cant_read_aloud">het antwoord kon niet worden voorgelezen; is er een stem voor de taal geïnstalleerd?</string>
 </resources>

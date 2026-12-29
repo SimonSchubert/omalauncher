@@ -22,7 +22,7 @@
     <string name="settings_linux_removing">eliminant…</string>
     <string name="settings_linux_not_installed">no instal·lat · instal·la Arch Linux per a aplicacions de terminal i agents</string>
     <string name="settings_agents">agents de programació</string>
-    <string name="settings_agents_default">per defecte: %1$s</string>
+    <string name="settings_agents_default">predeterminat: %1$s</string>
     <string name="settings_agents_install">instal·la Claude Code, OpenCode, …</string>
     <string name="settings_needs_linux">necessita linux</string>
     <string name="settings_packages">paquets</string>

@@ -70,7 +70,7 @@
     <string name="editor_key_up">nahoru</string>
     <string name="editor_key_down">dolů</string>
     <string name="editor_key_right">doprava</string>
-    <string name="editor_key_undo">zpět</string>
+    <string name="editor_key_undo">vrátit zpět</string>
     <string name="editor_key_redo">znovu</string>
     <string name="editor_home_title">editor</string>
     <string name="editor_new">nový</string>

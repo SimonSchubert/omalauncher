@@ -105,7 +105,7 @@
         <item quantity="other">%1$s pt · %2$d columnes en vertical</item>
     </plurals>
     <string name="pages_title">pàgines</string>
-    <string name="pages_intro">Les pàgines d\'inici, d\'esquerra a dreta. Arrossega\'n una amb ≡ per moure-la, o amb el teclat agafa ≡ amb Enter i mou-la amb les fletxes. L\'inici s\'obre a la primera amb mosaics; els widgets de pantalla completa que hi ha abans queden a l\'esquerra.</string>
+    <string name="pages_intro">Les pàgines d\'inici, d\'esquerra a dreta. Arrossega\'n una amb ≡ per moure-la, o amb el teclat agafa ≡ amb Enter i mou-la amb les fletxes. L\'inici s\'obre a la primera amb widgets o aplicacions; els widgets de pantalla completa que hi ha abans queden a l\'esquerra.</string>
     <string name="pages_loading">carregant…</string>
     <string name="pages_remove_named">vols treure %1$s?</string>
     <string name="pages_remove_page">vols treure aquesta pàgina?</string>

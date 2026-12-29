@@ -60,7 +60,7 @@
     <string name="home_settings">paramètres</string>
 
     <string name="home_linux_window">Linux</string>
-    <string name="home_news_off">ne plus afficher les annonces</string>
+    <string name="home_news_off">ne plus afficher les actualités</string>
     <string name="home_news_days">jours</string>
     <string name="home_news_hours">heures</string>
     <string name="home_news_minutes">min</string>

@@ -52,7 +52,7 @@
     <string name="permissions_bluetooth_uses">batterijen en instellingen van je AirPods · AirPods-widgets · agents met omalauncher airpods</string>
     <string name="permissions_notifications_uses">linux zolang het draait, widgets die je een melding sturen</string>
     <string name="permissions_notification_access">toegang tot meldingen</string>
-    <string name="permissions_notification_access_uses">meldingsstipjes, wat er wordt afgespeeld en niet storen voor widgets</string>
+    <string name="permissions_notification_access_uses">meldingsstipjes, wat er wordt afgespeeld en \"niet storen\" voor widgets</string>
 
     <string name="settings_android">android-instellingen</string>
     <string name="settings_android_subtitle">de systeeminstellingen van de telefoon</string>

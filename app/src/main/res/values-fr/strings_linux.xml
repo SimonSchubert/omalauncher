@@ -82,7 +82,7 @@
     <string name="linux_welcome_theme_failed">le thème ne s’est pas téléchargé</string>
     <string name="linux_welcome_wallpaper">télécharger son fond d’écran</string>
     <string name="linux_welcome_skip">continuer sans fonds d’écran</string>
-    <string name="linux_welcome_skip_hint">Les couleurs du thème s’appliquent quand même. Le launcher réessaiera plus tard ; tu peux aussi les télécharger dans paramètres › style.</string>
+    <string name="linux_welcome_skip_hint">Les couleurs du thème s’appliquent quand même. Le launcher réessaiera plus tard ; tu peux aussi télécharger les fonds d’écran dans paramètres › style.</string>
 
     <string name="linux_agents_label">agents de code</string>
     <string name="linux_agents_hint">Choisis ceux à installer avec Linux. Tu pourras en ajouter ou en retirer plus tard dans les paramètres.</string>
@@ -225,7 +225,7 @@
     </plurals>
     <string name="link_show_code">afficher un code</string>
     <string name="link_code_making">création du code…</string>
-    <string name="link_code_scan">scanne-le avec l’appareil photo de l’autre appareil, qui te demandera confirmation. connecte seulement s’il affiche :</string>
+    <string name="link_code_scan">scanne-le avec l’appareil photo de l’autre appareil, qui te demandera confirmation. connecte-le seulement s’il affiche :</string>
     <string name="link_code_waiting">en attente de l’appareil…</string>
     <string name="link_code_done">appareil connecté : %1$s.</string>
     <string name="link_code_failed">aucun appareil connecté. réessaie : les deux ont besoin de linux et du même réseau.</string>

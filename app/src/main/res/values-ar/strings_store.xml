@@ -307,7 +307,7 @@
     <string name="store_shared_not_link">ليس رابط أداة</string>
     <string name="store_shared_damaged">الرابط تالف</string>
     <string name="store_shared_cut_short">الرابط غير مكتمل</string>
-    <string name="store_shared_too_big">حجم الأداة أكبر من %1$d KB</string>
+    <string name="store_shared_too_big">حجم الأداة أكبر من ⁨%1$d KB⁩</string>
     <string name="store_shared_not_text">محتوى الأداة ليس نصا</string>
     <string name="store_share_host_status">رد ⁨%1$s⁩ بالرمز %2$d</string>
     <string name="store_share_host_unexpected">أرسل ⁨%1$s⁩ ردا غير متوقع</string>

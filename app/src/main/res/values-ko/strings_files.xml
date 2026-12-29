@@ -73,8 +73,8 @@
     <string name="editor_next_match">다음 결과</string>
     <string name="editor_save">저장</string>
     <string name="editor_find">찾기</string>
-    <string name="editor_no_wrap">줄 바꿈 안 함</string>
-    <string name="editor_wrap">줄 바꿈</string>
+    <string name="editor_no_wrap">자동 줄바꿈 안 함</string>
+    <string name="editor_wrap">자동 줄바꿈</string>
     <string name="editor_show_in_files">파일에서 보기</string>
     <!-- micro is a terminal text editor. -->
     <string name="editor_open_in_micro">micro에서 열기</string>

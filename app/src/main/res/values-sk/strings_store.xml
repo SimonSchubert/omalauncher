@@ -39,7 +39,7 @@
     <string name="store_empty">%1$s: zatiaľ nič</string>
     <string name="store_no_new">%1$s: nič nové</string>
     <string name="store_none_installed">%1$s: z obchodu nie je nič nainštalované</string>
-    <string name="store_no_match">nič sa nezhoduje s „%1$s“</string>
+    <string name="store_no_match">pre „%1$s“ sa nič nenašlo</string>
     <string name="store_update_available">k dispozícii je aktualizácia</string>
     <string name="store_installed">✓ nainštalované</string>
     <string name="store_needs_newer">vyžaduje novší launcher</string>
@@ -224,5 +224,5 @@
     <string name="store_share_host_status">odpoveď z %1$s: %2$d</string>
     <string name="store_share_host_unexpected">z %1$s prišlo niečo nečakané</string>
     <string name="store_share_host_unreachable">k %1$s sa nedá pripojiť</string>
-    <string name="store_share_host_gone">platnosť vypršala alebo to bolo z %1$s vymazané</string>
+    <string name="store_share_host_gone">widgetu vypršala platnosť alebo bol z %1$s vymazaný</string>
 </resources>

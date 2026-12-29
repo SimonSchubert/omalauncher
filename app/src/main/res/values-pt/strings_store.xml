@@ -194,8 +194,8 @@
     <string name="store_theme_use">usar</string>
     <string name="store_theme_github">GitHub</string>
     <string name="store_theme_install_message">De %1$s. O Linux recebe as cores e os papéis de parede, não os scripts nem as configurações de terminal.</string>
-    <string name="store_theme_install_message_replaces">De %1$s. O Linux recebe as cores e os papéis de parede, não os scripts nem as configurações de terminal.\n\nEle substitui o seu %2$s.</string>
-    <string name="store_theme_install_message_over">De %1$s. O Linux recebe as cores e os papéis de parede, não os scripts nem as configurações de terminal.\n\nEle fica por cima do %2$s do Omarchy; se você o remover, o original volta.</string>
+    <string name="store_theme_install_message_replaces">De %1$s. O Linux recebe as cores e os papéis de parede, não os scripts nem as configurações de terminal.\n\nO tema substitui o seu %2$s.</string>
+    <string name="store_theme_install_message_over">De %1$s. O Linux recebe as cores e os papéis de parede, não os scripts nem as configurações de terminal.\n\nO tema fica por cima do %2$s do Omarchy; se você o remover, o original volta.</string>
     <string name="store_theme_installing">instalando %1$s… %2$d MB</string>
     <string name="store_theme_catalog_failed">não foi possível carregar themes.omarchy.org: %1$s</string>
     <string name="store_theme_page_changed">a página mudou e não pode ser lida</string>

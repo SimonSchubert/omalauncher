@@ -52,7 +52,7 @@
     <string name="store_badge_new">nieuw</string>
     <string name="store_needs_newer_detail">nieuwere launcher nodig (owl %1$d); update de launcher om dit te installeren</string>
     <string name="store_ai_rating">AI-beoordeling</string>
-    <string name="store_ai_rating_how">Geen recensies van mensen. Elk AI-model hieronder kreeg dit item vele keren naast andere uit de winkel te zien, en moest telkens kiezen welke er verzorgder uitziet en welke je liever blijft gebruiken. Die keuzes rangschikken de hele winkel, en de sterren zijn het gemiddelde van hun beoordelingen.</string>
+    <string name="store_ai_rating_how">Geen recensies van mensen. Elk AI-model hieronder kreeg dit item vele keren naast andere uit de winkel te zien, en moest telkens kiezen welke er verzorgder uitziet en welke het liever zou blijven gebruiken. Die keuzes rangschikken de hele winkel, en de sterren zijn het gemiddelde van hun beoordelingen.</string>
     <string name="store_ai_rating_close">sluiten</string>
     <string name="store_ai_rating_by">gerangschikt door</string>
     <string name="store_rating_claude">Claude</string>

@@ -81,7 +81,7 @@
     <!-- An entry's page. %1$d is the version of the widget language it needs. -->
     <string name="store_needs_newer_detail">cần launcher mới hơn (owl %1$d); cập nhật launcher để cài đặt</string>
     <string name="store_ai_rating">điểm AI</string>
-    <string name="store_ai_rating_how">Đây không phải đánh giá của người dùng. Mỗi mô hình AI bên dưới đã nhiều lần xem mục này cạnh các mục khác trong cửa hàng và mỗi lần chọn cái nào trông chỉn chu hơn và cái nào bạn muốn tiếp tục dùng hơn. Những lựa chọn đó xếp hạng toàn bộ cửa hàng, và số sao là trung bình điểm của chúng.</string>
+    <string name="store_ai_rating_how">Đây không phải đánh giá của người dùng. Mỗi mô hình AI bên dưới đã nhiều lần xem mục này cạnh các mục khác trong cửa hàng và mỗi lần chọn cái nào trông chỉn chu hơn và cái nào đáng tiếp tục dùng hơn. Những lựa chọn đó xếp hạng toàn bộ cửa hàng, và số sao là trung bình điểm của chúng.</string>
     <string name="store_ai_rating_close">đóng</string>
     <string name="store_ai_rating_by">xếp hạng bởi</string>
     <string name="store_rating_claude">Claude</string>
@@ -146,7 +146,7 @@
     <string name="store_shared_unnamed_widget">một tiện ích</string>
     <!-- %1$s is its version and size when it says them, like " · v1.2 · 4x2", or nothing; %2$.1f its size in kilobytes. -->
     <string name="store_shared_info">được chia sẻ với bạn%1$s · %2$.1f KB</string>
-    <string name="store_shared_warning">Chỉ thêm nếu bạn tin người đã gửi. Nó chạy các lệnh bên dưới trong Arch dưới quyền của bạn, với tệp của bạn và mạng.</string>
+    <string name="store_shared_warning">Chỉ thêm nếu bạn tin người đã gửi. Nó chạy các lệnh bên dưới trong Arch với quyền của bạn, và truy cập được mạng cùng các tệp của bạn.</string>
     <!-- %1$d is the version of the widget language it needs. -->
     <string name="store_shared_needs_newer">cần launcher mới hơn (owl %1$d); cập nhật launcher để thêm</string>
     <!-- %1$s is its name. -->
@@ -257,7 +257,7 @@
     <string name="store_panel_pick">chọn cử chỉ</string>
     <string name="store_kind_wallpapers">hình nền động</string>
     <string name="store_kind_wallpaper">hình nền động</string>
-    <string name="store_pick_wallpaper">chọn một hình nền động để xem nó đọc gì</string>
+    <string name="store_pick_wallpaper">chọn một hình nền động để xem nó đọc dữ liệu gì</string>
     <string name="store_wallpapers_title">cửa hàng hình nền</string>
     <string name="store_chip_wallpapers">hình nền</string>
     <string name="store_wallpaper_place_title">hiện %1$s trên</string>

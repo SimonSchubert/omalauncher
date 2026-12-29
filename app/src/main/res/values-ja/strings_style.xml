@@ -138,7 +138,7 @@
     <string name="gestures_edit">編集</string>
     <string name="gestures_lock_on">画面ロックはオンです</string>
     <string name="gestures_lock_off">画面ロックはオフです</string>
-    <string name="gestures_lock_why">android ではランチャーが画面をロックするにはユーザー補助サービスが必要です。omalauncher のサービスは Linux のエージェントによる画面操作にも使われます。開いた一覧でオンにしてください</string>
+    <string name="gestures_lock_why">android では、ランチャーが画面をロックするのにユーザー補助サービスが必要です。omalauncher のサービスは linux のエージェントによる画面操作にも使われます。次に開く一覧でオンにしてください</string>
     <string name="gestures_hint">パネルは owl ファイルで、ドロワーもそのひとつです。ウィジェットと同じように編集でき、ホームのメニューからエージェントで新しく作ることもできます。上スワイプが「なし」でも、バーをタップすればドロワーが開きます</string>
     <string name="gestures_stock_drawer">標準のドロワー</string>
     <string name="gestures_drawer_shows">ドロワーは「%1$s」になります</string>

@@ -37,7 +37,7 @@
     <string name="permissions_location_uses">κατά προσέγγιση · widget όπως ο καιρός, όσο φαίνονται στην οθόνη · πράκτορες με omalauncher location</string>
     <string name="permissions_calendar_uses">τα συμβάντα σου, μόνο για ανάγνωση · widget ημερολογίου · πράκτορες με omalauncher calendar</string>
     <string name="permissions_call_log">ιστορικό κλήσεων</string>
-    <string name="permissions_call_log_uses">οι κλήσεις σου και η διαγραφή όσων απορρίπτεις με σύρσιμο · εφαρμογές τηλεφώνου</string>
+    <string name="permissions_call_log_uses">οι κλήσεις σου και η διαγραφή τους με σύρσιμο · εφαρμογές τηλεφώνου</string>
     <string name="permissions_sms">μηνύματα SMS</string>
     <string name="permissions_sms_uses">τα μηνύματά σου και η αποστολή όσων γράφεις · εφαρμογές και widget μηνυμάτων</string>
     <string name="permissions_contacts">επαφές</string>
@@ -113,6 +113,6 @@
     <string name="backup_passwords_differ">οι κωδικοί δεν ταιριάζουν</string>
     <string name="backup_part_linux_apps">εφαρμογές linux</string>
     <string name="backup_part_linux_apps_about">μια λίστα με όσες εγκατέστησες. οι ρυθμίσεις › πακέτα μπορούν να τις εγκαταστήσουν ξανά μετά από εισαγωγή.</string>
-    <string name="backup_part_none">καμία</string>
-    <string name="settings_packages_missing">λείπουν %1$d. πάτα για εγκατάσταση</string>
+    <string name="backup_part_none">δεν υπάρχουν</string>
+    <string name="settings_packages_missing">λείπουν (%1$d). πάτα για εγκατάσταση</string>
 </resources>

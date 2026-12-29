@@ -37,7 +37,7 @@
     <string name="style_gaps_in">indre avstand</string>
     <string name="style_gaps_out">ytre avstand</string>
     <string name="style_border_width">kantbredde</string>
-    <string name="style_opacity">tetthet</string>
+    <string name="style_opacity">opasitet</string>
     <string name="style_frosted_glass">frostet glass</string>
     <string name="style_status_bar">statuslinje</string>
     <string name="style_bars_background">bakgrunn</string>
@@ -47,7 +47,7 @@
     <string name="style_text_smaller">mindre</string>
     <string name="style_text_default">standard</string>
     <string name="style_text_larger">større</string>
-    <string name="style_preview">eksempel</string>
+    <string name="style_preview">forhåndsvis</string>
     <string name="style_preview_app">app</string>
     <string name="style_reset">nullstill</string>
     <string name="style_differ_step">de er forskjellige i style.toml; et trinn endrer alle</string>
@@ -94,7 +94,7 @@
     <string name="style_remove_background_title">fjerne bakgrunnen?</string>
     <string name="style_terminal_hint">terminaler som åpnes fra nå av · flere med pacman, for eksempel ttf-cascadia-code</string>
     <string name="style_keyboard_suggestions">tastaturforslag</string>
-    <string name="style_keyboard_suggestions_hint">forslag, sveiping og diktering; teksten når terminalen ett ord om gangen · fra neste gang tastaturet åpnes</string>
+    <string name="style_keyboard_suggestions_hint">forslag, sveiping og diktering; teksten sendes til terminalen ett ord om gangen · fra neste gang tastaturet åpnes</string>
     <string name="style_keyboard_button">tastaturknapp</string>
     <string name="style_keyboard_button_hint">⌨ i hjørnet av terminaler og Linux-apper · uten den åpner du tastaturet ved å trykke på linjen med markøren</string>
     <string name="style_terminal_opens_in">åpnes i</string>
@@ -156,7 +156,7 @@
     <string name="style_wallpaper_animated">animert</string>
     <string name="style_wallpaper">bakgrunn</string>
     <string name="style_wallpaper_lock">låseskjerm</string>
-    <string name="style_wallpaper_like_home">lik startskjerm</string>
+    <string name="style_wallpaper_like_home">som startskjermen</string>
     <string name="style_wallpaper_image">bilde</string>
     <string name="style_wallpaper_lock_use">vis på låseskjermen</string>
     <string name="style_launcher_icons">ikonene i launcheren</string>

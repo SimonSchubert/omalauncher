@@ -61,7 +61,7 @@
     <string name="voice_say_failed">Desculpe, não deu certo.</string>
     <string name="voice_the_agent">o agente</string>
     <string name="voice_note_allow_all">permitindo tudo o que %1$s pedir</string>
-    <string name="voice_note_ask_again">perguntando de novo antes de cada ação</string>
+    <string name="voice_note_ask_again">voltando a perguntar antes de cada ação</string>
     <string name="voice_note_task_stopped">a última tarefa foi interrompida; diga \"continue\" para retomá-la</string>
     <string name="voice_note_cant_continue">não foi possível continuar a última conversa; esta é uma nova</string>
     <string name="voice_cant_start">não foi possível iniciar %1$s: %2$s</string>

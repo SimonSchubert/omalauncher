@@ -78,7 +78,7 @@
     <string name="voice_the_agent">에이전트</string>
     <!-- Notes in the conversation, lower case. -->
     <string name="voice_note_allow_all">%1$s의 모든 요청을 허용합니다</string>
-    <string name="voice_note_ask_again">작업할 때마다 다시 물어봅니다</string>
+    <string name="voice_note_ask_again">이제 작업마다 먼저 물어봅니다</string>
     <string name="voice_note_task_stopped">마지막 작업이 중지되었습니다. 이어서 하려면 \'계속\'이라고 말하세요</string>
     <string name="voice_note_cant_continue">마지막 대화를 이어갈 수 없어 새 대화를 시작합니다</string>
     <string name="voice_cant_start">%1$s을(를) 시작할 수 없음: %2$s</string>
