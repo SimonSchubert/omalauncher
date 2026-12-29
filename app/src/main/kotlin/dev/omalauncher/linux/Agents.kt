@@ -71,7 +71,7 @@ val AGENTS =
         Agent("grok", "Grok", R.string.linux_agent_grok, "npm:@xai-official/grok"),
         Agent("copilot", "GitHub Copilot", R.string.linux_agent_copilot, "copilot"),
         Agent("crush", "Crush", R.string.linux_agent_crush, "crush"),
-        Agent("cursor-agent", "Cursor CLI", R.string.linux_agent_cursor, "cursor-agent"),
+        Agent("cursor-agent", "Cursor CLI", R.string.linux_agent_cursor, "cursor-agent[minimum_release_age=0s]"),
         Agent("agy", "Antigravity", R.string.linux_agent_antigravity, "antigravity-cli"),
         Agent("pi", "Pi", R.string.linux_agent_pi, "pi"),
         Agent(
@@ -137,6 +137,8 @@ val AGENTS =
         Agent("amp", "Amp", R.string.linux_agent_amp, "amp[prerelease=true]", node = true),
         Agent("commandcode", "Command Code", R.string.linux_agent_commandcode, "npm:command-code"),
     )
+
+fun agentOfTool(tool: String): Agent? = AGENTS.firstOrNull { it.own == null && it.pkg.substringBefore('[') == tool }
 
 /**
  * Brings mise itself up to date. Which backend a tool installs from is built into mise, and an old mise

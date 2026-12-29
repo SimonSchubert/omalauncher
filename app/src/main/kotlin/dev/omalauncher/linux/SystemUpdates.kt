@@ -120,7 +120,7 @@ class SystemUpdates(
         return root.keys().asSequence().mapNotNull { key ->
             val o = root.optJSONObject(key) ?: return@mapNotNull null
             val latest = o.optString("latest").ifEmpty { return@mapNotNull null }
-            val name = AGENTS.firstOrNull { it.pkg == key || it.pkg == o.optString("name") }?.name ?: key
+            val name = (agentOfTool(key) ?: agentOfTool(o.optString("name")))?.name ?: key
             ToolUpdate(name, o.optString("current").ifEmpty { "?" }, latest)
         }.toList()
     }
