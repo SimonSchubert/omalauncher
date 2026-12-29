@@ -181,4 +181,14 @@
     <string name="gestures_swipe_down_right">свайп униз, права половина</string>
     <string name="gestures_same">як свайп униз</string>
     <string name="gestures_app">додаток…</string>
+    <string name="gestures_navigation">навігація системи</string>
+    <string name="gestures_navigation_buttons">кнопки</string>
+    <string name="gestures_navigation_gestures">жести</string>
+    <string name="gestures_navigation_two_buttons">дві кнопки</string>
+    <string name="gestures_navigation_hint">жести: проведіть збоку, щоб повернутися, знизу вгору — на головний екран, вгору й утримуйте — нещодавні застосунки. якщо телефон не дає лаунчеру це змінити, відкриються налаштування навігації android</string>
+    <string name="gestures_navigation_unknown">android</string>
+    <string name="gestures_edge">жести по краях</string>
+    <string name="gestures_edge_on">жести по краях увімкнено</string>
+    <string name="gestures_edge_off">жести по краях вимкнено</string>
+    <string name="gestures_edge_why">назад з боків, додому знизу, утримання для нещодавніх. працює, навіть якщо телефон блокує системні жести</string>
 </resources>

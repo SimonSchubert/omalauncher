@@ -168,4 +168,14 @@
     <string name="gestures_swipe_down_right">stryg ned, højre halvdel</string>
     <string name="gestures_same">som stryg ned</string>
     <string name="gestures_app">en app…</string>
+    <string name="gestures_navigation">systemnavigation</string>
+    <string name="gestures_navigation_buttons">knapper</string>
+    <string name="gestures_navigation_gestures">bevægelser</string>
+    <string name="gestures_navigation_two_buttons">to knapper</string>
+    <string name="gestures_navigation_hint">bevægelser: stryg fra en side for at gå tilbage, op fra bunden for hjem, op og hold for seneste apps. hvis telefonen ikke lader launchern ændre det, åbnes androids navigationsindstillinger</string>
+    <string name="gestures_navigation_unknown">android</string>
+    <string name="gestures_edge">kantbevægelser</string>
+    <string name="gestures_edge_on">kantbevægelser er slået til</string>
+    <string name="gestures_edge_off">kantbevægelser er slået fra</string>
+    <string name="gestures_edge_why">tilbage fra siderne, hjem fra bunden, hold for seneste. virker også når telefonen blokerer systembevægelser</string>
 </resources>

@@ -175,4 +175,14 @@
     <string name="gestures_swipe_down_right">下にスワイプ（右半分）</string>
     <string name="gestures_same">下にスワイプと同じ</string>
     <string name="gestures_app">アプリ…</string>
+    <string name="gestures_navigation">システムのナビゲーション</string>
+    <string name="gestures_navigation_buttons">ボタン</string>
+    <string name="gestures_navigation_gestures">ジェスチャー</string>
+    <string name="gestures_navigation_two_buttons">2つのボタン</string>
+    <string name="gestures_navigation_hint">ジェスチャー：横からスワイプで戻る、下から上でホーム、上にスワイプして長押しで最近のアプリ。ランチャーが変更できない場合は、Android のナビゲーション設定が開きます</string>
+    <string name="gestures_navigation_unknown">Android</string>
+    <string name="gestures_edge">エッジジェスチャー</string>
+    <string name="gestures_edge_on">エッジジェスチャーはオンです</string>
+    <string name="gestures_edge_off">エッジジェスチャーはオフです</string>
+    <string name="gestures_edge_why">左右から戻る、下からホーム、長押しで最近使ったアプリ。システムジェスチャーがブロックされていても動作します</string>
 </resources>

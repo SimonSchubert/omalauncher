@@ -80,6 +80,7 @@ import dev.omalauncher.ui.voice.VoiceIcon
 import dev.omalauncher.ui.voice.MicIcon
 import dev.omalauncher.R
 import dev.omalauncher.Runtime
+import dev.omalauncher.ScreenAgent
 import dev.omalauncher.linux.AGENT_ENTRY
 import dev.omalauncher.linux.Agent
 import dev.omalauncher.linux.agentInvocation
@@ -107,6 +108,8 @@ import dev.omalauncher.apps.recentApps
 enum class PromptRequest { Type, Send, Listen, Release }
 
 val PromptBarHeight = 48.dp
+
+private val EdgeLift = 24.dp
 
 @Composable
 internal fun PromptBar(
@@ -236,7 +239,9 @@ internal fun PromptBar(
     var frame by remember { mutableIntStateOf(0) }
     val gap = with(LocalDensity.current) { HomeGap.roundToPx() }
     val edge = with(LocalDensity.current) { EdgeGap.roundToPx() }
-    LaunchedEffect(frame, panelShown, gap, edge) { if (frame > 0 && !panelShown) state.barHeight = frame + gap + edge }
+    val extraBottom = if (ScreenAgent.edgeGesturesOn) EdgeLift else 0.dp
+    val extraPx = with(LocalDensity.current) { extraBottom.roundToPx() }
+    LaunchedEffect(frame, panelShown, gap, edge, extraPx) { if (frame > 0 && !panelShown) state.barHeight = frame + gap + edge + extraPx }
     Column(
         modifier
             .fillMaxWidth()
@@ -247,7 +252,7 @@ internal fun PromptBar(
                     focus.requestFocus()
                     keyboard?.show()
                 }
-            }.padding(start = EdgeGap, top = HomeGap, end = EdgeGap, bottom = EdgeGap),
+            }.padding(start = EdgeGap, top = HomeGap, end = EdgeGap, bottom = EdgeGap + extraBottom),
     ) {
         speech.error?.takeIf { !listening }?.let {
             BasicText(

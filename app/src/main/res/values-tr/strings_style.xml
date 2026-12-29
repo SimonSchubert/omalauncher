@@ -177,4 +177,14 @@
     <string name="gestures_swipe_down_right">aşağı kaydır, sağ yarı</string>
     <string name="gestures_same">aşağı kaydır ile aynı</string>
     <string name="gestures_app">bir uygulama…</string>
+    <string name="gestures_navigation">sistem gezintisi</string>
+    <string name="gestures_navigation_buttons">düğmeler</string>
+    <string name="gestures_navigation_gestures">hareketler</string>
+    <string name="gestures_navigation_two_buttons">iki düğme</string>
+    <string name="gestures_navigation_hint">hareketler: geri gitmek için kenardan kaydır, ana ekran için alttan yukarı kaydır, son uygulamalar için yukarı kaydırıp basılı tut. telefon başlatıcının bunu değiştirmesine izin vermezse android gezinti ayarları açılır</string>
+    <string name="gestures_navigation_unknown">android</string>
+    <string name="gestures_edge">kenar hareketleri</string>
+    <string name="gestures_edge_on">kenar hareketleri açık</string>
+    <string name="gestures_edge_off">kenar hareketleri kapalı</string>
+    <string name="gestures_edge_why">kenarlardan geri, alttan ana ekran, son uygulamalar için basılı tut. telefon sistem hareketlerini engellese bile çalışır</string>
 </resources>

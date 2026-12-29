@@ -175,4 +175,14 @@
     <string name="gestures_swipe_down_right">下滑（右半邊）</string>
     <string name="gestures_same">與下滑相同</string>
     <string name="gestures_app">應用程式…</string>
+    <string name="gestures_navigation">系統導覽</string>
+    <string name="gestures_navigation_buttons">按鈕</string>
+    <string name="gestures_navigation_gestures">手勢</string>
+    <string name="gestures_navigation_two_buttons">兩個按鈕</string>
+    <string name="gestures_navigation_hint">手勢：從側邊滑動返回，從底部向上滑回主畫面，向上滑並按住開啟最近應用程式。如果手機不讓啟動器更改這項設定，會開啟 Android 的導覽設定</string>
+    <string name="gestures_navigation_unknown">Android</string>
+    <string name="gestures_edge">邊緣手勢</string>
+    <string name="gestures_edge_on">邊緣手勢已開啟</string>
+    <string name="gestures_edge_off">邊緣手勢已關閉</string>
+    <string name="gestures_edge_why">從兩側滑動返回，從底部上滑回主畫面，上滑停住開啟最近應用程式。即使手機封鎖系統手勢也能使用</string>
 </resources>

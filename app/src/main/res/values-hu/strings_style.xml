@@ -168,4 +168,14 @@
     <string name="gestures_swipe_down_right">csúsztatás lefelé, jobb fél</string>
     <string name="gestures_same">mint a csúsztatás lefelé</string>
     <string name="gestures_app">egy alkalmazás…</string>
+    <string name="gestures_navigation">rendszernavigáció</string>
+    <string name="gestures_navigation_buttons">gombok</string>
+    <string name="gestures_navigation_gestures">kézmozdulatok</string>
+    <string name="gestures_navigation_two_buttons">két gomb</string>
+    <string name="gestures_navigation_hint">kézmozdulatok: húzd az oldaláról a visszalépéshez, alulról felfelé a kezdőképernyőhöz, felfelé és tartsd a legutóbbi appokhoz. ha a telefon nem engedi, hogy a launcher ezt megváltoztassa, megnyílnak az android navigációs beállításai</string>
+    <string name="gestures_navigation_unknown">android</string>
+    <string name="gestures_edge">szélső gesztusok</string>
+    <string name="gestures_edge_on">a szélső gesztusok be vannak kapcsolva</string>
+    <string name="gestures_edge_off">a szélső gesztusok ki vannak kapcsolva</string>
+    <string name="gestures_edge_why">vissza oldalról, kezdőlap alulról, tartás a legutóbbiakhoz. akkor is működik, ha a telefon blokkolja a rendszergesztusokat</string>
 </resources>

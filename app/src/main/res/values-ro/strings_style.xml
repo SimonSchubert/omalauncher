@@ -170,4 +170,14 @@
     <string name="gestures_swipe_down_right">glisare în jos, jumătatea dreaptă</string>
     <string name="gestures_same">ca la glisare în jos</string>
     <string name="gestures_app">o aplicație…</string>
+    <string name="gestures_navigation">navigarea sistemului</string>
+    <string name="gestures_navigation_buttons">butoane</string>
+    <string name="gestures_navigation_gestures">gesturi</string>
+    <string name="gestures_navigation_two_buttons">două butoane</string>
+    <string name="gestures_navigation_hint">gesturi: glisează dintr-o parte pentru înapoi, în sus de jos pentru ecranul principal, în sus și ține pentru aplicațiile recente. dacă telefonul nu lasă launcherul să schimbe asta, se deschid setările de navigare android</string>
+    <string name="gestures_navigation_unknown">android</string>
+    <string name="gestures_edge">gesturi de margine</string>
+    <string name="gestures_edge_on">gesturile de margine sunt activate</string>
+    <string name="gestures_edge_off">gesturile de margine sunt dezactivate</string>
+    <string name="gestures_edge_why">înapoi din lateral, acasă de jos, ține pentru recente. funcționează și când telefonul blochează gesturile de sistem</string>
 </resources>

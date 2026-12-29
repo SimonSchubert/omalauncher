@@ -168,4 +168,14 @@
     <string name="gestures_swipe_down_right">плъзгане надолу, дясна половина</string>
     <string name="gestures_same">като плъзгане надолу</string>
     <string name="gestures_app">приложение…</string>
+    <string name="gestures_navigation">навигация на системата</string>
+    <string name="gestures_navigation_buttons">бутони</string>
+    <string name="gestures_navigation_gestures">жестове</string>
+    <string name="gestures_navigation_two_buttons">два бутона</string>
+    <string name="gestures_navigation_hint">жестове: плъзгане отстрани връща назад, отдолу нагоре е начало, нагоре и задържане показва последните приложения. ако телефонът не позволява на лаунчера да промени това, се отварят настройките за навигация на android</string>
+    <string name="gestures_navigation_unknown">android</string>
+    <string name="gestures_edge">жестове по ръба</string>
+    <string name="gestures_edge_on">жестовете по ръба са включени</string>
+    <string name="gestures_edge_off">жестовете по ръба са изключени</string>
+    <string name="gestures_edge_why">назад отстрани, начало отдолу, задържане за скорошни. работи дори когато телефонът блокира системните жестове</string>
 </resources>

@@ -179,4 +179,14 @@
     <string name="gestures_swipe_down_right">balayer vers le bas, moitié droite</string>
     <string name="gestures_same">comme balayer vers le bas</string>
     <string name="gestures_app">une appli…</string>
+    <string name="gestures_navigation">navigation système</string>
+    <string name="gestures_navigation_buttons">boutons</string>
+    <string name="gestures_navigation_gestures">gestes</string>
+    <string name="gestures_navigation_two_buttons">deux boutons</string>
+    <string name="gestures_navigation_hint">gestes : glisse depuis un côté pour revenir, vers le haut depuis le bas pour l\'accueil, vers le haut et maintiens pour les applis récentes. si le téléphone ne laisse pas le launcher changer ça, les réglages de navigation d\'android s\'ouvrent</string>
+    <string name="gestures_navigation_unknown">android</string>
+    <string name="gestures_edge">gestes sur les bords</string>
+    <string name="gestures_edge_on">les gestes sur les bords sont activés</string>
+    <string name="gestures_edge_off">les gestes sur les bords sont désactivés</string>
+    <string name="gestures_edge_why">retour depuis les côtés, accueil depuis le bas, maintenir pour récents. fonctionne même si le téléphone bloque les gestes système</string>
 </resources>

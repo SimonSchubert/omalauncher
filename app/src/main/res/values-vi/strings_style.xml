@@ -211,4 +211,14 @@
     <string name="gestures_swipe_down_right">vuốt xuống, nửa phải</string>
     <string name="gestures_same">giống vuốt xuống</string>
     <string name="gestures_app">một ứng dụng…</string>
+    <string name="gestures_navigation">điều hướng hệ thống</string>
+    <string name="gestures_navigation_buttons">nút</string>
+    <string name="gestures_navigation_gestures">cử chỉ</string>
+    <string name="gestures_navigation_two_buttons">hai nút</string>
+    <string name="gestures_navigation_hint">cử chỉ: vuốt từ cạnh để quay lại, vuốt lên từ dưới để về màn hình chính, vuốt lên và giữ để xem ứng dụng gần đây. nếu điện thoại không cho launcher đổi mục này, cài đặt điều hướng của android sẽ mở</string>
+    <string name="gestures_navigation_unknown">android</string>
+    <string name="gestures_edge">cử chỉ cạnh</string>
+    <string name="gestures_edge_on">cử chỉ cạnh đang bật</string>
+    <string name="gestures_edge_off">cử chỉ cạnh đang tắt</string>
+    <string name="gestures_edge_why">quay lại từ hai bên, trang chủ từ phía dưới, giữ để mở ứng dụng gần đây. hoạt động ngay cả khi điện thoại chặn cử chỉ hệ thống</string>
 </resources>

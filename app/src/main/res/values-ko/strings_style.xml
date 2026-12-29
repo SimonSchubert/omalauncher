@@ -211,4 +211,14 @@
     <string name="gestures_swipe_down_right">아래로 스와이프, 오른쪽 절반</string>
     <string name="gestures_same">아래로 스와이프와 같음</string>
     <string name="gestures_app">앱…</string>
+    <string name="gestures_navigation">시스템 탐색</string>
+    <string name="gestures_navigation_buttons">버튼</string>
+    <string name="gestures_navigation_gestures">동작</string>
+    <string name="gestures_navigation_two_buttons">버튼 두 개</string>
+    <string name="gestures_navigation_hint">동작: 옆에서 밀어 뒤로, 아래에서 위로 밀어 홈, 위로 민 채 누르면 최근 앱. 런처가 바꾸지 못하면 Android 탐색 설정이 열립니다</string>
+    <string name="gestures_navigation_unknown">Android</string>
+    <string name="gestures_edge">가장자리 제스처</string>
+    <string name="gestures_edge_on">가장자리 제스처가 켜져 있습니다</string>
+    <string name="gestures_edge_off">가장자리 제스처가 꺼져 있습니다</string>
+    <string name="gestures_edge_why">양쪽에서 뒤로, 아래에서 홈, 길게 눌러 최근 앱. 시스템 제스처가 차단된 휴대폰에서도 작동합니다</string>
 </resources>

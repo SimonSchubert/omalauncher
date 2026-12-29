@@ -20,6 +20,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import dev.omalauncher.linux.LinuxApp
 import dev.omalauncher.linux.ScreenControl
+import dev.omalauncher.system.EdgeGestures
 import dev.omalauncher.system.ScreenAccess
 import dev.omalauncher.system.ScreenApps
 import dev.omalauncher.system.registerNotExported
@@ -40,6 +41,8 @@ class ScreenAgent : AccessibilityService() {
     private val host get() = (application as? App)?.runtime
 
     private val bubble by lazy { FloatingBubble(this) { host } }
+
+    private val edgeGestures by lazy { EdgeGestures(this, ::performGlobalAction) }
 
     private val answer by lazy { Overlay(this, Gravity.BOTTOM, wide = true) }
 
@@ -105,6 +108,7 @@ class ScreenAgent : AccessibilityService() {
     override fun onServiceConnected() {
         connected = this
         lookAgain.run()
+        syncEdgeGestures()
         screenEvents =
             registerNotExported(
                 IntentFilter(Intent.ACTION_SCREEN_OFF).apply {
@@ -155,6 +159,7 @@ class ScreenAgent : AccessibilityService() {
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
         bubble.turned()
+        edgeGestures.turned()
     }
 
     @MainThread
@@ -177,11 +182,20 @@ class ScreenAgent : AccessibilityService() {
         main.removeCallbacks(lookAgain)
         main.removeCallbacks(noApp)
         bubble.destroy()
+        edgeGestures.destroy()
         answer.destroy()
         cardFor?.reply?.complete(ScreenApps.Reply.None)
         card?.destroy()
         card = null
         if (connected === this) connected = null
+        edgeGesturesOn = false
+    }
+
+    @MainThread
+    private fun syncEdgeGestures() {
+        val wanted = EdgeGestures.enabled(this)
+        if (wanted) edgeGestures.show() else edgeGestures.hide()
+        edgeGesturesOn = wanted
     }
 
     @MainThread
@@ -205,6 +219,9 @@ class ScreenAgent : AccessibilityService() {
         @Volatile private var declaredHere: Boolean? = null
 
         val on: Boolean get() = connected != null
+
+        var edgeGesturesOn by mutableStateOf(false)
+            private set
 
         val control: ScreenControl? get() = connected?.access
 
@@ -232,6 +249,11 @@ class ScreenAgent : AccessibilityService() {
 
         @MainThread
         fun lock(): Boolean = perform(GLOBAL_ACTION_LOCK_SCREEN)
+
+        @MainThread
+        fun updateEdgeGestures() {
+            connected?.syncEdgeGestures()
+        }
 
         @MainThread
         internal fun perform(globalAction: Int): Boolean = connected?.performGlobalAction(globalAction) == true

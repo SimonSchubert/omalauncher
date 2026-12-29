@@ -177,4 +177,14 @@
     <string name="gestures_swipe_down_right">nach unten wischen, rechte hälfte</string>
     <string name="gestures_same">wie nach unten wischen</string>
     <string name="gestures_app">eine app…</string>
+    <string name="gestures_navigation">systemnavigation</string>
+    <string name="gestures_navigation_buttons">tasten</string>
+    <string name="gestures_navigation_gestures">gesten</string>
+    <string name="gestures_navigation_two_buttons">zwei tasten</string>
+    <string name="gestures_navigation_hint">gesten: von der seite wischen geht zurück, von unten nach oben zur startseite, nach oben wischen und halten zeigt die letzten apps. wenn das telefon dem launcher das ändern nicht erlaubt, öffnen sich die navigationseinstellungen von android</string>
+    <string name="gestures_navigation_unknown">android</string>
+    <string name="gestures_edge">randgesten</string>
+    <string name="gestures_edge_on">randgesten sind an</string>
+    <string name="gestures_edge_off">randgesten sind aus</string>
+    <string name="gestures_edge_why">zurück von den seiten, home von unten, halten für letzte. funktioniert auch, wenn das handy systemgesten blockiert</string>
 </resources>

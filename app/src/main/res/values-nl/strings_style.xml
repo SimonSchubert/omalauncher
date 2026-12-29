@@ -168,4 +168,14 @@
     <string name="gestures_swipe_down_right">omlaag swipen, rechterhelft</string>
     <string name="gestures_same">zoals omlaag swipen</string>
     <string name="gestures_app">een app…</string>
+    <string name="gestures_navigation">systeemnavigatie</string>
+    <string name="gestures_navigation_buttons">knoppen</string>
+    <string name="gestures_navigation_gestures">gebaren</string>
+    <string name="gestures_navigation_two_buttons">twee knoppen</string>
+    <string name="gestures_navigation_hint">gebaren: veeg vanaf een zijkant om terug te gaan, omhoog vanaf de onderkant voor home, omhoog en vasthouden voor recente apps. als de telefoon de launcher dit niet laat wijzigen, openen de navigatie-instellingen van android</string>
+    <string name="gestures_navigation_unknown">android</string>
+    <string name="gestures_edge">randgebaren</string>
+    <string name="gestures_edge_on">randgebaren staan aan</string>
+    <string name="gestures_edge_off">randgebaren staan uit</string>
+    <string name="gestures_edge_why">terug vanaf de zijkanten, home vanaf onderen, vasthouden voor recent. werkt ook als de telefoon systeemgebaren blokkeert</string>
 </resources>

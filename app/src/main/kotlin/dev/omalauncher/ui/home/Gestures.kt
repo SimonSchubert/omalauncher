@@ -22,7 +22,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.stringResource
@@ -30,6 +32,8 @@ import androidx.core.content.edit
 import dev.omalauncher.ScreenAgent
 import dev.omalauncher.apps.appOf
 import dev.omalauncher.apps.open
+import dev.omalauncher.system.EdgeGestures
+import dev.omalauncher.system.NavigationMode
 import dev.omalauncher.system.SystemShade
 import dev.omalauncher.ui.settings.AppPickDialog
 import dev.omalauncher.SettingsPage
@@ -352,6 +356,8 @@ fun GesturesScreen(
     val system = SystemShade.entries.map { it.word } + if (gestures.canLock) listOf(Gestures.LOCK) else emptyList()
     val actions = system.map { it to runtime.gestureLabel(it) } + panels
     OverlayPanel(stringResource(R.string.gestures_title), onDismiss, contentWidth = ReadingWidth) {
+        SystemNavigationRow()
+        Spacer(Modifier.height(8.dp))
         GestureRow(stringResource(R.string.gestures_swipe_up), panels + listOf(nothing), gestures.swipeUp) { gestures.swipeUp = it }
         EditPanel(runtime, gestures.swipeUp, onAgent, onShare)
         for ((label, choice, first) in listOf(
@@ -382,6 +388,67 @@ fun GesturesScreen(
         )
     }
 }
+
+@Composable
+private fun SystemNavigationRow() {
+    val context = LocalContext.current
+    var mode by remember { mutableStateOf(NavigationMode.current(context)) }
+    LifecycleResumeEffect(Unit) {
+        mode = NavigationMode.current(context)
+        onPauseOrDispose {}
+    }
+    val choices =
+        listOf(
+            NavigationMode.BUTTONS to stringResource(R.string.gestures_navigation_buttons),
+            NavigationMode.GESTURES to stringResource(R.string.gestures_navigation_gestures),
+        ) +
+            when (mode) {
+                NavigationMode.TwoButton -> listOf(NavigationMode.TWO_BUTTON to stringResource(R.string.gestures_navigation_two_buttons))
+                NavigationMode.Unknown -> listOf(NavigationMode.UNKNOWN to stringResource(R.string.gestures_navigation_unknown))
+                NavigationMode.Buttons, NavigationMode.Gestures -> emptyList()
+            }
+    GestureRow(stringResource(R.string.gestures_navigation), choices, mode.key) { key ->
+        val wanted = NavigationMode.fromKey(key) ?: return@GestureRow
+        if (wanted == mode || wanted == NavigationMode.Unknown) return@GestureRow
+        if (NavigationMode.apply(context, wanted)) {
+            mode = NavigationMode.current(context)
+        } else {
+            NavigationMode.openSettings(context)
+        }
+    }
+    BasicText(
+        stringResource(R.string.gestures_navigation_hint),
+        Modifier.padding(top = 6.dp, start = 14.dp, end = 14.dp),
+        style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small),
+    )
+    if (ScreenAgent.declared(context)) {
+        Spacer(Modifier.height(8.dp))
+        var edgeOn by remember { mutableStateOf(EdgeGestures.enabled(context)) }
+        GestureRow(
+            stringResource(R.string.gestures_edge),
+            listOf(
+                EDGE_OFF to stringResource(R.string.style_off),
+                EDGE_ON to stringResource(R.string.style_on),
+            ),
+            if (edgeOn) EDGE_ON else EDGE_OFF,
+        ) { key ->
+            val enabled = key == EDGE_ON
+            edgeOn = enabled
+            EdgeGestures.setEnabled(context, enabled)
+        }
+        if (edgeOn) {
+            ScreenAccessRow(
+                stringResource(R.string.gestures_edge_on),
+                stringResource(R.string.gestures_edge_off),
+                stringResource(R.string.gestures_edge_why),
+                Modifier.padding(start = 6.dp, top = 2.dp),
+            )
+        }
+    }
+}
+
+private const val EDGE_ON = "on"
+private const val EDGE_OFF = "off"
 
 @Composable
 private fun EditPanel(

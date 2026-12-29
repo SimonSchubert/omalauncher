@@ -168,4 +168,14 @@
     <string name="gestures_swipe_down_right">sveip ned, høyre halvdel</string>
     <string name="gestures_same">samme som sveip ned</string>
     <string name="gestures_app">en app…</string>
+    <string name="gestures_navigation">systemnavigasjon</string>
+    <string name="gestures_navigation_buttons">knapper</string>
+    <string name="gestures_navigation_gestures">bevegelser</string>
+    <string name="gestures_navigation_two_buttons">to knapper</string>
+    <string name="gestures_navigation_hint">bevegelser: sveip fra siden for å gå tilbake, opp fra bunnen for hjem, opp og hold for nylige apper. hvis telefonen ikke lar launchern endre dette, åpnes androids navigasjonsinnstillinger</string>
+    <string name="gestures_navigation_unknown">android</string>
+    <string name="gestures_edge">kantbevegelser</string>
+    <string name="gestures_edge_on">kantbevegelser er på</string>
+    <string name="gestures_edge_off">kantbevegelser er av</string>
+    <string name="gestures_edge_why">tilbake fra sidene, hjem fra bunnen, hold for nylige. virker også når telefonen blokkerer systembevegelser</string>
 </resources>

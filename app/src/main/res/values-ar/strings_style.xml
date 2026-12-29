@@ -221,4 +221,14 @@
     <string name="gestures_swipe_down_right">السحب للأسفل، النصف الأيمن</string>
     <string name="gestures_same">مثل السحب للأسفل</string>
     <string name="gestures_app">تطبيق…</string>
+    <string name="gestures_navigation">تنقل النظام</string>
+    <string name="gestures_navigation_buttons">الأزرار</string>
+    <string name="gestures_navigation_gestures">الإيماءات</string>
+    <string name="gestures_navigation_two_buttons">زران</string>
+    <string name="gestures_navigation_hint">الإيماءات: اسحب من الجانب للرجوع، ومن الأسفل للرئيسية، واسحب للأعلى مع الاستمرار للتطبيقات الأخيرة. إذا لم يسمح الهاتف للانشر بتغيير ذلك، تُفتح إعدادات التنقل في أندرويد</string>
+    <string name="gestures_navigation_unknown">أندرويد</string>
+    <string name="gestures_edge">إيماءات الحافة</string>
+    <string name="gestures_edge_on">إيماءات الحافة مفعّلة</string>
+    <string name="gestures_edge_off">إيماءات الحافة متوقفة</string>
+    <string name="gestures_edge_why">الرجوع من الجانبين، الشاشة الرئيسية من الأسفل، والاستمرار للتطبيقات الأخيرة. يعمل حتى عندما يحظر الهاتف إيماءات النظام</string>
 </resources>

@@ -177,4 +177,14 @@
     <string name="gestures_swipe_down_right">pyyhkäisy alas, oikea puoli</string>
     <string name="gestures_same">sama kuin pyyhkäisy alas</string>
     <string name="gestures_app">sovellus…</string>
+    <string name="gestures_navigation">järjestelmänavigointi</string>
+    <string name="gestures_navigation_buttons">painikkeet</string>
+    <string name="gestures_navigation_gestures">eleet</string>
+    <string name="gestures_navigation_two_buttons">kaksi painiketta</string>
+    <string name="gestures_navigation_hint">eleet: pyyhkäise sivulta palataksesi, alhaalta ylös aloitusnäyttöön, ylös ja pidä nähdäksesi viimeisimmät sovellukset. jos puhelin ei anna käynnistimen muuttaa tätä, androidin navigointiasetukset avautuvat</string>
+    <string name="gestures_navigation_unknown">android</string>
+    <string name="gestures_edge">reunaeleet</string>
+    <string name="gestures_edge_on">reunaeleet ovat päällä</string>
+    <string name="gestures_edge_off">reunaeleet ovat pois päältä</string>
+    <string name="gestures_edge_why">takaisin sivuilta, koti alhaalta, pito viimeisimmille. toimii myös kun puhelin estää järjestelmäeleet</string>
 </resources>

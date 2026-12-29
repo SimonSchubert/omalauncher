@@ -166,4 +166,14 @@
     <string name="gestures_swipe_down_right">ปัดลง ครึ่งขวา</string>
     <string name="gestures_same">เหมือนปัดลง</string>
     <string name="gestures_app">แอป…</string>
+    <string name="gestures_navigation">การนำทางของระบบ</string>
+    <string name="gestures_navigation_buttons">ปุ่ม</string>
+    <string name="gestures_navigation_gestures">ท่าทางสัมผัส</string>
+    <string name="gestures_navigation_two_buttons">สองปุ่ม</string>
+    <string name="gestures_navigation_hint">ท่าทางสัมผัส: ปัดจากด้านข้างเพื่อย้อนกลับ ปัดขึ้นจากด้านล่างเพื่อไปหน้าหลัก ปัดขึ้นค้างไว้เพื่อดูแอปที่ใช้ล่าสุด หากโทรศัพท์ไม่ให้ลอนเชอร์เปลี่ยนค่านี้ จะเปิดการตั้งค่าการนำทางของ android</string>
+    <string name="gestures_navigation_unknown">android</string>
+    <string name="gestures_edge">ท่าทางที่ขอบจอ</string>
+    <string name="gestures_edge_on">ท่าทางที่ขอบจอเปิดอยู่</string>
+    <string name="gestures_edge_off">ท่าทางที่ขอบจอปิดอยู่</string>
+    <string name="gestures_edge_why">ย้อนกลับจากด้านข้าง หน้าหลักจากด้านล่าง กดค้างเพื่อดูแอปล่าสุด ใช้งานได้แม้โทรศัพท์จะบล็อกท่าทางของระบบ</string>
 </resources>

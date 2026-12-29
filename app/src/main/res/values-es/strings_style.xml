@@ -179,4 +179,14 @@
     <string name="gestures_swipe_down_right">deslizar hacia abajo, mitad derecha</string>
     <string name="gestures_same">igual que deslizar hacia abajo</string>
     <string name="gestures_app">una app…</string>
+    <string name="gestures_navigation">navegación del sistema</string>
+    <string name="gestures_navigation_buttons">botones</string>
+    <string name="gestures_navigation_gestures">gestos</string>
+    <string name="gestures_navigation_two_buttons">dos botones</string>
+    <string name="gestures_navigation_hint">gestos: desliza desde un lado para volver, hacia arriba desde abajo para inicio, hacia arriba y mantén para las apps recientes. si el teléfono no deja que el launcher lo cambie, se abren los ajustes de navegación de android</string>
+    <string name="gestures_navigation_unknown">android</string>
+    <string name="gestures_edge">gestos de borde</string>
+    <string name="gestures_edge_on">los gestos de borde están activos</string>
+    <string name="gestures_edge_off">los gestos de borde están desactivados</string>
+    <string name="gestures_edge_why">atrás desde los lados, inicio desde abajo, mantén para recientes. funciona incluso cuando el teléfono bloquea los gestos del sistema</string>
 </resources>

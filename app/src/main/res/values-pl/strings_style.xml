@@ -217,4 +217,14 @@
     <string name="gestures_swipe_down_right">przesunięcie w dół, prawa połowa</string>
     <string name="gestures_same">jak przesunięcie w dół</string>
     <string name="gestures_app">aplikacja…</string>
+    <string name="gestures_navigation">nawigacja systemu</string>
+    <string name="gestures_navigation_buttons">przyciski</string>
+    <string name="gestures_navigation_gestures">gesty</string>
+    <string name="gestures_navigation_two_buttons">dwa przyciski</string>
+    <string name="gestures_navigation_hint">gesty: przesuń od boku, aby wrócić, w górę od dołu, aby przejść do ekranu głównego, w górę i przytrzymaj, aby zobaczyć ostatnie aplikacje. jeśli telefon nie pozwala launcherowi tego zmienić, otwierają się ustawienia nawigacji androida</string>
+    <string name="gestures_navigation_unknown">android</string>
+    <string name="gestures_edge">gesty na krawędzi</string>
+    <string name="gestures_edge_on">gesty na krawędzi są włączone</string>
+    <string name="gestures_edge_off">gesty na krawędzi są wyłączone</string>
+    <string name="gestures_edge_why">wstecz z boków, ekran główny z dołu, przytrzymaj dla ostatnich. działa nawet gdy telefon blokuje gesty systemowe</string>
 </resources>

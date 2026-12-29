@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <!-- Widgets' android.calls reads the phone's own calls from the call log, only after a tap on calls("request"). Play
          allows the call log only to the default phone app, so the Play build doesn't have it and keeps the phone's calls
@@ -14,6 +15,11 @@
     <!-- Widgets' android.steps, only after a tap on steps("request"); the step counter counts only while an app listens.
          Play takes a build with it only after a health apps declaration, so the Play build doesn't have it yet. -->
     <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" />
+    <!-- Android grants WRITE_SECURE_SETTINGS only through adb or root. With it, settings › gestures can switch
+         navigation_mode between the three buttons and gesture navigation; without it that row opens Android's own screen. -->
+    <uses-permission
+        android:name="android.permission.WRITE_SECURE_SETTINGS"
+        tools:ignore="ProtectedPermissions" />
     <uses-feature
         android:name="android.hardware.telephony"
         android:required="false" />

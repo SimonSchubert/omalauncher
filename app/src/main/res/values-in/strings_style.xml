@@ -175,4 +175,14 @@
     <string name="gestures_swipe_down_right">geser ke bawah, sisi kanan</string>
     <string name="gestures_same">sama dengan geser ke bawah</string>
     <string name="gestures_app">aplikasi…</string>
+    <string name="gestures_navigation">navigasi sistem</string>
+    <string name="gestures_navigation_buttons">tombol</string>
+    <string name="gestures_navigation_gestures">gestur</string>
+    <string name="gestures_navigation_two_buttons">dua tombol</string>
+    <string name="gestures_navigation_hint">gestur: geser dari samping untuk kembali, ke atas dari bawah untuk beranda, ke atas dan tahan untuk aplikasi terbaru. jika ponsel tidak mengizinkan launcher mengubah ini, pengaturan navigasi android terbuka</string>
+    <string name="gestures_navigation_unknown">android</string>
+    <string name="gestures_edge">gestur tepi</string>
+    <string name="gestures_edge_on">gestur tepi aktif</string>
+    <string name="gestures_edge_off">gestur tepi nonaktif</string>
+    <string name="gestures_edge_why">kembali dari samping, beranda dari bawah, tahan untuk terbaru. berfungsi bahkan saat ponsel memblokir gestur sistem</string>
 </resources>

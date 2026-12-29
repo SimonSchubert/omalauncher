@@ -179,4 +179,14 @@
     <string name="gestures_swipe_down_right">scorri verso il basso, metà destra</string>
     <string name="gestures_same">come scorri verso il basso</string>
     <string name="gestures_app">un\'app…</string>
+    <string name="gestures_navigation">navigazione di sistema</string>
+    <string name="gestures_navigation_buttons">pulsanti</string>
+    <string name="gestures_navigation_gestures">gesti</string>
+    <string name="gestures_navigation_two_buttons">due pulsanti</string>
+    <string name="gestures_navigation_hint">gesti: scorri da un lato per tornare indietro, verso l\'alto dal basso per la home, verso l\'alto e tieni premuto per le app recenti. se il telefono non lascia che il launcher lo cambi, si aprono le impostazioni di navigazione di android</string>
+    <string name="gestures_navigation_unknown">android</string>
+    <string name="gestures_edge">gesti ai bordi</string>
+    <string name="gestures_edge_on">i gesti ai bordi sono attivi</string>
+    <string name="gestures_edge_off">i gesti ai bordi sono disattivati</string>
+    <string name="gestures_edge_why">indietro dai lati, home dal basso, tieni per recenti. funziona anche quando il telefono blocca i gesti di sistema</string>
 </resources>

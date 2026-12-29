@@ -172,4 +172,14 @@
     <string name="gestures_swipe_down_right">potiahnutie nadol, pravá polovica</string>
     <string name="gestures_same">rovnako ako potiahnutie nadol</string>
     <string name="gestures_app">aplikácia…</string>
+    <string name="gestures_navigation">navigácia systému</string>
+    <string name="gestures_navigation_buttons">tlačidlá</string>
+    <string name="gestures_navigation_gestures">gestá</string>
+    <string name="gestures_navigation_two_buttons">dve tlačidlá</string>
+    <string name="gestures_navigation_hint">gestá: potiahnutím zboku späť, zdola nahor na plochu, nahor a podržaním nedávne aplikácie. ak telefón nedovolí launcheru túto voľbu zmeniť, otvorí sa nastavenie navigácie androidu</string>
+    <string name="gestures_navigation_unknown">android</string>
+    <string name="gestures_edge">gestá na okraji</string>
+    <string name="gestures_edge_on">gestá na okraji sú zapnuté</string>
+    <string name="gestures_edge_off">gestá na okraji sú vypnuté</string>
+    <string name="gestures_edge_why">späť zo strán, domov zospodu, podržanie pre nedávne. funguje aj keď telefón blokuje systémové gestá</string>
 </resources>

@@ -227,4 +227,24 @@
     <string name="gestures_same">same as swipe down</string>
     <!-- The last gesture choice: opens a list to pick an app from -->
     <string name="gestures_app">an app…</string>
+    <!-- Android\'s system navigation: the three buttons, or swipes from the edges. -->
+    <string name="gestures_navigation">system navigation</string>
+    <!-- Choice: Android\'s three buttons for back, home and recents. -->
+    <string name="gestures_navigation_buttons">buttons</string>
+    <!-- Choice: swipe from the edges instead of the three buttons. -->
+    <string name="gestures_navigation_gestures">gestures</string>
+    <!-- Shown only while Android is already on two-button navigation. -->
+    <string name="gestures_navigation_two_buttons">two buttons</string>
+    <!-- Explains gesture navigation and that Android owns the choice. -->
+    <string name="gestures_navigation_hint">gestures: swipe from a side to go back, up from the bottom for home, up and hold for recent apps. if the phone does not let the launcher change this, android\'s navigation settings open</string>
+    <!-- Shown when the phone does not report buttons or gestures. -->
+    <string name="gestures_navigation_unknown">android</string>
+    <!-- Row in settings › gestures: accessibility edge gestures for back, home and recents. -->
+    <string name="gestures_edge">edge gestures</string>
+    <!-- Status shown when the accessibility service for edge gestures is turned on. -->
+    <string name="gestures_edge_on">edge gestures are on</string>
+    <!-- Status shown when the accessibility service for edge gestures is turned off. -->
+    <string name="gestures_edge_off">edge gestures are off</string>
+    <!-- Explains why edge gestures need the accessibility service. -->
+    <string name="gestures_edge_why">back from the sides, home from the bottom, hold for recents. works even when the phone blocks system gestures</string>
 </resources>

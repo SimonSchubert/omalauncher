@@ -170,4 +170,14 @@
     <string name="gestures_swipe_down_right">lliscar avall, meitat dreta</string>
     <string name="gestures_same">igual que lliscar avall</string>
     <string name="gestures_app">una aplicació…</string>
+    <string name="gestures_navigation">navegació del sistema</string>
+    <string name="gestures_navigation_buttons">botons</string>
+    <string name="gestures_navigation_gestures">gestos</string>
+    <string name="gestures_navigation_two_buttons">dos botons</string>
+    <string name="gestures_navigation_hint">gestos: llisca des d\'un costat per tornar, cap amunt des de baix per anar a l\'inici, cap amunt i mantén per veure les apps recents. si el telèfon no deixa que el launcher ho canviï, s\'obren els ajusts de navegació d\'android</string>
+    <string name="gestures_navigation_unknown">android</string>
+    <string name="gestures_edge">gestos de vora</string>
+    <string name="gestures_edge_on">els gestos de vora estan activats</string>
+    <string name="gestures_edge_off">els gestos de vora estan desactivats</string>
+    <string name="gestures_edge_why">enrere des dels costats, inici des de baix, mantenir per a recents. funciona fins i tot quan el telèfon bloqueja els gestos del sistema</string>
 </resources>

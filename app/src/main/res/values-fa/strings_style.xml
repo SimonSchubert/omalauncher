@@ -213,4 +213,14 @@
     <string name="gestures_swipe_down_right">تند کشیدن به پایین، نیمهٔ راست</string>
     <string name="gestures_same">مثل تند کشیدن به پایین</string>
     <string name="gestures_app">یک برنامه…</string>
+    <string name="gestures_navigation">ناوبری سیستم</string>
+    <string name="gestures_navigation_buttons">دکمه‌ها</string>
+    <string name="gestures_navigation_gestures">اشاره‌ها</string>
+    <string name="gestures_navigation_two_buttons">دو دکمه</string>
+    <string name="gestures_navigation_hint">اشاره‌ها: از کنار بکشید تا برگردید، از پایین به بالا برای خانه، بالا بکشید و نگه دارید برای برنامه‌های اخیر. اگر گوشی اجازه ندهد لانچر این را عوض کند، تنظیمات ناوبری اندروید باز می‌شود</string>
+    <string name="gestures_navigation_unknown">اندروید</string>
+    <string name="gestures_edge">ژست‌های لبه</string>
+    <string name="gestures_edge_on">ژست‌های لبه روشن است</string>
+    <string name="gestures_edge_off">ژست‌های لبه خاموش است</string>
+    <string name="gestures_edge_why">برگشت از کناره‌ها، خانه از پایین، نگه داشتن برای برنامه‌های اخیر. حتی وقتی گوشی ژست‌های سیستم را مسدود می‌کند کار می‌کند</string>
 </resources>

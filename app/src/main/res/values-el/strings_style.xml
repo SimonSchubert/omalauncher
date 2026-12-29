@@ -168,4 +168,14 @@
     <string name="gestures_swipe_down_right">σύρσιμο προς τα κάτω, δεξί μισό</string>
     <string name="gestures_same">όπως το σύρσιμο προς τα κάτω</string>
     <string name="gestures_app">μια εφαρμογή…</string>
+    <string name="gestures_navigation">πλοήγηση συστήματος</string>
+    <string name="gestures_navigation_buttons">κουμπιά</string>
+    <string name="gestures_navigation_gestures">κινήσεις</string>
+    <string name="gestures_navigation_two_buttons">δύο κουμπιά</string>
+    <string name="gestures_navigation_hint">κινήσεις: σύρε από το πλάι για πίσω, από κάτω προς τα πάνω για την αρχική, προς τα πάνω και κράτα για τις πρόσφατες εφαρμογές. αν το τηλέφωνο δεν αφήνει τον launcher να το αλλάξει, ανοίγουν οι ρυθμίσεις πλοήγησης του android</string>
+    <string name="gestures_navigation_unknown">android</string>
+    <string name="gestures_edge">χειρονομίες άκρης</string>
+    <string name="gestures_edge_on">οι χειρονομίες άκρης είναι ενεργές</string>
+    <string name="gestures_edge_off">οι χειρονομίες άκρης είναι ανενεργές</string>
+    <string name="gestures_edge_why">πίσω από τα πλάγια, αρχική από κάτω, κράτημα για πρόσφατα. λειτουργεί ακόμη και όταν το τηλέφωνο μπλοκάρει τις χειρονομίες συστήματος</string>
 </resources>

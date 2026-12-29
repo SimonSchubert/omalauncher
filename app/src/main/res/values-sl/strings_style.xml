@@ -172,4 +172,14 @@
     <string name="gestures_swipe_down_right">vlečenje navzdol, desna polovica</string>
     <string name="gestures_same">enako kot vlečenje navzdol</string>
     <string name="gestures_app">aplikacija…</string>
+    <string name="gestures_navigation">navigacija sistema</string>
+    <string name="gestures_navigation_buttons">gumbi</string>
+    <string name="gestures_navigation_gestures">poteze</string>
+    <string name="gestures_navigation_two_buttons">dva gumba</string>
+    <string name="gestures_navigation_hint">poteze: povlecite z roba za nazaj, od spodaj navzgor za začetni zaslon, navzgor in držite za nedavne aplikacije. če telefon zaganjalniku ne dovoli, da to spremeni, se odprejo nastavitve navigacije androida</string>
+    <string name="gestures_navigation_unknown">android</string>
+    <string name="gestures_edge">poteze ob robu</string>
+    <string name="gestures_edge_on">poteze ob robu so vklopljene</string>
+    <string name="gestures_edge_off">poteze ob robu so izklopljene</string>
+    <string name="gestures_edge_why">nazaj s strani, domov od spodaj, pridrži za nedavne. deluje tudi, ko telefon blokira sistemske poteze</string>
 </resources>
