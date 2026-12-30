@@ -47,4 +47,16 @@ class EdgeGesturesTest {
         assertNull(r.hold())
         assertNull(r.up(500f, 940f))
     }
+
+    @Test fun sideEdgeLongSwipeUpTriggersSplitScreen() {
+        val left = EdgeGestureRecognizer(Edge.Left, thresholdPx = 40f)
+        left.down(10f, 600f)
+        assertNull(left.move(10f, 550f))
+        assertEquals(EdgeAction.SplitScreen, left.move(12f, 510f))
+        assertNull(left.move(12f, 450f))
+
+        val right = EdgeGestureRecognizer(Edge.Right, thresholdPx = 40f)
+        right.down(1000f, 600f)
+        assertEquals(EdgeAction.SplitScreen, right.move(995f, 500f))
+    }
 }

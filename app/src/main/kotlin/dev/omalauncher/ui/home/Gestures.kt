@@ -109,6 +109,7 @@ class Gestures(
             choice == NONE -> context.getString(R.string.gestures_nothing)
             choice == SAME -> context.getString(R.string.gestures_same)
             choice == LOCK && canLock -> context.getString(R.string.gestures_lock)
+            choice == SPLIT && canLock -> context.getString(R.string.gestures_split)
             choice == SystemShade.Notifications.word -> context.getString(R.string.permissions_notifications)
             choice == SystemShade.QuickSettings.word -> context.getString(R.string.gestures_quick_settings)
             else -> appLabel(choice)
@@ -134,6 +135,7 @@ class Gestures(
     companion object {
         const val NONE = "none"
         const val LOCK = "lock"
+        const val SPLIT = "split"
         const val SAME = "same"
         private const val OLD_SWIPE_UP = "gesture_swipe_up"
         private const val MOVED = "gestures_in_style"
@@ -175,6 +177,7 @@ internal fun Runtime.gestureAction(
     return when {
         choice == Gestures.NONE -> null
         choice == Gestures.LOCK -> if (gestures.canLock) ({ if (!ScreenAgent.lock()) state.show(SettingsPage.Gestures) }) else null
+        choice == Gestures.SPLIT -> if (gestures.canLock) ({ if (!ScreenAgent.splitScreen()) state.show(SettingsPage.Gestures) }) else null
         shade != null -> ({ shade.open(gestures.context) })
         else -> ({ panelOf(choice)?.let(state::openPull) ?: appOf(this, choice)?.open(this) })
     }
@@ -353,7 +356,7 @@ fun GesturesScreen(
     val panels = runtime.widgets.panels().map { it.file.name to runtime.panelName(it).let { name -> if (it.program == null) stringResource(R.string.gestures_has_errors, name) else name } }
     val nothing = Gestures.NONE to stringResource(R.string.gestures_nothing)
     val same = Gestures.SAME to stringResource(R.string.gestures_same)
-    val system = SystemShade.entries.map { it.word } + if (gestures.canLock) listOf(Gestures.LOCK) else emptyList()
+    val system = SystemShade.entries.map { it.word } + if (gestures.canLock) listOf(Gestures.LOCK, Gestures.SPLIT) else emptyList()
     val actions = system.map { it to runtime.gestureLabel(it) } + panels
     OverlayPanel(stringResource(R.string.gestures_title), onDismiss, contentWidth = ReadingWidth) {
         SystemNavigationRow()
@@ -369,7 +372,7 @@ fun GesturesScreen(
             Spacer(Modifier.height(8.dp))
             val current = choice.get()
             GestureRow(stringResource(label), first + actions, current, runtime) { choice.set(it) }
-            if (current == Gestures.LOCK && gestures.canLock) {
+            if ((current == Gestures.LOCK || current == Gestures.SPLIT) && gestures.canLock) {
                 ScreenAccessRow(
                     stringResource(R.string.gestures_lock_on),
                     stringResource(R.string.gestures_lock_off),

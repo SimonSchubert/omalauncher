@@ -90,19 +90,31 @@ fun FolderTile(
     ) {
         val showLabel = showsLabel()
         val badge = tileIconSize(showLabel, full = true)
+        val wide = maxWidth > maxHeight * 1.4f
+        val count = labels.size.coerceAtLeast(1)
+        val gridCols = if (wide) count.coerceAtMost(((maxWidth.value - 8f) / 40f).toInt().coerceAtLeast(2)) else 2
+        val gridRows = if (wide) 1 else ceil(count.coerceAtMost(9) / gridCols.toFloat()).toInt().coerceIn(2, 3)
+        val iconSize =
+            if (wide) {
+                minOf(maxHeight * (if (showLabel) 0.56f else 0.72f), (maxWidth - 8.dp * gridCols) / gridCols).coerceIn(20.dp, 44.dp)
+            } else {
+                badge * 0.47f
+            }
+        val gap = if (wide) 8.dp else badge * 0.06f
         Column(
             Modifier.fillMaxSize(),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically),
         ) {
-            val mini = badge * 0.47f
-            Column(Modifier.notificationDot(dot), verticalArrangement = Arrangement.spacedBy(badge * 0.06f)) {
-                for (row in 0 until 2) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(badge * 0.06f)) {
-                        for (col in 0 until 2) {
-                            val i = row * 2 + col
-                            Box(Modifier.size(mini), contentAlignment = Alignment.Center) {
-                                labels.getOrNull(i)?.let { AppGlyph(it, icons.getOrNull(i), mini) }
+            Column(Modifier.notificationDot(dot), verticalArrangement = Arrangement.spacedBy(gap)) {
+                for (row in 0 until gridRows) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(gap)) {
+                        for (col in 0 until gridCols) {
+                            val i = row * gridCols + col
+                            if (!wide || i < count) {
+                                Box(Modifier.size(iconSize), contentAlignment = Alignment.Center) {
+                                    labels.getOrNull(i)?.let { AppGlyph(it, icons.getOrNull(i), iconSize) }
+                                }
                             }
                         }
                     }

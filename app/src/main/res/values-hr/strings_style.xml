@@ -180,4 +180,5 @@
     <string name="gestures_edge_on">geste na rubu su uključene</string>
     <string name="gestures_edge_off">geste na rubu su isključene</string>
     <string name="gestures_edge_why">natrag sa strana, početna odozdo, drži za nedavne. radi i kada telefon blokira geste sustava</string>
+    <string name="gestures_split">podijeljeni zaslon</string>
 </resources>

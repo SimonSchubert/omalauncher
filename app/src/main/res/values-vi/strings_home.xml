@@ -87,4 +87,5 @@
     <string name="home_news_seconds">giây</string>
     <string name="home_create_wallpaper">hình nền</string>
     <string name="home_removed">đã gỡ: %1$s</string>
+    <string name="home_split">chia</string>
 </resources>

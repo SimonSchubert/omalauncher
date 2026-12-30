@@ -178,4 +178,5 @@
     <string name="gestures_edge_on">жестовете по ръба са включени</string>
     <string name="gestures_edge_off">жестовете по ръба са изключени</string>
     <string name="gestures_edge_why">назад отстрани, начало отдолу, задържане за скорошни. работи дори когато телефонът блокира системните жестове</string>
+    <string name="gestures_split">разделен екран</string>
 </resources>

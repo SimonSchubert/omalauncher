@@ -657,11 +657,31 @@ class Runtime(
     private fun openOmaterminal() = terminal(null, OMATERMINAL_COMMAND, builtIn = TerminalLibrary.available)
 
     fun open(shortcut: Shortcut) {
+        shortcut.pair?.let { right ->
+            val left = shortcut.component ?: return
+            openSplitPair(left, shortcut.profile, right, shortcut.pairProfile)
+            return
+        }
         shortcut.linux?.let { pinned -> launch(linuxApps.apps.firstOrNull { it.id == pinned.id } ?: pinned) }
         shortcut.component?.let { c -> androidApps.pinned(c, shortcut.profile)?.let(androidApps::open) ?: androidApps.open(c, shortcut.profile) }
         shortcut.androidShortcut?.let { androidApps.open(it, shortcut.profile) }
         shortcut.owl?.let(::openOwlApp)
         if (shortcut.isStore) openAppStore()
+    }
+
+    private fun openSplitPair(
+        left: android.content.ComponentName,
+        leftProfile: Long?,
+        right: android.content.ComponentName,
+        rightProfile: Long?,
+    ) {
+        androidApps.pinned(left, leftProfile)?.let(androidApps::open) ?: androidApps.open(left, leftProfile)
+        scope.launch {
+            kotlinx.coroutines.delay(SPLIT_FIRST_MS)
+            ScreenAgent.splitScreen {
+                androidApps.pinned(right, rightProfile)?.let(androidApps::open) ?: androidApps.open(right, rightProfile)
+            }
+        }
     }
 
     fun launch(app: LinuxApp) {
@@ -795,5 +815,6 @@ class Runtime(
         private const val TAG = "runtime"
         private const val SETUP_DONE = "setup_done"
         private const val LINUX_STOPPED = "linux_stopped"
+        private const val SPLIT_FIRST_MS = 850L
     }
 }

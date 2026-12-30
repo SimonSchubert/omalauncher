@@ -69,4 +69,5 @@
     <string name="home_news_seconds">с</string>
     <string name="home_create_wallpaper">шпалери</string>
     <string name="home_removed">прибрано: %1$s</string>
+    <string name="home_split">розділити</string>
 </resources>

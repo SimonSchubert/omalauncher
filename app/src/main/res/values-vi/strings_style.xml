@@ -221,4 +221,5 @@
     <string name="gestures_edge_on">cử chỉ cạnh đang bật</string>
     <string name="gestures_edge_off">cử chỉ cạnh đang tắt</string>
     <string name="gestures_edge_why">quay lại từ hai bên, trang chủ từ phía dưới, giữ để mở ứng dụng gần đây. hoạt động ngay cả khi điện thoại chặn cử chỉ hệ thống</string>
+    <string name="gestures_split">chia đôi màn hình</string>
 </resources>

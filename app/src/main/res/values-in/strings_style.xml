@@ -185,4 +185,5 @@
     <string name="gestures_edge_on">gestur tepi aktif</string>
     <string name="gestures_edge_off">gestur tepi nonaktif</string>
     <string name="gestures_edge_why">kembali dari samping, beranda dari bawah, tahan untuk terbaru. berfungsi bahkan saat ponsel memblokir gestur sistem</string>
+    <string name="gestures_split">layar belah</string>
 </resources>

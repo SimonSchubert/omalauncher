@@ -23,6 +23,7 @@ class NavigationModeTest {
     @Test fun honorCodesMapToButtonsAndGestures() {
         assertEquals(NavigationMode.Buttons, NavigationMode.of(null, 101))
         assertEquals(NavigationMode.Gestures, NavigationMode.of(105, 0))
+        assertEquals(NavigationMode.Gestures, NavigationMode.of(null, 106))
         assertTrue(NavigationMode.honor("HONOR"))
         assertTrue(NavigationMode.honor("Huawei"))
         assertFalse(NavigationMode.honor("Google"))

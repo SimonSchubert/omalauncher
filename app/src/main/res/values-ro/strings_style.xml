@@ -180,4 +180,5 @@
     <string name="gestures_edge_on">gesturile de margine sunt activate</string>
     <string name="gestures_edge_off">gesturile de margine sunt dezactivate</string>
     <string name="gestures_edge_why">înapoi din lateral, acasă de jos, ține pentru recente. funcționează și când telefonul blochează gesturile de sistem</string>
+    <string name="gestures_split">ecran împărțit</string>
 </resources>

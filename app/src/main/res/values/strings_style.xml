@@ -247,4 +247,6 @@
     <string name="gestures_edge_off">edge gestures are off</string>
     <!-- Explains why edge gestures need the accessibility service. -->
     <string name="gestures_edge_why">back from the sides, home from the bottom, hold for recents. works even when the phone blocks system gestures</string>
+    <!-- Gesture action in settings › gestures: toggles Android split-screen using the accessibility service. -->
+    <string name="gestures_split">split screen</string>
 </resources>

@@ -53,6 +53,15 @@ class ShortcutLooks(
         return linuxApps.icon(id, mono)
     }
 
+    fun pairIcon(
+        shortcut: Shortcut,
+        mono: Boolean,
+    ): ImageBitmap? {
+        val right = shortcut.pair ?: return null
+        val key = androidAppKey(right, shortcut.pairProfile)
+        return if (mono) androidApps.masks[key] else androidApps.icons[key]
+    }
+
     val storeLabel get() = context.getString(R.string.store_apps_title)
 
     private data class StoreLook(
@@ -136,10 +145,14 @@ class ShortcutLooks(
     }
 
     fun label(shortcut: Shortcut) =
-        storeLabel.takeIf { shortcut.isStore }
-            ?: androidKeyOf(shortcut)?.let { androidApps.labels[it] }
-            ?: shortcut.owl?.let { widgets.specs.app(it)?.name }
-            ?: shortcut.label
+        when {
+            shortcut.isPair -> shortcut.label
+            shortcut.isStore -> storeLabel
+            else ->
+                androidKeyOf(shortcut)?.let { androidApps.labels[it] }
+                    ?: shortcut.owl?.let { widgets.specs.app(it)?.name }
+                    ?: shortcut.label
+        }
 
     fun hasDot(shortcut: Shortcut) =
         shortcut.component?.let { NotificationDots.has(it.packageName, shortcut.profile) }

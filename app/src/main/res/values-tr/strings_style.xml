@@ -187,4 +187,5 @@
     <string name="gestures_edge_on">kenar hareketleri açık</string>
     <string name="gestures_edge_off">kenar hareketleri kapalı</string>
     <string name="gestures_edge_why">kenarlardan geri, alttan ana ekran, son uygulamalar için basılı tut. telefon sistem hareketlerini engellese bile çalışır</string>
+    <string name="gestures_split">bölünmüş ekran</string>
 </resources>

@@ -97,4 +97,5 @@
     <string name="home_news_seconds">ثوان</string>
     <string name="home_create_wallpaper">خلفية</string>
     <string name="home_removed">أُزيل: ⁨%1$s⁩</string>
+    <string name="home_split">تقسيم</string>
 </resources>

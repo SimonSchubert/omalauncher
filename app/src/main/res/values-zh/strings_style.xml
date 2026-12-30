@@ -185,4 +185,5 @@
     <string name="gestures_edge_on">边缘手势已开启</string>
     <string name="gestures_edge_off">边缘手势已关闭</string>
     <string name="gestures_edge_why">从两侧返回，从底部上滑回主屏幕，上滑停住打开最近任务。即使手机屏蔽系统手势也可用</string>
+    <string name="gestures_split">分屏</string>
 </resources>

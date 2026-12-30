@@ -1,13 +1,16 @@
 package dev.omalauncher
 
 import android.accessibilityservice.AccessibilityService
+import android.accessibilityservice.GestureDescription
 import android.content.BroadcastReceiver
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.content.res.Configuration
+import android.graphics.Path
 import android.graphics.RectF
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
@@ -251,6 +254,18 @@ class ScreenAgent : AccessibilityService() {
         fun lock(): Boolean = perform(GLOBAL_ACTION_LOCK_SCREEN)
 
         @MainThread
+        fun splitScreen(onReady: (() -> Unit)? = null): Boolean {
+            val agent = connected ?: return false
+            if (Build.MANUFACTURER.equals("HONOR", ignoreCase = true)) {
+                agent.splitOnHonor(onReady)
+                return true
+            }
+            val ok = agent.performGlobalAction(GLOBAL_ACTION_TOGGLE_SPLIT_SCREEN)
+            if (ok && onReady != null) agent.main.postDelayed(onReady, SPLIT_SECOND_MS)
+            return ok
+        }
+
+        @MainThread
         fun updateEdgeGestures() {
             connected?.syncEdgeGestures()
         }
@@ -263,5 +278,29 @@ class ScreenAgent : AccessibilityService() {
         private const val ASIDE_MS = 600L
         private const val LOOK_AGAIN_MS = 150L
         private const val NO_APP_MS = 700L
+        private const val HANDLE_DP = 16.5f
+        private const val SPLIT_BUTTON_DP = 32f
+        private const val SPLIT_MENU_MS = 800L
+        private const val SPLIT_SECOND_MS = 900L
+    }
+
+    @MainThread
+    private fun splitOnHonor(onReady: (() -> Unit)?) {
+        val metrics = resources.displayMetrics
+        val cx = metrics.widthPixels / 2f
+        tapAt(cx, HANDLE_DP * metrics.density)
+        main.postDelayed({
+            tapAt(cx, SPLIT_BUTTON_DP * metrics.density)
+            if (onReady != null) main.postDelayed(onReady, SPLIT_SECOND_MS)
+        }, SPLIT_MENU_MS)
+    }
+
+    private fun tapAt(
+        x: Float,
+        y: Float,
+    ) {
+        val path = Path().apply { moveTo(x, y) }
+        val stroke = GestureDescription.StrokeDescription(path, 0L, 60L)
+        dispatchGesture(GestureDescription.Builder().addStroke(stroke).build(), null, null)
     }
 }

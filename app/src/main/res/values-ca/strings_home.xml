@@ -57,4 +57,5 @@
     <string name="home_news_seconds">s</string>
     <string name="home_create_wallpaper">fons de pantalla</string>
     <string name="home_removed">s\'ha tret: %1$s</string>
+    <string name="home_split">divideix</string>
 </resources>

@@ -223,4 +223,5 @@
     <string name="gestures_edge_on">ژست‌های لبه روشن است</string>
     <string name="gestures_edge_off">ژست‌های لبه خاموش است</string>
     <string name="gestures_edge_why">برگشت از کناره‌ها، خانه از پایین، نگه داشتن برای برنامه‌های اخیر. حتی وقتی گوشی ژست‌های سیستم را مسدود می‌کند کار می‌کند</string>
+    <string name="gestures_split">تقسیم صفحه</string>
 </resources>

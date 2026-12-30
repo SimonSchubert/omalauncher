@@ -189,4 +189,5 @@
     <string name="gestures_edge_on">los gestos de borde están activos</string>
     <string name="gestures_edge_off">los gestos de borde están desactivados</string>
     <string name="gestures_edge_why">atrás desde los lados, inicio desde abajo, mantén para recientes. funciona incluso cuando el teléfono bloquea los gestos del sistema</string>
+    <string name="gestures_split">pantalla dividida</string>
 </resources>

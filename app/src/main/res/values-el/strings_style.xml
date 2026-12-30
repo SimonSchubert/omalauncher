@@ -178,4 +178,5 @@
     <string name="gestures_edge_on">οι χειρονομίες άκρης είναι ενεργές</string>
     <string name="gestures_edge_off">οι χειρονομίες άκρης είναι ανενεργές</string>
     <string name="gestures_edge_why">πίσω από τα πλάγια, αρχική από κάτω, κράτημα για πρόσφατα. λειτουργεί ακόμη και όταν το τηλέφωνο μπλοκάρει τις χειρονομίες συστήματος</string>
+    <string name="gestures_split">διαίρεση οθόνης</string>
 </resources>

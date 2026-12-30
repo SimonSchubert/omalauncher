@@ -221,4 +221,5 @@
     <string name="gestures_edge_on">가장자리 제스처가 켜져 있습니다</string>
     <string name="gestures_edge_off">가장자리 제스처가 꺼져 있습니다</string>
     <string name="gestures_edge_why">양쪽에서 뒤로, 아래에서 홈, 길게 눌러 최근 앱. 시스템 제스처가 차단된 휴대폰에서도 작동합니다</string>
+    <string name="gestures_split">화면 분할</string>
 </resources>

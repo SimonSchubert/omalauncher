@@ -8,9 +8,11 @@ import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.BoxWithConstraintsScope
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -53,6 +55,7 @@ fun ShortcutTile(
     focused: Boolean,
     modifier: Modifier,
     onTap: () -> Unit,
+    pairIcon: ImageBitmap? = null,
     paused: Boolean = false,
     clone: Boolean = false,
     dot: Boolean = false,
@@ -78,6 +81,17 @@ fun ShortcutTile(
             val bmp = icon
             Box(Modifier.notificationDot(dot)) {
                 when {
+                    pairIcon != null && bmp != null ->
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(2.dp),
+                        ) {
+                            val half = iconSize * 0.48f
+                            val filter = if (mono) ColorFilter.tint(Palette.accent) else null
+                            Image(bmp, spoken, Modifier.size(half), colorFilter = filter)
+                            Box(Modifier.width(1.dp).size(half * 0.85f).background(Palette.muted))
+                            Image(pairIcon, null, Modifier.size(half), colorFilter = filter)
+                        }
                     bare && (mono || bmp == null) ->
                         IconBadge(iconSize) {
                             if (bmp != null) {

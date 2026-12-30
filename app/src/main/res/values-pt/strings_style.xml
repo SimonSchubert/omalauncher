@@ -189,4 +189,5 @@
     <string name="gestures_edge_on">os gestos de borda estão ativos</string>
     <string name="gestures_edge_off">os gestos de borda estão desativados</string>
     <string name="gestures_edge_why">voltar pelos lados, início por baixo, segurar para recentes. funciona mesmo quando o telefone bloqueia os gestos do sistema</string>
+    <string name="gestures_split">tela dividida</string>
 </resources>

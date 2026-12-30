@@ -182,4 +182,5 @@
     <string name="gestures_edge_on">gesta na okraji jsou zapnutá</string>
     <string name="gestures_edge_off">gesta na okraji jsou vypnutá</string>
     <string name="gestures_edge_why">zpět ze stran, domů zespodu, podržení pro nedávné. funguje i když telefon blokuje systémová gesta</string>
+    <string name="gestures_split">rozdělená obrazovka</string>
 </resources>

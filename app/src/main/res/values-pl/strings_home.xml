@@ -93,4 +93,5 @@
     <string name="home_news_seconds">sek.</string>
     <string name="home_create_wallpaper">tapeta</string>
     <string name="home_removed">usunięto: %1$s</string>
+    <string name="home_split">podziel</string>
 </resources>

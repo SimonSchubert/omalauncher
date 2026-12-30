@@ -42,6 +42,8 @@ data class Shortcut(
     val label: String,
     val component: ComponentName? = null,
     val profile: Long? = null,
+    val pair: ComponentName? = null,
+    val pairProfile: Long? = null,
     val linux: LinuxApp? = null,
     val androidShortcut: ShortcutRef? = null,
     val owl: String? = null,
@@ -52,6 +54,7 @@ data class Shortcut(
     override val resizable get() = false
 
     val isStore get() = key == STORE_APP
+    val isPair get() = component != null && pair != null
 }
 
 data class Folder(
@@ -62,7 +65,7 @@ data class Folder(
 ) : HomeItem {
     override val size get() = 1 to 1
     override val minSize get() = 1 to 1
-    override val resizable get() = false
+    override val resizable get() = true
 }
 
 data class FolderEntry(
@@ -208,6 +211,8 @@ class Shortcuts(
             label = o.getString("label"),
             component = o.optString("component").ifEmpty { null }?.let(ComponentName::unflattenFromString),
             profile = if (o.has("profile")) o.getLong("profile") else null,
+            pair = o.optString("pair").ifEmpty { null }?.let(ComponentName::unflattenFromString),
+            pairProfile = if (o.has("pairProfile")) o.getLong("pairProfile") else null,
             linux = linux,
             androidShortcut = o.optJSONObject("shortcut")?.let { ShortcutRef(it.getString("package"), it.getString("id")) },
             owl = o.optString("owl").ifEmpty { null },
@@ -219,6 +224,22 @@ class Shortcuts(
         app: AndroidApp,
         page: Int,
     ) = add(Shortcut("app:" + app.key, page, app.label, component = app.component, profile = app.profile))
+
+    fun addPair(
+        left: AndroidApp,
+        right: AndroidApp,
+        page: Int,
+    ) = add(
+        Shortcut(
+            key = "pair:${left.key}+${right.key}",
+            page = page,
+            label = "${left.label} + ${right.label}",
+            component = left.component,
+            profile = left.profile,
+            pair = right.component,
+            pairProfile = right.profile,
+        ),
+    )
 
     fun addLinux(
         app: LinuxApp,
@@ -366,6 +387,8 @@ class Shortcuts(
                     .putOpt("owl", s.owl)
             s.component?.let { o.put("component", it.flattenToString()) }
             s.profile?.let { o.put("profile", it) }
+            s.pair?.let { o.put("pair", it.flattenToString()) }
+            s.pairProfile?.let { o.put("pairProfile", it) }
             s.androidShortcut?.let { o.put("shortcut", JSONObject().put("package", it.packageName).put("id", it.id)) }
             s.linux?.let {
                 o.put(

@@ -59,4 +59,5 @@
     <string name="home_news_seconds">sek</string>
     <string name="home_create_wallpaper">ozadje</string>
     <string name="home_removed">odstranjeno: %1$s</string>
+    <string name="home_split">razdeli</string>
 </resources>

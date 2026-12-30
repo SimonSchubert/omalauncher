@@ -189,4 +189,5 @@
     <string name="gestures_edge_on">i gesti ai bordi sono attivi</string>
     <string name="gestures_edge_off">i gesti ai bordi sono disattivati</string>
     <string name="gestures_edge_why">indietro dai lati, home dal basso, tieni per recenti. funziona anche quando il telefono blocca i gesti di sistema</string>
+    <string name="gestures_split">schermo diviso</string>
 </resources>

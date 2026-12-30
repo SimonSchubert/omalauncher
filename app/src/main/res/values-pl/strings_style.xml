@@ -227,4 +227,5 @@
     <string name="gestures_edge_on">gesty na krawędzi są włączone</string>
     <string name="gestures_edge_off">gesty na krawędzi są wyłączone</string>
     <string name="gestures_edge_why">wstecz z boków, ekran główny z dołu, przytrzymaj dla ostatnich. działa nawet gdy telefon blokuje gesty systemowe</string>
+    <string name="gestures_split">podzielony ekran</string>
 </resources>

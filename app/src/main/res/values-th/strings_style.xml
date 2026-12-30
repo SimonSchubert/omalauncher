@@ -176,4 +176,5 @@
     <string name="gestures_edge_on">ท่าทางที่ขอบจอเปิดอยู่</string>
     <string name="gestures_edge_off">ท่าทางที่ขอบจอปิดอยู่</string>
     <string name="gestures_edge_why">ย้อนกลับจากด้านข้าง หน้าหลักจากด้านล่าง กดค้างเพื่อดูแอปล่าสุด ใช้งานได้แม้โทรศัพท์จะบล็อกท่าทางของระบบ</string>
+    <string name="gestures_split">แบ่งหน้าจอ</string>
 </resources>

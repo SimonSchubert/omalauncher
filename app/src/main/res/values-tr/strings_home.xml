@@ -65,4 +65,5 @@
     <string name="home_news_seconds">sn</string>
     <string name="home_create_wallpaper">duvar kâğıdı</string>
     <string name="home_removed">kaldırıldı: %1$s</string>
+    <string name="home_split">böl</string>
 </resources>

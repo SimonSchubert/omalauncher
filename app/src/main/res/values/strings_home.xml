@@ -89,4 +89,5 @@
     <string name="home_create_wallpaper">wallpaper</string>
     <!-- Shown with \"undo\" after taking something off the home screen; %1$s is the name of an app, folder or widget. -->
     <string name="home_removed">removed: %1$s</string>
+    <string name="home_split">split</string>
 </resources>

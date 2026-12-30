@@ -231,4 +231,5 @@
     <string name="gestures_edge_on">إيماءات الحافة مفعّلة</string>
     <string name="gestures_edge_off">إيماءات الحافة متوقفة</string>
     <string name="gestures_edge_why">الرجوع من الجانبين، الشاشة الرئيسية من الأسفل، والاستمرار للتطبيقات الأخيرة. يعمل حتى عندما يحظر الهاتف إيماءات النظام</string>
+    <string name="gestures_split">تقسيم الشاشة</string>
 </resources>

@@ -178,4 +178,5 @@
     <string name="gestures_edge_on">a szélső gesztusok be vannak kapcsolva</string>
     <string name="gestures_edge_off">a szélső gesztusok ki vannak kapcsolva</string>
     <string name="gestures_edge_why">vissza oldalról, kezdőlap alulról, tartás a legutóbbiakhoz. akkor is működik, ha a telefon blokkolja a rendszergesztusokat</string>
+    <string name="gestures_split">osztott képernyő</string>
 </resources>

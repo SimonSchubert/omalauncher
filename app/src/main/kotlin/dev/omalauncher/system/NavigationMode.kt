@@ -91,7 +91,7 @@ enum class NavigationMode {
             when (code) {
                 0, 101 -> Buttons
                 1 -> TwoButton
-                2, 105 -> Gestures
+                2, 105, 106 -> Gestures
                 else -> null
             }
 

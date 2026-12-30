@@ -185,4 +185,5 @@
     <string name="gestures_edge_on">エッジジェスチャーはオンです</string>
     <string name="gestures_edge_off">エッジジェスチャーはオフです</string>
     <string name="gestures_edge_why">左右から戻る、下からホーム、長押しで最近使ったアプリ。システムジェスチャーがブロックされていても動作します</string>
+    <string name="gestures_split">画面分割</string>
 </resources>

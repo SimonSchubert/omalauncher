@@ -187,4 +187,5 @@
     <string name="gestures_edge_on">reunaeleet ovat päällä</string>
     <string name="gestures_edge_off">reunaeleet ovat pois päältä</string>
     <string name="gestures_edge_why">takaisin sivuilta, koti alhaalta, pito viimeisimmille. toimii myös kun puhelin estää järjestelmäeleet</string>
+    <string name="gestures_split">jaettu näyttö</string>
 </resources>

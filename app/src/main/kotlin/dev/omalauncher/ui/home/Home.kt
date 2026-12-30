@@ -17,6 +17,9 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withTimeoutOrNull
 import dev.omalauncher.ScreenAgent
+import dev.omalauncher.apps.AndroidApp
+import dev.omalauncher.apps.AppHit
+import dev.omalauncher.ui.settings.AppPickDialog
 import dev.omalauncher.system.SystemShade
 import dev.omalauncher.widgets.FACE_PAGE
 import dev.omalauncher.widgets.isFacePage
@@ -217,6 +220,7 @@ fun HomeScreen(
         if (i >= 0) pager.scrollToPage(i)
     }
     val lastPage = remember { HashMap<Screen, Int>() }
+    var pairing by remember { mutableStateOf<Pair<AndroidApp, Int>?>(null) }
     var shownScreen by remember { mutableStateOf(screen) }
     LaunchedEffect(screen) {
         if (screen == shownScreen) return@LaunchedEffect
@@ -464,6 +468,12 @@ fun HomeScreen(
                                 state.sharing = spec
                             }
                         }
+                        if (app != null && !item.isPair && ScreenAgent.declared(runtime.gestures.context)) {
+                            EditAction(stringResource(R.string.home_split)) {
+                                state.editing = null
+                                pairing = app to item.page
+                            }
+                        }
                         EditAction(stringResource(R.string.home_remove), Palette.red) { remove(item) }
                     }
                 } }
@@ -545,6 +555,19 @@ fun HomeScreen(
                     terminals.extraKeys = it.boundsInWindow()
                     terminals.extraKeysHeight = it.size.height.toFloat()
                 },
+        )
+    }
+
+    pairing?.let { (left, page) ->
+        AppPickDialog(
+            runtime = runtime,
+            onDismiss = { pairing = null },
+            onPick = { hit ->
+                pairing = null
+                if (hit is AppHit.Android && hit.app.key != left.key) {
+                    engine.shortcuts.addPair(left, hit.app, page)
+                }
+            },
         )
     }
 
@@ -664,7 +687,7 @@ private fun HomeTile(
             is WidgetItem -> { -> engine.tap(item.spec) }
             is Shortcut -> { ->
                 arrange.folder = null
-                runtime.open(item)
+                if (item.isPair && !ScreenAgent.on) state.show(SettingsPage.Gestures) else runtime.open(item)
             }
             is Folder -> { -> arrange.folder = item.key }
         }
@@ -716,6 +739,7 @@ private fun HomeTile(
                 shortcut = item,
                 label = runtime.looks.label(item),
                 icon = runtime.looks.icon(item, LauncherStyle.monochromeIcons),
+                pairIcon = runtime.looks.pairIcon(item, LauncherStyle.monochromeIcons),
                 focused = highlighted,
                 modifier = tile,
                 onTap = open,

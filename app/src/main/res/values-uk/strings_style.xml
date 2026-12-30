@@ -191,4 +191,5 @@
     <string name="gestures_edge_on">жести по краях увімкнено</string>
     <string name="gestures_edge_off">жести по краях вимкнено</string>
     <string name="gestures_edge_why">назад з боків, додому знизу, утримання для нещодавніх. працює, навіть якщо телефон блокує системні жести</string>
+    <string name="gestures_split">розділити екран</string>
 </resources>

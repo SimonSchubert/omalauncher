@@ -178,4 +178,5 @@
     <string name="gestures_edge_on">kantbevægelser er slået til</string>
     <string name="gestures_edge_off">kantbevægelser er slået fra</string>
     <string name="gestures_edge_why">tilbage fra siderne, hjem fra bunden, hold for seneste. virker også når telefonen blokerer systembevægelser</string>
+    <string name="gestures_split">delt skærm</string>
 </resources>

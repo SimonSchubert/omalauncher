@@ -26,6 +26,7 @@ enum class EdgeAction {
     Back,
     Home,
     Recents,
+    SplitScreen,
 }
 
 internal class EdgeGestureRecognizer(
@@ -56,18 +57,28 @@ internal class EdgeGestureRecognizer(
         val dy = y - startY
         return when (edge) {
             Edge.Left ->
-                if (dx >= thresholdPx && abs(dy) <= abs(dx) * MAX_SLOPE) {
-                    triggered = true
-                    EdgeAction.Back
-                } else {
-                    null
+                when {
+                    dx >= thresholdPx && abs(dy) <= abs(dx) * MAX_SLOPE -> {
+                        triggered = true
+                        EdgeAction.Back
+                    }
+                    dy <= -thresholdPx * SPLIT_FACTOR && abs(dx) <= abs(dy) * 0.6f -> {
+                        triggered = true
+                        EdgeAction.SplitScreen
+                    }
+                    else -> null
                 }
             Edge.Right ->
-                if (dx <= -thresholdPx && abs(dy) <= abs(dx) * MAX_SLOPE) {
-                    triggered = true
-                    EdgeAction.Back
-                } else {
-                    null
+                when {
+                    dx <= -thresholdPx && abs(dy) <= abs(dx) * MAX_SLOPE -> {
+                        triggered = true
+                        EdgeAction.Back
+                    }
+                    dy <= -thresholdPx * SPLIT_FACTOR && abs(dx) <= abs(dy) * 0.6f -> {
+                        triggered = true
+                        EdgeAction.SplitScreen
+                    }
+                    else -> null
                 }
             Edge.Bottom -> null
         }
@@ -110,6 +121,7 @@ internal class EdgeGestureRecognizer(
 
     companion object {
         private const val MAX_SLOPE = 1.5f
+        private const val SPLIT_FACTOR = 2.0f
     }
 }
 
@@ -242,11 +254,16 @@ class EdgeGestures(
     }
 
     private fun dispatch(action: EdgeAction) {
+        if (action == EdgeAction.SplitScreen) {
+            ScreenAgent.splitScreen()
+            return
+        }
         val code =
             when (action) {
                 EdgeAction.Back -> AccessibilityService.GLOBAL_ACTION_BACK
                 EdgeAction.Home -> AccessibilityService.GLOBAL_ACTION_HOME
                 EdgeAction.Recents -> AccessibilityService.GLOBAL_ACTION_RECENTS
+                EdgeAction.SplitScreen -> AccessibilityService.GLOBAL_ACTION_TOGGLE_SPLIT_SCREEN
             }
         perform(code)
     }
