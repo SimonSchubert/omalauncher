@@ -123,7 +123,10 @@ class Shortcuts(
                     val saved = items.first { it.key == target.key }
                     folderEntries += FolderEntry(key, saved.page)
                     if (layout.screen != Screen.MAIN) layout.setPage(key, target.page)
-                    for (screen in Screen.entries) layout.cell(target.key, screen)?.let { layout.set(key, it, screen) }
+                    for (screen in Screen.entries) {
+                        layout.cell(target.key, screen)?.let { layout.set(key, it, screen) }
+                        if (screen != Screen.MAIN) layout.page(target.key, screen)?.let { layout.setPage(key, it, screen) }
+                    }
                     layout.remove(target.key)
                     setFolder(target.key, key, saved.page)
                     key
@@ -266,11 +269,13 @@ class Shortcuts(
     private fun keyOf(shortcut: AndroidShortcut) = "shortcut:" + shortcut.key
 
     private fun add(shortcut: Shortcut) {
+        if (onGrid().any { it.key == shortcut.key && it.page != shortcut.page }) layout.clearCell(shortcut.key)
+        val before = items.firstOrNull { it.key == shortcut.key }
         items.removeAll { it.key == shortcut.key }
         if (layout.screen == Screen.MAIN) {
             items += shortcut
         } else {
-            items += shortcut.copy(page = 1)
+            items += shortcut.copy(page = before?.page ?: 1)
             layout.setPage(shortcut.key, shortcut.page)
         }
         tidy()

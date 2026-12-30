@@ -77,6 +77,7 @@ import dev.omalauncher.ui.home.AnnouncementDialog
 import dev.omalauncher.ui.home.gestureLabel
 import dev.omalauncher.ui.passesKeys
 import dev.omalauncher.ui.rememberAskPermission
+import dev.omalauncher.ui.store.resolve
 
 @Composable
 fun SettingsScreen(
@@ -342,7 +343,7 @@ private fun WidgetUpdatesRows(
         val names = held.joinToString { it.line }
         BasicText(stringResource(R.string.settings_updates_held, names), style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small))
     }
-    engine.updateError?.let { BasicText(it, style = Mono.copy(color = Palette.red, fontSize = TextSize.Small), maxLines = 3) }
+    engine.updateError?.let { (name, message) -> BasicText("$name: ${message.resolve()}", style = Mono.copy(color = Palette.red, fontSize = TextSize.Small), maxLines = 3) }
 }
 
 @Composable

@@ -141,7 +141,7 @@ class WidgetEngine(
     var updating by mutableStateOf(false)
         private set
 
-    var updateError by mutableStateOf<String?>(null)
+    var updateError by mutableStateOf<Pair<String, StoreMessage>?>(null)
         private set
 
     fun checkUpdates() {
@@ -156,7 +156,7 @@ class WidgetEngine(
             try {
                 for (m in markets) {
                     for (e in m.updates.filterNot(m::edited)) {
-                        m.install(e, page = 0)?.let { updateError = "${e.name}: $it" }
+                        m.install(e, page = 0)?.let { updateError = e.name to it }
                     }
                 }
             } finally {
@@ -673,11 +673,11 @@ class WidgetEngine(
             watch = watchWidgets()
             launch {
                 snapshotFlow { loaded }.first { it }
-                snapshotFlow { runtime.style.style[Style.COLUMNS] }.collect { layout.regrid(it, itemsByPageOn(Screen.MAIN).values.toList()) }
+                snapshotFlow { runtime.style.style[Style.COLUMNS] }.collect { layout.regrid(it) { screen -> itemsByPageOn(screen).values.toList() } }
             }
             launch {
                 snapshotFlow { loaded }.first { it }
-                snapshotFlow { runtime.style.style[Style.UNFOLDED_COLUMNS] }.collect { layout.regrid(it, itemsByPageOn(Screen.UNFOLDED).values.toList(), Screen.UNFOLDED) }
+                snapshotFlow { runtime.style.style[Style.UNFOLDED_COLUMNS] }.collect { layout.regrid(it, Screen.UNFOLDED) { screen -> itemsByPageOn(screen).values.toList() } }
             }
             launch { AppLanguage.language.drop(1).collect { changes.trySend(false) } }
             context.registerComponentCallbacks(
@@ -739,6 +739,7 @@ class WidgetEngine(
         val changed = parsed.filter { old[it.file.name] !== it }.map { it.file.name }
         specs.clear()
         specs += parsed.sortedWith(compareBy({ it.page }, { it.order }, { it.file.name }))
+        repage()
         if (specs.any { it.file.name == returning }) {
             returning = null
             layout.save()
