@@ -107,13 +107,18 @@ internal fun screenScale(
     side: Int,
 ): Float = minOf(side.toFloat() / minOf(width, height), MAX_SCREEN_SIDE.toFloat() / maxOf(width, height))
 
+internal fun sideToCover(
+    screenWidth: Int,
+    screenHeight: Int,
+) = maxOf(screenWidth, screenHeight)
+
 /** A hardware bitmap needs no upload on the first frame. */
 fun decodeForScreen(
     file: File,
     context: Context,
 ): Bitmap? {
     val screen = context.resources.displayMetrics
-    val side = maxOf(screen.widthPixels, screen.heightPixels) * 3 / 4
+    val side = sideToCover(screen.widthPixels, screen.heightPixels)
     return runCatching {
         ImageDecoder.decodeBitmap(ImageDecoder.createSource(file)) { decoder, info, _ ->
             val (w, h) = info.size.width to info.size.height
