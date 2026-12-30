@@ -492,6 +492,7 @@ class Runtime(
             }
         } else {
             terminalFont.write()
+            withContext(Dispatchers.IO) { dns.start() }
         }
         linux = true
         scope.launch { launcherFont.apply() }

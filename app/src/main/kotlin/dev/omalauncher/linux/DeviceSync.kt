@@ -17,16 +17,21 @@ import dev.omalauncher.system.registerNotExported
 import dev.omalauncher.upgrade.Managed
 import dev.omalauncher.upgrade.Policy
 import dev.omalauncher.upgrade.writeAtomically
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import org.json.JSONObject
 import java.io.File
 import java.net.Inet4Address
 import kotlin.concurrent.thread
 
 private const val TAG = "devicesync"
+
+private const val RESOLVE_TIMEOUT_MS = 10_000L
 
 /**
  * omalauncher-sync (assets/omalauncher-sync.sh) is the same file as the Omarchy plugin's script. Android's NSD finds
@@ -229,7 +234,12 @@ class DeviceSync(
             if (discoveryUsers.isNotEmpty() && discovery == null) {
                 val listener =
                     object : NsdManager.DiscoveryListener {
-                        override fun onServiceFound(info: NsdServiceInfo) = resolve(nsd, info)
+                        override fun onServiceFound(info: NsdServiceInfo) {
+                            scope.launch {
+                                unresolved += info
+                                resolveOneAtATime(nsd)
+                            }
+                        }
 
                         override fun onServiceLost(info: NsdServiceInfo) {
                             scope.launch {
@@ -259,15 +269,34 @@ class DeviceSync(
             } else if (discoveryUsers.isEmpty() && discovery != null) {
                 discovery?.let { runCatching { nsd.stopServiceDiscovery(it) } }
                 discovery = null
+                unresolved.clear()
+                resolving?.cancel()
+                resolving = null
             }
         }
+    }
+
+    private val unresolved = ArrayDeque<NsdServiceInfo>()
+    private var resolving: Job? = null
+
+    private fun resolveOneAtATime(nsd: NsdManager) {
+        if (resolving?.isActive == true) return
+        resolving =
+            scope.launch {
+                while (true) {
+                    val info = unresolved.removeFirstOrNull() ?: break
+                    val answered = CompletableDeferred<Unit>()
+                    if (resolve(nsd, info) { answered.complete(Unit) }) withTimeoutOrNull(RESOLVE_TIMEOUT_MS) { answered.await() }
+                }
+            }
     }
 
     @Suppress("DEPRECATION")
     private fun resolve(
         nsd: NsdManager,
         info: NsdServiceInfo,
-    ) {
+        done: () -> Unit,
+    ): Boolean =
         runCatching {
             nsd.resolveService(
                 info,
@@ -275,9 +304,10 @@ class DeviceSync(
                     override fun onResolveFailed(
                         info: NsdServiceInfo,
                         error: Int,
-                    ) = Unit
+                    ) = done()
 
                     override fun onServiceResolved(info: NsdServiceInfo) {
+                        done()
                         val id = info.attributes["id"]?.let { String(it) }?.takeIf { it.all(Char::isLetterOrDigit) } ?: return
                         if (id == ownId()) return
                         // IPv4: what ssh is given as it is; a link-local IPv6 address would need its interface.
@@ -289,8 +319,7 @@ class DeviceSync(
                     }
                 },
             )
-        }
-    }
+        }.isSuccess
 
     private fun writeFound() {
         val text = found.values.joinToString("") { "$it\n" }
