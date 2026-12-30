@@ -24,7 +24,7 @@
     <string name="store_kind_strip">barra de apps</string>
     <string name="store_pick_strip">escolha uma barra de apps para ver o que ela instala e executa</string>
 
-    <string name="store_search">pesquisar %1$d %2$s</string>
+    <string name="store_search">pesquisar em %1$d %2$s</string>
     <string name="store_tab_all">todos</string>
     <string name="store_tab_new">novos</string>
     <string name="store_tab_installed">instalados</string>
@@ -40,12 +40,12 @@
     <string name="store_on_home">✓ no início</string>
     <string name="store_tap_to_add">toque para adicionar à página %1$d</string>
 
-    <string name="store_reviewed">%1$s com revisão, de github.com/%2$s</string>
+    <string name="store_reviewed">%1$s de github.com/%2$s, após revisão</string>
     <string name="store_loading">carregando…</string>
     <string name="store_empty">ainda não há %1$s</string>
     <string name="store_no_new">nenhuma novidade em %1$s</string>
     <string name="store_none_installed">você ainda não instalou %1$s da loja</string>
-    <string name="store_no_match">nada corresponde a \"%1$s\"</string>
+    <string name="store_no_match">nenhum resultado para \"%1$s\"</string>
 
     <string name="store_update_available">atualização disponível</string>
     <string name="store_installed">✓ instalado</string>
@@ -60,15 +60,15 @@
     <string name="store_badge_new">novo</string>
 
     <string name="store_needs_newer_detail">requer um launcher mais novo (owl %1$d); atualize o launcher para instalar</string>
-    <string name="store_ai_rating">avaliação IA</string>
-    <string name="store_ai_rating_how">Não são avaliações de pessoas. Cada modelo de IA abaixo viu isto lado a lado com outros da loja muitas vezes e, em cada uma, escolheu qual parece mais caprichado e qual você preferiria continuar usando. Essas escolhas ordenam a loja inteira, e as estrelas são a média das notas deles.</string>
+    <string name="store_ai_rating">avaliação por IA</string>
+    <string name="store_ai_rating_how">Não são avaliações de pessoas. Cada modelo de IA abaixo viu este item ao lado de outros da loja, muitas vezes, e a cada vez respondeu qual parece mais caprichado e qual dá mais vontade de continuar usando. Essas escolhas ordenam a loja inteira, e as estrelas são a média das notas dos modelos.</string>
     <string name="store_ai_rating_close">fechar</string>
     <string name="store_ai_rating_by">classificado por</string>
     <string name="store_rating_claude">Claude</string>
     <string name="store_rating_grok">Grok</string>
-    <string name="store_ai_stars">avaliação IA: %1$s de 5 estrelas</string>
-    <string name="store_may_have_changes">pode ter alterações suas, e atualizar as substitui</string>
-    <string name="store_you_changed">você fez alterações, e atualizar as substitui</string>
+    <string name="store_ai_stars">avaliação por IA: %1$s de 5 estrelas</string>
+    <string name="store_may_have_changes">pode ter alterações suas, que serão substituídas ao atualizar</string>
+    <string name="store_you_changed">você fez alterações, que serão substituídas ao atualizar</string>
     <string name="store_update_anyway">atualizar mesmo assim %1$s → %2$s</string>
     <string name="store_update">atualizar %1$s → %2$s</string>
     <string name="store_open">abrir</string>
@@ -94,7 +94,7 @@
     <string name="store_added_panel">✓ nas configurações de gestos</string>
     <string name="store_added_keybar">✓ na sua pasta de widgets</string>
 
-    <string name="store_needs_linux_app">requer Linux: executa comandos no Arch, então aparece na gaveta de apps quando você instalar o Linux nas configurações</string>
+    <string name="store_needs_linux_app">requer Linux: executa comandos no Arch, então só aparece na gaveta de apps depois que você instalar o Linux nas configurações</string>
     <string name="store_needs_linux_widget">requer Linux: executa comandos no Arch, então fica só um espaço reservado até você instalar o Linux nas configurações</string>
 
     <string name="store_installs_packages">instala pacotes: %1$s</string>
@@ -116,7 +116,7 @@
     <string name="store_shared_unnamed_app">um app</string>
     <string name="store_shared_unnamed_widget">um widget</string>
     <string name="store_shared_info">compartilhado com você%1$s · %2$.1f KB</string>
-    <string name="store_shared_warning">Só adicione se você confia em quem enviou. Ele executa os comandos abaixo no Arch como você, com seus arquivos e a rede.</string>
+    <string name="store_shared_warning">Só adicione se você confia em quem enviou. Ele executa os comandos abaixo no Arch em seu nome, com acesso aos seus arquivos e à rede.</string>
     <string name="store_shared_needs_newer">requer um launcher mais novo (owl %1$d); atualize o launcher para adicionar</string>
     <string name="store_shared_replace">substituir %1$s, compartilhado antes</string>
     <string name="store_add_to_drawer">adicionar à gaveta de apps</string>
@@ -127,7 +127,7 @@
     <string name="store_review_with_agent">revisar com agente</string>
 
     <string name="store_share_title">compartilhar %1$s</string>
-    <string name="store_check_secrets">procurar segredos com agente</string>
+    <string name="store_check_secrets">procurar senhas e chaves com agente</string>
     <string name="store_share_unreadable">não é possível ler %1$s</string>
     <string name="store_share_too_big">%1$s passa de %2$d KB, mais do que um launcher aceita</string>
     <string name="store_uploading">enviando…</string>
@@ -138,17 +138,17 @@
         <item quantity="many">publica em %1$s por %2$d dias</item>
         <item quantity="other">publica em %1$s por %2$d dias</item>
     </plurals>
-    <string name="store_share_send_link">Ou envie o link: permanente, o arquivo inteiro está nele.</string>
+    <string name="store_share_send_link">Ou envie o link: ele é permanente e contém o arquivo inteiro.</string>
     <string name="store_share_too_big_link">Grande demais para enviar como link: o QR code é o jeito de compartilhar.</string>
     <plurals name="store_share_pasted_permanent">
-        <item quantity="one">Aponta para %1$s, some em %2$d dia. O link abaixo é permanente.</item>
-        <item quantity="many">Aponta para %1$s, some em %2$d dias. O link abaixo é permanente.</item>
-        <item quantity="other">Aponta para %1$s, some em %2$d dias. O link abaixo é permanente.</item>
+        <item quantity="one">Aponta para %1$s, expira em %2$d dia. O link abaixo é permanente.</item>
+        <item quantity="many">Aponta para %1$s, expira em %2$d dias. O link abaixo é permanente.</item>
+        <item quantity="other">Aponta para %1$s, expira em %2$d dias. O link abaixo é permanente.</item>
     </plurals>
     <plurals name="store_share_pasted">
-        <item quantity="one">Aponta para %1$s, some em %2$d dia.</item>
-        <item quantity="many">Aponta para %1$s, some em %2$d dias.</item>
-        <item quantity="other">Aponta para %1$s, some em %2$d dias.</item>
+        <item quantity="one">Aponta para %1$s, expira em %2$d dia.</item>
+        <item quantity="many">Aponta para %1$s, expira em %2$d dias.</item>
+        <item quantity="other">Aponta para %1$s, expira em %2$d dias.</item>
     </plurals>
     <string name="store_share_permanent">Permanente: o arquivo inteiro está na imagem.</string>
     <string name="store_share_code">compartilhar QR code</string>
@@ -174,13 +174,13 @@
 
     <string name="store_theme_title">temas da comunidade</string>
     <plurals name="store_theme_search">
-        <item quantity="one">pesquisar %1$d tema</item>
-        <item quantity="many">pesquisar %1$d temas</item>
-        <item quantity="other">pesquisar %1$d temas</item>
+        <item quantity="one">pesquisar em %1$d tema</item>
+        <item quantity="many">pesquisar em %1$d temas</item>
+        <item quantity="other">pesquisar em %1$d temas</item>
     </plurals>
-    <string name="store_theme_header">feitos pela comunidade, listados em themes.omarchy.org · instalados do GitHub</string>
+    <string name="store_theme_header">feitos pela comunidade, listados em themes.omarchy.org · instalados a partir do GitHub</string>
     <string name="store_theme_sort">ordenar</string>
-    <string name="store_theme_sort_listed">como listados</string>
+    <string name="store_theme_sort_listed">ordem do site</string>
     <string name="store_theme_sort_newest">mais recentes</string>
     <string name="store_theme_sort_rating">avaliação</string>
     <string name="store_theme_in_use">✓ em uso</string>
@@ -194,8 +194,8 @@
     <string name="store_theme_use">usar</string>
     <string name="store_theme_github">GitHub</string>
     <string name="store_theme_install_message">De %1$s. O Linux recebe as cores e os papéis de parede, não os scripts nem as configurações de terminal.</string>
-    <string name="store_theme_install_message_replaces">De %1$s. O Linux recebe as cores e os papéis de parede, não os scripts nem as configurações de terminal.\n\nEle substitui o seu %2$s.</string>
-    <string name="store_theme_install_message_over">De %1$s. O Linux recebe as cores e os papéis de parede, não os scripts nem as configurações de terminal.\n\nEle fica por cima do %2$s do Omarchy; se você o remover, o original volta.</string>
+    <string name="store_theme_install_message_replaces">De %1$s. O Linux recebe as cores e os papéis de parede, não os scripts nem as configurações de terminal.\n\nO tema substitui o seu %2$s.</string>
+    <string name="store_theme_install_message_over">De %1$s. O Linux recebe as cores e os papéis de parede, não os scripts nem as configurações de terminal.\n\nO tema fica por cima do %2$s do Omarchy; se você o remover, o original volta.</string>
     <string name="store_theme_installing">instalando %1$s… %2$d MB</string>
     <string name="store_theme_catalog_failed">não foi possível carregar themes.omarchy.org: %1$s</string>
     <string name="store_theme_page_changed">a página mudou e não pode ser lida</string>
@@ -211,7 +211,7 @@
     <string name="store_panel_pick">escolher gesto</string>
     <string name="store_kind_wallpapers">papéis de parede animados</string>
     <string name="store_kind_wallpaper">papel de parede animado</string>
-    <string name="store_pick_wallpaper">escolha um papel de parede animado para ver o que ele lê</string>
+    <string name="store_pick_wallpaper">escolha um papel de parede animado para ver que dados ele lê</string>
     <string name="store_wallpapers_title">loja de papéis de parede</string>
     <string name="store_chip_wallpapers">papéis de parede</string>
     <string name="store_wallpaper_place_title">mostrar %1$s em</string>
@@ -223,6 +223,15 @@
     <string name="store_install_both">instalar os dois</string>
     <string name="store_install_all">instalar todos (%1$d)</string>
     <string name="store_panel_will_open">abre com: %1$s</string>
-    <string name="store_wallpaper_needs_android_13">aqui pode aparecer só uma cor: papéis de parede desenhados com shader requerem Android 13</string>
+    <string name="store_wallpaper_needs_android_13">aqui pode aparecer só uma cor lisa: papéis de parede desenhados com shader precisam do Android 13</string>
     <string name="store_chip_themes">temas</string>
+    <string name="store_shared_not_link">não é um link de widget</string>
+    <string name="store_shared_damaged">o link está danificado</string>
+    <string name="store_shared_cut_short">o link está cortado</string>
+    <string name="store_shared_too_big">o widget passa de %1$d KB</string>
+    <string name="store_shared_not_text">o widget não é texto</string>
+    <string name="store_share_host_status">%1$s respondeu %2$d</string>
+    <string name="store_share_host_unexpected">%1$s enviou algo inesperado</string>
+    <string name="store_share_host_unreachable">não é possível acessar %1$s</string>
+    <string name="store_share_host_gone">expirou ou foi excluído de %1$s</string>
 </resources>

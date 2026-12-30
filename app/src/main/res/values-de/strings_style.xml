@@ -16,7 +16,7 @@
     <string name="style_colored">farbig</string>
     <string name="style_icon_pack">symbolpaket</string>
     <string name="style_icon_pack_none">keins</string>
-    <string name="style_home_apps">start-apps</string>
+    <string name="style_home_apps">apps auf start</string>
     <string name="style_boxed">gerahmt</string>
     <string name="style_icon_only">nur symbol</string>
     <string name="style_recent_apps">letzte apps</string>
@@ -38,7 +38,7 @@
     <string name="style_corners">ecken</string>
     <string name="style_gaps_in">gaps innen</string>
     <string name="style_gaps_out">gaps außen</string>
-    <string name="style_border_width">rahmen</string>
+    <string name="style_border_width">rahmenbreite</string>
     <string name="style_opacity">deckkraft</string>
     <string name="style_frosted_glass">milchglas</string>
     <string name="style_status_bar">status</string>
@@ -141,7 +141,7 @@
     <string name="gestures_lock_on">die bildschirmsperre ist an</string>
     <string name="gestures_lock_off">die bildschirmsperre ist aus</string>
     <string name="gestures_lock_why">android lässt einen launcher den bildschirm nur über eine bedienungshilfe sperren. die von omalauncher lässt auch agenten in linux den bildschirm nutzen. schalte sie in der liste ein, die sich öffnet</string>
-    <string name="gestures_hint">panels sind owl-dateien, die app-übersicht auch: bearbeite sie wie widgets oder lass deinen agenten eins bauen, übers menü des startbildschirms. ist nach oben wischen frei, öffnet ein tipp auf die leiste trotzdem die app-übersicht</string>
+    <string name="gestures_hint">panels sind owl-dateien, die app-übersicht auch: bearbeite sie wie widgets oder lass deinen agenten eins bauen, übers menü des startbildschirms. steht „nach oben wischen“ auf „nichts“, öffnet ein tipp auf die leiste trotzdem die app-übersicht</string>
     <string name="gestures_stock_drawer">die standard-app-übersicht</string>
     <string name="gestures_drawer_shows">die app-übersicht zeigt %1$s</string>
     <string name="gestures_swipe_down_nothing">nach unten wischen öffnet nichts</string>
@@ -173,4 +173,9 @@
     <string name="style_icons_smooth">glatt</string>
     <string name="style_icons_pixel">pixel</string>
     <string name="style_wallpaper_store">mehr im store</string>
+    <string name="gestures_quick_settings">schnelleinstellungen</string>
+    <string name="gestures_swipe_down_left">nach unten wischen, linke hälfte</string>
+    <string name="gestures_swipe_down_right">nach unten wischen, rechte hälfte</string>
+    <string name="gestures_same">wie nach unten wischen</string>
+    <string name="gestures_app">eine app…</string>
 </resources>

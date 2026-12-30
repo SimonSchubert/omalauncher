@@ -31,13 +31,13 @@
     <string name="style_cover_screen">внешний экран</string>
     <string name="style_cover_upright">вертикально</string>
     <string name="style_cover_turned">горизонтально</string>
-    <string name="style_unfolded">основной экран</string>
+    <string name="style_unfolded">внутренний экран</string>
     <string name="style_unfolded_own">свой главный экран</string>
     <string name="style_unfolded_pages">страницы</string>
-    <string name="style_unfolded_columns">столбцы основного экрана</string>
+    <string name="style_unfolded_columns">столбцы внутреннего экрана</string>
     <string name="style_corners">углы</string>
-    <string name="style_gaps_in">отступы внутри</string>
-    <string name="style_gaps_out">отступы снаружи</string>
+    <string name="style_gaps_in">промежутки</string>
+    <string name="style_gaps_out">отступы по краям</string>
     <string name="style_border_width">толщина рамки</string>
     <string name="style_opacity">непрозрачность</string>
     <string name="style_frosted_glass">матовое стекло</string>
@@ -52,7 +52,7 @@
     <string name="style_preview">превью</string>
     <string name="style_preview_app">приложение</string>
     <string name="style_reset">сбросить</string>
-    <string name="style_differ_step">в style.toml они разные; любой шаг выставит всем одно значение</string>
+    <string name="style_differ_step">в style.toml они разные; любое изменение здесь задаст всем одно значение</string>
     <string name="style_differ">разные</string>
     <string name="style_custom">своё: %1$s, из style.toml</string>
     <string name="style_more_settings">больше настроек, например цвета рамок и панелей: %1$s</string>
@@ -86,7 +86,7 @@
     <string name="style_remove">удалить</string>
     <string name="style_remove_theme_title">удалить %1$s?</string>
     <string name="style_remove_theme_builtin">Ваши изменения в ней пропадут, версия Omarchy останется.</string>
-    <string name="style_remove_deleted">Она будет удалена с телефона и из Linux.</string>
+    <string name="style_remove_deleted">Будет удалено с телефона и из Linux.</string>
     <string name="style_themes_downloading">Остальные темы Omarchy скачиваются с github.com/omacom/omarchy (~70 МБ).</string>
     <string name="style_themes_not_installed">Темы Omarchy ещё не установлены. Они скачиваются с github.com/omacom/omarchy (~70 МБ).</string>
     <string name="style_downloading">загрузка… %1$d МБ</string>
@@ -140,14 +140,14 @@
     <string name="gestures_lock">заблокировать экран</string>
     <string name="gestures_nothing">ничего</string>
     <string name="gestures_has_errors">%1$s (с ошибками)</string>
-    <string name="gestures_missing">%1$s (нет файла)</string>
+    <string name="gestures_missing">%1$s (не найдено)</string>
     <string name="gestures_edit">изменить</string>
     <string name="gestures_lock_on">блокировка экрана включена</string>
     <string name="gestures_lock_off">блокировка экрана выключена</string>
     <string name="gestures_lock_why">android разрешает лаунчеру блокировать экран только через службу специальных возможностей. служба omalauncher также позволяет агентам в linux пользоваться экраном. включите её в открывшемся списке</string>
     <string name="gestures_hint">панели — это owl-файлы, и список приложений тоже: меняйте их как виджеты или создайте новую через агента в меню главного экрана. если на свайп вверх ничего не назначено, нажатие на строку ввода всё равно открывает список приложений</string>
     <string name="gestures_stock_drawer">стандартный список приложений</string>
-    <string name="gestures_drawer_shows">список приложений → %1$s</string>
+    <string name="gestures_drawer_shows">список приложений: %1$s</string>
     <string name="gestures_swipe_down_nothing">свайп вниз ничего не открывает</string>
     <string name="gestures_double_tap_nothing">двойное касание ничего не делает</string>
     <string name="gestures_until_fixed">%1$s, пока ошибка не исправлена: %2$s</string>
@@ -177,4 +177,9 @@
     <string name="style_icons_smooth">гладкие</string>
     <string name="style_icons_pixel">пиксельные</string>
     <string name="style_wallpaper_store">больше в магазине</string>
+    <string name="gestures_quick_settings">быстрые настройки</string>
+    <string name="gestures_swipe_down_left">свайп вниз, левая половина</string>
+    <string name="gestures_swipe_down_right">свайп вниз, правая половина</string>
+    <string name="gestures_same">как свайп вниз</string>
+    <string name="gestures_app">приложение…</string>
 </resources>

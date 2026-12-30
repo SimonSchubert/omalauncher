@@ -87,6 +87,19 @@ class AgentsTest {
         )
     }
 
+    @Test fun cursorInstallsOnTheDayOfItsRelease() {
+        assertEquals("cursor-agent[minimum_release_age=0s]", AGENTS.first { it.bin == "cursor-agent" }.pkg)
+    }
+
+    @Test fun updatesNameAgentsWhoseToolHasOptions() {
+        assertEquals("Cursor CLI", agentOfTool("cursor-agent")?.name)
+        assertEquals("Amp", agentOfTool("amp")?.name)
+        assertEquals("Muse Code", agentOfTool("http:muse")?.name)
+        assertEquals("Codex", agentOfTool("codex")?.name)
+        assertEquals(null, agentOfTool("node"))
+        assertEquals(null, agentOfTool(""))
+    }
+
     @Test fun updatesRunHermesOnlyWhereItIsInstalled() {
         val home = createTempDirectory("own").toFile()
         val stub = File(home, "bin/hermes").apply { parentFile.mkdirs() }

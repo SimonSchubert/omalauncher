@@ -128,11 +128,23 @@ class StyleTest {
 
     @Test fun doubleTapDoesNothingUntilPicked() {
         assertEquals("none", Style()[Style.DOUBLE_TAP])
-        for (choice in listOf("lock", "voice.owl")) {
+        for (choice in listOf("lock", "voice.owl", "notifications", "a:com.android.settings/.Settings")) {
             val decoded = StyleFile.decode(mapOf("gestures.double-tap" to choice))
             assertEquals(emptyList<String>(), decoded.problems)
             assertEquals(choice, decoded.style[Style.DOUBLE_TAP])
         }
+    }
+
+    @Test fun bothHalvesDoWhatSwipeDownDoesUntilPicked() {
+        assertEquals("same", Style()[Style.SWIPE_DOWN_LEFT])
+        assertEquals("same", Style()[Style.SWIPE_DOWN_RIGHT])
+        val before = mapOf("gestures.swipe-down" to "controls.owl")
+        assertEquals(before, StyleFile.encode(before, StyleFile.decode(before).style).filterKeys { it != "version" })
+        val split = StyleFile.decode(mapOf("gestures.swipe-down-left" to "notifications", "gestures.swipe-down-right" to "quick-settings"))
+        assertEquals(emptyList<String>(), split.problems)
+        assertEquals("notifications", split.style[Style.SWIPE_DOWN_LEFT])
+        assertEquals("quick-settings", split.style[Style.SWIPE_DOWN_RIGHT])
+        assertEquals("none", split.style[Style.SWIPE_DOWN])
     }
 
     @Test fun keyboardButtonShowsUnlessHidden() {

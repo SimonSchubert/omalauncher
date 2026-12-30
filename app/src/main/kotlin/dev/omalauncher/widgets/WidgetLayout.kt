@@ -75,6 +75,14 @@ fun seedUnfolded(
     }
 }
 
+fun coveredByPlaced(
+    tiles: Map<String, Cell?>,
+    placed: Set<String>,
+): Set<String> {
+    val taken = tiles.filterKeys { it in placed }.values.filterNotNull()
+    return tiles.filter { (key, cell) -> key !in placed && cell != null && taken.any { it.overlaps(cell) } }.keys
+}
+
 class WidgetLayout(
     context: Context,
 ) {

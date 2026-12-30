@@ -40,7 +40,7 @@ object Thumbnails {
     ): ImageBitmap? {
         val stamp = file.lastModified() to file.length()
         cache.get(key(name, width))?.takeIf { it.stamp == stamp }?.let { return it.image }
-        val image = decodeSampled(file, width, 0)?.asImageBitmap()
+        val image = decodeSampled(file, width, 0, MAX_BYTES.toLong())?.asImageBitmap()
         if (image == null) cache.remove(key(name, width)) else cache.put(key(name, width), Entry(stamp, image))
         return image
     }

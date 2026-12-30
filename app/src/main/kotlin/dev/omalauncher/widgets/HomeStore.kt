@@ -190,6 +190,7 @@ class HomeStore(
         try {
             for ((item, page) in moves) if (layout.page(item.key, screen) != page) engine.moveToPage(item, page, screen)
             for ((key, cell) in cells) if (cell == null) layout.clearCell(key, screen) else layout.set(key, cell, screen)
+            makeRoom(screen, cells.keys)
             layout.save()
         } finally {
             applying = false
@@ -291,11 +292,22 @@ class HomeStore(
             for ((spec, page) in widgets) if (layout.page(spec.file.name, Screen.MAIN) != page) engine.moveToPage(WidgetItem(spec), page, Screen.MAIN)
             shortcuts.replace(apps, folders)
             for ((key, cell) in cells) if (cell == null) layout.clearCell(key, Screen.MAIN) else layout.set(key, cell, Screen.MAIN)
+            makeRoom(Screen.MAIN, cells.keys)
             layout.save()
         } finally {
             applying = false
         }
         return gone
+    }
+
+    private fun makeRoom(
+        screen: Screen,
+        placed: Set<String>,
+    ) {
+        for (items in engine.itemsByPageOn(screen).values) {
+            val tiles = items.filterNot { it.isFace }.associate { it.key to layout.cell(it.key, screen) }
+            for (key in coveredByPlaced(tiles, placed)) layout.clearCell(key, screen)
+        }
     }
 
     private fun sizeOf(

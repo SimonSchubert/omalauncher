@@ -116,4 +116,13 @@ class MirrorsTest {
 
         Mirrors.clearSyncDatabases(File(tmp.root, "missing"))
     }
+
+    @Test fun aMirrorlistThatCannotBeWrittenStaysAsItWas() {
+        val file = File(tmp.root, Mirrors.PATH).apply { parentFile!!.mkdirs() }
+        val text = Mirrors.mirrorlist(Mirrors.ordered("de"))
+        file.writeText(text)
+        File(file.parentFile, ".${file.name}.tmp").mkdirs()
+        assertFalse(Mirrors.rotate(tmp.root, emptyList()))
+        assertEquals(text, file.readText())
+    }
 }

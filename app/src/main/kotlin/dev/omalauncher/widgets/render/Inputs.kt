@@ -181,8 +181,8 @@ internal fun InputNode(
     mod: Modifier,
     sized: Boolean,
 ) {
-    val given = p.observe("text").textOrNull()
-    val placeholder = p.observe("placeholder")?.toString().orEmpty()
+    val given = p.observe("text") { it.textOrNull() }
+    val placeholder = p.observe("placeholder") { it.toString() }.orEmpty()
     val clear = p.observe("clear")?.truthy == true
     val underline = p.observe("underline")?.truthy != false
     val password = p.observe("password")?.truthy == true
@@ -191,7 +191,7 @@ internal fun InputNode(
     val color = p.color("color") { Palette.foreground }
     val style =
         WidgetMono.copy(fontFamily = fontFamily(p.observe("font"), p.inst)).let { mono ->
-            p.observe("fontSize")?.num()?.let { mono.copy(fontSize = it.sp) } ?: mono
+            textUnit(p.observe("fontSize"))?.let { mono.copy(fontSize = it) } ?: mono
         }
     val onChange = p.el.handlers["onChange"]
     val onSubmit = p.el.handlers["onSubmit"]

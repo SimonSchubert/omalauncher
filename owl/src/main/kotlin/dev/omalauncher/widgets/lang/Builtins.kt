@@ -176,7 +176,9 @@ object Builtins {
     ): Gradient {
         val colors = a.list(coords).mapNotNull { color(it, a.host) }
         if (colors.size < 2) throw WidgetError("a gradient needs at least two colors")
-        return Gradient(radial, (0 until coords).map { a.num(it).toFloat() }, colors)
+        val at = (0 until coords).map { a.num(it).toFloat() }
+        if (!at.all { it.isFinite() }) throw WidgetError("a gradient's points must be numbers, not NaN or infinity")
+        return Gradient(radial, at, colors)
     }
 
     private val regexCache = HashMap<String, Regex>()

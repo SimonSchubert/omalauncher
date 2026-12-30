@@ -112,16 +112,16 @@ internal object GpuDrivers {
     }
 
     /**
-     * Patched Mesa 26.2.4 (scripts/mesa/0001-egl-wayland-keep-zink-on-shm.patch and 0002-zink-acquire-swapchain-resolve-before-use.patch).
+     * Patched Mesa 26.2.8 (scripts/mesa/0001-egl-wayland-keep-zink-on-shm.patch and 0002-zink-acquire-swapchain-resolve-before-use.patch).
      * The tar is staged into the guest from the APK before [installScript] runs.
      * Not on the default linker path, so software mode keeps Arch's Mesa.
      */
     const val MESA_ZINK_BUNDLE = "/usr/local/share/omalauncher/mesa-zink.tar.xz"
     const val MESA_ZINK_LIB = "/usr/local/omalauncher-mesa/lib/libEGL_mesa.so"
     const val MESA_EGL_JSON = "/usr/local/share/glvnd/egl_vendor.d/50_mesa.json"
-    const val MESA_ZINK_TAR_SHA256 = "2f9a58343997e972bd2c82bb78c6a30fbbda342ac3e0df4ad148732ced541f93"
+    const val MESA_ZINK_TAR_SHA256 = "a30dd5304facc98efb6e82d273bc920b8dd0040b9bbd7f5bb86f20ca2a8ea439"
     /** libEGL_mesa.so after extract. sha256sum follows the symlink. */
-    const val MESA_ZINK_LIB_SHA256 = "bf9ea007f4babd55c86cfe87e8fd7b0cfa47e78fc34aa89b72fa60c7b84837e9"
+    const val MESA_ZINK_LIB_SHA256 = "be785869a16e728d03d6f1d19ac7d7079c35705009f3b50c725407ca3d694d4a"
     /**
      * The archive's sha256, written after a good extract. Zink lives in
      * libgallium, so a rebuilt bundle can keep the same libEGL; this changes anyway.
@@ -178,6 +178,7 @@ internal object GpuDrivers {
         val tarOk = "echo '$MESA_ZINK_TAR_SHA256  $MESA_ZINK_BUNDLE' | sha256sum -c -"
         val libOk = "echo '$MESA_ZINK_LIB_SHA256  $MESA_ZINK_LIB' | sha256sum -c -"
         val stamp = shellQuote(MESA_ZINK_STAMP)
+        val prefix = shellQuote(MESA_ZINK_STAMP.substringBeforeLast('/'))
         // Refuse a member that leaves the prefix or walks up. Then extract.
         // Arch's tar is GNU tar. It has no --no-absolute-names (that flag is
         // bsdtar) and exits 64 before unpacking. GNU tar already strips a
@@ -188,7 +189,7 @@ internal object GpuDrivers {
                 "! grep -Ev '^usr/local/omalauncher-mesa/' $list && " +
                 "! grep -E '(^/|\\.\\.)' $list"
         val unpack =
-            "$tarOk && $members && tar -xJf $bundle -C / && $libOk && rm -f $list && " +
+            "$tarOk && $members && rm -rf $prefix && tar -xJf $bundle -C / && $libOk && rm -f $list && " +
                 "echo '$MESA_ZINK_TAR_SHA256' > $stamp"
         return "{ grep -qx '$MESA_ZINK_TAR_SHA256' $stamp 2>/dev/null || { $unpack; }; } && rm -f $list && " +
             "mkdir -p ${shellQuote(MESA_EGL_JSON.substringBeforeLast('/'))} && " +

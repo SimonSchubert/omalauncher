@@ -23,7 +23,9 @@ import dev.omalauncher.graphics.decodeSvgIcon
 import dev.omalauncher.upgrade.Versioned
 import dev.omalauncher.upgrade.mapEntries
 import dev.omalauncher.upgrade.strings
+import dev.omalauncher.widgets.lang.Compiler
 import dev.omalauncher.widgets.lang.OwlKind
+import dev.omalauncher.widgets.lang.Program
 import dev.omalauncher.widgets.market.Catalog
 import dev.omalauncher.widgets.market.CatalogEntry
 import kotlinx.coroutines.Dispatchers
@@ -38,6 +40,15 @@ data class StoreMessage(
     @StringRes val text: Int,
     val arg: String? = null,
 )
+
+@WorkerThread
+internal fun reviewedWallpaper(
+    bytes: ByteArray,
+    sha256: String?,
+): Program? {
+    if (sha256Hex(bytes) != sha256) return null
+    return runCatching { Compiler.compile(bytes.decodeToString()) }.getOrNull()?.takeIf { it.kind == OwlKind.Wallpaper }
+}
 
 class Market(
     private val engine: WidgetEngine,
@@ -286,6 +297,11 @@ class Market(
                 }
                 ?.also { previews.decoded(key, it) }
         }
+    }
+
+    suspend fun wallpaperToPlay(e: CatalogEntry): Program? {
+        if (kind != OwlKind.Wallpaper || !e.supported) return null
+        return withContext(Dispatchers.IO) { runCatching { httpGet(BASE + e.path) }.getOrNull()?.let { reviewedWallpaper(it, e.sha256) } }
     }
 
     private fun imageKey(

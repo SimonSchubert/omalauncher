@@ -33,6 +33,8 @@ private const val TAG = "bootstrap"
 private const val ROOTFS_URL = "http://os.archlinuxarm.org/os/ArchLinuxARM-aarch64-latest.tar.gz"
 private const val TARBALL = "ArchLinuxARM-aarch64-latest.tar.gz"
 
+private const val MAX_SIGNATURE = 8192
+
 private const val NETWORK_TRIES = 3
 
 private const val FORK_CHECK_SECONDS = 30L
@@ -149,7 +151,8 @@ class Bootstrap(
             },
             Step(CorePackages.STEP, Stage.Packages, R.string.linux_step_packages, network = true) {
                 try {
-                    guest(pacmanInstall(if (journal.ranAny("packages-")) pacman.withoutRemoved(CorePackages.ALL) else CorePackages.ALL, refresh = true))
+                    val packages = if (journal.ranAny("packages-")) pacman.withoutRemoved(CorePackages.ALL) else CorePackages.ALL
+                    proot.withPacman({ if (log.add(it)) report(stage, step) }) { guest(pacmanInstall(packages, refresh = true)) }
                 } catch (e: IllegalStateException) {
                     if (Mirrors.downloadFailed(log.toList())) {
                         Mirrors.rotate(proot.rootfs, log.toList())
@@ -353,6 +356,7 @@ class Bootstrap(
             } catch (e: Exception) {
                 throw if (e.outOfSpace()) outOfSpace(e) else e
             }
+        verify(tarball)
         try {
             extract(tarball)
         } catch (e: Exception) {
@@ -364,6 +368,41 @@ class Bootstrap(
             throw e
         }
         tarball.delete()
+        cachedSignature.delete()
+    }
+
+    private val cachedSignature get() = File(context.cacheDir, "$TARBALL.sig")
+
+    private fun verify(tarball: File) {
+        val downloaded = tarball.parentFile == context.cacheDir
+        val signature =
+            cachedSignature.takeIf { downloaded && it.exists() }?.let { OpenPgpSignature.parse(it.readBytes()) }
+                ?: checkNotNull(OpenPgpSignature.parse(fetchSignature(ROOTFS_URL))) { text(R.string.linux_error_not_verified) }
+        if (tarball.inputStream().use { signature.matches(it, ArchLinuxArmKey.key, ::checkCancelled) }) return
+        if (downloaded) {
+            tarball.delete()
+            cachedSignature.delete()
+        }
+        throw NoRetry(text(R.string.linux_error_not_verified))
+    }
+
+    private fun fetchSignature(imageUrl: String): ByteArray {
+        val conn = openHttp("$imageUrl.sig")
+        try {
+            if (conn.responseCode !in 200..299) error(text(R.string.linux_error_http, conn.responseCode))
+            return conn.inputStream.use { input ->
+                val file = ByteArray(MAX_SIGNATURE)
+                var size = 0
+                while (size < file.size) {
+                    val n = input.read(file, size, file.size - size)
+                    if (n < 0) break
+                    size += n
+                }
+                file.copyOf(size)
+            }
+        } finally {
+            conn.disconnect()
+        }
     }
 
     private fun requireSpace(bytes: Long) {
@@ -413,6 +452,9 @@ class Bootstrap(
         }
         val resumed = conn.responseCode == HttpURLConnection.HTTP_PARTIAL
         if (conn.responseCode !in 200..299) error(text(R.string.linux_error_http, conn.responseCode))
+        val signature = fetchSignature(conn.url.toString())
+        checkNotNull(OpenPgpSignature.parse(signature)) { text(R.string.linux_error_not_verified) }
+        cachedSignature.writeBytes(signature)
         val start = if (resumed) have else 0L
         val total = conn.contentLengthLong.let { if (it > 0) it + start else -1L }
         (conn.getHeaderField("ETag") ?: conn.getHeaderField("Last-Modified"))?.let(validator::writeText) ?: validator.delete()

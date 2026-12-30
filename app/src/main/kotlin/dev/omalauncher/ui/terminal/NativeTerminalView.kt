@@ -1,7 +1,6 @@
 package dev.omalauncher.ui.terminal
 
 import android.annotation.SuppressLint
-import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
@@ -28,6 +27,7 @@ import androidx.core.graphics.withScale
 import androidx.core.graphics.withTranslation
 import androidx.core.net.toUri
 import dev.omalauncher.LogText
+import dev.omalauncher.system.copyText
 import dev.omalauncher.system.postLinuxNotification
 import dev.omalauncher.terminal.Cells
 import dev.omalauncher.terminal.TerminalKeyboard
@@ -674,7 +674,7 @@ class NativeTerminalView(
 
     private fun copySelection() {
         val text = session?.vt?.selectedText()?.takeIf { it.isNotEmpty() } ?: return
-        clipboard()?.setPrimaryClip(ClipData.newPlainText(null, text))
+        context.copyText("terminal", text)
     }
 
     private fun pasteClipboard() {
@@ -733,7 +733,7 @@ class NativeTerminalView(
     private fun event(e: VtEvent) {
         when (e) {
             VtEvent.Bell -> performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
-            is VtEvent.Copy -> clipboard()?.setPrimaryClip(ClipData.newPlainText(null, e.text))
+            is VtEvent.Copy -> context.copyText("terminal", e.text)
             // Claude Code's "needs your attention": a notification only when this terminal isn't in front.
             is VtEvent.Notify -> if (!hasWindowFocus() && e.title.isNotBlank()) context.postLinuxNotification(e.title, e.body.takeIf { it.isNotBlank() })
         }

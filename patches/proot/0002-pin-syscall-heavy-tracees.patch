@@ -29,10 +29,10 @@ CPUs it had then.
 PROOT_HOME_CPU=<n> picks the CPU, PROOT_HOME_CPU=off disables it.
 
 diff --git a/src/GNUmakefile b/src/GNUmakefile
-index 687e659..751312b 100644
+index 6d052fe..62cb6eb 100644
 --- a/src/GNUmakefile
 +++ b/src/GNUmakefile
-@@ -55,6 +55,7 @@ OBJECTS += \
+@@ -56,6 +56,7 @@ OBJECTS += \
  	tracee/mem.o		\
  	tracee/reg.o		\
  	tracee/event.o		\
@@ -41,7 +41,7 @@ index 687e659..751312b 100644
  	tracee/statx.o		\
  	ptrace/ptrace.o		\
 diff --git a/src/syscall/exit.c b/src/syscall/exit.c
-index 3d16457..4d94040 100644
+index 5eaa124..f81d498 100644
 --- a/src/syscall/exit.c
 +++ b/src/syscall/exit.c
 @@ -32,6 +32,7 @@
@@ -52,7 +52,7 @@ index 3d16457..4d94040 100644
  #include "syscall/sysnum.h"
  #include "syscall/socket.h"
  #include "syscall/chain.h"
-@@ -630,6 +631,11 @@ void translate_syscall_exit(Tracee *tracee)
+@@ -646,6 +647,11 @@ void translate_syscall_exit(Tracee *tracee)
  	}
  #endif
  
@@ -65,58 +65,88 @@ index 3d16457..4d94040 100644
  	case PR_execveat:
  		translate_execve_exit(tracee);
 diff --git a/src/syscall/pipe_shadow.c b/src/syscall/pipe_shadow.c
-index 3f9f716..20ece1c 100644
+index d30b652..05f4eda 100644
 --- a/src/syscall/pipe_shadow.c
 +++ b/src/syscall/pipe_shadow.c
-@@ -264,16 +264,22 @@ bool shadow_pipes_held(void)
+@@ -327,6 +327,7 @@ bool shadow_pipes_held(void)
+ 
+ /* Whether the timer is running, and when it was started.  */
+ static bool timer_running = false;
++static int timer_delay_ms = SHADOW_TIMER_MS;
+ static struct timespec timer_start;
+ 
+ /**
+@@ -347,28 +348,32 @@ static void set_timer(int delay_ms)
  }
  
- void shadow_pipes_set_timer(bool enabled)
-+{
-+	shadow_pipes_set_timer_ms(enabled ? SHADOW_TIMER_MS : 0);
-+}
-+
-+void shadow_pipes_set_timer_ms(long ms)
+ /**
+- * Tell whether the timer is running and still has more than
+- * SHADOW_TIMER_MARGIN_MS to go.
++ * Tell whether the timer is running and still has more than half of its
++ * delay to go, SHADOW_TIMER_MARGIN_MS for the default one.
+  */
+ static bool is_timer_far_from_expiry(void)
  {
- 	static bool armed = false;
- 	struct itimerval timer;
-+	bool enabled = ms > 0;
+ 	return timer_running
+-	    && elapsed_ms(&timer_start) < SHADOW_TIMER_MS - SHADOW_TIMER_MARGIN_MS;
++	    && elapsed_ms(&timer_start) < timer_delay_ms - timer_delay_ms / 2;
+ }
  
- 	if (!enabled && !armed)
+-void shadow_pipes_start_timer(bool is_needed)
++void shadow_pipes_start_timer(bool is_needed, int max_delay_ms)
+ {
+-	if (!is_needed && !shadow_pipes_held()) {
++	const int delay_ms = (max_delay_ms > 0 && max_delay_ms < SHADOW_TIMER_MS
++			      ? max_delay_ms : SHADOW_TIMER_MS);
++
++	if (!is_needed && max_delay_ms <= 0 && !shadow_pipes_held()) {
+ 		shadow_pipes_stop_timer();
+ 		return;
+ 	}
+ 
+-	if (is_timer_far_from_expiry())
++	if (is_timer_far_from_expiry() && timer_delay_ms <= delay_ms)
  		return;
  
- 	bzero(&timer, sizeof(timer));
- 	if (enabled)
--		timer.it_value.tv_usec = SHADOW_TIMER_MS * 1000;
-+		timer.it_value.tv_usec = ms * 1000;
+ 	if (clock_gettime(CLOCK_MONOTONIC, &timer_start) < 0)
+ 		bzero(&timer_start, sizeof(timer_start));
+-	set_timer(SHADOW_TIMER_MS);
++	timer_delay_ms = delay_ms;
++	set_timer(delay_ms);
+ }
  
- 	if (setitimer(ITIMER_REAL, &timer, NULL) < 0)
- 		return;
+ void shadow_pipes_defer_timer(void)
 diff --git a/src/syscall/pipe_shadow.h b/src/syscall/pipe_shadow.h
-index 0eea838..f2b21ed 100644
+index b3371f2..4d365cf 100644
 --- a/src/syscall/pipe_shadow.h
 +++ b/src/syscall/pipe_shadow.h
-@@ -59,5 +59,7 @@ bool shadow_pipes_held(void);
-  * The caller must handle SIGALRM without SA_RESTART.
+@@ -66,10 +66,11 @@ bool shadow_pipes_held(void);
+  * that waitpid(2) gets interrupted and shadow_pipes_reap() runs even
+  * while every tracee is blocked — a writer blocked on a full pipe
+  * generates no ptrace event.  This is also done if the caller has a
+- * periodic work of its own, as told by @is_needed.  Call this right
++ * periodic work of its own, as told by @is_needed, or by @max_delay_ms
++ * if this work can't wait that long (0 otherwise).  Call this right
+  * before waitpid(2).  The caller must handle SIGALRM without SA_RESTART.
   */
- void shadow_pipes_set_timer(bool enabled);
-+/* The same with a period in milliseconds, 0 to disarm.  */
-+void shadow_pipes_set_timer_ms(long ms);
+-void shadow_pipes_start_timer(bool is_needed);
++void shadow_pipes_start_timer(bool is_needed, int max_delay_ms);
  
- #endif /* PIPE_SHADOW_H */
+ /**
+  * Stop the timer above if it is about to expire.  Call this once
 diff --git a/src/syscall/seccomp.c b/src/syscall/seccomp.c
-index af0279e..5cb3848 100644
+index 8f69166..aa3c161 100644
 --- a/src/syscall/seccomp.c
 +++ b/src/syscall/seccomp.c
-@@ -417,6 +417,8 @@ static FilteredSysnum proot_sysnums[] = {
+@@ -605,6 +605,8 @@ static FilteredSysnum proot_sysnums[] = {
  	{ PR_renameat,		FILTER_SYSEXIT },
  	{ PR_renameat2,		FILTER_SYSEXIT },
  	{ PR_rmdir,		0 },
 +	{ PR_sched_getaffinity,	FILTER_SYSEXIT },
 +	{ PR_sched_setaffinity,	FILTER_SYSEXIT },
- 	{ PR_setrlimit,		0 },
- 	{ PR_setxattr,		0 },
- 	{ PR_socketcall,	FILTER_SYSEXIT },
+ 	{ PR_sendfile,		FILTER_BY_ARGS },
+ 	{ PR_sendfile64,	FILTER_BY_ARGS },
+ 	{ PR_setrlimit,		FILTER_BY_ARGS },
 diff --git a/src/tracee/affinity.c b/src/tracee/affinity.c
 new file mode 100644
 index 0000000..cea062c
@@ -477,7 +507,7 @@ index 0000000..e2120af
 +
 +#endif /* TRACEE_AFFINITY_H */
 diff --git a/src/tracee/event.c b/src/tracee/event.c
-index bdd23a9..fae50a8 100644
+index 18971b6..0af6f5f 100644
 --- a/src/tracee/event.c
 +++ b/src/tracee/event.c
 @@ -38,6 +38,7 @@
@@ -488,7 +518,7 @@ index bdd23a9..fae50a8 100644
  #include "tracee/mem.h"
  #include "cli/note.h"
  #include "path/path.h"
-@@ -308,6 +309,9 @@ int event_loop()
+@@ -512,6 +513,9 @@ int event_loop()
  	long status;
  	int signum;
  
@@ -498,7 +528,7 @@ index bdd23a9..fae50a8 100644
  	/* Kill all tracees when exiting.  */
  	status = atexit(kill_all_tracees);
  	if (status != 0)
-@@ -395,13 +399,20 @@ int event_loop()
+@@ -628,14 +632,18 @@ int event_loop()
  		 * anymore.  */
  		shadow_pipes_reap();
  
@@ -507,31 +537,27 @@ index bdd23a9..fae50a8 100644
 +
  		/* As long as shadows are held, wake up periodically to
  		 * re-check them; the tracees concerned may all be
- 		 * blocked, in which case no event is ever coming.  The
--		 * timer is disarmed as soon as waitpid(2) returns, so
--		 * SIGALRM cannot interfere with the ptrace helpers that
--		 * do their own waitpid(2).  */
--		shadow_pipes_set_timer(shadow_pipes_held());
-+		 * same goes for pinned tracees that may be computing
-+		 * (affinity_check).  The timer is disarmed as soon as
-+		 * waitpid(2) returns, so SIGALRM cannot interfere with
-+		 * the ptrace helpers that do their own waitpid(2).  */
-+		if (affinity_timer_ms() > 0)
-+			shadow_pipes_set_timer_ms(affinity_timer_ms());
-+		else
-+			shadow_pipes_set_timer(shadow_pipes_held());
+ 		 * blocked, in which case no event is ever coming.  Once
+ 		 * waitpid(2) returned, the timer is stopped only if it
+ 		 * is about to expire: doing so for each event would cost
+ 		 * two syscalls every time.  This is also how the new
+-		 * children and their creators get checked again.  */
+-		shadow_pipes_start_timer(has_to_check_again);
++		 * children and their creators get checked again, and
++		 * the pinned tracees that may be computing.  */
++		shadow_pipes_start_timer(has_to_check_again, affinity_timer_ms());
  
  		/* Wait for the next tracee's stop. */
- 		pid = waitpid(-1, &tracee_status, __WALL);
-@@ -431,6 +442,7 @@ int event_loop()
+ 		pid = wait_for_event(&tracee_status);
+@@ -669,6 +677,7 @@ int event_loop()
  			tracee = get_execve_tracee(tracee);
  
  		tracee->running = false;
 +		affinity_on_stop(tracee);
  
- 		/* Fix up the registers of a new child at its first
- 		 * stop (see attach_child()), before anything looks at
-@@ -953,6 +965,7 @@ bool restart_tracee(Tracee *tracee, int signal)
+ 		/* Stop this tracee until PRoot has received the
+ 		 * EVENT_*FORK|CLONE notification, unless that
+@@ -1289,6 +1298,7 @@ bool restart_tracee(Tracee *tracee, int signal)
  	tracee->restart_how = 0;
  	tracee->running = true;
  	tracee->regs_fetched_at_stop = false;
@@ -540,10 +566,10 @@ index bdd23a9..fae50a8 100644
  	return true;
  }
 diff --git a/src/tracee/tracee.c b/src/tracee/tracee.c
-index 2de55bb..643ad56 100644
+index 23a97e5..842a060 100644
 --- a/src/tracee/tracee.c
 +++ b/src/tracee/tracee.c
-@@ -238,6 +238,17 @@ static Tracee *new_tracee(pid_t pid)
+@@ -296,6 +296,17 @@ static Tracee *new_tracee(pid_t pid)
  	return tracee;
  }
  
@@ -561,7 +587,7 @@ index 2de55bb..643ad56 100644
  /**
   * Return the first [stopped?] tracee with the given
   * @pid (-1 for any) which has the given @ptracer, and which has a
-@@ -822,6 +833,10 @@ static int attach_child(Tracee *parent, word_t clone_flags, pid_t pid)
+@@ -1246,6 +1257,10 @@ static int attach_child(Tracee *parent, word_t clone_flags, pid_t pid)
  
  	child->load_info = talloc_reference(child, parent->load_info);
  
@@ -573,10 +599,10 @@ index 2de55bb..643ad56 100644
  	 * (as returned by getppid(2)) will be the same as that of the
  	 * calling process.
 diff --git a/src/tracee/tracee.h b/src/tracee/tracee.h
-index 4892165..ac2784e 100644
+index 766bc27..f7bc575 100644
 --- a/src/tracee/tracee.h
 +++ b/src/tracee/tracee.h
-@@ -97,6 +97,18 @@ typedef struct tracee {
+@@ -98,6 +98,18 @@ typedef struct tracee {
  	/* Is it currently running or not?  */
  	bool running;
  
@@ -595,7 +621,7 @@ index 4892165..ac2784e 100644
  	/* Is this tracee ready to be freed?  TODO: move to a list
  	 * dedicated to terminated tracees instead.  */
  	bool terminated;
-@@ -436,12 +448,14 @@ typedef struct tracee {
+@@ -538,12 +550,14 @@ typedef struct tracee {
  
  } Tracee;
  

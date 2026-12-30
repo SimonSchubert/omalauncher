@@ -7,7 +7,7 @@
     <string name="files_cant_open">無法開啟 %1$s：%2$s</string>
     <string name="files_selected">已選擇 %1$d 項</string>
     <string name="files_filter_hint">篩選此資料夾</string>
-    <string name="files_home">主目錄</string>
+    <string name="files_home">家目錄</string>
     <string name="files_place_config">設定檔</string>
     <string name="files_place_downloads">下載</string>
     <string name="files_place_phone_folders">手機資料夾</string>
@@ -56,7 +56,7 @@
     <string name="editor_find">尋找</string>
     <string name="editor_no_wrap">不自動換行</string>
     <string name="editor_wrap">自動換行</string>
-    <string name="editor_show_in_files">在檔案中顯示</string>
+    <string name="editor_show_in_files">在「檔案」中顯示</string>
     <string name="editor_open_in_micro">在 micro 中開啟</string>
     <string name="editor_save_confirm">儲存 %1$s？</string>
     <string name="editor_save_confirm_message">你有尚未儲存的變更。</string>
@@ -85,4 +85,14 @@
     <string name="editor_changed_message">你開啟這個檔案後，它被其他程式改過。覆寫會失去那些變更，重新載入則會放棄你的變更。</string>
     <string name="editor_overwrite">覆寫</string>
     <string name="editor_reload">重新載入</string>
+    <string name="files_exists">%1$s 已存在</string>
+    <string name="files_invalid_name">名稱無效</string>
+    <string name="files_into_itself">不能把資料夾放進它自己裡面</string>
+    <string name="files_phone_folder_itself">手機資料夾本身要在設定（權限）中新增和移除</string>
+    <string name="files_phone_folder_needed">請在設定（權限）中新增手機資料夾，檔案要放在裡面</string>
+    <string name="files_cant_create">無法建立 %1$s</string>
+    <string name="files_cant_delete">無法刪除 %1$s</string>
+    <string name="files_outside_linux">它指向 Linux 之外</string>
+    <string name="files_gone">%1$s 已經不在了</string>
+    <string name="files_not_copyable">%1$s 不是檔案或資料夾</string>
 </resources>

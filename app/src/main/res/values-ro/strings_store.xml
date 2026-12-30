@@ -53,7 +53,7 @@
     <string name="store_badge_new">nou</string>
     <string name="store_needs_newer_detail">are nevoie de un launcher mai nou (owl %1$d); actualizează launcherul înainte de instalare</string>
     <string name="store_ai_rating">evaluare AI</string>
-    <string name="store_ai_rating_how">Nu sunt recenzii de la oameni. Fiecărui model AI de mai jos i s-a arătat acesta alături de altele din magazin, de multe ori, și a fost întrebat de fiecare dată care arată mai finisat și pe care ai prefera să-l folosești în continuare. Alegerile lor ordonează tot magazinul, iar stelele sunt media evaluărilor.</string>
+    <string name="store_ai_rating_how">Nu sunt recenzii de la oameni. Fiecare model AI de mai jos a văzut de multe ori elementul acesta alături de altele din magazin și a fost întrebat de fiecare dată care arată mai finisat și pe care ar prefera să-l folosească în continuare. Alegerile lor ordonează tot magazinul, iar stelele sunt media evaluărilor.</string>
     <string name="store_ai_rating_close">închide</string>
     <string name="store_ai_rating_by">evaluat de</string>
     <string name="store_rating_claude">Claude</string>
@@ -127,14 +127,14 @@
     <string name="store_share_send_link">Sau trimite linkul: permanent, cu tot fișierul în el.</string>
     <string name="store_share_too_big_link">Prea mare pentru a fi trimis ca link: folosește codul QR.</string>
     <plurals name="store_share_pasted_permanent">
-        <item quantity="one">Duce la %1$s, dispare în %2$d zi. Linkul de mai jos e permanent.</item>
-        <item quantity="few">Duce la %1$s, dispare în %2$d zile. Linkul de mai jos e permanent.</item>
-        <item quantity="other">Duce la %1$s, dispare în %2$d de zile. Linkul de mai jos e permanent.</item>
+        <item quantity="one">Duce la %1$s, dispare peste %2$d zi. Linkul de mai jos e permanent.</item>
+        <item quantity="few">Duce la %1$s, dispare peste %2$d zile. Linkul de mai jos e permanent.</item>
+        <item quantity="other">Duce la %1$s, dispare peste %2$d de zile. Linkul de mai jos e permanent.</item>
     </plurals>
     <plurals name="store_share_pasted">
-        <item quantity="one">Duce la %1$s, dispare în %2$d zi.</item>
-        <item quantity="few">Duce la %1$s, dispare în %2$d zile.</item>
-        <item quantity="other">Duce la %1$s, dispare în %2$d de zile.</item>
+        <item quantity="one">Duce la %1$s, dispare peste %2$d zi.</item>
+        <item quantity="few">Duce la %1$s, dispare peste %2$d zile.</item>
+        <item quantity="other">Duce la %1$s, dispare peste %2$d de zile.</item>
     </plurals>
     <string name="store_share_permanent">Permanent: tot fișierul e în imagine.</string>
     <string name="store_share_code">trimite codul QR</string>
@@ -163,7 +163,7 @@
         <item quantity="other">caută în %1$d de teme</item>
     </plurals>
     <string name="store_theme_header">create de comunitate, listate pe themes.omarchy.org · instalate de pe GitHub</string>
-    <string name="store_theme_sort">sortează</string>
+    <string name="store_theme_sort">sortare</string>
     <string name="store_theme_sort_listed">ca în listă</string>
     <string name="store_theme_sort_newest">cele mai noi</string>
     <string name="store_theme_sort_rating">evaluare</string>
@@ -205,8 +205,17 @@
     <string name="store_added_wallpaper">✓ în setările imaginii de fundal</string>
     <string name="store_goes_with">se potrivește cu</string>
     <string name="store_install_both">instalează ambele</string>
-    <string name="store_install_all">instalează tot (%1$d)</string>
+    <string name="store_install_all">instalează toate (%1$d)</string>
     <string name="store_panel_will_open">se deschide cu %1$s</string>
     <string name="store_wallpaper_needs_android_13">aici poate apărea doar o singură culoare: imaginile de fundal desenate cu un shader au nevoie de Android 13</string>
     <string name="store_chip_themes">teme</string>
+    <string name="store_shared_not_link">nu este un link de widget</string>
+    <string name="store_shared_damaged">linkul este deteriorat</string>
+    <string name="store_shared_cut_short">linkul este incomplet</string>
+    <string name="store_shared_too_big">widgetul depășește %1$d KB</string>
+    <string name="store_shared_not_text">widgetul nu este text</string>
+    <string name="store_share_host_status">%1$s a răspuns %2$d</string>
+    <string name="store_share_host_unexpected">%1$s a trimis ceva neașteptat</string>
+    <string name="store_share_host_unreachable">nu se poate face conexiunea la %1$s</string>
+    <string name="store_share_host_gone">a expirat sau a fost șters de pe %1$s</string>
 </resources>

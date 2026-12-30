@@ -13,11 +13,11 @@
     <string name="home_create_panel">panel</string>
 
     <string name="home_face_invite_title">ein eigenes vollbild-widget</string>
-    <string name="home_face_invite_text">Diese Seite füllst du mit einem Vollbild-Widget: einem Feed, einem Dashboard, einer Startseite, einem Spiel. Sag, was du willst, und %1$s baut es hier.</string>
-    <string name="home_face_invite_text_no_agent">Diese Seite füllst du mit einem Vollbild-Widget: einem Feed, einem Dashboard, einer Startseite, einem Spiel. Sag, was du willst, und ein Agent baut es hier.</string>
+    <string name="home_face_invite_text">Diese Seite gehört dir: Füll sie mit einem Vollbild-Widget: einem Feed, einem Dashboard, einer Startseite, einem Spiel. Sag, was du willst, und %1$s baut es hier.</string>
+    <string name="home_face_invite_text_no_agent">Diese Seite gehört dir: Füll sie mit einem Vollbild-Widget: einem Feed, einem Dashboard, einer Startseite, einem Spiel. Sag, was du willst, und ein Agent baut es hier.</string>
     <string name="home_widget_invite_title">platz für widgets</string>
-    <string name="home_widget_invite_text">Noch nichts auf dieser Seite. Füll sie mit Widgets: eine Uhr, das Wetter, eine Todo-Liste, deine Agenten bei der Arbeit. Sag, was du willst, und %1$s baut es.</string>
-    <string name="home_widget_invite_text_no_agent">Noch nichts auf dieser Seite. Füll sie mit Widgets: eine Uhr, das Wetter, eine Todo-Liste, deine Agenten bei der Arbeit. Sag, was du willst, und ein Agent baut es.</string>
+    <string name="home_widget_invite_text">Noch nichts auf dieser Seite. Füll sie mit Widgets: einer Uhr, dem Wetter, einer To-do-Liste, deinen Agenten bei der Arbeit. Sag, was du willst, und %1$s baut es.</string>
+    <string name="home_widget_invite_text_no_agent">Noch nichts auf dieser Seite. Füll sie mit Widgets: einer Uhr, dem Wetter, einer To-do-Liste, deinen Agenten bei der Arbeit. Sag, was du willst, und ein Agent baut es.</string>
 
     <string name="home_drop_here">hier ablegen</string>
     <string name="home_drop_face_only">hierhin passt nur ein vollbild-widget</string>

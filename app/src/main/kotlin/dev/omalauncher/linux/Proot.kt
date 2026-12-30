@@ -142,7 +142,9 @@ class Proot(
     }
 
     private fun releasePacman() {
-        File(rootfs, "var/lib/pacman/db.lck").delete()
+        val lock = PacmanRepair.lock(rootfs)
+        if (lock.exists()) PacmanRepair.expectInstalled(rootfs)
+        lock.delete()
         Pacman.dropUnfinished(File(rootfs, "var/lib/pacman/local")).takeIf { it.isNotEmpty() }?.let { Log.w("proot", "unfinished pacman entries dropped: $it") }
     }
 

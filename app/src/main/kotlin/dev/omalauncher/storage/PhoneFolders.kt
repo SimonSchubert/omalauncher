@@ -107,7 +107,7 @@ class PhoneFolders(
 
     @WorkerThread
     fun folders(): List<Folder> {
-        val seen = HashMap<String, Int>()
+        val taken = HashSet<String>()
         return resolver.persistedUriPermissions
             .filter { it.isReadPermission && it.isWritePermission && DocumentsContract.isTreeUri(it.uri) }
             .sortedBy { it.persistedTime }
@@ -115,9 +115,7 @@ class PhoneFolders(
                 val tree = grant.uri
                 val id = DocumentsContract.getTreeDocumentId(tree)
                 val root = runCatching { doc(tree, id, "") }.getOrNull() ?: return@mapNotNull null
-                val n = (seen[root.name] ?: 0) + 1
-                seen[root.name] = n
-                val name = if (n == 1) root.name else "${root.name} $n"
+                val name = numbered(root.name, taken).also { taken += it }
                 Folder(name, tree, root.copyAs(name), storagePathOf(tree.authority, id))
             }
     }
@@ -172,8 +170,8 @@ class PhoneFolders(
         mime: String,
     ): Doc {
         checkName(name)
-        if (child(dir, name) != null) throw IOException("$name already exists")
-        val uri = DocumentsContract.createDocument(resolver, dir.uri, mime, name) ?: throw IOException("cannot create $name")
+        if (child(dir, name) != null) throw FileFailure(FileFault.Exists, name)
+        val uri = DocumentsContract.createDocument(resolver, dir.uri, mime, name) ?: throw FileFailure(FileFault.CantCreate, name)
         val doc = doc(dir.tree, DocumentsContract.getDocumentId(uri), dir.path)
         // Some providers give a new file the extension of its type (notes → notes.txt): it keeps the name it was given.
         return if (doc.name != name && !doc.isDir) rename(doc, name) else doc
@@ -191,7 +189,7 @@ class PhoneFolders(
     }
 
     fun delete(doc: Doc) {
-        if (!DocumentsContract.deleteDocument(resolver, doc.uri)) throw IOException("cannot delete ${doc.name}")
+        if (!DocumentsContract.deleteDocument(resolver, doc.uri)) throw FileFailure(FileFault.CantDelete, doc.name)
     }
 
     fun copyIn(
@@ -200,7 +198,7 @@ class PhoneFolders(
     ) {
         clearForCopy(dest)
         if (doc.isDir) {
-            if (!dest.isDirectory && !dest.mkdirs()) throw IOException("cannot create ${dest.name}")
+            if (!dest.isDirectory && !dest.mkdirs()) throw FileFailure(FileFault.CantCreate, dest.name)
             // A name no folder can hold would put the copy somewhere else in Linux.
             for (c in list(doc)) if (c.name.isNotBlank() && '/' !in c.name && c.name != "." && c.name != "..") copyIn(c, File(dest, c.name))
         } else {
@@ -217,7 +215,7 @@ class PhoneFolders(
         name: String = src.name,
     ): Doc {
         checkName(name)
-        if (!src.isDirectory && !src.isFile) throw IOException("${src.name} isn't a file or folder")
+        if (!src.isDirectory && !src.isFile) throw FileFailure(FileFault.NotCopyable, src.name)
         val there = child(dir, name)
         if (src.isDirectory) {
             if (there != null && !there.isDir) throw IOException("${there.path} is a file")
@@ -307,7 +305,12 @@ class PhoneFolders(
             )
 
         fun checkName(name: String) {
-            if (name.isBlank() || '/' in name || name == "." || name == "..") throw IOException("invalid name")
+            if (name.isBlank() || '/' in name || name == "." || name == "..") throw FileFailure(FileFault.InvalidName)
         }
     }
 }
+
+internal fun numbered(
+    name: String,
+    taken: Set<String>,
+): String = if (name !in taken) name else generateSequence(2) { it + 1 }.map { "$name $it" }.first { it !in taken }

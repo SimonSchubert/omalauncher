@@ -93,8 +93,8 @@
     <string name="store_may_have_changes">może zawierać twoje zmiany, a aktualizacja je zastąpi</string>
     <string name="store_you_changed">zawiera twoje zmiany, a aktualizacja je zastąpi</string>
     <!-- %1$s is the installed version, %2$s the new one. -->
-    <string name="store_update_anyway">zaktualizuj mimo to %1$s → %2$s</string>
-    <string name="store_update">zaktualizuj %1$s → %2$s</string>
+    <string name="store_update_anyway">aktualizuj mimo to %1$s → %2$s</string>
+    <string name="store_update">aktualizuj %1$s → %2$s</string>
     <string name="store_open">otwórz</string>
     <plurals name="store_add_missing_pages">
         <item quantity="one">dodaj brakującą stronę</item>
@@ -259,7 +259,7 @@
     <!-- %2$s is the name of the user's own theme it replaces. -->
     <string name="store_theme_install_message_replaces">Z %1$s. Linux dostaje jego kolory i tapety, ale nie skrypty ani konfiguracje terminala.\n\nZastępuje twój motyw %2$s.</string>
     <!-- %2$s is the name of Omarchy's theme of the same name. -->
-    <string name="store_theme_install_message_over">Z %1$s. Linux dostaje jego kolory i tapety, ale nie skrypty ani konfiguracje terminala.\n\nZastępuje motyw %2$s z Omarchy; usunięcie go przywraca tamten.</string>
+    <string name="store_theme_install_message_over">Z %1$s. Linux dostaje jego kolory i tapety, ale nie skrypty ani konfiguracje terminala.\n\nZastępuje motyw %2$s z Omarchy; gdy usuniesz nowy motyw, tamten wróci.</string>
     <!-- %1$s is the theme's name, %2$d how many megabytes have downloaded. -->
     <string name="store_theme_installing">instalowanie %1$s… %2$d MB</string>
     <!-- %1$s is why, an error message from the system. -->
@@ -284,7 +284,7 @@
     <string name="store_chip_wallpapers">tapety</string>
     <string name="store_wallpaper_place_title">gdzie pokazać %1$s</string>
     <string name="store_wallpaper_both">ekran główny + ekran blokady</string>
-    <string name="store_wallpaper_on">✓ widoczna na: %1$s</string>
+    <string name="store_wallpaper_on">✓ widoczna: %1$s</string>
     <string name="store_wallpaper_pick">wybierz ekran</string>
     <string name="store_added_wallpaper">✓ w ustawieniach tapety</string>
     <string name="store_goes_with">pasuje do</string>
@@ -293,4 +293,13 @@
     <string name="store_panel_will_open">otwiera się gestem: %1$s</string>
     <string name="store_wallpaper_needs_android_13">tutaj może być widoczny tylko jeden kolor: tapety rysowane shaderem wymagają Androida 13</string>
     <string name="store_chip_themes">motywy</string>
+    <string name="store_shared_not_link">to nie jest link do widżetu</string>
+    <string name="store_shared_damaged">link jest uszkodzony</string>
+    <string name="store_shared_cut_short">link jest ucięty</string>
+    <string name="store_shared_too_big">widżet ma ponad %1$d KB</string>
+    <string name="store_shared_not_text">widżet nie jest tekstem</string>
+    <string name="store_share_host_status">odpowiedź z %1$s: %2$d</string>
+    <string name="store_share_host_unexpected">z %1$s przyszło coś nieoczekiwanego</string>
+    <string name="store_share_host_unreachable">nie można połączyć się z %1$s</string>
+    <string name="store_share_host_gone">link wygasł lub treść usunięto z %1$s</string>
 </resources>

@@ -122,4 +122,14 @@
     <string name="editor_changed_message">غيّر برنامج آخر هذا الملف بعد فتحه. الكتابة فوقه تمحو تلك التغييرات، وإعادة تحميله تتجاهل تغييراتك.</string>
     <string name="editor_overwrite">الكتابة فوقه</string>
     <string name="editor_reload">إعادة تحميل</string>
+    <string name="files_exists">⁨%1$s⁩ موجود بالفعل</string>
+    <string name="files_invalid_name">الاسم غير صالح</string>
+    <string name="files_into_itself">لا يمكن وضع مجلد داخل نفسه</string>
+    <string name="files_phone_folder_itself">مجلد الهاتف نفسه يُضاف ويُزال من الإعدادات (الأذونات)</string>
+    <string name="files_phone_folder_needed">أضف مجلدات الهاتف من الإعدادات (الأذونات)، والملفات توضع داخلها</string>
+    <string name="files_cant_create">تعذر إنشاء ⁨%1$s⁩</string>
+    <string name="files_cant_delete">تعذر حذف ⁨%1$s⁩</string>
+    <string name="files_outside_linux">الرابط يؤدي إلى خارج Linux</string>
+    <string name="files_gone">لم يعد ⁨%1$s⁩ موجودا</string>
+    <string name="files_not_copyable">⁨%1$s⁩ ليس ملفا ولا مجلدا</string>
 </resources>

@@ -56,6 +56,8 @@ class ScreenShape internal constructor(
 ) : Shape {
     val radius: Float get() = cornersClockwiseFromTopLeft.max()
 
+    fun shrunk(by: Float) = ScreenShape(0, 0, rotation, cornersClockwiseFromTopLeft.map { it * by }, null)
+
     override fun createOutline(
         size: Size,
         layoutDirection: LayoutDirection,

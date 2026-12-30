@@ -58,11 +58,11 @@
     </plurals>
     <string name="store_badge_new">nuovo</string>
 
-    <string name="store_needs_newer_detail">richiede un launcher più recente (owl %1$d); aggiorna il launcher per l’installazione</string>
+    <string name="store_needs_newer_detail">richiede un launcher più recente (owl %1$d); aggiorna il launcher prima di installare</string>
     <string name="store_ai_rating">valutazione IA</string>
-    <string name="store_ai_rating_how">Non sono recensioni di persone. Ogni modello di IA qui sotto lo ha visto accanto ad altri dello store molte volte e ogni volta ha scelto quale sembra più curato e quale preferiresti continuare a usare. Queste scelte ordinano tutto lo store, e le stelle sono la media dei loro voti.</string>
+    <string name="store_ai_rating_how">Non sono recensioni di persone. Ogni modello di IA qui sotto lo ha visto accanto ad altri dello store molte volte e ogni volta ha scelto quale sembra più curato e quale preferirebbe continuare a usare. Queste scelte ordinano tutto lo store, e le stelle sono la media dei loro voti.</string>
     <string name="store_ai_rating_close">chiudi</string>
-    <string name="store_ai_rating_by">ordinato da</string>
+    <string name="store_ai_rating_by">valutato da</string>
     <string name="store_rating_claude">Claude</string>
     <string name="store_rating_grok">Grok</string>
     <string name="store_ai_stars">valutazione IA: %1$s stelle su 5</string>
@@ -108,13 +108,13 @@
     <string name="store_download_mismatch">il download non corrisponde alla versione revisionata; riprova più tardi</string>
     <string name="store_install_failed">installazione non riuscita: %1$s</string>
 
-    <string name="store_shared_title">condivisione: %1$s</string>
+    <string name="store_shared_title">condiviso con te: %1$s</string>
     <string name="store_shared_fetching">download da %1$s…</string>
     <string name="store_shared_unreadable">è illeggibile</string>
     <string name="store_shared_not_widget">Questo link non contiene un widget: %1$s.</string>
     <string name="store_shared_unnamed_app">un’app</string>
     <string name="store_shared_unnamed_widget">un widget</string>
-    <string name="store_shared_info">in condivisione con te%1$s · %2$.1f KB</string>
+    <string name="store_shared_info">da una condivisione%1$s · %2$.1f KB</string>
     <string name="store_shared_warning">Aggiungi solo se ti fidi di chi te l’ha mandato. Esegue i comandi qui sotto in Arch a tuo nome, con accesso ai tuoi file e alla rete.</string>
     <string name="store_shared_needs_newer">richiede un launcher più recente (owl %1$d); aggiorna il launcher prima di aggiungere</string>
     <string name="store_shared_replace">sostituisci la versione di %1$s condivisa prima</string>
@@ -201,7 +201,7 @@
     <string name="store_theme_not_github">non è un repo GitHub: %1$s</string>
     <string name="store_theme_not_on_github">%1$s non è su GitHub</string>
     <string name="store_theme_no_colors">non ha colors.toml né alacritty.toml</string>
-    <string name="store_theme_cant_move">impossibile spostare il tema al suo posto</string>
+    <string name="store_theme_cant_move">impossibile spostare il tema nella cartella di destinazione</string>
     <string name="store_panels_title">store dei pannelli</string>
     <string name="store_panel_gesture_title">apri %1$s con</string>
     <string name="store_panel_instead">al posto di %1$s</string>
@@ -214,7 +214,7 @@
     <string name="store_wallpapers_title">store degli sfondi</string>
     <string name="store_chip_wallpapers">sfondi</string>
     <string name="store_wallpaper_place_title">mostra %1$s su</string>
-    <string name="store_wallpaper_both">schermata home + di blocco</string>
+    <string name="store_wallpaper_both">schermata home e di blocco</string>
     <string name="store_wallpaper_on">✓ visibile su: %1$s</string>
     <string name="store_wallpaper_pick">scegli una schermata</string>
     <string name="store_added_wallpaper">✓ nelle impostazioni dello sfondo</string>
@@ -224,4 +224,13 @@
     <string name="store_panel_will_open">si apre con: %1$s</string>
     <string name="store_wallpaper_needs_android_13">qui potrebbe apparire come un solo colore: gli sfondi disegnati con uno shader richiedono Android 13</string>
     <string name="store_chip_themes">temi</string>
+    <string name="store_shared_not_link">non è il link di un widget</string>
+    <string name="store_shared_damaged">il link è danneggiato</string>
+    <string name="store_shared_cut_short">il link è incompleto</string>
+    <string name="store_shared_too_big">il widget supera %1$d KB</string>
+    <string name="store_shared_not_text">il widget non è testo</string>
+    <string name="store_share_host_status">%1$s ha risposto %2$d</string>
+    <string name="store_share_host_unexpected">%1$s ha inviato qualcosa di inatteso</string>
+    <string name="store_share_host_unreachable">impossibile raggiungere %1$s</string>
+    <string name="store_share_host_gone">è scaduto o è stato eliminato da %1$s</string>
 </resources>

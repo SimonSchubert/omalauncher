@@ -5,6 +5,7 @@ import dev.omalauncher.Runtime
 import dev.omalauncher.linux.Proot
 import dev.omalauncher.linux.pacmanInstall
 import dev.omalauncher.linux.runJob
+import dev.omalauncher.linux.withPacman
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -73,7 +74,7 @@ class WidgetDependencies(
         if (packages.isEmpty() || installs[name] == Install.Running) return
         installs[name] = Install.Running
         scope.launch {
-            val (ok, tail) = runtime.pacman.lock.withLock { withContext(Dispatchers.IO) { proot.runJob(pacmanInstall(packages)) } }
+            val (ok, tail) = runtime.pacman.lock.withLock { withContext(Dispatchers.IO) { proot.withPacman { proot.runJob(pacmanInstall(packages)) } } }
             if (ok) installs.remove(name) else installs[name] = Install.Failed(tail.toString())
             check(engine.specs.toList())
         }

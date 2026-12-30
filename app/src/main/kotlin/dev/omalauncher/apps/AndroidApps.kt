@@ -47,19 +47,6 @@ import kotlinx.coroutines.withContext
 import dev.omalauncher.system.registerNotExported
 import java.time.LocalDate
 
-enum class ProfileKind(val word: String) {
-    WORK("work"),
-    CLONE("clone"),
-    PRIVATE("private"),
-}
-
-fun profileKindOf(userType: String?): ProfileKind =
-    when (userType) {
-        UserManager.USER_TYPE_PROFILE_CLONE -> ProfileKind.CLONE
-        UserManager.USER_TYPE_PROFILE_PRIVATE -> ProfileKind.PRIVATE
-        else -> ProfileKind.WORK
-    }
-
 data class AndroidApp(
     val label: String,
     val component: ComponentName,
@@ -283,6 +270,23 @@ class AndroidAppCatalog(
 
     private val drawnIcons = DrawnIcons()
     private var dayRead: LocalDate? = null
+
+    private class Landed(
+        val icon: ImageBitmap,
+        val mask: ImageBitmap,
+        val drawn: () -> Unit,
+    )
+
+    private val landing =
+        Batched<String, Landed>(scope, ICONS_EVERY_MS) { batch ->
+            Snapshot.withMutableSnapshot {
+                for ((key, l) in batch) {
+                    icons[key] = l.icon
+                    masks[key] = l.mask
+                }
+            }
+            batch.values.forEach { it.drawn() }
+        }
 
     private val iconPx = (52 * context.resources.displayMetrics.density).toInt().coerceAtLeast(48)
 
@@ -615,7 +619,7 @@ class AndroidAppCatalog(
                 for ((info, app) in infos.sortedBy { it.second.key !in first }) {
                     val look = DrawnIcons.Look(wanted, day.takeIf { app.component.packageName in calendars })
                     if (app.key !in icons || drawnIcons.outdated(app.key, look)) {
-						loadIcon(app.key, app.profile, app.clone, app.privateSpace, drawn = { drawnIcons.drew(app.key, look) }) { iconPack?.drawable(app.component, dpi) ?: info.getIcon(0) }
+                        loadIcon(app.key, app.profile, app.clone, now = app.key in first, drawn = { drawnIcons.drew(app.key, look) }) { iconPack?.drawable(app.component, dpi) ?: info.getIcon(0) }
                     }
                 }
                 // Apps change a shortcut's icon without an update.

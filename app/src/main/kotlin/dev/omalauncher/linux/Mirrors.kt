@@ -3,6 +3,7 @@ package dev.omalauncher.linux
 import android.content.Context
 import android.content.pm.PackageManager
 import android.telephony.TelephonyManager
+import dev.omalauncher.upgrade.writeAtomically
 import java.io.File
 import java.util.Locale
 
@@ -113,8 +114,7 @@ internal object Mirrors {
         val text = runCatching { file.readText() }.getOrNull() ?: return false
         if (!isOurs(text)) return false
         val current = text.lines().map { it.trim() }.filter { it.isNotEmpty() }.map(::hostOf)
-        file.writeText(mirrorlist(rotated(current, output)))
-        return true
+        return runCatching { writeAtomically(file, mirrorlist(rotated(current, output)).toByteArray()) }.isSuccess
     }
 
     fun clearSyncDatabases(rootfs: File) {

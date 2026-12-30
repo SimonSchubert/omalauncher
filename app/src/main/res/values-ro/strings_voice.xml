@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="voice_listening">ascultă · atinge pentru a trimite</string>
-    <string name="voice_listening_working">ascultă · încă lucrează</string>
+    <string name="voice_listening">te ascult · atinge pentru a trimite</string>
+    <string name="voice_listening_working">te ascult · încă lucrează</string>
     <string name="voice_listening_preparing">se pregătește · poți vorbi deja</string>
-    <string name="voice_starting">pornește</string>
+    <string name="voice_starting">se pornește</string>
     <string name="voice_needs_ok">așteaptă acordul tău · %1$s</string>
     <string name="voice_working">lucrează · %1$s</string>
     <string name="voice_tap_over">atinge pentru a întrerupe</string>
     <string name="voice_tap">atinge pentru a vorbi</string>
     <string name="voice_allow_all">permite tot</string>
-    <string name="voice_new">nouă</string>
+    <string name="voice_new">conversație nouă</string>
     <string name="voice_resume">reia</string>
     <string name="voice_no_speech">Voce are nevoie de recunoaștere vocală, iar telefonul nu are. Instalează o aplicație pentru asta, cum ar fi Recunoaștere și sinteză vocală de la Google, și alege-o în setările Android pentru introducerea vocală. Sau scrie.</string>
     <string name="voice_input_settings">introducere vocală</string>
@@ -35,15 +35,15 @@
     <string name="voice_or_type">sau scrie da, nu sau ce să facă în schimb</string>
     <string name="voice_or_say">sau atinge globul și spune da, nu sau ce să facă în schimb</string>
     <string name="voice_tap_close">atinge pentru a închide</string>
-    <string name="voice_step_run">rulează: %1$s</string>
-    <string name="voice_step_read">citește %1$s</string>
-    <string name="voice_step_write">scrie %1$s</string>
-    <string name="voice_step_edit">editează %1$s</string>
-    <string name="voice_step_delete">șterge %1$s</string>
-    <string name="voice_step_search">caută %1$s</string>
-    <string name="voice_step_web">caută pe web: %1$s</string>
+    <string name="voice_step_run">se rulează: %1$s</string>
+    <string name="voice_step_read">se citește %1$s</string>
+    <string name="voice_step_write">se scrie %1$s</string>
+    <string name="voice_step_edit">se editează %1$s</string>
+    <string name="voice_step_delete">se șterge %1$s</string>
+    <string name="voice_step_search">se caută %1$s</string>
+    <string name="voice_step_web">se caută pe web: %1$s</string>
     <string name="voice_step_subtask">sarcină secundară: %1$s</string>
-    <string name="voice_step_plan">planifică</string>
+    <string name="voice_step_plan">se planifică</string>
     <string name="voice_step_tool">un instrument</string>
     <string name="voice_do_run">ruleze o comandă: %1$s</string>
     <string name="voice_do_command">ruleze o comandă</string>
@@ -96,13 +96,13 @@
     <string name="voice_parakeet_failed">descărcarea s-a oprit: %1$s</string>
     <string name="voice_parakeet_space">spațiu insuficient: mai e nevoie de %1$s</string>
     <string name="voice_parakeet_damaged">descărcarea e deteriorată; încearcă din nou</string>
-    <string name="voice_parakeet_language">Parakeet nu știe %1$s: ascultă în schimb recunoașterea vocală a telefonului.</string>
+    <string name="voice_parakeet_language">Parakeet nu știe %1$s: se folosește recunoașterea vocală a telefonului.</string>
     <string name="voice_reading">citire cu voce tare</string>
     <string name="voice_reading_phone">sinteza vocală a telefonului</string>
     <string name="voice_reading_supertonic">Supertonic, pe telefon</string>
     <string name="voice_supertonic_about">Supertonic citește răspunsurile cu voce tare chiar pe telefon: offline, cu voci naturale, în 31 de limbi. O descărcare de %1$s.</string>
     <string name="voice_supertonic_delete">șterge Supertonic · %1$s</string>
-    <string name="voice_supertonic_language">Supertonic nu știe %1$s: citește în schimb sinteza vocală a telefonului.</string>
+    <string name="voice_supertonic_language">Supertonic nu știe %1$s: se folosește sinteza vocală a telefonului.</string>
     <string name="voice_female">feminină %1$d</string>
     <string name="voice_male">masculină %1$d</string>
     <string name="voice_send_after">trimite după o pauză</string>
@@ -123,11 +123,11 @@
     <string name="voice_attach_failed">imaginea nu a putut fi atașată</string>
     <string name="voice_detach">elimină</string>
     <string name="screen_ask_title">lași un agent să folosească %1$s?</string>
-    <string name="screen_ask_detail">vrea să atingă și să scrie acolo. „permite” ține 10 minute, „întotdeauna” până dezactivezi din setări</string>
+    <string name="screen_ask_detail">vrea să atingă și să scrie acolo. „permite” ține 10 minute, „întotdeauna” până îl dezactivezi din setări</string>
     <string name="screen_ask_no">nu</string>
     <string name="screen_ask_allow">permite</string>
     <string name="screen_ask_always">întotdeauna</string>
-    <string name="voice_home_bubble">balon pe ecranul de pornire</string>
+    <string name="voice_home_bubble">buton flotant pe ecranul de pornire</string>
     <string name="voice_screen">ecran</string>
     <string name="voice_screen_on">agentul poate vedea și folosi ecranul</string>
     <string name="voice_screen_off">agentul nu poate vedea ecranul</string>
@@ -136,5 +136,7 @@
     <string name="voice_assistant">asistentul telefonului</string>
     <string name="voice_assistant_on">ține apăsat butonul de pornire sau glisează dintr-un colț de jos pentru a vorbi peste orice aplicație</string>
     <string name="voice_assistant_off">alege %1$s ca aplicație de asistent digital. apoi ține apăsat butonul de pornire sau glisează dintr-un colț de jos pentru a vorbi peste orice aplicație</string>
-    <string name="voice_assistant_texts">android îi dă asistentului și acces la sms-urile și istoricul apelurilor tale. widgeturile nu le pot folosi până nu permiți</string>
+    <string name="voice_assistant_texts">android îi dă asistentului acces și la mesajele tale text și la istoricul apelurilor. widgeturile nu le pot folosi până nu permiți</string>
+    <string name="voice_no_tts">telefonul nu are sinteză vocală: răspunsurile nu sunt citite cu voce tare</string>
+    <string name="voice_cant_read_aloud">răspunsul nu a putut fi citit cu voce tare; este instalată o voce pentru limba lui?</string>
 </resources>

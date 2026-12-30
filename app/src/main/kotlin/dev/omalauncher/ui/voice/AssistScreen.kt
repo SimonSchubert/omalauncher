@@ -117,7 +117,7 @@ private fun AssistCard(
     onMore: () -> Unit,
 ) {
     val session = host.voice
-    val trouble = session.notice ?: speech.error ?: host.speaker.problem
+    val trouble = session.notice ?: speech.error ?: host.speaker.problem?.let { stringResource(it) }
     val hearing = speech.text.takeIf { speech.listening && it.isNotBlank() }
     val said = session.transcript.drop(earlier)
     val text = hearing ?: session.reply.ifBlank { null } ?: answerTo(said) ?: said.lastOrNull { it.who == "you" }?.text

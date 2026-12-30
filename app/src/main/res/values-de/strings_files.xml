@@ -87,4 +87,14 @@
     <string name="editor_changed_message">Etwas anderes hat die Datei geändert, nachdem du sie geöffnet hast. Beim Überschreiben gehen diese Änderungen verloren, beim Neuladen deine.</string>
     <string name="editor_overwrite">überschreiben</string>
     <string name="editor_reload">neu laden</string>
+    <string name="files_exists">%1$s gibt es schon</string>
+    <string name="files_invalid_name">ungültiger name</string>
+    <string name="files_into_itself">ein ordner kann nicht in sich selbst liegen</string>
+    <string name="files_phone_folder_itself">der smartphone-ordner selbst wird in den einstellungen (berechtigungen) hinzugefügt und entfernt</string>
+    <string name="files_phone_folder_needed">füg smartphone-ordner in den einstellungen (berechtigungen) hinzu; dateien kommen dort hinein</string>
+    <string name="files_cant_create">kann %1$s nicht erstellen</string>
+    <string name="files_cant_delete">kann %1$s nicht löschen</string>
+    <string name="files_outside_linux">das ziel liegt außerhalb von Linux</string>
+    <string name="files_gone">%1$s ist nicht mehr da</string>
+    <string name="files_not_copyable">%1$s ist weder datei noch ordner</string>
 </resources>

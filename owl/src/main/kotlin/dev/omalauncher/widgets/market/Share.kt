@@ -175,13 +175,13 @@ object Share {
 
     fun decode(s: String): String {
         val at = s.indexOf(PREFIX)
-        if (at < 0) throw ShareError("not a widget link")
+        if (at < 0) throw ShareError(ShareFault.NotALink)
         val data = s.substring(at + PREFIX.length).trim().trimEnd('=')
         val bytes =
             try {
                 Base64.getUrlDecoder().decode(data)
             } catch (e: IllegalArgumentException) {
-                throw ShareError("the link is damaged")
+                throw ShareError(ShareFault.Damaged)
             }
         val inf = Inflater(true)
         try {
@@ -194,18 +194,18 @@ object Share {
                     try {
                         inf.inflate(buf)
                     } catch (e: DataFormatException) {
-                        throw ShareError("the link is damaged")
+                        throw ShareError(ShareFault.Damaged)
                     }
-                if (n == 0 && (inf.needsInput() || inf.needsDictionary())) throw ShareError("the link is cut short")
+                if (n == 0 && (inf.needsInput() || inf.needsDictionary())) throw ShareError(ShareFault.CutShort)
                 out.write(buf, 0, n)
-                if (out.size() > Review.MAX_BYTES) throw ShareError("the widget is over ${Review.MAX_BYTES / 1024} KB")
+                if (out.size() > Review.MAX_BYTES) throw ShareError(ShareFault.TooBig, Review.MAX_BYTES / 1024)
             }
             val decoder = Charsets.UTF_8.newDecoder()
             val text =
                 try {
                     decoder.decode(java.nio.ByteBuffer.wrap(out.toByteArray())).toString()
                 } catch (e: java.nio.charset.CharacterCodingException) {
-                    throw ShareError("the widget isn't text")
+                    throw ShareError(ShareFault.NotText)
                 }
             return received(text)
         } finally {
@@ -214,9 +214,24 @@ object Share {
     }
 }
 
+enum class ShareFault(
+    val english: String,
+) {
+    NotALink("not a widget link"),
+    Damaged("the link is damaged"),
+    CutShort("the link is cut short"),
+    TooBig("the widget is over %s KB"),
+    NotText("the widget isn't text"),
+    HostStatus("%s said %s"),
+    HostUnexpected("%s sent something unexpected"),
+    HostUnreachable("can't reach %s"),
+    HostGone("it expired or was deleted from %s"),
+}
+
 class ShareError(
-    message: String,
-) : Exception(message)
+    val fault: ShareFault,
+    vararg val args: Any,
+) : Exception(fault.english.format(*args))
 
 class Shared(
     val text: String,

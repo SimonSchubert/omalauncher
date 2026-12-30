@@ -1,11 +1,8 @@
 package dev.omalauncher.ui.settings
 
-import android.content.ActivityNotFoundException
 import android.net.Uri
 import android.text.format.Formatter
-import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
@@ -64,6 +61,7 @@ import dev.omalauncher.ui.OverlayPanel
 import dev.omalauncher.ui.ReadingWidth
 import dev.omalauncher.ui.TextSize
 import dev.omalauncher.ui.card
+import dev.omalauncher.ui.pick
 import java.text.DateFormat
 import java.time.LocalDate
 import java.util.Date
@@ -76,7 +74,6 @@ fun BackupScreen(
     val backup = runtime.backup
     val job = backup.job
     val context = LocalContext.current
-    val resources = LocalResources.current
     var picked by rememberSaveable { mutableStateOf(BackupPart.entries - BackupPart.Keys) }
     var toLock by rememberSaveable { mutableStateOf<Uri?>(null) }
     val sizes by produceState(emptyMap<BackupPart, Long>()) { value = backup.sizes() }
@@ -86,14 +83,6 @@ fun BackupScreen(
         if (BackupPart.Keys in chosen) toLock = to else to?.let { backup.export(it, chosen) }
     }
     val open = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { it?.let(backup::read) }
-
-    fun <T> ActivityResultLauncher<T>.pick(input: T) {
-        try {
-            launch(input)
-        } catch (_: ActivityNotFoundException) {
-            Toast.makeText(context, resources.getString(R.string.backup_no_picker), Toast.LENGTH_SHORT).show()
-        }
-    }
 
     OverlayPanel(stringResource(R.string.backup_title), onDismiss, contentWidth = ReadingWidth, scrollsUnderBars = true) {
         Column(Modifier.verticalScroll(rememberScrollState()).padding(LocalPanelScrollEnd.current), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -109,7 +98,7 @@ fun BackupScreen(
                     else -> {
                         if (job == BackupJob.Exported) Note(stringResource(R.string.backup_exported), Palette.accent)
                         if (job is BackupJob.ExportFailed) Note(stringResource(R.string.backup_export_failed, job.reason), Palette.red)
-                        if (chosen.isNotEmpty()) BracketAction(stringResource(R.string.backup_export), Palette.accent) { create.pick("omalauncher-${LocalDate.now()}.tar.gz") }
+                        if (chosen.isNotEmpty()) BracketAction(stringResource(R.string.backup_export), Palette.accent) { create.pick(context, "omalauncher-${LocalDate.now()}.tar.gz") }
                     }
                 }
             }
@@ -120,7 +109,7 @@ fun BackupScreen(
                     BackupJob.Restarting -> Note(stringResource(R.string.backup_restarting), Palette.accent)
                     else -> {
                         if (job is BackupJob.ImportFailed) Note(importError(job.error), Palette.red)
-                        BracketAction(stringResource(R.string.backup_import), Palette.accent) { open.pick(arrayOf("*/*")) }
+                        BracketAction(stringResource(R.string.backup_import), Palette.accent) { open.pick(context, arrayOf("*/*")) }
                     }
                 }
             }

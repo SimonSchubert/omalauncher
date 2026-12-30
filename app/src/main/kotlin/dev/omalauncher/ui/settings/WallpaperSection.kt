@@ -58,10 +58,12 @@ import dev.omalauncher.ui.PanelPadding
 import dev.omalauncher.ui.TextSize
 import dev.omalauncher.ui.bleed
 import dev.omalauncher.ui.frame
+import dev.omalauncher.ui.pick
 import dev.omalauncher.widgets.WidgetSpec
 import dev.omalauncher.widgets.editWidgetCommand
 import dev.omalauncher.widgets.lang.OwlKind
 import dev.omalauncher.widgets.newOwlCommand
+import dev.omalauncher.widgets.render.LiveWallpaper
 import kotlinx.coroutines.launch
 import java.io.File
 
@@ -163,7 +165,7 @@ private fun PlaceCard(
         Box(Modifier.fillMaxWidth().aspectRatio(ratio.coerceAtLeast(0.45f)).frame(if (selected) 3.dp else 1.dp, if (selected) Palette.accent else Palette.border.copy(alpha = 0.4f), Palette.background, radius = 16.dp)) {
             Box(Modifier.fillMaxSize().alpha(if (off) 0.35f else 1f)) {
                 if (spec != null) {
-                    Still(runtime, spec, Modifier.fillMaxSize())
+                    LiveWallpaper(runtime.widgets, spec.program.takeIf { selected }, Modifier.fillMaxSize()) { Still(runtime, spec, Modifier.fillMaxSize()) }
                 } else {
                     store.imageOn(place)?.let { FileImage(it, Modifier.fillMaxSize()) }
                 }
@@ -222,6 +224,7 @@ private fun ImageStrip(
     val images = remember(theme, store.background, changed) { theme.backgrounds() }
     val picked = store.imageOn(place)
     var removing by remember { mutableStateOf<File?>(null) }
+    val context = LocalContext.current
     val pickImage = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         if (uri != null) {
             scope.launch {
@@ -251,7 +254,7 @@ private fun ImageStrip(
                     .width(120.dp)
                     .aspectRatio(16f / 10f)
                     .frame(2.dp, Palette.border, Palette.surface, radius = 12.dp)
-                    .clickable { pickImage.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
+                    .clickable { pickImage.pick(context, PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
                 contentAlignment = Alignment.Center,
             ) {
                 BasicText("[ ${stringResource(R.string.style_add_image)} ]", style = Mono.copy(color = Palette.accent))

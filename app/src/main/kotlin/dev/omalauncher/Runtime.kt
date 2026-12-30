@@ -99,6 +99,7 @@ import kotlinx.coroutines.withContext
 import java.io.File
 import java.util.concurrent.ConcurrentHashMap
 import kotlin.concurrent.thread
+import dev.omalauncher.apps.appOf
 import dev.omalauncher.apps.AndroidAppCatalog
 import dev.omalauncher.apps.AppUsage
 import dev.omalauncher.linux.LinuxAppCatalog
@@ -118,7 +119,7 @@ class Runtime(
     val style = StyleStore(context)
     val terminalFont = TerminalFont(proot, style)
     val launcherFont = LauncherFont(proot, style, context.resources).also { it.restore() }
-    val gestures = Gestures(context, style)
+    val gestures = Gestures(context, style) { appOf(this, it)?.spoken }
     val linuxApps = LinuxAppCatalog(context, proot)
     val androidApps = AndroidAppCatalog(context)
     val usage = AppUsage(context)
@@ -336,7 +337,7 @@ class Runtime(
     fun start() {
         if (started) return
         started = true
-        if (ScreenAgent.declared(context) && !ScreenAgent.enabled(context)) screenApps.forget()
+        if (ScreenAgent.declared(context)) screenApps.forgetUnless(ScreenAgent.enabled(context))
         scope.launch {
             withContext(Dispatchers.IO) {
                 launcherFiles.sync()
@@ -656,6 +657,7 @@ class Runtime(
     private fun openOmaterminal() = terminal(null, OMATERMINAL_COMMAND, builtIn = TerminalLibrary.available)
 
     fun open(shortcut: Shortcut) {
+        looks.usageKeyOf(shortcut)?.let(usage::record)
         shortcut.linux?.let { pinned -> launch(linuxApps.apps.firstOrNull { it.id == pinned.id } ?: pinned) }
         shortcut.component?.let { c -> androidApps.pinned(c, shortcut.profile)?.let(androidApps::open) ?: androidApps.open(c, shortcut.profile) }
         shortcut.androidShortcut?.let { androidApps.open(it, shortcut.profile) }
@@ -674,16 +676,20 @@ class Runtime(
         // app_id org.quickshell; their window title is their name.
         wm.appWindows
             .firstOrNull { (it.appId.isNotEmpty() && app.matches(it.appId)) || it.title.equals(app.name, ignoreCase = true) }
-            ?.let { if (bringToFront(it)) return }
+            ?.let { if (showAgain(it)) return }
         launchApp(app.exec)
     }
 
-    private fun bringToFront(window: XdgToplevel): Boolean {
+    private fun showAgain(window: XdgToplevel): Boolean {
         val handle = wm.handleOf(window) ?: return false
         val task =
             context.getSystemService(ActivityManager::class.java).appTasks.firstOrNull {
                 runCatching { it.taskInfo?.baseIntent?.data?.lastPathSegment }.getOrNull() == handle
-            } ?: return false
+            }
+        if (task == null) {
+            wm.openAppWindow(handle)
+            return true
+        }
         return runCatching { task.moveToFront() }.isSuccess
     }
 

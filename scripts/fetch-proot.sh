@@ -17,11 +17,11 @@ trap 'rm -rf "$WORK"' EXIT
 # Pinned, so a build ships exactly the versions whose source the licenses screen links to
 # (ui/LicensesScreen.kt): update a version, its SHA256 and the source links there together.
 # The SHA256s are the ones termux-packages pins in packages/<name>/build.sh.
-PROOT=5.1.107.105
+PROOT=5.1.107.106
 TALLOC=2.6.0
 SHMEM=0.7
 # The NDK Termux builds proot with (its clang version string), and one GitHub's Ubuntu runners have.
-# app/build.gradle.kts builds wlbridge with it too, and CI installs it from here.
+# app/build.gradle.kts builds the apps' C with it too, and CI installs it from here.
 NDK_VERSION=30.0.16248370
 
 fetch() {
@@ -42,7 +42,7 @@ if [ -n "${PROOT_SRC:-}" ]; then
   mkdir -p "$SRC" && (cd "$PROOT_SRC" && tar cf - --exclude .git .) | (cd "$SRC" && tar xf -)
 else
   fetch proot "https://github.com/termux/proot/archive/v$PROOT.zip" \
-    d41ccba799f2998b19f13b89cf1bcc756cdd1f264f8d74f41fbf6bcf77990971
+    e2c0731f03a8b8812217dd51a08e3cb88586ce96d461d1fd2789050509403cda
   for p in "$ROOT"/patches/proot/*.patch; do
     echo "applying $(basename "$p")"
     patch -d "$SRC" -p1 --quiet < "$p"

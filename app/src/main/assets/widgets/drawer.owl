@@ -23,7 +23,7 @@ panel "app drawer" {
       workApps: "aplikasi kerja"; workPaused: "aplikasi kerja dijeda"; linuxApps: "aplikasi linux"; appStore: "toko aplikasi"; privateSpace: "ruang pribadi"; locked: "terkunci"; lock: "kunci"; unlock: "buka kunci"
       pin: "tambah ke layar utama"; info: "info aplikasi"; uninstall: "uninstal"; remove: "hapus"; edit: "edit"; voice: "edit dengan suara"; share: "bagikan"
       settings: "setelan"; turnOn: "aktifkan"; pause: "jeda"; installing: "menginstal…"; installLinux: "instal linux"
-      open: "buka"; ask: "tanya"; askInstallLinux: "tanya agen · instal linux"; askInstallAgent: "tanya agen · instal satu"
+      open: "buka"; ask: "tanya"; askInstallLinux: "tanya agen · instal linux"; askInstallAgent: "tanya agen · instal dulu"
       askAgent: (bin, text) => "tanya ${bin}: ${text}"
     }
     es {
@@ -87,8 +87,8 @@ panel "app drawer" {
       workApps: "робочі додатки"; workPaused: "робочі додатки призупинено"; linuxApps: "додатки linux"; appStore: "магазин додатків"; privateSpace: "приватний простір"; locked: "заблоковано"; lock: "заблокувати"; unlock: "розблокувати"
       pin: "додати на головний екран"; info: "про додаток"; uninstall: "видалити"; remove: "прибрати"; edit: "змінити"; voice: "змінити голосом"; share: "поділитися"
       settings: "налаштування"; turnOn: "увімкнути"; pause: "призупинити"; installing: "встановлення…"; installLinux: "встановити linux"
-      open: "відкрити"; ask: "запитати"; askInstallLinux: "запитати агента · встановити linux"; askInstallAgent: "запитати агента · встановити агента"
-      askAgent: (bin, text) => "запитати ${bin}: ${text}"
+      open: "відкрити"; ask: "спитати"; askInstallLinux: "спитати агента · встановити linux"; askInstallAgent: "спитати агента · встановити агента"
+      askAgent: (bin, text) => "спитати ${bin}: ${text}"
     }
     fr {
       personal: "perso"; work: "pro"; apps: "applis"; linux: "linux"; shortcuts: "raccourcis"; android: "android"
@@ -105,7 +105,7 @@ panel "app drawer" {
       settings: "ayarlar"; turnOn: "etkinleştir"; pause: "duraklat"; installing: "yükleniyor…"; installLinux: "linux’u yükle"
       open: "aç"; ask: "sor"; askInstallLinux: "bir ajana sor · linux’u yükle"; askInstallAgent: "bir ajana sor · önce ajan yükle"
       // Not "${bin}’a sor": the suffix follows the name's vowels.
-      askAgent: (bin, text) => "${bin} ile sor: ${text}"
+      askAgent: (bin, text) => "${bin} ajanına sor: ${text}"
     }
     it {
       personal: "personali"; work: "lavoro"; apps: "app"; linux: "linux"; shortcuts: "scorciatoie"; android: "android"
@@ -133,26 +133,26 @@ panel "app drawer" {
     }
     fa {
       personal: "شخصی"; work: "کاری"; apps: "برنامه‌ها"; linux: "linux"; shortcuts: "میان‌برها"; android: "android"
-      workApps: "برنامه‌های کاری"; workPaused: "برنامه‌های کاری در مکث"; linuxApps: "برنامه‌های linux"; appStore: "فروشگاه برنامه"; privateSpace: "فضای خصوصی"; locked: "قفل شده"; lock: "قفل"; unlock: "باز کردن قفل"
+      workApps: "برنامه‌های کاری"; workPaused: "برنامه‌های کاری موقتاً متوقف‌اند"; linuxApps: "برنامه‌های linux"; appStore: "فروشگاه برنامه"
       pin: "افزودن به صفحه اصلی"; info: "اطلاعات برنامه"; uninstall: "حذف نصب"; remove: "برداشتن"; edit: "ویرایش"; voice: "ویرایش با صدا"; share: "هم‌رسانی"
       settings: "تنظیمات"; turnOn: "روشن کردن"; pause: "مکث"; installing: "در حال نصب…"; installLinux: "نصب linux"
       open: "باز کردن"; ask: "پرسیدن"; askInstallLinux: "از عامل بپرسید · نصب linux"; askInstallAgent: "از عامل بپرسید · نصب یک عامل"
       askAgent: (bin, text) => "از ${bin} بپرسید: ${text}"
     }
     ko {
-      personal: "개인"; work: "업무"; apps: "앱"; linux: "linux"; shortcuts: "바로가기"; android: "android"
-      workApps: "업무용 앱"; workPaused: "업무용 앱 일시중지됨"; linuxApps: "linux 앱"; appStore: "앱 스토어"; privateSpace: "비공개 공간"; locked: "잠김"; lock: "잠금"; unlock: "잠금 해제"
+      personal: "개인"; work: "업무"; apps: "앱"; linux: "Linux"; shortcuts: "바로가기"; android: "Android"
+      workApps: "업무용 앱"; workPaused: "업무용 앱 일시중지됨"; linuxApps: "Linux 앱"; appStore: "앱 스토어"
       pin: "홈 화면에 추가"; info: "앱 정보"; uninstall: "제거"; remove: "삭제"; edit: "수정"; voice: "음성으로 수정"; share: "공유"
-      settings: "설정"; turnOn: "사용"; pause: "일시중지"; installing: "설치 중…"; installLinux: "linux 설치"
-      open: "열기"; ask: "묻기"; askInstallLinux: "에이전트에게 묻기 · linux 설치"; askInstallAgent: "에이전트에게 묻기 · 에이전트 설치"
+      settings: "설정"; turnOn: "사용"; pause: "일시중지"; installing: "설치 중…"; installLinux: "Linux 설치"
+      open: "열기"; ask: "묻기"; askInstallLinux: "에이전트에게 묻기 · Linux 설치"; askInstallAgent: "에이전트에게 묻기 · 에이전트 설치"
       askAgent: (bin, text) => "${bin}에게 묻기: ${text}"
     }
     pl {
       personal: "osobiste"; work: "służbowe"; apps: "aplikacje"; linux: "linux"; shortcuts: "skróty"; android: "android"
-      workApps: "aplikacje służbowe"; workPaused: "aplikacje służbowe wstrzymane"; linuxApps: "aplikacje linux"; appStore: "sklep z aplikacjami"; privateSpace: "przestrzeń prywatna"; locked: "zablokowana"; lock: "zablokuj"; unlock: "odblokuj"
+      workApps: "aplikacje służbowe"; workPaused: "aplikacje służbowe wstrzymane"; linuxApps: "aplikacje linuksa"; appStore: "sklep z aplikacjami"
       pin: "dodaj do ekranu głównego"; info: "informacje o aplikacji"; uninstall: "odinstaluj"; remove: "usuń"; edit: "edytuj"; voice: "edytuj głosem"; share: "udostępnij"
-      settings: "ustawienia"; turnOn: "włącz"; pause: "wstrzymaj"; installing: "instalowanie…"; installLinux: "zainstaluj linux"
-      open: "otwórz"; ask: "zapytaj"; askInstallLinux: "zapytaj agenta · zainstaluj linux"; askInstallAgent: "zapytaj agenta · zainstaluj go"
+      settings: "ustawienia"; turnOn: "włącz"; pause: "wstrzymaj"; installing: "instalowanie…"; installLinux: "zainstaluj linuksa"
+      open: "otwórz"; ask: "zapytaj"; askInstallLinux: "zapytaj agenta · zainstaluj linuksa"; askInstallAgent: "zapytaj agenta · zainstaluj go"
       askAgent: (bin, text) => "zapytaj ${bin}: ${text}"
     }
     th {
@@ -169,14 +169,14 @@ panel "app drawer" {
       pin: "přidat na plochu"; info: "informace o aplikaci"; uninstall: "odinstalovat"; remove: "odebrat"; edit: "upravit"; voice: "upravit hlasem"; share: "sdílet"
       settings: "nastavení"; turnOn: "zapnout"; pause: "pozastavit"; installing: "instaluje se…"; installLinux: "nainstalovat linux"
       open: "otevřít"; ask: "zeptat se"; askInstallLinux: "zeptat se agenta · nainstalovat linux"; askInstallAgent: "zeptat se agenta · nainstalovat ho"
-      askAgent: (bin, text) => "zeptat se ${bin}: ${text}"
+      askAgent: (bin, text) => "dotaz pro ${bin}: ${text}"
     }
     hu {
       personal: "személyes"; work: "munkahelyi"; apps: "appok"; linux: "linux"; shortcuts: "parancsikonok"; android: "android"
-      workApps: "munkahelyi appok"; workPaused: "munkahelyi appok szüneteltetve"; linuxApps: "linuxos appok"; appStore: "áruház"; privateSpace: "privát tér"; locked: "zárolva"; lock: "zárolás"; unlock: "zárolás feloldása"
+      workApps: "munkahelyi appok"; workPaused: "munkahelyi appok szüneteltetve"; linuxApps: "linuxos appok"; appStore: "appáruház"
       pin: "kezdőképernyőre"; info: "alkalmazásinfó"; uninstall: "eltávolítás"; remove: "eltávolítás"; edit: "szerkesztés"; voice: "szerkesztés hanggal"; share: "megosztás"
       settings: "beállítások"; turnOn: "bekapcsolás"; pause: "szüneteltetés"; installing: "telepítés…"; installLinux: "a linux telepítése"
-      open: "megnyitás"; ask: "kérdezés"; askInstallLinux: "ügynök kérdezése · a linux telepítése"; askInstallAgent: "ügynök kérdezése · telepítsen egyet"
+      open: "megnyitás"; ask: "kérdezés"; askInstallLinux: "ügynök kérdezése · a linux telepítése"; askInstallAgent: "ügynök kérdezése · telepíts egyet"
       askAgent: (bin, text) => "${bin} kérdezése: ${text}"
     }
     ro {
@@ -188,16 +188,16 @@ panel "app drawer" {
       askAgent: (bin, text) => "întreabă ${bin}: ${text}"
     }
     nl {
-      personal: "privé"; work: "werk"; apps: "apps"; linux: "linux"; shortcuts: "snelkoppelingen"; android: "android"
-      workApps: "werk-apps"; workPaused: "werk-apps onderbroken"; linuxApps: "linux-apps"; appStore: "winkel"; privateSpace: "privéruimte"; locked: "vergrendeld"; lock: "vergrendelen"; unlock: "ontgrendelen"
+      personal: "persoonlijk"; work: "werk"; apps: "apps"; linux: "linux"; shortcuts: "snelkoppelingen"; android: "android"
+      workApps: "werk-apps"; workPaused: "werk-apps gepauzeerd"; linuxApps: "linux-apps"; appStore: "app-winkel"
       pin: "toevoegen aan startscherm"; info: "app-info"; uninstall: "verwijderen"; remove: "weghalen"; edit: "bewerken"; voice: "bewerken met spraak"; share: "delen"
-      settings: "instellingen"; turnOn: "aanzetten"; pause: "onderbreken"; installing: "installeren…"; installLinux: "linux installeren"
+      settings: "instellingen"; turnOn: "aanzetten"; pause: "pauzeren"; installing: "installeren…"; installLinux: "linux installeren"
       open: "openen"; ask: "vragen"; askInstallLinux: "vraag een agent · installeer linux"; askInstallAgent: "vraag een agent · installeer er een"
       askAgent: (bin, text) => "vraag ${bin}: ${text}"
     }
     sv {
       personal: "privat"; work: "jobb"; apps: "appar"; linux: "linux"; shortcuts: "genvägar"; android: "android"
-      workApps: "jobbappar"; workPaused: "jobbappar pausade"; linuxApps: "linux-appar"; appStore: "appbutik"; privateSpace: "privat utrymme"; locked: "låst"; lock: "lås"; unlock: "lås upp"
+      workApps: "jobbappar"; workPaused: "jobbappar pausade"; linuxApps: "linux-appar"; appStore: "appbutik"
       pin: "lägg till på startskärmen"; info: "appinfo"; uninstall: "avinstallera"; remove: "ta bort"; edit: "redigera"; voice: "redigera med rösten"; share: "dela"
       settings: "inställningar"; turnOn: "slå på"; pause: "pausa"; installing: "installerar…"; installLinux: "installera linux"
       open: "öppna"; ask: "fråga"; askInstallLinux: "fråga en agent · installera linux"; askInstallAgent: "fråga en agent · installera en"
@@ -205,7 +205,7 @@ panel "app drawer" {
     }
     el {
       personal: "προσωπικές"; work: "εργασία"; apps: "εφαρμογές"; linux: "linux"; shortcuts: "συντομεύσεις"; android: "android"
-      workApps: "εφαρμογές εργασίας"; workPaused: "εφαρμογές εργασίας σε παύση"; linuxApps: "εφαρμογές linux"; appStore: "κατάστημα εφαρμογών"; privateSpace: "ιδιωτικός χώρος"; locked: "κλειδωμένο"; lock: "κλείδωμα"; unlock: "ξεκλείδωμα"
+      workApps: "εφαρμογές εργασίας"; workPaused: "εφαρμογές εργασίας σε παύση"; linuxApps: "εφαρμογές linux"; appStore: "κατάστημα εφαρμογών"
       pin: "προσθήκη στην αρχική"; info: "πληροφορίες εφαρμογής"; uninstall: "απεγκατάσταση"; remove: "κατάργηση"; edit: "επεξεργασία"; voice: "επεξεργασία με φωνή"; share: "κοινοποίηση"
       settings: "ρυθμίσεις"; turnOn: "ενεργοποίηση"; pause: "παύση"; installing: "εγκατάσταση…"; installLinux: "εγκατάσταση linux"
       open: "άνοιγμα"; ask: "ερώτηση"; askInstallLinux: "ρώτα έναν πράκτορα · εγκατάσταση linux"; askInstallAgent: "ρώτα έναν πράκτορα · εγκατάστησε έναν"
@@ -213,7 +213,7 @@ panel "app drawer" {
     }
     da {
       personal: "personligt"; work: "arbejde"; apps: "apps"; linux: "linux"; shortcuts: "genveje"; android: "android"
-      workApps: "arbejdsapps"; workPaused: "arbejdsapps på pause"; linuxApps: "linux-apps"; appStore: "appbutik"; privateSpace: "privat rum"; locked: "låst"; lock: "lås"; unlock: "lås op"
+      workApps: "arbejdsapps"; workPaused: "arbejdsapps på pause"; linuxApps: "linux-apps"; appStore: "appbutik"
       pin: "føj til startskærmen"; info: "appinfo"; uninstall: "afinstaller"; remove: "fjern"; edit: "rediger"; voice: "rediger med stemmen"; share: "del"
       settings: "indstillinger"; turnOn: "slå til"; pause: "sæt på pause"; installing: "installerer…"; installLinux: "installer linux"
       open: "åbn"; ask: "spørg"; askInstallLinux: "spørg en agent · installer linux"; askInstallAgent: "spørg en agent · installer en"
@@ -221,7 +221,7 @@ panel "app drawer" {
     }
     fi {
       personal: "omat"; work: "työ"; apps: "sovellukset"; linux: "linux"; shortcuts: "pikakuvakkeet"; android: "android"
-      workApps: "työsovellukset"; workPaused: "työsovellukset keskeytetty"; linuxApps: "linux-sovellukset"; appStore: "sovelluskauppa"; privateSpace: "yksityinen tila"; locked: "lukittu"; lock: "lukitse"; unlock: "avaa lukitus"
+      workApps: "työsovellukset"; workPaused: "työsovellukset keskeytetty"; linuxApps: "linux-sovellukset"; appStore: "sovelluskauppa"
       pin: "lisää aloitusnäytölle"; info: "sovelluksen tiedot"; uninstall: "poista asennus"; remove: "poista"; edit: "muokkaa"; voice: "muokkaa puhumalla"; share: "jaa"
       settings: "asetukset"; turnOn: "laita päälle"; pause: "keskeytä"; installing: "asennetaan…"; installLinux: "asenna linux"
       open: "avaa"; ask: "kysy"; askInstallLinux: "kysy agentilta · asenna linux"; askInstallAgent: "kysy agentilta · asenna agentti"
@@ -229,7 +229,7 @@ panel "app drawer" {
     }
     nb {
       personal: "personlig"; work: "jobb"; apps: "apper"; linux: "linux"; shortcuts: "snarveier"; android: "android"
-      workApps: "jobbapper"; workPaused: "jobbapper på pause"; linuxApps: "linux-apper"; appStore: "appbutikk"; privateSpace: "privat område"; locked: "låst"; lock: "lås"; unlock: "lås opp"
+      workApps: "jobbapper"; workPaused: "jobbapper på pause"; linuxApps: "linux-apper"; appStore: "appbutikk"
       pin: "legg til på startskjermen"; info: "appinfo"; uninstall: "avinstaller"; remove: "fjern"; edit: "rediger"; voice: "rediger med stemmen"; share: "del"
       settings: "innstillinger"; turnOn: "slå på"; pause: "sett på pause"; installing: "installerer…"; installLinux: "installer linux"
       open: "åpne"; ask: "spør"; askInstallLinux: "spør en agent · installer linux"; askInstallAgent: "spør en agent · installer en"
@@ -237,11 +237,43 @@ panel "app drawer" {
     }
     sk {
       personal: "osobné"; work: "pracovné"; apps: "aplikácie"; linux: "linux"; shortcuts: "skratky"; android: "android"
-      workApps: "pracovné aplikácie"; workPaused: "pracovné aplikácie sú pozastavené"; linuxApps: "linuxové aplikácie"; appStore: "obchod"; privateSpace: "súkromný priestor"; locked: "zamknuté"; lock: "zamknúť"; unlock: "odomknúť"
+      workApps: "pracovné aplikácie"; workPaused: "pracovné aplikácie sú pozastavené"; linuxApps: "linuxové aplikácie"; appStore: "obchod"
       pin: "pridať na plochu"; info: "informácie o aplikácii"; uninstall: "odinštalovať"; remove: "odstrániť"; edit: "upraviť"; voice: "upraviť hlasom"; share: "zdieľať"
       settings: "nastavenia"; turnOn: "zapnúť"; pause: "pozastaviť"; installing: "inštaluje sa…"; installLinux: "nainštalovať linux"
       open: "otvoriť"; ask: "opýtať sa"; askInstallLinux: "opýtať sa agenta · nainštalovať linux"; askInstallAgent: "opýtať sa agenta · nainštalovať ho"
       askAgent: (bin, text) => "opýtať sa ${bin}: ${text}"
+    }
+    ca {
+      personal: "personal"; work: "treball"; apps: "aplicacions"; linux: "linux"; shortcuts: "dreceres"; android: "android"
+      workApps: "aplicacions de treball"; workPaused: "aplicacions de treball en pausa"; linuxApps: "aplicacions de linux"; appStore: "botiga"
+      pin: "afegeix a l'inici"; info: "informació de l'aplicació"; uninstall: "desinstal·la"; remove: "treu"; edit: "edita"; voice: "edita per veu"; share: "comparteix"
+      settings: "configuració"; turnOn: "activa"; pause: "posa en pausa"; installing: "instal·lant…"; installLinux: "instal·la linux"
+      open: "obre"; ask: "pregunta"; askInstallLinux: "pregunta a un agent · instal·la linux"; askInstallAgent: "pregunta a un agent · instal·la'n un"
+      askAgent: (bin, text) => "pregunta a ${bin}: ${text}"
+    }
+    hr {
+      personal: "osobno"; work: "posao"; apps: "aplikacije"; linux: "linux"; shortcuts: "prečaci"; android: "android"
+      workApps: "poslovne aplikacije"; workPaused: "poslovne aplikacije su pauzirane"; linuxApps: "linux aplikacije"; appStore: "trgovina"
+      pin: "dodaj na početni"; info: "o aplikaciji"; uninstall: "deinstaliraj"; remove: "ukloni"; edit: "uredi"; voice: "uredi glasom"; share: "podijeli"
+      settings: "postavke"; turnOn: "uključi"; pause: "pauziraj"; installing: "instaliranje…"; installLinux: "instaliraj linux"
+      open: "otvori"; ask: "pitaj"; askInstallLinux: "pitaj agenta · instaliraj linux"; askInstallAgent: "pitaj agenta · instaliraj ga"
+      askAgent: (bin, text) => "pitaj ${bin}: ${text}"
+    }
+    bg {
+      personal: "лични"; work: "служебни"; apps: "приложения"; linux: "linux"; shortcuts: "преки пътища"; android: "android"
+      workApps: "служебни приложения"; workPaused: "служебните приложения са на пауза"; linuxApps: "приложения на linux"; appStore: "магазин"
+      pin: "към началния екран"; info: "за приложението"; uninstall: "деинсталиране"; remove: "премахване"; edit: "редактиране"; voice: "редактиране с глас"; share: "споделяне"
+      settings: "настройки"; turnOn: "включване"; pause: "пауза"; installing: "инсталиране…"; installLinux: "инсталиране на linux"
+      open: "отваряне"; ask: "питане"; askInstallLinux: "въпрос към агент · инсталиране на linux"; askInstallAgent: "въпрос към агент · инсталиране на агент"
+      askAgent: (bin, text) => "въпрос към ${bin}: ${text}"
+    }
+    sl {
+      personal: "osebno"; work: "služba"; apps: "aplikacije"; linux: "linux"; shortcuts: "bližnjice"; android: "android"
+      workApps: "delovne aplikacije"; workPaused: "delovne aplikacije so začasno ustavljene"; linuxApps: "aplikacije za linux"; appStore: "trgovina"
+      pin: "dodaj na začetni zaslon"; info: "podatki o aplikaciji"; uninstall: "odmesti"; remove: "odstrani"; edit: "uredi"; voice: "uredi z glasom"; share: "deli"
+      settings: "nastavitve"; turnOn: "vklopi"; pause: "začasno ustavi"; installing: "nameščanje…"; installLinux: "namesti linux"
+      open: "odpri"; ask: "vprašaj"; askInstallLinux: "vprašaj agenta · namesti linux"; askInstallAgent: "vprašaj agenta · namesti ga"
+      askAgent: (bin, text) => "vprašaj ${bin}: ${text}"
     }
   }
   source d = android.drawer

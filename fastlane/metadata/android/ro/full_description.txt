@@ -1,4 +1,4 @@
-Omalauncher este un ecran de pornire prietenos cu tastatura, care aduce aspectul Omarchy pe Android și poate rula un sistem Arch Linux ARM complet alături de aplicațiile telefonului.
+Omalauncher este un ecran de pornire ușor de folosit și de la tastatură, care aduce aspectul Omarchy pe Android și poate rula un sistem Arch Linux ARM complet alături de aplicațiile telefonului.
 
 TEME
 Alege dintre 23 de teme Omarchy: Tokyo Night, Catppuccin, Gruvbox, Nord, Rose Pine, Kanagawa, Everforest și altele. Fiecare temă colorează tot launcherul și vine cu propriile imagini de fundal, pe care le poți folosi și ca imagine de fundal animată.
@@ -7,7 +7,7 @@ ECRAN DE PORNIRE ȘI WIDGETURI
 • Pagini cu widgeturi și aplicații fixate pe o grilă
 • Widgeturi integrate pentru dată, vreme și sistemul tău
 • Widgeturi pe tot ecranul: o pagină întreagă desenată ca un singur tot, cum ar fi o pagină manga, un terminal sau un afiș Bauhaus
-• Un magazin cu widgeturi, aplicații mici și jocuri, scrise într-un limbaj mic și deschis, pe care îl poți edita chiar tu
+• Un magazin cu widgeturi, aplicații mici și jocuri, scrise într-un limbaj mic și deschis, pe care le poți edita chiar tu
 • Un sertar de aplicații cu căutare în toate aplicațiile tale Android
 
 ARCH LINUX (OPȚIONAL)
@@ -20,7 +20,7 @@ Launcherul funcționează și fără el. Dacă îl vrei, Omalauncher descarcă A
 • Tema ta se aplică și aplicațiilor Linux
 
 AGENȚI DE PROGRAMARE
-Cu Linux instalat, bara de comenzi din partea de jos a ecranului de pornire trimite o solicitare unui agent de programare precum Claude Code, Codex, Copilot, Grok sau opencode, care se deschide într-un terminal. Un agent îți poate crea și un widget.
+Cu Linux instalat, bara de comenzi din partea de jos a ecranului de pornire trimite ce scrii unui agent de programare precum Claude Code, Codex, Copilot, Grok sau opencode, care se deschide într-un terminal. Un agent îți poate crea și un widget.
 
 VOCE
 Atinge butonul pentru voce și vorbește cu agentul tău de programare. Răspunde cu voce tare, arată ce face și întreabă înainte să ruleze o comandă sau să modifice un fișier. Preferi să scrii? Treci la scris și citește răspunsurile. Vorbirea este recunoscută de Android sau, dacă îl descarci, de un model de pe telefon, așa că doar textul ajunge în Linux.
@@ -29,7 +29,7 @@ COMENZI RAPIDE DE LA TASTATURĂ
 Cu o tastatură fizică: Super+T deschide un terminal, Super+D sertarul de aplicații, Super+1 până la 9 schimbă paginile, iar Super+W închide o fereastră.
 
 LIMBI
-English, Bahasa Indonesia, Español, Português, Deutsch, 简体中文, 繁體中文, Русский, 日本語, Українська, Français, Türkçe, Italiano, Tiếng Việt, العربية, فارسی, 한국어, Čeština, Magyar, Nederlands, Polski, Română și ไทย.
+English, Bahasa Indonesia, Español, Português, Deutsch, 简体中文, 繁體中文, Русский, 日本語, Українська, Français, Türkçe, Italiano, Tiếng Việt, العربية, فارسی, 한국어, Čeština, Magyar, Nederlands, Polski, Română, Svenska, Ελληνικά, Dansk, Suomi, Norsk, Slovenčina, Català, Hrvatski, Български, Slovenščina și ไทย.
 
 CONFIDENȚIALITATE
 Fără cont, fără reclame, fără urmărire. Omalauncher se conectează la internet doar pentru a descărca teme, widgeturi, vremea și, dacă alegi, Linux și pachetele lui.

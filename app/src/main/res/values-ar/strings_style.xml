@@ -44,8 +44,8 @@
     <string name="style_unfolded_columns">أعمدة عند الفتح</string>
     <string name="style_corners">الزوايا</string>
     <!-- Like Hyprland's gaps_in and gaps_out: space between tiles, and from them to the screen's edges. -->
-    <string name="style_gaps_in">فراغ داخلي</string>
-    <string name="style_gaps_out">فراغ خارجي</string>
+    <string name="style_gaps_in">التباعد</string>
+    <string name="style_gaps_out">هوامش الشاشة</string>
     <string name="style_border_width">عرض الإطار</string>
     <string name="style_opacity">العتامة</string>
     <string name="style_frosted_glass">زجاج مصنفر</string>
@@ -62,7 +62,7 @@
     <string name="style_preview">معاينة</string>
     <!-- Stands in for an app's name in the home screen preview. -->
     <string name="style_preview_app">تطبيق</string>
-    <string name="style_reset">استعادة</string>
+    <string name="style_reset">إعادة الضبط</string>
     <!-- Under an option that sets several settings at once, which style.toml set to different values. -->
     <string name="style_differ_step">قيمها مختلفة في style.toml؛ أي خطوة توحّدها</string>
     <string name="style_differ">مختلفة</string>
@@ -169,7 +169,7 @@
     <string name="gestures_title">الإيماءات</string>
     <string name="gestures_swipe_up">السحب للأعلى</string>
     <string name="gestures_swipe_down">السحب للأسفل</string>
-    <string name="gestures_double_tap">نقر مزدوج</string>
+    <string name="gestures_double_tap">النقر المزدوج</string>
     <string name="gestures_lock">قفل الشاشة</string>
     <!-- What a swipe opens when it opens no panel. -->
     <string name="gestures_nothing">لا شيء</string>
@@ -180,8 +180,8 @@
     <string name="gestures_edit">تعديل</string>
     <string name="gestures_lock_on">قفل الشاشة مفعّل</string>
     <string name="gestures_lock_off">قفل الشاشة متوقف</string>
-    <string name="gestures_lock_why">لا يسمح android للمشغّل بقفل الشاشة إلا عبر خدمة إمكانية الوصول. خدمة omalauncher تتيح أيضا للوكلاء في linux استخدام الشاشة. فعّلها في القائمة التي تُفتح</string>
-    <string name="gestures_hint">اللوحات ملفات owl، ومنها الدرج: عدّلها كما تعدّل الأدوات، أو أنشئ لوحة عبر وكيلك من قائمة الشاشة الرئيسية. إذا لم يُعيَّن شيء للسحب للأعلى، يبقى النقر على شريط الإدخال يفتح الدرج</string>
+    <string name="gestures_lock_why">لا يسمح android للمشغّل بقفل الشاشة إلا عبر خدمة تسهيل الاستخدام. خدمة omalauncher تتيح أيضا للوكلاء في linux استخدام الشاشة. فعّلها في القائمة التي تُفتح</string>
+    <string name="gestures_hint">اللوحات ملفات owl، ومنها الدرج: عدّلها كما تعدّل الأدوات، أو أنشئ لوحة عبر وكيلك من قائمة الشاشة الرئيسية. إذا لم يُعيَّن شيء للسحب للأعلى، يظل الدرج يُفتح بالنقر على شريط الإدخال</string>
     <!-- Home's error banner, for a panel that doesn't compile. -->
     <string name="gestures_stock_drawer">الدرج الأصلي</string>
     <!-- %1$s is a panel's name, "the stock drawer" or "nothing". -->
@@ -194,7 +194,7 @@
     <string name="gestures_keybar_until_fixed">شريط مفاتيح الطرفية هو الأصلي إلى أن يُصلح الخطأ: ⁨%1$s⁩</string>
     <string name="gestures_strip_until_fixed">شريط التطبيقات الأخيرة هو الأصلي إلى أن يُصلح الخطأ: ⁨%1$s⁩</string>
 
-    <string name="style_parallax">تأثير اختلاف المنظر للخلفية</string>
+    <string name="style_parallax">حركة الخلفية مع الصفحات</string>
     <string name="gestures_store">المزيد من اللوحات في المتجر</string>
     <string name="style_app_animation">حركة فتح التطبيقات</string>
     <string name="gestures_share">مشاركة</string>
@@ -217,4 +217,9 @@
     <string name="style_icons_smooth">ناعمة</string>
     <string name="style_icons_pixel">بكسل</string>
     <string name="style_wallpaper_store">المزيد في المتجر</string>
+    <string name="gestures_quick_settings">الإعدادات السريعة</string>
+    <string name="gestures_swipe_down_left">السحب للأسفل، النصف الأيسر</string>
+    <string name="gestures_swipe_down_right">السحب للأسفل، النصف الأيمن</string>
+    <string name="gestures_same">مثل السحب للأسفل</string>
+    <string name="gestures_app">تطبيق…</string>
 </resources>

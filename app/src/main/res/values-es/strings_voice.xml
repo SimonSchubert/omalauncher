@@ -11,7 +11,7 @@
     <string name="voice_allow_all">permitir todo</string>
     <string name="voice_new">nueva</string>
     <string name="voice_resume">retomar</string>
-    <string name="voice_no_speech">Voz necesita reconocimiento de voz, y este teléfono no tiene. Instala uno, como Reconocimiento y síntesis de voz de Google, y elígelo en la configuración de entrada de voz de Android. O escribe en su lugar.</string>
+    <string name="voice_no_speech">Voz necesita reconocimiento de voz, y este teléfono no tiene. Instala uno, como Reconocimiento y síntesis de voz de Google, y elígelo en la configuración de entrada de voz de Android. También puedes escribir.</string>
     <string name="voice_input_settings">entrada de voz</string>
     <string name="voice_type">escribir</string>
     <string name="voice_no_agent">Voz habla con un agente de programación en Linux. Instala uno para hablar.</string>
@@ -24,7 +24,7 @@
         <item quantity="other">%1$d pasos</item>
     </plurals>
     <string name="voice_message">mensaje para %1$s</string>
-    <string name="voice_answer_hint">sí, no, o qué hacer en su lugar</string>
+    <string name="voice_answer_hint">sí, no o qué hacer en su lugar</string>
     <string name="voice_send">enviar</string>
     <string name="voice_erase">borrar lo que dijiste</string>
     <string name="voice_stop">detener</string>
@@ -32,8 +32,8 @@
     <string name="voice_allow">permitir</string>
     <string name="voice_always">siempre</string>
     <string name="voice_deny">rechazar</string>
-    <string name="voice_or_type">o escribe sí, no, o qué hacer en su lugar</string>
-    <string name="voice_or_say">o toca el círculo y di sí, no, o qué hacer en su lugar</string>
+    <string name="voice_or_type">o escribe sí, no o qué hacer en su lugar</string>
+    <string name="voice_or_say">o toca el círculo y di sí, no o qué hacer en su lugar</string>
     <string name="voice_tap_close">toca para cerrar</string>
     <string name="voice_step_run">ejecutando: %1$s</string>
     <string name="voice_step_read">leyendo %1$s</string>
@@ -62,7 +62,7 @@
     <string name="voice_the_agent">el agente</string>
     <string name="voice_note_allow_all">permitiendo todo lo que pida %1$s</string>
     <string name="voice_note_ask_again">preguntando otra vez antes de cada acción</string>
-    <string name="voice_note_task_stopped">la última tarea se detuvo; di continúa para retomarla</string>
+    <string name="voice_note_task_stopped">la última tarea se detuvo; di «continúa» para retomarla</string>
     <string name="voice_note_cant_continue">no se pudo continuar la última conversación; esta es nueva</string>
     <string name="voice_cant_start">no se pudo iniciar %1$s: %2$s</string>
     <string name="voice_restarted">%1$s se detuvo y se reinició; pregunta de nuevo</string>
@@ -131,10 +131,12 @@
     <string name="voice_screen">pantalla</string>
     <string name="voice_screen_on">el agente puede ver y usar la pantalla</string>
     <string name="voice_screen_off">el agente no ve la pantalla</string>
-    <string name="voice_screen_why">android solo deja que un agente vea la pantalla con un servicio de accesibilidad. activa el de omalauncher en la lista que se abre: el agente lee la pantalla y toca y escribe solo en las apps que permitas. el mismo servicio bloquea la pantalla al tocar dos veces</string>
+    <string name="voice_screen_why">android solo deja que un agente vea la pantalla con un servicio de accesibilidad. activa el de omalauncher en la lista que se abre: así el agente puede leer la pantalla, pero solo toca y escribe en las apps que permitas. el mismo servicio bloquea la pantalla al tocar dos veces</string>
     <string name="voice_message_waits">tu mensaje le llegará a %1$s cuando esto termine</string>
     <string name="voice_assistant">asistente del teléfono</string>
-    <string name="voice_assistant_on">mantén pulsado el botón de encendido o desliza desde una esquina inferior para hablar sobre cualquier app</string>
-    <string name="voice_assistant_off">elige %1$s como app de asistente digital. luego mantén pulsado el botón de encendido o desliza desde una esquina inferior para hablar sobre cualquier app</string>
-    <string name="voice_assistant_texts">android también da a su asistente acceso a tus sms e historial de llamadas. los widgets no pueden usarlos hasta que lo permitas</string>
+    <string name="voice_assistant_on">mantén pulsado el botón de encendido o desliza desde una esquina inferior para hablar desde cualquier app</string>
+    <string name="voice_assistant_off">elige %1$s como app de asistente digital. luego mantén pulsado el botón de encendido o desliza desde una esquina inferior para hablar desde cualquier app</string>
+    <string name="voice_assistant_texts">android también da a su asistente acceso a tus SMS y a tu historial de llamadas. aun así, los widgets no pueden usarlos hasta que lo permitas</string>
+    <string name="voice_no_tts">este teléfono no tiene texto a voz: las respuestas no se leen en voz alta</string>
+    <string name="voice_cant_read_aloud">no se pudo leer la respuesta en voz alta; ¿hay una voz instalada para su idioma?</string>
 </resources>

@@ -3,6 +3,7 @@ package dev.omalauncher
 import android.annotation.SuppressLint
 import android.app.ActivityManager
 import android.app.role.RoleManager
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.Context
 import android.os.Bundle
@@ -35,7 +36,7 @@ import dev.omalauncher.ui.keyPressed
 import dev.omalauncher.ui.keysFocused
 import dev.omalauncher.ui.keysStartAgain
 import dev.omalauncher.ui.movesFocus
-import dev.omalauncher.ui.home.panelOf
+import dev.omalauncher.ui.home.gestureAction
 import dev.omalauncher.theme.LauncherStyle
 import dev.omalauncher.ui.SystemBarsEffect
 import dev.omalauncher.ui.applySystemBars
@@ -92,7 +93,11 @@ class MainActivity : ComponentActivity() {
         if (prefs.getBoolean("home_role_asked", false)) return
         prefs.edit { putBoolean("home_role_asked", true) }
         @Suppress("DEPRECATION")
-        startActivityForResult(roles.createRequestRoleIntent(RoleManager.ROLE_HOME), 1)
+        try {
+            startActivityForResult(roles.createRequestRoleIntent(RoleManager.ROLE_HOME), 1)
+        } catch (e: ActivityNotFoundException) {
+            Log.w("home", "this phone can't ask for the home app", e)
+        }
     }
 
     /** Debug builds: `--es exec foot`, or `--es theme kanagawa` (scripts/collage-captures.sh). */
@@ -113,7 +118,7 @@ class MainActivity : ComponentActivity() {
         if (intent.action != Intent.ACTION_VIEW) return
         val data = intent.data
         val link =
-            intent.getStringExtra("widget")
+            runCatching { intent.getStringExtra("widget") }.getOrNull()
                 ?: data?.takeIf { it.host == Share.HOST && it.path.orEmpty().startsWith(Share.PATH) }?.toString()
                 ?: return
         state.shared = link
@@ -225,7 +230,7 @@ class MainActivity : ComponentActivity() {
                 if (state.pulled != null) {
                     state.closePull()
                 } else {
-                    state.openPull(runtime.panelOf(runtime.gestures.swipeDown) ?: return false)
+                    (runtime.gestureAction(runtime.gestures.swipeDown, state) ?: return false)()
                 }
             KeyEvent.KEYCODE_A -> state.promptRequest = PromptRequest.Type
             in KeyEvent.KEYCODE_1..KeyEvent.KEYCODE_9 -> state.requestedPage = keyCode - KeyEvent.KEYCODE_0

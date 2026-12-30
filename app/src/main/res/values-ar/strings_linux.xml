@@ -23,9 +23,9 @@
     <!-- %1$s: a coding agent's name. -->
     <string name="linux_step_agent">تثبيت ⁨%1$s⁩</string>
     <!-- Download progress in megabytes: %1$d done of %2$d. -->
-    <string name="linux_step_downloaded">%1$d من %2$d MB</string>
+    <string name="linux_step_downloaded">%1$d من ⁨%2$d MB⁩</string>
     <!-- Download progress in megabytes when the total isn't known. -->
-    <string name="linux_step_downloaded_unknown">%1$d MB</string>
+    <string name="linux_step_downloaded_unknown">⁨%1$d MB⁩</string>
     <!-- Unpacking the system has just begun. -->
     <string name="linux_step_extract_start">البدء</string>
     <!-- Unpacking progress: how many files are unpacked so far. -->
@@ -85,7 +85,7 @@
     <string name="linux_agent_cursor">وكيل للطرفية من Cursor</string>
     <string name="linux_agent_antigravity">وكيل البرمجة Gemini من Google</string>
     <string name="linux_agent_pi">وكيل برمجة بسيط قابل للتوسيع</string>
-    <string name="linux_agent_hermes">وكيل من Nous Research، نحو 2.5 GB</string>
+    <string name="linux_agent_hermes">وكيل من Nous Research، نحو ⁨2.5 GB⁩</string>
     <string name="linux_agent_omp">وكيل Pi مع أدوات مساعدة وإضافات مدمجة</string>
     <string name="linux_agent_ori">وكيل البرمجة من OpenRouter</string>
     <string name="linux_agent_muse">وكيل البرمجة من Meta</string>
@@ -104,17 +104,17 @@
     <!-- A section heading, shown in capitals. -->
     <string name="linux_welcome_linux">linux</string>
     <string name="linux_welcome_choice">إعداد Arch Linux أيضا</string>
-    <string name="linux_welcome_choice_detail">تطبيقات الطرفية، الوكلاء، pacman · تنزيل نحو 1 GB، ومساحة 3 GB</string>
+    <string name="linux_welcome_choice_detail">تطبيقات الطرفية، الوكلاء، pacman · تنزيل نحو ⁨1 GB⁩، ومساحة ⁨3 GB⁩</string>
     <string name="linux_welcome_start">بدء</string>
     <string name="linux_welcome_start_linux">بدء وإعداد linux</string>
-    <string name="linux_welcome_start_hint">تُنزَّل خلفية السمة الآن، وباقي سمات Omarchy (نحو 70 MB) في الخلفية.</string>
-    <string name="linux_welcome_start_linux_hint">ينزّل Linux نحو 1 GB، فالأفضل استخدام Wi-Fi، ويشغل 3 GB من المساحة. يُثبَّت في الخلفية خلال 10 إلى 20 دقيقة، والشاشة الرئيسية جاهزة فورا.</string>
+    <string name="linux_welcome_start_hint">تُنزَّل خلفية السمة الآن، وباقي سمات Omarchy (نحو ⁨70 MB⁩) في الخلفية.</string>
+    <string name="linux_welcome_start_linux_hint">ينزّل Linux نحو ⁨1 GB⁩، فالأفضل استخدام Wi-Fi، ويشغل ⁨3 GB⁩ من المساحة. يُثبَّت في الخلفية خلال 10 إلى 20 دقيقة، والشاشة الرئيسية جاهزة فورا.</string>
     <!-- %1$s: the theme's name, lowercased. -->
     <string name="linux_welcome_getting">جارٍ تنزيل ⁨%1$s⁩</string>
     <string name="linux_welcome_theme_failed">تعذر تنزيل السمة</string>
     <string name="linux_welcome_wallpaper">تنزيل خلفيتها</string>
     <string name="linux_welcome_skip">المتابعة بلا خلفيات</string>
-    <string name="linux_welcome_skip_hint">ألوان السمة تُطبَّق في كل الأحوال. يعيد المشغّل المحاولة لاحقا، أو نزّلها من الإعدادات › المظهر.</string>
+    <string name="linux_welcome_skip_hint">ألوان السمة تُطبَّق في كل الأحوال. يعيد المشغّل المحاولة لاحقا، أو نزّل الخلفيات من الإعدادات › المظهر.</string>
 
     <!-- A section heading, shown in capitals. -->
     <string name="linux_agents_label">وكلاء البرمجة</string>
@@ -139,7 +139,7 @@
     <string name="linux_title">linux</string>
     <string name="linux_removing">جارٍ حذف linux…</string>
     <string name="linux_offer_title">اختياري: arch linux</string>
-    <string name="linux_offer_body">تطبيقات Linux وأدوات الطرفية ووكلاء البرمجة و pacman والملفات. نحو 1 GB للتنزيل و 3 GB من المساحة؛ يُثبَّت في الخلفية.</string>
+    <string name="linux_offer_body">تطبيقات Linux وأدوات الطرفية ووكلاء البرمجة و pacman والملفات. نحو ⁨1 GB⁩ للتنزيل و ⁨3 GB⁩ من المساحة؛ يُثبَّت في الخلفية.</string>
     <string name="linux_install">تثبيت linux</string>
     <plurals name="linux_install_with_agents">
         <item quantity="zero">تثبيت linux بلا وكلاء</item>
@@ -259,7 +259,7 @@
     <string name="link_confirm">اتصال</string>
     <string name="link_done">تم الاتصال. يجد ⁨%1$s⁩ هذا الجهاز خلال ثوان ما دام الاثنان على الشبكة نفسها.</string>
     <string name="link_close">إغلاق</string>
-    <string name="link_unreadable">تعذرت قراءة هذا الرمز. اعرض رمزا جديدا: في omarchy انقر omalauncher في الشريط، ثم devices، ثم connect a device.</string>
+    <string name="link_unreadable">تعذرت قراءة هذا الرمز. اعرض رمزا جديدا: في omarchy انقر على omalauncher في الشريط، ثم devices، ثم connect a device.</string>
     <string name="link_needs_linux">توصيل جهاز يحتاج إلى linux: ثبّته من الإعدادات ثم امسح الرمز مجددا.</string>
     <string name="link_computers_title">الأجهزة المتصلة</string>
     <string name="link_computers_none">لا أجهزة · وصّل جهازا من omarchy</string>
@@ -268,7 +268,7 @@
     <string name="link_unlink">قطع الاتصال</string>
     <string name="link_computers_about">أبقِ الأدوات وقيمها والسمة والخلفية متطابقة على أجهزتك. الجهاز المتصل يستطيع تغيير أدوات هذا الجهاز وسمته وخلفيته ما دام linux يعمل. ولا شيء غير ذلك.</string>
     <string name="link_computers_how">توصيل جهاز</string>
-    <string name="link_computers_how_body">هاتف آخر: اعرض رمزا هنا وامسحه بكاميرا ذلك الهاتف. omarchy: انقر omalauncher في الشريط، ثم devices، ثم connect a device، وامسح ذلك الرمز بكاميرا هذا الجهاز. الاثنان على الشبكة نفسها.</string>
+    <string name="link_computers_how_body">هاتف آخر: اعرض رمزا هنا وامسحه بكاميرا ذلك الهاتف. omarchy: انقر على omalauncher في الشريط، ثم devices، ثم connect a device، وامسح ذلك الرمز بكاميرا هذا الجهاز. الاثنان على الشبكة نفسها.</string>
     <plurals name="link_computers_count">
         <item quantity="zero">لا أجهزة متصلة</item>
         <item quantity="one">جهاز واحد متصل</item>
@@ -332,4 +332,5 @@
     <string name="settings_hours_ago">منذ %1$d س</string>
     <string name="settings_days_ago">منذ %1$d ي</string>
     <string name="licenses_use_speech">يشغّل نماذج الكلام</string>
+    <string name="linux_error_not_verified">تعذر التأكد من أن التنزيل صادر عن ⁨Arch Linux ARM⁩، لذلك لم يُفك ضغطه</string>
 </resources>

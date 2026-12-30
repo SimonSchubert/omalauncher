@@ -4,13 +4,13 @@
     <string name="files_cant_hand_over">nem adható át más alkalmazásnak: %1$s</string>
     <string name="files_no_app">nincs alkalmazás, amely megnyitná: %1$s</string>
     <string name="files_leads_to_nothing">nem vezet sehová</string>
-    <string name="files_cant_open">nem nyitható meg: %1$s: %2$s</string>
+    <string name="files_cant_open">nem nyitható meg: %1$s (%2$s)</string>
     <string name="files_selected">%1$d kijelölve</string>
     <string name="files_filter_hint">szűrés ebben a mappában</string>
     <string name="files_home">saját mappa</string>
     <string name="files_place_config">konfiguráció</string>
     <string name="files_place_downloads">letöltések</string>
-    <string name="files_place_phone_folders">a telefon mappái</string>
+    <string name="files_place_phone_folders">telefonos mappák</string>
     <string name="files_add_phone_folder">telefonos mappa hozzáadása</string>
     <string name="files_no_phone_folders">még nincsenek telefonos mappák: a menüből adhatsz hozzá</string>
     <string name="files_place_system">rendszer</string>
@@ -46,8 +46,8 @@
     <string name="files_move_here">áthelyezés ide</string>
     <string name="files_paste_here">beillesztés ide</string>
     <string name="editor_title">Szerkesztő</string>
-    <string name="editor_cant_read">nem olvasható: %1$s: %2$s</string>
-    <string name="editor_cant_save">nem menthető: %1$s: %2$s</string>
+    <string name="editor_cant_read">nem olvasható: %1$s (%2$s)</string>
+    <string name="editor_cant_save">nem menthető: %1$s (%2$s)</string>
     <string name="editor_not_found">nem található</string>
     <string name="editor_find_hint">keresés a fájlban</string>
     <string name="editor_title_unsaved">%1$s *</string>
@@ -57,7 +57,7 @@
     <string name="editor_find">keresés</string>
     <string name="editor_no_wrap">sortörés kikapcsolása</string>
     <string name="editor_wrap">sortörés bekapcsolása</string>
-    <string name="editor_show_in_files">megjelenítés a fájlok között</string>
+    <string name="editor_show_in_files">megjelenítés a Fájlokban</string>
     <string name="editor_open_in_micro">megnyitás a micróban</string>
     <string name="editor_save_confirm">mented ezt: %1$s?</string>
     <string name="editor_save_confirm_message">Vannak még nem mentett módosításaid.</string>
@@ -76,7 +76,7 @@
     <string name="editor_new_file_hint">egy útvonal a Linuxban</string>
     <string name="prompt_listening">figyelek…</string>
     <string name="prompt_hint_apps">alkalmazás megnyitása…</string>
-    <string name="prompt_hint_ask">nyiss meg egy appot, vagy kérdezz: %1$s…</string>
+    <string name="prompt_hint_ask">app megnyitása vagy %1$s kérdezése…</string>
     <string name="prompt_enter_ask">⏎ kérdezés</string>
     <string name="prompt_agent">ügynök</string>
     <string name="prompt_manage_agents">"  ügynökök kezelése…"</string>
@@ -84,4 +84,14 @@
     <string name="editor_changed_message">Valami más módosította a fájlt, miután megnyitottad. Felülíráskor azok a módosítások vesznek el, újratöltéskor a tieid.</string>
     <string name="editor_overwrite">felülírás</string>
     <string name="editor_reload">újratöltés</string>
+    <string name="files_exists">már létezik: %1$s</string>
+    <string name="files_invalid_name">érvénytelen név</string>
+    <string name="files_into_itself">egy mappa nem tehető saját magába</string>
+    <string name="files_phone_folder_itself">maga a telefonos mappa a beállításokban (engedélyek) adható hozzá és távolítható el</string>
+    <string name="files_phone_folder_needed">adj hozzá telefonos mappákat a beállításokban (engedélyek); a fájlok azokba kerülnek</string>
+    <string name="files_cant_create">nem hozható létre: %1$s</string>
+    <string name="files_cant_delete">nem törölhető: %1$s</string>
+    <string name="files_outside_linux">a Linuxon kívülre vezet</string>
+    <string name="files_gone">már nincs ott: %1$s</string>
+    <string name="files_not_copyable">nem fájl és nem mappa: %1$s</string>
 </resources>

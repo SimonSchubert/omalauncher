@@ -5,8 +5,8 @@
     <string name="prompt_speech_no_recognizer">v tomto telefóne nie je rozpoznávanie reči</string>
     <string name="prompt_speech_refused">rozpoznávanie reči v telefóne nesmú používať iné aplikácie</string>
     <string name="prompt_speech_failed">rozpoznávanie reči zlyhalo (%1$d)</string>
-    <string name="prompt_speech_language">reč nie je v tomto jazyku dostupná</string>
-    <string name="prompt_speech_not_downloaded">reč pre tento jazyk nie je v telefóne stiahnutá</string>
+    <string name="prompt_speech_language">rozpoznávanie reči nie je v tomto jazyku dostupné</string>
+    <string name="prompt_speech_not_downloaded">rozpoznávanie reči pre tento jazyk nie je v telefóne stiahnuté</string>
     <string name="prompt_speech_mic_permission">je potrebné povolenie na mikrofón</string>
     <string name="prompt_speech_network">rozpoznávanie reči vyžaduje pripojenie k sieti</string>
     <string name="home_retry">skúsiť znova</string>
@@ -27,7 +27,7 @@
     <string name="style_off">vypnuté</string>
     <string name="gestures_lock_allow">zapnúť</string>
     <string name="gestures_lock_settings">nastavenia</string>
-    <string name="gestures_lock_restricted">ak android hlási obmedzené nastavenie: informácie o aplikácii › ⋮ › povoliť obmedzené nastavenia, potom ju zapnite</string>
+    <string name="gestures_lock_restricted">ak android hlási obmedzené nastavenie: informácie o aplikácii › ⋮ › povoliť obmedzené nastavenia, potom službu zapnite</string>
     <string name="agents_still_running">%1$s stále beží: zavrite ho a odstráňte znova</string>
     <string name="agents_install">nainštalovať</string>
     <string name="activity_settings">Nastavenia</string>
@@ -36,7 +36,7 @@
     <string name="permissions_folders_sdcard">čo linux uloží do %1$s/Download alebo %1$s/Documents, uvidia aj ostatné aplikácie</string>
     <string name="permissions_folders_add">pridať priečinok</string>
     <string name="permissions_folders_remove">odstrániť</string>
-    <string name="permissions_folders_cant_keep">android nedovolil launcheru ponechať si tento priečinok</string>
+    <string name="permissions_folders_cant_keep">android nedovolil launcheru ponechať si prístup k tomuto priečinku</string>
     <string name="permissions_folders_no_picker">tento telefón nemá výber priečinkov</string>
     <string name="permissions_restricted_settings">klepnite na ⋮ › povoliť obmedzené nastavenia a skúste to znova</string>
     <string name="agents_title">programovací agenti</string>

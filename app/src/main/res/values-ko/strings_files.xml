@@ -73,8 +73,8 @@
     <string name="editor_next_match">다음 결과</string>
     <string name="editor_save">저장</string>
     <string name="editor_find">찾기</string>
-    <string name="editor_no_wrap">줄 바꿈 안 함</string>
-    <string name="editor_wrap">줄 바꿈</string>
+    <string name="editor_no_wrap">자동 줄바꿈 안 함</string>
+    <string name="editor_wrap">자동 줄바꿈</string>
     <string name="editor_show_in_files">파일에서 보기</string>
     <!-- micro is a terminal text editor. -->
     <string name="editor_open_in_micro">micro에서 열기</string>
@@ -112,4 +112,14 @@
     <string name="editor_changed_message">파일을 연 뒤에 다른 프로그램이 이 파일을 변경했습니다. 덮어쓰면 그 변경사항이, 다시 불러오면 내 변경사항이 사라집니다.</string>
     <string name="editor_overwrite">덮어쓰기</string>
     <string name="editor_reload">다시 불러오기</string>
+    <string name="files_exists">이미 있습니다: %1$s</string>
+    <string name="files_invalid_name">잘못된 이름입니다</string>
+    <string name="files_into_itself">폴더를 그 폴더 안에 넣을 수 없습니다</string>
+    <string name="files_phone_folder_itself">휴대전화 폴더 자체는 설정(권한)에서 추가하고 삭제합니다</string>
+    <string name="files_phone_folder_needed">설정(권한)에서 휴대전화 폴더를 추가하세요. 파일은 그 안에 넣습니다</string>
+    <string name="files_cant_create">만들 수 없습니다: %1$s</string>
+    <string name="files_cant_delete">삭제할 수 없습니다: %1$s</string>
+    <string name="files_outside_linux">Linux 밖으로 연결됩니다</string>
+    <string name="files_gone">더 이상 없습니다: %1$s</string>
+    <string name="files_not_copyable">파일도 폴더도 아닙니다: %1$s</string>
 </resources>

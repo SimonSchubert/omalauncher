@@ -36,7 +36,7 @@
     <string name="store_terminal">термінал</string>
     <string name="store_terminal_details">6x4 · оболонка</string>
     <string name="store_agent_details">6x6 · запускає %1$s</string>
-    <string name="store_on_home">✓ на екрані</string>
+    <string name="store_on_home">✓ на головному</string>
     <string name="store_tap_to_add">додати на стор. %1$d</string>
 
     <string name="store_reviewed">перевірені %1$s з github.com/%2$s</string>
@@ -61,7 +61,7 @@
 
     <string name="store_needs_newer_detail">потрібен новіший лаунчер (owl %1$d); оновіть лаунчер, щоб встановити</string>
     <string name="store_ai_rating">оцінка ШІ</string>
-    <string name="store_ai_rating_how">Це не відгуки людей. Кожна модель ШІ нижче багато разів бачила це поруч з іншими з магазину і щоразу обирала, що виглядає охайніше і чим вона радше користувалася б далі. Ці вибори ранжують увесь магазин, а зірки — середнє їхніх оцінок.</string>
+    <string name="store_ai_rating_how">Це не відгуки людей. Кожній моделі ШІ зі списку нижче багато разів показували це поруч з іншими варіантами з магазину й щоразу питали, що виглядає охайніше і чим хотілося б користуватися далі. За цими відповідями складено рейтинг усього магазину, а зірки — середня оцінка моделей.</string>
     <string name="store_ai_rating_close">закрити</string>
     <string name="store_ai_rating_by">рейтинг від</string>
     <string name="store_rating_claude">Claude</string>
@@ -87,7 +87,7 @@
     <string name="store_remove_confirm">прибрати %1$s?</string>
     <string name="store_remove_file">Файл переміститься в .removed/ у папці віджетів.</string>
     <string name="store_remove_files">Файли перемістяться в .removed/ у папці віджетів.</string>
-    <string name="store_changed_since_approval">команди або пакети змінилися після версії, яку ви схвалили</string>
+    <string name="store_changed_since_approval">команди або пакети змінилися порівняно з версією, яку ви схвалили</string>
 
     <string name="store_added_widget">✓ на головному екрані</string>
     <string name="store_added_face">✓ ліворуч від першої сторінки</string>
@@ -95,8 +95,8 @@
     <string name="store_added_panel">✓ у налаштуваннях жестів</string>
     <string name="store_added_keybar">✓ у папці віджетів</string>
 
-    <string name="store_needs_linux_app">потрібен Linux: він запускає команди в Arch, тож з\'явиться в списку додатків, щойно ви встановите Linux у налаштуваннях</string>
-    <string name="store_needs_linux_widget">потрібен Linux: він запускає команди в Arch, тож чекатиме заглушкою, доки ви не встановите Linux у налаштуваннях</string>
+    <string name="store_needs_linux_app">потрібен Linux: додаток запускає команди в Arch, тож з\'явиться в списку додатків, щойно ви встановите Linux у налаштуваннях</string>
+    <string name="store_needs_linux_widget">потрібен Linux: віджет запускає команди в Arch, тож на його місці буде заглушка, доки ви не встановите Linux у налаштуваннях</string>
 
     <string name="store_installs_packages">встановлює пакети: %1$s</string>
     <string name="store_packages_none">жодних</string>
@@ -107,7 +107,7 @@
     <string name="store_updating">оновлення…</string>
     <string name="store_adding_pages">додавання сторінок…</string>
     <string name="store_load_failed">не вдалося завантажити магазин: %1$s</string>
-    <string name="store_download_mismatch">завантажене не збігається з перевіреною версією; спробуйте пізніше</string>
+    <string name="store_download_mismatch">завантажений файл не збігається з перевіреною версією; спробуйте пізніше</string>
     <string name="store_install_failed">не вдалося встановити: %1$s</string>
 
     <string name="store_shared_title">вам надіслали: %1$s</string>
@@ -130,7 +130,7 @@
     <string name="store_share_title">поділитися: %1$s</string>
     <string name="store_check_secrets">перевірити на секрети з агентом</string>
     <string name="store_share_unreadable">не вдається прочитати %1$s</string>
-    <string name="store_share_too_big">%1$s більший за %2$d КБ — більше, ніж приймає лаунчер</string>
+    <string name="store_share_too_big">%1$s: понад %2$d КБ, а це більше, ніж приймає лаунчер</string>
     <string name="store_uploading">вивантаження…</string>
     <string name="store_share_get_code">отримати QR-код</string>
     <string name="store_something_wrong">щось пішло не так</string>
@@ -143,16 +143,16 @@
     <string name="store_share_send_link">Або надішліть посилання: воно постійне, у ньому весь файл.</string>
     <string name="store_share_too_big_link">Завеликий для посилання: поділитися ним можна QR-кодом.</string>
     <plurals name="store_share_pasted_permanent">
-        <item quantity="one">Веде на %1$s, зникне через %2$d день. Посилання нижче постійне.</item>
-        <item quantity="few">Веде на %1$s, зникне через %2$d дні. Посилання нижче постійне.</item>
-        <item quantity="many">Веде на %1$s, зникне через %2$d днів. Посилання нижче постійне.</item>
-        <item quantity="other">Веде на %1$s, зникне через %2$d дня. Посилання нижче постійне.</item>
+        <item quantity="one">Веде на %1$s і зникне через %2$d день. Посилання нижче постійне.</item>
+        <item quantity="few">Веде на %1$s і зникне через %2$d дні. Посилання нижче постійне.</item>
+        <item quantity="many">Веде на %1$s і зникне через %2$d днів. Посилання нижче постійне.</item>
+        <item quantity="other">Веде на %1$s і зникне через %2$d дня. Посилання нижче постійне.</item>
     </plurals>
     <plurals name="store_share_pasted">
-        <item quantity="one">Веде на %1$s, зникне через %2$d день.</item>
-        <item quantity="few">Веде на %1$s, зникне через %2$d дні.</item>
-        <item quantity="many">Веде на %1$s, зникне через %2$d днів.</item>
-        <item quantity="other">Веде на %1$s, зникне через %2$d дня.</item>
+        <item quantity="one">Веде на %1$s і зникне через %2$d день.</item>
+        <item quantity="few">Веде на %1$s і зникне через %2$d дні.</item>
+        <item quantity="many">Веде на %1$s і зникне через %2$d днів.</item>
+        <item quantity="other">Веде на %1$s і зникне через %2$d дня.</item>
     </plurals>
     <string name="store_share_permanent">Постійний: увесь файл у зображенні.</string>
     <string name="store_share_code">поділитися QR-кодом</string>
@@ -192,16 +192,16 @@
     <string name="store_theme_light">світла</string>
     <string name="store_theme_dark">темна</string>
     <plurals name="store_theme_wallpapers">
-        <item quantity="one">%d шпалера</item>
-        <item quantity="few">%d шпалери</item>
-        <item quantity="many">%d шпалер</item>
-        <item quantity="other">%d шпалери</item>
+        <item quantity="one">шпалери: %d</item>
+        <item quantity="few">шпалери: %d</item>
+        <item quantity="many">шпалери: %d</item>
+        <item quantity="other">шпалери: %d</item>
     </plurals>
     <string name="store_theme_use">вибрати</string>
     <string name="store_theme_github">GitHub</string>
-    <string name="store_theme_install_message">З %1$s. Linux отримує її кольори й шпалери, але не скрипти чи налаштування терміналу.</string>
-    <string name="store_theme_install_message_replaces">З %1$s. Linux отримує її кольори й шпалери, але не скрипти чи налаштування терміналу.\n\nВона замінить вашу %2$s.</string>
-    <string name="store_theme_install_message_over">З %1$s. Linux отримує її кольори й шпалери, але не скрипти чи налаштування терміналу.\n\nВона ляже поверх %2$s з Omarchy; якщо її видалити, та повернеться.</string>
+    <string name="store_theme_install_message">З %1$s. Linux отримує її кольори й шпалери, але не скрипти чи налаштування термінала.</string>
+    <string name="store_theme_install_message_replaces">З %1$s. Linux отримує її кольори й шпалери, але не скрипти чи налаштування термінала.\n\nВона замінить вашу тему %2$s.</string>
+    <string name="store_theme_install_message_over">З %1$s. Linux отримує її кольори й шпалери, але не скрипти чи налаштування термінала.\n\nВона замінить тему Omarchy %2$s; якщо видалити нову, тема Omarchy повернеться.</string>
     <string name="store_theme_installing">встановлення %1$s… %2$d МБ</string>
     <string name="store_theme_catalog_failed">не вдалося завантажити themes.omarchy.org: %1$s</string>
     <string name="store_theme_page_changed">сторінка змінилася, і її не вдається прочитати</string>
@@ -213,11 +213,11 @@
     <string name="store_panel_gesture_title">відкривати %1$s жестом</string>
     <string name="store_panel_instead">замість: %1$s</string>
     <string name="store_panel_not_now">не зараз</string>
-    <string name="store_panel_on">✓ відкривається: %1$s</string>
+    <string name="store_panel_on">✓ жест: %1$s</string>
     <string name="store_panel_pick">вибрати жест</string>
     <string name="store_kind_wallpapers">анімовані шпалери</string>
     <string name="store_kind_wallpaper">анімовані шпалери</string>
-    <string name="store_pick_wallpaper">виберіть анімовані шпалери, щоб побачити, що вони зчитують</string>
+    <string name="store_pick_wallpaper">виберіть анімовані шпалери, щоб побачити, які дані вони використовують</string>
     <string name="store_wallpapers_title">магазин шпалер</string>
     <string name="store_chip_wallpapers">шпалери</string>
     <string name="store_wallpaper_place_title">де показувати %1$s</string>
@@ -228,7 +228,16 @@
     <string name="store_goes_with">поєднується з</string>
     <string name="store_install_both">встановити обидва</string>
     <string name="store_install_all">встановити все (%1$d)</string>
-    <string name="store_panel_will_open">відкривається: %1$s</string>
+    <string name="store_panel_will_open">жест: %1$s</string>
     <string name="store_wallpaper_needs_android_13">тут може бути видно лише один колір: шпалерам, які малює шейдер, потрібен Android 13</string>
     <string name="store_chip_themes">теми</string>
+    <string name="store_shared_not_link">це не посилання на віджет</string>
+    <string name="store_shared_damaged">посилання пошкоджене</string>
+    <string name="store_shared_cut_short">посилання обрізане</string>
+    <string name="store_shared_too_big">віджет більший за %1$d КБ</string>
+    <string name="store_shared_not_text">віджет не є текстом</string>
+    <string name="store_share_host_status">відповідь від %1$s: %2$d</string>
+    <string name="store_share_host_unexpected">від %1$s надійшло щось неочікуване</string>
+    <string name="store_share_host_unreachable">не вдається зв\'язатися з %1$s</string>
+    <string name="store_share_host_gone">термін минув або віджет видалено з %1$s</string>
 </resources>

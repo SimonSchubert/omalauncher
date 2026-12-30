@@ -76,7 +76,7 @@ internal class WidgetSockets(
                         throw IOException("the server closed it with ${closed.code}" + closed.reason.ifEmpty { null }?.let { ": $it" }.orEmpty())
                     }
                     cont.resume(Unit)
-                } catch (e: Exception) {
+                } catch (e: Throwable) {
                     cont.resumeWithException(e as? IOException ?: IOException(e.message ?: e.toString(), e))
                 }
             }

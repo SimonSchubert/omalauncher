@@ -23,7 +23,7 @@
     </plurals>
 
     <string name="linux_log_retrying">%1$s；正在重试（第 %2$d 次，共 %3$d 次）</string>
-    <string name="linux_log_step_failed">%1$s 失败：%2$s；可在设置中重试</string>
+    <string name="linux_log_step_failed">“%1$s”失败：%2$s；可在设置中重试</string>
     <string name="linux_log_agent_failed">%1$s 没有装上；请在 设置 › 编程智能体 中重试</string>
 
     <string name="linux_error_no_space">空间不足：Linux 需要 %1$s 可用空间，手机只有 %2$s；清理一些空间后再试</string>
@@ -32,7 +32,7 @@
     <string name="linux_error_cut_short">下载中断了；重试即可继续</string>
     <string name="linux_error_move_download">无法把下载的文件移到目标位置</string>
     <string name="linux_error_cant_run">Linux 无法在这里运行命令（退出码 %1$d）</string>
-    <string name="linux_error_kernel">这台手机的内核不允许 Linux 程序启动其他程序，所以安装无法继续。使用 4.14 内核的第三方 ROM 需要维护者加入内核提交 05b289263772；参见 github issue #105</string>
+    <string name="linux_error_kernel">这部手机的内核不允许 Linux 程序启动其他程序，所以安装无法继续。使用 4.14 内核的第三方 ROM 需要维护者加入内核提交 05b289263772；参见 github issue #105</string>
     <string name="linux_error_command">`%1$s` 失败（退出码 %2$d）</string>
 
     <string name="linux_job_installing">正在安装</string>
@@ -68,7 +68,7 @@
     <string name="linux_agent_commandcode">来自 commandcode.ai 的编程智能体</string>
 
     <string name="linux_welcome_title">把 omarchy 放上主屏幕</string>
-    <string name="linux_welcome_body">Omarchy 的主题和壁纸、你的 Android 应用，以及主屏幕小组件。Arch Linux 再带来终端应用和编程智能体，现在装或以后在设置里装都行。</string>
+    <string name="linux_welcome_body">Omarchy 的主题和壁纸、你的 Android 应用，以及主屏幕小组件。装上 Arch Linux 还能用终端应用和编程智能体，现在装或以后在设置里装都行。</string>
     <string name="linux_welcome_linux">linux</string>
     <string name="linux_welcome_choice">同时安装 Arch Linux</string>
     <string name="linux_welcome_choice_detail">终端应用、智能体、pacman · 下载约 1 GB，占用 3 GB</string>
@@ -99,7 +99,7 @@
     <string name="linux_title">linux</string>
     <string name="linux_removing">正在移除 linux…</string>
     <string name="linux_offer_title">arch linux（可选）</string>
-    <string name="linux_offer_body">Linux 应用、终端小组件、编程智能体、pacman 和文件。下载约 1 GB，占用 3 GB 空间；在后台安装。</string>
+    <string name="linux_offer_body">Linux 应用、终端小组件、编程智能体、pacman 和“文件”应用。下载约 1 GB，占用 3 GB 空间；在后台安装。</string>
     <string name="linux_install">安装 linux</string>
     <plurals name="linux_install_with_agents">
         <item quantity="other">安装 linux 和 %d 个智能体</item>
@@ -219,14 +219,14 @@
     <string name="link_code_scan">用另一台设备的相机扫描；那台设备会询问你。只有它显示以下配对码时才连接：</string>
     <string name="link_code_waiting">正在等待设备…</string>
     <string name="link_code_done">已连接 %1$s。</string>
-    <string name="link_code_failed">没有设备连接。请重试：两者都需要 linux 并在同一网络。</string>
+    <string name="link_code_failed">没有设备连接。请重试：两台设备都需要 linux，并处于同一网络。</string>
     <string name="link_device_asking">正在询问同步内容…</string>
     <string name="link_pause">暂停</string>
     <string name="link_resume">恢复</string>
-    <string name="link_paused">已暂停。恢复之前，任何设备都无法访问此设备，它也不跟随任何设备。</string>
-    <string name="link_activity">活动</string>
+    <string name="link_paused">已暂停。恢复之前，其他设备无法访问此设备，此设备也不会从其他设备同步。</string>
+    <string name="link_activity">活动记录</string>
     <string name="link_activity_none">暂无</string>
-    <string name="linux_app_removes_package">会移除软件包 %1$s 以及只有它需要的内容。</string>
+    <string name="linux_app_removes_package">会移除软件包 %1$s 以及只有它用到的依赖。</string>
     <string name="linux_app_deletes_file">会删除 %1$s。</string>
     <string name="linux_app_uninstall_failed">无法卸载 %1$s</string>
     <string name="licenses_use_digital_eye">动态壁纸，作者 daniil43ru</string>
@@ -252,4 +252,5 @@
     <string name="settings_hours_ago">%1$d 小时前</string>
     <string name="settings_days_ago">%1$d 天前</string>
     <string name="licenses_use_speech">运行语音模型</string>
+    <string name="linux_error_not_verified">无法确认下载的文件来自 Arch Linux ARM，因此没有解压</string>
 </resources>

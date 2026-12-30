@@ -39,6 +39,9 @@ object Versioned {
         } catch (e: Exception) {
             Log.w("versioned", "unreadable document", e)
             null
+        } catch (e: StackOverflowError) {
+            Log.w("versioned", "document nested too deeply", e)
+            null
         }
     }
 

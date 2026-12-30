@@ -218,4 +218,14 @@
     <string name="style_icons_pixel">pixel</string>
     <!-- Below the animated wallpapers: opens the store, which has more of them. -->
     <string name="style_wallpaper_store">more in the store</string>
+    <!-- Android\'s quick settings, a gesture choice -->
+    <string name="gestures_quick_settings">quick settings</string>
+    <!-- A swipe down that starts on the left half of the screen -->
+    <string name="gestures_swipe_down_left">swipe down, left half</string>
+    <!-- A swipe down that starts on the right half of the screen -->
+    <string name="gestures_swipe_down_right">swipe down, right half</string>
+    <!-- The left or right half does what the swipe down setting above says -->
+    <string name="gestures_same">same as swipe down</string>
+    <!-- The last gesture choice: opens a list to pick an app from -->
+    <string name="gestures_app">an app…</string>
 </resources>

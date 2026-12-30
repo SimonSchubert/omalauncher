@@ -189,7 +189,7 @@
     <string name="licenses_use_ghostty_part">osa omaterminalin moottoria</string>
 
     <string name="link_title">yhdistä laite</string>
-    <string name="link_ask">%1$s haluaa yhdistää tähän laitteeseen</string>
+    <string name="link_ask">%1$s haluaa muodostaa yhteyden tähän laitteeseen</string>
     <string name="link_what">yhdistettynä se voi luetella, lisätä, muuttaa ja poistaa widgetejäsi sekä pitää ne, niiden arvot, teeman ja taustan samoina verkon kautta, kun linux on käynnissä. ei mitään muuta tällä laitteella.</string>
     <string name="link_compare">yhdistä vain, jos laitteessa %1$s näkyy tämä koodi:</string>
     <string name="link_confirm">yhdistä</string>
@@ -223,7 +223,7 @@
     <string name="link_code_scan">skannaa se toisen laitteen kameralla; se kysyy vahvistusta. yhdistä vain, jos siinä näkyy:</string>
     <string name="link_code_waiting">odotetaan laitetta…</string>
     <string name="link_code_done">yhdistetty: %1$s.</string>
-    <string name="link_code_failed">mikään laite ei yhdistänyt. yritä uudelleen: molemmat tarvitsevat linuxin ja saman verkon.</string>
+    <string name="link_code_failed">mikään laite ei saanut yhteyttä. yritä uudelleen: molemmat tarvitsevat linuxin ja saman verkon.</string>
     <string name="link_device_asking">kysytään siltä, mitä synkronoidaan…</string>
     <string name="link_pause">keskeytä</string>
     <string name="link_resume">jatka</string>
@@ -256,4 +256,5 @@
     <string name="settings_hours_ago">%1$d t sitten</string>
     <string name="settings_days_ago">%1$d pv sitten</string>
     <string name="licenses_use_speech">pyörittää puhemalleja</string>
+    <string name="linux_error_not_verified">ei voi varmistaa, että lataus on peräisin Arch Linux ARMilta, joten sitä ei purettu</string>
 </resources>

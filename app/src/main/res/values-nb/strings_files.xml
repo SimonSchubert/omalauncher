@@ -84,4 +84,14 @@
     <string name="editor_changed_message">Noe annet har endret filen etter at du åpnet den. Overskriver du den, forsvinner de endringene. Laster du den inn på nytt, forsvinner dine.</string>
     <string name="editor_overwrite">overskriv</string>
     <string name="editor_reload">last inn på nytt</string>
+    <string name="files_exists">%1$s finnes allerede</string>
+    <string name="files_invalid_name">ugyldig navn</string>
+    <string name="files_into_itself">en mappe kan ikke legges i seg selv</string>
+    <string name="files_phone_folder_itself">selve telefonmappen legges til og fjernes i innstillinger (tillatelser)</string>
+    <string name="files_phone_folder_needed">legg til telefonmapper i innstillinger (tillatelser); filene legges i dem</string>
+    <string name="files_cant_create">kan ikke opprette %1$s</string>
+    <string name="files_cant_delete">kan ikke slette %1$s</string>
+    <string name="files_outside_linux">den fører ut av Linux</string>
+    <string name="files_gone">%1$s er ikke der lenger</string>
+    <string name="files_not_copyable">%1$s er verken en fil eller en mappe</string>
 </resources>

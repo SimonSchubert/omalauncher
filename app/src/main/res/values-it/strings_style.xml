@@ -32,12 +32,12 @@
     <string name="style_cover_upright">verticale</string>
     <string name="style_cover_turned">ruotato</string>
     <string name="style_unfolded">aperto</string>
-    <string name="style_unfolded_own">home propria</string>
+    <string name="style_unfolded_own">home dedicata</string>
     <string name="style_unfolded_pages">pagine</string>
     <string name="style_unfolded_columns">colonne (aperto)</string>
     <string name="style_corners">angoli</string>
-    <string name="style_gaps_in">spazio interno</string>
-    <string name="style_gaps_out">spazio esterno</string>
+    <string name="style_gaps_in">spazio tra widget</string>
+    <string name="style_gaps_out">margini schermo</string>
     <string name="style_border_width">bordo</string>
     <string name="style_opacity">opacità</string>
     <string name="style_frosted_glass">smerigliato</string>
@@ -52,7 +52,7 @@
     <string name="style_preview">anteprima</string>
     <string name="style_preview_app">app</string>
     <string name="style_reset">ripristina</string>
-    <string name="style_differ_step">sono diversi in style.toml; un passo li imposta tutti</string>
+    <string name="style_differ_step">diversi in style.toml; se cambi il valore qui, diventano tutti uguali</string>
     <string name="style_differ">sono diversi</string>
     <string name="style_custom">personalizzato: %1$s, da style.toml</string>
     <string name="style_more_settings">altre impostazioni, come i colori di bordi e barre: %1$s</string>
@@ -175,4 +175,9 @@
     <string name="style_icons_smooth">lisce</string>
     <string name="style_icons_pixel">pixel</string>
     <string name="style_wallpaper_store">altri nello store</string>
+    <string name="gestures_quick_settings">impostazioni rapide</string>
+    <string name="gestures_swipe_down_left">scorri verso il basso, metà sinistra</string>
+    <string name="gestures_swipe_down_right">scorri verso il basso, metà destra</string>
+    <string name="gestures_same">come “scorri verso il basso”</string>
+    <string name="gestures_app">un’app…</string>
 </resources>

@@ -16,20 +16,20 @@ El launcher funciona sin él. Si lo quieres, Omalauncher descarga Arch Linux ARM
 • Omalauncher es el compositor Wayland, así que funcionan apps gráficas como foot
 • Busca e instala paquetes de Arch Linux ARM y del AUR
 • Widgets de terminal que ejecutan comandos en tu pantalla de inicio
-• Files, un administrador de archivos para la carpeta personal de Linux y las carpetas del teléfono que elijas: copia, mueve, renombra, borra, abre y comparte archivos
+• Archivos, un administrador de archivos para la carpeta personal de Linux y las carpetas del teléfono que elijas: copia, mueve, renombra, borra, abre y comparte archivos
 • Tu tema también se aplica a las apps de Linux
 
 AGENTES DE PROGRAMACIÓN
-Con Linux instalado, la barra de abajo en la pantalla de inicio envía tu pedido a un agente de programación como Claude Code, Codex, Copilot, Grok u opencode, que se abre en una terminal. Un agente también puede hacerte un widget.
+Con Linux instalado, la barra de abajo en la pantalla de inicio envía lo que escribas a un agente de programación como Claude Code, Codex, Copilot, Grok u opencode, que se abre en una terminal. Un agente también puede hacerte un widget.
 
 VOZ
-Toca el botón de voz y habla con tu agente de programación. Te responde en voz alta, muestra lo que está haciendo y te pregunta antes de ejecutar un comando o cambiar un archivo. ¿Prefieres escribir? Cambia a escribir y lee las respuestas. La voz la reconoce Android o, si lo descargas, un modelo en tu teléfono, así que solo el texto llega a Linux.
+Toca el botón de voz y habla con tu agente de programación. Te responde en voz alta, muestra lo que está haciendo y te pregunta antes de ejecutar un comando o cambiar un archivo. ¿Prefieres escribir? Cambia al teclado y lee las respuestas. La voz la reconoce Android o, si lo descargas, un modelo en tu teléfono, así que solo el texto llega a Linux.
 
 ATAJOS DE TECLADO
 Con un teclado físico: Super+T abre una terminal, Super+D el cajón, Super+1 a 9 cambian de página y Super+W cierra una ventana.
 
 IDIOMAS
-English, Bahasa Indonesia, Español, Português, Deutsch, 简体中文, 繁體中文, Русский, 日本語, Українська, Français, Türkçe, Italiano, Tiếng Việt, العربية, فارسی, 한국어, Čeština, Magyar, Nederlands, Polski, Română y ไทย.
+English, Bahasa Indonesia, Español, Português, Deutsch, 简体中文, 繁體中文, Русский, 日本語, Українська, Français, Türkçe, Italiano, Tiếng Việt, العربية, فارسی, 한국어, Čeština, Magyar, Nederlands, Polski, Română, Svenska, Ελληνικά, Dansk, Suomi, Norsk, Slovenčina, Català, Hrvatski, Български, Slovenščina y ไทย.
 
 PRIVACIDAD
 Sin cuenta, sin anuncios, sin rastreo. Omalauncher solo se conecta a internet para descargar temas, widgets, el clima y, si quieres, Linux y sus paquetes.

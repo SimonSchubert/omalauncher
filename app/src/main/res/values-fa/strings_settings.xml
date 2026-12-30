@@ -40,7 +40,7 @@
     <string name="settings_permissions_subtitle">میکروفون، مکان، فایل‌ها، …</string>
 
     <!-- The permissions screen (ui/settings/PermissionsScreen.kt). Its rows reuse settings_local_network. -->
-    <string name="permissions_note">ابزارک‌ها و عامل‌ها می‌توانند از هرچه اینجا روشن است استفاده کنند. این کلیدها در اختیار android است: برای روشن کردن از شما پرسیده می‌شود و خاموش کردن، تنظیمات android را برای آن باز می‌کند</string>
+    <string name="permissions_note">ابزارک‌ها و عامل‌ها می‌توانند از هرچه اینجا روشن است استفاده کنند. روشن و خاموش کردنشان دست android است: «روشن کردن» از شما اجازه می‌خواهد و «خاموش کردن» تنظیمات مربوط به آن را در android باز می‌کند</string>
     <!-- %1$s is what uses the permission, like "the prompt bar's mic". -->
     <string name="permissions_mic_uses">میکروفون نوار ورودی، «صدا»، ابزارک‌هایی که گوش می‌دهند</string>
     <string name="permissions_location_uses">تقریبی · ابزارک‌هایی مثل آب‌وهوا، تا وقتی روی صفحه‌اند · عامل‌ها با ⁨omalauncher location⁩</string>
@@ -67,7 +67,7 @@
     <string name="settings_licenses_subtitle">نرم‌افزارهای متن‌باز در Omalauncher</string>
     <string name="settings_hall_of_fame">تالار مشاهیر</string>
     <string name="hall_of_fame_empty">هنوز پستی نیست</string>
-    <string name="hall_of_fame_offline">بارگیری پست‌ها از X ممکن نشد</string>
+    <string name="hall_of_fame_offline">دریافت پست‌ها از X ممکن نشد</string>
     <string name="hall_of_fame_intro">فهرستی گزیده از صفحه‌های اصلی و چیدمان‌های جالب کاربران. می‌خواهید مال شما هم اینجا باشد؟ ⁨%1$s⁩ را در X تگ کنید.</string>
 
     <string name="settings_widget_updates">ابزارک‌ها</string>
@@ -82,8 +82,8 @@
     <string name="permissions_steps">فعالیت بدنی</string>
     <string name="permissions_steps_uses">قدم‌های امروز شما از گام‌شمار · ابزارک‌های قدم · عامل‌ها با ⁨omalauncher steps⁩</string>
     <string name="permissions_screen_agent">قفل صفحه و عامل‌ها</string>
-    <string name="permissions_screen_agent_uses">یک سرویس دسترس‌پذیری · دو ضربه صفحه را قفل می‌کند · عامل‌های linux صفحه را می‌خوانند، از آن عکس می‌گیرند و در برنامه‌هایی که اجازه بدهید ضربه می‌زنند و تایپ می‌کنند · حباب صدا روی برنامه‌های دیگر نمایش داده می‌شود</string>
-    <string name="screen_agent_description">به Omalauncher اجازه می‌دهد وقتی روی صفحه اصلی دو ضربه می‌زنید یا ابزارکی درخواست می‌کند، صفحه را قفل کند. به عامل‌های برنامه‌نویسی در Linux داخل Omalauncher اجازه می‌دهد صفحه را بخوانند، از آن عکس بگیرند و پس از اجازه شما در یک برنامه ضربه بزنند و تایپ کنند، و در طول گفتگو حباب صدای Omalauncher را روی برنامه‌های دیگر نشان می‌دهد. با خاموش کردنش، اجازه‌هایی که به برنامه‌ها داده‌اید پاک می‌شود.</string>
+    <string name="permissions_screen_agent_uses">یک سرویس دسترس‌پذیری · دو ضربه صفحه را قفل می‌کند · عامل‌های linux صفحه را می‌خوانند، از آن عکس می‌گیرند و در برنامه‌هایی که اجازه بدهید ضربه می‌زنند و تایپ می‌کنند · حبابک صدا روی برنامه‌های دیگر نمایش داده می‌شود</string>
+    <string name="screen_agent_description">به Omalauncher اجازه می‌دهد وقتی روی صفحه اصلی دو ضربه می‌زنید یا ابزارکی درخواست می‌کند، صفحه را قفل کند. به عامل‌های برنامه‌نویسی در Linux داخل Omalauncher اجازه می‌دهد صفحه را بخوانند، از آن عکس بگیرند و پس از اجازه شما در یک برنامه ضربه بزنند و تایپ کنند، و در طول گفتگو حبابک صدای Omalauncher را روی برنامه‌های دیگر نشان می‌دهد. با خاموش کردنش، اجازه‌هایی که به برنامه‌ها داده‌اید پاک می‌شود.</string>
     <string name="backup_title">پشتیبان‌گیری</string>
     <string name="backup_subtitle">برون‌بری یا درون‌ریزی صفحه اصلی، ابزارک‌ها و ظاهر</string>
     <string name="backup_export">برون‌بری</string>

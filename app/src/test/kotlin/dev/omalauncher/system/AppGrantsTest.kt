@@ -22,10 +22,17 @@ class AppGrantsTest {
         assertFalse(grants.allowed("org.chat"))
     }
 
-    @Test fun forgetDropsBoth() {
+    @Test fun grantsOutliveADisconnectWhileTheServiceIsEnabled() {
+        grants.allow("org.chat", forever = false)
+        assertFalse(grants.forgetUnless(serviceEnabled = true))
+        assertTrue(grants.allowed("org.chat"))
+        assertTrue(grants.allowed("org.always"))
+    }
+
+    @Test fun turningTheServiceOffDropsBoth() {
         grants.allow("org.chat", forever = false)
         grants.allow("org.maps", forever = true)
-        grants.forget()
+        assertTrue(grants.forgetUnless(serviceEnabled = false))
         assertFalse(grants.allowed("org.chat"))
         assertFalse(grants.allowed("org.maps"))
         assertFalse(grants.allowed("org.always"))

@@ -1,5 +1,6 @@
 package dev.omalauncher.ui.files
 
+import dev.omalauncher.storage.fileError
 import dev.omalauncher.widgets.lang.sha256Hex
 import android.content.Context
 import android.util.Log
@@ -157,7 +158,7 @@ fun EditorScreen(
         null ->
             loaded?.exceptionOrNull()?.let { error ->
                 LaunchedEffect(error) {
-                    Toast.makeText(context, resources.getString(R.string.editor_cant_read, path.substringAfterLast('/'), error.message), Toast.LENGTH_LONG).show()
+                    Toast.makeText(context, resources.getString(R.string.editor_cant_read, path.substringAfterLast('/'), resources.fileError(error)), Toast.LENGTH_LONG).show()
                     onExit()
                 }
             }
@@ -195,7 +196,8 @@ private fun EditorBody(
     var crlf by remember { mutableStateOf(file.crlf) }
     val dirty by remember { derivedStateOf { !state.text.contentEquals(saved) } }
     val indent = remember { indentUnit(file.text) }
-    var wrap by remember { mutableStateOf(prefs.wrap) }
+    val canUnwrap = remember { fitsUnwrapped(state.text.toString()) }
+    var wrap by remember { mutableStateOf(prefs.wrap || !canUnwrap) }
     var layout by remember { mutableStateOf<TextLayoutResult?>(null) }
     val scroll = rememberScrollState()
     val editorFocus = remember { FocusRequester() }
@@ -232,7 +234,7 @@ private fun EditorBody(
                         true
                     }
                 }
-            written.onFailure { toast(resources.getString(R.string.editor_cant_save, name, it.message)) }
+            written.onFailure { toast(resources.getString(R.string.editor_cant_save, name, resources.fileError(it))) }
             when (written.getOrNull()) {
                 true -> {
                     version = sha256Hex(bytes)
@@ -248,7 +250,7 @@ private fun EditorBody(
     fun reload() {
         scope.launch {
             val read = withContext(Dispatchers.IO) { runCatching { readEditorFile(fs.host(path)) } }
-            read.onFailure { toast(resources.getString(R.string.editor_cant_read, name, it.message)) }
+            read.onFailure { toast(resources.getString(R.string.editor_cant_read, name, resources.fileError(it))) }
             when (val now = read.getOrNull()) {
                 is EditorFile.Text -> {
                     crlf = now.crlf
@@ -348,11 +350,11 @@ private fun EditorBody(
                         PanelIcon(Icons.More, stringResource(R.string.files_more)) { menuOpen = true }
                         if (menuOpen) {
                             MenuPopup(
-                                listOf(
-                                    stringResource(if (wrap) R.string.editor_no_wrap else R.string.editor_wrap) to {
+                                listOfNotNull(
+                                    (stringResource(if (wrap) R.string.editor_no_wrap else R.string.editor_wrap) to {
                                         wrap = !wrap
                                         prefs.wrap = wrap
-                                    },
+                                    }).takeIf { canUnwrap },
                                     stringResource(R.string.editor_show_in_files) to { runtime.openFiles(fs.parent(path)) },
                                     stringResource(R.string.editor_open_in_micro) to {
                                         fun openInMicro() {

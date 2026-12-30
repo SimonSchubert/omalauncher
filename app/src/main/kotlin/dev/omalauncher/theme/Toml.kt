@@ -12,9 +12,11 @@ object Toml {
 
     private val BARE_KEY = Regex("[A-Za-z0-9_-]+")
     private val CONTROL = Regex("[\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f\\u007f]")
-    private val NUMBER = Regex("[+-]?(\\d[\\d_]*)(\\.\\d[\\d_]*)?([eE][+-]?\\d+)?")
+    private val NUMBER = Regex("[+-]?([0-9][0-9_]*)(\\.[0-9][0-9_]*)?([eE][+-]?[0-9]+)?")
 
     private const val LINE = 80
+
+    const val MAX_DEPTH = 64
 
     /**
      * Values are String, Double, Boolean, List (an array, or a `[[name]]`'s tables) or LinkedHashMap
@@ -28,6 +30,7 @@ object Toml {
     ) {
         private var i = 0
         private var line = 1
+        private var depth = 0
 
         private fun fail(message: String): Nothing = throw Error(line, message)
 
@@ -124,7 +127,12 @@ object Toml {
             }
         }
 
-        private fun value(): Any =
+        private fun value(): Any {
+            if (++depth > MAX_DEPTH) fail("nested more than $MAX_DEPTH deep")
+            return oneValue().also { depth-- }
+        }
+
+        private fun oneValue(): Any =
             when {
                 text.startsWith("\"\"\"", i) || text.startsWith("'''", i) -> fail("multi-line strings aren't supported")
                 peek() == '"' -> basicString()

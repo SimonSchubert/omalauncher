@@ -7,7 +7,7 @@
     <string name="style_screens">écrans</string>
     <string name="style_keybar">barre de touches du terminal</string>
     <string name="style_system_bars">barres système</string>
-    <string name="style_launcher_widgets">launcher &amp; widgets</string>
+    <string name="style_launcher_widgets">launcher et widgets</string>
     <string name="style_theme">thème</string>
     <string name="style_terminal">terminal</string>
 
@@ -16,12 +16,12 @@
     <string name="style_colored">en couleur</string>
     <string name="style_icon_pack">pack d’icônes</string>
     <string name="style_icon_pack_none">aucun</string>
-    <string name="style_home_apps">applis d’accueil</string>
+    <string name="style_home_apps">applis sur l’accueil</string>
     <string name="style_boxed">en cadre</string>
     <string name="style_icon_only">icône seule</string>
     <string name="style_recent_apps">applis récentes</string>
-    <string name="style_shown">visible</string>
-    <string name="style_hidden">masqué</string>
+    <string name="style_shown">afficher</string>
+    <string name="style_hidden">masquer</string>
     <string name="style_empty_page_left">page vide à gauche</string>
     <string name="style_empty_page_right">page vide à droite</string>
     <string name="style_columns">colonnes</string>
@@ -36,8 +36,8 @@
     <string name="style_unfolded_pages">pages</string>
     <string name="style_unfolded_columns">colonnes (déplié)</string>
     <string name="style_corners">coins</string>
-    <string name="style_gaps_in">espacement intérieur</string>
-    <string name="style_gaps_out">espacement extérieur</string>
+    <string name="style_gaps_in">espace entre tuiles</string>
+    <string name="style_gaps_out">espace aux bords</string>
     <string name="style_border_width">bordure</string>
     <string name="style_opacity">opacité</string>
     <string name="style_frosted_glass">verre dépoli</string>
@@ -52,10 +52,10 @@
     <string name="style_preview">aperçu</string>
     <string name="style_preview_app">appli</string>
     <string name="style_reset">réinitialiser</string>
-    <string name="style_differ_step">différents dans style.toml ; un cran les règle tous</string>
-    <string name="style_differ">différents</string>
+    <string name="style_differ_step">valeurs différentes dans style.toml ; un changement ici les rend toutes identiques</string>
+    <string name="style_differ">valeurs différentes</string>
     <string name="style_custom">personnalisé : %1$s, depuis style.toml</string>
-    <string name="style_more_settings">plus de réglages, comme les couleurs de bordure et de barre : %1$s</string>
+    <string name="style_more_settings">d’autres réglages, comme les couleurs de bordure et de barre : %1$s</string>
 
     <string name="style_keys">touches</string>
     <string name="style_keybar_removed">retirée</string>
@@ -64,7 +64,7 @@
     <string name="style_keybar_edited">modifiée</string>
     <string name="style_keybar_edit">modifier avec l’agent</string>
     <string name="style_keybar_back_to_stock">remettre celle d’origine</string>
-    <string name="style_keybar_gone">%1$s n’existe plus, les touches d’origine s’affichent</string>
+    <string name="style_keybar_gone">%1$s n’existe plus : les touches d’origine s’affichent</string>
     <string name="style_keybar_restore_title">revenir aux touches d’origine ?</string>
     <string name="style_keybar_restore_message">Ton keybar.owl est remplacé par celui fourni avec ce launcher.</string>
     <string name="style_strip">barre d’applis</string>
@@ -72,7 +72,7 @@
     <string name="style_strip_stock">d’origine</string>
     <string name="style_strip_edited">modifiée</string>
     <string name="style_strip_back_to_stock">remettre celle d’origine</string>
-    <string name="style_strip_gone">%1$s n’existe plus, la barre d’origine s’affiche</string>
+    <string name="style_strip_gone">%1$s n’existe plus : la barre d’origine s’affiche</string>
     <string name="style_strip_restore_title">revenir à la barre d’origine ?</string>
     <string name="style_strip_restore_message">Ton strip.owl est remplacé par celui fourni avec ce launcher.</string>
     <string name="style_replace">remplacer</string>
@@ -87,9 +87,9 @@
     <string name="style_remove_theme_title">supprimer %1$s ?</string>
     <string name="style_remove_theme_builtin">Tes modifications disparaissent ; la version d’Omarchy reste.</string>
     <string name="style_remove_deleted">Il est supprimé du téléphone et de Linux.</string>
-    <string name="style_themes_downloading">Les autres thèmes d’Omarchy se téléchargent depuis github.com/omacom/omarchy (~70 Mo).</string>
-    <string name="style_themes_not_installed">Les thèmes d’Omarchy ne sont pas encore installés. Ils se téléchargent depuis github.com/omacom/omarchy (~70 Mo).</string>
-    <string name="style_downloading">téléchargement… %1$d Mo</string>
+    <string name="style_themes_downloading">Les autres thèmes d’Omarchy se téléchargent depuis github.com/omacom/omarchy (~70 Mo).</string>
+    <string name="style_themes_not_installed">Les thèmes d’Omarchy ne sont pas encore installés. Ils se téléchargent depuis github.com/omacom/omarchy (~70 Mo).</string>
+    <string name="style_downloading">téléchargement… %1$d Mo</string>
     <string name="style_failed">échec : %1$s</string>
     <string name="style_retry">réessayer</string>
     <string name="style_download_themes">télécharger les thèmes</string>
@@ -104,20 +104,20 @@
     <string name="style_keyboard_button">bouton du clavier</string>
     <string name="style_keyboard_button_hint">le ⌨ dans le coin des terminaux et des applis Linux · sans lui, touche la ligne du curseur pour ouvrir le clavier</string>
     <string name="style_terminal_opens_in">s’ouvre dans</string>
-    <string name="style_terminal_built_in_hint">omaterminal : le terminal d’Omalauncher, avec le clavier du téléphone comme dans toute appli · terminaux ouverts à partir de maintenant</string>
+    <string name="style_terminal_built_in_hint">omaterminal : le terminal d’Omalauncher, avec le clavier du téléphone comme dans n’importe quelle appli · terminaux ouverts à partir de maintenant</string>
     <plurals name="style_terminal_size">
-        <item quantity="one">%1$s pt · %2$d colonne en portrait</item>
-        <item quantity="many">%1$s pt · %2$d colonnes en portrait</item>
-        <item quantity="other">%1$s pt · %2$d colonnes en portrait</item>
+        <item quantity="one">%1$s pt · %2$d colonne en portrait</item>
+        <item quantity="many">%1$s pt · %2$d colonnes en portrait</item>
+        <item quantity="other">%1$s pt · %2$d colonnes en portrait</item>
     </plurals>
 
     <string name="pages_title">pages</string>
-    <string name="pages_intro">Les pages de l’accueil, de gauche à droite. Fais-en glisser une par ≡ pour la déplacer, ou au clavier, prends ≡ avec Entrée et déplace-la avec les flèches. L’accueil s’ouvre sur la première page avec des tuiles ; les widgets plein écran placés avant sont à sa gauche.</string>
+    <string name="pages_intro">Les pages de l’accueil, de gauche à droite. Fais glisser une page par ≡ pour la déplacer ; au clavier, prends ≡ avec Entrée, puis déplace la page avec les flèches. L’accueil s’ouvre sur la première page avec des tuiles ; les widgets plein écran placés avant sont à sa gauche.</string>
     <string name="pages_loading">chargement…</string>
     <string name="pages_remove_named">retirer %1$s ?</string>
     <string name="pages_remove_page">retirer cette page ?</string>
-    <string name="pages_remove_face_message">Son fichier va dans .removed/ du dossier widgets.</string>
-    <string name="pages_remove_tiles_message">%1$s. Ses widgets vont dans .removed/ du dossier widgets ; ses applis quittent l’accueil mais restent installées.</string>
+    <string name="pages_remove_face_message">Son fichier est déplacé dans .removed/, dans le dossier widgets.</string>
+    <string name="pages_remove_tiles_message">%1$s. Ses widgets sont déplacés dans .removed/, dans le dossier widgets ; ses applis quittent l’accueil mais restent installées.</string>
     <string name="pages_remove">retirer</string>
     <plurals name="pages_apps">
         <item quantity="one">%1$d appli</item>
@@ -145,22 +145,22 @@
     <string name="gestures_lock_why">android ne laisse un launcher verrouiller l’écran que via un service d’accessibilité. celui d’omalauncher laisse aussi les agents dans linux utiliser l’écran. active-le dans la liste qui s’ouvre</string>
     <string name="gestures_hint">les panneaux sont des fichiers owl, le tiroir aussi : modifie-les comme des widgets, ou crées-en un avec ton agent depuis le menu de l’accueil. sans rien sur « balayer vers le haut », toucher la barre ouvre quand même le tiroir</string>
     <string name="gestures_stock_drawer">le tiroir d’origine</string>
-    <string name="gestures_drawer_shows">tiroir : %1$s</string>
+    <string name="gestures_drawer_shows">tiroir : %1$s</string>
     <string name="gestures_swipe_down_nothing">balayer vers le bas n’ouvre rien</string>
     <string name="gestures_double_tap_nothing">le double appui ne fait rien</string>
-    <string name="gestures_until_fixed">%1$s jusqu’à ce que ce soit corrigé : %2$s</string>
-    <string name="gestures_keybar_until_fixed">la barre de touches du terminal est celle d’origine jusqu’à ce que ce soit corrigé : %1$s</string>
-    <string name="gestures_strip_until_fixed">la barre d’applis récentes est celle d’origine jusqu’à ce que ce soit corrigé : %1$s</string>
+    <string name="gestures_until_fixed">%1$s, tant que l’erreur n’est pas corrigée : %2$s</string>
+    <string name="gestures_keybar_until_fixed">la barre de touches du terminal reste celle d’origine tant que l’erreur n’est pas corrigée : %1$s</string>
+    <string name="gestures_strip_until_fixed">la barre d’applis récentes reste celle d’origine tant que l’erreur n’est pas corrigée : %1$s</string>
 
     <string name="style_parallax">parallaxe du fond</string>
-    <string name="gestures_store">plus de panneaux dans la boutique</string>
+    <string name="gestures_store">d’autres panneaux dans la boutique</string>
     <string name="style_app_animation">animation d’ouverture des applis</string>
     <string name="gestures_share">partager</string>
     <string name="gestures_app_drawer">tiroir d’applis</string>
     <string name="style_terminal_splash">animation de démarrage</string>
     <string name="style_page_turn">changement de page</string>
     <string name="style_page_turn_flat">plat</string>
-    <string name="style_page_turn_curl">courbe</string>
+    <string name="style_page_turn_curl">enroulé</string>
     <string name="style_screens_frame">cadre</string>
     <string name="style_screens_wrap">plein écran</string>
     <string name="style_screens_inset">en retrait</string>
@@ -174,5 +174,10 @@
     <string name="style_launcher_icons">icônes du launcher</string>
     <string name="style_icons_smooth">lisses</string>
     <string name="style_icons_pixel">pixel</string>
-    <string name="style_wallpaper_store">plus dans la boutique</string>
+    <string name="style_wallpaper_store">en voir d’autres dans la boutique</string>
+    <string name="gestures_quick_settings">réglages rapides</string>
+    <string name="gestures_swipe_down_left">balayer vers le bas, moitié gauche</string>
+    <string name="gestures_swipe_down_right">balayer vers le bas, moitié droite</string>
+    <string name="gestures_same">comme balayer vers le bas</string>
+    <string name="gestures_app">une appli…</string>
 </resources>

@@ -11,7 +11,7 @@
     <string name="voice_allow_all">tout autoriser</string>
     <string name="voice_new">nouvelle</string>
     <string name="voice_resume">reprendre</string>
-    <string name="voice_no_speech">Pour Voix, il faut la reconnaissance vocale, et ce téléphone n’en a pas. Installes-en une, comme « Services de reconnaissance et de synthèse vocales » de Google, et choisis-la dans les paramètres de saisie vocale d’Android. Ou écris plutôt.</string>
+    <string name="voice_no_speech">Voix a besoin d’une reconnaissance vocale, et ce téléphone n’en a pas. Installes-en une, comme « Reconnaissance/synthèse vocale » de Google, et choisis-la dans les paramètres de saisie vocale d’Android. Ou écris plutôt.</string>
     <string name="voice_input_settings">saisie vocale</string>
     <string name="voice_type">écrire</string>
     <string name="voice_no_agent">Voix parle avec un agent de code dans Linux. Installes-en un pour parler.</string>
@@ -24,7 +24,7 @@
         <item quantity="other">%1$d étapes</item>
     </plurals>
     <string name="voice_message">message à %1$s</string>
-    <string name="voice_answer_hint">oui, non, ou quoi faire à la place</string>
+    <string name="voice_answer_hint">oui, non, ou ce qu’il faut faire à la place</string>
     <string name="voice_send">envoyer</string>
     <string name="voice_erase">effacer ce que tu as dit</string>
     <string name="voice_stop">arrêter</string>
@@ -32,8 +32,8 @@
     <string name="voice_allow">autoriser</string>
     <string name="voice_always">toujours</string>
     <string name="voice_deny">refuser</string>
-    <string name="voice_or_type">ou écris oui, non, ou quoi faire à la place</string>
-    <string name="voice_or_say">ou touche l’orbe et dis oui, non, ou quoi faire à la place</string>
+    <string name="voice_or_type">ou écris oui, non, ou ce qu’il faut faire à la place</string>
+    <string name="voice_or_say">ou touche l’orbe et dis oui, non, ou ce qu’il faut faire à la place</string>
     <string name="voice_tap_close">touche pour fermer</string>
     <string name="voice_step_run">exécute : %1$s</string>
     <string name="voice_step_read">lit %1$s</string>
@@ -68,7 +68,7 @@
     <string name="voice_restarted">%1$s s’est arrêté et a été relancé ; redemande</string>
     <string name="voice_stopped">%1$s s’est arrêté : %2$s</string>
     <string name="voice_nothing_to_say">%1$s n’a rien répondu</string>
-    <string name="voice_no_answer">pas encore de réponse de %1$s ; son quota est peut-être épuisé, ou tu n’es pas connecté</string>
+    <string name="voice_no_answer">pas encore de réponse de %1$s ; son quota est peut-être épuisé, ou il faut te connecter à ton compte</string>
     <string name="voice_quiet">%1$s ne dit plus rien depuis deux minutes ; arrête-le s’il est bloqué</string>
     <string name="voice_offline">pas d’internet : %1$s ne pourra répondre qu’une fois le téléphone en ligne</string>
     <string name="voice_failed">ça n’a pas marché</string>
@@ -81,8 +81,8 @@
     <string name="voice_online">en ligne</string>
     <string name="voice_speed">vitesse</string>
     <string name="voice_tts_settings">paramètres de synthèse vocale</string>
-    <string name="voice_no_voice">Pas encore de voix pour cette langue (%1$s) sur ce téléphone : télécharges-en une dans les paramètres de synthèse vocale.</string>
-    <string name="voice_sample">Voilà comment sonneront les réponses.</string>
+    <string name="voice_no_voice">Pas encore de voix pour cette langue (%1$s) sur ce téléphone : télécharges-en une dans les paramètres de synthèse vocale.</string>
+    <string name="voice_sample">Voilà à quoi ressembleront les réponses.</string>
     <string name="voice_recognition">reconnaissance vocale</string>
     <string name="voice_recognition_phone">celle du téléphone</string>
     <string name="voice_recognition_parakeet">Parakeet, sur ce téléphone</string>
@@ -96,13 +96,13 @@
     <string name="voice_parakeet_failed">le téléchargement s’est arrêté : %1$s</string>
     <string name="voice_parakeet_space">pas assez de place : il manque %1$s</string>
     <string name="voice_parakeet_damaged">le téléchargement est endommagé ; réessaie</string>
-    <string name="voice_parakeet_language">Parakeet ne connaît pas cette langue (%1$s) : la reconnaissance du téléphone écoute à la place.</string>
+    <string name="voice_parakeet_language">Parakeet ne connaît pas cette langue (%1$s) : c’est la reconnaissance vocale du téléphone qui écoute.</string>
     <string name="voice_reading">lecture à voix haute</string>
     <string name="voice_reading_phone">la synthèse vocale du téléphone</string>
     <string name="voice_reading_supertonic">Supertonic, sur ce téléphone</string>
-    <string name="voice_supertonic_about">Supertonic lit les réponses à voix haute directement sur ce téléphone : hors ligne, avec des voix naturelles, dans 31 langues. Un téléchargement de %1$s.</string>
+    <string name="voice_supertonic_about">Supertonic lit les réponses à voix haute directement sur ce téléphone : hors ligne, avec des voix naturelles, dans 31 langues. Un téléchargement de %1$s.</string>
     <string name="voice_supertonic_delete">supprimer Supertonic · %1$s</string>
-    <string name="voice_supertonic_language">Supertonic ne connaît pas cette langue (%1$s) : la synthèse vocale du téléphone lit à la place.</string>
+    <string name="voice_supertonic_language">Supertonic ne connaît pas cette langue (%1$s) : c’est la synthèse vocale du téléphone qui lit.</string>
     <string name="voice_female">féminine %1$d</string>
     <string name="voice_male">masculine %1$d</string>
     <string name="voice_send_after">envoyer après une pause</string>
@@ -115,15 +115,15 @@
     <string name="voice_skipped">question passée</string>
     <string name="voice_or_type_answer">ou écris ta propre réponse</string>
     <string name="voice_or_say_answer">ou touche l’orbe et dis ta réponse</string>
-    <string name="voice_say_choices">Choix : %1$s.</string>
+    <string name="voice_say_choices">Choix : %1$s.</string>
     <string name="voice_note_edit">modification de %1$s · dis ce qu’il faut changer</string>
     <string name="voice_attach">joindre une image ou le presse-papiers</string>
     <string name="voice_attach_picture">une image</string>
     <string name="voice_attach_paste">coller</string>
     <string name="voice_attach_failed">impossible de joindre cette image</string>
     <string name="voice_detach">retirer</string>
-    <string name="screen_ask_title">laisser un agent utiliser %1$s ?</string>
-    <string name="screen_ask_detail">il veut toucher et écrire dans cette appli. « autoriser » dure 10 minutes, « toujours » jusqu’à ce que tu le désactives dans les paramètres</string>
+    <string name="screen_ask_title">laisser un agent utiliser %1$s ?</string>
+    <string name="screen_ask_detail">il veut appuyer sur l’écran et écrire dans cette appli. « autoriser » dure 10 minutes, « toujours » jusqu’à ce que tu le désactives dans les paramètres</string>
     <string name="screen_ask_no">non</string>
     <string name="screen_ask_allow">autoriser</string>
     <string name="screen_ask_always">toujours</string>
@@ -131,10 +131,12 @@
     <string name="voice_screen">écran</string>
     <string name="voice_screen_on">l’agent peut voir et utiliser l’écran</string>
     <string name="voice_screen_off">l’agent ne voit pas l’écran</string>
-    <string name="voice_screen_why">android ne laisse un agent voir l’écran que via un service d’accessibilité. active celui d’omalauncher dans la liste qui s’ouvre : l’agent lit alors l’écran, et touche et écrit seulement dans les applis que tu autorises. le même service verrouille l’écran au double appui</string>
+    <string name="voice_screen_why">android ne laisse un agent voir l’écran que via un service d’accessibilité. active celui d’omalauncher dans la liste qui s’ouvre : l’agent lit alors l’écran, mais n’appuie et n’écrit que dans les applis que tu autorises. le même service verrouille l’écran au double appui</string>
     <string name="voice_message_waits">ton message sera transmis à %1$s une fois ceci terminé</string>
     <string name="voice_assistant">assistant du téléphone</string>
-    <string name="voice_assistant_on">maintiens le bouton marche/arrêt ou balaie depuis un coin inférieur pour parler par-dessus n’importe quelle appli</string>
-    <string name="voice_assistant_off">choisis %1$s comme appli d’assistant numérique. ensuite, maintiens le bouton marche/arrêt ou balaie depuis un coin inférieur pour parler par-dessus n’importe quelle appli</string>
-    <string name="voice_assistant_texts">android donne aussi à son assistant accès à tes sms et à ton journal d’appels. les widgets ne peuvent pas s’en servir tant que tu ne l’autorises pas</string>
+    <string name="voice_assistant_on">maintiens le bouton marche/arrêt ou balaie depuis un coin inférieur pour parler à ton agent depuis n’importe quelle appli</string>
+    <string name="voice_assistant_off">choisis %1$s comme appli d’assistant numérique. ensuite, maintiens le bouton marche/arrêt ou balaie depuis un coin inférieur pour parler à ton agent depuis n’importe quelle appli</string>
+    <string name="voice_assistant_texts">android donne aussi à son assistant accès à tes SMS et à ton journal d’appels. les widgets ne peuvent pas s’en servir tant que tu ne l’autorises pas</string>
+    <string name="voice_no_tts">pas de synthèse vocale sur ce téléphone : les réponses ne sont pas lues à voix haute</string>
+    <string name="voice_cant_read_aloud">impossible de lire la réponse à voix haute ; une voix est-elle installée pour sa langue ?</string>
 </resources>

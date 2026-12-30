@@ -81,14 +81,14 @@
     <!-- An entry's page. %1$d is the version of the widget language it needs. -->
     <string name="store_needs_newer_detail">cần launcher mới hơn (owl %1$d); cập nhật launcher để cài đặt</string>
     <string name="store_ai_rating">điểm AI</string>
-    <string name="store_ai_rating_how">Đây không phải đánh giá của người dùng. Mỗi mô hình AI bên dưới đã nhiều lần xem mục này cạnh các mục khác trong cửa hàng và mỗi lần chọn cái nào trông chỉn chu hơn và cái nào bạn muốn tiếp tục dùng hơn. Những lựa chọn đó xếp hạng toàn bộ cửa hàng, và số sao là trung bình điểm của chúng.</string>
+    <string name="store_ai_rating_how">Đây không phải đánh giá của người dùng. Mỗi mô hình AI bên dưới đã nhiều lần xem mục này cạnh các mục khác trong cửa hàng và mỗi lần chọn cái nào trông chỉn chu hơn và cái nào đáng tiếp tục dùng hơn. Những lựa chọn đó xếp hạng toàn bộ cửa hàng, và số sao là trung bình điểm của chúng.</string>
     <string name="store_ai_rating_close">đóng</string>
     <string name="store_ai_rating_by">xếp hạng bởi</string>
     <string name="store_rating_claude">Claude</string>
     <string name="store_rating_grok">Grok</string>
     <string name="store_ai_stars">điểm AI: %1$s trên 5 sao</string>
-    <string name="store_may_have_changes">có thể có thay đổi của bạn, và cập nhật sẽ thay thế chúng</string>
-    <string name="store_you_changed">bạn đã chỉnh sửa nó, và cập nhật sẽ thay thế thay đổi của bạn</string>
+    <string name="store_may_have_changes">có thể có thay đổi của bạn, và cập nhật sẽ ghi đè chúng</string>
+    <string name="store_you_changed">bạn đã chỉnh sửa nó, và cập nhật sẽ ghi đè thay đổi của bạn</string>
     <!-- %1$s is the installed version, %2$s the new one. -->
     <string name="store_update_anyway">vẫn cập nhật %1$s → %2$s</string>
     <string name="store_update">cập nhật %1$s → %2$s</string>
@@ -146,11 +146,11 @@
     <string name="store_shared_unnamed_widget">một tiện ích</string>
     <!-- %1$s is its version and size when it says them, like " · v1.2 · 4x2", or nothing; %2$.1f its size in kilobytes. -->
     <string name="store_shared_info">được chia sẻ với bạn%1$s · %2$.1f KB</string>
-    <string name="store_shared_warning">Chỉ thêm nếu bạn tin người đã gửi. Nó chạy các lệnh bên dưới trong Arch dưới quyền của bạn, với tệp của bạn và mạng.</string>
+    <string name="store_shared_warning">Chỉ thêm nếu bạn tin người đã gửi. Nó chạy các lệnh bên dưới trong Arch với quyền của bạn, và truy cập được mạng cùng các tệp của bạn.</string>
     <!-- %1$d is the version of the widget language it needs. -->
     <string name="store_shared_needs_newer">cần launcher mới hơn (owl %1$d); cập nhật launcher để thêm</string>
     <!-- %1$s is its name. -->
-    <string name="store_shared_replace">thay thế %1$s đã chia sẻ trước đó</string>
+    <string name="store_shared_replace">thay thế %1$s được chia sẻ trước đó</string>
     <string name="store_add_to_drawer">thêm vào danh sách ứng dụng</string>
     <string name="store_add_to_panels">thêm vào bảng cử chỉ</string>
     <string name="store_add_to_widgets_folder">thêm vào thư mục tiện ích</string>
@@ -164,7 +164,7 @@
     <!-- %1$s is a file name. -->
     <string name="store_share_unreadable">không đọc được %1$s</string>
     <!-- %1$s is a file name, %2$d the most a launcher takes. -->
-    <string name="store_share_too_big">%1$s vượt quá %2$d KB, nhiều hơn mức launcher nhận</string>
+    <string name="store_share_too_big">%1$s lớn hơn %2$d KB, vượt mức launcher nhận được</string>
     <string name="store_uploading">đang tải lên…</string>
     <string name="store_share_get_code">lấy mã QR</string>
     <string name="store_something_wrong">đã xảy ra lỗi</string>
@@ -257,7 +257,7 @@
     <string name="store_panel_pick">chọn cử chỉ</string>
     <string name="store_kind_wallpapers">hình nền động</string>
     <string name="store_kind_wallpaper">hình nền động</string>
-    <string name="store_pick_wallpaper">chọn một hình nền động để xem nó đọc gì</string>
+    <string name="store_pick_wallpaper">chọn một hình nền động để xem nó đọc dữ liệu gì</string>
     <string name="store_wallpapers_title">cửa hàng hình nền</string>
     <string name="store_chip_wallpapers">hình nền</string>
     <string name="store_wallpaper_place_title">hiện %1$s trên</string>
@@ -271,4 +271,13 @@
     <string name="store_panel_will_open">mở bằng: %1$s</string>
     <string name="store_wallpaper_needs_android_13">ở đây có thể chỉ hiện một màu trơn: hình nền vẽ bằng shader cần Android 13</string>
     <string name="store_chip_themes">chủ đề</string>
+    <string name="store_shared_not_link">không phải liên kết tiện ích</string>
+    <string name="store_shared_damaged">liên kết bị hỏng</string>
+    <string name="store_shared_cut_short">liên kết bị cắt cụt</string>
+    <string name="store_shared_too_big">tiện ích lớn hơn %1$d KB</string>
+    <string name="store_shared_not_text">tiện ích không phải là văn bản</string>
+    <string name="store_share_host_status">%1$s trả lời %2$d</string>
+    <string name="store_share_host_unexpected">%1$s gửi nội dung không mong đợi</string>
+    <string name="store_share_host_unreachable">không kết nối được với %1$s</string>
+    <string name="store_share_host_gone">đã hết hạn hoặc bị xóa khỏi %1$s</string>
 </resources>

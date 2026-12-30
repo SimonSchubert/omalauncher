@@ -3,7 +3,7 @@
     <string name="files_failed">operazione non riuscita</string>
     <string name="files_cant_hand_over">impossibile passare %1$s ad altre app</string>
     <string name="files_no_app">nessuna app può aprire %1$s</string>
-    <string name="files_leads_to_nothing">non porta a niente</string>
+    <string name="files_leads_to_nothing">la destinazione non esiste</string>
     <string name="files_cant_open">impossibile aprire %1$s: %2$s</string>
     <string name="files_selected">selezionati: %1$d</string>
     <string name="files_filter_hint">filtra questa cartella</string>
@@ -78,7 +78,7 @@
     <string name="editor_recent_empty">I file che modifichi compaiono qui.</string>
     <string name="editor_new_file_hint">un percorso in Linux</string>
 
-    <string name="prompt_listening">ascolto…</string>
+    <string name="prompt_listening">in ascolto…</string>
     <string name="prompt_hint_apps">apri un’app…</string>
     <string name="prompt_hint_ask">apri un’app o chiedi a %1$s…</string>
     <string name="prompt_enter_ask">⏎ chiedi</string>
@@ -86,7 +86,17 @@
     <string name="prompt_manage_agents">"  gestisci agenti…"</string>
 
     <string name="editor_changed">%1$s è cambiato</string>
-    <string name="editor_changed_message">Qualcos\'altro ha modificato il file dopo che l\'hai aperto. Se lo sovrascrivi perdi quelle modifiche, se lo ricarichi perdi le tue.</string>
+    <string name="editor_changed_message">Qualcos’altro ha modificato il file dopo che l’hai aperto. Se lo sovrascrivi perdi quelle modifiche, se lo ricarichi perdi le tue.</string>
     <string name="editor_overwrite">sovrascrivi</string>
     <string name="editor_reload">ricarica</string>
+    <string name="files_exists">%1$s esiste già</string>
+    <string name="files_invalid_name">nome non valido</string>
+    <string name="files_into_itself">impossibile mettere una cartella dentro sé stessa</string>
+    <string name="files_phone_folder_itself">la cartella del telefono si aggiunge e si rimuove nelle impostazioni (autorizzazioni)</string>
+    <string name="files_phone_folder_needed">aggiungi cartelle del telefono nelle impostazioni (autorizzazioni); i file vanno lì dentro</string>
+    <string name="files_cant_create">impossibile creare %1$s</string>
+    <string name="files_cant_delete">impossibile eliminare %1$s</string>
+    <string name="files_outside_linux">porta fuori da Linux</string>
+    <string name="files_gone">%1$s non c’è più</string>
+    <string name="files_not_copyable">%1$s non è né un file né una cartella</string>
 </resources>

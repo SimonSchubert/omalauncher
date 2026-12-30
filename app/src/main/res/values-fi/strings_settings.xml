@@ -47,7 +47,7 @@
     <string name="permissions_phone">puhelut</string>
     <string name="permissions_phone_uses">puhelinsovelluksesta soittamasi puhelut</string>
     <string name="permissions_kept_calls">tallennetut puhelut</string>
-    <string name="permissions_kept_calls_uses">whatsapp, messenger ja, ilman puheluhistoriaa, puhelimen puhelut niiden ilmoituksista · vain puhelimessa · pois unohtaa ne</string>
+    <string name="permissions_kept_calls_uses">whatsappin, messengerin ja, jos puheluhistoria ei ole päällä, puhelimen puhelut ilmoituksista · vain puhelimessa · pois laittaminen unohtaa ne</string>
     <string name="permissions_bluetooth">bluetooth</string>
     <string name="permissions_bluetooth_uses">AirPodsiesi akut ja asetukset · AirPods-widgetit · agentit komennolla omalauncher airpods</string>
     <string name="permissions_notifications_uses">linux käynnissä ollessaan, ilmoituksia lähettävät widgetit</string>

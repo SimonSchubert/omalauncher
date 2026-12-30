@@ -69,7 +69,7 @@
     <string name="linux_job_working">%1$s…</string>
 
     <!-- A system update check that failed, in settings' updates box. -->
-    <string name="linux_updates_unreachable">دسترسی به آینه‌ها ممکن نشد</string>
+    <string name="linux_updates_unreachable">دسترسی به سرورهای آینه ممکن نشد</string>
 
     <!-- One line under each coding agent's name in the agent lists. -->
     <string name="linux_agent_claude">عامل برنامه‌نویسی Anthropic</string>
@@ -196,7 +196,7 @@
     <string name="packages_title">بسته‌ها</string>
     <string name="packages_search">جستجوی بسته‌ها</string>
     <string name="packages_intro">بسته‌های Arch Linux ARM از راه pacman، و AUR از راه yay. نصب هر بسته سیستم را هم به‌روز می‌کند، پس ممکن است کمی طول بکشد. بسته‌های AUR را کاربران فرستاده‌اند و روی همین دستگاه ساخته می‌شوند: اول PKGBUILD آن‌ها را در aur.archlinux.org بررسی کنید.</string>
-    <string name="packages_loading">در حال بارگیری…</string>
+    <string name="packages_loading">در حال بار کردن…</string>
     <string name="packages_searching">در حال جستجو…</string>
     <!-- %1$d: how many packages are installed. -->
     <string name="packages_installed">نصب‌شده (%1$d)</string>
@@ -279,17 +279,17 @@
     <string name="link_device_asking">در حال پرسیدن اینکه چه چیزهایی همگام می‌شود…</string>
     <string name="link_pause">مکث</string>
     <string name="link_resume">ادامه</string>
-    <string name="link_paused">مکث شده. تا ادامه ندهید، هیچ دستگاهی به این دستگاه نمی‌رسد و این دستگاه هم از هیچ‌کدام پیروی نمی‌کند.</string>
+    <string name="link_paused">مکث شده. تا ادامه ندهید، هیچ دستگاهی به این دستگاه دسترسی ندارد و این دستگاه هم از هیچ‌کدام پیروی نمی‌کند.</string>
     <string name="link_activity">فعالیت</string>
     <string name="link_activity_none">هنوز چیزی نیست</string>
     <string name="linux_app_removes_package">بسته ⁨%1$s⁩ و هر چه فقط برای آن لازم بود حذف می‌شود.</string>
     <string name="linux_app_deletes_file">⁨%1$s⁩ حذف می‌شود.</string>
-    <string name="linux_app_uninstall_failed">نصب ⁨%1$s⁩ حذف نشد</string>
+    <string name="linux_app_uninstall_failed">⁨%1$s⁩ حذف نصب نشد</string>
     <string name="licenses_use_digital_eye">پس‌زمینه متحرک از daniil43ru</string>
     <string name="licenses_use_jetbrains_mono">رقم‌های پس‌زمینه digital eye</string>
     <string name="packages_missing">نصب‌نشده (%1$d)</string>
     <string name="packages_missing_about">از درون‌ریزی شما یا مورد نیاز ابزارک‌هایتان.</string>
-    <string name="packages_missing_forget">فراموش کردن فهرست</string>
+    <string name="packages_missing_forget">پاک کردن فهرست</string>
 
     <!-- %1$s is what the running update does, like "upgrading packages". -->
     <string name="settings_system_updating">به‌روزرسانی سیستم: ⁨%1$s⁩…</string>
@@ -312,4 +312,5 @@
     <string name="settings_hours_ago">%1$d ساعت پیش</string>
     <string name="settings_days_ago">%1$d روز پیش</string>
     <string name="licenses_use_speech">مدل‌های گفتار را اجرا می‌کند</string>
+    <string name="linux_error_not_verified">نمی‌توان تأیید کرد که فایل بارگیری‌شده از ⁨Arch Linux ARM⁩ آمده است، برای همین استخراج نشد</string>
 </resources>

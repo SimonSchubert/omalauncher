@@ -28,7 +28,7 @@
     <string name="gestures_lock_allow">включить</string>
     <string name="gestures_lock_settings">настройки</string>
     <string name="gestures_lock_restricted">если android пишет «настройки с ограниченным доступом»: о приложении › ⋮ › разрешить доступ к настройкам, затем включите</string>
-    <string name="agents_still_running">%1$s ещё работает: закройте его и попробуйте удалить снова</string>
+    <string name="agents_still_running">%1$s ещё работает: закройте и попробуйте удалить снова</string>
     <string name="agents_install">установить</string>
     <string name="activity_settings">Настройки</string>
     <string name="permissions_folders_title">папки телефона</string>

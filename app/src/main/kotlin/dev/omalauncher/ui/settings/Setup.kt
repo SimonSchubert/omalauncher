@@ -251,7 +251,7 @@ internal fun ThemeStrip(
                 val selected = theme.name == themes.picked
                 ThemeSwatch(theme, selected, pickOnFocus, pickedFocus) { onPick(theme) }
             }
-            if (onBrowse != null) item(key = "browse") { BrowseSwatch(onBrowse) }
+            if (onBrowse != null) item(key = "/browse") { BrowseSwatch(onBrowse) }
         }
     }
 }

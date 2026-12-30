@@ -217,4 +217,13 @@
     <string name="store_panel_will_open">avausele: %1$s</string>
     <string name="store_wallpaper_needs_android_13">voi näkyä tässä yhtenä tasaisena värinä: shaderilla piirretyt taustakuvat tarvitsevat Android 13:n</string>
     <string name="store_chip_themes">teemat</string>
+    <string name="store_shared_not_link">se ei ole widgetin linkki</string>
+    <string name="store_shared_damaged">linkki on vioittunut</string>
+    <string name="store_shared_cut_short">linkki on katkennut kesken</string>
+    <string name="store_shared_too_big">widget on yli %1$d KB</string>
+    <string name="store_shared_not_text">widget ei ole tekstiä</string>
+    <string name="store_share_host_status">%1$s vastasi %2$d</string>
+    <string name="store_share_host_unexpected">%1$s lähetti jotain odottamatonta</string>
+    <string name="store_share_host_unreachable">%1$s ei vastaa</string>
+    <string name="store_share_host_gone">se on vanhentunut tai poistettu: %1$s</string>
 </resources>
