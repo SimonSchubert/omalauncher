@@ -1,5 +1,6 @@
 package dev.omalauncher.terminal
 
+import android.view.KeyEvent
 import dev.omalauncher.HostNative
 import dev.omalauncher.ui.typingKeys
 import dev.omalauncher.wayland.Keys
@@ -147,5 +148,19 @@ class TerminalKeyboardTest {
         @BeforeClass
         @JvmStatic
         fun build() = HostNative.load("vt.c", extra = HostNative.ghosttyVt())
+    }
+
+    @Test fun numpadTypesDigitsWithNumLockAndMovesWithout() {
+        assertEquals("0", Keys.numpadText(KeyEvent.KEYCODE_NUMPAD_0, true))
+        assertEquals("9", Keys.numpadText(KeyEvent.KEYCODE_NUMPAD_9, true))
+        assertEquals(".", Keys.numpadText(KeyEvent.KEYCODE_NUMPAD_DOT, true))
+        assertEquals(null, Keys.numpadMove(KeyEvent.KEYCODE_NUMPAD_8, true))
+        assertEquals(null, Keys.numpadText(KeyEvent.KEYCODE_NUMPAD_8, false))
+        assertEquals("\u001b[A", chord(Keys.numpadMove(KeyEvent.KEYCODE_NUMPAD_8, false)!!))
+        for (numLock in listOf(true, false)) {
+            assertEquals("+", Keys.numpadText(KeyEvent.KEYCODE_NUMPAD_ADD, numLock))
+            assertEquals("/", Keys.numpadText(KeyEvent.KEYCODE_NUMPAD_DIVIDE, numLock))
+            assertEquals(null, Keys.numpadText(KeyEvent.KEYCODE_A, numLock))
+        }
     }
 }

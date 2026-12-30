@@ -6,6 +6,8 @@ interface KeyTarget {
         pressed: Boolean,
     )
 
+    fun capsLock(on: Boolean)
+
     fun typeCodePoint(cp: Int)
 
     fun paste(text: String)

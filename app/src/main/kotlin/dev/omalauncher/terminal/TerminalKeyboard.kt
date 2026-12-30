@@ -28,7 +28,7 @@ class TerminalKeyboard {
      * by a key's meta state, then its own press) is up again after one release, so it can't stay held.
      */
     private val held = mutableSetOf<Int>()
-    private var capsLock = false
+    var capsLock = false
 
     val mods get() =
         (if (KEY_LEFTSHIFT in held || KEY_RIGHTSHIFT in held) Vt.SHIFT else 0) or
