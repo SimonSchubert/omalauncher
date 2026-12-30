@@ -50,6 +50,12 @@ class TerminalWindows(
 
     operator fun get(id: String?): Window? = open[id]
 
+    fun withoutCard(
+        command: String?,
+        name: String,
+        shown: Set<String>,
+    ): Window? = open.values.firstOrNull { it.command == command && it.name == name && it.session != null && it.id !in shown }
+
     fun start(
         window: Window,
         cols: Int,
