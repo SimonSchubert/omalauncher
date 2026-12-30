@@ -76,6 +76,11 @@ import dev.omalauncher.widgets.lang.OwlKind
 import dev.omalauncher.widgets.lang.Program
 import dev.omalauncher.widgets.market.CatalogEntry
 import dev.omalauncher.widgets.render.LiveWallpaper
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.withFrameNanos
+import dev.omalauncher.widgets.StoreSource
 
 private val DetailIconSize = 48.dp
 
@@ -346,6 +351,7 @@ internal fun Detail(
                 BasicText(stringResource(R.string.store_changed_since_approval), style = Mono.copy(color = Palette.red, fontSize = TextSize.Small))
             }
         }
+        SourceDisclosure(market, e)
         for (c in along) {
             Spacer(Modifier.height(4.dp))
             BasicText("${c.e.name} · ${category(c.e)}", style = Mono.copy(color = Palette.accent, fontSize = TextSize.Small))
@@ -353,6 +359,44 @@ internal fun Detail(
         }
     }
 }
+
+@Composable
+private fun SourceDisclosure(
+    market: Market,
+    e: CatalogEntry,
+) {
+    var shown by remember { mutableStateOf(false) }
+    var source by remember(e) { mutableStateOf<StoreSource?>(null) }
+    val scroll = remember { BringIntoViewRequester() }
+    LaunchedEffect(e, shown) {
+        if (shown && source !is StoreSource.Loaded) {
+            source = null
+            source = market.source(e)
+        }
+    }
+    LaunchedEffect(shown, source) {
+        if (shown) {
+            withFrameNanos {}
+            scroll.bringIntoView()
+        }
+    }
+    Column(Modifier.bringIntoViewRequester(scroll), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        BracketAction(stringResource(if (shown) R.string.store_hide_source else R.string.store_show_source), Palette.accent) { shown = !shown }
+        if (shown) SourceFiles(source)
+    }
+}
+
+@Composable
+private fun SourceFiles(source: StoreSource?) =
+    when (source) {
+        null -> Caption(stringResource(R.string.store_loading))
+        is StoreSource.Failed -> BasicText(source.message.resolve(), style = Mono.copy(color = Palette.red, fontSize = TextSize.Small))
+        is StoreSource.Loaded ->
+            for (file in source.files) {
+                if (source.files.size > 1) Caption(file.name)
+                CodeBlock(file.text)
+            }
+    }
 
 @Composable
 private fun GoesWith(
