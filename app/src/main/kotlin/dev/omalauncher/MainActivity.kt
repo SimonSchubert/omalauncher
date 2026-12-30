@@ -195,6 +195,11 @@ class MainActivity : ComponentActivity() {
         return super.dispatchKeyEvent(event) || escapeAsBack(event)
     }
 
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus && application is App) runtime.server.clipboardChanged()
+    }
+
     override fun onStart() {
         super.onStart()
         runtime.widgets.homeStarted()
