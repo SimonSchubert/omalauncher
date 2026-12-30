@@ -41,6 +41,7 @@
     <string name="files_edit">編輯</string>
     <string name="files_open_with">開啟方式…</string>
     <string name="files_share">分享</string>
+    <string name="files_open_in_app">在 Android 應用程式中開啟</string>
     <string name="files_move_here">移到此處</string>
     <string name="files_paste_here">貼上到此處</string>
 

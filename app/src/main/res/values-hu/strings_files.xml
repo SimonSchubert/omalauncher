@@ -43,6 +43,7 @@
     <string name="files_edit">szerkesztés</string>
     <string name="files_open_with">megnyitás ezzel…</string>
     <string name="files_share">megosztás</string>
+    <string name="files_open_in_app">megnyitás Android-alkalmazásban</string>
     <string name="files_move_here">áthelyezés ide</string>
     <string name="files_paste_here">beillesztés ide</string>
     <string name="editor_title">Szerkesztő</string>

@@ -43,6 +43,7 @@
     <string name="files_edit">redigera</string>
     <string name="files_open_with">öppna med…</string>
     <string name="files_share">dela</string>
+    <string name="files_open_in_app">öppna i Android-app</string>
     <string name="files_move_here">flytta hit</string>
     <string name="files_paste_here">klistra in här</string>
     <string name="editor_title">Redigerare</string>

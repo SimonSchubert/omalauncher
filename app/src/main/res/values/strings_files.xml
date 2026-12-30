@@ -59,6 +59,7 @@
     <string name="files_edit">edit</string>
     <string name="files_open_with">open with…</string>
     <string name="files_share">share</string>
+    <string name="files_open_in_app">open in Android app</string>
     <string name="files_move_here">move here</string>
     <string name="files_paste_here">paste here</string>
 
