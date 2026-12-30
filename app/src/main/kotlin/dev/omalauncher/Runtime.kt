@@ -71,6 +71,7 @@ import dev.omalauncher.terminal.TerminalLibrary
 import dev.omalauncher.ui.WindowManager
 import dev.omalauncher.ui.ShortcutLooks
 import dev.omalauncher.upgrade.Provisioner
+import dev.omalauncher.upgrade.appStamp
 import dev.omalauncher.wayland.AndroidClipboard
 import dev.omalauncher.linux.GuestImages
 import dev.omalauncher.wayland.OutputInfo
@@ -195,7 +196,14 @@ class Runtime(
 
     private val dns = LinuxDns(context, proot.rootfs)
 
-    private val launcherFiles = Provisioner(proot.filesDir, LauncherData.LAUNCHER_MANIFEST, listOf(widgets::managed, style::managed))
+    private val launcherFiles =
+        Provisioner(
+            proot.filesDir,
+            LauncherData.LAUNCHER_MANIFEST,
+            listOf(widgets::managed, style::managed),
+            cache = File(context.cacheDir, "launcher-managed.cache"),
+            stamp = { appStamp(context) },
+        )
 
     private val provisioner: Provisioner =
         Provisioner(
