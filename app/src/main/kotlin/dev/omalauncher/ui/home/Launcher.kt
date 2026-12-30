@@ -271,6 +271,9 @@ private fun DesktopScreen(
                     UpPanel(runtime, state, drawer, hidden, Modifier.placedWhile { panelShown }.then(slide).then(keys))
                 }
             }
+            if (panelShown && runtime.widgets.drawerLoading) {
+                BasicText(stringResource(R.string.pages_loading), Modifier.align(Alignment.Center).then(slide), style = Mono.copy(color = Palette.muted))
+            }
             if (!panelShown) RemovedBar(runtime, state, Modifier.align(Alignment.BottomCenter))
         }
         if (!railShown && !state.namingFolder && (!runtime.terminals.typing || runtime.terminals.keyboardLeaving)) {

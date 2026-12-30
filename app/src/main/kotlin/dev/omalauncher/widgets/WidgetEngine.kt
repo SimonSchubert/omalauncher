@@ -696,7 +696,11 @@ class WidgetEngine(
                 if (written) delay(200)
                 changes.tryReceive()
                 val files = withContext(Dispatchers.IO) { widgetFiles() }
-                if (!loaded) reload(withContext(Dispatchers.IO) { files.filter { !isApp(it) } }, complete = false)
+                if (!loaded) {
+                    val kinds = withContext(Dispatchers.IO) { files.associateWith(::kindOf) }
+                    reload(files.filter { !kinds.getValue(it).loadsAfterHome }, complete = false)
+                    reload(files.filter { kinds.getValue(it) != OwlKind.App }, complete = false)
+                }
                 reload(files)
             }
         }
@@ -705,7 +709,7 @@ class WidgetEngine(
     private fun widgetFiles() = dir.listFiles { f -> (!f.name.startsWith(".") || f.name == STOCK_DRAWER || f.name == STOCK_KEYBAR || f.name == STOCK_STRIP) && f.extension == "owl" }.orEmpty().sortedBy { it.name }
 
     @WorkerThread
-    private fun isApp(file: File) = runCatching { OwlKind.of(file.readText()) == OwlKind.App }.getOrDefault(false)
+    private fun kindOf(file: File) = runCatching { OwlKind.of(file.readText()) }.getOrDefault(OwlKind.Widget)
 
     private val unsized = HashSet<String>()
 
@@ -835,6 +839,8 @@ class WidgetEngine(
 
     var allLoaded by mutableStateOf(false)
         private set
+
+    val drawerLoading get() = !allLoaded && drawerPanel() == null
 
     private fun isLive(spec: WidgetSpec): Boolean {
         if (!missing[spec.file.name].isNullOrEmpty()) return false

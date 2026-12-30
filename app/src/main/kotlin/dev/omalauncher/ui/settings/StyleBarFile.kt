@@ -70,12 +70,13 @@ internal fun BarFileOption(
     texts: BarTexts,
 ) {
     val spec = runtime.widgets.specs.firstOrNull { it.file.name == texts.file }
+    val loading = spec == null && !runtime.widgets.allLoaded
     val file = File(runtime.widgets.dir, texts.file)
     val stockFile = File(runtime.widgets.dir, texts.stockFile)
     val stock = remember(spec) { spec != null && runCatching { spec.file.readBytes().contentEquals(stockFile.readBytes()) }.getOrDefault(false) }
     val scope = rememberCoroutineScope()
     var restoring by remember { mutableStateOf(false) }
-    val actions = listOfNotNull(BarAction.Edit.takeIf { spec != null }, BarAction.Stock.takeIf { !stock })
+    val actions = listOfNotNull(BarAction.Edit.takeIf { spec != null }, BarAction.Stock.takeIf { !stock && !loading })
 
     fun restore() {
         scope.launch(Dispatchers.IO) { runCatching { stockFile.copyTo(file, overwrite = true) } }
@@ -86,15 +87,25 @@ internal fun BarFileOption(
             BasicText(
                 stringResource(
                     when {
+                        loading -> R.string.pages_loading
                         spec == null -> texts.removed
                         spec.program == null -> R.string.style_keybar_errors
                         stock -> texts.stock
                         else -> texts.edited
                     },
                 ),
-                style = Mono.copy(color = if (spec != null && spec.program == null) Palette.red else Palette.foreground),
+                style =
+                    Mono.copy(
+                        color =
+                            when {
+                                loading -> Palette.muted
+                                spec != null && spec.program == null -> Palette.red
+                                else -> Palette.foreground
+                            },
+                    ),
             )
         },
+        enabled = actions.isNotEmpty(),
     ) { close ->
         val labels = mapOf(BarAction.Edit to stringResource(R.string.style_keybar_edit), BarAction.Stock to stringResource(texts.backToStock))
         ChoicePopup(actions, null, BelowAnchorStart, onDismiss = close, onPick = { action ->
@@ -104,7 +115,7 @@ internal fun BarFileOption(
             }
         }, label = { labels.getValue(it) })
     }
-    OptionHint(if (spec == null) stringResource(texts.gone, file.name) else file.name)
+    OptionHint(if (spec == null && !loading) stringResource(texts.gone, file.name) else file.name)
     if (restoring) {
         ConfirmDialog(
             stringResource(texts.restoreTitle),

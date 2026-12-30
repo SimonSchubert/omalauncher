@@ -114,6 +114,7 @@ internal fun FontOption(
 internal fun DropdownOption(
     label: String,
     value: @Composable RowScope.() -> Unit,
+    enabled: Boolean = true,
     popup: @Composable (close: () -> Unit) -> Unit,
 ) {
     var open by remember { mutableStateOf(false) }
@@ -123,14 +124,14 @@ internal fun DropdownOption(
             Row(
                 Modifier
                     .frame(1.dp, Palette.border, radius = 12.dp)
-                    .clickable { open = !open }
-                    .padding(start = 14.dp, end = 10.dp, top = 8.dp, bottom = 8.dp),
+                    .clickable(enabled = enabled) { open = !open }
+                    .padding(start = 14.dp, end = if (enabled) 10.dp else 14.dp, top = 8.dp, bottom = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 value()
-                Symbol(if (open) Glyph.ChevronUp else Glyph.ChevronDown, Palette.muted, Modifier.padding(start = 6.dp))
+                if (enabled) Symbol(if (open) Glyph.ChevronUp else Glyph.ChevronDown, Palette.muted, Modifier.padding(start = 6.dp))
             }
-            if (open) popup { open = false }
+            if (open && enabled) popup { open = false }
         }
     }
 }
