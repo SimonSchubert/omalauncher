@@ -191,6 +191,8 @@ internal fun SelectionBar(
     onShare: (() -> Unit)?,
     onOpenWith: (() -> Unit)?,
     onEdit: (() -> Unit)?,
+    onCompressZip: (() -> Unit)?,
+    onCompressTar: (() -> Unit)?,
 ) {
     var menu by remember { mutableStateOf(false) }
     BottomBar(modifier) {
@@ -208,6 +210,8 @@ internal fun SelectionBar(
                         onEdit?.let { stringResource(R.string.files_edit) to it },
                         onOpenWith?.let { stringResource(R.string.files_open_with) to it },
                         onShare?.let { stringResource(R.string.files_share) to it },
+                        onCompressZip?.let { stringResource(R.string.files_compress_zip) to it },
+                        onCompressTar?.let { stringResource(R.string.files_compress_tar) to it },
                     ),
                     onDismiss = { menu = false },
                     alignment = Alignment.BottomEnd,

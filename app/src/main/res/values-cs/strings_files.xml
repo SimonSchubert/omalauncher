@@ -47,6 +47,8 @@
     <string name="files_edit">upravit</string>
     <string name="files_open_with">otevřít v…</string>
     <string name="files_share">sdílet</string>
+    <string name="files_compress_zip">komprimovat do .zip</string>
+    <string name="files_compress_tar">komprimovat do .tar</string>
     <string name="files_move_here">přesunout sem</string>
     <string name="files_paste_here">vložit sem</string>
     <string name="editor_title">Editor</string>

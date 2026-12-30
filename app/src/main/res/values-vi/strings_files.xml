@@ -44,6 +44,8 @@
     <string name="files_edit">chỉnh sửa</string>
     <string name="files_open_with">mở bằng…</string>
     <string name="files_share">chia sẻ</string>
+    <string name="files_compress_zip">nén thành .zip</string>
+    <string name="files_compress_tar">nén thành .tar</string>
     <string name="files_move_here">di chuyển tới đây</string>
     <string name="files_paste_here">dán vào đây</string>
 

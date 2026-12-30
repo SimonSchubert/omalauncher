@@ -43,6 +43,8 @@
     <string name="files_edit">muokkaa</string>
     <string name="files_open_with">avaa sovelluksella…</string>
     <string name="files_share">jaa</string>
+    <string name="files_compress_zip">pakkaa .zip-muotoon</string>
+    <string name="files_compress_tar">pakkaa .tar-muotoon</string>
     <string name="files_move_here">siirrä tänne</string>
     <string name="files_paste_here">liitä tänne</string>
 

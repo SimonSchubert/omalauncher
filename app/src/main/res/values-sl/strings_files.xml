@@ -47,6 +47,8 @@
     <string name="files_edit">uredi</string>
     <string name="files_open_with">odpri z…</string>
     <string name="files_share">deli</string>
+    <string name="files_compress_zip">stisni v .zip</string>
+    <string name="files_compress_tar">stisni v .tar</string>
     <string name="files_move_here">premakni sem</string>
     <string name="files_paste_here">prilepi sem</string>
     <string name="editor_title">Urejevalnik</string>

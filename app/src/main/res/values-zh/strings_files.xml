@@ -41,6 +41,8 @@
     <string name="files_edit">编辑</string>
     <string name="files_open_with">打开方式…</string>
     <string name="files_share">分享</string>
+    <string name="files_compress_zip">压缩为 .zip</string>
+    <string name="files_compress_tar">压缩为 .tar</string>
     <string name="files_move_here">移到此处</string>
     <string name="files_paste_here">粘贴到此处</string>
 
