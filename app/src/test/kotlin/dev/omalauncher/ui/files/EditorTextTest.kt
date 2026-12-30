@@ -53,14 +53,14 @@ class EditorTextTest {
     }
 
     @Test fun missingFileIsEmpty() {
-        assertEquals(EditorFile.Text("", crlf = false, version = sha256Hex(ByteArray(0))), readEditorFile(tmp.root.resolve("new.txt")))
+        assertEquals(EditorFile.Text("", original = "", version = sha256Hex(ByteArray(0))), readEditorFile(tmp.root.resolve("new.txt")))
     }
 
     @Test fun crlfComesBackOnSave() {
         val file = tmp.newFile("dos.ini").apply { writeText("a=1\r\nb=2\r\n") }
         val read = readEditorFile(file) as EditorFile.Text
         assertEquals("a=1\nb=2\n", read.text)
-        assertArrayEquals("a=1\r\nb=2\r\n".toByteArray(), encodeEditorText(read.text, read.crlf))
+        assertArrayEquals("a=1\r\nb=2\r\n".toByteArray(), withLineEndingsOf(read.original, read.text).toByteArray())
     }
 
     @Test fun binaryAndBigFilesAreLeftToMicro() {
@@ -113,5 +113,26 @@ class EditorTextTest {
         val keys = uniqueKeys(listOf("/a", "/b", "/a", "/a"))
         assertEquals(listOf("/a", "/b"), keys.take(2))
         assertEquals(4, keys.toSet().size)
+    }
+
+    @Test fun mixedLineEndingsAreKeptAsTheyAre() {
+        val file = tmp.newFile()
+        val bytes = "#!/bin/bash\necho a\r\necho b\n".toByteArray()
+        file.writeBytes(bytes)
+        val read = readEditorFile(file) as EditorFile.Text
+        assertArrayEquals(bytes, withLineEndingsOf(read.original, read.text).toByteArray())
+    }
+
+    @Test fun editedLinesKeepTheirOwnEnding() {
+        val mixed = "echo a\r\necho b\necho c\r\n"
+        assertEquals("echo a x\r\necho b\necho c\r\n", withLineEndingsOf(mixed, "echo a x\necho b\necho c\n"))
+        assertEquals("echo a\r\nnew\r\necho b\necho c\r\n", withLineEndingsOf(mixed, "echo a\nnew\necho b\necho c\n"))
+        assertEquals("echo b\necho c\r\n", withLineEndingsOf(mixed, "echo b\necho c\n"))
+        assertEquals("", withLineEndingsOf(mixed, ""))
+    }
+
+    @Test fun linesAddedToACrlfFileAreCrlf() {
+        assertEquals("top\r\na\r\nb\r\nc\r\nd", withLineEndingsOf("a\r\nb", "top\na\nb\nc\nd"))
+        assertEquals("a\nb", withLineEndingsOf("", "a\nb"))
     }
 }

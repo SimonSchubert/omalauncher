@@ -194,7 +194,7 @@ private fun EditorBody(
     val saving = remember { EditorSave() }
     var saved by remember { mutableStateOf(file.text) }
     var version by remember { mutableStateOf(unsaved?.version ?: file.version) }
-    var crlf by remember { mutableStateOf(file.crlf) }
+    var original by remember { mutableStateOf(file.original) }
     val dirty by remember { derivedStateOf { !state.text.contentEquals(saved) } }
     val indent = remember { indentUnit(file.text) }
     val canUnwrap = remember { fitsUnwrapped(state.text.toString()) }
@@ -222,7 +222,8 @@ private fun EditorBody(
         then: () -> Unit,
     ): Boolean {
         val opened = version
-        val bytes = encodeEditorText(text, crlf)
+        val content = withLineEndingsOf(original, text)
+        val bytes = content.toByteArray()
         val written =
             withContext(Dispatchers.IO) {
                 runCatching {
@@ -238,6 +239,7 @@ private fun EditorBody(
         when (written.getOrNull()) {
             true -> {
                 version = sha256Hex(bytes)
+                original = content
                 saved = text
             }
             false -> changedOutside = ChangedOutside(then)
@@ -261,7 +263,7 @@ private fun EditorBody(
             read.onFailure { toast(resources.getString(R.string.editor_cant_read, name, resources.fileError(it))) }
             when (val now = read.getOrNull()) {
                 is EditorFile.Text -> {
-                    crlf = now.crlf
+                    original = now.original
                     version = now.version
                     saved = now.text
                     match = null
