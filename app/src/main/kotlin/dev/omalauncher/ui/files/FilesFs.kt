@@ -108,7 +108,7 @@ internal class FilesFs(
                 else -> {
                     // A phone folder can't hold a link.
                     val target = writable(dir)
-                    phone.copyOut(guest.host(path), target, freeName(phone.list(target).map { it.name }, path.substringAfterLast('/')))
+                    phone.copyOut(guest.host(path), target, freeName(phone.list(target).map { it.name }, path.substringAfterLast('/')), guest::contentOf)
                 }
             }
             if (move) delete(path)
