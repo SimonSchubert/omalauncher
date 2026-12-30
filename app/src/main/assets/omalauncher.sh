@@ -14,8 +14,9 @@ usage() {
 usage: omalauncher location       {lat, lon, accuracy (metres), time}, approximate
        omalauncher calendar [days]
                                   the events still to come from today on, 14 days
-                                  unless given: [{id, eventId, title, start, end,
-                                  allDay, calendar, color, location}]
+                                  unless given (at most 366): [{id, eventId,
+                                  title, start, end, allDay, calendar, color,
+                                  location}]
        omalauncher airpods        the connected AirPods: batteries, mode, settings
        omalauncher airpods <control> [value]
                                   off, anc, transparency, adaptive, next;
@@ -112,7 +113,7 @@ usage: omalauncher location       {lat, lon, accuracy (metres), time}, approxima
                                   others 13)
        omalauncher screen wait <text> [seconds]
                                   until a node with that text shows (10 s
-                                  unless given): prints that node
+                                  unless given, at most 90): prints that node
        omalauncher screen back | home | recents
                                   Android's back, home and recent apps
        omalauncher screen notifications | quick
@@ -133,7 +134,8 @@ usage: omalauncher location       {lat, lon, accuracy (metres), time}, approxima
 Words that start with - are kept for options; put -- before one meant as
 a title, text or file (omalauncher notify -- "-5 degrees out").
 /sdcard holds only files Linux put there itself (any in Download and
-Documents); the rest of the phone's files are reached through the folders.
+Documents, pictures in Pictures); the rest of the phone's files are reached
+through the folders.
 With "all files" on in the launcher's settings (permissions; only in the
 launcher from GitHub or F-Droid), /sdcard holds all of them.
 Times are Unix seconds. Prints JSON and exits 0, or says why not on stderr:
@@ -143,6 +145,11 @@ Times are Unix seconds. Prints JSON and exits 0, or says why not on stderr:
      settings for the app (notifications: the launcher's settings, permissions;
      a phone folder: the launcher's settings, permissions); or the user said no
   4  the launcher isn't running or didn't answer
+
+Other commands of the launcher's: owl-check and owl-send (home-screen widgets),
+omarchy-edit <file> (its editor), omarchy-files [folder] (its file manager),
+omaterminal (a terminal window), omarchy-voice (the voice screen) and xdg-open
+<link> (Android's browser). ~/.config/omalauncher/AGENTS.md explains it all.
 USAGE
   exit $code
 }

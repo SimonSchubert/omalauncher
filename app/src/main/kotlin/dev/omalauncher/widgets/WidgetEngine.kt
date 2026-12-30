@@ -912,7 +912,7 @@ class WidgetEngine(
     fun guestManaged(): List<Managed> =
         listOf(Managed.text(File(proot.home, GUEST_GUIDE), Policy.Owned) { AgentGuide.guide(limits) }) +
             listOf("AGENTS.md", "CLAUDE.md").map { Managed.text(File(proot.home, it), Policy.Seeded) { AgentGuide.guideCopy(limits) } } +
-            AgentGuide.GLOBAL_FILES.map { Managed.text(File(proot.home, it), Policy.Seeded) { AgentGuide.pointer(limits) } } +
+            AgentGuide.globalFiles(proot.home).map { Managed.text(it, Policy.Seeded) { AgentGuide.pointer(limits) } } +
             listOf("owl-check", "owl-send").map { bin ->
                 Managed.asset(context, "$bin.sh", File(proot.rootfs, "usr/local/bin/$bin"), Policy.Owned, executable = true)
             }

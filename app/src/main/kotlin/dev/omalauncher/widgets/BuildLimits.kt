@@ -13,12 +13,14 @@ internal class BuildLimits(
     val readsCallLog: Boolean,
     val usesScreen: Boolean,
     val reachesAllFiles: Boolean,
+    val countsSteps: Boolean,
 ) {
     fun warnings(program: Program): List<String> {
         val kinds = program.globals.filterIsInstance<Global.Source>().map { it.kind }.toSet()
         return buildList {
             if (!readsTexts && "android.sms" in kinds) add(NO_TEXTS)
             if (!readsCallLog && "android.calls" in kinds) add(NO_CALL_LOG)
+            if (!countsSteps && "android.steps" in kinds) add(NO_STEPS)
         }
     }
 
@@ -30,18 +32,19 @@ internal class BuildLimits(
 
     private val cant: String
         get() {
-            if (readsTexts && readsCallLog) return ""
+            if (readsTexts && readsCallLog && countsSteps) return ""
             val cant =
                 listOfNotNull(
                     if (readsTexts) null else "text messages",
                     if (readsCallLog) null else "the call log",
+                    if (countsSteps) null else "the steps walked",
                 ).joinToString(" or ")
             return "\n## What this launcher can't read\n\n" +
-                "This is the launcher from Google Play, which can't read $cant: Play allows that only to the phone's " +
-                "messaging and phone apps.\n" +
+                "This is the launcher from Google Play, which can't read $cant: Play restricts which apps may.\n" +
                 (if (readsTexts) "" else "- $NO_TEXTS\n") +
                 (if (readsCallLog) "" else "- $NO_CALL_LOG\n") +
-                "\nWhen the user asks for a messages app, a widget of texts or login codes, or a call history, say that this " +
+                (if (countsSteps) "" else "- $NO_STEPS\n") +
+                "\nWhen the user asks for a messages app, a widget of texts or login codes, a call history or a step counter, say that this " +
                 "launcher can't read them before writing anything, and offer what works here instead.\n"
         }
 
@@ -99,12 +102,17 @@ internal class BuildLimits(
                 "only calls seen in notifications from the user's calls(\"request\") on, none from before. Contacts, " +
                 "calling and a keypad work; a history of past calls doesn't."
 
+        const val NO_STEPS =
+            "android.steps counts nothing in this launcher (the one from Google Play): `available` is false and `today` " +
+                "stays 0, and `omalauncher steps` says there is no step counter."
+
         fun of(context: Context) =
             BuildLimits(
                 readsTexts = context.declares(Manifest.permission.READ_SMS),
                 readsCallLog = context.declares(Manifest.permission.READ_CALL_LOG),
                 usesScreen = ScreenAgent.declared(context),
                 reachesAllFiles = PhoneStorage.canAskForAllFiles(context),
+                countsSteps = context.declares(Manifest.permission.ACTIVITY_RECOGNITION),
             )
     }
 }
