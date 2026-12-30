@@ -295,8 +295,12 @@ fun HomeScreen(
         onDispose { state.onHomeAgain = {} }
     }
     LaunchedEffect(state.requestedPage) {
-        state.requestedPage?.let { slotOf(it).takeIf { i -> i >= 0 }?.let { i -> pager.animateScrollToPage(i) } }
-        state.requestedPage = null
+        val page = state.requestedPage ?: return@LaunchedEffect
+        try {
+            slotOf(page).takeIf { it >= 0 }?.let { pager.animateScrollToPage(it) }
+        } finally {
+            if (state.requestedPage == page) state.requestedPage = null
+        }
     }
 
     fun remove(item: HomeItem) {
