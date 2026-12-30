@@ -1,6 +1,8 @@
 package dev.omalauncher.ui.store
 
 import dev.omalauncher.widgets.lang.OwlKind
+import dev.omalauncher.widgets.market.Partner
+import dev.omalauncher.widgets.market.StoreLink
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -34,6 +36,29 @@ class StoreNavTest {
         assertNull(nav.open)
         nav.back(wide = false)
         assertEquals(clock, nav.open)
+    }
+
+    @Test fun aLinkedEntryOpensAndBackShowsTheStore() {
+        val nav = StoreNav(StoreLink.Entry(Partner(OwlKind.App, "ann/radio")))
+        assertEquals(radio, nav.open)
+        nav.back(wide = false)
+        assertFalse(nav.canGoBack(wide = false))
+    }
+
+    @Test fun aLinkedAuthorOpensAndBackShowsTheStore() {
+        val nav = StoreNav(StoreLink.Author("ann"))
+        assertEquals("ann" to null, nav.author to nav.open)
+        nav.back(wide = false)
+        assertFalse(nav.canGoBack(wide = false))
+    }
+
+    @Test fun onlyAnEntryTheStoreNoLongerHasIsClosed() {
+        val nav = StoreNav(StoreLink.Entry(Partner(OwlKind.Widget, "ann/clock")))
+        assertNull(nav.closeMissing(OwlKind.Face, emptySet()))
+        assertNull(nav.closeMissing(OwlKind.Widget, setOf("ann/clock")))
+        assertEquals(clock, nav.open)
+        assertEquals("ann/clock", nav.closeMissing(OwlKind.Widget, setOf("ann/other")))
+        assertNull(nav.open)
     }
 
     @Test fun aWideStoreKeepsTheEntryBesideTheAuthorsList() {

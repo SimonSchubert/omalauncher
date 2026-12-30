@@ -83,6 +83,7 @@ import dev.omalauncher.widgets.WidgetEngine
 import dev.omalauncher.widgets.WidgetSpec
 import dev.omalauncher.widgets.app
 import dev.omalauncher.widgets.lang.Program
+import dev.omalauncher.widgets.market.StoreLink
 import dev.omalauncher.widgets.runtime.Dictation
 import dev.omalauncher.widgets.runtime.PhoneLocation
 import dev.omalauncher.widgets.runtime.StepCounter
@@ -721,6 +722,10 @@ class Runtime(
         homePage: Int? = null,
     ) {
         InstantActivity.startInstantly(context, SettingsActivity.intent(context, page, homePage))
+    }
+
+    fun openStoreLink(link: StoreLink) {
+        InstantActivity.startInstantly(context, SettingsActivity.intent(context, SettingsPage.Store, widgets.activePage, link))
     }
 
     fun openAppStore() = openSettings(SettingsPage.AppStore, widgets.activePage)

@@ -1,9 +1,11 @@
 package dev.omalauncher.ui.settings
 
 import dev.omalauncher.SettingsPage
+import dev.omalauncher.StoreArrival
 import dev.omalauncher.widgets.checkSecretsCommand
 import dev.omalauncher.widgets.publishWidgetCommand
 import dev.omalauncher.widgets.WidgetSpec
+import dev.omalauncher.widgets.market.StoreLink
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -43,6 +45,7 @@ fun SettingsPages(
     runtime: Runtime,
     stack: SnapshotStateList<SettingsPage>,
     homePage: Int,
+    arrival: StoreArrival?,
     onClose: () -> Unit,
 ) {
     val close = { page: SettingsPage -> if (stack.indexOf(page) == 0) onClose() else stack.pop(page) }
@@ -52,7 +55,7 @@ fun SettingsPages(
         stack.toList().forEachIndexed { i, page ->
             key(page) {
                 CompositionLocalProvider(LocalPanelBack provides if (i == 0) null else ({ close(page) })) {
-                    SettingsPage(runtime, page, stack, homePage, onDismiss = { close(page) })
+                    SettingsPage(runtime, page, stack, homePage, arrival, onDismiss = { close(page) })
                 }
             }
         }
@@ -65,6 +68,7 @@ private fun SettingsPage(
     page: SettingsPage,
     stack: SnapshotStateList<SettingsPage>,
     homePage: Int,
+    arrival: StoreArrival?,
     onDismiss: () -> Unit,
 ) {
     val close = onDismiss
@@ -115,7 +119,7 @@ private fun SettingsPage(
                     },
                 )
             }
-        SettingsPage.Store -> Store(runtime, homePage, close)
+        SettingsPage.Store -> key(arrival) { Store(runtime, homePage, close, link = arrival?.link) }
         SettingsPage.FaceStore -> Store(runtime, homePage, close, fullScreen = true)
         SettingsPage.AppStore -> Store(runtime, homePage, close, StoreTab.Apps)
         SettingsPage.PanelStore -> Store(runtime, homePage, close, StoreTab.Panels)
@@ -142,6 +146,7 @@ private fun Store(
     onDismiss: () -> Unit,
     tab: StoreTab = StoreTab.Widgets,
     fullScreen: Boolean = false,
+    link: StoreLink? = null,
 ) = StoreScreen(
     runtime.widgets,
     runtime.agents.installed,
@@ -152,6 +157,7 @@ private fun Store(
     onOpenApp = runtime::openOwlApp,
     initialTab = tab,
     fullScreen = fullScreen,
+    link = link,
 )
 
 @Composable

@@ -107,6 +107,14 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="https" android:host="simonschubert.github.io" android:pathPrefix="/omarchy-widgets/w" />
             </intent-filter>
+            <!-- A store entry or an author's page: https://simonschubert.github.io/omarchy-widgets/s/?entry=widgets/<author>/<name> or ?author=<author> (widgets/market/StoreLink.kt). -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="simonschubert.github.io" android:path="/omarchy-widgets/s" />
+                <data android:path="/omarchy-widgets/s/" />
+            </intent-filter>
         </activity>
 
         <!-- Opens a speech app's "speak now" screen for Speech and hands the words back; shows nothing itself. -->

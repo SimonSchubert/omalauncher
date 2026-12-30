@@ -9,6 +9,7 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -36,32 +37,38 @@ internal fun AuthorEntries(
     modifier: Modifier,
     onOpen: (Listed) -> Unit,
     onOpenApp: (String) -> Unit,
-) = LazyVerticalGrid(
-    columns = GridCells.Adaptive(150.dp),
-    modifier = modifier.fillMaxSize(),
-    state = grid,
-    contentPadding = LocalPanelScrollEnd.current,
-    horizontalArrangement = Arrangement.spacedBy(8.dp),
-    verticalArrangement = Arrangement.spacedBy(8.dp),
 ) {
-    for ((market, listed) in entries.groupBy { it.market }) {
-        val kind = market.kind
-        item(key = "kind:$kind", span = { GridItemSpan(maxLineSpan) }) {
-            Caption(stringResource(R.string.store_tab, stringResource(kindPlural(kind)), listed.size))
-        }
-        items(listed, key = { it.key }, span = { GridItemSpan(if (kind == OwlKind.App) maxLineSpan else 1) }) { l ->
-            val stars = StoreRating.average(ratingsOf(l).values)
-            when (kind) {
-                OwlKind.App -> AppRow(market, l.e, linux, stars, selected = l.key == selected, onOpen = { onOpen(l) }, onOpenApp = onOpenApp)
-                OwlKind.Widget -> Card(market, l.e, theme, linux, stars, selected = l.key == selected) { onOpen(l) }
-                else -> FullScreenCard(market, l.e, theme, linux, stars, selected = l.key == selected) { onOpen(l) }
+    LaunchedEffect(entries.size) {
+        val scrolled = grid.lastScrolledForward || grid.lastScrolledBackward
+        if (!scrolled) grid.requestScrollToItem(0)
+    }
+    LazyVerticalGrid(
+        columns = GridCells.Adaptive(150.dp),
+        modifier = modifier.fillMaxSize(),
+        state = grid,
+        contentPadding = LocalPanelScrollEnd.current,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        for ((market, listed) in entries.groupBy { it.market }) {
+            val kind = market.kind
+            item(key = "kind:$kind", span = { GridItemSpan(maxLineSpan) }) {
+                Caption(stringResource(R.string.store_tab, stringResource(kindPlural(kind)), listed.size))
+            }
+            items(listed, key = { it.key }, span = { GridItemSpan(if (kind == OwlKind.App) maxLineSpan else 1) }) { l ->
+                val stars = StoreRating.average(ratingsOf(l).values)
+                when (kind) {
+                    OwlKind.App -> AppRow(market, l.e, linux, stars, selected = l.key == selected, onOpen = { onOpen(l) }, onOpenApp = onOpenApp)
+                    OwlKind.Widget -> Card(market, l.e, theme, linux, stars, selected = l.key == selected) { onOpen(l) }
+                    else -> FullScreenCard(market, l.e, theme, linux, stars, selected = l.key == selected) { onOpen(l) }
+                }
             }
         }
-    }
-    if (markets.any { it.loading }) {
-        item(key = "loading", span = { GridItemSpan(maxLineSpan) }) { Caption(stringResource(R.string.store_loading)) }
-    }
-    markets.firstNotNullOfOrNull { it.error }?.let { error ->
-        item(key = "error", span = { GridItemSpan(maxLineSpan) }) { BasicText(error.resolve(), style = Mono.copy(color = Palette.red)) }
+        if (markets.any { it.loading }) {
+            item(key = "loading", span = { GridItemSpan(maxLineSpan) }) { Caption(stringResource(R.string.store_loading)) }
+        }
+        markets.firstNotNullOfOrNull { it.error }?.let { error ->
+            item(key = "error", span = { GridItemSpan(maxLineSpan) }) { BasicText(error.resolve(), style = Mono.copy(color = Palette.red)) }
+        }
     }
 }
