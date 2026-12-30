@@ -48,6 +48,11 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
+import androidx.compose.ui.text.LinkAnnotation
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLinkStyles
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import dev.omalauncher.R
@@ -189,6 +194,7 @@ internal fun Detail(
     ratings: Map<String, Double>,
     modifier: Modifier,
     viewing: Boolean,
+    onAuthor: () -> Unit,
     onView: (ImageBitmap, (suspend () -> ImageBitmap?)?) -> Unit,
     onOpen: () -> Unit,
     placement: Placement?,
@@ -240,7 +246,13 @@ internal fun Detail(
                     BasicText(e.name, Modifier.weight(1f, fill = false), style = Mono.copy(fontSize = TextSize.Title))
                     if (e.new) NewBadge()
                 }
-                BasicText("${category(e)} · ${e.author} · v${e.version} · ${e.license}${shapeText(market, e)}", style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small))
+                val about =
+                    buildAnnotatedString {
+                        append("${category(e)} · ")
+                        withLink(LinkAnnotation.Clickable("author", TextLinkStyles(SpanStyle(color = Palette.accent))) { onAuthor() }) { append(e.author) }
+                        append(" · v${e.version} · ${e.license}${shapeText(market, e)}")
+                    }
+                BasicText(about, style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small))
                 AiRating(ratings)
             }
         }

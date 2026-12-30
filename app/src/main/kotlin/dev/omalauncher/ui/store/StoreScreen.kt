@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
@@ -124,44 +125,50 @@ private fun WidgetShelf(
     val market = engine.market(kind)
     val faces = engine.faceMarket.takeIf { kind == OwlKind.Widget }
     val shelves = listOfNotNull(market, faces)
-    val marketRatings = remember(market.entries) { StoreRating.byEntry(market.entries) }
-    val faceRatings = remember(faces?.entries) { faces?.let { StoreRating.byEntry(it.entries) }.orEmpty() }
-    val ratingsOf = { l: Listed -> (if (l.market === faces) faceRatings else marketRatings)[l.e.id].orEmpty() }
-    var open by remember { mutableStateOf<Pair<OwlKind, String>?>(null) }
+    val nav = remember { StoreNav() }
+    val author = nav.author
+    val listedMarkets = if (author != null) engine.markets else shelves
+    val ratings = remember(listedMarkets.map { it.entries }) { listedMarkets.associate { it.kind to StoreRating.byEntry(it.entries) } }
+    val ratingsOf = { l: Listed -> ratings[l.market.kind]?.get(l.e.id).orEmpty() }
+    val authored = author?.let { entriesBy(it, listedMarkets) }
+    val authorGrid = remember(author) { LazyGridState() }
     var message by remember { mutableStateOf<StoreMessage?>(null) }
     var viewing by remember { mutableStateOf<Viewed?>(null) }
     var placing by placings
     val shelf = remember(market, faces, filter) { Shelf(market, faces, filter) }
     LaunchedEffect(kind) { for (m in shelves) launch { m.refresh() } }
-    val detail = open?.let { (k, id) -> shelves.firstOrNull { it.kind == k }?.let { m -> m.entries.firstOrNull { it.id == id }?.let { Listed(m, it) } } }
-    val back = {
-        open = null
-        message = null
-    }
+    LaunchedEffect(author) { if (author != null) for (m in engine.markets) launch { m.refreshIfStale() } }
+    val detail = nav.open?.let { (k, id) -> listedMarkets.firstOrNull { it.kind == k }?.let { m -> m.entries.firstOrNull { it.id == id }?.let { Listed(m, it) } } }
     BoxWithConstraints {
         val wide = maxWidth - (PanelGap + PanelPadding) * 2 >= WideStore
         val alone = detail?.takeIf { !wide }
+        val back = {
+            nav.back(wide)
+            message = null
+        }
+        val canGoBack = nav.canGoBack(wide)
+        BackHandler(enabled = canGoBack, onBack = back)
         OverlayPanel(
-            alone?.e?.name ?: stringResource(storeTitle(kind)),
+            alone?.e?.name ?: author ?: stringResource(storeTitle(kind)),
             onDismiss,
-            onBack = if (alone != null) back else LocalPanelBack.current,
+            onBack = if (canGoBack) back else LocalPanelBack.current,
             scrollsUnderBars = true,
             actions = {
                 if (alone == null) {
-                    RefreshButton(shelves.any { it.loading }) { for (m in shelves) scope.launch { m.refresh() } }
+                    RefreshButton(listedMarkets.any { it.loading }) { for (m in listedMarkets) scope.launch { m.refresh() } }
                 }
             },
         ) {
             BoxWithConstraints {
                 val paneWidth = storePaneWidth(maxWidth)
-                val picked = if (wide) detail ?: shelf.first else detail
+                val picked = if (wide) detail ?: (if (authored != null) authored.firstOrNull() else shelf.first) else detail
                 val select = { l: Listed ->
-                    open = l.market.kind to l.e.id
+                    nav.openEntry(EntryRef(l.market.kind, l.e.id))
                     message = null
                 }
                 val showDetail = @Composable { l: Listed, modifier: Modifier ->
                     val (market, e) = l
-                    val pick = { open = market.kind to e.id }
+                    val pick = { nav.openEntry(EntryRef(market.kind, e.id)) }
                     val companions = companionsOf(engine, e)
                     var skipped by remember(l.key) { mutableStateOf(emptySet<String>()) }
                     LaunchedEffect(l.key) { for (m in e.goesWith.map { engine.market(it.kind) }.distinct()) launch { m.refreshIfStale() } }
@@ -182,6 +189,10 @@ private fun WidgetShelf(
                         ratings = ratingsOf(l),
                         modifier = modifier,
                         viewing = viewing != null,
+                        onAuthor = {
+                            nav.openAuthor(e.author, EntryRef(market.kind, e.id), wide)
+                            message = null
+                        },
                         onView = { image, whole -> viewing = Viewed(image, whole) },
                         onOpen = { market.installedVersion(e)?.let { onOpenApp(it.file) } },
                         placement = market.installedVersion(e)?.let { placement(market.kind, it.file, gestures, themes) },
@@ -222,9 +233,14 @@ private fun WidgetShelf(
                     )
                 }
                 val list = @Composable { modifier: Modifier ->
-                    Column(modifier) {
-                        switch()
-                        StoreList(engine, market, faces, agents, page, theme, filter, shelf, ratingsOf, if (wide) picked?.key else null, Modifier.weight(1f), select, onDismiss, onOpenApp)
+                    val selected = if (wide) picked?.key else null
+                    if (authored != null) {
+                        AuthorEntries(listedMarkets, authored, authorGrid, theme, engine.linux, ratingsOf, selected, modifier, select, onOpenApp)
+                    } else {
+                        Column(modifier) {
+                            switch()
+                            StoreList(engine, market, faces, agents, page, theme, filter, shelf, ratingsOf, selected, Modifier.weight(1f), select, onDismiss, onOpenApp)
+                        }
                     }
                 }
                 when {
@@ -241,10 +257,7 @@ private fun WidgetShelf(
                                 }
                             }
                         }
-                    detail != null -> {
-                        BackHandler(onBack = back)
-                        showDetail(detail, Modifier.padding(top = 8.dp).widthIn(max = ReadingWidth).align(Alignment.TopCenter))
-                    }
+                    detail != null -> showDetail(detail, Modifier.padding(top = 8.dp).widthIn(max = ReadingWidth).align(Alignment.TopCenter))
                     else -> list(Modifier)
                 }
             }
