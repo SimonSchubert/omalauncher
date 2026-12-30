@@ -388,7 +388,9 @@ class Parser private constructor(
                     t.isP(".") -> {
                         next()
                         val nameTok = t
-                        val name = if (t.type == T.Num) next().text else ident("field name")
+                        val path = if (t.type == T.Num) next().text.split('.') else listOf(ident("field name"))
+                        val name = path.last()
+                        for (index in path.dropLast(1)) e = Expr.Member(e, index, nameTok.pos)
                         if (t.isP("(") && !t.nl) {
                             val (args, named) = args()
                             Expr.Call(name, listOf(e) + args, named, nameTok.pos)

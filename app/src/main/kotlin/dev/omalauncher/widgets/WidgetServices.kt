@@ -670,7 +670,11 @@ class WidgetServices(
         done: (ShellResult?) -> Unit,
     ) {
         // Never retried: a shell dying mid-command must not run a side effect twice.
-        scope.launch { done(runCatching { actionShell.run(command, 30, retry = false) }.getOrNull()) }
+        scope.launch {
+            val result = runCatching { actionShell.run(command, 30, retry = false) }.getOrNull()
+            synchronized(recent) { recent.clear() }
+            done(result)
+        }
     }
 
     override suspend fun http(

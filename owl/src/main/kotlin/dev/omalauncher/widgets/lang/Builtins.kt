@@ -289,10 +289,13 @@ object Builtins {
             val f = runCatching { timeFormat(pattern, "en") }.getOrElse { throw WidgetError("bad time pattern '$pattern'") }
             val t = runCatching { f.parse(s) }.getOrNull() ?: return Null
             val today = LocalDate.now(zone)
+            fun part(field: ChronoField) = if (t.isSupported(field)) t.get(field) else null
+            val year = part(ChronoField.YEAR)
+            val month = part(ChronoField.MONTH_OF_YEAR)
             val date =
                 t.query(TemporalQueries.localDate())
-                    ?: if (t.isSupported(ChronoField.MONTH_OF_YEAR) && t.isSupported(ChronoField.DAY_OF_MONTH)) {
-                        runCatching { today.withMonth(t.get(ChronoField.MONTH_OF_YEAR)).withDayOfMonth(t.get(ChronoField.DAY_OF_MONTH)) }.getOrNull() ?: return Null
+                    ?: if (year != null || month != null) {
+                        runCatching { LocalDate.of(year ?: today.year, month ?: 1, part(ChronoField.DAY_OF_MONTH) ?: 1) }.getOrNull() ?: return Null
                     } else {
                         today
                     }
@@ -585,7 +588,7 @@ object Builtins {
                 Builtin(2, 2) { a ->
                     bool(
                         when (val v = a[0]) {
-                            is Lst -> a[1] in v.items
+                            is Lst -> v.items.any { withoutNegativeZero(it) == withoutNegativeZero(a[1]) }
                             is Obj -> a.str(1) in v.fields
                             else -> a.str(0).contains(a.str(1))
                         },
@@ -711,8 +714,8 @@ object Builtins {
             "drop" to Builtin(2, 2) { a -> a.int(1, 0).let { k -> if (a[0] is Str) Str(a.str(0).drop(k.coerceAtLeast(0))) else lst(a.list(0).drop(k.coerceAtLeast(0))) } },
             "first" to Builtin(1, 1) { a -> a.list(0).firstOrNull() ?: Null },
             "last" to Builtin(1, 1) { a -> a.list(0).lastOrNull() ?: Null },
-            "indexOf" to Builtin(2, 2) { a -> n(a.list(0).indexOf(a[1]).toDouble()) },
-            "unique" to Builtin(1, 1) { a -> lst(a.list(0).distinct()) },
+            "indexOf" to Builtin(2, 2) { a -> n(a.list(0).indexOfFirst { withoutNegativeZero(it) == withoutNegativeZero(a[1]) }.toDouble()) },
+            "unique" to Builtin(1, 1) { a -> lst(a.list(0).distinctBy(::withoutNegativeZero)) },
             "chunk" to
                 Builtin(2, 2) { a ->
                     val l = a.list(0)
@@ -907,11 +910,13 @@ object Builtins {
             }
         }
 
+    private fun withoutNegativeZero(v: Value): Value = if (v is Num) Num(v.v + 0.0) else v
+
     private fun equal(
         a: Value,
         b: Value,
     ): Boolean {
-        if (a == b) return true
+        if (a == b || a is Num && b is Num && a.v == b.v) return true
         if (a is Num && b is Str || a is Str && b is Num) return a.num() != null && a.num() == b.num()
         return false
     }
