@@ -50,4 +50,6 @@
     <string name="permissions_location">helyadatok</string>
     <string name="permissions_calendar">naptár</string>
     <string name="permissions_notifications">értesítések</string>
+    <string name="permissions_all_files">minden fájl</string>
+    <string name="permissions_all_files_uses">a telefonod minden fájlja, a linuxnak itt: %1$s · ügynökök, widgetek és a Fájlok</string>
 </resources>

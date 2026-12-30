@@ -50,4 +50,6 @@
     <string name="permissions_location">sijainti</string>
     <string name="permissions_calendar">kalenteri</string>
     <string name="permissions_notifications">ilmoitukset</string>
+    <string name="permissions_all_files">kaikki tiedostot</string>
+    <string name="permissions_all_files_uses">puhelimesi kaikki tiedostot, linuxille kansiossa %1$s · agentit, widgetit ja Tiedostot</string>
 </resources>

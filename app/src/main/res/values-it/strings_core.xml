@@ -50,4 +50,6 @@
     <string name="permissions_location">posizione</string>
     <string name="permissions_calendar">calendario</string>
     <string name="permissions_notifications">notifiche</string>
+    <string name="permissions_all_files">tutti i file</string>
+    <string name="permissions_all_files_uses">tutti i file del telefono, per linux in %1$s · agenti, widget e File</string>
 </resources>

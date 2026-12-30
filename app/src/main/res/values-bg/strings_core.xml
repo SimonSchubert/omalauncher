@@ -50,4 +50,6 @@
     <string name="permissions_location">местоположение</string>
     <string name="permissions_calendar">календар</string>
     <string name="permissions_notifications">известия</string>
+    <string name="permissions_all_files">всички файлове</string>
+    <string name="permissions_all_files_uses">всеки файл на телефона ви, за linux в %1$s · агенти, уиджети и Файлове</string>
 </resources>

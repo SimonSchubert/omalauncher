@@ -134,6 +134,8 @@ Words that start with - are kept for options; put -- before one meant as
 a title, text or file (omalauncher notify -- "-5 degrees out").
 /sdcard holds only files Linux put there itself (any in Download and
 Documents); the rest of the phone's files are reached through the folders.
+With "all files" on in the launcher's settings (permissions; only in the
+launcher from GitHub or F-Droid), /sdcard holds all of them.
 Times are Unix seconds. Prints JSON and exits 0, or says why not on stderr:
   1  nothing to say (no fix yet, no AirPods connected, no such file...)
   2  wrong arguments

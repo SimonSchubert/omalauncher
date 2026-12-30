@@ -50,4 +50,6 @@
     <string name="permissions_location">locație</string>
     <string name="permissions_calendar">calendar</string>
     <string name="permissions_notifications">notificări</string>
+    <string name="permissions_all_files">toate fișierele</string>
+    <string name="permissions_all_files_uses">toate fișierele din telefon, pentru linux în %1$s · agenți, widgeturi și Fișiere</string>
 </resources>

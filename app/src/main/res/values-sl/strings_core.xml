@@ -50,4 +50,6 @@
     <string name="permissions_location">lokacija</string>
     <string name="permissions_calendar">koledar</string>
     <string name="permissions_notifications">obvestila</string>
+    <string name="permissions_all_files">vse datoteke</string>
+    <string name="permissions_all_files_uses">vse datoteke v telefonu, za linux v %1$s · agenti, pripomočki in Datoteke</string>
 </resources>

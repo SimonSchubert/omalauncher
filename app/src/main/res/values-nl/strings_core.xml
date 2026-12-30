@@ -50,4 +50,6 @@
     <string name="permissions_location">locatie</string>
     <string name="permissions_calendar">agenda</string>
     <string name="permissions_notifications">meldingen</string>
+    <string name="permissions_all_files">alle bestanden</string>
+    <string name="permissions_all_files_uses">elk bestand op je telefoon, voor linux in %1$s · agents, widgets en Bestanden</string>
 </resources>

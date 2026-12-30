@@ -28,6 +28,7 @@ import dev.omalauncher.net.LocalNetwork
 import dev.omalauncher.R
 import dev.omalauncher.ScreenAgent
 import dev.omalauncher.Runtime
+import dev.omalauncher.storage.PhoneStorage
 import dev.omalauncher.system.declares
 import dev.omalauncher.system.hasPermission
 import dev.omalauncher.ui.Mono
@@ -162,6 +163,18 @@ fun PermissionsScreen(
                         grants.allows(Manifest.permission.READ_SMS) && grants.allows(Manifest.permission.SEND_SMS),
                         turnOn = { turnOn(askSms, Manifest.permission.READ_SMS, Manifest.permission.SEND_SMS) },
                         turnOff = { turnOff(Manifest.permission.READ_SMS, Manifest.permission.SEND_SMS) },
+                    )
+                } else {
+                    null
+                },
+                if (sdk >= Build.VERSION_CODES.R && PhoneStorage.canAskForAllFiles(context) && (runtime.bootstrap.wanted || PhoneStorage.hasAllFiles())) {
+                    val allFiles: () -> Unit = { runCatching { context.startActivity(PhoneStorage.allFilesSettings(context)) } }
+                    Permission(
+                        R.string.permissions_all_files,
+                        stringResource(R.string.permissions_all_files_uses, PhoneStorage.GUEST),
+                        PhoneStorage.hasAllFiles(),
+                        allFiles,
+                        allFiles,
                     )
                 } else {
                     null

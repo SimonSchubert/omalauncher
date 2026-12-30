@@ -160,7 +160,7 @@ internal class FilesFs(
     companion object {
         const val PHONE = "phone:"
 
-        /** /sdcard has only Linux's own files; a folder the user granted has everyone's. */
+        /** Without all files access, /sdcard has only Linux's own files; a folder the user granted has everyone's. */
         fun viaGrant(
             path: String,
             grants: List<Pair<String, String>>,

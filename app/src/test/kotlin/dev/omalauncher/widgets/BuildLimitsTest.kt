@@ -7,8 +7,8 @@ import org.junit.Test
 import java.io.File
 
 class BuildLimitsTest {
-    private val play = BuildLimits(readsTexts = false, readsCallLog = false, usesScreen = false)
-    private val github = BuildLimits(readsTexts = true, readsCallLog = true, usesScreen = true)
+    private val play = BuildLimits(readsTexts = false, readsCallLog = false, usesScreen = false, reachesAllFiles = false)
+    private val github = BuildLimits(readsTexts = true, readsCallLog = true, usesScreen = true, reachesAllFiles = true)
 
     private fun example(name: String) = Compiler.compile(File("src/main/assets/widgets/examples/$name.owl").readText())
 
@@ -37,6 +37,13 @@ class BuildLimitsTest {
         val guide = AgentGuide.guide(github)
         assertTrue(guide.endsWith(BuildLimits.SCREEN))
         assertTrue(!guide.contains("Google Play"))
+    }
+
+    @Test fun onlyGithubGuideOffersAllFiles() {
+        assertTrue(AgentGuide.guide(github).contains(BuildLimits.ALL_FILES))
+        assertTrue(AgentGuide.guide(play).contains(BuildLimits.OWN_FILES))
+        for (limits in listOf(github, play)) assertTrue(!AgentGuide.guide(limits).contains("{storage}"))
+        assertTrue(!AgentGuide.guide(play).contains("\"all files\""))
     }
 
     @Test fun agentsReadWhatTheyCanDoBeforeAnythingElse() {

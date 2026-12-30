@@ -102,8 +102,13 @@ to talk, hold to go back to the conversation, drag it onto the × to end it.
 
 ### Phone files
 
-The launcher asks for no storage permission. Linux has `/sdcard`, but Android
-shows it only the files Linux saved there itself: what it puts in
+Linux has the phone's storage at `/sdcard`. In the build from GitHub or F-Droid,
+turn on "all files" in settings, permissions, and it holds every file on it, for
+Files, agents, widgets and scripts (Android 11 and newer; not memory cards).
+Android keeps `/sdcard/Android/data` closed even then.
+
+Without it, and in the Play build, which can't ask for it, Android shows
+`/sdcard` only the files Linux saved there itself: what it puts in
 `/sdcard/Download` or `/sdcard/Documents` (pictures in `/sdcard/Pictures`), your
 other apps see too (Android 11 and newer). For your own photos, downloads and
 documents, add folders at the top of settings, permissions, in Android's folder

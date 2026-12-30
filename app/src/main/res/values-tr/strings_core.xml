@@ -50,4 +50,6 @@
     <string name="permissions_location">konum</string>
     <string name="permissions_calendar">takvim</string>
     <string name="permissions_notifications">bildirimler</string>
+    <string name="permissions_all_files">tüm dosyalar</string>
+    <string name="permissions_all_files_uses">telefonundaki tüm dosyalar, linux için %1$s içinde · ajanlar, widget’lar ve Dosyalar</string>
 </resources>

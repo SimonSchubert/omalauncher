@@ -17,6 +17,8 @@ internal object AgentGuide {
 
     private const val LINUX_SECTION = "\n\n## This Linux"
 
+    private const val STORAGE = "{storage}"
+
     private val GUIDE =
         """
         # omalauncher
@@ -38,8 +40,8 @@ internal object AgentGuide {
 
         ## Files and apps
 
-        /sdcard is the phone's own storage, but it shows only the files Linux put there itself: save files for the
-        user's other apps in /sdcard/Download or /sdcard/Documents (pictures in /sdcard/Pictures). The user's other
+        $STORAGE
+        Save files for the user's other apps in /sdcard/Download or /sdcard/Documents (pictures in /sdcard/Pictures). The user's other
         files are in the phone folders they let Linux reach, which have no path: `omalauncher folders` lists them,
         `omalauncher ls`, `get` and `put` list and copy files in and out, and `omalauncher pick` lets the user choose
         any file on the phone. What the user shares to Linux from another app's share sheet is saved in ~/Downloads,
@@ -109,7 +111,7 @@ internal object AgentGuide {
 
     fun pointer(limits: BuildLimits) = GLOBAL_POINTER + "\n" + limits.abilities
 
-    fun guide(limits: BuildLimits) = GUIDE.replaceFirst(LINUX_SECTION, "\n\n" + limits.abilities + LINUX_SECTION.drop(1)) + limits.guide
+    fun guide(limits: BuildLimits) = GUIDE.replaceFirst(LINUX_SECTION, "\n\n" + limits.abilities + LINUX_SECTION.drop(1)).replaceFirst(STORAGE, limits.storage) + limits.guide
 
     fun guideCopy(limits: BuildLimits) =
         guide(limits).replaceFirst(

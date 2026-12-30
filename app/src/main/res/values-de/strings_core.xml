@@ -50,4 +50,6 @@
     <string name="permissions_location">standort</string>
     <string name="permissions_calendar">kalender</string>
     <string name="permissions_notifications">benachrichtigungen</string>
+    <string name="permissions_all_files">alle dateien</string>
+    <string name="permissions_all_files_uses">jede datei auf deinem smartphone, für linux in %1$s · agenten, widgets und Dateien</string>
 </resources>

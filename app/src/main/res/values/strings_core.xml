@@ -62,4 +62,8 @@
     <string name="permissions_location">location</string>
     <string name="permissions_calendar">calendar</string>
     <string name="permissions_notifications">notifications</string>
+    <!-- A permission's name, as Android's "All files access" -->
+    <string name="permissions_all_files">all files</string>
+    <!-- What all files access is for; %1$s: where Linux sees the phone's storage, /sdcard -->
+    <string name="permissions_all_files_uses">every file on your phone, for linux in %1$s · agents, widgets and Files</string>
 </resources>
