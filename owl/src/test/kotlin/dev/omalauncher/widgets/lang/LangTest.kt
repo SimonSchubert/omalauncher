@@ -1302,10 +1302,10 @@ class LangTest {
         assertTrue(compileError(pin.replace("owl: 32", "owl: 31")).contains("owl 32"))
     }
 
-    @Test fun lockingPrivateSpaceNeedsOwl35() {
-        val lock = "widget {\n meta { owl: 35 }\n Text { text: 1; onTap: privateApps(\"lock\") } }"
+    @Test fun lockingPrivateSpaceNeedsOwl37() {
+        val lock = "widget {\n meta { owl: 37 }\n Text { text: 1; onTap: privateApps(\"lock\") } }"
         Compiler.compile(lock)
-        assertTrue(compileError(lock.replace("owl: 35", "owl: 34")).contains("owl 35"))
+        assertTrue(compileError(lock.replace("owl: 37", "owl: 36")).contains("owl 37"))
     }
 
     @Test fun lockingTheScreenNeedsOwl30() {

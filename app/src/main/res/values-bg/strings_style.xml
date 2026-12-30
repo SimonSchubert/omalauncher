@@ -160,6 +160,7 @@
     <string name="style_wallpaper_image">изображение</string>
     <string name="style_wallpaper_lock_use">показване на заключения екран</string>
     <string name="style_launcher_icons">икони на лаунчера</string>
+	<string name="style_private_apps">приложения в личното пространство</string>
     <string name="style_icons_smooth">гладки</string>
     <string name="style_icons_pixel">пикселни</string>
     <string name="style_wallpaper_store">още в магазина</string>

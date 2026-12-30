@@ -162,6 +162,7 @@
     <string name="style_wallpaper_image">slika</string>
     <string name="style_wallpaper_lock_use">prikaži na zaključanom zaslonu</string>
     <string name="style_launcher_icons">ikone pokretača</string>
+	<string name="style_private_apps">aplikacije privatnog prostora</string>
     <string name="style_icons_smooth">glatke</string>
     <string name="style_icons_pixel">pikselne</string>
     <string name="style_wallpaper_store">više u trgovini</string>

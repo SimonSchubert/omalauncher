@@ -168,4 +168,5 @@
     <string name="gestures_swipe_down_right">omlaag swipen, rechterhelft</string>
     <string name="gestures_same">zoals omlaag swipen</string>
     <string name="gestures_app">een app…</string>
+	<string name="style_private_apps">privéruimte-apps</string>
 </resources>

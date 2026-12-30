@@ -162,6 +162,7 @@
     <string name="style_wallpaper_image">imatge</string>
     <string name="style_wallpaper_lock_use">mostra a la pantalla de bloqueig</string>
     <string name="style_launcher_icons">icones del launcher</string>
+	<string name="style_private_apps">aplicacions de l\'espai privat</string>
     <string name="style_icons_smooth">suaus</string>
     <string name="style_icons_pixel">píxel</string>
     <string name="style_wallpaper_store">més a la botiga</string>
