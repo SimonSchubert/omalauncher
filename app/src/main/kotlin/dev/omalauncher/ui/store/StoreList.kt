@@ -31,6 +31,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.onClick
@@ -109,6 +110,7 @@ internal fun StoreList(
     val apps = market.kind == OwlKind.App
     val noun = stringResource(kindPlural(market.kind))
     val starsOf = { l: Listed -> StoreRating.average(ratingsOf(l).values) }
+    val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val keyboard = LocalSoftwareKeyboardController.current
     Column(modifier) {
@@ -164,7 +166,7 @@ internal fun StoreList(
                         ) {
                             BuiltInEntry(stringResource(R.string.store_terminal), stringResource(R.string.store_terminal_details), added = false, page = page) {
                                 scope.launch {
-                                    engine.addTerminalWidget(page)
+                                    context.orToast { engine.addTerminalWidget(page) } ?: return@launch
                                     onDismiss()
                                 }
                             }
@@ -177,7 +179,7 @@ internal fun StoreList(
                                         page = page,
                                     ) {
                                         scope.launch {
-                                            engine.addAgentWidget(agent, page)
+                                            context.orToast { engine.addAgentWidget(agent, page) } ?: return@launch
                                             onDismiss()
                                         }
                                     }

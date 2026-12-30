@@ -285,4 +285,17 @@
     <string name="store_wallpaper_needs_android_13">may show as one plain color here: wallpapers drawn with a shader need Android 13</string>
     <!-- A short button at the top of the store that opens the community themes, next to widgets, apps, panels and wallpapers. -->
     <string name="store_chip_themes">themes</string>
+    <!-- This and the next four are why a shared widget link failed: %1$s of store_shared_not_widget. -->
+    <string name="store_shared_not_link">not a widget link</string>
+    <string name="store_shared_damaged">the link is damaged</string>
+    <!-- The end of the link is missing. -->
+    <string name="store_shared_cut_short">the link is cut short</string>
+    <string name="store_shared_too_big">the widget is over %1$d KB</string>
+    <string name="store_shared_not_text">the widget isn\'t text</string>
+    <!-- %1$s is the site that holds shared widgets (dpaste.com), %2$d its HTTP error code. Also %1$s of store_shared_not_widget and store_upload_failed, like the next three. -->
+    <string name="store_share_host_status">%1$s said %2$d</string>
+    <string name="store_share_host_unexpected">%1$s sent something unexpected</string>
+    <string name="store_share_host_unreachable">can\'t reach %1$s</string>
+    <!-- The shared widget is not on that site anymore. -->
+    <string name="store_share_host_gone">it expired or was deleted from %1$s</string>
 </resources>

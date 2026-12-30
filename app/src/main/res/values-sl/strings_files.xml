@@ -88,4 +88,14 @@
     <string name="editor_changed_message">Nekaj drugega je spremenilo to datoteko, potem ko ste jo odprli. Če jo prepišete, izgubite te spremembe, če jo znova naložite, pa svoje.</string>
     <string name="editor_overwrite">prepiši</string>
     <string name="editor_reload">naloži znova</string>
+    <string name="files_exists">%1$s že obstaja</string>
+    <string name="files_invalid_name">neveljavno ime</string>
+    <string name="files_into_itself">mape ni mogoče dati vase</string>
+    <string name="files_phone_folder_itself">sama mapa telefona se doda in odstrani v nastavitvah (dovoljenja)</string>
+    <string name="files_phone_folder_needed">dodajte mape telefona v nastavitvah (dovoljenja); datoteke gredo vanje</string>
+    <string name="files_cant_create">ni mogoče ustvariti: %1$s</string>
+    <string name="files_cant_delete">ni mogoče izbrisati: %1$s</string>
+    <string name="files_outside_linux">povezava vodi iz Linuxa</string>
+    <string name="files_gone">ne obstaja več: %1$s</string>
+    <string name="files_not_copyable">ni datoteka ne mapa: %1$s</string>
 </resources>

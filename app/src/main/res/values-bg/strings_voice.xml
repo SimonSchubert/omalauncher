@@ -79,8 +79,8 @@
     <string name="voice_default_named">по подразбиране (%1$s)</string>
     <string name="voice_online">онлайн</string>
     <string name="voice_speed">скорост</string>
-    <string name="voice_tts_settings">настройки за синтез на реч</string>
-    <string name="voice_no_voice">На този телефон още няма глас за %1$s: изтеглете от настройките за синтез на реч.</string>
+    <string name="voice_tts_settings">настройки за синтезиран говор</string>
+    <string name="voice_no_voice">На този телефон още няма глас за %1$s: изтеглете го от настройките за синтезиран говор.</string>
     <string name="voice_sample">Така ще звучат отговорите.</string>
     <string name="voice_recognition">разпознаване на реч</string>
     <string name="voice_recognition_phone">това на телефона</string>
@@ -97,11 +97,11 @@
     <string name="voice_parakeet_damaged">изтегленото беше повредено; опитайте отново</string>
     <string name="voice_parakeet_language">Parakeet не поддържа този език (%1$s): вместо него слуша разпознаването на телефона.</string>
     <string name="voice_reading">четене на глас</string>
-    <string name="voice_reading_phone">синтезът на реч на телефона</string>
+    <string name="voice_reading_phone">синтезираният говор на телефона</string>
     <string name="voice_reading_supertonic">Supertonic, на този телефон</string>
     <string name="voice_supertonic_about">Supertonic чете отговорите на глас на самия телефон: офлайн, с естествени гласове, на 31 езика. Изтегляне от %1$s.</string>
     <string name="voice_supertonic_delete">изтриване на Supertonic · %1$s</string>
-    <string name="voice_supertonic_language">Supertonic не поддържа този език (%1$s): вместо него чете синтезът на реч на телефона.</string>
+    <string name="voice_supertonic_language">Supertonic не поддържа този език (%1$s): вместо него се използва синтезираният говор на телефона.</string>
     <string name="voice_female">женски %1$d</string>
     <string name="voice_male">мъжки %1$d</string>
     <string name="voice_send_after">изпращане след пауза</string>
@@ -136,4 +136,6 @@
     <string name="voice_assistant_on">задръжте бутона за захранване или плъзнете от долен ъгъл, за да говорите върху всяко приложение</string>
     <string name="voice_assistant_off">изберете %1$s като приложение за дигитален асистент. после задръжте бутона за захранване или плъзнете от долен ъгъл, за да говорите върху всяко приложение</string>
     <string name="voice_assistant_texts">android дава на асистента си и вашите съобщения и история на обажданията. уиджетите пак не могат да ги използват, докато не разрешите</string>
+    <string name="voice_no_tts">на този телефон няма синтезиран говор: отговорите не се четат на глас</string>
+    <string name="voice_cant_read_aloud">отговорът не можа да се прочете на глас; инсталиран ли е глас за езика му?</string>
 </resources>

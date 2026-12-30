@@ -66,8 +66,8 @@
     <string name="voice_note_task_stopped">zadnja naloga je bila ustavljena; recite nadaljuj, da se nadaljuje</string>
     <string name="voice_note_cant_continue">zadnjega pogovora ni bilo mogoče nadaljevati; ta je nov</string>
     <string name="voice_cant_start">ni mogoče zagnati %1$s: %2$s</string>
-    <string name="voice_restarted">%1$s: ustavitev in vnovični zagon; vprašajte znova</string>
-    <string name="voice_stopped">%1$s: ustavitev: %2$s</string>
+    <string name="voice_restarted">agent %1$s se je ustavil in znova zagnal; vprašajte znova</string>
+    <string name="voice_stopped">agent %1$s se je ustavil: %2$s</string>
     <string name="voice_nothing_to_say">%1$s: odgovor je prazen</string>
     <string name="voice_no_answer">%1$s: odgovora še ni; morda je porabljena kvota ali manjka prijava</string>
     <string name="voice_quiet">%1$s: že dve minuti tišina; če se je zataknilo, ustavite</string>
@@ -85,7 +85,7 @@
     <string name="voice_no_voice">V tem telefonu še ni glasu za ta jezik (%1$s): prenesite ga v nastavitvah pretvorbe besedila v govor.</string>
     <string name="voice_sample">Tako bodo zveneli odgovori.</string>
     <string name="voice_recognition">prepoznavanje govora</string>
-    <string name="voice_recognition_phone">telefonsko</string>
+    <string name="voice_recognition_phone">sistemsko</string>
     <string name="voice_recognition_parakeet">Parakeet, v tem telefonu</string>
     <string name="voice_parakeet_about">Parakeet prepoznava govor kar v tem telefonu: brez povezave, brez piskov, v 25 evropskih jezikih. Prenos: %1$s.</string>
     <string name="voice_parakeet_download">prenesi</string>
@@ -99,11 +99,11 @@
     <string name="voice_parakeet_damaged">prenos je bil poškodovan; poskusite znova</string>
     <string name="voice_parakeet_language">Parakeet ne zna tega jezika (%1$s): namesto njega posluša prepoznavalnik telefona.</string>
     <string name="voice_reading">branje na glas</string>
-    <string name="voice_reading_phone">telefonska pretvorba besedila v govor</string>
+    <string name="voice_reading_phone">sistemska pretvorba besedila v govor</string>
     <string name="voice_reading_supertonic">Supertonic, v tem telefonu</string>
     <string name="voice_supertonic_about">Supertonic bere odgovore na glas kar v tem telefonu: brez povezave, z naravnimi glasovi, v 31 jezikih. Prenos: %1$s.</string>
     <string name="voice_supertonic_delete">izbriši Supertonic · %1$s</string>
-    <string name="voice_supertonic_language">Supertonic ne zna tega jezika (%1$s): namesto njega bere telefonska pretvorba besedila v govor.</string>
+    <string name="voice_supertonic_language">Supertonic ne zna tega jezika (%1$s): namesto njega bere sistemska pretvorba besedila v govor.</string>
     <string name="voice_female">ženski %1$d</string>
     <string name="voice_male">moški %1$d</string>
     <string name="voice_send_after">pošlji po premoru</string>
@@ -124,7 +124,7 @@
     <string name="voice_attach_failed">slike ni bilo mogoče priložiti</string>
     <string name="voice_detach">odstrani</string>
     <string name="screen_ask_title">naj agent uporablja %1$s?</string>
-    <string name="screen_ask_detail">v njej se želi dotikati in tipkati. dovoli velja 10 minut, vedno pa, dokler tega ne izklopite v nastavitvah</string>
+    <string name="screen_ask_detail">v njej se želi dotikati zaslona in tipkati. dovoli velja 10 minut, vedno pa, dokler tega ne izklopite v nastavitvah</string>
     <string name="screen_ask_no">ne</string>
     <string name="screen_ask_allow">dovoli</string>
     <string name="screen_ask_always">vedno</string>
@@ -132,10 +132,12 @@
     <string name="voice_screen">zaslon</string>
     <string name="voice_screen_on">agent lahko vidi in uporablja zaslon</string>
     <string name="voice_screen_off">agent ne vidi zaslona</string>
-    <string name="voice_screen_why">android agentu dovoli videti zaslon samo prek storitve za dostopnost. na seznamu, ki se odpre, vklopite omalauncherjevo: agent potem bere zaslon, dotika pa se in tipka samo v aplikacijah, ki jih dovolite. ista storitev ob dvojnem dotiku zaklene zaslon</string>
+    <string name="voice_screen_why">android agentu dovoli videti zaslon samo prek storitve za dostopnost. na seznamu, ki se odpre, vklopite omalauncherjevo: agent potem bere zaslon, dotika pa se ga in tipka samo v aplikacijah, ki jih dovolite. ista storitev ob dvojnem dotiku zaklene zaslon</string>
     <string name="voice_message_waits">ko se to konča, vaše sporočilo prejme %1$s</string>
     <string name="voice_assistant">pomočnik telefona</string>
-    <string name="voice_assistant_on">pridržite gumb za vklop ali povlecite iz spodnjega kota, da govorite nad katero koli aplikacijo</string>
-    <string name="voice_assistant_off">izberite %1$s kot aplikacijo digitalnega pomočnika. nato pridržite gumb za vklop ali povlecite iz spodnjega kota, da govorite nad katero koli aplikacijo</string>
+    <string name="voice_assistant_on">pridržite gumb za vklop ali povlecite iz spodnjega kota za pogovor v kateri koli aplikaciji</string>
+    <string name="voice_assistant_off">izberite %1$s kot aplikacijo digitalnega pomočnika. nato pridržite gumb za vklop ali povlecite iz spodnjega kota za pogovor v kateri koli aplikaciji</string>
     <string name="voice_assistant_texts">android svojemu pomočniku omogoči tudi dostop do sporočil SMS in dnevnika klicev. pripomočki jih še vedno ne morejo uporabljati, dokler tega ne dovolite</string>
+    <string name="voice_no_tts">v tem telefonu ni pretvorbe besedila v govor: odgovori se ne berejo na glas</string>
+    <string name="voice_cant_read_aloud">odgovora ni bilo mogoče prebrati na glas; je nameščen glas za njegov jezik?</string>
 </resources>

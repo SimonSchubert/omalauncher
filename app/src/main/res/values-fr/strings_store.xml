@@ -60,12 +60,12 @@
 
     <string name="store_needs_newer_detail">nécessite un launcher plus récent (owl %1$d) ; mets à jour le launcher pour l’installer</string>
     <string name="store_ai_rating">note IA</string>
-    <string name="store_ai_rating_how">Ce ne sont pas des avis de personnes. Chaque modèle d’IA ci-dessous l’a vu à côté d’autres éléments de la boutique, de nombreuses fois, et a choisi à chaque fois lequel semble le plus soigné et lequel tu préférerais continuer à utiliser. Ces choix classent toute la boutique, et les étoiles sont la moyenne de leurs notes.</string>
+    <string name="store_ai_rating_how">Ces notes ne viennent pas d’utilisateurs. Chaque modèle d’IA ci-dessous a comparé cet élément à d’autres de la boutique, côte à côte et de nombreuses fois, en disant à chaque fois lequel semble le plus soigné et lequel il préférerait garder. Ces choix classent toute la boutique, et les étoiles sont la moyenne de leurs notes.</string>
     <string name="store_ai_rating_close">fermer</string>
     <string name="store_ai_rating_by">classé par</string>
     <string name="store_rating_claude">Claude</string>
     <string name="store_rating_grok">Grok</string>
-    <string name="store_ai_stars">note IA : %1$s étoiles sur 5</string>
+    <string name="store_ai_stars">note IA : %1$s étoiles sur 5</string>
     <string name="store_may_have_changes">peut contenir tes modifications ; la mise à jour les remplace</string>
     <string name="store_you_changed">tu as fait des modifications ; la mise à jour les remplace</string>
     <string name="store_update_anyway">mettre à jour quand même %1$s → %2$s</string>
@@ -83,8 +83,8 @@
     <string name="store_remove">retirer</string>
     <string name="store_uninstall_confirm">désinstaller %1$s ?</string>
     <string name="store_remove_confirm">retirer %1$s ?</string>
-    <string name="store_remove_file">Son fichier va dans .removed/ du dossier widgets.</string>
-    <string name="store_remove_files">Ses fichiers vont dans .removed/ du dossier widgets.</string>
+    <string name="store_remove_file">Son fichier est déplacé dans .removed/, dans le dossier widgets.</string>
+    <string name="store_remove_files">Ses fichiers sont déplacés dans .removed/, dans le dossier widgets.</string>
     <string name="store_changed_since_approval">ses commandes ou paquets ont changé depuis la version que tu as approuvée</string>
 
     <string name="store_added_widget">✓ sur ton écran d’accueil</string>
@@ -114,7 +114,7 @@
     <string name="store_shared_not_widget">Ce lien ne contient pas de widget : %1$s.</string>
     <string name="store_shared_unnamed_app">une appli</string>
     <string name="store_shared_unnamed_widget">un widget</string>
-    <string name="store_shared_info">partagé avec toi%1$s · %2$.1f Ko</string>
+    <string name="store_shared_info">partagé avec toi%1$s · %2$.1f Ko</string>
     <string name="store_shared_warning">Ne l’ajoute que si tu fais confiance à qui te l’a envoyé. Les commandes ci-dessous tournent dans Arch en ton nom, avec accès à tes fichiers et au réseau.</string>
     <string name="store_shared_needs_newer">nécessite un launcher plus récent (owl %1$d) ; mets à jour le launcher pour l’ajouter</string>
     <string name="store_shared_replace">remplacer la version de %1$s partagée avant</string>
@@ -128,16 +128,16 @@
     <string name="store_share_title">partager %1$s</string>
     <string name="store_check_secrets">chercher des secrets avec l’agent</string>
     <string name="store_share_unreadable">impossible de lire %1$s</string>
-    <string name="store_share_too_big">%1$s dépasse %2$d Ko, plus qu’un launcher n’accepte</string>
+    <string name="store_share_too_big">%1$s dépasse %2$d Ko, plus qu’un launcher n’accepte</string>
     <string name="store_uploading">envoi…</string>
     <string name="store_share_get_code">créer un QR code</string>
     <string name="store_something_wrong">quelque chose n’a pas marché</string>
     <plurals name="store_share_uploads">
-        <item quantity="one">l’envoie, en public, sur %1$s pour %2$d jour</item>
-        <item quantity="many">l’envoie, en public, sur %1$s pour %2$d jours</item>
-        <item quantity="other">l’envoie, en public, sur %1$s pour %2$d jours</item>
+        <item quantity="one">le met en ligne, visible par tous, sur %1$s pendant %2$d jour</item>
+        <item quantity="many">le met en ligne, visible par tous, sur %1$s pendant %2$d jours</item>
+        <item quantity="other">le met en ligne, visible par tous, sur %1$s pendant %2$d jours</item>
     </plurals>
-    <string name="store_share_send_link">Ou envoie le lien : permanent, tout le fichier est dedans.</string>
+    <string name="store_share_send_link">Ou envoie le lien : il est permanent et contient tout le fichier.</string>
     <string name="store_share_too_big_link">Trop gros pour un lien : partage-le par QR code.</string>
     <plurals name="store_share_pasted_permanent">
         <item quantity="one">Renvoie vers %1$s, supprimé dans %2$d jour. Le lien ci-dessous est permanent.</item>
@@ -149,7 +149,7 @@
         <item quantity="many">Renvoie vers %1$s, supprimé dans %2$d jours.</item>
         <item quantity="other">Renvoie vers %1$s, supprimé dans %2$d jours.</item>
     </plurals>
-    <string name="store_share_permanent">Permanent : tout le fichier est dans l’image.</string>
+    <string name="store_share_permanent">Permanent : tout le fichier est dans l’image.</string>
     <string name="store_share_code">partager le QR code</string>
     <string name="store_share_link">partager le lien</string>
     <string name="store_copied">copié</string>
@@ -163,7 +163,7 @@
     <string name="store_create_pr">créer une pull request avec l’agent</string>
     <string name="store_open_issue">ouvrir une issue GitHub</string>
     <string name="store_no_browser">aucun navigateur pour ouvrir %1$s</string>
-    <string name="store_issue_uploads">l’envoie, en public, sur %1$s pour vérification</string>
+    <string name="store_issue_uploads">le met en ligne, visible par tous, sur %1$s pour vérification</string>
     <string name="store_upload_failed">✗ l’envoi n’a pas marché : %1$s</string>
 
     <string name="store_pin_title">ajouter à l’écran d’accueil ?</string>
@@ -194,19 +194,19 @@
     </plurals>
     <string name="store_theme_install_message">Depuis %1$s. Linux reçoit ses couleurs et fonds d’écran, pas ses scripts ni ses configs de terminal.</string>
     <string name="store_theme_install_message_replaces">Depuis %1$s. Linux reçoit ses couleurs et fonds d’écran, pas ses scripts ni ses configs de terminal.\n\nIl remplace ton thème %2$s.</string>
-    <string name="store_theme_install_message_over">Depuis %1$s. Linux reçoit ses couleurs et fonds d’écran, pas ses scripts ni ses configs de terminal.\n\nIl prend la place du thème %2$s d’Omarchy ; si tu le retires, celui d’Omarchy revient.</string>
-    <string name="store_theme_installing">installation de %1$s… %2$d Mo</string>
+    <string name="store_theme_install_message_over">Depuis %1$s. Linux reçoit ses couleurs et fonds d’écran, pas ses scripts ni ses configs de terminal.\n\nIl prend la place du thème %2$s d’Omarchy ; si tu le retires, celui d’Omarchy revient.</string>
+    <string name="store_theme_installing">installation de %1$s… %2$d Mo</string>
     <string name="store_theme_catalog_failed">impossible de charger themes.omarchy.org : %1$s</string>
     <string name="store_theme_page_changed">la page a changé et n’est plus lisible</string>
     <string name="store_theme_not_github">pas un dépôt GitHub : %1$s</string>
     <string name="store_theme_not_on_github">%1$s n’est pas sur GitHub</string>
     <string name="store_theme_no_colors">il n’a ni colors.toml ni alacritty.toml</string>
-    <string name="store_theme_cant_move">impossible de mettre le thème en place</string>
+    <string name="store_theme_cant_move">impossible de déplacer le thème dans son dossier</string>
     <string name="store_panels_title">boutique de panneaux</string>
-    <string name="store_panel_gesture_title">ouvrir %1$s par</string>
+    <string name="store_panel_gesture_title">ouvrir %1$s avec</string>
     <string name="store_panel_instead">à la place de %1$s</string>
     <string name="store_panel_not_now">pas maintenant</string>
-    <string name="store_panel_on">✓ s’ouvre par : %1$s</string>
+    <string name="store_panel_on">✓ s’ouvre avec : %1$s</string>
     <string name="store_panel_pick">choisir un geste</string>
     <string name="store_kind_wallpapers">fonds d’écran animés</string>
     <string name="store_kind_wallpaper">fond d’écran animé</string>
@@ -214,14 +214,23 @@
     <string name="store_wallpapers_title">boutique de fonds d’écran</string>
     <string name="store_chip_wallpapers">fonds d’écran</string>
     <string name="store_wallpaper_place_title">afficher %1$s sur</string>
-    <string name="store_wallpaper_both">écran d’accueil + de verrouillage</string>
-    <string name="store_wallpaper_on">✓ affiché sur : %1$s</string>
+    <string name="store_wallpaper_both">écrans d’accueil et de verrouillage</string>
+    <string name="store_wallpaper_on">✓ affiché sur : %1$s</string>
     <string name="store_wallpaper_pick">choisir un écran</string>
     <string name="store_added_wallpaper">✓ dans les paramètres du fond d’écran</string>
     <string name="store_goes_with">va avec</string>
     <string name="store_install_both">installer les deux</string>
     <string name="store_install_all">tout installer (%1$d)</string>
-    <string name="store_panel_will_open">s’ouvre par : %1$s</string>
-    <string name="store_wallpaper_needs_android_13">peut n’afficher ici qu’une couleur unie : les fonds dessinés avec un shader nécessitent Android 13</string>
+    <string name="store_panel_will_open">s’ouvre avec : %1$s</string>
+    <string name="store_wallpaper_needs_android_13">peut n’afficher ici qu’une couleur unie : les fonds d’écran dessinés avec un shader nécessitent Android 13</string>
     <string name="store_chip_themes">thèmes</string>
+    <string name="store_shared_not_link">ce n’est pas un lien de widget</string>
+    <string name="store_shared_damaged">le lien est endommagé</string>
+    <string name="store_shared_cut_short">le lien est coupé</string>
+    <string name="store_shared_too_big">le widget dépasse %1$d Ko</string>
+    <string name="store_shared_not_text">le widget n’est pas du texte</string>
+    <string name="store_share_host_status">%1$s a répondu %2$d</string>
+    <string name="store_share_host_unexpected">%1$s a envoyé quelque chose d’inattendu</string>
+    <string name="store_share_host_unreachable">impossible de joindre %1$s</string>
+    <string name="store_share_host_gone">expiré ou supprimé de %1$s</string>
 </resources>

@@ -52,7 +52,7 @@
     <string name="store_badge_new">νέο</string>
     <string name="store_needs_newer_detail">χρειάζεται νεότερο launcher (owl %1$d). ενημέρωσε τον launcher για να το εγκαταστήσεις</string>
     <string name="store_ai_rating">Βαθμολογία AI</string>
-    <string name="store_ai_rating_how">Δεν είναι κριτικές από ανθρώπους. Κάθε μοντέλο AI παρακάτω το είδε πολλές φορές δίπλα σε άλλα από το κατάστημα, και κάθε φορά ρωτήθηκε ποιο δείχνει πιο προσεγμένο και ποιο θα προτιμούσες να συνεχίσεις να χρησιμοποιείς. Αυτές οι επιλογές κατατάσσουν όλο το κατάστημα, και τα αστέρια είναι ο μέσος όρος των βαθμολογιών τους.</string>
+    <string name="store_ai_rating_how">Δεν είναι κριτικές από ανθρώπους. Κάθε μοντέλο AI παρακάτω το είδε πολλές φορές δίπλα σε άλλα από το κατάστημα, και κάθε φορά ρωτήθηκε ποιο δείχνει πιο προσεγμένο και ποιο θα προτιμούσε να συνεχίσει να χρησιμοποιεί. Αυτές οι επιλογές κατατάσσουν όλο το κατάστημα, και τα αστέρια είναι ο μέσος όρος των βαθμολογιών των μοντέλων.</string>
     <string name="store_ai_rating_close">κλείσιμο</string>
     <string name="store_ai_rating_by">κατάταξη από</string>
     <string name="store_rating_claude">Claude</string>
@@ -83,7 +83,7 @@
     <string name="store_added_panel">✓ στις ρυθμίσεις κινήσεων</string>
     <string name="store_added_keybar">✓ στον φάκελο των widget σου</string>
     <string name="store_needs_linux_app">χρειάζεται Linux: εκτελεί εντολές στο Arch, οπότε εμφανίζεται στο συρτάρι εφαρμογών μόλις εγκαταστήσεις το Linux στις ρυθμίσεις</string>
-    <string name="store_needs_linux_widget">χρειάζεται Linux: εκτελεί εντολές στο Arch, οπότε περιμένει με κενή θέση ώσπου να εγκαταστήσεις το Linux στις ρυθμίσεις</string>
+    <string name="store_needs_linux_widget">χρειάζεται Linux: εκτελεί εντολές στο Arch, οπότε κρατά απλώς τη θέση του ώσπου να εγκαταστήσεις το Linux στις ρυθμίσεις</string>
     <string name="store_installs_packages">εγκαθιστά πακέτα: %1$s</string>
     <string name="store_packages_none">κανένα</string>
     <string name="store_runs_no_commands">δεν εκτελεί εντολές</string>
@@ -103,7 +103,7 @@
     <string name="store_shared_info">κοινοποιήθηκε σε εσένα%1$s · %2$.1f KB</string>
     <string name="store_shared_warning">Πρόσθεσέ το μόνο αν εμπιστεύεσαι όποιον το έστειλε. Εκτελεί τις παρακάτω εντολές στο Arch ως εσύ, με τα αρχεία σου και το δίκτυο.</string>
     <string name="store_shared_needs_newer">χρειάζεται νεότερο launcher (owl %1$d). ενημέρωσε τον launcher για να το προσθέσεις</string>
-    <string name="store_shared_replace">αντικατάσταση του %1$s από προηγούμενη κοινοποίηση</string>
+    <string name="store_shared_replace">αντικατάσταση του %1$s που σου είχαν στείλει</string>
     <string name="store_add_to_drawer">προσθήκη στο συρτάρι εφαρμογών</string>
     <string name="store_add_to_panels">προσθήκη στα πάνελ κινήσεων</string>
     <string name="store_add_to_widgets_folder">προσθήκη στον φάκελο των widget σου</string>
@@ -202,4 +202,13 @@
     <string name="store_panel_will_open">ανοίγει με %1$s</string>
     <string name="store_wallpaper_needs_android_13">εδώ ίσως φαίνεται σαν ένα απλό χρώμα: οι ταπετσαρίες που σχεδιάζονται με shader χρειάζονται Android 13</string>
     <string name="store_chip_themes">θέματα</string>
+    <string name="store_shared_not_link">δεν είναι σύνδεσμος widget</string>
+    <string name="store_shared_damaged">ο σύνδεσμος είναι κατεστραμμένος</string>
+    <string name="store_shared_cut_short">ο σύνδεσμος είναι κομμένος</string>
+    <string name="store_shared_too_big">το widget ξεπερνά τα %1$d KB</string>
+    <string name="store_shared_not_text">το widget δεν είναι κείμενο</string>
+    <string name="store_share_host_status">απάντηση από %1$s: %2$d</string>
+    <string name="store_share_host_unexpected">ήρθε κάτι απρόσμενο από %1$s</string>
+    <string name="store_share_host_unreachable">δεν υπάρχει σύνδεση με %1$s</string>
+    <string name="store_share_host_gone">έληξε ή διαγράφηκε από %1$s</string>
 </resources>

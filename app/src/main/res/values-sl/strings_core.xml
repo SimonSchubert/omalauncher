@@ -18,7 +18,7 @@
     <string name="home_job_copy">kopiraj</string>
     <string name="home_news_close">zapri</string>
     <string name="home_clear_text">počisti</string>
-    <string name="home_back_to_voice">nazaj na glas</string>
+    <string name="home_back_to_voice">nazaj v Glas</string>
     <string name="permissions_mic">mikrofon</string>
     <string name="style_corners_edge">ostri</string>
     <string name="style_corners_soft">mehki</string>

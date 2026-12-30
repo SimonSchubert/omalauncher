@@ -59,7 +59,7 @@
 
     <string name="store_needs_newer_detail">需要新版啟動器（owl %1$d）；更新啟動器後即可安裝</string>
     <string name="store_ai_rating">AI 評分</string>
-    <string name="store_ai_rating_how">這不是使用者評價。下面每個 AI 模型都多次將它與商店中的其他項目並排比較，每次選出哪個看起來更精緻、你更願意繼續使用哪個。整個商店的排名由這些選擇得出，星級是各模型評分的平均值。</string>
+    <string name="store_ai_rating_how">這不是使用者評價。下面每個 AI 模型都多次將它與商店中的其他項目並排比較，每次選出哪個看起來更精緻、自己更願意繼續使用哪個。整個商店的排名由這些選擇得出，星級是各模型評分的平均值。</string>
     <string name="store_ai_rating_close">關閉</string>
     <string name="store_ai_rating_by">評分模型</string>
     <string name="store_rating_claude">Claude</string>
@@ -123,7 +123,7 @@
     <string name="store_review_with_agent">讓 AI 代理審查</string>
 
     <string name="store_share_title">分享 %1$s</string>
-    <string name="store_check_secrets">讓 AI 代理檢查有沒有外洩金鑰</string>
+    <string name="store_check_secrets">讓 AI 代理檢查是否含機密資訊</string>
     <string name="store_share_unreadable">無法讀取 %1$s</string>
     <string name="store_share_too_big">%1$s 超過 %2$d KB，啟動器無法接收</string>
     <string name="store_uploading">正在上傳…</string>
@@ -148,11 +148,11 @@
     <string name="store_share_subject">%1$s 小工具</string>
     <string name="store_share_code_clip">%1$s QR 碼</string>
     <string name="store_share_chooser">分享 %1$s</string>
-    <string name="store_in_store">上架商店</string>
-    <string name="store_issue_info">在 github.com/%1$s 上提一個 issue；審核通過後，任何人都能安裝。</string>
+    <string name="store_in_store">上架到商店</string>
+    <string name="store_issue_info">在 github.com/%1$s 上開一個 issue；審核通過後，任何人都能安裝。</string>
     <string name="store_pr_info">或者讓你的 AI 代理提交 pull request，它還能附上預覽圖：</string>
     <string name="store_create_pr">讓 AI 代理建立 pull request</string>
-    <string name="store_open_issue">提交 GitHub issue</string>
+    <string name="store_open_issue">建立 GitHub issue</string>
     <string name="store_no_browser">沒有瀏覽器能開啟 %1$s</string>
     <string name="store_issue_uploads">把它公開上傳到 %1$s 以供審核</string>
     <string name="store_upload_failed">✗ 無法上傳：%1$s</string>
@@ -179,9 +179,9 @@
     </plurals>
     <string name="store_theme_use">使用</string>
     <string name="store_theme_github">GitHub</string>
-    <string name="store_theme_install_message">來自 %1$s。Linux 會獲得它的顏色和桌布，但不包括它的指令碼和終端機設定。</string>
-    <string name="store_theme_install_message_replaces">來自 %1$s。Linux 會獲得它的顏色和桌布，但不包括它的指令碼和終端機設定。\n\n它會取代你的 %2$s。</string>
-    <string name="store_theme_install_message_over">來自 %1$s。Linux 會獲得它的顏色和桌布，但不包括它的指令碼和終端機設定。\n\n它會覆蓋 Omarchy 的 %2$s；移除它即可還原。</string>
+    <string name="store_theme_install_message">來自 %1$s。Linux 會套用它的顏色和桌布，但不包括它的指令碼和終端機設定。</string>
+    <string name="store_theme_install_message_replaces">來自 %1$s。Linux 會套用它的顏色和桌布，但不包括它的指令碼和終端機設定。\n\n它會取代你的 %2$s。</string>
+    <string name="store_theme_install_message_over">來自 %1$s。Linux 會套用它的顏色和桌布，但不包括它的指令碼和終端機設定。\n\n它會覆蓋 Omarchy 的 %2$s；移除它即可還原。</string>
     <string name="store_theme_installing">正在安裝 %1$s… %2$d MB</string>
     <string name="store_theme_catalog_failed">無法載入 themes.omarchy.org：%1$s</string>
     <string name="store_theme_page_changed">頁面已改變，無法讀取</string>
@@ -197,7 +197,7 @@
     <string name="store_panel_pick">選擇手勢</string>
     <string name="store_kind_wallpapers">動態桌布</string>
     <string name="store_kind_wallpaper">動態桌布</string>
-    <string name="store_pick_wallpaper">選一個動態桌布，看看它會讀取什麼</string>
+    <string name="store_pick_wallpaper">選一張動態桌布，看看它會讀取什麼</string>
     <string name="store_wallpapers_title">桌布商店</string>
     <string name="store_chip_wallpapers">桌布</string>
     <string name="store_wallpaper_place_title">在哪裡顯示 %1$s</string>
@@ -205,10 +205,19 @@
     <string name="store_wallpaper_on">✓ 顯示於：%1$s</string>
     <string name="store_wallpaper_pick">選擇畫面</string>
     <string name="store_added_wallpaper">✓ 已在桌布設定中</string>
-    <string name="store_goes_with">配套</string>
+    <string name="store_goes_with">搭配</string>
     <string name="store_install_both">兩個都安裝</string>
     <string name="store_install_all">全部安裝（%1$d）</string>
     <string name="store_panel_will_open">透過%1$s開啟</string>
     <string name="store_wallpaper_needs_android_13">在這支手機上可能只會顯示單一顏色：以著色器繪製的桌布需要 Android 13</string>
     <string name="store_chip_themes">主題</string>
+    <string name="store_shared_not_link">不是小工具連結</string>
+    <string name="store_shared_damaged">連結已損壞</string>
+    <string name="store_shared_cut_short">連結不完整</string>
+    <string name="store_shared_too_big">小工具超過 %1$d KB</string>
+    <string name="store_shared_not_text">小工具不是文字</string>
+    <string name="store_share_host_status">%1$s 回應了 %2$d</string>
+    <string name="store_share_host_unexpected">%1$s 傳回了意外的內容</string>
+    <string name="store_share_host_unreachable">無法連線到 %1$s</string>
+    <string name="store_share_host_gone">已過期或已從 %1$s 刪除</string>
 </resources>

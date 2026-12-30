@@ -30,9 +30,9 @@
     <string name="linux_error_out_of_space">ruang ponsel habis; Linux perlu sekitar %1$s kosong; kosongkan sebagian, lalu coba lagi</string>
     <string name="linux_error_http">unduhan gagal: HTTP %1$d</string>
     <string name="linux_error_cut_short">unduhan terputus; coba lagi untuk melanjutkan</string>
-    <string name="linux_error_move_download">tidak dapat memindahkan unduhan ke tempatnya</string>
-    <string name="linux_error_cant_run">Linux tidak dapat menjalankan perintah di sini (exit %1$d)</string>
-    <string name="linux_error_kernel">kernel ponsel ini mencegah program Linux menjalankan program lain, jadi penyiapan tidak dapat dilanjutkan. custom ROM dengan kernel 4.14 memerlukan commit kernel 05b289263772 dari maintainer-nya; lihat github issue #105</string>
+    <string name="linux_error_move_download">tidak bisa memindahkan unduhan ke tempatnya</string>
+    <string name="linux_error_cant_run">Linux tidak bisa menjalankan perintah di sini (exit %1$d)</string>
+    <string name="linux_error_kernel">kernel ponsel ini mencegah program Linux menjalankan program lain, jadi penyiapan tidak bisa dilanjutkan. custom ROM dengan kernel 4.14 perlu commit kernel 05b289263772 dari maintainer-nya; lihat github issue #105</string>
     <string name="linux_error_command">`%1$s` gagal (exit %2$d)</string>
 
     <string name="linux_job_installing">menginstal</string>
@@ -43,7 +43,7 @@
     <string name="linux_job_checking">memeriksa</string>
     <string name="linux_job_working">%1$s…</string>
 
-    <string name="linux_updates_unreachable">tidak dapat terhubung ke mirror</string>
+    <string name="linux_updates_unreachable">tidak bisa terhubung ke mirror</string>
 
     <string name="linux_agent_claude">Agen coding dari Anthropic</string>
     <string name="linux_agent_opencode">Agen open source, penyedia model apa pun</string>
@@ -68,7 +68,7 @@
     <string name="linux_agent_commandcode">Agen coding dari commandcode.ai</string>
 
     <string name="linux_welcome_title">omarchy di layar utamamu</string>
-    <string name="linux_welcome_body">Tema dan wallpaper Omarchy, aplikasi Android-mu, dan widget layar utama. Arch Linux menambahkan aplikasi terminal dan agen coding, sekarang atau nanti di setelan.</string>
+    <string name="linux_welcome_body">Tema dan wallpaper Omarchy, aplikasi Android-mu, dan widget layar utama. Dengan Arch Linux, kamu juga mendapat aplikasi terminal dan agen coding, sekarang atau nanti lewat setelan.</string>
     <string name="linux_welcome_linux">linux</string>
     <string name="linux_welcome_choice">siapkan Arch Linux juga</string>
     <string name="linux_welcome_choice_detail">aplikasi terminal, agen, pacman · unduhan ~1 GB, ruang 3 GB</string>
@@ -114,20 +114,20 @@
     <string name="linux_cancel">batal</string>
     <string name="linux_gpu_title">akselerasi gpu</string>
     <string name="linux_gpu_on">aktif · %1$s · untuk aplikasi yang dibuka mulai sekarang</string>
-    <string name="linux_gpu_off_failed">nonaktif: GPU gagal dalam pemeriksaan setelah pembaruan sistem</string>
+    <string name="linux_gpu_off_failed">nonaktif: GPU tidak lolos pemeriksaan setelah pembaruan sistem</string>
     <string name="linux_gpu_waiting">aktif · menunggu pemeriksaan</string>
-    <string name="linux_gpu_failed">GPU gagal dalam pemeriksaan; aplikasi tetap memakai rendering software</string>
+    <string name="linux_gpu_failed">GPU tidak lolos pemeriksaan; aplikasi tetap memakai rendering software</string>
     <string name="linux_gpu_offer">eksperimental · %1$s · aplikasi dan game OpenGL dan Vulkan lebih cepat; aplikasi terminal tidak berubah</string>
     <string name="linux_retry">coba lagi</string>
     <string name="linux_gpu_turn_off">nonaktifkan</string>
     <string name="linux_gpu_turn_on">aktifkan</string>
     <string name="linux_cpu_pinning_title">panggilan sistem cepat</string>
-    <string name="linux_cpu_pinning_on">aktif · menjaga Linux di satu inti CPU cepat · untuk program yang dijalankan mulai sekarang</string>
+    <string name="linux_cpu_pinning_on">aktif · Linux tetap di satu inti CPU yang cepat · untuk program yang dijalankan mulai sekarang</string>
     <string name="linux_cpu_pinning_off">nonaktif · untuk program yang dijalankan mulai sekarang</string>
     <string name="linux_session_title">sesi</string>
-    <string name="linux_session_running">berjalan · aplikasi Linux, terminal, dan agen berfungsi</string>
+    <string name="linux_session_running">berjalan · aplikasi Linux, terminal, dan agen bisa dipakai</string>
     <string name="linux_session_starting">memulai…</string>
-    <string name="linux_session_stopped">berhenti · tidak ada yang berjalan dan tidak ada yang dihapus · tetap berhenti setelah dimulai ulang</string>
+    <string name="linux_session_stopped">berhenti · tidak ada yang berjalan dan tidak ada yang dihapus · tetap berhenti setelah ponsel dimulai ulang</string>
     <string name="linux_stop">hentikan</string>
     <string name="linux_start">mulai</string>
     <string name="linux_stop_ask">hentikan linux?</string>
@@ -172,7 +172,7 @@
     <string name="licenses_use_shmem">memori bersama untuk PRoot</string>
     <string name="licenses_use_mesa">OpenGL di GPU Adreno pada sistem Linux opsional</string>
     <string name="licenses_use_wayland">file protokol yang disertakan bersama Mesa</string>
-    <string name="licenses_use_omarchy">warna tema yang disertakan untuk saat pertama kali dijalankan</string>
+    <string name="licenses_use_omarchy">warna tema bawaan untuk saat pertama kali dijalankan</string>
     <string name="licenses_use_nerd_fonts">font simbol</string>
     <string name="licenses_use_weather_icons">glyph cuaca di font simbol</string>
     <string name="licenses_use_mdi">glyph di font simbol</string>
@@ -188,35 +188,35 @@
 
     <string name="link_title">sambungkan perangkat</string>
     <string name="link_ask">%1$s ingin tersambung ke perangkat ini</string>
-    <string name="link_what">setelah tersambung, perangkat itu bisa melihat, menambah, mengubah, dan menghapus widget kamu serta menyinkronkan widget, nilainya, tema, dan latar belakang, lewat jaringan selama linux berjalan. tidak ada yang lain di perangkat ini.</string>
+    <string name="link_what">setelah tersambung, perangkat itu bisa melihat, menambah, mengubah, dan menghapus widget-mu serta menyinkronkan widget, nilainya, tema, dan latar belakang, lewat jaringan selama linux berjalan. selain itu, tidak ada lagi yang bisa diaksesnya di perangkat ini.</string>
     <string name="link_compare">sambungkan hanya jika %1$s menampilkan kode ini:</string>
     <string name="link_confirm">sambungkan</string>
-    <string name="link_done">tersambung. %1$s menemukan perangkat ini dalam beberapa detik selama keduanya di jaringan yang sama.</string>
+    <string name="link_done">tersambung. %1$s menemukan perangkat ini dalam beberapa detik selama keduanya ada di jaringan yang sama.</string>
     <string name="link_close">tutup</string>
     <string name="link_unreadable">kode ini tidak bisa dibaca. tampilkan yang baru: di omarchy, omalauncher di bilah, devices, connect a device.</string>
     <string name="link_needs_linux">menyambungkan perangkat butuh linux: instal di setelan, lalu pindai kodenya lagi.</string>
     <string name="link_computers_title">perangkat tersambung</string>
     <string name="link_computers_none">belum ada · sambungkan dari omarchy</string>
-    <string name="link_computers_listening">terjangkau di jaringan · port %1$d</string>
-    <string name="link_computers_waiting">belum terjangkau · linux menjalankannya</string>
+    <string name="link_computers_listening">bisa dijangkau di jaringan · port %1$d</string>
+    <string name="link_computers_waiting">belum bisa dijangkau · aktif saat linux berjalan</string>
     <string name="link_unlink">putuskan</string>
-    <string name="link_computers_about">jaga widget, nilainya, tema, dan latar belakang tetap sama di perangkatmu. perangkat yang tersambung bisa mengubah widget, tema, dan latar belakang perangkat ini selama linux berjalan. tidak lebih.</string>
+    <string name="link_computers_about">jaga agar widget, nilainya, tema, dan latar belakang tetap sama di semua perangkatmu. perangkat yang tersambung bisa mengubah widget, tema, dan latar belakang perangkat ini selama linux berjalan. tidak lebih.</string>
     <string name="link_computers_how">sambungkan perangkat</string>
-    <string name="link_computers_how_body">ponsel lain: tampilkan kode di sini dan pindai dengan kamera ponsel itu. omarchy: klik omalauncher di bilah, lalu devices, lalu connect a device, dan pindai kode itu dengan kamera perangkat ini. keduanya di jaringan yang sama.</string>
+    <string name="link_computers_how_body">ponsel lain: tampilkan kode di sini dan pindai dengan kamera ponsel itu. omarchy: klik omalauncher di bilah, lalu devices, lalu connect a device, dan pindai kode itu dengan kamera perangkat ini. keduanya harus di jaringan yang sama.</string>
     <plurals name="link_computers_count">
         <item quantity="other">%1$d tersambung</item>
     </plurals>
     <string name="link_sync_theme">tema</string>
     <string name="link_sync_background">latar belakang</string>
     <string name="link_sync_on">sinkron</string>
-    <string name="link_sync_off">mati</string>
+    <string name="link_sync_off">nonaktif</string>
     <string name="link_sync_widgets">widget</string>
     <plurals name="link_sync_widgets_count">
         <item quantity="other">%1$d tersinkron</item>
     </plurals>
     <string name="link_show_code">tampilkan kode</string>
     <string name="link_code_making">membuat kode…</string>
-    <string name="link_code_scan">pindai dengan kamera perangkat lain; kamu akan ditanya di sana. sambungkan hanya jika menampilkan:</string>
+    <string name="link_code_scan">pindai dengan kamera perangkat lain; konfirmasinya muncul di sana. sambungkan hanya jika perangkat itu menampilkan:</string>
     <string name="link_code_waiting">menunggu perangkat…</string>
     <string name="link_code_done">%1$s tersambung.</string>
     <string name="link_code_failed">tidak ada perangkat yang tersambung. coba lagi: keduanya butuh linux dan jaringan yang sama.</string>
@@ -232,8 +232,8 @@
     <string name="licenses_use_digital_eye">wallpaper animasi oleh daniil43ru</string>
     <string name="licenses_use_jetbrains_mono">angka di wallpaper digital eye</string>
     <string name="packages_missing">belum terinstal (%1$d)</string>
-    <string name="packages_missing_about">dari impormu, atau dibutuhkan widget kamu.</string>
-    <string name="packages_missing_forget">lupakan daftar</string>
+    <string name="packages_missing_about">dari impormu, atau dibutuhkan widget-mu.</string>
+    <string name="packages_missing_forget">hapus daftar ini</string>
 
     <string name="settings_system_updating">memperbarui sistem: %1$s…</string>
     <string name="settings_system_update_failed">pembaruan sistem tidak selesai</string>
@@ -250,7 +250,7 @@
     <string name="settings_just_now">baru saja</string>
     <string name="settings_minutes_ago">%1$d mnt lalu</string>
     <string name="settings_hours_ago">%1$d jam lalu</string>
-    <string name="settings_days_ago">%1$d hr lalu</string>
+    <string name="settings_days_ago">%1$d hari lalu</string>
     <string name="licenses_use_speech">menjalankan model ucapan</string>
-    <string name="linux_error_not_verified">tidak dapat memastikan unduhan berasal dari Arch Linux ARM, jadi tidak diekstrak</string>
+    <string name="linux_error_not_verified">tidak bisa memastikan unduhan berasal dari Arch Linux ARM, jadi tidak diekstrak</string>
 </resources>

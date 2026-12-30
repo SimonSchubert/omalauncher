@@ -29,9 +29,11 @@ class AppGrants(
         if (forever) always += pkg else lately[pkg] = now()
     }
 
-    fun forget() {
+    fun forgetUnless(serviceEnabled: Boolean): Boolean {
+        if (serviceEnabled) return false
         always.clear()
         lately.clear()
+        return true
     }
 
     companion object {
@@ -71,9 +73,8 @@ class ScreenApps(
             ScreenAnswer.Yes
         }
 
-    fun forget() {
-        grants.forget()
-        prefs.edit { remove(ALWAYS) }
+    fun forgetUnless(serviceEnabled: Boolean) {
+        if (grants.forgetUnless(serviceEnabled)) prefs.edit { remove(ALWAYS) }
     }
 
     private companion object {

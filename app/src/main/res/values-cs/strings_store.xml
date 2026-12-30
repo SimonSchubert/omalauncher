@@ -39,7 +39,7 @@
     <string name="store_empty">%1$s: zatím nic</string>
     <string name="store_no_new">%1$s: nic nového</string>
     <string name="store_none_installed">%1$s: z obchodu není nic nainstalováno</string>
-    <string name="store_no_match">nic neodpovídá „%1$s“</string>
+    <string name="store_no_match">pro „%1$s“ nic nenalezeno</string>
     <string name="store_update_available">k dispozici je aktualizace</string>
     <string name="store_installed">✓ nainstalováno</string>
     <string name="store_needs_newer">vyžaduje novější launcher</string>
@@ -207,7 +207,7 @@
     <string name="store_chip_wallpapers">tapety</string>
     <string name="store_wallpaper_place_title">kde zobrazit %1$s</string>
     <string name="store_wallpaper_both">plocha + obrazovka uzamčení</string>
-    <string name="store_wallpaper_on">✓ zobrazuje se na: %1$s</string>
+    <string name="store_wallpaper_on">✓ zobrazení: %1$s</string>
     <string name="store_wallpaper_pick">vyberte obrazovku</string>
     <string name="store_added_wallpaper">✓ v nastavení tapety</string>
     <string name="store_goes_with">patří k tomu</string>
@@ -216,4 +216,13 @@
     <string name="store_panel_will_open">otevírá se gestem: %1$s</string>
     <string name="store_wallpaper_needs_android_13">tady se může zobrazit jen jako jedna barva: tapety kreslené shaderem vyžadují Android 13</string>
     <string name="store_chip_themes">motivy</string>
+    <string name="store_shared_not_link">není to odkaz na widget</string>
+    <string name="store_shared_damaged">odkaz je poškozený</string>
+    <string name="store_shared_cut_short">odkaz není celý</string>
+    <string name="store_shared_too_big">widget má víc než %1$d KB</string>
+    <string name="store_shared_not_text">widget není text</string>
+    <string name="store_share_host_status">odpověď z %1$s: %2$d</string>
+    <string name="store_share_host_unexpected">z %1$s přišlo něco nečekaného</string>
+    <string name="store_share_host_unreachable">k %1$s se nejde připojit</string>
+    <string name="store_share_host_gone">platnost vypršela nebo byl obsah z %1$s smazán</string>
 </resources>

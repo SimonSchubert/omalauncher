@@ -43,13 +43,13 @@
     <string name="home_start_linux">zaženi</string>
     <string name="home_terminal_starting">zaganjanje…</string>
     <string name="home_terminal_exited">končano · dotaknite se za vnovični zagon</string>
-    <string name="home_prompt_hint_agent">odpri ali vprašaj %1$s</string>
+    <string name="home_prompt_hint_agent">odpri aplikacijo ali vprašaj %1$s</string>
     <string name="home_prompt_hint">odpri aplikacijo</string>
     <string name="home_prompt_hint_short">aplikacije</string>
     <string name="home_folder_named">mapa %1$s</string>
     <string name="home_app_has_notifications">%1$s, ima obvestila</string>
     <string name="home_folder">mapa</string>
-    <string name="home_folder_tap_to_name">dotaknite se za ime</string>
+    <string name="home_folder_tap_to_name">poimenuj mapo</string>
     <string name="home_settings">nastavitve</string>
     <string name="home_linux_window">Linux</string>
     <string name="home_news_off">novic ne prikazuj več</string>

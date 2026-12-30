@@ -172,6 +172,7 @@ private fun WidgetShelf(
                         return null
                     }
                     Detail(
+                        engine = engine,
                         market = market,
                         e = e,
                         theme = theme,
@@ -180,6 +181,7 @@ private fun WidgetShelf(
                         message = message,
                         ratings = ratingsOf(l),
                         modifier = modifier,
+                        viewing = viewing != null,
                         onView = { image, whole -> viewing = Viewed(image, whole) },
                         onOpen = { market.installedVersion(e)?.let { onOpenApp(it.file) } },
                         placement = market.installedVersion(e)?.let { placement(market.kind, it.file, gestures, themes) },

@@ -39,13 +39,13 @@
     <string name="style_cover_turned">가로</string>
     <!-- A foldable's inner screen unfolded: a home of its own there, or the pages as on the phone. -->
     <string name="style_unfolded">펼친 화면</string>
-    <string name="style_unfolded_own">별도의 홈</string>
+    <string name="style_unfolded_own">별도 홈 화면</string>
     <string name="style_unfolded_pages">페이지</string>
     <string name="style_unfolded_columns">펼친 화면 열</string>
     <string name="style_corners">모서리</string>
     <!-- Like Hyprland's gaps_in and gaps_out: space between tiles, and from them to the screen's edges. -->
-    <string name="style_gaps_in">안쪽 간격</string>
-    <string name="style_gaps_out">바깥쪽 간격</string>
+    <string name="style_gaps_in">타일 간격</string>
+    <string name="style_gaps_out">가장자리 여백</string>
     <string name="style_border_width">테두리 두께</string>
     <string name="style_opacity">불투명도</string>
     <string name="style_frosted_glass">반투명 유리</string>
@@ -133,14 +133,14 @@
 
     <!-- Settings › pages (ui/PagesScreen.kt). -->
     <string name="pages_title">페이지</string>
-    <string name="pages_intro">홈의 페이지가 왼쪽부터 순서대로 표시됩니다. ≡을 드래그하여 이동하거나, 키보드에서 Enter로 ≡을 선택한 후 화살표 키로 이동하세요. 홈은 타일이 있는 첫 페이지에서 열리며, 그 앞에 있는 전체 화면 위젯은 왼쪽에 배치됩니다.</string>
+    <string name="pages_intro">홈 화면의 페이지가 왼쪽부터 순서대로 표시됩니다. ≡을 드래그하여 이동하거나, 키보드에서 Enter로 ≡을 선택한 후 화살표 키로 이동하세요. 홈 화면은 타일이 있는 첫 페이지에서 열리며, 그 앞에 있는 전체 화면 위젯은 왼쪽에 배치됩니다.</string>
     <string name="pages_loading">로드 중…</string>
     <!-- %1$s is a full-screen widget's name. -->
     <string name="pages_remove_named">%1$s을(를) 삭제하시겠습니까?</string>
     <string name="pages_remove_page">이 페이지를 삭제하시겠습니까?</string>
     <string name="pages_remove_face_message">파일은 위젯 폴더의 .removed/로 이동합니다.</string>
     <!-- %1$s is what's on the page, like "Weather, Clock, 3 apps". -->
-    <string name="pages_remove_tiles_message">%1$s. 위젯은 위젯 폴더의 .removed/로 이동하고, 앱은 홈에서 삭제되지만 설치된 상태로 유지됩니다.</string>
+    <string name="pages_remove_tiles_message">%1$s. 위젯은 위젯 폴더의 .removed/로 이동하고, 앱은 홈 화면에서만 사라지며 설치된 상태로 유지됩니다.</string>
     <string name="pages_remove">삭제</string>
     <!-- How many apps are on a page, after the names of its widgets. -->
     <plurals name="pages_apps">
@@ -171,7 +171,7 @@
     <string name="gestures_lock_on">화면 잠금이 켜져 있습니다</string>
     <string name="gestures_lock_off">화면 잠금이 꺼져 있습니다</string>
     <string name="gestures_lock_why">Android에서 런처가 화면을 잠그려면 접근성 서비스가 필요합니다. Omalauncher의 서비스는 Linux의 에이전트가 화면을 사용하는 데에도 쓰입니다. 열리는 목록에서 사용 설정하세요</string>
-    <string name="gestures_hint">패널은 owl 파일이며 앱 서랍도 그중 하나입니다. 위젯처럼 수정하거나, 홈 메뉴에서 에이전트로 새로 만들 수 있습니다. 위로 스와이프가 \'없음\'이어도 바를 탭하면 앱 서랍이 열립니다</string>
+    <string name="gestures_hint">패널은 owl 파일이며 앱 서랍도 그중 하나입니다. 위젯처럼 수정하거나, 홈 화면 메뉴에서 에이전트로 새로 만들 수 있습니다. 위로 스와이프가 \'없음\'이어도 바를 탭하면 앱 서랍이 열립니다</string>
     <!-- Home's error banner, for a panel that doesn't compile. -->
     <string name="gestures_stock_drawer">기본 앱 서랍</string>
     <!-- %1$s is a panel's name, "the stock drawer" or "nothing". -->
@@ -179,7 +179,7 @@
     <string name="gestures_swipe_down_nothing">아래로 스와이프해도 아무것도 열리지 않음</string>
     <string name="gestures_double_tap_nothing">두 번 탭해도 아무 동작 없음</string>
     <!-- %1$s is what happens meanwhile, like "the drawer shows the stock drawer"; %2$s the widget language's error, in English. -->
-    <string name="gestures_until_fixed">수정될 때까지 %1$s: %2$s</string>
+    <string name="gestures_until_fixed">%1$s(수정될 때까지): %2$s</string>
     <!-- %1$s is the widget language's error, in English. -->
     <string name="gestures_keybar_until_fixed">수정될 때까지 기본 터미널 키 바가 사용됩니다: %1$s</string>
     <string name="gestures_strip_until_fixed">수정될 때까지 기본 최근 앱 바가 사용됩니다: %1$s</string>
@@ -194,8 +194,8 @@
     <string name="style_page_turn_flat">평면</string>
     <string name="style_page_turn_curl">말림</string>
     <string name="style_screens_frame">테두리</string>
-    <string name="style_screens_wrap">전체 화면</string>
-    <string name="style_screens_inset">여백</string>
+    <string name="style_screens_wrap">화면 끝까지</string>
+    <string name="style_screens_inset">여백 있음</string>
     <string name="style_wallpaper_animated">움직임</string>
     <string name="style_wallpaper">배경화면</string>
     <string name="style_wallpaper_lock">잠금 화면</string>

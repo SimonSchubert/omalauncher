@@ -55,7 +55,7 @@
     <string name="editor_find">ค้นหา</string>
     <string name="editor_no_wrap">ไม่ตัดบรรทัด</string>
     <string name="editor_wrap">ตัดบรรทัด</string>
-    <string name="editor_show_in_files">แสดงในไฟล์</string>
+    <string name="editor_show_in_files">แสดงในแอปไฟล์</string>
     <string name="editor_open_in_micro">เปิดใน micro</string>
     <string name="editor_save_confirm">บันทึก %1$s ไหม</string>
     <string name="editor_save_confirm_message">มีการเปลี่ยนแปลงที่ยังไม่ได้บันทึก</string>
@@ -82,4 +82,14 @@
     <string name="editor_changed_message">มีโปรแกรมอื่นแก้ไขไฟล์นี้หลังจากที่คุณเปิด การเขียนทับจะทำให้การแก้ไขนั้นหายไป ส่วนการโหลดใหม่จะทิ้งการแก้ไขของคุณ</string>
     <string name="editor_overwrite">เขียนทับ</string>
     <string name="editor_reload">โหลดใหม่</string>
+    <string name="files_exists">มี %1$s อยู่แล้ว</string>
+    <string name="files_invalid_name">ชื่อไม่ถูกต้อง</string>
+    <string name="files_into_itself">ใส่โฟลเดอร์ไว้ในตัวมันเองไม่ได้</string>
+    <string name="files_phone_folder_itself">ตัวโฟลเดอร์ในโทรศัพท์เพิ่มและนำออกได้ในการตั้งค่า (สิทธิ์)</string>
+    <string name="files_phone_folder_needed">เพิ่มโฟลเดอร์ในโทรศัพท์ในการตั้งค่า (สิทธิ์) แล้วใส่ไฟล์ไว้ในนั้น</string>
+    <string name="files_cant_create">สร้าง %1$s ไม่ได้</string>
+    <string name="files_cant_delete">ลบ %1$s ไม่ได้</string>
+    <string name="files_outside_linux">ลิงก์นำไปนอก Linux</string>
+    <string name="files_gone">ไม่มี %1$s แล้ว</string>
+    <string name="files_not_copyable">%1$s ไม่ใช่ไฟล์หรือโฟลเดอร์</string>
 </resources>

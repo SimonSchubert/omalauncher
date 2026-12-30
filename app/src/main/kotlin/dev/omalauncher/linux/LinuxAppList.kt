@@ -19,7 +19,7 @@ class LinuxAppList(
     fun keepOnly(names: Set<String>): List<String> {
         val before = read()
         val after = before.filter { it in names }
-        if (after.isEmpty()) forget() else if (after != before) writeAtomically(file, encode(after).toByteArray())
+        if (after.isEmpty()) forget() else if (after != before) runCatching { writeAtomically(file, encode(after).toByteArray()) }
         return after
     }
 

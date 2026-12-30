@@ -33,10 +33,10 @@
     <string name="settings_permissions">權限</string>
     <string name="settings_permissions_subtitle">麥克風、位置、檔案…</string>
 
-    <string name="permissions_note">這裡開啟的權限，小工具和 AI 代理都可以使用。開關由 android 掌管：開啟時會要求授權，關閉時開啟 android 設定中的對應頁面</string>
-    <string name="permissions_mic_uses">輸入列的麥克風、語音、會聆聽的小工具</string>
-    <string name="permissions_location_uses">大致位置 · 天氣等小工具，僅在顯示時 · AI 代理用 omalauncher location</string>
-    <string name="permissions_calendar_uses">你的行程，唯讀 · 日曆小工具 · AI 代理用 omalauncher calendar</string>
+    <string name="permissions_note">這裡開啟的權限，小工具和 AI 代理都可以使用。開關由 android 掌管：開啟時會要求授權，關閉時會帶你到 android 設定中的對應頁面</string>
+    <string name="permissions_mic_uses">輸入列的麥克風、「語音」、會聆聽的小工具</string>
+    <string name="permissions_location_uses">概略位置 · 天氣等小工具，僅在畫面上顯示時 · AI 代理（透過 omalauncher location）</string>
+    <string name="permissions_calendar_uses">你的行程，唯讀 · 日曆小工具 · AI 代理（透過 omalauncher calendar）</string>
     <string name="permissions_call_log">通話記錄</string>
     <string name="permissions_call_log_uses">你的通話，以及刪除你滑掉的通話 · 電話應用程式</string>
     <string name="permissions_sms">簡訊</string>
@@ -44,11 +44,11 @@
     <string name="permissions_contacts">聯絡人</string>
     <string name="permissions_contacts_uses">姓名和號碼，唯讀 · 電話應用程式</string>
     <string name="permissions_phone">撥打電話</string>
-    <string name="permissions_phone_uses">從電話應用程式發起的通話</string>
+    <string name="permissions_phone_uses">從電話應用程式撥出的通話</string>
     <string name="permissions_kept_calls">儲存的通話</string>
-    <string name="permissions_kept_calls_uses">WhatsApp、Messenger 的通話，以及沒有通話記錄權限時手機本身的通話，來自其通知 · 僅在手機上 · 關閉即刪除</string>
+    <string name="permissions_kept_calls_uses">從通知取得的 WhatsApp、Messenger 通話，沒有通話記錄權限時也包括手機本身的通話 · 只存在手機上 · 關閉即刪除</string>
     <string name="permissions_bluetooth">藍牙</string>
-    <string name="permissions_bluetooth_uses">AirPods 的電量和設定 · AirPods 小工具 · AI 代理用 omalauncher airpods</string>
+    <string name="permissions_bluetooth_uses">AirPods 的電量和設定 · AirPods 小工具 · AI 代理（透過 omalauncher airpods）</string>
     <string name="permissions_notifications_uses">linux 執行時的狀態、傳送通知的小工具</string>
     <string name="permissions_notification_access">通知存取權</string>
     <string name="permissions_notification_access_uses">通知圓點，以及小工具用的正在播放內容和零打擾模式</string>
@@ -60,7 +60,7 @@
     <string name="settings_hall_of_fame">名人堂</string>
     <string name="hall_of_fame_empty">還沒有貼文</string>
     <string name="hall_of_fame_offline">無法從 X 載入貼文</string>
-    <string name="hall_of_fame_intro">精選的社群主畫面和酷炫設定。想讓你的也出現在這裡？在 X 上標註 %1$s。</string>
+    <string name="hall_of_fame_intro">社群主畫面和酷炫配置精選。想讓你的也出現在這裡？在 X 上標註 %1$s。</string>
 
     <string name="settings_widget_updates">小工具</string>
     <string name="settings_launcher_updates">啟動器</string>
@@ -70,10 +70,10 @@
     <string name="settings_store_unreachable">無法連線到商店</string>
     <string name="settings_updates_held">已修改，因此這裡不更新：%1$s · 在商店裡更新會覆蓋你的修改</string>
     <string name="permissions_steps">體能活動</string>
-    <string name="permissions_steps_uses">你今天的步數，來自計步器 · 步數小工具 · AI 代理用 omalauncher steps</string>
+    <string name="permissions_steps_uses">你今天的步數，來自計步器 · 步數小工具 · AI 代理（透過 omalauncher steps）</string>
     <string name="permissions_screen_agent">螢幕鎖定與 AI 代理</string>
-    <string name="permissions_screen_agent_uses">無障礙服務 · 輕觸兩下即可鎖定螢幕 · Linux 中的 AI 代理可讀取螢幕、截圖，並在你允許的應用程式中輕觸和輸入 · 語音氣泡會顯示在其他應用程式上方</string>
-    <string name="screen_agent_description">讓 Omalauncher 在你輕觸主畫面兩下或小工具要求時鎖定螢幕。讓 Omalauncher 的 Linux 中的程式開發代理讀取螢幕內容、截圖，並在你允許某個應用程式後在其中輕觸和輸入；對話期間還會在其他應用程式上方顯示 Omalauncher 的語音氣泡。關閉後會清除你允許過的應用程式。</string>
+    <string name="permissions_screen_agent_uses">無障礙服務 · 輕觸兩下即可鎖定螢幕 · linux 中的 AI 代理可讀取螢幕、截圖，並在你允許的應用程式中輕觸和輸入 · 語音浮動按鈕會顯示在其他應用程式上方</string>
+    <string name="screen_agent_description">讓 Omalauncher 在你輕觸主畫面兩下或小工具要求時鎖定螢幕。讓 Omalauncher 的 Linux 中的程式開發代理讀取螢幕內容、截圖，並在你允許某個應用程式後在其中輕觸和輸入；對話期間還會在其他應用程式上方顯示 Omalauncher 的語音浮動按鈕。關閉後就不再記得你允許過哪些應用程式。</string>
     <string name="backup_title">備份</string>
     <string name="backup_subtitle">匯出或匯入主畫面、小工具和外觀</string>
     <string name="backup_export">匯出</string>
@@ -91,7 +91,7 @@
     <string name="backup_made">%1$s 由 omalauncher %2$s 匯出</string>
     <string name="backup_imported">已匯入</string>
     <string name="backup_import_failed">匯入失敗。這裡的一切維持原狀。</string>
-    <string name="backup_no_picker">此手機沒有檔案選擇器</string>
+    <string name="backup_no_picker">這支手機沒有檔案選擇器</string>
     <string name="backup_export_about">將勾選的內容存成一個檔案，可匯入到另一處安裝的 omalauncher（如 github 版）。</string>
     <string name="backup_contents">檔案內容：%1$s</string>
     <string name="backup_part_home">主畫面和小工具</string>
@@ -115,7 +115,7 @@
     <string name="backup_password_short">至少 %1$d 個字元</string>
     <string name="backup_passwords_differ">兩次密碼不一致</string>
     <string name="backup_part_linux_apps">linux 應用程式</string>
-    <string name="backup_part_linux_apps_about">你安裝過的應用程式清單。匯入後可在設定 › 套件中重新安裝。</string>
+    <string name="backup_part_linux_apps_about">你安裝過的應用程式清單。匯入後可在 設定 › 套件 中重新安裝。</string>
     <string name="backup_part_none">無</string>
     <string name="settings_packages_missing">缺少 %1$d 個。輕觸即可安裝</string>
 </resources>

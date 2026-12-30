@@ -55,11 +55,11 @@ class BackupSwap(
                     for (path in parts.flatMap { it.roots }) swap(path)
                     swapPrefs(parts)
                     SwapOutcome.Imported
-                } catch (e: Exception) {
+                } catch (e: Throwable) {
                     rollBack(parts)
                     throw e
                 }
-            } catch (e: Exception) {
+            } catch (e: Throwable) {
                 Log.e("backup", "import failed", e)
                 SwapOutcome.Failed
             }

@@ -94,7 +94,7 @@
     <string name="style_remove_background_title">fjern baggrunden?</string>
     <string name="style_terminal_hint">terminaler, der åbnes fra nu af · flere med pacman, for eksempel ttf-cascadia-code</string>
     <string name="style_keyboard_suggestions">forslag fra tastatur</string>
-    <string name="style_keyboard_suggestions_hint">forslag, glidende indtastning og diktering; teksten når terminalen ét ord ad gangen · fra næste gang tastaturet åbnes</string>
+    <string name="style_keyboard_suggestions_hint">forslag, glidende indtastning og diktering; teksten sendes til terminalen ét ord ad gangen · fra næste gang tastaturet åbnes</string>
     <string name="style_keyboard_button">knap til tastatur</string>
     <string name="style_keyboard_button_hint">⌨ i hjørnet af terminaler og Linux-apps · uden den åbner du tastaturet ved at trykke på markørens linje</string>
     <string name="style_terminal_opens_in">åbnes i</string>
@@ -132,7 +132,7 @@
     <string name="gestures_edit">rediger</string>
     <string name="gestures_lock_on">skærmlåsen er slået til</string>
     <string name="gestures_lock_off">skærmlåsen er slået fra</string>
-    <string name="gestures_lock_why">android lader kun en launcher låse skærmen gennem en hjælpefunktionstjeneste. omalaunchers lader også agenter i linux bruge skærmen. slå den til på listen, der åbner</string>
+    <string name="gestures_lock_why">i android kan en launcher kun låse skærmen gennem en hjælpefunktionstjeneste. omalaunchers tjeneste lader også agenter i linux bruge skærmen. slå den til på listen, der åbner</string>
     <string name="gestures_hint">paneler er owl-filer, også appskuffen: rediger dem som widgets, eller opret et med din agent fra startskærmens menu. når stryg op er sat til intet, åbner et tryk på linjen stadig appskuffen</string>
     <string name="gestures_stock_drawer">den originale appskuffe</string>
     <string name="gestures_drawer_shows">appskuffen viser %1$s</string>

@@ -231,7 +231,7 @@ under `/usr/local`, and both ICD manifests live under
 `/usr/local/share/vulkan/icd.d`, which pacman does not own. A download that
 fails deletes its temp files on the way out. Turning one on also installs
 Mesa and the Vulkan loader with pacman. OpenGL is zink. On both Adreno and Mali the guest
-uses a patched Mesa 26.2.4 (`scripts/mesa/0001-egl-wayland-keep-zink-on-shm.patch`, and
+uses a patched Mesa 26.2.8 (`scripts/mesa/0001-egl-wayland-keep-zink-on-shm.patch`, and
 `0002-zink-acquire-swapchain-resolve-before-use.patch` for zink acquiring a swapchain image it hasn't):
 the compositor only offers `wl_shm`, stock Mesa clears zink after the Wayland
 DRM path fails, and the shm buffer stays black while frames still count.

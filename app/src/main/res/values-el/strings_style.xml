@@ -143,10 +143,10 @@
     <string name="gestures_strip_until_fixed">η λωρίδα πρόσφατων εφαρμογών είναι η προεπιλεγμένη ώσπου να διορθωθεί: %1$s</string>
     <string name="style_parallax">παράλλαξη ταπετσαρίας</string>
     <string name="gestures_store">περισσότερα πάνελ στο κατάστημα</string>
-    <string name="style_app_animation">κίνηση ανοίγματος εφαρμογών</string>
+    <string name="style_app_animation">εφέ ανοίγματος εφαρμογών</string>
     <string name="gestures_share">κοινοποίηση</string>
     <string name="gestures_app_drawer">συρτάρι εφαρμογών</string>
-    <string name="style_terminal_splash">κίνηση εκκίνησης</string>
+    <string name="style_terminal_splash">εφέ εκκίνησης</string>
     <string name="style_page_turn">αλλαγή σελίδας</string>
     <string name="style_page_turn_flat">επίπεδη</string>
     <string name="style_page_turn_curl">ξεφύλλισμα</string>

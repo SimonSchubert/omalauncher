@@ -32,8 +32,8 @@
     <string name="style_off">tắt</string>
     <string name="gestures_lock_allow">bật</string>
     <string name="gestures_lock_settings">cài đặt</string>
-    <string name="gestures_lock_restricted">nếu android báo đây là chế độ cài đặt bị hạn chế: thông tin ứng dụng › ⋮ › cho phép chế độ cài đặt bị hạn chế, rồi bật nó</string>
-    <string name="agents_still_running">%1$s vẫn đang chạy: đóng nó rồi gỡ lại</string>
+    <string name="gestures_lock_restricted">nếu android báo đây là chế độ cài đặt bị hạn chế: thông tin ứng dụng › ⋮ › cho phép các chế độ cài đặt bị hạn chế, rồi bật nó</string>
+    <string name="agents_still_running">%1$s vẫn đang chạy: hãy đóng rồi thử gỡ lần nữa</string>
     <string name="agents_install">cài đặt</string>
     <string name="activity_settings">Cài đặt</string>
     <!-- The phone folders Linux reaches (PhoneFoldersRow, on top of this screen); Files is the app's name. -->
@@ -45,10 +45,10 @@
     <string name="permissions_folders_remove">gỡ</string>
     <string name="permissions_folders_cant_keep">android không cho launcher giữ thư mục đó</string>
     <string name="permissions_folders_no_picker">điện thoại này không có trình chọn thư mục</string>
-    <string name="permissions_restricted_settings">chạm ⋮ › cho phép chế độ cài đặt bị hạn chế, rồi thử lại</string>
+    <string name="permissions_restricted_settings">chạm ⋮ › cho phép các chế độ cài đặt bị hạn chế, rồi thử lại</string>
     <!-- Settings › coding agents (ui/AgentsScreen.kt). -->
     <string name="agents_title">tác nhân lập trình</string>
-    <string name="agents_intro">Được cài đặt theo cách của Omarchy, phần lớn bằng mise. Đăng nhập mở trong trình duyệt; dán khóa bằng bảng nhớ tạm của bàn phím.</string>
+    <string name="agents_intro">Cài theo cách của Omarchy, phần lớn bằng mise. Trang đăng nhập mở trong trình duyệt; dán khóa API bằng bảng nhớ tạm của bàn phím.</string>
     <string name="agents_open">mở</string>
     <string name="agents_remove">gỡ</string>
     <string name="activity_terminal">Terminal</string>

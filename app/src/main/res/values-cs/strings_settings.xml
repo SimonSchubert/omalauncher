@@ -52,7 +52,7 @@
     <string name="permissions_bluetooth_uses">baterie a nastavení vašich AirPods · widgety pro AirPods · agenti přes omalauncher airpods</string>
     <string name="permissions_notifications_uses">linux, když běží, a widgety, které vás upozorňují</string>
     <string name="permissions_notification_access">přístup k oznámením</string>
-    <string name="permissions_notification_access_uses">tečky oznámení, co právě hraje, a režim nerušit pro widgety</string>
+    <string name="permissions_notification_access_uses">puntíky s oznámením, co právě hraje, a režim nerušit pro widgety</string>
     <string name="settings_android">nastavení androidu</string>
     <string name="settings_android_subtitle">systémové nastavení telefonu</string>
     <string name="settings_licenses">licence</string>
@@ -71,8 +71,8 @@
     <string name="permissions_steps">fyzická aktivita</string>
     <string name="permissions_steps_uses">vaše dnešní kroky z krokoměru · widgety kroků · agenti přes omalauncher steps</string>
     <string name="permissions_screen_agent">zámek obrazovky a agenti</string>
-    <string name="permissions_screen_agent_uses">služba přístupnosti · dvojité klepnutí zamkne obrazovku · agenti v linuxu čtou obrazovku, pořizují její snímky a klepou a píšou v aplikacích, které povolíte · hlasová bublina se zobrazí nad ostatními aplikacemi</string>
-    <string name="screen_agent_description">Umožní Omalauncheru zamknout obrazovku, když dvakrát klepnete na plochu nebo o to požádá widget. Umožní programovacím agentům v Linuxu Omalauncheru číst obrazovku, pořizovat její snímky a klepat a psát v aplikaci, jakmile ji povolíte, a během konverzace zobrazuje hlasovou bublinu Omalauncheru nad ostatními aplikacemi. Vypnutím se povolené aplikace zapomenou.</string>
+    <string name="permissions_screen_agent_uses">služba přístupnosti · dvojité klepnutí zamkne obrazovku · agenti v linuxu čtou obrazovku, pořizují její snímky a klepou a píšou v aplikacích, které povolíte · nad ostatními aplikacemi se zobrazí plovoucí tlačítko hlasu</string>
+    <string name="screen_agent_description">Umožní Omalauncheru zamknout obrazovku, když dvakrát klepnete na plochu nebo o to požádá widget. Umožní programovacím agentům v Linuxu Omalauncheru číst obrazovku, pořizovat její snímky a klepat a psát v aplikaci, jakmile ji povolíte, a během konverzace zobrazuje nad ostatními aplikacemi plovoucí tlačítko hlasu Omalauncheru. Vypnutím se povolené aplikace zapomenou.</string>
     <string name="backup_title">záloha</string>
     <string name="backup_subtitle">export nebo import plochy, widgetů a vzhledu</string>
     <string name="backup_export">exportovat</string>

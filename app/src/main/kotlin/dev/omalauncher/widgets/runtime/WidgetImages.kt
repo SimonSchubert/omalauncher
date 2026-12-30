@@ -1,5 +1,6 @@
 package dev.omalauncher.widgets.runtime
 
+import androidx.annotation.MainThread
 import android.graphics.Bitmap
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.ui.graphics.asImageBitmap
@@ -66,6 +67,9 @@ internal class WidgetImages(
             }
         }
     }
+
+    @MainThread
+    fun decoded() = requests.all { it in images }
 
     fun image(src: String): WidgetImage? {
         if (src.isEmpty()) return null

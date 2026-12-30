@@ -46,7 +46,7 @@
     <string name="home_terminal_starting">başlatılıyor…</string>
     <string name="home_terminal_exited">kapandı · yeniden başlatmak için dokun</string>
 
-    <string name="home_prompt_hint_agent">aç ya da %1$s ile konuş</string>
+    <string name="home_prompt_hint_agent">uygulama aç, %1$s ile konuş</string>
     <string name="home_prompt_hint">uygulama aç</string>
     <string name="home_prompt_hint_short">uygulamalar</string>
 

@@ -11,8 +11,8 @@
     <string name="home_create_app">app</string>
     <string name="home_create_panel">panel</string>
     <string name="home_face_invite_title">din egen helskærmswidget</string>
-    <string name="home_face_invite_text">Siden her er din at fylde med en helskærmswidget: et feed, et overblik, en startside, et spil. Sig, hvad du vil have, så bygger %1$s det her.</string>
-    <string name="home_face_invite_text_no_agent">Siden her er din at fylde med en helskærmswidget: et feed, et overblik, en startside, et spil. Sig, hvad du vil have, så bygger en agent det her.</string>
+    <string name="home_face_invite_text">Siden her kan du fylde med en helskærmswidget: et feed, et overblik, en startside, et spil. Sig, hvad du vil have, så bygger %1$s det her.</string>
+    <string name="home_face_invite_text_no_agent">Siden her kan du fylde med en helskærmswidget: et feed, et overblik, en startside, et spil. Sig, hvad du vil have, så bygger en agent det her.</string>
     <string name="home_widget_invite_title">plads til widgets</string>
     <string name="home_widget_invite_text">Der er ikke noget på siden endnu. Fyld den med widgets: et ur, vejret, en huskeliste, dine agenter i arbejde. Sig, hvad du vil have, så bygger %1$s det.</string>
     <string name="home_widget_invite_text_no_agent">Der er ikke noget på siden endnu. Fyld den med widgets: et ur, vejret, en huskeliste, dine agenter i arbejde. Sig, hvad du vil have, så bygger en agent det.</string>

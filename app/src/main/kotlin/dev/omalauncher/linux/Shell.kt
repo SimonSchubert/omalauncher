@@ -157,24 +157,24 @@ fun Proot.runJob(
 suspend fun Proot.trackedJob(
     @StringRes action: Int,
     script: String,
-    lock: Mutex? = null,
+    pacman: Mutex? = null,
     publish: (JobState) -> Unit,
 ): Pair<Boolean, OutputTail> {
-    if (lock != null) publish(JobState.Working(R.string.linux_job_waiting, emptyList()))
+    if (pacman != null) publish(JobState.Working(R.string.linux_job_waiting, emptyList()))
     val job: suspend () -> Pair<Boolean, OutputTail> = {
         withContext(Dispatchers.IO) {
             publish(JobState.Working(action, emptyList()))
-            val first = runJob(script) { publish(JobState.Working(action, it)) }
-            val result =
-                if (!first.first && Mirrors.downloadFailed(first.second.toList()) && Mirrors.rotate(rootfs, first.second.toList())) {
-                    runJob(script, first.second) { publish(JobState.Working(action, it)) }
-                } else {
-                    first
-                }
+            val tail = OutputTail()
+            val report = { lines: List<String> -> publish(JobState.Working(action, lines)) }
+            val attempts = {
+                val first = runJob(script, tail, report)
+                if (!first.first && Mirrors.downloadFailed(first.second.toList()) && Mirrors.rotate(rootfs, first.second.toList())) runJob(script, first.second, report) else first
+            }
+            val result = if (pacman != null) withPacman({ if (tail.add(it)) report(tail.toList()) }, attempts) else attempts()
             result.also { (ok, tail) ->
                 publish(if (ok) JobState.Idle else JobState.Failed(tail.toList()))
             }
         }
     }
-    return if (lock != null) lock.withLock { job() } else job()
+    return if (pacman != null) pacman.withLock { job() } else job()
 }

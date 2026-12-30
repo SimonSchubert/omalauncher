@@ -28,7 +28,7 @@
     <string name="gestures_lock_allow">увімкнути</string>
     <string name="gestures_lock_settings">налаштування</string>
     <string name="gestures_lock_restricted">якщо android пише «налаштування з обмеженнями»: про додаток › ⋮ › дозволити налаштування з обмеженнями, потім увімкніть</string>
-    <string name="agents_still_running">%1$s ще працює: закрийте його і спробуйте видалити знову</string>
+    <string name="agents_still_running">%1$s ще працює: закрийте й спробуйте видалити знову</string>
     <string name="agents_install">встановити</string>
     <string name="activity_settings">Налаштування</string>
     <string name="permissions_folders_title">папки телефона</string>

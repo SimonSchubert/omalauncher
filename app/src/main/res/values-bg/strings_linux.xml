@@ -60,21 +60,21 @@
     <string name="linux_agent_kilo">Агент с отворен код на базата на OpenCode</string>
     <string name="linux_agent_devin">Агентът за програмиране на Cognition</string>
     <string name="linux_agent_amp">Агент за програмиране от ampcode.com</string>
-    <string name="linux_agent_commandcode">Агент за код от commandcode.ai</string>
+    <string name="linux_agent_commandcode">Агент за програмиране от commandcode.ai</string>
     <string name="linux_welcome_title">omarchy на началния ви екран</string>
     <string name="linux_welcome_body">Темите и тапетите на Omarchy, вашите приложения за Android и уиджети на началния екран. Arch Linux добавя терминални приложения и агенти за програмиране, сега или по-късно от настройките.</string>
     <string name="linux_welcome_linux">linux</string>
     <string name="linux_welcome_choice">настройване и на Arch Linux</string>
     <string name="linux_welcome_choice_detail">терминални приложения, агенти, pacman · ~1 ГБ за изтегляне, 3 ГБ място</string>
-    <string name="linux_welcome_start">начало</string>
-    <string name="linux_welcome_start_linux">начало с настройване на linux</string>
+    <string name="linux_welcome_start">старт</string>
+    <string name="linux_welcome_start_linux">старт и настройване на linux</string>
     <string name="linux_welcome_start_hint">Сега се изтегля тапетът на темата, а останалите теми на Omarchy (около 70 МБ) – във фонов режим.</string>
     <string name="linux_welcome_start_linux_hint">Linux изтегля около 1 ГБ, затова е най-добре да сте на Wi-Fi, и заема 3 ГБ. Инсталира се във фонов режим за 10 до 20 минути; началният екран е готов веднага.</string>
     <string name="linux_welcome_getting">изтегляне на %1$s</string>
     <string name="linux_welcome_theme_failed">темата не се изтегли</string>
     <string name="linux_welcome_wallpaper">изтегляне на тапета ѝ</string>
     <string name="linux_welcome_skip">продължаване без тапети</string>
-    <string name="linux_welcome_skip_hint">Цветовете на темата се прилагат и така. Лаунчерът ще опита отново по-късно, или ги изтеглете от настройки › стил.</string>
+    <string name="linux_welcome_skip_hint">Цветовете на темата се прилагат и така. Лаунчерът ще опита отново по-късно; можете и да изтеглите тапетите от настройки › стил.</string>
     <string name="linux_agents_label">агенти за програмиране</string>
     <string name="linux_agents_hint">Изберете кои да се инсталират с Linux. По-късно можете да добавяте и премахвате от настройките.</string>
     <string name="linux_theme_label">тема</string>
@@ -84,7 +84,7 @@
     <string name="linux_try_again">нов опит</string>
     <string name="linux_cancel_install">отказ от инсталирането</string>
     <string name="linux_progress_background">Можете да затворите това и да използвате лаунчера; настройването продължава във фонов режим.</string>
-    <string name="linux_output">изход</string>
+    <string name="linux_output">журнал</string>
     <string name="linux_output_less">по-малко</string>
     <string name="linux_output_more">още</string>
     <string name="linux_title">linux</string>
@@ -132,9 +132,9 @@
     <string name="linux_notification_failed">Настройването на Linux спря · отворете настройки › linux за нов опит</string>
     <string name="linux_notification_removing">Премахване на Linux</string>
     <string name="linux_notification_running">Сесията на Linux е активна</string>
-    <string name="share_in_saving">записване в linux…</string>
-    <string name="share_in_saved">записано в ~/Downloads</string>
-    <string name="share_in_failed">не можа да се запише в linux</string>
+    <string name="share_in_saving">запазване в linux…</string>
+    <string name="share_in_saved">запазено в ~/Downloads</string>
+    <string name="share_in_failed">не можа да се запази в linux</string>
     <string name="share_in_no_linux">linux още не е настроен</string>
     <string name="packages_title">пакети</string>
     <string name="packages_search">търсене на пакети</string>
@@ -155,10 +155,10 @@
     <string name="licenses_header">%1$s %2$s · © 2026 Simon Schubert\n\nВключва изброения по-долу софтуер с отворен код.</string>
     <string name="licenses_website">уебсайт</string>
     <string name="licenses_source">изходен код</string>
-    <string name="licenses_use_proot">изпълнява Linux системата по избор</string>
+    <string name="licenses_use_proot">изпълнява незадължителната Linux система</string>
     <string name="licenses_use_talloc">разпределение на паметта, използвано от PRoot</string>
     <string name="licenses_use_shmem">споделена памет за PRoot</string>
-    <string name="licenses_use_mesa">OpenGL на графични процесори Adreno в Linux системата по избор</string>
+    <string name="licenses_use_mesa">OpenGL на графични процесори Adreno в незадължителната Linux система</string>
     <string name="licenses_use_wayland">файлове на протокола, включени в Mesa</string>
     <string name="licenses_use_omarchy">цветове на темите, включени за първото стартиране</string>
     <string name="licenses_use_nerd_fonts">шрифт със символи</string>
@@ -240,5 +240,5 @@
     <string name="settings_hours_ago">преди %1$d ч</string>
     <string name="settings_days_ago">преди %1$d д</string>
     <string name="licenses_use_speech">изпълнява моделите за реч</string>
-    <string name="linux_error_not_verified">не може да се потвърди, че изтегленото идва от Arch Linux ARM, затова не беше разархивирано</string>
+    <string name="linux_error_not_verified">не може да се потвърди, че изтегленото идва от Arch Linux ARM, затова не е разопаковано</string>
 </resources>

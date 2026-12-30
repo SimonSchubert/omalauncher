@@ -11,11 +11,11 @@
     <string name="home_create_app">aplikacija</string>
     <string name="home_create_panel">panel</string>
     <string name="home_face_invite_title">vaš vlastiti widget preko cijelog zaslona</string>
-    <string name="home_face_invite_text">Ovu stranicu možete ispuniti widgetom preko cijelog zaslona: vijestima, nadzornom pločom, početnom stranicom ili igrom. Recite što želite, a %1$s to izrađuje ovdje.</string>
-    <string name="home_face_invite_text_no_agent">Ovu stranicu možete ispuniti widgetom preko cijelog zaslona: vijestima, nadzornom pločom, početnom stranicom ili igrom. Recite što želite, a agent to izrađuje ovdje.</string>
+    <string name="home_face_invite_text">Ovu stranicu možete ispuniti widgetom preko cijelog zaslona: vijestima, nadzornom pločom, početnom stranicom ili igrom. Recite što želite, a %1$s će to izraditi ovdje.</string>
+    <string name="home_face_invite_text_no_agent">Ovu stranicu možete ispuniti widgetom preko cijelog zaslona: vijestima, nadzornom pločom, početnom stranicom ili igrom. Recite što želite, a agent će to izraditi ovdje.</string>
     <string name="home_widget_invite_title">mjesto za widgete</string>
-    <string name="home_widget_invite_text">Na ovoj stranici još nema ničega. Ispunite je widgetima: satom, vremenskom prognozom, popisom zadataka ili pregledom agenata na poslu. Recite što želite, a %1$s to izrađuje.</string>
-    <string name="home_widget_invite_text_no_agent">Na ovoj stranici još nema ničega. Ispunite je widgetima: satom, vremenskom prognozom, popisom zadataka ili pregledom agenata na poslu. Recite što želite, a agent to izrađuje.</string>
+    <string name="home_widget_invite_text">Na ovoj stranici još nema ničega. Ispunite je widgetima: satom, vremenskom prognozom, popisom zadataka ili pregledom agenata na poslu. Recite što želite, a %1$s će to izraditi.</string>
+    <string name="home_widget_invite_text_no_agent">Na ovoj stranici još nema ničega. Ispunite je widgetima: satom, vremenskom prognozom, popisom zadataka ili pregledom agenata na poslu. Recite što želite, a agent će to izraditi.</string>
     <string name="home_drop_here">ispustite ovdje</string>
     <string name="home_drop_face_only">ovamo ide samo widget preko cijelog zaslona</string>
     <string name="home_lock_locked">zaslon je zaključan</string>

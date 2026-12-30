@@ -1,7 +1,10 @@
 package dev.omalauncher.linux
 
+import dev.omalauncher.storage.FileFailure
+import dev.omalauncher.storage.FileFault
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -132,5 +135,23 @@ class GuestFsTest {
         fs.delete("/root/abs")
         assertFalse(Files.exists(File(root, "root/abs").toPath(), java.nio.file.LinkOption.NOFOLLOW_LINKS))
         assertTrue(File(own, "x.owl.json").isFile)
+    }
+
+    @Test fun aRefusedChangeSaysWhy() {
+        file("/root/a.txt", "a")
+        file("/root/b.txt", "b")
+        fs.mkdir("/root", "dir")
+
+        fun fault(block: () -> Unit) = assertThrows(FileFailure::class.java) { block() }.let { it.fault to it.name }
+        assertEquals(FileFault.Exists to "a.txt", fault { fs.createFile("/root", "a.txt") })
+        assertEquals(FileFault.Exists to "b.txt", fault { fs.rename("/root/a.txt", "b.txt") })
+        assertEquals(FileFault.InvalidName to "", fault { fs.mkdir("/root", "a/b") })
+        assertEquals(FileFault.CantCreate to "dir", fault { fs.mkdir("/root", "dir") })
+        assertEquals(FileFault.IntoItself to "", fault { fs.paste(listOf("/root/dir"), "/root/dir", move = true) })
+    }
+
+    @Test fun aFolderLinkedToItselfIsNoFolder() {
+        link("/root/Downloads", "/root/Downloads")
+        assertFalse(fs.isDir("/root/Downloads"))
     }
 }

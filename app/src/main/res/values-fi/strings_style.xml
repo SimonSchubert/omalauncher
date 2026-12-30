@@ -111,7 +111,7 @@
     </plurals>
 
     <string name="pages_title">sivut</string>
-    <string name="pages_intro">Aloitusnäytön sivut vasemmalta oikealle. Siirrä sivua vetämällä kohdasta ≡, tai poimi ≡ näppäimistöllä Enterillä ja siirrä nuolilla. Aloitusnäyttö avautuu ensimmäiselle sivulle, jolla on laattoja; sitä edeltävät koko näytön widgetit ovat sen vasemmalla puolella.</string>
+    <string name="pages_intro">Aloitusnäytön sivut vasemmalta oikealle. Siirrä sivua vetämällä kohdasta ≡, tai poimi ≡ Enter-näppäimellä ja siirrä nuolinäppäimillä. Aloitusnäyttö avautuu ensimmäiselle sivulle, jolla on laattoja; sitä edeltävät koko näytön widgetit ovat sen vasemmalla puolella.</string>
     <string name="pages_loading">ladataan…</string>
     <string name="pages_remove_named">poistetaanko %1$s?</string>
     <string name="pages_remove_page">poistetaanko tämä sivu?</string>
@@ -155,7 +155,7 @@
     <string name="style_app_animation">avauksen animaatio</string>
     <string name="gestures_share">jaa</string>
     <string name="gestures_app_drawer">sovellusvalikko</string>
-    <string name="style_terminal_splash">alun animaatio</string>
+    <string name="style_terminal_splash">käynnistysanimaatio</string>
     <string name="style_page_turn">sivun vaihto</string>
     <string name="style_page_turn_flat">tasainen</string>
     <string name="style_page_turn_curl">kääntyvä</string>

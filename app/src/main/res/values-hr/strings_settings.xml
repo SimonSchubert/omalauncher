@@ -115,5 +115,5 @@
     <string name="backup_part_linux_apps">linux aplikacije</string>
     <string name="backup_part_linux_apps_about">popis onih koje ste instalirali. nakon uvoza možete ih ponovo instalirati u postavkama › paketi.</string>
     <string name="backup_part_none">ništa</string>
-    <string name="settings_packages_missing">nedostaje: %1$d. dodirnite za instalaciju</string>
+    <string name="settings_packages_missing">nedostaje: %1$d · dodirnite za instalaciju</string>
 </resources>

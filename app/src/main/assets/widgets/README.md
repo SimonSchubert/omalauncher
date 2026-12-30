@@ -168,7 +168,8 @@ docs say what's current.
 A widget's tile has at most 500 nodes (a face, an app, a panel, a key bar, the strip or a widget's `screen { }` 1000), 4000 drawing calls per frame, lists of 1000
 items, 64 images and 128 SVGs on show at once (a view with more draws only those, and says so
 in `.errors/`), and a step budget per update. Launchers before owl 28 stop at 2000 drawing calls
-and 32 images: a file that needs more declares `owl: 28`. A widget that draws slowly animates at
+and 32 images: a file that needs more declares `owl: 28`. Values nest at most 2000 lists deep and hold
+10 million values, and a file places at most 20,000 nodes, those inside a component counted each time it is used. A widget that draws slowly animates at
 half rate (an app with `fps: 60` keeps its 60). Errors never take the home screen down: the failing value shows `…`
 and the message goes to `.errors/`.
 

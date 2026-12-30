@@ -6,7 +6,7 @@
     <string name="files_leads_to_nothing">hedefi yok</string>
     <string name="files_cant_open">%1$s açılamıyor: %2$s</string>
     <string name="files_selected">%1$d seçili</string>
-    <string name="files_filter_hint">bu klasörde filtrele</string>
+    <string name="files_filter_hint">bu klasörü filtrele</string>
     <string name="files_home">ana dizin</string>
     <string name="files_place_config">config</string>
     <string name="files_place_downloads">indirilenler</string>
@@ -58,7 +58,7 @@
     <string name="editor_find">bul</string>
     <string name="editor_no_wrap">satır kaydırmayı kapat</string>
     <string name="editor_wrap">satır kaydırmayı aç</string>
-    <string name="editor_show_in_files">dosyalarda göster</string>
+    <string name="editor_show_in_files">dosyalar’da göster</string>
     <string name="editor_open_in_micro">micro ile aç</string>
     <string name="editor_save_confirm">%1$s kaydedilsin mi?</string>
     <string name="editor_save_confirm_message">Henüz kaydedilmemiş değişikliklerin var.</string>
@@ -74,7 +74,7 @@
     <string name="editor_browse">göz at</string>
     <string name="editor_recent">son kullanılanlar</string>
     <string name="editor_recent_empty">Düzenlediğin dosyalar burada görünür.</string>
-    <string name="editor_new_file_hint">Linux’ta bir yol</string>
+    <string name="editor_new_file_hint">Linux’ta bir dosya yolu</string>
 
     <string name="prompt_listening">dinliyor…</string>
     <string name="prompt_hint_apps">bir uygulama aç…</string>
@@ -87,4 +87,14 @@
     <string name="editor_changed_message">Bu dosyayı açtıktan sonra başka bir şey onu değiştirdi. Üzerine yazarsan o değişiklikler, yeniden yüklersen seninkiler kaybolur.</string>
     <string name="editor_overwrite">üzerine yaz</string>
     <string name="editor_reload">yeniden yükle</string>
+    <string name="files_exists">%1$s zaten var</string>
+    <string name="files_invalid_name">geçersiz ad</string>
+    <string name="files_into_itself">bir klasör kendi içine konamaz</string>
+    <string name="files_phone_folder_itself">telefon klasörünün kendisi ayarlardan (izinler) eklenir ve kaldırılır</string>
+    <string name="files_phone_folder_needed">ayarlardan (izinler) telefon klasörü ekle; dosyalar onların içine konur</string>
+    <string name="files_cant_create">%1$s oluşturulamıyor</string>
+    <string name="files_cant_delete">%1$s silinemiyor</string>
+    <string name="files_outside_linux">Linux’un dışına çıkıyor</string>
+    <string name="files_gone">%1$s artık orada değil</string>
+    <string name="files_not_copyable">%1$s bir dosya ya da klasör değil</string>
 </resources>

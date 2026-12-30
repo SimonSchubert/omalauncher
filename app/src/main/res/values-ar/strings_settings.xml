@@ -44,9 +44,9 @@
     <string name="settings_permissions_subtitle">الميكروفون، الموقع، الملفات، …</string>
 
     <!-- The permissions screen (ui/settings/PermissionsScreen.kt). Its rows reuse settings_local_network. -->
-    <string name="permissions_note">يمكن للأدوات والوكلاء استخدام كل ما هو مفعّل هنا. المفاتيح بيد android: التفعيل يطلب الإذن، والإيقاف يفتح إعدادات android الخاصة به</string>
+    <string name="permissions_note">يمكن للأدوات والوكلاء استخدام كل ما هو مفعّل هنا. التحكم بيد android: التفعيل يطلب الإذن، والإيقاف يفتح إعدادات android الخاصة به</string>
     <!-- %1$s is what uses the permission, like "the prompt bar's mic". -->
-    <string name="permissions_mic_uses">ميكروفون شريط الإدخال، الصوت، الأدوات التي تستمع</string>
+    <string name="permissions_mic_uses">ميكروفون شريط الإدخال، «الصوت»، الأدوات التي تستمع</string>
     <string name="permissions_location_uses">تقريبي · أدوات مثل الطقس، أثناء ظهورها على الشاشة · الوكلاء عبر omalauncher location</string>
     <string name="permissions_calendar_uses">أحداثك، للقراءة فقط · أدوات التقويم · الوكلاء عبر omalauncher calendar</string>
     <string name="permissions_call_log">سجل المكالمات</string>
@@ -71,7 +71,7 @@
     <string name="settings_licenses_subtitle">البرمجيات المفتوحة المصدر في Omalauncher</string>
     <string name="settings_hall_of_fame">قاعة المشاهير</string>
     <string name="hall_of_fame_empty">لا توجد منشورات بعد</string>
-    <string name="hall_of_fame_offline">تعذّر تحميل المنشورات من X</string>
+    <string name="hall_of_fame_offline">تعذر تحميل المنشورات من X</string>
     <string name="hall_of_fame_intro">قائمة مختارة من الشاشات الرئيسية والتخصيصات الرائعة من المجتمع. تريد أن تظهر شاشتك هنا؟ أشر إلى ⁨%1$s⁩ على X.</string>
 
     <string name="settings_widget_updates">الأدوات</string>
@@ -86,8 +86,8 @@
     <string name="permissions_steps">النشاط البدني</string>
     <string name="permissions_steps_uses">خطواتك اليوم من عدّاد الخطوات · أدوات الخطوات · الوكلاء عبر omalauncher steps</string>
     <string name="permissions_screen_agent">قفل الشاشة والوكلاء</string>
-    <string name="permissions_screen_agent_uses">خدمة إمكانية الوصول · النقر المزدوج يقفل الشاشة · يقرأ الوكلاء في linux الشاشة ويلتقطون صورا لها، وينقرون ويكتبون في التطبيقات التي تسمح بها · تظهر فقاعة الصوت فوق التطبيقات الأخرى</string>
-    <string name="screen_agent_description">تتيح لـ Omalauncher قفل الشاشة عند النقر المزدوج على الشاشة الرئيسية أو عندما تطلب أداة ذلك. وتتيح لوكلاء البرمجة في نظام Linux داخل Omalauncher قراءة ما على الشاشة والتقاط صور لها، والنقر والكتابة في أي تطبيق بعد أن تسمح به، وتُظهر فقاعة صوت Omalauncher فوق التطبيقات الأخرى أثناء المحادثة. إيقافها يلغي السماح لكل التطبيقات التي سمحت بها.</string>
+    <string name="permissions_screen_agent_uses">خدمة تسهيل الاستخدام · النقر المزدوج يقفل الشاشة · يقرأ الوكلاء في linux الشاشة ويلتقطون صورا لها، وينقرون ويكتبون في التطبيقات التي تسمح بها · يظهر زر الصوت العائم فوق التطبيقات الأخرى</string>
+    <string name="screen_agent_description">تتيح لـ Omalauncher قفل الشاشة عند النقر المزدوج على الشاشة الرئيسية أو عندما تطلب أداة ذلك. وتتيح لوكلاء البرمجة في نظام Linux داخل Omalauncher قراءة ما على الشاشة والتقاط صور لها، والنقر والكتابة في أي تطبيق بعد أن تسمح به، وتُظهر زر الصوت العائم من Omalauncher فوق التطبيقات الأخرى أثناء المحادثة. إيقافها يلغي السماح لكل التطبيقات التي سمحت بها.</string>
     <string name="backup_title">النسخ الاحتياطي</string>
     <string name="backup_subtitle">تصدير أو استيراد الشاشة الرئيسية والأدوات والمظهر</string>
     <string name="backup_export">تصدير</string>
@@ -115,7 +115,7 @@
     <string name="backup_part_settings">إعدادات أخرى</string>
     <string name="backup_part_settings_about">اللغة والصوت والمحرر</string>
     <string name="backup_import_about">يستبدل ما هنا بما في الملف. تبقى أدواتك الأخرى. لا يمكن التراجع عن ذلك: للاحتفاظ بما لديك صدّره أولا. يُعاد تشغيل المشغّل وتُغلق تطبيقات linux المفتوحة.</string>
-    <string name="backup_imported_todo">إن كان هذا تثبيتا جديدا فأعد إعداد: الأذونات، و omalauncher كتطبيق الشاشة الرئيسية، ومجلدات الهاتف، والخلفية الحية، و linux، والأجهزة المتصلة، واختصارات التطبيقات على الشاشة الرئيسية، وكلمات المرور والمفاتيح في الأدوات إن لم تستوردها.</string>
+    <string name="backup_imported_todo">إن كان هذا تثبيتا جديدا فأعد إعداد: الأذونات، و omalauncher كتطبيق الشاشة الرئيسية، ومجلدات الهاتف، والخلفية المتحركة، و linux، والأجهزة المتصلة، واختصارات التطبيقات على الشاشة الرئيسية، وكلمات المرور والمفاتيح في الأدوات إن لم تستوردها.</string>
     <string name="backup_left_out_with_keys">ليس في الملف: linux وكل ما فيه، والأجهزة المتصلة. إلغاء تثبيت المشغّل يحذفها.</string>
     <string name="backup_part_keys">كلمات المرور والمفاتيح</string>
     <string name="backup_part_keys_about">المحفوظة في الأدوات، محمية بكلمة مرور تختارها</string>

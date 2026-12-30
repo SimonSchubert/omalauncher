@@ -19,7 +19,7 @@
     <string name="style_home_apps">aplikasi layar utama</string>
     <string name="style_boxed">dalam kotak</string>
     <string name="style_icon_only">ikon saja</string>
-    <string name="style_recent_apps">aplikasi yang baru dibuka</string>
+    <string name="style_recent_apps">aplikasi terbaru</string>
     <string name="style_shown">tampil</string>
     <string name="style_hidden">tersembunyi</string>
     <string name="style_empty_page_left">halaman kosong kiri</string>
@@ -32,12 +32,12 @@
     <string name="style_cover_upright">tegak</string>
     <string name="style_cover_turned">diputar</string>
     <string name="style_unfolded">terbuka</string>
-    <string name="style_unfolded_own">layar sendiri</string>
+    <string name="style_unfolded_own">layar utama sendiri</string>
     <string name="style_unfolded_pages">halaman</string>
     <string name="style_unfolded_columns">kolom saat terbuka</string>
     <string name="style_corners">sudut</string>
-    <string name="style_gaps_in">jarak dalam</string>
-    <string name="style_gaps_out">jarak luar</string>
+    <string name="style_gaps_in">jarak antarwidget</string>
+    <string name="style_gaps_out">jarak ke tepi</string>
     <string name="style_border_width">tebal bingkai</string>
     <string name="style_opacity">opasitas</string>
     <string name="style_frosted_glass">kaca buram</string>
@@ -53,7 +53,7 @@
     <string name="style_preview_app">aplikasi</string>
     <string name="style_reset">reset</string>
     <string name="style_differ_step">nilainya berbeda di style.toml; tekan − atau + untuk menyamakan semuanya</string>
-    <string name="style_differ">berbeda</string>
+    <string name="style_differ">berbeda-beda</string>
     <string name="style_custom">kustom: %1$s, dari style.toml</string>
     <string name="style_more_settings">setelan lain, seperti warna bingkai dan bilah: %1$s</string>
 
@@ -72,8 +72,8 @@
     <string name="style_strip_stock">bawaan</string>
     <string name="style_strip_edited">diedit</string>
     <string name="style_strip_back_to_stock">kembali ke bawaan</string>
-    <string name="style_strip_gone">%1$s hilang, jadi bilah bawaan yang tampil</string>
-    <string name="style_strip_restore_title">kembali ke bilah bawaan?</string>
+    <string name="style_strip_gone">%1$s hilang, jadi bilah aplikasi bawaan yang tampil</string>
+    <string name="style_strip_restore_title">kembali ke bilah aplikasi bawaan?</string>
     <string name="style_strip_restore_message">strip.owl milikmu diganti dengan bawaan launcher ini.</string>
     <string name="style_replace">ganti</string>
 
@@ -110,7 +110,7 @@
     </plurals>
 
     <string name="pages_title">halaman</string>
-    <string name="pages_intro">Halaman layar utama, dari kiri ke kanan. Seret lewat ≡ untuk memindahkannya, atau dengan keyboard angkat ≡ dengan Enter lalu pindahkan dengan tombol panah. Layar utama terbuka di halaman pertama yang berisi widget atau aplikasi; widget layar penuh sebelumnya berada di sebelah kirinya.</string>
+    <string name="pages_intro">Halaman layar utama, dari kiri ke kanan. Seret lewat ≡ untuk memindahkannya, atau dengan keyboard angkat ≡ dengan Enter lalu pindahkan dengan tombol panah. Layar utama terbuka di halaman pertama yang berisi widget atau aplikasi; widget layar penuh yang urutannya lebih awal ada di sebelah kirinya.</string>
     <string name="pages_loading">memuat…</string>
     <string name="pages_remove_named">hapus %1$s?</string>
     <string name="pages_remove_page">hapus halaman ini?</string>
@@ -138,15 +138,15 @@
     <string name="gestures_edit">edit</string>
     <string name="gestures_lock_on">kunci layar aktif</string>
     <string name="gestures_lock_off">kunci layar nonaktif</string>
-    <string name="gestures_lock_why">android hanya mengizinkan launcher mengunci layar lewat layanan aksesibilitas. milik omalauncher juga membuat agen di linux bisa memakai layar. aktifkan di daftar yang terbuka</string>
-    <string name="gestures_hint">panel adalah file owl, termasuk laci aplikasi: edit seperti widget, atau buat baru dengan agenmu dari menu layar utama. jika geser ke atas diatur ke tidak ada, mengetuk bilah tetap membuka laci aplikasi</string>
+    <string name="gestures_lock_why">android hanya mengizinkan launcher mengunci layar lewat layanan aksesibilitas. layanan omalauncher juga membuat agen di linux bisa memakai layar. aktifkan di daftar yang terbuka</string>
+    <string name="gestures_hint">panel adalah file owl, termasuk laci aplikasi: edit seperti widget, atau buat baru dengan agenmu dari menu layar utama. jika geser ke atas diatur ke \"tidak ada\", mengetuk bilah tetap membuka laci aplikasi</string>
     <string name="gestures_stock_drawer">laci aplikasi bawaan</string>
     <string name="gestures_drawer_shows">laci aplikasi: %1$s</string>
     <string name="gestures_swipe_down_nothing">geser ke bawah tidak membuka apa pun</string>
     <string name="gestures_double_tap_nothing">ketuk dua kali tidak melakukan apa-apa</string>
     <string name="gestures_until_fixed">%1$s sampai diperbaiki: %2$s</string>
-    <string name="gestures_keybar_until_fixed">keybar terminal memakai bawaan sampai diperbaiki: %1$s</string>
-    <string name="gestures_strip_until_fixed">bilah aplikasi memakai bawaan sampai diperbaiki: %1$s</string>
+    <string name="gestures_keybar_until_fixed">keybar terminal memakai versi bawaan sampai diperbaiki: %1$s</string>
+    <string name="gestures_strip_until_fixed">bilah aplikasi memakai versi bawaan sampai diperbaiki: %1$s</string>
 
     <string name="style_parallax">paralaks wallpaper</string>
     <string name="gestures_store">panel lain di toko</string>

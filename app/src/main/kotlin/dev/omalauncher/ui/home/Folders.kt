@@ -127,25 +127,36 @@ private fun AppGlyph(
 }
 
 internal class FolderGeometry(
-    width: Int,
+    private val width: Int,
     height: Int,
-    cellW: Float,
-    cellH: Float,
+    clear: GridPad,
+    private val cellW: Float,
+    private val cellH: Float,
     gap: Int,
-    count: Int,
+    private val count: Int,
     density: Density,
 ) {
-    val cols = ceil(sqrt(count.toFloat())).toInt().coerceIn(2, 4)
-    private val rows = ((count + cols - 1) / cols).coerceAtLeast(1)
     private val pad = with(density) { 16.dp.roundToPx() }
     private val margin = with(density) { 16.dp.roundToPx() }
     private val head = with(density) { 40.dp.roundToPx() }
-    private val scale =
+    private val clearTop = clear.top
+    private val clearBottom = height - clear.bottom
+
+    private fun rowsWith(cols: Int) = ((count + cols - 1) / cols).coerceAtLeast(1)
+
+    private fun scaleWith(cols: Int) =
         minOf(
             1f,
             (width - 2 * margin - 2 * pad) / (cols * cellW),
-            (height - 2 * margin - 2 * pad - head) / (rows * cellH),
+            (clearBottom - clearTop - 2 * pad - head) / (rowsWith(cols) * cellH),
         )
+
+    val cols =
+        ceil(sqrt(count.toFloat())).toInt().coerceIn(2, 4).let { usual ->
+            (usual..maxOf(usual, count)).maxBy(::scaleWith)
+        }
+    private val rows = rowsWith(cols)
+    private val scale = scaleWith(cols)
     private val w = cellW * scale
     private val h = cellH * scale
     private val gap = gap
@@ -155,7 +166,7 @@ internal class FolderGeometry(
             val pw = (cols * w).roundToInt() + 2 * pad
             val ph = (rows * h).roundToInt() + 2 * pad + head
             val left = (width - pw) / 2
-            val top = (height - ph) / 2
+            val top = ((height - ph) / 2).coerceAtMost(clearBottom - ph).coerceAtLeast(clearTop)
             IntRect(left, top, left + pw, top + ph)
         }
 
@@ -165,6 +176,23 @@ internal class FolderGeometry(
         val left = panel.left + pad + (i % cols) * w
         val top = panel.top + pad + head + (i / cols) * h
         return IntRect((left + gap / 2f).roundToInt(), (top + gap / 2f).roundToInt(), (left + w - gap / 2f).roundToInt(), (top + h - gap / 2f).roundToInt())
+    }
+
+    fun actionsAt(
+        i: Int,
+        size: IntSize,
+        gap: Int,
+    ): IntOffset {
+        val above = panel.top - size.height - gap
+        val below = panel.bottom + gap
+        return IntOffset(
+            app(i).left.coerceAtMost(panel.right - size.width).coerceAtLeast(0),
+            when {
+                above >= 0 -> above
+                below + size.height <= clearBottom -> below
+                else -> clearTop
+            },
+        )
     }
 }
 
@@ -251,13 +279,8 @@ internal fun FolderPanel(
         }
         val sel = folder.apps.indexOfFirst { it.key == selected }
         if (sel >= 0) {
-            val r = geometry.app(sel)
             val barGap = with(density) { 8.dp.roundToPx() }
-            fun at(size: IntSize) =
-                IntOffset(
-                    r.left.coerceAtMost(p.right - size.width).coerceAtLeast(0),
-                    (p.top - size.height - barGap).takeIf { it >= 0 } ?: (p.bottom + barGap),
-                )
+            fun at(size: IntSize) = geometry.actionsAt(sel, size, barGap)
             DisposableEffect(Unit) { onDispose { onBar(null) } }
             Box(
                 Modifier

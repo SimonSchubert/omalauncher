@@ -25,7 +25,7 @@
     </plurals>
     <string name="linux_log_retrying">%1$s; nový pokus (%2$d z %3$d)</string>
     <string name="linux_log_step_failed">%1$s: nepodarilo sa: %2$s; skúste to znova v nastaveniach</string>
-    <string name="linux_log_agent_failed">%1$s sa nepodarilo nainštalovať; skúste to znova v nastavenia › programovací agenti</string>
+    <string name="linux_log_agent_failed">%1$s sa nepodarilo nainštalovať; skúste to znova v nastaveniach › programovací agenti</string>
     <string name="linux_error_no_space">málo miesta: Linux potrebuje %1$s voľného miesta, telefón má %2$s; uvoľnite miesto a skúste to znova</string>
     <string name="linux_error_out_of_space">v telefóne došlo miesto; Linux potrebuje asi %1$s voľného miesta; uvoľnite miesto a skúste to znova</string>
     <string name="linux_error_http">sťahovanie zlyhalo: HTTP %1$d</string>
@@ -76,7 +76,7 @@
     <string name="linux_welcome_theme_failed">motív sa nestiahol</string>
     <string name="linux_welcome_wallpaper">stiahnuť jeho tapetu</string>
     <string name="linux_welcome_skip">pokračovať bez tapiet</string>
-    <string name="linux_welcome_skip_hint">Farby motívu sa použijú aj tak. Launcher to neskôr skúsi znova alebo tapety stiahnite v nastavenia › vzhľad.</string>
+    <string name="linux_welcome_skip_hint">Farby motívu sa použijú aj tak. Launcher to neskôr skúsi znova alebo si tapety stiahnete v nastaveniach › vzhľad.</string>
     <string name="linux_agents_label">programovací agenti</string>
     <string name="linux_agents_hint">Vyberte, ktorých chcete nainštalovať s Linuxom. Neskôr ich môžete pridať alebo odstrániť v nastaveniach.</string>
     <string name="linux_theme_label">motív</string>
@@ -133,7 +133,7 @@
     <string name="linux_notify_channel">Agenti a skripty</string>
     <string name="linux_notification_installing">Inštalácia Linuxu · %1$s</string>
     <string name="linux_notification_installing_percent">Inštalácia Linuxu · %1$d%% · %2$s</string>
-    <string name="linux_notification_failed">Inštalácia Linuxu sa zastavila · skúste to znova v nastavenia › linux</string>
+    <string name="linux_notification_failed">Inštalácia Linuxu sa zastavila · skúste to znova v nastaveniach › linux</string>
     <string name="linux_notification_removing">Odstraňuje sa Linux</string>
     <string name="linux_notification_running">Relácia Linuxu beží</string>
     <string name="share_in_saving">ukladá sa do linuxu…</string>
@@ -146,7 +146,7 @@
     <string name="packages_loading">načítava sa…</string>
     <string name="packages_searching">hľadá sa…</string>
     <string name="packages_installed">nainštalované (%1$d)</string>
-    <string name="packages_none">nezhoduje sa žiadny balík</string>
+    <string name="packages_none">nenašiel sa žiadny balík</string>
     <plurals name="packages_results">
         <item quantity="one">%d výsledok</item>
         <item quantity="few">%d výsledky</item>

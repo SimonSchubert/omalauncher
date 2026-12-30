@@ -45,7 +45,7 @@
     <string name="permissions_phone">telefonsamtal</string>
     <string name="permissions_phone_uses">samtal du startar från en telefonapp</string>
     <string name="permissions_kept_calls">sparade samtal</string>
-    <string name="permissions_kept_calls_uses">samtal från whatsapp, messenger och, utan samtalslogg, telefonen, hämtade ur deras aviseringar · bara på telefonen · av glömmer dem</string>
+    <string name="permissions_kept_calls_uses">samtal från whatsapp, messenger och, utan samtalshistorik, telefonen, hämtade ur deras aviseringar · bara på telefonen · glöms om du stänger av</string>
     <string name="permissions_bluetooth">bluetooth</string>
     <string name="permissions_bluetooth_uses">dina AirPods batterier och inställningar · AirPods-widgetar · agenter med omalauncher airpods</string>
     <string name="permissions_notifications_uses">linux medan det körs, widgetar som aviserar dig</string>

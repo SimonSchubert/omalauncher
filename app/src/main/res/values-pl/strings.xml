@@ -2,7 +2,7 @@
 <resources>
     <string name="app_name">Omalauncher</string>
     <string name="wallpaper_label">Omarchy</string>
-    <string name="wallpaper_description">Tło bieżącego motywu Omarchy. Kolory systemu podążają za motywem.</string>
+    <string name="wallpaper_description">Tło bieżącego motywu Omarchy. Kolory systemu dopasowują się do motywu.</string>
     <!-- Names of the app's windows in Recents. -->
     <string name="activity_linux">Linux</string>
     <string name="activity_app">Aplikacja</string>

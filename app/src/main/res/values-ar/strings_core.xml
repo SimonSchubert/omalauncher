@@ -31,9 +31,9 @@
     <string name="style_corners_round">دائرية</string>
     <string name="style_on">تشغيل</string>
     <string name="style_off">إيقاف</string>
-    <string name="gestures_lock_allow">تشغيل</string>
+    <string name="gestures_lock_allow">تفعيل</string>
     <string name="gestures_lock_settings">الإعدادات</string>
-    <string name="gestures_lock_restricted">إذا قال android إنه إعداد مقيّد: معلومات التطبيق › ⋮ › السماح بالإعدادات المقيّدة، ثم فعّلها</string>
+    <string name="gestures_lock_restricted">إذا قال android إن الإعداد محظور: معلومات التطبيق › ⋮ › السماح بالإعدادات المحظورة، ثم فعّله</string>
     <string name="agents_still_running">ما زال ⁨%1$s⁩ يعمل: أغلقه ثم أعد الحذف</string>
     <string name="agents_install">تثبيت</string>
     <string name="activity_settings">الإعدادات</string>
@@ -46,10 +46,10 @@
     <string name="permissions_folders_remove">إزالة</string>
     <string name="permissions_folders_cant_keep">لم يسمح android للمشغّل بالاحتفاظ بهذا المجلد</string>
     <string name="permissions_folders_no_picker">اختيار المجلدات غير متوفر على هذا الهاتف</string>
-    <string name="permissions_restricted_settings">انقر ⋮ › السماح بالإعدادات المقيّدة، ثم حاول مجددا</string>
+    <string name="permissions_restricted_settings">انقر على ⋮ › السماح بالإعدادات المحظورة، ثم حاول مجددا</string>
     <!-- Settings › coding agents (ui/AgentsScreen.kt). -->
     <string name="agents_title">وكلاء البرمجة</string>
-    <string name="agents_intro">تُثبَّت بطريقة Omarchy، وأغلبها عبر mise. تسجيل الدخول يفتح في متصفحك؛ الصق المفاتيح من حافظة لوحة المفاتيح.</string>
+    <string name="agents_intro">تُثبَّت بطريقة Omarchy، وأغلبها عبر mise. تسجيل الدخول يفتح في متصفحك؛ الصق مفاتيح API من حافظة لوحة المفاتيح.</string>
     <string name="agents_open">فتح</string>
     <string name="agents_remove">حذف</string>
     <string name="activity_terminal">الطرفية</string>

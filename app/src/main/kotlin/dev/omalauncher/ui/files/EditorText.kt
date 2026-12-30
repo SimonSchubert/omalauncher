@@ -10,6 +10,10 @@ import dev.omalauncher.storage.extension
 /** A text field lays out all of its text, and that gets slow: files past this go to micro. */
 internal const val EDITOR_MAX_BYTES = 1L shl 20
 
+internal const val EDITOR_MAX_LINES = 50_000
+
+internal const val EDITOR_MAX_UNWRAPPED = 50_000
+
 internal sealed interface EditorFile {
     data class Text(
         val text: String,
@@ -38,9 +42,12 @@ internal fun readEditorFile(file: File): EditorFile {
         } catch (e: CharacterCodingException) {
             return EditorFile.Binary
         }
+    if (text.count { it == '\n' } >= EDITOR_MAX_LINES) return EditorFile.TooBig
     val crlf = "\r\n" in text
     return EditorFile.Text(if (crlf) text.replace("\r\n", "\n") else text, crlf, sha256Hex(bytes))
 }
+
+internal fun fitsUnwrapped(text: String) = text.lineSequence().none { it.length > EDITOR_MAX_UNWRAPPED }
 
 internal fun encodeEditorText(
     text: String,

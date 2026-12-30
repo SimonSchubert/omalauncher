@@ -31,13 +31,13 @@
     <string name="style_cover_screen">外屏</string>
     <string name="style_cover_upright">竖向</string>
     <string name="style_cover_turned">横向</string>
-    <string name="style_unfolded">展开</string>
+    <string name="style_unfolded">展开后</string>
     <string name="style_unfolded_own">独立主屏幕</string>
-    <string name="style_unfolded_pages">页面</string>
-    <string name="style_unfolded_columns">展开列数</string>
+    <string name="style_unfolded_pages">普通页面</string>
+    <string name="style_unfolded_columns">展开后列数</string>
     <string name="style_corners">圆角</string>
-    <string name="style_gaps_in">内间距</string>
-    <string name="style_gaps_out">外间距</string>
+    <string name="style_gaps_in">小组件间距</string>
+    <string name="style_gaps_out">屏幕边距</string>
     <string name="style_border_width">边框宽度</string>
     <string name="style_opacity">不透明度</string>
     <string name="style_frosted_glass">毛玻璃</string>
@@ -99,8 +99,8 @@
     <string name="style_remove_background_title">移除背景？</string>
 
     <string name="style_terminal_hint">对之后打开的终端生效 · 用 pacman 安装更多字体，比如 ttf-cascadia-code</string>
-    <string name="style_keyboard_suggestions">键盘建议</string>
-    <string name="style_keyboard_suggestions_hint">支持建议、滑动输入和语音输入；文字按词送到终端 · 下次打开键盘时生效</string>
+    <string name="style_keyboard_suggestions">输入建议</string>
+    <string name="style_keyboard_suggestions_hint">支持输入建议、滑行输入和语音输入；文字按词送到终端 · 下次打开键盘时生效</string>
     <string name="style_keyboard_button">键盘按钮</string>
     <string name="style_keyboard_button_hint">终端和 Linux 应用角落的 ⌨ · 隐藏后，点按光标所在的行即可打开键盘</string>
     <string name="style_terminal_opens_in">打开方式</string>
@@ -110,12 +110,12 @@
     </plurals>
 
     <string name="pages_title">页面</string>
-    <string name="pages_intro">主屏幕的各个页面，从左到右排列。拖动 ≡ 来移动页面；用键盘的话，按 Enter 拿起 ≡，再用方向键移动。主屏幕默认停在第一个有小组件或应用的页面；排在它前面的全屏小组件在它左边。</string>
+    <string name="pages_intro">主屏幕的各个页面，从左到右排列。拖动 ≡ 来移动页面；用键盘的话，按 Enter 选中 ≡，再用方向键移动。主屏幕默认停在第一个有小组件或应用的页面；排在它前面的全屏小组件在它左边。</string>
     <string name="pages_loading">正在加载…</string>
     <string name="pages_remove_named">移除 %1$s？</string>
     <string name="pages_remove_page">移除这个页面？</string>
     <string name="pages_remove_face_message">它的文件会移到小组件文件夹中的 .removed/。</string>
-    <string name="pages_remove_tiles_message">%1$s。它的小组件会移到小组件文件夹中的 .removed/；它的应用会从主屏幕移走，但仍保持安装。</string>
+    <string name="pages_remove_tiles_message">%1$s。它的小组件会移到小组件文件夹中的 .removed/；它的应用会从主屏幕移除，但不会被卸载。</string>
     <string name="pages_remove">移除</string>
     <plurals name="pages_apps">
         <item quantity="other">%1$d 个应用</item>
@@ -138,19 +138,19 @@
     <string name="gestures_edit">编辑</string>
     <string name="gestures_lock_on">锁屏服务已开启</string>
     <string name="gestures_lock_off">锁屏服务已关闭</string>
-    <string name="gestures_lock_why">android 只允许启动器通过无障碍服务锁定屏幕。omalauncher 的服务也让 Linux 中的智能体使用屏幕。请在打开的列表中开启它</string>
-    <string name="gestures_hint">面板是 owl 文件，应用抽屉也是其中之一：可以像小组件一样编辑，也可以在主屏幕菜单里让智能体新建一个。上滑未设置时，点按输入栏仍会打开应用抽屉</string>
+    <string name="gestures_lock_why">android 只允许启动器通过无障碍服务锁定屏幕。omalauncher 的服务也让 linux 中的智能体操作屏幕。请在打开的列表中开启它</string>
+    <string name="gestures_hint">面板是 owl 文件，应用抽屉也是其中之一：可以像小组件一样编辑，也可以在主屏幕菜单里让智能体新建一个。上滑设为“无”时，点按输入栏仍会打开应用抽屉</string>
     <string name="gestures_stock_drawer">默认抽屉</string>
-    <string name="gestures_drawer_shows">应用抽屉：%1$s</string>
+    <string name="gestures_drawer_shows">应用抽屉显示“%1$s”</string>
     <string name="gestures_swipe_down_nothing">下滑不会打开任何内容</string>
-    <string name="gestures_double_tap_nothing">双击不做任何事</string>
+    <string name="gestures_double_tap_nothing">双击不会执行任何操作</string>
     <string name="gestures_until_fixed">修复之前，%1$s：%2$s</string>
     <string name="gestures_keybar_until_fixed">修复之前，终端按键栏使用默认按键：%1$s</string>
     <string name="gestures_strip_until_fixed">修复之前，应用栏使用默认版本：%1$s</string>
 
     <string name="style_parallax">壁纸视差</string>
     <string name="gestures_store">在商店中获取更多面板</string>
-    <string name="style_app_animation">打开应用动画</string>
+    <string name="style_app_animation">应用打开动画</string>
     <string name="gestures_share">分享</string>
     <string name="gestures_app_drawer">应用抽屉</string>
     <string name="style_terminal_splash">启动动画</string>

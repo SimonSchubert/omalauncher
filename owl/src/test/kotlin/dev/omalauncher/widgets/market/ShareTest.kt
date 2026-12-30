@@ -43,11 +43,11 @@ class ShareTest {
     }
 
     @Test fun anythingElseIsRefused() {
-        assertThrows(ShareError::class.java) { Share.decode("https://example.com/") }
-        assertThrows(ShareError::class.java) { Share.decode("owl1.!!!") }
+        assertEquals(ShareFault.NotALink, assertThrows(ShareError::class.java) { Share.decode("https://example.com/") }.fault)
+        assertEquals(ShareFault.Damaged, assertThrows(ShareError::class.java) { Share.decode("owl1.!!!") }.fault)
         assertThrows(ShareError::class.java) { Share.decode("owl1.AAAA") }
         val link = Share.link(widget)
-        assertThrows(ShareError::class.java) { Share.decode(link.dropLast(12)) }
+        assertEquals(ShareFault.CutShort, assertThrows(ShareError::class.java) { Share.decode(link.dropLast(12)) }.fault)
     }
 
     @Test fun aSmallLinkThatUnpacksHugeIsRefused() {
@@ -60,6 +60,7 @@ class ShareTest {
         val bomb = "owl1." + Base64.getUrlEncoder().withoutPadding().encodeToString(buf.copyOf(n))
         assertTrue(bomb.length < 20_000)
         val e = assertThrows(ShareError::class.java) { Share.decode(bomb) }
+        assertEquals(ShareFault.TooBig, e.fault)
         assertTrue(e.message!!.contains("KB"))
     }
 

@@ -11,7 +11,7 @@
     <string name="voice_allow_all">mindent enged</string>
     <string name="voice_new">új</string>
     <string name="voice_resume">folytatás</string>
-    <string name="voice_no_speech">A Hanghoz beszédfelismerés szükséges, és ezen a telefonon nincs. Telepíts egyet, például a Google beszédfelismerőjét (Speech Recognition &amp; Synthesis), és válaszd ki az Android hangbeviteli beállításaiban. Vagy írj helyette.</string>
+    <string name="voice_no_speech">A Hanghoz beszédfelismerő szükséges, és ezen a telefonon nincs. Telepíts egyet, például a Google beszédfelismerőjét (Speech Recognition &amp; Synthesis), és válaszd ki az Android hangbeviteli beállításaiban. Vagy inkább írj.</string>
     <string name="voice_input_settings">hangbevitel</string>
     <string name="voice_type">írás</string>
     <string name="voice_no_agent">A Hang egy linuxos kódolóügynökkel beszélget. A beszélgetéshez telepíts egyet.</string>
@@ -61,9 +61,9 @@
     <string name="voice_the_agent">az ügynök</string>
     <string name="voice_note_allow_all">minden kérés engedélyezve: %1$s</string>
     <string name="voice_note_ask_again">ismét minden művelet előtt kérdez</string>
-    <string name="voice_note_task_stopped">az utolsó feladat leállt; mondd, hogy folytasd, és onnan halad tovább</string>
+    <string name="voice_note_task_stopped">az utolsó feladat leállt; mondd azt, hogy „folytasd”, és onnan halad tovább</string>
     <string name="voice_note_cant_continue">az utolsó beszélgetést nem sikerült folytatni; ez egy új</string>
-    <string name="voice_cant_start">nem sikerült elindítani: %1$s: %2$s</string>
+    <string name="voice_cant_start">nem sikerült elindítani: %1$s (%2$s)</string>
     <string name="voice_restarted">%1$s leállt és újraindult; kérdezd meg újra</string>
     <string name="voice_stopped">%1$s leállt: %2$s</string>
     <string name="voice_nothing_to_say">%1$s üres választ adott</string>
@@ -122,18 +122,20 @@
     <string name="voice_attach_failed">a képet nem sikerült csatolni</string>
     <string name="voice_detach">eltávolítás</string>
     <string name="screen_ask_title">használhatja egy ügynök ezt: %1$s?</string>
-    <string name="screen_ask_detail">koppintani és gépelni szeretne benne. az engedélyezés 10 percig tart, a „mindig” addig, amíg a beállításokban ki nem kapcsolod</string>
+    <string name="screen_ask_detail">koppintani és gépelni szeretne benne. az „engedélyezés” 10 percig érvényes, a „mindig” addig, amíg a beállításokban ki nem kapcsolod</string>
     <string name="screen_ask_no">nem</string>
     <string name="screen_ask_allow">engedélyezés</string>
     <string name="screen_ask_always">mindig</string>
-    <string name="voice_home_bubble">buborék a kezdőképernyőn</string>
+    <string name="voice_home_bubble">lebegő gomb a kezdőképernyőn</string>
     <string name="voice_screen">képernyő</string>
     <string name="voice_screen_on">az ügynök látja és használhatja a képernyőt</string>
     <string name="voice_screen_off">az ügynök nem látja a képernyőt</string>
     <string name="voice_screen_why">az android csak kisegítő szolgáltatáson keresztül engedi, hogy egy ügynök lássa a képernyőt. kapcsold be az omalauncherét a megnyíló listában: az ügynök ezután olvassa a képernyőt, és csak az engedélyezett alkalmazásokban koppint és gépel. ugyanez a szolgáltatás dupla koppintásra lezárja a képernyőt</string>
     <string name="voice_message_waits">%1$s megkapja az üzenetedet, amint ez kész</string>
     <string name="voice_assistant">a telefon asszisztense</string>
-    <string name="voice_assistant_on">tartsd nyomva a bekapcsológombot, vagy húzd be az ujjad egy alsó sarokból, és beszélj bármelyik alkalmazás fölött</string>
-    <string name="voice_assistant_off">válaszd ezt digitális asszisztensnek: %1$s. utána tartsd nyomva a bekapcsológombot, vagy húzd be az ujjad egy alsó sarokból, és beszélj bármelyik alkalmazás fölött</string>
+    <string name="voice_assistant_on">tartsd nyomva a bekapcsológombot, vagy húzd be az ujjad egy alsó sarokból, és bármelyik alkalmazás használata közben beszélhetsz</string>
+    <string name="voice_assistant_off">válaszd ezt digitális asszisztensnek: %1$s. utána tartsd nyomva a bekapcsológombot, vagy húzd be az ujjad egy alsó sarokból, és bármelyik alkalmazás használata közben beszélhetsz</string>
     <string name="voice_assistant_texts">az android az asszisztensnek az sms-eidhez és a híváslistádhoz is hozzáférést ad. a widgetek viszont csak akkor használhatják őket, ha engedélyezed</string>
+    <string name="voice_no_tts">ezen a telefonon nincs szövegfelolvasó: a válaszokat nem olvassa fel semmi</string>
+    <string name="voice_cant_read_aloud">a választ nem sikerült felolvasni; van telepített hang a nyelvéhez?</string>
 </resources>

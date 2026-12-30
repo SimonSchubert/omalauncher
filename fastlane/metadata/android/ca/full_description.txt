@@ -1,0 +1,37 @@
+Omalauncher és una pantalla d’inici pensada per al teclat que porta l’estil d’Omarchy a Android i pot executar un sistema Arch Linux ARM complet al costat de les aplicacions del telèfon.
+
+TEMES
+Tria entre 23 temes d’Omarchy: Tokyo Night, Catppuccin, Gruvbox, Nord, Rose Pine, Kanagawa, Everforest i més. Cada tema dona color a tot el launcher i porta els seus propis fons de pantalla, que també pots usar com a fons animat.
+
+PANTALLA D’INICI I WIDGETS
+• Pàgines de widgets i aplicacions fixades en una graella
+• Widgets integrats per a la data, el temps i el teu sistema
+• Widgets de pantalla completa: una pàgina sencera dibuixada d’una sola peça, com una pàgina de manga, un terminal o un cartell Bauhaus
+• Una botiga amb widgets, widgets de pantalla completa, petites aplicacions i jocs, escrits en un llenguatge petit i obert que pots editar tu mateix
+• Un calaix d’aplicacions amb cerca per a totes les teves aplicacions d’Android
+
+ARCH LINUX (OPCIONAL)
+El launcher funciona sense. Si el vols, Omalauncher descarrega Arch Linux ARM i l’executa amb proot, sense root.
+• Les aplicacions de Linux s’obren en finestres pròpies, cadascuna amb la seva targeta a les aplicacions recents
+• Omalauncher és el compositor Wayland, de manera que hi funcionen aplicacions gràfiques com foot
+• Cerca i instal·la paquets d’Arch Linux ARM i de l’AUR
+• Widgets de terminal que executen ordres a la pantalla d’inici
+• Fitxers, un gestor de fitxers per a la carpeta personal de Linux i les carpetes del telèfon que triïs: copia, mou, canvia el nom, elimina, obre i comparteix fitxers
+• El teu tema també s’aplica a les aplicacions de Linux
+
+AGENTS DE PROGRAMACIÓ
+Amb Linux instal·lat, la barra d’entrada de la part inferior de la pantalla d’inici envia el que escrius a un agent de programació com Claude Code, Codex, Copilot, Grok o opencode, que s’obre en un terminal. Un agent també et pot fer un widget.
+
+VEU
+Toca el botó de veu i parla amb el teu agent de programació. Et respon en veu alta, mostra què està fent i et pregunta abans d’executar una ordre o canviar un fitxer. Prefereixes escriure? Passa al teclat i llegeix les respostes. La veu la reconeix Android o, si el descarregues, un model al teu telèfon, així que a Linux només hi arriba el text.
+
+DRECERES DE TECLAT
+Amb un teclat físic: Super+T obre un terminal, Super+D el calaix d’aplicacions, Super+1 a 9 canvien de pàgina i Super+W tanca una finestra.
+
+IDIOMES
+English, Bahasa Indonesia, Español, Português, Deutsch, 简体中文, 繁體中文, Русский, 日本語, Українська, Français, Türkçe, Italiano, Tiếng Việt, العربية, فارسی, 한국어, Čeština, Magyar, Nederlands, Polski, Română, Svenska, Ελληνικά, Dansk, Suomi, Norsk, Slovenčina, Català, Hrvatski, Български, Slovenščina i ไทย.
+
+PRIVADESA
+Sense compte, sense anuncis, sense seguiment. Omalauncher només es connecta a internet per descarregar temes, widgets, el temps i, si vols, Linux i els seus paquets.
+
+Omalauncher és un projecte independent i no està afiliat a Omarchy ni a Arch Linux.

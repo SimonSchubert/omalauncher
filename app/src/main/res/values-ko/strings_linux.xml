@@ -41,7 +41,7 @@
     <string name="linux_log_agent_failed">%1$s을(를) 설치하지 못했습니다. 설정 › 코딩 에이전트에서 다시 시도하세요</string>
 
     <!-- Why setup stopped, in red under the phase. %1$s and %2$s: sizes like "3.0 GB". -->
-    <string name="linux_error_no_space">공간 부족: Linux에는 %1$s의 여유 공간이 필요하지만 휴대전화에는 %2$s만 있습니다. 공간을 확보한 후 다시 시도하세요</string>
+    <string name="linux_error_no_space">저장공간 부족: Linux에는 %1$s의 여유 공간이 필요하지만 휴대전화에는 %2$s만 있습니다. 공간을 확보한 후 다시 시도하세요</string>
     <!-- %1$s: a size like "3.0 GB". -->
     <string name="linux_error_out_of_space">휴대전화의 저장공간이 부족합니다. Linux에는 약 %1$s의 여유 공간이 필요합니다. 공간을 확보한 후 다시 시도하세요</string>
     <!-- %1$d: the HTTP status code. -->
@@ -50,7 +50,7 @@
     <string name="linux_error_move_download">다운로드한 파일을 옮길 수 없습니다</string>
     <!-- %1$d: the exit code. -->
     <string name="linux_error_cant_run">이 기기에서는 Linux가 명령을 실행할 수 없습니다(종료 코드 %1$d)</string>
-    <string name="linux_error_kernel">이 휴대전화의 커널은 Linux 프로그램이 다른 프로그램을 시작하지 못하게 막기 때문에 설정을 계속할 수 없습니다. 4.14 커널을 쓰는 커스텀 ROM은 유지관리자가 커널 커밋 05b289263772를 적용해야 합니다. GitHub 이슈 #105를 참고하세요</string>
+    <string name="linux_error_kernel">이 휴대전화의 커널은 Linux 프로그램이 다른 프로그램을 시작하지 못하게 막기 때문에 설치를 계속할 수 없습니다. 4.14 커널을 쓰는 커스텀 ROM은 유지관리자가 커널 커밋 05b289263772를 적용해야 합니다. GitHub 이슈 #105를 참고하세요</string>
     <!-- %1$s: the start of a shell command, %2$d: its exit code. -->
     <string name="linux_error_command">`%1$s` 실패(종료 코드 %2$d)</string>
 
@@ -63,7 +63,7 @@
     <!-- Waiting for another package job to finish. -->
     <string name="linux_job_waiting">대기 중</string>
     <!-- The GPU driver being tested. -->
-    <string name="linux_job_checking">확인 중</string>
+    <string name="linux_job_checking">검사 중</string>
     <!-- A running job on its row. %1$s: one of the job words above. -->
     <string name="linux_job_working">%1$s…</string>
 
@@ -98,10 +98,10 @@
     <string name="linux_welcome_body">Omarchy의 테마와 배경화면, Android 앱, 홈 화면 위젯을 제공합니다. Arch Linux를 설치하면 터미널 앱과 코딩 에이전트도 쓸 수 있으며, 지금 또는 나중에 설정에서 설치할 수 있습니다.</string>
     <!-- A section heading, shown in capitals. -->
     <string name="linux_welcome_linux">Linux</string>
-    <string name="linux_welcome_choice">Arch Linux도 설정</string>
+    <string name="linux_welcome_choice">Arch Linux도 설치</string>
     <string name="linux_welcome_choice_detail">터미널 앱, 에이전트, pacman · 약 1 GB 다운로드, 3 GB 공간</string>
     <string name="linux_welcome_start">시작</string>
-    <string name="linux_welcome_start_linux">시작하고 Linux 설정</string>
+    <string name="linux_welcome_start_linux">시작하고 Linux 설치</string>
     <string name="linux_welcome_start_hint">테마의 배경화면은 지금, Omarchy의 다른 테마(약 70 MB)는 백그라운드에서 다운로드합니다.</string>
     <string name="linux_welcome_start_linux_hint">Linux는 약 1 GB를 다운로드하므로 Wi-Fi를 권장하며, 3 GB의 공간을 차지합니다. 백그라운드에서 10~20분 동안 설치되며, 홈 화면은 바로 사용할 수 있습니다.</string>
     <!-- %1$s: the theme's name, lowercased. -->
@@ -120,11 +120,11 @@
     <string name="linux_more_themes">테마 더보기 ›</string>
 
     <!-- The install's checklist (setup and settings › linux). -->
-    <string name="linux_progress_title">Linux 설정 중</string>
-    <string name="linux_progress_stopped">설정이 중지됨</string>
+    <string name="linux_progress_title">Linux 설치 중</string>
+    <string name="linux_progress_stopped">설치가 중지됨</string>
     <string name="linux_try_again">다시 시도</string>
     <string name="linux_cancel_install">설치 취소</string>
-    <string name="linux_progress_background">이 화면을 닫고 런처를 사용해도 됩니다. 설정은 백그라운드에서 계속됩니다.</string>
+    <string name="linux_progress_background">이 화면을 닫고 런처를 사용해도 됩니다. 설치는 백그라운드에서 계속됩니다.</string>
     <!-- A heading over setup's command output, shown in capitals. -->
     <string name="linux_output">출력</string>
     <string name="linux_output_less">간략히</string>
@@ -134,7 +134,7 @@
     <string name="linux_title">Linux</string>
     <string name="linux_removing">Linux 삭제 중…</string>
     <string name="linux_offer_title">Arch Linux(선택사항)</string>
-    <string name="linux_offer_body">Linux 앱, 터미널 위젯, 코딩 에이전트, pacman, 파일. 약 1 GB 다운로드, 3 GB 공간이 필요하며 백그라운드에서 설치됩니다.</string>
+    <string name="linux_offer_body">Linux 앱, 터미널 위젯, 코딩 에이전트, pacman, 파일 앱. 약 1 GB 다운로드와 3 GB의 공간이 필요하며 백그라운드에서 설치됩니다.</string>
     <string name="linux_install">Linux 설치</string>
     <plurals name="linux_install_with_agents">
         <item quantity="other">Linux와 에이전트 %d개 설치</item>
@@ -151,9 +151,9 @@
     <string name="linux_gpu_title">GPU 가속</string>
     <!-- %1$s: the GPU's name, like Mali-G715 MC7. -->
     <string name="linux_gpu_on">사용 · %1$s · 지금부터 여는 앱에 적용</string>
-    <string name="linux_gpu_off_failed">사용 안함: 시스템 업데이트 후 GPU가 확인을 통과하지 못했습니다</string>
-    <string name="linux_gpu_waiting">사용 · 확인 대기 중</string>
-    <string name="linux_gpu_failed">GPU가 확인을 통과하지 못했습니다. 앱은 소프트웨어 렌더링으로 실행됩니다</string>
+    <string name="linux_gpu_off_failed">사용 안 함: 시스템 업데이트 후 GPU가 검사를 통과하지 못했습니다</string>
+    <string name="linux_gpu_waiting">사용 · 검사 대기 중</string>
+    <string name="linux_gpu_failed">GPU가 검사를 통과하지 못했습니다. 앱은 소프트웨어 렌더링으로 실행됩니다</string>
     <!-- %1$s: the driver family, Mali or Adreno. -->
     <string name="linux_gpu_offer">실험 기능 · %1$s · OpenGL 및 Vulkan 앱과 게임이 빨라집니다. 터미널 앱은 달라지지 않습니다</string>
     <string name="linux_retry">다시 시도</string>
@@ -161,11 +161,11 @@
     <string name="linux_gpu_turn_on">사용</string>
     <string name="linux_cpu_pinning_title">빠른 시스템 호출</string>
     <string name="linux_cpu_pinning_on">사용 · Linux를 빠른 CPU 코어 하나에서 실행 · 지금부터 시작하는 프로그램에 적용</string>
-    <string name="linux_cpu_pinning_off">사용 안함 · 지금부터 시작하는 프로그램에 적용</string>
+    <string name="linux_cpu_pinning_off">사용 안 함 · 지금부터 시작하는 프로그램에 적용</string>
     <string name="linux_session_title">세션</string>
     <string name="linux_session_running">실행 중 · Linux 앱, 터미널, 에이전트 사용 가능</string>
     <string name="linux_session_starting">시작하는 중…</string>
-    <string name="linux_session_stopped">중지됨 · 아무것도 실행되지 않으며 삭제되는 것도 없음 · 다시 시작한 후에도 중지 상태 유지</string>
+    <string name="linux_session_stopped">중지됨 · 실행 중인 것도 삭제된 것도 없음 · 휴대전화를 다시 시작해도 중지 상태 유지</string>
     <string name="linux_stop">중지</string>
     <string name="linux_start">시작</string>
     <string name="linux_stop_ask">Linux를 중지하시겠습니까?</string>
@@ -180,7 +180,7 @@
     <string name="linux_notification_installing">Linux 설치 중 · %1$s</string>
     <!-- %1$d: percent done, %2$s: the install's phase (download arch linux). -->
     <string name="linux_notification_installing_percent">Linux 설치 중 · %1$d%% · %2$s</string>
-    <string name="linux_notification_failed">Linux 설정이 중지됨 · 설정 › Linux에서 다시 시도하세요</string>
+    <string name="linux_notification_failed">Linux 설치가 중지됨 · 설정 › Linux에서 다시 시도하세요</string>
     <string name="linux_notification_removing">Linux 삭제 중</string>
     <string name="linux_notification_running">Linux 세션 실행 중</string>
 
@@ -188,7 +188,7 @@
     <string name="share_in_saving">Linux에 저장하는 중…</string>
     <string name="share_in_saved">~/Downloads에 저장됨</string>
     <string name="share_in_failed">Linux에 저장하지 못했습니다</string>
-    <string name="share_in_no_linux">Linux가 아직 설정되지 않았습니다</string>
+    <string name="share_in_no_linux">Linux가 아직 설치되지 않았습니다</string>
 
     <!-- Settings › packages. -->
     <string name="packages_title">패키지</string>
@@ -239,7 +239,7 @@
     <!-- Linking a computer (ui/settings/LinkComputer.kt, linux/ComputerLink.kt). -->
     <string name="link_title">기기 연결</string>
     <string name="link_ask">%1$s에서 이 기기에 연결하려고 합니다</string>
-    <string name="link_what">연결되면 Linux가 실행되는 동안 네트워크를 통해 위젯을 나열, 추가, 변경, 삭제할 수 있고 위젯과 그 값, 테마, 배경을 동기화할 수 있습니다. 이 기기의 다른 항목에는 접근할 수 없습니다.</string>
+    <string name="link_what">연결하면 Linux가 실행되는 동안 그 기기에서 네트워크를 통해 내 위젯을 보고 추가, 변경, 삭제할 수 있으며, 위젯과 그 값, 테마, 배경이 동기화됩니다. 이 기기의 다른 항목에는 접근할 수 없습니다.</string>
     <string name="link_compare">%1$s에 이 코드가 표시될 때만 연결하세요.</string>
     <string name="link_confirm">연결</string>
     <string name="link_done">연결되었습니다. 두 기기가 같은 네트워크에 있으면 %1$s에서 몇 초 안에 이 기기를 찾습니다.</string>
@@ -249,18 +249,18 @@
     <string name="link_computers_title">연결된 기기</string>
     <string name="link_computers_none">없음 · Omarchy에서 연결하세요</string>
     <string name="link_computers_listening">네트워크에서 연결 가능 · 포트 %1$d</string>
-    <string name="link_computers_waiting">아직 연결할 수 없음 · Linux가 시작하면 가능</string>
+    <string name="link_computers_waiting">아직 연결할 수 없음 · Linux가 실행되면 가능</string>
     <string name="link_unlink">연결 해제</string>
     <string name="link_computers_about">위젯과 그 값, 테마, 배경을 여러 기기에서 똑같이 유지합니다. 연결된 기기는 Linux가 실행되는 동안 이 기기의 위젯, 테마, 배경을 변경할 수 있습니다. 그 외에는 접근할 수 없습니다.</string>
     <string name="link_computers_how">기기 연결</string>
     <string name="link_computers_how_body">다른 휴대전화: 여기에서 코드를 표시하고 그 휴대전화의 카메라로 스캔하세요. Omarchy: 바에서 Omalauncher를 클릭한 다음 devices, connect a device를 선택하고 이 기기의 카메라로 그 코드를 스캔하세요. 두 기기가 같은 네트워크에 있어야 합니다.</string>
     <plurals name="link_computers_count">
-        <item quantity="other">%1$d개 연결됨</item>
+        <item quantity="other">%1$d대 연결됨</item>
     </plurals>
     <string name="link_sync_theme">테마</string>
     <string name="link_sync_background">배경</string>
     <string name="link_sync_on">동기화</string>
-    <string name="link_sync_off">사용 안함</string>
+    <string name="link_sync_off">사용 안 함</string>
     <string name="link_sync_widgets">위젯</string>
     <plurals name="link_sync_widgets_count">
         <item quantity="other">%1$d개 동기화됨</item>

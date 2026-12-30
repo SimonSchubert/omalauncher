@@ -44,10 +44,10 @@
     <string name="style_unfolded_columns">kolumny po rozłożeniu</string>
     <string name="style_corners">narożniki</string>
     <!-- Like Hyprland's gaps_in and gaps_out: space between tiles, and from them to the screen's edges. -->
-    <string name="style_gaps_in">odstępy wewnętrzne</string>
-    <string name="style_gaps_out">odstępy zewnętrzne</string>
+    <string name="style_gaps_in">odstępy</string>
+    <string name="style_gaps_out">odstępy od krawędzi</string>
     <string name="style_border_width">grubość ramki</string>
-    <string name="style_opacity">nieprzezroczystość</string>
+    <string name="style_opacity">krycie</string>
     <string name="style_frosted_glass">matowe szkło</string>
     <string name="style_status_bar">pasek stanu</string>
     <!-- The band behind the system bars' icons. -->
@@ -73,17 +73,17 @@
 
     <!-- The terminal key bar's file, keybar.owl. -->
     <string name="style_keys">klawisze</string>
-    <string name="style_keybar_removed">usunięty</string>
-    <string name="style_keybar_errors">ma błędy</string>
-    <string name="style_keybar_stock">domyślny</string>
-    <string name="style_keybar_edited">zmieniony</string>
+    <string name="style_keybar_removed">usunięte</string>
+    <string name="style_keybar_errors">z błędami</string>
+    <string name="style_keybar_stock">domyślne</string>
+    <string name="style_keybar_edited">zmienione</string>
     <string name="style_keybar_edit">edytuj z agentem</string>
-    <string name="style_keybar_back_to_stock">przywróć domyślny</string>
+    <string name="style_keybar_back_to_stock">przywróć domyślne</string>
     <!-- %1$s is the file name, keybar.owl. -->
     <string name="style_keybar_gone">brak pliku %1$s, więc widać domyślne klawisze</string>
     <string name="style_keybar_restore_title">przywrócić domyślne klawisze?</string>
     <string name="style_keybar_restore_message">Twój keybar.owl zostanie zastąpiony tym, który dostarcza launcher.</string>
-    <string name="style_strip">pasek ostatnich</string>
+    <string name="style_strip">pasek</string>
     <string name="style_strip_removed">usunięty</string>
     <string name="style_strip_stock">domyślny</string>
     <string name="style_strip_edited">zmieniony</string>
@@ -116,7 +116,7 @@
 
     <!-- Backgrounds. -->
     <string name="style_add_image">+ obraz</string>
-    <string name="style_wallpaper_use">użyj jako tapety androida + kolorów systemowych</string>
+    <string name="style_wallpaper_use">ustaw jako tapetę androida + kolory systemu</string>
     <string name="style_remove_background_title">usunąć tło?</string>
 
     <string name="style_terminal_hint">terminale otwierane od teraz · więcej przez pacmana, np. ttf-cascadia-code</string>
@@ -136,7 +136,7 @@
 
     <!-- Settings › pages (ui/PagesScreen.kt). -->
     <string name="pages_title">strony</string>
-    <string name="pages_intro">Strony ekranu głównego, od lewej do prawej. Przeciągnij stronę za ≡, aby ją przenieść, albo klawiszami: podnieś ≡ klawiszem Enter i przesuń strzałkami. Ekran główny otwiera się na pierwszej stronie z kafelkami; widżety pełnoekranowe przed nią leżą na lewo od niej.</string>
+    <string name="pages_intro">Strony ekranu głównego, od lewej do prawej. Przeciągnij stronę za ≡, aby ją przenieść, albo użyj klawiatury: chwyć ≡ klawiszem Enter i przesuń strzałkami. Ekran główny otwiera się na pierwszej stronie z kafelkami; widżety pełnoekranowe przed nią leżą na lewo od niej.</string>
     <string name="pages_loading">wczytywanie…</string>
     <!-- %1$s is a full-screen widget's name. -->
     <string name="pages_remove_named">usunąć %1$s?</string>
@@ -176,7 +176,7 @@
     <string name="gestures_edit">edytuj</string>
     <string name="gestures_lock_on">blokada ekranu jest włączona</string>
     <string name="gestures_lock_off">blokada ekranu jest wyłączona</string>
-    <string name="gestures_lock_why">android pozwala launcherowi blokować ekran tylko przez usługę ułatwień dostępu. usługa omalaunchera pozwala też agentom w linuksie używać ekranu. włącz ją na liście, która się otworzy</string>
+    <string name="gestures_lock_why">android pozwala launcherowi blokować ekran tylko przez usługę ułatwień dostępu. usługa omalaunchera pozwala też agentom w linuksie obsługiwać ekran. włącz ją na liście, która się otworzy</string>
     <string name="gestures_hint">panele to pliki owl, w tym szuflada: edytuj je jak widżety albo utwórz nowy z agentem z menu ekranu głównego. gdy przesunięcie w górę nic nie robi, dotknięcie paska i tak otwiera szufladę</string>
     <!-- Home's error banner, for a panel that doesn't compile. -->
     <string name="gestures_stock_drawer">domyślna szuflada</string>

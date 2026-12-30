@@ -86,4 +86,14 @@
     <string name="editor_changed_message">Nešto drugo promijenilo je ovu datoteku nakon što ste je otvorili. Ako je prebrišete, gube se te promjene, a ako je ponovo učitate, gube se vaše.</string>
     <string name="editor_overwrite">prebriši</string>
     <string name="editor_reload">učitaj ponovo</string>
+    <string name="files_exists">%1$s već postoji</string>
+    <string name="files_invalid_name">naziv nije valjan</string>
+    <string name="files_into_itself">mapu nije moguće staviti u nju samu</string>
+    <string name="files_phone_folder_itself">sama mapa telefona dodaje se i uklanja u postavkama (dopuštenja)</string>
+    <string name="files_phone_folder_needed">dodajte mape telefona u postavkama (dopuštenja); datoteke idu u njih</string>
+    <string name="files_cant_create">nije moguće izraditi %1$s</string>
+    <string name="files_cant_delete">nije moguće izbrisati %1$s</string>
+    <string name="files_outside_linux">vodi izvan Linuxa</string>
+    <string name="files_gone">%1$s više nije ondje</string>
+    <string name="files_not_copyable">%1$s nije ni datoteka ni mapa</string>
 </resources>

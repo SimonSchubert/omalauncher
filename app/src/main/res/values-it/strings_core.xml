@@ -3,7 +3,7 @@
     <string name="activity_voice">Voce</string>
     <string name="files_cancel">annulla</string>
     <string name="prompt_speech_no_recognizer">nessun riconoscimento vocale su questo telefono</string>
-    <string name="prompt_speech_refused">il riconoscimento vocale del telefono non si lascia usare da altre app</string>
+    <string name="prompt_speech_refused">il riconoscimento vocale del telefono non può essere usato da altre app</string>
     <string name="prompt_speech_failed">riconoscimento vocale non riuscito (%1$d)</string>
     <string name="prompt_speech_language">il riconoscimento vocale non è disponibile in questa lingua</string>
     <string name="prompt_speech_not_downloaded">il riconoscimento vocale per questa lingua non è scaricato su questo telefono</string>
@@ -18,7 +18,7 @@
     <string name="home_job_copy">copia</string>
     <string name="home_news_close">chiudi</string>
     <string name="home_clear_text">cancella</string>
-    <string name="home_back_to_voice">torna alla voce</string>
+    <string name="home_back_to_voice">torna a Voce</string>
     <string name="permissions_mic">microfono</string>
     <string name="style_corners_edge">netti</string>
     <string name="style_corners_soft">morbidi</string>
@@ -27,7 +27,7 @@
     <string name="style_off">no</string>
     <string name="gestures_lock_allow">attiva</string>
     <string name="gestures_lock_settings">impostazioni</string>
-    <string name="gestures_lock_restricted">se android dice che è un’impostazione con limitazioni: info app › ⋮ › consenti impostazioni con limitazioni, poi attivalo</string>
+    <string name="gestures_lock_restricted">se android dice che è un’impostazione con limitazioni: informazioni app › ⋮ › consenti impostazioni con limitazioni, poi attivalo</string>
     <string name="agents_still_running">%1$s è ancora in esecuzione: chiudilo e poi riprova a rimuoverlo</string>
     <string name="agents_install">installa</string>
     <string name="activity_settings">Impostazioni</string>
@@ -36,7 +36,7 @@
     <string name="permissions_folders_sdcard">quello che linux salva in %1$s/Download o %1$s/Documents lo vedono anche le altre app</string>
     <string name="permissions_folders_add">aggiungi cartella</string>
     <string name="permissions_folders_remove">rimuovi</string>
-    <string name="permissions_folders_cant_keep">android non ha permesso al launcher di tenere quella cartella</string>
+    <string name="permissions_folders_cant_keep">android non ha concesso al launcher l’accesso permanente a quella cartella</string>
     <string name="permissions_folders_no_picker">questo telefono non ha un selettore di cartelle</string>
     <string name="permissions_restricted_settings">tocca ⋮ › consenti impostazioni con limitazioni, poi riprova</string>
     <string name="agents_title">agenti di programmazione</string>

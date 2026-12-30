@@ -20,7 +20,7 @@ face = "terminal.owl"
 tiles = [
   { widget = "50-memory.owl", x = 0, y = 0, w = 3, h = 4 },
   { app = "org.mozilla.firefox", x = 3, y = 0 },
-  { androidWidget = 431, provider = "com.example.clock/.ClockWidget", x = 4, y = 0, w = 2, h = 2 },
+  { androidWidget = 431, provider = "com.example.clock/.ClockWidget", x = 4, y = 1, w = 2, h = 2 },
   { folder = "Work", x = 4, y = 0, apps = ["com.slack", "linux:foot"] },
   { widget = "20-fetch.owl" },   # no x and y: the first free spot, at its size:
 ]
@@ -44,8 +44,9 @@ tiles = [
   include its `provider` as `"package/class"`. `x` and `y` place it like other
   tiles and `w` and `h` set its cell size. If its provider is unavailable, the
   saved placement remains on home and can still be removed.
-- A widget file left out of the file stays where it is, and a new file goes by
-  its `page:`, `order:` and `size:`. To take a widget off home, move its file to
+- A widget file left out of the file stays where it is, or moves to the first
+  free spot when a tile in the file takes its place, and a new file goes by its
+  `page:`, `order:` and `size:`. To take a widget off home, move its file to
   `.removed/`.
 - What couldn't be read is in `errors.txt` next to it, and on the phone's home.
   A file that doesn't parse changes nothing, and isn't saved over until it's fixed.

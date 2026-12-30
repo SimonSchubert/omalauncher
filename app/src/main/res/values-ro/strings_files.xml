@@ -76,7 +76,7 @@
     <string name="editor_recent">recente</string>
     <string name="editor_recent_empty">Fișierele pe care le editezi apar aici.</string>
     <string name="editor_new_file_hint">o cale în Linux</string>
-    <string name="prompt_listening">ascultă…</string>
+    <string name="prompt_listening">te ascult…</string>
     <string name="prompt_hint_apps">deschide o aplicație…</string>
     <string name="prompt_hint_ask">aplicații sau întreabă %1$s…</string>
     <string name="prompt_enter_ask">⏎ întreabă</string>
@@ -86,4 +86,14 @@
     <string name="editor_changed_message">Altceva a modificat fișierul după ce l-ai deschis. Dacă îl suprascrii, se pierd acele modificări; dacă îl reîncarci, se pierd ale tale.</string>
     <string name="editor_overwrite">suprascrie</string>
     <string name="editor_reload">reîncarcă</string>
+    <string name="files_exists">%1$s există deja</string>
+    <string name="files_invalid_name">nume nevalid</string>
+    <string name="files_into_itself">un dosar nu poate fi pus în el însuși</string>
+    <string name="files_phone_folder_itself">dosarul din telefon în sine se adaugă și se elimină din setări (permisiuni)</string>
+    <string name="files_phone_folder_needed">adaugă dosare din telefon din setări (permisiuni); fișierele se pun în ele</string>
+    <string name="files_cant_create">nu se poate crea %1$s</string>
+    <string name="files_cant_delete">nu se poate șterge %1$s</string>
+    <string name="files_outside_linux">iese din Linux</string>
+    <string name="files_gone">%1$s nu mai este acolo</string>
+    <string name="files_not_copyable">%1$s nu este nici fișier, nici dosar</string>
 </resources>

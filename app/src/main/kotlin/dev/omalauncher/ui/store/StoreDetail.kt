@@ -66,8 +66,11 @@ import dev.omalauncher.ui.passesKeys
 import dev.omalauncher.ui.takesPassedKeys
 import dev.omalauncher.widgets.Market
 import dev.omalauncher.widgets.StoreMessage
+import dev.omalauncher.widgets.WidgetEngine
 import dev.omalauncher.widgets.lang.OwlKind
+import dev.omalauncher.widgets.lang.Program
 import dev.omalauncher.widgets.market.CatalogEntry
+import dev.omalauncher.widgets.render.LiveWallpaper
 
 private val DetailIconSize = 48.dp
 
@@ -176,6 +179,7 @@ private fun Shot(
 
 @Composable
 internal fun Detail(
+    engine: WidgetEngine,
     market: Market,
     e: CatalogEntry,
     theme: String?,
@@ -184,6 +188,7 @@ internal fun Detail(
     message: StoreMessage?,
     ratings: Map<String, Double>,
     modifier: Modifier,
+    viewing: Boolean,
     onView: (ImageBitmap, (suspend () -> ImageBitmap?)?) -> Unit,
     onOpen: () -> Unit,
     placement: Placement?,
@@ -213,7 +218,13 @@ internal fun Detail(
                     val ratio = it.width.toFloat() / it.height
                     Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                         val tap = if (market.kind == OwlKind.Widget) Modifier else Modifier.clickable { onView(it, null) }
-                        Image(it, null, Modifier.widthIn(max = ScreenHeight * ratio).fillMaxWidth().aspectRatio(ratio).then(tap), contentScale = ContentScale.Fit)
+                        val shape = Modifier.widthIn(max = ScreenHeight * ratio).fillMaxWidth().aspectRatio(ratio).then(tap)
+                        if (market.kind == OwlKind.Wallpaper && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                            val program by produceState<Program?>(null, e.sha256) { value = market.wallpaperToPlay(e) }
+                            LiveWallpaper(engine, program, shape, covered = viewing) { Image(it, null, Modifier.fillMaxSize(), contentScale = ContentScale.Fit) }
+                        } else {
+                            Image(it, null, shape, contentScale = ContentScale.Fit)
+                        }
                     }
                 }
             }

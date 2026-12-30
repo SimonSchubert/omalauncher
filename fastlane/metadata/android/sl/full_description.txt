@@ -20,7 +20,7 @@ Zaganjalnik deluje tudi brez njega. Če ga želite, Omalauncher prenese Arch Lin
 • Vaša tema se uporabi tudi v aplikacijah za Linux
 
 AGENTI ZA PROGRAMIRANJE
-Ko je Linux nameščen, vrstica za pozive na dnu začetnega zaslona pošlje poziv agentu za programiranje, kot so Claude Code, Codex, Copilot, Grok ali opencode, ki se odpre v terminalu. Agent vam lahko izdela tudi pripomoček.
+Ko je Linux nameščen, vrstica za pozive na dnu začetnega zaslona pošlje poziv agentu za programiranje, kot je Claude Code, Codex, Copilot, Grok ali opencode, ki se odpre v terminalu. Agent vam lahko izdela tudi pripomoček.
 
 GLAS
 Dotaknite se gumba za glas in se pogovarjajte s svojim agentom za programiranje. Odgovarja na glas, pokaže, kaj počne, in vpraša, preden zažene ukaz ali spremeni datoteko. Raje tipkate? Preklopite na tipkanje in odgovore preberite. Govor prepozna Android ali, če ga prenesete, model v vašem telefonu, zato do Linuxa pride samo besedilo.
@@ -29,7 +29,7 @@ BLIŽNJICE NA TIPKOVNICI
 S fizično tipkovnico: Super+T odpre terminal, Super+D predal, Super+1 do 9 preklaplja strani, Super+W pa zapre okno.
 
 JEZIKI
-English, Bahasa Indonesia, Español, Português, Deutsch, 简体中文, 繁體中文, Русский, 日本語, Українська, Français, Türkçe, Italiano, Tiếng Việt, العربية, فارسی, 한국어, Čeština, Magyar, Nederlands, Polski, Română, Svenska, Ελληνικά, Dansk, Suomi, Norsk, Slovenčina, Hrvatski, Български, Slovenščina in ไทย.
+English, Bahasa Indonesia, Español, Português, Deutsch, 简体中文, 繁體中文, Русский, 日本語, Українська, Français, Türkçe, Italiano, Tiếng Việt, العربية, فارسی, 한국어, Čeština, Magyar, Nederlands, Polski, Română, Svenska, Ελληνικά, Dansk, Suomi, Norsk, Slovenčina, Català, Hrvatski, Български, Slovenščina in ไทย.
 
 ZASEBNOST
 Brez računa, brez oglasov, brez sledenja. Omalauncher se z internetom poveže samo za prenos tem, pripomočkov, vremena in, če to izberete, Linuxa in njegovih paketov.

@@ -34,8 +34,8 @@
     <string name="style_unfolded_pages">หน้า</string>
     <string name="style_unfolded_columns">คอลัมน์เมื่อกางออก</string>
     <string name="style_corners">มุม</string>
-    <string name="style_gaps_in">ระยะห่างด้านใน</string>
-    <string name="style_gaps_out">ระยะห่างด้านนอก</string>
+    <string name="style_gaps_in">ระยะระหว่างวิดเจ็ต</string>
+    <string name="style_gaps_out">ระยะห่างจากขอบ</string>
     <string name="style_border_width">ความหนาเส้นขอบ</string>
     <string name="style_opacity">ความทึบ</string>
     <string name="style_frosted_glass">กระจกฝ้า</string>
@@ -76,7 +76,7 @@
     <string name="style_browse">เรียกดู</string>
     <string name="style_install">ติดตั้ง</string>
     <string name="style_install_theme">ติดตั้งธีม</string>
-    <string name="style_install_hint">ที่เก็บ GitHub ของธีม จะแทนที่ธีมชื่อเดียวกันที่ติดตั้งไว้</string>
+    <string name="style_install_hint">repo ของธีมบน GitHub หากมีธีมชื่อเดียวกันติดตั้งอยู่ ธีมนั้นจะถูกแทนที่</string>
     <string name="style_own_theme">ธีมของคุณเอง</string>
     <string name="style_update">อัปเดต</string>
     <string name="style_remove">นำออก</string>
@@ -108,7 +108,7 @@
     <string name="pages_remove_named">นำ %1$s ออกไหม</string>
     <string name="pages_remove_page">นำหน้านี้ออกไหม</string>
     <string name="pages_remove_face_message">ไฟล์จะย้ายไปที่ .removed/ ในโฟลเดอร์วิดเจ็ต</string>
-    <string name="pages_remove_tiles_message">%1$s วิดเจ็ตจะย้ายไปที่ .removed/ ในโฟลเดอร์วิดเจ็ต ส่วนแอปจะหายไปจากหน้าจอหลักแต่ยังติดตั้งอยู่</string>
+    <string name="pages_remove_tiles_message">%1$s · วิดเจ็ตจะย้ายไปที่ .removed/ ในโฟลเดอร์วิดเจ็ต ส่วนแอปจะหายไปจากหน้าจอหลักแต่ยังติดตั้งอยู่</string>
     <string name="pages_remove">นำออก</string>
     <plurals name="pages_apps">
         <item quantity="other">แอป %1$d รายการ</item>

@@ -40,9 +40,9 @@
     <string name="permissions_location_uses">approssimativa · widget come il meteo, mentre sono sullo schermo · agenti con omalauncher location</string>
     <string name="permissions_calendar_uses">i tuoi eventi, in sola lettura · widget calendario · agenti con omalauncher calendar</string>
     <string name="permissions_call_log">registro chiamate</string>
-    <string name="permissions_call_log_uses">le tue chiamate, ed eliminare quelle che scorri via · app telefono</string>
+    <string name="permissions_call_log_uses">vedere le tue chiamate ed eliminare quelle che scorri via · app telefono</string>
     <string name="permissions_sms">SMS</string>
-    <string name="permissions_sms_uses">i tuoi SMS, e inviare quelli che scrivi · app e widget di messaggi</string>
+    <string name="permissions_sms_uses">leggere i tuoi SMS e inviare quelli che scrivi · app e widget di messaggi</string>
     <string name="permissions_contacts">contatti</string>
     <string name="permissions_contacts_uses">nomi e numeri, in sola lettura · app telefono</string>
     <string name="permissions_phone">chiamate</string>
@@ -53,7 +53,7 @@
     <string name="permissions_bluetooth_uses">batteria e impostazioni dei tuoi AirPods · widget AirPods · agenti con omalauncher airpods</string>
     <string name="permissions_notifications_uses">linux mentre è in esecuzione, i widget che ti inviano notifiche</string>
     <string name="permissions_notification_access">accesso alle notifiche</string>
-    <string name="permissions_notification_access_uses">pallini di notifica, brano in riproduzione e non disturbare per i widget</string>
+    <string name="permissions_notification_access_uses">indicatori di notifica, brano in riproduzione e non disturbare per i widget</string>
 
     <string name="settings_android">impostazioni android</string>
     <string name="settings_android_subtitle">le impostazioni di sistema del telefono</string>
@@ -62,7 +62,7 @@
     <string name="settings_hall_of_fame">hall of fame</string>
     <string name="hall_of_fame_empty">ancora nessun post</string>
     <string name="hall_of_fame_offline">impossibile caricare i post da X</string>
-    <string name="hall_of_fame_intro">una selezione di schermate home e setup fighi della community. vuoi il tuo qui? tagga %1$s su X.</string>
+    <string name="hall_of_fame_intro">una selezione di schermate home e bei setup della community. vuoi il tuo qui? tagga %1$s su X.</string>
 
     <string name="settings_widget_updates">widget</string>
     <string name="settings_launcher_updates">launcher</string>
@@ -74,12 +74,12 @@
     <string name="permissions_steps">attività fisica</string>
     <string name="permissions_steps_uses">i tuoi passi di oggi, dal contapassi · widget dei passi · agenti con omalauncher steps</string>
     <string name="permissions_screen_agent">blocco schermo e agenti</string>
-    <string name="permissions_screen_agent_uses">un servizio di accessibilità · il doppio tocco blocca lo schermo · gli agenti in linux leggono lo schermo, fanno screenshot, toccano e scrivono nelle app che consenti · la bolla della voce appare sopra le altre app</string>
-    <string name="screen_agent_description">Permette a Omalauncher di bloccare lo schermo quando tocchi due volte la home o un widget lo chiede. Permette agli agenti di programmazione nel Linux di Omalauncher di leggere lo schermo, fare screenshot e toccare e scrivere in un’app dopo che l’hai consentita, e mostra la bolla della voce di Omalauncher sopra le altre app durante una conversazione. Se lo disattivi, l’elenco delle app consentite viene cancellato.</string>
+    <string name="permissions_screen_agent_uses">un servizio di accessibilità · il doppio tocco blocca lo schermo · gli agenti in linux leggono lo schermo, fanno screenshot, toccano e scrivono nelle app che consenti · la bolla di Voce appare sopra le altre app</string>
+    <string name="screen_agent_description">Permette a Omalauncher di bloccare lo schermo quando tocchi due volte la home o un widget lo chiede. Permette agli agenti di programmazione nel Linux di Omalauncher di leggere lo schermo, fare screenshot e toccare e scrivere in un’app dopo che l’hai consentita, e mostra la bolla di Voce di Omalauncher sopra le altre app durante una conversazione. Se lo disattivi, l’elenco delle app consentite viene cancellato.</string>
     <string name="backup_title">backup</string>
     <string name="backup_subtitle">esporta o importa home, widget e stile</string>
     <string name="backup_export">esporta</string>
-    <string name="backup_left_out">non nel file: linux e tutto il suo contenuto, i dispositivi collegati, e le password e le chiavi salvate nei widget. disinstallando il launcher vengono eliminati.</string>
+    <string name="backup_left_out">non inclusi nel file: linux e tutto il suo contenuto, i dispositivi collegati, e le password e le chiavi salvate nei widget. disinstallando il launcher vengono eliminati.</string>
     <string name="backup_exporting">esportazione…</string>
     <string name="backup_exported">esportato</string>
     <string name="backup_export_failed">esportazione non riuscita: %1$s</string>
@@ -90,7 +90,7 @@
     <string name="backup_not_an_export">questo file non è un’esportazione di omalauncher o è danneggiato</string>
     <string name="backup_newer">creato da omalauncher %1$s, più recente di questo. aggiorna prima questo launcher.</string>
     <string name="backup_confirm_title">importare questo file?</string>
-    <string name="backup_made">esportato il %1$s da omalauncher %2$s</string>
+    <string name="backup_made">esportato da omalauncher %2$s · %1$s</string>
     <string name="backup_imported">importato</string>
     <string name="backup_import_failed">importazione non riuscita. qui è tutto come prima.</string>
     <string name="backup_no_picker">questo telefono non ha un selettore di file</string>
@@ -104,7 +104,7 @@
     <string name="backup_part_settings_about">lingua, voce, editor</string>
     <string name="backup_import_about">sostituisce ciò che c’è qui con il contenuto del file. gli altri tuoi widget restano. non si può annullare: per conservare ciò che hai, esportalo prima. il launcher si riavvia e le app linux aperte si chiudono.</string>
     <string name="backup_imported_todo">se è una nuova installazione, riconfigura: autorizzazioni, omalauncher come app home, cartelle del telefono, sfondo animato, linux, dispositivi collegati, scorciatoie fissate, e password e chiavi nei widget se non le hai importate.</string>
-    <string name="backup_left_out_with_keys">non nel file: linux e tutto il suo contenuto, e i dispositivi collegati. disinstallando il launcher vengono eliminati.</string>
+    <string name="backup_left_out_with_keys">non inclusi nel file: linux e tutto il suo contenuto, e i dispositivi collegati. disinstallando il launcher vengono eliminati.</string>
     <string name="backup_part_keys">password e chiavi</string>
     <string name="backup_part_keys_about">quelle salvate nei widget, protette da una password a tua scelta</string>
     <string name="backup_replaced">questi widget ci sono sia qui sia nel file. quelli nel file, con i valori salvati, sostituiscono i tuoi: %1$s</string>

@@ -46,7 +46,7 @@
     <string name="store_none_installed">ストアからインストールした%1$sはありません</string>
     <string name="store_no_match">「%1$s」に一致するものはありません</string>
 
-    <string name="store_update_available">アップデートあり</string>
+    <string name="store_update_available">更新あり</string>
     <string name="store_installed">✓ インストール済み</string>
     <string name="store_needs_newer">ランチャーの更新が必要</string>
     <string name="store_needs_linux">linux が必要</string>
@@ -58,7 +58,7 @@
 
     <string name="store_needs_newer_detail">新しいバージョンのランチャーが必要です（owl %1$d）。インストールするには、ランチャーを更新してください</string>
     <string name="store_ai_rating">AI 評価</string>
-    <string name="store_ai_rating_how">人によるレビューではありません。下の各 AI モデルがストアのほかの項目と並べて何度も比較し、そのたびにどちらが洗練されて見えるか、どちらを使い続けたいかを選びました。その結果でストア全体を順位付けし、星はそれぞれの評価の平均です。</string>
+    <string name="store_ai_rating_how">人によるレビューではありません。下の各 AI モデルがストアのほかの項目と並べて何度も比較し、そのたびにどちらが洗練されて見えるか、どちらを使い続けたいかを選びました。その結果をもとにストア全体を順位付けしています。星は各モデルの評価の平均です。</string>
     <string name="store_ai_rating_close">閉じる</string>
     <string name="store_ai_rating_by">順位付けしたモデル</string>
     <string name="store_rating_claude">Claude</string>
@@ -111,7 +111,7 @@
     <string name="store_shared_unnamed_app">アプリ</string>
     <string name="store_shared_unnamed_widget">ウィジェット</string>
     <string name="store_shared_info">共有されました%1$s · %2$.1f KB</string>
-    <string name="store_shared_warning">送り主を信頼できる場合にだけ追加してください。以下のコマンドが Arch 内であなたの権限で実行され、あなたのファイルとネットワークにアクセスできます。</string>
+    <string name="store_shared_warning">送り主を信頼できる場合にだけ追加してください。以下のコマンドは Arch 内で自分と同じ権限で実行され、自分のファイルとネットワークにアクセスできます。</string>
     <string name="store_shared_needs_newer">新しいバージョンのランチャーが必要です（owl %1$d）。追加するには、ランチャーを更新してください</string>
     <string name="store_shared_replace">以前共有された %1$s を置き換える</string>
     <string name="store_add_to_drawer">アプリドロワーに追加</string>
@@ -169,7 +169,7 @@
     <string name="store_theme_sort">並べ替え</string>
     <string name="store_theme_sort_listed">掲載順</string>
     <string name="store_theme_sort_newest">新しい順</string>
-    <string name="store_theme_sort_rating">評価</string>
+    <string name="store_theme_sort_rating">評価順</string>
     <string name="store_theme_in_use">✓ 使用中</string>
     <string name="store_theme_light">ライト</string>
     <string name="store_theme_dark">ダーク</string>
@@ -179,7 +179,7 @@
     <string name="store_theme_use">使う</string>
     <string name="store_theme_github">GitHub</string>
     <string name="store_theme_install_message">提供元：%1$s。Linux に適用されるのは色と壁紙だけで、スクリプトやターミナルの設定は適用されません。</string>
-    <string name="store_theme_install_message_replaces">提供元：%1$s。Linux に適用されるのは色と壁紙だけで、スクリプトやターミナルの設定は適用されません。\n\n現在の %2$s は置き換えられます。</string>
+    <string name="store_theme_install_message_replaces">提供元：%1$s。Linux に適用されるのは色と壁紙だけで、スクリプトやターミナルの設定は適用されません。\n\n自分のテーマ「%2$s」は置き換えられます。</string>
     <string name="store_theme_install_message_over">提供元：%1$s。Linux に適用されるのは色と壁紙だけで、スクリプトやターミナルの設定は適用されません。\n\nOmarchy の %2$s の代わりに使われます。削除すると Omarchy 版に戻ります。</string>
     <string name="store_theme_installing">%1$s をインストール中… %2$d MB</string>
     <string name="store_theme_catalog_failed">themes.omarchy.org を読み込めませんでした：%1$s</string>
@@ -210,4 +210,13 @@
     <string name="store_panel_will_open">%1$s で開きます</string>
     <string name="store_wallpaper_needs_android_13">このスマートフォンでは単色で表示されることがあります：シェーダーで描く壁紙には Android 13 が必要です</string>
     <string name="store_chip_themes">テーマ</string>
+    <string name="store_shared_not_link">ウィジェットのリンクではありません</string>
+    <string name="store_shared_damaged">リンクが壊れています</string>
+    <string name="store_shared_cut_short">リンクが途中で切れています</string>
+    <string name="store_shared_too_big">ウィジェットが %1$d KB を超えています</string>
+    <string name="store_shared_not_text">ウィジェットがテキストではありません</string>
+    <string name="store_share_host_status">%1$s の応答：%2$d</string>
+    <string name="store_share_host_unexpected">%1$s から予期しない応答がありました</string>
+    <string name="store_share_host_unreachable">%1$s に接続できません</string>
+    <string name="store_share_host_gone">期限切れか、%1$s から削除されています</string>
 </resources>

@@ -54,7 +54,7 @@
 
     <!-- %1$s is what they are, like "widgets"; %2$s the store's repo, like "SimonSchubert/omarchy-widgets". -->
     <string name="store_reviewed">\u200f%1$s: بازبینی‌شده، از ⁨github.com/%2$s⁩</string>
-    <string name="store_loading">در حال بارگیری…</string>
+    <string name="store_loading">در حال بار کردن…</string>
     <!-- %1$s is what they are, like "widgets". -->
     <string name="store_empty">\u200f%1$s: هنوز چیزی نیست</string>
     <string name="store_no_new">\u200f%1$s: مورد تازه‌ای نیست</string>
@@ -102,7 +102,7 @@
     <string name="store_uninstall">حذف نصب</string>
     <string name="store_remove">برداشتن</string>
     <!-- %1$s is its name. -->
-    <string name="store_uninstall_confirm">نصب ⁨%1$s⁩ حذف شود؟</string>
+    <string name="store_uninstall_confirm">⁨%1$s⁩ حذف نصب شود؟</string>
     <string name="store_remove_confirm">⁨%1$s⁩ برداشته شود؟</string>
     <string name="store_remove_file">فایلش به ⁨.removed/⁩ در پوشه ابزارک‌ها می‌رود.</string>
     <string name="store_remove_files">فایل‌هایش به ⁨.removed/⁩ در پوشه ابزارک‌ها می‌روند.</string>
@@ -129,7 +129,7 @@
     <string name="store_updating">در حال به‌روزرسانی…</string>
     <string name="store_adding_pages">در حال افزودن صفحه‌ها…</string>
     <!-- %1$s is why, an error message from the system. -->
-    <string name="store_load_failed">فروشگاه بارگیری نشد: ⁨%1$s⁩</string>
+    <string name="store_load_failed">فروشگاه بار نشد: ⁨%1$s⁩</string>
     <string name="store_download_mismatch">فایل بارگیری‌شده با نسخه بازبینی‌شده یکی نیست؛ بعداً دوباره تلاش کنید</string>
     <!-- %1$s is why, an error message. -->
     <string name="store_install_failed">نصب نشد: ⁨%1$s⁩</string>
@@ -246,7 +246,7 @@
     <!-- %1$s is the theme's name, %2$d how many megabytes have downloaded. -->
     <string name="store_theme_installing">در حال نصب ⁨%1$s⁩… ⁨%2$d MB⁩</string>
     <!-- %1$s is why, an error message from the system. -->
-    <string name="store_theme_catalog_failed">⁨themes.omarchy.org⁩ بارگیری نشد: ⁨%1$s⁩</string>
+    <string name="store_theme_catalog_failed">⁨themes.omarchy.org⁩ بار نشد: ⁨%1$s⁩</string>
     <string name="store_theme_page_changed">صفحه عوض شده و خوانده نمی‌شود</string>
     <!-- %1$s is what the user gave as the theme's repo. -->
     <string name="store_theme_not_github">مخزن GitHub نیست: ⁨%1$s⁩</string>
@@ -256,7 +256,7 @@
     <string name="store_theme_cant_move">پوسته را نمی‌توان سر جایش گذاشت</string>
     <string name="store_panels_title">فروشگاه پنل</string>
     <string name="store_panel_gesture_title">باز کردن ⁨%1$s⁩ با</string>
-    <string name="store_panel_instead">به جای ⁨%1$s⁩</string>
+    <string name="store_panel_instead">به‌جای ⁨%1$s⁩</string>
     <string name="store_panel_not_now">فعلاً نه</string>
     <string name="store_panel_on">✓ باز می‌شود با: %1$s</string>
     <string name="store_panel_pick">انتخاب اشاره</string>
@@ -276,4 +276,13 @@
     <string name="store_panel_will_open">باز می‌شود با: %1$s</string>
     <string name="store_wallpaper_needs_android_13">شاید اینجا فقط یک رنگ ساده دیده شود: پس‌زمینه‌هایی که با shader کشیده می‌شوند به Android 13 نیاز دارند</string>
     <string name="store_chip_themes">پوسته‌ها</string>
+    <string name="store_shared_not_link">پیوند ابزارک نیست</string>
+    <string name="store_shared_damaged">پیوند خراب است</string>
+    <string name="store_shared_cut_short">پیوند ناقص است</string>
+    <string name="store_shared_too_big">ابزارک بیشتر از ⁨%1$d KB⁩ است</string>
+    <string name="store_shared_not_text">ابزارک متن نیست</string>
+    <string name="store_share_host_status">پاسخ ⁨%1$s⁩: %2$d</string>
+    <string name="store_share_host_unexpected">⁨%1$s⁩ چیزی غیرمنتظره فرستاد</string>
+    <string name="store_share_host_unreachable">اتصال به ⁨%1$s⁩ ممکن نیست</string>
+    <string name="store_share_host_gone">منقضی یا از ⁨%1$s⁩ حذف شده است</string>
 </resources>

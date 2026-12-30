@@ -33,7 +33,7 @@
     <string name="activity_settings">Asetukset</string>
     <string name="permissions_folders_title">puhelimen kansiot</string>
     <string name="permissions_folders_about">kuvien, latausten ja asiakirjojen kansioita linuxille: Tiedostoissa sekä agenteille ja skripteille omalauncherin kautta</string>
-    <string name="permissions_folders_sdcard">mitä linux tallentaa kansioon %1$s/Download tai %1$s/Documents, näkyy myös muille sovelluksille</string>
+    <string name="permissions_folders_sdcard">kaikki, mitä linux tallentaa kansioon %1$s/Download tai %1$s/Documents, näkyy myös muille sovelluksille</string>
     <string name="permissions_folders_add">lisää kansio</string>
     <string name="permissions_folders_remove">poista</string>
     <string name="permissions_folders_cant_keep">android ei antanut käynnistimen pitää tuota kansiota</string>

@@ -67,6 +67,12 @@ internal class Props(
     }
 
     @Composable
+    fun <T : Any> observe(
+        name: String,
+        read: (Value) -> T?,
+    ): T? = observe(name)?.let { v -> inst.guarded(where(name)) { read(v) } }
+
+    @Composable
     fun float(
         name: String,
         default: Float,

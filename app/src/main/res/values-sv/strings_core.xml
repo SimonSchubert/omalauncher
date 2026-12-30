@@ -33,7 +33,7 @@
     <string name="activity_settings">Inställningar</string>
     <string name="permissions_folders_title">telefonmappar</string>
     <string name="permissions_folders_about">mappar med dina foton, nedladdningar och dokument för linux: i Filer, och för agenter och skript genom omalauncher</string>
-    <string name="permissions_folders_sdcard">det linux sparar i %1$s/Download eller %1$s/Documents ser andra appar också</string>
+    <string name="permissions_folders_sdcard">andra appar ser också det som linux sparar i %1$s/Download eller %1$s/Documents</string>
     <string name="permissions_folders_add">lägg till mapp</string>
     <string name="permissions_folders_remove">ta bort</string>
     <string name="permissions_folders_cant_keep">android lät inte launchern behålla mappen</string>

@@ -87,7 +87,7 @@
     <string name="store_added_panel">✓ v nastavitvah potez</string>
     <string name="store_added_keybar">✓ v mapi s pripomočki</string>
     <string name="store_needs_linux_app">potrebuje Linux: ukaze izvaja v Archu, zato se v predalu z aplikacijami prikaže, ko v nastavitvah namestite Linux</string>
-    <string name="store_needs_linux_widget">potrebuje Linux: ukaze izvaja v Archu, zato čaka kot ograda, dokler v nastavitvah ne namestite Linuxa</string>
+    <string name="store_needs_linux_widget">potrebuje Linux: ukaze izvaja v Archu, zato je na njegovem mestu le obvestilo, dokler v nastavitvah ne namestite Linuxa</string>
     <string name="store_installs_packages">namesti pakete: %1$s</string>
     <string name="store_packages_none">nobenega</string>
     <string name="store_runs_no_commands">ne izvaja ukazov</string>
@@ -216,4 +216,13 @@
     <string name="store_panel_will_open">poteza: %1$s</string>
     <string name="store_wallpaper_needs_android_13">tukaj bo morda prikazana le ena barva: ozadja, narisana s senčilnikom, potrebujejo Android 13</string>
     <string name="store_chip_themes">teme</string>
+    <string name="store_shared_not_link">to ni povezava do pripomočka</string>
+    <string name="store_shared_damaged">povezava je poškodovana</string>
+    <string name="store_shared_cut_short">povezava ni cela</string>
+    <string name="store_shared_too_big">pripomoček presega %1$d KB</string>
+    <string name="store_shared_not_text">pripomoček ni besedilo</string>
+    <string name="store_share_host_status">odgovor z %1$s: %2$d</string>
+    <string name="store_share_host_unexpected">z %1$s je prišlo nekaj nepričakovanega</string>
+    <string name="store_share_host_unreachable">ni povezave z %1$s</string>
+    <string name="store_share_host_gone">poteklo je ali pa je izbrisano z %1$s</string>
 </resources>

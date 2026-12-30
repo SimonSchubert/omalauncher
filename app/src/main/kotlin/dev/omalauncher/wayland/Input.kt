@@ -52,7 +52,7 @@ class Input(
 
     fun typeCodePoint(codePoint: Int) {
         val map = keymap ?: return
-        val (code, changed) = map.slotFor(codePoint)
+        val (code, changed) = map.slotFor(codePoint) ?: return
         if (changed) keyboards.forEach(::sendKeymap)
         key(code, true)
         key(code, false)
