@@ -10,6 +10,7 @@ Part of the widget docs: README.md, one folder up, comes first, and paths here a
 - Operators: `+ - * / %`, `== != < <= > >=`, `&& || !` (as in JavaScript, `a || b` is a unless it's null, false, 0, `""` or empty, else b, and `a && b` the other way round: `x || "none"`), `a ?? b` (b if a is null), `c ? a : b`. Dividing by
   zero gives 0, not an error, and `%` is never negative for a positive divisor: `-1 % 5` is 4.
 - Paths: `info.list[0].name` or `info.list.0.name`; a negative index counts from the end, `xs[-1]` is the last.
+  In a list of lists, `grid[0][1]` or `grid.0.1` (owl 37).
   Anything missing is `null`, never an error.
 - Command output is text, but numeric text acts like a number: `used > 80` works on `"81"`.
 - `null` shows as `…` in text, meaning the value hasn't loaded yet. Math and formatting
@@ -43,7 +44,7 @@ Text from an API or a feed becomes one with `parseTime` (owl 9):
 - `parseTime(s, pattern)` reads other forms, with the same letters as `fmtTime`:
   `parseTime("17.10.2026 18:30", "dd.MM.yyyy HH:mm")`. Month and day names are read in English, as APIs
   write them. Without a date it's today (`parseTime(d.time, "HH:mm")`), with only a month or a year
-  (`parseTime("10/2027", "MM/yyyy")`) its first day, and without a time, midnight.
+  (`parseTime("10/2027", "MM/yyyy")`, owl 37) its first day, and without a time, midnight.
 - A date without a zone is in the phone's time zone; a third value names another:
   `parseTime("2026-10-17 18:30", null, "Europe/Amsterdam")`.
 - Text that isn't a date gives `null`.

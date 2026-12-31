@@ -148,7 +148,8 @@ internal val SINCE =
         listOf("android.acceleration", "android.environment", "android.compass", "android.steps", "steps", "android.motion.spin").associateWith { 33 } +
         mapOf("pixelIcons" to 34) +
         mapOf(PANEL_BAR to 35) +
-        listOf("launcher(\"notifications\")", "launcher(\"quick-settings\")").associateWith { 36 }
+        listOf("launcher(\"notifications\")", "launcher(\"quick-settings\")").associateWith { 36 } +
+        mapOf(NUMBER_PATH to 37)
 
 const val STORE_APP = "launcher:store"
 
@@ -163,6 +164,8 @@ internal const val SHADER_IMAGE = "uniform shader"
 internal const val SHADER_ARRAY = "an array uniform"
 
 internal const val EVERY_FRAME = "every frame"
+
+internal const val NUMBER_PATH = "list.0.1"
 
 internal const val STRINGS_DECL = "strings { }"
 
