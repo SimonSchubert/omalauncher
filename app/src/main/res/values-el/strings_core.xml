@@ -50,4 +50,6 @@
     <string name="permissions_location">τοποθεσία</string>
     <string name="permissions_calendar">ημερολόγιο</string>
     <string name="permissions_notifications">ειδοποιήσεις</string>
+    <string name="permissions_all_files">όλα τα αρχεία</string>
+    <string name="permissions_all_files_uses">κάθε αρχείο στο τηλέφωνό σου, για το linux στο %1$s · πράκτορες, widget και Αρχεία</string>
 </resources>

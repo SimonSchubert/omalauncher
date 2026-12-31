@@ -3,7 +3,7 @@
     <string name="files_failed">falhou</string>
     <string name="files_cant_hand_over">não é possível passar %1$s para outros apps</string>
     <string name="files_no_app">nenhum app abre %1$s</string>
-    <string name="files_leads_to_nothing">ele não aponta para nada</string>
+    <string name="files_leads_to_nothing">o link não aponta para nada</string>
     <string name="files_cant_open">não é possível abrir %1$s: %2$s</string>
     <string name="files_selected">selecionados: %1$d</string>
     <string name="files_filter_hint">filtrar esta pasta</string>
@@ -22,7 +22,7 @@
     <string name="files_show_hidden">mostrar arquivos ocultos</string>
     <string name="files_open_terminal">abrir terminal aqui</string>
     <string name="files_empty_folder">pasta vazia</string>
-    <string name="files_no_matches">nada corresponde</string>
+    <string name="files_no_matches">nenhum resultado</string>
     <string name="files_create">criar</string>
     <string name="files_rename">renomear</string>
     <string name="files_delete_one">excluir %1$s?</string>
@@ -66,14 +66,14 @@
     <string name="editor_save_confirm_message">Há alterações que ainda não foram salvas.</string>
     <string name="editor_discard">descartar</string>
     <string name="editor_key_left">esquerda</string>
-    <string name="editor_key_up">cima</string>
-    <string name="editor_key_down">baixo</string>
+    <string name="editor_key_up">para cima</string>
+    <string name="editor_key_down">para baixo</string>
     <string name="editor_key_right">direita</string>
     <string name="editor_key_undo">desfazer</string>
     <string name="editor_key_redo">refazer</string>
     <string name="editor_home_title">editor</string>
     <string name="editor_new">novo</string>
-    <string name="editor_browse">procurar</string>
+    <string name="editor_browse">explorar</string>
     <string name="editor_recent">recentes</string>
     <string name="editor_recent_empty">Os arquivos que você editar aparecem aqui.</string>
     <string name="editor_new_file_hint">um caminho no Linux</string>
@@ -89,4 +89,14 @@
     <string name="editor_changed_message">Outro programa mudou este arquivo depois que você o abriu. Sobrescrever apaga essas alterações; recarregar descarta as suas.</string>
     <string name="editor_overwrite">sobrescrever</string>
     <string name="editor_reload">recarregar</string>
+    <string name="files_exists">%1$s já existe</string>
+    <string name="files_invalid_name">nome inválido</string>
+    <string name="files_into_itself">não é possível colocar uma pasta dentro dela mesma</string>
+    <string name="files_phone_folder_itself">a pasta do telefone em si é adicionada e removida nas configurações (permissões)</string>
+    <string name="files_phone_folder_needed">adicione pastas do telefone nas configurações (permissões); os arquivos ficam dentro delas</string>
+    <string name="files_cant_create">não é possível criar %1$s</string>
+    <string name="files_cant_delete">não é possível excluir %1$s</string>
+    <string name="files_outside_linux">o link leva para fora do Linux</string>
+    <string name="files_gone">%1$s não está mais lá</string>
+    <string name="files_not_copyable">%1$s não é um arquivo nem uma pasta</string>
 </resources>

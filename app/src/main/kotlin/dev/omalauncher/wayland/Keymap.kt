@@ -1,6 +1,8 @@
 package dev.omalauncher.wayland
 
+import android.util.Log
 import java.io.File
+import java.io.IOException
 
 /** Spare keys bound to characters US keys can't type, the way wtype does it. */
 class Keymap(
@@ -36,17 +38,20 @@ class Keymap(
         rest = base.substring(symbolsEnd)
     }
 
-    fun slotFor(codePoint: Int): Pair<Int, Boolean> {
+    fun slotFor(codePoint: Int): Pair<Int, Boolean>? {
         bound[codePoint]?.let { return FIRST_SLOT + it to false }
-        val slot =
-            if (bound.size < SLOTS) {
-                bound.size
-            } else {
-                val oldest = bound.keys.first()
-                bound.remove(oldest)!!
-            }
+        val evicted = if (bound.size < SLOTS) null else bound.entries.first().toPair()
+        evicted?.let { bound.remove(it.first) }
+        val slot = evicted?.second ?: bound.size
         bound[codePoint] = slot
-        file = write(render())
+        try {
+            file = write(render())
+        } catch (e: IOException) {
+            Log.w("wl.input", "cannot write the keymap", e)
+            bound.remove(codePoint)
+            evicted?.let { (oldest, was) -> bound[oldest] = was }
+            return null
+        }
         return FIRST_SLOT + slot to true
     }
 
@@ -60,9 +65,10 @@ class Keymap(
         }
 
     private fun write(text: String): File {
-        val f = File(dir, "keymap-${generation++}.xkb")
+        val f = File(dir, "keymap-$generation.xkb")
         f.writeBytes(text.toByteArray() + 0)
-        File(dir, "keymap-${generation - 2}.xkb").delete()
+        File(dir, "keymap-${generation - 1}.xkb").delete()
+        generation++
         return f
     }
 

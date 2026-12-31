@@ -31,7 +31,7 @@
     <string name="agents_still_running">%1$s még fut: zárd be, majd távolítsd el újra</string>
     <string name="agents_install">telepítés</string>
     <string name="activity_settings">Beállítások</string>
-    <string name="permissions_folders_title">a telefon mappái</string>
+    <string name="permissions_folders_title">telefonos mappák</string>
     <string name="permissions_folders_about">fotókat, letöltéseket és dokumentumokat tartalmazó mappák a linux számára: a Fájlokban, az ügynököknek és szkripteknek pedig az omalauncher paranccsal</string>
     <string name="permissions_folders_sdcard">amit a linux a %1$s/Download vagy a %1$s/Documents mappába ment, azt más alkalmazások is látják</string>
     <string name="permissions_folders_add">mappa hozzáadása</string>
@@ -47,7 +47,9 @@
     <string name="permissions_title">engedélyek</string>
     <string name="permissions_on">be · %1$s</string>
     <string name="permissions_off">ki · %1$s</string>
-    <string name="permissions_location">hely</string>
+    <string name="permissions_location">helyadatok</string>
     <string name="permissions_calendar">naptár</string>
     <string name="permissions_notifications">értesítések</string>
+    <string name="permissions_all_files">minden fájl</string>
+    <string name="permissions_all_files_uses">a telefonod minden fájlja, a linuxnak itt: %1$s · ügynökök, widgetek és a Fájlok</string>
 </resources>

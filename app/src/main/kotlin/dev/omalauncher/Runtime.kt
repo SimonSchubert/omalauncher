@@ -7,6 +7,7 @@ import android.content.ComponentCallbacks
 import android.content.Context
 import android.content.res.Configuration
 import android.content.Intent
+import android.net.Uri
 import android.util.Log
 import android.view.KeyEvent
 import androidx.compose.runtime.getValue
@@ -73,6 +74,8 @@ import dev.omalauncher.ui.ShortcutLooks
 import dev.omalauncher.upgrade.Provisioner
 import dev.omalauncher.wayland.AndroidClipboard
 import dev.omalauncher.linux.GuestImages
+import dev.omalauncher.linux.GuestServices
+import dev.omalauncher.linux.LinuxSession
 import dev.omalauncher.wayland.OutputInfo
 import dev.omalauncher.wayland.WaylandServer
 import dev.omalauncher.wayland.XdgToplevel
@@ -82,6 +85,7 @@ import dev.omalauncher.widgets.WidgetEngine
 import dev.omalauncher.widgets.WidgetSpec
 import dev.omalauncher.widgets.app
 import dev.omalauncher.widgets.lang.Program
+import dev.omalauncher.widgets.market.StoreLink
 import dev.omalauncher.widgets.runtime.Dictation
 import dev.omalauncher.widgets.runtime.PhoneLocation
 import dev.omalauncher.widgets.runtime.StepCounter
@@ -89,7 +93,6 @@ import dev.omalauncher.widgets.runtime.PhoneCalendar
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.drop
@@ -99,6 +102,7 @@ import kotlinx.coroutines.withContext
 import java.io.File
 import java.util.concurrent.ConcurrentHashMap
 import kotlin.concurrent.thread
+import dev.omalauncher.apps.appOf
 import dev.omalauncher.apps.AndroidAppCatalog
 import dev.omalauncher.apps.AppUsage
 import dev.omalauncher.linux.LinuxAppCatalog
@@ -118,11 +122,11 @@ class Runtime(
     val style = StyleStore(context)
     val terminalFont = TerminalFont(proot, style)
     val launcherFont = LauncherFont(proot, style, context.resources).also { it.restore() }
-    val gestures = Gestures(context, style)
+    val gestures = Gestures(context, style) { appOf(this, it)?.spoken }
     val linuxApps = LinuxAppCatalog(context, proot)
     val androidApps = AndroidAppCatalog(context)
     val usage = AppUsage(context)
-    val themes = ThemeStore(context, proot, style, isLinux = { linux }, onConfigChanged = ::syncGuest)
+    val themes = ThemeStore(context, proot, style, isLinux = { linux.running }, onConfigChanged = ::syncGuest)
     private val audio = AudioBridge(proot)
     private val sessionBus = SessionBus(proot)
     private val openBridge =
@@ -224,7 +228,6 @@ class Runtime(
 
     val terminalWindows = TerminalWindows(proot, scope, FontFilesCache { File(context.cacheDir, "terminal-fonts") })
     private var started = false
-    private var prepared = false
 
     private val prefs = LauncherData.prefs(context)
 
@@ -232,19 +235,16 @@ class Runtime(
     var launcherReady by mutableStateOf(prefs.getBoolean(SETUP_DONE, false) || bootstrap.wanted)
         private set
 
-    private var linux by mutableStateOf(false)
-
-    val linuxRunning get() = linux
-
-    private var linuxJob: Job? = null
-
-    var linuxStopped by mutableStateOf(prefs.getBoolean(LINUX_STOPPED, false))
-        private set
-
-    private fun saveStopped(stopped: Boolean) {
-        linuxStopped = stopped
-        prefs.edit { putBoolean(LINUX_STOPPED, stopped) }
-    }
+    val linux: LinuxSession =
+        LinuxSession(
+            bootstrap,
+            proot,
+            LinuxServices(),
+            scope,
+            wasStopped = prefs.getBoolean(LINUX_STOPPED, false),
+            saveStopped = { stopped -> prefs.edit { putBoolean(LINUX_STOPPED, stopped) } },
+            keepAlive = ::setService,
+        )
 
     private suspend fun reportWallpaperProblems() {
         var known = emptyList<String>()
@@ -262,7 +262,6 @@ class Runtime(
     }
 
     init {
-        proot.stopped = linuxStopped
         // Saved, so removing Linux later doesn't bring the first-run screen back.
         if (launcherReady) prefs.edit { putBoolean(SETUP_DONE, true) }
         // Android's share sheet lists Linux only while it's installed; ShareInActivity's alias starts off
@@ -336,7 +335,7 @@ class Runtime(
     fun start() {
         if (started) return
         started = true
-        if (ScreenAgent.declared(context) && !ScreenAgent.enabled(context)) screenApps.forget()
+        if (ScreenAgent.declared(context)) screenApps.forgetUnless(ScreenAgent.enabled(context))
         scope.launch {
             withContext(Dispatchers.IO) {
                 launcherFiles.sync()
@@ -347,17 +346,7 @@ class Runtime(
             themes.load()
             style.start()
             if (launcherReady) scope.launch { themes.ensureReleaseRetrying() }
-            when {
-                !bootstrap.wanted -> bootstrap.run()
-                linuxStopped && bootstrap.installedWhileStopped() -> Unit
-                else -> {
-                    if (linuxStopped) {
-                        saveStopped(false)
-                        proot.stopped = false
-                    }
-                    runLinux { bootstrap.run() }
-                }
-            }
+            linux.resume()
         }
     }
 
@@ -367,110 +356,25 @@ class Runtime(
         scope.launch { themes.ensureReleaseRetrying() }
     }
 
-    fun installLinux(agents: List<Agent>) = runLinux { bootstrap.install(agents) }
-
-    fun retryLinux() = if (linuxStopped) startLinux() else runLinux { bootstrap.run() }
-
-    fun cancelLinux() {
-        val install = linuxJob
-        if (!bootstrap.cancel()) return
-        linuxJob =
-            scope.launch {
-                install?.cancel()
-                withContext(Dispatchers.IO) { proot.killAll() }
-                install?.join()
-                bootstrap.remove()
-                setService(false)
-            }
-    }
-
-    private fun runLinux(work: suspend () -> Unit) {
-        if (linuxJob?.isActive == true) return
-        linuxJob = scope.launch { withService(work) }
-    }
-
-    private suspend fun withService(work: suspend () -> Unit) {
-        setService(true)
-        withContext(Dispatchers.IO) {
-            if (!prepared) {
-                proot.prepare()
-                prepared = true
-            }
-        }
-        work()
-        if (bootstrap.isInstalled) onLinuxReady() else setService(false)
-    }
-
-    fun stopLinux() {
-        if (linuxStopped || !bootstrap.isInstalled) return
-        saveStopped(true)
-        val before = linuxJob
-        linuxJob =
-            scope.launch {
-                before?.join()
-                linux = false
-                widgets.linuxChanged(false)
-                audio.stop()
-                sessionBus.stop()
-                computerLink.linuxChanged(false)
-                deviceSync.linuxChanged(false)
-                withContext(Dispatchers.IO) { proot.stop() }
-                setService(false)
-            }
-    }
-
-    fun startLinux() {
-        if (!linuxStopped) return
-        saveStopped(false)
-        val before = linuxJob
-        linuxJob =
-            scope.launch {
-                before?.join()
-                proot.stopped = false
-                withService { bootstrap.run() }
-            }
-    }
-
-    fun removeLinux() {
-        if (!bootstrap.isInstalled || linuxJob?.isActive == true) return
-        linuxJob =
-            scope.launch {
-                linux = false
-                launcherFont.forget()
-                widgets.linuxChanged(false)
-                audio.stop()
-                sessionBus.stop()
-                computerLink.linuxChanged(false)
-                deviceSync.linuxChanged(false)
-                withContext(Dispatchers.IO) { proot.killAll() }
-                bootstrap.remove()
-                withContext(Dispatchers.IO) {
-                    updates.forget()
-                    agents.load()
-                }
-                gpu.turnOff()
-                linuxApps.clear()
-                setService(false)
-                saveStopped(false)
-                proot.stopped = false
-            }
-    }
-
     private fun setService(on: Boolean) {
         // Android 12+ refuses a foreground service started from the background; the work then goes on without it.
         runCatching { LinuxService.set(context, on) }.onFailure { Log.w(TAG, "cannot start the service", it) }
     }
 
     private fun syncGuest() {
-        if (linux) provisioner.sync()
+        if (linux.running) provisioner.sync()
     }
 
-    private var servicesStarted = false
+    private inner class LinuxServices : GuestServices {
+        private var started = false
 
-    private suspend fun onLinuxReady() {
-        if (linux) return
-        if (!servicesStarted) {
-            servicesStarted = true
+        override suspend fun beforeRunning() {
+            if (started) {
+                terminalFont.write()
+                withContext(Dispatchers.IO) { dns.start() }
+                return
+            }
+            started = true
             updateOutput()
             val clipboard = AndroidClipboard(context, guestImages, server::clipboardChanged)
             synchronized(server) { server.selection.system = clipboard }
@@ -489,39 +393,57 @@ class Runtime(
                 phoneBridge.start()
                 dns.start()
             }
-        } else {
-            terminalFont.write()
         }
-        linux = true
-        scope.launch { launcherFont.apply() }
-        scope.launch { refreshApps() }
-        themes.renderGuest()
-        withContext(Dispatchers.IO) {
-            provisioner.sync()
-            audio.start()
-            sessionBus.start()
-            synchronized(server) { server.input.setKeymap(proot.keymap.path) }
-            agents.load()
+
+        override suspend fun running() {
+            scope.launch { launcherFont.apply() }
+            scope.launch { refreshApps() }
+            themes.renderGuest()
+            withContext(Dispatchers.IO) {
+                provisioner.sync()
+                audio.start()
+                sessionBus.start()
+                synchronized(server) { server.input.setKeymap(proot.keymap.path) }
+                agents.load()
+            }
+            widgets.linuxChanged(true)
+            computerLink.linuxChanged(true)
+            deviceSync.linuxChanged(true)
+            refreshApps()
+            withContext(Dispatchers.IO) { updates.load() }
+            scope.launch {
+                bootstrap.runBacklog()
+                updates.check()
+            }
+            scope.launch { gpu.recheck() }
         }
-        widgets.linuxChanged(true)
-        computerLink.linuxChanged(true)
-        deviceSync.linuxChanged(true)
-        refreshApps()
-        withContext(Dispatchers.IO) { updates.load() }
-        scope.launch {
-            bootstrap.runBacklog()
-            updates.check()
+
+        override fun notRunning(removing: Boolean) {
+            if (removing) launcherFont.forget()
+            widgets.linuxChanged(false)
+            audio.stop()
+            sessionBus.stop()
+            computerLink.linuxChanged(false)
+            deviceSync.linuxChanged(false)
         }
-        scope.launch { gpu.recheck() }
+
+        override suspend fun removed() {
+            withContext(Dispatchers.IO) {
+                updates.forget()
+                agents.load()
+            }
+            gpu.turnOff()
+            linuxApps.clear()
+        }
     }
 
     fun setGpu(on: Boolean) {
-        if (!linux) return
+        if (!linux.running) return
         if (on) scope.launch { gpu.turnOn() } else gpu.turnOff()
     }
 
     fun checkUpdates() {
-        if (linux) scope.launch { updates.check(force = true) }
+        if (linux.running) scope.launch { updates.check(force = true) }
         launcherUpdates.check(force = true)
     }
 
@@ -555,14 +477,14 @@ class Runtime(
             .coerceIn(1, 4)
 
     fun retryUpdates() {
-        if (linux) scope.launch { bootstrap.runBacklog() }
+        if (linux.running) scope.launch { bootstrap.runBacklog() }
     }
 
     private var screens = 0
 
     fun screenStarted() {
         if (screens++ == 0) proot.procShim.setActive(true)
-        if (linux) scope.launch { updates.check() }
+        if (linux.running) scope.launch { updates.check() }
     }
 
     fun screenStopped() {
@@ -585,7 +507,7 @@ class Runtime(
     }
 
     suspend fun refreshApps() {
-        if (linux) linuxApps.refresh()
+        if (linux.running) linuxApps.refresh()
     }
 
     fun uninstall(
@@ -627,14 +549,17 @@ class Runtime(
         name: String,
         agent: Agent? = null,
         builtIn: Boolean = builtInTerminal,
+        staysOpen: Boolean = command == null,
     ) {
-        if (!linux) {
+        if (!linux.running) {
             openSettings(SettingsPage.Linux)
             return
         }
         if (builtIn) {
             val runs = agent ?: AGENTS.firstOrNull { it.name == name }
-            val window = terminalWindows.add(command, name, runs, terminalFont.sizeOf(command))
+            val shown = windowTasks().mapNotNull { (uri, _) -> uri.takeIf { it.host == TerminalWindows.HOST }?.lastPathSegment }.toSet()
+            val running = if (staysOpen) terminalWindows.withoutCard(command, name, shown) else null
+            val window = running ?: terminalWindows.add(command, name, runs, terminalFont.sizeOf(command))
             openWindowTask(name, runs, "omarchy://${TerminalWindows.HOST}/${window.id}")
             return
         }
@@ -651,11 +576,12 @@ class Runtime(
     val linuxWindowShown = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
 
     fun opensBuiltInTerminal(app: LinuxApp) =
-        linux && if (app.exec == OMATERMINAL_COMMAND) TerminalLibrary.available else builtInTerminal && (app.terminal || app.exec == TERMINAL_COMMAND)
+        linux.running && if (app.exec == OMATERMINAL_COMMAND) TerminalLibrary.available else builtInTerminal && (app.terminal || app.exec == TERMINAL_COMMAND)
 
     private fun openOmaterminal() = terminal(null, OMATERMINAL_COMMAND, builtIn = TerminalLibrary.available)
 
     fun open(shortcut: Shortcut) {
+        looks.usageKeyOf(shortcut)?.let(usage::record)
         shortcut.linux?.let { pinned -> launch(linuxApps.apps.firstOrNull { it.id == pinned.id } ?: pinned) }
         shortcut.component?.let { c -> androidApps.pinned(c, shortcut.profile)?.let(androidApps::open) ?: androidApps.open(c, shortcut.profile) }
         shortcut.androidShortcut?.let { androidApps.open(it, shortcut.profile) }
@@ -668,22 +594,28 @@ class Runtime(
         if (app.exec == EDIT_COMMAND) return edit()
         if (app.exec == VOICE_COMMAND) return openVoice()
         if (app.exec == OMATERMINAL_COMMAND) return openOmaterminal()
-        if (app.terminal) return terminal(app.exec, app.name)
+        if (app.terminal) return terminal(app.exec, app.name, staysOpen = true)
         if (app.exec == TERMINAL_COMMAND && builtInTerminal) return terminal(null, app.name)
         // Single-instance apps exit on a second launch, showing nothing. Quickshell apps (App Finder) all share the
         // app_id org.quickshell; their window title is their name.
         wm.appWindows
             .firstOrNull { (it.appId.isNotEmpty() && app.matches(it.appId)) || it.title.equals(app.name, ignoreCase = true) }
-            ?.let { if (bringToFront(it)) return }
+            ?.let { if (showAgain(it)) return }
         launchApp(app.exec)
     }
 
-    private fun bringToFront(window: XdgToplevel): Boolean {
+    private fun windowTasks(): List<Pair<Uri, ActivityManager.AppTask>> =
+        context.getSystemService(ActivityManager::class.java).appTasks.mapNotNull { task ->
+            runCatching { task.taskInfo?.baseIntent?.data }.getOrNull()?.let { it to task }
+        }
+
+    private fun showAgain(window: XdgToplevel): Boolean {
         val handle = wm.handleOf(window) ?: return false
-        val task =
-            context.getSystemService(ActivityManager::class.java).appTasks.firstOrNull {
-                runCatching { it.taskInfo?.baseIntent?.data?.lastPathSegment }.getOrNull() == handle
-            } ?: return false
+        val task = windowTasks().firstOrNull { (uri, _) -> uri.host != TerminalWindows.HOST && uri.lastPathSegment == handle }?.second
+        if (task == null) {
+            wm.openAppWindow(handle)
+            return true
+        }
         return runCatching { task.moveToFront() }.isSuccess
     }
 
@@ -710,6 +642,10 @@ class Runtime(
         InstantActivity.startInstantly(context, SettingsActivity.intent(context, page, homePage))
     }
 
+    fun openStoreLink(link: StoreLink) {
+        InstantActivity.startInstantly(context, SettingsActivity.intent(context, SettingsPage.Store, widgets.activePage, link))
+    }
+
     fun openAppStore() = openSettings(SettingsPage.AppStore, widgets.activePage)
 
     fun openOwlApp(name: String) {
@@ -725,7 +661,7 @@ class Runtime(
     fun voiceAside() = AssistActivity.aside() || VoiceActivity.front?.backInstantly() != null
 
     fun startForAssist(): Boolean {
-        if (!bootstrap.wanted || linuxStopped) {
+        if (!bootstrap.wanted || linux.stopped) {
             openSettings(SettingsPage.Linux)
             return false
         }
@@ -769,7 +705,7 @@ class Runtime(
         keepChildren: Boolean,
         onExit: () -> Unit,
     ) {
-        if (!linux) {
+        if (!linux.running) {
             openSettings(SettingsPage.Linux)
             onExit()
             return

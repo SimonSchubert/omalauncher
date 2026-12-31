@@ -182,4 +182,8 @@
     <string name="voice_assistant_off">pick %1$s as the digital assistant app. then hold the power button or swipe in from a bottom corner to talk over any app</string>
     <!-- Under voice_assistant_off and voice_assistant_on, in the build that can read texts. -->
     <string name="voice_assistant_texts">android also gives its assistant your texts and call log. widgets still can\'t use them until you allow it</string>
+    <!-- Shown on the Voice screen when the phone has no text-to-speech engine. -->
+    <string name="voice_no_tts">no text-to-speech on this phone: replies aren\'t read aloud</string>
+    <!-- Shown on the Voice screen when reading a reply aloud failed. -->
+    <string name="voice_cant_read_aloud">text-to-speech couldn\'t read the reply; is a voice for its language installed?</string>
 </resources>

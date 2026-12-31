@@ -1,22 +1,32 @@
 package dev.omalauncher.ui.store
 
 import androidx.annotation.StringRes
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.unit.dp
 import dev.omalauncher.R
+import dev.omalauncher.system.shareText
 import dev.omalauncher.theme.Palette
+import dev.omalauncher.ui.Icons
 import dev.omalauncher.ui.Mono
 import dev.omalauncher.ui.TextSize
 import dev.omalauncher.ui.frame
 import dev.omalauncher.widgets.StoreMessage
 import dev.omalauncher.widgets.lang.OwlKind
+import dev.omalauncher.widgets.market.StoreLink
 
 @StringRes
 internal fun kindPlural(kind: OwlKind) =
@@ -44,6 +54,18 @@ internal fun kindName(kind: OwlKind) =
 
 @Composable
 internal fun StoreMessage.resolve() = if (arg == null) stringResource(text) else stringResource(text, arg)
+
+@Composable
+internal fun ShareButton(
+    name: String,
+    link: StoreLink,
+) {
+    val context = LocalContext.current
+    val chooser = stringResource(R.string.store_share_chooser, name)
+    Box(Modifier.clip(CircleShape).clickable { context.shareText(link.url, name, chooser) }.padding(6.dp)) {
+        Image(Icons.Share, stringResource(R.string.store_share_link), Modifier.size(20.dp), colorFilter = ColorFilter.tint(Palette.muted))
+    }
+}
 
 @Composable
 internal fun Caption(text: String) = BasicText(text, style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small))

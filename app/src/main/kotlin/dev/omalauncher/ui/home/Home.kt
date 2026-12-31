@@ -17,6 +17,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withTimeoutOrNull
 import dev.omalauncher.ScreenAgent
+import dev.omalauncher.system.SystemShade
 import dev.omalauncher.widgets.FACE_PAGE
 import dev.omalauncher.widgets.isFacePage
 import dev.omalauncher.widgets.lang.OwlKind
@@ -191,6 +192,7 @@ fun HomeScreen(
                 "drawer" -> state.open()
                 "settings" -> state.show()
                 "lock" -> if (runtime.gestures.canLock && !ScreenAgent.lock()) state.show(SettingsPage.Permissions)
+                "notifications", "quick-settings" -> SystemShade.of(action)?.open(runtime.gestures.context)
                 else ->
                     action.removePrefix("page:").takeIf { it != action }?.toIntOrNull()?.let {
                         state.close()
@@ -293,8 +295,12 @@ fun HomeScreen(
         onDispose { state.onHomeAgain = {} }
     }
     LaunchedEffect(state.requestedPage) {
-        state.requestedPage?.let { slotOf(it).takeIf { i -> i >= 0 }?.let { i -> pager.animateScrollToPage(i) } }
-        state.requestedPage = null
+        val page = state.requestedPage ?: return@LaunchedEffect
+        try {
+            slotOf(page).takeIf { it >= 0 }?.let { pager.animateScrollToPage(it) }
+        } finally {
+            if (state.requestedPage == page) state.requestedPage = null
+        }
     }
 
     fun remove(item: HomeItem) {
@@ -402,7 +408,7 @@ fun HomeScreen(
             }
         val recognizer = rememberRecognizer()
         val doubleTapChoice = runtime.gestures.doubleTap
-        val doubleTap = remember(runtime, state, doubleTapChoice) { runtime.doubleTapAction(state) { state.show(SettingsPage.Gestures) } }
+        val doubleTap = remember(runtime, state, doubleTapChoice) { runtime.gestureAction(doubleTapChoice, state) }
         LeftToRight {
         HomeGrid(
             pager = pager,
@@ -749,7 +755,7 @@ fun linuxPhase(runtime: Runtime): LinuxPhase {
     val bootstrap = runtime.bootstrap
     val phases = remember(bootstrap) { bootstrap.state.phases() }
     val initial = remember(bootstrap) { linuxPhase(bootstrap.state.value) }
-    return phases.collectAsState(initial).value.stopped(runtime.linuxStopped)
+    return phases.collectAsState(initial).value.stopped(runtime.linux.stopped)
 }
 
 internal fun LinuxPhase.stopped(stopped: Boolean) = if (stopped && this == LinuxPhase.Installed) LinuxPhase.Stopped else this

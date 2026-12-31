@@ -105,8 +105,10 @@ class ExamplesTest {
     private val readme = File("src/main/assets/widgets/README.md")
     private val docs = File("src/main/assets/widgets/docs").listFiles { f -> f.extension == "md" }.orEmpty().sortedBy { it.name }
 
-    @Test fun readmeNamesTheCurrentLevel() {
-        assertTrue(readme.readText().contains("This launcher has ${dev.omalauncher.widgets.lang.Compiler.LEVEL}."))
+    @Test fun docsNameTheCurrentLevel() {
+        val named = (listOf(readme) + docs).flatMap { f -> Regex("""[Tt]his launcher has (\d+)""").findAll(f.readText()).map { f.name to it.groupValues[1].toInt() } }
+        assertTrue(readme.name in named.map { it.first })
+        assertEquals(emptyList<Pair<String, Int>>(), named.filter { it.second != dev.omalauncher.widgets.lang.Compiler.LEVEL })
     }
 
     @Test fun readmeSamplesCompile() {

@@ -11,10 +11,10 @@
     <string name="voice_allow_all">alles erlauben</string>
     <string name="voice_new">neu</string>
     <string name="voice_resume">fortsetzen</string>
-    <string name="voice_no_speech">Sprechen braucht eine Spracherkennung, und dieses Smartphone hat keine. Installier eine, etwa Googles „Spracherkennung und -synthese“, und wähl sie in Androids Spracheingabe-Einstellungen aus. Oder schreib stattdessen.</string>
+    <string name="voice_no_speech">Zum Sprechen braucht es eine Spracherkennung, und dieses Smartphone hat keine. Installier eine, etwa Googles „Spracherkennung und -synthese“, und wähl sie in Androids Spracheingabe-Einstellungen aus. Oder schreib stattdessen.</string>
     <string name="voice_input_settings">spracheingabe</string>
     <string name="voice_type">schreiben</string>
-    <string name="voice_no_agent">Sprechen redet mit einem Coding-Agenten in Linux. Installier einen, um loszulegen.</string>
+    <string name="voice_no_agent">Hier sprichst du mit einem Coding-Agenten in Linux. Installier einen, um loszulegen.</string>
     <string name="voice_agents">agenten</string>
     <string name="voice_log_in">anmelden</string>
     <string name="voice_thinking">denkt nach</string>
@@ -122,18 +122,20 @@
     <string name="voice_attach_failed">das bild ließ sich nicht anhängen</string>
     <string name="voice_detach">entfernen</string>
     <string name="screen_ask_title">einen agenten %1$s benutzen lassen?</string>
-    <string name="screen_ask_detail">er will dort tippen und schreiben. erlauben gilt 10 minuten, immer bis du es in den einstellungen ausschaltest</string>
+    <string name="screen_ask_detail">er will dort tippen und schreiben. „erlauben“ gilt 10 minuten, „immer“, bis du es in den einstellungen ausschaltest</string>
     <string name="screen_ask_no">nein</string>
     <string name="screen_ask_allow">erlauben</string>
     <string name="screen_ask_always">immer</string>
-    <string name="voice_home_bubble">blase auf dem startbildschirm</string>
+    <string name="voice_home_bubble">sprechblase auf dem startbildschirm</string>
     <string name="voice_screen">bildschirm</string>
     <string name="voice_screen_on">der agent kann den bildschirm sehen und nutzen</string>
     <string name="voice_screen_off">der agent sieht den bildschirm nicht</string>
     <string name="voice_screen_why">android lässt einen agenten den bildschirm nur über eine bedienungshilfe sehen. schalte die von omalauncher in der liste ein, die sich öffnet: dann liest der agent den bildschirm und tippt und schreibt nur in apps, die du erlaubst. dieselbe bedienungshilfe sperrt den bildschirm beim doppeltippen</string>
     <string name="voice_message_waits">deine nachricht geht an %1$s, sobald das hier fertig ist</string>
     <string name="voice_assistant">assistent des smartphones</string>
-    <string name="voice_assistant_on">halte die ein/aus-taste gedrückt oder wische aus einer unteren ecke, um über jeder app zu sprechen</string>
-    <string name="voice_assistant_off">wähle %1$s als app für den digitalen assistenten. halte dann die ein/aus-taste gedrückt oder wische aus einer unteren ecke, um über jeder app zu sprechen</string>
+    <string name="voice_assistant_on">halt die ein/aus-taste gedrückt oder wisch aus einer unteren ecke, um aus jeder app heraus zu sprechen</string>
+    <string name="voice_assistant_off">wähl %1$s als app für den digitalen assistenten. halt dann die ein/aus-taste gedrückt oder wisch aus einer unteren ecke, um aus jeder app heraus zu sprechen</string>
     <string name="voice_assistant_texts">android gibt dem assistenten auch zugriff auf deine sms und anrufliste. widgets können sie trotzdem erst nutzen, wenn du es erlaubst</string>
+    <string name="voice_no_tts">keine sprachausgabe auf diesem smartphone: antworten werden nicht vorgelesen</string>
+    <string name="voice_cant_read_aloud">die antwort konnte nicht vorgelesen werden; ist eine stimme für ihre sprache installiert?</string>
 </resources>

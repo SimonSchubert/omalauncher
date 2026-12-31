@@ -1004,7 +1004,7 @@ internal fun ShaderNode(
     modifier: Modifier,
 ) {
     val inst = p.inst
-    val code = p.observe("code")?.toString().orEmpty()
+    val code = p.observe("code") { it.toString() }.orEmpty()
     val view = LocalView.current
     val guard = (LocalContext.current.applicationContext as App).runtime.shaderGuard
     val shader =

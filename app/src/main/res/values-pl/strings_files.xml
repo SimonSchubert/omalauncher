@@ -115,7 +115,17 @@
     <string name="prompt_manage_agents">"  zarządzaj agentami…"</string>
 
     <string name="editor_changed">zmieniono plik %1$s</string>
-    <string name="editor_changed_message">Inny program zmienił ten plik po jego otwarciu. Nadpisanie usunie tamte zmiany, a ponowne wczytanie – twoje.</string>
+    <string name="editor_changed_message">Po otwarciu tego pliku w edytorze zmienił go inny program. Nadpisanie usunie tamte zmiany, a ponowne wczytanie – twoje.</string>
     <string name="editor_overwrite">nadpisz</string>
     <string name="editor_reload">wczytaj ponownie</string>
+    <string name="files_exists">%1$s już istnieje</string>
+    <string name="files_invalid_name">nieprawidłowa nazwa</string>
+    <string name="files_into_itself">nie można umieścić folderu w nim samym</string>
+    <string name="files_phone_folder_itself">sam folder telefonu dodaje się i usuwa w ustawieniach (uprawnienia)</string>
+    <string name="files_phone_folder_needed">dodaj foldery telefonu w ustawieniach (uprawnienia); pliki trafiają do nich</string>
+    <string name="files_cant_create">nie można utworzyć %1$s</string>
+    <string name="files_cant_delete">nie można usunąć %1$s</string>
+    <string name="files_outside_linux">prowadzi poza Linuksa</string>
+    <string name="files_gone">%1$s już nie istnieje</string>
+    <string name="files_not_copyable">%1$s to nie plik ani folder</string>
 </resources>

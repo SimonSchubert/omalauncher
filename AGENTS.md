@@ -77,7 +77,7 @@ These are what CI runs (`.github/workflows/ci.yml`), apart from
   the app for JVM 11, so an inline owl function fails the app build
   (`INLINE_FROM_HIGHER_PLATFORM`). Write a plain method instead.
 - **UI text goes in `res/values/strings_<area>.xml`**, with a translation in
-  every `values-*` folder (ar, cs, da, de, el, es, fa, fi, fr, hu, in, it, ja, ko, nb, nl, pl, pt, ro, ru, sk, sv, th, tr, uk, vi, zh, and b+zh+Hant for Traditional Chinese). `HardcodedTextTest` fails on
+  every `values-*` folder (ar, bg, ca, cs, da, de, el, es, fa, fi, fr, hr, hu, in, it, ja, ko, nb, nl, pl, pt, ro, ru, sk, sl, sv, th, tr, uk, vi, zh, and b+zh+Hant for Traditional Chinese). `HardcodedTextTest` fails on
   literal text in UI calls. Read [docs/translations.md](docs/translations.md)
   before writing translations: it says how each language addresses the user and
   where its terms are. `TranslationsTest` checks what a test can.
@@ -123,6 +123,8 @@ is an issue or PR. No body is needed. Stage files by name, not with
 
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): the compositor, rendering,
   GPU, updates, and where to change what
+- [docs/wayland-in-kotlin.md](docs/wayland-in-kotlin.md): the compositor in
+  depth
 - [docs/translations.md](docs/translations.md): tone, address and terms of
   each language's UI text
 - [docs/RELEASING.md](docs/RELEASING.md): Play releases (the maintainer's job)

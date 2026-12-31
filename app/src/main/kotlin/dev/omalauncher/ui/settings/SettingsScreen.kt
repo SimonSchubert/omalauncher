@@ -77,6 +77,7 @@ import dev.omalauncher.ui.home.AnnouncementDialog
 import dev.omalauncher.ui.home.gestureLabel
 import dev.omalauncher.ui.passesKeys
 import dev.omalauncher.ui.rememberAskPermission
+import dev.omalauncher.ui.store.resolve
 
 @Composable
 fun SettingsScreen(
@@ -96,7 +97,7 @@ fun SettingsScreen(
 ) {
     val context = LocalContext.current
     val linux by runtime.bootstrap.state.collectAsState()
-    val installed = linux == LinuxState.Installed && !runtime.linuxStopped
+    val installed = linux == LinuxState.Installed && !runtime.linux.stopped
     val missingApps by produceState(0, installed, runtime.pacman.revision.intValue, runtime.widgets.missing.toMap()) { value = if (installed) runtime.missingApps.count() else 0 }
     var localNetworkMissing by remember { mutableStateOf(LocalNetwork.missing(context)) }
     // Once Android won't show its dialog any more, the switch is in the app's own settings.
@@ -109,18 +110,19 @@ fun SettingsScreen(
         localNetworkMissing = LocalNetwork.missing(context)
         onPauseOrDispose {}
     }
+    val openHomeSettings = { runCatching { context.startActivity(Intent(Settings.ACTION_HOME_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } }
     val askHome =
         rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) {
             notHome = homeRoleMissing()
             // Android stops asking after earlier refusals: the choice is then in its home app settings.
-            if (notHome) context.startActivity(Intent(Settings.ACTION_HOME_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            if (notHome) openHomeSettings()
         }
     LaunchedEffect(Unit) { runtime.announcements.check() }
     AnnouncementDialog(runtime)
     OverlayPanel(stringResource(R.string.settings_title), onDismiss, contentWidth = ReadingWidth, scrollsUnderBars = true) {
         val linuxStatus =
             when (val l = linux) {
-                LinuxState.Installed -> stringResource(if (runtime.linuxStopped) R.string.settings_linux_stopped else R.string.settings_linux_installed)
+                LinuxState.Installed -> stringResource(if (runtime.linux.stopped) R.string.settings_linux_stopped else R.string.settings_linux_installed)
                 is LinuxState.Installing ->
                     l.progress?.let { stringResource(R.string.settings_linux_installing_percent, (it * 100).toInt(), stringResource(l.stage.label)) }
                         ?: stringResource(R.string.settings_linux_installing, stringResource(l.stage.label))
@@ -154,7 +156,7 @@ fun SettingsScreen(
                 SettingsRow(R.string.link_computers_title, linkedComputersStatus(runtime), onComputers),
                 if (notHome) {
                     SettingsRow(R.string.settings_home_app, stringResource(R.string.settings_home_app_subtitle)) {
-                        askHome.launch(roles.createRequestRoleIntent(RoleManager.ROLE_HOME))
+                        runCatching { askHome.launch(roles.createRequestRoleIntent(RoleManager.ROLE_HOME)) }.onFailure { openHomeSettings() }
                     }
                 } else {
                     null
@@ -169,7 +171,7 @@ fun SettingsScreen(
                 SettingsRow(R.string.settings_permissions, stringResource(R.string.settings_permissions_subtitle), onPermissions),
                 SettingsRow(R.string.backup_title, stringResource(R.string.backup_subtitle), onBackup),
                 SettingsRow(R.string.settings_android, stringResource(R.string.settings_android_subtitle)) {
-                    context.startActivity(Intent(Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                    runCatching { context.startActivity(Intent(Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
                 },
                 SettingsRow(R.string.settings_licenses, stringResource(R.string.settings_licenses_subtitle), onLicenses),
             )
@@ -341,7 +343,7 @@ private fun WidgetUpdatesRows(
         val names = held.joinToString { it.line }
         BasicText(stringResource(R.string.settings_updates_held, names), style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small))
     }
-    engine.updateError?.let { BasicText(it, style = Mono.copy(color = Palette.red, fontSize = TextSize.Small), maxLines = 3) }
+    engine.updateError?.let { (name, message) -> BasicText("$name: ${message.resolve()}", style = Mono.copy(color = Palette.red, fontSize = TextSize.Small), maxLines = 3) }
 }
 
 @Composable

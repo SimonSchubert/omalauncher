@@ -89,4 +89,14 @@
     <string name="editor_changed_message">Otro programa cambió este archivo después de que lo abrieras. Si lo sobrescribes, se pierden esos cambios; si lo recargas, se pierden los tuyos.</string>
     <string name="editor_overwrite">sobrescribir</string>
     <string name="editor_reload">recargar</string>
+    <string name="files_exists">%1$s ya existe</string>
+    <string name="files_invalid_name">nombre no válido</string>
+    <string name="files_into_itself">no se puede poner una carpeta dentro de sí misma</string>
+    <string name="files_phone_folder_itself">la carpeta del teléfono se agrega y se quita en configuración (permisos)</string>
+    <string name="files_phone_folder_needed">agrega carpetas del teléfono en configuración (permisos); los archivos van dentro de ellas</string>
+    <string name="files_cant_create">no se puede crear %1$s</string>
+    <string name="files_cant_delete">no se puede eliminar %1$s</string>
+    <string name="files_outside_linux">lleva fuera de Linux</string>
+    <string name="files_gone">%1$s ya no está</string>
+    <string name="files_not_copyable">%1$s no es un archivo ni una carpeta</string>
 </resources>

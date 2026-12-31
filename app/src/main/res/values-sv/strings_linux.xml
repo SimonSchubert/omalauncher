@@ -25,7 +25,7 @@
     <string name="linux_log_step_failed">%1$s misslyckades: %2$s; försök igen i inställningarna</string>
     <string name="linux_log_agent_failed">%1$s installerades inte; försök igen i inställningar › kodagenter</string>
     <string name="linux_error_no_space">för lite plats: Linux behöver %1$s ledigt, telefonen har %2$s; frigör plats och försök igen</string>
-    <string name="linux_error_out_of_space">telefonens lagring tog slut; Linux behöver ungefär %1$s ledigt; frigör plats och försök igen</string>
+    <string name="linux_error_out_of_space">telefonens lagringsutrymme tog slut; Linux behöver ungefär %1$s ledigt; frigör plats och försök igen</string>
     <string name="linux_error_http">nedladdningen misslyckades: HTTP %1$d</string>
     <string name="linux_error_cut_short">nedladdningen avbröts; försök igen för att fortsätta den</string>
     <string name="linux_error_move_download">kan inte flytta nedladdningen på plats</string>
@@ -74,7 +74,7 @@
     <string name="linux_welcome_theme_failed">temat laddades inte ned</string>
     <string name="linux_welcome_wallpaper">ladda ned bakgrunden</string>
     <string name="linux_welcome_skip">fortsätt utan bakgrunder</string>
-    <string name="linux_welcome_skip_hint">Temats färger används ändå. Launchern försöker igen senare, eller så laddar du ned dem i inställningar › stil.</string>
+    <string name="linux_welcome_skip_hint">Temats färger används ändå. Launchern försöker igen senare, eller så laddar du ned bakgrunderna i inställningar › stil.</string>
     <string name="linux_agents_label">kodagenter</string>
     <string name="linux_agents_hint">Välj vilka du vill installera med Linux. Du kan lägga till eller ta bort dem senare i inställningarna.</string>
     <string name="linux_theme_label">tema</string>
@@ -215,7 +215,7 @@
     <string name="link_paused">pausat. ingen enhet når den här och den följer ingen förrän du återupptar.</string>
     <string name="link_activity">aktivitet</string>
     <string name="link_activity_none">inget än</string>
-    <string name="linux_app_removes_package">Tar bort paketet %1$s och det som bara det behövde.</string>
+    <string name="linux_app_removes_package">Tar bort paketet %1$s och beroenden som inget annat behöver.</string>
     <string name="linux_app_deletes_file">Raderar %1$s.</string>
     <string name="linux_app_uninstall_failed">kunde inte avinstallera %1$s</string>
     <string name="licenses_use_digital_eye">animerad bakgrund av daniil43ru</string>
@@ -240,4 +240,5 @@
     <string name="settings_hours_ago">för %1$d h sedan</string>
     <string name="settings_days_ago">för %1$d d sedan</string>
     <string name="licenses_use_speech">kör talmodellerna</string>
+    <string name="linux_error_not_verified">kan inte bekräfta att nedladdningen kommer från Arch Linux ARM, så den packades inte upp</string>
 </resources>

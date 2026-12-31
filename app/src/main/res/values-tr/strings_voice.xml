@@ -80,7 +80,7 @@
     <string name="voice_online">çevrimiçi</string>
     <string name="voice_speed">hız</string>
     <string name="voice_tts_settings">metin okuma ayarları</string>
-    <string name="voice_no_voice">Bu telefonda henüz %1$s için ses yok: metin okuma ayarlarından bir tane edin.</string>
+    <string name="voice_no_voice">Bu telefonda henüz %1$s için ses yok: metin okuma ayarlarından bir tane indir.</string>
     <string name="voice_sample">Yanıtlar böyle duyulacak.</string>
     <string name="voice_recognition">konuşma tanıma</string>
     <string name="voice_recognition_phone">telefonunki</string>
@@ -104,7 +104,7 @@
     <string name="voice_supertonic_language">Supertonic %1$s bilmiyor: onun yerine telefonun metin okuyucusu okur.</string>
     <string name="voice_female">kadın %1$d</string>
     <string name="voice_male">erkek %1$d</string>
-    <string name="voice_send_after">duraklamadan sonra gönder</string>
+    <string name="voice_send_after">duraklayınca gönder</string>
     <string name="voice_send_after_off">kapalı</string>
     <string name="voice_seconds">%1$d sn</string>
     <string name="voice_needs_answer">yanıtını bekliyor · %1$s</string>
@@ -122,7 +122,7 @@
     <string name="voice_attach_failed">resim eklenemedi</string>
     <string name="voice_detach">kaldır</string>
     <string name="screen_ask_title">bir ajan %1$s uygulamasını kullanabilsin mi?</string>
-    <string name="screen_ask_detail">orada dokunmak ve yazmak istiyor. izin ver 10 dakika geçerli, her zaman ise ayarlardan kapatana kadar</string>
+    <string name="screen_ask_detail">orada dokunmak ve yazmak istiyor. “izin ver” 10 dakika, “her zaman” ise ayarlardan kapatana kadar geçerli</string>
     <string name="screen_ask_no">hayır</string>
     <string name="screen_ask_allow">izin ver</string>
     <string name="screen_ask_always">her zaman</string>
@@ -131,9 +131,11 @@
     <string name="voice_screen_on">ajan ekranı görebilir ve kullanabilir</string>
     <string name="voice_screen_off">ajan ekranı göremez</string>
     <string name="voice_screen_why">android, bir ajanın ekranı yalnızca bir erişilebilirlik hizmetiyle görmesine izin verir. açılan listede omalauncher’ınkini aç: ajan ekranı okur, yalnızca izin verdiğin uygulamalarda dokunur ve yazar. aynı hizmet çift dokunmayla ekranı kilitler</string>
-    <string name="voice_message_waits">bu bitince %1$s mesajını alacak</string>
+    <string name="voice_message_waits">%1$s, bu bitince mesajını alacak</string>
     <string name="voice_assistant">telefonun asistanı</string>
-    <string name="voice_assistant_on">herhangi bir uygulamanın üstünde konuşmak için güç düğmesini basılı tut veya alt köşeden kaydır</string>
-    <string name="voice_assistant_off">dijital asistan uygulaması olarak %1$s seç. sonra herhangi bir uygulamanın üstünde konuşmak için güç düğmesini basılı tut veya alt köşeden kaydır</string>
-    <string name="voice_assistant_texts">android, asistanına mesajlarına ve arama geçmişine da erişim verir. widget’lar sen izin verene kadar bunları kullanamaz</string>
+    <string name="voice_assistant_on">herhangi bir uygulamadayken konuşmak için güç düğmesini basılı tut veya alt köşeden kaydır</string>
+    <string name="voice_assistant_off">dijital asistan uygulaması olarak %1$s seç. sonra herhangi bir uygulamadayken konuşmak için güç düğmesini basılı tut veya alt köşeden kaydır</string>
+    <string name="voice_assistant_texts">android, asistan uygulamasına mesajlarını ve arama geçmişini de açar. widget’lar sen izin verene kadar bunları yine de kullanamaz</string>
+    <string name="voice_no_tts">bu telefonda metin okuma yok: yanıtlar sesli okunmuyor</string>
+    <string name="voice_cant_read_aloud">yanıt sesli okunamadı; dili için bir ses yüklü mü?</string>
 </resources>

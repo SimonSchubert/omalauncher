@@ -33,6 +33,7 @@ import dev.omalauncher.widgets.lang.CompileError
 import dev.omalauncher.widgets.lang.Compiler
 import dev.omalauncher.widgets.lang.Json
 import dev.omalauncher.widgets.lang.OwlKind
+import dev.omalauncher.widgets.lang.Obj
 import dev.omalauncher.widgets.lang.Program
 import dev.omalauncher.widgets.lang.Source
 import dev.omalauncher.widgets.lang.textsLanguage
@@ -46,8 +47,10 @@ import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -138,7 +141,7 @@ class WidgetEngine(
     var updating by mutableStateOf(false)
         private set
 
-    var updateError by mutableStateOf<String?>(null)
+    var updateError by mutableStateOf<Pair<String, StoreMessage>?>(null)
         private set
 
     fun checkUpdates() {
@@ -153,7 +156,7 @@ class WidgetEngine(
             try {
                 for (m in markets) {
                     for (e in m.updates.filterNot(m::edited)) {
-                        m.install(e, page = 0)?.let { updateError = "${e.name}: $it" }
+                        m.install(e, page = 0)?.let { updateError = e.name to it }
                     }
                 }
             } finally {
@@ -258,7 +261,7 @@ class WidgetEngine(
 
     val panelCloses = MutableSharedFlow<String>(extraBufferCapacity = 4)
 
-    private fun gesturePanels() = setOfNotNull(drawerPanel(), LauncherStyle.style[Style.SWIPE_DOWN])
+    private fun gesturePanels() = setOfNotNull(drawerPanel(), LauncherStyle.style[Style.SWIPE_DOWN], LauncherStyle.style[Style.SWIPE_DOWN_LEFT], LauncherStyle.style[Style.SWIPE_DOWN_RIGHT])
 
     fun keybarInstance(): WidgetInstance? =
         listOf(KEYBAR, STOCK_KEYBAR).firstNotNullOfOrNull { name -> specs.firstOrNull { it.file.name == name && it.kind == OwlKind.Keybar }?.let(::instance) }
@@ -432,7 +435,7 @@ class WidgetEngine(
             write(name, context.assets.open("widgets/$TERMINAL_ASSET").use { it.readBytes() })
         }
 
-    fun sharedWidgetIsSame(shared: Shared): Boolean? = File(dir, shared.fileName).takeIf { it.exists() }?.let { it.readText() == shared.text }
+    fun sharedWidgetIsSame(shared: Shared): Boolean? = File(dir, shared.fileName).takeIf { it.exists() }?.let { runCatching { it.readText() == shared.text }.getOrDefault(false) }
 
     suspend fun addSharedWidget(
         shared: Shared,
@@ -595,6 +598,14 @@ class WidgetEngine(
         return Wallpaper(file.name, stamp, inst)
     }
 
+    val batterySaver: Flow<Boolean> = services.androidUpdates("modes")!!.map { (it as Obj).fields.getValue("saver").truthy }.distinctUntilChanged()
+
+    @MainThread
+    fun playWallpaper(
+        program: Program,
+        shown: () -> Boolean,
+    ): WidgetInstance = WidgetInstance(program, services, { Log.w("widgets", "the preview of ${program.name}: $it") }, linux = { linux }).also { it.start(scope, shown) }
+
     fun tap(spec: WidgetSpec) {
         val inst = instance(spec) ?: return
         spec.program?.onTap?.run(inst.root, emptyList())
@@ -662,11 +673,11 @@ class WidgetEngine(
             watch = watchWidgets()
             launch {
                 snapshotFlow { loaded }.first { it }
-                snapshotFlow { runtime.style.style[Style.COLUMNS] }.collect { layout.regrid(it, itemsByPageOn(Screen.MAIN).values.toList()) }
+                snapshotFlow { runtime.style.style[Style.COLUMNS] }.collect { layout.regrid(it) { screen -> itemsByPageOn(screen).values.toList() } }
             }
             launch {
                 snapshotFlow { loaded }.first { it }
-                snapshotFlow { runtime.style.style[Style.UNFOLDED_COLUMNS] }.collect { layout.regrid(it, itemsByPageOn(Screen.UNFOLDED).values.toList(), Screen.UNFOLDED) }
+                snapshotFlow { runtime.style.style[Style.UNFOLDED_COLUMNS] }.collect { layout.regrid(it, Screen.UNFOLDED) { screen -> itemsByPageOn(screen).values.toList() } }
             }
             launch { AppLanguage.language.drop(1).collect { changes.trySend(false) } }
             context.registerComponentCallbacks(
@@ -728,6 +739,7 @@ class WidgetEngine(
         val changed = parsed.filter { old[it.file.name] !== it }.map { it.file.name }
         specs.clear()
         specs += parsed.sortedWith(compareBy({ it.page }, { it.order }, { it.file.name }))
+        repage()
         if (specs.any { it.file.name == returning }) {
             returning = null
             layout.save()
@@ -900,7 +912,7 @@ class WidgetEngine(
     fun guestManaged(): List<Managed> =
         listOf(Managed.text(File(proot.home, GUEST_GUIDE), Policy.Owned) { AgentGuide.guide(limits) }) +
             listOf("AGENTS.md", "CLAUDE.md").map { Managed.text(File(proot.home, it), Policy.Seeded) { AgentGuide.guideCopy(limits) } } +
-            AgentGuide.GLOBAL_FILES.map { Managed.text(File(proot.home, it), Policy.Seeded) { AgentGuide.pointer(limits) } } +
+            AgentGuide.globalFiles(proot.home).map { Managed.text(it, Policy.Seeded) { AgentGuide.pointer(limits) } } +
             listOf("owl-check", "owl-send").map { bin ->
                 Managed.asset(context, "$bin.sh", File(proot.rootfs, "usr/local/bin/$bin"), Policy.Owned, executable = true)
             }

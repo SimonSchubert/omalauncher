@@ -14,6 +14,7 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.unit.Dp
+import dev.omalauncher.ui.laysOutTextBeforeKeys
 import dev.omalauncher.widgets.render.WidgetStrip
 import dev.omalauncher.widgets.runtime.WidgetInstance
 import dev.omalauncher.widgets.lang.Bool
@@ -212,6 +213,7 @@ internal fun SearchField(
         keyboardActions = KeyboardActions(onGo = { onGo() }),
         modifier =
             Modifier
+                .laysOutTextBeforeKeys()
                 .leavesUpDown()
                 .fillMaxWidth()
                 .clip(LauncherStyle.shape(24.dp))

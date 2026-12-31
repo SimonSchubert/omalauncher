@@ -31,6 +31,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.onClick
@@ -51,6 +52,7 @@ import dev.omalauncher.widgets.WidgetEngine
 import dev.omalauncher.widgets.lang.OwlKind
 import dev.omalauncher.widgets.market.Catalog
 import dev.omalauncher.widgets.market.CatalogEntry
+import dev.omalauncher.widgets.market.EntryRef
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalFoundationApi::class)
@@ -76,6 +78,8 @@ internal data class Listed(
     val e: CatalogEntry,
 ) {
     val key get() = "${market.kind}:${e.id}"
+
+    val ref get() = EntryRef(market.kind, e.id)
 
     val installed get() = market.installedVersion(e) != null
 
@@ -109,6 +113,7 @@ internal fun StoreList(
     val apps = market.kind == OwlKind.App
     val noun = stringResource(kindPlural(market.kind))
     val starsOf = { l: Listed -> StoreRating.average(ratingsOf(l).values) }
+    val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val keyboard = LocalSoftwareKeyboardController.current
     Column(modifier) {
@@ -164,7 +169,7 @@ internal fun StoreList(
                         ) {
                             BuiltInEntry(stringResource(R.string.store_terminal), stringResource(R.string.store_terminal_details), added = false, page = page) {
                                 scope.launch {
-                                    engine.addTerminalWidget(page)
+                                    context.orToast { engine.addTerminalWidget(page) } ?: return@launch
                                     onDismiss()
                                 }
                             }
@@ -177,7 +182,7 @@ internal fun StoreList(
                                         page = page,
                                     ) {
                                         scope.launch {
-                                            engine.addAgentWidget(agent, page)
+                                            context.orToast { engine.addAgentWidget(agent, page) } ?: return@launch
                                             onDismiss()
                                         }
                                     }
@@ -217,13 +222,8 @@ internal fun StoreList(
                 }
             }
             items(shown, key = { it.key }) { l ->
-                if (apps) {
-                    AppRow(l.market, l.e, engine.linux, starsOf(l), selected = l.key == selected, onOpen = { onOpen(l) }, onOpenApp = onOpenApp)
-                } else if (filter.tab == FULL_SCREEN || market.kind == OwlKind.Panel || market.kind == OwlKind.Wallpaper) {
-                    FullScreenCard(l.market, l.e, theme, engine.linux, starsOf(l), selected = l.key == selected) { onOpen(l) }
-                } else {
-                    Card(l.market, l.e, theme, engine.linux, starsOf(l), selected = l.key == selected) { onOpen(l) }
-                }
+                val fullScreen = filter.tab == FULL_SCREEN || market.kind == OwlKind.Panel || market.kind == OwlKind.Wallpaper
+                EntryCard(l, theme, engine.linux, starsOf(l), selected = l.key == selected, fullScreen, onOpen = { onOpen(l) }, onOpenApp)
             }
         }
     }

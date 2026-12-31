@@ -45,7 +45,7 @@
     <string name="files_share">κοινοποίηση</string>
     <string name="files_move_here">μετακίνηση εδώ</string>
     <string name="files_paste_here">επικόλληση εδώ</string>
-    <string name="editor_title">Επεξεργασία</string>
+    <string name="editor_title">Πρόγραμμα επεξεργασίας</string>
     <string name="editor_cant_read">το %1$s δεν διαβάζεται: %2$s</string>
     <string name="editor_cant_save">το %1$s δεν αποθηκεύεται: %2$s</string>
     <string name="editor_not_found">δεν βρέθηκε</string>
@@ -84,4 +84,14 @@
     <string name="editor_changed_message">Κάτι άλλο άλλαξε το αρχείο αφού το άνοιξες. Με την αντικατάσταση χάνονται εκείνες οι αλλαγές, με την επαναφόρτωση οι δικές σου.</string>
     <string name="editor_overwrite">αντικατάσταση</string>
     <string name="editor_reload">επαναφόρτωση</string>
+    <string name="files_exists">το %1$s υπάρχει ήδη</string>
+    <string name="files_invalid_name">μη έγκυρο όνομα</string>
+    <string name="files_into_itself">ένας φάκελος δεν μπαίνει μέσα στον εαυτό του</string>
+    <string name="files_phone_folder_itself">ο ίδιος ο φάκελος τηλεφώνου προστίθεται και αφαιρείται στις ρυθμίσεις (άδειες)</string>
+    <string name="files_phone_folder_needed">πρόσθεσε φακέλους τηλεφώνου στις ρυθμίσεις (άδειες)· τα αρχεία μπαίνουν μέσα τους</string>
+    <string name="files_cant_create">δεν δημιουργήθηκε: %1$s</string>
+    <string name="files_cant_delete">δεν διαγράφηκε: %1$s</string>
+    <string name="files_outside_linux">οδηγεί έξω από το Linux</string>
+    <string name="files_gone">δεν υπάρχει πια: %1$s</string>
+    <string name="files_not_copyable">δεν είναι αρχείο ούτε φάκελος: %1$s</string>
 </resources>

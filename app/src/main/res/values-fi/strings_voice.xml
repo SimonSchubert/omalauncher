@@ -85,7 +85,7 @@
     <string name="voice_recognition">puheentunnistus</string>
     <string name="voice_recognition_phone">puhelimen oma</string>
     <string name="voice_recognition_parakeet">Parakeet, tässä puhelimessa</string>
-    <string name="voice_parakeet_about">Parakeet tunnistaa puheen itse tässä puhelimessa: ilman verkkoa ja piippauksia, 25 eurooppalaisella kielellä. Ladattavaa %1$s.</string>
+    <string name="voice_parakeet_about">Parakeet tunnistaa puheen suoraan tässä puhelimessa: ilman verkkoa ja piippauksia, 25 eurooppalaisella kielellä. Ladattavaa %1$s.</string>
     <string name="voice_parakeet_download">lataa</string>
     <string name="voice_parakeet_mobile_data">käytät mobiilidataa</string>
     <string name="voice_parakeet_progress">%1$s / %2$s</string>
@@ -99,7 +99,7 @@
     <string name="voice_reading">ääneen lukeminen</string>
     <string name="voice_reading_phone">puhelimen puhesynteesi</string>
     <string name="voice_reading_supertonic">Supertonic, tässä puhelimessa</string>
-    <string name="voice_supertonic_about">Supertonic lukee vastaukset ääneen itse tässä puhelimessa: ilman verkkoa, luonnollisilla äänillä, 31 kielellä. Ladattavaa %1$s.</string>
+    <string name="voice_supertonic_about">Supertonic lukee vastaukset ääneen suoraan tässä puhelimessa: ilman verkkoa, luonnollisilla äänillä, 31 kielellä. Ladattavaa %1$s.</string>
     <string name="voice_supertonic_delete">poista Supertonic · %1$s</string>
     <string name="voice_supertonic_language">Supertonic ei osaa tätä kieltä: %1$s. Sen sijaan lukee puhelimen puhesynteesi.</string>
     <string name="voice_female">nainen %1$d</string>
@@ -122,7 +122,7 @@
     <string name="voice_attach_failed">kuvan liittäminen ei onnistunut</string>
     <string name="voice_detach">poista</string>
     <string name="screen_ask_title">saako agentti käyttää sovellusta %1$s?</string>
-    <string name="screen_ask_detail">se haluaa napauttaa ja kirjoittaa siellä. salli on voimassa 10 minuuttia, aina siihen asti, kun laitat sen pois asetuksissa</string>
+    <string name="screen_ask_detail">se haluaa napauttaa ja kirjoittaa siellä. salli on voimassa 10 minuuttia, aina siihen asti, kun laitat sen pois päältä asetuksissa</string>
     <string name="screen_ask_no">ei</string>
     <string name="screen_ask_allow">salli</string>
     <string name="screen_ask_always">aina</string>
@@ -136,4 +136,6 @@
     <string name="voice_assistant_on">pidä virtapainiketta painettuna tai pyyhkäise alakulmasta, niin voit puhua minkä tahansa sovelluksen päällä</string>
     <string name="voice_assistant_off">valitse %1$s digitaaliseksi avustajasovellukseksi. pidä sitten virtapainiketta painettuna tai pyyhkäise alakulmasta, niin voit puhua minkä tahansa sovelluksen päällä</string>
     <string name="voice_assistant_texts">android antaa avustajalleen myös tekstiviestisi ja puheluhistoriasi. widgetit eivät silti voi käyttää niitä, ennen kuin sallit sen</string>
+    <string name="voice_no_tts">tässä puhelimessa ei ole puhesynteesiä: vastauksia ei lueta ääneen</string>
+    <string name="voice_cant_read_aloud">vastausta ei voitu lukea ääneen; onko sen kielelle asennettu ääni?</string>
 </resources>

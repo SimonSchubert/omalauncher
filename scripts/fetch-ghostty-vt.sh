@@ -62,6 +62,7 @@ build() {
   local target=$1 prefix=$2
   echo "building libghostty-vt for $target"
   (cd "$SRC" && ANDROID_NDK_HOME="$NDK" "$ZIG" build -Demit-lib-vt=true -Doptimize=ReleaseFast \
+    -Dvt-features=-kitty_graphics \
     ${target:+-Dtarget=$target} --prefix "$prefix")
 }
 

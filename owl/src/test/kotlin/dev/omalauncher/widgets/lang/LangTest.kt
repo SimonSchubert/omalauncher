@@ -968,9 +968,9 @@ class LangTest {
         for (expr in listOf(
             "len(reduce(range(n), (s, i) => s + s, \"a\"))",
             "len(reduce(range(n), (s, i) => \"\${s}\${s}\", \"a\"))",
-            "len(toJson(reduce(range(n), (s, i) => [s, s], [1])))",
-            "len(str(reduce(range(n), (s, i) => [s, s], [1])))",
-            "len(join(reduce(range(n), (s, i) => [s + s], [\"a\"]), \",\"))",
+            "len(toJson(reduce(range(21), (s, i) => [s, s], [1])))",
+            "len(str(reduce(range(21), (s, i) => [s, s], [1])))",
+            "len(join(reduce(range(21), (s, i) => [s + s], [\"a\"]), \",\"))",
         )) {
             try {
                 text(expr, "meta { owl: 9 }\nstate n = 30")
@@ -1307,6 +1307,21 @@ class LangTest {
         Compiler.compile(lock)
         assertTrue(compileError(lock.replace("owl: 30", "owl: 29")).contains("owl 30"))
         Compiler.compile("widget {\n meta { owl: 15 }\n Text { text: 1; onTap: launcher(\"page:2\") } }")
+    }
+
+    @Test fun openingAndroidsShadeNeedsOwl36() {
+        for (shade in listOf("notifications", "quick-settings")) {
+            val widget = "widget {\n meta { owl: 36 }\n Text { text: 1; onTap: launcher(\"$shade\") } }"
+            Compiler.compile(widget)
+            assertTrue(compileError(widget.replace("owl: 36", "owl: 35")).contains("owl 36"))
+        }
+    }
+
+    @Test fun numbersInARowInAPathNeedOwl37() {
+        val path = "widget {\n meta { owl: 37 }\n state grid = [[1, 2], [3, 4]]\n Text { text: grid.0.1 }\n}"
+        Compiler.compile(path)
+        assertTrue(compileError(path.replace("owl: 37", "owl: 36")).contains("owl 37"))
+        Compiler.compile("widget {\n state grid = [[1, 2], [3, 4]]\n Text { text: grid.0 + grid[0][1] }\n}")
     }
 
     @Test fun chunkMakesRows() {
@@ -2673,5 +2688,63 @@ class LangTest {
         assertEquals(Str("https://a.test/next"), host.slots[0])
         assertTrue(browserError("Browser { url: \"https://a.test/\"; onTap: web(\"sideways\") }").contains("web takes back, forward, reload, stop"))
         assertTrue(browserError("Browser { url: \"https://a.test/\"; onTap: web(\"back\", 2) }").contains("web takes 1-1 values"))
+    }
+
+
+    @Test fun aValueNestedTooDeepOrTooWideIsAnError() {
+        assertTrue(widgetError("reduce(range(1000), (a, i) => [[[a]]], 0)").contains("nested more than"))
+        assertTrue(widgetError("reduce(range(60), (a, i) => [a, a], 0)").contains("a list holding more than"))
+        assertEquals("1000", text("len(reduce(range(1000), (a, i) => a + [[i]], []))", owl9))
+    }
+
+    @Test fun aGradientsPointsAreNumbers() {
+        assertTrue(compileError("widget {\n meta { owl: 10 }\n Box { background: linear(sqrt(-1), 0, 1, 1, [red, blue]) }\n}").contains("a gradient's points must be numbers"))
+    }
+
+    @Test fun componentsCountEachTimeTheyAreUsed() {
+        fun doubling(levels: Int) =
+            "widget {\n component C0() { Text { text: \"x\" } }\n" +
+                (1..levels).joinToString("") { " component C$it() { C${it - 1} { }\n C${it - 1} { } }\n" } +
+                " Column { C$levels { } }\n}"
+        assertTrue(compileError(doubling(40)).contains("more than ${Compiler.MAX_PLACED} nodes"))
+        Compiler.compile(doubling(10))
+    }
+
+    @Test fun textsThatCallEachOtherEndlesslyDontCompile() {
+        val texts = (0..30).joinToString("; ") { if (it == 30) "a30: x => x" else "a$it: x => str.a${it + 1}(x) + str.a${it + 1}(x)" }
+        assertTrue(compileError("widget {\n meta { owl: ${Compiler.LEVEL} }\n strings { en { $texts } }\n Text { text: str.a0(\"x\") }\n}").contains("call each other too many times"))
+    }
+
+    @Test fun aFilesKindIsItsFirstWord() {
+        assertEquals(OwlKind.Face, OwlKind.of("// a face\n/* widget { */ \n\tface \"x\" { }"))
+        assertEquals(OwlKind.App, OwlKind.of("app{"))
+        assertEquals(OwlKind.Panel, OwlKind.of("// x\n".repeat(100_000) + "panel { }"))
+        for (src in listOf("", "// only", "/* open", "faces { }", "{")) assertEquals(src, OwlKind.Widget, OwlKind.of(src))
+    }
+
+    @Test fun negativeZeroEqualsZero() {
+        assertEquals("true", text("-n == 0", "state n = 0"))
+        assertEquals("true", text("contains([0], 0 * -1)"))
+        assertEquals("0", text("indexOf([0], 0 * -1)"))
+        assertEquals("1", text("len(unique([0, 0 * -1]))"))
+        assertEquals("false", text("0 != -0"))
+    }
+
+    @Test fun numbersInAPathGoOneLevelEach() {
+        assertEquals("2", text("[[1, 2], [3, 4]].0.1", "meta { owl: 37 }"))
+        assertEquals("4", text("[[[1], [2]], [[3], [4]]].1.1.0", "meta { owl: 37 }"))
+        assertEquals("0.1", text("[0.1].0"))
+    }
+
+    @Test fun aMonthWithoutADayIsItsFirst() {
+        assertEquals("2025-10-01", text("fmtTime(parseTime(\"Oct 2025\", \"MMM yyyy\"), \"yyyy-MM-dd\")", owl9))
+        assertEquals("2027-02-01", text("fmtTime(parseTime(\"02/2027\", \"MM/yyyy\"), \"yyyy-MM-dd\")", owl9))
+    }
+
+    @Test fun historyOutlivesARestartNextToAFileSource() {
+        val p = Compiler.compile("widget \"t\" {\nmeta { owl: 4 }\nsource log = file(\"~/x.log\")\nsource x = clock every 10s\nlet h = history(x, 5) persist\nText { text: x }\n}")
+        val saved = "{\"v\":1,\"savedAt\":1000,\"values\":{\"h\":[1,2]}}"
+        assertEquals(1, PersistedValues.decode(p, saved, 1001.0).size)
+        assertEquals(0, PersistedValues.decode(p, saved, 1100.0).size)
     }
 }

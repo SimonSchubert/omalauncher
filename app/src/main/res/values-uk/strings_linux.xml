@@ -73,17 +73,17 @@
     <string name="linux_welcome_title">omarchy на головному екрані</string>
     <string name="linux_welcome_body">Теми й шпалери Omarchy, ваші Android-додатки та віджети на головному екрані. Arch Linux додасть термінальні додатки та ШІ-агентів — зараз або пізніше в налаштуваннях.</string>
     <string name="linux_welcome_linux">linux</string>
-    <string name="linux_welcome_choice">також налаштувати Arch Linux</string>
+    <string name="linux_welcome_choice">також встановити Arch Linux</string>
     <string name="linux_welcome_choice_detail">термінальні додатки, агенти, pacman · ~1 ГБ завантаження, 3 ГБ місця</string>
     <string name="linux_welcome_start">почати</string>
-    <string name="linux_welcome_start_linux">почати й налаштувати linux</string>
+    <string name="linux_welcome_start_linux">почати й встановити linux</string>
     <string name="linux_welcome_start_hint">Шпалери теми завантажаться одразу, а інші теми Omarchy (близько 70 МБ) — у фоні.</string>
     <string name="linux_welcome_start_linux_hint">Linux завантажує близько 1 ГБ, тож краще через Wi-Fi, і займає 3 ГБ місця. Він встановлюється у фоні за 10–20 хвилин; головний екран готовий одразу.</string>
-    <string name="linux_welcome_getting">завантаження %1$s</string>
+    <string name="linux_welcome_getting">завантаження теми %1$s</string>
     <string name="linux_welcome_theme_failed">тема не завантажилася</string>
     <string name="linux_welcome_wallpaper">завантажити її шпалери</string>
     <string name="linux_welcome_skip">продовжити без шпалер</string>
-    <string name="linux_welcome_skip_hint">Кольори теми однаково застосуються. Лаунчер спробує ще раз пізніше, або завантажте їх у налаштуваннях › стиль.</string>
+    <string name="linux_welcome_skip_hint">Кольори теми однаково застосуються. Лаунчер спробує ще раз пізніше, або завантажте шпалери в налаштуваннях › стиль.</string>
 
     <string name="linux_agents_label">ШІ-агенти</string>
     <string name="linux_agents_hint">Виберіть будь-які, щоб встановити разом із Linux. Додати чи видалити їх можна пізніше в налаштуваннях.</string>
@@ -119,7 +119,7 @@
     <string name="linux_remove_confirm">видалити</string>
     <string name="linux_cancel">скасувати</string>
     <string name="linux_gpu_title">прискорення gpu</string>
-    <string name="linux_gpu_on">увімк · %1$s · для додатків, відкритих відтепер</string>
+    <string name="linux_gpu_on">увімк · %1$s · для додатків, відкритих після ввімкнення</string>
     <string name="linux_gpu_off_failed">вимк: GPU не пройшов перевірку після оновлення системи</string>
     <string name="linux_gpu_waiting">увімк · очікує перевірки</string>
     <string name="linux_gpu_failed">GPU не пройшов перевірку; додатки працюють із програмним рендерингом</string>
@@ -128,8 +128,8 @@
     <string name="linux_gpu_turn_off">вимкнути</string>
     <string name="linux_gpu_turn_on">увімкнути</string>
     <string name="linux_cpu_pinning_title">швидкі системні виклики</string>
-    <string name="linux_cpu_pinning_on">увімк · тримає Linux на одному швидкому ядрі CPU · для програм, запущених відтепер</string>
-    <string name="linux_cpu_pinning_off">вимк · для програм, запущених відтепер</string>
+    <string name="linux_cpu_pinning_on">увімк · тримає Linux на одному швидкому ядрі процесора · для програм, запущених після ввімкнення</string>
+    <string name="linux_cpu_pinning_off">вимк · для програм, запущених після вимкнення</string>
     <string name="linux_session_title">сеанс</string>
     <string name="linux_session_running">працює · додатки Linux, термінали й агенти доступні</string>
     <string name="linux_session_starting">запускається…</string>
@@ -161,7 +161,7 @@
         <item quantity="many">%d результатів</item>
         <item quantity="other">%d результату</item>
     </plurals>
-    <string name="packages_required">потрібен</string>
+    <string name="packages_required">обов\'язковий</string>
     <string name="packages_confirm">підтвердити</string>
     <string name="packages_remove">видалити</string>
     <string name="packages_install">встановити</string>
@@ -192,30 +192,30 @@
     <string name="share_in_saving">збереження в linux…</string>
     <string name="share_in_saved">збережено в ~/Downloads</string>
     <string name="share_in_failed">не вдалося зберегти в linux</string>
-    <string name="share_in_no_linux">linux ще не налаштовано</string>
+    <string name="share_in_no_linux">linux ще не встановлено</string>
 
     <string name="link_title">під\'єднати пристрій</string>
     <string name="link_ask">%1$s хоче під\'єднатися до цього пристрою</string>
-    <string name="link_what">після під\'єднання він зможе переглядати, додавати, змінювати й видаляти ваші віджети та синхронізувати їх, їхні значення, тему й фон — через мережу, поки працює linux. більше нічого на цьому пристрої.</string>
+    <string name="link_what">після під\'єднання він зможе переглядати, додавати, змінювати й видаляти ваші віджети та синхронізувати їх, їхні значення, тему й фон — через мережу, поки працює linux. ні до чого іншого на цьому пристрої доступу не буде.</string>
     <string name="link_compare">під\'єднуйте, лише якщо %1$s показує цей код:</string>
     <string name="link_confirm">під\'єднати</string>
     <string name="link_done">під\'єднано. %1$s знайде цей пристрій за кілька секунд, якщо обидва в одній мережі.</string>
     <string name="link_close">закрити</string>
-    <string name="link_unreadable">цей код не читається. покажіть новий: в omarchy omalauncher на панелі, devices, connect a device.</string>
+    <string name="link_unreadable">цей код не читається. покажіть новий: в omarchy натисніть omalauncher на панелі, потім devices, потім connect a device.</string>
     <string name="link_needs_linux">для під\'єднання пристрою потрібен linux: встановіть його в налаштуваннях і знову відскануйте код.</string>
     <string name="link_computers_title">під\'єднані пристрої</string>
     <string name="link_computers_none">немає · під\'єднайте з omarchy</string>
     <string name="link_computers_listening">доступний у мережі · порт %1$d</string>
     <string name="link_computers_waiting">поки недоступний · запрацює разом із linux</string>
     <string name="link_unlink">від\'єднати</string>
-    <string name="link_computers_about">однакові віджети, їхні значення, тема й фон на всіх ваших пристроях. під\'єднаний пристрій може змінювати віджети, тему й фон на цьому, поки працює linux. більше нічого.</string>
+    <string name="link_computers_about">однакові віджети, їхні значення, тема й фон на всіх ваших пристроях. під\'єднаний пристрій може змінювати віджети, тему й фон на цьому пристрої, поки працює linux, але нічого іншого.</string>
     <string name="link_computers_how">під\'єднати пристрій</string>
     <string name="link_computers_how_body">інший телефон: покажіть тут код і відскануйте його камерою того телефона. omarchy: натисніть omalauncher на панелі, потім devices, потім connect a device, і відскануйте той код камерою цього пристрою. обидва в одній мережі.</string>
     <plurals name="link_computers_count">
-        <item quantity="one">%1$d під\'єднано</item>
-        <item quantity="few">%1$d під\'єднано</item>
-        <item quantity="many">%1$d під\'єднано</item>
-        <item quantity="other">%1$d під\'єднано</item>
+        <item quantity="one">під\'єднано: %1$d</item>
+        <item quantity="few">під\'єднано: %1$d</item>
+        <item quantity="many">під\'єднано: %1$d</item>
+        <item quantity="other">під\'єднано: %1$d</item>
     </plurals>
     <string name="link_sync_theme">тема</string>
     <string name="link_sync_background">фон</string>
@@ -229,15 +229,15 @@
         <item quantity="other">%1$d синхронізуються</item>
     </plurals>
     <string name="link_show_code">показати код</string>
-    <string name="link_code_making">створюю код…</string>
+    <string name="link_code_making">створення коду…</string>
     <string name="link_code_scan">відскануйте його камерою іншого пристрою; там з\'явиться запит. під\'єднуйте, лише якщо він показує:</string>
-    <string name="link_code_waiting">чекаю на пристрій…</string>
+    <string name="link_code_waiting">очікування пристрою…</string>
     <string name="link_code_done">%1$s під\'єднано.</string>
     <string name="link_code_failed">жоден пристрій не під\'єднався. спробуйте ще раз: на обох потрібен linux, і вони мають бути в одній мережі.</string>
-    <string name="link_device_asking">питаю, що синхронізується…</string>
+    <string name="link_device_asking">перевірка, що синхронізується…</string>
     <string name="link_pause">пауза</string>
     <string name="link_resume">відновити</string>
-    <string name="link_paused">на паузі. інші пристрої не можуть зв\'язатися з цим, і він ні з ким не синхронізується, доки ви не відновите.</string>
+    <string name="link_paused">на паузі. інші пристрої не можуть зв\'язатися з цим, і він ні з ким не синхронізується, доки ви не відновите синхронізацію.</string>
     <string name="link_activity">активність</string>
     <string name="link_activity_none">поки нічого</string>
     <string name="linux_app_removes_package">Видаляє пакет %1$s і все, що було потрібне лише йому.</string>
@@ -266,4 +266,5 @@
     <string name="settings_hours_ago">%1$d год тому</string>
     <string name="settings_days_ago">%1$d дн. тому</string>
     <string name="licenses_use_speech">запускає мовленнєві моделі</string>
+    <string name="linux_error_not_verified">не вдається підтвердити, що завантажений файл надійшов від Arch Linux ARM, тому його не розпаковано</string>
 </resources>

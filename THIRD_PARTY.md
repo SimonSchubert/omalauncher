@@ -52,7 +52,7 @@ in the widget store. Its digits are a picture rendered from [JetBrains Mono](htt
 
 ## Mesa
 
-`app/src/main/assets/mesa-zink/mesa-zink.tar.xz`: [Mesa](https://mesa3d.org) 26.2.4 with
+`app/src/main/assets/mesa-zink/mesa-zink.tar.xz`: [Mesa](https://mesa3d.org) 26.2.8 with
 `scripts/mesa/0001-egl-wayland-keep-zink-on-shm.patch`, built by `scripts/mesa/build-aarch64.sh`.
 Mesa is mostly MIT, with other files under the permissive licenses in its `licenses/` directory.
 The archive also carries [wayland-protocols](https://gitlab.freedesktop.org/wayland/wayland-protocols) (MIT).

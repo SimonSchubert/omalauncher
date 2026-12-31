@@ -7,21 +7,25 @@ import android.app.Service
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ServiceInfo
+import android.content.res.Configuration
 import android.content.res.Resources
 import android.os.IBinder
 import dev.omalauncher.linux.LinuxState
+import dev.omalauncher.system.AppLanguage
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
 class LinuxService : Service() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     private var watch: Job? = null
+    private val phoneLocales by lazy { MutableStateFlow(resources.configuration.locales) }
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -33,7 +37,7 @@ class LinuxService : Service() {
         startId: Int,
     ): Int {
         val nm = getSystemService(NotificationManager::class.java)
-        nm.createNotificationChannel(NotificationChannel(CHANNEL, getString(R.string.linux_notification_channel), NotificationManager.IMPORTANCE_LOW))
+        nm.createNotificationChannel(channel())
         val state = (application as App).runtime.bootstrap.state
         startForeground(1, notification(state.value), ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)
         pending = (pending - 1).coerceAtLeast(0)
@@ -44,17 +48,27 @@ class LinuxService : Service() {
         if (watch == null) {
             watch =
                 scope.launch {
-                    state.map(::text).distinctUntilChanged().collect { nm.notify(1, build(it)) }
+                    combine(state, AppLanguage.language, phoneLocales) { linux, _, _ -> text(linux) }.distinctUntilChanged().collect {
+                        nm.createNotificationChannel(channel())
+                        nm.notify(1, build(it))
+                    }
                 }
         }
         // Android 12+ may refuse startForeground() in a restart from the background.
         return START_NOT_STICKY
     }
 
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        phoneLocales.value = newConfig.locales
+    }
+
     override fun onDestroy() {
         scope.cancel()
         super.onDestroy()
     }
+
+    private fun channel() = NotificationChannel(CHANNEL, getString(R.string.linux_notification_channel), NotificationManager.IMPORTANCE_LOW)
 
     private fun notification(state: LinuxState) = build(text(state))
 

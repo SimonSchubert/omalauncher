@@ -52,7 +52,7 @@ class Input(
 
     fun typeCodePoint(codePoint: Int) {
         val map = keymap ?: return
-        val (code, changed) = map.slotFor(codePoint)
+        val (code, changed) = map.slotFor(codePoint) ?: return
         if (changed) keyboards.forEach(::sendKeymap)
         key(code, true)
         key(code, false)
@@ -134,6 +134,13 @@ class Input(
             }
             keyboardsOf(focus.client).forEach(::sendModifiers)
         }
+    }
+
+    fun capsLock(on: Boolean) {
+        val locked = if (on) lockedMods or MOD_LOCK else lockedMods and MOD_LOCK.inv()
+        if (locked == lockedMods) return
+        lockedMods = locked
+        keyboardFocus?.let { keyboardsOf(it.client).forEach(::sendModifiers) }
     }
 
     private fun sendModifiers(k: KeyboardResource) {

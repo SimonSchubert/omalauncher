@@ -1,0 +1,37 @@
+Omalauncher je začetni zaslon, prilagojen tipkovnici, ki v Android prinaša videz Omarchyja, poleg vaših aplikacij v telefonu pa lahko poganja tudi celoten sistem Arch Linux ARM.
+
+TEME
+Izbirajte med 23 Omarchyjevimi temami: Tokyo Night, Catppuccin, Gruvbox, Nord, Rose Pine, Kanagawa, Everforest in druge. Vsaka tema obarva celoten zaganjalnik in ima svoja ozadja, ki jih lahko uporabite tudi kot animirano ozadje.
+
+ZAČETNI ZASLON, PRIPOMOČKI IN CELOZASLONSKI PRIPOMOČKI
+• Strani s pripomočki in pripetimi aplikacijami na mreži
+• Vgrajeni pripomočki za datum, vreme in vaš sistem
+• Celozaslonski pripomočki: cela stran, narisana v enem kosu, na primer stran mange, terminal ali plakat v slogu Bauhaus
+• Trgovina s pripomočki, majhnimi aplikacijami in igrami, napisanimi v majhnem odprtem jeziku, ki jih lahko urejate sami
+• Predal z iskanjem po vseh vaših aplikacijah za Android
+
+ARCH LINUX (NEOBVEZNO)
+Zaganjalnik deluje tudi brez njega. Če ga želite, Omalauncher prenese Arch Linux ARM in ga poganja z orodjem proot, brez roota.
+• Aplikacije za Linux se odprejo v lastnih oknih, vsaka s svojo kartico med nedavnimi aplikacijami
+• Omalauncher je kompozitor Wayland, zato delujejo tudi grafične aplikacije, kot je foot
+• Iščite in nameščajte pakete iz Arch Linux ARM in AUR
+• Terminalski pripomočki, ki izvajajo ukaze na začetnem zaslonu
+• Datoteke, upravitelj datotek za domačo mapo Linuxa in mape telefona, ki jih izberete: kopirajte, premikajte, preimenujte, brišite, odpirajte in delite datoteke
+• Vaša tema se uporabi tudi v aplikacijah za Linux
+
+AGENTI ZA PROGRAMIRANJE
+Ko je Linux nameščen, vrstica za pozive na dnu začetnega zaslona pošlje poziv agentu za programiranje, kot je Claude Code, Codex, Copilot, Grok ali opencode, ki se odpre v terminalu. Agent vam lahko izdela tudi pripomoček.
+
+GLAS
+Dotaknite se gumba za glas in se pogovarjajte s svojim agentom za programiranje. Odgovarja na glas, pokaže, kaj počne, in vpraša, preden zažene ukaz ali spremeni datoteko. Raje tipkate? Preklopite na tipkanje in odgovore preberite. Govor prepozna Android ali, če ga prenesete, model v vašem telefonu, zato do Linuxa pride samo besedilo.
+
+BLIŽNJICE NA TIPKOVNICI
+S fizično tipkovnico: Super+T odpre terminal, Super+D predal, Super+1 do 9 preklaplja strani, Super+W pa zapre okno.
+
+JEZIKI
+English, Bahasa Indonesia, Español, Português, Deutsch, 简体中文, 繁體中文, Русский, 日本語, Українська, Français, Türkçe, Italiano, Tiếng Việt, العربية, فارسی, 한국어, Čeština, Magyar, Nederlands, Polski, Română, Svenska, Ελληνικά, Dansk, Suomi, Norsk, Slovenčina, Català, Hrvatski, Български, Slovenščina in ไทย.
+
+ZASEBNOST
+Brez računa, brez oglasov, brez sledenja. Omalauncher se z internetom poveže samo za prenos tem, pripomočkov, vremena in, če to izberete, Linuxa in njegovih paketov.
+
+Omalauncher je neodvisen projekt in ni povezan z Omarchyjem ali Arch Linuxom.

@@ -23,21 +23,31 @@ class LinuxDns(
     private val connectivity = context.getSystemService(ConnectivityManager::class.java)
     private var started = false
 
+    @Volatile private var latest: LinkProperties? = null
+
     private val callback =
         object : ConnectivityManager.NetworkCallback() {
             override fun onLinkPropertiesChanged(
                 network: Network,
                 properties: LinkProperties,
-            ) = write(properties.dnsServers, properties.domains)
+            ) {
+                latest = properties
+                write(properties)
+            }
         }
 
     /** Writes the current servers now (the callback fires on registration) and on every change. */
     fun start() {
-        if (started) return
+        if (started) {
+            latest?.let(::write)
+            return
+        }
         started = true
         runCatching { connectivity.registerDefaultNetworkCallback(callback) }
             .onFailure { Log.w(TAG, "can't follow the network's DNS", it) }
     }
+
+    private fun write(properties: LinkProperties) = write(properties.dnsServers, properties.domains)
 
     private fun write(
         servers: List<InetAddress>,

@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Motorola's keyguard bouncer stretches android:thumbnail full-screen over the live wallpaper
+     during PIN/password entry, and falls back to the app icon when the attribute is omitted (#471). -->
 <wallpaper xmlns:android="http://schemas.android.com/apk/res/android"
     android:description="@string/wallpaper_description"
-    android:thumbnail="@mipmap/ic_launcher" />
+    android:thumbnail="@drawable/wallpaper_thumbnail" />

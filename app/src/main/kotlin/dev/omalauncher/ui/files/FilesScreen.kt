@@ -37,6 +37,7 @@ import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.LifecycleStartEffect
 import android.net.Uri
 import androidx.core.content.FileProvider
 import dev.omalauncher.storage.PhoneFolders
@@ -44,6 +45,7 @@ import dev.omalauncher.R
 import dev.omalauncher.Runtime
 import dev.omalauncher.linux.GuestEntry
 import dev.omalauncher.linux.shellQuote
+import dev.omalauncher.storage.fileError
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
@@ -66,6 +68,7 @@ import dev.omalauncher.ui.holdsKeys
 import dev.omalauncher.ui.passesKeys
 import dev.omalauncher.ui.settings.rememberAddPhoneFolder
 import dev.omalauncher.ui.takesPassedKeys
+import dev.omalauncher.storage.PhoneStorage
 import dev.omalauncher.storage.mimeOf
 
 @Composable
@@ -84,8 +87,9 @@ fun FilesScreen(
         value = withContext(Dispatchers.IO) { runCatching { runtime.phoneFolders.folders() }.getOrDefault(emptyList()) }
     }
     var asked by remember(startPath) { mutableStateOf(fs.normalize(startPath)) }
-    // /sdcard's view of a granted folder has only what Linux saved there.
-    val path = FilesFs.viaGrant(asked, phoneFolders.mapNotNull { f -> f.storagePath?.let { it to f.name } }) ?: asked
+    var allFiles by remember { mutableStateOf(PhoneStorage.hasAllFiles()) }
+    // Without all files access, /sdcard's view of a granted folder has only what Linux saved there.
+    val path = (if (allFiles) null else FilesFs.viaGrant(asked, phoneFolders.mapNotNull { f -> f.storagePath?.let { it to f.name } })) ?: asked
     val history = remember(startPath) { mutableStateListOf<String>() }
     var showHidden by remember { mutableStateOf(true) }
     var query by remember { mutableStateOf<String?>(null) }
@@ -100,6 +104,11 @@ fun FilesScreen(
 
     val entries by produceState<List<GuestEntry>?>(null, path, showHidden, reload, runtime.phoneFolders.changes) {
         value = withContext(Dispatchers.IO) { runCatching { fs.list(path, showHidden) }.getOrDefault(emptyList()) }
+    }
+    LifecycleStartEffect(Unit) {
+        allFiles = PhoneStorage.hasAllFiles()
+        reload++
+        onStopOrDispose {}
     }
     val shown = remember(entries, query) { entries?.filter { e -> query.isNullOrBlank() || query!!.lowercase() in e.name.lowercase() } }
     val listState = rememberLazyListState()
@@ -139,7 +148,7 @@ fun FilesScreen(
     fun operate(block: () -> Unit) {
         scope.launch {
             val error = withContext(Dispatchers.IO) { runCatching(block).exceptionOrNull() }
-            if (error != null) toast(error.message ?: resources.getString(R.string.files_failed))
+            if (error != null) toast(resources.fileError(error))
             selected.clear()
             reload++
         }
@@ -155,7 +164,7 @@ fun FilesScreen(
         scope.launch {
             val result = withContext(Dispatchers.IO) { runCatching(block) }
             naming = false
-            result.onFailure { toast(it.message ?: resources.getString(R.string.files_failed)) }
+            result.onFailure { toast(resources.fileError(it)) }
             result.onSuccess {
                 if (dialog === asked) dialog = null
                 selected.clear()
@@ -198,7 +207,7 @@ fun FilesScreen(
         try {
             withContext(Dispatchers.IO) { fs.host(entry.path).also { if (!it.exists()) throw IOException(resources.getString(R.string.files_leads_to_nothing)) } }
         } catch (e: IOException) {
-            toast(resources.getString(R.string.files_cant_open, entry.name, e.message))
+            toast(resources.getString(R.string.files_cant_open, entry.name, resources.fileError(e)))
             null
         }
 
@@ -215,7 +224,7 @@ fun FilesScreen(
         if (opening?.isActive == true) return
         opening =
             scope.launch {
-                if (entry.isDir) return@launch navigate(withContext(Dispatchers.IO) { fs.resolve(entry.path) })
+                if (entry.isDir) return@launch navigate(withContext(Dispatchers.IO) { runCatching { fs.resolve(entry.path) }.getOrDefault(entry.path) })
                 val file = hostFile(entry) ?: return@launch
                 when {
                     isImage(entry.name) -> viewing = file
@@ -309,9 +318,10 @@ fun FilesScreen(
                             style = Mono.copy(color = Palette.muted),
                         )
                     else -> {
+                        val rowKeys = remember(shown) { uniqueKeys(shown.map { it.path }) }
                         val landAt = shown.indexOfFirst { it.path == landing }.coerceAtLeast(0)
                         LazyColumn(Modifier.focusRequester(rows).focusGroup(), state = listState, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            itemsIndexed(shown, key = { _, e -> e.path }) { i, entry ->
+                            itemsIndexed(shown, key = { i, _ -> rowKeys[i] }) { i, entry ->
                                 FileRow(
                                     modifier = (if (i == landAt) Modifier.focusRequester(land).takesPassedKeys() else Modifier).passesKeys(land, rows),
                                     entry = entry,

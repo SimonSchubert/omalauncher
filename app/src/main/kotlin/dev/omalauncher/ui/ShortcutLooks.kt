@@ -149,4 +149,18 @@ class ShortcutLooks(
     fun androidKeyOf(shortcut: Shortcut) =
         shortcut.component?.let { androidApps.pinned(it, shortcut.profile)?.key ?: androidAppKey(it, shortcut.profile) }
             ?: shortcut.androidShortcut?.let { androidShortcutKey(it, shortcut.profile) }
+
+    fun usageKeyOf(shortcut: Shortcut) = usageKey(shortcut, androidKeyOf(shortcut))
 }
+
+internal fun usageKey(
+    shortcut: Shortcut,
+    androidKey: String?,
+): String? =
+    when {
+        shortcut.component != null -> "a:$androidKey"
+        shortcut.androidShortcut != null -> "s:$androidKey"
+        shortcut.linux != null -> "l:" + shortcut.linux.id
+        shortcut.owl != null -> "o:" + shortcut.owl
+        else -> null
+    }

@@ -379,10 +379,11 @@ class WebSocket private constructor(
             addresses: List<InetAddress>,
             port: Int,
             timeout: Int,
+            newSocket: (InetAddress) -> Socket = { Socket() },
         ): Socket {
             val (first, other) = addresses.partition { it.javaClass == addresses[0].javaClass }
             val order = (0 until maxOf(first.size, other.size)).flatMap { listOfNotNull(first.getOrNull(it), other.getOrNull(it)) }.take(MAX_ADDRESSES)
-            val sockets = order.map { Socket() }
+            val sockets = order.map(newSocket)
             val results = LinkedBlockingQueue<Pair<Int, Any>>()
             val done = AtomicBoolean()
             order.forEachIndexed { i, address ->

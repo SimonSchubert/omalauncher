@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="linux_stage_download">descarcă arch linux</string>
-    <string name="linux_stage_extract">dezarhivează sistemul</string>
-    <string name="linux_stage_configure">configurează pacman</string>
-    <string name="linux_stage_packages">instalează aplicațiile omarchy</string>
-    <string name="linux_stage_agents">instalează agenții de programare</string>
-    <string name="linux_stage_agents_named">instalează %1$s</string>
+    <string name="linux_stage_download">descărcare arch linux</string>
+    <string name="linux_stage_extract">dezarhivare sistem</string>
+    <string name="linux_stage_configure">configurare pacman</string>
+    <string name="linux_stage_packages">instalare aplicații omarchy</string>
+    <string name="linux_stage_agents">instalare agenți de programare</string>
+    <string name="linux_stage_agents_named">instalare %1$s</string>
     <string name="linux_step_download">Se descarcă Arch Linux ARM</string>
     <string name="linux_step_configure">Se configurează sistemul</string>
     <string name="linux_step_forks">Se verifică dacă programele pot porni</string>
@@ -31,7 +31,7 @@
     <string name="linux_error_cut_short">descărcarea s-a întrerupt; reîncearcă pentru a o continua</string>
     <string name="linux_error_move_download">descărcarea nu poate fi mutată la locul ei</string>
     <string name="linux_error_cant_run">Linux nu poate rula comenzi aici (cod de ieșire %1$d)</string>
-    <string name="linux_error_kernel">kernelul acestui telefon nu lasă programele Linux să pornească alte programe, așa că configurarea nu poate continua. ROM-urile personalizate cu kernel 4.14 au nevoie de commitul de kernel 05b289263772 de la cei care le întrețin; vezi problema #105 de pe github</string>
+    <string name="linux_error_kernel">kernelul acestui telefon nu lasă programele Linux să pornească alte programe, așa că configurarea nu poate continua. ROM-urile personalizate cu kernel 4.14 au nevoie de commitul de kernel 05b289263772 de la cei care le întrețin; vezi issue-ul #105 de pe github</string>
     <string name="linux_error_command">`%1$s` nu a reușit (cod de ieșire %2$d)</string>
     <string name="linux_job_installing">se instalează</string>
     <string name="linux_job_removing">se elimină</string>
@@ -40,7 +40,7 @@
     <string name="linux_job_waiting">în așteptare</string>
     <string name="linux_job_checking">se verifică</string>
     <string name="linux_job_working">%1$s…</string>
-    <string name="linux_updates_unreachable">nu s-a putut ajunge la serverele-oglindă</string>
+    <string name="linux_updates_unreachable">serverele-oglindă nu au putut fi accesate</string>
     <string name="linux_agent_claude">Agentul de programare de la Anthropic</string>
     <string name="linux_agent_opencode">Open source, orice furnizor de modele</string>
     <string name="linux_agent_codex">Agentul de programare de la OpenAI</string>
@@ -75,7 +75,7 @@
     <string name="linux_welcome_theme_failed">tema nu s-a descărcat</string>
     <string name="linux_welcome_wallpaper">descarcă imaginea ei de fundal</string>
     <string name="linux_welcome_skip">continuă fără imagini de fundal</string>
-    <string name="linux_welcome_skip_hint">Culorile temei se aplică oricum. Launcherul încearcă din nou mai târziu sau le poți descărca din setări › stil.</string>
+    <string name="linux_welcome_skip_hint">Culorile temei se aplică oricum. Launcherul încearcă din nou mai târziu sau poți descărca imaginile de fundal din setări › stil.</string>
     <string name="linux_agents_label">agenți de programare</string>
     <string name="linux_agents_hint">Alege agenții pe care vrei să-i instalezi odată cu Linux. Poți adăuga sau elimina agenți mai târziu din setări.</string>
     <string name="linux_theme_label">temă</string>
@@ -85,7 +85,7 @@
     <string name="linux_try_again">încearcă din nou</string>
     <string name="linux_cancel_install">anulează instalarea</string>
     <string name="linux_progress_background">Poți închide ecranul acesta și folosi launcherul; configurarea continuă în fundal.</string>
-    <string name="linux_output">ieșire</string>
+    <string name="linux_output">jurnal</string>
     <string name="linux_output_less">mai puțin</string>
     <string name="linux_output_more">mai mult</string>
     <string name="linux_title">linux</string>
@@ -120,7 +120,7 @@
     <string name="linux_cpu_pinning_off">dezactivate · pentru programele pornite de acum înainte</string>
     <string name="linux_session_title">sesiune</string>
     <string name="linux_session_running">rulează · aplicațiile Linux, terminalele și agenții funcționează</string>
-    <string name="linux_session_starting">pornește…</string>
+    <string name="linux_session_starting">se pornește…</string>
     <string name="linux_session_stopped">oprită · nimic nu rulează și nimic nu se șterge · rămâne oprită după o repornire</string>
     <string name="linux_stop">oprește</string>
     <string name="linux_start">pornește</string>
@@ -178,7 +178,7 @@
     <string name="licenses_use_ghostty_part">parte din motorul omaterminal</string>
     <string name="link_title">conectează un dispozitiv</string>
     <string name="link_ask">%1$s vrea să se conecteze la dispozitivul acesta</string>
-    <string name="link_what">odată conectat, îți poate enumera, adăuga, modifica și elimina widgeturile și le poate ține sincronizate, cu valorile lor, tema și fundalul, prin rețea, cât timp rulează linux. nimic altceva de pe dispozitiv.</string>
+    <string name="link_what">odată conectat, îți poate vedea, adăuga, modifica și elimina widgeturile și poate sincroniza widgeturile, valorile lor, tema și fundalul, prin rețea, cât timp rulează linux. nimic altceva de pe dispozitivul acesta.</string>
     <string name="link_compare">conectează-l doar dacă %1$s arată codul acesta:</string>
     <string name="link_confirm">conectează</string>
     <string name="link_done">conectat. %1$s găsește dispozitivul acesta în câteva secunde cât timp ambele sunt în aceeași rețea.</string>
@@ -217,17 +217,17 @@
     <string name="link_device_asking">se verifică ce se sincronizează…</string>
     <string name="link_pause">întrerupe</string>
     <string name="link_resume">reia</string>
-    <string name="link_paused">întrerupt. niciun dispozitiv nu ajunge la acesta și nici el nu urmează vreunul până nu reiei.</string>
+    <string name="link_paused">întrerupt. dispozitivul acesta nu mai comunică cu niciun altul până nu reiei conexiunea.</string>
     <string name="link_activity">activitate</string>
     <string name="link_activity_none">încă nimic</string>
     <string name="linux_app_removes_package">Elimină pachetul %1$s și tot ce îi trebuia doar lui.</string>
     <string name="linux_app_deletes_file">Șterge %1$s.</string>
     <string name="linux_app_uninstall_failed">nu s-a putut dezinstala %1$s</string>
-    <string name="licenses_use_digital_eye">imagine de fundal animată de daniil43ru</string>
+    <string name="licenses_use_digital_eye">imagine de fundal animată, creată de daniil43ru</string>
     <string name="licenses_use_jetbrains_mono">cifrele din imaginea de fundal digital eye</string>
     <string name="packages_missing">lipsesc (%1$d)</string>
     <string name="packages_missing_about">din import sau necesare widgeturilor tale.</string>
-    <string name="packages_missing_forget">uită lista</string>
+    <string name="packages_missing_forget">șterge lista</string>
 
     <string name="settings_system_updating">se actualizează sistemul: %1$s…</string>
     <string name="settings_system_update_failed">o actualizare de sistem nu s-a încheiat</string>
@@ -246,4 +246,5 @@
     <string name="settings_hours_ago">acum %1$d h</string>
     <string name="settings_days_ago">acum %1$d z</string>
     <string name="licenses_use_speech">rulează modelele de vorbire</string>
+    <string name="linux_error_not_verified">nu se poate confirma că descărcarea vine de la Arch Linux ARM, așa că nu a fost dezarhivată</string>
 </resources>

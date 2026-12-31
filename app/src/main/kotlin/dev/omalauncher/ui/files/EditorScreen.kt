@@ -1,5 +1,6 @@
 package dev.omalauncher.ui.files
 
+import dev.omalauncher.storage.fileError
 import dev.omalauncher.widgets.lang.sha256Hex
 import android.content.Context
 import android.util.Log
@@ -157,7 +158,7 @@ fun EditorScreen(
         null ->
             loaded?.exceptionOrNull()?.let { error ->
                 LaunchedEffect(error) {
-                    Toast.makeText(context, resources.getString(R.string.editor_cant_read, path.substringAfterLast('/'), error.message), Toast.LENGTH_LONG).show()
+                    Toast.makeText(context, resources.getString(R.string.editor_cant_read, path.substringAfterLast('/'), resources.fileError(error)), Toast.LENGTH_LONG).show()
                     onExit()
                 }
             }
@@ -190,12 +191,14 @@ private fun EditorBody(
     val name = path.substringAfterLast('/')
 
     val state = remember { TextFieldState(unsaved?.text ?: file.text) }
+    val saving = remember { EditorSave() }
     var saved by remember { mutableStateOf(file.text) }
     var version by remember { mutableStateOf(unsaved?.version ?: file.version) }
-    var crlf by remember { mutableStateOf(file.crlf) }
+    var original by remember { mutableStateOf(file.original) }
     val dirty by remember { derivedStateOf { !state.text.contentEquals(saved) } }
     val indent = remember { indentUnit(file.text) }
-    var wrap by remember { mutableStateOf(prefs.wrap) }
+    val canUnwrap = remember { fitsUnwrapped(state.text.toString()) }
+    var wrap by remember { mutableStateOf(prefs.wrap || !canUnwrap) }
     var layout by remember { mutableStateOf<TextLayoutResult?>(null) }
     val scroll = rememberScrollState()
     val editorFocus = remember { FocusRequester() }
@@ -213,45 +216,54 @@ private fun EditorBody(
         onExit()
     }
 
+    suspend fun write(
+        text: String,
+        overwrite: Boolean,
+        then: () -> Unit,
+    ): Boolean {
+        val opened = version
+        val content = withLineEndingsOf(original, text)
+        val bytes = content.toByteArray()
+        val written =
+            withContext(Dispatchers.IO) {
+                runCatching {
+                    // Written in place, so links, permissions and hard links stay as they were.
+                    val host = fs.host(path)
+                    if (!overwrite && changedSince(host, opened)) return@runCatching false
+                    host.parentFile?.mkdirs()
+                    host.writeBytes(bytes)
+                    true
+                }
+            }
+        written.onFailure { toast(resources.getString(R.string.editor_cant_save, name, resources.fileError(it))) }
+        when (written.getOrNull()) {
+            true -> {
+                version = sha256Hex(bytes)
+                original = content
+                saved = text
+            }
+            false -> changedOutside = ChangedOutside(then)
+            null -> {}
+        }
+        return written.getOrNull() == true
+    }
+
     fun save(
         overwrite: Boolean = false,
         then: () -> Unit = {},
     ) {
-        val text = state.text.toString()
-        val opened = version
-        val bytes = encodeEditorText(text, crlf)
         scope.launch {
-            val written =
-                withContext(Dispatchers.IO) {
-                    runCatching {
-                        // Written in place, so links, permissions and hard links stay as they were.
-                        val host = fs.host(path)
-                        if (!overwrite && changedSince(host, opened)) return@runCatching false
-                        host.parentFile?.mkdirs()
-                        host.writeBytes(bytes)
-                        true
-                    }
-                }
-            written.onFailure { toast(resources.getString(R.string.editor_cant_save, name, it.message)) }
-            when (written.getOrNull()) {
-                true -> {
-                    version = sha256Hex(bytes)
-                    saved = text
-                    then()
-                }
-                false -> changedOutside = ChangedOutside(then)
-                null -> {}
-            }
+            if (saving.save({ state.text }) { text -> write(text, overwrite, then) }) then()
         }
     }
 
     fun reload() {
         scope.launch {
             val read = withContext(Dispatchers.IO) { runCatching { readEditorFile(fs.host(path)) } }
-            read.onFailure { toast(resources.getString(R.string.editor_cant_read, name, it.message)) }
+            read.onFailure { toast(resources.getString(R.string.editor_cant_read, name, resources.fileError(it))) }
             when (val now = read.getOrNull()) {
                 is EditorFile.Text -> {
-                    crlf = now.crlf
+                    original = now.original
                     version = now.version
                     saved = now.text
                     match = null
@@ -348,11 +360,11 @@ private fun EditorBody(
                         PanelIcon(Icons.More, stringResource(R.string.files_more)) { menuOpen = true }
                         if (menuOpen) {
                             MenuPopup(
-                                listOf(
-                                    stringResource(if (wrap) R.string.editor_no_wrap else R.string.editor_wrap) to {
+                                listOfNotNull(
+                                    (stringResource(if (wrap) R.string.editor_no_wrap else R.string.editor_wrap) to {
                                         wrap = !wrap
                                         prefs.wrap = wrap
-                                    },
+                                    }).takeIf { canUnwrap },
                                     stringResource(R.string.editor_show_in_files) to { runtime.openFiles(fs.parent(path)) },
                                     stringResource(R.string.editor_open_in_micro) to {
                                         fun openInMicro() {

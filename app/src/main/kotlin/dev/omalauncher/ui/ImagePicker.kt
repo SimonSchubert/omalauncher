@@ -26,7 +26,7 @@ class ImagePicker(
         keyTarget = runtime().keyboard.target
         if (keyTarget == null) target = runtime().wm.focused ?: return
         sink = activity.currentFocus as? KeyboardSink
-        launcher.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+        launcher.pick(activity, PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
     }
 
     private fun picked(uris: List<Uri>) {

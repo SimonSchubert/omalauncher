@@ -35,7 +35,7 @@ widget "fetch" {
       appCount: n => "${n} aplikasi"
       // android.battery's status, health and plug.
       word: w => get({
-        "charging": "mengisi", "plugged in": "tercolok", "on battery": "tanpa cas", "good": "baik",
+        "charging": "mengisi", "plugged in": "tercolok", "on battery": "pakai baterai", "good": "baik",
         "overheating": "kepanasan", "dead": "tidak berfungsi", "over voltage": "tegangan berlebih", "cold": "dingin",
         "failing": "bermasalah", "wireless": "nirkabel", "dock": "dok"
       }, w, w)
@@ -54,7 +54,7 @@ widget "fetch" {
       appCount: n => "${n} apps"
       // android.battery's status, health and plug.
       word: w => get({
-        "charging": "cargando", "plugged in": "conectado", "on battery": "desconectado", "good": "buena",
+        "charging": "cargando", "plugged in": "conectado", "on battery": "usando batería", "good": "buena",
         "overheating": "sobrecalentada", "dead": "inservible", "over voltage": "sobrevoltaje", "cold": "fría",
         "failing": "fallando", "wireless": "inalámbrica", "dock": "base"
       }, w, w)
@@ -102,7 +102,7 @@ widget "fetch" {
       battery: "电池"; apps: "应用"; byDefault: "默认"; phone: "手机"; device: "设备"; hardware: "硬件"
       network: "网络"; launcher: "启动器"; security: "安全补丁"; build: "版本号"; locale: "语言"; cores: "核心"
       storage: "存储"; speed: "网速"; received: "接收"; sent: "发送"; mobile: "移动数据"
-      level: "电量"; temperature: "温度"; voltage: "电压"; health: "健康度"; cycles: "循环次数"
+      level: "电量"; temperature: "温度"; voltage: "电压"; health: "健康状况"; cycles: "循环次数"
       technology: "类型"; version: "版本"; explicit: "手动安装"; upgraded: "上次升级"; never: "从未"
       unknown: "未知"; installLinux: "安装 linux"
       notInstalled: "未安装。arch linux arm 为启动器带来终端、智能体和 pacman。"
@@ -121,7 +121,7 @@ widget "fetch" {
       battery: "電池"; apps: "應用程式"; byDefault: "預設"; phone: "手機"; device: "裝置"; hardware: "硬體"
       network: "網路"; launcher: "啟動器"; security: "安全性更新"; build: "版本號碼"; locale: "語言"; cores: "核心"
       storage: "儲存空間"; speed: "網路速度"; received: "接收"; sent: "傳送"; mobile: "行動數據"
-      level: "電量"; temperature: "溫度"; voltage: "電壓"; health: "健康度"; cycles: "循環次數"
+      level: "電量"; temperature: "溫度"; voltage: "電壓"; health: "健康狀況"; cycles: "循環次數"
       technology: "類型"; version: "版本"; explicit: "手動安裝"; upgraded: "上次升級"; never: "從未"
       unknown: "未知"; installLinux: "安裝 linux"
       notInstalled: "未安裝。arch linux arm 為啟動器帶來終端機、AI 代理和 pacman。"
@@ -188,7 +188,7 @@ widget "fetch" {
       word: w => get({
         "charging": "заряджається", "plugged in": "підключено", "on battery": "розряджається", "good": "добрий",
         "overheating": "перегрів", "dead": "несправність", "over voltage": "перенапруга", "cold": "переохолодження",
-        "failing": "знос", "wireless": "бездротова", "dock": "док-станція"
+        "failing": "збій", "wireless": "бездротова", "dock": "док-станція"
       }, w, w)
     }
     fr {
@@ -249,7 +249,7 @@ widget "fetch" {
       }, w, w)
     }
     vi {
-      uptime: "uptime"; packages: "gói"; display: "màn hình"; theme: "chủ đề"; memory: "ram"; disk: "ổ đĩa"
+      uptime: "đã chạy"; packages: "gói"; display: "màn hình"; theme: "chủ đề"; memory: "ram"; disk: "ổ đĩa"
       battery: "pin"; apps: "ứng dụng"; byDefault: "mặc định"; phone: "điện thoại"; device: "thiết bị"; hardware: "phần cứng"
       network: "mạng"; launcher: "launcher"; security: "bảo mật"; build: "bản dựng"; locale: "ngôn ngữ"; cores: "lõi"
       storage: "bộ nhớ"; speed: "tốc độ"; received: "đã nhận"; sent: "đã gửi"; mobile: "di động"
@@ -268,7 +268,7 @@ widget "fetch" {
       }, w, w)
     }
     ar {
-      uptime: "uptime"; packages: "الحزم"; display: "الشاشة"; theme: "السمة"; memory: "الذاكرة"; disk: "القرص"
+      uptime: "مدة التشغيل"; packages: "الحزم"; display: "الشاشة"; theme: "السمة"; memory: "الذاكرة"; disk: "القرص"
       battery: "البطارية"; apps: "التطبيقات"; byDefault: "الافتراضية"; phone: "الهاتف"; device: "الجهاز"; hardware: "العتاد"
       network: "الشبكة"; launcher: "المشغّل"; security: "الأمان"; build: "رقم الإصدار"; locale: "اللغة"; cores: "الأنوية"
       storage: "التخزين"; speed: "السرعة"; received: "الوارد"; sent: "الصادر"; mobile: "شبكة الجوال"
@@ -311,13 +311,13 @@ widget "fetch" {
       uptime: "가동 시간"; packages: "패키지"; display: "화면"; theme: "테마"; memory: "메모리"; disk: "디스크"
       battery: "배터리"; apps: "앱"; byDefault: "기본"; phone: "휴대전화"; device: "기기"; hardware: "하드웨어"
       network: "네트워크"; launcher: "런처"; security: "보안"; build: "빌드"; locale: "언어"; cores: "코어"
-      storage: "저장용량"; speed: "속도"; received: "받음"; sent: "보냄"; mobile: "모바일 데이터"
+      storage: "저장공간"; speed: "속도"; received: "받음"; sent: "보냄"; mobile: "모바일 데이터"
       level: "잔량"; temperature: "온도"; voltage: "전압"; health: "상태"; cycles: "충전 횟수"
       technology: "종류"; version: "버전"; explicit: "직접 설치"; upgraded: "마지막 업그레이드"; never: "없음"
-      unknown: "알 수 없음"; installLinux: "linux 설치"
-      notInstalled: "설치되지 않았습니다. arch linux arm을 설치하면 런처에 터미널, 에이전트, pacman이 추가됩니다."
+      unknown: "알 수 없음"; installLinux: "Linux 설치"
+      notInstalled: "설치되지 않았습니다. Arch Linux ARM을 설치하면 런처에 터미널, 에이전트, pacman이 추가됩니다."
       upTo: ghz => " · 최대 ${ghz} GHz"
-      androidApps: n => "android 앱 ${n}개"
+      androidApps: n => "Android 앱 ${n}개"
       appCount: n => "앱 ${n}개"
       // android.battery's status, health and plug.
       word: w => get({
@@ -333,10 +333,10 @@ widget "fetch" {
       storage: "pamięć wewnętrzna"; speed: "prędkość"; received: "odebrano"; sent: "wysłano"; mobile: "dane komórkowe"
       level: "poziom"; temperature: "temperatura"; voltage: "napięcie"; health: "stan"; cycles: "cykle ładowania"
       technology: "technologia"; version: "wersja"; explicit: "zainstalowane ręcznie"; upgraded: "ostatnia aktualizacja"; never: "nigdy"
-      unknown: "nieznane"; installLinux: "zainstaluj linux"
+      unknown: "nieznane"; installLinux: "zainstaluj linuksa"
       notInstalled: "nie zainstalowano. arch linux arm dodaje do launchera terminal, agentów i pacmana."
       upTo: ghz => " · do ${ghz} GHz"
-      androidApps: n => "${n} " + (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? "aplikacje android" : n == 1 ? "aplikacja android" : "aplikacji android")
+      androidApps: n => "${n} " + (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? "aplikacje androida" : n == 1 ? "aplikacja androida" : "aplikacji androida")
       appCount: n => "${n} " + (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? "aplikacje" : n == 1 ? "aplikacja" : "aplikacji")
       // android.battery's status, health and plug.
       word: w => get({
@@ -353,7 +353,7 @@ widget "fetch" {
       level: "ระดับ"; temperature: "อุณหภูมิ"; voltage: "แรงดันไฟฟ้า"; health: "สุขภาพ"; cycles: "จำนวนรอบ"
       technology: "ชนิด"; version: "เวอร์ชัน"; explicit: "ติดตั้งเอง"; upgraded: "อัปเกรดล่าสุด"; never: "ไม่เคย"
       unknown: "ไม่ทราบ"; installLinux: "ติดตั้ง linux"
-      notInstalled: "ยังไม่ได้ติดตั้ง arch linux arm เพิ่มเทอร์มินัล เอเจนต์ และ pacman ให้ลอนเชอร์"
+      notInstalled: "ยังไม่ได้ติดตั้ง arch linux arm จะเพิ่มเทอร์มินัล เอเจนต์ และ pacman ให้ลอนเชอร์"
       upTo: ghz => " · สูงสุด ${ghz} GHz"
       androidApps: n => "${n} แอป android"
       appCount: n => "${n} แอป"
@@ -495,7 +495,7 @@ widget "fetch" {
       network: "verkko"; launcher: "käynnistin"; security: "tietoturva"; build: "koontiversio"; locale: "kieli"; cores: "ytimet"
       storage: "tallennustila"; speed: "nopeus"; received: "vastaanotettu"; sent: "lähetetty"; mobile: "mobiili"
       level: "varaus"; temperature: "lämpötila"; voltage: "jännite"; health: "kunto"; cycles: "lataussyklit"
-      technology: "tekniikka"; version: "versio"; explicit: "itse asennetut"; upgraded: "päivitetty"; never: "ei koskaan"
+      technology: "tekniikka"; version: "versio"; explicit: "itse asennettua"; upgraded: "päivitetty"; never: "ei koskaan"
       unknown: "tuntematon"; installLinux: "asenna linux"
       notInstalled: "ei asennettu. arch linux arm tuo käynnistimeen päätteen, agentit ja pacmanin."
       upTo: ghz => " · enintään ${ghz} GHz"
@@ -541,6 +541,78 @@ widget "fetch" {
         "charging": "nabíja sa", "plugged in": "pripojené", "on battery": "na batérii", "good": "dobrý",
         "overheating": "prehriatie", "dead": "nefunkčná", "over voltage": "prepätie", "cold": "podchladenie",
         "failing": "porucha", "wireless": "bezdrôtovo", "dock": "dok"
+      }, w, w)
+    }
+    ca {
+      uptime: "uptime"; packages: "paquets"; display: "pantalla"; theme: "tema"; memory: "memòria"; disk: "disc"
+      battery: "bateria"; apps: "apps"; byDefault: "per defecte"; phone: "telèfon"; device: "dispositiu"; hardware: "maquinari"
+      network: "xarxa"; launcher: "launcher"; security: "seguretat"; build: "compilació"; locale: "idioma"; cores: "nuclis"
+      storage: "emmagatzematge"; speed: "velocitat"; received: "rebut"; sent: "enviat"; mobile: "mòbil"
+      level: "nivell"; temperature: "temperatura"; voltage: "voltatge"; health: "salut"; cycles: "cicles"
+      technology: "tecnologia"; version: "versió"; explicit: "explícits"; upgraded: "actualitzat"; never: "mai"
+      unknown: "desconegut"; installLinux: "instal·la linux"
+      notInstalled: "no instal·lat. arch linux arm afegeix un terminal, agents i pacman al launcher."
+      upTo: ghz => " · fins a ${ghz} GHz"
+      androidApps: n => "${n} " + (n == 1 ? "aplicació" : "aplicacions") + " d'android"
+      appCount: n => "${n} " + (n == 1 ? "aplicació" : "aplicacions")
+      word: w => get({
+        "charging": "carregant", "plugged in": "endollat", "on battery": "amb bateria", "good": "bona",
+        "overheating": "sobreescalfada", "dead": "inservible", "over voltage": "sobretensió", "cold": "freda",
+        "failing": "falla", "wireless": "sense fil", "dock": "base"
+      }, w, w)
+    }
+    hr {
+      uptime: "u radu"; packages: "paketi"; display: "zaslon"; theme: "tema"; memory: "memorija"; disk: "disk"
+      battery: "baterija"; apps: "aplikacije"; byDefault: "zadano"; phone: "telefon"; device: "uređaj"; hardware: "hardver"
+      network: "mreža"; launcher: "pokretač"; security: "sigurnost"; build: "verzija sustava"; locale: "jezik"; cores: "jezgre"
+      storage: "pohrana"; speed: "brzina"; received: "primljeno"; sent: "poslano"; mobile: "mobilni podaci"
+      level: "razina"; temperature: "temperatura"; voltage: "napon"; health: "stanje"; cycles: "ciklusi punjenja"
+      technology: "tehnologija"; version: "verzija"; explicit: "ručno instalirano"; upgraded: "zadnje ažuriranje"; never: "nikad"
+      unknown: "nepoznato"; installLinux: "instaliraj linux"
+      notInstalled: "nije instaliran. arch linux arm dodaje pokretaču terminal, agente i pacman."
+      upTo: ghz => " · do ${ghz} GHz"
+      androidApps: n => "${n} android " + (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? "aplikacije" : "aplikacija")
+      appCount: n => "${n} " + (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? "aplikacije" : "aplikacija")
+      word: w => get({
+        "charging": "puni se", "plugged in": "priključeno", "on battery": "na bateriji", "good": "dobro",
+        "overheating": "pregrijavanje", "dead": "neispravno", "over voltage": "prenapon", "cold": "prehladno",
+        "failing": "kvar", "wireless": "bežično", "dock": "dok"
+      }, w, w)
+    }
+    bg {
+      uptime: "работи"; packages: "пакети"; display: "екран"; theme: "тема"; memory: "памет"; disk: "диск"
+      battery: "батерия"; apps: "прил."; byDefault: "по подразбиране"; phone: "телефон"; device: "устройство"; hardware: "хардуер"
+      network: "мрежа"; launcher: "лаунчер"; security: "защита"; build: "компилация"; locale: "език"; cores: "ядра"
+      storage: "хранилище"; speed: "скорост"; received: "получени"; sent: "изпратени"; mobile: "мобилни данни"
+      level: "заряд"; temperature: "температура"; voltage: "напрежение"; health: "състояние"; cycles: "цикли на зареждане"
+      technology: "технология"; version: "версия"; explicit: "инсталирани ръчно"; upgraded: "последно обновяване"; never: "никога"
+      unknown: "неизвестно"; installLinux: "инсталиране на linux"
+      notInstalled: "не е инсталиран. arch linux arm добавя към лаунчера терминал, агенти и pacman."
+      upTo: ghz => " · до ${ghz} GHz"
+      androidApps: n => "${n} android " + (n == 1 ? "приложение" : "приложения")
+      appCount: n => "${n} " + (n == 1 ? "приложение" : "приложения")
+      word: w => get({
+        "charging": "зарежда се", "plugged in": "включена в мрежата", "on battery": "на батерия", "good": "добро",
+        "overheating": "прегряване", "dead": "неизправна", "over voltage": "свръхнапрежение", "cold": "твърде студена",
+        "failing": "повреда", "wireless": "безжично", "dock": "докинг станция"
+      }, w, w)
+    }
+    sl {
+      uptime: "deluje"; packages: "paketi"; display: "zaslon"; theme: "tema"; memory: "pomnilnik"; disk: "disk"
+      battery: "baterija"; apps: "apl."; byDefault: "privzeto"; phone: "telefon"; device: "naprava"; hardware: "strojna oprema"
+      network: "omrežje"; launcher: "zaganjalnik"; security: "varnost"; build: "različica sistema"; locale: "jezik"; cores: "jedra"
+      storage: "shramba"; speed: "hitrost"; received: "prejeto"; sent: "poslano"; mobile: "mobilni podatki"
+      level: "raven"; temperature: "temperatura"; voltage: "napetost"; health: "stanje"; cycles: "cikli polnjenja"
+      technology: "tehnologija"; version: "različica"; explicit: "ročno nameščeno"; upgraded: "zadnja posodobitev"; never: "nikoli"
+      unknown: "neznano"; installLinux: "namesti linux"
+      notInstalled: "ni nameščen. arch linux arm zaganjalniku doda terminal, agente in pacman."
+      upTo: ghz => " · do ${ghz} GHz"
+      androidApps: n => "${n} " + (n % 100 == 1 ? "aplikacija" : n % 100 == 2 ? "aplikaciji" : n % 100 == 3 || n % 100 == 4 ? "aplikacije" : "aplikacij") + " za android"
+      appCount: n => "${n} " + (n % 100 == 1 ? "aplikacija" : n % 100 == 2 ? "aplikaciji" : n % 100 == 3 || n % 100 == 4 ? "aplikacije" : "aplikacij")
+      word: w => get({
+        "charging": "se polni", "plugged in": "priključeno", "on battery": "na bateriji", "good": "dobro",
+        "overheating": "pregrevanje", "dead": "okvarjena", "over voltage": "prenapetost", "cold": "prehladna",
+        "failing": "okvara", "wireless": "brezžično", "dock": "priklopna postaja"
       }, w, w)
     }
   }

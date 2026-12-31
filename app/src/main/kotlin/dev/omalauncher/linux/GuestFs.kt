@@ -1,5 +1,7 @@
 package dev.omalauncher.linux
 
+import dev.omalauncher.storage.FileFailure
+import dev.omalauncher.storage.FileFault
 import java.io.File
 import java.io.IOException
 import java.nio.file.FileAlreadyExistsException
@@ -78,6 +80,13 @@ class GuestFs(
 
     private fun prootHardLink(target: String): String? = File(target).takeIf { it.isAbsolute && it.name.startsWith(PROOT_HARD_LINK) }?.let(guestOf)
 
+    fun contentOf(file: File): File {
+        val link = file.toPath()
+        if (!Files.isSymbolicLink(link)) return file
+        val target = prootHardLink(Files.readSymbolicLink(link).toString()) ?: return file
+        return runCatching { host(target) }.getOrNull()?.takeIf { it.isFile } ?: file
+    }
+
     /**
      * The Android file for a guest path, symlinks resolved in the guest. It's never one the guest
      * can't see, like the launcher's own files: a link swapped in after [resolve] fails here.
@@ -88,11 +97,11 @@ class GuestFs(
     ): File {
         val file = hostOf(resolve(path, followLast))
         val real = (if (followLast) file else file.parentFile)?.canonicalFile
-        if (real != null && !inside(real)) throw IOException("outside Linux: $path")
+        if (real != null && !inside(real)) throw FileFailure(FileFault.OutsideLinux, path)
         return file
     }
 
-    fun isDir(path: String) = host(path).isDirectory
+    fun isDir(path: String) = runCatching { host(path).isDirectory }.getOrDefault(false)
 
     fun list(
         dir: String,
@@ -126,7 +135,7 @@ class GuestFs(
     ): String {
         checkName(name)
         val path = child(dir, name)
-        if (!host(path, followLast = false).mkdir()) throw IOException("cannot create $name")
+        if (!host(path, followLast = false).mkdir()) throw FileFailure(FileFault.CantCreate, name)
         return path
     }
 
@@ -139,7 +148,7 @@ class GuestFs(
         try {
             Files.createFile(host(path, followLast = false).toPath())
         } catch (e: FileAlreadyExistsException) {
-            throw IOException("$name already exists")
+            throw FileFailure(FileFault.Exists, name)
         }
         return path
     }
@@ -151,7 +160,7 @@ class GuestFs(
         checkName(name)
         val target = child(parent(path) ?: "/", name)
         val dest = host(target, followLast = false)
-        if (Files.exists(dest.toPath(), LinkOption.NOFOLLOW_LINKS)) throw IOException("$name already exists")
+        if (Files.exists(dest.toPath(), LinkOption.NOFOLLOW_LINKS)) throw FileFailure(FileFault.Exists, name)
         Files.move(host(path, followLast = false).toPath(), dest.toPath())
         return target
     }
@@ -173,7 +182,7 @@ class GuestFs(
         for (path in paths) {
             val src = host(path, followLast = false)
             val srcResolved = resolve(path, followLast = false)
-            if (destDir == srcResolved || destDir.startsWith("$srcResolved/")) throw IOException("can't put a folder inside itself")
+            if (destDir == srcResolved || destDir.startsWith("$srcResolved/")) throw FileFailure(FileFault.IntoItself)
             val name = freeName(destDir, src.name)
             val dest = host(child(destDir, name), followLast = false)
             if (move) {
@@ -197,7 +206,7 @@ class GuestFs(
         src: File,
         dest: File,
     ) {
-        val p = src.toPath()
+        val p = contentOf(src).toPath()
         when {
             Files.isSymbolicLink(p) -> Files.createSymbolicLink(dest.toPath(), Files.readSymbolicLink(p))
             Files.isDirectory(p, LinkOption.NOFOLLOW_LINKS) -> {
@@ -209,7 +218,7 @@ class GuestFs(
     }
 
     private fun checkName(name: String) {
-        if (name.isBlank() || '/' in name || name == "." || name == "..") throw IOException("invalid name")
+        if (name.isBlank() || '/' in name || name == "." || name == "..") throw FileFailure(FileFault.InvalidName)
     }
 
     private companion object {

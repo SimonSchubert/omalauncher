@@ -17,8 +17,8 @@
     <string name="voice_new">جدید</string>
     <!-- Brings back the last conversation. -->
     <string name="voice_resume">ادامه</string>
-    <string name="voice_no_speech">«صدا» به تشخیص گفتار نیاز دارد و این تلفن ندارد. یکی نصب کنید، مثل Speech Recognition &amp; Synthesis از Google، و آن را در تنظیمات ورودی صوتی Android انتخاب کنید. یا به‌جایش تایپ کنید.</string>
-    <string name="voice_input_settings">ورودی صوتی</string>
+    <string name="voice_no_speech">«صدا» به تشخیص گفتار نیاز دارد و این تلفن ندارد. یکی نصب کنید، مثل Speech Recognition &amp; Synthesis از Google، و آن را در تنظیمات ورودی گفتاری Android انتخاب کنید. یا به‌جایش تایپ کنید.</string>
+    <string name="voice_input_settings">ورودی گفتاری</string>
     <!-- Switches from talking to typing. -->
     <string name="voice_type">تایپ</string>
     <string name="voice_no_agent">«صدا» با یک عامل برنامه‌نویسی در Linux صحبت می‌کند. برای صحبت یکی نصب کنید.</string>
@@ -31,7 +31,7 @@
     </plurals>
     <!-- The text field's hint; %1$s is the agent, like Claude Code. -->
     <string name="voice_message">پیام به ⁨%1$s⁩</string>
-    <string name="voice_answer_hint">بله، نه، یا اینکه به‌جایش چه کند</string>
+    <string name="voice_answer_hint">بله، نه، یا بگویید به‌جایش چه کند</string>
     <string name="voice_send">ارسال</string>
     <string name="voice_erase">پاک کردن گفته‌هایتان</string>
     <string name="voice_stop">توقف</string>
@@ -40,8 +40,8 @@
     <string name="voice_allow">اجازه</string>
     <string name="voice_always">همیشه</string>
     <string name="voice_deny">رد</string>
-    <string name="voice_or_type">یا تایپ کنید بله، نه، یا اینکه به‌جایش چه کند</string>
-    <string name="voice_or_say">یا روی گوی ضربه بزنید و بگویید بله، نه، یا اینکه به‌جایش چه کند</string>
+    <string name="voice_or_type">یا «بله» یا «نه» تایپ کنید، یا بنویسید به‌جایش چه کند</string>
+    <string name="voice_or_say">یا روی گوی ضربه بزنید و «بله» یا «نه» بگویید، یا بگویید به‌جایش چه کند</string>
     <!-- Under a picture shown whole. -->
     <string name="voice_tap_close">برای بستن ضربه بزنید</string>
     <!-- Steps of a task, shown as they happen. %1$s is a command's description or the command. -->
@@ -78,7 +78,7 @@
     <!-- In place of the agent's name when there is none. -->
     <string name="voice_the_agent">عامل</string>
     <!-- Notes in the conversation, lower case. -->
-    <string name="voice_note_allow_all">هر چه ⁨%1$s⁩ بخواهد اجازه داده می‌شود</string>
+    <string name="voice_note_allow_all">هر اجازه‌ای که ⁨%1$s⁩ بخواهد داده می‌شود</string>
     <string name="voice_note_ask_again">دوباره پیش از هر کار پرسیده می‌شود</string>
     <string name="voice_note_task_stopped">کار قبلی متوقف شد؛ برای ادامه‌اش بگویید «ادامه بده»</string>
     <string name="voice_note_cant_continue">گفتگوی قبلی ادامه پیدا نکرد؛ این یک گفتگوی تازه است</string>
@@ -168,14 +168,16 @@
     <string name="screen_ask_no">نه</string>
     <string name="screen_ask_allow">اجازه</string>
     <string name="screen_ask_always">همیشه</string>
-    <string name="voice_home_bubble">حباب در صفحه اصلی</string>
+    <string name="voice_home_bubble">حبابک در صفحه اصلی</string>
     <string name="voice_screen">صفحه</string>
     <string name="voice_screen_on">عامل می‌تواند صفحه را ببیند و از آن استفاده کند</string>
     <string name="voice_screen_off">عامل صفحه را نمی‌بیند</string>
     <string name="voice_screen_why">\u200fandroid فقط از طریق سرویس دسترس‌پذیری به عامل اجازه دیدن صفحه را می‌دهد. سرویس omalauncher را در فهرستی که باز می‌شود روشن کنید: آن‌وقت عامل صفحه را می‌خواند و فقط در برنامه‌هایی که اجازه بدهید ضربه می‌زند و تایپ می‌کند. همین سرویس با دو ضربه صفحه را قفل می‌کند</string>
     <string name="voice_message_waits">پیامتان پس از پایان این کار به ⁨%1$s⁩ می‌رسد</string>
-    <string name="voice_assistant">دستیار گوشی</string>
-    <string name="voice_assistant_on">دکمه روشن/خاموش را نگه دارید یا از گوشه پایین بکشید تا روی هر برنامه‌ای صحبت کنید</string>
-    <string name="voice_assistant_off">⁨%1$s⁩ را به‌عنوان برنامه دستیار دیجیتال انتخاب کنید. بعد دکمه روشن/خاموش را نگه دارید یا از گوشه پایین بکشید تا روی هر برنامه‌ای صحبت کنید</string>
+    <string name="voice_assistant">دستیار تلفن</string>
+    <string name="voice_assistant_on">دکمه روشن/خاموش را نگه دارید یا از یکی از گوشه‌های پایین به داخل بکشید تا در هر برنامه‌ای که هستید با عامل صحبت کنید</string>
+    <string name="voice_assistant_off">⁨%1$s⁩ را به‌عنوان برنامه دستیار دیجیتال انتخاب کنید. بعد دکمه روشن/خاموش را نگه دارید یا از یکی از گوشه‌های پایین به داخل بکشید تا در هر برنامه‌ای که هستید با عامل صحبت کنید</string>
     <string name="voice_assistant_texts">\u200fandroid به دستیار خود دسترسی به پیامک‌ها و سابقه تماس‌های شما را هم می‌دهد. ابزارک‌ها تا وقتی اجازه ندهید نمی‌توانند از آن‌ها استفاده کنند</string>
+    <string name="voice_no_tts">این تلفن تبدیل متن به گفتار ندارد: جواب‌ها با صدای بلند خوانده نمی‌شوند</string>
+    <string name="voice_cant_read_aloud">جواب با صدای بلند خوانده نشد؛ آیا صدایی برای زبان آن نصب است؟</string>
 </resources>

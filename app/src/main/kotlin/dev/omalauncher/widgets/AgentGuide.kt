@@ -1,10 +1,32 @@
 package dev.omalauncher.widgets
 
 import dev.omalauncher.theme.StyleStore
+import java.io.File
 
 internal object AgentGuide {
-    /** Global instructions of agents that don't read ~/AGENTS.md or ~/CLAUDE.md from a project of their own: Codex, OpenCode, Qwen Code, and Claude Code outside ~. */
-    val GLOBAL_FILES = listOf(".claude/CLAUDE.md", ".codex/AGENTS.md", ".config/opencode/AGENTS.md", ".qwen/QWEN.md")
+    /** Grok, Devin, Muse Code and Kilo read Claude Code's file too, Cursor CLI finds ~/AGENTS.md from any folder in ~, and Hermes has only ~/.hermes/SOUL.md, its persona. */
+    private val GLOBAL_FILES =
+        listOf(
+            ".claude/CLAUDE.md",
+            ".codex/AGENTS.md",
+            ".config/opencode/AGENTS.md",
+            ".qwen/QWEN.md",
+            ".copilot/copilot-instructions.md",
+            ".config/crush/CRUSH.md",
+            ".gemini/GEMINI.md",
+            ".omp/agent/AGENTS.md",
+            ".kimi-code/AGENTS.md",
+            ".minimax/AGENTS.md",
+            ".kiro/steering/AGENTS.md",
+            ".config/amp/AGENTS.md",
+            ".commandcode/AGENTS.md",
+        )
+
+    private val GLOBAL_FILES_HIDING_CLAUDE_MD = listOf(".pi/agent/AGENTS.md", ".ori/AGENTS.md")
+
+    fun globalFiles(home: File): List<File> =
+        GLOBAL_FILES.map { File(home, it) } +
+            GLOBAL_FILES_HIDING_CLAUDE_MD.map { File(home, it) }.filterNot { it.resolveSibling("CLAUDE.md").exists() }
 
     private val GLOBAL_POINTER =
         """
@@ -16,6 +38,8 @@ internal object AgentGuide {
         """.trimIndent() + "\n"
 
     private const val LINUX_SECTION = "\n\n## This Linux"
+
+    private const val STORAGE = "{storage}"
 
     private val GUIDE =
         """
@@ -38,15 +62,17 @@ internal object AgentGuide {
 
         ## Files and apps
 
-        /sdcard is the phone's own storage, but it shows only the files Linux put there itself: save files for the
-        user's other apps in /sdcard/Download or /sdcard/Documents (pictures in /sdcard/Pictures). The user's other
+        $STORAGE
+        Save files for the user's other apps in /sdcard/Download or /sdcard/Documents (pictures in /sdcard/Pictures). The user's other
         files are in the phone folders they let Linux reach, which have no path: `omalauncher folders` lists them,
         `omalauncher ls`, `get` and `put` list and copy files in and out, and `omalauncher pick` lets the user choose
         any file on the phone. What the user shares to Linux from another app's share sheet is saved in ~/Downloads,
         text and links as a shared-<date>-<time>.txt file.
 
         xdg-open opens http(s) links in Android's browser; `omarchy-edit <file>` opens a file in the launcher's
-        editor and `omarchy-files [folder]` its file manager; GUI apps (Wayland) open as windows on the launcher.
+        editor and `omarchy-files [folder]` its file manager; `omaterminal` opens a terminal window and
+        `omarchy-voice` the voice screen, where the user talks with an agent. GUI apps (Wayland) open as windows on
+        the launcher.
 
         ## Widgets, apps and panels
 
@@ -72,12 +98,22 @@ internal object AgentGuide {
         holds more widgets to learn from or move up to use. Scripts and hooks can set a running widget's state or
         refresh it with `owl-send <file> set <state> <value>` and `owl-send <file> refresh`.
 
+        The launcher's store has reviewed widgets, faces, apps, panels and wallpapers by others, which only the user
+        installs, on the phone. docs/sharing.md says how to publish one there or share a file as a link.
+
         ## The launcher's look and home
 
         The launcher's look (theme, the wallpapers of home and the lock screen, an image or an animated one each, tile
         spacing and borders, corners, the system bars' colors, the terminals' font) is ~/${StyleStore.GUEST_DIR}/${StyleStore.FILE}; ${StyleStore.DEFAULTS} next to it lists
-        every setting with its default and range. Changes show within a second; ${StyleStore.ERRORS} there says what
-        was ignored and why.
+        every setting with its default and range, the gestures on home among them. Changes show within a second;
+        ${StyleStore.ERRORS} there says what was ignored and why.
+
+        A theme is a folder: Omarchy's are in ~/.local/share/omarchy/themes, the user's own in ~/.config/omarchy/themes,
+        where one with the same name overrides Omarchy's file by file. To make one, write
+        ~/.config/omarchy/themes/<name>/colors.toml (the name in lowercase letters, digits and dashes) with the keys
+        of one of Omarchy's, put images in backgrounds/ next to it, and set `theme = "<name>"` in ${StyleStore.FILE}. It
+        colors the launcher, the widgets, the terminals and the Linux apps. A theme is read when it's picked: to show
+        an edit to the one in use, set another, wait a second or two and set it again.
 
         Where everything on home is (pages in order, faces, widgets, pinned apps and folders, each tile's cell) is
         ~/${HomeStore.GUEST_DIR}/${HomeStore.FILE}; edit it to move, resize or pin things or reorder pages;
@@ -109,7 +145,7 @@ internal object AgentGuide {
 
     fun pointer(limits: BuildLimits) = GLOBAL_POINTER + "\n" + limits.abilities
 
-    fun guide(limits: BuildLimits) = GUIDE.replaceFirst(LINUX_SECTION, "\n\n" + limits.abilities + LINUX_SECTION.drop(1)) + limits.guide
+    fun guide(limits: BuildLimits) = GUIDE.replaceFirst(LINUX_SECTION, "\n\n" + limits.abilities + LINUX_SECTION.drop(1)).replaceFirst(STORAGE, limits.storage) + limits.guide
 
     fun guideCopy(limits: BuildLimits) =
         guide(limits).replaceFirst(

@@ -2,7 +2,7 @@
 <resources>
     <string name="app_name">Omalauncher</string>
     <string name="wallpaper_label">Omarchy</string>
-    <string name="wallpaper_description">Geçerli Omarchy temasının duvar kâğıdı. Sistem renkleri temayı izler.</string>
+    <string name="wallpaper_description">Geçerli Omarchy temasının duvar kâğıdı. Sistem renkleri temaya uyar.</string>
     <string name="activity_linux">Linux</string>
     <string name="activity_app">Uygulama</string>
     <string name="activity_files">Dosyalar</string>

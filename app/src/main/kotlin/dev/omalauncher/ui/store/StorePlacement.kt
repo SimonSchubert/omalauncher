@@ -65,22 +65,20 @@ private fun placeName(place: WallpaperPlace) =
 
 @Composable
 private fun gestureChoices(gestures: Gestures) =
-    listOf(
-        stringResource(R.string.gestures_swipe_up) to gestures::swipeUp,
-        stringResource(R.string.gestures_swipe_down) to gestures::swipeDown,
-        stringResource(R.string.gestures_double_tap) to gestures::doubleTap,
-    )
+    listOfNotNull(
+        R.string.gestures_swipe_up to gestures::swipeUp,
+        R.string.gestures_swipe_down to gestures::swipeDown,
+        (R.string.gestures_swipe_down_left to gestures::swipeDownLeft).takeIf { gestures.swipeDownLeft != Gestures.SAME },
+        (R.string.gestures_swipe_down_right to gestures::swipeDownRight).takeIf { gestures.swipeDownRight != Gestures.SAME },
+        R.string.gestures_double_tap to gestures::doubleTap,
+    ).map { (label, choice) -> stringResource(label) to choice }
 
 @Composable
 private fun gestureChoiceLabel(
     engine: WidgetEngine,
     gestures: Gestures,
     choice: String,
-) = when {
-    choice == Gestures.NONE -> stringResource(R.string.gestures_nothing)
-    choice == Gestures.LOCK && gestures.canLock -> stringResource(R.string.gestures_lock)
-    else -> engine.panels().firstOrNull { it.file.name == choice }?.name ?: choice.removeSuffix(".owl")
-}
+) = gestures.label(choice) ?: engine.panels().firstOrNull { it.file.name == choice }?.name ?: choice.removeSuffix(".owl")
 
 @Composable
 internal fun swipeUpText(

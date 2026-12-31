@@ -61,7 +61,7 @@
     <string name="voice_say_failed">Scusa, non ha funzionato.</string>
     <string name="voice_the_agent">l’agente</string>
     <string name="voice_note_allow_all">tutto ciò che chiede %1$s è consentito</string>
-    <string name="voice_note_ask_again">chiede di nuovo prima di ogni azione</string>
+    <string name="voice_note_ask_again">torna a chiedere prima di ogni azione</string>
     <string name="voice_note_task_stopped">l’ultima attività è stata interrotta; di’ “continua” per riprenderla</string>
     <string name="voice_note_cant_continue">impossibile continuare l’ultima conversazione; eccone una nuova</string>
     <string name="voice_cant_start">impossibile avviare %1$s: %2$s</string>
@@ -122,7 +122,7 @@
     <string name="voice_attach_paste">incolla</string>
     <string name="voice_attach_failed">non è stato possibile allegare l’immagine</string>
     <string name="voice_detach">rimuovi</string>
-    <string name="screen_ask_title">lasciare che un agente usi %1$s?</string>
+    <string name="screen_ask_title">consentire a un agente di usare %1$s?</string>
     <string name="screen_ask_detail">vuole toccare e scrivere lì. “consenti” vale 10 minuti, “sempre” finché non lo disattivi nelle impostazioni</string>
     <string name="screen_ask_no">no</string>
     <string name="screen_ask_allow">consenti</string>
@@ -134,7 +134,9 @@
     <string name="voice_screen_why">android permette a un agente di vedere lo schermo solo con un servizio di accessibilità. attiva quello di omalauncher nell’elenco che si apre: l’agente legge lo schermo, e tocca e scrive solo nelle app che consenti. lo stesso servizio blocca lo schermo con il doppio tocco</string>
     <string name="voice_message_waits">il tuo messaggio arriverà a %1$s quando avrà finito</string>
     <string name="voice_assistant">assistente del telefono</string>
-    <string name="voice_assistant_on">tieni premuto il tasto di accensione o scorri da un angolo in basso per parlare sopra qualsiasi app</string>
-    <string name="voice_assistant_off">scegli %1$s come app assistente digitale. poi tieni premuto il tasto di accensione o scorri da un angolo in basso per parlare sopra qualsiasi app</string>
-    <string name="voice_assistant_texts">android dà al suo assistente anche l’accesso ai tuoi sms e al registro chiamate. i widget non possono comunque usarli finché non lo consenti</string>
+    <string name="voice_assistant_on">tieni premuto il tasto di accensione o scorri da un angolo in basso per parlare da qualsiasi app</string>
+    <string name="voice_assistant_off">scegli %1$s come app assistente digitale. poi tieni premuto il tasto di accensione o scorri da un angolo in basso per parlare da qualsiasi app</string>
+    <string name="voice_assistant_texts">android dà al suo assistente anche l’accesso ai tuoi SMS e al registro chiamate. i widget non possono comunque usarli finché non lo consenti</string>
+    <string name="voice_no_tts">nessuna sintesi vocale su questo telefono: le risposte non vengono lette ad alta voce</string>
+    <string name="voice_cant_read_aloud">impossibile leggere la risposta ad alta voce; è installata una voce per la sua lingua?</string>
 </resources>

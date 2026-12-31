@@ -91,4 +91,14 @@
     <string name="editor_changed_message">Інша програма змінила цей файл після того, як ви його відкрили. Якщо перезаписати, зникнуть її зміни, якщо завантажити знову — ваші.</string>
     <string name="editor_overwrite">перезаписати</string>
     <string name="editor_reload">завантажити знову</string>
+    <string name="files_exists">%1$s уже існує</string>
+    <string name="files_invalid_name">неприпустима назва</string>
+    <string name="files_into_itself">не можна помістити папку в неї саму</string>
+    <string name="files_phone_folder_itself">саму папку телефона можна додати або прибрати в налаштуваннях (дозволи)</string>
+    <string name="files_phone_folder_needed">додайте папки телефона в налаштуваннях (дозволи); файли кладуться в них</string>
+    <string name="files_cant_create">не вдається створити %1$s</string>
+    <string name="files_cant_delete">не вдається видалити %1$s</string>
+    <string name="files_outside_linux">посилання веде за межі Linux</string>
+    <string name="files_gone">%1$s: більше не існує</string>
+    <string name="files_not_copyable">%1$s: не файл і не папка</string>
 </resources>

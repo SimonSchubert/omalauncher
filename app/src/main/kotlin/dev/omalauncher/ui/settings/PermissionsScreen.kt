@@ -28,6 +28,7 @@ import dev.omalauncher.net.LocalNetwork
 import dev.omalauncher.R
 import dev.omalauncher.ScreenAgent
 import dev.omalauncher.Runtime
+import dev.omalauncher.storage.PhoneStorage
 import dev.omalauncher.system.declares
 import dev.omalauncher.system.hasPermission
 import dev.omalauncher.ui.Mono
@@ -110,6 +111,19 @@ fun PermissionsScreen(
         tick
         val sdk = Build.VERSION.SDK_INT
         val notifications = context.getSystemService(NotificationManager::class.java)
+        val allFilesRow =
+            if (sdk >= Build.VERSION_CODES.R && PhoneStorage.canAskForAllFiles(context) && (runtime.bootstrap.wanted || PhoneStorage.hasAllFiles())) {
+                val allFiles: () -> Unit = { runCatching { context.startActivity(PhoneStorage.allFilesSettings(context)) } }
+                Permission(
+                    R.string.permissions_all_files,
+                    stringResource(R.string.permissions_all_files_uses, PhoneStorage.GUEST),
+                    PhoneStorage.hasAllFiles(),
+                    allFiles,
+                    allFiles,
+                )
+            } else {
+                null
+            }
         val rows =
             listOfNotNull(
                 Permission(
@@ -253,8 +267,9 @@ fun PermissionsScreen(
                 ),
             )
         Column(Modifier.verticalScroll(rememberScrollState()).padding(LocalPanelScrollEnd.current), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            if (runtime.bootstrap.wanted) PhoneFoldersRow(runtime.phoneFolders)
             BasicText(stringResource(R.string.permissions_note), style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small))
+            if (runtime.bootstrap.wanted) PhoneFoldersRow(runtime.phoneFolders)
+            allFilesRow?.let { PermissionRow(it) }
             for (row in rows) PermissionRow(row)
         }
     }

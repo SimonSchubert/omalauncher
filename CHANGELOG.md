@@ -4,6 +4,41 @@ The most important changes in each release. The Play Store notes for a release
 are in `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt`.
 Dates are when the build was uploaded to Play.
 
+## 2.5.0 (versionCode 64) – 2026-12-31
+
+- The store shows every entry's source code before you install it. Tapping an author lists everything they made, and
+  entries and author pages have a share button whose link opens them in the launcher.
+- Linux, agents, widgets and Files can reach every file on the phone at /sdcard, once "all files" is on in settings ›
+  permissions (GitHub and F-Droid builds only).
+- Sliding on Gboard's space bar moves the cursor in terminals and Linux apps (#101), and a hardware keyboard's number
+  pad and Caps Lock work there.
+- Eleven more coding agents, such as Copilot, Pi and Amp, know the phone in any folder.
+- Wallpapers are sharp at the screen's full size (#603).
+- Widgets: clocks and polled sources catch up after the phone slept, and changes made while a connected device was
+  unreachable sync once it's back. New in owl 37: grid.0.1 reads two levels, and parseTime takes a month without a day.
+- Fix: a crash on an arrow key right after typing, the Home button that stopped working after a touch (#639), widgets
+  and folders that lost their page or covered each other when the column count changed, edits lost when text changed
+  while the editor saved (#612), hard-linked files lost when moved to a phone folder, Voice not hearing Japanese,
+  Korean, Chinese and Vietnamese, Motorola's lock screen stretching the logo over live wallpapers (#631), and a
+  built-in terminal that lost its card in recent apps (#638). About one in 200 of Arch Linux ARM's images was refused
+  by Linux's setup.
+
+## 2.4.0 (versionCode 63) – 2026-12-29
+
+- Swiping down on home and double tap can open Android's notifications, its quick settings or any app, and the left and
+  right half of the screen can each do their own (#371, #520). Widgets can open the notifications and quick settings too.
+- The launcher comes in Catalan (#277), Croatian, Bulgarian and Slovenian, and the other translations read better.
+- Community themes are a tab in the store, and animated wallpapers play in the store and in settings › style.
+- Linux's setup checks Arch Linux ARM's signature on the system it downloads (#617), and setup and updates recover when
+  Android stops the launcher while packages are being installed.
+- Linux runs on proot 5.1.107.106, which starts programs faster, and OpenGL apps on the GPU on Mesa 26.2.8.
+- Fix: crashes from a sensor that sends NaN, too many open files while typing, a style.toml or export the launcher can't
+  read, a full disk, a folder linked to itself, widgets with far too much text, and closing Voice right after opening it
+  on Android 13. Linux apps didn't open again once their card was gone from recent apps (#638). Large folders on home
+  ran under the bottom bar (#627), apps opened from home were missing from the recent apps (#637), and calendar icons
+  kept the day they were first drawn (#615). The key bar's copy and paste typed 5~ and 2~ in the built-in terminal, and
+  Gboard corrected what was typed there.
+
 ## 2.3.0 (versionCode 62) – 2026-12-25
 
 - Omalauncher can be the phone's assistant: hold the power button or swipe in from a corner, and the voice orb pops up

@@ -30,6 +30,7 @@ import dev.omalauncher.linux.GuestImages
 import dev.omalauncher.wayland.Keys
 import dev.omalauncher.widgets.lang.KeyNames
 import kotlin.concurrent.thread
+import kotlin.math.abs
 import dev.omalauncher.theme.LauncherStyle
 
 enum class Latch { Off, Once, Locked }
@@ -45,6 +46,8 @@ interface WindowKeys {
         code: Int,
         pressed: Boolean,
     )
+
+    fun capsLock(on: Boolean)
 
     fun typeCodePoint(cp: Int)
 
@@ -87,9 +90,15 @@ class KeyboardBridge(
         // Volume buttons stay Android's; their scancodes would otherwise reach the window as KEY_VOLUMEUP/DOWN. So do
         // Back and a gamepad's buttons: B is Back once nothing takes it, the way out of a window or a terminal tile.
         if (event.keyCode in volumeKeys || event.keyCode == KeyEvent.KEYCODE_BACK || KeyEvent.isGamepadButton(event.keyCode)) return false
-        val code = Keys.evdev(event) ?: event.scanCode.takeIf { it > 0 } ?: return false
+        val numpad = Keys.numpadText(event.keyCode, event.isNumLockOn)
         if (windows?.focused != true && target == null) return false
+        if (numpad != null) {
+            if (event.action == KeyEvent.ACTION_DOWN) type(numpad)
+            return true
+        }
+        val code = Keys.numpadMove(event.keyCode, event.isNumLockOn) ?: Keys.evdev(event) ?: event.scanCode.takeIf { it > 0 } ?: return false
         if (!Keys.isModifier(code)) {
+            if (event.action == KeyEvent.ACTION_DOWN) capsLock(event.isCapsLockOn)
             holdImplied(event.metaState)
         } else if (event.action == KeyEvent.ACTION_DOWN) {
             implied -= code
@@ -105,6 +114,7 @@ class KeyboardBridge(
     ) {
         if (event.action == KeyEvent.ACTION_UP && code == swallowUp) {
             swallowUp = null
+            if (code in down) key(code, false)
             return
         }
         if (event.action == KeyEvent.ACTION_UP && code !in down) return
@@ -129,6 +139,7 @@ class KeyboardBridge(
 
     fun type(text: CharSequence) {
         liftImplied()
+        capsLock(false)
         for (cp in text.codePoints().toArray()) {
             val mapped = if (cp <= 0xffff) KeyNames.forChar(cp.toChar()) else null
             if (mapped == null) {
@@ -258,6 +269,10 @@ class KeyboardBridge(
         target?.key(code, pressed) ?: windows?.key(code, pressed)
     }
 
+    private fun capsLock(on: Boolean) {
+        target?.capsLock(on) ?: windows?.capsLock(on)
+    }
+
     fun composing(text: CharSequence) {
         target?.composing(text)
     }
@@ -363,20 +378,43 @@ class KeyboardSink(
         outAttrs.imeOptions = EditorInfo.IME_FLAG_NO_FULLSCREEN or EditorInfo.IME_FLAG_NO_EXTRACT_UI
         // So Gboard's clipboard and screenshot suggestions can insert an image, see [KeyboardBridge.insertImage].
         outAttrs.contentMimeTypes = arrayOf("image/*")
+        val line = if (gboard()) TypedLine() else null
         return object : BaseInputConnection(this, false) {
             private var restartAfterEnter = false
+
+            override fun getTextBeforeCursor(
+                length: Int,
+                flags: Int,
+            ): CharSequence? = line?.before(length) ?: super.getTextBeforeCursor(length, flags)
+
+            override fun getTextAfterCursor(
+                length: Int,
+                flags: Int,
+            ): CharSequence? = line?.after(length) ?: super.getTextAfterCursor(length, flags)
+
+            override fun setSelection(
+                start: Int,
+                end: Int,
+            ): Boolean {
+                if (line == null || start != end || composing.isNotEmpty()) return super.setSelection(start, end)
+                val by = line.moveTo(start)
+                repeat(abs(by)) { bridge.tap(if (by < 0) Keys.KEY_LEFT else Keys.KEY_RIGHT) }
+                return true
+            }
 
             override fun setComposingText(
                 text: CharSequence,
                 newCursorPosition: Int,
             ): Boolean {
                 composing = text
+                line?.compose(text)
                 return true
             }
 
             override fun finishComposingText(): Boolean {
                 bridge.type(composing)
                 composing = ""
+                line?.finishComposing()
                 return true
             }
 
@@ -386,6 +424,7 @@ class KeyboardSink(
             ): Boolean {
                 composing = ""
                 bridge.type(text)
+                line?.type(text)
                 return true
             }
 
@@ -393,7 +432,9 @@ class KeyboardSink(
                 beforeLength: Int,
                 afterLength: Int,
             ): Boolean {
-                repeat(beforeLength.coerceAtLeast(1)) { bridge.tap(Keys.KEY_BACKSPACE) }
+                val length = beforeLength.coerceAtLeast(1)
+                repeat(length) { bridge.tap(Keys.KEY_BACKSPACE) }
+                line?.delete(length)
                 return true
             }
 
@@ -412,6 +453,8 @@ class KeyboardSink(
                 composing = ""
                 repeat(end - start) { bridge.tap(Keys.KEY_BACKSPACE) }
                 bridge.type(text)
+                line?.delete(end - start)
+                line?.type(text)
                 return true
             }
 
@@ -438,6 +481,10 @@ class KeyboardSink(
                     val enter = event.keyCode in enterKeys
                     if (enter && event.action == KeyEvent.ACTION_DOWN && typeComposing()) restartAfterEnter = true
                     bridge.handle(event)
+                    if (event.action == KeyEvent.ACTION_DOWN) {
+                        if (enter) line?.enter()
+                        if (event.keyCode == KeyEvent.KEYCODE_DEL) line?.delete(1)
+                    }
                     // Android drops what the keyboard still sends on a connection from before a restart, the release too.
                     if (enter && event.action == KeyEvent.ACTION_UP && restartAfterEnter) {
                         restartAfterEnter = false
@@ -450,6 +497,8 @@ class KeyboardSink(
     }
 
     private fun imm() = context.getSystemService(InputMethodManager::class.java)
+
+    private fun gboard() = Settings.Secure.getString(context.contentResolver, Settings.Secure.DEFAULT_INPUT_METHOD).orEmpty().startsWith(GBOARD)
 
     private fun cjkKeyboard(): Boolean {
         val subtype = imm().currentInputMethodSubtype ?: return false
@@ -509,6 +558,8 @@ internal fun typingKeys(
         if (added) add(Keys.KEY_LEFTSHIFT to false)
         lifted.forEach { add(it to true) }
     }
+
+private const val GBOARD = "com.google.android.inputmethod.latin/"
 
 private val cjkLanguages = setOf("zh", "ja", "ko")
 

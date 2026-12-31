@@ -39,7 +39,7 @@
     <string name="voice_step_write">skriver %1$s</string>
     <string name="voice_step_edit">redigerar %1$s</string>
     <string name="voice_step_delete">raderar %1$s</string>
-    <string name="voice_step_search">söker %1$s</string>
+    <string name="voice_step_search">söker efter %1$s</string>
     <string name="voice_step_web">söker på webben: %1$s</string>
     <string name="voice_step_subtask">deluppgift: %1$s</string>
     <string name="voice_step_plan">planerar</string>
@@ -130,10 +130,12 @@
     <string name="voice_screen">skärm</string>
     <string name="voice_screen_on">agenten kan se och använda skärmen</string>
     <string name="voice_screen_off">agenten kan inte se skärmen</string>
-    <string name="voice_screen_why">android låter bara en agent se skärmen genom en tillgänglighetstjänst. slå på omalaunchers i listan som öppnas: agenten läser då skärmen, och trycker och skriver bara i appar du tillåter. samma tjänst låser skärmen vid dubbeltryck</string>
+    <string name="voice_screen_why">i android kan en agent bara se skärmen genom en tillgänglighetstjänst. slå på omalaunchers tjänst i listan som öppnas: agenten läser då skärmen, och trycker och skriver bara i appar du tillåter. samma tjänst låser skärmen vid dubbeltryck</string>
     <string name="voice_message_waits">ditt meddelande går till %1$s när det här är klart</string>
     <string name="voice_assistant">telefonens assistent</string>
     <string name="voice_assistant_on">håll in strömknappen eller svep in från ett nedre hörn för att prata över vilken app som helst</string>
     <string name="voice_assistant_off">välj %1$s som digital assistentapp. håll sedan in strömknappen eller svep in från ett nedre hörn för att prata över vilken app som helst</string>
-    <string name="voice_assistant_texts">android ger också sin assistent dina sms och din samtalslogg. widgetar kan ändå inte använda dem förrän du tillåter det</string>
+    <string name="voice_assistant_texts">android ger också sin assistent dina sms och din samtalshistorik. widgetar kan ändå inte använda dem förrän du tillåter det</string>
+    <string name="voice_no_tts">telefonen har ingen text till tal: svaren läses inte upp</string>
+    <string name="voice_cant_read_aloud">svaret kunde inte läsas upp; finns det en röst installerad för språket?</string>
 </resources>

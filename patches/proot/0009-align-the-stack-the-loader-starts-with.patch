@@ -1,0 +1,63 @@
+execve: keep the stack aligned when the loader starts
+
+The load script lies right below the initial stack, and the loader starts
+with the stack pointer on it. Its strings are padded to 16 bytes, which
+arm64 demands of the stack pointer, but the script itself is a number of
+8-byte words: 5.1.107.106 gave its last statement one more (ptracer), and
+since then the loader starts with the stack pointer 8 bytes off. Any access
+through it is a SIGBUS then. The loader GCC builds saves a register there,
+so with it no program starts at all; the one the NDK's clang builds happens
+not to touch the stack.
+
+The padding now accounts for the size of the script too.
+
+diff --git a/src/execve/exit.c b/src/execve/exit.c
+index dd2776a..f0694ab 100644
+--- a/src/execve/exit.c
++++ b/src/execve/exit.c
+@@ -275,11 +275,24 @@ static int transfer_load_script(Tracee *tracee)
+ 	string3_size = (tracee->load_info->raw_path == tracee->load_info->user_path ? 0
+ 			: strlen(tracee->load_info->raw_path) + 1);
+ 
++	/* Compute the size of the load script.  */
++	script_size =
++		LOAD_STATEMENT_SIZE(*statement, open)
++		+ (LOAD_STATEMENT_SIZE(*statement, mmap)
++			* talloc_array_length(tracee->load_info->mappings))
++		+ (tracee->load_info->interp == NULL ? 0
++			: LOAD_STATEMENT_SIZE(*statement, open)
++			+ (LOAD_STATEMENT_SIZE(*statement, mmap)
++				* talloc_array_length(tracee->load_info->interp->mappings)))
++		+ (needs_executable_stack ? LOAD_STATEMENT_SIZE(*statement, make_stack_exec) : 0)
++		+ LOAD_STATEMENT_SIZE(*statement, start);
++
+ 	/* A padding will be appended at the end of the load script
+ 	 * (a.k.a "strings area") to ensure this latter is aligned to
+ 	 * a word boundary, for the sake of performance
+-	 * (or 16 bytes, since AArch64 needs SP 16-bytes-aligned). */
+-	padding_size = (stack_pointer - string1_size - string2_size - string3_size)
++	 * (or 16 bytes, since AArch64 needs SP 16-bytes-aligned: it
++	 * points to the load script, whose size matters too). */
++	padding_size = (stack_pointer - string1_size - string2_size - string3_size - script_size)
+ #ifdef ARCH_ARM64
+ 		        % 16;
+ #else
+@@ -293,18 +306,6 @@ static int transfer_load_script(Tracee *tracee)
+ 			? string1_address
+ 			: stack_pointer - strings_size + string1_size + string2_size);
+ 
+-	/* Compute the size of the load script.  */
+-	script_size =
+-		LOAD_STATEMENT_SIZE(*statement, open)
+-		+ (LOAD_STATEMENT_SIZE(*statement, mmap)
+-			* talloc_array_length(tracee->load_info->mappings))
+-		+ (tracee->load_info->interp == NULL ? 0
+-			: LOAD_STATEMENT_SIZE(*statement, open)
+-			+ (LOAD_STATEMENT_SIZE(*statement, mmap)
+-				* talloc_array_length(tracee->load_info->interp->mappings)))
+-		+ (needs_executable_stack ? LOAD_STATEMENT_SIZE(*statement, make_stack_exec) : 0)
+-		+ LOAD_STATEMENT_SIZE(*statement, start);
+-
+ 	/* Allocate enough room for both the load script and the
+ 	 * strings area.  */
+ 	buffer_size = script_size + strings_size;
