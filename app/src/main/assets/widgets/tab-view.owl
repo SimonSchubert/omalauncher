@@ -12,8 +12,9 @@ panel "tab view" {
   source d = android.drawer
   // Home's pages as JSON: the columns, the rows in use, then each page's number, its face's name and its tiles with
   // the cells they sit in. It reads layout.toml with awk, which is part of Arch's base, so there is nothing to
-  // install; a page's widget is named by its own file's `widget "…"`, not by the file name. Every 5 s while the
-  // panel shows, so a change made meanwhile shows. `optional`: without Linux there is no home to read, and it says so.
+  // install; a page's widget is named by its own file's `widget "…"`, not by the file name. Every 60 s while the
+  // panel is picked, so a change made meanwhile shows without polling awk every few seconds. `optional`: without
+  // Linux there is no home to read, and it says so.
   source home = cmd("""
     awk -v wdir="$HOME/.config/omalauncher/widgets" '
     # layout.toml as the tab view needs it: the columns, the rows in use, and every page with its face or its tiles.
@@ -257,7 +258,7 @@ panel "tab view" {
       printf "]}\n"
     }
     ' "$HOME/.config/omalauncher/home/layout.toml"
-  """) every 5s json status optional
+  """) every 60s json status optional
 
   let pages = home.out.pages ?? []
   let cols = home.out.columns ?? 6
