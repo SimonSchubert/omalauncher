@@ -56,6 +56,7 @@ import dev.omalauncher.theme.LauncherStyle
 import dev.omalauncher.theme.Palette
 import dev.omalauncher.ui.home.TileField
 import dev.omalauncher.ui.keyStepped
+import dev.omalauncher.ui.laysOutTextBeforeKeys
 import dev.omalauncher.ui.leavesUpDown
 import dev.omalauncher.widgets.lang.Null
 import dev.omalauncher.widgets.lang.Num
@@ -228,6 +229,7 @@ internal fun InputNode(
             onValueChange = ::edit,
             modifier =
                 (if (sized) mod else mod.fillMaxWidth())
+                    .laysOutTextBeforeKeys()
                     // Compose's BasicTextField consumes long-presses on Main before onLongPress can claim them (#454).
                     .then(
                         if (claim == null) {

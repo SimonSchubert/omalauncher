@@ -255,7 +255,7 @@ e69c684aae7a4df4a402e98bf70172f2	watching	58	ANR in a coroutine channel, Infinix
 b7e23e6bd4616f4e1d92a7ab66485dcd	watching	58	ANR evaluating a widget expression on the main thread; the two-second limit (#532), first in 62, may cover it
 c0521981bc0231519e5d7b086ea4f7bc	watching	58	ANR evaluating a widget expression on the main thread; the two-second limit (#532), first in 62, may cover it
 df372d2f66066251ff7a80dd2550c694	watching	58	ANR evaluating a widget expression on the main thread; the two-second limit (#532), first in 62, may cover it
-7af7f3e79e19c3492c557220e51af142	watching	60	offset out of bounds inside a Compose text field on a right arrow key, Honor X7c, 1 user; not reproduced in the prompt bar on API 37, not even with keys queued while the app was stopped
+7af7f3e79e19c3492c557220e51af142	fixed-in	64	offset out of bounds inside a Compose text field on a right arrow key, Honor X7c on API 34: Compose handles keys before the new text is laid out, reproduced on API 37 only by holding back drawing; fields now lay out their text before a key
 181abac5b3d107b5e801f93fbd8f4b07	watching	60	ANR in Compose snapshot and insets code, one Hotwav report, cause unknown
 bd6dc29614a9e9ffde605cdc370ad2b1	watching	58	ANR while evaluating a widget, Redmi Note 13 Pro; the 2 s limit (#532, first in 62) may cover it
 c7eabceeb41edb463a4a36dfcf2e1065	not-app	60	NullPointerException in ConfigurationController before any app code runs, Galaxy M16
