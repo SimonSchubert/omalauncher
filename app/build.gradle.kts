@@ -24,8 +24,8 @@ android {
 
     defaultConfig {
         applicationId = "dev.omalauncher"
-        versionCode = 63
-        versionName = "2.4.0"
+        versionCode = 64
+        versionName = "2.5.0"
         minSdk = 29
         targetSdk = 37
         ndk { abiFilters += "arm64-v8a" }
