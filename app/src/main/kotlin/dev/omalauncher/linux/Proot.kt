@@ -16,7 +16,7 @@ import kotlin.concurrent.thread
 class Proot(
     private val context: Context,
     private val dataBinds: List<Pair<String, File>>,
-) {
+) : GuestProcesses {
     private val nativeDir = File(context.applicationInfo.nativeLibraryDir)
     val filesDir: File = context.filesDir
     val rootfs = File(filesDir, "arch")
@@ -51,7 +51,7 @@ class Proot(
         prefs.edit { putBoolean(CPU_PINNING, on) }
     }
 
-    @Volatile var stopped = false
+    @Volatile override var stopped = false
 
     private val fastLaneSource = File(nativeDir, "libfastpath.so")
     private val fastLane = File(rootfs, FAST_LANE.removePrefix("/"))
@@ -110,7 +110,7 @@ class Proot(
     }
 
     /** Call once, before any guest runs. */
-    fun prepare() {
+    override fun prepare() {
         discardTmp()
         LauncherData.deleteTree(runtimeDir)
         runtimeDir.mkdirs()
@@ -148,7 +148,7 @@ class Proot(
         Pacman.dropUnfinished(File(rootfs, "var/lib/pacman/local")).takeIf { it.isNotEmpty() }?.let { Log.w("proot", "unfinished pacman entries dropped: $it") }
     }
 
-    fun stop() {
+    override fun stop() {
         stopped = true
         killAll()
         releasePacman()
@@ -228,7 +228,7 @@ class Proot(
      * they go too, found by their executable, proot's loader. Our own
      * processes are the only ones whose /proc entries we can read.
      */
-    fun killAll() {
+    override fun killAll() {
         val proot = File(nativeDir, "libproot.so").path
         val loader = File(nativeDir, "libproot-loader.so").path
         for (dir in File("/proc").listFiles().orEmpty()) {

@@ -107,13 +107,13 @@ class Bootstrap(
     private val agents: AgentStore,
     private val pacman: Pacman,
     private val provisioner: Provisioner,
-) {
+) : LinuxSetup {
     private val _state = MutableStateFlow<LinuxState>(LinuxState.Checking)
     val state = _state.asStateFlow()
 
-    val isInstalled get() = _state.value == LinuxState.Installed
+    override val isInstalled get() = _state.value == LinuxState.Installed
 
-    val wanted get() = journal.setupComplete || choiceFile.exists()
+    override val wanted get() = journal.setupComplete || choiceFile.exists()
 
     private val _updates = MutableStateFlow<JobState>(JobState.Idle)
     val updates = _updates.asStateFlow()
@@ -180,7 +180,7 @@ class Bootstrap(
         run()
     }
 
-    suspend fun run() =
+    override suspend fun run() =
         withContext(Dispatchers.IO) {
             try {
                 when {
@@ -203,7 +203,7 @@ class Bootstrap(
             }
         }
 
-    fun installedWhileStopped(): Boolean {
+    override fun installedWhileStopped(): Boolean {
         if (!journal.setupComplete) return false
         _state.value = LinuxState.Installed
         return true
@@ -219,7 +219,7 @@ class Bootstrap(
      * Stops an install that hasn't completed: the download and the unpack stop at their next block. The caller kills
      * guest commands, waits for [run] to return, then calls [remove]. False when there's nothing to cancel.
      */
-    fun cancel(): Boolean {
+    override fun cancel(): Boolean {
         if (!cancellable) return false
         cancelled = true
         connection?.disconnect()
@@ -230,7 +230,7 @@ class Bootstrap(
         if (cancelled) throw CancellationException("cancelled")
     }
 
-    suspend fun install(picked: List<Agent>) {
+    override suspend fun install(picked: List<Agent>) {
         choose(picked)
         run()
     }
@@ -239,7 +239,7 @@ class Bootstrap(
      * Deletes the rootfs and what we recorded about it. Callers stop guest
      * processes first. Launcher data (themes, widgets) lives outside it and stays.
      */
-    suspend fun remove() =
+    override suspend fun remove() =
         withContext(Dispatchers.IO) {
             _state.value = LinuxState.Removing
             backlog = emptyList()

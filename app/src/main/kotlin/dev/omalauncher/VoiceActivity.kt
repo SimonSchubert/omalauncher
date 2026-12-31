@@ -22,7 +22,7 @@ class VoiceActivity : LauncherActivity() {
             finishAndRemoveTask()
             return
         }
-        if (runtime.linuxStopped) {
+        if (runtime.linux.stopped) {
             runtime.openSettings(SettingsPage.Linux)
             finishAndRemoveTask()
             return

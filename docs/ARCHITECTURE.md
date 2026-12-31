@@ -320,7 +320,7 @@ guest environment carry no state across an update. A guest command's leftover
 children die when it exits (`--kill-on-exit`), except an app's, whose command
 may only start it (`Proot.process`, `Runtime.launchApp`).
 
-Settings › Linux can stop an installed Linux (`Runtime.stopLinux`): every
+Settings › Linux can stop an installed Linux (`LinuxSession.stop`): every
 guest process is killed, the foreground service goes, and `Proot.process`
 refuses to start another until it's started again. The `linux_stopped`
 preference keeps it stopped across restarts; meanwhile the Wayland server and
