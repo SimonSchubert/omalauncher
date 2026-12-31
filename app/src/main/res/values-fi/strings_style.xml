@@ -177,4 +177,5 @@
     <string name="gestures_swipe_down_right">pyyhkäisy alas, oikea puoli</string>
     <string name="gestures_same">sama kuin pyyhkäisy alas</string>
     <string name="gestures_app">sovellus…</string>
+    <string name="style_private_apps">yksityisen tilan sovellukset</string>
 </resources>

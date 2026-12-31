@@ -168,4 +168,5 @@
     <string name="gestures_swipe_down_right">σύρσιμο προς τα κάτω, δεξί μισό</string>
     <string name="gestures_same">όπως το σύρσιμο προς τα κάτω</string>
     <string name="gestures_app">μια εφαρμογή…</string>
+    <string name="style_private_apps">εφαρμογές ιδιωτικού χώρου</string>
 </resources>

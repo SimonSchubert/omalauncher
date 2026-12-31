@@ -35,7 +35,7 @@ internal sealed interface AppHit {
         override val key get() = "a:" + app.key
         override val label get() = app.label
         override val spoken get() = app.spoken
-        override val alias get() = if (app.profile != null) "${app.label} ${if (app.clone) "clone" else "work"}" else null
+        override val alias get() = app.profile?.let { "${app.label} ${app.profileKind?.word ?: "work"}" }
 
         override val hasDot get() = NotificationDots.has(app.component.packageName, app.profile)
 
@@ -55,7 +55,7 @@ internal sealed interface AppHit {
         override val key get() = "s:" + shortcut.key
         override val label get() = shortcut.label
         override val spoken get() = shortcut.spoken
-        override val alias get() = if (shortcut.profile != null) "${shortcut.label} ${if (shortcut.clone) "clone" else "work"}" else null
+        override val alias get() = shortcut.profile?.let { "${shortcut.label} ${shortcut.profileKind?.word ?: "work"}" }
 
         override val hasDot get() = NotificationDots.has(shortcut.ref.packageName, shortcut.profile, shortcut.ref.id)
 
@@ -103,8 +103,8 @@ internal val AppHit.kind: String
 internal val AppHit.profileKind: String?
     get() =
         when (this) {
-            is AppHit.Android -> app.profile?.let { if (app.clone) "clone" else "work" }
-            is AppHit.Shortcut -> shortcut.profile?.let { if (shortcut.clone) "clone" else "work" }
+            is AppHit.Android -> app.profileKind?.word
+            is AppHit.Shortcut -> shortcut.profileKind?.word
             else -> null
         }
 
@@ -193,7 +193,15 @@ internal fun appIconOf(
 internal fun familiarApps(
     runtime: Runtime,
     limit: Int,
-): List<AppHit> = (recentApps(runtime, limit) + allApps(runtime)).distinctBy { it.key }.take(limit)
+): List<AppHit> = (recentApps(runtime, limit) + allApps(runtime)).filterNot { it.hiddenPrivate(runtime) }.distinctBy { it.key }.take(limit)
+
+internal fun AppHit.hiddenPrivate(runtime: Runtime): Boolean =
+    LauncherStyle.hidePrivateAppsWhenLocked &&
+        when (this) {
+            is AppHit.Android -> app.privateSpace && runtime.androidApps.paused(app.profile)
+            is AppHit.Shortcut -> shortcut.privateSpace && runtime.androidApps.paused(shortcut.profile)
+            else -> false
+        }
 
 internal fun recentApps(
     runtime: Runtime,

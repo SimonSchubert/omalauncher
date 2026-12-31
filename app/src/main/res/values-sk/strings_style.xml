@@ -172,4 +172,5 @@
     <string name="gestures_swipe_down_right">potiahnutie nadol, pravá polovica</string>
     <string name="gestures_same">rovnako ako potiahnutie nadol</string>
     <string name="gestures_app">aplikácia…</string>
+    <string name="style_private_apps">aplikácie súkromného priestoru</string>
 </resources>
