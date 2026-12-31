@@ -11,6 +11,8 @@ import java.io.File
 import java.io.IOException
 import kotlin.concurrent.thread
 
+private const val LINUX_LABEL = "Linux"
+
 private const val TAG = "wl.clipboard"
 
 private val TEXT_MIMES = listOf("text/plain;charset=utf-8", "UTF8_STRING", "text/plain", "TEXT", "STRING")
@@ -26,8 +28,16 @@ interface SystemClipboard {
 
     fun setText(text: String)
 
-    fun stamp(): Long
+    fun stamp(): Long?
+
+    fun isFromLinux(): Boolean
 }
+
+internal fun linuxCopyStands(
+    copied: Long?,
+    visible: Long?,
+    fromLinux: Boolean,
+) = visible == null || visible == copied || copied == null && fromLinux
 
 class Selection(
     private val server: WaylandServer,
@@ -38,14 +48,14 @@ class Selection(
 
     private var once: String? = null
 
-    private var stamp = 0L
+    private var stamp: Long? = null
 
     fun set(source: DataSource?) {
         if (source === this.source) return
         once = null
         this.source?.cancel()
         this.source = source
-        stamp = system?.stamp() ?: 0L
+        stamp = system?.stamp()
         if (source != null) mirror(source)
         offerToFocus()
     }
@@ -68,7 +78,11 @@ class Selection(
 
     private fun refresh(): Boolean {
         val src = source ?: return false
-        if (system?.stamp() == stamp) return true
+        val visible = system?.stamp()
+        if (linuxCopyStands(stamp, visible, system?.isFromLinux() == true)) {
+            stamp = visible ?: stamp
+            return true
+        }
         source = null
         src.cancel()
         return false
@@ -291,14 +305,16 @@ class AndroidClipboard(
     private fun imagePath(item: ClipData.Item): String? {
         val uri = item.uri ?: return null
         val mime = runCatching { context.contentResolver.getType(uri) }.getOrNull()?.takeIf { it.startsWith("image/") } ?: return null
-        val stamp = stamp()
+        val stamp = stamp() ?: 0L
         val file = saved?.takeIf { stamp == savedStamp && it.exists() } ?: images.save(uri, mime) ?: return null
         savedStamp = stamp
         saved = file
         return images.guestPath(file)
     }
 
-    override fun setText(text: String) = manager.setPrimaryClip(ClipData.newPlainText("Linux", text))
+    override fun setText(text: String) = manager.setPrimaryClip(ClipData.newPlainText(LINUX_LABEL, text))
 
-    override fun stamp() = manager.primaryClipDescription?.timestamp ?: 0L
+    override fun stamp() = manager.primaryClipDescription?.timestamp
+
+    override fun isFromLinux() = manager.primaryClipDescription?.label == LINUX_LABEL
 }

@@ -220,4 +220,7 @@
     <string name="store_share_host_unexpected">%1$s 傳回了意外的內容</string>
     <string name="store_share_host_unreachable">無法連線到 %1$s</string>
     <string name="store_share_host_gone">已過期或已從 %1$s 刪除</string>
+    <string name="store_not_in_store">商店裡沒有 %1$s</string>
+    <string name="store_show_source">顯示原始碼</string>
+    <string name="store_hide_source">隱藏原始碼</string>
 </resources>

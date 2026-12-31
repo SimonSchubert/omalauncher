@@ -211,4 +211,7 @@
     <string name="store_share_host_unexpected">%1$s skickade något oväntat</string>
     <string name="store_share_host_unreachable">kan inte nå %1$s</string>
     <string name="store_share_host_gone">den har gått ut eller raderats från %1$s</string>
+    <string name="store_not_in_store">%1$s finns inte i butiken</string>
+    <string name="store_show_source">visa källkod</string>
+    <string name="store_hide_source">dölj källkod</string>
 </resources>

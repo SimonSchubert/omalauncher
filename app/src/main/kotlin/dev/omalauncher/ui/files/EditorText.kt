@@ -17,7 +17,7 @@ internal const val EDITOR_MAX_UNWRAPPED = 50_000
 internal sealed interface EditorFile {
     data class Text(
         val text: String,
-        val crlf: Boolean,
+        val original: String,
         val version: String,
     ) : EditorFile
 
@@ -27,7 +27,7 @@ internal sealed interface EditorFile {
 }
 
 internal fun readEditorFile(file: File): EditorFile {
-    if (!file.exists()) return EditorFile.Text("", crlf = false, version = sha256Hex(ByteArray(0)))
+    if (!file.exists()) return EditorFile.Text("", original = "", version = sha256Hex(ByteArray(0)))
     if (file.length() > EDITOR_MAX_BYTES) return EditorFile.TooBig
     val bytes = file.readBytes()
     if (bytes.any { it == 0.toByte() }) return EditorFile.Binary
@@ -43,16 +43,38 @@ internal fun readEditorFile(file: File): EditorFile {
             return EditorFile.Binary
         }
     if (text.count { it == '\n' } >= EDITOR_MAX_LINES) return EditorFile.TooBig
-    val crlf = "\r\n" in text
-    return EditorFile.Text(if (crlf) text.replace("\r\n", "\n") else text, crlf, sha256Hex(bytes))
+    return EditorFile.Text(text.replace("\r\n", "\n"), original = text, version = sha256Hex(bytes))
 }
 
 internal fun fitsUnwrapped(text: String) = text.lineSequence().none { it.length > EDITOR_MAX_UNWRAPPED }
 
-internal fun encodeEditorText(
+internal fun withLineEndingsOf(
+    original: String,
     text: String,
-    crlf: Boolean,
-): ByteArray = (if (crlf) text.replace("\n", "\r\n") else text).toByteArray()
+): String {
+    if ("\r\n" !in original) return text
+    val before = original.split('\n')
+    val lines = text.split('\n')
+    val old = before.map { it.removeSuffix("\r") }
+    val shorter = minOf(old.size, lines.size)
+    val same = (0 until shorter).firstOrNull { old[it] != lines[it] } ?: shorter
+    val sameAtEnd = (0 until shorter - same).firstOrNull { old[old.lastIndex - it] != lines[lines.lastIndex - it] } ?: (shorter - same)
+    var crlf = before[0].endsWith('\r')
+    return buildString(text.length + lines.size) {
+        for ((i, line) in lines.withIndex()) {
+            append(line)
+            if (i == lines.lastIndex) break
+            val from =
+                when {
+                    i >= lines.size - sameAtEnd -> i - lines.size + old.size
+                    i < old.size - sameAtEnd -> i
+                    else -> null
+                }
+            if (from != null && from < before.lastIndex) crlf = before[from].endsWith('\r')
+            append(if (crlf) "\r\n" else "\n")
+        }
+    }
+}
 
 internal fun indentUnit(text: String): String {
     var narrowest = Int.MAX_VALUE
@@ -94,4 +116,23 @@ internal fun findMatch(
             s.indexOf(query, from, ignoreCase = true).takeIf { it >= 0 } ?: s.indexOf(query, ignoreCase = true)
         }
     return hit.takeIf { it >= 0 }
+}
+
+internal class EditorSave {
+    var busy = false
+        private set
+
+    suspend fun save(
+        current: () -> CharSequence,
+        write: suspend (String) -> Boolean,
+    ): Boolean {
+        if (busy) return false
+        busy = true
+        try {
+            val snapshot = current().toString()
+            return write(snapshot) && current().contentEquals(snapshot)
+        } finally {
+            busy = false
+        }
+    }
 }

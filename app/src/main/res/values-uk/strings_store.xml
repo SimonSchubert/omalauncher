@@ -240,4 +240,7 @@
     <string name="store_share_host_unexpected">від %1$s надійшло щось неочікуване</string>
     <string name="store_share_host_unreachable">не вдається зв\'язатися з %1$s</string>
     <string name="store_share_host_gone">термін минув або віджет видалено з %1$s</string>
+    <string name="store_not_in_store">%1$s немає в магазині</string>
+    <string name="store_show_source">показати вихідний код</string>
+    <string name="store_hide_source">сховати вихідний код</string>
 </resources>

@@ -154,4 +154,23 @@ class GuestFsTest {
         link("/root/Downloads", "/root/Downloads")
         assertFalse(fs.isDir("/root/Downloads"))
     }
+
+    @Test fun aCopiedHardLinkIsAFileOfItsOwn() {
+        val real = hardLinked("/root/repo/notes.txt", "notes")
+        file("/root/other/keep.txt", "keep")
+        fs.paste(listOf("/root/repo"), "/root/other", move = false)
+        val copy = File(root, "root/other/repo/notes.txt")
+        assertFalse(Files.isSymbolicLink(copy.toPath()))
+        copy.writeText("edited")
+        assertEquals("notes", real.readText())
+        assertEquals("keep", read("/root/other/keep.txt"))
+    }
+
+    @Test fun onlyHardLinksCountAsTheirContent() {
+        val real = hardLinked("/root/notes.txt", "notes")
+        link("/root/alias.txt", "notes.txt")
+        val alias = File(root, "root/alias.txt")
+        assertEquals(real.canonicalFile, fs.contentOf(File(root, "root/notes.txt")).canonicalFile)
+        assertEquals(alias, fs.contentOf(alias))
+    }
 }

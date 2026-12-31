@@ -211,4 +211,7 @@
     <string name="store_share_host_unexpected">%1$s stuurde iets onverwachts</string>
     <string name="store_share_host_unreachable">kan %1$s niet bereiken</string>
     <string name="store_share_host_gone">hij is verlopen of verwijderd van %1$s</string>
+    <string name="store_not_in_store">%1$s staat niet in de winkel</string>
+    <string name="store_show_source">broncode tonen</string>
+    <string name="store_hide_source">broncode verbergen</string>
 </resources>

@@ -136,6 +136,13 @@ class Input(
         }
     }
 
+    fun capsLock(on: Boolean) {
+        val locked = if (on) lockedMods or MOD_LOCK else lockedMods and MOD_LOCK.inv()
+        if (locked == lockedMods) return
+        lockedMods = locked
+        keyboardFocus?.let { keyboardsOf(it.client).forEach(::sendModifiers) }
+    }
+
     private fun sendModifiers(k: KeyboardResource) {
         k.send(k.event(4).uint(server.nextSerial()).uint(depressedMods).uint(0).uint(lockedMods).uint(0))
     }

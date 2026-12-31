@@ -191,9 +191,10 @@ private fun EditorBody(
     val name = path.substringAfterLast('/')
 
     val state = remember { TextFieldState(unsaved?.text ?: file.text) }
+    val saving = remember { EditorSave() }
     var saved by remember { mutableStateOf(file.text) }
     var version by remember { mutableStateOf(unsaved?.version ?: file.version) }
-    var crlf by remember { mutableStateOf(file.crlf) }
+    var original by remember { mutableStateOf(file.original) }
     val dirty by remember { derivedStateOf { !state.text.contentEquals(saved) } }
     val indent = remember { indentUnit(file.text) }
     val canUnwrap = remember { fitsUnwrapped(state.text.toString()) }
@@ -215,35 +216,44 @@ private fun EditorBody(
         onExit()
     }
 
+    suspend fun write(
+        text: String,
+        overwrite: Boolean,
+        then: () -> Unit,
+    ): Boolean {
+        val opened = version
+        val content = withLineEndingsOf(original, text)
+        val bytes = content.toByteArray()
+        val written =
+            withContext(Dispatchers.IO) {
+                runCatching {
+                    // Written in place, so links, permissions and hard links stay as they were.
+                    val host = fs.host(path)
+                    if (!overwrite && changedSince(host, opened)) return@runCatching false
+                    host.parentFile?.mkdirs()
+                    host.writeBytes(bytes)
+                    true
+                }
+            }
+        written.onFailure { toast(resources.getString(R.string.editor_cant_save, name, resources.fileError(it))) }
+        when (written.getOrNull()) {
+            true -> {
+                version = sha256Hex(bytes)
+                original = content
+                saved = text
+            }
+            false -> changedOutside = ChangedOutside(then)
+            null -> {}
+        }
+        return written.getOrNull() == true
+    }
+
     fun save(
         overwrite: Boolean = false,
         then: () -> Unit = {},
     ) {
-        val text = state.text.toString()
-        val opened = version
-        val bytes = encodeEditorText(text, crlf)
         scope.launch {
-            val written =
-                withContext(Dispatchers.IO) {
-                    runCatching {
-                        // Written in place, so links, permissions and hard links stay as they were.
-                        val host = fs.host(path)
-                        if (!overwrite && changedSince(host, opened)) return@runCatching false
-                        host.parentFile?.mkdirs()
-                        host.writeBytes(bytes)
-                        true
-                    }
-                }
-            written.onFailure { toast(resources.getString(R.string.editor_cant_save, name, resources.fileError(it))) }
-            when (written.getOrNull()) {
-                true -> {
-                    version = sha256Hex(bytes)
-                    saved = text
-                    then()
-                }
-                false -> changedOutside = ChangedOutside(then)
-                null -> {}
-            }
+            if (saving.save({ state.text }) { text -> write(text, overwrite, then) }) then()
         }
     }
 
@@ -253,7 +263,7 @@ private fun EditorBody(
             read.onFailure { toast(resources.getString(R.string.editor_cant_read, name, resources.fileError(it))) }
             when (val now = read.getOrNull()) {
                 is EditorFile.Text -> {
-                    crlf = now.crlf
+                    original = now.original
                     version = now.version
                     saved = now.text
                     match = null

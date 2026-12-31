@@ -302,4 +302,7 @@
     <string name="store_share_host_unexpected">z %1$s przyszło coś nieoczekiwanego</string>
     <string name="store_share_host_unreachable">nie można połączyć się z %1$s</string>
     <string name="store_share_host_gone">link wygasł lub treść usunięto z %1$s</string>
+    <string name="store_not_in_store">%1$s nie ma w sklepie</string>
+    <string name="store_show_source">pokaż kod źródłowy</string>
+    <string name="store_hide_source">ukryj kod źródłowy</string>
 </resources>

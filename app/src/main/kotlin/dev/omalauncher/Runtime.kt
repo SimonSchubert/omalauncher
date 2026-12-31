@@ -7,6 +7,7 @@ import android.content.ComponentCallbacks
 import android.content.Context
 import android.content.res.Configuration
 import android.content.Intent
+import android.net.Uri
 import android.util.Log
 import android.view.KeyEvent
 import androidx.compose.runtime.getValue
@@ -82,6 +83,7 @@ import dev.omalauncher.widgets.WidgetEngine
 import dev.omalauncher.widgets.WidgetSpec
 import dev.omalauncher.widgets.app
 import dev.omalauncher.widgets.lang.Program
+import dev.omalauncher.widgets.market.StoreLink
 import dev.omalauncher.widgets.runtime.Dictation
 import dev.omalauncher.widgets.runtime.PhoneLocation
 import dev.omalauncher.widgets.runtime.StepCounter
@@ -492,6 +494,7 @@ class Runtime(
             }
         } else {
             terminalFont.write()
+            withContext(Dispatchers.IO) { dns.start() }
         }
         linux = true
         scope.launch { launcherFont.apply() }
@@ -628,6 +631,7 @@ class Runtime(
         name: String,
         agent: Agent? = null,
         builtIn: Boolean = builtInTerminal,
+        staysOpen: Boolean = command == null,
     ) {
         if (!linux) {
             openSettings(SettingsPage.Linux)
@@ -635,7 +639,9 @@ class Runtime(
         }
         if (builtIn) {
             val runs = agent ?: AGENTS.firstOrNull { it.name == name }
-            val window = terminalWindows.add(command, name, runs, terminalFont.sizeOf(command))
+            val shown = windowTasks().mapNotNull { (uri, _) -> uri.takeIf { it.host == TerminalWindows.HOST }?.lastPathSegment }.toSet()
+            val running = if (staysOpen) terminalWindows.withoutCard(command, name, shown) else null
+            val window = running ?: terminalWindows.add(command, name, runs, terminalFont.sizeOf(command))
             openWindowTask(name, runs, "omarchy://${TerminalWindows.HOST}/${window.id}")
             return
         }
@@ -670,7 +676,7 @@ class Runtime(
         if (app.exec == EDIT_COMMAND) return edit()
         if (app.exec == VOICE_COMMAND) return openVoice()
         if (app.exec == OMATERMINAL_COMMAND) return openOmaterminal()
-        if (app.terminal) return terminal(app.exec, app.name)
+        if (app.terminal) return terminal(app.exec, app.name, staysOpen = true)
         if (app.exec == TERMINAL_COMMAND && builtInTerminal) return terminal(null, app.name)
         // Single-instance apps exit on a second launch, showing nothing. Quickshell apps (App Finder) all share the
         // app_id org.quickshell; their window title is their name.
@@ -680,12 +686,14 @@ class Runtime(
         launchApp(app.exec)
     }
 
+    private fun windowTasks(): List<Pair<Uri, ActivityManager.AppTask>> =
+        context.getSystemService(ActivityManager::class.java).appTasks.mapNotNull { task ->
+            runCatching { task.taskInfo?.baseIntent?.data }.getOrNull()?.let { it to task }
+        }
+
     private fun showAgain(window: XdgToplevel): Boolean {
         val handle = wm.handleOf(window) ?: return false
-        val task =
-            context.getSystemService(ActivityManager::class.java).appTasks.firstOrNull {
-                runCatching { it.taskInfo?.baseIntent?.data?.lastPathSegment }.getOrNull() == handle
-            }
+        val task = windowTasks().firstOrNull { (uri, _) -> uri.host != TerminalWindows.HOST && uri.lastPathSegment == handle }?.second
         if (task == null) {
             wm.openAppWindow(handle)
             return true
@@ -714,6 +722,10 @@ class Runtime(
         homePage: Int? = null,
     ) {
         InstantActivity.startInstantly(context, SettingsActivity.intent(context, page, homePage))
+    }
+
+    fun openStoreLink(link: StoreLink) {
+        InstantActivity.startInstantly(context, SettingsActivity.intent(context, SettingsPage.Store, widgets.activePage, link))
     }
 
     fun openAppStore() = openSettings(SettingsPage.AppStore, widgets.activePage)

@@ -42,7 +42,8 @@ Text from an API or a feed becomes one with `parseTime` (owl 9):
   and the dates of RSS feeds and HTTP headers, `Sat, 17 Oct 2026 10:04:00 GMT`.
 - `parseTime(s, pattern)` reads other forms, with the same letters as `fmtTime`:
   `parseTime("17.10.2026 18:30", "dd.MM.yyyy HH:mm")`. Month and day names are read in English, as APIs
-  write them. Without a date it's today (`parseTime(d.time, "HH:mm")`), and without a time, midnight.
+  write them. Without a date it's today (`parseTime(d.time, "HH:mm")`), with only a month or a year
+  (`parseTime("10/2027", "MM/yyyy")`) its first day, and without a time, midnight.
 - A date without a zone is in the phone's time zone; a third value names another:
   `parseTime("2026-10-17 18:30", null, "Europe/Amsterdam")`.
 - Text that isn't a date gives `null`.

@@ -149,11 +149,13 @@ class PhoneCommands(
         val there = folders.find(dest, all)
         val written = ArrayList<Value>()
         if (there?.isDir == true) {
-            for (src in sources) written += Str(folders.copyOut(src, there).path)
+            for ((src, path) in sources.zip(args)) {
+                written += Str(folders.copyOut(src, there, proot.guestFs.normalize(path).substringAfterLast('/'), proot.guestFs::contentOf).path)
+            }
         } else {
             val parent = dest.substringBeforeLast('/', "").takeIf { it.isNotEmpty() }?.let { folders.find(it, all) }
             if (sources.size > 1 || parent == null || !parent.isDir) return noSuch(dest)
-            written += Str(folders.copyOut(sources[0], parent, dest.substringAfterLast('/')).path)
+            written += Str(folders.copyOut(sources[0], parent, dest.substringAfterLast('/'), proot.guestFs::contentOf).path)
         }
         return PhoneAnswer.Ok(Lst(written))
     }

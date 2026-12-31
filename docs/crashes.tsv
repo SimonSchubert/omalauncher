@@ -11,10 +11,10 @@ a3db0ca53167690a5c5923ca0f05e38f	fixed-in	57	ANR in Path.op in screenRing (Scree
 9f2dcee378bace3327d7f2f61b0ef78a	not-app	56	ANR in IWindowSession.relayout binder call, realme 11x, no app frame
 bc6d88313cbe52882affbaf21631c6df	not-app	56	ANR in libminikin line breaking, one report, not looked into further
 0ba258ba1ad8f8371f62389c1d6ffe9a	watching	60	SIGSEGV in vulkan.samsung.so as the system's renderer compiles a pipeline, Samsung Xclipse GPUs on API 37 only, 10 users; most likely a widget's Shader. Up to 12 crashes a day on one phone model before ShaderGuard (5767943d, first in 57), one since: the first crash that turns the shader off. Look again if one phone model reports several a day
-df0e1dd19a31e299cb4668528c7c200b	not-app	58	input ANR (no focused window), nativePollOnce without a cause
-a6de15e9a91794d45b55e1a9282d0460	not-app	58	input ANR, nativePollOnce without a cause
+df0e1dd19a31e299cb4668528c7c200b	not-app	60	input ANR (no focused window), nativePollOnce without a cause
+a6de15e9a91794d45b55e1a9282d0460	not-app	60	input ANR, nativePollOnce without a cause
 0878a7e559b9b01cef700f5aa7b3d2a4	not-app	56	ANR in libGLES_mali shader compile
-d6f045ccd040889d1a975d071fe8a68a	not-app	58	ANR, root cause unknown, nativePollOnce
+d6f045ccd040889d1a975d071fe8a68a	not-app	60	ANR, root cause unknown, nativePollOnce
 5de039f748e8339f8f743a9120482980	unreviewed	43	CRASH java.lang.IllegalStateException / Unknown Source - p12.n, not reviewed
 7eed1be192b4c2a320968e14c6d5116e	watching	57	ClassNotFoundException instantiating an activity, Honor devices only, no class name in the report, 3 users
 c002f2cb2cedf2c772ad5e23d562bc0b	not-app	58	input ANR (no focused window), nativePollOnce without a cause, API 36 only
@@ -255,3 +255,8 @@ e69c684aae7a4df4a402e98bf70172f2	watching	58	ANR in a coroutine channel, Infinix
 b7e23e6bd4616f4e1d92a7ab66485dcd	watching	58	ANR evaluating a widget expression on the main thread; the two-second limit (#532), first in 62, may cover it
 c0521981bc0231519e5d7b086ea4f7bc	watching	58	ANR evaluating a widget expression on the main thread; the two-second limit (#532), first in 62, may cover it
 df372d2f66066251ff7a80dd2550c694	watching	58	ANR evaluating a widget expression on the main thread; the two-second limit (#532), first in 62, may cover it
+7af7f3e79e19c3492c557220e51af142	fixed-in	64	offset out of bounds inside a Compose text field on a right arrow key, Honor X7c on API 34: Compose handles keys before the new text is laid out, reproduced on API 37 only by holding back drawing; fields now lay out their text before a key
+181abac5b3d107b5e801f93fbd8f4b07	watching	60	ANR in Compose snapshot and insets code, one Hotwav report, cause unknown
+bd6dc29614a9e9ffde605cdc370ad2b1	watching	58	ANR while evaluating a widget, Redmi Note 13 Pro; the 2 s limit (#532, first in 62) may cover it
+c7eabceeb41edb463a4a36dfcf2e1065	not-app	60	NullPointerException in ConfigurationController before any app code runs, Galaxy M16
+fe626ca1f4143a67b1d675e10de13a0b	watching	58	OutOfMemoryError reported at Compass.value, Galaxy A52; the allocation there is tiny, so what filled the heap is unknown

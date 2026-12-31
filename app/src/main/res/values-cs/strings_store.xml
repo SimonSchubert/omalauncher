@@ -225,4 +225,7 @@
     <string name="store_share_host_unexpected">z %1$s přišlo něco nečekaného</string>
     <string name="store_share_host_unreachable">k %1$s se nejde připojit</string>
     <string name="store_share_host_gone">platnost vypršela nebo byl obsah z %1$s smazán</string>
+    <string name="store_not_in_store">%1$s není v obchodě</string>
+    <string name="store_show_source">zobrazit zdrojový kód</string>
+    <string name="store_hide_source">skrýt zdrojový kód</string>
 </resources>

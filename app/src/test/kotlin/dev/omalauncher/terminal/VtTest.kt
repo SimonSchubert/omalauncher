@@ -128,6 +128,11 @@ class VtTest {
         assertTrue(vt.replies()!!.decodeToString().startsWith("\u001b[?"))
     }
 
+    @Test fun kittyGraphicsIsNotAdvertised() {
+        write("\u001b_Gi=31337,s=1,v=1,a=q,t=d,f=24;AAAA\u001b\\")
+        assertEquals(null, vt.replies())
+    }
+
     @Test fun synchronizedOutputHoldsTheScreen() {
         assertFalse(vt.held)
         write("\u001b[?2026h")

@@ -313,4 +313,7 @@
     <string name="store_share_host_unexpected">أرسل ⁨%1$s⁩ ردا غير متوقع</string>
     <string name="store_share_host_unreachable">تعذر الوصول إلى ⁨%1$s⁩</string>
     <string name="store_share_host_gone">انتهت صلاحيته أو حُذف من ⁨%1$s⁩</string>
+    <string name="store_not_in_store">غير موجود في المتجر: ⁨%1$s⁩</string>
+    <string name="store_show_source">عرض الشيفرة المصدرية</string>
+    <string name="store_hide_source">إخفاء الشيفرة المصدرية</string>
 </resources>

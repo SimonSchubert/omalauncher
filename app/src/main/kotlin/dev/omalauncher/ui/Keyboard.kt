@@ -46,6 +46,8 @@ interface WindowKeys {
         pressed: Boolean,
     )
 
+    fun capsLock(on: Boolean)
+
     fun typeCodePoint(cp: Int)
 
     fun insertText(text: String)
@@ -87,9 +89,15 @@ class KeyboardBridge(
         // Volume buttons stay Android's; their scancodes would otherwise reach the window as KEY_VOLUMEUP/DOWN. So do
         // Back and a gamepad's buttons: B is Back once nothing takes it, the way out of a window or a terminal tile.
         if (event.keyCode in volumeKeys || event.keyCode == KeyEvent.KEYCODE_BACK || KeyEvent.isGamepadButton(event.keyCode)) return false
-        val code = Keys.evdev(event) ?: event.scanCode.takeIf { it > 0 } ?: return false
+        val numpad = Keys.numpadText(event.keyCode, event.isNumLockOn)
         if (windows?.focused != true && target == null) return false
+        if (numpad != null) {
+            if (event.action == KeyEvent.ACTION_DOWN) type(numpad)
+            return true
+        }
+        val code = Keys.numpadMove(event.keyCode, event.isNumLockOn) ?: Keys.evdev(event) ?: event.scanCode.takeIf { it > 0 } ?: return false
         if (!Keys.isModifier(code)) {
+            if (event.action == KeyEvent.ACTION_DOWN) capsLock(event.isCapsLockOn)
             holdImplied(event.metaState)
         } else if (event.action == KeyEvent.ACTION_DOWN) {
             implied -= code
@@ -105,6 +113,7 @@ class KeyboardBridge(
     ) {
         if (event.action == KeyEvent.ACTION_UP && code == swallowUp) {
             swallowUp = null
+            if (code in down) key(code, false)
             return
         }
         if (event.action == KeyEvent.ACTION_UP && code !in down) return
@@ -129,6 +138,7 @@ class KeyboardBridge(
 
     fun type(text: CharSequence) {
         liftImplied()
+        capsLock(false)
         for (cp in text.codePoints().toArray()) {
             val mapped = if (cp <= 0xffff) KeyNames.forChar(cp.toChar()) else null
             if (mapped == null) {
@@ -256,6 +266,10 @@ class KeyboardBridge(
             implied -= code
         }
         target?.key(code, pressed) ?: windows?.key(code, pressed)
+    }
+
+    private fun capsLock(on: Boolean) {
+        target?.capsLock(on) ?: windows?.capsLock(on)
     }
 
     fun composing(text: CharSequence) {

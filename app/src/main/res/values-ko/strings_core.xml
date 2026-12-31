@@ -59,4 +59,6 @@
     <string name="permissions_location">위치</string>
     <string name="permissions_calendar">캘린더</string>
     <string name="permissions_notifications">알림</string>
+    <string name="permissions_all_files">모든 파일</string>
+    <string name="permissions_all_files_uses">휴대전화의 모든 파일, Linux에서는 %1$s · 에이전트, 위젯, 파일 앱</string>
 </resources>

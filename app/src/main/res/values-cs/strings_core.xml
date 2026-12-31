@@ -50,4 +50,6 @@
     <string name="permissions_location">poloha</string>
     <string name="permissions_calendar">kalendář</string>
     <string name="permissions_notifications">oznámení</string>
+    <string name="permissions_all_files">všechny soubory</string>
+    <string name="permissions_all_files_uses">každý soubor v telefonu, pro linux v %1$s · agenti, widgety a Soubory</string>
 </resources>

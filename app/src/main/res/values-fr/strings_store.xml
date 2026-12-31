@@ -233,4 +233,7 @@
     <string name="store_share_host_unexpected">%1$s a envoyé quelque chose d’inattendu</string>
     <string name="store_share_host_unreachable">impossible de joindre %1$s</string>
     <string name="store_share_host_gone">expiré ou supprimé de %1$s</string>
+    <string name="store_not_in_store">%1$s n’est pas dans la boutique</string>
+    <string name="store_show_source">afficher le code source</string>
+    <string name="store_hide_source">masquer le code source</string>
 </resources>

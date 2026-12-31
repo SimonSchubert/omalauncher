@@ -226,4 +226,7 @@
     <string name="store_share_host_unexpected">%1$s beklenmedik bir şey gönderdi</string>
     <string name="store_share_host_unreachable">%1$s sunucusuna ulaşılamıyor</string>
     <string name="store_share_host_gone">süresi dolmuş ya da %1$s üzerinden silinmiş</string>
+    <string name="store_not_in_store">mağazada değil: %1$s</string>
+    <string name="store_show_source">kaynak kodu göster</string>
+    <string name="store_hide_source">kaynak kodu gizle</string>
 </resources>

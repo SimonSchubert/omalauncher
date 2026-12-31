@@ -234,4 +234,7 @@
     <string name="store_share_host_unexpected">%1$s envió algo inesperado</string>
     <string name="store_share_host_unreachable">no se puede conectar con %1$s</string>
     <string name="store_share_host_gone">venció o se eliminó de %1$s</string>
+    <string name="store_not_in_store">%1$s no está en la tienda</string>
+    <string name="store_show_source">mostrar código fuente</string>
+    <string name="store_hide_source">ocultar código fuente</string>
 </resources>

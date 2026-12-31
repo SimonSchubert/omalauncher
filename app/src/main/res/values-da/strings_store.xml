@@ -211,4 +211,7 @@
     <string name="store_share_host_unexpected">%1$s sendte noget uventet</string>
     <string name="store_share_host_unreachable">kan ikke få forbindelse til %1$s</string>
     <string name="store_share_host_gone">den er udløbet eller slettet fra %1$s</string>
+    <string name="store_not_in_store">%1$s findes ikke i butikken</string>
+    <string name="store_show_source">vis kildekode</string>
+    <string name="store_hide_source">skjul kildekode</string>
 </resources>

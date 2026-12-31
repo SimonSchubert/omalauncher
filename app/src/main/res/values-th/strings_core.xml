@@ -50,4 +50,6 @@
     <string name="permissions_location">ตำแหน่ง</string>
     <string name="permissions_calendar">ปฏิทิน</string>
     <string name="permissions_notifications">การแจ้งเตือน</string>
+    <string name="permissions_all_files">ไฟล์ทั้งหมด</string>
+    <string name="permissions_all_files_uses">ทุกไฟล์ในโทรศัพท์ของคุณ สำหรับ linux ที่ %1$s · เอเจนต์ วิดเจ็ต และแอปไฟล์</string>
 </resources>

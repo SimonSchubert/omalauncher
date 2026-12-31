@@ -104,6 +104,7 @@ object Catalog {
         return day <= today && day > today.minusDays(NEW_DAYS)
     }
 
+    val AUTHOR = Regex("""[a-z0-9][a-z0-9-]{0,38}""")
     val ID = Regex("""[a-z0-9][a-z0-9-]{0,38}/[a-z0-9][a-z0-9-]{0,38}""")
 
     fun parse(

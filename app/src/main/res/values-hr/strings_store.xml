@@ -218,4 +218,7 @@
     <string name="store_share_host_unexpected">s %1$s je stiglo nešto neočekivano</string>
     <string name="store_share_host_unreachable">nije moguće doći do %1$s</string>
     <string name="store_share_host_gone">isteklo je ili je izbrisano s %1$s</string>
+    <string name="store_not_in_store">%1$s nije u trgovini</string>
+    <string name="store_show_source">prikaži izvorni kod</string>
+    <string name="store_hide_source">sakrij izvorni kod</string>
 </resources>

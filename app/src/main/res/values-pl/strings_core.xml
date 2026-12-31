@@ -59,4 +59,6 @@
     <string name="permissions_location">lokalizacja</string>
     <string name="permissions_calendar">kalendarz</string>
     <string name="permissions_notifications">powiadomienia</string>
+    <string name="permissions_all_files">wszystkie pliki</string>
+    <string name="permissions_all_files_uses">każdy plik w telefonie, dla linuksa w %1$s · agenci, widżety i Pliki</string>
 </resources>

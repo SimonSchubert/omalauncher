@@ -211,4 +211,7 @@
     <string name="store_share_host_unexpected">ήρθε κάτι απρόσμενο από %1$s</string>
     <string name="store_share_host_unreachable">δεν υπάρχει σύνδεση με %1$s</string>
     <string name="store_share_host_gone">έληξε ή διαγράφηκε από %1$s</string>
+    <string name="store_not_in_store">το %1$s δεν υπάρχει στο κατάστημα</string>
+    <string name="store_show_source">εμφάνιση πηγαίου κώδικα</string>
+    <string name="store_hide_source">απόκρυψη πηγαίου κώδικα</string>
 </resources>

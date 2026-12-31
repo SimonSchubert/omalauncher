@@ -50,4 +50,6 @@
     <string name="permissions_location">位置</string>
     <string name="permissions_calendar">日曆</string>
     <string name="permissions_notifications">通知</string>
+    <string name="permissions_all_files">所有檔案</string>
+    <string name="permissions_all_files_uses">手機上的所有檔案，linux 中位於 %1$s · AI 代理、小工具和「檔案」</string>
 </resources>

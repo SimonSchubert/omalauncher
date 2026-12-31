@@ -107,6 +107,7 @@ internal fun TextDialog(
             keyboardActions = KeyboardActions(onDone = { if (text.isNotBlank()) onConfirm(text.trim()) }),
             modifier =
                 Modifier
+                    .laysOutTextBeforeKeys()
                     .fillMaxWidth()
                     .focusRequester(focus)
                     .clip(LauncherStyle.shape(12.dp))

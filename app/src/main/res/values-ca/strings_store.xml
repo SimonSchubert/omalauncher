@@ -218,4 +218,7 @@
     <string name="store_share_host_unexpected">%1$s ha enviat una cosa inesperada</string>
     <string name="store_share_host_unreachable">no es pot connectar amb %1$s</string>
     <string name="store_share_host_gone">ha caducat o s\'ha eliminat de %1$s</string>
+    <string name="store_not_in_store">%1$s no és a la botiga</string>
+    <string name="store_show_source">mostra el codi font</string>
+    <string name="store_hide_source">amaga el codi font</string>
 </resources>

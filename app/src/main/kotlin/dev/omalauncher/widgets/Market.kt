@@ -41,6 +41,36 @@ data class StoreMessage(
     val arg: String? = null,
 )
 
+sealed interface StoreSource {
+    data class Loaded(
+        val files: List<SourceFile>,
+    ) : StoreSource
+
+    data class Failed(
+        val message: StoreMessage,
+    ) : StoreSource
+}
+
+data class SourceFile(
+    val name: String,
+    val text: String,
+)
+
+@WorkerThread
+internal fun reviewedSource(
+    e: CatalogEntry,
+    get: (String) -> ByteArray,
+): StoreSource {
+    val files =
+        (listOf(e.path to e.sha256) + e.pages.map { it.path to it.sha256 }).map { (path, sha256) ->
+            val name = path.substringAfterLast('/')
+            val bytes = runCatching { get(path) }.getOrNull() ?: return StoreSource.Failed(StoreMessage(R.string.store_share_unreadable, name))
+            if (sha256Hex(bytes) != sha256) return StoreSource.Failed(StoreMessage(R.string.store_download_mismatch))
+            SourceFile(name, bytes.decodeToString())
+        }
+    return StoreSource.Loaded(files)
+}
+
 @WorkerThread
 internal fun reviewedWallpaper(
     bytes: ByteArray,
@@ -303,6 +333,8 @@ class Market(
         if (kind != OwlKind.Wallpaper || !e.supported) return null
         return withContext(Dispatchers.IO) { runCatching { httpGet(BASE + e.path) }.getOrNull()?.let { reviewedWallpaper(it, e.sha256) } }
     }
+
+    suspend fun source(e: CatalogEntry): StoreSource = withContext(Dispatchers.IO) { reviewedSource(e) { httpGet(BASE + it) } }
 
     private fun imageKey(
         path: String,

@@ -282,4 +282,7 @@
     <string name="store_share_host_unexpected">%1$s hat etwas unerwartetes geschickt</string>
     <string name="store_share_host_unreachable">%1$s ist nicht erreichbar</string>
     <string name="store_share_host_gone">abgelaufen oder auf %1$s gelöscht</string>
+    <string name="store_not_in_store">%1$s ist nicht im store</string>
+    <string name="store_show_source">quellcode anzeigen</string>
+    <string name="store_hide_source">quellcode ausblenden</string>
 </resources>

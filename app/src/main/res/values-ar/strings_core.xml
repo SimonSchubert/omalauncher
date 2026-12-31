@@ -59,4 +59,6 @@
     <string name="permissions_location">الموقع</string>
     <string name="permissions_calendar">التقويم</string>
     <string name="permissions_notifications">الإشعارات</string>
+    <string name="permissions_all_files">كل الملفات</string>
+    <string name="permissions_all_files_uses">كل ملفات هاتفك، يصل إليها linux في ⁨%1$s⁩ · الوكلاء والأدوات والملفات</string>
 </resources>

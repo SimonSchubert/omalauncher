@@ -200,7 +200,7 @@ fun PanelSearchField(
         cursorBrush = SolidColor(Palette.accent),
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search, autoCorrectEnabled = autoCorrect),
         keyboardActions = KeyboardActions(onSearch = { onSearch() }),
-        modifier = Modifier.fillMaxWidth().focusRequester(focus).leavesUpDown(),
+        modifier = Modifier.laysOutTextBeforeKeys().fillMaxWidth().focusRequester(focus).leavesUpDown(),
         decorationBox = { inner ->
             Box {
                 if (value.isEmpty()) BasicText(hint, style = Mono.copy(color = Palette.muted, fontSize = TextSize.Title))

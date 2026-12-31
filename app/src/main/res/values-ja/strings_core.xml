@@ -50,4 +50,6 @@
     <string name="permissions_location">位置情報</string>
     <string name="permissions_calendar">カレンダー</string>
     <string name="permissions_notifications">通知</string>
+    <string name="permissions_all_files">すべてのファイル</string>
+    <string name="permissions_all_files_uses">スマートフォン内のすべてのファイル（linux では %1$s） · エージェント、ウィジェット、「ファイル」</string>
 </resources>

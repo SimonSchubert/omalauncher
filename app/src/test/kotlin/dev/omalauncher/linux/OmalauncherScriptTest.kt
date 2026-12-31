@@ -212,7 +212,7 @@ class OmalauncherScriptTest {
 
     @Test fun guideNamesEveryCommand() {
         val listed = commands()
-        val guide = AgentGuide.guide(BuildLimits(readsTexts = true, readsCallLog = true, usesScreen = true))
+        val guide = AgentGuide.guide(BuildLimits(readsTexts = true, readsCallLog = true, usesScreen = true, reachesAllFiles = true, countsSteps = true))
         val missing = listed.filter { cmd -> !Regex("""(omalauncher |`)$cmd\b""").containsMatchIn(guide) }
         assertTrue("not in the guide: $missing", missing.isEmpty())
     }

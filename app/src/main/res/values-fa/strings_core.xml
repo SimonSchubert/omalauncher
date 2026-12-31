@@ -59,4 +59,6 @@
     <string name="permissions_location">مکان</string>
     <string name="permissions_calendar">تقویم</string>
     <string name="permissions_notifications">اعلان‌ها</string>
+    <string name="permissions_all_files">همه فایل‌ها</string>
+    <string name="permissions_all_files_uses">همه فایل‌های تلفن شما، برای linux در ⁨%1$s⁩ · عامل‌ها، ابزارک‌ها و «فایل‌ها»</string>
 </resources>

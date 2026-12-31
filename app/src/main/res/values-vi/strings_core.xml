@@ -58,4 +58,6 @@
     <string name="permissions_location">vị trí</string>
     <string name="permissions_calendar">lịch</string>
     <string name="permissions_notifications">thông báo</string>
+    <string name="permissions_all_files">mọi tệp</string>
+    <string name="permissions_all_files_uses">mọi tệp trên điện thoại của bạn, cho linux trong %1$s · tác nhân, tiện ích và Tệp</string>
 </resources>

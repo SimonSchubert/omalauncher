@@ -281,4 +281,7 @@
     <string name="store_share_host_unexpected">%1$s에서 예상치 못한 응답을 보냈습니다</string>
     <string name="store_share_host_unreachable">%1$s에 연결할 수 없습니다</string>
     <string name="store_share_host_gone">만료되었거나 %1$s에서 삭제되었습니다</string>
+    <string name="store_not_in_store">%1$s은(는) 스토어에 없습니다</string>
+    <string name="store_show_source">소스 코드 보기</string>
+    <string name="store_hide_source">소스 코드 숨기기</string>
 </resources>

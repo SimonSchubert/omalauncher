@@ -298,4 +298,9 @@
     <string name="store_share_host_unreachable">can\'t reach %1$s</string>
     <!-- The shared widget is not on that site anymore. -->
     <string name="store_share_host_gone">it expired or was deleted from %1$s</string>
+    <!-- After opening a link to a store entry or an author that the store doesn\'t have (anymore); %1$s is its id, like \"ann/clock\", or the author\'s name. -->
+    <string name="store_not_in_store">%1$s isn\'t in the store</string>
+    <!-- Button at the bottom of a store entry; opens the code of its .owl file below it. -->
+    <string name="store_show_source">show source code</string>
+    <string name="store_hide_source">hide source code</string>
 </resources>

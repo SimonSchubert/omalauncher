@@ -80,6 +80,13 @@ class GuestFs(
 
     private fun prootHardLink(target: String): String? = File(target).takeIf { it.isAbsolute && it.name.startsWith(PROOT_HARD_LINK) }?.let(guestOf)
 
+    fun contentOf(file: File): File {
+        val link = file.toPath()
+        if (!Files.isSymbolicLink(link)) return file
+        val target = prootHardLink(Files.readSymbolicLink(link).toString()) ?: return file
+        return runCatching { host(target) }.getOrNull()?.takeIf { it.isFile } ?: file
+    }
+
     /**
      * The Android file for a guest path, symlinks resolved in the guest. It's never one the guest
      * can't see, like the launcher's own files: a link swapped in after [resolve] fails here.
@@ -199,7 +206,7 @@ class GuestFs(
         src: File,
         dest: File,
     ) {
-        val p = src.toPath()
+        val p = contentOf(src).toPath()
         when {
             Files.isSymbolicLink(p) -> Files.createSymbolicLink(dest.toPath(), Files.readSymbolicLink(p))
             Files.isDirectory(p, LinkOption.NOFOLLOW_LINKS) -> {

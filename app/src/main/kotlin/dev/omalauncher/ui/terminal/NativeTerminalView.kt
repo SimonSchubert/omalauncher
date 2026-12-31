@@ -219,6 +219,7 @@ class NativeTerminalView(
         canvas.drawColor(bg)
         if (cells.cols == 0) return
         if (read && !cells.blank) firstContent()
+        if (read && selection != null) followOutput()
         val hardware = canvas.isHardwareAccelerated
         if (rowNodes.size != cells.rows) newGrid()
         if (read && hardware && cells.scrolled != 0) scrollNodes(cells.scrolled)
@@ -600,6 +601,14 @@ class NativeTerminalView(
         invalidate()
     }
 
+    private fun followOutput() {
+        anchor?.let { anchor = intArrayOf(it[0], it[1] - cells.scrolled, it[2], it[3] - cells.scrolled) }
+        val now = session?.vt?.selection()
+        if (now.contentEquals(selection)) return
+        selection = now
+        post { if (selection == null) actionMode?.finish() else actionMode?.invalidateContentRect() }
+    }
+
     private fun clearSelection() {
         session?.vt?.clearSelection()
         selection = null
@@ -701,6 +710,10 @@ class NativeTerminalView(
         }
     }
 
+    override fun capsLock(on: Boolean) {
+        keys.capsLock = on
+    }
+
     override fun typeCodePoint(cp: Int) {
         val s = session ?: return
         onInput()
@@ -762,6 +775,7 @@ class NativeTerminalView(
     private var flingY = 0
 
     private var dragging = 0
+    private var movesStart = false
     private var anchor: IntArray? = null
     private var scaling = false
 
@@ -907,6 +921,7 @@ class NativeTerminalView(
         if (action == MotionEvent.ACTION_DOWN) {
             scaling = false
             dragging = handleAt(event.x, event.y)
+            movesStart = dragging == 1
         }
         scale.onTouchEvent(event)
         val ends = action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL
@@ -947,12 +962,20 @@ class NativeTerminalView(
         val vt = session?.vt ?: return
         val row = rowAt(if (dragging == 3) y else y - handleRadius - cellHeight / 2f)
         when (dragging) {
-            1 -> vt.moveSelection(start = true, col = colAt(x + handleRadius), row = row)
-            2 -> vt.moveSelection(start = false, col = colAt(x - handleRadius), row = row)
+            1, 2 -> {
+                val col = colAt(if (dragging == 1) x + handleRadius else x - handleRadius)
+                val s = vt.selection() ?: return
+                vt.moveSelection(start = movesStart, col = col, row = row)
+                if (crossesOtherEnd(s, movesStart, col, row)) movesStart = !movesStart
+            }
             3 -> {
                 val a = anchor ?: return
                 val s = wordDragged(a, colAt(x), row)
-                vt.select(s[0], s[1], s[2], s[3])
+                if (s[1] >= 0) {
+                    vt.select(s[0], s[1], s[2], s[3])
+                } else {
+                    vt.moveSelection(start = false, col = s[2], row = s[3])
+                }
             }
         }
         refreshSelection()
@@ -1012,6 +1035,18 @@ class NativeTerminalView(
         val URL = Regex("""(?:https?|file)://[^\s<>"'`]+""")
     }
 }
+
+internal fun crossesOtherEnd(
+    selection: IntArray,
+    start: Boolean,
+    col: Int,
+    row: Int,
+): Boolean =
+    if (start) {
+        selection[3] >= 0 && (row > selection[3] || row == selection[3] && col > selection[2])
+    } else {
+        selection[1] >= 0 && (row < selection[1] || row == selection[1] && col < selection[0])
+    }
 
 internal fun wordDragged(
     word: IntArray,

@@ -211,4 +211,7 @@
     <string name="store_share_host_unexpected">%1$s изпрати нещо неочаквано</string>
     <string name="store_share_host_unreachable">няма връзка с %1$s</string>
     <string name="store_share_host_gone">срокът е изтекъл или е изтрито от %1$s</string>
+    <string name="store_not_in_store">%1$s не е в магазина</string>
+    <string name="store_show_source">показване на изходния код</string>
+    <string name="store_hide_source">скриване на изходния код</string>
 </resources>

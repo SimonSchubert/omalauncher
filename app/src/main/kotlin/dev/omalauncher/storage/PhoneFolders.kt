@@ -213,6 +213,7 @@ class PhoneFolders(
         src: File,
         dir: Doc,
         name: String = src.name,
+        contentOf: (File) -> File = { it },
     ): Doc {
         checkName(name)
         if (!src.isDirectory && !src.isFile) throw FileFailure(FileFault.NotCopyable, src.name)
@@ -220,7 +221,7 @@ class PhoneFolders(
         if (src.isDirectory) {
             if (there != null && !there.isDir) throw IOException("${there.path} is a file")
             val folder = there ?: mkdir(dir, name)
-            for (c in src.listFiles().orEmpty()) if (copiesOut(c)) copyOut(c, folder)
+            for (c in src.listFiles().orEmpty()) contentOf(c).takeIf(::copiesOut)?.let { copyOut(it, folder, c.name, contentOf) }
             return folder
         }
         if (there?.isDir == true) throw IOException("${there.path} is a folder")

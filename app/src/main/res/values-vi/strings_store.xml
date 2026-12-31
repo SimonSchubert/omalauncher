@@ -280,4 +280,7 @@
     <string name="store_share_host_unexpected">%1$s gửi nội dung không mong đợi</string>
     <string name="store_share_host_unreachable">không kết nối được với %1$s</string>
     <string name="store_share_host_gone">đã hết hạn hoặc bị xóa khỏi %1$s</string>
+    <string name="store_not_in_store">%1$s không có trong cửa hàng</string>
+    <string name="store_show_source">hiện mã nguồn</string>
+    <string name="store_hide_source">ẩn mã nguồn</string>
 </resources>

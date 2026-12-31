@@ -233,4 +233,7 @@
     <string name="store_share_host_unexpected">%1$s ha inviato qualcosa di inatteso</string>
     <string name="store_share_host_unreachable">impossibile raggiungere %1$s</string>
     <string name="store_share_host_gone">è scaduto o è stato eliminato da %1$s</string>
+    <string name="store_not_in_store">%1$s non è nello store</string>
+    <string name="store_show_source">mostra il codice sorgente</string>
+    <string name="store_hide_source">nascondi il codice sorgente</string>
 </resources>

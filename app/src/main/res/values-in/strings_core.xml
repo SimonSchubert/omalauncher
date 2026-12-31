@@ -50,4 +50,6 @@
     <string name="permissions_location">lokasi</string>
     <string name="permissions_calendar">kalender</string>
     <string name="permissions_notifications">notifikasi</string>
+    <string name="permissions_all_files">semua file</string>
+    <string name="permissions_all_files_uses">semua file di ponselmu, untuk linux di %1$s · agen, widget, dan File</string>
 </resources>

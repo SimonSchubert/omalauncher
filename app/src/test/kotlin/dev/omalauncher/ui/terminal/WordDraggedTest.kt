@@ -1,6 +1,8 @@
 package dev.omalauncher.ui.terminal
 
 import org.junit.Assert.assertArrayEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class WordDraggedTest {
@@ -28,5 +30,15 @@ class WordDraggedTest {
         val wrapped = intArrayOf(18, 1, 3, 2)
         assertArrayEquals(wrapped, wordDragged(wrapped, 19, 1))
         assertArrayEquals(wrapped, wordDragged(wrapped, 0, 2))
+    }
+
+    @Test fun aHandlePulledPastTheOtherEndTakesItsPlace() {
+        val selection = intArrayOf(4, 2, 6, 2)
+        assertFalse(crossesOtherEnd(selection, start = true, col = 6, row = 2))
+        assertTrue(crossesOtherEnd(selection, start = true, col = 7, row = 2))
+        assertTrue(crossesOtherEnd(selection, start = true, col = 0, row = 3))
+        assertFalse(crossesOtherEnd(selection, start = false, col = 4, row = 2))
+        assertTrue(crossesOtherEnd(selection, start = false, col = 3, row = 2))
+        assertFalse(crossesOtherEnd(intArrayOf(4, 2, -1, -1), start = true, col = 7, row = 2))
     }
 }

@@ -211,4 +211,7 @@
     <string name="store_share_host_unexpected">váratlan válasz jött innen: %1$s</string>
     <string name="store_share_host_unreachable">nem érhető el: %1$s</string>
     <string name="store_share_host_gone">lejárt vagy törölték innen: %1$s</string>
+    <string name="store_not_in_store">nincs az áruházban: %1$s</string>
+    <string name="store_show_source">forráskód megjelenítése</string>
+    <string name="store_hide_source">forráskód elrejtése</string>
 </resources>

@@ -218,4 +218,7 @@
     <string name="store_share_host_unexpected">%1$s a trimis ceva neașteptat</string>
     <string name="store_share_host_unreachable">nu se poate face conexiunea la %1$s</string>
     <string name="store_share_host_gone">a expirat sau a fost șters de pe %1$s</string>
+    <string name="store_not_in_store">%1$s nu există în magazin</string>
+    <string name="store_show_source">arată codul sursă</string>
+    <string name="store_hide_source">ascunde codul sursă</string>
 </resources>

@@ -75,6 +75,42 @@ object Keys {
             put(KeyEvent.KEYCODE_META_RIGHT, 126)
         }
 
+    private val numpadOff =
+        mapOf(
+            KeyEvent.KEYCODE_NUMPAD_0 to 110,
+            KeyEvent.KEYCODE_NUMPAD_1 to 107,
+            KeyEvent.KEYCODE_NUMPAD_2 to 108,
+            KeyEvent.KEYCODE_NUMPAD_3 to 109,
+            KeyEvent.KEYCODE_NUMPAD_4 to 105,
+            KeyEvent.KEYCODE_NUMPAD_6 to 106,
+            KeyEvent.KEYCODE_NUMPAD_7 to 102,
+            KeyEvent.KEYCODE_NUMPAD_8 to 103,
+            KeyEvent.KEYCODE_NUMPAD_9 to 104,
+            KeyEvent.KEYCODE_NUMPAD_DOT to 111,
+        )
+
+    fun numpadMove(
+        keyCode: Int,
+        numLock: Boolean,
+    ): Int? = if (numLock) null else numpadOff[keyCode]
+
+    fun numpadText(
+        keyCode: Int,
+        numLock: Boolean,
+    ): String? =
+        when (keyCode) {
+            KeyEvent.KEYCODE_NUMPAD_ADD -> "+"
+            KeyEvent.KEYCODE_NUMPAD_SUBTRACT -> "-"
+            KeyEvent.KEYCODE_NUMPAD_MULTIPLY -> "*"
+            KeyEvent.KEYCODE_NUMPAD_DIVIDE -> "/"
+            KeyEvent.KEYCODE_NUMPAD_EQUALS -> "="
+            KeyEvent.KEYCODE_NUMPAD_COMMA -> ","
+            in numpadOff if !numLock -> null
+            KeyEvent.KEYCODE_NUMPAD_DOT -> "."
+            in KeyEvent.KEYCODE_NUMPAD_0..KeyEvent.KEYCODE_NUMPAD_9 -> (keyCode - KeyEvent.KEYCODE_NUMPAD_0).toString()
+            else -> null
+        }
+
     fun evdev(event: KeyEvent): Int? = byKeyCode[event.keyCode]
 
     fun isModifier(code: Int) = modifierBit(code) != 0

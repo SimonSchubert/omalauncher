@@ -108,7 +108,7 @@ internal class FilesFs(
                 else -> {
                     // A phone folder can't hold a link.
                     val target = writable(dir)
-                    phone.copyOut(guest.host(path), target, freeName(phone.list(target).map { it.name }, path.substringAfterLast('/')))
+                    phone.copyOut(guest.host(path), target, freeName(phone.list(target).map { it.name }, path.substringAfterLast('/')), guest::contentOf)
                 }
             }
             if (move) delete(path)
@@ -160,7 +160,7 @@ internal class FilesFs(
     companion object {
         const val PHONE = "phone:"
 
-        /** /sdcard has only Linux's own files; a folder the user granted has everyone's. */
+        /** Without all files access, /sdcard has only Linux's own files; a folder the user granted has everyone's. */
         fun viaGrant(
             path: String,
             grants: List<Pair<String, String>>,

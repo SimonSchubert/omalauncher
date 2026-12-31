@@ -61,6 +61,7 @@ import dev.omalauncher.ui.OverlayPanel
 import dev.omalauncher.ui.ReadingWidth
 import dev.omalauncher.ui.TextSize
 import dev.omalauncher.ui.card
+import dev.omalauncher.ui.laysOutTextBeforeKeys
 import dev.omalauncher.ui.pick
 import java.text.DateFormat
 import java.time.LocalDate
@@ -248,6 +249,7 @@ private fun PasswordField(
         keyboardActions = KeyboardActions(onDone = { onDone?.invoke() }),
         modifier =
             Modifier
+                .laysOutTextBeforeKeys()
                 .fillMaxWidth()
                 .clip(LauncherStyle.shape(12.dp))
                 .background(Palette.background)

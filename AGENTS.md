@@ -123,6 +123,8 @@ is an issue or PR. No body is needed. Stage files by name, not with
 
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): the compositor, rendering,
   GPU, updates, and where to change what
+- [docs/wayland-in-kotlin.md](docs/wayland-in-kotlin.md): the compositor in
+  depth
 - [docs/translations.md](docs/translations.md): tone, address and terms of
   each language's UI text
 - [docs/RELEASING.md](docs/RELEASING.md): Play releases (the maintainer's job)

@@ -1,6 +1,9 @@
 package dev.omalauncher.ui.files
 
 import dev.omalauncher.widgets.lang.sha256Hex
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.async
+import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -13,15 +16,51 @@ import org.junit.rules.TemporaryFolder
 class EditorTextTest {
     @get:Rule val tmp = TemporaryFolder()
 
+    @Test fun editsDuringSavePreventClose() {
+        runBlocking {
+            val saving = EditorSave()
+            var text = "first"
+            val file = tmp.newFile()
+            val started = CompletableDeferred<Unit>()
+            val resume = CompletableDeferred<Unit>()
+            val canClose =
+                async {
+                    saving.save({ text }) { snapshot ->
+                        started.complete(Unit)
+                        resume.await()
+                        file.writeText(snapshot)
+                        true
+                    }
+                }
+            started.await()
+            text = "second"
+            assertFalse(saving.save({ text }) { error("overlapping write") })
+            resume.complete(Unit)
+            assertFalse(canClose.await())
+            assertEquals("first", file.readText())
+            assertTrue(saving.save({ text }) { file.writeText(it); true })
+            assertEquals("second", file.readText())
+        }
+    }
+
+    @Test fun failedSaveAllowsRetry() {
+        runBlocking {
+            val saving = EditorSave()
+            assertFalse(saving.save({ "draft" }) { false })
+            assertFalse(saving.busy)
+            assertTrue(saving.save({ "draft" }) { true })
+        }
+    }
+
     @Test fun missingFileIsEmpty() {
-        assertEquals(EditorFile.Text("", crlf = false, version = sha256Hex(ByteArray(0))), readEditorFile(tmp.root.resolve("new.txt")))
+        assertEquals(EditorFile.Text("", original = "", version = sha256Hex(ByteArray(0))), readEditorFile(tmp.root.resolve("new.txt")))
     }
 
     @Test fun crlfComesBackOnSave() {
         val file = tmp.newFile("dos.ini").apply { writeText("a=1\r\nb=2\r\n") }
         val read = readEditorFile(file) as EditorFile.Text
         assertEquals("a=1\nb=2\n", read.text)
-        assertArrayEquals("a=1\r\nb=2\r\n".toByteArray(), encodeEditorText(read.text, read.crlf))
+        assertArrayEquals("a=1\r\nb=2\r\n".toByteArray(), withLineEndingsOf(read.original, read.text).toByteArray())
     }
 
     @Test fun binaryAndBigFilesAreLeftToMicro() {
@@ -74,5 +113,26 @@ class EditorTextTest {
         val keys = uniqueKeys(listOf("/a", "/b", "/a", "/a"))
         assertEquals(listOf("/a", "/b"), keys.take(2))
         assertEquals(4, keys.toSet().size)
+    }
+
+    @Test fun mixedLineEndingsAreKeptAsTheyAre() {
+        val file = tmp.newFile()
+        val bytes = "#!/bin/bash\necho a\r\necho b\n".toByteArray()
+        file.writeBytes(bytes)
+        val read = readEditorFile(file) as EditorFile.Text
+        assertArrayEquals(bytes, withLineEndingsOf(read.original, read.text).toByteArray())
+    }
+
+    @Test fun editedLinesKeepTheirOwnEnding() {
+        val mixed = "echo a\r\necho b\necho c\r\n"
+        assertEquals("echo a x\r\necho b\necho c\r\n", withLineEndingsOf(mixed, "echo a x\necho b\necho c\n"))
+        assertEquals("echo a\r\nnew\r\necho b\necho c\r\n", withLineEndingsOf(mixed, "echo a\nnew\necho b\necho c\n"))
+        assertEquals("echo b\necho c\r\n", withLineEndingsOf(mixed, "echo b\necho c\n"))
+        assertEquals("", withLineEndingsOf(mixed, ""))
+    }
+
+    @Test fun linesAddedToACrlfFileAreCrlf() {
+        assertEquals("top\r\na\r\nb\r\nc\r\nd", withLineEndingsOf("a\r\nb", "top\na\nb\nc\nd"))
+        assertEquals("a\nb", withLineEndingsOf("", "a\nb"))
     }
 }

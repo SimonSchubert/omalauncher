@@ -48,6 +48,11 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
+import androidx.compose.ui.text.LinkAnnotation
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLinkStyles
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import dev.omalauncher.R
@@ -70,7 +75,14 @@ import dev.omalauncher.widgets.WidgetEngine
 import dev.omalauncher.widgets.lang.OwlKind
 import dev.omalauncher.widgets.lang.Program
 import dev.omalauncher.widgets.market.CatalogEntry
+import dev.omalauncher.widgets.market.Partner
+import dev.omalauncher.widgets.market.StoreLink
 import dev.omalauncher.widgets.render.LiveWallpaper
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.withFrameNanos
+import dev.omalauncher.widgets.StoreSource
 
 private val DetailIconSize = 48.dp
 
@@ -189,6 +201,7 @@ internal fun Detail(
     ratings: Map<String, Double>,
     modifier: Modifier,
     viewing: Boolean,
+    onAuthor: () -> Unit,
     onView: (ImageBitmap, (suspend () -> ImageBitmap?)?) -> Unit,
     onOpen: () -> Unit,
     placement: Placement?,
@@ -240,9 +253,16 @@ internal fun Detail(
                     BasicText(e.name, Modifier.weight(1f, fill = false), style = Mono.copy(fontSize = TextSize.Title))
                     if (e.new) NewBadge()
                 }
-                BasicText("${category(e)} · ${e.author} · v${e.version} · ${e.license}${shapeText(market, e)}", style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small))
+                val about =
+                    buildAnnotatedString {
+                        append("${category(e)} · ")
+                        withLink(LinkAnnotation.Clickable("author", TextLinkStyles(SpanStyle(color = Palette.accent))) { onAuthor() }) { append(e.author) }
+                        append(" · v${e.version} · ${e.license}${shapeText(market, e)}")
+                    }
+                BasicText(about, style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small))
                 AiRating(ratings)
             }
+            ShareButton(e.name, StoreLink.Entry(Partner(market.kind, e.id)))
         }
         if (!appPage) {
             BasicText(e.description, style = Mono.copy(fontSize = TextSize.Body))
@@ -334,6 +354,7 @@ internal fun Detail(
                 BasicText(stringResource(R.string.store_changed_since_approval), style = Mono.copy(color = Palette.red, fontSize = TextSize.Small))
             }
         }
+        SourceDisclosure(market, e)
         for (c in along) {
             Spacer(Modifier.height(4.dp))
             BasicText("${c.e.name} · ${category(c.e)}", style = Mono.copy(color = Palette.accent, fontSize = TextSize.Small))
@@ -341,6 +362,44 @@ internal fun Detail(
         }
     }
 }
+
+@Composable
+private fun SourceDisclosure(
+    market: Market,
+    e: CatalogEntry,
+) {
+    var shown by remember { mutableStateOf(false) }
+    var source by remember(e) { mutableStateOf<StoreSource?>(null) }
+    val scroll = remember { BringIntoViewRequester() }
+    LaunchedEffect(e, shown) {
+        if (shown && source !is StoreSource.Loaded) {
+            source = null
+            source = market.source(e)
+        }
+    }
+    LaunchedEffect(shown, source) {
+        if (shown) {
+            withFrameNanos {}
+            scroll.bringIntoView()
+        }
+    }
+    Column(Modifier.bringIntoViewRequester(scroll), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        BracketAction(stringResource(if (shown) R.string.store_hide_source else R.string.store_show_source), Palette.accent) { shown = !shown }
+        if (shown) SourceFiles(source)
+    }
+}
+
+@Composable
+private fun SourceFiles(source: StoreSource?) =
+    when (source) {
+        null -> Caption(stringResource(R.string.store_loading))
+        is StoreSource.Failed -> BasicText(source.message.resolve(), style = Mono.copy(color = Palette.red, fontSize = TextSize.Small))
+        is StoreSource.Loaded ->
+            for (file in source.files) {
+                if (source.files.size > 1) Caption(file.name)
+                CodeBlock(file.text)
+            }
+    }
 
 @Composable
 private fun GoesWith(

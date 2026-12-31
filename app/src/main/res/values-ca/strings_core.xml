@@ -50,4 +50,6 @@
     <string name="permissions_location">ubicació</string>
     <string name="permissions_calendar">calendari</string>
     <string name="permissions_notifications">notificacions</string>
+    <string name="permissions_all_files">tots els fitxers</string>
+    <string name="permissions_all_files_uses">tots els fitxers del telèfon, per a linux a %1$s · agents, widgets i Fitxers</string>
 </resources>

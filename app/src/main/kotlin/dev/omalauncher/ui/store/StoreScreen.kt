@@ -1,5 +1,6 @@
 package dev.omalauncher.ui.store
 
+import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
 import androidx.compose.foundation.ScrollState
@@ -14,6 +15,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
@@ -26,8 +28,11 @@ import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -36,7 +41,10 @@ import dev.omalauncher.linux.Agent
 import dev.omalauncher.widgets.StoreMessage
 import dev.omalauncher.widgets.WidgetEngine
 import dev.omalauncher.widgets.lang.OwlKind
+import dev.omalauncher.widgets.market.StoreLink
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import dev.omalauncher.ui.ImageViewer
 import dev.omalauncher.ui.LocalPanelBack
@@ -79,8 +87,10 @@ fun StoreScreen(
     onOpenApp: (String) -> Unit,
     initialTab: StoreTab = StoreTab.Widgets,
     fullScreen: Boolean = false,
+    link: StoreLink? = null,
 ) {
-    var tab by remember { mutableStateOf(initialTab) }
+    var arrival by remember { mutableStateOf(link) }
+    var tab by remember { mutableStateOf(link?.let(::tabOf) ?: initialTab) }
     val scope = rememberCoroutineScope()
     val chooser = rememberWallpaperChooser(themes)
     val placings = remember { mutableStateOf<List<Placing>>(emptyList()) }
@@ -91,10 +101,15 @@ fun StoreScreen(
         }
     val themeFilter = remember { ThemeFilter() }
     val switchScroll = rememberScrollState(if (initialTab == StoreTab.Themes) Int.MAX_VALUE else 0)
-    val switch = @Composable { StoreSwitch(tab, switchScroll) { tab = it } }
+    val switch = @Composable {
+        StoreSwitch(tab, switchScroll) {
+            arrival = null
+            tab = it
+        }
+    }
     when (val kind = tab.kind) {
         null -> ThemeShelf(themes, themeFilter, scope, switch, onDismiss)
-        else -> key(kind) { WidgetShelf(engine, agents, page, kind, filters.getValue(kind), themes, gestures, scope, placings, switch, onDismiss, onOpenApp) }
+        else -> key(kind) { WidgetShelf(engine, agents, page, kind, arrival, filters.getValue(kind), themes, gestures, scope, placings, switch, onDismiss, onOpenApp) }
     }
     placing.firstOrNull()?.let { p ->
         val next = { placing = placing.drop(1) }
@@ -111,6 +126,7 @@ private fun WidgetShelf(
     agents: List<Agent>,
     page: Int,
     kind: OwlKind,
+    link: StoreLink?,
     filter: StoreFilter,
     themes: ThemeStore,
     gestures: Gestures,
@@ -124,44 +140,70 @@ private fun WidgetShelf(
     val market = engine.market(kind)
     val faces = engine.faceMarket.takeIf { kind == OwlKind.Widget }
     val shelves = listOfNotNull(market, faces)
-    val marketRatings = remember(market.entries) { StoreRating.byEntry(market.entries) }
-    val faceRatings = remember(faces?.entries) { faces?.let { StoreRating.byEntry(it.entries) }.orEmpty() }
-    val ratingsOf = { l: Listed -> (if (l.market === faces) faceRatings else marketRatings)[l.e.id].orEmpty() }
-    var open by remember { mutableStateOf<Pair<OwlKind, String>?>(null) }
+    val nav = remember { StoreNav(link) }
+    val author = nav.author
+    val listedMarkets = if (author != null) engine.markets else shelves
+    val ratings = remember(listedMarkets.map { it.entries }) { listedMarkets.associate { it.kind to StoreRating.byEntry(it.entries) } }
+    val ratingsOf = { l: Listed -> ratings[l.market.kind]?.get(l.e.id).orEmpty() }
+    val authored = author?.let { entriesBy(it, listedMarkets) }
+    val authorGrid = remember(author) { LazyGridState() }
     var message by remember { mutableStateOf<StoreMessage?>(null) }
     var viewing by remember { mutableStateOf<Viewed?>(null) }
     var placing by placings
     val shelf = remember(market, faces, filter) { Shelf(market, faces, filter) }
-    LaunchedEffect(kind) { for (m in shelves) launch { m.refresh() } }
-    val detail = open?.let { (k, id) -> shelves.firstOrNull { it.kind == k }?.let { m -> m.entries.firstOrNull { it.id == id }?.let { Listed(m, it) } } }
-    val back = {
-        open = null
-        message = null
+    val context = LocalContext.current
+    val resources = LocalResources.current
+    val notInStore = { name: String -> Toast.makeText(context, resources.getString(R.string.store_not_in_store, name), Toast.LENGTH_LONG).show() }
+    LaunchedEffect(kind) {
+        for (m in shelves) {
+            launch {
+                m.refresh()
+                snapshotFlow { m.loading }.first { !it }
+                if (m.error == null) nav.closeMissing(m.kind, m.entries.mapTo(HashSet()) { it.id })?.let(notInStore)
+            }
+        }
     }
+    LaunchedEffect(author) {
+        if (author == null) return@LaunchedEffect
+        coroutineScope { for (m in engine.markets) launch { m.refreshIfStale() } }
+        snapshotFlow { engine.markets.any { it.loading } }.first { !it }
+        if (engine.markets.all { it.error == null } && entriesBy(author, engine.markets).isEmpty()) {
+            notInStore(author)
+            nav.leaveAuthor()
+        }
+    }
+    val detail = nav.open?.let { (k, id) -> listedMarkets.firstOrNull { it.kind == k }?.let { m -> m.entries.firstOrNull { it.id == id }?.let { Listed(m, it) } } }
     BoxWithConstraints {
         val wide = maxWidth - (PanelGap + PanelPadding) * 2 >= WideStore
         val alone = detail?.takeIf { !wide }
+        val back = {
+            nav.back(wide)
+            message = null
+        }
+        val canGoBack = nav.canGoBack(wide)
+        BackHandler(enabled = canGoBack, onBack = back)
         OverlayPanel(
-            alone?.e?.name ?: stringResource(storeTitle(kind)),
+            alone?.e?.name ?: author ?: stringResource(storeTitle(kind)),
             onDismiss,
-            onBack = if (alone != null) back else LocalPanelBack.current,
+            onBack = if (canGoBack) back else LocalPanelBack.current,
             scrollsUnderBars = true,
             actions = {
                 if (alone == null) {
-                    RefreshButton(shelves.any { it.loading }) { for (m in shelves) scope.launch { m.refresh() } }
+                    if (author != null) ShareButton(author, StoreLink.Author(author))
+                    RefreshButton(listedMarkets.any { it.loading }) { for (m in listedMarkets) scope.launch { m.refresh() } }
                 }
             },
         ) {
             BoxWithConstraints {
                 val paneWidth = storePaneWidth(maxWidth)
-                val picked = if (wide) detail ?: shelf.first else detail
+                val picked = if (wide) detail ?: (if (authored != null) authored.firstOrNull() else shelf.first) else detail
                 val select = { l: Listed ->
-                    open = l.market.kind to l.e.id
+                    nav.openEntry(EntryRef(l.market.kind, l.e.id))
                     message = null
                 }
                 val showDetail = @Composable { l: Listed, modifier: Modifier ->
                     val (market, e) = l
-                    val pick = { open = market.kind to e.id }
+                    val pick = { nav.openEntry(EntryRef(market.kind, e.id)) }
                     val companions = companionsOf(engine, e)
                     var skipped by remember(l.key) { mutableStateOf(emptySet<String>()) }
                     LaunchedEffect(l.key) { for (m in e.goesWith.map { engine.market(it.kind) }.distinct()) launch { m.refreshIfStale() } }
@@ -182,6 +224,10 @@ private fun WidgetShelf(
                         ratings = ratingsOf(l),
                         modifier = modifier,
                         viewing = viewing != null,
+                        onAuthor = {
+                            nav.openAuthor(e.author, EntryRef(market.kind, e.id), wide)
+                            message = null
+                        },
                         onView = { image, whole -> viewing = Viewed(image, whole) },
                         onOpen = { market.installedVersion(e)?.let { onOpenApp(it.file) } },
                         placement = market.installedVersion(e)?.let { placement(market.kind, it.file, gestures, themes) },
@@ -222,9 +268,14 @@ private fun WidgetShelf(
                     )
                 }
                 val list = @Composable { modifier: Modifier ->
-                    Column(modifier) {
-                        switch()
-                        StoreList(engine, market, faces, agents, page, theme, filter, shelf, ratingsOf, if (wide) picked?.key else null, Modifier.weight(1f), select, onDismiss, onOpenApp)
+                    val selected = if (wide) picked?.key else null
+                    if (authored != null) {
+                        AuthorEntries(listedMarkets, authored, authorGrid, theme, engine.linux, ratingsOf, selected, modifier, select, onOpenApp)
+                    } else {
+                        Column(modifier) {
+                            switch()
+                            StoreList(engine, market, faces, agents, page, theme, filter, shelf, ratingsOf, selected, Modifier.weight(1f), select, onDismiss, onOpenApp)
+                        }
                     }
                 }
                 when {
@@ -241,10 +292,7 @@ private fun WidgetShelf(
                                 }
                             }
                         }
-                    detail != null -> {
-                        BackHandler(onBack = back)
-                        showDetail(detail, Modifier.padding(top = 8.dp).widthIn(max = ReadingWidth).align(Alignment.TopCenter))
-                    }
+                    detail != null -> showDetail(detail, Modifier.padding(top = 8.dp).widthIn(max = ReadingWidth).align(Alignment.TopCenter))
                     else -> list(Modifier)
                 }
             }
@@ -256,6 +304,12 @@ private fun WidgetShelf(
         }
     }
 }
+
+private fun tabOf(link: StoreLink) =
+    when (link) {
+        is StoreLink.Entry -> StoreTab.entries.firstOrNull { it.kind == link.entry.kind } ?: StoreTab.Widgets
+        is StoreLink.Author -> StoreTab.Widgets
+    }
 
 @StringRes
 private fun storeTitle(kind: OwlKind) =
