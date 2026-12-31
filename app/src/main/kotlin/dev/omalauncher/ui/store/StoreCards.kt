@@ -138,7 +138,23 @@ private val CardPreviewMinWidth = 150.dp - 16.dp
 private val CardPreviewWidth = 150.dp * 2 + 8.dp - 16.dp
 
 @Composable
-internal fun Card(
+internal fun EntryCard(
+    l: Listed,
+    theme: String?,
+    linux: Boolean,
+    stars: Double?,
+    selected: Boolean,
+    fullScreen: Boolean,
+    onOpen: () -> Unit,
+    onOpenApp: (String) -> Unit,
+) = when {
+    l.market.kind == OwlKind.App -> AppRow(l.market, l.e, linux, stars, selected, onOpen, onOpenApp)
+    fullScreen -> FullScreenCard(l.market, l.e, theme, linux, stars, selected, onOpen)
+    else -> Card(l.market, l.e, theme, linux, stars, selected, onOpen)
+}
+
+@Composable
+private fun Card(
     market: Market,
     e: CatalogEntry,
     theme: String?,
@@ -256,7 +272,7 @@ private fun cardStatus(
 }
 
 @Composable
-internal fun FullScreenCard(
+private fun FullScreenCard(
     market: Market,
     e: CatalogEntry,
     theme: String?,
@@ -303,7 +319,7 @@ internal fun FeaturedCard(
 }
 
 @Composable
-internal fun AppRow(
+private fun AppRow(
     market: Market,
     e: CatalogEntry,
     linux: Boolean,

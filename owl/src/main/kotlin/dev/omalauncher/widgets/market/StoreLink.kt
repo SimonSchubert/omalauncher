@@ -8,7 +8,7 @@ sealed interface StoreLink {
     val url: String
 
     data class Entry(
-        val entry: Partner,
+        val entry: EntryRef,
     ) : StoreLink {
         override val url get() = "$PAGE?$ENTRY=${entry.folder}"
     }
@@ -36,7 +36,7 @@ sealed interface StoreLink {
             for (part in uri.rawQuery.orEmpty().split('&')) {
                 val value = runCatching { URLDecoder.decode(part.substringAfter('=', ""), "UTF-8") }.getOrNull() ?: continue
                 when (part.substringBefore('=')) {
-                    ENTRY -> return Partner.of(value)?.let(::Entry)
+                    ENTRY -> return EntryRef.of(value)?.let(::Entry)
                     AUTHOR -> return value.takeIf { it.matches(Catalog.AUTHOR) }?.let(::Author)
                 }
             }

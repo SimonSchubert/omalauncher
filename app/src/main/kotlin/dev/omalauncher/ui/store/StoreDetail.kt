@@ -75,7 +75,7 @@ import dev.omalauncher.widgets.WidgetEngine
 import dev.omalauncher.widgets.lang.OwlKind
 import dev.omalauncher.widgets.lang.Program
 import dev.omalauncher.widgets.market.CatalogEntry
-import dev.omalauncher.widgets.market.Partner
+import dev.omalauncher.widgets.market.EntryRef
 import dev.omalauncher.widgets.market.StoreLink
 import dev.omalauncher.widgets.render.LiveWallpaper
 import androidx.compose.foundation.relocation.BringIntoViewRequester
@@ -262,7 +262,7 @@ internal fun Detail(
                 BasicText(about, style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small))
                 AiRating(ratings)
             }
-            ShareButton(e.name, StoreLink.Entry(Partner(market.kind, e.id)))
+            ShareButton(e.name, StoreLink.Entry(EntryRef(market.kind, e.id)))
         }
         if (!appPage) {
             BasicText(e.description, style = Mono.copy(fontSize = TextSize.Body))
