@@ -1,7 +1,7 @@
 package dev.omalauncher.ui.store
 
 import dev.omalauncher.widgets.lang.OwlKind
-import dev.omalauncher.widgets.market.Partner
+import dev.omalauncher.widgets.market.EntryRef
 import dev.omalauncher.widgets.market.StoreLink
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -39,7 +39,7 @@ class StoreNavTest {
     }
 
     @Test fun aLinkedEntryOpensAndBackShowsTheStore() {
-        val nav = StoreNav(StoreLink.Entry(Partner(OwlKind.App, "ann/radio")))
+        val nav = StoreNav(StoreLink.Entry(EntryRef(OwlKind.App, "ann/radio")))
         assertEquals(radio, nav.open)
         nav.back(wide = false)
         assertFalse(nav.canGoBack(wide = false))
@@ -53,7 +53,7 @@ class StoreNavTest {
     }
 
     @Test fun onlyAnEntryTheStoreNoLongerHasIsClosed() {
-        val nav = StoreNav(StoreLink.Entry(Partner(OwlKind.Widget, "ann/clock")))
+        val nav = StoreNav(StoreLink.Entry(EntryRef(OwlKind.Widget, "ann/clock")))
         assertNull(nav.closeMissing(OwlKind.Face, emptySet()))
         assertNull(nav.closeMissing(OwlKind.Widget, setOf("ann/clock")))
         assertEquals(clock, nav.open)

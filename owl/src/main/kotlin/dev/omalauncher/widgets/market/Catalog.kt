@@ -43,8 +43,10 @@ data class CatalogEntry(
     val stars: Double? = null,
     /** Launchers from before this field show [elo] and [stars], which stay Claude's. */
     val ratings: Map<String, Int> = emptyMap(),
-    val goesWith: List<Partner> = emptyList(),
+    val goesWith: List<EntryRef> = emptyList(),
 ) {
+    val files get() = listOf(FacePage(path, sha256)) + pages
+
     fun previewFor(theme: String?) = themePreviews[theme] ?: preview
 
     fun screensFor(theme: String?) = screens[theme] ?: screens[Catalog.DEFAULT_THEME].orEmpty()
@@ -54,7 +56,7 @@ data class CatalogEntry(
     val needsLinux get() = requires.isNotEmpty() || commands.any { c -> !PhoneAccess.covers(c) && NO_LINUX.none { c.startsWith(it) } }
 }
 
-data class Partner(
+data class EntryRef(
     val kind: OwlKind,
     val id: String,
 ) {
@@ -63,9 +65,9 @@ data class Partner(
     companion object {
         val KINDS = listOf(OwlKind.Widget, OwlKind.Face, OwlKind.App, OwlKind.Panel, OwlKind.Wallpaper)
 
-        fun of(folder: String): Partner? {
+        fun of(folder: String): EntryRef? {
             val kind = KINDS.firstOrNull { folder.startsWith("${it.word}s/") } ?: return null
-            return folder.substringAfter('/').takeIf { it.matches(Catalog.ID) }?.let { Partner(kind, it) }
+            return folder.substringAfter('/').takeIf { it.matches(Catalog.ID) }?.let { EntryRef(kind, it) }
         }
     }
 }
@@ -163,7 +165,7 @@ object Catalog {
                     v.num()?.toInt()?.takeIf { k.matches(RANKING_ID) }?.let { k to it }
                 }.toMap(),
             goesWith =
-                (f["with"] as? Lst)?.items.orEmpty().mapNotNull { v -> (v as? Str)?.v?.let(Partner::of) }
+                (f["with"] as? Lst)?.items.orEmpty().mapNotNull { v -> (v as? Str)?.v?.let(EntryRef::of) }
                     .filter { it.id.substringBefore('/') == author },
         )
     }
@@ -171,11 +173,11 @@ object Catalog {
     fun withProblems(
         folder: String,
         text: String,
-        exists: (Partner) -> Boolean,
+        exists: (EntryRef) -> Boolean,
     ): List<String> {
-        val self = Partner.of(folder)
+        val self = EntryRef.of(folder)
         return withLines(text).mapNotNull { line ->
-            val other = Partner.of(line)
+            val other = EntryRef.of(line)
             when {
                 other == null -> "with.txt names one folder per line, like panels/<author>/<name> (got $line)"
                 other == self -> "with.txt names its own folder"
@@ -188,12 +190,12 @@ object Catalog {
 
     fun companions(
         withTxt: Map<String, String>,
-        exists: (Partner) -> Boolean,
-    ): Map<Partner, List<Partner>> {
+        exists: (EntryRef) -> Boolean,
+    ): Map<EntryRef, List<EntryRef>> {
         val pairs =
             withTxt.flatMap { (folder, text) ->
-                val self = Partner.of(folder) ?: return@flatMap emptyList()
-                withLines(text).filter { withProblems(folder, it, exists).isEmpty() }.mapNotNull(Partner::of).flatMap { listOf(self to it, it to self) }
+                val self = EntryRef.of(folder) ?: return@flatMap emptyList()
+                withLines(text).filter { withProblems(folder, it, exists).isEmpty() }.mapNotNull(EntryRef::of).flatMap { listOf(self to it, it to self) }
             }
         return pairs.distinct().groupBy({ it.first }, { it.second })
     }

@@ -62,7 +62,7 @@ internal fun reviewedSource(
     get: (String) -> ByteArray,
 ): StoreSource {
     val files =
-        (listOf(e.path to e.sha256) + e.pages.map { it.path to it.sha256 }).map { (path, sha256) ->
+        e.files.map { (path, sha256) ->
             val name = path.substringAfterLast('/')
             val bytes = runCatching { get(path) }.getOrNull() ?: return StoreSource.Failed(StoreMessage(R.string.store_share_unreadable, name))
             if (sha256Hex(bytes) != sha256) return StoreSource.Failed(StoreMessage(R.string.store_download_mismatch))
@@ -253,13 +253,12 @@ class Market(
         try {
             val names = pageFiles(e)
             val exists = withContext(Dispatchers.IO) { names.map { File(engine.dir, it).exists() } }
-            val paths = listOf(e.path to e.sha256) + e.pages.map { it.path to it.sha256 }
             val picked = names.indices.filter { which(exists[it]) }
             val bytes =
                 withContext(Dispatchers.IO) {
-                    picked.associateWith { n -> httpGet(BASE + paths[n].first) }
+                    picked.associateWith { n -> httpGet(BASE + e.files[n].path) }
                 }
-            if (bytes.any { (n, b) -> sha256Hex(b) != paths[n].second }) return StoreMessage(R.string.store_download_mismatch)
+            if (bytes.any { (n, b) -> sha256Hex(b) != e.files[n].sha256 }) return StoreMessage(R.string.store_download_mismatch)
             val fresh = picked.filter { !exists[it] }
             if (kind == OwlKind.Widget) for (n in fresh) engine.setPage(names[n], page)
             if (kind == OwlKind.Face && fresh.isNotEmpty()) {
@@ -293,12 +292,11 @@ class Market(
         written: List<Int>,
     ) {
         val old = installed[e.id]?.files
-        val hashes = listOf(e.sha256) + e.pages.map { it.sha256 }
         val files =
             names.mapIndexed { n, name ->
                 // A kept page's null hash stays null: installed before hashes were kept, it may be edited.
                 val kept = old?.getOrNull(n)?.takeIf { it.file == name }
-                PageFile(name, if (n in written || kept == null) hashes[n] else kept.sha256)
+                PageFile(name, if (n in written || kept == null) e.files[n].sha256 else kept.sha256)
             }
         installed[e.id] = Installed(e.id, files[0].file, e.version, e.commands, e.requires, files[0].sha256, files.drop(1))
         save()

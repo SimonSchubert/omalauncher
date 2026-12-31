@@ -8,11 +8,11 @@ class StoreLinkTest {
     private val page = "https://simonschubert.github.io/omarchy-widgets/s/"
 
     @Test fun everyKindOfEntrySurvivesTheRoundTrip() {
-        for (kind in Partner.KINDS) {
-            val link = StoreLink.Entry(Partner(kind, "ann/clock-2"))
+        for (kind in EntryRef.KINDS) {
+            val link = StoreLink.Entry(EntryRef(kind, "ann/clock-2"))
             assertEquals(link, StoreLink.of(link.url))
         }
-        assertEquals("$page?entry=wallpapers/ann/sea", StoreLink.Entry(Partner.of("wallpapers/ann/sea")!!).url)
+        assertEquals("$page?entry=wallpapers/ann/sea", StoreLink.Entry(EntryRef.of("wallpapers/ann/sea")!!).url)
     }
 
     @Test fun anAuthorSurvivesTheRoundTrip() {

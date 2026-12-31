@@ -388,9 +388,9 @@ class MarketTest {
         assertTrue(e.message!!.contains("newer launcher"))
     }
 
-    private val coast = Partner(OwlKind.Face, "simon/coast")
-    private val drawer = Partner(OwlKind.Panel, "simon/coast")
-    private val inStore = setOf(coast, drawer, Partner(OwlKind.Panel, "mira/drawer"))
+    private val coast = EntryRef(OwlKind.Face, "simon/coast")
+    private val drawer = EntryRef(OwlKind.Panel, "simon/coast")
+    private val inStore = setOf(coast, drawer, EntryRef(OwlKind.Panel, "mira/drawer"))
 
     @Test fun oneWithTxtLinksBothEntries() {
         val links = Catalog.companions(mapOf("faces/simon/coast" to "# the set\npanels/simon/coast  # its drawer\n")) { it in inStore }
@@ -406,13 +406,13 @@ class MarketTest {
         assertTrue(problems("panels/simon/gone").single().contains("isn't in the store"))
         assertTrue(problems("faces/simon/coast").single().contains("its own folder"))
         assertTrue(problems("../secrets").single().contains("one folder per line"))
-        assertEquals(emptyMap<Partner, List<Partner>>(), Catalog.companions(mapOf("faces/simon/coast" to "panels/mira/drawer")) { it in inStore })
+        assertEquals(emptyMap<EntryRef, List<EntryRef>>(), Catalog.companions(mapOf("faces/simon/coast" to "panels/mira/drawer")) { it in inStore })
     }
 
     @Test fun companionsRoundTripAndAnotherAuthorsAreIgnored() {
         val e = Review("widgets/simon/disk/widget.owl", good).entry(null).copy(goesWith = listOf(drawer))
         val json = Catalog.write(listOf(e), "now")
         assertEquals(listOf(drawer), Catalog.parse(json).single().goesWith)
-        assertEquals(emptyList<Partner>(), Catalog.parse(json.replace("panels/simon/coast", "panels/mira/drawer")).single().goesWith)
+        assertEquals(emptyList<EntryRef>(), Catalog.parse(json.replace("panels/simon/coast", "panels/mira/drawer")).single().goesWith)
     }
 }

@@ -198,12 +198,12 @@ private fun WidgetShelf(
                 val paneWidth = storePaneWidth(maxWidth)
                 val picked = if (wide) detail ?: (if (authored != null) authored.firstOrNull() else shelf.first) else detail
                 val select = { l: Listed ->
-                    nav.openEntry(EntryRef(l.market.kind, l.e.id))
+                    nav.openEntry(l.ref)
                     message = null
                 }
                 val showDetail = @Composable { l: Listed, modifier: Modifier ->
                     val (market, e) = l
-                    val pick = { nav.openEntry(EntryRef(market.kind, e.id)) }
+                    val pick = { nav.openEntry(l.ref) }
                     val companions = companionsOf(engine, e)
                     var skipped by remember(l.key) { mutableStateOf(emptySet<String>()) }
                     LaunchedEffect(l.key) { for (m in e.goesWith.map { engine.market(it.kind) }.distinct()) launch { m.refreshIfStale() } }
@@ -225,7 +225,7 @@ private fun WidgetShelf(
                         modifier = modifier,
                         viewing = viewing != null,
                         onAuthor = {
-                            nav.openAuthor(e.author, EntryRef(market.kind, e.id), wide)
+                            nav.openAuthor(e.author, l.ref, wide)
                             message = null
                         },
                         onView = { image, whole -> viewing = Viewed(image, whole) },

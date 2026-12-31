@@ -15,7 +15,7 @@ class Compiler private constructor(
 
         const val MAX_SCREEN_NODES = 1000
 
-        const val LEVEL = 36
+        const val LEVEL = 37
         private const val MAX_ASSET_BYTES = 2 shl 20
 
         private const val MAX_PAGE = 1000
@@ -1824,6 +1824,7 @@ class Compiler private constructor(
                     fail("str.${e.name} takes $n value${if (n == 1) "" else "s"}: str.${e.name}(…)", e.pos)
                 }
                 androidSource(e.e, s)?.let { since("$it.${e.name}", e.pos) }
+                if ((e.e as? Expr.Member)?.pos == e.pos) since(NUMBER_PATH, e.pos)
                 val o = ex(e.e, s)
                 fold(listOf(o)) { env -> Builtins.member(o(env), e.name) }
             }

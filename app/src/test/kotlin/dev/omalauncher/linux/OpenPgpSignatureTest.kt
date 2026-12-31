@@ -57,10 +57,19 @@ class OpenPgpSignatureTest {
     private fun matches(
         signature: ByteArray,
         data: ByteArray,
-    ) = OpenPgpSignature.parse(signature)!!.matches(data.inputStream(), keys.public)
+    ) = OpenPgpSignature.parse(signature)!!.matches(data.inputStream(), keys.public as RSAPublicKey)
 
     @Test
     fun `an untouched image matches its signature`() = assertTrue(matches(sign(image), image))
+
+    @Test
+    fun `a signature stored without its leading zero byte matches`() {
+        val signed = (0 until 5_000).map { "image $it".toByteArray() }.asSequence().map { it to sign(it) }
+        val whole = signed.take(20).maxOf { (_, signature) -> signature.size }
+        val (data, signature) = signed.first { (_, signature) -> signature.size < whole }
+        assertTrue(matches(signature, data))
+        assertFalse(matches(signature, data + 0))
+    }
 
     @Test
     fun `one changed byte, a cut or an addition doesn't match`() {
@@ -94,7 +103,7 @@ class OpenPgpSignatureTest {
 
     @Test
     fun `the key is the one with Arch Linux ARM's fingerprint`() {
-        val key = ArchLinuxArmKey.key as RSAPublicKey
+        val key = ArchLinuxArmKey.key
         val body =
             bytes {
                 writeByte(4)

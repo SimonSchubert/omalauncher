@@ -52,6 +52,7 @@ import dev.omalauncher.widgets.WidgetEngine
 import dev.omalauncher.widgets.lang.OwlKind
 import dev.omalauncher.widgets.market.Catalog
 import dev.omalauncher.widgets.market.CatalogEntry
+import dev.omalauncher.widgets.market.EntryRef
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalFoundationApi::class)
@@ -77,6 +78,8 @@ internal data class Listed(
     val e: CatalogEntry,
 ) {
     val key get() = "${market.kind}:${e.id}"
+
+    val ref get() = EntryRef(market.kind, e.id)
 
     val installed get() = market.installedVersion(e) != null
 
@@ -219,13 +222,8 @@ internal fun StoreList(
                 }
             }
             items(shown, key = { it.key }) { l ->
-                if (apps) {
-                    AppRow(l.market, l.e, engine.linux, starsOf(l), selected = l.key == selected, onOpen = { onOpen(l) }, onOpenApp = onOpenApp)
-                } else if (filter.tab == FULL_SCREEN || market.kind == OwlKind.Panel || market.kind == OwlKind.Wallpaper) {
-                    FullScreenCard(l.market, l.e, theme, engine.linux, starsOf(l), selected = l.key == selected) { onOpen(l) }
-                } else {
-                    Card(l.market, l.e, theme, engine.linux, starsOf(l), selected = l.key == selected) { onOpen(l) }
-                }
+                val fullScreen = filter.tab == FULL_SCREEN || market.kind == OwlKind.Panel || market.kind == OwlKind.Wallpaper
+                EntryCard(l, theme, engine.linux, starsOf(l), selected = l.key == selected, fullScreen, onOpen = { onOpen(l) }, onOpenApp)
             }
         }
     }

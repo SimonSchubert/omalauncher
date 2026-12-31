@@ -3,8 +3,8 @@ package dev.omalauncher.linux
 import java.io.DataInputStream
 import java.io.InputStream
 import java.security.KeyFactory
-import java.security.PublicKey
 import java.security.Signature
+import java.security.interfaces.RSAPublicKey
 import java.security.spec.X509EncodedKeySpec
 import java.util.Base64
 
@@ -20,7 +20,7 @@ internal class OpenPgpSignature private constructor(
 ) {
     fun matches(
         data: InputStream,
-        key: PublicKey,
+        key: RSAPublicKey,
         onChunk: () -> Unit = {},
     ): Boolean {
         val signature = Signature.getInstance(algorithm)
@@ -35,8 +35,10 @@ internal class OpenPgpSignature private constructor(
         signature.update(hashed)
         signature.update(byteArrayOf(VERSION.toByte(), 0xff.toByte()))
         signature.update(ByteArray(4) { (hashed.size ushr (24 - 8 * it)).toByte() })
-        return runCatching { signature.verify(value) }.getOrDefault(false)
+        return runCatching { signature.verify(value.zeroPadded((key.modulus.bitLength() + 7) / 8)) }.getOrDefault(false)
     }
+
+    private fun ByteArray.zeroPadded(size: Int) = ByteArray((size - this.size).coerceAtLeast(0)) + this
 
     companion object {
         fun parse(file: ByteArray): OpenPgpSignature? = runCatching { read(file) }.getOrNull()
@@ -85,8 +87,8 @@ internal class OpenPgpSignature private constructor(
 }
 
 internal object ArchLinuxArmKey {
-    val key: PublicKey by lazy {
-        KeyFactory.getInstance("RSA").generatePublic(X509EncodedKeySpec(Base64.getDecoder().decode(ENCODED)))
+    val key: RSAPublicKey by lazy {
+        KeyFactory.getInstance("RSA").generatePublic(X509EncodedKeySpec(Base64.getDecoder().decode(ENCODED))) as RSAPublicKey
     }
 
     private const val ENCODED =

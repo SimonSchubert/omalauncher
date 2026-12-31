@@ -1323,6 +1323,13 @@ class LangTest {
         }
     }
 
+    @Test fun numbersInARowInAPathNeedOwl37() {
+        val path = "widget {\n meta { owl: 37 }\n state grid = [[1, 2], [3, 4]]\n Text { text: grid.0.1 }\n}"
+        Compiler.compile(path)
+        assertTrue(compileError(path.replace("owl: 37", "owl: 36")).contains("owl 37"))
+        Compiler.compile("widget {\n state grid = [[1, 2], [3, 4]]\n Text { text: grid.0 + grid[0][1] }\n}")
+    }
+
     @Test fun chunkMakesRows() {
         val owl = "meta { owl: 11 }"
         assertEquals("[[1, 2], [3, 4], [5]]", text("chunk([1, 2, 3, 4, 5], 2)", owl))
@@ -2730,8 +2737,8 @@ class LangTest {
     }
 
     @Test fun numbersInAPathGoOneLevelEach() {
-        assertEquals("2", text("[[1, 2], [3, 4]].0.1"))
-        assertEquals("4", text("[[[1], [2]], [[3], [4]]].1.1.0"))
+        assertEquals("2", text("[[1, 2], [3, 4]].0.1", "meta { owl: 37 }"))
+        assertEquals("4", text("[[[1], [2]], [[3], [4]]].1.1.0", "meta { owl: 37 }"))
         assertEquals("0.1", text("[0.1].0"))
     }
 

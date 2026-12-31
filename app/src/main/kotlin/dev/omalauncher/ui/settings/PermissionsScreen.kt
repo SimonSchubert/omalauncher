@@ -111,6 +111,19 @@ fun PermissionsScreen(
         tick
         val sdk = Build.VERSION.SDK_INT
         val notifications = context.getSystemService(NotificationManager::class.java)
+        val allFilesRow =
+            if (sdk >= Build.VERSION_CODES.R && PhoneStorage.canAskForAllFiles(context) && (runtime.bootstrap.wanted || PhoneStorage.hasAllFiles())) {
+                val allFiles: () -> Unit = { runCatching { context.startActivity(PhoneStorage.allFilesSettings(context)) } }
+                Permission(
+                    R.string.permissions_all_files,
+                    stringResource(R.string.permissions_all_files_uses, PhoneStorage.GUEST),
+                    PhoneStorage.hasAllFiles(),
+                    allFiles,
+                    allFiles,
+                )
+            } else {
+                null
+            }
         val rows =
             listOfNotNull(
                 Permission(
@@ -163,18 +176,6 @@ fun PermissionsScreen(
                         grants.allows(Manifest.permission.READ_SMS) && grants.allows(Manifest.permission.SEND_SMS),
                         turnOn = { turnOn(askSms, Manifest.permission.READ_SMS, Manifest.permission.SEND_SMS) },
                         turnOff = { turnOff(Manifest.permission.READ_SMS, Manifest.permission.SEND_SMS) },
-                    )
-                } else {
-                    null
-                },
-                if (sdk >= Build.VERSION_CODES.R && PhoneStorage.canAskForAllFiles(context) && (runtime.bootstrap.wanted || PhoneStorage.hasAllFiles())) {
-                    val allFiles: () -> Unit = { runCatching { context.startActivity(PhoneStorage.allFilesSettings(context)) } }
-                    Permission(
-                        R.string.permissions_all_files,
-                        stringResource(R.string.permissions_all_files_uses, PhoneStorage.GUEST),
-                        PhoneStorage.hasAllFiles(),
-                        allFiles,
-                        allFiles,
                     )
                 } else {
                     null
@@ -266,8 +267,9 @@ fun PermissionsScreen(
                 ),
             )
         Column(Modifier.verticalScroll(rememberScrollState()).padding(LocalPanelScrollEnd.current), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            if (runtime.bootstrap.wanted) PhoneFoldersRow(runtime.phoneFolders)
             BasicText(stringResource(R.string.permissions_note), style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small))
+            if (runtime.bootstrap.wanted) PhoneFoldersRow(runtime.phoneFolders)
+            allFilesRow?.let { PermissionRow(it) }
             for (row in rows) PermissionRow(row)
         }
     }

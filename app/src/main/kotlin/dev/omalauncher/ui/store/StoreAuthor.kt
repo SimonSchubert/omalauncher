@@ -57,11 +57,7 @@ internal fun AuthorEntries(
             }
             items(listed, key = { it.key }, span = { GridItemSpan(if (kind == OwlKind.App) maxLineSpan else 1) }) { l ->
                 val stars = StoreRating.average(ratingsOf(l).values)
-                when (kind) {
-                    OwlKind.App -> AppRow(market, l.e, linux, stars, selected = l.key == selected, onOpen = { onOpen(l) }, onOpenApp = onOpenApp)
-                    OwlKind.Widget -> Card(market, l.e, theme, linux, stars, selected = l.key == selected) { onOpen(l) }
-                    else -> FullScreenCard(market, l.e, theme, linux, stars, selected = l.key == selected) { onOpen(l) }
-                }
+                EntryCard(l, theme, linux, stars, selected = l.key == selected, fullScreen = kind != OwlKind.Widget, onOpen = { onOpen(l) }, onOpenApp)
             }
         }
         if (markets.any { it.loading }) {

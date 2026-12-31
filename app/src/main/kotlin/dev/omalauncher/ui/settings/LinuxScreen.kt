@@ -66,7 +66,7 @@ fun LinuxScreen(
             when (val s = state) {
                 LinuxState.Checking -> BasicText(stringResource(R.string.settings_checking), style = Mono.copy(color = Palette.muted))
                 LinuxState.NotInstalled -> InstallOffer(runtime)
-                is LinuxState.Installing, is LinuxState.Failed -> LinuxProgress(s, runtime.bootstrap.chosenAgents, runtime::retryLinux, runtime::cancelLinux.takeIf { runtime.bootstrap.cancellable }, stringResource(R.string.linux_progress_background))
+                is LinuxState.Installing, is LinuxState.Failed -> LinuxProgress(s, runtime.bootstrap.chosenAgents, runtime.linux::retry, runtime.linux::cancel.takeIf { runtime.bootstrap.cancellable }, stringResource(R.string.linux_progress_background))
                 LinuxState.Installed -> Installed(runtime)
                 LinuxState.Removing -> BasicText(stringResource(R.string.linux_removing), style = Mono.copy(color = Palette.accent))
             }
@@ -83,7 +83,7 @@ fun rememberLinuxInstall(runtime: Runtime): (List<String>) -> Unit {
     val context = LocalContext.current
     val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
     return { bins ->
-        runtime.installLinux(AGENTS.filter { it.bin in bins })
+        runtime.linux.install(AGENTS.filter { it.bin in bins })
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
             !context.hasPermission(Manifest.permission.POST_NOTIFICATIONS)
         ) {
@@ -127,15 +127,15 @@ private fun Installed(runtime: Runtime) {
         }
     }
     Spacer(Modifier.height(8.dp))
-    RunningRow(runtime.linuxStopped, runtime.linuxRunning, runtime::startLinux, runtime::stopLinux)
-    if (runtime.gpu.supported && !runtime.linuxStopped) {
+    RunningRow(runtime.linux.stopped, runtime.linux.running, runtime.linux::start, runtime.linux::stop)
+    if (runtime.gpu.supported && !runtime.linux.stopped) {
         Spacer(Modifier.height(8.dp))
         GpuRow(runtime)
     }
     Spacer(Modifier.height(8.dp))
     CpuPinningRow(runtime)
     Spacer(Modifier.height(16.dp))
-    RemoveLinux(runtime::removeLinux)
+    RemoveLinux(runtime.linux::remove)
 }
 
 @Composable
