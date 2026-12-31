@@ -59,6 +59,9 @@ import dev.omalauncher.widgets.lang.Value
 import dev.omalauncher.widgets.lang.WidgetError
 import dev.omalauncher.widgets.lang.bool
 import dev.omalauncher.apps.androidAppKey
+import dev.omalauncher.apps.AndroidWindows
+import dev.omalauncher.apps.WindowActions
+import dev.omalauncher.apps.actions
 import dev.omalauncher.apps.launchFlags
 import dev.omalauncher.apps.OfferedShortcut
 import dev.omalauncher.apps.toneOfIconAt32px
@@ -68,7 +71,6 @@ import dev.omalauncher.apps.initials
 import dev.omalauncher.apps.AppHit
 import dev.omalauncher.widgets.render.EmbeddedBrowser
 import dev.omalauncher.apps.act
-import dev.omalauncher.apps.actionWords
 import dev.omalauncher.apps.linuxHits
 import dev.omalauncher.apps.kind
 import dev.omalauncher.apps.profileKind
@@ -484,9 +486,15 @@ class WidgetServices(
         )
 
     /** The package manager took long enough per app for [voice] to freeze home: it's asked once for the whole list. */
+    private fun windowActions(): WindowActions {
+        val split = AndroidWindows.canSplit(context) && AndroidWindows.partnerOf(runtime.usage.recent, "") != null
+        return WindowActions(split, AndroidWindows.canFloat(context))
+    }
+
     private fun appValue(
         hit: AppHit,
         voice: Boolean,
+        windows: WindowActions,
     ): Value {
         val dot = hit.hasDot
         val tone = appIconOf(runtime, hit.key, false)?.let(::toneOfIconAt32px)
@@ -504,7 +512,7 @@ class WidgetServices(
                 "paused" to bool(hit.paused(runtime)),
                 "hasIcon" to bool(appIconOf(runtime, hit.key, LauncherStyle.monochromeIcons) != null),
                 "initials" to Str(initials(hit.label)),
-                "actions" to Lst(hit.actionWords(voice = voice).map(::Str)),
+                "actions" to Lst(hit.actions(voice, windows).map(::Str)),
                 "score" to Num(Math.round(runtime.usage.score(hit.key) * 10.0) / 10.0),
                 "last" to (runtime.usage.last(hit.key)?.let { Num((it / 1000).toDouble()) } ?: Null),
                 "color" to (tone?.let { Col(null, it.argb) } ?: Null),
@@ -517,9 +525,10 @@ class WidgetServices(
     private fun strip(): Value {
         val apps = if (runtime.appsListed) recentApps(runtime, STRIP_APPS) else emptyList()
         val voice = runtime.voice.canTalk
+        val windows = windowActions()
         return Obj(
             mapOf(
-                "apps" to Lst(apps.map { appValue(it, voice) }),
+                "apps" to Lst(apps.map { appValue(it, voice, windows) }),
                 "vertical" to bool(runtime.widgets.stripVertical),
                 "monochrome" to bool(LauncherStyle.monochromeIcons),
                 "bare" to bool(LauncherStyle.bareAppIcons),
@@ -535,7 +544,8 @@ class WidgetServices(
                 apps.shortcuts.filter { !it.work }.map { AppHit.Shortcut(it) } + apps.apps.filter { !it.work }.map { AppHit.Android(it) } +
                 apps.shortcuts.filter { it.work }.map { AppHit.Shortcut(it) } + apps.apps.filter { it.work }.map { AppHit.Android(it) }
         val voice = runtime.voice.canTalk
-        val list = hits.take(Builtins.MAX_LIST).map { appValue(it, voice) }
+        val windows = windowActions()
+        val list = hits.take(Builtins.MAX_LIST).map { appValue(it, voice, windows) }
         val work = if (apps.workProfiles.isEmpty()) Null else Obj(mapOf("paused" to bool(apps.workProfiles.any { apps.paused(it) })))
         return Obj(mapOf("apps" to Lst(list), "linux" to Str(linuxWord(runtime.bootstrap.state.value)), "monochrome" to bool(LauncherStyle.monochromeIcons), "work" to work, "updates" to Num((runtime.updates.pending?.count ?: 0).toDouble())))
     }

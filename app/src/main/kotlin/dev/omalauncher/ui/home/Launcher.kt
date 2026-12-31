@@ -89,6 +89,7 @@ import dev.omalauncher.ui.settings.SetupScreen
 import dev.omalauncher.ui.store.ShareWidgetScreen
 import dev.omalauncher.ui.store.SharedWidgetScreen
 import dev.omalauncher.graphics.drawWallpaper
+import dev.omalauncher.apps.AndroidWindows
 import dev.omalauncher.apps.AppHandlers
 import dev.omalauncher.apps.AppHit
 import dev.omalauncher.apps.open
@@ -174,6 +175,18 @@ private fun DesktopScreen(
                 info = { app ->
                     state.closeNow()
                     runtime.androidApps.openInfo(app)
+                },
+                split = { app ->
+                    val partner = AndroidWindows.partner(runtime, app)
+                    runtime.usage.record(app.key)
+                    partner?.let { runtime.usage.record(it.key) }
+                    state.closeNow()
+                    AndroidWindows.split(context, app, partner)
+                },
+                float = { app ->
+                    runtime.usage.record(app.key)
+                    state.closeNow()
+                    AndroidWindows.float(context, app)
                 },
                 uninstall = { app -> runtime.androidApps.uninstall(app) },
                 uninstallLinux = { app, removal -> state.uninstalling = app to removal },

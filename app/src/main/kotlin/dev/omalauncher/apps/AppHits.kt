@@ -79,6 +79,8 @@ internal class AppHandlers(
     val launch: (AppHit) -> Unit,
     val pin: (AppHit) -> Unit,
     val info: (AndroidApp) -> Unit,
+    val split: (AndroidApp) -> Unit,
+    val float: (AndroidApp) -> Unit,
     val uninstall: (AndroidApp) -> Unit,
     val uninstallLinux: (LinuxApp, AppRemoval) -> Unit,
     val remove: (AndroidShortcut) -> Unit,
@@ -120,10 +122,27 @@ internal fun AppHit.actionWords(voice: Boolean = true): List<String> =
                 },
             )
         is AppHit.Owl -> listOfNotNull("pin", "edit", if (voice) "voice" else null, "share", "remove")
-        is AppHit.Android -> listOfNotNull("pin", "info", if (app.system) null else "uninstall")
+        is AppHit.Android ->
+            listOfNotNull(
+                "pin",
+                "info",
+                if (app.system) null else "uninstall",
+                if (app.profile == null) "split" else null,
+                if (app.profile == null) "float" else null,
+            )
         is AppHit.Shortcut -> listOf("pin", "remove")
         is AppHit.Store -> listOf("pin")
     }
+
+internal class WindowActions(
+    val split: Boolean,
+    val float: Boolean,
+)
+
+internal fun AppHit.actions(
+    voice: Boolean,
+    windows: WindowActions,
+): List<String> = actionWords(voice = voice).filter { (it != "split" || windows.split) && (it != "float" || windows.float) }
 
 /** A word the app's menu doesn't offer does nothing: widgets call this through `appAction(...)`. */
 internal fun AppHit.act(
@@ -134,6 +153,8 @@ internal fun AppHit.act(
     when (word) {
         "pin" -> handlers.pin(this)
         "info" -> (this as? AppHit.Android)?.let { handlers.info(it.app) }
+        "split" -> (this as? AppHit.Android)?.let { handlers.split(it.app) }
+        "float" -> (this as? AppHit.Android)?.let { handlers.float(it.app) }
         "uninstall" ->
             when (this) {
                 is AppHit.Android -> handlers.uninstall(app)

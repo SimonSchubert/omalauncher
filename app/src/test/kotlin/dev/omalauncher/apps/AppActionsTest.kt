@@ -23,6 +23,8 @@ class AppActionsTest {
         launch = {},
         pin = { pinned += it.key },
         info = {},
+        split = {},
+        float = {},
         uninstall = {},
         uninstallLinux = { app, _ -> uninstalled += app.id },
         remove = {},

@@ -149,7 +149,8 @@ internal val SINCE =
         mapOf("pixelIcons" to 34) +
         mapOf(PANEL_BAR to 35) +
         listOf("launcher(\"notifications\")", "launcher(\"quick-settings\")").associateWith { 36 } +
-        mapOf(NUMBER_PATH to 37)
+        mapOf(NUMBER_PATH to 37) +
+        mapOf("appAction(\"split\", \"float\")" to 38)
 
 const val STORE_APP = "launcher:store"
 
@@ -346,7 +347,7 @@ internal val ACTION_WORDS =
         "haptic" to setOf("light", "medium", "strong").let { Words(it, "haptic takes ${it.joinToString()}, or nothing for medium") },
         // Android's panel (a sheet over home) where it has one, else its settings screen.
         "settings" to SETTINGS_PAGES.let { Words(it, "settings takes ${it.joinToString()}") },
-        "appAction" to setOf("pin", "info", "uninstall", "remove", "edit", "voice", "share").let { Words(it, "appAction takes ${it.joinToString()} and an app's key") },
+        "appAction" to setOf("pin", "info", "uninstall", "remove", "edit", "voice", "share", "split", "float").let { Words(it, "appAction takes ${it.joinToString()} and an app's key") },
         "workApps" to setOf("pause", "resume", "toggle").let { Words(it, "workApps takes ${it.joinToString()}") },
         "speech" to setOf("start", "stop", "toggle", "cancel").let { Words(it, "speech takes ${it.joinToString()}; what's heard is in source x = android.speech") },
         "latch" to KeyNames.latches.toSet().let { Words(it, "latch takes ${it.joinToString()}, and optionally once, locked or off") },
