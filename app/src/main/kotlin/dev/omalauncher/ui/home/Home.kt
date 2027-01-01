@@ -51,6 +51,7 @@ import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInWindow
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.foundation.layout.padding
@@ -320,14 +321,15 @@ fun HomeScreen(
 
     val density = LocalDensity.current
     val ime = WindowInsets.ime
+    val configurationKeyboard by rememberUpdatedState(LocalConfiguration.current.keyboard)
     @OptIn(ExperimentalLayoutApi::class)
     val imeTarget = WindowInsets.imeAnimationTarget
     val statusBar = WindowInsets.statusBars.union(WindowInsets.displayCutout)
     // Android: Back with the soft keyboard up only reaches the keyboard app, which closes itself. Hiding it again while a
     // back swipe still drives its animation leaves home taking no touches.
     LaunchedEffect(terminals) {
-        snapshotFlow { ime.getBottom(density) > 0 }.collect { shown ->
-            if (!shown && (terminals.keyboard?.wanted == true || terminals.field != null)) terminals.deactivate()
+        snapshotFlow { KeyboardState(shown = ime.getBottom(density) > 0, configurationKeyboard) }.collectClosedByUser {
+            if (terminals.keyboard?.wanted == true || terminals.field != null) terminals.deactivate()
         }
     }
     LaunchedEffect(terminals) {
