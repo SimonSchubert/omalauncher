@@ -1442,8 +1442,14 @@ class LangTest {
         }
     }
 
+    @Test fun ongoingNotificationsNeedTheirLevelAndSayWhatTheyRead() {
+        fun file(level: Int) = "widget {\n meta { owl: $level }\n source o = android.ongoing\n Text { text: \"${'$'}{len(o.items ?? [])}\" }\n}"
+        assertTrue(Compiler.compile(file(37)).commands.any { it == PhoneAccess.Notifications.text })
+        assertTrue(compileError(file(36)).contains("owl 37"))
+    }
+
     @Test fun aWallpaperReadsNothingPersonalAndRunsNothing() {
-        for (source in listOf("cmd(\"date\")", "cmd(\"date\") optional", "stream(\"top\")", "http(\"https://example.com\")", "ws(\"wss://example.com\")", "file(\"~/x\")", "android.notifications", "android.calendar", "android.location")) {
+        for (source in listOf("android.ongoing", "cmd(\"date\")", "cmd(\"date\") optional", "stream(\"top\")", "http(\"https://example.com\")", "ws(\"wss://example.com\")", "file(\"~/x\")", "android.notifications", "android.calendar", "android.location")) {
             assertTrue(source, compileError(wallpaper(" source s = $source\n Text { text: s }")).contains("before the phone is unlocked"))
         }
         val actions = "run no actions"

@@ -887,7 +887,7 @@ class Compiler private constructor(
             e is Expr.Member && (e.e as? Expr.Name)?.name == "android" -> {
                 if (e.name !in ANDROID) fail("unknown android source '${e.name}' (${ANDROID.joinToString()})", e.pos)
                 since("android.${e.name}", e.pos)
-                if (e.name == "notifications") commands += PhoneAccess.Notifications.text
+                if (e.name == "notifications" || e.name == "ongoing") commands += PhoneAccess.Notifications.text
                 if (e.name == "apps") commands += PhoneAccess.Apps.text
                 if (e.name == "recent" || e.name == "strip") commands += PhoneAccess.Recent.text
                 if (e.name == "drawer") commands += PhoneAccess.Drawer.text
