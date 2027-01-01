@@ -20,6 +20,7 @@ import androidx.compose.runtime.snapshotFlow
 import dev.omalauncher.system.FolderWatches
 import dev.omalauncher.system.AppLanguage
 import dev.omalauncher.BuildConfig
+import dev.omalauncher.net.httpGet
 import dev.omalauncher.storage.LauncherData
 import dev.omalauncher.Runtime
 import dev.omalauncher.linux.Agent
@@ -128,7 +129,7 @@ class WidgetEngine(
     /** android.media and android.modes' Do Not Disturb switch need notification access. */
     val media get() = services.media
 
-    val market = Market(this, OwlKind.Widget)
+    val market = Market(this, OwlKind.Widget, StoreDrawings(File(context.cacheDir, "store-drawn"), BuildConfig.VERSION_CODE) { httpGet(Market.BASE + it) })
     val faceMarket = Market(this, OwlKind.Face)
     val appMarket = Market(this, OwlKind.App)
     val panelMarket = Market(this, OwlKind.Panel)

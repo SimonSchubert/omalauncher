@@ -83,6 +83,7 @@ internal fun reviewedWallpaper(
 class Market(
     private val engine: WidgetEngine,
     val kind: OwlKind,
+    val drawings: StoreDrawings? = null,
 ) {
     companion object {
         const val REPO = "SimonSchubert/omarchy-widgets"
@@ -305,7 +306,27 @@ class Market(
     suspend fun preview(
         e: CatalogEntry,
         theme: String?,
-    ): ImageBitmap? = e.previewFor(theme)?.let { image(it) }
+        look: String? = null,
+    ): ImageBitmap? = drawn(e, look, "") { BitmapFactory.decodeByteArray(it, 0, it.size) } ?: e.previewFor(theme)?.let { image(it) }
+
+    fun drawnLook(
+        e: CatalogEntry,
+        look: String,
+    ): String? = look.takeIf { drawings?.draws(e) == true }
+
+    private suspend fun drawn(
+        e: CatalogEntry,
+        look: String?,
+        shape: String,
+        decode: (ByteArray) -> Bitmap?,
+    ): ImageBitmap? {
+        val drawings = drawings ?: return null
+        if (look == null || !drawings.draws(e)) return null
+        val key = "drawn/${drawings.fileOf(e, look).name}$shape"
+        previews.decoded(key)?.let { return it }
+        val file = drawings.picture(e, look) ?: return null
+        return withContext(Dispatchers.IO) { runCatching { decode(file.readBytes())?.asImageBitmap() }.getOrNull()?.also { previews.decoded(key, it) } }
+    }
 
     fun decodedImage(
         path: String,
@@ -345,7 +366,9 @@ class Market(
         width: Int,
         height: Int,
         top: Float?,
+        look: String? = null,
     ): ImageBitmap? {
+        if (top == null) drawn(e, look, "#$width:$height") { decodeThumbnail(it, width, height, null) }?.let { return it }
         val path = e.previewFor(theme) ?: return null
         val key = "$path#$width:$height:$top"
         previews.decoded(key)?.let { return it }

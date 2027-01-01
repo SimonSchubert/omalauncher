@@ -220,7 +220,10 @@ class WidgetInstance(
     pickedDir: File? = null,
     kept: Kept? = null,
     private val writer: CoroutineDispatcher = Dispatchers.IO,
+    private val recorded: Map<String, Value>? = null,
 ) : Host {
+    val frozen get() = recorded != null
+
     private val stoppedNow = mutableStateOf(false)
 
     val stopped: Boolean get() = stoppedNow.value
@@ -278,8 +281,12 @@ class WidgetInstance(
                 }
         }
         program.globals.forEachIndexed { i, g -> if (g is Global.State) write(i, eval(g.init, root, g.name)) }
-        restore(kept?.saved ?: readSaved(program, savedFile))
-        unseal(kept?.sealed ?: readSealed(program, services, secretFile))
+        if (recorded == null) {
+            restore(kept?.saved ?: readSaved(program, savedFile))
+            unseal(kept?.sealed ?: readSealed(program, services, secretFile))
+        } else {
+            program.globals.forEachIndexed { i, g -> if (g !is Global.Let && g !is Global.Asset) recorded[g.name]?.let { write(i, it) } }
+        }
     }
 
     private fun unseal(sealed: KeptFile) {
@@ -520,6 +527,7 @@ class WidgetInstance(
         command: String,
         slot: Int,
     ) {
+        if (frozen) return
         services.run(command) { r ->
             if (r == null) return@run report("run: the command couldn't start")
             if (r.code != 0 && r.err.isNotBlank()) report("run: ${commandFailure(r)}")
@@ -531,9 +539,12 @@ class WidgetInstance(
     override fun shortcutsInto(
         key: String,
         slot: Int,
-    ) = services.shortcuts(key) { list -> write(slot, list) }
+    ) {
+        if (!frozen) services.shortcuts(key) { list -> write(slot, list) }
+    }
 
     override fun pasteInto(slot: Int) {
+        if (frozen) return
         if (inTrigger) return report("paste() works in a handler of a touch like onTap, not in a trigger")
         write(slot, Str(services.clipboardText()))
     }
@@ -542,6 +553,7 @@ class WidgetInstance(
         slot: Int,
         many: Boolean,
     ) {
+        if (frozen) return
         if (inTrigger) return report("pickImage() works in onTap, not in a trigger")
         val into = picked ?: return
         services.pickImages(many, into) { srcs ->
@@ -560,6 +572,7 @@ class WidgetInstance(
         method: String,
         pin: String?,
     ) {
+        if (frozen) return
         val json = if (body is Obj || body is Lst) Json.write(body, MAX_TEXT) else null
         val bytes = (json ?: if (body == Null) "" else body.toString()).toByteArray()
         val sent = if (json != null && headers.keys.none { it.equals("Content-Type", true) }) headers + ("Content-Type" to "application/json") else headers
@@ -581,6 +594,7 @@ class WidgetInstance(
         name: String,
         args: List<Value>,
     ) {
+        if (frozen) return
         if (name == "refresh") {
             refresh()
             return
@@ -794,6 +808,7 @@ class WidgetInstance(
         this.scope = scope
         images.scope = scope
         fonts.scope = scope
+        if (frozen) return
         picked?.let { store ->
             val kept = PickedImages.mentioned(persisted.map { read(it) })
             jobs += scope.launch(Dispatchers.IO) { store.sweep(kept) }
@@ -1051,6 +1066,7 @@ class WidgetInstance(
         slot: Int,
         message: Value,
     ) {
+        if (frozen) return
         val text = if (message is Obj || message is Lst) Json.write(message, MAX_TEXT) ?: return report("send: a message with colors or functions in it isn't JSON") else message.toString()
         val send = senders[slot] ?: return report("send: ${program.globals[slot].name} isn't connected")
         if (!send(text)) report("send: ${program.globals[slot].name}'s connection is closing")

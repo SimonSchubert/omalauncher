@@ -4,8 +4,11 @@ import dev.omalauncher.widgets.lang.CompileError
 import dev.omalauncher.widgets.lang.Compiler
 import dev.omalauncher.widgets.lang.OwlKind
 import dev.omalauncher.widgets.lang.Source
+import dev.omalauncher.widgets.lang.sha256Hex
 import dev.omalauncher.widgets.market.Catalog
 import dev.omalauncher.widgets.market.EntryRef
+import dev.omalauncher.widgets.market.FacePage
+import dev.omalauncher.widgets.market.PreviewData
 import dev.omalauncher.widgets.market.Review
 import java.io.File
 import java.time.Instant
@@ -88,6 +91,8 @@ private fun review(args: List<String>): Int {
         if (r.page > 2 && !File(file.parentFile, "page-${r.page - 1}.owl").exists()) r.errors += "there's no page-${r.page - 1}.owl before it: pages are numbered from 2 without gaps"
         pageChange(repo, base, path, previous, r.text)?.let { r.errors += it }
         File(file.parentFile, WITH).takeIf { r.page == 1 && it.exists() }?.let { r.errors += Catalog.withProblems(path.substringBeforeLast('/'), it.readText()) { c -> inStore(repo, c) } }
+        val program = r.program
+        if (program != null) File(file.parentFile, PreviewData.FILE).takeIf { r.page == 1 && it.exists() }?.let { data -> PreviewData.problem(data.readText(), program)?.let { r.errors += it } }
         println(r.markdown())
         if (r.errors.isNotEmpty()) failed++
     }
@@ -189,7 +194,13 @@ private fun index(args: List<String>): Int {
                 return@mapNotNull null
             }
             val added = firstCommit(repo, path)
-            r.entry(preview, themes, iconFile, pages).copy(screens = screens).copy(added = added, new = Catalog.isNew(added, today))
+            val previewData =
+                File(f.parentFile, PreviewData.FILE).takeIf { it.exists() }?.let { data ->
+                    val problem = PreviewData.problem(data.readText(), r.program!!)
+                    if (problem != null) System.err.println("$path keeps its pictures: $problem")
+                    FacePage(data.relativeTo(repo).invariantSeparatorsPath, sha256Hex(data.readBytes())).takeIf { problem == null }
+                }
+            r.entry(preview, themes, iconFile, pages).copy(screens = screens, previewData = previewData).copy(added = added, new = Catalog.isNew(added, today))
         }.toList().let { all ->
             val stars = Catalog.stars(all.mapNotNull { e -> elos[e.id]?.let { e.id to it } }.toMap())
             all.map { it.copy(elo = elos[it.id], stars = stars[it.id], ratings = Catalog.ratingsFor(it.id, models)) }

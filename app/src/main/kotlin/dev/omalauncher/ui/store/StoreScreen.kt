@@ -194,6 +194,7 @@ private fun WidgetShelf(
     val detail = nav.open?.let { (k, id) -> listedMarkets.firstOrNull { it.kind == k }?.let { m -> m.entries.firstOrNull { it.id == id }?.let { Listed(m, it) } } }
     val openTheme = nav.theme?.let { key -> authorThemes.firstOrNull { it.key == key } }
     BoxWithConstraints {
+        engine.market.drawings?.let { StoreDrawer(it) { filter.grid.isScrollInProgress } }
         val wide = maxWidth - (PanelGap + PanelPadding) * 2 >= WideStore
         val alone = detail?.takeIf { !wide }
         val themeAlone = openTheme != null && !wide

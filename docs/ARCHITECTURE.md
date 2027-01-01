@@ -165,6 +165,16 @@ a device with a release build before changing one.
   installed and what has updates from `derivedStateOf`. Asking
   `installedVersion` for each entry while composing checks files on disk with
   every key typed in the search.
+- **A store widget's preview drawn on the phone** (`StoreDrawings`,
+  `ui/store/StoreDrawer.kt`): an entry whose catalog line has `previewData`
+  (the folder's `preview.json`: the tile's size in dp and what the widget's
+  sources and states held) is compiled and drawn once from those values, in the
+  user's colors, and saved as a PNG in `cacheDir/store-drawn`. Such a
+  `WidgetInstance` fetches and runs nothing. The cards only ever show pictures:
+  real widgets in the scrolling grid dropped 4% of the frames on a Pixel 9a,
+  pictures none. One widget is drawn at a time, off screen, and only while the
+  grid rests. Anything that fails, a Terminal or Browser widget, and every
+  entry without `previewData` shows the store's own picture as before.
 - **The store's grid** (`StoreFilter`, `ui/store/StoreList.kt`) prefetches
   with `LazyGridPrefetchStrategy()`, not Compose's default cache window. The
   cache window composes the cards around the visible ones again inside the

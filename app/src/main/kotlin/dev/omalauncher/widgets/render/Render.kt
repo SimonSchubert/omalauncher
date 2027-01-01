@@ -208,7 +208,7 @@ fun WidgetContent(
     SideEffect { inst.setTile(cells?.first, cells?.second, null, null) }
     ScreenRadius(inst)
     val density = LocalDensity.current.density
-    if (program.animated) FrameClock(inst, LocalHomeCovered.current)
+    if (program.animated && !inst.frozen) FrameClock(inst, LocalHomeCovered.current)
     val bg = program.background
     OwnDirection(program.rtl) {
         Column(

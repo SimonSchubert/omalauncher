@@ -203,6 +203,29 @@ class MarketTest {
         assertEquals(emptyMap<String, List<String>>(), Catalog.parse(empty).single().requires)
     }
 
+    @Test fun previewDataRoundTripsAndOlderCatalogsHaveNone() {
+        val e = Review("widgets/simon/disk/widget.owl", good).entry("widgets/simon/disk/preview.png")
+        assertEquals(null, Catalog.parse(Catalog.write(listOf(e), "2026-09-30T00:00:00Z")).single().previewData)
+        val drawn = e.copy(previewData = FacePage("widgets/simon/disk/preview.json", "ab12"))
+        assertEquals(drawn, Catalog.parse(Catalog.write(listOf(drawn), "2026-09-30T00:00:00Z")).single())
+    }
+
+    @Test fun previewDataNeedsASizeAndValues() {
+        val p = Review("widgets/simon/disk/widget.owl", good).program!!
+        val data = PreviewData.parse("{\"dp\": [399.2, 210.7], \"values\": {\"df\": \"12G\"}}")
+        assertEquals(399.2, data.widthDp, 0.0)
+        assertEquals(210.7, data.heightDp, 0.0)
+        assertEquals(setOf("df"), data.recorded.keys)
+        assertEquals(null, PreviewData.problem("{\"dp\": [399, 211], \"values\": {}}", p))
+        assertTrue(PreviewData.problem("{\"values\": {}}", p)!!.contains("\"dp\": [width, height]"))
+        assertTrue(PreviewData.problem("{\"dp\": [399, 9000], \"values\": {}}", p)!!.contains("\"dp\": [width, height]"))
+        assertTrue(PreviewData.problem("{\"dp\": [399, 211]}", p)!!.contains("\"values\""))
+        assertTrue(PreviewData.problem("[1]", p)!!.contains("isn't a JSON object"))
+        assertTrue(PreviewData.problem("{\"dp\": [399, 211], \"values\": {\"a\": \"${"x".repeat(PreviewData.MAX_BYTES)}\"}}", p)!!.contains("KB"))
+        val terminal = Compiler.compile("widget \"t\" {\n meta { owl: 21 }\n Terminal { }\n}")
+        assertTrue(PreviewData.problem("{\"dp\": [399, 211], \"values\": {}}", terminal)!!.contains("keeps its preview.png"))
+    }
+
     @Test fun themedPreviewsRoundTripAndFallBack() {
         val themes = mapOf("nord" to "widgets/simon/disk/previews/nord.webp", "tokyo-night" to "widgets/simon/disk/previews/tokyo-night.webp")
         val e = Review("widgets/simon/disk/widget.owl", good).entry("widgets/simon/disk/preview.png", themes)
