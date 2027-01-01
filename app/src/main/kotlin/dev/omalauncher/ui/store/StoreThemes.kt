@@ -29,7 +29,6 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -47,7 +46,13 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.LinkAnnotation
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLinkStyles
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.withLink
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import dev.omalauncher.R
 import dev.omalauncher.system.openUrl
@@ -89,6 +94,18 @@ internal class ThemeFilter {
     var query by mutableStateOf("")
     var sort by mutableStateOf(ThemeSort.LISTED)
     val grid = LazyGridState()
+    var open by mutableStateOf<String?>(null)
+}
+
+@Composable
+internal fun rememberInstalledFrom(store: ThemeStore): Map<String, String> {
+    val installedFrom by produceState(emptyMap<String, String>(), store.themes) {
+        value =
+            withContext(Dispatchers.IO) {
+                store.themes.mapNotNull { t -> ThemeDirs.sourceOf(t)?.let { it.label.lowercase() to t.name } }.toMap()
+            }
+    }
+    return installedFrom
 }
 
 @Composable
@@ -98,22 +115,16 @@ internal fun ThemeShelf(
     scope: CoroutineScope,
     switch: @Composable () -> Unit,
     onDismiss: () -> Unit,
+    onAuthor: (String) -> Unit,
 ) {
     val catalog = store.catalog
-    var open by remember { mutableStateOf<String?>(null) }
-    LaunchedEffect(catalog) { catalog.refresh() }
     RescanThemes(store)
-    val installedFrom by produceState(emptyMap<String, String>(), store.themes) {
-        value =
-            withContext(Dispatchers.IO) {
-                store.themes.mapNotNull { t -> ThemeDirs.sourceOf(t)?.let { it.label.lowercase() to t.name } }.toMap()
-            }
-    }
+    val installedFrom = rememberInstalledFrom(store)
     val q = filter.query.trim().lowercase()
     val matched = catalog.entries.filter { q.isEmpty() || q in it.title.lowercase() || q in it.repo.label.lowercase() }
     val shown = sortThemes(matched, filter.sort)
-    val detail = open?.let { key -> catalog.entries.firstOrNull { it.key == key } }
-    val back = { open = null }
+    val detail = filter.open?.let { key -> catalog.entries.firstOrNull { it.key == key } }
+    val back = { filter.open = null }
     BoxWithConstraints {
         val wide = maxWidth - (PanelGap + PanelPadding) * 2 >= WideStore
         val alone = detail != null && !wide
@@ -130,25 +141,12 @@ internal fun ThemeShelf(
                 val paneWidth = storePaneWidth(maxWidth)
                 val picked = if (wide) detail ?: shown.firstOrNull() else detail
                 val preview = @Composable { theme: CatalogTheme, modifier: Modifier ->
-                    val installedAs = installedFrom[theme.key]
-                    Column(modifier) {
-                        ThemePreview(
-                            store,
-                            theme,
-                            catalogStatus(store, theme, installedAs),
-                            installed = installedAs?.let { n -> store.themes.firstOrNull { it.name == n } },
-                            onInstall = {
-                                open = theme.key
-                                store.clearInstallError()
-                                scope.launch { store.install(theme.repo.url) }
-                            },
-                        )
-                    }
+                    ThemePane(store, theme, installedFrom[theme.key], scope, modifier, onPick = { filter.open = theme.key }, onAuthor)
                 }
                 val list = @Composable { modifier: Modifier ->
                     Column(modifier) {
                         switch()
-                        ThemeList(store, filter, shown, installedFrom, selected = if (wide) picked?.key else null) { open = it.key }
+                        ThemeList(store, filter, shown, installedFrom, selected = if (wide) picked?.key else null) { filter.open = it.key }
                     }
                 }
                 when {
@@ -170,7 +168,33 @@ internal fun ThemeShelf(
     }
 }
 
-private val CatalogTheme.key get() = repo.label.lowercase()
+internal val CatalogTheme.key get() = repo.label.lowercase()
+
+@Composable
+internal fun ThemePane(
+    store: ThemeStore,
+    theme: CatalogTheme,
+    installedAs: String?,
+    scope: CoroutineScope,
+    modifier: Modifier,
+    onPick: () -> Unit,
+    onAuthor: (String) -> Unit,
+) {
+    Column(modifier) {
+        ThemePreview(
+            store,
+            theme,
+            catalogStatus(store, theme, installedAs),
+            installed = installedAs?.let { n -> store.themes.firstOrNull { it.name == n } },
+            onInstall = {
+                onPick()
+                store.clearInstallError()
+                scope.launch { store.install(theme.repo.url) }
+            },
+            onAuthor = { onAuthor(theme.repo.owner.lowercase()) },
+        )
+    }
+}
 
 @Composable
 private fun ThemeList(
@@ -249,7 +273,7 @@ private fun SortChip(
 }
 
 @Composable
-private fun catalogStatus(
+internal fun catalogStatus(
     store: ThemeStore,
     theme: CatalogTheme,
     installedAs: String?,
@@ -258,7 +282,7 @@ private fun catalogStatus(
         (store.installing as? ThemeInstall.Running)?.name == theme.repo.themeName -> stringResource(R.string.store_installing) to Palette.accent
         installedAs != null && installedAs == store.current?.name -> stringResource(R.string.store_theme_in_use) to Palette.green
         installedAs != null -> stringResource(R.string.store_installed) to Palette.green
-        else -> theme.repo.label.removePrefix("github.com/") to Palette.muted
+        else -> theme.repo.path to Palette.muted
     }
 
 @Composable
@@ -268,6 +292,7 @@ private fun ColumnScope.ThemePreview(
     status: Pair<String, Color>,
     installed: OmarchyTheme?,
     onInstall: () -> Unit,
+    onAuthor: () -> Unit,
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -279,7 +304,16 @@ private fun ColumnScope.ThemePreview(
         value = withContext(Dispatchers.IO) { runCatching { decodeForScreen(file, context)?.asImageBitmap() }.getOrNull() }
     }
     BasicText(theme.title, style = Mono.copy(fontSize = TextSize.Title), maxLines = 1, overflow = TextOverflow.Ellipsis)
-    BasicText(status.first, style = Mono.copy(color = status.second, fontSize = TextSize.Small), maxLines = 1, overflow = TextOverflow.Ellipsis)
+    val about =
+        buildAnnotatedString {
+            if (status.first != theme.repo.path) {
+                withStyle(SpanStyle(color = status.second)) { append(status.first) }
+                append(" · ")
+            }
+            withLink(LinkAnnotation.Clickable("author", TextLinkStyles(SpanStyle(color = Palette.accent))) { onAuthor() }) { append(theme.repo.owner) }
+            append("/${theme.repo.repo}")
+        }
+    BasicText(about, style = Mono.copy(color = Palette.muted, fontSize = TextSize.Small), maxLines = 1, overflow = TextOverflow.Ellipsis)
     InstallStatus(store)
     Box(Modifier.weight(1f).fillMaxWidth().padding(vertical = 8.dp), contentAlignment = Alignment.Center) {
         Box(
@@ -381,7 +415,7 @@ private fun ThemeDetails(details: CatalogDetails?) {
 }
 
 @Composable
-private fun CatalogCard(
+internal fun CatalogCard(
     store: ThemeStore,
     theme: CatalogTheme,
     status: Pair<String, Color>,

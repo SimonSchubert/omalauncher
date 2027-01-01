@@ -1,5 +1,7 @@
 package dev.omalauncher.ui.store
 
+import dev.omalauncher.theme.CatalogTheme
+import dev.omalauncher.theme.ThemeRepo
 import dev.omalauncher.widgets.lang.OwlKind
 import dev.omalauncher.widgets.market.EntryRef
 import dev.omalauncher.widgets.market.StoreLink
@@ -59,6 +61,30 @@ class StoreNavTest {
         assertEquals(clock, nav.open)
         assertEquals("ann/clock", nav.closeMissing(OwlKind.Widget, setOf("ann/other")))
         assertNull(nav.open)
+    }
+
+    @Test fun backWalksFromAnAuthorsThemeToTheirListFirst() {
+        val nav = StoreNav(StoreLink.Author("ann"))
+        nav.openTheme("github.com/ann/night")
+        nav.back(wide = false)
+        assertEquals("ann" to null, nav.author to nav.theme)
+        nav.back(wide = false)
+        assertFalse(nav.canGoBack(wide = false))
+    }
+
+    @Test fun onlyOneOfAnEntryAndAThemeIsOpen() {
+        val nav = StoreNav(StoreLink.Author("ann"))
+        nav.openEntry(clock)
+        nav.openTheme("github.com/ann/night")
+        assertNull(nav.open)
+        nav.openEntry(radio)
+        assertNull(nav.theme)
+    }
+
+    @Test fun anAuthorsThemesAreTheOnesInTheirGithubAccount() {
+        fun theme(repo: String) = CatalogTheme(repo, checkNotNull(ThemeRepo.parse("https://github.com/$repo")), thumb = "", preview = "")
+        val themes = listOf(theme("Ann/omarchy-night-theme"), theme("annie/omarchy-day-theme"), theme("bob/ann"))
+        assertEquals(listOf("Ann/omarchy-night-theme"), themesBy("ann", themes).map { it.title })
     }
 
     @Test fun aWideStoreKeepsTheEntryBesideTheAuthorsList() {

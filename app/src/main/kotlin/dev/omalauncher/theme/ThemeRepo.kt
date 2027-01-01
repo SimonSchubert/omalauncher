@@ -15,7 +15,9 @@ class ThemeRepo private constructor(
 
     val tarball get() = "https://codeload.github.com/$owner/$repo/tar.gz/HEAD"
 
-    val label get() = "github.com/$owner/$repo"
+    val path get() = "$owner/$repo"
+
+    val label get() = "github.com/$path"
 
     companion object {
         private val PART = Regex("^[A-Za-z0-9_.-]+$")

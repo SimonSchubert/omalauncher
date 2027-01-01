@@ -14,10 +14,18 @@ internal class StoreNav(
         private set
     var author by mutableStateOf((link as? StoreLink.Author)?.name)
         private set
+    var theme by mutableStateOf<String?>(null)
+        private set
     private var authorOpenedFrom: EntryRef? = null
 
     fun openEntry(entry: EntryRef) {
         open = entry
+        theme = null
+    }
+
+    fun openTheme(key: String) {
+        theme = key
+        open = null
     }
 
     fun openAuthor(
@@ -30,9 +38,10 @@ internal class StoreNav(
             authorOpenedFrom = from
         }
         open = from.takeIf { wide }
+        theme = null
     }
 
-    fun canGoBack(wide: Boolean) = author != null || (open != null && !wide)
+    fun canGoBack(wide: Boolean) = author != null || ((open != null || theme != null) && !wide)
 
     fun closeMissing(
         kind: OwlKind,
@@ -46,13 +55,15 @@ internal class StoreNav(
     fun leaveAuthor() {
         author = null
         open = authorOpenedFrom
+        theme = null
     }
 
     fun back(wide: Boolean) {
-        if (author != null && (wide || open == null)) {
+        if (author != null && (wide || (open == null && theme == null))) {
             leaveAuthor()
         } else {
             open = null
+            theme = null
         }
     }
 }

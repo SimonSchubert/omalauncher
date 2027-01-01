@@ -48,8 +48,10 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import dev.omalauncher.ui.ImageViewer
 import dev.omalauncher.ui.LocalPanelBack
+import dev.omalauncher.ui.LocalPanelScrollEnd
 import dev.omalauncher.ui.Mono
 import dev.omalauncher.ui.OverlayPanel
+import dev.omalauncher.theme.CatalogTheme
 import dev.omalauncher.theme.Palette
 import dev.omalauncher.theme.ThemeStore
 import dev.omalauncher.ui.PanelGap
@@ -100,6 +102,7 @@ fun StoreScreen(
             OwlKind.entries.associateWith { StoreFilter() }.also { if (fullScreen) it.getValue(OwlKind.Widget).tab = FULL_SCREEN }
         }
     val themeFilter = remember { ThemeFilter() }
+    var themeAuthor by remember { mutableStateOf<String?>(null) }
     val switchScroll = rememberScrollState(if (initialTab == StoreTab.Themes) Int.MAX_VALUE else 0)
     val switch = @Composable {
         StoreSwitch(tab, switchScroll) {
@@ -107,9 +110,16 @@ fun StoreScreen(
             tab = it
         }
     }
-    when (val kind = tab.kind) {
-        null -> ThemeShelf(themes, themeFilter, scope, switch, onDismiss)
-        else -> key(kind) { WidgetShelf(engine, agents, page, kind, arrival, filters.getValue(kind), themes, gestures, scope, placings, switch, onDismiss, onOpenApp) }
+    val shelf = @Composable { kind: OwlKind, shelfLink: StoreLink?, onLeaveAuthor: () -> Unit ->
+        WidgetShelf(engine, agents, page, kind, shelfLink, filters.getValue(kind), themes, gestures, scope, placings, switch, onDismiss, onOpenApp, onLeaveAuthor)
+    }
+    LaunchedEffect(tab) { if (tab == StoreTab.Themes) themes.catalog.refresh() }
+    val kind = tab.kind
+    val maker = themeAuthor
+    when {
+        kind != null -> key(kind) { shelf(kind, arrival) {} }
+        maker != null -> key(maker) { shelf(OwlKind.Widget, StoreLink.Author(maker)) { themeAuthor = null } }
+        else -> ThemeShelf(themes, themeFilter, scope, switch, onDismiss) { themeAuthor = it }
     }
     placing.firstOrNull()?.let { p ->
         val next = { placing = placing.drop(1) }
@@ -135,6 +145,7 @@ private fun WidgetShelf(
     switch: @Composable () -> Unit,
     onDismiss: () -> Unit,
     onOpenApp: (String) -> Unit,
+    onLeaveAuthor: () -> Unit,
 ) {
     val theme = themes.picked
     val market = engine.market(kind)
@@ -146,6 +157,9 @@ private fun WidgetShelf(
     val ratings = remember(listedMarkets.map { it.entries }) { listedMarkets.associate { it.kind to StoreRating.byEntry(it.entries) } }
     val ratingsOf = { l: Listed -> ratings[l.market.kind]?.get(l.e.id).orEmpty() }
     val authored = author?.let { entriesBy(it, listedMarkets) }
+    val catalog = themes.catalog
+    val authorThemes = author?.let { themesBy(it, catalog.entries) }.orEmpty()
+    val installedFrom = rememberInstalledFrom(themes)
     val authorGrid = remember(author) { LazyGridState() }
     var message by remember { mutableStateOf<StoreMessage?>(null) }
     var viewing by remember { mutableStateOf<Viewed?>(null) }
@@ -165,20 +179,28 @@ private fun WidgetShelf(
     }
     LaunchedEffect(author) {
         if (author == null) return@LaunchedEffect
-        coroutineScope { for (m in engine.markets) launch { m.refreshIfStale() } }
-        snapshotFlow { engine.markets.any { it.loading } }.first { !it }
-        if (engine.markets.all { it.error == null } && entriesBy(author, engine.markets).isEmpty()) {
+        coroutineScope {
+            for (m in engine.markets) launch { m.refreshIfStale() }
+            if (catalog.entries.isEmpty()) launch { catalog.refresh() }
+        }
+        snapshotFlow { catalog.loading || engine.markets.any { it.loading } }.first { !it }
+        val complete = catalog.error == null && engine.markets.all { it.error == null }
+        if (complete && entriesBy(author, engine.markets).isEmpty() && themesBy(author, catalog.entries).isEmpty()) {
             notInStore(author)
             nav.leaveAuthor()
+            onLeaveAuthor()
         }
     }
     val detail = nav.open?.let { (k, id) -> listedMarkets.firstOrNull { it.kind == k }?.let { m -> m.entries.firstOrNull { it.id == id }?.let { Listed(m, it) } } }
+    val openTheme = nav.theme?.let { key -> authorThemes.firstOrNull { it.key == key } }
     BoxWithConstraints {
         val wide = maxWidth - (PanelGap + PanelPadding) * 2 >= WideStore
         val alone = detail?.takeIf { !wide }
+        val themeAlone = openTheme != null && !wide
         val back = {
             nav.back(wide)
             message = null
+            if (author != null && nav.author == null) onLeaveAuthor()
         }
         val canGoBack = nav.canGoBack(wide)
         BackHandler(enabled = canGoBack, onBack = back)
@@ -186,20 +208,27 @@ private fun WidgetShelf(
             alone?.e?.name ?: author ?: stringResource(storeTitle(kind)),
             onDismiss,
             onBack = if (canGoBack) back else LocalPanelBack.current,
-            scrollsUnderBars = true,
+            scrollsUnderBars = !themeAlone,
             actions = {
-                if (alone == null) {
+                if (alone == null && !themeAlone) {
                     if (author != null) ShareButton(author, StoreLink.Author(author))
-                    RefreshButton(listedMarkets.any { it.loading }) { for (m in listedMarkets) scope.launch { m.refresh() } }
+                    RefreshButton(listedMarkets.any { it.loading }) {
+                        for (m in listedMarkets) scope.launch { m.refresh() }
+                        if (author != null) scope.launch { catalog.refresh() }
+                    }
                 }
             },
         ) {
             BoxWithConstraints {
                 val paneWidth = storePaneWidth(maxWidth)
                 val picked = if (wide) detail ?: (if (authored != null) authored.firstOrNull() else shelf.first) else detail
+                val pickedTheme = openTheme ?: authorThemes.firstOrNull().takeIf { wide && picked == null }
                 val select = { l: Listed ->
                     nav.openEntry(l.ref)
                     message = null
+                }
+                val showTheme = @Composable { t: CatalogTheme, modifier: Modifier ->
+                    ThemePane(themes, t, installedFrom[t.key], scope, modifier, onPick = { nav.openTheme(t.key) }, onAuthor = { if (!wide) back() })
                 }
                 val showDetail = @Composable { l: Listed, modifier: Modifier ->
                     val (market, e) = l
@@ -268,9 +297,24 @@ private fun WidgetShelf(
                     )
                 }
                 val list = @Composable { modifier: Modifier ->
-                    val selected = if (wide) picked?.key else null
+                    val selected = if (wide) pickedTheme?.let { "theme:${it.key}" } ?: picked?.key else null
                     if (authored != null) {
-                        AuthorEntries(listedMarkets, authored, authorGrid, theme, engine.linux, ratingsOf, selected, modifier, select, onOpenApp)
+                        AuthorEntries(
+                            listedMarkets,
+                            authored,
+                            themes,
+                            authorThemes,
+                            installedFrom,
+                            authorGrid,
+                            theme,
+                            engine.linux,
+                            ratingsOf,
+                            selected,
+                            modifier,
+                            onOpen = select,
+                            onOpenTheme = { nav.openTheme(it.key) },
+                            onOpenApp,
+                        )
                     } else {
                         Column(modifier) {
                             switch()
@@ -284,7 +328,9 @@ private fun WidgetShelf(
                             list(Modifier.weight(1f))
                             Box(Modifier.padding(horizontal = 12.dp).width(1.dp).fillMaxHeight().background(Palette.border))
                             val pane = Modifier.width(paneWidth).fillMaxHeight()
-                            if (picked != null) {
+                            if (pickedTheme != null) {
+                                showTheme(pickedTheme, pane.padding(LocalPanelScrollEnd.current))
+                            } else if (picked != null) {
                                 showDetail(picked, pane)
                             } else {
                                 Box(pane, contentAlignment = Alignment.Center) {
@@ -292,6 +338,7 @@ private fun WidgetShelf(
                                 }
                             }
                         }
+                    openTheme != null -> showTheme(openTheme, Modifier)
                     detail != null -> showDetail(detail, Modifier.padding(top = 8.dp).widthIn(max = ReadingWidth).align(Alignment.TopCenter))
                     else -> list(Modifier)
                 }
