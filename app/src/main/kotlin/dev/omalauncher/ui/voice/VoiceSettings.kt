@@ -52,8 +52,10 @@ import dev.omalauncher.ui.Mono
 import dev.omalauncher.ui.ScreenAccessRow
 import dev.omalauncher.ui.TextSize
 import dev.omalauncher.voice.ModelFiles
+import dev.omalauncher.voice.OwnSpeech
 import dev.omalauncher.voice.ParakeetModel
 import dev.omalauncher.voice.SupertonicModel
+import dev.omalauncher.voice.TinyAsrModel
 import dev.omalauncher.voice.VoiceSession
 import java.util.Locale
 
@@ -234,16 +236,35 @@ private fun AssistantRow() {
 @Composable
 private fun Recognition(locale: Locale) {
     val context = LocalContext.current
-    val model = ParakeetModel
-    val size = model.files.size(context, model.files.size)
+    val tiny = TinyAsrModel.of(locale)
+    val parakeetKnows = ParakeetModel.speaks(locale)
     OnDevice(
         name = stringResource(R.string.voice_recognition),
-        files = model.files,
         phone = stringResource(R.string.voice_recognition_phone),
-        own = stringResource(R.string.voice_recognition_parakeet),
-        about = stringResource(R.string.voice_parakeet_about, size),
-        delete = stringResource(R.string.voice_parakeet_delete, size),
-        unknown = if (!model.speaks(locale)) stringResource(R.string.voice_parakeet_language, AppLanguage.name(locale.language)) else null,
+        models =
+            listOfNotNull(
+                tiny?.let {
+                    val size = it.files.size(context, it.files.size)
+                    OwnModel(it.files, stringResource(it.title), stringResource(R.string.voice_tinyasr_about, size), stringResource(R.string.voice_tinyasr_delete, size)) { OwnSpeech.pick(context, it) }
+                },
+                ParakeetModel.let {
+                    val size = it.files.size(context, it.files.size)
+                    OwnModel(
+                        it.files,
+                        stringResource(it.title),
+                        stringResource(R.string.voice_parakeet_about, size),
+                        stringResource(R.string.voice_parakeet_delete, size),
+                        unknownLanguage = if (parakeetKnows) null else stringResource(R.string.voice_parakeet_language, AppLanguage.name(locale.language)),
+                    ) { OwnSpeech.pick(context, it) }
+                },
+            ),
+        otherLanguages =
+            TinyAsrModel.all.filter { it != tiny }.map {
+                val language = Locale.forLanguageTag(it.language).let { l -> l.getDisplayName(l) }
+                val size = it.files.size(context, it.files.size)
+                OwnModel(it.files, stringResource(it.title), "", stringResource(R.string.voice_tinyasr_delete, "$language, $size")) {}
+            },
+        onPhone = { OwnSpeech.pick(context, null) },
     )
 }
 
@@ -254,68 +275,93 @@ private fun Reading(language: String) {
     val size = model.files.size(context, model.files.size)
     OnDevice(
         name = stringResource(R.string.voice_reading),
-        files = model.files,
         phone = stringResource(R.string.voice_reading_phone),
-        own = stringResource(R.string.voice_reading_supertonic),
-        about = stringResource(R.string.voice_supertonic_about, size),
-        delete = stringResource(R.string.voice_supertonic_delete, size),
-        unknown = if (!model.speaks(AppLanguage.short(language))) stringResource(R.string.voice_supertonic_language, AppLanguage.name(language)) else null,
+        models =
+            listOf(
+                OwnModel(
+                    model.files,
+                    stringResource(R.string.voice_reading_supertonic),
+                    stringResource(R.string.voice_supertonic_about, size),
+                    stringResource(R.string.voice_supertonic_delete, size),
+                    unknownLanguage = if (!model.speaks(AppLanguage.short(language))) stringResource(R.string.voice_supertonic_language, AppLanguage.name(language)) else null,
+                ) { model.files.setOn(context, true) },
+            ),
+        onPhone = { model.files.setOn(context, false) },
     )
 }
+
+private class OwnModel(
+    val files: ModelFiles,
+    val name: String,
+    val about: String,
+    val delete: String,
+    val unknownLanguage: String? = null,
+    val onPick: () -> Unit,
+)
 
 @Composable
 private fun OnDevice(
     name: String,
-    files: ModelFiles,
     phone: String,
-    own: String,
-    about: String,
-    delete: String,
-    unknown: String?,
+    models: List<OwnModel>,
+    otherLanguages: List<OwnModel> = emptyList(),
+    onPhone: () -> Unit,
 ) {
     val context = LocalContext.current
-    val downloaded = remember(files.changes) { files.downloaded(context) }
-    val on = files.on(context)
+    val (downloaded, missing) = models.partition { m -> remember(m.files, m.files.changes) { m.files.downloaded(context) } }
+    val offered = missing.filter { it.unknownLanguage == null || models.size == 1 }
+    val choices = downloaded.filter { it.unknownLanguage == null }
+    val kept = otherLanguages.filter { m -> remember(m.files, m.files.changes) { m.files.downloaded(context) } }
+    val current = choices.firstOrNull { it.files.on(context) }
     Setting(name) {
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            if (downloaded) {
+            if (choices.isEmpty()) {
+                BasicText(phone, Modifier.padding(vertical = 6.dp), style = Mono.copy(color = Palette.foreground, fontSize = TextSize.Item))
+            } else {
                 var picking by remember { mutableStateOf(false) }
                 Box {
-                    Pick(if (on) own else phone) { picking = true }
+                    Pick(current?.name ?: phone) { picking = true }
                     if (picking) {
                         ChoicePopup(
-                            options = listOf(true, false),
-                            selected = on,
+                            options = choices + null,
+                            selected = current,
                             position = BelowAnchorStart,
                             onDismiss = { picking = false },
-                            onPick = { files.setOn(context, it) },
-                            label = { if (it) own else phone },
+                            onPick = { it?.onPick?.invoke() ?: onPhone() },
+                            label = { it?.name ?: phone },
                         )
                     }
                 }
-                if (on && unknown != null) Note(unknown, Palette.muted)
-                BracketAction(delete, Palette.muted) { files.delete(context) }
-            } else {
-                BasicText(phone, Modifier.padding(vertical = 6.dp), style = Mono.copy(color = Palette.foreground, fontSize = TextSize.Item))
-                Note(about, Palette.muted)
-                if (files.downloading) {
-                    val fraction = (files.done.toFloat() / files.size).coerceIn(0f, 1f)
-                    Box(Modifier.fillMaxWidth().height(4.dp).clip(LauncherStyle.shape(2.dp)).background(Palette.muted.copy(alpha = 0.25f))) {
-                        Box(Modifier.fillMaxWidth(fraction).fillMaxHeight().background(Palette.accent))
-                    }
-                    Note(
-                        if (files.checking) stringResource(R.string.voice_parakeet_checking) else stringResource(R.string.voice_parakeet_progress, files.size(context, files.done), files.size(context, files.size)),
-                        Palette.muted,
-                    )
-                    BracketAction(stringResource(R.string.voice_parakeet_cancel), Palette.muted) { files.cancel() }
-                } else {
-                    files.error?.let { Note(stringResource(R.string.voice_parakeet_failed, it), Palette.red) }
-                    val metered = remember { context.getSystemService(ConnectivityManager::class.java)?.isActiveNetworkMetered == true }
-                    if (metered) Note(stringResource(R.string.voice_parakeet_mobile_data), Palette.named("yellow") ?: Palette.accent)
-                    BracketAction(stringResource(R.string.voice_parakeet_download), Palette.accent) { files.download(context) }
-                }
+            }
+            for (model in downloaded) if (model.files.on(context)) model.unknownLanguage?.let { Note(it, Palette.muted) }
+            for (model in downloaded + kept) BracketAction(model.delete, Palette.muted) { model.files.delete(context) }
+            for (model in offered) key(model.files) { Download(model) }
+            if (offered.any { !it.files.downloading }) {
+                val metered = remember { context.getSystemService(ConnectivityManager::class.java)?.isActiveNetworkMetered == true }
+                if (metered) Note(stringResource(R.string.voice_parakeet_mobile_data), Palette.named("yellow") ?: Palette.accent)
             }
         }
+    }
+}
+
+@Composable
+private fun Download(model: OwnModel) {
+    val context = LocalContext.current
+    val files = model.files
+    Note(model.about, Palette.muted)
+    if (files.downloading) {
+        val fraction = (files.done.toFloat() / files.size).coerceIn(0f, 1f)
+        Box(Modifier.fillMaxWidth().height(4.dp).clip(LauncherStyle.shape(2.dp)).background(Palette.muted.copy(alpha = 0.25f))) {
+            Box(Modifier.fillMaxWidth(fraction).fillMaxHeight().background(Palette.accent))
+        }
+        Note(
+            if (files.checking) stringResource(R.string.voice_parakeet_checking) else stringResource(R.string.voice_parakeet_progress, files.size(context, files.done), files.size(context, files.size)),
+            Palette.muted,
+        )
+        BracketAction(stringResource(R.string.voice_parakeet_cancel), Palette.muted) { files.cancel() }
+    } else {
+        files.error?.let { Note(stringResource(R.string.voice_parakeet_failed, it), Palette.red) }
+        BracketAction(stringResource(R.string.voice_parakeet_download), Palette.accent) { files.download(context) }
     }
 }
 

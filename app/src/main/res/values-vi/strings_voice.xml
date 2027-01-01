@@ -110,6 +110,9 @@
     <string name="voice_recognition">nhận dạng giọng nói</string>
     <!-- Which recognizer listens: the phone's own (usually Google's), as opposed to Parakeet. -->
     <string name="voice_recognition_phone">của điện thoại</string>
+    <string name="voice_recognition_tinyasr">TinyASR, trên điện thoại này</string>
+    <string name="voice_tinyasr_about">TinyASR nhận dạng giọng nói ngay trên điện thoại này: không cần mạng, không có tiếng bíp và tốn ít bộ nhớ. Dung lượng tải xuống cho một ngôn ngữ là %1$s.</string>
+    <string name="voice_tinyasr_delete">xóa TinyASR · %1$s</string>
     <string name="voice_recognition_parakeet">Parakeet, trên điện thoại này</string>
     <string name="voice_parakeet_about">Parakeet nhận dạng giọng nói ngay trên điện thoại này: không cần mạng, không có tiếng bíp, với 25 ngôn ngữ châu Âu. Dung lượng tải xuống %1$s.</string>
     <string name="voice_parakeet_download">tải xuống</string>

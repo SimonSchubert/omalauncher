@@ -118,7 +118,7 @@ import dev.omalauncher.ui.JobLog
 import dev.omalauncher.ui.Mono
 import dev.omalauncher.ui.TextSize
 import dev.omalauncher.ui.pick
-import dev.omalauncher.voice.Parakeet
+import dev.omalauncher.voice.OwnRecognizer
 import dev.omalauncher.voice.Speaker
 import dev.omalauncher.voice.Speech
 import dev.omalauncher.voice.VoiceSession
@@ -139,8 +139,8 @@ fun VoiceScreen(
     val speaker = host.speaker
     val speech = remember { Speech(context.applicationContext) { speaker.locale } }
     LifecycleResumeEffect(Unit) {
-        Parakeet.keep(context, speaker.locale)
-        onPauseOrDispose { Parakeet.letGo() }
+        OwnRecognizer.keep(context, speaker.locale)
+        onPauseOrDispose { OwnRecognizer.letGo() }
     }
     val haptics = LocalHapticFeedback.current
     var viewing by remember { mutableStateOf<String?>(null) }

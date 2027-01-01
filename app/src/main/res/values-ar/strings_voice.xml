@@ -115,6 +115,9 @@
     <string name="voice_recognition">التعرف على الكلام</string>
     <!-- Which recognizer listens: the phone's own (usually Google's), as opposed to Parakeet. -->
     <string name="voice_recognition_phone">المدمج في الهاتف</string>
+    <string name="voice_recognition_tinyasr">⁨TinyASR⁩، على هذا الهاتف</string>
+    <string name="voice_tinyasr_about">يتعرف TinyASR على الكلام على هذا الهاتف نفسه: بلا إنترنت، وبلا صفير، وباستهلاك قليل للذاكرة. حجم التنزيل ⁨%1$s⁩ للغة واحدة.</string>
+    <string name="voice_tinyasr_delete">حذف TinyASR · ⁨%1$s⁩</string>
     <string name="voice_recognition_parakeet">⁨Parakeet⁩، على هذا الهاتف</string>
     <string name="voice_parakeet_about">يتعرف Parakeet على الكلام على هذا الهاتف نفسه: بلا إنترنت، وبلا صفير، وفي 25 لغة أوروبية. حجم التنزيل ⁨%1$s⁩.</string>
     <string name="voice_parakeet_download">تنزيل</string>

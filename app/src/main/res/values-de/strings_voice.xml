@@ -84,6 +84,9 @@
     <string name="voice_sample">So werden die Antworten klingen.</string>
     <string name="voice_recognition">spracherkennung</string>
     <string name="voice_recognition_phone">die des smartphones</string>
+    <string name="voice_recognition_tinyasr">TinyASR, auf diesem smartphone</string>
+    <string name="voice_tinyasr_about">TinyASR erkennt Sprache direkt auf diesem Smartphone: offline, ohne Pieptöne und mit wenig Arbeitsspeicher. Ein Download von %1$s für eine Sprache.</string>
+    <string name="voice_tinyasr_delete">TinyASR löschen · %1$s</string>
     <string name="voice_recognition_parakeet">Parakeet, auf diesem smartphone</string>
     <string name="voice_parakeet_about">Parakeet erkennt Sprache direkt auf diesem Smartphone: offline, ohne Pieptöne, in 25 europäischen Sprachen. Ein Download von %1$s.</string>
     <string name="voice_parakeet_download">herunterladen</string>

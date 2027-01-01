@@ -85,6 +85,9 @@
     <string name="voice_sample">Així sonaran les respostes.</string>
     <string name="voice_recognition">reconeixement de veu</string>
     <string name="voice_recognition_phone">el del telèfon</string>
+    <string name="voice_recognition_tinyasr">TinyASR, en aquest telèfon</string>
+    <string name="voice_tinyasr_about">TinyASR reconeix la veu en aquest mateix telèfon: sense connexió, sense xiulets i amb poca memòria. Una descàrrega de %1$s per a un idioma.</string>
+    <string name="voice_tinyasr_delete">elimina TinyASR · %1$s</string>
     <string name="voice_recognition_parakeet">Parakeet, en aquest telèfon</string>
     <string name="voice_parakeet_about">Parakeet reconeix la veu en aquest mateix telèfon: sense connexió, sense xiulets, en 25 idiomes europeus. Una descàrrega de %1$s.</string>
     <string name="voice_parakeet_download">descarrega</string>

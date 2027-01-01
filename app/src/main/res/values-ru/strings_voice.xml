@@ -86,6 +86,9 @@
     <string name="voice_sample">Так будут звучать ответы.</string>
     <string name="voice_recognition">распознавание речи</string>
     <string name="voice_recognition_phone">встроенное в телефон</string>
+    <string name="voice_recognition_tinyasr">TinyASR, на этом телефоне</string>
+    <string name="voice_tinyasr_about">TinyASR распознаёт речь прямо на телефоне: без интернета, без звуковых сигналов и с малым расходом памяти. Загрузка для одного языка — %1$s.</string>
+    <string name="voice_tinyasr_delete">удалить TinyASR · %1$s</string>
     <string name="voice_recognition_parakeet">Parakeet, на этом телефоне</string>
     <string name="voice_parakeet_about">Parakeet распознаёт речь прямо на телефоне: без интернета, без звуковых сигналов, на 25 европейских языках. Загрузка — %1$s.</string>
     <string name="voice_parakeet_download">скачать</string>

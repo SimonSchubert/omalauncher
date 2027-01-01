@@ -84,6 +84,9 @@
     <string name="voice_sample">Zo klinken de antwoorden.</string>
     <string name="voice_recognition">spraakherkenning</string>
     <string name="voice_recognition_phone">die van de telefoon</string>
+    <string name="voice_recognition_tinyasr">TinyASR, op deze telefoon</string>
+    <string name="voice_tinyasr_about">TinyASR herkent spraak op de telefoon zelf: offline, zonder piepjes en met weinig geheugen. Een download van %1$s voor één taal.</string>
+    <string name="voice_tinyasr_delete">TinyASR verwijderen · %1$s</string>
     <string name="voice_recognition_parakeet">Parakeet, op deze telefoon</string>
     <string name="voice_parakeet_about">Parakeet herkent spraak op de telefoon zelf: offline, zonder piepjes, in 25 Europese talen. Een download van %1$s.</string>
     <string name="voice_parakeet_download">downloaden</string>

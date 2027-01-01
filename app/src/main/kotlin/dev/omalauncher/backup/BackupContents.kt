@@ -95,7 +95,7 @@ object BackupContents {
                 ),
             "modes" to Prefs(BackupPart.Settings, types = mapOf("dnd" to String::class, "torch" to Int::class)),
             "editor" to Prefs(keys = mapOf("wrap" to BackupPart.Settings), leftOut = setOf("recent"), types = mapOf("wrap" to Boolean::class)),
-            "speech" to Prefs(BackupPart.Settings, types = mapOf("parakeet" to Boolean::class, "supertonic" to Boolean::class)),
+            "speech" to Prefs(BackupPart.Settings, types = listOf("tinyasr", "parakeet", "supertonic").associateWith { Boolean::class }),
             "announcements" to Prefs(BackupPart.Settings, types = mapOf("off" to Boolean::class, "dismissed" to Set::class)),
         )
 

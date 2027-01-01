@@ -113,6 +113,9 @@
     <string name="voice_recognition">rozpoznawanie mowy</string>
     <!-- Which recognizer listens: the phone's own (usually Google's), as opposed to Parakeet. -->
     <string name="voice_recognition_phone">z telefonu</string>
+    <string name="voice_recognition_tinyasr">TinyASR, na tym telefonie</string>
+    <string name="voice_tinyasr_about">TinyASR rozpoznaje mowę na samym telefonie: offline, bez sygnałów dźwiękowych i z małym zużyciem pamięci. Do pobrania dla jednego języka: %1$s.</string>
+    <string name="voice_tinyasr_delete">usuń TinyASR · %1$s</string>
     <string name="voice_recognition_parakeet">Parakeet, na tym telefonie</string>
     <string name="voice_parakeet_about">Parakeet rozpoznaje mowę na samym telefonie: offline, bez sygnałów dźwiękowych, w 25 językach europejskich. Do pobrania: %1$s.</string>
     <string name="voice_parakeet_download">pobierz</string>

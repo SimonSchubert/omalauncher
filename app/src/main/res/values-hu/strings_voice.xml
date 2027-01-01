@@ -84,6 +84,9 @@
     <string name="voice_sample">Így fognak hangzani a válaszok.</string>
     <string name="voice_recognition">beszédfelismerés</string>
     <string name="voice_recognition_phone">a telefoné</string>
+    <string name="voice_recognition_tinyasr">TinyASR, ezen a telefonon</string>
+    <string name="voice_tinyasr_about">A TinyASR magán a telefonon ismeri fel a beszédet: offline, sípolás nélkül, kevés memóriával. A letöltés mérete egy nyelvhez %1$s.</string>
+    <string name="voice_tinyasr_delete">a TinyASR törlése · %1$s</string>
     <string name="voice_recognition_parakeet">Parakeet, ezen a telefonon</string>
     <string name="voice_parakeet_about">A Parakeet magán a telefonon ismeri fel a beszédet: offline, sípolás nélkül, 25 európai nyelven. A letöltés mérete %1$s.</string>
     <string name="voice_parakeet_download">letöltés</string>

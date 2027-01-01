@@ -83,6 +83,9 @@
     <string name="voice_sample">คำตอบจะมีเสียงแบบนี้</string>
     <string name="voice_recognition">การจดจำคำพูด</string>
     <string name="voice_recognition_phone">ของโทรศัพท์</string>
+    <string name="voice_recognition_tinyasr">TinyASR ในโทรศัพท์เครื่องนี้</string>
+    <string name="voice_tinyasr_about">TinyASR จดจำคำพูดในโทรศัพท์เครื่องนี้เอง: ใช้ได้แบบออฟไลน์ ไม่มีเสียงบี๊บ และใช้หน่วยความจำน้อย ดาวน์โหลด %1$s ต่อหนึ่งภาษา</string>
+    <string name="voice_tinyasr_delete">ลบ TinyASR · %1$s</string>
     <string name="voice_recognition_parakeet">Parakeet ในโทรศัพท์เครื่องนี้</string>
     <string name="voice_parakeet_about">Parakeet จดจำคำพูดในโทรศัพท์เครื่องนี้เอง: ใช้ได้แบบออฟไลน์ ไม่มีเสียงบี๊บ รองรับ 25 ภาษาในยุโรป ดาวน์โหลด %1$s</string>
     <string name="voice_parakeet_download">ดาวน์โหลด</string>

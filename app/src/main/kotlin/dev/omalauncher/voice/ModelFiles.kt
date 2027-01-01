@@ -21,11 +21,34 @@ import java.io.FileOutputStream
 import java.io.IOException
 import java.security.MessageDigest
 
+internal class ModelSwitch(
+    private val pref: String,
+) {
+    private fun prefs(context: Context) = context.getSharedPreferences("speech", Context.MODE_PRIVATE)
+
+    @Volatile
+    private var onState: MutableState<Boolean>? = null
+
+    /** Compose: a write in snapshotFlow's read-only snapshot throws, and the first reader can be the drawer's. */
+    internal fun onState(saved: () -> Boolean): MutableState<Boolean> = onState ?: synchronized(this) { onState ?: mutableStateOf(saved()).also { onState = it } }
+
+    fun on(context: Context): Boolean = onState { prefs(context).getBoolean(pref, true) }.value
+
+    fun set(
+        context: Context,
+        on: Boolean,
+    ) {
+        onState { on }.value = on
+        prefs(context).edit { putBoolean(pref, on) }
+    }
+}
+
 internal class ModelFiles(
     private val tag: String,
     private val folder: String,
     private val parts: List<Part>,
-    private val pref: String,
+    private val switch: ModelSwitch,
+    private val onDownloaded: (Context) -> Unit = { switch.set(it, true) },
 ) {
     class Part(
         val name: String,
@@ -54,23 +77,12 @@ internal class ModelFiles(
 
     fun downloaded(context: Context) = parts.all { file(context, it).length() == it.size }
 
-    private fun prefs(context: Context) = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-
-    @Volatile
-    private var onState: MutableState<Boolean>? = null
-
-    /** Compose: a write in snapshotFlow's read-only snapshot throws, and the first reader can be the drawer's. */
-    internal fun onState(saved: () -> Boolean): MutableState<Boolean> = onState ?: synchronized(this) { onState ?: mutableStateOf(saved()).also { onState = it } }
-
-    fun on(context: Context): Boolean = onState { prefs(context).getBoolean(pref, true) }.value
+    fun on(context: Context) = switch.on(context)
 
     fun setOn(
         context: Context,
         on: Boolean,
-    ) {
-        onState { on }.value = on
-        prefs(context).edit { putBoolean(pref, on) }
-    }
+    ) = switch.set(context, on)
 
     fun used(context: Context) = on(context) && downloaded(context)
 
@@ -118,7 +130,7 @@ internal class ModelFiles(
             main.post {
                 downloading = false
                 changes++
-                if (failed == null) setOn(app, true) else if (!cancelled) error = failed
+                if (failed == null) onDownloaded(app) else if (!cancelled) error = failed
             }
         }, "$tag-download").start()
     }
@@ -233,7 +245,6 @@ internal class ModelFiles(
     }
 
     private companion object {
-        const val PREFS = "speech"
         const val PARTIAL = ".part"
         const val REPORT = 1024 * 1024L
         const val SPARE = 200 * 1024 * 1024L

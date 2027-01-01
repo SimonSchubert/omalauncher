@@ -77,7 +77,7 @@ class SharedValuesTest {
         val commit = shellValue("scripts/fetch-ghostty-vt.sh", "GHOSTTY_COMMIT")
         val tag = shellValue("scripts/fetch-ghostty-vt.sh", "GHOSTTY_TAG")
         val shmem = shellValue("scripts/fetch-proot.sh", "SHMEM")
-        val sherpa = shellValue("scripts/fetch-sherpa.sh", "SHERPA_TAG")
+        val sherpa = shellValue("scripts/fetch-sherpa.sh", "SHERPA_COMMIT")
         val onnx = shellValue("scripts/fetch-sherpa.sh", "ORT_VERSION")
         for (pinned in listOf("ghostty/tree/$commit", "Release $tag.", "libandroid-shmem/tree/v$shmem", "sherpa-onnx/tree/$sherpa", "onnxruntime/tree/v$onnx")) {
             assertEquals("LicensesScreen.kt names what the fetch scripts pin: $pinned", true, licences.contains(pinned))

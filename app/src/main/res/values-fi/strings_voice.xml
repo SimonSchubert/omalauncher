@@ -84,6 +84,9 @@
     <string name="voice_sample">Tältä vastaukset kuulostavat.</string>
     <string name="voice_recognition">puheentunnistus</string>
     <string name="voice_recognition_phone">puhelimen oma</string>
+    <string name="voice_recognition_tinyasr">TinyASR, tässä puhelimessa</string>
+    <string name="voice_tinyasr_about">TinyASR tunnistaa puheen suoraan tässä puhelimessa: ilman verkkoa ja piippauksia, vähällä muistilla. Ladattavaa %1$s yhtä kieltä varten.</string>
+    <string name="voice_tinyasr_delete">poista TinyASR · %1$s</string>
     <string name="voice_recognition_parakeet">Parakeet, tässä puhelimessa</string>
     <string name="voice_parakeet_about">Parakeet tunnistaa puheen suoraan tässä puhelimessa: ilman verkkoa ja piippauksia, 25 eurooppalaisella kielellä. Ladattavaa %1$s.</string>
     <string name="voice_parakeet_download">lataa</string>

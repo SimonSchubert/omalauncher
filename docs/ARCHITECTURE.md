@@ -370,14 +370,21 @@ in it.
 ## Speech
 
 `voice/Speech.kt` turns speech into text for Voice, the prompt bar and
-widgets' dictation. It listens with Parakeet (`Parakeet.kt`) when the user has
-downloaded it in the voice settings and the language is one of its 25;
-otherwise with the phone's recognizer: Google's on-device one first, then the
-default `RecognitionService`, then a "speak now" screen. Parakeet is NVIDIA's
-Parakeet TDT 0.6B v3 run by sherpa-onnx on the CPU: the launcher records the
-microphone itself, Silero VAD splits phrases and each is decoded whole, with
-the unfinished phrase decoded again for the live text. `ParakeetModel.kt`
-downloads its 670 MB (resumable, SHA-256 checked) into `noBackupFilesDir`.
+widgets' dictation. It listens with a model the user has downloaded in the
+voice settings when it knows the language (`OwnSpeech.used`): TinyASR
+(`TinyAsrModel.kt`) before Parakeet (`ParakeetModel.kt`). Otherwise it uses the
+phone's recognizer: Google's on-device one first, then the default
+`RecognitionService`, then a "speak now" screen.
+
+- **TinyASR** is Telegram's, one download of 70 to 90 MB per language, for the
+  languages sherpa-onnx has converted. It's the one the settings offer first.
+- **Parakeet** is NVIDIA's Parakeet TDT 0.6B v3: 670 MB for 25 European
+  languages, which it tells apart itself.
+
+Both run in sherpa-onnx on the CPU (`OwnRecognizer.kt`): the launcher records
+the microphone itself, Silero VAD splits phrases and each is decoded whole,
+with the unfinished phrase decoded again for the live text. `ModelFiles.kt`
+downloads a model (resumable, SHA-256 checked) into `noBackupFilesDir`.
 sherpa-onnx isn't on Maven: `scripts/fetch-sherpa.sh` builds its AAR from
 source into the gitignored `app/libs`, linked against onnxruntime's Android
 release. The model loads on a tap with the microphone

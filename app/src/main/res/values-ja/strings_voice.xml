@@ -83,6 +83,9 @@
     <string name="voice_sample">返答はこのような声で読み上げます。</string>
     <string name="voice_recognition">音声認識</string>
     <string name="voice_recognition_phone">スマートフォンの音声認識</string>
+    <string name="voice_recognition_tinyasr">TinyASR（このスマートフォンで動作）</string>
+    <string name="voice_tinyasr_about">TinyASR はこのスマートフォン上で音声を認識します。オフラインで動作し、ビープ音もなく、メモリもあまり使いません。ダウンロードサイズは 1 言語につき %1$s です。</string>
+    <string name="voice_tinyasr_delete">TinyASR を削除 · %1$s</string>
     <string name="voice_recognition_parakeet">Parakeet（このスマートフォンで動作）</string>
     <string name="voice_parakeet_about">Parakeet はこのスマートフォン上で音声を認識します。オフラインで動作し、ビープ音もなく、ヨーロッパの 25 言語に対応しています。ダウンロードサイズは %1$s です。</string>
     <string name="voice_parakeet_download">ダウンロード</string>

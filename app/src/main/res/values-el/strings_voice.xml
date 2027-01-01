@@ -84,6 +84,9 @@
     <string name="voice_sample">Έτσι θα ακούγονται οι απαντήσεις.</string>
     <string name="voice_recognition">αναγνώριση ομιλίας</string>
     <string name="voice_recognition_phone">του τηλεφώνου</string>
+    <string name="voice_recognition_tinyasr">TinyASR, σε αυτό το τηλέφωνο</string>
+    <string name="voice_tinyasr_about">Το TinyASR αναγνωρίζει την ομιλία στο ίδιο το τηλέφωνο: εκτός σύνδεσης, χωρίς μπιπ και με λίγη μνήμη. Λήψη %1$s για μία γλώσσα.</string>
+    <string name="voice_tinyasr_delete">διαγραφή του TinyASR · %1$s</string>
     <string name="voice_recognition_parakeet">Parakeet, σε αυτό το τηλέφωνο</string>
     <string name="voice_parakeet_about">Το Parakeet αναγνωρίζει την ομιλία στο ίδιο το τηλέφωνο: εκτός σύνδεσης, χωρίς μπιπ, σε 25 ευρωπαϊκές γλώσσες. Λήψη %1$s.</string>
     <string name="voice_parakeet_download">λήψη</string>

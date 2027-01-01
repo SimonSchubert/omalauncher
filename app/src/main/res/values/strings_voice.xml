@@ -107,10 +107,13 @@
     <string name="voice_tts_settings">text-to-speech settings</string>
     <string name="voice_no_voice">No voice for %1$s on this phone yet: get one in the text-to-speech settings.</string>
     <string name="voice_sample">This is how replies will sound.</string>
-    <!-- Speech recognition in the voice settings: the phone's recognizer, or Parakeet, downloaded on request. -->
+    <!-- Speech recognition in the voice settings: the phone's recognizer, or TinyASR or Parakeet, downloaded on request. -->
     <string name="voice_recognition">speech recognition</string>
-    <!-- Which recognizer listens: the phone's own (usually Google's), as opposed to Parakeet. -->
+    <!-- Which recognizer listens: the phone's own (usually Google's), as opposed to TinyASR or Parakeet. -->
     <string name="voice_recognition_phone">the phone\'s</string>
+    <string name="voice_recognition_tinyasr">TinyASR, on this phone</string>
+    <string name="voice_tinyasr_about">TinyASR recognizes speech on this phone itself: offline, without beeps, and light on memory. A %1$s download for one language.</string>
+    <string name="voice_tinyasr_delete">delete TinyASR · %1$s</string>
     <string name="voice_recognition_parakeet">Parakeet, on this phone</string>
     <string name="voice_parakeet_about">Parakeet recognizes speech on this phone itself: offline, without beeps, in 25 European languages. A %1$s download.</string>
     <string name="voice_parakeet_download">download</string>

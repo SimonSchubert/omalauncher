@@ -60,8 +60,8 @@ and the arrow keys move the highlight. Tap the agent's name to pick another
 installed one; the choice is saved in `~/.config/omalauncher/agent`. Tap the
 voice button for a spoken conversation with the agent, or hold it to say one
 prompt and release to send; with an agent Voice can't talk to, a tap dictates
-into the field. Speech is recognized by Android, or by Parakeet on the phone if
-you download it in Voice's settings, so only text reaches Linux.
+into the field. Speech is recognized by Android, or by TinyASR or Parakeet on
+the phone if you download one in Voice's settings, so only text reaches Linux.
 
 The app drawer is a widget too, `drawer.owl` in the widgets folder, so an
 agent can rewrite it. Here Grok sorts it into folders:

@@ -85,6 +85,9 @@
     <string name="voice_sample">Așa vor suna răspunsurile.</string>
     <string name="voice_recognition">recunoaștere vocală</string>
     <string name="voice_recognition_phone">cea a telefonului</string>
+    <string name="voice_recognition_tinyasr">TinyASR, pe telefon</string>
+    <string name="voice_tinyasr_about">TinyASR recunoaște vorbirea chiar pe telefon: offline, fără semnale sonore și cu puțină memorie. O descărcare de %1$s pentru o limbă.</string>
+    <string name="voice_tinyasr_delete">șterge TinyASR · %1$s</string>
     <string name="voice_recognition_parakeet">Parakeet, pe telefon</string>
     <string name="voice_parakeet_about">Parakeet recunoaște vorbirea chiar pe telefon: offline, fără semnale sonore, în 25 de limbi europene. O descărcare de %1$s.</string>
     <string name="voice_parakeet_download">descarcă</string>

@@ -86,6 +86,9 @@
     <string name="voice_sample">Takhle budou znít odpovědi.</string>
     <string name="voice_recognition">rozpoznávání řeči</string>
     <string name="voice_recognition_phone">z telefonu</string>
+    <string name="voice_recognition_tinyasr">TinyASR, v tomto telefonu</string>
+    <string name="voice_tinyasr_about">TinyASR rozpoznává řeč přímo v tomto telefonu: offline, bez pípání a s malou spotřebou paměti. Ke stažení pro jeden jazyk: %1$s.</string>
+    <string name="voice_tinyasr_delete">smazat TinyASR · %1$s</string>
     <string name="voice_recognition_parakeet">Parakeet, v tomto telefonu</string>
     <string name="voice_parakeet_about">Parakeet rozpoznává řeč přímo v tomto telefonu: offline, bez pípání, ve 25 evropských jazycích. Ke stažení: %1$s.</string>
     <string name="voice_parakeet_download">stáhnout</string>

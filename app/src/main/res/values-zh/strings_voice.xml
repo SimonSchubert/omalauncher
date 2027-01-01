@@ -83,6 +83,9 @@
     <string name="voice_sample">回复听起来会是这样。</string>
     <string name="voice_recognition">语音识别</string>
     <string name="voice_recognition_phone">手机自带</string>
+    <string name="voice_recognition_tinyasr">TinyASR，本机运行</string>
+    <string name="voice_tinyasr_about">TinyASR 直接在这部手机上识别语音：离线运行，没有提示音，占用内存也少。每种语言需要下载 %1$s。</string>
+    <string name="voice_tinyasr_delete">删除 TinyASR · %1$s</string>
     <string name="voice_recognition_parakeet">Parakeet，本机运行</string>
     <string name="voice_parakeet_about">Parakeet 直接在这部手机上识别语音：离线运行，没有提示音，支持 25 种欧洲语言。需要下载 %1$s。</string>
     <string name="voice_parakeet_download">下载</string>

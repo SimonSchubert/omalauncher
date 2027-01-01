@@ -19,7 +19,7 @@ internal object SupertonicModel {
             Part("$MODEL/voice.bin", "$HF/voice.bin", 517_168, "67d5209b0ee8ce6c74105ffbe12fe6a7628aea3b4ba2fcb308a4a67938a93ce8"),
         )
 
-    val files = ModelFiles("supertonic", "tts", PARTS, pref = "supertonic")
+    val files = ModelFiles("supertonic", "tts", PARTS, ModelSwitch("supertonic"))
 
     val LANGUAGES = setOf("en", "ko", "ja", "ar", "bg", "cs", "da", "de", "el", "es", "et", "fi", "fr", "hi", "hr", "hu", "id", "it", "lt", "lv", "nl", "pl", "pt", "ro", "ru", "sk", "sl", "sv", "tr", "uk", "vi")
 

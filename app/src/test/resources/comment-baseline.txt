@@ -153,7 +153,7 @@
 4 app/src/main/kotlin/dev/omalauncher/voice/AgentLink.kt
 7 app/src/main/kotlin/dev/omalauncher/voice/ClaudeLink.kt
 9 app/src/main/kotlin/dev/omalauncher/voice/CodexLink.kt
-13 app/src/main/kotlin/dev/omalauncher/voice/Parakeet.kt
+10 app/src/main/kotlin/dev/omalauncher/voice/OwnRecognizer.kt
 1 app/src/main/kotlin/dev/omalauncher/voice/ParakeetModel.kt
 11 app/src/main/kotlin/dev/omalauncher/voice/PiLink.kt
 1 app/src/main/kotlin/dev/omalauncher/voice/RpcLink.kt

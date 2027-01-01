@@ -83,6 +83,9 @@
     <string name="voice_sample">Seperti inilah suara jawabannya nanti.</string>
     <string name="voice_recognition">pengenalan ucapan</string>
     <string name="voice_recognition_phone">bawaan ponsel</string>
+    <string name="voice_recognition_tinyasr">TinyASR, di ponsel ini</string>
+    <string name="voice_tinyasr_about">TinyASR mengenali ucapan langsung di ponsel ini: offline, tanpa bunyi bip, dan hemat memori. Unduhan %1$s untuk satu bahasa.</string>
+    <string name="voice_tinyasr_delete">hapus TinyASR · %1$s</string>
     <string name="voice_recognition_parakeet">Parakeet, di ponsel ini</string>
     <string name="voice_parakeet_about">Parakeet mengenali ucapan langsung di ponsel ini: offline, tanpa bunyi bip, dalam 25 bahasa Eropa. Unduhan %1$s.</string>
     <string name="voice_parakeet_download">unduh</string>

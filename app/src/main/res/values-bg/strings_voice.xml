@@ -84,6 +84,9 @@
     <string name="voice_sample">Така ще звучат отговорите.</string>
     <string name="voice_recognition">разпознаване на реч</string>
     <string name="voice_recognition_phone">това на телефона</string>
+    <string name="voice_recognition_tinyasr">TinyASR, на този телефон</string>
+    <string name="voice_tinyasr_about">TinyASR разпознава речта на самия телефон: офлайн, без звукови сигнали и с малко памет. Изтегляне от %1$s за един език.</string>
+    <string name="voice_tinyasr_delete">изтриване на TinyASR · %1$s</string>
     <string name="voice_recognition_parakeet">Parakeet, на този телефон</string>
     <string name="voice_parakeet_about">Parakeet разпознава речта на самия телефон: офлайн, без звукови сигнали, на 25 европейски езика. Изтегляне от %1$s.</string>
     <string name="voice_parakeet_download">изтегляне</string>

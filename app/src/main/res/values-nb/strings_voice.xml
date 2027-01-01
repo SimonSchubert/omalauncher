@@ -84,6 +84,9 @@
     <string name="voice_sample">Slik kommer svarene til å høres ut.</string>
     <string name="voice_recognition">talegjenkjenning</string>
     <string name="voice_recognition_phone">telefonens</string>
+    <string name="voice_recognition_tinyasr">TinyASR, på telefonen</string>
+    <string name="voice_tinyasr_about">TinyASR gjenkjenner tale direkte på telefonen: uten nett, uten pip og med lite minnebruk. Nedlasting på %1$s for ett språk.</string>
+    <string name="voice_tinyasr_delete">slett TinyASR · %1$s</string>
     <string name="voice_recognition_parakeet">Parakeet, på telefonen</string>
     <string name="voice_parakeet_about">Parakeet gjenkjenner tale direkte på telefonen: uten nett, uten pip, på 25 europeiske språk. Nedlasting på %1$s.</string>
     <string name="voice_parakeet_download">last ned</string>

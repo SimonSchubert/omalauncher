@@ -85,6 +85,9 @@
     <string name="voice_sample">Ovako će zvučati odgovori.</string>
     <string name="voice_recognition">prepoznavanje govora</string>
     <string name="voice_recognition_phone">ugrađeno u telefon</string>
+    <string name="voice_recognition_tinyasr">TinyASR, na ovom telefonu</string>
+    <string name="voice_tinyasr_about">TinyASR prepoznaje govor na samom telefonu: bez interneta, bez zvučnih signala i uz malo memorije. Preuzimanje za jedan jezik: %1$s.</string>
+    <string name="voice_tinyasr_delete">izbriši TinyASR · %1$s</string>
     <string name="voice_recognition_parakeet">Parakeet, na ovom telefonu</string>
     <string name="voice_parakeet_about">Parakeet prepoznaje govor na samom telefonu: bez interneta, bez zvučnih signala, na 25 europskih jezika. Preuzimanje: %1$s.</string>
     <string name="voice_parakeet_download">preuzmi</string>

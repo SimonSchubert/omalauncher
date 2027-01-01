@@ -85,6 +85,9 @@
     <string name="voice_sample">É assim que as respostas vão soar.</string>
     <string name="voice_recognition">reconhecimento de voz</string>
     <string name="voice_recognition_phone">o do telefone</string>
+    <string name="voice_recognition_tinyasr">TinyASR, neste telefone</string>
+    <string name="voice_tinyasr_about">O TinyASR reconhece a fala no próprio telefone: offline, sem bipes e com pouca memória. Um download de %1$s para um idioma.</string>
+    <string name="voice_tinyasr_delete">excluir TinyASR · %1$s</string>
     <string name="voice_recognition_parakeet">Parakeet, neste telefone</string>
     <string name="voice_parakeet_about">O Parakeet reconhece a fala no próprio telefone: offline, sem bipes, em 25 idiomas europeus. Um download de %1$s.</string>
     <string name="voice_parakeet_download">baixar</string>

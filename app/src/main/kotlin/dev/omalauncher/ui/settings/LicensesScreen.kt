@@ -109,9 +109,9 @@ internal val COMPONENTS =
             "sherpa-onnx",
             R.string.licenses_use_speech,
             APACHE,
-            "Copyright (c) 2022-2026 Xiaomi Corporation. Release 2.0.4.",
+            "Copyright (c) 2022-2026 Xiaomi Corporation. Commit e86bee2e, after release 2.0.4.",
             "https://k2-fsa.github.io/sherpa/onnx/",
-            source = "https://github.com/k2-fsa/sherpa-onnx/tree/v2.0.4",
+            source = "https://github.com/k2-fsa/sherpa-onnx/tree/e86bee2ea9823c4c791b185b267422b070efc195",
         ),
         Component(
             "ONNX Runtime",

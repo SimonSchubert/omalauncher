@@ -42,7 +42,7 @@ import dev.omalauncher.theme.Palette
 import dev.omalauncher.ui.BracketAction
 import dev.omalauncher.ui.Mono
 import dev.omalauncher.ui.TextSize
-import dev.omalauncher.voice.Parakeet
+import dev.omalauncher.voice.OwnRecognizer
 import dev.omalauncher.voice.Speech
 import dev.omalauncher.voice.answerTo
 import kotlinx.coroutines.delay
@@ -65,9 +65,9 @@ fun AssistScreen(
     val speech = remember { Speech(context.applicationContext) { speaker.locale } }
     val active by remember { derivedStateOf { speech.listening || speaker.speaking || session.busy || session.approvals.isNotEmpty() } }
     LifecycleResumeEffect(Unit) {
-        Parakeet.keep(context, speaker.locale)
+        OwnRecognizer.keep(context, speaker.locale)
         speaker.warmUp()
-        onPauseOrDispose { Parakeet.letGo() }
+        onPauseOrDispose { OwnRecognizer.letGo() }
     }
     DisposableEffect(speech) { onDispose { speech.cancel() } }
     DisposableEffect(view, active) {

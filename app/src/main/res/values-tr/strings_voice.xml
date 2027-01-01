@@ -84,6 +84,9 @@
     <string name="voice_sample">Yanıtlar böyle duyulacak.</string>
     <string name="voice_recognition">konuşma tanıma</string>
     <string name="voice_recognition_phone">telefonunki</string>
+    <string name="voice_recognition_tinyasr">TinyASR, bu telefonda</string>
+    <string name="voice_tinyasr_about">TinyASR konuşmayı doğrudan bu telefonda tanır: çevrimdışı, bip sesi olmadan ve az bellekle. Bir dil için indirme boyutu: %1$s.</string>
+    <string name="voice_tinyasr_delete">TinyASR’yi sil · %1$s</string>
     <string name="voice_recognition_parakeet">Parakeet, bu telefonda</string>
     <string name="voice_parakeet_about">Parakeet konuşmayı doğrudan bu telefonda tanır: çevrimdışı, bip sesi olmadan, 25 Avrupa dilinde. İndirme boyutu: %1$s.</string>
     <string name="voice_parakeet_download">indir</string>

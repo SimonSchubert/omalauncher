@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# sherpa-onnx, the speech recognition library voice runs on (voice/Parakeet.kt), built from its source at a pinned
-# release into app/libs/sherpa-onnx.aar (gitignored), which app/build.gradle.kts adds. It links against the
+# sherpa-onnx, the speech recognition library voice runs on (voice/OwnRecognizer.kt), built from its source at a pinned
+# commit into app/libs/sherpa-onnx.aar (gitignored), which app/build.gradle.kts adds. It links against the
 # onnxruntime Android release Microsoft publishes on Maven Central, downloaded here and checked by SHA-256.
 # Needs the Android NDK (NDK_VERSION in scripts/fetch-proot.sh), the SDK's cmake CMAKE_VERSION, git, unzip and,
 # for the library's own Gradle 8.6 build, JAVA_HOME at JDK 17 or 21.
@@ -9,10 +9,9 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 OUT="$ROOT/app/libs"
 
-# sherpa-onnx's release tag and the commit it points at; git checks the source against the commit hash.
-# Update them together with onnxruntime: the release on Maven Central closest to the one its build-android-arm64-v8a.sh names.
-SHERPA_TAG=v2.0.4
-SHERPA_COMMIT=4d40f91e0ddedf4bc7937aee5a2ca5862785a745
+# sherpa-onnx's commit that added TinyASR, after its release 2.0.4; git checks the source against the commit hash.
+# onnxruntime is a release on Maven Central. sherpa-onnx compiles against its headers, so a too old one fails the build.
+SHERPA_COMMIT=e86bee2ea9823c4c791b185b267422b070efc195
 ORT_VERSION=1.28.0
 ORT_SHA=f351a0638696f54b35184290dbc001d66daae17281ad0b548d2c70347d53b8a9
 CMAKE_VERSION=3.31.5
@@ -33,7 +32,7 @@ esac
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 SRC="$WORK/sherpa-onnx"
-echo "fetching sherpa-onnx $SHERPA_TAG"
+echo "fetching sherpa-onnx $SHERPA_COMMIT"
 git init -q "$SRC"
 git -C "$SRC" fetch -q --depth 1 https://github.com/k2-fsa/sherpa-onnx.git "$SHERPA_COMMIT"
 git -C "$SRC" checkout -q FETCH_HEAD
