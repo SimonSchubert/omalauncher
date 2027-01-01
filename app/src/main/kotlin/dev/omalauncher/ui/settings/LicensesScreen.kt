@@ -117,9 +117,9 @@ internal val COMPONENTS =
             "ONNX Runtime",
             R.string.licenses_use_speech,
             "mit",
-            "Copyright (c) Microsoft Corporation. Release 1.28.2.",
+            "Copyright (c) Microsoft Corporation. Release 1.28.0.",
             "https://onnxruntime.ai",
-            source = "https://github.com/microsoft/onnxruntime/tree/v1.28.2",
+            source = "https://github.com/microsoft/onnxruntime/tree/v1.28.0",
         ),
         Component("Nerd Fonts", R.string.licenses_use_nerd_fonts, "mit", "Copyright (c) 2014 Ryan L McIntyre", "https://www.nerdfonts.com"),
         Component(

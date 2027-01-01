@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # sherpa-onnx, the speech recognition library voice runs on (voice/Parakeet.kt), built from its source at a pinned
 # release into app/libs/sherpa-onnx.aar (gitignored), which app/build.gradle.kts adds. It links against the
-# onnxruntime Android release sherpa-onnx's own build uses, downloaded here and checked by SHA-256.
+# onnxruntime Android release Microsoft publishes on Maven Central, downloaded here and checked by SHA-256.
 # Needs the Android NDK (NDK_VERSION in scripts/fetch-proot.sh), the SDK's cmake CMAKE_VERSION, git, unzip and,
 # for the library's own Gradle 8.6 build, JAVA_HOME at JDK 17 or 21.
 set -euo pipefail
@@ -10,11 +10,11 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 OUT="$ROOT/app/libs"
 
 # sherpa-onnx's release tag and the commit it points at; git checks the source against the commit hash.
-# Update them together with the onnxruntime version its build-android-arm64-v8a.sh names.
+# Update them together with onnxruntime: the release on Maven Central closest to the one its build-android-arm64-v8a.sh names.
 SHERPA_TAG=v2.0.4
 SHERPA_COMMIT=4d40f91e0ddedf4bc7937aee5a2ca5862785a745
-ORT_VERSION=1.28.2
-ORT_SHA=01518867f78241138b6aa25925802e843a4fa9085af8d303d49e35bbb52aff4d
+ORT_VERSION=1.28.0
+ORT_SHA=f351a0638696f54b35184290dbc001d66daae17281ad0b548d2c70347d53b8a9
 CMAKE_VERSION=3.31.5
 
 NDK_VERSION="$(sed -n 's/^NDK_VERSION=//p' "$ROOT/scripts/fetch-proot.sh")"
@@ -40,7 +40,7 @@ git -C "$SRC" checkout -q FETCH_HEAD
 [ "$(git -C "$SRC" rev-parse HEAD)" = "$SHERPA_COMMIT" ] || { echo "sherpa-onnx: not commit $SHERPA_COMMIT" >&2; exit 1; }
 
 echo "fetching onnxruntime $ORT_VERSION"
-curl -fsSL "https://github.com/csukuangfj/onnxruntime-libs/releases/download/v$ORT_VERSION/onnxruntime-android-$ORT_VERSION.zip" \
+curl -fsSL "https://repo1.maven.org/maven2/com/microsoft/onnxruntime/onnxruntime-android/$ORT_VERSION/onnxruntime-android-$ORT_VERSION.aar" \
   -o "$WORK/onnxruntime.zip"
 echo "$ORT_SHA  $WORK/onnxruntime.zip" | shasum -a 256 -c --status || { echo "onnxruntime $ORT_VERSION: SHA256 mismatch" >&2; exit 1; }
 unzip -q "$WORK/onnxruntime.zip" -d "$WORK/onnxruntime"
