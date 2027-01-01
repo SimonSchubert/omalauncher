@@ -4,7 +4,7 @@ import dev.omalauncher.widgets.lang.Str
 import dev.omalauncher.widgets.lang.WNode
 import dev.omalauncher.widgets.lang.sha256Hex
 import dev.omalauncher.widgets.market.CatalogEntry
-import dev.omalauncher.widgets.market.FacePage
+import dev.omalauncher.widgets.market.PreviewRef
 import kotlinx.coroutines.async
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.yield
@@ -37,6 +37,7 @@ class StoreDrawingsTest {
         text: String = source,
         json: String? = data,
         owl: Int = 21,
+        screens: Int = 0,
     ) = CatalogEntry(
         id = "simon/disk",
         name = "disk",
@@ -51,7 +52,7 @@ class StoreDrawingsTest {
         commands = emptyList(),
         preview = "w/preview.png",
         owl = owl,
-        previewData = json?.let { FacePage("w/preview.json", sha256Hex(it.toByteArray())) },
+        previewData = json?.let { PreviewRef("w/preview.json", sha256Hex(it.toByteArray()), screens) },
     )
 
     @Test fun anEntryWithoutDataOrForANewerLauncherKeepsItsPicture() =
@@ -118,6 +119,25 @@ class StoreDrawingsTest {
         val text = (loaded.instance.program.root.single() as WNode.Element).props.getValue("text").invoke(loaded.instance.root)
         assertEquals(Str("12G free"), text)
         assertEquals(listOf("w/widget.owl", "w/preview.json"), fetched)
+    }
+
+    @Test fun aScreenIsDrawnFromItsOwnValuesAndSavedApart() {
+        val withScreen = "widget \"disk\" {\n meta { owl: 21 }\n size: 3x2\n state view = \"list\"\n source df = cmd(\"df -h\") every 60s\n Text { text: df + view }\n screen { Text { text: view } }\n}"
+        val json = "{\"dp\": [200, 100], \"values\": {\"df\": \"12G\", \"view\": \"list\"}, \"screens\": [{\"dp\": [411, 900], \"screen\": true, \"values\": {\"view\": \"settings\"}}]}"
+        files["w/widget.owl"] = withScreen
+        files["w/preview.json"] = json
+        val d = drawings()
+        val e = entry(text = withScreen, json = json, screens = 1)
+        val screen = d.load(e, 1)!!
+        assertTrue(screen.wholeScreen)
+        assertEquals(411.0, screen.widthDp, 0.0)
+        assertEquals(mapOf("df" to Str("12G"), "view" to Str("settings")), screen.instance.recordable())
+        assertEquals(false, d.load(e, 0)!!.wholeScreen)
+        assertNull(d.load(e, 2))
+        assertEquals("one download serves every screen", listOf("w/widget.owl", "w/preview.json"), fetched)
+        assertNotEquals(d.fileOf(e, "dark", 0), d.fileOf(e, "dark", 1))
+        assertTrue(d.draws(e, 1))
+        assertEquals(false, d.draws(e, 2))
     }
 
     @Test fun whatDoesNotMatchTheCatalogIsNotDrawn() {

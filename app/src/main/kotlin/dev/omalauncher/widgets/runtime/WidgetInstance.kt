@@ -789,6 +789,11 @@ class WidgetInstance(
         }
     }
 
+    fun recordable(): Map<String, Value> =
+        program.globals.withIndex()
+            .filter { (_, g) -> g is Global.Source || g is Global.Sampled || (g is Global.State && !g.secret) }
+            .associate { (i, g) -> g.name to (cells[i]?.value ?: Null) }
+
     fun loaded() = program.globals.indices.all { program.globals[it] !is Global.Source || read(it) != Null || paused[it] == true }
 
     private val paused = mutableStateMapOf<Int, Boolean>()

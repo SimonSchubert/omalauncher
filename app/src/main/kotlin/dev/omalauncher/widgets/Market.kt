@@ -314,17 +314,30 @@ class Market(
         look: String,
     ): String? = look.takeIf { drawings?.draws(e) == true }
 
+    fun drawnScreens(e: CatalogEntry): Int = e.previewData?.screens?.takeIf { drawings?.draws(e, it) == true } ?: 0
+
+    suspend fun drawnScreen(
+        e: CatalogEntry,
+        screen: Int,
+        look: String,
+        minHeight: Int? = null,
+    ): ImageBitmap? =
+        drawn(e, look, minHeight?.let { "#h$it" }.orEmpty(), screen) { b ->
+            if (minHeight == null) BitmapFactory.decodeByteArray(b, 0, b.size) else decodeSampled(b, 1, minHeight)
+        }
+
     private suspend fun drawn(
         e: CatalogEntry,
         look: String?,
         shape: String,
+        shot: Int = 0,
         decode: (ByteArray) -> Bitmap?,
     ): ImageBitmap? {
         val drawings = drawings ?: return null
-        if (look == null || !drawings.draws(e)) return null
-        val key = "drawn/${drawings.fileOf(e, look).name}$shape"
+        if (look == null || !drawings.draws(e, shot)) return null
+        val key = "drawn/${drawings.fileOf(e, look, shot).name}$shape"
         previews.decoded(key)?.let { return it }
-        val file = drawings.picture(e, look) ?: return null
+        val file = drawings.picture(e, look, shot) ?: return null
         return withContext(Dispatchers.IO) { runCatching { decode(file.readBytes())?.asImageBitmap() }.getOrNull()?.also { previews.decoded(key, it) } }
     }
 

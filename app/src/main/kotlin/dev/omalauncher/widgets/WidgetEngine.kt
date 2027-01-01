@@ -643,6 +643,13 @@ class WidgetEngine(
                         event: Int,
                         path: String?,
                     ) {
+                        if (path != null && path.endsWith(".record") && BuildConfig.DEBUG) {
+                            val file = File(checks.dir, path)
+                            val screens = runCatching { file.readLines() }.getOrDefault(emptyList()).map { it.substringBefore('#').trim() }.filter { it.isNotEmpty() }
+                            file.delete()
+                            scope.launch { previews.record(path.removeSuffix(".record"), screens) }
+                            return
+                        }
                         if (path != null && path.endsWith(".themes") && BuildConfig.DEBUG) {
                             val file = File(checks.dir, path)
                             val screens = runCatching { file.readLines() }.getOrDefault(emptyList()).map { it.substringBefore('#').trim() }.filter { it.isNotEmpty() }

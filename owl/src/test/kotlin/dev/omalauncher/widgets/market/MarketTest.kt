@@ -3,6 +3,7 @@ package dev.omalauncher.widgets.market
 import dev.omalauncher.widgets.lang.ANDROID
 import dev.omalauncher.widgets.lang.Compiler
 import dev.omalauncher.widgets.lang.OwlKind
+import dev.omalauncher.widgets.lang.Str
 import dev.omalauncher.widgets.lang.WidgetError
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -206,24 +207,41 @@ class MarketTest {
     @Test fun previewDataRoundTripsAndOlderCatalogsHaveNone() {
         val e = Review("widgets/simon/disk/widget.owl", good).entry("widgets/simon/disk/preview.png")
         assertEquals(null, Catalog.parse(Catalog.write(listOf(e), "2026-09-30T00:00:00Z")).single().previewData)
-        val drawn = e.copy(previewData = FacePage("widgets/simon/disk/preview.json", "ab12"))
+        val drawn = e.copy(previewData = PreviewRef("widgets/simon/disk/preview.json", "ab12"))
         assertEquals(drawn, Catalog.parse(Catalog.write(listOf(drawn), "2026-09-30T00:00:00Z")).single())
+        val screens = e.copy(previewData = PreviewRef("widgets/simon/disk/preview.json", "ab12", screens = 2))
+        assertEquals(screens, Catalog.parse(Catalog.write(listOf(screens), "2026-09-30T00:00:00Z")).single())
     }
 
     @Test fun previewDataNeedsASizeAndValues() {
         val p = Review("widgets/simon/disk/widget.owl", good).program!!
         val data = PreviewData.parse("{\"dp\": [399.2, 210.7], \"values\": {\"df\": \"12G\"}}")
-        assertEquals(399.2, data.widthDp, 0.0)
-        assertEquals(210.7, data.heightDp, 0.0)
-        assertEquals(setOf("df"), data.recorded.keys)
+        assertEquals(399.2, data.tile.widthDp, 0.0)
+        assertEquals(210.7, data.tile.heightDp, 0.0)
+        assertEquals(setOf("df"), data.tile.recorded.keys)
+        assertEquals(emptyList<PreviewData.Shot>(), data.screens)
         assertEquals(null, PreviewData.problem("{\"dp\": [399, 211], \"values\": {}}", p))
         assertTrue(PreviewData.problem("{\"values\": {}}", p)!!.contains("\"dp\": [width, height]"))
         assertTrue(PreviewData.problem("{\"dp\": [399, 9000], \"values\": {}}", p)!!.contains("\"dp\": [width, height]"))
         assertTrue(PreviewData.problem("{\"dp\": [399, 211]}", p)!!.contains("\"values\""))
         assertTrue(PreviewData.problem("[1]", p)!!.contains("isn't a JSON object"))
         assertTrue(PreviewData.problem("{\"dp\": [399, 211], \"values\": {\"a\": \"${"x".repeat(PreviewData.MAX_BYTES)}\"}}", p)!!.contains("KB"))
+        assertTrue(PreviewData.problem("{\"dp\": [399, 211], \"values\": {}, \"screens\": [{\"values\": {}}]}", p)!!.contains("screen 2 needs its size"))
         val terminal = Compiler.compile("widget \"t\" {\n meta { owl: 21 }\n Terminal { }\n}")
         assertTrue(PreviewData.problem("{\"dp\": [399, 211], \"values\": {}}", terminal)!!.contains("keeps its preview.png"))
+    }
+
+    @Test fun aScreenOfPreviewDataHoldsOnlyWhatChangedSinceTheTile() {
+        val tile = PreviewData.Shot(200.0, 100.0, false, mapOf("df" to Str("12G"), "view" to Str("list")))
+        val screen = PreviewData.Shot(411.0, 900.0, true, mapOf("df" to Str("12G"), "view" to Str("settings")))
+        val text = PreviewData.write(tile, listOf(screen))!!
+        assertEquals("{\"dp\":[200.0,100.0],\"values\":{\"df\":\"12G\",\"view\":\"list\"},\"screens\":[{\"dp\":[411.0,900.0],\"screen\":true,\"values\":{\"view\":\"settings\"}}]}\n", text)
+        val read = PreviewData.parse(text)
+        assertEquals(tile.recorded, read.shot(0)!!.recorded)
+        assertEquals(screen.recorded, read.shot(1)!!.recorded)
+        assertTrue(read.shot(1)!!.wholeScreen)
+        assertEquals(false, read.tile.wholeScreen)
+        assertEquals(null, read.shot(2))
     }
 
     @Test fun themedPreviewsRoundTripAndFallBack() {

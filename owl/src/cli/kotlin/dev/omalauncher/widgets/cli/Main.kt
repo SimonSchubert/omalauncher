@@ -7,8 +7,8 @@ import dev.omalauncher.widgets.lang.Source
 import dev.omalauncher.widgets.lang.sha256Hex
 import dev.omalauncher.widgets.market.Catalog
 import dev.omalauncher.widgets.market.EntryRef
-import dev.omalauncher.widgets.market.FacePage
 import dev.omalauncher.widgets.market.PreviewData
+import dev.omalauncher.widgets.market.PreviewRef
 import dev.omalauncher.widgets.market.Review
 import java.io.File
 import java.time.Instant
@@ -198,7 +198,7 @@ private fun index(args: List<String>): Int {
                 File(f.parentFile, PreviewData.FILE).takeIf { it.exists() }?.let { data ->
                     val problem = PreviewData.problem(data.readText(), r.program!!)
                     if (problem != null) System.err.println("$path keeps its pictures: $problem")
-                    FacePage(data.relativeTo(repo).invariantSeparatorsPath, sha256Hex(data.readBytes())).takeIf { problem == null }
+                    if (problem == null) PreviewRef(data.relativeTo(repo).invariantSeparatorsPath, sha256Hex(data.readBytes()), PreviewData.parse(data.readText()).screens.size) else null
                 }
             r.entry(preview, themes, iconFile, pages).copy(screens = screens, previewData = previewData).copy(added = added, new = Catalog.isNew(added, today))
         }.toList().let { all ->

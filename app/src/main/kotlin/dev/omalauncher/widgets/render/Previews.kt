@@ -32,6 +32,7 @@ import androidx.savedstate.setViewTreeSavedStateRegistryOwner
 import dev.omalauncher.ui.LauncherDirection
 import dev.omalauncher.ui.KeybarPreview
 import dev.omalauncher.ui.home.StripPreview
+import dev.omalauncher.ui.store.StoreShot
 import dev.omalauncher.ui.home.LocalOffscreen
 import dev.omalauncher.ui.home.OwlAppWindow
 import dev.omalauncher.ui.home.PanelPreview
@@ -85,6 +86,15 @@ internal class Previews(
         out: File,
         ready: suspend () -> Unit,
     ): Boolean = renderScreen(spec, instance, widthPx, heightPx, listOf(Shot(out)), ready)
+
+    suspend fun renderStoreShot(
+        spec: WidgetSpec,
+        instance: dev.omalauncher.widgets.runtime.WidgetInstance,
+        wholeScreen: Boolean,
+        widthPx: Int,
+        heightPx: Int,
+        out: File,
+    ): Boolean = draw(spec, widthPx, heightPx, listOf(Shot(out)), {}) { StoreShot(spec, instance, wholeScreen) }
 
     suspend fun renderScreen(
         spec: WidgetSpec,

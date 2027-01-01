@@ -1,7 +1,6 @@
 package dev.omalauncher.ui.store
 
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
@@ -25,7 +24,6 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import dev.omalauncher.ui.LauncherDirection
 import dev.omalauncher.ui.home.LocalOffscreen
-import dev.omalauncher.ui.home.WidgetTile
 import dev.omalauncher.widgets.StoreDrawings
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
@@ -55,7 +53,7 @@ internal fun StoreDrawer(
                             .focusProperties { canFocus = false }
                             .drawWithContent { layer.record { this@drawWithContent.drawContent() } },
                     ) {
-                        LauncherDirection { WidgetTile(w.spec, w.instance, w.spec.size, false, Modifier.fillMaxSize(), {}, emptyList(), null, {}, {}) }
+                        LauncherDirection { StoreShot(w.spec, w.instance, w.wholeScreen) }
                     }
                 }
             }
@@ -66,7 +64,7 @@ internal fun StoreDrawer(
             val request = snapshotFlow { drawings.waiting.firstOrNull() }.filterNotNull().first()
             if (moving()) snapshotFlow(moving).first { !it }
             if (request !in drawings.waiting || drawings.drawnMeanwhile(request)) continue
-            val loaded = withContext(Dispatchers.Default) { drawings.load(request.entry) }
+            val loaded = withContext(Dispatchers.Default) { drawings.load(request.entry, request.shot) }
             val picture =
                 loaded?.let {
                     now = it

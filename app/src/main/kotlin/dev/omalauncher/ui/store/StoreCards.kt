@@ -104,7 +104,7 @@ internal fun rememberPreview(
 }
 
 @Composable
-private fun tileLook(): String {
+internal fun tileLook(): String {
     val style = LauncherStyle.style
     val settings = listOf(Style.FONT, Style.TILE_OPACITY, Style.TILE_FROST, Style.TILE_BORDER_WIDTH, Style.TILE_BORDER, Style.CORNER_SCALE).map { style[it] }
     return (listOf(Palette.current.named.hashCode(), Palette.isLight, LocalDensity.current.density, LocalLayoutDirection.current) + settings).joinToString("-")

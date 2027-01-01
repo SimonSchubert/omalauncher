@@ -11,7 +11,9 @@ import dev.omalauncher.theme.Palette
 import dev.omalauncher.theme.WallpaperPlace
 import dev.omalauncher.theme.wallpaperState
 import dev.omalauncher.widgets.lang.Json
+import dev.omalauncher.widgets.lang.Obj
 import dev.omalauncher.widgets.lang.OwlKind
+import dev.omalauncher.widgets.market.PreviewData
 import dev.omalauncher.widgets.render.Previews
 import dev.omalauncher.widgets.runtime.WidgetInstance
 import java.io.File
@@ -162,22 +164,7 @@ class WidgetPreviews(
             // A widget's screen { } instead of its tile, from a `screen = true` line on, until `screen = false`.
             var full = false
             for ((n, screen) in screens.ifEmpty { listOf("") }.withIndex()) {
-                for ((state, value) in assignments(screen)) {
-                    if (state == "wait") {
-                        delay((value.toDoubleOrNull() ?: 0.0).coerceIn(0.0, 300.0).times(1000).toLong())
-                        continue
-                    }
-                    if (state == "screen" && spec.kind == OwlKind.Widget) {
-                        full = value == "true" && inst.program.screen != null
-                        if (value == "true" && !full) Log.w("widgets", "preview screen ${n + 1} of $name: it has no screen { }; drawing the tile")
-                        continue
-                    }
-                    inst.setState(state, Json.parseOrText(value))?.let { Log.w("widgets", "preview screen ${n + 1} of $name: $it") }
-                }
-                if (screen.isNotEmpty()) {
-                    delay(SCREEN_SETTLE_MS)
-                    withTimeoutOrNull(30_000) { loaded() }
-                }
+                full = enter(spec, inst, n, screen, full)
                 val ready: suspend () -> Unit = {}
                 for (theme in bundled) {
                     Palette.apply(theme.colors)
@@ -194,6 +181,80 @@ class WidgetPreviews(
             previewing.remove(name)
         }
         withContext(Dispatchers.IO) { File(themed, "$name.done").writeText("${cells.first}x${cells.second} ${w}x$h\n") }
+    }
+
+    private suspend fun enter(
+        spec: WidgetSpec,
+        inst: WidgetInstance,
+        n: Int,
+        screen: String,
+        wasFull: Boolean,
+    ): Boolean {
+        val name = spec.file.name
+        var full = wasFull
+        for ((state, value) in assignments(screen)) {
+            if (state == "wait") {
+                delay((value.toDoubleOrNull() ?: 0.0).coerceIn(0.0, 300.0).times(1000).toLong())
+                continue
+            }
+            if (state == "screen" && spec.kind == OwlKind.Widget) {
+                full = value == "true" && inst.program.screen != null
+                if (value == "true" && !full) Log.w("widgets", "preview screen ${n + 1} of $name: it has no screen { }; drawing the tile")
+                continue
+            }
+            inst.setState(state, Json.parseOrText(value))?.let { Log.w("widgets", "preview screen ${n + 1} of $name: $it") }
+        }
+        if (screen.isNotEmpty()) {
+            delay(SCREEN_SETTLE_MS)
+            withTimeoutOrNull(30_000) { snapshotFlow { inst.loaded() }.first { it } }
+        }
+        return full
+    }
+
+    suspend fun record(
+        name: String,
+        screens: List<String> = emptyList(),
+    ) {
+        val out = File(dir, "record")
+        val spec = engine.specs.firstOrNull { it.file.name == name }
+        val program = spec?.program
+        val inst = spec?.let(engine::instance)
+        if (spec == null || program == null || inst == null || !PreviewData.drawable(program) || engine.waitsForLinux(spec) || !engine.missing[name].isNullOrEmpty()) {
+            withContext(Dispatchers.IO) {
+                out.mkdirs()
+                File(out, "$name.done").writeText("0 ${engine.missing[name].orEmpty().joinToString(" ")}\n")
+            }
+            return
+        }
+        val cells = tileCells(spec)
+        val dm = context.resources.displayMetrics
+        val tile = engine.layout.tilePx(cells, dm)
+        val shots = ArrayList<PreviewData.Shot>()
+        previewing += name
+        try {
+            withTimeoutOrNull(30_000) { snapshotFlow { inst.loaded() }.first { it } }
+            var full = false
+            for ((n, screen) in screens.ifEmpty { listOf("") }.withIndex()) {
+                full = enter(spec, inst, n, screen, full)
+                val (w, h) = if (full) dm.widthPixels to dm.heightPixels else tile
+                val file = "$name${if (n > 0) ".${n + 1}" else ""}"
+                val text = Json.write(Obj(inst.recordable())) ?: break
+                val recorded = (runCatching { Json.parse(text) }.getOrNull() as? Obj)?.fields ?: break
+                previews.renderStoreShot(spec, inst, full, w, h, File(out, "$file.png"))
+                val shot = PreviewData.Shot((w / dm.density).toDouble(), (h / dm.density).toDouble(), full, recorded)
+                val frozen = WidgetInstance(program, RecordedServices, {}, recorded = recorded)
+                if (!full) frozen.setTile(program.size?.first, program.size?.second, shot.widthDp, shot.heightDp)
+                previews.renderStoreShot(spec, frozen, full, w, h, File(out, "$file.frozen.png"))
+                shots += shot
+            }
+        } finally {
+            previewing.remove(name)
+        }
+        withContext(Dispatchers.IO) {
+            out.mkdirs()
+            if (shots.size == screens.size.coerceAtLeast(1)) PreviewData.write(shots[0], shots.drop(1))?.let { File(out, "$name.json").writeText(it) }
+            File(out, "$name.done").writeText("${shots.size}\n")
+        }
     }
 
     private fun assignments(screen: String) = SCREEN_STATE.findAll(screen).map { it.groupValues[1] to it.groupValues[2].trim() }.toList()
