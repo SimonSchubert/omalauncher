@@ -39,6 +39,7 @@ import dev.omalauncher.widgets.lang.Program
 import dev.omalauncher.widgets.lang.Source
 import dev.omalauncher.widgets.lang.textsLanguage
 import dev.omalauncher.widgets.market.Shared
+import dev.omalauncher.widgets.runtime.Services
 import dev.omalauncher.widgets.runtime.WidgetInstance
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
@@ -136,6 +137,12 @@ class WidgetEngine(
     val wallpaperMarket = Market(this, OwlKind.Wallpaper)
 
     val markets get() = listOf(market, faceMarket, appMarket, panelMarket, wallpaperMarket)
+
+    private fun samplePhone(name: String): Services? {
+        if (!BuildConfig.DEBUG) return null
+        val sample = (runCatching { Json.parse(File(checks.dir, "$name.phone").readText()) }.getOrNull() as? Obj)?.fields ?: return null
+        return SamplePhone(services, sample)
+    }
 
     fun market(kind: OwlKind) = markets.firstOrNull { it.kind == kind } ?: market
 
@@ -767,7 +774,7 @@ class WidgetEngine(
             val inst =
                 WidgetInstance(
                     program,
-                    services,
+                    samplePhone(name) ?: services,
                     { message -> checks.error(spec.file, message, append = true) },
                     stateFiles.saved(name),
                     stateFiles.sealed(name),

@@ -17,7 +17,12 @@ import dev.omalauncher.widgets.market.PreviewData
 import dev.omalauncher.widgets.render.Previews
 import dev.omalauncher.widgets.runtime.WidgetInstance
 import java.io.File
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.job
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
@@ -244,7 +249,12 @@ class WidgetPreviews(
                 val shot = PreviewData.Shot((w / dm.density).toDouble(), (h / dm.density).toDouble(), full, recorded)
                 val frozen = WidgetInstance(program, RecordedServices, {}, recorded = recorded)
                 if (!full) frozen.setTile(program.size?.first, program.size?.second, shot.widthDp, shot.heightDp)
-                previews.renderStoreShot(spec, frozen, full, w, h, File(out, "$file.frozen.png"))
+                coroutineScope {
+                    val ownPictures = CoroutineScope(coroutineContext + Job(coroutineContext.job))
+                    frozen.start(ownPictures) { true }
+                    previews.renderStoreShot(spec, frozen, full, w, h, File(out, "$file.frozen.png"))
+                    ownPictures.cancel()
+                }
                 shots += shot
             }
         } finally {
