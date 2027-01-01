@@ -113,9 +113,10 @@ internal object GpuDrivers {
 
     /**
      * Patched Mesa 26.2.8 (scripts/mesa/0001-egl-wayland-keep-zink-on-shm.patch and 0002-zink-acquire-swapchain-resolve-before-use.patch).
-     * The tar is staged into the guest from the APK before [installScript] runs.
+     * [mesaZinkScript] downloads the tar from the launcher's own GitHub release, unless the guest has it.
      * Not on the default linker path, so software mode keeps Arch's Mesa.
      */
+    const val MESA_ZINK_URL = "https://github.com/SimonSchubert/omalauncher/releases/download/mesa-zink-26.2.8/mesa-zink.tar.xz"
     const val MESA_ZINK_BUNDLE = "/usr/local/share/omalauncher/mesa-zink.tar.xz"
     const val MESA_ZINK_LIB = "/usr/local/omalauncher-mesa/lib/libEGL_mesa.so"
     const val MESA_EGL_JSON = "/usr/local/share/glvnd/egl_vendor.d/50_mesa.json"
@@ -188,8 +189,10 @@ internal object GpuDrivers {
             "tar -tJf $bundle > $list && " +
                 "! grep -Ev '^usr/local/omalauncher-mesa/' $list && " +
                 "! grep -E '(^/|\\.\\.)' $list"
+        val download =
+            "mkdir -p ${shellQuote(MESA_ZINK_BUNDLE.substringBeforeLast('/'))} && curl -fL --retry 3 -o $bundle $MESA_ZINK_URL && $tarOk"
         val unpack =
-            "$tarOk && $members && rm -rf $prefix && tar -xJf $bundle -C / && $libOk && rm -f $list && " +
+            "{ $tarOk 2>/dev/null || { $download; }; } && $members && rm -rf $prefix && tar -xJf $bundle -C / && $libOk && rm -f $list && " +
                 "echo '$MESA_ZINK_TAR_SHA256' > $stamp"
         return "{ grep -qx '$MESA_ZINK_TAR_SHA256' $stamp 2>/dev/null || { $unpack; }; } && rm -f $list && " +
             "mkdir -p ${shellQuote(MESA_EGL_JSON.substringBeforeLast('/'))} && " +

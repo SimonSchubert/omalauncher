@@ -7,7 +7,7 @@
 #   scripts/mesa/build-aarch64.sh
 #   MESA_SRC=/path/to/mesa scripts/mesa/build-aarch64.sh
 #
-# Writes $CACHE/mesa-zink.tar.xz and prints its sha256. The guest install
+# Writes $CACHE/mesa-zink.tar.xz, for a mesa-zink-<version> release, and prints its sha256. The guest install
 # pins that sha256. A fresh run that does not match has to be reviewed
 # before the pin moves.
 set -euo pipefail

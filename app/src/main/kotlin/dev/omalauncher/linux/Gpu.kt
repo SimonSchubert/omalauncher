@@ -12,7 +12,6 @@ import dev.omalauncher.storage.LauncherData
 import dev.omalauncher.R
 import kotlinx.coroutines.sync.Mutex
 import java.io.File
-import java.io.FileNotFoundException
 
 /**
  * Each driver is a prerelease and talks to a kernel interface that Android updates can change, so it is only used
@@ -72,7 +71,6 @@ class Gpu(
             run(R.string.linux_job_checking, GpuDrivers.probeScript(driver))
         } else {
             Log.i(TAG, "the patched Mesa changed, installing it and checking again")
-            stageMesaBundle()
             run(R.string.linux_job_installing, GpuDrivers.mesaZinkScript() + " && " + GpuDrivers.probeScript(driver))
         }
         if (ok) {
@@ -88,7 +86,6 @@ class Gpu(
         if (state is JobState.Working) return
         prefs.edit { putBoolean(WANTED, true) }
         wanted = true
-        stageMesaBundle()
         retireLegacyManifest(driver)
         val script = GpuDrivers.installScript(driver) + " && " + GpuDrivers.probeScript(driver)
         if (run(R.string.linux_job_installing, script, pacman.lock)) {
@@ -123,17 +120,6 @@ class Gpu(
     }
 
     private fun retireLegacyManifest(driver: GpuDriver) = GpuDrivers.retireLegacyManifest(driver, proot.hostFile(GpuDrivers.LEGACY_MALI_ICD))
-
-    private fun stageMesaBundle() {
-        val dest = proot.hostFile(GpuDrivers.MESA_ZINK_BUNDLE)
-        val input = try {
-            context.assets.open("mesa-zink/mesa-zink.tar.xz")
-        } catch (_: FileNotFoundException) {
-            return
-        }
-        dest.parentFile?.mkdirs()
-        input.use { src -> dest.outputStream().use { src.copyTo(it) } }
-    }
 
     private suspend fun run(
         @StringRes action: Int,

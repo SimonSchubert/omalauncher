@@ -177,6 +177,15 @@ class GpuTest {
         assertEquals("Adreno", driver.label)
     }
 
+    @Test fun mesaIsDownloadedOnlyWhenTheGuestLacksItAndCheckedBeforeItIsUnpacked() {
+        val script = GpuDrivers.mesaZinkScript()
+        val check = "echo '${GpuDrivers.MESA_ZINK_TAR_SHA256}  ${GpuDrivers.MESA_ZINK_BUNDLE}' | sha256sum -c -"
+        val download = "curl -fL --retry 3 -o '${GpuDrivers.MESA_ZINK_BUNDLE}' ${GpuDrivers.MESA_ZINK_URL} && $check"
+        assertTrue(script, "{ $check 2>/dev/null || {" in script)
+        assertTrue(script, download in script)
+        assertTrue(script, script.indexOf(download) < script.indexOf("tar -xJf"))
+    }
+
     private fun trapCoversCurl(script: String): Boolean {
         val trap = script.indexOf("trap 'rm -rf /tmp/omalauncher-gpu.so /tmp/omalauncher-gpu.pkg.tar.xz /tmp/omalauncher-gpu-extract' EXIT")
         val curl = script.indexOf("curl -fL")
