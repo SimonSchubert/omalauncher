@@ -175,6 +175,15 @@ a device with a release build before changing one.
   pictures none. One widget is drawn at a time, off screen, and only while the
   grid rests. Anything that fails, a Terminal or Browser widget, and every
   entry without `previewData` shows the store's own picture as before.
+  `preview.json` can hold the widget's other screens too (`"screens"`, each
+  with only the values that changed since the tile), which the detail page
+  draws the same way. A debug build records the file: writing
+  `.check/<file>.record` with the lines of `screens.txt` makes
+  `WidgetPreviews.record()` draw every screen live and again from the recorded
+  values into `.preview/record/`, next to `<file>.json`, so the two can be
+  compared before the file goes to the store. `.check/<file>.phone` gives that
+  widget made-up phone data (`SamplePhone`: location, notifications, apps and
+  so on) instead of the phone's own, because the recording is published.
 - **The store's grid** (`StoreFilter`, `ui/store/StoreList.kt`) prefetches
   with `LazyGridPrefetchStrategy()`, not Compose's default cache window. The
   cache window composes the cards around the visible ones again inside the
