@@ -8,7 +8,7 @@ c91423bb6d2e9b964edae52add08f3da	fixed-in	53	#428 volume off the main thread
 9847d054ab140919a1591037ad646a26	fixed-in	58	#548 empty display shape on a Galaxy S22 Ultra
 a3db0ca53167690a5c5923ca0f05e38f	fixed-in	57	ANR in Path.op in screenRing (ScreenShape.kt:156); 6a6dd824 builds the outline from its bends and keeps it. Not confirmed on the device
 1019cf6f3f092a181c5e6ae20f73696c	not-app	58	abort in libhwui SkiaOpenGLPipeline::getFrame, Redmi 8 API 29, no app frame
-9f2dcee378bace3327d7f2f61b0ef78a	not-app	56	ANR in IWindowSession.relayout binder call, realme 11x, no app frame
+9f2dcee378bace3327d7f2f61b0ef78a	not-app	58	ANR in IWindowSession.relayout binder call, realme 11x and three Redmi phones on API 36, no app frame
 bc6d88313cbe52882affbaf21631c6df	not-app	56	ANR in libminikin line breaking, one report, not looked into further
 0ba258ba1ad8f8371f62389c1d6ffe9a	watching	60	SIGSEGV in vulkan.samsung.so as the system's renderer compiles a pipeline, Samsung Xclipse GPUs on API 37 only, 10 users; most likely a widget's Shader. Up to 12 crashes a day on one phone model before ShaderGuard (5767943d, first in 57), one since: the first crash that turns the shader off. Look again if one phone model reports several a day
 df0e1dd19a31e299cb4668528c7c200b	not-app	60	input ANR (no focused window), nativePollOnce without a cause
@@ -17,7 +17,7 @@ a6de15e9a91794d45b55e1a9282d0460	not-app	60	input ANR, nativePollOnce without a 
 d6f045ccd040889d1a975d071fe8a68a	not-app	60	ANR, root cause unknown, nativePollOnce
 5de039f748e8339f8f743a9120482980	unreviewed	43	CRASH java.lang.IllegalStateException / Unknown Source - p12.n, not reviewed
 7eed1be192b4c2a320968e14c6d5116e	watching	57	ClassNotFoundException instantiating an activity, Honor devices only, no class name in the report, 3 users
-c002f2cb2cedf2c772ad5e23d562bc0b	not-app	58	input ANR (no focused window), nativePollOnce without a cause, API 36 only
+c002f2cb2cedf2c772ad5e23d562bc0b	not-app	60	input ANR (no focused window), nativePollOnce without a cause, API 36 only
 01a59150b54ce65aa5014dba7cab1371	unreviewed	43	CRASH java.lang.IllegalStateException / dev.omalauncher.voice.ParakeetModel.on, not reviewed
 111c48c0fbd6312e31f26ff625c2eec1	fixed-in	54	#444 popup back gesture, same "not added to any dispatcher" crash, no reports after 53
 cffa7ef3e0bac23aa16c1b8711d2a0d1	unreviewed	43	CRASH java.lang.IllegalStateException / Unknown Source - p12.n, not reviewed
@@ -41,7 +41,7 @@ d65767e46c7f9a1f1e748cc3f4535465	unreviewed	42	ANR Input dispatching timed out /
 e767e3ffb3b9fd57efb7af5734d4193c	fixed-in	54	#444 popup back gesture, same "not added to any dispatcher" crash, no reports after 53
 0146a25e9675d7680d6753cfc733db3c	watching	57	OutOfMemoryError, the trace only shows where the allocation failed; Samsung Galaxy A52 on API 34; this model also ran out of memory building a 3D mesh (704f7ccc), so probably the mesh cache that kept replaced meshes alive, fixed in 60
 05919a387c20cec729e7be735a2fd758	unreviewed	40	ANR ANR triggered by slow operations in main thread / androidx.lifecycle.LifecycleDispatcher.<clinit>, not reviewed
-07a6ddf191067105f455ab1c8b8f7b2f	watching	56	ANR executing LinuxService, main thread idle in nativePollOnce by then, 2 reports
+07a6ddf191067105f455ab1c8b8f7b2f	watching	60	ANR executing LinuxService, main thread idle in nativePollOnce by then, 2 reports: Pixel 6 Pro on 56, Infinix X6831 on 60
 09d3dd5041cbb6722e6760835ad49fac	unreviewed	54	ANR Input dispatching timed out / Unknown Source - o6.m0, not reviewed
 0eb640ec857b91efe685026933977ed9	unreviewed	52	CRASH SIGSEGV / [libutils.so] android::RefBase::incStrong(void const*) const, not reviewed
 0f3be815f2f44b6cf249ee18cd8009cd	unreviewed	39	ANR Input dispatching timed out / [libc.so] __memcpy, not reviewed
@@ -174,7 +174,7 @@ d4e8db6d53168f329a59fdb0770eab2e	watching	58	IllegalArgumentException in Compose
 29ebb8ac49207a72830a951a36ddbd02	watching	58	OutOfMemoryError, the trace only shows where the allocation failed; Samsung Galaxy A52 on API 34; this model also ran out of memory building a 3D mesh (704f7ccc), so probably the mesh cache that kept replaced meshes alive, fixed in 60
 70c46542514de4caf955fd4e7d07beb5	watching	58	OutOfMemoryError, the trace only shows where the allocation failed; Samsung Galaxy A52 on API 34; this model also ran out of memory building a 3D mesh (704f7ccc), so probably the mesh cache that kept replaced meshes alive, fixed in 60
 9742ab3524af8e19b2faa850131c67b8	watching	58	OutOfMemoryError, the trace only shows where the allocation failed; Samsung Galaxy A52 on API 34; this model also ran out of memory building a 3D mesh (704f7ccc), so probably the mesh cache that kept replaced meshes alive, fixed in 60
-d52c843f63fede96d1a0244cff9e7e18	watching	58	OutOfMemoryError, the trace only shows where the allocation failed; Samsung Galaxy A52 on API 34; this model also ran out of memory building a 3D mesh (704f7ccc), so probably the mesh cache that kept replaced meshes alive, fixed in 60
+d52c843f63fede96d1a0244cff9e7e18	watching	60	OutOfMemoryError, the trace only shows where the allocation failed; Samsung Galaxy A52 on 58, Tecno Pova 6 on 60, which already has the mesh cache fix; widgets all compiling at once, fixed in 62, is a possible cause, not confirmed
 96ae218e9fa288a627ee8df33f8bc050	watching	58	ANR on a Samsung Galaxy A52, API 34: main thread gone, threads waiting for the garbage collector; that model runs out of memory, see 29ebb8ac
 d85c6547956eef405e24f022525d4f56	not-app	58	ANR in the PowerVR shader compiler, main waits for the render thread, one Cloud_Mobile phone
 f40dd6f865bec29f1fbaee9843c1a59d	not-app	58	ANR in the PowerVR shader compiler, main waits for the render thread, Cloud_Mobile phone
@@ -260,3 +260,14 @@ df372d2f66066251ff7a80dd2550c694	watching	58	ANR evaluating a widget expression 
 bd6dc29614a9e9ffde605cdc370ad2b1	watching	58	ANR while evaluating a widget, Redmi Note 13 Pro; the 2 s limit (#532, first in 62) may cover it
 c7eabceeb41edb463a4a36dfcf2e1065	not-app	60	NullPointerException in ConfigurationController before any app code runs, Galaxy M16
 fe626ca1f4143a67b1d675e10de13a0b	watching	58	OutOfMemoryError reported at Compass.value, Galaxy A52; the allocation there is tiny, so what filled the heap is unknown
+39809415f1c527721e12cbd87e6bae33	not-app	58	input ANR, main thread idle in nativePollOnce, Honor 400 Lite; most likely the same phone as 76de858f, in the same hour
+3bd416634769f2960417756f4dd3316b	not-app	53	input ANR, main thread running in the activity's onUserLeaveHint, no slow call, Redmi 14C
+3e180a168e92e3972225aaec888708e0	not-app	60	ANR in the system's SurfaceControl.Transaction.apply for the keyboard's insets, no app frame, Xiaomi 12T
+64599adb533e0c3f501e1dd5a1be0d79	not-app	60	ANR in HardwareRenderer.syncAndDrawFrame with the render thread idle by then, no app frame, Pixel 10 Pro on API 37
+76de858f945436adf5a97ea383494af7	watching	58	input ANR, main thread running as a widget source pauses; the code waits there and doesn't loop, Honor 400 Lite
+786f3e4cc531376e58af412d9efe022a	not-app	60	input ANR, main thread loading a Compose class on a touch while the system left the app's binder calls on other threads unanswered, POCO C85; requestHomeRole is only a merged frame
+78f3f9fe3d9b000ae85173c51d01097e	not-app	58	input ANR, main thread running in the system's Activity.performPause, no app frame, POCO M6 Pro
+8eeade5a16af6f3726dc760c8742f539	not-app	60	SCREEN_ON broadcast ANR, main thread waiting for the system to answer startActivity for a Linux window, Galaxy Tab A8
+9e71de91fa30baf97e1db0597a53e6f7	watching	60	ANR, main thread busy or slow at the moment of the report: drawing a text field, realme GT Neo 3T
+d496a02ea4d6365651fd1f068727cbf3	watching	58	OutOfMemoryError, the trace only shows where the allocation failed; Samsung Galaxy A52 on API 34; this model also ran out of memory building a 3D mesh (704f7ccc), so probably the mesh cache that kept replaced meshes alive, fixed in 60
+fcf9a69f6cc92a799d59d4c296cbe3d0	not-app	60	Mali driver hang submitting a frame (libGLES_mali enqueue_base_fence_signal), Pixel 6 on API 37
