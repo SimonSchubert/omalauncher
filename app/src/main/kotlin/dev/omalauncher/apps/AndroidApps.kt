@@ -7,6 +7,7 @@ import android.content.IntentFilter
 import android.content.pm.ApplicationInfo
 import android.content.pm.LauncherApps
 import android.content.pm.LauncherApps.ShortcutQuery
+import android.content.pm.PackageManager
 import android.content.pm.ShortcutInfo
 import android.graphics.Bitmap
 import android.graphics.Canvas
@@ -574,7 +575,7 @@ class AndroidAppCatalog(
                 for ((info, app) in infos.sortedBy { it.second.key !in first }) {
                     val look = DrawnIcons.Look(wanted, day.takeIf { app.component.packageName in calendars })
                     if (app.key !in icons || drawnIcons.outdated(app.key, look)) {
-                        loadIcon(app.key, app.profile, app.clone, now = app.key in first, drawn = { drawnIcons.drew(app.key, look) }) { iconPack?.drawable(app.component, dpi) ?: info.getIcon(0) }
+                        loadIcon(app.key, app.profile, app.clone, now = app.key in first, drawn = { drawnIcons.drew(app.key, look) }) { iconPack?.drawable(app.component, dpi) ?: look.day?.let { dayIcon(app.component, it, dpi) } ?: info.getIcon(0) }
                     }
                 }
                 // Apps change a shortcut's icon without an update.
@@ -590,6 +591,26 @@ class AndroidAppCatalog(
             .onFailure { Log.w(TAG, "cannot list calendar apps", it) }
             .getOrDefault(emptyList())
             .mapTo(HashSet()) { it.activityInfo.packageName }
+
+    @WorkerThread
+    private fun dayIcon(
+        component: ComponentName,
+        day: LocalDate,
+        dpi: Int,
+    ): Drawable? =
+        runCatching {
+            val pm = context.packageManager
+            val listed = pm.getActivityInfo(component, PackageManager.GET_META_DATA).metaData?.getInt(launcher3DayIconsKey(component.packageName)) ?: 0
+            if (listed == 0) return null
+            val resources = pm.getResourcesForApplication(component.packageName)
+            val icons = resources.obtainTypedArray(listed)
+            try {
+                dayIconIndex(icons.length(), day)?.let { icons.getResourceId(it, 0) }?.takeIf { it != 0 }?.let { resources.getDrawableForDensity(it, dpi, null) }
+            } finally {
+                icons.recycle()
+            }
+        }.onFailure { Log.w(TAG, "cannot load today's icon of $component", it) }
+            .getOrNull()
 
     private fun reloadShortcuts(
         packageName: String,

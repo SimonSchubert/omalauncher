@@ -1,6 +1,8 @@
 package dev.omalauncher.apps
 
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.LocalDate
@@ -38,5 +40,13 @@ class DrawnIconsTest {
         drawn.keepOnly(setOf("mail"))
         assertTrue(drawn.outdated("calendar", calendar))
         assertFalse(drawn.outdated("mail", mail))
+    }
+
+    @Test
+    fun `each day of the month has its own icon`() {
+        assertEquals("com.google.android.calendar.dynamic_icons", launcher3DayIconsKey("com.google.android.calendar"))
+        assertEquals(0, dayIconIndex(31, LocalDate.of(2027, 1, 1)))
+        assertEquals(30, dayIconIndex(31, LocalDate.of(2027, 1, 31)))
+        assertNull(dayIconIndex(28, LocalDate.of(2027, 1, 31)))
     }
 }

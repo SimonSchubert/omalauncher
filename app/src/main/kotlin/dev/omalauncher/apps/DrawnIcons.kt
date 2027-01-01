@@ -25,3 +25,10 @@ internal class DrawnIcons {
 
     fun clear() = looks.clear()
 }
+
+internal fun launcher3DayIconsKey(packageName: String) = "$packageName.dynamic_icons"
+
+internal fun dayIconIndex(
+    icons: Int,
+    day: LocalDate,
+): Int? = (day.dayOfMonth - 1).takeIf { it < icons }
