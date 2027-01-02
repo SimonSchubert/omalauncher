@@ -34,6 +34,9 @@ app "sky raid" {
   state px = 200
   state py = 600
   state bank = 0
+  // where the finger steers the jet to; the jet flies there, no faster than FLY
+  state tx = 200
+  state ty = 600
   state shots = []
   state eshots = []
   state foes = []
@@ -56,6 +59,9 @@ app "sky raid" {
   let H = screenHeight ?? 800
   let TOP = max(screenTop ?? 0, 10)
   let BOT = screenInset ?? 0
+  // the jet's top speed in dp a second, and how high up the screen it may go
+  let FLY = 560
+  let LOW = max(TOP + 40, H * 0.42)
   // one art pixel, in dp
   let P = W / 140
   let SPD = 38
@@ -147,6 +153,15 @@ app "sky raid" {
       gt = gt + dt
       scroll = scroll + SPD * dt
       bank = bank * pow(0.01, dt)
+      if mode == "play" || mode == "clear" {
+        let ddx = tx - px
+        let ddy = ty - py
+        let d = sqrt(ddx * ddx + ddy * ddy)
+        let k = d > FLY * dt ? FLY * dt / d : 1
+        px = px + ddx * k
+        py = py + ddy * k
+        bank = clamp(bank + ddx * k * 0.04, -1, 1)
+      }
       booms = booms.map(b => merge(b, {t: b.t + dt, y: b.y + b.vy * dt})).filter(b => b.t < 0.62)
       scorch = scorch.map(s => merge(s, {y: s.y + SPD * dt})).filter(s => s.y < H + 60)
       pops = pops.map(q => merge(q, {t: q.t + dt})).filter(q => q.t < 1)
@@ -545,9 +560,8 @@ app "sky raid" {
 
       onDrag: {
         if mode == "play" || mode == "clear" {
-          px = clamp(px + dx * 1.3, 18, W - 18)
-          py = clamp(py + dy * 1.3, TOP + 40, H - BOT - 30)
-          bank = clamp(bank + dx * 0.04, -1, 1)
+          tx = clamp(tx + dx, 18, W - 18)
+          ty = clamp(ty + dy, LOW, H - BOT - 30)
         }
       }
       onTap: {
@@ -572,6 +586,8 @@ app "sky raid" {
           scroll = 0
           px = W / 2
           py = H * 0.78
+          tx = px
+          ty = py
           bank = 0
           shots = []
           eshots = []
