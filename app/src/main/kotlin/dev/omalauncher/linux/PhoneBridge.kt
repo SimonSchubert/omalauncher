@@ -2,6 +2,7 @@ package dev.omalauncher.linux
 
 import android.content.Context
 import android.os.FileObserver
+import android.os.SystemClock
 import android.util.Log
 import androidx.annotation.AnyThread
 import dev.omalauncher.BuildConfig
@@ -14,11 +15,33 @@ import dev.omalauncher.widgets.lang.Num
 import dev.omalauncher.widgets.lang.Obj
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 
 private const val TAG = "phone"
+
+internal const val MAX_LAST_CALL_KEYS = 64
+
+internal fun allowedCall(
+    calls: MutableMap<String, Long>,
+    key: String,
+    minMs: Long,
+    now: Long,
+): Boolean {
+    val last = calls[key]
+    if (last != null && now - last < minMs) return false
+    calls[key] = now
+    return true
+}
+
+internal fun cappedCallMap(): LinkedHashMap<String, Long> =
+    object : LinkedHashMap<String, Long>(16, 0.75f, true) {
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, Long>) = size > MAX_LAST_CALL_KEYS
+    }
 
 /**
  * Only what the launcher was already allowed: nothing here asks for a permission; a widget's tap does that. A
@@ -36,6 +59,18 @@ class PhoneBridge(
 ) {
     private val inbox = File(proot.runtimeDir, "phone")
     private var observer: FileObserver? = null
+
+    private val lastCall = cappedCallMap()
+
+    private val _recentActivity = MutableStateFlow<List<Entry>>(emptyList())
+
+    val recentActivity = _recentActivity.asStateFlow()
+
+    data class Entry(
+        val time: Long,
+        val command: String,
+        val result: String,
+    )
 
     fun managed(): List<Managed> {
         val bin = File(proot.rootfs, "usr/local/bin")
@@ -74,15 +109,56 @@ class PhoneBridge(
             try {
                 when (val word = args[0]) {
                     VERSION -> version()
-                    else -> commands[word]?.invoke(args.drop(1)) ?: PhoneAnswer.Usage("unknown command '$word'")
+                    else -> {
+                        val limit = rateLimit(word, args)
+                        if (limit != null && !allow(limit.first, limit.second)) {
+                            rateLimited(word)
+                        } else {
+                            commands[word]?.invoke(args.drop(1)) ?: PhoneAnswer.Usage("unknown command '$word'")
+                        }
+                    }
                 }
             } catch (e: Exception) {
                 Log.w(TAG, "phone ${args[0]} failed", e)
                 PhoneAnswer.Error("${args[0]} failed: ${e.message}")
             }
+        record(args[0], reply)
         withContext(Dispatchers.IO) {
             if (File(inbox, "$id.ack").exists()) runCatching { writeAtomically(File(inbox, "$id.done"), (reply.text + "\n").toByteArray()) }
         }
+    }
+
+    private fun rateLimit(
+        word: String,
+        args: List<String>,
+    ): Pair<String, Long>? =
+        when (word) {
+            "location" -> word to LOCATION_RATE_MS
+            "calendar" -> word to CALENDAR_RATE_MS
+            "link" -> "link:${args.getOrNull(2).orEmpty()}" to LINK_RATE_MS
+            else -> null
+        }
+
+    private fun allow(
+        key: String,
+        minMs: Long,
+        now: Long = SystemClock.elapsedRealtime(),
+    ): Boolean = allowedCall(lastCall, key, minMs, now)
+
+    private fun rateLimited(command: String) = PhoneAnswer.Denied("too many '$command' requests; wait a moment and ask again")
+
+    private fun record(
+        command: String,
+        reply: PhoneAnswer,
+    ) {
+        val result =
+            when (reply) {
+                is PhoneAnswer.Ok, is PhoneAnswer.OkJson -> "ok"
+                is PhoneAnswer.Denied -> "denied"
+                is PhoneAnswer.Error -> "error"
+                is PhoneAnswer.Usage -> "usage"
+            }
+        _recentActivity.update { (it + Entry(System.currentTimeMillis(), command, result)).takeLast(MAX_ACTIVITY) }
     }
 
     private fun version() =
@@ -93,5 +169,9 @@ class PhoneBridge(
     private companion object {
         const val SCRIPT = "omalauncher.sh"
         const val VERSION = "version"
+        const val LOCATION_RATE_MS = 2_000L
+        const val CALENDAR_RATE_MS = 2_000L
+        const val LINK_RATE_MS = 500L
+        const val MAX_ACTIVITY = 50
     }
 }
