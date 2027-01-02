@@ -57,4 +57,10 @@
     <string name="home_news_seconds">s</string>
     <string name="home_create_wallpaper">pozadina</string>
     <string name="home_removed">uklonjeno: %1$s</string>
+    <string name="home_add_android_widget">dodaj Android widget</string>
+    <string name="home_configure">konfiguriraj</string>
+    <string name="home_widget_unavailable">ovaj widget nije dostupan</string>
+    <string name="home_widget_doesnt_fit">widget ne stane u ovu mrežu</string>
+    <string name="home_widget_sizing">prilagodba veličine widgeta…</string>
+    <string name="home_widgets">widgeti</string>
 </resources>

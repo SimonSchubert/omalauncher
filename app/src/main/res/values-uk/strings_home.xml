@@ -69,4 +69,10 @@
     <string name="home_news_seconds">с</string>
     <string name="home_create_wallpaper">шпалери</string>
     <string name="home_removed">прибрано: %1$s</string>
+    <string name="home_add_android_widget">додати віджет Android</string>
+    <string name="home_configure">налаштувати</string>
+    <string name="home_widget_unavailable">цей віджет недоступний</string>
+    <string name="home_widget_doesnt_fit">Віджет не вміщується в цю сітку</string>
+    <string name="home_widget_sizing">Налаштовуємо розмір віджета…</string>
+    <string name="home_widgets">віджети</string>
 </resources>

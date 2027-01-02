@@ -54,7 +54,7 @@ higher than the file needs only shuts out older launchers: a store widget at the
 - **33**: `android.acceleration`, `android.environment`, `android.compass`, `android.steps` and `steps("request")`, and `spin` in `android.motion`
 - **34**: `pixelIcons`, whether the launcher draws its icons in pixels, and `Image { src: "pixel:gear" }`, its pixel icons
 - **35**: a panel's `bar`, how the prompt bar under it looks
-- **36**: `launcher("notifications")` and `launcher("quick-settings")`, which open Android's own and older launchers ignore
+- **36**: `launcher("notifications")` and `launcher("quick-settings")`, which open Android's own and older launchers ignore; `appAction("widgets", key)`, which opens Android's widget picker for an app that has widgets
 - **37**: two numbers in a row in a path, `grid.0.1`, which older launchers read as one name; write `grid[0][1]` to reach them too.
   `parseTime` takes a month or a year without a day, `parseTime("10/2027", "MM/yyyy")`, where launchers before it give `null`; a
   file that needs it should say `owl: 37` itself

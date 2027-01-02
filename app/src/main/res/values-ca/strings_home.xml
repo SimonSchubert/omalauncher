@@ -57,4 +57,10 @@
     <string name="home_news_seconds">s</string>
     <string name="home_create_wallpaper">fons de pantalla</string>
     <string name="home_removed">s\'ha tret: %1$s</string>
+    <string name="home_add_android_widget">afegeix un giny d’Android</string>
+    <string name="home_configure">configura</string>
+    <string name="home_widget_unavailable">aquest giny no està disponible</string>
+    <string name="home_widget_doesnt_fit">el giny no cap en aquesta graella</string>
+    <string name="home_widget_sizing">s’està ajustant la mida del giny…</string>
+    <string name="home_widgets">ginys</string>
 </resources>

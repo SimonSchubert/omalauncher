@@ -59,4 +59,10 @@
     <string name="home_news_seconds">sek</string>
     <string name="home_create_wallpaper">ozadje</string>
     <string name="home_removed">odstranjeno: %1$s</string>
+    <string name="home_add_android_widget">dodaj pripomoček za Android</string>
+    <string name="home_configure">nastavi</string>
+    <string name="home_widget_unavailable">ta pripomoček ni na voljo</string>
+    <string name="home_widget_doesnt_fit">pripomoček se ne prilega mreži</string>
+    <string name="home_widget_sizing">prilagajanje velikosti pripomočka…</string>
+    <string name="home_widgets">pripomočki</string>
 </resources>

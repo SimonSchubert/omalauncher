@@ -55,4 +55,10 @@
     <string name="home_news_seconds">δευτ.</string>
     <string name="home_create_wallpaper">ταπετσαρία</string>
     <string name="home_removed">καταργήθηκε: %1$s</string>
+    <string name="home_add_android_widget">προσθήκη widget Android</string>
+    <string name="home_configure">ρύθμιση</string>
+    <string name="home_widget_unavailable">αυτό το widget δεν είναι διαθέσιμο</string>
+    <string name="home_widget_doesnt_fit">το widget δεν χωράει στο πλέγμα</string>
+    <string name="home_widget_sizing">προσαρμογή μεγέθους widget…</string>
+    <string name="home_widgets">widget</string>
 </resources>

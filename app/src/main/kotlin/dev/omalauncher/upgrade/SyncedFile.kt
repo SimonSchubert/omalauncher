@@ -133,7 +133,7 @@ class SyncedFile(
                             writeAtomically(file, text.toByteArray())
                         }.onSuccess {
                             onDisk = text.trimEnd()
-                            onWritten(text)
+                            withContext(Dispatchers.Main) { onWritten(text) }
                         }.onFailure { Log.w(tag, "can't save $what", it) }
                     }
                 }

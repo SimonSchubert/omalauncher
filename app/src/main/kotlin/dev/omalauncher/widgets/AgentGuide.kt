@@ -98,9 +98,13 @@ internal object AgentGuide {
         holds more widgets to learn from or move up to use. Scripts and hooks can set a running widget's state or
         refresh it with `owl-send <file> set <state> <value>` and `owl-send <file> refresh`.
 
+        To add a real Android app widget as its own home-screen tile, long-press empty home space,
+        choose “Add Android widget”, then select and configure the provider. The widget appears as a
+        standalone resizable tile; Android widgets cannot be embedded inside an OWL file. Remove its
+        tile through the launcher's normal home-tile removal action.
+
         The launcher's store has reviewed widgets, faces, apps, panels and wallpapers by others, which only the user
         installs, on the phone. docs/sharing.md says how to publish one there or share a file as a link.
-
         ## The launcher's look and home
 
         The launcher's look (theme, the wallpapers of home and the lock screen, an image or an animated one each, tile

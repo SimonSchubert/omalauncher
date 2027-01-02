@@ -55,4 +55,10 @@
     <string name="home_news_seconds">сек</string>
     <string name="home_create_wallpaper">тапет</string>
     <string name="home_removed">премахнато: %1$s</string>
+    <string name="home_add_android_widget">добави Android джаджа</string>
+    <string name="home_configure">настрой</string>
+    <string name="home_widget_unavailable">тази джаджа не е налична</string>
+    <string name="home_widget_doesnt_fit">джаджата не се побира в тази решетка</string>
+    <string name="home_widget_sizing">преоразмеряване на джаджата…</string>
+    <string name="home_widgets">джаджи</string>
 </resources>

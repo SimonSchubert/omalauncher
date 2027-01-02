@@ -31,6 +31,8 @@ class AppActionsTest {
         voice = { voiced += it.name },
         share = {},
         removeOwl = {},
+        widgets = { _, _ -> },
+        hasWidgets = { _, _ -> false },
     )
 
     @Test fun voiceBesideEditOnlyWhenVoiceCanTalk() {
@@ -76,5 +78,26 @@ class AppActionsTest {
         assertTrue(prompt, prompt.contains("app \"notes\" in /root/.config/omalauncher/widgets/notes.owl"))
         assertTrue(prompt, prompt.contains("owl-check /root/.config/omalauncher/widgets/notes.owl"))
         assertTrue(prompt, prompt.endsWith("What I want changed:"))
+    }
+
+    @Test fun widgetsActionPassesPackageAndProfile() {
+        val requested = mutableListOf<Pair<String, Long?>>()
+        requestWidgetPicker("example.app", 21L) { packageName, profile ->
+            requested += packageName to profile
+        }
+        assertEquals(listOf("example.app" to 21L), requested)
+    }
+
+    @Test fun androidAppsOfferWidgetsOnlyWhenProvidersExist() {
+        assertEquals(listOf("pin", "info", "uninstall"), androidAppActionWords(system = false, widgets = false))
+        assertEquals(listOf("pin", "widgets", "info", "uninstall"), androidAppActionWords(system = false, widgets = true))
+        assertEquals(listOf("pin", "info"), androidAppActionWords(system = true, widgets = false))
+        assertEquals(listOf("pin", "widgets", "info"), androidAppActionWords(system = true, widgets = true))
+    }
+
+    @Test fun pickerFiltersToRequestedPackageButExcludesLauncher() {
+        assertTrue(widgetPickerPackage("target.app", "target.app", "launcher.app"))
+        assertTrue(!widgetPickerPackage("other.app", "target.app", "launcher.app"))
+        assertTrue(!widgetPickerPackage("launcher.app", null, "launcher.app"))
     }
 }

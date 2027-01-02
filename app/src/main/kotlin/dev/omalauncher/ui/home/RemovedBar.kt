@@ -22,6 +22,7 @@ import dev.omalauncher.ui.Mono
 import dev.omalauncher.ui.PanelGap
 import dev.omalauncher.ui.ReadingWidth
 import dev.omalauncher.ui.TextSize
+import dev.omalauncher.widgets.AndroidWidgetItem
 import dev.omalauncher.widgets.Folder
 import dev.omalauncher.widgets.Shortcut
 import dev.omalauncher.widgets.WidgetItem
@@ -47,6 +48,7 @@ internal fun RemovedBar(
             is WidgetItem -> item.spec.name
             is Shortcut -> runtime.looks.label(item)
             is Folder -> item.name ?: stringResource(R.string.home_folder)
+            is AndroidWidgetItem -> return
         }
     Row(modifier.widthIn(max = ReadingWidth).padding(PanelGap), verticalAlignment = Alignment.CenterVertically) {
         EditBar {

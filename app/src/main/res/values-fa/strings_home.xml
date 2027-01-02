@@ -89,4 +89,10 @@
     <string name="home_news_seconds">ثانیه</string>
     <string name="home_create_wallpaper">پس‌زمینه</string>
     <string name="home_removed">برداشته شد: ⁨%1$s⁩</string>
+    <string name="home_add_android_widget">افزودن ویجت اندروید</string>
+    <string name="home_configure">پیکربندی</string>
+    <string name="home_widget_unavailable">این ابزارک در دسترس نیست</string>
+    <string name="home_widget_doesnt_fit">ویجت در این شبکه جا نمی‌شود</string>
+    <string name="home_widget_sizing">در حال تنظیم اندازهٔ ویجت…</string>
+    <string name="home_widgets">ابزارک‌ها</string>
 </resources>
