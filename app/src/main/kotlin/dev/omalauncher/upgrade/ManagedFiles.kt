@@ -6,6 +6,7 @@ import dev.omalauncher.widgets.lang.sha256Hex
 import org.json.JSONObject
 import java.io.File
 import java.io.IOException
+import java.nio.file.Files
 
 enum class Policy {
     /** Launcher plumbing (shims, scripts): always rewritten to the current version. */
@@ -54,15 +55,33 @@ class ManagedFiles(
     /** Paths in the manifest are relative to this, so they survive a moved data dir. */
     private val base: File,
     private val manifest: File,
+    private val cache: File? = null,
 ) {
-    fun sync(desired: List<Managed>) {
-        val recorded = load()
+    fun sync(
+        desired: List<Managed>,
+        stamp: String? = null,
+    ) {
+        val manifestText = manifest.takeIf { it.exists() }?.readText()
+        val recorded = load(manifestText)
+        val manifestHash = if (stamp != null && cache != null) manifestText?.let { sha256Hex(it.toByteArray()) } else null
+        val cacheValid = stamp != null && manifestHash != null && isCacheValid(stamp, manifestHash)
         val next = HashMap<String, String>()
         var failed = false
         for (m in desired) {
             val key = m.file.relativeTo(base).path
             val before = recorded[key]
-            val current = hash(m.file)
+            if (cacheValid && before != null) {
+                if (m.policy == Policy.Seeded) {
+                    next[key] = before
+                    continue
+                }
+                if (!Files.isSymbolicLink(m.file.toPath()) && (!m.executable || m.file.canExecute()) && hash(m.file) == before) {
+                    next[key] = before
+                    continue
+                }
+            }
+            val isSymlink = Files.isSymbolicLink(m.file.toPath())
+            val current = if (isSymlink && m.policy == Policy.Owned) null else hash(m.file)
             val write =
                 when (m.policy) {
                     Policy.Owned -> true
@@ -77,7 +96,7 @@ class ManagedFiles(
             try {
                 val bytes = m.content()
                 val sha = sha256Hex(bytes)
-                if (current != sha) writeAtomically(m.file, bytes, m.executable)
+                if (current != sha || (m.executable && !m.file.canExecute())) writeAtomically(m.file, bytes, m.executable)
                 next[key] = sha
             } catch (e: Exception) {
                 // Keeps the old record: the next sync tries again, and nothing counts as removed.
@@ -86,23 +105,59 @@ class ManagedFiles(
                 before?.let { next[key] = it }
             }
         }
-        if (failed) return save(recorded + next)
+        if (failed) {
+            cache?.delete()
+            return save(recorded + next)
+        }
         for ((key, sha) in recorded - next.keys) {
             val file = File(base, key)
             if (hash(file) == sha) file.delete()
         }
         if (next != recorded) save(next)
+        if (stamp != null && cache != null) {
+            val savedHash = if (next != recorded) manifest.takeIf { it.exists() }?.readText()?.let { sha256Hex(it.toByteArray()) } else manifestHash
+            if (savedHash != null && (!cacheValid || next != recorded)) {
+                saveCache(stamp, savedHash)
+            }
+        }
     }
 
-    fun forgetAll() = manifest.delete()
+    fun forgetAll() {
+        manifest.delete()
+        cache?.delete()
+    }
 
     fun records(file: File) = file.relativeTo(base).path in load()
 
     fun isUntouched(file: File) = load()[file.relativeTo(base).path]?.let { it == hash(file) } == true
 
-    private fun load(): Map<String, String> {
-        val json = Versioned.readFile(manifest, VERSION) ?: return emptyMap()
+    private fun load(text: String? = manifest.takeIf { it.exists() }?.readText()): Map<String, String> {
+        val json = Versioned.read(text, VERSION) as? JSONObject ?: return emptyMap()
         return json.keys().asSequence().associateWith { json.getString(it) }
+    }
+
+    private fun isCacheValid(
+        stamp: String,
+        manifestHash: String,
+    ): Boolean {
+        val target = cache ?: return false
+        if (!target.isFile || target.length() > MAX_CACHE_BYTES) return false
+        val json = runCatching { Versioned.readFile(target, VERSION) }.getOrNull() ?: return false
+        return json.optString("stamp") == stamp && json.optString("manifest") == manifestHash
+    }
+
+    private fun saveCache(
+        stamp: String,
+        manifestHash: String,
+    ) {
+        val target = cache ?: return
+        runCatching {
+            Versioned.writeFile(
+                target,
+                VERSION,
+                JSONObject().put("stamp", stamp).put("manifest", manifestHash),
+            )
+        }
     }
 
     private fun save(files: Map<String, String>) =
@@ -110,6 +165,7 @@ class ManagedFiles(
 
     private companion object {
         const val VERSION = 1
+        const val MAX_CACHE_BYTES = 4096L
 
         fun hash(file: File): String? = if (file.isFile) sha256Hex(file.readBytes()) else null
     }
