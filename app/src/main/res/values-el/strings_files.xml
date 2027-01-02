@@ -43,6 +43,8 @@
     <string name="files_edit">επεξεργασία</string>
     <string name="files_open_with">άνοιγμα με…</string>
     <string name="files_share">κοινοποίηση</string>
+    <string name="files_compress_zip">συμπίεση σε .zip</string>
+    <string name="files_compress_tar">συμπίεση σε .tar</string>
     <string name="files_move_here">μετακίνηση εδώ</string>
     <string name="files_paste_here">επικόλληση εδώ</string>
     <string name="editor_title">Πρόγραμμα επεξεργασίας</string>

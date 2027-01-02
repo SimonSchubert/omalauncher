@@ -61,6 +61,8 @@
     <string name="files_edit">edytuj</string>
     <string name="files_open_with">otwórz w…</string>
     <string name="files_share">udostępnij</string>
+    <string name="files_compress_zip">skompresuj do .zip</string>
+    <string name="files_compress_tar">skompresuj do .tar</string>
     <string name="files_move_here">przenieś tutaj</string>
     <string name="files_paste_here">wklej tutaj</string>
 

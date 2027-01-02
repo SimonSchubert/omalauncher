@@ -13,6 +13,7 @@ import androidx.compose.runtime.setValue
 import java.io.File
 import java.io.FileNotFoundException
 import java.io.IOException
+import java.io.InputStream
 import java.nio.file.Files
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -191,6 +192,8 @@ class PhoneFolders(
     fun delete(doc: Doc) {
         if (!DocumentsContract.deleteDocument(resolver, doc.uri)) throw FileFailure(FileFault.CantDelete, doc.name)
     }
+
+    fun openInput(doc: Doc): InputStream = resolver.openInputStream(doc.uri) ?: throw FileNotFoundException(doc.path)
 
     fun copyIn(
         doc: Doc,

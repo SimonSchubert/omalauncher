@@ -5,6 +5,7 @@ import dev.omalauncher.storage.FileFailure
 import dev.omalauncher.storage.FileFault
 import dev.omalauncher.storage.PhoneFolders
 import dev.omalauncher.storage.PhoneStorage
+import dev.omalauncher.storage.saveWhole
 import dev.omalauncher.linux.GuestEntry
 import dev.omalauncher.linux.GuestFs
 import dev.omalauncher.linux.copyName
@@ -74,6 +75,74 @@ internal class FilesFs(
         if (!isPhone(path)) return guest.delete(path)
         if (isPhoneFolder(path)) throw FileFailure(FileFault.PhoneFolderItself)
         changing { phone.delete(doc(path)) }
+    }
+
+    fun archive(
+        path: String,
+        format: ArchiveFormat,
+    ): String = if (isPhone(path)) changing { archivePhone(path, format) } else archiveLinux(path, format)
+
+    private fun archiveLinux(
+        path: String,
+        format: ArchiveFormat,
+    ): String {
+        val normalized = normalize(path)
+        val name = normalized.substringAfterLast('/').ifEmpty { "root" }
+        val parent = guest.parent(normalized) ?: throw IOException("cannot compress $normalized")
+        val source = guest.host(normalized)
+        if (!source.isDirectory) throw IOException("$name isn't a folder")
+        val root = archiveNode(source, name) ?: throw IOException("cannot read $name")
+        val saved =
+            saveWhole(guest.host(parent), "$name.${format.extension}") { temp ->
+                temp.outputStream().buffered().use { ArchiveWriter.write(format, root, it) }
+            }
+        return guest.child(parent, saved.name)
+    }
+
+    private fun archivePhone(
+        path: String,
+        format: ArchiveFormat,
+    ): String {
+        val source = doc(path)
+        if (!source.isDir) throw IOException("${source.name} isn't a folder")
+        val parentPath = normalize(parentOf(normalize(path)))
+        val outDir = if (parentPath == PHONE + "/") source else writable(parentPath)
+        val name = freeName(phone.list(outDir).map { it.name }, "${source.name}.${format.extension}")
+        val root = phoneNode(source, source.name)
+        val temp = File.createTempFile("archive", ".${format.extension}")
+        try {
+            temp.outputStream().buffered().use { ArchiveWriter.write(format, root, it) }
+            return phonePath(phone.copyOut(temp, outDir, name))
+        } finally {
+            temp.delete()
+        }
+    }
+
+    private fun phoneNode(
+        doc: PhoneFolders.Doc,
+        name: String,
+        ancestors: Set<String> = emptySet(),
+    ): ArchiveNode {
+        if (!doc.isDir) {
+            return ArchiveNode(
+                name = name,
+                size = doc.size,
+                modified = doc.modified,
+                mode = 0x1A4,
+                open = { phone.openInput(doc) },
+            )
+        }
+        if (doc.id in ancestors) throw IOException("$name is linked to itself")
+        val next = ancestors + doc.id
+        return ArchiveNode(
+            name = name,
+            directory = true,
+            modified = doc.modified,
+            mode = 0x1ED,
+            children = {
+                phone.list(doc).map { child -> phoneNode(child, child.name, next) }
+            },
+        )
     }
 
     fun paste(

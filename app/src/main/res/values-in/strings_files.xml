@@ -41,6 +41,8 @@
     <string name="files_edit">edit</string>
     <string name="files_open_with">buka dengan…</string>
     <string name="files_share">bagikan</string>
+    <string name="files_compress_zip">kompres ke .zip</string>
+    <string name="files_compress_tar">kompres ke .tar</string>
     <string name="files_move_here">pindahkan ke sini</string>
     <string name="files_paste_here">tempel di sini</string>
 

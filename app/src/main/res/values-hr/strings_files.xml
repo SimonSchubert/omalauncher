@@ -45,6 +45,8 @@
     <string name="files_edit">uredi</string>
     <string name="files_open_with">otvori pomoću…</string>
     <string name="files_share">podijeli</string>
+    <string name="files_compress_zip">komprimiraj u .zip</string>
+    <string name="files_compress_tar">komprimiraj u .tar</string>
     <string name="files_move_here">premjesti ovamo</string>
     <string name="files_paste_here">zalijepi ovdje</string>
     <string name="editor_title">Uređivač</string>

@@ -45,6 +45,8 @@
     <string name="files_edit">editează</string>
     <string name="files_open_with">deschide cu…</string>
     <string name="files_share">trimite</string>
+    <string name="files_compress_zip">comprimare în .zip</string>
+    <string name="files_compress_tar">comprimare în .tar</string>
     <string name="files_move_here">mută aici</string>
     <string name="files_paste_here">inserează aici</string>
     <string name="editor_title">Editor</string>

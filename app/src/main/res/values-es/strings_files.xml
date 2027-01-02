@@ -45,6 +45,8 @@
     <string name="files_edit">editar</string>
     <string name="files_open_with">abrir con…</string>
     <string name="files_share">compartir</string>
+    <string name="files_compress_zip">comprimir a .zip</string>
+    <string name="files_compress_tar">comprimir a .tar</string>
     <string name="files_move_here">mover aquí</string>
     <string name="files_paste_here">pegar aquí</string>
 

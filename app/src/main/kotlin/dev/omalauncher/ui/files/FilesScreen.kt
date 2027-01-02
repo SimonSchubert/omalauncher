@@ -370,6 +370,8 @@ fun FilesScreen(
                     onShare = single?.takeIf { !it.isDir }?.let { { handOver(it, share = true) } },
                     onOpenWith = single?.takeIf { !it.isDir }?.let { { handOver(it, share = false) } },
                     onEdit = single?.takeIf { singleIsText }?.let { { edit(it) } },
+                    onCompressZip = single?.takeIf { it.isDir }?.let { { operate { fs.archive(it.path, ArchiveFormat.Zip) } } },
+                    onCompressTar = single?.takeIf { it.isDir }?.let { { operate { fs.archive(it.path, ArchiveFormat.Tar) } } },
                 )
             } else if (clip.isNotEmpty()) {
                 PasteBar(

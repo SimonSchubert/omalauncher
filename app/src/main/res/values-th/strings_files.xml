@@ -41,6 +41,8 @@
     <string name="files_edit">แก้ไข</string>
     <string name="files_open_with">เปิดด้วย…</string>
     <string name="files_share">แชร์</string>
+    <string name="files_compress_zip">บีบอัดเป็น .zip</string>
+    <string name="files_compress_tar">บีบอัดเป็น .tar</string>
     <string name="files_move_here">ย้ายมาที่นี่</string>
     <string name="files_paste_here">วางที่นี่</string>
     <string name="editor_title">ตัวแก้ไข</string>

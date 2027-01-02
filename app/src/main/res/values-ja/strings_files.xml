@@ -41,6 +41,8 @@
     <string name="files_edit">編集</string>
     <string name="files_open_with">アプリで開く…</string>
     <string name="files_share">共有</string>
+    <string name="files_compress_zip">.zip に圧縮</string>
+    <string name="files_compress_tar">.tar に圧縮</string>
     <string name="files_move_here">ここに移動</string>
     <string name="files_paste_here">ここに貼り付け</string>
 

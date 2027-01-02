@@ -47,6 +47,8 @@
     <string name="files_edit">изменить</string>
     <string name="files_open_with">открыть в…</string>
     <string name="files_share">поделиться</string>
+    <string name="files_compress_zip">сжать в .zip</string>
+    <string name="files_compress_tar">сжать в .tar</string>
     <string name="files_move_here">переместить сюда</string>
     <string name="files_paste_here">вставить сюда</string>
 

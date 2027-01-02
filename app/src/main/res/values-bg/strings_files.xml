@@ -43,6 +43,8 @@
     <string name="files_edit">редактиране</string>
     <string name="files_open_with">отваряне с…</string>
     <string name="files_share">споделяне</string>
+    <string name="files_compress_zip">компресиране в .zip</string>
+    <string name="files_compress_tar">компресиране в .tar</string>
     <string name="files_move_here">преместване тук</string>
     <string name="files_paste_here">поставяне тук</string>
     <string name="editor_title">Редактор</string>

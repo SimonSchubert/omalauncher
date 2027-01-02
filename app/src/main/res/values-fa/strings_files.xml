@@ -58,6 +58,8 @@
     <string name="files_edit">ویرایش</string>
     <string name="files_open_with">باز کردن با…</string>
     <string name="files_share">هم‌رسانی</string>
+    <string name="files_compress_zip">فشرده‌سازی به .zip</string>
+    <string name="files_compress_tar">فشرده‌سازی به .tar</string>
     <string name="files_move_here">انتقال به اینجا</string>
     <string name="files_paste_here">جای‌گذاری در اینجا</string>
 
