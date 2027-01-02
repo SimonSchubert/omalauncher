@@ -42,6 +42,14 @@ enum class WallpaperPlace {
 
         private const val SAMSUNG_NO_LOCK_ID = 0
     }
+
+    /** True while Android's active wallpaper is a live wallpaper other than our own service. */
+    @WorkerThread
+    fun externalLive(context: Context): Boolean {
+        val manager = WallpaperManager.getInstance(context)
+        val info = manager.wallpaperInfo?.component ?: return false
+        return info != ComponentName(context, OmarchyWallpaperService::class.java)
+    }
 }
 
 sealed interface WallpaperPick {
@@ -52,6 +60,9 @@ sealed interface WallpaperPick {
     data class Image(
         val name: String? = null,
     ) : WallpaperPick
+
+    /** Android's own wallpaper (static or another app's live wallpaper) shows through home. */
+    data object System : WallpaperPick
 }
 
 data class WallpaperSource(
@@ -60,13 +71,17 @@ data class WallpaperSource(
 )
 
 private const val BACKGROUND_IMAGE = "background"
+const val SYSTEM_BACKGROUND = "system"
 
 val Style.lockFollowsHome get() = this[Style.LOCK_WALLPAPER] == null
 
 fun Style.wallpaperOn(place: WallpaperPlace): WallpaperPick {
     val lock = this[Style.LOCK_WALLPAPER]
     return when {
-        place == WallpaperPlace.Home || lock == null -> this[Style.WALLPAPER]?.let(WallpaperPick::Animated) ?: WallpaperPick.Image()
+        place == WallpaperPlace.Home || lock == null ->
+            this[Style.WALLPAPER]?.let(WallpaperPick::Animated)
+                ?: if (this[Style.BACKGROUND] == SYSTEM_BACKGROUND) WallpaperPick.System else WallpaperPick.Image()
+        lock == SYSTEM_BACKGROUND -> WallpaperPick.System
         lock == BACKGROUND_IMAGE -> WallpaperPick.Image()
         lock.endsWith(".owl") -> WallpaperPick.Animated(lock)
         else -> WallpaperPick.Image(lock)
@@ -81,13 +96,22 @@ fun Style.withWallpaper(
         WallpaperPlace.Home ->
             when (pick) {
                 is WallpaperPick.Animated -> with(Style.WALLPAPER, pick.file)
-                is WallpaperPick.Image -> with(Style.WALLPAPER, null).let { if (pick.name == null) it else it.with(Style.BACKGROUND, pick.name) }
+                is WallpaperPick.System -> with(Style.WALLPAPER, null).with(Style.BACKGROUND, SYSTEM_BACKGROUND)
+                is WallpaperPick.Image -> {
+                    val next = with(Style.WALLPAPER, null)
+                    when {
+                        pick.name != null -> next.with(Style.BACKGROUND, pick.name)
+                        next[Style.BACKGROUND] == SYSTEM_BACKGROUND -> next.with(Style.BACKGROUND, null)
+                        else -> next
+                    }
+                }
             }
         WallpaperPlace.Lock ->
             with(
                 Style.LOCK_WALLPAPER,
                 when (pick) {
                     is WallpaperPick.Animated -> pick.file
+                    is WallpaperPick.System -> SYSTEM_BACKGROUND
                     is WallpaperPick.Image -> pick.name ?: BACKGROUND_IMAGE
                 },
             )
@@ -98,7 +122,7 @@ fun Style.withoutWallpaper(file: String): Style =
 
 fun Style.withTheme(name: String): Style =
     with(Style.THEME, name)
-        .with(Style.BACKGROUND, null)
+        .with(Style.BACKGROUND, if (this[Style.BACKGROUND] == SYSTEM_BACKGROUND) SYSTEM_BACKGROUND else null)
         .let { if (wallpaperOn(WallpaperPlace.Lock) is WallpaperPick.Image && !lockFollowsHome) it.withWallpaper(WallpaperPlace.Lock, WallpaperPick.Image()) else it }
 
 class WallpaperFile(
@@ -123,6 +147,7 @@ fun wallpaperProblems(
         style[Style.LOCK_WALLPAPER]?.let { name ->
             when (val pick = style.wallpaperOn(WallpaperPlace.Lock)) {
                 is WallpaperPick.Animated -> fileProblem(name, files[name], "the lock screen")
+                is WallpaperPick.System -> null
                 is WallpaperPick.Image -> pick.name?.takeUnless(hasImage)?.let { "\"$it\" is neither an .owl file nor one of $theme's backgrounds; showing the image home has" }
             }
         }?.let { "${Style.LOCK_WALLPAPER.key}: $it" },

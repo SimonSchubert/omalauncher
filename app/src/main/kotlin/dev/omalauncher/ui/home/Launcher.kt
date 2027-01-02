@@ -102,8 +102,8 @@ fun LauncherRoot(
 ) {
     state.bindScope()
     val ready = runtime.launcherReady
-    // With our live wallpaper active the window is transparent and Android draws the wallpaper behind it.
-    val showOwnBackground = !ready || !runtime.themes.liveWallpaperActive && runtime.themes.wallpaper == null
+    // With our live wallpaper active, or Android's own wallpaper shown through, the window stays transparent.
+    val showOwnBackground = !ready || !runtime.themes.liveWallpaperActive && !runtime.themes.systemWallpaperShown && runtime.themes.wallpaper == null
     Box(
         Modifier
             .fillMaxSize()
@@ -130,7 +130,7 @@ private fun DesktopScreen(
         }
     }
 
-    if (!runtime.themes.liveWallpaperActive) {
+    if (!runtime.themes.liveWallpaperActive && !runtime.themes.systemWallpaperShown) {
         runtime.themes.wallpaper?.let { bmp ->
             Canvas(Modifier.fillMaxSize().graphicsLayer()) {
                 drawWallpaper(bmp, state.wallpaperOffset)

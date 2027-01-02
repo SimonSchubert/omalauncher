@@ -12,6 +12,27 @@ class WallpaperPickTest {
     private val eye = WallpaperPick.Animated("eye.owl")
     private val image = WallpaperPick.Image()
 
+    @Test fun systemWallpaperIsShownThrough() {
+        val style = Style().with(Style.BACKGROUND, SYSTEM_BACKGROUND)
+        assertEquals(WallpaperPick.System, style.wallpaperOn(Home))
+        assertEquals(WallpaperPick.System, style.wallpaperOn(Lock))
+        val image = style.withWallpaper(Home, WallpaperPick.Image())
+        assertEquals(WallpaperPick.Image(), image.wallpaperOn(Home))
+        assertEquals(null, image[Style.BACKGROUND])
+    }
+
+    @Test fun systemLockCanDifferFromHome() {
+        val style = Style().with(Style.BACKGROUND, "2-dusk.jpg").withWallpaper(Lock, WallpaperPick.System)
+        assertEquals(WallpaperPick.Image(), style.wallpaperOn(Home))
+        assertEquals(WallpaperPick.System, style.wallpaperOn(Lock))
+    }
+
+    @Test fun changingThemeKeepsSystemBackground() {
+        val style = Style().with(Style.BACKGROUND, SYSTEM_BACKGROUND).withTheme("nord")
+        assertEquals(SYSTEM_BACKGROUND, style[Style.BACKGROUND])
+        assertEquals(WallpaperPick.System, style.wallpaperOn(Home))
+    }
+
     @Test fun withoutAChoiceBothShowTheBackground() {
         val style = Style().with(Style.BACKGROUND, "2-dusk.jpg")
         assertEquals(image, style.wallpaperOn(Home))
