@@ -3,6 +3,7 @@ package dev.omalauncher.ui
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
@@ -29,8 +30,9 @@ fun Modifier.frame(
     color: Color,
     fill: Color = Color.Transparent,
     radius: Dp = 16.dp,
+    scaled: Boolean = true,
 ): Modifier {
-    val shape = LauncherStyle.shape(radius)
+    val shape = if (scaled) LauncherStyle.shape(radius) else RoundedCornerShape(radius)
     // 0.dp is Compose's hairline, which border() still draws.
     return clip(shape).background(fill, shape).then(if (width > 0.dp) Modifier.border(width, color, shape) else Modifier)
 }
@@ -39,6 +41,10 @@ fun Modifier.frame(
 val HomeGap: Dp get() = LauncherStyle.style[Style.GAPS_IN].toFloat().dp
 
 val EdgeGap: Dp get() = LauncherStyle.style[Style.GAPS_OUT].toFloat().dp
+
+val PromptBarGap: Dp get() = Style.promptBarGap(LauncherStyle.style).toFloat().dp
+
+val PromptBarRadius: Dp get() = Style.promptBarRadius(LauncherStyle.style).toFloat().dp
 
 val PanelGap: Dp get() = LauncherStyle.style[Style.SCREEN_GAPS_OUT].toFloat().dp
 
