@@ -65,6 +65,7 @@
     <string name="files_edit">تعديل</string>
     <string name="files_open_with">فتح باستخدام…</string>
     <string name="files_share">مشاركة</string>
+    <string name="files_open_in_app">فتح في تطبيق Android</string>
     <string name="files_move_here">نقل إلى هنا</string>
     <string name="files_paste_here">لصق هنا</string>
 

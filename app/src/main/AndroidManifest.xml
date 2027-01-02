@@ -432,6 +432,12 @@
                 android:resource="@xml/file_paths" />
         </provider>
 
+        <provider
+            android:name=".storage.GuestDocumentsProvider"
+            android:authorities="${applicationId}.guestdocs"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+
         <service
             android:name=".theme.OmarchyWallpaperService"
             android:exported="true"

@@ -39,12 +39,14 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleStartEffect
 import android.net.Uri
+import android.provider.DocumentsContract
 import androidx.core.content.FileProvider
 import dev.omalauncher.storage.PhoneFolders
 import dev.omalauncher.R
 import dev.omalauncher.Runtime
 import dev.omalauncher.linux.GuestEntry
 import dev.omalauncher.linux.shellQuote
+import dev.omalauncher.storage.GuestDocumentsProvider
 import dev.omalauncher.storage.fileError
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -174,14 +176,20 @@ fun FilesScreen(
         }
     }
 
-    fun openUri(uri: Uri, name: String, share: Boolean) {
-        val mime = mimeOf(name) ?: "*/*"
+    fun openUri(
+        uri: Uri,
+        name: String,
+        share: Boolean,
+        mime: String = mimeOf(name) ?: "*/*",
+        write: Boolean = false,
+    ) {
         val intent =
             if (share) {
                 Intent(Intent.ACTION_SEND).setType(mime).putExtra(Intent.EXTRA_STREAM, uri)
             } else {
                 Intent(Intent.ACTION_VIEW).setDataAndType(uri, mime)
             }.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        if (write) intent.addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
         try {
             context.startActivity(Intent.createChooser(intent, name).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         } catch (e: ActivityNotFoundException) {
@@ -216,6 +224,33 @@ fun FilesScreen(
             if (!fs.isPhone(entry.path)) return@launch hostFile(entry)?.let { openWithAndroid(it, share) } ?: Unit
             val uri = withContext(Dispatchers.IO) { runCatching { fs.uri(entry.path) }.getOrNull() }
             if (uri == null) toast(resources.getString(R.string.files_cant_hand_over, entry.name)) else openUri(uri, entry.name, share)
+        }
+    }
+
+    fun handOverDirectory(entry: GuestEntry) {
+        scope.launch {
+            val uri =
+                withContext(Dispatchers.IO) {
+                    runCatching {
+                        if (fs.isPhone(entry.path)) {
+                            fs.uri(entry.path) ?: throw IOException(entry.name)
+                        } else {
+                            if (!fs.host(entry.path).isDirectory) throw IOException(entry.name)
+                            GuestDocumentsProvider.uriFor(context, fs.resolve(entry.path))
+                        }
+                    }.getOrNull()
+                }
+            if (uri == null) {
+                toast(resources.getString(R.string.files_cant_hand_over, entry.name))
+            } else {
+                openUri(
+                    uri,
+                    entry.name,
+                    share = false,
+                    mime = DocumentsContract.Document.MIME_TYPE_DIR,
+                    write = fs.isPhone(entry.path),
+                )
+            }
         }
     }
 
@@ -369,6 +404,7 @@ fun FilesScreen(
                     onRename = single?.let { { dialog = FileDialog.Rename(it) } },
                     onShare = single?.takeIf { !it.isDir }?.let { { handOver(it, share = true) } },
                     onOpenWith = single?.takeIf { !it.isDir }?.let { { handOver(it, share = false) } },
+                    onOpenInApp = single?.takeIf { it.isDir }?.let { { handOverDirectory(it) } },
                     onEdit = single?.takeIf { singleIsText }?.let { { edit(it) } },
                 )
             } else if (clip.isNotEmpty()) {

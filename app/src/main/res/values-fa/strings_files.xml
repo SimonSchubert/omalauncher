@@ -58,6 +58,7 @@
     <string name="files_edit">ویرایش</string>
     <string name="files_open_with">باز کردن با…</string>
     <string name="files_share">هم‌رسانی</string>
+    <string name="files_open_in_app">باز کردن در برنامه Android</string>
     <string name="files_move_here">انتقال به اینجا</string>
     <string name="files_paste_here">جای‌گذاری در اینجا</string>
 

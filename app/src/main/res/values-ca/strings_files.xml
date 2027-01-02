@@ -45,6 +45,7 @@
     <string name="files_edit">edita</string>
     <string name="files_open_with">obre amb…</string>
     <string name="files_share">comparteix</string>
+    <string name="files_open_in_app">obre en una aplicació d’Android</string>
     <string name="files_move_here">mou aquí</string>
     <string name="files_paste_here">enganxa aquí</string>
     <string name="editor_title">Editor</string>

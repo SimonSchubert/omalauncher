@@ -43,6 +43,7 @@
     <string name="files_edit">düzenle</string>
     <string name="files_open_with">şununla aç…</string>
     <string name="files_share">paylaş</string>
+    <string name="files_open_in_app">Android uygulamasında aç</string>
     <string name="files_move_here">buraya taşı</string>
     <string name="files_paste_here">buraya yapıştır</string>
 

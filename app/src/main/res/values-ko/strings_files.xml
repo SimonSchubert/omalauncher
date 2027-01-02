@@ -55,6 +55,7 @@
     <string name="files_edit">수정</string>
     <string name="files_open_with">다음으로 열기…</string>
     <string name="files_share">공유</string>
+    <string name="files_open_in_app">Android 앱에서 열기</string>
     <string name="files_move_here">여기로 이동</string>
     <string name="files_paste_here">여기에 붙여넣기</string>
 

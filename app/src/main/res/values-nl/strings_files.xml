@@ -43,6 +43,7 @@
     <string name="files_edit">bewerken</string>
     <string name="files_open_with">openen met…</string>
     <string name="files_share">delen</string>
+    <string name="files_open_in_app">openen in Android-app</string>
     <string name="files_move_here">hierheen verplaatsen</string>
     <string name="files_paste_here">hier plakken</string>
 

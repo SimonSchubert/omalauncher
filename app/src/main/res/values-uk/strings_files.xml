@@ -47,6 +47,7 @@
     <string name="files_edit">змінити</string>
     <string name="files_open_with">відкрити в…</string>
     <string name="files_share">поділитися</string>
+    <string name="files_open_in_app">відкрити в застосунку Android</string>
     <string name="files_move_here">перемістити сюди</string>
     <string name="files_paste_here">вставити сюди</string>
 

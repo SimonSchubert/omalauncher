@@ -190,6 +190,7 @@ internal fun SelectionBar(
     onRename: (() -> Unit)?,
     onShare: (() -> Unit)?,
     onOpenWith: (() -> Unit)?,
+    onOpenInApp: (() -> Unit)?,
     onEdit: (() -> Unit)?,
 ) {
     var menu by remember { mutableStateOf(false) }
@@ -207,6 +208,7 @@ internal fun SelectionBar(
                         onRename?.let { stringResource(R.string.files_rename) to it },
                         onEdit?.let { stringResource(R.string.files_edit) to it },
                         onOpenWith?.let { stringResource(R.string.files_open_with) to it },
+                        onOpenInApp?.let { stringResource(R.string.files_open_in_app) to it },
                         onShare?.let { stringResource(R.string.files_share) to it },
                     ),
                     onDismiss = { menu = false },
