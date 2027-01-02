@@ -734,7 +734,9 @@ internal fun HomeGrid(
                     }
                 }
                 val curl = remember(pager) { PageCurlStage(pager) }
-                curl.on = pagesCurl(LauncherStyle.pageTurn, reducedMotion())
+                val reduced = reducedMotion()
+                curl.on = pagesCurl(LauncherStyle.pageTurn, reduced)
+                val turn = if (reduced) "flat" else LauncherStyle.pageTurn
                 curl.isSpread = { index -> (slots.getOrNull(index)?.size ?: 1) == 2 }
                 curl.backColor = Palette.background
                 LaunchedEffect(curl) { curl.run() }
@@ -756,7 +758,7 @@ internal fun HomeGrid(
                     LaunchedEffect(inSight, shown) { if (inSight) shown.flatMap(itemsOn).forEach { made.make(it.key) } }
                     CompositionLocalProvider(LocalHomeCovered provides covered) {
                         // Compose sent the first arrow on home to the first page made, which needn't be the one showing.
-                        Row(Modifier.fillMaxSize().then(curl.slot(slot)).focusProperties { onEnter = { if (slot != pager.currentPage) cancelFocusChange() } }.focusGroup()) {
+                        Row(Modifier.fillMaxSize().then(curl.slot(slot)).pageEffect(pager, slot, turn).focusProperties { onEnter = { if (slot != pager.currentPage) cancelFocusChange() } }.focusGroup()) {
                             for (page in shown) {
                                 Box(Modifier.width(with(density) { g.width.toDp() }).fillMaxHeight()) {
                                     TiledPage(page, itemsOn(page), { inSight || it in made }, layout, g, arrange, selected, tile, actions, onNoRoom, feed, invite)

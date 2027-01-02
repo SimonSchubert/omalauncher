@@ -198,6 +198,9 @@
     <string name="style_page_turn">page turn</string>
     <string name="style_page_turn_flat">flat</string>
     <string name="style_page_turn_curl">curl</string>
+    <string name="style_page_turn_cube">cube</string>
+    <string name="style_page_turn_depth">depth</string>
+    <string name="style_page_turn_cards">cards</string>
     <string name="style_screens_frame">frame</string>
     <!-- The frame of full-screen panels (settings, style, the stores): along the screen's edges, or set in from them. -->
     <string name="style_screens_wrap">full wrap</string>
