@@ -201,6 +201,7 @@ class WidgetServices(
             "network" -> withContext(Dispatchers.IO) { network() }
             "media" -> media.value()
             "notifications" -> notifications.value()
+            "ongoing" -> notifications.ongoing()
             "volume" -> volume.value()
             "alarm" -> alarm.value()
             "modes" -> modes.value()
@@ -224,6 +225,7 @@ class WidgetServices(
         when (name) {
             "media" -> media.updates()
             "notifications" -> notifications.updates()
+            "ongoing" -> notifications.ongoingUpdates()
             "volume" -> volume.updates()
             "alarm" -> alarm.updates()
             "modes" -> modes.updates()

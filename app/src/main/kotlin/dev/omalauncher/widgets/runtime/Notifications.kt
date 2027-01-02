@@ -2,14 +2,16 @@ package dev.omalauncher.widgets.runtime
 
 import android.app.ActivityOptions
 import android.app.Notification
+import android.app.NotificationManager
 import android.app.PendingIntent
 import android.app.RemoteInput
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ApplicationInfo
-import android.os.Bundle
 import android.os.Build
+import android.os.Bundle
 import android.os.UserHandle
+import android.service.notification.NotificationListenerService
 import android.service.notification.StatusBarNotification
 import dev.omalauncher.apps.AppLabels
 import dev.omalauncher.widgets.lang.Lst
@@ -20,12 +22,33 @@ import dev.omalauncher.widgets.lang.Str
 import dev.omalauncher.widgets.lang.Value
 import dev.omalauncher.widgets.lang.bool
 import dev.omalauncher.widgets.lang.num
+import dev.omalauncher.widgets.lang.textOrNull
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.transform
 import kotlinx.coroutines.withContext
-import dev.omalauncher.widgets.lang.textOrNull
+
+internal fun countsAsOngoing(
+    flags: Int,
+    category: String?,
+    importance: Int,
+    hasPlayer: Boolean,
+): Boolean {
+    if (flags and (Notification.FLAG_ONGOING_EVENT or Notification.FLAG_FOREGROUND_SERVICE) == 0) return false
+    if (flags and Notification.FLAG_GROUP_SUMMARY != 0) return false
+    if (hasPlayer || category == Notification.CATEGORY_TRANSPORT) return false
+    return category == Notification.CATEGORY_CALL || importance > NotificationManager.IMPORTANCE_MIN
+}
+
+internal fun progressPercent(
+    progress: Int,
+    max: Int,
+    indeterminate: Boolean,
+): Int? = if (max <= 0 || indeterminate) null else (progress.coerceIn(0, max) * 100L / max).toInt()
 
 class Notifications(
     private val context: Context,
@@ -80,6 +103,73 @@ class Notifications(
             }
         return Obj(mapOf("available" to bool(available), "count" to Num(shown.size.toDouble()), "items" to Lst(items)))
     }
+
+    private fun ongoingShown(listener: MediaListener): List<StatusBarNotification> {
+        val ranks = runCatching { listener.currentRanking }.getOrNull()
+        return runCatching { listener.activeNotifications }
+            .getOrNull()
+            .orEmpty()
+            .filter { sbn ->
+                val rank = NotificationListenerService.Ranking()
+                val importance = if (ranks?.getRanking(sbn.key, rank) == true) rank.importance else NotificationManager.IMPORTANCE_DEFAULT
+                val hasPlayer = runCatching { sbn.notification.extras.containsKey(Notification.EXTRA_MEDIA_SESSION) }.getOrDefault(false)
+                sbn.packageName != context.packageName &&
+                    countsAsOngoing(sbn.notification.flags, sbn.notification.category, importance, hasPlayer) &&
+                    (title(sbn) != null || text(sbn) != null)
+            }.sortedWith(compareByDescending<StatusBarNotification> { it.notification.category == Notification.CATEGORY_CALL }.thenByDescending { it.notification.`when` })
+    }
+
+    private fun progress(n: Notification) =
+        runCatching {
+            progressPercent(
+                n.extras.getInt(Notification.EXTRA_PROGRESS),
+                n.extras.getInt(Notification.EXTRA_PROGRESS_MAX),
+                n.extras.getBoolean(Notification.EXTRA_PROGRESS_INDETERMINATE),
+            )
+        }.getOrNull()
+
+    private fun since(n: Notification) =
+        n.`when`.takeIf {
+            it > 0 &&
+                runCatching {
+                    n.extras.getBoolean(Notification.EXTRA_SHOW_CHRONOMETER) && !n.extras.getBoolean(Notification.EXTRA_CHRONOMETER_COUNT_DOWN)
+                }.getOrDefault(false)
+        }
+
+    fun ongoing(): Value {
+        val listener = MediaListener.connected?.takeIf { media.granted }
+        val items =
+            listener?.let(::ongoingShown).orEmpty().take(MAX_ONGOING).map { sbn ->
+                val n = sbn.notification
+                val kind = profile(sbn.user)
+                Obj(
+                    mapOf(
+                        "key" to Str(sbn.key),
+                        "app" to Str(labels.get(sbn.packageName, sender(sbn))),
+                        "package" to Str(sbn.packageName),
+                        "profile" to (kind?.let(::Str) ?: Null),
+                        "icon" to Str("app:" + sbn.packageName + (kind?.let { "@$it" } ?: "")),
+                        "title" to Str(title(sbn).orEmpty()),
+                        "text" to Str(text(sbn).orEmpty()),
+                        "category" to (n.category?.let(::Str) ?: Null),
+                        "progress" to (progress(n)?.let { Num(it.toDouble()) } ?: Null),
+                        "since" to (since(n)?.let { Num(Math.floor(it / 1000.0)) } ?: Null),
+                        "actions" to Lst(actions(sbn).map(::action)),
+                    ),
+                )
+            }
+        return Obj(mapOf("available" to bool(listener != null), "items" to Lst(items)))
+    }
+
+    fun ongoingUpdates(): Flow<Value> =
+        MediaListener.changes
+            .map { withContext(worker) { ongoing() } }
+            .distinctUntilChanged()
+            .conflate()
+            .transform {
+                emit(it)
+                delay(ONGOING_EVERY_MS)
+            }
 
     private fun actions(sbn: StatusBarNotification): List<Notification.Action> = sbn.notification.actions.orEmpty().toList()
 
@@ -161,6 +251,8 @@ class Notifications(
 
     companion object {
         private const val MAX_ITEMS = 50
+        private const val MAX_ONGOING = 20
+        private const val ONGOING_EVERY_MS = 500L
         private const val EXTRA_APP_INFO = "android.appInfo"
     }
 }
