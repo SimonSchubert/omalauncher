@@ -63,6 +63,7 @@
     <string name="linux_agent_devin">Programovací agent od Cognition</string>
     <string name="linux_agent_amp">Programovací agent z ampcode.com</string>
     <string name="linux_agent_commandcode">Programovací agent z commandcode.ai</string>
+    <string name="linux_agent_vibe">Programovací agent od Mistral AI</string>
     <string name="linux_welcome_title">omarchy na vaší ploše</string>
     <string name="linux_welcome_body">Motivy a tapety Omarchy, vaše aplikace pro Android a widgety na ploše. Arch Linux přidá terminálové aplikace a programovací agenty, hned nebo později v nastavení.</string>
     <string name="linux_welcome_linux">linux</string>

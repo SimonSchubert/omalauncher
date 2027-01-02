@@ -63,6 +63,7 @@
     <string name="linux_agent_devin">Cognitionov agent za programiranje</string>
     <string name="linux_agent_amp">Agent za programiranje z ampcode.com</string>
     <string name="linux_agent_commandcode">Agent za programiranje s commandcode.ai</string>
+    <string name="linux_agent_vibe">Mistral AI-jev agent za programiranje</string>
     <string name="linux_welcome_title">omarchy na vašem začetnem zaslonu</string>
     <string name="linux_welcome_body">Omarchyjeve teme in ozadja, vaše aplikacije za Android in pripomočki na začetnem zaslonu. Arch Linux doda terminalske aplikacije in agente za programiranje, zdaj ali pozneje v nastavitvah.</string>
     <string name="linux_welcome_linux">linux</string>

@@ -61,6 +61,7 @@
     <string name="linux_agent_devin">Агентът за програмиране на Cognition</string>
     <string name="linux_agent_amp">Агент за програмиране от ampcode.com</string>
     <string name="linux_agent_commandcode">Агент за програмиране от commandcode.ai</string>
+    <string name="linux_agent_vibe">Агентът за програмиране на Mistral AI</string>
     <string name="linux_welcome_title">omarchy на началния ви екран</string>
     <string name="linux_welcome_body">Темите и тапетите на Omarchy, вашите приложения за Android и уиджети на началния екран. Arch Linux добавя терминални приложения и агенти за програмиране, сега или по-късно от настройките.</string>
     <string name="linux_welcome_linux">linux</string>

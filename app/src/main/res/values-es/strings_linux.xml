@@ -263,4 +263,5 @@
     <string name="settings_days_ago">hace %1$d d</string>
     <string name="licenses_use_speech">ejecuta los modelos de voz</string>
     <string name="linux_error_not_verified">no se puede confirmar que la descarga venga de Arch Linux ARM, así que no se descomprimió</string>
+    <string name="linux_agent_vibe">El agente de programación de Mistral AI</string>
 </resources>

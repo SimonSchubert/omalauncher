@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Mistral Vibe: a blocky V in Mistral's colors, drawn for Omalauncher -->
+  <defs>
+    <linearGradient id="flame" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFA02B"/>
+      <stop offset="1" stop-color="#FF4D00"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#flame)"/>
+  <path fill="#FFFFFF" d="M64 72H104L128 146L152 72H192L148 190H108Z"/>
+</svg>

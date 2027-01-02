@@ -261,4 +261,5 @@
     <string name="settings_days_ago">vor %1$d tg</string>
     <string name="licenses_use_speech">führt die sprachmodelle aus</string>
     <string name="linux_error_not_verified">kann nicht bestätigen, dass der download von Arch Linux ARM kommt, darum wurde er nicht entpackt</string>
+    <string name="linux_agent_vibe">Coding-Agent von Mistral AI</string>
 </resources>
