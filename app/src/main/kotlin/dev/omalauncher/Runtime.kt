@@ -45,7 +45,9 @@ import dev.omalauncher.linux.MissingApps
 import dev.omalauncher.linux.OpenBridge
 import dev.omalauncher.linux.PhoneBridge
 import dev.omalauncher.linux.ScreenCommands
+import dev.omalauncher.system.PhoneGate
 import dev.omalauncher.system.ScreenApps
+import dev.omalauncher.system.StartedActivities
 import dev.omalauncher.linux.ComputerLink
 import dev.omalauncher.linux.DeviceSync
 import dev.omalauncher.linux.Pacman
@@ -116,6 +118,7 @@ import dev.omalauncher.storage.PhoneFolders
 
 class Runtime(
     private val context: Context,
+    private val activities: StartedActivities,
 ) {
     val proot = Proot(context, launcherBinds(context))
     val wm = WindowManager()
@@ -172,7 +175,9 @@ class Runtime(
         })
     }
 
-    private val phoneCommands by lazy { PhoneCommands(context, proot, location, calendar, phoneFolders) { screenCommands } }
+    private val phoneGate = PhoneGate(activities) { ScreenAgent.bubbleInUse }
+
+    private val phoneCommands by lazy { PhoneCommands(context, proot, location, phoneGate::open, calendar, phoneFolders) { screenCommands } }
 
     private val launcherCommands by lazy { LauncherCommands(steps, { widgets.airpods }, { widgets.surroundings }, { computerLink }, { deviceSync }) }
 

@@ -7,14 +7,17 @@ import android.content.res.Resources
 import android.os.StrictMode
 import dev.omalauncher.backup.Backup
 import dev.omalauncher.system.AppLanguage
+import dev.omalauncher.system.StartedActivities
 import dev.omalauncher.widgets.lang.MeshKernels
 import dev.omalauncher.widgets.render.NativeMeshKernel
 
 class App : Application() {
-    val runtime by lazy { Runtime(this) }
+    val activities = StartedActivities()
+    val runtime by lazy { Runtime(this, activities) }
 
     override fun onCreate() {
         super.onCreate()
+        registerActivityLifecycleCallbacks(activities)
         if (BuildConfig.DEBUG) {
             StrictMode.setThreadPolicy(StrictMode.ThreadPolicy.Builder().detectDiskReads().detectDiskWrites().detectCustomSlowCalls().penaltyLog().build())
         }
