@@ -32,6 +32,18 @@ class AppSearchTest {
         assertFalse(opensApp("why is the build failing"))
     }
 
+    @Test fun separatorsDontMatter() {
+        val names = listOf("C-Link", "Steam Link", "Family Link", "BroadLink")
+        val top = { q: String -> rankMatches(names, q, { it }).firstOrNull() }
+        for (q in listOf("clink", "c-link", "c link", "C.Link")) {
+            assertEquals(q, "C-Link", top(q)?.first)
+            assertTrue(q, isStrongMatch(top(q)!!.second, q))
+        }
+        assertEquals(600, matchScore("Steam Link", "steamlink"))
+        assertEquals(500, matchScore("Visual Studio Code", "visualstu"))
+        assertEquals(200, matchScore("Notepad++", "++"))
+    }
+
     @Test fun weakMatchesShowButDontOpen() {
         assertEquals("Firefox", top("ffx")?.first)
         assertFalse(opensApp("ffx"))
