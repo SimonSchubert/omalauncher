@@ -55,7 +55,9 @@ internal class BuildLimits(
                 "- write and change home-screen widgets, apps, games, panels and animated wallpapers (`.owl` files)\n" +
                 "- change the launcher's theme, wallpaper and look, and what's on home and where\n" +
                 "- read the phone's location, calendar, battery and sensors, where the launcher was allowed them\n" +
-                "- send notifications, share files to Android apps, and copy files from and to the phone folders the user picked\n"
+                "- send notifications, share files to Android apps, and copy files from and to the phone folders the user picked\n" +
+                "- read and switch Do Not Disturb, the torch and the volumes, control what's playing, and read the next alarm\n" +
+                "- read the user's texts, calls and contacts, send a text and start a call, where the launcher was allowed them\n"
 
         const val OWN_FILES = "/sdcard is the phone's own storage, but it shows only the files Linux put there itself."
 

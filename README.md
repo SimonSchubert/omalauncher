@@ -99,6 +99,16 @@ omalauncher battery           # level, charging, temperature, health...
 omalauncher environment       # air pressure, altitude, light, temperature, humidity, where the phone has the sensor
 omalauncher steps             # the steps walked today
 omalauncher airpods anc       # the connected AirPods: read them, or change a mode or setting
+omalauncher modes             # Do Not Disturb, ringer, torch, Wi-Fi, brightness...
+omalauncher dnd on            # Do Not Disturb; also off, priority, alarms, none
+omalauncher torch 50          # the torch: on, off or a brightness
+omalauncher volume 30 ring    # a volume (media unless named); without arguments it reads them
+omalauncher media next        # what's playing, or play, pause, next, previous, seek...
+omalauncher alarm             # the next alarm
+omalauncher sms               # the text threads; `sms thread <id>` reads one
+omalauncher sms send +4912345 "on my way"   # sends a text, after you said yes on a card
+omalauncher calls             # the last calls; `calls call <number>` starts one, after a yes too
+omalauncher contacts anna     # the contacts whose name has it, with their numbers
 omalauncher notify "build done" "all tests passed"
 omalauncher share report.pdf  # Android's share sheet, for you to pick an app
 omalauncher folders           # the phone folders you let Linux reach
@@ -119,7 +129,12 @@ yet, no AirPods connected, no such file), 2 wrong arguments, 3 the launcher
 isn't allowed it, 4 the launcher isn't running or didn't answer.
 `omalauncher --help` has the details. The coding agents are told about it, so
 you can ask one to tell you when a long task is done. The Play build doesn't
-count steps. `phone`, its name before 0.20, still works.
+count steps and can't read or send texts. `phone`, its name before 0.20, still works.
+
+Sending a text and starting a call ask you first, on the card `omalauncher
+screen` uses for the messaging and the phone app, so they need "screen lock and
+agents" on too. Without it, `omalauncher sms write` and `omalauncher calls dial`
+open the app filled in for you to send or call.
 
 `omalauncher screen` needs the build from GitHub or F-Droid and "screen lock
 and agents" on in settings › permissions, an accessibility service Google Play

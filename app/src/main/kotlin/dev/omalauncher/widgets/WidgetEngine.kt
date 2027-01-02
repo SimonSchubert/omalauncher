@@ -129,6 +129,8 @@ class WidgetEngine(
 
     /** android.media and android.modes' Do Not Disturb switch need notification access. */
     val media get() = services.media
+    val modes get() = services.modes
+    val alarm get() = services.alarm
 
     val market = Market(this, OwlKind.Widget, StoreDrawings(File(context.cacheDir, "store-drawn"), BuildConfig.VERSION_CODE) { httpGet(Market.BASE + it) })
     val faceMarket = Market(this, OwlKind.Face)

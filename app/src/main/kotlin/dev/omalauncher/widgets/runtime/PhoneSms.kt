@@ -43,8 +43,11 @@ import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.mapLatest
+import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import java.util.concurrent.atomic.AtomicInteger
+import kotlin.coroutines.resume
 
 class PhoneSms(
     private val context: Context,
@@ -91,25 +94,46 @@ class PhoneSms(
         val address = addressOf(to) ?: return
         val body = text.textOrNull().orEmpty()
         recheck()
-        if (!sending || body.isBlank() || !sendNow(address, body)) compose(address, body)
+        if (!sending || body.isBlank() || !sendNow(address, body) { sent -> if (!sent) compose(address, body) }) compose(address, body)
     }
 
     fun open(to: Value?) {
         compose(addressOf(to) ?: return, "")
     }
 
-    private fun compose(
+    val sendable: Boolean get() = context.declares(Manifest.permission.SEND_SMS)
+
+    fun maySend(): Boolean {
+        recheck()
+        return sending
+    }
+
+    suspend fun sendOnly(
         address: String,
         body: String,
-    ) {
+    ): SmsSent =
+        withContext(Dispatchers.Main) {
+            withTimeoutOrNull(SENT_MS) {
+                suspendCancellableCoroutine { waiting ->
+                    val answer = { sent: Boolean -> waiting.resume(if (sent) SmsSent.Yes else SmsSent.No) }
+                    if (!sendNow(address, body, answer)) answer(false)
+                }
+            } ?: SmsSent.NoWordYet
+        }
+
+    fun compose(
+        address: String,
+        body: String,
+    ): Boolean {
         val intent = Intent(Intent.ACTION_SENDTO, Uri.fromParts("smsto", address, null))
         if (body.isNotEmpty()) intent.putExtra("sms_body", body)
-        runCatching { context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+        return runCatching { context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }.isSuccess
     }
 
     private fun sendNow(
         address: String,
         body: String,
+        done: (sent: Boolean) -> Unit,
     ): Boolean {
         val manager =
             if (Build.VERSION.SDK_INT >= 31) {
@@ -132,7 +156,7 @@ class PhoneSms(
                         if (resultCode != Activity.RESULT_OK) failed.incrementAndGet()
                         if (waiting.decrementAndGet() > 0) return
                         runCatching { context.unregisterReceiver(this) }
-                        if (failed.get() > 0) compose(address, body)
+                        done(failed.get() == 0)
                     }
                 }
             if (Build.VERSION.SDK_INT >= 33) {
@@ -273,9 +297,12 @@ class PhoneSms(
 
     private companion object {
         const val MAX_MESSAGES = 1000
+        const val SENT_MS = 30_000L
         val ASKED = listOf(Manifest.permission.READ_SMS, Manifest.permission.SEND_SMS, Manifest.permission.READ_CONTACTS)
     }
 }
+
+enum class SmsSent { Yes, No, NoWordYet }
 
 internal data class SmsMessage(
     val id: String,

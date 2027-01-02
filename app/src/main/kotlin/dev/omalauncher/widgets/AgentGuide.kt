@@ -130,6 +130,24 @@ internal object AgentGuide {
         know while away, such as a long task being done; `omalauncher share <file>...` opens Android's share sheet for files, to send them on
         with an app the user picks. `omalauncher version` prints the launcher's version and the commands it has.
 
+        `omalauncher modes` says what's on: Do Not Disturb, the ringer, the torch, battery saver, airplane mode, Wi-Fi,
+        Bluetooth, location, rotation, the dark theme and the brightness. `omalauncher dnd on|off|priority|alarms|none` and
+        `omalauncher torch on|off|<1-100>` switch the first and the torch; the others only the user can, in Android's
+        settings. `omalauncher volume` reads the volumes and `omalauncher volume <0-100>|up|down|mute|unmute [ring|notification|alarm]`
+        sets one, the media volume unless another is named. `omalauncher media` is what's playing, and
+        `omalauncher media play` (pause, toggle, next, previous, open, `seek <seconds>`) controls that player.
+        `omalauncher alarm` is the next alarm; setting one takes the clock app.
+
+        `omalauncher sms` lists the text threads and `omalauncher sms thread <id>` one thread's texts;
+        `omalauncher calls` the last calls; `omalauncher contacts [name]` the contacts with their numbers, to find
+        whom the user means. `omalauncher sms send <number> <text>` sends a text and `omalauncher calls call <number>`
+        starts a call: the user is asked first on a card, once for the messaging app and once for the phone app, and a
+        no (exit 3) is final, so stop and tell them. Send only what the user asked for, to the number they meant;
+        when a name matches several contacts, ask which. Where the card can't be shown (exit 3 says so),
+        `omalauncher sms write <number> [text]` and `omalauncher calls dial <number>` open the messaging or phone app
+        filled in, for the user to send or call themselves. Texts hold login codes and private talk: read them only
+        for what the user asked, and don't pass them on.
+
         ## Other devices
 
         Connected devices (the user's other phones and Omarchy computers with the Omalauncher plugin) keep widgets,

@@ -522,14 +522,18 @@ they cover, in `owl/src/test` or `app/src/test`.
   `version` in its `meta { }` and keep its `strings { }` sets in every app language.
 - **An `omalauncher` command** (the guest's way to the phone): the script
   `assets/omalauncher.sh` (its usage text and the argument check in its last
-  `case`), the answer in `linux/PhoneCommands.kt`, or in
-  `linux/LauncherCommands.kt` when it needs widgets or linked devices (`all`
-  is what `omalauncher version` lists), the paragraph about it in the guest's AGENTS.md (`widgets/AgentGuide.kt`) and the README.
+  `case`), the answer in `linux/PhoneCommands.kt`, in
+  `linux/LauncherCommands.kt` when it needs widgets or linked devices, in
+  `linux/ModeCommands.kt` for a switch, the sound or what's playing, or in
+  `linux/PeopleCommands.kt` for texts, calls and contacts (`all`
+  is what `omalauncher version` lists; the last two reach the widgets' sources
+  through `linux/WidgetPhone.kt`), the paragraph about it in the guest's AGENTS.md (`widgets/AgentGuide.kt`) and the README.
   `OmalauncherScriptTest.commandsAgree` fails until the script, its usage and
-  those two files list the same commands. Errors go back as `usage:`,
+  those files list the same commands. Errors go back as `usage:`,
   `denied:` or `error:` answers, which the script turns into exit codes 2, 3
   and 1; keep those meanings, since scripts depend on them. Commands never
-  ask for permissions.
+  ask for permissions. One that reaches other people (a text, a call) asks the
+  user through `ScreenConsent`, for the app that would do it by hand.
 - **UI text**: `res/values/strings_<area>.xml` and the same key in each
   `values-*` folder.
 - **A message to users** (a contest, news): no app change. Edit

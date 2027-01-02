@@ -30,6 +30,58 @@ usage: omalauncher location       {lat, lon, accuracy (metres), time}, approxima
        omalauncher steps          {today, since}: the steps walked today, counted
                                   from since, in Unix seconds (midnight, or when
                                   the launcher started counting that day)
+       omalauncher modes          {dnd, dndAllows (all, priority, alarms, none),
+                                  saver, ringer (normal, vibrate, silent), torch,
+                                  torchLevel, airplane, wifi, bluetooth,
+                                  location, rotate, dark, brightness (%),
+                                  autoBrightness}
+       omalauncher dnd on|off|priority|alarms|none
+                                  Do Not Disturb: on is as it was last on, the
+                                  others say what still gets through; prints
+                                  nothing. Needs notification access
+       omalauncher torch on|off|<1-100>
+                                  the torch, a number its brightness in percent
+                                  where the phone can dim it; prints nothing
+       omalauncher volume         {level (%), muted, steps, ring, notification,
+                                  alarm: {level, muted, steps}, output: {type,
+                                  name, battery}}; level is the media volume
+       omalauncher volume <0-100>|up|down|mute|unmute [media|ring|notification|alarm]
+                                  sets one (media unless given) and prints them
+                                  again; Do Not Disturb holds the ring volume
+       omalauncher media          what's playing: {playing, title, artist, album,
+                                  app, package, position, duration (seconds),
+                                  canSeek, speed, actions: [{id, title}]}, only
+                                  {playing: false} with no player. Needs
+                                  notification access
+       omalauncher media play|pause|toggle|next|previous|open
+       omalauncher media seek <seconds> | speed <factor> | action <id>
+                                  controls that player; open brings its app up;
+                                  each prints nothing
+       omalauncher alarm          the next alarm: {set, time (Unix seconds), app}
+       omalauncher sms            the text threads, newest first: [{id, address,
+                                  name, text, time, outgoing, unread, count}]
+       omalauncher sms thread <id>
+                                  its texts, newest first: [{id, address, name,
+                                  text, time, outgoing, failed, read}]
+       omalauncher sms send <number> <text>
+                                  sends a text; prints nothing once it went out.
+                                  The user is asked first, as for the messaging
+                                  app with screen
+       omalauncher sms write <number> [text]
+                                  opens the messaging app with it, for the user
+                                  to send; works in every launcher
+       omalauncher calls          the last calls, newest first: [{id, app,
+                                  package, direction, name, number, video, start,
+                                  duration (seconds), voip}]
+       omalauncher calls call <number>
+                                  starts a call; the user is asked first, as for
+                                  the phone app with screen
+       omalauncher calls dial <number>
+                                  opens the phone app with the number, for the
+                                  user to call
+       omalauncher contacts [name]
+                                  the contacts with a phone number, those whose
+                                  name has it: [{name, numbers, starred}]
        omalauncher notify <title> [text]
                                   a notification on the phone (tapped, it opens
                                   the home screen); prints nothing
@@ -189,7 +241,11 @@ while [ $# -gt 0 ]; do
 done
 set -- "$cmd" ${words[@]+"${words[@]}"}
 case $1 in
-  location | battery | environment | steps | version | folders) [ $# -eq 1 ] || usage ;;
+  location | battery | environment | steps | version | folders | modes | alarm) [ $# -eq 1 ] || usage ;;
+  dnd | torch) [ $# -eq 2 ] || usage ;;
+  volume | media) [ $# -le 3 ] || usage ;;
+  sms | calls) [ $# -le 4 ] || usage ;;
+  contacts) [ $# -le 2 ] || usage ;;
   ls) [ $# -le 2 ] || usage ;;
   calendar) [ $# -le 2 ] || usage ;;
   airpods) [ $# -le 3 ] || usage ;;

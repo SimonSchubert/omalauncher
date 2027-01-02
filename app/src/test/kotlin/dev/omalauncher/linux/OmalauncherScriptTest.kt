@@ -160,7 +160,7 @@ class OmalauncherScriptTest {
 
     @Test fun folderCopiesCheckTheirArguments() {
         received = null
-        for (args in listOf(arrayOf("get", "Camera/a.jpg"), arrayOf("put", "a.txt"), arrayOf("put", "missing.txt", "Documents"), arrayOf("folders", "x"), arrayOf("pick", "a", "b"))) {
+        for (args in listOf(arrayOf("get", "Camera/a.jpg"), arrayOf("put", "a.txt"), arrayOf("put", "missing.txt", "Documents"), arrayOf("folders", "x"), arrayOf("pick", "a", "b"), arrayOf("modes", "x"), arrayOf("dnd"), arrayOf("torch", "on", "now"), arrayOf("contacts", "a", "b"))) {
             assertEquals(args.joinToString(" "), 2, run(*args).code)
         }
         assertEquals("nothing went to the launcher", null, received)
@@ -218,7 +218,7 @@ class OmalauncherScriptTest {
     }
 
     private fun commands(): Set<String> =
-        listOf("PhoneCommands", "LauncherCommands").flatMapTo(mutableSetOf("version")) { name ->
+        listOf("PhoneCommands", "LauncherCommands", "ModeCommands", "PeopleCommands").flatMapTo(mutableSetOf("version")) { name ->
             val source = Sources.file("kotlin/dev/omalauncher/linux/$name.kt").readText()
             Regex("""^            "(\w+)" to \{""", RegexOption.MULTILINE).findAll(source).map { it.groupValues[1] }
         } - LauncherCommands.UNLISTED

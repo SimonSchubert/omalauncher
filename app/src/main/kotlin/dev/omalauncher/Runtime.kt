@@ -20,6 +20,10 @@ import androidx.core.net.toUri
 import android.widget.Toast
 import dev.omalauncher.linux.LauncherCommands
 import dev.omalauncher.linux.PhoneCommands
+import dev.omalauncher.linux.ModeCommands
+import dev.omalauncher.linux.PeopleCommands
+import dev.omalauncher.linux.WidgetPeople
+import dev.omalauncher.linux.WidgetSwitches
 import dev.omalauncher.linux.AGENTS
 import dev.omalauncher.linux.Agent
 import dev.omalauncher.linux.AgentStore
@@ -172,7 +176,11 @@ class Runtime(
 
     private val launcherCommands by lazy { LauncherCommands(steps, { widgets.airpods }, { widgets.surroundings }, { computerLink }, { deviceSync }) }
 
-    private val phoneBridge by lazy { PhoneBridge(context, proot, phoneCommands.all + launcherCommands.all, LauncherCommands.UNLISTED, scope) }
+    private val modeCommands by lazy { ModeCommands(WidgetSwitches(widgets)) }
+
+    private val peopleCommands by lazy { PeopleCommands(WidgetPeople(context, widgets), screenApps) }
+
+    private val phoneBridge by lazy { PhoneBridge(context, proot, phoneCommands.all + launcherCommands.all + modeCommands.all + peopleCommands.all, LauncherCommands.UNLISTED, scope) }
 
     /** Computers linked through the Omarchy plugin, over SSH to the guest. */
     val computerLink: ComputerLink by lazy { ComputerLink(context, proot, widgets, themes, scope, { deviceSync.devices.isNotEmpty() }).also { it.onPauseChanged = { deviceSync.pauseChanged() } } }

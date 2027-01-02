@@ -20,6 +20,7 @@ import android.os.PowerManager
 import android.provider.Settings
 import android.service.notification.NotificationListenerService
 import android.util.Log
+import androidx.annotation.WorkerThread
 import dev.omalauncher.widgets.lang.Bool
 import dev.omalauncher.widgets.lang.Null
 import dev.omalauncher.widgets.lang.Num
@@ -36,6 +37,9 @@ import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlinx.coroutines.withContext
+import kotlin.coroutines.resume
 import kotlin.math.ceil
 import kotlin.math.roundToInt
 
@@ -151,6 +155,16 @@ class Modes(
                 "autoBrightness" to bool(system(Settings.System.SCREEN_BRIGHTNESS_MODE) == Settings.System.SCREEN_BRIGHTNESS_MODE_AUTOMATIC),
             ),
         )
+
+    @WorkerThread
+    fun hasTorch() = flash != null
+
+    suspend fun now(): Value =
+        withContext(Dispatchers.IO) {
+            watchTorch()
+            suspendCancellableCoroutine { waiting -> main.post { waiting.resume(Unit) } }
+            value()
+        }
 
     /** 255 on most phones; some store more steps, and say so in the framework's own config. */
     private val maxBrightness: Int by lazy {

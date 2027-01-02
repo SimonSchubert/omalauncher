@@ -196,6 +196,8 @@ class Media(
         )
     }
 
+    suspend fun now(): Value = withContext(worker) { value() }
+
     fun updates(): Flow<Value> =
         callbackFlow {
             var current: MediaController? = null

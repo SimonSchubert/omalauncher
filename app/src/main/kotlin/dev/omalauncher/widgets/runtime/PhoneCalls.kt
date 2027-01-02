@@ -117,6 +117,12 @@ class PhoneCalls(
         start(intent) || start(Intent(Intent.ACTION_DIAL, uri))
     }
 
+    fun mayCall(): Boolean = check(Manifest.permission.CALL_PHONE)
+
+    fun place(number: String): Boolean = start(Intent(Intent.ACTION_CALL, Uri.fromParts("tel", number, null)))
+
+    fun dial(number: String): Boolean = start(Intent(Intent.ACTION_DIAL, Uri.fromParts("tel", number, null)))
+
     private fun whatsappCall(entry: Obj): Boolean {
         val digits = entry.fields["number"].textOrNull()?.filter(Char::isDigit).orEmpty()
         if (digits.length < 7 || !contacts) return false
