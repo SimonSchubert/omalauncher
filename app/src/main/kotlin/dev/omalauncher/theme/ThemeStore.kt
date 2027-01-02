@@ -210,20 +210,30 @@ class ThemeStore(
     }
 
     private suspend fun restoreSaved() {
-        themes = withContext(Dispatchers.IO) { scan() }
-        val theme = themes.firstOrNull { it.name == picked } ?: return
-        current = theme
-        Palette.apply(theme.colors)
-        if (isLinux() && prefs.getString(RENDERED_BY, null) != appStamp(context)) {
-            withContext(Dispatchers.IO) { guest.render(theme) }
-            prefs.edit { putString(RENDERED_BY, appStamp(context)) }
+        val wanted = picked
+        val bgName = style.style[Style.BACKGROUND]
+        val loadedTheme =
+            withContext(Dispatchers.IO) {
+                val theme = runCatching { dirs.load(wanted) }.onFailure { Log.w(TAG, "bad theme $wanted", it) }.getOrNull() ?: return@withContext null
+                theme to (bgName?.let(theme::backgroundNamed) ?: theme.backgrounds().firstOrNull())
+            }
+        val matched = loadedTheme?.takeIf { picked == wanted && style.style[Style.BACKGROUND] == bgName }
+        if (matched != null) {
+            val (theme, bg) = matched
+            current = theme
+            Palette.apply(theme.colors)
+            if (isLinux() && prefs.getString(RENDERED_BY, null) != appStamp(context)) {
+                withContext(Dispatchers.IO) { guest.render(theme) }
+                prefs.edit { putString(RENDERED_BY, appStamp(context)) }
+            }
+            val stale = wallpaper != null && bg != background
+            background = bg
+            if (bg != null && isLinux()) withContext(Dispatchers.IO) { runCatching { guest.linkBackground(bg) } }
+            refreshLiveWallpaper()
+            if (stale && !liveWallpaperActive) wallpaper = decodeWallpaper(bg)
         }
-        val bg = style.style[Style.BACKGROUND]?.let(theme::backgroundNamed) ?: theme.backgrounds().firstOrNull()
-        val stale = wallpaper != null && bg != background
-        background = bg
-        if (bg != null && isLinux()) withContext(Dispatchers.IO) { runCatching { guest.linkBackground(bg) } }
-        refreshLiveWallpaper()
-        if (stale && !liveWallpaperActive) wallpaper = decodeWallpaper(bg)
+        themes = withContext(Dispatchers.IO) { scan() }
+        if (matched == null || picked != wanted || style.style[Style.BACKGROUND] != bgName) applyPicked()
     }
 
     suspend fun reload() {
