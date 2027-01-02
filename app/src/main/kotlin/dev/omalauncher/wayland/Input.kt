@@ -89,6 +89,11 @@ class Input(
         return textInputsOf(surface.client).firstNotNullOfOrNull { it.cursor }
     }
 
+    fun compose(text: String) {
+        val focus = keyboardFocus ?: return
+        textInputsOf(focus.client).filter { it.takesText }.forEach { it.compose(text) }
+    }
+
     private fun pointersOf(client: Client) = client.all(PointerResource::class.java)
 
     fun setKeyboardFocus(surface: Surface?) {
@@ -117,6 +122,7 @@ class Input(
         code: Int,
         pressed: Boolean,
     ) {
+        if (pressed && Keys.modifierBit(code) == 0) compose("")
         if (pressed && !pressedKeys.add(code)) return
         if (!pressed && !pressedKeys.remove(code)) return
         val focus = keyboardFocus ?: return
