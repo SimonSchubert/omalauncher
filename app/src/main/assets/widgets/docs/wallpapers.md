@@ -24,7 +24,7 @@ wallpaper "embers" {
 }
 ```
 
-The launcher comes with four; read the one closest to what you're making:
+Read the bundled wallpaper closest to what you're making:
 
 | file | shows how to |
 |---|---|
@@ -32,10 +32,11 @@ The launcher comes with four; read the one closest to what you're making:
 | `wallpaper-horizon.owl` | follow the time of day, draw pixel art in a Shader, and shift layers as the phone tilts |
 | `wallpaper-jellyfish.owl` | draw a living thing in a Shader, with depth behind it, make the whole scene darker at night, show the phone charging, and dance while music plays |
 | `wallpaper-digital-eye.owl` | draw with letters in a Shader, from a picture of them in the file (an asset), and let `every frame` move something at random moments |
+| `wallpaper-forest-walk.owl` | project pixel-art trees, undergrowth and shadows in a first-person Canvas animation |
 
 The example above draws on a Canvas, which works on every Android version.
 
-Save yours as `wallpaper-<name>.owl`. The four get updates for as long as they're unchanged, so copy one rather than
+Save yours as `wallpaper-<name>.owl`. Bundled wallpapers get updates for as long as they're unchanged, so copy one rather than
 rewriting it, unless the user wants that one changed.
 
 The store has a section of animated wallpapers too (settings › style › wallpaper › more in the store): installing one
