@@ -223,6 +223,12 @@ class AndroidAppCatalog(
 
     var iconsFirst: () -> Set<String> = { emptySet() }
 
+    var onUninstalled: (packageName: String, profile: Long?) -> Unit = { _, _ -> }
+
+    private fun archived(packageName: String) =
+        Build.VERSION.SDK_INT >= 35 &&
+            runCatching { context.packageManager.getPackageInfo(packageName, PackageManager.PackageInfoFlags.of(PackageManager.MATCH_ARCHIVED_PACKAGES)) }.isSuccess
+
     var listed by mutableStateOf(false)
         private set
 
@@ -265,7 +271,10 @@ class AndroidAppCatalog(
             object : LauncherApps.Callback() {
                 override fun onPackageAdded(packageName: String, user: UserHandle) = reload(evict = packageName)
 
-                override fun onPackageRemoved(packageName: String, user: UserHandle) = reload(evict = packageName)
+                override fun onPackageRemoved(packageName: String, user: UserHandle) {
+                    reload(evict = packageName)
+                    if (!archived(packageName)) onUninstalled(packageName, serialOf(user))
+                }
 
                 override fun onPackageChanged(packageName: String, user: UserHandle) = reload(evict = packageName)
 
