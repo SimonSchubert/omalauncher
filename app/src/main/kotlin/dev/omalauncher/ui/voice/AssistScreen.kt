@@ -77,7 +77,7 @@ fun AssistScreen(
     LaunchedEffect(shown) { if (!shown) speech.cancel() }
     LaunchedEffect(session.voiceAgents.map { it.bin }) { session.wake() }
 
-    val talk = rememberTalk(session, speech)
+    val talk = rememberTalk(session, speech, continuous = true, blocked = !shown, speaking = speaker.speaking)
     LaunchedEffect(opens) {
         if (opens == 0) return@LaunchedEffect
         val found = withTimeoutOrNull(AGENT_MS) { while (session.agent == null) delay(50) }

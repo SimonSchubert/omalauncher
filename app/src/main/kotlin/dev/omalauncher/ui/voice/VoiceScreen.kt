@@ -168,10 +168,10 @@ fun VoiceScreen(
     }
     // A recognizer may have been installed or picked meanwhile.
     val canHear = remember(shown) { speech.available }
-    LaunchedEffect(shown) { if (!shown) speech.cancel() }
+    LaunchedEffect(shown, viewing) { if (!shown || viewing != null) speech.cancel() }
     LaunchedEffect(session.voiceAgents.map { it.bin }) { session.wake() }
 
-    val talk = rememberTalk(session, speech)
+    val talk = rememberTalk(session, speech, continuous = true, blocked = !shown || !canHear || typing || tuning || picking || viewing != null, speaking = speaker.speaking)
 
     LaunchedEffect(opens) {
         if (opens == 0) return@LaunchedEffect
@@ -403,6 +403,7 @@ fun VoiceScreen(
 
                     val stoppable = session.busy || (!typing && speaker.speaking)
                     fun stop() {
+                        talk.end()
                         speech.cancel()
                         session.stop()
                     }
@@ -488,7 +489,7 @@ fun VoiceScreen(
                     } else {
                         Box(Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(horizontal = 8.dp, vertical = 4.dp)) {
                             AttachButton(Modifier.align(Alignment.CenterStart))
-                            if (!speech.listening && stoppable) BracketAction(stringResource(R.string.voice_stop), Palette.red, Modifier.align(Alignment.Center)) { stop() }
+                            if (speech.listening || stoppable) BracketAction(stringResource(R.string.voice_stop), Palette.red, Modifier.align(Alignment.Center)) { stop() }
                             Chip(stringResource(R.string.voice_type), Palette.accent, Modifier.align(Alignment.CenterEnd)) { switchTyping() }
                         }
                     }
