@@ -155,7 +155,7 @@ internal fun Runtime.panelOf(choice: String) = choice.takeIf { it != Gestures.NO
 internal fun Runtime.gestureLabel(choice: String): String =
     gestures.label(choice)
         ?: widgets.panels().firstOrNull { it.file.name == choice }?.let(::panelName)
-        ?: if (widgets.loaded && androidApps.listed) gestures.context.getString(R.string.gestures_missing, choice.substringAfter(':')) else choice.removeSuffix(".owl")
+        ?: if (widgets.allLoaded && androidApps.listed) gestures.context.getString(R.string.gestures_missing, choice.substringAfter(':')) else choice.removeSuffix(".owl")
 
 internal fun Runtime.panelName(spec: WidgetSpec) =
     if (spec.file.name == WidgetEngine.DRAWER && spec.name == widgets.specs.firstOrNull { it.file.name == WidgetEngine.STOCK_DRAWER }?.name) {
@@ -353,7 +353,7 @@ fun GesturesScreen(
     val system = SystemShade.entries.map { it.word } + if (gestures.canLock) listOf(Gestures.LOCK) else emptyList()
     val actions = system.map { it to runtime.gestureLabel(it) } + panels
     OverlayPanel(stringResource(R.string.gestures_title), onDismiss, contentWidth = ReadingWidth) {
-        GestureRow(stringResource(R.string.gestures_swipe_up), panels + listOf(nothing), gestures.swipeUp) { gestures.swipeUp = it }
+        GestureRow(stringResource(R.string.gestures_swipe_up), panels + listOf(nothing), gestures.swipeUp, runtime.gestureLabel(gestures.swipeUp)) { gestures.swipeUp = it }
         EditPanel(runtime, gestures.swipeUp, onAgent, onShare)
         for ((label, choice, first) in listOf(
             Triple(R.string.gestures_swipe_down, gestures::swipeDown, listOf(nothing)),
@@ -363,7 +363,7 @@ fun GesturesScreen(
         )) {
             Spacer(Modifier.height(8.dp))
             val current = choice.get()
-            GestureRow(stringResource(label), first + actions, current, runtime) { choice.set(it) }
+            GestureRow(stringResource(label), first + actions, current, runtime.gestureLabel(current), runtime) { choice.set(it) }
             if (current == Gestures.LOCK && gestures.canLock) {
                 ScreenAccessRow(
                     stringResource(R.string.gestures_lock_on),
@@ -421,12 +421,13 @@ private fun GestureRow(
     label: String,
     choices: List<Pair<String, String>>,
     current: String,
+    currentLabel: String,
     appsFrom: Runtime? = null,
     onPick: (String) -> Unit,
 ) {
     var open by remember { mutableStateOf(false) }
     var pickingApp by remember { mutableStateOf(false) }
-    val picked = choices.firstOrNull { it.first == current } ?: (current to (appsFrom?.gestureLabel(current) ?: stringResource(R.string.gestures_missing, current)))
+    val picked = choices.firstOrNull { it.first == current } ?: (current to currentLabel)
     val app = PICK_APP to stringResource(R.string.gestures_app)
     if (pickingApp && appsFrom != null) {
         AppPickDialog(appsFrom, onDismiss = { pickingApp = false }) {

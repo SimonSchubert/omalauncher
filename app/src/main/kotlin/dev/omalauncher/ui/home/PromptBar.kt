@@ -157,6 +157,7 @@ internal fun PromptBar(
     fun drawer() = if (panelShown) runtime.widgets.drawerPanel()?.let { runtime.widgets.panelInstance(it)?.second } else null
 
     fun submit() {
+        if (runtime.widgets.drawerLoading) return
         if (drawer()?.submit(text) == true) state.query = "" else send(text)
     }
 
@@ -335,7 +336,7 @@ internal fun PromptBar(
                     },
                 )
                 if (text.isNotEmpty() && !listening) ClearTextButton(look.muted) { state.query = "" }
-                val enter = drawer()?.enterHint() ?: stringResource(R.string.prompt_enter_ask)
+                val enter = if (runtime.widgets.drawerLoading) "" else drawer()?.enterHint() ?: stringResource(R.string.prompt_enter_ask)
                 if (text.isNotBlank() && !listening && enter.isNotEmpty()) {
                     Box(
                         Modifier.clickable(onClick = ::submit).padding(horizontal = 10.dp, vertical = 12.dp),
